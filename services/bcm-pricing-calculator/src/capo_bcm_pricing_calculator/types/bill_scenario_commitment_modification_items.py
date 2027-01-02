@@ -11,7 +11,7 @@ BillScenarioCommitmentModificationItems: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BillScenarioCommitmentModificationItems:
+def _deserialize_aws_json_1_0(data: list) -> BillScenarioCommitmentModificationItems:
     import capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_item
 
     out: BillScenarioCommitmentModificationItems = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BillScenarioCommitmentModificationIt
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_item.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_item._deserialize_aws_json_1_0(
                 item
             )
         )

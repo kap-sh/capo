@@ -38,11 +38,11 @@ class CreateCustomActionTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomActionTypeInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateCustomActionTypeInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_category
 
-    out["category"] = capo_codepipeline.types.action_category.serialize_aws_json_1_1(
+    out["category"] = capo_codepipeline.types.action_category._serialize_aws_json_1_1(
         value["category"]
     )
     out["provider"] = value["provider"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateCustomActionTypeInput) -> dict:
         import capo_codepipeline.types.action_type_settings
 
         out["settings"] = (
-            capo_codepipeline.types.action_type_settings.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )
@@ -59,39 +59,39 @@ def serialize_aws_json_1_1(value: CreateCustomActionTypeInput) -> dict:
         import capo_codepipeline.types.action_configuration_property_list
 
         out["configurationProperties"] = (
-            capo_codepipeline.types.action_configuration_property_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_property_list._serialize_aws_json_1_1(
                 value["configuration_properties"]
             )
         )
     import capo_codepipeline.types.artifact_details
 
     out["inputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_aws_json_1_1(
+        capo_codepipeline.types.artifact_details._serialize_aws_json_1_1(
             value["input_artifact_details"]
         )
     )
     import capo_codepipeline.types.artifact_details
 
     out["outputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_aws_json_1_1(
+        capo_codepipeline.types.artifact_details._serialize_aws_json_1_1(
             value["output_artifact_details"]
         )
     )
     if "tags" in value:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codepipeline.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCustomActionTypeInput) -> dict:
+def _serialize_cbor(value: CreateCustomActionTypeInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_category
 
-    out["category"] = capo_codepipeline.types.action_category.serialize_cbor(
+    out["category"] = capo_codepipeline.types.action_category._serialize_cbor(
         value["category"]
     )
     out["provider"] = value["provider"]
@@ -99,33 +99,33 @@ def serialize_cbor(value: CreateCustomActionTypeInput) -> dict:
     if "settings" in value:
         import capo_codepipeline.types.action_type_settings
 
-        out["settings"] = capo_codepipeline.types.action_type_settings.serialize_cbor(
+        out["settings"] = capo_codepipeline.types.action_type_settings._serialize_cbor(
             value["settings"]
         )
     if "configuration_properties" in value:
         import capo_codepipeline.types.action_configuration_property_list
 
         out["configurationProperties"] = (
-            capo_codepipeline.types.action_configuration_property_list.serialize_cbor(
+            capo_codepipeline.types.action_configuration_property_list._serialize_cbor(
                 value["configuration_properties"]
             )
         )
     import capo_codepipeline.types.artifact_details
 
     out["inputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_cbor(
+        capo_codepipeline.types.artifact_details._serialize_cbor(
             value["input_artifact_details"]
         )
     )
     import capo_codepipeline.types.artifact_details
 
     out["outputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_cbor(
+        capo_codepipeline.types.artifact_details._serialize_cbor(
             value["output_artifact_details"]
         )
     )
     if "tags" in value:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codepipeline.types.tag_list._serialize_cbor(value["tags"])
     return out

@@ -11,7 +11,7 @@ NetworkMigrationMapperSegmentConstructs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkMigrationMapperSegmentConstructs:
+def _deserialize_json(data: list) -> NetworkMigrationMapperSegmentConstructs:
     import capo_mgn.types.network_migration_mapper_segment_construct
 
     out: NetworkMigrationMapperSegmentConstructs = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NetworkMigrationMapperSegmentConstructs:
         if item is None:
             continue
         out.append(
-            capo_mgn.types.network_migration_mapper_segment_construct.deserialize_json(
+            capo_mgn.types.network_migration_mapper_segment_construct._deserialize_json(
                 item
             )
         )

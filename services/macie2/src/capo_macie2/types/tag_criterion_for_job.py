@@ -19,38 +19,38 @@ class TagCriterionForJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCriterionForJob) -> dict:
+def _serialize_json(value: TagCriterionForJob) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.serialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._serialize_json(
             value["comparator"]
         )
     if "tag_values" in value:
         import capo_macie2.types.__list_of_tag_criterion_pair_for_job
 
         out["tagValues"] = (
-            capo_macie2.types.__list_of_tag_criterion_pair_for_job.serialize_json(
+            capo_macie2.types.__list_of_tag_criterion_pair_for_job._serialize_json(
                 value["tag_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TagCriterionForJob:
+def _deserialize_json(data: dict) -> TagCriterionForJob:
     out: TagCriterionForJob = {}  # type: ignore[typeddict-item]
     if data.get("comparator") is not None:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.deserialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._deserialize_json(
             data["comparator"]
         )
     if data.get("tagValues") is not None:
         import capo_macie2.types.__list_of_tag_criterion_pair_for_job
 
         out["tag_values"] = (
-            capo_macie2.types.__list_of_tag_criterion_pair_for_job.deserialize_json(
+            capo_macie2.types.__list_of_tag_criterion_pair_for_job._deserialize_json(
                 data["tagValues"]
             )
         )

@@ -99,7 +99,7 @@ class CoreNetworkEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.create_core_network_endpoint_input.CreateCoreNetworkEndpointInput = {
@@ -157,7 +157,7 @@ class CoreNetworkEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.get_core_network_endpoint_input.GetCoreNetworkEndpointInput = {
@@ -216,7 +216,7 @@ class CoreNetworkEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.update_core_network_endpoint_input.UpdateCoreNetworkEndpointInput = {
@@ -270,7 +270,7 @@ class CoreNetworkEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.delete_core_network_endpoint_input.DeleteCoreNetworkEndpointInput = {
@@ -322,7 +322,7 @@ class CoreNetworkEndpoint:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCoreNetworkEndpoints")
         )
         input_: capo_route53globalresolver.types.list_core_network_endpoints_input.ListCoreNetworkEndpointsInput = {}
@@ -397,7 +397,7 @@ class AsyncCoreNetworkEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.create_core_network_endpoint_input.CreateCoreNetworkEndpointInput = {
@@ -456,7 +456,7 @@ class AsyncCoreNetworkEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.get_core_network_endpoint_input.GetCoreNetworkEndpointInput = {
@@ -516,7 +516,7 @@ class AsyncCoreNetworkEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.update_core_network_endpoint_input.UpdateCoreNetworkEndpointInput = {
@@ -571,7 +571,7 @@ class AsyncCoreNetworkEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCoreNetworkEndpoint")
         )
         input_: capo_route53globalresolver.types.delete_core_network_endpoint_input.DeleteCoreNetworkEndpointInput = {
@@ -624,7 +624,7 @@ class AsyncCoreNetworkEndpoint:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCoreNetworkEndpoints")
         )
         input_: capo_route53globalresolver.types.list_core_network_endpoints_input.ListCoreNetworkEndpointsInput = {}

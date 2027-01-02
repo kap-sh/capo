@@ -95,7 +95,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Cluster:
+def _deserialize_aws_json_1_1(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_memorydb.types.cluster_pending_updates
 
         out["pending_updates"] = (
-            capo_memorydb.types.cluster_pending_updates.deserialize_aws_json_1_1(
+            capo_memorydb.types.cluster_pending_updates._deserialize_aws_json_1_1(
                 data["PendingUpdates"]
             )
         )
@@ -118,22 +118,24 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
     if data.get("Shards") is not None:
         import capo_memorydb.types.shard_list
 
-        out["shards"] = capo_memorydb.types.shard_list.deserialize_aws_json_1_1(
+        out["shards"] = capo_memorydb.types.shard_list._deserialize_aws_json_1_1(
             data["Shards"]
         )
     if data.get("AvailabilityMode") is not None:
         import capo_memorydb.types.az_status
 
         out["availability_mode"] = (
-            capo_memorydb.types.az_status.deserialize_aws_json_1_1(
+            capo_memorydb.types.az_status._deserialize_aws_json_1_1(
                 data["AvailabilityMode"]
             )
         )
     if data.get("ClusterEndpoint") is not None:
         import capo_memorydb.types.endpoint
 
-        out["cluster_endpoint"] = capo_memorydb.types.endpoint.deserialize_aws_json_1_1(
-            data["ClusterEndpoint"]
+        out["cluster_endpoint"] = (
+            capo_memorydb.types.endpoint._deserialize_aws_json_1_1(
+                data["ClusterEndpoint"]
+            )
         )
     if data.get("NodeType") is not None:
         out["node_type"] = data["NodeType"]
@@ -151,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_memorydb.types.security_group_membership_list
 
         out["security_groups"] = (
-            capo_memorydb.types.security_group_membership_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.security_group_membership_list._deserialize_aws_json_1_1(
                 data["SecurityGroups"]
             )
         )
@@ -181,27 +183,31 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_memorydb.types.data_tiering_status
 
         out["data_tiering"] = (
-            capo_memorydb.types.data_tiering_status.deserialize_aws_json_1_1(
+            capo_memorydb.types.data_tiering_status._deserialize_aws_json_1_1(
                 data["DataTiering"]
             )
         )
     if data.get("NetworkType") is not None:
         import capo_memorydb.types.network_type
 
-        out["network_type"] = capo_memorydb.types.network_type.deserialize_aws_json_1_1(
-            data["NetworkType"]
+        out["network_type"] = (
+            capo_memorydb.types.network_type._deserialize_aws_json_1_1(
+                data["NetworkType"]
+            )
         )
     if data.get("IpDiscovery") is not None:
         import capo_memorydb.types.ip_discovery
 
-        out["ip_discovery"] = capo_memorydb.types.ip_discovery.deserialize_aws_json_1_1(
-            data["IpDiscovery"]
+        out["ip_discovery"] = (
+            capo_memorydb.types.ip_discovery._deserialize_aws_json_1_1(
+                data["IpDiscovery"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Cluster:
+def _deserialize_cbor(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -213,7 +219,7 @@ def deserialize_cbor(data: dict) -> Cluster:
         import capo_memorydb.types.cluster_pending_updates
 
         out["pending_updates"] = (
-            capo_memorydb.types.cluster_pending_updates.deserialize_cbor(
+            capo_memorydb.types.cluster_pending_updates._deserialize_cbor(
                 data["PendingUpdates"]
             )
         )
@@ -224,17 +230,17 @@ def deserialize_cbor(data: dict) -> Cluster:
     if data.get("Shards") is not None:
         import capo_memorydb.types.shard_list
 
-        out["shards"] = capo_memorydb.types.shard_list.deserialize_cbor(data["Shards"])
+        out["shards"] = capo_memorydb.types.shard_list._deserialize_cbor(data["Shards"])
     if data.get("AvailabilityMode") is not None:
         import capo_memorydb.types.az_status
 
-        out["availability_mode"] = capo_memorydb.types.az_status.deserialize_cbor(
+        out["availability_mode"] = capo_memorydb.types.az_status._deserialize_cbor(
             data["AvailabilityMode"]
         )
     if data.get("ClusterEndpoint") is not None:
         import capo_memorydb.types.endpoint
 
-        out["cluster_endpoint"] = capo_memorydb.types.endpoint.deserialize_cbor(
+        out["cluster_endpoint"] = capo_memorydb.types.endpoint._deserialize_cbor(
             data["ClusterEndpoint"]
         )
     if data.get("NodeType") is not None:
@@ -253,7 +259,7 @@ def deserialize_cbor(data: dict) -> Cluster:
         import capo_memorydb.types.security_group_membership_list
 
         out["security_groups"] = (
-            capo_memorydb.types.security_group_membership_list.deserialize_cbor(
+            capo_memorydb.types.security_group_membership_list._deserialize_cbor(
                 data["SecurityGroups"]
             )
         )
@@ -282,19 +288,19 @@ def deserialize_cbor(data: dict) -> Cluster:
     if data.get("DataTiering") is not None:
         import capo_memorydb.types.data_tiering_status
 
-        out["data_tiering"] = capo_memorydb.types.data_tiering_status.deserialize_cbor(
+        out["data_tiering"] = capo_memorydb.types.data_tiering_status._deserialize_cbor(
             data["DataTiering"]
         )
     if data.get("NetworkType") is not None:
         import capo_memorydb.types.network_type
 
-        out["network_type"] = capo_memorydb.types.network_type.deserialize_cbor(
+        out["network_type"] = capo_memorydb.types.network_type._deserialize_cbor(
             data["NetworkType"]
         )
     if data.get("IpDiscovery") is not None:
         import capo_memorydb.types.ip_discovery
 
-        out["ip_discovery"] = capo_memorydb.types.ip_discovery.deserialize_cbor(
+        out["ip_discovery"] = capo_memorydb.types.ip_discovery._deserialize_cbor(
             data["IpDiscovery"]
         )
     return out

@@ -19,14 +19,14 @@ class CreateInstanceSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstanceSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInstanceSnapshotRequest) -> dict:
     out: dict = {}
     out["instanceSnapshotName"] = value["instance_snapshot_name"]
     out["instanceName"] = value["instance_name"]
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

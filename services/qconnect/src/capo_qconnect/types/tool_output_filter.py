@@ -19,21 +19,21 @@ class ToolOutputFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOutputFilter) -> dict:
+def _serialize_json(value: ToolOutputFilter) -> dict:
     out: dict = {}
     out["jsonPath"] = value["json_path"]
     if "output_configuration" in value:
         import capo_qconnect.types.tool_output_configuration
 
         out["outputConfiguration"] = (
-            capo_qconnect.types.tool_output_configuration.serialize_json(
+            capo_qconnect.types.tool_output_configuration._serialize_json(
                 value["output_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ToolOutputFilter:
+def _deserialize_json(data: dict) -> ToolOutputFilter:
     out: ToolOutputFilter = {}  # type: ignore[typeddict-item]
     if data.get("jsonPath") is not None:
         out["json_path"] = data["jsonPath"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ToolOutputFilter:
         import capo_qconnect.types.tool_output_configuration
 
         out["output_configuration"] = (
-            capo_qconnect.types.tool_output_configuration.deserialize_json(
+            capo_qconnect.types.tool_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )

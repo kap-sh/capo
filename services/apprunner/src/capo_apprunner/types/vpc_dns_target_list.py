@@ -9,12 +9,12 @@ VpcDNSTargetList: TypeAlias = list["capo_apprunner.types.vpc_dns_target.VpcDNSTa
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VpcDNSTargetList:
+def _deserialize_aws_json_1_0(data: list) -> VpcDNSTargetList:
     import capo_apprunner.types.vpc_dns_target
 
     out: VpcDNSTargetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apprunner.types.vpc_dns_target.deserialize_aws_json_1_0(item))
+        out.append(capo_apprunner.types.vpc_dns_target._deserialize_aws_json_1_0(item))
     return out

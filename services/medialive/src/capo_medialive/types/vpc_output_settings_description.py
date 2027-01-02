@@ -26,13 +26,13 @@ class VpcOutputSettingsDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcOutputSettingsDescription:
+def _deserialize_json(data: dict) -> VpcOutputSettingsDescription:
     out: VpcOutputSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZones") is not None:
         import capo_medialive.types.__list_of__string
 
         out["availability_zones"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["availabilityZones"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> VpcOutputSettingsDescription:
         import capo_medialive.types.__list_of__string
 
         out["network_interface_ids"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["networkInterfaceIds"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> VpcOutputSettingsDescription:
         import capo_medialive.types.__list_of__string
 
         out["security_group_ids"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["securityGroupIds"]
             )
         )
     if data.get("subnetIds") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["subnet_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["subnet_ids"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["subnetIds"]
         )
     return out

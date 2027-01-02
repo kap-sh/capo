@@ -11,12 +11,12 @@ AlertSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AlertSummaryList:
+def _deserialize_cbor(data: list) -> AlertSummaryList:
     import capo_cloudwatchomni.types.alert_summary
 
     out: AlertSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.alert_summary.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.alert_summary._deserialize_cbor(item))
     return out

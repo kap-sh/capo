@@ -9,21 +9,21 @@ PropertyValues: TypeAlias = list["capo_iottwinmaker.types.property_value.Propert
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValues) -> list:
+def _serialize_json(value: PropertyValues) -> list:
     import capo_iottwinmaker.types.property_value
 
     out: list = []
     for item in value:
-        out.append(capo_iottwinmaker.types.property_value.serialize_json(item))
+        out.append(capo_iottwinmaker.types.property_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PropertyValues:
+def _deserialize_json(data: list) -> PropertyValues:
     import capo_iottwinmaker.types.property_value
 
     out: PropertyValues = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iottwinmaker.types.property_value.deserialize_json(item))
+        out.append(capo_iottwinmaker.types.property_value._deserialize_json(item))
     return out

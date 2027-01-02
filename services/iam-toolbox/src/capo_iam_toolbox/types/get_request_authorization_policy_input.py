@@ -17,6 +17,6 @@ class GetRequestAuthorizationPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRequestAuthorizationPolicyInput) -> dict:
+def _serialize_json(value: GetRequestAuthorizationPolicyInput) -> dict:
     out: dict = {}
     return out

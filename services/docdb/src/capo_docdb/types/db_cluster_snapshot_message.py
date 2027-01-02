@@ -21,7 +21,7 @@ class DBClusterSnapshotMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshotMessage:
+def _deserialize_query(el: Element) -> DBClusterSnapshotMessage:
     out: DBClusterSnapshotMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshotMessage:
         import capo_docdb.types.db_cluster_snapshot_list
 
         out["db_cluster_snapshots"] = (
-            capo_docdb.types.db_cluster_snapshot_list.deserialize_query(
+            capo_docdb.types.db_cluster_snapshot_list._deserialize_query(
                 child_db_cluster_snapshots
             )
         )

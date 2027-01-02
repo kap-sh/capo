@@ -28,7 +28,7 @@ InvocationResultMember: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationResultMember) -> dict:
+def _serialize_json(value: InvocationResultMember) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InvocationResultMember: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: InvocationResultMember) -> dict:
         import capo_bedrock_agent_runtime.types.api_result
 
         return {
-            "apiResult": capo_bedrock_agent_runtime.types.api_result.serialize_json(
+            "apiResult": capo_bedrock_agent_runtime.types.api_result._serialize_json(
                 value["apiResult"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: InvocationResultMember) -> dict:
         import capo_bedrock_agent_runtime.types.function_result
 
         return {
-            "functionResult": capo_bedrock_agent_runtime.types.function_result.serialize_json(
+            "functionResult": capo_bedrock_agent_runtime.types.function_result._serialize_json(
                 value["functionResult"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: InvocationResultMember) -> dict:
         raise SerializationError("InvocationResultMember: no variant present")
 
 
-def deserialize_json(data: dict) -> InvocationResultMember:
+def _deserialize_json(data: dict) -> InvocationResultMember:
     if data.get("apiResult") is not None:
         import capo_bedrock_agent_runtime.types.api_result
 
         return {
-            "apiResult": capo_bedrock_agent_runtime.types.api_result.deserialize_json(
+            "apiResult": capo_bedrock_agent_runtime.types.api_result._deserialize_json(
                 data["apiResult"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> InvocationResultMember:
         import capo_bedrock_agent_runtime.types.function_result
 
         return {
-            "functionResult": capo_bedrock_agent_runtime.types.function_result.deserialize_json(
+            "functionResult": capo_bedrock_agent_runtime.types.function_result._deserialize_json(
                 data["functionResult"]
             )
         }
@@ -79,12 +79,14 @@ def deserialize_json(data: dict) -> InvocationResultMember:
         raise DeserializationError("InvocationResultMember: no recognized variant key")
 
 
-def redact_sensitive(value: InvocationResultMember) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationResultMember) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "apiResult" in value:
         import capo_bedrock_agent_runtime.types.api_result
 
-        out["apiResult"] = capo_bedrock_agent_runtime.types.api_result.redact_sensitive(
-            value["apiResult"]
+        out["apiResult"] = (
+            capo_bedrock_agent_runtime.types.api_result._redact_sensitive(
+                value["apiResult"]
+            )
         )
     return out

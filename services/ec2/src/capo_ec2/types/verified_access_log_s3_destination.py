@@ -28,7 +28,7 @@ class VerifiedAccessLogS3Destination(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessLogS3Destination:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessLogS3Destination:
     out: VerifiedAccessLogS3Destination = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")
     if child_enabled is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessLogS3Destination:
         import capo_ec2.types.verified_access_log_delivery_status
 
         out["delivery_status"] = (
-            capo_ec2.types.verified_access_log_delivery_status.deserialize_ec2_query(
+            capo_ec2.types.verified_access_log_delivery_status._deserialize_ec2_query(
                 child_delivery_status
             )
         )

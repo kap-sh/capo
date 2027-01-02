@@ -31,7 +31,7 @@ class FlowExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlowExecutionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> FlowExecutionSummary:
     out: FlowExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutionId") is not None:
         out["flow_execution_id"] = data["flowExecutionId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlowExecutionSummary:
         import capo_iotthingsgraph.types.flow_execution_status
 
         out["status"] = (
-            capo_iotthingsgraph.types.flow_execution_status.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlowExecutionSummary:
         import capo_iotthingsgraph.types.timestamp
 
         out["created_at"] = (
-            capo_iotthingsgraph.types.timestamp.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.timestamp._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlowExecutionSummary:
         import capo_iotthingsgraph.types.timestamp
 
         out["updated_at"] = (
-            capo_iotthingsgraph.types.timestamp.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.timestamp._deserialize_aws_json_1_1(
                 data["updatedAt"]
             )
         )

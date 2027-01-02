@@ -26,6 +26,6 @@ class ListGatewayRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGatewayRulesRequest) -> dict:
+def _serialize_json(value: ListGatewayRulesRequest) -> dict:
     out: dict = {}
     return out

@@ -17,11 +17,11 @@ class CloseInstancePublicPortsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloseInstancePublicPortsRequest) -> dict:
+def _serialize_aws_json_1_1(value: CloseInstancePublicPortsRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.port_info
 
-    out["portInfo"] = capo_lightsail.types.port_info.serialize_aws_json_1_1(
+    out["portInfo"] = capo_lightsail.types.port_info._serialize_aws_json_1_1(
         value["port_info"]
     )
     out["instanceName"] = value["instance_name"]

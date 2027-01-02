@@ -50,7 +50,7 @@ class Host(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Host:
+def _deserialize_aws_json_1_0(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("hostName") is not None:
         out["host_name"] = data["hostName"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
     if data.get("instanceType") is not None:
         import capo_evs.types.instance_type
 
-        out["instance_type"] = capo_evs.types.instance_type.deserialize_aws_json_1_0(
+        out["instance_type"] = capo_evs.types.instance_type._deserialize_aws_json_1_0(
             data["instanceType"]
         )
     if data.get("placementGroupId") is not None:
@@ -71,19 +71,21 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
     if data.get("createdAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["created_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     if data.get("modifiedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["modified_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
-            data["modifiedAt"]
+        out["modified_at"] = (
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
+                data["modifiedAt"]
+            )
         )
     if data.get("hostState") is not None:
         import capo_evs.types.host_state
 
-        out["host_state"] = capo_evs.types.host_state.deserialize_aws_json_1_0(
+        out["host_state"] = capo_evs.types.host_state._deserialize_aws_json_1_0(
             data["hostState"]
         )
     if data.get("stateDetails") is not None:
@@ -94,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
         import capo_evs.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_evs.types.network_interface_list.deserialize_aws_json_1_0(
+            capo_evs.types.network_interface_list._deserialize_aws_json_1_0(
                 data["networkInterfaces"]
             )
         )

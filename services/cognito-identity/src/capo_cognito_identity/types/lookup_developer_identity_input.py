@@ -28,7 +28,7 @@ class LookupDeveloperIdentityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LookupDeveloperIdentityInput) -> dict:
+def _serialize_aws_json_1_1(value: LookupDeveloperIdentityInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     if "identity_id" in value:

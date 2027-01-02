@@ -35,12 +35,12 @@ class DescribeScheduledAuditResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeScheduledAuditResponse:
+def _deserialize_json(data: dict) -> DescribeScheduledAuditResponse:
     out: DescribeScheduledAuditResponse = {}  # type: ignore[typeddict-item]
     if data.get("frequency") is not None:
         import capo_iot.types.audit_frequency
 
-        out["frequency"] = capo_iot.types.audit_frequency.deserialize_json(
+        out["frequency"] = capo_iot.types.audit_frequency._deserialize_json(
             data["frequency"]
         )
     if data.get("dayOfMonth") is not None:
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> DescribeScheduledAuditResponse:
     if data.get("dayOfWeek") is not None:
         import capo_iot.types.day_of_week
 
-        out["day_of_week"] = capo_iot.types.day_of_week.deserialize_json(
+        out["day_of_week"] = capo_iot.types.day_of_week._deserialize_json(
             data["dayOfWeek"]
         )
     if data.get("targetCheckNames") is not None:
         import capo_iot.types.target_audit_check_names
 
         out["target_check_names"] = (
-            capo_iot.types.target_audit_check_names.deserialize_json(
+            capo_iot.types.target_audit_check_names._deserialize_json(
                 data["targetCheckNames"]
             )
         )

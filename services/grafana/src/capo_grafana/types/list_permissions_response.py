@@ -17,14 +17,14 @@ class ListPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPermissionsResponse:
+def _deserialize_json(data: dict) -> ListPermissionsResponse:
     out: ListPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("permissions") is not None:
         import capo_grafana.types.permission_entry_list
 
-        out["permissions"] = capo_grafana.types.permission_entry_list.deserialize_json(
+        out["permissions"] = capo_grafana.types.permission_entry_list._deserialize_json(
             data["permissions"]
         )
     else:

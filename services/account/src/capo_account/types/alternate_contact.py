@@ -28,7 +28,7 @@ class AlternateContact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AlternateContact:
+def _deserialize_json(data: dict) -> AlternateContact:
     out: AlternateContact = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AlternateContact:
     return out
 
 
-def redact_sensitive(value: AlternateContact) -> dict[str, Any]:
+def _redact_sensitive(value: AlternateContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

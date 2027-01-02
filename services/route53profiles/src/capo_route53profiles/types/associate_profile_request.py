@@ -25,7 +25,7 @@ class AssociateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateProfileRequest) -> dict:
+def _serialize_json(value: AssociateProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     out["ResourceId"] = value["resource_id"]
@@ -33,7 +33,7 @@ def serialize_json(value: AssociateProfileRequest) -> dict:
     if "tags" in value:
         import capo_route53profiles.types.tag_list
 
-        out["Tags"] = capo_route53profiles.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_route53profiles.types.tag_list._serialize_json(value["tags"])
     if "priority" in value:
         out["Priority"] = value["priority"]
     return out

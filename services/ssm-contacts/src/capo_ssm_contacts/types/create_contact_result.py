@@ -14,7 +14,7 @@ class CreateContactResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateContactResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateContactResult:
     out: CreateContactResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:
         out["contact_arn"] = data["ContactArn"]

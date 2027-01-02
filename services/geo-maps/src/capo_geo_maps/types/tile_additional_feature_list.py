@@ -11,10 +11,10 @@ TileAdditionalFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TileAdditionalFeatureList) -> list:
+def _serialize_json(value: TileAdditionalFeatureList) -> list:
     import capo_geo_maps.types.tile_additional_feature
 
     out: list = []
     for item in value:
-        out.append(capo_geo_maps.types.tile_additional_feature.serialize_json(item))
+        out.append(capo_geo_maps.types.tile_additional_feature._serialize_json(item))
     return out

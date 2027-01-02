@@ -20,7 +20,7 @@ class OtaaV1_1(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaaV1_1) -> dict:
+def _serialize_json(value: OtaaV1_1) -> dict:
     out: dict = {}
     if "app_key" in value:
         out["AppKey"] = value["app_key"]
@@ -31,7 +31,7 @@ def serialize_json(value: OtaaV1_1) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OtaaV1_1:
+def _deserialize_json(data: dict) -> OtaaV1_1:
     out: OtaaV1_1 = {}  # type: ignore[typeddict-item]
     if data.get("AppKey") is not None:
         out["app_key"] = data["AppKey"]

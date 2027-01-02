@@ -19,13 +19,13 @@ class UpdateFirewallConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFirewallConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFirewallConfigRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_route53resolver.types.firewall_fail_open_status
 
     out["FirewallFailOpen"] = (
-        capo_route53resolver.types.firewall_fail_open_status.serialize_aws_json_1_1(
+        capo_route53resolver.types.firewall_fail_open_status._serialize_aws_json_1_1(
             value["firewall_fail_open"]
         )
     )

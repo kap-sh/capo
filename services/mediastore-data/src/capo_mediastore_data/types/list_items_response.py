@@ -19,12 +19,12 @@ class ListItemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListItemsResponse:
+def _deserialize_json(data: dict) -> ListItemsResponse:
     out: ListItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediastore_data.types.item_list
 
-        out["items"] = capo_mediastore_data.types.item_list.deserialize_json(
+        out["items"] = capo_mediastore_data.types.item_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

@@ -13,9 +13,9 @@ AvcIntraInterlaceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraInterlaceMode) -> str:
+def _serialize_json(value: AvcIntraInterlaceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraInterlaceMode:
+def _deserialize_json(data: str) -> AvcIntraInterlaceMode:
     return cast(AvcIntraInterlaceMode, data)

@@ -30,32 +30,32 @@ class Cors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cors) -> dict:
+def _serialize_json(value: Cors) -> dict:
     out: dict = {}
     if "allow_credentials" in value:
         out["AllowCredentials"] = value["allow_credentials"]
     if "allow_headers" in value:
         import capo_lambda.types.headers_list
 
-        out["AllowHeaders"] = capo_lambda.types.headers_list.serialize_json(
+        out["AllowHeaders"] = capo_lambda.types.headers_list._serialize_json(
             value["allow_headers"]
         )
     if "allow_methods" in value:
         import capo_lambda.types.allow_methods_list
 
-        out["AllowMethods"] = capo_lambda.types.allow_methods_list.serialize_json(
+        out["AllowMethods"] = capo_lambda.types.allow_methods_list._serialize_json(
             value["allow_methods"]
         )
     if "allow_origins" in value:
         import capo_lambda.types.allow_origins_list
 
-        out["AllowOrigins"] = capo_lambda.types.allow_origins_list.serialize_json(
+        out["AllowOrigins"] = capo_lambda.types.allow_origins_list._serialize_json(
             value["allow_origins"]
         )
     if "expose_headers" in value:
         import capo_lambda.types.headers_list
 
-        out["ExposeHeaders"] = capo_lambda.types.headers_list.serialize_json(
+        out["ExposeHeaders"] = capo_lambda.types.headers_list._serialize_json(
             value["expose_headers"]
         )
     if "max_age" in value:
@@ -63,32 +63,32 @@ def serialize_json(value: Cors) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Cors:
+def _deserialize_json(data: dict) -> Cors:
     out: Cors = {}  # type: ignore[typeddict-item]
     if data.get("AllowCredentials") is not None:
         out["allow_credentials"] = data["AllowCredentials"]
     if data.get("AllowHeaders") is not None:
         import capo_lambda.types.headers_list
 
-        out["allow_headers"] = capo_lambda.types.headers_list.deserialize_json(
+        out["allow_headers"] = capo_lambda.types.headers_list._deserialize_json(
             data["AllowHeaders"]
         )
     if data.get("AllowMethods") is not None:
         import capo_lambda.types.allow_methods_list
 
-        out["allow_methods"] = capo_lambda.types.allow_methods_list.deserialize_json(
+        out["allow_methods"] = capo_lambda.types.allow_methods_list._deserialize_json(
             data["AllowMethods"]
         )
     if data.get("AllowOrigins") is not None:
         import capo_lambda.types.allow_origins_list
 
-        out["allow_origins"] = capo_lambda.types.allow_origins_list.deserialize_json(
+        out["allow_origins"] = capo_lambda.types.allow_origins_list._deserialize_json(
             data["AllowOrigins"]
         )
     if data.get("ExposeHeaders") is not None:
         import capo_lambda.types.headers_list
 
-        out["expose_headers"] = capo_lambda.types.headers_list.deserialize_json(
+        out["expose_headers"] = capo_lambda.types.headers_list._deserialize_json(
             data["ExposeHeaders"]
         )
     if data.get("MaxAge") is not None:

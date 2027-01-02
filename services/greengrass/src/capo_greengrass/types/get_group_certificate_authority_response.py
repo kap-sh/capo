@@ -22,7 +22,7 @@ class GetGroupCertificateAuthorityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGroupCertificateAuthorityResponse:
+def _deserialize_json(data: dict) -> GetGroupCertificateAuthorityResponse:
     out: GetGroupCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupCertificateAuthorityArn") is not None:
         out["group_certificate_authority_arn"] = data["GroupCertificateAuthorityArn"]

@@ -19,13 +19,13 @@ class TaskDefinitionPlacementConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskDefinitionPlacementConstraint) -> dict:
+def _serialize_aws_json_1_1(value: TaskDefinitionPlacementConstraint) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_ecs.types.task_definition_placement_constraint_type
 
         out["type"] = (
-            capo_ecs.types.task_definition_placement_constraint_type.serialize_aws_json_1_1(
+            capo_ecs.types.task_definition_placement_constraint_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: TaskDefinitionPlacementConstraint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TaskDefinitionPlacementConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> TaskDefinitionPlacementConstraint:
     out: TaskDefinitionPlacementConstraint = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.task_definition_placement_constraint_type
 
         out["type"] = (
-            capo_ecs.types.task_definition_placement_constraint_type.deserialize_aws_json_1_1(
+            capo_ecs.types.task_definition_placement_constraint_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )

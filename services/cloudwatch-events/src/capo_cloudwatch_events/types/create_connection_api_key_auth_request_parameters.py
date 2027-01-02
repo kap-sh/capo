@@ -19,14 +19,14 @@ class CreateConnectionApiKeyAuthRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionApiKeyAuthRequestParameters) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectionApiKeyAuthRequestParameters) -> dict:
     out: dict = {}
     out["ApiKeyName"] = value["api_key_name"]
     out["ApiKeyValue"] = value["api_key_value"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateConnectionApiKeyAuthRequestParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

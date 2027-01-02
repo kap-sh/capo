@@ -19,13 +19,13 @@ class SearchCertificatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchCertificatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchCertificatesResponse:
     out: SearchCertificatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_acm.types.certificate_search_result_list
 
         out["results"] = (
-            capo_acm.types.certificate_search_result_list.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_search_result_list._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )

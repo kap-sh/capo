@@ -17,18 +17,18 @@ class DescribeTaskSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTaskSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTaskSetsResponse:
     out: DescribeTaskSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskSets") is not None:
         import capo_ecs.types.task_sets
 
-        out["task_sets"] = capo_ecs.types.task_sets.deserialize_aws_json_1_1(
+        out["task_sets"] = capo_ecs.types.task_sets._deserialize_aws_json_1_1(
             data["taskSets"]
         )
     if data.get("failures") is not None:
         import capo_ecs.types.failures
 
-        out["failures"] = capo_ecs.types.failures.deserialize_aws_json_1_1(
+        out["failures"] = capo_ecs.types.failures._deserialize_aws_json_1_1(
             data["failures"]
         )
     return out

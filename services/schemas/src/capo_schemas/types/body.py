@@ -7,5 +7,5 @@ Body: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Body:
+def _deserialize_json(data: str) -> Body:
     return base64.b64decode(data)

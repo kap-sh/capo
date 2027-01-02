@@ -16,27 +16,27 @@ class Record(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Record) -> dict:
+def _serialize_json(value: Record) -> dict:
     out: dict = {}
     if "data" in value:
         out["Data"] = value["data"]
     if "type" in value:
         import capo_observabilityadmin.types.record_format
 
-        out["Type"] = capo_observabilityadmin.types.record_format.serialize_json(
+        out["Type"] = capo_observabilityadmin.types.record_format._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Record:
+def _deserialize_json(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("Data") is not None:
         out["data"] = data["Data"]
     if data.get("Type") is not None:
         import capo_observabilityadmin.types.record_format
 
-        out["type"] = capo_observabilityadmin.types.record_format.deserialize_json(
+        out["type"] = capo_observabilityadmin.types.record_format._deserialize_json(
             data["Type"]
         )
     return out

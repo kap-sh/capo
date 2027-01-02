@@ -19,7 +19,7 @@ class UpdateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateResult:
     out: UpdateResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdateAvailable") is not None:
         out["update_available"] = data["UpdateAvailable"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateResult:
+def _deserialize_cbor(data: dict) -> UpdateResult:
     out: UpdateResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdateAvailable") is not None:
         out["update_available"] = data["UpdateAvailable"]

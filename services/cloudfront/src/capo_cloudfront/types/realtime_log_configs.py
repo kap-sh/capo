@@ -29,7 +29,7 @@ class RealtimeLogConfigs(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RealtimeLogConfigs:
+def _deserialize_xml(el: Element) -> RealtimeLogConfigs:
     out: RealtimeLogConfigs = {}  # type: ignore[typeddict-item]
     child_max_items = el.find("MaxItems")
     if child_max_items is not None:
@@ -40,7 +40,7 @@ def deserialize_xml(el: Element) -> RealtimeLogConfigs:
     if child_items is not None:
         import capo_cloudfront.types.realtime_log_config_list
 
-        out["items"] = capo_cloudfront.types.realtime_log_config_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.realtime_log_config_list._deserialize_xml(
             child_items
         )
     child_is_truncated = el.find("IsTruncated")

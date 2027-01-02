@@ -11,20 +11,20 @@ CustomClaimValidationsType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomClaimValidationsType) -> list:
+def _serialize_json(value: CustomClaimValidationsType) -> list:
     import capo_agent_registry_control.types.custom_claim_validation_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_agent_registry_control.types.custom_claim_validation_type.serialize_json(
+            capo_agent_registry_control.types.custom_claim_validation_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> CustomClaimValidationsType:
+def _deserialize_json(data: list) -> CustomClaimValidationsType:
     import capo_agent_registry_control.types.custom_claim_validation_type
 
     out: CustomClaimValidationsType = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> CustomClaimValidationsType:
         if item is None:
             continue
         out.append(
-            capo_agent_registry_control.types.custom_claim_validation_type.deserialize_json(
+            capo_agent_registry_control.types.custom_claim_validation_type._deserialize_json(
                 item
             )
         )

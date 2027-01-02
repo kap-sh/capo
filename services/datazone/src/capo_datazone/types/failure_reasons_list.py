@@ -9,12 +9,12 @@ FailureReasonsList: TypeAlias = list["capo_datazone.types.failure_reason.Failure
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailureReasonsList:
+def _deserialize_json(data: list) -> FailureReasonsList:
     import capo_datazone.types.failure_reason
 
     out: FailureReasonsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.failure_reason.deserialize_json(item))
+        out.append(capo_datazone.types.failure_reason._deserialize_json(item))
     return out

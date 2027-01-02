@@ -8,6 +8,6 @@ class DeleteTimelineEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTimelineEventOutput:
+def _deserialize_json(data: dict) -> DeleteTimelineEventOutput:
     out: DeleteTimelineEventOutput = {}  # type: ignore[typeddict-item]
     return out

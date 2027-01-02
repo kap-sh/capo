@@ -39,7 +39,7 @@ class AgentPreview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentPreview:
+def _deserialize_aws_json_1_1(data: dict) -> AgentPreview:
     out: AgentPreview = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:
         out["hostname"] = data["hostname"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentPreview:
         import capo_inspector.types.agent_health
 
         out["agent_health"] = (
-            capo_inspector.types.agent_health.deserialize_aws_json_1_1(
+            capo_inspector.types.agent_health._deserialize_aws_json_1_1(
                 data["agentHealth"]
             )
         )

@@ -20,7 +20,7 @@ class UpdateRuleSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRuleSetRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRuleSetRequest) -> dict:
     out: dict = {}
     out["RuleSetId"] = value["rule_set_id"]
     if "rule_set_name" in value:
@@ -28,14 +28,14 @@ def serialize_aws_json_1_0(value: UpdateRuleSetRequest) -> dict:
     if "rules" in value:
         import capo_mailmanager.types.rules
 
-        out["Rules"] = capo_mailmanager.types.rules.serialize_aws_json_1_0(
+        out["Rules"] = capo_mailmanager.types.rules._serialize_aws_json_1_0(
             value["rules"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRuleSetRequest) -> dict:
+def _serialize_cbor(value: UpdateRuleSetRequest) -> dict:
     out: dict = {}
     out["RuleSetId"] = value["rule_set_id"]
     if "rule_set_name" in value:
@@ -43,14 +43,14 @@ def serialize_cbor(value: UpdateRuleSetRequest) -> dict:
     if "rules" in value:
         import capo_mailmanager.types.rules
 
-        out["Rules"] = capo_mailmanager.types.rules.serialize_cbor(value["rules"])
+        out["Rules"] = capo_mailmanager.types.rules._serialize_cbor(value["rules"])
     return out
 
 
-def redact_sensitive(value: UpdateRuleSetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRuleSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rules" in value:
         import capo_mailmanager.types.rules
 
-        out["rules"] = capo_mailmanager.types.rules.redact_sensitive(value["rules"])
+        out["rules"] = capo_mailmanager.types.rules._redact_sensitive(value["rules"])
     return out

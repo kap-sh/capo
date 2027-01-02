@@ -17,13 +17,13 @@ class UpdateConnectionsBillingModeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateConnectionsBillingModeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateConnectionsBillingModeResponse:
     out: UpdateConnectionsBillingModeResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingMode") is not None:
         import capo_direct_connect.types.billing_mode
 
         out["billing_mode"] = (
-            capo_direct_connect.types.billing_mode.deserialize_aws_json_1_1(
+            capo_direct_connect.types.billing_mode._deserialize_aws_json_1_1(
                 data["billingMode"]
             )
         )
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateConnectionsBillingModeResponse
         import capo_direct_connect.types.connection_list
 
         out["connections"] = (
-            capo_direct_connect.types.connection_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.connection_list._deserialize_aws_json_1_1(
                 data["connections"]
             )
         )
@@ -39,18 +39,20 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateConnectionsBillingModeResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateConnectionsBillingModeResponse:
+def _deserialize_cbor(data: dict) -> UpdateConnectionsBillingModeResponse:
     out: UpdateConnectionsBillingModeResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingMode") is not None:
         import capo_direct_connect.types.billing_mode
 
-        out["billing_mode"] = capo_direct_connect.types.billing_mode.deserialize_cbor(
+        out["billing_mode"] = capo_direct_connect.types.billing_mode._deserialize_cbor(
             data["billingMode"]
         )
     if data.get("connections") is not None:
         import capo_direct_connect.types.connection_list
 
-        out["connections"] = capo_direct_connect.types.connection_list.deserialize_cbor(
-            data["connections"]
+        out["connections"] = (
+            capo_direct_connect.types.connection_list._deserialize_cbor(
+                data["connections"]
+            )
         )
     return out

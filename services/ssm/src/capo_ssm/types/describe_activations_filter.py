@@ -19,20 +19,20 @@ class DescribeActivationsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeActivationsFilter) -> dict:
+def _serialize_aws_json_1_1(value: DescribeActivationsFilter) -> dict:
     out: dict = {}
     if "filter_key" in value:
         import capo_ssm.types.describe_activations_filter_keys
 
         out["FilterKey"] = (
-            capo_ssm.types.describe_activations_filter_keys.serialize_aws_json_1_1(
+            capo_ssm.types.describe_activations_filter_keys._serialize_aws_json_1_1(
                 value["filter_key"]
             )
         )
     if "filter_values" in value:
         import capo_ssm.types.string_list
 
-        out["FilterValues"] = capo_ssm.types.string_list.serialize_aws_json_1_1(
+        out["FilterValues"] = capo_ssm.types.string_list._serialize_aws_json_1_1(
             value["filter_values"]
         )
     return out

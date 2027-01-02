@@ -19,13 +19,13 @@ class GetContainerLogResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContainerLogResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetContainerLogResult:
     out: GetContainerLogResult = {}  # type: ignore[typeddict-item]
     if data.get("logEvents") is not None:
         import capo_lightsail.types.container_service_log_event_list
 
         out["log_events"] = (
-            capo_lightsail.types.container_service_log_event_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_log_event_list._deserialize_aws_json_1_1(
                 data["logEvents"]
             )
         )

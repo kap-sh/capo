@@ -17,12 +17,12 @@ class UsagePlans(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsagePlans:
+def _deserialize_json(data: dict) -> UsagePlans:
     out: UsagePlans = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_usage_plan
 
-        out["items"] = capo_api_gateway.types.list_of_usage_plan.deserialize_json(
+        out["items"] = capo_api_gateway.types.list_of_usage_plan._deserialize_json(
             data["item"]
         )
     if data.get("position") is not None:

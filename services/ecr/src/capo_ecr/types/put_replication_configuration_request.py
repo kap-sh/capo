@@ -16,12 +16,12 @@ class PutReplicationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutReplicationConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutReplicationConfigurationRequest) -> dict:
     out: dict = {}
     import capo_ecr.types.replication_configuration
 
     out["replicationConfiguration"] = (
-        capo_ecr.types.replication_configuration.serialize_aws_json_1_1(
+        capo_ecr.types.replication_configuration._serialize_aws_json_1_1(
             value["replication_configuration"]
         )
     )

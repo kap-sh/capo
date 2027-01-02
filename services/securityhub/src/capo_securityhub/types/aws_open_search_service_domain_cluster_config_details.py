@@ -39,7 +39,7 @@ class AwsOpenSearchServiceDomainClusterConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsOpenSearchServiceDomainClusterConfigDetails) -> dict:
+def _serialize_json(value: AwsOpenSearchServiceDomainClusterConfigDetails) -> dict:
     out: dict = {}
     if "instance_count" in value:
         out["InstanceCount"] = value["instance_count"]
@@ -53,7 +53,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainClusterConfigDetails) -> dic
         import capo_securityhub.types.aws_open_search_service_domain_cluster_config_zone_awareness_config_details
 
         out["ZoneAwarenessConfig"] = (
-            capo_securityhub.types.aws_open_search_service_domain_cluster_config_zone_awareness_config_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_cluster_config_zone_awareness_config_details._serialize_json(
                 value["zone_awareness_config"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainClusterConfigDetails) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainClusterConfigDetails:
+def _deserialize_json(data: dict) -> AwsOpenSearchServiceDomainClusterConfigDetails:
     out: AwsOpenSearchServiceDomainClusterConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceCount") is not None:
         out["instance_count"] = data["InstanceCount"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainClusterConfigDetai
         import capo_securityhub.types.aws_open_search_service_domain_cluster_config_zone_awareness_config_details
 
         out["zone_awareness_config"] = (
-            capo_securityhub.types.aws_open_search_service_domain_cluster_config_zone_awareness_config_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_cluster_config_zone_awareness_config_details._deserialize_json(
                 data["ZoneAwarenessConfig"]
             )
         )

@@ -11,7 +11,7 @@ BatchStartRecommendationsErrorEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchStartRecommendationsErrorEntryList:
+def _deserialize_aws_json_1_1(data: list) -> BatchStartRecommendationsErrorEntryList:
     import capo_database_migration_service.types.batch_start_recommendations_error_entry
 
     out: BatchStartRecommendationsErrorEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchStartRecommendationsErrorEntryL
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.batch_start_recommendations_error_entry.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.batch_start_recommendations_error_entry._deserialize_aws_json_1_1(
                 item
             )
         )

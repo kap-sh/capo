@@ -25,19 +25,19 @@ class CreateConfiguredTableAssociationAnalysisRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredTableAssociationAnalysisRuleInput) -> dict:
+def _serialize_json(value: CreateConfiguredTableAssociationAnalysisRuleInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.configured_table_association_analysis_rule_type
 
     out["analysisRuleType"] = (
-        capo_cleanrooms.types.configured_table_association_analysis_rule_type.serialize_json(
+        capo_cleanrooms.types.configured_table_association_analysis_rule_type._serialize_json(
             value["analysis_rule_type"]
         )
     )
     import capo_cleanrooms.types.configured_table_association_analysis_rule_policy
 
     out["analysisRulePolicy"] = (
-        capo_cleanrooms.types.configured_table_association_analysis_rule_policy.serialize_json(
+        capo_cleanrooms.types.configured_table_association_analysis_rule_policy._serialize_json(
             value["analysis_rule_policy"]
         )
     )

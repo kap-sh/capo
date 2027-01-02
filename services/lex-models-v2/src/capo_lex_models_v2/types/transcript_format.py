@@ -6,9 +6,9 @@ TranscriptFormat: TypeAlias = Literal["Lex",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptFormat) -> str:
+def _serialize_json(value: TranscriptFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TranscriptFormat:
+def _deserialize_json(data: str) -> TranscriptFormat:
     return cast(TranscriptFormat, data)

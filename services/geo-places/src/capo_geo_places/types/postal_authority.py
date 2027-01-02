@@ -6,5 +6,5 @@ PostalAuthority: TypeAlias = Literal["Usps",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PostalAuthority:
+def _deserialize_json(data: str) -> PostalAuthority:
     return cast(PostalAuthority, data)

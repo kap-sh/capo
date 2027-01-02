@@ -30,21 +30,21 @@ class ComputeAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeAttributes:
+def _deserialize_json(data: dict) -> ComputeAttributes:
     out: ComputeAttributes = {}  # type: ignore[typeddict-item]
     if data.get("HostId") is not None:
         out["host_id"] = data["HostId"]
     if data.get("State") is not None:
         import capo_outposts.types.compute_asset_state
 
-        out["state"] = capo_outposts.types.compute_asset_state.deserialize_json(
+        out["state"] = capo_outposts.types.compute_asset_state._deserialize_json(
             data["State"]
         )
     if data.get("InstanceFamilies") is not None:
         import capo_outposts.types.instance_families
 
         out["instance_families"] = (
-            capo_outposts.types.instance_families.deserialize_json(
+            capo_outposts.types.instance_families._deserialize_json(
                 data["InstanceFamilies"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ComputeAttributes:
         import capo_outposts.types.asset_instance_capacity_list
 
         out["instance_type_capacities"] = (
-            capo_outposts.types.asset_instance_capacity_list.deserialize_json(
+            capo_outposts.types.asset_instance_capacity_list._deserialize_json(
                 data["InstanceTypeCapacities"]
             )
         )

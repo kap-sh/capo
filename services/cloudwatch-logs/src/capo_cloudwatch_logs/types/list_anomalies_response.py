@@ -16,13 +16,13 @@ class ListAnomaliesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAnomaliesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAnomaliesResponse:
     out: ListAnomaliesResponse = {}  # type: ignore[typeddict-item]
     if data.get("anomalies") is not None:
         import capo_cloudwatch_logs.types.anomalies
 
         out["anomalies"] = (
-            capo_cloudwatch_logs.types.anomalies.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.anomalies._deserialize_aws_json_1_1(
                 data["anomalies"]
             )
         )

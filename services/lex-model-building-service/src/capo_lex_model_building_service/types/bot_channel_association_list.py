@@ -11,7 +11,7 @@ BotChannelAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BotChannelAssociationList:
+def _deserialize_json(data: list) -> BotChannelAssociationList:
     import capo_lex_model_building_service.types.bot_channel_association
 
     out: BotChannelAssociationList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> BotChannelAssociationList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.bot_channel_association.deserialize_json(
+            capo_lex_model_building_service.types.bot_channel_association._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BotChannelAssociationList) -> list[Any]:
+def _redact_sensitive(value: BotChannelAssociationList) -> list[Any]:
     import capo_lex_model_building_service.types.bot_channel_association
 
     return [
-        capo_lex_model_building_service.types.bot_channel_association.redact_sensitive(
+        capo_lex_model_building_service.types.bot_channel_association._redact_sensitive(
             item
         )
         for item in value

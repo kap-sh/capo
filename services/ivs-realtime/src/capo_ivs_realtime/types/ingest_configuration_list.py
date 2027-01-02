@@ -11,7 +11,7 @@ IngestConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IngestConfigurationList:
+def _deserialize_json(data: list) -> IngestConfigurationList:
     import capo_ivs_realtime.types.ingest_configuration_summary
 
     out: IngestConfigurationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IngestConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_ivs_realtime.types.ingest_configuration_summary.deserialize_json(item)
+            capo_ivs_realtime.types.ingest_configuration_summary._deserialize_json(item)
         )
     return out

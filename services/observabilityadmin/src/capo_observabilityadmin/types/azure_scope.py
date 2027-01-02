@@ -36,27 +36,29 @@ class AzureScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureScope) -> dict:
+def _serialize_json(value: AzureScope) -> dict:
     out: dict = {}
     if "subscriptions" in value:
         import capo_observabilityadmin.types.azure_subscription_scope
 
         out["Subscriptions"] = (
-            capo_observabilityadmin.types.azure_subscription_scope.serialize_json(
+            capo_observabilityadmin.types.azure_subscription_scope._serialize_json(
                 value["subscriptions"]
             )
         )
     if "regions" in value:
         import capo_observabilityadmin.types.azure_region_list
 
-        out["Regions"] = capo_observabilityadmin.types.azure_region_list.serialize_json(
-            value["regions"]
+        out["Regions"] = (
+            capo_observabilityadmin.types.azure_region_list._serialize_json(
+                value["regions"]
+            )
         )
     if "resource_types" in value:
         import capo_observabilityadmin.types.azure_resource_type_list
 
         out["ResourceTypes"] = (
-            capo_observabilityadmin.types.azure_resource_type_list.serialize_json(
+            capo_observabilityadmin.types.azure_resource_type_list._serialize_json(
                 value["resource_types"]
             )
         )
@@ -64,7 +66,7 @@ def serialize_json(value: AzureScope) -> dict:
         import capo_observabilityadmin.types.tag_filter_list
 
         out["TagFilters"] = (
-            capo_observabilityadmin.types.tag_filter_list.serialize_json(
+            capo_observabilityadmin.types.tag_filter_list._serialize_json(
                 value["tag_filters"]
             )
         )
@@ -72,20 +74,20 @@ def serialize_json(value: AzureScope) -> dict:
         import capo_observabilityadmin.types.azure_resource_id_scope_list
 
         out["Resources"] = (
-            capo_observabilityadmin.types.azure_resource_id_scope_list.serialize_json(
+            capo_observabilityadmin.types.azure_resource_id_scope_list._serialize_json(
                 value["resources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AzureScope:
+def _deserialize_json(data: dict) -> AzureScope:
     out: AzureScope = {}  # type: ignore[typeddict-item]
     if data.get("Subscriptions") is not None:
         import capo_observabilityadmin.types.azure_subscription_scope
 
         out["subscriptions"] = (
-            capo_observabilityadmin.types.azure_subscription_scope.deserialize_json(
+            capo_observabilityadmin.types.azure_subscription_scope._deserialize_json(
                 data["Subscriptions"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> AzureScope:
         import capo_observabilityadmin.types.azure_region_list
 
         out["regions"] = (
-            capo_observabilityadmin.types.azure_region_list.deserialize_json(
+            capo_observabilityadmin.types.azure_region_list._deserialize_json(
                 data["Regions"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> AzureScope:
         import capo_observabilityadmin.types.azure_resource_type_list
 
         out["resource_types"] = (
-            capo_observabilityadmin.types.azure_resource_type_list.deserialize_json(
+            capo_observabilityadmin.types.azure_resource_type_list._deserialize_json(
                 data["ResourceTypes"]
             )
         )
@@ -109,7 +111,7 @@ def deserialize_json(data: dict) -> AzureScope:
         import capo_observabilityadmin.types.tag_filter_list
 
         out["tag_filters"] = (
-            capo_observabilityadmin.types.tag_filter_list.deserialize_json(
+            capo_observabilityadmin.types.tag_filter_list._deserialize_json(
                 data["TagFilters"]
             )
         )
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> AzureScope:
         import capo_observabilityadmin.types.azure_resource_id_scope_list
 
         out["resources"] = (
-            capo_observabilityadmin.types.azure_resource_id_scope_list.deserialize_json(
+            capo_observabilityadmin.types.azure_resource_id_scope_list._deserialize_json(
                 data["Resources"]
             )
         )

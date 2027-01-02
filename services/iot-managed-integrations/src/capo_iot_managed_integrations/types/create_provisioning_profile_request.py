@@ -39,12 +39,12 @@ class CreateProvisioningProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningProfileRequest) -> dict:
+def _serialize_json(value: CreateProvisioningProfileRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.provisioning_type
 
     out["ProvisioningType"] = (
-        capo_iot_managed_integrations.types.provisioning_type.serialize_json(
+        capo_iot_managed_integrations.types.provisioning_type._serialize_json(
             value["provisioning_type"]
         )
     )
@@ -59,13 +59,13 @@ def serialize_json(value: CreateProvisioningProfileRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateProvisioningProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProvisioningProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ca_certificate" in value:
         out["ca_certificate"] = "*** Sensitive Data Redacted ***"

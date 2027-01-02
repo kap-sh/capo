@@ -29,7 +29,7 @@ class GatewayApiKeyCredentialProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayApiKeyCredentialProvider) -> dict:
+def _serialize_json(value: GatewayApiKeyCredentialProvider) -> dict:
     out: dict = {}
     out["providerArn"] = value["provider_arn"]
     if "credential_parameter_name" in value:
@@ -40,14 +40,14 @@ def serialize_json(value: GatewayApiKeyCredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.api_key_credential_location
 
         out["credentialLocation"] = (
-            capo_bedrock_agentcore_control.types.api_key_credential_location.serialize_json(
+            capo_bedrock_agentcore_control.types.api_key_credential_location._serialize_json(
                 value["credential_location"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GatewayApiKeyCredentialProvider:
+def _deserialize_json(data: dict) -> GatewayApiKeyCredentialProvider:
     out: GatewayApiKeyCredentialProvider = {}  # type: ignore[typeddict-item]
     if data.get("providerArn") is not None:
         out["provider_arn"] = data["providerArn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GatewayApiKeyCredentialProvider:
         import capo_bedrock_agentcore_control.types.api_key_credential_location
 
         out["credential_location"] = (
-            capo_bedrock_agentcore_control.types.api_key_credential_location.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_key_credential_location._deserialize_json(
                 data["credentialLocation"]
             )
         )

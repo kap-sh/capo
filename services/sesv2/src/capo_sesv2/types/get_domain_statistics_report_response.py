@@ -19,12 +19,12 @@ class GetDomainStatisticsReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainStatisticsReportResponse:
+def _deserialize_json(data: dict) -> GetDomainStatisticsReportResponse:
     out: GetDomainStatisticsReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("OverallVolume") is not None:
         import capo_sesv2.types.overall_volume
 
-        out["overall_volume"] = capo_sesv2.types.overall_volume.deserialize_json(
+        out["overall_volume"] = capo_sesv2.types.overall_volume._deserialize_json(
             data["OverallVolume"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GetDomainStatisticsReportResponse:
     if data.get("DailyVolumes") is not None:
         import capo_sesv2.types.daily_volumes
 
-        out["daily_volumes"] = capo_sesv2.types.daily_volumes.deserialize_json(
+        out["daily_volumes"] = capo_sesv2.types.daily_volumes._deserialize_json(
             data["DailyVolumes"]
         )
     else:

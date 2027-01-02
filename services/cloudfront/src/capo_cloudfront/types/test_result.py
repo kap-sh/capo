@@ -35,14 +35,14 @@ class TestResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TestResult:
+def _deserialize_xml(el: Element) -> TestResult:
     out: TestResult = {}  # type: ignore[typeddict-item]
     child_function_summary = el.find("FunctionSummary")
     if child_function_summary is not None:
         import capo_cloudfront.types.function_summary
 
         out["function_summary"] = (
-            capo_cloudfront.types.function_summary.deserialize_xml(
+            capo_cloudfront.types.function_summary._deserialize_xml(
                 child_function_summary
             )
         )
@@ -54,7 +54,7 @@ def deserialize_xml(el: Element) -> TestResult:
         import capo_cloudfront.types.function_execution_log_list
 
         out["function_execution_logs"] = (
-            capo_cloudfront.types.function_execution_log_list.deserialize_xml(
+            capo_cloudfront.types.function_execution_log_list._deserialize_xml(
                 child_function_execution_logs
             )
         )
@@ -67,7 +67,7 @@ def deserialize_xml(el: Element) -> TestResult:
     return out
 
 
-def redact_sensitive(value: TestResult) -> dict[str, Any]:
+def _redact_sensitive(value: TestResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "function_execution_logs" in value:
         out["function_execution_logs"] = "*** Sensitive Data Redacted ***"

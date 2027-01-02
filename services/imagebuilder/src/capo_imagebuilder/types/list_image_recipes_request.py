@@ -25,16 +25,16 @@ class ListImageRecipesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImageRecipesRequest) -> dict:
+def _serialize_json(value: ListImageRecipesRequest) -> dict:
     out: dict = {}
     if "owner" in value:
         import capo_imagebuilder.types.ownership
 
-        out["owner"] = capo_imagebuilder.types.ownership.serialize_json(value["owner"])
+        out["owner"] = capo_imagebuilder.types.ownership._serialize_json(value["owner"])
     if "filters" in value:
         import capo_imagebuilder.types.filter_list
 
-        out["filters"] = capo_imagebuilder.types.filter_list.serialize_json(
+        out["filters"] = capo_imagebuilder.types.filter_list._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

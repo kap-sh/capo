@@ -27,7 +27,7 @@ class UpdateRouteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRouteRequest) -> dict:
+def _serialize_json(value: UpdateRouteRequest) -> dict:
     out: dict = {}
     out["ActivationState"] = value["activation_state"]
     return out

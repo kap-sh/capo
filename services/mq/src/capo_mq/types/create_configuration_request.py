@@ -27,20 +27,20 @@ class CreateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationRequest) -> dict:
+def _serialize_json(value: CreateConfigurationRequest) -> dict:
     out: dict = {}
     if "authentication_strategy" in value:
         import capo_mq.types.authentication_strategy
 
         out["authenticationStrategy"] = (
-            capo_mq.types.authentication_strategy.serialize_json(
+            capo_mq.types.authentication_strategy._serialize_json(
                 value["authentication_strategy"]
             )
         )
     if "engine_type" in value:
         import capo_mq.types.engine_type
 
-        out["engineType"] = capo_mq.types.engine_type.serialize_json(
+        out["engineType"] = capo_mq.types.engine_type._serialize_json(
             value["engine_type"]
         )
     if "engine_version" in value:
@@ -50,5 +50,5 @@ def serialize_json(value: CreateConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_mq.types.__map_of__string
 
-        out["tags"] = capo_mq.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_mq.types.__map_of__string._serialize_json(value["tags"])
     return out

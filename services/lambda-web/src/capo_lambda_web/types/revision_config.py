@@ -23,7 +23,7 @@ class RevisionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionConfig) -> dict:
+def _serialize_json(value: RevisionConfig) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -31,23 +31,23 @@ def serialize_json(value: RevisionConfig) -> dict:
         out["kmsKeyArn"] = value["kms_key_arn"]
     import capo_lambda_web.types.build_config
 
-    out["buildConfig"] = capo_lambda_web.types.build_config.serialize_json(
+    out["buildConfig"] = capo_lambda_web.types.build_config._serialize_json(
         value["build_config"]
     )
     import capo_lambda_web.types.service_config
 
-    out["serviceConfig"] = capo_lambda_web.types.service_config.serialize_json(
+    out["serviceConfig"] = capo_lambda_web.types.service_config._serialize_json(
         value["service_config"]
     )
     return out
 
 
-def redact_sensitive(value: RevisionConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RevisionConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_config" in value:
         import capo_lambda_web.types.service_config
 
-        out["service_config"] = capo_lambda_web.types.service_config.redact_sensitive(
+        out["service_config"] = capo_lambda_web.types.service_config._redact_sensitive(
             value["service_config"]
         )
     return out

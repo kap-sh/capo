@@ -23,7 +23,7 @@ class ApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationResponse:
+def _deserialize_json(data: dict) -> ApplicationResponse:
     out: ApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ApplicationResponse:
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     if data.get("CreationDate") is not None:
         out["creation_date"] = data["CreationDate"]
     return out

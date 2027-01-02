@@ -13,12 +13,12 @@ VolumeToConversionMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VolumeToConversionMap:
+def _deserialize_json(data: dict) -> VolumeToConversionMap:
     out: VolumeToConversionMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_drs.types.conversion_map
 
-        out[key] = capo_drs.types.conversion_map.deserialize_json(value)
+        out[key] = capo_drs.types.conversion_map._deserialize_json(value)
     return out

@@ -37,13 +37,15 @@ class GetAccountDataRetentionStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
+def _deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
     out: GetAccountDataRetentionStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:
         import capo_bedrock.types.data_retention_storage_scope
 
-        out["scope"] = capo_bedrock.types.data_retention_storage_scope.deserialize_json(
-            data["scope"]
+        out["scope"] = (
+            capo_bedrock.types.data_retention_storage_scope._deserialize_json(
+                data["scope"]
+            )
         )
     else:
         import typing
@@ -56,7 +58,7 @@ def deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
         import capo_bedrock.types.data_retention_storage_model_provider
 
         out["model_provider"] = (
-            capo_bedrock.types.data_retention_storage_model_provider.deserialize_json(
+            capo_bedrock.types.data_retention_storage_model_provider._deserialize_json(
                 data["modelProvider"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
         import capo_bedrock.types.data_retention_storage_destination
 
         out["storage_destination"] = (
-            capo_bedrock.types.data_retention_storage_destination.deserialize_json(
+            capo_bedrock.types.data_retention_storage_destination._deserialize_json(
                 data["storageDestination"]
             )
         )
@@ -86,14 +88,14 @@ def deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
         import capo_bedrock.types.data_retention_storage_configuration
 
         out["storage_configuration"] = (
-            capo_bedrock.types.data_retention_storage_configuration.deserialize_json(
+            capo_bedrock.types.data_retention_storage_configuration._deserialize_json(
                 data["storageConfiguration"]
             )
         )
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
         import capo_bedrock.types.data_retention_storage_resource_status
 
         out["kms_key_status"] = (
-            capo_bedrock.types.data_retention_storage_resource_status.deserialize_json(
+            capo_bedrock.types.data_retention_storage_resource_status._deserialize_json(
                 data["kmsKeyStatus"]
             )
         )
@@ -112,7 +114,7 @@ def deserialize_json(data: dict) -> GetAccountDataRetentionStorageResponse:
         import capo_bedrock.types.data_retention_storage_resource_status
 
         out["s3_bucket_status"] = (
-            capo_bedrock.types.data_retention_storage_resource_status.deserialize_json(
+            capo_bedrock.types.data_retention_storage_resource_status._deserialize_json(
                 data["s3BucketStatus"]
             )
         )

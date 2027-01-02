@@ -8,6 +8,6 @@ class UpdateLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLayoutResponse:
+def _deserialize_json(data: dict) -> UpdateLayoutResponse:
     out: UpdateLayoutResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,7 +17,7 @@ class PutEmailIdentityFeedbackAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEmailIdentityFeedbackAttributesRequest) -> dict:
+def _serialize_json(value: PutEmailIdentityFeedbackAttributesRequest) -> dict:
     out: dict = {}
     if "email_forwarding_enabled" in value:
         out["EmailForwardingEnabled"] = value["email_forwarding_enabled"]

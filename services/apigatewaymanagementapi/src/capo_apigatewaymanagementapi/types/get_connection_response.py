@@ -22,27 +22,27 @@ class GetConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectionResponse:
+def _deserialize_json(data: dict) -> GetConnectionResponse:
     out: GetConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectedAt") is not None:
         import capo_apigatewaymanagementapi.types.__timestamp_iso8601
 
         out["connected_at"] = (
-            capo_apigatewaymanagementapi.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewaymanagementapi.types.__timestamp_iso8601._deserialize_json(
                 data["connectedAt"]
             )
         )
     if data.get("identity") is not None:
         import capo_apigatewaymanagementapi.types.identity
 
-        out["identity"] = capo_apigatewaymanagementapi.types.identity.deserialize_json(
+        out["identity"] = capo_apigatewaymanagementapi.types.identity._deserialize_json(
             data["identity"]
         )
     if data.get("lastActiveAt") is not None:
         import capo_apigatewaymanagementapi.types.__timestamp_iso8601
 
         out["last_active_at"] = (
-            capo_apigatewaymanagementapi.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewaymanagementapi.types.__timestamp_iso8601._deserialize_json(
                 data["lastActiveAt"]
             )
         )

@@ -45,7 +45,7 @@ class UpdateLicenseAssetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLicenseAssetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLicenseAssetGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -55,14 +55,14 @@ def serialize_aws_json_1_1(value: UpdateLicenseAssetGroupRequest) -> dict:
         import capo_license_manager.types.license_asset_group_configuration_list
 
         out["LicenseAssetGroupConfigurations"] = (
-            capo_license_manager.types.license_asset_group_configuration_list.serialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_configuration_list._serialize_aws_json_1_1(
                 value["license_asset_group_configurations"]
             )
         )
     import capo_license_manager.types.license_asset_ruleset_arn_list
 
     out["AssociatedLicenseAssetRulesetARNs"] = (
-        capo_license_manager.types.license_asset_ruleset_arn_list.serialize_aws_json_1_1(
+        capo_license_manager.types.license_asset_ruleset_arn_list._serialize_aws_json_1_1(
             value["associated_license_asset_ruleset_ar_ns"]
         )
     )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: UpdateLicenseAssetGroupRequest) -> dict:
         import capo_license_manager.types.license_asset_group_property_list
 
         out["Properties"] = (
-            capo_license_manager.types.license_asset_group_property_list.serialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_property_list._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: UpdateLicenseAssetGroupRequest) -> dict:
         import capo_license_manager.types.license_asset_group_status
 
         out["Status"] = (
-            capo_license_manager.types.license_asset_group_status.serialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )

@@ -19,14 +19,14 @@ class ListCalculationExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCalculationExecutionsResponse:
+def _deserialize_json(data: dict) -> ListCalculationExecutionsResponse:
     out: ListCalculationExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Calculations") is not None:
         import capo_athena.types.calculations_list
 
-        out["calculations"] = capo_athena.types.calculations_list.deserialize_json(
+        out["calculations"] = capo_athena.types.calculations_list._deserialize_json(
             data["Calculations"]
         )
     return out

@@ -10,9 +10,9 @@ PartialResultsStability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartialResultsStability) -> str:
+def _serialize_json(value: PartialResultsStability) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PartialResultsStability:
+def _deserialize_json(data: str) -> PartialResultsStability:
     return cast(PartialResultsStability, data)

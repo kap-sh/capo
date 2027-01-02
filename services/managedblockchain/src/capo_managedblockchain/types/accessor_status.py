@@ -10,5 +10,5 @@ AccessorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AccessorStatus:
+def _deserialize_json(data: str) -> AccessorStatus:
     return cast(AccessorStatus, data)

@@ -14,7 +14,7 @@ class CreatePackageImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePackageImportJobResponse:
+def _deserialize_json(data: dict) -> CreatePackageImportJobResponse:
     out: CreatePackageImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]

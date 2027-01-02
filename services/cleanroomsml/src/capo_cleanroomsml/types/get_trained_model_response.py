@@ -99,7 +99,7 @@ class GetTrainedModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrainedModelResponse:
+def _deserialize_json(data: dict) -> GetTrainedModelResponse:
     out: GetTrainedModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipIdentifier") is not None:
         out["membership_identifier"] = data["membershipIdentifier"]
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
         import capo_cleanroomsml.types.incremental_training_data_channels_output
 
         out["incremental_training_data_channels"] = (
-            capo_cleanroomsml.types.incremental_training_data_channels_output.deserialize_json(
+            capo_cleanroomsml.types.incremental_training_data_channels_output._deserialize_json(
                 data["incrementalTrainingDataChannels"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
     if data.get("status") is not None:
         import capo_cleanroomsml.types.trained_model_status
 
-        out["status"] = capo_cleanroomsml.types.trained_model_status.deserialize_json(
+        out["status"] = capo_cleanroomsml.types.trained_model_status._deserialize_json(
             data["status"]
         )
     else:
@@ -144,8 +144,10 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("configuredModelAlgorithmAssociationArn") is not None:
         out["configured_model_algorithm_association_arn"] = data[
@@ -157,7 +159,7 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
         import capo_cleanroomsml.types.resource_config
 
         out["resource_config"] = (
-            capo_cleanroomsml.types.resource_config.deserialize_json(
+            capo_cleanroomsml.types.resource_config._deserialize_json(
                 data["resourceConfig"]
             )
         )
@@ -165,7 +167,7 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
         import capo_cleanroomsml.types.training_input_mode
 
         out["training_input_mode"] = (
-            capo_cleanroomsml.types.training_input_mode.deserialize_json(
+            capo_cleanroomsml.types.training_input_mode._deserialize_json(
                 data["trainingInputMode"]
             )
         )
@@ -173,22 +175,24 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
         import capo_cleanroomsml.types.stopping_condition
 
         out["stopping_condition"] = (
-            capo_cleanroomsml.types.stopping_condition.deserialize_json(
+            capo_cleanroomsml.types.stopping_condition._deserialize_json(
                 data["stoppingCondition"]
             )
         )
     if data.get("metricsStatus") is not None:
         import capo_cleanroomsml.types.metrics_status
 
-        out["metrics_status"] = capo_cleanroomsml.types.metrics_status.deserialize_json(
-            data["metricsStatus"]
+        out["metrics_status"] = (
+            capo_cleanroomsml.types.metrics_status._deserialize_json(
+                data["metricsStatus"]
+            )
         )
     if data.get("metricsStatusDetails") is not None:
         out["metrics_status_details"] = data["metricsStatusDetails"]
     if data.get("logsStatus") is not None:
         import capo_cleanroomsml.types.logs_status
 
-        out["logs_status"] = capo_cleanroomsml.types.logs_status.deserialize_json(
+        out["logs_status"] = capo_cleanroomsml.types.logs_status._deserialize_json(
             data["logsStatus"]
         )
     if data.get("logsStatusDetails") is not None:
@@ -227,14 +231,14 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
         import capo_cleanroomsml.types.hyper_parameters
 
         out["hyperparameters"] = (
-            capo_cleanroomsml.types.hyper_parameters.deserialize_json(
+            capo_cleanroomsml.types.hyper_parameters._deserialize_json(
                 data["hyperparameters"]
             )
         )
     if data.get("environment") is not None:
         import capo_cleanroomsml.types.environment
 
-        out["environment"] = capo_cleanroomsml.types.environment.deserialize_json(
+        out["environment"] = capo_cleanroomsml.types.environment._deserialize_json(
             data["environment"]
         )
     if data.get("kmsKeyArn") is not None:
@@ -242,12 +246,12 @@ def deserialize_json(data: dict) -> GetTrainedModelResponse:
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("dataChannels") is not None:
         import capo_cleanroomsml.types.model_training_data_channels
 
         out["data_channels"] = (
-            capo_cleanroomsml.types.model_training_data_channels.deserialize_json(
+            capo_cleanroomsml.types.model_training_data_channels._deserialize_json(
                 data["dataChannels"]
             )
         )

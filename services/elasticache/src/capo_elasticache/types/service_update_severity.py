@@ -13,9 +13,9 @@ ServiceUpdateSeverity: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ServiceUpdateSeverity:
+def _from_query_text(text: str) -> ServiceUpdateSeverity:
     return cast(ServiceUpdateSeverity, text)
 
 
-def deserialize_query(el: Element) -> ServiceUpdateSeverity:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ServiceUpdateSeverity:
+    return _from_query_text(el.text or "")

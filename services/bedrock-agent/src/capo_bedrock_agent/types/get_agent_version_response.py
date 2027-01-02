@@ -16,12 +16,12 @@ class GetAgentVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentVersionResponse:
+def _deserialize_json(data: dict) -> GetAgentVersionResponse:
     out: GetAgentVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentVersion") is not None:
         import capo_bedrock_agent.types.agent_version
 
-        out["agent_version"] = capo_bedrock_agent.types.agent_version.deserialize_json(
+        out["agent_version"] = capo_bedrock_agent.types.agent_version._deserialize_json(
             data["agentVersion"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetAgentVersionResponse:
     return out
 
 
-def redact_sensitive(value: GetAgentVersionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgentVersionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_version" in value:
         import capo_bedrock_agent.types.agent_version
 
-        out["agent_version"] = capo_bedrock_agent.types.agent_version.redact_sensitive(
+        out["agent_version"] = capo_bedrock_agent.types.agent_version._redact_sensitive(
             value["agent_version"]
         )
     return out

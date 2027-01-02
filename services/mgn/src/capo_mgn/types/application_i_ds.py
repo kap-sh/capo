@@ -9,5 +9,5 @@ ApplicationIDs: TypeAlias = list["capo_mgn.types.application_id.ApplicationID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationIDs) -> list:
+def _serialize_json(value: ApplicationIDs) -> list:
     return list(value)

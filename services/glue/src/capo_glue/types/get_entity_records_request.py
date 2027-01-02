@@ -42,7 +42,7 @@ class GetEntityRecordsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEntityRecordsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEntityRecordsRequest) -> dict:
     out: dict = {}
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: GetEntityRecordsRequest) -> dict:
         import capo_glue.types.connection_options
 
         out["ConnectionOptions"] = (
-            capo_glue.types.connection_options.serialize_aws_json_1_1(
+            capo_glue.types.connection_options._serialize_aws_json_1_1(
                 value["connection_options"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: GetEntityRecordsRequest) -> dict:
     if "selected_fields" in value:
         import capo_glue.types.selected_fields
 
-        out["SelectedFields"] = capo_glue.types.selected_fields.serialize_aws_json_1_1(
+        out["SelectedFields"] = capo_glue.types.selected_fields._serialize_aws_json_1_1(
             value["selected_fields"]
         )
     return out

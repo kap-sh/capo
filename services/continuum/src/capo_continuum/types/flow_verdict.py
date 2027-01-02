@@ -25,7 +25,7 @@ class FlowVerdict(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowVerdict:
+def _deserialize_json(data: dict) -> FlowVerdict:
     out: FlowVerdict = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:
         out["flow_id"] = data["flowId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> FlowVerdict:
     if data.get("verdict") is not None:
         import capo_continuum.types.flow_verdict_value
 
-        out["verdict"] = capo_continuum.types.flow_verdict_value.deserialize_json(
+        out["verdict"] = capo_continuum.types.flow_verdict_value._deserialize_json(
             data["verdict"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> FlowVerdict:
     if data.get("evidence") is not None:
         import capo_continuum.types.artifact_citations
 
-        out["evidence"] = capo_continuum.types.artifact_citations.deserialize_json(
+        out["evidence"] = capo_continuum.types.artifact_citations._deserialize_json(
             data["evidence"]
         )
     return out

@@ -20,7 +20,7 @@ class ResetDBClusterParameterGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResetDBClusterParameterGroupMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -43,6 +43,6 @@ def serialize_query(
     if "parameters" in value:
         import capo_neptune.types.parameters_list
 
-        capo_neptune.types.parameters_list.serialize_query(
+        capo_neptune.types.parameters_list._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )

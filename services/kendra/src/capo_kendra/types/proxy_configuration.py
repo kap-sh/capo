@@ -20,7 +20,7 @@ class ProxyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProxyConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ProxyConfiguration) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ProxyConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProxyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ProxyConfiguration:
     out: ProxyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

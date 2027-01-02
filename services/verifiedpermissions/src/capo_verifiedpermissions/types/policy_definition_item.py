@@ -28,12 +28,12 @@ PolicyDefinitionItem: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PolicyDefinitionItem:
+def _deserialize_aws_json_1_0(data: dict) -> PolicyDefinitionItem:
     if data.get("static") is not None:
         import capo_verifiedpermissions.types.static_policy_definition_item
 
         return {
-            "static": capo_verifiedpermissions.types.static_policy_definition_item.deserialize_aws_json_1_0(
+            "static": capo_verifiedpermissions.types.static_policy_definition_item._deserialize_aws_json_1_0(
                 data["static"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyDefinitionItem:
         import capo_verifiedpermissions.types.template_linked_policy_definition_item
 
         return {
-            "templateLinked": capo_verifiedpermissions.types.template_linked_policy_definition_item.deserialize_aws_json_1_0(
+            "templateLinked": capo_verifiedpermissions.types.template_linked_policy_definition_item._deserialize_aws_json_1_0(
                 data["templateLinked"]
             )
         }
@@ -54,13 +54,13 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyDefinitionItem:
         raise DeserializationError("PolicyDefinitionItem: no recognized variant key")
 
 
-def redact_sensitive(value: PolicyDefinitionItem) -> dict[str, Any]:
+def _redact_sensitive(value: PolicyDefinitionItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static" in value:
         import capo_verifiedpermissions.types.static_policy_definition_item
 
         out["static"] = (
-            capo_verifiedpermissions.types.static_policy_definition_item.redact_sensitive(
+            capo_verifiedpermissions.types.static_policy_definition_item._redact_sensitive(
                 value["static"]
             )
         )
@@ -68,7 +68,7 @@ def redact_sensitive(value: PolicyDefinitionItem) -> dict[str, Any]:
         import capo_verifiedpermissions.types.template_linked_policy_definition_item
 
         out["templateLinked"] = (
-            capo_verifiedpermissions.types.template_linked_policy_definition_item.redact_sensitive(
+            capo_verifiedpermissions.types.template_linked_policy_definition_item._redact_sensitive(
                 value["templateLinked"]
             )
         )

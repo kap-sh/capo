@@ -17,28 +17,30 @@ class LineItemGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LineItemGroup:
+def _deserialize_aws_json_1_1(data: dict) -> LineItemGroup:
     out: LineItemGroup = {}  # type: ignore[typeddict-item]
     if data.get("LineItemGroupIndex") is not None:
         out["line_item_group_index"] = data["LineItemGroupIndex"]
     if data.get("LineItems") is not None:
         import capo_textract.types.line_item_list
 
-        out["line_items"] = capo_textract.types.line_item_list.deserialize_aws_json_1_1(
-            data["LineItems"]
+        out["line_items"] = (
+            capo_textract.types.line_item_list._deserialize_aws_json_1_1(
+                data["LineItems"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LineItemGroup:
+def _deserialize_cbor(data: dict) -> LineItemGroup:
     out: LineItemGroup = {}  # type: ignore[typeddict-item]
     if data.get("LineItemGroupIndex") is not None:
         out["line_item_group_index"] = data["LineItemGroupIndex"]
     if data.get("LineItems") is not None:
         import capo_textract.types.line_item_list
 
-        out["line_items"] = capo_textract.types.line_item_list.deserialize_cbor(
+        out["line_items"] = capo_textract.types.line_item_list._deserialize_cbor(
             data["LineItems"]
         )
     return out

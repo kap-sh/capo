@@ -17,29 +17,31 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfig) -> dict:
+def _serialize_json(value: EncryptionConfig) -> dict:
     out: dict = {}
     if "resources" in value:
         import capo_eks.types.string_list
 
-        out["resources"] = capo_eks.types.string_list.serialize_json(value["resources"])
+        out["resources"] = capo_eks.types.string_list._serialize_json(
+            value["resources"]
+        )
     if "provider" in value:
         import capo_eks.types.provider
 
-        out["provider"] = capo_eks.types.provider.serialize_json(value["provider"])
+        out["provider"] = capo_eks.types.provider._serialize_json(value["provider"])
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfig:
+def _deserialize_json(data: dict) -> EncryptionConfig:
     out: EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_eks.types.string_list
 
-        out["resources"] = capo_eks.types.string_list.deserialize_json(
+        out["resources"] = capo_eks.types.string_list._deserialize_json(
             data["resources"]
         )
     if data.get("provider") is not None:
         import capo_eks.types.provider
 
-        out["provider"] = capo_eks.types.provider.deserialize_json(data["provider"])
+        out["provider"] = capo_eks.types.provider._deserialize_json(data["provider"])
     return out

@@ -19,7 +19,7 @@ class TrustManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustManifest:
+def _deserialize_json(data: dict) -> TrustManifest:
     out: TrustManifest = {}  # type: ignore[typeddict-item]
     if data.get("contributor") is not None:
         out["contributor"] = data["contributor"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> TrustManifest:
         import capo_agent_discovery.types.provenance_link_list
 
         out["provenance"] = (
-            capo_agent_discovery.types.provenance_link_list.deserialize_json(
+            capo_agent_discovery.types.provenance_link_list._deserialize_json(
                 data["provenance"]
             )
         )

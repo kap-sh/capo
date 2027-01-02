@@ -9,24 +9,24 @@ ListOfEntities: TypeAlias = list["capo_comprehend.types.entity.Entity"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfEntities:
+def _deserialize_aws_json_1_1(data: list) -> ListOfEntities:
     import capo_comprehend.types.entity
 
     out: ListOfEntities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.entity.deserialize_aws_json_1_1(item))
+        out.append(capo_comprehend.types.entity._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfEntities:
+def _deserialize_cbor(data: list) -> ListOfEntities:
     import capo_comprehend.types.entity
 
     out: ListOfEntities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.entity.deserialize_cbor(item))
+        out.append(capo_comprehend.types.entity._deserialize_cbor(item))
     return out

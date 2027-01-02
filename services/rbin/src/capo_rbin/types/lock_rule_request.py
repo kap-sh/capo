@@ -17,11 +17,11 @@ class LockRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LockRuleRequest) -> dict:
+def _serialize_json(value: LockRuleRequest) -> dict:
     out: dict = {}
     import capo_rbin.types.lock_configuration
 
-    out["LockConfiguration"] = capo_rbin.types.lock_configuration.serialize_json(
+    out["LockConfiguration"] = capo_rbin.types.lock_configuration._serialize_json(
         value["lock_configuration"]
     )
     return out

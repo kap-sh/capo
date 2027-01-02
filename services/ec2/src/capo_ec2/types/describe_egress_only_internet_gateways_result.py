@@ -21,14 +21,14 @@ class DescribeEgressOnlyInternetGatewaysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeEgressOnlyInternetGatewaysResult:
+def _deserialize_ec2_query(el: Element) -> DescribeEgressOnlyInternetGatewaysResult:
     out: DescribeEgressOnlyInternetGatewaysResult = {}  # type: ignore[typeddict-item]
     child_egress_only_internet_gateways = el.find("egressOnlyInternetGatewaySet")
     if child_egress_only_internet_gateways is not None:
         import capo_ec2.types.egress_only_internet_gateway_list
 
         out["egress_only_internet_gateways"] = (
-            capo_ec2.types.egress_only_internet_gateway_list.deserialize_ec2_query(
+            capo_ec2.types.egress_only_internet_gateway_list._deserialize_ec2_query(
                 child_egress_only_internet_gateways
             )
         )

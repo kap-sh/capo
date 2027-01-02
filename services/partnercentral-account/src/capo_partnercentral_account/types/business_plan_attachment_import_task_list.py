@@ -11,7 +11,7 @@ BusinessPlanAttachmentImportTaskList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BusinessPlanAttachmentImportTaskList:
+def _deserialize_aws_json_1_0(data: list) -> BusinessPlanAttachmentImportTaskList:
     import capo_partnercentral_account.types.business_plan_attachment_import_task
 
     out: BusinessPlanAttachmentImportTaskList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BusinessPlanAttachmentImportTaskList
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.business_plan_attachment_import_task.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_attachment_import_task._deserialize_aws_json_1_0(
                 item
             )
         )

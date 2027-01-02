@@ -47,7 +47,7 @@ class FleetDeployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FleetDeployment:
+def _deserialize_aws_json_1_1(data: dict) -> FleetDeployment:
     out: FleetDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetDeployment:
         import capo_gamelift.types.deployment_status
 
         out["deployment_status"] = (
-            capo_gamelift.types.deployment_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.deployment_status._deserialize_aws_json_1_1(
                 data["DeploymentStatus"]
             )
         )
@@ -73,21 +73,21 @@ def deserialize_aws_json_1_1(data: dict) -> FleetDeployment:
         import capo_gamelift.types.deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_gamelift.types.deployment_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.deployment_configuration._deserialize_aws_json_1_1(
                 data["DeploymentConfiguration"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FleetDeployment:
+def _deserialize_cbor(data: dict) -> FleetDeployment:
     out: FleetDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> FleetDeployment:
         import capo_gamelift.types.deployment_status
 
         out["deployment_status"] = (
-            capo_gamelift.types.deployment_status.deserialize_cbor(
+            capo_gamelift.types.deployment_status._deserialize_cbor(
                 data["DeploymentStatus"]
             )
         )
@@ -113,14 +113,14 @@ def deserialize_cbor(data: dict) -> FleetDeployment:
         import capo_gamelift.types.deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_gamelift.types.deployment_configuration.deserialize_cbor(
+            capo_gamelift.types.deployment_configuration._deserialize_cbor(
                 data["DeploymentConfiguration"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     return out

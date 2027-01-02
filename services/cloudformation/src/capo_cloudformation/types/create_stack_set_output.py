@@ -16,7 +16,7 @@ class CreateStackSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateStackSetOutput:
+def _deserialize_query(el: Element) -> CreateStackSetOutput:
     out: CreateStackSetOutput = {}  # type: ignore[typeddict-item]
     child_stack_set_id = el.find("StackSetId")
     if child_stack_set_id is not None:

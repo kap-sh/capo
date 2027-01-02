@@ -14,13 +14,13 @@ class StreamProcessorNotificationChannel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorNotificationChannel) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessorNotificationChannel) -> dict:
     out: dict = {}
     out["SNSTopicArn"] = value["sns_topic_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessorNotificationChannel:
+def _deserialize_aws_json_1_1(data: dict) -> StreamProcessorNotificationChannel:
     out: StreamProcessorNotificationChannel = {}  # type: ignore[typeddict-item]
     if data.get("SNSTopicArn") is not None:
         out["sns_topic_arn"] = data["SNSTopicArn"]

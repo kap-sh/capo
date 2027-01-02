@@ -8,6 +8,6 @@ class DeleteAutonomousDatabaseOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteAutonomousDatabaseOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteAutonomousDatabaseOutput:
     out: DeleteAutonomousDatabaseOutput = {}  # type: ignore[typeddict-item]
     return out

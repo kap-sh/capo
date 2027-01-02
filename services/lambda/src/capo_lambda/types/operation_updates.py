@@ -9,16 +9,18 @@ OperationUpdates: TypeAlias = list["capo_lambda.types.operation_update.Operation
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationUpdates) -> list:
+def _serialize_json(value: OperationUpdates) -> list:
     import capo_lambda.types.operation_update
 
     out: list = []
     for item in value:
-        out.append(capo_lambda.types.operation_update.serialize_json(item))
+        out.append(capo_lambda.types.operation_update._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: OperationUpdates) -> list[Any]:
+def _redact_sensitive(value: OperationUpdates) -> list[Any]:
     import capo_lambda.types.operation_update
 
-    return [capo_lambda.types.operation_update.redact_sensitive(item) for item in value]
+    return [
+        capo_lambda.types.operation_update._redact_sensitive(item) for item in value
+    ]

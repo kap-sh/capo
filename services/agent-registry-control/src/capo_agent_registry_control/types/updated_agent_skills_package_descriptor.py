@@ -16,26 +16,26 @@ class UpdatedAgentSkillsPackageDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAgentSkillsPackageDescriptor) -> dict:
+def _serialize_json(value: UpdatedAgentSkillsPackageDescriptor) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.agent_skills_package_descriptor
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.agent_skills_package_descriptor.serialize_json(
+            capo_agent_registry_control.types.agent_skills_package_descriptor._serialize_json(
                 value["optional_value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedAgentSkillsPackageDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedAgentSkillsPackageDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         import capo_agent_registry_control.types.agent_skills_package_descriptor
 
         out["optional_value"] = (
-            capo_agent_registry_control.types.agent_skills_package_descriptor.redact_sensitive(
+            capo_agent_registry_control.types.agent_skills_package_descriptor._redact_sensitive(
                 value["optional_value"]
             )
         )

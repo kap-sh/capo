@@ -49,7 +49,7 @@ class Activation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Activation:
+def _deserialize_aws_json_1_1(data: dict) -> Activation:
     out: Activation = {}  # type: ignore[typeddict-item]
     if data.get("ActivationId") is not None:
         out["activation_id"] = data["ActivationId"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Activation:
         import capo_ssm.types.expiration_date
 
         out["expiration_date"] = (
-            capo_ssm.types.expiration_date.deserialize_aws_json_1_1(
+            capo_ssm.types.expiration_date._deserialize_aws_json_1_1(
                 data["ExpirationDate"]
             )
         )
@@ -78,11 +78,11 @@ def deserialize_aws_json_1_1(data: dict) -> Activation:
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.created_date
 
-        out["created_date"] = capo_ssm.types.created_date.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.created_date._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("Tags") is not None:
         import capo_ssm.types.tag_list
 
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_ssm.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     return out

@@ -124,7 +124,7 @@ class WorkgroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkgroup")
         )
         input_: capo_redshift_serverless.types.create_workgroup_request.CreateWorkgroupRequest = {
@@ -200,7 +200,7 @@ class WorkgroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkgroup")
         )
         input_: capo_redshift_serverless.types.get_workgroup_request.GetWorkgroupRequest = {
@@ -286,7 +286,7 @@ class WorkgroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkgroup")
         )
         input_: capo_redshift_serverless.types.update_workgroup_request.UpdateWorkgroupRequest = {
@@ -360,7 +360,7 @@ class WorkgroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkgroup")
         )
         input_: capo_redshift_serverless.types.delete_workgroup_request.DeleteWorkgroupRequest = {
@@ -414,7 +414,7 @@ class WorkgroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkgroups")
         )
         input_: capo_redshift_serverless.types.list_workgroups_request.ListWorkgroupsRequest = {}
@@ -515,7 +515,7 @@ class AsyncWorkgroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkgroup")
         )
         input_: capo_redshift_serverless.types.create_workgroup_request.CreateWorkgroupRequest = {
@@ -592,7 +592,7 @@ class AsyncWorkgroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkgroup")
         )
         input_: capo_redshift_serverless.types.get_workgroup_request.GetWorkgroupRequest = {
@@ -679,7 +679,7 @@ class AsyncWorkgroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkgroup")
         )
         input_: capo_redshift_serverless.types.update_workgroup_request.UpdateWorkgroupRequest = {
@@ -754,7 +754,7 @@ class AsyncWorkgroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkgroup")
         )
         input_: capo_redshift_serverless.types.delete_workgroup_request.DeleteWorkgroupRequest = {
@@ -809,7 +809,7 @@ class AsyncWorkgroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkgroups")
         )
         input_: capo_redshift_serverless.types.list_workgroups_request.ListWorkgroupsRequest = {}

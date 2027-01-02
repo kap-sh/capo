@@ -50,7 +50,7 @@ class CreateTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateRequest) -> dict:
+def _serialize_json(value: CreateTemplateRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -58,7 +58,7 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
@@ -66,21 +66,21 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
         import capo_quicksight.types.template_source_entity
 
         out["SourceEntity"] = (
-            capo_quicksight.types.template_source_entity.serialize_json(
+            capo_quicksight.types.template_source_entity._serialize_json(
                 value["source_entity"]
             )
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     if "version_description" in value:
         out["VersionDescription"] = value["version_description"]
     if "definition" in value:
         import capo_quicksight.types.template_version_definition
 
         out["Definition"] = (
-            capo_quicksight.types.template_version_definition.serialize_json(
+            capo_quicksight.types.template_version_definition._serialize_json(
                 value["definition"]
             )
         )
@@ -88,20 +88,20 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
         import capo_quicksight.types.validation_strategy
 
         out["ValidationStrategy"] = (
-            capo_quicksight.types.validation_strategy.serialize_json(
+            capo_quicksight.types.validation_strategy._serialize_json(
                 value["validation_strategy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_quicksight.types.template_version_definition
 
         out["definition"] = (
-            capo_quicksight.types.template_version_definition.redact_sensitive(
+            capo_quicksight.types.template_version_definition._redact_sensitive(
                 value["definition"]
             )
         )

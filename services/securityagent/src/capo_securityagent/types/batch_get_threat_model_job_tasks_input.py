@@ -16,12 +16,14 @@ class BatchGetThreatModelJobTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetThreatModelJobTasksInput) -> dict:
+def _serialize_json(value: BatchGetThreatModelJobTasksInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     import capo_securityagent.types.task_id_list
 
-    out["threatModelJobTaskIds"] = capo_securityagent.types.task_id_list.serialize_json(
-        value["threat_model_job_task_ids"]
+    out["threatModelJobTaskIds"] = (
+        capo_securityagent.types.task_id_list._serialize_json(
+            value["threat_model_job_task_ids"]
+        )
     )
     return out

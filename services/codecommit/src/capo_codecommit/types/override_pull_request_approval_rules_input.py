@@ -20,14 +20,14 @@ class OverridePullRequestApprovalRulesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OverridePullRequestApprovalRulesInput) -> dict:
+def _serialize_aws_json_1_1(value: OverridePullRequestApprovalRulesInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["revisionId"] = value["revision_id"]
     import capo_codecommit.types.override_status
 
     out["overrideStatus"] = (
-        capo_codecommit.types.override_status.serialize_aws_json_1_1(
+        capo_codecommit.types.override_status._serialize_aws_json_1_1(
             value["override_status"]
         )
     )

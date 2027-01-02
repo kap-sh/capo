@@ -17,7 +17,7 @@ class RecoveryPlanExecutionSourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanExecutionSourceServer) -> dict:
+def _serialize_json(value: RecoveryPlanExecutionSourceServer) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     out["recoverySnapshotID"] = value["recovery_snapshot_id"]

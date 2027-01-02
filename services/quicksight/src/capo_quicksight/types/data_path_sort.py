@@ -17,27 +17,27 @@ class DataPathSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPathSort) -> dict:
+def _serialize_json(value: DataPathSort) -> dict:
     out: dict = {}
     import capo_quicksight.types.sort_direction
 
-    out["Direction"] = capo_quicksight.types.sort_direction.serialize_json(
+    out["Direction"] = capo_quicksight.types.sort_direction._serialize_json(
         value["direction"]
     )
     import capo_quicksight.types.data_path_value_list
 
-    out["SortPaths"] = capo_quicksight.types.data_path_value_list.serialize_json(
+    out["SortPaths"] = capo_quicksight.types.data_path_value_list._serialize_json(
         value["sort_paths"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataPathSort:
+def _deserialize_json(data: dict) -> DataPathSort:
     out: DataPathSort = {}  # type: ignore[typeddict-item]
     if data.get("Direction") is not None:
         import capo_quicksight.types.sort_direction
 
-        out["direction"] = capo_quicksight.types.sort_direction.deserialize_json(
+        out["direction"] = capo_quicksight.types.sort_direction._deserialize_json(
             data["Direction"]
         )
     else:
@@ -49,20 +49,24 @@ def deserialize_json(data: dict) -> DataPathSort:
     if data.get("SortPaths") is not None:
         import capo_quicksight.types.data_path_value_list
 
-        out["sort_paths"] = capo_quicksight.types.data_path_value_list.deserialize_json(
-            data["SortPaths"]
+        out["sort_paths"] = (
+            capo_quicksight.types.data_path_value_list._deserialize_json(
+                data["SortPaths"]
+            )
         )
     else:
         out["sort_paths"] = []
     return out
 
 
-def redact_sensitive(value: DataPathSort) -> dict[str, Any]:
+def _redact_sensitive(value: DataPathSort) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sort_paths" in value:
         import capo_quicksight.types.data_path_value_list
 
-        out["sort_paths"] = capo_quicksight.types.data_path_value_list.redact_sensitive(
-            value["sort_paths"]
+        out["sort_paths"] = (
+            capo_quicksight.types.data_path_value_list._redact_sensitive(
+                value["sort_paths"]
+            )
         )
     return out

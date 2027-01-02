@@ -25,13 +25,13 @@ class MergeProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeProfilesRequest) -> dict:
+def _serialize_json(value: MergeProfilesRequest) -> dict:
     out: dict = {}
     out["MainProfileId"] = value["main_profile_id"]
     import capo_customer_profiles.types.profile_id_to_be_merged_list
 
     out["ProfileIdsToBeMerged"] = (
-        capo_customer_profiles.types.profile_id_to_be_merged_list.serialize_json(
+        capo_customer_profiles.types.profile_id_to_be_merged_list._serialize_json(
             value["profile_ids_to_be_merged"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: MergeProfilesRequest) -> dict:
         import capo_customer_profiles.types.field_source_profile_ids
 
         out["FieldSourceProfileIds"] = (
-            capo_customer_profiles.types.field_source_profile_ids.serialize_json(
+            capo_customer_profiles.types.field_source_profile_ids._serialize_json(
                 value["field_source_profile_ids"]
             )
         )

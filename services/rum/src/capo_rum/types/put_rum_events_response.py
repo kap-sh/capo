@@ -8,6 +8,6 @@ class PutRumEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutRumEventsResponse:
+def _deserialize_json(data: dict) -> PutRumEventsResponse:
     out: PutRumEventsResponse = {}  # type: ignore[typeddict-item]
     return out

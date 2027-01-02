@@ -23,7 +23,7 @@ class AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails,
 ) -> dict:
     out: dict = {}
@@ -33,14 +33,14 @@ def serialize_json(
         import capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_capacity_reservation_target_details
 
         out["CapacityReservationTarget"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_capacity_reservation_target_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_capacity_reservation_target_details._serialize_json(
                 value["capacity_reservation_target"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails:
     out: AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails = {}  # type: ignore[typeddict-item]
@@ -50,7 +50,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_capacity_reservation_target_details
 
         out["capacity_reservation_target"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_capacity_reservation_target_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_capacity_reservation_specification_capacity_reservation_target_details._deserialize_json(
                 data["CapacityReservationTarget"]
             )
         )

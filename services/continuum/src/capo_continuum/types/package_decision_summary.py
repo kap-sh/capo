@@ -34,7 +34,7 @@ class PackageDecisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageDecisionSummary:
+def _deserialize_json(data: dict) -> PackageDecisionSummary:
     out: PackageDecisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("decisionId") is not None:
         out["decision_id"] = data["decisionId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PackageDecisionSummary:
     if data.get("evaluatedAction") is not None:
         import capo_continuum.types.package_action
 
-        out["evaluated_action"] = capo_continuum.types.package_action.deserialize_json(
+        out["evaluated_action"] = capo_continuum.types.package_action._deserialize_json(
             data["evaluatedAction"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> PackageDecisionSummary:
         import capo_continuum.types.package_action
 
         out["enforcement_action"] = (
-            capo_continuum.types.package_action.deserialize_json(
+            capo_continuum.types.package_action._deserialize_json(
                 data["enforcementAction"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> PackageDecisionSummary:
         import capo_continuum.types.enforcement_mode
 
         out["enforcement_mode"] = (
-            capo_continuum.types.enforcement_mode.deserialize_json(
+            capo_continuum.types.enforcement_mode._deserialize_json(
                 data["enforcementMode"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> PackageDecisionSummary:
     if data.get("reason") is not None:
         import capo_continuum.types.decision_reason
 
-        out["reason"] = capo_continuum.types.decision_reason.deserialize_json(
+        out["reason"] = capo_continuum.types.decision_reason._deserialize_json(
             data["reason"]
         )
     else:

@@ -22,12 +22,12 @@ class ListUserGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUserGroupsResponse:
+def _deserialize_json(data: dict) -> ListUserGroupsResponse:
     out: ListUserGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupList") is not None:
         import capo_quicksight.types.group_list
 
-        out["group_list"] = capo_quicksight.types.group_list.deserialize_json(
+        out["group_list"] = capo_quicksight.types.group_list._deserialize_json(
             data["GroupList"]
         )
     if data.get("NextToken") is not None:

@@ -39,13 +39,13 @@ class AdminSetUserMFAPreferenceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
     out: dict = {}
     if "sms_mfa_settings" in value:
         import capo_cognito_identity_provider.types.sms_mfa_settings_type
 
         out["SMSMfaSettings"] = (
-            capo_cognito_identity_provider.types.sms_mfa_settings_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.sms_mfa_settings_type._serialize_aws_json_1_1(
                 value["sms_mfa_settings"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
         import capo_cognito_identity_provider.types.software_token_mfa_settings_type
 
         out["SoftwareTokenMfaSettings"] = (
-            capo_cognito_identity_provider.types.software_token_mfa_settings_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.software_token_mfa_settings_type._serialize_aws_json_1_1(
                 value["software_token_mfa_settings"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
         import capo_cognito_identity_provider.types.email_mfa_settings_type
 
         out["EmailMfaSettings"] = (
-            capo_cognito_identity_provider.types.email_mfa_settings_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.email_mfa_settings_type._serialize_aws_json_1_1(
                 value["email_mfa_settings"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
         import capo_cognito_identity_provider.types.web_authn_mfa_settings_type
 
         out["WebAuthnMfaSettings"] = (
-            capo_cognito_identity_provider.types.web_authn_mfa_settings_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_mfa_settings_type._serialize_aws_json_1_1(
                 value["web_authn_mfa_settings"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AdminSetUserMFAPreferenceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminSetUserMFAPreferenceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

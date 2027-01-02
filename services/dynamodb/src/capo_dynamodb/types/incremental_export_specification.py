@@ -20,40 +20,42 @@ class IncrementalExportSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IncrementalExportSpecification) -> dict:
+def _serialize_aws_json_1_0(value: IncrementalExportSpecification) -> dict:
     out: dict = {}
     if "export_from_time" in value:
         import capo_dynamodb.types.export_from_time
 
         out["ExportFromTime"] = (
-            capo_dynamodb.types.export_from_time.serialize_aws_json_1_0(
+            capo_dynamodb.types.export_from_time._serialize_aws_json_1_0(
                 value["export_from_time"]
             )
         )
     if "export_to_time" in value:
         import capo_dynamodb.types.export_to_time
 
-        out["ExportToTime"] = capo_dynamodb.types.export_to_time.serialize_aws_json_1_0(
-            value["export_to_time"]
+        out["ExportToTime"] = (
+            capo_dynamodb.types.export_to_time._serialize_aws_json_1_0(
+                value["export_to_time"]
+            )
         )
     if "export_view_type" in value:
         import capo_dynamodb.types.export_view_type
 
         out["ExportViewType"] = (
-            capo_dynamodb.types.export_view_type.serialize_aws_json_1_0(
+            capo_dynamodb.types.export_view_type._serialize_aws_json_1_0(
                 value["export_view_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IncrementalExportSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> IncrementalExportSpecification:
     out: IncrementalExportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ExportFromTime") is not None:
         import capo_dynamodb.types.export_from_time
 
         out["export_from_time"] = (
-            capo_dynamodb.types.export_from_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_from_time._deserialize_aws_json_1_0(
                 data["ExportFromTime"]
             )
         )
@@ -61,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> IncrementalExportSpecification:
         import capo_dynamodb.types.export_to_time
 
         out["export_to_time"] = (
-            capo_dynamodb.types.export_to_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_to_time._deserialize_aws_json_1_0(
                 data["ExportToTime"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> IncrementalExportSpecification:
         import capo_dynamodb.types.export_view_type
 
         out["export_view_type"] = (
-            capo_dynamodb.types.export_view_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_view_type._deserialize_aws_json_1_0(
                 data["ExportViewType"]
             )
         )

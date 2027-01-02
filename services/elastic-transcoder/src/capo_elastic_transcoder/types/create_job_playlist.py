@@ -30,7 +30,7 @@ class CreateJobPlaylist(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobPlaylist) -> dict:
+def _serialize_json(value: CreateJobPlaylist) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -39,14 +39,14 @@ def serialize_json(value: CreateJobPlaylist) -> dict:
     if "output_keys" in value:
         import capo_elastic_transcoder.types.output_keys
 
-        out["OutputKeys"] = capo_elastic_transcoder.types.output_keys.serialize_json(
+        out["OutputKeys"] = capo_elastic_transcoder.types.output_keys._serialize_json(
             value["output_keys"]
         )
     if "hls_content_protection" in value:
         import capo_elastic_transcoder.types.hls_content_protection
 
         out["HlsContentProtection"] = (
-            capo_elastic_transcoder.types.hls_content_protection.serialize_json(
+            capo_elastic_transcoder.types.hls_content_protection._serialize_json(
                 value["hls_content_protection"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: CreateJobPlaylist) -> dict:
         import capo_elastic_transcoder.types.play_ready_drm
 
         out["PlayReadyDrm"] = (
-            capo_elastic_transcoder.types.play_ready_drm.serialize_json(
+            capo_elastic_transcoder.types.play_ready_drm._serialize_json(
                 value["play_ready_drm"]
             )
         )

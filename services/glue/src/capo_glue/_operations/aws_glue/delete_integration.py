@@ -44,47 +44,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_glue.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_glue.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IntegrationConflictOperationFault":
-            raise capo_glue.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault.from_aws_json_1_1(
+            raise capo_glue.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IntegrationNotFoundFault":
-            raise capo_glue.errors.integration_not_found_fault.IntegrationNotFoundFault.from_aws_json_1_1(
+            raise capo_glue.errors.integration_not_found_fault.IntegrationNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_glue.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_glue.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidIntegrationStateFault":
-            raise capo_glue.errors.invalid_integration_state_fault.InvalidIntegrationStateFault.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_integration_state_fault.InvalidIntegrationStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidStateException":
-            raise capo_glue.errors.invalid_state_exception.InvalidStateException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_state_exception.InvalidStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_glue.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_glue.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.delete_integration_response.DeleteIntegrationResponse:
     out: capo_glue.types.delete_integration_response.DeleteIntegrationResponse = (
-        capo_glue.types.delete_integration_response.deserialize_aws_json_1_1(
+        capo_glue.types.delete_integration_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -106,7 +106,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.delete_integration_response.DeleteIntegrationResponse:
     out: capo_glue.types.delete_integration_response.DeleteIntegrationResponse = (
-        capo_glue.types.delete_integration_response.deserialize_aws_json_1_1(
+        capo_glue.types.delete_integration_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -158,7 +158,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.DeleteIntegration"
     body: bytes | None = json.dumps(
-        capo_glue.types.delete_integration_request.serialize_aws_json_1_1(input_),
+        capo_glue.types.delete_integration_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

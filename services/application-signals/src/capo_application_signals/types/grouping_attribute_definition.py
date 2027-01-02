@@ -23,14 +23,14 @@ class GroupingAttributeDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingAttributeDefinition) -> dict:
+def _serialize_json(value: GroupingAttributeDefinition) -> dict:
     out: dict = {}
     out["GroupingName"] = value["grouping_name"]
     if "grouping_source_keys" in value:
         import capo_application_signals.types.grouping_source_key_string_list
 
         out["GroupingSourceKeys"] = (
-            capo_application_signals.types.grouping_source_key_string_list.serialize_json(
+            capo_application_signals.types.grouping_source_key_string_list._serialize_json(
                 value["grouping_source_keys"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: GroupingAttributeDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GroupingAttributeDefinition:
+def _deserialize_json(data: dict) -> GroupingAttributeDefinition:
     out: GroupingAttributeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("GroupingName") is not None:
         out["grouping_name"] = data["GroupingName"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GroupingAttributeDefinition:
         import capo_application_signals.types.grouping_source_key_string_list
 
         out["grouping_source_keys"] = (
-            capo_application_signals.types.grouping_source_key_string_list.deserialize_json(
+            capo_application_signals.types.grouping_source_key_string_list._deserialize_json(
                 data["GroupingSourceKeys"]
             )
         )

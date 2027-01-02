@@ -41,12 +41,12 @@ class RestoreTestingSelectionForGet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreTestingSelectionForGet:
+def _deserialize_json(data: dict) -> RestoreTestingSelectionForGet:
     out: RestoreTestingSelectionForGet = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -64,14 +64,16 @@ def deserialize_json(data: dict) -> RestoreTestingSelectionForGet:
     if data.get("ProtectedResourceArns") is not None:
         import capo_backup.types.string_list
 
-        out["protected_resource_arns"] = capo_backup.types.string_list.deserialize_json(
-            data["ProtectedResourceArns"]
+        out["protected_resource_arns"] = (
+            capo_backup.types.string_list._deserialize_json(
+                data["ProtectedResourceArns"]
+            )
         )
     if data.get("ProtectedResourceConditions") is not None:
         import capo_backup.types.protected_resource_conditions
 
         out["protected_resource_conditions"] = (
-            capo_backup.types.protected_resource_conditions.deserialize_json(
+            capo_backup.types.protected_resource_conditions._deserialize_json(
                 data["ProtectedResourceConditions"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> RestoreTestingSelectionForGet:
         import capo_backup.types.sensitive_string_map
 
         out["restore_metadata_overrides"] = (
-            capo_backup.types.sensitive_string_map.deserialize_json(
+            capo_backup.types.sensitive_string_map._deserialize_json(
                 data["RestoreMetadataOverrides"]
             )
         )
@@ -102,7 +104,7 @@ def deserialize_json(data: dict) -> RestoreTestingSelectionForGet:
     return out
 
 
-def redact_sensitive(value: RestoreTestingSelectionForGet) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreTestingSelectionForGet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_metadata_overrides" in value:
         out["restore_metadata_overrides"] = "*** Sensitive Data Redacted ***"

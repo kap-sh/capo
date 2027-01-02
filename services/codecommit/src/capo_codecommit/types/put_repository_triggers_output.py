@@ -16,7 +16,7 @@ class PutRepositoryTriggersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRepositoryTriggersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutRepositoryTriggersOutput:
     out: PutRepositoryTriggersOutput = {}  # type: ignore[typeddict-item]
     if data.get("configurationId") is not None:
         out["configuration_id"] = data["configurationId"]

@@ -41,7 +41,7 @@ class ImageVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageVersion:
+def _deserialize_json(data: dict) -> ImageVersion:
     out: ImageVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -50,13 +50,13 @@ def deserialize_json(data: dict) -> ImageVersion:
     if data.get("type") is not None:
         import capo_imagebuilder.types.image_type
 
-        out["type"] = capo_imagebuilder.types.image_type.deserialize_json(data["type"])
+        out["type"] = capo_imagebuilder.types.image_type._deserialize_json(data["type"])
     if data.get("version") is not None:
         out["version"] = data["version"]
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("osVersion") is not None:
@@ -68,13 +68,13 @@ def deserialize_json(data: dict) -> ImageVersion:
     if data.get("buildType") is not None:
         import capo_imagebuilder.types.build_type
 
-        out["build_type"] = capo_imagebuilder.types.build_type.deserialize_json(
+        out["build_type"] = capo_imagebuilder.types.build_type._deserialize_json(
             data["buildType"]
         )
     if data.get("imageSource") is not None:
         import capo_imagebuilder.types.image_source
 
-        out["image_source"] = capo_imagebuilder.types.image_source.deserialize_json(
+        out["image_source"] = capo_imagebuilder.types.image_source._deserialize_json(
             data["imageSource"]
         )
     return out

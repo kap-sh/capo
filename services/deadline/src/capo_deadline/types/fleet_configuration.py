@@ -28,7 +28,7 @@ FleetConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetConfiguration) -> dict:
+def _serialize_json(value: FleetConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FleetConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: FleetConfiguration) -> dict:
         import capo_deadline.types.customer_managed_fleet_configuration
 
         return {
-            "customerManaged": capo_deadline.types.customer_managed_fleet_configuration.serialize_json(
+            "customerManaged": capo_deadline.types.customer_managed_fleet_configuration._serialize_json(
                 value["customerManaged"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: FleetConfiguration) -> dict:
         import capo_deadline.types.service_managed_ec2_fleet_configuration
 
         return {
-            "serviceManagedEc2": capo_deadline.types.service_managed_ec2_fleet_configuration.serialize_json(
+            "serviceManagedEc2": capo_deadline.types.service_managed_ec2_fleet_configuration._serialize_json(
                 value["serviceManagedEc2"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: FleetConfiguration) -> dict:
         raise SerializationError("FleetConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> FleetConfiguration:
+def _deserialize_json(data: dict) -> FleetConfiguration:
     if data.get("customerManaged") is not None:
         import capo_deadline.types.customer_managed_fleet_configuration
 
         return {
-            "customerManaged": capo_deadline.types.customer_managed_fleet_configuration.deserialize_json(
+            "customerManaged": capo_deadline.types.customer_managed_fleet_configuration._deserialize_json(
                 data["customerManaged"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FleetConfiguration:
         import capo_deadline.types.service_managed_ec2_fleet_configuration
 
         return {
-            "serviceManagedEc2": capo_deadline.types.service_managed_ec2_fleet_configuration.deserialize_json(
+            "serviceManagedEc2": capo_deadline.types.service_managed_ec2_fleet_configuration._deserialize_json(
                 data["serviceManagedEc2"]
             )
         }

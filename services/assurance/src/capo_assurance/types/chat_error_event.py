@@ -9,7 +9,7 @@ class ChatErrorEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChatErrorEvent:
+def _deserialize_cbor(data: dict) -> ChatErrorEvent:
     out: ChatErrorEvent = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

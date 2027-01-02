@@ -14,6 +14,6 @@ class GetDistributionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDistributionConfigurationRequest) -> dict:
+def _serialize_json(value: GetDistributionConfigurationRequest) -> dict:
     out: dict = {}
     return out

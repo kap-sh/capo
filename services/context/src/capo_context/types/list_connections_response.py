@@ -17,12 +17,12 @@ class ListConnectionsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListConnectionsResponse:
+def _deserialize_cbor(data: dict) -> ListConnectionsResponse:
     out: ListConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_context.types.connection_summary_list
 
-        out["items"] = capo_context.types.connection_summary_list.deserialize_cbor(
+        out["items"] = capo_context.types.connection_summary_list._deserialize_cbor(
             data["items"]
         )
     else:

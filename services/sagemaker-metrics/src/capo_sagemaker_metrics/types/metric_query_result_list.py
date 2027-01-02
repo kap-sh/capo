@@ -11,7 +11,7 @@ MetricQueryResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricQueryResultList:
+def _deserialize_json(data: list) -> MetricQueryResultList:
     import capo_sagemaker_metrics.types.metric_query_result
 
     out: MetricQueryResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MetricQueryResultList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_metrics.types.metric_query_result.deserialize_json(item)
+            capo_sagemaker_metrics.types.metric_query_result._deserialize_json(item)
         )
     return out

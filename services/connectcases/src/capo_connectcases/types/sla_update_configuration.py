@@ -14,7 +14,7 @@ class SlaUpdateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaUpdateConfiguration) -> dict:
+def _serialize_json(value: SlaUpdateConfiguration) -> dict:
     out: dict = {}
     out["targetSlaMinutes"] = value["target_sla_minutes"]
     return out

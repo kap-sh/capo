@@ -9,9 +9,9 @@ VerticalTilePosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerticalTilePosition) -> str:
+def _serialize_json(value: VerticalTilePosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VerticalTilePosition:
+def _deserialize_json(data: str) -> VerticalTilePosition:
     return cast(VerticalTilePosition, data)

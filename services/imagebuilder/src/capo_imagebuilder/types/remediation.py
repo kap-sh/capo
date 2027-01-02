@@ -16,13 +16,13 @@ class Remediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Remediation:
+def _deserialize_json(data: dict) -> Remediation:
     out: Remediation = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:
         import capo_imagebuilder.types.remediation_recommendation
 
         out["recommendation"] = (
-            capo_imagebuilder.types.remediation_recommendation.deserialize_json(
+            capo_imagebuilder.types.remediation_recommendation._deserialize_json(
                 data["recommendation"]
             )
         )

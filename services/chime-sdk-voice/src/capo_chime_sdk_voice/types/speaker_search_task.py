@@ -45,7 +45,7 @@ class SpeakerSearchTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpeakerSearchTask:
+def _deserialize_json(data: dict) -> SpeakerSearchTask:
     out: SpeakerSearchTask = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSearchTaskId") is not None:
         out["speaker_search_task_id"] = data["SpeakerSearchTaskId"]
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
     if data.get("CallDetails") is not None:
         import capo_chime_sdk_voice.types.call_details
 
-        out["call_details"] = capo_chime_sdk_voice.types.call_details.deserialize_json(
+        out["call_details"] = capo_chime_sdk_voice.types.call_details._deserialize_json(
             data["CallDetails"]
         )
     if data.get("SpeakerSearchDetails") is not None:
         import capo_chime_sdk_voice.types.speaker_search_details
 
         out["speaker_search_details"] = (
-            capo_chime_sdk_voice.types.speaker_search_details.deserialize_json(
+            capo_chime_sdk_voice.types.speaker_search_details._deserialize_json(
                 data["SpeakerSearchDetails"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["started_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["StartedTimestamp"]
             )
         )

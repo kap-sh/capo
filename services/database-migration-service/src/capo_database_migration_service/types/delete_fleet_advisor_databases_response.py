@@ -16,13 +16,13 @@ class DeleteFleetAdvisorDatabasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFleetAdvisorDatabasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFleetAdvisorDatabasesResponse:
     out: DeleteFleetAdvisorDatabasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseIds") is not None:
         import capo_database_migration_service.types.string_list
 
         out["database_ids"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._deserialize_aws_json_1_1(
                 data["DatabaseIds"]
             )
         )

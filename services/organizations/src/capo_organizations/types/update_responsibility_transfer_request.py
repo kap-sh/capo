@@ -17,14 +17,14 @@ class UpdateResponsibilityTransferRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResponsibilityTransferRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResponsibilityTransferRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["Name"] = value["name"]
     return out
 
 
-def redact_sensitive(value: UpdateResponsibilityTransferRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateResponsibilityTransferRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

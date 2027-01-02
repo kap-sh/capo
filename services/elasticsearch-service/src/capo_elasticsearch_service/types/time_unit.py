@@ -7,9 +7,9 @@ TimeUnit: TypeAlias = Literal["HOURS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeUnit) -> str:
+def _serialize_json(value: TimeUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimeUnit:
+def _deserialize_json(data: str) -> TimeUnit:
     return cast(TimeUnit, data)

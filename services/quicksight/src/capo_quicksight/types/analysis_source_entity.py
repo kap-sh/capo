@@ -16,13 +16,13 @@ class AnalysisSourceEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisSourceEntity) -> dict:
+def _serialize_json(value: AnalysisSourceEntity) -> dict:
     out: dict = {}
     if "source_template" in value:
         import capo_quicksight.types.analysis_source_template
 
         out["SourceTemplate"] = (
-            capo_quicksight.types.analysis_source_template.serialize_json(
+            capo_quicksight.types.analysis_source_template._serialize_json(
                 value["source_template"]
             )
         )

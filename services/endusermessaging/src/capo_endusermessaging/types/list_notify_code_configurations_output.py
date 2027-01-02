@@ -17,13 +17,13 @@ class ListNotifyCodeConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotifyCodeConfigurationsOutput:
+def _deserialize_json(data: dict) -> ListNotifyCodeConfigurationsOutput:
     out: ListNotifyCodeConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("notifyCodeConfigurations") is not None:
         import capo_endusermessaging.types.notify_code_configuration_list
 
         out["notify_code_configurations"] = (
-            capo_endusermessaging.types.notify_code_configuration_list.deserialize_json(
+            capo_endusermessaging.types.notify_code_configuration_list._deserialize_json(
                 data["notifyCodeConfigurations"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListNotifyCodeConfigurationsOutput:
     return out
 
 
-def redact_sensitive(value: ListNotifyCodeConfigurationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListNotifyCodeConfigurationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "notify_code_configurations" in value:
         import capo_endusermessaging.types.notify_code_configuration_list
 
         out["notify_code_configurations"] = (
-            capo_endusermessaging.types.notify_code_configuration_list.redact_sensitive(
+            capo_endusermessaging.types.notify_code_configuration_list._redact_sensitive(
                 value["notify_code_configurations"]
             )
         )

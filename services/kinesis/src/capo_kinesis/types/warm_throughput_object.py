@@ -20,7 +20,7 @@ class WarmThroughputObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WarmThroughputObject:
+def _deserialize_aws_json_1_1(data: dict) -> WarmThroughputObject:
     out: WarmThroughputObject = {}  # type: ignore[typeddict-item]
     if data.get("TargetMiBps") is not None:
         out["target_mi_bps"] = data["TargetMiBps"]

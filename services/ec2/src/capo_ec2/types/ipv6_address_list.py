@@ -11,7 +11,7 @@ Ipv6AddressList: TypeAlias = list["capo_ec2.types.string.String"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: Ipv6AddressList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -20,14 +20,14 @@ def serialize_ec2_query(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_ec2_query(el: Element) -> Ipv6AddressList:
+def _deserialize_ec2_query(el: Element) -> Ipv6AddressList:
     out: Ipv6AddressList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> Ipv6AddressList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> Ipv6AddressList:
     out: Ipv6AddressList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -18,7 +18,7 @@ class IpamPublicAddressSecurityGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPublicAddressSecurityGroup:
+def _deserialize_ec2_query(el: Element) -> IpamPublicAddressSecurityGroup:
     out: IpamPublicAddressSecurityGroup = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("groupName")
     if child_group_name is not None:

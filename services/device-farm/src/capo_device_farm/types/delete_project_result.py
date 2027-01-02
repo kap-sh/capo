@@ -8,6 +8,6 @@ class DeleteProjectResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteProjectResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteProjectResult:
     out: DeleteProjectResult = {}  # type: ignore[typeddict-item]
     return out

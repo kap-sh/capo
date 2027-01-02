@@ -14,13 +14,13 @@ class FlowQuickConnectConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowQuickConnectConfig) -> dict:
+def _serialize_json(value: FlowQuickConnectConfig) -> dict:
     out: dict = {}
     out["ContactFlowId"] = value["contact_flow_id"]
     return out
 
 
-def deserialize_json(data: dict) -> FlowQuickConnectConfig:
+def _deserialize_json(data: dict) -> FlowQuickConnectConfig:
     out: FlowQuickConnectConfig = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowId") is not None:
         out["contact_flow_id"] = data["ContactFlowId"]

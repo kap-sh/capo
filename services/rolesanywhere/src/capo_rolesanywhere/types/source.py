@@ -19,27 +19,27 @@ class Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Source) -> dict:
+def _serialize_json(value: Source) -> dict:
     out: dict = {}
     if "source_type" in value:
         out["sourceType"] = value["source_type"]
     if "source_data" in value:
         import capo_rolesanywhere.types.source_data
 
-        out["sourceData"] = capo_rolesanywhere.types.source_data.serialize_json(
+        out["sourceData"] = capo_rolesanywhere.types.source_data._serialize_json(
             value["source_data"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         out["source_type"] = data["sourceType"]
     if data.get("sourceData") is not None:
         import capo_rolesanywhere.types.source_data
 
-        out["source_data"] = capo_rolesanywhere.types.source_data.deserialize_json(
+        out["source_data"] = capo_rolesanywhere.types.source_data._deserialize_json(
             data["sourceData"]
         )
     return out

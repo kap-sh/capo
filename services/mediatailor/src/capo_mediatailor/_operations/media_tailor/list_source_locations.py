@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.list_source_locations_response.ListSourceLocationsResponse:
-    out: capo_mediatailor.types.list_source_locations_response.ListSourceLocationsResponse = capo_mediatailor.types.list_source_locations_response.deserialize_json(
+    out: capo_mediatailor.types.list_source_locations_response.ListSourceLocationsResponse = capo_mediatailor.types.list_source_locations_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -44,7 +44,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.list_source_locations_response.ListSourceLocationsResponse:
-    out: capo_mediatailor.types.list_source_locations_response.ListSourceLocationsResponse = capo_mediatailor.types.list_source_locations_response.deserialize_json(
+    out: capo_mediatailor.types.list_source_locations_response.ListSourceLocationsResponse = capo_mediatailor.types.list_source_locations_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

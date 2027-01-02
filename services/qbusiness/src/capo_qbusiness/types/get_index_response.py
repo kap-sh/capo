@@ -55,7 +55,7 @@ class GetIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIndexResponse:
+def _deserialize_json(data: dict) -> GetIndexResponse:
     out: GetIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -68,32 +68,32 @@ def deserialize_json(data: dict) -> GetIndexResponse:
     if data.get("status") is not None:
         import capo_qbusiness.types.index_status
 
-        out["status"] = capo_qbusiness.types.index_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.index_status._deserialize_json(
             data["status"]
         )
     if data.get("type") is not None:
         import capo_qbusiness.types.index_type
 
-        out["type"] = capo_qbusiness.types.index_type.deserialize_json(data["type"])
+        out["type"] = capo_qbusiness.types.index_type._deserialize_json(data["type"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("capacityConfiguration") is not None:
         import capo_qbusiness.types.index_capacity_configuration
 
         out["capacity_configuration"] = (
-            capo_qbusiness.types.index_capacity_configuration.deserialize_json(
+            capo_qbusiness.types.index_capacity_configuration._deserialize_json(
                 data["capacityConfiguration"]
             )
         )
@@ -101,19 +101,21 @@ def deserialize_json(data: dict) -> GetIndexResponse:
         import capo_qbusiness.types.document_attribute_configurations
 
         out["document_attribute_configurations"] = (
-            capo_qbusiness.types.document_attribute_configurations.deserialize_json(
+            capo_qbusiness.types.document_attribute_configurations._deserialize_json(
                 data["documentAttributeConfigurations"]
             )
         )
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     if data.get("indexStatistics") is not None:
         import capo_qbusiness.types.index_statistics
 
         out["index_statistics"] = (
-            capo_qbusiness.types.index_statistics.deserialize_json(
+            capo_qbusiness.types.index_statistics._deserialize_json(
                 data["indexStatistics"]
             )
         )

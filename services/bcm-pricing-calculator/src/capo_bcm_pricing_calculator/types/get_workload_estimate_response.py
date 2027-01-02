@@ -46,7 +46,7 @@ class GetWorkloadEstimateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
     out: GetWorkloadEstimateResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["expiresAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
         import capo_bcm_pricing_calculator.types.workload_estimate_rate_type
 
         out["rate_type"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_rate_type.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.workload_estimate_rate_type._deserialize_aws_json_1_0(
                 data["rateType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["rate_timestamp"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["rateTimestamp"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
         import capo_bcm_pricing_calculator.types.workload_estimate_status
 
         out["status"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_status.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.workload_estimate_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkloadEstimateResponse:
         import capo_bcm_pricing_calculator.types.currency_code
 
         out["cost_currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.currency_code._deserialize_aws_json_1_0(
                 data["costCurrency"]
             )
         )

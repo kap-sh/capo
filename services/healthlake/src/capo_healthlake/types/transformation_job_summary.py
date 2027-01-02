@@ -32,7 +32,7 @@ class TransformationJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TransformationJobSummary:
+def _deserialize_aws_json_1_0(data: dict) -> TransformationJobSummary:
     out: TransformationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobSummary:
         import capo_healthlake.types.transformation_job_status
 
         out["job_status"] = (
-            capo_healthlake.types.transformation_job_status.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_status._deserialize_aws_json_1_0(
                 data["JobStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobSummary:
     if data.get("SubmitTime") is not None:
         import capo_healthlake.types.date_time
 
-        out["submit_time"] = capo_healthlake.types.date_time.deserialize_aws_json_1_0(
+        out["submit_time"] = capo_healthlake.types.date_time._deserialize_aws_json_1_0(
             data["SubmitTime"]
         )
     else:
@@ -70,14 +70,14 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobSummary:
     if data.get("EndTime") is not None:
         import capo_healthlake.types.date_time
 
-        out["end_time"] = capo_healthlake.types.date_time.deserialize_aws_json_1_0(
+        out["end_time"] = capo_healthlake.types.date_time._deserialize_aws_json_1_0(
             data["EndTime"]
         )
     if data.get("SourceFormat") is not None:
         import capo_healthlake.types.source_format
 
         out["source_format"] = (
-            capo_healthlake.types.source_format.deserialize_aws_json_1_0(
+            capo_healthlake.types.source_format._deserialize_aws_json_1_0(
                 data["SourceFormat"]
             )
         )

@@ -17,12 +17,12 @@ class ListEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventsResponse:
+def _deserialize_json(data: dict) -> ListEventsResponse:
     out: ListEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_devops_guru.types.events
 
-        out["events"] = capo_devops_guru.types.events.deserialize_json(data["Events"])
+        out["events"] = capo_devops_guru.types.events._deserialize_json(data["Events"])
     else:
         out["events"] = []
     if data.get("NextToken") is not None:

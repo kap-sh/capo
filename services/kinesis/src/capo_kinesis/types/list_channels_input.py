@@ -22,13 +22,13 @@ class ListChannelsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListChannelsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListChannelsInput) -> dict:
     out: dict = {}
     if "stream_filter" in value:
         import capo_kinesis.types.stream_filter_list
 
         out["StreamFilter"] = (
-            capo_kinesis.types.stream_filter_list.serialize_aws_json_1_1(
+            capo_kinesis.types.stream_filter_list._serialize_aws_json_1_1(
                 value["stream_filter"]
             )
         )

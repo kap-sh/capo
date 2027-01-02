@@ -19,7 +19,7 @@ Backend: TypeAlias = BackendVirtualServiceMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Backend) -> dict:
+def _serialize_json(value: Backend) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Backend: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Backend) -> dict:
         import capo_app_mesh.types.virtual_service_backend
 
         return {
-            "virtualService": capo_app_mesh.types.virtual_service_backend.serialize_json(
+            "virtualService": capo_app_mesh.types.virtual_service_backend._serialize_json(
                 value["virtualService"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Backend) -> dict:
         raise SerializationError("Backend: no variant present")
 
 
-def deserialize_json(data: dict) -> Backend:
+def _deserialize_json(data: dict) -> Backend:
     if data.get("virtualService") is not None:
         import capo_app_mesh.types.virtual_service_backend
 
         return {
-            "virtualService": capo_app_mesh.types.virtual_service_backend.deserialize_json(
+            "virtualService": capo_app_mesh.types.virtual_service_backend._deserialize_json(
                 data["virtualService"]
             )
         }

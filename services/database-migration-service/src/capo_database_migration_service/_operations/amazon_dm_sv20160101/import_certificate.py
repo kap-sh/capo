@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidCertificateFault":
-            raise capo_database_migration_service.errors.invalid_certificate_fault.InvalidCertificateFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.invalid_certificate_fault.InvalidCertificateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_database_migration_service.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsFault":
-            raise capo_database_migration_service.errors.resource_already_exists_fault.ResourceAlreadyExistsFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.resource_already_exists_fault.ResourceAlreadyExistsFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceQuotaExceededFault":
-            raise capo_database_migration_service.errors.resource_quota_exceeded_fault.ResourceQuotaExceededFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.resource_quota_exceeded_fault.ResourceQuotaExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.import_certificate_response.ImportCertificateResponse:
-    out: capo_database_migration_service.types.import_certificate_response.ImportCertificateResponse = capo_database_migration_service.types.import_certificate_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.import_certificate_response.ImportCertificateResponse = capo_database_migration_service.types.import_certificate_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.import_certificate_response.ImportCertificateResponse:
-    out: capo_database_migration_service.types.import_certificate_response.ImportCertificateResponse = capo_database_migration_service.types.import_certificate_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.import_certificate_response.ImportCertificateResponse = capo_database_migration_service.types.import_certificate_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonDMSv20160101.ImportCertificate"
     body: bytes | None = json.dumps(
-        capo_database_migration_service.types.import_certificate_message.serialize_aws_json_1_1(
+        capo_database_migration_service.types.import_certificate_message._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

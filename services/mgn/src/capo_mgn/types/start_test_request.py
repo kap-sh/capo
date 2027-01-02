@@ -20,25 +20,25 @@ class StartTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestRequest) -> dict:
+def _serialize_json(value: StartTestRequest) -> dict:
     out: dict = {}
     import capo_mgn.types.start_test_request_source_server_i_ds
 
     out["sourceServerIDs"] = (
-        capo_mgn.types.start_test_request_source_server_i_ds.serialize_json(
+        capo_mgn.types.start_test_request_source_server_i_ds._serialize_json(
             value["source_server_i_ds"]
         )
     )
     if "tags" in value:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_mgn.types.tags_map._serialize_json(value["tags"])
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
 
 
-def redact_sensitive(value: StartTestRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartTestRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

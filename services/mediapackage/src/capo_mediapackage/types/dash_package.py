@@ -67,26 +67,26 @@ class DashPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashPackage) -> dict:
+def _serialize_json(value: DashPackage) -> dict:
     out: dict = {}
     if "ad_triggers" in value:
         import capo_mediapackage.types.ad_triggers
 
-        out["adTriggers"] = capo_mediapackage.types.ad_triggers.serialize_json(
+        out["adTriggers"] = capo_mediapackage.types.ad_triggers._serialize_json(
             value["ad_triggers"]
         )
     if "ads_on_delivery_restrictions" in value:
         import capo_mediapackage.types.ads_on_delivery_restrictions
 
         out["adsOnDeliveryRestrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.serialize_json(
+            capo_mediapackage.types.ads_on_delivery_restrictions._serialize_json(
                 value["ads_on_delivery_restrictions"]
             )
         )
     if "encryption" in value:
         import capo_mediapackage.types.dash_encryption
 
-        out["encryption"] = capo_mediapackage.types.dash_encryption.serialize_json(
+        out["encryption"] = capo_mediapackage.types.dash_encryption._serialize_json(
             value["encryption"]
         )
     if "include_iframe_only_stream" in value:
@@ -94,7 +94,7 @@ def serialize_json(value: DashPackage) -> dict:
     if "manifest_layout" in value:
         import capo_mediapackage.types.manifest_layout
 
-        out["manifestLayout"] = capo_mediapackage.types.manifest_layout.serialize_json(
+        out["manifestLayout"] = capo_mediapackage.types.manifest_layout._serialize_json(
             value["manifest_layout"]
         )
     if "manifest_window_seconds" in value:
@@ -107,14 +107,14 @@ def serialize_json(value: DashPackage) -> dict:
         import capo_mediapackage.types.__list_of__period_triggers_element
 
         out["periodTriggers"] = (
-            capo_mediapackage.types.__list_of__period_triggers_element.serialize_json(
+            capo_mediapackage.types.__list_of__period_triggers_element._serialize_json(
                 value["period_triggers"]
             )
         )
     if "profile" in value:
         import capo_mediapackage.types.profile
 
-        out["profile"] = capo_mediapackage.types.profile.serialize_json(
+        out["profile"] = capo_mediapackage.types.profile._serialize_json(
             value["profile"]
         )
     if "segment_duration_seconds" in value:
@@ -123,7 +123,7 @@ def serialize_json(value: DashPackage) -> dict:
         import capo_mediapackage.types.segment_template_format
 
         out["segmentTemplateFormat"] = (
-            capo_mediapackage.types.segment_template_format.serialize_json(
+            capo_mediapackage.types.segment_template_format._serialize_json(
                 value["segment_template_format"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: DashPackage) -> dict:
         import capo_mediapackage.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage.types.stream_selection.serialize_json(
+            capo_mediapackage.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_json(value: DashPackage) -> dict:
     if "utc_timing" in value:
         import capo_mediapackage.types.utc_timing
 
-        out["utcTiming"] = capo_mediapackage.types.utc_timing.serialize_json(
+        out["utcTiming"] = capo_mediapackage.types.utc_timing._serialize_json(
             value["utc_timing"]
         )
     if "utc_timing_uri" in value:
@@ -150,26 +150,26 @@ def serialize_json(value: DashPackage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashPackage:
+def _deserialize_json(data: dict) -> DashPackage:
     out: DashPackage = {}  # type: ignore[typeddict-item]
     if data.get("adTriggers") is not None:
         import capo_mediapackage.types.ad_triggers
 
-        out["ad_triggers"] = capo_mediapackage.types.ad_triggers.deserialize_json(
+        out["ad_triggers"] = capo_mediapackage.types.ad_triggers._deserialize_json(
             data["adTriggers"]
         )
     if data.get("adsOnDeliveryRestrictions") is not None:
         import capo_mediapackage.types.ads_on_delivery_restrictions
 
         out["ads_on_delivery_restrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.deserialize_json(
+            capo_mediapackage.types.ads_on_delivery_restrictions._deserialize_json(
                 data["adsOnDeliveryRestrictions"]
             )
         )
     if data.get("encryption") is not None:
         import capo_mediapackage.types.dash_encryption
 
-        out["encryption"] = capo_mediapackage.types.dash_encryption.deserialize_json(
+        out["encryption"] = capo_mediapackage.types.dash_encryption._deserialize_json(
             data["encryption"]
         )
     if data.get("includeIframeOnlyStream") is not None:
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> DashPackage:
         import capo_mediapackage.types.manifest_layout
 
         out["manifest_layout"] = (
-            capo_mediapackage.types.manifest_layout.deserialize_json(
+            capo_mediapackage.types.manifest_layout._deserialize_json(
                 data["manifestLayout"]
             )
         )
@@ -192,14 +192,14 @@ def deserialize_json(data: dict) -> DashPackage:
         import capo_mediapackage.types.__list_of__period_triggers_element
 
         out["period_triggers"] = (
-            capo_mediapackage.types.__list_of__period_triggers_element.deserialize_json(
+            capo_mediapackage.types.__list_of__period_triggers_element._deserialize_json(
                 data["periodTriggers"]
             )
         )
     if data.get("profile") is not None:
         import capo_mediapackage.types.profile
 
-        out["profile"] = capo_mediapackage.types.profile.deserialize_json(
+        out["profile"] = capo_mediapackage.types.profile._deserialize_json(
             data["profile"]
         )
     if data.get("segmentDurationSeconds") is not None:
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> DashPackage:
         import capo_mediapackage.types.segment_template_format
 
         out["segment_template_format"] = (
-            capo_mediapackage.types.segment_template_format.deserialize_json(
+            capo_mediapackage.types.segment_template_format._deserialize_json(
                 data["segmentTemplateFormat"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> DashPackage:
         import capo_mediapackage.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage.types.stream_selection.deserialize_json(
+            capo_mediapackage.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> DashPackage:
     if data.get("utcTiming") is not None:
         import capo_mediapackage.types.utc_timing
 
-        out["utc_timing"] = capo_mediapackage.types.utc_timing.deserialize_json(
+        out["utc_timing"] = capo_mediapackage.types.utc_timing._deserialize_json(
             data["utcTiming"]
         )
     if data.get("utcTimingUri") is not None:

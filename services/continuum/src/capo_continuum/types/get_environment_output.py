@@ -44,7 +44,7 @@ class GetEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnvironmentOutput:
+def _deserialize_json(data: dict) -> GetEnvironmentOutput:
     out: GetEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetEnvironmentOutput:
     if data.get("status") is not None:
         import capo_continuum.types.environment_status
 
-        out["status"] = capo_continuum.types.environment_status.deserialize_json(
+        out["status"] = capo_continuum.types.environment_status._deserialize_json(
             data["status"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetEnvironmentOutput:
         import capo_continuum.types.environment_configuration_details
 
         out["configuration"] = (
-            capo_continuum.types.environment_configuration_details.deserialize_json(
+            capo_continuum.types.environment_configuration_details._deserialize_json(
                 data["configuration"]
             )
         )
@@ -117,5 +117,5 @@ def deserialize_json(data: dict) -> GetEnvironmentOutput:
     if data.get("tags") is not None:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_continuum.types.tag_map._deserialize_json(data["tags"])
     return out

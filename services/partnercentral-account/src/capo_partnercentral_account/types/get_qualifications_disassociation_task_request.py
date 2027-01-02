@@ -17,7 +17,7 @@ class GetQualificationsDisassociationTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetQualificationsDisassociationTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetQualificationsDisassociationTaskRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]

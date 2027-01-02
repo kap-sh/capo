@@ -14,21 +14,23 @@ class SourceIpConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceIpConfig) -> dict:
+def _serialize_aws_json_1_1(value: SourceIpConfig) -> dict:
     out: dict = {}
     if "cidrs" in value:
         import capo_sagemaker.types.cidrs
 
-        out["Cidrs"] = capo_sagemaker.types.cidrs.serialize_aws_json_1_1(value["cidrs"])
+        out["Cidrs"] = capo_sagemaker.types.cidrs._serialize_aws_json_1_1(
+            value["cidrs"]
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceIpConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SourceIpConfig:
     out: SourceIpConfig = {}  # type: ignore[typeddict-item]
     if data.get("Cidrs") is not None:
         import capo_sagemaker.types.cidrs
 
-        out["cidrs"] = capo_sagemaker.types.cidrs.deserialize_aws_json_1_1(
+        out["cidrs"] = capo_sagemaker.types.cidrs._deserialize_aws_json_1_1(
             data["Cidrs"]
         )
     return out

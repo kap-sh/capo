@@ -9,5 +9,5 @@ PermissionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PermissionType:
+def _deserialize_json(data: str) -> PermissionType:
     return cast(PermissionType, data)

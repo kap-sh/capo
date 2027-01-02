@@ -20,12 +20,12 @@ class BulkEmailEntryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BulkEmailEntryResult:
+def _deserialize_json(data: dict) -> BulkEmailEntryResult:
     out: BulkEmailEntryResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sesv2.types.bulk_email_status
 
-        out["status"] = capo_sesv2.types.bulk_email_status.deserialize_json(
+        out["status"] = capo_sesv2.types.bulk_email_status._deserialize_json(
             data["Status"]
         )
     if data.get("Error") is not None:

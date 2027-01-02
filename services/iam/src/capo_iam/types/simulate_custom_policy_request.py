@@ -59,19 +59,19 @@ class SimulateCustomPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SimulateCustomPolicyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_iam.types.simulation_policy_list_type
 
-    capo_iam.types.simulation_policy_list_type.serialize_query(
+    capo_iam.types.simulation_policy_list_type._serialize_query(
         value["policy_input_list"], pairs, f"{key_prefix}PolicyInputList"
     )
     if "permissions_boundary_policy_input_list" in value:
         import capo_iam.types.simulation_policy_list_type
 
-        capo_iam.types.simulation_policy_list_type.serialize_query(
+        capo_iam.types.simulation_policy_list_type._serialize_query(
             value["permissions_boundary_policy_input_list"],
             pairs,
             f"{key_prefix}PermissionsBoundaryPolicyInputList",
@@ -79,20 +79,20 @@ def serialize_query(
     if "ordered_organization_policy_input_list" in value:
         import capo_iam.types.organization_policy_list_type
 
-        capo_iam.types.organization_policy_list_type.serialize_query(
+        capo_iam.types.organization_policy_list_type._serialize_query(
             value["ordered_organization_policy_input_list"],
             pairs,
             f"{key_prefix}OrderedOrganizationPolicyInputList",
         )
     import capo_iam.types.action_name_list_type
 
-    capo_iam.types.action_name_list_type.serialize_query(
+    capo_iam.types.action_name_list_type._serialize_query(
         value["action_names"], pairs, f"{key_prefix}ActionNames"
     )
     if "resource_arns" in value:
         import capo_iam.types.resource_name_list_type
 
-        capo_iam.types.resource_name_list_type.serialize_query(
+        capo_iam.types.resource_name_list_type._serialize_query(
             value["resource_arns"], pairs, f"{key_prefix}ResourceArns"
         )
     if "resource_policy" in value:
@@ -104,7 +104,7 @@ def serialize_query(
     if "context_entries" in value:
         import capo_iam.types.context_entry_list_type
 
-        capo_iam.types.context_entry_list_type.serialize_query(
+        capo_iam.types.context_entry_list_type._serialize_query(
             value["context_entries"], pairs, f"{key_prefix}ContextEntries"
         )
     if "resource_handling_option" in value:

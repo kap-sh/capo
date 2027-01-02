@@ -48,7 +48,7 @@ class GetBatchJobExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBatchJobExecutionResponse:
+def _deserialize_json(data: dict) -> GetBatchJobExecutionResponse:
     out: GetBatchJobExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetBatchJobExecutionResponse:
     if data.get("startTime") is not None:
         import capo_m2.types.timestamp
 
-        out["start_time"] = capo_m2.types.timestamp.deserialize_json(data["startTime"])
+        out["start_time"] = capo_m2.types.timestamp._deserialize_json(data["startTime"])
     else:
         import datetime
 
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetBatchJobExecutionResponse:
     if data.get("endTime") is not None:
         import capo_m2.types.timestamp
 
-        out["end_time"] = capo_m2.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_m2.types.timestamp._deserialize_json(data["endTime"])
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]
     if data.get("returnCode") is not None:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetBatchJobExecutionResponse:
         import capo_m2.types.batch_job_identifier
 
         out["batch_job_identifier"] = (
-            capo_m2.types.batch_job_identifier.deserialize_json(
+            capo_m2.types.batch_job_identifier._deserialize_json(
                 data["batchJobIdentifier"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetBatchJobExecutionResponse:
         import capo_m2.types.job_step_restart_marker
 
         out["job_step_restart_marker"] = (
-            capo_m2.types.job_step_restart_marker.deserialize_json(
+            capo_m2.types.job_step_restart_marker._deserialize_json(
                 data["jobStepRestartMarker"]
             )
         )

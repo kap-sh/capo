@@ -24,7 +24,7 @@ class SAMLProviderListEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SAMLProviderListEntry:
+def _deserialize_query(el: Element) -> SAMLProviderListEntry:
     out: SAMLProviderListEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -33,14 +33,14 @@ def deserialize_query(el: Element) -> SAMLProviderListEntry:
     if child_valid_until is not None:
         import capo_iam.types.date_type
 
-        out["valid_until"] = capo_iam.types.date_type.deserialize_query(
+        out["valid_until"] = capo_iam.types.date_type._deserialize_query(
             child_valid_until
         )
     child_create_date = el.find("CreateDate")
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_is_trusted_identity_propagation_enabled = el.find(

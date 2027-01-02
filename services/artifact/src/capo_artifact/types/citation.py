@@ -25,7 +25,7 @@ class Citation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Citation:
+def _deserialize_json(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("sourceLabel") is not None:
         out["source_label"] = data["sourceLabel"]

@@ -17,19 +17,19 @@ class BatchCreateVariableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCreateVariableRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchCreateVariableRequest) -> dict:
     out: dict = {}
     import capo_frauddetector.types.variable_entry_list
 
     out["variableEntries"] = (
-        capo_frauddetector.types.variable_entry_list.serialize_aws_json_1_1(
+        capo_frauddetector.types.variable_entry_list._serialize_aws_json_1_1(
             value["variable_entries"]
         )
     )
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

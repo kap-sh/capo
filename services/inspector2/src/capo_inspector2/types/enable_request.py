@@ -22,18 +22,18 @@ class EnableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableRequest) -> dict:
+def _serialize_json(value: EnableRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_inspector2.types.account_id_set
 
-        out["accountIds"] = capo_inspector2.types.account_id_set.serialize_json(
+        out["accountIds"] = capo_inspector2.types.account_id_set._serialize_json(
             value["account_ids"]
         )
     import capo_inspector2.types.enable_resource_type_list
 
     out["resourceTypes"] = (
-        capo_inspector2.types.enable_resource_type_list.serialize_json(
+        capo_inspector2.types.enable_resource_type_list._serialize_json(
             value["resource_types"]
         )
     )

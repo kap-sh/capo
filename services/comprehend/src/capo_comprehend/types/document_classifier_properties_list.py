@@ -11,7 +11,7 @@ DocumentClassifierPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DocumentClassifierPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentClassifierPropertiesList:
     import capo_comprehend.types.document_classifier_properties
 
     out: DocumentClassifierPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentClassifierPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_classifier_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentClassifierPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DocumentClassifierPropertiesList:
+def _deserialize_cbor(data: list) -> DocumentClassifierPropertiesList:
     import capo_comprehend.types.document_classifier_properties
 
     out: DocumentClassifierPropertiesList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> DocumentClassifierPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_classifier_properties.deserialize_cbor(item)
+            capo_comprehend.types.document_classifier_properties._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: DocumentClassifierPropertiesList) -> list[Any]:
+def _redact_sensitive(value: DocumentClassifierPropertiesList) -> list[Any]:
     import capo_comprehend.types.document_classifier_properties
 
     return [
-        capo_comprehend.types.document_classifier_properties.redact_sensitive(item)
+        capo_comprehend.types.document_classifier_properties._redact_sensitive(item)
         for item in value
     ]

@@ -19,7 +19,7 @@ class DatasetLabelDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatasetLabelDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetLabelDescription:
     out: DatasetLabelDescription = {}  # type: ignore[typeddict-item]
     if data.get("LabelName") is not None:
         out["label_name"] = data["LabelName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetLabelDescription:
         import capo_rekognition.types.dataset_label_stats
 
         out["label_stats"] = (
-            capo_rekognition.types.dataset_label_stats.deserialize_aws_json_1_1(
+            capo_rekognition.types.dataset_label_stats._deserialize_aws_json_1_1(
                 data["LabelStats"]
             )
         )

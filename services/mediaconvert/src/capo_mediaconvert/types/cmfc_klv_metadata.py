@@ -10,9 +10,9 @@ CmfcKlvMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcKlvMetadata) -> str:
+def _serialize_json(value: CmfcKlvMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcKlvMetadata:
+def _deserialize_json(data: str) -> CmfcKlvMetadata:
     return cast(CmfcKlvMetadata, data)

@@ -11,5 +11,5 @@ ResourcesGroupingRecGenStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourcesGroupingRecGenStatusType:
+def _deserialize_json(data: str) -> ResourcesGroupingRecGenStatusType:
     return cast(ResourcesGroupingRecGenStatusType, data)

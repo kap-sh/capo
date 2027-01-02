@@ -24,13 +24,15 @@ class SearchMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchMetricsResponse:
+def _deserialize_json(data: dict) -> SearchMetricsResponse:
     out: SearchMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_connect.types.metric_search_summary_list
 
-        out["metrics"] = capo_connect.types.metric_search_summary_list.deserialize_json(
-            data["Metrics"]
+        out["metrics"] = (
+            capo_connect.types.metric_search_summary_list._deserialize_json(
+                data["Metrics"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

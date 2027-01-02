@@ -31,7 +31,7 @@ class InfluxDBBatchConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfluxDBBatchConfig) -> dict:
+def _serialize_json(value: InfluxDBBatchConfig) -> dict:
     out: dict = {}
     if "max_batch_size" in value:
         out["maxBatchSize"] = value["max_batch_size"]
@@ -43,7 +43,7 @@ def serialize_json(value: InfluxDBBatchConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InfluxDBBatchConfig:
+def _deserialize_json(data: dict) -> InfluxDBBatchConfig:
     out: InfluxDBBatchConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxBatchSize") is not None:
         out["max_batch_size"] = data["maxBatchSize"]

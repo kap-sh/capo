@@ -9,10 +9,10 @@ DocumentList: TypeAlias = list["capo_kendra.types.document.Document"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentList) -> list:
+def _serialize_aws_json_1_1(value: DocumentList) -> list:
     import capo_kendra.types.document
 
     out: list = []
     for item in value:
-        out.append(capo_kendra.types.document.serialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.document._serialize_aws_json_1_1(item))
     return out

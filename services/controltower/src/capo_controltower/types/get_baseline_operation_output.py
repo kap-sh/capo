@@ -16,13 +16,13 @@ class GetBaselineOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBaselineOperationOutput:
+def _deserialize_json(data: dict) -> GetBaselineOperationOutput:
     out: GetBaselineOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("baselineOperation") is not None:
         import capo_controltower.types.baseline_operation
 
         out["baseline_operation"] = (
-            capo_controltower.types.baseline_operation.deserialize_json(
+            capo_controltower.types.baseline_operation._deserialize_json(
                 data["baselineOperation"]
             )
         )

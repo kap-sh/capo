@@ -14,7 +14,7 @@ class StartDashboardRefreshResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartDashboardRefreshResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartDashboardRefreshResponse:
     out: StartDashboardRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("RefreshId") is not None:
         out["refresh_id"] = data["RefreshId"]

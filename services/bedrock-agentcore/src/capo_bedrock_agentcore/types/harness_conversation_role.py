@@ -9,9 +9,9 @@ HarnessConversationRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessConversationRole) -> str:
+def _serialize_json(value: HarnessConversationRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarnessConversationRole:
+def _deserialize_json(data: str) -> HarnessConversationRole:
     return cast(HarnessConversationRole, data)

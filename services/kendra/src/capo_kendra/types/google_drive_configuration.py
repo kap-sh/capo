@@ -43,14 +43,14 @@ class GoogleDriveConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
     out: dict = {}
     out["SecretArn"] = value["secret_arn"]
     if "inclusion_patterns" in value:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
         import capo_kendra.types.exclude_mime_types_list
 
         out["ExcludeMimeTypes"] = (
-            capo_kendra.types.exclude_mime_types_list.serialize_aws_json_1_1(
+            capo_kendra.types.exclude_mime_types_list._serialize_aws_json_1_1(
                 value["exclude_mime_types"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
         import capo_kendra.types.exclude_user_accounts_list
 
         out["ExcludeUserAccounts"] = (
-            capo_kendra.types.exclude_user_accounts_list.serialize_aws_json_1_1(
+            capo_kendra.types.exclude_user_accounts_list._serialize_aws_json_1_1(
                 value["exclude_user_accounts"]
             )
         )
@@ -90,14 +90,14 @@ def serialize_aws_json_1_1(value: GoogleDriveConfiguration) -> dict:
         import capo_kendra.types.exclude_shared_drives_list
 
         out["ExcludeSharedDrives"] = (
-            capo_kendra.types.exclude_shared_drives_list.serialize_aws_json_1_1(
+            capo_kendra.types.exclude_shared_drives_list._serialize_aws_json_1_1(
                 value["exclude_shared_drives"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
     out: GoogleDriveConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SecretArn") is not None:
         out["secret_arn"] = data["SecretArn"]
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
         import capo_kendra.types.exclude_mime_types_list
 
         out["exclude_mime_types"] = (
-            capo_kendra.types.exclude_mime_types_list.deserialize_aws_json_1_1(
+            capo_kendra.types.exclude_mime_types_list._deserialize_aws_json_1_1(
                 data["ExcludeMimeTypes"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
         import capo_kendra.types.exclude_user_accounts_list
 
         out["exclude_user_accounts"] = (
-            capo_kendra.types.exclude_user_accounts_list.deserialize_aws_json_1_1(
+            capo_kendra.types.exclude_user_accounts_list._deserialize_aws_json_1_1(
                 data["ExcludeUserAccounts"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleDriveConfiguration:
         import capo_kendra.types.exclude_shared_drives_list
 
         out["exclude_shared_drives"] = (
-            capo_kendra.types.exclude_shared_drives_list.deserialize_aws_json_1_1(
+            capo_kendra.types.exclude_shared_drives_list._deserialize_aws_json_1_1(
                 data["ExcludeSharedDrives"]
             )
         )

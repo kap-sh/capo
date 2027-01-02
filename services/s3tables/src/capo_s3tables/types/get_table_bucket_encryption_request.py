@@ -14,6 +14,6 @@ class GetTableBucketEncryptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketEncryptionRequest) -> dict:
+def _serialize_json(value: GetTableBucketEncryptionRequest) -> dict:
     out: dict = {}
     return out

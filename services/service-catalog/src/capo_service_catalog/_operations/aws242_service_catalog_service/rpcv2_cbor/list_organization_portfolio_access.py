@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_cbor(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_service_catalog.errors.operation_not_supported_exception.OperationNotSupportedException.from_cbor(
+            raise capo_service_catalog.errors.operation_not_supported_exception.OperationNotSupportedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.list_organization_portfolio_access_output.ListOrganizationPortfolioAccessOutput:
-    out: capo_service_catalog.types.list_organization_portfolio_access_output.ListOrganizationPortfolioAccessOutput = capo_service_catalog.types.list_organization_portfolio_access_output.deserialize_cbor(
+    out: capo_service_catalog.types.list_organization_portfolio_access_output.ListOrganizationPortfolioAccessOutput = capo_service_catalog.types.list_organization_portfolio_access_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -58,7 +58,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.list_organization_portfolio_access_output.ListOrganizationPortfolioAccessOutput:
-    out: capo_service_catalog.types.list_organization_portfolio_access_output.ListOrganizationPortfolioAccessOutput = capo_service_catalog.types.list_organization_portfolio_access_output.deserialize_cbor(
+    out: capo_service_catalog.types.list_organization_portfolio_access_output.ListOrganizationPortfolioAccessOutput = capo_service_catalog.types.list_organization_portfolio_access_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_service_catalog.types.list_organization_portfolio_access_input.serialize_cbor(
+        capo_service_catalog.types.list_organization_portfolio_access_input._serialize_cbor(
             input_
         )
     )

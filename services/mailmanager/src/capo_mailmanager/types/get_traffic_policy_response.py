@@ -41,7 +41,7 @@ class GetTrafficPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
     out: GetTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyName") is not None:
         out["traffic_policy_name"] = data["TrafficPolicyName"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
         import capo_mailmanager.types.policy_statement_list
 
         out["policy_statements"] = (
-            capo_mailmanager.types.policy_statement_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.policy_statement_list._deserialize_aws_json_1_0(
                 data["PolicyStatements"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
         import capo_mailmanager.types.accept_action
 
         out["default_action"] = (
-            capo_mailmanager.types.accept_action.deserialize_aws_json_1_0(
+            capo_mailmanager.types.accept_action._deserialize_aws_json_1_0(
                 data["DefaultAction"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTrafficPolicyResponse:
+def _deserialize_cbor(data: dict) -> GetTrafficPolicyResponse:
     out: GetTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyName") is not None:
         out["traffic_policy_name"] = data["TrafficPolicyName"]
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> GetTrafficPolicyResponse:
         import capo_mailmanager.types.policy_statement_list
 
         out["policy_statements"] = (
-            capo_mailmanager.types.policy_statement_list.deserialize_cbor(
+            capo_mailmanager.types.policy_statement_list._deserialize_cbor(
                 data["PolicyStatements"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_cbor(data: dict) -> GetTrafficPolicyResponse:
     if data.get("DefaultAction") is not None:
         import capo_mailmanager.types.accept_action
 
-        out["default_action"] = capo_mailmanager.types.accept_action.deserialize_cbor(
+        out["default_action"] = capo_mailmanager.types.accept_action._deserialize_cbor(
             data["DefaultAction"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> GetTrafficPolicyResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastUpdatedTimestamp"]
             )
         )

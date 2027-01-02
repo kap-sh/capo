@@ -33,7 +33,7 @@ AgentRuntimeArtifact: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRuntimeArtifact) -> dict:
+def _serialize_json(value: AgentRuntimeArtifact) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgentRuntimeArtifact: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -42,7 +42,7 @@ def serialize_json(value: AgentRuntimeArtifact) -> dict:
         import capo_bedrock_agentcore_control.types.container_configuration
 
         return {
-            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration.serialize_json(
+            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration._serialize_json(
                 value["containerConfiguration"]
             )
         }
@@ -50,7 +50,7 @@ def serialize_json(value: AgentRuntimeArtifact) -> dict:
         import capo_bedrock_agentcore_control.types.code_configuration
 
         return {
-            "codeConfiguration": capo_bedrock_agentcore_control.types.code_configuration.serialize_json(
+            "codeConfiguration": capo_bedrock_agentcore_control.types.code_configuration._serialize_json(
                 value["codeConfiguration"]
             )
         }
@@ -58,12 +58,12 @@ def serialize_json(value: AgentRuntimeArtifact) -> dict:
         raise SerializationError("AgentRuntimeArtifact: no variant present")
 
 
-def deserialize_json(data: dict) -> AgentRuntimeArtifact:
+def _deserialize_json(data: dict) -> AgentRuntimeArtifact:
     if data.get("containerConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.container_configuration
 
         return {
-            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration.deserialize_json(
+            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration._deserialize_json(
                 data["containerConfiguration"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AgentRuntimeArtifact:
         import capo_bedrock_agentcore_control.types.code_configuration
 
         return {
-            "codeConfiguration": capo_bedrock_agentcore_control.types.code_configuration.deserialize_json(
+            "codeConfiguration": capo_bedrock_agentcore_control.types.code_configuration._deserialize_json(
                 data["codeConfiguration"]
             )
         }

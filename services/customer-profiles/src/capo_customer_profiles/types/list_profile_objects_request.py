@@ -31,14 +31,16 @@ class ListProfileObjectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileObjectsRequest) -> dict:
+def _serialize_json(value: ListProfileObjectsRequest) -> dict:
     out: dict = {}
     out["ObjectTypeName"] = value["object_type_name"]
     out["ProfileId"] = value["profile_id"]
     if "object_filter" in value:
         import capo_customer_profiles.types.object_filter
 
-        out["ObjectFilter"] = capo_customer_profiles.types.object_filter.serialize_json(
-            value["object_filter"]
+        out["ObjectFilter"] = (
+            capo_customer_profiles.types.object_filter._serialize_json(
+                value["object_filter"]
+            )
         )
     return out

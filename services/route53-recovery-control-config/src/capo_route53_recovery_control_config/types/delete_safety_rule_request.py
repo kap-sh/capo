@@ -14,6 +14,6 @@ class DeleteSafetyRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSafetyRuleRequest) -> dict:
+def _serialize_json(value: DeleteSafetyRuleRequest) -> dict:
     out: dict = {}
     return out

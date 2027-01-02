@@ -24,17 +24,19 @@ class CreateRecommenderSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommenderSchemaRequest) -> dict:
+def _serialize_json(value: CreateRecommenderSchemaRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.recommender_schema_fields
 
     out["Fields"] = (
-        capo_customer_profiles.types.recommender_schema_fields.serialize_json(
+        capo_customer_profiles.types.recommender_schema_fields._serialize_json(
             value["fields"]
         )
     )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out

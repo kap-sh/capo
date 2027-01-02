@@ -19,12 +19,12 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfiguration) -> dict:
+def _serialize_json(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_aiops.types.encryption_configuration_type
 
-        out["type"] = capo_aiops.types.encryption_configuration_type.serialize_json(
+        out["type"] = capo_aiops.types.encryption_configuration_type._serialize_json(
             value["type"]
         )
     if "kms_key_id" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: EncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfiguration:
+def _deserialize_json(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_aiops.types.encryption_configuration_type
 
-        out["type"] = capo_aiops.types.encryption_configuration_type.deserialize_json(
+        out["type"] = capo_aiops.types.encryption_configuration_type._deserialize_json(
             data["type"]
         )
     if data.get("kmsKeyId") is not None:

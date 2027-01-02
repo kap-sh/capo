@@ -21,13 +21,13 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("ASSERTION") is not None:
         import capo_route53_recovery_control_config.types.assertion_rule
 
         out["assertion"] = (
-            capo_route53_recovery_control_config.types.assertion_rule.deserialize_json(
+            capo_route53_recovery_control_config.types.assertion_rule._deserialize_json(
                 data["ASSERTION"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_route53_recovery_control_config.types.gating_rule
 
         out["gating"] = (
-            capo_route53_recovery_control_config.types.gating_rule.deserialize_json(
+            capo_route53_recovery_control_config.types.gating_rule._deserialize_json(
                 data["GATING"]
             )
         )

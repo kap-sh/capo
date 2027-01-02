@@ -28,12 +28,12 @@ DeploymentSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSourceConfig:
+def _deserialize_json(data: dict) -> DeploymentSourceConfig:
     if data.get("GitSource") is not None:
         import capo_amplifygen3.types.deployment_git_source
 
         return {
-            "GitSource": capo_amplifygen3.types.deployment_git_source.deserialize_json(
+            "GitSource": capo_amplifygen3.types.deployment_git_source._deserialize_json(
                 data["GitSource"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> DeploymentSourceConfig:
         import capo_amplifygen3.types.deployment_manual_upload_source
 
         return {
-            "ManualUploadSource": capo_amplifygen3.types.deployment_manual_upload_source.deserialize_json(
+            "ManualUploadSource": capo_amplifygen3.types.deployment_manual_upload_source._deserialize_json(
                 data["ManualUploadSource"]
             )
         }

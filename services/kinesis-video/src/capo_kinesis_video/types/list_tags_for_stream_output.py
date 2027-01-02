@@ -17,14 +17,14 @@ class ListTagsForStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForStreamOutput:
+def _deserialize_json(data: dict) -> ListTagsForStreamOutput:
     out: ListTagsForStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Tags") is not None:
         import capo_kinesis_video.types.resource_tags
 
-        out["tags"] = capo_kinesis_video.types.resource_tags.deserialize_json(
+        out["tags"] = capo_kinesis_video.types.resource_tags._deserialize_json(
             data["Tags"]
         )
     return out

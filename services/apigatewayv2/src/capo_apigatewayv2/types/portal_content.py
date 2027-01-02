@@ -24,7 +24,7 @@ class PortalContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalContent) -> dict:
+def _serialize_json(value: PortalContent) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -33,13 +33,13 @@ def serialize_json(value: PortalContent) -> dict:
     if "theme" in value:
         import capo_apigatewayv2.types.portal_theme
 
-        out["theme"] = capo_apigatewayv2.types.portal_theme.serialize_json(
+        out["theme"] = capo_apigatewayv2.types.portal_theme._serialize_json(
             value["theme"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PortalContent:
+def _deserialize_json(data: dict) -> PortalContent:
     out: PortalContent = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> PortalContent:
     if data.get("theme") is not None:
         import capo_apigatewayv2.types.portal_theme
 
-        out["theme"] = capo_apigatewayv2.types.portal_theme.deserialize_json(
+        out["theme"] = capo_apigatewayv2.types.portal_theme._deserialize_json(
             data["theme"]
         )
     return out

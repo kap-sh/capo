@@ -353,7 +353,7 @@ class CloudWatchClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudWatchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -458,7 +458,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDatasetKmsKey")
         )
         input_: capo_cloudwatch.types.associate_dataset_kms_key_input.AssociateDatasetKmsKeyInput = {}
@@ -529,7 +529,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceMetricsConfiguration")
         )
         input_: capo_cloudwatch.types.create_resource_metrics_configuration_input.CreateResourceMetricsConfigurationInput = {}
@@ -592,7 +592,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlarmMuteRule")
         )
         input_: capo_cloudwatch.types.delete_alarm_mute_rule_input.DeleteAlarmMuteRuleInput = {}
@@ -655,7 +655,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlarms")
         )
         input_: capo_cloudwatch.types.delete_alarms_input.DeleteAlarmsInput = {}
@@ -743,7 +743,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnomalyDetector")
         )
         input_: capo_cloudwatch.types.delete_anomaly_detector_input.DeleteAnomalyDetectorInput = {}
@@ -823,7 +823,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDashboards")
         )
         input_: capo_cloudwatch.types.delete_dashboards_input.DeleteDashboardsInput = {}
@@ -890,7 +890,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInsightRules")
         )
         input_: capo_cloudwatch.types.delete_insight_rules_input.DeleteInsightRulesInput = {}
@@ -953,7 +953,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMetricDataQueryDefinition")
         )
         input_: capo_cloudwatch.types.delete_metric_data_query_definition_input.DeleteMetricDataQueryDefinitionInput = {}
@@ -1021,7 +1021,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMetricStream")
         )
         input_: capo_cloudwatch.types.delete_metric_stream_input.DeleteMetricStreamInput = {}
@@ -1085,7 +1085,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceMetricsConfiguration")
         )
         input_: capo_cloudwatch.types.delete_resource_metrics_configuration_input.DeleteResourceMetricsConfigurationInput = {}
@@ -1152,7 +1152,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlarmContributors")
         )
         input_: capo_cloudwatch.types.describe_alarm_contributors_input.DescribeAlarmContributorsInput = {}
@@ -1240,7 +1240,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlarmHistory")
         )
         input_: capo_cloudwatch.types.describe_alarm_history_input.DescribeAlarmHistoryInput = {}
@@ -1384,7 +1384,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlarms")
         )
         input_: capo_cloudwatch.types.describe_alarms_input.DescribeAlarmsInput = {}
@@ -1759,7 +1759,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlarmsForMetric")
         )
         input_: capo_cloudwatch.types.describe_alarms_for_metric_input.DescribeAlarmsForMetricInput = {}
@@ -1856,7 +1856,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnomalyDetectors")
         )
         input_: capo_cloudwatch.types.describe_anomaly_detectors_input.DescribeAnomalyDetectorsInput = {}
@@ -1976,7 +1976,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInsightRules")
         )
         input_: capo_cloudwatch.types.describe_insight_rules_input.DescribeInsightRulesInput = {}
@@ -2061,7 +2061,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAlarmActions")
         )
         input_: capo_cloudwatch.types.disable_alarm_actions_input.DisableAlarmActionsInput = {}
@@ -2128,7 +2128,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableInsightRules")
         )
         input_: capo_cloudwatch.types.disable_insight_rules_input.DisableInsightRulesInput = {}
@@ -2195,7 +2195,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDatasetKmsKey")
         )
         input_: capo_cloudwatch.types.disassociate_dataset_kms_key_input.DisassociateDatasetKmsKeyInput = {}
@@ -2256,7 +2256,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAlarmActions")
         )
         input_: capo_cloudwatch.types.enable_alarm_actions_input.EnableAlarmActionsInput = {}
@@ -2324,7 +2324,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableInsightRules")
         )
         input_: capo_cloudwatch.types.enable_insight_rules_input.EnableInsightRulesInput = {}
@@ -2388,7 +2388,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAlarmMuteRule")
         )
         input_: capo_cloudwatch.types.get_alarm_mute_rule_input.GetAlarmMuteRuleInput = {}
@@ -2502,7 +2502,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDashboard")
         )
         input_: capo_cloudwatch.types.get_dashboard_input.GetDashboardInput = {}
@@ -2568,7 +2568,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataset")
         )
         input_: capo_cloudwatch.types.get_dataset_input.GetDatasetInput = {}
@@ -2654,7 +2654,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightRuleReport")
         )
         input_: capo_cloudwatch.types.get_insight_rule_report_input.GetInsightRuleReportInput = {}
@@ -2748,7 +2748,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricData")
         )
         input_: capo_cloudwatch.types.get_metric_data_input.GetMetricDataInput = {}
@@ -2865,11 +2865,11 @@ class CloudWatchClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch.types.get_metric_data_query_definition_output
 
-            return capo_cloudwatch.types.get_metric_data_query_definition_output.redact_sensitive(
+            return capo_cloudwatch.types.get_metric_data_query_definition_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMetricDataQueryDefinition", redact_output=_redact_output
@@ -2957,7 +2957,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricStatistics")
         )
         input_: capo_cloudwatch.types.get_metric_statistics_input.GetMetricStatisticsInput = {}
@@ -3043,7 +3043,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricStream")
         )
         input_: capo_cloudwatch.types.get_metric_stream_input.GetMetricStreamInput = {}
@@ -3112,7 +3112,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricWidgetImage")
         )
         input_: capo_cloudwatch.types.get_metric_widget_image_input.GetMetricWidgetImageInput = {}
@@ -3171,7 +3171,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOTelEnrichment")
         )
         input_: capo_cloudwatch.types.get_o_tel_enrichment_input.GetOTelEnrichmentInput = {}
@@ -3233,7 +3233,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceMetricsConfiguration")
         )
         input_: capo_cloudwatch.types.get_resource_metrics_configuration_input.GetResourceMetricsConfigurationInput = {}
@@ -3306,7 +3306,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlarmMuteRules")
         )
         input_: capo_cloudwatch.types.list_alarm_mute_rules_input.ListAlarmMuteRulesInput = {}
@@ -3409,7 +3409,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDashboards")
         )
         input_: capo_cloudwatch.types.list_dashboards_input.ListDashboardsInput = {}
@@ -3509,7 +3509,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedInsightRules")
         )
         input_: capo_cloudwatch.types.list_managed_insight_rules_input.ListManagedInsightRulesInput = {}
@@ -3606,7 +3606,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetricDataQueryDefinitions")
         )
         input_: capo_cloudwatch.types.list_metric_data_query_definitions_input.ListMetricDataQueryDefinitionsInput = {}
@@ -3715,7 +3715,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetrics")
         )
         input_: capo_cloudwatch.types.list_metrics_input.ListMetricsInput = {}
@@ -3834,7 +3834,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetricStreams")
         )
         input_: capo_cloudwatch.types.list_metric_streams_input.ListMetricStreamsInput = {}
@@ -3928,7 +3928,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cloudwatch.types.list_tags_for_resource_input.ListTagsForResourceInput = {}
@@ -4004,7 +4004,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAlarmMuteRule")
         )
         input_: capo_cloudwatch.types.put_alarm_mute_rule_input.PutAlarmMuteRuleInput = {}
@@ -4108,7 +4108,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAnomalyDetector")
         )
         input_: capo_cloudwatch.types.put_anomaly_detector_input.PutAnomalyDetectorInput = {}
@@ -4220,7 +4220,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCompositeAlarm")
         )
         input_: capo_cloudwatch.types.put_composite_alarm_input.PutCompositeAlarmInput = {}
@@ -4318,7 +4318,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDashboard")
         )
         input_: capo_cloudwatch.types.put_dashboard_input.PutDashboardInput = {}
@@ -4404,7 +4404,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInsightRule")
         )
         input_: capo_cloudwatch.types.put_insight_rule_input.PutInsightRuleInput = {}
@@ -4533,7 +4533,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLogAlarm")
         )
         input_: capo_cloudwatch.types.put_log_alarm_input.PutLogAlarmInput = {}
@@ -4632,7 +4632,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutManagedInsightRules")
         )
         input_: capo_cloudwatch.types.put_managed_insight_rules_input.PutManagedInsightRulesInput = {}
@@ -4780,7 +4780,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMetricAlarm")
         )
         input_: capo_cloudwatch.types.put_metric_alarm_input.PutMetricAlarmInput = {}
@@ -4909,7 +4909,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMetricData")
         )
         input_: capo_cloudwatch.types.put_metric_data_input.PutMetricDataInput = {}
@@ -4996,7 +4996,7 @@ class CloudWatchClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch.types.put_metric_data_query_definition_input
 
-            return capo_cloudwatch.types.put_metric_data_query_definition_input.redact_sensitive(
+            return capo_cloudwatch.types.put_metric_data_query_definition_input._redact_sensitive(
                 input_
             )
 
@@ -5005,11 +5005,11 @@ class CloudWatchClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch.types.put_metric_data_query_definition_output
 
-            return capo_cloudwatch.types.put_metric_data_query_definition_output.redact_sensitive(
+            return capo_cloudwatch.types.put_metric_data_query_definition_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutMetricDataQueryDefinition",
@@ -5122,7 +5122,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMetricStream")
         )
         input_: capo_cloudwatch.types.put_metric_stream_input.PutMetricStreamInput = {}
@@ -5209,7 +5209,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetAlarmState")
         )
         input_: capo_cloudwatch.types.set_alarm_state_input.SetAlarmStateInput = {}
@@ -5283,7 +5283,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetricStreams")
         )
         input_: capo_cloudwatch.types.start_metric_streams_input.StartMetricStreamsInput = {}
@@ -5357,7 +5357,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartOTelEnrichment")
         )
         input_: capo_cloudwatch.types.start_o_tel_enrichment_input.StartOTelEnrichmentInput = {}
@@ -5429,7 +5429,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMetricStreams")
         )
         input_: capo_cloudwatch.types.stop_metric_streams_input.StopMetricStreamsInput = {}
@@ -5486,7 +5486,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopOTelEnrichment")
         )
         input_: capo_cloudwatch.types.stop_o_tel_enrichment_input.StopOTelEnrichmentInput = {}
@@ -5556,7 +5556,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cloudwatch.types.tag_resource_input.TagResourceInput = {}
@@ -5630,7 +5630,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cloudwatch.types.untag_resource_input.UntagResourceInput = {}
@@ -5705,7 +5705,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOTelEnrichment")
         )
         input_: capo_cloudwatch.types.update_o_tel_enrichment_input.UpdateOTelEnrichmentInput = {}
@@ -5777,7 +5777,7 @@ class CloudWatchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceMetricsConfiguration")
         )
         input_: capo_cloudwatch.types.update_resource_metrics_configuration_input.UpdateResourceMetricsConfigurationInput = {}

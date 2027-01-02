@@ -13,22 +13,22 @@ class MCPServerCustomHeadersConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerCustomHeadersConfig) -> dict:
+def _serialize_json(value: MCPServerCustomHeadersConfig) -> dict:
     out: dict = {}
     import capo_devops_agent.types.custom_headers
 
-    out["headers"] = capo_devops_agent.types.custom_headers.serialize_json(
+    out["headers"] = capo_devops_agent.types.custom_headers._serialize_json(
         value["headers"]
     )
     return out
 
 
-def redact_sensitive(value: MCPServerCustomHeadersConfig) -> dict[str, Any]:
+def _redact_sensitive(value: MCPServerCustomHeadersConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "headers" in value:
         import capo_devops_agent.types.custom_headers
 
-        out["headers"] = capo_devops_agent.types.custom_headers.redact_sensitive(
+        out["headers"] = capo_devops_agent.types.custom_headers._redact_sensitive(
             value["headers"]
         )
     return out

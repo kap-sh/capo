@@ -11,7 +11,7 @@ AssociatedApplications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedApplications:
+def _deserialize_json(data: list) -> AssociatedApplications:
     import capo_migrationhubstrategy.types.associated_application
 
     out: AssociatedApplications = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssociatedApplications:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.associated_application.deserialize_json(
+            capo_migrationhubstrategy.types.associated_application._deserialize_json(
                 item
             )
         )

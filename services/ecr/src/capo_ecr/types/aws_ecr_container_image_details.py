@@ -40,7 +40,7 @@ class AwsEcrContainerImageDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AwsEcrContainerImageDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AwsEcrContainerImageDetails:
     out: AwsEcrContainerImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("architecture") is not None:
         out["architecture"] = data["architecture"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AwsEcrContainerImageDetails:
     if data.get("imageTags") is not None:
         import capo_ecr.types.image_tags_list
 
-        out["image_tags"] = capo_ecr.types.image_tags_list.deserialize_aws_json_1_1(
+        out["image_tags"] = capo_ecr.types.image_tags_list._deserialize_aws_json_1_1(
             data["imageTags"]
         )
     if data.get("platform") is not None:
@@ -59,13 +59,13 @@ def deserialize_aws_json_1_1(data: dict) -> AwsEcrContainerImageDetails:
     if data.get("pushedAt") is not None:
         import capo_ecr.types.date
 
-        out["pushed_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(
+        out["pushed_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(
             data["pushedAt"]
         )
     if data.get("lastInUseAt") is not None:
         import capo_ecr.types.date
 
-        out["last_in_use_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(
+        out["last_in_use_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(
             data["lastInUseAt"]
         )
     if data.get("inUseCount") is not None:

@@ -14,7 +14,7 @@ class GetOrganizationCustomRulePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOrganizationCustomRulePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetOrganizationCustomRulePolicyRequest) -> dict:
     out: dict = {}
     out["OrganizationConfigRuleName"] = value["organization_config_rule_name"]
     return out

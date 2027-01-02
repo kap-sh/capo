@@ -14,7 +14,7 @@ class AssetSourceUrlContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetSourceUrlContent) -> dict:
+def _serialize_json(value: AssetSourceUrlContent) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     return out

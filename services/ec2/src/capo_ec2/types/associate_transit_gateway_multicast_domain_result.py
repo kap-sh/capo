@@ -18,14 +18,14 @@ class AssociateTransitGatewayMulticastDomainResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateTransitGatewayMulticastDomainResult:
+def _deserialize_ec2_query(el: Element) -> AssociateTransitGatewayMulticastDomainResult:
     out: AssociateTransitGatewayMulticastDomainResult = {}  # type: ignore[typeddict-item]
     child_associations = el.find("associations")
     if child_associations is not None:
         import capo_ec2.types.transit_gateway_multicast_domain_associations
 
         out["associations"] = (
-            capo_ec2.types.transit_gateway_multicast_domain_associations.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain_associations._deserialize_ec2_query(
                 child_associations
             )
         )

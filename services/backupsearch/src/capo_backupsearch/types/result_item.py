@@ -26,12 +26,12 @@ ResultItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultItem:
+def _deserialize_json(data: dict) -> ResultItem:
     if data.get("S3ResultItem") is not None:
         import capo_backupsearch.types.s3_result_item
 
         return {
-            "S3ResultItem": capo_backupsearch.types.s3_result_item.deserialize_json(
+            "S3ResultItem": capo_backupsearch.types.s3_result_item._deserialize_json(
                 data["S3ResultItem"]
             )
         }
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ResultItem:
         import capo_backupsearch.types.ebs_result_item
 
         return {
-            "EBSResultItem": capo_backupsearch.types.ebs_result_item.deserialize_json(
+            "EBSResultItem": capo_backupsearch.types.ebs_result_item._deserialize_json(
                 data["EBSResultItem"]
             )
         }
@@ -52,18 +52,20 @@ def deserialize_json(data: dict) -> ResultItem:
         raise DeserializationError("ResultItem: no recognized variant key")
 
 
-def redact_sensitive(value: ResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: ResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "S3ResultItem" in value:
         import capo_backupsearch.types.s3_result_item
 
-        out["S3ResultItem"] = capo_backupsearch.types.s3_result_item.redact_sensitive(
+        out["S3ResultItem"] = capo_backupsearch.types.s3_result_item._redact_sensitive(
             value["S3ResultItem"]
         )
     if "EBSResultItem" in value:
         import capo_backupsearch.types.ebs_result_item
 
-        out["EBSResultItem"] = capo_backupsearch.types.ebs_result_item.redact_sensitive(
-            value["EBSResultItem"]
+        out["EBSResultItem"] = (
+            capo_backupsearch.types.ebs_result_item._redact_sensitive(
+                value["EBSResultItem"]
+            )
         )
     return out

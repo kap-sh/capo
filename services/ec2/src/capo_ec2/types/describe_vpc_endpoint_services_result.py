@@ -22,13 +22,13 @@ class DescribeVpcEndpointServicesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcEndpointServicesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcEndpointServicesResult:
     out: DescribeVpcEndpointServicesResult = {}  # type: ignore[typeddict-item]
     child_service_names = el.find("serviceNameSet")
     if child_service_names is not None:
         import capo_ec2.types.value_string_list
 
-        out["service_names"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["service_names"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_service_names
         )
     child_service_details = el.find("serviceDetailSet")
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVpcEndpointServicesResult:
         import capo_ec2.types.service_detail_set
 
         out["service_details"] = (
-            capo_ec2.types.service_detail_set.deserialize_ec2_query(
+            capo_ec2.types.service_detail_set._deserialize_ec2_query(
                 child_service_details
             )
         )

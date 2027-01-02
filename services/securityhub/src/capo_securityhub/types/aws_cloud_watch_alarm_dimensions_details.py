@@ -16,7 +16,7 @@ class AwsCloudWatchAlarmDimensionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudWatchAlarmDimensionsDetails) -> dict:
+def _serialize_json(value: AwsCloudWatchAlarmDimensionsDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsCloudWatchAlarmDimensionsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudWatchAlarmDimensionsDetails:
+def _deserialize_json(data: dict) -> AwsCloudWatchAlarmDimensionsDetails:
     out: AwsCloudWatchAlarmDimensionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

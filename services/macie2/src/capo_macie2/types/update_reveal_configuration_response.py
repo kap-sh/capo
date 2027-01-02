@@ -21,19 +21,19 @@ class UpdateRevealConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRevealConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateRevealConfigurationResponse:
     out: UpdateRevealConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_macie2.types.reveal_configuration
 
-        out["configuration"] = capo_macie2.types.reveal_configuration.deserialize_json(
+        out["configuration"] = capo_macie2.types.reveal_configuration._deserialize_json(
             data["configuration"]
         )
     if data.get("retrievalConfiguration") is not None:
         import capo_macie2.types.retrieval_configuration
 
         out["retrieval_configuration"] = (
-            capo_macie2.types.retrieval_configuration.deserialize_json(
+            capo_macie2.types.retrieval_configuration._deserialize_json(
                 data["retrievalConfiguration"]
             )
         )

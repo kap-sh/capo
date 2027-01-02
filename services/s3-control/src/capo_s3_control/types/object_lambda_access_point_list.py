@@ -13,23 +13,23 @@ ObjectLambdaAccessPointList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ObjectLambdaAccessPointList:
+def _deserialize_xml(el: Element) -> ObjectLambdaAccessPointList:
     import capo_s3_control.types.object_lambda_access_point
 
     out: ObjectLambdaAccessPointList = []
     for child in el.findall("ObjectLambdaAccessPoint"):
         out.append(
-            capo_s3_control.types.object_lambda_access_point.deserialize_xml(child)
+            capo_s3_control.types.object_lambda_access_point._deserialize_xml(child)
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ObjectLambdaAccessPointList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ObjectLambdaAccessPointList:
     import capo_s3_control.types.object_lambda_access_point
 
     out: ObjectLambdaAccessPointList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.object_lambda_access_point.deserialize_xml(child)
+            capo_s3_control.types.object_lambda_access_point._deserialize_xml(child)
         )
     return out

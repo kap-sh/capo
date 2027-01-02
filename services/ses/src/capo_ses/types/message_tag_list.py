@@ -9,7 +9,7 @@ MessageTagList: TypeAlias = list["capo_ses.types.message_tag.MessageTag"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MessageTagList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_ses.types.message_tag
@@ -18,10 +18,10 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_ses.types.message_tag.serialize_query(item, pairs, f"{prefix}.member.{n}")
+        capo_ses.types.message_tag._serialize_query(item, pairs, f"{prefix}.member.{n}")
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: MessageTagList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_ses.types.message_tag
@@ -30,4 +30,4 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_ses.types.message_tag.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_ses.types.message_tag._serialize_query(item, pairs, f"{prefix}.{n}")

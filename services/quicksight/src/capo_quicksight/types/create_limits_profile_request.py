@@ -28,7 +28,7 @@ class CreateLimitsProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLimitsProfileRequest) -> dict:
+def _serialize_json(value: CreateLimitsProfileRequest) -> dict:
     out: dict = {}
     out["profileName"] = value["profile_name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: CreateLimitsProfileRequest) -> dict:
     import capo_quicksight.types.create_limits_profile_request_resource_limits_map
 
     out["resourceLimits"] = (
-        capo_quicksight.types.create_limits_profile_request_resource_limits_map.serialize_json(
+        capo_quicksight.types.create_limits_profile_request_resource_limits_map._serialize_json(
             value["resource_limits"]
         )
     )

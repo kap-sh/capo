@@ -11,18 +11,18 @@ HarnessTools: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTools) -> list:
+def _serialize_json(value: HarnessTools) -> list:
     import capo_bedrock_agentcore_control.types.harness_tool
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.harness_tool.serialize_json(item)
+            capo_bedrock_agentcore_control.types.harness_tool._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> HarnessTools:
+def _deserialize_json(data: list) -> HarnessTools:
     import capo_bedrock_agentcore_control.types.harness_tool
 
     out: HarnessTools = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> HarnessTools:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.harness_tool.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.harness_tool._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: HarnessTools) -> list[Any]:
+def _redact_sensitive(value: HarnessTools) -> list[Any]:
     import capo_bedrock_agentcore_control.types.harness_tool
 
     return [
-        capo_bedrock_agentcore_control.types.harness_tool.redact_sensitive(item)
+        capo_bedrock_agentcore_control.types.harness_tool._redact_sensitive(item)
         for item in value
     ]

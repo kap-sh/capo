@@ -26,7 +26,7 @@ FieldIdentifierUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldIdentifierUnion) -> dict:
+def _serialize_json(value: FieldIdentifierUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FieldIdentifierUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"

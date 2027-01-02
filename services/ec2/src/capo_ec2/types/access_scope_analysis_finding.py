@@ -31,7 +31,7 @@ class AccessScopeAnalysisFinding(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AccessScopeAnalysisFinding:
+def _deserialize_ec2_query(el: Element) -> AccessScopeAnalysisFinding:
     out: AccessScopeAnalysisFinding = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_analysis_id = el.find(
         "networkInsightsAccessScopeAnalysisId"
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> AccessScopeAnalysisFinding:
         import capo_ec2.types.path_component_list
 
         out["finding_components"] = (
-            capo_ec2.types.path_component_list.deserialize_ec2_query(
+            capo_ec2.types.path_component_list._deserialize_ec2_query(
                 child_finding_components
             )
         )

@@ -6,9 +6,9 @@ BlueprintCategory: TypeAlias = Literal["TOOLING",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintCategory) -> str:
+def _serialize_json(value: BlueprintCategory) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BlueprintCategory:
+def _deserialize_json(data: str) -> BlueprintCategory:
     return cast(BlueprintCategory, data)

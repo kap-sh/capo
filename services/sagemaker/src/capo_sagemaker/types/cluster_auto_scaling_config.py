@@ -19,18 +19,20 @@ class ClusterAutoScalingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterAutoScalingConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterAutoScalingConfig) -> dict:
     out: dict = {}
     import capo_sagemaker.types.cluster_auto_scaling_mode
 
-    out["Mode"] = capo_sagemaker.types.cluster_auto_scaling_mode.serialize_aws_json_1_1(
-        value["mode"]
+    out["Mode"] = (
+        capo_sagemaker.types.cluster_auto_scaling_mode._serialize_aws_json_1_1(
+            value["mode"]
+        )
     )
     if "auto_scaler_type" in value:
         import capo_sagemaker.types.cluster_auto_scaler_type
 
         out["AutoScalerType"] = (
-            capo_sagemaker.types.cluster_auto_scaler_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_scaler_type._serialize_aws_json_1_1(
                 value["auto_scaler_type"]
             )
         )

@@ -14,6 +14,6 @@ class DeleteResourceTargetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourceTargetInput) -> dict:
+def _serialize_json(value: DeleteResourceTargetInput) -> dict:
     out: dict = {}
     return out

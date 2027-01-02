@@ -9,7 +9,7 @@ class ConverseMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConverseMetrics:
+def _deserialize_json(data: dict) -> ConverseMetrics:
     out: ConverseMetrics = {}  # type: ignore[typeddict-item]
     if data.get("latencyMs") is not None:
         out["latency_ms"] = data["latencyMs"]

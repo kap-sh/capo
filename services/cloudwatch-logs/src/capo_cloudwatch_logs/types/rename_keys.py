@@ -14,25 +14,25 @@ class RenameKeys(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenameKeys) -> dict:
+def _serialize_aws_json_1_1(value: RenameKeys) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.rename_key_entries
 
     out["entries"] = (
-        capo_cloudwatch_logs.types.rename_key_entries.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.rename_key_entries._serialize_aws_json_1_1(
             value["entries"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RenameKeys:
+def _deserialize_aws_json_1_1(data: dict) -> RenameKeys:
     out: RenameKeys = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_cloudwatch_logs.types.rename_key_entries
 
         out["entries"] = (
-            capo_cloudwatch_logs.types.rename_key_entries.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.rename_key_entries._deserialize_aws_json_1_1(
                 data["entries"]
             )
         )

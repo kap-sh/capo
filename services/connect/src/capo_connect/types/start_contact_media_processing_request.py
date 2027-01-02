@@ -25,7 +25,7 @@ class StartContactMediaProcessingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactMediaProcessingRequest) -> dict:
+def _serialize_json(value: StartContactMediaProcessingRequest) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["InstanceId"] = value["instance_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: StartContactMediaProcessingRequest) -> dict:
         import capo_connect.types.contact_media_processing_failure_mode
 
         out["FailureMode"] = (
-            capo_connect.types.contact_media_processing_failure_mode.serialize_json(
+            capo_connect.types.contact_media_processing_failure_mode._serialize_json(
                 value["failure_mode"]
             )
         )

@@ -23,7 +23,7 @@ class RedshiftInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RedshiftInstanceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftInstanceDetails:
     out: RedshiftInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:
         out["family"] = data["Family"]

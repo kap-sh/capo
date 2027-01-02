@@ -18,9 +18,9 @@ DBCapacityReservationState: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DBCapacityReservationState:
+def _from_query_text(text: str) -> DBCapacityReservationState:
     return cast(DBCapacityReservationState, text)
 
 
-def deserialize_query(el: Element) -> DBCapacityReservationState:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DBCapacityReservationState:
+    return _from_query_text(el.text or "")

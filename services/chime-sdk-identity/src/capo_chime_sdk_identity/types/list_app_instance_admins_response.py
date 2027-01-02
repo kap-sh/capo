@@ -22,7 +22,7 @@ class ListAppInstanceAdminsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppInstanceAdminsResponse:
+def _deserialize_json(data: dict) -> ListAppInstanceAdminsResponse:
     out: ListAppInstanceAdminsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceArn") is not None:
         out["app_instance_arn"] = data["AppInstanceArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListAppInstanceAdminsResponse:
         import capo_chime_sdk_identity.types.app_instance_admin_list
 
         out["app_instance_admins"] = (
-            capo_chime_sdk_identity.types.app_instance_admin_list.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance_admin_list._deserialize_json(
                 data["AppInstanceAdmins"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> ListAppInstanceAdminsResponse:
     return out
 
 
-def redact_sensitive(value: ListAppInstanceAdminsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAppInstanceAdminsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_admins" in value:
         import capo_chime_sdk_identity.types.app_instance_admin_list
 
         out["app_instance_admins"] = (
-            capo_chime_sdk_identity.types.app_instance_admin_list.redact_sensitive(
+            capo_chime_sdk_identity.types.app_instance_admin_list._redact_sensitive(
                 value["app_instance_admins"]
             )
         )

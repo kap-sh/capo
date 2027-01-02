@@ -16,7 +16,7 @@ class SendCisSessionHealthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendCisSessionHealthRequest) -> dict:
+def _serialize_json(value: SendCisSessionHealthRequest) -> dict:
     out: dict = {}
     out["scanJobId"] = value["scan_job_id"]
     out["sessionToken"] = value["session_token"]

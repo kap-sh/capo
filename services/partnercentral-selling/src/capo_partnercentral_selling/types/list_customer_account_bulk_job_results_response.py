@@ -17,13 +17,13 @@ class ListCustomerAccountBulkJobResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCustomerAccountBulkJobResultsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListCustomerAccountBulkJobResultsResponse:
     out: ListCustomerAccountBulkJobResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_partnercentral_selling.types.bulk_job_result_list
 
         out["results"] = (
-            capo_partnercentral_selling.types.bulk_job_result_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_job_result_list._deserialize_aws_json_1_0(
                 data["Results"]
             )
         )

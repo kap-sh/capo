@@ -37,21 +37,21 @@ class StageDeclaration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StageDeclaration) -> dict:
+def _serialize_aws_json_1_1(value: StageDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "blockers" in value:
         import capo_codepipeline.types.stage_blocker_declaration_list
 
         out["blockers"] = (
-            capo_codepipeline.types.stage_blocker_declaration_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.stage_blocker_declaration_list._serialize_aws_json_1_1(
                 value["blockers"]
             )
         )
     import capo_codepipeline.types.stage_action_declaration_list
 
     out["actions"] = (
-        capo_codepipeline.types.stage_action_declaration_list.serialize_aws_json_1_1(
+        capo_codepipeline.types.stage_action_declaration_list._serialize_aws_json_1_1(
             value["actions"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: StageDeclaration) -> dict:
         import capo_codepipeline.types.failure_conditions
 
         out["onFailure"] = (
-            capo_codepipeline.types.failure_conditions.serialize_aws_json_1_1(
+            capo_codepipeline.types.failure_conditions._serialize_aws_json_1_1(
                 value["on_failure"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: StageDeclaration) -> dict:
         import capo_codepipeline.types.success_conditions
 
         out["onSuccess"] = (
-            capo_codepipeline.types.success_conditions.serialize_aws_json_1_1(
+            capo_codepipeline.types.success_conditions._serialize_aws_json_1_1(
                 value["on_success"]
             )
         )
@@ -75,14 +75,14 @@ def serialize_aws_json_1_1(value: StageDeclaration) -> dict:
         import capo_codepipeline.types.before_entry_conditions
 
         out["beforeEntry"] = (
-            capo_codepipeline.types.before_entry_conditions.serialize_aws_json_1_1(
+            capo_codepipeline.types.before_entry_conditions._serialize_aws_json_1_1(
                 value["before_entry"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
+def _deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
     out: StageDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.stage_blocker_declaration_list
 
         out["blockers"] = (
-            capo_codepipeline.types.stage_blocker_declaration_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_blocker_declaration_list._deserialize_aws_json_1_1(
                 data["blockers"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.stage_action_declaration_list
 
         out["actions"] = (
-            capo_codepipeline.types.stage_action_declaration_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_action_declaration_list._deserialize_aws_json_1_1(
                 data["actions"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.failure_conditions
 
         out["on_failure"] = (
-            capo_codepipeline.types.failure_conditions.deserialize_aws_json_1_1(
+            capo_codepipeline.types.failure_conditions._deserialize_aws_json_1_1(
                 data["onFailure"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.success_conditions
 
         out["on_success"] = (
-            capo_codepipeline.types.success_conditions.deserialize_aws_json_1_1(
+            capo_codepipeline.types.success_conditions._deserialize_aws_json_1_1(
                 data["onSuccess"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.before_entry_conditions
 
         out["before_entry"] = (
-            capo_codepipeline.types.before_entry_conditions.deserialize_aws_json_1_1(
+            capo_codepipeline.types.before_entry_conditions._deserialize_aws_json_1_1(
                 data["beforeEntry"]
             )
         )
@@ -134,48 +134,48 @@ def deserialize_aws_json_1_1(data: dict) -> StageDeclaration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StageDeclaration) -> dict:
+def _serialize_cbor(value: StageDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "blockers" in value:
         import capo_codepipeline.types.stage_blocker_declaration_list
 
         out["blockers"] = (
-            capo_codepipeline.types.stage_blocker_declaration_list.serialize_cbor(
+            capo_codepipeline.types.stage_blocker_declaration_list._serialize_cbor(
                 value["blockers"]
             )
         )
     import capo_codepipeline.types.stage_action_declaration_list
 
     out["actions"] = (
-        capo_codepipeline.types.stage_action_declaration_list.serialize_cbor(
+        capo_codepipeline.types.stage_action_declaration_list._serialize_cbor(
             value["actions"]
         )
     )
     if "on_failure" in value:
         import capo_codepipeline.types.failure_conditions
 
-        out["onFailure"] = capo_codepipeline.types.failure_conditions.serialize_cbor(
+        out["onFailure"] = capo_codepipeline.types.failure_conditions._serialize_cbor(
             value["on_failure"]
         )
     if "on_success" in value:
         import capo_codepipeline.types.success_conditions
 
-        out["onSuccess"] = capo_codepipeline.types.success_conditions.serialize_cbor(
+        out["onSuccess"] = capo_codepipeline.types.success_conditions._serialize_cbor(
             value["on_success"]
         )
     if "before_entry" in value:
         import capo_codepipeline.types.before_entry_conditions
 
         out["beforeEntry"] = (
-            capo_codepipeline.types.before_entry_conditions.serialize_cbor(
+            capo_codepipeline.types.before_entry_conditions._serialize_cbor(
                 value["before_entry"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> StageDeclaration:
+def _deserialize_cbor(data: dict) -> StageDeclaration:
     out: StageDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -185,7 +185,7 @@ def deserialize_cbor(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.stage_blocker_declaration_list
 
         out["blockers"] = (
-            capo_codepipeline.types.stage_blocker_declaration_list.deserialize_cbor(
+            capo_codepipeline.types.stage_blocker_declaration_list._deserialize_cbor(
                 data["blockers"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_cbor(data: dict) -> StageDeclaration:
         import capo_codepipeline.types.stage_action_declaration_list
 
         out["actions"] = (
-            capo_codepipeline.types.stage_action_declaration_list.deserialize_cbor(
+            capo_codepipeline.types.stage_action_declaration_list._deserialize_cbor(
                 data["actions"]
             )
         )
@@ -202,20 +202,24 @@ def deserialize_cbor(data: dict) -> StageDeclaration:
     if data.get("onFailure") is not None:
         import capo_codepipeline.types.failure_conditions
 
-        out["on_failure"] = capo_codepipeline.types.failure_conditions.deserialize_cbor(
-            data["onFailure"]
+        out["on_failure"] = (
+            capo_codepipeline.types.failure_conditions._deserialize_cbor(
+                data["onFailure"]
+            )
         )
     if data.get("onSuccess") is not None:
         import capo_codepipeline.types.success_conditions
 
-        out["on_success"] = capo_codepipeline.types.success_conditions.deserialize_cbor(
-            data["onSuccess"]
+        out["on_success"] = (
+            capo_codepipeline.types.success_conditions._deserialize_cbor(
+                data["onSuccess"]
+            )
         )
     if data.get("beforeEntry") is not None:
         import capo_codepipeline.types.before_entry_conditions
 
         out["before_entry"] = (
-            capo_codepipeline.types.before_entry_conditions.deserialize_cbor(
+            capo_codepipeline.types.before_entry_conditions._deserialize_cbor(
                 data["beforeEntry"]
             )
         )

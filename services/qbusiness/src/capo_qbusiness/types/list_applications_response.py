@@ -17,14 +17,14 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationsResponse:
+def _deserialize_json(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("applications") is not None:
         import capo_qbusiness.types.applications
 
-        out["applications"] = capo_qbusiness.types.applications.deserialize_json(
+        out["applications"] = capo_qbusiness.types.applications._deserialize_json(
             data["applications"]
         )
     return out

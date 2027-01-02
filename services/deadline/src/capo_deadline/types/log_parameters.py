@@ -11,7 +11,7 @@ LogParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogParameters:
+def _deserialize_json(data: dict) -> LogParameters:
     out: LogParameters = {}
     for key, value in data.items():
         if value is None:

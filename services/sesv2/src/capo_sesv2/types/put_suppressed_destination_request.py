@@ -20,12 +20,12 @@ class PutSuppressedDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSuppressedDestinationRequest) -> dict:
+def _serialize_json(value: PutSuppressedDestinationRequest) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     import capo_sesv2.types.suppression_list_reason
 
-    out["Reason"] = capo_sesv2.types.suppression_list_reason.serialize_json(
+    out["Reason"] = capo_sesv2.types.suppression_list_reason._serialize_json(
         value["reason"]
     )
     if "tenant_name" in value:

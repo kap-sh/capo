@@ -18,7 +18,7 @@ class CoinbaseCdpTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoinbaseCdpTokenResponseOutput:
+def _deserialize_json(data: dict) -> CoinbaseCdpTokenResponseOutput:
     out: CoinbaseCdpTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("bearerToken") is not None:
         out["bearer_token"] = data["bearerToken"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CoinbaseCdpTokenResponseOutput:
     return out
 
 
-def redact_sensitive(value: CoinbaseCdpTokenResponseOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CoinbaseCdpTokenResponseOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bearer_token" in value:
         out["bearer_token"] = "*** Sensitive Data Redacted ***"

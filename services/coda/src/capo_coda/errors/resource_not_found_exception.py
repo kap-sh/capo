@@ -22,7 +22,7 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
     if data.get("ResourceType") is not None:
         import capo_coda.types.resource_type
 
-        out["resource_type"] = capo_coda.types.resource_type.deserialize_aws_json_1_0(
+        out["resource_type"] = capo_coda.types.resource_type._deserialize_aws_json_1_0(
             data["ResourceType"]
         )
     return out
@@ -62,7 +62,7 @@ class ResourceNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

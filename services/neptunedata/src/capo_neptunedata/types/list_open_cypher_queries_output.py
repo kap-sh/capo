@@ -18,7 +18,7 @@ class ListOpenCypherQueriesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOpenCypherQueriesOutput:
+def _deserialize_json(data: dict) -> ListOpenCypherQueriesOutput:
     out: ListOpenCypherQueriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptedQueryCount") is not None:
         out["accepted_query_count"] = data["acceptedQueryCount"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListOpenCypherQueriesOutput:
     if data.get("queries") is not None:
         import capo_neptunedata.types.open_cypher_queries
 
-        out["queries"] = capo_neptunedata.types.open_cypher_queries.deserialize_json(
+        out["queries"] = capo_neptunedata.types.open_cypher_queries._deserialize_json(
             data["queries"]
         )
     return out

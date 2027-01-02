@@ -38,7 +38,7 @@ class MethodSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MethodSetting:
+def _deserialize_json(data: dict) -> MethodSetting:
     out: MethodSetting = {}  # type: ignore[typeddict-item]
     if data.get("metricsEnabled") is not None:
         out["metrics_enabled"] = data["metricsEnabled"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> MethodSetting:
         import capo_api_gateway.types.unauthorized_cache_control_header_strategy
 
         out["unauthorized_cache_control_header_strategy"] = (
-            capo_api_gateway.types.unauthorized_cache_control_header_strategy.deserialize_json(
+            capo_api_gateway.types.unauthorized_cache_control_header_strategy._deserialize_json(
                 data["unauthorizedCacheControlHeaderStrategy"]
             )
         )

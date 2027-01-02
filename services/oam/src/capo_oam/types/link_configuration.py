@@ -21,32 +21,34 @@ class LinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkConfiguration) -> dict:
+def _serialize_json(value: LinkConfiguration) -> dict:
     out: dict = {}
     if "log_group_configuration" in value:
         import capo_oam.types.log_group_configuration
 
         out["LogGroupConfiguration"] = (
-            capo_oam.types.log_group_configuration.serialize_json(
+            capo_oam.types.log_group_configuration._serialize_json(
                 value["log_group_configuration"]
             )
         )
     if "metric_configuration" in value:
         import capo_oam.types.metric_configuration
 
-        out["MetricConfiguration"] = capo_oam.types.metric_configuration.serialize_json(
-            value["metric_configuration"]
+        out["MetricConfiguration"] = (
+            capo_oam.types.metric_configuration._serialize_json(
+                value["metric_configuration"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LinkConfiguration:
+def _deserialize_json(data: dict) -> LinkConfiguration:
     out: LinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupConfiguration") is not None:
         import capo_oam.types.log_group_configuration
 
         out["log_group_configuration"] = (
-            capo_oam.types.log_group_configuration.deserialize_json(
+            capo_oam.types.log_group_configuration._deserialize_json(
                 data["LogGroupConfiguration"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> LinkConfiguration:
         import capo_oam.types.metric_configuration
 
         out["metric_configuration"] = (
-            capo_oam.types.metric_configuration.deserialize_json(
+            capo_oam.types.metric_configuration._deserialize_json(
                 data["MetricConfiguration"]
             )
         )

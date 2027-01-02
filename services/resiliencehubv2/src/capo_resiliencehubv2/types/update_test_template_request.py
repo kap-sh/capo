@@ -21,7 +21,7 @@ class UpdateTestTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTestTemplateRequest) -> dict:
+def _serialize_json(value: UpdateTestTemplateRequest) -> dict:
     out: dict = {}
     out["testTemplateArn"] = value["test_template_arn"]
     if "description" in value:

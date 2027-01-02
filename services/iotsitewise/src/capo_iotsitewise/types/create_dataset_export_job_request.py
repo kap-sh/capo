@@ -33,14 +33,14 @@ class CreateDatasetExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetExportJobRequest) -> dict:
+def _serialize_json(value: CreateDatasetExportJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["destinationS3Uri"] = value["destination_s3_uri"]
     import capo_iotsitewise.types.processing_input
 
-    out["input"] = capo_iotsitewise.types.processing_input.serialize_json(
+    out["input"] = capo_iotsitewise.types.processing_input._serialize_json(
         value["input"]
     )
     if "job_name" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreateDatasetExportJobRequest) -> dict:
     import capo_iotsitewise.types.export_error_report_location
 
     out["errorReportLocation"] = (
-        capo_iotsitewise.types.export_error_report_location.serialize_json(
+        capo_iotsitewise.types.export_error_report_location._serialize_json(
             value["error_report_location"]
         )
     )

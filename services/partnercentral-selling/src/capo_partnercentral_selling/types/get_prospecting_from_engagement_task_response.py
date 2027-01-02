@@ -30,7 +30,7 @@ class GetProspectingFromEngagementTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetProspectingFromEngagementTaskResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetProspectingFromEngagementTaskResponse:
     out: GetProspectingFromEngagementTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetProspectingFromEngagementTaskResp
         import capo_partnercentral_selling.types.date_time
 
         out["start_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetProspectingFromEngagementTaskResp
         import capo_partnercentral_selling.types.date_time
 
         out["end_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetProspectingFromEngagementTaskResp
         import capo_partnercentral_selling.types.engagement_prospecting_result_list
 
         out["engagements"] = (
-            capo_partnercentral_selling.types.engagement_prospecting_result_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_prospecting_result_list._deserialize_aws_json_1_0(
                 data["Engagements"]
             )
         )

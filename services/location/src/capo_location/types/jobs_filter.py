@@ -14,7 +14,7 @@ class JobsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobsFilter) -> dict:
+def _serialize_json(value: JobsFilter) -> dict:
     out: dict = {}
     if "job_status" in value:
         out["JobStatus"] = value["job_status"]

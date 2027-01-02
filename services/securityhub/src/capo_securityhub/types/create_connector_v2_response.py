@@ -28,7 +28,7 @@ class CreateConnectorV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConnectorV2Response:
+def _deserialize_json(data: dict) -> CreateConnectorV2Response:
     out: CreateConnectorV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:
         out["connector_arn"] = data["ConnectorArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CreateConnectorV2Response:
         import capo_securityhub.types.connector_status
 
         out["connector_status"] = (
-            capo_securityhub.types.connector_status.deserialize_json(
+            capo_securityhub.types.connector_status._deserialize_json(
                 data["ConnectorStatus"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CreateConnectorV2Response:
         import capo_securityhub.types.enablement_status
 
         out["enablement_status"] = (
-            capo_securityhub.types.enablement_status.deserialize_json(
+            capo_securityhub.types.enablement_status._deserialize_json(
                 data["EnablementStatus"]
             )
         )

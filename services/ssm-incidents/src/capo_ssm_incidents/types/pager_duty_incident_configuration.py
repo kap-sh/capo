@@ -9,13 +9,13 @@ class PagerDutyIncidentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PagerDutyIncidentConfiguration) -> dict:
+def _serialize_json(value: PagerDutyIncidentConfiguration) -> dict:
     out: dict = {}
     out["serviceId"] = value["service_id"]
     return out
 
 
-def deserialize_json(data: dict) -> PagerDutyIncidentConfiguration:
+def _deserialize_json(data: dict) -> PagerDutyIncidentConfiguration:
     out: PagerDutyIncidentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("serviceId") is not None:
         out["service_id"] = data["serviceId"]

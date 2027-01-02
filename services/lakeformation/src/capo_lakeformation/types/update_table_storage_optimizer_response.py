@@ -14,7 +14,7 @@ class UpdateTableStorageOptimizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTableStorageOptimizerResponse:
+def _deserialize_json(data: dict) -> UpdateTableStorageOptimizerResponse:
     out: UpdateTableStorageOptimizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         out["result"] = data["Result"]

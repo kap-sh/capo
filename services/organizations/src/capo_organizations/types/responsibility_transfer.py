@@ -55,7 +55,7 @@ class ResponsibilityTransfer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
+def _deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
     out: ResponsibilityTransfer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
         import capo_organizations.types.responsibility_transfer_type
 
         out["type"] = (
-            capo_organizations.types.responsibility_transfer_type.deserialize_aws_json_1_1(
+            capo_organizations.types.responsibility_transfer_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
         import capo_organizations.types.responsibility_transfer_status
 
         out["status"] = (
-            capo_organizations.types.responsibility_transfer_status.deserialize_aws_json_1_1(
+            capo_organizations.types.responsibility_transfer_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
         import capo_organizations.types.transfer_participant
 
         out["source"] = (
-            capo_organizations.types.transfer_participant.deserialize_aws_json_1_1(
+            capo_organizations.types.transfer_participant._deserialize_aws_json_1_1(
                 data["Source"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
         import capo_organizations.types.transfer_participant
 
         out["target"] = (
-            capo_organizations.types.transfer_participant.deserialize_aws_json_1_1(
+            capo_organizations.types.transfer_participant._deserialize_aws_json_1_1(
                 data["Target"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
         import capo_organizations.types.timestamp
 
         out["start_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["StartTimestamp"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
         import capo_organizations.types.timestamp
 
         out["end_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["EndTimestamp"]
             )
         )
@@ -116,20 +116,20 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
     return out
 
 
-def redact_sensitive(value: ResponsibilityTransfer) -> dict[str, Any]:
+def _redact_sensitive(value: ResponsibilityTransfer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
     if "source" in value:
         import capo_organizations.types.transfer_participant
 
-        out["source"] = capo_organizations.types.transfer_participant.redact_sensitive(
+        out["source"] = capo_organizations.types.transfer_participant._redact_sensitive(
             value["source"]
         )
     if "target" in value:
         import capo_organizations.types.transfer_participant
 
-        out["target"] = capo_organizations.types.transfer_participant.redact_sensitive(
+        out["target"] = capo_organizations.types.transfer_participant._redact_sensitive(
             value["target"]
         )
     return out

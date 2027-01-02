@@ -9,12 +9,12 @@ BranchList: TypeAlias = list["capo_amplifygen3.types.branch_summary.BranchSummar
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BranchList:
+def _deserialize_json(data: list) -> BranchList:
     import capo_amplifygen3.types.branch_summary
 
     out: BranchList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.branch_summary.deserialize_json(item))
+        out.append(capo_amplifygen3.types.branch_summary._deserialize_json(item))
     return out

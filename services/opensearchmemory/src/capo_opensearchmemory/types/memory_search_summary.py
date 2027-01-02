@@ -40,7 +40,7 @@ class MemorySearchSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
+def _deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
     out: MemorySearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:
         out["memory_id"] = data["memoryId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
         import capo_opensearchmemory.types.memory_type
 
         out["memory_type"] = (
-            capo_opensearchmemory.types.memory_type.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_type._deserialize_aws_json_1_0(
                 data["memoryType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
         import capo_opensearchmemory.types.system_metadata
 
         out["system_metadata"] = (
-            capo_opensearchmemory.types.system_metadata.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.system_metadata._deserialize_aws_json_1_0(
                 data["systemMetadata"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._deserialize_aws_json_1_0(
                 data["metadata"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
         import capo_opensearchmemory.types.source_event_id_list
 
         out["source_event_ids"] = (
-            capo_opensearchmemory.types.source_event_id_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.source_event_id_list._deserialize_aws_json_1_0(
                 data["sourceEventIds"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemorySearchSummary) -> dict[str, Any]:
+def _redact_sensitive(value: MemorySearchSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

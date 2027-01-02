@@ -12,9 +12,9 @@ BandwidthReductionFilterSharpening: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BandwidthReductionFilterSharpening) -> str:
+def _serialize_json(value: BandwidthReductionFilterSharpening) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BandwidthReductionFilterSharpening:
+def _deserialize_json(data: str) -> BandwidthReductionFilterSharpening:
     return cast(BandwidthReductionFilterSharpening, data)

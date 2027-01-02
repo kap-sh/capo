@@ -14,12 +14,12 @@ class DescribeClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClusterOutput:
     out: DescribeClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:
         import capo_emr.types.cluster
 
-        out["cluster"] = capo_emr.types.cluster.deserialize_aws_json_1_1(
+        out["cluster"] = capo_emr.types.cluster._deserialize_aws_json_1_1(
             data["Cluster"]
         )
     return out

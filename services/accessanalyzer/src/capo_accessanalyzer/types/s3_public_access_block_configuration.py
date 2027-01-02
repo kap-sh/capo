@@ -11,14 +11,14 @@ class S3PublicAccessBlockConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3PublicAccessBlockConfiguration) -> dict:
+def _serialize_json(value: S3PublicAccessBlockConfiguration) -> dict:
     out: dict = {}
     out["ignorePublicAcls"] = value["ignore_public_acls"]
     out["restrictPublicBuckets"] = value["restrict_public_buckets"]
     return out
 
 
-def deserialize_json(data: dict) -> S3PublicAccessBlockConfiguration:
+def _deserialize_json(data: dict) -> S3PublicAccessBlockConfiguration:
     out: S3PublicAccessBlockConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ignorePublicAcls") is not None:
         out["ignore_public_acls"] = data["ignorePublicAcls"]

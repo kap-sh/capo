@@ -9,7 +9,7 @@ class GetTableRestoreStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTableRestoreStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTableRestoreStatusRequest) -> dict:
     out: dict = {}
     out["tableRestoreRequestId"] = value["table_restore_request_id"]
     return out

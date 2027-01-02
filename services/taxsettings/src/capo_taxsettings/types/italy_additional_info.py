@@ -26,7 +26,7 @@ class ItalyAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItalyAdditionalInfo) -> dict:
+def _serialize_json(value: ItalyAdditionalInfo) -> dict:
     out: dict = {}
     if "sdi_account_id" in value:
         out["sdiAccountId"] = value["sdi_account_id"]
@@ -39,13 +39,13 @@ def serialize_json(value: ItalyAdditionalInfo) -> dict:
     if "customer_type" in value:
         import capo_taxsettings.types.customer_type
 
-        out["customerType"] = capo_taxsettings.types.customer_type.serialize_json(
+        out["customerType"] = capo_taxsettings.types.customer_type._serialize_json(
             value["customer_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ItalyAdditionalInfo:
+def _deserialize_json(data: dict) -> ItalyAdditionalInfo:
     out: ItalyAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("sdiAccountId") is not None:
         out["sdi_account_id"] = data["sdiAccountId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ItalyAdditionalInfo:
     if data.get("customerType") is not None:
         import capo_taxsettings.types.customer_type
 
-        out["customer_type"] = capo_taxsettings.types.customer_type.deserialize_json(
+        out["customer_type"] = capo_taxsettings.types.customer_type._deserialize_json(
             data["customerType"]
         )
     return out

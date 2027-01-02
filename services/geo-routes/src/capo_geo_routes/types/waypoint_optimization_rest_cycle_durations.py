@@ -16,14 +16,14 @@ class WaypointOptimizationRestCycleDurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationRestCycleDurations) -> dict:
+def _serialize_json(value: WaypointOptimizationRestCycleDurations) -> dict:
     out: dict = {}
     out["RestDuration"] = value.get("rest_duration", 0)
     out["WorkDuration"] = value.get("work_duration", 0)
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationRestCycleDurations) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationRestCycleDurations) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_duration" in value:
         out["rest_duration"] = "*** Sensitive Data Redacted ***"

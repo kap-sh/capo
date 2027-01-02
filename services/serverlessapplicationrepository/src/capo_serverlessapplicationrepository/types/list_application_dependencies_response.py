@@ -21,13 +21,13 @@ class ListApplicationDependenciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationDependenciesResponse:
+def _deserialize_json(data: dict) -> ListApplicationDependenciesResponse:
     out: ListApplicationDependenciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencies") is not None:
         import capo_serverlessapplicationrepository.types.__list_of_application_dependency_summary
 
         out["dependencies"] = (
-            capo_serverlessapplicationrepository.types.__list_of_application_dependency_summary.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_application_dependency_summary._deserialize_json(
                 data["dependencies"]
             )
         )

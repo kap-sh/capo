@@ -14,7 +14,7 @@ class CreateSegmentSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSegmentSnapshotResponse:
+def _deserialize_json(data: dict) -> CreateSegmentSnapshotResponse:
     out: CreateSegmentSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:
         out["snapshot_id"] = data["SnapshotId"]

@@ -10,5 +10,5 @@ NetworkOrigin: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkOrigin) -> str:
+def _serialize_json(value: NetworkOrigin) -> str:
     return value

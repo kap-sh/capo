@@ -9,12 +9,12 @@ SeverityLevelsList: TypeAlias = list["capo_support.types.severity_level.Severity
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SeverityLevelsList:
+def _deserialize_aws_json_1_1(data: list) -> SeverityLevelsList:
     import capo_support.types.severity_level
 
     out: SeverityLevelsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_support.types.severity_level.deserialize_aws_json_1_1(item))
+        out.append(capo_support.types.severity_level._deserialize_aws_json_1_1(item))
     return out

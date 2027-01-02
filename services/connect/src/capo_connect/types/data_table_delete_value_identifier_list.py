@@ -11,12 +11,12 @@ DataTableDeleteValueIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableDeleteValueIdentifierList) -> list:
+def _serialize_json(value: DataTableDeleteValueIdentifierList) -> list:
     import capo_connect.types.data_table_delete_value_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.data_table_delete_value_identifier.serialize_json(item)
+            capo_connect.types.data_table_delete_value_identifier._serialize_json(item)
         )
     return out

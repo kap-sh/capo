@@ -11,18 +11,18 @@ SearchResultContentBlocks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResultContentBlocks) -> list:
+def _serialize_json(value: SearchResultContentBlocks) -> list:
     import capo_bedrock_runtime.types.search_result_content_block
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_runtime.types.search_result_content_block.serialize_json(item)
+            capo_bedrock_runtime.types.search_result_content_block._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> SearchResultContentBlocks:
+def _deserialize_json(data: list) -> SearchResultContentBlocks:
     import capo_bedrock_runtime.types.search_result_content_block
 
     out: SearchResultContentBlocks = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> SearchResultContentBlocks:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.search_result_content_block.deserialize_json(
+            capo_bedrock_runtime.types.search_result_content_block._deserialize_json(
                 item
             )
         )

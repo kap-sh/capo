@@ -46,7 +46,7 @@ class ConfigurationAggregator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationAggregator:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationAggregator:
     out: ConfigurationAggregator = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationAggregatorName") is not None:
         out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationAggregator:
         import capo_config_service.types.account_aggregation_source_list
 
         out["account_aggregation_sources"] = (
-            capo_config_service.types.account_aggregation_source_list.deserialize_aws_json_1_1(
+            capo_config_service.types.account_aggregation_source_list._deserialize_aws_json_1_1(
                 data["AccountAggregationSources"]
             )
         )
@@ -64,21 +64,21 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationAggregator:
         import capo_config_service.types.organization_aggregation_source
 
         out["organization_aggregation_source"] = (
-            capo_config_service.types.organization_aggregation_source.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_aggregation_source._deserialize_aws_json_1_1(
                 data["OrganizationAggregationSource"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_config_service.types.date
 
-        out["creation_time"] = capo_config_service.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_config_service.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_config_service.types.date
 
         out["last_updated_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationAggregator:
         import capo_config_service.types.aggregator_filters
 
         out["aggregator_filters"] = (
-            capo_config_service.types.aggregator_filters.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filters._deserialize_aws_json_1_1(
                 data["AggregatorFilters"]
             )
         )

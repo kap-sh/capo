@@ -17,7 +17,7 @@ class DisassociateFileSystemInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateFileSystemInput) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateFileSystemInput) -> dict:
     out: dict = {}
     out["FileSystemAssociationARN"] = value["file_system_association_arn"]
     if "force_delete" in value:

@@ -14,25 +14,25 @@ class TrustStoreConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustStoreConfiguration) -> dict:
+def _serialize_json(value: TrustStoreConfiguration) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.certificate_authority_certificates
 
     out["certificateAuthorityCertificates"] = (
-        capo_rtbfabric.types.certificate_authority_certificates.serialize_json(
+        capo_rtbfabric.types.certificate_authority_certificates._serialize_json(
             value["certificate_authority_certificates"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TrustStoreConfiguration:
+def _deserialize_json(data: dict) -> TrustStoreConfiguration:
     out: TrustStoreConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("certificateAuthorityCertificates") is not None:
         import capo_rtbfabric.types.certificate_authority_certificates
 
         out["certificate_authority_certificates"] = (
-            capo_rtbfabric.types.certificate_authority_certificates.deserialize_json(
+            capo_rtbfabric.types.certificate_authority_certificates._deserialize_json(
                 data["certificateAuthorityCertificates"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> TrustStoreConfiguration:
     return out
 
 
-def redact_sensitive(value: TrustStoreConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TrustStoreConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate_authority_certificates" in value:
         import capo_rtbfabric.types.certificate_authority_certificates
 
         out["certificate_authority_certificates"] = (
-            capo_rtbfabric.types.certificate_authority_certificates.redact_sensitive(
+            capo_rtbfabric.types.certificate_authority_certificates._redact_sensitive(
                 value["certificate_authority_certificates"]
             )
         )

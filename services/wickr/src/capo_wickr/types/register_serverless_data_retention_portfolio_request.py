@@ -14,6 +14,6 @@ class RegisterServerlessDataRetentionPortfolioRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterServerlessDataRetentionPortfolioRequest) -> dict:
+def _serialize_json(value: RegisterServerlessDataRetentionPortfolioRequest) -> dict:
     out: dict = {}
     return out

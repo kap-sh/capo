@@ -39,7 +39,7 @@ class ExportSnapshotRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRecord:
+def _deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRecord:
     out: ExportSnapshotRecord = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRecord:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -63,21 +63,21 @@ def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRecord:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("state") is not None:
         import capo_lightsail.types.record_state
 
-        out["state"] = capo_lightsail.types.record_state.deserialize_aws_json_1_1(
+        out["state"] = capo_lightsail.types.record_state._deserialize_aws_json_1_1(
             data["state"]
         )
     if data.get("sourceInfo") is not None:
         import capo_lightsail.types.export_snapshot_record_source_info
 
         out["source_info"] = (
-            capo_lightsail.types.export_snapshot_record_source_info.deserialize_aws_json_1_1(
+            capo_lightsail.types.export_snapshot_record_source_info._deserialize_aws_json_1_1(
                 data["sourceInfo"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRecord:
         import capo_lightsail.types.destination_info
 
         out["destination_info"] = (
-            capo_lightsail.types.destination_info.deserialize_aws_json_1_1(
+            capo_lightsail.types.destination_info._deserialize_aws_json_1_1(
                 data["destinationInfo"]
             )
         )

@@ -19,7 +19,7 @@ ContactMetricValue: TypeAlias = ContactMetricValueNumberMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactMetricValue:
+def _deserialize_json(data: dict) -> ContactMetricValue:
     if data.get("Number") is not None:
         return {"Number": float(data["Number"])}
     else:

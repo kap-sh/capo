@@ -9,9 +9,9 @@ IdMappingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingType) -> str:
+def _serialize_json(value: IdMappingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IdMappingType:
+def _deserialize_json(data: str) -> IdMappingType:
     return cast(IdMappingType, data)

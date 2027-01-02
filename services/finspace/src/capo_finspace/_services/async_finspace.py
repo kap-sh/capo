@@ -277,7 +277,7 @@ class AsyncfinspaceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncfinspaceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -377,11 +377,11 @@ class AsyncfinspaceClient:
         ) -> dict[str, Any]:
             import capo_finspace.types.create_environment_request
 
-            return capo_finspace.types.create_environment_request.redact_sensitive(
+            return capo_finspace.types.create_environment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEnvironment", redact_input=_redact_input),
         )
@@ -456,7 +456,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxChangeset")
         )
         input_: capo_finspace.types.create_kx_changeset_request.CreateKxChangesetRequest = {
@@ -579,7 +579,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxCluster")
         )
         input_: capo_finspace.types.create_kx_cluster_request.CreateKxClusterRequest = {
@@ -678,7 +678,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxDatabase")
         )
         input_: capo_finspace.types.create_kx_database_request.CreateKxDatabaseRequest = {
@@ -767,7 +767,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxDataview")
         )
         input_: capo_finspace.types.create_kx_dataview_request.CreateKxDataviewRequest = {
@@ -849,7 +849,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxEnvironment")
         )
         input_: capo_finspace.types.create_kx_environment_request.CreateKxEnvironmentRequest = {
@@ -919,7 +919,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxScalingGroup")
         )
         input_: capo_finspace.types.create_kx_scaling_group_request.CreateKxScalingGroupRequest = {
@@ -988,7 +988,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxUser")
         )
         input_: capo_finspace.types.create_kx_user_request.CreateKxUserRequest = {
@@ -1066,7 +1066,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKxVolume")
         )
         input_: capo_finspace.types.create_kx_volume_request.CreateKxVolumeRequest = {
@@ -1129,7 +1129,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_finspace.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -1187,7 +1187,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxCluster")
         )
         input_: capo_finspace.types.delete_kx_cluster_request.DeleteKxClusterRequest = {
@@ -1245,7 +1245,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxClusterNode")
         )
         input_: capo_finspace.types.delete_kx_cluster_node_request.DeleteKxClusterNodeRequest = {
@@ -1304,7 +1304,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxDatabase")
         )
         input_: capo_finspace.types.delete_kx_database_request.DeleteKxDatabaseRequest = {
@@ -1367,7 +1367,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxDataview")
         )
         input_: capo_finspace.types.delete_kx_dataview_request.DeleteKxDataviewRequest = {
@@ -1427,7 +1427,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxEnvironment")
         )
         input_: capo_finspace.types.delete_kx_environment_request.DeleteKxEnvironmentRequest = {
@@ -1488,7 +1488,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxScalingGroup")
         )
         input_: capo_finspace.types.delete_kx_scaling_group_request.DeleteKxScalingGroupRequest = {
@@ -1547,7 +1547,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxUser")
         )
         input_: capo_finspace.types.delete_kx_user_request.DeleteKxUserRequest = {
@@ -1609,7 +1609,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKxVolume")
         )
         input_: capo_finspace.types.delete_kx_volume_request.DeleteKxVolumeRequest = {
@@ -1662,7 +1662,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_finspace.types.get_environment_request.GetEnvironmentRequest = {
@@ -1716,7 +1716,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxChangeset")
         )
         input_: capo_finspace.types.get_kx_changeset_request.GetKxChangesetRequest = {
@@ -1772,7 +1772,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxCluster")
         )
         input_: capo_finspace.types.get_kx_cluster_request.GetKxClusterRequest = {
@@ -1833,12 +1833,12 @@ class AsyncfinspaceClient:
             import capo_finspace.types.get_kx_connection_string_response
 
             return (
-                capo_finspace.types.get_kx_connection_string_response.redact_sensitive(
+                capo_finspace.types.get_kx_connection_string_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetKxConnectionString", redact_output=_redact_output),
         )
@@ -1893,7 +1893,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxDatabase")
         )
         input_: capo_finspace.types.get_kx_database_request.GetKxDatabaseRequest = {
@@ -1948,7 +1948,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxDataview")
         )
         input_: capo_finspace.types.get_kx_dataview_request.GetKxDataviewRequest = {
@@ -2000,7 +2000,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxEnvironment")
         )
         input_: capo_finspace.types.get_kx_environment_request.GetKxEnvironmentRequest = {
@@ -2054,7 +2054,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxScalingGroup")
         )
         input_: capo_finspace.types.get_kx_scaling_group_request.GetKxScalingGroupRequest = {
@@ -2107,7 +2107,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxUser")
         )
         input_: capo_finspace.types.get_kx_user_request.GetKxUserRequest = {
@@ -2162,7 +2162,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKxVolume")
         )
         input_: capo_finspace.types.get_kx_volume_request.GetKxVolumeRequest = {
@@ -2215,7 +2215,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_finspace.types.list_environments_request.ListEnvironmentsRequest = {}
@@ -2275,7 +2275,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxChangesets")
         )
         input_: capo_finspace.types.list_kx_changesets_request.ListKxChangesetsRequest = {
@@ -2367,7 +2367,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxClusterNodes")
         )
         input_: capo_finspace.types.list_kx_cluster_nodes_request.ListKxClusterNodesRequest = {
@@ -2460,7 +2460,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxClusters")
         )
         input_: capo_finspace.types.list_kx_clusters_request.ListKxClustersRequest = {
@@ -2522,7 +2522,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxDatabases")
         )
         input_: capo_finspace.types.list_kx_databases_request.ListKxDatabasesRequest = {
@@ -2608,7 +2608,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxDataviews")
         )
         input_: capo_finspace.types.list_kx_dataviews_request.ListKxDataviewsRequest = {
@@ -2691,7 +2691,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxEnvironments")
         )
         input_: capo_finspace.types.list_kx_environments_request.ListKxEnvironmentsRequest = {}
@@ -2775,7 +2775,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxScalingGroups")
         )
         input_: capo_finspace.types.list_kx_scaling_groups_request.ListKxScalingGroupsRequest = {
@@ -2859,7 +2859,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxUsers")
         )
         input_: capo_finspace.types.list_kx_users_request.ListKxUsersRequest = {
@@ -2923,7 +2923,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKxVolumes")
         )
         input_: capo_finspace.types.list_kx_volumes_request.ListKxVolumesRequest = {
@@ -2977,7 +2977,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_finspace.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3027,7 +3027,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_finspace.types.tag_resource_request.TagResourceRequest = {
@@ -3078,7 +3078,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_finspace.types.untag_resource_request.UntagResourceRequest = {
@@ -3140,7 +3140,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_finspace.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -3219,7 +3219,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxClusterCodeConfiguration")
         )
         input_: capo_finspace.types.update_kx_cluster_code_configuration_request.UpdateKxClusterCodeConfigurationRequest = {
@@ -3294,7 +3294,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxClusterDatabases")
         )
         input_: capo_finspace.types.update_kx_cluster_databases_request.UpdateKxClusterDatabasesRequest = {
@@ -3360,7 +3360,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxDatabase")
         )
         input_: capo_finspace.types.update_kx_database_request.UpdateKxDatabaseRequest = {
@@ -3434,7 +3434,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxDataview")
         )
         input_: capo_finspace.types.update_kx_dataview_request.UpdateKxDataviewRequest = {
@@ -3506,7 +3506,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxEnvironment")
         )
         input_: capo_finspace.types.update_kx_environment_request.UpdateKxEnvironmentRequest = {
@@ -3574,7 +3574,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxEnvironmentNetwork")
         )
         input_: capo_finspace.types.update_kx_environment_network_request.UpdateKxEnvironmentNetworkRequest = {
@@ -3639,7 +3639,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxUser")
         )
         input_: capo_finspace.types.update_kx_user_request.UpdateKxUserRequest = {
@@ -3708,7 +3708,7 @@ class AsyncfinspaceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKxVolume")
         )
         input_: capo_finspace.types.update_kx_volume_request.UpdateKxVolumeRequest = {

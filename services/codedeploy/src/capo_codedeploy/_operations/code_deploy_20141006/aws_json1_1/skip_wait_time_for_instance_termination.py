@@ -33,27 +33,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DeploymentAlreadyCompletedException":
-            raise capo_codedeploy.errors.deployment_already_completed_exception.DeploymentAlreadyCompletedException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_already_completed_exception.DeploymentAlreadyCompletedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentIdRequiredException":
-            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentNotStartedException":
-            raise capo_codedeploy.errors.deployment_not_started_exception.DeploymentNotStartedException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_not_started_exception.DeploymentNotStartedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeploymentIdException":
-            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedActionForDeploymentTypeException":
-            raise capo_codedeploy.errors.unsupported_action_for_deployment_type_exception.UnsupportedActionForDeploymentTypeException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.unsupported_action_for_deployment_type_exception.UnsupportedActionForDeploymentTypeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.SkipWaitTimeForInstanceTermination"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.skip_wait_time_for_instance_termination_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.skip_wait_time_for_instance_termination_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

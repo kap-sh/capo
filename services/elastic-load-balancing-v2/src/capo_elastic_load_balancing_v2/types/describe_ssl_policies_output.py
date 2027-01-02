@@ -21,14 +21,14 @@ class DescribeSSLPoliciesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeSSLPoliciesOutput:
+def _deserialize_query(el: Element) -> DescribeSSLPoliciesOutput:
     out: DescribeSSLPoliciesOutput = {}  # type: ignore[typeddict-item]
     child_ssl_policies = el.find("SslPolicies")
     if child_ssl_policies is not None:
         import capo_elastic_load_balancing_v2.types.ssl_policies
 
         out["ssl_policies"] = (
-            capo_elastic_load_balancing_v2.types.ssl_policies.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ssl_policies._deserialize_query(
                 child_ssl_policies
             )
         )

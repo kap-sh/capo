@@ -9,21 +9,21 @@ CustomTiersList: TypeAlias = list["capo_billingconductor.types.custom_tier.Custo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomTiersList) -> list:
+def _serialize_json(value: CustomTiersList) -> list:
     import capo_billingconductor.types.custom_tier
 
     out: list = []
     for item in value:
-        out.append(capo_billingconductor.types.custom_tier.serialize_json(item))
+        out.append(capo_billingconductor.types.custom_tier._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CustomTiersList:
+def _deserialize_json(data: list) -> CustomTiersList:
     import capo_billingconductor.types.custom_tier
 
     out: CustomTiersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_billingconductor.types.custom_tier.deserialize_json(item))
+        out.append(capo_billingconductor.types.custom_tier._deserialize_json(item))
     return out

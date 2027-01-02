@@ -14,9 +14,9 @@ Eac3AtmosDrcRf: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosDrcRf) -> str:
+def _serialize_json(value: Eac3AtmosDrcRf) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3AtmosDrcRf:
+def _deserialize_json(data: str) -> Eac3AtmosDrcRf:
     return cast(Eac3AtmosDrcRf, data)

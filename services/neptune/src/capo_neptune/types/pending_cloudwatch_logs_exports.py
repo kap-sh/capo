@@ -18,21 +18,23 @@ class PendingCloudwatchLogsExports(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingCloudwatchLogsExports:
+def _deserialize_query(el: Element) -> PendingCloudwatchLogsExports:
     out: PendingCloudwatchLogsExports = {}  # type: ignore[typeddict-item]
     child_log_types_to_enable = el.find("LogTypesToEnable")
     if child_log_types_to_enable is not None:
         import capo_neptune.types.log_type_list
 
-        out["log_types_to_enable"] = capo_neptune.types.log_type_list.deserialize_query(
-            child_log_types_to_enable
+        out["log_types_to_enable"] = (
+            capo_neptune.types.log_type_list._deserialize_query(
+                child_log_types_to_enable
+            )
         )
     child_log_types_to_disable = el.find("LogTypesToDisable")
     if child_log_types_to_disable is not None:
         import capo_neptune.types.log_type_list
 
         out["log_types_to_disable"] = (
-            capo_neptune.types.log_type_list.deserialize_query(
+            capo_neptune.types.log_type_list._deserialize_query(
                 child_log_types_to_disable
             )
         )

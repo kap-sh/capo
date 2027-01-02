@@ -18,14 +18,14 @@ class GetStorageLensConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetStorageLensConfigurationResult:
+def _deserialize_xml(el: Element) -> GetStorageLensConfigurationResult:
     out: GetStorageLensConfigurationResult = {}  # type: ignore[typeddict-item]
     child_storage_lens_configuration = el.find("StorageLensConfiguration")
     if child_storage_lens_configuration is not None:
         import capo_s3_control.types.storage_lens_configuration
 
         out["storage_lens_configuration"] = (
-            capo_s3_control.types.storage_lens_configuration.deserialize_xml(
+            capo_s3_control.types.storage_lens_configuration._deserialize_xml(
                 child_storage_lens_configuration
             )
         )

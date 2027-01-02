@@ -22,13 +22,13 @@ class FailedCreateAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailedCreateAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> FailedCreateAssociation:
     out: FailedCreateAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Entry") is not None:
         import capo_ssm.types.create_association_batch_request_entry
 
         out["entry"] = (
-            capo_ssm.types.create_association_batch_request_entry.deserialize_aws_json_1_1(
+            capo_ssm.types.create_association_batch_request_entry._deserialize_aws_json_1_1(
                 data["Entry"]
             )
         )
@@ -37,17 +37,17 @@ def deserialize_aws_json_1_1(data: dict) -> FailedCreateAssociation:
     if data.get("Fault") is not None:
         import capo_ssm.types.fault
 
-        out["fault"] = capo_ssm.types.fault.deserialize_aws_json_1_1(data["Fault"])
+        out["fault"] = capo_ssm.types.fault._deserialize_aws_json_1_1(data["Fault"])
     return out
 
 
-def redact_sensitive(value: FailedCreateAssociation) -> dict[str, Any]:
+def _redact_sensitive(value: FailedCreateAssociation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entry" in value:
         import capo_ssm.types.create_association_batch_request_entry
 
         out["entry"] = (
-            capo_ssm.types.create_association_batch_request_entry.redact_sensitive(
+            capo_ssm.types.create_association_batch_request_entry._redact_sensitive(
                 value["entry"]
             )
         )

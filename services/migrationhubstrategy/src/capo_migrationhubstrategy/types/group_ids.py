@@ -9,10 +9,10 @@ GroupIds: TypeAlias = list["capo_migrationhubstrategy.types.group.Group"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupIds) -> list:
+def _serialize_json(value: GroupIds) -> list:
     import capo_migrationhubstrategy.types.group
 
     out: list = []
     for item in value:
-        out.append(capo_migrationhubstrategy.types.group.serialize_json(item))
+        out.append(capo_migrationhubstrategy.types.group._serialize_json(item))
     return out

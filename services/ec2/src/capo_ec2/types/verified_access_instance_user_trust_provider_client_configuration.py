@@ -39,7 +39,7 @@ class VerifiedAccessInstanceUserTrustProviderClientConfiguration(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessInstanceUserTrustProviderClientConfiguration:
     out: VerifiedAccessInstanceUserTrustProviderClientConfiguration = {}  # type: ignore[typeddict-item]
@@ -47,7 +47,7 @@ def deserialize_ec2_query(
     if child_type is not None:
         import capo_ec2.types.user_trust_provider_type
 
-        out["type"] = capo_ec2.types.user_trust_provider_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.user_trust_provider_type._deserialize_ec2_query(
             child_type
         )
     child_scopes = el.find("scopes")
@@ -82,7 +82,7 @@ def deserialize_ec2_query(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: VerifiedAccessInstanceUserTrustProviderClientConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

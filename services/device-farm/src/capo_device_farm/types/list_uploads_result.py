@@ -17,12 +17,12 @@ class ListUploadsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUploadsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListUploadsResult:
     out: ListUploadsResult = {}  # type: ignore[typeddict-item]
     if data.get("uploads") is not None:
         import capo_device_farm.types.uploads
 
-        out["uploads"] = capo_device_farm.types.uploads.deserialize_aws_json_1_1(
+        out["uploads"] = capo_device_farm.types.uploads._deserialize_aws_json_1_1(
             data["uploads"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListUploadsResult:
     return out
 
 
-def redact_sensitive(value: ListUploadsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListUploadsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "uploads" in value:
         import capo_device_farm.types.uploads
 
-        out["uploads"] = capo_device_farm.types.uploads.redact_sensitive(
+        out["uploads"] = capo_device_farm.types.uploads._redact_sensitive(
             value["uploads"]
         )
     return out

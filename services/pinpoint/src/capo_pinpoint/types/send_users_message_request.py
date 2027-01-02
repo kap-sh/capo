@@ -32,19 +32,19 @@ class SendUsersMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendUsersMessageRequest) -> dict:
+def _serialize_json(value: SendUsersMessageRequest) -> dict:
     out: dict = {}
     if "context" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Context"] = capo_pinpoint.types.map_of__string.serialize_json(
+        out["Context"] = capo_pinpoint.types.map_of__string._serialize_json(
             value["context"]
         )
     if "message_configuration" in value:
         import capo_pinpoint.types.direct_message_configuration
 
         out["MessageConfiguration"] = (
-            capo_pinpoint.types.direct_message_configuration.serialize_json(
+            capo_pinpoint.types.direct_message_configuration._serialize_json(
                 value["message_configuration"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: SendUsersMessageRequest) -> dict:
         import capo_pinpoint.types.template_configuration
 
         out["TemplateConfiguration"] = (
-            capo_pinpoint.types.template_configuration.serialize_json(
+            capo_pinpoint.types.template_configuration._serialize_json(
                 value["template_configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: SendUsersMessageRequest) -> dict:
         import capo_pinpoint.types.map_of_endpoint_send_configuration
 
         out["Users"] = (
-            capo_pinpoint.types.map_of_endpoint_send_configuration.serialize_json(
+            capo_pinpoint.types.map_of_endpoint_send_configuration._serialize_json(
                 value["users"]
             )
         )

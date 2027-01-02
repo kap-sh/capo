@@ -14,25 +14,25 @@ class RefreshCadence(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshCadence) -> dict:
+def _serialize_aws_json_1_1(value: RefreshCadence) -> dict:
     out: dict = {}
     import capo_bcm_data_exports.types.frequency_option
 
     out["Frequency"] = (
-        capo_bcm_data_exports.types.frequency_option.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.frequency_option._serialize_aws_json_1_1(
             value["frequency"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RefreshCadence:
+def _deserialize_aws_json_1_1(data: dict) -> RefreshCadence:
     out: RefreshCadence = {}  # type: ignore[typeddict-item]
     if data.get("Frequency") is not None:
         import capo_bcm_data_exports.types.frequency_option
 
         out["frequency"] = (
-            capo_bcm_data_exports.types.frequency_option.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.frequency_option._deserialize_aws_json_1_1(
                 data["Frequency"]
             )
         )

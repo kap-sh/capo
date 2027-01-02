@@ -17,13 +17,13 @@ class CommonNameFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommonNameFilter) -> dict:
+def _serialize_aws_json_1_1(value: CommonNameFilter) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm.types.comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_acm.types.comparison_operator.serialize_aws_json_1_1(
+        capo_acm.types.comparison_operator._serialize_aws_json_1_1(
             value["comparison_operator"]
         )
     )

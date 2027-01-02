@@ -20,14 +20,14 @@ class PhoneNumberError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumberError:
+def _deserialize_json(data: dict) -> PhoneNumberError:
     out: PhoneNumberError = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberId") is not None:
         out["phone_number_id"] = data["PhoneNumberId"]
     if data.get("ErrorCode") is not None:
         import capo_chime.types.error_code
 
-        out["error_code"] = capo_chime.types.error_code.deserialize_json(
+        out["error_code"] = capo_chime.types.error_code._deserialize_json(
             data["ErrorCode"]
         )
     if data.get("ErrorMessage") is not None:

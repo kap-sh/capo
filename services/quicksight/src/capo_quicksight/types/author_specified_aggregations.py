@@ -11,18 +11,18 @@ AuthorSpecifiedAggregations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorSpecifiedAggregations) -> list:
+def _serialize_json(value: AuthorSpecifiedAggregations) -> list:
     import capo_quicksight.types.author_specified_aggregation
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.author_specified_aggregation.serialize_json(item)
+            capo_quicksight.types.author_specified_aggregation._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AuthorSpecifiedAggregations:
+def _deserialize_json(data: list) -> AuthorSpecifiedAggregations:
     import capo_quicksight.types.author_specified_aggregation
 
     out: AuthorSpecifiedAggregations = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AuthorSpecifiedAggregations:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.author_specified_aggregation.deserialize_json(item)
+            capo_quicksight.types.author_specified_aggregation._deserialize_json(item)
         )
     return out

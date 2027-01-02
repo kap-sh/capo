@@ -26,13 +26,13 @@ class GetMetricDataOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetMetricDataOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetMetricDataOutput:
     out: GetMetricDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataResults") is not None:
         import capo_cloudwatch.types.metric_data_results
 
         out["metric_data_results"] = (
-            capo_cloudwatch.types.metric_data_results.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_results._deserialize_aws_json_1_0(
                 data["MetricDataResults"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricDataOutput:
         import capo_cloudwatch.types.metric_data_result_messages
 
         out["messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_result_messages._deserialize_aws_json_1_0(
                 data["Messages"]
             )
         )
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricDataOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetMetricDataOutput:
+def _deserialize_query(el: Element) -> GetMetricDataOutput:
     out: GetMetricDataOutput = {}  # type: ignore[typeddict-item]
     child_metric_data_results = el.find("MetricDataResults")
     if child_metric_data_results is not None:
         import capo_cloudwatch.types.metric_data_results
 
         out["metric_data_results"] = (
-            capo_cloudwatch.types.metric_data_results.deserialize_query(
+            capo_cloudwatch.types.metric_data_results._deserialize_query(
                 child_metric_data_results
             )
         )
@@ -69,7 +69,7 @@ def deserialize_query(el: Element) -> GetMetricDataOutput:
         import capo_cloudwatch.types.metric_data_result_messages
 
         out["messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.deserialize_query(
+            capo_cloudwatch.types.metric_data_result_messages._deserialize_query(
                 child_messages
             )
         )
@@ -77,13 +77,13 @@ def deserialize_query(el: Element) -> GetMetricDataOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMetricDataOutput:
+def _deserialize_cbor(data: dict) -> GetMetricDataOutput:
     out: GetMetricDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataResults") is not None:
         import capo_cloudwatch.types.metric_data_results
 
         out["metric_data_results"] = (
-            capo_cloudwatch.types.metric_data_results.deserialize_cbor(
+            capo_cloudwatch.types.metric_data_results._deserialize_cbor(
                 data["MetricDataResults"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> GetMetricDataOutput:
         import capo_cloudwatch.types.metric_data_result_messages
 
         out["messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.deserialize_cbor(
+            capo_cloudwatch.types.metric_data_result_messages._deserialize_cbor(
                 data["Messages"]
             )
         )

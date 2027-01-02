@@ -31,7 +31,7 @@ class DescribeKeyValueStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeKeyValueStoreResponse:
+def _deserialize_json(data: dict) -> DescribeKeyValueStoreResponse:
     out: DescribeKeyValueStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("ItemCount") is not None:
         out["item_count"] = data["ItemCount"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> DescribeKeyValueStoreResponse:
         import capo_cloudfront_keyvaluestore.types._prelude.timestamp
 
         out["created"] = (
-            capo_cloudfront_keyvaluestore.types._prelude.timestamp.deserialize_json(
+            capo_cloudfront_keyvaluestore.types._prelude.timestamp._deserialize_json(
                 data["Created"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DescribeKeyValueStoreResponse:
         import capo_cloudfront_keyvaluestore.types._prelude.timestamp
 
         out["last_modified"] = (
-            capo_cloudfront_keyvaluestore.types._prelude.timestamp.deserialize_json(
+            capo_cloudfront_keyvaluestore.types._prelude.timestamp._deserialize_json(
                 data["LastModified"]
             )
         )

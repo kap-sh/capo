@@ -17,14 +17,14 @@ class ExternalEventsDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExternalEventsDetail) -> dict:
+def _serialize_aws_json_1_1(value: ExternalEventsDetail) -> dict:
     out: dict = {}
     out["dataLocation"] = value["data_location"]
     out["dataAccessRoleArn"] = value["data_access_role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExternalEventsDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ExternalEventsDetail:
     out: ExternalEventsDetail = {}  # type: ignore[typeddict-item]
     if data.get("dataLocation") is not None:
         out["data_location"] = data["dataLocation"]

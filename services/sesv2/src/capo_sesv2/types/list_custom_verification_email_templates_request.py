@@ -17,6 +17,6 @@ class ListCustomVerificationEmailTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomVerificationEmailTemplatesRequest) -> dict:
+def _serialize_json(value: ListCustomVerificationEmailTemplatesRequest) -> dict:
     out: dict = {}
     return out

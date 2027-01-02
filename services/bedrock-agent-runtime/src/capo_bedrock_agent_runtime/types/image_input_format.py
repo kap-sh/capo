@@ -11,9 +11,9 @@ ImageInputFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageInputFormat) -> str:
+def _serialize_json(value: ImageInputFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ImageInputFormat:
+def _deserialize_json(data: str) -> ImageInputFormat:
     return cast(ImageInputFormat, data)

@@ -21,13 +21,13 @@ class ListRegistriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRegistriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRegistriesResponse:
     out: ListRegistriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Registries") is not None:
         import capo_glue.types.registry_list_definition
 
         out["registries"] = (
-            capo_glue.types.registry_list_definition.deserialize_aws_json_1_1(
+            capo_glue.types.registry_list_definition._deserialize_aws_json_1_1(
                 data["Registries"]
             )
         )

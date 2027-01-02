@@ -10,9 +10,9 @@ PlatformCapability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlatformCapability) -> str:
+def _serialize_json(value: PlatformCapability) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PlatformCapability:
+def _deserialize_json(data: str) -> PlatformCapability:
     return cast(PlatformCapability, data)

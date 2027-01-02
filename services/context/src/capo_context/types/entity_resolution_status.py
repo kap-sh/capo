@@ -9,9 +9,9 @@ EntityResolutionStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityResolutionStatus) -> str:
+def _serialize_cbor(value: EntityResolutionStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EntityResolutionStatus:
+def _deserialize_cbor(data: str) -> EntityResolutionStatus:
     return cast(EntityResolutionStatus, data)

@@ -20,13 +20,13 @@ class DataBindingValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataBindingValue:
+def _deserialize_json(data: dict) -> DataBindingValue:
     out: DataBindingValue = {}  # type: ignore[typeddict-item]
     if data.get("assetModelProperty") is not None:
         import capo_iotsitewise.types.asset_model_property_binding_value
 
         out["asset_model_property"] = (
-            capo_iotsitewise.types.asset_model_property_binding_value.deserialize_json(
+            capo_iotsitewise.types.asset_model_property_binding_value._deserialize_json(
                 data["assetModelProperty"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DataBindingValue:
         import capo_iotsitewise.types.asset_property_binding_value
 
         out["asset_property"] = (
-            capo_iotsitewise.types.asset_property_binding_value.deserialize_json(
+            capo_iotsitewise.types.asset_property_binding_value._deserialize_json(
                 data["assetProperty"]
             )
         )

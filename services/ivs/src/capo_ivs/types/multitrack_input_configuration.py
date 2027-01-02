@@ -22,25 +22,27 @@ class MultitrackInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultitrackInputConfiguration) -> dict:
+def _serialize_json(value: MultitrackInputConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "policy" in value:
         import capo_ivs.types.multitrack_policy
 
-        out["policy"] = capo_ivs.types.multitrack_policy.serialize_json(value["policy"])
+        out["policy"] = capo_ivs.types.multitrack_policy._serialize_json(
+            value["policy"]
+        )
     if "maximum_resolution" in value:
         import capo_ivs.types.multitrack_maximum_resolution
 
         out["maximumResolution"] = (
-            capo_ivs.types.multitrack_maximum_resolution.serialize_json(
+            capo_ivs.types.multitrack_maximum_resolution._serialize_json(
                 value["maximum_resolution"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultitrackInputConfiguration:
+def _deserialize_json(data: dict) -> MultitrackInputConfiguration:
     out: MultitrackInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -49,14 +51,14 @@ def deserialize_json(data: dict) -> MultitrackInputConfiguration:
     if data.get("policy") is not None:
         import capo_ivs.types.multitrack_policy
 
-        out["policy"] = capo_ivs.types.multitrack_policy.deserialize_json(
+        out["policy"] = capo_ivs.types.multitrack_policy._deserialize_json(
             data["policy"]
         )
     if data.get("maximumResolution") is not None:
         import capo_ivs.types.multitrack_maximum_resolution
 
         out["maximum_resolution"] = (
-            capo_ivs.types.multitrack_maximum_resolution.deserialize_json(
+            capo_ivs.types.multitrack_maximum_resolution._deserialize_json(
                 data["maximumResolution"]
             )
         )

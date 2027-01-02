@@ -38,20 +38,20 @@ class CreateCustomModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomModelRequest) -> dict:
+def _serialize_json(value: CreateCustomModelRequest) -> dict:
     out: dict = {}
     out["modelName"] = value["model_name"]
     if "model_source_config" in value:
         import capo_bedrock.types.model_data_source
 
-        out["modelSourceConfig"] = capo_bedrock.types.model_data_source.serialize_json(
+        out["modelSourceConfig"] = capo_bedrock.types.model_data_source._serialize_json(
             value["model_source_config"]
         )
     if "custom_model_data_source" in value:
         import capo_bedrock.types.custom_model_data_source
 
         out["customModelDataSource"] = (
-            capo_bedrock.types.custom_model_data_source.serialize_json(
+            capo_bedrock.types.custom_model_data_source._serialize_json(
                 value["custom_model_data_source"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: CreateCustomModelRequest) -> dict:
     if "model_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["modelTags"] = capo_bedrock.types.tag_list.serialize_json(
+        out["modelTags"] = capo_bedrock.types.tag_list._serialize_json(
             value["model_tags"]
         )
     if "client_request_token" in value:

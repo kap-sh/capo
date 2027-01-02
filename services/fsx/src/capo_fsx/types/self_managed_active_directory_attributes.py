@@ -37,7 +37,7 @@ class SelfManagedActiveDirectoryAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SelfManagedActiveDirectoryAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> SelfManagedActiveDirectoryAttributes:
     out: SelfManagedActiveDirectoryAttributes = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -52,7 +52,9 @@ def deserialize_aws_json_1_1(data: dict) -> SelfManagedActiveDirectoryAttributes
     if data.get("DnsIps") is not None:
         import capo_fsx.types.dns_ips
 
-        out["dns_ips"] = capo_fsx.types.dns_ips.deserialize_aws_json_1_1(data["DnsIps"])
+        out["dns_ips"] = capo_fsx.types.dns_ips._deserialize_aws_json_1_1(
+            data["DnsIps"]
+        )
     if data.get("DomainJoinServiceAccountSecret") is not None:
         out["domain_join_service_account_secret"] = data[
             "DomainJoinServiceAccountSecret"

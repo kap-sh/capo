@@ -19,13 +19,13 @@ class ListVirtualMachinesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListVirtualMachinesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListVirtualMachinesOutput:
     out: ListVirtualMachinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("VirtualMachines") is not None:
         import capo_backup_gateway.types.virtual_machines
 
         out["virtual_machines"] = (
-            capo_backup_gateway.types.virtual_machines.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.virtual_machines._deserialize_aws_json_1_0(
                 data["VirtualMachines"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListVirtualMachinesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListVirtualMachinesOutput:
+def _deserialize_cbor(data: dict) -> ListVirtualMachinesOutput:
     out: ListVirtualMachinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("VirtualMachines") is not None:
         import capo_backup_gateway.types.virtual_machines
 
         out["virtual_machines"] = (
-            capo_backup_gateway.types.virtual_machines.deserialize_cbor(
+            capo_backup_gateway.types.virtual_machines._deserialize_cbor(
                 data["VirtualMachines"]
             )
         )

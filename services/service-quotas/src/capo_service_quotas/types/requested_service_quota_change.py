@@ -67,7 +67,7 @@ class RequestedServiceQuotaChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RequestedServiceQuotaChange:
+def _deserialize_aws_json_1_1(data: dict) -> RequestedServiceQuotaChange:
     out: RequestedServiceQuotaChange = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestedServiceQuotaChange:
         import capo_service_quotas.types.request_type
 
         out["request_type"] = (
-            capo_service_quotas.types.request_type.deserialize_aws_json_1_1(
+            capo_service_quotas.types.request_type._deserialize_aws_json_1_1(
                 data["RequestType"]
             )
         )
@@ -95,21 +95,21 @@ def deserialize_aws_json_1_1(data: dict) -> RequestedServiceQuotaChange:
         import capo_service_quotas.types.request_status
 
         out["status"] = (
-            capo_service_quotas.types.request_status.deserialize_aws_json_1_1(
+            capo_service_quotas.types.request_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("Created") is not None:
         import capo_service_quotas.types.date_time
 
-        out["created"] = capo_service_quotas.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_service_quotas.types.date_time._deserialize_aws_json_1_1(
             data["Created"]
         )
     if data.get("LastUpdated") is not None:
         import capo_service_quotas.types.date_time
 
         out["last_updated"] = (
-            capo_service_quotas.types.date_time.deserialize_aws_json_1_1(
+            capo_service_quotas.types.date_time._deserialize_aws_json_1_1(
                 data["LastUpdated"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestedServiceQuotaChange:
         import capo_service_quotas.types.applied_level_enum
 
         out["quota_requested_at_level"] = (
-            capo_service_quotas.types.applied_level_enum.deserialize_aws_json_1_1(
+            capo_service_quotas.types.applied_level_enum._deserialize_aws_json_1_1(
                 data["QuotaRequestedAtLevel"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestedServiceQuotaChange:
         import capo_service_quotas.types.quota_context_info
 
         out["quota_context"] = (
-            capo_service_quotas.types.quota_context_info.deserialize_aws_json_1_1(
+            capo_service_quotas.types.quota_context_info._deserialize_aws_json_1_1(
                 data["QuotaContext"]
             )
         )

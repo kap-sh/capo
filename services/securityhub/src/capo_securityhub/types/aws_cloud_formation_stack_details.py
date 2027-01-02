@@ -59,13 +59,13 @@ class AwsCloudFormationStackDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFormationStackDetails) -> dict:
+def _serialize_json(value: AwsCloudFormationStackDetails) -> dict:
     out: dict = {}
     if "capabilities" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["Capabilities"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["capabilities"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: AwsCloudFormationStackDetails) -> dict:
         import capo_securityhub.types.aws_cloud_formation_stack_drift_information_details
 
         out["DriftInformation"] = (
-            capo_securityhub.types.aws_cloud_formation_stack_drift_information_details.serialize_json(
+            capo_securityhub.types.aws_cloud_formation_stack_drift_information_details._serialize_json(
                 value["drift_information"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: AwsCloudFormationStackDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["NotificationArns"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["notification_arns"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: AwsCloudFormationStackDetails) -> dict:
         import capo_securityhub.types.aws_cloud_formation_stack_outputs_list
 
         out["Outputs"] = (
-            capo_securityhub.types.aws_cloud_formation_stack_outputs_list.serialize_json(
+            capo_securityhub.types.aws_cloud_formation_stack_outputs_list._serialize_json(
                 value["outputs"]
             )
         )
@@ -118,13 +118,13 @@ def serialize_json(value: AwsCloudFormationStackDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFormationStackDetails:
+def _deserialize_json(data: dict) -> AwsCloudFormationStackDetails:
     out: AwsCloudFormationStackDetails = {}  # type: ignore[typeddict-item]
     if data.get("Capabilities") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["capabilities"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Capabilities"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> AwsCloudFormationStackDetails:
         import capo_securityhub.types.aws_cloud_formation_stack_drift_information_details
 
         out["drift_information"] = (
-            capo_securityhub.types.aws_cloud_formation_stack_drift_information_details.deserialize_json(
+            capo_securityhub.types.aws_cloud_formation_stack_drift_information_details._deserialize_json(
                 data["DriftInformation"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> AwsCloudFormationStackDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["notification_arns"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["NotificationArns"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> AwsCloudFormationStackDetails:
         import capo_securityhub.types.aws_cloud_formation_stack_outputs_list
 
         out["outputs"] = (
-            capo_securityhub.types.aws_cloud_formation_stack_outputs_list.deserialize_json(
+            capo_securityhub.types.aws_cloud_formation_stack_outputs_list._deserialize_json(
                 data["Outputs"]
             )
         )

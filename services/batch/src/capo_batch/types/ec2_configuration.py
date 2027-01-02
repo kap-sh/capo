@@ -25,7 +25,7 @@ class Ec2Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2Configuration) -> dict:
+def _serialize_json(value: Ec2Configuration) -> dict:
     out: dict = {}
     if "image_type" in value:
         out["imageType"] = value["image_type"]
@@ -38,7 +38,7 @@ def serialize_json(value: Ec2Configuration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Ec2Configuration:
+def _deserialize_json(data: dict) -> Ec2Configuration:
     out: Ec2Configuration = {}  # type: ignore[typeddict-item]
     if data.get("imageType") is not None:
         out["image_type"] = data["imageType"]

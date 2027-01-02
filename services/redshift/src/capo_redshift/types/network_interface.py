@@ -24,7 +24,7 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NetworkInterface:
+def _deserialize_query(el: Element) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     child_network_interface_id = el.find("NetworkInterfaceId")
     if child_network_interface_id is not None:

@@ -41,7 +41,7 @@ class ListNetworkMigrationInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationInsightsRequest) -> dict:
+def _serialize_json(value: ListNetworkMigrationInsightsRequest) -> dict:
     out: dict = {}
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
     if "network_migration_execution_id" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: ListNetworkMigrationInsightsRequest) -> dict:
         import capo_mgn.types.list_network_migration_insights_filters
 
         out["filters"] = (
-            capo_mgn.types.list_network_migration_insights_filters.serialize_json(
+            capo_mgn.types.list_network_migration_insights_filters._serialize_json(
                 value["filters"]
             )
         )

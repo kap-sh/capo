@@ -17,7 +17,7 @@ class ImportPhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportPhoneNumberResponse:
+def _deserialize_json(data: dict) -> ImportPhoneNumberResponse:
     out: ImportPhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberId") is not None:
         out["phone_number_id"] = data["PhoneNumberId"]

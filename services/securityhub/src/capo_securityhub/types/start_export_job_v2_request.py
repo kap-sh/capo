@@ -30,28 +30,28 @@ class StartExportJobV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartExportJobV2Request) -> dict:
+def _serialize_json(value: StartExportJobV2Request) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "destination" in value:
         import capo_securityhub.types.export_destination
 
-        out["Destination"] = capo_securityhub.types.export_destination.serialize_json(
+        out["Destination"] = capo_securityhub.types.export_destination._serialize_json(
             value["destination"]
         )
     if "output_configuration" in value:
         import capo_securityhub.types.export_output
 
         out["OutputConfiguration"] = (
-            capo_securityhub.types.export_output.serialize_json(
+            capo_securityhub.types.export_output._serialize_json(
                 value["output_configuration"]
             )
         )
     if "scopes" in value:
         import capo_securityhub.types.export_scopes
 
-        out["Scopes"] = capo_securityhub.types.export_scopes.serialize_json(
+        out["Scopes"] = capo_securityhub.types.export_scopes._serialize_json(
             value["scopes"]
         )
     if "client_token" in value:

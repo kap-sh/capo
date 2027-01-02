@@ -11,7 +11,7 @@ DependencyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DependencyList:
+def _deserialize_json(data: list) -> DependencyList:
     import capo_cleanrooms.types.intermediate_table_dependency
 
     out: DependencyList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DependencyList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.intermediate_table_dependency.deserialize_json(item)
+            capo_cleanrooms.types.intermediate_table_dependency._deserialize_json(item)
         )
     return out

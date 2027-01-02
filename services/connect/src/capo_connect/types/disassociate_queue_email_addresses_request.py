@@ -23,11 +23,11 @@ class DisassociateQueueEmailAddressesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateQueueEmailAddressesRequest) -> dict:
+def _serialize_json(value: DisassociateQueueEmailAddressesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.email_address_id_list
 
-    out["EmailAddressesId"] = capo_connect.types.email_address_id_list.serialize_json(
+    out["EmailAddressesId"] = capo_connect.types.email_address_id_list._serialize_json(
         value["email_addresses_id"]
     )
     if "client_token" in value:

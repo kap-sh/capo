@@ -243,7 +243,7 @@ class m2Client:
         self.application = Application(self)
         self.environment = Environment(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[m2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -306,7 +306,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSignedBluinsightsUrl")
         )
 
@@ -355,7 +355,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEngineVersions")
         )
         input_: capo_m2.types.list_engine_versions_request.ListEngineVersionsRequest = {}
@@ -432,7 +432,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_m2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -484,7 +484,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_m2.types.tag_resource_request.TagResourceRequest = {
@@ -536,7 +536,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_m2.types.untag_resource_request.UntagResourceRequest = {
@@ -603,7 +603,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_m2.types.create_application_request.CreateApplicationRequest = {
@@ -665,7 +665,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_m2.types.get_application_request.GetApplicationRequest = {
@@ -723,7 +723,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_m2.types.update_application_request.UpdateApplicationRequest = {
@@ -777,7 +777,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_m2.types.delete_application_request.DeleteApplicationRequest = {
@@ -831,7 +831,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_m2.types.list_applications_request.ListApplicationsRequest = {}
@@ -919,7 +919,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBatchJobExecution")
         )
         input_: capo_m2.types.cancel_batch_job_execution_request.CancelBatchJobExecutionRequest = {
@@ -979,7 +979,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSetExportTask")
         )
         input_: capo_m2.types.create_data_set_export_task_request.CreateDataSetExportTaskRequest = {
@@ -1040,7 +1040,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSetImportTask")
         )
         input_: capo_m2.types.create_data_set_import_task_request.CreateDataSetImportTaskRequest = {
@@ -1101,7 +1101,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_m2.types.create_deployment_request.CreateDeploymentRequest = {
@@ -1158,7 +1158,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationFromEnvironment")
         )
         input_: capo_m2.types.delete_application_from_environment_request.DeleteApplicationFromEnvironmentRequest = {
@@ -1210,7 +1210,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationVersion")
         )
         input_: capo_m2.types.get_application_version_request.GetApplicationVersionRequest = {
@@ -1262,7 +1262,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBatchJobExecution")
         )
         input_: capo_m2.types.get_batch_job_execution_request.GetBatchJobExecutionRequest = {
@@ -1317,7 +1317,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSetDetails")
         )
         input_: capo_m2.types.get_data_set_details_request.GetDataSetDetailsRequest = {
@@ -1369,7 +1369,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSetExportTask")
         )
         input_: capo_m2.types.get_data_set_export_task_request.GetDataSetExportTaskRequest = {
@@ -1421,7 +1421,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSetImportTask")
         )
         input_: capo_m2.types.get_data_set_import_task_request.GetDataSetImportTaskRequest = {
@@ -1473,7 +1473,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_m2.types.get_deployment_request.GetDeploymentRequest = {
@@ -1527,7 +1527,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationVersions")
         )
         input_: capo_m2.types.list_application_versions_request.ListApplicationVersionsRequest = {
@@ -1612,7 +1612,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchJobDefinitions")
         )
         input_: capo_m2.types.list_batch_job_definitions_request.ListBatchJobDefinitionsRequest = {
@@ -1709,7 +1709,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchJobExecutions")
         )
         input_: capo_m2.types.list_batch_job_executions_request.ListBatchJobExecutionsRequest = {
@@ -1815,7 +1815,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchJobRestartPoints")
         )
         input_: capo_m2.types.list_batch_job_restart_points_request.ListBatchJobRestartPointsRequest = {
@@ -1871,7 +1871,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSetExportHistory")
         )
         input_: capo_m2.types.list_data_set_export_history_request.ListDataSetExportHistoryRequest = {
@@ -1952,7 +1952,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSetImportHistory")
         )
         input_: capo_m2.types.list_data_set_import_history_request.ListDataSetImportHistoryRequest = {
@@ -2040,7 +2040,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSets")
         )
         input_: capo_m2.types.list_data_sets_request.ListDataSetsRequest = {
@@ -2129,7 +2129,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_m2.types.list_deployments_request.ListDeploymentsRequest = {
@@ -2207,7 +2207,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplication")
         )
         input_: capo_m2.types.start_application_request.StartApplicationRequest = {
@@ -2267,7 +2267,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBatchJob")
         )
         input_: capo_m2.types.start_batch_job_request.StartBatchJobRequest = {
@@ -2324,7 +2324,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopApplication")
         )
         input_: capo_m2.types.stop_application_request.StopApplicationRequest = {
@@ -2412,7 +2412,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_m2.types.create_environment_request.CreateEnvironmentRequest = {
@@ -2488,7 +2488,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_m2.types.get_environment_request.GetEnvironmentRequest = {
@@ -2553,7 +2553,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_m2.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -2614,7 +2614,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_m2.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -2668,7 +2668,7 @@ class m2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_m2.types.list_environments_request.ListEnvironmentsRequest = {}

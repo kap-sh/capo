@@ -11,7 +11,7 @@ SourceResourceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SourceResourceList:
+def _deserialize_aws_json_1_1(data: list) -> SourceResourceList:
     import capo_migration_hub.types.source_resource
 
     out: SourceResourceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SourceResourceList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.source_resource.deserialize_aws_json_1_1(item)
+            capo_migration_hub.types.source_resource._deserialize_aws_json_1_1(item)
         )
     return out

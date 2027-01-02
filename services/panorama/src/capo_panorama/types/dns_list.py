@@ -9,9 +9,9 @@ DnsList: TypeAlias = list["capo_panorama.types.dns.Dns"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsList) -> list:
+def _serialize_json(value: DnsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DnsList:
+def _deserialize_json(data: list) -> DnsList:
     return [item for item in data if item is not None]

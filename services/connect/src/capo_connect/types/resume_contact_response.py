@@ -8,6 +8,6 @@ class ResumeContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResumeContactResponse:
+def _deserialize_json(data: dict) -> ResumeContactResponse:
     out: ResumeContactResponse = {}  # type: ignore[typeddict-item]
     return out

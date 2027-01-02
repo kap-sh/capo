@@ -19,13 +19,13 @@ class DescribeReplicationConfigurationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeReplicationConfigurationTemplatesResponse:
+def _deserialize_json(data: dict) -> DescribeReplicationConfigurationTemplatesResponse:
     out: DescribeReplicationConfigurationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.replication_configuration_templates
 
         out["items"] = (
-            capo_mgn.types.replication_configuration_templates.deserialize_json(
+            capo_mgn.types.replication_configuration_templates._deserialize_json(
                 data["items"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DescribeReplicationConfigurationTemplatesRes
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeReplicationConfigurationTemplatesResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -42,7 +42,7 @@ def redact_sensitive(
         import capo_mgn.types.replication_configuration_templates
 
         out["items"] = (
-            capo_mgn.types.replication_configuration_templates.redact_sensitive(
+            capo_mgn.types.replication_configuration_templates._redact_sensitive(
                 value["items"]
             )
         )

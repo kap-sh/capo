@@ -17,12 +17,12 @@ class ListAccountsForParentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAccountsForParentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAccountsForParentResponse:
     out: ListAccountsForParentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_organizations.types.accounts
 
-        out["accounts"] = capo_organizations.types.accounts.deserialize_aws_json_1_1(
+        out["accounts"] = capo_organizations.types.accounts._deserialize_aws_json_1_1(
             data["Accounts"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAccountsForParentResponse:
     return out
 
 
-def redact_sensitive(value: ListAccountsForParentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAccountsForParentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accounts" in value:
         import capo_organizations.types.accounts
 
-        out["accounts"] = capo_organizations.types.accounts.redact_sensitive(
+        out["accounts"] = capo_organizations.types.accounts._redact_sensitive(
             value["accounts"]
         )
     return out

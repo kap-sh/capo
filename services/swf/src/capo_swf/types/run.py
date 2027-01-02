@@ -14,7 +14,7 @@ class Run(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Run:
+def _deserialize_aws_json_1_0(data: dict) -> Run:
     out: Run = {}  # type: ignore[typeddict-item]
     if data.get("runId") is not None:
         out["run_id"] = data["runId"]

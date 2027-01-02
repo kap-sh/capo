@@ -14,6 +14,6 @@ class GetThingRuntimeConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThingRuntimeConfigurationRequest) -> dict:
+def _serialize_json(value: GetThingRuntimeConfigurationRequest) -> dict:
     out: dict = {}
     return out

@@ -19,7 +19,7 @@ class GlobalClustersMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalClustersMessage:
+def _deserialize_query(el: Element) -> GlobalClustersMessage:
     out: GlobalClustersMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> GlobalClustersMessage:
     if child_global_clusters is not None:
         import capo_rds.types.global_cluster_list
 
-        out["global_clusters"] = capo_rds.types.global_cluster_list.deserialize_query(
+        out["global_clusters"] = capo_rds.types.global_cluster_list._deserialize_query(
             child_global_clusters
         )
     return out

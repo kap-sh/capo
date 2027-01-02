@@ -43,7 +43,7 @@ class RedirectActionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RedirectActionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,12 +60,12 @@ def serialize_query(
     if "status_code" in value:
         import capo_elastic_load_balancing_v2.types.redirect_action_status_code_enum
 
-        capo_elastic_load_balancing_v2.types.redirect_action_status_code_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.redirect_action_status_code_enum._serialize_query(
             value["status_code"], pairs, f"{key_prefix}StatusCode"
         )
 
 
-def deserialize_query(el: Element) -> RedirectActionConfig:
+def _deserialize_query(el: Element) -> RedirectActionConfig:
     out: RedirectActionConfig = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("Protocol")
     if child_protocol is not None:
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> RedirectActionConfig:
         import capo_elastic_load_balancing_v2.types.redirect_action_status_code_enum
 
         out["status_code"] = (
-            capo_elastic_load_balancing_v2.types.redirect_action_status_code_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.redirect_action_status_code_enum._deserialize_query(
                 child_status_code
             )
         )

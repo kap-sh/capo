@@ -32,7 +32,7 @@ class ClusterOperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterOperationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterOperationSummary:
     out: ClusterOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOperationSummary:
         import capo_sagemaker.types.cluster_operation_type
 
         out["type"] = (
-            capo_sagemaker.types.cluster_operation_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOperationSummary:
         import capo_sagemaker.types.cluster_operation_status
 
         out["status"] = (
-            capo_sagemaker.types.cluster_operation_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

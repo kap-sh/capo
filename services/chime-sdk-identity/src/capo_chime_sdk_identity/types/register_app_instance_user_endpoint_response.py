@@ -19,7 +19,7 @@ class RegisterAppInstanceUserEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterAppInstanceUserEndpointResponse:
+def _deserialize_json(data: dict) -> RegisterAppInstanceUserEndpointResponse:
     out: RegisterAppInstanceUserEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:
         out["app_instance_user_arn"] = data["AppInstanceUserArn"]

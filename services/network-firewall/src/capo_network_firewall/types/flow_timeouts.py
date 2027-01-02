@@ -16,14 +16,14 @@ class FlowTimeouts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FlowTimeouts) -> dict:
+def _serialize_aws_json_1_0(value: FlowTimeouts) -> dict:
     out: dict = {}
     if "tcp_idle_timeout_seconds" in value:
         out["TcpIdleTimeoutSeconds"] = value["tcp_idle_timeout_seconds"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FlowTimeouts:
+def _deserialize_aws_json_1_0(data: dict) -> FlowTimeouts:
     out: FlowTimeouts = {}  # type: ignore[typeddict-item]
     if data.get("TcpIdleTimeoutSeconds") is not None:
         out["tcp_idle_timeout_seconds"] = data["TcpIdleTimeoutSeconds"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_0(data: dict) -> FlowTimeouts:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlowTimeouts) -> dict:
+def _serialize_cbor(value: FlowTimeouts) -> dict:
     out: dict = {}
     if "tcp_idle_timeout_seconds" in value:
         out["TcpIdleTimeoutSeconds"] = value["tcp_idle_timeout_seconds"]
     return out
 
 
-def deserialize_cbor(data: dict) -> FlowTimeouts:
+def _deserialize_cbor(data: dict) -> FlowTimeouts:
     out: FlowTimeouts = {}  # type: ignore[typeddict-item]
     if data.get("TcpIdleTimeoutSeconds") is not None:
         out["tcp_idle_timeout_seconds"] = data["TcpIdleTimeoutSeconds"]

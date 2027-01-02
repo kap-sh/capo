@@ -11,18 +11,18 @@ RedactionIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactionIdentifierList) -> list:
+def _serialize_json(value: RedactionIdentifierList) -> list:
     import capo_bedrock_agentcore.types.redaction_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.redaction_identifier.serialize_json(item)
+            capo_bedrock_agentcore.types.redaction_identifier._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RedactionIdentifierList:
+def _deserialize_json(data: list) -> RedactionIdentifierList:
     import capo_bedrock_agentcore.types.redaction_identifier
 
     out: RedactionIdentifierList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> RedactionIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.redaction_identifier.deserialize_json(item)
+            capo_bedrock_agentcore.types.redaction_identifier._deserialize_json(item)
         )
     return out

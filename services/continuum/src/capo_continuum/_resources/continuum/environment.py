@@ -98,7 +98,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_continuum.types.create_environment_input.CreateEnvironmentInput = {
@@ -151,7 +151,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_continuum.types.get_environment_input.GetEnvironmentInput = {
@@ -207,7 +207,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_continuum.types.update_environment_input.UpdateEnvironmentInput = {
@@ -259,7 +259,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_continuum.types.delete_environment_input.DeleteEnvironmentInput = {
@@ -309,7 +309,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_continuum.types.list_environments_input.ListEnvironmentsInput = {}
@@ -369,7 +369,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateCollector")
         )
         input_: capo_continuum.types.associate_collector_input.AssociateCollectorInput = {
@@ -423,7 +423,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateCollector")
         )
         input_: capo_continuum.types.disassociate_collector_input.DisassociateCollectorInput = {
@@ -477,7 +477,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssociatedCollectors")
         )
         input_: capo_continuum.types.list_associated_collectors_input.ListAssociatedCollectorsInput = {
@@ -544,7 +544,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_continuum.types.create_environment_input.CreateEnvironmentInput = {
@@ -598,7 +598,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_continuum.types.get_environment_input.GetEnvironmentInput = {
@@ -655,7 +655,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_continuum.types.update_environment_input.UpdateEnvironmentInput = {
@@ -708,7 +708,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_continuum.types.delete_environment_input.DeleteEnvironmentInput = {
@@ -759,7 +759,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_continuum.types.list_environments_input.ListEnvironmentsInput = {}
@@ -820,7 +820,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateCollector")
         )
         input_: capo_continuum.types.associate_collector_input.AssociateCollectorInput = {
@@ -875,7 +875,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateCollector")
         )
         input_: capo_continuum.types.disassociate_collector_input.DisassociateCollectorInput = {
@@ -930,7 +930,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssociatedCollectors")
         )
         input_: capo_continuum.types.list_associated_collectors_input.ListAssociatedCollectorsInput = {

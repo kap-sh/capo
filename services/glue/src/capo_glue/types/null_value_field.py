@@ -19,16 +19,18 @@ class NullValueField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NullValueField) -> dict:
+def _serialize_aws_json_1_1(value: NullValueField) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_glue.types.datatype
 
-    out["Datatype"] = capo_glue.types.datatype.serialize_aws_json_1_1(value["datatype"])
+    out["Datatype"] = capo_glue.types.datatype._serialize_aws_json_1_1(
+        value["datatype"]
+    )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NullValueField:
+def _deserialize_aws_json_1_1(data: dict) -> NullValueField:
     out: NullValueField = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -37,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> NullValueField:
     if data.get("Datatype") is not None:
         import capo_glue.types.datatype
 
-        out["datatype"] = capo_glue.types.datatype.deserialize_aws_json_1_1(
+        out["datatype"] = capo_glue.types.datatype._deserialize_aws_json_1_1(
             data["Datatype"]
         )
     else:

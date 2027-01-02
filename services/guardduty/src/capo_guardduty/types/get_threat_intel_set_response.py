@@ -33,14 +33,14 @@ class GetThreatIntelSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetThreatIntelSetResponse:
+def _deserialize_json(data: dict) -> GetThreatIntelSetResponse:
     out: GetThreatIntelSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("format") is not None:
         import capo_guardduty.types.threat_intel_set_format
 
-        out["format"] = capo_guardduty.types.threat_intel_set_format.deserialize_json(
+        out["format"] = capo_guardduty.types.threat_intel_set_format._deserialize_json(
             data["format"]
         )
     if data.get("location") is not None:
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> GetThreatIntelSetResponse:
     if data.get("status") is not None:
         import capo_guardduty.types.threat_intel_set_status
 
-        out["status"] = capo_guardduty.types.threat_intel_set_status.deserialize_json(
+        out["status"] = capo_guardduty.types.threat_intel_set_status._deserialize_json(
             data["status"]
         )
     if data.get("tags") is not None:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._deserialize_json(data["tags"])
     if data.get("expectedBucketOwner") is not None:
         out["expected_bucket_owner"] = data["expectedBucketOwner"]
     return out

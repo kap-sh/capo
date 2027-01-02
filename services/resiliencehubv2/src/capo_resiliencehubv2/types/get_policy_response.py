@@ -16,12 +16,12 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPolicyResponse:
+def _deserialize_json(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         import capo_resiliencehubv2.types.policy
 
-        out["policy"] = capo_resiliencehubv2.types.policy.deserialize_json(
+        out["policy"] = capo_resiliencehubv2.types.policy._deserialize_json(
             data["policy"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetPolicyResponse:
     return out
 
 
-def redact_sensitive(value: GetPolicyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPolicyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy" in value:
         import capo_resiliencehubv2.types.policy
 
-        out["policy"] = capo_resiliencehubv2.types.policy.redact_sensitive(
+        out["policy"] = capo_resiliencehubv2.types.policy._redact_sensitive(
             value["policy"]
         )
     return out

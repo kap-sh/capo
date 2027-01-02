@@ -16,13 +16,13 @@ class DefineIndexFieldRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DefineIndexFieldRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}DomainName", str(value["domain_name"])))
     import capo_cloudsearch.types.index_field
 
-    capo_cloudsearch.types.index_field.serialize_query(
+    capo_cloudsearch.types.index_field._serialize_query(
         value["index_field"], pairs, f"{key_prefix}IndexField"
     )

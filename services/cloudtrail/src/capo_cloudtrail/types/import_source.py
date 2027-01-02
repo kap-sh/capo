@@ -16,22 +16,22 @@ class ImportSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportSource) -> dict:
+def _serialize_aws_json_1_1(value: ImportSource) -> dict:
     out: dict = {}
     import capo_cloudtrail.types.s3_import_source
 
-    out["S3"] = capo_cloudtrail.types.s3_import_source.serialize_aws_json_1_1(
+    out["S3"] = capo_cloudtrail.types.s3_import_source._serialize_aws_json_1_1(
         value["s3"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportSource:
+def _deserialize_aws_json_1_1(data: dict) -> ImportSource:
     out: ImportSource = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:
         import capo_cloudtrail.types.s3_import_source
 
-        out["s3"] = capo_cloudtrail.types.s3_import_source.deserialize_aws_json_1_1(
+        out["s3"] = capo_cloudtrail.types.s3_import_source._deserialize_aws_json_1_1(
             data["S3"]
         )
     else:

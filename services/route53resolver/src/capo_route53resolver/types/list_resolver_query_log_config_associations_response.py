@@ -24,7 +24,7 @@ class ListResolverQueryLogConfigAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListResolverQueryLogConfigAssociationsResponse:
     out: ListResolverQueryLogConfigAssociationsResponse = {}  # type: ignore[typeddict-item]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(
         import capo_route53resolver.types.resolver_query_log_config_association_list
 
         out["resolver_query_log_config_associations"] = (
-            capo_route53resolver.types.resolver_query_log_config_association_list.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config_association_list._deserialize_aws_json_1_1(
                 data["ResolverQueryLogConfigAssociations"]
             )
         )

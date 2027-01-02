@@ -16,7 +16,7 @@ class StreamProcessingStopSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessingStopSelector) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessingStopSelector) -> dict:
     out: dict = {}
     if "max_duration_in_seconds" in value:
         out["MaxDurationInSeconds"] = value["max_duration_in_seconds"]

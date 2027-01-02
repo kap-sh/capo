@@ -10,5 +10,5 @@ InputDeviceIpScheme: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InputDeviceIpScheme:
+def _deserialize_json(data: str) -> InputDeviceIpScheme:
     return cast(InputDeviceIpScheme, data)

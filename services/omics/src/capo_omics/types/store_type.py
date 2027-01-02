@@ -9,5 +9,5 @@ StoreType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StoreType:
+def _deserialize_json(data: str) -> StoreType:
     return cast(StoreType, data)

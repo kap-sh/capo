@@ -10,5 +10,5 @@ QuotaCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QuotaCode:
+def _deserialize_json(data: str) -> QuotaCode:
     return cast(QuotaCode, data)

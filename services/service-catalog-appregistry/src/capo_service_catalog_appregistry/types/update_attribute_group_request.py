@@ -27,7 +27,7 @@ class UpdateAttributeGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAttributeGroupRequest) -> dict:
+def _serialize_json(value: UpdateAttributeGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

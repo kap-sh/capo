@@ -34,13 +34,13 @@ class GetFaceDetectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFaceDetectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetFaceDetectionResponse:
     out: GetFaceDetectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_rekognition.types.video_job_status
 
         out["job_status"] = (
-            capo_rekognition.types.video_job_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_job_status._deserialize_aws_json_1_1(
                 data["JobStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFaceDetectionResponse:
         import capo_rekognition.types.video_metadata
 
         out["video_metadata"] = (
-            capo_rekognition.types.video_metadata.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_metadata._deserialize_aws_json_1_1(
                 data["VideoMetadata"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFaceDetectionResponse:
     if data.get("Faces") is not None:
         import capo_rekognition.types.face_detections
 
-        out["faces"] = capo_rekognition.types.face_detections.deserialize_aws_json_1_1(
+        out["faces"] = capo_rekognition.types.face_detections._deserialize_aws_json_1_1(
             data["Faces"]
         )
     if data.get("JobId") is not None:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFaceDetectionResponse:
     if data.get("Video") is not None:
         import capo_rekognition.types.video
 
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
+        out["video"] = capo_rekognition.types.video._deserialize_aws_json_1_1(
             data["Video"]
         )
     if data.get("JobTag") is not None:

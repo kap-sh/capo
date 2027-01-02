@@ -29,12 +29,12 @@ class OutpostConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutpostConfigResponse:
+def _deserialize_json(data: dict) -> OutpostConfigResponse:
     out: OutpostConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("outpostArns") is not None:
         import capo_eks.types.string_list
 
-        out["outpost_arns"] = capo_eks.types.string_list.deserialize_json(
+        out["outpost_arns"] = capo_eks.types.string_list._deserialize_json(
             data["outpostArns"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> OutpostConfigResponse:
         import capo_eks.types.control_plane_placement_response
 
         out["control_plane_placement"] = (
-            capo_eks.types.control_plane_placement_response.deserialize_json(
+            capo_eks.types.control_plane_placement_response._deserialize_json(
                 data["controlPlanePlacement"]
             )
         )
@@ -56,7 +56,9 @@ def deserialize_json(data: dict) -> OutpostConfigResponse:
     if data.get("etcdPlacement") is not None:
         import capo_eks.types.etcd_placement_response
 
-        out["etcd_placement"] = capo_eks.types.etcd_placement_response.deserialize_json(
-            data["etcdPlacement"]
+        out["etcd_placement"] = (
+            capo_eks.types.etcd_placement_response._deserialize_json(
+                data["etcdPlacement"]
+            )
         )
     return out

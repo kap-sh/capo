@@ -20,23 +20,23 @@ class FilesLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilesLimit) -> dict:
+def _serialize_json(value: FilesLimit) -> dict:
     out: dict = {}
     out["MaxFiles"] = value["max_files"]
     if "ordered_by" in value:
         import capo_databrew.types.ordered_by
 
-        out["OrderedBy"] = capo_databrew.types.ordered_by.serialize_json(
+        out["OrderedBy"] = capo_databrew.types.ordered_by._serialize_json(
             value["ordered_by"]
         )
     if "order" in value:
         import capo_databrew.types.order
 
-        out["Order"] = capo_databrew.types.order.serialize_json(value["order"])
+        out["Order"] = capo_databrew.types.order._serialize_json(value["order"])
     return out
 
 
-def deserialize_json(data: dict) -> FilesLimit:
+def _deserialize_json(data: dict) -> FilesLimit:
     out: FilesLimit = {}  # type: ignore[typeddict-item]
     if data.get("MaxFiles") is not None:
         out["max_files"] = data["MaxFiles"]
@@ -45,11 +45,11 @@ def deserialize_json(data: dict) -> FilesLimit:
     if data.get("OrderedBy") is not None:
         import capo_databrew.types.ordered_by
 
-        out["ordered_by"] = capo_databrew.types.ordered_by.deserialize_json(
+        out["ordered_by"] = capo_databrew.types.ordered_by._deserialize_json(
             data["OrderedBy"]
         )
     if data.get("Order") is not None:
         import capo_databrew.types.order
 
-        out["order"] = capo_databrew.types.order.deserialize_json(data["Order"])
+        out["order"] = capo_databrew.types.order._deserialize_json(data["Order"])
     return out

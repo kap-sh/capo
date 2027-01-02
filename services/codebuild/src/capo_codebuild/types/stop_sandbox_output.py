@@ -14,22 +14,22 @@ class StopSandboxOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopSandboxOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StopSandboxOutput:
     out: StopSandboxOutput = {}  # type: ignore[typeddict-item]
     if data.get("sandbox") is not None:
         import capo_codebuild.types.sandbox
 
-        out["sandbox"] = capo_codebuild.types.sandbox.deserialize_aws_json_1_1(
+        out["sandbox"] = capo_codebuild.types.sandbox._deserialize_aws_json_1_1(
             data["sandbox"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopSandboxOutput:
+def _deserialize_cbor(data: dict) -> StopSandboxOutput:
     out: StopSandboxOutput = {}  # type: ignore[typeddict-item]
     if data.get("sandbox") is not None:
         import capo_codebuild.types.sandbox
 
-        out["sandbox"] = capo_codebuild.types.sandbox.deserialize_cbor(data["sandbox"])
+        out["sandbox"] = capo_codebuild.types.sandbox._deserialize_cbor(data["sandbox"])
     return out

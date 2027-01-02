@@ -13,18 +13,18 @@ LocalGatewayVirtualInterfaceSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceSet:
+def _deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceSet:
     import capo_ec2.types.local_gateway_virtual_interface
 
     out: LocalGatewayVirtualInterfaceSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.local_gateway_virtual_interface.deserialize_ec2_query(child)
+            capo_ec2.types.local_gateway_virtual_interface._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> LocalGatewayVirtualInterfaceSet:
     import capo_ec2.types.local_gateway_virtual_interface
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: LocalGatewayVirtualInterfaceSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.local_gateway_virtual_interface.deserialize_ec2_query(child)
+            capo_ec2.types.local_gateway_virtual_interface._deserialize_ec2_query(child)
         )
     return out

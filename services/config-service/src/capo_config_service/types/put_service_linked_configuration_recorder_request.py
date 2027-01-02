@@ -17,13 +17,15 @@ class PutServiceLinkedConfigurationRecorderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutServiceLinkedConfigurationRecorderRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: PutServiceLinkedConfigurationRecorderRequest,
+) -> dict:
     out: dict = {}
     out["ServicePrincipal"] = value["service_principal"]
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

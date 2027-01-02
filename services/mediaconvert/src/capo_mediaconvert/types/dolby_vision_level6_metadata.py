@@ -20,7 +20,7 @@ class DolbyVisionLevel6Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVisionLevel6Metadata) -> dict:
+def _serialize_json(value: DolbyVisionLevel6Metadata) -> dict:
     out: dict = {}
     if "max_cll" in value:
         out["maxCll"] = value["max_cll"]
@@ -29,7 +29,7 @@ def serialize_json(value: DolbyVisionLevel6Metadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DolbyVisionLevel6Metadata:
+def _deserialize_json(data: dict) -> DolbyVisionLevel6Metadata:
     out: DolbyVisionLevel6Metadata = {}  # type: ignore[typeddict-item]
     if data.get("maxCll") is not None:
         out["max_cll"] = data["maxCll"]

@@ -28,7 +28,7 @@ class ModifyCustomDomainAssociationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyCustomDomainAssociationResult:
+def _deserialize_query(el: Element) -> ModifyCustomDomainAssociationResult:
     out: ModifyCustomDomainAssociationResult = {}  # type: ignore[typeddict-item]
     child_custom_domain_name = el.find("CustomDomainName")
     if child_custom_domain_name is not None:

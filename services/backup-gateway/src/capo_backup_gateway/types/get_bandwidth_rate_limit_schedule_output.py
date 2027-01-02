@@ -19,7 +19,7 @@ class GetBandwidthRateLimitScheduleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBandwidthRateLimitScheduleOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetBandwidthRateLimitScheduleOutput:
     out: GetBandwidthRateLimitScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBandwidthRateLimitScheduleOutput:
         import capo_backup_gateway.types.bandwidth_rate_limit_intervals
 
         out["bandwidth_rate_limit_intervals"] = (
-            capo_backup_gateway.types.bandwidth_rate_limit_intervals.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.bandwidth_rate_limit_intervals._deserialize_aws_json_1_0(
                 data["BandwidthRateLimitIntervals"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBandwidthRateLimitScheduleOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetBandwidthRateLimitScheduleOutput:
+def _deserialize_cbor(data: dict) -> GetBandwidthRateLimitScheduleOutput:
     out: GetBandwidthRateLimitScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> GetBandwidthRateLimitScheduleOutput:
         import capo_backup_gateway.types.bandwidth_rate_limit_intervals
 
         out["bandwidth_rate_limit_intervals"] = (
-            capo_backup_gateway.types.bandwidth_rate_limit_intervals.deserialize_cbor(
+            capo_backup_gateway.types.bandwidth_rate_limit_intervals._deserialize_cbor(
                 data["BandwidthRateLimitIntervals"]
             )
         )

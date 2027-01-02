@@ -11,13 +11,13 @@ PrincipalOfferTargetAgreementIntentFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferTargetAgreementIntentFilterValueList) -> list:
+def _serialize_json(value: PrincipalOfferTargetAgreementIntentFilterValueList) -> list:
     import capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string._serialize_json(
                 item
             )
         )

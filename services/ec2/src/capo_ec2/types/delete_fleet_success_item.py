@@ -21,14 +21,14 @@ class DeleteFleetSuccessItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteFleetSuccessItem:
+def _deserialize_ec2_query(el: Element) -> DeleteFleetSuccessItem:
     out: DeleteFleetSuccessItem = {}  # type: ignore[typeddict-item]
     child_current_fleet_state = el.find("currentFleetState")
     if child_current_fleet_state is not None:
         import capo_ec2.types.fleet_state_code
 
         out["current_fleet_state"] = (
-            capo_ec2.types.fleet_state_code.deserialize_ec2_query(
+            capo_ec2.types.fleet_state_code._deserialize_ec2_query(
                 child_current_fleet_state
             )
         )
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> DeleteFleetSuccessItem:
         import capo_ec2.types.fleet_state_code
 
         out["previous_fleet_state"] = (
-            capo_ec2.types.fleet_state_code.deserialize_ec2_query(
+            capo_ec2.types.fleet_state_code._deserialize_ec2_query(
                 child_previous_fleet_state
             )
         )

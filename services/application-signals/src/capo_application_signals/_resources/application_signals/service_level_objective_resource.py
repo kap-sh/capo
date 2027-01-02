@@ -114,7 +114,7 @@ class ServiceLevelObjectiveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceLevelObjective")
         )
         input_: capo_application_signals.types.create_service_level_objective_input.CreateServiceLevelObjectiveInput = {
@@ -177,7 +177,7 @@ class ServiceLevelObjectiveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceLevelObjective")
         )
         input_: capo_application_signals.types.get_service_level_objective_input.GetServiceLevelObjectiveInput = {
@@ -244,7 +244,7 @@ class ServiceLevelObjectiveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceLevelObjective")
         )
         input_: capo_application_signals.types.update_service_level_objective_input.UpdateServiceLevelObjectiveInput = {
@@ -303,7 +303,7 @@ class ServiceLevelObjectiveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceLevelObjective")
         )
         input_: capo_application_signals.types.delete_service_level_objective_input.DeleteServiceLevelObjectiveInput = {
@@ -381,7 +381,7 @@ class ServiceLevelObjectiveResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceLevelObjectives")
         )
         input_: capo_application_signals.types.list_service_level_objectives_input.ListServiceLevelObjectivesInput = {}
@@ -476,7 +476,7 @@ class AsyncServiceLevelObjectiveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceLevelObjective")
         )
         input_: capo_application_signals.types.create_service_level_objective_input.CreateServiceLevelObjectiveInput = {
@@ -540,7 +540,7 @@ class AsyncServiceLevelObjectiveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceLevelObjective")
         )
         input_: capo_application_signals.types.get_service_level_objective_input.GetServiceLevelObjectiveInput = {
@@ -608,7 +608,7 @@ class AsyncServiceLevelObjectiveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceLevelObjective")
         )
         input_: capo_application_signals.types.update_service_level_objective_input.UpdateServiceLevelObjectiveInput = {
@@ -668,7 +668,7 @@ class AsyncServiceLevelObjectiveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceLevelObjective")
         )
         input_: capo_application_signals.types.delete_service_level_objective_input.DeleteServiceLevelObjectiveInput = {
@@ -747,7 +747,7 @@ class AsyncServiceLevelObjectiveResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceLevelObjectives")
         )
         input_: capo_application_signals.types.list_service_level_objectives_input.ListServiceLevelObjectivesInput = {}

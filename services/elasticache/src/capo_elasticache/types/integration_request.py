@@ -16,13 +16,13 @@ class IntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IntegrationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "integration_type" in value:
         import capo_elasticache.types.integration_type
 
-        capo_elasticache.types.integration_type.serialize_query(
+        capo_elasticache.types.integration_type._serialize_query(
             value["integration_type"], pairs, f"{key_prefix}IntegrationType"
         )

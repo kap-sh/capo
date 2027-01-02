@@ -18,7 +18,7 @@ class CreateTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTemplateResponse:
+def _deserialize_json(data: dict) -> CreateTemplateResponse:
     out: CreateTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:
         out["template_id"] = data["templateId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> CreateTemplateResponse:
     if data.get("tags") is not None:
         import capo_migrationhuborchestrator.types.string_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.deserialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.string_map._deserialize_json(
             data["tags"]
         )
     return out

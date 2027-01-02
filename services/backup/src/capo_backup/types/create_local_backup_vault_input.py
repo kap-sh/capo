@@ -25,13 +25,13 @@ class CreateLocalBackupVaultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLocalBackupVaultInput) -> dict:
+def _serialize_json(value: CreateLocalBackupVaultInput) -> dict:
     out: dict = {}
     out["ApplianceArn"] = value["appliance_arn"]
     if "backup_vault_tags" in value:
         import capo_backup.types.tags
 
-        out["BackupVaultTags"] = capo_backup.types.tags.serialize_json(
+        out["BackupVaultTags"] = capo_backup.types.tags._serialize_json(
             value["backup_vault_tags"]
         )
     out["EncryptionKeyArn"] = value["encryption_key_arn"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateLocalBackupVaultInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateLocalBackupVaultInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLocalBackupVaultInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_vault_tags" in value:
         out["backup_vault_tags"] = "*** Sensitive Data Redacted ***"

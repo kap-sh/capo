@@ -21,7 +21,7 @@ class MotionGraphicsOverlayActivateSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionGraphicsOverlayActivateSettings) -> dict:
+def _serialize_json(value: MotionGraphicsOverlayActivateSettings) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -34,7 +34,7 @@ def serialize_json(value: MotionGraphicsOverlayActivateSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MotionGraphicsOverlayActivateSettings:
+def _deserialize_json(data: dict) -> MotionGraphicsOverlayActivateSettings:
     out: MotionGraphicsOverlayActivateSettings = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

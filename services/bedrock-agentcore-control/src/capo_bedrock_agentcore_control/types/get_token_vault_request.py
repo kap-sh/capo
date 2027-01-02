@@ -16,7 +16,7 @@ class GetTokenVaultRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTokenVaultRequest) -> dict:
+def _serialize_json(value: GetTokenVaultRequest) -> dict:
     out: dict = {}
     if "token_vault_id" in value:
         out["tokenVaultId"] = value["token_vault_id"]

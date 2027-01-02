@@ -8,6 +8,6 @@ class PutAgentUpgradeSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAgentUpgradeSettingsOutput:
+def _deserialize_json(data: dict) -> PutAgentUpgradeSettingsOutput:
     out: PutAgentUpgradeSettingsOutput = {}  # type: ignore[typeddict-item]
     return out

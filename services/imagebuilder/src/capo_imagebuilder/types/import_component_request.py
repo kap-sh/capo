@@ -46,7 +46,7 @@ class ImportComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportComponentRequest) -> dict:
+def _serialize_json(value: ImportComponentRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["semanticVersion"] = value["semantic_version"]
@@ -56,15 +56,17 @@ def serialize_json(value: ImportComponentRequest) -> dict:
         out["changeDescription"] = value["change_description"]
     import capo_imagebuilder.types.component_type
 
-    out["type"] = capo_imagebuilder.types.component_type.serialize_json(value["type"])
+    out["type"] = capo_imagebuilder.types.component_type._serialize_json(value["type"])
     import capo_imagebuilder.types.component_format
 
-    out["format"] = capo_imagebuilder.types.component_format.serialize_json(
+    out["format"] = capo_imagebuilder.types.component_format._serialize_json(
         value["format"]
     )
     import capo_imagebuilder.types.platform
 
-    out["platform"] = capo_imagebuilder.types.platform.serialize_json(value["platform"])
+    out["platform"] = capo_imagebuilder.types.platform._serialize_json(
+        value["platform"]
+    )
     if "data" in value:
         out["data"] = value["data"]
     if "uri" in value:
@@ -74,6 +76,6 @@ def serialize_json(value: ImportComponentRequest) -> dict:
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     return out

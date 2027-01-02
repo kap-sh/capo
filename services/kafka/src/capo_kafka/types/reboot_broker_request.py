@@ -17,12 +17,12 @@ class RebootBrokerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RebootBrokerRequest) -> dict:
+def _serialize_json(value: RebootBrokerRequest) -> dict:
     out: dict = {}
     if "broker_ids" in value:
         import capo_kafka.types.__list_of__string
 
-        out["brokerIds"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["brokerIds"] = capo_kafka.types.__list_of__string._serialize_json(
             value["broker_ids"]
         )
     return out

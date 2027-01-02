@@ -14,14 +14,14 @@ class DeleteIngressPointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteIngressPointRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteIngressPointRequest) -> dict:
     out: dict = {}
     out["IngressPointId"] = value["ingress_point_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteIngressPointRequest) -> dict:
+def _serialize_cbor(value: DeleteIngressPointRequest) -> dict:
     out: dict = {}
     out["IngressPointId"] = value["ingress_point_id"]
     return out

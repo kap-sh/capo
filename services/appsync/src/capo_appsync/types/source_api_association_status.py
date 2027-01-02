@@ -15,5 +15,5 @@ SourceApiAssociationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SourceApiAssociationStatus:
+def _deserialize_json(data: str) -> SourceApiAssociationStatus:
     return cast(SourceApiAssociationStatus, data)

@@ -32,22 +32,22 @@ class UpdateFunctionUrlConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionUrlConfigRequest) -> dict:
+def _serialize_json(value: UpdateFunctionUrlConfigRequest) -> dict:
     out: dict = {}
     if "auth_type" in value:
         import capo_lambda.types.function_url_auth_type
 
-        out["AuthType"] = capo_lambda.types.function_url_auth_type.serialize_json(
+        out["AuthType"] = capo_lambda.types.function_url_auth_type._serialize_json(
             value["auth_type"]
         )
     if "cors" in value:
         import capo_lambda.types.cors
 
-        out["Cors"] = capo_lambda.types.cors.serialize_json(value["cors"])
+        out["Cors"] = capo_lambda.types.cors._serialize_json(value["cors"])
     if "invoke_mode" in value:
         import capo_lambda.types.invoke_mode
 
-        out["InvokeMode"] = capo_lambda.types.invoke_mode.serialize_json(
+        out["InvokeMode"] = capo_lambda.types.invoke_mode._serialize_json(
             value["invoke_mode"]
         )
     return out

@@ -33,14 +33,14 @@ class CreateVoiceConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVoiceConnectorRequest) -> dict:
+def _serialize_json(value: CreateVoiceConnectorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "aws_region" in value:
         import capo_chime_sdk_voice.types.voice_connector_aws_region
 
         out["AwsRegion"] = (
-            capo_chime_sdk_voice.types.voice_connector_aws_region.serialize_json(
+            capo_chime_sdk_voice.types.voice_connector_aws_region._serialize_json(
                 value["aws_region"]
             )
         )
@@ -48,30 +48,30 @@ def serialize_json(value: CreateVoiceConnectorRequest) -> dict:
     if "tags" in value:
         import capo_chime_sdk_voice.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_voice.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_chime_sdk_voice.types.tag_list._serialize_json(value["tags"])
     if "integration_type" in value:
         import capo_chime_sdk_voice.types.voice_connector_integration_type
 
         out["IntegrationType"] = (
-            capo_chime_sdk_voice.types.voice_connector_integration_type.serialize_json(
+            capo_chime_sdk_voice.types.voice_connector_integration_type._serialize_json(
                 value["integration_type"]
             )
         )
     if "network_type" in value:
         import capo_chime_sdk_voice.types.network_type
 
-        out["NetworkType"] = capo_chime_sdk_voice.types.network_type.serialize_json(
+        out["NetworkType"] = capo_chime_sdk_voice.types.network_type._serialize_json(
             value["network_type"]
         )
     return out
 
 
-def redact_sensitive(value: CreateVoiceConnectorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateVoiceConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_chime_sdk_voice.types.tag_list
 
-        out["tags"] = capo_chime_sdk_voice.types.tag_list.redact_sensitive(
+        out["tags"] = capo_chime_sdk_voice.types.tag_list._redact_sensitive(
             value["tags"]
         )
     return out

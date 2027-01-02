@@ -41,7 +41,7 @@ class SubsidiaryAuthorizationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubsidiaryAuthorizationSummary:
+def _deserialize_json(data: dict) -> SubsidiaryAuthorizationSummary:
     out: SubsidiaryAuthorizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

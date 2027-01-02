@@ -17,7 +17,7 @@ class ErrorCause(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ErrorCause:
+def _deserialize_aws_json_1_0(data: dict) -> ErrorCause:
     out: ErrorCause = {}  # type: ignore[typeddict-item]
     if data.get("ErrorMessage") is not None:
         out["error_message"] = data["ErrorMessage"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ErrorCause:
         import capo_healthlake.types.error_category
 
         out["error_category"] = (
-            capo_healthlake.types.error_category.deserialize_aws_json_1_0(
+            capo_healthlake.types.error_category._deserialize_aws_json_1_0(
                 data["ErrorCategory"]
             )
         )

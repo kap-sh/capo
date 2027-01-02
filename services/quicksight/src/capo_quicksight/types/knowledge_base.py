@@ -87,7 +87,7 @@ class KnowledgeBase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBase:
+def _deserialize_json(data: dict) -> KnowledgeBase:
     out: KnowledgeBase = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:
         out["knowledge_base_arn"] = data["KnowledgeBaseArn"]
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
     if data.get("Status") is not None:
         import capo_quicksight.types.data_set_status
 
-        out["status"] = capo_quicksight.types.data_set_status.deserialize_json(
+        out["status"] = capo_quicksight.types.data_set_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_quicksight.types.knowledge_base_configuration
 
         out["knowledge_base_configuration"] = (
-            capo_quicksight.types.knowledge_base_configuration.deserialize_json(
+            capo_quicksight.types.knowledge_base_configuration._deserialize_json(
                 data["KnowledgeBaseConfiguration"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_quicksight.types.media_extraction_configuration
 
         out["media_extraction_configuration"] = (
-            capo_quicksight.types.media_extraction_configuration.deserialize_json(
+            capo_quicksight.types.media_extraction_configuration._deserialize_json(
                 data["MediaExtractionConfiguration"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_quicksight.types.access_control_configuration
 
         out["access_control_configuration"] = (
-            capo_quicksight.types.access_control_configuration.deserialize_json(
+            capo_quicksight.types.access_control_configuration._deserialize_json(
                 data["AccessControlConfiguration"]
             )
         )
@@ -150,13 +150,13 @@ def deserialize_json(data: dict) -> KnowledgeBase:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Description") is not None:
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_quicksight.types.knowledge_base_ingestion_summary
 
         out["first_completed_ingestion_summary"] = (
-            capo_quicksight.types.knowledge_base_ingestion_summary.deserialize_json(
+            capo_quicksight.types.knowledge_base_ingestion_summary._deserialize_json(
                 data["FirstCompletedIngestionSummary"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_quicksight.types.knowledge_base_ingestion_summary
 
         out["first_incomplete_ingestion_summary"] = (
-            capo_quicksight.types.knowledge_base_ingestion_summary.deserialize_json(
+            capo_quicksight.types.knowledge_base_ingestion_summary._deserialize_json(
                 data["FirstIncompleteIngestionSummary"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_quicksight.types.knowledge_base_ingestion_summary
 
         out["latest_ingestion_summary"] = (
-            capo_quicksight.types.knowledge_base_ingestion_summary.deserialize_json(
+            capo_quicksight.types.knowledge_base_ingestion_summary._deserialize_json(
                 data["LatestIngestionSummary"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
     return out
 
 
-def redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:
         out["knowledge_base_configuration"] = "*** Sensitive Data Redacted ***"

@@ -37,7 +37,7 @@ class TopicRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicRule:
+def _deserialize_json(data: dict) -> TopicRule:
     out: TopicRule = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> TopicRule:
     if data.get("createdAt") is not None:
         import capo_iot.types.created_at_date
 
-        out["created_at"] = capo_iot.types.created_at_date.deserialize_json(
+        out["created_at"] = capo_iot.types.created_at_date._deserialize_json(
             data["createdAt"]
         )
     if data.get("actions") is not None:
         import capo_iot.types.action_list
 
-        out["actions"] = capo_iot.types.action_list.deserialize_json(data["actions"])
+        out["actions"] = capo_iot.types.action_list._deserialize_json(data["actions"])
     if data.get("ruleDisabled") is not None:
         out["rule_disabled"] = data["ruleDisabled"]
     if data.get("awsIotSqlVersion") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> TopicRule:
     if data.get("errorAction") is not None:
         import capo_iot.types.action
 
-        out["error_action"] = capo_iot.types.action.deserialize_json(
+        out["error_action"] = capo_iot.types.action._deserialize_json(
             data["errorAction"]
         )
     return out

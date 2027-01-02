@@ -11,7 +11,7 @@ InferenceComponentPlacementStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InferenceComponentPlacementStatusList:
+def _deserialize_aws_json_1_1(data: list) -> InferenceComponentPlacementStatusList:
     import capo_sagemaker.types.inference_component_placement_status
 
     out: InferenceComponentPlacementStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> InferenceComponentPlacementStatusLis
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.inference_component_placement_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_placement_status._deserialize_aws_json_1_1(
                 item
             )
         )

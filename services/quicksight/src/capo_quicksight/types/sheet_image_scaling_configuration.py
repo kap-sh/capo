@@ -16,26 +16,26 @@ class SheetImageScalingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetImageScalingConfiguration) -> dict:
+def _serialize_json(value: SheetImageScalingConfiguration) -> dict:
     out: dict = {}
     if "scaling_type" in value:
         import capo_quicksight.types.sheet_image_scaling_type
 
         out["ScalingType"] = (
-            capo_quicksight.types.sheet_image_scaling_type.serialize_json(
+            capo_quicksight.types.sheet_image_scaling_type._serialize_json(
                 value["scaling_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SheetImageScalingConfiguration:
+def _deserialize_json(data: dict) -> SheetImageScalingConfiguration:
     out: SheetImageScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ScalingType") is not None:
         import capo_quicksight.types.sheet_image_scaling_type
 
         out["scaling_type"] = (
-            capo_quicksight.types.sheet_image_scaling_type.deserialize_json(
+            capo_quicksight.types.sheet_image_scaling_type._deserialize_json(
                 data["ScalingType"]
             )
         )

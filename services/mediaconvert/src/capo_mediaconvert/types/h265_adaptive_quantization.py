@@ -15,9 +15,9 @@ H265AdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265AdaptiveQuantization) -> str:
+def _serialize_json(value: H265AdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265AdaptiveQuantization:
+def _deserialize_json(data: str) -> H265AdaptiveQuantization:
     return cast(H265AdaptiveQuantization, data)

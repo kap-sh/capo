@@ -34,12 +34,12 @@ ConsolidatedPolicyV1: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsolidatedPolicyV1:
+def _deserialize_json(data: dict) -> ConsolidatedPolicyV1:
     if data.get("list") is not None:
         import capo_cleanrooms.types.consolidated_policy_list
 
         return {
-            "list": capo_cleanrooms.types.consolidated_policy_list.deserialize_json(
+            "list": capo_cleanrooms.types.consolidated_policy_list._deserialize_json(
                 data["list"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyV1:
         import capo_cleanrooms.types.consolidated_policy_aggregation
 
         return {
-            "aggregation": capo_cleanrooms.types.consolidated_policy_aggregation.deserialize_json(
+            "aggregation": capo_cleanrooms.types.consolidated_policy_aggregation._deserialize_json(
                 data["aggregation"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyV1:
         import capo_cleanrooms.types.consolidated_policy_custom
 
         return {
-            "custom": capo_cleanrooms.types.consolidated_policy_custom.deserialize_json(
+            "custom": capo_cleanrooms.types.consolidated_policy_custom._deserialize_json(
                 data["custom"]
             )
         }

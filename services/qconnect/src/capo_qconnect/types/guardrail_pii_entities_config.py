@@ -11,16 +11,18 @@ GuardrailPiiEntitiesConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPiiEntitiesConfig) -> list:
+def _serialize_json(value: GuardrailPiiEntitiesConfig) -> list:
     import capo_qconnect.types.guardrail_pii_entity_config
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.guardrail_pii_entity_config.serialize_json(item))
+        out.append(
+            capo_qconnect.types.guardrail_pii_entity_config._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> GuardrailPiiEntitiesConfig:
+def _deserialize_json(data: list) -> GuardrailPiiEntitiesConfig:
     import capo_qconnect.types.guardrail_pii_entity_config
 
     out: GuardrailPiiEntitiesConfig = []
@@ -28,15 +30,15 @@ def deserialize_json(data: list) -> GuardrailPiiEntitiesConfig:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.guardrail_pii_entity_config.deserialize_json(item)
+            capo_qconnect.types.guardrail_pii_entity_config._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GuardrailPiiEntitiesConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailPiiEntitiesConfig) -> list[Any]:
     import capo_qconnect.types.guardrail_pii_entity_config
 
     return [
-        capo_qconnect.types.guardrail_pii_entity_config.redact_sensitive(item)
+        capo_qconnect.types.guardrail_pii_entity_config._redact_sensitive(item)
         for item in value
     ]

@@ -106,7 +106,7 @@ class CreateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileRequest) -> dict:
+def _serialize_json(value: CreateProfileRequest) -> dict:
     out: dict = {}
     if "account_number" in value:
         out["AccountNumber"] = value["account_number"]
@@ -115,7 +115,7 @@ def serialize_json(value: CreateProfileRequest) -> dict:
     if "party_type" in value:
         import capo_customer_profiles.types.party_type
 
-        out["PartyType"] = capo_customer_profiles.types.party_type.serialize_json(
+        out["PartyType"] = capo_customer_profiles.types.party_type._serialize_json(
             value["party_type"]
         )
     if "business_name" in value:
@@ -131,7 +131,7 @@ def serialize_json(value: CreateProfileRequest) -> dict:
     if "gender" in value:
         import capo_customer_profiles.types.gender
 
-        out["Gender"] = capo_customer_profiles.types.gender.serialize_json(
+        out["Gender"] = capo_customer_profiles.types.gender._serialize_json(
             value["gender"]
         )
     if "phone_number" in value:
@@ -151,31 +151,31 @@ def serialize_json(value: CreateProfileRequest) -> dict:
     if "address" in value:
         import capo_customer_profiles.types.address
 
-        out["Address"] = capo_customer_profiles.types.address.serialize_json(
+        out["Address"] = capo_customer_profiles.types.address._serialize_json(
             value["address"]
         )
     if "shipping_address" in value:
         import capo_customer_profiles.types.address
 
-        out["ShippingAddress"] = capo_customer_profiles.types.address.serialize_json(
+        out["ShippingAddress"] = capo_customer_profiles.types.address._serialize_json(
             value["shipping_address"]
         )
     if "mailing_address" in value:
         import capo_customer_profiles.types.address
 
-        out["MailingAddress"] = capo_customer_profiles.types.address.serialize_json(
+        out["MailingAddress"] = capo_customer_profiles.types.address._serialize_json(
             value["mailing_address"]
         )
     if "billing_address" in value:
         import capo_customer_profiles.types.address
 
-        out["BillingAddress"] = capo_customer_profiles.types.address.serialize_json(
+        out["BillingAddress"] = capo_customer_profiles.types.address._serialize_json(
             value["billing_address"]
         )
     if "attributes" in value:
         import capo_customer_profiles.types.attributes
 
-        out["Attributes"] = capo_customer_profiles.types.attributes.serialize_json(
+        out["Attributes"] = capo_customer_profiles.types.attributes._serialize_json(
             value["attributes"]
         )
     if "party_type_string" in value:
@@ -185,21 +185,21 @@ def serialize_json(value: CreateProfileRequest) -> dict:
     if "profile_type" in value:
         import capo_customer_profiles.types.profile_type
 
-        out["ProfileType"] = capo_customer_profiles.types.profile_type.serialize_json(
+        out["ProfileType"] = capo_customer_profiles.types.profile_type._serialize_json(
             value["profile_type"]
         )
     if "engagement_preferences" in value:
         import capo_customer_profiles.types.engagement_preferences
 
         out["EngagementPreferences"] = (
-            capo_customer_profiles.types.engagement_preferences.serialize_json(
+            capo_customer_profiles.types.engagement_preferences._serialize_json(
                 value["engagement_preferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_number" in value:
         out["account_number"] = "*** Sensitive Data Redacted ***"

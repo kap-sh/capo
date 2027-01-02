@@ -16,7 +16,7 @@ class ReleaseLabelFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReleaseLabelFilter) -> dict:
+def _serialize_aws_json_1_1(value: ReleaseLabelFilter) -> dict:
     out: dict = {}
     if "prefix" in value:
         out["Prefix"] = value["prefix"]

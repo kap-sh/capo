@@ -19,13 +19,13 @@ class ListIdentityResolutionJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdentityResolutionJobsResponse:
+def _deserialize_json(data: dict) -> ListIdentityResolutionJobsResponse:
     out: ListIdentityResolutionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityResolutionJobsList") is not None:
         import capo_customer_profiles.types.identity_resolution_jobs_list
 
         out["identity_resolution_jobs_list"] = (
-            capo_customer_profiles.types.identity_resolution_jobs_list.deserialize_json(
+            capo_customer_profiles.types.identity_resolution_jobs_list._deserialize_json(
                 data["IdentityResolutionJobsList"]
             )
         )

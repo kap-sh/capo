@@ -11,7 +11,7 @@ BackupPlanTemplatesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BackupPlanTemplatesList:
+def _deserialize_json(data: list) -> BackupPlanTemplatesList:
     import capo_backup.types.backup_plan_templates_list_member
 
     out: BackupPlanTemplatesList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BackupPlanTemplatesList:
         if item is None:
             continue
         out.append(
-            capo_backup.types.backup_plan_templates_list_member.deserialize_json(item)
+            capo_backup.types.backup_plan_templates_list_member._deserialize_json(item)
         )
     return out

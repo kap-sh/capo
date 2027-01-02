@@ -26,7 +26,7 @@ FormatOptions: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormatOptions) -> dict:
+def _serialize_json(value: FormatOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FormatOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: FormatOptions) -> dict:
         import capo_omics.types.tsv_options
 
         return {
-            "tsvOptions": capo_omics.types.tsv_options.serialize_json(
+            "tsvOptions": capo_omics.types.tsv_options._serialize_json(
                 value["tsvOptions"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: FormatOptions) -> dict:
         import capo_omics.types.vcf_options
 
         return {
-            "vcfOptions": capo_omics.types.vcf_options.serialize_json(
+            "vcfOptions": capo_omics.types.vcf_options._serialize_json(
                 value["vcfOptions"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: FormatOptions) -> dict:
         raise SerializationError("FormatOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> FormatOptions:
+def _deserialize_json(data: dict) -> FormatOptions:
     if data.get("tsvOptions") is not None:
         import capo_omics.types.tsv_options
 
         return {
-            "tsvOptions": capo_omics.types.tsv_options.deserialize_json(
+            "tsvOptions": capo_omics.types.tsv_options._deserialize_json(
                 data["tsvOptions"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> FormatOptions:
         import capo_omics.types.vcf_options
 
         return {
-            "vcfOptions": capo_omics.types.vcf_options.deserialize_json(
+            "vcfOptions": capo_omics.types.vcf_options._deserialize_json(
                 data["vcfOptions"]
             )
         }

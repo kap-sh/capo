@@ -36,12 +36,12 @@ class LdapServerMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LdapServerMetadataInput) -> dict:
+def _serialize_json(value: LdapServerMetadataInput) -> dict:
     out: dict = {}
     if "hosts" in value:
         import capo_mq.types.__list_of__string
 
-        out["hosts"] = capo_mq.types.__list_of__string.serialize_json(value["hosts"])
+        out["hosts"] = capo_mq.types.__list_of__string._serialize_json(value["hosts"])
     if "role_base" in value:
         out["roleBase"] = value["role_base"]
     if "role_name" in value:

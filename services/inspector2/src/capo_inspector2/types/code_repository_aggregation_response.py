@@ -25,7 +25,7 @@ class CodeRepositoryAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeRepositoryAggregationResponse:
+def _deserialize_json(data: dict) -> CodeRepositoryAggregationResponse:
     out: CodeRepositoryAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectNames") is not None:
         out["project_names"] = data["projectNames"]
@@ -36,8 +36,10 @@ def deserialize_json(data: dict) -> CodeRepositoryAggregationResponse:
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     if data.get("exploitAvailableActiveFindingsCount") is not None:
         out["exploit_available_active_findings_count"] = data[

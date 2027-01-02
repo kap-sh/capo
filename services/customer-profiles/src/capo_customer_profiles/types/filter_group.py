@@ -17,27 +17,27 @@ class FilterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterGroup) -> dict:
+def _serialize_json(value: FilterGroup) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.type
 
-    out["Type"] = capo_customer_profiles.types.type.serialize_json(value["type"])
+    out["Type"] = capo_customer_profiles.types.type._serialize_json(value["type"])
     import capo_customer_profiles.types.filter_dimension_list
 
     out["Dimensions"] = (
-        capo_customer_profiles.types.filter_dimension_list.serialize_json(
+        capo_customer_profiles.types.filter_dimension_list._serialize_json(
             value["dimensions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FilterGroup:
+def _deserialize_json(data: dict) -> FilterGroup:
     out: FilterGroup = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_customer_profiles.types.type
 
-        out["type"] = capo_customer_profiles.types.type.deserialize_json(data["Type"])
+        out["type"] = capo_customer_profiles.types.type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> FilterGroup:
         import capo_customer_profiles.types.filter_dimension_list
 
         out["dimensions"] = (
-            capo_customer_profiles.types.filter_dimension_list.deserialize_json(
+            capo_customer_profiles.types.filter_dimension_list._deserialize_json(
                 data["Dimensions"]
             )
         )

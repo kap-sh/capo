@@ -10,5 +10,5 @@ UnauthorizedCacheControlHeaderStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UnauthorizedCacheControlHeaderStrategy:
+def _deserialize_json(data: str) -> UnauthorizedCacheControlHeaderStrategy:
     return cast(UnauthorizedCacheControlHeaderStrategy, data)

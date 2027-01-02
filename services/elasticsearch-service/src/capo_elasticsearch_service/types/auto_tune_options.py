@@ -26,13 +26,13 @@ class AutoTuneOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneOptions) -> dict:
+def _serialize_json(value: AutoTuneOptions) -> dict:
     out: dict = {}
     if "desired_state" in value:
         import capo_elasticsearch_service.types.auto_tune_desired_state
 
         out["DesiredState"] = (
-            capo_elasticsearch_service.types.auto_tune_desired_state.serialize_json(
+            capo_elasticsearch_service.types.auto_tune_desired_state._serialize_json(
                 value["desired_state"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: AutoTuneOptions) -> dict:
         import capo_elasticsearch_service.types.rollback_on_disable
 
         out["RollbackOnDisable"] = (
-            capo_elasticsearch_service.types.rollback_on_disable.serialize_json(
+            capo_elasticsearch_service.types.rollback_on_disable._serialize_json(
                 value["rollback_on_disable"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: AutoTuneOptions) -> dict:
         import capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list
 
         out["MaintenanceSchedules"] = (
-            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list.serialize_json(
+            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list._serialize_json(
                 value["maintenance_schedules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutoTuneOptions:
+def _deserialize_json(data: dict) -> AutoTuneOptions:
     out: AutoTuneOptions = {}  # type: ignore[typeddict-item]
     if data.get("DesiredState") is not None:
         import capo_elasticsearch_service.types.auto_tune_desired_state
 
         out["desired_state"] = (
-            capo_elasticsearch_service.types.auto_tune_desired_state.deserialize_json(
+            capo_elasticsearch_service.types.auto_tune_desired_state._deserialize_json(
                 data["DesiredState"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AutoTuneOptions:
         import capo_elasticsearch_service.types.rollback_on_disable
 
         out["rollback_on_disable"] = (
-            capo_elasticsearch_service.types.rollback_on_disable.deserialize_json(
+            capo_elasticsearch_service.types.rollback_on_disable._deserialize_json(
                 data["RollbackOnDisable"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AutoTuneOptions:
         import capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list
 
         out["maintenance_schedules"] = (
-            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list.deserialize_json(
+            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list._deserialize_json(
                 data["MaintenanceSchedules"]
             )
         )

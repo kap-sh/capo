@@ -35,7 +35,7 @@ class KubernetesWorkloadDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesWorkloadDetails:
+def _deserialize_json(data: dict) -> KubernetesWorkloadDetails:
     out: KubernetesWorkloadDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -52,13 +52,13 @@ def deserialize_json(data: dict) -> KubernetesWorkloadDetails:
     if data.get("containers") is not None:
         import capo_guardduty.types.containers
 
-        out["containers"] = capo_guardduty.types.containers.deserialize_json(
+        out["containers"] = capo_guardduty.types.containers._deserialize_json(
             data["containers"]
         )
     if data.get("volumes") is not None:
         import capo_guardduty.types.volumes
 
-        out["volumes"] = capo_guardduty.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_guardduty.types.volumes._deserialize_json(data["volumes"])
     if data.get("hostIPC") is not None:
         out["host_ipc"] = data["hostIPC"]
     if data.get("hostPID") is not None:

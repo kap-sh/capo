@@ -32,7 +32,7 @@ class BatchExecuteStatementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchExecuteStatementRequest) -> dict:
+def _serialize_json(value: BatchExecuteStatementRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["secretArn"] = value["secret_arn"]
@@ -44,7 +44,7 @@ def serialize_json(value: BatchExecuteStatementRequest) -> dict:
     if "parameter_sets" in value:
         import capo_rds_data.types.sql_parameter_sets
 
-        out["parameterSets"] = capo_rds_data.types.sql_parameter_sets.serialize_json(
+        out["parameterSets"] = capo_rds_data.types.sql_parameter_sets._serialize_json(
             value["parameter_sets"]
         )
     if "transaction_id" in value:

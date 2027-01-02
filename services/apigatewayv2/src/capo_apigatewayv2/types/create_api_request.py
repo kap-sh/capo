@@ -69,14 +69,14 @@ class CreateApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApiRequest) -> dict:
+def _serialize_json(value: CreateApiRequest) -> dict:
     out: dict = {}
     if "api_key_selection_expression" in value:
         out["apiKeySelectionExpression"] = value["api_key_selection_expression"]
     if "cors_configuration" in value:
         import capo_apigatewayv2.types.cors
 
-        out["corsConfiguration"] = capo_apigatewayv2.types.cors.serialize_json(
+        out["corsConfiguration"] = capo_apigatewayv2.types.cors._serialize_json(
             value["cors_configuration"]
         )
     if "credentials_arn" in value:
@@ -90,7 +90,7 @@ def serialize_json(value: CreateApiRequest) -> dict:
     if "ip_address_type" in value:
         import capo_apigatewayv2.types.ip_address_type
 
-        out["ipAddressType"] = capo_apigatewayv2.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_apigatewayv2.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "name" in value:
@@ -98,7 +98,7 @@ def serialize_json(value: CreateApiRequest) -> dict:
     if "protocol_type" in value:
         import capo_apigatewayv2.types.protocol_type
 
-        out["protocolType"] = capo_apigatewayv2.types.protocol_type.serialize_json(
+        out["protocolType"] = capo_apigatewayv2.types.protocol_type._serialize_json(
             value["protocol_type"]
         )
     if "route_key" in value:
@@ -108,7 +108,7 @@ def serialize_json(value: CreateApiRequest) -> dict:
     if "tags" in value:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._serialize_json(value["tags"])
     if "target" in value:
         out["target"] = value["target"]
     if "version" in value:

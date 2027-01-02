@@ -20,7 +20,7 @@ class StartCustomerAccountBulkJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartCustomerAccountBulkJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartCustomerAccountBulkJobRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: StartCustomerAccountBulkJobRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartCustomerAccountBulkJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartCustomerAccountBulkJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_uri" in value:
         out["file_uri"] = "*** Sensitive Data Redacted ***"

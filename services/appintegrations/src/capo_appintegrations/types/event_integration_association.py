@@ -35,7 +35,7 @@ class EventIntegrationAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventIntegrationAssociation:
+def _deserialize_json(data: dict) -> EventIntegrationAssociation:
     out: EventIntegrationAssociation = {}  # type: ignore[typeddict-item]
     if data.get("EventIntegrationAssociationArn") is not None:
         out["event_integration_association_arn"] = data[
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> EventIntegrationAssociation:
         import capo_appintegrations.types.client_association_metadata
 
         out["client_association_metadata"] = (
-            capo_appintegrations.types.client_association_metadata.deserialize_json(
+            capo_appintegrations.types.client_association_metadata._deserialize_json(
                 data["ClientAssociationMetadata"]
             )
         )

@@ -29,7 +29,7 @@ class PaymentInstrumentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
     out: PaymentInstrumentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
         import capo_payments.types.payment_method
 
         out["payment_method"] = (
-            capo_payments.types.payment_method.deserialize_aws_json_1_0(
+            capo_payments.types.payment_method._deserialize_aws_json_1_0(
                 data["paymentMethod"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
         import capo_payments.types.payment_instrument_status
 
         out["status"] = (
-            capo_payments.types.payment_instrument_status.deserialize_aws_json_1_0(
+            capo_payments.types.payment_instrument_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
         import capo_payments.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
         import capo_payments.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )

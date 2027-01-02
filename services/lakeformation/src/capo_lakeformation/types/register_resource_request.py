@@ -38,7 +38,7 @@ class RegisterResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterResourceRequest) -> dict:
+def _serialize_json(value: RegisterResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "use_service_linked_role" in value:

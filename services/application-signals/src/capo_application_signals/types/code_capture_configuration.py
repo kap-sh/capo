@@ -29,13 +29,13 @@ class CodeCaptureConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeCaptureConfiguration) -> dict:
+def _serialize_json(value: CodeCaptureConfiguration) -> dict:
     out: dict = {}
     if "capture_arguments" in value:
         import capo_application_signals.types.string_list
 
         out["CaptureArguments"] = (
-            capo_application_signals.types.string_list.serialize_json(
+            capo_application_signals.types.string_list._serialize_json(
                 value["capture_arguments"]
             )
         )
@@ -47,27 +47,27 @@ def serialize_json(value: CodeCaptureConfiguration) -> dict:
         import capo_application_signals.types.string_list
 
         out["CaptureLocals"] = (
-            capo_application_signals.types.string_list.serialize_json(
+            capo_application_signals.types.string_list._serialize_json(
                 value["capture_locals"]
             )
         )
     import capo_application_signals.types.capture_limits_config
 
     out["CaptureLimits"] = (
-        capo_application_signals.types.capture_limits_config.serialize_json(
+        capo_application_signals.types.capture_limits_config._serialize_json(
             value["capture_limits"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodeCaptureConfiguration:
+def _deserialize_json(data: dict) -> CodeCaptureConfiguration:
     out: CodeCaptureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CaptureArguments") is not None:
         import capo_application_signals.types.string_list
 
         out["capture_arguments"] = (
-            capo_application_signals.types.string_list.deserialize_json(
+            capo_application_signals.types.string_list._deserialize_json(
                 data["CaptureArguments"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CodeCaptureConfiguration:
         import capo_application_signals.types.string_list
 
         out["capture_locals"] = (
-            capo_application_signals.types.string_list.deserialize_json(
+            capo_application_signals.types.string_list._deserialize_json(
                 data["CaptureLocals"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> CodeCaptureConfiguration:
         import capo_application_signals.types.capture_limits_config
 
         out["capture_limits"] = (
-            capo_application_signals.types.capture_limits_config.deserialize_json(
+            capo_application_signals.types.capture_limits_config._deserialize_json(
                 data["CaptureLimits"]
             )
         )

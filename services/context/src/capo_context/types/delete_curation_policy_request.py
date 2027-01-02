@@ -14,7 +14,7 @@ class DeleteCurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteCurationPolicyRequest) -> dict:
+def _serialize_cbor(value: DeleteCurationPolicyRequest) -> dict:
     out: dict = {}
     out["curationPolicyId"] = value["curation_policy_id"]
     return out

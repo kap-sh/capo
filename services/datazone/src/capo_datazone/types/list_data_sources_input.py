@@ -35,12 +35,12 @@ class ListDataSourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSourcesInput) -> dict:
+def _serialize_json(value: ListDataSourcesInput) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ListDataSourcesInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataSourcesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

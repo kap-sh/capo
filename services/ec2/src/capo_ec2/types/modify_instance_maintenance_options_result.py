@@ -26,7 +26,7 @@ class ModifyInstanceMaintenanceOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyInstanceMaintenanceOptionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyInstanceMaintenanceOptionsResult:
     out: ModifyInstanceMaintenanceOptionsResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceMaintenanceOptionsResult
         import capo_ec2.types.instance_auto_recovery_state
 
         out["auto_recovery"] = (
-            capo_ec2.types.instance_auto_recovery_state.deserialize_ec2_query(
+            capo_ec2.types.instance_auto_recovery_state._deserialize_ec2_query(
                 child_auto_recovery
             )
         )
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceMaintenanceOptionsResult
         import capo_ec2.types.instance_reboot_migration_state
 
         out["reboot_migration"] = (
-            capo_ec2.types.instance_reboot_migration_state.deserialize_ec2_query(
+            capo_ec2.types.instance_reboot_migration_state._deserialize_ec2_query(
                 child_reboot_migration
             )
         )

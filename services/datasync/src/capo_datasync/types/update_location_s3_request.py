@@ -22,7 +22,7 @@ class UpdateLocationS3Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLocationS3Request) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLocationS3Request) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -31,21 +31,21 @@ def serialize_aws_json_1_1(value: UpdateLocationS3Request) -> dict:
         import capo_datasync.types.s3_storage_class
 
         out["S3StorageClass"] = (
-            capo_datasync.types.s3_storage_class.serialize_aws_json_1_1(
+            capo_datasync.types.s3_storage_class._serialize_aws_json_1_1(
                 value["s3_storage_class"]
             )
         )
     if "s3_config" in value:
         import capo_datasync.types.s3_config
 
-        out["S3Config"] = capo_datasync.types.s3_config.serialize_aws_json_1_1(
+        out["S3Config"] = capo_datasync.types.s3_config._serialize_aws_json_1_1(
             value["s3_config"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLocationS3Request) -> dict:
+def _serialize_cbor(value: UpdateLocationS3Request) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -53,13 +53,13 @@ def serialize_cbor(value: UpdateLocationS3Request) -> dict:
     if "s3_storage_class" in value:
         import capo_datasync.types.s3_storage_class
 
-        out["S3StorageClass"] = capo_datasync.types.s3_storage_class.serialize_cbor(
+        out["S3StorageClass"] = capo_datasync.types.s3_storage_class._serialize_cbor(
             value["s3_storage_class"]
         )
     if "s3_config" in value:
         import capo_datasync.types.s3_config
 
-        out["S3Config"] = capo_datasync.types.s3_config.serialize_cbor(
+        out["S3Config"] = capo_datasync.types.s3_config._serialize_cbor(
             value["s3_config"]
         )
     return out

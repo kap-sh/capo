@@ -16,13 +16,13 @@ class ClusterNetworkInterfaceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterNetworkInterfaceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterNetworkInterfaceDetails:
     out: ClusterNetworkInterfaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("InterfaceType") is not None:
         import capo_sagemaker.types.cluster_interface_type
 
         out["interface_type"] = (
-            capo_sagemaker.types.cluster_interface_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_interface_type._deserialize_aws_json_1_1(
                 data["InterfaceType"]
             )
         )

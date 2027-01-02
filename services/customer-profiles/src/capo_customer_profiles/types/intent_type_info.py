@@ -17,12 +17,12 @@ class IntentTypeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentTypeInfo:
+def _deserialize_json(data: dict) -> IntentTypeInfo:
     out: IntentTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("IntentType") is not None:
         import capo_customer_profiles.types.intent_type
 
-        out["intent_type"] = capo_customer_profiles.types.intent_type.deserialize_json(
+        out["intent_type"] = capo_customer_profiles.types.intent_type._deserialize_json(
             data["IntentType"]
         )
     else:

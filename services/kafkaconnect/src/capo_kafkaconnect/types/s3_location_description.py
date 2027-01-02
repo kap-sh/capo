@@ -18,7 +18,7 @@ class S3LocationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3LocationDescription:
+def _deserialize_json(data: dict) -> S3LocationDescription:
     out: S3LocationDescription = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]

@@ -18,6 +18,6 @@ class DisassociateAccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateAccessPolicyRequest) -> dict:
+def _serialize_json(value: DisassociateAccessPolicyRequest) -> dict:
     out: dict = {}
     return out

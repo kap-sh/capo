@@ -23,7 +23,7 @@ class ResetAlarmActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetAlarmActionRequest) -> dict:
+def _serialize_json(value: ResetAlarmActionRequest) -> dict:
     out: dict = {}
     out["requestId"] = value["request_id"]
     out["alarmModelName"] = value["alarm_model_name"]

@@ -26,12 +26,12 @@ class IdpAuthorizingConfigUpdateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpAuthorizingConfigUpdateInput) -> dict:
+def _serialize_json(value: IdpAuthorizingConfigUpdateInput) -> dict:
     out: dict = {}
     import capo_quicksight.types.idp_authorizing_type
 
     out["IdpAuthorizingType"] = (
-        capo_quicksight.types.idp_authorizing_type.serialize_json(
+        capo_quicksight.types.idp_authorizing_type._serialize_json(
             value["idp_authorizing_type"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: IdpAuthorizingConfigUpdateInput) -> dict:
         import capo_quicksight.types.idp_authorizing_configuration_detail_update_input
 
         out["IdpAuthorizingConfigurationDetailInput"] = (
-            capo_quicksight.types.idp_authorizing_configuration_detail_update_input.serialize_json(
+            capo_quicksight.types.idp_authorizing_configuration_detail_update_input._serialize_json(
                 value["idp_authorizing_configuration_detail_input"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: IdpAuthorizingConfigUpdateInput) -> dict:
         import capo_quicksight.types.idc_trusted_token_issuer_config
 
         out["IdcTrustedTokenIssuerConfiguration"] = (
-            capo_quicksight.types.idc_trusted_token_issuer_config.serialize_json(
+            capo_quicksight.types.idc_trusted_token_issuer_config._serialize_json(
                 value["idc_trusted_token_issuer_configuration"]
             )
         )

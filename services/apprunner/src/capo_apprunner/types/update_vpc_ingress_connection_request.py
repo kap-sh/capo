@@ -21,13 +21,13 @@ class UpdateVpcIngressConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateVpcIngressConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateVpcIngressConnectionRequest) -> dict:
     out: dict = {}
     out["VpcIngressConnectionArn"] = value["vpc_ingress_connection_arn"]
     import capo_apprunner.types.ingress_vpc_configuration
 
     out["IngressVpcConfiguration"] = (
-        capo_apprunner.types.ingress_vpc_configuration.serialize_aws_json_1_0(
+        capo_apprunner.types.ingress_vpc_configuration._serialize_aws_json_1_0(
             value["ingress_vpc_configuration"]
         )
     )

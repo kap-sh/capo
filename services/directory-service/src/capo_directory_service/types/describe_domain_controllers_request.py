@@ -25,14 +25,14 @@ class DescribeDomainControllersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDomainControllersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDomainControllersRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "domain_controller_ids" in value:
         import capo_directory_service.types.domain_controller_ids
 
         out["DomainControllerIds"] = (
-            capo_directory_service.types.domain_controller_ids.serialize_aws_json_1_1(
+            capo_directory_service.types.domain_controller_ids._serialize_aws_json_1_1(
                 value["domain_controller_ids"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: DescribeDomainControllersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDomainControllersRequest) -> dict:
+def _serialize_cbor(value: DescribeDomainControllersRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "domain_controller_ids" in value:
         import capo_directory_service.types.domain_controller_ids
 
         out["DomainControllerIds"] = (
-            capo_directory_service.types.domain_controller_ids.serialize_cbor(
+            capo_directory_service.types.domain_controller_ids._serialize_cbor(
                 value["domain_controller_ids"]
             )
         )

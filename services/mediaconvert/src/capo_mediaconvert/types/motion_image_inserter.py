@@ -50,7 +50,7 @@ class MotionImageInserter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionImageInserter) -> dict:
+def _serialize_json(value: MotionImageInserter) -> dict:
     out: dict = {}
     if "duration" in value:
         out["duration"] = value["duration"]
@@ -60,7 +60,7 @@ def serialize_json(value: MotionImageInserter) -> dict:
         import capo_mediaconvert.types.motion_image_insertion_framerate
 
         out["framerate"] = (
-            capo_mediaconvert.types.motion_image_insertion_framerate.serialize_json(
+            capo_mediaconvert.types.motion_image_insertion_framerate._serialize_json(
                 value["framerate"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: MotionImageInserter) -> dict:
         import capo_mediaconvert.types.motion_image_insertion_mode
 
         out["insertionMode"] = (
-            capo_mediaconvert.types.motion_image_insertion_mode.serialize_json(
+            capo_mediaconvert.types.motion_image_insertion_mode._serialize_json(
                 value["insertion_mode"]
             )
         )
@@ -78,14 +78,14 @@ def serialize_json(value: MotionImageInserter) -> dict:
         import capo_mediaconvert.types.motion_image_insertion_offset
 
         out["offset"] = (
-            capo_mediaconvert.types.motion_image_insertion_offset.serialize_json(
+            capo_mediaconvert.types.motion_image_insertion_offset._serialize_json(
                 value["offset"]
             )
         )
     if "playback" in value:
         import capo_mediaconvert.types.motion_image_playback
 
-        out["playback"] = capo_mediaconvert.types.motion_image_playback.serialize_json(
+        out["playback"] = capo_mediaconvert.types.motion_image_playback._serialize_json(
             value["playback"]
         )
     if "start_time" in value:
@@ -93,7 +93,7 @@ def serialize_json(value: MotionImageInserter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MotionImageInserter:
+def _deserialize_json(data: dict) -> MotionImageInserter:
     out: MotionImageInserter = {}  # type: ignore[typeddict-item]
     if data.get("duration") is not None:
         out["duration"] = data["duration"]
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> MotionImageInserter:
         import capo_mediaconvert.types.motion_image_insertion_framerate
 
         out["framerate"] = (
-            capo_mediaconvert.types.motion_image_insertion_framerate.deserialize_json(
+            capo_mediaconvert.types.motion_image_insertion_framerate._deserialize_json(
                 data["framerate"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> MotionImageInserter:
         import capo_mediaconvert.types.motion_image_insertion_mode
 
         out["insertion_mode"] = (
-            capo_mediaconvert.types.motion_image_insertion_mode.deserialize_json(
+            capo_mediaconvert.types.motion_image_insertion_mode._deserialize_json(
                 data["insertionMode"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> MotionImageInserter:
         import capo_mediaconvert.types.motion_image_insertion_offset
 
         out["offset"] = (
-            capo_mediaconvert.types.motion_image_insertion_offset.deserialize_json(
+            capo_mediaconvert.types.motion_image_insertion_offset._deserialize_json(
                 data["offset"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> MotionImageInserter:
         import capo_mediaconvert.types.motion_image_playback
 
         out["playback"] = (
-            capo_mediaconvert.types.motion_image_playback.deserialize_json(
+            capo_mediaconvert.types.motion_image_playback._deserialize_json(
                 data["playback"]
             )
         )

@@ -38,7 +38,7 @@ class GetPolicyGenerationSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPolicyGenerationSummaryResponse:
+def _deserialize_json(data: dict) -> GetPolicyGenerationSummaryResponse:
     out: GetPolicyGenerationSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyEngineId") is not None:
         out["policy_engine_id"] = data["policyEngineId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetPolicyGenerationSummaryResponse:
         import capo_bedrock_agentcore_control.types.resource
 
         out["resource"] = (
-            capo_bedrock_agentcore_control.types.resource.deserialize_json(
+            capo_bedrock_agentcore_control.types.resource._deserialize_json(
                 data["resource"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetPolicyGenerationSummaryResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetPolicyGenerationSummaryResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetPolicyGenerationSummaryResponse:
         import capo_bedrock_agentcore_control.types.policy_generation_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.policy_generation_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_generation_status._deserialize_json(
                 data["status"]
             )
         )

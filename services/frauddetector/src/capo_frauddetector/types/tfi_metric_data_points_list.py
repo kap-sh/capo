@@ -11,7 +11,7 @@ TFIMetricDataPointsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TFIMetricDataPointsList:
+def _deserialize_aws_json_1_1(data: list) -> TFIMetricDataPointsList:
     import capo_frauddetector.types.tfi_metric_data_point
 
     out: TFIMetricDataPointsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TFIMetricDataPointsList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.tfi_metric_data_point.deserialize_aws_json_1_1(
+            capo_frauddetector.types.tfi_metric_data_point._deserialize_aws_json_1_1(
                 item
             )
         )

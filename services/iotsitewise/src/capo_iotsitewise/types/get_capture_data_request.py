@@ -37,16 +37,16 @@ class GetCaptureDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaptureDataRequest) -> dict:
+def _serialize_json(value: GetCaptureDataRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.time_in_nanos
 
-    out["startTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["startTime"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["start_time"]
     )
     import capo_iotsitewise.types.time_in_nanos
 
-    out["endTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["endTime"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["end_time"]
     )
     if "time_series_id" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: GetCaptureDataRequest) -> dict:
     if "format_settings" in value:
         import capo_iotsitewise.types.format_settings
 
-        out["formatSettings"] = capo_iotsitewise.types.format_settings.serialize_json(
+        out["formatSettings"] = capo_iotsitewise.types.format_settings._serialize_json(
             value["format_settings"]
         )
     if "next_token" in value:

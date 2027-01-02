@@ -9,9 +9,9 @@ GroupType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupType) -> str:
+def _serialize_json(value: GroupType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GroupType:
+def _deserialize_json(data: str) -> GroupType:
     return cast(GroupType, data)

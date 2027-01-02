@@ -14,25 +14,25 @@ class StreamDeliveryResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamDeliveryResources) -> dict:
+def _serialize_json(value: StreamDeliveryResources) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.stream_delivery_resources_list
 
     out["resources"] = (
-        capo_bedrock_agentcore_control.types.stream_delivery_resources_list.serialize_json(
+        capo_bedrock_agentcore_control.types.stream_delivery_resources_list._serialize_json(
             value["resources"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> StreamDeliveryResources:
+def _deserialize_json(data: dict) -> StreamDeliveryResources:
     out: StreamDeliveryResources = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_bedrock_agentcore_control.types.stream_delivery_resources_list
 
         out["resources"] = (
-            capo_bedrock_agentcore_control.types.stream_delivery_resources_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.stream_delivery_resources_list._deserialize_json(
                 data["resources"]
             )
         )

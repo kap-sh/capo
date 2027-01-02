@@ -79,7 +79,7 @@ class GetAssetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssetOutput:
+def _deserialize_json(data: dict) -> GetAssetOutput:
     out: GetAssetOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetAssetOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GetAssetOutput:
         import capo_datazone.types.created_at
 
         out["first_revision_created_at"] = (
-            capo_datazone.types.created_at.deserialize_json(
+            capo_datazone.types.created_at._deserialize_json(
                 data["firstRevisionCreatedAt"]
             )
         )
@@ -126,14 +126,14 @@ def deserialize_json(data: dict) -> GetAssetOutput:
     if data.get("glossaryTerms") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["glossary_terms"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["glossaryTerms"]
         )
     if data.get("governedGlossaryTerms") is not None:
         import capo_datazone.types.governed_glossary_terms
 
         out["governed_glossary_terms"] = (
-            capo_datazone.types.governed_glossary_terms.deserialize_json(
+            capo_datazone.types.governed_glossary_terms._deserialize_json(
                 data["governedGlossaryTerms"]
             )
         )
@@ -148,13 +148,13 @@ def deserialize_json(data: dict) -> GetAssetOutput:
     if data.get("listing") is not None:
         import capo_datazone.types.asset_listing_details
 
-        out["listing"] = capo_datazone.types.asset_listing_details.deserialize_json(
+        out["listing"] = capo_datazone.types.asset_listing_details._deserialize_json(
             data["listing"]
         )
     if data.get("formsOutput") is not None:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.deserialize_json(
+        out["forms_output"] = capo_datazone.types.form_output_list._deserialize_json(
             data["formsOutput"]
         )
     else:
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> GetAssetOutput:
         import capo_datazone.types.form_output_list
 
         out["read_only_forms_output"] = (
-            capo_datazone.types.form_output_list.deserialize_json(
+            capo_datazone.types.form_output_list._deserialize_json(
                 data["readOnlyFormsOutput"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> GetAssetOutput:
         import capo_datazone.types.time_series_data_point_summary_form_output_list
 
         out["latest_time_series_data_point_forms_output"] = (
-            capo_datazone.types.time_series_data_point_summary_form_output_list.deserialize_json(
+            capo_datazone.types.time_series_data_point_summary_form_output_list._deserialize_json(
                 data["latestTimeSeriesDataPointFormsOutput"]
             )
         )
@@ -179,14 +179,14 @@ def deserialize_json(data: dict) -> GetAssetOutput:
         import capo_datazone.types.asset_ownership_transfer
 
         out["ownership_transfer"] = (
-            capo_datazone.types.asset_ownership_transfer.deserialize_json(
+            capo_datazone.types.asset_ownership_transfer._deserialize_json(
                 data["ownershipTransfer"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAssetOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAssetOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -195,14 +195,14 @@ def redact_sensitive(value: GetAssetOutput) -> dict[str, Any]:
     if "forms_output" in value:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.redact_sensitive(
+        out["forms_output"] = capo_datazone.types.form_output_list._redact_sensitive(
             value["forms_output"]
         )
     if "read_only_forms_output" in value:
         import capo_datazone.types.form_output_list
 
         out["read_only_forms_output"] = (
-            capo_datazone.types.form_output_list.redact_sensitive(
+            capo_datazone.types.form_output_list._redact_sensitive(
                 value["read_only_forms_output"]
             )
         )

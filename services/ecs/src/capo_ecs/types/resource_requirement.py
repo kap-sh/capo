@@ -20,22 +20,24 @@ class ResourceRequirement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceRequirement) -> dict:
+def _serialize_aws_json_1_1(value: ResourceRequirement) -> dict:
     out: dict = {}
     out["value"] = value.get("value", "")
     import capo_ecs.types.resource_type
 
-    out["type"] = capo_ecs.types.resource_type.serialize_aws_json_1_1(value["type"])
+    out["type"] = capo_ecs.types.resource_type._serialize_aws_json_1_1(value["type"])
     if "sharing_strategy" in value:
         import capo_ecs.types.sharing_strategy
 
-        out["sharingStrategy"] = capo_ecs.types.sharing_strategy.serialize_aws_json_1_1(
-            value["sharing_strategy"]
+        out["sharingStrategy"] = (
+            capo_ecs.types.sharing_strategy._serialize_aws_json_1_1(
+                value["sharing_strategy"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceRequirement:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceRequirement:
     out: ResourceRequirement = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -44,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceRequirement:
     if data.get("type") is not None:
         import capo_ecs.types.resource_type
 
-        out["type"] = capo_ecs.types.resource_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.resource_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -55,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceRequirement:
         import capo_ecs.types.sharing_strategy
 
         out["sharing_strategy"] = (
-            capo_ecs.types.sharing_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.sharing_strategy._deserialize_aws_json_1_1(
                 data["sharingStrategy"]
             )
         )

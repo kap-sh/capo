@@ -21,13 +21,13 @@ class KmsKeyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsKeyConfiguration) -> dict:
+def _serialize_json(value: KmsKeyConfiguration) -> dict:
     out: dict = {}
     if "key_policies" in value:
         import capo_accessanalyzer.types.kms_key_policies_map
 
         out["keyPolicies"] = (
-            capo_accessanalyzer.types.kms_key_policies_map.serialize_json(
+            capo_accessanalyzer.types.kms_key_policies_map._serialize_json(
                 value["key_policies"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: KmsKeyConfiguration) -> dict:
         import capo_accessanalyzer.types.kms_grant_configurations_list
 
         out["grants"] = (
-            capo_accessanalyzer.types.kms_grant_configurations_list.serialize_json(
+            capo_accessanalyzer.types.kms_grant_configurations_list._serialize_json(
                 value["grants"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KmsKeyConfiguration:
+def _deserialize_json(data: dict) -> KmsKeyConfiguration:
     out: KmsKeyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("keyPolicies") is not None:
         import capo_accessanalyzer.types.kms_key_policies_map
 
         out["key_policies"] = (
-            capo_accessanalyzer.types.kms_key_policies_map.deserialize_json(
+            capo_accessanalyzer.types.kms_key_policies_map._deserialize_json(
                 data["keyPolicies"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> KmsKeyConfiguration:
         import capo_accessanalyzer.types.kms_grant_configurations_list
 
         out["grants"] = (
-            capo_accessanalyzer.types.kms_grant_configurations_list.deserialize_json(
+            capo_accessanalyzer.types.kms_grant_configurations_list._deserialize_json(
                 data["grants"]
             )
         )

@@ -10,9 +10,9 @@ PersonaVoiceEngine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersonaVoiceEngine) -> str:
+def _serialize_json(value: PersonaVoiceEngine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PersonaVoiceEngine:
+def _deserialize_json(data: str) -> PersonaVoiceEngine:
     return cast(PersonaVoiceEngine, data)

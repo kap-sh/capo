@@ -19,13 +19,13 @@ class DescribeDataGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDataGroupsResponse:
+def _deserialize_query(el: Element) -> DescribeDataGroupsResponse:
     out: DescribeDataGroupsResponse = {}  # type: ignore[typeddict-item]
     child_data_groups = el.find("DataGroups")
     if child_data_groups is not None:
         import capo_rds.types.data_group_list
 
-        out["data_groups"] = capo_rds.types.data_group_list.deserialize_query(
+        out["data_groups"] = capo_rds.types.data_group_list._deserialize_query(
             child_data_groups
         )
     child_marker = el.find("Marker")

@@ -31,7 +31,7 @@ class EventBus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventBus:
+def _deserialize_aws_json_1_1(data: dict) -> EventBus:
     out: EventBus = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventBus:
         import capo_eventbridge.types.timestamp
 
         out["creation_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventBus:
         import capo_eventbridge.types.timestamp
 
         out["last_modified_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

@@ -17,27 +17,27 @@ class RemoteAccessConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAccessConfig) -> dict:
+def _serialize_json(value: RemoteAccessConfig) -> dict:
     out: dict = {}
     if "ec2_ssh_key" in value:
         out["ec2SshKey"] = value["ec2_ssh_key"]
     if "source_security_groups" in value:
         import capo_eks.types.string_list
 
-        out["sourceSecurityGroups"] = capo_eks.types.string_list.serialize_json(
+        out["sourceSecurityGroups"] = capo_eks.types.string_list._serialize_json(
             value["source_security_groups"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RemoteAccessConfig:
+def _deserialize_json(data: dict) -> RemoteAccessConfig:
     out: RemoteAccessConfig = {}  # type: ignore[typeddict-item]
     if data.get("ec2SshKey") is not None:
         out["ec2_ssh_key"] = data["ec2SshKey"]
     if data.get("sourceSecurityGroups") is not None:
         import capo_eks.types.string_list
 
-        out["source_security_groups"] = capo_eks.types.string_list.deserialize_json(
+        out["source_security_groups"] = capo_eks.types.string_list._deserialize_json(
             data["sourceSecurityGroups"]
         )
     return out

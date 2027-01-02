@@ -19,14 +19,16 @@ class SpellCorrectedQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SpellCorrectedQuery:
+def _deserialize_aws_json_1_1(data: dict) -> SpellCorrectedQuery:
     out: SpellCorrectedQuery = {}  # type: ignore[typeddict-item]
     if data.get("SuggestedQueryText") is not None:
         out["suggested_query_text"] = data["SuggestedQueryText"]
     if data.get("Corrections") is not None:
         import capo_kendra.types.correction_list
 
-        out["corrections"] = capo_kendra.types.correction_list.deserialize_aws_json_1_1(
-            data["Corrections"]
+        out["corrections"] = (
+            capo_kendra.types.correction_list._deserialize_aws_json_1_1(
+                data["Corrections"]
+            )
         )
     return out

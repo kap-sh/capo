@@ -24,7 +24,7 @@ class ConfiguredTeam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredTeam:
+def _deserialize_json(data: dict) -> ConfiguredTeam:
     out: ConfiguredTeam = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]

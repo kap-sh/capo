@@ -21,14 +21,14 @@ class SidewalkSendDataToDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkSendDataToDevice) -> dict:
+def _serialize_json(value: SidewalkSendDataToDevice) -> dict:
     out: dict = {}
     if "seq" in value:
         out["Seq"] = value["seq"]
     if "message_type" in value:
         import capo_iot_wireless.types.message_type
 
-        out["MessageType"] = capo_iot_wireless.types.message_type.serialize_json(
+        out["MessageType"] = capo_iot_wireless.types.message_type._serialize_json(
             value["message_type"]
         )
     if "ack_mode_retry_duration_secs" in value:

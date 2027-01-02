@@ -22,19 +22,19 @@ class OrganizationFeatureStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationFeatureStatistics:
+def _deserialize_json(data: dict) -> OrganizationFeatureStatistics:
     out: OrganizationFeatureStatistics = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_guardduty.types.org_feature
 
-        out["name"] = capo_guardduty.types.org_feature.deserialize_json(data["name"])
+        out["name"] = capo_guardduty.types.org_feature._deserialize_json(data["name"])
     if data.get("enabledAccountsCount") is not None:
         out["enabled_accounts_count"] = data["enabledAccountsCount"]
     if data.get("additionalConfiguration") is not None:
         import capo_guardduty.types.organization_feature_statistics_additional_configurations
 
         out["additional_configuration"] = (
-            capo_guardduty.types.organization_feature_statistics_additional_configurations.deserialize_json(
+            capo_guardduty.types.organization_feature_statistics_additional_configurations._deserialize_json(
                 data["additionalConfiguration"]
             )
         )

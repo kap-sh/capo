@@ -16,39 +16,39 @@ class PieChartFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PieChartFieldWells) -> dict:
+def _serialize_json(value: PieChartFieldWells) -> dict:
     out: dict = {}
     if "pie_chart_aggregated_field_wells" in value:
         import capo_quicksight.types.pie_chart_aggregated_field_wells
 
         out["PieChartAggregatedFieldWells"] = (
-            capo_quicksight.types.pie_chart_aggregated_field_wells.serialize_json(
+            capo_quicksight.types.pie_chart_aggregated_field_wells._serialize_json(
                 value["pie_chart_aggregated_field_wells"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PieChartFieldWells:
+def _deserialize_json(data: dict) -> PieChartFieldWells:
     out: PieChartFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("PieChartAggregatedFieldWells") is not None:
         import capo_quicksight.types.pie_chart_aggregated_field_wells
 
         out["pie_chart_aggregated_field_wells"] = (
-            capo_quicksight.types.pie_chart_aggregated_field_wells.deserialize_json(
+            capo_quicksight.types.pie_chart_aggregated_field_wells._deserialize_json(
                 data["PieChartAggregatedFieldWells"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PieChartFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: PieChartFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pie_chart_aggregated_field_wells" in value:
         import capo_quicksight.types.pie_chart_aggregated_field_wells
 
         out["pie_chart_aggregated_field_wells"] = (
-            capo_quicksight.types.pie_chart_aggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.pie_chart_aggregated_field_wells._redact_sensitive(
                 value["pie_chart_aggregated_field_wells"]
             )
         )

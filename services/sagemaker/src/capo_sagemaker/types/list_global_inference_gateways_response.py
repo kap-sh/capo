@@ -21,13 +21,13 @@ class ListGlobalInferenceGatewaysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGlobalInferenceGatewaysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGlobalInferenceGatewaysResponse:
     out: ListGlobalInferenceGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("GlobalInferenceGatewaySummaries") is not None:
         import capo_sagemaker.types.global_inference_gateway_summaries
 
         out["global_inference_gateway_summaries"] = (
-            capo_sagemaker.types.global_inference_gateway_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_summaries._deserialize_aws_json_1_1(
                 data["GlobalInferenceGatewaySummaries"]
             )
         )

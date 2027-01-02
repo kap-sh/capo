@@ -9,9 +9,9 @@ IncludeExclude: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludeExclude) -> str:
+def _serialize_json(value: IncludeExclude) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IncludeExclude:
+def _deserialize_json(data: str) -> IncludeExclude:
     return cast(IncludeExclude, data)

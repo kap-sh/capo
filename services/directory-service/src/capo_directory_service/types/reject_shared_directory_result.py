@@ -16,7 +16,7 @@ class RejectSharedDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RejectSharedDirectoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> RejectSharedDirectoryResult:
     out: RejectSharedDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectoryId") is not None:
         out["shared_directory_id"] = data["SharedDirectoryId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> RejectSharedDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RejectSharedDirectoryResult:
+def _deserialize_cbor(data: dict) -> RejectSharedDirectoryResult:
     out: RejectSharedDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectoryId") is not None:
         out["shared_directory_id"] = data["SharedDirectoryId"]

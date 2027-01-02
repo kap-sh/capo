@@ -16,13 +16,13 @@ class UpdateAttributeGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAttributeGroupResponse:
+def _deserialize_json(data: dict) -> UpdateAttributeGroupResponse:
     out: UpdateAttributeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributeGroup") is not None:
         import capo_service_catalog_appregistry.types.attribute_group
 
         out["attribute_group"] = (
-            capo_service_catalog_appregistry.types.attribute_group.deserialize_json(
+            capo_service_catalog_appregistry.types.attribute_group._deserialize_json(
                 data["attributeGroup"]
             )
         )

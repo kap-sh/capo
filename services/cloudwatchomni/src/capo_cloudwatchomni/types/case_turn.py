@@ -26,7 +26,7 @@ class CaseTurn(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseTurn) -> dict:
+def _serialize_cbor(value: CaseTurn) -> dict:
     out: dict = {}
     if "trace_id" in value:
         out["traceId"] = value["trace_id"]
@@ -38,14 +38,14 @@ def serialize_cbor(value: CaseTurn) -> dict:
         import capo_cloudwatchomni.types.truncated_field_list
 
         out["truncated"] = (
-            capo_cloudwatchomni.types.truncated_field_list.serialize_cbor(
+            capo_cloudwatchomni.types.truncated_field_list._serialize_cbor(
                 value["truncated"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CaseTurn) -> dict[str, Any]:
+def _redact_sensitive(value: CaseTurn) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

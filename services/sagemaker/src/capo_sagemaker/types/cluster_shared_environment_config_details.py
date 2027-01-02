@@ -29,13 +29,13 @@ class ClusterSharedEnvironmentConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfigDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfigDetails:
     out: ClusterSharedEnvironmentConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentFSxLustreConfig") is not None:
         import capo_sagemaker.types.f_sx_lustre_config
 
         out["current_f_sx_lustre_config"] = (
-            capo_sagemaker.types.f_sx_lustre_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.f_sx_lustre_config._deserialize_aws_json_1_1(
                 data["CurrentFSxLustreConfig"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfigDetail
         import capo_sagemaker.types.f_sx_lustre_config
 
         out["desired_f_sx_lustre_config"] = (
-            capo_sagemaker.types.f_sx_lustre_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.f_sx_lustre_config._deserialize_aws_json_1_1(
                 data["DesiredFSxLustreConfig"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfigDetail
         import capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy
 
         out["current_f_sx_lustre_deletion_policy"] = (
-            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy._deserialize_aws_json_1_1(
                 data["CurrentFSxLustreDeletionPolicy"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfigDetail
         import capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy
 
         out["desired_f_sx_lustre_deletion_policy"] = (
-            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy._deserialize_aws_json_1_1(
                 data["DesiredFSxLustreDeletionPolicy"]
             )
         )

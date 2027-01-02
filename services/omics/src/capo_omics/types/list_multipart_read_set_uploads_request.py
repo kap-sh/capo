@@ -19,6 +19,6 @@ class ListMultipartReadSetUploadsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMultipartReadSetUploadsRequest) -> dict:
+def _serialize_json(value: ListMultipartReadSetUploadsRequest) -> dict:
     out: dict = {}
     return out

@@ -9,9 +9,9 @@ TokenEndpointAuthenticationScheme: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenEndpointAuthenticationScheme) -> str:
+def _serialize_json(value: TokenEndpointAuthenticationScheme) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TokenEndpointAuthenticationScheme:
+def _deserialize_json(data: str) -> TokenEndpointAuthenticationScheme:
     return cast(TokenEndpointAuthenticationScheme, data)

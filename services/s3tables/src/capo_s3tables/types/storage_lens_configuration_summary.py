@@ -22,7 +22,7 @@ class StorageLensConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StorageLensConfigurationSummary:
+def _deserialize_json(data: dict) -> StorageLensConfigurationSummary:
     out: StorageLensConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("homeRegion") is not None:
         out["home_region"] = data["homeRegion"]

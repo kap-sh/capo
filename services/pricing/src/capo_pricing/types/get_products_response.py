@@ -22,7 +22,7 @@ class GetProductsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetProductsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetProductsResponse:
     out: GetProductsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FormatVersion") is not None:
         out["format_version"] = data["FormatVersion"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProductsResponse:
         import capo_pricing.types.price_list_json_items
 
         out["price_list"] = (
-            capo_pricing.types.price_list_json_items.deserialize_aws_json_1_1(
+            capo_pricing.types.price_list_json_items._deserialize_aws_json_1_1(
                 data["PriceList"]
             )
         )

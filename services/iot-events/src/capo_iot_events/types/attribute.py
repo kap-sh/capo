@@ -14,13 +14,13 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attribute) -> dict:
+def _serialize_json(value: Attribute) -> dict:
     out: dict = {}
     out["jsonPath"] = value["json_path"]
     return out
 
 
-def deserialize_json(data: dict) -> Attribute:
+def _deserialize_json(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("jsonPath") is not None:
         out["json_path"] = data["jsonPath"]

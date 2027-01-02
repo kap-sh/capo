@@ -22,7 +22,7 @@ class BrokerEBSVolumeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerEBSVolumeInfo) -> dict:
+def _serialize_json(value: BrokerEBSVolumeInfo) -> dict:
     out: dict = {}
     if "kafka_broker_node_id" in value:
         out["kafkaBrokerNodeId"] = value["kafka_broker_node_id"]
@@ -30,7 +30,7 @@ def serialize_json(value: BrokerEBSVolumeInfo) -> dict:
         import capo_kafka.types.provisioned_throughput
 
         out["provisionedThroughput"] = (
-            capo_kafka.types.provisioned_throughput.serialize_json(
+            capo_kafka.types.provisioned_throughput._serialize_json(
                 value["provisioned_throughput"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: BrokerEBSVolumeInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BrokerEBSVolumeInfo:
+def _deserialize_json(data: dict) -> BrokerEBSVolumeInfo:
     out: BrokerEBSVolumeInfo = {}  # type: ignore[typeddict-item]
     if data.get("kafkaBrokerNodeId") is not None:
         out["kafka_broker_node_id"] = data["kafkaBrokerNodeId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> BrokerEBSVolumeInfo:
         import capo_kafka.types.provisioned_throughput
 
         out["provisioned_throughput"] = (
-            capo_kafka.types.provisioned_throughput.deserialize_json(
+            capo_kafka.types.provisioned_throughput._deserialize_json(
                 data["provisionedThroughput"]
             )
         )

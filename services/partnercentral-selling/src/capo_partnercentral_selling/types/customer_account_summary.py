@@ -45,7 +45,7 @@ class CustomerAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
     out: CustomerAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
         import capo_partnercentral_selling.types.enrichment_status
 
         out["enrichment_status"] = (
-            capo_partnercentral_selling.types.enrichment_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.enrichment_status._deserialize_aws_json_1_0(
                 data["EnrichmentStatus"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastModifiedDate"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
         import capo_partnercentral_selling.types.customer_account_details_summary
 
         out["customer_account"] = (
-            capo_partnercentral_selling.types.customer_account_details_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_details_summary._deserialize_aws_json_1_0(
                 data["CustomerAccount"]
             )
         )
@@ -117,20 +117,20 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
         import capo_partnercentral_selling.types.aws_enrichment_summary
 
         out["aws_enrichment"] = (
-            capo_partnercentral_selling.types.aws_enrichment_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_enrichment_summary._deserialize_aws_json_1_0(
                 data["AwsEnrichment"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomerAccountSummary) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerAccountSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_account" in value:
         import capo_partnercentral_selling.types.customer_account_details_summary
 
         out["customer_account"] = (
-            capo_partnercentral_selling.types.customer_account_details_summary.redact_sensitive(
+            capo_partnercentral_selling.types.customer_account_details_summary._redact_sensitive(
                 value["customer_account"]
             )
         )

@@ -24,21 +24,21 @@ class GetCisScanReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCisScanReportRequest) -> dict:
+def _serialize_json(value: GetCisScanReportRequest) -> dict:
     out: dict = {}
     out["scanArn"] = value["scan_arn"]
     if "target_accounts" in value:
         import capo_inspector2.types.report_target_accounts
 
         out["targetAccounts"] = (
-            capo_inspector2.types.report_target_accounts.serialize_json(
+            capo_inspector2.types.report_target_accounts._serialize_json(
                 value["target_accounts"]
             )
         )
     if "report_format" in value:
         import capo_inspector2.types.cis_report_format
 
-        out["reportFormat"] = capo_inspector2.types.cis_report_format.serialize_json(
+        out["reportFormat"] = capo_inspector2.types.cis_report_format._serialize_json(
             value["report_format"]
         )
     return out

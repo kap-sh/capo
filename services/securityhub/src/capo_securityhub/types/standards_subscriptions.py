@@ -11,12 +11,14 @@ StandardsSubscriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StandardsSubscriptions:
+def _deserialize_json(data: list) -> StandardsSubscriptions:
     import capo_securityhub.types.standards_subscription
 
     out: StandardsSubscriptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.standards_subscription.deserialize_json(item))
+        out.append(
+            capo_securityhub.types.standards_subscription._deserialize_json(item)
+        )
     return out

@@ -29,13 +29,13 @@ class CreateIngestionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionRequest) -> dict:
+def _serialize_json(value: CreateIngestionRequest) -> dict:
     out: dict = {}
     out["app"] = value["app"]
     out["tenantId"] = value["tenant_id"]
     import capo_appfabric.types.ingestion_type
 
-    out["ingestionType"] = capo_appfabric.types.ingestion_type.serialize_json(
+    out["ingestionType"] = capo_appfabric.types.ingestion_type._serialize_json(
         value["ingestion_type"]
     )
     if "client_token" in value:
@@ -43,5 +43,5 @@ def serialize_json(value: CreateIngestionRequest) -> dict:
     if "tags" in value:
         import capo_appfabric.types.tag_list
 
-        out["tags"] = capo_appfabric.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_appfabric.types.tag_list._serialize_json(value["tags"])
     return out

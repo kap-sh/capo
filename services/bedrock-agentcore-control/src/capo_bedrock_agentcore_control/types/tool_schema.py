@@ -31,7 +31,7 @@ ToolSchema: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolSchema) -> dict:
+def _serialize_json(value: ToolSchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolSchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: ToolSchema) -> dict:
         import capo_bedrock_agentcore_control.types.s3_configuration
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_configuration.serialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: ToolSchema) -> dict:
         import capo_bedrock_agentcore_control.types.tool_definitions
 
         return {
-            "inlinePayload": capo_bedrock_agentcore_control.types.tool_definitions.serialize_json(
+            "inlinePayload": capo_bedrock_agentcore_control.types.tool_definitions._serialize_json(
                 value["inlinePayload"]
             )
         }
@@ -56,12 +56,12 @@ def serialize_json(value: ToolSchema) -> dict:
         raise SerializationError("ToolSchema: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolSchema:
+def _deserialize_json(data: dict) -> ToolSchema:
     if data.get("s3") is not None:
         import capo_bedrock_agentcore_control.types.s3_configuration
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_configuration.deserialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_configuration._deserialize_json(
                 data["s3"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ToolSchema:
         import capo_bedrock_agentcore_control.types.tool_definitions
 
         return {
-            "inlinePayload": capo_bedrock_agentcore_control.types.tool_definitions.deserialize_json(
+            "inlinePayload": capo_bedrock_agentcore_control.types.tool_definitions._deserialize_json(
                 data["inlinePayload"]
             )
         }
@@ -82,13 +82,13 @@ def deserialize_json(data: dict) -> ToolSchema:
         raise DeserializationError("ToolSchema: no recognized variant key")
 
 
-def redact_sensitive(value: ToolSchema) -> dict[str, Any]:
+def _redact_sensitive(value: ToolSchema) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inlinePayload" in value:
         import capo_bedrock_agentcore_control.types.tool_definitions
 
         out["inlinePayload"] = (
-            capo_bedrock_agentcore_control.types.tool_definitions.redact_sensitive(
+            capo_bedrock_agentcore_control.types.tool_definitions._redact_sensitive(
                 value["inlinePayload"]
             )
         )

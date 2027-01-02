@@ -6,5 +6,5 @@ TraversalType: TypeAlias = Literal["PATH_TO_ROOT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraversalType) -> str:
+def _serialize_json(value: TraversalType) -> str:
     return value

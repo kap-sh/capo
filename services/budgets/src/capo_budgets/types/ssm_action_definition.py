@@ -20,29 +20,29 @@ class SsmActionDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SsmActionDefinition) -> dict:
+def _serialize_aws_json_1_1(value: SsmActionDefinition) -> dict:
     out: dict = {}
     import capo_budgets.types.action_sub_type
 
-    out["ActionSubType"] = capo_budgets.types.action_sub_type.serialize_aws_json_1_1(
+    out["ActionSubType"] = capo_budgets.types.action_sub_type._serialize_aws_json_1_1(
         value["action_sub_type"]
     )
     out["Region"] = value["region"]
     import capo_budgets.types.instance_ids
 
-    out["InstanceIds"] = capo_budgets.types.instance_ids.serialize_aws_json_1_1(
+    out["InstanceIds"] = capo_budgets.types.instance_ids._serialize_aws_json_1_1(
         value["instance_ids"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SsmActionDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> SsmActionDefinition:
     out: SsmActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ActionSubType") is not None:
         import capo_budgets.types.action_sub_type
 
         out["action_sub_type"] = (
-            capo_budgets.types.action_sub_type.deserialize_aws_json_1_1(
+            capo_budgets.types.action_sub_type._deserialize_aws_json_1_1(
                 data["ActionSubType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> SsmActionDefinition:
     if data.get("InstanceIds") is not None:
         import capo_budgets.types.instance_ids
 
-        out["instance_ids"] = capo_budgets.types.instance_ids.deserialize_aws_json_1_1(
+        out["instance_ids"] = capo_budgets.types.instance_ids._deserialize_aws_json_1_1(
             data["InstanceIds"]
         )
     else:

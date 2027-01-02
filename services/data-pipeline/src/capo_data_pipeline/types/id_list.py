@@ -9,9 +9,9 @@ idList: TypeAlias = list["capo_data_pipeline.types.id.id"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: idList) -> list:
+def _serialize_aws_json_1_1(value: idList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> idList:
+def _deserialize_aws_json_1_1(data: list) -> idList:
     return [item for item in data if item is not None]

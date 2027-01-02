@@ -29,13 +29,13 @@ class PolicyInformationProviderParameterType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyInformationProviderParameterType:
+def _deserialize_json(data: dict) -> PolicyInformationProviderParameterType:
     out: PolicyInformationProviderParameterType = {}  # type: ignore[typeddict-item]
     if data.get("paramType") is not None:
         import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type_name
 
         out["parameter_type"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type_name.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type_name._deserialize_json(
                 data["paramType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderParameterType:
         import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type
 
         out["items"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type._deserialize_json(
                 data["items"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderParameterType:
         import capo_bedrock_agentcore_control.types.policy_information_provider_fields
 
         out["fields"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_fields.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_fields._deserialize_json(
                 data["fields"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderParameterType:
         import capo_bedrock_agentcore_control.types.policy_information_provider_required_fields
 
         out["required"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_required_fields.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_required_fields._deserialize_json(
                 data["required"]
             )
         )

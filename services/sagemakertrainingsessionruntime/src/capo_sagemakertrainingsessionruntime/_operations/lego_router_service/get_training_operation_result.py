@@ -43,19 +43,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_sagemakertrainingsessionruntime.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_sagemakertrainingsessionruntime.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_sagemakertrainingsessionruntime.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_sagemakertrainingsessionruntime.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_sagemakertrainingsessionruntime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_sagemakertrainingsessionruntime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_sagemakertrainingsessionruntime.errors.validation_exception.ValidationException.from_json(
+            raise capo_sagemakertrainingsessionruntime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput:
-    out: capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput = capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.deserialize_json(
+    out: capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput = capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -74,7 +74,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput:
-    out: capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput = capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.deserialize_json(
+    out: capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput = capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

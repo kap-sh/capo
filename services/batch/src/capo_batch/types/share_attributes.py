@@ -17,7 +17,7 @@ class ShareAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareAttributes) -> dict:
+def _serialize_json(value: ShareAttributes) -> dict:
     out: dict = {}
     if "share_identifier" in value:
         out["shareIdentifier"] = value["share_identifier"]
@@ -34,7 +34,7 @@ def serialize_json(value: ShareAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ShareAttributes:
+def _deserialize_json(data: dict) -> ShareAttributes:
     out: ShareAttributes = {}  # type: ignore[typeddict-item]
     if data.get("shareIdentifier") is not None:
         out["share_identifier"] = data["shareIdentifier"]

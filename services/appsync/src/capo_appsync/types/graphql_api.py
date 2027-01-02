@@ -88,7 +88,7 @@ class GraphqlApi(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GraphqlApi:
+def _deserialize_json(data: dict) -> GraphqlApi:
     out: GraphqlApi = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -98,27 +98,27 @@ def deserialize_json(data: dict) -> GraphqlApi:
         import capo_appsync.types.authentication_type
 
         out["authentication_type"] = (
-            capo_appsync.types.authentication_type.deserialize_json(
+            capo_appsync.types.authentication_type._deserialize_json(
                 data["authenticationType"]
             )
         )
     if data.get("logConfig") is not None:
         import capo_appsync.types.log_config
 
-        out["log_config"] = capo_appsync.types.log_config.deserialize_json(
+        out["log_config"] = capo_appsync.types.log_config._deserialize_json(
             data["logConfig"]
         )
     if data.get("userPoolConfig") is not None:
         import capo_appsync.types.user_pool_config
 
-        out["user_pool_config"] = capo_appsync.types.user_pool_config.deserialize_json(
+        out["user_pool_config"] = capo_appsync.types.user_pool_config._deserialize_json(
             data["userPoolConfig"]
         )
     if data.get("openIDConnectConfig") is not None:
         import capo_appsync.types.open_id_connect_config
 
         out["open_id_connect_config"] = (
-            capo_appsync.types.open_id_connect_config.deserialize_json(
+            capo_appsync.types.open_id_connect_config._deserialize_json(
                 data["openIDConnectConfig"]
             )
         )
@@ -127,18 +127,18 @@ def deserialize_json(data: dict) -> GraphqlApi:
     if data.get("uris") is not None:
         import capo_appsync.types.map_of_string_to_string
 
-        out["uris"] = capo_appsync.types.map_of_string_to_string.deserialize_json(
+        out["uris"] = capo_appsync.types.map_of_string_to_string._deserialize_json(
             data["uris"]
         )
     if data.get("tags") is not None:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_appsync.types.tag_map._deserialize_json(data["tags"])
     if data.get("additionalAuthenticationProviders") is not None:
         import capo_appsync.types.additional_authentication_providers
 
         out["additional_authentication_providers"] = (
-            capo_appsync.types.additional_authentication_providers.deserialize_json(
+            capo_appsync.types.additional_authentication_providers._deserialize_json(
                 data["additionalAuthenticationProviders"]
             )
         )
@@ -152,26 +152,28 @@ def deserialize_json(data: dict) -> GraphqlApi:
         import capo_appsync.types.lambda_authorizer_config
 
         out["lambda_authorizer_config"] = (
-            capo_appsync.types.lambda_authorizer_config.deserialize_json(
+            capo_appsync.types.lambda_authorizer_config._deserialize_json(
                 data["lambdaAuthorizerConfig"]
             )
         )
     if data.get("dns") is not None:
         import capo_appsync.types.map_of_string_to_string
 
-        out["dns"] = capo_appsync.types.map_of_string_to_string.deserialize_json(
+        out["dns"] = capo_appsync.types.map_of_string_to_string._deserialize_json(
             data["dns"]
         )
     if data.get("visibility") is not None:
         import capo_appsync.types.graph_ql_api_visibility
 
-        out["visibility"] = capo_appsync.types.graph_ql_api_visibility.deserialize_json(
-            data["visibility"]
+        out["visibility"] = (
+            capo_appsync.types.graph_ql_api_visibility._deserialize_json(
+                data["visibility"]
+            )
         )
     if data.get("apiType") is not None:
         import capo_appsync.types.graph_ql_api_type
 
-        out["api_type"] = capo_appsync.types.graph_ql_api_type.deserialize_json(
+        out["api_type"] = capo_appsync.types.graph_ql_api_type._deserialize_json(
             data["apiType"]
         )
     if data.get("mergedApiExecutionRoleArn") is not None:
@@ -184,7 +186,7 @@ def deserialize_json(data: dict) -> GraphqlApi:
         import capo_appsync.types.graph_ql_api_introspection_config
 
         out["introspection_config"] = (
-            capo_appsync.types.graph_ql_api_introspection_config.deserialize_json(
+            capo_appsync.types.graph_ql_api_introspection_config._deserialize_json(
                 data["introspectionConfig"]
             )
         )
@@ -200,7 +202,7 @@ def deserialize_json(data: dict) -> GraphqlApi:
         import capo_appsync.types.enhanced_metrics_config
 
         out["enhanced_metrics_config"] = (
-            capo_appsync.types.enhanced_metrics_config.deserialize_json(
+            capo_appsync.types.enhanced_metrics_config._deserialize_json(
                 data["enhancedMetricsConfig"]
             )
         )

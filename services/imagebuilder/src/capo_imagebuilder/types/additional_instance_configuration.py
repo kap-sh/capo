@@ -21,13 +21,13 @@ class AdditionalInstanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalInstanceConfiguration) -> dict:
+def _serialize_json(value: AdditionalInstanceConfiguration) -> dict:
     out: dict = {}
     if "systems_manager_agent" in value:
         import capo_imagebuilder.types.systems_manager_agent
 
         out["systemsManagerAgent"] = (
-            capo_imagebuilder.types.systems_manager_agent.serialize_json(
+            capo_imagebuilder.types.systems_manager_agent._serialize_json(
                 value["systems_manager_agent"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: AdditionalInstanceConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AdditionalInstanceConfiguration:
+def _deserialize_json(data: dict) -> AdditionalInstanceConfiguration:
     out: AdditionalInstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("systemsManagerAgent") is not None:
         import capo_imagebuilder.types.systems_manager_agent
 
         out["systems_manager_agent"] = (
-            capo_imagebuilder.types.systems_manager_agent.deserialize_json(
+            capo_imagebuilder.types.systems_manager_agent._deserialize_json(
                 data["systemsManagerAgent"]
             )
         )

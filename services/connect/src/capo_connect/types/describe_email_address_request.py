@@ -17,6 +17,6 @@ class DescribeEmailAddressRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEmailAddressRequest) -> dict:
+def _serialize_json(value: DescribeEmailAddressRequest) -> dict:
     out: dict = {}
     return out

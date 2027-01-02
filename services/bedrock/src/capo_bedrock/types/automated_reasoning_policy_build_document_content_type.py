@@ -9,9 +9,9 @@ AutomatedReasoningPolicyBuildDocumentContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildDocumentContentType) -> str:
+def _serialize_json(value: AutomatedReasoningPolicyBuildDocumentContentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutomatedReasoningPolicyBuildDocumentContentType:
+def _deserialize_json(data: str) -> AutomatedReasoningPolicyBuildDocumentContentType:
     return cast(AutomatedReasoningPolicyBuildDocumentContentType, data)

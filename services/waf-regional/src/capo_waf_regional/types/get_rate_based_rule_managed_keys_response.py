@@ -17,13 +17,13 @@ class GetRateBasedRuleManagedKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRateBasedRuleManagedKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRateBasedRuleManagedKeysResponse:
     out: GetRateBasedRuleManagedKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedKeys") is not None:
         import capo_waf_regional.types.managed_keys
 
         out["managed_keys"] = (
-            capo_waf_regional.types.managed_keys.deserialize_aws_json_1_1(
+            capo_waf_regional.types.managed_keys._deserialize_aws_json_1_1(
                 data["ManagedKeys"]
             )
         )

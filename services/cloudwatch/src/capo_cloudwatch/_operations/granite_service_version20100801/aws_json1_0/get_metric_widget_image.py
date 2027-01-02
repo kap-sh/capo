@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput:
-    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output.deserialize_aws_json_1_0(
+    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -44,7 +44,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput:
-    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output.deserialize_aws_json_1_0(
+    out: capo_cloudwatch.types.get_metric_widget_image_output.GetMetricWidgetImageOutput = capo_cloudwatch.types.get_metric_widget_image_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -95,7 +95,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.GetMetricWidgetImage"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.get_metric_widget_image_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.get_metric_widget_image_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

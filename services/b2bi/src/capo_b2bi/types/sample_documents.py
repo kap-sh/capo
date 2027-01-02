@@ -17,16 +17,16 @@ class SampleDocuments(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SampleDocuments) -> dict:
+def _serialize_aws_json_1_0(value: SampleDocuments) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     import capo_b2bi.types.key_list
 
-    out["keys"] = capo_b2bi.types.key_list.serialize_aws_json_1_0(value["keys"])
+    out["keys"] = capo_b2bi.types.key_list._serialize_aws_json_1_0(value["keys"])
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SampleDocuments:
+def _deserialize_aws_json_1_0(data: dict) -> SampleDocuments:
     out: SampleDocuments = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> SampleDocuments:
     if data.get("keys") is not None:
         import capo_b2bi.types.key_list
 
-        out["keys"] = capo_b2bi.types.key_list.deserialize_aws_json_1_0(data["keys"])
+        out["keys"] = capo_b2bi.types.key_list._deserialize_aws_json_1_0(data["keys"])
     else:
         out["keys"] = []
     return out

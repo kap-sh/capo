@@ -9,13 +9,13 @@ class HierarchicalChunkingLevelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchicalChunkingLevelConfiguration) -> dict:
+def _serialize_json(value: HierarchicalChunkingLevelConfiguration) -> dict:
     out: dict = {}
     out["maxTokens"] = value["max_tokens"]
     return out
 
 
-def deserialize_json(data: dict) -> HierarchicalChunkingLevelConfiguration:
+def _deserialize_json(data: dict) -> HierarchicalChunkingLevelConfiguration:
     out: HierarchicalChunkingLevelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("maxTokens") is not None:
         out["max_tokens"] = data["maxTokens"]

@@ -23,18 +23,18 @@ class CheckIngestedDocumentAclRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckIngestedDocumentAclRequest) -> dict:
+def _serialize_json(value: CheckIngestedDocumentAclRequest) -> dict:
     out: dict = {}
     out["documentId"] = value["document_id"]
     import capo_bedrock_agent_runtime.types.user_context
 
-    out["userContext"] = capo_bedrock_agent_runtime.types.user_context.serialize_json(
+    out["userContext"] = capo_bedrock_agent_runtime.types.user_context._serialize_json(
         value["user_context"]
     )
     return out
 
 
-def redact_sensitive(value: CheckIngestedDocumentAclRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CheckIngestedDocumentAclRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_context" in value:
         out["user_context"] = "*** Sensitive Data Redacted ***"

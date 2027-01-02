@@ -19,7 +19,7 @@ class UpdateStackOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateStackOutput:
+def _deserialize_query(el: Element) -> UpdateStackOutput:
     out: UpdateStackOutput = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:

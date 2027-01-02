@@ -17,7 +17,7 @@ class CreateCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCommandResponse:
+def _deserialize_json(data: dict) -> CreateCommandResponse:
     out: CreateCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("commandId") is not None:
         out["command_id"] = data["commandId"]

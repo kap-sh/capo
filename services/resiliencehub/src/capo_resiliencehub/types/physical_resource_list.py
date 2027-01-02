@@ -11,12 +11,12 @@ PhysicalResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PhysicalResourceList:
+def _deserialize_json(data: list) -> PhysicalResourceList:
     import capo_resiliencehub.types.physical_resource
 
     out: PhysicalResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.physical_resource.deserialize_json(item))
+        out.append(capo_resiliencehub.types.physical_resource._deserialize_json(item))
     return out

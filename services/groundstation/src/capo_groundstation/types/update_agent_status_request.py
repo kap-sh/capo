@@ -24,18 +24,18 @@ class UpdateAgentStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentStatusRequest) -> dict:
+def _serialize_json(value: UpdateAgentStatusRequest) -> dict:
     out: dict = {}
     out["taskId"] = value["task_id"]
     import capo_groundstation.types.aggregate_status
 
-    out["aggregateStatus"] = capo_groundstation.types.aggregate_status.serialize_json(
+    out["aggregateStatus"] = capo_groundstation.types.aggregate_status._serialize_json(
         value["aggregate_status"]
     )
     import capo_groundstation.types.component_status_list
 
     out["componentStatuses"] = (
-        capo_groundstation.types.component_status_list.serialize_json(
+        capo_groundstation.types.component_status_list._serialize_json(
             value["component_statuses"]
         )
     )

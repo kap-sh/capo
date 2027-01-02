@@ -16,7 +16,7 @@ class ListProxiesRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProxiesRequest) -> dict:
+def _serialize_cbor(value: ListProxiesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

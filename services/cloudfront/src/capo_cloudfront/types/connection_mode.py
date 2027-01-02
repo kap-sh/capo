@@ -11,17 +11,17 @@ ConnectionMode: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ConnectionMode) -> str:
+def _to_xml_text(value: ConnectionMode) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ConnectionMode:
+def _from_xml_text(text: str) -> ConnectionMode:
     return cast(ConnectionMode, text)
 
 
-def serialize_xml(value: ConnectionMode, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: ConnectionMode, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ConnectionMode:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ConnectionMode:
+    return _from_xml_text(el.text or "")

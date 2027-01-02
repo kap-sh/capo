@@ -21,14 +21,14 @@ class InstanceTagNotificationAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceTagNotificationAttribute:
+def _deserialize_ec2_query(el: Element) -> InstanceTagNotificationAttribute:
     out: InstanceTagNotificationAttribute = {}  # type: ignore[typeddict-item]
     child_instance_tag_keys = el.find("instanceTagKeySet")
     if child_instance_tag_keys is not None:
         import capo_ec2.types.instance_tag_key_set
 
         out["instance_tag_keys"] = (
-            capo_ec2.types.instance_tag_key_set.deserialize_ec2_query(
+            capo_ec2.types.instance_tag_key_set._deserialize_ec2_query(
                 child_instance_tag_keys
             )
         )

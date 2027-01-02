@@ -11,20 +11,20 @@ Streams: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Streams) -> list:
+def _serialize_json(value: Streams) -> list:
     import capo_chime_sdk_media_pipelines.types.stream_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_media_pipelines.types.stream_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.stream_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> Streams:
+def _deserialize_json(data: list) -> Streams:
     import capo_chime_sdk_media_pipelines.types.stream_configuration
 
     out: Streams = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> Streams:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.stream_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.stream_configuration._deserialize_json(
                 item
             )
         )

@@ -21,13 +21,13 @@ class DescribeCACertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCACertificateResponse:
+def _deserialize_json(data: dict) -> DescribeCACertificateResponse:
     out: DescribeCACertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateDescription") is not None:
         import capo_iot.types.ca_certificate_description
 
         out["certificate_description"] = (
-            capo_iot.types.ca_certificate_description.deserialize_json(
+            capo_iot.types.ca_certificate_description._deserialize_json(
                 data["certificateDescription"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DescribeCACertificateResponse:
         import capo_iot.types.registration_config
 
         out["registration_config"] = (
-            capo_iot.types.registration_config.deserialize_json(
+            capo_iot.types.registration_config._deserialize_json(
                 data["registrationConfig"]
             )
         )

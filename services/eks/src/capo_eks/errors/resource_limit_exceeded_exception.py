@@ -23,7 +23,7 @@ class ResourceLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceLimitExceededException_:
+def _deserialize_json(data: dict) -> ResourceLimitExceededException_:
     out: ResourceLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -59,7 +59,7 @@ class ResourceLimitExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceLimitExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

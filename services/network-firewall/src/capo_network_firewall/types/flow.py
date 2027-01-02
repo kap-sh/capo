@@ -31,13 +31,13 @@ class Flow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Flow:
+def _deserialize_aws_json_1_0(data: dict) -> Flow:
     out: Flow = {}  # type: ignore[typeddict-item]
     if data.get("SourceAddress") is not None:
         import capo_network_firewall.types.address
 
         out["source_address"] = (
-            capo_network_firewall.types.address.deserialize_aws_json_1_0(
+            capo_network_firewall.types.address._deserialize_aws_json_1_0(
                 data["SourceAddress"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> Flow:
         import capo_network_firewall.types.address
 
         out["destination_address"] = (
-            capo_network_firewall.types.address.deserialize_aws_json_1_0(
+            capo_network_firewall.types.address._deserialize_aws_json_1_0(
                 data["DestinationAddress"]
             )
         )
@@ -67,19 +67,19 @@ def deserialize_aws_json_1_0(data: dict) -> Flow:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Flow:
+def _deserialize_cbor(data: dict) -> Flow:
     out: Flow = {}  # type: ignore[typeddict-item]
     if data.get("SourceAddress") is not None:
         import capo_network_firewall.types.address
 
-        out["source_address"] = capo_network_firewall.types.address.deserialize_cbor(
+        out["source_address"] = capo_network_firewall.types.address._deserialize_cbor(
             data["SourceAddress"]
         )
     if data.get("DestinationAddress") is not None:
         import capo_network_firewall.types.address
 
         out["destination_address"] = (
-            capo_network_firewall.types.address.deserialize_cbor(
+            capo_network_firewall.types.address._deserialize_cbor(
                 data["DestinationAddress"]
             )
         )

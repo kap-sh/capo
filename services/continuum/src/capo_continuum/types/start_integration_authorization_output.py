@@ -26,7 +26,7 @@ class StartIntegrationAuthorizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartIntegrationAuthorizationOutput:
+def _deserialize_json(data: dict) -> StartIntegrationAuthorizationOutput:
     out: StartIntegrationAuthorizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         out["state"] = data["state"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> StartIntegrationAuthorizationOutput:
         import capo_continuum.types.o_auth_code_challenge_method
 
         out["code_challenge_method"] = (
-            capo_continuum.types.o_auth_code_challenge_method.deserialize_json(
+            capo_continuum.types.o_auth_code_challenge_method._deserialize_json(
                 data["codeChallengeMethod"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> StartIntegrationAuthorizationOutput:
     return out
 
 
-def redact_sensitive(value: StartIntegrationAuthorizationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartIntegrationAuthorizationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "state" in value:
         out["state"] = "*** Sensitive Data Redacted ***"

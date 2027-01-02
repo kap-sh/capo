@@ -9,9 +9,9 @@ MetadataConfigurationMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataConfigurationMode) -> str:
+def _serialize_aws_json_1_1(value: MetadataConfigurationMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MetadataConfigurationMode:
+def _deserialize_aws_json_1_1(data: str) -> MetadataConfigurationMode:
     return cast(MetadataConfigurationMode, data)

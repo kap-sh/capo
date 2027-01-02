@@ -20,30 +20,30 @@ class ContainerProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerProvider) -> dict:
+def _serialize_json(value: ContainerProvider) -> dict:
     out: dict = {}
     import capo_emr_containers.types.container_provider_type
 
-    out["type"] = capo_emr_containers.types.container_provider_type.serialize_json(
+    out["type"] = capo_emr_containers.types.container_provider_type._serialize_json(
         value["type"]
     )
     out["id"] = value["id"]
     if "info" in value:
         import capo_emr_containers.types.container_info
 
-        out["info"] = capo_emr_containers.types.container_info.serialize_json(
+        out["info"] = capo_emr_containers.types.container_info._serialize_json(
             value["info"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContainerProvider:
+def _deserialize_json(data: dict) -> ContainerProvider:
     out: ContainerProvider = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_emr_containers.types.container_provider_type
 
         out["type"] = (
-            capo_emr_containers.types.container_provider_type.deserialize_json(
+            capo_emr_containers.types.container_provider_type._deserialize_json(
                 data["type"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ContainerProvider:
     if data.get("info") is not None:
         import capo_emr_containers.types.container_info
 
-        out["info"] = capo_emr_containers.types.container_info.deserialize_json(
+        out["info"] = capo_emr_containers.types.container_info._deserialize_json(
             data["info"]
         )
     return out

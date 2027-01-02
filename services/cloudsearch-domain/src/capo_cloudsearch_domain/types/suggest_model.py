@@ -20,7 +20,7 @@ class SuggestModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestModel:
+def _deserialize_json(data: dict) -> SuggestModel:
     out: SuggestModel = {}  # type: ignore[typeddict-item]
     if data.get("query") is not None:
         out["query"] = data["query"]
@@ -31,7 +31,9 @@ def deserialize_json(data: dict) -> SuggestModel:
     if data.get("suggestions") is not None:
         import capo_cloudsearch_domain.types.suggestions
 
-        out["suggestions"] = capo_cloudsearch_domain.types.suggestions.deserialize_json(
-            data["suggestions"]
+        out["suggestions"] = (
+            capo_cloudsearch_domain.types.suggestions._deserialize_json(
+                data["suggestions"]
+            )
         )
     return out

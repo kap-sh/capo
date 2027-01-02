@@ -8,6 +8,6 @@ class ResumeDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResumeDurableExecutionResponse:
+def _deserialize_json(data: dict) -> ResumeDurableExecutionResponse:
     out: ResumeDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     return out

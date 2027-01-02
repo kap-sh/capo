@@ -14,20 +14,20 @@ class LoggingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingOptions) -> dict:
+def _serialize_json(value: LoggingOptions) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.logging_level
 
-    out["level"] = capo_iotsitewise.types.logging_level.serialize_json(value["level"])
+    out["level"] = capo_iotsitewise.types.logging_level._serialize_json(value["level"])
     return out
 
 
-def deserialize_json(data: dict) -> LoggingOptions:
+def _deserialize_json(data: dict) -> LoggingOptions:
     out: LoggingOptions = {}  # type: ignore[typeddict-item]
     if data.get("level") is not None:
         import capo_iotsitewise.types.logging_level
 
-        out["level"] = capo_iotsitewise.types.logging_level.deserialize_json(
+        out["level"] = capo_iotsitewise.types.logging_level._deserialize_json(
             data["level"]
         )
     else:

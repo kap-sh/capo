@@ -66,7 +66,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -78,14 +78,14 @@ def deserialize_json(data: dict) -> Finding:
         import capo_resiliencehubv2.types.failure_category
 
         out["failure_category"] = (
-            capo_resiliencehubv2.types.failure_category.deserialize_json(
+            capo_resiliencehubv2.types.failure_category._deserialize_json(
                 data["failureCategory"]
             )
         )
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.finding_status
 
-        out["status"] = capo_resiliencehubv2.types.finding_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.finding_status._deserialize_json(
             data["status"]
         )
     if data.get("reasoning") is not None:
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("severity") is not None:
         import capo_resiliencehubv2.types.finding_severity
 
-        out["severity"] = capo_resiliencehubv2.types.finding_severity.deserialize_json(
+        out["severity"] = capo_resiliencehubv2.types.finding_severity._deserialize_json(
             data["severity"]
         )
     if data.get("serviceFunctions") is not None:
         import capo_resiliencehubv2.types.functions_list
 
         out["service_functions"] = (
-            capo_resiliencehubv2.types.functions_list.deserialize_json(
+            capo_resiliencehubv2.types.functions_list._deserialize_json(
                 data["serviceFunctions"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_resiliencehubv2.types.policy_component
 
         out["policy_component"] = (
-            capo_resiliencehubv2.types.policy_component.deserialize_json(
+            capo_resiliencehubv2.types.policy_component._deserialize_json(
                 data["policyComponent"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_resiliencehubv2.types.infrastructure_and_code_recommendations_list
 
         out["infrastructure_and_code_recommendations"] = (
-            capo_resiliencehubv2.types.infrastructure_and_code_recommendations_list.deserialize_json(
+            capo_resiliencehubv2.types.infrastructure_and_code_recommendations_list._deserialize_json(
                 data["infrastructureAndCodeRecommendations"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_resiliencehubv2.types.observability_recommendations_list
 
         out["observability_recommendations"] = (
-            capo_resiliencehubv2.types.observability_recommendations_list.deserialize_json(
+            capo_resiliencehubv2.types.observability_recommendations_list._deserialize_json(
                 data["observabilityRecommendations"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_resiliencehubv2.types.testing_recommendations_list
 
         out["testing_recommendations"] = (
-            capo_resiliencehubv2.types.testing_recommendations_list.deserialize_json(
+            capo_resiliencehubv2.types.testing_recommendations_list._deserialize_json(
                 data["testingRecommendations"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

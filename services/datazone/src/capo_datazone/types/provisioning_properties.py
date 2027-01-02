@@ -23,7 +23,7 @@ ProvisioningProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisioningProperties) -> dict:
+def _serialize_json(value: ProvisioningProperties) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProvisioningProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ProvisioningProperties) -> dict:
         import capo_datazone.types.cloud_formation_properties
 
         return {
-            "cloudFormation": capo_datazone.types.cloud_formation_properties.serialize_json(
+            "cloudFormation": capo_datazone.types.cloud_formation_properties._serialize_json(
                 value["cloudFormation"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ProvisioningProperties) -> dict:
         raise SerializationError("ProvisioningProperties: no variant present")
 
 
-def deserialize_json(data: dict) -> ProvisioningProperties:
+def _deserialize_json(data: dict) -> ProvisioningProperties:
     if data.get("cloudFormation") is not None:
         import capo_datazone.types.cloud_formation_properties
 
         return {
-            "cloudFormation": capo_datazone.types.cloud_formation_properties.deserialize_json(
+            "cloudFormation": capo_datazone.types.cloud_formation_properties._deserialize_json(
                 data["cloudFormation"]
             )
         }

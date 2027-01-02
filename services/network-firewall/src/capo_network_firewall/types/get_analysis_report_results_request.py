@@ -32,7 +32,7 @@ class GetAnalysisReportResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAnalysisReportResultsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAnalysisReportResultsRequest) -> dict:
     out: dict = {}
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: GetAnalysisReportResultsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAnalysisReportResultsRequest) -> dict:
+def _serialize_cbor(value: GetAnalysisReportResultsRequest) -> dict:
     out: dict = {}
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]

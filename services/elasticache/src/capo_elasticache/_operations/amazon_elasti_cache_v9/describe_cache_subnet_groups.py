@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheSubnetGroupNotFoundFault":
-            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeCacheSubnetGroupsResult")
     out: capo_elasticache.types.cache_subnet_group_message.CacheSubnetGroupMessage = (
-        capo_elasticache.types.cache_subnet_group_message.deserialize_query(
+        capo_elasticache.types.cache_subnet_group_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeCacheSubnetGroupsResult")
     out: capo_elasticache.types.cache_subnet_group_message.CacheSubnetGroupMessage = (
-        capo_elasticache.types.cache_subnet_group_message.deserialize_query(
+        capo_elasticache.types.cache_subnet_group_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeCacheSubnetGroups"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.describe_cache_subnet_groups_message.serialize_query(
+    capo_elasticache.types.describe_cache_subnet_groups_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

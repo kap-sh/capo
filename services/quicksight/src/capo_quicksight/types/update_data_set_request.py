@@ -83,42 +83,44 @@ class UpdateDataSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSetRequest) -> dict:
+def _serialize_json(value: UpdateDataSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_quicksight.types.physical_table_map
 
-    out["PhysicalTableMap"] = capo_quicksight.types.physical_table_map.serialize_json(
+    out["PhysicalTableMap"] = capo_quicksight.types.physical_table_map._serialize_json(
         value["physical_table_map"]
     )
     if "logical_table_map" in value:
         import capo_quicksight.types.logical_table_map
 
-        out["LogicalTableMap"] = capo_quicksight.types.logical_table_map.serialize_json(
-            value["logical_table_map"]
+        out["LogicalTableMap"] = (
+            capo_quicksight.types.logical_table_map._serialize_json(
+                value["logical_table_map"]
+            )
         )
     import capo_quicksight.types.data_set_import_mode
 
-    out["ImportMode"] = capo_quicksight.types.data_set_import_mode.serialize_json(
+    out["ImportMode"] = capo_quicksight.types.data_set_import_mode._serialize_json(
         value["import_mode"]
     )
     if "column_groups" in value:
         import capo_quicksight.types.column_group_list
 
-        out["ColumnGroups"] = capo_quicksight.types.column_group_list.serialize_json(
+        out["ColumnGroups"] = capo_quicksight.types.column_group_list._serialize_json(
             value["column_groups"]
         )
     if "field_folders" in value:
         import capo_quicksight.types.field_folder_map
 
-        out["FieldFolders"] = capo_quicksight.types.field_folder_map.serialize_json(
+        out["FieldFolders"] = capo_quicksight.types.field_folder_map._serialize_json(
             value["field_folders"]
         )
     if "row_level_permission_data_set" in value:
         import capo_quicksight.types.row_level_permission_data_set
 
         out["RowLevelPermissionDataSet"] = (
-            capo_quicksight.types.row_level_permission_data_set.serialize_json(
+            capo_quicksight.types.row_level_permission_data_set._serialize_json(
                 value["row_level_permission_data_set"]
             )
         )
@@ -126,7 +128,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["RowLevelPermissionTagConfiguration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.serialize_json(
+            capo_quicksight.types.row_level_permission_tag_configuration._serialize_json(
                 value["row_level_permission_tag_configuration"]
             )
         )
@@ -134,7 +136,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.column_level_permission_rule_list
 
         out["ColumnLevelPermissionRules"] = (
-            capo_quicksight.types.column_level_permission_rule_list.serialize_json(
+            capo_quicksight.types.column_level_permission_rule_list._serialize_json(
                 value["column_level_permission_rules"]
             )
         )
@@ -142,7 +144,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.data_set_usage_configuration
 
         out["DataSetUsageConfiguration"] = (
-            capo_quicksight.types.data_set_usage_configuration.serialize_json(
+            capo_quicksight.types.data_set_usage_configuration._serialize_json(
                 value["data_set_usage_configuration"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.dataset_parameter_list
 
         out["DatasetParameters"] = (
-            capo_quicksight.types.dataset_parameter_list.serialize_json(
+            capo_quicksight.types.dataset_parameter_list._serialize_json(
                 value["dataset_parameters"]
             )
         )
@@ -158,7 +160,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.performance_configuration
 
         out["PerformanceConfiguration"] = (
-            capo_quicksight.types.performance_configuration.serialize_json(
+            capo_quicksight.types.performance_configuration._serialize_json(
                 value["performance_configuration"]
             )
         )
@@ -166,7 +168,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.data_prep_configuration
 
         out["DataPrepConfiguration"] = (
-            capo_quicksight.types.data_prep_configuration.serialize_json(
+            capo_quicksight.types.data_prep_configuration._serialize_json(
                 value["data_prep_configuration"]
             )
         )
@@ -174,7 +176,7 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.semantic_model_configuration
 
         out["SemanticModelConfiguration"] = (
-            capo_quicksight.types.semantic_model_configuration.serialize_json(
+            capo_quicksight.types.semantic_model_configuration._serialize_json(
                 value["semantic_model_configuration"]
             )
         )
@@ -182,20 +184,20 @@ def serialize_json(value: UpdateDataSetRequest) -> dict:
         import capo_quicksight.types.unmaterialized_calculated_column_list
 
         out["UnmaterializedCalculatedColumns"] = (
-            capo_quicksight.types.unmaterialized_calculated_column_list.serialize_json(
+            capo_quicksight.types.unmaterialized_calculated_column_list._serialize_json(
                 value["unmaterialized_calculated_columns"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "physical_table_map" in value:
         import capo_quicksight.types.physical_table_map
 
         out["physical_table_map"] = (
-            capo_quicksight.types.physical_table_map.redact_sensitive(
+            capo_quicksight.types.physical_table_map._redact_sensitive(
                 value["physical_table_map"]
             )
         )
@@ -203,7 +205,7 @@ def redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
         import capo_quicksight.types.logical_table_map
 
         out["logical_table_map"] = (
-            capo_quicksight.types.logical_table_map.redact_sensitive(
+            capo_quicksight.types.logical_table_map._redact_sensitive(
                 value["logical_table_map"]
             )
         )
@@ -211,7 +213,7 @@ def redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["row_level_permission_tag_configuration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.redact_sensitive(
+            capo_quicksight.types.row_level_permission_tag_configuration._redact_sensitive(
                 value["row_level_permission_tag_configuration"]
             )
         )
@@ -219,7 +221,7 @@ def redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
         import capo_quicksight.types.data_prep_configuration
 
         out["data_prep_configuration"] = (
-            capo_quicksight.types.data_prep_configuration.redact_sensitive(
+            capo_quicksight.types.data_prep_configuration._redact_sensitive(
                 value["data_prep_configuration"]
             )
         )
@@ -227,7 +229,7 @@ def redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
         import capo_quicksight.types.semantic_model_configuration
 
         out["semantic_model_configuration"] = (
-            capo_quicksight.types.semantic_model_configuration.redact_sensitive(
+            capo_quicksight.types.semantic_model_configuration._redact_sensitive(
                 value["semantic_model_configuration"]
             )
         )
@@ -235,7 +237,7 @@ def redact_sensitive(value: UpdateDataSetRequest) -> dict[str, Any]:
         import capo_quicksight.types.unmaterialized_calculated_column_list
 
         out["unmaterialized_calculated_columns"] = (
-            capo_quicksight.types.unmaterialized_calculated_column_list.redact_sensitive(
+            capo_quicksight.types.unmaterialized_calculated_column_list._redact_sensitive(
                 value["unmaterialized_calculated_columns"]
             )
         )

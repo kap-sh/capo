@@ -60,7 +60,7 @@ class PricingRuleListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PricingRuleListElement:
+def _deserialize_json(data: dict) -> PricingRuleListElement:
     out: PricingRuleListElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> PricingRuleListElement:
     if data.get("Scope") is not None:
         import capo_billingconductor.types.pricing_rule_scope
 
-        out["scope"] = capo_billingconductor.types.pricing_rule_scope.deserialize_json(
+        out["scope"] = capo_billingconductor.types.pricing_rule_scope._deserialize_json(
             data["Scope"]
         )
     if data.get("Type") is not None:
         import capo_billingconductor.types.pricing_rule_type
 
-        out["type"] = capo_billingconductor.types.pricing_rule_type.deserialize_json(
+        out["type"] = capo_billingconductor.types.pricing_rule_type._deserialize_json(
             data["Type"]
         )
     if data.get("ModifierPercentage") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> PricingRuleListElement:
     if data.get("Tiering") is not None:
         import capo_billingconductor.types.tiering
 
-        out["tiering"] = capo_billingconductor.types.tiering.deserialize_json(
+        out["tiering"] = capo_billingconductor.types.tiering._deserialize_json(
             data["Tiering"]
         )
     if data.get("UsageType") is not None:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> PricingRuleListElement:
     return out
 
 
-def redact_sensitive(value: PricingRuleListElement) -> dict[str, Any]:
+def _redact_sensitive(value: PricingRuleListElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -28,14 +28,14 @@ class UpdateShardCountInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateShardCountInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateShardCountInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     out["TargetShardCount"] = value["target_shard_count"]
     import capo_kinesis.types.scaling_type
 
-    out["ScalingType"] = capo_kinesis.types.scaling_type.serialize_aws_json_1_1(
+    out["ScalingType"] = capo_kinesis.types.scaling_type._serialize_aws_json_1_1(
         value["scaling_type"]
     )
     if "stream_arn" in value:

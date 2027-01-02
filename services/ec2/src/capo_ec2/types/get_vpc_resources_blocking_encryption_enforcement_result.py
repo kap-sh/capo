@@ -21,7 +21,7 @@ class GetVpcResourcesBlockingEncryptionEnforcementResult(TypedDict, closed=True)
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetVpcResourcesBlockingEncryptionEnforcementResult:
     out: GetVpcResourcesBlockingEncryptionEnforcementResult = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.vpc_encryption_non_compliant_resource_list
 
         out["non_compliant_resources"] = (
-            capo_ec2.types.vpc_encryption_non_compliant_resource_list.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_non_compliant_resource_list._deserialize_ec2_query(
                 child_non_compliant_resources
             )
         )

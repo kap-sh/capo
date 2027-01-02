@@ -64,7 +64,7 @@ class StartPipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartPipelineExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartPipelineExecutionRequest) -> dict:
     out: dict = {}
     if "pipeline_name" in value:
         out["PipelineName"] = value["pipeline_name"]
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: StartPipelineExecutionRequest) -> dict:
         import capo_sagemaker.types.parameter_list
 
         out["PipelineParameters"] = (
-            capo_sagemaker.types.parameter_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.parameter_list._serialize_aws_json_1_1(
                 value["pipeline_parameters"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: StartPipelineExecutionRequest) -> dict:
         import capo_sagemaker.types.parallelism_configuration
 
         out["ParallelismConfiguration"] = (
-            capo_sagemaker.types.parallelism_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.parallelism_configuration._serialize_aws_json_1_1(
                 value["parallelism_configuration"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: StartPipelineExecutionRequest) -> dict:
         import capo_sagemaker.types.selective_execution_config
 
         out["SelectiveExecutionConfig"] = (
-            capo_sagemaker.types.selective_execution_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.selective_execution_config._serialize_aws_json_1_1(
                 value["selective_execution_config"]
             )
         )

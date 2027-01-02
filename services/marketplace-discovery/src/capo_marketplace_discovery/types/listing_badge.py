@@ -17,7 +17,7 @@ class ListingBadge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingBadge:
+def _deserialize_json(data: dict) -> ListingBadge:
     out: ListingBadge = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListingBadge:
         import capo_marketplace_discovery.types.listing_badge_type
 
         out["badge_type"] = (
-            capo_marketplace_discovery.types.listing_badge_type.deserialize_json(
+            capo_marketplace_discovery.types.listing_badge_type._deserialize_json(
                 data["badgeType"]
             )
         )

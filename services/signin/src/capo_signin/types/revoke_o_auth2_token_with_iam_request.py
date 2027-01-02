@@ -14,13 +14,13 @@ class RevokeOAuth2TokenWithIAMRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeOAuth2TokenWithIAMRequest) -> dict:
+def _serialize_json(value: RevokeOAuth2TokenWithIAMRequest) -> dict:
     out: dict = {}
     out["token"] = value["token"]
     return out
 
 
-def redact_sensitive(value: RevokeOAuth2TokenWithIAMRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RevokeOAuth2TokenWithIAMRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

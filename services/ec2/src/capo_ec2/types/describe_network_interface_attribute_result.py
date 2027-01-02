@@ -35,14 +35,14 @@ class DescribeNetworkInterfaceAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeNetworkInterfaceAttributeResult:
+def _deserialize_ec2_query(el: Element) -> DescribeNetworkInterfaceAttributeResult:
     out: DescribeNetworkInterfaceAttributeResult = {}  # type: ignore[typeddict-item]
     child_attachment = el.find("attachment")
     if child_attachment is not None:
         import capo_ec2.types.network_interface_attachment
 
         out["attachment"] = (
-            capo_ec2.types.network_interface_attachment.deserialize_ec2_query(
+            capo_ec2.types.network_interface_attachment._deserialize_ec2_query(
                 child_attachment
             )
         )
@@ -50,14 +50,14 @@ def deserialize_ec2_query(el: Element) -> DescribeNetworkInterfaceAttributeResul
     if child_description is not None:
         import capo_ec2.types.attribute_value
 
-        out["description"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["description"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_description
         )
     child_groups = el.find("groupSet")
     if child_groups is not None:
         import capo_ec2.types.group_identifier_list
 
-        out["groups"] = capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_list._deserialize_ec2_query(
             child_groups
         )
     child_network_interface_id = el.find("networkInterfaceId")
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> DescribeNetworkInterfaceAttributeResul
         import capo_ec2.types.attribute_boolean_value
 
         out["source_dest_check"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_source_dest_check
             )
         )

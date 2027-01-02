@@ -18,6 +18,6 @@ class DeleteReviewTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReviewTemplateInput) -> dict:
+def _serialize_json(value: DeleteReviewTemplateInput) -> dict:
     out: dict = {}
     return out

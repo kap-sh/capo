@@ -71,13 +71,13 @@ class RunTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
     out: dict = {}
     if "capacity_provider_strategy" in value:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacityProviderStrategy"] = (
-            capo_ecs.types.capacity_provider_strategy.serialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._serialize_aws_json_1_1(
                 value["capacity_provider_strategy"]
             )
         )
@@ -94,28 +94,28 @@ def serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
     if "launch_type" in value:
         import capo_ecs.types.launch_type
 
-        out["launchType"] = capo_ecs.types.launch_type.serialize_aws_json_1_1(
+        out["launchType"] = capo_ecs.types.launch_type._serialize_aws_json_1_1(
             value["launch_type"]
         )
     if "network_configuration" in value:
         import capo_ecs.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
     if "overrides" in value:
         import capo_ecs.types.task_override
 
-        out["overrides"] = capo_ecs.types.task_override.serialize_aws_json_1_1(
+        out["overrides"] = capo_ecs.types.task_override._serialize_aws_json_1_1(
             value["overrides"]
         )
     if "placement_constraints" in value:
         import capo_ecs.types.placement_constraints
 
         out["placementConstraints"] = (
-            capo_ecs.types.placement_constraints.serialize_aws_json_1_1(
+            capo_ecs.types.placement_constraints._serialize_aws_json_1_1(
                 value["placement_constraints"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
         import capo_ecs.types.placement_strategies
 
         out["placementStrategy"] = (
-            capo_ecs.types.placement_strategies.serialize_aws_json_1_1(
+            capo_ecs.types.placement_strategies._serialize_aws_json_1_1(
                 value["placement_strategy"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
     if "propagate_tags" in value:
         import capo_ecs.types.propagate_tags
 
-        out["propagateTags"] = capo_ecs.types.propagate_tags.serialize_aws_json_1_1(
+        out["propagateTags"] = capo_ecs.types.propagate_tags._serialize_aws_json_1_1(
             value["propagate_tags"]
         )
     if "reference_id" in value:
@@ -142,7 +142,7 @@ def serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     out["taskDefinition"] = value["task_definition"]
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -150,19 +150,19 @@ def serialize_aws_json_1_1(value: RunTaskRequest) -> dict:
         import capo_ecs.types.task_volume_configurations
 
         out["volumeConfigurations"] = (
-            capo_ecs.types.task_volume_configurations.serialize_aws_json_1_1(
+            capo_ecs.types.task_volume_configurations._serialize_aws_json_1_1(
                 value["volume_configurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RunTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RunTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "overrides" in value:
         import capo_ecs.types.task_override
 
-        out["overrides"] = capo_ecs.types.task_override.redact_sensitive(
+        out["overrides"] = capo_ecs.types.task_override._redact_sensitive(
             value["overrides"]
         )
     return out

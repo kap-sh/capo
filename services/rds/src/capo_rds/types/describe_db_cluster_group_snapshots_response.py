@@ -21,14 +21,14 @@ class DescribeDBClusterGroupSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBClusterGroupSnapshotsResponse:
+def _deserialize_query(el: Element) -> DescribeDBClusterGroupSnapshotsResponse:
     out: DescribeDBClusterGroupSnapshotsResponse = {}  # type: ignore[typeddict-item]
     child_db_cluster_group_snapshots = el.find("DBClusterGroupSnapshots")
     if child_db_cluster_group_snapshots is not None:
         import capo_rds.types.db_cluster_group_snapshot_list
 
         out["db_cluster_group_snapshots"] = (
-            capo_rds.types.db_cluster_group_snapshot_list.deserialize_query(
+            capo_rds.types.db_cluster_group_snapshot_list._deserialize_query(
                 child_db_cluster_group_snapshots
             )
         )

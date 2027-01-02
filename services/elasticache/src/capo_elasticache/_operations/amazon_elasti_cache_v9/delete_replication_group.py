@@ -41,31 +41,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidReplicationGroupState":
-            raise capo_elasticache.errors.invalid_replication_group_state_fault.InvalidReplicationGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_replication_group_state_fault.InvalidReplicationGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "ReplicationGroupNotFoundFault":
-            raise capo_elasticache.errors.replication_group_not_found_fault.ReplicationGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.replication_group_not_found_fault.ReplicationGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotAlreadyExistsFault":
-            raise capo_elasticache.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotFeatureNotSupportedFault":
-            raise capo_elasticache.errors.snapshot_feature_not_supported_fault.SnapshotFeatureNotSupportedFault.from_query(
+            raise capo_elasticache.errors.snapshot_feature_not_supported_fault.SnapshotFeatureNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotQuotaExceededFault":
-            raise capo_elasticache.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DeleteReplicationGroupResult")
-    out: capo_elasticache.types.delete_replication_group_result.DeleteReplicationGroupResult = capo_elasticache.types.delete_replication_group_result.deserialize_query(
+    out: capo_elasticache.types.delete_replication_group_result.DeleteReplicationGroupResult = capo_elasticache.types.delete_replication_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DeleteReplicationGroupResult")
-    out: capo_elasticache.types.delete_replication_group_result.DeleteReplicationGroupResult = capo_elasticache.types.delete_replication_group_result.deserialize_query(
+    out: capo_elasticache.types.delete_replication_group_result.DeleteReplicationGroupResult = capo_elasticache.types.delete_replication_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -144,7 +144,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteReplicationGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.delete_replication_group_message.serialize_query(
+    capo_elasticache.types.delete_replication_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

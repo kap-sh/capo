@@ -14,7 +14,7 @@ class DeleteMpaConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMpaConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteMpaConfigurationResponse:
     out: DeleteMpaConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("MpaSessionArn") is not None:
         out["mpa_session_arn"] = data["MpaSessionArn"]

@@ -18,6 +18,6 @@ class GetFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFormRequest) -> dict:
+def _serialize_json(value: GetFormRequest) -> dict:
     out: dict = {}
     return out

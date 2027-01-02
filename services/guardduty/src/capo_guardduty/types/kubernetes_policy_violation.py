@@ -29,7 +29,7 @@ class KubernetesPolicyViolation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesPolicyViolation:
+def _deserialize_json(data: dict) -> KubernetesPolicyViolation:
     out: KubernetesPolicyViolation = {}  # type: ignore[typeddict-item]
     if data.get("violationType") is not None:
         out["violation_type"] = data["violationType"]

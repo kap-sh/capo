@@ -33,7 +33,7 @@ class DescribePublishingDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePublishingDestinationResponse:
+def _deserialize_json(data: dict) -> DescribePublishingDestinationResponse:
     out: DescribePublishingDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationId") is not None:
         out["destination_id"] = data["destinationId"]
@@ -41,14 +41,14 @@ def deserialize_json(data: dict) -> DescribePublishingDestinationResponse:
         import capo_guardduty.types.destination_type
 
         out["destination_type"] = (
-            capo_guardduty.types.destination_type.deserialize_json(
+            capo_guardduty.types.destination_type._deserialize_json(
                 data["destinationType"]
             )
         )
     if data.get("status") is not None:
         import capo_guardduty.types.publishing_status
 
-        out["status"] = capo_guardduty.types.publishing_status.deserialize_json(
+        out["status"] = capo_guardduty.types.publishing_status._deserialize_json(
             data["status"]
         )
     if data.get("publishingFailureStartTimestamp") is not None:
@@ -59,12 +59,12 @@ def deserialize_json(data: dict) -> DescribePublishingDestinationResponse:
         import capo_guardduty.types.destination_properties
 
         out["destination_properties"] = (
-            capo_guardduty.types.destination_properties.deserialize_json(
+            capo_guardduty.types.destination_properties._deserialize_json(
                 data["destinationProperties"]
             )
         )
     if data.get("tags") is not None:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._deserialize_json(data["tags"])
     return out

@@ -16,13 +16,13 @@ class GetDeploymentGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDeploymentGroupOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetDeploymentGroupOutput:
     out: GetDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentGroupInfo") is not None:
         import capo_codedeploy.types.deployment_group_info
 
         out["deployment_group_info"] = (
-            capo_codedeploy.types.deployment_group_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_group_info._deserialize_aws_json_1_1(
                 data["deploymentGroupInfo"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeploymentGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDeploymentGroupOutput:
+def _deserialize_cbor(data: dict) -> GetDeploymentGroupOutput:
     out: GetDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentGroupInfo") is not None:
         import capo_codedeploy.types.deployment_group_info
 
         out["deployment_group_info"] = (
-            capo_codedeploy.types.deployment_group_info.deserialize_cbor(
+            capo_codedeploy.types.deployment_group_info._deserialize_cbor(
                 data["deploymentGroupInfo"]
             )
         )

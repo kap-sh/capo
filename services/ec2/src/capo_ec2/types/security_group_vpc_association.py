@@ -31,7 +31,7 @@ class SecurityGroupVpcAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroupVpcAssociation:
+def _deserialize_ec2_query(el: Element) -> SecurityGroupVpcAssociation:
     out: SecurityGroupVpcAssociation = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroupVpcAssociation:
         import capo_ec2.types.security_group_vpc_association_state
 
         out["state"] = (
-            capo_ec2.types.security_group_vpc_association_state.deserialize_ec2_query(
+            capo_ec2.types.security_group_vpc_association_state._deserialize_ec2_query(
                 child_state
             )
         )

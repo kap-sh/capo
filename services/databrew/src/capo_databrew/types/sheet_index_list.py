@@ -9,9 +9,9 @@ SheetIndexList: TypeAlias = list["capo_databrew.types.sheet_index.SheetIndex"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetIndexList) -> list:
+def _serialize_json(value: SheetIndexList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SheetIndexList:
+def _deserialize_json(data: list) -> SheetIndexList:
     return [item for item in data if item is not None]

@@ -14,7 +14,7 @@ class DeleteNotifyConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteNotifyConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteNotifyConfigurationRequest) -> dict:
     out: dict = {}
     out["NotifyConfigurationId"] = value["notify_configuration_id"]
     return out

@@ -22,12 +22,12 @@ class IcebergInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergInput) -> dict:
+def _serialize_aws_json_1_1(value: IcebergInput) -> dict:
     out: dict = {}
     import capo_glue.types.metadata_operation
 
     out["MetadataOperation"] = (
-        capo_glue.types.metadata_operation.serialize_aws_json_1_1(
+        capo_glue.types.metadata_operation._serialize_aws_json_1_1(
             value["metadata_operation"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: IcebergInput) -> dict:
         import capo_glue.types.create_iceberg_table_input
 
         out["CreateIcebergTableInput"] = (
-            capo_glue.types.create_iceberg_table_input.serialize_aws_json_1_1(
+            capo_glue.types.create_iceberg_table_input._serialize_aws_json_1_1(
                 value["create_iceberg_table_input"]
             )
         )

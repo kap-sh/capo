@@ -18,13 +18,13 @@ class GetResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourcePolicyOutput:
+def _deserialize_json(data: dict) -> GetResourcePolicyOutput:
     out: GetResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("signinResourceBasedPolicy") is not None:
         import capo_signin.types.signin_resource_based_policy
 
         out["signin_resource_based_policy"] = (
-            capo_signin.types.signin_resource_based_policy.deserialize_json(
+            capo_signin.types.signin_resource_based_policy._deserialize_json(
                 data["signinResourceBasedPolicy"]
             )
         )

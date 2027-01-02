@@ -9,12 +9,12 @@ UseCaseSummaryList: TypeAlias = list["capo_connect.types.use_case.UseCase"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UseCaseSummaryList:
+def _deserialize_json(data: list) -> UseCaseSummaryList:
     import capo_connect.types.use_case
 
     out: UseCaseSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.use_case.deserialize_json(item))
+        out.append(capo_connect.types.use_case._deserialize_json(item))
     return out

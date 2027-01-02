@@ -21,7 +21,7 @@ class SubmissionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubmissionSummary:
+def _deserialize_json(data: dict) -> SubmissionSummary:
     out: SubmissionSummary = {}  # type: ignore[typeddict-item]
     if data.get("successfulStartSubmissionCount") is not None:
         out["successful_start_submission_count"] = data[

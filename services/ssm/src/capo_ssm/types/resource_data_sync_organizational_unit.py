@@ -16,14 +16,14 @@ class ResourceDataSyncOrganizationalUnit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncOrganizationalUnit) -> dict:
+def _serialize_aws_json_1_1(value: ResourceDataSyncOrganizationalUnit) -> dict:
     out: dict = {}
     if "organizational_unit_id" in value:
         out["OrganizationalUnitId"] = value["organizational_unit_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncOrganizationalUnit:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncOrganizationalUnit:
     out: ResourceDataSyncOrganizationalUnit = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationalUnitId") is not None:
         out["organizational_unit_id"] = data["OrganizationalUnitId"]

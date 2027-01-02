@@ -26,16 +26,16 @@ class ListSnapshotBlocksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSnapshotBlocksResponse:
+def _deserialize_json(data: dict) -> ListSnapshotBlocksResponse:
     out: ListSnapshotBlocksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blocks") is not None:
         import capo_ebs.types.blocks
 
-        out["blocks"] = capo_ebs.types.blocks.deserialize_json(data["Blocks"])
+        out["blocks"] = capo_ebs.types.blocks._deserialize_json(data["Blocks"])
     if data.get("ExpiryTime") is not None:
         import capo_ebs.types.time_stamp
 
-        out["expiry_time"] = capo_ebs.types.time_stamp.deserialize_json(
+        out["expiry_time"] = capo_ebs.types.time_stamp._deserialize_json(
             data["ExpiryTime"]
         )
     if data.get("VolumeSize") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ListSnapshotBlocksResponse:
     return out
 
 
-def redact_sensitive(value: ListSnapshotBlocksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSnapshotBlocksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blocks" in value:
         out["blocks"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class SqsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqsAction) -> dict:
+def _serialize_json(value: SqsAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["queueUrl"] = value["queue_url"]
@@ -29,7 +29,7 @@ def serialize_json(value: SqsAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SqsAction:
+def _deserialize_json(data: dict) -> SqsAction:
     out: SqsAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

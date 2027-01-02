@@ -11,7 +11,7 @@ RepositoryNameIdPairList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RepositoryNameIdPairList:
+def _deserialize_aws_json_1_1(data: list) -> RepositoryNameIdPairList:
     import capo_codecommit.types.repository_name_id_pair
 
     out: RepositoryNameIdPairList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> RepositoryNameIdPairList:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.repository_name_id_pair.deserialize_aws_json_1_1(item)
+            capo_codecommit.types.repository_name_id_pair._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

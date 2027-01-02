@@ -33,7 +33,7 @@ class ListServiceInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListServiceInstancesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListServiceInstancesInput) -> dict:
     out: dict = {}
     if "service_name" in value:
         out["serviceName"] = value["service_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ListServiceInstancesInput) -> dict:
         import capo_proton.types.list_service_instances_filter_list
 
         out["filters"] = (
-            capo_proton.types.list_service_instances_filter_list.serialize_aws_json_1_0(
+            capo_proton.types.list_service_instances_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

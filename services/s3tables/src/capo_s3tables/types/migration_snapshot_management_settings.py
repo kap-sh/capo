@@ -17,14 +17,14 @@ class MigrationSnapshotManagementSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationSnapshotManagementSettings) -> dict:
+def _serialize_json(value: MigrationSnapshotManagementSettings) -> dict:
     out: dict = {}
     out["minSnapshotsToKeep"] = value.get("min_snapshots_to_keep", 3)
     out["maxSnapshotAgeHours"] = value.get("max_snapshot_age_hours", 120)
     return out
 
 
-def deserialize_json(data: dict) -> MigrationSnapshotManagementSettings:
+def _deserialize_json(data: dict) -> MigrationSnapshotManagementSettings:
     out: MigrationSnapshotManagementSettings = {}  # type: ignore[typeddict-item]
     if data.get("minSnapshotsToKeep") is not None:
         out["min_snapshots_to_keep"] = data["minSnapshotsToKeep"]

@@ -37,13 +37,13 @@ class InputDeviceConfigurableSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceConfigurableSettings) -> dict:
+def _serialize_json(value: InputDeviceConfigurableSettings) -> dict:
     out: dict = {}
     if "configured_input" in value:
         import capo_medialive.types.input_device_configured_input
 
         out["configuredInput"] = (
-            capo_medialive.types.input_device_configured_input.serialize_json(
+            capo_medialive.types.input_device_configured_input._serialize_json(
                 value["configured_input"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_json(value: InputDeviceConfigurableSettings) -> dict:
     if "codec" in value:
         import capo_medialive.types.input_device_codec
 
-        out["codec"] = capo_medialive.types.input_device_codec.serialize_json(
+        out["codec"] = capo_medialive.types.input_device_codec._serialize_json(
             value["codec"]
         )
     if "mediaconnect_settings" in value:
         import capo_medialive.types.input_device_media_connect_configurable_settings
 
         out["mediaconnectSettings"] = (
-            capo_medialive.types.input_device_media_connect_configurable_settings.serialize_json(
+            capo_medialive.types.input_device_media_connect_configurable_settings._serialize_json(
                 value["mediaconnect_settings"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: InputDeviceConfigurableSettings) -> dict:
         import capo_medialive.types.__list_of_input_device_configurable_audio_channel_pair_config
 
         out["audioChannelPairs"] = (
-            capo_medialive.types.__list_of_input_device_configurable_audio_channel_pair_config.serialize_json(
+            capo_medialive.types.__list_of_input_device_configurable_audio_channel_pair_config._serialize_json(
                 value["audio_channel_pairs"]
             )
         )

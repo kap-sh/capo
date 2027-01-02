@@ -20,7 +20,7 @@ class OneDriveParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OneDriveParameters) -> dict:
+def _serialize_json(value: OneDriveParameters) -> dict:
     out: dict = {}
     if "tenant_id" in value:
         out["TenantId"] = value["tenant_id"]
@@ -29,13 +29,13 @@ def serialize_json(value: OneDriveParameters) -> dict:
     if "auth_type" in value:
         import capo_quicksight.types.auth_type
 
-        out["AuthType"] = capo_quicksight.types.auth_type.serialize_json(
+        out["AuthType"] = capo_quicksight.types.auth_type._serialize_json(
             value["auth_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OneDriveParameters:
+def _deserialize_json(data: dict) -> OneDriveParameters:
     out: OneDriveParameters = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> OneDriveParameters:
     if data.get("AuthType") is not None:
         import capo_quicksight.types.auth_type
 
-        out["auth_type"] = capo_quicksight.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_quicksight.types.auth_type._deserialize_json(
             data["AuthType"]
         )
     return out

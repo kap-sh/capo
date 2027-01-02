@@ -21,7 +21,7 @@ class InvokeAssistantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeAssistantRequest) -> dict:
+def _serialize_json(value: InvokeAssistantRequest) -> dict:
     out: dict = {}
     if "conversation_id" in value:
         out["conversationId"] = value["conversation_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: InvokeAssistantRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: InvokeAssistantRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAssistantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class SelectResourceConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectResourceConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: SelectResourceConfigRequest) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     if "limit" in value:

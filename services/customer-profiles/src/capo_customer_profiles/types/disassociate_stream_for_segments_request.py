@@ -14,6 +14,6 @@ class DisassociateStreamForSegmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateStreamForSegmentsRequest) -> dict:
+def _serialize_json(value: DisassociateStreamForSegmentsRequest) -> dict:
     out: dict = {}
     return out

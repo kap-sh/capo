@@ -13,23 +13,23 @@ RedshiftIdcApplicationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RedshiftIdcApplicationList:
+def _deserialize_query(el: Element) -> RedshiftIdcApplicationList:
     import capo_redshift.types.redshift_idc_application
 
     out: RedshiftIdcApplicationList = []
     for child in el.findall("member"):
         out.append(
-            capo_redshift.types.redshift_idc_application.deserialize_query(child)
+            capo_redshift.types.redshift_idc_application._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RedshiftIdcApplicationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> RedshiftIdcApplicationList:
     import capo_redshift.types.redshift_idc_application
 
     out: RedshiftIdcApplicationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.redshift_idc_application.deserialize_query(child)
+            capo_redshift.types.redshift_idc_application._deserialize_query(child)
         )
     return out

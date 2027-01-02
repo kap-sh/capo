@@ -11,7 +11,7 @@ AvailabilityZoneList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AvailabilityZoneList:
+def _deserialize_aws_json_1_1(data: list) -> AvailabilityZoneList:
     import capo_lightsail.types.availability_zone
 
     out: AvailabilityZoneList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AvailabilityZoneList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.availability_zone.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.availability_zone._deserialize_aws_json_1_1(item)
         )
     return out

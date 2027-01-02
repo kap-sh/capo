@@ -11,9 +11,9 @@ UrlFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UrlFilterList) -> list:
+def _serialize_json(value: UrlFilterList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> UrlFilterList:
+def _deserialize_json(data: list) -> UrlFilterList:
     return [item for item in data if item is not None]

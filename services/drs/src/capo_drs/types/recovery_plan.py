@@ -31,7 +31,7 @@ class RecoveryPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPlan:
+def _deserialize_json(data: dict) -> RecoveryPlan:
     out: RecoveryPlan = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanArn") is not None:
         out["recovery_plan_arn"] = data["recoveryPlanArn"]
@@ -58,11 +58,11 @@ def deserialize_json(data: dict) -> RecoveryPlan:
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: RecoveryPlan) -> dict[str, Any]:
+def _redact_sensitive(value: RecoveryPlan) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -11,5 +11,5 @@ BatchGetCalculatedAttributeForProfileIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCalculatedAttributeForProfileIdList) -> list:
+def _serialize_json(value: BatchGetCalculatedAttributeForProfileIdList) -> list:
     return list(value)

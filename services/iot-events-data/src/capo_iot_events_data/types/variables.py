@@ -9,12 +9,12 @@ Variables: TypeAlias = list["capo_iot_events_data.types.variable.Variable"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Variables:
+def _deserialize_json(data: list) -> Variables:
     import capo_iot_events_data.types.variable
 
     out: Variables = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_events_data.types.variable.deserialize_json(item))
+        out.append(capo_iot_events_data.types.variable._deserialize_json(item))
     return out

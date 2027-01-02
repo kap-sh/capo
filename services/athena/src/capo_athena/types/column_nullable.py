@@ -10,5 +10,5 @@ ColumnNullable: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ColumnNullable:
+def _deserialize_json(data: str) -> ColumnNullable:
     return cast(ColumnNullable, data)

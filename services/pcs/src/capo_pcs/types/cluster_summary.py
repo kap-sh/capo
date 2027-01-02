@@ -26,7 +26,7 @@ class ClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ClusterSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ClusterSummary:
     out: ClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ClusterSummary:
     if data.get("status") is not None:
         import capo_pcs.types.cluster_status
 
-        out["status"] = capo_pcs.types.cluster_status.deserialize_aws_json_1_0(
+        out["status"] = capo_pcs.types.cluster_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:

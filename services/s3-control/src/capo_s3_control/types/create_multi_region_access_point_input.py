@@ -23,7 +23,7 @@ class CreateMultiRegionAccessPointInput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateMultiRegionAccessPointInput, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -31,17 +31,17 @@ def serialize_xml(
     if "public_access_block" in value:
         import capo_s3_control.types.public_access_block_configuration
 
-        capo_s3_control.types.public_access_block_configuration.serialize_xml(
+        capo_s3_control.types.public_access_block_configuration._serialize_xml(
             value["public_access_block"], el, "PublicAccessBlock"
         )
     import capo_s3_control.types.region_creation_list
 
-    capo_s3_control.types.region_creation_list.serialize_xml(
+    capo_s3_control.types.region_creation_list._serialize_xml(
         value["regions"], el, "Regions"
     )
 
 
-def deserialize_xml(el: Element) -> CreateMultiRegionAccessPointInput:
+def _deserialize_xml(el: Element) -> CreateMultiRegionAccessPointInput:
     out: CreateMultiRegionAccessPointInput = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> CreateMultiRegionAccessPointInput:
         import capo_s3_control.types.public_access_block_configuration
 
         out["public_access_block"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 child_public_access_block
             )
         )
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> CreateMultiRegionAccessPointInput:
     if child_regions is not None:
         import capo_s3_control.types.region_creation_list
 
-        out["regions"] = capo_s3_control.types.region_creation_list.deserialize_xml(
+        out["regions"] = capo_s3_control.types.region_creation_list._deserialize_xml(
             child_regions
         )
     else:

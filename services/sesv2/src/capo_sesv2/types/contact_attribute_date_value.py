@@ -8,7 +8,7 @@ ContactAttributeDateValue: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeDateValue) -> float:
+def _serialize_json(value: ContactAttributeDateValue) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo

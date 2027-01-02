@@ -17,13 +17,15 @@ class SearchVulnerabilitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchVulnerabilitiesResponse:
+def _deserialize_json(data: dict) -> SearchVulnerabilitiesResponse:
     out: SearchVulnerabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("vulnerabilities") is not None:
         import capo_inspector2.types.vulnerabilities
 
-        out["vulnerabilities"] = capo_inspector2.types.vulnerabilities.deserialize_json(
-            data["vulnerabilities"]
+        out["vulnerabilities"] = (
+            capo_inspector2.types.vulnerabilities._deserialize_json(
+                data["vulnerabilities"]
+            )
         )
     else:
         out["vulnerabilities"] = []

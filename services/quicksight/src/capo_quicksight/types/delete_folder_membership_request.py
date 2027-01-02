@@ -22,6 +22,6 @@ class DeleteFolderMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFolderMembershipRequest) -> dict:
+def _serialize_json(value: DeleteFolderMembershipRequest) -> dict:
     out: dict = {}
     return out

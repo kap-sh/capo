@@ -58,14 +58,14 @@ class ClusterPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
+def _deserialize_query(el: Element) -> ClusterPendingModifiedValues:
     out: ClusterPendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_pending_cloudwatch_logs_exports = el.find("PendingCloudwatchLogsExports")
     if child_pending_cloudwatch_logs_exports is not None:
         import capo_rds.types.pending_cloudwatch_logs_exports
 
         out["pending_cloudwatch_logs_exports"] = (
-            capo_rds.types.pending_cloudwatch_logs_exports.deserialize_query(
+            capo_rds.types.pending_cloudwatch_logs_exports._deserialize_query(
                 child_pending_cloudwatch_logs_exports
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
         import capo_rds.types.rds_custom_cluster_configuration
 
         out["rds_custom_cluster_configuration"] = (
-            capo_rds.types.rds_custom_cluster_configuration.deserialize_query(
+            capo_rds.types.rds_custom_cluster_configuration._deserialize_query(
                 child_rds_custom_cluster_configuration
             )
         )
@@ -111,7 +111,7 @@ def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
         import capo_rds.types.certificate_details
 
         out["certificate_details"] = (
-            capo_rds.types.certificate_details.deserialize_query(
+            capo_rds.types.certificate_details._deserialize_query(
                 child_certificate_details
             )
         )
@@ -128,7 +128,7 @@ def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
     return out
 
 
-def redact_sensitive(value: ClusterPendingModifiedValues) -> dict[str, Any]:
+def _redact_sensitive(value: ClusterPendingModifiedValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

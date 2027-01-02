@@ -38,7 +38,7 @@ class ListBusinessPlanHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBusinessPlanHistoryRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBusinessPlanHistoryRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["PlanIdentifier"] = value["plan_identifier"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: ListBusinessPlanHistoryRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_history_scope
 
         out["Scope"] = (
-            capo_partnercentral_account.types.business_plan_history_scope.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_scope._serialize_aws_json_1_0(
                 value["scope"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ListBusinessPlanHistoryRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_item_type
 
         out["Type"] = (
-            capo_partnercentral_account.types.business_plan_item_type.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )

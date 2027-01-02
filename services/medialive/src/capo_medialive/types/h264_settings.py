@@ -190,20 +190,20 @@ class H264Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264Settings) -> dict:
+def _serialize_json(value: H264Settings) -> dict:
     out: dict = {}
     if "adaptive_quantization" in value:
         import capo_medialive.types.h264_adaptive_quantization
 
         out["adaptiveQuantization"] = (
-            capo_medialive.types.h264_adaptive_quantization.serialize_json(
+            capo_medialive.types.h264_adaptive_quantization._serialize_json(
                 value["adaptive_quantization"]
             )
         )
     if "afd_signaling" in value:
         import capo_medialive.types.afd_signaling
 
-        out["afdSignaling"] = capo_medialive.types.afd_signaling.serialize_json(
+        out["afdSignaling"] = capo_medialive.types.afd_signaling._serialize_json(
             value["afd_signaling"]
         )
     if "bitrate" in value:
@@ -215,14 +215,14 @@ def serialize_json(value: H264Settings) -> dict:
     if "color_metadata" in value:
         import capo_medialive.types.h264_color_metadata
 
-        out["colorMetadata"] = capo_medialive.types.h264_color_metadata.serialize_json(
+        out["colorMetadata"] = capo_medialive.types.h264_color_metadata._serialize_json(
             value["color_metadata"]
         )
     if "color_space_settings" in value:
         import capo_medialive.types.h264_color_space_settings
 
         out["colorSpaceSettings"] = (
-            capo_medialive.types.h264_color_space_settings.serialize_json(
+            capo_medialive.types.h264_color_space_settings._serialize_json(
                 value["color_space_settings"]
             )
         )
@@ -230,7 +230,7 @@ def serialize_json(value: H264Settings) -> dict:
         import capo_medialive.types.h264_entropy_encoding
 
         out["entropyEncoding"] = (
-            capo_medialive.types.h264_entropy_encoding.serialize_json(
+            capo_medialive.types.h264_entropy_encoding._serialize_json(
                 value["entropy_encoding"]
             )
         )
@@ -238,27 +238,27 @@ def serialize_json(value: H264Settings) -> dict:
         import capo_medialive.types.h264_filter_settings
 
         out["filterSettings"] = (
-            capo_medialive.types.h264_filter_settings.serialize_json(
+            capo_medialive.types.h264_filter_settings._serialize_json(
                 value["filter_settings"]
             )
         )
     if "fixed_afd" in value:
         import capo_medialive.types.fixed_afd
 
-        out["fixedAfd"] = capo_medialive.types.fixed_afd.serialize_json(
+        out["fixedAfd"] = capo_medialive.types.fixed_afd._serialize_json(
             value["fixed_afd"]
         )
     if "flicker_aq" in value:
         import capo_medialive.types.h264_flicker_aq
 
-        out["flickerAq"] = capo_medialive.types.h264_flicker_aq.serialize_json(
+        out["flickerAq"] = capo_medialive.types.h264_flicker_aq._serialize_json(
             value["flicker_aq"]
         )
     if "force_field_pictures" in value:
         import capo_medialive.types.h264_force_field_pictures
 
         out["forceFieldPictures"] = (
-            capo_medialive.types.h264_force_field_pictures.serialize_json(
+            capo_medialive.types.h264_force_field_pictures._serialize_json(
                 value["force_field_pictures"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_json(value: H264Settings) -> dict:
         import capo_medialive.types.h264_framerate_control
 
         out["framerateControl"] = (
-            capo_medialive.types.h264_framerate_control.serialize_json(
+            capo_medialive.types.h264_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -277,8 +277,10 @@ def serialize_json(value: H264Settings) -> dict:
     if "gop_b_reference" in value:
         import capo_medialive.types.h264_gop_b_reference
 
-        out["gopBReference"] = capo_medialive.types.h264_gop_b_reference.serialize_json(
-            value["gop_b_reference"]
+        out["gopBReference"] = (
+            capo_medialive.types.h264_gop_b_reference._serialize_json(
+                value["gop_b_reference"]
+            )
         )
     if "gop_closed_cadence" in value:
         out["gopClosedCadence"] = value["gop_closed_cadence"]
@@ -297,18 +299,18 @@ def serialize_json(value: H264Settings) -> dict:
     if "gop_size_units" in value:
         import capo_medialive.types.h264_gop_size_units
 
-        out["gopSizeUnits"] = capo_medialive.types.h264_gop_size_units.serialize_json(
+        out["gopSizeUnits"] = capo_medialive.types.h264_gop_size_units._serialize_json(
             value["gop_size_units"]
         )
     if "level" in value:
         import capo_medialive.types.h264_level
 
-        out["level"] = capo_medialive.types.h264_level.serialize_json(value["level"])
+        out["level"] = capo_medialive.types.h264_level._serialize_json(value["level"])
     if "look_ahead_rate_control" in value:
         import capo_medialive.types.h264_look_ahead_rate_control
 
         out["lookAheadRateControl"] = (
-            capo_medialive.types.h264_look_ahead_rate_control.serialize_json(
+            capo_medialive.types.h264_look_ahead_rate_control._serialize_json(
                 value["look_ahead_rate_control"]
             )
         )
@@ -321,7 +323,7 @@ def serialize_json(value: H264Settings) -> dict:
     if "par_control" in value:
         import capo_medialive.types.h264_par_control
 
-        out["parControl"] = capo_medialive.types.h264_par_control.serialize_json(
+        out["parControl"] = capo_medialive.types.h264_par_control._serialize_json(
             value["par_control"]
         )
     if "par_denominator" in value:
@@ -331,13 +333,13 @@ def serialize_json(value: H264Settings) -> dict:
     if "profile" in value:
         import capo_medialive.types.h264_profile
 
-        out["profile"] = capo_medialive.types.h264_profile.serialize_json(
+        out["profile"] = capo_medialive.types.h264_profile._serialize_json(
             value["profile"]
         )
     if "quality_level" in value:
         import capo_medialive.types.h264_quality_level
 
-        out["qualityLevel"] = capo_medialive.types.h264_quality_level.serialize_json(
+        out["qualityLevel"] = capo_medialive.types.h264_quality_level._serialize_json(
             value["quality_level"]
         )
     if "qvbr_quality_level" in value:
@@ -346,21 +348,21 @@ def serialize_json(value: H264Settings) -> dict:
         import capo_medialive.types.h264_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_medialive.types.h264_rate_control_mode.serialize_json(
+            capo_medialive.types.h264_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
     if "scan_type" in value:
         import capo_medialive.types.h264_scan_type
 
-        out["scanType"] = capo_medialive.types.h264_scan_type.serialize_json(
+        out["scanType"] = capo_medialive.types.h264_scan_type._serialize_json(
             value["scan_type"]
         )
     if "scene_change_detect" in value:
         import capo_medialive.types.h264_scene_change_detect
 
         out["sceneChangeDetect"] = (
-            capo_medialive.types.h264_scene_change_detect.serialize_json(
+            capo_medialive.types.h264_scene_change_detect._serialize_json(
                 value["scene_change_detect"]
             )
         )
@@ -371,30 +373,32 @@ def serialize_json(value: H264Settings) -> dict:
     if "spatial_aq" in value:
         import capo_medialive.types.h264_spatial_aq
 
-        out["spatialAq"] = capo_medialive.types.h264_spatial_aq.serialize_json(
+        out["spatialAq"] = capo_medialive.types.h264_spatial_aq._serialize_json(
             value["spatial_aq"]
         )
     if "subgop_length" in value:
         import capo_medialive.types.h264_sub_gop_length
 
-        out["subgopLength"] = capo_medialive.types.h264_sub_gop_length.serialize_json(
+        out["subgopLength"] = capo_medialive.types.h264_sub_gop_length._serialize_json(
             value["subgop_length"]
         )
     if "syntax" in value:
         import capo_medialive.types.h264_syntax
 
-        out["syntax"] = capo_medialive.types.h264_syntax.serialize_json(value["syntax"])
+        out["syntax"] = capo_medialive.types.h264_syntax._serialize_json(
+            value["syntax"]
+        )
     if "temporal_aq" in value:
         import capo_medialive.types.h264_temporal_aq
 
-        out["temporalAq"] = capo_medialive.types.h264_temporal_aq.serialize_json(
+        out["temporalAq"] = capo_medialive.types.h264_temporal_aq._serialize_json(
             value["temporal_aq"]
         )
     if "timecode_insertion" in value:
         import capo_medialive.types.h264_timecode_insertion_behavior
 
         out["timecodeInsertion"] = (
-            capo_medialive.types.h264_timecode_insertion_behavior.serialize_json(
+            capo_medialive.types.h264_timecode_insertion_behavior._serialize_json(
                 value["timecode_insertion"]
             )
         )
@@ -402,7 +406,7 @@ def serialize_json(value: H264Settings) -> dict:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecodeBurninSettings"] = (
-            capo_medialive.types.timecode_burnin_settings.serialize_json(
+            capo_medialive.types.timecode_burnin_settings._serialize_json(
                 value["timecode_burnin_settings"]
             )
         )
@@ -414,27 +418,27 @@ def serialize_json(value: H264Settings) -> dict:
         import capo_medialive.types.h264_allow_explicit_weighted_prediction
 
         out["allowExplicitWeightedPrediction"] = (
-            capo_medialive.types.h264_allow_explicit_weighted_prediction.serialize_json(
+            capo_medialive.types.h264_allow_explicit_weighted_prediction._serialize_json(
                 value["allow_explicit_weighted_prediction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> H264Settings:
+def _deserialize_json(data: dict) -> H264Settings:
     out: H264Settings = {}  # type: ignore[typeddict-item]
     if data.get("adaptiveQuantization") is not None:
         import capo_medialive.types.h264_adaptive_quantization
 
         out["adaptive_quantization"] = (
-            capo_medialive.types.h264_adaptive_quantization.deserialize_json(
+            capo_medialive.types.h264_adaptive_quantization._deserialize_json(
                 data["adaptiveQuantization"]
             )
         )
     if data.get("afdSignaling") is not None:
         import capo_medialive.types.afd_signaling
 
-        out["afd_signaling"] = capo_medialive.types.afd_signaling.deserialize_json(
+        out["afd_signaling"] = capo_medialive.types.afd_signaling._deserialize_json(
             data["afdSignaling"]
         )
     if data.get("bitrate") is not None:
@@ -447,7 +451,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_color_metadata
 
         out["color_metadata"] = (
-            capo_medialive.types.h264_color_metadata.deserialize_json(
+            capo_medialive.types.h264_color_metadata._deserialize_json(
                 data["colorMetadata"]
             )
         )
@@ -455,7 +459,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_color_space_settings
 
         out["color_space_settings"] = (
-            capo_medialive.types.h264_color_space_settings.deserialize_json(
+            capo_medialive.types.h264_color_space_settings._deserialize_json(
                 data["colorSpaceSettings"]
             )
         )
@@ -463,7 +467,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_entropy_encoding
 
         out["entropy_encoding"] = (
-            capo_medialive.types.h264_entropy_encoding.deserialize_json(
+            capo_medialive.types.h264_entropy_encoding._deserialize_json(
                 data["entropyEncoding"]
             )
         )
@@ -471,27 +475,27 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_filter_settings
 
         out["filter_settings"] = (
-            capo_medialive.types.h264_filter_settings.deserialize_json(
+            capo_medialive.types.h264_filter_settings._deserialize_json(
                 data["filterSettings"]
             )
         )
     if data.get("fixedAfd") is not None:
         import capo_medialive.types.fixed_afd
 
-        out["fixed_afd"] = capo_medialive.types.fixed_afd.deserialize_json(
+        out["fixed_afd"] = capo_medialive.types.fixed_afd._deserialize_json(
             data["fixedAfd"]
         )
     if data.get("flickerAq") is not None:
         import capo_medialive.types.h264_flicker_aq
 
-        out["flicker_aq"] = capo_medialive.types.h264_flicker_aq.deserialize_json(
+        out["flicker_aq"] = capo_medialive.types.h264_flicker_aq._deserialize_json(
             data["flickerAq"]
         )
     if data.get("forceFieldPictures") is not None:
         import capo_medialive.types.h264_force_field_pictures
 
         out["force_field_pictures"] = (
-            capo_medialive.types.h264_force_field_pictures.deserialize_json(
+            capo_medialive.types.h264_force_field_pictures._deserialize_json(
                 data["forceFieldPictures"]
             )
         )
@@ -499,7 +503,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_framerate_control
 
         out["framerate_control"] = (
-            capo_medialive.types.h264_framerate_control.deserialize_json(
+            capo_medialive.types.h264_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -511,7 +515,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_gop_b_reference
 
         out["gop_b_reference"] = (
-            capo_medialive.types.h264_gop_b_reference.deserialize_json(
+            capo_medialive.types.h264_gop_b_reference._deserialize_json(
                 data["gopBReference"]
             )
         )
@@ -525,19 +529,19 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_gop_size_units
 
         out["gop_size_units"] = (
-            capo_medialive.types.h264_gop_size_units.deserialize_json(
+            capo_medialive.types.h264_gop_size_units._deserialize_json(
                 data["gopSizeUnits"]
             )
         )
     if data.get("level") is not None:
         import capo_medialive.types.h264_level
 
-        out["level"] = capo_medialive.types.h264_level.deserialize_json(data["level"])
+        out["level"] = capo_medialive.types.h264_level._deserialize_json(data["level"])
     if data.get("lookAheadRateControl") is not None:
         import capo_medialive.types.h264_look_ahead_rate_control
 
         out["look_ahead_rate_control"] = (
-            capo_medialive.types.h264_look_ahead_rate_control.deserialize_json(
+            capo_medialive.types.h264_look_ahead_rate_control._deserialize_json(
                 data["lookAheadRateControl"]
             )
         )
@@ -550,7 +554,7 @@ def deserialize_json(data: dict) -> H264Settings:
     if data.get("parControl") is not None:
         import capo_medialive.types.h264_par_control
 
-        out["par_control"] = capo_medialive.types.h264_par_control.deserialize_json(
+        out["par_control"] = capo_medialive.types.h264_par_control._deserialize_json(
             data["parControl"]
         )
     if data.get("parDenominator") is not None:
@@ -560,14 +564,16 @@ def deserialize_json(data: dict) -> H264Settings:
     if data.get("profile") is not None:
         import capo_medialive.types.h264_profile
 
-        out["profile"] = capo_medialive.types.h264_profile.deserialize_json(
+        out["profile"] = capo_medialive.types.h264_profile._deserialize_json(
             data["profile"]
         )
     if data.get("qualityLevel") is not None:
         import capo_medialive.types.h264_quality_level
 
-        out["quality_level"] = capo_medialive.types.h264_quality_level.deserialize_json(
-            data["qualityLevel"]
+        out["quality_level"] = (
+            capo_medialive.types.h264_quality_level._deserialize_json(
+                data["qualityLevel"]
+            )
         )
     if data.get("qvbrQualityLevel") is not None:
         out["qvbr_quality_level"] = data["qvbrQualityLevel"]
@@ -575,21 +581,21 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_medialive.types.h264_rate_control_mode.deserialize_json(
+            capo_medialive.types.h264_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )
     if data.get("scanType") is not None:
         import capo_medialive.types.h264_scan_type
 
-        out["scan_type"] = capo_medialive.types.h264_scan_type.deserialize_json(
+        out["scan_type"] = capo_medialive.types.h264_scan_type._deserialize_json(
             data["scanType"]
         )
     if data.get("sceneChangeDetect") is not None:
         import capo_medialive.types.h264_scene_change_detect
 
         out["scene_change_detect"] = (
-            capo_medialive.types.h264_scene_change_detect.deserialize_json(
+            capo_medialive.types.h264_scene_change_detect._deserialize_json(
                 data["sceneChangeDetect"]
             )
         )
@@ -600,34 +606,34 @@ def deserialize_json(data: dict) -> H264Settings:
     if data.get("spatialAq") is not None:
         import capo_medialive.types.h264_spatial_aq
 
-        out["spatial_aq"] = capo_medialive.types.h264_spatial_aq.deserialize_json(
+        out["spatial_aq"] = capo_medialive.types.h264_spatial_aq._deserialize_json(
             data["spatialAq"]
         )
     if data.get("subgopLength") is not None:
         import capo_medialive.types.h264_sub_gop_length
 
         out["subgop_length"] = (
-            capo_medialive.types.h264_sub_gop_length.deserialize_json(
+            capo_medialive.types.h264_sub_gop_length._deserialize_json(
                 data["subgopLength"]
             )
         )
     if data.get("syntax") is not None:
         import capo_medialive.types.h264_syntax
 
-        out["syntax"] = capo_medialive.types.h264_syntax.deserialize_json(
+        out["syntax"] = capo_medialive.types.h264_syntax._deserialize_json(
             data["syntax"]
         )
     if data.get("temporalAq") is not None:
         import capo_medialive.types.h264_temporal_aq
 
-        out["temporal_aq"] = capo_medialive.types.h264_temporal_aq.deserialize_json(
+        out["temporal_aq"] = capo_medialive.types.h264_temporal_aq._deserialize_json(
             data["temporalAq"]
         )
     if data.get("timecodeInsertion") is not None:
         import capo_medialive.types.h264_timecode_insertion_behavior
 
         out["timecode_insertion"] = (
-            capo_medialive.types.h264_timecode_insertion_behavior.deserialize_json(
+            capo_medialive.types.h264_timecode_insertion_behavior._deserialize_json(
                 data["timecodeInsertion"]
             )
         )
@@ -635,7 +641,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecode_burnin_settings"] = (
-            capo_medialive.types.timecode_burnin_settings.deserialize_json(
+            capo_medialive.types.timecode_burnin_settings._deserialize_json(
                 data["timecodeBurninSettings"]
             )
         )
@@ -647,7 +653,7 @@ def deserialize_json(data: dict) -> H264Settings:
         import capo_medialive.types.h264_allow_explicit_weighted_prediction
 
         out["allow_explicit_weighted_prediction"] = (
-            capo_medialive.types.h264_allow_explicit_weighted_prediction.deserialize_json(
+            capo_medialive.types.h264_allow_explicit_weighted_prediction._deserialize_json(
                 data["allowExplicitWeightedPrediction"]
             )
         )

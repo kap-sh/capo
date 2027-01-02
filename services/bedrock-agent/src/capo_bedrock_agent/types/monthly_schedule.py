@@ -14,22 +14,22 @@ class MonthlySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonthlySchedule) -> dict:
+def _serialize_json(value: MonthlySchedule) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.day_of_month
 
-    out["dayOfMonth"] = capo_bedrock_agent.types.day_of_month.serialize_json(
+    out["dayOfMonth"] = capo_bedrock_agent.types.day_of_month._serialize_json(
         value["day_of_month"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MonthlySchedule:
+def _deserialize_json(data: dict) -> MonthlySchedule:
     out: MonthlySchedule = {}  # type: ignore[typeddict-item]
     if data.get("dayOfMonth") is not None:
         import capo_bedrock_agent.types.day_of_month
 
-        out["day_of_month"] = capo_bedrock_agent.types.day_of_month.deserialize_json(
+        out["day_of_month"] = capo_bedrock_agent.types.day_of_month._deserialize_json(
             data["dayOfMonth"]
         )
     else:

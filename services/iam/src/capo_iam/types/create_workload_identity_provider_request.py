@@ -35,7 +35,7 @@ class CreateWorkloadIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateWorkloadIdentityProviderRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -46,7 +46,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Description", str(value["description"])))
     import capo_iam.types.workload_identity_provider_scheme_type
 
-    capo_iam.types.workload_identity_provider_scheme_type.serialize_query(
+    capo_iam.types.workload_identity_provider_scheme_type._serialize_query(
         value["scheme"], pairs, f"{key_prefix}Scheme"
     )
     if "workload_identity_domain" in value:
@@ -59,12 +59,12 @@ def serialize_query(
     if "resource_scope" in value:
         import capo_iam.types.workload_identity_provider_scope_type
 
-        capo_iam.types.workload_identity_provider_scope_type.serialize_query(
+        capo_iam.types.workload_identity_provider_scope_type._serialize_query(
             value["resource_scope"], pairs, f"{key_prefix}ResourceScope"
         )
     if "tags" in value:
         import capo_iam.types.tag_list_type
 
-        capo_iam.types.tag_list_type.serialize_query(
+        capo_iam.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

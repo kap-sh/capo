@@ -26,29 +26,29 @@ class CreateCodeSecurityScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeSecurityScanConfigurationRequest) -> dict:
+def _serialize_json(value: CreateCodeSecurityScanConfigurationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_inspector2.types.configuration_level
 
-    out["level"] = capo_inspector2.types.configuration_level.serialize_json(
+    out["level"] = capo_inspector2.types.configuration_level._serialize_json(
         value["level"]
     )
     import capo_inspector2.types.code_security_scan_configuration
 
     out["configuration"] = (
-        capo_inspector2.types.code_security_scan_configuration.serialize_json(
+        capo_inspector2.types.code_security_scan_configuration._serialize_json(
             value["configuration"]
         )
     )
     if "scope_settings" in value:
         import capo_inspector2.types.scope_settings
 
-        out["scopeSettings"] = capo_inspector2.types.scope_settings.serialize_json(
+        out["scopeSettings"] = capo_inspector2.types.scope_settings._serialize_json(
             value["scope_settings"]
         )
     if "tags" in value:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._serialize_json(value["tags"])
     return out

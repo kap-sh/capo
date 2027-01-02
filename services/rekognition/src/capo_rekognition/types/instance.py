@@ -22,13 +22,13 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Instance:
+def _deserialize_aws_json_1_1(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_rekognition.types.bounding_box
 
         out["bounding_box"] = (
-            capo_rekognition.types.bounding_box.deserialize_aws_json_1_1(
+            capo_rekognition.types.bounding_box._deserialize_aws_json_1_1(
                 data["BoundingBox"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
         import capo_rekognition.types.dominant_colors
 
         out["dominant_colors"] = (
-            capo_rekognition.types.dominant_colors.deserialize_aws_json_1_1(
+            capo_rekognition.types.dominant_colors._deserialize_aws_json_1_1(
                 data["DominantColors"]
             )
         )

@@ -11,5 +11,5 @@ ConfidenceLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConfidenceLevel:
+def _deserialize_json(data: str) -> ConfidenceLevel:
     return cast(ConfidenceLevel, data)

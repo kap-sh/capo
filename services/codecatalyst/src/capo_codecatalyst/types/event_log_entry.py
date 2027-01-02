@@ -50,7 +50,7 @@ class EventLogEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventLogEntry:
+def _deserialize_json(data: dict) -> EventLogEntry:
     out: EventLogEntry = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> EventLogEntry:
     if data.get("userIdentity") is not None:
         import capo_codecatalyst.types.user_identity
 
-        out["user_identity"] = capo_codecatalyst.types.user_identity.deserialize_json(
+        out["user_identity"] = capo_codecatalyst.types.user_identity._deserialize_json(
             data["userIdentity"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> EventLogEntry:
         import capo_codecatalyst.types.project_information
 
         out["project_information"] = (
-            capo_codecatalyst.types.project_information.deserialize_json(
+            capo_codecatalyst.types.project_information._deserialize_json(
                 data["projectInformation"]
             )
         )
@@ -107,14 +107,16 @@ def deserialize_json(data: dict) -> EventLogEntry:
     if data.get("requestPayload") is not None:
         import capo_codecatalyst.types.event_payload
 
-        out["request_payload"] = capo_codecatalyst.types.event_payload.deserialize_json(
-            data["requestPayload"]
+        out["request_payload"] = (
+            capo_codecatalyst.types.event_payload._deserialize_json(
+                data["requestPayload"]
+            )
         )
     if data.get("responsePayload") is not None:
         import capo_codecatalyst.types.event_payload
 
         out["response_payload"] = (
-            capo_codecatalyst.types.event_payload.deserialize_json(
+            capo_codecatalyst.types.event_payload._deserialize_json(
                 data["responsePayload"]
             )
         )

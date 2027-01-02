@@ -69,7 +69,7 @@ class ConformancePackDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
     out: ConformancePackDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:
         out["conformance_pack_name"] = data["ConformancePackName"]
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
         import capo_config_service.types.conformance_pack_input_parameters
 
         out["conformance_pack_input_parameters"] = (
-            capo_config_service.types.conformance_pack_input_parameters.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_input_parameters._deserialize_aws_json_1_1(
                 data["ConformancePackInputParameters"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
         import capo_config_service.types.date
 
         out["last_update_requested_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateRequestedTime"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
         import capo_config_service.types.template_ssm_document_details
 
         out["template_ssm_document_details"] = (
-            capo_config_service.types.template_ssm_document_details.deserialize_aws_json_1_1(
+            capo_config_service.types.template_ssm_document_details._deserialize_aws_json_1_1(
                 data["TemplateSSMDocumentDetails"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
         import capo_config_service.types.conformance_pack_type
 
         out["type"] = (
-            capo_config_service.types.conformance_pack_type.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
         import capo_config_service.types.conformance_pack_source
 
         out["source"] = (
-            capo_config_service.types.conformance_pack_source.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_source._deserialize_aws_json_1_1(
                 data["Source"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
         import capo_config_service.types.conformance_pack_scope
 
         out["scope"] = (
-            capo_config_service.types.conformance_pack_scope.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_scope._deserialize_aws_json_1_1(
                 data["Scope"]
             )
         )

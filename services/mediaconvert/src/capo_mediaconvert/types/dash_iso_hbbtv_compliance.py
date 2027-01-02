@@ -10,9 +10,9 @@ DashIsoHbbtvCompliance: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoHbbtvCompliance) -> str:
+def _serialize_json(value: DashIsoHbbtvCompliance) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoHbbtvCompliance:
+def _deserialize_json(data: str) -> DashIsoHbbtvCompliance:
     return cast(DashIsoHbbtvCompliance, data)

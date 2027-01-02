@@ -21,14 +21,14 @@ class EventDescriptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventDescriptionsMessage:
+def _deserialize_query(el: Element) -> EventDescriptionsMessage:
     out: EventDescriptionsMessage = {}  # type: ignore[typeddict-item]
     child_events = el.find("Events")
     if child_events is not None:
         import capo_elastic_beanstalk.types.event_description_list
 
         out["events"] = (
-            capo_elastic_beanstalk.types.event_description_list.deserialize_query(
+            capo_elastic_beanstalk.types.event_description_list._deserialize_query(
                 child_events
             )
         )

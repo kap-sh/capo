@@ -20,11 +20,11 @@ class ChatEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatEvent) -> dict:
+def _serialize_json(value: ChatEvent) -> dict:
     out: dict = {}
     import capo_connect.types.chat_event_type
 
-    out["Type"] = capo_connect.types.chat_event_type.serialize_json(value["type"])
+    out["Type"] = capo_connect.types.chat_event_type._serialize_json(value["type"])
     if "content_type" in value:
         out["ContentType"] = value["content_type"]
     if "content" in value:

@@ -11,12 +11,12 @@ ResourceShareAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceShareAssociationList:
+def _deserialize_json(data: list) -> ResourceShareAssociationList:
     import capo_ram.types.resource_share_association
 
     out: ResourceShareAssociationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ram.types.resource_share_association.deserialize_json(item))
+        out.append(capo_ram.types.resource_share_association._deserialize_json(item))
     return out

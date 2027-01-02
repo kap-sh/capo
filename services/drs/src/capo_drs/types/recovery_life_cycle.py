@@ -21,7 +21,7 @@ class RecoveryLifeCycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryLifeCycle:
+def _deserialize_json(data: dict) -> RecoveryLifeCycle:
     out: RecoveryLifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("apiCallDateTime") is not None:
         import datetime

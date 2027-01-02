@@ -17,7 +17,7 @@ class RescoreResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RescoreResultItem:
+def _deserialize_aws_json_1_0(data: dict) -> RescoreResultItem:
     out: RescoreResultItem = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:
         out["document_id"] = data["DocumentId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> RescoreResultItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RescoreResultItem:
+def _deserialize_cbor(data: dict) -> RescoreResultItem:
     out: RescoreResultItem = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:
         out["document_id"] = data["DocumentId"]

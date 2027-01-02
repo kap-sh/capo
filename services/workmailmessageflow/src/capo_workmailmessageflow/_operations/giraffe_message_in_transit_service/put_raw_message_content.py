@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidContentLocation":
-            raise capo_workmailmessageflow.errors.invalid_content_location.InvalidContentLocation.from_json(
+            raise capo_workmailmessageflow.errors.invalid_content_location.InvalidContentLocation._from_json(
                 data, message, response=response
             )
         case "MessageFrozen":
-            raise capo_workmailmessageflow.errors.message_frozen.MessageFrozen.from_json(
+            raise capo_workmailmessageflow.errors.message_frozen.MessageFrozen._from_json(
                 data, message, response=response
             )
         case "MessageRejected":
-            raise capo_workmailmessageflow.errors.message_rejected.MessageRejected.from_json(
+            raise capo_workmailmessageflow.errors.message_rejected.MessageRejected._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_workmailmessageflow.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_workmailmessageflow.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -117,7 +117,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_workmailmessageflow.types.put_raw_message_content_request.serialize_json(
+        capo_workmailmessageflow.types.put_raw_message_content_request._serialize_json(
             input_
         ),
         allow_nan=False,

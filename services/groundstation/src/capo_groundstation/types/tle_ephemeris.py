@@ -17,18 +17,18 @@ class TLEEphemeris(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TLEEphemeris) -> dict:
+def _serialize_json(value: TLEEphemeris) -> dict:
     out: dict = {}
     if "s3_object" in value:
         import capo_groundstation.types.s3_object
 
-        out["s3Object"] = capo_groundstation.types.s3_object.serialize_json(
+        out["s3Object"] = capo_groundstation.types.s3_object._serialize_json(
             value["s3_object"]
         )
     if "tle_data" in value:
         import capo_groundstation.types.tle_data_list
 
-        out["tleData"] = capo_groundstation.types.tle_data_list.serialize_json(
+        out["tleData"] = capo_groundstation.types.tle_data_list._serialize_json(
             value["tle_data"]
         )
     return out

@@ -13,10 +13,10 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_schemas.types.tags._deserialize_json(data["tags"])
     return out

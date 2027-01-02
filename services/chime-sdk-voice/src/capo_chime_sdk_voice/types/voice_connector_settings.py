@@ -14,14 +14,14 @@ class VoiceConnectorSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnectorSettings) -> dict:
+def _serialize_json(value: VoiceConnectorSettings) -> dict:
     out: dict = {}
     if "cdr_bucket" in value:
         out["CdrBucket"] = value["cdr_bucket"]
     return out
 
 
-def deserialize_json(data: dict) -> VoiceConnectorSettings:
+def _deserialize_json(data: dict) -> VoiceConnectorSettings:
     out: VoiceConnectorSettings = {}  # type: ignore[typeddict-item]
     if data.get("CdrBucket") is not None:
         out["cdr_bucket"] = data["CdrBucket"]

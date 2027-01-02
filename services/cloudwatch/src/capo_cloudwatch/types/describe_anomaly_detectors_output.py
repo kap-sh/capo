@@ -21,13 +21,13 @@ class DescribeAnomalyDetectorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAnomalyDetectorsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAnomalyDetectorsOutput:
     out: DescribeAnomalyDetectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectors") is not None:
         import capo_cloudwatch.types.anomaly_detectors
 
         out["anomaly_detectors"] = (
-            capo_cloudwatch.types.anomaly_detectors.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detectors._deserialize_aws_json_1_0(
                 data["AnomalyDetectors"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAnomalyDetectorsOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAnomalyDetectorsOutput:
+def _deserialize_query(el: Element) -> DescribeAnomalyDetectorsOutput:
     out: DescribeAnomalyDetectorsOutput = {}  # type: ignore[typeddict-item]
     child_anomaly_detectors = el.find("AnomalyDetectors")
     if child_anomaly_detectors is not None:
         import capo_cloudwatch.types.anomaly_detectors
 
         out["anomaly_detectors"] = (
-            capo_cloudwatch.types.anomaly_detectors.deserialize_query(
+            capo_cloudwatch.types.anomaly_detectors._deserialize_query(
                 child_anomaly_detectors
             )
         )
@@ -55,13 +55,13 @@ def deserialize_query(el: Element) -> DescribeAnomalyDetectorsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAnomalyDetectorsOutput:
+def _deserialize_cbor(data: dict) -> DescribeAnomalyDetectorsOutput:
     out: DescribeAnomalyDetectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectors") is not None:
         import capo_cloudwatch.types.anomaly_detectors
 
         out["anomaly_detectors"] = (
-            capo_cloudwatch.types.anomaly_detectors.deserialize_cbor(
+            capo_cloudwatch.types.anomaly_detectors._deserialize_cbor(
                 data["AnomalyDetectors"]
             )
         )

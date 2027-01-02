@@ -19,7 +19,7 @@ class ListStacksInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListStacksInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,6 +28,6 @@ def serialize_query(
     if "stack_status_filter" in value:
         import capo_cloudformation.types.stack_status_filter
 
-        capo_cloudformation.types.stack_status_filter.serialize_query(
+        capo_cloudformation.types.stack_status_filter._serialize_query(
             value["stack_status_filter"], pairs, f"{key_prefix}StackStatusFilter"
         )

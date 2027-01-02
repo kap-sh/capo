@@ -24,13 +24,13 @@ class ListDataQualityEvaluationConfigsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityEvaluationConfigsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDataQualityEvaluationConfigsRequest) -> dict:
     out: dict = {}
     if "level" in value:
         import capo_glue.types.data_quality_evaluation_config_level
 
         out["Level"] = (
-            capo_glue.types.data_quality_evaluation_config_level.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_level._serialize_aws_json_1_1(
                 value["level"]
             )
         )

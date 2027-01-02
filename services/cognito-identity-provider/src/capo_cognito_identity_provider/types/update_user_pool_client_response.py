@@ -16,26 +16,26 @@ class UpdateUserPoolClientResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateUserPoolClientResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateUserPoolClientResponse:
     out: UpdateUserPoolClientResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolClient") is not None:
         import capo_cognito_identity_provider.types.user_pool_client_type
 
         out["user_pool_client"] = (
-            capo_cognito_identity_provider.types.user_pool_client_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_client_type._deserialize_aws_json_1_1(
                 data["UserPoolClient"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserPoolClientResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserPoolClientResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_pool_client" in value:
         import capo_cognito_identity_provider.types.user_pool_client_type
 
         out["user_pool_client"] = (
-            capo_cognito_identity_provider.types.user_pool_client_type.redact_sensitive(
+            capo_cognito_identity_provider.types.user_pool_client_type._redact_sensitive(
                 value["user_pool_client"]
             )
         )

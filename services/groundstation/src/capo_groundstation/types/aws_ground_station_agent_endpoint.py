@@ -30,37 +30,37 @@ class AwsGroundStationAgentEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGroundStationAgentEndpoint) -> dict:
+def _serialize_json(value: AwsGroundStationAgentEndpoint) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_groundstation.types.connection_details
 
-    out["egressAddress"] = capo_groundstation.types.connection_details.serialize_json(
+    out["egressAddress"] = capo_groundstation.types.connection_details._serialize_json(
         value["egress_address"]
     )
     import capo_groundstation.types.ranged_connection_details
 
     out["ingressAddress"] = (
-        capo_groundstation.types.ranged_connection_details.serialize_json(
+        capo_groundstation.types.ranged_connection_details._serialize_json(
             value["ingress_address"]
         )
     )
     if "agent_status" in value:
         import capo_groundstation.types.agent_status
 
-        out["agentStatus"] = capo_groundstation.types.agent_status.serialize_json(
+        out["agentStatus"] = capo_groundstation.types.agent_status._serialize_json(
             value["agent_status"]
         )
     if "audit_results" in value:
         import capo_groundstation.types.audit_results
 
-        out["auditResults"] = capo_groundstation.types.audit_results.serialize_json(
+        out["auditResults"] = capo_groundstation.types.audit_results._serialize_json(
             value["audit_results"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsGroundStationAgentEndpoint:
+def _deserialize_json(data: dict) -> AwsGroundStationAgentEndpoint:
     out: AwsGroundStationAgentEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AwsGroundStationAgentEndpoint:
         import capo_groundstation.types.connection_details
 
         out["egress_address"] = (
-            capo_groundstation.types.connection_details.deserialize_json(
+            capo_groundstation.types.connection_details._deserialize_json(
                 data["egressAddress"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AwsGroundStationAgentEndpoint:
         import capo_groundstation.types.ranged_connection_details
 
         out["ingress_address"] = (
-            capo_groundstation.types.ranged_connection_details.deserialize_json(
+            capo_groundstation.types.ranged_connection_details._deserialize_json(
                 data["ingressAddress"]
             )
         )
@@ -93,13 +93,13 @@ def deserialize_json(data: dict) -> AwsGroundStationAgentEndpoint:
     if data.get("agentStatus") is not None:
         import capo_groundstation.types.agent_status
 
-        out["agent_status"] = capo_groundstation.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_groundstation.types.agent_status._deserialize_json(
             data["agentStatus"]
         )
     if data.get("auditResults") is not None:
         import capo_groundstation.types.audit_results
 
-        out["audit_results"] = capo_groundstation.types.audit_results.deserialize_json(
+        out["audit_results"] = capo_groundstation.types.audit_results._deserialize_json(
             data["auditResults"]
         )
     return out

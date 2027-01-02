@@ -87,7 +87,7 @@ class CertificateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
     out: CertificateSummary = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_acm.types.domain_list
 
         out["subject_alternative_name_summaries"] = (
-            capo_acm.types.domain_list.deserialize_aws_json_1_1(
+            capo_acm.types.domain_list._deserialize_aws_json_1_1(
                 data["SubjectAlternativeNameSummaries"]
             )
         )
@@ -108,32 +108,32 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
     if data.get("Status") is not None:
         import capo_acm.types.certificate_status
 
-        out["status"] = capo_acm.types.certificate_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.certificate_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_acm.types.certificate_type
 
-        out["type"] = capo_acm.types.certificate_type.deserialize_aws_json_1_1(
+        out["type"] = capo_acm.types.certificate_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("KeyAlgorithm") is not None:
         import capo_acm.types.key_algorithm
 
-        out["key_algorithm"] = capo_acm.types.key_algorithm.deserialize_aws_json_1_1(
+        out["key_algorithm"] = capo_acm.types.key_algorithm._deserialize_aws_json_1_1(
             data["KeyAlgorithm"]
         )
     if data.get("KeyUsages") is not None:
         import capo_acm.types.key_usage_names
 
-        out["key_usages"] = capo_acm.types.key_usage_names.deserialize_aws_json_1_1(
+        out["key_usages"] = capo_acm.types.key_usage_names._deserialize_aws_json_1_1(
             data["KeyUsages"]
         )
     if data.get("ExtendedKeyUsages") is not None:
         import capo_acm.types.extended_key_usage_names
 
         out["extended_key_usages"] = (
-            capo_acm.types.extended_key_usage_names.deserialize_aws_json_1_1(
+            capo_acm.types.extended_key_usage_names._deserialize_aws_json_1_1(
                 data["ExtendedKeyUsages"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_acm.types.certificate_export
 
         out["export_option"] = (
-            capo_acm.types.certificate_export.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_export._deserialize_aws_json_1_1(
                 data["ExportOption"]
             )
         )
@@ -153,51 +153,51 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_acm.types.renewal_eligibility
 
         out["renewal_eligibility"] = (
-            capo_acm.types.renewal_eligibility.deserialize_aws_json_1_1(
+            capo_acm.types.renewal_eligibility._deserialize_aws_json_1_1(
                 data["RenewalEligibility"]
             )
         )
     if data.get("NotBefore") is not None:
         import capo_acm.types.t_stamp
 
-        out["not_before"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["not_before"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["NotBefore"]
         )
     if data.get("NotAfter") is not None:
         import capo_acm.types.t_stamp
 
-        out["not_after"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["not_after"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["NotAfter"]
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types.t_stamp
 
-        out["created_at"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("IssuedAt") is not None:
         import capo_acm.types.t_stamp
 
-        out["issued_at"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["issued_at"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["IssuedAt"]
         )
     if data.get("ImportedAt") is not None:
         import capo_acm.types.t_stamp
 
-        out["imported_at"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["imported_at"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["ImportedAt"]
         )
     if data.get("RevokedAt") is not None:
         import capo_acm.types.t_stamp
 
-        out["revoked_at"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["revoked_at"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["RevokedAt"]
         )
     if data.get("ManagedBy") is not None:
         import capo_acm.types.certificate_managed_by
 
         out["managed_by"] = (
-            capo_acm.types.certificate_managed_by.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_managed_by._deserialize_aws_json_1_1(
                 data["ManagedBy"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_acm.types.certificate_key_pair_origin
 
         out["certificate_key_pair_origin"] = (
-            capo_acm.types.certificate_key_pair_origin.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_key_pair_origin._deserialize_aws_json_1_1(
                 data["CertificateKeyPairOrigin"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_acm.types.certificate_usage
 
         out["certificate_usage"] = (
-            capo_acm.types.certificate_usage.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_usage._deserialize_aws_json_1_1(
                 data["CertificateUsage"]
             )
         )
@@ -221,7 +221,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_acm.types.root_hierarchy_type
 
         out["root_hierarchy_type"] = (
-            capo_acm.types.root_hierarchy_type.deserialize_aws_json_1_1(
+            capo_acm.types.root_hierarchy_type._deserialize_aws_json_1_1(
                 data["RootHierarchyType"]
             )
         )

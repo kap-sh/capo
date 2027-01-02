@@ -48,7 +48,7 @@ class WorkspaceBundle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
     out: WorkspaceBundle = {}  # type: ignore[typeddict-item]
     if data.get("BundleId") is not None:
         out["bundle_id"] = data["BundleId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
         import capo_workspaces.types.root_storage
 
         out["root_storage"] = (
-            capo_workspaces.types.root_storage.deserialize_aws_json_1_1(
+            capo_workspaces.types.root_storage._deserialize_aws_json_1_1(
                 data["RootStorage"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
         import capo_workspaces.types.user_storage
 
         out["user_storage"] = (
-            capo_workspaces.types.user_storage.deserialize_aws_json_1_1(
+            capo_workspaces.types.user_storage._deserialize_aws_json_1_1(
                 data["UserStorage"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
         import capo_workspaces.types.compute_type
 
         out["compute_type"] = (
-            capo_workspaces.types.compute_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.compute_type._deserialize_aws_json_1_1(
                 data["ComputeType"]
             )
         )
@@ -88,35 +88,39 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
         import capo_workspaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["creation_time"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_bundle_state
 
         out["state"] = (
-            capo_workspaces.types.workspace_bundle_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_bundle_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
     if data.get("BundleType") is not None:
         import capo_workspaces.types.bundle_type
 
-        out["bundle_type"] = capo_workspaces.types.bundle_type.deserialize_aws_json_1_1(
-            data["BundleType"]
+        out["bundle_type"] = (
+            capo_workspaces.types.bundle_type._deserialize_aws_json_1_1(
+                data["BundleType"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceBundle:
+def _deserialize_cbor(data: dict) -> WorkspaceBundle:
     out: WorkspaceBundle = {}  # type: ignore[typeddict-item]
     if data.get("BundleId") is not None:
         out["bundle_id"] = data["BundleId"]
@@ -131,43 +135,43 @@ def deserialize_cbor(data: dict) -> WorkspaceBundle:
     if data.get("RootStorage") is not None:
         import capo_workspaces.types.root_storage
 
-        out["root_storage"] = capo_workspaces.types.root_storage.deserialize_cbor(
+        out["root_storage"] = capo_workspaces.types.root_storage._deserialize_cbor(
             data["RootStorage"]
         )
     if data.get("UserStorage") is not None:
         import capo_workspaces.types.user_storage
 
-        out["user_storage"] = capo_workspaces.types.user_storage.deserialize_cbor(
+        out["user_storage"] = capo_workspaces.types.user_storage._deserialize_cbor(
             data["UserStorage"]
         )
     if data.get("ComputeType") is not None:
         import capo_workspaces.types.compute_type
 
-        out["compute_type"] = capo_workspaces.types.compute_type.deserialize_cbor(
+        out["compute_type"] = capo_workspaces.types.compute_type._deserialize_cbor(
             data["ComputeType"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["last_updated_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["LastUpdatedTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["creation_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_bundle_state
 
-        out["state"] = capo_workspaces.types.workspace_bundle_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.workspace_bundle_state._deserialize_cbor(
             data["State"]
         )
     if data.get("BundleType") is not None:
         import capo_workspaces.types.bundle_type
 
-        out["bundle_type"] = capo_workspaces.types.bundle_type.deserialize_cbor(
+        out["bundle_type"] = capo_workspaces.types.bundle_type._deserialize_cbor(
             data["BundleType"]
         )
     return out

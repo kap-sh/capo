@@ -34,7 +34,7 @@ class TrainingPlanExtensionOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingPlanExtensionOffering:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingPlanExtensionOffering:
     out: TrainingPlanExtensionOffering = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanExtensionOfferingId") is not None:
         out["training_plan_extension_offering_id"] = data[
@@ -45,13 +45,13 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanExtensionOffering:
     if data.get("StartDate") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_date"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_date"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartDate"]
         )
     if data.get("EndDate") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_date"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_date"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndDate"]
         )
     if data.get("DurationHours") is not None:

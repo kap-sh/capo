@@ -9,10 +9,10 @@ InventoryItemList: TypeAlias = list["capo_ssm.types.inventory_item.InventoryItem
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryItemList) -> list:
+def _serialize_aws_json_1_1(value: InventoryItemList) -> list:
     import capo_ssm.types.inventory_item
 
     out: list = []
     for item in value:
-        out.append(capo_ssm.types.inventory_item.serialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.inventory_item._serialize_aws_json_1_1(item))
     return out

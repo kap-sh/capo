@@ -21,13 +21,15 @@ class TypedLinkAttributeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkAttributeRange) -> dict:
+def _serialize_json(value: TypedLinkAttributeRange) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         out["AttributeName"] = value["attribute_name"]
     import capo_clouddirectory.types.typed_attribute_value_range
 
-    out["Range"] = capo_clouddirectory.types.typed_attribute_value_range.serialize_json(
-        value["range"]
+    out["Range"] = (
+        capo_clouddirectory.types.typed_attribute_value_range._serialize_json(
+            value["range"]
+        )
     )
     return out

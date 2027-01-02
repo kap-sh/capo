@@ -11,7 +11,7 @@ AgentRuntimeEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentRuntimeEndpoints:
+def _deserialize_json(data: list) -> AgentRuntimeEndpoints:
     import capo_bedrock_agentcore_control.types.agent_runtime_endpoint
 
     out: AgentRuntimeEndpoints = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AgentRuntimeEndpoints:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoint.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoint._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentRuntimeEndpoints) -> list[Any]:
+def _redact_sensitive(value: AgentRuntimeEndpoints) -> list[Any]:
     import capo_bedrock_agentcore_control.types.agent_runtime_endpoint
 
     return [
-        capo_bedrock_agentcore_control.types.agent_runtime_endpoint.redact_sensitive(
+        capo_bedrock_agentcore_control.types.agent_runtime_endpoint._redact_sensitive(
             item
         )
         for item in value

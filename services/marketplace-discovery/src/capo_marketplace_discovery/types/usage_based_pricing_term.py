@@ -23,7 +23,7 @@ class UsageBasedPricingTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageBasedPricingTerm:
+def _deserialize_json(data: dict) -> UsageBasedPricingTerm:
     out: UsageBasedPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> UsageBasedPricingTerm:
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.term_type
 
-        out["type"] = capo_marketplace_discovery.types.term_type.deserialize_json(
+        out["type"] = capo_marketplace_discovery.types.term_type._deserialize_json(
             data["type"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> UsageBasedPricingTerm:
         import capo_marketplace_discovery.types.usage_based_rate_card_list
 
         out["rate_cards"] = (
-            capo_marketplace_discovery.types.usage_based_rate_card_list.deserialize_json(
+            capo_marketplace_discovery.types.usage_based_rate_card_list._deserialize_json(
                 data["rateCards"]
             )
         )

@@ -16,13 +16,13 @@ class EngagementDates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EngagementDates:
+def _deserialize_json(data: dict) -> EngagementDates:
     out: EngagementDates = {}  # type: ignore[typeddict-item]
     if data.get("startDate") is not None:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["start_date"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["startDate"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> EngagementDates:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["completion_date"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["completionDate"]
             )
         )

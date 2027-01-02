@@ -9,10 +9,10 @@ InsightStatuses: TypeAlias = list["capo_devops_guru.types.insight_status.Insight
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightStatuses) -> list:
+def _serialize_json(value: InsightStatuses) -> list:
     import capo_devops_guru.types.insight_status
 
     out: list = []
     for item in value:
-        out.append(capo_devops_guru.types.insight_status.serialize_json(item))
+        out.append(capo_devops_guru.types.insight_status._serialize_json(item))
     return out

@@ -17,9 +17,9 @@ Activity: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Activity) -> str:
+def _serialize_cbor(value: Activity) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Activity:
+def _deserialize_cbor(data: str) -> Activity:
     return cast(Activity, data)

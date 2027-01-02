@@ -23,13 +23,13 @@ class OktaOAuthConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OktaOAuthConfigurationOutput:
+def _deserialize_json(data: dict) -> OktaOAuthConfigurationOutput:
     out: OktaOAuthConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("oauthDiscovery") is not None:
         import capo_credentialbroker_control.types.o_auth_discovery
 
         out["oauth_discovery"] = (
-            capo_credentialbroker_control.types.o_auth_discovery.deserialize_json(
+            capo_credentialbroker_control.types.o_auth_discovery._deserialize_json(
                 data["oauthDiscovery"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> OktaOAuthConfigurationOutput:
         import capo_credentialbroker_control.types.client_authentication_configuration_output
 
         out["client_authentication_configuration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.client_authentication_configuration_output._deserialize_json(
                 data["clientAuthenticationConfiguration"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> OktaOAuthConfigurationOutput:
         import capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_output
 
         out["on_behalf_of_token_exchange_configuration"] = (
-            capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_output._deserialize_json(
                 data["onBehalfOfTokenExchangeConfiguration"]
             )
         )

@@ -11,7 +11,7 @@ InstanceSnapshotList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceSnapshotList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceSnapshotList:
     import capo_lightsail.types.instance_snapshot
 
     out: InstanceSnapshotList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstanceSnapshotList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.instance_snapshot.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.instance_snapshot._deserialize_aws_json_1_1(item)
         )
     return out

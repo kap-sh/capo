@@ -30,7 +30,7 @@ class IpamPoolCidr(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPoolCidr:
+def _deserialize_ec2_query(el: Element) -> IpamPoolCidr:
     out: IpamPoolCidr = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> IpamPoolCidr:
     if child_state is not None:
         import capo_ec2.types.ipam_pool_cidr_state
 
-        out["state"] = capo_ec2.types.ipam_pool_cidr_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.ipam_pool_cidr_state._deserialize_ec2_query(
             child_state
         )
     child_failure_reason = el.find("failureReason")
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> IpamPoolCidr:
         import capo_ec2.types.ipam_pool_cidr_failure_reason
 
         out["failure_reason"] = (
-            capo_ec2.types.ipam_pool_cidr_failure_reason.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_cidr_failure_reason._deserialize_ec2_query(
                 child_failure_reason
             )
         )

@@ -21,13 +21,13 @@ class ItemCollectionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ItemCollectionMetrics:
+def _deserialize_aws_json_1_0(data: dict) -> ItemCollectionMetrics:
     out: ItemCollectionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ItemCollectionKey") is not None:
         import capo_dynamodb.types.item_collection_key_attribute_map
 
         out["item_collection_key"] = (
-            capo_dynamodb.types.item_collection_key_attribute_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.item_collection_key_attribute_map._deserialize_aws_json_1_0(
                 data["ItemCollectionKey"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> ItemCollectionMetrics:
         import capo_dynamodb.types.item_collection_size_estimate_range
 
         out["size_estimate_range_gb"] = (
-            capo_dynamodb.types.item_collection_size_estimate_range.deserialize_aws_json_1_0(
+            capo_dynamodb.types.item_collection_size_estimate_range._deserialize_aws_json_1_0(
                 data["SizeEstimateRangeGB"]
             )
         )

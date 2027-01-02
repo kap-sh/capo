@@ -26,14 +26,14 @@ class ListInventoryEntriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInventoryEntriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInventoryEntriesRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["TypeName"] = value["type_name"]
     if "filters" in value:
         import capo_ssm.types.inventory_filter_list
 
-        out["Filters"] = capo_ssm.types.inventory_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.inventory_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "next_token" in value:

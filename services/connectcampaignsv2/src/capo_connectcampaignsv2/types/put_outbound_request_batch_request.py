@@ -17,25 +17,25 @@ class PutOutboundRequestBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutOutboundRequestBatchRequest) -> dict:
+def _serialize_json(value: PutOutboundRequestBatchRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.outbound_request_list
 
     out["outboundRequests"] = (
-        capo_connectcampaignsv2.types.outbound_request_list.serialize_json(
+        capo_connectcampaignsv2.types.outbound_request_list._serialize_json(
             value["outbound_requests"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutOutboundRequestBatchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutOutboundRequestBatchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outbound_requests" in value:
         import capo_connectcampaignsv2.types.outbound_request_list
 
         out["outbound_requests"] = (
-            capo_connectcampaignsv2.types.outbound_request_list.redact_sensitive(
+            capo_connectcampaignsv2.types.outbound_request_list._redact_sensitive(
                 value["outbound_requests"]
             )
         )

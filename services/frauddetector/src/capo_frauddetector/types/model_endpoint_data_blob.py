@@ -17,12 +17,12 @@ class ModelEndpointDataBlob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelEndpointDataBlob) -> dict:
+def _serialize_aws_json_1_1(value: ModelEndpointDataBlob) -> dict:
     out: dict = {}
     if "byte_buffer" in value:
         import capo_frauddetector.types.blob
 
-        out["byteBuffer"] = capo_frauddetector.types.blob.serialize_aws_json_1_1(
+        out["byteBuffer"] = capo_frauddetector.types.blob._serialize_aws_json_1_1(
             value["byte_buffer"]
         )
     if "content_type" in value:

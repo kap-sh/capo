@@ -35,7 +35,7 @@ class ConnectionFunctionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConnectionFunctionSummary:
+def _deserialize_xml(el: Element) -> ConnectionFunctionSummary:
     out: ConnectionFunctionSummary = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -52,7 +52,7 @@ def deserialize_xml(el: Element) -> ConnectionFunctionSummary:
         import capo_cloudfront.types.function_config
 
         out["connection_function_config"] = (
-            capo_cloudfront.types.function_config.deserialize_xml(
+            capo_cloudfront.types.function_config._deserialize_xml(
                 child_connection_function_config
             )
         )
@@ -74,7 +74,9 @@ def deserialize_xml(el: Element) -> ConnectionFunctionSummary:
     if child_stage is not None:
         import capo_cloudfront.types.function_stage
 
-        out["stage"] = capo_cloudfront.types.function_stage.deserialize_xml(child_stage)
+        out["stage"] = capo_cloudfront.types.function_stage._deserialize_xml(
+            child_stage
+        )
     else:
         import typing
 
@@ -85,7 +87,7 @@ def deserialize_xml(el: Element) -> ConnectionFunctionSummary:
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     else:
@@ -98,7 +100,7 @@ def deserialize_xml(el: Element) -> ConnectionFunctionSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:

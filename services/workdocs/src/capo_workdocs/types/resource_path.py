@@ -16,26 +16,26 @@ class ResourcePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourcePath:
+def _deserialize_json(data: dict) -> ResourcePath:
     out: ResourcePath = {}  # type: ignore[typeddict-item]
     if data.get("Components") is not None:
         import capo_workdocs.types.resource_path_component_list
 
         out["components"] = (
-            capo_workdocs.types.resource_path_component_list.deserialize_json(
+            capo_workdocs.types.resource_path_component_list._deserialize_json(
                 data["Components"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ResourcePath) -> dict[str, Any]:
+def _redact_sensitive(value: ResourcePath) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "components" in value:
         import capo_workdocs.types.resource_path_component_list
 
         out["components"] = (
-            capo_workdocs.types.resource_path_component_list.redact_sensitive(
+            capo_workdocs.types.resource_path_component_list._redact_sensitive(
                 value["components"]
             )
         )

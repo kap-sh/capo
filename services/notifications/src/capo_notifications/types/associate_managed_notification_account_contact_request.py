@@ -21,7 +21,7 @@ class AssociateManagedNotificationAccountContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateManagedNotificationAccountContactRequest) -> dict:
+def _serialize_json(value: AssociateManagedNotificationAccountContactRequest) -> dict:
     out: dict = {}
     out["managedNotificationConfigurationArn"] = value[
         "managed_notification_configuration_arn"

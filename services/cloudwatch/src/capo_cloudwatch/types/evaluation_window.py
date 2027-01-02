@@ -29,7 +29,7 @@ EvaluationWindow: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EvaluationWindow) -> dict:
+def _serialize_aws_json_1_0(value: EvaluationWindow) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationWindow: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: EvaluationWindow) -> dict:
         import capo_cloudwatch.types.wall_clock_window
 
         return {
-            "WallClockWindow": capo_cloudwatch.types.wall_clock_window.serialize_aws_json_1_0(
+            "WallClockWindow": capo_cloudwatch.types.wall_clock_window._serialize_aws_json_1_0(
                 value["WallClockWindow"]
             )
         }
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: EvaluationWindow) -> dict:
         import capo_cloudwatch.types.sliding_window
 
         return {
-            "SlidingWindow": capo_cloudwatch.types.sliding_window.serialize_aws_json_1_0(
+            "SlidingWindow": capo_cloudwatch.types.sliding_window._serialize_aws_json_1_0(
                 value["SlidingWindow"]
             )
         }
@@ -54,12 +54,12 @@ def serialize_aws_json_1_0(value: EvaluationWindow) -> dict:
         raise SerializationError("EvaluationWindow: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> EvaluationWindow:
+def _deserialize_aws_json_1_0(data: dict) -> EvaluationWindow:
     if data.get("WallClockWindow") is not None:
         import capo_cloudwatch.types.wall_clock_window
 
         return {
-            "WallClockWindow": capo_cloudwatch.types.wall_clock_window.deserialize_aws_json_1_0(
+            "WallClockWindow": capo_cloudwatch.types.wall_clock_window._deserialize_aws_json_1_0(
                 data["WallClockWindow"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluationWindow:
         import capo_cloudwatch.types.sliding_window
 
         return {
-            "SlidingWindow": capo_cloudwatch.types.sliding_window.deserialize_aws_json_1_0(
+            "SlidingWindow": capo_cloudwatch.types.sliding_window._deserialize_aws_json_1_0(
                 data["SlidingWindow"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluationWindow:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EvaluationWindow, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -91,26 +91,26 @@ def serialize_query(
     elif "WallClockWindow" in value:
         import capo_cloudwatch.types.wall_clock_window
 
-        capo_cloudwatch.types.wall_clock_window.serialize_query(
+        capo_cloudwatch.types.wall_clock_window._serialize_query(
             value["WallClockWindow"], pairs, f"{prefix}.WallClockWindow"
         )
     elif "SlidingWindow" in value:
         import capo_cloudwatch.types.sliding_window
 
-        capo_cloudwatch.types.sliding_window.serialize_query(
+        capo_cloudwatch.types.sliding_window._serialize_query(
             value["SlidingWindow"], pairs, f"{prefix}.SlidingWindow"
         )
     else:
         raise SerializationError("EvaluationWindow: no variant present")
 
 
-def deserialize_query(el: Element) -> EvaluationWindow:
+def _deserialize_query(el: Element) -> EvaluationWindow:
     for child in el:
         if child.tag == "WallClockWindow":
             import capo_cloudwatch.types.wall_clock_window
 
             return {
-                "WallClockWindow": capo_cloudwatch.types.wall_clock_window.deserialize_query(
+                "WallClockWindow": capo_cloudwatch.types.wall_clock_window._deserialize_query(
                     child
                 )
             }
@@ -118,7 +118,7 @@ def deserialize_query(el: Element) -> EvaluationWindow:
             import capo_cloudwatch.types.sliding_window
 
             return {
-                "SlidingWindow": capo_cloudwatch.types.sliding_window.deserialize_query(
+                "SlidingWindow": capo_cloudwatch.types.sliding_window._deserialize_query(
                     child
                 )
             }
@@ -128,7 +128,7 @@ def deserialize_query(el: Element) -> EvaluationWindow:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluationWindow) -> dict:
+def _serialize_cbor(value: EvaluationWindow) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationWindow: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -137,7 +137,7 @@ def serialize_cbor(value: EvaluationWindow) -> dict:
         import capo_cloudwatch.types.wall_clock_window
 
         return {
-            "WallClockWindow": capo_cloudwatch.types.wall_clock_window.serialize_cbor(
+            "WallClockWindow": capo_cloudwatch.types.wall_clock_window._serialize_cbor(
                 value["WallClockWindow"]
             )
         }
@@ -145,7 +145,7 @@ def serialize_cbor(value: EvaluationWindow) -> dict:
         import capo_cloudwatch.types.sliding_window
 
         return {
-            "SlidingWindow": capo_cloudwatch.types.sliding_window.serialize_cbor(
+            "SlidingWindow": capo_cloudwatch.types.sliding_window._serialize_cbor(
                 value["SlidingWindow"]
             )
         }
@@ -153,12 +153,12 @@ def serialize_cbor(value: EvaluationWindow) -> dict:
         raise SerializationError("EvaluationWindow: no variant present")
 
 
-def deserialize_cbor(data: dict) -> EvaluationWindow:
+def _deserialize_cbor(data: dict) -> EvaluationWindow:
     if data.get("WallClockWindow") is not None:
         import capo_cloudwatch.types.wall_clock_window
 
         return {
-            "WallClockWindow": capo_cloudwatch.types.wall_clock_window.deserialize_cbor(
+            "WallClockWindow": capo_cloudwatch.types.wall_clock_window._deserialize_cbor(
                 data["WallClockWindow"]
             )
         }
@@ -166,7 +166,7 @@ def deserialize_cbor(data: dict) -> EvaluationWindow:
         import capo_cloudwatch.types.sliding_window
 
         return {
-            "SlidingWindow": capo_cloudwatch.types.sliding_window.deserialize_cbor(
+            "SlidingWindow": capo_cloudwatch.types.sliding_window._deserialize_cbor(
                 data["SlidingWindow"]
             )
         }

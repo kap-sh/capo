@@ -30,13 +30,13 @@ class StartVariantImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartVariantImportRequest) -> dict:
+def _serialize_json(value: StartVariantImportRequest) -> dict:
     out: dict = {}
     out["destinationName"] = value["destination_name"]
     out["roleArn"] = value["role_arn"]
     import capo_omics.types.variant_import_item_sources
 
-    out["items"] = capo_omics.types.variant_import_item_sources.serialize_json(
+    out["items"] = capo_omics.types.variant_import_item_sources._serialize_json(
         value["items"]
     )
     if "run_left_normalization" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: StartVariantImportRequest) -> dict:
     if "annotation_fields" in value:
         import capo_omics.types.annotation_field_map
 
-        out["annotationFields"] = capo_omics.types.annotation_field_map.serialize_json(
+        out["annotationFields"] = capo_omics.types.annotation_field_map._serialize_json(
             value["annotation_fields"]
         )
     return out

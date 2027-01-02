@@ -11,25 +11,25 @@ DateTimeDefaultValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeDefaultValueList) -> list:
+def _serialize_json(value: DateTimeDefaultValueList) -> list:
     import capo_quicksight.types.sensitive_timestamp
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.sensitive_timestamp.serialize_json(item))
+        out.append(capo_quicksight.types.sensitive_timestamp._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DateTimeDefaultValueList:
+def _deserialize_json(data: list) -> DateTimeDefaultValueList:
     import capo_quicksight.types.sensitive_timestamp
 
     out: DateTimeDefaultValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.sensitive_timestamp.deserialize_json(item))
+        out.append(capo_quicksight.types.sensitive_timestamp._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: DateTimeDefaultValueList) -> list[Any]:
+def _redact_sensitive(value: DateTimeDefaultValueList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

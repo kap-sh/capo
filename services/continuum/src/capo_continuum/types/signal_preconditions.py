@@ -29,13 +29,13 @@ class SignalPreconditions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignalPreconditions:
+def _deserialize_json(data: dict) -> SignalPreconditions:
     out: SignalPreconditions = {}  # type: ignore[typeddict-item]
     if data.get("reachableFromAttacker") is not None:
         import capo_continuum.types.signal_precondition
 
         out["reachable_from_attacker"] = (
-            capo_continuum.types.signal_precondition.deserialize_json(
+            capo_continuum.types.signal_precondition._deserialize_json(
                 data["reachableFromAttacker"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SignalPreconditions:
         import capo_continuum.types.signal_precondition
 
         out["configuration_needed"] = (
-            capo_continuum.types.signal_precondition.deserialize_json(
+            capo_continuum.types.signal_precondition._deserialize_json(
                 data["configurationNeeded"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> SignalPreconditions:
         import capo_continuum.types.signal_access_precondition
 
         out["access_level"] = (
-            capo_continuum.types.signal_access_precondition.deserialize_json(
+            capo_continuum.types.signal_access_precondition._deserialize_json(
                 data["accessLevel"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SignalPreconditions:
         import capo_continuum.types.signal_precondition
 
         out["user_interaction_required"] = (
-            capo_continuum.types.signal_precondition.deserialize_json(
+            capo_continuum.types.signal_precondition._deserialize_json(
                 data["userInteractionRequired"]
             )
         )

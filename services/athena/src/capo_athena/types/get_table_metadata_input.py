@@ -22,6 +22,6 @@ class GetTableMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableMetadataInput) -> dict:
+def _serialize_json(value: GetTableMetadataInput) -> dict:
     out: dict = {}
     return out

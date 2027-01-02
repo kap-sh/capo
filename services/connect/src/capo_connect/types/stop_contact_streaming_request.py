@@ -20,7 +20,7 @@ class StopContactStreamingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopContactStreamingRequest) -> dict:
+def _serialize_json(value: StopContactStreamingRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]

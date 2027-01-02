@@ -101,7 +101,7 @@ class LaunchConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchConfiguration:
+def _deserialize_query(el: Element) -> LaunchConfiguration:
     out: LaunchConfiguration = {}  # type: ignore[typeddict-item]
     child_launch_configuration_name = el.find("LaunchConfigurationName")
     if child_launch_configuration_name is not None:
@@ -122,7 +122,7 @@ def deserialize_query(el: Element) -> LaunchConfiguration:
         import capo_auto_scaling.types.security_groups
 
         out["security_groups"] = (
-            capo_auto_scaling.types.security_groups.deserialize_query(
+            capo_auto_scaling.types.security_groups._deserialize_query(
                 child_security_groups
             )
         )
@@ -134,7 +134,7 @@ def deserialize_query(el: Element) -> LaunchConfiguration:
         import capo_auto_scaling.types.classic_link_vpc_security_groups
 
         out["classic_link_vpc_security_groups"] = (
-            capo_auto_scaling.types.classic_link_vpc_security_groups.deserialize_query(
+            capo_auto_scaling.types.classic_link_vpc_security_groups._deserialize_query(
                 child_classic_link_vpc_security_groups
             )
         )
@@ -155,7 +155,7 @@ def deserialize_query(el: Element) -> LaunchConfiguration:
         import capo_auto_scaling.types.block_device_mappings
 
         out["block_device_mappings"] = (
-            capo_auto_scaling.types.block_device_mappings.deserialize_query(
+            capo_auto_scaling.types.block_device_mappings._deserialize_query(
                 child_block_device_mappings
             )
         )
@@ -164,7 +164,7 @@ def deserialize_query(el: Element) -> LaunchConfiguration:
         import capo_auto_scaling.types.instance_monitoring
 
         out["instance_monitoring"] = (
-            capo_auto_scaling.types.instance_monitoring.deserialize_query(
+            capo_auto_scaling.types.instance_monitoring._deserialize_query(
                 child_instance_monitoring
             )
         )
@@ -178,7 +178,7 @@ def deserialize_query(el: Element) -> LaunchConfiguration:
     if child_created_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["created_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["created_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_created_time
         )
     child_ebs_optimized = el.find("EbsOptimized")
@@ -197,7 +197,7 @@ def deserialize_query(el: Element) -> LaunchConfiguration:
         import capo_auto_scaling.types.instance_metadata_options
 
         out["metadata_options"] = (
-            capo_auto_scaling.types.instance_metadata_options.deserialize_query(
+            capo_auto_scaling.types.instance_metadata_options._deserialize_query(
                 child_metadata_options
             )
         )

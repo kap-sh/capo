@@ -18,13 +18,13 @@ class MetricAttributionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricAttributionOutput) -> dict:
+def _serialize_aws_json_1_1(value: MetricAttributionOutput) -> dict:
     out: dict = {}
     if "s3_data_destination" in value:
         import capo_personalize.types.s3_data_config
 
         out["s3DataDestination"] = (
-            capo_personalize.types.s3_data_config.serialize_aws_json_1_1(
+            capo_personalize.types.s3_data_config._serialize_aws_json_1_1(
                 value["s3_data_destination"]
             )
         )
@@ -32,13 +32,13 @@ def serialize_aws_json_1_1(value: MetricAttributionOutput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricAttributionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> MetricAttributionOutput:
     out: MetricAttributionOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3DataDestination") is not None:
         import capo_personalize.types.s3_data_config
 
         out["s3_data_destination"] = (
-            capo_personalize.types.s3_data_config.deserialize_aws_json_1_1(
+            capo_personalize.types.s3_data_config._deserialize_aws_json_1_1(
                 data["s3DataDestination"]
             )
         )

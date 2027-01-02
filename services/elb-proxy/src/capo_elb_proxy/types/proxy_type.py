@@ -7,9 +7,9 @@ ProxyType: TypeAlias = Literal["envoy",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyType) -> str:
+def _serialize_cbor(value: ProxyType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ProxyType:
+def _deserialize_cbor(data: str) -> ProxyType:
     return cast(ProxyType, data)

@@ -34,7 +34,7 @@ class UpdateDeploymentStrategyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeploymentStrategyRequest) -> dict:
+def _serialize_json(value: UpdateDeploymentStrategyRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateDeploymentStrategyRequest) -> dict:
     if "growth_type" in value:
         import capo_appconfig.types.growth_type
 
-        out["GrowthType"] = capo_appconfig.types.growth_type.serialize_json(
+        out["GrowthType"] = capo_appconfig.types.growth_type._serialize_json(
             value["growth_type"]
         )
     return out

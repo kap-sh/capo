@@ -16,20 +16,20 @@ class RtpStandardSourceEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtpStandardSourceEndpointConfiguration) -> dict:
+def _serialize_json(value: RtpStandardSourceEndpointConfiguration) -> dict:
     out: dict = {}
     out["destinationIngestPort"] = value["destination_ingest_port"]
     import capo_mediaconnect.types.forward_error_correction_state
 
     out["forwardErrorCorrectionState"] = (
-        capo_mediaconnect.types.forward_error_correction_state.serialize_json(
+        capo_mediaconnect.types.forward_error_correction_state._serialize_json(
             value["forward_error_correction_state"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RtpStandardSourceEndpointConfiguration:
+def _deserialize_json(data: dict) -> RtpStandardSourceEndpointConfiguration:
     out: RtpStandardSourceEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationIngestPort") is not None:
         out["destination_ingest_port"] = data["destinationIngestPort"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RtpStandardSourceEndpointConfiguration:
         import capo_mediaconnect.types.forward_error_correction_state
 
         out["forward_error_correction_state"] = (
-            capo_mediaconnect.types.forward_error_correction_state.deserialize_json(
+            capo_mediaconnect.types.forward_error_correction_state._deserialize_json(
                 data["forwardErrorCorrectionState"]
             )
         )

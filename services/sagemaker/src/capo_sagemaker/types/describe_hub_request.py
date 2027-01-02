@@ -14,7 +14,7 @@ class DescribeHubRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHubRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeHubRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]

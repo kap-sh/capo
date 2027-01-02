@@ -14,6 +14,6 @@ class DescribePackagingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackagingGroupRequest) -> dict:
+def _serialize_json(value: DescribePackagingGroupRequest) -> dict:
     out: dict = {}
     return out

@@ -29,19 +29,19 @@ class BatchUpdateFindingsV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateFindingsV2Request) -> dict:
+def _serialize_json(value: BatchUpdateFindingsV2Request) -> dict:
     out: dict = {}
     if "metadata_uids" in value:
         import capo_securityhub.types.metadata_uid_list
 
-        out["MetadataUids"] = capo_securityhub.types.metadata_uid_list.serialize_json(
+        out["MetadataUids"] = capo_securityhub.types.metadata_uid_list._serialize_json(
             value["metadata_uids"]
         )
     if "finding_identifiers" in value:
         import capo_securityhub.types.ocsf_finding_identifier_list
 
         out["FindingIdentifiers"] = (
-            capo_securityhub.types.ocsf_finding_identifier_list.serialize_json(
+            capo_securityhub.types.ocsf_finding_identifier_list._serialize_json(
                 value["finding_identifiers"]
             )
         )

@@ -19,13 +19,13 @@ class ListBrokersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBrokersResponse:
+def _deserialize_json(data: dict) -> ListBrokersResponse:
     out: ListBrokersResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerSummaries") is not None:
         import capo_mq.types.__list_of_broker_summary
 
         out["broker_summaries"] = (
-            capo_mq.types.__list_of_broker_summary.deserialize_json(
+            capo_mq.types.__list_of_broker_summary._deserialize_json(
                 data["brokerSummaries"]
             )
         )

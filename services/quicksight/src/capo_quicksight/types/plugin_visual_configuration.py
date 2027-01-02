@@ -26,13 +26,13 @@ class PluginVisualConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualConfiguration) -> dict:
+def _serialize_json(value: PluginVisualConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.plugin_visual_field_wells
 
         out["FieldWells"] = (
-            capo_quicksight.types.plugin_visual_field_wells.serialize_json(
+            capo_quicksight.types.plugin_visual_field_wells._serialize_json(
                 value["field_wells"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: PluginVisualConfiguration) -> dict:
         import capo_quicksight.types.plugin_visual_options
 
         out["VisualOptions"] = (
-            capo_quicksight.types.plugin_visual_options.serialize_json(
+            capo_quicksight.types.plugin_visual_options._serialize_json(
                 value["visual_options"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: PluginVisualConfiguration) -> dict:
         import capo_quicksight.types.plugin_visual_sort_configuration
 
         out["SortConfiguration"] = (
-            capo_quicksight.types.plugin_visual_sort_configuration.serialize_json(
+            capo_quicksight.types.plugin_visual_sort_configuration._serialize_json(
                 value["sort_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PluginVisualConfiguration:
+def _deserialize_json(data: dict) -> PluginVisualConfiguration:
     out: PluginVisualConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.plugin_visual_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.plugin_visual_field_wells.deserialize_json(
+            capo_quicksight.types.plugin_visual_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PluginVisualConfiguration:
         import capo_quicksight.types.plugin_visual_options
 
         out["visual_options"] = (
-            capo_quicksight.types.plugin_visual_options.deserialize_json(
+            capo_quicksight.types.plugin_visual_options._deserialize_json(
                 data["VisualOptions"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> PluginVisualConfiguration:
         import capo_quicksight.types.plugin_visual_sort_configuration
 
         out["sort_configuration"] = (
-            capo_quicksight.types.plugin_visual_sort_configuration.deserialize_json(
+            capo_quicksight.types.plugin_visual_sort_configuration._deserialize_json(
                 data["SortConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PluginVisualConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PluginVisualConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.plugin_visual_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.plugin_visual_field_wells.redact_sensitive(
+            capo_quicksight.types.plugin_visual_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )

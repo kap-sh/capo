@@ -17,13 +17,13 @@ class ListExportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExportsResponse:
+def _deserialize_json(data: dict) -> ListExportsResponse:
     out: ListExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportSummaries") is not None:
         import capo_simpledbv2.types.export_summaries
 
         out["export_summaries"] = (
-            capo_simpledbv2.types.export_summaries.deserialize_json(
+            capo_simpledbv2.types.export_summaries._deserialize_json(
                 data["exportSummaries"]
             )
         )

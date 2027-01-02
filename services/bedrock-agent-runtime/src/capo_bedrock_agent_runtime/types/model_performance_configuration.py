@@ -16,13 +16,13 @@ class ModelPerformanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelPerformanceConfiguration) -> dict:
+def _serialize_json(value: ModelPerformanceConfiguration) -> dict:
     out: dict = {}
     if "performance_config" in value:
         import capo_bedrock_agent_runtime.types.performance_configuration
 
         out["performanceConfig"] = (
-            capo_bedrock_agent_runtime.types.performance_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.performance_configuration._serialize_json(
                 value["performance_config"]
             )
         )

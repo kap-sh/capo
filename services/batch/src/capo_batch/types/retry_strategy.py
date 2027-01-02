@@ -19,20 +19,20 @@ class RetryStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryStrategy) -> dict:
+def _serialize_json(value: RetryStrategy) -> dict:
     out: dict = {}
     if "attempts" in value:
         out["attempts"] = value["attempts"]
     if "evaluate_on_exit" in value:
         import capo_batch.types.evaluate_on_exit_list
 
-        out["evaluateOnExit"] = capo_batch.types.evaluate_on_exit_list.serialize_json(
+        out["evaluateOnExit"] = capo_batch.types.evaluate_on_exit_list._serialize_json(
             value["evaluate_on_exit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RetryStrategy:
+def _deserialize_json(data: dict) -> RetryStrategy:
     out: RetryStrategy = {}  # type: ignore[typeddict-item]
     if data.get("attempts") is not None:
         out["attempts"] = data["attempts"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RetryStrategy:
         import capo_batch.types.evaluate_on_exit_list
 
         out["evaluate_on_exit"] = (
-            capo_batch.types.evaluate_on_exit_list.deserialize_json(
+            capo_batch.types.evaluate_on_exit_list._deserialize_json(
                 data["evaluateOnExit"]
             )
         )

@@ -16,14 +16,14 @@ class EsamSignalProcessingNotification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EsamSignalProcessingNotification) -> dict:
+def _serialize_json(value: EsamSignalProcessingNotification) -> dict:
     out: dict = {}
     if "scc_xml" in value:
         out["sccXml"] = value["scc_xml"]
     return out
 
 
-def deserialize_json(data: dict) -> EsamSignalProcessingNotification:
+def _deserialize_json(data: dict) -> EsamSignalProcessingNotification:
     out: EsamSignalProcessingNotification = {}  # type: ignore[typeddict-item]
     if data.get("sccXml") is not None:
         out["scc_xml"] = data["sccXml"]

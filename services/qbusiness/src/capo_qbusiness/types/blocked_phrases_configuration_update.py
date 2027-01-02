@@ -25,13 +25,13 @@ class BlockedPhrasesConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockedPhrasesConfigurationUpdate) -> dict:
+def _serialize_json(value: BlockedPhrasesConfigurationUpdate) -> dict:
     out: dict = {}
     if "blocked_phrases_to_create_or_update" in value:
         import capo_qbusiness.types.blocked_phrases
 
         out["blockedPhrasesToCreateOrUpdate"] = (
-            capo_qbusiness.types.blocked_phrases.serialize_json(
+            capo_qbusiness.types.blocked_phrases._serialize_json(
                 value["blocked_phrases_to_create_or_update"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: BlockedPhrasesConfigurationUpdate) -> dict:
         import capo_qbusiness.types.blocked_phrases
 
         out["blockedPhrasesToDelete"] = (
-            capo_qbusiness.types.blocked_phrases.serialize_json(
+            capo_qbusiness.types.blocked_phrases._serialize_json(
                 value["blocked_phrases_to_delete"]
             )
         )

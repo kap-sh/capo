@@ -35,7 +35,7 @@ class UpdateChimeWebhookConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChimeWebhookConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateChimeWebhookConfigurationRequest) -> dict:
     out: dict = {}
     out["ChatConfigurationArn"] = value["chat_configuration_arn"]
     if "webhook_description" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateChimeWebhookConfigurationRequest) -> dict:
     if "sns_topic_arns" in value:
         import capo_chatbot.types.sns_topic_arn_list
 
-        out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list.serialize_json(
+        out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list._serialize_json(
             value["sns_topic_arns"]
         )
     if "iam_role_arn" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateChimeWebhookConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateChimeWebhookConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateChimeWebhookConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_description" in value:
         out["webhook_description"] = "*** Sensitive Data Redacted ***"

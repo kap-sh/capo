@@ -17,7 +17,7 @@ class TagValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagValue) -> dict:
+def _serialize_json(value: TagValue) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]

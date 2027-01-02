@@ -31,7 +31,7 @@ class UserAuthConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UserAuthConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -42,7 +42,7 @@ def serialize_query(
     if "auth_scheme" in value:
         import capo_rds.types.auth_scheme
 
-        capo_rds.types.auth_scheme.serialize_query(
+        capo_rds.types.auth_scheme._serialize_query(
             value["auth_scheme"], pairs, f"{key_prefix}AuthScheme"
         )
     if "secret_arn" in value:
@@ -50,13 +50,13 @@ def serialize_query(
     if "iam_auth" in value:
         import capo_rds.types.iam_auth_mode
 
-        capo_rds.types.iam_auth_mode.serialize_query(
+        capo_rds.types.iam_auth_mode._serialize_query(
             value["iam_auth"], pairs, f"{key_prefix}IAMAuth"
         )
     if "client_password_auth_type" in value:
         import capo_rds.types.client_password_auth_type
 
-        capo_rds.types.client_password_auth_type.serialize_query(
+        capo_rds.types.client_password_auth_type._serialize_query(
             value["client_password_auth_type"],
             pairs,
             f"{key_prefix}ClientPasswordAuthType",

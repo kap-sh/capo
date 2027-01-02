@@ -22,12 +22,12 @@ class PutAssetModelInterfaceRelationshipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAssetModelInterfaceRelationshipRequest) -> dict:
+def _serialize_json(value: PutAssetModelInterfaceRelationshipRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.property_mapping_configuration
 
     out["propertyMappingConfiguration"] = (
-        capo_iotsitewise.types.property_mapping_configuration.serialize_json(
+        capo_iotsitewise.types.property_mapping_configuration._serialize_json(
             value["property_mapping_configuration"]
         )
     )

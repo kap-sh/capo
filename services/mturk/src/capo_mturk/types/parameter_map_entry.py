@@ -17,27 +17,27 @@ class ParameterMapEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterMapEntry) -> dict:
+def _serialize_aws_json_1_1(value: ParameterMapEntry) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
     if "values" in value:
         import capo_mturk.types.string_list
 
-        out["Values"] = capo_mturk.types.string_list.serialize_aws_json_1_1(
+        out["Values"] = capo_mturk.types.string_list._serialize_aws_json_1_1(
             value["values"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParameterMapEntry:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterMapEntry:
     out: ParameterMapEntry = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
     if data.get("Values") is not None:
         import capo_mturk.types.string_list
 
-        out["values"] = capo_mturk.types.string_list.deserialize_aws_json_1_1(
+        out["values"] = capo_mturk.types.string_list._deserialize_aws_json_1_1(
             data["Values"]
         )
     return out

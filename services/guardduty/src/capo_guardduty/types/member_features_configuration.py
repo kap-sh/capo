@@ -22,23 +22,23 @@ class MemberFeaturesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberFeaturesConfiguration) -> dict:
+def _serialize_json(value: MemberFeaturesConfiguration) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_guardduty.types.org_feature
 
-        out["name"] = capo_guardduty.types.org_feature.serialize_json(value["name"])
+        out["name"] = capo_guardduty.types.org_feature._serialize_json(value["name"])
     if "status" in value:
         import capo_guardduty.types.feature_status
 
-        out["status"] = capo_guardduty.types.feature_status.serialize_json(
+        out["status"] = capo_guardduty.types.feature_status._serialize_json(
             value["status"]
         )
     if "additional_configuration" in value:
         import capo_guardduty.types.member_additional_configurations
 
         out["additionalConfiguration"] = (
-            capo_guardduty.types.member_additional_configurations.serialize_json(
+            capo_guardduty.types.member_additional_configurations._serialize_json(
                 value["additional_configuration"]
             )
         )

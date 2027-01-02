@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidOperationException":
-            raise capo_cloudformation.errors.invalid_operation_exception.InvalidOperationException.from_query(
+            raise capo_cloudformation.errors.invalid_operation_exception.InvalidOperationException._from_query(
                 error_el, message, response=response
             )
         case "OperationNotFoundException":
-            raise capo_cloudformation.errors.operation_not_found_exception.OperationNotFoundException.from_query(
+            raise capo_cloudformation.errors.operation_not_found_exception.OperationNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "StackSetNotFoundException":
-            raise capo_cloudformation.errors.stack_set_not_found_exception.StackSetNotFoundException.from_query(
+            raise capo_cloudformation.errors.stack_set_not_found_exception.StackSetNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "StopStackSetOperation"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.stop_stack_set_operation_input.serialize_query(
+    capo_cloudformation.types.stop_stack_set_operation_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

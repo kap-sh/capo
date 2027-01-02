@@ -19,13 +19,13 @@ class DescribeFlowLogsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFlowLogsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeFlowLogsResult:
     out: DescribeFlowLogsResult = {}  # type: ignore[typeddict-item]
     child_flow_logs = el.find("flowLogSet")
     if child_flow_logs is not None:
         import capo_ec2.types.flow_log_set
 
-        out["flow_logs"] = capo_ec2.types.flow_log_set.deserialize_ec2_query(
+        out["flow_logs"] = capo_ec2.types.flow_log_set._deserialize_ec2_query(
             child_flow_logs
         )
     child_next_token = el.find("nextToken")

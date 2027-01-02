@@ -22,12 +22,12 @@ class UpdateAgentInsightRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentInsightRequest) -> dict:
+def _serialize_json(value: UpdateAgentInsightRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.agent_insight_archive_status
 
     out["archiveStatus"] = (
-        capo_bedrock_agentcore.types.agent_insight_archive_status.serialize_json(
+        capo_bedrock_agentcore.types.agent_insight_archive_status._serialize_json(
             value["archive_status"]
         )
     )

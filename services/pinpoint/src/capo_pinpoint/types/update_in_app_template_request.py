@@ -23,13 +23,13 @@ class UpdateInAppTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInAppTemplateRequest) -> dict:
+def _serialize_json(value: UpdateInAppTemplateRequest) -> dict:
     out: dict = {}
     if "in_app_template_request" in value:
         import capo_pinpoint.types.in_app_template_request
 
         out["InAppTemplateRequest"] = (
-            capo_pinpoint.types.in_app_template_request.serialize_json(
+            capo_pinpoint.types.in_app_template_request._serialize_json(
                 value["in_app_template_request"]
             )
         )

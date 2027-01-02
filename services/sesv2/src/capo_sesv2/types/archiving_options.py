@@ -14,14 +14,14 @@ class ArchivingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchivingOptions) -> dict:
+def _serialize_json(value: ArchivingOptions) -> dict:
     out: dict = {}
     if "archive_arn" in value:
         out["ArchiveArn"] = value["archive_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ArchivingOptions:
+def _deserialize_json(data: dict) -> ArchivingOptions:
     out: ArchivingOptions = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveArn") is not None:
         out["archive_arn"] = data["ArchiveArn"]

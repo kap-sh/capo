@@ -6,5 +6,5 @@ SageMakerModelResponseMimeTypeList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SageMakerModelResponseMimeTypeList:
+def _deserialize_json(data: list) -> SageMakerModelResponseMimeTypeList:
     return [item for item in data if item is not None]

@@ -76,7 +76,7 @@ class ImportTableDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
     out: ImportTableDescription = {}  # type: ignore[typeddict-item]
     if data.get("ImportArn") is not None:
         out["import_arn"] = data["ImportArn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
         import capo_dynamodb.types.import_status
 
         out["import_status"] = (
-            capo_dynamodb.types.import_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.import_status._deserialize_aws_json_1_0(
                 data["ImportStatus"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
         import capo_dynamodb.types.s3_bucket_source
 
         out["s3_bucket_source"] = (
-            capo_dynamodb.types.s3_bucket_source.deserialize_aws_json_1_0(
+            capo_dynamodb.types.s3_bucket_source._deserialize_aws_json_1_0(
                 data["S3BucketSource"]
             )
         )
@@ -111,14 +111,16 @@ def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
     if data.get("InputFormat") is not None:
         import capo_dynamodb.types.input_format
 
-        out["input_format"] = capo_dynamodb.types.input_format.deserialize_aws_json_1_0(
-            data["InputFormat"]
+        out["input_format"] = (
+            capo_dynamodb.types.input_format._deserialize_aws_json_1_0(
+                data["InputFormat"]
+            )
         )
     if data.get("InputFormatOptions") is not None:
         import capo_dynamodb.types.input_format_options
 
         out["input_format_options"] = (
-            capo_dynamodb.types.input_format_options.deserialize_aws_json_1_0(
+            capo_dynamodb.types.input_format_options._deserialize_aws_json_1_0(
                 data["InputFormatOptions"]
             )
         )
@@ -126,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
         import capo_dynamodb.types.input_compression_type
 
         out["input_compression_type"] = (
-            capo_dynamodb.types.input_compression_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.input_compression_type._deserialize_aws_json_1_0(
                 data["InputCompressionType"]
             )
         )
@@ -134,7 +136,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
         import capo_dynamodb.types.table_creation_parameters
 
         out["table_creation_parameters"] = (
-            capo_dynamodb.types.table_creation_parameters.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_creation_parameters._deserialize_aws_json_1_0(
                 data["TableCreationParameters"]
             )
         )
@@ -142,14 +144,14 @@ def deserialize_aws_json_1_0(data: dict) -> ImportTableDescription:
         import capo_dynamodb.types.import_start_time
 
         out["start_time"] = (
-            capo_dynamodb.types.import_start_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.import_start_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_dynamodb.types.import_end_time
 
-        out["end_time"] = capo_dynamodb.types.import_end_time.deserialize_aws_json_1_0(
+        out["end_time"] = capo_dynamodb.types.import_end_time._deserialize_aws_json_1_0(
             data["EndTime"]
         )
     if data.get("ProcessedSizeBytes") is not None:

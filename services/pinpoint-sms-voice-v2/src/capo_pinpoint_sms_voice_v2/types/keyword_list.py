@@ -9,5 +9,5 @@ KeywordList: TypeAlias = list["capo_pinpoint_sms_voice_v2.types.keyword.Keyword"
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeywordList) -> list:
+def _serialize_aws_json_1_0(value: KeywordList) -> list:
     return list(value)

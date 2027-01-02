@@ -39,7 +39,7 @@ class Site(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Site:
+def _deserialize_json(data: dict) -> Site:
     out: Site = {}  # type: ignore[typeddict-item]
     if data.get("SiteId") is not None:
         out["site_id"] = data["SiteId"]
@@ -52,29 +52,29 @@ def deserialize_json(data: dict) -> Site:
     if data.get("Location") is not None:
         import capo_networkmanager.types.location
 
-        out["location"] = capo_networkmanager.types.location.deserialize_json(
+        out["location"] = capo_networkmanager.types.location._deserialize_json(
             data["Location"]
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.site_state
 
-        out["state"] = capo_networkmanager.types.site_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.site_state._deserialize_json(
             data["State"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: Site) -> dict[str, Any]:
+def _redact_sensitive(value: Site) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "location" in value:
         out["location"] = "*** Sensitive Data Redacted ***"

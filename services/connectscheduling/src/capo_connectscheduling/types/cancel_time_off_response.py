@@ -8,6 +8,6 @@ class CancelTimeOffResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelTimeOffResponse:
+def _deserialize_json(data: dict) -> CancelTimeOffResponse:
     out: CancelTimeOffResponse = {}  # type: ignore[typeddict-item]
     return out

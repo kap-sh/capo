@@ -16,26 +16,26 @@ class ClusterMarker(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterMarker) -> dict:
+def _serialize_json(value: ClusterMarker) -> dict:
     out: dict = {}
     if "simple_cluster_marker" in value:
         import capo_quicksight.types.simple_cluster_marker
 
         out["SimpleClusterMarker"] = (
-            capo_quicksight.types.simple_cluster_marker.serialize_json(
+            capo_quicksight.types.simple_cluster_marker._serialize_json(
                 value["simple_cluster_marker"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClusterMarker:
+def _deserialize_json(data: dict) -> ClusterMarker:
     out: ClusterMarker = {}  # type: ignore[typeddict-item]
     if data.get("SimpleClusterMarker") is not None:
         import capo_quicksight.types.simple_cluster_marker
 
         out["simple_cluster_marker"] = (
-            capo_quicksight.types.simple_cluster_marker.deserialize_json(
+            capo_quicksight.types.simple_cluster_marker._deserialize_json(
                 data["SimpleClusterMarker"]
             )
         )

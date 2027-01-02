@@ -20,7 +20,7 @@ class CheckSubdomainAvailabilityResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CheckSubdomainAvailabilityResult:
+def _deserialize_aws_json_1_1(data: dict) -> CheckSubdomainAvailabilityResult:
     out: CheckSubdomainAvailabilityResult = {}  # type: ignore[typeddict-item]
     if data.get("available") is not None:
         out["available"] = data["available"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> CheckSubdomainAvailabilityResult:
         import capo_lightsail.types.iso_date
 
         out["reservation_expires_at"] = (
-            capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+            capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
                 data["reservationExpiresAt"]
             )
         )

@@ -17,13 +17,13 @@ class EntitlementReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntitlementReason:
+def _deserialize_json(data: dict) -> EntitlementReason:
     out: EntitlementReason = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_appmonetization.types.entitlement_reason_category
 
         out["category"] = (
-            capo_appmonetization.types.entitlement_reason_category.deserialize_json(
+            capo_appmonetization.types.entitlement_reason_category._deserialize_json(
                 data["category"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> EntitlementReason:
         import capo_appmonetization.types.entitlement_reason_code
 
         out["code"] = (
-            capo_appmonetization.types.entitlement_reason_code.deserialize_json(
+            capo_appmonetization.types.entitlement_reason_code._deserialize_json(
                 data["code"]
             )
         )

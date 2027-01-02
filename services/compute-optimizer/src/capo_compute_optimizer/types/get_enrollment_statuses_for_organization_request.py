@@ -22,13 +22,13 @@ class GetEnrollmentStatusesForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnrollmentStatusesForOrganizationRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetEnrollmentStatusesForOrganizationRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_compute_optimizer.types.enrollment_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.enrollment_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.enrollment_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -40,13 +40,15 @@ def serialize_aws_json_1_0(value: GetEnrollmentStatusesForOrganizationRequest) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnrollmentStatusesForOrganizationRequest) -> dict:
+def _serialize_cbor(value: GetEnrollmentStatusesForOrganizationRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_compute_optimizer.types.enrollment_filters
 
-        out["filters"] = capo_compute_optimizer.types.enrollment_filters.serialize_cbor(
-            value["filters"]
+        out["filters"] = (
+            capo_compute_optimizer.types.enrollment_filters._serialize_cbor(
+                value["filters"]
+            )
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

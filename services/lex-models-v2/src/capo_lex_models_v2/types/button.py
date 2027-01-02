@@ -17,14 +17,14 @@ class Button(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Button) -> dict:
+def _serialize_json(value: Button) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> Button:
+def _deserialize_json(data: dict) -> Button:
     out: Button = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

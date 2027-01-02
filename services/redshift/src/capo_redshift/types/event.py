@@ -33,7 +33,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Event:
+def _deserialize_query(el: Element) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     child_source_identifier = el.find("SourceIdentifier")
     if child_source_identifier is not None:
@@ -42,7 +42,7 @@ def deserialize_query(el: Element) -> Event:
     if child_source_type is not None:
         import capo_redshift.types.source_type
 
-        out["source_type"] = capo_redshift.types.source_type.deserialize_query(
+        out["source_type"] = capo_redshift.types.source_type._deserialize_query(
             child_source_type
         )
     child_message = el.find("Message")
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> Event:
         import capo_redshift.types.event_categories_list
 
         out["event_categories"] = (
-            capo_redshift.types.event_categories_list.deserialize_query(
+            capo_redshift.types.event_categories_list._deserialize_query(
                 child_event_categories
             )
         )
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> Event:
     if child_date is not None:
         import capo_redshift.types.t_stamp
 
-        out["date"] = capo_redshift.types.t_stamp.deserialize_query(child_date)
+        out["date"] = capo_redshift.types.t_stamp._deserialize_query(child_date)
     child_event_id = el.find("EventId")
     if child_event_id is not None:
         out["event_id"] = str(child_event_id.text or "")

@@ -25,7 +25,7 @@ class S3OnDeviceServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3OnDeviceServiceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3OnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     if "storage_limit" in value:
         out["StorageLimit"] = (
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: S3OnDeviceServiceConfiguration) -> dict:
     if "storage_unit" in value:
         import capo_snowball.types.storage_unit
 
-        out["StorageUnit"] = capo_snowball.types.storage_unit.serialize_aws_json_1_1(
+        out["StorageUnit"] = capo_snowball.types.storage_unit._serialize_aws_json_1_1(
             value["storage_unit"]
         )
     if "service_size" in value:
@@ -50,15 +50,17 @@ def serialize_aws_json_1_1(value: S3OnDeviceServiceConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3OnDeviceServiceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3OnDeviceServiceConfiguration:
     out: S3OnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StorageLimit") is not None:
         out["storage_limit"] = float(data["StorageLimit"])
     if data.get("StorageUnit") is not None:
         import capo_snowball.types.storage_unit
 
-        out["storage_unit"] = capo_snowball.types.storage_unit.deserialize_aws_json_1_1(
-            data["StorageUnit"]
+        out["storage_unit"] = (
+            capo_snowball.types.storage_unit._deserialize_aws_json_1_1(
+                data["StorageUnit"]
+            )
         )
     if data.get("ServiceSize") is not None:
         out["service_size"] = data["ServiceSize"]
@@ -68,14 +70,14 @@ def deserialize_aws_json_1_1(data: dict) -> S3OnDeviceServiceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3OnDeviceServiceConfiguration) -> dict:
+def _serialize_cbor(value: S3OnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     if "storage_limit" in value:
         out["StorageLimit"] = value["storage_limit"]
     if "storage_unit" in value:
         import capo_snowball.types.storage_unit
 
-        out["StorageUnit"] = capo_snowball.types.storage_unit.serialize_cbor(
+        out["StorageUnit"] = capo_snowball.types.storage_unit._serialize_cbor(
             value["storage_unit"]
         )
     if "service_size" in value:
@@ -85,14 +87,14 @@ def serialize_cbor(value: S3OnDeviceServiceConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> S3OnDeviceServiceConfiguration:
+def _deserialize_cbor(data: dict) -> S3OnDeviceServiceConfiguration:
     out: S3OnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StorageLimit") is not None:
         out["storage_limit"] = float(data["StorageLimit"])
     if data.get("StorageUnit") is not None:
         import capo_snowball.types.storage_unit
 
-        out["storage_unit"] = capo_snowball.types.storage_unit.deserialize_cbor(
+        out["storage_unit"] = capo_snowball.types.storage_unit._deserialize_cbor(
             data["StorageUnit"]
         )
     if data.get("ServiceSize") is not None:

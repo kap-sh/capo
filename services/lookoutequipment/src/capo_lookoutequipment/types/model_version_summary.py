@@ -41,7 +41,7 @@ class ModelVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
     out: ModelVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["created_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
         import capo_lookoutequipment.types.model_version_status
 
         out["status"] = (
-            capo_lookoutequipment.types.model_version_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_version_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
         import capo_lookoutequipment.types.model_version_source_type
 
         out["source_type"] = (
-            capo_lookoutequipment.types.model_version_source_type.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_version_source_type._deserialize_aws_json_1_0(
                 data["SourceType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
         import capo_lookoutequipment.types.model_quality
 
         out["model_quality"] = (
-            capo_lookoutequipment.types.model_quality.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_quality._deserialize_aws_json_1_0(
                 data["ModelQuality"]
             )
         )

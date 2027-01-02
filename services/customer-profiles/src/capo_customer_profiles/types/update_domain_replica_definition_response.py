@@ -18,13 +18,13 @@ class UpdateDomainReplicaDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDomainReplicaDefinitionResponse:
+def _deserialize_json(data: dict) -> UpdateDomainReplicaDefinitionResponse:
     out: UpdateDomainReplicaDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainReplicaDefinition") is not None:
         import capo_customer_profiles.types.domain_replica_definition
 
         out["domain_replica_definition"] = (
-            capo_customer_profiles.types.domain_replica_definition.deserialize_json(
+            capo_customer_profiles.types.domain_replica_definition._deserialize_json(
                 data["DomainReplicaDefinition"]
             )
         )

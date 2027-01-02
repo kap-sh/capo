@@ -11,9 +11,9 @@ ProductApiPageArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductApiPageArnList) -> list:
+def _serialize_json(value: ProductApiPageArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ProductApiPageArnList:
+def _deserialize_json(data: list) -> ProductApiPageArnList:
     return [item for item in data if item is not None]

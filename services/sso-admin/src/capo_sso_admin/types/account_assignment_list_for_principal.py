@@ -11,7 +11,7 @@ AccountAssignmentListForPrincipal: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccountAssignmentListForPrincipal:
+def _deserialize_aws_json_1_1(data: list) -> AccountAssignmentListForPrincipal:
     import capo_sso_admin.types.account_assignment_for_principal
 
     out: AccountAssignmentListForPrincipal = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AccountAssignmentListForPrincipal:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.account_assignment_for_principal.deserialize_aws_json_1_1(
+            capo_sso_admin.types.account_assignment_for_principal._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -17,12 +17,12 @@ class CapacityProviderLoggingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderLoggingConfig) -> dict:
+def _serialize_json(value: CapacityProviderLoggingConfig) -> dict:
     out: dict = {}
     if "system_log_level" in value:
         import capo_lambda.types.system_log_level
 
-        out["SystemLogLevel"] = capo_lambda.types.system_log_level.serialize_json(
+        out["SystemLogLevel"] = capo_lambda.types.system_log_level._serialize_json(
             value["system_log_level"]
         )
     if "log_group" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: CapacityProviderLoggingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderLoggingConfig:
+def _deserialize_json(data: dict) -> CapacityProviderLoggingConfig:
     out: CapacityProviderLoggingConfig = {}  # type: ignore[typeddict-item]
     if data.get("SystemLogLevel") is not None:
         import capo_lambda.types.system_log_level
 
-        out["system_log_level"] = capo_lambda.types.system_log_level.deserialize_json(
+        out["system_log_level"] = capo_lambda.types.system_log_level._deserialize_json(
             data["SystemLogLevel"]
         )
     if data.get("LogGroup") is not None:

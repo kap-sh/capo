@@ -52,12 +52,12 @@ IssueArtifactBody: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssueArtifactBody:
+def _deserialize_json(data: dict) -> IssueArtifactBody:
     if data.get("validationEvidence") is not None:
         import capo_continuum.types.validation_evidence_body
 
         return {
-            "validationEvidence": capo_continuum.types.validation_evidence_body.deserialize_json(
+            "validationEvidence": capo_continuum.types.validation_evidence_body._deserialize_json(
                 data["validationEvidence"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> IssueArtifactBody:
         import capo_continuum.types.prevalidation_signals_body
 
         return {
-            "prevalidationSignals": capo_continuum.types.prevalidation_signals_body.deserialize_json(
+            "prevalidationSignals": capo_continuum.types.prevalidation_signals_body._deserialize_json(
                 data["prevalidationSignals"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> IssueArtifactBody:
         import capo_continuum.types.remediation_proposal_body
 
         return {
-            "remediationProposal": capo_continuum.types.remediation_proposal_body.deserialize_json(
+            "remediationProposal": capo_continuum.types.remediation_proposal_body._deserialize_json(
                 data["remediationProposal"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> IssueArtifactBody:
         import capo_continuum.types.patch_body
 
         return {
-            "patch": capo_continuum.types.patch_body.deserialize_json(data["patch"])
+            "patch": capo_continuum.types.patch_body._deserialize_json(data["patch"])
         }
     elif data.get("raw") is not None:
         return {"raw": data["raw"]}

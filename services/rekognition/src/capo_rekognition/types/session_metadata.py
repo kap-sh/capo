@@ -14,7 +14,7 @@ class SessionMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> SessionMetadata:
     out: SessionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("SDKType") is not None:
         out["sdk_type"] = data["SDKType"]

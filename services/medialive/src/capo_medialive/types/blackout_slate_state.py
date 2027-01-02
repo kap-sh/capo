@@ -10,9 +10,9 @@ BlackoutSlateState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlackoutSlateState) -> str:
+def _serialize_json(value: BlackoutSlateState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BlackoutSlateState:
+def _deserialize_json(data: str) -> BlackoutSlateState:
     return cast(BlackoutSlateState, data)

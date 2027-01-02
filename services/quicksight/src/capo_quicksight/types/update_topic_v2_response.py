@@ -23,7 +23,7 @@ class UpdateTopicV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTopicV2Response:
+def _deserialize_json(data: dict) -> UpdateTopicV2Response:
     out: UpdateTopicV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

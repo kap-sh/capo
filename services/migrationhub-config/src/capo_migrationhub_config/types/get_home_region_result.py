@@ -14,7 +14,7 @@ class GetHomeRegionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetHomeRegionResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetHomeRegionResult:
     out: GetHomeRegionResult = {}  # type: ignore[typeddict-item]
     if data.get("HomeRegion") is not None:
         out["home_region"] = data["HomeRegion"]

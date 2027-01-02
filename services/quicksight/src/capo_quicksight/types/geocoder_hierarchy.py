@@ -36,7 +36,7 @@ class GeocoderHierarchy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocoderHierarchy) -> dict:
+def _serialize_json(value: GeocoderHierarchy) -> dict:
     out: dict = {}
     if "country" in value:
         out["Country"] = value["country"]
@@ -51,7 +51,7 @@ def serialize_json(value: GeocoderHierarchy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeocoderHierarchy:
+def _deserialize_json(data: dict) -> GeocoderHierarchy:
     out: GeocoderHierarchy = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]

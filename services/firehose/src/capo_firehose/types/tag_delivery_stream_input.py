@@ -17,13 +17,13 @@ class TagDeliveryStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagDeliveryStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: TagDeliveryStreamInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     import capo_firehose.types.tag_delivery_stream_input_tag_list
 
     out["Tags"] = (
-        capo_firehose.types.tag_delivery_stream_input_tag_list.serialize_aws_json_1_1(
+        capo_firehose.types.tag_delivery_stream_input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     )

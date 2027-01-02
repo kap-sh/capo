@@ -24,12 +24,12 @@ class BatchCreateMemoryRecordsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateMemoryRecordsInput) -> dict:
+def _serialize_json(value: BatchCreateMemoryRecordsInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.memory_records_create_input_list
 
     out["records"] = (
-        capo_bedrock_agentcore.types.memory_records_create_input_list.serialize_json(
+        capo_bedrock_agentcore.types.memory_records_create_input_list._serialize_json(
             value["records"]
         )
     )
@@ -39,20 +39,20 @@ def serialize_json(value: BatchCreateMemoryRecordsInput) -> dict:
         import capo_bedrock_agentcore.types.record_expiry_specification
 
         out["recordExpirySpecification"] = (
-            capo_bedrock_agentcore.types.record_expiry_specification.serialize_json(
+            capo_bedrock_agentcore.types.record_expiry_specification._serialize_json(
                 value["record_expiry_specification"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchCreateMemoryRecordsInput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateMemoryRecordsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "records" in value:
         import capo_bedrock_agentcore.types.memory_records_create_input_list
 
         out["records"] = (
-            capo_bedrock_agentcore.types.memory_records_create_input_list.redact_sensitive(
+            capo_bedrock_agentcore.types.memory_records_create_input_list._redact_sensitive(
                 value["records"]
             )
         )

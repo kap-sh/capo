@@ -30,13 +30,13 @@ class ResourceContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceContext:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceContext:
     out: ResourceContext = {}  # type: ignore[typeddict-item]
     if data.get("ContextType") is not None:
         import capo_network_firewall.types.context_type
 
         out["context_type"] = (
-            capo_network_firewall.types.context_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.context_type._deserialize_aws_json_1_0(
                 data["ContextType"]
             )
         )
@@ -54,13 +54,15 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceContext:
+def _deserialize_cbor(data: dict) -> ResourceContext:
     out: ResourceContext = {}  # type: ignore[typeddict-item]
     if data.get("ContextType") is not None:
         import capo_network_firewall.types.context_type
 
-        out["context_type"] = capo_network_firewall.types.context_type.deserialize_cbor(
-            data["ContextType"]
+        out["context_type"] = (
+            capo_network_firewall.types.context_type._deserialize_cbor(
+                data["ContextType"]
+            )
         )
     if data.get("Region") is not None:
         out["region"] = data["Region"]

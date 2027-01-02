@@ -24,13 +24,13 @@ class CodeInterpreterResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeInterpreterResult:
+def _deserialize_json(data: dict) -> CodeInterpreterResult:
     out: CodeInterpreterResult = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_agentcore.types.content_block_list
 
         out["content"] = (
-            capo_bedrock_agentcore.types.content_block_list.deserialize_json(
+            capo_bedrock_agentcore.types.content_block_list._deserialize_json(
                 data["content"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CodeInterpreterResult:
         import capo_bedrock_agentcore.types.tool_result_structured_content
 
         out["structured_content"] = (
-            capo_bedrock_agentcore.types.tool_result_structured_content.deserialize_json(
+            capo_bedrock_agentcore.types.tool_result_structured_content._deserialize_json(
                 data["structuredContent"]
             )
         )
@@ -49,10 +49,10 @@ def deserialize_json(data: dict) -> CodeInterpreterResult:
     return out
 
 
-def deserialize_event_json(message: Message) -> CodeInterpreterResult:
+def _deserialize_event_json(message: Message) -> CodeInterpreterResult:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: CodeInterpreterResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

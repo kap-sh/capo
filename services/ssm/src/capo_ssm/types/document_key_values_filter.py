@@ -21,7 +21,7 @@ class DocumentKeyValuesFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentKeyValuesFilter) -> dict:
+def _serialize_aws_json_1_1(value: DocumentKeyValuesFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: DocumentKeyValuesFilter) -> dict:
         import capo_ssm.types.document_key_values_filter_values
 
         out["Values"] = (
-            capo_ssm.types.document_key_values_filter_values.serialize_aws_json_1_1(
+            capo_ssm.types.document_key_values_filter_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )

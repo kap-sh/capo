@@ -9,18 +9,18 @@ ConnectorsList: TypeAlias = list["capo_mgn.types.connector.Connector"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorsList:
+def _deserialize_json(data: list) -> ConnectorsList:
     import capo_mgn.types.connector
 
     out: ConnectorsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.connector.deserialize_json(item))
+        out.append(capo_mgn.types.connector._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ConnectorsList) -> list[Any]:
+def _redact_sensitive(value: ConnectorsList) -> list[Any]:
     import capo_mgn.types.connector
 
-    return [capo_mgn.types.connector.redact_sensitive(item) for item in value]
+    return [capo_mgn.types.connector._redact_sensitive(item) for item in value]

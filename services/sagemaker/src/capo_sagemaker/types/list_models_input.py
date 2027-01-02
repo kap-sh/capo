@@ -33,18 +33,18 @@ class ListModelsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListModelsInput) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_sagemaker.types.model_sort_key
 
-        out["SortBy"] = capo_sagemaker.types.model_sort_key.serialize_aws_json_1_1(
+        out["SortBy"] = capo_sagemaker.types.model_sort_key._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_sagemaker.types.order_key
 
-        out["SortOrder"] = capo_sagemaker.types.order_key.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.order_key._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ListModelsInput) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ListModelsInput) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )

@@ -34,7 +34,7 @@ class CreateDataTableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataTableRequest) -> dict:
+def _serialize_json(value: CreateDataTableRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -42,14 +42,16 @@ def serialize_json(value: CreateDataTableRequest) -> dict:
     out["TimeZone"] = value["time_zone"]
     import capo_connect.types.data_table_lock_level
 
-    out["ValueLockLevel"] = capo_connect.types.data_table_lock_level.serialize_json(
+    out["ValueLockLevel"] = capo_connect.types.data_table_lock_level._serialize_json(
         value["value_lock_level"]
     )
     import capo_connect.types.data_table_status
 
-    out["Status"] = capo_connect.types.data_table_status.serialize_json(value["status"])
+    out["Status"] = capo_connect.types.data_table_status._serialize_json(
+        value["status"]
+    )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

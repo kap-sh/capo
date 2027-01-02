@@ -19,13 +19,13 @@ class ListAllowListsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAllowListsResponse:
+def _deserialize_json(data: dict) -> ListAllowListsResponse:
     out: ListAllowListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("allowLists") is not None:
         import capo_macie2.types.__list_of_allow_list_summary
 
         out["allow_lists"] = (
-            capo_macie2.types.__list_of_allow_list_summary.deserialize_json(
+            capo_macie2.types.__list_of_allow_list_summary._deserialize_json(
                 data["allowLists"]
             )
         )

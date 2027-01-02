@@ -19,7 +19,7 @@ class ListAccessProfilesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAccessProfilesInput) -> dict:
+def _serialize_cbor(value: ListAccessProfilesInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "next_token" in value:

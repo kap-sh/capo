@@ -11,7 +11,7 @@ AggregatedSourceStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AggregatedSourceStatusList:
+def _deserialize_aws_json_1_1(data: list) -> AggregatedSourceStatusList:
     import capo_config_service.types.aggregated_source_status
 
     out: AggregatedSourceStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AggregatedSourceStatusList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.aggregated_source_status.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregated_source_status._deserialize_aws_json_1_1(
                 item
             )
         )

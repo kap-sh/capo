@@ -11,20 +11,20 @@ MedicalScribeChannelDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribeChannelDefinitions) -> list:
+def _serialize_aws_json_1_1(value: MedicalScribeChannelDefinitions) -> list:
     import capo_transcribe.types.medical_scribe_channel_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_transcribe.types.medical_scribe_channel_definition.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_channel_definition._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MedicalScribeChannelDefinitions:
+def _deserialize_aws_json_1_1(data: list) -> MedicalScribeChannelDefinitions:
     import capo_transcribe.types.medical_scribe_channel_definition
 
     out: MedicalScribeChannelDefinitions = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> MedicalScribeChannelDefinitions:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.medical_scribe_channel_definition.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_channel_definition._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,20 @@ def deserialize_aws_json_1_1(data: list) -> MedicalScribeChannelDefinitions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribeChannelDefinitions) -> list:
+def _serialize_cbor(value: MedicalScribeChannelDefinitions) -> list:
     import capo_transcribe.types.medical_scribe_channel_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_transcribe.types.medical_scribe_channel_definition.serialize_cbor(item)
+            capo_transcribe.types.medical_scribe_channel_definition._serialize_cbor(
+                item
+            )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> MedicalScribeChannelDefinitions:
+def _deserialize_cbor(data: list) -> MedicalScribeChannelDefinitions:
     import capo_transcribe.types.medical_scribe_channel_definition
 
     out: MedicalScribeChannelDefinitions = []
@@ -59,7 +61,7 @@ def deserialize_cbor(data: list) -> MedicalScribeChannelDefinitions:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.medical_scribe_channel_definition.deserialize_cbor(
+            capo_transcribe.types.medical_scribe_channel_definition._deserialize_cbor(
                 item
             )
         )

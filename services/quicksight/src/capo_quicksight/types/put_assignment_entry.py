@@ -20,7 +20,7 @@ class PutAssignmentEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAssignmentEntry) -> dict:
+def _serialize_json(value: PutAssignmentEntry) -> dict:
     out: dict = {}
     out["PrincipalArn"] = value["principal_arn"]
     if "existing_policy_arn" in value:

@@ -9,9 +9,9 @@ StatisticList: TypeAlias = list["capo_databrew.types.statistic.Statistic"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticList) -> list:
+def _serialize_json(value: StatisticList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> StatisticList:
+def _deserialize_json(data: list) -> StatisticList:
     return [item for item in data if item is not None]

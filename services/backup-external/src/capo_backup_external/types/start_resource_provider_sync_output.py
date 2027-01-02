@@ -14,13 +14,13 @@ class StartResourceProviderSyncOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartResourceProviderSyncOutput:
+def _deserialize_json(data: dict) -> StartResourceProviderSyncOutput:
     out: StartResourceProviderSyncOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncStartedAt") is not None:
         import capo_backup_external.types._prelude.timestamp
 
         out["sync_started_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["SyncStartedAt"]
             )
         )

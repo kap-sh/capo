@@ -11,7 +11,7 @@ class AuthorizationCodeProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationCodeProperties) -> dict:
+def _serialize_json(value: AuthorizationCodeProperties) -> dict:
     out: dict = {}
     if "authorization_code" in value:
         out["authorizationCode"] = value["authorization_code"]
@@ -20,7 +20,7 @@ def serialize_json(value: AuthorizationCodeProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizationCodeProperties:
+def _deserialize_json(data: dict) -> AuthorizationCodeProperties:
     out: AuthorizationCodeProperties = {}  # type: ignore[typeddict-item]
     if data.get("authorizationCode") is not None:
         out["authorization_code"] = data["authorizationCode"]

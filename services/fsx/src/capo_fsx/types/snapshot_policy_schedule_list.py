@@ -11,16 +11,18 @@ SnapshotPolicyScheduleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotPolicyScheduleList) -> list:
+def _serialize_aws_json_1_1(value: SnapshotPolicyScheduleList) -> list:
     import capo_fsx.types.snapshot_policy_schedule
 
     out: list = []
     for item in value:
-        out.append(capo_fsx.types.snapshot_policy_schedule.serialize_aws_json_1_1(item))
+        out.append(
+            capo_fsx.types.snapshot_policy_schedule._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SnapshotPolicyScheduleList:
+def _deserialize_aws_json_1_1(data: list) -> SnapshotPolicyScheduleList:
     import capo_fsx.types.snapshot_policy_schedule
 
     out: SnapshotPolicyScheduleList = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotPolicyScheduleList:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.snapshot_policy_schedule.deserialize_aws_json_1_1(item)
+            capo_fsx.types.snapshot_policy_schedule._deserialize_aws_json_1_1(item)
         )
     return out

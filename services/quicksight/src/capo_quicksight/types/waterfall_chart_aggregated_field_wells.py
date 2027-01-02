@@ -23,70 +23,78 @@ class WaterfallChartAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterfallChartAggregatedFieldWells) -> dict:
+def _serialize_json(value: WaterfallChartAggregatedFieldWells) -> dict:
     out: dict = {}
     if "categories" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Categories"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Categories"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["categories"]
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Values"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Values"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["values"]
         )
     if "breakdowns" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Breakdowns"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Breakdowns"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["breakdowns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> WaterfallChartAggregatedFieldWells:
+def _deserialize_json(data: dict) -> WaterfallChartAggregatedFieldWells:
     out: WaterfallChartAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Categories") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["categories"] = capo_quicksight.types.dimension_field_list.deserialize_json(
-            data["Categories"]
+        out["categories"] = (
+            capo_quicksight.types.dimension_field_list._deserialize_json(
+                data["Categories"]
+            )
         )
     if data.get("Values") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["values"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Values"]
         )
     if data.get("Breakdowns") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["breakdowns"] = capo_quicksight.types.dimension_field_list.deserialize_json(
-            data["Breakdowns"]
+        out["breakdowns"] = (
+            capo_quicksight.types.dimension_field_list._deserialize_json(
+                data["Breakdowns"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: WaterfallChartAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: WaterfallChartAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "categories" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["categories"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
-            value["categories"]
+        out["categories"] = (
+            capo_quicksight.types.dimension_field_list._redact_sensitive(
+                value["categories"]
+            )
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["values"]
         )
     if "breakdowns" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["breakdowns"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
-            value["breakdowns"]
+        out["breakdowns"] = (
+            capo_quicksight.types.dimension_field_list._redact_sensitive(
+                value["breakdowns"]
+            )
         )
     return out

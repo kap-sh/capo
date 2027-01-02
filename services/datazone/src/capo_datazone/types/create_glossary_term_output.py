@@ -44,7 +44,7 @@ class CreateGlossaryTermOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGlossaryTermOutput:
+def _deserialize_json(data: dict) -> CreateGlossaryTermOutput:
     out: CreateGlossaryTermOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CreateGlossaryTermOutput:
     if data.get("status") is not None:
         import capo_datazone.types.glossary_term_status
 
-        out["status"] = capo_datazone.types.glossary_term_status.deserialize_json(
+        out["status"] = capo_datazone.types.glossary_term_status._deserialize_json(
             data["status"]
         )
     else:
@@ -81,21 +81,21 @@ def deserialize_json(data: dict) -> CreateGlossaryTermOutput:
     if data.get("termRelations") is not None:
         import capo_datazone.types.term_relations
 
-        out["term_relations"] = capo_datazone.types.term_relations.deserialize_json(
+        out["term_relations"] = capo_datazone.types.term_relations._deserialize_json(
             data["termRelations"]
         )
     if data.get("usageRestrictions") is not None:
         import capo_datazone.types.glossary_usage_restrictions
 
         out["usage_restrictions"] = (
-            capo_datazone.types.glossary_usage_restrictions.deserialize_json(
+            capo_datazone.types.glossary_usage_restrictions._deserialize_json(
                 data["usageRestrictions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGlossaryTermOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGlossaryTermOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

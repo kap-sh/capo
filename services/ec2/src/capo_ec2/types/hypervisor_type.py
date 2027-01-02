@@ -11,9 +11,9 @@ HypervisorType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> HypervisorType:
+def _from_ec2_query_text(text: str) -> HypervisorType:
     return cast(HypervisorType, text)
 
 
-def deserialize_ec2_query(el: Element) -> HypervisorType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> HypervisorType:
+    return _from_ec2_query_text(el.text or "")

@@ -14,23 +14,23 @@ class BackendDefaults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendDefaults) -> dict:
+def _serialize_json(value: BackendDefaults) -> dict:
     out: dict = {}
     if "client_policy" in value:
         import capo_app_mesh.types.client_policy
 
-        out["clientPolicy"] = capo_app_mesh.types.client_policy.serialize_json(
+        out["clientPolicy"] = capo_app_mesh.types.client_policy._serialize_json(
             value["client_policy"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BackendDefaults:
+def _deserialize_json(data: dict) -> BackendDefaults:
     out: BackendDefaults = {}  # type: ignore[typeddict-item]
     if data.get("clientPolicy") is not None:
         import capo_app_mesh.types.client_policy
 
-        out["client_policy"] = capo_app_mesh.types.client_policy.deserialize_json(
+        out["client_policy"] = capo_app_mesh.types.client_policy._deserialize_json(
             data["clientPolicy"]
         )
     return out

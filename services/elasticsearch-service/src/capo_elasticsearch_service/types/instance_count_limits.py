@@ -19,7 +19,7 @@ class InstanceCountLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceCountLimits:
+def _deserialize_json(data: dict) -> InstanceCountLimits:
     out: InstanceCountLimits = {}  # type: ignore[typeddict-item]
     if data.get("MinimumInstanceCount") is not None:
         out["minimum_instance_count"] = data["MinimumInstanceCount"]

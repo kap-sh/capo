@@ -19,7 +19,7 @@ class CreateVpcConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVpcConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateVpcConfigurationResponse:
     out: CreateVpcConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConfigurationId") is not None:
         out["vpc_configuration_id"] = data["vpcConfigurationId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CreateVpcConfigurationResponse:
         import capo_bedrock_agent.types.vpc_configuration_status
 
         out["status"] = (
-            capo_bedrock_agent.types.vpc_configuration_status.deserialize_json(
+            capo_bedrock_agent.types.vpc_configuration_status._deserialize_json(
                 data["status"]
             )
         )

@@ -11,17 +11,17 @@ ExpirationStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ExpirationStatus) -> str:
+def _to_xml_text(value: ExpirationStatus) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ExpirationStatus:
+def _from_xml_text(text: str) -> ExpirationStatus:
     return cast(ExpirationStatus, text)
 
 
-def serialize_xml(value: ExpirationStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: ExpirationStatus, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ExpirationStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ExpirationStatus:
+    return _from_xml_text(el.text or "")

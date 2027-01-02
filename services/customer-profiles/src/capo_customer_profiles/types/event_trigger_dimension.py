@@ -14,25 +14,25 @@ class EventTriggerDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTriggerDimension) -> dict:
+def _serialize_json(value: EventTriggerDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.object_attributes
 
     out["ObjectAttributes"] = (
-        capo_customer_profiles.types.object_attributes.serialize_json(
+        capo_customer_profiles.types.object_attributes._serialize_json(
             value["object_attributes"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EventTriggerDimension:
+def _deserialize_json(data: dict) -> EventTriggerDimension:
     out: EventTriggerDimension = {}  # type: ignore[typeddict-item]
     if data.get("ObjectAttributes") is not None:
         import capo_customer_profiles.types.object_attributes
 
         out["object_attributes"] = (
-            capo_customer_profiles.types.object_attributes.deserialize_json(
+            capo_customer_profiles.types.object_attributes._deserialize_json(
                 data["ObjectAttributes"]
             )
         )

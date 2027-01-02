@@ -188,12 +188,12 @@ class HistoryEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
+def _deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
     out: HistoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_sfn.types.timestamp
 
-        out["timestamp"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["timestamp"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["timestamp"]
         )
     else:
@@ -203,7 +203,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
     if data.get("type") is not None:
         import capo_sfn.types.history_event_type
 
-        out["type"] = capo_sfn.types.history_event_type.deserialize_aws_json_1_0(
+        out["type"] = capo_sfn.types.history_event_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:
@@ -224,7 +224,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.activity_failed_event_details
 
         out["activity_failed_event_details"] = (
-            capo_sfn.types.activity_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.activity_failed_event_details._deserialize_aws_json_1_0(
                 data["activityFailedEventDetails"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.activity_schedule_failed_event_details
 
         out["activity_schedule_failed_event_details"] = (
-            capo_sfn.types.activity_schedule_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.activity_schedule_failed_event_details._deserialize_aws_json_1_0(
                 data["activityScheduleFailedEventDetails"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.activity_scheduled_event_details
 
         out["activity_scheduled_event_details"] = (
-            capo_sfn.types.activity_scheduled_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.activity_scheduled_event_details._deserialize_aws_json_1_0(
                 data["activityScheduledEventDetails"]
             )
         )
@@ -248,7 +248,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.activity_started_event_details
 
         out["activity_started_event_details"] = (
-            capo_sfn.types.activity_started_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.activity_started_event_details._deserialize_aws_json_1_0(
                 data["activityStartedEventDetails"]
             )
         )
@@ -256,7 +256,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.activity_succeeded_event_details
 
         out["activity_succeeded_event_details"] = (
-            capo_sfn.types.activity_succeeded_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.activity_succeeded_event_details._deserialize_aws_json_1_0(
                 data["activitySucceededEventDetails"]
             )
         )
@@ -264,7 +264,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.activity_timed_out_event_details
 
         out["activity_timed_out_event_details"] = (
-            capo_sfn.types.activity_timed_out_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.activity_timed_out_event_details._deserialize_aws_json_1_0(
                 data["activityTimedOutEventDetails"]
             )
         )
@@ -272,7 +272,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_failed_event_details
 
         out["task_failed_event_details"] = (
-            capo_sfn.types.task_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_failed_event_details._deserialize_aws_json_1_0(
                 data["taskFailedEventDetails"]
             )
         )
@@ -280,7 +280,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_scheduled_event_details
 
         out["task_scheduled_event_details"] = (
-            capo_sfn.types.task_scheduled_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_scheduled_event_details._deserialize_aws_json_1_0(
                 data["taskScheduledEventDetails"]
             )
         )
@@ -288,7 +288,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_start_failed_event_details
 
         out["task_start_failed_event_details"] = (
-            capo_sfn.types.task_start_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_start_failed_event_details._deserialize_aws_json_1_0(
                 data["taskStartFailedEventDetails"]
             )
         )
@@ -296,7 +296,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_started_event_details
 
         out["task_started_event_details"] = (
-            capo_sfn.types.task_started_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_started_event_details._deserialize_aws_json_1_0(
                 data["taskStartedEventDetails"]
             )
         )
@@ -304,7 +304,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_submit_failed_event_details
 
         out["task_submit_failed_event_details"] = (
-            capo_sfn.types.task_submit_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_submit_failed_event_details._deserialize_aws_json_1_0(
                 data["taskSubmitFailedEventDetails"]
             )
         )
@@ -312,7 +312,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_submitted_event_details
 
         out["task_submitted_event_details"] = (
-            capo_sfn.types.task_submitted_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_submitted_event_details._deserialize_aws_json_1_0(
                 data["taskSubmittedEventDetails"]
             )
         )
@@ -320,7 +320,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_succeeded_event_details
 
         out["task_succeeded_event_details"] = (
-            capo_sfn.types.task_succeeded_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_succeeded_event_details._deserialize_aws_json_1_0(
                 data["taskSucceededEventDetails"]
             )
         )
@@ -328,7 +328,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.task_timed_out_event_details
 
         out["task_timed_out_event_details"] = (
-            capo_sfn.types.task_timed_out_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.task_timed_out_event_details._deserialize_aws_json_1_0(
                 data["taskTimedOutEventDetails"]
             )
         )
@@ -336,7 +336,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.execution_failed_event_details
 
         out["execution_failed_event_details"] = (
-            capo_sfn.types.execution_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.execution_failed_event_details._deserialize_aws_json_1_0(
                 data["executionFailedEventDetails"]
             )
         )
@@ -344,7 +344,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.execution_started_event_details
 
         out["execution_started_event_details"] = (
-            capo_sfn.types.execution_started_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.execution_started_event_details._deserialize_aws_json_1_0(
                 data["executionStartedEventDetails"]
             )
         )
@@ -352,7 +352,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.execution_succeeded_event_details
 
         out["execution_succeeded_event_details"] = (
-            capo_sfn.types.execution_succeeded_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.execution_succeeded_event_details._deserialize_aws_json_1_0(
                 data["executionSucceededEventDetails"]
             )
         )
@@ -360,7 +360,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.execution_aborted_event_details
 
         out["execution_aborted_event_details"] = (
-            capo_sfn.types.execution_aborted_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.execution_aborted_event_details._deserialize_aws_json_1_0(
                 data["executionAbortedEventDetails"]
             )
         )
@@ -368,7 +368,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.execution_timed_out_event_details
 
         out["execution_timed_out_event_details"] = (
-            capo_sfn.types.execution_timed_out_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.execution_timed_out_event_details._deserialize_aws_json_1_0(
                 data["executionTimedOutEventDetails"]
             )
         )
@@ -376,7 +376,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.execution_redriven_event_details
 
         out["execution_redriven_event_details"] = (
-            capo_sfn.types.execution_redriven_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.execution_redriven_event_details._deserialize_aws_json_1_0(
                 data["executionRedrivenEventDetails"]
             )
         )
@@ -384,7 +384,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_state_started_event_details
 
         out["map_state_started_event_details"] = (
-            capo_sfn.types.map_state_started_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_state_started_event_details._deserialize_aws_json_1_0(
                 data["mapStateStartedEventDetails"]
             )
         )
@@ -392,7 +392,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_iteration_event_details
 
         out["map_iteration_started_event_details"] = (
-            capo_sfn.types.map_iteration_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_iteration_event_details._deserialize_aws_json_1_0(
                 data["mapIterationStartedEventDetails"]
             )
         )
@@ -400,7 +400,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_iteration_event_details
 
         out["map_iteration_succeeded_event_details"] = (
-            capo_sfn.types.map_iteration_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_iteration_event_details._deserialize_aws_json_1_0(
                 data["mapIterationSucceededEventDetails"]
             )
         )
@@ -408,7 +408,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_iteration_event_details
 
         out["map_iteration_failed_event_details"] = (
-            capo_sfn.types.map_iteration_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_iteration_event_details._deserialize_aws_json_1_0(
                 data["mapIterationFailedEventDetails"]
             )
         )
@@ -416,7 +416,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_iteration_event_details
 
         out["map_iteration_aborted_event_details"] = (
-            capo_sfn.types.map_iteration_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_iteration_event_details._deserialize_aws_json_1_0(
                 data["mapIterationAbortedEventDetails"]
             )
         )
@@ -424,7 +424,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.lambda_function_failed_event_details
 
         out["lambda_function_failed_event_details"] = (
-            capo_sfn.types.lambda_function_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.lambda_function_failed_event_details._deserialize_aws_json_1_0(
                 data["lambdaFunctionFailedEventDetails"]
             )
         )
@@ -432,7 +432,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.lambda_function_schedule_failed_event_details
 
         out["lambda_function_schedule_failed_event_details"] = (
-            capo_sfn.types.lambda_function_schedule_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.lambda_function_schedule_failed_event_details._deserialize_aws_json_1_0(
                 data["lambdaFunctionScheduleFailedEventDetails"]
             )
         )
@@ -440,7 +440,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.lambda_function_scheduled_event_details
 
         out["lambda_function_scheduled_event_details"] = (
-            capo_sfn.types.lambda_function_scheduled_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.lambda_function_scheduled_event_details._deserialize_aws_json_1_0(
                 data["lambdaFunctionScheduledEventDetails"]
             )
         )
@@ -448,7 +448,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.lambda_function_start_failed_event_details
 
         out["lambda_function_start_failed_event_details"] = (
-            capo_sfn.types.lambda_function_start_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.lambda_function_start_failed_event_details._deserialize_aws_json_1_0(
                 data["lambdaFunctionStartFailedEventDetails"]
             )
         )
@@ -456,7 +456,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.lambda_function_succeeded_event_details
 
         out["lambda_function_succeeded_event_details"] = (
-            capo_sfn.types.lambda_function_succeeded_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.lambda_function_succeeded_event_details._deserialize_aws_json_1_0(
                 data["lambdaFunctionSucceededEventDetails"]
             )
         )
@@ -464,7 +464,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.lambda_function_timed_out_event_details
 
         out["lambda_function_timed_out_event_details"] = (
-            capo_sfn.types.lambda_function_timed_out_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.lambda_function_timed_out_event_details._deserialize_aws_json_1_0(
                 data["lambdaFunctionTimedOutEventDetails"]
             )
         )
@@ -472,7 +472,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.state_entered_event_details
 
         out["state_entered_event_details"] = (
-            capo_sfn.types.state_entered_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.state_entered_event_details._deserialize_aws_json_1_0(
                 data["stateEnteredEventDetails"]
             )
         )
@@ -480,7 +480,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.state_exited_event_details
 
         out["state_exited_event_details"] = (
-            capo_sfn.types.state_exited_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.state_exited_event_details._deserialize_aws_json_1_0(
                 data["stateExitedEventDetails"]
             )
         )
@@ -488,7 +488,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_run_started_event_details
 
         out["map_run_started_event_details"] = (
-            capo_sfn.types.map_run_started_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_run_started_event_details._deserialize_aws_json_1_0(
                 data["mapRunStartedEventDetails"]
             )
         )
@@ -496,7 +496,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_run_failed_event_details
 
         out["map_run_failed_event_details"] = (
-            capo_sfn.types.map_run_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_run_failed_event_details._deserialize_aws_json_1_0(
                 data["mapRunFailedEventDetails"]
             )
         )
@@ -504,7 +504,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.map_run_redriven_event_details
 
         out["map_run_redriven_event_details"] = (
-            capo_sfn.types.map_run_redriven_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.map_run_redriven_event_details._deserialize_aws_json_1_0(
                 data["mapRunRedrivenEventDetails"]
             )
         )
@@ -512,20 +512,20 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_sfn.types.evaluation_failed_event_details
 
         out["evaluation_failed_event_details"] = (
-            capo_sfn.types.evaluation_failed_event_details.deserialize_aws_json_1_0(
+            capo_sfn.types.evaluation_failed_event_details._deserialize_aws_json_1_0(
                 data["evaluationFailedEventDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
+def _redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "activity_failed_event_details" in value:
         import capo_sfn.types.activity_failed_event_details
 
         out["activity_failed_event_details"] = (
-            capo_sfn.types.activity_failed_event_details.redact_sensitive(
+            capo_sfn.types.activity_failed_event_details._redact_sensitive(
                 value["activity_failed_event_details"]
             )
         )
@@ -533,7 +533,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.activity_schedule_failed_event_details
 
         out["activity_schedule_failed_event_details"] = (
-            capo_sfn.types.activity_schedule_failed_event_details.redact_sensitive(
+            capo_sfn.types.activity_schedule_failed_event_details._redact_sensitive(
                 value["activity_schedule_failed_event_details"]
             )
         )
@@ -541,7 +541,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.activity_scheduled_event_details
 
         out["activity_scheduled_event_details"] = (
-            capo_sfn.types.activity_scheduled_event_details.redact_sensitive(
+            capo_sfn.types.activity_scheduled_event_details._redact_sensitive(
                 value["activity_scheduled_event_details"]
             )
         )
@@ -549,7 +549,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.activity_succeeded_event_details
 
         out["activity_succeeded_event_details"] = (
-            capo_sfn.types.activity_succeeded_event_details.redact_sensitive(
+            capo_sfn.types.activity_succeeded_event_details._redact_sensitive(
                 value["activity_succeeded_event_details"]
             )
         )
@@ -557,7 +557,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.activity_timed_out_event_details
 
         out["activity_timed_out_event_details"] = (
-            capo_sfn.types.activity_timed_out_event_details.redact_sensitive(
+            capo_sfn.types.activity_timed_out_event_details._redact_sensitive(
                 value["activity_timed_out_event_details"]
             )
         )
@@ -565,7 +565,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_failed_event_details
 
         out["task_failed_event_details"] = (
-            capo_sfn.types.task_failed_event_details.redact_sensitive(
+            capo_sfn.types.task_failed_event_details._redact_sensitive(
                 value["task_failed_event_details"]
             )
         )
@@ -573,7 +573,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_scheduled_event_details
 
         out["task_scheduled_event_details"] = (
-            capo_sfn.types.task_scheduled_event_details.redact_sensitive(
+            capo_sfn.types.task_scheduled_event_details._redact_sensitive(
                 value["task_scheduled_event_details"]
             )
         )
@@ -581,7 +581,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_start_failed_event_details
 
         out["task_start_failed_event_details"] = (
-            capo_sfn.types.task_start_failed_event_details.redact_sensitive(
+            capo_sfn.types.task_start_failed_event_details._redact_sensitive(
                 value["task_start_failed_event_details"]
             )
         )
@@ -589,7 +589,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_submit_failed_event_details
 
         out["task_submit_failed_event_details"] = (
-            capo_sfn.types.task_submit_failed_event_details.redact_sensitive(
+            capo_sfn.types.task_submit_failed_event_details._redact_sensitive(
                 value["task_submit_failed_event_details"]
             )
         )
@@ -597,7 +597,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_submitted_event_details
 
         out["task_submitted_event_details"] = (
-            capo_sfn.types.task_submitted_event_details.redact_sensitive(
+            capo_sfn.types.task_submitted_event_details._redact_sensitive(
                 value["task_submitted_event_details"]
             )
         )
@@ -605,7 +605,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_succeeded_event_details
 
         out["task_succeeded_event_details"] = (
-            capo_sfn.types.task_succeeded_event_details.redact_sensitive(
+            capo_sfn.types.task_succeeded_event_details._redact_sensitive(
                 value["task_succeeded_event_details"]
             )
         )
@@ -613,7 +613,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.task_timed_out_event_details
 
         out["task_timed_out_event_details"] = (
-            capo_sfn.types.task_timed_out_event_details.redact_sensitive(
+            capo_sfn.types.task_timed_out_event_details._redact_sensitive(
                 value["task_timed_out_event_details"]
             )
         )
@@ -621,7 +621,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.execution_failed_event_details
 
         out["execution_failed_event_details"] = (
-            capo_sfn.types.execution_failed_event_details.redact_sensitive(
+            capo_sfn.types.execution_failed_event_details._redact_sensitive(
                 value["execution_failed_event_details"]
             )
         )
@@ -629,7 +629,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.execution_started_event_details
 
         out["execution_started_event_details"] = (
-            capo_sfn.types.execution_started_event_details.redact_sensitive(
+            capo_sfn.types.execution_started_event_details._redact_sensitive(
                 value["execution_started_event_details"]
             )
         )
@@ -637,7 +637,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.execution_succeeded_event_details
 
         out["execution_succeeded_event_details"] = (
-            capo_sfn.types.execution_succeeded_event_details.redact_sensitive(
+            capo_sfn.types.execution_succeeded_event_details._redact_sensitive(
                 value["execution_succeeded_event_details"]
             )
         )
@@ -645,7 +645,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.execution_aborted_event_details
 
         out["execution_aborted_event_details"] = (
-            capo_sfn.types.execution_aborted_event_details.redact_sensitive(
+            capo_sfn.types.execution_aborted_event_details._redact_sensitive(
                 value["execution_aborted_event_details"]
             )
         )
@@ -653,7 +653,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.execution_timed_out_event_details
 
         out["execution_timed_out_event_details"] = (
-            capo_sfn.types.execution_timed_out_event_details.redact_sensitive(
+            capo_sfn.types.execution_timed_out_event_details._redact_sensitive(
                 value["execution_timed_out_event_details"]
             )
         )
@@ -661,7 +661,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.lambda_function_failed_event_details
 
         out["lambda_function_failed_event_details"] = (
-            capo_sfn.types.lambda_function_failed_event_details.redact_sensitive(
+            capo_sfn.types.lambda_function_failed_event_details._redact_sensitive(
                 value["lambda_function_failed_event_details"]
             )
         )
@@ -669,7 +669,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.lambda_function_schedule_failed_event_details
 
         out["lambda_function_schedule_failed_event_details"] = (
-            capo_sfn.types.lambda_function_schedule_failed_event_details.redact_sensitive(
+            capo_sfn.types.lambda_function_schedule_failed_event_details._redact_sensitive(
                 value["lambda_function_schedule_failed_event_details"]
             )
         )
@@ -677,7 +677,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.lambda_function_scheduled_event_details
 
         out["lambda_function_scheduled_event_details"] = (
-            capo_sfn.types.lambda_function_scheduled_event_details.redact_sensitive(
+            capo_sfn.types.lambda_function_scheduled_event_details._redact_sensitive(
                 value["lambda_function_scheduled_event_details"]
             )
         )
@@ -685,7 +685,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.lambda_function_start_failed_event_details
 
         out["lambda_function_start_failed_event_details"] = (
-            capo_sfn.types.lambda_function_start_failed_event_details.redact_sensitive(
+            capo_sfn.types.lambda_function_start_failed_event_details._redact_sensitive(
                 value["lambda_function_start_failed_event_details"]
             )
         )
@@ -693,7 +693,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.lambda_function_succeeded_event_details
 
         out["lambda_function_succeeded_event_details"] = (
-            capo_sfn.types.lambda_function_succeeded_event_details.redact_sensitive(
+            capo_sfn.types.lambda_function_succeeded_event_details._redact_sensitive(
                 value["lambda_function_succeeded_event_details"]
             )
         )
@@ -701,7 +701,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.lambda_function_timed_out_event_details
 
         out["lambda_function_timed_out_event_details"] = (
-            capo_sfn.types.lambda_function_timed_out_event_details.redact_sensitive(
+            capo_sfn.types.lambda_function_timed_out_event_details._redact_sensitive(
                 value["lambda_function_timed_out_event_details"]
             )
         )
@@ -709,7 +709,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.state_entered_event_details
 
         out["state_entered_event_details"] = (
-            capo_sfn.types.state_entered_event_details.redact_sensitive(
+            capo_sfn.types.state_entered_event_details._redact_sensitive(
                 value["state_entered_event_details"]
             )
         )
@@ -717,7 +717,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.state_exited_event_details
 
         out["state_exited_event_details"] = (
-            capo_sfn.types.state_exited_event_details.redact_sensitive(
+            capo_sfn.types.state_exited_event_details._redact_sensitive(
                 value["state_exited_event_details"]
             )
         )
@@ -725,7 +725,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.map_run_failed_event_details
 
         out["map_run_failed_event_details"] = (
-            capo_sfn.types.map_run_failed_event_details.redact_sensitive(
+            capo_sfn.types.map_run_failed_event_details._redact_sensitive(
                 value["map_run_failed_event_details"]
             )
         )
@@ -733,7 +733,7 @@ def redact_sensitive(value: HistoryEvent) -> dict[str, Any]:
         import capo_sfn.types.evaluation_failed_event_details
 
         out["evaluation_failed_event_details"] = (
-            capo_sfn.types.evaluation_failed_event_details.redact_sensitive(
+            capo_sfn.types.evaluation_failed_event_details._redact_sensitive(
                 value["evaluation_failed_event_details"]
             )
         )

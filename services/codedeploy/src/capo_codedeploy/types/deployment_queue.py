@@ -16,26 +16,26 @@ class DeploymentQueue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentQueue) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentQueue) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_codedeploy.types.deployment_queue_status
 
         out["status"] = (
-            capo_codedeploy.types.deployment_queue_status.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_queue_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentQueue:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentQueue:
     out: DeploymentQueue = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codedeploy.types.deployment_queue_status
 
         out["status"] = (
-            capo_codedeploy.types.deployment_queue_status.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_queue_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -43,23 +43,23 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentQueue:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentQueue) -> dict:
+def _serialize_cbor(value: DeploymentQueue) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_codedeploy.types.deployment_queue_status
 
-        out["status"] = capo_codedeploy.types.deployment_queue_status.serialize_cbor(
+        out["status"] = capo_codedeploy.types.deployment_queue_status._serialize_cbor(
             value["status"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DeploymentQueue:
+def _deserialize_cbor(data: dict) -> DeploymentQueue:
     out: DeploymentQueue = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codedeploy.types.deployment_queue_status
 
-        out["status"] = capo_codedeploy.types.deployment_queue_status.deserialize_cbor(
+        out["status"] = capo_codedeploy.types.deployment_queue_status._deserialize_cbor(
             data["status"]
         )
     return out

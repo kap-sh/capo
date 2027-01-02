@@ -21,7 +21,7 @@ class EventCategoriesMap(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventCategoriesMap:
+def _deserialize_query(el: Element) -> EventCategoriesMap:
     out: EventCategoriesMap = {}  # type: ignore[typeddict-item]
     child_source_type = el.find("SourceType")
     if child_source_type is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> EventCategoriesMap:
         import capo_docdb.types.event_categories_list
 
         out["event_categories"] = (
-            capo_docdb.types.event_categories_list.deserialize_query(
+            capo_docdb.types.event_categories_list._deserialize_query(
                 child_event_categories
             )
         )

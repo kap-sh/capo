@@ -27,13 +27,13 @@ class TransformInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformInput) -> dict:
+def _serialize_aws_json_1_1(value: TransformInput) -> dict:
     out: dict = {}
     if "data_source" in value:
         import capo_sagemaker.types.transform_data_source
 
         out["DataSource"] = (
-            capo_sagemaker.types.transform_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_data_source._serialize_aws_json_1_1(
                 value["data_source"]
             )
         )
@@ -43,26 +43,26 @@ def serialize_aws_json_1_1(value: TransformInput) -> dict:
         import capo_sagemaker.types.compression_type
 
         out["CompressionType"] = (
-            capo_sagemaker.types.compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.compression_type._serialize_aws_json_1_1(
                 value["compression_type"]
             )
         )
     if "split_type" in value:
         import capo_sagemaker.types.split_type
 
-        out["SplitType"] = capo_sagemaker.types.split_type.serialize_aws_json_1_1(
+        out["SplitType"] = capo_sagemaker.types.split_type._serialize_aws_json_1_1(
             value["split_type"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransformInput:
+def _deserialize_aws_json_1_1(data: dict) -> TransformInput:
     out: TransformInput = {}  # type: ignore[typeddict-item]
     if data.get("DataSource") is not None:
         import capo_sagemaker.types.transform_data_source
 
         out["data_source"] = (
-            capo_sagemaker.types.transform_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_data_source._deserialize_aws_json_1_1(
                 data["DataSource"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_1(data: dict) -> TransformInput:
         import capo_sagemaker.types.compression_type
 
         out["compression_type"] = (
-            capo_sagemaker.types.compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )
     if data.get("SplitType") is not None:
         import capo_sagemaker.types.split_type
 
-        out["split_type"] = capo_sagemaker.types.split_type.deserialize_aws_json_1_1(
+        out["split_type"] = capo_sagemaker.types.split_type._deserialize_aws_json_1_1(
             data["SplitType"]
         )
     return out

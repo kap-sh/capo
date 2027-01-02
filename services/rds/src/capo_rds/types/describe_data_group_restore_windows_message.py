@@ -30,7 +30,7 @@ class DescribeDataGroupRestoreWindowsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDataGroupRestoreWindowsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -50,7 +50,7 @@ def serialize_query(
     if "restore_to_time" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["restore_to_time"], pairs, f"{key_prefix}RestoreToTime"
         )
     if "max_records" in value:

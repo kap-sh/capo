@@ -16,13 +16,13 @@ class ReplacementEmailContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacementEmailContent) -> dict:
+def _serialize_json(value: ReplacementEmailContent) -> dict:
     out: dict = {}
     if "replacement_template" in value:
         import capo_sesv2.types.replacement_template
 
         out["ReplacementTemplate"] = (
-            capo_sesv2.types.replacement_template.serialize_json(
+            capo_sesv2.types.replacement_template._serialize_json(
                 value["replacement_template"]
             )
         )

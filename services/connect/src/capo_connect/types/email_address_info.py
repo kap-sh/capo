@@ -19,7 +19,7 @@ class EmailAddressInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressInfo) -> dict:
+def _serialize_json(value: EmailAddressInfo) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     if "display_name" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: EmailAddressInfo) -> dict:
     return out
 
 
-def redact_sensitive(value: EmailAddressInfo) -> dict[str, Any]:
+def _redact_sensitive(value: EmailAddressInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

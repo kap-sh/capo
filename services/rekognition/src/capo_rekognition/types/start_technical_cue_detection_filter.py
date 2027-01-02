@@ -19,7 +19,7 @@ class StartTechnicalCueDetectionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartTechnicalCueDetectionFilter) -> dict:
+def _serialize_aws_json_1_1(value: StartTechnicalCueDetectionFilter) -> dict:
     out: dict = {}
     if "min_segment_confidence" in value:
         out["MinSegmentConfidence"] = (
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: StartTechnicalCueDetectionFilter) -> dict:
     if "black_frame" in value:
         import capo_rekognition.types.black_frame
 
-        out["BlackFrame"] = capo_rekognition.types.black_frame.serialize_aws_json_1_1(
+        out["BlackFrame"] = capo_rekognition.types.black_frame._serialize_aws_json_1_1(
             value["black_frame"]
         )
     return out

@@ -36,12 +36,12 @@ class ReportGenerationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportGenerationResult:
+def _deserialize_json(data: dict) -> ReportGenerationResult:
     out: ReportGenerationResult = {}  # type: ignore[typeddict-item]
     if data.get("reportType") is not None:
         import capo_resiliencehubv2.types.report_type
 
-        out["report_type"] = capo_resiliencehubv2.types.report_type.deserialize_json(
+        out["report_type"] = capo_resiliencehubv2.types.report_type._deserialize_json(
             data["reportType"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ReportGenerationResult:
         import capo_resiliencehubv2.types.report_generation_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.report_generation_status.deserialize_json(
+            capo_resiliencehubv2.types.report_generation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ReportGenerationResult:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ReportGenerationResult:
         import capo_resiliencehubv2.types.report_output
 
         out["report_output"] = (
-            capo_resiliencehubv2.types.report_output.deserialize_json(
+            capo_resiliencehubv2.types.report_output._deserialize_json(
                 data["reportOutput"]
             )
         )

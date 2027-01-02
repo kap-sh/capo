@@ -11,7 +11,7 @@ DeploymentEventDataSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentEventDataSummaryList:
+def _deserialize_json(data: list) -> DeploymentEventDataSummaryList:
     import capo_launch_wizard.types.deployment_event_data_summary
 
     out: DeploymentEventDataSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DeploymentEventDataSummaryList:
         if item is None:
             continue
         out.append(
-            capo_launch_wizard.types.deployment_event_data_summary.deserialize_json(
+            capo_launch_wizard.types.deployment_event_data_summary._deserialize_json(
                 item
             )
         )

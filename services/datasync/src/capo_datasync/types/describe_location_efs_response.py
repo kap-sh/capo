@@ -37,7 +37,7 @@ class DescribeLocationEfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
     out: DescribeLocationEfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -46,13 +46,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
     if data.get("Ec2Config") is not None:
         import capo_datasync.types.ec2_config
 
-        out["ec2_config"] = capo_datasync.types.ec2_config.deserialize_aws_json_1_1(
+        out["ec2_config"] = capo_datasync.types.ec2_config._deserialize_aws_json_1_1(
             data["Ec2Config"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("AccessPointArn") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
         import capo_datasync.types.efs_in_transit_encryption
 
         out["in_transit_encryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.deserialize_aws_json_1_1(
+            capo_datasync.types.efs_in_transit_encryption._deserialize_aws_json_1_1(
                 data["InTransitEncryption"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationEfsResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationEfsResponse:
     out: DescribeLocationEfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -80,13 +80,13 @@ def deserialize_cbor(data: dict) -> DescribeLocationEfsResponse:
     if data.get("Ec2Config") is not None:
         import capo_datasync.types.ec2_config
 
-        out["ec2_config"] = capo_datasync.types.ec2_config.deserialize_cbor(
+        out["ec2_config"] = capo_datasync.types.ec2_config._deserialize_cbor(
             data["Ec2Config"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("AccessPointArn") is not None:
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationEfsResponse:
         import capo_datasync.types.efs_in_transit_encryption
 
         out["in_transit_encryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.deserialize_cbor(
+            capo_datasync.types.efs_in_transit_encryption._deserialize_cbor(
                 data["InTransitEncryption"]
             )
         )

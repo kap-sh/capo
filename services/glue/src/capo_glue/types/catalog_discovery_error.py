@@ -21,7 +21,7 @@ class CatalogDiscoveryError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CatalogDiscoveryError:
+def _deserialize_aws_json_1_1(data: dict) -> CatalogDiscoveryError:
     out: CatalogDiscoveryError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

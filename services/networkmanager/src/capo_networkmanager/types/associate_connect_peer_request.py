@@ -23,7 +23,7 @@ class AssociateConnectPeerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateConnectPeerRequest) -> dict:
+def _serialize_json(value: AssociateConnectPeerRequest) -> dict:
     out: dict = {}
     out["ConnectPeerId"] = value["connect_peer_id"]
     out["DeviceId"] = value["device_id"]

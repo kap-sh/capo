@@ -11,7 +11,7 @@ ConnectPeerBgpConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectPeerBgpConfigurationList:
+def _deserialize_json(data: list) -> ConnectPeerBgpConfigurationList:
     import capo_networkmanager.types.connect_peer_bgp_configuration
 
     out: ConnectPeerBgpConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConnectPeerBgpConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.connect_peer_bgp_configuration.deserialize_json(
+            capo_networkmanager.types.connect_peer_bgp_configuration._deserialize_json(
                 item
             )
         )

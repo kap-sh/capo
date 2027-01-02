@@ -14,7 +14,7 @@ class IssueArtifactProducerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssueArtifactProducerSummary:
+def _deserialize_json(data: dict) -> IssueArtifactProducerSummary:
     out: IssueArtifactProducerSummary = {}  # type: ignore[typeddict-item]
     if data.get("agent") is not None:
         out["agent"] = data["agent"]

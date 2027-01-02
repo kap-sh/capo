@@ -10,9 +10,9 @@ AccessType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessType) -> str:
+def _serialize_aws_json_1_0(value: AccessType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> AccessType:
+def _deserialize_aws_json_1_0(data: str) -> AccessType:
     return cast(AccessType, data)

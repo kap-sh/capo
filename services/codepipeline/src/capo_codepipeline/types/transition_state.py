@@ -29,7 +29,7 @@ class TransitionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TransitionState:
+def _deserialize_aws_json_1_1(data: dict) -> TransitionState:
     out: TransitionState = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransitionState:
         import capo_codepipeline.types.last_changed_at
 
         out["last_changed_at"] = (
-            capo_codepipeline.types.last_changed_at.deserialize_aws_json_1_1(
+            capo_codepipeline.types.last_changed_at._deserialize_aws_json_1_1(
                 data["lastChangedAt"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransitionState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TransitionState:
+def _deserialize_cbor(data: dict) -> TransitionState:
     out: TransitionState = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> TransitionState:
         import capo_codepipeline.types.last_changed_at
 
         out["last_changed_at"] = (
-            capo_codepipeline.types.last_changed_at.deserialize_cbor(
+            capo_codepipeline.types.last_changed_at._deserialize_cbor(
                 data["lastChangedAt"]
             )
         )

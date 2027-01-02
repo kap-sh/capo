@@ -21,13 +21,13 @@ class ReferenceLineValueLabelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineValueLabelConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineValueLabelConfiguration) -> dict:
     out: dict = {}
     if "relative_position" in value:
         import capo_quicksight.types.reference_line_value_label_relative_position
 
         out["RelativePosition"] = (
-            capo_quicksight.types.reference_line_value_label_relative_position.serialize_json(
+            capo_quicksight.types.reference_line_value_label_relative_position._serialize_json(
                 value["relative_position"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ReferenceLineValueLabelConfiguration) -> dict:
         import capo_quicksight.types.numeric_format_configuration
 
         out["FormatConfiguration"] = (
-            capo_quicksight.types.numeric_format_configuration.serialize_json(
+            capo_quicksight.types.numeric_format_configuration._serialize_json(
                 value["format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineValueLabelConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineValueLabelConfiguration:
     out: ReferenceLineValueLabelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RelativePosition") is not None:
         import capo_quicksight.types.reference_line_value_label_relative_position
 
         out["relative_position"] = (
-            capo_quicksight.types.reference_line_value_label_relative_position.deserialize_json(
+            capo_quicksight.types.reference_line_value_label_relative_position._deserialize_json(
                 data["RelativePosition"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ReferenceLineValueLabelConfiguration:
         import capo_quicksight.types.numeric_format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.numeric_format_configuration.deserialize_json(
+            capo_quicksight.types.numeric_format_configuration._deserialize_json(
                 data["FormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReferenceLineValueLabelConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ReferenceLineValueLabelConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "format_configuration" in value:
         import capo_quicksight.types.numeric_format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.numeric_format_configuration.redact_sensitive(
+            capo_quicksight.types.numeric_format_configuration._redact_sensitive(
                 value["format_configuration"]
             )
         )

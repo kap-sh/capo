@@ -16,7 +16,7 @@ class InvalidNumericDataException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidNumericDataException_:
+def _deserialize_json(data: dict) -> InvalidNumericDataException_:
     out: InvalidNumericDataException_ = {}  # type: ignore[typeddict-item]
     if data.get("detailedMessage") is not None:
         out["detailed_message"] = data["detailedMessage"]
@@ -56,7 +56,7 @@ class InvalidNumericDataException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidNumericDataException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

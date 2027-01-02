@@ -17,7 +17,7 @@ class UnprocessedIdentityId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnprocessedIdentityId:
+def _deserialize_aws_json_1_1(data: dict) -> UnprocessedIdentityId:
     out: UnprocessedIdentityId = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:
         out["identity_id"] = data["IdentityId"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> UnprocessedIdentityId:
         import capo_cognito_identity.types.error_code
 
         out["error_code"] = (
-            capo_cognito_identity.types.error_code.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )

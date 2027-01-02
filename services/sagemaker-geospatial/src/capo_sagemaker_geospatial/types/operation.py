@@ -18,7 +18,7 @@ class Operation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Operation) -> dict:
+def _serialize_json(value: Operation) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Equation"] = value["equation"]
@@ -27,7 +27,7 @@ def serialize_json(value: Operation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Operation:
+def _deserialize_json(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

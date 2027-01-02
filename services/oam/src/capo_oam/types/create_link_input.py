@@ -28,23 +28,23 @@ class CreateLinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLinkInput) -> dict:
+def _serialize_json(value: CreateLinkInput) -> dict:
     out: dict = {}
     out["LabelTemplate"] = value["label_template"]
     import capo_oam.types.resource_types_input
 
-    out["ResourceTypes"] = capo_oam.types.resource_types_input.serialize_json(
+    out["ResourceTypes"] = capo_oam.types.resource_types_input._serialize_json(
         value["resource_types"]
     )
     out["SinkIdentifier"] = value["sink_identifier"]
     if "tags" in value:
         import capo_oam.types.tag_map_input
 
-        out["Tags"] = capo_oam.types.tag_map_input.serialize_json(value["tags"])
+        out["Tags"] = capo_oam.types.tag_map_input._serialize_json(value["tags"])
     if "link_configuration" in value:
         import capo_oam.types.link_configuration
 
-        out["LinkConfiguration"] = capo_oam.types.link_configuration.serialize_json(
+        out["LinkConfiguration"] = capo_oam.types.link_configuration._serialize_json(
             value["link_configuration"]
         )
     return out

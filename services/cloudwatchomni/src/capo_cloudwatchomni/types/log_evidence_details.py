@@ -11,7 +11,7 @@ class LogEvidenceDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LogEvidenceDetails:
+def _deserialize_cbor(data: dict) -> LogEvidenceDetails:
     out: LogEvidenceDetails = {}  # type: ignore[typeddict-item]
     if data.get("statusClass") is not None:
         out["status_class"] = data["statusClass"]

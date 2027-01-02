@@ -16,12 +16,12 @@ class GetVectorBucketOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVectorBucketOutput:
+def _deserialize_json(data: dict) -> GetVectorBucketOutput:
     out: GetVectorBucketOutput = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucket") is not None:
         import capo_s3vectors.types.vector_bucket
 
-        out["vector_bucket"] = capo_s3vectors.types.vector_bucket.deserialize_json(
+        out["vector_bucket"] = capo_s3vectors.types.vector_bucket._deserialize_json(
             data["vectorBucket"]
         )
     else:

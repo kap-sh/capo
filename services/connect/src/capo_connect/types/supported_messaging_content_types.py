@@ -11,5 +11,5 @@ SupportedMessagingContentTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedMessagingContentTypes) -> list:
+def _serialize_json(value: SupportedMessagingContentTypes) -> list:
     return list(value)

@@ -23,7 +23,7 @@ class ListLensReviewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLensReviewsOutput:
+def _deserialize_json(data: dict) -> ListLensReviewsOutput:
     out: ListLensReviewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListLensReviewsOutput:
         import capo_wellarchitected.types.lens_review_summaries
 
         out["lens_review_summaries"] = (
-            capo_wellarchitected.types.lens_review_summaries.deserialize_json(
+            capo_wellarchitected.types.lens_review_summaries._deserialize_json(
                 data["LensReviewSummaries"]
             )
         )

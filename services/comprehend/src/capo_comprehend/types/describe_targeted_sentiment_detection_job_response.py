@@ -16,7 +16,7 @@ class DescribeTargetedSentimentDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeTargetedSentimentDetectionJobResponse:
     out: DescribeTargetedSentimentDetectionJobResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_comprehend.types.targeted_sentiment_detection_job_properties
 
         out["targeted_sentiment_detection_job_properties"] = (
-            capo_comprehend.types.targeted_sentiment_detection_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.targeted_sentiment_detection_job_properties._deserialize_aws_json_1_1(
                 data["TargetedSentimentDetectionJobProperties"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTargetedSentimentDetectionJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeTargetedSentimentDetectionJobResponse:
     out: DescribeTargetedSentimentDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TargetedSentimentDetectionJobProperties") is not None:
         import capo_comprehend.types.targeted_sentiment_detection_job_properties
 
         out["targeted_sentiment_detection_job_properties"] = (
-            capo_comprehend.types.targeted_sentiment_detection_job_properties.deserialize_cbor(
+            capo_comprehend.types.targeted_sentiment_detection_job_properties._deserialize_cbor(
                 data["TargetedSentimentDetectionJobProperties"]
             )
         )

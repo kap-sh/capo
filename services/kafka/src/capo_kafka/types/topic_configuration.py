@@ -20,18 +20,18 @@ class TopicConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicConfiguration) -> dict:
+def _serialize_json(value: TopicConfiguration) -> dict:
     out: dict = {}
     if "record_converter" in value:
         import capo_kafka.types.record_converter
 
-        out["recordConverter"] = capo_kafka.types.record_converter.serialize_json(
+        out["recordConverter"] = capo_kafka.types.record_converter._serialize_json(
             value["record_converter"]
         )
     if "record_schema" in value:
         import capo_kafka.types.record_schema
 
-        out["recordSchema"] = capo_kafka.types.record_schema.serialize_json(
+        out["recordSchema"] = capo_kafka.types.record_schema._serialize_json(
             value["record_schema"]
         )
     if "topic_arn" in value:
@@ -39,18 +39,18 @@ def serialize_json(value: TopicConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TopicConfiguration:
+def _deserialize_json(data: dict) -> TopicConfiguration:
     out: TopicConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("recordConverter") is not None:
         import capo_kafka.types.record_converter
 
-        out["record_converter"] = capo_kafka.types.record_converter.deserialize_json(
+        out["record_converter"] = capo_kafka.types.record_converter._deserialize_json(
             data["recordConverter"]
         )
     if data.get("recordSchema") is not None:
         import capo_kafka.types.record_schema
 
-        out["record_schema"] = capo_kafka.types.record_schema.deserialize_json(
+        out["record_schema"] = capo_kafka.types.record_schema._deserialize_json(
             data["recordSchema"]
         )
     if data.get("topicArn") is not None:

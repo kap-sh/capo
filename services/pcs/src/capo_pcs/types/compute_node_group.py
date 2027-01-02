@@ -83,7 +83,7 @@ class ComputeNodeGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
+def _deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
     out: ComputeNodeGroup = {}  # type: ignore[typeddict-item]
     if data.get("amiId") is not None:
         out["ami_id"] = data["amiId"]
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_pcs.types.security_group_id_list.deserialize_aws_json_1_0(
+            capo_pcs.types.security_group_id_list._deserialize_aws_json_1_0(
                 data["securityGroupIds"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.compute_node_group_status
 
         out["status"] = (
-            capo_pcs.types.compute_node_group_status.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
     if data.get("subnetIds") is not None:
         import capo_pcs.types.subnet_id_list
 
-        out["subnet_ids"] = capo_pcs.types.subnet_id_list.deserialize_aws_json_1_0(
+        out["subnet_ids"] = capo_pcs.types.subnet_id_list._deserialize_aws_json_1_0(
             data["subnetIds"]
         )
     else:
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.purchase_option
 
         out["purchase_option"] = (
-            capo_pcs.types.purchase_option.deserialize_aws_json_1_0(
+            capo_pcs.types.purchase_option._deserialize_aws_json_1_0(
                 data["purchaseOption"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.launch_template_mode
 
         out["launch_template_mode"] = (
-            capo_pcs.types.launch_template_mode.deserialize_aws_json_1_0(
+            capo_pcs.types.launch_template_mode._deserialize_aws_json_1_0(
                 data["launchTemplateMode"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.custom_launch_template
 
         out["custom_launch_template"] = (
-            capo_pcs.types.custom_launch_template.deserialize_aws_json_1_0(
+            capo_pcs.types.custom_launch_template._deserialize_aws_json_1_0(
                 data["customLaunchTemplate"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.scaling_configuration
 
         out["scaling_configuration"] = (
-            capo_pcs.types.scaling_configuration.deserialize_aws_json_1_0(
+            capo_pcs.types.scaling_configuration._deserialize_aws_json_1_0(
                 data["scalingConfiguration"]
             )
         )
@@ -200,22 +200,24 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
     if data.get("instanceConfigs") is not None:
         import capo_pcs.types.instance_list
 
-        out["instance_configs"] = capo_pcs.types.instance_list.deserialize_aws_json_1_0(
-            data["instanceConfigs"]
+        out["instance_configs"] = (
+            capo_pcs.types.instance_list._deserialize_aws_json_1_0(
+                data["instanceConfigs"]
+            )
         )
     else:
         out["instance_configs"] = []
     if data.get("spotOptions") is not None:
         import capo_pcs.types.spot_options
 
-        out["spot_options"] = capo_pcs.types.spot_options.deserialize_aws_json_1_0(
+        out["spot_options"] = capo_pcs.types.spot_options._deserialize_aws_json_1_0(
             data["spotOptions"]
         )
     if data.get("slurmConfiguration") is not None:
         import capo_pcs.types.compute_node_group_slurm_configuration
 
         out["slurm_configuration"] = (
-            capo_pcs.types.compute_node_group_slurm_configuration.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_slurm_configuration._deserialize_aws_json_1_0(
                 data["slurmConfiguration"]
             )
         )
@@ -223,7 +225,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.node_lifecycle_actions
 
         out["node_lifecycle_actions"] = (
-            capo_pcs.types.node_lifecycle_actions.deserialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_actions._deserialize_aws_json_1_0(
                 data["nodeLifecycleActions"]
             )
         )
@@ -231,14 +233,14 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         import capo_pcs.types.instance_health_checks
 
         out["instance_health_checks"] = (
-            capo_pcs.types.instance_health_checks.deserialize_aws_json_1_0(
+            capo_pcs.types.instance_health_checks._deserialize_aws_json_1_0(
                 data["instanceHealthChecks"]
             )
         )
     if data.get("errorInfo") is not None:
         import capo_pcs.types.error_info_list
 
-        out["error_info"] = capo_pcs.types.error_info_list.deserialize_aws_json_1_0(
+        out["error_info"] = capo_pcs.types.error_info_list._deserialize_aws_json_1_0(
             data["errorInfo"]
         )
     return out

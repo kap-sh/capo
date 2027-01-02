@@ -17,7 +17,7 @@ class GetAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAdminAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAdminAccountResponse:
     out: GetAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:
         out["admin_account"] = data["AdminAccount"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdminAccountResponse:
         import capo_fms.types.account_role_status
 
         out["role_status"] = (
-            capo_fms.types.account_role_status.deserialize_aws_json_1_1(
+            capo_fms.types.account_role_status._deserialize_aws_json_1_1(
                 data["RoleStatus"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdminAccountResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAdminAccountResponse:
+def _deserialize_cbor(data: dict) -> GetAdminAccountResponse:
     out: GetAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:
         out["admin_account"] = data["AdminAccount"]
     if data.get("RoleStatus") is not None:
         import capo_fms.types.account_role_status
 
-        out["role_status"] = capo_fms.types.account_role_status.deserialize_cbor(
+        out["role_status"] = capo_fms.types.account_role_status._deserialize_cbor(
             data["RoleStatus"]
         )
     return out

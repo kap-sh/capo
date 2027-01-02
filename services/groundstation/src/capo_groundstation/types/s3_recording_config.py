@@ -20,7 +20,7 @@ class S3RecordingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3RecordingConfig) -> dict:
+def _serialize_json(value: S3RecordingConfig) -> dict:
     out: dict = {}
     out["bucketArn"] = value["bucket_arn"]
     out["roleArn"] = value["role_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: S3RecordingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3RecordingConfig:
+def _deserialize_json(data: dict) -> S3RecordingConfig:
     out: S3RecordingConfig = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]

@@ -34,7 +34,7 @@ class ActivityTypeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityTypeConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityTypeConfiguration:
     out: ActivityTypeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("defaultTaskStartToCloseTimeout") is not None:
         out["default_task_start_to_close_timeout"] = data[
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTypeConfiguration:
     if data.get("defaultTaskList") is not None:
         import capo_swf.types.task_list
 
-        out["default_task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["default_task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["defaultTaskList"]
         )
     if data.get("defaultTaskPriority") is not None:

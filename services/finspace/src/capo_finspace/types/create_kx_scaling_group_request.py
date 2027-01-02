@@ -29,7 +29,7 @@ class CreateKxScalingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxScalingGroupRequest) -> dict:
+def _serialize_json(value: CreateKxScalingGroupRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["scalingGroupName"] = value["scaling_group_name"]
@@ -38,5 +38,5 @@ def serialize_json(value: CreateKxScalingGroupRequest) -> dict:
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     return out

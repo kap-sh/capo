@@ -19,7 +19,7 @@ class AssociateOrganizationalUnitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateOrganizationalUnitRequest) -> dict:
+def _serialize_json(value: AssociateOrganizationalUnitRequest) -> dict:
     out: dict = {}
     out["notificationConfigurationArn"] = value["notification_configuration_arn"]
     return out

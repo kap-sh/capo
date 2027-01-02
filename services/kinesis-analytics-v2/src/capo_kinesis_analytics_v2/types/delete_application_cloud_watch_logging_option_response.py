@@ -31,7 +31,7 @@ class DeleteApplicationCloudWatchLoggingOptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DeleteApplicationCloudWatchLoggingOptionResponse:
     out: DeleteApplicationCloudWatchLoggingOptionResponse = {}  # type: ignore[typeddict-item]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(
         import capo_kinesis_analytics_v2.types.cloud_watch_logging_option_descriptions
 
         out["cloud_watch_logging_option_descriptions"] = (
-            capo_kinesis_analytics_v2.types.cloud_watch_logging_option_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.cloud_watch_logging_option_descriptions._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptionDescriptions"]
             )
         )

@@ -16,7 +16,7 @@ class TableToReload(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableToReload) -> dict:
+def _serialize_aws_json_1_1(value: TableToReload) -> dict:
     out: dict = {}
     out["SchemaName"] = value["schema_name"]
     out["TableName"] = value["table_name"]

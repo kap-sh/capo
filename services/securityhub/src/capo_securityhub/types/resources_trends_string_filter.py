@@ -18,20 +18,20 @@ class ResourcesTrendsStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesTrendsStringFilter) -> dict:
+def _serialize_json(value: ResourcesTrendsStringFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_securityhub.types.resources_trends_string_field
 
         out["FieldName"] = (
-            capo_securityhub.types.resources_trends_string_field.serialize_json(
+            capo_securityhub.types.resources_trends_string_field._serialize_json(
                 value["field_name"]
             )
         )
     if "filter" in value:
         import capo_securityhub.types.string_filter
 
-        out["Filter"] = capo_securityhub.types.string_filter.serialize_json(
+        out["Filter"] = capo_securityhub.types.string_filter._serialize_json(
             value["filter"]
         )
     return out

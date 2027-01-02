@@ -47,7 +47,7 @@ class CreateSecondaryNetworkRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateSecondaryNetworkRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,19 +60,19 @@ def serialize_ec2_query(
     if "network_type" in value:
         import capo_ec2.types.secondary_network_type
 
-        capo_ec2.types.secondary_network_type.serialize_ec2_query(
+        capo_ec2.types.secondary_network_type._serialize_ec2_query(
             value["network_type"], pairs, f"{key_prefix}NetworkType"
         )
     if "vlan_mode" in value:
         import capo_ec2.types.secondary_network_vlan_mode
 
-        capo_ec2.types.secondary_network_vlan_mode.serialize_ec2_query(
+        capo_ec2.types.secondary_network_vlan_mode._serialize_ec2_query(
             value["vlan_mode"], pairs, f"{key_prefix}VlanMode"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "availability_zone" in value:

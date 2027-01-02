@@ -51,52 +51,52 @@ class ConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionInput) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_glue.types.connection_type
 
-    out["ConnectionType"] = capo_glue.types.connection_type.serialize_aws_json_1_1(
+    out["ConnectionType"] = capo_glue.types.connection_type._serialize_aws_json_1_1(
         value["connection_type"]
     )
     if "match_criteria" in value:
         import capo_glue.types.match_criteria
 
-        out["MatchCriteria"] = capo_glue.types.match_criteria.serialize_aws_json_1_1(
+        out["MatchCriteria"] = capo_glue.types.match_criteria._serialize_aws_json_1_1(
             value["match_criteria"]
         )
     import capo_glue.types.connection_properties
 
     out["ConnectionProperties"] = (
-        capo_glue.types.connection_properties.serialize_aws_json_1_1(
+        capo_glue.types.connection_properties._serialize_aws_json_1_1(
             value["connection_properties"]
         )
     )
     if "spark_properties" in value:
         import capo_glue.types.property_map
 
-        out["SparkProperties"] = capo_glue.types.property_map.serialize_aws_json_1_1(
+        out["SparkProperties"] = capo_glue.types.property_map._serialize_aws_json_1_1(
             value["spark_properties"]
         )
     if "athena_properties" in value:
         import capo_glue.types.property_map
 
-        out["AthenaProperties"] = capo_glue.types.property_map.serialize_aws_json_1_1(
+        out["AthenaProperties"] = capo_glue.types.property_map._serialize_aws_json_1_1(
             value["athena_properties"]
         )
     if "python_properties" in value:
         import capo_glue.types.property_map
 
-        out["PythonProperties"] = capo_glue.types.property_map.serialize_aws_json_1_1(
+        out["PythonProperties"] = capo_glue.types.property_map._serialize_aws_json_1_1(
             value["python_properties"]
         )
     if "physical_connection_requirements" in value:
         import capo_glue.types.physical_connection_requirements
 
         out["PhysicalConnectionRequirements"] = (
-            capo_glue.types.physical_connection_requirements.serialize_aws_json_1_1(
+            capo_glue.types.physical_connection_requirements._serialize_aws_json_1_1(
                 value["physical_connection_requirements"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: ConnectionInput) -> dict:
         import capo_glue.types.authentication_configuration_input
 
         out["AuthenticationConfiguration"] = (
-            capo_glue.types.authentication_configuration_input.serialize_aws_json_1_1(
+            capo_glue.types.authentication_configuration_input._serialize_aws_json_1_1(
                 value["authentication_configuration"]
             )
         )
@@ -113,20 +113,20 @@ def serialize_aws_json_1_1(value: ConnectionInput) -> dict:
         import capo_glue.types.compute_environment_list
 
         out["ValidateForComputeEnvironments"] = (
-            capo_glue.types.compute_environment_list.serialize_aws_json_1_1(
+            capo_glue.types.compute_environment_list._serialize_aws_json_1_1(
                 value["validate_for_compute_environments"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_configuration" in value:
         import capo_glue.types.authentication_configuration_input
 
         out["authentication_configuration"] = (
-            capo_glue.types.authentication_configuration_input.redact_sensitive(
+            capo_glue.types.authentication_configuration_input._redact_sensitive(
                 value["authentication_configuration"]
             )
         )

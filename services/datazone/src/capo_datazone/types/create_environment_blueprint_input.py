@@ -35,7 +35,7 @@ class CreateEnvironmentBlueprintInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentBlueprintInput) -> dict:
+def _serialize_json(value: CreateEnvironmentBlueprintInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateEnvironmentBlueprintInput) -> dict:
     import capo_datazone.types.provisioning_properties
 
     out["provisioningProperties"] = (
-        capo_datazone.types.provisioning_properties.serialize_json(
+        capo_datazone.types.provisioning_properties._serialize_json(
             value["provisioning_properties"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: CreateEnvironmentBlueprintInput) -> dict:
         import capo_datazone.types.custom_parameter_list
 
         out["userParameters"] = (
-            capo_datazone.types.custom_parameter_list.serialize_json(
+            capo_datazone.types.custom_parameter_list._serialize_json(
                 value["user_parameters"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_json(value: CreateEnvironmentBlueprintInput) -> dict:
         import capo_datazone.types.blueprint_category
 
         out["blueprintCategory"] = (
-            capo_datazone.types.blueprint_category.serialize_json(
+            capo_datazone.types.blueprint_category._serialize_json(
                 value["blueprint_category"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentBlueprintInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentBlueprintInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -74,7 +74,7 @@ def redact_sensitive(value: CreateEnvironmentBlueprintInput) -> dict[str, Any]:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.redact_sensitive(
+            capo_datazone.types.custom_parameter_list._redact_sensitive(
                 value["user_parameters"]
             )
         )

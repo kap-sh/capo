@@ -16,13 +16,13 @@ class DescribeLogGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLogGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLogGroupsResponse:
     out: DescribeLogGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroups") is not None:
         import capo_cloudwatch_logs.types.log_groups
 
         out["log_groups"] = (
-            capo_cloudwatch_logs.types.log_groups.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_groups._deserialize_aws_json_1_1(
                 data["logGroups"]
             )
         )

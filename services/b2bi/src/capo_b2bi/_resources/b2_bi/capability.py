@@ -93,7 +93,7 @@ class Capability:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCapability")
         )
         input_: capo_b2bi.types.create_capability_request.CreateCapabilityRequest = {
@@ -156,7 +156,7 @@ class Capability:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCapability")
         )
         input_: capo_b2bi.types.get_capability_request.GetCapabilityRequest = {
@@ -222,7 +222,7 @@ class Capability:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCapability")
         )
         input_: capo_b2bi.types.update_capability_request.UpdateCapabilityRequest = {
@@ -281,7 +281,7 @@ class Capability:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCapability")
         )
         input_: capo_b2bi.types.delete_capability_request.DeleteCapabilityRequest = {
@@ -336,7 +336,7 @@ class Capability:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCapabilities")
         )
         input_: capo_b2bi.types.list_capabilities_request.ListCapabilitiesRequest = {}
@@ -412,7 +412,7 @@ class AsyncCapability:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCapability")
         )
         input_: capo_b2bi.types.create_capability_request.CreateCapabilityRequest = {
@@ -476,7 +476,7 @@ class AsyncCapability:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCapability")
         )
         input_: capo_b2bi.types.get_capability_request.GetCapabilityRequest = {
@@ -543,7 +543,7 @@ class AsyncCapability:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCapability")
         )
         input_: capo_b2bi.types.update_capability_request.UpdateCapabilityRequest = {
@@ -603,7 +603,7 @@ class AsyncCapability:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCapability")
         )
         input_: capo_b2bi.types.delete_capability_request.DeleteCapabilityRequest = {
@@ -659,7 +659,7 @@ class AsyncCapability:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCapabilities")
         )
         input_: capo_b2bi.types.list_capabilities_request.ListCapabilitiesRequest = {}

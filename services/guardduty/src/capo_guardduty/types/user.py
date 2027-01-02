@@ -23,7 +23,7 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> User:
+def _deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,5 +36,5 @@ def deserialize_json(data: dict) -> User:
     if data.get("account") is not None:
         import capo_guardduty.types.account
 
-        out["account"] = capo_guardduty.types.account.deserialize_json(data["account"])
+        out["account"] = capo_guardduty.types.account._deserialize_json(data["account"])
     return out

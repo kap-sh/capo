@@ -21,13 +21,13 @@ class InventoryCertificateTypeGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryCertificateTypeGroup:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryCertificateTypeGroup:
     out: InventoryCertificateTypeGroup = {}  # type: ignore[typeddict-item]
     if data.get("CertificateType") is not None:
         import capo_acm.types.inventory_certificate_type
 
         out["certificate_type"] = (
-            capo_acm.types.inventory_certificate_type.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_certificate_type._deserialize_aws_json_1_1(
                 data["CertificateType"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificateTypeGroup:
         import capo_acm.types.inventory_aggregate_group_list
 
         out["groups"] = (
-            capo_acm.types.inventory_aggregate_group_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_aggregate_group_list._deserialize_aws_json_1_1(
                 data["Groups"]
             )
         )

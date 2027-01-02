@@ -36,11 +36,11 @@ class AssociateAgentCollaboratorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAgentCollaboratorRequest) -> dict:
+def _serialize_json(value: AssociateAgentCollaboratorRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.agent_descriptor
 
-    out["agentDescriptor"] = capo_bedrock_agent.types.agent_descriptor.serialize_json(
+    out["agentDescriptor"] = capo_bedrock_agent.types.agent_descriptor._serialize_json(
         value["agent_descriptor"]
     )
     out["collaboratorName"] = value["collaborator_name"]
@@ -49,7 +49,7 @@ def serialize_json(value: AssociateAgentCollaboratorRequest) -> dict:
         import capo_bedrock_agent.types.relay_conversation_history
 
         out["relayConversationHistory"] = (
-            capo_bedrock_agent.types.relay_conversation_history.serialize_json(
+            capo_bedrock_agent.types.relay_conversation_history._serialize_json(
                 value["relay_conversation_history"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: AssociateAgentCollaboratorRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AssociateAgentCollaboratorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateAgentCollaboratorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "collaboration_instruction" in value:
         out["collaboration_instruction"] = "*** Sensitive Data Redacted ***"

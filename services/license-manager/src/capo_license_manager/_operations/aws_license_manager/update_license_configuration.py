@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_license_manager.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_license_manager.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AuthorizationException":
-            raise capo_license_manager.errors.authorization_exception.AuthorizationException.from_aws_json_1_1(
+            raise capo_license_manager.errors.authorization_exception.AuthorizationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_license_manager.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_license_manager.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_license_manager.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_license_manager.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RateLimitExceededException":
-            raise capo_license_manager.errors.rate_limit_exceeded_exception.RateLimitExceededException.from_aws_json_1_1(
+            raise capo_license_manager.errors.rate_limit_exceeded_exception.RateLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_license_manager.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_aws_json_1_1(
+            raise capo_license_manager.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerInternalException":
-            raise capo_license_manager.errors.server_internal_exception.ServerInternalException.from_aws_json_1_1(
+            raise capo_license_manager.errors.server_internal_exception.ServerInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSLicenseManager.UpdateLicenseConfiguration"
     body: bytes | None = json.dumps(
-        capo_license_manager.types.update_license_configuration_request.serialize_aws_json_1_1(
+        capo_license_manager.types.update_license_configuration_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

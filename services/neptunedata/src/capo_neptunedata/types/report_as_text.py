@@ -7,5 +7,5 @@ ReportAsText: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReportAsText:
+def _deserialize_json(data: str) -> ReportAsText:
     return base64.b64decode(data)

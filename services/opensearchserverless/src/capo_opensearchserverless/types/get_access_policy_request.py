@@ -17,7 +17,7 @@ class GetAccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAccessPolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAccessPolicyRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["name"] = value["name"]

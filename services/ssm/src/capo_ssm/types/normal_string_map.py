@@ -11,7 +11,7 @@ NormalStringMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NormalStringMap:
+def _deserialize_aws_json_1_1(data: dict) -> NormalStringMap:
     out: NormalStringMap = {}
     for key, value in data.items():
         if value is None:

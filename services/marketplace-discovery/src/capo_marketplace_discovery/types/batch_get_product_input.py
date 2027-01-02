@@ -14,12 +14,12 @@ class BatchGetProductInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetProductInput) -> dict:
+def _serialize_json(value: BatchGetProductInput) -> dict:
     out: dict = {}
     import capo_marketplace_discovery.types.batch_get_product_request_entry_list
 
     out["requests"] = (
-        capo_marketplace_discovery.types.batch_get_product_request_entry_list.serialize_json(
+        capo_marketplace_discovery.types.batch_get_product_request_entry_list._serialize_json(
             value["requests"]
         )
     )

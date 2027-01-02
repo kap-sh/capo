@@ -11,7 +11,7 @@ SnapshotSortingEntityList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SnapshotSortingEntityList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_redshift.types.snapshot_sorting_entity
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_redshift.types.snapshot_sorting_entity.serialize_query(
+        capo_redshift.types.snapshot_sorting_entity._serialize_query(
             item, pairs, f"{prefix}.SnapshotSortingEntity.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: SnapshotSortingEntityList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_redshift.types.snapshot_sorting_entity
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_redshift.types.snapshot_sorting_entity.serialize_query(
+        capo_redshift.types.snapshot_sorting_entity._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

@@ -182,7 +182,7 @@ class AsyncRolesAnywhereClient:
         self.subject = AsyncSubject(self)
         self.trust_anchor = AsyncTrustAnchor(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -258,11 +258,11 @@ class AsyncRolesAnywhereClient:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.list_tags_for_resource_response
 
-            return capo_rolesanywhere.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_rolesanywhere.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -319,7 +319,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutNotificationSettings")
         )
         input_: capo_rolesanywhere.types.put_notification_settings_request.PutNotificationSettingsRequest = {
@@ -376,7 +376,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetNotificationSettings")
         )
         input_: capo_rolesanywhere.types.reset_notification_settings_request.ResetNotificationSettingsRequest = {
@@ -434,11 +434,11 @@ class AsyncRolesAnywhereClient:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.tag_resource_request
 
-            return capo_rolesanywhere.types.tag_resource_request.redact_sensitive(
+            return capo_rolesanywhere.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -496,11 +496,11 @@ class AsyncRolesAnywhereClient:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.untag_resource_request
 
-            return capo_rolesanywhere.types.untag_resource_request.redact_sensitive(
+            return capo_rolesanywhere.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -565,9 +565,9 @@ class AsyncRolesAnywhereClient:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.import_crl_request
 
-            return capo_rolesanywhere.types.import_crl_request.redact_sensitive(input_)
+            return capo_rolesanywhere.types.import_crl_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportCrl", redact_input=_redact_input)
         )
         input_: capo_rolesanywhere.types.import_crl_request.ImportCrlRequest = {
@@ -622,7 +622,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -677,7 +677,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCrl")
         )
         input_: capo_rolesanywhere.types.update_crl_request.UpdateCrlRequest = {
@@ -731,7 +731,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -781,7 +781,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrls")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -853,7 +853,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -901,7 +901,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableCrl")
         )
         input_: capo_rolesanywhere.types.scalar_crl_request.ScalarCrlRequest = {
@@ -978,11 +978,11 @@ class AsyncRolesAnywhereClient:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.create_profile_request
 
-            return capo_rolesanywhere.types.create_profile_request.redact_sensitive(
+            return capo_rolesanywhere.types.create_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateProfile", redact_input=_redact_input),
         )
@@ -1050,7 +1050,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -1121,7 +1121,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_rolesanywhere.types.update_profile_request.UpdateProfileRequest = {
@@ -1185,7 +1185,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -1235,7 +1235,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -1319,7 +1319,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttributeMapping")
         )
         input_: capo_rolesanywhere.types.delete_attribute_mapping_request.DeleteAttributeMappingRequest = {
@@ -1370,7 +1370,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -1418,7 +1418,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -1476,7 +1476,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAttributeMapping")
         )
         input_: capo_rolesanywhere.types.put_attribute_mapping_request.PutAttributeMappingRequest = {
@@ -1526,7 +1526,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubject")
         )
         input_: capo_rolesanywhere.types.scalar_subject_request.ScalarSubjectRequest = {
@@ -1576,7 +1576,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubjects")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -1668,12 +1668,12 @@ class AsyncRolesAnywhereClient:
             import capo_rolesanywhere.types.create_trust_anchor_request
 
             return (
-                capo_rolesanywhere.types.create_trust_anchor_request.redact_sensitive(
+                capo_rolesanywhere.types.create_trust_anchor_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTrustAnchor", redact_input=_redact_input),
         )
@@ -1734,7 +1734,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -1791,7 +1791,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrustAnchor")
         )
         input_: capo_rolesanywhere.types.update_trust_anchor_request.UpdateTrustAnchorRequest = {
@@ -1847,7 +1847,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -1899,7 +1899,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrustAnchors")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -1973,7 +1973,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {
@@ -2021,7 +2021,7 @@ class AsyncRolesAnywhereClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableTrustAnchor")
         )
         input_: capo_rolesanywhere.types.scalar_trust_anchor_request.ScalarTrustAnchorRequest = {

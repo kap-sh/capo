@@ -11,10 +11,10 @@ OntologyReferenceList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyReferenceList) -> list:
+def _serialize_cbor(value: OntologyReferenceList) -> list:
     import capo_context.types.ontology_reference
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.ontology_reference.serialize_cbor(item))
+        out.append(capo_context.types.ontology_reference._serialize_cbor(item))
     return out

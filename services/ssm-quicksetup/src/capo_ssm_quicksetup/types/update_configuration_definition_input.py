@@ -29,7 +29,7 @@ class UpdateConfigurationDefinitionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationDefinitionInput) -> dict:
+def _serialize_json(value: UpdateConfigurationDefinitionInput) -> dict:
     out: dict = {}
     if "type_version" in value:
         out["TypeVersion"] = value["type_version"]
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateConfigurationDefinitionInput) -> dict:
         import capo_ssm_quicksetup.types.configuration_parameters_map
 
         out["Parameters"] = (
-            capo_ssm_quicksetup.types.configuration_parameters_map.serialize_json(
+            capo_ssm_quicksetup.types.configuration_parameters_map._serialize_json(
                 value["parameters"]
             )
         )

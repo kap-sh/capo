@@ -16,26 +16,26 @@ class GetIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdentityProviderResponse:
+def _deserialize_json(data: dict) -> GetIdentityProviderResponse:
     out: GetIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("identityProvider") is not None:
         import capo_workspaces_web.types.identity_provider
 
         out["identity_provider"] = (
-            capo_workspaces_web.types.identity_provider.deserialize_json(
+            capo_workspaces_web.types.identity_provider._deserialize_json(
                 data["identityProvider"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetIdentityProviderResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetIdentityProviderResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider" in value:
         import capo_workspaces_web.types.identity_provider
 
         out["identity_provider"] = (
-            capo_workspaces_web.types.identity_provider.redact_sensitive(
+            capo_workspaces_web.types.identity_provider._redact_sensitive(
                 value["identity_provider"]
             )
         )

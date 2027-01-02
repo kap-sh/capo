@@ -6,5 +6,5 @@ CapabilityFailureReason: TypeAlias = Literal["KMS_KEY_INSUFFICIENT_PERMISSION",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CapabilityFailureReason:
+def _deserialize_json(data: str) -> CapabilityFailureReason:
     return cast(CapabilityFailureReason, data)

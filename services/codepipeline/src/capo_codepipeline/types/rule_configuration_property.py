@@ -31,7 +31,7 @@ class RuleConfigurationProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleConfigurationProperty:
+def _deserialize_aws_json_1_1(data: dict) -> RuleConfigurationProperty:
     out: RuleConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleConfigurationProperty:
         import capo_codepipeline.types.rule_configuration_property_type
 
         out["type"] = (
-            capo_codepipeline.types.rule_configuration_property_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_configuration_property_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleConfigurationProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleConfigurationProperty:
+def _deserialize_cbor(data: dict) -> RuleConfigurationProperty:
     out: RuleConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> RuleConfigurationProperty:
         import capo_codepipeline.types.rule_configuration_property_type
 
         out["type"] = (
-            capo_codepipeline.types.rule_configuration_property_type.deserialize_cbor(
+            capo_codepipeline.types.rule_configuration_property_type._deserialize_cbor(
                 data["type"]
             )
         )

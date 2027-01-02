@@ -13,21 +13,21 @@ DataValueMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DataValueMap) -> dict:
+def _serialize_json(input_to_serialize: DataValueMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iottwinmaker.types.data_value
 
-        out[key] = capo_iottwinmaker.types.data_value.serialize_json(value)
+        out[key] = capo_iottwinmaker.types.data_value._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> DataValueMap:
+def _deserialize_json(data: dict) -> DataValueMap:
     out: DataValueMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iottwinmaker.types.data_value
 
-        out[key] = capo_iottwinmaker.types.data_value.deserialize_json(value)
+        out[key] = capo_iottwinmaker.types.data_value._deserialize_json(value)
     return out

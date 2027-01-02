@@ -31,7 +31,7 @@ class TrainingProgressInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingProgressInfo:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingProgressInfo:
     out: TrainingProgressInfo = {}  # type: ignore[typeddict-item]
     if data.get("TotalStepCountPerEpoch") is not None:
         out["total_step_count_per_epoch"] = data["TotalStepCountPerEpoch"]

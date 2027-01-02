@@ -13,21 +13,21 @@ CampaignSocialConnections: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: CampaignSocialConnections) -> dict:
+def _serialize_cbor(input_to_serialize: CampaignSocialConnections) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_partnercentral_marketing.types.campaign_social_connection_ids
         import capo_partnercentral_marketing.types.platform
 
-        out[capo_partnercentral_marketing.types.platform.serialize_cbor(key)] = (
-            capo_partnercentral_marketing.types.campaign_social_connection_ids.serialize_cbor(
+        out[capo_partnercentral_marketing.types.platform._serialize_cbor(key)] = (
+            capo_partnercentral_marketing.types.campaign_social_connection_ids._serialize_cbor(
                 value
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CampaignSocialConnections:
+def _deserialize_cbor(data: dict) -> CampaignSocialConnections:
     out: CampaignSocialConnections = {}
     for key, value in data.items():
         import capo_partnercentral_marketing.types.platform
@@ -36,8 +36,8 @@ def deserialize_cbor(data: dict) -> CampaignSocialConnections:
             continue
         import capo_partnercentral_marketing.types.campaign_social_connection_ids
 
-        out[capo_partnercentral_marketing.types.platform.deserialize_cbor(key)] = (
-            capo_partnercentral_marketing.types.campaign_social_connection_ids.deserialize_cbor(
+        out[capo_partnercentral_marketing.types.platform._deserialize_cbor(key)] = (
+            capo_partnercentral_marketing.types.campaign_social_connection_ids._deserialize_cbor(
                 value
             )
         )

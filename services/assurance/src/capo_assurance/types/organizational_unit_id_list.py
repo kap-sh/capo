@@ -11,9 +11,9 @@ OrganizationalUnitIdList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationalUnitIdList) -> list:
+def _serialize_cbor(value: OrganizationalUnitIdList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> OrganizationalUnitIdList:
+def _deserialize_cbor(data: list) -> OrganizationalUnitIdList:
     return [item for item in data if item is not None]

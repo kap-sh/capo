@@ -48,21 +48,21 @@ class InvokeDataAutomationAsyncRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
+def _serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_data_automation_runtime.types.input_configuration
 
     out["inputConfiguration"] = (
-        capo_bedrock_data_automation_runtime.types.input_configuration.serialize_aws_json_1_1(
+        capo_bedrock_data_automation_runtime.types.input_configuration._serialize_aws_json_1_1(
             value["input_configuration"]
         )
     )
     import capo_bedrock_data_automation_runtime.types.output_configuration
 
     out["outputConfiguration"] = (
-        capo_bedrock_data_automation_runtime.types.output_configuration.serialize_aws_json_1_1(
+        capo_bedrock_data_automation_runtime.types.output_configuration._serialize_aws_json_1_1(
             value["output_configuration"]
         )
     )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
         import capo_bedrock_data_automation_runtime.types.data_automation_configuration
 
         out["dataAutomationConfiguration"] = (
-            capo_bedrock_data_automation_runtime.types.data_automation_configuration.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.data_automation_configuration._serialize_aws_json_1_1(
                 value["data_automation_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
         import capo_bedrock_data_automation_runtime.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_data_automation_runtime.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
         import capo_bedrock_data_automation_runtime.types.notification_configuration
 
         out["notificationConfiguration"] = (
-            capo_bedrock_data_automation_runtime.types.notification_configuration.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.notification_configuration._serialize_aws_json_1_1(
                 value["notification_configuration"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
         import capo_bedrock_data_automation_runtime.types.blueprint_list
 
         out["blueprints"] = (
-            capo_bedrock_data_automation_runtime.types.blueprint_list.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.blueprint_list._serialize_aws_json_1_1(
                 value["blueprints"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
         import capo_bedrock_data_automation_runtime.types.tag_list
 
         out["tags"] = (
-            capo_bedrock_data_automation_runtime.types.tag_list.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

@@ -11,20 +11,20 @@ ConnectionQueryStringParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionQueryStringParametersList) -> list:
+def _serialize_aws_json_1_1(value: ConnectionQueryStringParametersList) -> list:
     import capo_eventbridge.types.connection_query_string_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_eventbridge.types.connection_query_string_parameter.serialize_aws_json_1_1(
+            capo_eventbridge.types.connection_query_string_parameter._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConnectionQueryStringParametersList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectionQueryStringParametersList:
     import capo_eventbridge.types.connection_query_string_parameter
 
     out: ConnectionQueryStringParametersList = []
@@ -32,17 +32,17 @@ def deserialize_aws_json_1_1(data: list) -> ConnectionQueryStringParametersList:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.connection_query_string_parameter.deserialize_aws_json_1_1(
+            capo_eventbridge.types.connection_query_string_parameter._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectionQueryStringParametersList) -> list[Any]:
+def _redact_sensitive(value: ConnectionQueryStringParametersList) -> list[Any]:
     import capo_eventbridge.types.connection_query_string_parameter
 
     return [
-        capo_eventbridge.types.connection_query_string_parameter.redact_sensitive(item)
+        capo_eventbridge.types.connection_query_string_parameter._redact_sensitive(item)
         for item in value
     ]

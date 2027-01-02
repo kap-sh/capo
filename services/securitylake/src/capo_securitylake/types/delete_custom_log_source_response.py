@@ -8,6 +8,6 @@ class DeleteCustomLogSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomLogSourceResponse:
+def _deserialize_json(data: dict) -> DeleteCustomLogSourceResponse:
     out: DeleteCustomLogSourceResponse = {}  # type: ignore[typeddict-item]
     return out

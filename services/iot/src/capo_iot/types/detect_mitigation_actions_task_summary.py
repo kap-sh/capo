@@ -51,7 +51,7 @@ class DetectMitigationActionsTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
+def _deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
     out: DetectMitigationActionsTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -59,27 +59,27 @@ def deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
         import capo_iot.types.detect_mitigation_actions_task_status
 
         out["task_status"] = (
-            capo_iot.types.detect_mitigation_actions_task_status.deserialize_json(
+            capo_iot.types.detect_mitigation_actions_task_status._deserialize_json(
                 data["taskStatus"]
             )
         )
     if data.get("taskStartTime") is not None:
         import capo_iot.types.timestamp
 
-        out["task_start_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["task_start_time"] = capo_iot.types.timestamp._deserialize_json(
             data["taskStartTime"]
         )
     if data.get("taskEndTime") is not None:
         import capo_iot.types.timestamp
 
-        out["task_end_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["task_end_time"] = capo_iot.types.timestamp._deserialize_json(
             data["taskEndTime"]
         )
     if data.get("target") is not None:
         import capo_iot.types.detect_mitigation_actions_task_target
 
         out["target"] = (
-            capo_iot.types.detect_mitigation_actions_task_target.deserialize_json(
+            capo_iot.types.detect_mitigation_actions_task_target._deserialize_json(
                 data["target"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
         import capo_iot.types.violation_event_occurrence_range
 
         out["violation_event_occurrence_range"] = (
-            capo_iot.types.violation_event_occurrence_range.deserialize_json(
+            capo_iot.types.violation_event_occurrence_range._deserialize_json(
                 data["violationEventOccurrenceRange"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
         import capo_iot.types.mitigation_action_list
 
         out["actions_definition"] = (
-            capo_iot.types.mitigation_action_list.deserialize_json(
+            capo_iot.types.mitigation_action_list._deserialize_json(
                 data["actionsDefinition"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
         import capo_iot.types.detect_mitigation_actions_task_statistics
 
         out["task_statistics"] = (
-            capo_iot.types.detect_mitigation_actions_task_statistics.deserialize_json(
+            capo_iot.types.detect_mitigation_actions_task_statistics._deserialize_json(
                 data["taskStatistics"]
             )
         )

@@ -9,19 +9,19 @@ SearchFilters: TypeAlias = list["capo_medical_imaging.types.search_filter.Search
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilters) -> list:
+def _serialize_json(value: SearchFilters) -> list:
     import capo_medical_imaging.types.search_filter
 
     out: list = []
     for item in value:
-        out.append(capo_medical_imaging.types.search_filter.serialize_json(item))
+        out.append(capo_medical_imaging.types.search_filter._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: SearchFilters) -> list[Any]:
+def _redact_sensitive(value: SearchFilters) -> list[Any]:
     import capo_medical_imaging.types.search_filter
 
     return [
-        capo_medical_imaging.types.search_filter.redact_sensitive(item)
+        capo_medical_imaging.types.search_filter._redact_sensitive(item)
         for item in value
     ]

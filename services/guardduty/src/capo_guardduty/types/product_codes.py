@@ -9,12 +9,12 @@ ProductCodes: TypeAlias = list["capo_guardduty.types.product_code.ProductCode"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProductCodes:
+def _deserialize_json(data: list) -> ProductCodes:
     import capo_guardduty.types.product_code
 
     out: ProductCodes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.product_code.deserialize_json(item))
+        out.append(capo_guardduty.types.product_code._deserialize_json(item))
     return out

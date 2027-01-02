@@ -41,7 +41,7 @@ class OAuthClientApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OAuthClientApplicationSummary:
+def _deserialize_json(data: dict) -> OAuthClientApplicationSummary:
     out: OAuthClientApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OAuthClientApplicationId") is not None:
         out["o_auth_client_application_id"] = data["OAuthClientApplicationId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> OAuthClientApplicationSummary:
         import capo_quicksight.types.o_auth_client_authentication_type
 
         out["o_auth_client_authentication_type"] = (
-            capo_quicksight.types.o_auth_client_authentication_type.deserialize_json(
+            capo_quicksight.types.o_auth_client_authentication_type._deserialize_json(
                 data["OAuthClientAuthenticationType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> OAuthClientApplicationSummary:
         import capo_quicksight.types.data_source_type
 
         out["data_source_type"] = (
-            capo_quicksight.types.data_source_type.deserialize_json(
+            capo_quicksight.types.data_source_type._deserialize_json(
                 data["DataSourceType"]
             )
         )
@@ -67,20 +67,20 @@ def deserialize_json(data: dict) -> OAuthClientApplicationSummary:
         import capo_quicksight.types.vpc_connection_properties
 
         out["identity_provider_vpc_connection_properties"] = (
-            capo_quicksight.types.vpc_connection_properties.deserialize_json(
+            capo_quicksight.types.vpc_connection_properties._deserialize_json(
                 data["IdentityProviderVpcConnectionProperties"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("Arn") is not None:

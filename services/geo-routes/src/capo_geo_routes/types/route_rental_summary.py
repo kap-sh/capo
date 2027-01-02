@@ -21,13 +21,13 @@ class RouteRentalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteRentalSummary:
+def _deserialize_json(data: dict) -> RouteRentalSummary:
     out: RouteRentalSummary = {}  # type: ignore[typeddict-item]
     if data.get("Overview") is not None:
         import capo_geo_routes.types.route_rental_overview_summary
 
         out["overview"] = (
-            capo_geo_routes.types.route_rental_overview_summary.deserialize_json(
+            capo_geo_routes.types.route_rental_overview_summary._deserialize_json(
                 data["Overview"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> RouteRentalSummary:
         import capo_geo_routes.types.route_rental_travel_only_summary
 
         out["travel_only"] = (
-            capo_geo_routes.types.route_rental_travel_only_summary.deserialize_json(
+            capo_geo_routes.types.route_rental_travel_only_summary._deserialize_json(
                 data["TravelOnly"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteRentalSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteRentalSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "overview" in value:
         import capo_geo_routes.types.route_rental_overview_summary
 
         out["overview"] = (
-            capo_geo_routes.types.route_rental_overview_summary.redact_sensitive(
+            capo_geo_routes.types.route_rental_overview_summary._redact_sensitive(
                 value["overview"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: RouteRentalSummary) -> dict[str, Any]:
         import capo_geo_routes.types.route_rental_travel_only_summary
 
         out["travel_only"] = (
-            capo_geo_routes.types.route_rental_travel_only_summary.redact_sensitive(
+            capo_geo_routes.types.route_rental_travel_only_summary._redact_sensitive(
                 value["travel_only"]
             )
         )

@@ -48,13 +48,13 @@ class EventDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventDescription:
+def _deserialize_query(el: Element) -> EventDescription:
     out: EventDescription = {}  # type: ignore[typeddict-item]
     child_event_date = el.find("EventDate")
     if child_event_date is not None:
         import capo_elastic_beanstalk.types.event_date
 
-        out["event_date"] = capo_elastic_beanstalk.types.event_date.deserialize_query(
+        out["event_date"] = capo_elastic_beanstalk.types.event_date._deserialize_query(
             child_event_date
         )
     child_message = el.find("Message")
@@ -82,7 +82,9 @@ def deserialize_query(el: Element) -> EventDescription:
     if child_severity is not None:
         import capo_elastic_beanstalk.types.event_severity
 
-        out["severity"] = capo_elastic_beanstalk.types.event_severity.deserialize_query(
-            child_severity
+        out["severity"] = (
+            capo_elastic_beanstalk.types.event_severity._deserialize_query(
+                child_severity
+            )
         )
     return out

@@ -17,7 +17,7 @@ class ListAdminAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAdminAccountsResponse:
+def _deserialize_json(data: dict) -> ListAdminAccountsResponse:
     out: ListAdminAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListAdminAccountsResponse:
         import capo_network_security_manager.types.admin_account_summary_list
 
         out["admin_accounts"] = (
-            capo_network_security_manager.types.admin_account_summary_list.deserialize_json(
+            capo_network_security_manager.types.admin_account_summary_list._deserialize_json(
                 data["adminAccounts"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAdminAccountsResponse:
     return out
 
 
-def redact_sensitive(value: ListAdminAccountsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAdminAccountsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_accounts" in value:
         import capo_network_security_manager.types.admin_account_summary_list
 
         out["admin_accounts"] = (
-            capo_network_security_manager.types.admin_account_summary_list.redact_sensitive(
+            capo_network_security_manager.types.admin_account_summary_list._redact_sensitive(
                 value["admin_accounts"]
             )
         )

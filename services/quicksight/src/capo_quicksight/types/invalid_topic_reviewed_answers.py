@@ -11,7 +11,7 @@ InvalidTopicReviewedAnswers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvalidTopicReviewedAnswers:
+def _deserialize_json(data: list) -> InvalidTopicReviewedAnswers:
     import capo_quicksight.types.invalid_topic_reviewed_answer
 
     out: InvalidTopicReviewedAnswers = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> InvalidTopicReviewedAnswers:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.invalid_topic_reviewed_answer.deserialize_json(item)
+            capo_quicksight.types.invalid_topic_reviewed_answer._deserialize_json(item)
         )
     return out

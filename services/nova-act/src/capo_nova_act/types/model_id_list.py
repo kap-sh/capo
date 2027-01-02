@@ -9,5 +9,5 @@ ModelIdList: TypeAlias = list["capo_nova_act.types.model_id.ModelId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelIdList:
+def _deserialize_json(data: list) -> ModelIdList:
     return [item for item in data if item is not None]

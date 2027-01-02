@@ -17,12 +17,12 @@ class DescribeActivitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeActivitiesResponse:
+def _deserialize_json(data: dict) -> DescribeActivitiesResponse:
     out: DescribeActivitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserActivities") is not None:
         import capo_workdocs.types.user_activities
 
-        out["user_activities"] = capo_workdocs.types.user_activities.deserialize_json(
+        out["user_activities"] = capo_workdocs.types.user_activities._deserialize_json(
             data["UserActivities"]
         )
     if data.get("Marker") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> DescribeActivitiesResponse:
     return out
 
 
-def redact_sensitive(value: DescribeActivitiesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeActivitiesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_activities" in value:
         import capo_workdocs.types.user_activities
 
-        out["user_activities"] = capo_workdocs.types.user_activities.redact_sensitive(
+        out["user_activities"] = capo_workdocs.types.user_activities._redact_sensitive(
             value["user_activities"]
         )
     return out

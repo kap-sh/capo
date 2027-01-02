@@ -25,14 +25,14 @@ class ListPoolOriginationIdentitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPoolOriginationIdentitiesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListPoolOriginationIdentitiesRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     if "filters" in value:
         import capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

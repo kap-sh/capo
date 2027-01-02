@@ -19,32 +19,32 @@ class PlacementGroupConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementGroupConfig) -> dict:
+def _serialize_aws_json_1_1(value: PlacementGroupConfig) -> dict:
     out: dict = {}
     if "instance_role" in value:
         import capo_emr.types.instance_role_type
 
-        out["InstanceRole"] = capo_emr.types.instance_role_type.serialize_aws_json_1_1(
+        out["InstanceRole"] = capo_emr.types.instance_role_type._serialize_aws_json_1_1(
             value["instance_role"]
         )
     if "placement_strategy" in value:
         import capo_emr.types.placement_group_strategy
 
         out["PlacementStrategy"] = (
-            capo_emr.types.placement_group_strategy.serialize_aws_json_1_1(
+            capo_emr.types.placement_group_strategy._serialize_aws_json_1_1(
                 value["placement_strategy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlacementGroupConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PlacementGroupConfig:
     out: PlacementGroupConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceRole") is not None:
         import capo_emr.types.instance_role_type
 
         out["instance_role"] = (
-            capo_emr.types.instance_role_type.deserialize_aws_json_1_1(
+            capo_emr.types.instance_role_type._deserialize_aws_json_1_1(
                 data["InstanceRole"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlacementGroupConfig:
         import capo_emr.types.placement_group_strategy
 
         out["placement_strategy"] = (
-            capo_emr.types.placement_group_strategy.deserialize_aws_json_1_1(
+            capo_emr.types.placement_group_strategy._deserialize_aws_json_1_1(
                 data["PlacementStrategy"]
             )
         )

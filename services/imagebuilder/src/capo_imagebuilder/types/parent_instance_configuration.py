@@ -16,25 +16,25 @@ class ParentInstanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentInstanceConfiguration) -> dict:
+def _serialize_json(value: ParentInstanceConfiguration) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.auto_scaling_group_configuration
 
     out["autoScalingGroup"] = (
-        capo_imagebuilder.types.auto_scaling_group_configuration.serialize_json(
+        capo_imagebuilder.types.auto_scaling_group_configuration._serialize_json(
             value["auto_scaling_group"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ParentInstanceConfiguration:
+def _deserialize_json(data: dict) -> ParentInstanceConfiguration:
     out: ParentInstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("autoScalingGroup") is not None:
         import capo_imagebuilder.types.auto_scaling_group_configuration
 
         out["auto_scaling_group"] = (
-            capo_imagebuilder.types.auto_scaling_group_configuration.deserialize_json(
+            capo_imagebuilder.types.auto_scaling_group_configuration._deserialize_json(
                 data["autoScalingGroup"]
             )
         )

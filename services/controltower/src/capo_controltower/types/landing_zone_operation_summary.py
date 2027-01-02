@@ -26,13 +26,13 @@ class LandingZoneOperationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LandingZoneOperationSummary:
+def _deserialize_json(data: dict) -> LandingZoneOperationSummary:
     out: LandingZoneOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("operationType") is not None:
         import capo_controltower.types.landing_zone_operation_type
 
         out["operation_type"] = (
-            capo_controltower.types.landing_zone_operation_type.deserialize_json(
+            capo_controltower.types.landing_zone_operation_type._deserialize_json(
                 data["operationType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> LandingZoneOperationSummary:
         import capo_controltower.types.landing_zone_operation_status
 
         out["status"] = (
-            capo_controltower.types.landing_zone_operation_status.deserialize_json(
+            capo_controltower.types.landing_zone_operation_status._deserialize_json(
                 data["status"]
             )
         )

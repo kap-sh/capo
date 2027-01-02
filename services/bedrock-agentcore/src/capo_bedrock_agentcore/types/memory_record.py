@@ -38,7 +38,7 @@ class MemoryRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemoryRecord:
+def _deserialize_json(data: dict) -> MemoryRecord:
     out: MemoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordId") is not None:
         out["memory_record_id"] = data["memoryRecordId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> MemoryRecord:
     if data.get("content") is not None:
         import capo_bedrock_agentcore.types.memory_content
 
-        out["content"] = capo_bedrock_agentcore.types.memory_content.deserialize_json(
+        out["content"] = capo_bedrock_agentcore.types.memory_content._deserialize_json(
             data["content"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> MemoryRecord:
         import capo_bedrock_agentcore.types.namespaces_list
 
         out["namespaces"] = (
-            capo_bedrock_agentcore.types.namespaces_list.deserialize_json(
+            capo_bedrock_agentcore.types.namespaces_list._deserialize_json(
                 data["namespaces"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> MemoryRecord:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> MemoryRecord:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> MemoryRecord:
         import capo_bedrock_agentcore.types.memory_record_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_map.deserialize_json(
+            capo_bedrock_agentcore.types.memory_record_metadata_map._deserialize_json(
                 data["metadata"]
             )
         )
@@ -98,19 +98,19 @@ def deserialize_json(data: dict) -> MemoryRecord:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["expiresAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemoryRecord) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryRecord) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.memory_content
 
-        out["content"] = capo_bedrock_agentcore.types.memory_content.redact_sensitive(
+        out["content"] = capo_bedrock_agentcore.types.memory_content._redact_sensitive(
             value["content"]
         )
     return out

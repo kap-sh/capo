@@ -35,7 +35,7 @@ class RouterType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RouterType:
+def _deserialize_aws_json_1_1(data: dict) -> RouterType:
     out: RouterType = {}  # type: ignore[typeddict-item]
     if data.get("vendor") is not None:
         out["vendor"] = data["vendor"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> RouterType:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RouterType:
+def _deserialize_cbor(data: dict) -> RouterType:
     out: RouterType = {}  # type: ignore[typeddict-item]
     if data.get("vendor") is not None:
         out["vendor"] = data["vendor"]

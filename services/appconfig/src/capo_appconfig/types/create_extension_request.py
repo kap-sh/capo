@@ -29,22 +29,22 @@ class CreateExtensionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExtensionRequest) -> dict:
+def _serialize_json(value: CreateExtensionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_appconfig.types.actions_map
 
-    out["Actions"] = capo_appconfig.types.actions_map.serialize_json(value["actions"])
+    out["Actions"] = capo_appconfig.types.actions_map._serialize_json(value["actions"])
     if "parameters" in value:
         import capo_appconfig.types.parameter_map
 
-        out["Parameters"] = capo_appconfig.types.parameter_map.serialize_json(
+        out["Parameters"] = capo_appconfig.types.parameter_map._serialize_json(
             value["parameters"]
         )
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out

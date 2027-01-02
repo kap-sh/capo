@@ -11,9 +11,9 @@ BurnInDestinationSubtitleRows: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnInDestinationSubtitleRows) -> str:
+def _serialize_json(value: BurnInDestinationSubtitleRows) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurnInDestinationSubtitleRows:
+def _deserialize_json(data: str) -> BurnInDestinationSubtitleRows:
     return cast(BurnInDestinationSubtitleRows, data)

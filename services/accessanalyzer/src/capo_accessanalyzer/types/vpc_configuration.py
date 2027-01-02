@@ -14,13 +14,13 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfiguration) -> dict:
+def _serialize_json(value: VpcConfiguration) -> dict:
     out: dict = {}
     out["vpcId"] = value["vpc_id"]
     return out
 
 
-def deserialize_json(data: dict) -> VpcConfiguration:
+def _deserialize_json(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]

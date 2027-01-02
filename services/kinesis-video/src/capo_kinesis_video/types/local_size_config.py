@@ -21,7 +21,7 @@ class LocalSizeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalSizeConfig) -> dict:
+def _serialize_json(value: LocalSizeConfig) -> dict:
     out: dict = {}
     if "max_local_media_size_in_mb" in value:
         out["MaxLocalMediaSizeInMB"] = value["max_local_media_size_in_mb"]
@@ -29,14 +29,14 @@ def serialize_json(value: LocalSizeConfig) -> dict:
         import capo_kinesis_video.types.strategy_on_full_size
 
         out["StrategyOnFullSize"] = (
-            capo_kinesis_video.types.strategy_on_full_size.serialize_json(
+            capo_kinesis_video.types.strategy_on_full_size._serialize_json(
                 value["strategy_on_full_size"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LocalSizeConfig:
+def _deserialize_json(data: dict) -> LocalSizeConfig:
     out: LocalSizeConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaxLocalMediaSizeInMB") is not None:
         out["max_local_media_size_in_mb"] = data["MaxLocalMediaSizeInMB"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> LocalSizeConfig:
         import capo_kinesis_video.types.strategy_on_full_size
 
         out["strategy_on_full_size"] = (
-            capo_kinesis_video.types.strategy_on_full_size.deserialize_json(
+            capo_kinesis_video.types.strategy_on_full_size._deserialize_json(
                 data["StrategyOnFullSize"]
             )
         )

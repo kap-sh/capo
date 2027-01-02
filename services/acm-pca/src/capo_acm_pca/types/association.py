@@ -22,7 +22,7 @@ class Association(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Association:
+def _deserialize_aws_json_1_1(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
         out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> Association:
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Association:
+def _deserialize_cbor(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
         out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> Association:
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["CreatedAt"]
         )
     return out

@@ -33,7 +33,7 @@ class InAppMessageCampaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InAppMessageCampaign:
+def _deserialize_json(data: dict) -> InAppMessageCampaign:
     out: InAppMessageCampaign = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:
         out["campaign_id"] = data["CampaignId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> InAppMessageCampaign:
     if data.get("InAppMessage") is not None:
         import capo_pinpoint.types.in_app_message
 
-        out["in_app_message"] = capo_pinpoint.types.in_app_message.deserialize_json(
+        out["in_app_message"] = capo_pinpoint.types.in_app_message._deserialize_json(
             data["InAppMessage"]
         )
     if data.get("Priority") is not None:
@@ -50,8 +50,10 @@ def deserialize_json(data: dict) -> InAppMessageCampaign:
     if data.get("Schedule") is not None:
         import capo_pinpoint.types.in_app_campaign_schedule
 
-        out["schedule"] = capo_pinpoint.types.in_app_campaign_schedule.deserialize_json(
-            data["Schedule"]
+        out["schedule"] = (
+            capo_pinpoint.types.in_app_campaign_schedule._deserialize_json(
+                data["Schedule"]
+            )
         )
     if data.get("SessionCap") is not None:
         out["session_cap"] = data["SessionCap"]

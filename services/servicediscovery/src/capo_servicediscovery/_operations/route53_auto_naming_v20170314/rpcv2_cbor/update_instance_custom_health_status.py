@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "CustomHealthNotFound":
-            raise capo_servicediscovery.errors.custom_health_not_found.CustomHealthNotFound.from_cbor(
+            raise capo_servicediscovery.errors.custom_health_not_found.CustomHealthNotFound._from_cbor(
                 data, message, response=response
             )
         case "InstanceNotFound":
-            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound._from_cbor(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.update_instance_custom_health_status_request.serialize_cbor(
+        capo_servicediscovery.types.update_instance_custom_health_status_request._serialize_cbor(
             input_
         )
     )

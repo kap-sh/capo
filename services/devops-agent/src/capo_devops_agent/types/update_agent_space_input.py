@@ -33,7 +33,7 @@ class UpdateAgentSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentSpaceInput) -> dict:
+def _serialize_json(value: UpdateAgentSpaceInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -45,20 +45,20 @@ def serialize_json(value: UpdateAgentSpaceInput) -> dict:
         import capo_devops_agent.types.agent_space_preferences
 
         out["preferences"] = (
-            capo_devops_agent.types.agent_space_preferences.serialize_json(
+            capo_devops_agent.types.agent_space_preferences._serialize_json(
                 value["preferences"]
             )
         )
     if "aws_source_mode" in value:
         import capo_devops_agent.types.aws_source_mode
 
-        out["awsSourceMode"] = capo_devops_agent.types.aws_source_mode.serialize_json(
+        out["awsSourceMode"] = capo_devops_agent.types.aws_source_mode._serialize_json(
             value["aws_source_mode"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateAgentSpaceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentSpaceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

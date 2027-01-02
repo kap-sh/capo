@@ -19,13 +19,13 @@ class ListDelegatedAdministratorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDelegatedAdministratorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDelegatedAdministratorsResponse:
     out: ListDelegatedAdministratorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DelegatedAdministrators") is not None:
         import capo_organizations.types.delegated_administrators
 
         out["delegated_administrators"] = (
-            capo_organizations.types.delegated_administrators.deserialize_aws_json_1_1(
+            capo_organizations.types.delegated_administrators._deserialize_aws_json_1_1(
                 data["DelegatedAdministrators"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDelegatedAdministratorsResponse:
     return out
 
 
-def redact_sensitive(value: ListDelegatedAdministratorsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDelegatedAdministratorsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegated_administrators" in value:
         import capo_organizations.types.delegated_administrators
 
         out["delegated_administrators"] = (
-            capo_organizations.types.delegated_administrators.redact_sensitive(
+            capo_organizations.types.delegated_administrators._redact_sensitive(
                 value["delegated_administrators"]
             )
         )

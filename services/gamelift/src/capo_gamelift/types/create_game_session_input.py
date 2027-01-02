@@ -49,7 +49,7 @@ class CreateGameSessionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGameSessionInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateGameSessionInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionInput) -> dict:
         import capo_gamelift.types.game_property_list
 
         out["GameProperties"] = (
-            capo_gamelift.types.game_property_list.serialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._serialize_aws_json_1_1(
                 value["game_properties"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateGameSessionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateGameSessionInput) -> dict:
+def _serialize_cbor(value: CreateGameSessionInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -94,7 +94,7 @@ def serialize_cbor(value: CreateGameSessionInput) -> dict:
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
-        out["GameProperties"] = capo_gamelift.types.game_property_list.serialize_cbor(
+        out["GameProperties"] = capo_gamelift.types.game_property_list._serialize_cbor(
             value["game_properties"]
         )
     if "creator_id" in value:
@@ -110,13 +110,13 @@ def serialize_cbor(value: CreateGameSessionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateGameSessionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGameSessionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )

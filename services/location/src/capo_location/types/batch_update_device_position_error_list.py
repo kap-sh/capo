@@ -11,7 +11,7 @@ BatchUpdateDevicePositionErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateDevicePositionErrorList:
+def _deserialize_json(data: list) -> BatchUpdateDevicePositionErrorList:
     import capo_location.types.batch_update_device_position_error
 
     out: BatchUpdateDevicePositionErrorList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> BatchUpdateDevicePositionErrorList:
         if item is None:
             continue
         out.append(
-            capo_location.types.batch_update_device_position_error.deserialize_json(
+            capo_location.types.batch_update_device_position_error._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchUpdateDevicePositionErrorList) -> list[Any]:
+def _redact_sensitive(value: BatchUpdateDevicePositionErrorList) -> list[Any]:
     import capo_location.types.batch_update_device_position_error
 
     return [
-        capo_location.types.batch_update_device_position_error.redact_sensitive(item)
+        capo_location.types.batch_update_device_position_error._redact_sensitive(item)
         for item in value
     ]

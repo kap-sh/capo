@@ -16,7 +16,7 @@ class ResponseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ResponseConfiguration) -> dict:
     out: dict = {}
     out["ResultPath"] = value["result_path"]
     if "error_path" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: ResponseConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseConfiguration:
     out: ResponseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResultPath") is not None:
         out["result_path"] = data["ResultPath"]

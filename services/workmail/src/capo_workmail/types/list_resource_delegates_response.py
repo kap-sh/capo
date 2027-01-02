@@ -17,13 +17,13 @@ class ListResourceDelegatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourceDelegatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourceDelegatesResponse:
     out: ListResourceDelegatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Delegates") is not None:
         import capo_workmail.types.resource_delegates
 
         out["delegates"] = (
-            capo_workmail.types.resource_delegates.deserialize_aws_json_1_1(
+            capo_workmail.types.resource_delegates._deserialize_aws_json_1_1(
                 data["Delegates"]
             )
         )

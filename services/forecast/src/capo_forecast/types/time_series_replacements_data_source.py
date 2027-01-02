@@ -25,16 +25,16 @@ class TimeSeriesReplacementsDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesReplacementsDataSource) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesReplacementsDataSource) -> dict:
     out: dict = {}
     import capo_forecast.types.s3_config
 
-    out["S3Config"] = capo_forecast.types.s3_config.serialize_aws_json_1_1(
+    out["S3Config"] = capo_forecast.types.s3_config._serialize_aws_json_1_1(
         value["s3_config"]
     )
     import capo_forecast.types.schema
 
-    out["Schema"] = capo_forecast.types.schema.serialize_aws_json_1_1(value["schema"])
+    out["Schema"] = capo_forecast.types.schema._serialize_aws_json_1_1(value["schema"])
     if "format" in value:
         out["Format"] = value["format"]
     if "timestamp_format" in value:
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: TimeSeriesReplacementsDataSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesReplacementsDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesReplacementsDataSource:
     out: TimeSeriesReplacementsDataSource = {}  # type: ignore[typeddict-item]
     if data.get("S3Config") is not None:
         import capo_forecast.types.s3_config
 
-        out["s3_config"] = capo_forecast.types.s3_config.deserialize_aws_json_1_1(
+        out["s3_config"] = capo_forecast.types.s3_config._deserialize_aws_json_1_1(
             data["S3Config"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesReplacementsDataSource:
     if data.get("Schema") is not None:
         import capo_forecast.types.schema
 
-        out["schema"] = capo_forecast.types.schema.deserialize_aws_json_1_1(
+        out["schema"] = capo_forecast.types.schema._deserialize_aws_json_1_1(
             data["Schema"]
         )
     else:

@@ -28,7 +28,7 @@ class DescribeHomeRegionControlsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHomeRegionControlsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeHomeRegionControlsRequest) -> dict:
     out: dict = {}
     if "control_id" in value:
         out["ControlId"] = value["control_id"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DescribeHomeRegionControlsRequest) -> dict:
     if "target" in value:
         import capo_migrationhub_config.types.target
 
-        out["Target"] = capo_migrationhub_config.types.target.serialize_aws_json_1_1(
+        out["Target"] = capo_migrationhub_config.types.target._serialize_aws_json_1_1(
             value["target"]
         )
     if "max_results" in value:

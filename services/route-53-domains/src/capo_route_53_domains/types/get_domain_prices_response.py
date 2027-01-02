@@ -14,13 +14,13 @@ class GetDomainPricesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDomainPricesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDomainPricesResponse:
     out: GetDomainPricesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPrice") is not None:
         import capo_route_53_domains.types.domain_price
 
         out["domain_price"] = (
-            capo_route_53_domains.types.domain_price.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.domain_price._deserialize_aws_json_1_1(
                 data["DomainPrice"]
             )
         )
@@ -28,12 +28,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainPricesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDomainPricesResponse:
+def _deserialize_cbor(data: dict) -> GetDomainPricesResponse:
     out: GetDomainPricesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPrice") is not None:
         import capo_route_53_domains.types.domain_price
 
-        out["domain_price"] = capo_route_53_domains.types.domain_price.deserialize_cbor(
-            data["DomainPrice"]
+        out["domain_price"] = (
+            capo_route_53_domains.types.domain_price._deserialize_cbor(
+                data["DomainPrice"]
+            )
         )
     return out

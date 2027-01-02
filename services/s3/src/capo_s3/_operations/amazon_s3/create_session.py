@@ -46,7 +46,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NoSuchBucket":
-            raise capo_s3.errors.no_such_bucket.NoSuchBucket.from_xml(
+            raise capo_s3.errors.no_such_bucket.NoSuchBucket._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -57,11 +57,13 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.create_session_output.CreateSessionOutput:
     out: capo_s3.types.create_session_output.CreateSessionOutput = (
-        capo_s3.types.create_session_output.deserialize_xml(fromstring(response.read()))
+        capo_s3.types.create_session_output._deserialize_xml(
+            fromstring(response.read())
+        )
     )
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -85,13 +87,13 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.create_session_output.CreateSessionOutput:
     out: capo_s3.types.create_session_output.CreateSessionOutput = (
-        capo_s3.types.create_session_output.deserialize_xml(
+        capo_s3.types.create_session_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -179,12 +181,12 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "session_mode" in input_:
-        headers["x-amz-create-session-mode"] = capo_s3.types.session_mode.to_xml_text(
+        headers["x-amz-create-session-mode"] = capo_s3.types.session_mode._to_xml_text(
             input_["session_mode"]
         )
     if "server_side_encryption" in input_:
         headers["x-amz-server-side-encryption"] = (
-            capo_s3.types.server_side_encryption.to_xml_text(
+            capo_s3.types.server_side_encryption._to_xml_text(
                 input_["server_side_encryption"]
             )
         )

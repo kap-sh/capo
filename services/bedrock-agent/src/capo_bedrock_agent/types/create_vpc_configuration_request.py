@@ -53,27 +53,29 @@ class CreateVpcConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcConfigurationRequest) -> dict:
+def _serialize_json(value: CreateVpcConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["vpcId"] = value["vpc_id"]
     import capo_bedrock_agent.types.subnet_id_list
 
-    out["subnetIds"] = capo_bedrock_agent.types.subnet_id_list.serialize_json(
+    out["subnetIds"] = capo_bedrock_agent.types.subnet_id_list._serialize_json(
         value["subnet_ids"]
     )
     out["resourceTarget"] = value["resource_target"]
     out["port"] = value["port"]
     import capo_bedrock_agent.types.vpc_protocol
 
-    out["protocol"] = capo_bedrock_agent.types.vpc_protocol.serialize_json(
+    out["protocol"] = capo_bedrock_agent.types.vpc_protocol._serialize_json(
         value["protocol"]
     )
     import capo_bedrock_agent.types.vpc_resolution_mode
 
-    out["resolutionMode"] = capo_bedrock_agent.types.vpc_resolution_mode.serialize_json(
-        value["resolution_mode"]
+    out["resolutionMode"] = (
+        capo_bedrock_agent.types.vpc_resolution_mode._serialize_json(
+            value["resolution_mode"]
+        )
     )
     if "host_header" in value:
         out["hostHeader"] = value["host_header"]

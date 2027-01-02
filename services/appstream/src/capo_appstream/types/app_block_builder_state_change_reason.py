@@ -19,13 +19,13 @@ class AppBlockBuilderStateChangeReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilderStateChangeReason:
+def _deserialize_aws_json_1_1(data: dict) -> AppBlockBuilderStateChangeReason:
     out: AppBlockBuilderStateChangeReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_appstream.types.app_block_builder_state_change_reason_code
 
         out["code"] = (
-            capo_appstream.types.app_block_builder_state_change_reason_code.deserialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_state_change_reason_code._deserialize_aws_json_1_1(
                 data["Code"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilderStateChangeReason:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AppBlockBuilderStateChangeReason:
+def _deserialize_cbor(data: dict) -> AppBlockBuilderStateChangeReason:
     out: AppBlockBuilderStateChangeReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_appstream.types.app_block_builder_state_change_reason_code
 
         out["code"] = (
-            capo_appstream.types.app_block_builder_state_change_reason_code.deserialize_cbor(
+            capo_appstream.types.app_block_builder_state_change_reason_code._deserialize_cbor(
                 data["Code"]
             )
         )

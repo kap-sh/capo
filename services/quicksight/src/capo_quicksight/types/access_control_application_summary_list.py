@@ -11,7 +11,7 @@ AccessControlApplicationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessControlApplicationSummaryList:
+def _deserialize_json(data: list) -> AccessControlApplicationSummaryList:
     import capo_quicksight.types.access_control_application_summary
 
     out: AccessControlApplicationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AccessControlApplicationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.access_control_application_summary.deserialize_json(
+            capo_quicksight.types.access_control_application_summary._deserialize_json(
                 item
             )
         )

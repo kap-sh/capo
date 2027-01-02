@@ -11,7 +11,7 @@ class CodegenFeatureFlags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenFeatureFlags) -> dict:
+def _serialize_json(value: CodegenFeatureFlags) -> dict:
     out: dict = {}
     if "is_relationship_supported" in value:
         out["isRelationshipSupported"] = value["is_relationship_supported"]
@@ -20,7 +20,7 @@ def serialize_json(value: CodegenFeatureFlags) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodegenFeatureFlags:
+def _deserialize_json(data: dict) -> CodegenFeatureFlags:
     out: CodegenFeatureFlags = {}  # type: ignore[typeddict-item]
     if data.get("isRelationshipSupported") is not None:
         out["is_relationship_supported"] = data["isRelationshipSupported"]

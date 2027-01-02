@@ -17,13 +17,13 @@ class ListSupportedModelsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSupportedModelsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListSupportedModelsResult:
     out: ListSupportedModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("ModelSummaries") is not None:
         import capo_workspaces.types.model_summary_list
 
         out["model_summaries"] = (
-            capo_workspaces.types.model_summary_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.model_summary_list._deserialize_aws_json_1_1(
                 data["ModelSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListSupportedModelsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListSupportedModelsResult:
+def _deserialize_cbor(data: dict) -> ListSupportedModelsResult:
     out: ListSupportedModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("ModelSummaries") is not None:
         import capo_workspaces.types.model_summary_list
 
         out["model_summaries"] = (
-            capo_workspaces.types.model_summary_list.deserialize_cbor(
+            capo_workspaces.types.model_summary_list._deserialize_cbor(
                 data["ModelSummaries"]
             )
         )

@@ -21,13 +21,13 @@ class TransformEncryption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformEncryption) -> dict:
+def _serialize_aws_json_1_1(value: TransformEncryption) -> dict:
     out: dict = {}
     if "ml_user_data_encryption" in value:
         import capo_glue.types.ml_user_data_encryption
 
         out["MlUserDataEncryption"] = (
-            capo_glue.types.ml_user_data_encryption.serialize_aws_json_1_1(
+            capo_glue.types.ml_user_data_encryption._serialize_aws_json_1_1(
                 value["ml_user_data_encryption"]
             )
         )
@@ -38,13 +38,13 @@ def serialize_aws_json_1_1(value: TransformEncryption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransformEncryption:
+def _deserialize_aws_json_1_1(data: dict) -> TransformEncryption:
     out: TransformEncryption = {}  # type: ignore[typeddict-item]
     if data.get("MlUserDataEncryption") is not None:
         import capo_glue.types.ml_user_data_encryption
 
         out["ml_user_data_encryption"] = (
-            capo_glue.types.ml_user_data_encryption.deserialize_aws_json_1_1(
+            capo_glue.types.ml_user_data_encryption._deserialize_aws_json_1_1(
                 data["MlUserDataEncryption"]
             )
         )

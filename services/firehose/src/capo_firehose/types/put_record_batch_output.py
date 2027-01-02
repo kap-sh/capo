@@ -22,7 +22,7 @@ class PutRecordBatchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRecordBatchOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutRecordBatchOutput:
     out: PutRecordBatchOutput = {}  # type: ignore[typeddict-item]
     if data.get("FailedPutCount") is not None:
         out["failed_put_count"] = data["FailedPutCount"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutRecordBatchOutput:
         import capo_firehose.types.put_record_batch_response_entry_list
 
         out["request_responses"] = (
-            capo_firehose.types.put_record_batch_response_entry_list.deserialize_aws_json_1_1(
+            capo_firehose.types.put_record_batch_response_entry_list._deserialize_aws_json_1_1(
                 data["RequestResponses"]
             )
         )

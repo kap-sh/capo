@@ -28,7 +28,7 @@ class LaunchTemplateCpuOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateCpuOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateCpuOptions:
     out: LaunchTemplateCpuOptions = {}  # type: ignore[typeddict-item]
     child_core_count = el.find("coreCount")
     if child_core_count is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateCpuOptions:
         import capo_ec2.types.amd_sev_snp_specification
 
         out["amd_sev_snp"] = (
-            capo_ec2.types.amd_sev_snp_specification.deserialize_ec2_query(
+            capo_ec2.types.amd_sev_snp_specification._deserialize_ec2_query(
                 child_amd_sev_snp
             )
         )
@@ -50,7 +50,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateCpuOptions:
         import capo_ec2.types.nested_virtualization_specification
 
         out["nested_virtualization"] = (
-            capo_ec2.types.nested_virtualization_specification.deserialize_ec2_query(
+            capo_ec2.types.nested_virtualization_specification._deserialize_ec2_query(
                 child_nested_virtualization
             )
         )

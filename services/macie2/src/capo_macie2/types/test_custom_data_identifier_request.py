@@ -24,18 +24,18 @@ class TestCustomDataIdentifierRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCustomDataIdentifierRequest) -> dict:
+def _serialize_json(value: TestCustomDataIdentifierRequest) -> dict:
     out: dict = {}
     if "ignore_words" in value:
         import capo_macie2.types.__list_of__string
 
-        out["ignoreWords"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["ignoreWords"] = capo_macie2.types.__list_of__string._serialize_json(
             value["ignore_words"]
         )
     if "keywords" in value:
         import capo_macie2.types.__list_of__string
 
-        out["keywords"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["keywords"] = capo_macie2.types.__list_of__string._serialize_json(
             value["keywords"]
         )
     if "maximum_match_distance" in value:

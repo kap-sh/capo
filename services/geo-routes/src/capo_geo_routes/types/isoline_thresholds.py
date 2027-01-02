@@ -19,37 +19,37 @@ class IsolineThresholds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineThresholds) -> dict:
+def _serialize_json(value: IsolineThresholds) -> dict:
     out: dict = {}
     if "distance" in value:
         import capo_geo_routes.types.distance_threshold_list
 
-        out["Distance"] = capo_geo_routes.types.distance_threshold_list.serialize_json(
+        out["Distance"] = capo_geo_routes.types.distance_threshold_list._serialize_json(
             value["distance"]
         )
     if "time" in value:
         import capo_geo_routes.types.time_threshold_list
 
-        out["Time"] = capo_geo_routes.types.time_threshold_list.serialize_json(
+        out["Time"] = capo_geo_routes.types.time_threshold_list._serialize_json(
             value["time"]
         )
     return out
 
 
-def redact_sensitive(value: IsolineThresholds) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineThresholds) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distance" in value:
         import capo_geo_routes.types.distance_threshold_list
 
         out["distance"] = (
-            capo_geo_routes.types.distance_threshold_list.redact_sensitive(
+            capo_geo_routes.types.distance_threshold_list._redact_sensitive(
                 value["distance"]
             )
         )
     if "time" in value:
         import capo_geo_routes.types.time_threshold_list
 
-        out["time"] = capo_geo_routes.types.time_threshold_list.redact_sensitive(
+        out["time"] = capo_geo_routes.types.time_threshold_list._redact_sensitive(
             value["time"]
         )
     return out

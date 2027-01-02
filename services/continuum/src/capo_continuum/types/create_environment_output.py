@@ -27,7 +27,7 @@ class CreateEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEnvironmentOutput:
+def _deserialize_json(data: dict) -> CreateEnvironmentOutput:
     out: CreateEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CreateEnvironmentOutput:
     if data.get("status") is not None:
         import capo_continuum.types.environment_status
 
-        out["status"] = capo_continuum.types.environment_status.deserialize_json(
+        out["status"] = capo_continuum.types.environment_status._deserialize_json(
             data["status"]
         )
     else:
@@ -62,5 +62,5 @@ def deserialize_json(data: dict) -> CreateEnvironmentOutput:
     if data.get("tags") is not None:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_continuum.types.tag_map._deserialize_json(data["tags"])
     return out

@@ -23,7 +23,7 @@ class DescribeLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeLoggingConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeLoggingConfigurationResponse:
     out: DescribeLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeLoggingConfigurationResponse
         import capo_network_firewall.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_network_firewall.types.logging_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.logging_configuration._deserialize_aws_json_1_0(
                 data["LoggingConfiguration"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeLoggingConfigurationResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLoggingConfigurationResponse:
+def _deserialize_cbor(data: dict) -> DescribeLoggingConfigurationResponse:
     out: DescribeLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> DescribeLoggingConfigurationResponse:
         import capo_network_firewall.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_network_firewall.types.logging_configuration.deserialize_cbor(
+            capo_network_firewall.types.logging_configuration._deserialize_cbor(
                 data["LoggingConfiguration"]
             )
         )

@@ -24,13 +24,13 @@ class WAFLoggingParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WAFLoggingParameters) -> dict:
+def _serialize_json(value: WAFLoggingParameters) -> dict:
     out: dict = {}
     if "redacted_fields" in value:
         import capo_observabilityadmin.types.redacted_fields
 
         out["RedactedFields"] = (
-            capo_observabilityadmin.types.redacted_fields.serialize_json(
+            capo_observabilityadmin.types.redacted_fields._serialize_json(
                 value["redacted_fields"]
             )
         )
@@ -38,26 +38,26 @@ def serialize_json(value: WAFLoggingParameters) -> dict:
         import capo_observabilityadmin.types.logging_filter
 
         out["LoggingFilter"] = (
-            capo_observabilityadmin.types.logging_filter.serialize_json(
+            capo_observabilityadmin.types.logging_filter._serialize_json(
                 value["logging_filter"]
             )
         )
     if "log_type" in value:
         import capo_observabilityadmin.types.waf_log_type
 
-        out["LogType"] = capo_observabilityadmin.types.waf_log_type.serialize_json(
+        out["LogType"] = capo_observabilityadmin.types.waf_log_type._serialize_json(
             value["log_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> WAFLoggingParameters:
+def _deserialize_json(data: dict) -> WAFLoggingParameters:
     out: WAFLoggingParameters = {}  # type: ignore[typeddict-item]
     if data.get("RedactedFields") is not None:
         import capo_observabilityadmin.types.redacted_fields
 
         out["redacted_fields"] = (
-            capo_observabilityadmin.types.redacted_fields.deserialize_json(
+            capo_observabilityadmin.types.redacted_fields._deserialize_json(
                 data["RedactedFields"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> WAFLoggingParameters:
         import capo_observabilityadmin.types.logging_filter
 
         out["logging_filter"] = (
-            capo_observabilityadmin.types.logging_filter.deserialize_json(
+            capo_observabilityadmin.types.logging_filter._deserialize_json(
                 data["LoggingFilter"]
             )
         )
     if data.get("LogType") is not None:
         import capo_observabilityadmin.types.waf_log_type
 
-        out["log_type"] = capo_observabilityadmin.types.waf_log_type.deserialize_json(
+        out["log_type"] = capo_observabilityadmin.types.waf_log_type._deserialize_json(
             data["LogType"]
         )
     return out

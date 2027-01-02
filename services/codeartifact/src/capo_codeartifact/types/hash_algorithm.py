@@ -11,5 +11,5 @@ HashAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> HashAlgorithm:
+def _deserialize_json(data: str) -> HashAlgorithm:
     return cast(HashAlgorithm, data)

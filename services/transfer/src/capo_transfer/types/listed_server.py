@@ -37,7 +37,7 @@ class ListedServer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListedServer:
+def _deserialize_aws_json_1_1(data: dict) -> ListedServer:
     out: ListedServer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -46,14 +46,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListedServer:
     if data.get("Domain") is not None:
         import capo_transfer.types.domain
 
-        out["domain"] = capo_transfer.types.domain.deserialize_aws_json_1_1(
+        out["domain"] = capo_transfer.types.domain._deserialize_aws_json_1_1(
             data["Domain"]
         )
     if data.get("IdentityProviderType") is not None:
         import capo_transfer.types.identity_provider_type
 
         out["identity_provider_type"] = (
-            capo_transfer.types.identity_provider_type.deserialize_aws_json_1_1(
+            capo_transfer.types.identity_provider_type._deserialize_aws_json_1_1(
                 data["IdentityProviderType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListedServer:
         import capo_transfer.types.endpoint_type
 
         out["endpoint_type"] = (
-            capo_transfer.types.endpoint_type.deserialize_aws_json_1_1(
+            capo_transfer.types.endpoint_type._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )
@@ -72,7 +72,9 @@ def deserialize_aws_json_1_1(data: dict) -> ListedServer:
     if data.get("State") is not None:
         import capo_transfer.types.state
 
-        out["state"] = capo_transfer.types.state.deserialize_aws_json_1_1(data["State"])
+        out["state"] = capo_transfer.types.state._deserialize_aws_json_1_1(
+            data["State"]
+        )
     if data.get("UserCount") is not None:
         out["user_count"] = data["UserCount"]
     return out

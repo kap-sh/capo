@@ -15,7 +15,7 @@ class DimensionalPriceRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DimensionalPriceRate:
+def _deserialize_json(data: dict) -> DimensionalPriceRate:
     out: DimensionalPriceRate = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:
         out["dimension"] = data["dimension"]

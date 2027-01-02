@@ -19,13 +19,13 @@ class GetObjectTaggingOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetObjectTaggingOutput:
+def _deserialize_xml(el: Element) -> GetObjectTaggingOutput:
     out: GetObjectTaggingOutput = {}  # type: ignore[typeddict-item]
     child_tag_set = el.find("TagSet")
     if child_tag_set is not None:
         import capo_s3.types.tag_set
 
-        out["tag_set"] = capo_s3.types.tag_set.deserialize_xml(child_tag_set)
+        out["tag_set"] = capo_s3.types.tag_set._deserialize_xml(child_tag_set)
     else:
         out["tag_set"] = []
     return out

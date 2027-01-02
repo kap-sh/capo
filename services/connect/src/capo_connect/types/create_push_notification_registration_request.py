@@ -31,7 +31,7 @@ class CreatePushNotificationRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePushNotificationRegistrationRequest) -> dict:
+def _serialize_json(value: CreatePushNotificationRegistrationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -39,13 +39,13 @@ def serialize_json(value: CreatePushNotificationRegistrationRequest) -> dict:
     out["DeviceToken"] = value["device_token"]
     import capo_connect.types.device_type
 
-    out["DeviceType"] = capo_connect.types.device_type.serialize_json(
+    out["DeviceType"] = capo_connect.types.device_type._serialize_json(
         value["device_type"]
     )
     import capo_connect.types.contact_configuration
 
     out["ContactConfiguration"] = (
-        capo_connect.types.contact_configuration.serialize_json(
+        capo_connect.types.contact_configuration._serialize_json(
             value["contact_configuration"]
         )
     )

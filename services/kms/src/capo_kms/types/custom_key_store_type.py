@@ -9,9 +9,9 @@ CustomKeyStoreType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomKeyStoreType) -> str:
+def _serialize_aws_json_1_1(value: CustomKeyStoreType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CustomKeyStoreType:
+def _deserialize_aws_json_1_1(data: str) -> CustomKeyStoreType:
     return cast(CustomKeyStoreType, data)

@@ -23,7 +23,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Deployment:
+def _deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:
         out["created_at"] = data["CreatedAt"]
@@ -34,8 +34,10 @@ def deserialize_json(data: dict) -> Deployment:
     if data.get("DeploymentType") is not None:
         import capo_greengrass.types.deployment_type
 
-        out["deployment_type"] = capo_greengrass.types.deployment_type.deserialize_json(
-            data["DeploymentType"]
+        out["deployment_type"] = (
+            capo_greengrass.types.deployment_type._deserialize_json(
+                data["DeploymentType"]
+            )
         )
     if data.get("GroupArn") is not None:
         out["group_arn"] = data["GroupArn"]

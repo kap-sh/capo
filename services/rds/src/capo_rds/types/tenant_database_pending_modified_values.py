@@ -19,7 +19,7 @@ class TenantDatabasePendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TenantDatabasePendingModifiedValues:
+def _deserialize_query(el: Element) -> TenantDatabasePendingModifiedValues:
     out: TenantDatabasePendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_master_user_password = el.find("MasterUserPassword")
     if child_master_user_password is not None:
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> TenantDatabasePendingModifiedValues:
     return out
 
 
-def redact_sensitive(value: TenantDatabasePendingModifiedValues) -> dict[str, Any]:
+def _redact_sensitive(value: TenantDatabasePendingModifiedValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

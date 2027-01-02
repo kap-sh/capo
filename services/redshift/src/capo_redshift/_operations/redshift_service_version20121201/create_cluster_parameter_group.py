@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterParameterGroupAlreadyExists":
-            raise capo_redshift.errors.cluster_parameter_group_already_exists_fault.ClusterParameterGroupAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.cluster_parameter_group_already_exists_fault.ClusterParameterGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterParameterGroupQuotaExceeded":
-            raise capo_redshift.errors.cluster_parameter_group_quota_exceeded_fault.ClusterParameterGroupQuotaExceededFault.from_query(
+            raise capo_redshift.errors.cluster_parameter_group_quota_exceeded_fault.ClusterParameterGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceededFault":
-            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault.from_query(
+            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_redshift.types.create_cluster_parameter_group_result.CreateClusterParameterGroupResult:
     root = fromstring(response.read())
     result = root.find("CreateClusterParameterGroupResult")
-    out: capo_redshift.types.create_cluster_parameter_group_result.CreateClusterParameterGroupResult = capo_redshift.types.create_cluster_parameter_group_result.deserialize_query(
+    out: capo_redshift.types.create_cluster_parameter_group_result.CreateClusterParameterGroupResult = capo_redshift.types.create_cluster_parameter_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.create_cluster_parameter_group_result.CreateClusterParameterGroupResult:
     root = fromstring(await response.aread())
     result = root.find("CreateClusterParameterGroupResult")
-    out: capo_redshift.types.create_cluster_parameter_group_result.CreateClusterParameterGroupResult = capo_redshift.types.create_cluster_parameter_group_result.deserialize_query(
+    out: capo_redshift.types.create_cluster_parameter_group_result.CreateClusterParameterGroupResult = capo_redshift.types.create_cluster_parameter_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateClusterParameterGroup"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_cluster_parameter_group_message.serialize_query(
+    capo_redshift.types.create_cluster_parameter_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

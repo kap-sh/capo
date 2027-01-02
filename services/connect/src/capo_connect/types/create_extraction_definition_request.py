@@ -33,7 +33,7 @@ class CreateExtractionDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExtractionDefinitionRequest) -> dict:
+def _serialize_json(value: CreateExtractionDefinitionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -41,7 +41,7 @@ def serialize_json(value: CreateExtractionDefinitionRequest) -> dict:
     import capo_connect.types.extraction_configuration
 
     out["ExtractionConfiguration"] = (
-        capo_connect.types.extraction_configuration.serialize_json(
+        capo_connect.types.extraction_configuration._serialize_json(
             value["extraction_configuration"]
         )
     )
@@ -49,12 +49,12 @@ def serialize_json(value: CreateExtractionDefinitionRequest) -> dict:
         import capo_connect.types.extraction_definition_display
 
         out["Display"] = (
-            capo_connect.types.extraction_definition_display.serialize_json(
+            capo_connect.types.extraction_definition_display._serialize_json(
                 value["display"]
             )
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

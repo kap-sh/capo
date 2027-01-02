@@ -16,20 +16,22 @@ class DescribeChannelMembershipForAppInstanceUserResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeChannelMembershipForAppInstanceUserResponse:
+def _deserialize_json(
+    data: dict,
+) -> DescribeChannelMembershipForAppInstanceUserResponse:
     out: DescribeChannelMembershipForAppInstanceUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelMembership") is not None:
         import capo_chime_sdk_messaging.types.channel_membership_for_app_instance_user_summary
 
         out["channel_membership"] = (
-            capo_chime_sdk_messaging.types.channel_membership_for_app_instance_user_summary.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_membership_for_app_instance_user_summary._deserialize_json(
                 data["ChannelMembership"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeChannelMembershipForAppInstanceUserResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +39,7 @@ def redact_sensitive(
         import capo_chime_sdk_messaging.types.channel_membership_for_app_instance_user_summary
 
         out["channel_membership"] = (
-            capo_chime_sdk_messaging.types.channel_membership_for_app_instance_user_summary.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_membership_for_app_instance_user_summary._redact_sensitive(
                 value["channel_membership"]
             )
         )

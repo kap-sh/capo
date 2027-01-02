@@ -19,7 +19,7 @@ class CollectionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollectionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CollectionConfiguration) -> dict:
     out: dict = {}
     if "collection_name" in value:
         out["CollectionName"] = value["collection_name"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: CollectionConfiguration) -> dict:
         import capo_sagemaker.types.collection_parameters
 
         out["CollectionParameters"] = (
-            capo_sagemaker.types.collection_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.collection_parameters._serialize_aws_json_1_1(
                 value["collection_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CollectionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CollectionConfiguration:
     out: CollectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CollectionName") is not None:
         out["collection_name"] = data["CollectionName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> CollectionConfiguration:
         import capo_sagemaker.types.collection_parameters
 
         out["collection_parameters"] = (
-            capo_sagemaker.types.collection_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.collection_parameters._deserialize_aws_json_1_1(
                 data["CollectionParameters"]
             )
         )

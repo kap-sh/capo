@@ -19,27 +19,27 @@ class VoiceEnhancementConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceEnhancementConfig) -> dict:
+def _serialize_json(value: VoiceEnhancementConfig) -> dict:
     out: dict = {}
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     import capo_connect.types.voice_enhancement_mode
 
     out["VoiceEnhancementMode"] = (
-        capo_connect.types.voice_enhancement_mode.serialize_json(
+        capo_connect.types.voice_enhancement_mode._serialize_json(
             value["voice_enhancement_mode"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VoiceEnhancementConfig:
+def _deserialize_json(data: dict) -> VoiceEnhancementConfig:
     out: VoiceEnhancementConfig = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> VoiceEnhancementConfig:
         import capo_connect.types.voice_enhancement_mode
 
         out["voice_enhancement_mode"] = (
-            capo_connect.types.voice_enhancement_mode.deserialize_json(
+            capo_connect.types.voice_enhancement_mode._deserialize_json(
                 data["VoiceEnhancementMode"]
             )
         )

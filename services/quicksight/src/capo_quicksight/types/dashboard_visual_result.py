@@ -39,7 +39,7 @@ class DashboardVisualResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DashboardVisualResult:
+def _deserialize_json(data: dict) -> DashboardVisualResult:
     out: DashboardVisualResult = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:
         out["dashboard_id"] = data["DashboardId"]

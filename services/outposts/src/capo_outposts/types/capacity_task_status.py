@@ -14,9 +14,9 @@ CapacityTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityTaskStatus) -> str:
+def _serialize_json(value: CapacityTaskStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CapacityTaskStatus:
+def _deserialize_json(data: str) -> CapacityTaskStatus:
     return cast(CapacityTaskStatus, data)

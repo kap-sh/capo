@@ -16,7 +16,9 @@ class CreateNotebookInstanceLifecycleConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateNotebookInstanceLifecycleConfigOutput:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> CreateNotebookInstanceLifecycleConfigOutput:
     out: CreateNotebookInstanceLifecycleConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceLifecycleConfigArn") is not None:
         out["notebook_instance_lifecycle_config_arn"] = data[

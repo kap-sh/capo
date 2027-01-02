@@ -38,32 +38,32 @@ class Cors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cors) -> dict:
+def _serialize_json(value: Cors) -> dict:
     out: dict = {}
     if "allow_credentials" in value:
         out["allowCredentials"] = value["allow_credentials"]
     if "allow_headers" in value:
         import capo_apigatewayv2.types.cors_header_list
 
-        out["allowHeaders"] = capo_apigatewayv2.types.cors_header_list.serialize_json(
+        out["allowHeaders"] = capo_apigatewayv2.types.cors_header_list._serialize_json(
             value["allow_headers"]
         )
     if "allow_methods" in value:
         import capo_apigatewayv2.types.cors_method_list
 
-        out["allowMethods"] = capo_apigatewayv2.types.cors_method_list.serialize_json(
+        out["allowMethods"] = capo_apigatewayv2.types.cors_method_list._serialize_json(
             value["allow_methods"]
         )
     if "allow_origins" in value:
         import capo_apigatewayv2.types.cors_origin_list
 
-        out["allowOrigins"] = capo_apigatewayv2.types.cors_origin_list.serialize_json(
+        out["allowOrigins"] = capo_apigatewayv2.types.cors_origin_list._serialize_json(
             value["allow_origins"]
         )
     if "expose_headers" in value:
         import capo_apigatewayv2.types.cors_header_list
 
-        out["exposeHeaders"] = capo_apigatewayv2.types.cors_header_list.serialize_json(
+        out["exposeHeaders"] = capo_apigatewayv2.types.cors_header_list._serialize_json(
             value["expose_headers"]
         )
     if "max_age" in value:
@@ -71,7 +71,7 @@ def serialize_json(value: Cors) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Cors:
+def _deserialize_json(data: dict) -> Cors:
     out: Cors = {}  # type: ignore[typeddict-item]
     if data.get("allowCredentials") is not None:
         out["allow_credentials"] = data["allowCredentials"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Cors:
         import capo_apigatewayv2.types.cors_header_list
 
         out["allow_headers"] = (
-            capo_apigatewayv2.types.cors_header_list.deserialize_json(
+            capo_apigatewayv2.types.cors_header_list._deserialize_json(
                 data["allowHeaders"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Cors:
         import capo_apigatewayv2.types.cors_method_list
 
         out["allow_methods"] = (
-            capo_apigatewayv2.types.cors_method_list.deserialize_json(
+            capo_apigatewayv2.types.cors_method_list._deserialize_json(
                 data["allowMethods"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Cors:
         import capo_apigatewayv2.types.cors_origin_list
 
         out["allow_origins"] = (
-            capo_apigatewayv2.types.cors_origin_list.deserialize_json(
+            capo_apigatewayv2.types.cors_origin_list._deserialize_json(
                 data["allowOrigins"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> Cors:
         import capo_apigatewayv2.types.cors_header_list
 
         out["expose_headers"] = (
-            capo_apigatewayv2.types.cors_header_list.deserialize_json(
+            capo_apigatewayv2.types.cors_header_list._deserialize_json(
                 data["exposeHeaders"]
             )
         )

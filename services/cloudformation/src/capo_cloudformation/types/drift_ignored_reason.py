@@ -12,9 +12,9 @@ DriftIgnoredReason: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DriftIgnoredReason:
+def _from_query_text(text: str) -> DriftIgnoredReason:
     return cast(DriftIgnoredReason, text)
 
 
-def deserialize_query(el: Element) -> DriftIgnoredReason:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DriftIgnoredReason:
+    return _from_query_text(el.text or "")

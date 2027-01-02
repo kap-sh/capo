@@ -12,9 +12,9 @@ TopicRelativeDateFilterFunction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRelativeDateFilterFunction) -> str:
+def _serialize_json(value: TopicRelativeDateFilterFunction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicRelativeDateFilterFunction:
+def _deserialize_json(data: str) -> TopicRelativeDateFilterFunction:
     return cast(TopicRelativeDateFilterFunction, data)

@@ -14,7 +14,7 @@ class DeleteMemoryRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMemoryRecordOutput:
+def _deserialize_json(data: dict) -> DeleteMemoryRecordOutput:
     out: DeleteMemoryRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordId") is not None:
         out["memory_record_id"] = data["memoryRecordId"]

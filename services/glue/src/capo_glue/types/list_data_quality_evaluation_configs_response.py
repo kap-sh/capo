@@ -19,13 +19,13 @@ class ListDataQualityEvaluationConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityEvaluationConfigsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDataQualityEvaluationConfigsResponse:
     out: ListDataQualityEvaluationConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataQualityEvaluationConfigs") is not None:
         import capo_glue.types.data_quality_evaluation_config_list
 
         out["data_quality_evaluation_configs"] = (
-            capo_glue.types.data_quality_evaluation_config_list.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_list._deserialize_aws_json_1_1(
                 data["DataQualityEvaluationConfigs"]
             )
         )

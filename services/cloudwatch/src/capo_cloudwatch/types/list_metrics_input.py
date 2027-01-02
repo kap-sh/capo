@@ -34,7 +34,7 @@ class ListMetricsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMetricsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListMetricsInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: ListMetricsInput) -> dict:
         import capo_cloudwatch.types.dimension_filters
 
         out["Dimensions"] = (
-            capo_cloudwatch.types.dimension_filters.serialize_aws_json_1_0(
+            capo_cloudwatch.types.dimension_filters._serialize_aws_json_1_0(
                 value["dimensions"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: ListMetricsInput) -> dict:
         import capo_cloudwatch.types.recently_active
 
         out["RecentlyActive"] = (
-            capo_cloudwatch.types.recently_active.serialize_aws_json_1_0(
+            capo_cloudwatch.types.recently_active._serialize_aws_json_1_0(
                 value["recently_active"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: ListMetricsInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListMetricsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -77,7 +77,7 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimension_filters
 
-        capo_cloudwatch.types.dimension_filters.serialize_query(
+        capo_cloudwatch.types.dimension_filters._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "next_token" in value:
@@ -85,7 +85,7 @@ def serialize_query(
     if "recently_active" in value:
         import capo_cloudwatch.types.recently_active
 
-        capo_cloudwatch.types.recently_active.serialize_query(
+        capo_cloudwatch.types.recently_active._serialize_query(
             value["recently_active"], pairs, f"{key_prefix}RecentlyActive"
         )
     if "include_linked_accounts" in value:
@@ -100,7 +100,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMetricsInput) -> dict:
+def _serialize_cbor(value: ListMetricsInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -109,7 +109,7 @@ def serialize_cbor(value: ListMetricsInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimension_filters
 
-        out["Dimensions"] = capo_cloudwatch.types.dimension_filters.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimension_filters._serialize_cbor(
             value["dimensions"]
         )
     if "next_token" in value:
@@ -117,7 +117,7 @@ def serialize_cbor(value: ListMetricsInput) -> dict:
     if "recently_active" in value:
         import capo_cloudwatch.types.recently_active
 
-        out["RecentlyActive"] = capo_cloudwatch.types.recently_active.serialize_cbor(
+        out["RecentlyActive"] = capo_cloudwatch.types.recently_active._serialize_cbor(
             value["recently_active"]
         )
     if "include_linked_accounts" in value:

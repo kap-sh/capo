@@ -51,7 +51,7 @@ class UpdateDecoderManifestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.signal_decoders
 
         out["signalDecodersToAdd"] = (
-            capo_iotfleetwise.types.signal_decoders.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_decoders._serialize_aws_json_1_0(
                 value["signal_decoders_to_add"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.signal_decoders
 
         out["signalDecodersToUpdate"] = (
-            capo_iotfleetwise.types.signal_decoders.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_decoders._serialize_aws_json_1_0(
                 value["signal_decoders_to_update"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.fqns
 
         out["signalDecodersToRemove"] = (
-            capo_iotfleetwise.types.fqns.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.fqns._serialize_aws_json_1_0(
                 value["signal_decoders_to_remove"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.network_interfaces
 
         out["networkInterfacesToAdd"] = (
-            capo_iotfleetwise.types.network_interfaces.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.network_interfaces._serialize_aws_json_1_0(
                 value["network_interfaces_to_add"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.network_interfaces
 
         out["networkInterfacesToUpdate"] = (
-            capo_iotfleetwise.types.network_interfaces.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.network_interfaces._serialize_aws_json_1_0(
                 value["network_interfaces_to_update"]
             )
         )
@@ -100,21 +100,21 @@ def serialize_aws_json_1_0(value: UpdateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.interface_ids
 
         out["networkInterfacesToRemove"] = (
-            capo_iotfleetwise.types.interface_ids.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.interface_ids._serialize_aws_json_1_0(
                 value["network_interfaces_to_remove"]
             )
         )
     if "status" in value:
         import capo_iotfleetwise.types.manifest_status
 
-        out["status"] = capo_iotfleetwise.types.manifest_status.serialize_aws_json_1_0(
+        out["status"] = capo_iotfleetwise.types.manifest_status._serialize_aws_json_1_0(
             value["status"]
         )
     if "default_for_unmapped_signals" in value:
         import capo_iotfleetwise.types.default_for_unmapped_signals_type
 
         out["defaultForUnmappedSignals"] = (
-            capo_iotfleetwise.types.default_for_unmapped_signals_type.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.default_for_unmapped_signals_type._serialize_aws_json_1_0(
                 value["default_for_unmapped_signals"]
             )
         )

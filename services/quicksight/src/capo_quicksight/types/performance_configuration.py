@@ -14,23 +14,23 @@ class PerformanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceConfiguration) -> dict:
+def _serialize_json(value: PerformanceConfiguration) -> dict:
     out: dict = {}
     if "unique_keys" in value:
         import capo_quicksight.types.unique_key_list
 
-        out["UniqueKeys"] = capo_quicksight.types.unique_key_list.serialize_json(
+        out["UniqueKeys"] = capo_quicksight.types.unique_key_list._serialize_json(
             value["unique_keys"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PerformanceConfiguration:
+def _deserialize_json(data: dict) -> PerformanceConfiguration:
     out: PerformanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UniqueKeys") is not None:
         import capo_quicksight.types.unique_key_list
 
-        out["unique_keys"] = capo_quicksight.types.unique_key_list.deserialize_json(
+        out["unique_keys"] = capo_quicksight.types.unique_key_list._deserialize_json(
             data["UniqueKeys"]
         )
     return out

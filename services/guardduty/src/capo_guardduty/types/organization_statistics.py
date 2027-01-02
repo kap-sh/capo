@@ -25,7 +25,7 @@ class OrganizationStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationStatistics:
+def _deserialize_json(data: dict) -> OrganizationStatistics:
     out: OrganizationStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalAccountsCount") is not None:
         out["total_accounts_count"] = data["totalAccountsCount"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> OrganizationStatistics:
         import capo_guardduty.types.organization_feature_statistics_results
 
         out["count_by_feature"] = (
-            capo_guardduty.types.organization_feature_statistics_results.deserialize_json(
+            capo_guardduty.types.organization_feature_statistics_results._deserialize_json(
                 data["countByFeature"]
             )
         )

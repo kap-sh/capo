@@ -9,7 +9,7 @@ class CancelLoaderJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelLoaderJobOutput:
+def _deserialize_json(data: dict) -> CancelLoaderJobOutput:
     out: CancelLoaderJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

@@ -28,21 +28,23 @@ class GetDelegationRequestResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetDelegationRequestResponse:
+def _deserialize_query(el: Element) -> GetDelegationRequestResponse:
     out: GetDelegationRequestResponse = {}  # type: ignore[typeddict-item]
     child_delegation_request = el.find("DelegationRequest")
     if child_delegation_request is not None:
         import capo_iam.types.delegation_request
 
-        out["delegation_request"] = capo_iam.types.delegation_request.deserialize_query(
-            child_delegation_request
+        out["delegation_request"] = (
+            capo_iam.types.delegation_request._deserialize_query(
+                child_delegation_request
+            )
         )
     child_permission_check_status = el.find("PermissionCheckStatus")
     if child_permission_check_status is not None:
         import capo_iam.types.permission_check_status_type
 
         out["permission_check_status"] = (
-            capo_iam.types.permission_check_status_type.deserialize_query(
+            capo_iam.types.permission_check_status_type._deserialize_query(
                 child_permission_check_status
             )
         )
@@ -51,7 +53,7 @@ def deserialize_query(el: Element) -> GetDelegationRequestResponse:
         import capo_iam.types.permission_check_result_type
 
         out["permission_check_result"] = (
-            capo_iam.types.permission_check_result_type.deserialize_query(
+            capo_iam.types.permission_check_result_type._deserialize_query(
                 child_permission_check_result
             )
         )

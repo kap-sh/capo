@@ -14,7 +14,7 @@ class DescribeChannelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeChannelInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeChannelInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     return out

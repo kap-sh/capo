@@ -6,9 +6,9 @@ AudioRecognitionStrategy: TypeAlias = Literal["UseSlotValuesAsCustomVocabulary",
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioRecognitionStrategy) -> str:
+def _serialize_json(value: AudioRecognitionStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioRecognitionStrategy:
+def _deserialize_json(data: str) -> AudioRecognitionStrategy:
     return cast(AudioRecognitionStrategy, data)

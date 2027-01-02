@@ -42,18 +42,18 @@ class PromptVariant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptVariant) -> dict:
+def _serialize_json(value: PromptVariant) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent.types.prompt_template_type
 
-    out["templateType"] = capo_bedrock_agent.types.prompt_template_type.serialize_json(
+    out["templateType"] = capo_bedrock_agent.types.prompt_template_type._serialize_json(
         value["template_type"]
     )
     import capo_bedrock_agent.types.prompt_template_configuration
 
     out["templateConfiguration"] = (
-        capo_bedrock_agent.types.prompt_template_configuration.serialize_json(
+        capo_bedrock_agent.types.prompt_template_configuration._serialize_json(
             value["template_configuration"]
         )
     )
@@ -63,14 +63,14 @@ def serialize_json(value: PromptVariant) -> dict:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inferenceConfiguration"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.serialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._serialize_json(
                 value["inference_configuration"]
             )
         )
     if "metadata" in value:
         import capo_bedrock_agent.types.prompt_metadata_list
 
-        out["metadata"] = capo_bedrock_agent.types.prompt_metadata_list.serialize_json(
+        out["metadata"] = capo_bedrock_agent.types.prompt_metadata_list._serialize_json(
             value["metadata"]
         )
     if "additional_model_request_fields" in value:
@@ -79,14 +79,14 @@ def serialize_json(value: PromptVariant) -> dict:
         import capo_bedrock_agent.types.prompt_gen_ai_resource
 
         out["genAiResource"] = (
-            capo_bedrock_agent.types.prompt_gen_ai_resource.serialize_json(
+            capo_bedrock_agent.types.prompt_gen_ai_resource._serialize_json(
                 value["gen_ai_resource"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PromptVariant:
+def _deserialize_json(data: dict) -> PromptVariant:
     out: PromptVariant = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PromptVariant:
         import capo_bedrock_agent.types.prompt_template_type
 
         out["template_type"] = (
-            capo_bedrock_agent.types.prompt_template_type.deserialize_json(
+            capo_bedrock_agent.types.prompt_template_type._deserialize_json(
                 data["templateType"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> PromptVariant:
         import capo_bedrock_agent.types.prompt_template_configuration
 
         out["template_configuration"] = (
-            capo_bedrock_agent.types.prompt_template_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_template_configuration._deserialize_json(
                 data["templateConfiguration"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> PromptVariant:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inference_configuration"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._deserialize_json(
                 data["inferenceConfiguration"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> PromptVariant:
         import capo_bedrock_agent.types.prompt_metadata_list
 
         out["metadata"] = (
-            capo_bedrock_agent.types.prompt_metadata_list.deserialize_json(
+            capo_bedrock_agent.types.prompt_metadata_list._deserialize_json(
                 data["metadata"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> PromptVariant:
         import capo_bedrock_agent.types.prompt_gen_ai_resource
 
         out["gen_ai_resource"] = (
-            capo_bedrock_agent.types.prompt_gen_ai_resource.deserialize_json(
+            capo_bedrock_agent.types.prompt_gen_ai_resource._deserialize_json(
                 data["genAiResource"]
             )
         )

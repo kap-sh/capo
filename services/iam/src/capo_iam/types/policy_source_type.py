@@ -16,9 +16,9 @@ PolicySourceType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> PolicySourceType:
+def _from_query_text(text: str) -> PolicySourceType:
     return cast(PolicySourceType, text)
 
 
-def deserialize_query(el: Element) -> PolicySourceType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> PolicySourceType:
+    return _from_query_text(el.text or "")

@@ -9,9 +9,9 @@ ScopeTargets: TypeAlias = list["capo_sso_admin.types.scope_target.ScopeTarget"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScopeTargets) -> list:
+def _serialize_aws_json_1_1(value: ScopeTargets) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ScopeTargets:
+def _deserialize_aws_json_1_1(data: list) -> ScopeTargets:
     return [item for item in data if item is not None]

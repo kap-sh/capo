@@ -16,13 +16,13 @@ class GlueSelfGrantStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GlueSelfGrantStatusOutput:
+def _deserialize_json(data: dict) -> GlueSelfGrantStatusOutput:
     out: GlueSelfGrantStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("selfGrantStatusDetails") is not None:
         import capo_datazone.types.self_grant_status_details
 
         out["self_grant_status_details"] = (
-            capo_datazone.types.self_grant_status_details.deserialize_json(
+            capo_datazone.types.self_grant_status_details._deserialize_json(
                 data["selfGrantStatusDetails"]
             )
         )

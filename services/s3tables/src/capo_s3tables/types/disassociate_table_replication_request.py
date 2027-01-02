@@ -14,6 +14,6 @@ class DisassociateTableReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateTableReplicationRequest) -> dict:
+def _serialize_json(value: DisassociateTableReplicationRequest) -> dict:
     out: dict = {}
     return out

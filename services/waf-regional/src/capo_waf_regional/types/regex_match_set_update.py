@@ -17,17 +17,17 @@ class RegexMatchSetUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexMatchSetUpdate) -> dict:
+def _serialize_aws_json_1_1(value: RegexMatchSetUpdate) -> dict:
     out: dict = {}
     import capo_waf_regional.types.change_action
 
-    out["Action"] = capo_waf_regional.types.change_action.serialize_aws_json_1_1(
+    out["Action"] = capo_waf_regional.types.change_action._serialize_aws_json_1_1(
         value["action"]
     )
     import capo_waf_regional.types.regex_match_tuple
 
     out["RegexMatchTuple"] = (
-        capo_waf_regional.types.regex_match_tuple.serialize_aws_json_1_1(
+        capo_waf_regional.types.regex_match_tuple._serialize_aws_json_1_1(
             value["regex_match_tuple"]
         )
     )

@@ -21,7 +21,7 @@ class StreamProcessor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessor:
+def _deserialize_aws_json_1_1(data: dict) -> StreamProcessor:
     out: StreamProcessor = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamProcessor:
         import capo_rekognition.types.stream_processor_status
 
         out["status"] = (
-            capo_rekognition.types.stream_processor_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

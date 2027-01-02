@@ -20,7 +20,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationException_:
+def _deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> ValidationException_:
         import capo_observabilityadmin.types.validation_errors
 
         out["errors"] = (
-            capo_observabilityadmin.types.validation_errors.deserialize_json(
+            capo_observabilityadmin.types.validation_errors._deserialize_json(
                 data["Errors"]
             )
         )
@@ -58,7 +58,7 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

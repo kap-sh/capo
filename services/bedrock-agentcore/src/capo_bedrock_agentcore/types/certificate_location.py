@@ -23,7 +23,7 @@ CertificateLocation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateLocation) -> dict:
+def _serialize_json(value: CertificateLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CertificateLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: CertificateLocation) -> dict:
         import capo_bedrock_agentcore.types.secrets_manager_location
 
         return {
-            "secretsManager": capo_bedrock_agentcore.types.secrets_manager_location.serialize_json(
+            "secretsManager": capo_bedrock_agentcore.types.secrets_manager_location._serialize_json(
                 value["secretsManager"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: CertificateLocation) -> dict:
         raise SerializationError("CertificateLocation: no variant present")
 
 
-def deserialize_json(data: dict) -> CertificateLocation:
+def _deserialize_json(data: dict) -> CertificateLocation:
     if data.get("secretsManager") is not None:
         import capo_bedrock_agentcore.types.secrets_manager_location
 
         return {
-            "secretsManager": capo_bedrock_agentcore.types.secrets_manager_location.deserialize_json(
+            "secretsManager": capo_bedrock_agentcore.types.secrets_manager_location._deserialize_json(
                 data["secretsManager"]
             )
         }

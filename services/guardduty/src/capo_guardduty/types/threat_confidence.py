@@ -11,5 +11,5 @@ ThreatConfidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ThreatConfidence:
+def _deserialize_json(data: str) -> ThreatConfidence:
     return cast(ThreatConfidence, data)

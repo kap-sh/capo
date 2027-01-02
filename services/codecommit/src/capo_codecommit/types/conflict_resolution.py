@@ -26,13 +26,13 @@ class ConflictResolution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConflictResolution) -> dict:
+def _serialize_aws_json_1_1(value: ConflictResolution) -> dict:
     out: dict = {}
     if "replace_contents" in value:
         import capo_codecommit.types.replace_content_entries
 
         out["replaceContents"] = (
-            capo_codecommit.types.replace_content_entries.serialize_aws_json_1_1(
+            capo_codecommit.types.replace_content_entries._serialize_aws_json_1_1(
                 value["replace_contents"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ConflictResolution) -> dict:
         import capo_codecommit.types.delete_file_entries
 
         out["deleteFiles"] = (
-            capo_codecommit.types.delete_file_entries.serialize_aws_json_1_1(
+            capo_codecommit.types.delete_file_entries._serialize_aws_json_1_1(
                 value["delete_files"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: ConflictResolution) -> dict:
         import capo_codecommit.types.set_file_mode_entries
 
         out["setFileModes"] = (
-            capo_codecommit.types.set_file_mode_entries.serialize_aws_json_1_1(
+            capo_codecommit.types.set_file_mode_entries._serialize_aws_json_1_1(
                 value["set_file_modes"]
             )
         )

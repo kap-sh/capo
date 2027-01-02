@@ -21,7 +21,7 @@ class EventSubscriptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventSubscriptionsMessage:
+def _deserialize_query(el: Element) -> EventSubscriptionsMessage:
     out: EventSubscriptionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> EventSubscriptionsMessage:
         import capo_docdb.types.event_subscriptions_list
 
         out["event_subscriptions_list"] = (
-            capo_docdb.types.event_subscriptions_list.deserialize_query(
+            capo_docdb.types.event_subscriptions_list._deserialize_query(
                 child_event_subscriptions_list
             )
         )

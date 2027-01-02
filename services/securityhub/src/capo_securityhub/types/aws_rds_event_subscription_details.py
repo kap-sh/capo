@@ -46,7 +46,7 @@ class AwsRdsEventSubscriptionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsEventSubscriptionDetails) -> dict:
+def _serialize_json(value: AwsRdsEventSubscriptionDetails) -> dict:
     out: dict = {}
     if "cust_subscription_id" in value:
         out["CustSubscriptionId"] = value["cust_subscription_id"]
@@ -58,7 +58,7 @@ def serialize_json(value: AwsRdsEventSubscriptionDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["EventCategoriesList"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["event_categories_list"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: AwsRdsEventSubscriptionDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SourceIdsList"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["source_ids_list"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: AwsRdsEventSubscriptionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsEventSubscriptionDetails:
+def _deserialize_json(data: dict) -> AwsRdsEventSubscriptionDetails:
     out: AwsRdsEventSubscriptionDetails = {}  # type: ignore[typeddict-item]
     if data.get("CustSubscriptionId") is not None:
         out["cust_subscription_id"] = data["CustSubscriptionId"]
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> AwsRdsEventSubscriptionDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["event_categories_list"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["EventCategoriesList"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AwsRdsEventSubscriptionDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["source_ids_list"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SourceIdsList"]
             )
         )

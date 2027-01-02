@@ -9,10 +9,10 @@ IdList: TypeAlias = list["capo_textract.types.non_empty_string.NonEmptyString"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IdList:
+def _deserialize_aws_json_1_1(data: list) -> IdList:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> IdList:
+def _deserialize_cbor(data: list) -> IdList:
     return [item for item in data if item is not None]

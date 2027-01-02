@@ -37,20 +37,20 @@ class GetScopedCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetScopedCredentialsResponse:
+def _deserialize_query(el: Element) -> GetScopedCredentialsResponse:
     out: GetScopedCredentialsResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.deserialize_query(
+        out["credentials"] = capo_sts.types.credentials._deserialize_query(
             child_credentials
         )
     child_session_info = el.find("SessionInfo")
     if child_session_info is not None:
         import capo_sts.types.scoped_session
 
-        out["session_info"] = capo_sts.types.scoped_session.deserialize_query(
+        out["session_info"] = capo_sts.types.scoped_session._deserialize_query(
             child_session_info
         )
     child_session_token_utilization = el.find("SessionTokenUtilization")
@@ -70,12 +70,12 @@ def deserialize_query(el: Element) -> GetScopedCredentialsResponse:
     return out
 
 
-def redact_sensitive(value: GetScopedCredentialsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetScopedCredentialsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.redact_sensitive(
+        out["credentials"] = capo_sts.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

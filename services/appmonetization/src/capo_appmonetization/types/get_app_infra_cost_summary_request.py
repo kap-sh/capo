@@ -35,28 +35,28 @@ class GetAppInfraCostSummaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppInfraCostSummaryRequest) -> dict:
+def _serialize_json(value: GetAppInfraCostSummaryRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.timestamp
 
-    out["startedAt"] = capo_appmonetization.types.timestamp.serialize_json(
+    out["startedAt"] = capo_appmonetization.types.timestamp._serialize_json(
         value["started_at"]
     )
     import capo_appmonetization.types.timestamp
 
-    out["endedAt"] = capo_appmonetization.types.timestamp.serialize_json(
+    out["endedAt"] = capo_appmonetization.types.timestamp._serialize_json(
         value["ended_at"]
     )
     import capo_appmonetization.types.cost_type
 
-    out["costType"] = capo_appmonetization.types.cost_type.serialize_json(
+    out["costType"] = capo_appmonetization.types.cost_type._serialize_json(
         value["cost_type"]
     )
     if "group_by" in value:
         import capo_appmonetization.types.infra_cost_summary_dimension
 
         out["groupBy"] = (
-            capo_appmonetization.types.infra_cost_summary_dimension.serialize_json(
+            capo_appmonetization.types.infra_cost_summary_dimension._serialize_json(
                 value["group_by"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: GetAppInfraCostSummaryRequest) -> dict:
         import capo_appmonetization.types.infra_cost_summary_filter_by
 
         out["filterBy"] = (
-            capo_appmonetization.types.infra_cost_summary_filter_by.serialize_json(
+            capo_appmonetization.types.infra_cost_summary_filter_by._serialize_json(
                 value["filter_by"]
             )
         )

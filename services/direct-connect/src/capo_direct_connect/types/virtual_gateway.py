@@ -21,7 +21,7 @@ class VirtualGateway(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VirtualGateway:
+def _deserialize_aws_json_1_1(data: dict) -> VirtualGateway:
     out: VirtualGateway = {}  # type: ignore[typeddict-item]
     if data.get("virtualGatewayId") is not None:
         out["virtual_gateway_id"] = data["virtualGatewayId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualGateway:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualGateway:
+def _deserialize_cbor(data: dict) -> VirtualGateway:
     out: VirtualGateway = {}  # type: ignore[typeddict-item]
     if data.get("virtualGatewayId") is not None:
         out["virtual_gateway_id"] = data["virtualGatewayId"]

@@ -20,7 +20,7 @@ class PostgreSqlParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostgreSqlParameters) -> dict:
+def _serialize_json(value: PostgreSqlParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_json(value: PostgreSqlParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PostgreSqlParameters:
+def _deserialize_json(data: dict) -> PostgreSqlParameters:
     out: PostgreSqlParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

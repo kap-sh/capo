@@ -39,7 +39,7 @@ class RegisterDaemonTaskDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterDaemonTaskDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterDaemonTaskDefinitionRequest) -> dict:
     out: dict = {}
     out["family"] = value["family"]
     if "task_role_arn" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: RegisterDaemonTaskDefinitionRequest) -> dict:
     import capo_ecs.types.daemon_container_definition_list
 
     out["containerDefinitions"] = (
-        capo_ecs.types.daemon_container_definition_list.serialize_aws_json_1_1(
+        capo_ecs.types.daemon_container_definition_list._serialize_aws_json_1_1(
             value["container_definitions"]
         )
     )
@@ -60,35 +60,35 @@ def serialize_aws_json_1_1(value: RegisterDaemonTaskDefinitionRequest) -> dict:
     if "volumes" in value:
         import capo_ecs.types.daemon_volume_list
 
-        out["volumes"] = capo_ecs.types.daemon_volume_list.serialize_aws_json_1_1(
+        out["volumes"] = capo_ecs.types.daemon_volume_list._serialize_aws_json_1_1(
             value["volumes"]
         )
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     if "pid_mode" in value:
         import capo_ecs.types.daemon_pid_mode
 
-        out["pidMode"] = capo_ecs.types.daemon_pid_mode.serialize_aws_json_1_1(
+        out["pidMode"] = capo_ecs.types.daemon_pid_mode._serialize_aws_json_1_1(
             value["pid_mode"]
         )
     if "ipc_mode" in value:
         import capo_ecs.types.daemon_ipc_mode
 
-        out["ipcMode"] = capo_ecs.types.daemon_ipc_mode.serialize_aws_json_1_1(
+        out["ipcMode"] = capo_ecs.types.daemon_ipc_mode._serialize_aws_json_1_1(
             value["ipc_mode"]
         )
     return out
 
 
-def redact_sensitive(value: RegisterDaemonTaskDefinitionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterDaemonTaskDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_definitions" in value:
         import capo_ecs.types.daemon_container_definition_list
 
         out["container_definitions"] = (
-            capo_ecs.types.daemon_container_definition_list.redact_sensitive(
+            capo_ecs.types.daemon_container_definition_list._redact_sensitive(
                 value["container_definitions"]
             )
         )

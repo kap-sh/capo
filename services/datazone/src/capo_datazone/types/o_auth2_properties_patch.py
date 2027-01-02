@@ -28,19 +28,19 @@ class OAuth2PropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2PropertiesPatch) -> dict:
+def _serialize_json(value: OAuth2PropertiesPatch) -> dict:
     out: dict = {}
     if "o_auth2_grant_type" in value:
         import capo_datazone.types.o_auth2_grant_type
 
-        out["oAuth2GrantType"] = capo_datazone.types.o_auth2_grant_type.serialize_json(
+        out["oAuth2GrantType"] = capo_datazone.types.o_auth2_grant_type._serialize_json(
             value["o_auth2_grant_type"]
         )
     if "o_auth2_client_application" in value:
         import capo_datazone.types.o_auth2_client_application
 
         out["oAuth2ClientApplication"] = (
-            capo_datazone.types.o_auth2_client_application.serialize_json(
+            capo_datazone.types.o_auth2_client_application._serialize_json(
                 value["o_auth2_client_application"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: OAuth2PropertiesPatch) -> dict:
         import capo_datazone.types.token_url_parameters_map
 
         out["tokenUrlParametersMap"] = (
-            capo_datazone.types.token_url_parameters_map.serialize_json(
+            capo_datazone.types.token_url_parameters_map._serialize_json(
                 value["token_url_parameters_map"]
             )
         )

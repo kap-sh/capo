@@ -22,7 +22,7 @@ class CreateVirtualClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVirtualClusterResponse:
+def _deserialize_json(data: dict) -> CreateVirtualClusterResponse:
     out: CreateVirtualClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

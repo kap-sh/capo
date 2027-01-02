@@ -17,27 +17,27 @@ class TieringPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TieringPolicy) -> dict:
+def _serialize_aws_json_1_1(value: TieringPolicy) -> dict:
     out: dict = {}
     if "cooling_period" in value:
         out["CoolingPeriod"] = value["cooling_period"]
     if "name" in value:
         import capo_fsx.types.tiering_policy_name
 
-        out["Name"] = capo_fsx.types.tiering_policy_name.serialize_aws_json_1_1(
+        out["Name"] = capo_fsx.types.tiering_policy_name._serialize_aws_json_1_1(
             value["name"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TieringPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> TieringPolicy:
     out: TieringPolicy = {}  # type: ignore[typeddict-item]
     if data.get("CoolingPeriod") is not None:
         out["cooling_period"] = data["CoolingPeriod"]
     if data.get("Name") is not None:
         import capo_fsx.types.tiering_policy_name
 
-        out["name"] = capo_fsx.types.tiering_policy_name.deserialize_aws_json_1_1(
+        out["name"] = capo_fsx.types.tiering_policy_name._deserialize_aws_json_1_1(
             data["Name"]
         )
     return out

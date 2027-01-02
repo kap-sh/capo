@@ -27,13 +27,13 @@ class RecommenderUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecommenderUpdateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> RecommenderUpdateSummary:
     out: RecommenderUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("recommenderConfig") is not None:
         import capo_personalize.types.recommender_config
 
         out["recommender_config"] = (
-            capo_personalize.types.recommender_config.deserialize_aws_json_1_1(
+            capo_personalize.types.recommender_config._deserialize_aws_json_1_1(
                 data["recommenderConfig"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommenderUpdateSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommenderUpdateSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

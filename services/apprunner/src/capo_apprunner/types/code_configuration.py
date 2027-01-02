@@ -21,12 +21,12 @@ class CodeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CodeConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CodeConfiguration) -> dict:
     out: dict = {}
     import capo_apprunner.types.configuration_source
 
     out["ConfigurationSource"] = (
-        capo_apprunner.types.configuration_source.serialize_aws_json_1_0(
+        capo_apprunner.types.configuration_source._serialize_aws_json_1_0(
             value["configuration_source"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: CodeConfiguration) -> dict:
         import capo_apprunner.types.code_configuration_values
 
         out["CodeConfigurationValues"] = (
-            capo_apprunner.types.code_configuration_values.serialize_aws_json_1_0(
+            capo_apprunner.types.code_configuration_values._serialize_aws_json_1_0(
                 value["code_configuration_values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CodeConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> CodeConfiguration:
     out: CodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSource") is not None:
         import capo_apprunner.types.configuration_source
 
         out["configuration_source"] = (
-            capo_apprunner.types.configuration_source.deserialize_aws_json_1_0(
+            capo_apprunner.types.configuration_source._deserialize_aws_json_1_0(
                 data["ConfigurationSource"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_aws_json_1_0(data: dict) -> CodeConfiguration:
         import capo_apprunner.types.code_configuration_values
 
         out["code_configuration_values"] = (
-            capo_apprunner.types.code_configuration_values.deserialize_aws_json_1_0(
+            capo_apprunner.types.code_configuration_values._deserialize_aws_json_1_0(
                 data["CodeConfigurationValues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_configuration_values" in value:
         import capo_apprunner.types.code_configuration_values
 
         out["code_configuration_values"] = (
-            capo_apprunner.types.code_configuration_values.redact_sensitive(
+            capo_apprunner.types.code_configuration_values._redact_sensitive(
                 value["code_configuration_values"]
             )
         )

@@ -17,7 +17,7 @@ class DeploymentGitSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentGitSource:
+def _deserialize_json(data: dict) -> DeploymentGitSource:
     out: DeploymentGitSource = {}  # type: ignore[typeddict-item]
     if data.get("GitRef") is not None:
         out["git_ref"] = data["GitRef"]

@@ -22,7 +22,7 @@ class DeleteAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppRequest) -> dict:
+def _serialize_json(value: DeleteAppRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "force_delete" in value:

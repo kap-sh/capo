@@ -23,6 +23,6 @@ class ListCertificatesByCARequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCertificatesByCARequest) -> dict:
+def _serialize_json(value: ListCertificatesByCARequest) -> dict:
     out: dict = {}
     return out

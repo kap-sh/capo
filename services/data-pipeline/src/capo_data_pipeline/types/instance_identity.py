@@ -16,7 +16,7 @@ class InstanceIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceIdentity) -> dict:
+def _serialize_aws_json_1_1(value: InstanceIdentity) -> dict:
     out: dict = {}
     if "document" in value:
         out["document"] = value["document"]

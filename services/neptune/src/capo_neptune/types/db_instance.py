@@ -169,7 +169,7 @@ class DBInstance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstance:
+def _deserialize_query(el: Element) -> DBInstance:
     out: DBInstance = {}  # type: ignore[typeddict-item]
     child_db_instance_identifier = el.find("DBInstanceIdentifier")
     if child_db_instance_identifier is not None:
@@ -193,7 +193,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_endpoint is not None:
         import capo_neptune.types.endpoint
 
-        out["endpoint"] = capo_neptune.types.endpoint.deserialize_query(child_endpoint)
+        out["endpoint"] = capo_neptune.types.endpoint._deserialize_query(child_endpoint)
     child_allocated_storage = el.find("AllocatedStorage")
     if child_allocated_storage is not None:
         out["allocated_storage"] = int(child_allocated_storage.text or "")
@@ -201,7 +201,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_instance_create_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["instance_create_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["instance_create_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_instance_create_time
         )
     child_preferred_backup_window = el.find("PreferredBackupWindow")
@@ -215,7 +215,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.db_security_group_membership_list
 
         out["db_security_groups"] = (
-            capo_neptune.types.db_security_group_membership_list.deserialize_query(
+            capo_neptune.types.db_security_group_membership_list._deserialize_query(
                 child_db_security_groups
             )
         )
@@ -224,7 +224,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_neptune.types.vpc_security_group_membership_list.deserialize_query(
+            capo_neptune.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -233,7 +233,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.db_parameter_group_status_list
 
         out["db_parameter_groups"] = (
-            capo_neptune.types.db_parameter_group_status_list.deserialize_query(
+            capo_neptune.types.db_parameter_group_status_list._deserialize_query(
                 child_db_parameter_groups
             )
         )
@@ -244,7 +244,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_db_subnet_group is not None:
         import capo_neptune.types.db_subnet_group
 
-        out["db_subnet_group"] = capo_neptune.types.db_subnet_group.deserialize_query(
+        out["db_subnet_group"] = capo_neptune.types.db_subnet_group._deserialize_query(
             child_db_subnet_group
         )
     child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
@@ -257,7 +257,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_neptune.types.pending_modified_values.deserialize_query(
+            capo_neptune.types.pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -265,7 +265,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_latest_restorable_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["latest_restorable_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_multi_az = el.find("MultiAZ")
@@ -293,7 +293,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.read_replica_db_instance_identifier_list
 
         out["read_replica_db_instance_identifiers"] = (
-            capo_neptune.types.read_replica_db_instance_identifier_list.deserialize_query(
+            capo_neptune.types.read_replica_db_instance_identifier_list._deserialize_query(
                 child_read_replica_db_instance_identifiers
             )
         )
@@ -304,7 +304,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.read_replica_db_cluster_identifier_list
 
         out["read_replica_db_cluster_identifiers"] = (
-            capo_neptune.types.read_replica_db_cluster_identifier_list.deserialize_query(
+            capo_neptune.types.read_replica_db_cluster_identifier_list._deserialize_query(
                 child_read_replica_db_cluster_identifiers
             )
         )
@@ -319,7 +319,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.option_group_membership_list
 
         out["option_group_memberships"] = (
-            capo_neptune.types.option_group_membership_list.deserialize_query(
+            capo_neptune.types.option_group_membership_list._deserialize_query(
                 child_option_group_memberships
             )
         )
@@ -341,7 +341,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.db_instance_status_info_list
 
         out["status_infos"] = (
-            capo_neptune.types.db_instance_status_info_list.deserialize_query(
+            capo_neptune.types.db_instance_status_info_list._deserialize_query(
                 child_status_infos
             )
         )
@@ -378,7 +378,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.domain_membership_list
 
         out["domain_memberships"] = (
-            capo_neptune.types.domain_membership_list.deserialize_query(
+            capo_neptune.types.domain_membership_list._deserialize_query(
                 child_domain_memberships
             )
         )
@@ -429,7 +429,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_neptune.types.log_type_list
 
         out["enabled_cloudwatch_logs_exports"] = (
-            capo_neptune.types.log_type_list.deserialize_query(
+            capo_neptune.types.log_type_list._deserialize_query(
                 child_enabled_cloudwatch_logs_exports
             )
         )

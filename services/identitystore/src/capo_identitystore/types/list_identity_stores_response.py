@@ -17,13 +17,13 @@ class ListIdentityStoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIdentityStoresResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListIdentityStoresResponse:
     out: ListIdentityStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStores") is not None:
         import capo_identitystore.types.identity_stores
 
         out["identity_stores"] = (
-            capo_identitystore.types.identity_stores.deserialize_aws_json_1_1(
+            capo_identitystore.types.identity_stores._deserialize_aws_json_1_1(
                 data["IdentityStores"]
             )
         )

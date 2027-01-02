@@ -17,7 +17,7 @@ class DeregisterPatchBaselineForPatchGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterPatchBaselineForPatchGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeregisterPatchBaselineForPatchGroupRequest) -> dict:
     out: dict = {}
     out["BaselineId"] = value["baseline_id"]
     out["PatchGroup"] = value["patch_group"]

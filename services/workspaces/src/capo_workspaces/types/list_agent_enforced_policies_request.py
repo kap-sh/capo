@@ -20,13 +20,15 @@ class ListAgentEnforcedPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAgentEnforcedPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAgentEnforcedPoliciesRequest) -> dict:
     out: dict = {}
     if "owner" in value:
         import capo_workspaces.types.resource_owner_type
 
-        out["Owner"] = capo_workspaces.types.resource_owner_type.serialize_aws_json_1_1(
-            value["owner"]
+        out["Owner"] = (
+            capo_workspaces.types.resource_owner_type._serialize_aws_json_1_1(
+                value["owner"]
+            )
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -36,12 +38,12 @@ def serialize_aws_json_1_1(value: ListAgentEnforcedPoliciesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgentEnforcedPoliciesRequest) -> dict:
+def _serialize_cbor(value: ListAgentEnforcedPoliciesRequest) -> dict:
     out: dict = {}
     if "owner" in value:
         import capo_workspaces.types.resource_owner_type
 
-        out["Owner"] = capo_workspaces.types.resource_owner_type.serialize_cbor(
+        out["Owner"] = capo_workspaces.types.resource_owner_type._serialize_cbor(
             value["owner"]
         )
     if "max_results" in value:

@@ -17,13 +17,13 @@ class ListGroupMembershipsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGroupMembershipsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGroupMembershipsResponse:
     out: ListGroupMembershipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupMemberships") is not None:
         import capo_identitystore.types.group_memberships
 
         out["group_memberships"] = (
-            capo_identitystore.types.group_memberships.deserialize_aws_json_1_1(
+            capo_identitystore.types.group_memberships._deserialize_aws_json_1_1(
                 data["GroupMemberships"]
             )
         )

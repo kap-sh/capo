@@ -57,13 +57,13 @@ class UpdateConsentPortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConsentPortalResponse:
+def _deserialize_json(data: dict) -> UpdateConsentPortalResponse:
     out: UpdateConsentPortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:
         import capo_bedrock_agentcore_control.types.consent_portal_sources
 
         out["sources"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_sources.deserialize_json(
+            capo_bedrock_agentcore_control.types.consent_portal_sources._deserialize_json(
                 data["sources"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> UpdateConsentPortalResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> UpdateConsentPortalResponse:
         import capo_bedrock_agentcore_control.types.consent_portal_idp_config
 
         out["idp_config"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_idp_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.consent_portal_idp_config._deserialize_json(
                 data["idpConfig"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> UpdateConsentPortalResponse:
         import capo_bedrock_agentcore_control.types.consent_portal_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.consent_portal_status._deserialize_json(
                 data["status"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> UpdateConsentPortalResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

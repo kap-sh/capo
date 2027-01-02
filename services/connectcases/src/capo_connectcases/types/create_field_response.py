@@ -17,7 +17,7 @@ class CreateFieldResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFieldResponse:
+def _deserialize_json(data: dict) -> CreateFieldResponse:
     out: CreateFieldResponse = {}  # type: ignore[typeddict-item]
     if data.get("fieldId") is not None:
         out["field_id"] = data["fieldId"]

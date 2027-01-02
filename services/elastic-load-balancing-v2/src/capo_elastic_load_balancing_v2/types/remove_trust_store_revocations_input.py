@@ -21,7 +21,7 @@ class RemoveTrustStoreRevocationsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RemoveTrustStoreRevocationsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,6 +30,6 @@ def serialize_query(
     if "revocation_ids" in value:
         import capo_elastic_load_balancing_v2.types.revocation_ids
 
-        capo_elastic_load_balancing_v2.types.revocation_ids.serialize_query(
+        capo_elastic_load_balancing_v2.types.revocation_ids._serialize_query(
             value["revocation_ids"], pairs, f"{key_prefix}RevocationIds"
         )

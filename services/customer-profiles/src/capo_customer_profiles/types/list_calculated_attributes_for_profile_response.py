@@ -19,13 +19,13 @@ class ListCalculatedAttributesForProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCalculatedAttributesForProfileResponse:
+def _deserialize_json(data: dict) -> ListCalculatedAttributesForProfileResponse:
     out: ListCalculatedAttributesForProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.calculated_attributes_for_profile_list
 
         out["items"] = (
-            capo_customer_profiles.types.calculated_attributes_for_profile_list.deserialize_json(
+            capo_customer_profiles.types.calculated_attributes_for_profile_list._deserialize_json(
                 data["Items"]
             )
         )

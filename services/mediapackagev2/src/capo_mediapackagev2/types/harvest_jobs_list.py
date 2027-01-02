@@ -9,12 +9,12 @@ HarvestJobsList: TypeAlias = list["capo_mediapackagev2.types.harvest_job.Harvest
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HarvestJobsList:
+def _deserialize_json(data: list) -> HarvestJobsList:
     import capo_mediapackagev2.types.harvest_job
 
     out: HarvestJobsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackagev2.types.harvest_job.deserialize_json(item))
+        out.append(capo_mediapackagev2.types.harvest_job._deserialize_json(item))
     return out

@@ -21,7 +21,7 @@ class DisableOrganizationLevelResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DisableOrganizationLevelResourcesResponse:
+def _deserialize_query(el: Element) -> DisableOrganizationLevelResourcesResponse:
     out: DisableOrganizationLevelResourcesResponse = {}  # type: ignore[typeddict-item]
     child_organization_id = el.find("OrganizationId")
     if child_organization_id is not None:
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> DisableOrganizationLevelResourcesResponse:
     if child_enabled_features is not None:
         import capo_iam.types.features_list_type
 
-        out["enabled_features"] = capo_iam.types.features_list_type.deserialize_query(
+        out["enabled_features"] = capo_iam.types.features_list_type._deserialize_query(
             child_enabled_features
         )
     return out

@@ -19,17 +19,17 @@ class CreateCertificateAuthorityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCertificateAuthorityResponse:
+def _deserialize_json(data: dict) -> CreateCertificateAuthorityResponse:
     out: CreateCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:
         import capo_eks.types.update
 
-        out["update"] = capo_eks.types.update.deserialize_json(data["update"])
+        out["update"] = capo_eks.types.update._deserialize_json(data["update"])
     if data.get("certificateAuthority") is not None:
         import capo_eks.types.certificate_authority_summary
 
         out["certificate_authority"] = (
-            capo_eks.types.certificate_authority_summary.deserialize_json(
+            capo_eks.types.certificate_authority_summary._deserialize_json(
                 data["certificateAuthority"]
             )
         )

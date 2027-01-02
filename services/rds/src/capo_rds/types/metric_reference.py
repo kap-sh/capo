@@ -19,7 +19,7 @@ class MetricReference(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricReference:
+def _deserialize_query(el: Element) -> MetricReference:
     out: MetricReference = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> MetricReference:
     if child_reference_details is not None:
         import capo_rds.types.reference_details
 
-        out["reference_details"] = capo_rds.types.reference_details.deserialize_query(
+        out["reference_details"] = capo_rds.types.reference_details._deserialize_query(
             child_reference_details
         )
     return out

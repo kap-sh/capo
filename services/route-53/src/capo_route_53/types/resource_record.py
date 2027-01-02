@@ -16,12 +16,12 @@ class ResourceRecord(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ResourceRecord, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ResourceRecord, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Value").text = str(value["value"])
 
 
-def deserialize_xml(el: Element) -> ResourceRecord:
+def _deserialize_xml(el: Element) -> ResourceRecord:
     out: ResourceRecord = {}  # type: ignore[typeddict-item]
     child_value = el.find("Value")
     if child_value is not None:

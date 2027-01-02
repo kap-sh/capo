@@ -16,26 +16,26 @@ class DetectProfileObjectTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectProfileObjectTypeResponse:
+def _deserialize_json(data: dict) -> DetectProfileObjectTypeResponse:
     out: DetectProfileObjectTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("DetectedProfileObjectTypes") is not None:
         import capo_customer_profiles.types.detected_profile_object_types
 
         out["detected_profile_object_types"] = (
-            capo_customer_profiles.types.detected_profile_object_types.deserialize_json(
+            capo_customer_profiles.types.detected_profile_object_types._deserialize_json(
                 data["DetectedProfileObjectTypes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DetectProfileObjectTypeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DetectProfileObjectTypeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "detected_profile_object_types" in value:
         import capo_customer_profiles.types.detected_profile_object_types
 
         out["detected_profile_object_types"] = (
-            capo_customer_profiles.types.detected_profile_object_types.redact_sensitive(
+            capo_customer_profiles.types.detected_profile_object_types._redact_sensitive(
                 value["detected_profile_object_types"]
             )
         )

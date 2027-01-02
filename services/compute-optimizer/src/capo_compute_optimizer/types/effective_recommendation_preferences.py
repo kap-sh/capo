@@ -51,13 +51,13 @@ class EffectiveRecommendationPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
+def _deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
     out: EffectiveRecommendationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("cpuVendorArchitectures") is not None:
         import capo_compute_optimizer.types.cpu_vendor_architectures
 
         out["cpu_vendor_architectures"] = (
-            capo_compute_optimizer.types.cpu_vendor_architectures.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.cpu_vendor_architectures._deserialize_aws_json_1_0(
                 data["cpuVendorArchitectures"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhanced_infrastructure_metrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._deserialize_aws_json_1_0(
                 data["enhancedInfrastructureMetrics"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.inferred_workload_types_preference
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types_preference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_types_preference._deserialize_aws_json_1_0(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.external_metrics_preference
 
         out["external_metrics_preference"] = (
-            capo_compute_optimizer.types.external_metrics_preference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.external_metrics_preference._deserialize_aws_json_1_0(
                 data["externalMetricsPreference"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["look_back_period"] = (
-            capo_compute_optimizer.types.look_back_period_preference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.look_back_period_preference._deserialize_aws_json_1_0(
                 data["lookBackPeriod"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.utilization_preferences
 
         out["utilization_preferences"] = (
-            capo_compute_optimizer.types.utilization_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.utilization_preferences._deserialize_aws_json_1_0(
                 data["utilizationPreferences"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.effective_preferred_resources
 
         out["preferred_resources"] = (
-            capo_compute_optimizer.types.effective_preferred_resources.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.effective_preferred_resources._deserialize_aws_json_1_0(
                 data["preferredResources"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.instance_savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_compute_optimizer.types.instance_savings_estimation_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.instance_savings_estimation_mode._deserialize_aws_json_1_0(
                 data["savingsEstimationMode"]
             )
         )
@@ -121,13 +121,13 @@ def deserialize_aws_json_1_0(data: dict) -> EffectiveRecommendationPreferences:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
+def _deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
     out: EffectiveRecommendationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("cpuVendorArchitectures") is not None:
         import capo_compute_optimizer.types.cpu_vendor_architectures
 
         out["cpu_vendor_architectures"] = (
-            capo_compute_optimizer.types.cpu_vendor_architectures.deserialize_cbor(
+            capo_compute_optimizer.types.cpu_vendor_architectures._deserialize_cbor(
                 data["cpuVendorArchitectures"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhanced_infrastructure_metrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._deserialize_cbor(
                 data["enhancedInfrastructureMetrics"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.inferred_workload_types_preference
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types_preference.deserialize_cbor(
+            capo_compute_optimizer.types.inferred_workload_types_preference._deserialize_cbor(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.external_metrics_preference
 
         out["external_metrics_preference"] = (
-            capo_compute_optimizer.types.external_metrics_preference.deserialize_cbor(
+            capo_compute_optimizer.types.external_metrics_preference._deserialize_cbor(
                 data["externalMetricsPreference"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["look_back_period"] = (
-            capo_compute_optimizer.types.look_back_period_preference.deserialize_cbor(
+            capo_compute_optimizer.types.look_back_period_preference._deserialize_cbor(
                 data["lookBackPeriod"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.utilization_preferences
 
         out["utilization_preferences"] = (
-            capo_compute_optimizer.types.utilization_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.utilization_preferences._deserialize_cbor(
                 data["utilizationPreferences"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.effective_preferred_resources
 
         out["preferred_resources"] = (
-            capo_compute_optimizer.types.effective_preferred_resources.deserialize_cbor(
+            capo_compute_optimizer.types.effective_preferred_resources._deserialize_cbor(
                 data["preferredResources"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_cbor(data: dict) -> EffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.instance_savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_compute_optimizer.types.instance_savings_estimation_mode.deserialize_cbor(
+            capo_compute_optimizer.types.instance_savings_estimation_mode._deserialize_cbor(
                 data["savingsEstimationMode"]
             )
         )

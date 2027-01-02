@@ -15,26 +15,26 @@ class GetDataAutomationLibraryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataAutomationLibraryResponse:
+def _deserialize_json(data: dict) -> GetDataAutomationLibraryResponse:
     out: GetDataAutomationLibraryResponse = {}  # type: ignore[typeddict-item]
     if data.get("library") is not None:
         import capo_bedrock_data_automation.types.data_automation_library
 
         out["library"] = (
-            capo_bedrock_data_automation.types.data_automation_library.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library._deserialize_json(
                 data["library"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDataAutomationLibraryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDataAutomationLibraryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "library" in value:
         import capo_bedrock_data_automation.types.data_automation_library
 
         out["library"] = (
-            capo_bedrock_data_automation.types.data_automation_library.redact_sensitive(
+            capo_bedrock_data_automation.types.data_automation_library._redact_sensitive(
                 value["library"]
             )
         )

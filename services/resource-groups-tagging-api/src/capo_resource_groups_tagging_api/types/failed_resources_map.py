@@ -13,7 +13,7 @@ FailedResourcesMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailedResourcesMap:
+def _deserialize_aws_json_1_1(data: dict) -> FailedResourcesMap:
     out: FailedResourcesMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailedResourcesMap:
         import capo_resource_groups_tagging_api.types.failure_info
 
         out[key] = (
-            capo_resource_groups_tagging_api.types.failure_info.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.failure_info._deserialize_aws_json_1_1(
                 value
             )
         )
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> FailedResourcesMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FailedResourcesMap:
+def _deserialize_cbor(data: dict) -> FailedResourcesMap:
     out: FailedResourcesMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_resource_groups_tagging_api.types.failure_info
 
-        out[key] = capo_resource_groups_tagging_api.types.failure_info.deserialize_cbor(
-            value
+        out[key] = (
+            capo_resource_groups_tagging_api.types.failure_info._deserialize_cbor(value)
         )
     return out

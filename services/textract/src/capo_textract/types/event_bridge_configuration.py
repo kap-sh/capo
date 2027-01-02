@@ -14,18 +14,18 @@ class EventBridgeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventBridgeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EventBridgeConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
-    out["State"] = capo_textract.types.state.serialize_aws_json_1_1(value["state"])
+    out["State"] = capo_textract.types.state._serialize_aws_json_1_1(value["state"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventBridgeConfiguration) -> dict:
+def _serialize_cbor(value: EventBridgeConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
-    out["State"] = capo_textract.types.state.serialize_cbor(value["state"])
+    out["State"] = capo_textract.types.state._serialize_cbor(value["state"])
     return out

@@ -11,7 +11,7 @@ BatchUpdatePartitionFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchUpdatePartitionFailureList:
+def _deserialize_aws_json_1_1(data: list) -> BatchUpdatePartitionFailureList:
     import capo_glue.types.batch_update_partition_failure_entry
 
     out: BatchUpdatePartitionFailureList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchUpdatePartitionFailureList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.batch_update_partition_failure_entry.deserialize_aws_json_1_1(
+            capo_glue.types.batch_update_partition_failure_entry._deserialize_aws_json_1_1(
                 item
             )
         )

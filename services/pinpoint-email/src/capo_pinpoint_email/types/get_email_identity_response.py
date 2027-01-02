@@ -32,13 +32,15 @@ class GetEmailIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEmailIdentityResponse:
+def _deserialize_json(data: dict) -> GetEmailIdentityResponse:
     out: GetEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityType") is not None:
         import capo_pinpoint_email.types.identity_type
 
-        out["identity_type"] = capo_pinpoint_email.types.identity_type.deserialize_json(
-            data["IdentityType"]
+        out["identity_type"] = (
+            capo_pinpoint_email.types.identity_type._deserialize_json(
+                data["IdentityType"]
+            )
         )
     if data.get("FeedbackForwardingStatus") is not None:
         out["feedback_forwarding_status"] = data["FeedbackForwardingStatus"]
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> GetEmailIdentityResponse:
         import capo_pinpoint_email.types.dkim_attributes
 
         out["dkim_attributes"] = (
-            capo_pinpoint_email.types.dkim_attributes.deserialize_json(
+            capo_pinpoint_email.types.dkim_attributes._deserialize_json(
                 data["DkimAttributes"]
             )
         )
@@ -60,12 +62,12 @@ def deserialize_json(data: dict) -> GetEmailIdentityResponse:
         import capo_pinpoint_email.types.mail_from_attributes
 
         out["mail_from_attributes"] = (
-            capo_pinpoint_email.types.mail_from_attributes.deserialize_json(
+            capo_pinpoint_email.types.mail_from_attributes._deserialize_json(
                 data["MailFromAttributes"]
             )
         )
     if data.get("Tags") is not None:
         import capo_pinpoint_email.types.tag_list
 
-        out["tags"] = capo_pinpoint_email.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_pinpoint_email.types.tag_list._deserialize_json(data["Tags"])
     return out

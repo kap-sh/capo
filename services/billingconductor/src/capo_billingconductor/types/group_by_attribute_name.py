@@ -9,5 +9,5 @@ GroupByAttributeName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByAttributeName) -> str:
+def _serialize_json(value: GroupByAttributeName) -> str:
     return value

@@ -21,13 +21,13 @@ class DiscoveryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveryConfiguration) -> dict:
+def _serialize_json(value: DiscoveryConfiguration) -> dict:
     out: dict = {}
     if "authorizer_configuration" in value:
         import capo_agent_registry_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_agent_registry_control.types.authorizer_configuration.serialize_json(
+            capo_agent_registry_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DiscoveryConfiguration) -> dict:
         import capo_agent_registry_control.types.registry_authorizer_type
 
         out["authorizerType"] = (
-            capo_agent_registry_control.types.registry_authorizer_type.serialize_json(
+            capo_agent_registry_control.types.registry_authorizer_type._serialize_json(
                 value["authorizer_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DiscoveryConfiguration:
+def _deserialize_json(data: dict) -> DiscoveryConfiguration:
     out: DiscoveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("authorizerConfiguration") is not None:
         import capo_agent_registry_control.types.authorizer_configuration
 
         out["authorizer_configuration"] = (
-            capo_agent_registry_control.types.authorizer_configuration.deserialize_json(
+            capo_agent_registry_control.types.authorizer_configuration._deserialize_json(
                 data["authorizerConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DiscoveryConfiguration:
         import capo_agent_registry_control.types.registry_authorizer_type
 
         out["authorizer_type"] = (
-            capo_agent_registry_control.types.registry_authorizer_type.deserialize_json(
+            capo_agent_registry_control.types.registry_authorizer_type._deserialize_json(
                 data["authorizerType"]
             )
         )

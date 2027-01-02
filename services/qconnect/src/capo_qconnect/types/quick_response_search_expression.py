@@ -26,13 +26,13 @@ class QuickResponseSearchExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseSearchExpression) -> dict:
+def _serialize_json(value: QuickResponseSearchExpression) -> dict:
     out: dict = {}
     if "queries" in value:
         import capo_qconnect.types.quick_response_query_field_list
 
         out["queries"] = (
-            capo_qconnect.types.quick_response_query_field_list.serialize_json(
+            capo_qconnect.types.quick_response_query_field_list._serialize_json(
                 value["queries"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: QuickResponseSearchExpression) -> dict:
         import capo_qconnect.types.quick_response_filter_field_list
 
         out["filters"] = (
-            capo_qconnect.types.quick_response_filter_field_list.serialize_json(
+            capo_qconnect.types.quick_response_filter_field_list._serialize_json(
                 value["filters"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: QuickResponseSearchExpression) -> dict:
         import capo_qconnect.types.quick_response_order_field
 
         out["orderOnField"] = (
-            capo_qconnect.types.quick_response_order_field.serialize_json(
+            capo_qconnect.types.quick_response_order_field._serialize_json(
                 value["order_on_field"]
             )
         )

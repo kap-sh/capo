@@ -17,13 +17,13 @@ class AggregatedLogOddsMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AggregatedLogOddsMetric:
+def _deserialize_aws_json_1_1(data: dict) -> AggregatedLogOddsMetric:
     out: AggregatedLogOddsMetric = {}  # type: ignore[typeddict-item]
     if data.get("variableNames") is not None:
         import capo_frauddetector.types.list_of_strings
 
         out["variable_names"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["variableNames"]
             )
         )

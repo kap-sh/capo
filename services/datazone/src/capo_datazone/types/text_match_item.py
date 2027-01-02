@@ -19,7 +19,7 @@ class TextMatchItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextMatchItem:
+def _deserialize_json(data: dict) -> TextMatchItem:
     out: TextMatchItem = {}  # type: ignore[typeddict-item]
     if data.get("attribute") is not None:
         out["attribute"] = data["attribute"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> TextMatchItem:
     if data.get("matchOffsets") is not None:
         import capo_datazone.types.match_offsets
 
-        out["match_offsets"] = capo_datazone.types.match_offsets.deserialize_json(
+        out["match_offsets"] = capo_datazone.types.match_offsets._deserialize_json(
             data["matchOffsets"]
         )
     return out

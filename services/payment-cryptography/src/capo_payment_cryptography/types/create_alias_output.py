@@ -16,12 +16,12 @@ class CreateAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAliasOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAliasOutput:
     out: CreateAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         import capo_payment_cryptography.types.alias
 
-        out["alias"] = capo_payment_cryptography.types.alias.deserialize_aws_json_1_0(
+        out["alias"] = capo_payment_cryptography.types.alias._deserialize_aws_json_1_0(
             data["Alias"]
         )
     else:

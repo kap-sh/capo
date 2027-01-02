@@ -11,21 +11,21 @@ RequiredMetadataFormList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredMetadataFormList) -> list:
+def _serialize_json(value: RequiredMetadataFormList) -> list:
     import capo_datazone.types.metadata_form_reference
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.metadata_form_reference.serialize_json(item))
+        out.append(capo_datazone.types.metadata_form_reference._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RequiredMetadataFormList:
+def _deserialize_json(data: list) -> RequiredMetadataFormList:
     import capo_datazone.types.metadata_form_reference
 
     out: RequiredMetadataFormList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.metadata_form_reference.deserialize_json(item))
+        out.append(capo_datazone.types.metadata_form_reference._deserialize_json(item))
     return out

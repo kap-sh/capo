@@ -19,7 +19,7 @@ ArchiveRetention: TypeAlias = ArchiveRetentionRetentionPeriodMember | UnknownUni
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveRetention) -> dict:
+def _serialize_aws_json_1_0(value: ArchiveRetention) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArchiveRetention: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: ArchiveRetention) -> dict:
         import capo_mailmanager.types.retention_period
 
         return {
-            "RetentionPeriod": capo_mailmanager.types.retention_period.serialize_aws_json_1_0(
+            "RetentionPeriod": capo_mailmanager.types.retention_period._serialize_aws_json_1_0(
                 value["RetentionPeriod"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: ArchiveRetention) -> dict:
         raise SerializationError("ArchiveRetention: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArchiveRetention:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveRetention:
     if data.get("RetentionPeriod") is not None:
         import capo_mailmanager.types.retention_period
 
         return {
-            "RetentionPeriod": capo_mailmanager.types.retention_period.deserialize_aws_json_1_0(
+            "RetentionPeriod": capo_mailmanager.types.retention_period._deserialize_aws_json_1_0(
                 data["RetentionPeriod"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveRetention:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveRetention) -> dict:
+def _serialize_cbor(value: ArchiveRetention) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArchiveRetention: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -64,7 +64,7 @@ def serialize_cbor(value: ArchiveRetention) -> dict:
         import capo_mailmanager.types.retention_period
 
         return {
-            "RetentionPeriod": capo_mailmanager.types.retention_period.serialize_cbor(
+            "RetentionPeriod": capo_mailmanager.types.retention_period._serialize_cbor(
                 value["RetentionPeriod"]
             )
         }
@@ -72,12 +72,12 @@ def serialize_cbor(value: ArchiveRetention) -> dict:
         raise SerializationError("ArchiveRetention: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ArchiveRetention:
+def _deserialize_cbor(data: dict) -> ArchiveRetention:
     if data.get("RetentionPeriod") is not None:
         import capo_mailmanager.types.retention_period
 
         return {
-            "RetentionPeriod": capo_mailmanager.types.retention_period.deserialize_cbor(
+            "RetentionPeriod": capo_mailmanager.types.retention_period._deserialize_cbor(
                 data["RetentionPeriod"]
             )
         }

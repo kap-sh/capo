@@ -10,5 +10,5 @@ ConfigFileState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConfigFileState:
+def _deserialize_json(data: str) -> ConfigFileState:
     return cast(ConfigFileState, data)

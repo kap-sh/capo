@@ -11,7 +11,7 @@ DataProtectionSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataProtectionSettingsList:
+def _deserialize_json(data: list) -> DataProtectionSettingsList:
     import capo_workspaces_web.types.data_protection_settings_summary
 
     out: DataProtectionSettingsList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> DataProtectionSettingsList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.data_protection_settings_summary.deserialize_json(
+            capo_workspaces_web.types.data_protection_settings_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: DataProtectionSettingsList) -> list[Any]:
+def _redact_sensitive(value: DataProtectionSettingsList) -> list[Any]:
     import capo_workspaces_web.types.data_protection_settings_summary
 
     return [
-        capo_workspaces_web.types.data_protection_settings_summary.redact_sensitive(
+        capo_workspaces_web.types.data_protection_settings_summary._redact_sensitive(
             item
         )
         for item in value

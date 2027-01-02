@@ -19,7 +19,7 @@ class PivotTableFieldCollapseStateTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldCollapseStateTarget) -> dict:
+def _serialize_json(value: PivotTableFieldCollapseStateTarget) -> dict:
     out: dict = {}
     if "field_id" in value:
         out["FieldId"] = value["field_id"]
@@ -27,14 +27,14 @@ def serialize_json(value: PivotTableFieldCollapseStateTarget) -> dict:
         import capo_quicksight.types.data_path_value_list
 
         out["FieldDataPathValues"] = (
-            capo_quicksight.types.data_path_value_list.serialize_json(
+            capo_quicksight.types.data_path_value_list._serialize_json(
                 value["field_data_path_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableFieldCollapseStateTarget:
+def _deserialize_json(data: dict) -> PivotTableFieldCollapseStateTarget:
     out: PivotTableFieldCollapseStateTarget = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -42,20 +42,20 @@ def deserialize_json(data: dict) -> PivotTableFieldCollapseStateTarget:
         import capo_quicksight.types.data_path_value_list
 
         out["field_data_path_values"] = (
-            capo_quicksight.types.data_path_value_list.deserialize_json(
+            capo_quicksight.types.data_path_value_list._deserialize_json(
                 data["FieldDataPathValues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableFieldCollapseStateTarget) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableFieldCollapseStateTarget) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_data_path_values" in value:
         import capo_quicksight.types.data_path_value_list
 
         out["field_data_path_values"] = (
-            capo_quicksight.types.data_path_value_list.redact_sensitive(
+            capo_quicksight.types.data_path_value_list._redact_sensitive(
                 value["field_data_path_values"]
             )
         )

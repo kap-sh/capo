@@ -26,7 +26,7 @@ class CreateHealthCheckSourceRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateHealthCheckSourceRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -34,10 +34,10 @@ def serialize_xml(
         SubElement(el, "CallerReference").text = str(value["caller_reference"])
     import capo_route_53.types.health_check_source_config
 
-    capo_route_53.types.health_check_source_config.serialize_xml(
+    capo_route_53.types.health_check_source_config._serialize_xml(
         value["health_check_source_config"], el, "HealthCheckSourceConfig"
     )
     if "tags" in value:
         import capo_route_53.types.tag_list
 
-        capo_route_53.types.tag_list.serialize_xml(value["tags"], el, "Tags")
+        capo_route_53.types.tag_list._serialize_xml(value["tags"], el, "Tags")

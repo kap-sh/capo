@@ -27,7 +27,7 @@ class CreateCodeInterpreterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCodeInterpreterResponse:
+def _deserialize_json(data: dict) -> CreateCodeInterpreterResponse:
     out: CreateCodeInterpreterResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:
         out["code_interpreter_id"] = data["codeInterpreterId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CreateCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CreateCodeInterpreterResponse:
         import capo_bedrock_agentcore_control.types.code_interpreter_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_status._deserialize_json(
                 data["status"]
             )
         )

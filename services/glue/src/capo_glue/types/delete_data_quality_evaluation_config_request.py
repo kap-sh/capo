@@ -14,7 +14,7 @@ class DeleteDataQualityEvaluationConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataQualityEvaluationConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataQualityEvaluationConfigRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

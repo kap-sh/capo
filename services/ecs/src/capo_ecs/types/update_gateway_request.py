@@ -29,7 +29,7 @@ class UpdateGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGatewayRequest) -> dict:
     out: dict = {}
     out["gateway"] = value["gateway"]
     if "infrastructure_role_arn" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayRequest) -> dict:
         import capo_ecs.types.update_gateway_configuration
 
         out["configuration"] = (
-            capo_ecs.types.update_gateway_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.update_gateway_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayRequest) -> dict:
         import capo_ecs.types.propagate_gateway_tags
 
         out["propagateTags"] = (
-            capo_ecs.types.propagate_gateway_tags.serialize_aws_json_1_1(
+            capo_ecs.types.propagate_gateway_tags._serialize_aws_json_1_1(
                 value["propagate_tags"]
             )
         )

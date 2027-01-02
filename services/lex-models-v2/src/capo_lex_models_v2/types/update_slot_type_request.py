@@ -52,7 +52,7 @@ class UpdateSlotTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSlotTypeRequest) -> dict:
+def _serialize_json(value: UpdateSlotTypeRequest) -> dict:
     out: dict = {}
     out["slotTypeName"] = value["slot_type_name"]
     if "description" in value:
@@ -61,7 +61,7 @@ def serialize_json(value: UpdateSlotTypeRequest) -> dict:
         import capo_lex_models_v2.types.slot_type_values
 
         out["slotTypeValues"] = (
-            capo_lex_models_v2.types.slot_type_values.serialize_json(
+            capo_lex_models_v2.types.slot_type_values._serialize_json(
                 value["slot_type_values"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateSlotTypeRequest) -> dict:
         import capo_lex_models_v2.types.slot_value_selection_setting
 
         out["valueSelectionSetting"] = (
-            capo_lex_models_v2.types.slot_value_selection_setting.serialize_json(
+            capo_lex_models_v2.types.slot_value_selection_setting._serialize_json(
                 value["value_selection_setting"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateSlotTypeRequest) -> dict:
         import capo_lex_models_v2.types.external_source_setting
 
         out["externalSourceSetting"] = (
-            capo_lex_models_v2.types.external_source_setting.serialize_json(
+            capo_lex_models_v2.types.external_source_setting._serialize_json(
                 value["external_source_setting"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: UpdateSlotTypeRequest) -> dict:
         import capo_lex_models_v2.types.composite_slot_type_setting
 
         out["compositeSlotTypeSetting"] = (
-            capo_lex_models_v2.types.composite_slot_type_setting.serialize_json(
+            capo_lex_models_v2.types.composite_slot_type_setting._serialize_json(
                 value["composite_slot_type_setting"]
             )
         )

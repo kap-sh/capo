@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AlreadyStreamedException":
-            raise capo_cognito_sync.errors.already_streamed_exception.AlreadyStreamedException.from_json(
+            raise capo_cognito_sync.errors.already_streamed_exception.AlreadyStreamedException._from_json(
                 data, message, response=response
             )
         case "DuplicateRequestException":
-            raise capo_cognito_sync.errors.duplicate_request_exception.DuplicateRequestException.from_json(
+            raise capo_cognito_sync.errors.duplicate_request_exception.DuplicateRequestException._from_json(
                 data, message, response=response
             )
         case "InternalErrorException":
-            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException.from_json(
+            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cognito_sync.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_cognito_sync.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.bulk_publish_response.BulkPublishResponse:
     out: capo_cognito_sync.types.bulk_publish_response.BulkPublishResponse = (
-        capo_cognito_sync.types.bulk_publish_response.deserialize_json(
+        capo_cognito_sync.types.bulk_publish_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.bulk_publish_response.BulkPublishResponse:
     out: capo_cognito_sync.types.bulk_publish_response.BulkPublishResponse = (
-        capo_cognito_sync.types.bulk_publish_response.deserialize_json(
+        capo_cognito_sync.types.bulk_publish_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

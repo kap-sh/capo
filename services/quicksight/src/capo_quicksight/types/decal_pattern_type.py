@@ -29,9 +29,9 @@ DecalPatternType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecalPatternType) -> str:
+def _serialize_json(value: DecalPatternType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DecalPatternType:
+def _deserialize_json(data: str) -> DecalPatternType:
     return cast(DecalPatternType, data)

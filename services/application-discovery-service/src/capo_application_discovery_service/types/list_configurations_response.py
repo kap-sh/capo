@@ -21,13 +21,13 @@ class ListConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListConfigurationsResponse:
     out: ListConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:
         import capo_application_discovery_service.types.configurations
 
         out["configurations"] = (
-            capo_application_discovery_service.types.configurations.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.configurations._deserialize_aws_json_1_1(
                 data["configurations"]
             )
         )

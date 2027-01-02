@@ -11,9 +11,9 @@ AwsDataCatalogTableNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDataCatalogTableNames) -> list:
+def _serialize_json(value: AwsDataCatalogTableNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AwsDataCatalogTableNames:
+def _deserialize_json(data: list) -> AwsDataCatalogTableNames:
     return [item for item in data if item is not None]

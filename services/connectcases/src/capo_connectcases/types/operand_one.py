@@ -19,7 +19,7 @@ OperandOne: TypeAlias = OperandOneFieldIdMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperandOne) -> dict:
+def _serialize_json(value: OperandOne) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OperandOne: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: OperandOne) -> dict:
         raise SerializationError("OperandOne: no variant present")
 
 
-def deserialize_json(data: dict) -> OperandOne:
+def _deserialize_json(data: dict) -> OperandOne:
     if data.get("fieldId") is not None:
         return {"fieldId": data["fieldId"]}
     else:

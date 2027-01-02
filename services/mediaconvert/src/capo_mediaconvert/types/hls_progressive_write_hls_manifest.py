@@ -10,9 +10,9 @@ HlsProgressiveWriteHlsManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsProgressiveWriteHlsManifest) -> str:
+def _serialize_json(value: HlsProgressiveWriteHlsManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsProgressiveWriteHlsManifest:
+def _deserialize_json(data: str) -> HlsProgressiveWriteHlsManifest:
     return cast(HlsProgressiveWriteHlsManifest, data)

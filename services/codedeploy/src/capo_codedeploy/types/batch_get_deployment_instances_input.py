@@ -17,24 +17,24 @@ class BatchGetDeploymentInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDeploymentInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetDeploymentInstancesInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     import capo_codedeploy.types.instances_list
 
-    out["instanceIds"] = capo_codedeploy.types.instances_list.serialize_aws_json_1_1(
+    out["instanceIds"] = capo_codedeploy.types.instances_list._serialize_aws_json_1_1(
         value["instance_ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetDeploymentInstancesInput) -> dict:
+def _serialize_cbor(value: BatchGetDeploymentInstancesInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     import capo_codedeploy.types.instances_list
 
-    out["instanceIds"] = capo_codedeploy.types.instances_list.serialize_cbor(
+    out["instanceIds"] = capo_codedeploy.types.instances_list._serialize_cbor(
         value["instance_ids"]
     )
     return out

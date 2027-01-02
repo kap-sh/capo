@@ -16,14 +16,14 @@ class DomainUnitFilterForProject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainUnitFilterForProject) -> dict:
+def _serialize_json(value: DomainUnitFilterForProject) -> dict:
     out: dict = {}
     out["domainUnit"] = value["domain_unit"]
     out["includeChildDomainUnits"] = value.get("include_child_domain_units", False)
     return out
 
 
-def deserialize_json(data: dict) -> DomainUnitFilterForProject:
+def _deserialize_json(data: dict) -> DomainUnitFilterForProject:
     out: DomainUnitFilterForProject = {}  # type: ignore[typeddict-item]
     if data.get("domainUnit") is not None:
         out["domain_unit"] = data["domainUnit"]

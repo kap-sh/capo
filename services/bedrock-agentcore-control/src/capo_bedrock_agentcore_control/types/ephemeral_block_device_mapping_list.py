@@ -11,20 +11,20 @@ EphemeralBlockDeviceMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemeralBlockDeviceMappingList) -> list:
+def _serialize_json(value: EphemeralBlockDeviceMappingList) -> list:
     import capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping.serialize_json(
+            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EphemeralBlockDeviceMappingList:
+def _deserialize_json(data: list) -> EphemeralBlockDeviceMappingList:
     import capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping
 
     out: EphemeralBlockDeviceMappingList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EphemeralBlockDeviceMappingList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping.deserialize_json(
+            capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping._deserialize_json(
                 item
             )
         )

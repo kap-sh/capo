@@ -34,7 +34,7 @@ class AggregatedSourceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AggregatedSourceStatus:
+def _deserialize_aws_json_1_1(data: dict) -> AggregatedSourceStatus:
     out: AggregatedSourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("SourceId") is not None:
         out["source_id"] = data["SourceId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregatedSourceStatus:
         import capo_config_service.types.aggregated_source_type
 
         out["source_type"] = (
-            capo_config_service.types.aggregated_source_type.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregated_source_type._deserialize_aws_json_1_1(
                 data["SourceType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregatedSourceStatus:
         import capo_config_service.types.aggregated_source_status_type
 
         out["last_update_status"] = (
-            capo_config_service.types.aggregated_source_status_type.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregated_source_status_type._deserialize_aws_json_1_1(
                 data["LastUpdateStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregatedSourceStatus:
         import capo_config_service.types.date
 
         out["last_update_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )

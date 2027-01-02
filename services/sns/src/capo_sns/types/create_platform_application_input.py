@@ -19,7 +19,7 @@ class CreatePlatformApplicationInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreatePlatformApplicationInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -27,6 +27,6 @@ def serialize_query(
     pairs.append((f"{key_prefix}Platform", str(value["platform"])))
     import capo_sns.types.map_string_to_string
 
-    capo_sns.types.map_string_to_string.serialize_query(
+    capo_sns.types.map_string_to_string._serialize_query(
         value["attributes"], pairs, f"{key_prefix}Attributes"
     )

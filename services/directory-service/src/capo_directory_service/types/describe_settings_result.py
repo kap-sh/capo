@@ -22,7 +22,7 @@ class DescribeSettingsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSettingsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSettingsResult:
     out: DescribeSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSettingsResult:
         import capo_directory_service.types.setting_entries
 
         out["setting_entries"] = (
-            capo_directory_service.types.setting_entries.deserialize_aws_json_1_1(
+            capo_directory_service.types.setting_entries._deserialize_aws_json_1_1(
                 data["SettingEntries"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSettingsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSettingsResult:
+def _deserialize_cbor(data: dict) -> DescribeSettingsResult:
     out: DescribeSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> DescribeSettingsResult:
         import capo_directory_service.types.setting_entries
 
         out["setting_entries"] = (
-            capo_directory_service.types.setting_entries.deserialize_cbor(
+            capo_directory_service.types.setting_entries._deserialize_cbor(
                 data["SettingEntries"]
             )
         )

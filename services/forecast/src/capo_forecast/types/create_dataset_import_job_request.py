@@ -47,13 +47,13 @@ class CreateDatasetImportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
     out: dict = {}
     out["DatasetImportJobName"] = value["dataset_import_job_name"]
     out["DatasetArn"] = value["dataset_arn"]
     import capo_forecast.types.data_source
 
-    out["DataSource"] = capo_forecast.types.data_source.serialize_aws_json_1_1(
+    out["DataSource"] = capo_forecast.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     if "timestamp_format" in value:
@@ -67,22 +67,22 @@ def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     if "format" in value:
         out["Format"] = value["format"]
     if "import_mode" in value:
         import capo_forecast.types.import_mode
 
-        out["ImportMode"] = capo_forecast.types.import_mode.serialize_aws_json_1_1(
+        out["ImportMode"] = capo_forecast.types.import_mode._serialize_aws_json_1_1(
             value["import_mode"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDatasetImportJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetImportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

@@ -11,9 +11,9 @@ IsolationMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IsolationMode) -> str:
+def _serialize_aws_json_1_1(value: IsolationMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IsolationMode:
+def _deserialize_aws_json_1_1(data: str) -> IsolationMode:
     return cast(IsolationMode, data)

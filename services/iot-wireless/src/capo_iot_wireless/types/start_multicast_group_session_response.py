@@ -8,6 +8,6 @@ class StartMulticastGroupSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMulticastGroupSessionResponse:
+def _deserialize_json(data: dict) -> StartMulticastGroupSessionResponse:
     out: StartMulticastGroupSessionResponse = {}  # type: ignore[typeddict-item]
     return out

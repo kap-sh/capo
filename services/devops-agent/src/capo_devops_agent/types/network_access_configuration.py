@@ -21,7 +21,7 @@ NetworkAccessConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkAccessConfiguration) -> dict:
+def _serialize_json(value: NetworkAccessConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NetworkAccessConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: NetworkAccessConfiguration) -> dict:
         import capo_devops_agent.types.private_network_access
 
         return {
-            "privateAccess": capo_devops_agent.types.private_network_access.serialize_json(
+            "privateAccess": capo_devops_agent.types.private_network_access._serialize_json(
                 value["privateAccess"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: NetworkAccessConfiguration) -> dict:
         raise SerializationError("NetworkAccessConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> NetworkAccessConfiguration:
+def _deserialize_json(data: dict) -> NetworkAccessConfiguration:
     if data.get("privateAccess") is not None:
         import capo_devops_agent.types.private_network_access
 
         return {
-            "privateAccess": capo_devops_agent.types.private_network_access.deserialize_json(
+            "privateAccess": capo_devops_agent.types.private_network_access._deserialize_json(
                 data["privateAccess"]
             )
         }

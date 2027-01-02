@@ -16,17 +16,17 @@ class DynamoDBv2Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamoDBv2Action) -> dict:
+def _serialize_json(value: DynamoDBv2Action) -> dict:
     out: dict = {}
     out["tableName"] = value["table_name"]
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> DynamoDBv2Action:
+def _deserialize_json(data: dict) -> DynamoDBv2Action:
     out: DynamoDBv2Action = {}  # type: ignore[typeddict-item]
     if data.get("tableName") is not None:
         out["table_name"] = data["tableName"]
@@ -35,5 +35,7 @@ def deserialize_json(data: dict) -> DynamoDBv2Action:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

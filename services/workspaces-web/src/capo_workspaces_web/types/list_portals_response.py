@@ -19,12 +19,12 @@ class ListPortalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPortalsResponse:
+def _deserialize_json(data: dict) -> ListPortalsResponse:
     out: ListPortalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("portals") is not None:
         import capo_workspaces_web.types.portal_list
 
-        out["portals"] = capo_workspaces_web.types.portal_list.deserialize_json(
+        out["portals"] = capo_workspaces_web.types.portal_list._deserialize_json(
             data["portals"]
         )
     if data.get("nextToken") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListPortalsResponse:
     return out
 
 
-def redact_sensitive(value: ListPortalsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPortalsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portals" in value:
         import capo_workspaces_web.types.portal_list
 
-        out["portals"] = capo_workspaces_web.types.portal_list.redact_sensitive(
+        out["portals"] = capo_workspaces_web.types.portal_list._redact_sensitive(
             value["portals"]
         )
     return out

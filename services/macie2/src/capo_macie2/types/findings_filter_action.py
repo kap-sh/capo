@@ -10,9 +10,9 @@ FindingsFilterAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsFilterAction) -> str:
+def _serialize_json(value: FindingsFilterAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FindingsFilterAction:
+def _deserialize_json(data: str) -> FindingsFilterAction:
     return cast(FindingsFilterAction, data)

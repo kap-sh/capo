@@ -14,14 +14,14 @@ class GetAddonInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAddonInstanceRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAddonInstanceRequest) -> dict:
     out: dict = {}
     out["AddonInstanceId"] = value["addon_instance_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAddonInstanceRequest) -> dict:
+def _serialize_cbor(value: GetAddonInstanceRequest) -> dict:
     out: dict = {}
     out["AddonInstanceId"] = value["addon_instance_id"]
     return out

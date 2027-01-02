@@ -21,7 +21,7 @@ class LocalTimeZoneConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalTimeZoneConfig) -> dict:
+def _serialize_json(value: LocalTimeZoneConfig) -> dict:
     out: dict = {}
     if "default_time_zone" in value:
         out["defaultTimeZone"] = value["default_time_zone"]
@@ -29,7 +29,7 @@ def serialize_json(value: LocalTimeZoneConfig) -> dict:
         import capo_connectcampaignsv2.types.local_time_zone_detection
 
         out["localTimeZoneDetection"] = (
-            capo_connectcampaignsv2.types.local_time_zone_detection.serialize_json(
+            capo_connectcampaignsv2.types.local_time_zone_detection._serialize_json(
                 value["local_time_zone_detection"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: LocalTimeZoneConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LocalTimeZoneConfig:
+def _deserialize_json(data: dict) -> LocalTimeZoneConfig:
     out: LocalTimeZoneConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultTimeZone") is not None:
         out["default_time_zone"] = data["defaultTimeZone"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> LocalTimeZoneConfig:
         import capo_connectcampaignsv2.types.local_time_zone_detection
 
         out["local_time_zone_detection"] = (
-            capo_connectcampaignsv2.types.local_time_zone_detection.deserialize_json(
+            capo_connectcampaignsv2.types.local_time_zone_detection._deserialize_json(
                 data["localTimeZoneDetection"]
             )
         )

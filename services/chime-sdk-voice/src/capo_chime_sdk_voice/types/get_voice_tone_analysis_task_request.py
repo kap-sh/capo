@@ -22,6 +22,6 @@ class GetVoiceToneAnalysisTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceToneAnalysisTaskRequest) -> dict:
+def _serialize_json(value: GetVoiceToneAnalysisTaskRequest) -> dict:
     out: dict = {}
     return out

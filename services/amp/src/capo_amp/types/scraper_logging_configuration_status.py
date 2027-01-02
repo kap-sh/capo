@@ -16,7 +16,7 @@ class ScraperLoggingConfigurationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScraperLoggingConfigurationStatus:
+def _deserialize_json(data: dict) -> ScraperLoggingConfigurationStatus:
     out: ScraperLoggingConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]

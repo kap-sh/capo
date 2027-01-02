@@ -91,7 +91,7 @@ class CreateDashManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDashManifestConfiguration) -> dict:
+def _serialize_json(value: CreateDashManifestConfiguration) -> dict:
     out: dict = {}
     out["ManifestName"] = value["manifest_name"]
     if "manifest_window_seconds" in value:
@@ -100,7 +100,7 @@ def serialize_json(value: CreateDashManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_mediapackagev2.types.filter_configuration.serialize_json(
+            capo_mediapackagev2.types.filter_configuration._serialize_json(
                 value["filter_configuration"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: CreateDashManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.dash_segment_template_format
 
         out["SegmentTemplateFormat"] = (
-            capo_mediapackagev2.types.dash_segment_template_format.serialize_json(
+            capo_mediapackagev2.types.dash_segment_template_format._serialize_json(
                 value["segment_template_format"]
             )
         )
@@ -124,67 +124,69 @@ def serialize_json(value: CreateDashManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.dash_period_triggers
 
         out["PeriodTriggers"] = (
-            capo_mediapackagev2.types.dash_period_triggers.serialize_json(
+            capo_mediapackagev2.types.dash_period_triggers._serialize_json(
                 value["period_triggers"]
             )
         )
     if "scte_dash" in value:
         import capo_mediapackagev2.types.scte_dash
 
-        out["ScteDash"] = capo_mediapackagev2.types.scte_dash.serialize_json(
+        out["ScteDash"] = capo_mediapackagev2.types.scte_dash._serialize_json(
             value["scte_dash"]
         )
     if "drm_signaling" in value:
         import capo_mediapackagev2.types.dash_drm_signaling
 
         out["DrmSignaling"] = (
-            capo_mediapackagev2.types.dash_drm_signaling.serialize_json(
+            capo_mediapackagev2.types.dash_drm_signaling._serialize_json(
                 value["drm_signaling"]
             )
         )
     if "utc_timing" in value:
         import capo_mediapackagev2.types.dash_utc_timing
 
-        out["UtcTiming"] = capo_mediapackagev2.types.dash_utc_timing.serialize_json(
+        out["UtcTiming"] = capo_mediapackagev2.types.dash_utc_timing._serialize_json(
             value["utc_timing"]
         )
     if "profiles" in value:
         import capo_mediapackagev2.types.dash_profiles
 
-        out["Profiles"] = capo_mediapackagev2.types.dash_profiles.serialize_json(
+        out["Profiles"] = capo_mediapackagev2.types.dash_profiles._serialize_json(
             value["profiles"]
         )
     if "base_urls" in value:
         import capo_mediapackagev2.types.dash_base_urls
 
-        out["BaseUrls"] = capo_mediapackagev2.types.dash_base_urls.serialize_json(
+        out["BaseUrls"] = capo_mediapackagev2.types.dash_base_urls._serialize_json(
             value["base_urls"]
         )
     if "program_information" in value:
         import capo_mediapackagev2.types.dash_program_information
 
         out["ProgramInformation"] = (
-            capo_mediapackagev2.types.dash_program_information.serialize_json(
+            capo_mediapackagev2.types.dash_program_information._serialize_json(
                 value["program_information"]
             )
         )
     if "dvb_settings" in value:
         import capo_mediapackagev2.types.dash_dvb_settings
 
-        out["DvbSettings"] = capo_mediapackagev2.types.dash_dvb_settings.serialize_json(
-            value["dvb_settings"]
+        out["DvbSettings"] = (
+            capo_mediapackagev2.types.dash_dvb_settings._serialize_json(
+                value["dvb_settings"]
+            )
         )
     if "compactness" in value:
         import capo_mediapackagev2.types.dash_compactness
 
-        out["Compactness"] = capo_mediapackagev2.types.dash_compactness.serialize_json(
+        out["Compactness"] = capo_mediapackagev2.types.dash_compactness._serialize_json(
             value["compactness"]
         )
     if "bandwidth_reporting_mode" in value:
         import capo_mediapackagev2.types.dash_bandwidth_reporting_mode
 
         out["BandwidthReportingMode"] = (
-            capo_mediapackagev2.types.dash_bandwidth_reporting_mode.serialize_json(
+            capo_mediapackagev2.types.dash_bandwidth_reporting_mode._serialize_json(
                 value["bandwidth_reporting_mode"]
             )
         )
@@ -192,7 +194,7 @@ def serialize_json(value: CreateDashManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.dash_audio_timeline_pattern
 
         out["AudioTimelinePattern"] = (
-            capo_mediapackagev2.types.dash_audio_timeline_pattern.serialize_json(
+            capo_mediapackagev2.types.dash_audio_timeline_pattern._serialize_json(
                 value["audio_timeline_pattern"]
             )
         )
@@ -200,21 +202,21 @@ def serialize_json(value: CreateDashManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.dash_subtitle_configuration
 
         out["SubtitleConfiguration"] = (
-            capo_mediapackagev2.types.dash_subtitle_configuration.serialize_json(
+            capo_mediapackagev2.types.dash_subtitle_configuration._serialize_json(
                 value["subtitle_configuration"]
             )
         )
     if "uri_path_type" in value:
         import capo_mediapackagev2.types.uri_path_type
 
-        out["UriPathType"] = capo_mediapackagev2.types.uri_path_type.serialize_json(
+        out["UriPathType"] = capo_mediapackagev2.types.uri_path_type._serialize_json(
             value["uri_path_type"]
         )
     if "availability_start_time_configuration" in value:
         import capo_mediapackagev2.types.dash_availability_start_time_configuration
 
         out["AvailabilityStartTimeConfiguration"] = (
-            capo_mediapackagev2.types.dash_availability_start_time_configuration.serialize_json(
+            capo_mediapackagev2.types.dash_availability_start_time_configuration._serialize_json(
                 value["availability_start_time_configuration"]
             )
         )

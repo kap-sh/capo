@@ -19,12 +19,12 @@ class ContentDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentDataDetails:
+def _deserialize_json(data: dict) -> ContentDataDetails:
     out: ContentDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("textData") is not None:
         import capo_qconnect.types.text_data
 
-        out["text_data"] = capo_qconnect.types.text_data.deserialize_json(
+        out["text_data"] = capo_qconnect.types.text_data._deserialize_json(
             data["textData"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ContentDataDetails:
     if data.get("rankingData") is not None:
         import capo_qconnect.types.ranking_data
 
-        out["ranking_data"] = capo_qconnect.types.ranking_data.deserialize_json(
+        out["ranking_data"] = capo_qconnect.types.ranking_data._deserialize_json(
             data["rankingData"]
         )
     else:
@@ -40,12 +40,12 @@ def deserialize_json(data: dict) -> ContentDataDetails:
     return out
 
 
-def redact_sensitive(value: ContentDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ContentDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_data" in value:
         import capo_qconnect.types.text_data
 
-        out["text_data"] = capo_qconnect.types.text_data.redact_sensitive(
+        out["text_data"] = capo_qconnect.types.text_data._redact_sensitive(
             value["text_data"]
         )
     return out

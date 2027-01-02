@@ -28,12 +28,12 @@ class BucketCriteriaAdditionalProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketCriteriaAdditionalProperties) -> dict:
+def _serialize_json(value: BucketCriteriaAdditionalProperties) -> dict:
     out: dict = {}
     if "eq" in value:
         import capo_macie2.types.__list_of__string
 
-        out["eq"] = capo_macie2.types.__list_of__string.serialize_json(value["eq"])
+        out["eq"] = capo_macie2.types.__list_of__string._serialize_json(value["eq"])
     if "gt" in value:
         out["gt"] = value["gt"]
     if "gte" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: BucketCriteriaAdditionalProperties) -> dict:
     if "neq" in value:
         import capo_macie2.types.__list_of__string
 
-        out["neq"] = capo_macie2.types.__list_of__string.serialize_json(value["neq"])
+        out["neq"] = capo_macie2.types.__list_of__string._serialize_json(value["neq"])
     if "prefix" in value:
         out["prefix"] = value["prefix"]
     return out

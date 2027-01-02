@@ -17,12 +17,12 @@ class ListRunTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRunTasksResponse:
+def _deserialize_json(data: dict) -> ListRunTasksResponse:
     out: ListRunTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_omics.types.task_list
 
-        out["items"] = capo_omics.types.task_list.deserialize_json(data["items"])
+        out["items"] = capo_omics.types.task_list._deserialize_json(data["items"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

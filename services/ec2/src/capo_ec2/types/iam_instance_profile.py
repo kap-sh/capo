@@ -18,7 +18,7 @@ class IamInstanceProfile(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IamInstanceProfile:
+def _deserialize_ec2_query(el: Element) -> IamInstanceProfile:
     out: IamInstanceProfile = {}  # type: ignore[typeddict-item]
     child_arn = el.find("arn")
     if child_arn is not None:

@@ -30,7 +30,7 @@ class RouteTransitSpan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTransitSpan:
+def _deserialize_json(data: dict) -> RouteTransitSpan:
     out: RouteTransitSpan = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RouteTransitSpan:
     if data.get("Names") is not None:
         import capo_geo_routes.types.localized_string_list
 
-        out["names"] = capo_geo_routes.types.localized_string_list.deserialize_json(
+        out["names"] = capo_geo_routes.types.localized_string_list._deserialize_json(
             data["Names"]
         )
     if data.get("Region") is not None:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RouteTransitSpan:
     return out
 
 
-def redact_sensitive(value: RouteTransitSpan) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTransitSpan) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:
         out["country"] = "*** Sensitive Data Redacted ***"
@@ -62,7 +62,7 @@ def redact_sensitive(value: RouteTransitSpan) -> dict[str, Any]:
     if "names" in value:
         import capo_geo_routes.types.localized_string_list
 
-        out["names"] = capo_geo_routes.types.localized_string_list.redact_sensitive(
+        out["names"] = capo_geo_routes.types.localized_string_list._redact_sensitive(
             value["names"]
         )
     if "region" in value:

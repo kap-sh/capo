@@ -17,12 +17,12 @@ class ListJobsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobsResult:
+def _deserialize_json(data: dict) -> ListJobsResult:
     out: ListJobsResult = {}  # type: ignore[typeddict-item]
     if data.get("jobSummaries") is not None:
         import capo_amplify.types.job_summaries
 
-        out["job_summaries"] = capo_amplify.types.job_summaries.deserialize_json(
+        out["job_summaries"] = capo_amplify.types.job_summaries._deserialize_json(
             data["jobSummaries"]
         )
     else:

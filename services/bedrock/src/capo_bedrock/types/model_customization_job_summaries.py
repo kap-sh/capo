@@ -11,7 +11,7 @@ ModelCustomizationJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelCustomizationJobSummaries:
+def _deserialize_json(data: list) -> ModelCustomizationJobSummaries:
     import capo_bedrock.types.model_customization_job_summary
 
     out: ModelCustomizationJobSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ModelCustomizationJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.model_customization_job_summary.deserialize_json(item)
+            capo_bedrock.types.model_customization_job_summary._deserialize_json(item)
         )
     return out

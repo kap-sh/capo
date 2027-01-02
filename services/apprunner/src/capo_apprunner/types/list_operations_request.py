@@ -22,7 +22,7 @@ class ListOperationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOperationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListOperationsRequest) -> dict:
     out: dict = {}
     out["ServiceArn"] = value["service_arn"]
     if "next_token" in value:

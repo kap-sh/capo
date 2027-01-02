@@ -12,5 +12,5 @@ DifferentialPrivacyAggregationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DifferentialPrivacyAggregationType:
+def _deserialize_json(data: str) -> DifferentialPrivacyAggregationType:
     return cast(DifferentialPrivacyAggregationType, data)

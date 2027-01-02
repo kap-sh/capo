@@ -13,19 +13,19 @@ MapOfListOfOpenHoursRules: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfListOfOpenHoursRules) -> dict:
+def _serialize_json(input_to_serialize: MapOfListOfOpenHoursRules) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_pinpoint.types.day_of_week
         import capo_pinpoint.types.list_of_open_hours_rules
 
-        out[capo_pinpoint.types.day_of_week.serialize_json(key)] = (
-            capo_pinpoint.types.list_of_open_hours_rules.serialize_json(value)
+        out[capo_pinpoint.types.day_of_week._serialize_json(key)] = (
+            capo_pinpoint.types.list_of_open_hours_rules._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> MapOfListOfOpenHoursRules:
+def _deserialize_json(data: dict) -> MapOfListOfOpenHoursRules:
     out: MapOfListOfOpenHoursRules = {}
     for key, value in data.items():
         import capo_pinpoint.types.day_of_week
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> MapOfListOfOpenHoursRules:
             continue
         import capo_pinpoint.types.list_of_open_hours_rules
 
-        out[capo_pinpoint.types.day_of_week.deserialize_json(key)] = (
-            capo_pinpoint.types.list_of_open_hours_rules.deserialize_json(value)
+        out[capo_pinpoint.types.day_of_week._deserialize_json(key)] = (
+            capo_pinpoint.types.list_of_open_hours_rules._deserialize_json(value)
         )
     return out

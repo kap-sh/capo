@@ -10,9 +10,9 @@ Range: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Range) -> str:
+def _serialize_json(value: Range) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Range:
+def _deserialize_json(data: str) -> Range:
     return cast(Range, data)

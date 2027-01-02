@@ -30,7 +30,7 @@ class ListedWebApp(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListedWebApp:
+def _deserialize_aws_json_1_1(data: dict) -> ListedWebApp:
     out: ListedWebApp = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListedWebApp:
         import capo_transfer.types.web_app_endpoint_type
 
         out["endpoint_type"] = (
-            capo_transfer.types.web_app_endpoint_type.deserialize_aws_json_1_1(
+            capo_transfer.types.web_app_endpoint_type._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )

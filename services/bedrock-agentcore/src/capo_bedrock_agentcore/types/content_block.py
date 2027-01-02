@@ -33,12 +33,12 @@ class ContentBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentBlock:
+def _deserialize_json(data: dict) -> ContentBlock:
     out: ContentBlock = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.content_block_type
 
-        out["type"] = capo_bedrock_agentcore.types.content_block_type.deserialize_json(
+        out["type"] = capo_bedrock_agentcore.types.content_block_type._deserialize_json(
             data["type"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ContentBlock:
     if data.get("data") is not None:
         import capo_bedrock_agentcore.types._prelude.blob
 
-        out["data"] = capo_bedrock_agentcore.types._prelude.blob.deserialize_json(
+        out["data"] = capo_bedrock_agentcore.types._prelude.blob._deserialize_json(
             data["data"]
         )
     if data.get("mimeType") is not None:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_agentcore.types.resource_content
 
         out["resource"] = (
-            capo_bedrock_agentcore.types.resource_content.deserialize_json(
+            capo_bedrock_agentcore.types.resource_content._deserialize_json(
                 data["resource"]
             )
         )

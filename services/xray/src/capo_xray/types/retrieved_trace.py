@@ -20,7 +20,7 @@ class RetrievedTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievedTrace:
+def _deserialize_json(data: dict) -> RetrievedTrace:
     out: RetrievedTrace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -29,5 +29,5 @@ def deserialize_json(data: dict) -> RetrievedTrace:
     if data.get("Spans") is not None:
         import capo_xray.types.span_list
 
-        out["spans"] = capo_xray.types.span_list.deserialize_json(data["Spans"])
+        out["spans"] = capo_xray.types.span_list._deserialize_json(data["Spans"])
     return out

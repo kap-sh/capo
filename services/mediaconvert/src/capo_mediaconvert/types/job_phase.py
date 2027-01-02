@@ -11,5 +11,5 @@ JobPhase: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> JobPhase:
+def _deserialize_json(data: str) -> JobPhase:
     return cast(JobPhase, data)

@@ -10,9 +10,9 @@ HlsDirectoryStructure: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsDirectoryStructure) -> str:
+def _serialize_json(value: HlsDirectoryStructure) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsDirectoryStructure:
+def _deserialize_json(data: str) -> HlsDirectoryStructure:
     return cast(HlsDirectoryStructure, data)

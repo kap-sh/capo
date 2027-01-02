@@ -22,7 +22,7 @@ class PillarReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PillarReviewSummary:
+def _deserialize_json(data: dict) -> PillarReviewSummary:
     out: PillarReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:
         out["pillar_id"] = data["PillarId"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> PillarReviewSummary:
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     if data.get("PrioritizedRiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
         out["prioritized_risk_counts"] = (
-            capo_wellarchitected.types.risk_counts.deserialize_json(
+            capo_wellarchitected.types.risk_counts._deserialize_json(
                 data["PrioritizedRiskCounts"]
             )
         )

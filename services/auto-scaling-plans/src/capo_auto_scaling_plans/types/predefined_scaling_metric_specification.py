@@ -21,12 +21,12 @@ class PredefinedScalingMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredefinedScalingMetricSpecification) -> dict:
+def _serialize_aws_json_1_1(value: PredefinedScalingMetricSpecification) -> dict:
     out: dict = {}
     import capo_auto_scaling_plans.types.scaling_metric_type
 
     out["PredefinedScalingMetricType"] = (
-        capo_auto_scaling_plans.types.scaling_metric_type.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.scaling_metric_type._serialize_aws_json_1_1(
             value["predefined_scaling_metric_type"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: PredefinedScalingMetricSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PredefinedScalingMetricSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> PredefinedScalingMetricSpecification:
     out: PredefinedScalingMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedScalingMetricType") is not None:
         import capo_auto_scaling_plans.types.scaling_metric_type
 
         out["predefined_scaling_metric_type"] = (
-            capo_auto_scaling_plans.types.scaling_metric_type.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_metric_type._deserialize_aws_json_1_1(
                 data["PredefinedScalingMetricType"]
             )
         )

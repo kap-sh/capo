@@ -21,7 +21,7 @@ class InstanceRefreshLivePoolProgress(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceRefreshLivePoolProgress:
+def _deserialize_query(el: Element) -> InstanceRefreshLivePoolProgress:
     out: InstanceRefreshLivePoolProgress = {}  # type: ignore[typeddict-item]
     child_percentage_complete = el.find("PercentageComplete")
     if child_percentage_complete is not None:

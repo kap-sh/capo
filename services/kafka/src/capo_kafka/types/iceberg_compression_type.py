@@ -10,9 +10,9 @@ IcebergCompressionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergCompressionType) -> str:
+def _serialize_json(value: IcebergCompressionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IcebergCompressionType:
+def _deserialize_json(data: str) -> IcebergCompressionType:
     return cast(IcebergCompressionType, data)

@@ -84,7 +84,7 @@ class GroundStationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroundStations")
         )
         input_: capo_groundstation.types.list_ground_stations_request.ListGroundStationsRequest = {}
@@ -142,7 +142,7 @@ class GroundStationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAntennas")
         )
         input_: capo_groundstation.types.list_antennas_request.ListAntennasRequest = {
@@ -208,7 +208,7 @@ class GroundStationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroundStationReservations")
         )
         input_: capo_groundstation.types.list_ground_station_reservations_request.ListGroundStationReservationsRequest = {
@@ -277,7 +277,7 @@ class AsyncGroundStationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroundStations")
         )
         input_: capo_groundstation.types.list_ground_stations_request.ListGroundStationsRequest = {}
@@ -336,7 +336,7 @@ class AsyncGroundStationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAntennas")
         )
         input_: capo_groundstation.types.list_antennas_request.ListAntennasRequest = {
@@ -403,7 +403,7 @@ class AsyncGroundStationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroundStationReservations")
         )
         input_: capo_groundstation.types.list_ground_station_reservations_request.ListGroundStationReservationsRequest = {

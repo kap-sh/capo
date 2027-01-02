@@ -8,6 +8,6 @@ class DeleteWebExperienceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWebExperienceResponse:
+def _deserialize_json(data: dict) -> DeleteWebExperienceResponse:
     out: DeleteWebExperienceResponse = {}  # type: ignore[typeddict-item]
     return out

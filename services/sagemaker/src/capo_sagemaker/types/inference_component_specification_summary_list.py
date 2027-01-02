@@ -11,7 +11,7 @@ InferenceComponentSpecificationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InferenceComponentSpecificationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> InferenceComponentSpecificationSummaryList:
     import capo_sagemaker.types.inference_component_specification_summary
 
     out: InferenceComponentSpecificationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> InferenceComponentSpecificationSumma
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.inference_component_specification_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification_summary._deserialize_aws_json_1_1(
                 item
             )
         )

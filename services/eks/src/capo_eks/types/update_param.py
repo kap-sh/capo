@@ -17,12 +17,12 @@ class UpdateParam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateParam:
+def _deserialize_json(data: dict) -> UpdateParam:
     out: UpdateParam = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_eks.types.update_param_type
 
-        out["type"] = capo_eks.types.update_param_type.deserialize_json(data["type"])
+        out["type"] = capo_eks.types.update_param_type._deserialize_json(data["type"])
     if data.get("value") is not None:
         out["value"] = data["value"]
     return out

@@ -9,21 +9,21 @@ ScanSettings: TypeAlias = list["capo_backup.types.scan_setting.ScanSetting"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSettings) -> list:
+def _serialize_json(value: ScanSettings) -> list:
     import capo_backup.types.scan_setting
 
     out: list = []
     for item in value:
-        out.append(capo_backup.types.scan_setting.serialize_json(item))
+        out.append(capo_backup.types.scan_setting._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ScanSettings:
+def _deserialize_json(data: list) -> ScanSettings:
     import capo_backup.types.scan_setting
 
     out: ScanSettings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.scan_setting.deserialize_json(item))
+        out.append(capo_backup.types.scan_setting._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class ListAssessmentFrameworkShareRequestsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssessmentFrameworkShareRequestsResponse:
+def _deserialize_json(data: dict) -> ListAssessmentFrameworkShareRequestsResponse:
     out: ListAssessmentFrameworkShareRequestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentFrameworkShareRequests") is not None:
         import capo_auditmanager.types.assessment_framework_share_request_list
 
         out["assessment_framework_share_requests"] = (
-            capo_auditmanager.types.assessment_framework_share_request_list.deserialize_json(
+            capo_auditmanager.types.assessment_framework_share_request_list._deserialize_json(
                 data["assessmentFrameworkShareRequests"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListAssessmentFrameworkShareRequestsResponse
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListAssessmentFrameworkShareRequestsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -42,7 +42,7 @@ def redact_sensitive(
         import capo_auditmanager.types.assessment_framework_share_request_list
 
         out["assessment_framework_share_requests"] = (
-            capo_auditmanager.types.assessment_framework_share_request_list.redact_sensitive(
+            capo_auditmanager.types.assessment_framework_share_request_list._redact_sensitive(
                 value["assessment_framework_share_requests"]
             )
         )

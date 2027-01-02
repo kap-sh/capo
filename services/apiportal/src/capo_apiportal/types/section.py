@@ -17,7 +17,7 @@ class Section(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Section) -> dict:
+def _serialize_json(value: Section) -> dict:
     out: dict = {}
     if "section_name" in value:
         out["sectionName"] = value["section_name"]
@@ -25,14 +25,14 @@ def serialize_json(value: Section) -> dict:
         import capo_apiportal.types.product_api_page_arn_list
 
         out["productApiPageArns"] = (
-            capo_apiportal.types.product_api_page_arn_list.serialize_json(
+            capo_apiportal.types.product_api_page_arn_list._serialize_json(
                 value["product_api_page_arns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Section:
+def _deserialize_json(data: dict) -> Section:
     out: Section = {}  # type: ignore[typeddict-item]
     if data.get("sectionName") is not None:
         out["section_name"] = data["sectionName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Section:
         import capo_apiportal.types.product_api_page_arn_list
 
         out["product_api_page_arns"] = (
-            capo_apiportal.types.product_api_page_arn_list.deserialize_json(
+            capo_apiportal.types.product_api_page_arn_list._deserialize_json(
                 data["productApiPageArns"]
             )
         )

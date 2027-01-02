@@ -17,13 +17,13 @@ class DeleteMessageBatchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMessageBatchRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteMessageBatchRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     import capo_sqs.types.delete_message_batch_request_entry_list
 
     out["Entries"] = (
-        capo_sqs.types.delete_message_batch_request_entry_list.serialize_aws_json_1_0(
+        capo_sqs.types.delete_message_batch_request_entry_list._serialize_aws_json_1_0(
             value["entries"]
         )
     )

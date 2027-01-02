@@ -61,7 +61,7 @@ class BackupRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupRule:
+def _deserialize_json(data: dict) -> BackupRule:
     out: BackupRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -84,13 +84,13 @@ def deserialize_json(data: dict) -> BackupRule:
     if data.get("Lifecycle") is not None:
         import capo_backup.types.lifecycle
 
-        out["lifecycle"] = capo_backup.types.lifecycle.deserialize_json(
+        out["lifecycle"] = capo_backup.types.lifecycle._deserialize_json(
             data["Lifecycle"]
         )
     if data.get("RecoveryPointTags") is not None:
         import capo_backup.types.tags
 
-        out["recovery_point_tags"] = capo_backup.types.tags.deserialize_json(
+        out["recovery_point_tags"] = capo_backup.types.tags._deserialize_json(
             data["RecoveryPointTags"]
         )
     if data.get("RuleId") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> BackupRule:
     if data.get("CopyActions") is not None:
         import capo_backup.types.copy_actions
 
-        out["copy_actions"] = capo_backup.types.copy_actions.deserialize_json(
+        out["copy_actions"] = capo_backup.types.copy_actions._deserialize_json(
             data["CopyActions"]
         )
     if data.get("EnableContinuousBackup") is not None:
@@ -108,27 +108,27 @@ def deserialize_json(data: dict) -> BackupRule:
     if data.get("IndexActions") is not None:
         import capo_backup.types.index_actions
 
-        out["index_actions"] = capo_backup.types.index_actions.deserialize_json(
+        out["index_actions"] = capo_backup.types.index_actions._deserialize_json(
             data["IndexActions"]
         )
     if data.get("ScanActions") is not None:
         import capo_backup.types.scan_actions
 
-        out["scan_actions"] = capo_backup.types.scan_actions.deserialize_json(
+        out["scan_actions"] = capo_backup.types.scan_actions._deserialize_json(
             data["ScanActions"]
         )
     if data.get("LocalBackupConfiguration") is not None:
         import capo_backup.types.local_backup_configuration
 
         out["local_backup_configuration"] = (
-            capo_backup.types.local_backup_configuration.deserialize_json(
+            capo_backup.types.local_backup_configuration._deserialize_json(
                 data["LocalBackupConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BackupRule) -> dict[str, Any]:
+def _redact_sensitive(value: BackupRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recovery_point_tags" in value:
         out["recovery_point_tags"] = "*** Sensitive Data Redacted ***"

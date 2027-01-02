@@ -53,7 +53,7 @@ class InstanceFleet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
     out: InstanceFleet = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -62,14 +62,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
     if data.get("Status") is not None:
         import capo_emr.types.instance_fleet_status
 
-        out["status"] = capo_emr.types.instance_fleet_status.deserialize_aws_json_1_1(
+        out["status"] = capo_emr.types.instance_fleet_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("InstanceFleetType") is not None:
         import capo_emr.types.instance_fleet_type
 
         out["instance_fleet_type"] = (
-            capo_emr.types.instance_fleet_type.deserialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_type._deserialize_aws_json_1_1(
                 data["InstanceFleetType"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
         import capo_emr.types.instance_type_specification_list
 
         out["instance_type_specifications"] = (
-            capo_emr.types.instance_type_specification_list.deserialize_aws_json_1_1(
+            capo_emr.types.instance_type_specification_list._deserialize_aws_json_1_1(
                 data["InstanceTypeSpecifications"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
         import capo_emr.types.instance_fleet_provisioning_specifications
 
         out["launch_specifications"] = (
-            capo_emr.types.instance_fleet_provisioning_specifications.deserialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_provisioning_specifications._deserialize_aws_json_1_1(
                 data["LaunchSpecifications"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
         import capo_emr.types.instance_fleet_resizing_specifications
 
         out["resize_specifications"] = (
-            capo_emr.types.instance_fleet_resizing_specifications.deserialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_resizing_specifications._deserialize_aws_json_1_1(
                 data["ResizeSpecifications"]
             )
         )

@@ -41,7 +41,7 @@ class TransitGatewayMeteringPolicy(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
     out: TransitGatewayMeteringPolicy = {}  # type: ignore[typeddict-item]
     child_transit_gateway_metering_policy_id = el.find("transitGatewayMeteringPolicyId")
     if child_transit_gateway_metering_policy_id is not None:
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
         import capo_ec2.types.value_string_list
 
         out["middlebox_attachment_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_middlebox_attachment_ids
             )
         )
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
         import capo_ec2.types.transit_gateway_metering_policy_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_metering_policy_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
         import capo_ec2.types.millisecond_date_time
 
         out["update_effective_at"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_update_effective_at
             )
         )
@@ -82,5 +82,5 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

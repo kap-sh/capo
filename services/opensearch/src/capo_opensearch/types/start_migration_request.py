@@ -20,12 +20,12 @@ class StartMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMigrationRequest) -> dict:
+def _serialize_json(value: StartMigrationRequest) -> dict:
     out: dict = {}
     out["applicationId"] = value["application_id"]
     import capo_opensearch.types.migration_options
 
-    out["migrationOptions"] = capo_opensearch.types.migration_options.serialize_json(
+    out["migrationOptions"] = capo_opensearch.types.migration_options._serialize_json(
         value["migration_options"]
     )
     if "client_token" in value:

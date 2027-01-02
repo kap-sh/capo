@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidLimitException":
-            raise capo_config_service.errors.invalid_limit_exception.InvalidLimitException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_limit_exception.InvalidLimitException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_config_service.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchOrganizationConfigRuleException":
-            raise capo_config_service.errors.no_such_organization_config_rule_exception.NoSuchOrganizationConfigRuleException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_such_organization_config_rule_exception.NoSuchOrganizationConfigRuleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationAccessDeniedException":
-            raise capo_config_service.errors.organization_access_denied_exception.OrganizationAccessDeniedException.from_aws_json_1_1(
+            raise capo_config_service.errors.organization_access_denied_exception.OrganizationAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.describe_organization_config_rule_statuses_response.DescribeOrganizationConfigRuleStatusesResponse:
-    out: capo_config_service.types.describe_organization_config_rule_statuses_response.DescribeOrganizationConfigRuleStatusesResponse = capo_config_service.types.describe_organization_config_rule_statuses_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.describe_organization_config_rule_statuses_response.DescribeOrganizationConfigRuleStatusesResponse = capo_config_service.types.describe_organization_config_rule_statuses_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.describe_organization_config_rule_statuses_response.DescribeOrganizationConfigRuleStatusesResponse:
-    out: capo_config_service.types.describe_organization_config_rule_statuses_response.DescribeOrganizationConfigRuleStatusesResponse = capo_config_service.types.describe_organization_config_rule_statuses_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.describe_organization_config_rule_statuses_response.DescribeOrganizationConfigRuleStatusesResponse = capo_config_service.types.describe_organization_config_rule_statuses_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
         "StarlingDoveService.DescribeOrganizationConfigRuleStatuses"
     )
     body: bytes | None = json.dumps(
-        capo_config_service.types.describe_organization_config_rule_statuses_request.serialize_aws_json_1_1(
+        capo_config_service.types.describe_organization_config_rule_statuses_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

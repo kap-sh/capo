@@ -19,19 +19,19 @@ class TabularConditions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TabularConditions) -> dict:
+def _serialize_json(value: TabularConditions) -> dict:
     out: dict = {}
     if "order_by" in value:
         import capo_iottwinmaker.types.order_by_list
 
-        out["orderBy"] = capo_iottwinmaker.types.order_by_list.serialize_json(
+        out["orderBy"] = capo_iottwinmaker.types.order_by_list._serialize_json(
             value["order_by"]
         )
     if "property_filters" in value:
         import capo_iottwinmaker.types.property_filters
 
         out["propertyFilters"] = (
-            capo_iottwinmaker.types.property_filters.serialize_json(
+            capo_iottwinmaker.types.property_filters._serialize_json(
                 value["property_filters"]
             )
         )

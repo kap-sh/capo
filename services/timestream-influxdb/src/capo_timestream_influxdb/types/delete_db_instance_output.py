@@ -111,7 +111,7 @@ class DeleteDbInstanceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
     out: DeleteDbInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
     if data.get("status") is not None:
         import capo_timestream_influxdb.types.status
 
-        out["status"] = capo_timestream_influxdb.types.status.deserialize_aws_json_1_0(
+        out["status"] = capo_timestream_influxdb.types.status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("endpoint") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.network_type
 
         out["network_type"] = (
-            capo_timestream_influxdb.types.network_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.network_type._deserialize_aws_json_1_0(
                 data["networkType"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.db_instance_type
 
         out["db_instance_type"] = (
-            capo_timestream_influxdb.types.db_instance_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_instance_type._deserialize_aws_json_1_0(
                 data["dbInstanceType"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.db_storage_type
 
         out["db_storage_type"] = (
-            capo_timestream_influxdb.types.db_storage_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_storage_type._deserialize_aws_json_1_0(
                 data["dbStorageType"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.deployment_type
 
         out["deployment_type"] = (
-            capo_timestream_influxdb.types.deployment_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.deployment_type._deserialize_aws_json_1_0(
                 data["deploymentType"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.vpc_subnet_id_list
 
         out["vpc_subnet_ids"] = (
-            capo_timestream_influxdb.types.vpc_subnet_id_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.vpc_subnet_id_list._deserialize_aws_json_1_0(
                 data["vpcSubnetIds"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.vpc_security_group_id_list
 
         out["vpc_security_group_ids"] = (
-            capo_timestream_influxdb.types.vpc_security_group_id_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.vpc_security_group_id_list._deserialize_aws_json_1_0(
                 data["vpcSecurityGroupIds"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.log_delivery_configuration
 
         out["log_delivery_configuration"] = (
-            capo_timestream_influxdb.types.log_delivery_configuration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_delivery_configuration._deserialize_aws_json_1_0(
                 data["logDeliveryConfiguration"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.instance_mode
 
         out["instance_mode"] = (
-            capo_timestream_influxdb.types.instance_mode.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.instance_mode._deserialize_aws_json_1_0(
                 data["instanceMode"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.instance_mode_list
 
         out["instance_modes"] = (
-            capo_timestream_influxdb.types.instance_mode_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.instance_mode_list._deserialize_aws_json_1_0(
                 data["instanceModes"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.maintenance_schedule
 
         out["maintenance_schedule"] = (
-            capo_timestream_influxdb.types.maintenance_schedule.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.maintenance_schedule._deserialize_aws_json_1_0(
                 data["maintenanceSchedule"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceOutput:
         import capo_timestream_influxdb.types.db_backup_configuration_output_list
 
         out["db_backup_configurations"] = (
-            capo_timestream_influxdb.types.db_backup_configuration_output_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_configuration_output_list._deserialize_aws_json_1_0(
                 data["dbBackupConfigurations"]
             )
         )

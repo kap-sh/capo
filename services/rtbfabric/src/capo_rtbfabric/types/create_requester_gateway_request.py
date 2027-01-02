@@ -29,18 +29,18 @@ class CreateRequesterGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRequesterGatewayRequest) -> dict:
+def _serialize_json(value: CreateRequesterGatewayRequest) -> dict:
     out: dict = {}
     out["vpcId"] = value["vpc_id"]
     import capo_rtbfabric.types.subnet_id_list
 
-    out["subnetIds"] = capo_rtbfabric.types.subnet_id_list.serialize_json(
+    out["subnetIds"] = capo_rtbfabric.types.subnet_id_list._serialize_json(
         value["subnet_ids"]
     )
     import capo_rtbfabric.types.security_group_id_list
 
     out["securityGroupIds"] = (
-        capo_rtbfabric.types.security_group_id_list.serialize_json(
+        capo_rtbfabric.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
@@ -50,5 +50,5 @@ def serialize_json(value: CreateRequesterGatewayRequest) -> dict:
     if "tags" in value:
         import capo_rtbfabric.types.tags_map
 
-        out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_rtbfabric.types.tags_map._serialize_json(value["tags"])
     return out

@@ -70,7 +70,7 @@ class GatewayRouteResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGatewayRoute")
         )
         input_: capo_ecs.types.describe_gateway_route_request.DescribeGatewayRouteRequest = {
@@ -140,7 +140,7 @@ class GatewayRouteResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGatewayRoutes")
         )
         input_: capo_ecs.types.list_gateway_routes_request.ListGatewayRoutesRequest = {}
@@ -214,7 +214,7 @@ class AsyncGatewayRouteResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGatewayRoute")
         )
         input_: capo_ecs.types.describe_gateway_route_request.DescribeGatewayRouteRequest = {
@@ -285,7 +285,7 @@ class AsyncGatewayRouteResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGatewayRoutes")
         )
         input_: capo_ecs.types.list_gateway_routes_request.ListGatewayRoutesRequest = {}

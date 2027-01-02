@@ -10,10 +10,10 @@ class SSES3(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SSES3, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SSES3, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> SSES3:
+def _deserialize_xml(el: Element) -> SSES3:
     out: SSES3 = {}  # type: ignore[typeddict-item]
     return out

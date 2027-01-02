@@ -14,6 +14,6 @@ class DeleteSolFunctionPackageInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSolFunctionPackageInput) -> dict:
+def _serialize_json(value: DeleteSolFunctionPackageInput) -> dict:
     out: dict = {}
     return out

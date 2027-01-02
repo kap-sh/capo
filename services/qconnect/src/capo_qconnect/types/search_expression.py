@@ -14,9 +14,9 @@ class SearchExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchExpression) -> dict:
+def _serialize_json(value: SearchExpression) -> dict:
     out: dict = {}
     import capo_qconnect.types.filter_list
 
-    out["filters"] = capo_qconnect.types.filter_list.serialize_json(value["filters"])
+    out["filters"] = capo_qconnect.types.filter_list._serialize_json(value["filters"])
     return out

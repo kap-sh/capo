@@ -19,38 +19,38 @@ class AvailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailConfiguration) -> dict:
+def _serialize_json(value: AvailConfiguration) -> dict:
     out: dict = {}
     if "avail_settings" in value:
         import capo_medialive.types.avail_settings
 
-        out["availSettings"] = capo_medialive.types.avail_settings.serialize_json(
+        out["availSettings"] = capo_medialive.types.avail_settings._serialize_json(
             value["avail_settings"]
         )
     if "scte35_segmentation_scope" in value:
         import capo_medialive.types.scte35_segmentation_scope
 
         out["scte35SegmentationScope"] = (
-            capo_medialive.types.scte35_segmentation_scope.serialize_json(
+            capo_medialive.types.scte35_segmentation_scope._serialize_json(
                 value["scte35_segmentation_scope"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AvailConfiguration:
+def _deserialize_json(data: dict) -> AvailConfiguration:
     out: AvailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("availSettings") is not None:
         import capo_medialive.types.avail_settings
 
-        out["avail_settings"] = capo_medialive.types.avail_settings.deserialize_json(
+        out["avail_settings"] = capo_medialive.types.avail_settings._deserialize_json(
             data["availSettings"]
         )
     if data.get("scte35SegmentationScope") is not None:
         import capo_medialive.types.scte35_segmentation_scope
 
         out["scte35_segmentation_scope"] = (
-            capo_medialive.types.scte35_segmentation_scope.deserialize_json(
+            capo_medialive.types.scte35_segmentation_scope._deserialize_json(
                 data["scte35SegmentationScope"]
             )
         )

@@ -16,24 +16,24 @@ class DescribeBundleTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeBundleTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeBundleTasksResult:
     out: DescribeBundleTasksResult = {}  # type: ignore[typeddict-item]
     child_bundle_tasks = el.find("bundleInstanceTasksSet")
     if child_bundle_tasks is not None:
         import capo_ec2.types.bundle_task_list
 
-        out["bundle_tasks"] = capo_ec2.types.bundle_task_list.deserialize_ec2_query(
+        out["bundle_tasks"] = capo_ec2.types.bundle_task_list._deserialize_ec2_query(
             child_bundle_tasks
         )
     return out
 
 
-def redact_sensitive(value: DescribeBundleTasksResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBundleTasksResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bundle_tasks" in value:
         import capo_ec2.types.bundle_task_list
 
-        out["bundle_tasks"] = capo_ec2.types.bundle_task_list.redact_sensitive(
+        out["bundle_tasks"] = capo_ec2.types.bundle_task_list._redact_sensitive(
             value["bundle_tasks"]
         )
     return out

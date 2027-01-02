@@ -11,7 +11,7 @@ TrialComponentSimpleSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrialComponentSimpleSummaries:
+def _deserialize_aws_json_1_1(data: list) -> TrialComponentSimpleSummaries:
     import capo_sagemaker.types.trial_component_simple_summary
 
     out: TrialComponentSimpleSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TrialComponentSimpleSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.trial_component_simple_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_simple_summary._deserialize_aws_json_1_1(
                 item
             )
         )

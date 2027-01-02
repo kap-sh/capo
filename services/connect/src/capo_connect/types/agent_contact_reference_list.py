@@ -11,12 +11,12 @@ AgentContactReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentContactReferenceList:
+def _deserialize_json(data: list) -> AgentContactReferenceList:
     import capo_connect.types.agent_contact_reference
 
     out: AgentContactReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.agent_contact_reference.deserialize_json(item))
+        out.append(capo_connect.types.agent_contact_reference._deserialize_json(item))
     return out

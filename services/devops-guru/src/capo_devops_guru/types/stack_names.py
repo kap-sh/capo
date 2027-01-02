@@ -9,9 +9,9 @@ StackNames: TypeAlias = list["capo_devops_guru.types.stack_name.StackName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StackNames) -> list:
+def _serialize_json(value: StackNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> StackNames:
+def _deserialize_json(data: list) -> StackNames:
     return [item for item in data if item is not None]

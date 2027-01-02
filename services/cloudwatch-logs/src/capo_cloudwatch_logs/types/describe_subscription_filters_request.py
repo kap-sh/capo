@@ -23,7 +23,7 @@ class DescribeSubscriptionFiltersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSubscriptionFiltersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSubscriptionFiltersRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     if "filter_name_prefix" in value:

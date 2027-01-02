@@ -17,7 +17,7 @@ class ChecklistItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChecklistItem:
+def _deserialize_json(data: dict) -> ChecklistItem:
     out: ChecklistItem = {}  # type: ignore[typeddict-item]
     if data.get("itemKey") is not None:
         out["item_key"] = data["itemKey"]
@@ -26,8 +26,10 @@ def deserialize_json(data: dict) -> ChecklistItem:
     if data.get("status") is not None:
         import capo_connecthealth.types.checklist_item_status
 
-        out["status"] = capo_connecthealth.types.checklist_item_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_connecthealth.types.checklist_item_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -38,7 +40,7 @@ def deserialize_json(data: dict) -> ChecklistItem:
     return out
 
 
-def redact_sensitive(value: ChecklistItem) -> dict[str, Any]:
+def _redact_sensitive(value: ChecklistItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "item_key" in value:
         out["item_key"] = "*** Sensitive Data Redacted ***"

@@ -18,13 +18,13 @@ class ListDomainsForPackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainsForPackageResponse:
+def _deserialize_json(data: dict) -> ListDomainsForPackageResponse:
     out: ListDomainsForPackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPackageDetailsList") is not None:
         import capo_elasticsearch_service.types.domain_package_details_list
 
         out["domain_package_details_list"] = (
-            capo_elasticsearch_service.types.domain_package_details_list.deserialize_json(
+            capo_elasticsearch_service.types.domain_package_details_list._deserialize_json(
                 data["DomainPackageDetailsList"]
             )
         )

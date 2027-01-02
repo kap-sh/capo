@@ -42,7 +42,7 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Entitlement:
+def _deserialize_aws_json_1_1(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("ProductCode") is not None:
         out["product_code"] = data["ProductCode"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
         import capo_marketplace_entitlement_service.types.entitlement_value
 
         out["value"] = (
-            capo_marketplace_entitlement_service.types.entitlement_value.deserialize_aws_json_1_1(
+            capo_marketplace_entitlement_service.types.entitlement_value._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
         import capo_marketplace_entitlement_service.types.timestamp
 
         out["expiration_date"] = (
-            capo_marketplace_entitlement_service.types.timestamp.deserialize_aws_json_1_1(
+            capo_marketplace_entitlement_service.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationDate"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Entitlement:
+def _deserialize_cbor(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("ProductCode") is not None:
         out["product_code"] = data["ProductCode"]
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> Entitlement:
         import capo_marketplace_entitlement_service.types.entitlement_value
 
         out["value"] = (
-            capo_marketplace_entitlement_service.types.entitlement_value.deserialize_cbor(
+            capo_marketplace_entitlement_service.types.entitlement_value._deserialize_cbor(
                 data["Value"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> Entitlement:
         import capo_marketplace_entitlement_service.types.timestamp
 
         out["expiration_date"] = (
-            capo_marketplace_entitlement_service.types.timestamp.deserialize_cbor(
+            capo_marketplace_entitlement_service.types.timestamp._deserialize_cbor(
                 data["ExpirationDate"]
             )
         )

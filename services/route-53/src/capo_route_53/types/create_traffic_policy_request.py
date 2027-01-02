@@ -24,7 +24,9 @@ class CreateTrafficPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateTrafficPolicyRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: CreateTrafficPolicyRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     SubElement(el, "Document").text = str(value["document"])

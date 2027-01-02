@@ -27,7 +27,7 @@ class BrandDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandDefinition) -> dict:
+def _serialize_json(value: BrandDefinition) -> dict:
     out: dict = {}
     out["BrandName"] = value["brand_name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: BrandDefinition) -> dict:
         import capo_quicksight.types.application_theme
 
         out["ApplicationTheme"] = (
-            capo_quicksight.types.application_theme.serialize_json(
+            capo_quicksight.types.application_theme._serialize_json(
                 value["application_theme"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: BrandDefinition) -> dict:
         import capo_quicksight.types.logo_configuration
 
         out["LogoConfiguration"] = (
-            capo_quicksight.types.logo_configuration.serialize_json(
+            capo_quicksight.types.logo_configuration._serialize_json(
                 value["logo_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BrandDefinition:
+def _deserialize_json(data: dict) -> BrandDefinition:
     out: BrandDefinition = {}  # type: ignore[typeddict-item]
     if data.get("BrandName") is not None:
         out["brand_name"] = data["BrandName"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> BrandDefinition:
         import capo_quicksight.types.application_theme
 
         out["application_theme"] = (
-            capo_quicksight.types.application_theme.deserialize_json(
+            capo_quicksight.types.application_theme._deserialize_json(
                 data["ApplicationTheme"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> BrandDefinition:
         import capo_quicksight.types.logo_configuration
 
         out["logo_configuration"] = (
-            capo_quicksight.types.logo_configuration.deserialize_json(
+            capo_quicksight.types.logo_configuration._deserialize_json(
                 data["LogoConfiguration"]
             )
         )

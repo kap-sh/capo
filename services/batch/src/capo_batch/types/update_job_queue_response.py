@@ -16,7 +16,7 @@ class UpdateJobQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateJobQueueResponse:
+def _deserialize_json(data: dict) -> UpdateJobQueueResponse:
     out: UpdateJobQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobQueueName") is not None:
         out["job_queue_name"] = data["jobQueueName"]

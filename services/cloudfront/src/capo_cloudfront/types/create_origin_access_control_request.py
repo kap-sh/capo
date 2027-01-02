@@ -18,12 +18,12 @@ class CreateOriginAccessControlRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateOriginAccessControlRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.origin_access_control_config
 
-    capo_cloudfront.types.origin_access_control_config.serialize_xml(
+    capo_cloudfront.types.origin_access_control_config._serialize_xml(
         value["origin_access_control_config"], el, "OriginAccessControlConfig"
     )

@@ -13,6 +13,6 @@ class DeleteNetworkAnalyzerConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNetworkAnalyzerConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteNetworkAnalyzerConfigurationRequest) -> dict:
     out: dict = {}
     return out

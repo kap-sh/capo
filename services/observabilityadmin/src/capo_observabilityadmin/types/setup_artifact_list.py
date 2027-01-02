@@ -11,12 +11,12 @@ SetupArtifactList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SetupArtifactList:
+def _deserialize_json(data: list) -> SetupArtifactList:
     import capo_observabilityadmin.types.setup_artifact
 
     out: SetupArtifactList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.setup_artifact.deserialize_json(item))
+        out.append(capo_observabilityadmin.types.setup_artifact._deserialize_json(item))
     return out

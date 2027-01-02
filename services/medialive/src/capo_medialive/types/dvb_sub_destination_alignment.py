@@ -11,9 +11,9 @@ DvbSubDestinationAlignment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubDestinationAlignment) -> str:
+def _serialize_json(value: DvbSubDestinationAlignment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubDestinationAlignment:
+def _deserialize_json(data: str) -> DvbSubDestinationAlignment:
     return cast(DvbSubDestinationAlignment, data)

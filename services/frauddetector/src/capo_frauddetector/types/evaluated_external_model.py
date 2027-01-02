@@ -24,7 +24,7 @@ class EvaluatedExternalModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluatedExternalModel:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluatedExternalModel:
     out: EvaluatedExternalModel = {}  # type: ignore[typeddict-item]
     if data.get("modelEndpoint") is not None:
         out["model_endpoint"] = data["modelEndpoint"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluatedExternalModel:
         import capo_frauddetector.types.map_of_strings
 
         out["input_variables"] = (
-            capo_frauddetector.types.map_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.map_of_strings._deserialize_aws_json_1_1(
                 data["inputVariables"]
             )
         )
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluatedExternalModel:
         import capo_frauddetector.types.map_of_strings
 
         out["output_variables"] = (
-            capo_frauddetector.types.map_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.map_of_strings._deserialize_aws_json_1_1(
                 data["outputVariables"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluatedExternalModel) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluatedExternalModel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_variables" in value:
         out["input_variables"] = "*** Sensitive Data Redacted ***"

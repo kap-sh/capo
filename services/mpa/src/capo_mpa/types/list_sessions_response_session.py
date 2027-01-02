@@ -70,7 +70,7 @@ class ListSessionsResponseSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionsResponseSession:
+def _deserialize_json(data: dict) -> ListSessionsResponseSession:
     out: ListSessionsResponseSession = {}  # type: ignore[typeddict-item]
     if data.get("SessionArn") is not None:
         out["session_arn"] = data["SessionArn"]
@@ -81,19 +81,19 @@ def deserialize_json(data: dict) -> ListSessionsResponseSession:
     if data.get("InitiationTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["initiation_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["initiation_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["InitiationTime"]
         )
     if data.get("ExpirationTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["expiration_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["expiration_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["ExpirationTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["completion_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["completion_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["CompletionTime"]
         )
     if data.get("Description") is not None:
@@ -113,11 +113,11 @@ def deserialize_json(data: dict) -> ListSessionsResponseSession:
     if data.get("Status") is not None:
         import capo_mpa.types.session_status
 
-        out["status"] = capo_mpa.types.session_status.deserialize_json(data["Status"])
+        out["status"] = capo_mpa.types.session_status._deserialize_json(data["Status"])
     if data.get("StatusCode") is not None:
         import capo_mpa.types.session_status_code
 
-        out["status_code"] = capo_mpa.types.session_status_code.deserialize_json(
+        out["status_code"] = capo_mpa.types.session_status_code._deserialize_json(
             data["StatusCode"]
         )
     if data.get("StatusMessage") is not None:
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> ListSessionsResponseSession:
         import capo_mpa.types.action_completion_strategy
 
         out["action_completion_strategy"] = (
-            capo_mpa.types.action_completion_strategy.deserialize_json(
+            capo_mpa.types.action_completion_strategy._deserialize_json(
                 data["ActionCompletionStrategy"]
             )
         )
@@ -134,14 +134,14 @@ def deserialize_json(data: dict) -> ListSessionsResponseSession:
         import capo_mpa.types.additional_security_requirements
 
         out["additional_security_requirements"] = (
-            capo_mpa.types.additional_security_requirements.deserialize_json(
+            capo_mpa.types.additional_security_requirements._deserialize_json(
                 data["AdditionalSecurityRequirements"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListSessionsResponseSession) -> dict[str, Any]:
+def _redact_sensitive(value: ListSessionsResponseSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

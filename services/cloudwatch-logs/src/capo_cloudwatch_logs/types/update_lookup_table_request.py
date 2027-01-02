@@ -28,7 +28,7 @@ class UpdateLookupTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLookupTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLookupTableRequest) -> dict:
     out: dict = {}
     out["lookupTableArn"] = value["lookup_table_arn"]
     if "description" in value:

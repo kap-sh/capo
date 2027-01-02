@@ -17,12 +17,12 @@ class DataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSummary:
+def _deserialize_json(data: dict) -> DataSummary:
     out: DataSummary = {}  # type: ignore[typeddict-item]
     if data.get("reference") is not None:
         import capo_qconnect.types.data_reference
 
-        out["reference"] = capo_qconnect.types.data_reference.deserialize_json(
+        out["reference"] = capo_qconnect.types.data_reference._deserialize_json(
             data["reference"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> DataSummary:
     if data.get("details") is not None:
         import capo_qconnect.types.data_details
 
-        out["details"] = capo_qconnect.types.data_details.deserialize_json(
+        out["details"] = capo_qconnect.types.data_details._deserialize_json(
             data["details"]
         )
     else:
@@ -38,12 +38,12 @@ def deserialize_json(data: dict) -> DataSummary:
     return out
 
 
-def redact_sensitive(value: DataSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DataSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_qconnect.types.data_details
 
-        out["details"] = capo_qconnect.types.data_details.redact_sensitive(
+        out["details"] = capo_qconnect.types.data_details._redact_sensitive(
             value["details"]
         )
     return out

@@ -11,9 +11,9 @@ ParticipantPhoneNumberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantPhoneNumberList) -> list:
+def _serialize_json(value: ParticipantPhoneNumberList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: ParticipantPhoneNumberList) -> list[Any]:
+def _redact_sensitive(value: ParticipantPhoneNumberList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -20,7 +20,7 @@ class ListEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
     if "state" in value:
         import capo_evs.types.environment_state_list
 
-        out["state"] = capo_evs.types.environment_state_list.serialize_aws_json_1_0(
+        out["state"] = capo_evs.types.environment_state_list._serialize_aws_json_1_0(
             value["state"]
         )
     return out

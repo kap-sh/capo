@@ -19,7 +19,7 @@ class CostCover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CostCover:
+def _deserialize_json(data: dict) -> CostCover:
     out: CostCover = {}  # type: ignore[typeddict-item]
     if data.get("margin") is not None:
         out["margin"] = float(data["margin"])
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CostCover:
     if data.get("price") is not None:
         import capo_appmonetization.types.price
 
-        out["price"] = capo_appmonetization.types.price.deserialize_json(data["price"])
+        out["price"] = capo_appmonetization.types.price._deserialize_json(data["price"])
     else:
         raise DeserializationError("CostCover.price required")
     return out

@@ -16,25 +16,25 @@ class InstanceRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceRequirements) -> dict:
+def _serialize_json(value: InstanceRequirements) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.instance_type_list
 
     out["allowedInstanceTypes"] = (
-        capo_bedrock_agentcore_control.types.instance_type_list.serialize_json(
+        capo_bedrock_agentcore_control.types.instance_type_list._serialize_json(
             value["allowed_instance_types"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> InstanceRequirements:
+def _deserialize_json(data: dict) -> InstanceRequirements:
     out: InstanceRequirements = {}  # type: ignore[typeddict-item]
     if data.get("allowedInstanceTypes") is not None:
         import capo_bedrock_agentcore_control.types.instance_type_list
 
         out["allowed_instance_types"] = (
-            capo_bedrock_agentcore_control.types.instance_type_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.instance_type_list._deserialize_json(
                 data["allowedInstanceTypes"]
             )
         )

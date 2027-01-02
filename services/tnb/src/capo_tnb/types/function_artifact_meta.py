@@ -14,12 +14,12 @@ class FunctionArtifactMeta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionArtifactMeta:
+def _deserialize_json(data: dict) -> FunctionArtifactMeta:
     out: FunctionArtifactMeta = {}  # type: ignore[typeddict-item]
     if data.get("overrides") is not None:
         import capo_tnb.types.override_list
 
-        out["overrides"] = capo_tnb.types.override_list.deserialize_json(
+        out["overrides"] = capo_tnb.types.override_list._deserialize_json(
             data["overrides"]
         )
     return out

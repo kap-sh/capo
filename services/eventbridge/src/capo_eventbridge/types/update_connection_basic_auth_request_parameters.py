@@ -21,7 +21,7 @@ class UpdateConnectionBasicAuthRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionBasicAuthRequestParameters) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectionBasicAuthRequestParameters) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionBasicAuthRequestParameters) ->
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateConnectionBasicAuthRequestParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

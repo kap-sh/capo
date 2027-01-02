@@ -69,9 +69,9 @@ class AccountNameResource:
         ) -> dict[str, Any]:
             import capo_account.types.put_account_name_request
 
-            return capo_account.types.put_account_name_request.redact_sensitive(input_)
+            return capo_account.types.put_account_name_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutAccountName", redact_input=_redact_input),
         )
@@ -127,11 +127,13 @@ class AccountNameResource:
         ) -> dict[str, Any]:
             import capo_account.types.get_account_information_response
 
-            return capo_account.types.get_account_information_response.redact_sensitive(
-                output
+            return (
+                capo_account.types.get_account_information_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAccountInformation", redact_output=_redact_output),
         )
@@ -191,9 +193,9 @@ class AsyncAccountNameResource:
         ) -> dict[str, Any]:
             import capo_account.types.put_account_name_request
 
-            return capo_account.types.put_account_name_request.redact_sensitive(input_)
+            return capo_account.types.put_account_name_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutAccountName", redact_input=_redact_input),
         )
@@ -250,11 +252,13 @@ class AsyncAccountNameResource:
         ) -> dict[str, Any]:
             import capo_account.types.get_account_information_response
 
-            return capo_account.types.get_account_information_response.redact_sensitive(
-                output
+            return (
+                capo_account.types.get_account_information_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAccountInformation", redact_output=_redact_output),
         )

@@ -22,7 +22,7 @@ class ListOperationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
         import capo_servicediscovery.types.operation_filters
 
         out["Filters"] = (
-            capo_servicediscovery.types.operation_filters.serialize_aws_json_1_1(
+            capo_servicediscovery.types.operation_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOperationsRequest) -> dict:
+def _serialize_cbor(value: ListOperationsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -49,7 +49,7 @@ def serialize_cbor(value: ListOperationsRequest) -> dict:
     if "filters" in value:
         import capo_servicediscovery.types.operation_filters
 
-        out["Filters"] = capo_servicediscovery.types.operation_filters.serialize_cbor(
+        out["Filters"] = capo_servicediscovery.types.operation_filters._serialize_cbor(
             value["filters"]
         )
     return out

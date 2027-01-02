@@ -19,25 +19,25 @@ class X12CodeListValidationRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12CodeListValidationRule) -> dict:
+def _serialize_aws_json_1_0(value: X12CodeListValidationRule) -> dict:
     out: dict = {}
     out["elementId"] = value["element_id"]
     if "codes_to_add" in value:
         import capo_b2bi.types.code_list
 
-        out["codesToAdd"] = capo_b2bi.types.code_list.serialize_aws_json_1_0(
+        out["codesToAdd"] = capo_b2bi.types.code_list._serialize_aws_json_1_0(
             value["codes_to_add"]
         )
     if "codes_to_remove" in value:
         import capo_b2bi.types.code_list
 
-        out["codesToRemove"] = capo_b2bi.types.code_list.serialize_aws_json_1_0(
+        out["codesToRemove"] = capo_b2bi.types.code_list._serialize_aws_json_1_0(
             value["codes_to_remove"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12CodeListValidationRule:
+def _deserialize_aws_json_1_0(data: dict) -> X12CodeListValidationRule:
     out: X12CodeListValidationRule = {}  # type: ignore[typeddict-item]
     if data.get("elementId") is not None:
         out["element_id"] = data["elementId"]
@@ -46,13 +46,13 @@ def deserialize_aws_json_1_0(data: dict) -> X12CodeListValidationRule:
     if data.get("codesToAdd") is not None:
         import capo_b2bi.types.code_list
 
-        out["codes_to_add"] = capo_b2bi.types.code_list.deserialize_aws_json_1_0(
+        out["codes_to_add"] = capo_b2bi.types.code_list._deserialize_aws_json_1_0(
             data["codesToAdd"]
         )
     if data.get("codesToRemove") is not None:
         import capo_b2bi.types.code_list
 
-        out["codes_to_remove"] = capo_b2bi.types.code_list.deserialize_aws_json_1_0(
+        out["codes_to_remove"] = capo_b2bi.types.code_list._deserialize_aws_json_1_0(
             data["codesToRemove"]
         )
     return out

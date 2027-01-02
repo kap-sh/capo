@@ -19,6 +19,6 @@ class DeleteProviderTenantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProviderTenantRequest) -> dict:
+def _serialize_json(value: DeleteProviderTenantRequest) -> dict:
     out: dict = {}
     return out

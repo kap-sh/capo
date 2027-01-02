@@ -16,27 +16,27 @@ class AgenticRetriever(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetriever) -> dict:
+def _serialize_json(value: AgenticRetriever) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_bedrock_agent_runtime.types.retriever_configuration
 
     out["configuration"] = (
-        capo_bedrock_agent_runtime.types.retriever_configuration.serialize_json(
+        capo_bedrock_agent_runtime.types.retriever_configuration._serialize_json(
             value["configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AgenticRetriever) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetriever) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_bedrock_agent_runtime.types.retriever_configuration
 
         out["configuration"] = (
-            capo_bedrock_agent_runtime.types.retriever_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.retriever_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

@@ -27,7 +27,7 @@ class UpdateGroupProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGroupProfileOutput:
+def _deserialize_json(data: dict) -> UpdateGroupProfileOutput:
     out: UpdateGroupProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> UpdateGroupProfileOutput:
     if data.get("status") is not None:
         import capo_datazone.types.group_profile_status
 
-        out["status"] = capo_datazone.types.group_profile_status.deserialize_json(
+        out["status"] = capo_datazone.types.group_profile_status._deserialize_json(
             data["status"]
         )
     if data.get("groupName") is not None:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> UpdateGroupProfileOutput:
     return out
 
 
-def redact_sensitive(value: UpdateGroupProfileOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGroupProfileOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_name" in value:
         out["group_name"] = "*** Sensitive Data Redacted ***"

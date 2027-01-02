@@ -34,12 +34,12 @@ class WebCrawlerParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebCrawlerParameters) -> dict:
+def _serialize_json(value: WebCrawlerParameters) -> dict:
     out: dict = {}
     import capo_quicksight.types.web_crawler_auth_type
 
     out["WebCrawlerAuthType"] = (
-        capo_quicksight.types.web_crawler_auth_type.serialize_json(
+        capo_quicksight.types.web_crawler_auth_type._serialize_json(
             value["web_crawler_auth_type"]
         )
     )
@@ -59,13 +59,13 @@ def serialize_json(value: WebCrawlerParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WebCrawlerParameters:
+def _deserialize_json(data: dict) -> WebCrawlerParameters:
     out: WebCrawlerParameters = {}  # type: ignore[typeddict-item]
     if data.get("WebCrawlerAuthType") is not None:
         import capo_quicksight.types.web_crawler_auth_type
 
         out["web_crawler_auth_type"] = (
-            capo_quicksight.types.web_crawler_auth_type.deserialize_json(
+            capo_quicksight.types.web_crawler_auth_type._deserialize_json(
                 data["WebCrawlerAuthType"]
             )
         )

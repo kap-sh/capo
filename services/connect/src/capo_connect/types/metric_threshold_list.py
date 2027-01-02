@@ -11,21 +11,21 @@ MetricThresholdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricThresholdList) -> list:
+def _serialize_json(value: MetricThresholdList) -> list:
     import capo_connect.types.metric_threshold
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.metric_threshold.serialize_json(item))
+        out.append(capo_connect.types.metric_threshold._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MetricThresholdList:
+def _deserialize_json(data: list) -> MetricThresholdList:
     import capo_connect.types.metric_threshold
 
     out: MetricThresholdList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.metric_threshold.deserialize_json(item))
+        out.append(capo_connect.types.metric_threshold._deserialize_json(item))
     return out

@@ -22,47 +22,47 @@ class InstancesToExclude(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstancesToExclude) -> dict:
+def _serialize_json(value: InstancesToExclude) -> dict:
     out: dict = {}
     if "instances" in value:
         import capo_outposts.types.instance_id_list
 
-        out["Instances"] = capo_outposts.types.instance_id_list.serialize_json(
+        out["Instances"] = capo_outposts.types.instance_id_list._serialize_json(
             value["instances"]
         )
     if "account_ids" in value:
         import capo_outposts.types.account_id_list
 
-        out["AccountIds"] = capo_outposts.types.account_id_list.serialize_json(
+        out["AccountIds"] = capo_outposts.types.account_id_list._serialize_json(
             value["account_ids"]
         )
     if "services" in value:
         import capo_outposts.types.aws_service_name_list
 
-        out["Services"] = capo_outposts.types.aws_service_name_list.serialize_json(
+        out["Services"] = capo_outposts.types.aws_service_name_list._serialize_json(
             value["services"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InstancesToExclude:
+def _deserialize_json(data: dict) -> InstancesToExclude:
     out: InstancesToExclude = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         import capo_outposts.types.instance_id_list
 
-        out["instances"] = capo_outposts.types.instance_id_list.deserialize_json(
+        out["instances"] = capo_outposts.types.instance_id_list._deserialize_json(
             data["Instances"]
         )
     if data.get("AccountIds") is not None:
         import capo_outposts.types.account_id_list
 
-        out["account_ids"] = capo_outposts.types.account_id_list.deserialize_json(
+        out["account_ids"] = capo_outposts.types.account_id_list._deserialize_json(
             data["AccountIds"]
         )
     if data.get("Services") is not None:
         import capo_outposts.types.aws_service_name_list
 
-        out["services"] = capo_outposts.types.aws_service_name_list.deserialize_json(
+        out["services"] = capo_outposts.types.aws_service_name_list._deserialize_json(
             data["Services"]
         )
     return out

@@ -25,28 +25,28 @@ class PutFileEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutFileEntry) -> dict:
+def _serialize_aws_json_1_1(value: PutFileEntry) -> dict:
     out: dict = {}
     out["filePath"] = value["file_path"]
     if "file_mode" in value:
         import capo_codecommit.types.file_mode_type_enum
 
         out["fileMode"] = (
-            capo_codecommit.types.file_mode_type_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._serialize_aws_json_1_1(
                 value["file_mode"]
             )
         )
     if "file_content" in value:
         import capo_codecommit.types.file_content
 
-        out["fileContent"] = capo_codecommit.types.file_content.serialize_aws_json_1_1(
+        out["fileContent"] = capo_codecommit.types.file_content._serialize_aws_json_1_1(
             value["file_content"]
         )
     if "source_file" in value:
         import capo_codecommit.types.source_file_specifier
 
         out["sourceFile"] = (
-            capo_codecommit.types.source_file_specifier.serialize_aws_json_1_1(
+            capo_codecommit.types.source_file_specifier._serialize_aws_json_1_1(
                 value["source_file"]
             )
         )

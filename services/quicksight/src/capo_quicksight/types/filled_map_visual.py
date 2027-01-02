@@ -56,20 +56,20 @@ class FilledMapVisual(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilledMapVisual) -> dict:
+def _serialize_json(value: FilledMapVisual) -> dict:
     out: dict = {}
     out["VisualId"] = value["visual_id"]
     if "title" in value:
         import capo_quicksight.types.visual_title_label_options
 
-        out["Title"] = capo_quicksight.types.visual_title_label_options.serialize_json(
+        out["Title"] = capo_quicksight.types.visual_title_label_options._serialize_json(
             value["title"]
         )
     if "subtitle" in value:
         import capo_quicksight.types.visual_subtitle_label_options
 
         out["Subtitle"] = (
-            capo_quicksight.types.visual_subtitle_label_options.serialize_json(
+            capo_quicksight.types.visual_subtitle_label_options._serialize_json(
                 value["subtitle"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: FilledMapVisual) -> dict:
         import capo_quicksight.types.filled_map_configuration
 
         out["ChartConfiguration"] = (
-            capo_quicksight.types.filled_map_configuration.serialize_json(
+            capo_quicksight.types.filled_map_configuration._serialize_json(
                 value["chart_configuration"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: FilledMapVisual) -> dict:
         import capo_quicksight.types.filled_map_conditional_formatting
 
         out["ConditionalFormatting"] = (
-            capo_quicksight.types.filled_map_conditional_formatting.serialize_json(
+            capo_quicksight.types.filled_map_conditional_formatting._serialize_json(
                 value["conditional_formatting"]
             )
         )
@@ -93,15 +93,17 @@ def serialize_json(value: FilledMapVisual) -> dict:
         import capo_quicksight.types.column_hierarchy_list
 
         out["ColumnHierarchies"] = (
-            capo_quicksight.types.column_hierarchy_list.serialize_json(
+            capo_quicksight.types.column_hierarchy_list._serialize_json(
                 value["column_hierarchies"]
             )
         )
     if "actions" in value:
         import capo_quicksight.types.visual_custom_action_list
 
-        out["Actions"] = capo_quicksight.types.visual_custom_action_list.serialize_json(
-            value["actions"]
+        out["Actions"] = (
+            capo_quicksight.types.visual_custom_action_list._serialize_json(
+                value["actions"]
+            )
         )
     if "visual_content_alt_text" in value:
         out["VisualContentAltText"] = value["visual_content_alt_text"]
@@ -109,14 +111,14 @@ def serialize_json(value: FilledMapVisual) -> dict:
         import capo_quicksight.types.geocode_preference_list
 
         out["GeocodingPreferences"] = (
-            capo_quicksight.types.geocode_preference_list.serialize_json(
+            capo_quicksight.types.geocode_preference_list._serialize_json(
                 value["geocoding_preferences"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilledMapVisual:
+def _deserialize_json(data: dict) -> FilledMapVisual:
     out: FilledMapVisual = {}  # type: ignore[typeddict-item]
     if data.get("VisualId") is not None:
         out["visual_id"] = data["VisualId"]
@@ -126,7 +128,7 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.visual_title_label_options
 
         out["title"] = (
-            capo_quicksight.types.visual_title_label_options.deserialize_json(
+            capo_quicksight.types.visual_title_label_options._deserialize_json(
                 data["Title"]
             )
         )
@@ -134,7 +136,7 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.visual_subtitle_label_options
 
         out["subtitle"] = (
-            capo_quicksight.types.visual_subtitle_label_options.deserialize_json(
+            capo_quicksight.types.visual_subtitle_label_options._deserialize_json(
                 data["Subtitle"]
             )
         )
@@ -142,7 +144,7 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.filled_map_configuration
 
         out["chart_configuration"] = (
-            capo_quicksight.types.filled_map_configuration.deserialize_json(
+            capo_quicksight.types.filled_map_configuration._deserialize_json(
                 data["ChartConfiguration"]
             )
         )
@@ -150,7 +152,7 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.filled_map_conditional_formatting
 
         out["conditional_formatting"] = (
-            capo_quicksight.types.filled_map_conditional_formatting.deserialize_json(
+            capo_quicksight.types.filled_map_conditional_formatting._deserialize_json(
                 data["ConditionalFormatting"]
             )
         )
@@ -158,7 +160,7 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.column_hierarchy_list
 
         out["column_hierarchies"] = (
-            capo_quicksight.types.column_hierarchy_list.deserialize_json(
+            capo_quicksight.types.column_hierarchy_list._deserialize_json(
                 data["ColumnHierarchies"]
             )
         )
@@ -166,7 +168,7 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.deserialize_json(
+            capo_quicksight.types.visual_custom_action_list._deserialize_json(
                 data["Actions"]
             )
         )
@@ -176,20 +178,20 @@ def deserialize_json(data: dict) -> FilledMapVisual:
         import capo_quicksight.types.geocode_preference_list
 
         out["geocoding_preferences"] = (
-            capo_quicksight.types.geocode_preference_list.deserialize_json(
+            capo_quicksight.types.geocode_preference_list._deserialize_json(
                 data["GeocodingPreferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FilledMapVisual) -> dict[str, Any]:
+def _redact_sensitive(value: FilledMapVisual) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "chart_configuration" in value:
         import capo_quicksight.types.filled_map_configuration
 
         out["chart_configuration"] = (
-            capo_quicksight.types.filled_map_configuration.redact_sensitive(
+            capo_quicksight.types.filled_map_configuration._redact_sensitive(
                 value["chart_configuration"]
             )
         )
@@ -197,7 +199,7 @@ def redact_sensitive(value: FilledMapVisual) -> dict[str, Any]:
         import capo_quicksight.types.filled_map_conditional_formatting
 
         out["conditional_formatting"] = (
-            capo_quicksight.types.filled_map_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.filled_map_conditional_formatting._redact_sensitive(
                 value["conditional_formatting"]
             )
         )
@@ -205,7 +207,7 @@ def redact_sensitive(value: FilledMapVisual) -> dict[str, Any]:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.redact_sensitive(
+            capo_quicksight.types.visual_custom_action_list._redact_sensitive(
                 value["actions"]
             )
         )

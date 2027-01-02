@@ -21,14 +21,14 @@ class UpdateConnectionGroupResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateConnectionGroupResult:
+def _deserialize_xml(el: Element) -> UpdateConnectionGroupResult:
     out: UpdateConnectionGroupResult = {}  # type: ignore[typeddict-item]
     child_connection_group = el.find("ConnectionGroup")
     if child_connection_group is not None:
         import capo_cloudfront.types.connection_group
 
         out["connection_group"] = (
-            capo_cloudfront.types.connection_group.deserialize_xml(
+            capo_cloudfront.types.connection_group._deserialize_xml(
                 child_connection_group
             )
         )

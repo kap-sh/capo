@@ -26,13 +26,13 @@ class OrganizationDataSourceConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationDataSourceConfigurations) -> dict:
+def _serialize_json(value: OrganizationDataSourceConfigurations) -> dict:
     out: dict = {}
     if "s3_logs" in value:
         import capo_guardduty.types.organization_s3_logs_configuration
 
         out["s3Logs"] = (
-            capo_guardduty.types.organization_s3_logs_configuration.serialize_json(
+            capo_guardduty.types.organization_s3_logs_configuration._serialize_json(
                 value["s3_logs"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: OrganizationDataSourceConfigurations) -> dict:
         import capo_guardduty.types.organization_kubernetes_configuration
 
         out["kubernetes"] = (
-            capo_guardduty.types.organization_kubernetes_configuration.serialize_json(
+            capo_guardduty.types.organization_kubernetes_configuration._serialize_json(
                 value["kubernetes"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: OrganizationDataSourceConfigurations) -> dict:
         import capo_guardduty.types.organization_malware_protection_configuration
 
         out["malwareProtection"] = (
-            capo_guardduty.types.organization_malware_protection_configuration.serialize_json(
+            capo_guardduty.types.organization_malware_protection_configuration._serialize_json(
                 value["malware_protection"]
             )
         )

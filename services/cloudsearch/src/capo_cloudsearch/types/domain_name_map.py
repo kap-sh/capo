@@ -15,7 +15,7 @@ DomainNameMap: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainNameMap:
+def _deserialize_query(el: Element) -> DomainNameMap:
     out: DomainNameMap = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> DomainNameMap:
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DomainNameMap:
+def _deserialize_query_flat(parent: Element, tag: str) -> DomainNameMap:
     out: DomainNameMap = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

@@ -9,7 +9,7 @@ class BrowserSigningConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrowserSigningConfigOutput:
+def _deserialize_json(data: dict) -> BrowserSigningConfigOutput:
     out: BrowserSigningConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

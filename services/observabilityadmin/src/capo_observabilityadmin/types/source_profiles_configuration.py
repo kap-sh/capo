@@ -16,14 +16,14 @@ class SourceProfilesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceProfilesConfiguration) -> dict:
+def _serialize_json(value: SourceProfilesConfiguration) -> dict:
     out: dict = {}
     if "profiles_selection_criteria" in value:
         out["ProfilesSelectionCriteria"] = value["profiles_selection_criteria"]
     return out
 
 
-def deserialize_json(data: dict) -> SourceProfilesConfiguration:
+def _deserialize_json(data: dict) -> SourceProfilesConfiguration:
     out: SourceProfilesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ProfilesSelectionCriteria") is not None:
         out["profiles_selection_criteria"] = data["ProfilesSelectionCriteria"]

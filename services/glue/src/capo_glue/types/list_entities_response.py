@@ -17,12 +17,12 @@ class ListEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEntitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEntitiesResponse:
     out: ListEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_glue.types.entity_list
 
-        out["entities"] = capo_glue.types.entity_list.deserialize_aws_json_1_1(
+        out["entities"] = capo_glue.types.entity_list._deserialize_aws_json_1_1(
             data["Entities"]
         )
     if data.get("NextToken") is not None:

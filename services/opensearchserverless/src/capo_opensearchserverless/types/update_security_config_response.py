@@ -16,13 +16,13 @@ class UpdateSecurityConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSecurityConfigResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSecurityConfigResponse:
     out: UpdateSecurityConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityConfigDetail") is not None:
         import capo_opensearchserverless.types.security_config_detail
 
         out["security_config_detail"] = (
-            capo_opensearchserverless.types.security_config_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_config_detail._deserialize_aws_json_1_0(
                 data["securityConfigDetail"]
             )
         )

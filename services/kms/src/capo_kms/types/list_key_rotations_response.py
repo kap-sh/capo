@@ -20,12 +20,12 @@ class ListKeyRotationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListKeyRotationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListKeyRotationsResponse:
     out: ListKeyRotationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rotations") is not None:
         import capo_kms.types.rotations_list
 
-        out["rotations"] = capo_kms.types.rotations_list.deserialize_aws_json_1_1(
+        out["rotations"] = capo_kms.types.rotations_list._deserialize_aws_json_1_1(
             data["Rotations"]
         )
     if data.get("NextMarker") is not None:

@@ -21,19 +21,19 @@ class ResourceTypeOption(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ResourceTypeOption, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "option_name" in value:
         import capo_ec2.types.image_reference_option_name
 
-        capo_ec2.types.image_reference_option_name.serialize_ec2_query(
+        capo_ec2.types.image_reference_option_name._serialize_ec2_query(
             value["option_name"], pairs, f"{key_prefix}OptionName"
         )
     if "option_values" in value:
         import capo_ec2.types.resource_type_option_values_list
 
-        capo_ec2.types.resource_type_option_values_list.serialize_ec2_query(
+        capo_ec2.types.resource_type_option_values_list._serialize_ec2_query(
             value["option_values"], pairs, f"{key_prefix}OptionValue"
         )

@@ -30,7 +30,7 @@ ToolsFileSystemConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolsFileSystemConfiguration) -> dict:
+def _serialize_json(value: ToolsFileSystemConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolsFileSystemConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: ToolsFileSystemConfiguration) -> dict:
         import capo_bedrock_agentcore.types.s3_files_configuration
 
         return {
-            "s3FilesConfiguration": capo_bedrock_agentcore.types.s3_files_configuration.serialize_json(
+            "s3FilesConfiguration": capo_bedrock_agentcore.types.s3_files_configuration._serialize_json(
                 value["s3FilesConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: ToolsFileSystemConfiguration) -> dict:
         import capo_bedrock_agentcore.types.efs_configuration
 
         return {
-            "efsConfiguration": capo_bedrock_agentcore.types.efs_configuration.serialize_json(
+            "efsConfiguration": capo_bedrock_agentcore.types.efs_configuration._serialize_json(
                 value["efsConfiguration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ToolsFileSystemConfiguration) -> dict:
         raise SerializationError("ToolsFileSystemConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolsFileSystemConfiguration:
+def _deserialize_json(data: dict) -> ToolsFileSystemConfiguration:
     if data.get("s3FilesConfiguration") is not None:
         import capo_bedrock_agentcore.types.s3_files_configuration
 
         return {
-            "s3FilesConfiguration": capo_bedrock_agentcore.types.s3_files_configuration.deserialize_json(
+            "s3FilesConfiguration": capo_bedrock_agentcore.types.s3_files_configuration._deserialize_json(
                 data["s3FilesConfiguration"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ToolsFileSystemConfiguration:
         import capo_bedrock_agentcore.types.efs_configuration
 
         return {
-            "efsConfiguration": capo_bedrock_agentcore.types.efs_configuration.deserialize_json(
+            "efsConfiguration": capo_bedrock_agentcore.types.efs_configuration._deserialize_json(
                 data["efsConfiguration"]
             )
         }

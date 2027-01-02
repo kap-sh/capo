@@ -49,7 +49,7 @@ class Algorithm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Algorithm:
+def _deserialize_aws_json_1_1(data: dict) -> Algorithm:
     out: Algorithm = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Algorithm:
         import capo_personalize.types.algorithm_image
 
         out["algorithm_image"] = (
-            capo_personalize.types.algorithm_image.deserialize_aws_json_1_1(
+            capo_personalize.types.algorithm_image._deserialize_aws_json_1_1(
                 data["algorithmImage"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Algorithm:
         import capo_personalize.types.hyper_parameters
 
         out["default_hyper_parameters"] = (
-            capo_personalize.types.hyper_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._deserialize_aws_json_1_1(
                 data["defaultHyperParameters"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> Algorithm:
         import capo_personalize.types.default_hyper_parameter_ranges
 
         out["default_hyper_parameter_ranges"] = (
-            capo_personalize.types.default_hyper_parameter_ranges.deserialize_aws_json_1_1(
+            capo_personalize.types.default_hyper_parameter_ranges._deserialize_aws_json_1_1(
                 data["defaultHyperParameterRanges"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Algorithm:
         import capo_personalize.types.resource_config
 
         out["default_resource_config"] = (
-            capo_personalize.types.resource_config.deserialize_aws_json_1_1(
+            capo_personalize.types.resource_config._deserialize_aws_json_1_1(
                 data["defaultResourceConfig"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> Algorithm:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> Algorithm:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

@@ -26,21 +26,21 @@ class CreateAssetTypeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetTypeInput) -> dict:
+def _serialize_json(value: CreateAssetTypeInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_datazone.types.forms_input_map
 
-    out["formsInput"] = capo_datazone.types.forms_input_map.serialize_json(
+    out["formsInput"] = capo_datazone.types.forms_input_map._serialize_json(
         value["forms_input"]
     )
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     return out
 
 
-def redact_sensitive(value: CreateAssetTypeInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssetTypeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

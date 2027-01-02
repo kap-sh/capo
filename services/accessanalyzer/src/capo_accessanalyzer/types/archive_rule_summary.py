@@ -22,7 +22,7 @@ class ArchiveRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArchiveRuleSummary:
+def _deserialize_json(data: dict) -> ArchiveRuleSummary:
     out: ArchiveRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ArchiveRuleSummary:
     if data.get("filter") is not None:
         import capo_accessanalyzer.types.filter_criteria_map
 
-        out["filter"] = capo_accessanalyzer.types.filter_criteria_map.deserialize_json(
+        out["filter"] = capo_accessanalyzer.types.filter_criteria_map._deserialize_json(
             data["filter"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ArchiveRuleSummary:
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ArchiveRuleSummary:
     if data.get("updatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

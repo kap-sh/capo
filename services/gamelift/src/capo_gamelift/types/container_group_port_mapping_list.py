@@ -11,7 +11,7 @@ ContainerGroupPortMappingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerGroupPortMappingList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerGroupPortMappingList:
     import capo_gamelift.types.container_group_port_mapping
 
     out: ContainerGroupPortMappingList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerGroupPortMappingList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_group_port_mapping.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_port_mapping._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerGroupPortMappingList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerGroupPortMappingList:
+def _deserialize_cbor(data: list) -> ContainerGroupPortMappingList:
     import capo_gamelift.types.container_group_port_mapping
 
     out: ContainerGroupPortMappingList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> ContainerGroupPortMappingList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_group_port_mapping.deserialize_cbor(item)
+            capo_gamelift.types.container_group_port_mapping._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: ContainerGroupPortMappingList) -> list[Any]:
+def _redact_sensitive(value: ContainerGroupPortMappingList) -> list[Any]:
     import capo_gamelift.types.container_group_port_mapping
 
     return [
-        capo_gamelift.types.container_group_port_mapping.redact_sensitive(item)
+        capo_gamelift.types.container_group_port_mapping._redact_sensitive(item)
         for item in value
     ]

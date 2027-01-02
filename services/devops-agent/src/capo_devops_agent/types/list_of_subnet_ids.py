@@ -9,5 +9,5 @@ ListOfSubnetIds: TypeAlias = list["capo_devops_agent.types.subnet_id.SubnetId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfSubnetIds) -> list:
+def _serialize_json(value: ListOfSubnetIds) -> list:
     return list(value)

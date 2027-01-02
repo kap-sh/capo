@@ -16,13 +16,13 @@ class BatchDisassociateUserStackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDisassociateUserStackRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDisassociateUserStackRequest) -> dict:
     out: dict = {}
     if "user_stack_associations" in value:
         import capo_appstream.types.user_stack_association_list
 
         out["UserStackAssociations"] = (
-            capo_appstream.types.user_stack_association_list.serialize_aws_json_1_1(
+            capo_appstream.types.user_stack_association_list._serialize_aws_json_1_1(
                 value["user_stack_associations"]
             )
         )
@@ -30,26 +30,26 @@ def serialize_aws_json_1_1(value: BatchDisassociateUserStackRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDisassociateUserStackRequest) -> dict:
+def _serialize_cbor(value: BatchDisassociateUserStackRequest) -> dict:
     out: dict = {}
     if "user_stack_associations" in value:
         import capo_appstream.types.user_stack_association_list
 
         out["UserStackAssociations"] = (
-            capo_appstream.types.user_stack_association_list.serialize_cbor(
+            capo_appstream.types.user_stack_association_list._serialize_cbor(
                 value["user_stack_associations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchDisassociateUserStackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDisassociateUserStackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_stack_associations" in value:
         import capo_appstream.types.user_stack_association_list
 
         out["user_stack_associations"] = (
-            capo_appstream.types.user_stack_association_list.redact_sensitive(
+            capo_appstream.types.user_stack_association_list._redact_sensitive(
                 value["user_stack_associations"]
             )
         )

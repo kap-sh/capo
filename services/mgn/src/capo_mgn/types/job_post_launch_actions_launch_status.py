@@ -27,12 +27,12 @@ class JobPostLaunchActionsLaunchStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobPostLaunchActionsLaunchStatus:
+def _deserialize_json(data: dict) -> JobPostLaunchActionsLaunchStatus:
     out: JobPostLaunchActionsLaunchStatus = {}  # type: ignore[typeddict-item]
     if data.get("ssmDocument") is not None:
         import capo_mgn.types.ssm_document
 
-        out["ssm_document"] = capo_mgn.types.ssm_document.deserialize_json(
+        out["ssm_document"] = capo_mgn.types.ssm_document._deserialize_json(
             data["ssmDocument"]
         )
     if data.get("ssmDocumentType") is not None:

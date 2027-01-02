@@ -31,41 +31,41 @@ class CreateDataIntegrationFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataIntegrationFlowRequest) -> dict:
+def _serialize_json(value: CreateDataIntegrationFlowRequest) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_integration_flow_source_list
 
     out["sources"] = (
-        capo_supplychain.types.data_integration_flow_source_list.serialize_json(
+        capo_supplychain.types.data_integration_flow_source_list._serialize_json(
             value["sources"]
         )
     )
     import capo_supplychain.types.data_integration_flow_transformation
 
     out["transformation"] = (
-        capo_supplychain.types.data_integration_flow_transformation.serialize_json(
+        capo_supplychain.types.data_integration_flow_transformation._serialize_json(
             value["transformation"]
         )
     )
     import capo_supplychain.types.data_integration_flow_target
 
-    out["target"] = capo_supplychain.types.data_integration_flow_target.serialize_json(
+    out["target"] = capo_supplychain.types.data_integration_flow_target._serialize_json(
         value["target"]
     )
     if "tags" in value:
         import capo_supplychain.types.tag_map
 
-        out["tags"] = capo_supplychain.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_supplychain.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDataIntegrationFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataIntegrationFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transformation" in value:
         import capo_supplychain.types.data_integration_flow_transformation
 
         out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.redact_sensitive(
+            capo_supplychain.types.data_integration_flow_transformation._redact_sensitive(
                 value["transformation"]
             )
         )

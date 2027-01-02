@@ -47,7 +47,7 @@ class S3Analysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Analysis:
+def _deserialize_json(data: dict) -> S3Analysis:
     out: S3Analysis = {}  # type: ignore[typeddict-item]
     if data.get("findingSubtype") is not None:
         out["finding_subtype"] = data["findingSubtype"]

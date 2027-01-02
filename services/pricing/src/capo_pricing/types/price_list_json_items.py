@@ -11,5 +11,5 @@ PriceListJsonItems: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PriceListJsonItems:
+def _deserialize_aws_json_1_1(data: list) -> PriceListJsonItems:
     return [item for item in data if item is not None]

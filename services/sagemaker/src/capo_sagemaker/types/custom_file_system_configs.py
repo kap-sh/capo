@@ -11,18 +11,18 @@ CustomFileSystemConfigs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomFileSystemConfigs) -> list:
+def _serialize_aws_json_1_1(value: CustomFileSystemConfigs) -> list:
     import capo_sagemaker.types.custom_file_system_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.custom_file_system_config.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.custom_file_system_config._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CustomFileSystemConfigs:
+def _deserialize_aws_json_1_1(data: list) -> CustomFileSystemConfigs:
     import capo_sagemaker.types.custom_file_system_config
 
     out: CustomFileSystemConfigs = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: list) -> CustomFileSystemConfigs:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.custom_file_system_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_file_system_config._deserialize_aws_json_1_1(
                 item
             )
         )

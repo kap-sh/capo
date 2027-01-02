@@ -40,7 +40,7 @@ class Account(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Account:
+def _deserialize_aws_json_1_1(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -54,27 +54,27 @@ def deserialize_aws_json_1_1(data: dict) -> Account:
         import capo_organizations.types.account_status
 
         out["status"] = (
-            capo_organizations.types.account_status.deserialize_aws_json_1_1(
+            capo_organizations.types.account_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("State") is not None:
         import capo_organizations.types.account_state
 
-        out["state"] = capo_organizations.types.account_state.deserialize_aws_json_1_1(
+        out["state"] = capo_organizations.types.account_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Paths") is not None:
         import capo_organizations.types.paths
 
-        out["paths"] = capo_organizations.types.paths.deserialize_aws_json_1_1(
+        out["paths"] = capo_organizations.types.paths._deserialize_aws_json_1_1(
             data["Paths"]
         )
     if data.get("JoinedMethod") is not None:
         import capo_organizations.types.account_joined_method
 
         out["joined_method"] = (
-            capo_organizations.types.account_joined_method.deserialize_aws_json_1_1(
+            capo_organizations.types.account_joined_method._deserialize_aws_json_1_1(
                 data["JoinedMethod"]
             )
         )
@@ -82,14 +82,14 @@ def deserialize_aws_json_1_1(data: dict) -> Account:
         import capo_organizations.types.timestamp
 
         out["joined_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["JoinedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Account) -> dict[str, Any]:
+def _redact_sensitive(value: Account) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

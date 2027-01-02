@@ -9,9 +9,9 @@ Telemetries: TypeAlias = list["capo_rum.types.telemetry.Telemetry"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Telemetries) -> list:
+def _serialize_json(value: Telemetries) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Telemetries:
+def _deserialize_json(data: list) -> Telemetries:
     return [item for item in data if item is not None]

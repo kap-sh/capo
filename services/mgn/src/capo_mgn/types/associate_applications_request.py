@@ -20,12 +20,12 @@ class AssociateApplicationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateApplicationsRequest) -> dict:
+def _serialize_json(value: AssociateApplicationsRequest) -> dict:
     out: dict = {}
     out["waveID"] = value["wave_id"]
     import capo_mgn.types.application_i_ds
 
-    out["applicationIDs"] = capo_mgn.types.application_i_ds.serialize_json(
+    out["applicationIDs"] = capo_mgn.types.application_i_ds._serialize_json(
         value["application_i_ds"]
     )
     if "account_id" in value:

@@ -17,14 +17,14 @@ class CommentContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommentContent) -> dict:
+def _serialize_json(value: CommentContent) -> dict:
     out: dict = {}
     out["body"] = value["body"]
     out["contentType"] = value["content_type"]
     return out
 
 
-def deserialize_json(data: dict) -> CommentContent:
+def _deserialize_json(data: dict) -> CommentContent:
     out: CommentContent = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:
         out["body"] = data["body"]

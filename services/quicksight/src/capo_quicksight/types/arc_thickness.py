@@ -11,9 +11,9 @@ ArcThickness: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArcThickness) -> str:
+def _serialize_json(value: ArcThickness) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ArcThickness:
+def _deserialize_json(data: str) -> ArcThickness:
     return cast(ArcThickness, data)

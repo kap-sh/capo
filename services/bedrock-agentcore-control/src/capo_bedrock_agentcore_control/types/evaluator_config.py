@@ -37,7 +37,7 @@ EvaluatorConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorConfig) -> dict:
+def _serialize_json(value: EvaluatorConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluatorConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -46,7 +46,7 @@ def serialize_json(value: EvaluatorConfig) -> dict:
         import capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config
 
         return {
-            "llmAsAJudge": capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config.serialize_json(
+            "llmAsAJudge": capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config._serialize_json(
                 value["llmAsAJudge"]
             )
         }
@@ -54,7 +54,7 @@ def serialize_json(value: EvaluatorConfig) -> dict:
         import capo_bedrock_agentcore_control.types.code_based_evaluator_config
 
         return {
-            "codeBased": capo_bedrock_agentcore_control.types.code_based_evaluator_config.serialize_json(
+            "codeBased": capo_bedrock_agentcore_control.types.code_based_evaluator_config._serialize_json(
                 value["codeBased"]
             )
         }
@@ -62,7 +62,7 @@ def serialize_json(value: EvaluatorConfig) -> dict:
         import capo_bedrock_agentcore_control.types.derived_evaluator_config
 
         return {
-            "derived": capo_bedrock_agentcore_control.types.derived_evaluator_config.serialize_json(
+            "derived": capo_bedrock_agentcore_control.types.derived_evaluator_config._serialize_json(
                 value["derived"]
             )
         }
@@ -70,12 +70,12 @@ def serialize_json(value: EvaluatorConfig) -> dict:
         raise SerializationError("EvaluatorConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluatorConfig:
+def _deserialize_json(data: dict) -> EvaluatorConfig:
     if data.get("llmAsAJudge") is not None:
         import capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config
 
         return {
-            "llmAsAJudge": capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config.deserialize_json(
+            "llmAsAJudge": capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config._deserialize_json(
                 data["llmAsAJudge"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> EvaluatorConfig:
         import capo_bedrock_agentcore_control.types.code_based_evaluator_config
 
         return {
-            "codeBased": capo_bedrock_agentcore_control.types.code_based_evaluator_config.deserialize_json(
+            "codeBased": capo_bedrock_agentcore_control.types.code_based_evaluator_config._deserialize_json(
                 data["codeBased"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> EvaluatorConfig:
         import capo_bedrock_agentcore_control.types.derived_evaluator_config
 
         return {
-            "derived": capo_bedrock_agentcore_control.types.derived_evaluator_config.deserialize_json(
+            "derived": capo_bedrock_agentcore_control.types.derived_evaluator_config._deserialize_json(
                 data["derived"]
             )
         }
@@ -104,13 +104,13 @@ def deserialize_json(data: dict) -> EvaluatorConfig:
         raise DeserializationError("EvaluatorConfig: no recognized variant key")
 
 
-def redact_sensitive(value: EvaluatorConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluatorConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "llmAsAJudge" in value:
         import capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config
 
         out["llmAsAJudge"] = (
-            capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.llm_as_a_judge_evaluator_config._redact_sensitive(
                 value["llmAsAJudge"]
             )
         )

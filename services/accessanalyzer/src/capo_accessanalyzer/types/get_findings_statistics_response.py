@@ -19,20 +19,20 @@ class GetFindingsStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsStatisticsResponse:
+def _deserialize_json(data: dict) -> GetFindingsStatisticsResponse:
     out: GetFindingsStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingsStatistics") is not None:
         import capo_accessanalyzer.types.findings_statistics_list
 
         out["findings_statistics"] = (
-            capo_accessanalyzer.types.findings_statistics_list.deserialize_json(
+            capo_accessanalyzer.types.findings_statistics_list._deserialize_json(
                 data["findingsStatistics"]
             )
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["last_updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

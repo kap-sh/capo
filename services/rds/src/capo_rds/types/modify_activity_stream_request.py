@@ -19,7 +19,7 @@ class ModifyActivityStreamRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyActivityStreamRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,6 +28,6 @@ def serialize_query(
     if "audit_policy_state" in value:
         import capo_rds.types.audit_policy_state
 
-        capo_rds.types.audit_policy_state.serialize_query(
+        capo_rds.types.audit_policy_state._serialize_query(
             value["audit_policy_state"], pairs, f"{key_prefix}AuditPolicyState"
         )

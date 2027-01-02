@@ -24,7 +24,7 @@ class AssociateInstanceEventWindowRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AssociateInstanceEventWindowRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,6 +42,6 @@ def serialize_ec2_query(
     if "association_target" in value:
         import capo_ec2.types.instance_event_window_association_request
 
-        capo_ec2.types.instance_event_window_association_request.serialize_ec2_query(
+        capo_ec2.types.instance_event_window_association_request._serialize_ec2_query(
             value["association_target"], pairs, f"{key_prefix}AssociationTarget"
         )

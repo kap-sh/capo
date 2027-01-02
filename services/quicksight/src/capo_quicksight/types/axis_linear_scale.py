@@ -17,7 +17,7 @@ class AxisLinearScale(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisLinearScale) -> dict:
+def _serialize_json(value: AxisLinearScale) -> dict:
     out: dict = {}
     if "step_count" in value:
         out["StepCount"] = value["step_count"]
@@ -34,7 +34,7 @@ def serialize_json(value: AxisLinearScale) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AxisLinearScale:
+def _deserialize_json(data: dict) -> AxisLinearScale:
     out: AxisLinearScale = {}  # type: ignore[typeddict-item]
     if data.get("StepCount") is not None:
         out["step_count"] = data["StepCount"]

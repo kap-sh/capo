@@ -12,9 +12,9 @@ ConfigurableAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableAction) -> str:
+def _serialize_json(value: ConfigurableAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfigurableAction:
+def _deserialize_json(data: str) -> ConfigurableAction:
     return cast(ConfigurableAction, data)

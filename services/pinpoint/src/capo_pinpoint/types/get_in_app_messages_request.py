@@ -16,6 +16,6 @@ class GetInAppMessagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInAppMessagesRequest) -> dict:
+def _serialize_json(value: GetInAppMessagesRequest) -> dict:
     out: dict = {}
     return out

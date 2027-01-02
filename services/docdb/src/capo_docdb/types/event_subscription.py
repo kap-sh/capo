@@ -39,7 +39,7 @@ class EventSubscription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventSubscription:
+def _deserialize_query(el: Element) -> EventSubscription:
     out: EventSubscription = {}  # type: ignore[typeddict-item]
     child_customer_aws_id = el.find("CustomerAwsId")
     if child_customer_aws_id is not None:
@@ -65,7 +65,7 @@ def deserialize_query(el: Element) -> EventSubscription:
     if child_source_ids_list is not None:
         import capo_docdb.types.source_ids_list
 
-        out["source_ids_list"] = capo_docdb.types.source_ids_list.deserialize_query(
+        out["source_ids_list"] = capo_docdb.types.source_ids_list._deserialize_query(
             child_source_ids_list
         )
     child_event_categories_list = el.find("EventCategoriesList")
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> EventSubscription:
         import capo_docdb.types.event_categories_list
 
         out["event_categories_list"] = (
-            capo_docdb.types.event_categories_list.deserialize_query(
+            capo_docdb.types.event_categories_list._deserialize_query(
                 child_event_categories_list
             )
         )

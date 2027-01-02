@@ -25,7 +25,7 @@ class EvaluationFailedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EvaluationFailedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> EvaluationFailedEventDetails:
     out: EvaluationFailedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         out["error"] = data["error"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluationFailedEventDetails:
     return out
 
 
-def redact_sensitive(value: EvaluationFailedEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationFailedEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

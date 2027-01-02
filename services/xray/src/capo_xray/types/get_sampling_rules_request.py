@@ -14,7 +14,7 @@ class GetSamplingRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSamplingRulesRequest) -> dict:
+def _serialize_json(value: GetSamplingRulesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

@@ -21,7 +21,7 @@ class ModelPackageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelPackageConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelPackageConfig) -> dict:
     out: dict = {}
     out["ModelPackageGroupArn"] = value["model_package_group_arn"]
     if "source_model_package_arn" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ModelPackageConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageConfig:
     out: ModelPackageConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupArn") is not None:
         out["model_package_group_arn"] = data["ModelPackageGroupArn"]

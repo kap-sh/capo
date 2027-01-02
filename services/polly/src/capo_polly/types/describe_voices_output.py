@@ -17,21 +17,21 @@ class DescribeVoicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeVoicesOutput:
+def _deserialize_json(data: dict) -> DescribeVoicesOutput:
     out: DescribeVoicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Voices") is not None:
         import capo_polly.types.voice_list
 
-        out["voices"] = capo_polly.types.voice_list.deserialize_json(data["Voices"])
+        out["voices"] = capo_polly.types.voice_list._deserialize_json(data["Voices"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: DescribeVoicesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeVoicesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voices" in value:
         import capo_polly.types.voice_list
 
-        out["voices"] = capo_polly.types.voice_list.redact_sensitive(value["voices"])
+        out["voices"] = capo_polly.types.voice_list._redact_sensitive(value["voices"])
     return out

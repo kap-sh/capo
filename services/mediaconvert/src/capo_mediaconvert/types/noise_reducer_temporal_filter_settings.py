@@ -36,7 +36,7 @@ class NoiseReducerTemporalFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseReducerTemporalFilterSettings) -> dict:
+def _serialize_json(value: NoiseReducerTemporalFilterSettings) -> dict:
     out: dict = {}
     if "aggressive_mode" in value:
         out["aggressiveMode"] = value["aggressive_mode"]
@@ -44,7 +44,7 @@ def serialize_json(value: NoiseReducerTemporalFilterSettings) -> dict:
         import capo_mediaconvert.types.noise_filter_post_temporal_sharpening
 
         out["postTemporalSharpening"] = (
-            capo_mediaconvert.types.noise_filter_post_temporal_sharpening.serialize_json(
+            capo_mediaconvert.types.noise_filter_post_temporal_sharpening._serialize_json(
                 value["post_temporal_sharpening"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: NoiseReducerTemporalFilterSettings) -> dict:
         import capo_mediaconvert.types.noise_filter_post_temporal_sharpening_strength
 
         out["postTemporalSharpeningStrength"] = (
-            capo_mediaconvert.types.noise_filter_post_temporal_sharpening_strength.serialize_json(
+            capo_mediaconvert.types.noise_filter_post_temporal_sharpening_strength._serialize_json(
                 value["post_temporal_sharpening_strength"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: NoiseReducerTemporalFilterSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NoiseReducerTemporalFilterSettings:
+def _deserialize_json(data: dict) -> NoiseReducerTemporalFilterSettings:
     out: NoiseReducerTemporalFilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("aggressiveMode") is not None:
         out["aggressive_mode"] = data["aggressiveMode"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> NoiseReducerTemporalFilterSettings:
         import capo_mediaconvert.types.noise_filter_post_temporal_sharpening
 
         out["post_temporal_sharpening"] = (
-            capo_mediaconvert.types.noise_filter_post_temporal_sharpening.deserialize_json(
+            capo_mediaconvert.types.noise_filter_post_temporal_sharpening._deserialize_json(
                 data["postTemporalSharpening"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> NoiseReducerTemporalFilterSettings:
         import capo_mediaconvert.types.noise_filter_post_temporal_sharpening_strength
 
         out["post_temporal_sharpening_strength"] = (
-            capo_mediaconvert.types.noise_filter_post_temporal_sharpening_strength.deserialize_json(
+            capo_mediaconvert.types.noise_filter_post_temporal_sharpening_strength._deserialize_json(
                 data["postTemporalSharpeningStrength"]
             )
         )

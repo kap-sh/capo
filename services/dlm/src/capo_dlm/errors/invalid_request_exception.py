@@ -25,7 +25,7 @@ class InvalidRequestException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidRequestException_:
+def _deserialize_json(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> InvalidRequestException_:
     if data.get("RequiredParameters") is not None:
         import capo_dlm.types.parameter_list
 
-        out["required_parameters"] = capo_dlm.types.parameter_list.deserialize_json(
+        out["required_parameters"] = capo_dlm.types.parameter_list._deserialize_json(
             data["RequiredParameters"]
         )
     if data.get("MutuallyExclusiveParameters") is not None:
         import capo_dlm.types.parameter_list
 
         out["mutually_exclusive_parameters"] = (
-            capo_dlm.types.parameter_list.deserialize_json(
+            capo_dlm.types.parameter_list._deserialize_json(
                 data["MutuallyExclusiveParameters"]
             )
         )
@@ -71,7 +71,7 @@ class InvalidRequestException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidRequestException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

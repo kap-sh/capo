@@ -50,91 +50,91 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_neptunedata.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_neptunedata.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "CancelledByMaintenanceException":
-            raise capo_neptunedata.errors.cancelled_by_maintenance_exception.CancelledByMaintenanceException.from_json(
+            raise capo_neptunedata.errors.cancelled_by_maintenance_exception.CancelledByMaintenanceException._from_json(
                 data, message, response=response
             )
         case "CancelledByUserException":
-            raise capo_neptunedata.errors.cancelled_by_user_exception.CancelledByUserException.from_json(
+            raise capo_neptunedata.errors.cancelled_by_user_exception.CancelledByUserException._from_json(
                 data, message, response=response
             )
         case "ClientTimeoutException":
-            raise capo_neptunedata.errors.client_timeout_exception.ClientTimeoutException.from_json(
+            raise capo_neptunedata.errors.client_timeout_exception.ClientTimeoutException._from_json(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_neptunedata.errors.concurrent_modification_exception.ConcurrentModificationException.from_json(
+            raise capo_neptunedata.errors.concurrent_modification_exception.ConcurrentModificationException._from_json(
                 data, message, response=response
             )
         case "ConstraintViolationException":
-            raise capo_neptunedata.errors.constraint_violation_exception.ConstraintViolationException.from_json(
+            raise capo_neptunedata.errors.constraint_violation_exception.ConstraintViolationException._from_json(
                 data, message, response=response
             )
         case "FailureByQueryException":
-            raise capo_neptunedata.errors.failure_by_query_exception.FailureByQueryException.from_json(
+            raise capo_neptunedata.errors.failure_by_query_exception.FailureByQueryException._from_json(
                 data, message, response=response
             )
         case "IllegalArgumentException":
-            raise capo_neptunedata.errors.illegal_argument_exception.IllegalArgumentException.from_json(
+            raise capo_neptunedata.errors.illegal_argument_exception.IllegalArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_neptunedata.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_neptunedata.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidNumericDataException":
-            raise capo_neptunedata.errors.invalid_numeric_data_exception.InvalidNumericDataException.from_json(
+            raise capo_neptunedata.errors.invalid_numeric_data_exception.InvalidNumericDataException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_neptunedata.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_neptunedata.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "MalformedQueryException":
-            raise capo_neptunedata.errors.malformed_query_exception.MalformedQueryException.from_json(
+            raise capo_neptunedata.errors.malformed_query_exception.MalformedQueryException._from_json(
                 data, message, response=response
             )
         case "MemoryLimitExceededException":
-            raise capo_neptunedata.errors.memory_limit_exceeded_exception.MemoryLimitExceededException.from_json(
+            raise capo_neptunedata.errors.memory_limit_exceeded_exception.MemoryLimitExceededException._from_json(
                 data, message, response=response
             )
         case "MissingParameterException":
-            raise capo_neptunedata.errors.missing_parameter_exception.MissingParameterException.from_json(
+            raise capo_neptunedata.errors.missing_parameter_exception.MissingParameterException._from_json(
                 data, message, response=response
             )
         case "ParsingException":
-            raise capo_neptunedata.errors.parsing_exception.ParsingException.from_json(
+            raise capo_neptunedata.errors.parsing_exception.ParsingException._from_json(
                 data, message, response=response
             )
         case "PreconditionsFailedException":
-            raise capo_neptunedata.errors.preconditions_failed_exception.PreconditionsFailedException.from_json(
+            raise capo_neptunedata.errors.preconditions_failed_exception.PreconditionsFailedException._from_json(
                 data, message, response=response
             )
         case "QueryLimitExceededException":
-            raise capo_neptunedata.errors.query_limit_exceeded_exception.QueryLimitExceededException.from_json(
+            raise capo_neptunedata.errors.query_limit_exceeded_exception.QueryLimitExceededException._from_json(
                 data, message, response=response
             )
         case "QueryLimitException":
-            raise capo_neptunedata.errors.query_limit_exception.QueryLimitException.from_json(
+            raise capo_neptunedata.errors.query_limit_exception.QueryLimitException._from_json(
                 data, message, response=response
             )
         case "QueryTooLargeException":
-            raise capo_neptunedata.errors.query_too_large_exception.QueryTooLargeException.from_json(
+            raise capo_neptunedata.errors.query_too_large_exception.QueryTooLargeException._from_json(
                 data, message, response=response
             )
         case "TimeLimitExceededException":
-            raise capo_neptunedata.errors.time_limit_exceeded_exception.TimeLimitExceededException.from_json(
+            raise capo_neptunedata.errors.time_limit_exceeded_exception.TimeLimitExceededException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_neptunedata.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_neptunedata.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_neptunedata.errors.unsupported_operation_exception.UnsupportedOperationException.from_json(
+            raise capo_neptunedata.errors.unsupported_operation_exception.UnsupportedOperationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -146,7 +146,7 @@ def handle_response(
 ) -> (
     capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput
 ):
-    out: capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput = capo_neptunedata.types.execute_open_cypher_query_output.deserialize_json(
+    out: capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput = capo_neptunedata.types.execute_open_cypher_query_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -157,7 +157,7 @@ async def async_handle_response(
 ) -> (
     capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput
 ):
-    out: capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput = capo_neptunedata.types.execute_open_cypher_query_output.deserialize_json(
+    out: capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput = capo_neptunedata.types.execute_open_cypher_query_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -207,7 +207,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_neptunedata.types.execute_open_cypher_query_input.serialize_json(input_),
+        capo_neptunedata.types.execute_open_cypher_query_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

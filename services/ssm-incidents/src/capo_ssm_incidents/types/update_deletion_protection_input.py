@@ -19,7 +19,7 @@ class UpdateDeletionProtectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeletionProtectionInput) -> dict:
+def _serialize_json(value: UpdateDeletionProtectionInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     out["deletionProtected"] = value["deletion_protected"]

@@ -17,7 +17,7 @@ class GetJobUpgradeAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobUpgradeAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetJobUpgradeAnalysisRequest) -> dict:
     out: dict = {}
     out["analysisId"] = value["analysis_id"]
     out["jobName"] = value["job_name"]

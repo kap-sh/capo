@@ -17,12 +17,12 @@ class AmazonQSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AmazonQSettings) -> dict:
+def _serialize_aws_json_1_1(value: AmazonQSettings) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_sagemaker.types.feature_status
 
-        out["Status"] = capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "q_profile_arn" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: AmazonQSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AmazonQSettings:
+def _deserialize_aws_json_1_1(data: dict) -> AmazonQSettings:
     out: AmazonQSettings = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.feature_status
 
-        out["status"] = capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("QProfileArn") is not None:

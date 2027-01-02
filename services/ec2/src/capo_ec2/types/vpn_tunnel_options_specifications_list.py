@@ -11,7 +11,7 @@ VpnTunnelOptionsSpecificationsList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VpnTunnelOptionsSpecificationsList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,15 +19,15 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.vpn_tunnel_options_specification
 
-        capo_ec2.types.vpn_tunnel_options_specification.serialize_ec2_query(
+        capo_ec2.types.vpn_tunnel_options_specification._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def redact_sensitive(value: VpnTunnelOptionsSpecificationsList) -> list[Any]:
+def _redact_sensitive(value: VpnTunnelOptionsSpecificationsList) -> list[Any]:
     import capo_ec2.types.vpn_tunnel_options_specification
 
     return [
-        capo_ec2.types.vpn_tunnel_options_specification.redact_sensitive(item)
+        capo_ec2.types.vpn_tunnel_options_specification._redact_sensitive(item)
         for item in value
     ]

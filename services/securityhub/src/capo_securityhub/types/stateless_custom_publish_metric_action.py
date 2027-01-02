@@ -16,26 +16,26 @@ class StatelessCustomPublishMetricAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatelessCustomPublishMetricAction) -> dict:
+def _serialize_json(value: StatelessCustomPublishMetricAction) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_securityhub.types.stateless_custom_publish_metric_action_dimensions_list
 
         out["Dimensions"] = (
-            capo_securityhub.types.stateless_custom_publish_metric_action_dimensions_list.serialize_json(
+            capo_securityhub.types.stateless_custom_publish_metric_action_dimensions_list._serialize_json(
                 value["dimensions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StatelessCustomPublishMetricAction:
+def _deserialize_json(data: dict) -> StatelessCustomPublishMetricAction:
     out: StatelessCustomPublishMetricAction = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_securityhub.types.stateless_custom_publish_metric_action_dimensions_list
 
         out["dimensions"] = (
-            capo_securityhub.types.stateless_custom_publish_metric_action_dimensions_list.deserialize_json(
+            capo_securityhub.types.stateless_custom_publish_metric_action_dimensions_list._deserialize_json(
                 data["Dimensions"]
             )
         )

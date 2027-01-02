@@ -80,7 +80,7 @@ class GenerateQueryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.generate_query_request
 
-            return capo_bedrock_agent_runtime.types.generate_query_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.generate_query_request._redact_sensitive(
                 input_
             )
 
@@ -89,11 +89,11 @@ class GenerateQueryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.generate_query_response
 
-            return capo_bedrock_agent_runtime.types.generate_query_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.generate_query_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateQuery",
@@ -167,7 +167,7 @@ class AsyncGenerateQueryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.generate_query_request
 
-            return capo_bedrock_agent_runtime.types.generate_query_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.generate_query_request._redact_sensitive(
                 input_
             )
 
@@ -176,11 +176,11 @@ class AsyncGenerateQueryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.generate_query_response
 
-            return capo_bedrock_agent_runtime.types.generate_query_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.generate_query_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateQuery",

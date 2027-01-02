@@ -16,25 +16,25 @@ class NetworkAclCommonPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkAclCommonPolicy) -> dict:
+def _serialize_aws_json_1_1(value: NetworkAclCommonPolicy) -> dict:
     out: dict = {}
     import capo_fms.types.network_acl_entry_set
 
     out["NetworkAclEntrySet"] = (
-        capo_fms.types.network_acl_entry_set.serialize_aws_json_1_1(
+        capo_fms.types.network_acl_entry_set._serialize_aws_json_1_1(
             value["network_acl_entry_set"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkAclCommonPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkAclCommonPolicy:
     out: NetworkAclCommonPolicy = {}  # type: ignore[typeddict-item]
     if data.get("NetworkAclEntrySet") is not None:
         import capo_fms.types.network_acl_entry_set
 
         out["network_acl_entry_set"] = (
-            capo_fms.types.network_acl_entry_set.deserialize_aws_json_1_1(
+            capo_fms.types.network_acl_entry_set._deserialize_aws_json_1_1(
                 data["NetworkAclEntrySet"]
             )
         )
@@ -46,23 +46,23 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAclCommonPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkAclCommonPolicy) -> dict:
+def _serialize_cbor(value: NetworkAclCommonPolicy) -> dict:
     out: dict = {}
     import capo_fms.types.network_acl_entry_set
 
-    out["NetworkAclEntrySet"] = capo_fms.types.network_acl_entry_set.serialize_cbor(
+    out["NetworkAclEntrySet"] = capo_fms.types.network_acl_entry_set._serialize_cbor(
         value["network_acl_entry_set"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> NetworkAclCommonPolicy:
+def _deserialize_cbor(data: dict) -> NetworkAclCommonPolicy:
     out: NetworkAclCommonPolicy = {}  # type: ignore[typeddict-item]
     if data.get("NetworkAclEntrySet") is not None:
         import capo_fms.types.network_acl_entry_set
 
         out["network_acl_entry_set"] = (
-            capo_fms.types.network_acl_entry_set.deserialize_cbor(
+            capo_fms.types.network_acl_entry_set._deserialize_cbor(
                 data["NetworkAclEntrySet"]
             )
         )

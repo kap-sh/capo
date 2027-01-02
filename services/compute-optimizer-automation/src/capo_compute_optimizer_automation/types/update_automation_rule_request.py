@@ -54,7 +54,7 @@ class UpdateAutomationRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
     out: dict = {}
     out["ruleArn"] = value["rule_arn"]
     out["ruleRevision"] = value["rule_revision"]
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.rule_type
 
         out["ruleType"] = (
-            capo_compute_optimizer_automation.types.rule_type.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_type._serialize_aws_json_1_0(
                 value["rule_type"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration
 
         out["organizationConfiguration"] = (
-            capo_compute_optimizer_automation.types.organization_configuration.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration._serialize_aws_json_1_0(
                 value["organization_configuration"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.recommended_action_type_list
 
         out["recommendedActionTypes"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action_type_list._serialize_aws_json_1_0(
                 value["recommended_action_types"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.criteria
 
         out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.criteria._serialize_aws_json_1_0(
                 value["criteria"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.schedule
 
         out["schedule"] = (
-            capo_compute_optimizer_automation.types.schedule.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.schedule._serialize_aws_json_1_0(
                 value["schedule"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.rule_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.rule_status.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_0(value: UpdateAutomationRuleRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
+def _serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
     out: dict = {}
     out["ruleArn"] = value["rule_arn"]
     out["ruleRevision"] = value["rule_revision"]
@@ -130,7 +130,7 @@ def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.rule_type
 
         out["ruleType"] = (
-            capo_compute_optimizer_automation.types.rule_type.serialize_cbor(
+            capo_compute_optimizer_automation.types.rule_type._serialize_cbor(
                 value["rule_type"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration
 
         out["organizationConfiguration"] = (
-            capo_compute_optimizer_automation.types.organization_configuration.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration._serialize_cbor(
                 value["organization_configuration"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.recommended_action_type_list
 
         out["recommendedActionTypes"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action_type_list._serialize_cbor(
                 value["recommended_action_types"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.criteria
 
         out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.serialize_cbor(
+            capo_compute_optimizer_automation.types.criteria._serialize_cbor(
                 value["criteria"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.schedule
 
         out["schedule"] = (
-            capo_compute_optimizer_automation.types.schedule.serialize_cbor(
+            capo_compute_optimizer_automation.types.schedule._serialize_cbor(
                 value["schedule"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_cbor(value: UpdateAutomationRuleRequest) -> dict:
         import capo_compute_optimizer_automation.types.rule_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.rule_status.serialize_cbor(
+            capo_compute_optimizer_automation.types.rule_status._serialize_cbor(
                 value["status"]
             )
         )

@@ -16,12 +16,12 @@ class RoutingCriteriaInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteriaInput) -> dict:
+def _serialize_json(value: RoutingCriteriaInput) -> dict:
     out: dict = {}
     if "steps" in value:
         import capo_connect.types.routing_criteria_input_steps
 
-        out["Steps"] = capo_connect.types.routing_criteria_input_steps.serialize_json(
+        out["Steps"] = capo_connect.types.routing_criteria_input_steps._serialize_json(
             value["steps"]
         )
     return out

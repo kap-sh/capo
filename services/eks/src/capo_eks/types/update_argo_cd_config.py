@@ -21,19 +21,19 @@ class UpdateArgoCdConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateArgoCdConfig) -> dict:
+def _serialize_json(value: UpdateArgoCdConfig) -> dict:
     out: dict = {}
     if "rbac_role_mappings" in value:
         import capo_eks.types.update_role_mappings
 
-        out["rbacRoleMappings"] = capo_eks.types.update_role_mappings.serialize_json(
+        out["rbacRoleMappings"] = capo_eks.types.update_role_mappings._serialize_json(
             value["rbac_role_mappings"]
         )
     if "network_access" in value:
         import capo_eks.types.argo_cd_network_access_config_request
 
         out["networkAccess"] = (
-            capo_eks.types.argo_cd_network_access_config_request.serialize_json(
+            capo_eks.types.argo_cd_network_access_config_request._serialize_json(
                 value["network_access"]
             )
         )

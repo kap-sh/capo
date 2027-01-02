@@ -131,7 +131,7 @@ class AsyncFreeTierClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncFreeTierClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -208,7 +208,7 @@ class AsyncFreeTierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountActivity")
         )
         input_: capo_freetier.types.get_account_activity_request.GetAccountActivityRequest = {
@@ -271,7 +271,7 @@ class AsyncFreeTierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountPlanState")
         )
         input_: capo_freetier.types.get_account_plan_state_request.GetAccountPlanStateRequest = {}
@@ -323,7 +323,7 @@ class AsyncFreeTierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFreeTierUsage")
         )
         input_: capo_freetier.types.get_free_tier_usage_request.GetFreeTierUsageRequest = {}
@@ -418,7 +418,7 @@ class AsyncFreeTierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountActivities")
         )
         input_: capo_freetier.types.list_account_activities_request.ListAccountActivitiesRequest = {}
@@ -526,7 +526,7 @@ class AsyncFreeTierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeAccountPlan")
         )
         input_: capo_freetier.types.upgrade_account_plan_request.UpgradeAccountPlanRequest = {

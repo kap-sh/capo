@@ -10,9 +10,9 @@ RecommendationItemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationItemType) -> str:
+def _serialize_json(value: RecommendationItemType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecommendationItemType:
+def _deserialize_json(data: str) -> RecommendationItemType:
     return cast(RecommendationItemType, data)

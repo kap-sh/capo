@@ -26,7 +26,7 @@ class DescribeFirewallPolicyV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFirewallPolicyV2Request) -> dict:
+def _serialize_aws_json_1_0(value: DescribeFirewallPolicyV2Request) -> dict:
     out: dict = {}
     if "firewall_policy_v2_arn" in value:
         out["FirewallPolicyV2Arn"] = value["firewall_policy_v2_arn"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: DescribeFirewallPolicyV2Request) -> dict:
         import capo_network_firewall.types.rule_output_format
 
         out["RuleOutputFormat"] = (
-            capo_network_firewall.types.rule_output_format.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_output_format._serialize_aws_json_1_0(
                 value["rule_output_format"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: DescribeFirewallPolicyV2Request) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFirewallPolicyV2Request) -> dict:
+def _serialize_cbor(value: DescribeFirewallPolicyV2Request) -> dict:
     out: dict = {}
     if "firewall_policy_v2_arn" in value:
         out["FirewallPolicyV2Arn"] = value["firewall_policy_v2_arn"]
@@ -54,7 +54,7 @@ def serialize_cbor(value: DescribeFirewallPolicyV2Request) -> dict:
         import capo_network_firewall.types.rule_output_format
 
         out["RuleOutputFormat"] = (
-            capo_network_firewall.types.rule_output_format.serialize_cbor(
+            capo_network_firewall.types.rule_output_format._serialize_cbor(
                 value["rule_output_format"]
             )
         )

@@ -55,7 +55,7 @@ class Operation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Operation:
+def _deserialize_json(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("Type") is not None:
         import capo_lambda.types.operation_type
 
-        out["type"] = capo_lambda.types.operation_type.deserialize_json(data["Type"])
+        out["type"] = capo_lambda.types.operation_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -78,8 +78,10 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("StartTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["start_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
-            data["StartTimestamp"]
+        out["start_timestamp"] = (
+            capo_lambda.types.execution_timestamp._deserialize_json(
+                data["StartTimestamp"]
+            )
         )
     else:
         import datetime
@@ -90,13 +92,13 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("EndTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["end_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
+        out["end_timestamp"] = capo_lambda.types.execution_timestamp._deserialize_json(
             data["EndTimestamp"]
         )
     if data.get("Status") is not None:
         import capo_lambda.types.operation_status
 
-        out["status"] = capo_lambda.types.operation_status.deserialize_json(
+        out["status"] = capo_lambda.types.operation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -108,75 +110,79 @@ def deserialize_json(data: dict) -> Operation:
     if data.get("ExecutionDetails") is not None:
         import capo_lambda.types.execution_details
 
-        out["execution_details"] = capo_lambda.types.execution_details.deserialize_json(
-            data["ExecutionDetails"]
+        out["execution_details"] = (
+            capo_lambda.types.execution_details._deserialize_json(
+                data["ExecutionDetails"]
+            )
         )
     if data.get("ContextDetails") is not None:
         import capo_lambda.types.context_details
 
-        out["context_details"] = capo_lambda.types.context_details.deserialize_json(
+        out["context_details"] = capo_lambda.types.context_details._deserialize_json(
             data["ContextDetails"]
         )
     if data.get("StepDetails") is not None:
         import capo_lambda.types.step_details
 
-        out["step_details"] = capo_lambda.types.step_details.deserialize_json(
+        out["step_details"] = capo_lambda.types.step_details._deserialize_json(
             data["StepDetails"]
         )
     if data.get("WaitDetails") is not None:
         import capo_lambda.types.wait_details
 
-        out["wait_details"] = capo_lambda.types.wait_details.deserialize_json(
+        out["wait_details"] = capo_lambda.types.wait_details._deserialize_json(
             data["WaitDetails"]
         )
     if data.get("CallbackDetails") is not None:
         import capo_lambda.types.callback_details
 
-        out["callback_details"] = capo_lambda.types.callback_details.deserialize_json(
+        out["callback_details"] = capo_lambda.types.callback_details._deserialize_json(
             data["CallbackDetails"]
         )
     if data.get("ChainedInvokeDetails") is not None:
         import capo_lambda.types.chained_invoke_details
 
         out["chained_invoke_details"] = (
-            capo_lambda.types.chained_invoke_details.deserialize_json(
+            capo_lambda.types.chained_invoke_details._deserialize_json(
                 data["ChainedInvokeDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Operation) -> dict[str, Any]:
+def _redact_sensitive(value: Operation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "execution_details" in value:
         import capo_lambda.types.execution_details
 
-        out["execution_details"] = capo_lambda.types.execution_details.redact_sensitive(
-            value["execution_details"]
+        out["execution_details"] = (
+            capo_lambda.types.execution_details._redact_sensitive(
+                value["execution_details"]
+            )
         )
     if "context_details" in value:
         import capo_lambda.types.context_details
 
-        out["context_details"] = capo_lambda.types.context_details.redact_sensitive(
+        out["context_details"] = capo_lambda.types.context_details._redact_sensitive(
             value["context_details"]
         )
     if "step_details" in value:
         import capo_lambda.types.step_details
 
-        out["step_details"] = capo_lambda.types.step_details.redact_sensitive(
+        out["step_details"] = capo_lambda.types.step_details._redact_sensitive(
             value["step_details"]
         )
     if "callback_details" in value:
         import capo_lambda.types.callback_details
 
-        out["callback_details"] = capo_lambda.types.callback_details.redact_sensitive(
+        out["callback_details"] = capo_lambda.types.callback_details._redact_sensitive(
             value["callback_details"]
         )
     if "chained_invoke_details" in value:
         import capo_lambda.types.chained_invoke_details
 
         out["chained_invoke_details"] = (
-            capo_lambda.types.chained_invoke_details.redact_sensitive(
+            capo_lambda.types.chained_invoke_details._redact_sensitive(
                 value["chained_invoke_details"]
             )
         )

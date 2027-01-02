@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchPublicKey":
-            raise capo_cloudfront.errors.no_such_public_key.NoSuchPublicKey.from_xml(
+            raise capo_cloudfront.errors.no_such_public_key.NoSuchPublicKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.get_public_key_result.GetPublicKeyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["public_key"] = capo_cloudfront.types.public_key.deserialize_xml(
+        out["public_key"] = capo_cloudfront.types.public_key._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -76,7 +76,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.get_public_key_result.GetPublicKeyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["public_key"] = capo_cloudfront.types.public_key.deserialize_xml(
+        out["public_key"] = capo_cloudfront.types.public_key._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:

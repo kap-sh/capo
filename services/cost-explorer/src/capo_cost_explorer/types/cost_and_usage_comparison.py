@@ -20,13 +20,13 @@ class CostAndUsageComparison(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostAndUsageComparison:
+def _deserialize_aws_json_1_1(data: dict) -> CostAndUsageComparison:
     out: CostAndUsageComparison = {}  # type: ignore[typeddict-item]
     if data.get("CostAndUsageSelector") is not None:
         import capo_cost_explorer.types.expression
 
         out["cost_and_usage_selector"] = (
-            capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.expression._deserialize_aws_json_1_1(
                 data["CostAndUsageSelector"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostAndUsageComparison:
         import capo_cost_explorer.types.comparison_metrics
 
         out["metrics"] = (
-            capo_cost_explorer.types.comparison_metrics.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.comparison_metrics._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )

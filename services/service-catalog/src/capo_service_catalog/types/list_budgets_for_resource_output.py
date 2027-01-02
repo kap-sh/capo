@@ -17,12 +17,12 @@ class ListBudgetsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBudgetsForResourceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListBudgetsForResourceOutput:
     out: ListBudgetsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_aws_json_1_1(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_aws_json_1_1(
             data["Budgets"]
         )
     if data.get("NextPageToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListBudgetsForResourceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListBudgetsForResourceOutput:
+def _deserialize_cbor(data: dict) -> ListBudgetsForResourceOutput:
     out: ListBudgetsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_cbor(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_cbor(
             data["Budgets"]
         )
     if data.get("NextPageToken") is not None:

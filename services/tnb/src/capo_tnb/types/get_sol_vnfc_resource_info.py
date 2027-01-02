@@ -16,13 +16,13 @@ class GetSolVnfcResourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolVnfcResourceInfo:
+def _deserialize_json(data: dict) -> GetSolVnfcResourceInfo:
     out: GetSolVnfcResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:
         import capo_tnb.types.get_sol_vnfc_resource_info_metadata
 
         out["metadata"] = (
-            capo_tnb.types.get_sol_vnfc_resource_info_metadata.deserialize_json(
+            capo_tnb.types.get_sol_vnfc_resource_info_metadata._deserialize_json(
                 data["metadata"]
             )
         )

@@ -13,12 +13,12 @@ TaxExemptionDetailsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaxExemptionDetailsMap:
+def _deserialize_json(data: dict) -> TaxExemptionDetailsMap:
     out: TaxExemptionDetailsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_taxsettings.types.tax_exemption_details
 
-        out[key] = capo_taxsettings.types.tax_exemption_details.deserialize_json(value)
+        out[key] = capo_taxsettings.types.tax_exemption_details._deserialize_json(value)
     return out

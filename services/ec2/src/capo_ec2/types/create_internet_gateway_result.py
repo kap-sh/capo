@@ -16,13 +16,15 @@ class CreateInternetGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateInternetGatewayResult:
+def _deserialize_ec2_query(el: Element) -> CreateInternetGatewayResult:
     out: CreateInternetGatewayResult = {}  # type: ignore[typeddict-item]
     child_internet_gateway = el.find("internetGateway")
     if child_internet_gateway is not None:
         import capo_ec2.types.internet_gateway
 
-        out["internet_gateway"] = capo_ec2.types.internet_gateway.deserialize_ec2_query(
-            child_internet_gateway
+        out["internet_gateway"] = (
+            capo_ec2.types.internet_gateway._deserialize_ec2_query(
+                child_internet_gateway
+            )
         )
     return out

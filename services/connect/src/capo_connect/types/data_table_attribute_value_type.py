@@ -12,9 +12,9 @@ DataTableAttributeValueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableAttributeValueType) -> str:
+def _serialize_json(value: DataTableAttributeValueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataTableAttributeValueType:
+def _deserialize_json(data: str) -> DataTableAttributeValueType:
     return cast(DataTableAttributeValueType, data)

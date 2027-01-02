@@ -28,14 +28,14 @@ class ListConfigurationCheckOperationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationCheckOperationsInput) -> dict:
+def _serialize_json(value: ListConfigurationCheckOperationsInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     if "list_mode" in value:
         import capo_ssm_sap.types.configuration_check_operation_listing_mode
 
         out["ListMode"] = (
-            capo_ssm_sap.types.configuration_check_operation_listing_mode.serialize_json(
+            capo_ssm_sap.types.configuration_check_operation_listing_mode._serialize_json(
                 value["list_mode"]
             )
         )
@@ -46,5 +46,7 @@ def serialize_json(value: ListConfigurationCheckOperationsInput) -> dict:
     if "filters" in value:
         import capo_ssm_sap.types.filter_list
 
-        out["Filters"] = capo_ssm_sap.types.filter_list.serialize_json(value["filters"])
+        out["Filters"] = capo_ssm_sap.types.filter_list._serialize_json(
+            value["filters"]
+        )
     return out

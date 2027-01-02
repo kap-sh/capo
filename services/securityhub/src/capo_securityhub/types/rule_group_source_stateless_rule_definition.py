@@ -21,38 +21,38 @@ class RuleGroupSourceStatelessRuleDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatelessRuleDefinition) -> dict:
+def _serialize_json(value: RuleGroupSourceStatelessRuleDefinition) -> dict:
     out: dict = {}
     if "actions" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Actions"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Actions"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["actions"]
         )
     if "match_attributes" in value:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes
 
         out["MatchAttributes"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes._serialize_json(
                 value["match_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleDefinition:
+def _deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleDefinition:
     out: RuleGroupSourceStatelessRuleDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Actions") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["actions"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["actions"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Actions"]
         )
     if data.get("MatchAttributes") is not None:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes
 
         out["match_attributes"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes._deserialize_json(
                 data["MatchAttributes"]
             )
         )

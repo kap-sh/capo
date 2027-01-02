@@ -14,23 +14,23 @@ class CreateAssessmentFrameworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAssessmentFrameworkResponse:
+def _deserialize_json(data: dict) -> CreateAssessmentFrameworkResponse:
     out: CreateAssessmentFrameworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         import capo_auditmanager.types.framework
 
-        out["framework"] = capo_auditmanager.types.framework.deserialize_json(
+        out["framework"] = capo_auditmanager.types.framework._deserialize_json(
             data["framework"]
         )
     return out
 
 
-def redact_sensitive(value: CreateAssessmentFrameworkResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssessmentFrameworkResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "framework" in value:
         import capo_auditmanager.types.framework
 
-        out["framework"] = capo_auditmanager.types.framework.redact_sensitive(
+        out["framework"] = capo_auditmanager.types.framework._redact_sensitive(
             value["framework"]
         )
     return out

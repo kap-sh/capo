@@ -83,7 +83,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGraphSnapshot")
         )
         input_: capo_neptune_graph.types.create_graph_snapshot_input.CreateGraphSnapshotInput = {
@@ -135,7 +135,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGraphSnapshot")
         )
         input_: capo_neptune_graph.types.delete_graph_snapshot_input.DeleteGraphSnapshotInput = {
@@ -183,7 +183,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGraphSnapshot")
         )
         input_: capo_neptune_graph.types.get_graph_snapshot_input.GetGraphSnapshotInput = {
@@ -241,7 +241,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGraphSnapshots")
         )
         input_: capo_neptune_graph.types.list_graph_snapshots_input.ListGraphSnapshotsInput = {}
@@ -305,7 +305,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGraphSnapshot")
         )
         input_: capo_neptune_graph.types.create_graph_snapshot_input.CreateGraphSnapshotInput = {
@@ -358,7 +358,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGraphSnapshot")
         )
         input_: capo_neptune_graph.types.delete_graph_snapshot_input.DeleteGraphSnapshotInput = {
@@ -407,7 +407,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGraphSnapshot")
         )
         input_: capo_neptune_graph.types.get_graph_snapshot_input.GetGraphSnapshotInput = {
@@ -466,7 +466,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGraphSnapshots")
         )
         input_: capo_neptune_graph.types.list_graph_snapshots_input.ListGraphSnapshotsInput = {}

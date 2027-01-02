@@ -30,7 +30,7 @@ class CreateRestoreAccessBackupVaultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRestoreAccessBackupVaultInput) -> dict:
+def _serialize_json(value: CreateRestoreAccessBackupVaultInput) -> dict:
     out: dict = {}
     out["SourceBackupVaultArn"] = value["source_backup_vault_arn"]
     if "backup_vault_name" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: CreateRestoreAccessBackupVaultInput) -> dict:
     if "backup_vault_tags" in value:
         import capo_backup.types.tags
 
-        out["BackupVaultTags"] = capo_backup.types.tags.serialize_json(
+        out["BackupVaultTags"] = capo_backup.types.tags._serialize_json(
             value["backup_vault_tags"]
         )
     if "creator_request_id" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreateRestoreAccessBackupVaultInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRestoreAccessBackupVaultInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRestoreAccessBackupVaultInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_vault_tags" in value:
         out["backup_vault_tags"] = "*** Sensitive Data Redacted ***"

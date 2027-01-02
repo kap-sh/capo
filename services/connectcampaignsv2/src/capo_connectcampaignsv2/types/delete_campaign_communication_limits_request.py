@@ -15,6 +15,6 @@ class DeleteCampaignCommunicationLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCampaignCommunicationLimitsRequest) -> dict:
+def _serialize_json(value: DeleteCampaignCommunicationLimitsRequest) -> dict:
     out: dict = {}
     return out

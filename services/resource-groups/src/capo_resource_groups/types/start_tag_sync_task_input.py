@@ -28,7 +28,7 @@ class StartTagSyncTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTagSyncTaskInput) -> dict:
+def _serialize_json(value: StartTagSyncTaskInput) -> dict:
     out: dict = {}
     out["Group"] = value["group"]
     if "tag_key" in value:
@@ -38,8 +38,10 @@ def serialize_json(value: StartTagSyncTaskInput) -> dict:
     if "resource_query" in value:
         import capo_resource_groups.types.resource_query
 
-        out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
-            value["resource_query"]
+        out["ResourceQuery"] = (
+            capo_resource_groups.types.resource_query._serialize_json(
+                value["resource_query"]
+            )
         )
     out["RoleArn"] = value["role_arn"]
     return out

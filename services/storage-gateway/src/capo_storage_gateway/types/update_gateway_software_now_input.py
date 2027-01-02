@@ -18,7 +18,7 @@ class UpdateGatewaySoftwareNowInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewaySoftwareNowInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGatewaySoftwareNowInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     if "target_software_version" in value:

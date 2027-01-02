@@ -84,7 +84,7 @@ class MicrosoftSQLServerSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MicrosoftSQLServerSettings) -> dict:
+def _serialize_aws_json_1_1(value: MicrosoftSQLServerSettings) -> dict:
     out: dict = {}
     if "port" in value:
         out["Port"] = value["port"]
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: MicrosoftSQLServerSettings) -> dict:
         import capo_database_migration_service.types.safeguard_policy
 
         out["SafeguardPolicy"] = (
-            capo_database_migration_service.types.safeguard_policy.serialize_aws_json_1_1(
+            capo_database_migration_service.types.safeguard_policy._serialize_aws_json_1_1(
                 value["safeguard_policy"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_1(value: MicrosoftSQLServerSettings) -> dict:
         import capo_database_migration_service.types.tlog_access_mode
 
         out["TlogAccessMode"] = (
-            capo_database_migration_service.types.tlog_access_mode.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tlog_access_mode._serialize_aws_json_1_1(
                 value["tlog_access_mode"]
             )
         )
@@ -136,14 +136,14 @@ def serialize_aws_json_1_1(value: MicrosoftSQLServerSettings) -> dict:
         import capo_database_migration_service.types.sql_server_authentication_method
 
         out["AuthenticationMethod"] = (
-            capo_database_migration_service.types.sql_server_authentication_method.serialize_aws_json_1_1(
+            capo_database_migration_service.types.sql_server_authentication_method._serialize_aws_json_1_1(
                 value["authentication_method"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerSettings:
+def _deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerSettings:
     out: MicrosoftSQLServerSettings = {}  # type: ignore[typeddict-item]
     if data.get("Port") is not None:
         out["port"] = data["Port"]
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerSettings:
         import capo_database_migration_service.types.safeguard_policy
 
         out["safeguard_policy"] = (
-            capo_database_migration_service.types.safeguard_policy.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.safeguard_policy._deserialize_aws_json_1_1(
                 data["SafeguardPolicy"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerSettings:
         import capo_database_migration_service.types.tlog_access_mode
 
         out["tlog_access_mode"] = (
-            capo_database_migration_service.types.tlog_access_mode.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.tlog_access_mode._deserialize_aws_json_1_1(
                 data["TlogAccessMode"]
             )
         )
@@ -195,14 +195,14 @@ def deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerSettings:
         import capo_database_migration_service.types.sql_server_authentication_method
 
         out["authentication_method"] = (
-            capo_database_migration_service.types.sql_server_authentication_method.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.sql_server_authentication_method._deserialize_aws_json_1_1(
                 data["AuthenticationMethod"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MicrosoftSQLServerSettings) -> dict[str, Any]:
+def _redact_sensitive(value: MicrosoftSQLServerSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

@@ -51,7 +51,7 @@ class MatchmakingTicket(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
+def _deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
     out: MatchmakingTicket = {}  # type: ignore[typeddict-item]
     if data.get("TicketId") is not None:
         out["ticket_id"] = data["TicketId"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
         import capo_gamelift.types.matchmaking_configuration_status
 
         out["status"] = (
-            capo_gamelift.types.matchmaking_configuration_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_configuration_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -74,26 +74,26 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
     if data.get("StartTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["start_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["end_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Players") is not None:
         import capo_gamelift.types.player_list
 
-        out["players"] = capo_gamelift.types.player_list.deserialize_aws_json_1_1(
+        out["players"] = capo_gamelift.types.player_list._deserialize_aws_json_1_1(
             data["Players"]
         )
     if data.get("GameSessionConnectionInfo") is not None:
         import capo_gamelift.types.game_session_connection_info
 
         out["game_session_connection_info"] = (
-            capo_gamelift.types.game_session_connection_info.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_connection_info._deserialize_aws_json_1_1(
                 data["GameSessionConnectionInfo"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MatchmakingTicket:
+def _deserialize_cbor(data: dict) -> MatchmakingTicket:
     out: MatchmakingTicket = {}  # type: ignore[typeddict-item]
     if data.get("TicketId") is not None:
         out["ticket_id"] = data["TicketId"]
@@ -115,7 +115,7 @@ def deserialize_cbor(data: dict) -> MatchmakingTicket:
         import capo_gamelift.types.matchmaking_configuration_status
 
         out["status"] = (
-            capo_gamelift.types.matchmaking_configuration_status.deserialize_cbor(
+            capo_gamelift.types.matchmaking_configuration_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -126,26 +126,26 @@ def deserialize_cbor(data: dict) -> MatchmakingTicket:
     if data.get("StartTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["start_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["end_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("Players") is not None:
         import capo_gamelift.types.player_list
 
-        out["players"] = capo_gamelift.types.player_list.deserialize_cbor(
+        out["players"] = capo_gamelift.types.player_list._deserialize_cbor(
             data["Players"]
         )
     if data.get("GameSessionConnectionInfo") is not None:
         import capo_gamelift.types.game_session_connection_info
 
         out["game_session_connection_info"] = (
-            capo_gamelift.types.game_session_connection_info.deserialize_cbor(
+            capo_gamelift.types.game_session_connection_info._deserialize_cbor(
                 data["GameSessionConnectionInfo"]
             )
         )
@@ -154,19 +154,19 @@ def deserialize_cbor(data: dict) -> MatchmakingTicket:
     return out
 
 
-def redact_sensitive(value: MatchmakingTicket) -> dict[str, Any]:
+def _redact_sensitive(value: MatchmakingTicket) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "players" in value:
         import capo_gamelift.types.player_list
 
-        out["players"] = capo_gamelift.types.player_list.redact_sensitive(
+        out["players"] = capo_gamelift.types.player_list._redact_sensitive(
             value["players"]
         )
     if "game_session_connection_info" in value:
         import capo_gamelift.types.game_session_connection_info
 
         out["game_session_connection_info"] = (
-            capo_gamelift.types.game_session_connection_info.redact_sensitive(
+            capo_gamelift.types.game_session_connection_info._redact_sensitive(
                 value["game_session_connection_info"]
             )
         )

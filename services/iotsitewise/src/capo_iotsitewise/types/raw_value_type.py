@@ -12,9 +12,9 @@ RawValueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RawValueType) -> str:
+def _serialize_json(value: RawValueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RawValueType:
+def _deserialize_json(data: str) -> RawValueType:
     return cast(RawValueType, data)

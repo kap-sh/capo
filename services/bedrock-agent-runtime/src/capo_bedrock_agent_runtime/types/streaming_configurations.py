@@ -11,7 +11,7 @@ class StreamingConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingConfigurations) -> dict:
+def _serialize_json(value: StreamingConfigurations) -> dict:
     out: dict = {}
     out["streamFinalResponse"] = value.get("stream_final_response", False)
     if "apply_guardrail_interval" in value:

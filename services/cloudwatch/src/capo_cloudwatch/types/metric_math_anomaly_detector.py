@@ -18,26 +18,26 @@ class MetricMathAnomalyDetector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricMathAnomalyDetector) -> dict:
+def _serialize_aws_json_1_0(value: MetricMathAnomalyDetector) -> dict:
     out: dict = {}
     if "metric_data_queries" in value:
         import capo_cloudwatch.types.metric_data_queries
 
         out["MetricDataQueries"] = (
-            capo_cloudwatch.types.metric_data_queries.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_queries._serialize_aws_json_1_0(
                 value["metric_data_queries"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricMathAnomalyDetector:
+def _deserialize_aws_json_1_0(data: dict) -> MetricMathAnomalyDetector:
     out: MetricMathAnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataQueries") is not None:
         import capo_cloudwatch.types.metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_queries._deserialize_aws_json_1_0(
                 data["MetricDataQueries"]
             )
         )
@@ -45,26 +45,26 @@ def deserialize_aws_json_1_0(data: dict) -> MetricMathAnomalyDetector:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricMathAnomalyDetector, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "metric_data_queries" in value:
         import capo_cloudwatch.types.metric_data_queries
 
-        capo_cloudwatch.types.metric_data_queries.serialize_query(
+        capo_cloudwatch.types.metric_data_queries._serialize_query(
             value["metric_data_queries"], pairs, f"{key_prefix}MetricDataQueries"
         )
 
 
-def deserialize_query(el: Element) -> MetricMathAnomalyDetector:
+def _deserialize_query(el: Element) -> MetricMathAnomalyDetector:
     out: MetricMathAnomalyDetector = {}  # type: ignore[typeddict-item]
     child_metric_data_queries = el.find("MetricDataQueries")
     if child_metric_data_queries is not None:
         import capo_cloudwatch.types.metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_query(
+            capo_cloudwatch.types.metric_data_queries._deserialize_query(
                 child_metric_data_queries
             )
         )
@@ -72,26 +72,26 @@ def deserialize_query(el: Element) -> MetricMathAnomalyDetector:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricMathAnomalyDetector) -> dict:
+def _serialize_cbor(value: MetricMathAnomalyDetector) -> dict:
     out: dict = {}
     if "metric_data_queries" in value:
         import capo_cloudwatch.types.metric_data_queries
 
         out["MetricDataQueries"] = (
-            capo_cloudwatch.types.metric_data_queries.serialize_cbor(
+            capo_cloudwatch.types.metric_data_queries._serialize_cbor(
                 value["metric_data_queries"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> MetricMathAnomalyDetector:
+def _deserialize_cbor(data: dict) -> MetricMathAnomalyDetector:
     out: MetricMathAnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataQueries") is not None:
         import capo_cloudwatch.types.metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_cbor(
+            capo_cloudwatch.types.metric_data_queries._deserialize_cbor(
                 data["MetricDataQueries"]
             )
         )

@@ -19,7 +19,7 @@ DatasetConfig: TypeAlias = DatasetConfigMedicalCodingMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetConfig) -> dict:
+def _serialize_json(value: DatasetConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DatasetConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: DatasetConfig) -> dict:
         import capo_connecthealth.types.medical_coding_dataset_config
 
         return {
-            "medicalCoding": capo_connecthealth.types.medical_coding_dataset_config.serialize_json(
+            "medicalCoding": capo_connecthealth.types.medical_coding_dataset_config._serialize_json(
                 value["medicalCoding"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: DatasetConfig) -> dict:
         raise SerializationError("DatasetConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> DatasetConfig:
+def _deserialize_json(data: dict) -> DatasetConfig:
     if data.get("medicalCoding") is not None:
         import capo_connecthealth.types.medical_coding_dataset_config
 
         return {
-            "medicalCoding": capo_connecthealth.types.medical_coding_dataset_config.deserialize_json(
+            "medicalCoding": capo_connecthealth.types.medical_coding_dataset_config._deserialize_json(
                 data["medicalCoding"]
             )
         }

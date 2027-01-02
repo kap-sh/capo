@@ -11,5 +11,5 @@ SearchAncestorIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAncestorIdList) -> list:
+def _serialize_json(value: SearchAncestorIdList) -> list:
     return list(value)

@@ -11,7 +11,7 @@ class HttpsEndpointTarget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HttpsEndpointTarget) -> dict:
+def _serialize_cbor(value: HttpsEndpointTarget) -> dict:
     out: dict = {}
     if "url" in value:
         out["url"] = value["url"]
@@ -20,7 +20,7 @@ def serialize_cbor(value: HttpsEndpointTarget) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> HttpsEndpointTarget:
+def _deserialize_cbor(data: dict) -> HttpsEndpointTarget:
     out: HttpsEndpointTarget = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

@@ -19,7 +19,7 @@ class DescribeInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstancesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstancesResult:
     out: DescribeInstancesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeInstancesResult:
     if child_reservations is not None:
         import capo_ec2.types.reservation_list
 
-        out["reservations"] = capo_ec2.types.reservation_list.deserialize_ec2_query(
+        out["reservations"] = capo_ec2.types.reservation_list._deserialize_ec2_query(
             child_reservations
         )
     return out

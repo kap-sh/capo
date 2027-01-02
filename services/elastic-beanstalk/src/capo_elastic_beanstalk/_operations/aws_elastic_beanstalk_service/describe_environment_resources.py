@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InsufficientPrivilegesException":
-            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException.from_query(
+            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.environment_resource_descriptions_message.EnvironmentResourceDescriptionsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeEnvironmentResourcesResult")
-    out: capo_elastic_beanstalk.types.environment_resource_descriptions_message.EnvironmentResourceDescriptionsMessage = capo_elastic_beanstalk.types.environment_resource_descriptions_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.environment_resource_descriptions_message.EnvironmentResourceDescriptionsMessage = capo_elastic_beanstalk.types.environment_resource_descriptions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -61,7 +61,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.environment_resource_descriptions_message.EnvironmentResourceDescriptionsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeEnvironmentResourcesResult")
-    out: capo_elastic_beanstalk.types.environment_resource_descriptions_message.EnvironmentResourceDescriptionsMessage = capo_elastic_beanstalk.types.environment_resource_descriptions_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.environment_resource_descriptions_message.EnvironmentResourceDescriptionsMessage = capo_elastic_beanstalk.types.environment_resource_descriptions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeEnvironmentResources"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.describe_environment_resources_message.serialize_query(
+    capo_elastic_beanstalk.types.describe_environment_resources_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

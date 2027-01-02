@@ -31,7 +31,7 @@ class CreateRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRuleRequest) -> dict:
     out: dict = {}
     out["ruleId"] = value["rule_id"]
     out["detectorId"] = value["detector_id"]
@@ -40,26 +40,26 @@ def serialize_aws_json_1_1(value: CreateRuleRequest) -> dict:
     out["expression"] = value["expression"]
     import capo_frauddetector.types.language
 
-    out["language"] = capo_frauddetector.types.language.serialize_aws_json_1_1(
+    out["language"] = capo_frauddetector.types.language._serialize_aws_json_1_1(
         value["language"]
     )
     import capo_frauddetector.types.non_empty_list_of_strings
 
     out["outcomes"] = (
-        capo_frauddetector.types.non_empty_list_of_strings.serialize_aws_json_1_1(
+        capo_frauddetector.types.non_empty_list_of_strings._serialize_aws_json_1_1(
             value["outcomes"]
         )
     )
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateRuleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

@@ -25,7 +25,7 @@ class DataExchangeFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataExchangeFulfillmentOption:
+def _deserialize_json(data: dict) -> DataExchangeFulfillmentOption:
     out: DataExchangeFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:
         out["fulfillment_option_id"] = data["fulfillmentOptionId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DataExchangeFulfillmentOption:
         import capo_marketplace_discovery.types.fulfillment_option_type
 
         out["fulfillment_option_type"] = (
-            capo_marketplace_discovery.types.fulfillment_option_type.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_type._deserialize_json(
                 data["fulfillmentOptionType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> DataExchangeFulfillmentOption:
         import capo_marketplace_discovery.types.data_artifact_list
 
         out["data_artifacts"] = (
-            capo_marketplace_discovery.types.data_artifact_list.deserialize_json(
+            capo_marketplace_discovery.types.data_artifact_list._deserialize_json(
                 data["dataArtifacts"]
             )
         )

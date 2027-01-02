@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iotsitewise.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iotsitewise.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iotsitewise.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iotsitewise.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse:
-    out: capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse = capo_iotsitewise.types.batch_get_asset_property_value_response.deserialize_json(
+    out: capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse = capo_iotsitewise.types.batch_get_asset_property_value_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse:
-    out: capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse = capo_iotsitewise.types.batch_get_asset_property_value_response.deserialize_json(
+    out: capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse = capo_iotsitewise.types.batch_get_asset_property_value_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iotsitewise.types.batch_get_asset_property_value_request.serialize_json(
+        capo_iotsitewise.types.batch_get_asset_property_value_request._serialize_json(
             input_
         ),
         allow_nan=False,

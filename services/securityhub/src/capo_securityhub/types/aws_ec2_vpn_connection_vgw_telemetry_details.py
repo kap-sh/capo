@@ -33,7 +33,7 @@ class AwsEc2VpnConnectionVgwTelemetryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpnConnectionVgwTelemetryDetails) -> dict:
+def _serialize_json(value: AwsEc2VpnConnectionVgwTelemetryDetails) -> dict:
     out: dict = {}
     if "accepted_route_count" in value:
         out["AcceptedRouteCount"] = value["accepted_route_count"]
@@ -50,7 +50,7 @@ def serialize_json(value: AwsEc2VpnConnectionVgwTelemetryDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpnConnectionVgwTelemetryDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpnConnectionVgwTelemetryDetails:
     out: AwsEc2VpnConnectionVgwTelemetryDetails = {}  # type: ignore[typeddict-item]
     if data.get("AcceptedRouteCount") is not None:
         out["accepted_route_count"] = data["AcceptedRouteCount"]

@@ -67,7 +67,7 @@ class DescribePipelineResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePipelineResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePipelineResponse:
     out: DescribePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:
         out["pipeline_arn"] = data["PipelineArn"]
@@ -85,41 +85,41 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineResponse:
         import capo_sagemaker.types.pipeline_status
 
         out["pipeline_status"] = (
-            capo_sagemaker.types.pipeline_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_status._deserialize_aws_json_1_1(
                 data["PipelineStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("LastRunTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["last_run_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["last_run_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["LastRunTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedBy") is not None:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineResponse:
         import capo_sagemaker.types.parallelism_configuration
 
         out["parallelism_configuration"] = (
-            capo_sagemaker.types.parallelism_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.parallelism_configuration._deserialize_aws_json_1_1(
                 data["ParallelismConfiguration"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineResponse:
         import capo_sagemaker.types.pipeline_version_alias_list
 
         out["pipeline_version_aliases"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version_alias_list._deserialize_aws_json_1_1(
                 data["PipelineVersionAliases"]
             )
         )

@@ -25,26 +25,26 @@ class HistogramBinOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistogramBinOptions) -> dict:
+def _serialize_json(value: HistogramBinOptions) -> dict:
     out: dict = {}
     if "selected_bin_type" in value:
         import capo_quicksight.types.histogram_bin_type
 
         out["SelectedBinType"] = (
-            capo_quicksight.types.histogram_bin_type.serialize_json(
+            capo_quicksight.types.histogram_bin_type._serialize_json(
                 value["selected_bin_type"]
             )
         )
     if "bin_count" in value:
         import capo_quicksight.types.bin_count_options
 
-        out["BinCount"] = capo_quicksight.types.bin_count_options.serialize_json(
+        out["BinCount"] = capo_quicksight.types.bin_count_options._serialize_json(
             value["bin_count"]
         )
     if "bin_width" in value:
         import capo_quicksight.types.bin_width_options
 
-        out["BinWidth"] = capo_quicksight.types.bin_width_options.serialize_json(
+        out["BinWidth"] = capo_quicksight.types.bin_width_options._serialize_json(
             value["bin_width"]
         )
     if "start_value" in value:
@@ -60,26 +60,26 @@ def serialize_json(value: HistogramBinOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HistogramBinOptions:
+def _deserialize_json(data: dict) -> HistogramBinOptions:
     out: HistogramBinOptions = {}  # type: ignore[typeddict-item]
     if data.get("SelectedBinType") is not None:
         import capo_quicksight.types.histogram_bin_type
 
         out["selected_bin_type"] = (
-            capo_quicksight.types.histogram_bin_type.deserialize_json(
+            capo_quicksight.types.histogram_bin_type._deserialize_json(
                 data["SelectedBinType"]
             )
         )
     if data.get("BinCount") is not None:
         import capo_quicksight.types.bin_count_options
 
-        out["bin_count"] = capo_quicksight.types.bin_count_options.deserialize_json(
+        out["bin_count"] = capo_quicksight.types.bin_count_options._deserialize_json(
             data["BinCount"]
         )
     if data.get("BinWidth") is not None:
         import capo_quicksight.types.bin_width_options
 
-        out["bin_width"] = capo_quicksight.types.bin_width_options.deserialize_json(
+        out["bin_width"] = capo_quicksight.types.bin_width_options._deserialize_json(
             data["BinWidth"]
         )
     if data.get("StartValue") is not None:

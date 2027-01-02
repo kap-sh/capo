@@ -640,7 +640,7 @@ class AsyncRDSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -722,7 +722,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddDBClusterToDBClusterGroup")
         )
         input_: capo_rds.types.add_db_cluster_to_db_cluster_group_message.AddDBClusterToDBClusterGroupMessage = {
@@ -782,7 +782,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddRoleToDBCluster")
         )
         input_: capo_rds.types.add_role_to_db_cluster_message.AddRoleToDBClusterMessage = {}
@@ -843,7 +843,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddRoleToDBInstance")
         )
         input_: capo_rds.types.add_role_to_db_instance_message.AddRoleToDBInstanceMessage = {}
@@ -902,7 +902,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddSourceIdentifierToSubscription")
         )
         input_: capo_rds.types.add_source_identifier_to_subscription_message.AddSourceIdentifierToSubscriptionMessage = {}
@@ -975,7 +975,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_rds.types.add_tags_to_resource_message.AddTagsToResourceMessage = {}
@@ -1036,7 +1036,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyPendingMaintenanceAction")
         )
         input_: capo_rds.types.apply_pending_maintenance_action_message.ApplyPendingMaintenanceActionMessage = {}
@@ -1103,7 +1103,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeDBSecurityGroupIngress")
         )
         input_: capo_rds.types.authorize_db_security_group_ingress_message.AuthorizeDBSecurityGroupIngressMessage = {}
@@ -1166,7 +1166,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BacktrackDBCluster")
         )
         input_: capo_rds.types.backtrack_db_cluster_message.BacktrackDBClusterMessage = {}
@@ -1229,7 +1229,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDBCapacityReservation")
         )
         input_: capo_rds.types.cancel_db_capacity_reservation_request.CancelDBCapacityReservationRequest = {}
@@ -1282,7 +1282,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelExportTask")
         )
         input_: capo_rds.types.cancel_export_task_message.CancelExportTaskMessage = {}
@@ -1347,7 +1347,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBClusterParameterGroup")
         )
         input_: capo_rds.types.copy_db_cluster_parameter_group_message.CopyDBClusterParameterGroupMessage = {}
@@ -1436,11 +1436,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.copy_db_cluster_snapshot_message
 
-            return capo_rds.types.copy_db_cluster_snapshot_message.redact_sensitive(
+            return capo_rds.types.copy_db_cluster_snapshot_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopyDBClusterSnapshot", redact_input=_redact_input),
         )
@@ -1520,7 +1520,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBParameterGroup")
         )
         input_: capo_rds.types.copy_db_parameter_group_message.CopyDBParameterGroupMessage = {}
@@ -1623,9 +1623,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.copy_db_snapshot_message
 
-            return capo_rds.types.copy_db_snapshot_message.redact_sensitive(input_)
+            return capo_rds.types.copy_db_snapshot_message._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopyDBSnapshot", redact_input=_redact_input),
         )
@@ -1714,9 +1714,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.copy_option_group_result
 
-            return capo_rds.types.copy_option_group_result.redact_sensitive(output)
+            return capo_rds.types.copy_option_group_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopyOptionGroup", redact_output=_redact_output),
         )
@@ -1834,7 +1834,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBlueGreenDeployment")
         )
         input_: capo_rds.types.create_blue_green_deployment_request.CreateBlueGreenDeploymentRequest = {}
@@ -1934,7 +1934,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBranch")
         )
         input_: capo_rds.types.create_branch_message.CreateBranchMessage = {
@@ -2028,7 +2028,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomDBEngineVersion")
         )
         input_: capo_rds.types.create_custom_db_engine_version_message.CreateCustomDBEngineVersionMessage = {}
@@ -2137,7 +2137,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataGroup")
         )
         input_: capo_rds.types.create_data_group_message.CreateDataGroupMessage = {}
@@ -2232,7 +2232,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBCapacityReservation")
         )
         input_: capo_rds.types.create_db_capacity_reservation_request.CreateDBCapacityReservationRequest = {}
@@ -2546,16 +2546,16 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_db_cluster_message
 
-            return capo_rds.types.create_db_cluster_message.redact_sensitive(input_)
+            return capo_rds.types.create_db_cluster_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_rds.types.create_db_cluster_result.CreateDBClusterResult",
         ) -> dict[str, Any]:
             import capo_rds.types.create_db_cluster_result
 
-            return capo_rds.types.create_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.create_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDBCluster",
@@ -2757,7 +2757,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterEndpoint")
         )
         input_: capo_rds.types.create_db_cluster_endpoint_message.CreateDBClusterEndpointMessage = {}
@@ -2865,11 +2865,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_db_cluster_group_message
 
-            return capo_rds.types.create_db_cluster_group_message.redact_sensitive(
+            return capo_rds.types.create_db_cluster_group_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDBClusterGroup", redact_input=_redact_input),
         )
@@ -2952,7 +2952,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterGroupSnapshot")
         )
         input_: capo_rds.types.create_db_cluster_group_snapshot_message.CreateDBClusterGroupSnapshotMessage = {
@@ -3016,7 +3016,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterParameterGroup")
         )
         input_: capo_rds.types.create_db_cluster_parameter_group_message.CreateDBClusterParameterGroupMessage = {}
@@ -3084,7 +3084,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterSnapshot")
         )
         input_: capo_rds.types.create_db_cluster_snapshot_message.CreateDBClusterSnapshotMessage = {}
@@ -3363,16 +3363,16 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_db_instance_message
 
-            return capo_rds.types.create_db_instance_message.redact_sensitive(input_)
+            return capo_rds.types.create_db_instance_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_rds.types.create_db_instance_result.CreateDBInstanceResult",
         ) -> dict[str, Any]:
             import capo_rds.types.create_db_instance_result
 
-            return capo_rds.types.create_db_instance_result.redact_sensitive(output)
+            return capo_rds.types.create_db_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDBInstance",
@@ -3745,10 +3745,8 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_db_instance_read_replica_message
 
-            return (
-                capo_rds.types.create_db_instance_read_replica_message.redact_sensitive(
-                    input_
-                )
+            return capo_rds.types.create_db_instance_read_replica_message._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -3757,12 +3755,12 @@ class AsyncRDSClient:
             import capo_rds.types.create_db_instance_read_replica_result
 
             return (
-                capo_rds.types.create_db_instance_read_replica_result.redact_sensitive(
+                capo_rds.types.create_db_instance_read_replica_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDBInstanceReadReplica",
@@ -3930,7 +3928,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBParameterGroup")
         )
         input_: capo_rds.types.create_db_parameter_group_message.CreateDBParameterGroupMessage = {}
@@ -4020,7 +4018,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBProxy")
         )
         input_: capo_rds.types.create_db_proxy_request.CreateDBProxyRequest = {}
@@ -4115,7 +4113,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBProxyEndpoint")
         )
         input_: capo_rds.types.create_db_proxy_endpoint_request.CreateDBProxyEndpointRequest = {}
@@ -4185,7 +4183,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBSecurityGroup")
         )
         input_: capo_rds.types.create_db_security_group_message.CreateDBSecurityGroupMessage = {}
@@ -4254,7 +4252,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBShardGroup")
         )
         input_: capo_rds.types.create_db_shard_group_message.CreateDBShardGroupMessage = {}
@@ -4324,7 +4322,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBSnapshot")
         )
         input_: capo_rds.types.create_db_snapshot_message.CreateDBSnapshotMessage = {}
@@ -4392,7 +4390,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBSubnetGroup")
         )
         input_: capo_rds.types.create_db_subnet_group_message.CreateDBSubnetGroupMessage = {}
@@ -4471,7 +4469,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventSubscription")
         )
         input_: capo_rds.types.create_event_subscription_message.CreateEventSubscriptionMessage = {}
@@ -4562,7 +4560,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalCluster")
         )
         input_: capo_rds.types.create_global_cluster_message.CreateGlobalClusterMessage = {}
@@ -4654,7 +4652,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegration")
         )
         input_: capo_rds.types.create_integration_message.CreateIntegrationMessage = {}
@@ -4736,9 +4734,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_option_group_result
 
-            return capo_rds.types.create_option_group_result.redact_sensitive(output)
+            return capo_rds.types.create_option_group_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOptionGroup", redact_output=_redact_output),
         )
@@ -4821,7 +4819,7 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_tenant_database_message
 
-            return capo_rds.types.create_tenant_database_message.redact_sensitive(
+            return capo_rds.types.create_tenant_database_message._redact_sensitive(
                 input_
             )
 
@@ -4830,9 +4828,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.create_tenant_database_result
 
-            return capo_rds.types.create_tenant_database_result.redact_sensitive(output)
+            return capo_rds.types.create_tenant_database_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateTenantDatabase",
@@ -4916,7 +4916,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBlueGreenDeployment")
         )
         input_: capo_rds.types.delete_blue_green_deployment_request.DeleteBlueGreenDeploymentRequest = {}
@@ -4976,7 +4976,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBranch")
         )
         input_: capo_rds.types.delete_branch_message.DeleteBranchMessage = {
@@ -5026,7 +5026,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomDBEngineVersion")
         )
         input_: capo_rds.types.delete_custom_db_engine_version_message.DeleteCustomDBEngineVersionMessage = {}
@@ -5084,7 +5084,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataGroup")
         )
         input_: capo_rds.types.delete_data_group_message.DeleteDataGroupMessage = {}
@@ -5164,9 +5164,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.delete_db_cluster_result
 
-            return capo_rds.types.delete_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.delete_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDBCluster", redact_output=_redact_output),
         )
@@ -5222,7 +5222,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterAutomatedBackup")
         )
         input_: capo_rds.types.delete_db_cluster_automated_backup_message.DeleteDBClusterAutomatedBackupMessage = {}
@@ -5276,7 +5276,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterEndpoint")
         )
         input_: capo_rds.types.delete_db_cluster_endpoint_message.DeleteDBClusterEndpointMessage = {}
@@ -5333,7 +5333,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterGroup")
         )
         input_: capo_rds.types.delete_db_cluster_group_message.DeleteDBClusterGroupMessage = {
@@ -5388,7 +5388,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterGroupAutomatedBackup")
         )
         input_: capo_rds.types.delete_db_cluster_group_automated_backup_message.DeleteDBClusterGroupAutomatedBackupMessage = {
@@ -5441,7 +5441,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterGroupSnapshot")
         )
         input_: capo_rds.types.delete_db_cluster_group_snapshot_message.DeleteDBClusterGroupSnapshotMessage = {
@@ -5494,7 +5494,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterParameterGroup")
         )
         input_: capo_rds.types.delete_db_cluster_parameter_group_message.DeleteDBClusterParameterGroupMessage = {}
@@ -5548,7 +5548,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterSnapshot")
         )
         input_: capo_rds.types.delete_db_cluster_snapshot_message.DeleteDBClusterSnapshotMessage = {}
@@ -5619,9 +5619,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.delete_db_instance_result
 
-            return capo_rds.types.delete_db_instance_result.redact_sensitive(output)
+            return capo_rds.types.delete_db_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDBInstance", redact_output=_redact_output),
         )
@@ -5685,7 +5685,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBInstanceAutomatedBackup")
         )
         input_: capo_rds.types.delete_db_instance_automated_backup_message.DeleteDBInstanceAutomatedBackupMessage = {}
@@ -5740,7 +5740,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBParameterGroup")
         )
         input_: capo_rds.types.delete_db_parameter_group_message.DeleteDBParameterGroupMessage = {}
@@ -5787,7 +5787,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBProxy")
         )
         input_: capo_rds.types.delete_db_proxy_request.DeleteDBProxyRequest = {}
@@ -5838,7 +5838,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBProxyEndpoint")
         )
         input_: capo_rds.types.delete_db_proxy_endpoint_request.DeleteDBProxyEndpointRequest = {}
@@ -5889,7 +5889,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBSecurityGroup")
         )
         input_: capo_rds.types.delete_db_security_group_message.DeleteDBSecurityGroupMessage = {}
@@ -5937,7 +5937,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBShardGroup")
         )
         input_: capo_rds.types.delete_db_shard_group_message.DeleteDBShardGroupMessage = {}
@@ -5990,7 +5990,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBSnapshot")
         )
         input_: capo_rds.types.delete_db_snapshot_message.DeleteDBSnapshotMessage = {}
@@ -6042,7 +6042,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBSubnetGroup")
         )
         input_: capo_rds.types.delete_db_subnet_group_message.DeleteDBSubnetGroupMessage = {}
@@ -6097,7 +6097,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSubscription")
         )
         input_: capo_rds.types.delete_event_subscription_message.DeleteEventSubscriptionMessage = {}
@@ -6152,7 +6152,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlobalCluster")
         )
         input_: capo_rds.types.delete_global_cluster_message.DeleteGlobalClusterMessage = {}
@@ -6206,7 +6206,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_rds.types.delete_integration_message.DeleteIntegrationMessage = {}
@@ -6257,7 +6257,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOptionGroup")
         )
         input_: capo_rds.types.delete_option_group_message.DeleteOptionGroupMessage = {}
@@ -6317,9 +6317,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.delete_tenant_database_result
 
-            return capo_rds.types.delete_tenant_database_result.redact_sensitive(output)
+            return capo_rds.types.delete_tenant_database_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTenantDatabase", redact_output=_redact_output),
         )
@@ -6387,7 +6389,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterDBProxyTargets")
         )
         input_: capo_rds.types.deregister_db_proxy_targets_request.DeregisterDBProxyTargetsRequest = {}
@@ -6438,7 +6440,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountAttributes")
         )
         input_: capo_rds.types.describe_account_attributes_message.DescribeAccountAttributesMessage = {}
@@ -6504,7 +6506,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBlueGreenDeployments")
         )
         input_: capo_rds.types.describe_blue_green_deployments_request.DescribeBlueGreenDeploymentsRequest = {}
@@ -6605,7 +6607,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBranches")
         )
         input_: capo_rds.types.describe_branches_message.DescribeBranchesMessage = {}
@@ -6869,7 +6871,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificates")
         )
         input_: capo_rds.types.describe_certificates_message.DescribeCertificatesMessage = {}
@@ -6966,7 +6968,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataGroupRestoreWindows")
         )
         input_: capo_rds.types.describe_data_group_restore_windows_message.DescribeDataGroupRestoreWindowsMessage = {}
@@ -7075,7 +7077,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataGroups")
         )
         input_: capo_rds.types.describe_data_groups_message.DescribeDataGroupsMessage = {}
@@ -7336,7 +7338,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBCapacityReservations")
         )
         input_: capo_rds.types.describe_db_capacity_reservations_request.DescribeDBCapacityReservationsRequest = {}
@@ -7426,7 +7428,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterAutomatedBackups")
         )
         input_: capo_rds.types.describe_db_cluster_automated_backups_message.DescribeDBClusterAutomatedBackupsMessage = {}
@@ -7523,7 +7525,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterBacktracks")
         )
         input_: capo_rds.types.describe_db_cluster_backtracks_message.DescribeDBClusterBacktracksMessage = {}
@@ -7623,7 +7625,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterEndpoints")
         )
         input_: capo_rds.types.describe_db_cluster_endpoints_message.DescribeDBClusterEndpointsMessage = {}
@@ -7731,7 +7733,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDBClusterGroupAutomatedBackupMembers"),
         )
@@ -7852,7 +7854,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterGroupAutomatedBackups")
         )
         input_: capo_rds.types.describe_db_cluster_group_automated_backups_message.DescribeDBClusterGroupAutomatedBackupsMessage = {}
@@ -7956,7 +7958,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterGroups")
         )
         input_: capo_rds.types.describe_db_cluster_groups_message.DescribeDBClusterGroupsMessage = {}
@@ -8058,7 +8060,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterGroupSnapshots")
         )
         input_: capo_rds.types.describe_db_cluster_group_snapshots_message.DescribeDBClusterGroupSnapshotsMessage = {}
@@ -8168,7 +8170,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterParameterGroups")
         )
         input_: capo_rds.types.describe_db_cluster_parameter_groups_message.DescribeDBClusterParameterGroupsMessage = {}
@@ -8264,7 +8266,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterParameters")
         )
         input_: capo_rds.types.describe_db_cluster_parameters_message.DescribeDBClusterParametersMessage = {}
@@ -8371,9 +8373,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.db_cluster_message
 
-            return capo_rds.types.db_cluster_message.redact_sensitive(output)
+            return capo_rds.types.db_cluster_message._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDBClusters", redact_output=_redact_output),
         )
@@ -8669,7 +8671,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshotAttributes")
         )
         input_: capo_rds.types.describe_db_cluster_snapshot_attributes_message.DescribeDBClusterSnapshotAttributesMessage = {}
@@ -8730,7 +8732,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshotDataGroups")
         )
         input_: capo_rds.types.describe_db_cluster_snapshot_data_groups_message.DescribeDBClusterSnapshotDataGroupsMessage = {}
@@ -8832,7 +8834,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshots")
         )
         input_: capo_rds.types.describe_db_cluster_snapshots_message.DescribeDBClusterSnapshotsMessage = {}
@@ -9187,7 +9189,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBEngineVersions")
         )
         input_: capo_rds.types.describe_db_engine_versions_message.DescribeDBEngineVersionsMessage = {}
@@ -9311,7 +9313,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBInstanceAutomatedBackups")
         )
         input_: capo_rds.types.describe_db_instance_automated_backups_message.DescribeDBInstanceAutomatedBackupsMessage = {}
@@ -9418,9 +9420,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.db_instance_message
 
-            return capo_rds.types.db_instance_message.redact_sensitive(output)
+            return capo_rds.types.db_instance_message._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDBInstances", redact_output=_redact_output),
         )
@@ -9719,7 +9721,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBLogFiles")
         )
         input_: capo_rds.types.describe_db_log_files_message.DescribeDBLogFilesMessage = {}
@@ -9816,7 +9818,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBMajorEngineVersions")
         )
         input_: capo_rds.types.describe_db_major_engine_versions_request.DescribeDBMajorEngineVersionsRequest = {}
@@ -9908,7 +9910,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBParameterGroups")
         )
         input_: capo_rds.types.describe_db_parameter_groups_message.DescribeDBParameterGroupsMessage = {}
@@ -10000,7 +10002,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBParameters")
         )
         input_: capo_rds.types.describe_db_parameters_message.DescribeDBParametersMessage = {}
@@ -10088,7 +10090,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBProxies")
         )
         input_: capo_rds.types.describe_db_proxies_request.DescribeDBProxiesRequest = {}
@@ -10177,7 +10179,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBProxyEndpoints")
         )
         input_: capo_rds.types.describe_db_proxy_endpoints_request.DescribeDBProxyEndpointsRequest = {}
@@ -10278,11 +10280,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.describe_db_proxy_target_groups_response
 
-            return capo_rds.types.describe_db_proxy_target_groups_response.redact_sensitive(
+            return capo_rds.types.describe_db_proxy_target_groups_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDBProxyTargetGroups", redact_output=_redact_output
@@ -10382,7 +10384,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBProxyTargets")
         )
         input_: capo_rds.types.describe_db_proxy_targets_request.DescribeDBProxyTargetsRequest = {}
@@ -10475,7 +10477,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBRecommendations")
         )
         input_: capo_rds.types.describe_db_recommendations_message.DescribeDBRecommendationsMessage = {}
@@ -10573,7 +10575,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSecurityGroups")
         )
         input_: capo_rds.types.describe_db_security_groups_message.DescribeDBSecurityGroupsMessage = {}
@@ -10662,7 +10664,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBShardGroups")
         )
         input_: capo_rds.types.describe_db_shard_groups_message.DescribeDBShardGroupsMessage = {}
@@ -10720,7 +10722,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSnapshotAttributes")
         )
         input_: capo_rds.types.describe_db_snapshot_attributes_message.DescribeDBSnapshotAttributesMessage = {}
@@ -10788,7 +10790,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSnapshots")
         )
         input_: capo_rds.types.describe_db_snapshots_message.DescribeDBSnapshotsMessage = {}
@@ -11129,7 +11131,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSnapshotTenantDatabases")
         )
         input_: capo_rds.types.describe_db_snapshot_tenant_databases_message.DescribeDBSnapshotTenantDatabasesMessage = {}
@@ -11231,7 +11233,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSubnetGroups")
         )
         input_: capo_rds.types.describe_db_subnet_groups_message.DescribeDBSubnetGroupsMessage = {}
@@ -11320,7 +11322,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineDefaultClusterParameters")
         )
         input_: capo_rds.types.describe_engine_default_cluster_parameters_message.DescribeEngineDefaultClusterParametersMessage = {}
@@ -11409,7 +11411,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineDefaultParameters")
         )
         input_: capo_rds.types.describe_engine_default_parameters_message.DescribeEngineDefaultParametersMessage = {}
@@ -11494,7 +11496,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventCategories")
         )
         input_: capo_rds.types.describe_event_categories_message.DescribeEventCategoriesMessage = {}
@@ -11563,7 +11565,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_rds.types.describe_events_message.DescribeEventsMessage = {}
@@ -11675,7 +11677,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSubscriptions")
         )
         input_: capo_rds.types.describe_event_subscriptions_message.DescribeEventSubscriptionsMessage = {}
@@ -11771,7 +11773,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExportTasks")
         )
         input_: capo_rds.types.describe_export_tasks_message.DescribeExportTasksMessage = {}
@@ -11873,7 +11875,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalClusters")
         )
         input_: capo_rds.types.describe_global_clusters_message.DescribeGlobalClustersMessage = {}
@@ -11967,7 +11969,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIntegrations")
         )
         input_: capo_rds.types.describe_integrations_message.DescribeIntegrationsMessage = {}
@@ -12060,7 +12062,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOptionGroupOptions")
         )
         input_: capo_rds.types.describe_option_group_options_message.DescribeOptionGroupOptionsMessage = {}
@@ -12161,9 +12163,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.option_groups
 
-            return capo_rds.types.option_groups.redact_sensitive(output)
+            return capo_rds.types.option_groups._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeOptionGroups", redact_output=_redact_output),
         )
@@ -12271,7 +12273,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrderableDBInstanceOptions")
         )
         input_: capo_rds.types.describe_orderable_db_instance_options_message.DescribeOrderableDBInstanceOptionsMessage = {}
@@ -12381,7 +12383,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePendingMaintenanceActions")
         )
         input_: capo_rds.types.describe_pending_maintenance_actions_message.DescribePendingMaintenanceActionsMessage = {}
@@ -12487,7 +12489,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedDBInstances")
         )
         input_: capo_rds.types.describe_reserved_db_instances_message.DescribeReservedDBInstancesMessage = {}
@@ -12621,7 +12623,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedDBInstancesOfferings")
         )
         input_: capo_rds.types.describe_reserved_db_instances_offerings_message.DescribeReservedDBInstancesOfferingsMessage = {}
@@ -12742,7 +12744,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServerlessV2PlatformVersions")
         )
         input_: capo_rds.types.describe_serverless_v2_platform_versions_message.DescribeServerlessV2PlatformVersionsMessage = {}
@@ -12845,7 +12847,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSourceRegions")
         )
         input_: capo_rds.types.describe_source_regions_message.DescribeSourceRegionsMessage = {}
@@ -12936,9 +12938,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.tenant_databases_message
 
-            return capo_rds.types.tenant_databases_message.redact_sensitive(output)
+            return capo_rds.types.tenant_databases_message._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTenantDatabases", redact_output=_redact_output),
         )
@@ -13179,7 +13181,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeValidDBInstanceModifications")
         )
         input_: capo_rds.types.describe_valid_db_instance_modifications_message.DescribeValidDBInstanceModificationsMessage = {}
@@ -13226,7 +13228,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableHttpEndpoint")
         )
         input_: capo_rds.types.disable_http_endpoint_request.DisableHttpEndpointRequest = {}
@@ -13291,11 +13293,13 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.download_db_log_file_portion_details
 
-            return capo_rds.types.download_db_log_file_portion_details.redact_sensitive(
-                output
+            return (
+                capo_rds.types.download_db_log_file_portion_details._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DownloadDBLogFilePortion", redact_output=_redact_output),
         )
@@ -13373,7 +13377,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableHttpEndpoint")
         )
         input_: capo_rds.types.enable_http_endpoint_request.EnableHttpEndpointRequest = {}
@@ -13434,9 +13438,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.failover_db_cluster_result
 
-            return capo_rds.types.failover_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.failover_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("FailoverDBCluster", redact_output=_redact_output),
         )
@@ -13500,7 +13504,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverGlobalCluster")
         )
         input_: capo_rds.types.failover_global_cluster_message.FailoverGlobalClusterMessage = {}
@@ -13574,7 +13578,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_rds.types.list_tags_for_resource_message.ListTagsForResourceMessage = {}
@@ -13628,7 +13632,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyActivityStream")
         )
         input_: capo_rds.types.modify_activity_stream_request.ModifyActivityStreamRequest = {}
@@ -13686,7 +13690,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCertificates")
         )
         input_: capo_rds.types.modify_certificates_message.ModifyCertificatesMessage = {}
@@ -13750,7 +13754,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCurrentDBClusterCapacity")
         )
         input_: capo_rds.types.modify_current_db_cluster_capacity_message.ModifyCurrentDBClusterCapacityMessage = {}
@@ -13811,7 +13815,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCustomDBEngineVersion")
         )
         input_: capo_rds.types.modify_custom_db_engine_version_message.ModifyCustomDBEngineVersionMessage = {}
@@ -13885,7 +13889,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDataGroup")
         )
         input_: capo_rds.types.modify_data_group_message.ModifyDataGroupMessage = {}
@@ -13954,7 +13958,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBCapacityReservation")
         )
         input_: capo_rds.types.modify_db_capacity_reservation_request.ModifyDBCapacityReservationRequest = {}
@@ -14210,16 +14214,16 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_db_cluster_message
 
-            return capo_rds.types.modify_db_cluster_message.redact_sensitive(input_)
+            return capo_rds.types.modify_db_cluster_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_rds.types.modify_db_cluster_result.ModifyDBClusterResult",
         ) -> dict[str, Any]:
             import capo_rds.types.modify_db_cluster_result
 
-            return capo_rds.types.modify_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.modify_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyDBCluster",
@@ -14398,7 +14402,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterEndpoint")
         )
         input_: capo_rds.types.modify_db_cluster_endpoint_message.ModifyDBClusterEndpointMessage = {}
@@ -14499,11 +14503,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_db_cluster_group_message
 
-            return capo_rds.types.modify_db_cluster_group_message.redact_sensitive(
+            return capo_rds.types.modify_db_cluster_group_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyDBClusterGroup", redact_input=_redact_input),
         )
@@ -14583,7 +14587,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterParameterGroup")
         )
         input_: capo_rds.types.modify_db_cluster_parameter_group_message.ModifyDBClusterParameterGroupMessage = {}
@@ -14649,7 +14653,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterSnapshotAttribute")
         )
         input_: capo_rds.types.modify_db_cluster_snapshot_attribute_message.ModifyDBClusterSnapshotAttributeMessage = {}
@@ -14939,16 +14943,16 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_db_instance_message
 
-            return capo_rds.types.modify_db_instance_message.redact_sensitive(input_)
+            return capo_rds.types.modify_db_instance_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_rds.types.modify_db_instance_result.ModifyDBInstanceResult",
         ) -> dict[str, Any]:
             import capo_rds.types.modify_db_instance_result
 
-            return capo_rds.types.modify_db_instance_result.redact_sensitive(output)
+            return capo_rds.types.modify_db_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyDBInstance",
@@ -15148,7 +15152,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBParameterGroup")
         )
         input_: capo_rds.types.modify_db_parameter_group_message.ModifyDBParameterGroupMessage = {}
@@ -15222,7 +15226,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBProxy")
         )
         input_: capo_rds.types.modify_db_proxy_request.ModifyDBProxyRequest = {}
@@ -15299,7 +15303,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBProxyEndpoint")
         )
         input_: capo_rds.types.modify_db_proxy_endpoint_request.ModifyDBProxyEndpointRequest = {}
@@ -15366,8 +15370,10 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_db_proxy_target_group_request
 
-            return capo_rds.types.modify_db_proxy_target_group_request.redact_sensitive(
-                input_
+            return (
+                capo_rds.types.modify_db_proxy_target_group_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -15376,12 +15382,12 @@ class AsyncRDSClient:
             import capo_rds.types.modify_db_proxy_target_group_response
 
             return (
-                capo_rds.types.modify_db_proxy_target_group_response.redact_sensitive(
+                capo_rds.types.modify_db_proxy_target_group_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyDBProxyTargetGroup",
@@ -15445,7 +15451,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBRecommendation")
         )
         input_: capo_rds.types.modify_db_recommendation_message.ModifyDBRecommendationMessage = {}
@@ -15507,7 +15513,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBShardGroup")
         )
         input_: capo_rds.types.modify_db_shard_group_message.ModifyDBShardGroupMessage = {}
@@ -15571,7 +15577,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBSnapshot")
         )
         input_: capo_rds.types.modify_db_snapshot_message.ModifyDBSnapshotMessage = {}
@@ -15643,7 +15649,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBSnapshotAttribute")
         )
         input_: capo_rds.types.modify_db_snapshot_attribute_message.ModifyDBSnapshotAttributeMessage = {}
@@ -15712,7 +15718,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBSubnetGroup")
         )
         input_: capo_rds.types.modify_db_subnet_group_message.ModifyDBSubnetGroupMessage = {}
@@ -15785,7 +15791,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEventSubscription")
         )
         input_: capo_rds.types.modify_event_subscription_message.ModifyEventSubscriptionMessage = {}
@@ -15865,7 +15871,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyGlobalCluster")
         )
         input_: capo_rds.types.modify_global_cluster_message.ModifyGlobalClusterMessage = {}
@@ -15939,7 +15945,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIntegration")
         )
         input_: capo_rds.types.modify_integration_message.ModifyIntegrationMessage = {}
@@ -16015,16 +16021,16 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_option_group_message
 
-            return capo_rds.types.modify_option_group_message.redact_sensitive(input_)
+            return capo_rds.types.modify_option_group_message._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_rds.types.modify_option_group_result.ModifyOptionGroupResult",
         ) -> dict[str, Any]:
             import capo_rds.types.modify_option_group_result
 
-            return capo_rds.types.modify_option_group_result.redact_sensitive(output)
+            return capo_rds.types.modify_option_group_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyOptionGroup",
@@ -16108,7 +16114,7 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_tenant_database_message
 
-            return capo_rds.types.modify_tenant_database_message.redact_sensitive(
+            return capo_rds.types.modify_tenant_database_message._redact_sensitive(
                 input_
             )
 
@@ -16117,9 +16123,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.modify_tenant_database_result
 
-            return capo_rds.types.modify_tenant_database_result.redact_sensitive(output)
+            return capo_rds.types.modify_tenant_database_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyTenantDatabase",
@@ -16201,7 +16209,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveDataGroup")
         )
         input_: capo_rds.types.move_data_group_message.MoveDataGroupMessage = {
@@ -16272,9 +16280,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.promote_read_replica_result
 
-            return capo_rds.types.promote_read_replica_result.redact_sensitive(output)
+            return capo_rds.types.promote_read_replica_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PromoteReadReplica", redact_output=_redact_output),
         )
@@ -16334,12 +16342,12 @@ class AsyncRDSClient:
             import capo_rds.types.promote_read_replica_db_cluster_result
 
             return (
-                capo_rds.types.promote_read_replica_db_cluster_result.redact_sensitive(
+                capo_rds.types.promote_read_replica_db_cluster_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PromoteReadReplicaDBCluster", redact_output=_redact_output
@@ -16405,7 +16413,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseReservedDBInstancesOffering")
         )
         input_: capo_rds.types.purchase_reserved_db_instances_offering_message.PurchaseReservedDBInstancesOfferingMessage = {}
@@ -16466,9 +16474,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.reboot_db_cluster_result
 
-            return capo_rds.types.reboot_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.reboot_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RebootDBCluster", redact_output=_redact_output),
         )
@@ -16532,9 +16540,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.reboot_db_instance_result
 
-            return capo_rds.types.reboot_db_instance_result.redact_sensitive(output)
+            return capo_rds.types.reboot_db_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RebootDBInstance", redact_output=_redact_output),
         )
@@ -16584,7 +16592,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootDBShardGroup")
         )
         input_: capo_rds.types.reboot_db_shard_group_message.RebootDBShardGroupMessage = {}
@@ -16650,7 +16658,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDBProxyTargets")
         )
         input_: capo_rds.types.register_db_proxy_targets_request.RegisterDBProxyTargetsRequest = {}
@@ -16711,7 +16719,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveDBClusterFromDBClusterGroup")
         )
         input_: capo_rds.types.remove_db_cluster_from_db_cluster_group_message.RemoveDBClusterFromDBClusterGroupMessage = {
@@ -16773,7 +16781,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFromGlobalCluster")
         )
         input_: capo_rds.types.remove_from_global_cluster_message.RemoveFromGlobalClusterMessage = {}
@@ -16831,7 +16839,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRoleFromDBCluster")
         )
         input_: capo_rds.types.remove_role_from_db_cluster_message.RemoveRoleFromDBClusterMessage = {}
@@ -16885,7 +16893,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRoleFromDBInstance")
         )
         input_: capo_rds.types.remove_role_from_db_instance_message.RemoveRoleFromDBInstanceMessage = {}
@@ -16944,7 +16952,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveSourceIdentifierFromSubscription")
         )
         input_: capo_rds.types.remove_source_identifier_from_subscription_message.RemoveSourceIdentifierFromSubscriptionMessage = {}
@@ -17017,7 +17025,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_rds.types.remove_tags_from_resource_message.RemoveTagsFromResourceMessage = {}
@@ -17078,7 +17086,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetDBClusterParameterGroup")
         )
         input_: capo_rds.types.reset_db_cluster_parameter_group_message.ResetDBClusterParameterGroupMessage = {}
@@ -17139,7 +17147,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetDBParameterGroup")
         )
         input_: capo_rds.types.reset_db_parameter_group_message.ResetDBParameterGroupMessage = {}
@@ -17320,7 +17328,7 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_cluster_from_s3_message
 
-            return capo_rds.types.restore_db_cluster_from_s3_message.redact_sensitive(
+            return capo_rds.types.restore_db_cluster_from_s3_message._redact_sensitive(
                 input_
             )
 
@@ -17329,11 +17337,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_cluster_from_s3_result
 
-            return capo_rds.types.restore_db_cluster_from_s3_result.redact_sensitive(
+            return capo_rds.types.restore_db_cluster_from_s3_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBClusterFromS3",
@@ -17629,13 +17637,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_cluster_from_snapshot_result
 
-            return (
-                capo_rds.types.restore_db_cluster_from_snapshot_result.redact_sensitive(
-                    output
-                )
+            return capo_rds.types.restore_db_cluster_from_snapshot_result._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBClusterFromSnapshot", redact_output=_redact_output
@@ -17847,11 +17853,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_cluster_group_from_snapshot_message
 
-            return capo_rds.types.restore_db_cluster_group_from_snapshot_message.redact_sensitive(
+            return capo_rds.types.restore_db_cluster_group_from_snapshot_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBClusterGroupFromSnapshot", redact_input=_redact_input
@@ -18013,11 +18019,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_cluster_group_to_point_in_time_message
 
-            return capo_rds.types.restore_db_cluster_group_to_point_in_time_message.redact_sensitive(
+            return capo_rds.types.restore_db_cluster_group_to_point_in_time_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBClusterGroupToPointInTime", redact_input=_redact_input
@@ -18264,11 +18270,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_cluster_to_point_in_time_result
 
-            return capo_rds.types.restore_db_cluster_to_point_in_time_result.redact_sensitive(
+            return capo_rds.types.restore_db_cluster_to_point_in_time_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBClusterToPointInTime", redact_output=_redact_output
@@ -18581,7 +18587,7 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_instance_from_db_snapshot_message
 
-            return capo_rds.types.restore_db_instance_from_db_snapshot_message.redact_sensitive(
+            return capo_rds.types.restore_db_instance_from_db_snapshot_message._redact_sensitive(
                 input_
             )
 
@@ -18590,11 +18596,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_instance_from_db_snapshot_result
 
-            return capo_rds.types.restore_db_instance_from_db_snapshot_result.redact_sensitive(
+            return capo_rds.types.restore_db_instance_from_db_snapshot_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBInstanceFromDBSnapshot",
@@ -18933,7 +18939,7 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_instance_from_s3_message
 
-            return capo_rds.types.restore_db_instance_from_s3_message.redact_sensitive(
+            return capo_rds.types.restore_db_instance_from_s3_message._redact_sensitive(
                 input_
             )
 
@@ -18942,11 +18948,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_instance_from_s3_result
 
-            return capo_rds.types.restore_db_instance_from_s3_result.redact_sensitive(
+            return capo_rds.types.restore_db_instance_from_s3_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBInstanceFromS3",
@@ -19296,7 +19302,7 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_instance_to_point_in_time_message
 
-            return capo_rds.types.restore_db_instance_to_point_in_time_message.redact_sensitive(
+            return capo_rds.types.restore_db_instance_to_point_in_time_message._redact_sensitive(
                 input_
             )
 
@@ -19305,11 +19311,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.restore_db_instance_to_point_in_time_result
 
-            return capo_rds.types.restore_db_instance_to_point_in_time_result.redact_sensitive(
+            return capo_rds.types.restore_db_instance_to_point_in_time_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestoreDBInstanceToPointInTime",
@@ -19484,7 +19490,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResyncIntegration")
         )
         input_: capo_rds.types.resync_integration_message.ResyncIntegrationMessage = {
@@ -19550,7 +19556,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeDBSecurityGroupIngress")
         )
         input_: capo_rds.types.revoke_db_security_group_ingress_message.RevokeDBSecurityGroupIngressMessage = {}
@@ -19627,7 +19633,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartActivityStream")
         )
         input_: capo_rds.types.start_activity_stream_request.StartActivityStreamRequest = {}
@@ -19699,9 +19705,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.start_db_cluster_result
 
-            return capo_rds.types.start_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.start_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDBCluster", redact_output=_redact_output),
         )
@@ -19776,9 +19782,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.start_db_instance_result
 
-            return capo_rds.types.start_db_instance_result.redact_sensitive(output)
+            return capo_rds.types.start_db_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDBInstance", redact_output=_redact_output),
         )
@@ -19857,11 +19863,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.start_db_instance_automated_backups_replication_message
 
-            return capo_rds.types.start_db_instance_automated_backups_replication_message.redact_sensitive(
+            return capo_rds.types.start_db_instance_automated_backups_replication_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartDBInstanceAutomatedBackupsReplication", redact_input=_redact_input
@@ -19943,7 +19949,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExportTask")
         )
         input_: capo_rds.types.start_export_task_message.StartExportTaskMessage = {}
@@ -20015,7 +20021,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopActivityStream")
         )
         input_: capo_rds.types.stop_activity_stream_request.StopActivityStreamRequest = {}
@@ -20077,9 +20083,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.stop_db_cluster_result
 
-            return capo_rds.types.stop_db_cluster_result.redact_sensitive(output)
+            return capo_rds.types.stop_db_cluster_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopDBCluster", redact_output=_redact_output),
         )
@@ -20148,9 +20154,9 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.stop_db_instance_result
 
-            return capo_rds.types.stop_db_instance_result.redact_sensitive(output)
+            return capo_rds.types.stop_db_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopDBInstance", redact_output=_redact_output),
         )
@@ -20210,7 +20216,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopDBInstanceAutomatedBackupsReplication"),
         )
@@ -20274,7 +20280,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwitchoverBlueGreenDeployment")
         )
         input_: capo_rds.types.switchover_blue_green_deployment_request.SwitchoverBlueGreenDeploymentRequest = {}
@@ -20335,7 +20341,7 @@ class AsyncRDSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwitchoverGlobalCluster")
         )
         input_: capo_rds.types.switchover_global_cluster_message.SwitchoverGlobalClusterMessage = {}
@@ -20389,11 +20395,11 @@ class AsyncRDSClient:
         ) -> dict[str, Any]:
             import capo_rds.types.switchover_read_replica_result
 
-            return capo_rds.types.switchover_read_replica_result.redact_sensitive(
+            return capo_rds.types.switchover_read_replica_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SwitchoverReadReplica", redact_output=_redact_output),
         )
@@ -20425,7 +20431,7 @@ class AsyncRDSClient:
             username: A database user set up for IAM authentication.
             config_overrides: Client settings for this call only, such as another ``region`` or ``credentials_provider``.
         """
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         # Where an API call would take the region from: the client, else AWS_REGION or the profile
         region = options_.region or load_aws_settings().region
         if region is None:

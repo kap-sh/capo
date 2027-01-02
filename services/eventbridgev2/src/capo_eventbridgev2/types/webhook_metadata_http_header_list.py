@@ -11,9 +11,9 @@ WebhookMetadataHttpHeaderList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookMetadataHttpHeaderList) -> list:
+def _serialize_cbor(value: WebhookMetadataHttpHeaderList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> WebhookMetadataHttpHeaderList:
+def _deserialize_cbor(data: list) -> WebhookMetadataHttpHeaderList:
     return [item for item in data if item is not None]

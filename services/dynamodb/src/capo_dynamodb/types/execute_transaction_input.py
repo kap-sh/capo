@@ -26,12 +26,12 @@ class ExecuteTransactionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecuteTransactionInput) -> dict:
+def _serialize_aws_json_1_0(value: ExecuteTransactionInput) -> dict:
     out: dict = {}
     import capo_dynamodb.types.parameterized_statements
 
     out["TransactStatements"] = (
-        capo_dynamodb.types.parameterized_statements.serialize_aws_json_1_0(
+        capo_dynamodb.types.parameterized_statements._serialize_aws_json_1_0(
             value["transact_statements"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ExecuteTransactionInput) -> dict:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )

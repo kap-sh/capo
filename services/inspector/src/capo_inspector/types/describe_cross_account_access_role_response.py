@@ -20,7 +20,7 @@ class DescribeCrossAccountAccessRoleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCrossAccountAccessRoleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCrossAccountAccessRoleResponse:
     out: DescribeCrossAccountAccessRoleResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCrossAccountAccessRoleRespon
     if data.get("registeredAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["registered_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["registered_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["registeredAt"]
         )
     else:

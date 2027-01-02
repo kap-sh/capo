@@ -11,9 +11,9 @@ ExportDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDataType) -> str:
+def _serialize_json(value: ExportDataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExportDataType:
+def _deserialize_json(data: str) -> ExportDataType:
     return cast(ExportDataType, data)

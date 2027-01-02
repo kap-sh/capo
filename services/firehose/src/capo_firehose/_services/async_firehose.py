@@ -176,7 +176,7 @@ class AsyncFirehoseClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncFirehoseClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -319,11 +319,11 @@ class AsyncFirehoseClient:
         ) -> dict[str, Any]:
             import capo_firehose.types.create_delivery_stream_input
 
-            return capo_firehose.types.create_delivery_stream_input.redact_sensitive(
+            return capo_firehose.types.create_delivery_stream_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDeliveryStream", redact_input=_redact_input),
         )
@@ -431,7 +431,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeliveryStream")
         )
         input_: capo_firehose.types.delete_delivery_stream_input.DeleteDeliveryStreamInput = {
@@ -492,11 +492,13 @@ class AsyncFirehoseClient:
         ) -> dict[str, Any]:
             import capo_firehose.types.describe_delivery_stream_output
 
-            return capo_firehose.types.describe_delivery_stream_output.redact_sensitive(
-                output
+            return (
+                capo_firehose.types.describe_delivery_stream_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDeliveryStream", redact_output=_redact_output),
         )
@@ -556,7 +558,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeliveryStreams")
         )
         input_: capo_firehose.types.list_delivery_streams_input.ListDeliveryStreamsInput = {}
@@ -616,7 +618,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForDeliveryStream")
         )
         input_: capo_firehose.types.list_tags_for_delivery_stream_input.ListTagsForDeliveryStreamInput = {
@@ -672,7 +674,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRecord")
         )
         input_: capo_firehose.types.put_record_input.PutRecordInput = {
@@ -725,7 +727,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRecordBatch")
         )
         input_: capo_firehose.types.put_record_batch_input.PutRecordBatchInput = {
@@ -780,7 +782,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDeliveryStreamEncryption")
         )
         input_: capo_firehose.types.start_delivery_stream_encryption_input.StartDeliveryStreamEncryptionInput = {
@@ -833,7 +835,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDeliveryStreamEncryption")
         )
         input_: capo_firehose.types.stop_delivery_stream_encryption_input.StopDeliveryStreamEncryptionInput = {
@@ -884,7 +886,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagDeliveryStream")
         )
         input_: capo_firehose.types.tag_delivery_stream_input.TagDeliveryStreamInput = {
@@ -936,7 +938,7 @@ class AsyncFirehoseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagDeliveryStream")
         )
         input_: capo_firehose.types.untag_delivery_stream_input.UntagDeliveryStreamInput = {
@@ -1035,9 +1037,11 @@ class AsyncFirehoseClient:
         ) -> dict[str, Any]:
             import capo_firehose.types.update_destination_input
 
-            return capo_firehose.types.update_destination_input.redact_sensitive(input_)
+            return capo_firehose.types.update_destination_input._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDestination", redact_input=_redact_input),
         )

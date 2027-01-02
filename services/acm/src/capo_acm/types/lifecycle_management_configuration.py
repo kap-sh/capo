@@ -22,13 +22,13 @@ class LifecycleManagementConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LifecycleManagementConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LifecycleManagementConfiguration:
     out: LifecycleManagementConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_acm.types.lifecycle_management_status
 
         out["status"] = (
-            capo_acm.types.lifecycle_management_status.deserialize_aws_json_1_1(
+            capo_acm.types.lifecycle_management_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> LifecycleManagementConfiguration:
         import capo_acm.types.provisioning_status
 
         out["provisioning_status"] = (
-            capo_acm.types.provisioning_status.deserialize_aws_json_1_1(
+            capo_acm.types.provisioning_status._deserialize_aws_json_1_1(
                 data["ProvisioningStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> LifecycleManagementConfiguration:
         import capo_acm.types.provisioning_status_reason
 
         out["provisioning_status_reason"] = (
-            capo_acm.types.provisioning_status_reason.deserialize_aws_json_1_1(
+            capo_acm.types.provisioning_status_reason._deserialize_aws_json_1_1(
                 data["ProvisioningStatusReason"]
             )
         )

@@ -13,7 +13,7 @@ RuleMetricsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: RuleMetricsMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: RuleMetricsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = (
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(input_to_serialize: RuleMetricsMap) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleMetricsMap:
+def _deserialize_aws_json_1_1(data: dict) -> RuleMetricsMap:
     out: RuleMetricsMap = {}
     for key, value in data.items():
         if value is None:

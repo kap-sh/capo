@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentUpdateException":
-            raise capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException.from_aws_json_1_1(
+            raise capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_auto_scaling_plans.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_auto_scaling_plans.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_auto_scaling_plans.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_auto_scaling_plans.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_auto_scaling_plans.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_auto_scaling_plans.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> (
     capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse
 ):
-    out: capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse = capo_auto_scaling_plans.types.create_scaling_plan_response.deserialize_aws_json_1_1(
+    out: capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse = capo_auto_scaling_plans.types.create_scaling_plan_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> (
     capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse
 ):
-    out: capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse = capo_auto_scaling_plans.types.create_scaling_plan_response.deserialize_aws_json_1_1(
+    out: capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse = capo_auto_scaling_plans.types.create_scaling_plan_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AnyScaleScalingPlannerFrontendService.CreateScalingPlan"
     body: bytes | None = json.dumps(
-        capo_auto_scaling_plans.types.create_scaling_plan_request.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.create_scaling_plan_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

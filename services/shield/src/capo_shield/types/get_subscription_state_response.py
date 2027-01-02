@@ -14,13 +14,13 @@ class GetSubscriptionStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSubscriptionStateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSubscriptionStateResponse:
     out: GetSubscriptionStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionState") is not None:
         import capo_shield.types.subscription_state
 
         out["subscription_state"] = (
-            capo_shield.types.subscription_state.deserialize_aws_json_1_1(
+            capo_shield.types.subscription_state._deserialize_aws_json_1_1(
                 data["SubscriptionState"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetSubscriptionStateResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSubscriptionStateResponse:
+def _deserialize_cbor(data: dict) -> GetSubscriptionStateResponse:
     out: GetSubscriptionStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionState") is not None:
         import capo_shield.types.subscription_state
 
         out["subscription_state"] = (
-            capo_shield.types.subscription_state.deserialize_cbor(
+            capo_shield.types.subscription_state._deserialize_cbor(
                 data["SubscriptionState"]
             )
         )

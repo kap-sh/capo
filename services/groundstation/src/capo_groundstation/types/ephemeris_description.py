@@ -19,12 +19,12 @@ class EphemerisDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EphemerisDescription:
+def _deserialize_json(data: dict) -> EphemerisDescription:
     out: EphemerisDescription = {}  # type: ignore[typeddict-item]
     if data.get("sourceS3Object") is not None:
         import capo_groundstation.types.s3_object
 
-        out["source_s3_object"] = capo_groundstation.types.s3_object.deserialize_json(
+        out["source_s3_object"] = capo_groundstation.types.s3_object._deserialize_json(
             data["sourceS3Object"]
         )
     if data.get("ephemerisData") is not None:

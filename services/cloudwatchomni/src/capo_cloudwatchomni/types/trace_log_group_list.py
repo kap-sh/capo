@@ -11,9 +11,9 @@ TraceLogGroupList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceLogGroupList) -> list:
+def _serialize_cbor(value: TraceLogGroupList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> TraceLogGroupList:
+def _deserialize_cbor(data: list) -> TraceLogGroupList:
     return [item for item in data if item is not None]

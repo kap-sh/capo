@@ -21,13 +21,13 @@ class BatchMeterUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchMeterUsageResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchMeterUsageResult:
     out: BatchMeterUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_marketplace_metering.types.usage_record_result_list
 
         out["results"] = (
-            capo_marketplace_metering.types.usage_record_result_list.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_record_result_list._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchMeterUsageResult:
         import capo_marketplace_metering.types.usage_record_list
 
         out["unprocessed_records"] = (
-            capo_marketplace_metering.types.usage_record_list.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_record_list._deserialize_aws_json_1_1(
                 data["UnprocessedRecords"]
             )
         )

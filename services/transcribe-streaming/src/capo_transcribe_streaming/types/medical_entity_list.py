@@ -11,7 +11,7 @@ MedicalEntityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MedicalEntityList:
+def _deserialize_json(data: list) -> MedicalEntityList:
     import capo_transcribe_streaming.types.medical_entity
 
     out: MedicalEntityList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MedicalEntityList:
         if item is None:
             continue
         out.append(
-            capo_transcribe_streaming.types.medical_entity.deserialize_json(item)
+            capo_transcribe_streaming.types.medical_entity._deserialize_json(item)
         )
     return out

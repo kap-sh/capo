@@ -11,7 +11,7 @@ PrincipalResourcePermissionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrincipalResourcePermissionsList:
+def _deserialize_json(data: list) -> PrincipalResourcePermissionsList:
     import capo_lakeformation.types.principal_resource_permissions
 
     out: PrincipalResourcePermissionsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PrincipalResourcePermissionsList:
         if item is None:
             continue
         out.append(
-            capo_lakeformation.types.principal_resource_permissions.deserialize_json(
+            capo_lakeformation.types.principal_resource_permissions._deserialize_json(
                 item
             )
         )

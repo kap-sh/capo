@@ -28,7 +28,7 @@ EvaluationFormItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItem) -> dict:
+def _serialize_json(value: EvaluationFormItem) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationFormItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: EvaluationFormItem) -> dict:
         import capo_connect.types.evaluation_form_section
 
         return {
-            "Section": capo_connect.types.evaluation_form_section.serialize_json(
+            "Section": capo_connect.types.evaluation_form_section._serialize_json(
                 value["Section"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: EvaluationFormItem) -> dict:
         import capo_connect.types.evaluation_form_question
 
         return {
-            "Question": capo_connect.types.evaluation_form_question.serialize_json(
+            "Question": capo_connect.types.evaluation_form_question._serialize_json(
                 value["Question"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: EvaluationFormItem) -> dict:
         raise SerializationError("EvaluationFormItem: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluationFormItem:
+def _deserialize_json(data: dict) -> EvaluationFormItem:
     if data.get("Section") is not None:
         import capo_connect.types.evaluation_form_section
 
         return {
-            "Section": capo_connect.types.evaluation_form_section.deserialize_json(
+            "Section": capo_connect.types.evaluation_form_section._deserialize_json(
                 data["Section"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EvaluationFormItem:
         import capo_connect.types.evaluation_form_question
 
         return {
-            "Question": capo_connect.types.evaluation_form_question.deserialize_json(
+            "Question": capo_connect.types.evaluation_form_question._deserialize_json(
                 data["Question"]
             )
         }

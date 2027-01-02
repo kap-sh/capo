@@ -38,7 +38,7 @@ class ApiKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiKey:
+def _deserialize_json(data: dict) -> ApiKey:
     out: ApiKey = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,25 +57,25 @@ def deserialize_json(data: dict) -> ApiKey:
     if data.get("createdDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["created_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["created_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["createdDate"]
         )
     if data.get("lastUpdatedDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["last_updated_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["last_updated_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["lastUpdatedDate"]
         )
     if data.get("stageKeys") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["stage_keys"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["stage_keys"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["stageKeys"]
         )
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     return out

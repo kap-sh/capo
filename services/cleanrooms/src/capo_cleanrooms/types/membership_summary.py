@@ -56,7 +56,7 @@ class MembershipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MembershipSummary:
+def _deserialize_json(data: dict) -> MembershipSummary:
     out: MembershipSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> MembershipSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> MembershipSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> MembershipSummary:
         import capo_cleanrooms.types.member_abilities
 
         out["member_abilities"] = (
-            capo_cleanrooms.types.member_abilities.deserialize_json(
+            capo_cleanrooms.types.member_abilities._deserialize_json(
                 data["memberAbilities"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> MembershipSummary:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["ml_member_abilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.deserialize_json(
+            capo_cleanrooms.types.ml_member_abilities._deserialize_json(
                 data["mlMemberAbilities"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> MembershipSummary:
         import capo_cleanrooms.types.membership_payment_configuration
 
         out["payment_configuration"] = (
-            capo_cleanrooms.types.membership_payment_configuration.deserialize_json(
+            capo_cleanrooms.types.membership_payment_configuration._deserialize_json(
                 data["paymentConfiguration"]
             )
         )

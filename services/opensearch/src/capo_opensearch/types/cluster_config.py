@@ -56,13 +56,13 @@ class ClusterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterConfig) -> dict:
+def _serialize_json(value: ClusterConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["InstanceType"] = (
-            capo_opensearch.types.open_search_partition_instance_type.serialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._serialize_json(
                 value["instance_type"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: ClusterConfig) -> dict:
         import capo_opensearch.types.zone_awareness_config
 
         out["ZoneAwarenessConfig"] = (
-            capo_opensearch.types.zone_awareness_config.serialize_json(
+            capo_opensearch.types.zone_awareness_config._serialize_json(
                 value["zone_awareness_config"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: ClusterConfig) -> dict:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["DedicatedMasterType"] = (
-            capo_opensearch.types.open_search_partition_instance_type.serialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._serialize_json(
                 value["dedicated_master_type"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: ClusterConfig) -> dict:
         import capo_opensearch.types.open_search_warm_partition_instance_type
 
         out["WarmType"] = (
-            capo_opensearch.types.open_search_warm_partition_instance_type.serialize_json(
+            capo_opensearch.types.open_search_warm_partition_instance_type._serialize_json(
                 value["warm_type"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: ClusterConfig) -> dict:
         import capo_opensearch.types.cold_storage_options
 
         out["ColdStorageOptions"] = (
-            capo_opensearch.types.cold_storage_options.serialize_json(
+            capo_opensearch.types.cold_storage_options._serialize_json(
                 value["cold_storage_options"]
             )
         )
@@ -115,19 +115,19 @@ def serialize_json(value: ClusterConfig) -> dict:
     if "node_options" in value:
         import capo_opensearch.types.node_options_list
 
-        out["NodeOptions"] = capo_opensearch.types.node_options_list.serialize_json(
+        out["NodeOptions"] = capo_opensearch.types.node_options_list._serialize_json(
             value["node_options"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClusterConfig:
+def _deserialize_json(data: dict) -> ClusterConfig:
     out: ClusterConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["instance_type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._deserialize_json(
                 data["InstanceType"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> ClusterConfig:
         import capo_opensearch.types.zone_awareness_config
 
         out["zone_awareness_config"] = (
-            capo_opensearch.types.zone_awareness_config.deserialize_json(
+            capo_opensearch.types.zone_awareness_config._deserialize_json(
                 data["ZoneAwarenessConfig"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> ClusterConfig:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["dedicated_master_type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._deserialize_json(
                 data["DedicatedMasterType"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> ClusterConfig:
         import capo_opensearch.types.open_search_warm_partition_instance_type
 
         out["warm_type"] = (
-            capo_opensearch.types.open_search_warm_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_warm_partition_instance_type._deserialize_json(
                 data["WarmType"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> ClusterConfig:
         import capo_opensearch.types.cold_storage_options
 
         out["cold_storage_options"] = (
-            capo_opensearch.types.cold_storage_options.deserialize_json(
+            capo_opensearch.types.cold_storage_options._deserialize_json(
                 data["ColdStorageOptions"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> ClusterConfig:
     if data.get("NodeOptions") is not None:
         import capo_opensearch.types.node_options_list
 
-        out["node_options"] = capo_opensearch.types.node_options_list.deserialize_json(
+        out["node_options"] = capo_opensearch.types.node_options_list._deserialize_json(
             data["NodeOptions"]
         )
     return out

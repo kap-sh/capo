@@ -28,7 +28,7 @@ class ExtensionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExtensionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ExtensionSummary:
     out: ExtensionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionArn") is not None:
         out["extension_arn"] = data["ExtensionArn"]
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_1(data: dict) -> ExtensionSummary:
     if data.get("Status") is not None:
         import capo_sagemaker.types.extension_status
 
-        out["status"] = capo_sagemaker.types.extension_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.extension_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

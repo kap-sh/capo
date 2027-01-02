@@ -14,7 +14,7 @@ class RequestCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RequestCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RequestCertificateResponse:
     out: RequestCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

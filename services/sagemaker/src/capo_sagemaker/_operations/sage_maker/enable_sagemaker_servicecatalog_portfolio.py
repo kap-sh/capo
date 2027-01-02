@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.EnableSagemakerServicecatalogPortfolio"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.enable_sagemaker_servicecatalog_portfolio_input.serialize_aws_json_1_1(
+        capo_sagemaker.types.enable_sagemaker_servicecatalog_portfolio_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

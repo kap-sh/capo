@@ -17,7 +17,7 @@ class DescribeResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeResourceRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["ResourceId"] = value["resource_id"]

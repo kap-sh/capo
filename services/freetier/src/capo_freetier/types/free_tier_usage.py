@@ -33,7 +33,7 @@ class FreeTierUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FreeTierUsage:
+def _deserialize_aws_json_1_0(data: dict) -> FreeTierUsage:
     out: FreeTierUsage = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         out["service"] = data["service"]

@@ -32,7 +32,7 @@ class DaemonDeploymentRevisionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentRevisionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentRevisionDetail:
     out: DaemonDeploymentRevisionDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentRevisionDetail:
         import capo_ecs.types.daemon_deployment_capacity_provider_list
 
         out["capacity_providers"] = (
-            capo_ecs.types.daemon_deployment_capacity_provider_list.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_capacity_provider_list._deserialize_aws_json_1_1(
                 data["capacityProviders"]
             )
         )

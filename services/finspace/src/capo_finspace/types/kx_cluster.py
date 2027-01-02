@@ -59,12 +59,12 @@ class KxCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxCluster:
+def _deserialize_json(data: dict) -> KxCluster:
     out: KxCluster = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_finspace.types.kx_cluster_status
 
-        out["status"] = capo_finspace.types.kx_cluster_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_cluster_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> KxCluster:
     if data.get("clusterType") is not None:
         import capo_finspace.types.kx_cluster_type
 
-        out["cluster_type"] = capo_finspace.types.kx_cluster_type.deserialize_json(
+        out["cluster_type"] = capo_finspace.types.kx_cluster_type._deserialize_json(
             data["clusterType"]
         )
     if data.get("clusterDescription") is not None:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> KxCluster:
     if data.get("volumes") is not None:
         import capo_finspace.types.volumes
 
-        out["volumes"] = capo_finspace.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_finspace.types.volumes._deserialize_json(data["volumes"])
     if data.get("initializationScript") is not None:
         out["initialization_script"] = data["initializationScript"]
     if data.get("executionRole") is not None:
@@ -92,19 +92,23 @@ def deserialize_json(data: dict) -> KxCluster:
     if data.get("azMode") is not None:
         import capo_finspace.types.kx_az_mode
 
-        out["az_mode"] = capo_finspace.types.kx_az_mode.deserialize_json(data["azMode"])
+        out["az_mode"] = capo_finspace.types.kx_az_mode._deserialize_json(
+            data["azMode"]
+        )
     if data.get("availabilityZoneId") is not None:
         out["availability_zone_id"] = data["availabilityZoneId"]
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     return out

@@ -16,13 +16,13 @@ class ListConfigurationBundlesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationBundlesResponse:
+def _deserialize_json(data: dict) -> ListConfigurationBundlesResponse:
     out: ListConfigurationBundlesResponse = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:
         import capo_bedrock_agentcore_control.types.configuration_bundle_summary_list
 
         out["bundles"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.configuration_bundle_summary_list._deserialize_json(
                 data["bundles"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListConfigurationBundlesResponse:
     return out
 
 
-def redact_sensitive(value: ListConfigurationBundlesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListConfigurationBundlesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bundles" in value:
         import capo_bedrock_agentcore_control.types.configuration_bundle_summary_list
 
         out["bundles"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_summary_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.configuration_bundle_summary_list._redact_sensitive(
                 value["bundles"]
             )
         )

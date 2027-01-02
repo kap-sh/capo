@@ -18,14 +18,14 @@ class DataStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataStoreResponse:
+def _deserialize_json(data: dict) -> DataStoreResponse:
     out: DataStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
     if data.get("Readiness") is not None:
         import capo_customer_profiles.types.readiness
 
-        out["readiness"] = capo_customer_profiles.types.readiness.deserialize_json(
+        out["readiness"] = capo_customer_profiles.types.readiness._deserialize_json(
             data["Readiness"]
         )
     return out

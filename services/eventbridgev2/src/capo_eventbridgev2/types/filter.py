@@ -17,16 +17,16 @@ class Filter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Filter) -> dict:
+def _serialize_cbor(value: Filter) -> dict:
     out: dict = {}
     out["Pattern"] = value["pattern"]
     import capo_eventbridgev2.types.filter_scope
 
-    out["Scope"] = capo_eventbridgev2.types.filter_scope.serialize_cbor(value["scope"])
+    out["Scope"] = capo_eventbridgev2.types.filter_scope._serialize_cbor(value["scope"])
     return out
 
 
-def deserialize_cbor(data: dict) -> Filter:
+def _deserialize_cbor(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("Pattern") is not None:
         out["pattern"] = data["Pattern"]
@@ -35,7 +35,7 @@ def deserialize_cbor(data: dict) -> Filter:
     if data.get("Scope") is not None:
         import capo_eventbridgev2.types.filter_scope
 
-        out["scope"] = capo_eventbridgev2.types.filter_scope.deserialize_cbor(
+        out["scope"] = capo_eventbridgev2.types.filter_scope._deserialize_cbor(
             data["Scope"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> Filter:
     return out
 
 
-def redact_sensitive(value: Filter) -> dict[str, Any]:
+def _redact_sensitive(value: Filter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pattern" in value:
         out["pattern"] = "*** Sensitive Data Redacted ***"

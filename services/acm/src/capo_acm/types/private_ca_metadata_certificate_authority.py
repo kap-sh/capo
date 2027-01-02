@@ -47,12 +47,12 @@ class PrivateCaMetadataCertificateAuthority(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthority:
+def _deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthority:
     out: PrivateCaMetadataCertificateAuthority = {}  # type: ignore[typeddict-item]
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthorit
         import capo_acm.types.private_ca_metadata_certificate_authority_status
 
         out["status"] = (
-            capo_acm.types.private_ca_metadata_certificate_authority_status.deserialize_aws_json_1_1(
+            capo_acm.types.private_ca_metadata_certificate_authority_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthorit
         import capo_acm.types.private_ca_certificate_authority_type
 
         out["type"] = (
-            capo_acm.types.private_ca_certificate_authority_type.deserialize_aws_json_1_1(
+            capo_acm.types.private_ca_certificate_authority_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthorit
         import capo_acm.types.private_ca_certificate_authority_usage_mode
 
         out["usage_mode"] = (
-            capo_acm.types.private_ca_certificate_authority_usage_mode.deserialize_aws_json_1_1(
+            capo_acm.types.private_ca_certificate_authority_usage_mode._deserialize_aws_json_1_1(
                 data["UsageMode"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthorit
         import capo_acm.types.private_ca_key_storage_security_standard
 
         out["key_storage_security_standard"] = (
-            capo_acm.types.private_ca_key_storage_security_standard.deserialize_aws_json_1_1(
+            capo_acm.types.private_ca_key_storage_security_standard._deserialize_aws_json_1_1(
                 data["KeyStorageSecurityStandard"]
             )
         )
@@ -96,26 +96,26 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthorit
     if data.get("NotBefore") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_before"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_before"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotBefore"]
         )
     if data.get("NotAfter") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_after"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_after"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotAfter"]
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["created_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("LastStateChangeAt") is not None:
         import capo_acm.types._prelude.timestamp
 
         out["last_state_change_at"] = (
-            capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["LastStateChangeAt"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateCaMetadataCertificateAuthorit
         import capo_acm.types._prelude.timestamp
 
         out["restorable_until"] = (
-            capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["RestorableUntil"]
             )
         )

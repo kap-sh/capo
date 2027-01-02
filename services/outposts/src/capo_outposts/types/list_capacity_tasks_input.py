@@ -25,6 +25,6 @@ class ListCapacityTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCapacityTasksInput) -> dict:
+def _serialize_json(value: ListCapacityTasksInput) -> dict:
     out: dict = {}
     return out

@@ -9,14 +9,14 @@ class SecurityGroupRuleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupRuleConfiguration) -> dict:
+def _serialize_json(value: SecurityGroupRuleConfiguration) -> dict:
     out: dict = {}
     if "enable_referencing" in value:
         out["enableReferencing"] = value["enable_referencing"]
     return out
 
 
-def deserialize_json(data: dict) -> SecurityGroupRuleConfiguration:
+def _deserialize_json(data: dict) -> SecurityGroupRuleConfiguration:
     out: SecurityGroupRuleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enableReferencing") is not None:
         out["enable_referencing"] = data["enableReferencing"]

@@ -6,9 +6,9 @@ LogExportAnalysisType: TypeAlias = Literal["PROTECTED_QUERY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogExportAnalysisType) -> str:
+def _serialize_json(value: LogExportAnalysisType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LogExportAnalysisType:
+def _deserialize_json(data: str) -> LogExportAnalysisType:
     return cast(LogExportAnalysisType, data)

@@ -49,7 +49,7 @@ class UpdateProjectInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProjectInput) -> dict:
+def _serialize_json(value: UpdateProjectInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -58,13 +58,13 @@ def serialize_json(value: UpdateProjectInput) -> dict:
     if "resource_tags" in value:
         import capo_datazone.types.tags
 
-        out["resourceTags"] = capo_datazone.types.tags.serialize_json(
+        out["resourceTags"] = capo_datazone.types.tags._serialize_json(
             value["resource_tags"]
         )
     if "glossary_terms" in value:
         import capo_datazone.types.glossary_terms
 
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
+        out["glossaryTerms"] = capo_datazone.types.glossary_terms._serialize_json(
             value["glossary_terms"]
         )
     if "domain_unit_id" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: UpdateProjectInput) -> dict:
         import capo_datazone.types.environment_deployment_details
 
         out["environmentDeploymentDetails"] = (
-            capo_datazone.types.environment_deployment_details.serialize_json(
+            capo_datazone.types.environment_deployment_details._serialize_json(
                 value["environment_deployment_details"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: UpdateProjectInput) -> dict:
         import capo_datazone.types.environment_configuration_user_parameters_list
 
         out["userParameters"] = (
-            capo_datazone.types.environment_configuration_user_parameters_list.serialize_json(
+            capo_datazone.types.environment_configuration_user_parameters_list._serialize_json(
                 value["user_parameters"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_json(value: UpdateProjectInput) -> dict:
         import capo_datazone.types.project_profile_action
 
         out["projectProfileAction"] = (
-            capo_datazone.types.project_profile_action.serialize_json(
+            capo_datazone.types.project_profile_action._serialize_json(
                 value["project_profile_action"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateProjectInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProjectInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -108,7 +108,7 @@ def redact_sensitive(value: UpdateProjectInput) -> dict[str, Any]:
         import capo_datazone.types.environment_configuration_user_parameters_list
 
         out["user_parameters"] = (
-            capo_datazone.types.environment_configuration_user_parameters_list.redact_sensitive(
+            capo_datazone.types.environment_configuration_user_parameters_list._redact_sensitive(
                 value["user_parameters"]
             )
         )

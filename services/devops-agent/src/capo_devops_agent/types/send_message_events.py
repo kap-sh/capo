@@ -79,7 +79,7 @@ _SendMessageEvents: TypeAlias = (
 SendMessageEvents: TypeAlias = AnyIterator[_SendMessageEvents]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _SendMessageEvents:
     headers = message.headers
@@ -103,7 +103,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_response_created_event
 
             return {
-                "responseCreated": capo_devops_agent.types.send_message_response_created_event.deserialize_event_json(
+                "responseCreated": capo_devops_agent.types.send_message_response_created_event._deserialize_event_json(
                     message
                 )
             }
@@ -111,7 +111,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_response_in_progress_event
 
             return {
-                "responseInProgress": capo_devops_agent.types.send_message_response_in_progress_event.deserialize_event_json(
+                "responseInProgress": capo_devops_agent.types.send_message_response_in_progress_event._deserialize_event_json(
                     message
                 )
             }
@@ -119,7 +119,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_response_completed_event
 
             return {
-                "responseCompleted": capo_devops_agent.types.send_message_response_completed_event.deserialize_event_json(
+                "responseCompleted": capo_devops_agent.types.send_message_response_completed_event._deserialize_event_json(
                     message
                 )
             }
@@ -127,7 +127,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_response_failed_event
 
             return {
-                "responseFailed": capo_devops_agent.types.send_message_response_failed_event.deserialize_event_json(
+                "responseFailed": capo_devops_agent.types.send_message_response_failed_event._deserialize_event_json(
                     message
                 )
             }
@@ -135,7 +135,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_summary_event
 
             return {
-                "summary": capo_devops_agent.types.send_message_summary_event.deserialize_event_json(
+                "summary": capo_devops_agent.types.send_message_summary_event._deserialize_event_json(
                     message
                 )
             }
@@ -143,7 +143,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_heartbeat_event
 
             return {
-                "heartbeat": capo_devops_agent.types.send_message_heartbeat_event.deserialize_event_json(
+                "heartbeat": capo_devops_agent.types.send_message_heartbeat_event._deserialize_event_json(
                     message
                 )
             }
@@ -151,7 +151,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_content_block_start_event
 
             return {
-                "contentBlockStart": capo_devops_agent.types.send_message_content_block_start_event.deserialize_event_json(
+                "contentBlockStart": capo_devops_agent.types.send_message_content_block_start_event._deserialize_event_json(
                     message
                 )
             }
@@ -159,7 +159,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_content_block_delta_event
 
             return {
-                "contentBlockDelta": capo_devops_agent.types.send_message_content_block_delta_event.deserialize_event_json(
+                "contentBlockDelta": capo_devops_agent.types.send_message_content_block_delta_event._deserialize_event_json(
                     message
                 )
             }
@@ -167,7 +167,7 @@ def deserialize_event_json(
             import capo_devops_agent.types.send_message_content_block_stop_event
 
             return {
-                "contentBlockStop": capo_devops_agent.types.send_message_content_block_stop_event.deserialize_event_json(
+                "contentBlockStop": capo_devops_agent.types.send_message_content_block_stop_event._deserialize_event_json(
                     message
                 )
             }

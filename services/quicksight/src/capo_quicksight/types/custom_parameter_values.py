@@ -31,13 +31,13 @@ class CustomParameterValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomParameterValues) -> dict:
+def _serialize_json(value: CustomParameterValues) -> dict:
     out: dict = {}
     if "string_values" in value:
         import capo_quicksight.types.string_default_value_list
 
         out["StringValues"] = (
-            capo_quicksight.types.string_default_value_list.serialize_json(
+            capo_quicksight.types.string_default_value_list._serialize_json(
                 value["string_values"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: CustomParameterValues) -> dict:
         import capo_quicksight.types.integer_default_value_list
 
         out["IntegerValues"] = (
-            capo_quicksight.types.integer_default_value_list.serialize_json(
+            capo_quicksight.types.integer_default_value_list._serialize_json(
                 value["integer_values"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: CustomParameterValues) -> dict:
         import capo_quicksight.types.decimal_default_value_list
 
         out["DecimalValues"] = (
-            capo_quicksight.types.decimal_default_value_list.serialize_json(
+            capo_quicksight.types.decimal_default_value_list._serialize_json(
                 value["decimal_values"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: CustomParameterValues) -> dict:
         import capo_quicksight.types.date_time_default_value_list
 
         out["DateTimeValues"] = (
-            capo_quicksight.types.date_time_default_value_list.serialize_json(
+            capo_quicksight.types.date_time_default_value_list._serialize_json(
                 value["date_time_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomParameterValues:
+def _deserialize_json(data: dict) -> CustomParameterValues:
     out: CustomParameterValues = {}  # type: ignore[typeddict-item]
     if data.get("StringValues") is not None:
         import capo_quicksight.types.string_default_value_list
 
         out["string_values"] = (
-            capo_quicksight.types.string_default_value_list.deserialize_json(
+            capo_quicksight.types.string_default_value_list._deserialize_json(
                 data["StringValues"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CustomParameterValues:
         import capo_quicksight.types.integer_default_value_list
 
         out["integer_values"] = (
-            capo_quicksight.types.integer_default_value_list.deserialize_json(
+            capo_quicksight.types.integer_default_value_list._deserialize_json(
                 data["IntegerValues"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> CustomParameterValues:
         import capo_quicksight.types.decimal_default_value_list
 
         out["decimal_values"] = (
-            capo_quicksight.types.decimal_default_value_list.deserialize_json(
+            capo_quicksight.types.decimal_default_value_list._deserialize_json(
                 data["DecimalValues"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_json(data: dict) -> CustomParameterValues:
         import capo_quicksight.types.date_time_default_value_list
 
         out["date_time_values"] = (
-            capo_quicksight.types.date_time_default_value_list.deserialize_json(
+            capo_quicksight.types.date_time_default_value_list._deserialize_json(
                 data["DateTimeValues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomParameterValues) -> dict[str, Any]:
+def _redact_sensitive(value: CustomParameterValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "string_values" in value:
         import capo_quicksight.types.string_default_value_list
 
         out["string_values"] = (
-            capo_quicksight.types.string_default_value_list.redact_sensitive(
+            capo_quicksight.types.string_default_value_list._redact_sensitive(
                 value["string_values"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: CustomParameterValues) -> dict[str, Any]:
         import capo_quicksight.types.integer_default_value_list
 
         out["integer_values"] = (
-            capo_quicksight.types.integer_default_value_list.redact_sensitive(
+            capo_quicksight.types.integer_default_value_list._redact_sensitive(
                 value["integer_values"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: CustomParameterValues) -> dict[str, Any]:
         import capo_quicksight.types.decimal_default_value_list
 
         out["decimal_values"] = (
-            capo_quicksight.types.decimal_default_value_list.redact_sensitive(
+            capo_quicksight.types.decimal_default_value_list._redact_sensitive(
                 value["decimal_values"]
             )
         )
@@ -135,7 +135,7 @@ def redact_sensitive(value: CustomParameterValues) -> dict[str, Any]:
         import capo_quicksight.types.date_time_default_value_list
 
         out["date_time_values"] = (
-            capo_quicksight.types.date_time_default_value_list.redact_sensitive(
+            capo_quicksight.types.date_time_default_value_list._redact_sensitive(
                 value["date_time_values"]
             )
         )

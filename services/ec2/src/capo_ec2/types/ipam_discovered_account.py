@@ -34,7 +34,7 @@ class IpamDiscoveredAccount(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamDiscoveredAccount:
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveredAccount:
     out: IpamDiscoveredAccount = {}  # type: ignore[typeddict-item]
     child_account_id = el.find("accountId")
     if child_account_id is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredAccount:
         import capo_ec2.types.ipam_discovery_failure_reason
 
         out["failure_reason"] = (
-            capo_ec2.types.ipam_discovery_failure_reason.deserialize_ec2_query(
+            capo_ec2.types.ipam_discovery_failure_reason._deserialize_ec2_query(
                 child_failure_reason
             )
         )
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredAccount:
         import capo_ec2.types.millisecond_date_time
 
         out["last_attempted_discovery_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_attempted_discovery_time
             )
         )
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredAccount:
         import capo_ec2.types.millisecond_date_time
 
         out["last_successful_discovery_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_successful_discovery_time
             )
         )

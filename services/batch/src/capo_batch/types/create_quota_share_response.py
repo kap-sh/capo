@@ -16,7 +16,7 @@ class CreateQuotaShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateQuotaShareResponse:
+def _deserialize_json(data: dict) -> CreateQuotaShareResponse:
     out: CreateQuotaShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("quotaShareName") is not None:
         out["quota_share_name"] = data["quotaShareName"]

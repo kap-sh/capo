@@ -11,12 +11,12 @@ CisScanConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CisScanConfigurationList:
+def _deserialize_json(data: list) -> CisScanConfigurationList:
     import capo_inspector2.types.cis_scan_configuration
 
     out: CisScanConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.cis_scan_configuration.deserialize_json(item))
+        out.append(capo_inspector2.types.cis_scan_configuration._deserialize_json(item))
     return out

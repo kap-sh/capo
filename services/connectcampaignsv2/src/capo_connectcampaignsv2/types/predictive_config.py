@@ -20,7 +20,7 @@ class PredictiveConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictiveConfig) -> dict:
+def _serialize_json(value: PredictiveConfig) -> dict:
     out: dict = {}
     out["bandwidthAllocation"] = (
         "NaN"
@@ -35,14 +35,14 @@ def serialize_json(value: PredictiveConfig) -> dict:
         import capo_connectcampaignsv2.types.pacing_strategy_list
 
         out["pacingStrategies"] = (
-            capo_connectcampaignsv2.types.pacing_strategy_list.serialize_json(
+            capo_connectcampaignsv2.types.pacing_strategy_list._serialize_json(
                 value["pacing_strategies"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PredictiveConfig:
+def _deserialize_json(data: dict) -> PredictiveConfig:
     out: PredictiveConfig = {}  # type: ignore[typeddict-item]
     if data.get("bandwidthAllocation") is not None:
         out["bandwidth_allocation"] = float(data["bandwidthAllocation"])
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PredictiveConfig:
         import capo_connectcampaignsv2.types.pacing_strategy_list
 
         out["pacing_strategies"] = (
-            capo_connectcampaignsv2.types.pacing_strategy_list.deserialize_json(
+            capo_connectcampaignsv2.types.pacing_strategy_list._deserialize_json(
                 data["pacingStrategies"]
             )
         )

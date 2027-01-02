@@ -18,13 +18,13 @@ class ListLicenseServerEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLicenseServerEndpointsResponse:
+def _deserialize_json(data: dict) -> ListLicenseServerEndpointsResponse:
     out: ListLicenseServerEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseServerEndpoints") is not None:
         import capo_license_manager_user_subscriptions.types.license_server_endpoint_list
 
         out["license_server_endpoints"] = (
-            capo_license_manager_user_subscriptions.types.license_server_endpoint_list.deserialize_json(
+            capo_license_manager_user_subscriptions.types.license_server_endpoint_list._deserialize_json(
                 data["LicenseServerEndpoints"]
             )
         )

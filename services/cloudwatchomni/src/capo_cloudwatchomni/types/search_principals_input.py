@@ -23,7 +23,7 @@ class SearchPrincipalsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchPrincipalsInput) -> dict:
+def _serialize_cbor(value: SearchPrincipalsInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     out["searchQuery"] = value["search_query"]

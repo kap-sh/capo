@@ -18,29 +18,29 @@ class SlackTransmissionTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackTransmissionTarget) -> dict:
+def _serialize_json(value: SlackTransmissionTarget) -> dict:
     out: dict = {}
     import capo_devops_agent.types.slack_channel
 
-    out["opsOncallTarget"] = capo_devops_agent.types.slack_channel.serialize_json(
+    out["opsOncallTarget"] = capo_devops_agent.types.slack_channel._serialize_json(
         value["ops_oncall_target"]
     )
     if "ops_sre_target" in value:
         import capo_devops_agent.types.slack_channel
 
-        out["opsSRETarget"] = capo_devops_agent.types.slack_channel.serialize_json(
+        out["opsSRETarget"] = capo_devops_agent.types.slack_channel._serialize_json(
             value["ops_sre_target"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlackTransmissionTarget:
+def _deserialize_json(data: dict) -> SlackTransmissionTarget:
     out: SlackTransmissionTarget = {}  # type: ignore[typeddict-item]
     if data.get("opsOncallTarget") is not None:
         import capo_devops_agent.types.slack_channel
 
         out["ops_oncall_target"] = (
-            capo_devops_agent.types.slack_channel.deserialize_json(
+            capo_devops_agent.types.slack_channel._deserialize_json(
                 data["opsOncallTarget"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SlackTransmissionTarget:
     if data.get("opsSRETarget") is not None:
         import capo_devops_agent.types.slack_channel
 
-        out["ops_sre_target"] = capo_devops_agent.types.slack_channel.deserialize_json(
+        out["ops_sre_target"] = capo_devops_agent.types.slack_channel._deserialize_json(
             data["opsSRETarget"]
         )
     return out

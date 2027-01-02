@@ -48,7 +48,7 @@ class BusinessPlanHistoryEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
     out: BusinessPlanHistoryEntry = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
         import capo_partnercentral_account.types.business_plan_history_scope
 
         out["scope"] = (
-            capo_partnercentral_account.types.business_plan_history_scope.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_scope._deserialize_aws_json_1_0(
                 data["Scope"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
         import capo_partnercentral_account.types.business_plan_history_action
 
         out["action"] = (
-            capo_partnercentral_account.types.business_plan_history_action.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_action._deserialize_aws_json_1_0(
                 data["Action"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
         import capo_partnercentral_account.types.business_plan_item_type
 
         out["type"] = (
-            capo_partnercentral_account.types.business_plan_item_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
         import capo_partnercentral_account.types.business_plan_history_change_actor
 
         out["changed_by"] = (
-            capo_partnercentral_account.types.business_plan_history_change_actor.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_change_actor._deserialize_aws_json_1_0(
                 data["ChangedBy"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
         import capo_partnercentral_account.types.date_time
 
         out["changed_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["ChangedAt"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
         import capo_partnercentral_account.types.business_plan_history_attribute_change_list
 
         out["changes"] = (
-            capo_partnercentral_account.types.business_plan_history_attribute_change_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_attribute_change_list._deserialize_aws_json_1_0(
                 data["Changes"]
             )
         )
@@ -146,13 +146,13 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
     return out
 
 
-def redact_sensitive(value: BusinessPlanHistoryEntry) -> dict[str, Any]:
+def _redact_sensitive(value: BusinessPlanHistoryEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "changes" in value:
         import capo_partnercentral_account.types.business_plan_history_attribute_change_list
 
         out["changes"] = (
-            capo_partnercentral_account.types.business_plan_history_attribute_change_list.redact_sensitive(
+            capo_partnercentral_account.types.business_plan_history_attribute_change_list._redact_sensitive(
                 value["changes"]
             )
         )

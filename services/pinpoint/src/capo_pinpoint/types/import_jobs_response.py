@@ -19,12 +19,12 @@ class ImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportJobsResponse:
+def _deserialize_json(data: dict) -> ImportJobsResponse:
     out: ImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_pinpoint.types.list_of_import_job_response
 
-        out["item"] = capo_pinpoint.types.list_of_import_job_response.deserialize_json(
+        out["item"] = capo_pinpoint.types.list_of_import_job_response._deserialize_json(
             data["Item"]
         )
     if data.get("NextToken") is not None:

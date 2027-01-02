@@ -17,12 +17,12 @@ class MfaMethod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MfaMethod:
+def _deserialize_json(data: dict) -> MfaMethod:
     out: MfaMethod = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_mpa.types.mfa_type
 
-        out["type"] = capo_mpa.types.mfa_type.deserialize_json(data["Type"])
+        out["type"] = capo_mpa.types.mfa_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> MfaMethod:
     if data.get("SyncStatus") is not None:
         import capo_mpa.types.mfa_sync_status
 
-        out["sync_status"] = capo_mpa.types.mfa_sync_status.deserialize_json(
+        out["sync_status"] = capo_mpa.types.mfa_sync_status._deserialize_json(
             data["SyncStatus"]
         )
     else:

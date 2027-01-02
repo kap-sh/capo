@@ -22,7 +22,7 @@ class Progress(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Progress:
+def _deserialize_xml(el: Element) -> Progress:
     out: Progress = {}  # type: ignore[typeddict-item]
     child_bytes_scanned = el.find("BytesScanned")
     if child_bytes_scanned is not None:

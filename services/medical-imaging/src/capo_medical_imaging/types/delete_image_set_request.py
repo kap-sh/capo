@@ -17,6 +17,6 @@ class DeleteImageSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteImageSetRequest) -> dict:
+def _serialize_json(value: DeleteImageSetRequest) -> dict:
     out: dict = {}
     return out

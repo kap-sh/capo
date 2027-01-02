@@ -35,7 +35,7 @@ class UpdateDevEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDevEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDevEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     if "public_key" in value:
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: UpdateDevEndpointRequest) -> dict:
     if "add_public_keys" in value:
         import capo_glue.types.public_keys_list
 
-        out["AddPublicKeys"] = capo_glue.types.public_keys_list.serialize_aws_json_1_1(
+        out["AddPublicKeys"] = capo_glue.types.public_keys_list._serialize_aws_json_1_1(
             value["add_public_keys"]
         )
     if "delete_public_keys" in value:
         import capo_glue.types.public_keys_list
 
         out["DeletePublicKeys"] = (
-            capo_glue.types.public_keys_list.serialize_aws_json_1_1(
+            capo_glue.types.public_keys_list._serialize_aws_json_1_1(
                 value["delete_public_keys"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdateDevEndpointRequest) -> dict:
         import capo_glue.types.dev_endpoint_custom_libraries
 
         out["CustomLibraries"] = (
-            capo_glue.types.dev_endpoint_custom_libraries.serialize_aws_json_1_1(
+            capo_glue.types.dev_endpoint_custom_libraries._serialize_aws_json_1_1(
                 value["custom_libraries"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_aws_json_1_1(value: UpdateDevEndpointRequest) -> dict:
     if "delete_arguments" in value:
         import capo_glue.types.string_list
 
-        out["DeleteArguments"] = capo_glue.types.string_list.serialize_aws_json_1_1(
+        out["DeleteArguments"] = capo_glue.types.string_list._serialize_aws_json_1_1(
             value["delete_arguments"]
         )
     if "add_arguments" in value:
         import capo_glue.types.map_value
 
-        out["AddArguments"] = capo_glue.types.map_value.serialize_aws_json_1_1(
+        out["AddArguments"] = capo_glue.types.map_value._serialize_aws_json_1_1(
             value["add_arguments"]
         )
     return out

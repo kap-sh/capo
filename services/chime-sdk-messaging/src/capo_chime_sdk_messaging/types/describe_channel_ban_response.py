@@ -14,26 +14,26 @@ class DescribeChannelBanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeChannelBanResponse:
+def _deserialize_json(data: dict) -> DescribeChannelBanResponse:
     out: DescribeChannelBanResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelBan") is not None:
         import capo_chime_sdk_messaging.types.channel_ban
 
         out["channel_ban"] = (
-            capo_chime_sdk_messaging.types.channel_ban.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_ban._deserialize_json(
                 data["ChannelBan"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeChannelBanResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeChannelBanResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_ban" in value:
         import capo_chime_sdk_messaging.types.channel_ban
 
         out["channel_ban"] = (
-            capo_chime_sdk_messaging.types.channel_ban.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_ban._redact_sensitive(
                 value["channel_ban"]
             )
         )

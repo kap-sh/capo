@@ -10,9 +10,9 @@ SigningAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningAlgorithm) -> str:
+def _serialize_json(value: SigningAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SigningAlgorithm:
+def _deserialize_json(data: str) -> SigningAlgorithm:
     return cast(SigningAlgorithm, data)

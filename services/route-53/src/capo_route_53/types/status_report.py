@@ -19,7 +19,7 @@ class StatusReport(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> StatusReport:
+def _deserialize_xml(el: Element) -> StatusReport:
     out: StatusReport = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
@@ -28,7 +28,7 @@ def deserialize_xml(el: Element) -> StatusReport:
     if child_checked_time is not None:
         import capo_route_53.types.time_stamp
 
-        out["checked_time"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["checked_time"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_checked_time
         )
     return out

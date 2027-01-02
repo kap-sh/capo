@@ -11,12 +11,12 @@ PrimaryAttributeValueFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryAttributeValueFilters) -> list:
+def _serialize_json(value: PrimaryAttributeValueFilters) -> list:
     import capo_connect.types.primary_attribute_value_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.primary_attribute_value_filter.serialize_json(item)
+            capo_connect.types.primary_attribute_value_filter._serialize_json(item)
         )
     return out

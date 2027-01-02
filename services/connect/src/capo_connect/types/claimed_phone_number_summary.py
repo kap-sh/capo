@@ -50,7 +50,7 @@ class ClaimedPhoneNumberSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClaimedPhoneNumberSummary:
+def _deserialize_json(data: dict) -> ClaimedPhoneNumberSummary:
     out: ClaimedPhoneNumberSummary = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberId") is not None:
         out["phone_number_id"] = data["PhoneNumberId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ClaimedPhoneNumberSummary:
         import capo_connect.types.phone_number_country_code
 
         out["phone_number_country_code"] = (
-            capo_connect.types.phone_number_country_code.deserialize_json(
+            capo_connect.types.phone_number_country_code._deserialize_json(
                 data["PhoneNumberCountryCode"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ClaimedPhoneNumberSummary:
         import capo_connect.types.phone_number_type
 
         out["phone_number_type"] = (
-            capo_connect.types.phone_number_type.deserialize_json(
+            capo_connect.types.phone_number_type._deserialize_json(
                 data["PhoneNumberType"]
             )
         )
@@ -83,12 +83,12 @@ def deserialize_json(data: dict) -> ClaimedPhoneNumberSummary:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("PhoneNumberStatus") is not None:
         import capo_connect.types.phone_number_status
 
         out["phone_number_status"] = (
-            capo_connect.types.phone_number_status.deserialize_json(
+            capo_connect.types.phone_number_status._deserialize_json(
                 data["PhoneNumberStatus"]
             )
         )

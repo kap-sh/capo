@@ -23,7 +23,7 @@ class StartBotResourceGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBotResourceGenerationRequest) -> dict:
+def _serialize_json(value: StartBotResourceGenerationRequest) -> dict:
     out: dict = {}
     out["generationInputPrompt"] = value["generation_input_prompt"]
     return out

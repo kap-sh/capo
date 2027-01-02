@@ -20,13 +20,13 @@ class OpsItemInvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpsItemInvalidParameterException_:
+def _deserialize_aws_json_1_1(data: dict) -> OpsItemInvalidParameterException_:
     out: OpsItemInvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("ParameterNames") is not None:
         import capo_ssm.types.ops_item_parameter_names_list
 
         out["parameter_names"] = (
-            capo_ssm.types.ops_item_parameter_names_list.deserialize_aws_json_1_1(
+            capo_ssm.types.ops_item_parameter_names_list._deserialize_aws_json_1_1(
                 data["ParameterNames"]
             )
         )
@@ -58,7 +58,7 @@ class OpsItemInvalidParameterException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "OpsItemInvalidParameterException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

@@ -9,5 +9,5 @@ DeploymentFilterKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentFilterKey) -> str:
+def _serialize_json(value: DeploymentFilterKey) -> str:
     return value

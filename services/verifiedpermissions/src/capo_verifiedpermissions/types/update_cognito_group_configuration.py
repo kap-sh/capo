@@ -16,13 +16,13 @@ class UpdateCognitoGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCognitoGroupConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCognitoGroupConfiguration) -> dict:
     out: dict = {}
     out["groupEntityType"] = value["group_entity_type"]
     return out
 
 
-def redact_sensitive(value: UpdateCognitoGroupConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCognitoGroupConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_entity_type" in value:
         out["group_entity_type"] = "*** Sensitive Data Redacted ***"

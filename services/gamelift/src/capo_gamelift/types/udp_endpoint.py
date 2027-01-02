@@ -19,7 +19,7 @@ class UDPEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UDPEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> UDPEndpoint:
     out: UDPEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> UDPEndpoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UDPEndpoint:
+def _deserialize_cbor(data: dict) -> UDPEndpoint:
     out: UDPEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

@@ -17,9 +17,9 @@ HealthCheckSourceStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> HealthCheckSourceStatus:
+def _from_xml_text(text: str) -> HealthCheckSourceStatus:
     return cast(HealthCheckSourceStatus, text)
 
 
-def deserialize_xml(el: Element) -> HealthCheckSourceStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> HealthCheckSourceStatus:
+    return _from_xml_text(el.text or "")

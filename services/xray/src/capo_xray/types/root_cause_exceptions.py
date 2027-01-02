@@ -11,12 +11,12 @@ RootCauseExceptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RootCauseExceptions:
+def _deserialize_json(data: list) -> RootCauseExceptions:
     import capo_xray.types.root_cause_exception
 
     out: RootCauseExceptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.root_cause_exception.deserialize_json(item))
+        out.append(capo_xray.types.root_cause_exception._deserialize_json(item))
     return out

@@ -37,7 +37,7 @@ class AgentRecommendationRemediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentRecommendationRemediation:
+def _deserialize_json(data: dict) -> AgentRecommendationRemediation:
     out: AgentRecommendationRemediation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationArn") is not None:
         out["recommendation_arn"] = data["recommendationArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AgentRecommendationRemediation:
     if data.get("type") is not None:
         import capo_wellarchitected.types.remediation_type
 
-        out["type"] = capo_wellarchitected.types.remediation_type.deserialize_json(
+        out["type"] = capo_wellarchitected.types.remediation_type._deserialize_json(
             data["type"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AgentRecommendationRemediation:
     if data.get("steps") is not None:
         import capo_wellarchitected.types.remediation_steps
 
-        out["steps"] = capo_wellarchitected.types.remediation_steps.deserialize_json(
+        out["steps"] = capo_wellarchitected.types.remediation_steps._deserialize_json(
             data["steps"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AgentRecommendationRemediation:
         import capo_wellarchitected.types.resource_links
 
         out["resource_links"] = (
-            capo_wellarchitected.types.resource_links.deserialize_json(
+            capo_wellarchitected.types.resource_links._deserialize_json(
                 data["resourceLinks"]
             )
         )
@@ -96,12 +96,12 @@ def deserialize_json(data: dict) -> AgentRecommendationRemediation:
     return out
 
 
-def redact_sensitive(value: AgentRecommendationRemediation) -> dict[str, Any]:
+def _redact_sensitive(value: AgentRecommendationRemediation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "steps" in value:
         import capo_wellarchitected.types.remediation_steps
 
-        out["steps"] = capo_wellarchitected.types.remediation_steps.redact_sensitive(
+        out["steps"] = capo_wellarchitected.types.remediation_steps._redact_sensitive(
             value["steps"]
         )
     return out

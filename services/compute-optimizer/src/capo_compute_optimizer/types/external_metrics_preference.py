@@ -16,26 +16,26 @@ class ExternalMetricsPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExternalMetricsPreference) -> dict:
+def _serialize_aws_json_1_0(value: ExternalMetricsPreference) -> dict:
     out: dict = {}
     if "source" in value:
         import capo_compute_optimizer.types.external_metrics_source
 
         out["source"] = (
-            capo_compute_optimizer.types.external_metrics_source.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.external_metrics_source._serialize_aws_json_1_0(
                 value["source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExternalMetricsPreference:
+def _deserialize_aws_json_1_0(data: dict) -> ExternalMetricsPreference:
     out: ExternalMetricsPreference = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_compute_optimizer.types.external_metrics_source
 
         out["source"] = (
-            capo_compute_optimizer.types.external_metrics_source.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.external_metrics_source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> ExternalMetricsPreference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExternalMetricsPreference) -> dict:
+def _serialize_cbor(value: ExternalMetricsPreference) -> dict:
     out: dict = {}
     if "source" in value:
         import capo_compute_optimizer.types.external_metrics_source
 
         out["source"] = (
-            capo_compute_optimizer.types.external_metrics_source.serialize_cbor(
+            capo_compute_optimizer.types.external_metrics_source._serialize_cbor(
                 value["source"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ExternalMetricsPreference:
+def _deserialize_cbor(data: dict) -> ExternalMetricsPreference:
     out: ExternalMetricsPreference = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_compute_optimizer.types.external_metrics_source
 
         out["source"] = (
-            capo_compute_optimizer.types.external_metrics_source.deserialize_cbor(
+            capo_compute_optimizer.types.external_metrics_source._deserialize_cbor(
                 data["source"]
             )
         )

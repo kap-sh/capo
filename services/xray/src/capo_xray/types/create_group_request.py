@@ -25,7 +25,7 @@ class CreateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupRequest) -> dict:
+def _serialize_json(value: CreateGroupRequest) -> dict:
     out: dict = {}
     out["GroupName"] = value["group_name"]
     if "filter_expression" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: CreateGroupRequest) -> dict:
         import capo_xray.types.insights_configuration
 
         out["InsightsConfiguration"] = (
-            capo_xray.types.insights_configuration.serialize_json(
+            capo_xray.types.insights_configuration._serialize_json(
                 value["insights_configuration"]
             )
         )
     if "tags" in value:
         import capo_xray.types.tag_list
 
-        out["Tags"] = capo_xray.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_xray.types.tag_list._serialize_json(value["tags"])
     return out

@@ -60,7 +60,7 @@ class SnapshotOperationInfoDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
     out: SnapshotOperationInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotOperationId") is not None:
         out["snapshot_operation_id"] = data["SnapshotOperationId"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.snapshot_operation
 
         out["snapshot_operation"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation._deserialize_aws_json_1_1(
                 data["SnapshotOperation"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.snapshot_operation_status
 
         out["snapshot_operation_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_status._deserialize_aws_json_1_1(
                 data["SnapshotOperationStatus"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.encryption_configuration_description
 
         out["source_encryption_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.encryption_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.encryption_configuration_description._deserialize_aws_json_1_1(
                 data["SourceEncryptionConfigurationDescription"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.encryption_configuration_description
 
         out["destination_encryption_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.encryption_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.encryption_configuration_description._deserialize_aws_json_1_1(
                 data["DestinationEncryptionConfigurationDescription"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.snapshot_operation_location_description
 
         out["snapshot_source_location_description"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_location_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_location_description._deserialize_aws_json_1_1(
                 data["SnapshotSourceLocationDescription"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.snapshot_operation_location_description
 
         out["snapshot_destination_location_description"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_location_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_location_description._deserialize_aws_json_1_1(
                 data["SnapshotDestinationLocationDescription"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.application_operation_description
 
         out["application_operation_description"] = (
-            capo_kinesis_analytics_v2.types.application_operation_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_operation_description._deserialize_aws_json_1_1(
                 data["ApplicationOperationDescription"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["start_time"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["end_time"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.snapshot_operation_failure_details
 
         out["snapshot_operation_failure_details"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_failure_details.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_failure_details._deserialize_aws_json_1_1(
                 data["SnapshotOperationFailureDetails"]
             )
         )

@@ -11,7 +11,7 @@ AccountEntityAggregatesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccountEntityAggregatesList:
+def _deserialize_aws_json_1_1(data: list) -> AccountEntityAggregatesList:
     import capo_health.types.account_entity_aggregate
 
     out: AccountEntityAggregatesList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> AccountEntityAggregatesList:
         if item is None:
             continue
         out.append(
-            capo_health.types.account_entity_aggregate.deserialize_aws_json_1_1(item)
+            capo_health.types.account_entity_aggregate._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AccountEntityAggregatesList:
+def _deserialize_cbor(data: list) -> AccountEntityAggregatesList:
     import capo_health.types.account_entity_aggregate
 
     out: AccountEntityAggregatesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.account_entity_aggregate.deserialize_cbor(item))
+        out.append(capo_health.types.account_entity_aggregate._deserialize_cbor(item))
     return out

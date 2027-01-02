@@ -27,7 +27,7 @@ class RcsCardContent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsCardContent) -> dict:
+def _serialize_aws_json_1_0(value: RcsCardContent) -> dict:
     out: dict = {}
     if "title" in value:
         out["Title"] = value["title"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: RcsCardContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_card_media
 
         out["Media"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_card_media.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_card_media._serialize_aws_json_1_0(
                 value["media"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: RcsCardContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_card_suggested_action_list
 
         out["Suggestions"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_card_suggested_action_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_card_suggested_action_list._serialize_aws_json_1_0(
                 value["suggestions"]
             )
         )

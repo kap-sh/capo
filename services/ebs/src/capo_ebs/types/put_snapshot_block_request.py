@@ -31,7 +31,7 @@ class PutSnapshotBlockRequest(TypedDict, closed=True):
     """<p>The algorithm used to generate the checksum. Currently, the only supported algorithm is <code>SHA256</code>.</p>"""
 
 
-def redact_sensitive(value: PutSnapshotBlockRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutSnapshotBlockRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "block_data" in value:
         out["block_data"] = "*** Sensitive Data Redacted ***"

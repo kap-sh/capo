@@ -16,13 +16,13 @@ class S3ClassificationScopeUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ClassificationScopeUpdate) -> dict:
+def _serialize_json(value: S3ClassificationScopeUpdate) -> dict:
     out: dict = {}
     if "excludes" in value:
         import capo_macie2.types.s3_classification_scope_exclusion_update
 
         out["excludes"] = (
-            capo_macie2.types.s3_classification_scope_exclusion_update.serialize_json(
+            capo_macie2.types.s3_classification_scope_exclusion_update._serialize_json(
                 value["excludes"]
             )
         )

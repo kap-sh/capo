@@ -21,7 +21,7 @@ class ListSavingsPlansPurchaseRecommendationGenerationResponse(TypedDict, closed
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListSavingsPlansPurchaseRecommendationGenerationResponse:
     out: ListSavingsPlansPurchaseRecommendationGenerationResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_cost_explorer.types.generation_summary_list
 
         out["generation_summary_list"] = (
-            capo_cost_explorer.types.generation_summary_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.generation_summary_list._deserialize_aws_json_1_1(
                 data["GenerationSummaryList"]
             )
         )

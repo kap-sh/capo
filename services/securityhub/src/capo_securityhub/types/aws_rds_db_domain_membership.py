@@ -20,7 +20,7 @@ class AwsRdsDbDomainMembership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbDomainMembership) -> dict:
+def _serialize_json(value: AwsRdsDbDomainMembership) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
@@ -33,7 +33,7 @@ def serialize_json(value: AwsRdsDbDomainMembership) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbDomainMembership:
+def _deserialize_json(data: dict) -> AwsRdsDbDomainMembership:
     out: AwsRdsDbDomainMembership = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

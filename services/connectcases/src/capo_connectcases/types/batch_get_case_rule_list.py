@@ -11,7 +11,7 @@ BatchGetCaseRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetCaseRuleList:
+def _deserialize_json(data: list) -> BatchGetCaseRuleList:
     import capo_connectcases.types.get_case_rule_response
 
     out: BatchGetCaseRuleList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchGetCaseRuleList:
         if item is None:
             continue
         out.append(
-            capo_connectcases.types.get_case_rule_response.deserialize_json(item)
+            capo_connectcases.types.get_case_rule_response._deserialize_json(item)
         )
     return out

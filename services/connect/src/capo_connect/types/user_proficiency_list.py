@@ -11,21 +11,21 @@ UserProficiencyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserProficiencyList) -> list:
+def _serialize_json(value: UserProficiencyList) -> list:
     import capo_connect.types.user_proficiency
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.user_proficiency.serialize_json(item))
+        out.append(capo_connect.types.user_proficiency._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> UserProficiencyList:
+def _deserialize_json(data: list) -> UserProficiencyList:
     import capo_connect.types.user_proficiency
 
     out: UserProficiencyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.user_proficiency.deserialize_json(item))
+        out.append(capo_connect.types.user_proficiency._deserialize_json(item))
     return out

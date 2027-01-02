@@ -11,5 +11,5 @@ MedicalScribeStreamStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MedicalScribeStreamStatus:
+def _deserialize_json(data: str) -> MedicalScribeStreamStatus:
     return cast(MedicalScribeStreamStatus, data)

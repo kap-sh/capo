@@ -17,7 +17,7 @@ class DescribeObservationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeObservationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeObservationRequest) -> dict:
     out: dict = {}
     out["ObservationId"] = value["observation_id"]
     if "account_id" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: DescribeObservationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeObservationRequest) -> dict:
+def _serialize_cbor(value: DescribeObservationRequest) -> dict:
     out: dict = {}
     out["ObservationId"] = value["observation_id"]
     if "account_id" in value:

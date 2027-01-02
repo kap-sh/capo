@@ -21,13 +21,13 @@ class ProposalActions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProposalActions) -> dict:
+def _serialize_json(value: ProposalActions) -> dict:
     out: dict = {}
     if "invitations" in value:
         import capo_managedblockchain.types.invite_action_list
 
         out["Invitations"] = (
-            capo_managedblockchain.types.invite_action_list.serialize_json(
+            capo_managedblockchain.types.invite_action_list._serialize_json(
                 value["invitations"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ProposalActions) -> dict:
         import capo_managedblockchain.types.remove_action_list
 
         out["Removals"] = (
-            capo_managedblockchain.types.remove_action_list.serialize_json(
+            capo_managedblockchain.types.remove_action_list._serialize_json(
                 value["removals"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProposalActions:
+def _deserialize_json(data: dict) -> ProposalActions:
     out: ProposalActions = {}  # type: ignore[typeddict-item]
     if data.get("Invitations") is not None:
         import capo_managedblockchain.types.invite_action_list
 
         out["invitations"] = (
-            capo_managedblockchain.types.invite_action_list.deserialize_json(
+            capo_managedblockchain.types.invite_action_list._deserialize_json(
                 data["Invitations"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ProposalActions:
         import capo_managedblockchain.types.remove_action_list
 
         out["removals"] = (
-            capo_managedblockchain.types.remove_action_list.deserialize_json(
+            capo_managedblockchain.types.remove_action_list._deserialize_json(
                 data["Removals"]
             )
         )

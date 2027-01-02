@@ -11,12 +11,12 @@ QuickConnectSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuickConnectSearchSummaryList:
+def _deserialize_json(data: list) -> QuickConnectSearchSummaryList:
     import capo_connect.types.quick_connect
 
     out: QuickConnectSearchSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.quick_connect.deserialize_json(item))
+        out.append(capo_connect.types.quick_connect._deserialize_json(item))
     return out

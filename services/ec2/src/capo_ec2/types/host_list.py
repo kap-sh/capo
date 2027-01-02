@@ -11,19 +11,19 @@ HostList: TypeAlias = list["capo_ec2.types.host.Host"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HostList:
+def _deserialize_ec2_query(el: Element) -> HostList:
     import capo_ec2.types.host
 
     out: HostList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.host.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.host._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> HostList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> HostList:
     import capo_ec2.types.host
 
     out: HostList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.host.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.host._deserialize_ec2_query(child))
     return out

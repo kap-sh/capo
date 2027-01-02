@@ -21,7 +21,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Device) -> dict:
+def _serialize_json(value: Device) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["CertificateArn"] = value["certificate_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: Device) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Device:
+def _deserialize_json(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

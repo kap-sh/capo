@@ -32,7 +32,7 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_securityagent.types.id_c_configuration
 
         out["idc_configuration"] = (
-            capo_securityagent.types.id_c_configuration.deserialize_json(
+            capo_securityagent.types.id_c_configuration._deserialize_json(
                 data["idcConfiguration"]
             )
         )

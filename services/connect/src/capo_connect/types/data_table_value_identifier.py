@@ -19,12 +19,12 @@ class DataTableValueIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableValueIdentifier) -> dict:
+def _serialize_json(value: DataTableValueIdentifier) -> dict:
     out: dict = {}
     if "primary_values" in value:
         import capo_connect.types.primary_values_set
 
-        out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
+        out["PrimaryValues"] = capo_connect.types.primary_values_set._serialize_json(
             value["primary_values"]
         )
     out["AttributeName"] = value["attribute_name"]

@@ -40,19 +40,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBCapacityReservationNotFound":
-            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault.from_query(
+            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InstanceQuotaExceeded":
-            raise capo_rds.errors.instance_quota_exceeded_fault.InstanceQuotaExceededFault.from_query(
+            raise capo_rds.errors.instance_quota_exceeded_fault.InstanceQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBInstanceCapacity":
-            raise capo_rds.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault.from_query(
+            raise capo_rds.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBCapacityReservationState":
-            raise capo_rds.errors.invalid_db_capacity_reservation_state_fault.InvalidDBCapacityReservationStateFault.from_query(
+            raise capo_rds.errors.invalid_db_capacity_reservation_state_fault.InvalidDBCapacityReservationStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_rds.types.modify_db_capacity_reservation_response.ModifyDBCapacityReservationResponse:
     root = fromstring(response.read())
     result = root.find("ModifyDBCapacityReservationResult")
-    out: capo_rds.types.modify_db_capacity_reservation_response.ModifyDBCapacityReservationResponse = capo_rds.types.modify_db_capacity_reservation_response.deserialize_query(
+    out: capo_rds.types.modify_db_capacity_reservation_response.ModifyDBCapacityReservationResponse = capo_rds.types.modify_db_capacity_reservation_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_rds.types.modify_db_capacity_reservation_response.ModifyDBCapacityReservationResponse:
     root = fromstring(await response.aread())
     result = root.find("ModifyDBCapacityReservationResult")
-    out: capo_rds.types.modify_db_capacity_reservation_response.ModifyDBCapacityReservationResponse = capo_rds.types.modify_db_capacity_reservation_response.deserialize_query(
+    out: capo_rds.types.modify_db_capacity_reservation_response.ModifyDBCapacityReservationResponse = capo_rds.types.modify_db_capacity_reservation_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -127,7 +127,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyDBCapacityReservation"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.modify_db_capacity_reservation_request.serialize_query(
+    capo_rds.types.modify_db_capacity_reservation_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

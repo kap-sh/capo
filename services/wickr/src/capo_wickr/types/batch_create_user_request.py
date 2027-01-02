@@ -22,23 +22,23 @@ class BatchCreateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateUserRequest) -> dict:
+def _serialize_json(value: BatchCreateUserRequest) -> dict:
     out: dict = {}
     import capo_wickr.types.batch_create_user_request_items
 
-    out["users"] = capo_wickr.types.batch_create_user_request_items.serialize_json(
+    out["users"] = capo_wickr.types.batch_create_user_request_items._serialize_json(
         value["users"]
     )
     return out
 
 
-def redact_sensitive(value: BatchCreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_wickr.types.batch_create_user_request_items
 
         out["users"] = (
-            capo_wickr.types.batch_create_user_request_items.redact_sensitive(
+            capo_wickr.types.batch_create_user_request_items._redact_sensitive(
                 value["users"]
             )
         )

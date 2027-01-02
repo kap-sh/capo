@@ -42,7 +42,7 @@ class CreateEvaluatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEvaluatorRequest) -> dict:
+def _serialize_json(value: CreateEvaluatorRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -52,13 +52,13 @@ def serialize_json(value: CreateEvaluatorRequest) -> dict:
     import capo_bedrock_agentcore_control.types.evaluator_config
 
     out["evaluatorConfig"] = (
-        capo_bedrock_agentcore_control.types.evaluator_config.serialize_json(
+        capo_bedrock_agentcore_control.types.evaluator_config._serialize_json(
             value["evaluator_config"]
         )
     )
     import capo_bedrock_agentcore_control.types.evaluator_level
 
-    out["level"] = capo_bedrock_agentcore_control.types.evaluator_level.serialize_json(
+    out["level"] = capo_bedrock_agentcore_control.types.evaluator_level._serialize_json(
         value["level"]
     )
     if "kms_key_arn" in value:
@@ -66,13 +66,13 @@ def serialize_json(value: CreateEvaluatorRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateEvaluatorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEvaluatorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -80,7 +80,7 @@ def redact_sensitive(value: CreateEvaluatorRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.evaluator_config
 
         out["evaluator_config"] = (
-            capo_bedrock_agentcore_control.types.evaluator_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.evaluator_config._redact_sensitive(
                 value["evaluator_config"]
             )
         )

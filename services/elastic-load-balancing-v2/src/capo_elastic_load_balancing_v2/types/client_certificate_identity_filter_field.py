@@ -13,21 +13,21 @@ ClientCertificateIdentityFilterField: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ClientCertificateIdentityFilterField) -> str:
+def _to_query_text(value: ClientCertificateIdentityFilterField) -> str:
     return value
 
 
-def from_query_text(text: str) -> ClientCertificateIdentityFilterField:
+def _from_query_text(text: str) -> ClientCertificateIdentityFilterField:
     return cast(ClientCertificateIdentityFilterField, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ClientCertificateIdentityFilterField,
     pairs: list[tuple[str, str]],
     prefix: str,
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ClientCertificateIdentityFilterField:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ClientCertificateIdentityFilterField:
+    return _from_query_text(el.text or "")

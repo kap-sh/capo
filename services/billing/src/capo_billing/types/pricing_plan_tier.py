@@ -23,7 +23,7 @@ class PricingPlanTier(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PricingPlanTier:
+def _deserialize_aws_json_1_0(data: dict) -> PricingPlanTier:
     out: PricingPlanTier = {}  # type: ignore[typeddict-item]
     if data.get("tierMinimum") is not None:
         out["tier_minimum"] = data["tierMinimum"]

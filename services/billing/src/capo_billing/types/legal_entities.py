@@ -9,18 +9,18 @@ LegalEntities: TypeAlias = list["capo_billing.types.legal_entity.LegalEntity"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> LegalEntities:
+def _deserialize_aws_json_1_0(data: list) -> LegalEntities:
     import capo_billing.types.legal_entity
 
     out: LegalEntities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_billing.types.legal_entity.deserialize_aws_json_1_0(item))
+        out.append(capo_billing.types.legal_entity._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: LegalEntities) -> list[Any]:
+def _redact_sensitive(value: LegalEntities) -> list[Any]:
     import capo_billing.types.legal_entity
 
-    return [capo_billing.types.legal_entity.redact_sensitive(item) for item in value]
+    return [capo_billing.types.legal_entity._redact_sensitive(item) for item in value]

@@ -24,7 +24,7 @@ class BasicDeviceObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BasicDeviceObject:
+def _deserialize_json(data: dict) -> BasicDeviceObject:
     out: BasicDeviceObject = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

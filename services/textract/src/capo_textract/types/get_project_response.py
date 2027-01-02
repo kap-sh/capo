@@ -60,7 +60,7 @@ class GetProjectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
     out: GetProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
     if data.get("Status") is not None:
         import capo_textract.types.project_status
 
-        out["status"] = capo_textract.types.project_status.deserialize_aws_json_1_1(
+        out["status"] = capo_textract.types.project_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.extraction_configuration
 
         out["extraction_configuration"] = (
-            capo_textract.types.extraction_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.extraction_configuration._deserialize_aws_json_1_1(
                 data["ExtractionConfiguration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.generative_configuration
 
         out["generative_configuration"] = (
-            capo_textract.types.generative_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.generative_configuration._deserialize_aws_json_1_1(
                 data["GenerativeConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.custom_configuration
 
         out["custom_configuration"] = (
-            capo_textract.types.custom_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.custom_configuration._deserialize_aws_json_1_1(
                 data["CustomConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.splitter_configuration
 
         out["splitter_configuration"] = (
-            capo_textract.types.splitter_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.splitter_configuration._deserialize_aws_json_1_1(
                 data["SplitterConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.sensitive_data_configuration
 
         out["sensitive_data_configuration"] = (
-            capo_textract.types.sensitive_data_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.sensitive_data_configuration._deserialize_aws_json_1_1(
                 data["SensitiveDataConfiguration"]
             )
         )
@@ -128,14 +128,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     else:
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
         import capo_textract.types.date_time
 
         out["last_modified_time"] = (
-            capo_textract.types.date_time.deserialize_aws_json_1_1(
+            capo_textract.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetProjectResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetProjectResponse:
+def _deserialize_cbor(data: dict) -> GetProjectResponse:
     out: GetProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -177,7 +177,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
     if data.get("Status") is not None:
         import capo_textract.types.project_status
 
-        out["status"] = capo_textract.types.project_status.deserialize_cbor(
+        out["status"] = capo_textract.types.project_status._deserialize_cbor(
             data["Status"]
         )
     else:
@@ -190,7 +190,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
         import capo_textract.types.extraction_configuration
 
         out["extraction_configuration"] = (
-            capo_textract.types.extraction_configuration.deserialize_cbor(
+            capo_textract.types.extraction_configuration._deserialize_cbor(
                 data["ExtractionConfiguration"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
         import capo_textract.types.generative_configuration
 
         out["generative_configuration"] = (
-            capo_textract.types.generative_configuration.deserialize_cbor(
+            capo_textract.types.generative_configuration._deserialize_cbor(
                 data["GenerativeConfiguration"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
         import capo_textract.types.custom_configuration
 
         out["custom_configuration"] = (
-            capo_textract.types.custom_configuration.deserialize_cbor(
+            capo_textract.types.custom_configuration._deserialize_cbor(
                 data["CustomConfiguration"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
         import capo_textract.types.splitter_configuration
 
         out["splitter_configuration"] = (
-            capo_textract.types.splitter_configuration.deserialize_cbor(
+            capo_textract.types.splitter_configuration._deserialize_cbor(
                 data["SplitterConfiguration"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
         import capo_textract.types.sensitive_data_configuration
 
         out["sensitive_data_configuration"] = (
-            capo_textract.types.sensitive_data_configuration.deserialize_cbor(
+            capo_textract.types.sensitive_data_configuration._deserialize_cbor(
                 data["SensitiveDataConfiguration"]
             )
         )
@@ -230,14 +230,14 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
         import capo_textract.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_cbor(
+            capo_textract.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     else:
@@ -249,7 +249,7 @@ def deserialize_cbor(data: dict) -> GetProjectResponse:
     if data.get("LastModifiedTime") is not None:
         import capo_textract.types.date_time
 
-        out["last_modified_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     else:

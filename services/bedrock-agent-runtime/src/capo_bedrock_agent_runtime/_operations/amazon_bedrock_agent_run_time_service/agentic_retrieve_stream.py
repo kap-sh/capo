@@ -54,39 +54,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadGatewayException":
-            raise capo_bedrock_agent_runtime.errors.bad_gateway_exception.BadGatewayException.from_json(
+            raise capo_bedrock_agent_runtime.errors.bad_gateway_exception.BadGatewayException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_bedrock_agent_runtime.errors.conflict_exception.ConflictException.from_json(
+            raise capo_bedrock_agent_runtime.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "DependencyFailedException":
-            raise capo_bedrock_agent_runtime.errors.dependency_failed_exception.DependencyFailedException.from_json(
+            raise capo_bedrock_agent_runtime.errors.dependency_failed_exception.DependencyFailedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_bedrock_agent_runtime.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_bedrock_agent_runtime.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_bedrock_agent_runtime.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_bedrock_agent_runtime.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_bedrock_agent_runtime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_bedrock_agent_runtime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_bedrock_agent_runtime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_bedrock_agent_runtime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_bedrock_agent_runtime.errors.validation_exception.ValidationException.from_json(
+            raise capo_bedrock_agent_runtime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -98,7 +98,7 @@ def handle_response(
 ) -> capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response.AgenticRetrieveStreamResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response_output.deserialize_event_json,
+        capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response_output._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -113,7 +113,7 @@ async def async_handle_response(
 ) -> capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response.AgenticRetrieveStreamResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response_output.deserialize_event_json,
+        capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response_output._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -171,7 +171,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_bedrock_agent_runtime.types.agentic_retrieve_stream_request.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrieve_stream_request._serialize_json(
             input_
         ),
         allow_nan=False,

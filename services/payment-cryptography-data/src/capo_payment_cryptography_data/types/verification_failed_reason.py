@@ -11,5 +11,5 @@ VerificationFailedReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VerificationFailedReason:
+def _deserialize_json(data: str) -> VerificationFailedReason:
     return cast(VerificationFailedReason, data)

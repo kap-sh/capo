@@ -7,9 +7,9 @@ AssessmentType: TypeAlias = Literal["UPDATE_BROKER_TYPE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentType) -> str:
+def _serialize_json(value: AssessmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssessmentType:
+def _deserialize_json(data: str) -> AssessmentType:
     return cast(AssessmentType, data)

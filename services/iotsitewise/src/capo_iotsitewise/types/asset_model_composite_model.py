@@ -30,7 +30,7 @@ class AssetModelCompositeModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelCompositeModel) -> dict:
+def _serialize_json(value: AssetModelCompositeModel) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: AssetModelCompositeModel) -> dict:
         import capo_iotsitewise.types.asset_model_properties
 
         out["properties"] = (
-            capo_iotsitewise.types.asset_model_properties.serialize_json(
+            capo_iotsitewise.types.asset_model_properties._serialize_json(
                 value["properties"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: AssetModelCompositeModel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetModelCompositeModel:
+def _deserialize_json(data: dict) -> AssetModelCompositeModel:
     out: AssetModelCompositeModel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AssetModelCompositeModel:
         import capo_iotsitewise.types.asset_model_properties
 
         out["properties"] = (
-            capo_iotsitewise.types.asset_model_properties.deserialize_json(
+            capo_iotsitewise.types.asset_model_properties._deserialize_json(
                 data["properties"]
             )
         )

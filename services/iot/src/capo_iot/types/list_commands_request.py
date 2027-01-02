@@ -28,6 +28,6 @@ class ListCommandsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCommandsRequest) -> dict:
+def _serialize_json(value: ListCommandsRequest) -> dict:
     out: dict = {}
     return out

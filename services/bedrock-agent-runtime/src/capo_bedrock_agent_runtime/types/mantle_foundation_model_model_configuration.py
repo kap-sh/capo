@@ -19,7 +19,7 @@ class MantleFoundationModelModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MantleFoundationModelModelConfiguration) -> dict:
+def _serialize_json(value: MantleFoundationModelModelConfiguration) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "project_id" in value:

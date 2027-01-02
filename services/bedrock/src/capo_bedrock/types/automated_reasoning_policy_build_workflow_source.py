@@ -21,13 +21,13 @@ class AutomatedReasoningPolicyBuildWorkflowSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowSource) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyBuildWorkflowSource) -> dict:
     out: dict = {}
     if "policy_definition" in value:
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policyDefinition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition._serialize_json(
                 value["policy_definition"]
             )
         )
@@ -35,14 +35,14 @@ def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowSource) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_workflow_type_content
 
         out["workflowContent"] = (
-            capo_bedrock.types.automated_reasoning_policy_workflow_type_content.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_workflow_type_content._serialize_json(
                 value["workflow_content"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyBuildWorkflowSource,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -50,7 +50,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition._redact_sensitive(
                 value["policy_definition"]
             )
         )
@@ -58,7 +58,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_workflow_type_content
 
         out["workflow_content"] = (
-            capo_bedrock.types.automated_reasoning_policy_workflow_type_content.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_workflow_type_content._redact_sensitive(
                 value["workflow_content"]
             )
         )

@@ -10,9 +10,9 @@ M2tsPreventBufferUnderflow: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsPreventBufferUnderflow) -> str:
+def _serialize_json(value: M2tsPreventBufferUnderflow) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsPreventBufferUnderflow:
+def _deserialize_json(data: str) -> M2tsPreventBufferUnderflow:
     return cast(M2tsPreventBufferUnderflow, data)

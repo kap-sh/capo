@@ -43,43 +43,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "WAFConfigurationWarningException":
-            raise capo_wafv2.errors.waf_configuration_warning_exception.WAFConfigurationWarningException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_configuration_warning_exception.WAFConfigurationWarningException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFDuplicateItemException":
-            raise capo_wafv2.errors.waf_duplicate_item_exception.WAFDuplicateItemException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_duplicate_item_exception.WAFDuplicateItemException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInternalErrorException":
-            raise capo_wafv2.errors.waf_internal_error_exception.WAFInternalErrorException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_internal_error_exception.WAFInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidOperationException":
-            raise capo_wafv2.errors.waf_invalid_operation_exception.WAFInvalidOperationException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_invalid_operation_exception.WAFInvalidOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidParameterException":
-            raise capo_wafv2.errors.waf_invalid_parameter_exception.WAFInvalidParameterException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_invalid_parameter_exception.WAFInvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFLimitsExceededException":
-            raise capo_wafv2.errors.waf_limits_exceeded_exception.WAFLimitsExceededException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_limits_exceeded_exception.WAFLimitsExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFNonexistentItemException":
-            raise capo_wafv2.errors.waf_nonexistent_item_exception.WAFNonexistentItemException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_nonexistent_item_exception.WAFNonexistentItemException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFOptimisticLockException":
-            raise capo_wafv2.errors.waf_optimistic_lock_exception.WAFOptimisticLockException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_optimistic_lock_exception.WAFOptimisticLockException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFSubscriptionNotFoundException":
-            raise capo_wafv2.errors.waf_subscription_not_found_exception.WAFSubscriptionNotFoundException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_subscription_not_found_exception.WAFSubscriptionNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFUnavailableEntityException":
-            raise capo_wafv2.errors.waf_unavailable_entity_exception.WAFUnavailableEntityException.from_aws_json_1_1(
+            raise capo_wafv2.errors.waf_unavailable_entity_exception.WAFUnavailableEntityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.update_rule_group_response.UpdateRuleGroupResponse:
     out: capo_wafv2.types.update_rule_group_response.UpdateRuleGroupResponse = (
-        capo_wafv2.types.update_rule_group_response.deserialize_aws_json_1_1(
+        capo_wafv2.types.update_rule_group_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -101,7 +101,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.update_rule_group_response.UpdateRuleGroupResponse:
     out: capo_wafv2.types.update_rule_group_response.UpdateRuleGroupResponse = (
-        capo_wafv2.types.update_rule_group_response.deserialize_aws_json_1_1(
+        capo_wafv2.types.update_rule_group_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -153,7 +153,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSWAF_20190729.UpdateRuleGroup"
     body: bytes | None = json.dumps(
-        capo_wafv2.types.update_rule_group_request.serialize_aws_json_1_1(input_),
+        capo_wafv2.types.update_rule_group_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

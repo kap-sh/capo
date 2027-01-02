@@ -24,7 +24,7 @@ class OpenSearchCollection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchCollection:
+def _deserialize_aws_json_1_1(data: dict) -> OpenSearchCollection:
     out: OpenSearchCollection = {}  # type: ignore[typeddict-item]
     if data.get("collectionEndpoint") is not None:
         out["collection_endpoint"] = data["collectionEndpoint"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchCollection:
         import capo_cloudwatch_logs.types.open_search_resource_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_resource_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

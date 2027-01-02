@@ -8,11 +8,11 @@ class AgentlessConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentlessConfig) -> dict:
+def _serialize_json(value: AgentlessConfig) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AgentlessConfig:
+def _deserialize_json(data: dict) -> AgentlessConfig:
     out: AgentlessConfig = {}  # type: ignore[typeddict-item]
     return out

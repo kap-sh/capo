@@ -24,7 +24,7 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
+def _deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     if data.get("quotaCode") is not None:
         import capo_polly.types.quota_code
 
-        out["quota_code"] = capo_polly.types.quota_code.deserialize_json(
+        out["quota_code"] = capo_polly.types.quota_code._deserialize_json(
             data["quotaCode"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     if data.get("serviceCode") is not None:
         import capo_polly.types.service_code
 
-        out["service_code"] = capo_polly.types.service_code.deserialize_json(
+        out["service_code"] = capo_polly.types.service_code._deserialize_json(
             data["serviceCode"]
         )
     else:
@@ -78,16 +78,16 @@ class ServiceQuotaExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceQuotaExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)
 
 
-def deserialize_event_json(message: Message) -> ServiceQuotaExceededException_:
+def _deserialize_event_json(message: Message) -> ServiceQuotaExceededException_:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

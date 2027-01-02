@@ -19,14 +19,14 @@ class SearchFlowsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFlowsFilter) -> dict:
+def _serialize_json(value: SearchFlowsFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.field_name
 
-    out["Name"] = capo_quicksight.types.field_name.serialize_json(value["name"])
+    out["Name"] = capo_quicksight.types.field_name._serialize_json(value["name"])
     import capo_quicksight.types.search_filter_operator
 
-    out["Operator"] = capo_quicksight.types.search_filter_operator.serialize_json(
+    out["Operator"] = capo_quicksight.types.search_filter_operator._serialize_json(
         value["operator"]
     )
     out["Value"] = value["value"]

@@ -6,5 +6,5 @@ RerankingConfigurationType: TypeAlias = Literal["BEDROCK_RERANKING_MODEL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankingConfigurationType) -> str:
+def _serialize_json(value: RerankingConfigurationType) -> str:
     return value

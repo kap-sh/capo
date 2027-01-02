@@ -17,7 +17,7 @@ class BatchDescribeUserLimitsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDescribeUserLimitsError:
+def _deserialize_json(data: dict) -> BatchDescribeUserLimitsError:
     out: BatchDescribeUserLimitsError = {}  # type: ignore[typeddict-item]
     if data.get("userName") is not None:
         out["user_name"] = data["userName"]

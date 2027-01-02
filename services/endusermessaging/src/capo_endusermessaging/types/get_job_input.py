@@ -14,6 +14,6 @@ class GetJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobInput) -> dict:
+def _serialize_json(value: GetJobInput) -> dict:
     out: dict = {}
     return out

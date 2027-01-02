@@ -54,7 +54,7 @@ class DescribeAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssessmentResponse:
+def _deserialize_json(data: dict) -> DescribeAssessmentResponse:
     out: DescribeAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentArn") is not None:
         out["assessment_arn"] = data["AssessmentArn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
         import capo_marketplace_catalog.types.assessment_target_summary
 
         out["assessment_target_summary"] = (
-            capo_marketplace_catalog.types.assessment_target_summary.deserialize_json(
+            capo_marketplace_catalog.types.assessment_target_summary._deserialize_json(
                 data["AssessmentTargetSummary"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
         import capo_marketplace_catalog.types.framework_summary
 
         out["framework_summary"] = (
-            capo_marketplace_catalog.types.framework_summary.deserialize_json(
+            capo_marketplace_catalog.types.framework_summary._deserialize_json(
                 data["FrameworkSummary"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
         import capo_marketplace_catalog.types.assessment_result
 
         out["assessment_result"] = (
-            capo_marketplace_catalog.types.assessment_result.deserialize_json(
+            capo_marketplace_catalog.types.assessment_result._deserialize_json(
                 data["AssessmentResult"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
         import capo_marketplace_catalog.types.control_assessment_list
 
         out["control_assessments"] = (
-            capo_marketplace_catalog.types.control_assessment_list.deserialize_json(
+            capo_marketplace_catalog.types.control_assessment_list._deserialize_json(
                 data["ControlAssessments"]
             )
         )

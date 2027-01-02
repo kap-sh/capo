@@ -8,6 +8,6 @@ class CreateTenantResourceAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTenantResourceAssociationResponse:
+def _deserialize_json(data: dict) -> CreateTenantResourceAssociationResponse:
     out: CreateTenantResourceAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

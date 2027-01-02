@@ -28,7 +28,7 @@ class NetworkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkSettings:
+def _deserialize_json(data: dict) -> NetworkSettings:
     out: NetworkSettings = {}  # type: ignore[typeddict-item]
     if data.get("networkSettingsArn") is not None:
         out["network_settings_arn"] = data["networkSettingsArn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> NetworkSettings:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )
@@ -47,14 +47,14 @@ def deserialize_json(data: dict) -> NetworkSettings:
     if data.get("subnetIds") is not None:
         import capo_workspaces_web.types.subnet_id_list
 
-        out["subnet_ids"] = capo_workspaces_web.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_workspaces_web.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_workspaces_web.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_workspaces_web.types.security_group_id_list.deserialize_json(
+            capo_workspaces_web.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )

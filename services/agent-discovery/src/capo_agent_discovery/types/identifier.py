@@ -26,7 +26,7 @@ Identifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Identifier:
+def _deserialize_json(data: dict) -> Identifier:
     if data.get("domain") is not None:
         return {"domain": data["domain"]}
     elif data.get("uri") is not None:

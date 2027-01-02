@@ -17,12 +17,12 @@ class Threshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Threshold) -> dict:
+def _serialize_json(value: Threshold) -> dict:
     out: dict = {}
     if "comparison" in value:
         import capo_connect.types.comparison
 
-        out["Comparison"] = capo_connect.types.comparison.serialize_json(
+        out["Comparison"] = capo_connect.types.comparison._serialize_json(
             value["comparison"]
         )
     if "threshold_value" in value:
@@ -38,12 +38,12 @@ def serialize_json(value: Threshold) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Threshold:
+def _deserialize_json(data: dict) -> Threshold:
     out: Threshold = {}  # type: ignore[typeddict-item]
     if data.get("Comparison") is not None:
         import capo_connect.types.comparison
 
-        out["comparison"] = capo_connect.types.comparison.deserialize_json(
+        out["comparison"] = capo_connect.types.comparison._deserialize_json(
             data["Comparison"]
         )
     if data.get("ThresholdValue") is not None:

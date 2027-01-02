@@ -52,7 +52,7 @@ class IpamResourceDiscoveryAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamResourceDiscoveryAssociation:
+def _deserialize_ec2_query(el: Element) -> IpamResourceDiscoveryAssociation:
     out: IpamResourceDiscoveryAssociation = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> IpamResourceDiscoveryAssociation:
         import capo_ec2.types.ipam_associated_resource_discovery_status
 
         out["resource_discovery_status"] = (
-            capo_ec2.types.ipam_associated_resource_discovery_status.deserialize_ec2_query(
+            capo_ec2.types.ipam_associated_resource_discovery_status._deserialize_ec2_query(
                 child_resource_discovery_status
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> IpamResourceDiscoveryAssociation:
         import capo_ec2.types.ipam_resource_discovery_association_state
 
         out["state"] = (
-            capo_ec2.types.ipam_resource_discovery_association_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_discovery_association_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -110,5 +110,5 @@ def deserialize_ec2_query(el: Element) -> IpamResourceDiscoveryAssociation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

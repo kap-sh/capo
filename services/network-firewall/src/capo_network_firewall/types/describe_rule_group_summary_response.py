@@ -20,7 +20,7 @@ class DescribeRuleGroupSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupSummaryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupSummaryResponse:
     out: DescribeRuleGroupSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:
         out["rule_group_name"] = data["RuleGroupName"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupSummaryResponse:
     if data.get("Summary") is not None:
         import capo_network_firewall.types.summary
 
-        out["summary"] = capo_network_firewall.types.summary.deserialize_aws_json_1_0(
+        out["summary"] = capo_network_firewall.types.summary._deserialize_aws_json_1_0(
             data["Summary"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRuleGroupSummaryResponse:
+def _deserialize_cbor(data: dict) -> DescribeRuleGroupSummaryResponse:
     out: DescribeRuleGroupSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:
         out["rule_group_name"] = data["RuleGroupName"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupSummaryResponse:
     if data.get("Summary") is not None:
         import capo_network_firewall.types.summary
 
-        out["summary"] = capo_network_firewall.types.summary.deserialize_cbor(
+        out["summary"] = capo_network_firewall.types.summary._deserialize_cbor(
             data["Summary"]
         )
     return out

@@ -17,7 +17,7 @@ class ListNotificationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotificationConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListNotificationConfigurationsResponse:
     out: ListNotificationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListNotificationConfigurationsResponse:
         import capo_notifications.types.notification_configurations
 
         out["notification_configurations"] = (
-            capo_notifications.types.notification_configurations.deserialize_json(
+            capo_notifications.types.notification_configurations._deserialize_json(
                 data["notificationConfigurations"]
             )
         )

@@ -47,7 +47,7 @@ class UpdateDeploymentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeploymentInput) -> dict:
+def _serialize_json(value: UpdateDeploymentInput) -> dict:
     out: dict = {}
     out["updateToken"] = value["update_token"]
     if "deployment_description" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: UpdateDeploymentInput) -> dict:
         import capo_network_security_manager.types.deployment_configuration
 
         out["deploymentConfiguration"] = (
-            capo_network_security_manager.types.deployment_configuration.serialize_json(
+            capo_network_security_manager.types.deployment_configuration._serialize_json(
                 value["deployment_configuration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateDeploymentInput) -> dict:
         import capo_network_security_manager.types.policy_reference_list
 
         out["associatedPolicyList"] = (
-            capo_network_security_manager.types.policy_reference_list.serialize_json(
+            capo_network_security_manager.types.policy_reference_list._serialize_json(
                 value["associated_policy_list"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: UpdateDeploymentInput) -> dict:
         import capo_network_security_manager.types.scope_reference_list
 
         out["associatedScopeList"] = (
-            capo_network_security_manager.types.scope_reference_list.serialize_json(
+            capo_network_security_manager.types.scope_reference_list._serialize_json(
                 value["associated_scope_list"]
             )
         )

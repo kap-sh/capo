@@ -14,7 +14,7 @@ class DeleteModelManifestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteModelManifestRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteModelManifestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

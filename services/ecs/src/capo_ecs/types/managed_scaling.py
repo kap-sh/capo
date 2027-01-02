@@ -33,12 +33,12 @@ class ManagedScaling(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedScaling) -> dict:
+def _serialize_aws_json_1_1(value: ManagedScaling) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_ecs.types.managed_scaling_status
 
-        out["status"] = capo_ecs.types.managed_scaling_status.serialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.managed_scaling_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "target_capacity" in value:
@@ -52,12 +52,12 @@ def serialize_aws_json_1_1(value: ManagedScaling) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedScaling:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedScaling:
     out: ManagedScaling = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_ecs.types.managed_scaling_status
 
-        out["status"] = capo_ecs.types.managed_scaling_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.managed_scaling_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("targetCapacity") is not None:

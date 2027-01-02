@@ -11,7 +11,7 @@ class ThreatEvidenceShape(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatEvidenceShape) -> dict:
+def _serialize_json(value: ThreatEvidenceShape) -> dict:
     out: dict = {}
     if "package_id" in value:
         out["packageId"] = value["package_id"]
@@ -20,7 +20,7 @@ def serialize_json(value: ThreatEvidenceShape) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ThreatEvidenceShape:
+def _deserialize_json(data: dict) -> ThreatEvidenceShape:
     out: ThreatEvidenceShape = {}  # type: ignore[typeddict-item]
     if data.get("packageId") is not None:
         out["package_id"] = data["packageId"]

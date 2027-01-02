@@ -11,7 +11,7 @@ RescoreResultItemList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RescoreResultItemList:
+def _deserialize_aws_json_1_0(data: list) -> RescoreResultItemList:
     import capo_kendra_ranking.types.rescore_result_item
 
     out: RescoreResultItemList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_0(data: list) -> RescoreResultItemList:
         if item is None:
             continue
         out.append(
-            capo_kendra_ranking.types.rescore_result_item.deserialize_aws_json_1_0(item)
+            capo_kendra_ranking.types.rescore_result_item._deserialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RescoreResultItemList:
+def _deserialize_cbor(data: list) -> RescoreResultItemList:
     import capo_kendra_ranking.types.rescore_result_item
 
     out: RescoreResultItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra_ranking.types.rescore_result_item.deserialize_cbor(item))
+        out.append(
+            capo_kendra_ranking.types.rescore_result_item._deserialize_cbor(item)
+        )
     return out

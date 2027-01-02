@@ -70,7 +70,7 @@ class OfferingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeOffering")
         )
         input_: capo_mediaconnect.types.describe_offering_request.DescribeOfferingRequest = {
@@ -120,7 +120,7 @@ class OfferingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOfferings")
         )
         input_: capo_mediaconnect.types.list_offerings_request.ListOfferingsRequest = {}
@@ -177,7 +177,7 @@ class AsyncOfferingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeOffering")
         )
         input_: capo_mediaconnect.types.describe_offering_request.DescribeOfferingRequest = {
@@ -228,7 +228,7 @@ class AsyncOfferingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOfferings")
         )
         input_: capo_mediaconnect.types.list_offerings_request.ListOfferingsRequest = {}

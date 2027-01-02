@@ -11,7 +11,7 @@ class DatabaseConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseConfigRequest) -> dict:
+def _serialize_json(value: DatabaseConfigRequest) -> dict:
     out: dict = {}
     if "max_backend_capacity_units" in value:
         out["MaxBackendCapacityUnits"] = value["max_backend_capacity_units"]

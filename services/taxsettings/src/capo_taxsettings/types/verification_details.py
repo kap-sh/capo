@@ -19,7 +19,7 @@ class VerificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerificationDetails) -> dict:
+def _serialize_json(value: VerificationDetails) -> dict:
     out: dict = {}
     if "date_of_birth" in value:
         out["dateOfBirth"] = value["date_of_birth"]
@@ -27,7 +27,7 @@ def serialize_json(value: VerificationDetails) -> dict:
         import capo_taxsettings.types.tax_registration_documents
 
         out["taxRegistrationDocuments"] = (
-            capo_taxsettings.types.tax_registration_documents.serialize_json(
+            capo_taxsettings.types.tax_registration_documents._serialize_json(
                 value["tax_registration_documents"]
             )
         )

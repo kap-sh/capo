@@ -20,18 +20,20 @@ class Geometry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Geometry:
+def _deserialize_aws_json_1_1(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_textract.types.bounding_box
 
-        out["bounding_box"] = capo_textract.types.bounding_box.deserialize_aws_json_1_1(
-            data["BoundingBox"]
+        out["bounding_box"] = (
+            capo_textract.types.bounding_box._deserialize_aws_json_1_1(
+                data["BoundingBox"]
+            )
         )
     if data.get("Polygon") is not None:
         import capo_textract.types.polygon
 
-        out["polygon"] = capo_textract.types.polygon.deserialize_aws_json_1_1(
+        out["polygon"] = capo_textract.types.polygon._deserialize_aws_json_1_1(
             data["Polygon"]
         )
     if data.get("RotationAngle") is not None:
@@ -40,18 +42,18 @@ def deserialize_aws_json_1_1(data: dict) -> Geometry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Geometry:
+def _deserialize_cbor(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_textract.types.bounding_box
 
-        out["bounding_box"] = capo_textract.types.bounding_box.deserialize_cbor(
+        out["bounding_box"] = capo_textract.types.bounding_box._deserialize_cbor(
             data["BoundingBox"]
         )
     if data.get("Polygon") is not None:
         import capo_textract.types.polygon
 
-        out["polygon"] = capo_textract.types.polygon.deserialize_cbor(data["Polygon"])
+        out["polygon"] = capo_textract.types.polygon._deserialize_cbor(data["Polygon"])
     if data.get("RotationAngle") is not None:
         out["rotation_angle"] = float(data["RotationAngle"])
     return out

@@ -18,13 +18,13 @@ class ListInputSecurityGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInputSecurityGroupsResponse:
+def _deserialize_json(data: dict) -> ListInputSecurityGroupsResponse:
     out: ListInputSecurityGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputSecurityGroups") is not None:
         import capo_medialive.types.__list_of_input_security_group
 
         out["input_security_groups"] = (
-            capo_medialive.types.__list_of_input_security_group.deserialize_json(
+            capo_medialive.types.__list_of_input_security_group._deserialize_json(
                 data["inputSecurityGroups"]
             )
         )

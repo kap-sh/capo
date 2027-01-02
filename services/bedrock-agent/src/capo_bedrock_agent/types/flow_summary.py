@@ -36,7 +36,7 @@ class FlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowSummary:
+def _deserialize_json(data: dict) -> FlowSummary:
     out: FlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> FlowSummary:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.flow_status
 
-        out["status"] = capo_bedrock_agent.types.flow_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.flow_status._deserialize_json(
             data["status"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> FlowSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> FlowSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

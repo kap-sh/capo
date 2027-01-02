@@ -14,22 +14,22 @@ class ValidationDataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationDataConfig) -> dict:
+def _serialize_json(value: ValidationDataConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.validators
 
-    out["validators"] = capo_bedrock.types.validators.serialize_json(
+    out["validators"] = capo_bedrock.types.validators._serialize_json(
         value["validators"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ValidationDataConfig:
+def _deserialize_json(data: dict) -> ValidationDataConfig:
     out: ValidationDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("validators") is not None:
         import capo_bedrock.types.validators
 
-        out["validators"] = capo_bedrock.types.validators.deserialize_json(
+        out["validators"] = capo_bedrock.types.validators._deserialize_json(
             data["validators"]
         )
     else:

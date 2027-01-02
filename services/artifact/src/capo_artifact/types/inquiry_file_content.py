@@ -16,15 +16,15 @@ class InquiryFileContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InquiryFileContent) -> dict:
+def _serialize_json(value: InquiryFileContent) -> dict:
     out: dict = {}
     if "file_sections" in value:
         import capo_artifact.types.file_section_list
 
-        out["fileSections"] = capo_artifact.types.file_section_list.serialize_json(
+        out["fileSections"] = capo_artifact.types.file_section_list._serialize_json(
             value["file_sections"]
         )
     import capo_artifact.types._prelude.blob
 
-    out["content"] = capo_artifact.types._prelude.blob.serialize_json(value["content"])
+    out["content"] = capo_artifact.types._prelude.blob._serialize_json(value["content"])
     return out

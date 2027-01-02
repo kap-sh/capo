@@ -11,18 +11,18 @@ SetAttribute: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetAttribute) -> list:
+def _serialize_aws_json_1_0(value: SetAttribute) -> list:
     import capo_verifiedpermissions.types.attribute_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_verifiedpermissions.types.attribute_value.serialize_aws_json_1_0(item)
+            capo_verifiedpermissions.types.attribute_value._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> SetAttribute:
+def _deserialize_aws_json_1_0(data: list) -> SetAttribute:
     import capo_verifiedpermissions.types.attribute_value
 
     out: SetAttribute = []
@@ -30,17 +30,17 @@ def deserialize_aws_json_1_0(data: list) -> SetAttribute:
         if item is None:
             continue
         out.append(
-            capo_verifiedpermissions.types.attribute_value.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.attribute_value._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SetAttribute) -> list[Any]:
+def _redact_sensitive(value: SetAttribute) -> list[Any]:
     import capo_verifiedpermissions.types.attribute_value
 
     return [
-        capo_verifiedpermissions.types.attribute_value.redact_sensitive(item)
+        capo_verifiedpermissions.types.attribute_value._redact_sensitive(item)
         for item in value
     ]

@@ -21,7 +21,7 @@ VectorEnrichmentJobDataSourceConfigInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorEnrichmentJobDataSourceConfigInput) -> dict:
+def _serialize_json(value: VectorEnrichmentJobDataSourceConfigInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VectorEnrichmentJobDataSourceConfigInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: VectorEnrichmentJobDataSourceConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data
 
         return {
-            "S3Data": capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data.serialize_json(
+            "S3Data": capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data._serialize_json(
                 value["S3Data"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: VectorEnrichmentJobDataSourceConfigInput) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> VectorEnrichmentJobDataSourceConfigInput:
+def _deserialize_json(data: dict) -> VectorEnrichmentJobDataSourceConfigInput:
     if data.get("S3Data") is not None:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data
 
         return {
-            "S3Data": capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data.deserialize_json(
+            "S3Data": capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data._deserialize_json(
                 data["S3Data"]
             )
         }

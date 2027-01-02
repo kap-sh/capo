@@ -56,7 +56,7 @@ class PutProfileObjectTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProfileObjectTypeRequest) -> dict:
+def _serialize_json(value: PutProfileObjectTypeRequest) -> dict:
     out: dict = {}
     out["Description"] = value["description"]
     if "template_id" in value:
@@ -78,21 +78,25 @@ def serialize_json(value: PutProfileObjectTypeRequest) -> dict:
     if "fields" in value:
         import capo_customer_profiles.types.field_map
 
-        out["Fields"] = capo_customer_profiles.types.field_map.serialize_json(
+        out["Fields"] = capo_customer_profiles.types.field_map._serialize_json(
             value["fields"]
         )
     if "keys" in value:
         import capo_customer_profiles.types.key_map
 
-        out["Keys"] = capo_customer_profiles.types.key_map.serialize_json(value["keys"])
+        out["Keys"] = capo_customer_profiles.types.key_map._serialize_json(
+            value["keys"]
+        )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: PutProfileObjectTypeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutProfileObjectTypeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

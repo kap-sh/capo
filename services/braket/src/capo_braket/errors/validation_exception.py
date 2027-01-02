@@ -25,7 +25,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationException_:
+def _deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ValidationException_:
         import capo_braket.types.program_set_validation_failures_list
 
         out["program_set_validation_failures"] = (
-            capo_braket.types.program_set_validation_failures_list.deserialize_json(
+            capo_braket.types.program_set_validation_failures_list._deserialize_json(
                 data["programSetValidationFailures"]
             )
         )
@@ -65,7 +65,7 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

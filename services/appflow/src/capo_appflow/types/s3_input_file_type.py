@@ -9,9 +9,9 @@ S3InputFileType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3InputFileType) -> str:
+def _serialize_json(value: S3InputFileType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3InputFileType:
+def _deserialize_json(data: str) -> S3InputFileType:
     return cast(S3InputFileType, data)

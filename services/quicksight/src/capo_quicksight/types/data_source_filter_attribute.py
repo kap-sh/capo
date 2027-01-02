@@ -11,5 +11,5 @@ DataSourceFilterAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceFilterAttribute) -> str:
+def _serialize_json(value: DataSourceFilterAttribute) -> str:
     return value

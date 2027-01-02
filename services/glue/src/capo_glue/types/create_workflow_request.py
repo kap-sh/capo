@@ -30,7 +30,7 @@ class CreateWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkflowRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkflowRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: CreateWorkflowRequest) -> dict:
         import capo_glue.types.workflow_run_properties
 
         out["DefaultRunProperties"] = (
-            capo_glue.types.workflow_run_properties.serialize_aws_json_1_1(
+            capo_glue.types.workflow_run_properties._serialize_aws_json_1_1(
                 value["default_run_properties"]
             )
         )
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "max_concurrent_runs" in value:
         out["MaxConcurrentRuns"] = value["max_concurrent_runs"]
     return out

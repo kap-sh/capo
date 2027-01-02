@@ -9,9 +9,9 @@ PropagateTagsMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagateTagsMode) -> str:
+def _serialize_json(value: PropagateTagsMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PropagateTagsMode:
+def _deserialize_json(data: str) -> PropagateTagsMode:
     return cast(PropagateTagsMode, data)

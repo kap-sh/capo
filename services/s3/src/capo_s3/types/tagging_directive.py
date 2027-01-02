@@ -11,9 +11,9 @@ TaggingDirective: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: TaggingDirective) -> str:
+def _to_xml_text(value: TaggingDirective) -> str:
     return value
 
 
-def serialize_xml(value: TaggingDirective, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: TaggingDirective, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)

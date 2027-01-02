@@ -16,13 +16,13 @@ class DeleteMultiRegionClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteMultiRegionClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteMultiRegionClusterResponse:
     out: DeleteMultiRegionClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("MultiRegionCluster") is not None:
         import capo_memorydb.types.multi_region_cluster
 
         out["multi_region_cluster"] = (
-            capo_memorydb.types.multi_region_cluster.deserialize_aws_json_1_1(
+            capo_memorydb.types.multi_region_cluster._deserialize_aws_json_1_1(
                 data["MultiRegionCluster"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteMultiRegionClusterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteMultiRegionClusterResponse:
+def _deserialize_cbor(data: dict) -> DeleteMultiRegionClusterResponse:
     out: DeleteMultiRegionClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("MultiRegionCluster") is not None:
         import capo_memorydb.types.multi_region_cluster
 
         out["multi_region_cluster"] = (
-            capo_memorydb.types.multi_region_cluster.deserialize_cbor(
+            capo_memorydb.types.multi_region_cluster._deserialize_cbor(
                 data["MultiRegionCluster"]
             )
         )

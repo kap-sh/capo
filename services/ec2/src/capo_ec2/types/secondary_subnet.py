@@ -61,7 +61,7 @@ class SecondarySubnet(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondarySubnet:
+def _deserialize_ec2_query(el: Element) -> SecondarySubnet:
     out: SecondarySubnet = {}  # type: ignore[typeddict-item]
     child_secondary_subnet_id = el.find("secondarySubnetId")
     if child_secondary_subnet_id is not None:
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> SecondarySubnet:
         import capo_ec2.types.secondary_network_type
 
         out["secondary_network_type"] = (
-            capo_ec2.types.secondary_network_type.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_type._deserialize_ec2_query(
                 child_secondary_network_type
             )
         )
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> SecondarySubnet:
         import capo_ec2.types.secondary_subnet_ipv4_cidr_block_association_list
 
         out["ipv4_cidr_block_associations"] = (
-            capo_ec2.types.secondary_subnet_ipv4_cidr_block_association_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_subnet_ipv4_cidr_block_association_list._deserialize_ec2_query(
                 child_ipv4_cidr_block_associations
             )
         )
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> SecondarySubnet:
     if child_state is not None:
         import capo_ec2.types.secondary_subnet_state
 
-        out["state"] = capo_ec2.types.secondary_subnet_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.secondary_subnet_state._deserialize_ec2_query(
             child_state
         )
     child_state_reason = el.find("stateReason")
@@ -113,13 +113,13 @@ def deserialize_ec2_query(el: Element) -> SecondarySubnet:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_ipv6_cidr_block_associations = el.find("ipv6CidrBlockAssociationSet")
     if child_ipv6_cidr_block_associations is not None:
         import capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list
 
         out["ipv6_cidr_block_associations"] = (
-            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list._deserialize_ec2_query(
                 child_ipv6_cidr_block_associations
             )
         )

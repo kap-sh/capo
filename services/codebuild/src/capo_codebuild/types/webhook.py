@@ -47,7 +47,7 @@ class Webhook(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Webhook:
+def _deserialize_aws_json_1_1(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
         import capo_codebuild.types.filter_groups
 
         out["filter_groups"] = (
-            capo_codebuild.types.filter_groups.deserialize_aws_json_1_1(
+            capo_codebuild.types.filter_groups._deserialize_aws_json_1_1(
                 data["filterGroups"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
         import capo_codebuild.types.webhook_build_type
 
         out["build_type"] = (
-            capo_codebuild.types.webhook_build_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.webhook_build_type._deserialize_aws_json_1_1(
                 data["buildType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
         import capo_codebuild.types.timestamp
 
         out["last_modified_secret"] = (
-            capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+            capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
                 data["lastModifiedSecret"]
             )
         )
@@ -87,14 +87,14 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
         import capo_codebuild.types.scope_configuration
 
         out["scope_configuration"] = (
-            capo_codebuild.types.scope_configuration.deserialize_aws_json_1_1(
+            capo_codebuild.types.scope_configuration._deserialize_aws_json_1_1(
                 data["scopeConfiguration"]
             )
         )
     if data.get("status") is not None:
         import capo_codebuild.types.webhook_status
 
-        out["status"] = capo_codebuild.types.webhook_status.deserialize_aws_json_1_1(
+        out["status"] = capo_codebuild.types.webhook_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
         import capo_codebuild.types.pull_request_build_policy
 
         out["pull_request_build_policy"] = (
-            capo_codebuild.types.pull_request_build_policy.deserialize_aws_json_1_1(
+            capo_codebuild.types.pull_request_build_policy._deserialize_aws_json_1_1(
                 data["pullRequestBuildPolicy"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Webhook:
+def _deserialize_cbor(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -124,13 +124,13 @@ def deserialize_cbor(data: dict) -> Webhook:
     if data.get("filterGroups") is not None:
         import capo_codebuild.types.filter_groups
 
-        out["filter_groups"] = capo_codebuild.types.filter_groups.deserialize_cbor(
+        out["filter_groups"] = capo_codebuild.types.filter_groups._deserialize_cbor(
             data["filterGroups"]
         )
     if data.get("buildType") is not None:
         import capo_codebuild.types.webhook_build_type
 
-        out["build_type"] = capo_codebuild.types.webhook_build_type.deserialize_cbor(
+        out["build_type"] = capo_codebuild.types.webhook_build_type._deserialize_cbor(
             data["buildType"]
         )
     if data.get("manualCreation") is not None:
@@ -138,21 +138,21 @@ def deserialize_cbor(data: dict) -> Webhook:
     if data.get("lastModifiedSecret") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified_secret"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["last_modified_secret"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["lastModifiedSecret"]
         )
     if data.get("scopeConfiguration") is not None:
         import capo_codebuild.types.scope_configuration
 
         out["scope_configuration"] = (
-            capo_codebuild.types.scope_configuration.deserialize_cbor(
+            capo_codebuild.types.scope_configuration._deserialize_cbor(
                 data["scopeConfiguration"]
             )
         )
     if data.get("status") is not None:
         import capo_codebuild.types.webhook_status
 
-        out["status"] = capo_codebuild.types.webhook_status.deserialize_cbor(
+        out["status"] = capo_codebuild.types.webhook_status._deserialize_cbor(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> Webhook:
         import capo_codebuild.types.pull_request_build_policy
 
         out["pull_request_build_policy"] = (
-            capo_codebuild.types.pull_request_build_policy.deserialize_cbor(
+            capo_codebuild.types.pull_request_build_policy._deserialize_cbor(
                 data["pullRequestBuildPolicy"]
             )
         )

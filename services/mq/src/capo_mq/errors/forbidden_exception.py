@@ -24,7 +24,7 @@ class ForbiddenException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ForbiddenException_:
+def _deserialize_json(data: dict) -> ForbiddenException_:
     out: ForbiddenException_ = {}  # type: ignore[typeddict-item]
     if data.get("errorAttribute") is not None:
         out["error_attribute"] = data["errorAttribute"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ForbiddenException_:
         import capo_mq.types.__list_of_resource_share_error
 
         out["resource_share_errors"] = (
-            capo_mq.types.__list_of_resource_share_error.deserialize_json(
+            capo_mq.types.__list_of_resource_share_error._deserialize_json(
                 data["resourceShareErrors"]
             )
         )
@@ -64,7 +64,7 @@ class ForbiddenException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ForbiddenException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

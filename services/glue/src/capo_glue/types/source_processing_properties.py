@@ -14,14 +14,14 @@ class SourceProcessingProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceProcessingProperties) -> dict:
+def _serialize_aws_json_1_1(value: SourceProcessingProperties) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceProcessingProperties:
+def _deserialize_aws_json_1_1(data: dict) -> SourceProcessingProperties:
     out: SourceProcessingProperties = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

@@ -14,7 +14,7 @@ class AssociatedTranscript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedTranscript:
+def _deserialize_json(data: dict) -> AssociatedTranscript:
     out: AssociatedTranscript = {}  # type: ignore[typeddict-item]
     if data.get("transcript") is not None:
         out["transcript"] = data["transcript"]

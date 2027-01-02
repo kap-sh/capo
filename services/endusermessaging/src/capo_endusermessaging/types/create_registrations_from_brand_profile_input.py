@@ -26,12 +26,12 @@ class CreateRegistrationsFromBrandProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRegistrationsFromBrandProfileInput) -> dict:
+def _serialize_json(value: CreateRegistrationsFromBrandProfileInput) -> dict:
     out: dict = {}
     import capo_endusermessaging.types.registration_type_list
 
     out["registrationTypes"] = (
-        capo_endusermessaging.types.registration_type_list.serialize_json(
+        capo_endusermessaging.types.registration_type_list._serialize_json(
             value["registration_types"]
         )
     )
@@ -42,7 +42,9 @@ def serialize_json(value: CreateRegistrationsFromBrandProfileInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRegistrationsFromBrandProfileInput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CreateRegistrationsFromBrandProfileInput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

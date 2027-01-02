@@ -23,7 +23,7 @@ class ListEventBusesRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEventBusesRequest) -> dict:
+def _serialize_cbor(value: ListEventBusesRequest) -> dict:
     out: dict = {}
     if "name_prefix" in value:
         out["NamePrefix"] = value["name_prefix"]

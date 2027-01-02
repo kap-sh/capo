@@ -32,7 +32,7 @@ class ContinueUpdateRollbackInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ContinueUpdateRollbackInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,7 +43,7 @@ def serialize_query(
     if "resources_to_skip" in value:
         import capo_cloudformation.types.resources_to_skip
 
-        capo_cloudformation.types.resources_to_skip.serialize_query(
+        capo_cloudformation.types.resources_to_skip._serialize_query(
             value["resources_to_skip"], pairs, f"{key_prefix}ResourcesToSkip"
         )
     if "client_request_token" in value:

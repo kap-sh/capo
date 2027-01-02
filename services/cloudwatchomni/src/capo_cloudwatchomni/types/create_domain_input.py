@@ -29,13 +29,13 @@ class CreateDomainInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDomainInput) -> dict:
+def _serialize_cbor(value: CreateDomainInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_cloudwatchomni.types.identity_provider_list
 
     out["identityProviders"] = (
-        capo_cloudwatchomni.types.identity_provider_list.serialize_cbor(
+        capo_cloudwatchomni.types.identity_provider_list._serialize_cbor(
             value["identity_providers"]
         )
     )
@@ -43,14 +43,14 @@ def serialize_cbor(value: CreateDomainInput) -> dict:
         import capo_cloudwatchomni.types.identity_provider_configuration
 
         out["identityProviderConfiguration"] = (
-            capo_cloudwatchomni.types.identity_provider_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.identity_provider_configuration._serialize_cbor(
                 value["identity_provider_configuration"]
             )
         )
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

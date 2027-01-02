@@ -34,7 +34,7 @@ TagFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilter) -> dict:
+def _serialize_json(value: TagFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TagFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: TagFilter) -> dict:
         import capo_qconnect.types.tag_condition
 
         return {
-            "tagCondition": capo_qconnect.types.tag_condition.serialize_json(
+            "tagCondition": capo_qconnect.types.tag_condition._serialize_json(
                 value["tagCondition"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: TagFilter) -> dict:
         import capo_qconnect.types.and_conditions
 
         return {
-            "andConditions": capo_qconnect.types.and_conditions.serialize_json(
+            "andConditions": capo_qconnect.types.and_conditions._serialize_json(
                 value["andConditions"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: TagFilter) -> dict:
         import capo_qconnect.types.or_conditions
 
         return {
-            "orConditions": capo_qconnect.types.or_conditions.serialize_json(
+            "orConditions": capo_qconnect.types.or_conditions._serialize_json(
                 value["orConditions"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: TagFilter) -> dict:
         raise SerializationError("TagFilter: no variant present")
 
 
-def deserialize_json(data: dict) -> TagFilter:
+def _deserialize_json(data: dict) -> TagFilter:
     if data.get("tagCondition") is not None:
         import capo_qconnect.types.tag_condition
 
         return {
-            "tagCondition": capo_qconnect.types.tag_condition.deserialize_json(
+            "tagCondition": capo_qconnect.types.tag_condition._deserialize_json(
                 data["tagCondition"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TagFilter:
         import capo_qconnect.types.and_conditions
 
         return {
-            "andConditions": capo_qconnect.types.and_conditions.deserialize_json(
+            "andConditions": capo_qconnect.types.and_conditions._deserialize_json(
                 data["andConditions"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> TagFilter:
         import capo_qconnect.types.or_conditions
 
         return {
-            "orConditions": capo_qconnect.types.or_conditions.deserialize_json(
+            "orConditions": capo_qconnect.types.or_conditions._deserialize_json(
                 data["orConditions"]
             )
         }

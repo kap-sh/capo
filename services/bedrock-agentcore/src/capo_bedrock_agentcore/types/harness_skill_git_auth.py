@@ -16,7 +16,7 @@ class HarnessSkillGitAuth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkillGitAuth) -> dict:
+def _serialize_json(value: HarnessSkillGitAuth) -> dict:
     out: dict = {}
     out["credentialArn"] = value["credential_arn"]
     if "username" in value:

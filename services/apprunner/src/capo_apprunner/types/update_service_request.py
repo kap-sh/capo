@@ -43,14 +43,14 @@ class UpdateServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
     out: dict = {}
     out["ServiceArn"] = value["service_arn"]
     if "source_configuration" in value:
         import capo_apprunner.types.source_configuration
 
         out["SourceConfiguration"] = (
-            capo_apprunner.types.source_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.source_configuration._serialize_aws_json_1_0(
                 value["source_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
         import capo_apprunner.types.instance_configuration
 
         out["InstanceConfiguration"] = (
-            capo_apprunner.types.instance_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.instance_configuration._serialize_aws_json_1_0(
                 value["instance_configuration"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
         import capo_apprunner.types.health_check_configuration
 
         out["HealthCheckConfiguration"] = (
-            capo_apprunner.types.health_check_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.health_check_configuration._serialize_aws_json_1_0(
                 value["health_check_configuration"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
         import capo_apprunner.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_apprunner.types.network_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.network_configuration._serialize_aws_json_1_0(
                 value["network_configuration"]
             )
         )
@@ -84,20 +84,20 @@ def serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
         import capo_apprunner.types.service_observability_configuration
 
         out["ObservabilityConfiguration"] = (
-            capo_apprunner.types.service_observability_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.service_observability_configuration._serialize_aws_json_1_0(
                 value["observability_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateServiceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateServiceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:
         import capo_apprunner.types.source_configuration
 
         out["source_configuration"] = (
-            capo_apprunner.types.source_configuration.redact_sensitive(
+            capo_apprunner.types.source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

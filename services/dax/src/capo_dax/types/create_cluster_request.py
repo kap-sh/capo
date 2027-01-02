@@ -55,7 +55,7 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["NodeType"] = value["node_type"]
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_dax.types.availability_zone_list
 
         out["AvailabilityZones"] = (
-            capo_dax.types.availability_zone_list.serialize_aws_json_1_1(
+            capo_dax.types.availability_zone_list._serialize_aws_json_1_1(
                 value["availability_zones"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_dax.types.security_group_identifier_list
 
         out["SecurityGroupIds"] = (
-            capo_dax.types.security_group_identifier_list.serialize_aws_json_1_1(
+            capo_dax.types.security_group_identifier_list._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -90,12 +90,12 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     if "tags" in value:
         import capo_dax.types.tag_list
 
-        out["Tags"] = capo_dax.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_dax.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "sse_specification" in value:
         import capo_dax.types.sse_specification
 
         out["SSESpecification"] = (
-            capo_dax.types.sse_specification.serialize_aws_json_1_1(
+            capo_dax.types.sse_specification._serialize_aws_json_1_1(
                 value["sse_specification"]
             )
         )
@@ -103,14 +103,14 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_dax.types.cluster_endpoint_encryption_type
 
         out["ClusterEndpointEncryptionType"] = (
-            capo_dax.types.cluster_endpoint_encryption_type.serialize_aws_json_1_1(
+            capo_dax.types.cluster_endpoint_encryption_type._serialize_aws_json_1_1(
                 value["cluster_endpoint_encryption_type"]
             )
         )
     if "network_type" in value:
         import capo_dax.types.network_type
 
-        out["NetworkType"] = capo_dax.types.network_type.serialize_aws_json_1_1(
+        out["NetworkType"] = capo_dax.types.network_type._serialize_aws_json_1_1(
             value["network_type"]
         )
     return out

@@ -17,14 +17,14 @@ class GatewayRouteLoadBalancerSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayRouteLoadBalancerSecurityGroup:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayRouteLoadBalancerSecurityGroup:
     out: GatewayRouteLoadBalancerSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("ruleArns") is not None:
         import capo_ecs.types.string_list
 
-        out["rule_arns"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["rule_arns"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["ruleArns"]
         )
     return out

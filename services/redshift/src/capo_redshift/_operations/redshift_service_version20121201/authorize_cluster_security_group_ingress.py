@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationAlreadyExists":
-            raise capo_redshift.errors.authorization_already_exists_fault.AuthorizationAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.authorization_already_exists_fault.AuthorizationAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "AuthorizationQuotaExceeded":
-            raise capo_redshift.errors.authorization_quota_exceeded_fault.AuthorizationQuotaExceededFault.from_query(
+            raise capo_redshift.errors.authorization_quota_exceeded_fault.AuthorizationQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSecurityGroupNotFound":
-            raise capo_redshift.errors.cluster_security_group_not_found_fault.ClusterSecurityGroupNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_security_group_not_found_fault.ClusterSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterSecurityGroupState":
-            raise capo_redshift.errors.invalid_cluster_security_group_state_fault.InvalidClusterSecurityGroupStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_security_group_state_fault.InvalidClusterSecurityGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_redshift.types.authorize_cluster_security_group_ingress_result.AuthorizeClusterSecurityGroupIngressResult:
     root = fromstring(response.read())
     result = root.find("AuthorizeClusterSecurityGroupIngressResult")
-    out: capo_redshift.types.authorize_cluster_security_group_ingress_result.AuthorizeClusterSecurityGroupIngressResult = capo_redshift.types.authorize_cluster_security_group_ingress_result.deserialize_query(
+    out: capo_redshift.types.authorize_cluster_security_group_ingress_result.AuthorizeClusterSecurityGroupIngressResult = capo_redshift.types.authorize_cluster_security_group_ingress_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.authorize_cluster_security_group_ingress_result.AuthorizeClusterSecurityGroupIngressResult:
     root = fromstring(await response.aread())
     result = root.find("AuthorizeClusterSecurityGroupIngressResult")
-    out: capo_redshift.types.authorize_cluster_security_group_ingress_result.AuthorizeClusterSecurityGroupIngressResult = capo_redshift.types.authorize_cluster_security_group_ingress_result.deserialize_query(
+    out: capo_redshift.types.authorize_cluster_security_group_ingress_result.AuthorizeClusterSecurityGroupIngressResult = capo_redshift.types.authorize_cluster_security_group_ingress_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AuthorizeClusterSecurityGroupIngress"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.authorize_cluster_security_group_ingress_message.serialize_query(
+    capo_redshift.types.authorize_cluster_security_group_ingress_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -20,13 +20,13 @@ class ExportAs2805KeyCryptogram(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportAs2805KeyCryptogram) -> dict:
+def _serialize_aws_json_1_0(value: ExportAs2805KeyCryptogram) -> dict:
     out: dict = {}
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     import capo_payment_cryptography.types.as2805_key_variant
 
     out["As2805KeyVariant"] = (
-        capo_payment_cryptography.types.as2805_key_variant.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.as2805_key_variant._serialize_aws_json_1_0(
             value["as2805_key_variant"]
         )
     )

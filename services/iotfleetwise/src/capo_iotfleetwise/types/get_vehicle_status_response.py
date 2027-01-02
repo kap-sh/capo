@@ -19,13 +19,13 @@ class GetVehicleStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetVehicleStatusResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetVehicleStatusResponse:
     out: GetVehicleStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaigns") is not None:
         import capo_iotfleetwise.types.vehicle_status_list
 
         out["campaigns"] = (
-            capo_iotfleetwise.types.vehicle_status_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.vehicle_status_list._deserialize_aws_json_1_0(
                 data["campaigns"]
             )
         )

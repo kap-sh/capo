@@ -9,12 +9,12 @@ CitationList: TypeAlias = list["capo_context.types.citation.Citation"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CitationList:
+def _deserialize_cbor(data: list) -> CitationList:
     import capo_context.types.citation
 
     out: CitationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.citation.deserialize_cbor(item))
+        out.append(capo_context.types.citation._deserialize_cbor(item))
     return out

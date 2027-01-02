@@ -9,7 +9,7 @@ class ToolUseBlockDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ToolUseBlockDelta:
+def _deserialize_json(data: dict) -> ToolUseBlockDelta:
     out: ToolUseBlockDelta = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         out["input"] = data["input"]

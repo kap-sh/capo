@@ -39,7 +39,7 @@ class DataGroupRestoreWindow(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataGroupRestoreWindow:
+def _deserialize_query(el: Element) -> DataGroupRestoreWindow:
     out: DataGroupRestoreWindow = {}  # type: ignore[typeddict-item]
     child_data_group_identifier = el.find("DataGroupIdentifier")
     if child_data_group_identifier is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DataGroupRestoreWindow:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> DataGroupRestoreWindow:
         import capo_rds.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
+            capo_rds.types.encryption_context_map._deserialize_query(
                 child_additional_encryption_context
             )
         )
@@ -74,7 +74,7 @@ def deserialize_query(el: Element) -> DataGroupRestoreWindow:
     if child_restore_window is not None:
         import capo_rds.types.restore_window
 
-        out["restore_window"] = capo_rds.types.restore_window.deserialize_query(
+        out["restore_window"] = capo_rds.types.restore_window._deserialize_query(
             child_restore_window
         )
     return out

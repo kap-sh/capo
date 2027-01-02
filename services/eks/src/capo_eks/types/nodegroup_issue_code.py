@@ -43,5 +43,5 @@ NodegroupIssueCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NodegroupIssueCode:
+def _deserialize_json(data: str) -> NodegroupIssueCode:
     return cast(NodegroupIssueCode, data)

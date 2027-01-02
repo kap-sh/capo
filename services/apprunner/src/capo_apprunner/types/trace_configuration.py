@@ -14,22 +14,22 @@ class TraceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TraceConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TraceConfiguration) -> dict:
     out: dict = {}
     import capo_apprunner.types.tracing_vendor
 
-    out["Vendor"] = capo_apprunner.types.tracing_vendor.serialize_aws_json_1_0(
+    out["Vendor"] = capo_apprunner.types.tracing_vendor._serialize_aws_json_1_0(
         value["vendor"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TraceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> TraceConfiguration:
     out: TraceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Vendor") is not None:
         import capo_apprunner.types.tracing_vendor
 
-        out["vendor"] = capo_apprunner.types.tracing_vendor.deserialize_aws_json_1_0(
+        out["vendor"] = capo_apprunner.types.tracing_vendor._deserialize_aws_json_1_0(
             data["Vendor"]
         )
     else:

@@ -19,13 +19,13 @@ class DescribeWorkspacesPoolSessionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesPoolSessionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesPoolSessionsResult:
     out: DescribeWorkspacesPoolSessionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_workspaces.types.workspaces_pool_sessions
 
         out["sessions"] = (
-            capo_workspaces.types.workspaces_pool_sessions.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspaces_pool_sessions._deserialize_aws_json_1_1(
                 data["Sessions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesPoolSessionsResult
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspacesPoolSessionsResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspacesPoolSessionsResult:
     out: DescribeWorkspacesPoolSessionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_workspaces.types.workspaces_pool_sessions
 
         out["sessions"] = (
-            capo_workspaces.types.workspaces_pool_sessions.deserialize_cbor(
+            capo_workspaces.types.workspaces_pool_sessions._deserialize_cbor(
                 data["Sessions"]
             )
         )

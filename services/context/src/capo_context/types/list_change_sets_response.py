@@ -17,12 +17,12 @@ class ListChangeSetsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListChangeSetsResponse:
+def _deserialize_cbor(data: dict) -> ListChangeSetsResponse:
     out: ListChangeSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_context.types.change_set_summary_list
 
-        out["items"] = capo_context.types.change_set_summary_list.deserialize_cbor(
+        out["items"] = capo_context.types.change_set_summary_list._deserialize_cbor(
             data["items"]
         )
     else:

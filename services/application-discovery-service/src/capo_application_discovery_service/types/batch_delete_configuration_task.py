@@ -52,7 +52,7 @@ class BatchDeleteConfigurationTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
     out: BatchDeleteConfigurationTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.batch_delete_configuration_task_status
 
         out["status"] = (
-            capo_application_discovery_service.types.batch_delete_configuration_task_status.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.batch_delete_configuration_task_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.time_stamp
 
         out["start_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["startTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.time_stamp
 
         out["end_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["endTime"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.deletion_configuration_item_type
 
         out["configuration_type"] = (
-            capo_application_discovery_service.types.deletion_configuration_item_type.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.deletion_configuration_item_type._deserialize_aws_json_1_1(
                 data["configurationType"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.configuration_id_list
 
         out["requested_configurations"] = (
-            capo_application_discovery_service.types.configuration_id_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.configuration_id_list._deserialize_aws_json_1_1(
                 data["requestedConfigurations"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.configuration_id_list
 
         out["deleted_configurations"] = (
-            capo_application_discovery_service.types.configuration_id_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.configuration_id_list._deserialize_aws_json_1_1(
                 data["deletedConfigurations"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.failed_configuration_list
 
         out["failed_configurations"] = (
-            capo_application_discovery_service.types.failed_configuration_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.failed_configuration_list._deserialize_aws_json_1_1(
                 data["failedConfigurations"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConfigurationTask:
         import capo_application_discovery_service.types.deletion_warnings_list
 
         out["deletion_warnings"] = (
-            capo_application_discovery_service.types.deletion_warnings_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.deletion_warnings_list._deserialize_aws_json_1_1(
                 data["deletionWarnings"]
             )
         )

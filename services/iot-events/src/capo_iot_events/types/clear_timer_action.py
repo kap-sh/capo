@@ -14,13 +14,13 @@ class ClearTimerAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClearTimerAction) -> dict:
+def _serialize_json(value: ClearTimerAction) -> dict:
     out: dict = {}
     out["timerName"] = value["timer_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ClearTimerAction:
+def _deserialize_json(data: dict) -> ClearTimerAction:
     out: ClearTimerAction = {}  # type: ignore[typeddict-item]
     if data.get("timerName") is not None:
         out["timer_name"] = data["timerName"]

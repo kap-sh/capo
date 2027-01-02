@@ -17,6 +17,6 @@ class ListDirectoryRegistrationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDirectoryRegistrationsRequest) -> dict:
+def _serialize_json(value: ListDirectoryRegistrationsRequest) -> dict:
     out: dict = {}
     return out

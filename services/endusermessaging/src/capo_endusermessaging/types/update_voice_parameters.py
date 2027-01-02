@@ -29,7 +29,7 @@ class UpdateVoiceParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceParameters) -> dict:
+def _serialize_json(value: UpdateVoiceParameters) -> dict:
     out: dict = {}
     if "inline_template_body" in value:
         out["inlineTemplateBody"] = value["inline_template_body"]
@@ -41,14 +41,14 @@ def serialize_json(value: UpdateVoiceParameters) -> dict:
         import capo_endusermessaging.types.voice_message_body_text_type
 
         out["voiceMessageBodyTextType"] = (
-            capo_endusermessaging.types.voice_message_body_text_type.serialize_json(
+            capo_endusermessaging.types.voice_message_body_text_type._serialize_json(
                 value["voice_message_body_text_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateVoiceParameters) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateVoiceParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_template_body" in value:
         out["inline_template_body"] = "*** Sensitive Data Redacted ***"

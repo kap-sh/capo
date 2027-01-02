@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ReportExpired":
-            raise capo_iam.errors.credential_report_expired_exception.CredentialReportExpiredException.from_query(
+            raise capo_iam.errors.credential_report_expired_exception.CredentialReportExpiredException._from_query(
                 error_el, message, response=response
             )
         case "ReportNotPresent":
-            raise capo_iam.errors.credential_report_not_present_exception.CredentialReportNotPresentException.from_query(
+            raise capo_iam.errors.credential_report_not_present_exception.CredentialReportNotPresentException._from_query(
                 error_el, message, response=response
             )
         case "ReportInProgress":
-            raise capo_iam.errors.credential_report_not_ready_exception.CredentialReportNotReadyException.from_query(
+            raise capo_iam.errors.credential_report_not_ready_exception.CredentialReportNotReadyException._from_query(
                 error_el, message, response=response
             )
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetCredentialReportResult")
     out: capo_iam.types.get_credential_report_response.GetCredentialReportResponse = (
-        capo_iam.types.get_credential_report_response.deserialize_query(
+        capo_iam.types.get_credential_report_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetCredentialReportResult")
     out: capo_iam.types.get_credential_report_response.GetCredentialReportResponse = (
-        capo_iam.types.get_credential_report_response.deserialize_query(
+        capo_iam.types.get_credential_report_response._deserialize_query(
             result if result is not None else root
         )
     )

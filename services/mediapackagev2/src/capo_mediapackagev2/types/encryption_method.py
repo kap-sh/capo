@@ -26,13 +26,13 @@ class EncryptionMethod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionMethod) -> dict:
+def _serialize_json(value: EncryptionMethod) -> dict:
     out: dict = {}
     if "ts_encryption_method" in value:
         import capo_mediapackagev2.types.ts_encryption_method
 
         out["TsEncryptionMethod"] = (
-            capo_mediapackagev2.types.ts_encryption_method.serialize_json(
+            capo_mediapackagev2.types.ts_encryption_method._serialize_json(
                 value["ts_encryption_method"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: EncryptionMethod) -> dict:
         import capo_mediapackagev2.types.cmaf_encryption_method
 
         out["CmafEncryptionMethod"] = (
-            capo_mediapackagev2.types.cmaf_encryption_method.serialize_json(
+            capo_mediapackagev2.types.cmaf_encryption_method._serialize_json(
                 value["cmaf_encryption_method"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: EncryptionMethod) -> dict:
         import capo_mediapackagev2.types.ism_encryption_method
 
         out["IsmEncryptionMethod"] = (
-            capo_mediapackagev2.types.ism_encryption_method.serialize_json(
+            capo_mediapackagev2.types.ism_encryption_method._serialize_json(
                 value["ism_encryption_method"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionMethod:
+def _deserialize_json(data: dict) -> EncryptionMethod:
     out: EncryptionMethod = {}  # type: ignore[typeddict-item]
     if data.get("TsEncryptionMethod") is not None:
         import capo_mediapackagev2.types.ts_encryption_method
 
         out["ts_encryption_method"] = (
-            capo_mediapackagev2.types.ts_encryption_method.deserialize_json(
+            capo_mediapackagev2.types.ts_encryption_method._deserialize_json(
                 data["TsEncryptionMethod"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> EncryptionMethod:
         import capo_mediapackagev2.types.cmaf_encryption_method
 
         out["cmaf_encryption_method"] = (
-            capo_mediapackagev2.types.cmaf_encryption_method.deserialize_json(
+            capo_mediapackagev2.types.cmaf_encryption_method._deserialize_json(
                 data["CmafEncryptionMethod"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> EncryptionMethod:
         import capo_mediapackagev2.types.ism_encryption_method
 
         out["ism_encryption_method"] = (
-            capo_mediapackagev2.types.ism_encryption_method.deserialize_json(
+            capo_mediapackagev2.types.ism_encryption_method._deserialize_json(
                 data["IsmEncryptionMethod"]
             )
         )

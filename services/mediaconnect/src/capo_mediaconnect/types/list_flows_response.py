@@ -18,12 +18,12 @@ class ListFlowsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFlowsResponse:
+def _deserialize_json(data: dict) -> ListFlowsResponse:
     out: ListFlowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flows") is not None:
         import capo_mediaconnect.types.__list_of_listed_flow
 
-        out["flows"] = capo_mediaconnect.types.__list_of_listed_flow.deserialize_json(
+        out["flows"] = capo_mediaconnect.types.__list_of_listed_flow._deserialize_json(
             data["flows"]
         )
     if data.get("nextToken") is not None:

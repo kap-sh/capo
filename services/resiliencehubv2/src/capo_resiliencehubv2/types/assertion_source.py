@@ -9,9 +9,9 @@ AssertionSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssertionSource) -> str:
+def _serialize_json(value: AssertionSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssertionSource:
+def _deserialize_json(data: str) -> AssertionSource:
     return cast(AssertionSource, data)

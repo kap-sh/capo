@@ -26,23 +26,23 @@ class BatchGetIntentForProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetIntentForProfileRequest) -> dict:
+def _serialize_json(value: BatchGetIntentForProfileRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.intent_type_list
 
-    out["Intents"] = capo_customer_profiles.types.intent_type_list.serialize_json(
+    out["Intents"] = capo_customer_profiles.types.intent_type_list._serialize_json(
         value["intents"]
     )
     out["KeyName"] = value["key_name"]
     import capo_customer_profiles.types.key_values
 
-    out["KeyValues"] = capo_customer_profiles.types.key_values.serialize_json(
+    out["KeyValues"] = capo_customer_profiles.types.key_values._serialize_json(
         value["key_values"]
     )
     return out
 
 
-def redact_sensitive(value: BatchGetIntentForProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetIntentForProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_values" in value:
         out["key_values"] = "*** Sensitive Data Redacted ***"

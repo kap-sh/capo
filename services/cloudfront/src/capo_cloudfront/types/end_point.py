@@ -21,18 +21,18 @@ class EndPoint(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EndPoint, parent: Element, tag: str) -> None:
+def _serialize_xml(value: EndPoint, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "StreamType").text = str(value["stream_type"])
     if "kinesis_stream_config" in value:
         import capo_cloudfront.types.kinesis_stream_config
 
-        capo_cloudfront.types.kinesis_stream_config.serialize_xml(
+        capo_cloudfront.types.kinesis_stream_config._serialize_xml(
             value["kinesis_stream_config"], el, "KinesisStreamConfig"
         )
 
 
-def deserialize_xml(el: Element) -> EndPoint:
+def _deserialize_xml(el: Element) -> EndPoint:
     out: EndPoint = {}  # type: ignore[typeddict-item]
     child_stream_type = el.find("StreamType")
     if child_stream_type is not None:
@@ -44,7 +44,7 @@ def deserialize_xml(el: Element) -> EndPoint:
         import capo_cloudfront.types.kinesis_stream_config
 
         out["kinesis_stream_config"] = (
-            capo_cloudfront.types.kinesis_stream_config.deserialize_xml(
+            capo_cloudfront.types.kinesis_stream_config._deserialize_xml(
                 child_kinesis_stream_config
             )
         )

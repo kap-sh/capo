@@ -23,14 +23,16 @@ class EnableApplicationStatusCheckSuppressionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableApplicationStatusCheckSuppressionResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> EnableApplicationStatusCheckSuppressionResult:
     out: EnableApplicationStatusCheckSuppressionResult = {}  # type: ignore[typeddict-item]
     child_successful_results = el.find("successfulResultSet")
     if child_successful_results is not None:
         import capo_ec2.types.successful_suppression_response_set
 
         out["successful_results"] = (
-            capo_ec2.types.successful_suppression_response_set.deserialize_ec2_query(
+            capo_ec2.types.successful_suppression_response_set._deserialize_ec2_query(
                 child_successful_results
             )
         )
@@ -39,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> EnableApplicationStatusCheckSuppressio
         import capo_ec2.types.unsuccessful_suppression_response_set
 
         out["unsuccessful_results"] = (
-            capo_ec2.types.unsuccessful_suppression_response_set.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_suppression_response_set._deserialize_ec2_query(
                 child_unsuccessful_results
             )
         )

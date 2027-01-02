@@ -46,7 +46,7 @@ class AcmeDomainValidationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
     out: AcmeDomainValidationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AcmeDomainValidationArn") is not None:
         out["acme_domain_validation_arn"] = data["AcmeDomainValidationArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
         import capo_acm.types.prevalidation_type
 
         out["prevalidation_type"] = (
-            capo_acm.types.prevalidation_type.deserialize_aws_json_1_1(
+            capo_acm.types.prevalidation_type._deserialize_aws_json_1_1(
                 data["PrevalidationType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
         import capo_acm.types.prevalidation_details
 
         out["prevalidation_details"] = (
-            capo_acm.types.prevalidation_details.deserialize_aws_json_1_1(
+            capo_acm.types.prevalidation_details._deserialize_aws_json_1_1(
                 data["PrevalidationDetails"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
         import capo_acm.types.acme_domain_validation_status
 
         out["status"] = (
-            capo_acm.types.acme_domain_validation_status.deserialize_aws_json_1_1(
+            capo_acm.types.acme_domain_validation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -82,20 +82,20 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
         import capo_acm.types.failure_details
 
         out["failure_details"] = (
-            capo_acm.types.failure_details.deserialize_aws_json_1_1(
+            capo_acm.types.failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["created_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

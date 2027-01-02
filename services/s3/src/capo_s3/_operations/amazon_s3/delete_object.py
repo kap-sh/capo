@@ -50,7 +50,7 @@ def handle_response(
     if "x-amz-version-id" in response.headers:
         out["version_id"] = response.headers["x-amz-version-id"]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
     if "x-amz-version-id" in response.headers:
         out["version_id"] = response.headers["x-amz-version-id"]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -144,7 +144,7 @@ def build_request(
     if "mfa" in input_:
         headers["x-amz-mfa"] = input_["mfa"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "bypass_governance_retention" in input_:

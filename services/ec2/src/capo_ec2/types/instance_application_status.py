@@ -29,7 +29,7 @@ class InstanceApplicationStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceApplicationStatus:
+def _deserialize_ec2_query(el: Element) -> InstanceApplicationStatus:
     out: InstanceApplicationStatus = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> InstanceApplicationStatus:
         import capo_ec2.types.application_status
 
         out["application_status"] = (
-            capo_ec2.types.application_status.deserialize_ec2_query(
+            capo_ec2.types.application_status._deserialize_ec2_query(
                 child_application_status
             )
         )
@@ -53,5 +53,5 @@ def deserialize_ec2_query(el: Element) -> InstanceApplicationStatus:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

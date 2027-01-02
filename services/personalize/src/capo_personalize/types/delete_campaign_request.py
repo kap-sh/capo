@@ -14,7 +14,7 @@ class DeleteCampaignRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCampaignRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCampaignRequest) -> dict:
     out: dict = {}
     out["campaignArn"] = value["campaign_arn"]
     return out

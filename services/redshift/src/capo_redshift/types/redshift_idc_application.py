@@ -60,7 +60,7 @@ class RedshiftIdcApplication(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RedshiftIdcApplication:
+def _deserialize_query(el: Element) -> RedshiftIdcApplication:
     out: RedshiftIdcApplication = {}  # type: ignore[typeddict-item]
     child_idc_instance_arn = el.find("IdcInstanceArn")
     if child_idc_instance_arn is not None:
@@ -97,7 +97,7 @@ def deserialize_query(el: Element) -> RedshiftIdcApplication:
         import capo_redshift.types.authorized_token_issuer_list
 
         out["authorized_token_issuer_list"] = (
-            capo_redshift.types.authorized_token_issuer_list.deserialize_query(
+            capo_redshift.types.authorized_token_issuer_list._deserialize_query(
                 child_authorized_token_issuer_list
             )
         )
@@ -106,7 +106,7 @@ def deserialize_query(el: Element) -> RedshiftIdcApplication:
         import capo_redshift.types.service_integration_list
 
         out["service_integrations"] = (
-            capo_redshift.types.service_integration_list.deserialize_query(
+            capo_redshift.types.service_integration_list._deserialize_query(
                 child_service_integrations
             )
         )
@@ -115,7 +115,7 @@ def deserialize_query(el: Element) -> RedshiftIdcApplication:
         import capo_redshift.types.application_type
 
         out["application_type"] = (
-            capo_redshift.types.application_type.deserialize_query(
+            capo_redshift.types.application_type._deserialize_query(
                 child_application_type
             )
         )
@@ -123,12 +123,12 @@ def deserialize_query(el: Element) -> RedshiftIdcApplication:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     child_sso_tag_keys = el.find("SsoTagKeys")
     if child_sso_tag_keys is not None:
         import capo_redshift.types.tag_key_list
 
-        out["sso_tag_keys"] = capo_redshift.types.tag_key_list.deserialize_query(
+        out["sso_tag_keys"] = capo_redshift.types.tag_key_list._deserialize_query(
             child_sso_tag_keys
         )
     return out

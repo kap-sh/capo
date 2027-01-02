@@ -9,14 +9,14 @@ class PerformanceStatsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceStatsConfiguration) -> dict:
+def _serialize_json(value: PerformanceStatsConfiguration) -> dict:
     out: dict = {}
     if "shared_with_client" in value:
         out["SharedWithClient"] = value["shared_with_client"]
     return out
 
 
-def deserialize_json(data: dict) -> PerformanceStatsConfiguration:
+def _deserialize_json(data: dict) -> PerformanceStatsConfiguration:
     out: PerformanceStatsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SharedWithClient") is not None:
         out["shared_with_client"] = data["SharedWithClient"]

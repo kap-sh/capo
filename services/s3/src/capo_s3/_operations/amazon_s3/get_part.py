@@ -54,19 +54,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidObjectState":
-            raise capo_s3.errors.invalid_object_state.InvalidObjectState.from_xml(
+            raise capo_s3.errors.invalid_object_state.InvalidObjectState._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchBucket":
-            raise capo_s3.errors.no_such_bucket.NoSuchBucket.from_xml(
+            raise capo_s3.errors.no_such_bucket.NoSuchBucket._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchPart":
-            raise capo_s3.errors.no_such_part.NoSuchPart.from_xml(
+            raise capo_s3.errors.no_such_part.NoSuchPart._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchUpload":
-            raise capo_s3.errors.no_such_upload.NoSuchUpload.from_xml(
+            raise capo_s3.errors.no_such_upload.NoSuchUpload._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -86,7 +86,7 @@ def handle_response(
         out["e_tag"] = response.headers["ETag"]
     if "x-amz-multipart-upload-status" in response.headers:
         out["multipart_upload_status"] = (
-            capo_s3.types.multipart_upload_status.from_xml_text(
+            capo_s3.types.multipart_upload_status._from_xml_text(
                 response.headers["x-amz-multipart-upload-status"]
             )
         )
@@ -116,7 +116,7 @@ def handle_response(
         out["content_range"] = response.headers["Content-Range"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -130,11 +130,11 @@ def handle_response(
             == "true"
         )
     if "x-amz-storage-class" in response.headers:
-        out["storage_class"] = capo_s3.types.storage_class.from_xml_text(
+        out["storage_class"] = capo_s3.types.storage_class._from_xml_text(
             response.headers["x-amz-storage-class"]
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -153,7 +153,7 @@ async def async_handle_response(
         out["e_tag"] = response.headers["ETag"]
     if "x-amz-multipart-upload-status" in response.headers:
         out["multipart_upload_status"] = (
-            capo_s3.types.multipart_upload_status.from_xml_text(
+            capo_s3.types.multipart_upload_status._from_xml_text(
                 response.headers["x-amz-multipart-upload-status"]
             )
         )
@@ -183,7 +183,7 @@ async def async_handle_response(
         out["content_range"] = response.headers["Content-Range"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -197,11 +197,11 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-storage-class" in response.headers:
-        out["storage_class"] = capo_s3.types.storage_class.from_xml_text(
+        out["storage_class"] = capo_s3.types.storage_class._from_xml_text(
             response.headers["x-amz-storage-class"]
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -282,13 +282,13 @@ def build_request(
     if "range" in input_:
         headers["Range"] = input_["range"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "checksum_mode" in input_:
-        headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode.to_xml_text(
+        headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode._to_xml_text(
             input_["checksum_mode"]
         )
     body: bytes | None = None

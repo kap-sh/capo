@@ -75,7 +75,7 @@ class FileSystemDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FileSystemDescription:
+def _deserialize_json(data: dict) -> FileSystemDescription:
     out: FileSystemDescription = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> FileSystemDescription:
     if data.get("CreationTime") is not None:
         import capo_efs.types.timestamp
 
-        out["creation_time"] = capo_efs.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_efs.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> FileSystemDescription:
     if data.get("LifeCycleState") is not None:
         import capo_efs.types.life_cycle_state
 
-        out["life_cycle_state"] = capo_efs.types.life_cycle_state.deserialize_json(
+        out["life_cycle_state"] = capo_efs.types.life_cycle_state._deserialize_json(
             data["LifeCycleState"]
         )
     else:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> FileSystemDescription:
     if data.get("SizeInBytes") is not None:
         import capo_efs.types.file_system_size
 
-        out["size_in_bytes"] = capo_efs.types.file_system_size.deserialize_json(
+        out["size_in_bytes"] = capo_efs.types.file_system_size._deserialize_json(
             data["SizeInBytes"]
         )
     else:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> FileSystemDescription:
     if data.get("PerformanceMode") is not None:
         import capo_efs.types.performance_mode
 
-        out["performance_mode"] = capo_efs.types.performance_mode.deserialize_json(
+        out["performance_mode"] = capo_efs.types.performance_mode._deserialize_json(
             data["PerformanceMode"]
         )
     else:
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> FileSystemDescription:
     if data.get("ThroughputMode") is not None:
         import capo_efs.types.throughput_mode
 
-        out["throughput_mode"] = capo_efs.types.throughput_mode.deserialize_json(
+        out["throughput_mode"] = capo_efs.types.throughput_mode._deserialize_json(
             data["ThroughputMode"]
         )
     if data.get("ProvisionedThroughputInMibps") is not None:
@@ -162,14 +162,14 @@ def deserialize_json(data: dict) -> FileSystemDescription:
     if data.get("Tags") is not None:
         import capo_efs.types.tags
 
-        out["tags"] = capo_efs.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_efs.types.tags._deserialize_json(data["Tags"])
     else:
         out["tags"] = []
     if data.get("FileSystemProtection") is not None:
         import capo_efs.types.file_system_protection_description
 
         out["file_system_protection"] = (
-            capo_efs.types.file_system_protection_description.deserialize_json(
+            capo_efs.types.file_system_protection_description._deserialize_json(
                 data["FileSystemProtection"]
             )
         )

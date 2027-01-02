@@ -41,7 +41,7 @@ class TrafficDistributionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrafficDistributionGroup:
+def _deserialize_json(data: dict) -> TrafficDistributionGroup:
     out: TrafficDistributionGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> TrafficDistributionGroup:
         import capo_connect.types.traffic_distribution_group_status
 
         out["status"] = (
-            capo_connect.types.traffic_distribution_group_status.deserialize_json(
+            capo_connect.types.traffic_distribution_group_status._deserialize_json(
                 data["Status"]
             )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("IsDefault") is not None:
         out["is_default"] = data["IsDefault"]
     else:

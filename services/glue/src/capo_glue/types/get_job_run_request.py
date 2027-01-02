@@ -20,7 +20,7 @@ class GetJobRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetJobRunRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     out["RunId"] = value["run_id"]

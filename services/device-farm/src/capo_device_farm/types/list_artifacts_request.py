@@ -20,12 +20,12 @@ class ListArtifactsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListArtifactsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListArtifactsRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_device_farm.types.artifact_category
 
-    out["type"] = capo_device_farm.types.artifact_category.serialize_aws_json_1_1(
+    out["type"] = capo_device_farm.types.artifact_category._serialize_aws_json_1_1(
         value["type"]
     )
     if "next_token" in value:

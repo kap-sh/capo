@@ -38,7 +38,7 @@ class Replay(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Replay:
+def _deserialize_aws_json_1_1(data: dict) -> Replay:
     out: Replay = {}  # type: ignore[typeddict-item]
     if data.get("ReplayName") is not None:
         out["replay_name"] = data["ReplayName"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replay:
         import capo_cloudwatch_events.types.replay_state
 
         out["state"] = (
-            capo_cloudwatch_events.types.replay_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.replay_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replay:
         import capo_cloudwatch_events.types.timestamp
 
         out["event_start_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["EventStartTime"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replay:
         import capo_cloudwatch_events.types.timestamp
 
         out["event_end_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["EventEndTime"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replay:
         import capo_cloudwatch_events.types.timestamp
 
         out["event_last_replayed_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["EventLastReplayedTime"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replay:
         import capo_cloudwatch_events.types.timestamp
 
         out["replay_start_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["ReplayStartTime"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replay:
         import capo_cloudwatch_events.types.timestamp
 
         out["replay_end_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["ReplayEndTime"]
             )
         )

@@ -46,7 +46,7 @@ class DeleteServiceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteServiceResponse:
+def _deserialize_json(data: dict) -> DeleteServiceResponse:
     out: DeleteServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceId") is not None:
         out["service_id"] = data["ServiceId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DeleteServiceResponse:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )

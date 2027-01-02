@@ -33,32 +33,32 @@ class CreateVectorIndexAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVectorIndexAction) -> dict:
+def _serialize_aws_json_1_0(value: CreateVectorIndexAction) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     import capo_dynamodb.types.vector_attribute_definition
 
     out["VectorAttribute"] = (
-        capo_dynamodb.types.vector_attribute_definition.serialize_aws_json_1_0(
+        capo_dynamodb.types.vector_attribute_definition._serialize_aws_json_1_0(
             value["vector_attribute"]
         )
     )
     if "search_schema" in value:
         import capo_dynamodb.types.search_schema
 
-        out["SearchSchema"] = capo_dynamodb.types.search_schema.serialize_aws_json_1_0(
+        out["SearchSchema"] = capo_dynamodb.types.search_schema._serialize_aws_json_1_0(
             value["search_schema"]
         )
     import capo_dynamodb.types.projection
 
-    out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
+    out["Projection"] = capo_dynamodb.types.projection._serialize_aws_json_1_0(
         value["projection"]
     )
     out["Dimensions"] = value["dimensions"]
     import capo_dynamodb.types.vector_distance_function
 
     out["DistanceFunction"] = (
-        capo_dynamodb.types.vector_distance_function.serialize_aws_json_1_0(
+        capo_dynamodb.types.vector_distance_function._serialize_aws_json_1_0(
             value["distance_function"]
         )
     )

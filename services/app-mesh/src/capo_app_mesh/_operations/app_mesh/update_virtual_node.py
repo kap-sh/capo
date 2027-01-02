@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_app_mesh.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_app_mesh.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_app_mesh.errors.conflict_exception.ConflictException.from_json(
+            raise capo_app_mesh.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_app_mesh.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_app_mesh.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_app_mesh.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_app_mesh.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_app_mesh.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_app_mesh.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_app_mesh.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_app_mesh.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_app_mesh.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_app_mesh.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_app_mesh.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_app_mesh.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_app_mesh.types.update_virtual_node_output.UpdateVirtualNodeOutput:
     out: capo_app_mesh.types.update_virtual_node_output.UpdateVirtualNodeOutput = {
-        "virtual_node": capo_app_mesh.types.virtual_node_data.deserialize_json(
+        "virtual_node": capo_app_mesh.types.virtual_node_data._deserialize_json(
             json.loads(response.read())
         )
     }  # type: ignore[typeddict-item]
@@ -89,7 +89,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_app_mesh.types.update_virtual_node_output.UpdateVirtualNodeOutput:
     out: capo_app_mesh.types.update_virtual_node_output.UpdateVirtualNodeOutput = {
-        "virtual_node": capo_app_mesh.types.virtual_node_data.deserialize_json(
+        "virtual_node": capo_app_mesh.types.virtual_node_data._deserialize_json(
             json.loads(await response.aread())
         )
     }  # type: ignore[typeddict-item]
@@ -147,7 +147,7 @@ def build_request(
         params.append(("meshOwner", input_["mesh_owner"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_app_mesh.types.update_virtual_node_input.serialize_json(input_),
+        capo_app_mesh.types.update_virtual_node_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

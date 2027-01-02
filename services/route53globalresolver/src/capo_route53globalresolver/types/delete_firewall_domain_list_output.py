@@ -23,7 +23,7 @@ class DeleteFirewallDomainListOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteFirewallDomainListOutput:
+def _deserialize_json(data: dict) -> DeleteFirewallDomainListOutput:
     out: DeleteFirewallDomainListOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> DeleteFirewallDomainListOutput:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )

@@ -33,7 +33,7 @@ class SlotTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlotTypeSummary:
+def _deserialize_json(data: dict) -> SlotTypeSummary:
     out: SlotTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("slotTypeId") is not None:
         out["slot_type_id"] = data["slotTypeId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SlotTypeSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SlotTypeSummary:
         import capo_lex_models_v2.types.slot_type_category
 
         out["slot_type_category"] = (
-            capo_lex_models_v2.types.slot_type_category.deserialize_json(
+            capo_lex_models_v2.types.slot_type_category._deserialize_json(
                 data["slotTypeCategory"]
             )
         )

@@ -42,7 +42,7 @@ SubscribedPrincipalInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedPrincipalInput) -> dict:
+def _serialize_json(value: SubscribedPrincipalInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SubscribedPrincipalInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: SubscribedPrincipalInput) -> dict:
         import capo_datazone.types.subscribed_project_input
 
         return {
-            "project": capo_datazone.types.subscribed_project_input.serialize_json(
+            "project": capo_datazone.types.subscribed_project_input._serialize_json(
                 value["project"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: SubscribedPrincipalInput) -> dict:
         import capo_datazone.types.subscribed_user_input
 
         return {
-            "user": capo_datazone.types.subscribed_user_input.serialize_json(
+            "user": capo_datazone.types.subscribed_user_input._serialize_json(
                 value["user"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: SubscribedPrincipalInput) -> dict:
         import capo_datazone.types.subscribed_group_input
 
         return {
-            "group": capo_datazone.types.subscribed_group_input.serialize_json(
+            "group": capo_datazone.types.subscribed_group_input._serialize_json(
                 value["group"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: SubscribedPrincipalInput) -> dict:
         import capo_datazone.types.subscribed_iam_principal_input
 
         return {
-            "iam": capo_datazone.types.subscribed_iam_principal_input.serialize_json(
+            "iam": capo_datazone.types.subscribed_iam_principal_input._serialize_json(
                 value["iam"]
             )
         }

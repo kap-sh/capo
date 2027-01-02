@@ -144,9 +144,9 @@ class GuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_guardrail_request
 
-            return capo_bedrock.types.create_guardrail_request.redact_sensitive(input_)
+            return capo_bedrock.types.create_guardrail_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGuardrail", redact_input=_redact_input),
         )
@@ -236,9 +236,9 @@ class GuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_guardrail_response
 
-            return capo_bedrock.types.get_guardrail_response.redact_sensitive(output)
+            return capo_bedrock.types.get_guardrail_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGuardrail", redact_output=_redact_output),
         )
@@ -337,9 +337,9 @@ class GuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_guardrail_request
 
-            return capo_bedrock.types.update_guardrail_request.redact_sensitive(input_)
+            return capo_bedrock.types.update_guardrail_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateGuardrail", redact_input=_redact_input),
         )
@@ -422,7 +422,7 @@ class GuardrailsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGuardrail")
         )
         input_: capo_bedrock.types.delete_guardrail_request.DeleteGuardrailRequest = {
@@ -486,9 +486,9 @@ class GuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_guardrails_response
 
-            return capo_bedrock.types.list_guardrails_response.redact_sensitive(output)
+            return capo_bedrock.types.list_guardrails_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGuardrails", redact_output=_redact_output),
         )
@@ -557,11 +557,13 @@ class GuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_guardrail_version_request
 
-            return capo_bedrock.types.create_guardrail_version_request.redact_sensitive(
-                input_
+            return (
+                capo_bedrock.types.create_guardrail_version_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGuardrailVersion", redact_input=_redact_input),
         )
@@ -674,9 +676,9 @@ class AsyncGuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_guardrail_request
 
-            return capo_bedrock.types.create_guardrail_request.redact_sensitive(input_)
+            return capo_bedrock.types.create_guardrail_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGuardrail", redact_input=_redact_input),
         )
@@ -767,9 +769,9 @@ class AsyncGuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_guardrail_response
 
-            return capo_bedrock.types.get_guardrail_response.redact_sensitive(output)
+            return capo_bedrock.types.get_guardrail_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGuardrail", redact_output=_redact_output),
         )
@@ -869,9 +871,9 @@ class AsyncGuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_guardrail_request
 
-            return capo_bedrock.types.update_guardrail_request.redact_sensitive(input_)
+            return capo_bedrock.types.update_guardrail_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateGuardrail", redact_input=_redact_input),
         )
@@ -955,7 +957,7 @@ class AsyncGuardrailsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGuardrail")
         )
         input_: capo_bedrock.types.delete_guardrail_request.DeleteGuardrailRequest = {
@@ -1020,9 +1022,9 @@ class AsyncGuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_guardrails_response
 
-            return capo_bedrock.types.list_guardrails_response.redact_sensitive(output)
+            return capo_bedrock.types.list_guardrails_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGuardrails", redact_output=_redact_output),
         )
@@ -1092,11 +1094,13 @@ class AsyncGuardrailsResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_guardrail_version_request
 
-            return capo_bedrock.types.create_guardrail_version_request.redact_sensitive(
-                input_
+            return (
+                capo_bedrock.types.create_guardrail_version_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGuardrailVersion", redact_input=_redact_input),
         )

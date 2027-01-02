@@ -21,13 +21,13 @@ class OrganizationAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationAnalysis:
+def _deserialize_json(data: dict) -> OrganizationAnalysis:
     out: OrganizationAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("findingsSummary") is not None:
         import capo_guardduty.types.organization_findings_summary
 
         out["findings_summary"] = (
-            capo_guardduty.types.organization_findings_summary.deserialize_json(
+            capo_guardduty.types.organization_findings_summary._deserialize_json(
                 data["findingsSummary"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> OrganizationAnalysis:
         import capo_guardduty.types.account_summaries
 
         out["account_breakdown"] = (
-            capo_guardduty.types.account_summaries.deserialize_json(
+            capo_guardduty.types.account_summaries._deserialize_json(
                 data["accountBreakdown"]
             )
         )

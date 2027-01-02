@@ -21,7 +21,7 @@ class OneTimePasscodeResendCooldownException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OneTimePasscodeResendCooldownException_:
+def _deserialize_aws_json_1_1(data: dict) -> OneTimePasscodeResendCooldownException_:
     out: OneTimePasscodeResendCooldownException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> OneTimePasscodeResendCooldownExcepti
         import capo_organizations.types.timestamp
 
         out["next_passcode_available_at"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["NextPasscodeAvailableAt"]
             )
         )
@@ -59,7 +59,7 @@ class OneTimePasscodeResendCooldownException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "OneTimePasscodeResendCooldownException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

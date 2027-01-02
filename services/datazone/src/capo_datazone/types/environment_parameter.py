@@ -11,7 +11,7 @@ class EnvironmentParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentParameter) -> dict:
+def _serialize_json(value: EnvironmentParameter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -20,7 +20,7 @@ def serialize_json(value: EnvironmentParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentParameter:
+def _deserialize_json(data: dict) -> EnvironmentParameter:
     out: EnvironmentParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

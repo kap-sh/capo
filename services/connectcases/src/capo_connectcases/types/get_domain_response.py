@@ -29,7 +29,7 @@ class GetDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainResponse:
+def _deserialize_json(data: dict) -> GetDomainResponse:
     out: GetDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetDomainResponse:
     if data.get("createdTime") is not None:
         import capo_connectcases.types.created_time
 
-        out["created_time"] = capo_connectcases.types.created_time.deserialize_json(
+        out["created_time"] = capo_connectcases.types.created_time._deserialize_json(
             data["createdTime"]
         )
     else:
@@ -62,5 +62,5 @@ def deserialize_json(data: dict) -> GetDomainResponse:
     if data.get("tags") is not None:
         import capo_connectcases.types.tags
 
-        out["tags"] = capo_connectcases.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_connectcases.types.tags._deserialize_json(data["tags"])
     return out

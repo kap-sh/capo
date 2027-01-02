@@ -21,13 +21,13 @@ class MinimumThroughputBillingCommitmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MinimumThroughputBillingCommitmentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> MinimumThroughputBillingCommitmentOutput:
     out: MinimumThroughputBillingCommitmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_kinesis.types.minimum_throughput_billing_commitment_output_status
 
         out["status"] = (
-            capo_kinesis.types.minimum_throughput_billing_commitment_output_status.deserialize_aws_json_1_1(
+            capo_kinesis.types.minimum_throughput_billing_commitment_output_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -41,20 +41,20 @@ def deserialize_aws_json_1_1(data: dict) -> MinimumThroughputBillingCommitmentOu
     if data.get("StartedAt") is not None:
         import capo_kinesis.types.timestamp
 
-        out["started_at"] = capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_kinesis.types.timestamp
 
-        out["ended_at"] = capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+        out["ended_at"] = capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
             data["EndedAt"]
         )
     if data.get("EarliestAllowedEndAt") is not None:
         import capo_kinesis.types.timestamp
 
         out["earliest_allowed_end_at"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["EarliestAllowedEndAt"]
             )
         )

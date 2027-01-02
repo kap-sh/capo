@@ -11,18 +11,20 @@ ScheduleActionOperations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionOperations) -> list:
+def _serialize_json(value: ScheduleActionOperations) -> list:
     import capo_elementalinference.types.schedule_action_operation
 
     out: list = []
     for item in value:
         out.append(
-            capo_elementalinference.types.schedule_action_operation.serialize_json(item)
+            capo_elementalinference.types.schedule_action_operation._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> ScheduleActionOperations:
+def _deserialize_json(data: list) -> ScheduleActionOperations:
     import capo_elementalinference.types.schedule_action_operation
 
     out: ScheduleActionOperations = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> ScheduleActionOperations:
         if item is None:
             continue
         out.append(
-            capo_elementalinference.types.schedule_action_operation.deserialize_json(
+            capo_elementalinference.types.schedule_action_operation._deserialize_json(
                 item
             )
         )

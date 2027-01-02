@@ -21,7 +21,7 @@ class ToolsDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolsDefinition) -> dict:
+def _serialize_json(value: ToolsDefinition) -> dict:
     out: dict = {}
     if "protocol_version" in value:
         out["protocolVersion"] = value["protocol_version"]
@@ -30,7 +30,7 @@ def serialize_json(value: ToolsDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ToolsDefinition:
+def _deserialize_json(data: dict) -> ToolsDefinition:
     out: ToolsDefinition = {}  # type: ignore[typeddict-item]
     if data.get("protocolVersion") is not None:
         out["protocol_version"] = data["protocolVersion"]

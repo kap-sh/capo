@@ -14,22 +14,22 @@ class PropertyValueNullValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValueNullValue) -> dict:
+def _serialize_json(value: PropertyValueNullValue) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.raw_value_type
 
-    out["valueType"] = capo_iotsitewise.types.raw_value_type.serialize_json(
+    out["valueType"] = capo_iotsitewise.types.raw_value_type._serialize_json(
         value["value_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PropertyValueNullValue:
+def _deserialize_json(data: dict) -> PropertyValueNullValue:
     out: PropertyValueNullValue = {}  # type: ignore[typeddict-item]
     if data.get("valueType") is not None:
         import capo_iotsitewise.types.raw_value_type
 
-        out["value_type"] = capo_iotsitewise.types.raw_value_type.deserialize_json(
+        out["value_type"] = capo_iotsitewise.types.raw_value_type._deserialize_json(
             data["valueType"]
         )
     else:

@@ -21,14 +21,14 @@ class GetIpamPrefixListResolverRulesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamPrefixListResolverRulesResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamPrefixListResolverRulesResult:
     out: GetIpamPrefixListResolverRulesResult = {}  # type: ignore[typeddict-item]
     child_rules = el.find("ruleSet")
     if child_rules is not None:
         import capo_ec2.types.ipam_prefix_list_resolver_rule_set
 
         out["rules"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_rule_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_rule_set._deserialize_ec2_query(
                 child_rules
             )
         )

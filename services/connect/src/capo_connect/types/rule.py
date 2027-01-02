@@ -56,7 +56,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_connect.types.rule_trigger_event_source
 
         out["trigger_event_source"] = (
-            capo_connect.types.rule_trigger_event_source.deserialize_json(
+            capo_connect.types.rule_trigger_event_source._deserialize_json(
                 data["TriggerEventSource"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_connect.types.rule_capability_tiers
 
         out["rule_capability_tiers"] = (
-            capo_connect.types.rule_capability_tiers.deserialize_json(
+            capo_connect.types.rule_capability_tiers._deserialize_json(
                 data["RuleCapabilityTiers"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Rule:
     if data.get("Actions") is not None:
         import capo_connect.types.rule_actions
 
-        out["actions"] = capo_connect.types.rule_actions.deserialize_json(
+        out["actions"] = capo_connect.types.rule_actions._deserialize_json(
             data["Actions"]
         )
     else:
@@ -103,8 +103,10 @@ def deserialize_json(data: dict) -> Rule:
     if data.get("PublishStatus") is not None:
         import capo_connect.types.rule_publish_status
 
-        out["publish_status"] = capo_connect.types.rule_publish_status.deserialize_json(
-            data["PublishStatus"]
+        out["publish_status"] = (
+            capo_connect.types.rule_publish_status._deserialize_json(
+                data["PublishStatus"]
+            )
         )
     else:
         import typing
@@ -116,14 +118,14 @@ def deserialize_json(data: dict) -> Rule:
         import capo_connect.types.pre_evaluation_filters
 
         out["pre_evaluation_filters"] = (
-            capo_connect.types.pre_evaluation_filters.deserialize_json(
+            capo_connect.types.pre_evaluation_filters._deserialize_json(
                 data["PreEvaluationFilters"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -135,7 +137,7 @@ def deserialize_json(data: dict) -> Rule:
     if data.get("LastUpdatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_updated_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     else:
@@ -151,5 +153,5 @@ def deserialize_json(data: dict) -> Rule:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

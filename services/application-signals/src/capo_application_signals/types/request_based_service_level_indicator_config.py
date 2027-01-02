@@ -24,12 +24,12 @@ class RequestBasedServiceLevelIndicatorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestBasedServiceLevelIndicatorConfig) -> dict:
+def _serialize_json(value: RequestBasedServiceLevelIndicatorConfig) -> dict:
     out: dict = {}
     import capo_application_signals.types.request_based_service_level_indicator_metric_config
 
     out["RequestBasedSliMetricConfig"] = (
-        capo_application_signals.types.request_based_service_level_indicator_metric_config.serialize_json(
+        capo_application_signals.types.request_based_service_level_indicator_metric_config._serialize_json(
             value["request_based_sli_metric_config"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: RequestBasedServiceLevelIndicatorConfig) -> dict:
         import capo_application_signals.types.service_level_indicator_comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_application_signals.types.service_level_indicator_comparison_operator.serialize_json(
+            capo_application_signals.types.service_level_indicator_comparison_operator._serialize_json(
                 value["comparison_operator"]
             )
         )

@@ -17,7 +17,7 @@ class UpdateAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAgentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAgentRequest) -> dict:
     out: dict = {}
     out["AgentArn"] = value["agent_arn"]
     if "name" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: UpdateAgentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAgentRequest) -> dict:
+def _serialize_cbor(value: UpdateAgentRequest) -> dict:
     out: dict = {}
     out["AgentArn"] = value["agent_arn"]
     if "name" in value:

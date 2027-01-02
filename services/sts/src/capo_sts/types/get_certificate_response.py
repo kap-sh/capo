@@ -30,7 +30,7 @@ class GetCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetCertificateResponse:
+def _deserialize_query(el: Element) -> GetCertificateResponse:
     out: GetCertificateResponse = {}  # type: ignore[typeddict-item]
     child_certificate = el.find("Certificate")
     if child_certificate is not None:
@@ -42,12 +42,14 @@ def deserialize_query(el: Element) -> GetCertificateResponse:
     if child_not_before is not None:
         import capo_sts.types.date_type
 
-        out["not_before"] = capo_sts.types.date_type.deserialize_query(child_not_before)
+        out["not_before"] = capo_sts.types.date_type._deserialize_query(
+            child_not_before
+        )
     child_not_after = el.find("NotAfter")
     if child_not_after is not None:
         import capo_sts.types.date_type
 
-        out["not_after"] = capo_sts.types.date_type.deserialize_query(child_not_after)
+        out["not_after"] = capo_sts.types.date_type._deserialize_query(child_not_after)
     child_subject = el.find("Subject")
     if child_subject is not None:
         out["subject"] = str(child_subject.text or "")

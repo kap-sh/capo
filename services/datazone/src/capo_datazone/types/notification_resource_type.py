@@ -6,5 +6,5 @@ NotificationResourceType: TypeAlias = Literal["PROJECT",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NotificationResourceType:
+def _deserialize_json(data: str) -> NotificationResourceType:
     return cast(NotificationResourceType, data)

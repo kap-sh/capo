@@ -16,13 +16,13 @@ class SnowflakeVpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowflakeVpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SnowflakeVpcConfiguration) -> dict:
     out: dict = {}
     out["PrivateLinkVpceId"] = value["private_link_vpce_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeVpcConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SnowflakeVpcConfiguration:
     out: SnowflakeVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PrivateLinkVpceId") is not None:
         out["private_link_vpce_id"] = data["PrivateLinkVpceId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeVpcConfiguration:
     return out
 
 
-def redact_sensitive(value: SnowflakeVpcConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakeVpcConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_link_vpce_id" in value:
         out["private_link_vpce_id"] = "*** Sensitive Data Redacted ***"

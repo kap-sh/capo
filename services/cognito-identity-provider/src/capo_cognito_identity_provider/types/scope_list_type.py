@@ -11,9 +11,9 @@ ScopeListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScopeListType) -> list:
+def _serialize_aws_json_1_1(value: ScopeListType) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ScopeListType:
+def _deserialize_aws_json_1_1(data: list) -> ScopeListType:
     return [item for item in data if item is not None]

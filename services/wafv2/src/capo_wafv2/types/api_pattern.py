@@ -23,7 +23,7 @@ class ApiPattern(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApiPattern:
+def _deserialize_aws_json_1_1(data: dict) -> ApiPattern:
     out: ApiPattern = {}  # type: ignore[typeddict-item]
     if data.get("Method") is not None:
         out["method"] = data["Method"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApiPattern:
     if data.get("Domains") is not None:
         import capo_wafv2.types.domain_list
 
-        out["domains"] = capo_wafv2.types.domain_list.deserialize_aws_json_1_1(
+        out["domains"] = capo_wafv2.types.domain_list._deserialize_aws_json_1_1(
             data["Domains"]
         )
     return out

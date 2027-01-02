@@ -35,7 +35,7 @@ class Alias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Alias:
+def _deserialize_aws_json_1_1(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:
         out["alias_id"] = data["AliasId"]
@@ -49,21 +49,21 @@ def deserialize_aws_json_1_1(data: dict) -> Alias:
         import capo_gamelift.types.routing_strategy
 
         out["routing_strategy"] = (
-            capo_gamelift.types.routing_strategy.deserialize_aws_json_1_1(
+            capo_gamelift.types.routing_strategy._deserialize_aws_json_1_1(
                 data["RoutingStrategy"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_gamelift.types.timestamp
 
         out["last_updated_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alias:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Alias:
+def _deserialize_cbor(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:
         out["alias_id"] = data["AliasId"]
@@ -84,19 +84,21 @@ def deserialize_cbor(data: dict) -> Alias:
     if data.get("RoutingStrategy") is not None:
         import capo_gamelift.types.routing_strategy
 
-        out["routing_strategy"] = capo_gamelift.types.routing_strategy.deserialize_cbor(
-            data["RoutingStrategy"]
+        out["routing_strategy"] = (
+            capo_gamelift.types.routing_strategy._deserialize_cbor(
+                data["RoutingStrategy"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["last_updated_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["LastUpdatedTime"]
         )
     return out

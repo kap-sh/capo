@@ -37,13 +37,13 @@ class ListCisScansRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCisScansRequest) -> dict:
+def _serialize_json(value: ListCisScansRequest) -> dict:
     out: dict = {}
     if "filter_criteria" in value:
         import capo_inspector2.types.list_cis_scans_filter_criteria
 
         out["filterCriteria"] = (
-            capo_inspector2.types.list_cis_scans_filter_criteria.serialize_json(
+            capo_inspector2.types.list_cis_scans_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )
@@ -51,20 +51,20 @@ def serialize_json(value: ListCisScansRequest) -> dict:
         import capo_inspector2.types.list_cis_scans_detail_level
 
         out["detailLevel"] = (
-            capo_inspector2.types.list_cis_scans_detail_level.serialize_json(
+            capo_inspector2.types.list_cis_scans_detail_level._serialize_json(
                 value["detail_level"]
             )
         )
     if "sort_by" in value:
         import capo_inspector2.types.list_cis_scans_sort_by
 
-        out["sortBy"] = capo_inspector2.types.list_cis_scans_sort_by.serialize_json(
+        out["sortBy"] = capo_inspector2.types.list_cis_scans_sort_by._serialize_json(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_inspector2.types.cis_sort_order
 
-        out["sortOrder"] = capo_inspector2.types.cis_sort_order.serialize_json(
+        out["sortOrder"] = capo_inspector2.types.cis_sort_order._serialize_json(
             value["sort_order"]
         )
     if "next_token" in value:

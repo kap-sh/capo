@@ -41,14 +41,14 @@ class StartNotebookSyncOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartNotebookSyncOutput:
+def _deserialize_json(data: dict) -> StartNotebookSyncOutput:
     out: StartNotebookSyncOutput = {}  # type: ignore[typeddict-item]
     if data.get("notebookId") is not None:
         out["notebook_id"] = data["notebookId"]
     if data.get("status") is not None:
         import capo_datazone.types.notebook_status
 
-        out["status"] = capo_datazone.types.notebook_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_status._deserialize_json(
             data["status"]
         )
     if data.get("domainId") is not None:
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> StartNotebookSyncOutput:
     if data.get("sourceLocation") is not None:
         import capo_datazone.types.source_location
 
-        out["source_location"] = capo_datazone.types.source_location.deserialize_json(
+        out["source_location"] = capo_datazone.types.source_location._deserialize_json(
             data["sourceLocation"]
         )
     if data.get("gitMetadata") is not None:
         import capo_datazone.types.git_metadata
 
-        out["git_metadata"] = capo_datazone.types.git_metadata.deserialize_json(
+        out["git_metadata"] = capo_datazone.types.git_metadata._deserialize_json(
             data["gitMetadata"]
         )
     if data.get("name") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> StartNotebookSyncOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -82,18 +82,18 @@ def deserialize_json(data: dict) -> StartNotebookSyncOutput:
     return out
 
 
-def redact_sensitive(value: StartNotebookSyncOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartNotebookSyncOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_location" in value:
         import capo_datazone.types.source_location
 
-        out["source_location"] = capo_datazone.types.source_location.redact_sensitive(
+        out["source_location"] = capo_datazone.types.source_location._redact_sensitive(
             value["source_location"]
         )
     if "git_metadata" in value:
         import capo_datazone.types.git_metadata
 
-        out["git_metadata"] = capo_datazone.types.git_metadata.redact_sensitive(
+        out["git_metadata"] = capo_datazone.types.git_metadata._redact_sensitive(
             value["git_metadata"]
         )
     if "name" in value:

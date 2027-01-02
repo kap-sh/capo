@@ -57,7 +57,7 @@ class CacheReportInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
+def _deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
     out: CacheReportInfo = {}  # type: ignore[typeddict-item]
     if data.get("CacheReportARN") is not None:
         out["cache_report_arn"] = data["CacheReportARN"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
         import capo_storage_gateway.types.cache_report_status
 
         out["cache_report_status"] = (
-            capo_storage_gateway.types.cache_report_status.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_status._deserialize_aws_json_1_1(
                 data["CacheReportStatus"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
     if data.get("EndTime") is not None:
         import capo_storage_gateway.types.time
 
-        out["end_time"] = capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_storage_gateway.types.time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Role") is not None:
@@ -86,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
     if data.get("StartTime") is not None:
         import capo_storage_gateway.types.time
 
-        out["start_time"] = capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_storage_gateway.types.time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("InclusionFilters") is not None:
         import capo_storage_gateway.types.cache_report_filter_list
 
         out["inclusion_filters"] = (
-            capo_storage_gateway.types.cache_report_filter_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter_list._deserialize_aws_json_1_1(
                 data["InclusionFilters"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
         import capo_storage_gateway.types.cache_report_filter_list
 
         out["exclusion_filters"] = (
-            capo_storage_gateway.types.cache_report_filter_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter_list._deserialize_aws_json_1_1(
                 data["ExclusionFilters"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
     if data.get("Tags") is not None:
         import capo_storage_gateway.types.tags
 
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_storage_gateway.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

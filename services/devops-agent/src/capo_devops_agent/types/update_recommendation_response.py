@@ -16,13 +16,15 @@ class UpdateRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRecommendationResponse:
+def _deserialize_json(data: dict) -> UpdateRecommendationResponse:
     out: UpdateRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:
         import capo_devops_agent.types.recommendation
 
-        out["recommendation"] = capo_devops_agent.types.recommendation.deserialize_json(
-            data["recommendation"]
+        out["recommendation"] = (
+            capo_devops_agent.types.recommendation._deserialize_json(
+                data["recommendation"]
+            )
         )
     else:
         raise DeserializationError(

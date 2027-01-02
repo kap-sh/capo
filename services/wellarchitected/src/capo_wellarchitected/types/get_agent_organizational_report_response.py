@@ -39,7 +39,7 @@ class GetAgentOrganizationalReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentOrganizationalReportResponse:
+def _deserialize_json(data: dict) -> GetAgentOrganizationalReportResponse:
     out: GetAgentOrganizationalReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetAgentOrganizationalReportResponse:
         import capo_wellarchitected.types.organizational_report_state
 
         out["state"] = (
-            capo_wellarchitected.types.organizational_report_state.deserialize_json(
+            capo_wellarchitected.types.organizational_report_state._deserialize_json(
                 data["state"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetAgentOrganizationalReportResponse:
         import capo_wellarchitected.types.organizational_report_filters
 
         out["filters"] = (
-            capo_wellarchitected.types.organizational_report_filters.deserialize_json(
+            capo_wellarchitected.types.organizational_report_filters._deserialize_json(
                 data["filters"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> GetAgentOrganizationalReportResponse:
         import capo_wellarchitected.types.coverage_summary
 
         out["coverage_summary"] = (
-            capo_wellarchitected.types.coverage_summary.deserialize_json(
+            capo_wellarchitected.types.coverage_summary._deserialize_json(
                 data["coverageSummary"]
             )
         )

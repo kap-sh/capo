@@ -27,18 +27,20 @@ class OperationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OperationEvent:
+def _deserialize_json(data: dict) -> OperationEvent:
     out: OperationEvent = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("Resource") is not None:
         import capo_ssm_sap.types.resource
 
-        out["resource"] = capo_ssm_sap.types.resource.deserialize_json(data["Resource"])
+        out["resource"] = capo_ssm_sap.types.resource._deserialize_json(
+            data["Resource"]
+        )
     if data.get("Status") is not None:
         import capo_ssm_sap.types.operation_event_status
 
-        out["status"] = capo_ssm_sap.types.operation_event_status.deserialize_json(
+        out["status"] = capo_ssm_sap.types.operation_event_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -46,7 +48,7 @@ def deserialize_json(data: dict) -> OperationEvent:
     if data.get("Timestamp") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["timestamp"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["timestamp"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["Timestamp"]
         )
     return out

@@ -11,20 +11,20 @@ SensitiveDataDetectionScope: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataDetectionScope) -> list:
+def _serialize_json(value: SensitiveDataDetectionScope) -> list:
     import capo_bedrock_data_automation.types.sensitive_data_detection_scope_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.sensitive_data_detection_scope_type.serialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_detection_scope_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> SensitiveDataDetectionScope:
+def _deserialize_json(data: list) -> SensitiveDataDetectionScope:
     import capo_bedrock_data_automation.types.sensitive_data_detection_scope_type
 
     out: SensitiveDataDetectionScope = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> SensitiveDataDetectionScope:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.sensitive_data_detection_scope_type.deserialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_detection_scope_type._deserialize_json(
                 item
             )
         )

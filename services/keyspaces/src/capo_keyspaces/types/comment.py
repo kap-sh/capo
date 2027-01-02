@@ -9,13 +9,13 @@ class Comment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Comment) -> dict:
+def _serialize_aws_json_1_0(value: Comment) -> dict:
     out: dict = {}
     out["message"] = value["message"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Comment:
+def _deserialize_aws_json_1_0(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -25,13 +25,13 @@ def deserialize_aws_json_1_0(data: dict) -> Comment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Comment) -> dict:
+def _serialize_cbor(value: Comment) -> dict:
     out: dict = {}
     out["message"] = value["message"]
     return out
 
 
-def deserialize_cbor(data: dict) -> Comment:
+def _deserialize_cbor(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

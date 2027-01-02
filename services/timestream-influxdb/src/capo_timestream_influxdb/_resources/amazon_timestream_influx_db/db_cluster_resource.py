@@ -181,13 +181,11 @@ class DbClusterResource:
         ) -> dict[str, Any]:
             import capo_timestream_influxdb.types.create_db_cluster_input
 
-            return (
-                capo_timestream_influxdb.types.create_db_cluster_input.redact_sensitive(
-                    input_
-                )
+            return capo_timestream_influxdb.types.create_db_cluster_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDbCluster", redact_input=_redact_input),
         )
@@ -277,7 +275,7 @@ class DbClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbCluster")
         )
         input_: capo_timestream_influxdb.types.get_db_cluster_input.GetDbClusterInput = {
@@ -359,7 +357,7 @@ class DbClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDbCluster")
         )
         input_: capo_timestream_influxdb.types.update_db_cluster_input.UpdateDbClusterInput = {
@@ -429,7 +427,7 @@ class DbClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDbCluster")
         )
         input_: capo_timestream_influxdb.types.delete_db_cluster_input.DeleteDbClusterInput = {
@@ -486,7 +484,7 @@ class DbClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbClusters")
         )
         input_: capo_timestream_influxdb.types.list_db_clusters_input.ListDbClustersInput = {}
@@ -545,7 +543,7 @@ class DbClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbInstancesForCluster")
         )
         input_: capo_timestream_influxdb.types.list_db_instances_for_cluster_input.ListDbInstancesForClusterInput = {
@@ -605,7 +603,7 @@ class DbClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootDbCluster")
         )
         input_: capo_timestream_influxdb.types.reboot_db_cluster_input.RebootDbClusterInput = {
@@ -741,13 +739,11 @@ class AsyncDbClusterResource:
         ) -> dict[str, Any]:
             import capo_timestream_influxdb.types.create_db_cluster_input
 
-            return (
-                capo_timestream_influxdb.types.create_db_cluster_input.redact_sensitive(
-                    input_
-                )
+            return capo_timestream_influxdb.types.create_db_cluster_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDbCluster", redact_input=_redact_input),
         )
@@ -838,7 +834,7 @@ class AsyncDbClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbCluster")
         )
         input_: capo_timestream_influxdb.types.get_db_cluster_input.GetDbClusterInput = {
@@ -921,7 +917,7 @@ class AsyncDbClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDbCluster")
         )
         input_: capo_timestream_influxdb.types.update_db_cluster_input.UpdateDbClusterInput = {
@@ -992,7 +988,7 @@ class AsyncDbClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDbCluster")
         )
         input_: capo_timestream_influxdb.types.delete_db_cluster_input.DeleteDbClusterInput = {
@@ -1050,7 +1046,7 @@ class AsyncDbClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbClusters")
         )
         input_: capo_timestream_influxdb.types.list_db_clusters_input.ListDbClustersInput = {}
@@ -1110,7 +1106,7 @@ class AsyncDbClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbInstancesForCluster")
         )
         input_: capo_timestream_influxdb.types.list_db_instances_for_cluster_input.ListDbInstancesForClusterInput = {
@@ -1171,7 +1167,7 @@ class AsyncDbClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootDbCluster")
         )
         input_: capo_timestream_influxdb.types.reboot_db_cluster_input.RebootDbClusterInput = {

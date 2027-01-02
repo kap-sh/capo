@@ -40,13 +40,13 @@ class SystemInstanceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SystemInstanceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SystemInstanceDescription:
     out: SystemInstanceDescription = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         import capo_iotthingsgraph.types.system_instance_summary
 
         out["summary"] = (
-            capo_iotthingsgraph.types.system_instance_summary.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_summary._deserialize_aws_json_1_1(
                 data["summary"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceDescription:
         import capo_iotthingsgraph.types.definition_document
 
         out["definition"] = (
-            capo_iotthingsgraph.types.definition_document.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.definition_document._deserialize_aws_json_1_1(
                 data["definition"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceDescription:
         import capo_iotthingsgraph.types.metrics_configuration
 
         out["metrics_configuration"] = (
-            capo_iotthingsgraph.types.metrics_configuration.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.metrics_configuration._deserialize_aws_json_1_1(
                 data["metricsConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceDescription:
         import capo_iotthingsgraph.types.dependency_revisions
 
         out["validated_dependency_revisions"] = (
-            capo_iotthingsgraph.types.dependency_revisions.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.dependency_revisions._deserialize_aws_json_1_1(
                 data["validatedDependencyRevisions"]
             )
         )

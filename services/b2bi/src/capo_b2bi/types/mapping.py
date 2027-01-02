@@ -19,12 +19,12 @@ class Mapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Mapping) -> dict:
+def _serialize_aws_json_1_0(value: Mapping) -> dict:
     out: dict = {}
     import capo_b2bi.types.mapping_template_language
 
     out["templateLanguage"] = (
-        capo_b2bi.types.mapping_template_language.serialize_aws_json_1_0(
+        capo_b2bi.types.mapping_template_language._serialize_aws_json_1_0(
             value["template_language"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_0(value: Mapping) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Mapping:
+def _deserialize_aws_json_1_0(data: dict) -> Mapping:
     out: Mapping = {}  # type: ignore[typeddict-item]
     if data.get("templateLanguage") is not None:
         import capo_b2bi.types.mapping_template_language
 
         out["template_language"] = (
-            capo_b2bi.types.mapping_template_language.deserialize_aws_json_1_0(
+            capo_b2bi.types.mapping_template_language._deserialize_aws_json_1_0(
                 data["templateLanguage"]
             )
         )

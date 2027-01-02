@@ -21,14 +21,14 @@ class DescribeAddressTransfersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeAddressTransfersResult:
+def _deserialize_ec2_query(el: Element) -> DescribeAddressTransfersResult:
     out: DescribeAddressTransfersResult = {}  # type: ignore[typeddict-item]
     child_address_transfers = el.find("addressTransferSet")
     if child_address_transfers is not None:
         import capo_ec2.types.address_transfer_list
 
         out["address_transfers"] = (
-            capo_ec2.types.address_transfer_list.deserialize_ec2_query(
+            capo_ec2.types.address_transfer_list._deserialize_ec2_query(
                 child_address_transfers
             )
         )

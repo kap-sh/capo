@@ -24,42 +24,42 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Group) -> dict:
+def _serialize_json(value: Group) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_customer_profiles.types.dimension_list
 
-        out["Dimensions"] = capo_customer_profiles.types.dimension_list.serialize_json(
+        out["Dimensions"] = capo_customer_profiles.types.dimension_list._serialize_json(
             value["dimensions"]
         )
     if "source_segments" in value:
         import capo_customer_profiles.types.source_segment_list
 
         out["SourceSegments"] = (
-            capo_customer_profiles.types.source_segment_list.serialize_json(
+            capo_customer_profiles.types.source_segment_list._serialize_json(
                 value["source_segments"]
             )
         )
     import capo_customer_profiles.types.include_options
 
-    out["SourceType"] = capo_customer_profiles.types.include_options.serialize_json(
+    out["SourceType"] = capo_customer_profiles.types.include_options._serialize_json(
         value.get("source_type", "ALL")
     )
     import capo_customer_profiles.types.include_options
 
-    out["Type"] = capo_customer_profiles.types.include_options.serialize_json(
+    out["Type"] = capo_customer_profiles.types.include_options._serialize_json(
         value.get("type", "ALL")
     )
     return out
 
 
-def deserialize_json(data: dict) -> Group:
+def _deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_customer_profiles.types.dimension_list
 
         out["dimensions"] = (
-            capo_customer_profiles.types.dimension_list.deserialize_json(
+            capo_customer_profiles.types.dimension_list._deserialize_json(
                 data["Dimensions"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Group:
         import capo_customer_profiles.types.source_segment_list
 
         out["source_segments"] = (
-            capo_customer_profiles.types.source_segment_list.deserialize_json(
+            capo_customer_profiles.types.source_segment_list._deserialize_json(
                 data["SourceSegments"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Group:
         import capo_customer_profiles.types.include_options
 
         out["source_type"] = (
-            capo_customer_profiles.types.include_options.deserialize_json(
+            capo_customer_profiles.types.include_options._deserialize_json(
                 data["SourceType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> Group:
     if data.get("Type") is not None:
         import capo_customer_profiles.types.include_options
 
-        out["type"] = capo_customer_profiles.types.include_options.deserialize_json(
+        out["type"] = capo_customer_profiles.types.include_options._deserialize_json(
             data["Type"]
         )
     else:
@@ -92,13 +92,13 @@ def deserialize_json(data: dict) -> Group:
     return out
 
 
-def redact_sensitive(value: Group) -> dict[str, Any]:
+def _redact_sensitive(value: Group) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dimensions" in value:
         import capo_customer_profiles.types.dimension_list
 
         out["dimensions"] = (
-            capo_customer_profiles.types.dimension_list.redact_sensitive(
+            capo_customer_profiles.types.dimension_list._redact_sensitive(
                 value["dimensions"]
             )
         )

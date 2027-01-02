@@ -25,26 +25,26 @@ class GeospatialCategoricalColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialCategoricalColor) -> dict:
+def _serialize_json(value: GeospatialCategoricalColor) -> dict:
     out: dict = {}
     import capo_quicksight.types.geospatial_categorical_data_color_list
 
     out["CategoryDataColors"] = (
-        capo_quicksight.types.geospatial_categorical_data_color_list.serialize_json(
+        capo_quicksight.types.geospatial_categorical_data_color_list._serialize_json(
             value["category_data_colors"]
         )
     )
     if "null_data_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["NullDataVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["NullDataVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["null_data_visibility"]
         )
     if "null_data_settings" in value:
         import capo_quicksight.types.geospatial_null_data_settings
 
         out["NullDataSettings"] = (
-            capo_quicksight.types.geospatial_null_data_settings.serialize_json(
+            capo_quicksight.types.geospatial_null_data_settings._serialize_json(
                 value["null_data_settings"]
             )
         )
@@ -61,13 +61,13 @@ def serialize_json(value: GeospatialCategoricalColor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialCategoricalColor:
+def _deserialize_json(data: dict) -> GeospatialCategoricalColor:
     out: GeospatialCategoricalColor = {}  # type: ignore[typeddict-item]
     if data.get("CategoryDataColors") is not None:
         import capo_quicksight.types.geospatial_categorical_data_color_list
 
         out["category_data_colors"] = (
-            capo_quicksight.types.geospatial_categorical_data_color_list.deserialize_json(
+            capo_quicksight.types.geospatial_categorical_data_color_list._deserialize_json(
                 data["CategoryDataColors"]
             )
         )
@@ -76,14 +76,16 @@ def deserialize_json(data: dict) -> GeospatialCategoricalColor:
     if data.get("NullDataVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["null_data_visibility"] = capo_quicksight.types.visibility.deserialize_json(
-            data["NullDataVisibility"]
+        out["null_data_visibility"] = (
+            capo_quicksight.types.visibility._deserialize_json(
+                data["NullDataVisibility"]
+            )
         )
     if data.get("NullDataSettings") is not None:
         import capo_quicksight.types.geospatial_null_data_settings
 
         out["null_data_settings"] = (
-            capo_quicksight.types.geospatial_null_data_settings.deserialize_json(
+            capo_quicksight.types.geospatial_null_data_settings._deserialize_json(
                 data["NullDataSettings"]
             )
         )

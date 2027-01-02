@@ -28,36 +28,36 @@ class ImportCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["CertificateArn"] = value["certificate_arn"]
     import capo_acm.types.certificate_body_blob
 
-    out["Certificate"] = capo_acm.types.certificate_body_blob.serialize_aws_json_1_1(
+    out["Certificate"] = capo_acm.types.certificate_body_blob._serialize_aws_json_1_1(
         value["certificate"]
     )
     import capo_acm.types.private_key_blob
 
-    out["PrivateKey"] = capo_acm.types.private_key_blob.serialize_aws_json_1_1(
+    out["PrivateKey"] = capo_acm.types.private_key_blob._serialize_aws_json_1_1(
         value["private_key"]
     )
     if "certificate_chain" in value:
         import capo_acm.types.certificate_chain_blob
 
         out["CertificateChain"] = (
-            capo_acm.types.certificate_chain_blob.serialize_aws_json_1_1(
+            capo_acm.types.certificate_chain_blob._serialize_aws_json_1_1(
                 value["certificate_chain"]
             )
         )
     if "tags" in value:
         import capo_acm.types.tag_list
 
-        out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: ImportCertificateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportCertificateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key" in value:
         out["private_key"] = "*** Sensitive Data Redacted ***"

@@ -46,63 +46,63 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "HierarchyLevelLimitExceededException":
-            raise capo_ssm.errors.hierarchy_level_limit_exceeded_exception.HierarchyLevelLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.hierarchy_level_limit_exceeded_exception.HierarchyLevelLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "HierarchyTypeMismatchException":
-            raise capo_ssm.errors.hierarchy_type_mismatch_exception.HierarchyTypeMismatchException.from_aws_json_1_1(
+            raise capo_ssm.errors.hierarchy_type_mismatch_exception.HierarchyTypeMismatchException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IncompatiblePolicyException":
-            raise capo_ssm.errors.incompatible_policy_exception.IncompatiblePolicyException.from_aws_json_1_1(
+            raise capo_ssm.errors.incompatible_policy_exception.IncompatiblePolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidAllowedPatternException":
-            raise capo_ssm.errors.invalid_allowed_pattern_exception.InvalidAllowedPatternException.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_allowed_pattern_exception.InvalidAllowedPatternException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKeyId":
-            raise capo_ssm.errors.invalid_key_id.InvalidKeyId.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_key_id.InvalidKeyId._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPolicyAttributeException":
-            raise capo_ssm.errors.invalid_policy_attribute_exception.InvalidPolicyAttributeException.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_policy_attribute_exception.InvalidPolicyAttributeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPolicyTypeException":
-            raise capo_ssm.errors.invalid_policy_type_exception.InvalidPolicyTypeException.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_policy_type_exception.InvalidPolicyTypeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterAlreadyExists":
-            raise capo_ssm.errors.parameter_already_exists.ParameterAlreadyExists.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_already_exists.ParameterAlreadyExists._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterLimitExceeded":
-            raise capo_ssm.errors.parameter_limit_exceeded.ParameterLimitExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_limit_exceeded.ParameterLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterMaxVersionLimitExceeded":
-            raise capo_ssm.errors.parameter_max_version_limit_exceeded.ParameterMaxVersionLimitExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_max_version_limit_exceeded.ParameterMaxVersionLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterPatternMismatchException":
-            raise capo_ssm.errors.parameter_pattern_mismatch_exception.ParameterPatternMismatchException.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_pattern_mismatch_exception.ParameterPatternMismatchException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PoliciesLimitExceededException":
-            raise capo_ssm.errors.policies_limit_exceeded_exception.PoliciesLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.policies_limit_exceeded_exception.PoliciesLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyUpdates":
-            raise capo_ssm.errors.too_many_updates.TooManyUpdates.from_aws_json_1_1(
+            raise capo_ssm.errors.too_many_updates.TooManyUpdates._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedParameterType":
-            raise capo_ssm.errors.unsupported_parameter_type.UnsupportedParameterType.from_aws_json_1_1(
+            raise capo_ssm.errors.unsupported_parameter_type.UnsupportedParameterType._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -113,7 +113,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.put_parameter_result.PutParameterResult:
     out: capo_ssm.types.put_parameter_result.PutParameterResult = (
-        capo_ssm.types.put_parameter_result.deserialize_aws_json_1_1(
+        capo_ssm.types.put_parameter_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -124,7 +124,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.put_parameter_result.PutParameterResult:
     out: capo_ssm.types.put_parameter_result.PutParameterResult = (
-        capo_ssm.types.put_parameter_result.deserialize_aws_json_1_1(
+        capo_ssm.types.put_parameter_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -176,7 +176,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.PutParameter"
     body: bytes | None = json.dumps(
-        capo_ssm.types.put_parameter_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.put_parameter_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

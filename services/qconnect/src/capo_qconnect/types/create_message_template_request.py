@@ -51,7 +51,7 @@ class CreateMessageTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMessageTemplateRequest) -> dict:
+def _serialize_json(value: CreateMessageTemplateRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -59,7 +59,7 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.serialize_json(
+            capo_qconnect.types.message_template_content_provider._serialize_json(
                 value["content"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
         import capo_qconnect.types.message_template_source_configuration
 
         out["sourceConfiguration"] = (
-            capo_qconnect.types.message_template_source_configuration.serialize_json(
+            capo_qconnect.types.message_template_source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
         import capo_qconnect.types.message_template_attributes
 
         out["defaultAttributes"] = (
-            capo_qconnect.types.message_template_attributes.serialize_json(
+            capo_qconnect.types.message_template_attributes._serialize_json(
                 value["default_attributes"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
         import capo_qconnect.types.grouping_configuration
 
         out["groupingConfiguration"] = (
-            capo_qconnect.types.grouping_configuration.serialize_json(
+            capo_qconnect.types.grouping_configuration._serialize_json(
                 value["grouping_configuration"]
             )
         )
@@ -97,17 +97,17 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateMessageTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMessageTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_content_provider._redact_sensitive(
                 value["content"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(value: CreateMessageTemplateRequest) -> dict[str, Any]:
         import capo_qconnect.types.message_template_attributes
 
         out["default_attributes"] = (
-            capo_qconnect.types.message_template_attributes.redact_sensitive(
+            capo_qconnect.types.message_template_attributes._redact_sensitive(
                 value["default_attributes"]
             )
         )
@@ -123,7 +123,7 @@ def redact_sensitive(value: CreateMessageTemplateRequest) -> dict[str, Any]:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.redact_sensitive(
+            capo_qconnect.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )

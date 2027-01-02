@@ -6,7 +6,7 @@ MetadataAttributeMap: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetadataAttributeMap:
+def _deserialize_cbor(data: dict) -> MetadataAttributeMap:
     out: MetadataAttributeMap = {}
     for key, value in data.items():
         if value is None:

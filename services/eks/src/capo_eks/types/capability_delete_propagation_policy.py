@@ -6,9 +6,9 @@ CapabilityDeletePropagationPolicy: TypeAlias = Literal["RETAIN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityDeletePropagationPolicy) -> str:
+def _serialize_json(value: CapabilityDeletePropagationPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CapabilityDeletePropagationPolicy:
+def _deserialize_json(data: str) -> CapabilityDeletePropagationPolicy:
     return cast(CapabilityDeletePropagationPolicy, data)

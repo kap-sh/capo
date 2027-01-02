@@ -10,9 +10,9 @@ UpdateRuntimeOn: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuntimeOn) -> str:
+def _serialize_json(value: UpdateRuntimeOn) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UpdateRuntimeOn:
+def _deserialize_json(data: str) -> UpdateRuntimeOn:
     return cast(UpdateRuntimeOn, data)

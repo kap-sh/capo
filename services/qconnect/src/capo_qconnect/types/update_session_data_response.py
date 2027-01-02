@@ -23,7 +23,7 @@ class UpdateSessionDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSessionDataResponse:
+def _deserialize_json(data: dict) -> UpdateSessionDataResponse:
     out: UpdateSessionDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:
         out["session_arn"] = data["sessionArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> UpdateSessionDataResponse:
     if data.get("data") is not None:
         import capo_qconnect.types.runtime_session_data_list
 
-        out["data"] = capo_qconnect.types.runtime_session_data_list.deserialize_json(
+        out["data"] = capo_qconnect.types.runtime_session_data_list._deserialize_json(
             data["data"]
         )
     else:
@@ -48,12 +48,12 @@ def deserialize_json(data: dict) -> UpdateSessionDataResponse:
     return out
 
 
-def redact_sensitive(value: UpdateSessionDataResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSessionDataResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_qconnect.types.runtime_session_data_list
 
-        out["data"] = capo_qconnect.types.runtime_session_data_list.redact_sensitive(
+        out["data"] = capo_qconnect.types.runtime_session_data_list._redact_sensitive(
             value["data"]
         )
     return out

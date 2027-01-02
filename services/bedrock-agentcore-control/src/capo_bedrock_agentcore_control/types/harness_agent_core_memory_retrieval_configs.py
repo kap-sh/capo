@@ -12,20 +12,20 @@ HarnessAgentCoreMemoryRetrievalConfigs: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: HarnessAgentCoreMemoryRetrievalConfigs) -> dict:
+def _serialize_json(input_to_serialize: HarnessAgentCoreMemoryRetrievalConfigs) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_config
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_config.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_config._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessAgentCoreMemoryRetrievalConfigs:
+def _deserialize_json(data: dict) -> HarnessAgentCoreMemoryRetrievalConfigs:
     out: HarnessAgentCoreMemoryRetrievalConfigs = {}
     for key, value in data.items():
         if value is None:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> HarnessAgentCoreMemoryRetrievalConfigs:
         import capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_config
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_config._deserialize_json(
                 value
             )
         )

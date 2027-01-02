@@ -24,14 +24,14 @@ class DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfiguration) -> dict:
+def _serialize_json(value: DestinationConfiguration) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "s3_configuration" in value:
         import capo_iottwinmaker.types.s3_destination_configuration
 
         out["s3Configuration"] = (
-            capo_iottwinmaker.types.s3_destination_configuration.serialize_json(
+            capo_iottwinmaker.types.s3_destination_configuration._serialize_json(
                 value["s3_configuration"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         import capo_iottwinmaker.types.iot_twin_maker_destination_configuration
 
         out["iotTwinMakerConfiguration"] = (
-            capo_iottwinmaker.types.iot_twin_maker_destination_configuration.serialize_json(
+            capo_iottwinmaker.types.iot_twin_maker_destination_configuration._serialize_json(
                 value["iot_twin_maker_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     out: DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_iottwinmaker.types.s3_destination_configuration
 
         out["s3_configuration"] = (
-            capo_iottwinmaker.types.s3_destination_configuration.deserialize_json(
+            capo_iottwinmaker.types.s3_destination_configuration._deserialize_json(
                 data["s3Configuration"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_iottwinmaker.types.iot_twin_maker_destination_configuration
 
         out["iot_twin_maker_configuration"] = (
-            capo_iottwinmaker.types.iot_twin_maker_destination_configuration.deserialize_json(
+            capo_iottwinmaker.types.iot_twin_maker_destination_configuration._deserialize_json(
                 data["iotTwinMakerConfiguration"]
             )
         )

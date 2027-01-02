@@ -6,5 +6,5 @@ CheckProvider: TypeAlias = Literal["TRUSTED_ADVISOR",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CheckProvider:
+def _deserialize_json(data: str) -> CheckProvider:
     return cast(CheckProvider, data)

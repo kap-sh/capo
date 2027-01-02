@@ -11,5 +11,5 @@ MessageTemplateQueryValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateQueryValueList) -> list:
+def _serialize_json(value: MessageTemplateQueryValueList) -> list:
     return list(value)

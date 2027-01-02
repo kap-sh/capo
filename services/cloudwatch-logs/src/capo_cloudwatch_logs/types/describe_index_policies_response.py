@@ -18,13 +18,13 @@ class DescribeIndexPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeIndexPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeIndexPoliciesResponse:
     out: DescribeIndexPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("indexPolicies") is not None:
         import capo_cloudwatch_logs.types.index_policies
 
         out["index_policies"] = (
-            capo_cloudwatch_logs.types.index_policies.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.index_policies._deserialize_aws_json_1_1(
                 data["indexPolicies"]
             )
         )

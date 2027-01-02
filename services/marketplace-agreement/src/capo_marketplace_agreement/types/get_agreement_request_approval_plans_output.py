@@ -17,13 +17,13 @@ class GetAgreementRequestApprovalPlansOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAgreementRequestApprovalPlansOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetAgreementRequestApprovalPlansOutput:
     out: GetAgreementRequestApprovalPlansOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.agreement_approval_plans
 
         out["items"] = (
-            capo_marketplace_agreement.types.agreement_approval_plans.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_plans._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementRequestApprovalPlansOutp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAgreementRequestApprovalPlansOutput:
+def _deserialize_cbor(data: dict) -> GetAgreementRequestApprovalPlansOutput:
     out: GetAgreementRequestApprovalPlansOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.agreement_approval_plans
 
         out["items"] = (
-            capo_marketplace_agreement.types.agreement_approval_plans.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_plans._deserialize_cbor(
                 data["items"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_cbor(data: dict) -> GetAgreementRequestApprovalPlansOutput:
     return out
 
 
-def redact_sensitive(value: GetAgreementRequestApprovalPlansOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgreementRequestApprovalPlansOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_marketplace_agreement.types.agreement_approval_plans
 
         out["items"] = (
-            capo_marketplace_agreement.types.agreement_approval_plans.redact_sensitive(
+            capo_marketplace_agreement.types.agreement_approval_plans._redact_sensitive(
                 value["items"]
             )
         )

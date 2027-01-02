@@ -10,9 +10,9 @@ TableTotalsPlacement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableTotalsPlacement) -> str:
+def _serialize_json(value: TableTotalsPlacement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableTotalsPlacement:
+def _deserialize_json(data: str) -> TableTotalsPlacement:
     return cast(TableTotalsPlacement, data)

@@ -9,9 +9,9 @@ SheetLayoutGroupMemberType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetLayoutGroupMemberType) -> str:
+def _serialize_json(value: SheetLayoutGroupMemberType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SheetLayoutGroupMemberType:
+def _deserialize_json(data: str) -> SheetLayoutGroupMemberType:
     return cast(SheetLayoutGroupMemberType, data)

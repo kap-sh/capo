@@ -34,7 +34,7 @@ class IssueWorkloadIdentityContextRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IssueWorkloadIdentityContextRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

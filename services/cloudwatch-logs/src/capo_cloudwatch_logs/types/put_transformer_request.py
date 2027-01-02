@@ -19,13 +19,13 @@ class PutTransformerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutTransformerRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutTransformerRequest) -> dict:
     out: dict = {}
     out["logGroupIdentifier"] = value["log_group_identifier"]
     import capo_cloudwatch_logs.types.processors
 
     out["transformerConfig"] = (
-        capo_cloudwatch_logs.types.processors.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.processors._serialize_aws_json_1_1(
             value["transformer_config"]
         )
     )

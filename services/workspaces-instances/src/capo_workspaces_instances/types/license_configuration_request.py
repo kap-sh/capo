@@ -14,7 +14,7 @@ class LicenseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LicenseConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: LicenseConfigurationRequest) -> dict:
     out: dict = {}
     if "license_configuration_arn" in value:
         out["LicenseConfigurationArn"] = value["license_configuration_arn"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: LicenseConfigurationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LicenseConfigurationRequest) -> dict:
+def _serialize_cbor(value: LicenseConfigurationRequest) -> dict:
     out: dict = {}
     if "license_configuration_arn" in value:
         out["LicenseConfigurationArn"] = value["license_configuration_arn"]

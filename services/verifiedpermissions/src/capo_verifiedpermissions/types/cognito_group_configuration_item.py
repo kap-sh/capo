@@ -16,14 +16,14 @@ class CognitoGroupConfigurationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CognitoGroupConfigurationItem:
+def _deserialize_aws_json_1_0(data: dict) -> CognitoGroupConfigurationItem:
     out: CognitoGroupConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("groupEntityType") is not None:
         out["group_entity_type"] = data["groupEntityType"]
     return out
 
 
-def redact_sensitive(value: CognitoGroupConfigurationItem) -> dict[str, Any]:
+def _redact_sensitive(value: CognitoGroupConfigurationItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_entity_type" in value:
         out["group_entity_type"] = "*** Sensitive Data Redacted ***"

@@ -17,12 +17,12 @@ class ActivateEmailContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivateEmailContactRequest) -> dict:
+def _serialize_json(value: ActivateEmailContactRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ActivateEmailContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ActivateEmailContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

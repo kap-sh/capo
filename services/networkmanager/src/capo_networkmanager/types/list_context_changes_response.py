@@ -28,13 +28,13 @@ class ListContextChangesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListContextChangesResponse:
+def _deserialize_json(data: dict) -> ListContextChangesResponse:
     out: ListContextChangesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextChanges") is not None:
         import capo_networkmanager.types.context_change_list
 
         out["context_changes"] = (
-            capo_networkmanager.types.context_change_list.deserialize_json(
+            capo_networkmanager.types.context_change_list._deserialize_json(
                 data["ContextChanges"]
             )
         )

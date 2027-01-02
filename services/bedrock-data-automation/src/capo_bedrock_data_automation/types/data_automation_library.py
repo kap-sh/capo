@@ -33,7 +33,7 @@ class DataAutomationLibrary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataAutomationLibrary:
+def _deserialize_json(data: dict) -> DataAutomationLibrary:
     out: DataAutomationLibrary = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:
         out["library_arn"] = data["libraryArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DataAutomationLibrary:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DataAutomationLibrary:
         import capo_bedrock_data_automation.types.data_automation_library_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_library_status.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_status._deserialize_json(
                 data["status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> DataAutomationLibrary:
         import capo_bedrock_data_automation.types.entity_type_info_list
 
         out["entity_types"] = (
-            capo_bedrock_data_automation.types.entity_type_info_list.deserialize_json(
+            capo_bedrock_data_automation.types.entity_type_info_list._deserialize_json(
                 data["entityTypes"]
             )
         )
@@ -88,14 +88,14 @@ def deserialize_json(data: dict) -> DataAutomationLibrary:
         import capo_bedrock_data_automation.types.kms_encryption_context
 
         out["kms_encryption_context"] = (
-            capo_bedrock_data_automation.types.kms_encryption_context.deserialize_json(
+            capo_bedrock_data_automation.types.kms_encryption_context._deserialize_json(
                 data["kmsEncryptionContext"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataAutomationLibrary) -> dict[str, Any]:
+def _redact_sensitive(value: DataAutomationLibrary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "library_name" in value:
         out["library_name"] = "*** Sensitive Data Redacted ***"

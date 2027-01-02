@@ -8,6 +8,6 @@ class AllBaseSections(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllBaseSections) -> dict:
+def _serialize_json(value: AllBaseSections) -> dict:
     out: dict = {}
     return out

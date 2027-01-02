@@ -6,7 +6,7 @@ Float32VectorData: TypeAlias = list["float"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Float32VectorData) -> list:
+def _serialize_json(value: Float32VectorData) -> list:
     return [
         (
             "NaN"
@@ -21,5 +21,5 @@ def serialize_json(value: Float32VectorData) -> list:
     ]
 
 
-def deserialize_json(data: list) -> Float32VectorData:
+def _deserialize_json(data: list) -> Float32VectorData:
     return [float(item) for item in data if item is not None]

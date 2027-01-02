@@ -16,7 +16,7 @@ class DeleteRcsMessageSpendLimitOverrideResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteRcsMessageSpendLimitOverrideResult:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteRcsMessageSpendLimitOverrideResult:
     out: DeleteRcsMessageSpendLimitOverrideResult = {}  # type: ignore[typeddict-item]
     if data.get("MonthlyLimit") is not None:
         out["monthly_limit"] = data["MonthlyLimit"]

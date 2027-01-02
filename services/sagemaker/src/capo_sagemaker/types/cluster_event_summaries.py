@@ -11,7 +11,7 @@ ClusterEventSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClusterEventSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ClusterEventSummaries:
     import capo_sagemaker.types.cluster_event_summary
 
     out: ClusterEventSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ClusterEventSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.cluster_event_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.cluster_event_summary._deserialize_aws_json_1_1(item)
         )
     return out

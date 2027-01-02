@@ -23,13 +23,13 @@ class ListCreditPurchasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCreditPurchasesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListCreditPurchasesRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_kiro_admin.types.credit_purchase_status
 
         out["status"] = (
-            capo_kiro_admin.types.credit_purchase_status.serialize_aws_json_1_0(
+            capo_kiro_admin.types.credit_purchase_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -41,12 +41,12 @@ def serialize_aws_json_1_0(value: ListCreditPurchasesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCreditPurchasesRequest) -> dict:
+def _serialize_cbor(value: ListCreditPurchasesRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_kiro_admin.types.credit_purchase_status
 
-        out["status"] = capo_kiro_admin.types.credit_purchase_status.serialize_cbor(
+        out["status"] = capo_kiro_admin.types.credit_purchase_status._serialize_cbor(
             value["status"]
         )
     if "max_results" in value:

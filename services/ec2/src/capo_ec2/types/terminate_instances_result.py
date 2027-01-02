@@ -18,14 +18,14 @@ class TerminateInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TerminateInstancesResult:
+def _deserialize_ec2_query(el: Element) -> TerminateInstancesResult:
     out: TerminateInstancesResult = {}  # type: ignore[typeddict-item]
     child_terminating_instances = el.find("instancesSet")
     if child_terminating_instances is not None:
         import capo_ec2.types.instance_state_change_list
 
         out["terminating_instances"] = (
-            capo_ec2.types.instance_state_change_list.deserialize_ec2_query(
+            capo_ec2.types.instance_state_change_list._deserialize_ec2_query(
                 child_terminating_instances
             )
         )

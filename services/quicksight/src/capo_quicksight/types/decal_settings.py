@@ -32,14 +32,14 @@ class DecalSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecalSettings) -> dict:
+def _serialize_json(value: DecalSettings) -> dict:
     out: dict = {}
     if "element_value" in value:
         out["ElementValue"] = value["element_value"]
     if "decal_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["DecalVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["DecalVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["decal_visibility"]
         )
     if "decal_color" in value:
@@ -48,27 +48,27 @@ def serialize_json(value: DecalSettings) -> dict:
         import capo_quicksight.types.decal_pattern_type
 
         out["DecalPatternType"] = (
-            capo_quicksight.types.decal_pattern_type.serialize_json(
+            capo_quicksight.types.decal_pattern_type._serialize_json(
                 value["decal_pattern_type"]
             )
         )
     if "decal_style_type" in value:
         import capo_quicksight.types.decal_style_type
 
-        out["DecalStyleType"] = capo_quicksight.types.decal_style_type.serialize_json(
+        out["DecalStyleType"] = capo_quicksight.types.decal_style_type._serialize_json(
             value["decal_style_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DecalSettings:
+def _deserialize_json(data: dict) -> DecalSettings:
     out: DecalSettings = {}  # type: ignore[typeddict-item]
     if data.get("ElementValue") is not None:
         out["element_value"] = data["ElementValue"]
     if data.get("DecalVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["decal_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["decal_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["DecalVisibility"]
         )
     if data.get("DecalColor") is not None:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DecalSettings:
         import capo_quicksight.types.decal_pattern_type
 
         out["decal_pattern_type"] = (
-            capo_quicksight.types.decal_pattern_type.deserialize_json(
+            capo_quicksight.types.decal_pattern_type._deserialize_json(
                 data["DecalPatternType"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DecalSettings:
         import capo_quicksight.types.decal_style_type
 
         out["decal_style_type"] = (
-            capo_quicksight.types.decal_style_type.deserialize_json(
+            capo_quicksight.types.decal_style_type._deserialize_json(
                 data["DecalStyleType"]
             )
         )

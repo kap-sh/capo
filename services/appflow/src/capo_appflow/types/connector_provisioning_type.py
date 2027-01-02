@@ -7,9 +7,9 @@ ConnectorProvisioningType: TypeAlias = Literal["LAMBDA",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProvisioningType) -> str:
+def _serialize_json(value: ConnectorProvisioningType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConnectorProvisioningType:
+def _deserialize_json(data: str) -> ConnectorProvisioningType:
     return cast(ConnectorProvisioningType, data)

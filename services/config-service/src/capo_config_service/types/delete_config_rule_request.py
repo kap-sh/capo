@@ -14,7 +14,7 @@ class DeleteConfigRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteConfigRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteConfigRuleRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     return out

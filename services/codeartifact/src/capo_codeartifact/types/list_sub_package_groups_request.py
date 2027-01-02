@@ -28,6 +28,6 @@ class ListSubPackageGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSubPackageGroupsRequest) -> dict:
+def _serialize_json(value: ListSubPackageGroupsRequest) -> dict:
     out: dict = {}
     return out

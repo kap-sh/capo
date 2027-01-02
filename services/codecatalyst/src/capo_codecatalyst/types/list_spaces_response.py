@@ -16,14 +16,14 @@ class ListSpacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSpacesResponse:
+def _deserialize_json(data: dict) -> ListSpacesResponse:
     out: ListSpacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_codecatalyst.types.space_summaries
 
-        out["items"] = capo_codecatalyst.types.space_summaries.deserialize_json(
+        out["items"] = capo_codecatalyst.types.space_summaries._deserialize_json(
             data["items"]
         )
     return out

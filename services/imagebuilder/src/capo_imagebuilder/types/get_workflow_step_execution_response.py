@@ -93,7 +93,7 @@ class GetWorkflowStepExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowStepExecutionResponse:
+def _deserialize_json(data: dict) -> GetWorkflowStepExecutionResponse:
     out: GetWorkflowStepExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepExecutionResponse:
         import capo_imagebuilder.types.workflow_step_execution_status
 
         out["status"] = (
-            capo_imagebuilder.types.workflow_step_execution_status.deserialize_json(
+            capo_imagebuilder.types.workflow_step_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepExecutionResponse:
         import capo_imagebuilder.types.workflow_step_execution_rollback_status
 
         out["rollback_status"] = (
-            capo_imagebuilder.types.workflow_step_execution_rollback_status.deserialize_json(
+            capo_imagebuilder.types.workflow_step_execution_rollback_status._deserialize_json(
                 data["rollbackStatus"]
             )
         )

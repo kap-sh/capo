@@ -16,7 +16,7 @@ class DescribeAIRecommendationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAIRecommendationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAIRecommendationJobRequest) -> dict:
     out: dict = {}
     if "ai_recommendation_job_name" in value:
         out["AIRecommendationJobName"] = value["ai_recommendation_job_name"]

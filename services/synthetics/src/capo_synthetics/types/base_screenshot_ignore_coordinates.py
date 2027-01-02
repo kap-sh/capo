@@ -11,9 +11,9 @@ BaseScreenshotIgnoreCoordinates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaseScreenshotIgnoreCoordinates) -> list:
+def _serialize_json(value: BaseScreenshotIgnoreCoordinates) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> BaseScreenshotIgnoreCoordinates:
+def _deserialize_json(data: list) -> BaseScreenshotIgnoreCoordinates:
     return [item for item in data if item is not None]

@@ -21,13 +21,13 @@ class JobWorkerExecutorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobWorkerExecutorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: JobWorkerExecutorConfiguration) -> dict:
     out: dict = {}
     if "polling_accounts" in value:
         import capo_codepipeline.types.polling_account_list
 
         out["pollingAccounts"] = (
-            capo_codepipeline.types.polling_account_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.polling_account_list._serialize_aws_json_1_1(
                 value["polling_accounts"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: JobWorkerExecutorConfiguration) -> dict:
         import capo_codepipeline.types.polling_service_principal_list
 
         out["pollingServicePrincipals"] = (
-            capo_codepipeline.types.polling_service_principal_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.polling_service_principal_list._serialize_aws_json_1_1(
                 value["polling_service_principals"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JobWorkerExecutorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> JobWorkerExecutorConfiguration:
     out: JobWorkerExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("pollingAccounts") is not None:
         import capo_codepipeline.types.polling_account_list
 
         out["polling_accounts"] = (
-            capo_codepipeline.types.polling_account_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.polling_account_list._deserialize_aws_json_1_1(
                 data["pollingAccounts"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobWorkerExecutorConfiguration:
         import capo_codepipeline.types.polling_service_principal_list
 
         out["polling_service_principals"] = (
-            capo_codepipeline.types.polling_service_principal_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.polling_service_principal_list._deserialize_aws_json_1_1(
                 data["pollingServicePrincipals"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_1(data: dict) -> JobWorkerExecutorConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobWorkerExecutorConfiguration) -> dict:
+def _serialize_cbor(value: JobWorkerExecutorConfiguration) -> dict:
     out: dict = {}
     if "polling_accounts" in value:
         import capo_codepipeline.types.polling_account_list
 
         out["pollingAccounts"] = (
-            capo_codepipeline.types.polling_account_list.serialize_cbor(
+            capo_codepipeline.types.polling_account_list._serialize_cbor(
                 value["polling_accounts"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: JobWorkerExecutorConfiguration) -> dict:
         import capo_codepipeline.types.polling_service_principal_list
 
         out["pollingServicePrincipals"] = (
-            capo_codepipeline.types.polling_service_principal_list.serialize_cbor(
+            capo_codepipeline.types.polling_service_principal_list._serialize_cbor(
                 value["polling_service_principals"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> JobWorkerExecutorConfiguration:
+def _deserialize_cbor(data: dict) -> JobWorkerExecutorConfiguration:
     out: JobWorkerExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("pollingAccounts") is not None:
         import capo_codepipeline.types.polling_account_list
 
         out["polling_accounts"] = (
-            capo_codepipeline.types.polling_account_list.deserialize_cbor(
+            capo_codepipeline.types.polling_account_list._deserialize_cbor(
                 data["pollingAccounts"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> JobWorkerExecutorConfiguration:
         import capo_codepipeline.types.polling_service_principal_list
 
         out["polling_service_principals"] = (
-            capo_codepipeline.types.polling_service_principal_list.deserialize_cbor(
+            capo_codepipeline.types.polling_service_principal_list._deserialize_cbor(
                 data["pollingServicePrincipals"]
             )
         )

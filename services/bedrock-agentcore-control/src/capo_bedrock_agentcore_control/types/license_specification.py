@@ -14,13 +14,13 @@ class LicenseSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LicenseSpecification) -> dict:
+def _serialize_json(value: LicenseSpecification) -> dict:
     out: dict = {}
     out["licenseConfigurationArn"] = value["license_configuration_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LicenseSpecification:
+def _deserialize_json(data: dict) -> LicenseSpecification:
     out: LicenseSpecification = {}  # type: ignore[typeddict-item]
     if data.get("licenseConfigurationArn") is not None:
         out["license_configuration_arn"] = data["licenseConfigurationArn"]

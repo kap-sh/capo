@@ -17,14 +17,14 @@ class UsernamePassword(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsernamePassword) -> dict:
+def _serialize_json(value: UsernamePassword) -> dict:
     out: dict = {}
     out["password"] = value["password"]
     out["username"] = value["username"]
     return out
 
 
-def deserialize_json(data: dict) -> UsernamePassword:
+def _deserialize_json(data: dict) -> UsernamePassword:
     out: UsernamePassword = {}  # type: ignore[typeddict-item]
     if data.get("password") is not None:
         out["password"] = data["password"]

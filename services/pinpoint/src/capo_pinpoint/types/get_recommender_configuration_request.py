@@ -14,6 +14,6 @@ class GetRecommenderConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommenderConfigurationRequest) -> dict:
+def _serialize_json(value: GetRecommenderConfigurationRequest) -> dict:
     out: dict = {}
     return out

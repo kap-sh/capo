@@ -11,9 +11,9 @@ IcebergCompactionStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergCompactionStrategy) -> str:
+def _serialize_json(value: IcebergCompactionStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IcebergCompactionStrategy:
+def _deserialize_json(data: str) -> IcebergCompactionStrategy:
     return cast(IcebergCompactionStrategy, data)

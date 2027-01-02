@@ -11,5 +11,5 @@ CustomLineItemBatchAssociationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemBatchAssociationsList) -> list:
+def _serialize_json(value: CustomLineItemBatchAssociationsList) -> list:
     return list(value)

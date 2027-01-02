@@ -16,13 +16,13 @@ class GetAccountSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccountSummaryResponse:
+def _deserialize_query(el: Element) -> GetAccountSummaryResponse:
     out: GetAccountSummaryResponse = {}  # type: ignore[typeddict-item]
     child_summary_map = el.find("SummaryMap")
     if child_summary_map is not None:
         import capo_iam.types.summary_map_type
 
-        out["summary_map"] = capo_iam.types.summary_map_type.deserialize_query(
+        out["summary_map"] = capo_iam.types.summary_map_type._deserialize_query(
             child_summary_map
         )
     return out

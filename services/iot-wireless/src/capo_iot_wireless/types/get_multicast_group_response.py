@@ -29,7 +29,7 @@ class GetMulticastGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMulticastGroupResponse:
+def _deserialize_json(data: dict) -> GetMulticastGroupResponse:
     out: GetMulticastGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> GetMulticastGroupResponse:
         import capo_iot_wireless.types.lo_ra_wan_multicast_get
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_multicast_get.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_multicast_get._deserialize_json(
                 data["LoRaWAN"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_iot_wireless.types.created_at
 
-        out["created_at"] = capo_iot_wireless.types.created_at.deserialize_json(
+        out["created_at"] = capo_iot_wireless.types.created_at._deserialize_json(
             data["CreatedAt"]
         )
     return out

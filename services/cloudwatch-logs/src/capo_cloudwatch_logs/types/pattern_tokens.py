@@ -9,7 +9,7 @@ PatternTokens: TypeAlias = list["capo_cloudwatch_logs.types.pattern_token.Patter
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PatternTokens:
+def _deserialize_aws_json_1_1(data: list) -> PatternTokens:
     import capo_cloudwatch_logs.types.pattern_token
 
     out: PatternTokens = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> PatternTokens:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.pattern_token.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.pattern_token._deserialize_aws_json_1_1(item)
         )
     return out

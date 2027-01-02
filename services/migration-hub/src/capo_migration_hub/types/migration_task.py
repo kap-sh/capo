@@ -34,7 +34,7 @@ class MigrationTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MigrationTask:
+def _deserialize_aws_json_1_1(data: dict) -> MigrationTask:
     out: MigrationTask = {}  # type: ignore[typeddict-item]
     if data.get("ProgressUpdateStream") is not None:
         out["progress_update_stream"] = data["ProgressUpdateStream"]
@@ -43,14 +43,14 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationTask:
     if data.get("Task") is not None:
         import capo_migration_hub.types.task
 
-        out["task"] = capo_migration_hub.types.task.deserialize_aws_json_1_1(
+        out["task"] = capo_migration_hub.types.task._deserialize_aws_json_1_1(
             data["Task"]
         )
     if data.get("UpdateDateTime") is not None:
         import capo_migration_hub.types.update_date_time
 
         out["update_date_time"] = (
-            capo_migration_hub.types.update_date_time.deserialize_aws_json_1_1(
+            capo_migration_hub.types.update_date_time._deserialize_aws_json_1_1(
                 data["UpdateDateTime"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationTask:
         import capo_migration_hub.types.latest_resource_attribute_list
 
         out["resource_attribute_list"] = (
-            capo_migration_hub.types.latest_resource_attribute_list.deserialize_aws_json_1_1(
+            capo_migration_hub.types.latest_resource_attribute_list._deserialize_aws_json_1_1(
                 data["ResourceAttributeList"]
             )
         )

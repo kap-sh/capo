@@ -27,7 +27,7 @@ class CodeStarParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeStarParameters) -> dict:
+def _serialize_aws_json_1_1(value: CodeStarParameters) -> dict:
     out: dict = {}
     out["ConnectionArn"] = value["connection_arn"]
     out["Repository"] = value["repository"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CodeStarParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeStarParameters:
+def _deserialize_aws_json_1_1(data: dict) -> CodeStarParameters:
     out: CodeStarParameters = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
         out["connection_arn"] = data["ConnectionArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeStarParameters:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CodeStarParameters) -> dict:
+def _serialize_cbor(value: CodeStarParameters) -> dict:
     out: dict = {}
     out["ConnectionArn"] = value["connection_arn"]
     out["Repository"] = value["repository"]
@@ -67,7 +67,7 @@ def serialize_cbor(value: CodeStarParameters) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CodeStarParameters:
+def _deserialize_cbor(data: dict) -> CodeStarParameters:
     out: CodeStarParameters = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
         out["connection_arn"] = data["ConnectionArn"]

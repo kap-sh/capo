@@ -16,7 +16,7 @@ class ListSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSnapshotsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSnapshotsResponse:
     out: ListSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListSnapshotsResponse:
         import capo_redshift_serverless.types.snapshot_list
 
         out["snapshots"] = (
-            capo_redshift_serverless.types.snapshot_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.snapshot_list._deserialize_aws_json_1_1(
                 data["snapshots"]
             )
         )

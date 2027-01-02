@@ -11,7 +11,7 @@ ExperimentSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExperimentSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ExperimentSummaries:
     import capo_sagemaker.types.experiment_summary
 
     out: ExperimentSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ExperimentSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.experiment_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.experiment_summary._deserialize_aws_json_1_1(item)
         )
     return out

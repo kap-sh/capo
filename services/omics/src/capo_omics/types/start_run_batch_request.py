@@ -26,7 +26,7 @@ class StartRunBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRunBatchRequest) -> dict:
+def _serialize_json(value: StartRunBatchRequest) -> dict:
     out: dict = {}
     if "batch_name" in value:
         out["batchName"] = value["batch_name"]
@@ -34,15 +34,15 @@ def serialize_json(value: StartRunBatchRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     import capo_omics.types.default_run_setting
 
-    out["defaultRunSetting"] = capo_omics.types.default_run_setting.serialize_json(
+    out["defaultRunSetting"] = capo_omics.types.default_run_setting._serialize_json(
         value["default_run_setting"]
     )
     import capo_omics.types.batch_run_settings
 
-    out["batchRunSettings"] = capo_omics.types.batch_run_settings.serialize_json(
+    out["batchRunSettings"] = capo_omics.types.batch_run_settings._serialize_json(
         value["batch_run_settings"]
     )
     return out

@@ -24,14 +24,14 @@ class Recommender(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recommender) -> dict:
+def _serialize_json(value: Recommender) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "filters" in value:
         import capo_customer_profiles.types.recommender_filters
 
         out["Filters"] = (
-            capo_customer_profiles.types.recommender_filters.serialize_json(
+            capo_customer_profiles.types.recommender_filters._serialize_json(
                 value["filters"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: Recommender) -> dict:
         import capo_customer_profiles.types.recommender_promotional_filters
 
         out["PromotionalFilters"] = (
-            capo_customer_profiles.types.recommender_promotional_filters.serialize_json(
+            capo_customer_profiles.types.recommender_promotional_filters._serialize_json(
                 value["promotional_filters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Recommender) -> dict[str, Any]:
+def _redact_sensitive(value: Recommender) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_customer_profiles.types.recommender_filters
 
         out["filters"] = (
-            capo_customer_profiles.types.recommender_filters.redact_sensitive(
+            capo_customer_profiles.types.recommender_filters._redact_sensitive(
                 value["filters"]
             )
         )
@@ -60,7 +60,7 @@ def redact_sensitive(value: Recommender) -> dict[str, Any]:
         import capo_customer_profiles.types.recommender_promotional_filters
 
         out["promotional_filters"] = (
-            capo_customer_profiles.types.recommender_promotional_filters.redact_sensitive(
+            capo_customer_profiles.types.recommender_promotional_filters._redact_sensitive(
                 value["promotional_filters"]
             )
         )

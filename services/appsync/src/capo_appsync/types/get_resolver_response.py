@@ -14,10 +14,12 @@ class GetResolverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResolverResponse:
+def _deserialize_json(data: dict) -> GetResolverResponse:
     out: GetResolverResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolver") is not None:
         import capo_appsync.types.resolver
 
-        out["resolver"] = capo_appsync.types.resolver.deserialize_json(data["resolver"])
+        out["resolver"] = capo_appsync.types.resolver._deserialize_json(
+            data["resolver"]
+        )
     return out

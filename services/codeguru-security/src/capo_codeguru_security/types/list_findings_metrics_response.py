@@ -19,13 +19,13 @@ class ListFindingsMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFindingsMetricsResponse:
+def _deserialize_json(data: dict) -> ListFindingsMetricsResponse:
     out: ListFindingsMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingsMetrics") is not None:
         import capo_codeguru_security.types.findings_metric_list
 
         out["findings_metrics"] = (
-            capo_codeguru_security.types.findings_metric_list.deserialize_json(
+            capo_codeguru_security.types.findings_metric_list._deserialize_json(
                 data["findingsMetrics"]
             )
         )

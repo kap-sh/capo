@@ -21,32 +21,32 @@ class EncryptionContractConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionContractConfiguration) -> dict:
+def _serialize_json(value: EncryptionContractConfiguration) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.preset_speke20_audio
 
     out["PresetSpeke20Audio"] = (
-        capo_mediapackagev2.types.preset_speke20_audio.serialize_json(
+        capo_mediapackagev2.types.preset_speke20_audio._serialize_json(
             value["preset_speke20_audio"]
         )
     )
     import capo_mediapackagev2.types.preset_speke20_video
 
     out["PresetSpeke20Video"] = (
-        capo_mediapackagev2.types.preset_speke20_video.serialize_json(
+        capo_mediapackagev2.types.preset_speke20_video._serialize_json(
             value["preset_speke20_video"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionContractConfiguration:
+def _deserialize_json(data: dict) -> EncryptionContractConfiguration:
     out: EncryptionContractConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PresetSpeke20Audio") is not None:
         import capo_mediapackagev2.types.preset_speke20_audio
 
         out["preset_speke20_audio"] = (
-            capo_mediapackagev2.types.preset_speke20_audio.deserialize_json(
+            capo_mediapackagev2.types.preset_speke20_audio._deserialize_json(
                 data["PresetSpeke20Audio"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> EncryptionContractConfiguration:
         import capo_mediapackagev2.types.preset_speke20_video
 
         out["preset_speke20_video"] = (
-            capo_mediapackagev2.types.preset_speke20_video.deserialize_json(
+            capo_mediapackagev2.types.preset_speke20_video._deserialize_json(
                 data["PresetSpeke20Video"]
             )
         )

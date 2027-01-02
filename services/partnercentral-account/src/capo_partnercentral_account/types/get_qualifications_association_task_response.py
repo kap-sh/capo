@@ -36,7 +36,7 @@ class GetQualificationsAssociationTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationTaskResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationTaskResponse:
     out: GetQualificationsAssociationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationTaskResp
         import capo_partnercentral_account.types.qualifications_association_task_status
 
         out["status"] = (
-            capo_partnercentral_account.types.qualifications_association_task_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.qualifications_association_task_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationTaskResp
         import capo_partnercentral_account.types.qualifications_association_partner
 
         out["primary_partner"] = (
-            capo_partnercentral_account.types.qualifications_association_partner.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.qualifications_association_partner._deserialize_aws_json_1_0(
                 data["PrimaryPartner"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationTaskResp
         import capo_partnercentral_account.types.date_time
 
         out["started_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationTaskResp
         import capo_partnercentral_account.types.date_time
 
         out["ended_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["EndedAt"]
             )
         )

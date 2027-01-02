@@ -11,20 +11,20 @@ ListOfRedshiftDataShareAssetSourceEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfRedshiftDataShareAssetSourceEntry) -> list:
+def _serialize_json(value: ListOfRedshiftDataShareAssetSourceEntry) -> list:
     import capo_dataexchange.types.redshift_data_share_asset_source_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_dataexchange.types.redshift_data_share_asset_source_entry.serialize_json(
+            capo_dataexchange.types.redshift_data_share_asset_source_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ListOfRedshiftDataShareAssetSourceEntry:
+def _deserialize_json(data: list) -> ListOfRedshiftDataShareAssetSourceEntry:
     import capo_dataexchange.types.redshift_data_share_asset_source_entry
 
     out: ListOfRedshiftDataShareAssetSourceEntry = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ListOfRedshiftDataShareAssetSourceEntry:
         if item is None:
             continue
         out.append(
-            capo_dataexchange.types.redshift_data_share_asset_source_entry.deserialize_json(
+            capo_dataexchange.types.redshift_data_share_asset_source_entry._deserialize_json(
                 item
             )
         )

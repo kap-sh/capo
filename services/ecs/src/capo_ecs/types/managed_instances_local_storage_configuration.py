@@ -14,13 +14,13 @@ class ManagedInstancesLocalStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedInstancesLocalStorageConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ManagedInstancesLocalStorageConfiguration) -> dict:
     out: dict = {}
     out["useLocalStorage"] = value.get("use_local_storage", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesLocalStorageConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedInstancesLocalStorageConfiguration:
     out: ManagedInstancesLocalStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("useLocalStorage") is not None:
         out["use_local_storage"] = data["useLocalStorage"]

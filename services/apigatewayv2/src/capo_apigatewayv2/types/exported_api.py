@@ -8,5 +8,5 @@ ExportedApi: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExportedApi:
+def _deserialize_json(data: str) -> ExportedApi:
     return base64.b64decode(data)

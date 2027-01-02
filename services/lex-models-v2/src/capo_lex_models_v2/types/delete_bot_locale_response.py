@@ -27,7 +27,7 @@ class DeleteBotLocaleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBotLocaleResponse:
+def _deserialize_json(data: dict) -> DeleteBotLocaleResponse:
     out: DeleteBotLocaleResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DeleteBotLocaleResponse:
         import capo_lex_models_v2.types.bot_locale_status
 
         out["bot_locale_status"] = (
-            capo_lex_models_v2.types.bot_locale_status.deserialize_json(
+            capo_lex_models_v2.types.bot_locale_status._deserialize_json(
                 data["botLocaleStatus"]
             )
         )

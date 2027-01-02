@@ -9,5 +9,5 @@ RegionAvailability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RegionAvailability:
+def _deserialize_json(data: str) -> RegionAvailability:
     return cast(RegionAvailability, data)

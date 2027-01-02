@@ -44,7 +44,7 @@ class IpamDiscoveredRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamDiscoveredRoute:
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveredRoute:
     out: IpamDiscoveredRoute = {}  # type: ignore[typeddict-item]
     child_ipam_resource_discovery_id = el.find("ipamResourceDiscoveryId")
     if child_ipam_resource_discovery_id is not None:
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredRoute:
     if child_state is not None:
         import capo_ec2.types.ipam_byoip_cidr_state
 
-        out["state"] = capo_ec2.types.ipam_byoip_cidr_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.ipam_byoip_cidr_state._deserialize_ec2_query(
             child_state
         )
     child_advertisement_type = el.find("advertisementType")
@@ -75,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredRoute:
         import capo_ec2.types.ipam_byoip_advertisement_type
 
         out["advertisement_type"] = (
-            capo_ec2.types.ipam_byoip_advertisement_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_byoip_advertisement_type._deserialize_ec2_query(
                 child_advertisement_type
             )
         )
@@ -92,7 +92,9 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredRoute:
     if child_sample_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["sample_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_sample_time
+        out["sample_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_sample_time
+            )
         )
     return out

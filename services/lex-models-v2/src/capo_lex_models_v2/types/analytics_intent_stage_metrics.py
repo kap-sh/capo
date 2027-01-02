@@ -11,12 +11,12 @@ AnalyticsIntentStageMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsIntentStageMetrics) -> list:
+def _serialize_json(value: AnalyticsIntentStageMetrics) -> list:
     import capo_lex_models_v2.types.analytics_intent_stage_metric
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.analytics_intent_stage_metric.serialize_json(item)
+            capo_lex_models_v2.types.analytics_intent_stage_metric._serialize_json(item)
         )
     return out

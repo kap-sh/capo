@@ -12,5 +12,5 @@ AssessmentErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AssessmentErrorCode:
+def _deserialize_json(data: str) -> AssessmentErrorCode:
     return cast(AssessmentErrorCode, data)

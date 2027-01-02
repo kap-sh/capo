@@ -21,14 +21,14 @@ class ListStackInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListStackInstancesOutput:
+def _deserialize_query(el: Element) -> ListStackInstancesOutput:
     out: ListStackInstancesOutput = {}  # type: ignore[typeddict-item]
     child_summaries = el.find("Summaries")
     if child_summaries is not None:
         import capo_cloudformation.types.stack_instance_summaries
 
         out["summaries"] = (
-            capo_cloudformation.types.stack_instance_summaries.deserialize_query(
+            capo_cloudformation.types.stack_instance_summaries._deserialize_query(
                 child_summaries
             )
         )

@@ -32,7 +32,7 @@ OrganizationDiscoveryFilters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationDiscoveryFilters) -> dict:
+def _serialize_json(value: OrganizationDiscoveryFilters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OrganizationDiscoveryFilters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: OrganizationDiscoveryFilters) -> dict:
         import capo_apiportal.types.discovery_exclusion_filters
 
         return {
-            "exclusionFilters": capo_apiportal.types.discovery_exclusion_filters.serialize_json(
+            "exclusionFilters": capo_apiportal.types.discovery_exclusion_filters._serialize_json(
                 value["exclusionFilters"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: OrganizationDiscoveryFilters) -> dict:
         import capo_apiportal.types.discovery_inclusion_filters
 
         return {
-            "inclusionFilters": capo_apiportal.types.discovery_inclusion_filters.serialize_json(
+            "inclusionFilters": capo_apiportal.types.discovery_inclusion_filters._serialize_json(
                 value["inclusionFilters"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: OrganizationDiscoveryFilters) -> dict:
         raise SerializationError("OrganizationDiscoveryFilters: no variant present")
 
 
-def deserialize_json(data: dict) -> OrganizationDiscoveryFilters:
+def _deserialize_json(data: dict) -> OrganizationDiscoveryFilters:
     if data.get("exclusionFilters") is not None:
         import capo_apiportal.types.discovery_exclusion_filters
 
         return {
-            "exclusionFilters": capo_apiportal.types.discovery_exclusion_filters.deserialize_json(
+            "exclusionFilters": capo_apiportal.types.discovery_exclusion_filters._deserialize_json(
                 data["exclusionFilters"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> OrganizationDiscoveryFilters:
         import capo_apiportal.types.discovery_inclusion_filters
 
         return {
-            "inclusionFilters": capo_apiportal.types.discovery_inclusion_filters.deserialize_json(
+            "inclusionFilters": capo_apiportal.types.discovery_inclusion_filters._deserialize_json(
                 data["inclusionFilters"]
             )
         }

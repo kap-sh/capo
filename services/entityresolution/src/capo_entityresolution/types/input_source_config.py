@@ -11,21 +11,21 @@ InputSourceConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSourceConfig) -> list:
+def _serialize_json(value: InputSourceConfig) -> list:
     import capo_entityresolution.types.input_source
 
     out: list = []
     for item in value:
-        out.append(capo_entityresolution.types.input_source.serialize_json(item))
+        out.append(capo_entityresolution.types.input_source._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> InputSourceConfig:
+def _deserialize_json(data: list) -> InputSourceConfig:
     import capo_entityresolution.types.input_source
 
     out: InputSourceConfig = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.input_source.deserialize_json(item))
+        out.append(capo_entityresolution.types.input_source._deserialize_json(item))
     return out

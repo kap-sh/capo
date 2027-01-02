@@ -16,7 +16,7 @@ class ScaleOutPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScaleOutPolicy) -> dict:
+def _serialize_json(value: ScaleOutPolicy) -> dict:
     out: dict = {}
     out["cpuUtilizationPercentage"] = value.get("cpu_utilization_percentage", 0)
     return out

@@ -20,6 +20,6 @@ class ListOAuthClientApplicationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOAuthClientApplicationsRequest) -> dict:
+def _serialize_json(value: ListOAuthClientApplicationsRequest) -> dict:
     out: dict = {}
     return out

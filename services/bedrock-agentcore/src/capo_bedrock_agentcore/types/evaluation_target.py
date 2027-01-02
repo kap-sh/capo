@@ -26,7 +26,7 @@ EvaluationTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationTarget) -> dict:
+def _serialize_json(value: EvaluationTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: EvaluationTarget) -> dict:
         import capo_bedrock_agentcore.types.span_ids
 
         return {
-            "spanIds": capo_bedrock_agentcore.types.span_ids.serialize_json(
+            "spanIds": capo_bedrock_agentcore.types.span_ids._serialize_json(
                 value["spanIds"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: EvaluationTarget) -> dict:
         import capo_bedrock_agentcore.types.trace_ids
 
         return {
-            "traceIds": capo_bedrock_agentcore.types.trace_ids.serialize_json(
+            "traceIds": capo_bedrock_agentcore.types.trace_ids._serialize_json(
                 value["traceIds"]
             )
         }

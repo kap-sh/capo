@@ -26,20 +26,20 @@ class CreateWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWebACLRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["MetricName"] = value["metric_name"]
     import capo_waf_regional.types.waf_action
 
-    out["DefaultAction"] = capo_waf_regional.types.waf_action.serialize_aws_json_1_1(
+    out["DefaultAction"] = capo_waf_regional.types.waf_action._serialize_aws_json_1_1(
         value["default_action"]
     )
     out["ChangeToken"] = value["change_token"]
     if "tags" in value:
         import capo_waf_regional.types.tag_list
 
-        out["Tags"] = capo_waf_regional.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_waf_regional.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

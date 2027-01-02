@@ -9,24 +9,24 @@ ListOfChildBlocks: TypeAlias = list["capo_comprehend.types.child_block.ChildBloc
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfChildBlocks:
+def _deserialize_aws_json_1_1(data: list) -> ListOfChildBlocks:
     import capo_comprehend.types.child_block
 
     out: ListOfChildBlocks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.child_block.deserialize_aws_json_1_1(item))
+        out.append(capo_comprehend.types.child_block._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfChildBlocks:
+def _deserialize_cbor(data: list) -> ListOfChildBlocks:
     import capo_comprehend.types.child_block
 
     out: ListOfChildBlocks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.child_block.deserialize_cbor(item))
+        out.append(capo_comprehend.types.child_block._deserialize_cbor(item))
     return out

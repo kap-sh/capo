@@ -26,7 +26,7 @@ UserUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserUnion) -> dict:
+def _serialize_json(value: UserUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UserUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: UserUnion) -> dict:
         raise SerializationError("UserUnion: no variant present")
 
 
-def deserialize_json(data: dict) -> UserUnion:
+def _deserialize_json(data: dict) -> UserUnion:
     if data.get("userArn") is not None:
         return {"userArn": data["userArn"]}
     elif data.get("customEntity") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> UserUnion:
         raise DeserializationError("UserUnion: no recognized variant key")
 
 
-def redact_sensitive(value: UserUnion) -> dict[str, Any]:
+def _redact_sensitive(value: UserUnion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customEntity" in value:
         out["customEntity"] = "*** Sensitive Data Redacted ***"

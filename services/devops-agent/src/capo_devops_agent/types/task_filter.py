@@ -32,38 +32,40 @@ class TaskFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskFilter) -> dict:
+def _serialize_json(value: TaskFilter) -> dict:
     out: dict = {}
     if "created_after" in value:
         import capo_devops_agent.types.back_log_timestamp
 
-        out["createdAfter"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-            value["created_after"]
+        out["createdAfter"] = (
+            capo_devops_agent.types.back_log_timestamp._serialize_json(
+                value["created_after"]
+            )
         )
     if "created_before" in value:
         import capo_devops_agent.types.back_log_timestamp
 
         out["createdBefore"] = (
-            capo_devops_agent.types.back_log_timestamp.serialize_json(
+            capo_devops_agent.types.back_log_timestamp._serialize_json(
                 value["created_before"]
             )
         )
     if "priority" in value:
         import capo_devops_agent.types.priority_list
 
-        out["priority"] = capo_devops_agent.types.priority_list.serialize_json(
+        out["priority"] = capo_devops_agent.types.priority_list._serialize_json(
             value["priority"]
         )
     if "status" in value:
         import capo_devops_agent.types.task_status_list
 
-        out["status"] = capo_devops_agent.types.task_status_list.serialize_json(
+        out["status"] = capo_devops_agent.types.task_status_list._serialize_json(
             value["status"]
         )
     if "task_type" in value:
         import capo_devops_agent.types.task_type_list
 
-        out["taskType"] = capo_devops_agent.types.task_type_list.serialize_json(
+        out["taskType"] = capo_devops_agent.types.task_type_list._serialize_json(
             value["task_type"]
         )
     if "primary_task_id" in value:

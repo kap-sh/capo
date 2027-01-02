@@ -9,13 +9,13 @@ Channels: TypeAlias = list["capo_qconnect.types.channel.Channel"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Channels) -> list:
+def _serialize_json(value: Channels) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Channels:
+def _deserialize_json(data: list) -> Channels:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: Channels) -> list[Any]:
+def _redact_sensitive(value: Channels) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

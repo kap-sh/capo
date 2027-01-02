@@ -11,7 +11,7 @@ TransitGatewayRegistrationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TransitGatewayRegistrationList:
+def _deserialize_json(data: list) -> TransitGatewayRegistrationList:
     import capo_networkmanager.types.transit_gateway_registration
 
     out: TransitGatewayRegistrationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TransitGatewayRegistrationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.transit_gateway_registration.deserialize_json(
+            capo_networkmanager.types.transit_gateway_registration._deserialize_json(
                 item
             )
         )

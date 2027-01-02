@@ -25,7 +25,7 @@ class ConditionBasedCollectionScheme(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConditionBasedCollectionScheme) -> dict:
+def _serialize_aws_json_1_0(value: ConditionBasedCollectionScheme) -> dict:
     out: dict = {}
     out["expression"] = value["expression"]
     if "minimum_trigger_interval_ms" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: ConditionBasedCollectionScheme) -> dict:
         import capo_iotfleetwise.types.trigger_mode
 
         out["triggerMode"] = (
-            capo_iotfleetwise.types.trigger_mode.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.trigger_mode._serialize_aws_json_1_0(
                 value["trigger_mode"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ConditionBasedCollectionScheme) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ConditionBasedCollectionScheme:
+def _deserialize_aws_json_1_0(data: dict) -> ConditionBasedCollectionScheme:
     out: ConditionBasedCollectionScheme = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConditionBasedCollectionScheme:
         import capo_iotfleetwise.types.trigger_mode
 
         out["trigger_mode"] = (
-            capo_iotfleetwise.types.trigger_mode.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.trigger_mode._deserialize_aws_json_1_0(
                 data["triggerMode"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConditionBasedCollectionScheme:
     return out
 
 
-def redact_sensitive(value: ConditionBasedCollectionScheme) -> dict[str, Any]:
+def _redact_sensitive(value: ConditionBasedCollectionScheme) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

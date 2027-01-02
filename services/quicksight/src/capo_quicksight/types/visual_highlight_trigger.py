@@ -10,9 +10,9 @@ VisualHighlightTrigger: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualHighlightTrigger) -> str:
+def _serialize_json(value: VisualHighlightTrigger) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VisualHighlightTrigger:
+def _deserialize_json(data: str) -> VisualHighlightTrigger:
     return cast(VisualHighlightTrigger, data)

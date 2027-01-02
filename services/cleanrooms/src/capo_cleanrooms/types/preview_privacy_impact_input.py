@@ -19,12 +19,12 @@ class PreviewPrivacyImpactInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreviewPrivacyImpactInput) -> dict:
+def _serialize_json(value: PreviewPrivacyImpactInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.preview_privacy_impact_parameters_input
 
     out["parameters"] = (
-        capo_cleanrooms.types.preview_privacy_impact_parameters_input.serialize_json(
+        capo_cleanrooms.types.preview_privacy_impact_parameters_input._serialize_json(
             value["parameters"]
         )
     )

@@ -22,7 +22,7 @@ class ExportReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportReference:
+def _deserialize_aws_json_1_1(data: dict) -> ExportReference:
     out: ExportReference = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:
         out["export_arn"] = data["ExportArn"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportReference:
         import capo_bcm_data_exports.types.export_status
 
         out["export_status"] = (
-            capo_bcm_data_exports.types.export_status.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.export_status._deserialize_aws_json_1_1(
                 data["ExportStatus"]
             )
         )

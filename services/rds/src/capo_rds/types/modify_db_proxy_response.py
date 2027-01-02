@@ -16,11 +16,11 @@ class ModifyDBProxyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDBProxyResponse:
+def _deserialize_query(el: Element) -> ModifyDBProxyResponse:
     out: ModifyDBProxyResponse = {}  # type: ignore[typeddict-item]
     child_db_proxy = el.find("DBProxy")
     if child_db_proxy is not None:
         import capo_rds.types.db_proxy
 
-        out["db_proxy"] = capo_rds.types.db_proxy.deserialize_query(child_db_proxy)
+        out["db_proxy"] = capo_rds.types.db_proxy._deserialize_query(child_db_proxy)
     return out

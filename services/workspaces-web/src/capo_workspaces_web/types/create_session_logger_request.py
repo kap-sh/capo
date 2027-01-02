@@ -36,17 +36,17 @@ class CreateSessionLoggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSessionLoggerRequest) -> dict:
+def _serialize_json(value: CreateSessionLoggerRequest) -> dict:
     out: dict = {}
     import capo_workspaces_web.types.event_filter
 
-    out["eventFilter"] = capo_workspaces_web.types.event_filter.serialize_json(
+    out["eventFilter"] = capo_workspaces_web.types.event_filter._serialize_json(
         value["event_filter"]
     )
     import capo_workspaces_web.types.log_configuration
 
     out["logConfiguration"] = (
-        capo_workspaces_web.types.log_configuration.serialize_json(
+        capo_workspaces_web.types.log_configuration._serialize_json(
             value["log_configuration"]
         )
     )
@@ -58,26 +58,26 @@ def serialize_json(value: CreateSessionLoggerRequest) -> dict:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
+            capo_workspaces_web.types.encryption_context_map._serialize_json(
                 value["additional_encryption_context"]
             )
         )
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateSessionLoggerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSessionLoggerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "log_configuration" in value:
         import capo_workspaces_web.types.log_configuration
 
         out["log_configuration"] = (
-            capo_workspaces_web.types.log_configuration.redact_sensitive(
+            capo_workspaces_web.types.log_configuration._redact_sensitive(
                 value["log_configuration"]
             )
         )
@@ -86,5 +86,7 @@ def redact_sensitive(value: CreateSessionLoggerRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     return out

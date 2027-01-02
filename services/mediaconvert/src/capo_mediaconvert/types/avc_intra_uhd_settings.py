@@ -16,26 +16,26 @@ class AvcIntraUhdSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraUhdSettings) -> dict:
+def _serialize_json(value: AvcIntraUhdSettings) -> dict:
     out: dict = {}
     if "quality_tuning_level" in value:
         import capo_mediaconvert.types.avc_intra_uhd_quality_tuning_level
 
         out["qualityTuningLevel"] = (
-            capo_mediaconvert.types.avc_intra_uhd_quality_tuning_level.serialize_json(
+            capo_mediaconvert.types.avc_intra_uhd_quality_tuning_level._serialize_json(
                 value["quality_tuning_level"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AvcIntraUhdSettings:
+def _deserialize_json(data: dict) -> AvcIntraUhdSettings:
     out: AvcIntraUhdSettings = {}  # type: ignore[typeddict-item]
     if data.get("qualityTuningLevel") is not None:
         import capo_mediaconvert.types.avc_intra_uhd_quality_tuning_level
 
         out["quality_tuning_level"] = (
-            capo_mediaconvert.types.avc_intra_uhd_quality_tuning_level.deserialize_json(
+            capo_mediaconvert.types.avc_intra_uhd_quality_tuning_level._deserialize_json(
                 data["qualityTuningLevel"]
             )
         )

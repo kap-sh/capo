@@ -38,13 +38,13 @@ class CreateContainerServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateContainerServiceRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     import capo_lightsail.types.container_service_power_name
 
     out["power"] = (
-        capo_lightsail.types.container_service_power_name.serialize_aws_json_1_1(
+        capo_lightsail.types.container_service_power_name._serialize_aws_json_1_1(
             value["power"]
         )
     )
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: CreateContainerServiceRequest) -> dict:
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "public_domain_names" in value:
         import capo_lightsail.types.container_service_public_domains
 
         out["publicDomainNames"] = (
-            capo_lightsail.types.container_service_public_domains.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_public_domains._serialize_aws_json_1_1(
                 value["public_domain_names"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CreateContainerServiceRequest) -> dict:
         import capo_lightsail.types.container_service_deployment_request
 
         out["deployment"] = (
-            capo_lightsail.types.container_service_deployment_request.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_deployment_request._serialize_aws_json_1_1(
                 value["deployment"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateContainerServiceRequest) -> dict:
         import capo_lightsail.types.private_registry_access_request
 
         out["privateRegistryAccess"] = (
-            capo_lightsail.types.private_registry_access_request.serialize_aws_json_1_1(
+            capo_lightsail.types.private_registry_access_request._serialize_aws_json_1_1(
                 value["private_registry_access"]
             )
         )

@@ -21,7 +21,7 @@ class ListCodeReviewJobsForCodeReviewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeReviewJobsForCodeReviewInput) -> dict:
+def _serialize_json(value: ListCodeReviewJobsForCodeReviewInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

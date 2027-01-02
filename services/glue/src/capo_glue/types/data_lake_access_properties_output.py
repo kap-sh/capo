@@ -31,7 +31,7 @@ class DataLakeAccessPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataLakeAccessPropertiesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DataLakeAccessPropertiesOutput:
     out: DataLakeAccessPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataLakeAccess") is not None:
         out["data_lake_access"] = data["DataLakeAccess"]

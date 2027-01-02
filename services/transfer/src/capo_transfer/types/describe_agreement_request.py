@@ -17,7 +17,7 @@ class DescribeAgreementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAgreementRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAgreementRequest) -> dict:
     out: dict = {}
     out["AgreementId"] = value["agreement_id"]
     out["ServerId"] = value["server_id"]

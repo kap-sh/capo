@@ -21,7 +21,7 @@ GuardrailChecksContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksContentBlock) -> dict:
+def _serialize_json(value: GuardrailChecksContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GuardrailChecksContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: GuardrailChecksContentBlock) -> dict:
         raise SerializationError("GuardrailChecksContentBlock: no variant present")
 
 
-def redact_sensitive(value: GuardrailChecksContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailChecksContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

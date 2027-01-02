@@ -19,13 +19,13 @@ class ListLicenseConversionTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLicenseConversionTasksResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLicenseConversionTasksResponse:
     out: ListLicenseConversionTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConversionTasks") is not None:
         import capo_license_manager.types.license_conversion_tasks
 
         out["license_conversion_tasks"] = (
-            capo_license_manager.types.license_conversion_tasks.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_conversion_tasks._deserialize_aws_json_1_1(
                 data["LicenseConversionTasks"]
             )
         )

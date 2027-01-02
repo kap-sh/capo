@@ -28,14 +28,14 @@ class ListInvestigationRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvestigationRecordsRequest) -> dict:
+def _serialize_json(value: ListInvestigationRecordsRequest) -> dict:
     out: dict = {}
     if "investigation_id" in value:
         out["investigationId"] = value["investigation_id"]
     if "record_types" in value:
         import capo_guardduty.types.record_types
 
-        out["recordTypes"] = capo_guardduty.types.record_types.serialize_json(
+        out["recordTypes"] = capo_guardduty.types.record_types._serialize_json(
             value["record_types"]
         )
     if "max_results" in value:

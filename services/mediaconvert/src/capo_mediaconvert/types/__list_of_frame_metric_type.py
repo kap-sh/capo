@@ -11,21 +11,21 @@ __listOfFrameMetricType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfFrameMetricType) -> list:
+def _serialize_json(value: __listOfFrameMetricType) -> list:
     import capo_mediaconvert.types.frame_metric_type
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.frame_metric_type.serialize_json(item))
+        out.append(capo_mediaconvert.types.frame_metric_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfFrameMetricType:
+def _deserialize_json(data: list) -> __listOfFrameMetricType:
     import capo_mediaconvert.types.frame_metric_type
 
     out: __listOfFrameMetricType = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.frame_metric_type.deserialize_json(item))
+        out.append(capo_mediaconvert.types.frame_metric_type._deserialize_json(item))
     return out

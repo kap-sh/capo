@@ -15,7 +15,7 @@ class TransformationJobProgressReport(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TransformationJobProgressReport:
+def _deserialize_aws_json_1_0(data: dict) -> TransformationJobProgressReport:
     out: TransformationJobProgressReport = {}  # type: ignore[typeddict-item]
     if data.get("TotalFilesScanned") is not None:
         out["total_files_scanned"] = data["TotalFilesScanned"]

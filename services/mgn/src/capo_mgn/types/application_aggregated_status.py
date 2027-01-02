@@ -29,7 +29,7 @@ class ApplicationAggregatedStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationAggregatedStatus:
+def _deserialize_json(data: dict) -> ApplicationAggregatedStatus:
     out: ApplicationAggregatedStatus = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdateDateTime") is not None:
         out["last_update_date_time"] = data["lastUpdateDateTime"]

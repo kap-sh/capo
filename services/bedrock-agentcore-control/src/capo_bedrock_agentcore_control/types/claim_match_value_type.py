@@ -33,7 +33,7 @@ ClaimMatchValueType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClaimMatchValueType) -> dict:
+def _serialize_json(value: ClaimMatchValueType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ClaimMatchValueType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_json(value: ClaimMatchValueType) -> dict:
         import capo_bedrock_agentcore_control.types.match_value_string_list
 
         return {
-            "matchValueStringList": capo_bedrock_agentcore_control.types.match_value_string_list.serialize_json(
+            "matchValueStringList": capo_bedrock_agentcore_control.types.match_value_string_list._serialize_json(
                 value["matchValueStringList"]
             )
         }
@@ -52,14 +52,14 @@ def serialize_json(value: ClaimMatchValueType) -> dict:
         raise SerializationError("ClaimMatchValueType: no variant present")
 
 
-def deserialize_json(data: dict) -> ClaimMatchValueType:
+def _deserialize_json(data: dict) -> ClaimMatchValueType:
     if data.get("matchValueString") is not None:
         return {"matchValueString": data["matchValueString"]}
     elif data.get("matchValueStringList") is not None:
         import capo_bedrock_agentcore_control.types.match_value_string_list
 
         return {
-            "matchValueStringList": capo_bedrock_agentcore_control.types.match_value_string_list.deserialize_json(
+            "matchValueStringList": capo_bedrock_agentcore_control.types.match_value_string_list._deserialize_json(
                 data["matchValueStringList"]
             )
         }

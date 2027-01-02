@@ -20,13 +20,13 @@ class GitBranchFilterCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitBranchFilterCriteria) -> dict:
+def _serialize_aws_json_1_1(value: GitBranchFilterCriteria) -> dict:
     out: dict = {}
     if "includes" in value:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["includes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_pattern_list._serialize_aws_json_1_1(
                 value["includes"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: GitBranchFilterCriteria) -> dict:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["excludes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_pattern_list._serialize_aws_json_1_1(
                 value["excludes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitBranchFilterCriteria:
+def _deserialize_aws_json_1_1(data: dict) -> GitBranchFilterCriteria:
     out: GitBranchFilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("includes") is not None:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["includes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_pattern_list._deserialize_aws_json_1_1(
                 data["includes"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitBranchFilterCriteria:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["excludes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_pattern_list._deserialize_aws_json_1_1(
                 data["excludes"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_1(data: dict) -> GitBranchFilterCriteria:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitBranchFilterCriteria) -> dict:
+def _serialize_cbor(value: GitBranchFilterCriteria) -> dict:
     out: dict = {}
     if "includes" in value:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["includes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.serialize_cbor(
+            capo_codepipeline.types.git_branch_pattern_list._serialize_cbor(
                 value["includes"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_cbor(value: GitBranchFilterCriteria) -> dict:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["excludes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.serialize_cbor(
+            capo_codepipeline.types.git_branch_pattern_list._serialize_cbor(
                 value["excludes"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GitBranchFilterCriteria:
+def _deserialize_cbor(data: dict) -> GitBranchFilterCriteria:
     out: GitBranchFilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("includes") is not None:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["includes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.deserialize_cbor(
+            capo_codepipeline.types.git_branch_pattern_list._deserialize_cbor(
                 data["includes"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> GitBranchFilterCriteria:
         import capo_codepipeline.types.git_branch_pattern_list
 
         out["excludes"] = (
-            capo_codepipeline.types.git_branch_pattern_list.deserialize_cbor(
+            capo_codepipeline.types.git_branch_pattern_list._deserialize_cbor(
                 data["excludes"]
             )
         )

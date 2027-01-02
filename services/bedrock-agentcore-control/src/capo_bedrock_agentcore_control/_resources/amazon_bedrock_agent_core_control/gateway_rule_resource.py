@@ -107,7 +107,7 @@ class GatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_rule_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_rule_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_rule_request._redact_sensitive(
                 input_
             )
 
@@ -116,11 +116,11 @@ class GatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGatewayRule",
@@ -186,7 +186,7 @@ class GatewayRuleResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGatewayRule")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_rule_request.DeleteGatewayRuleRequest = {
@@ -243,11 +243,11 @@ class GatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGatewayRule", redact_output=_redact_output),
         )
@@ -311,11 +311,11 @@ class GatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateway_rules_response
 
-            return capo_bedrock_agentcore_control.types.list_gateway_rules_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateway_rules_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGatewayRules", redact_output=_redact_output),
         )
@@ -393,7 +393,7 @@ class GatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_rule_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_rule_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_rule_request._redact_sensitive(
                 input_
             )
 
@@ -402,11 +402,11 @@ class GatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGatewayRule",
@@ -498,7 +498,7 @@ class AsyncGatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_rule_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_rule_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_rule_request._redact_sensitive(
                 input_
             )
 
@@ -507,11 +507,11 @@ class AsyncGatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGatewayRule",
@@ -578,7 +578,7 @@ class AsyncGatewayRuleResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGatewayRule")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_rule_request.DeleteGatewayRuleRequest = {
@@ -636,11 +636,11 @@ class AsyncGatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGatewayRule", redact_output=_redact_output),
         )
@@ -705,11 +705,11 @@ class AsyncGatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateway_rules_response
 
-            return capo_bedrock_agentcore_control.types.list_gateway_rules_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateway_rules_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGatewayRules", redact_output=_redact_output),
         )
@@ -788,7 +788,7 @@ class AsyncGatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_rule_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_rule_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_rule_request._redact_sensitive(
                 input_
             )
 
@@ -797,11 +797,11 @@ class AsyncGatewayRuleResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGatewayRule",

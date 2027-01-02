@@ -25,7 +25,7 @@ class SpecializationCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpecializationCategory:
+def _deserialize_json(data: dict) -> SpecializationCategory:
     out: SpecializationCategory = {}  # type: ignore[typeddict-item]
     if data.get("specializationCategoryId") is not None:
         out["specialization_category_id"] = data["specializationCategoryId"]

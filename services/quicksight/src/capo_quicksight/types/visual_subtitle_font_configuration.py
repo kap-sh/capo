@@ -23,13 +23,13 @@ class VisualSubtitleFontConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualSubtitleFontConfiguration) -> dict:
+def _serialize_json(value: VisualSubtitleFontConfiguration) -> dict:
     out: dict = {}
     if "font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["FontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["font_configuration"]
             )
         )
@@ -37,26 +37,26 @@ def serialize_json(value: VisualSubtitleFontConfiguration) -> dict:
         import capo_quicksight.types.horizontal_text_alignment
 
         out["TextAlignment"] = (
-            capo_quicksight.types.horizontal_text_alignment.serialize_json(
+            capo_quicksight.types.horizontal_text_alignment._serialize_json(
                 value["text_alignment"]
             )
         )
     if "text_transform" in value:
         import capo_quicksight.types.text_transform
 
-        out["TextTransform"] = capo_quicksight.types.text_transform.serialize_json(
+        out["TextTransform"] = capo_quicksight.types.text_transform._serialize_json(
             value["text_transform"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualSubtitleFontConfiguration:
+def _deserialize_json(data: dict) -> VisualSubtitleFontConfiguration:
     out: VisualSubtitleFontConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FontConfiguration") is not None:
         import capo_quicksight.types.font_configuration
 
         out["font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["FontConfiguration"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> VisualSubtitleFontConfiguration:
         import capo_quicksight.types.horizontal_text_alignment
 
         out["text_alignment"] = (
-            capo_quicksight.types.horizontal_text_alignment.deserialize_json(
+            capo_quicksight.types.horizontal_text_alignment._deserialize_json(
                 data["TextAlignment"]
             )
         )
     if data.get("TextTransform") is not None:
         import capo_quicksight.types.text_transform
 
-        out["text_transform"] = capo_quicksight.types.text_transform.deserialize_json(
+        out["text_transform"] = capo_quicksight.types.text_transform._deserialize_json(
             data["TextTransform"]
         )
     return out

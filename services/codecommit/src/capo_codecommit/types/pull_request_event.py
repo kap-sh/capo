@@ -60,21 +60,21 @@ class PullRequestEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
     out: PullRequestEvent = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestId") is not None:
         out["pull_request_id"] = data["pullRequestId"]
     if data.get("eventDate") is not None:
         import capo_codecommit.types.event_date
 
-        out["event_date"] = capo_codecommit.types.event_date.deserialize_aws_json_1_1(
+        out["event_date"] = capo_codecommit.types.event_date._deserialize_aws_json_1_1(
             data["eventDate"]
         )
     if data.get("pullRequestEventType") is not None:
         import capo_codecommit.types.pull_request_event_type
 
         out["pull_request_event_type"] = (
-            capo_codecommit.types.pull_request_event_type.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_event_type._deserialize_aws_json_1_1(
                 data["pullRequestEventType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.pull_request_created_event_metadata
 
         out["pull_request_created_event_metadata"] = (
-            capo_codecommit.types.pull_request_created_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_created_event_metadata._deserialize_aws_json_1_1(
                 data["pullRequestCreatedEventMetadata"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.pull_request_status_changed_event_metadata
 
         out["pull_request_status_changed_event_metadata"] = (
-            capo_codecommit.types.pull_request_status_changed_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_status_changed_event_metadata._deserialize_aws_json_1_1(
                 data["pullRequestStatusChangedEventMetadata"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.pull_request_source_reference_updated_event_metadata
 
         out["pull_request_source_reference_updated_event_metadata"] = (
-            capo_codecommit.types.pull_request_source_reference_updated_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_source_reference_updated_event_metadata._deserialize_aws_json_1_1(
                 data["pullRequestSourceReferenceUpdatedEventMetadata"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.pull_request_merged_state_changed_event_metadata
 
         out["pull_request_merged_state_changed_event_metadata"] = (
-            capo_codecommit.types.pull_request_merged_state_changed_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_merged_state_changed_event_metadata._deserialize_aws_json_1_1(
                 data["pullRequestMergedStateChangedEventMetadata"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.approval_rule_event_metadata
 
         out["approval_rule_event_metadata"] = (
-            capo_codecommit.types.approval_rule_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rule_event_metadata._deserialize_aws_json_1_1(
                 data["approvalRuleEventMetadata"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.approval_state_changed_event_metadata
 
         out["approval_state_changed_event_metadata"] = (
-            capo_codecommit.types.approval_state_changed_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_state_changed_event_metadata._deserialize_aws_json_1_1(
                 data["approvalStateChangedEventMetadata"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestEvent:
         import capo_codecommit.types.approval_rule_overridden_event_metadata
 
         out["approval_rule_overridden_event_metadata"] = (
-            capo_codecommit.types.approval_rule_overridden_event_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rule_overridden_event_metadata._deserialize_aws_json_1_1(
                 data["approvalRuleOverriddenEventMetadata"]
             )
         )

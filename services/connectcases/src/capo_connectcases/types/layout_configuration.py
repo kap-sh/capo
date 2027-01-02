@@ -17,7 +17,7 @@ class LayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutConfiguration) -> dict:
+def _serialize_json(value: LayoutConfiguration) -> dict:
     out: dict = {}
     if "default_layout" in value:
         out["defaultLayout"] = value["default_layout"]
@@ -26,7 +26,7 @@ def serialize_json(value: LayoutConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LayoutConfiguration:
+def _deserialize_json(data: dict) -> LayoutConfiguration:
     out: LayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("defaultLayout") is not None:
         out["default_layout"] = data["defaultLayout"]

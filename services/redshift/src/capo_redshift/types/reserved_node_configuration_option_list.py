@@ -13,20 +13,20 @@ ReservedNodeConfigurationOptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNodeConfigurationOptionList:
+def _deserialize_query(el: Element) -> ReservedNodeConfigurationOptionList:
     import capo_redshift.types.reserved_node_configuration_option
 
     out: ReservedNodeConfigurationOptionList = []
     for child in el.findall("ReservedNodeConfigurationOption"):
         out.append(
-            capo_redshift.types.reserved_node_configuration_option.deserialize_query(
+            capo_redshift.types.reserved_node_configuration_option._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ReservedNodeConfigurationOptionList:
     import capo_redshift.types.reserved_node_configuration_option
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: ReservedNodeConfigurationOptionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.reserved_node_configuration_option.deserialize_query(
+            capo_redshift.types.reserved_node_configuration_option._deserialize_query(
                 child
             )
         )

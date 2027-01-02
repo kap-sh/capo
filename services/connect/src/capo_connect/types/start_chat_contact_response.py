@@ -35,7 +35,7 @@ class StartChatContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartChatContactResponse:
+def _deserialize_json(data: dict) -> StartChatContactResponse:
     out: StartChatContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> StartChatContactResponse:
         import capo_connect.types.connection_credentials
 
         out["connection_credentials"] = (
-            capo_connect.types.connection_credentials.deserialize_json(
+            capo_connect.types.connection_credentials._deserialize_json(
                 data["ConnectionCredentials"]
             )
         )
     if data.get("Websocket") is not None:
         import capo_connect.types.websocket
 
-        out["websocket"] = capo_connect.types.websocket.deserialize_json(
+        out["websocket"] = capo_connect.types.websocket._deserialize_json(
             data["Websocket"]
         )
     if data.get("StreamingId") is not None:

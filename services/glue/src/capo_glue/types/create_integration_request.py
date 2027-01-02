@@ -42,7 +42,7 @@ class CreateIntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIntegrationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateIntegrationRequest) -> dict:
     out: dict = {}
     out["IntegrationName"] = value["integration_name"]
     out["SourceArn"] = value["source_arn"]
@@ -57,21 +57,21 @@ def serialize_aws_json_1_1(value: CreateIntegrationRequest) -> dict:
         import capo_glue.types.integration_additional_encryption_context_map
 
         out["AdditionalEncryptionContext"] = (
-            capo_glue.types.integration_additional_encryption_context_map.serialize_aws_json_1_1(
+            capo_glue.types.integration_additional_encryption_context_map._serialize_aws_json_1_1(
                 value["additional_encryption_context"]
             )
         )
     if "tags" in value:
         import capo_glue.types.integration_tags_list
 
-        out["Tags"] = capo_glue.types.integration_tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_glue.types.integration_tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "integration_config" in value:
         import capo_glue.types.integration_config
 
         out["IntegrationConfig"] = (
-            capo_glue.types.integration_config.serialize_aws_json_1_1(
+            capo_glue.types.integration_config._serialize_aws_json_1_1(
                 value["integration_config"]
             )
         )

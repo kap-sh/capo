@@ -20,7 +20,7 @@ class CookieSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CookieSpecification) -> dict:
+def _serialize_json(value: CookieSpecification) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     if "name" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: CookieSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CookieSpecification:
+def _deserialize_json(data: dict) -> CookieSpecification:
     out: CookieSpecification = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:
         out["domain"] = data["domain"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CookieSpecification:
     return out
 
 
-def redact_sensitive(value: CookieSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: CookieSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "domain" in value:
         out["domain"] = "*** Sensitive Data Redacted ***"

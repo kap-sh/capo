@@ -19,7 +19,7 @@ class EventsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventsMessage:
+def _deserialize_query(el: Element) -> EventsMessage:
     out: EventsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> EventsMessage:
     if child_events is not None:
         import capo_elasticache.types.event_list
 
-        out["events"] = capo_elasticache.types.event_list.deserialize_query(
+        out["events"] = capo_elasticache.types.event_list._deserialize_query(
             child_events
         )
     return out

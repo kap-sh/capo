@@ -22,36 +22,36 @@ class HierarchyGroups(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HierarchyGroups:
+def _deserialize_json(data: dict) -> HierarchyGroups:
     out: HierarchyGroups = {}  # type: ignore[typeddict-item]
     if data.get("Level1") is not None:
         import capo_connect.types.agent_hierarchy_group
 
-        out["level1"] = capo_connect.types.agent_hierarchy_group.deserialize_json(
+        out["level1"] = capo_connect.types.agent_hierarchy_group._deserialize_json(
             data["Level1"]
         )
     if data.get("Level2") is not None:
         import capo_connect.types.agent_hierarchy_group
 
-        out["level2"] = capo_connect.types.agent_hierarchy_group.deserialize_json(
+        out["level2"] = capo_connect.types.agent_hierarchy_group._deserialize_json(
             data["Level2"]
         )
     if data.get("Level3") is not None:
         import capo_connect.types.agent_hierarchy_group
 
-        out["level3"] = capo_connect.types.agent_hierarchy_group.deserialize_json(
+        out["level3"] = capo_connect.types.agent_hierarchy_group._deserialize_json(
             data["Level3"]
         )
     if data.get("Level4") is not None:
         import capo_connect.types.agent_hierarchy_group
 
-        out["level4"] = capo_connect.types.agent_hierarchy_group.deserialize_json(
+        out["level4"] = capo_connect.types.agent_hierarchy_group._deserialize_json(
             data["Level4"]
         )
     if data.get("Level5") is not None:
         import capo_connect.types.agent_hierarchy_group
 
-        out["level5"] = capo_connect.types.agent_hierarchy_group.deserialize_json(
+        out["level5"] = capo_connect.types.agent_hierarchy_group._deserialize_json(
             data["Level5"]
         )
     return out

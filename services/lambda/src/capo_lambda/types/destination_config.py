@@ -17,35 +17,35 @@ class DestinationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfig) -> dict:
+def _serialize_json(value: DestinationConfig) -> dict:
     out: dict = {}
     if "on_success" in value:
         import capo_lambda.types.on_success
 
-        out["OnSuccess"] = capo_lambda.types.on_success.serialize_json(
+        out["OnSuccess"] = capo_lambda.types.on_success._serialize_json(
             value["on_success"]
         )
     if "on_failure" in value:
         import capo_lambda.types.on_failure
 
-        out["OnFailure"] = capo_lambda.types.on_failure.serialize_json(
+        out["OnFailure"] = capo_lambda.types.on_failure._serialize_json(
             value["on_failure"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationConfig:
+def _deserialize_json(data: dict) -> DestinationConfig:
     out: DestinationConfig = {}  # type: ignore[typeddict-item]
     if data.get("OnSuccess") is not None:
         import capo_lambda.types.on_success
 
-        out["on_success"] = capo_lambda.types.on_success.deserialize_json(
+        out["on_success"] = capo_lambda.types.on_success._deserialize_json(
             data["OnSuccess"]
         )
     if data.get("OnFailure") is not None:
         import capo_lambda.types.on_failure
 
-        out["on_failure"] = capo_lambda.types.on_failure.deserialize_json(
+        out["on_failure"] = capo_lambda.types.on_failure._deserialize_json(
             data["OnFailure"]
         )
     return out

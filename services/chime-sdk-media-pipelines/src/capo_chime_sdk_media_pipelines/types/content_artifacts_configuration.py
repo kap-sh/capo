@@ -19,31 +19,31 @@ class ContentArtifactsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentArtifactsConfiguration) -> dict:
+def _serialize_json(value: ContentArtifactsConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.artifacts_state
 
-    out["State"] = capo_chime_sdk_media_pipelines.types.artifacts_state.serialize_json(
+    out["State"] = capo_chime_sdk_media_pipelines.types.artifacts_state._serialize_json(
         value["state"]
     )
     if "mux_type" in value:
         import capo_chime_sdk_media_pipelines.types.content_mux_type
 
         out["MuxType"] = (
-            capo_chime_sdk_media_pipelines.types.content_mux_type.serialize_json(
+            capo_chime_sdk_media_pipelines.types.content_mux_type._serialize_json(
                 value["mux_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContentArtifactsConfiguration:
+def _deserialize_json(data: dict) -> ContentArtifactsConfiguration:
     out: ContentArtifactsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_chime_sdk_media_pipelines.types.artifacts_state
 
         out["state"] = (
-            capo_chime_sdk_media_pipelines.types.artifacts_state.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.artifacts_state._deserialize_json(
                 data["State"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ContentArtifactsConfiguration:
         import capo_chime_sdk_media_pipelines.types.content_mux_type
 
         out["mux_type"] = (
-            capo_chime_sdk_media_pipelines.types.content_mux_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.content_mux_type._deserialize_json(
                 data["MuxType"]
             )
         )

@@ -34,7 +34,7 @@ class ServiceView(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceView:
+def _deserialize_json(data: dict) -> ServiceView:
     out: ServiceView = {}  # type: ignore[typeddict-item]
     if data.get("ServiceViewArn") is not None:
         out["service_view_arn"] = data["ServiceViewArn"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> ServiceView:
     if data.get("Filters") is not None:
         import capo_resource_explorer_2.types.search_filter
 
-        out["filters"] = capo_resource_explorer_2.types.search_filter.deserialize_json(
+        out["filters"] = capo_resource_explorer_2.types.search_filter._deserialize_json(
             data["Filters"]
         )
     if data.get("IncludedProperties") is not None:
         import capo_resource_explorer_2.types.included_property_list
 
         out["included_properties"] = (
-            capo_resource_explorer_2.types.included_property_list.deserialize_json(
+            capo_resource_explorer_2.types.included_property_list._deserialize_json(
                 data["IncludedProperties"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> ServiceView:
         import capo_resource_explorer_2.types.service_linked_recorder_info
 
         out["service_linked_recorder"] = (
-            capo_resource_explorer_2.types.service_linked_recorder_info.deserialize_json(
+            capo_resource_explorer_2.types.service_linked_recorder_info._deserialize_json(
                 data["ServiceLinkedRecorder"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ServiceView) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceView) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         out["filters"] = "*** Sensitive Data Redacted ***"

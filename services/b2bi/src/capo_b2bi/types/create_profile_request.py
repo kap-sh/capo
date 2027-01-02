@@ -31,7 +31,7 @@ class CreateProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "email" in value:
@@ -40,17 +40,17 @@ def serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
     out["businessName"] = value["business_name"]
     import capo_b2bi.types.logging
 
-    out["logging"] = capo_b2bi.types.logging.serialize_aws_json_1_0(value["logging"])
+    out["logging"] = capo_b2bi.types.logging._serialize_aws_json_1_0(value["logging"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_b2bi.types.tag_list
 
-        out["tags"] = capo_b2bi.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_b2bi.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

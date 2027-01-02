@@ -19,13 +19,13 @@ class ListDatastoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatastoresResponse:
+def _deserialize_json(data: dict) -> ListDatastoresResponse:
     out: ListDatastoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreSummaries") is not None:
         import capo_medical_imaging.types.datastore_summaries
 
         out["datastore_summaries"] = (
-            capo_medical_imaging.types.datastore_summaries.deserialize_json(
+            capo_medical_imaging.types.datastore_summaries._deserialize_json(
                 data["datastoreSummaries"]
             )
         )

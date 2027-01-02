@@ -8,19 +8,19 @@ AnalyticsS3ExportFileFormat: TypeAlias = Literal["CSV",]
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: AnalyticsS3ExportFileFormat) -> str:
+def _to_xml_text(value: AnalyticsS3ExportFileFormat) -> str:
     return value
 
 
-def from_xml_text(text: str) -> AnalyticsS3ExportFileFormat:
+def _from_xml_text(text: str) -> AnalyticsS3ExportFileFormat:
     return cast(AnalyticsS3ExportFileFormat, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: AnalyticsS3ExportFileFormat, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> AnalyticsS3ExportFileFormat:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> AnalyticsS3ExportFileFormat:
+    return _from_xml_text(el.text or "")

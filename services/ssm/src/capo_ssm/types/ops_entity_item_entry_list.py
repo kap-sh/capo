@@ -11,12 +11,12 @@ OpsEntityItemEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OpsEntityItemEntryList:
+def _deserialize_aws_json_1_1(data: list) -> OpsEntityItemEntryList:
     import capo_ssm.types.ops_entity_item_entry
 
     out: OpsEntityItemEntryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.ops_entity_item_entry.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.ops_entity_item_entry._deserialize_aws_json_1_1(item))
     return out

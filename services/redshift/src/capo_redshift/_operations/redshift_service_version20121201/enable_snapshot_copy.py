@@ -45,47 +45,47 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CopyToRegionDisabledFault":
-            raise capo_redshift.errors.copy_to_region_disabled_fault.CopyToRegionDisabledFault.from_query(
+            raise capo_redshift.errors.copy_to_region_disabled_fault.CopyToRegionDisabledFault._from_query(
                 error_el, message, response=response
             )
         case "DependentServiceRequestThrottlingFault":
-            raise capo_redshift.errors.dependent_service_request_throttling_fault.DependentServiceRequestThrottlingFault.from_query(
+            raise capo_redshift.errors.dependent_service_request_throttling_fault.DependentServiceRequestThrottlingFault._from_query(
                 error_el, message, response=response
             )
         case "IncompatibleOrderableOptions":
-            raise capo_redshift.errors.incompatible_orderable_options.IncompatibleOrderableOptions.from_query(
+            raise capo_redshift.errors.incompatible_orderable_options.IncompatibleOrderableOptions._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidRetentionPeriodFault":
-            raise capo_redshift.errors.invalid_retention_period_fault.InvalidRetentionPeriodFault.from_query(
+            raise capo_redshift.errors.invalid_retention_period_fault.InvalidRetentionPeriodFault._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededFault":
-            raise capo_redshift.errors.limit_exceeded_fault.LimitExceededFault.from_query(
+            raise capo_redshift.errors.limit_exceeded_fault.LimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotCopyAlreadyEnabledFault":
-            raise capo_redshift.errors.snapshot_copy_already_enabled_fault.SnapshotCopyAlreadyEnabledFault.from_query(
+            raise capo_redshift.errors.snapshot_copy_already_enabled_fault.SnapshotCopyAlreadyEnabledFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotCopyGrantNotFoundFault":
-            raise capo_redshift.errors.snapshot_copy_grant_not_found_fault.SnapshotCopyGrantNotFoundFault.from_query(
+            raise capo_redshift.errors.snapshot_copy_grant_not_found_fault.SnapshotCopyGrantNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnauthorizedOperation":
-            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation.from_query(
+            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation._from_query(
                 error_el, message, response=response
             )
         case "UnknownSnapshotCopyRegionFault":
-            raise capo_redshift.errors.unknown_snapshot_copy_region_fault.UnknownSnapshotCopyRegionFault.from_query(
+            raise capo_redshift.errors.unknown_snapshot_copy_region_fault.UnknownSnapshotCopyRegionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -98,7 +98,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("EnableSnapshotCopyResult")
     out: capo_redshift.types.enable_snapshot_copy_result.EnableSnapshotCopyResult = (
-        capo_redshift.types.enable_snapshot_copy_result.deserialize_query(
+        capo_redshift.types.enable_snapshot_copy_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -111,7 +111,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("EnableSnapshotCopyResult")
     out: capo_redshift.types.enable_snapshot_copy_result.EnableSnapshotCopyResult = (
-        capo_redshift.types.enable_snapshot_copy_result.deserialize_query(
+        capo_redshift.types.enable_snapshot_copy_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -164,7 +164,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "EnableSnapshotCopy"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.enable_snapshot_copy_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.enable_snapshot_copy_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

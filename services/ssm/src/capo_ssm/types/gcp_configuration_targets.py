@@ -21,7 +21,7 @@ GcpConfigurationTargets: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GcpConfigurationTargets) -> dict:
+def _serialize_aws_json_1_1(value: GcpConfigurationTargets) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GcpConfigurationTargets: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: GcpConfigurationTargets) -> dict:
         import capo_ssm.types.gcp_project_list
 
         return {
-            "Projects": capo_ssm.types.gcp_project_list.serialize_aws_json_1_1(
+            "Projects": capo_ssm.types.gcp_project_list._serialize_aws_json_1_1(
                 value["Projects"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: GcpConfigurationTargets) -> dict:
         raise SerializationError("GcpConfigurationTargets: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> GcpConfigurationTargets:
+def _deserialize_aws_json_1_1(data: dict) -> GcpConfigurationTargets:
     if data.get("Projects") is not None:
         import capo_ssm.types.gcp_project_list
 
         return {
-            "Projects": capo_ssm.types.gcp_project_list.deserialize_aws_json_1_1(
+            "Projects": capo_ssm.types.gcp_project_list._deserialize_aws_json_1_1(
                 data["Projects"]
             )
         }

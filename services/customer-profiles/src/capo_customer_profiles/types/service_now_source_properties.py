@@ -14,7 +14,7 @@ class ServiceNowSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowSourceProperties) -> dict:
+def _serialize_json(value: ServiceNowSourceProperties) -> dict:
     out: dict = {}
     out["Object"] = value["object"]
     return out

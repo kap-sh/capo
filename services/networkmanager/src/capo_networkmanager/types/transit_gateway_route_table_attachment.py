@@ -21,12 +21,12 @@ class TransitGatewayRouteTableAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransitGatewayRouteTableAttachment:
+def _deserialize_json(data: dict) -> TransitGatewayRouteTableAttachment:
     out: TransitGatewayRouteTableAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:
         import capo_networkmanager.types.attachment
 
-        out["attachment"] = capo_networkmanager.types.attachment.deserialize_json(
+        out["attachment"] = capo_networkmanager.types.attachment._deserialize_json(
             data["Attachment"]
         )
     if data.get("PeeringId") is not None:

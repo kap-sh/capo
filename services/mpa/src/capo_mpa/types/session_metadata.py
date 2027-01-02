@@ -12,7 +12,7 @@ SessionMetadata: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionMetadata:
+def _deserialize_json(data: dict) -> SessionMetadata:
     out: SessionMetadata = {}
     for key, value in data.items():
         if value is None:

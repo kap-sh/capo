@@ -19,25 +19,25 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bedrock_agentcore_control.types.filter_operator
 
     out["operator"] = (
-        capo_bedrock_agentcore_control.types.filter_operator.serialize_json(
+        capo_bedrock_agentcore_control.types.filter_operator._serialize_json(
             value["operator"]
         )
     )
     import capo_bedrock_agentcore_control.types.filter_value
 
-    out["value"] = capo_bedrock_agentcore_control.types.filter_value.serialize_json(
+    out["value"] = capo_bedrock_agentcore_control.types.filter_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Filter:
+def _deserialize_json(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Filter:
         import capo_bedrock_agentcore_control.types.filter_operator
 
         out["operator"] = (
-            capo_bedrock_agentcore_control.types.filter_operator.deserialize_json(
+            capo_bedrock_agentcore_control.types.filter_operator._deserialize_json(
                 data["operator"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Filter:
         import capo_bedrock_agentcore_control.types.filter_value
 
         out["value"] = (
-            capo_bedrock_agentcore_control.types.filter_value.deserialize_json(
+            capo_bedrock_agentcore_control.types.filter_value._deserialize_json(
                 data["value"]
             )
         )

@@ -17,7 +17,7 @@ class Stream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Stream) -> dict:
+def _serialize_json(value: Stream) -> dict:
     out: dict = {}
     if "stream_id" in value:
         out["streamId"] = value["stream_id"]
@@ -26,7 +26,7 @@ def serialize_json(value: Stream) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Stream:
+def _deserialize_json(data: dict) -> Stream:
     out: Stream = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:
         out["stream_id"] = data["streamId"]

@@ -17,10 +17,10 @@ class AssignmentScope(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssignmentScope) -> dict:
+def _serialize_cbor(value: AssignmentScope) -> dict:
     out: dict = {}
     import capo_assurance.types.scope_type
 
-    out["type"] = capo_assurance.types.scope_type.serialize_cbor(value["type"])
+    out["type"] = capo_assurance.types.scope_type._serialize_cbor(value["type"])
     out["id"] = value["id"]
     return out

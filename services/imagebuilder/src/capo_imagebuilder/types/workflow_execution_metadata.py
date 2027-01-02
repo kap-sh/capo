@@ -56,7 +56,7 @@ class WorkflowExecutionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowExecutionMetadata:
+def _deserialize_json(data: dict) -> WorkflowExecutionMetadata:
     out: WorkflowExecutionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("workflowBuildVersionArn") is not None:
         out["workflow_build_version_arn"] = data["workflowBuildVersionArn"]
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> WorkflowExecutionMetadata:
     if data.get("type") is not None:
         import capo_imagebuilder.types.workflow_type
 
-        out["type"] = capo_imagebuilder.types.workflow_type.deserialize_json(
+        out["type"] = capo_imagebuilder.types.workflow_type._deserialize_json(
             data["type"]
         )
     if data.get("status") is not None:
         import capo_imagebuilder.types.workflow_execution_status
 
         out["status"] = (
-            capo_imagebuilder.types.workflow_execution_status.deserialize_json(
+            capo_imagebuilder.types.workflow_execution_status._deserialize_json(
                 data["status"]
             )
         )

@@ -20,9 +20,9 @@ CustomerMasterKeySpec: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerMasterKeySpec) -> str:
+def _serialize_aws_json_1_1(value: CustomerMasterKeySpec) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CustomerMasterKeySpec:
+def _deserialize_aws_json_1_1(data: str) -> CustomerMasterKeySpec:
     return cast(CustomerMasterKeySpec, data)

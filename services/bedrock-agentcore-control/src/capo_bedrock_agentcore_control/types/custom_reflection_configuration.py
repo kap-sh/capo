@@ -25,12 +25,12 @@ CustomReflectionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomReflectionConfiguration:
+def _deserialize_json(data: dict) -> CustomReflectionConfiguration:
     if data.get("episodicReflectionOverride") is not None:
         import capo_bedrock_agentcore_control.types.episodic_reflection_override
 
         return {
-            "episodicReflectionOverride": capo_bedrock_agentcore_control.types.episodic_reflection_override.deserialize_json(
+            "episodicReflectionOverride": capo_bedrock_agentcore_control.types.episodic_reflection_override._deserialize_json(
                 data["episodicReflectionOverride"]
             )
         }
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> CustomReflectionConfiguration:
         )
 
 
-def redact_sensitive(value: CustomReflectionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CustomReflectionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "episodicReflectionOverride" in value:
         import capo_bedrock_agentcore_control.types.episodic_reflection_override
 
         out["episodicReflectionOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_reflection_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_reflection_override._redact_sensitive(
                 value["episodicReflectionOverride"]
             )
         )

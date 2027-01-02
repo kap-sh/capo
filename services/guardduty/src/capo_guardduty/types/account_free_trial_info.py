@@ -24,7 +24,7 @@ class AccountFreeTrialInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountFreeTrialInfo:
+def _deserialize_json(data: dict) -> AccountFreeTrialInfo:
     out: AccountFreeTrialInfo = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AccountFreeTrialInfo:
         import capo_guardduty.types.data_sources_free_trial
 
         out["data_sources"] = (
-            capo_guardduty.types.data_sources_free_trial.deserialize_json(
+            capo_guardduty.types.data_sources_free_trial._deserialize_json(
                 data["dataSources"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AccountFreeTrialInfo:
         import capo_guardduty.types.free_trial_feature_configurations_results
 
         out["features"] = (
-            capo_guardduty.types.free_trial_feature_configurations_results.deserialize_json(
+            capo_guardduty.types.free_trial_feature_configurations_results._deserialize_json(
                 data["features"]
             )
         )

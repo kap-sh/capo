@@ -10,9 +10,9 @@ GitProvider: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitProvider) -> str:
+def _serialize_json(value: GitProvider) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GitProvider:
+def _deserialize_json(data: str) -> GitProvider:
     return cast(GitProvider, data)

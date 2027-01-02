@@ -24,7 +24,7 @@ class PutWhatsAppBusinessPublicKeyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutWhatsAppBusinessPublicKeyInput) -> dict:
+def _serialize_json(value: PutWhatsAppBusinessPublicKeyInput) -> dict:
     out: dict = {}
     out["originationPhoneNumberId"] = value["origination_phone_number_id"]
     if "business_public_key" in value:

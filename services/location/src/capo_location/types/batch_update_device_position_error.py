@@ -22,7 +22,7 @@ class BatchUpdateDevicePositionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateDevicePositionError:
+def _deserialize_json(data: dict) -> BatchUpdateDevicePositionError:
     out: BatchUpdateDevicePositionError = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> BatchUpdateDevicePositionError:
     if data.get("SampleTime") is not None:
         import capo_location.types.timestamp
 
-        out["sample_time"] = capo_location.types.timestamp.deserialize_json(
+        out["sample_time"] = capo_location.types.timestamp._deserialize_json(
             data["SampleTime"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> BatchUpdateDevicePositionError:
     if data.get("Error") is not None:
         import capo_location.types.batch_item_error
 
-        out["error"] = capo_location.types.batch_item_error.deserialize_json(
+        out["error"] = capo_location.types.batch_item_error._deserialize_json(
             data["Error"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> BatchUpdateDevicePositionError:
     return out
 
 
-def redact_sensitive(value: BatchUpdateDevicePositionError) -> dict[str, Any]:
+def _redact_sensitive(value: BatchUpdateDevicePositionError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample_time" in value:
         out["sample_time"] = "*** Sensitive Data Redacted ***"

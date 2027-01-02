@@ -20,7 +20,7 @@ class CaptchaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CaptchaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CaptchaResponse:
     out: CaptchaResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponseCode") is not None:
         out["response_code"] = data["ResponseCode"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> CaptchaResponse:
         import capo_wafv2.types.failure_reason
 
         out["failure_reason"] = (
-            capo_wafv2.types.failure_reason.deserialize_aws_json_1_1(
+            capo_wafv2.types.failure_reason._deserialize_aws_json_1_1(
                 data["FailureReason"]
             )
         )

@@ -20,6 +20,6 @@ class ListAssetBundleImportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssetBundleImportJobsRequest) -> dict:
+def _serialize_json(value: ListAssetBundleImportJobsRequest) -> dict:
     out: dict = {}
     return out

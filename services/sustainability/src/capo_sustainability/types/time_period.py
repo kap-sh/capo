@@ -16,23 +16,23 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimePeriod) -> dict:
+def _serialize_json(value: TimePeriod) -> dict:
     out: dict = {}
     import capo_sustainability.types.timestamp
 
-    out["Start"] = capo_sustainability.types.timestamp.serialize_json(value["start"])
+    out["Start"] = capo_sustainability.types.timestamp._serialize_json(value["start"])
     import capo_sustainability.types.timestamp
 
-    out["End"] = capo_sustainability.types.timestamp.serialize_json(value["end"])
+    out["End"] = capo_sustainability.types.timestamp._serialize_json(value["end"])
     return out
 
 
-def deserialize_json(data: dict) -> TimePeriod:
+def _deserialize_json(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         import capo_sustainability.types.timestamp
 
-        out["start"] = capo_sustainability.types.timestamp.deserialize_json(
+        out["start"] = capo_sustainability.types.timestamp._deserialize_json(
             data["Start"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> TimePeriod:
     if data.get("End") is not None:
         import capo_sustainability.types.timestamp
 
-        out["end"] = capo_sustainability.types.timestamp.deserialize_json(data["End"])
+        out["end"] = capo_sustainability.types.timestamp._deserialize_json(data["End"])
     else:
         import datetime
 

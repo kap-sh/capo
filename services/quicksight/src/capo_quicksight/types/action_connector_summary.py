@@ -39,7 +39,7 @@ class ActionConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionConnectorSummary:
+def _deserialize_json(data: dict) -> ActionConnectorSummary:
     out: ActionConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ActionConnectorSummary:
     if data.get("Type") is not None:
         import capo_quicksight.types.action_connector_type
 
-        out["type"] = capo_quicksight.types.action_connector_type.deserialize_json(
+        out["type"] = capo_quicksight.types.action_connector_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -68,14 +68,16 @@ def deserialize_json(data: dict) -> ActionConnectorSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -88,19 +90,19 @@ def deserialize_json(data: dict) -> ActionConnectorSummary:
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     if data.get("Error") is not None:
         import capo_quicksight.types.action_connector_error
 
-        out["error"] = capo_quicksight.types.action_connector_error.deserialize_json(
+        out["error"] = capo_quicksight.types.action_connector_error._deserialize_json(
             data["Error"]
         )
     return out
 
 
-def redact_sensitive(value: ActionConnectorSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ActionConnectorSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -16,6 +16,6 @@ class AbortVaultLockInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortVaultLockInput) -> dict:
+def _serialize_json(value: AbortVaultLockInput) -> dict:
     out: dict = {}
     return out

@@ -37,7 +37,7 @@ class AssistantAssociationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantAssociationData:
+def _deserialize_json(data: dict) -> AssistantAssociationData:
     out: AssistantAssociationData = {}  # type: ignore[typeddict-item]
     if data.get("assistantAssociationId") is not None:
         out["assistant_association_id"] = data["assistantAssociationId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AssistantAssociationData:
         import capo_qconnect.types.assistant_association_output_data
 
         out["association_data"] = (
-            capo_qconnect.types.assistant_association_output_data.deserialize_json(
+            capo_qconnect.types.assistant_association_output_data._deserialize_json(
                 data["associationData"]
             )
         )
@@ -72,12 +72,12 @@ def deserialize_json(data: dict) -> AssistantAssociationData:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("lastModifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

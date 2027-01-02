@@ -19,7 +19,7 @@ class UpdateEventBridgeRuleTemplateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventBridgeRuleTemplateGroupRequest) -> dict:
+def _serialize_json(value: UpdateEventBridgeRuleTemplateGroupRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

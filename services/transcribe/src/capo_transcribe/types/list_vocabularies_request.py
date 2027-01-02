@@ -23,7 +23,7 @@ class ListVocabulariesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVocabulariesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListVocabulariesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ListVocabulariesRequest) -> dict:
         import capo_transcribe.types.vocabulary_state
 
         out["StateEquals"] = (
-            capo_transcribe.types.vocabulary_state.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_state._serialize_aws_json_1_1(
                 value["state_equals"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ListVocabulariesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVocabulariesRequest) -> dict:
+def _serialize_cbor(value: ListVocabulariesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -52,7 +52,7 @@ def serialize_cbor(value: ListVocabulariesRequest) -> dict:
     if "state_equals" in value:
         import capo_transcribe.types.vocabulary_state
 
-        out["StateEquals"] = capo_transcribe.types.vocabulary_state.serialize_cbor(
+        out["StateEquals"] = capo_transcribe.types.vocabulary_state._serialize_cbor(
             value["state_equals"]
         )
     if "name_contains" in value:

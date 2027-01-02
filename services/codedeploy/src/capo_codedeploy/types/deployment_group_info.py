@@ -126,7 +126,7 @@ class DeploymentGroupInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
     out: DeploymentGroupInfo = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.ec2_tag_filter_list
 
         out["ec2_tag_filters"] = (
-            capo_codedeploy.types.ec2_tag_filter_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_tag_filter_list._deserialize_aws_json_1_1(
                 data["ec2TagFilters"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.tag_filter_list
 
         out["on_premises_instance_tag_filters"] = (
-            capo_codedeploy.types.tag_filter_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.tag_filter_list._deserialize_aws_json_1_1(
                 data["onPremisesInstanceTagFilters"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.auto_scaling_group_list
 
         out["auto_scaling_groups"] = (
-            capo_codedeploy.types.auto_scaling_group_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.auto_scaling_group_list._deserialize_aws_json_1_1(
                 data["autoScalingGroups"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.revision_location
 
         out["target_revision"] = (
-            capo_codedeploy.types.revision_location.deserialize_aws_json_1_1(
+            capo_codedeploy.types.revision_location._deserialize_aws_json_1_1(
                 data["targetRevision"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.trigger_config_list
 
         out["trigger_configurations"] = (
-            capo_codedeploy.types.trigger_config_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.trigger_config_list._deserialize_aws_json_1_1(
                 data["triggerConfigurations"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_codedeploy.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_codedeploy.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["alarmConfiguration"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.auto_rollback_configuration
 
         out["auto_rollback_configuration"] = (
-            capo_codedeploy.types.auto_rollback_configuration.deserialize_aws_json_1_1(
+            capo_codedeploy.types.auto_rollback_configuration._deserialize_aws_json_1_1(
                 data["autoRollbackConfiguration"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.deployment_style
 
         out["deployment_style"] = (
-            capo_codedeploy.types.deployment_style.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_style._deserialize_aws_json_1_1(
                 data["deploymentStyle"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.outdated_instances_strategy
 
         out["outdated_instances_strategy"] = (
-            capo_codedeploy.types.outdated_instances_strategy.deserialize_aws_json_1_1(
+            capo_codedeploy.types.outdated_instances_strategy._deserialize_aws_json_1_1(
                 data["outdatedInstancesStrategy"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.blue_green_deployment_configuration
 
         out["blue_green_deployment_configuration"] = (
-            capo_codedeploy.types.blue_green_deployment_configuration.deserialize_aws_json_1_1(
+            capo_codedeploy.types.blue_green_deployment_configuration._deserialize_aws_json_1_1(
                 data["blueGreenDeploymentConfiguration"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.load_balancer_info
 
         out["load_balancer_info"] = (
-            capo_codedeploy.types.load_balancer_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.load_balancer_info._deserialize_aws_json_1_1(
                 data["loadBalancerInfo"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.last_deployment_info
 
         out["last_successful_deployment"] = (
-            capo_codedeploy.types.last_deployment_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.last_deployment_info._deserialize_aws_json_1_1(
                 data["lastSuccessfulDeployment"]
             )
         )
@@ -238,21 +238,23 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.last_deployment_info
 
         out["last_attempted_deployment"] = (
-            capo_codedeploy.types.last_deployment_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.last_deployment_info._deserialize_aws_json_1_1(
                 data["lastAttemptedDeployment"]
             )
         )
     if data.get("ec2TagSet") is not None:
         import capo_codedeploy.types.ec2_tag_set
 
-        out["ec2_tag_set"] = capo_codedeploy.types.ec2_tag_set.deserialize_aws_json_1_1(
-            data["ec2TagSet"]
+        out["ec2_tag_set"] = (
+            capo_codedeploy.types.ec2_tag_set._deserialize_aws_json_1_1(
+                data["ec2TagSet"]
+            )
         )
     if data.get("onPremisesTagSet") is not None:
         import capo_codedeploy.types.on_premises_tag_set
 
         out["on_premises_tag_set"] = (
-            capo_codedeploy.types.on_premises_tag_set.deserialize_aws_json_1_1(
+            capo_codedeploy.types.on_premises_tag_set._deserialize_aws_json_1_1(
                 data["onPremisesTagSet"]
             )
         )
@@ -260,7 +262,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.compute_platform
 
         out["compute_platform"] = (
-            capo_codedeploy.types.compute_platform.deserialize_aws_json_1_1(
+            capo_codedeploy.types.compute_platform._deserialize_aws_json_1_1(
                 data["computePlatform"]
             )
         )
@@ -268,7 +270,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.ecs_service_list
 
         out["ecs_services"] = (
-            capo_codedeploy.types.ecs_service_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.ecs_service_list._deserialize_aws_json_1_1(
                 data["ecsServices"]
             )
         )
@@ -276,7 +278,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.ec2_deployment_options
 
         out["ec2_deployment_options"] = (
-            capo_codedeploy.types.ec2_deployment_options.deserialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_deployment_options._deserialize_aws_json_1_1(
                 data["ec2DeploymentOptions"]
             )
         )
@@ -284,7 +286,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.deployment_queue
 
         out["deployment_queue"] = (
-            capo_codedeploy.types.deployment_queue.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_queue._deserialize_aws_json_1_1(
                 data["deploymentQueue"]
             )
         )
@@ -296,7 +298,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentGroupInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
+def _deserialize_cbor(data: dict) -> DeploymentGroupInfo:
     out: DeploymentGroupInfo = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -310,7 +312,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.ec2_tag_filter_list
 
         out["ec2_tag_filters"] = (
-            capo_codedeploy.types.ec2_tag_filter_list.deserialize_cbor(
+            capo_codedeploy.types.ec2_tag_filter_list._deserialize_cbor(
                 data["ec2TagFilters"]
             )
         )
@@ -318,7 +320,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.tag_filter_list
 
         out["on_premises_instance_tag_filters"] = (
-            capo_codedeploy.types.tag_filter_list.deserialize_cbor(
+            capo_codedeploy.types.tag_filter_list._deserialize_cbor(
                 data["onPremisesInstanceTagFilters"]
             )
         )
@@ -326,7 +328,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.auto_scaling_group_list
 
         out["auto_scaling_groups"] = (
-            capo_codedeploy.types.auto_scaling_group_list.deserialize_cbor(
+            capo_codedeploy.types.auto_scaling_group_list._deserialize_cbor(
                 data["autoScalingGroups"]
             )
         )
@@ -336,7 +338,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.revision_location
 
         out["target_revision"] = (
-            capo_codedeploy.types.revision_location.deserialize_cbor(
+            capo_codedeploy.types.revision_location._deserialize_cbor(
                 data["targetRevision"]
             )
         )
@@ -344,7 +346,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.trigger_config_list
 
         out["trigger_configurations"] = (
-            capo_codedeploy.types.trigger_config_list.deserialize_cbor(
+            capo_codedeploy.types.trigger_config_list._deserialize_cbor(
                 data["triggerConfigurations"]
             )
         )
@@ -352,7 +354,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_codedeploy.types.alarm_configuration.deserialize_cbor(
+            capo_codedeploy.types.alarm_configuration._deserialize_cbor(
                 data["alarmConfiguration"]
             )
         )
@@ -360,7 +362,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.auto_rollback_configuration
 
         out["auto_rollback_configuration"] = (
-            capo_codedeploy.types.auto_rollback_configuration.deserialize_cbor(
+            capo_codedeploy.types.auto_rollback_configuration._deserialize_cbor(
                 data["autoRollbackConfiguration"]
             )
         )
@@ -368,7 +370,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.deployment_style
 
         out["deployment_style"] = (
-            capo_codedeploy.types.deployment_style.deserialize_cbor(
+            capo_codedeploy.types.deployment_style._deserialize_cbor(
                 data["deploymentStyle"]
             )
         )
@@ -376,7 +378,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.outdated_instances_strategy
 
         out["outdated_instances_strategy"] = (
-            capo_codedeploy.types.outdated_instances_strategy.deserialize_cbor(
+            capo_codedeploy.types.outdated_instances_strategy._deserialize_cbor(
                 data["outdatedInstancesStrategy"]
             )
         )
@@ -384,7 +386,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.blue_green_deployment_configuration
 
         out["blue_green_deployment_configuration"] = (
-            capo_codedeploy.types.blue_green_deployment_configuration.deserialize_cbor(
+            capo_codedeploy.types.blue_green_deployment_configuration._deserialize_cbor(
                 data["blueGreenDeploymentConfiguration"]
             )
         )
@@ -392,7 +394,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.load_balancer_info
 
         out["load_balancer_info"] = (
-            capo_codedeploy.types.load_balancer_info.deserialize_cbor(
+            capo_codedeploy.types.load_balancer_info._deserialize_cbor(
                 data["loadBalancerInfo"]
             )
         )
@@ -400,7 +402,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.last_deployment_info
 
         out["last_successful_deployment"] = (
-            capo_codedeploy.types.last_deployment_info.deserialize_cbor(
+            capo_codedeploy.types.last_deployment_info._deserialize_cbor(
                 data["lastSuccessfulDeployment"]
             )
         )
@@ -408,21 +410,21 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.last_deployment_info
 
         out["last_attempted_deployment"] = (
-            capo_codedeploy.types.last_deployment_info.deserialize_cbor(
+            capo_codedeploy.types.last_deployment_info._deserialize_cbor(
                 data["lastAttemptedDeployment"]
             )
         )
     if data.get("ec2TagSet") is not None:
         import capo_codedeploy.types.ec2_tag_set
 
-        out["ec2_tag_set"] = capo_codedeploy.types.ec2_tag_set.deserialize_cbor(
+        out["ec2_tag_set"] = capo_codedeploy.types.ec2_tag_set._deserialize_cbor(
             data["ec2TagSet"]
         )
     if data.get("onPremisesTagSet") is not None:
         import capo_codedeploy.types.on_premises_tag_set
 
         out["on_premises_tag_set"] = (
-            capo_codedeploy.types.on_premises_tag_set.deserialize_cbor(
+            capo_codedeploy.types.on_premises_tag_set._deserialize_cbor(
                 data["onPremisesTagSet"]
             )
         )
@@ -430,21 +432,21 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.compute_platform
 
         out["compute_platform"] = (
-            capo_codedeploy.types.compute_platform.deserialize_cbor(
+            capo_codedeploy.types.compute_platform._deserialize_cbor(
                 data["computePlatform"]
             )
         )
     if data.get("ecsServices") is not None:
         import capo_codedeploy.types.ecs_service_list
 
-        out["ecs_services"] = capo_codedeploy.types.ecs_service_list.deserialize_cbor(
+        out["ecs_services"] = capo_codedeploy.types.ecs_service_list._deserialize_cbor(
             data["ecsServices"]
         )
     if data.get("ec2DeploymentOptions") is not None:
         import capo_codedeploy.types.ec2_deployment_options
 
         out["ec2_deployment_options"] = (
-            capo_codedeploy.types.ec2_deployment_options.deserialize_cbor(
+            capo_codedeploy.types.ec2_deployment_options._deserialize_cbor(
                 data["ec2DeploymentOptions"]
             )
         )
@@ -452,7 +454,7 @@ def deserialize_cbor(data: dict) -> DeploymentGroupInfo:
         import capo_codedeploy.types.deployment_queue
 
         out["deployment_queue"] = (
-            capo_codedeploy.types.deployment_queue.deserialize_cbor(
+            capo_codedeploy.types.deployment_queue._deserialize_cbor(
                 data["deploymentQueue"]
             )
         )

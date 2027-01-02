@@ -11,7 +11,7 @@ ListEdgeAgentConfigurationsEdgeConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListEdgeAgentConfigurationsEdgeConfigList:
+def _deserialize_json(data: list) -> ListEdgeAgentConfigurationsEdgeConfigList:
     import capo_kinesis_video.types.list_edge_agent_configurations_edge_config
 
     out: ListEdgeAgentConfigurationsEdgeConfigList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ListEdgeAgentConfigurationsEdgeConfigList:
         if item is None:
             continue
         out.append(
-            capo_kinesis_video.types.list_edge_agent_configurations_edge_config.deserialize_json(
+            capo_kinesis_video.types.list_edge_agent_configurations_edge_config._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListEdgeAgentConfigurationsEdgeConfigList) -> list[Any]:
+def _redact_sensitive(value: ListEdgeAgentConfigurationsEdgeConfigList) -> list[Any]:
     import capo_kinesis_video.types.list_edge_agent_configurations_edge_config
 
     return [
-        capo_kinesis_video.types.list_edge_agent_configurations_edge_config.redact_sensitive(
+        capo_kinesis_video.types.list_edge_agent_configurations_edge_config._redact_sensitive(
             item
         )
         for item in value

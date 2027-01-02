@@ -21,13 +21,13 @@ class IdentityContextStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdentityContextStatus:
+def _deserialize_aws_json_1_0(data: dict) -> IdentityContextStatus:
     out: IdentityContextStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_mwaa_serverless.types.identity_context_status_value
 
         out["status"] = (
-            capo_mwaa_serverless.types.identity_context_status_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.identity_context_status_value._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdentityContextStatus:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["expires_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["ExpiresAt"]
             )
         )

@@ -17,7 +17,7 @@ class DescribeMediaStorageConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMediaStorageConfigurationInput) -> dict:
+def _serialize_json(value: DescribeMediaStorageConfigurationInput) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["ChannelName"] = value["channel_name"]

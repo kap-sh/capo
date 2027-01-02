@@ -11,14 +11,16 @@ GeocodeFilterPlaceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeFilterPlaceTypeList) -> list:
+def _serialize_json(value: GeocodeFilterPlaceTypeList) -> list:
     import capo_geo_places.types.geocode_filter_place_type
 
     out: list = []
     for item in value:
-        out.append(capo_geo_places.types.geocode_filter_place_type.serialize_json(item))
+        out.append(
+            capo_geo_places.types.geocode_filter_place_type._serialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: GeocodeFilterPlaceTypeList) -> list[Any]:
+def _redact_sensitive(value: GeocodeFilterPlaceTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

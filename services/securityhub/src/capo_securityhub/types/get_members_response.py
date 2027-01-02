@@ -17,19 +17,19 @@ class GetMembersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMembersResponse:
+def _deserialize_json(data: dict) -> GetMembersResponse:
     out: GetMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Members") is not None:
         import capo_securityhub.types.member_list
 
-        out["members"] = capo_securityhub.types.member_list.deserialize_json(
+        out["members"] = capo_securityhub.types.member_list._deserialize_json(
             data["Members"]
         )
     if data.get("UnprocessedAccounts") is not None:
         import capo_securityhub.types.result_list
 
         out["unprocessed_accounts"] = (
-            capo_securityhub.types.result_list.deserialize_json(
+            capo_securityhub.types.result_list._deserialize_json(
                 data["UnprocessedAccounts"]
             )
         )

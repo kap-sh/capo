@@ -17,12 +17,12 @@ class PolicyAchievabilitySignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyAchievabilitySignal) -> dict:
+def _serialize_json(value: PolicyAchievabilitySignal) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_resiliencehubv2.types.enablement_status
 
-        out["status"] = capo_resiliencehubv2.types.enablement_status.serialize_json(
+        out["status"] = capo_resiliencehubv2.types.enablement_status._serialize_json(
             value["status"]
         )
     if "weight" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: PolicyAchievabilitySignal) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PolicyAchievabilitySignal:
+def _deserialize_json(data: dict) -> PolicyAchievabilitySignal:
     out: PolicyAchievabilitySignal = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.enablement_status
 
-        out["status"] = capo_resiliencehubv2.types.enablement_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.enablement_status._deserialize_json(
             data["status"]
         )
     if data.get("weight") is not None:

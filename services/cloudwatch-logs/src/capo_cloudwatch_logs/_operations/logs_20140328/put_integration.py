@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_cloudwatch_logs.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloudwatch_logs.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_cloudwatch_logs.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_cloudwatch_logs.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.put_integration_response.PutIntegrationResponse:
     out: capo_cloudwatch_logs.types.put_integration_response.PutIntegrationResponse = (
-        capo_cloudwatch_logs.types.put_integration_response.deserialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.put_integration_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.put_integration_response.PutIntegrationResponse:
     out: capo_cloudwatch_logs.types.put_integration_response.PutIntegrationResponse = (
-        capo_cloudwatch_logs.types.put_integration_response.deserialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.put_integration_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Logs_20140328.PutIntegration"
     body: bytes | None = json.dumps(
-        capo_cloudwatch_logs.types.put_integration_request.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.put_integration_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

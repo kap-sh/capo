@@ -32,16 +32,16 @@ class CreateViewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateViewRequest) -> dict:
+def _serialize_json(value: CreateViewRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     import capo_connect.types.view_status
 
-    out["Status"] = capo_connect.types.view_status.serialize_json(value["status"])
+    out["Status"] = capo_connect.types.view_status._serialize_json(value["status"])
     import capo_connect.types.view_input_content
 
-    out["Content"] = capo_connect.types.view_input_content.serialize_json(
+    out["Content"] = capo_connect.types.view_input_content._serialize_json(
         value["content"]
     )
     if "description" in value:
@@ -50,16 +50,16 @@ def serialize_json(value: CreateViewRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateViewRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateViewRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_connect.types.view_input_content
 
-        out["content"] = capo_connect.types.view_input_content.redact_sensitive(
+        out["content"] = capo_connect.types.view_input_content._redact_sensitive(
             value["content"]
         )
     if "name" in value:

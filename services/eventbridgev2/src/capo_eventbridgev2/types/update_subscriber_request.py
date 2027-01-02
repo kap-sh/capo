@@ -56,7 +56,7 @@ class UpdateSubscriberRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSubscriberRequest) -> dict:
+def _serialize_cbor(value: UpdateSubscriberRequest) -> dict:
     out: dict = {}
     out["SubscriberArn"] = value["subscriber_arn"]
     if "description" in value:
@@ -64,20 +64,22 @@ def serialize_cbor(value: UpdateSubscriberRequest) -> dict:
     if "state" in value:
         import capo_eventbridgev2.types.subscriber_state
 
-        out["State"] = capo_eventbridgev2.types.subscriber_state.serialize_cbor(
+        out["State"] = capo_eventbridgev2.types.subscriber_state._serialize_cbor(
             value["state"]
         )
     if "resume_position" in value:
         import capo_eventbridgev2.types.resume_position
 
-        out["ResumePosition"] = capo_eventbridgev2.types.resume_position.serialize_cbor(
-            value["resume_position"]
+        out["ResumePosition"] = (
+            capo_eventbridgev2.types.resume_position._serialize_cbor(
+                value["resume_position"]
+            )
         )
     if "invoke_configuration" in value:
         import capo_eventbridgev2.types.update_invoke_configuration
 
         out["InvokeConfiguration"] = (
-            capo_eventbridgev2.types.update_invoke_configuration.serialize_cbor(
+            capo_eventbridgev2.types.update_invoke_configuration._serialize_cbor(
                 value["invoke_configuration"]
             )
         )
@@ -85,7 +87,7 @@ def serialize_cbor(value: UpdateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_eventbridgev2.types.filter_configuration.serialize_cbor(
+            capo_eventbridgev2.types.filter_configuration._serialize_cbor(
                 value["filter_configuration"]
             )
         )
@@ -93,27 +95,27 @@ def serialize_cbor(value: UpdateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.batch_configuration
 
         out["BatchConfiguration"] = (
-            capo_eventbridgev2.types.batch_configuration.serialize_cbor(
+            capo_eventbridgev2.types.batch_configuration._serialize_cbor(
                 value["batch_configuration"]
             )
         )
     if "transformer" in value:
         import capo_eventbridgev2.types.transformer
 
-        out["Transformer"] = capo_eventbridgev2.types.transformer.serialize_cbor(
+        out["Transformer"] = capo_eventbridgev2.types.transformer._serialize_cbor(
             value["transformer"]
         )
     if "retry_policy" in value:
         import capo_eventbridgev2.types.retry_policy
 
-        out["RetryPolicy"] = capo_eventbridgev2.types.retry_policy.serialize_cbor(
+        out["RetryPolicy"] = capo_eventbridgev2.types.retry_policy._serialize_cbor(
             value["retry_policy"]
         )
     if "on_failure_configuration" in value:
         import capo_eventbridgev2.types.on_failure_configuration
 
         out["OnFailureConfiguration"] = (
-            capo_eventbridgev2.types.on_failure_configuration.serialize_cbor(
+            capo_eventbridgev2.types.on_failure_configuration._serialize_cbor(
                 value["on_failure_configuration"]
             )
         )
@@ -121,20 +123,20 @@ def serialize_cbor(value: UpdateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.log_configuration
 
         out["LogConfiguration"] = (
-            capo_eventbridgev2.types.log_configuration.serialize_cbor(
+            capo_eventbridgev2.types.log_configuration._serialize_cbor(
                 value["log_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateSubscriberRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSubscriberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invoke_configuration" in value:
         import capo_eventbridgev2.types.update_invoke_configuration
 
         out["invoke_configuration"] = (
-            capo_eventbridgev2.types.update_invoke_configuration.redact_sensitive(
+            capo_eventbridgev2.types.update_invoke_configuration._redact_sensitive(
                 value["invoke_configuration"]
             )
         )
@@ -142,14 +144,14 @@ def redact_sensitive(value: UpdateSubscriberRequest) -> dict[str, Any]:
         import capo_eventbridgev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_eventbridgev2.types.filter_configuration.redact_sensitive(
+            capo_eventbridgev2.types.filter_configuration._redact_sensitive(
                 value["filter_configuration"]
             )
         )
     if "transformer" in value:
         import capo_eventbridgev2.types.transformer
 
-        out["transformer"] = capo_eventbridgev2.types.transformer.redact_sensitive(
+        out["transformer"] = capo_eventbridgev2.types.transformer._redact_sensitive(
             value["transformer"]
         )
     return out

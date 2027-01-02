@@ -20,11 +20,11 @@ class GetAccountBalanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAccountBalanceRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAccountBalanceRequest) -> dict:
     out: dict = {}
     import capo_payments.types.balance_type
 
-    out["balanceType"] = capo_payments.types.balance_type.serialize_aws_json_1_0(
+    out["balanceType"] = capo_payments.types.balance_type._serialize_aws_json_1_0(
         value["balance_type"]
     )
     if "next_token" in value:

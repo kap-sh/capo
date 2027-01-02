@@ -11,7 +11,7 @@ ICD10CMTraitList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ICD10CMTraitList:
+def _deserialize_aws_json_1_1(data: list) -> ICD10CMTraitList:
     import capo_comprehendmedical.types.icd10_cm_trait
 
     out: ICD10CMTraitList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ICD10CMTraitList:
         if item is None:
             continue
         out.append(
-            capo_comprehendmedical.types.icd10_cm_trait.deserialize_aws_json_1_1(item)
+            capo_comprehendmedical.types.icd10_cm_trait._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ICD10CMTraitList:
+def _deserialize_cbor(data: list) -> ICD10CMTraitList:
     import capo_comprehendmedical.types.icd10_cm_trait
 
     out: ICD10CMTraitList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehendmedical.types.icd10_cm_trait.deserialize_cbor(item))
+        out.append(capo_comprehendmedical.types.icd10_cm_trait._deserialize_cbor(item))
     return out

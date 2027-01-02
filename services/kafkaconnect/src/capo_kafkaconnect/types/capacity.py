@@ -19,19 +19,19 @@ class Capacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Capacity) -> dict:
+def _serialize_json(value: Capacity) -> dict:
     out: dict = {}
     if "auto_scaling" in value:
         import capo_kafkaconnect.types.auto_scaling
 
-        out["autoScaling"] = capo_kafkaconnect.types.auto_scaling.serialize_json(
+        out["autoScaling"] = capo_kafkaconnect.types.auto_scaling._serialize_json(
             value["auto_scaling"]
         )
     if "provisioned_capacity" in value:
         import capo_kafkaconnect.types.provisioned_capacity
 
         out["provisionedCapacity"] = (
-            capo_kafkaconnect.types.provisioned_capacity.serialize_json(
+            capo_kafkaconnect.types.provisioned_capacity._serialize_json(
                 value["provisioned_capacity"]
             )
         )

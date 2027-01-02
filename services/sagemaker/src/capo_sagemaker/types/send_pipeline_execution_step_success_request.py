@@ -24,7 +24,7 @@ class SendPipelineExecutionStepSuccessRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendPipelineExecutionStepSuccessRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendPipelineExecutionStepSuccessRequest) -> dict:
     out: dict = {}
     if "callback_token" in value:
         out["CallbackToken"] = value["callback_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: SendPipelineExecutionStepSuccessRequest) -> di
         import capo_sagemaker.types.output_parameter_list
 
         out["OutputParameters"] = (
-            capo_sagemaker.types.output_parameter_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.output_parameter_list._serialize_aws_json_1_1(
                 value["output_parameters"]
             )
         )

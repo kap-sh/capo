@@ -97,7 +97,7 @@ class BatchGetJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetJobItem:
+def _deserialize_json(data: dict) -> BatchGetJobItem:
     out: BatchGetJobItem = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
         import capo_deadline.types.job_lifecycle_status
 
         out["lifecycle_status"] = (
-            capo_deadline.types.job_lifecycle_status.deserialize_json(
+            capo_deadline.types.job_lifecycle_status._deserialize_json(
                 data["lifecycleStatus"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -162,24 +162,26 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("taskRunStatus") is not None:
         import capo_deadline.types.task_run_status
 
-        out["task_run_status"] = capo_deadline.types.task_run_status.deserialize_json(
+        out["task_run_status"] = capo_deadline.types.task_run_status._deserialize_json(
             data["taskRunStatus"]
         )
     if data.get("targetTaskRunStatus") is not None:
         import capo_deadline.types.job_target_task_run_status
 
         out["target_task_run_status"] = (
-            capo_deadline.types.job_target_task_run_status.deserialize_json(
+            capo_deadline.types.job_target_task_run_status._deserialize_json(
                 data["targetTaskRunStatus"]
             )
         )
@@ -187,7 +189,7 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
         import capo_deadline.types.task_run_status_counts
 
         out["task_run_status_counts"] = (
-            capo_deadline.types.task_run_status_counts.deserialize_json(
+            capo_deadline.types.task_run_status_counts._deserialize_json(
                 data["taskRunStatusCounts"]
             )
         )
@@ -202,13 +204,13 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
     if data.get("parameters") is not None:
         import capo_deadline.types.job_parameters
 
-        out["parameters"] = capo_deadline.types.job_parameters.deserialize_json(
+        out["parameters"] = capo_deadline.types.job_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("attachments") is not None:
         import capo_deadline.types.attachments
 
-        out["attachments"] = capo_deadline.types.attachments.deserialize_json(
+        out["attachments"] = capo_deadline.types.attachments._deserialize_json(
             data["attachments"]
         )
     if data.get("description") is not None:
@@ -220,14 +222,14 @@ def deserialize_json(data: dict) -> BatchGetJobItem:
     return out
 
 
-def redact_sensitive(value: BatchGetJobItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetJobItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"
     if "attachments" in value:
         import capo_deadline.types.attachments
 
-        out["attachments"] = capo_deadline.types.attachments.redact_sensitive(
+        out["attachments"] = capo_deadline.types.attachments._redact_sensitive(
             value["attachments"]
         )
     if "description" in value:

@@ -20,7 +20,7 @@ class SpanToolResultValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanToolResultValue:
+def _deserialize_json(data: dict) -> SpanToolResultValue:
     out: SpanToolResultValue = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:
         out["tool_use_id"] = data["toolUseId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> SpanToolResultValue:
     if data.get("values") is not None:
         import capo_qconnect.types.span_message_value_list
 
-        out["values"] = capo_qconnect.types.span_message_value_list.deserialize_json(
+        out["values"] = capo_qconnect.types.span_message_value_list._deserialize_json(
             data["values"]
         )
     else:
@@ -39,12 +39,12 @@ def deserialize_json(data: dict) -> SpanToolResultValue:
     return out
 
 
-def redact_sensitive(value: SpanToolResultValue) -> dict[str, Any]:
+def _redact_sensitive(value: SpanToolResultValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_qconnect.types.span_message_value_list
 
-        out["values"] = capo_qconnect.types.span_message_value_list.redact_sensitive(
+        out["values"] = capo_qconnect.types.span_message_value_list._redact_sensitive(
             value["values"]
         )
     return out

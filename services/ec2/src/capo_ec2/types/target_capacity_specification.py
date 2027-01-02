@@ -30,7 +30,7 @@ class TargetCapacitySpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TargetCapacitySpecification:
+def _deserialize_ec2_query(el: Element) -> TargetCapacitySpecification:
     out: TargetCapacitySpecification = {}  # type: ignore[typeddict-item]
     child_total_target_capacity = el.find("totalTargetCapacity")
     if child_total_target_capacity is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> TargetCapacitySpecification:
         import capo_ec2.types.default_target_capacity_type
 
         out["default_target_capacity_type"] = (
-            capo_ec2.types.default_target_capacity_type.deserialize_ec2_query(
+            capo_ec2.types.default_target_capacity_type._deserialize_ec2_query(
                 child_default_target_capacity_type
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> TargetCapacitySpecification:
         import capo_ec2.types.target_capacity_unit_type
 
         out["target_capacity_unit_type"] = (
-            capo_ec2.types.target_capacity_unit_type.deserialize_ec2_query(
+            capo_ec2.types.target_capacity_unit_type._deserialize_ec2_query(
                 child_target_capacity_unit_type
             )
         )

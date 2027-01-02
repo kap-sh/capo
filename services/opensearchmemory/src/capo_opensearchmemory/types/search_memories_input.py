@@ -36,14 +36,14 @@ class SearchMemoriesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchMemoriesInput) -> dict:
+def _serialize_aws_json_1_0(value: SearchMemoriesInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.strategy_selector_list
 
         out["memoryStrategies"] = (
-            capo_opensearchmemory.types.strategy_selector_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.strategy_selector_list._serialize_aws_json_1_0(
                 value["memory_strategies"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: SearchMemoriesInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchMemoriesInput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchMemoriesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         out["query"] = "*** Sensitive Data Redacted ***"

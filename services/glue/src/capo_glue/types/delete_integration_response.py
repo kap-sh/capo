@@ -48,7 +48,7 @@ class DeleteIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResponse:
     out: DeleteIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]
@@ -74,20 +74,20 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResponse:
         import capo_glue.types.integration_additional_encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_glue.types.integration_additional_encryption_context_map.deserialize_aws_json_1_1(
+            capo_glue.types.integration_additional_encryption_context_map._deserialize_aws_json_1_1(
                 data["AdditionalEncryptionContext"]
             )
         )
     if data.get("Tags") is not None:
         import capo_glue.types.integration_tags_list
 
-        out["tags"] = capo_glue.types.integration_tags_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_glue.types.integration_tags_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("Status") is not None:
         import capo_glue.types.integration_status
 
-        out["status"] = capo_glue.types.integration_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.integration_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResponse:
         import capo_glue.types.integration_timestamp
 
         out["create_time"] = (
-            capo_glue.types.integration_timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.integration_timestamp._deserialize_aws_json_1_1(
                 data["CreateTime"]
             )
         )
@@ -113,8 +113,10 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResponse:
     if data.get("Errors") is not None:
         import capo_glue.types.integration_error_list
 
-        out["errors"] = capo_glue.types.integration_error_list.deserialize_aws_json_1_1(
-            data["Errors"]
+        out["errors"] = (
+            capo_glue.types.integration_error_list._deserialize_aws_json_1_1(
+                data["Errors"]
+            )
         )
     if data.get("DataFilter") is not None:
         out["data_filter"] = data["DataFilter"]

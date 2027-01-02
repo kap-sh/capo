@@ -8,11 +8,11 @@ class QueryString(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryString) -> dict:
+def _serialize_aws_json_1_1(value: QueryString) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryString:
+def _deserialize_aws_json_1_1(data: dict) -> QueryString:
     out: QueryString = {}  # type: ignore[typeddict-item]
     return out

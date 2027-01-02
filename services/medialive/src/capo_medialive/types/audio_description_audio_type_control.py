@@ -10,9 +10,9 @@ AudioDescriptionAudioTypeControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioDescriptionAudioTypeControl) -> str:
+def _serialize_json(value: AudioDescriptionAudioTypeControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioDescriptionAudioTypeControl:
+def _deserialize_json(data: str) -> AudioDescriptionAudioTypeControl:
     return cast(AudioDescriptionAudioTypeControl, data)

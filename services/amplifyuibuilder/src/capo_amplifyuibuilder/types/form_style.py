@@ -24,13 +24,13 @@ class FormStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormStyle) -> dict:
+def _serialize_json(value: FormStyle) -> dict:
     out: dict = {}
     if "horizontal_gap" in value:
         import capo_amplifyuibuilder.types.form_style_config
 
         out["horizontalGap"] = (
-            capo_amplifyuibuilder.types.form_style_config.serialize_json(
+            capo_amplifyuibuilder.types.form_style_config._serialize_json(
                 value["horizontal_gap"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: FormStyle) -> dict:
         import capo_amplifyuibuilder.types.form_style_config
 
         out["verticalGap"] = (
-            capo_amplifyuibuilder.types.form_style_config.serialize_json(
+            capo_amplifyuibuilder.types.form_style_config._serialize_json(
                 value["vertical_gap"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_json(value: FormStyle) -> dict:
         import capo_amplifyuibuilder.types.form_style_config
 
         out["outerPadding"] = (
-            capo_amplifyuibuilder.types.form_style_config.serialize_json(
+            capo_amplifyuibuilder.types.form_style_config._serialize_json(
                 value["outer_padding"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FormStyle:
+def _deserialize_json(data: dict) -> FormStyle:
     out: FormStyle = {}  # type: ignore[typeddict-item]
     if data.get("horizontalGap") is not None:
         import capo_amplifyuibuilder.types.form_style_config
 
         out["horizontal_gap"] = (
-            capo_amplifyuibuilder.types.form_style_config.deserialize_json(
+            capo_amplifyuibuilder.types.form_style_config._deserialize_json(
                 data["horizontalGap"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> FormStyle:
         import capo_amplifyuibuilder.types.form_style_config
 
         out["vertical_gap"] = (
-            capo_amplifyuibuilder.types.form_style_config.deserialize_json(
+            capo_amplifyuibuilder.types.form_style_config._deserialize_json(
                 data["verticalGap"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> FormStyle:
         import capo_amplifyuibuilder.types.form_style_config
 
         out["outer_padding"] = (
-            capo_amplifyuibuilder.types.form_style_config.deserialize_json(
+            capo_amplifyuibuilder.types.form_style_config._deserialize_json(
                 data["outerPadding"]
             )
         )

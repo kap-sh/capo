@@ -8,6 +8,6 @@ class DeleteProfilingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteProfilingGroupResponse:
+def _deserialize_json(data: dict) -> DeleteProfilingGroupResponse:
     out: DeleteProfilingGroupResponse = {}  # type: ignore[typeddict-item]
     return out

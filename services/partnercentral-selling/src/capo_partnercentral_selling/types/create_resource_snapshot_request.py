@@ -35,14 +35,14 @@ class CreateResourceSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateResourceSnapshotRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateResourceSnapshotRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["EngagementIdentifier"] = value["engagement_identifier"]
     import capo_partnercentral_selling.types.resource_type
 
     out["ResourceType"] = (
-        capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.resource_type._serialize_aws_json_1_0(
             value["resource_type"]
         )
     )

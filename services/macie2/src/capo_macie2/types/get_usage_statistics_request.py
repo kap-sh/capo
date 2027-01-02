@@ -30,13 +30,13 @@ class GetUsageStatisticsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUsageStatisticsRequest) -> dict:
+def _serialize_json(value: GetUsageStatisticsRequest) -> dict:
     out: dict = {}
     if "filter_by" in value:
         import capo_macie2.types.__list_of_usage_statistics_filter
 
         out["filterBy"] = (
-            capo_macie2.types.__list_of_usage_statistics_filter.serialize_json(
+            capo_macie2.types.__list_of_usage_statistics_filter._serialize_json(
                 value["filter_by"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_json(value: GetUsageStatisticsRequest) -> dict:
     if "sort_by" in value:
         import capo_macie2.types.usage_statistics_sort_by
 
-        out["sortBy"] = capo_macie2.types.usage_statistics_sort_by.serialize_json(
+        out["sortBy"] = capo_macie2.types.usage_statistics_sort_by._serialize_json(
             value["sort_by"]
         )
     if "time_range" in value:
         import capo_macie2.types.time_range
 
-        out["timeRange"] = capo_macie2.types.time_range.serialize_json(
+        out["timeRange"] = capo_macie2.types.time_range._serialize_json(
             value["time_range"]
         )
     return out

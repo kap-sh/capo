@@ -11,7 +11,7 @@ RecommendationSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationSourceList:
+def _deserialize_json(data: list) -> RecommendationSourceList:
     import capo_wellarchitected.types.recommendation_source
 
     out: RecommendationSourceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RecommendationSourceList:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.recommendation_source.deserialize_json(item)
+            capo_wellarchitected.types.recommendation_source._deserialize_json(item)
         )
     return out

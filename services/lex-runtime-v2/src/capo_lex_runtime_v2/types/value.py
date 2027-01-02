@@ -21,7 +21,7 @@ class Value(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Value) -> dict:
+def _serialize_json(value: Value) -> dict:
     out: dict = {}
     if "original_value" in value:
         out["originalValue"] = value["original_value"]
@@ -29,13 +29,13 @@ def serialize_json(value: Value) -> dict:
     if "resolved_values" in value:
         import capo_lex_runtime_v2.types.string_list
 
-        out["resolvedValues"] = capo_lex_runtime_v2.types.string_list.serialize_json(
+        out["resolvedValues"] = capo_lex_runtime_v2.types.string_list._serialize_json(
             value["resolved_values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Value:
+def _deserialize_json(data: dict) -> Value:
     out: Value = {}  # type: ignore[typeddict-item]
     if data.get("originalValue") is not None:
         out["original_value"] = data["originalValue"]
@@ -46,7 +46,9 @@ def deserialize_json(data: dict) -> Value:
     if data.get("resolvedValues") is not None:
         import capo_lex_runtime_v2.types.string_list
 
-        out["resolved_values"] = capo_lex_runtime_v2.types.string_list.deserialize_json(
-            data["resolvedValues"]
+        out["resolved_values"] = (
+            capo_lex_runtime_v2.types.string_list._deserialize_json(
+                data["resolvedValues"]
+            )
         )
     return out

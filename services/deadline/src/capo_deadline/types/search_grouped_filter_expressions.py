@@ -17,16 +17,16 @@ class SearchGroupedFilterExpressions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchGroupedFilterExpressions) -> dict:
+def _serialize_json(value: SearchGroupedFilterExpressions) -> dict:
     out: dict = {}
     import capo_deadline.types.search_filter_expressions
 
-    out["filters"] = capo_deadline.types.search_filter_expressions.serialize_json(
+    out["filters"] = capo_deadline.types.search_filter_expressions._serialize_json(
         value["filters"]
     )
     import capo_deadline.types.logical_operator
 
-    out["operator"] = capo_deadline.types.logical_operator.serialize_json(
+    out["operator"] = capo_deadline.types.logical_operator._serialize_json(
         value["operator"]
     )
     return out

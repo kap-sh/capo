@@ -41,14 +41,14 @@ class LaunchTemplateInstanceMetadataOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
     out: LaunchTemplateInstanceMetadataOptions = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.launch_template_instance_metadata_options_state
 
         out["state"] = (
-            capo_ec2.types.launch_template_instance_metadata_options_state.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_metadata_options_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
         import capo_ec2.types.launch_template_http_tokens_state
 
         out["http_tokens"] = (
-            capo_ec2.types.launch_template_http_tokens_state.deserialize_ec2_query(
+            capo_ec2.types.launch_template_http_tokens_state._deserialize_ec2_query(
                 child_http_tokens
             )
         )
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
         import capo_ec2.types.launch_template_instance_metadata_endpoint_state
 
         out["http_endpoint"] = (
-            capo_ec2.types.launch_template_instance_metadata_endpoint_state.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_metadata_endpoint_state._deserialize_ec2_query(
                 child_http_endpoint
             )
         )
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
         import capo_ec2.types.launch_template_instance_metadata_protocol_ipv6
 
         out["http_protocol_ipv6"] = (
-            capo_ec2.types.launch_template_instance_metadata_protocol_ipv6.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_metadata_protocol_ipv6._deserialize_ec2_query(
                 child_http_protocol_ipv6
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
         import capo_ec2.types.launch_template_instance_metadata_tags_state
 
         out["instance_metadata_tags"] = (
-            capo_ec2.types.launch_template_instance_metadata_tags_state.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_metadata_tags_state._deserialize_ec2_query(
                 child_instance_metadata_tags
             )
         )

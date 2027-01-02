@@ -16,25 +16,25 @@ class VideoExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoExtractionConfiguration) -> dict:
+def _serialize_json(value: VideoExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enabled_or_disabled_state
 
     out["videoExtractionStatus"] = (
-        capo_bedrock_agent.types.enabled_or_disabled_state.serialize_json(
+        capo_bedrock_agent.types.enabled_or_disabled_state._serialize_json(
             value["video_extraction_status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VideoExtractionConfiguration:
+def _deserialize_json(data: dict) -> VideoExtractionConfiguration:
     out: VideoExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("videoExtractionStatus") is not None:
         import capo_bedrock_agent.types.enabled_or_disabled_state
 
         out["video_extraction_status"] = (
-            capo_bedrock_agent.types.enabled_or_disabled_state.deserialize_json(
+            capo_bedrock_agent.types.enabled_or_disabled_state._deserialize_json(
                 data["videoExtractionStatus"]
             )
         )

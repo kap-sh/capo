@@ -31,7 +31,7 @@ class ModifyVpcEndpointServicePermissionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcEndpointServicePermissionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -44,13 +44,13 @@ def serialize_ec2_query(
     if "add_allowed_principals" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["add_allowed_principals"], pairs, f"{key_prefix}AddAllowedPrincipals"
         )
     if "remove_allowed_principals" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["remove_allowed_principals"],
             pairs,
             f"{key_prefix}RemoveAllowedPrincipals",
@@ -58,6 +58,6 @@ def serialize_ec2_query(
     if "permission_type" in value:
         import capo_ec2.types.permission_type
 
-        capo_ec2.types.permission_type.serialize_ec2_query(
+        capo_ec2.types.permission_type._serialize_ec2_query(
             value["permission_type"], pairs, f"{key_prefix}PermissionType"
         )

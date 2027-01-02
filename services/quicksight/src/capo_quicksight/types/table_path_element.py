@@ -19,7 +19,7 @@ class TablePathElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TablePathElement) -> dict:
+def _serialize_json(value: TablePathElement) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -28,7 +28,7 @@ def serialize_json(value: TablePathElement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TablePathElement:
+def _deserialize_json(data: dict) -> TablePathElement:
     out: TablePathElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

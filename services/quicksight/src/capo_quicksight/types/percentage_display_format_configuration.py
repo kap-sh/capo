@@ -37,7 +37,7 @@ class PercentageDisplayFormatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PercentageDisplayFormatConfiguration) -> dict:
+def _serialize_json(value: PercentageDisplayFormatConfiguration) -> dict:
     out: dict = {}
     if "prefix" in value:
         out["Prefix"] = value["prefix"]
@@ -47,7 +47,7 @@ def serialize_json(value: PercentageDisplayFormatConfiguration) -> dict:
         import capo_quicksight.types.numeric_separator_configuration
 
         out["SeparatorConfiguration"] = (
-            capo_quicksight.types.numeric_separator_configuration.serialize_json(
+            capo_quicksight.types.numeric_separator_configuration._serialize_json(
                 value["separator_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: PercentageDisplayFormatConfiguration) -> dict:
         import capo_quicksight.types.decimal_places_configuration
 
         out["DecimalPlacesConfiguration"] = (
-            capo_quicksight.types.decimal_places_configuration.serialize_json(
+            capo_quicksight.types.decimal_places_configuration._serialize_json(
                 value["decimal_places_configuration"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: PercentageDisplayFormatConfiguration) -> dict:
         import capo_quicksight.types.negative_value_configuration
 
         out["NegativeValueConfiguration"] = (
-            capo_quicksight.types.negative_value_configuration.serialize_json(
+            capo_quicksight.types.negative_value_configuration._serialize_json(
                 value["negative_value_configuration"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_json(value: PercentageDisplayFormatConfiguration) -> dict:
         import capo_quicksight.types.null_value_format_configuration
 
         out["NullValueFormatConfiguration"] = (
-            capo_quicksight.types.null_value_format_configuration.serialize_json(
+            capo_quicksight.types.null_value_format_configuration._serialize_json(
                 value["null_value_format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PercentageDisplayFormatConfiguration:
+def _deserialize_json(data: dict) -> PercentageDisplayFormatConfiguration:
     out: PercentageDisplayFormatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Prefix") is not None:
         out["prefix"] = data["Prefix"]
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PercentageDisplayFormatConfiguration:
         import capo_quicksight.types.numeric_separator_configuration
 
         out["separator_configuration"] = (
-            capo_quicksight.types.numeric_separator_configuration.deserialize_json(
+            capo_quicksight.types.numeric_separator_configuration._deserialize_json(
                 data["SeparatorConfiguration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PercentageDisplayFormatConfiguration:
         import capo_quicksight.types.decimal_places_configuration
 
         out["decimal_places_configuration"] = (
-            capo_quicksight.types.decimal_places_configuration.deserialize_json(
+            capo_quicksight.types.decimal_places_configuration._deserialize_json(
                 data["DecimalPlacesConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> PercentageDisplayFormatConfiguration:
         import capo_quicksight.types.negative_value_configuration
 
         out["negative_value_configuration"] = (
-            capo_quicksight.types.negative_value_configuration.deserialize_json(
+            capo_quicksight.types.negative_value_configuration._deserialize_json(
                 data["NegativeValueConfiguration"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_json(data: dict) -> PercentageDisplayFormatConfiguration:
         import capo_quicksight.types.null_value_format_configuration
 
         out["null_value_format_configuration"] = (
-            capo_quicksight.types.null_value_format_configuration.deserialize_json(
+            capo_quicksight.types.null_value_format_configuration._deserialize_json(
                 data["NullValueFormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PercentageDisplayFormatConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PercentageDisplayFormatConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prefix" in value:
         out["prefix"] = "*** Sensitive Data Redacted ***"
@@ -129,7 +129,7 @@ def redact_sensitive(value: PercentageDisplayFormatConfiguration) -> dict[str, A
         import capo_quicksight.types.null_value_format_configuration
 
         out["null_value_format_configuration"] = (
-            capo_quicksight.types.null_value_format_configuration.redact_sensitive(
+            capo_quicksight.types.null_value_format_configuration._redact_sensitive(
                 value["null_value_format_configuration"]
             )
         )

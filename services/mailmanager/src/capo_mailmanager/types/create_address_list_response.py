@@ -14,7 +14,7 @@ class CreateAddressListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAddressListResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAddressListResponse:
     out: CreateAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressListId") is not None:
         out["address_list_id"] = data["AddressListId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAddressListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAddressListResponse:
+def _deserialize_cbor(data: dict) -> CreateAddressListResponse:
     out: CreateAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressListId") is not None:
         out["address_list_id"] = data["AddressListId"]

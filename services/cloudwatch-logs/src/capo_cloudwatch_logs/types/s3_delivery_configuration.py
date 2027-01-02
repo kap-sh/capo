@@ -21,7 +21,7 @@ class S3DeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DeliveryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3DeliveryConfiguration) -> dict:
     out: dict = {}
     if "suffix_path" in value:
         out["suffixPath"] = value["suffix_path"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: S3DeliveryConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3DeliveryConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3DeliveryConfiguration:
     out: S3DeliveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("suffixPath") is not None:
         out["suffix_path"] = data["suffixPath"]

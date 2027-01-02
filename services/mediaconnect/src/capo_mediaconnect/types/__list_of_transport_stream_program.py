@@ -11,7 +11,7 @@ __listOfTransportStreamProgram: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfTransportStreamProgram:
+def _deserialize_json(data: list) -> __listOfTransportStreamProgram:
     import capo_mediaconnect.types.transport_stream_program
 
     out: __listOfTransportStreamProgram = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfTransportStreamProgram:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.transport_stream_program.deserialize_json(item)
+            capo_mediaconnect.types.transport_stream_program._deserialize_json(item)
         )
     return out

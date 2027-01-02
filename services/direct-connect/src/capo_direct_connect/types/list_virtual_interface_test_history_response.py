@@ -21,13 +21,13 @@ class ListVirtualInterfaceTestHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceTestHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceTestHistoryResponse:
     out: ListVirtualInterfaceTestHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceTestHistory") is not None:
         import capo_direct_connect.types.virtual_interface_test_history_list
 
         out["virtual_interface_test_history"] = (
-            capo_direct_connect.types.virtual_interface_test_history_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.virtual_interface_test_history_list._deserialize_aws_json_1_1(
                 data["virtualInterfaceTestHistory"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceTestHistoryRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListVirtualInterfaceTestHistoryResponse:
+def _deserialize_cbor(data: dict) -> ListVirtualInterfaceTestHistoryResponse:
     out: ListVirtualInterfaceTestHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceTestHistory") is not None:
         import capo_direct_connect.types.virtual_interface_test_history_list
 
         out["virtual_interface_test_history"] = (
-            capo_direct_connect.types.virtual_interface_test_history_list.deserialize_cbor(
+            capo_direct_connect.types.virtual_interface_test_history_list._deserialize_cbor(
                 data["virtualInterfaceTestHistory"]
             )
         )

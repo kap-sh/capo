@@ -11,7 +11,7 @@ NetworkMigrationDefinitionSummariesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkMigrationDefinitionSummariesList:
+def _deserialize_json(data: list) -> NetworkMigrationDefinitionSummariesList:
     import capo_mgn.types.network_migration_definition_summary
 
     out: NetworkMigrationDefinitionSummariesList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> NetworkMigrationDefinitionSummariesList:
         if item is None:
             continue
         out.append(
-            capo_mgn.types.network_migration_definition_summary.deserialize_json(item)
+            capo_mgn.types.network_migration_definition_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: NetworkMigrationDefinitionSummariesList) -> list[Any]:
+def _redact_sensitive(value: NetworkMigrationDefinitionSummariesList) -> list[Any]:
     import capo_mgn.types.network_migration_definition_summary
 
     return [
-        capo_mgn.types.network_migration_definition_summary.redact_sensitive(item)
+        capo_mgn.types.network_migration_definition_summary._redact_sensitive(item)
         for item in value
     ]

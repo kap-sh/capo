@@ -16,23 +16,23 @@ class DataRetrievalPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetrievalPolicy) -> dict:
+def _serialize_json(value: DataRetrievalPolicy) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_glacier.types.data_retrieval_rules_list
 
-        out["Rules"] = capo_glacier.types.data_retrieval_rules_list.serialize_json(
+        out["Rules"] = capo_glacier.types.data_retrieval_rules_list._serialize_json(
             value["rules"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataRetrievalPolicy:
+def _deserialize_json(data: dict) -> DataRetrievalPolicy:
     out: DataRetrievalPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_glacier.types.data_retrieval_rules_list
 
-        out["rules"] = capo_glacier.types.data_retrieval_rules_list.deserialize_json(
+        out["rules"] = capo_glacier.types.data_retrieval_rules_list._deserialize_json(
             data["Rules"]
         )
     return out

@@ -16,12 +16,12 @@ class AttachmentsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentsConfiguration) -> dict:
+def _serialize_json(value: AttachmentsConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.attachments_control_mode
 
     out["attachmentsControlMode"] = (
-        capo_qbusiness.types.attachments_control_mode.serialize_json(
+        capo_qbusiness.types.attachments_control_mode._serialize_json(
             value["attachments_control_mode"]
         )
     )

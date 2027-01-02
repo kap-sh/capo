@@ -20,33 +20,33 @@ class ImageBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageBlock) -> dict:
+def _serialize_json(value: ImageBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.image_format
 
-    out["format"] = capo_bedrock_runtime.types.image_format.serialize_json(
+    out["format"] = capo_bedrock_runtime.types.image_format._serialize_json(
         value["format"]
     )
     import capo_bedrock_runtime.types.image_source
 
-    out["source"] = capo_bedrock_runtime.types.image_source.serialize_json(
+    out["source"] = capo_bedrock_runtime.types.image_source._serialize_json(
         value["source"]
     )
     if "error" in value:
         import capo_bedrock_runtime.types.error_block
 
-        out["error"] = capo_bedrock_runtime.types.error_block.serialize_json(
+        out["error"] = capo_bedrock_runtime.types.error_block._serialize_json(
             value["error"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageBlock:
+def _deserialize_json(data: dict) -> ImageBlock:
     out: ImageBlock = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_bedrock_runtime.types.image_format
 
-        out["format"] = capo_bedrock_runtime.types.image_format.deserialize_json(
+        out["format"] = capo_bedrock_runtime.types.image_format._deserialize_json(
             data["format"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ImageBlock:
     if data.get("source") is not None:
         import capo_bedrock_runtime.types.image_source
 
-        out["source"] = capo_bedrock_runtime.types.image_source.deserialize_json(
+        out["source"] = capo_bedrock_runtime.types.image_source._deserialize_json(
             data["source"]
         )
     else:
@@ -66,13 +66,13 @@ def deserialize_json(data: dict) -> ImageBlock:
     if data.get("error") is not None:
         import capo_bedrock_runtime.types.error_block
 
-        out["error"] = capo_bedrock_runtime.types.error_block.deserialize_json(
+        out["error"] = capo_bedrock_runtime.types.error_block._deserialize_json(
             data["error"]
         )
     return out
 
 
-def redact_sensitive(value: ImageBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ImageBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         out["source"] = "*** Sensitive Data Redacted ***"

@@ -37,7 +37,7 @@ class CreateAppRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAppRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: CreateAppRequest) -> dict:
     if "app_type" in value:
         import capo_sagemaker.types.app_type
 
-        out["AppType"] = capo_sagemaker.types.app_type.serialize_aws_json_1_1(
+        out["AppType"] = capo_sagemaker.types.app_type._serialize_aws_json_1_1(
             value["app_type"]
         )
     if "app_name" in value:
@@ -56,14 +56,16 @@ def serialize_aws_json_1_1(value: CreateAppRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "resource_spec" in value:
         import capo_sagemaker.types.resource_spec
 
-        out["ResourceSpec"] = capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
-            value["resource_spec"]
+        out["ResourceSpec"] = (
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
+                value["resource_spec"]
+            )
         )
     if "recovery_mode" in value:
         out["RecoveryMode"] = value["recovery_mode"]

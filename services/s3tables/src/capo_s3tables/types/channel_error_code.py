@@ -11,5 +11,5 @@ ChannelErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChannelErrorCode:
+def _deserialize_json(data: str) -> ChannelErrorCode:
     return cast(ChannelErrorCode, data)

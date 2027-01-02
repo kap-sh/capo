@@ -38,11 +38,11 @@ class RegisterServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterServiceInput) -> dict:
+def _serialize_json(value: RegisterServiceInput) -> dict:
     out: dict = {}
     import capo_devops_agent.types.service_details
 
-    out["serviceDetails"] = capo_devops_agent.types.service_details.serialize_json(
+    out["serviceDetails"] = capo_devops_agent.types.service_details._serialize_json(
         value["service_details"]
     )
     if "kms_key_arn" in value:
@@ -62,17 +62,17 @@ def serialize_json(value: RegisterServiceInput) -> dict:
     if "tags" in value:
         import capo_devops_agent.types.tags
 
-        out["tags"] = capo_devops_agent.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_devops_agent.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: RegisterServiceInput) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterServiceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_details" in value:
         import capo_devops_agent.types.service_details
 
         out["service_details"] = (
-            capo_devops_agent.types.service_details.redact_sensitive(
+            capo_devops_agent.types.service_details._redact_sensitive(
                 value["service_details"]
             )
         )

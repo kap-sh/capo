@@ -9,9 +9,9 @@ TaskActionOnBlockingInstances: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskActionOnBlockingInstances) -> str:
+def _serialize_json(value: TaskActionOnBlockingInstances) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TaskActionOnBlockingInstances:
+def _deserialize_json(data: str) -> TaskActionOnBlockingInstances:
     return cast(TaskActionOnBlockingInstances, data)

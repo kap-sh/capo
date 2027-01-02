@@ -13,18 +13,18 @@ DBClusterOptionGroupMemberships: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterOptionGroupMemberships:
+def _deserialize_query(el: Element) -> DBClusterOptionGroupMemberships:
     import capo_rds.types.db_cluster_option_group_status
 
     out: DBClusterOptionGroupMemberships = []
     for child in el.findall("DBClusterOptionGroup"):
         out.append(
-            capo_rds.types.db_cluster_option_group_status.deserialize_query(child)
+            capo_rds.types.db_cluster_option_group_status._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> DBClusterOptionGroupMemberships:
     import capo_rds.types.db_cluster_option_group_status
@@ -32,6 +32,6 @@ def deserialize_query_flat(
     out: DBClusterOptionGroupMemberships = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.db_cluster_option_group_status.deserialize_query(child)
+            capo_rds.types.db_cluster_option_group_status._deserialize_query(child)
         )
     return out

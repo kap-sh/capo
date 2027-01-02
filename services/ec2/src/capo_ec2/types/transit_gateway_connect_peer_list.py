@@ -13,18 +13,18 @@ TransitGatewayConnectPeerList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerList:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerList:
     import capo_ec2.types.transit_gateway_connect_peer
 
     out: TransitGatewayConnectPeerList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.transit_gateway_connect_peer.deserialize_ec2_query(child)
+            capo_ec2.types.transit_gateway_connect_peer._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TransitGatewayConnectPeerList:
     import capo_ec2.types.transit_gateway_connect_peer
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: TransitGatewayConnectPeerList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.transit_gateway_connect_peer.deserialize_ec2_query(child)
+            capo_ec2.types.transit_gateway_connect_peer._deserialize_ec2_query(child)
         )
     return out

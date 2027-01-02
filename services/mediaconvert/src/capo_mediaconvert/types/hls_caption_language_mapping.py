@@ -27,7 +27,7 @@ class HlsCaptionLanguageMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsCaptionLanguageMapping) -> dict:
+def _serialize_json(value: HlsCaptionLanguageMapping) -> dict:
     out: dict = {}
     if "caption_channel" in value:
         out["captionChannel"] = value["caption_channel"]
@@ -36,7 +36,7 @@ def serialize_json(value: HlsCaptionLanguageMapping) -> dict:
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "language_description" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: HlsCaptionLanguageMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsCaptionLanguageMapping:
+def _deserialize_json(data: dict) -> HlsCaptionLanguageMapping:
     out: HlsCaptionLanguageMapping = {}  # type: ignore[typeddict-item]
     if data.get("captionChannel") is not None:
         out["caption_channel"] = data["captionChannel"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> HlsCaptionLanguageMapping:
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("languageDescription") is not None:

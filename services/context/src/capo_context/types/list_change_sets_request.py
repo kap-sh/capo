@@ -31,22 +31,24 @@ class ListChangeSetsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListChangeSetsRequest) -> dict:
+def _serialize_cbor(value: ListChangeSetsRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     import capo_context.types.change_set_status
 
-    out["status"] = capo_context.types.change_set_status.serialize_cbor(value["status"])
+    out["status"] = capo_context.types.change_set_status._serialize_cbor(
+        value["status"]
+    )
     if "access_control" in value:
         import capo_context.types.access_control
 
-        out["accessControl"] = capo_context.types.access_control.serialize_cbor(
+        out["accessControl"] = capo_context.types.access_control._serialize_cbor(
             value["access_control"]
         )
     if "generated_by" in value:
         import capo_context.types.activity
 
-        out["generatedBy"] = capo_context.types.activity.serialize_cbor(
+        out["generatedBy"] = capo_context.types.activity._serialize_cbor(
             value["generated_by"]
         )
     if "max_results" in value:

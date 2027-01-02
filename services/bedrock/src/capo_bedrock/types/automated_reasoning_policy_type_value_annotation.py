@@ -40,7 +40,7 @@ AutomatedReasoningPolicyTypeValueAnnotation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyTypeValueAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyTypeValueAnnotation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AutomatedReasoningPolicyTypeValueAnnotation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: AutomatedReasoningPolicyTypeValueAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_add_type_value
 
         return {
-            "addTypeValue": capo_bedrock.types.automated_reasoning_policy_add_type_value.serialize_json(
+            "addTypeValue": capo_bedrock.types.automated_reasoning_policy_add_type_value._serialize_json(
                 value["addTypeValue"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: AutomatedReasoningPolicyTypeValueAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_update_type_value
 
         return {
-            "updateTypeValue": capo_bedrock.types.automated_reasoning_policy_update_type_value.serialize_json(
+            "updateTypeValue": capo_bedrock.types.automated_reasoning_policy_update_type_value._serialize_json(
                 value["updateTypeValue"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: AutomatedReasoningPolicyTypeValueAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_delete_type_value
 
         return {
-            "deleteTypeValue": capo_bedrock.types.automated_reasoning_policy_delete_type_value.serialize_json(
+            "deleteTypeValue": capo_bedrock.types.automated_reasoning_policy_delete_type_value._serialize_json(
                 value["deleteTypeValue"]
             )
         }
@@ -75,12 +75,12 @@ def serialize_json(value: AutomatedReasoningPolicyTypeValueAnnotation) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyTypeValueAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyTypeValueAnnotation:
     if data.get("addTypeValue") is not None:
         import capo_bedrock.types.automated_reasoning_policy_add_type_value
 
         return {
-            "addTypeValue": capo_bedrock.types.automated_reasoning_policy_add_type_value.deserialize_json(
+            "addTypeValue": capo_bedrock.types.automated_reasoning_policy_add_type_value._deserialize_json(
                 data["addTypeValue"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyTypeValueAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_update_type_value
 
         return {
-            "updateTypeValue": capo_bedrock.types.automated_reasoning_policy_update_type_value.deserialize_json(
+            "updateTypeValue": capo_bedrock.types.automated_reasoning_policy_update_type_value._deserialize_json(
                 data["updateTypeValue"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyTypeValueAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_delete_type_value
 
         return {
-            "deleteTypeValue": capo_bedrock.types.automated_reasoning_policy_delete_type_value.deserialize_json(
+            "deleteTypeValue": capo_bedrock.types.automated_reasoning_policy_delete_type_value._deserialize_json(
                 data["deleteTypeValue"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyTypeValueAnnotation:
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyTypeValueAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -119,7 +119,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_add_type_value
 
         out["addTypeValue"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_type_value.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_type_value._redact_sensitive(
                 value["addTypeValue"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_update_type_value
 
         out["updateTypeValue"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_type_value.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_type_value._redact_sensitive(
                 value["updateTypeValue"]
             )
         )

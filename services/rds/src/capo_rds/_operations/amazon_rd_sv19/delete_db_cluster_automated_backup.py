@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterAutomatedBackupNotFoundFault":
-            raise capo_rds.errors.db_cluster_automated_backup_not_found_fault.DBClusterAutomatedBackupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_automated_backup_not_found_fault.DBClusterAutomatedBackupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterAutomatedBackupStateFault":
-            raise capo_rds.errors.invalid_db_cluster_automated_backup_state_fault.InvalidDBClusterAutomatedBackupStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_automated_backup_state_fault.InvalidDBClusterAutomatedBackupStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.delete_db_cluster_automated_backup_result.DeleteDBClusterAutomatedBackupResult:
     root = fromstring(response.read())
     result = root.find("DeleteDBClusterAutomatedBackupResult")
-    out: capo_rds.types.delete_db_cluster_automated_backup_result.DeleteDBClusterAutomatedBackupResult = capo_rds.types.delete_db_cluster_automated_backup_result.deserialize_query(
+    out: capo_rds.types.delete_db_cluster_automated_backup_result.DeleteDBClusterAutomatedBackupResult = capo_rds.types.delete_db_cluster_automated_backup_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.delete_db_cluster_automated_backup_result.DeleteDBClusterAutomatedBackupResult:
     root = fromstring(await response.aread())
     result = root.find("DeleteDBClusterAutomatedBackupResult")
-    out: capo_rds.types.delete_db_cluster_automated_backup_result.DeleteDBClusterAutomatedBackupResult = capo_rds.types.delete_db_cluster_automated_backup_result.deserialize_query(
+    out: capo_rds.types.delete_db_cluster_automated_backup_result.DeleteDBClusterAutomatedBackupResult = capo_rds.types.delete_db_cluster_automated_backup_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteDBClusterAutomatedBackup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.delete_db_cluster_automated_backup_message.serialize_query(
+    capo_rds.types.delete_db_cluster_automated_backup_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

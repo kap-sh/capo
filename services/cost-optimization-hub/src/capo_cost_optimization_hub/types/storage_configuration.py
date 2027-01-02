@@ -11,7 +11,7 @@ class StorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StorageConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> StorageConfiguration:
     out: StorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

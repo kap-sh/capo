@@ -19,13 +19,13 @@ class AIPromptVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIPromptVersionSummary:
+def _deserialize_json(data: dict) -> AIPromptVersionSummary:
     out: AIPromptVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("aiPromptSummary") is not None:
         import capo_qconnect.types.ai_prompt_summary
 
         out["ai_prompt_summary"] = (
-            capo_qconnect.types.ai_prompt_summary.deserialize_json(
+            capo_qconnect.types.ai_prompt_summary._deserialize_json(
                 data["aiPromptSummary"]
             )
         )

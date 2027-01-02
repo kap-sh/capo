@@ -13,12 +13,12 @@ OpsEntityItemMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpsEntityItemMap:
+def _deserialize_aws_json_1_1(data: dict) -> OpsEntityItemMap:
     out: OpsEntityItemMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_ssm.types.ops_entity_item
 
-        out[key] = capo_ssm.types.ops_entity_item.deserialize_aws_json_1_1(value)
+        out[key] = capo_ssm.types.ops_entity_item._deserialize_aws_json_1_1(value)
     return out

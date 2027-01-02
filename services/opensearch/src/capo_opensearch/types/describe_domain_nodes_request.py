@@ -14,6 +14,6 @@ class DescribeDomainNodesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainNodesRequest) -> dict:
+def _serialize_json(value: DescribeDomainNodesRequest) -> dict:
     out: dict = {}
     return out

@@ -19,13 +19,13 @@ class ArtifactSourceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactSourceType) -> dict:
+def _serialize_aws_json_1_1(value: ArtifactSourceType) -> dict:
     out: dict = {}
     if "source_id_type" in value:
         import capo_sagemaker.types.artifact_source_id_type
 
         out["SourceIdType"] = (
-            capo_sagemaker.types.artifact_source_id_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.artifact_source_id_type._serialize_aws_json_1_1(
                 value["source_id_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: ArtifactSourceType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ArtifactSourceType:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactSourceType:
     out: ArtifactSourceType = {}  # type: ignore[typeddict-item]
     if data.get("SourceIdType") is not None:
         import capo_sagemaker.types.artifact_source_id_type
 
         out["source_id_type"] = (
-            capo_sagemaker.types.artifact_source_id_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.artifact_source_id_type._deserialize_aws_json_1_1(
                 data["SourceIdType"]
             )
         )

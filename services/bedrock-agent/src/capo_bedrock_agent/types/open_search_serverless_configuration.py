@@ -22,21 +22,21 @@ class OpenSearchServerlessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchServerlessConfiguration) -> dict:
+def _serialize_json(value: OpenSearchServerlessConfiguration) -> dict:
     out: dict = {}
     out["collectionArn"] = value["collection_arn"]
     out["vectorIndexName"] = value["vector_index_name"]
     import capo_bedrock_agent.types.open_search_serverless_field_mapping
 
     out["fieldMapping"] = (
-        capo_bedrock_agent.types.open_search_serverless_field_mapping.serialize_json(
+        capo_bedrock_agent.types.open_search_serverless_field_mapping._serialize_json(
             value["field_mapping"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> OpenSearchServerlessConfiguration:
+def _deserialize_json(data: dict) -> OpenSearchServerlessConfiguration:
     out: OpenSearchServerlessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("collectionArn") is not None:
         out["collection_arn"] = data["collectionArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> OpenSearchServerlessConfiguration:
         import capo_bedrock_agent.types.open_search_serverless_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.open_search_serverless_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.open_search_serverless_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )

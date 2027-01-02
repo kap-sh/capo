@@ -26,13 +26,13 @@ class DetectionRuleRuntimePlatforms(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectionRuleRuntimePlatforms:
+def _deserialize_json(data: dict) -> DetectionRuleRuntimePlatforms:
     out: DetectionRuleRuntimePlatforms = {}  # type: ignore[typeddict-item]
     if data.get("eks") is not None:
         import capo_guardduty.types.detection_rule_eks_requirements
 
         out["eks"] = (
-            capo_guardduty.types.detection_rule_eks_requirements.deserialize_json(
+            capo_guardduty.types.detection_rule_eks_requirements._deserialize_json(
                 data["eks"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DetectionRuleRuntimePlatforms:
         import capo_guardduty.types.detection_rule_ec2_requirements
 
         out["ec2"] = (
-            capo_guardduty.types.detection_rule_ec2_requirements.deserialize_json(
+            capo_guardduty.types.detection_rule_ec2_requirements._deserialize_json(
                 data["ec2"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DetectionRuleRuntimePlatforms:
         import capo_guardduty.types.detection_rule_ecs_fargate_requirements
 
         out["ecs_fargate"] = (
-            capo_guardduty.types.detection_rule_ecs_fargate_requirements.deserialize_json(
+            capo_guardduty.types.detection_rule_ecs_fargate_requirements._deserialize_json(
                 data["ecsFargate"]
             )
         )

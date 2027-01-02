@@ -8,6 +8,6 @@ class CancelMetadataGenerationRunOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelMetadataGenerationRunOutput:
+def _deserialize_json(data: dict) -> CancelMetadataGenerationRunOutput:
     out: CancelMetadataGenerationRunOutput = {}  # type: ignore[typeddict-item]
     return out

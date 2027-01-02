@@ -9,5 +9,5 @@ DomainComponentList: TypeAlias = list["capo_acm.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DomainComponentList:
+def _deserialize_aws_json_1_1(data: list) -> DomainComponentList:
     return [item for item in data if item is not None]

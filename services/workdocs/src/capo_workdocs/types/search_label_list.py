@@ -9,5 +9,5 @@ SearchLabelList: TypeAlias = list["capo_workdocs.types.search_label.SearchLabel"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchLabelList) -> list:
+def _serialize_json(value: SearchLabelList) -> list:
     return list(value)

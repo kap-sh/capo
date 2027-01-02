@@ -21,13 +21,13 @@ class ListAlarmMuteRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAlarmMuteRulesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListAlarmMuteRulesOutput:
     out: ListAlarmMuteRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmMuteRuleSummaries") is not None:
         import capo_cloudwatch.types.alarm_mute_rule_summaries
 
         out["alarm_mute_rule_summaries"] = (
-            capo_cloudwatch.types.alarm_mute_rule_summaries.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_mute_rule_summaries._deserialize_aws_json_1_0(
                 data["AlarmMuteRuleSummaries"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListAlarmMuteRulesOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListAlarmMuteRulesOutput:
+def _deserialize_query(el: Element) -> ListAlarmMuteRulesOutput:
     out: ListAlarmMuteRulesOutput = {}  # type: ignore[typeddict-item]
     child_alarm_mute_rule_summaries = el.find("AlarmMuteRuleSummaries")
     if child_alarm_mute_rule_summaries is not None:
         import capo_cloudwatch.types.alarm_mute_rule_summaries
 
         out["alarm_mute_rule_summaries"] = (
-            capo_cloudwatch.types.alarm_mute_rule_summaries.deserialize_query(
+            capo_cloudwatch.types.alarm_mute_rule_summaries._deserialize_query(
                 child_alarm_mute_rule_summaries
             )
         )
@@ -55,13 +55,13 @@ def deserialize_query(el: Element) -> ListAlarmMuteRulesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAlarmMuteRulesOutput:
+def _deserialize_cbor(data: dict) -> ListAlarmMuteRulesOutput:
     out: ListAlarmMuteRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmMuteRuleSummaries") is not None:
         import capo_cloudwatch.types.alarm_mute_rule_summaries
 
         out["alarm_mute_rule_summaries"] = (
-            capo_cloudwatch.types.alarm_mute_rule_summaries.deserialize_cbor(
+            capo_cloudwatch.types.alarm_mute_rule_summaries._deserialize_cbor(
                 data["AlarmMuteRuleSummaries"]
             )
         )

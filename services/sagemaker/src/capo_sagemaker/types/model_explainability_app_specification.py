@@ -22,7 +22,7 @@ class ModelExplainabilityAppSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelExplainabilityAppSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ModelExplainabilityAppSpecification) -> dict:
     out: dict = {}
     if "image_uri" in value:
         out["ImageUri"] = value["image_uri"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: ModelExplainabilityAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelExplainabilityAppSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> ModelExplainabilityAppSpecification:
     out: ModelExplainabilityAppSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ImageUri") is not None:
         out["image_uri"] = data["ImageUri"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelExplainabilityAppSpecification:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )

@@ -43,55 +43,55 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_ecr_public.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ImageAlreadyExistsException":
-            raise capo_ecr_public.errors.image_already_exists_exception.ImageAlreadyExistsException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.image_already_exists_exception.ImageAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ImageDigestDoesNotMatchException":
-            raise capo_ecr_public.errors.image_digest_does_not_match_exception.ImageDigestDoesNotMatchException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.image_digest_does_not_match_exception.ImageDigestDoesNotMatchException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ImageTagAlreadyExistsException":
-            raise capo_ecr_public.errors.image_tag_already_exists_exception.ImageTagAlreadyExistsException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.image_tag_already_exists_exception.ImageTagAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LayersNotFoundException":
-            raise capo_ecr_public.errors.layers_not_found_exception.LayersNotFoundException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.layers_not_found_exception.LayersNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_ecr_public.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ReferencedImagesNotFoundException":
-            raise capo_ecr_public.errors.referenced_images_not_found_exception.ReferencedImagesNotFoundException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.referenced_images_not_found_exception.ReferencedImagesNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RegistryNotFoundException":
-            raise capo_ecr_public.errors.registry_not_found_exception.RegistryNotFoundException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.registry_not_found_exception.RegistryNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNotFoundException":
-            raise capo_ecr_public.errors.repository_not_found_exception.RepositoryNotFoundException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.repository_not_found_exception.RepositoryNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr_public.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedCommandException":
-            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ecr_public.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecr_public.types.put_image_response.PutImageResponse:
     out: capo_ecr_public.types.put_image_response.PutImageResponse = (
-        capo_ecr_public.types.put_image_response.deserialize_aws_json_1_1(
+        capo_ecr_public.types.put_image_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -113,7 +113,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr_public.types.put_image_response.PutImageResponse:
     out: capo_ecr_public.types.put_image_response.PutImageResponse = (
-        capo_ecr_public.types.put_image_response.deserialize_aws_json_1_1(
+        capo_ecr_public.types.put_image_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -165,7 +165,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SpencerFrontendService.PutImage"
     body: bytes | None = json.dumps(
-        capo_ecr_public.types.put_image_request.serialize_aws_json_1_1(input_),
+        capo_ecr_public.types.put_image_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

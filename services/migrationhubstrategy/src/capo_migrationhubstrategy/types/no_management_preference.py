@@ -14,25 +14,25 @@ class NoManagementPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoManagementPreference) -> dict:
+def _serialize_json(value: NoManagementPreference) -> dict:
     out: dict = {}
     import capo_migrationhubstrategy.types.no_preference_target_destinations
 
     out["targetDestination"] = (
-        capo_migrationhubstrategy.types.no_preference_target_destinations.serialize_json(
+        capo_migrationhubstrategy.types.no_preference_target_destinations._serialize_json(
             value["target_destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> NoManagementPreference:
+def _deserialize_json(data: dict) -> NoManagementPreference:
     out: NoManagementPreference = {}  # type: ignore[typeddict-item]
     if data.get("targetDestination") is not None:
         import capo_migrationhubstrategy.types.no_preference_target_destinations
 
         out["target_destination"] = (
-            capo_migrationhubstrategy.types.no_preference_target_destinations.deserialize_json(
+            capo_migrationhubstrategy.types.no_preference_target_destinations._deserialize_json(
                 data["targetDestination"]
             )
         )

@@ -23,17 +23,17 @@ class EmbeddedCryptoWallet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedCryptoWallet) -> dict:
+def _serialize_json(value: EmbeddedCryptoWallet) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.crypto_wallet_network
 
-    out["network"] = capo_bedrock_agentcore.types.crypto_wallet_network.serialize_json(
+    out["network"] = capo_bedrock_agentcore.types.crypto_wallet_network._serialize_json(
         value["network"]
     )
     import capo_bedrock_agentcore.types.linked_account_list
 
     out["linkedAccounts"] = (
-        capo_bedrock_agentcore.types.linked_account_list.serialize_json(
+        capo_bedrock_agentcore.types.linked_account_list._serialize_json(
             value["linked_accounts"]
         )
     )
@@ -44,13 +44,13 @@ def serialize_json(value: EmbeddedCryptoWallet) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddedCryptoWallet:
+def _deserialize_json(data: dict) -> EmbeddedCryptoWallet:
     out: EmbeddedCryptoWallet = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:
         import capo_bedrock_agentcore.types.crypto_wallet_network
 
         out["network"] = (
-            capo_bedrock_agentcore.types.crypto_wallet_network.deserialize_json(
+            capo_bedrock_agentcore.types.crypto_wallet_network._deserialize_json(
                 data["network"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> EmbeddedCryptoWallet:
         import capo_bedrock_agentcore.types.linked_account_list
 
         out["linked_accounts"] = (
-            capo_bedrock_agentcore.types.linked_account_list.deserialize_json(
+            capo_bedrock_agentcore.types.linked_account_list._deserialize_json(
                 data["linkedAccounts"]
             )
         )
@@ -77,13 +77,13 @@ def deserialize_json(data: dict) -> EmbeddedCryptoWallet:
     return out
 
 
-def redact_sensitive(value: EmbeddedCryptoWallet) -> dict[str, Any]:
+def _redact_sensitive(value: EmbeddedCryptoWallet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "linked_accounts" in value:
         import capo_bedrock_agentcore.types.linked_account_list
 
         out["linked_accounts"] = (
-            capo_bedrock_agentcore.types.linked_account_list.redact_sensitive(
+            capo_bedrock_agentcore.types.linked_account_list._redact_sensitive(
                 value["linked_accounts"]
             )
         )

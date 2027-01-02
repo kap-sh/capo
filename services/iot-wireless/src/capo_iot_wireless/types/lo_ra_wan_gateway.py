@@ -31,7 +31,7 @@ class LoRaWANGateway(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANGateway) -> dict:
+def _serialize_json(value: LoRaWANGateway) -> dict:
     out: dict = {}
     if "gateway_eui" in value:
         out["GatewayEui"] = value["gateway_eui"]
@@ -40,25 +40,27 @@ def serialize_json(value: LoRaWANGateway) -> dict:
     if "join_eui_filters" in value:
         import capo_iot_wireless.types.join_eui_filters
 
-        out["JoinEuiFilters"] = capo_iot_wireless.types.join_eui_filters.serialize_json(
-            value["join_eui_filters"]
+        out["JoinEuiFilters"] = (
+            capo_iot_wireless.types.join_eui_filters._serialize_json(
+                value["join_eui_filters"]
+            )
         )
     if "net_id_filters" in value:
         import capo_iot_wireless.types.net_id_filters
 
-        out["NetIdFilters"] = capo_iot_wireless.types.net_id_filters.serialize_json(
+        out["NetIdFilters"] = capo_iot_wireless.types.net_id_filters._serialize_json(
             value["net_id_filters"]
         )
     if "sub_bands" in value:
         import capo_iot_wireless.types.sub_bands
 
-        out["SubBands"] = capo_iot_wireless.types.sub_bands.serialize_json(
+        out["SubBands"] = capo_iot_wireless.types.sub_bands._serialize_json(
             value["sub_bands"]
         )
     if "beaconing" in value:
         import capo_iot_wireless.types.beaconing
 
-        out["Beaconing"] = capo_iot_wireless.types.beaconing.serialize_json(
+        out["Beaconing"] = capo_iot_wireless.types.beaconing._serialize_json(
             value["beaconing"]
         )
     if "max_eirp" in value:
@@ -74,7 +76,7 @@ def serialize_json(value: LoRaWANGateway) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANGateway:
+def _deserialize_json(data: dict) -> LoRaWANGateway:
     out: LoRaWANGateway = {}  # type: ignore[typeddict-item]
     if data.get("GatewayEui") is not None:
         out["gateway_eui"] = data["GatewayEui"]
@@ -84,26 +86,28 @@ def deserialize_json(data: dict) -> LoRaWANGateway:
         import capo_iot_wireless.types.join_eui_filters
 
         out["join_eui_filters"] = (
-            capo_iot_wireless.types.join_eui_filters.deserialize_json(
+            capo_iot_wireless.types.join_eui_filters._deserialize_json(
                 data["JoinEuiFilters"]
             )
         )
     if data.get("NetIdFilters") is not None:
         import capo_iot_wireless.types.net_id_filters
 
-        out["net_id_filters"] = capo_iot_wireless.types.net_id_filters.deserialize_json(
-            data["NetIdFilters"]
+        out["net_id_filters"] = (
+            capo_iot_wireless.types.net_id_filters._deserialize_json(
+                data["NetIdFilters"]
+            )
         )
     if data.get("SubBands") is not None:
         import capo_iot_wireless.types.sub_bands
 
-        out["sub_bands"] = capo_iot_wireless.types.sub_bands.deserialize_json(
+        out["sub_bands"] = capo_iot_wireless.types.sub_bands._deserialize_json(
             data["SubBands"]
         )
     if data.get("Beaconing") is not None:
         import capo_iot_wireless.types.beaconing
 
-        out["beaconing"] = capo_iot_wireless.types.beaconing.deserialize_json(
+        out["beaconing"] = capo_iot_wireless.types.beaconing._deserialize_json(
             data["Beaconing"]
         )
     if data.get("MaxEirp") is not None:

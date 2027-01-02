@@ -11,7 +11,7 @@ VpcConfigurationDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VpcConfigurationDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> VpcConfigurationDescriptions:
     import capo_kinesis_analytics_v2.types.vpc_configuration_description
 
     out: VpcConfigurationDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> VpcConfigurationDescriptions:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics_v2.types.vpc_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.vpc_configuration_description._deserialize_aws_json_1_1(
                 item
             )
         )

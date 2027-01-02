@@ -8,6 +8,6 @@ class InitializeServiceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitializeServiceRequest) -> dict:
+def _serialize_json(value: InitializeServiceRequest) -> dict:
     out: dict = {}
     return out

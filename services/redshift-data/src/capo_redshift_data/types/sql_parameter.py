@@ -17,14 +17,14 @@ class SqlParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlParameter) -> dict:
+def _serialize_aws_json_1_1(value: SqlParameter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SqlParameter:
+def _deserialize_aws_json_1_1(data: dict) -> SqlParameter:
     out: SqlParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

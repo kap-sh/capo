@@ -36,7 +36,7 @@ class VTLDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VTLDevice:
+def _deserialize_aws_json_1_1(data: dict) -> VTLDevice:
     out: VTLDevice = {}  # type: ignore[typeddict-item]
     if data.get("VTLDeviceARN") is not None:
         out["vtl_device_arn"] = data["VTLDeviceARN"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> VTLDevice:
         import capo_storage_gateway.types.devicei_scsi_attributes
 
         out["devicei_scsi_attributes"] = (
-            capo_storage_gateway.types.devicei_scsi_attributes.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.devicei_scsi_attributes._deserialize_aws_json_1_1(
                 data["DeviceiSCSIAttributes"]
             )
         )

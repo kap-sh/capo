@@ -26,7 +26,7 @@ class PermissionGroupByUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PermissionGroupByUser:
+def _deserialize_json(data: dict) -> PermissionGroupByUser:
     out: PermissionGroupByUser = {}  # type: ignore[typeddict-item]
     if data.get("permissionGroupId") is not None:
         out["permission_group_id"] = data["permissionGroupId"]
@@ -36,14 +36,14 @@ def deserialize_json(data: dict) -> PermissionGroupByUser:
         import capo_finspace_data.types.permission_group_membership_status
 
         out["membership_status"] = (
-            capo_finspace_data.types.permission_group_membership_status.deserialize_json(
+            capo_finspace_data.types.permission_group_membership_status._deserialize_json(
                 data["membershipStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PermissionGroupByUser) -> dict[str, Any]:
+def _redact_sensitive(value: PermissionGroupByUser) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

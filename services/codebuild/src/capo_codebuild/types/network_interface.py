@@ -18,7 +18,7 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("subnetId") is not None:
         out["subnet_id"] = data["subnetId"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkInterface:
+def _deserialize_cbor(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("subnetId") is not None:
         out["subnet_id"] = data["subnetId"]

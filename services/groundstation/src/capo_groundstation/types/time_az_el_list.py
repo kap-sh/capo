@@ -9,10 +9,10 @@ TimeAzElList: TypeAlias = list["capo_groundstation.types.time_az_el.TimeAzEl"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeAzElList) -> list:
+def _serialize_json(value: TimeAzElList) -> list:
     import capo_groundstation.types.time_az_el
 
     out: list = []
     for item in value:
-        out.append(capo_groundstation.types.time_az_el.serialize_json(item))
+        out.append(capo_groundstation.types.time_az_el._serialize_json(item))
     return out

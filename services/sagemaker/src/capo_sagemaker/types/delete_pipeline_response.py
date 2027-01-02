@@ -14,7 +14,7 @@ class DeletePipelineResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeletePipelineResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeletePipelineResponse:
     out: DeletePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:
         out["pipeline_arn"] = data["PipelineArn"]

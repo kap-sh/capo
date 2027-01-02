@@ -21,13 +21,13 @@ class EncryptionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EncryptionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionSummary:
     out: EncryptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("encryptionKeyProvider") is not None:
         import capo_odb.types.encryption_key_provider
 
         out["encryption_key_provider"] = (
-            capo_odb.types.encryption_key_provider.deserialize_aws_json_1_0(
+            capo_odb.types.encryption_key_provider._deserialize_aws_json_1_0(
                 data["encryptionKeyProvider"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionSummary:
         import capo_odb.types.encryption_key_configuration
 
         out["encryption_key_configuration"] = (
-            capo_odb.types.encryption_key_configuration.deserialize_aws_json_1_0(
+            capo_odb.types.encryption_key_configuration._deserialize_aws_json_1_0(
                 data["encryptionKeyConfiguration"]
             )
         )

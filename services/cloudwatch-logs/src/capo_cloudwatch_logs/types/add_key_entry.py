@@ -22,7 +22,7 @@ class AddKeyEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddKeyEntry) -> dict:
+def _serialize_aws_json_1_1(value: AddKeyEntry) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: AddKeyEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AddKeyEntry:
+def _deserialize_aws_json_1_1(data: dict) -> AddKeyEntry:
     out: AddKeyEntry = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

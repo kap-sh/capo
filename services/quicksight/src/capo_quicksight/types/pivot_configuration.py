@@ -17,19 +17,19 @@ class PivotConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotConfiguration) -> dict:
+def _serialize_json(value: PivotConfiguration) -> dict:
     out: dict = {}
     if "label_column_name" in value:
         out["LabelColumnName"] = value["label_column_name"]
     import capo_quicksight.types.pivoted_label_list
 
-    out["PivotedLabels"] = capo_quicksight.types.pivoted_label_list.serialize_json(
+    out["PivotedLabels"] = capo_quicksight.types.pivoted_label_list._serialize_json(
         value["pivoted_labels"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PivotConfiguration:
+def _deserialize_json(data: dict) -> PivotConfiguration:
     out: PivotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LabelColumnName") is not None:
         out["label_column_name"] = data["LabelColumnName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> PivotConfiguration:
         import capo_quicksight.types.pivoted_label_list
 
         out["pivoted_labels"] = (
-            capo_quicksight.types.pivoted_label_list.deserialize_json(
+            capo_quicksight.types.pivoted_label_list._deserialize_json(
                 data["PivotedLabels"]
             )
         )

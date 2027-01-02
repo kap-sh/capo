@@ -28,7 +28,7 @@ BatchRunSettings: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRunSettings) -> dict:
+def _serialize_json(value: BatchRunSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BatchRunSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: BatchRunSettings) -> dict:
         import capo_omics.types.inline_settings
 
         return {
-            "inlineSettings": capo_omics.types.inline_settings.serialize_json(
+            "inlineSettings": capo_omics.types.inline_settings._serialize_json(
                 value["inlineSettings"]
             )
         }

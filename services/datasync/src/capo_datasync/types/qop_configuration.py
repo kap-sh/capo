@@ -21,13 +21,13 @@ class QopConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QopConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: QopConfiguration) -> dict:
     out: dict = {}
     if "rpc_protection" in value:
         import capo_datasync.types.hdfs_rpc_protection
 
         out["RpcProtection"] = (
-            capo_datasync.types.hdfs_rpc_protection.serialize_aws_json_1_1(
+            capo_datasync.types.hdfs_rpc_protection._serialize_aws_json_1_1(
                 value["rpc_protection"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: QopConfiguration) -> dict:
         import capo_datasync.types.hdfs_data_transfer_protection
 
         out["DataTransferProtection"] = (
-            capo_datasync.types.hdfs_data_transfer_protection.serialize_aws_json_1_1(
+            capo_datasync.types.hdfs_data_transfer_protection._serialize_aws_json_1_1(
                 value["data_transfer_protection"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QopConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> QopConfiguration:
     out: QopConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RpcProtection") is not None:
         import capo_datasync.types.hdfs_rpc_protection
 
         out["rpc_protection"] = (
-            capo_datasync.types.hdfs_rpc_protection.deserialize_aws_json_1_1(
+            capo_datasync.types.hdfs_rpc_protection._deserialize_aws_json_1_1(
                 data["RpcProtection"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> QopConfiguration:
         import capo_datasync.types.hdfs_data_transfer_protection
 
         out["data_transfer_protection"] = (
-            capo_datasync.types.hdfs_data_transfer_protection.deserialize_aws_json_1_1(
+            capo_datasync.types.hdfs_data_transfer_protection._deserialize_aws_json_1_1(
                 data["DataTransferProtection"]
             )
         )
@@ -64,32 +64,32 @@ def deserialize_aws_json_1_1(data: dict) -> QopConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QopConfiguration) -> dict:
+def _serialize_cbor(value: QopConfiguration) -> dict:
     out: dict = {}
     if "rpc_protection" in value:
         import capo_datasync.types.hdfs_rpc_protection
 
-        out["RpcProtection"] = capo_datasync.types.hdfs_rpc_protection.serialize_cbor(
+        out["RpcProtection"] = capo_datasync.types.hdfs_rpc_protection._serialize_cbor(
             value["rpc_protection"]
         )
     if "data_transfer_protection" in value:
         import capo_datasync.types.hdfs_data_transfer_protection
 
         out["DataTransferProtection"] = (
-            capo_datasync.types.hdfs_data_transfer_protection.serialize_cbor(
+            capo_datasync.types.hdfs_data_transfer_protection._serialize_cbor(
                 value["data_transfer_protection"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> QopConfiguration:
+def _deserialize_cbor(data: dict) -> QopConfiguration:
     out: QopConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RpcProtection") is not None:
         import capo_datasync.types.hdfs_rpc_protection
 
         out["rpc_protection"] = (
-            capo_datasync.types.hdfs_rpc_protection.deserialize_cbor(
+            capo_datasync.types.hdfs_rpc_protection._deserialize_cbor(
                 data["RpcProtection"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> QopConfiguration:
         import capo_datasync.types.hdfs_data_transfer_protection
 
         out["data_transfer_protection"] = (
-            capo_datasync.types.hdfs_data_transfer_protection.deserialize_cbor(
+            capo_datasync.types.hdfs_data_transfer_protection._deserialize_cbor(
                 data["DataTransferProtection"]
             )
         )

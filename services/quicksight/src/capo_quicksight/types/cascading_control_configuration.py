@@ -16,26 +16,26 @@ class CascadingControlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CascadingControlConfiguration) -> dict:
+def _serialize_json(value: CascadingControlConfiguration) -> dict:
     out: dict = {}
     if "source_controls" in value:
         import capo_quicksight.types.cascading_control_source_list
 
         out["SourceControls"] = (
-            capo_quicksight.types.cascading_control_source_list.serialize_json(
+            capo_quicksight.types.cascading_control_source_list._serialize_json(
                 value["source_controls"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CascadingControlConfiguration:
+def _deserialize_json(data: dict) -> CascadingControlConfiguration:
     out: CascadingControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SourceControls") is not None:
         import capo_quicksight.types.cascading_control_source_list
 
         out["source_controls"] = (
-            capo_quicksight.types.cascading_control_source_list.deserialize_json(
+            capo_quicksight.types.cascading_control_source_list._deserialize_json(
                 data["SourceControls"]
             )
         )

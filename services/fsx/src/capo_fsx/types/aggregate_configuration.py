@@ -19,12 +19,12 @@ class AggregateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AggregateConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AggregateConfiguration:
     out: AggregateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Aggregates") is not None:
         import capo_fsx.types.aggregates
 
-        out["aggregates"] = capo_fsx.types.aggregates.deserialize_aws_json_1_1(
+        out["aggregates"] = capo_fsx.types.aggregates._deserialize_aws_json_1_1(
             data["Aggregates"]
         )
     if data.get("TotalConstituents") is not None:

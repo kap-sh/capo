@@ -21,7 +21,7 @@ ResourceConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
+def _serialize_aws_json_1_1(value: ResourceConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
         import capo_cloudwatch_logs.types.open_search_resource_config
 
         return {
-            "openSearchResourceConfig": capo_cloudwatch_logs.types.open_search_resource_config.serialize_aws_json_1_1(
+            "openSearchResourceConfig": capo_cloudwatch_logs.types.open_search_resource_config._serialize_aws_json_1_1(
                 value["openSearchResourceConfig"]
             )
         }

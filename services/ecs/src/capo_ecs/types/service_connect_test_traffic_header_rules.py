@@ -19,21 +19,21 @@ class ServiceConnectTestTrafficHeaderRules(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectTestTrafficHeaderRules) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectTestTrafficHeaderRules) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "value" in value:
         import capo_ecs.types.service_connect_test_traffic_header_match_rules
 
         out["value"] = (
-            capo_ecs.types.service_connect_test_traffic_header_match_rules.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_test_traffic_header_match_rules._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficHeaderRules:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficHeaderRules:
     out: ServiceConnectTestTrafficHeaderRules = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficHeaderRules
         import capo_ecs.types.service_connect_test_traffic_header_match_rules
 
         out["value"] = (
-            capo_ecs.types.service_connect_test_traffic_header_match_rules.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_test_traffic_header_match_rules._deserialize_aws_json_1_1(
                 data["value"]
             )
         )

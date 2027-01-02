@@ -211,7 +211,7 @@ class AsyncACMPCAClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncACMPCAClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -299,7 +299,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateCertificateAuthorityReplica")
         )
         input_: capo_acm_pca.types.batch_create_certificate_authority_replica_request.BatchCreateCertificateAuthorityReplicaRequest = {
@@ -385,7 +385,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCertificateAuthority")
         )
         input_: capo_acm_pca.types.create_certificate_authority_request.CreateCertificateAuthorityRequest = {
@@ -460,7 +460,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCertificateAuthorityAssociation")
         )
         input_: capo_acm_pca.types.create_certificate_authority_association_request.CreateCertificateAuthorityAssociationRequest = {
@@ -529,7 +529,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCertificateAuthorityAuditReport")
         )
         input_: capo_acm_pca.types.create_certificate_authority_audit_report_request.CreateCertificateAuthorityAuditReportRequest = {
@@ -604,7 +604,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCertificateAuthorityReplica")
         )
         input_: capo_acm_pca.types.create_certificate_authority_replica_request.CreateCertificateAuthorityReplicaRequest = {
@@ -678,7 +678,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePermission")
         )
         input_: capo_acm_pca.types.create_permission_request.CreatePermissionRequest = {
@@ -746,7 +746,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificateAuthority")
         )
         input_: capo_acm_pca.types.delete_certificate_authority_request.DeleteCertificateAuthorityRequest = {
@@ -808,7 +808,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificateAuthorityAssociation")
         )
         input_: capo_acm_pca.types.delete_certificate_authority_association_request.DeleteCertificateAuthorityAssociationRequest = {
@@ -872,7 +872,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermission")
         )
         input_: capo_acm_pca.types.delete_permission_request.DeletePermissionRequest = {
@@ -937,7 +937,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_acm_pca.types.delete_policy_request.DeletePolicyRequest = {
@@ -996,7 +996,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificateAuthority")
         )
         input_: capo_acm_pca.types.describe_certificate_authority_request.DescribeCertificateAuthorityRequest = {
@@ -1058,7 +1058,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCertificateAuthorityAuditReport"),
         )
@@ -1189,7 +1189,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificate")
         )
         input_: capo_acm_pca.types.get_certificate_request.GetCertificateRequest = {
@@ -1304,7 +1304,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificateAuthorityCertificate")
         )
         input_: capo_acm_pca.types.get_certificate_authority_certificate_request.GetCertificateAuthorityCertificateRequest = {
@@ -1366,7 +1366,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificateAuthorityCsr")
         )
         input_: capo_acm_pca.types.get_certificate_authority_csr_request.GetCertificateAuthorityCsrRequest = {
@@ -1480,7 +1480,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_acm_pca.types.get_policy_request.GetPolicyRequest = {
@@ -1550,7 +1550,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportCertificateAuthorityCertificate")
         )
         input_: capo_acm_pca.types.import_certificate_authority_certificate_request.ImportCertificateAuthorityCertificateRequest = {
@@ -1641,7 +1641,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IssueCertificate")
         )
         input_: capo_acm_pca.types.issue_certificate_request.IssueCertificateRequest = {
@@ -1718,7 +1718,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateAuthorities")
         )
         input_: capo_acm_pca.types.list_certificate_authorities_request.ListCertificateAuthoritiesRequest = {}
@@ -1812,7 +1812,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateAuthorityAssociations")
         )
         input_: capo_acm_pca.types.list_certificate_authority_associations_request.ListCertificateAuthorityAssociationsRequest = {
@@ -1905,7 +1905,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateAuthorityReplicas")
         )
         input_: capo_acm_pca.types.list_certificate_authority_replicas_request.ListCertificateAuthorityReplicasRequest = {
@@ -1999,7 +1999,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissions")
         )
         input_: capo_acm_pca.types.list_permissions_request.ListPermissionsRequest = {
@@ -2092,7 +2092,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_acm_pca.types.list_tags_request.ListTagsRequest = {
@@ -2185,7 +2185,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPolicy")
         )
         input_: capo_acm_pca.types.put_policy_request.PutPolicyRequest = {
@@ -2244,7 +2244,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreCertificateAuthority")
         )
         input_: capo_acm_pca.types.restore_certificate_authority_request.RestoreCertificateAuthorityRequest = {
@@ -2312,7 +2312,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeCertificate")
         )
         input_: capo_acm_pca.types.revoke_certificate_request.RevokeCertificateRequest = {
@@ -2376,7 +2376,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagCertificateAuthority")
         )
         input_: capo_acm_pca.types.tag_certificate_authority_request.TagCertificateAuthorityRequest = {
@@ -2438,7 +2438,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagCertificateAuthority")
         )
         input_: capo_acm_pca.types.untag_certificate_authority_request.UntagCertificateAuthorityRequest = {
@@ -2508,7 +2508,7 @@ class AsyncACMPCAClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCertificateAuthority")
         )
         input_: capo_acm_pca.types.update_certificate_authority_request.UpdateCertificateAuthorityRequest = {

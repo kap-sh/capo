@@ -17,7 +17,7 @@ class RenderUiTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RenderUiTemplateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RenderUiTemplateResponse:
     out: RenderUiTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("RenderedContent") is not None:
         out["rendered_content"] = data["RenderedContent"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> RenderUiTemplateResponse:
         import capo_sagemaker.types.rendering_error_list
 
         out["errors"] = (
-            capo_sagemaker.types.rendering_error_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.rendering_error_list._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )

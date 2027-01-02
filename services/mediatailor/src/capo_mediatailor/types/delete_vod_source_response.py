@@ -8,6 +8,6 @@ class DeleteVodSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVodSourceResponse:
+def _deserialize_json(data: dict) -> DeleteVodSourceResponse:
     out: DeleteVodSourceResponse = {}  # type: ignore[typeddict-item]
     return out

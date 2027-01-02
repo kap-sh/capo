@@ -11,7 +11,7 @@ BatchGetIncidentFindingsErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetIncidentFindingsErrorList:
+def _deserialize_json(data: list) -> BatchGetIncidentFindingsErrorList:
     import capo_ssm_incidents.types.batch_get_incident_findings_error
 
     out: BatchGetIncidentFindingsErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetIncidentFindingsErrorList:
         if item is None:
             continue
         out.append(
-            capo_ssm_incidents.types.batch_get_incident_findings_error.deserialize_json(
+            capo_ssm_incidents.types.batch_get_incident_findings_error._deserialize_json(
                 item
             )
         )

@@ -13,9 +13,9 @@ ResourceMappingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceMappingType) -> str:
+def _serialize_json(value: ResourceMappingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourceMappingType:
+def _deserialize_json(data: str) -> ResourceMappingType:
     return cast(ResourceMappingType, data)

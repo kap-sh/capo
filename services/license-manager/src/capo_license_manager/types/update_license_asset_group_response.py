@@ -16,7 +16,7 @@ class UpdateLicenseAssetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateLicenseAssetGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateLicenseAssetGroupResponse:
     out: UpdateLicenseAssetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseAssetGroupArn") is not None:
         out["license_asset_group_arn"] = data["LicenseAssetGroupArn"]

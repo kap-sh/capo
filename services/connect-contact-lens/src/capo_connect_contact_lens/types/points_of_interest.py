@@ -11,7 +11,7 @@ PointsOfInterest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PointsOfInterest:
+def _deserialize_json(data: list) -> PointsOfInterest:
     import capo_connect_contact_lens.types.point_of_interest
 
     out: PointsOfInterest = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PointsOfInterest:
         if item is None:
             continue
         out.append(
-            capo_connect_contact_lens.types.point_of_interest.deserialize_json(item)
+            capo_connect_contact_lens.types.point_of_interest._deserialize_json(item)
         )
     return out

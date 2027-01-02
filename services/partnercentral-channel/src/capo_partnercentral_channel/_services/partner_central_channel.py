@@ -224,7 +224,7 @@ class PartnerCentralChannelClient:
         )
         self.relationship_resource = RelationshipResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -297,7 +297,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_partnercentral_channel.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -357,7 +357,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_partnercentral_channel.types.tag_resource_request.TagResourceRequest = {
@@ -415,7 +415,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_partnercentral_channel.types.untag_resource_request.UntagResourceRequest = {
@@ -487,11 +487,11 @@ class PartnerCentralChannelClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_channel.types.create_channel_contract_request
 
-            return capo_partnercentral_channel.types.create_channel_contract_request.redact_sensitive(
+            return capo_partnercentral_channel.types.create_channel_contract_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannelContract", redact_input=_redact_input),
         )
@@ -563,11 +563,11 @@ class PartnerCentralChannelClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_channel.types.get_channel_contract_response
 
-            return capo_partnercentral_channel.types.get_channel_contract_response.redact_sensitive(
+            return capo_partnercentral_channel.types.get_channel_contract_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetChannelContract", redact_output=_redact_output),
         )
@@ -648,7 +648,7 @@ class PartnerCentralChannelClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_channel.types.list_channel_contracts_request
 
-            return capo_partnercentral_channel.types.list_channel_contracts_request.redact_sensitive(
+            return capo_partnercentral_channel.types.list_channel_contracts_request._redact_sensitive(
                 input_
             )
 
@@ -657,11 +657,11 @@ class PartnerCentralChannelClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_channel.types.list_channel_contracts_response
 
-            return capo_partnercentral_channel.types.list_channel_contracts_response.redact_sensitive(
+            return capo_partnercentral_channel.types.list_channel_contracts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelContracts",
@@ -782,7 +782,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelChannelContract")
         )
         input_: capo_partnercentral_channel.types.cancel_channel_contract_request.CancelChannelContractRequest = {
@@ -867,7 +867,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannelHandshake")
         )
         input_: capo_partnercentral_channel.types.create_channel_handshake_request.CreateChannelHandshakeRequest = {
@@ -962,7 +962,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannelHandshakes")
         )
         input_: capo_partnercentral_channel.types.list_channel_handshakes_request.ListChannelHandshakesRequest = {
@@ -1078,7 +1078,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptChannelHandshake")
         )
         input_: capo_partnercentral_channel.types.accept_channel_handshake_request.AcceptChannelHandshakeRequest = {
@@ -1135,7 +1135,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelChannelHandshake")
         )
         input_: capo_partnercentral_channel.types.cancel_channel_handshake_request.CancelChannelHandshakeRequest = {
@@ -1192,7 +1192,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectChannelHandshake")
         )
         input_: capo_partnercentral_channel.types.reject_channel_handshake_request.RejectChannelHandshakeRequest = {
@@ -1268,7 +1268,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProgramManagementAccount")
         )
         input_: capo_partnercentral_channel.types.create_program_management_account_request.CreateProgramManagementAccountRequest = {
@@ -1343,7 +1343,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProgramManagementAccount")
         )
         input_: capo_partnercentral_channel.types.update_program_management_account_request.UpdateProgramManagementAccountRequest = {
@@ -1409,7 +1409,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProgramManagementAccount")
         )
         input_: capo_partnercentral_channel.types.delete_program_management_account_request.DeleteProgramManagementAccountRequest = {
@@ -1497,7 +1497,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProgramManagementAccounts")
         )
         input_: capo_partnercentral_channel.types.list_program_management_accounts_request.ListProgramManagementAccountsRequest = {
@@ -1656,7 +1656,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRelationship")
         )
         input_: capo_partnercentral_channel.types.create_relationship_request.CreateRelationshipRequest = {
@@ -1736,7 +1736,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationship")
         )
         input_: capo_partnercentral_channel.types.get_relationship_request.GetRelationshipRequest = {
@@ -1809,7 +1809,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRelationship")
         )
         input_: capo_partnercentral_channel.types.update_relationship_request.UpdateRelationshipRequest = {
@@ -1880,7 +1880,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRelationship")
         )
         input_: capo_partnercentral_channel.types.delete_relationship_request.DeleteRelationshipRequest = {
@@ -1965,7 +1965,7 @@ class PartnerCentralChannelClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRelationships")
         )
         input_: capo_partnercentral_channel.types.list_relationships_request.ListRelationshipsRequest = {

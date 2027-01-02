@@ -17,6 +17,6 @@ class DeleteBudgetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBudgetRequest) -> dict:
+def _serialize_json(value: DeleteBudgetRequest) -> dict:
     out: dict = {}
     return out

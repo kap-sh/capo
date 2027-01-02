@@ -9,6 +9,6 @@ class ListGremlinQueriesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGremlinQueriesInput) -> dict:
+def _serialize_json(value: ListGremlinQueriesInput) -> dict:
     out: dict = {}
     return out

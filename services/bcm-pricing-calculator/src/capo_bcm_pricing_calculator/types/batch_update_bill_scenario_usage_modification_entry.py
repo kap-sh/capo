@@ -20,7 +20,7 @@ class BatchUpdateBillScenarioUsageModificationEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: BatchUpdateBillScenarioUsageModificationEntry,
 ) -> dict:
     out: dict = {}
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.usage_amounts
 
         out["amounts"] = (
-            capo_bcm_pricing_calculator.types.usage_amounts.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.usage_amounts._serialize_aws_json_1_0(
                 value["amounts"]
             )
         )

@@ -11,20 +11,20 @@ __listOfCmafIngestCaptionLanguageMapping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCmafIngestCaptionLanguageMapping) -> list:
+def _serialize_json(value: __listOfCmafIngestCaptionLanguageMapping) -> list:
     import capo_medialive.types.cmaf_ingest_caption_language_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.cmaf_ingest_caption_language_mapping.serialize_json(
+            capo_medialive.types.cmaf_ingest_caption_language_mapping._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfCmafIngestCaptionLanguageMapping:
+def _deserialize_json(data: list) -> __listOfCmafIngestCaptionLanguageMapping:
     import capo_medialive.types.cmaf_ingest_caption_language_mapping
 
     out: __listOfCmafIngestCaptionLanguageMapping = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __listOfCmafIngestCaptionLanguageMapping:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.cmaf_ingest_caption_language_mapping.deserialize_json(
+            capo_medialive.types.cmaf_ingest_caption_language_mapping._deserialize_json(
                 item
             )
         )

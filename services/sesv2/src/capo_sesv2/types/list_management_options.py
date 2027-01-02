@@ -17,7 +17,7 @@ class ListManagementOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagementOptions) -> dict:
+def _serialize_json(value: ListManagementOptions) -> dict:
     out: dict = {}
     out["ContactListName"] = value["contact_list_name"]
     if "topic_name" in value:

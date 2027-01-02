@@ -14,12 +14,12 @@ class BillingGroupMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BillingGroupMetadata:
+def _deserialize_json(data: dict) -> BillingGroupMetadata:
     out: BillingGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     return out

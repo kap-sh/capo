@@ -20,13 +20,13 @@ class BatchDeletePolicyAssignmentByPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeletePolicyAssignmentByPolicyRequest) -> dict:
+def _serialize_json(value: BatchDeletePolicyAssignmentByPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyArn"] = value["policy_arn"]
     import capo_quicksight.types.batch_delete_policy_assignment_by_policy_request_principal_arns_list
 
     out["PrincipalArns"] = (
-        capo_quicksight.types.batch_delete_policy_assignment_by_policy_request_principal_arns_list.serialize_json(
+        capo_quicksight.types.batch_delete_policy_assignment_by_policy_request_principal_arns_list._serialize_json(
             value["principal_arns"]
         )
     )

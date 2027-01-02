@@ -11,7 +11,7 @@ ResourceIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceIdentifierList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceIdentifierList:
     import capo_config_service.types.resource_identifier
 
     out: ResourceIdentifierList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> ResourceIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.resource_identifier.deserialize_aws_json_1_1(item)
+            capo_config_service.types.resource_identifier._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

@@ -14,14 +14,14 @@ class RoomRetentionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoomRetentionSettings) -> dict:
+def _serialize_json(value: RoomRetentionSettings) -> dict:
     out: dict = {}
     if "retention_days" in value:
         out["RetentionDays"] = value["retention_days"]
     return out
 
 
-def deserialize_json(data: dict) -> RoomRetentionSettings:
+def _deserialize_json(data: dict) -> RoomRetentionSettings:
     out: RoomRetentionSettings = {}  # type: ignore[typeddict-item]
     if data.get("RetentionDays") is not None:
         out["retention_days"] = data["RetentionDays"]

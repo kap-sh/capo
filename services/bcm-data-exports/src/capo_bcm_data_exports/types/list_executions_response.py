@@ -19,13 +19,13 @@ class ListExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListExecutionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListExecutionsResponse:
     out: ListExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Executions") is not None:
         import capo_bcm_data_exports.types.execution_reference_list
 
         out["executions"] = (
-            capo_bcm_data_exports.types.execution_reference_list.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.execution_reference_list._deserialize_aws_json_1_1(
                 data["Executions"]
             )
         )

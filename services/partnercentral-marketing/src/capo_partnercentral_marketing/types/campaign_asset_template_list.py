@@ -11,7 +11,7 @@ CampaignAssetTemplateList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CampaignAssetTemplateList:
+def _deserialize_cbor(data: list) -> CampaignAssetTemplateList:
     import capo_partnercentral_marketing.types.campaign_asset_template
 
     out: CampaignAssetTemplateList = []
@@ -19,18 +19,18 @@ def deserialize_cbor(data: list) -> CampaignAssetTemplateList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.campaign_asset_template.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_template._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CampaignAssetTemplateList) -> list[Any]:
+def _redact_sensitive(value: CampaignAssetTemplateList) -> list[Any]:
     import capo_partnercentral_marketing.types.campaign_asset_template
 
     return [
-        capo_partnercentral_marketing.types.campaign_asset_template.redact_sensitive(
+        capo_partnercentral_marketing.types.campaign_asset_template._redact_sensitive(
             item
         )
         for item in value

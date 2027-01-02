@@ -17,12 +17,12 @@ class CreateSampleFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSampleFindingsRequest) -> dict:
+def _serialize_json(value: CreateSampleFindingsRequest) -> dict:
     out: dict = {}
     if "finding_types" in value:
         import capo_guardduty.types.finding_types
 
-        out["findingTypes"] = capo_guardduty.types.finding_types.serialize_json(
+        out["findingTypes"] = capo_guardduty.types.finding_types._serialize_json(
             value["finding_types"]
         )
     return out

@@ -50,7 +50,7 @@ AutoMLProblemTypeConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AutoMLProblemTypeConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
         import capo_sagemaker.types.image_classification_job_config
 
         return {
-            "ImageClassificationJobConfig": capo_sagemaker.types.image_classification_job_config.serialize_aws_json_1_1(
+            "ImageClassificationJobConfig": capo_sagemaker.types.image_classification_job_config._serialize_aws_json_1_1(
                 value["ImageClassificationJobConfig"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
         import capo_sagemaker.types.text_classification_job_config
 
         return {
-            "TextClassificationJobConfig": capo_sagemaker.types.text_classification_job_config.serialize_aws_json_1_1(
+            "TextClassificationJobConfig": capo_sagemaker.types.text_classification_job_config._serialize_aws_json_1_1(
                 value["TextClassificationJobConfig"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
         import capo_sagemaker.types.time_series_forecasting_job_config
 
         return {
-            "TimeSeriesForecastingJobConfig": capo_sagemaker.types.time_series_forecasting_job_config.serialize_aws_json_1_1(
+            "TimeSeriesForecastingJobConfig": capo_sagemaker.types.time_series_forecasting_job_config._serialize_aws_json_1_1(
                 value["TimeSeriesForecastingJobConfig"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
         import capo_sagemaker.types.tabular_job_config
 
         return {
-            "TabularJobConfig": capo_sagemaker.types.tabular_job_config.serialize_aws_json_1_1(
+            "TabularJobConfig": capo_sagemaker.types.tabular_job_config._serialize_aws_json_1_1(
                 value["TabularJobConfig"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
         import capo_sagemaker.types.text_generation_job_config
 
         return {
-            "TextGenerationJobConfig": capo_sagemaker.types.text_generation_job_config.serialize_aws_json_1_1(
+            "TextGenerationJobConfig": capo_sagemaker.types.text_generation_job_config._serialize_aws_json_1_1(
                 value["TextGenerationJobConfig"]
             )
         }
@@ -99,12 +99,12 @@ def serialize_aws_json_1_1(value: AutoMLProblemTypeConfig) -> dict:
         raise SerializationError("AutoMLProblemTypeConfig: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeConfig:
     if data.get("ImageClassificationJobConfig") is not None:
         import capo_sagemaker.types.image_classification_job_config
 
         return {
-            "ImageClassificationJobConfig": capo_sagemaker.types.image_classification_job_config.deserialize_aws_json_1_1(
+            "ImageClassificationJobConfig": capo_sagemaker.types.image_classification_job_config._deserialize_aws_json_1_1(
                 data["ImageClassificationJobConfig"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeConfig:
         import capo_sagemaker.types.text_classification_job_config
 
         return {
-            "TextClassificationJobConfig": capo_sagemaker.types.text_classification_job_config.deserialize_aws_json_1_1(
+            "TextClassificationJobConfig": capo_sagemaker.types.text_classification_job_config._deserialize_aws_json_1_1(
                 data["TextClassificationJobConfig"]
             )
         }
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeConfig:
         import capo_sagemaker.types.time_series_forecasting_job_config
 
         return {
-            "TimeSeriesForecastingJobConfig": capo_sagemaker.types.time_series_forecasting_job_config.deserialize_aws_json_1_1(
+            "TimeSeriesForecastingJobConfig": capo_sagemaker.types.time_series_forecasting_job_config._deserialize_aws_json_1_1(
                 data["TimeSeriesForecastingJobConfig"]
             )
         }
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeConfig:
         import capo_sagemaker.types.tabular_job_config
 
         return {
-            "TabularJobConfig": capo_sagemaker.types.tabular_job_config.deserialize_aws_json_1_1(
+            "TabularJobConfig": capo_sagemaker.types.tabular_job_config._deserialize_aws_json_1_1(
                 data["TabularJobConfig"]
             )
         }
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeConfig:
         import capo_sagemaker.types.text_generation_job_config
 
         return {
-            "TextGenerationJobConfig": capo_sagemaker.types.text_generation_job_config.deserialize_aws_json_1_1(
+            "TextGenerationJobConfig": capo_sagemaker.types.text_generation_job_config._deserialize_aws_json_1_1(
                 data["TextGenerationJobConfig"]
             )
         }

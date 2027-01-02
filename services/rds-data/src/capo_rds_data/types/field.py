@@ -57,7 +57,7 @@ Field: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Field) -> dict:
+def _serialize_json(value: Field) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Field: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -86,13 +86,13 @@ def serialize_json(value: Field) -> dict:
         import capo_rds_data.types.blob
 
         return {
-            "blobValue": capo_rds_data.types.blob.serialize_json(value["blobValue"])
+            "blobValue": capo_rds_data.types.blob._serialize_json(value["blobValue"])
         }
     elif "arrayValue" in value:
         import capo_rds_data.types.array_value
 
         return {
-            "arrayValue": capo_rds_data.types.array_value.serialize_json(
+            "arrayValue": capo_rds_data.types.array_value._serialize_json(
                 value["arrayValue"]
             )
         }
@@ -100,7 +100,7 @@ def serialize_json(value: Field) -> dict:
         raise SerializationError("Field: no variant present")
 
 
-def deserialize_json(data: dict) -> Field:
+def _deserialize_json(data: dict) -> Field:
     if data.get("isNull") is not None:
         return {"isNull": data["isNull"]}
     elif data.get("booleanValue") is not None:
@@ -115,13 +115,13 @@ def deserialize_json(data: dict) -> Field:
         import capo_rds_data.types.blob
 
         return {
-            "blobValue": capo_rds_data.types.blob.deserialize_json(data["blobValue"])
+            "blobValue": capo_rds_data.types.blob._deserialize_json(data["blobValue"])
         }
     elif data.get("arrayValue") is not None:
         import capo_rds_data.types.array_value
 
         return {
-            "arrayValue": capo_rds_data.types.array_value.deserialize_json(
+            "arrayValue": capo_rds_data.types.array_value._deserialize_json(
                 data["arrayValue"]
             )
         }

@@ -40,7 +40,7 @@ class MacSystemIntegrityProtectionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: MacSystemIntegrityProtectionConfigurationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -49,42 +49,42 @@ def serialize_ec2_query(
     if "apple_internal" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["apple_internal"], pairs, f"{key_prefix}AppleInternal"
         )
     if "base_system" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["base_system"], pairs, f"{key_prefix}BaseSystem"
         )
     if "debugging_restrictions" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["debugging_restrictions"], pairs, f"{key_prefix}DebuggingRestrictions"
         )
     if "d_trace_restrictions" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["d_trace_restrictions"], pairs, f"{key_prefix}DTraceRestrictions"
         )
     if "filesystem_protections" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["filesystem_protections"], pairs, f"{key_prefix}FilesystemProtections"
         )
     if "kext_signing" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["kext_signing"], pairs, f"{key_prefix}KextSigning"
         )
     if "nvram_protections" in value:
         import capo_ec2.types.mac_system_integrity_protection_setting_status
 
-        capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
+        capo_ec2.types.mac_system_integrity_protection_setting_status._serialize_ec2_query(
             value["nvram_protections"], pairs, f"{key_prefix}NvramProtections"
         )

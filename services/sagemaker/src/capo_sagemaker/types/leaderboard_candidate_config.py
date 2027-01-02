@@ -16,26 +16,26 @@ class LeaderboardCandidateConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardCandidateConfig) -> dict:
+def _serialize_aws_json_1_1(value: LeaderboardCandidateConfig) -> dict:
     out: dict = {}
     if "customer_model_config" in value:
         import capo_sagemaker.types.leaderboard_customer_model_config
 
         out["CustomerModelConfig"] = (
-            capo_sagemaker.types.leaderboard_customer_model_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_customer_model_config._serialize_aws_json_1_1(
                 value["customer_model_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateConfig:
     out: LeaderboardCandidateConfig = {}  # type: ignore[typeddict-item]
     if data.get("CustomerModelConfig") is not None:
         import capo_sagemaker.types.leaderboard_customer_model_config
 
         out["customer_model_config"] = (
-            capo_sagemaker.types.leaderboard_customer_model_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_customer_model_config._deserialize_aws_json_1_1(
                 data["CustomerModelConfig"]
             )
         )

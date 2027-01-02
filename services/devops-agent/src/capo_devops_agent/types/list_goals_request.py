@@ -27,18 +27,18 @@ class ListGoalsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGoalsRequest) -> dict:
+def _serialize_json(value: ListGoalsRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_devops_agent.types.goal_status
 
-        out["status"] = capo_devops_agent.types.goal_status.serialize_json(
+        out["status"] = capo_devops_agent.types.goal_status._serialize_json(
             value["status"]
         )
     if "goal_type" in value:
         import capo_devops_agent.types.goal_type
 
-        out["goalType"] = capo_devops_agent.types.goal_type.serialize_json(
+        out["goalType"] = capo_devops_agent.types.goal_type._serialize_json(
             value["goal_type"]
         )
     if "limit" in value:

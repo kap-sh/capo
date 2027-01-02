@@ -20,18 +20,18 @@ class CreateFindingsReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFindingsReportRequest) -> dict:
+def _serialize_json(value: CreateFindingsReportRequest) -> dict:
     out: dict = {}
     if "filter_criteria" in value:
         import capo_inspector2.types.filter_criteria
 
-        out["filterCriteria"] = capo_inspector2.types.filter_criteria.serialize_json(
+        out["filterCriteria"] = capo_inspector2.types.filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     out["reportFormat"] = value["report_format"]
     import capo_inspector2.types.destination
 
-    out["s3Destination"] = capo_inspector2.types.destination.serialize_json(
+    out["s3Destination"] = capo_inspector2.types.destination._serialize_json(
         value["s3_destination"]
     )
     return out

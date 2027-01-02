@@ -17,35 +17,35 @@ class SlotTypeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeValue) -> dict:
+def _serialize_json(value: SlotTypeValue) -> dict:
     out: dict = {}
     if "sample_value" in value:
         import capo_lex_models_v2.types.sample_value
 
-        out["sampleValue"] = capo_lex_models_v2.types.sample_value.serialize_json(
+        out["sampleValue"] = capo_lex_models_v2.types.sample_value._serialize_json(
             value["sample_value"]
         )
     if "synonyms" in value:
         import capo_lex_models_v2.types.synonym_list
 
-        out["synonyms"] = capo_lex_models_v2.types.synonym_list.serialize_json(
+        out["synonyms"] = capo_lex_models_v2.types.synonym_list._serialize_json(
             value["synonyms"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlotTypeValue:
+def _deserialize_json(data: dict) -> SlotTypeValue:
     out: SlotTypeValue = {}  # type: ignore[typeddict-item]
     if data.get("sampleValue") is not None:
         import capo_lex_models_v2.types.sample_value
 
-        out["sample_value"] = capo_lex_models_v2.types.sample_value.deserialize_json(
+        out["sample_value"] = capo_lex_models_v2.types.sample_value._deserialize_json(
             data["sampleValue"]
         )
     if data.get("synonyms") is not None:
         import capo_lex_models_v2.types.synonym_list
 
-        out["synonyms"] = capo_lex_models_v2.types.synonym_list.deserialize_json(
+        out["synonyms"] = capo_lex_models_v2.types.synonym_list._deserialize_json(
             data["synonyms"]
         )
     return out

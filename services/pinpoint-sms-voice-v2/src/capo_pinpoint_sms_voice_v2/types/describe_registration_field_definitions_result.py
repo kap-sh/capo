@@ -22,7 +22,7 @@ class DescribeRegistrationFieldDefinitionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationFieldDefinitionsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationFieldDefinitionsResult:
     out: DescribeRegistrationFieldDefinitionsResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationType") is not None:
         out["registration_type"] = data["RegistrationType"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationFieldDefinitions
         import capo_pinpoint_sms_voice_v2.types.registration_field_definition_list
 
         out["registration_field_definitions"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_field_definition_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_field_definition_list._deserialize_aws_json_1_0(
                 data["RegistrationFieldDefinitions"]
             )
         )

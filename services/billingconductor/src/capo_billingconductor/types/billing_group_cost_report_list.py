@@ -11,7 +11,7 @@ BillingGroupCostReportList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BillingGroupCostReportList:
+def _deserialize_json(data: list) -> BillingGroupCostReportList:
     import capo_billingconductor.types.billing_group_cost_report_element
 
     out: BillingGroupCostReportList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BillingGroupCostReportList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.billing_group_cost_report_element.deserialize_json(
+            capo_billingconductor.types.billing_group_cost_report_element._deserialize_json(
                 item
             )
         )

@@ -80,7 +80,7 @@ class IntegrationConnection:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIntegrationConnection")
         )
         input_: capo_amplifygen3.types.create_integration_connection_request.CreateIntegrationConnectionRequest = {
@@ -130,7 +130,7 @@ class IntegrationConnection:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIntegrationConnection")
         )
         input_: capo_amplifygen3.types.get_integration_connection_request.GetIntegrationConnectionRequest = {
@@ -179,7 +179,7 @@ class IntegrationConnection:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationConnection")
         )
         input_: capo_amplifygen3.types.delete_integration_connection_request.DeleteIntegrationConnectionRequest = {
@@ -237,7 +237,7 @@ class IntegrationConnection:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntegrationConnections")
         )
         input_: capo_amplifygen3.types.list_integration_connections_request.ListIntegrationConnectionsRequest = {}
@@ -301,7 +301,7 @@ class AsyncIntegrationConnection:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIntegrationConnection")
         )
         input_: capo_amplifygen3.types.create_integration_connection_request.CreateIntegrationConnectionRequest = {
@@ -352,7 +352,7 @@ class AsyncIntegrationConnection:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIntegrationConnection")
         )
         input_: capo_amplifygen3.types.get_integration_connection_request.GetIntegrationConnectionRequest = {
@@ -402,7 +402,7 @@ class AsyncIntegrationConnection:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationConnection")
         )
         input_: capo_amplifygen3.types.delete_integration_connection_request.DeleteIntegrationConnectionRequest = {
@@ -461,7 +461,7 @@ class AsyncIntegrationConnection:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntegrationConnections")
         )
         input_: capo_amplifygen3.types.list_integration_connections_request.ListIntegrationConnectionsRequest = {}

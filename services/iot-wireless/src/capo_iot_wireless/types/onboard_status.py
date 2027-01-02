@@ -11,9 +11,9 @@ OnboardStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnboardStatus) -> str:
+def _serialize_json(value: OnboardStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OnboardStatus:
+def _deserialize_json(data: str) -> OnboardStatus:
     return cast(OnboardStatus, data)

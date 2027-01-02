@@ -17,7 +17,7 @@ class ImageSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageSourceDetails:
+def _deserialize_json(data: dict) -> ImageSourceDetails:
     out: ImageSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:
         out["media_id"] = data["mediaId"]

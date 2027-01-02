@@ -19,7 +19,7 @@ class PropertyPredicate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PropertyPredicate) -> dict:
+def _serialize_aws_json_1_1(value: PropertyPredicate) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: PropertyPredicate) -> dict:
     if "comparator" in value:
         import capo_glue.types.comparator
 
-        out["Comparator"] = capo_glue.types.comparator.serialize_aws_json_1_1(
+        out["Comparator"] = capo_glue.types.comparator._serialize_aws_json_1_1(
             value["comparator"]
         )
     return out

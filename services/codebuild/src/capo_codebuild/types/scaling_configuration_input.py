@@ -24,13 +24,13 @@ class ScalingConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: ScalingConfigurationInput) -> dict:
     out: dict = {}
     if "scaling_type" in value:
         import capo_codebuild.types.fleet_scaling_type
 
         out["scalingType"] = (
-            capo_codebuild.types.fleet_scaling_type.serialize_aws_json_1_1(
+            capo_codebuild.types.fleet_scaling_type._serialize_aws_json_1_1(
                 value["scaling_type"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ScalingConfigurationInput) -> dict:
         import capo_codebuild.types.target_tracking_scaling_configurations
 
         out["targetTrackingScalingConfigs"] = (
-            capo_codebuild.types.target_tracking_scaling_configurations.serialize_aws_json_1_1(
+            capo_codebuild.types.target_tracking_scaling_configurations._serialize_aws_json_1_1(
                 value["target_tracking_scaling_configs"]
             )
         )
@@ -48,19 +48,19 @@ def serialize_aws_json_1_1(value: ScalingConfigurationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScalingConfigurationInput) -> dict:
+def _serialize_cbor(value: ScalingConfigurationInput) -> dict:
     out: dict = {}
     if "scaling_type" in value:
         import capo_codebuild.types.fleet_scaling_type
 
-        out["scalingType"] = capo_codebuild.types.fleet_scaling_type.serialize_cbor(
+        out["scalingType"] = capo_codebuild.types.fleet_scaling_type._serialize_cbor(
             value["scaling_type"]
         )
     if "target_tracking_scaling_configs" in value:
         import capo_codebuild.types.target_tracking_scaling_configurations
 
         out["targetTrackingScalingConfigs"] = (
-            capo_codebuild.types.target_tracking_scaling_configurations.serialize_cbor(
+            capo_codebuild.types.target_tracking_scaling_configurations._serialize_cbor(
                 value["target_tracking_scaling_configs"]
             )
         )

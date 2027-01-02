@@ -16,13 +16,13 @@ class SuggestionQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SuggestionQuery) -> dict:
+def _serialize_aws_json_1_1(value: SuggestionQuery) -> dict:
     out: dict = {}
     if "property_name_query" in value:
         import capo_sagemaker.types.property_name_query
 
         out["PropertyNameQuery"] = (
-            capo_sagemaker.types.property_name_query.serialize_aws_json_1_1(
+            capo_sagemaker.types.property_name_query._serialize_aws_json_1_1(
                 value["property_name_query"]
             )
         )

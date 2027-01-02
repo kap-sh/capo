@@ -19,13 +19,13 @@ class PutDialRequestBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutDialRequestBatchResponse:
+def _deserialize_json(data: dict) -> PutDialRequestBatchResponse:
     out: PutDialRequestBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulRequests") is not None:
         import capo_connectcampaigns.types.successful_request_list
 
         out["successful_requests"] = (
-            capo_connectcampaigns.types.successful_request_list.deserialize_json(
+            capo_connectcampaigns.types.successful_request_list._deserialize_json(
                 data["successfulRequests"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> PutDialRequestBatchResponse:
         import capo_connectcampaigns.types.failed_request_list
 
         out["failed_requests"] = (
-            capo_connectcampaigns.types.failed_request_list.deserialize_json(
+            capo_connectcampaigns.types.failed_request_list._deserialize_json(
                 data["failedRequests"]
             )
         )

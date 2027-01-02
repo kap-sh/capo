@@ -20,6 +20,6 @@ class GetQAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQAppInput) -> dict:
+def _serialize_json(value: GetQAppInput) -> dict:
     out: dict = {}
     return out

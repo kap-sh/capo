@@ -11,13 +11,13 @@ StartNetworkMigrationMappingUpdateConstructs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationMappingUpdateConstructs) -> list:
+def _serialize_json(value: StartNetworkMigrationMappingUpdateConstructs) -> list:
     import capo_mgn.types.start_network_migration_mapping_update_construct
 
     out: list = []
     for item in value:
         out.append(
-            capo_mgn.types.start_network_migration_mapping_update_construct.serialize_json(
+            capo_mgn.types.start_network_migration_mapping_update_construct._serialize_json(
                 item
             )
         )

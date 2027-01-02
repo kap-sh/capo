@@ -14,6 +14,6 @@ class DeleteManagedApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteManagedApiRequest) -> dict:
+def _serialize_json(value: DeleteManagedApiRequest) -> dict:
     out: dict = {}
     return out

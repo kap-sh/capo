@@ -23,7 +23,7 @@ class GetFunctionScalingConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFunctionScalingConfigResponse:
+def _deserialize_json(data: dict) -> GetFunctionScalingConfigResponse:
     out: GetFunctionScalingConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionArn") is not None:
         out["function_arn"] = data["FunctionArn"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetFunctionScalingConfigResponse:
         import capo_lambda.types.function_scaling_config
 
         out["applied_function_scaling_config"] = (
-            capo_lambda.types.function_scaling_config.deserialize_json(
+            capo_lambda.types.function_scaling_config._deserialize_json(
                 data["AppliedFunctionScalingConfig"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetFunctionScalingConfigResponse:
         import capo_lambda.types.function_scaling_config
 
         out["requested_function_scaling_config"] = (
-            capo_lambda.types.function_scaling_config.deserialize_json(
+            capo_lambda.types.function_scaling_config._deserialize_json(
                 data["RequestedFunctionScalingConfig"]
             )
         )

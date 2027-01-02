@@ -19,18 +19,18 @@ class ChangeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeInput) -> dict:
+def _serialize_json(value: ChangeInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.change_specification_type
 
     out["specificationType"] = (
-        capo_cleanrooms.types.change_specification_type.serialize_json(
+        capo_cleanrooms.types.change_specification_type._serialize_json(
             value["specification_type"]
         )
     )
     import capo_cleanrooms.types.change_specification
 
-    out["specification"] = capo_cleanrooms.types.change_specification.serialize_json(
+    out["specification"] = capo_cleanrooms.types.change_specification._serialize_json(
         value["specification"]
     )
     return out

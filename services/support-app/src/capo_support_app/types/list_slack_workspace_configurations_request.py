@@ -14,7 +14,7 @@ class ListSlackWorkspaceConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSlackWorkspaceConfigurationsRequest) -> dict:
+def _serialize_json(value: ListSlackWorkspaceConfigurationsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

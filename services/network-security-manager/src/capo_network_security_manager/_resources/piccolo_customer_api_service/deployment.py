@@ -124,7 +124,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_network_security_manager.types.create_deployment_input.CreateDeploymentInput = {
@@ -193,7 +193,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_network_security_manager.types.get_deployment_input.GetDeploymentInput = {
@@ -274,7 +274,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDeployment")
         )
         input_: capo_network_security_manager.types.update_deployment_input.UpdateDeploymentInput = {
@@ -340,7 +340,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_network_security_manager.types.delete_deployment_input.DeleteDeploymentInput = {
@@ -404,7 +404,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_network_security_manager.types.list_deployments_input.ListDeploymentsInput = {}
@@ -472,7 +472,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDeploymentSnapshot")
         )
         input_: capo_network_security_manager.types.create_deployment_snapshot_input.CreateDeploymentSnapshotInput = {
@@ -540,7 +540,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeploymentSnapshots")
         )
         input_: capo_network_security_manager.types.list_deployment_snapshots_input.ListDeploymentSnapshotsInput = {
@@ -611,7 +611,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListResourceSynchronizationStatuses")
         )
         input_: capo_network_security_manager.types.list_resource_synchronization_statuses_input.ListResourceSynchronizationStatusesInput = {
@@ -701,7 +701,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_network_security_manager.types.create_deployment_input.CreateDeploymentInput = {
@@ -771,7 +771,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_network_security_manager.types.get_deployment_input.GetDeploymentInput = {
@@ -853,7 +853,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDeployment")
         )
         input_: capo_network_security_manager.types.update_deployment_input.UpdateDeploymentInput = {
@@ -920,7 +920,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_network_security_manager.types.delete_deployment_input.DeleteDeploymentInput = {
@@ -985,7 +985,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_network_security_manager.types.list_deployments_input.ListDeploymentsInput = {}
@@ -1054,7 +1054,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDeploymentSnapshot")
         )
         input_: capo_network_security_manager.types.create_deployment_snapshot_input.CreateDeploymentSnapshotInput = {
@@ -1123,7 +1123,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeploymentSnapshots")
         )
         input_: capo_network_security_manager.types.list_deployment_snapshots_input.ListDeploymentSnapshotsInput = {
@@ -1195,7 +1195,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListResourceSynchronizationStatuses")
         )
         input_: capo_network_security_manager.types.list_resource_synchronization_statuses_input.ListResourceSynchronizationStatusesInput = {

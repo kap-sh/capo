@@ -16,13 +16,13 @@ class CreateHomeRegionControlResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateHomeRegionControlResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateHomeRegionControlResult:
     out: CreateHomeRegionControlResult = {}  # type: ignore[typeddict-item]
     if data.get("HomeRegionControl") is not None:
         import capo_migrationhub_config.types.home_region_control
 
         out["home_region_control"] = (
-            capo_migrationhub_config.types.home_region_control.deserialize_aws_json_1_1(
+            capo_migrationhub_config.types.home_region_control._deserialize_aws_json_1_1(
                 data["HomeRegionControl"]
             )
         )

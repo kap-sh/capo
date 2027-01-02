@@ -21,7 +21,7 @@ class DisassociateAttributeGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateAttributeGroupResponse:
+def _deserialize_json(data: dict) -> DisassociateAttributeGroupResponse:
     out: DisassociateAttributeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]

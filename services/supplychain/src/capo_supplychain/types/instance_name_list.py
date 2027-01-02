@@ -9,5 +9,5 @@ InstanceNameList: TypeAlias = list["capo_supplychain.types.instance_name.Instanc
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceNameList) -> list:
+def _serialize_json(value: InstanceNameList) -> list:
     return list(value)

@@ -54,7 +54,7 @@ class LinkedWhatsAppBusinessAccountSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountSummary:
+def _deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountSummary:
     out: LinkedWhatsAppBusinessAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountSummary:
         import capo_socialmessaging.types.registration_status
 
         out["registration_status"] = (
-            capo_socialmessaging.types.registration_status.deserialize_json(
+            capo_socialmessaging.types.registration_status._deserialize_json(
                 data["registrationStatus"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountSummary:
         import capo_socialmessaging.types.whats_app_business_account_link_date
 
         out["link_date"] = (
-            capo_socialmessaging.types.whats_app_business_account_link_date.deserialize_json(
+            capo_socialmessaging.types.whats_app_business_account_link_date._deserialize_json(
                 data["linkDate"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountSummary:
         import capo_socialmessaging.types.whats_app_business_account_event_destinations
 
         out["event_destinations"] = (
-            capo_socialmessaging.types.whats_app_business_account_event_destinations.deserialize_json(
+            capo_socialmessaging.types.whats_app_business_account_event_destinations._deserialize_json(
                 data["eventDestinations"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountSummary:
         import capo_socialmessaging.types.direct_send_enforcement_status_expires_at
 
         out["direct_send_enforcement_status_expires_at"] = (
-            capo_socialmessaging.types.direct_send_enforcement_status_expires_at.deserialize_json(
+            capo_socialmessaging.types.direct_send_enforcement_status_expires_at._deserialize_json(
                 data["directSendEnforcementStatusExpiresAt"]
             )
         )

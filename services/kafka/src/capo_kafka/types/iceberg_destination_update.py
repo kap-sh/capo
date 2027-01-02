@@ -14,7 +14,7 @@ class IcebergDestinationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergDestinationUpdate) -> dict:
+def _serialize_json(value: IcebergDestinationUpdate) -> dict:
     out: dict = {}
     if "data_freshness_in_seconds" in value:
         out["dataFreshnessInSeconds"] = value["data_freshness_in_seconds"]

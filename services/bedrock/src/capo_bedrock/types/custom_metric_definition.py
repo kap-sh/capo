@@ -22,20 +22,20 @@ class CustomMetricDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMetricDefinition) -> dict:
+def _serialize_json(value: CustomMetricDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["instructions"] = value["instructions"]
     if "rating_scale" in value:
         import capo_bedrock.types.rating_scale
 
-        out["ratingScale"] = capo_bedrock.types.rating_scale.serialize_json(
+        out["ratingScale"] = capo_bedrock.types.rating_scale._serialize_json(
             value["rating_scale"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomMetricDefinition:
+def _deserialize_json(data: dict) -> CustomMetricDefinition:
     out: CustomMetricDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CustomMetricDefinition:
     if data.get("ratingScale") is not None:
         import capo_bedrock.types.rating_scale
 
-        out["rating_scale"] = capo_bedrock.types.rating_scale.deserialize_json(
+        out["rating_scale"] = capo_bedrock.types.rating_scale._deserialize_json(
             data["ratingScale"]
         )
     return out

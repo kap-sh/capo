@@ -28,7 +28,7 @@ class ListServiceQuotasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServiceQuotasRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListServiceQuotasRequest) -> dict:
     out: dict = {}
     out["ServiceCode"] = value["service_code"]
     if "next_token" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ListServiceQuotasRequest) -> dict:
         import capo_service_quotas.types.applied_level_enum
 
         out["QuotaAppliedAtLevel"] = (
-            capo_service_quotas.types.applied_level_enum.serialize_aws_json_1_1(
+            capo_service_quotas.types.applied_level_enum._serialize_aws_json_1_1(
                 value["quota_applied_at_level"]
             )
         )

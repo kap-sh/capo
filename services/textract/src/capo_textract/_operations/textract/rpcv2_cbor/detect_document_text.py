@@ -38,39 +38,39 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_textract.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_textract.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "BadDocumentException":
-            raise capo_textract.errors.bad_document_exception.BadDocumentException.from_cbor(
+            raise capo_textract.errors.bad_document_exception.BadDocumentException._from_cbor(
                 data, message, response=response
             )
         case "DocumentTooLargeException":
-            raise capo_textract.errors.document_too_large_exception.DocumentTooLargeException.from_cbor(
+            raise capo_textract.errors.document_too_large_exception.DocumentTooLargeException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_textract.errors.internal_server_error.InternalServerError.from_cbor(
+            raise capo_textract.errors.internal_server_error.InternalServerError._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "InvalidS3ObjectException":
-            raise capo_textract.errors.invalid_s3_object_exception.InvalidS3ObjectException.from_cbor(
+            raise capo_textract.errors.invalid_s3_object_exception.InvalidS3ObjectException._from_cbor(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_cbor(
+            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_textract.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_textract.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedDocumentException":
-            raise capo_textract.errors.unsupported_document_exception.UnsupportedDocumentException.from_cbor(
+            raise capo_textract.errors.unsupported_document_exception.UnsupportedDocumentException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.detect_document_text_response.DetectDocumentTextResponse:
-    out: capo_textract.types.detect_document_text_response.DetectDocumentTextResponse = capo_textract.types.detect_document_text_response.deserialize_cbor(
+    out: capo_textract.types.detect_document_text_response.DetectDocumentTextResponse = capo_textract.types.detect_document_text_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -89,7 +89,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.detect_document_text_response.DetectDocumentTextResponse:
-    out: capo_textract.types.detect_document_text_response.DetectDocumentTextResponse = capo_textract.types.detect_document_text_response.deserialize_cbor(
+    out: capo_textract.types.detect_document_text_response.DetectDocumentTextResponse = capo_textract.types.detect_document_text_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_textract.types.detect_document_text_request.serialize_cbor(input_)
+        capo_textract.types.detect_document_text_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

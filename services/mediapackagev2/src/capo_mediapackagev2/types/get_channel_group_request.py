@@ -14,6 +14,6 @@ class GetChannelGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelGroupRequest) -> dict:
+def _serialize_json(value: GetChannelGroupRequest) -> dict:
     out: dict = {}
     return out

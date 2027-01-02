@@ -23,7 +23,7 @@ class SourceSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SourceSecurityGroup:
+def _deserialize_query(el: Element) -> SourceSecurityGroup:
     out: SourceSecurityGroup = {}  # type: ignore[typeddict-item]
     child_owner_alias = el.find("OwnerAlias")
     if child_owner_alias is not None:

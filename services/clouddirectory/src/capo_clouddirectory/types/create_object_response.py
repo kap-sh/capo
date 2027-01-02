@@ -16,7 +16,7 @@ class CreateObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateObjectResponse:
+def _deserialize_json(data: dict) -> CreateObjectResponse:
     out: CreateObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:
         out["object_identifier"] = data["ObjectIdentifier"]

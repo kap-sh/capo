@@ -25,7 +25,7 @@ class Citation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Citation) -> dict:
+def _serialize_json(value: Citation) -> dict:
     out: dict = {}
     if "title" in value:
         out["title"] = value["title"]
@@ -35,20 +35,20 @@ def serialize_json(value: Citation) -> dict:
         import capo_bedrock_runtime.types.citation_source_content_list
 
         out["sourceContent"] = (
-            capo_bedrock_runtime.types.citation_source_content_list.serialize_json(
+            capo_bedrock_runtime.types.citation_source_content_list._serialize_json(
                 value["source_content"]
             )
         )
     if "location" in value:
         import capo_bedrock_runtime.types.citation_location
 
-        out["location"] = capo_bedrock_runtime.types.citation_location.serialize_json(
+        out["location"] = capo_bedrock_runtime.types.citation_location._serialize_json(
             value["location"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Citation:
+def _deserialize_json(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -58,14 +58,16 @@ def deserialize_json(data: dict) -> Citation:
         import capo_bedrock_runtime.types.citation_source_content_list
 
         out["source_content"] = (
-            capo_bedrock_runtime.types.citation_source_content_list.deserialize_json(
+            capo_bedrock_runtime.types.citation_source_content_list._deserialize_json(
                 data["sourceContent"]
             )
         )
     if data.get("location") is not None:
         import capo_bedrock_runtime.types.citation_location
 
-        out["location"] = capo_bedrock_runtime.types.citation_location.deserialize_json(
-            data["location"]
+        out["location"] = (
+            capo_bedrock_runtime.types.citation_location._deserialize_json(
+                data["location"]
+            )
         )
     return out

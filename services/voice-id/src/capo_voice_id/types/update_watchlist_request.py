@@ -25,7 +25,7 @@ class UpdateWatchlistRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateWatchlistRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateWatchlistRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["WatchlistId"] = value["watchlist_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: UpdateWatchlistRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateWatchlistRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWatchlistRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

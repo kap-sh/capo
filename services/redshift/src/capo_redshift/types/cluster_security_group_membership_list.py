@@ -13,20 +13,20 @@ ClusterSecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSecurityGroupMembershipList:
+def _deserialize_query(el: Element) -> ClusterSecurityGroupMembershipList:
     import capo_redshift.types.cluster_security_group_membership
 
     out: ClusterSecurityGroupMembershipList = []
     for child in el.findall("ClusterSecurityGroup"):
         out.append(
-            capo_redshift.types.cluster_security_group_membership.deserialize_query(
+            capo_redshift.types.cluster_security_group_membership._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ClusterSecurityGroupMembershipList:
     import capo_redshift.types.cluster_security_group_membership
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: ClusterSecurityGroupMembershipList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.cluster_security_group_membership.deserialize_query(
+            capo_redshift.types.cluster_security_group_membership._deserialize_query(
                 child
             )
         )

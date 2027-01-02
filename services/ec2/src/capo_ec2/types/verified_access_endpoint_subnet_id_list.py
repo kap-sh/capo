@@ -13,14 +13,14 @@ VerifiedAccessEndpointSubnetIdList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointSubnetIdList:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointSubnetIdList:
     out: VerifiedAccessEndpointSubnetIdList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> VerifiedAccessEndpointSubnetIdList:
     out: VerifiedAccessEndpointSubnetIdList = []

@@ -13,5 +13,5 @@ ArdErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ArdErrorCode:
+def _deserialize_json(data: str) -> ArdErrorCode:
     return cast(ArdErrorCode, data)

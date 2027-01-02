@@ -13,19 +13,19 @@ ReplicationGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReplicationGroupList:
+def _deserialize_query(el: Element) -> ReplicationGroupList:
     import capo_elasticache.types.replication_group
 
     out: ReplicationGroupList = []
     for child in el.findall("ReplicationGroup"):
-        out.append(capo_elasticache.types.replication_group.deserialize_query(child))
+        out.append(capo_elasticache.types.replication_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ReplicationGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ReplicationGroupList:
     import capo_elasticache.types.replication_group
 
     out: ReplicationGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.replication_group.deserialize_query(child))
+        out.append(capo_elasticache.types.replication_group._deserialize_query(child))
     return out

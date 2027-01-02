@@ -20,7 +20,7 @@ class DateInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DateInterval:
+def _deserialize_aws_json_1_1(data: dict) -> DateInterval:
     out: DateInterval = {}  # type: ignore[typeddict-item]
     if data.get("startDateTime") is not None:
         out["start_date_time"] = data["startDateTime"]

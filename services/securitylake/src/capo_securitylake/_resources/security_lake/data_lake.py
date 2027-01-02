@@ -106,7 +106,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAwsLogSource")
         )
         input_: capo_securitylake.types.create_aws_log_source_request.CreateAwsLogSourceRequest = {
@@ -166,7 +166,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCustomLogSource")
         )
         input_: capo_securitylake.types.create_custom_log_source_request.CreateCustomLogSourceRequest = {
@@ -225,7 +225,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDataLake")
         )
         input_: capo_securitylake.types.create_data_lake_request.CreateDataLakeRequest = {
@@ -280,7 +280,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataLakeOrganizationConfiguration"),
         )
@@ -331,7 +331,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAwsLogSource")
         )
         input_: capo_securitylake.types.delete_aws_log_source_request.DeleteAwsLogSourceRequest = {
@@ -385,7 +385,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomLogSource")
         )
         input_: capo_securitylake.types.delete_custom_log_source_request.DeleteCustomLogSourceRequest = {
@@ -437,7 +437,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataLake")
         )
         input_: capo_securitylake.types.delete_data_lake_request.DeleteDataLakeRequest = {
@@ -489,7 +489,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteDataLakeOrganizationConfiguration"),
         )
@@ -534,7 +534,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataLakeOrganizationConfiguration")
         )
         input_: capo_securitylake.types.get_data_lake_organization_configuration_request.GetDataLakeOrganizationConfigurationRequest = {}
@@ -586,7 +586,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataLakeSources")
         )
         input_: capo_securitylake.types.get_data_lake_sources_request.GetDataLakeSourcesRequest = {}
@@ -640,7 +640,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataLakes")
         )
         input_: capo_securitylake.types.list_data_lakes_request.ListDataLakesRequest = {}
@@ -700,7 +700,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLogSources")
         )
         input_: capo_securitylake.types.list_log_sources_request.ListLogSourcesRequest = {}
@@ -762,7 +762,7 @@ class DataLake:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDataLake")
         )
         input_: capo_securitylake.types.update_data_lake_request.UpdateDataLakeRequest = {
@@ -820,7 +820,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAwsLogSource")
         )
         input_: capo_securitylake.types.create_aws_log_source_request.CreateAwsLogSourceRequest = {
@@ -881,7 +881,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCustomLogSource")
         )
         input_: capo_securitylake.types.create_custom_log_source_request.CreateCustomLogSourceRequest = {
@@ -941,7 +941,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDataLake")
         )
         input_: capo_securitylake.types.create_data_lake_request.CreateDataLakeRequest = {
@@ -997,7 +997,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataLakeOrganizationConfiguration"),
         )
@@ -1049,7 +1049,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAwsLogSource")
         )
         input_: capo_securitylake.types.delete_aws_log_source_request.DeleteAwsLogSourceRequest = {
@@ -1104,7 +1104,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomLogSource")
         )
         input_: capo_securitylake.types.delete_custom_log_source_request.DeleteCustomLogSourceRequest = {
@@ -1157,7 +1157,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataLake")
         )
         input_: capo_securitylake.types.delete_data_lake_request.DeleteDataLakeRequest = {
@@ -1210,7 +1210,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteDataLakeOrganizationConfiguration"),
         )
@@ -1256,7 +1256,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataLakeOrganizationConfiguration")
         )
         input_: capo_securitylake.types.get_data_lake_organization_configuration_request.GetDataLakeOrganizationConfigurationRequest = {}
@@ -1309,7 +1309,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataLakeSources")
         )
         input_: capo_securitylake.types.get_data_lake_sources_request.GetDataLakeSourcesRequest = {}
@@ -1364,7 +1364,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataLakes")
         )
         input_: capo_securitylake.types.list_data_lakes_request.ListDataLakesRequest = {}
@@ -1425,7 +1425,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLogSources")
         )
         input_: capo_securitylake.types.list_log_sources_request.ListLogSourcesRequest = {}
@@ -1488,7 +1488,7 @@ class AsyncDataLake:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDataLake")
         )
         input_: capo_securitylake.types.update_data_lake_request.UpdateDataLakeRequest = {

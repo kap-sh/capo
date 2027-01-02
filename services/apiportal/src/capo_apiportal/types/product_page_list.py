@@ -11,7 +11,7 @@ ProductPageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProductPageList:
+def _deserialize_json(data: list) -> ProductPageList:
     import capo_apiportal.types.product_page_summary_no_body
 
     out: ProductPageList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProductPageList:
         if item is None:
             continue
         out.append(
-            capo_apiportal.types.product_page_summary_no_body.deserialize_json(item)
+            capo_apiportal.types.product_page_summary_no_body._deserialize_json(item)
         )
     return out

@@ -19,13 +19,13 @@ class ListLakeFormationOptInsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLakeFormationOptInsResponse:
+def _deserialize_json(data: dict) -> ListLakeFormationOptInsResponse:
     out: ListLakeFormationOptInsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LakeFormationOptInsInfoList") is not None:
         import capo_lakeformation.types.lake_formation_opt_ins_info_list
 
         out["lake_formation_opt_ins_info_list"] = (
-            capo_lakeformation.types.lake_formation_opt_ins_info_list.deserialize_json(
+            capo_lakeformation.types.lake_formation_opt_ins_info_list._deserialize_json(
                 data["LakeFormationOptInsInfoList"]
             )
         )

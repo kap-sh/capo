@@ -17,7 +17,7 @@ class ListScriptsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListScriptsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListScriptsInput) -> dict:
     out: dict = {}
     if "limit" in value:
         out["Limit"] = value["limit"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ListScriptsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListScriptsInput) -> dict:
+def _serialize_cbor(value: ListScriptsInput) -> dict:
     out: dict = {}
     if "limit" in value:
         out["Limit"] = value["limit"]

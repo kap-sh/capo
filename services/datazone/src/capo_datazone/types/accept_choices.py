@@ -9,16 +9,16 @@ AcceptChoices: TypeAlias = list["capo_datazone.types.accept_choice.AcceptChoice"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptChoices) -> list:
+def _serialize_json(value: AcceptChoices) -> list:
     import capo_datazone.types.accept_choice
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.accept_choice.serialize_json(item))
+        out.append(capo_datazone.types.accept_choice._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: AcceptChoices) -> list[Any]:
+def _redact_sensitive(value: AcceptChoices) -> list[Any]:
     import capo_datazone.types.accept_choice
 
-    return [capo_datazone.types.accept_choice.redact_sensitive(item) for item in value]
+    return [capo_datazone.types.accept_choice._redact_sensitive(item) for item in value]

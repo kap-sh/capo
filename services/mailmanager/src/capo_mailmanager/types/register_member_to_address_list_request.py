@@ -17,7 +17,7 @@ class RegisterMemberToAddressListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterMemberToAddressListRequest) -> dict:
+def _serialize_aws_json_1_0(value: RegisterMemberToAddressListRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     out["Address"] = value["address"]
@@ -25,14 +25,14 @@ def serialize_aws_json_1_0(value: RegisterMemberToAddressListRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterMemberToAddressListRequest) -> dict:
+def _serialize_cbor(value: RegisterMemberToAddressListRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     out["Address"] = value["address"]
     return out
 
 
-def redact_sensitive(value: RegisterMemberToAddressListRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterMemberToAddressListRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

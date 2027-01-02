@@ -17,9 +17,9 @@ AcceleratedRecoveryStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> AcceleratedRecoveryStatus:
+def _from_xml_text(text: str) -> AcceleratedRecoveryStatus:
     return cast(AcceleratedRecoveryStatus, text)
 
 
-def deserialize_xml(el: Element) -> AcceleratedRecoveryStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> AcceleratedRecoveryStatus:
+    return _from_xml_text(el.text or "")

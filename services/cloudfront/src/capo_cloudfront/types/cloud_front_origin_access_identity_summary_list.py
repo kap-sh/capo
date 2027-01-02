@@ -13,20 +13,20 @@ CloudFrontOriginAccessIdentitySummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentitySummaryList:
+def _deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentitySummaryList:
     import capo_cloudfront.types.cloud_front_origin_access_identity_summary
 
     out: CloudFrontOriginAccessIdentitySummaryList = []
     for child in el.findall("CloudFrontOriginAccessIdentitySummary"):
         out.append(
-            capo_cloudfront.types.cloud_front_origin_access_identity_summary.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity_summary._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def deserialize_xml_flat(
+def _deserialize_xml_flat(
     parent: Element, tag: str
 ) -> CloudFrontOriginAccessIdentitySummaryList:
     import capo_cloudfront.types.cloud_front_origin_access_identity_summary
@@ -34,7 +34,7 @@ def deserialize_xml_flat(
     out: CloudFrontOriginAccessIdentitySummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.cloud_front_origin_access_identity_summary.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity_summary._deserialize_xml(
                 child
             )
         )

@@ -17,6 +17,6 @@ class ListDomainNamesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainNamesRequest) -> dict:
+def _serialize_json(value: ListDomainNamesRequest) -> dict:
     out: dict = {}
     return out

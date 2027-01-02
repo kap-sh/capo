@@ -9,7 +9,7 @@ PercentList: TypeAlias = list["capo_iot.types.percent.Percent"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PercentList) -> list:
+def _serialize_json(value: PercentList) -> list:
     return [
         (
             "NaN"

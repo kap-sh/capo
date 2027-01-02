@@ -11,7 +11,7 @@ ExportJobPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ExportJobPropertiesList:
+def _deserialize_aws_json_1_0(data: list) -> ExportJobPropertiesList:
     import capo_healthlake.types.export_job_properties
 
     out: ExportJobPropertiesList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ExportJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_healthlake.types.export_job_properties.deserialize_aws_json_1_0(item)
+            capo_healthlake.types.export_job_properties._deserialize_aws_json_1_0(item)
         )
     return out

@@ -30,7 +30,7 @@ ContactListOptions: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactListOptions) -> dict:
+def _serialize_json(value: ContactListOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContactListOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: ContactListOptions) -> dict:
         import capo_sesv2.types.no_contact_list_options
 
         return {
-            "NoContactListOptions": capo_sesv2.types.no_contact_list_options.serialize_json(
+            "NoContactListOptions": capo_sesv2.types.no_contact_list_options._serialize_json(
                 value["NoContactListOptions"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: ContactListOptions) -> dict:
         import capo_sesv2.types.configuration_set_list_management_options
 
         return {
-            "ListManagementOptions": capo_sesv2.types.configuration_set_list_management_options.serialize_json(
+            "ListManagementOptions": capo_sesv2.types.configuration_set_list_management_options._serialize_json(
                 value["ListManagementOptions"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ContactListOptions) -> dict:
         raise SerializationError("ContactListOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> ContactListOptions:
+def _deserialize_json(data: dict) -> ContactListOptions:
     if data.get("NoContactListOptions") is not None:
         import capo_sesv2.types.no_contact_list_options
 
         return {
-            "NoContactListOptions": capo_sesv2.types.no_contact_list_options.deserialize_json(
+            "NoContactListOptions": capo_sesv2.types.no_contact_list_options._deserialize_json(
                 data["NoContactListOptions"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ContactListOptions:
         import capo_sesv2.types.configuration_set_list_management_options
 
         return {
-            "ListManagementOptions": capo_sesv2.types.configuration_set_list_management_options.deserialize_json(
+            "ListManagementOptions": capo_sesv2.types.configuration_set_list_management_options._deserialize_json(
                 data["ListManagementOptions"]
             )
         }

@@ -14,23 +14,23 @@ class EnableAllFeaturesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnableAllFeaturesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> EnableAllFeaturesResponse:
     out: EnableAllFeaturesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Handshake") is not None:
         import capo_organizations.types.handshake
 
-        out["handshake"] = capo_organizations.types.handshake.deserialize_aws_json_1_1(
+        out["handshake"] = capo_organizations.types.handshake._deserialize_aws_json_1_1(
             data["Handshake"]
         )
     return out
 
 
-def redact_sensitive(value: EnableAllFeaturesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: EnableAllFeaturesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "handshake" in value:
         import capo_organizations.types.handshake
 
-        out["handshake"] = capo_organizations.types.handshake.redact_sensitive(
+        out["handshake"] = capo_organizations.types.handshake._redact_sensitive(
             value["handshake"]
         )
     return out

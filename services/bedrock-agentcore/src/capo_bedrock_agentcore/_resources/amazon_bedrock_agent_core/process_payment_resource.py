@@ -101,7 +101,7 @@ class ProcessPaymentResource:
             import capo_bedrock_agentcore.types.process_payment_request
 
             return (
-                capo_bedrock_agentcore.types.process_payment_request.redact_sensitive(
+                capo_bedrock_agentcore.types.process_payment_request._redact_sensitive(
                     input_
                 )
             )
@@ -112,12 +112,12 @@ class ProcessPaymentResource:
             import capo_bedrock_agentcore.types.process_payment_response
 
             return (
-                capo_bedrock_agentcore.types.process_payment_response.redact_sensitive(
+                capo_bedrock_agentcore.types.process_payment_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ProcessPayment",
@@ -215,7 +215,7 @@ class AsyncProcessPaymentResource:
             import capo_bedrock_agentcore.types.process_payment_request
 
             return (
-                capo_bedrock_agentcore.types.process_payment_request.redact_sensitive(
+                capo_bedrock_agentcore.types.process_payment_request._redact_sensitive(
                     input_
                 )
             )
@@ -226,12 +226,12 @@ class AsyncProcessPaymentResource:
             import capo_bedrock_agentcore.types.process_payment_response
 
             return (
-                capo_bedrock_agentcore.types.process_payment_response.redact_sensitive(
+                capo_bedrock_agentcore.types.process_payment_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ProcessPayment",

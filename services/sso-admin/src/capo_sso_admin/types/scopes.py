@@ -9,12 +9,12 @@ Scopes: TypeAlias = list["capo_sso_admin.types.scope_details.ScopeDetails"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Scopes:
+def _deserialize_aws_json_1_1(data: list) -> Scopes:
     import capo_sso_admin.types.scope_details
 
     out: Scopes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sso_admin.types.scope_details.deserialize_aws_json_1_1(item))
+        out.append(capo_sso_admin.types.scope_details._deserialize_aws_json_1_1(item))
     return out

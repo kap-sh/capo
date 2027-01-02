@@ -58,7 +58,7 @@ class DescribeAlgorithmOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
     out: DescribeAlgorithmOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmName") is not None:
         out["algorithm_name"] = data["AlgorithmName"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
         import capo_sagemaker.types.training_specification
 
         out["training_specification"] = (
-            capo_sagemaker.types.training_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_specification._deserialize_aws_json_1_1(
                 data["TrainingSpecification"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
         import capo_sagemaker.types.inference_specification
 
         out["inference_specification"] = (
-            capo_sagemaker.types.inference_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_specification._deserialize_aws_json_1_1(
                 data["InferenceSpecification"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
         import capo_sagemaker.types.algorithm_validation_specification
 
         out["validation_specification"] = (
-            capo_sagemaker.types.algorithm_validation_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_validation_specification._deserialize_aws_json_1_1(
                 data["ValidationSpecification"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
         import capo_sagemaker.types.algorithm_status
 
         out["algorithm_status"] = (
-            capo_sagemaker.types.algorithm_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_status._deserialize_aws_json_1_1(
                 data["AlgorithmStatus"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmOutput:
         import capo_sagemaker.types.algorithm_status_details
 
         out["algorithm_status_details"] = (
-            capo_sagemaker.types.algorithm_status_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_status_details._deserialize_aws_json_1_1(
                 data["AlgorithmStatusDetails"]
             )
         )

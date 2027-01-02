@@ -24,14 +24,14 @@ class CloudWatchDimensionConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CloudWatchDimensionConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}DimensionName", str(value["dimension_name"])))
     import capo_ses.types.dimension_value_source
 
-    capo_ses.types.dimension_value_source.serialize_query(
+    capo_ses.types.dimension_value_source._serialize_query(
         value["dimension_value_source"], pairs, f"{key_prefix}DimensionValueSource"
     )
     pairs.append(
@@ -39,7 +39,7 @@ def serialize_query(
     )
 
 
-def deserialize_query(el: Element) -> CloudWatchDimensionConfiguration:
+def _deserialize_query(el: Element) -> CloudWatchDimensionConfiguration:
     out: CloudWatchDimensionConfiguration = {}  # type: ignore[typeddict-item]
     child_dimension_name = el.find("DimensionName")
     if child_dimension_name is not None:
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> CloudWatchDimensionConfiguration:
         import capo_ses.types.dimension_value_source
 
         out["dimension_value_source"] = (
-            capo_ses.types.dimension_value_source.deserialize_query(
+            capo_ses.types.dimension_value_source._deserialize_query(
                 child_dimension_value_source
             )
         )

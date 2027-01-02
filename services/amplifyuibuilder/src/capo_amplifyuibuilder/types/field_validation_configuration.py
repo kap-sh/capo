@@ -21,19 +21,19 @@ class FieldValidationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldValidationConfiguration) -> dict:
+def _serialize_json(value: FieldValidationConfiguration) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "str_values" in value:
         import capo_amplifyuibuilder.types.str_values
 
-        out["strValues"] = capo_amplifyuibuilder.types.str_values.serialize_json(
+        out["strValues"] = capo_amplifyuibuilder.types.str_values._serialize_json(
             value["str_values"]
         )
     if "num_values" in value:
         import capo_amplifyuibuilder.types.num_values
 
-        out["numValues"] = capo_amplifyuibuilder.types.num_values.serialize_json(
+        out["numValues"] = capo_amplifyuibuilder.types.num_values._serialize_json(
             value["num_values"]
         )
     if "validation_message" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: FieldValidationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FieldValidationConfiguration:
+def _deserialize_json(data: dict) -> FieldValidationConfiguration:
     out: FieldValidationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -50,13 +50,13 @@ def deserialize_json(data: dict) -> FieldValidationConfiguration:
     if data.get("strValues") is not None:
         import capo_amplifyuibuilder.types.str_values
 
-        out["str_values"] = capo_amplifyuibuilder.types.str_values.deserialize_json(
+        out["str_values"] = capo_amplifyuibuilder.types.str_values._deserialize_json(
             data["strValues"]
         )
     if data.get("numValues") is not None:
         import capo_amplifyuibuilder.types.num_values
 
-        out["num_values"] = capo_amplifyuibuilder.types.num_values.deserialize_json(
+        out["num_values"] = capo_amplifyuibuilder.types.num_values._deserialize_json(
             data["numValues"]
         )
     if data.get("validationMessage") is not None:

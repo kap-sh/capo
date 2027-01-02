@@ -49,21 +49,21 @@ class CatalogItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CatalogItem:
+def _deserialize_json(data: dict) -> CatalogItem:
     out: CatalogItem = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItemId") is not None:
         out["catalog_item_id"] = data["CatalogItemId"]
     if data.get("ItemStatus") is not None:
         import capo_outposts.types.catalog_item_status
 
-        out["item_status"] = capo_outposts.types.catalog_item_status.deserialize_json(
+        out["item_status"] = capo_outposts.types.catalog_item_status._deserialize_json(
             data["ItemStatus"]
         )
     if data.get("EC2Capacities") is not None:
         import capo_outposts.types.ec2_capacity_list_definition
 
         out["ec2_capacities"] = (
-            capo_outposts.types.ec2_capacity_list_definition.deserialize_json(
+            capo_outposts.types.ec2_capacity_list_definition._deserialize_json(
                 data["EC2Capacities"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> CatalogItem:
         import capo_outposts.types.supported_uplink_gbps_list_definition
 
         out["supported_uplink_gbps"] = (
-            capo_outposts.types.supported_uplink_gbps_list_definition.deserialize_json(
+            capo_outposts.types.supported_uplink_gbps_list_definition._deserialize_json(
                 data["SupportedUplinkGbps"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CatalogItem:
         import capo_outposts.types.supported_storage_list
 
         out["supported_storage"] = (
-            capo_outposts.types.supported_storage_list.deserialize_json(
+            capo_outposts.types.supported_storage_list._deserialize_json(
                 data["SupportedStorage"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> CatalogItem:
         import capo_outposts.types.rack_scaling_type
 
         out["rack_scaling_type"] = (
-            capo_outposts.types.rack_scaling_type.deserialize_json(
+            capo_outposts.types.rack_scaling_type._deserialize_json(
                 data["RackScalingType"]
             )
         )

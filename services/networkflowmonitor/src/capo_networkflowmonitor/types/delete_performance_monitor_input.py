@@ -14,6 +14,6 @@ class DeletePerformanceMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePerformanceMonitorInput) -> dict:
+def _serialize_json(value: DeletePerformanceMonitorInput) -> dict:
     out: dict = {}
     return out

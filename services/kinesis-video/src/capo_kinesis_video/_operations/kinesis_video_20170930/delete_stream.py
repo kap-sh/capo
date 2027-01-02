@@ -34,27 +34,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientLimitExceededException":
-            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException.from_json(
+            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_kinesis_video.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_kinesis_video.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_kinesis_video.errors.resource_in_use_exception.ResourceInUseException.from_json(
+            raise capo_kinesis_video.errors.resource_in_use_exception.ResourceInUseException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_kinesis_video.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_kinesis_video.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "VersionMismatchException":
-            raise capo_kinesis_video.errors.version_mismatch_exception.VersionMismatchException.from_json(
+            raise capo_kinesis_video.errors.version_mismatch_exception.VersionMismatchException._from_json(
                 data, message, response=response
             )
         case _:
@@ -119,7 +119,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kinesis_video.types.delete_stream_input.serialize_json(input_),
+        capo_kinesis_video.types.delete_stream_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

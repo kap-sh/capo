@@ -17,13 +17,13 @@ class GetIdentityPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetIdentityPoliciesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Identity", str(value["identity"])))
     import capo_ses.types.policy_name_list
 
-    capo_ses.types.policy_name_list.serialize_query(
+    capo_ses.types.policy_name_list._serialize_query(
         value["policy_names"], pairs, f"{key_prefix}PolicyNames"
     )

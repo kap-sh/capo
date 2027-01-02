@@ -14,13 +14,13 @@ class SendingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendingOptions) -> dict:
+def _serialize_json(value: SendingOptions) -> dict:
     out: dict = {}
     out["SendingEnabled"] = value.get("sending_enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> SendingOptions:
+def _deserialize_json(data: dict) -> SendingOptions:
     out: SendingOptions = {}  # type: ignore[typeddict-item]
     if data.get("SendingEnabled") is not None:
         out["sending_enabled"] = data["SendingEnabled"]

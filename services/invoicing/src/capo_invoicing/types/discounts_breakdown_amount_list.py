@@ -11,7 +11,7 @@ DiscountsBreakdownAmountList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DiscountsBreakdownAmountList:
+def _deserialize_aws_json_1_0(data: list) -> DiscountsBreakdownAmountList:
     import capo_invoicing.types.discounts_breakdown_amount
 
     out: DiscountsBreakdownAmountList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DiscountsBreakdownAmountList:
         if item is None:
             continue
         out.append(
-            capo_invoicing.types.discounts_breakdown_amount.deserialize_aws_json_1_0(
+            capo_invoicing.types.discounts_breakdown_amount._deserialize_aws_json_1_0(
                 item
             )
         )

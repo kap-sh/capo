@@ -14,7 +14,7 @@ class TlsContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsContext) -> dict:
+def _serialize_json(value: TlsContext) -> dict:
     out: dict = {}
     if "server_name" in value:
         out["serverName"] = value["server_name"]

@@ -16,25 +16,25 @@ class TransformationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformationFunction) -> dict:
+def _serialize_json(value: TransformationFunction) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.transformation_lambda_configuration
 
     out["transformationLambdaConfiguration"] = (
-        capo_bedrock_agent.types.transformation_lambda_configuration.serialize_json(
+        capo_bedrock_agent.types.transformation_lambda_configuration._serialize_json(
             value["transformation_lambda_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TransformationFunction:
+def _deserialize_json(data: dict) -> TransformationFunction:
     out: TransformationFunction = {}  # type: ignore[typeddict-item]
     if data.get("transformationLambdaConfiguration") is not None:
         import capo_bedrock_agent.types.transformation_lambda_configuration
 
         out["transformation_lambda_configuration"] = (
-            capo_bedrock_agent.types.transformation_lambda_configuration.deserialize_json(
+            capo_bedrock_agent.types.transformation_lambda_configuration._deserialize_json(
                 data["transformationLambdaConfiguration"]
             )
         )

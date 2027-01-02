@@ -16,13 +16,13 @@ class UpdateDomainAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDomainAssociationResponse:
+def _deserialize_json(data: dict) -> UpdateDomainAssociationResponse:
     out: UpdateDomainAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainStatus") is not None:
         import capo_amplifygen3.types.domain_association_status
 
         out["domain_status"] = (
-            capo_amplifygen3.types.domain_association_status.deserialize_json(
+            capo_amplifygen3.types.domain_association_status._deserialize_json(
                 data["DomainStatus"]
             )
         )

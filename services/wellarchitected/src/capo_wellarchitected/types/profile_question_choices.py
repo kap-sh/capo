@@ -11,12 +11,12 @@ ProfileQuestionChoices: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileQuestionChoices:
+def _deserialize_json(data: list) -> ProfileQuestionChoices:
     import capo_wellarchitected.types.profile_choice
 
     out: ProfileQuestionChoices = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.profile_choice.deserialize_json(item))
+        out.append(capo_wellarchitected.types.profile_choice._deserialize_json(item))
     return out

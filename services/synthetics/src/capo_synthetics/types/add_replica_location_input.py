@@ -20,13 +20,13 @@ class AddReplicaLocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddReplicaLocationInput) -> dict:
+def _serialize_json(value: AddReplicaLocationInput) -> dict:
     out: dict = {}
     out["Location"] = value["location"]
     if "vpc_config" in value:
         import capo_synthetics.types.vpc_config_input
 
-        out["VpcConfig"] = capo_synthetics.types.vpc_config_input.serialize_json(
+        out["VpcConfig"] = capo_synthetics.types.vpc_config_input._serialize_json(
             value["vpc_config"]
         )
     if "kms_key_arn" in value:

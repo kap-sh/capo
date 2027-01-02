@@ -9,42 +9,42 @@ RuleList: TypeAlias = list["capo_transcribe.types.rule.Rule"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleList) -> list:
+def _serialize_aws_json_1_1(value: RuleList) -> list:
     import capo_transcribe.types.rule
 
     out: list = []
     for item in value:
-        out.append(capo_transcribe.types.rule.serialize_aws_json_1_1(item))
+        out.append(capo_transcribe.types.rule._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RuleList:
+def _deserialize_aws_json_1_1(data: list) -> RuleList:
     import capo_transcribe.types.rule
 
     out: RuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.rule.deserialize_aws_json_1_1(item))
+        out.append(capo_transcribe.types.rule._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleList) -> list:
+def _serialize_cbor(value: RuleList) -> list:
     import capo_transcribe.types.rule
 
     out: list = []
     for item in value:
-        out.append(capo_transcribe.types.rule.serialize_cbor(item))
+        out.append(capo_transcribe.types.rule._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> RuleList:
+def _deserialize_cbor(data: list) -> RuleList:
     import capo_transcribe.types.rule
 
     out: RuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.rule.deserialize_cbor(item))
+        out.append(capo_transcribe.types.rule._deserialize_cbor(item))
     return out

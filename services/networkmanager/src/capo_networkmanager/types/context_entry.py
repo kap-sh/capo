@@ -41,7 +41,7 @@ class ContextEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContextEntry:
+def _deserialize_json(data: dict) -> ContextEntry:
     out: ContextEntry = {}  # type: ignore[typeddict-item]
     if data.get("ContextId") is not None:
         out["context_id"] = data["ContextId"]

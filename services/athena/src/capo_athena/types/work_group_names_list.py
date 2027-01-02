@@ -9,9 +9,9 @@ WorkGroupNamesList: TypeAlias = list["capo_athena.types.work_group_name.WorkGrou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkGroupNamesList) -> list:
+def _serialize_json(value: WorkGroupNamesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> WorkGroupNamesList:
+def _deserialize_json(data: list) -> WorkGroupNamesList:
     return [item for item in data if item is not None]

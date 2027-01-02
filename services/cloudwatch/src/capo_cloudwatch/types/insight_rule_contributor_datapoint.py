@@ -21,12 +21,12 @@ class InsightRuleContributorDatapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributorDatapoint:
+def _deserialize_aws_json_1_0(data: dict) -> InsightRuleContributorDatapoint:
     out: InsightRuleContributorDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["Timestamp"]
         )
     if data.get("ApproximateValue") is not None:
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributorDatapoint:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRuleContributorDatapoint:
+def _deserialize_query(el: Element) -> InsightRuleContributorDatapoint:
     out: InsightRuleContributorDatapoint = {}  # type: ignore[typeddict-item]
     child_timestamp = el.find("Timestamp")
     if child_timestamp is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_timestamp
         )
     child_approximate_value = el.find("ApproximateValue")
@@ -51,12 +51,12 @@ def deserialize_query(el: Element) -> InsightRuleContributorDatapoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InsightRuleContributorDatapoint:
+def _deserialize_cbor(data: dict) -> InsightRuleContributorDatapoint:
     out: InsightRuleContributorDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["Timestamp"]
         )
     if data.get("ApproximateValue") is not None:

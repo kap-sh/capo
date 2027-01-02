@@ -24,19 +24,19 @@ class ListRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRecommendationsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_cost_optimization_hub.types.filter
 
-        out["filter"] = capo_cost_optimization_hub.types.filter.serialize_aws_json_1_0(
+        out["filter"] = capo_cost_optimization_hub.types.filter._serialize_aws_json_1_0(
             value["filter"]
         )
     if "order_by" in value:
         import capo_cost_optimization_hub.types.order_by
 
         out["orderBy"] = (
-            capo_cost_optimization_hub.types.order_by.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.order_by._serialize_aws_json_1_0(
                 value["order_by"]
             )
         )

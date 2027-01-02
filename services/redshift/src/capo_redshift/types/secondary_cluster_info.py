@@ -21,7 +21,7 @@ class SecondaryClusterInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SecondaryClusterInfo:
+def _deserialize_query(el: Element) -> SecondaryClusterInfo:
     out: SecondaryClusterInfo = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("AvailabilityZone")
     if child_availability_zone is not None:
@@ -30,7 +30,9 @@ def deserialize_query(el: Element) -> SecondaryClusterInfo:
     if child_cluster_nodes is not None:
         import capo_redshift.types.cluster_nodes_list
 
-        out["cluster_nodes"] = capo_redshift.types.cluster_nodes_list.deserialize_query(
-            child_cluster_nodes
+        out["cluster_nodes"] = (
+            capo_redshift.types.cluster_nodes_list._deserialize_query(
+                child_cluster_nodes
+            )
         )
     return out

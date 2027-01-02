@@ -19,7 +19,7 @@ class ListSequenceStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSequenceStoresResponse:
+def _deserialize_json(data: dict) -> ListSequenceStoresResponse:
     out: ListSequenceStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListSequenceStoresResponse:
         import capo_omics.types.sequence_store_detail_list
 
         out["sequence_stores"] = (
-            capo_omics.types.sequence_store_detail_list.deserialize_json(
+            capo_omics.types.sequence_store_detail_list._deserialize_json(
                 data["sequenceStores"]
             )
         )

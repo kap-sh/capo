@@ -11,7 +11,7 @@ PostLaunchActionsLaunchStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PostLaunchActionsLaunchStatusList:
+def _deserialize_json(data: list) -> PostLaunchActionsLaunchStatusList:
     import capo_mgn.types.job_post_launch_actions_launch_status
 
     out: PostLaunchActionsLaunchStatusList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PostLaunchActionsLaunchStatusList:
         if item is None:
             continue
         out.append(
-            capo_mgn.types.job_post_launch_actions_launch_status.deserialize_json(item)
+            capo_mgn.types.job_post_launch_actions_launch_status._deserialize_json(item)
         )
     return out

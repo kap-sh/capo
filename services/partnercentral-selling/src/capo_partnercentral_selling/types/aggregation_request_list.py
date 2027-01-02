@@ -11,13 +11,13 @@ AggregationRequestList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AggregationRequestList) -> list:
+def _serialize_aws_json_1_0(value: AggregationRequestList) -> list:
     import capo_partnercentral_selling.types.aggregation_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.aggregation_request.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aggregation_request._serialize_aws_json_1_0(
                 item
             )
         )

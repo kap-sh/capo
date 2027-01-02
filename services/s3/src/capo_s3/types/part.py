@@ -59,7 +59,7 @@ class Part(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Part:
+def _deserialize_xml(el: Element) -> Part:
     out: Part = {}  # type: ignore[typeddict-item]
     child_part_number = el.find("PartNumber")
     if child_part_number is not None:
@@ -68,7 +68,7 @@ def deserialize_xml(el: Element) -> Part:
     if child_last_modified is not None:
         import capo_s3.types.last_modified
 
-        out["last_modified"] = capo_s3.types.last_modified.deserialize_xml(
+        out["last_modified"] = capo_s3.types.last_modified._deserialize_xml(
             child_last_modified
         )
     child_e_tag = el.find("ETag")

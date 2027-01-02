@@ -16,13 +16,13 @@ class ListWorkloadIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkloadIdentitiesResponse:
+def _deserialize_json(data: dict) -> ListWorkloadIdentitiesResponse:
     out: ListWorkloadIdentitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("workloadIdentities") is not None:
         import capo_bedrock_agentcore_control.types.workload_identity_list
 
         out["workload_identities"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_list._deserialize_json(
                 data["workloadIdentities"]
             )
         )

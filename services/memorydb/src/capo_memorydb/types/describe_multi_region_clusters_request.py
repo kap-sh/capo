@@ -24,7 +24,7 @@ class DescribeMultiRegionClustersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMultiRegionClustersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMultiRegionClustersRequest) -> dict:
     out: dict = {}
     if "multi_region_cluster_name" in value:
         out["MultiRegionClusterName"] = value["multi_region_cluster_name"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DescribeMultiRegionClustersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeMultiRegionClustersRequest) -> dict:
+def _serialize_cbor(value: DescribeMultiRegionClustersRequest) -> dict:
     out: dict = {}
     if "multi_region_cluster_name" in value:
         out["MultiRegionClusterName"] = value["multi_region_cluster_name"]

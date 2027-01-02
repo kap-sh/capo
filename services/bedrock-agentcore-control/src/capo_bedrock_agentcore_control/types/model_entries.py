@@ -11,18 +11,18 @@ ModelEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelEntries) -> list:
+def _serialize_json(value: ModelEntries) -> list:
     import capo_bedrock_agentcore_control.types.model_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.model_entry.serialize_json(item)
+            capo_bedrock_agentcore_control.types.model_entry._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ModelEntries:
+def _deserialize_json(data: list) -> ModelEntries:
     import capo_bedrock_agentcore_control.types.model_entry
 
     out: ModelEntries = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ModelEntries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.model_entry.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.model_entry._deserialize_json(item)
         )
     return out

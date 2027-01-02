@@ -13,5 +13,5 @@ RouteTravelMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTravelMode) -> str:
+def _serialize_json(value: RouteTravelMode) -> str:
     return value

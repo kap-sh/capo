@@ -16,18 +16,18 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceInput) -> dict:
+def _serialize_json(value: TagResourceInput) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_resource_explorer_2.types.tag_map
 
-        out["Tags"] = capo_resource_explorer_2.types.tag_map.serialize_json(
+        out["Tags"] = capo_resource_explorer_2.types.tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: TagResourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: TagResourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

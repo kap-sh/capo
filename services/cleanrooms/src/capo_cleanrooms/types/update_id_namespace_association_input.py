@@ -32,7 +32,7 @@ class UpdateIdNamespaceAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIdNamespaceAssociationInput) -> dict:
+def _serialize_json(value: UpdateIdNamespaceAssociationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -41,7 +41,9 @@ def serialize_json(value: UpdateIdNamespaceAssociationInput) -> dict:
     if "id_mapping_config" in value:
         import capo_cleanrooms.types.id_mapping_config
 
-        out["idMappingConfig"] = capo_cleanrooms.types.id_mapping_config.serialize_json(
-            value["id_mapping_config"]
+        out["idMappingConfig"] = (
+            capo_cleanrooms.types.id_mapping_config._serialize_json(
+                value["id_mapping_config"]
+            )
         )
     return out

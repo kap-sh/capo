@@ -17,5 +17,5 @@ MultiplexState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MultiplexState:
+def _deserialize_json(data: str) -> MultiplexState:
     return cast(MultiplexState, data)

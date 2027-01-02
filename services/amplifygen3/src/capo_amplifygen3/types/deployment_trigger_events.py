@@ -11,16 +11,18 @@ DeploymentTriggerEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentTriggerEvents) -> list:
+def _serialize_json(value: DeploymentTriggerEvents) -> list:
     import capo_amplifygen3.types.deployment_trigger_event
 
     out: list = []
     for item in value:
-        out.append(capo_amplifygen3.types.deployment_trigger_event.serialize_json(item))
+        out.append(
+            capo_amplifygen3.types.deployment_trigger_event._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> DeploymentTriggerEvents:
+def _deserialize_json(data: list) -> DeploymentTriggerEvents:
     import capo_amplifygen3.types.deployment_trigger_event
 
     out: DeploymentTriggerEvents = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> DeploymentTriggerEvents:
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.deployment_trigger_event.deserialize_json(item)
+            capo_amplifygen3.types.deployment_trigger_event._deserialize_json(item)
         )
     return out

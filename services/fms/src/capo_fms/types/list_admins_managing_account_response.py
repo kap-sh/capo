@@ -17,13 +17,15 @@ class ListAdminsManagingAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAdminsManagingAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAdminsManagingAccountResponse:
     out: ListAdminsManagingAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:
         import capo_fms.types.account_id_list
 
-        out["admin_accounts"] = capo_fms.types.account_id_list.deserialize_aws_json_1_1(
-            data["AdminAccounts"]
+        out["admin_accounts"] = (
+            capo_fms.types.account_id_list._deserialize_aws_json_1_1(
+                data["AdminAccounts"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -31,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAdminsManagingAccountResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAdminsManagingAccountResponse:
+def _deserialize_cbor(data: dict) -> ListAdminsManagingAccountResponse:
     out: ListAdminsManagingAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:
         import capo_fms.types.account_id_list
 
-        out["admin_accounts"] = capo_fms.types.account_id_list.deserialize_cbor(
+        out["admin_accounts"] = capo_fms.types.account_id_list._deserialize_cbor(
             data["AdminAccounts"]
         )
     if data.get("NextToken") is not None:

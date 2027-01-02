@@ -13,12 +13,12 @@ SegmentAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SegmentAttributes) -> dict:
+def _serialize_json(input_to_serialize: SegmentAttributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_connectcampaignsv2.types.segment_attribute_value
 
-        out[key] = capo_connectcampaignsv2.types.segment_attribute_value.serialize_json(
-            value
+        out[key] = (
+            capo_connectcampaignsv2.types.segment_attribute_value._serialize_json(value)
         )
     return out

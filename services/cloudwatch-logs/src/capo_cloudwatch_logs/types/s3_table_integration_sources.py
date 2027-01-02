@@ -11,7 +11,7 @@ S3TableIntegrationSources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> S3TableIntegrationSources:
+def _deserialize_aws_json_1_1(data: list) -> S3TableIntegrationSources:
     import capo_cloudwatch_logs.types.s3_table_integration_source
 
     out: S3TableIntegrationSources = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> S3TableIntegrationSources:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.s3_table_integration_source.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_table_integration_source._deserialize_aws_json_1_1(
                 item
             )
         )

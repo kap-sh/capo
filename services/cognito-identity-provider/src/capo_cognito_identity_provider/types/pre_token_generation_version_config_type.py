@@ -17,12 +17,12 @@ class PreTokenGenerationVersionConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreTokenGenerationVersionConfigType) -> dict:
+def _serialize_aws_json_1_1(value: PreTokenGenerationVersionConfigType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.pre_token_generation_lambda_version_type
 
     out["LambdaVersion"] = (
-        capo_cognito_identity_provider.types.pre_token_generation_lambda_version_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.pre_token_generation_lambda_version_type._serialize_aws_json_1_1(
             value["lambda_version"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: PreTokenGenerationVersionConfigType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PreTokenGenerationVersionConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> PreTokenGenerationVersionConfigType:
     out: PreTokenGenerationVersionConfigType = {}  # type: ignore[typeddict-item]
     if data.get("LambdaVersion") is not None:
         import capo_cognito_identity_provider.types.pre_token_generation_lambda_version_type
 
         out["lambda_version"] = (
-            capo_cognito_identity_provider.types.pre_token_generation_lambda_version_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.pre_token_generation_lambda_version_type._deserialize_aws_json_1_1(
                 data["LambdaVersion"]
             )
         )

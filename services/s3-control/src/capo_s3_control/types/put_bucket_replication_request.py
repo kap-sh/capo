@@ -24,12 +24,12 @@ class PutBucketReplicationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketReplicationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.replication_configuration
 
-    capo_s3_control.types.replication_configuration.serialize_xml(
+    capo_s3_control.types.replication_configuration._serialize_xml(
         value["replication_configuration"], el, "ReplicationConfiguration"
     )

@@ -20,14 +20,14 @@ class DomainEndpointOptionsStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainEndpointOptionsStatus:
+def _deserialize_query(el: Element) -> DomainEndpointOptionsStatus:
     out: DomainEndpointOptionsStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")
     if child_options is not None:
         import capo_cloudsearch.types.domain_endpoint_options
 
         out["options"] = (
-            capo_cloudsearch.types.domain_endpoint_options.deserialize_query(
+            capo_cloudsearch.types.domain_endpoint_options._deserialize_query(
                 child_options
             )
         )
@@ -37,7 +37,7 @@ def deserialize_query(el: Element) -> DomainEndpointOptionsStatus:
     if child_status is not None:
         import capo_cloudsearch.types.option_status
 
-        out["status"] = capo_cloudsearch.types.option_status.deserialize_query(
+        out["status"] = capo_cloudsearch.types.option_status._deserialize_query(
             child_status
         )
     else:

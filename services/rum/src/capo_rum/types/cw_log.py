@@ -11,7 +11,7 @@ class CwLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CwLog:
+def _deserialize_json(data: dict) -> CwLog:
     out: CwLog = {}  # type: ignore[typeddict-item]
     if data.get("CwLogEnabled") is not None:
         out["cw_log_enabled"] = data["CwLogEnabled"]

@@ -14,7 +14,7 @@ class DeleteContactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteContactRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     return out

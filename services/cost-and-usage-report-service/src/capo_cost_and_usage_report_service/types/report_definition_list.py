@@ -11,7 +11,7 @@ ReportDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReportDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> ReportDefinitionList:
     import capo_cost_and_usage_report_service.types.report_definition
 
     out: ReportDefinitionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReportDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_cost_and_usage_report_service.types.report_definition.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_definition._deserialize_aws_json_1_1(
                 item
             )
         )

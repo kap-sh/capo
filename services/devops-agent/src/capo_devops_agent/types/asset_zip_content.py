@@ -14,22 +14,22 @@ class AssetZipContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetZipContent) -> dict:
+def _serialize_json(value: AssetZipContent) -> dict:
     out: dict = {}
     import capo_devops_agent.types.asset_zip_bytes
 
-    out["zipFile"] = capo_devops_agent.types.asset_zip_bytes.serialize_json(
+    out["zipFile"] = capo_devops_agent.types.asset_zip_bytes._serialize_json(
         value["zip_file"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AssetZipContent:
+def _deserialize_json(data: dict) -> AssetZipContent:
     out: AssetZipContent = {}  # type: ignore[typeddict-item]
     if data.get("zipFile") is not None:
         import capo_devops_agent.types.asset_zip_bytes
 
-        out["zip_file"] = capo_devops_agent.types.asset_zip_bytes.deserialize_json(
+        out["zip_file"] = capo_devops_agent.types.asset_zip_bytes._deserialize_json(
             data["zipFile"]
         )
     else:

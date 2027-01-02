@@ -9,5 +9,5 @@ NameList: TypeAlias = list["capo_frauddetector.types.string.string"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NameList) -> list:
+def _serialize_aws_json_1_1(value: NameList) -> list:
     return list(value)

@@ -45,7 +45,7 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionResponse:
+def _deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_athena.types.engine_configuration
 
         out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_json(
+            capo_athena.types.engine_configuration._deserialize_json(
                 data["EngineConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_athena.types.monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_athena.types.monitoring_configuration.deserialize_json(
+            capo_athena.types.monitoring_configuration._deserialize_json(
                 data["MonitoringConfiguration"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_athena.types.session_configuration
 
         out["session_configuration"] = (
-            capo_athena.types.session_configuration.deserialize_json(
+            capo_athena.types.session_configuration._deserialize_json(
                 data["SessionConfiguration"]
             )
         )
     if data.get("Status") is not None:
         import capo_athena.types.session_status
 
-        out["status"] = capo_athena.types.session_status.deserialize_json(
+        out["status"] = capo_athena.types.session_status._deserialize_json(
             data["Status"]
         )
     if data.get("Statistics") is not None:
         import capo_athena.types.session_statistics
 
-        out["statistics"] = capo_athena.types.session_statistics.deserialize_json(
+        out["statistics"] = capo_athena.types.session_statistics._deserialize_json(
             data["Statistics"]
         )
     return out

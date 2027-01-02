@@ -11,7 +11,7 @@ CoreNetworkEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkEndpoints:
+def _deserialize_json(data: list) -> CoreNetworkEndpoints:
     import capo_route53globalresolver.types.core_network_endpoints_item
 
     out: CoreNetworkEndpoints = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CoreNetworkEndpoints:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.core_network_endpoints_item.deserialize_json(
+            capo_route53globalresolver.types.core_network_endpoints_item._deserialize_json(
                 item
             )
         )

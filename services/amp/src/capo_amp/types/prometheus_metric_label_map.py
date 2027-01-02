@@ -13,14 +13,14 @@ PrometheusMetricLabelMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PrometheusMetricLabelMap) -> dict:
+def _serialize_json(input_to_serialize: PrometheusMetricLabelMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> PrometheusMetricLabelMap:
+def _deserialize_json(data: dict) -> PrometheusMetricLabelMap:
     out: PrometheusMetricLabelMap = {}
     for key, value in data.items():
         if value is None:

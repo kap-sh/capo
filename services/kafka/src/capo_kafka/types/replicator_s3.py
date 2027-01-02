@@ -19,7 +19,7 @@ class ReplicatorS3(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicatorS3) -> dict:
+def _serialize_json(value: ReplicatorS3) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -30,7 +30,7 @@ def serialize_json(value: ReplicatorS3) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReplicatorS3:
+def _deserialize_json(data: dict) -> ReplicatorS3:
     out: ReplicatorS3 = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

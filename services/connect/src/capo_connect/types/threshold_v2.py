@@ -17,7 +17,7 @@ class ThresholdV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThresholdV2) -> dict:
+def _serialize_json(value: ThresholdV2) -> dict:
     out: dict = {}
     if "comparison" in value:
         out["Comparison"] = value["comparison"]
@@ -34,7 +34,7 @@ def serialize_json(value: ThresholdV2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ThresholdV2:
+def _deserialize_json(data: dict) -> ThresholdV2:
     out: ThresholdV2 = {}  # type: ignore[typeddict-item]
     if data.get("Comparison") is not None:
         out["comparison"] = data["Comparison"]

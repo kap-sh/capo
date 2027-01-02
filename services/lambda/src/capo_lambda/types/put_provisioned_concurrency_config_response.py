@@ -36,7 +36,7 @@ class PutProvisionedConcurrencyConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutProvisionedConcurrencyConfigResponse:
+def _deserialize_json(data: dict) -> PutProvisionedConcurrencyConfigResponse:
     out: PutProvisionedConcurrencyConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestedProvisionedConcurrentExecutions") is not None:
         out["requested_provisioned_concurrent_executions"] = data[
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> PutProvisionedConcurrencyConfigResponse:
         import capo_lambda.types.provisioned_concurrency_status_enum
 
         out["status"] = (
-            capo_lambda.types.provisioned_concurrency_status_enum.deserialize_json(
+            capo_lambda.types.provisioned_concurrency_status_enum._deserialize_json(
                 data["Status"]
             )
         )

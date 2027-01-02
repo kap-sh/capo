@@ -9,19 +9,19 @@ PromotionList: TypeAlias = list["capo_personalize_runtime.types.promotion.Promot
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromotionList) -> list:
+def _serialize_json(value: PromotionList) -> list:
     import capo_personalize_runtime.types.promotion
 
     out: list = []
     for item in value:
-        out.append(capo_personalize_runtime.types.promotion.serialize_json(item))
+        out.append(capo_personalize_runtime.types.promotion._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: PromotionList) -> list[Any]:
+def _redact_sensitive(value: PromotionList) -> list[Any]:
     import capo_personalize_runtime.types.promotion
 
     return [
-        capo_personalize_runtime.types.promotion.redact_sensitive(item)
+        capo_personalize_runtime.types.promotion._redact_sensitive(item)
         for item in value
     ]

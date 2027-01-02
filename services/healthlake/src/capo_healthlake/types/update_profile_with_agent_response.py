@@ -15,7 +15,7 @@ class UpdateProfileWithAgentResponse(TypedDict, closed=True):
     """<p>The streaming response from the agent.</p>"""
 
 
-def redact_sensitive(value: UpdateProfileWithAgentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProfileWithAgentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_response" in value:
         out["agent_response"] = "*** Streaming Data Redacted ***"

@@ -12,9 +12,9 @@ VpcState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> VpcState:
+def _from_ec2_query_text(text: str) -> VpcState:
     return cast(VpcState, text)
 
 
-def deserialize_ec2_query(el: Element) -> VpcState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> VpcState:
+    return _from_ec2_query_text(el.text or "")

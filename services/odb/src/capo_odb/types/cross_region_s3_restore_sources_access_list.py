@@ -11,7 +11,7 @@ CrossRegionS3RestoreSourcesAccessList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CrossRegionS3RestoreSourcesAccessList:
+def _deserialize_aws_json_1_0(data: list) -> CrossRegionS3RestoreSourcesAccessList:
     import capo_odb.types.cross_region_s3_restore_sources_access
 
     out: CrossRegionS3RestoreSourcesAccessList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CrossRegionS3RestoreSourcesAccessLis
         if item is None:
             continue
         out.append(
-            capo_odb.types.cross_region_s3_restore_sources_access.deserialize_aws_json_1_0(
+            capo_odb.types.cross_region_s3_restore_sources_access._deserialize_aws_json_1_0(
                 item
             )
         )

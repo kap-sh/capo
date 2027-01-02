@@ -16,7 +16,7 @@ class DeleteNatGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteNatGatewayResult:
+def _deserialize_ec2_query(el: Element) -> DeleteNatGatewayResult:
     out: DeleteNatGatewayResult = {}  # type: ignore[typeddict-item]
     child_nat_gateway_id = el.find("natGatewayId")
     if child_nat_gateway_id is not None:

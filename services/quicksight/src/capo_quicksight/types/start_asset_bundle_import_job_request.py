@@ -49,13 +49,13 @@ class StartAssetBundleImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
+def _serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
     out: dict = {}
     out["AssetBundleImportJobId"] = value["asset_bundle_import_job_id"]
     import capo_quicksight.types.asset_bundle_import_source
 
     out["AssetBundleImportSource"] = (
-        capo_quicksight.types.asset_bundle_import_source.serialize_json(
+        capo_quicksight.types.asset_bundle_import_source._serialize_json(
             value["asset_bundle_import_source"]
         )
     )
@@ -63,7 +63,7 @@ def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_override_parameters
 
         out["OverrideParameters"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_parameters.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_parameters._serialize_json(
                 value["override_parameters"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_import_failure_action
 
         out["FailureAction"] = (
-            capo_quicksight.types.asset_bundle_import_failure_action.serialize_json(
+            capo_quicksight.types.asset_bundle_import_failure_action._serialize_json(
                 value["failure_action"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_override_permissions
 
         out["OverridePermissions"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_permissions.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_permissions._serialize_json(
                 value["override_permissions"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_override_tags
 
         out["OverrideTags"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_tags.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_tags._serialize_json(
                 value["override_tags"]
             )
         )
@@ -95,20 +95,20 @@ def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_override_validation_strategy
 
         out["OverrideValidationStrategy"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_validation_strategy.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_validation_strategy._serialize_json(
                 value["override_validation_strategy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartAssetBundleImportJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartAssetBundleImportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asset_bundle_import_source" in value:
         import capo_quicksight.types.asset_bundle_import_source
 
         out["asset_bundle_import_source"] = (
-            capo_quicksight.types.asset_bundle_import_source.redact_sensitive(
+            capo_quicksight.types.asset_bundle_import_source._redact_sensitive(
                 value["asset_bundle_import_source"]
             )
         )
@@ -116,7 +116,7 @@ def redact_sensitive(value: StartAssetBundleImportJobRequest) -> dict[str, Any]:
         import capo_quicksight.types.asset_bundle_import_job_override_parameters
 
         out["override_parameters"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_parameters.redact_sensitive(
+            capo_quicksight.types.asset_bundle_import_job_override_parameters._redact_sensitive(
                 value["override_parameters"]
             )
         )

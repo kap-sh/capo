@@ -31,13 +31,13 @@ class MultiplexProgramSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgramSettings) -> dict:
+def _serialize_json(value: MultiplexProgramSettings) -> dict:
     out: dict = {}
     if "preferred_channel_pipeline" in value:
         import capo_medialive.types.preferred_channel_pipeline
 
         out["preferredChannelPipeline"] = (
-            capo_medialive.types.preferred_channel_pipeline.serialize_json(
+            capo_medialive.types.preferred_channel_pipeline._serialize_json(
                 value["preferred_channel_pipeline"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: MultiplexProgramSettings) -> dict:
         import capo_medialive.types.multiplex_program_service_descriptor
 
         out["serviceDescriptor"] = (
-            capo_medialive.types.multiplex_program_service_descriptor.serialize_json(
+            capo_medialive.types.multiplex_program_service_descriptor._serialize_json(
                 value["service_descriptor"]
             )
         )
@@ -55,20 +55,20 @@ def serialize_json(value: MultiplexProgramSettings) -> dict:
         import capo_medialive.types.multiplex_video_settings
 
         out["videoSettings"] = (
-            capo_medialive.types.multiplex_video_settings.serialize_json(
+            capo_medialive.types.multiplex_video_settings._serialize_json(
                 value["video_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexProgramSettings:
+def _deserialize_json(data: dict) -> MultiplexProgramSettings:
     out: MultiplexProgramSettings = {}  # type: ignore[typeddict-item]
     if data.get("preferredChannelPipeline") is not None:
         import capo_medialive.types.preferred_channel_pipeline
 
         out["preferred_channel_pipeline"] = (
-            capo_medialive.types.preferred_channel_pipeline.deserialize_json(
+            capo_medialive.types.preferred_channel_pipeline._deserialize_json(
                 data["preferredChannelPipeline"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> MultiplexProgramSettings:
         import capo_medialive.types.multiplex_program_service_descriptor
 
         out["service_descriptor"] = (
-            capo_medialive.types.multiplex_program_service_descriptor.deserialize_json(
+            capo_medialive.types.multiplex_program_service_descriptor._deserialize_json(
                 data["serviceDescriptor"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> MultiplexProgramSettings:
         import capo_medialive.types.multiplex_video_settings
 
         out["video_settings"] = (
-            capo_medialive.types.multiplex_video_settings.deserialize_json(
+            capo_medialive.types.multiplex_video_settings._deserialize_json(
                 data["videoSettings"]
             )
         )

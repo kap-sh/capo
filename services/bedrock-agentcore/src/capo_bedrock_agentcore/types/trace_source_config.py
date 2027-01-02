@@ -34,7 +34,7 @@ TraceSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceSourceConfig) -> dict:
+def _serialize_json(value: TraceSourceConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TraceSourceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: TraceSourceConfig) -> dict:
         import capo_bedrock_agentcore.types.cloud_watch_logs_source_config
 
         return {
-            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source_config.serialize_json(
+            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source_config._serialize_json(
                 value["cloudWatchLogs"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: TraceSourceConfig) -> dict:
         import capo_bedrock_agentcore.types.online_evaluation_source_config
 
         return {
-            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_source_config.serialize_json(
+            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_source_config._serialize_json(
                 value["onlineEvaluation"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: TraceSourceConfig) -> dict:
         import capo_bedrock_agentcore.types.batch_evaluation_source_config
 
         return {
-            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_source_config.serialize_json(
+            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_source_config._serialize_json(
                 value["batchEvaluation"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: TraceSourceConfig) -> dict:
         raise SerializationError("TraceSourceConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> TraceSourceConfig:
+def _deserialize_json(data: dict) -> TraceSourceConfig:
     if data.get("cloudWatchLogs") is not None:
         import capo_bedrock_agentcore.types.cloud_watch_logs_source_config
 
         return {
-            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source_config.deserialize_json(
+            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source_config._deserialize_json(
                 data["cloudWatchLogs"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TraceSourceConfig:
         import capo_bedrock_agentcore.types.online_evaluation_source_config
 
         return {
-            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_source_config.deserialize_json(
+            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_source_config._deserialize_json(
                 data["onlineEvaluation"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> TraceSourceConfig:
         import capo_bedrock_agentcore.types.batch_evaluation_source_config
 
         return {
-            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_source_config.deserialize_json(
+            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_source_config._deserialize_json(
                 data["batchEvaluation"]
             )
         }

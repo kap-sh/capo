@@ -9,9 +9,9 @@ LexiconNameList: TypeAlias = list["capo_polly.types.lexicon_name.LexiconName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexiconNameList) -> list:
+def _serialize_json(value: LexiconNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LexiconNameList:
+def _deserialize_json(data: list) -> LexiconNameList:
     return [item for item in data if item is not None]

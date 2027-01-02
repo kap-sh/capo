@@ -54,7 +54,7 @@ class GetFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFlowResponse:
+def _deserialize_json(data: dict) -> GetFlowResponse:
     out: GetFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetFlowResponse:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.flow_status
 
-        out["status"] = capo_bedrock_agent.types.flow_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.flow_status._deserialize_json(
             data["status"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetFlowResponse:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetFlowResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -115,26 +115,30 @@ def deserialize_json(data: dict) -> GetFlowResponse:
     if data.get("definition") is not None:
         import capo_bedrock_agent.types.flow_definition
 
-        out["definition"] = capo_bedrock_agent.types.flow_definition.deserialize_json(
+        out["definition"] = capo_bedrock_agent.types.flow_definition._deserialize_json(
             data["definition"]
         )
     if data.get("validations") is not None:
         import capo_bedrock_agent.types.flow_validations
 
-        out["validations"] = capo_bedrock_agent.types.flow_validations.deserialize_json(
-            data["validations"]
+        out["validations"] = (
+            capo_bedrock_agent.types.flow_validations._deserialize_json(
+                data["validations"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: GetFlowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFlowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"
     if "validations" in value:
         import capo_bedrock_agent.types.flow_validations
 
-        out["validations"] = capo_bedrock_agent.types.flow_validations.redact_sensitive(
-            value["validations"]
+        out["validations"] = (
+            capo_bedrock_agent.types.flow_validations._redact_sensitive(
+                value["validations"]
+            )
         )
     return out

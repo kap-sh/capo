@@ -12,9 +12,9 @@ ImpactRankingType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ImpactRankingType:
+def _from_query_text(text: str) -> ImpactRankingType:
     return cast(ImpactRankingType, text)
 
 
-def deserialize_query(el: Element) -> ImpactRankingType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ImpactRankingType:
+    return _from_query_text(el.text or "")

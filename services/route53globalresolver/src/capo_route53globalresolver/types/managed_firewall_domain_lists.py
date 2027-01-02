@@ -11,7 +11,7 @@ ManagedFirewallDomainLists: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedFirewallDomainLists:
+def _deserialize_json(data: list) -> ManagedFirewallDomainLists:
     import capo_route53globalresolver.types.managed_firewall_domain_lists_item
 
     out: ManagedFirewallDomainLists = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ManagedFirewallDomainLists:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.managed_firewall_domain_lists_item.deserialize_json(
+            capo_route53globalresolver.types.managed_firewall_domain_lists_item._deserialize_json(
                 item
             )
         )

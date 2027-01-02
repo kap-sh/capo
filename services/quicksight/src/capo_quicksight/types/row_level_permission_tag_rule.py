@@ -27,7 +27,7 @@ class RowLevelPermissionTagRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionTagRule) -> dict:
+def _serialize_json(value: RowLevelPermissionTagRule) -> dict:
     out: dict = {}
     out["TagKey"] = value["tag_key"]
     out["ColumnName"] = value["column_name"]
@@ -38,7 +38,7 @@ def serialize_json(value: RowLevelPermissionTagRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RowLevelPermissionTagRule:
+def _deserialize_json(data: dict) -> RowLevelPermissionTagRule:
     out: RowLevelPermissionTagRule = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:
         out["tag_key"] = data["TagKey"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> RowLevelPermissionTagRule:
     return out
 
 
-def redact_sensitive(value: RowLevelPermissionTagRule) -> dict[str, Any]:
+def _redact_sensitive(value: RowLevelPermissionTagRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "match_all_value" in value:
         out["match_all_value"] = "*** Sensitive Data Redacted ***"

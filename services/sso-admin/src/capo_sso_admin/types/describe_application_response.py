@@ -48,7 +48,7 @@ class DescribeApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationResponse:
     out: DescribeApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationResponse:
         import capo_sso_admin.types.application_status
 
         out["status"] = (
-            capo_sso_admin.types.application_status.deserialize_aws_json_1_1(
+            capo_sso_admin.types.application_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationResponse:
         import capo_sso_admin.types.portal_options
 
         out["portal_options"] = (
-            capo_sso_admin.types.portal_options.deserialize_aws_json_1_1(
+            capo_sso_admin.types.portal_options._deserialize_aws_json_1_1(
                 data["PortalOptions"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationResponse:
     if data.get("CreatedDate") is not None:
         import capo_sso_admin.types.date
 
-        out["created_date"] = capo_sso_admin.types.date.deserialize_aws_json_1_1(
+        out["created_date"] = capo_sso_admin.types.date._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("CreatedFrom") is not None:

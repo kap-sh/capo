@@ -16,7 +16,7 @@ class StopTrainingSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopTrainingSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopTrainingSessionRequest) -> dict:
     out: dict = {}
     if "training_session_name" in value:
         out["TrainingSessionName"] = value["training_session_name"]

@@ -11,7 +11,7 @@ InterfaceRelationshipSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InterfaceRelationshipSummaries:
+def _deserialize_json(data: list) -> InterfaceRelationshipSummaries:
     import capo_iotsitewise.types.interface_relationship_summary
 
     out: InterfaceRelationshipSummaries = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> InterfaceRelationshipSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.interface_relationship_summary.deserialize_json(item)
+            capo_iotsitewise.types.interface_relationship_summary._deserialize_json(
+                item
+            )
         )
     return out

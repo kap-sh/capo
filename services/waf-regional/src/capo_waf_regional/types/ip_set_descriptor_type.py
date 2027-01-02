@@ -9,9 +9,9 @@ IPSetDescriptorType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPSetDescriptorType) -> str:
+def _serialize_aws_json_1_1(value: IPSetDescriptorType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IPSetDescriptorType:
+def _deserialize_aws_json_1_1(data: str) -> IPSetDescriptorType:
     return cast(IPSetDescriptorType, data)

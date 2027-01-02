@@ -23,7 +23,7 @@ class GetAccessGrantsInstanceForPrefixResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccessGrantsInstanceForPrefixResult:
+def _deserialize_xml(el: Element) -> GetAccessGrantsInstanceForPrefixResult:
     out: GetAccessGrantsInstanceForPrefixResult = {}  # type: ignore[typeddict-item]
     child_access_grants_instance_arn = el.find("AccessGrantsInstanceArn")
     if child_access_grants_instance_arn is not None:

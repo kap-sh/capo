@@ -29,7 +29,7 @@ class AnalysisOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AnalysisOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -51,12 +51,12 @@ def serialize_query(
     if "algorithmic_stemming" in value:
         import capo_cloudsearch.types.algorithmic_stemming
 
-        capo_cloudsearch.types.algorithmic_stemming.serialize_query(
+        capo_cloudsearch.types.algorithmic_stemming._serialize_query(
             value["algorithmic_stemming"], pairs, f"{key_prefix}AlgorithmicStemming"
         )
 
 
-def deserialize_query(el: Element) -> AnalysisOptions:
+def _deserialize_query(el: Element) -> AnalysisOptions:
     out: AnalysisOptions = {}  # type: ignore[typeddict-item]
     child_synonyms = el.find("Synonyms")
     if child_synonyms is not None:
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> AnalysisOptions:
         import capo_cloudsearch.types.algorithmic_stemming
 
         out["algorithmic_stemming"] = (
-            capo_cloudsearch.types.algorithmic_stemming.deserialize_query(
+            capo_cloudsearch.types.algorithmic_stemming._deserialize_query(
                 child_algorithmic_stemming
             )
         )

@@ -8,6 +8,6 @@ class RemoveGroupMemberResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveGroupMemberResult:
+def _deserialize_json(data: dict) -> RemoveGroupMemberResult:
     out: RemoveGroupMemberResult = {}  # type: ignore[typeddict-item]
     return out

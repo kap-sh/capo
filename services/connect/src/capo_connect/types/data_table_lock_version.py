@@ -20,7 +20,7 @@ class DataTableLockVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableLockVersion) -> dict:
+def _serialize_json(value: DataTableLockVersion) -> dict:
     out: dict = {}
     if "data_table" in value:
         out["DataTable"] = value["data_table"]
@@ -33,7 +33,7 @@ def serialize_json(value: DataTableLockVersion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataTableLockVersion:
+def _deserialize_json(data: dict) -> DataTableLockVersion:
     out: DataTableLockVersion = {}  # type: ignore[typeddict-item]
     if data.get("DataTable") is not None:
         out["data_table"] = data["DataTable"]

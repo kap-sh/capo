@@ -9,24 +9,24 @@ SyncItemList: TypeAlias = list["capo_transcribe.types.sync_item.SyncItem"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SyncItemList:
+def _deserialize_aws_json_1_1(data: list) -> SyncItemList:
     import capo_transcribe.types.sync_item
 
     out: SyncItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.sync_item.deserialize_aws_json_1_1(item))
+        out.append(capo_transcribe.types.sync_item._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SyncItemList:
+def _deserialize_cbor(data: list) -> SyncItemList:
     import capo_transcribe.types.sync_item
 
     out: SyncItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.sync_item.deserialize_cbor(item))
+        out.append(capo_transcribe.types.sync_item._deserialize_cbor(item))
     return out

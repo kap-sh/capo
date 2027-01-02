@@ -11,9 +11,9 @@ Eac3SurroundExMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3SurroundExMode) -> str:
+def _serialize_json(value: Eac3SurroundExMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3SurroundExMode:
+def _deserialize_json(data: str) -> Eac3SurroundExMode:
     return cast(Eac3SurroundExMode, data)

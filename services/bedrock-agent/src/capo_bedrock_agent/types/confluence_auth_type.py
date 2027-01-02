@@ -9,9 +9,9 @@ ConfluenceAuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceAuthType) -> str:
+def _serialize_json(value: ConfluenceAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfluenceAuthType:
+def _deserialize_json(data: str) -> ConfluenceAuthType:
     return cast(ConfluenceAuthType, data)

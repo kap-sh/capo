@@ -21,14 +21,14 @@ class SetTokenVaultCMKRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetTokenVaultCMKRequest) -> dict:
+def _serialize_json(value: SetTokenVaultCMKRequest) -> dict:
     out: dict = {}
     if "token_vault_id" in value:
         out["tokenVaultId"] = value["token_vault_id"]
     import capo_bedrock_agentcore_control.types.kms_configuration
 
     out["kmsConfiguration"] = (
-        capo_bedrock_agentcore_control.types.kms_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.kms_configuration._serialize_json(
             value["kms_configuration"]
         )
     )

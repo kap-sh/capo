@@ -17,7 +17,7 @@ class ListDelegationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDelegationsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListDelegationsOutput:
     out: ListDelegationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListDelegationsOutput:
         import capo_coda.types.delegation_summary_list
 
         out["delegations"] = (
-            capo_coda.types.delegation_summary_list.deserialize_aws_json_1_0(
+            capo_coda.types.delegation_summary_list._deserialize_aws_json_1_0(
                 data["Delegations"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListDelegationsOutput:
     return out
 
 
-def redact_sensitive(value: ListDelegationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListDelegationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegations" in value:
         import capo_coda.types.delegation_summary_list
 
-        out["delegations"] = capo_coda.types.delegation_summary_list.redact_sensitive(
+        out["delegations"] = capo_coda.types.delegation_summary_list._redact_sensitive(
             value["delegations"]
         )
     return out

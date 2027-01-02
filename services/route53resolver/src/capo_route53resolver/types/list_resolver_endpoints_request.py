@@ -20,7 +20,7 @@ class ListResolverEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResolverEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResolverEndpointsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListResolverEndpointsRequest) -> dict:
     if "filters" in value:
         import capo_route53resolver.types.filters
 
-        out["Filters"] = capo_route53resolver.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_route53resolver.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

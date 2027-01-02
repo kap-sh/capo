@@ -9,21 +9,21 @@ LifecyclePolicies: TypeAlias = list["capo_efs.types.lifecycle_policy.LifecyclePo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicies) -> list:
+def _serialize_json(value: LifecyclePolicies) -> list:
     import capo_efs.types.lifecycle_policy
 
     out: list = []
     for item in value:
-        out.append(capo_efs.types.lifecycle_policy.serialize_json(item))
+        out.append(capo_efs.types.lifecycle_policy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> LifecyclePolicies:
+def _deserialize_json(data: list) -> LifecyclePolicies:
     import capo_efs.types.lifecycle_policy
 
     out: LifecyclePolicies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_efs.types.lifecycle_policy.deserialize_json(item))
+        out.append(capo_efs.types.lifecycle_policy._deserialize_json(item))
     return out

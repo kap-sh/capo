@@ -19,13 +19,13 @@ class ListDetectorModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDetectorModelsResponse:
+def _deserialize_json(data: dict) -> ListDetectorModelsResponse:
     out: ListDetectorModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelSummaries") is not None:
         import capo_iot_events.types.detector_model_summaries
 
         out["detector_model_summaries"] = (
-            capo_iot_events.types.detector_model_summaries.deserialize_json(
+            capo_iot_events.types.detector_model_summaries._deserialize_json(
                 data["detectorModelSummaries"]
             )
         )

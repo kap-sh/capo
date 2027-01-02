@@ -11,12 +11,14 @@ __listOfMessage: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMessage:
+def _deserialize_json(data: list) -> __listOfMessage:
     import capo_route53_recovery_readiness.types.message
 
     out: __listOfMessage = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_route53_recovery_readiness.types.message.deserialize_json(item))
+        out.append(
+            capo_route53_recovery_readiness.types.message._deserialize_json(item)
+        )
     return out

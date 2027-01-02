@@ -7,5 +7,5 @@ ListTenantResourcesFilterKey: TypeAlias = Literal["RESOURCE_TYPE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTenantResourcesFilterKey) -> str:
+def _serialize_json(value: ListTenantResourcesFilterKey) -> str:
     return value

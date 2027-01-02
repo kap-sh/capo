@@ -16,7 +16,7 @@ class LiveViewStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LiveViewStream:
+def _deserialize_json(data: dict) -> LiveViewStream:
     out: LiveViewStream = {}  # type: ignore[typeddict-item]
     if data.get("streamEndpoint") is not None:
         out["stream_endpoint"] = data["streamEndpoint"]

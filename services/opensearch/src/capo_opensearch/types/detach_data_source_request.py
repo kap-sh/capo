@@ -16,7 +16,7 @@ class DetachDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachDataSourceRequest) -> dict:
+def _serialize_json(value: DetachDataSourceRequest) -> dict:
     out: dict = {}
     out["dataSourceArn"] = value["data_source_arn"]
     return out

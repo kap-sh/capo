@@ -49,7 +49,7 @@ class AwsCodeBuildProjectDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
+def _serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
     out: dict = {}
     if "encryption_key" in value:
         out["EncryptionKey"] = value["encryption_key"]
@@ -57,7 +57,7 @@ def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
         import capo_securityhub.types.aws_code_build_project_artifacts_list
 
         out["Artifacts"] = (
-            capo_securityhub.types.aws_code_build_project_artifacts_list.serialize_json(
+            capo_securityhub.types.aws_code_build_project_artifacts_list._serialize_json(
                 value["artifacts"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
         import capo_securityhub.types.aws_code_build_project_environment
 
         out["Environment"] = (
-            capo_securityhub.types.aws_code_build_project_environment.serialize_json(
+            capo_securityhub.types.aws_code_build_project_environment._serialize_json(
                 value["environment"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
         import capo_securityhub.types.aws_code_build_project_source
 
         out["Source"] = (
-            capo_securityhub.types.aws_code_build_project_source.serialize_json(
+            capo_securityhub.types.aws_code_build_project_source._serialize_json(
                 value["source"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
         import capo_securityhub.types.aws_code_build_project_logs_config_details
 
         out["LogsConfig"] = (
-            capo_securityhub.types.aws_code_build_project_logs_config_details.serialize_json(
+            capo_securityhub.types.aws_code_build_project_logs_config_details._serialize_json(
                 value["logs_config"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
         import capo_securityhub.types.aws_code_build_project_vpc_config
 
         out["VpcConfig"] = (
-            capo_securityhub.types.aws_code_build_project_vpc_config.serialize_json(
+            capo_securityhub.types.aws_code_build_project_vpc_config._serialize_json(
                 value["vpc_config"]
             )
         )
@@ -101,14 +101,14 @@ def serialize_json(value: AwsCodeBuildProjectDetails) -> dict:
         import capo_securityhub.types.aws_code_build_project_artifacts_list
 
         out["SecondaryArtifacts"] = (
-            capo_securityhub.types.aws_code_build_project_artifacts_list.serialize_json(
+            capo_securityhub.types.aws_code_build_project_artifacts_list._serialize_json(
                 value["secondary_artifacts"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
+def _deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
     out: AwsCodeBuildProjectDetails = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionKey") is not None:
         out["encryption_key"] = data["EncryptionKey"]
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
         import capo_securityhub.types.aws_code_build_project_artifacts_list
 
         out["artifacts"] = (
-            capo_securityhub.types.aws_code_build_project_artifacts_list.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_artifacts_list._deserialize_json(
                 data["Artifacts"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
         import capo_securityhub.types.aws_code_build_project_environment
 
         out["environment"] = (
-            capo_securityhub.types.aws_code_build_project_environment.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_environment._deserialize_json(
                 data["Environment"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
         import capo_securityhub.types.aws_code_build_project_source
 
         out["source"] = (
-            capo_securityhub.types.aws_code_build_project_source.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
         import capo_securityhub.types.aws_code_build_project_logs_config_details
 
         out["logs_config"] = (
-            capo_securityhub.types.aws_code_build_project_logs_config_details.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_logs_config_details._deserialize_json(
                 data["LogsConfig"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
         import capo_securityhub.types.aws_code_build_project_vpc_config
 
         out["vpc_config"] = (
-            capo_securityhub.types.aws_code_build_project_vpc_config.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_vpc_config._deserialize_json(
                 data["VpcConfig"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectDetails:
         import capo_securityhub.types.aws_code_build_project_artifacts_list
 
         out["secondary_artifacts"] = (
-            capo_securityhub.types.aws_code_build_project_artifacts_list.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_artifacts_list._deserialize_json(
                 data["SecondaryArtifacts"]
             )
         )

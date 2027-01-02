@@ -11,12 +11,12 @@ RegionFailureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegionFailureList:
+def _deserialize_json(data: list) -> RegionFailureList:
     import capo_imagebuilder.types.region_failure
 
     out: RegionFailureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.region_failure.deserialize_json(item))
+        out.append(capo_imagebuilder.types.region_failure._deserialize_json(item))
     return out

@@ -23,14 +23,14 @@ class CreateLabelGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateLabelGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateLabelGroupRequest) -> dict:
     out: dict = {}
     out["LabelGroupName"] = value["label_group_name"]
     if "fault_codes" in value:
         import capo_lookoutequipment.types.fault_codes
 
         out["FaultCodes"] = (
-            capo_lookoutequipment.types.fault_codes.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.fault_codes._serialize_aws_json_1_0(
                 value["fault_codes"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: CreateLabelGroupRequest) -> dict:
     if "tags" in value:
         import capo_lookoutequipment.types.tag_list
 
-        out["Tags"] = capo_lookoutequipment.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_lookoutequipment.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

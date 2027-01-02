@@ -24,14 +24,14 @@ class PutBusinessPlanSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutBusinessPlanSettingsRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutBusinessPlanSettingsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "allow_aws_engagement" in value:
         import capo_partnercentral_account.types.aws_engagement
 
         out["AllowAwsEngagement"] = (
-            capo_partnercentral_account.types.aws_engagement.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.aws_engagement._serialize_aws_json_1_0(
                 value["allow_aws_engagement"]
             )
         )

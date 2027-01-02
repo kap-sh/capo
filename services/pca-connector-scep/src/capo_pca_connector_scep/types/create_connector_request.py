@@ -30,14 +30,14 @@ class CreateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorRequest) -> dict:
+def _serialize_json(value: CreateConnectorRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     if "mobile_device_management" in value:
         import capo_pca_connector_scep.types.mobile_device_management
 
         out["MobileDeviceManagement"] = (
-            capo_pca_connector_scep.types.mobile_device_management.serialize_json(
+            capo_pca_connector_scep.types.mobile_device_management._serialize_json(
                 value["mobile_device_management"]
             )
         )
@@ -48,5 +48,5 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
     if "tags" in value:
         import capo_pca_connector_scep.types.tags
 
-        out["Tags"] = capo_pca_connector_scep.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_pca_connector_scep.types.tags._serialize_json(value["tags"])
     return out

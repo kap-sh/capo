@@ -144,7 +144,7 @@ class SSMQuickSetupClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -226,11 +226,11 @@ class SSMQuickSetupClient:
         ) -> dict[str, Any]:
             import capo_ssm_quicksetup.types.create_configuration_manager_input
 
-            return capo_ssm_quicksetup.types.create_configuration_manager_input.redact_sensitive(
+            return capo_ssm_quicksetup.types.create_configuration_manager_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConfigurationManager", redact_input=_redact_input),
         )
@@ -285,7 +285,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationManager")
         )
         input_: capo_ssm_quicksetup.types.delete_configuration_manager_input.DeleteConfigurationManagerInput = {
@@ -335,7 +335,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
         input_: capo_ssm_quicksetup.types.get_configuration_input.GetConfigurationInput = {
@@ -390,11 +390,11 @@ class SSMQuickSetupClient:
         ) -> dict[str, Any]:
             import capo_ssm_quicksetup.types.get_configuration_manager_output
 
-            return capo_ssm_quicksetup.types.get_configuration_manager_output.redact_sensitive(
+            return capo_ssm_quicksetup.types.get_configuration_manager_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConfigurationManager", redact_output=_redact_output),
         )
@@ -439,7 +439,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSettings")
         )
 
@@ -489,7 +489,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationManagers")
         )
         input_: capo_ssm_quicksetup.types.list_configuration_managers_input.ListConfigurationManagersInput = {}
@@ -576,7 +576,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_ssm_quicksetup.types.list_configurations_input.ListConfigurationsInput = {}
@@ -656,7 +656,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuickSetupTypes")
         )
 
@@ -708,11 +708,11 @@ class SSMQuickSetupClient:
         ) -> dict[str, Any]:
             import capo_ssm_quicksetup.types.list_tags_for_resource_response
 
-            return capo_ssm_quicksetup.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_ssm_quicksetup.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -768,9 +768,11 @@ class SSMQuickSetupClient:
         ) -> dict[str, Any]:
             import capo_ssm_quicksetup.types.tag_resource_input
 
-            return capo_ssm_quicksetup.types.tag_resource_input.redact_sensitive(input_)
+            return capo_ssm_quicksetup.types.tag_resource_input._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -822,7 +824,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ssm_quicksetup.types.untag_resource_input.UntagResourceInput = {
@@ -885,7 +887,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationDefinition")
         )
         input_: capo_ssm_quicksetup.types.update_configuration_definition_input.UpdateConfigurationDefinitionInput = {
@@ -950,7 +952,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationManager")
         )
         input_: capo_ssm_quicksetup.types.update_configuration_manager_input.UpdateConfigurationManagerInput = {
@@ -1003,7 +1005,7 @@ class SSMQuickSetupClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSettings")
         )
         input_: capo_ssm_quicksetup.types.update_service_settings_input.UpdateServiceSettingsInput = {}

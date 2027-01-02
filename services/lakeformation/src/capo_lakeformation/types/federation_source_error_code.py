@@ -14,5 +14,5 @@ FederationSourceErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FederationSourceErrorCode:
+def _deserialize_json(data: str) -> FederationSourceErrorCode:
     return cast(FederationSourceErrorCode, data)

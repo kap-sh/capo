@@ -36,39 +36,41 @@ class FunnelChartDataLabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunnelChartDataLabelOptions) -> dict:
+def _serialize_json(value: FunnelChartDataLabelOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "category_label_visibility" in value:
         import capo_quicksight.types.visibility
 
         out["CategoryLabelVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["category_label_visibility"]
             )
         )
     if "measure_label_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["MeasureLabelVisibility"] = capo_quicksight.types.visibility.serialize_json(
-            value["measure_label_visibility"]
+        out["MeasureLabelVisibility"] = (
+            capo_quicksight.types.visibility._serialize_json(
+                value["measure_label_visibility"]
+            )
         )
     if "position" in value:
         import capo_quicksight.types.data_label_position
 
-        out["Position"] = capo_quicksight.types.data_label_position.serialize_json(
+        out["Position"] = capo_quicksight.types.data_label_position._serialize_json(
             value["position"]
         )
     if "label_font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["LabelFontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["label_font_configuration"]
             )
         )
@@ -78,26 +80,26 @@ def serialize_json(value: FunnelChartDataLabelOptions) -> dict:
         import capo_quicksight.types.funnel_chart_measure_data_label_style
 
         out["MeasureDataLabelStyle"] = (
-            capo_quicksight.types.funnel_chart_measure_data_label_style.serialize_json(
+            capo_quicksight.types.funnel_chart_measure_data_label_style._serialize_json(
                 value["measure_data_label_style"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FunnelChartDataLabelOptions:
+def _deserialize_json(data: dict) -> FunnelChartDataLabelOptions:
     out: FunnelChartDataLabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("CategoryLabelVisibility") is not None:
         import capo_quicksight.types.visibility
 
         out["category_label_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["CategoryLabelVisibility"]
             )
         )
@@ -105,21 +107,21 @@ def deserialize_json(data: dict) -> FunnelChartDataLabelOptions:
         import capo_quicksight.types.visibility
 
         out["measure_label_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["MeasureLabelVisibility"]
             )
         )
     if data.get("Position") is not None:
         import capo_quicksight.types.data_label_position
 
-        out["position"] = capo_quicksight.types.data_label_position.deserialize_json(
+        out["position"] = capo_quicksight.types.data_label_position._deserialize_json(
             data["Position"]
         )
     if data.get("LabelFontConfiguration") is not None:
         import capo_quicksight.types.font_configuration
 
         out["label_font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["LabelFontConfiguration"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_json(data: dict) -> FunnelChartDataLabelOptions:
         import capo_quicksight.types.funnel_chart_measure_data_label_style
 
         out["measure_data_label_style"] = (
-            capo_quicksight.types.funnel_chart_measure_data_label_style.deserialize_json(
+            capo_quicksight.types.funnel_chart_measure_data_label_style._deserialize_json(
                 data["MeasureDataLabelStyle"]
             )
         )

@@ -33,11 +33,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
 ) -> (
     capo_memorydb.types.describe_service_updates_response.DescribeServiceUpdatesResponse
 ):
-    out: capo_memorydb.types.describe_service_updates_response.DescribeServiceUpdatesResponse = capo_memorydb.types.describe_service_updates_response.deserialize_aws_json_1_1(
+    out: capo_memorydb.types.describe_service_updates_response.DescribeServiceUpdatesResponse = capo_memorydb.types.describe_service_updates_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> (
     capo_memorydb.types.describe_service_updates_response.DescribeServiceUpdatesResponse
 ):
-    out: capo_memorydb.types.describe_service_updates_response.DescribeServiceUpdatesResponse = capo_memorydb.types.describe_service_updates_response.deserialize_aws_json_1_1(
+    out: capo_memorydb.types.describe_service_updates_response.DescribeServiceUpdatesResponse = capo_memorydb.types.describe_service_updates_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.DescribeServiceUpdates"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.describe_service_updates_request.serialize_aws_json_1_1(
+        capo_memorydb.types.describe_service_updates_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -9,9 +9,9 @@ Targets: TypeAlias = list["capo_iot.types.target.Target"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Targets) -> list:
+def _serialize_json(value: Targets) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Targets:
+def _deserialize_json(data: list) -> Targets:
     return [item for item in data if item is not None]

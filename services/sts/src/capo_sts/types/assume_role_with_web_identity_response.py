@@ -53,13 +53,13 @@ class AssumeRoleWithWebIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
+def _deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
     out: AssumeRoleWithWebIdentityResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.deserialize_query(
+        out["credentials"] = capo_sts.types.credentials._deserialize_query(
             child_credentials
         )
     child_subject_from_web_identity_token = el.find("SubjectFromWebIdentityToken")
@@ -71,7 +71,7 @@ def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
     if child_assumed_role_user is not None:
         import capo_sts.types.assumed_role_user
 
-        out["assumed_role_user"] = capo_sts.types.assumed_role_user.deserialize_query(
+        out["assumed_role_user"] = capo_sts.types.assumed_role_user._deserialize_query(
             child_assumed_role_user
         )
     child_packed_policy_size = el.find("PackedPolicySize")
@@ -101,19 +101,19 @@ def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
         import capo_sts.types.trusted_identity_propagation_context
 
         out["trusted_identity_propagation_context"] = (
-            capo_sts.types.trusted_identity_propagation_context.deserialize_query(
+            capo_sts.types.trusted_identity_propagation_context._deserialize_query(
                 child_trusted_identity_propagation_context
             )
         )
     return out
 
 
-def redact_sensitive(value: AssumeRoleWithWebIdentityResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AssumeRoleWithWebIdentityResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.redact_sensitive(
+        out["credentials"] = capo_sts.types.credentials._redact_sensitive(
             value["credentials"]
         )
     if "trusted_identity_propagation_context" in value:

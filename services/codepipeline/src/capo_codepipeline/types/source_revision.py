@@ -25,7 +25,7 @@ class SourceRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SourceRevision:
+def _deserialize_aws_json_1_1(data: dict) -> SourceRevision:
     out: SourceRevision = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SourceRevision:
+def _deserialize_cbor(data: dict) -> SourceRevision:
     out: SourceRevision = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]

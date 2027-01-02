@@ -17,14 +17,14 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "values" in value:
         import capo_imagebuilder.types.filter_values
 
-        out["values"] = capo_imagebuilder.types.filter_values.serialize_json(
+        out["values"] = capo_imagebuilder.types.filter_values._serialize_json(
             value["values"]
         )
     return out

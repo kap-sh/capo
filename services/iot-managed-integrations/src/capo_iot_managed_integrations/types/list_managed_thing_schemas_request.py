@@ -32,6 +32,6 @@ class ListManagedThingSchemasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedThingSchemasRequest) -> dict:
+def _serialize_json(value: ListManagedThingSchemasRequest) -> dict:
     out: dict = {}
     return out

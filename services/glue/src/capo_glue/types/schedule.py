@@ -17,14 +17,14 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Schedule:
+def _deserialize_aws_json_1_1(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]
     if data.get("State") is not None:
         import capo_glue.types.schedule_state
 
-        out["state"] = capo_glue.types.schedule_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.schedule_state._deserialize_aws_json_1_1(
             data["State"]
         )
     return out

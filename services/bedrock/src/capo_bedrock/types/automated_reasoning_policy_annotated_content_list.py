@@ -11,7 +11,7 @@ AutomatedReasoningPolicyAnnotatedContentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedContentList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedContentList:
     import capo_bedrock.types.automated_reasoning_policy_annotated_content
 
     out: AutomatedReasoningPolicyAnnotatedContentList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedContentList
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_annotated_content.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotated_content._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotatedContentList) -> list[Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAnnotatedContentList) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_annotated_content
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_annotated_content.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_annotated_content._redact_sensitive(
             item
         )
         for item in value

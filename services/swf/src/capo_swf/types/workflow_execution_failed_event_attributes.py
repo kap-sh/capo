@@ -20,7 +20,7 @@ class WorkflowExecutionFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionFailedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionFailedEventAttributes:
     out: WorkflowExecutionFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]

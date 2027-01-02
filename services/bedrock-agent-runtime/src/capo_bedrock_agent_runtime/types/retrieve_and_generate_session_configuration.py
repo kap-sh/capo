@@ -14,7 +14,7 @@ class RetrieveAndGenerateSessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveAndGenerateSessionConfiguration) -> dict:
+def _serialize_json(value: RetrieveAndGenerateSessionConfiguration) -> dict:
     out: dict = {}
     out["kmsKeyArn"] = value["kms_key_arn"]
     return out

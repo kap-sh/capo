@@ -23,7 +23,7 @@ ClientCredentialsDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCredentialsDetails) -> dict:
+def _serialize_json(value: ClientCredentialsDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ClientCredentialsDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ClientCredentialsDetails) -> dict:
         import capo_quicksight.types.client_credentials_grant_details
 
         return {
-            "ClientCredentialsGrantDetails": capo_quicksight.types.client_credentials_grant_details.serialize_json(
+            "ClientCredentialsGrantDetails": capo_quicksight.types.client_credentials_grant_details._serialize_json(
                 value["ClientCredentialsGrantDetails"]
             )
         }
@@ -40,13 +40,13 @@ def serialize_json(value: ClientCredentialsDetails) -> dict:
         raise SerializationError("ClientCredentialsDetails: no variant present")
 
 
-def redact_sensitive(value: ClientCredentialsDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ClientCredentialsDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ClientCredentialsGrantDetails" in value:
         import capo_quicksight.types.client_credentials_grant_details
 
         out["ClientCredentialsGrantDetails"] = (
-            capo_quicksight.types.client_credentials_grant_details.redact_sensitive(
+            capo_quicksight.types.client_credentials_grant_details._redact_sensitive(
                 value["ClientCredentialsGrantDetails"]
             )
         )

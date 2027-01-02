@@ -27,7 +27,7 @@ class OutsideOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutsideOption) -> dict:
+def _serialize_json(value: OutsideOption) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["monthlyCost"] = (
@@ -52,7 +52,7 @@ def serialize_json(value: OutsideOption) -> dict:
     if "features" in value:
         import capo_appmonetization.types.feature_score_map
 
-        out["features"] = capo_appmonetization.types.feature_score_map.serialize_json(
+        out["features"] = capo_appmonetization.types.feature_score_map._serialize_json(
             value["features"]
         )
     return out

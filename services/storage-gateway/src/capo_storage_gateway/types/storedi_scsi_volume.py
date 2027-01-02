@@ -63,7 +63,7 @@ class StorediSCSIVolume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StorediSCSIVolume:
+def _deserialize_aws_json_1_1(data: dict) -> StorediSCSIVolume:
     out: StorediSCSIVolume = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:
         out["volume_arn"] = data["VolumeARN"]
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorediSCSIVolume:
         import capo_storage_gateway.types.volumei_scsi_attributes
 
         out["volumei_scsi_attributes"] = (
-            capo_storage_gateway.types.volumei_scsi_attributes.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.volumei_scsi_attributes._deserialize_aws_json_1_1(
                 data["VolumeiSCSIAttributes"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorediSCSIVolume:
         import capo_storage_gateway.types.created_date
 
         out["created_date"] = (
-            capo_storage_gateway.types.created_date.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.created_date._deserialize_aws_json_1_1(
                 data["CreatedDate"]
             )
         )

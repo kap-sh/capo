@@ -21,13 +21,13 @@ class TableConditionalFormattingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableConditionalFormattingOption) -> dict:
+def _serialize_json(value: TableConditionalFormattingOption) -> dict:
     out: dict = {}
     if "cell" in value:
         import capo_quicksight.types.table_cell_conditional_formatting
 
         out["Cell"] = (
-            capo_quicksight.types.table_cell_conditional_formatting.serialize_json(
+            capo_quicksight.types.table_cell_conditional_formatting._serialize_json(
                 value["cell"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TableConditionalFormattingOption) -> dict:
         import capo_quicksight.types.table_row_conditional_formatting
 
         out["Row"] = (
-            capo_quicksight.types.table_row_conditional_formatting.serialize_json(
+            capo_quicksight.types.table_row_conditional_formatting._serialize_json(
                 value["row"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableConditionalFormattingOption:
+def _deserialize_json(data: dict) -> TableConditionalFormattingOption:
     out: TableConditionalFormattingOption = {}  # type: ignore[typeddict-item]
     if data.get("Cell") is not None:
         import capo_quicksight.types.table_cell_conditional_formatting
 
         out["cell"] = (
-            capo_quicksight.types.table_cell_conditional_formatting.deserialize_json(
+            capo_quicksight.types.table_cell_conditional_formatting._deserialize_json(
                 data["Cell"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> TableConditionalFormattingOption:
         import capo_quicksight.types.table_row_conditional_formatting
 
         out["row"] = (
-            capo_quicksight.types.table_row_conditional_formatting.deserialize_json(
+            capo_quicksight.types.table_row_conditional_formatting._deserialize_json(
                 data["Row"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TableConditionalFormattingOption) -> dict[str, Any]:
+def _redact_sensitive(value: TableConditionalFormattingOption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cell" in value:
         import capo_quicksight.types.table_cell_conditional_formatting
 
         out["cell"] = (
-            capo_quicksight.types.table_cell_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.table_cell_conditional_formatting._redact_sensitive(
                 value["cell"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: TableConditionalFormattingOption) -> dict[str, Any]:
         import capo_quicksight.types.table_row_conditional_formatting
 
         out["row"] = (
-            capo_quicksight.types.table_row_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.table_row_conditional_formatting._redact_sensitive(
                 value["row"]
             )
         )

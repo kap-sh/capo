@@ -14,11 +14,11 @@ class DataAccessTarget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataAccessTarget) -> dict:
+def _serialize_cbor(value: DataAccessTarget) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.data_access_action_list
 
-    out["actions"] = capo_cloudwatchomni.types.data_access_action_list.serialize_cbor(
+    out["actions"] = capo_cloudwatchomni.types.data_access_action_list._serialize_cbor(
         value["actions"]
     )
     return out

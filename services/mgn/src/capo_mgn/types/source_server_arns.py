@@ -9,9 +9,9 @@ SourceServerArns: TypeAlias = list["capo_mgn.types.source_server_arn.SourceServe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServerArns) -> list:
+def _serialize_json(value: SourceServerArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SourceServerArns:
+def _deserialize_json(data: list) -> SourceServerArns:
     return [item for item in data if item is not None]

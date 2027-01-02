@@ -59,7 +59,7 @@ class GetSubscriptionGrantOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
+def _deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
     out: GetSubscriptionGrantOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
     if data.get("grantedEntity") is not None:
         import capo_datazone.types.granted_entity
 
-        out["granted_entity"] = capo_datazone.types.granted_entity.deserialize_json(
+        out["granted_entity"] = capo_datazone.types.granted_entity._deserialize_json(
             data["grantedEntity"]
         )
     else:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
         import capo_datazone.types.subscription_grant_overall_status
 
         out["status"] = (
-            capo_datazone.types.subscription_grant_overall_status.deserialize_json(
+            capo_datazone.types.subscription_grant_overall_status._deserialize_json(
                 data["status"]
             )
         )
@@ -127,14 +127,14 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
     if data.get("assets") is not None:
         import capo_datazone.types.subscribed_assets
 
-        out["assets"] = capo_datazone.types.subscribed_assets.deserialize_json(
+        out["assets"] = capo_datazone.types.subscribed_assets._deserialize_json(
             data["assets"]
         )
     if data.get("subscribedPrincipal") is not None:
         import capo_datazone.types.subscribed_principal
 
         out["subscribed_principal"] = (
-            capo_datazone.types.subscribed_principal.deserialize_json(
+            capo_datazone.types.subscribed_principal._deserialize_json(
                 data["subscribedPrincipal"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
         import capo_datazone.types.subscribed_location
 
         out["subscribed_location"] = (
-            capo_datazone.types.subscribed_location.deserialize_json(
+            capo_datazone.types.subscribed_location._deserialize_json(
                 data["subscribedLocation"]
             )
         )
@@ -151,13 +151,13 @@ def deserialize_json(data: dict) -> GetSubscriptionGrantOutput:
     return out
 
 
-def redact_sensitive(value: GetSubscriptionGrantOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSubscriptionGrantOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribed_principal" in value:
         import capo_datazone.types.subscribed_principal
 
         out["subscribed_principal"] = (
-            capo_datazone.types.subscribed_principal.redact_sensitive(
+            capo_datazone.types.subscribed_principal._redact_sensitive(
                 value["subscribed_principal"]
             )
         )

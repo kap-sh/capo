@@ -17,7 +17,7 @@ class PutPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Policy"] = value["policy"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: PutPolicyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutPolicyRequest) -> dict:
+def _serialize_cbor(value: PutPolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Policy"] = value["policy"]

@@ -17,12 +17,12 @@ class ListProjectsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProjectsOutput:
+def _deserialize_json(data: dict) -> ListProjectsOutput:
     out: ListProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.project_summaries
 
-        out["items"] = capo_datazone.types.project_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.project_summaries._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListProjectsOutput:
     return out
 
 
-def redact_sensitive(value: ListProjectsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListProjectsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.project_summaries
 
-        out["items"] = capo_datazone.types.project_summaries.redact_sensitive(
+        out["items"] = capo_datazone.types.project_summaries._redact_sensitive(
             value["items"]
         )
     return out

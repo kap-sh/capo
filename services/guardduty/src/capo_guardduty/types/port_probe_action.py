@@ -19,7 +19,7 @@ class PortProbeAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortProbeAction:
+def _deserialize_json(data: dict) -> PortProbeAction:
     out: PortProbeAction = {}  # type: ignore[typeddict-item]
     if data.get("blocked") is not None:
         out["blocked"] = data["blocked"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> PortProbeAction:
         import capo_guardduty.types.port_probe_details
 
         out["port_probe_details"] = (
-            capo_guardduty.types.port_probe_details.deserialize_json(
+            capo_guardduty.types.port_probe_details._deserialize_json(
                 data["portProbeDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PortProbeAction) -> dict[str, Any]:
+def _redact_sensitive(value: PortProbeAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "port_probe_details" in value:
         import capo_guardduty.types.port_probe_details
 
         out["port_probe_details"] = (
-            capo_guardduty.types.port_probe_details.redact_sensitive(
+            capo_guardduty.types.port_probe_details._redact_sensitive(
                 value["port_probe_details"]
             )
         )

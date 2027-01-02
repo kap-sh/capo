@@ -36,7 +36,7 @@ class AssociatedContactSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedContactSummary:
+def _deserialize_json(data: dict) -> AssociatedContactSummary:
     out: AssociatedContactSummary = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> AssociatedContactSummary:
     if data.get("InitiationTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["initiation_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["initiation_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["InitiationTimestamp"]
         )
     if data.get("DisconnectTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["disconnect_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["disconnect_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["DisconnectTimestamp"]
         )
     if data.get("InitialContactId") is not None:
@@ -64,12 +64,12 @@ def deserialize_json(data: dict) -> AssociatedContactSummary:
         import capo_connect.types.contact_initiation_method
 
         out["initiation_method"] = (
-            capo_connect.types.contact_initiation_method.deserialize_json(
+            capo_connect.types.contact_initiation_method._deserialize_json(
                 data["InitiationMethod"]
             )
         )
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     return out

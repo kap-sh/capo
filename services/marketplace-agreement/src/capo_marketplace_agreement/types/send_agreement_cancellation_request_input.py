@@ -27,13 +27,13 @@ class SendAgreementCancellationRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendAgreementCancellationRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: SendAgreementCancellationRequestInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
 
     out["reasonCode"] = (
-        capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.agreement_cancellation_request_reason_code._serialize_aws_json_1_0(
             value["reason_code"]
         )
     )
@@ -45,13 +45,13 @@ def serialize_aws_json_1_0(value: SendAgreementCancellationRequestInput) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SendAgreementCancellationRequestInput) -> dict:
+def _serialize_cbor(value: SendAgreementCancellationRequestInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
 
     out["reasonCode"] = (
-        capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.serialize_cbor(
+        capo_marketplace_agreement.types.agreement_cancellation_request_reason_code._serialize_cbor(
             value["reason_code"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_cbor(value: SendAgreementCancellationRequestInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SendAgreementCancellationRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendAgreementCancellationRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

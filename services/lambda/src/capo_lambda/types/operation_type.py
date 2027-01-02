@@ -13,9 +13,9 @@ OperationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationType) -> str:
+def _serialize_json(value: OperationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OperationType:
+def _deserialize_json(data: str) -> OperationType:
     return cast(OperationType, data)

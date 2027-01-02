@@ -17,7 +17,7 @@ class ListIngressPointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListIngressPointsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListIngressPointsRequest) -> dict:
     out: dict = {}
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: ListIngressPointsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListIngressPointsRequest) -> dict:
+def _serialize_cbor(value: ListIngressPointsRequest) -> dict:
     out: dict = {}
     if "page_size" in value:
         out["PageSize"] = value["page_size"]

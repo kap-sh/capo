@@ -16,6 +16,6 @@ class DeleteVaultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVaultInput) -> dict:
+def _serialize_json(value: DeleteVaultInput) -> dict:
     out: dict = {}
     return out

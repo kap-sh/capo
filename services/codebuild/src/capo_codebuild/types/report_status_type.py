@@ -12,18 +12,18 @@ ReportStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportStatusType) -> str:
+def _serialize_aws_json_1_1(value: ReportStatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ReportStatusType:
+def _deserialize_aws_json_1_1(data: str) -> ReportStatusType:
     return cast(ReportStatusType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportStatusType) -> str:
+def _serialize_cbor(value: ReportStatusType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ReportStatusType:
+def _deserialize_cbor(data: str) -> ReportStatusType:
     return cast(ReportStatusType, data)

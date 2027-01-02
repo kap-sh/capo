@@ -17,13 +17,15 @@ class ListGlossaryTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGlossaryTermsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGlossaryTermsResponse:
     out: ListGlossaryTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_glue.types.glossary_term_item_list
 
-        out["items"] = capo_glue.types.glossary_term_item_list.deserialize_aws_json_1_1(
-            data["Items"]
+        out["items"] = (
+            capo_glue.types.glossary_term_item_list._deserialize_aws_json_1_1(
+                data["Items"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

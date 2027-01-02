@@ -14,6 +14,6 @@ class GetReviewTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReviewTemplateInput) -> dict:
+def _serialize_json(value: GetReviewTemplateInput) -> dict:
     out: dict = {}
     return out

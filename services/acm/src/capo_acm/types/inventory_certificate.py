@@ -44,7 +44,7 @@ class InventoryCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
     out: InventoryCertificate = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
     if data.get("MaterialType") is not None:
         import capo_acm.types.material_type
 
-        out["material_type"] = capo_acm.types.material_type.deserialize_aws_json_1_1(
+        out["material_type"] = capo_acm.types.material_type._deserialize_aws_json_1_1(
             data["MaterialType"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
     if data.get("Validity") is not None:
         import capo_acm.types.validity_window
 
-        out["validity"] = capo_acm.types.validity_window.deserialize_aws_json_1_1(
+        out["validity"] = capo_acm.types.validity_window._deserialize_aws_json_1_1(
             data["Validity"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
         import capo_acm.types.inventory_certificate_identity
 
         out["identity"] = (
-            capo_acm.types.inventory_certificate_identity.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_certificate_identity._deserialize_aws_json_1_1(
                 data["Identity"]
             )
         )
@@ -87,14 +87,14 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
     if data.get("FindingCounts") is not None:
         import capo_acm.types.finding_counts
 
-        out["finding_counts"] = capo_acm.types.finding_counts.deserialize_aws_json_1_1(
+        out["finding_counts"] = capo_acm.types.finding_counts._deserialize_aws_json_1_1(
             data["FindingCounts"]
         )
     if data.get("X509Details") is not None:
         import capo_acm.types.inventory_x509_details
 
         out["x509_details"] = (
-            capo_acm.types.inventory_x509_details.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_x509_details._deserialize_aws_json_1_1(
                 data["X509Details"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
         import capo_acm.types.certificate_health_severity
 
         out["highest_finding_severity"] = (
-            capo_acm.types.certificate_health_severity.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_health_severity._deserialize_aws_json_1_1(
                 data["HighestFindingSeverity"]
             )
         )

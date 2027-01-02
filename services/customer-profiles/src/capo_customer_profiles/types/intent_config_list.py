@@ -11,21 +11,21 @@ IntentConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentConfigList) -> list:
+def _serialize_json(value: IntentConfigList) -> list:
     import capo_customer_profiles.types.intent_config
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.intent_config.serialize_json(item))
+        out.append(capo_customer_profiles.types.intent_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IntentConfigList:
+def _deserialize_json(data: list) -> IntentConfigList:
     import capo_customer_profiles.types.intent_config
 
     out: IntentConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.intent_config.deserialize_json(item))
+        out.append(capo_customer_profiles.types.intent_config._deserialize_json(item))
     return out

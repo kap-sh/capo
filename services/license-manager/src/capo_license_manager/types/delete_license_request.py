@@ -17,7 +17,7 @@ class DeleteLicenseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLicenseRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLicenseRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     out["SourceVersion"] = value["source_version"]

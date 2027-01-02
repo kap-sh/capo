@@ -18,13 +18,13 @@ class DescribeDataRepositoryAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDataRepositoryAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDataRepositoryAssociationsResponse:
     out: DescribeDataRepositoryAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_fsx.types.data_repository_associations
 
         out["associations"] = (
-            capo_fsx.types.data_repository_associations.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_associations._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )

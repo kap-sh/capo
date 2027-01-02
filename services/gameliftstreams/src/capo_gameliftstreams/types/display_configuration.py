@@ -14,23 +14,23 @@ class DisplayConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisplayConfiguration) -> dict:
+def _serialize_json(value: DisplayConfiguration) -> dict:
     out: dict = {}
     if "resolution" in value:
         import capo_gameliftstreams.types.resolution
 
-        out["Resolution"] = capo_gameliftstreams.types.resolution.serialize_json(
+        out["Resolution"] = capo_gameliftstreams.types.resolution._serialize_json(
             value["resolution"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DisplayConfiguration:
+def _deserialize_json(data: dict) -> DisplayConfiguration:
     out: DisplayConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Resolution") is not None:
         import capo_gameliftstreams.types.resolution
 
-        out["resolution"] = capo_gameliftstreams.types.resolution.deserialize_json(
+        out["resolution"] = capo_gameliftstreams.types.resolution._deserialize_json(
             data["Resolution"]
         )
     return out

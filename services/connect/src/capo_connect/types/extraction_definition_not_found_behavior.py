@@ -19,11 +19,11 @@ class ExtractionDefinitionNotFoundBehavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionDefinitionNotFoundBehavior) -> dict:
+def _serialize_json(value: ExtractionDefinitionNotFoundBehavior) -> dict:
     out: dict = {}
     import capo_connect.types.not_found_behavior_type
 
-    out["Behavior"] = capo_connect.types.not_found_behavior_type.serialize_json(
+    out["Behavior"] = capo_connect.types.not_found_behavior_type._serialize_json(
         value["behavior"]
     )
     if "default_value" in value:
@@ -31,12 +31,12 @@ def serialize_json(value: ExtractionDefinitionNotFoundBehavior) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExtractionDefinitionNotFoundBehavior:
+def _deserialize_json(data: dict) -> ExtractionDefinitionNotFoundBehavior:
     out: ExtractionDefinitionNotFoundBehavior = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:
         import capo_connect.types.not_found_behavior_type
 
-        out["behavior"] = capo_connect.types.not_found_behavior_type.deserialize_json(
+        out["behavior"] = capo_connect.types.not_found_behavior_type._deserialize_json(
             data["Behavior"]
         )
     else:

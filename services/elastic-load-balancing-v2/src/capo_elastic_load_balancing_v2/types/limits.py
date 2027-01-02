@@ -11,19 +11,19 @@ Limits: TypeAlias = list["capo_elastic_load_balancing_v2.types.limit.Limit"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Limits:
+def _deserialize_query(el: Element) -> Limits:
     import capo_elastic_load_balancing_v2.types.limit
 
     out: Limits = []
     for child in el.findall("member"):
-        out.append(capo_elastic_load_balancing_v2.types.limit.deserialize_query(child))
+        out.append(capo_elastic_load_balancing_v2.types.limit._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Limits:
+def _deserialize_query_flat(parent: Element, tag: str) -> Limits:
     import capo_elastic_load_balancing_v2.types.limit
 
     out: Limits = []
     for child in parent.findall(tag):
-        out.append(capo_elastic_load_balancing_v2.types.limit.deserialize_query(child))
+        out.append(capo_elastic_load_balancing_v2.types.limit._deserialize_query(child))
     return out

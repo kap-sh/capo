@@ -9,5 +9,5 @@ ServiceQuotaExceededExceptionReason: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ServiceQuotaExceededExceptionReason:
+def _deserialize_cbor(data: str) -> ServiceQuotaExceededExceptionReason:
     return cast(ServiceQuotaExceededExceptionReason, data)

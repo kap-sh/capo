@@ -18,7 +18,7 @@ class VirtualEdgeNetworkRouteServerPeerBfdConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkRouteServerPeerBfdConfiguration:
     out: VirtualEdgeNetworkRouteServerPeerBfdConfiguration = {}  # type: ignore[typeddict-item]

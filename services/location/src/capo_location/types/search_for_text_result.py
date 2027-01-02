@@ -24,12 +24,12 @@ class SearchForTextResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchForTextResult:
+def _deserialize_json(data: dict) -> SearchForTextResult:
     out: SearchForTextResult = {}  # type: ignore[typeddict-item]
     if data.get("Place") is not None:
         import capo_location.types.place
 
-        out["place"] = capo_location.types.place.deserialize_json(data["Place"])
+        out["place"] = capo_location.types.place._deserialize_json(data["Place"])
     else:
         raise DeserializationError("SearchForTextResult.place required")
     if data.get("Distance") is not None:
@@ -41,12 +41,12 @@ def deserialize_json(data: dict) -> SearchForTextResult:
     return out
 
 
-def redact_sensitive(value: SearchForTextResult) -> dict[str, Any]:
+def _redact_sensitive(value: SearchForTextResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place" in value:
         import capo_location.types.place
 
-        out["place"] = capo_location.types.place.redact_sensitive(value["place"])
+        out["place"] = capo_location.types.place._redact_sensitive(value["place"])
     if "distance" in value:
         out["distance"] = "*** Sensitive Data Redacted ***"
     if "relevance" in value:

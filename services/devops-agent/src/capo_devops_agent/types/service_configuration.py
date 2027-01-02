@@ -166,7 +166,7 @@ ServiceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceConfiguration) -> dict:
+def _serialize_json(value: ServiceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServiceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -175,7 +175,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.source_aws_configuration
 
         return {
-            "sourceAws": capo_devops_agent.types.source_aws_configuration.serialize_json(
+            "sourceAws": capo_devops_agent.types.source_aws_configuration._serialize_json(
                 value["sourceAws"]
             )
         }
@@ -183,7 +183,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.source_aws_org_configuration
 
         return {
-            "sourceAwsOrg": capo_devops_agent.types.source_aws_org_configuration.serialize_json(
+            "sourceAwsOrg": capo_devops_agent.types.source_aws_org_configuration._serialize_json(
                 value["sourceAwsOrg"]
             )
         }
@@ -191,7 +191,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.aws_configuration
 
         return {
-            "aws": capo_devops_agent.types.aws_configuration.serialize_json(
+            "aws": capo_devops_agent.types.aws_configuration._serialize_json(
                 value["aws"]
             )
         }
@@ -199,7 +199,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.git_hub_configuration
 
         return {
-            "github": capo_devops_agent.types.git_hub_configuration.serialize_json(
+            "github": capo_devops_agent.types.git_hub_configuration._serialize_json(
                 value["github"]
             )
         }
@@ -207,7 +207,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.slack_configuration
 
         return {
-            "slack": capo_devops_agent.types.slack_configuration.serialize_json(
+            "slack": capo_devops_agent.types.slack_configuration._serialize_json(
                 value["slack"]
             )
         }
@@ -215,7 +215,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.dynatrace_configuration
 
         return {
-            "dynatrace": capo_devops_agent.types.dynatrace_configuration.serialize_json(
+            "dynatrace": capo_devops_agent.types.dynatrace_configuration._serialize_json(
                 value["dynatrace"]
             )
         }
@@ -223,7 +223,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.service_now_configuration
 
         return {
-            "servicenow": capo_devops_agent.types.service_now_configuration.serialize_json(
+            "servicenow": capo_devops_agent.types.service_now_configuration._serialize_json(
                 value["servicenow"]
             )
         }
@@ -231,7 +231,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.mcp_server_new_relic_configuration
 
         return {
-            "mcpservernewrelic": capo_devops_agent.types.mcp_server_new_relic_configuration.serialize_json(
+            "mcpservernewrelic": capo_devops_agent.types.mcp_server_new_relic_configuration._serialize_json(
                 value["mcpservernewrelic"]
             )
         }
@@ -239,7 +239,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.mcp_server_datadog_configuration
 
         return {
-            "mcpserverdatadog": capo_devops_agent.types.mcp_server_datadog_configuration.serialize_json(
+            "mcpserverdatadog": capo_devops_agent.types.mcp_server_datadog_configuration._serialize_json(
                 value["mcpserverdatadog"]
             )
         }
@@ -247,7 +247,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.mcp_server_configuration
 
         return {
-            "mcpserver": capo_devops_agent.types.mcp_server_configuration.serialize_json(
+            "mcpserver": capo_devops_agent.types.mcp_server_configuration._serialize_json(
                 value["mcpserver"]
             )
         }
@@ -255,7 +255,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.git_lab_configuration
 
         return {
-            "gitlab": capo_devops_agent.types.git_lab_configuration.serialize_json(
+            "gitlab": capo_devops_agent.types.git_lab_configuration._serialize_json(
                 value["gitlab"]
             )
         }
@@ -263,7 +263,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.mcp_server_splunk_configuration
 
         return {
-            "mcpserversplunk": capo_devops_agent.types.mcp_server_splunk_configuration.serialize_json(
+            "mcpserversplunk": capo_devops_agent.types.mcp_server_splunk_configuration._serialize_json(
                 value["mcpserversplunk"]
             )
         }
@@ -271,7 +271,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.event_channel_configuration
 
         return {
-            "eventChannel": capo_devops_agent.types.event_channel_configuration.serialize_json(
+            "eventChannel": capo_devops_agent.types.event_channel_configuration._serialize_json(
                 value["eventChannel"]
             )
         }
@@ -279,7 +279,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.azure_configuration
 
         return {
-            "azure": capo_devops_agent.types.azure_configuration.serialize_json(
+            "azure": capo_devops_agent.types.azure_configuration._serialize_json(
                 value["azure"]
             )
         }
@@ -287,7 +287,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.azure_dev_ops_configuration
 
         return {
-            "azuredevops": capo_devops_agent.types.azure_dev_ops_configuration.serialize_json(
+            "azuredevops": capo_devops_agent.types.azure_dev_ops_configuration._serialize_json(
                 value["azuredevops"]
             )
         }
@@ -295,7 +295,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.mcp_server_grafana_configuration
 
         return {
-            "mcpservergrafana": capo_devops_agent.types.mcp_server_grafana_configuration.serialize_json(
+            "mcpservergrafana": capo_devops_agent.types.mcp_server_grafana_configuration._serialize_json(
                 value["mcpservergrafana"]
             )
         }
@@ -303,7 +303,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.pager_duty_configuration
 
         return {
-            "pagerduty": capo_devops_agent.types.pager_duty_configuration.serialize_json(
+            "pagerduty": capo_devops_agent.types.pager_duty_configuration._serialize_json(
                 value["pagerduty"]
             )
         }
@@ -311,7 +311,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.mcp_server_sig_v4_configuration
 
         return {
-            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_configuration.serialize_json(
+            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_configuration._serialize_json(
                 value["mcpserversigv4"]
             )
         }
@@ -319,7 +319,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.remote_agent_configuration
 
         return {
-            "remoteagent": capo_devops_agent.types.remote_agent_configuration.serialize_json(
+            "remoteagent": capo_devops_agent.types.remote_agent_configuration._serialize_json(
                 value["remoteagent"]
             )
         }
@@ -327,7 +327,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.remote_agent_sig_v4_configuration
 
         return {
-            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_configuration.serialize_json(
+            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_configuration._serialize_json(
                 value["remoteagentsigv4"]
             )
         }
@@ -335,7 +335,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.ms_teams_configuration
 
         return {
-            "msteams": capo_devops_agent.types.ms_teams_configuration.serialize_json(
+            "msteams": capo_devops_agent.types.ms_teams_configuration._serialize_json(
                 value["msteams"]
             )
         }
@@ -343,7 +343,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.agent_space_configuration
 
         return {
-            "agentspace": capo_devops_agent.types.agent_space_configuration.serialize_json(
+            "agentspace": capo_devops_agent.types.agent_space_configuration._serialize_json(
                 value["agentspace"]
             )
         }
@@ -351,7 +351,7 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         import capo_devops_agent.types.release_management_configuration
 
         return {
-            "releaseManagement": capo_devops_agent.types.release_management_configuration.serialize_json(
+            "releaseManagement": capo_devops_agent.types.release_management_configuration._serialize_json(
                 value["releaseManagement"]
             )
         }
@@ -359,12 +359,12 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         raise SerializationError("ServiceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ServiceConfiguration:
+def _deserialize_json(data: dict) -> ServiceConfiguration:
     if data.get("sourceAws") is not None:
         import capo_devops_agent.types.source_aws_configuration
 
         return {
-            "sourceAws": capo_devops_agent.types.source_aws_configuration.deserialize_json(
+            "sourceAws": capo_devops_agent.types.source_aws_configuration._deserialize_json(
                 data["sourceAws"]
             )
         }
@@ -372,7 +372,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.source_aws_org_configuration
 
         return {
-            "sourceAwsOrg": capo_devops_agent.types.source_aws_org_configuration.deserialize_json(
+            "sourceAwsOrg": capo_devops_agent.types.source_aws_org_configuration._deserialize_json(
                 data["sourceAwsOrg"]
             )
         }
@@ -380,7 +380,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.aws_configuration
 
         return {
-            "aws": capo_devops_agent.types.aws_configuration.deserialize_json(
+            "aws": capo_devops_agent.types.aws_configuration._deserialize_json(
                 data["aws"]
             )
         }
@@ -388,7 +388,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.git_hub_configuration
 
         return {
-            "github": capo_devops_agent.types.git_hub_configuration.deserialize_json(
+            "github": capo_devops_agent.types.git_hub_configuration._deserialize_json(
                 data["github"]
             )
         }
@@ -396,7 +396,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.slack_configuration
 
         return {
-            "slack": capo_devops_agent.types.slack_configuration.deserialize_json(
+            "slack": capo_devops_agent.types.slack_configuration._deserialize_json(
                 data["slack"]
             )
         }
@@ -404,7 +404,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.dynatrace_configuration
 
         return {
-            "dynatrace": capo_devops_agent.types.dynatrace_configuration.deserialize_json(
+            "dynatrace": capo_devops_agent.types.dynatrace_configuration._deserialize_json(
                 data["dynatrace"]
             )
         }
@@ -412,7 +412,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.service_now_configuration
 
         return {
-            "servicenow": capo_devops_agent.types.service_now_configuration.deserialize_json(
+            "servicenow": capo_devops_agent.types.service_now_configuration._deserialize_json(
                 data["servicenow"]
             )
         }
@@ -420,7 +420,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.mcp_server_new_relic_configuration
 
         return {
-            "mcpservernewrelic": capo_devops_agent.types.mcp_server_new_relic_configuration.deserialize_json(
+            "mcpservernewrelic": capo_devops_agent.types.mcp_server_new_relic_configuration._deserialize_json(
                 data["mcpservernewrelic"]
             )
         }
@@ -428,7 +428,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.mcp_server_datadog_configuration
 
         return {
-            "mcpserverdatadog": capo_devops_agent.types.mcp_server_datadog_configuration.deserialize_json(
+            "mcpserverdatadog": capo_devops_agent.types.mcp_server_datadog_configuration._deserialize_json(
                 data["mcpserverdatadog"]
             )
         }
@@ -436,7 +436,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.mcp_server_configuration
 
         return {
-            "mcpserver": capo_devops_agent.types.mcp_server_configuration.deserialize_json(
+            "mcpserver": capo_devops_agent.types.mcp_server_configuration._deserialize_json(
                 data["mcpserver"]
             )
         }
@@ -444,7 +444,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.git_lab_configuration
 
         return {
-            "gitlab": capo_devops_agent.types.git_lab_configuration.deserialize_json(
+            "gitlab": capo_devops_agent.types.git_lab_configuration._deserialize_json(
                 data["gitlab"]
             )
         }
@@ -452,7 +452,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.mcp_server_splunk_configuration
 
         return {
-            "mcpserversplunk": capo_devops_agent.types.mcp_server_splunk_configuration.deserialize_json(
+            "mcpserversplunk": capo_devops_agent.types.mcp_server_splunk_configuration._deserialize_json(
                 data["mcpserversplunk"]
             )
         }
@@ -460,7 +460,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.event_channel_configuration
 
         return {
-            "eventChannel": capo_devops_agent.types.event_channel_configuration.deserialize_json(
+            "eventChannel": capo_devops_agent.types.event_channel_configuration._deserialize_json(
                 data["eventChannel"]
             )
         }
@@ -468,7 +468,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.azure_configuration
 
         return {
-            "azure": capo_devops_agent.types.azure_configuration.deserialize_json(
+            "azure": capo_devops_agent.types.azure_configuration._deserialize_json(
                 data["azure"]
             )
         }
@@ -476,7 +476,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.azure_dev_ops_configuration
 
         return {
-            "azuredevops": capo_devops_agent.types.azure_dev_ops_configuration.deserialize_json(
+            "azuredevops": capo_devops_agent.types.azure_dev_ops_configuration._deserialize_json(
                 data["azuredevops"]
             )
         }
@@ -484,7 +484,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.mcp_server_grafana_configuration
 
         return {
-            "mcpservergrafana": capo_devops_agent.types.mcp_server_grafana_configuration.deserialize_json(
+            "mcpservergrafana": capo_devops_agent.types.mcp_server_grafana_configuration._deserialize_json(
                 data["mcpservergrafana"]
             )
         }
@@ -492,7 +492,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.pager_duty_configuration
 
         return {
-            "pagerduty": capo_devops_agent.types.pager_duty_configuration.deserialize_json(
+            "pagerduty": capo_devops_agent.types.pager_duty_configuration._deserialize_json(
                 data["pagerduty"]
             )
         }
@@ -500,7 +500,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.mcp_server_sig_v4_configuration
 
         return {
-            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_configuration.deserialize_json(
+            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_configuration._deserialize_json(
                 data["mcpserversigv4"]
             )
         }
@@ -508,7 +508,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.remote_agent_configuration
 
         return {
-            "remoteagent": capo_devops_agent.types.remote_agent_configuration.deserialize_json(
+            "remoteagent": capo_devops_agent.types.remote_agent_configuration._deserialize_json(
                 data["remoteagent"]
             )
         }
@@ -516,7 +516,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.remote_agent_sig_v4_configuration
 
         return {
-            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_configuration.deserialize_json(
+            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_configuration._deserialize_json(
                 data["remoteagentsigv4"]
             )
         }
@@ -524,7 +524,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.ms_teams_configuration
 
         return {
-            "msteams": capo_devops_agent.types.ms_teams_configuration.deserialize_json(
+            "msteams": capo_devops_agent.types.ms_teams_configuration._deserialize_json(
                 data["msteams"]
             )
         }
@@ -532,7 +532,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.agent_space_configuration
 
         return {
-            "agentspace": capo_devops_agent.types.agent_space_configuration.deserialize_json(
+            "agentspace": capo_devops_agent.types.agent_space_configuration._deserialize_json(
                 data["agentspace"]
             )
         }
@@ -540,7 +540,7 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         import capo_devops_agent.types.release_management_configuration
 
         return {
-            "releaseManagement": capo_devops_agent.types.release_management_configuration.deserialize_json(
+            "releaseManagement": capo_devops_agent.types.release_management_configuration._deserialize_json(
                 data["releaseManagement"]
             )
         }
@@ -553,13 +553,13 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
         raise DeserializationError("ServiceConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: ServiceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sourceAwsOrg" in value:
         import capo_devops_agent.types.source_aws_org_configuration
 
         out["sourceAwsOrg"] = (
-            capo_devops_agent.types.source_aws_org_configuration.redact_sensitive(
+            capo_devops_agent.types.source_aws_org_configuration._redact_sensitive(
                 value["sourceAwsOrg"]
             )
         )
@@ -567,7 +567,7 @@ def redact_sensitive(value: ServiceConfiguration) -> dict[str, Any]:
         import capo_devops_agent.types.pager_duty_configuration
 
         out["pagerduty"] = (
-            capo_devops_agent.types.pager_duty_configuration.redact_sensitive(
+            capo_devops_agent.types.pager_duty_configuration._redact_sensitive(
                 value["pagerduty"]
             )
         )
@@ -575,7 +575,7 @@ def redact_sensitive(value: ServiceConfiguration) -> dict[str, Any]:
         import capo_devops_agent.types.agent_space_configuration
 
         out["agentspace"] = (
-            capo_devops_agent.types.agent_space_configuration.redact_sensitive(
+            capo_devops_agent.types.agent_space_configuration._redact_sensitive(
                 value["agentspace"]
             )
         )

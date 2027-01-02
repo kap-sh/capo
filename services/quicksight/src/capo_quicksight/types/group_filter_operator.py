@@ -6,5 +6,5 @@ GroupFilterOperator: TypeAlias = Literal["StartsWith",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupFilterOperator) -> str:
+def _serialize_json(value: GroupFilterOperator) -> str:
     return value

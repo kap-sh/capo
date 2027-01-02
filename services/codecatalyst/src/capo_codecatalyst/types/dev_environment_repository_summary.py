@@ -19,7 +19,7 @@ class DevEnvironmentRepositorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DevEnvironmentRepositorySummary:
+def _deserialize_json(data: dict) -> DevEnvironmentRepositorySummary:
     out: DevEnvironmentRepositorySummary = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]

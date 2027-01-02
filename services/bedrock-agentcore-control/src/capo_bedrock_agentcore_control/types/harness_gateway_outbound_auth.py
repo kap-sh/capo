@@ -35,7 +35,7 @@ HarnessGatewayOutboundAuth: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
+def _serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessGatewayOutboundAuth: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -48,7 +48,7 @@ def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
         import capo_bedrock_agentcore_control.types.o_auth_credential_provider
 
         return {
-            "oauth": capo_bedrock_agentcore_control.types.o_auth_credential_provider.serialize_json(
+            "oauth": capo_bedrock_agentcore_control.types.o_auth_credential_provider._serialize_json(
                 value["oauth"]
             )
         }
@@ -56,7 +56,7 @@ def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
         raise SerializationError("HarnessGatewayOutboundAuth: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessGatewayOutboundAuth:
+def _deserialize_json(data: dict) -> HarnessGatewayOutboundAuth:
     if data.get("awsIam") is not None:
         return {"awsIam": None}
     elif data.get("none") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> HarnessGatewayOutboundAuth:
         import capo_bedrock_agentcore_control.types.o_auth_credential_provider
 
         return {
-            "oauth": capo_bedrock_agentcore_control.types.o_auth_credential_provider.deserialize_json(
+            "oauth": capo_bedrock_agentcore_control.types.o_auth_credential_provider._deserialize_json(
                 data["oauth"]
             )
         }
@@ -80,13 +80,13 @@ def deserialize_json(data: dict) -> HarnessGatewayOutboundAuth:
         )
 
 
-def redact_sensitive(value: HarnessGatewayOutboundAuth) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessGatewayOutboundAuth) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth" in value:
         import capo_bedrock_agentcore_control.types.o_auth_credential_provider
 
         out["oauth"] = (
-            capo_bedrock_agentcore_control.types.o_auth_credential_provider.redact_sensitive(
+            capo_bedrock_agentcore_control.types.o_auth_credential_provider._redact_sensitive(
                 value["oauth"]
             )
         )

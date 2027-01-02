@@ -18,6 +18,6 @@ class GetBackendJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendJobRequest) -> dict:
+def _serialize_json(value: GetBackendJobRequest) -> dict:
     out: dict = {}
     return out

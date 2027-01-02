@@ -22,32 +22,32 @@ class StorageLensExpandedPrefixesDataExport(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensExpandedPrefixesDataExport, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "s3_bucket_destination" in value:
         import capo_s3_control.types.s3_bucket_destination
 
-        capo_s3_control.types.s3_bucket_destination.serialize_xml(
+        capo_s3_control.types.s3_bucket_destination._serialize_xml(
             value["s3_bucket_destination"], el, "S3BucketDestination"
         )
     if "storage_lens_table_destination" in value:
         import capo_s3_control.types.storage_lens_table_destination
 
-        capo_s3_control.types.storage_lens_table_destination.serialize_xml(
+        capo_s3_control.types.storage_lens_table_destination._serialize_xml(
             value["storage_lens_table_destination"], el, "StorageLensTableDestination"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensExpandedPrefixesDataExport:
+def _deserialize_xml(el: Element) -> StorageLensExpandedPrefixesDataExport:
     out: StorageLensExpandedPrefixesDataExport = {}  # type: ignore[typeddict-item]
     child_s3_bucket_destination = el.find("S3BucketDestination")
     if child_s3_bucket_destination is not None:
         import capo_s3_control.types.s3_bucket_destination
 
         out["s3_bucket_destination"] = (
-            capo_s3_control.types.s3_bucket_destination.deserialize_xml(
+            capo_s3_control.types.s3_bucket_destination._deserialize_xml(
                 child_s3_bucket_destination
             )
         )
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> StorageLensExpandedPrefixesDataExport:
         import capo_s3_control.types.storage_lens_table_destination
 
         out["storage_lens_table_destination"] = (
-            capo_s3_control.types.storage_lens_table_destination.deserialize_xml(
+            capo_s3_control.types.storage_lens_table_destination._deserialize_xml(
                 child_storage_lens_table_destination
             )
         )

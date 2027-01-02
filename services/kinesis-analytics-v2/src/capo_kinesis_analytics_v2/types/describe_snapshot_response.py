@@ -18,13 +18,13 @@ class DescribeSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotResponse:
     out: DescribeSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotInfoDetails") is not None:
         import capo_kinesis_analytics_v2.types.snapshot_info_details
 
         out["snapshot_info_details"] = (
-            capo_kinesis_analytics_v2.types.snapshot_info_details.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_info_details._deserialize_aws_json_1_1(
                 data["SnapshotInfoDetails"]
             )
         )

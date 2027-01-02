@@ -14,6 +14,6 @@ class DeregisterDestinationEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterDestinationEndpointRequest) -> dict:
+def _serialize_json(value: DeregisterDestinationEndpointRequest) -> dict:
     out: dict = {}
     return out

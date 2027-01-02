@@ -21,13 +21,13 @@ class GenerativeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerativeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GenerativeConfiguration) -> dict:
     out: dict = {}
     if "summarization" in value:
         import capo_textract.types.summarization_configuration
 
         out["Summarization"] = (
-            capo_textract.types.summarization_configuration.serialize_aws_json_1_1(
+            capo_textract.types.summarization_configuration._serialize_aws_json_1_1(
                 value["summarization"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: GenerativeConfiguration) -> dict:
         import capo_textract.types.figure_caption_configuration
 
         out["FigureCaption"] = (
-            capo_textract.types.figure_caption_configuration.serialize_aws_json_1_1(
+            capo_textract.types.figure_caption_configuration._serialize_aws_json_1_1(
                 value["figure_caption"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GenerativeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GenerativeConfiguration:
     out: GenerativeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Summarization") is not None:
         import capo_textract.types.summarization_configuration
 
         out["summarization"] = (
-            capo_textract.types.summarization_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.summarization_configuration._deserialize_aws_json_1_1(
                 data["Summarization"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerativeConfiguration:
         import capo_textract.types.figure_caption_configuration
 
         out["figure_caption"] = (
-            capo_textract.types.figure_caption_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.figure_caption_configuration._deserialize_aws_json_1_1(
                 data["FigureCaption"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_1(data: dict) -> GenerativeConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GenerativeConfiguration) -> dict:
+def _serialize_cbor(value: GenerativeConfiguration) -> dict:
     out: dict = {}
     if "summarization" in value:
         import capo_textract.types.summarization_configuration
 
         out["Summarization"] = (
-            capo_textract.types.summarization_configuration.serialize_cbor(
+            capo_textract.types.summarization_configuration._serialize_cbor(
                 value["summarization"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: GenerativeConfiguration) -> dict:
         import capo_textract.types.figure_caption_configuration
 
         out["FigureCaption"] = (
-            capo_textract.types.figure_caption_configuration.serialize_cbor(
+            capo_textract.types.figure_caption_configuration._serialize_cbor(
                 value["figure_caption"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GenerativeConfiguration:
+def _deserialize_cbor(data: dict) -> GenerativeConfiguration:
     out: GenerativeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Summarization") is not None:
         import capo_textract.types.summarization_configuration
 
         out["summarization"] = (
-            capo_textract.types.summarization_configuration.deserialize_cbor(
+            capo_textract.types.summarization_configuration._deserialize_cbor(
                 data["Summarization"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> GenerativeConfiguration:
         import capo_textract.types.figure_caption_configuration
 
         out["figure_caption"] = (
-            capo_textract.types.figure_caption_configuration.deserialize_cbor(
+            capo_textract.types.figure_caption_configuration._deserialize_cbor(
                 data["FigureCaption"]
             )
         )

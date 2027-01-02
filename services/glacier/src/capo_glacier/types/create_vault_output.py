@@ -14,6 +14,6 @@ class CreateVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVaultOutput:
+def _deserialize_json(data: dict) -> CreateVaultOutput:
     out: CreateVaultOutput = {}  # type: ignore[typeddict-item]
     return out

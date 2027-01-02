@@ -21,13 +21,13 @@ class DescribeBudgetSpendForPrincipalResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendForPrincipalResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendForPrincipalResponse:
     out: DescribeBudgetSpendForPrincipalResponse = {}  # type: ignore[typeddict-item]
     if data.get("SpendByBudget") is not None:
         import capo_budgets.types.per_budget_spend_item_list
 
         out["spend_by_budget"] = (
-            capo_budgets.types.per_budget_spend_item_list.deserialize_aws_json_1_1(
+            capo_budgets.types.per_budget_spend_item_list._deserialize_aws_json_1_1(
                 data["SpendByBudget"]
             )
         )
@@ -38,13 +38,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendForPrincipalRespo
     return out
 
 
-def redact_sensitive(value: DescribeBudgetSpendForPrincipalResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBudgetSpendForPrincipalResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spend_by_budget" in value:
         import capo_budgets.types.per_budget_spend_item_list
 
         out["spend_by_budget"] = (
-            capo_budgets.types.per_budget_spend_item_list.redact_sensitive(
+            capo_budgets.types.per_budget_spend_item_list._redact_sensitive(
                 value["spend_by_budget"]
             )
         )

@@ -25,13 +25,13 @@ class LargeTimestampGaps(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LargeTimestampGaps:
+def _deserialize_aws_json_1_0(data: dict) -> LargeTimestampGaps:
     out: LargeTimestampGaps = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_lookoutequipment.types.statistical_issue_status
 
         out["status"] = (
-            capo_lookoutequipment.types.statistical_issue_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.statistical_issue_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

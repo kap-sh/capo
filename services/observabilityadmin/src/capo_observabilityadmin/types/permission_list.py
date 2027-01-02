@@ -9,5 +9,5 @@ PermissionList: TypeAlias = list["capo_observabilityadmin.types.permission.Permi
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PermissionList:
+def _deserialize_json(data: list) -> PermissionList:
     return [item for item in data if item is not None]

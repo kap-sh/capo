@@ -13,7 +13,7 @@ class ListedEntitlement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListedEntitlement:
+def _deserialize_json(data: dict) -> ListedEntitlement:
     out: ListedEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("dataTransferSubscriberFeePercent") is not None:
         out["data_transfer_subscriber_fee_percent"] = data[

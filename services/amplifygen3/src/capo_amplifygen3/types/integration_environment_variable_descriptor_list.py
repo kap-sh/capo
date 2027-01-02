@@ -11,7 +11,7 @@ IntegrationEnvironmentVariableDescriptorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntegrationEnvironmentVariableDescriptorList:
+def _deserialize_json(data: list) -> IntegrationEnvironmentVariableDescriptorList:
     import capo_amplifygen3.types.integration_environment_variable_descriptor
 
     out: IntegrationEnvironmentVariableDescriptorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IntegrationEnvironmentVariableDescriptorList
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.integration_environment_variable_descriptor.deserialize_json(
+            capo_amplifygen3.types.integration_environment_variable_descriptor._deserialize_json(
                 item
             )
         )

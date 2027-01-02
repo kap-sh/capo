@@ -14,7 +14,7 @@ class IntentInputData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentInputData) -> dict:
+def _serialize_json(value: IntentInputData) -> dict:
     out: dict = {}
     out["intentId"] = value["intent_id"]
     return out

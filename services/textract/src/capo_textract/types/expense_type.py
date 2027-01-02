@@ -17,7 +17,7 @@ class ExpenseType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpenseType:
+def _deserialize_aws_json_1_1(data: dict) -> ExpenseType:
     out: ExpenseType = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseType:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpenseType:
+def _deserialize_cbor(data: dict) -> ExpenseType:
     out: ExpenseType = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]

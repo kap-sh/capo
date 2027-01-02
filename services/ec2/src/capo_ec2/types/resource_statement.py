@@ -18,20 +18,20 @@ class ResourceStatement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ResourceStatement:
+def _deserialize_ec2_query(el: Element) -> ResourceStatement:
     out: ResourceStatement = {}  # type: ignore[typeddict-item]
     child_resources = el.find("resourceSet")
     if child_resources is not None:
         import capo_ec2.types.value_string_list
 
-        out["resources"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["resources"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_resources
         )
     child_resource_types = el.find("resourceTypeSet")
     if child_resource_types is not None:
         import capo_ec2.types.value_string_list
 
-        out["resource_types"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["resource_types"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_resource_types
         )
     return out

@@ -29,21 +29,21 @@ class UpdateCodeSigningConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCodeSigningConfigRequest) -> dict:
+def _serialize_json(value: UpdateCodeSigningConfigRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     if "allowed_publishers" in value:
         import capo_lambda.types.allowed_publishers
 
-        out["AllowedPublishers"] = capo_lambda.types.allowed_publishers.serialize_json(
+        out["AllowedPublishers"] = capo_lambda.types.allowed_publishers._serialize_json(
             value["allowed_publishers"]
         )
     if "code_signing_policies" in value:
         import capo_lambda.types.code_signing_policies
 
         out["CodeSigningPolicies"] = (
-            capo_lambda.types.code_signing_policies.serialize_json(
+            capo_lambda.types.code_signing_policies._serialize_json(
                 value["code_signing_policies"]
             )
         )

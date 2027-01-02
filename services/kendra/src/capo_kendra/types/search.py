@@ -20,7 +20,7 @@ class Search(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Search) -> dict:
+def _serialize_aws_json_1_1(value: Search) -> dict:
     out: dict = {}
     out["Facetable"] = value.get("facetable", False)
     out["Searchable"] = value.get("searchable", False)
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: Search) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Search:
+def _deserialize_aws_json_1_1(data: dict) -> Search:
     out: Search = {}  # type: ignore[typeddict-item]
     if data.get("Facetable") is not None:
         out["facetable"] = data["Facetable"]

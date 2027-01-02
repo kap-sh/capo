@@ -16,7 +16,7 @@ class GetRepositoryLinkInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRepositoryLinkInput) -> dict:
+def _serialize_aws_json_1_0(value: GetRepositoryLinkInput) -> dict:
     out: dict = {}
     out["RepositoryLinkId"] = value["repository_link_id"]
     return out

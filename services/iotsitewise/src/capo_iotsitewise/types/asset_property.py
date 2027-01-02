@@ -39,7 +39,7 @@ class AssetProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetProperty:
+def _deserialize_json(data: dict) -> AssetProperty:
     out: AssetProperty = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> AssetProperty:
         import capo_iotsitewise.types.property_notification
 
         out["notification"] = (
-            capo_iotsitewise.types.property_notification.deserialize_json(
+            capo_iotsitewise.types.property_notification._deserialize_json(
                 data["notification"]
             )
         )
     if data.get("dataType") is not None:
         import capo_iotsitewise.types.property_data_type
 
-        out["data_type"] = capo_iotsitewise.types.property_data_type.deserialize_json(
+        out["data_type"] = capo_iotsitewise.types.property_data_type._deserialize_json(
             data["dataType"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AssetProperty:
     if data.get("path") is not None:
         import capo_iotsitewise.types.asset_property_path
 
-        out["path"] = capo_iotsitewise.types.asset_property_path.deserialize_json(
+        out["path"] = capo_iotsitewise.types.asset_property_path._deserialize_json(
             data["path"]
         )
     return out

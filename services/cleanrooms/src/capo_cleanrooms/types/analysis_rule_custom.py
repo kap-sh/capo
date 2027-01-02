@@ -54,18 +54,20 @@ class AnalysisRuleCustom(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleCustom) -> dict:
+def _serialize_json(value: AnalysisRuleCustom) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.allowed_analyses_list
 
-    out["allowedAnalyses"] = capo_cleanrooms.types.allowed_analyses_list.serialize_json(
-        value["allowed_analyses"]
+    out["allowedAnalyses"] = (
+        capo_cleanrooms.types.allowed_analyses_list._serialize_json(
+            value["allowed_analyses"]
+        )
     )
     if "allowed_analysis_providers" in value:
         import capo_cleanrooms.types.allowed_analysis_provider_list
 
         out["allowedAnalysisProviders"] = (
-            capo_cleanrooms.types.allowed_analysis_provider_list.serialize_json(
+            capo_cleanrooms.types.allowed_analysis_provider_list._serialize_json(
                 value["allowed_analysis_providers"]
             )
         )
@@ -73,7 +75,7 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.additional_analyses
 
         out["additionalAnalyses"] = (
-            capo_cleanrooms.types.additional_analyses.serialize_json(
+            capo_cleanrooms.types.additional_analyses._serialize_json(
                 value["additional_analyses"]
             )
         )
@@ -81,7 +83,7 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["disallowedOutputColumns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
                 value["disallowed_output_columns"]
             )
         )
@@ -89,7 +91,7 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.differential_privacy_configuration
 
         out["differentialPrivacy"] = (
-            capo_cleanrooms.types.differential_privacy_configuration.serialize_json(
+            capo_cleanrooms.types.differential_privacy_configuration._serialize_json(
                 value["differential_privacy"]
             )
         )
@@ -97,7 +99,7 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.aggregation_threshold_list
 
         out["aggregationThresholds"] = (
-            capo_cleanrooms.types.aggregation_threshold_list.serialize_json(
+            capo_cleanrooms.types.aggregation_threshold_list._serialize_json(
                 value["aggregation_thresholds"]
             )
         )
@@ -105,7 +107,7 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.comparison_controls
 
         out["comparisonControls"] = (
-            capo_cleanrooms.types.comparison_controls.serialize_json(
+            capo_cleanrooms.types.comparison_controls._serialize_json(
                 value["comparison_controls"]
             )
         )
@@ -113,7 +115,7 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.allowed_result_receivers
 
         out["allowedResultReceivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.serialize_json(
+            capo_cleanrooms.types.allowed_result_receivers._serialize_json(
                 value["allowed_result_receivers"]
             )
         )
@@ -121,20 +123,20 @@ def serialize_json(value: AnalysisRuleCustom) -> dict:
         import capo_cleanrooms.types.allowed_additional_analyses
 
         out["allowedAdditionalAnalyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.serialize_json(
+            capo_cleanrooms.types.allowed_additional_analyses._serialize_json(
                 value["allowed_additional_analyses"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisRuleCustom:
+def _deserialize_json(data: dict) -> AnalysisRuleCustom:
     out: AnalysisRuleCustom = {}  # type: ignore[typeddict-item]
     if data.get("allowedAnalyses") is not None:
         import capo_cleanrooms.types.allowed_analyses_list
 
         out["allowed_analyses"] = (
-            capo_cleanrooms.types.allowed_analyses_list.deserialize_json(
+            capo_cleanrooms.types.allowed_analyses_list._deserialize_json(
                 data["allowedAnalyses"]
             )
         )
@@ -144,7 +146,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.allowed_analysis_provider_list
 
         out["allowed_analysis_providers"] = (
-            capo_cleanrooms.types.allowed_analysis_provider_list.deserialize_json(
+            capo_cleanrooms.types.allowed_analysis_provider_list._deserialize_json(
                 data["allowedAnalysisProviders"]
             )
         )
@@ -152,7 +154,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.additional_analyses
 
         out["additional_analyses"] = (
-            capo_cleanrooms.types.additional_analyses.deserialize_json(
+            capo_cleanrooms.types.additional_analyses._deserialize_json(
                 data["additionalAnalyses"]
             )
         )
@@ -160,7 +162,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["disallowed_output_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["disallowedOutputColumns"]
             )
         )
@@ -168,7 +170,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.differential_privacy_configuration
 
         out["differential_privacy"] = (
-            capo_cleanrooms.types.differential_privacy_configuration.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_configuration._deserialize_json(
                 data["differentialPrivacy"]
             )
         )
@@ -176,7 +178,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.aggregation_threshold_list
 
         out["aggregation_thresholds"] = (
-            capo_cleanrooms.types.aggregation_threshold_list.deserialize_json(
+            capo_cleanrooms.types.aggregation_threshold_list._deserialize_json(
                 data["aggregationThresholds"]
             )
         )
@@ -184,7 +186,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.comparison_controls
 
         out["comparison_controls"] = (
-            capo_cleanrooms.types.comparison_controls.deserialize_json(
+            capo_cleanrooms.types.comparison_controls._deserialize_json(
                 data["comparisonControls"]
             )
         )
@@ -192,7 +194,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.allowed_result_receivers
 
         out["allowed_result_receivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.deserialize_json(
+            capo_cleanrooms.types.allowed_result_receivers._deserialize_json(
                 data["allowedResultReceivers"]
             )
         )
@@ -200,7 +202,7 @@ def deserialize_json(data: dict) -> AnalysisRuleCustom:
         import capo_cleanrooms.types.allowed_additional_analyses
 
         out["allowed_additional_analyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.deserialize_json(
+            capo_cleanrooms.types.allowed_additional_analyses._deserialize_json(
                 data["allowedAdditionalAnalyses"]
             )
         )

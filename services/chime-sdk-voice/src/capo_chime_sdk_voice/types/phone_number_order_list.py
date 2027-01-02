@@ -11,21 +11,23 @@ PhoneNumberOrderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PhoneNumberOrderList:
+def _deserialize_json(data: list) -> PhoneNumberOrderList:
     import capo_chime_sdk_voice.types.phone_number_order
 
     out: PhoneNumberOrderList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime_sdk_voice.types.phone_number_order.deserialize_json(item))
+        out.append(
+            capo_chime_sdk_voice.types.phone_number_order._deserialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: PhoneNumberOrderList) -> list[Any]:
+def _redact_sensitive(value: PhoneNumberOrderList) -> list[Any]:
     import capo_chime_sdk_voice.types.phone_number_order
 
     return [
-        capo_chime_sdk_voice.types.phone_number_order.redact_sensitive(item)
+        capo_chime_sdk_voice.types.phone_number_order._redact_sensitive(item)
         for item in value
     ]

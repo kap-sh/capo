@@ -11,7 +11,7 @@ TestRunSourceEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestRunSourceEventList:
+def _deserialize_json(data: list) -> TestRunSourceEventList:
     import capo_resiliencehubv2.types.test_run_source_event
 
     out: TestRunSourceEventList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TestRunSourceEventList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.test_run_source_event.deserialize_json(item)
+            capo_resiliencehubv2.types.test_run_source_event._deserialize_json(item)
         )
     return out

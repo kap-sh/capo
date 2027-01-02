@@ -21,7 +21,7 @@ class LicenseConversionContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseConversionContext) -> dict:
+def _serialize_aws_json_1_1(value: LicenseConversionContext) -> dict:
     out: dict = {}
     if "usage_operation" in value:
         out["UsageOperation"] = value["usage_operation"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: LicenseConversionContext) -> dict:
         import capo_license_manager.types.product_code_list
 
         out["ProductCodes"] = (
-            capo_license_manager.types.product_code_list.serialize_aws_json_1_1(
+            capo_license_manager.types.product_code_list._serialize_aws_json_1_1(
                 value["product_codes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LicenseConversionContext:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseConversionContext:
     out: LicenseConversionContext = {}  # type: ignore[typeddict-item]
     if data.get("UsageOperation") is not None:
         out["usage_operation"] = data["UsageOperation"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConversionContext:
         import capo_license_manager.types.product_code_list
 
         out["product_codes"] = (
-            capo_license_manager.types.product_code_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.product_code_list._deserialize_aws_json_1_1(
                 data["ProductCodes"]
             )
         )

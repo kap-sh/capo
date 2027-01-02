@@ -17,14 +17,16 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "values" in value:
         import capo_route53resolver.types.filter_values
 
-        out["Values"] = capo_route53resolver.types.filter_values.serialize_aws_json_1_1(
-            value["values"]
+        out["Values"] = (
+            capo_route53resolver.types.filter_values._serialize_aws_json_1_1(
+                value["values"]
+            )
         )
     return out

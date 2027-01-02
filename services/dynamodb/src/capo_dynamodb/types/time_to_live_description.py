@@ -21,13 +21,13 @@ class TimeToLiveDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TimeToLiveDescription:
+def _deserialize_aws_json_1_0(data: dict) -> TimeToLiveDescription:
     out: TimeToLiveDescription = {}  # type: ignore[typeddict-item]
     if data.get("TimeToLiveStatus") is not None:
         import capo_dynamodb.types.time_to_live_status
 
         out["time_to_live_status"] = (
-            capo_dynamodb.types.time_to_live_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.time_to_live_status._deserialize_aws_json_1_0(
                 data["TimeToLiveStatus"]
             )
         )

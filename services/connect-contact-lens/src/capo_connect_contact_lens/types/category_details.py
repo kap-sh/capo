@@ -19,13 +19,13 @@ class CategoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CategoryDetails:
+def _deserialize_json(data: dict) -> CategoryDetails:
     out: CategoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("PointsOfInterest") is not None:
         import capo_connect_contact_lens.types.points_of_interest
 
         out["points_of_interest"] = (
-            capo_connect_contact_lens.types.points_of_interest.deserialize_json(
+            capo_connect_contact_lens.types.points_of_interest._deserialize_json(
                 data["PointsOfInterest"]
             )
         )

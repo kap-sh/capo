@@ -22,12 +22,12 @@ class TechniqueCoverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TechniqueCoverage:
+def _deserialize_json(data: dict) -> TechniqueCoverage:
     out: TechniqueCoverage = {}  # type: ignore[typeddict-item]
     if data.get("technique") is not None:
         import capo_guardduty.types.threat_reference
 
-        out["technique"] = capo_guardduty.types.threat_reference.deserialize_json(
+        out["technique"] = capo_guardduty.types.threat_reference._deserialize_json(
             data["technique"]
         )
     if data.get("findingCount") is not None:
@@ -35,7 +35,9 @@ def deserialize_json(data: dict) -> TechniqueCoverage:
     if data.get("findingTypes") is not None:
         import capo_guardduty.types.finding_type_names
 
-        out["finding_types"] = capo_guardduty.types.finding_type_names.deserialize_json(
-            data["findingTypes"]
+        out["finding_types"] = (
+            capo_guardduty.types.finding_type_names._deserialize_json(
+                data["findingTypes"]
+            )
         )
     return out

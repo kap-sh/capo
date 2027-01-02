@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConflictException":
-            raise capo_cloudwatch.errors.conflict_exception.ConflictException.from_query(
+            raise capo_cloudwatch.errors.conflict_exception.ConflictException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DisassociateDatasetKmsKey"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.disassociate_dataset_kms_key_input.serialize_query(
+    capo_cloudwatch.types.disassociate_dataset_kms_key_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

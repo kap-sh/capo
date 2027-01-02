@@ -14,13 +14,13 @@ class SslProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SslProperties) -> dict:
+def _serialize_json(value: SslProperties) -> dict:
     out: dict = {}
     out["DisableSsl"] = value.get("disable_ssl", False)
     return out
 
 
-def deserialize_json(data: dict) -> SslProperties:
+def _deserialize_json(data: dict) -> SslProperties:
     out: SslProperties = {}  # type: ignore[typeddict-item]
     if data.get("DisableSsl") is not None:
         out["disable_ssl"] = data["DisableSsl"]

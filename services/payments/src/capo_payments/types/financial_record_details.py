@@ -28,12 +28,12 @@ FinancialRecordDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FinancialRecordDetails:
+def _deserialize_aws_json_1_0(data: dict) -> FinancialRecordDetails:
     if data.get("invoiceDetails") is not None:
         import capo_payments.types.invoice_details
 
         return {
-            "invoiceDetails": capo_payments.types.invoice_details.deserialize_aws_json_1_0(
+            "invoiceDetails": capo_payments.types.invoice_details._deserialize_aws_json_1_0(
                 data["invoiceDetails"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecordDetails:
         import capo_payments.types.credit_memo_details
 
         return {
-            "creditMemoDetails": capo_payments.types.credit_memo_details.deserialize_aws_json_1_0(
+            "creditMemoDetails": capo_payments.types.credit_memo_details._deserialize_aws_json_1_0(
                 data["creditMemoDetails"]
             )
         }

@@ -17,13 +17,13 @@ class PutJobFailureResultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutJobFailureResultInput) -> dict:
+def _serialize_aws_json_1_1(value: PutJobFailureResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     import capo_codepipeline.types.failure_details
 
     out["failureDetails"] = (
-        capo_codepipeline.types.failure_details.serialize_aws_json_1_1(
+        capo_codepipeline.types.failure_details._serialize_aws_json_1_1(
             value["failure_details"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: PutJobFailureResultInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutJobFailureResultInput) -> dict:
+def _serialize_cbor(value: PutJobFailureResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     import capo_codepipeline.types.failure_details
 
-    out["failureDetails"] = capo_codepipeline.types.failure_details.serialize_cbor(
+    out["failureDetails"] = capo_codepipeline.types.failure_details._serialize_cbor(
         value["failure_details"]
     )
     return out

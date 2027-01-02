@@ -11,21 +11,21 @@ __listOfCaptionSelector: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCaptionSelector) -> list:
+def _serialize_json(value: __listOfCaptionSelector) -> list:
     import capo_medialive.types.caption_selector
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.caption_selector.serialize_json(item))
+        out.append(capo_medialive.types.caption_selector._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfCaptionSelector:
+def _deserialize_json(data: list) -> __listOfCaptionSelector:
     import capo_medialive.types.caption_selector
 
     out: __listOfCaptionSelector = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.caption_selector.deserialize_json(item))
+        out.append(capo_medialive.types.caption_selector._deserialize_json(item))
     return out

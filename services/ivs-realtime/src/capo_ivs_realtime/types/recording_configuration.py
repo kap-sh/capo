@@ -21,13 +21,13 @@ class RecordingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingConfiguration) -> dict:
+def _serialize_json(value: RecordingConfiguration) -> dict:
     out: dict = {}
     if "hls_configuration" in value:
         import capo_ivs_realtime.types.composition_recording_hls_configuration
 
         out["hlsConfiguration"] = (
-            capo_ivs_realtime.types.composition_recording_hls_configuration.serialize_json(
+            capo_ivs_realtime.types.composition_recording_hls_configuration._serialize_json(
                 value["hls_configuration"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: RecordingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RecordingConfiguration:
+def _deserialize_json(data: dict) -> RecordingConfiguration:
     out: RecordingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("hlsConfiguration") is not None:
         import capo_ivs_realtime.types.composition_recording_hls_configuration
 
         out["hls_configuration"] = (
-            capo_ivs_realtime.types.composition_recording_hls_configuration.deserialize_json(
+            capo_ivs_realtime.types.composition_recording_hls_configuration._deserialize_json(
                 data["hlsConfiguration"]
             )
         )

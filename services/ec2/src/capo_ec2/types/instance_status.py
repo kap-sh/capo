@@ -60,7 +60,7 @@ class InstanceStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceStatus:
+def _deserialize_ec2_query(el: Element) -> InstanceStatus:
     out: InstanceStatus = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -75,15 +75,17 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_events = el.find("eventsSet")
     if child_events is not None:
         import capo_ec2.types.instance_status_event_list
 
-        out["events"] = capo_ec2.types.instance_status_event_list.deserialize_ec2_query(
-            child_events
+        out["events"] = (
+            capo_ec2.types.instance_status_event_list._deserialize_ec2_query(
+                child_events
+            )
         )
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -92,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
     if child_instance_state is not None:
         import capo_ec2.types.instance_state
 
-        out["instance_state"] = capo_ec2.types.instance_state.deserialize_ec2_query(
+        out["instance_state"] = capo_ec2.types.instance_state._deserialize_ec2_query(
             child_instance_state
         )
     child_instance_status = el.find("instanceStatus")
@@ -100,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
         import capo_ec2.types.instance_status_summary
 
         out["instance_status"] = (
-            capo_ec2.types.instance_status_summary.deserialize_ec2_query(
+            capo_ec2.types.instance_status_summary._deserialize_ec2_query(
                 child_instance_status
             )
         )
@@ -109,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
         import capo_ec2.types.instance_status_summary
 
         out["system_status"] = (
-            capo_ec2.types.instance_status_summary.deserialize_ec2_query(
+            capo_ec2.types.instance_status_summary._deserialize_ec2_query(
                 child_system_status
             )
         )
@@ -118,7 +120,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
         import capo_ec2.types.ebs_status_summary
 
         out["attached_ebs_status"] = (
-            capo_ec2.types.ebs_status_summary.deserialize_ec2_query(
+            capo_ec2.types.ebs_status_summary._deserialize_ec2_query(
                 child_attached_ebs_status
             )
         )
@@ -127,7 +129,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
         import capo_ec2.types.application_status_summary
 
         out["application_status"] = (
-            capo_ec2.types.application_status_summary.deserialize_ec2_query(
+            capo_ec2.types.application_status_summary._deserialize_ec2_query(
                 child_application_status
             )
         )
@@ -136,7 +138,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatus:
         import capo_ec2.types.performance_status_summary
 
         out["performance_status"] = (
-            capo_ec2.types.performance_status_summary.deserialize_ec2_query(
+            capo_ec2.types.performance_status_summary._deserialize_ec2_query(
                 child_performance_status
             )
         )

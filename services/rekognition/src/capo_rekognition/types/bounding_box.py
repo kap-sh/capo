@@ -20,7 +20,7 @@ class BoundingBox(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BoundingBox) -> dict:
+def _serialize_aws_json_1_1(value: BoundingBox) -> dict:
     out: dict = {}
     if "width" in value:
         out["Width"] = (
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: BoundingBox) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BoundingBox:
+def _deserialize_aws_json_1_1(data: dict) -> BoundingBox:
     out: BoundingBox = {}  # type: ignore[typeddict-item]
     if data.get("Width") is not None:
         out["width"] = float(data["Width"])

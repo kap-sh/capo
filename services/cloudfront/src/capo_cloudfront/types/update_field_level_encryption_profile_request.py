@@ -21,13 +21,13 @@ class UpdateFieldLevelEncryptionProfileRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateFieldLevelEncryptionProfileRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.field_level_encryption_profile_config
 
-    capo_cloudfront.types.field_level_encryption_profile_config.serialize_xml(
+    capo_cloudfront.types.field_level_encryption_profile_config._serialize_xml(
         value["field_level_encryption_profile_config"],
         el,
         "FieldLevelEncryptionProfileConfig",

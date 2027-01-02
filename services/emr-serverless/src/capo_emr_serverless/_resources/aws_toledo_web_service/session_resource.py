@@ -109,11 +109,11 @@ class SessionResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.start_session_request
 
-            return capo_emr_serverless.types.start_session_request.redact_sensitive(
+            return capo_emr_serverless.types.start_session_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartSession", redact_input=_redact_input),
         )
@@ -180,11 +180,11 @@ class SessionResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_session_response
 
-            return capo_emr_serverless.types.get_session_response.redact_sensitive(
+            return capo_emr_serverless.types.get_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -237,7 +237,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TerminateSession")
         )
         input_: capo_emr_serverless.types.terminate_session_request.TerminateSessionRequest = {
@@ -297,7 +297,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_emr_serverless.types.list_sessions_request.ListSessionsRequest = {
@@ -361,11 +361,11 @@ class SessionResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_session_endpoint_response
 
-            return capo_emr_serverless.types.get_session_endpoint_response.redact_sensitive(
+            return capo_emr_serverless.types.get_session_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )
@@ -445,11 +445,11 @@ class AsyncSessionResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.start_session_request
 
-            return capo_emr_serverless.types.start_session_request.redact_sensitive(
+            return capo_emr_serverless.types.start_session_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartSession", redact_input=_redact_input),
         )
@@ -517,11 +517,11 @@ class AsyncSessionResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_session_response
 
-            return capo_emr_serverless.types.get_session_response.redact_sensitive(
+            return capo_emr_serverless.types.get_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -575,7 +575,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TerminateSession")
         )
         input_: capo_emr_serverless.types.terminate_session_request.TerminateSessionRequest = {
@@ -636,7 +636,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_emr_serverless.types.list_sessions_request.ListSessionsRequest = {
@@ -701,11 +701,11 @@ class AsyncSessionResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_session_endpoint_response
 
-            return capo_emr_serverless.types.get_session_endpoint_response.redact_sensitive(
+            return capo_emr_serverless.types.get_session_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )

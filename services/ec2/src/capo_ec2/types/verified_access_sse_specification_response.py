@@ -19,7 +19,7 @@ class VerifiedAccessSseSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessSseSpecificationResponse:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessSseSpecificationResponse:
     out: VerifiedAccessSseSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_customer_managed_key_enabled = el.find("customerManagedKeyEnabled")
     if child_customer_managed_key_enabled is not None:

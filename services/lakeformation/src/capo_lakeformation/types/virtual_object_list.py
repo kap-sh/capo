@@ -11,10 +11,10 @@ VirtualObjectList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualObjectList) -> list:
+def _serialize_json(value: VirtualObjectList) -> list:
     import capo_lakeformation.types.virtual_object
 
     out: list = []
     for item in value:
-        out.append(capo_lakeformation.types.virtual_object.serialize_json(item))
+        out.append(capo_lakeformation.types.virtual_object._serialize_json(item))
     return out

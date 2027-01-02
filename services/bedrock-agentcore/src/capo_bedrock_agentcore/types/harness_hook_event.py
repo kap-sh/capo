@@ -32,7 +32,7 @@ class HarnessHookEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessHookEvent:
+def _deserialize_json(data: dict) -> HarnessHookEvent:
     out: HarnessHookEvent = {}  # type: ignore[typeddict-item]
     if data.get("hookEventId") is not None:
         out["hook_event_id"] = data["hookEventId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> HarnessHookEvent:
         import capo_bedrock_agentcore.types.harness_hook_event_type
 
         out["type"] = (
-            capo_bedrock_agentcore.types.harness_hook_event_type.deserialize_json(
+            capo_bedrock_agentcore.types.harness_hook_event_type._deserialize_json(
                 data["type"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> HarnessHookEvent:
         import capo_bedrock_agentcore.types.harness_hook_decision
 
         out["decision"] = (
-            capo_bedrock_agentcore.types.harness_hook_decision.deserialize_json(
+            capo_bedrock_agentcore.types.harness_hook_decision._deserialize_json(
                 data["decision"]
             )
         )
@@ -70,10 +70,10 @@ def deserialize_json(data: dict) -> HarnessHookEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> HarnessHookEvent:
+def _deserialize_event_json(message: Message) -> HarnessHookEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: HarnessHookEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

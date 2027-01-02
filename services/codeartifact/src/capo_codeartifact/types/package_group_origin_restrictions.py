@@ -13,7 +13,7 @@ PackageGroupOriginRestrictions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageGroupOriginRestrictions:
+def _deserialize_json(data: dict) -> PackageGroupOriginRestrictions:
     out: PackageGroupOriginRestrictions = {}
     for key, value in data.items():
         import capo_codeartifact.types.package_group_origin_restriction_type
@@ -23,10 +23,10 @@ def deserialize_json(data: dict) -> PackageGroupOriginRestrictions:
         import capo_codeartifact.types.package_group_origin_restriction
 
         out[
-            capo_codeartifact.types.package_group_origin_restriction_type.deserialize_json(
+            capo_codeartifact.types.package_group_origin_restriction_type._deserialize_json(
                 key
             )
-        ] = capo_codeartifact.types.package_group_origin_restriction.deserialize_json(
+        ] = capo_codeartifact.types.package_group_origin_restriction._deserialize_json(
             value
         )
     return out

@@ -11,18 +11,18 @@ AssociatedAlarmMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: AssociatedAlarmMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: AssociatedAlarmMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.associated_alarm
 
-        out[key] = capo_arc_region_switch.types.associated_alarm.serialize_aws_json_1_0(
-            value
+        out[key] = (
+            capo_arc_region_switch.types.associated_alarm._serialize_aws_json_1_0(value)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AssociatedAlarmMap:
+def _deserialize_aws_json_1_0(data: dict) -> AssociatedAlarmMap:
     out: AssociatedAlarmMap = {}
     for key, value in data.items():
         if value is None:
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociatedAlarmMap:
         import capo_arc_region_switch.types.associated_alarm
 
         out[key] = (
-            capo_arc_region_switch.types.associated_alarm.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.associated_alarm._deserialize_aws_json_1_0(
                 value
             )
         )
@@ -38,21 +38,23 @@ def deserialize_aws_json_1_0(data: dict) -> AssociatedAlarmMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: AssociatedAlarmMap) -> dict:
+def _serialize_cbor(input_to_serialize: AssociatedAlarmMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.associated_alarm
 
-        out[key] = capo_arc_region_switch.types.associated_alarm.serialize_cbor(value)
+        out[key] = capo_arc_region_switch.types.associated_alarm._serialize_cbor(value)
     return out
 
 
-def deserialize_cbor(data: dict) -> AssociatedAlarmMap:
+def _deserialize_cbor(data: dict) -> AssociatedAlarmMap:
     out: AssociatedAlarmMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_arc_region_switch.types.associated_alarm
 
-        out[key] = capo_arc_region_switch.types.associated_alarm.deserialize_cbor(value)
+        out[key] = capo_arc_region_switch.types.associated_alarm._deserialize_cbor(
+            value
+        )
     return out

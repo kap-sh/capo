@@ -118,7 +118,7 @@ class PromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_prompt_request
 
-            return capo_bedrock_agent.types.create_prompt_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_prompt_request._redact_sensitive(
                 input_
             )
 
@@ -127,11 +127,11 @@ class PromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_prompt_response
 
-            return capo_bedrock_agent.types.create_prompt_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePrompt", redact_input=_redact_input, redact_output=_redact_output
@@ -207,9 +207,11 @@ class PromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_prompt_response
 
-            return capo_bedrock_agent.types.get_prompt_response.redact_sensitive(output)
+            return capo_bedrock_agent.types.get_prompt_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPrompt", redact_output=_redact_output),
         )
@@ -288,7 +290,7 @@ class PromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_prompt_request
 
-            return capo_bedrock_agent.types.update_prompt_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_prompt_request._redact_sensitive(
                 input_
             )
 
@@ -297,11 +299,11 @@ class PromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_prompt_response
 
-            return capo_bedrock_agent.types.update_prompt_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePrompt", redact_input=_redact_input, redact_output=_redact_output
@@ -367,7 +369,7 @@ class PromptResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrompt")
         )
         input_: capo_bedrock_agent.types.delete_prompt_request.DeletePromptRequest = {
@@ -424,7 +426,7 @@ class PromptResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrompts")
         )
         input_: capo_bedrock_agent.types.list_prompts_request.ListPromptsRequest = {}
@@ -494,11 +496,11 @@ class PromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_prompt_version_response
 
-            return capo_bedrock_agent.types.create_prompt_version_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_prompt_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePromptVersion", redact_output=_redact_output),
         )
@@ -589,7 +591,7 @@ class AsyncPromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_prompt_request
 
-            return capo_bedrock_agent.types.create_prompt_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_prompt_request._redact_sensitive(
                 input_
             )
 
@@ -598,11 +600,11 @@ class AsyncPromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_prompt_response
 
-            return capo_bedrock_agent.types.create_prompt_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePrompt", redact_input=_redact_input, redact_output=_redact_output
@@ -679,9 +681,11 @@ class AsyncPromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_prompt_response
 
-            return capo_bedrock_agent.types.get_prompt_response.redact_sensitive(output)
+            return capo_bedrock_agent.types.get_prompt_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPrompt", redact_output=_redact_output),
         )
@@ -761,7 +765,7 @@ class AsyncPromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_prompt_request
 
-            return capo_bedrock_agent.types.update_prompt_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_prompt_request._redact_sensitive(
                 input_
             )
 
@@ -770,11 +774,11 @@ class AsyncPromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_prompt_response
 
-            return capo_bedrock_agent.types.update_prompt_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePrompt", redact_input=_redact_input, redact_output=_redact_output
@@ -841,7 +845,7 @@ class AsyncPromptResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrompt")
         )
         input_: capo_bedrock_agent.types.delete_prompt_request.DeletePromptRequest = {
@@ -899,7 +903,7 @@ class AsyncPromptResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrompts")
         )
         input_: capo_bedrock_agent.types.list_prompts_request.ListPromptsRequest = {}
@@ -970,11 +974,11 @@ class AsyncPromptResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_prompt_version_response
 
-            return capo_bedrock_agent.types.create_prompt_version_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_prompt_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePromptVersion", redact_output=_redact_output),
         )

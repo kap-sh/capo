@@ -11,7 +11,7 @@ MonitoringAlertSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MonitoringAlertSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> MonitoringAlertSummaryList:
     import capo_sagemaker.types.monitoring_alert_summary
 
     out: MonitoringAlertSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> MonitoringAlertSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.monitoring_alert_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.monitoring_alert_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

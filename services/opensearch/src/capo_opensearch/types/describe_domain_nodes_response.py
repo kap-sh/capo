@@ -16,13 +16,13 @@ class DescribeDomainNodesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDomainNodesResponse:
+def _deserialize_json(data: dict) -> DescribeDomainNodesResponse:
     out: DescribeDomainNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainNodesStatusList") is not None:
         import capo_opensearch.types.domain_nodes_status_list
 
         out["domain_nodes_status_list"] = (
-            capo_opensearch.types.domain_nodes_status_list.deserialize_json(
+            capo_opensearch.types.domain_nodes_status_list._deserialize_json(
                 data["DomainNodesStatusList"]
             )
         )

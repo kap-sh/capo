@@ -17,29 +17,31 @@ class BatchGetTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetTaskOutput:
+def _deserialize_cbor(data: dict) -> BatchGetTaskOutput:
     out: BatchGetTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_assurance.types.task_list
 
-        out["tasks"] = capo_assurance.types.task_list.deserialize_cbor(data["tasks"])
+        out["tasks"] = capo_assurance.types.task_list._deserialize_cbor(data["tasks"])
     else:
         out["tasks"] = []
     if data.get("errors") is not None:
         import capo_assurance.types.batch_get_task_error_list
 
-        out["errors"] = capo_assurance.types.batch_get_task_error_list.deserialize_cbor(
-            data["errors"]
+        out["errors"] = (
+            capo_assurance.types.batch_get_task_error_list._deserialize_cbor(
+                data["errors"]
+            )
         )
     else:
         out["errors"] = []
     return out
 
 
-def redact_sensitive(value: BatchGetTaskOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetTaskOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tasks" in value:
         import capo_assurance.types.task_list
 
-        out["tasks"] = capo_assurance.types.task_list.redact_sensitive(value["tasks"])
+        out["tasks"] = capo_assurance.types.task_list._redact_sensitive(value["tasks"])
     return out

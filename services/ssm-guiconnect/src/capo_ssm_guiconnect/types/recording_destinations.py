@@ -14,22 +14,22 @@ class RecordingDestinations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingDestinations) -> dict:
+def _serialize_json(value: RecordingDestinations) -> dict:
     out: dict = {}
     import capo_ssm_guiconnect.types.s3_buckets
 
-    out["S3Buckets"] = capo_ssm_guiconnect.types.s3_buckets.serialize_json(
+    out["S3Buckets"] = capo_ssm_guiconnect.types.s3_buckets._serialize_json(
         value["s3_buckets"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RecordingDestinations:
+def _deserialize_json(data: dict) -> RecordingDestinations:
     out: RecordingDestinations = {}  # type: ignore[typeddict-item]
     if data.get("S3Buckets") is not None:
         import capo_ssm_guiconnect.types.s3_buckets
 
-        out["s3_buckets"] = capo_ssm_guiconnect.types.s3_buckets.deserialize_json(
+        out["s3_buckets"] = capo_ssm_guiconnect.types.s3_buckets._deserialize_json(
             data["S3Buckets"]
         )
     else:

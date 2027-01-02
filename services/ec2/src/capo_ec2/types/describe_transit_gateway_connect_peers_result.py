@@ -21,14 +21,14 @@ class DescribeTransitGatewayConnectPeersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeTransitGatewayConnectPeersResult:
+def _deserialize_ec2_query(el: Element) -> DescribeTransitGatewayConnectPeersResult:
     out: DescribeTransitGatewayConnectPeersResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_connect_peers = el.find("transitGatewayConnectPeerSet")
     if child_transit_gateway_connect_peers is not None:
         import capo_ec2.types.transit_gateway_connect_peer_list
 
         out["transit_gateway_connect_peers"] = (
-            capo_ec2.types.transit_gateway_connect_peer_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_connect_peer_list._deserialize_ec2_query(
                 child_transit_gateway_connect_peers
             )
         )

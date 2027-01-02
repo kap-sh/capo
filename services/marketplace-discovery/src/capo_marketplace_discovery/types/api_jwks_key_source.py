@@ -14,7 +14,7 @@ class ApiJwksKeySource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiJwksKeySource:
+def _deserialize_json(data: dict) -> ApiJwksKeySource:
     out: ApiJwksKeySource = {}  # type: ignore[typeddict-item]
     if data.get("jwksUri") is not None:
         out["jwks_uri"] = data["jwksUri"]

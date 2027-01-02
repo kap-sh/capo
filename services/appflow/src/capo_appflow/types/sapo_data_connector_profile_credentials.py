@@ -21,32 +21,32 @@ class SAPODataConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAPODataConnectorProfileCredentials) -> dict:
+def _serialize_json(value: SAPODataConnectorProfileCredentials) -> dict:
     out: dict = {}
     if "basic_auth_credentials" in value:
         import capo_appflow.types.basic_auth_credentials
 
         out["basicAuthCredentials"] = (
-            capo_appflow.types.basic_auth_credentials.serialize_json(
+            capo_appflow.types.basic_auth_credentials._serialize_json(
                 value["basic_auth_credentials"]
             )
         )
     if "o_auth_credentials" in value:
         import capo_appflow.types.o_auth_credentials
 
-        out["oAuthCredentials"] = capo_appflow.types.o_auth_credentials.serialize_json(
+        out["oAuthCredentials"] = capo_appflow.types.o_auth_credentials._serialize_json(
             value["o_auth_credentials"]
         )
     return out
 
 
-def redact_sensitive(value: SAPODataConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: SAPODataConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:
         import capo_appflow.types.basic_auth_credentials
 
         out["basic_auth_credentials"] = (
-            capo_appflow.types.basic_auth_credentials.redact_sensitive(
+            capo_appflow.types.basic_auth_credentials._redact_sensitive(
                 value["basic_auth_credentials"]
             )
         )
@@ -54,7 +54,7 @@ def redact_sensitive(value: SAPODataConnectorProfileCredentials) -> dict[str, An
         import capo_appflow.types.o_auth_credentials
 
         out["o_auth_credentials"] = (
-            capo_appflow.types.o_auth_credentials.redact_sensitive(
+            capo_appflow.types.o_auth_credentials._redact_sensitive(
                 value["o_auth_credentials"]
             )
         )

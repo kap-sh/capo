@@ -17,12 +17,12 @@ class BatchGetIncidentFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetIncidentFindingsInput) -> dict:
+def _serialize_json(value: BatchGetIncidentFindingsInput) -> dict:
     out: dict = {}
     out["incidentRecordArn"] = value["incident_record_arn"]
     import capo_ssm_incidents.types.finding_id_list
 
-    out["findingIds"] = capo_ssm_incidents.types.finding_id_list.serialize_json(
+    out["findingIds"] = capo_ssm_incidents.types.finding_id_list._serialize_json(
         value["finding_ids"]
     )
     return out

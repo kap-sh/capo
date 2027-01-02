@@ -30,7 +30,7 @@ class MetaFlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetaFlowSummary:
+def _deserialize_json(data: dict) -> MetaFlowSummary:
     out: MetaFlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:
         out["flow_id"] = data["flowId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> MetaFlowSummary:
         import capo_socialmessaging.types.meta_flow_category_list
 
         out["flow_categories"] = (
-            capo_socialmessaging.types.meta_flow_category_list.deserialize_json(
+            capo_socialmessaging.types.meta_flow_category_list._deserialize_json(
                 data["flowCategories"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> MetaFlowSummary:
         import capo_socialmessaging.types.validation_error_list
 
         out["validation_errors"] = (
-            capo_socialmessaging.types.validation_error_list.deserialize_json(
+            capo_socialmessaging.types.validation_error_list._deserialize_json(
                 data["validationErrors"]
             )
         )

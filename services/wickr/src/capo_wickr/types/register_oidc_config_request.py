@@ -32,7 +32,7 @@ class RegisterOidcConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterOidcConfigRequest) -> dict:
+def _serialize_json(value: RegisterOidcConfigRequest) -> dict:
     out: dict = {}
     out["companyId"] = value["company_id"]
     if "custom_username" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: RegisterOidcConfigRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: RegisterOidcConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterOidcConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret" in value:
         out["secret"] = "*** Sensitive Data Redacted ***"

@@ -36,13 +36,13 @@ class NetworkConnectorVpcEgressConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorVpcEgressConfiguration) -> dict:
+def _serialize_json(value: NetworkConnectorVpcEgressConfiguration) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_lambda_core.types.network_connector_subnet_ids
 
         out["SubnetIds"] = (
-            capo_lambda_core.types.network_connector_subnet_ids.serialize_json(
+            capo_lambda_core.types.network_connector_subnet_ids._serialize_json(
                 value["subnet_ids"]
             )
         )
@@ -50,21 +50,23 @@ def serialize_json(value: NetworkConnectorVpcEgressConfiguration) -> dict:
         import capo_lambda_core.types.network_connector_security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_lambda_core.types.network_connector_security_group_ids.serialize_json(
+            capo_lambda_core.types.network_connector_security_group_ids._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "network_protocol" in value:
         import capo_lambda_core.types.network_protocol
 
-        out["NetworkProtocol"] = capo_lambda_core.types.network_protocol.serialize_json(
-            value["network_protocol"]
+        out["NetworkProtocol"] = (
+            capo_lambda_core.types.network_protocol._serialize_json(
+                value["network_protocol"]
+            )
         )
     if "associated_compute_resource_types" in value:
         import capo_lambda_core.types.associated_compute_resource_types_list
 
         out["AssociatedComputeResourceTypes"] = (
-            capo_lambda_core.types.associated_compute_resource_types_list.serialize_json(
+            capo_lambda_core.types.associated_compute_resource_types_list._serialize_json(
                 value["associated_compute_resource_types"]
             )
         )
@@ -72,20 +74,20 @@ def serialize_json(value: NetworkConnectorVpcEgressConfiguration) -> dict:
         import capo_lambda_core.types.elastic_ip_configuration
 
         out["ElasticIpConfiguration"] = (
-            capo_lambda_core.types.elastic_ip_configuration.serialize_json(
+            capo_lambda_core.types.elastic_ip_configuration._serialize_json(
                 value["elastic_ip_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConnectorVpcEgressConfiguration:
+def _deserialize_json(data: dict) -> NetworkConnectorVpcEgressConfiguration:
     out: NetworkConnectorVpcEgressConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_lambda_core.types.network_connector_subnet_ids
 
         out["subnet_ids"] = (
-            capo_lambda_core.types.network_connector_subnet_ids.deserialize_json(
+            capo_lambda_core.types.network_connector_subnet_ids._deserialize_json(
                 data["SubnetIds"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> NetworkConnectorVpcEgressConfiguration:
         import capo_lambda_core.types.network_connector_security_group_ids
 
         out["security_group_ids"] = (
-            capo_lambda_core.types.network_connector_security_group_ids.deserialize_json(
+            capo_lambda_core.types.network_connector_security_group_ids._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> NetworkConnectorVpcEgressConfiguration:
         import capo_lambda_core.types.network_protocol
 
         out["network_protocol"] = (
-            capo_lambda_core.types.network_protocol.deserialize_json(
+            capo_lambda_core.types.network_protocol._deserialize_json(
                 data["NetworkProtocol"]
             )
         )
@@ -109,7 +111,7 @@ def deserialize_json(data: dict) -> NetworkConnectorVpcEgressConfiguration:
         import capo_lambda_core.types.associated_compute_resource_types_list
 
         out["associated_compute_resource_types"] = (
-            capo_lambda_core.types.associated_compute_resource_types_list.deserialize_json(
+            capo_lambda_core.types.associated_compute_resource_types_list._deserialize_json(
                 data["AssociatedComputeResourceTypes"]
             )
         )
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> NetworkConnectorVpcEgressConfiguration:
         import capo_lambda_core.types.elastic_ip_configuration
 
         out["elastic_ip_configuration"] = (
-            capo_lambda_core.types.elastic_ip_configuration.deserialize_json(
+            capo_lambda_core.types.elastic_ip_configuration._deserialize_json(
                 data["ElasticIpConfiguration"]
             )
         )

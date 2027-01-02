@@ -21,13 +21,13 @@ class ListAccessorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessorsOutput:
+def _deserialize_json(data: dict) -> ListAccessorsOutput:
     out: ListAccessorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Accessors") is not None:
         import capo_managedblockchain.types.accessor_summary_list
 
         out["accessors"] = (
-            capo_managedblockchain.types.accessor_summary_list.deserialize_json(
+            capo_managedblockchain.types.accessor_summary_list._deserialize_json(
                 data["Accessors"]
             )
         )

@@ -6,5 +6,5 @@ RouterContentQualityAnalysisType: TypeAlias = Literal["CONTENT_LEVEL",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouterContentQualityAnalysisType:
+def _deserialize_json(data: str) -> RouterContentQualityAnalysisType:
     return cast(RouterContentQualityAnalysisType, data)

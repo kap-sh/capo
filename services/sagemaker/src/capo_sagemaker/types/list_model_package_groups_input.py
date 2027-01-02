@@ -38,13 +38,13 @@ class ListModelPackageGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelPackageGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListModelPackageGroupsInput) -> dict:
     out: dict = {}
     if "creation_time_after" in value:
         import capo_sagemaker.types.creation_time
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ListModelPackageGroupsInput) -> dict:
         import capo_sagemaker.types.creation_time
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -66,21 +66,21 @@ def serialize_aws_json_1_1(value: ListModelPackageGroupsInput) -> dict:
         import capo_sagemaker.types.model_package_group_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.model_package_group_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_group_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "cross_account_filter_option" in value:
         import capo_sagemaker.types.cross_account_filter_option
 
         out["CrossAccountFilterOption"] = (
-            capo_sagemaker.types.cross_account_filter_option.serialize_aws_json_1_1(
+            capo_sagemaker.types.cross_account_filter_option._serialize_aws_json_1_1(
                 value["cross_account_filter_option"]
             )
         )

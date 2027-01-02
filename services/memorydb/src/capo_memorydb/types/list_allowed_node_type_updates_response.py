@@ -18,13 +18,13 @@ class ListAllowedNodeTypeUpdatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
     out: ListAllowedNodeTypeUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScaleUpNodeTypes") is not None:
         import capo_memorydb.types.node_type_list
 
         out["scale_up_node_types"] = (
-            capo_memorydb.types.node_type_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.node_type_list._deserialize_aws_json_1_1(
                 data["ScaleUpNodeTypes"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
         import capo_memorydb.types.node_type_list
 
         out["scale_down_node_types"] = (
-            capo_memorydb.types.node_type_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.node_type_list._deserialize_aws_json_1_1(
                 data["ScaleDownNodeTypes"]
             )
         )
@@ -40,13 +40,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
+def _deserialize_cbor(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
     out: ListAllowedNodeTypeUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScaleUpNodeTypes") is not None:
         import capo_memorydb.types.node_type_list
 
         out["scale_up_node_types"] = (
-            capo_memorydb.types.node_type_list.deserialize_cbor(
+            capo_memorydb.types.node_type_list._deserialize_cbor(
                 data["ScaleUpNodeTypes"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> ListAllowedNodeTypeUpdatesResponse:
         import capo_memorydb.types.node_type_list
 
         out["scale_down_node_types"] = (
-            capo_memorydb.types.node_type_list.deserialize_cbor(
+            capo_memorydb.types.node_type_list._deserialize_cbor(
                 data["ScaleDownNodeTypes"]
             )
         )

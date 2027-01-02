@@ -32,12 +32,12 @@ class PutConfigurationSetDeliveryOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
     out: dict = {}
     if "tls_policy" in value:
         import capo_sesv2.types.tls_policy
 
-        out["TlsPolicy"] = capo_sesv2.types.tls_policy.serialize_json(
+        out["TlsPolicy"] = capo_sesv2.types.tls_policy._serialize_json(
             value["tls_policy"]
         )
     if "sending_pool_name" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
         import capo_sesv2.types.shared_pool_delivery_mode
 
         out["SharedPoolDeliveryMode"] = (
-            capo_sesv2.types.shared_pool_delivery_mode.serialize_json(
+            capo_sesv2.types.shared_pool_delivery_mode._serialize_json(
                 value["shared_pool_delivery_mode"]
             )
         )

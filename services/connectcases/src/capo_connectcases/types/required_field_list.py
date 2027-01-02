@@ -11,21 +11,21 @@ RequiredFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredFieldList) -> list:
+def _serialize_json(value: RequiredFieldList) -> list:
     import capo_connectcases.types.required_field
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.required_field.serialize_json(item))
+        out.append(capo_connectcases.types.required_field._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RequiredFieldList:
+def _deserialize_json(data: list) -> RequiredFieldList:
     import capo_connectcases.types.required_field
 
     out: RequiredFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.required_field.deserialize_json(item))
+        out.append(capo_connectcases.types.required_field._deserialize_json(item))
     return out

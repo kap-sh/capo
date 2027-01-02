@@ -14,7 +14,7 @@ class CreateResponsePlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResponsePlanOutput:
+def _deserialize_json(data: dict) -> CreateResponsePlanOutput:
     out: CreateResponsePlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

@@ -11,7 +11,7 @@ GrantedLicenseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GrantedLicenseList:
+def _deserialize_aws_json_1_1(data: list) -> GrantedLicenseList:
     import capo_license_manager.types.granted_license
 
     out: GrantedLicenseList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> GrantedLicenseList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.granted_license.deserialize_aws_json_1_1(item)
+            capo_license_manager.types.granted_license._deserialize_aws_json_1_1(item)
         )
     return out

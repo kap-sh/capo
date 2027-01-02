@@ -11,12 +11,12 @@ WorkflowSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowSummaryList:
+def _deserialize_json(data: list) -> WorkflowSummaryList:
     import capo_imagebuilder.types.workflow_summary
 
     out: WorkflowSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.workflow_summary.deserialize_json(item))
+        out.append(capo_imagebuilder.types.workflow_summary._deserialize_json(item))
     return out

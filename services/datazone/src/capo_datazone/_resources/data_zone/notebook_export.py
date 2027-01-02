@@ -82,7 +82,7 @@ class NotebookExport:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNotebookExport")
         )
         input_: capo_datazone.types.start_notebook_export_input.StartNotebookExportInput = {
@@ -145,11 +145,11 @@ class NotebookExport:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_export_output
 
-            return capo_datazone.types.get_notebook_export_output.redact_sensitive(
+            return capo_datazone.types.get_notebook_export_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNotebookExport", redact_output=_redact_output),
         )
@@ -217,7 +217,7 @@ class AsyncNotebookExport:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartNotebookExport")
         )
         input_: capo_datazone.types.start_notebook_export_input.StartNotebookExportInput = {
@@ -281,11 +281,11 @@ class AsyncNotebookExport:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_export_output
 
-            return capo_datazone.types.get_notebook_export_output.redact_sensitive(
+            return capo_datazone.types.get_notebook_export_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNotebookExport", redact_output=_redact_output),
         )

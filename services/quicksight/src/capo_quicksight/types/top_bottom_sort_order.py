@@ -9,9 +9,9 @@ TopBottomSortOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopBottomSortOrder) -> str:
+def _serialize_json(value: TopBottomSortOrder) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopBottomSortOrder:
+def _deserialize_json(data: str) -> TopBottomSortOrder:
     return cast(TopBottomSortOrder, data)

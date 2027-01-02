@@ -22,7 +22,7 @@ class CustomDetection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomDetection:
+def _deserialize_json(data: dict) -> CustomDetection:
     out: CustomDetection = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CustomDetection:
     if data.get("occurrences") is not None:
         import capo_macie2.types.occurrences
 
-        out["occurrences"] = capo_macie2.types.occurrences.deserialize_json(
+        out["occurrences"] = capo_macie2.types.occurrences._deserialize_json(
             data["occurrences"]
         )
     return out

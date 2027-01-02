@@ -21,7 +21,7 @@ class MutualTlsAuthenticationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MutualTlsAuthenticationInput) -> dict:
+def _serialize_json(value: MutualTlsAuthenticationInput) -> dict:
     out: dict = {}
     if "truststore_uri" in value:
         out["truststoreUri"] = value["truststore_uri"]

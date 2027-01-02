@@ -28,7 +28,7 @@ class GoogleAnalyticsConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoogleAnalyticsConnectorProfileCredentials) -> dict:
+def _serialize_json(value: GoogleAnalyticsConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["clientSecret"] = value["client_secret"]
@@ -40,14 +40,14 @@ def serialize_json(value: GoogleAnalyticsConnectorProfileCredentials) -> dict:
         import capo_appflow.types.connector_o_auth_request
 
         out["oAuthRequest"] = (
-            capo_appflow.types.connector_o_auth_request.serialize_json(
+            capo_appflow.types.connector_o_auth_request._serialize_json(
                 value["o_auth_request"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GoogleAnalyticsConnectorProfileCredentials,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -59,7 +59,7 @@ def redact_sensitive(
         import capo_appflow.types.connector_o_auth_request
 
         out["o_auth_request"] = (
-            capo_appflow.types.connector_o_auth_request.redact_sensitive(
+            capo_appflow.types.connector_o_auth_request._redact_sensitive(
                 value["o_auth_request"]
             )
         )

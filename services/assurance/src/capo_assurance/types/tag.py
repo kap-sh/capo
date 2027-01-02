@@ -17,14 +17,14 @@ class Tag(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Tag) -> dict:
+def _serialize_cbor(value: Tag) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> Tag:
+def _deserialize_cbor(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

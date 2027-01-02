@@ -28,7 +28,7 @@ class AwsBackupRecoveryPointCreatedByDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupRecoveryPointCreatedByDetails) -> dict:
+def _serialize_json(value: AwsBackupRecoveryPointCreatedByDetails) -> dict:
     out: dict = {}
     if "backup_plan_arn" in value:
         out["BackupPlanArn"] = value["backup_plan_arn"]
@@ -41,7 +41,7 @@ def serialize_json(value: AwsBackupRecoveryPointCreatedByDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupRecoveryPointCreatedByDetails:
+def _deserialize_json(data: dict) -> AwsBackupRecoveryPointCreatedByDetails:
     out: AwsBackupRecoveryPointCreatedByDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanArn") is not None:
         out["backup_plan_arn"] = data["BackupPlanArn"]

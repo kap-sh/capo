@@ -16,35 +16,35 @@ class ProtectedResourceConditions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedResourceConditions) -> dict:
+def _serialize_json(value: ProtectedResourceConditions) -> dict:
     out: dict = {}
     if "string_equals" in value:
         import capo_backup.types.key_value_list
 
-        out["StringEquals"] = capo_backup.types.key_value_list.serialize_json(
+        out["StringEquals"] = capo_backup.types.key_value_list._serialize_json(
             value["string_equals"]
         )
     if "string_not_equals" in value:
         import capo_backup.types.key_value_list
 
-        out["StringNotEquals"] = capo_backup.types.key_value_list.serialize_json(
+        out["StringNotEquals"] = capo_backup.types.key_value_list._serialize_json(
             value["string_not_equals"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedResourceConditions:
+def _deserialize_json(data: dict) -> ProtectedResourceConditions:
     out: ProtectedResourceConditions = {}  # type: ignore[typeddict-item]
     if data.get("StringEquals") is not None:
         import capo_backup.types.key_value_list
 
-        out["string_equals"] = capo_backup.types.key_value_list.deserialize_json(
+        out["string_equals"] = capo_backup.types.key_value_list._deserialize_json(
             data["StringEquals"]
         )
     if data.get("StringNotEquals") is not None:
         import capo_backup.types.key_value_list
 
-        out["string_not_equals"] = capo_backup.types.key_value_list.deserialize_json(
+        out["string_not_equals"] = capo_backup.types.key_value_list._deserialize_json(
             data["StringNotEquals"]
         )
     return out

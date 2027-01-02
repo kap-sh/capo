@@ -21,7 +21,7 @@ class FilterCriteriaError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FilterCriteriaError:
+def _deserialize_json(data: dict) -> FilterCriteriaError:
     out: FilterCriteriaError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

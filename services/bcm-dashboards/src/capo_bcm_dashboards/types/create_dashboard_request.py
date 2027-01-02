@@ -25,21 +25,21 @@ class CreateDashboardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDashboardRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateDashboardRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_bcm_dashboards.types.widget_list
 
-    out["widgets"] = capo_bcm_dashboards.types.widget_list.serialize_aws_json_1_0(
+    out["widgets"] = capo_bcm_dashboards.types.widget_list._serialize_aws_json_1_0(
         value["widgets"]
     )
     if "resource_tags" in value:
         import capo_bcm_dashboards.types.resource_tag_list
 
         out["resourceTags"] = (
-            capo_bcm_dashboards.types.resource_tag_list.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.resource_tag_list._serialize_aws_json_1_0(
                 value["resource_tags"]
             )
         )

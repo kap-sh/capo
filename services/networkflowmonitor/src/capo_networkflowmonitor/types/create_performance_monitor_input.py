@@ -26,7 +26,7 @@ class CreatePerformanceMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePerformanceMonitorInput) -> dict:
+def _serialize_json(value: CreatePerformanceMonitorInput) -> dict:
     out: dict = {}
     out["monitorName"] = value["monitor_name"]
     if "scope_arn" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: CreatePerformanceMonitorInput) -> dict:
     import capo_networkflowmonitor.types.performance_monitor_targets
 
     out["targets"] = (
-        capo_networkflowmonitor.types.performance_monitor_targets.serialize_json(
+        capo_networkflowmonitor.types.performance_monitor_targets._serialize_json(
             value["targets"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_json(value: CreatePerformanceMonitorInput) -> dict:
     if "tags" in value:
         import capo_networkflowmonitor.types.tag_map
 
-        out["tags"] = capo_networkflowmonitor.types.tag_map.serialize_json(
+        out["tags"] = capo_networkflowmonitor.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

@@ -9,9 +9,9 @@ BackupStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BackupStatus) -> str:
+def _serialize_aws_json_1_0(value: BackupStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BackupStatus:
+def _deserialize_aws_json_1_0(data: str) -> BackupStatus:
     return cast(BackupStatus, data)

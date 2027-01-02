@@ -25,28 +25,28 @@ class UpdateMediaInsightsPipelineConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMediaInsightsPipelineConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateMediaInsightsPipelineConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceAccessRoleArn"] = value["resource_access_role_arn"]
     if "real_time_alert_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.real_time_alert_configuration
 
         out["RealTimeAlertConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration._serialize_json(
                 value["real_time_alert_configuration"]
             )
         )
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
 
     out["Elements"] = (
-        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements._serialize_json(
             value["elements"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateMediaInsightsPipelineConfigurationRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -56,7 +56,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
 
         out["elements"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements._redact_sensitive(
                 value["elements"]
             )
         )

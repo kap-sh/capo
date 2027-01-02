@@ -16,13 +16,13 @@ class SidewalkUpdateWirelessDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkUpdateWirelessDevice) -> dict:
+def _serialize_json(value: SidewalkUpdateWirelessDevice) -> dict:
     out: dict = {}
     if "positioning" in value:
         import capo_iot_wireless.types.sidewalk_positioning
 
         out["Positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.serialize_json(
+            capo_iot_wireless.types.sidewalk_positioning._serialize_json(
                 value["positioning"]
             )
         )

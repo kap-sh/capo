@@ -23,7 +23,7 @@ class CreateSolutionVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSolutionVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSolutionVersionRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -32,21 +32,21 @@ def serialize_aws_json_1_1(value: CreateSolutionVersionRequest) -> dict:
         import capo_personalize.types.training_mode
 
         out["trainingMode"] = (
-            capo_personalize.types.training_mode.serialize_aws_json_1_1(
+            capo_personalize.types.training_mode._serialize_aws_json_1_1(
                 value["training_mode"]
             )
         )
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSolutionVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSolutionVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

@@ -23,7 +23,7 @@ class ApplicationResourceLifecycleDescriptionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationResourceLifecycleDescriptionMessage:
+def _deserialize_query(el: Element) -> ApplicationResourceLifecycleDescriptionMessage:
     out: ApplicationResourceLifecycleDescriptionMessage = {}  # type: ignore[typeddict-item]
     child_application_name = el.find("ApplicationName")
     if child_application_name is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> ApplicationResourceLifecycleDescriptionMes
         import capo_elastic_beanstalk.types.application_resource_lifecycle_config
 
         out["resource_lifecycle_config"] = (
-            capo_elastic_beanstalk.types.application_resource_lifecycle_config.deserialize_query(
+            capo_elastic_beanstalk.types.application_resource_lifecycle_config._deserialize_query(
                 child_resource_lifecycle_config
             )
         )

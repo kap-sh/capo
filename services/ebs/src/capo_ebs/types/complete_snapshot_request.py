@@ -30,6 +30,6 @@ class CompleteSnapshotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteSnapshotRequest) -> dict:
+def _serialize_json(value: CompleteSnapshotRequest) -> dict:
     out: dict = {}
     return out

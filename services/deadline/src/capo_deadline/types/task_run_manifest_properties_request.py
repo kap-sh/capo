@@ -16,7 +16,7 @@ class TaskRunManifestPropertiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskRunManifestPropertiesRequest) -> dict:
+def _serialize_json(value: TaskRunManifestPropertiesRequest) -> dict:
     out: dict = {}
     if "output_manifest_path" in value:
         out["outputManifestPath"] = value["output_manifest_path"]

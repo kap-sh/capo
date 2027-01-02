@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnauthorizedPartnerIntegration":
-            raise capo_redshift.errors.unauthorized_partner_integration_fault.UnauthorizedPartnerIntegrationFault.from_query(
+            raise capo_redshift.errors.unauthorized_partner_integration_fault.UnauthorizedPartnerIntegrationFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_redshift.types.describe_partners_output_message.DescribePartnersOutputMessage:
     root = fromstring(response.read())
     result = root.find("DescribePartnersResult")
-    out: capo_redshift.types.describe_partners_output_message.DescribePartnersOutputMessage = capo_redshift.types.describe_partners_output_message.deserialize_query(
+    out: capo_redshift.types.describe_partners_output_message.DescribePartnersOutputMessage = capo_redshift.types.describe_partners_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.describe_partners_output_message.DescribePartnersOutputMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribePartnersResult")
-    out: capo_redshift.types.describe_partners_output_message.DescribePartnersOutputMessage = capo_redshift.types.describe_partners_output_message.deserialize_query(
+    out: capo_redshift.types.describe_partners_output_message.DescribePartnersOutputMessage = capo_redshift.types.describe_partners_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribePartners"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_partners_input_message.serialize_query(
+    capo_redshift.types.describe_partners_input_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

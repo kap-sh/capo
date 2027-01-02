@@ -16,13 +16,13 @@ class QuerySpatialCoverage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QuerySpatialCoverage:
+def _deserialize_aws_json_1_0(data: dict) -> QuerySpatialCoverage:
     out: QuerySpatialCoverage = {}  # type: ignore[typeddict-item]
     if data.get("Max") is not None:
         import capo_timestream_query.types.query_spatial_coverage_max
 
         out["max"] = (
-            capo_timestream_query.types.query_spatial_coverage_max.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_spatial_coverage_max._deserialize_aws_json_1_0(
                 data["Max"]
             )
         )

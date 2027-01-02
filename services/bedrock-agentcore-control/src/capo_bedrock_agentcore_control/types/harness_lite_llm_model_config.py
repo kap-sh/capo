@@ -37,7 +37,7 @@ class HarnessLiteLlmModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessLiteLlmModelConfig) -> dict:
+def _serialize_json(value: HarnessLiteLlmModelConfig) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     if "api_key_arn" in value:
@@ -71,7 +71,7 @@ def serialize_json(value: HarnessLiteLlmModelConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessLiteLlmModelConfig:
+def _deserialize_json(data: dict) -> HarnessLiteLlmModelConfig:
     out: HarnessLiteLlmModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> HarnessLiteLlmModelConfig:
     return out
 
 
-def redact_sensitive(value: HarnessLiteLlmModelConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessLiteLlmModelConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_base" in value:
         out["api_base"] = "*** Sensitive Data Redacted ***"

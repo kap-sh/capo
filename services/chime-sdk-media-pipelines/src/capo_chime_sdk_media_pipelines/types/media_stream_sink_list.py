@@ -11,18 +11,18 @@ MediaStreamSinkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamSinkList) -> list:
+def _serialize_json(value: MediaStreamSinkList) -> list:
     import capo_chime_sdk_media_pipelines.types.media_stream_sink
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_stream_sink.serialize_json(item)
+            capo_chime_sdk_media_pipelines.types.media_stream_sink._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MediaStreamSinkList:
+def _deserialize_json(data: list) -> MediaStreamSinkList:
     import capo_chime_sdk_media_pipelines.types.media_stream_sink
 
     out: MediaStreamSinkList = []
@@ -30,17 +30,17 @@ def deserialize_json(data: list) -> MediaStreamSinkList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_stream_sink.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_stream_sink._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MediaStreamSinkList) -> list[Any]:
+def _redact_sensitive(value: MediaStreamSinkList) -> list[Any]:
     import capo_chime_sdk_media_pipelines.types.media_stream_sink
 
     return [
-        capo_chime_sdk_media_pipelines.types.media_stream_sink.redact_sensitive(item)
+        capo_chime_sdk_media_pipelines.types.media_stream_sink._redact_sensitive(item)
         for item in value
     ]

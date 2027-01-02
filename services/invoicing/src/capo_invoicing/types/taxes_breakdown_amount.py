@@ -18,7 +18,7 @@ class TaxesBreakdownAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaxesBreakdownAmount:
+def _deserialize_aws_json_1_0(data: dict) -> TaxesBreakdownAmount:
     out: TaxesBreakdownAmount = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]

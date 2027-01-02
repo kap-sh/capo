@@ -16,12 +16,12 @@ class UpdateProtectedJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProtectedJobOutput:
+def _deserialize_json(data: dict) -> UpdateProtectedJobOutput:
     out: UpdateProtectedJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("protectedJob") is not None:
         import capo_cleanrooms.types.protected_job
 
-        out["protected_job"] = capo_cleanrooms.types.protected_job.deserialize_json(
+        out["protected_job"] = capo_cleanrooms.types.protected_job._deserialize_json(
             data["protectedJob"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> UpdateProtectedJobOutput:
     return out
 
 
-def redact_sensitive(value: UpdateProtectedJobOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProtectedJobOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "protected_job" in value:
         import capo_cleanrooms.types.protected_job
 
-        out["protected_job"] = capo_cleanrooms.types.protected_job.redact_sensitive(
+        out["protected_job"] = capo_cleanrooms.types.protected_job._redact_sensitive(
             value["protected_job"]
         )
     return out

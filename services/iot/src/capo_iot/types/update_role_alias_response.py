@@ -17,7 +17,7 @@ class UpdateRoleAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRoleAliasResponse:
+def _deserialize_json(data: dict) -> UpdateRoleAliasResponse:
     out: UpdateRoleAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleAlias") is not None:
         out["role_alias"] = data["roleAlias"]

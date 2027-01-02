@@ -8,6 +8,6 @@ class GetDefaultScraperConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDefaultScraperConfigurationRequest) -> dict:
+def _serialize_json(value: GetDefaultScraperConfigurationRequest) -> dict:
     out: dict = {}
     return out

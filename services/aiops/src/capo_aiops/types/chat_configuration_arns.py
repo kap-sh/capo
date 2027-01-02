@@ -11,9 +11,9 @@ ChatConfigurationArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatConfigurationArns) -> list:
+def _serialize_json(value: ChatConfigurationArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ChatConfigurationArns:
+def _deserialize_json(data: list) -> ChatConfigurationArns:
     return [item for item in data if item is not None]

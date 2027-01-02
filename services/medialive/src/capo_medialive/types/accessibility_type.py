@@ -10,9 +10,9 @@ AccessibilityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessibilityType) -> str:
+def _serialize_json(value: AccessibilityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessibilityType:
+def _deserialize_json(data: str) -> AccessibilityType:
     return cast(AccessibilityType, data)

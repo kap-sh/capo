@@ -10,9 +10,9 @@ HlsAdMarkers: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsAdMarkers) -> str:
+def _serialize_json(value: HlsAdMarkers) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsAdMarkers:
+def _deserialize_json(data: str) -> HlsAdMarkers:
     return cast(HlsAdMarkers, data)

@@ -23,12 +23,12 @@ EventSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventSummary:
+def _deserialize_json(data: dict) -> EventSummary:
     if data.get("openLineageRunEventSummary") is not None:
         import capo_datazone.types.open_lineage_run_event_summary
 
         return {
-            "openLineageRunEventSummary": capo_datazone.types.open_lineage_run_event_summary.deserialize_json(
+            "openLineageRunEventSummary": capo_datazone.types.open_lineage_run_event_summary._deserialize_json(
                 data["openLineageRunEventSummary"]
             )
         }

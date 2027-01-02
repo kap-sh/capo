@@ -37,13 +37,13 @@ class UpdateDashboardPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardPermissionsRequest) -> dict:
+def _serialize_json(value: UpdateDashboardPermissionsRequest) -> dict:
     out: dict = {}
     if "grant_permissions" in value:
         import capo_quicksight.types.update_resource_permission_list
 
         out["GrantPermissions"] = (
-            capo_quicksight.types.update_resource_permission_list.serialize_json(
+            capo_quicksight.types.update_resource_permission_list._serialize_json(
                 value["grant_permissions"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateDashboardPermissionsRequest) -> dict:
         import capo_quicksight.types.update_resource_permission_list
 
         out["RevokePermissions"] = (
-            capo_quicksight.types.update_resource_permission_list.serialize_json(
+            capo_quicksight.types.update_resource_permission_list._serialize_json(
                 value["revoke_permissions"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: UpdateDashboardPermissionsRequest) -> dict:
         import capo_quicksight.types.update_link_permission_list
 
         out["GrantLinkPermissions"] = (
-            capo_quicksight.types.update_link_permission_list.serialize_json(
+            capo_quicksight.types.update_link_permission_list._serialize_json(
                 value["grant_link_permissions"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: UpdateDashboardPermissionsRequest) -> dict:
         import capo_quicksight.types.update_link_permission_list
 
         out["RevokeLinkPermissions"] = (
-            capo_quicksight.types.update_link_permission_list.serialize_json(
+            capo_quicksight.types.update_link_permission_list._serialize_json(
                 value["revoke_link_permissions"]
             )
         )

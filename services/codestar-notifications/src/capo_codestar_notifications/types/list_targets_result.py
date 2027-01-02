@@ -17,13 +17,13 @@ class ListTargetsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTargetsResult:
+def _deserialize_json(data: dict) -> ListTargetsResult:
     out: ListTargetsResult = {}  # type: ignore[typeddict-item]
     if data.get("Targets") is not None:
         import capo_codestar_notifications.types.targets_batch
 
         out["targets"] = (
-            capo_codestar_notifications.types.targets_batch.deserialize_json(
+            capo_codestar_notifications.types.targets_batch._deserialize_json(
                 data["Targets"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> ListTargetsResult:
     return out
 
 
-def redact_sensitive(value: ListTargetsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListTargetsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "targets" in value:
         import capo_codestar_notifications.types.targets_batch
 
         out["targets"] = (
-            capo_codestar_notifications.types.targets_batch.redact_sensitive(
+            capo_codestar_notifications.types.targets_batch._redact_sensitive(
                 value["targets"]
             )
         )

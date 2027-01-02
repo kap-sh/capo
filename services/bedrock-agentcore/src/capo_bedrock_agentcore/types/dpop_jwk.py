@@ -21,14 +21,14 @@ class DpopJwk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DpopJwk) -> dict:
+def _serialize_json(value: DpopJwk) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.jwk_key_type
 
-    out["kty"] = capo_bedrock_agentcore.types.jwk_key_type.serialize_json(value["kty"])
+    out["kty"] = capo_bedrock_agentcore.types.jwk_key_type._serialize_json(value["kty"])
     import capo_bedrock_agentcore.types.jwk_elliptic_curve
 
-    out["crv"] = capo_bedrock_agentcore.types.jwk_elliptic_curve.serialize_json(
+    out["crv"] = capo_bedrock_agentcore.types.jwk_elliptic_curve._serialize_json(
         value["crv"]
     )
     out["x"] = value["x"]

@@ -35,7 +35,7 @@ class DescribeMaintenanceStartTimeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceStartTimeOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceStartTimeOutput:
     out: DescribeMaintenanceStartTimeOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceStartTimeOutput:
         import capo_storage_gateway.types.software_update_preferences
 
         out["software_update_preferences"] = (
-            capo_storage_gateway.types.software_update_preferences.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.software_update_preferences._deserialize_aws_json_1_1(
                 data["SoftwareUpdatePreferences"]
             )
         )

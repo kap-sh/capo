@@ -9,5 +9,5 @@ RealTimeContactAnalysisOutputType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisOutputType) -> str:
+def _serialize_json(value: RealTimeContactAnalysisOutputType) -> str:
     return value

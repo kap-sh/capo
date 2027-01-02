@@ -62,7 +62,7 @@ class SplunkDestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
     out: SplunkDestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("HECEndpoint") is not None:
         out["hec_endpoint"] = data["HECEndpoint"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.hec_endpoint_type
 
         out["hec_endpoint_type"] = (
-            capo_firehose.types.hec_endpoint_type.deserialize_aws_json_1_1(
+            capo_firehose.types.hec_endpoint_type._deserialize_aws_json_1_1(
                 data["HECEndpointType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.splunk_retry_options
 
         out["retry_options"] = (
-            capo_firehose.types.splunk_retry_options.deserialize_aws_json_1_1(
+            capo_firehose.types.splunk_retry_options._deserialize_aws_json_1_1(
                 data["RetryOptions"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.splunk_s3_backup_mode
 
         out["s3_backup_mode"] = (
-            capo_firehose.types.splunk_s3_backup_mode.deserialize_aws_json_1_1(
+            capo_firehose.types.splunk_s3_backup_mode._deserialize_aws_json_1_1(
                 data["S3BackupMode"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.s3_destination_description
 
         out["s3_destination_description"] = (
-            capo_firehose.types.s3_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_description._deserialize_aws_json_1_1(
                 data["S3DestinationDescription"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.processing_configuration
 
         out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._deserialize_aws_json_1_1(
                 data["ProcessingConfiguration"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptions"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.splunk_buffering_hints
 
         out["buffering_hints"] = (
-            capo_firehose.types.splunk_buffering_hints.deserialize_aws_json_1_1(
+            capo_firehose.types.splunk_buffering_hints._deserialize_aws_json_1_1(
                 data["BufferingHints"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationDescription:
         import capo_firehose.types.secrets_manager_configuration
 
         out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.secrets_manager_configuration._deserialize_aws_json_1_1(
                 data["SecretsManagerConfiguration"]
             )
         )

@@ -35,7 +35,7 @@ class UpdateDashboardPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDashboardPermissionsResponse:
+def _deserialize_json(data: dict) -> UpdateDashboardPermissionsResponse:
     out: UpdateDashboardPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
         out["dashboard_arn"] = data["DashboardArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> UpdateDashboardPermissionsResponse:
         import capo_quicksight.types.update_resource_permission_list
 
         out["permissions"] = (
-            capo_quicksight.types.update_resource_permission_list.deserialize_json(
+            capo_quicksight.types.update_resource_permission_list._deserialize_json(
                 data["Permissions"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> UpdateDashboardPermissionsResponse:
         import capo_quicksight.types.link_sharing_configuration
 
         out["link_sharing_configuration"] = (
-            capo_quicksight.types.link_sharing_configuration.deserialize_json(
+            capo_quicksight.types.link_sharing_configuration._deserialize_json(
                 data["LinkSharingConfiguration"]
             )
         )

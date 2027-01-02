@@ -10,5 +10,5 @@ MimeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MimeType:
+def _deserialize_json(data: str) -> MimeType:
     return cast(MimeType, data)

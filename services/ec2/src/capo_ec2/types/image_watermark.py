@@ -29,7 +29,7 @@ class ImageWatermark(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageWatermark:
+def _deserialize_ec2_query(el: Element) -> ImageWatermark:
     out: ImageWatermark = {}  # type: ignore[typeddict-item]
     child_watermark_key = el.find("watermarkKey")
     if child_watermark_key is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> ImageWatermark:
         import capo_ec2.types.millisecond_date_time
 
         out["source_image_creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_source_image_creation_time
             )
         )
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> ImageWatermark:
         import capo_ec2.types.millisecond_date_time
 
         out["watermark_creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_watermark_creation_time
             )
         )

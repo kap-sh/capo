@@ -22,12 +22,12 @@ class UpdateAccountCustomizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountCustomizationRequest) -> dict:
+def _serialize_json(value: UpdateAccountCustomizationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.account_customization
 
     out["AccountCustomization"] = (
-        capo_quicksight.types.account_customization.serialize_json(
+        capo_quicksight.types.account_customization._serialize_json(
             value["account_customization"]
         )
     )

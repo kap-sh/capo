@@ -42,7 +42,7 @@ class GetDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatasetResponse:
+def _deserialize_json(data: dict) -> GetDatasetResponse:
     out: GetDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
     if data.get("kind") is not None:
         import capo_finspace_data.types.dataset_kind
 
-        out["kind"] = capo_finspace_data.types.dataset_kind.deserialize_json(
+        out["kind"] = capo_finspace_data.types.dataset_kind._deserialize_json(
             data["kind"]
         )
     if data.get("datasetDescription") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_finspace_data.types.schema_union
 
         out["schema_definition"] = (
-            capo_finspace_data.types.schema_union.deserialize_json(
+            capo_finspace_data.types.schema_union._deserialize_json(
                 data["schemaDefinition"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
     if data.get("status") is not None:
         import capo_finspace_data.types.dataset_status
 
-        out["status"] = capo_finspace_data.types.dataset_status.deserialize_json(
+        out["status"] = capo_finspace_data.types.dataset_status._deserialize_json(
             data["status"]
         )
     return out

@@ -20,12 +20,12 @@ class ImageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageMetadata:
+def _deserialize_json(data: dict) -> ImageMetadata:
     out: ImageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("mimeType") is not None:
         import capo_workspaces_web.types.mime_type
 
-        out["mime_type"] = capo_workspaces_web.types.mime_type.deserialize_json(
+        out["mime_type"] = capo_workspaces_web.types.mime_type._deserialize_json(
             data["mimeType"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ImageMetadata:
         import capo_workspaces_web.types.timestamp
 
         out["last_upload_timestamp"] = (
-            capo_workspaces_web.types.timestamp.deserialize_json(
+            capo_workspaces_web.types.timestamp._deserialize_json(
                 data["lastUploadTimestamp"]
             )
         )

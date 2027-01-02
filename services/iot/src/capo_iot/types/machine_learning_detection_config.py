@@ -14,22 +14,22 @@ class MachineLearningDetectionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineLearningDetectionConfig) -> dict:
+def _serialize_json(value: MachineLearningDetectionConfig) -> dict:
     out: dict = {}
     import capo_iot.types.confidence_level
 
-    out["confidenceLevel"] = capo_iot.types.confidence_level.serialize_json(
+    out["confidenceLevel"] = capo_iot.types.confidence_level._serialize_json(
         value["confidence_level"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MachineLearningDetectionConfig:
+def _deserialize_json(data: dict) -> MachineLearningDetectionConfig:
     out: MachineLearningDetectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("confidenceLevel") is not None:
         import capo_iot.types.confidence_level
 
-        out["confidence_level"] = capo_iot.types.confidence_level.deserialize_json(
+        out["confidence_level"] = capo_iot.types.confidence_level._deserialize_json(
             data["confidenceLevel"]
         )
     else:

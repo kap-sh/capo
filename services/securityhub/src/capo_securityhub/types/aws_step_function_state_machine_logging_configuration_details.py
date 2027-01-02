@@ -22,7 +22,7 @@ class AwsStepFunctionStateMachineLoggingConfigurationDetails(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsStepFunctionStateMachineLoggingConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -30,7 +30,7 @@ def serialize_json(
         import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_list
 
         out["Destinations"] = (
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_list.serialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_list._serialize_json(
                 value["destinations"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsStepFunctionStateMachineLoggingConfigurationDetails:
     out: AwsStepFunctionStateMachineLoggingConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -49,7 +49,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_list
 
         out["destinations"] = (
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_list.deserialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_list._deserialize_json(
                 data["Destinations"]
             )
         )

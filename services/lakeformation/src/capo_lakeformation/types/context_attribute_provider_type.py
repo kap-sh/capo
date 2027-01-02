@@ -9,5 +9,5 @@ ContextAttributeProviderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextAttributeProviderType) -> str:
+def _serialize_json(value: ContextAttributeProviderType) -> str:
     return value

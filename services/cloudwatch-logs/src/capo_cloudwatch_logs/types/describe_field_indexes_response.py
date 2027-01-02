@@ -16,13 +16,13 @@ class DescribeFieldIndexesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFieldIndexesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFieldIndexesResponse:
     out: DescribeFieldIndexesResponse = {}  # type: ignore[typeddict-item]
     if data.get("fieldIndexes") is not None:
         import capo_cloudwatch_logs.types.field_indexes
 
         out["field_indexes"] = (
-            capo_cloudwatch_logs.types.field_indexes.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.field_indexes._deserialize_aws_json_1_1(
                 data["fieldIndexes"]
             )
         )

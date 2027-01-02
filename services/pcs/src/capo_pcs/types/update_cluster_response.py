@@ -13,12 +13,12 @@ class UpdateClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateClusterResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateClusterResponse:
     out: UpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:
         import capo_pcs.types.cluster
 
-        out["cluster"] = capo_pcs.types.cluster.deserialize_aws_json_1_0(
+        out["cluster"] = capo_pcs.types.cluster._deserialize_aws_json_1_0(
             data["cluster"]
         )
     return out

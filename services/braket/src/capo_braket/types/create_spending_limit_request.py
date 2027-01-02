@@ -25,7 +25,7 @@ class CreateSpendingLimitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSpendingLimitRequest) -> dict:
+def _serialize_json(value: CreateSpendingLimitRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["deviceArn"] = value["device_arn"]
@@ -33,11 +33,11 @@ def serialize_json(value: CreateSpendingLimitRequest) -> dict:
     if "time_period" in value:
         import capo_braket.types.time_period
 
-        out["timePeriod"] = capo_braket.types.time_period.serialize_json(
+        out["timePeriod"] = capo_braket.types.time_period._serialize_json(
             value["time_period"]
         )
     if "tags" in value:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_braket.types.tags_map._serialize_json(value["tags"])
     return out

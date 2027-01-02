@@ -13,14 +13,14 @@ SupportedTierList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedTierList:
+def _deserialize_query(el: Element) -> SupportedTierList:
     out: SupportedTierList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedTierList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedTierList:
     out: SupportedTierList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

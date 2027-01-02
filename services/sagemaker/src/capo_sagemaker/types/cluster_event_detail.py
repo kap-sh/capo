@@ -50,7 +50,7 @@ class ClusterEventDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterEventDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterEventDetail:
     out: ClusterEventDetail = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -66,21 +66,21 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterEventDetail:
         import capo_sagemaker.types.cluster_event_resource_type
 
         out["resource_type"] = (
-            capo_sagemaker.types.cluster_event_resource_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_event_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
     if data.get("EventTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["event_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["event_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EventTime"]
         )
     if data.get("EventDetails") is not None:
         import capo_sagemaker.types.event_details
 
         out["event_details"] = (
-            capo_sagemaker.types.event_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.event_details._deserialize_aws_json_1_1(
                 data["EventDetails"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterEventDetail:
         import capo_sagemaker.types.cluster_event_level
 
         out["event_level"] = (
-            capo_sagemaker.types.cluster_event_level.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_event_level._deserialize_aws_json_1_1(
                 data["EventLevel"]
             )
         )

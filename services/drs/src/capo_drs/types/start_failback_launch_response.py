@@ -14,19 +14,19 @@ class StartFailbackLaunchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartFailbackLaunchResponse:
+def _deserialize_json(data: dict) -> StartFailbackLaunchResponse:
     out: StartFailbackLaunchResponse = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         import capo_drs.types.job
 
-        out["job"] = capo_drs.types.job.deserialize_json(data["job"])
+        out["job"] = capo_drs.types.job._deserialize_json(data["job"])
     return out
 
 
-def redact_sensitive(value: StartFailbackLaunchResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartFailbackLaunchResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job" in value:
         import capo_drs.types.job
 
-        out["job"] = capo_drs.types.job.redact_sensitive(value["job"])
+        out["job"] = capo_drs.types.job._redact_sensitive(value["job"])
     return out

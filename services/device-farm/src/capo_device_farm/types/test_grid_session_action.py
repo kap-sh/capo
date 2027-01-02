@@ -24,14 +24,14 @@ class TestGridSessionAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestGridSessionAction:
+def _deserialize_aws_json_1_1(data: dict) -> TestGridSessionAction:
     out: TestGridSessionAction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
     if data.get("started") is not None:
         import capo_device_farm.types.date_time
 
-        out["started"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["started"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["started"]
         )
     if data.get("duration") is not None:

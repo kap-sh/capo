@@ -14,7 +14,7 @@ class CreateUpdatedWorkspaceImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateUpdatedWorkspaceImageResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateUpdatedWorkspaceImageResult:
     out: CreateUpdatedWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateUpdatedWorkspaceImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateUpdatedWorkspaceImageResult:
+def _deserialize_cbor(data: dict) -> CreateUpdatedWorkspaceImageResult:
     out: CreateUpdatedWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]

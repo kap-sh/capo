@@ -13,19 +13,19 @@ RecurringChargeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecurringChargeList:
+def _deserialize_query(el: Element) -> RecurringChargeList:
     import capo_elasticache.types.recurring_charge
 
     out: RecurringChargeList = []
     for child in el.findall("RecurringCharge"):
-        out.append(capo_elasticache.types.recurring_charge.deserialize_query(child))
+        out.append(capo_elasticache.types.recurring_charge._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RecurringChargeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> RecurringChargeList:
     import capo_elasticache.types.recurring_charge
 
     out: RecurringChargeList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.recurring_charge.deserialize_query(child))
+        out.append(capo_elasticache.types.recurring_charge._deserialize_query(child))
     return out

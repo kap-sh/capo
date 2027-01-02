@@ -40,7 +40,7 @@ class StartExperimentRunInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartExperimentRunInput) -> dict:
+def _serialize_cbor(value: StartExperimentRunInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     if "client_token" in value:
@@ -48,36 +48,36 @@ def serialize_cbor(value: StartExperimentRunInput) -> dict:
     if "rule" in value:
         import capo_cloudwatchomni.types.experiment_rule
 
-        out["rule"] = capo_cloudwatchomni.types.experiment_rule.serialize_cbor(
+        out["rule"] = capo_cloudwatchomni.types.experiment_rule._serialize_cbor(
             value["rule"]
         )
     import capo_cloudwatchomni.types.experiment_evaluator_list
 
     out["evaluators"] = (
-        capo_cloudwatchomni.types.experiment_evaluator_list.serialize_cbor(
+        capo_cloudwatchomni.types.experiment_evaluator_list._serialize_cbor(
             value["evaluators"]
         )
     )
     import capo_cloudwatchomni.types.target_config
 
-    out["target"] = capo_cloudwatchomni.types.target_config.serialize_cbor(
+    out["target"] = capo_cloudwatchomni.types.target_config._serialize_cbor(
         value["target"]
     )
     import capo_cloudwatchomni.types.experiment_run_dataset
 
-    out["dataset"] = capo_cloudwatchomni.types.experiment_run_dataset.serialize_cbor(
+    out["dataset"] = capo_cloudwatchomni.types.experiment_run_dataset._serialize_cbor(
         value["dataset"]
     )
     if "control" in value:
         import capo_cloudwatchomni.types.control_source
 
-        out["control"] = capo_cloudwatchomni.types.control_source.serialize_cbor(
+        out["control"] = capo_cloudwatchomni.types.control_source._serialize_cbor(
             value["control"]
         )
     if "metadata" in value:
         import capo_cloudwatchomni.types.run_metadata_map
 
-        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map.serialize_cbor(
+        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map._serialize_cbor(
             value["metadata"]
         )
     if "description" in value:
@@ -85,30 +85,30 @@ def serialize_cbor(value: StartExperimentRunInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartExperimentRunInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartExperimentRunInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rule" in value:
         import capo_cloudwatchomni.types.experiment_rule
 
-        out["rule"] = capo_cloudwatchomni.types.experiment_rule.redact_sensitive(
+        out["rule"] = capo_cloudwatchomni.types.experiment_rule._redact_sensitive(
             value["rule"]
         )
     if "target" in value:
         import capo_cloudwatchomni.types.target_config
 
-        out["target"] = capo_cloudwatchomni.types.target_config.redact_sensitive(
+        out["target"] = capo_cloudwatchomni.types.target_config._redact_sensitive(
             value["target"]
         )
     if "control" in value:
         import capo_cloudwatchomni.types.control_source
 
-        out["control"] = capo_cloudwatchomni.types.control_source.redact_sensitive(
+        out["control"] = capo_cloudwatchomni.types.control_source._redact_sensitive(
             value["control"]
         )
     if "metadata" in value:
         import capo_cloudwatchomni.types.run_metadata_map
 
-        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map.redact_sensitive(
+        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map._redact_sensitive(
             value["metadata"]
         )
     if "description" in value:

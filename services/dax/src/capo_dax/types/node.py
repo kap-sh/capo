@@ -26,20 +26,20 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Node:
+def _deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:
         out["node_id"] = data["NodeId"]
     if data.get("Endpoint") is not None:
         import capo_dax.types.endpoint
 
-        out["endpoint"] = capo_dax.types.endpoint.deserialize_aws_json_1_1(
+        out["endpoint"] = capo_dax.types.endpoint._deserialize_aws_json_1_1(
             data["Endpoint"]
         )
     if data.get("NodeCreateTime") is not None:
         import capo_dax.types.t_stamp
 
-        out["node_create_time"] = capo_dax.types.t_stamp.deserialize_aws_json_1_1(
+        out["node_create_time"] = capo_dax.types.t_stamp._deserialize_aws_json_1_1(
             data["NodeCreateTime"]
         )
     if data.get("AvailabilityZone") is not None:

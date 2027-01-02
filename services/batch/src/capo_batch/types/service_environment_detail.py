@@ -37,7 +37,7 @@ class ServiceEnvironmentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceEnvironmentDetail:
+def _deserialize_json(data: dict) -> ServiceEnvironmentDetail:
     out: ServiceEnvironmentDetail = {}  # type: ignore[typeddict-item]
     if data.get("serviceEnvironmentName") is not None:
         out["service_environment_name"] = data["serviceEnvironmentName"]
@@ -47,30 +47,30 @@ def deserialize_json(data: dict) -> ServiceEnvironmentDetail:
         import capo_batch.types.service_environment_type
 
         out["service_environment_type"] = (
-            capo_batch.types.service_environment_type.deserialize_json(
+            capo_batch.types.service_environment_type._deserialize_json(
                 data["serviceEnvironmentType"]
             )
         )
     if data.get("state") is not None:
         import capo_batch.types.service_environment_state
 
-        out["state"] = capo_batch.types.service_environment_state.deserialize_json(
+        out["state"] = capo_batch.types.service_environment_state._deserialize_json(
             data["state"]
         )
     if data.get("status") is not None:
         import capo_batch.types.service_environment_status
 
-        out["status"] = capo_batch.types.service_environment_status.deserialize_json(
+        out["status"] = capo_batch.types.service_environment_status._deserialize_json(
             data["status"]
         )
     if data.get("capacityLimits") is not None:
         import capo_batch.types.capacity_limits
 
-        out["capacity_limits"] = capo_batch.types.capacity_limits.deserialize_json(
+        out["capacity_limits"] = capo_batch.types.capacity_limits._deserialize_json(
             data["capacityLimits"]
         )
     if data.get("tags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._deserialize_json(data["tags"])
     return out

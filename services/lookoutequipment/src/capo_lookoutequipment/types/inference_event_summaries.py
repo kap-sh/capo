@@ -11,7 +11,7 @@ InferenceEventSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InferenceEventSummaries:
+def _deserialize_aws_json_1_0(data: list) -> InferenceEventSummaries:
     import capo_lookoutequipment.types.inference_event_summary
 
     out: InferenceEventSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> InferenceEventSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.inference_event_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_event_summary._deserialize_aws_json_1_0(
                 item
             )
         )

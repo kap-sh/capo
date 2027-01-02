@@ -14,13 +14,13 @@ class CreateContainerFleetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateContainerFleetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateContainerFleetOutput:
     out: CreateContainerFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleet") is not None:
         import capo_gamelift.types.container_fleet
 
         out["container_fleet"] = (
-            capo_gamelift.types.container_fleet.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet._deserialize_aws_json_1_1(
                 data["ContainerFleet"]
             )
         )
@@ -28,23 +28,23 @@ def deserialize_aws_json_1_1(data: dict) -> CreateContainerFleetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateContainerFleetOutput:
+def _deserialize_cbor(data: dict) -> CreateContainerFleetOutput:
     out: CreateContainerFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleet") is not None:
         import capo_gamelift.types.container_fleet
 
-        out["container_fleet"] = capo_gamelift.types.container_fleet.deserialize_cbor(
+        out["container_fleet"] = capo_gamelift.types.container_fleet._deserialize_cbor(
             data["ContainerFleet"]
         )
     return out
 
 
-def redact_sensitive(value: CreateContainerFleetOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateContainerFleetOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_fleet" in value:
         import capo_gamelift.types.container_fleet
 
-        out["container_fleet"] = capo_gamelift.types.container_fleet.redact_sensitive(
+        out["container_fleet"] = capo_gamelift.types.container_fleet._redact_sensitive(
             value["container_fleet"]
         )
     return out

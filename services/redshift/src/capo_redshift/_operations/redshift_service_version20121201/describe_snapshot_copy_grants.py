@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotCopyGrantNotFoundFault":
-            raise capo_redshift.errors.snapshot_copy_grant_not_found_fault.SnapshotCopyGrantNotFoundFault.from_query(
+            raise capo_redshift.errors.snapshot_copy_grant_not_found_fault.SnapshotCopyGrantNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeSnapshotCopyGrantsResult")
     out: capo_redshift.types.snapshot_copy_grant_message.SnapshotCopyGrantMessage = (
-        capo_redshift.types.snapshot_copy_grant_message.deserialize_query(
+        capo_redshift.types.snapshot_copy_grant_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeSnapshotCopyGrantsResult")
     out: capo_redshift.types.snapshot_copy_grant_message.SnapshotCopyGrantMessage = (
-        capo_redshift.types.snapshot_copy_grant_message.deserialize_query(
+        capo_redshift.types.snapshot_copy_grant_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeSnapshotCopyGrants"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_snapshot_copy_grants_message.serialize_query(
+    capo_redshift.types.describe_snapshot_copy_grants_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

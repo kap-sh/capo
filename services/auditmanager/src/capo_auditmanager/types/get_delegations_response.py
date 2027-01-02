@@ -19,13 +19,13 @@ class GetDelegationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDelegationsResponse:
+def _deserialize_json(data: dict) -> GetDelegationsResponse:
     out: GetDelegationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("delegations") is not None:
         import capo_auditmanager.types.delegation_metadata_list
 
         out["delegations"] = (
-            capo_auditmanager.types.delegation_metadata_list.deserialize_json(
+            capo_auditmanager.types.delegation_metadata_list._deserialize_json(
                 data["delegations"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> GetDelegationsResponse:
     return out
 
 
-def redact_sensitive(value: GetDelegationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDelegationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegations" in value:
         import capo_auditmanager.types.delegation_metadata_list
 
         out["delegations"] = (
-            capo_auditmanager.types.delegation_metadata_list.redact_sensitive(
+            capo_auditmanager.types.delegation_metadata_list._redact_sensitive(
                 value["delegations"]
             )
         )

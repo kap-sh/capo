@@ -17,12 +17,12 @@ class UpdateCatalogRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCatalogRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCatalogRequest) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     import capo_glue.types.catalog_input
 
-    out["CatalogInput"] = capo_glue.types.catalog_input.serialize_aws_json_1_1(
+    out["CatalogInput"] = capo_glue.types.catalog_input._serialize_aws_json_1_1(
         value["catalog_input"]
     )
     return out

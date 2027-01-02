@@ -22,13 +22,13 @@ class VisualReferenceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VisualReferenceOutput:
+def _deserialize_json(data: dict) -> VisualReferenceOutput:
     out: VisualReferenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("BaseScreenshots") is not None:
         import capo_synthetics.types.base_screenshots
 
         out["base_screenshots"] = (
-            capo_synthetics.types.base_screenshots.deserialize_json(
+            capo_synthetics.types.base_screenshots._deserialize_json(
                 data["BaseScreenshots"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> VisualReferenceOutput:
     if data.get("BrowserType") is not None:
         import capo_synthetics.types.browser_type
 
-        out["browser_type"] = capo_synthetics.types.browser_type.deserialize_json(
+        out["browser_type"] = capo_synthetics.types.browser_type._deserialize_json(
             data["BrowserType"]
         )
     return out

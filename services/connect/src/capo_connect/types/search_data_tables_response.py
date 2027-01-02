@@ -22,12 +22,12 @@ class SearchDataTablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchDataTablesResponse:
+def _deserialize_json(data: dict) -> SearchDataTablesResponse:
     out: SearchDataTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataTables") is not None:
         import capo_connect.types.data_table_list
 
-        out["data_tables"] = capo_connect.types.data_table_list.deserialize_json(
+        out["data_tables"] = capo_connect.types.data_table_list._deserialize_json(
             data["DataTables"]
         )
     if data.get("NextToken") is not None:

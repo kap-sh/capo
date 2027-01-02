@@ -14,13 +14,13 @@ class DeleteFirewallRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFirewallRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFirewallRuleResponse:
     out: DeleteFirewallRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRule") is not None:
         import capo_route53resolver.types.firewall_rule
 
         out["firewall_rule"] = (
-            capo_route53resolver.types.firewall_rule.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule._deserialize_aws_json_1_1(
                 data["FirewallRule"]
             )
         )

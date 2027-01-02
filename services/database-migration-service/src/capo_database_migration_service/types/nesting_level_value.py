@@ -9,9 +9,9 @@ NestingLevelValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NestingLevelValue) -> str:
+def _serialize_aws_json_1_1(value: NestingLevelValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NestingLevelValue:
+def _deserialize_aws_json_1_1(data: str) -> NestingLevelValue:
     return cast(NestingLevelValue, data)

@@ -13,5 +13,5 @@ GuardrailStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuardrailStatus:
+def _deserialize_json(data: str) -> GuardrailStatus:
     return cast(GuardrailStatus, data)

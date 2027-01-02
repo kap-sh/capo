@@ -9,5 +9,5 @@ DescribeJobsRequestFiltersJobIDs: TypeAlias = list["capo_mgn.types.job_id.JobID"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobsRequestFiltersJobIDs) -> list:
+def _serialize_json(value: DescribeJobsRequestFiltersJobIDs) -> list:
     return list(value)

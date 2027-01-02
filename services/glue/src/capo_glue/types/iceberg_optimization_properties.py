@@ -21,27 +21,27 @@ class IcebergOptimizationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergOptimizationProperties) -> dict:
+def _serialize_aws_json_1_1(value: IcebergOptimizationProperties) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     if "compaction" in value:
         import capo_glue.types.parameters_map
 
-        out["Compaction"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Compaction"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["compaction"]
         )
     if "retention" in value:
         import capo_glue.types.parameters_map
 
-        out["Retention"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Retention"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["retention"]
         )
     if "orphan_file_deletion" in value:
         import capo_glue.types.parameters_map
 
         out["OrphanFileDeletion"] = (
-            capo_glue.types.parameters_map.serialize_aws_json_1_1(
+            capo_glue.types.parameters_map._serialize_aws_json_1_1(
                 value["orphan_file_deletion"]
             )
         )

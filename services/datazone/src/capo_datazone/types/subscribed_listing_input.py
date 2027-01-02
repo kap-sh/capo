@@ -14,7 +14,7 @@ class SubscribedListingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedListingInput) -> dict:
+def _serialize_json(value: SubscribedListingInput) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

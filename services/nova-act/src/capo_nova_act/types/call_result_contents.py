@@ -11,14 +11,14 @@ CallResultContents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallResultContents) -> list:
+def _serialize_json(value: CallResultContents) -> list:
     import capo_nova_act.types.call_result_content
 
     out: list = []
     for item in value:
-        out.append(capo_nova_act.types.call_result_content.serialize_json(item))
+        out.append(capo_nova_act.types.call_result_content._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: CallResultContents) -> list[Any]:
+def _redact_sensitive(value: CallResultContents) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

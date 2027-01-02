@@ -11,7 +11,7 @@ PersonDetections: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PersonDetections:
+def _deserialize_aws_json_1_1(data: list) -> PersonDetections:
     import capo_rekognition.types.person_detection
 
     out: PersonDetections = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PersonDetections:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.person_detection.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.person_detection._deserialize_aws_json_1_1(item)
         )
     return out

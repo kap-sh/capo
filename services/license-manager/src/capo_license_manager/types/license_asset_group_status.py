@@ -11,9 +11,9 @@ LicenseAssetGroupStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseAssetGroupStatus) -> str:
+def _serialize_aws_json_1_1(value: LicenseAssetGroupStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LicenseAssetGroupStatus:
+def _deserialize_aws_json_1_1(data: str) -> LicenseAssetGroupStatus:
     return cast(LicenseAssetGroupStatus, data)

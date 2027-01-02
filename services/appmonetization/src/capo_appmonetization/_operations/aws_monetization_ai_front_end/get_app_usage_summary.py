@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_appmonetization.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_appmonetization.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_appmonetization.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_appmonetization.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appmonetization.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_appmonetization.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_appmonetization.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_appmonetization.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_appmonetization.errors.validation_exception.ValidationException.from_json(
+            raise capo_appmonetization.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> (
     capo_appmonetization.types.get_app_usage_summary_response.GetAppUsageSummaryResponse
 ):
-    out: capo_appmonetization.types.get_app_usage_summary_response.GetAppUsageSummaryResponse = capo_appmonetization.types.get_app_usage_summary_response.deserialize_json(
+    out: capo_appmonetization.types.get_app_usage_summary_response.GetAppUsageSummaryResponse = capo_appmonetization.types.get_app_usage_summary_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> (
     capo_appmonetization.types.get_app_usage_summary_response.GetAppUsageSummaryResponse
 ):
-    out: capo_appmonetization.types.get_app_usage_summary_response.GetAppUsageSummaryResponse = capo_appmonetization.types.get_app_usage_summary_response.deserialize_json(
+    out: capo_appmonetization.types.get_app_usage_summary_response.GetAppUsageSummaryResponse = capo_appmonetization.types.get_app_usage_summary_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -130,14 +130,16 @@ def build_request(
         params.append(
             (
                 "scope",
-                capo_appmonetization.types.request_scope.serialize_json(
+                capo_appmonetization.types.request_scope._serialize_json(
                     input_["scope"]
                 ),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_appmonetization.types.get_app_usage_summary_request.serialize_json(input_),
+        capo_appmonetization.types.get_app_usage_summary_request._serialize_json(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

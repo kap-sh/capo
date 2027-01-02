@@ -16,13 +16,13 @@ class BatchUpdateDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateDetectorResponse:
+def _deserialize_json(data: dict) -> BatchUpdateDetectorResponse:
     out: BatchUpdateDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchUpdateDetectorErrorEntries") is not None:
         import capo_iot_events_data.types.batch_update_detector_error_entries
 
         out["batch_update_detector_error_entries"] = (
-            capo_iot_events_data.types.batch_update_detector_error_entries.deserialize_json(
+            capo_iot_events_data.types.batch_update_detector_error_entries._deserialize_json(
                 data["batchUpdateDetectorErrorEntries"]
             )
         )

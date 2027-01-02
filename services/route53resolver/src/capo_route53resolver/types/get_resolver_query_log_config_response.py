@@ -16,13 +16,13 @@ class GetResolverQueryLogConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResolverQueryLogConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResolverQueryLogConfigResponse:
     out: GetResolverQueryLogConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverQueryLogConfig") is not None:
         import capo_route53resolver.types.resolver_query_log_config
 
         out["resolver_query_log_config"] = (
-            capo_route53resolver.types.resolver_query_log_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config._deserialize_aws_json_1_1(
                 data["ResolverQueryLogConfig"]
             )
         )

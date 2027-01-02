@@ -11,14 +11,14 @@ IpAddressList: TypeAlias = list["capo_ec2.types.ip_address.IpAddress"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpAddressList:
+def _deserialize_ec2_query(el: Element) -> IpAddressList:
     out: IpAddressList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpAddressList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpAddressList:
     out: IpAddressList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

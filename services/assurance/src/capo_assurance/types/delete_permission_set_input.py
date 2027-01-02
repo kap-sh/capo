@@ -17,7 +17,7 @@ class DeletePermissionSetInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeletePermissionSetInput) -> dict:
+def _serialize_cbor(value: DeletePermissionSetInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["permissionSetId"] = value["permission_set_id"]

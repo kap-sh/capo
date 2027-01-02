@@ -34,12 +34,12 @@ ProviderDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderDetails:
+def _deserialize_json(data: dict) -> ProviderDetails:
     if data.get("github") is not None:
         import capo_continuum.types.git_hub_details
 
         return {
-            "github": capo_continuum.types.git_hub_details.deserialize_json(
+            "github": capo_continuum.types.git_hub_details._deserialize_json(
                 data["github"]
             )
         }
@@ -47,14 +47,14 @@ def deserialize_json(data: dict) -> ProviderDetails:
         import capo_continuum.types.git_lab_details
 
         return {
-            "gitlab": capo_continuum.types.git_lab_details.deserialize_json(
+            "gitlab": capo_continuum.types.git_lab_details._deserialize_json(
                 data["gitlab"]
             )
         }
     elif data.get("s3") is not None:
         import capo_continuum.types.s3_details
 
-        return {"s3": capo_continuum.types.s3_details.deserialize_json(data["s3"])}
+        return {"s3": capo_continuum.types.s3_details._deserialize_json(data["s3"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

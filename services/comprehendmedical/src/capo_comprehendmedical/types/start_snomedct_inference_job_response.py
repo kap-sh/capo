@@ -14,7 +14,7 @@ class StartSNOMEDCTInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartSNOMEDCTInferenceJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartSNOMEDCTInferenceJobResponse:
     out: StartSNOMEDCTInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartSNOMEDCTInferenceJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartSNOMEDCTInferenceJobResponse:
+def _deserialize_cbor(data: dict) -> StartSNOMEDCTInferenceJobResponse:
     out: StartSNOMEDCTInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]

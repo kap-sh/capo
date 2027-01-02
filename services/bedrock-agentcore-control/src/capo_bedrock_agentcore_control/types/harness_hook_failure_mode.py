@@ -10,9 +10,9 @@ HarnessHookFailureMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessHookFailureMode) -> str:
+def _serialize_json(value: HarnessHookFailureMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarnessHookFailureMode:
+def _deserialize_json(data: str) -> HarnessHookFailureMode:
     return cast(HarnessHookFailureMode, data)

@@ -28,12 +28,12 @@ class LoggingConfigurationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoggingConfigurationMetadata:
+def _deserialize_json(data: dict) -> LoggingConfigurationMetadata:
     out: LoggingConfigurationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_amp.types.logging_configuration_status
 
-        out["status"] = capo_amp.types.logging_configuration_status.deserialize_json(
+        out["status"] = capo_amp.types.logging_configuration_status._deserialize_json(
             data["status"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> LoggingConfigurationMetadata:
     if data.get("createdAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["created_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LoggingConfigurationMetadata:
     if data.get("modifiedAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["modified_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["modified_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     else:

@@ -47,27 +47,27 @@ class DescribeGatewayAlbConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayAlbConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGatewayAlbConfiguration:
     out: DescribeGatewayAlbConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkConfiguration") is not None:
         import capo_ecs.types.gateway_elb_network_configuration
 
         out["network_configuration"] = (
-            capo_ecs.types.gateway_elb_network_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_network_configuration._deserialize_aws_json_1_1(
                 data["networkConfiguration"]
             )
         )
     if data.get("scheme") is not None:
         import capo_ecs.types.gateway_elb_scheme
 
-        out["scheme"] = capo_ecs.types.gateway_elb_scheme.deserialize_aws_json_1_1(
+        out["scheme"] = capo_ecs.types.gateway_elb_scheme._deserialize_aws_json_1_1(
             data["scheme"]
         )
     if data.get("accessLogs") is not None:
         import capo_ecs.types.gateway_elb_access_log_configuration
 
         out["access_logs"] = (
-            capo_ecs.types.gateway_elb_access_log_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_access_log_configuration._deserialize_aws_json_1_1(
                 data["accessLogs"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayAlbConfiguration:
     if data.get("protocol") is not None:
         import capo_ecs.types.gateway_alb_protocol
 
-        out["protocol"] = capo_ecs.types.gateway_alb_protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_ecs.types.gateway_alb_protocol._deserialize_aws_json_1_1(
             data["protocol"]
         )
     if data.get("maxAlbCount") is not None:
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayAlbConfiguration:
         import capo_ecs.types.gateway_alb_desync_mitigation_mode
 
         out["http_desync"] = (
-            capo_ecs.types.gateway_alb_desync_mitigation_mode.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_alb_desync_mitigation_mode._deserialize_aws_json_1_1(
                 data["httpDesync"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayAlbConfiguration:
         import capo_ecs.types.gateway_alb_test_traffic_rules
 
         out["test_traffic_rules"] = (
-            capo_ecs.types.gateway_alb_test_traffic_rules.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_alb_test_traffic_rules._deserialize_aws_json_1_1(
                 data["testTrafficRules"]
             )
         )

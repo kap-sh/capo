@@ -51,13 +51,13 @@ class FileSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSourceSettings) -> dict:
+def _serialize_json(value: FileSourceSettings) -> dict:
     out: dict = {}
     if "byte_rate_limit" in value:
         import capo_mediaconvert.types.caption_source_byte_rate_limit
 
         out["byteRateLimit"] = (
-            capo_mediaconvert.types.caption_source_byte_rate_limit.serialize_json(
+            capo_mediaconvert.types.caption_source_byte_rate_limit._serialize_json(
                 value["byte_rate_limit"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: FileSourceSettings) -> dict:
         import capo_mediaconvert.types.file_source_convert608_to708
 
         out["convert608To708"] = (
-            capo_mediaconvert.types.file_source_convert608_to708.serialize_json(
+            capo_mediaconvert.types.file_source_convert608_to708._serialize_json(
                 value["convert608_to708"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: FileSourceSettings) -> dict:
         import capo_mediaconvert.types.caption_source_convert_paint_on_to_pop_on
 
         out["convertPaintToPop"] = (
-            capo_mediaconvert.types.caption_source_convert_paint_on_to_pop_on.serialize_json(
+            capo_mediaconvert.types.caption_source_convert_paint_on_to_pop_on._serialize_json(
                 value["convert_paint_to_pop"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: FileSourceSettings) -> dict:
         import capo_mediaconvert.types.caption_source_framerate
 
         out["framerate"] = (
-            capo_mediaconvert.types.caption_source_framerate.serialize_json(
+            capo_mediaconvert.types.caption_source_framerate._serialize_json(
                 value["framerate"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: FileSourceSettings) -> dict:
         import capo_mediaconvert.types.file_source_time_delta_units
 
         out["timeDeltaUnits"] = (
-            capo_mediaconvert.types.file_source_time_delta_units.serialize_json(
+            capo_mediaconvert.types.file_source_time_delta_units._serialize_json(
                 value["time_delta_units"]
             )
         )
@@ -101,20 +101,20 @@ def serialize_json(value: FileSourceSettings) -> dict:
         import capo_mediaconvert.types.caption_source_upconvert_stl_to_teletext
 
         out["upconvertSTLToTeletext"] = (
-            capo_mediaconvert.types.caption_source_upconvert_stl_to_teletext.serialize_json(
+            capo_mediaconvert.types.caption_source_upconvert_stl_to_teletext._serialize_json(
                 value["upconvert_stl_to_teletext"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FileSourceSettings:
+def _deserialize_json(data: dict) -> FileSourceSettings:
     out: FileSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("byteRateLimit") is not None:
         import capo_mediaconvert.types.caption_source_byte_rate_limit
 
         out["byte_rate_limit"] = (
-            capo_mediaconvert.types.caption_source_byte_rate_limit.deserialize_json(
+            capo_mediaconvert.types.caption_source_byte_rate_limit._deserialize_json(
                 data["byteRateLimit"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> FileSourceSettings:
         import capo_mediaconvert.types.file_source_convert608_to708
 
         out["convert608_to708"] = (
-            capo_mediaconvert.types.file_source_convert608_to708.deserialize_json(
+            capo_mediaconvert.types.file_source_convert608_to708._deserialize_json(
                 data["convert608To708"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> FileSourceSettings:
         import capo_mediaconvert.types.caption_source_convert_paint_on_to_pop_on
 
         out["convert_paint_to_pop"] = (
-            capo_mediaconvert.types.caption_source_convert_paint_on_to_pop_on.deserialize_json(
+            capo_mediaconvert.types.caption_source_convert_paint_on_to_pop_on._deserialize_json(
                 data["convertPaintToPop"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> FileSourceSettings:
         import capo_mediaconvert.types.caption_source_framerate
 
         out["framerate"] = (
-            capo_mediaconvert.types.caption_source_framerate.deserialize_json(
+            capo_mediaconvert.types.caption_source_framerate._deserialize_json(
                 data["framerate"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> FileSourceSettings:
         import capo_mediaconvert.types.file_source_time_delta_units
 
         out["time_delta_units"] = (
-            capo_mediaconvert.types.file_source_time_delta_units.deserialize_json(
+            capo_mediaconvert.types.file_source_time_delta_units._deserialize_json(
                 data["timeDeltaUnits"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> FileSourceSettings:
         import capo_mediaconvert.types.caption_source_upconvert_stl_to_teletext
 
         out["upconvert_stl_to_teletext"] = (
-            capo_mediaconvert.types.caption_source_upconvert_stl_to_teletext.deserialize_json(
+            capo_mediaconvert.types.caption_source_upconvert_stl_to_teletext._deserialize_json(
                 data["upconvertSTLToTeletext"]
             )
         )

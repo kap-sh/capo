@@ -31,7 +31,7 @@ class ActionInvocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionInvocation:
+def _deserialize_json(data: dict) -> ActionInvocation:
     out: ActionInvocation = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionIdentifier") is not None:
         out["extension_identifier"] = data["ExtensionIdentifier"]

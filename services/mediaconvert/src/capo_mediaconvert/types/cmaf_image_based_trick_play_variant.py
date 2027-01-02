@@ -41,13 +41,13 @@ class CmafImageBasedTrickPlayVariant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafImageBasedTrickPlayVariant) -> dict:
+def _serialize_json(value: CmafImageBasedTrickPlayVariant) -> dict:
     out: dict = {}
     if "interval_cadence" in value:
         import capo_mediaconvert.types.cmaf_interval_cadence
 
         out["intervalCadence"] = (
-            capo_mediaconvert.types.cmaf_interval_cadence.serialize_json(
+            capo_mediaconvert.types.cmaf_interval_cadence._serialize_json(
                 value["interval_cadence"]
             )
         )
@@ -72,13 +72,13 @@ def serialize_json(value: CmafImageBasedTrickPlayVariant) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CmafImageBasedTrickPlayVariant:
+def _deserialize_json(data: dict) -> CmafImageBasedTrickPlayVariant:
     out: CmafImageBasedTrickPlayVariant = {}  # type: ignore[typeddict-item]
     if data.get("intervalCadence") is not None:
         import capo_mediaconvert.types.cmaf_interval_cadence
 
         out["interval_cadence"] = (
-            capo_mediaconvert.types.cmaf_interval_cadence.deserialize_json(
+            capo_mediaconvert.types.cmaf_interval_cadence._deserialize_json(
                 data["intervalCadence"]
             )
         )

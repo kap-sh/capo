@@ -13,7 +13,7 @@ class DeleteGatewayOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteGatewayOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteGatewayOutput:
     out: DeleteGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]

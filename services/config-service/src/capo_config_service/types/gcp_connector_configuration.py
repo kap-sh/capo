@@ -24,7 +24,7 @@ class GcpConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GcpConnectorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GcpConnectorConfiguration) -> dict:
     out: dict = {}
     if "gcp_organization_id" in value:
         out["gcpOrganizationId"] = value["gcp_organization_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: GcpConnectorConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GcpConnectorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GcpConnectorConfiguration:
     out: GcpConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("gcpOrganizationId") is not None:
         out["gcp_organization_id"] = data["gcpOrganizationId"]

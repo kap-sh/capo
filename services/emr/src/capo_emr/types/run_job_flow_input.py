@@ -129,7 +129,7 @@ class RunJobFlowInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
+def _serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -147,14 +147,14 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.job_flow_instances_config
 
         out["Instances"] = (
-            capo_emr.types.job_flow_instances_config.serialize_aws_json_1_1(
+            capo_emr.types.job_flow_instances_config._serialize_aws_json_1_1(
                 value["instances"]
             )
         )
     if "steps" in value:
         import capo_emr.types.step_config_list
 
-        out["Steps"] = capo_emr.types.step_config_list.serialize_aws_json_1_1(
+        out["Steps"] = capo_emr.types.step_config_list._serialize_aws_json_1_1(
             value["steps"]
         )
     if "step_execution_role_arn" in value:
@@ -163,7 +163,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.bootstrap_action_config_list
 
         out["BootstrapActions"] = (
-            capo_emr.types.bootstrap_action_config_list.serialize_aws_json_1_1(
+            capo_emr.types.bootstrap_action_config_list._serialize_aws_json_1_1(
                 value["bootstrap_actions"]
             )
         )
@@ -171,7 +171,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.supported_products_list
 
         out["SupportedProducts"] = (
-            capo_emr.types.supported_products_list.serialize_aws_json_1_1(
+            capo_emr.types.supported_products_list._serialize_aws_json_1_1(
                 value["supported_products"]
             )
         )
@@ -179,21 +179,21 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.new_supported_products_list
 
         out["NewSupportedProducts"] = (
-            capo_emr.types.new_supported_products_list.serialize_aws_json_1_1(
+            capo_emr.types.new_supported_products_list._serialize_aws_json_1_1(
                 value["new_supported_products"]
             )
         )
     if "applications" in value:
         import capo_emr.types.application_list
 
-        out["Applications"] = capo_emr.types.application_list.serialize_aws_json_1_1(
+        out["Applications"] = capo_emr.types.application_list._serialize_aws_json_1_1(
             value["applications"]
         )
     if "configurations" in value:
         import capo_emr.types.configuration_list
 
         out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["configurations"]
             )
         )
@@ -206,7 +206,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
     if "tags" in value:
         import capo_emr.types.tag_list
 
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_emr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "security_configuration" in value:
         out["SecurityConfiguration"] = value["security_configuration"]
     if "auto_scaling_role" in value:
@@ -215,7 +215,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.scale_down_behavior
 
         out["ScaleDownBehavior"] = (
-            capo_emr.types.scale_down_behavior.serialize_aws_json_1_1(
+            capo_emr.types.scale_down_behavior._serialize_aws_json_1_1(
                 value["scale_down_behavior"]
             )
         )
@@ -227,7 +227,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.repo_upgrade_on_boot
 
         out["RepoUpgradeOnBoot"] = (
-            capo_emr.types.repo_upgrade_on_boot.serialize_aws_json_1_1(
+            capo_emr.types.repo_upgrade_on_boot._serialize_aws_json_1_1(
                 value["repo_upgrade_on_boot"]
             )
         )
@@ -235,7 +235,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.kerberos_attributes
 
         out["KerberosAttributes"] = (
-            capo_emr.types.kerberos_attributes.serialize_aws_json_1_1(
+            capo_emr.types.kerberos_attributes._serialize_aws_json_1_1(
                 value["kerberos_attributes"]
             )
         )
@@ -245,7 +245,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.managed_scaling_policy
 
         out["ManagedScalingPolicy"] = (
-            capo_emr.types.managed_scaling_policy.serialize_aws_json_1_1(
+            capo_emr.types.managed_scaling_policy._serialize_aws_json_1_1(
                 value["managed_scaling_policy"]
             )
         )
@@ -253,7 +253,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.placement_group_config_list
 
         out["PlacementGroupConfigs"] = (
-            capo_emr.types.placement_group_config_list.serialize_aws_json_1_1(
+            capo_emr.types.placement_group_config_list._serialize_aws_json_1_1(
                 value["placement_group_configs"]
             )
         )
@@ -261,7 +261,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.auto_termination_policy
 
         out["AutoTerminationPolicy"] = (
-            capo_emr.types.auto_termination_policy.serialize_aws_json_1_1(
+            capo_emr.types.auto_termination_policy._serialize_aws_json_1_1(
                 value["auto_termination_policy"]
             )
         )
@@ -277,7 +277,7 @@ def serialize_aws_json_1_1(value: RunJobFlowInput) -> dict:
         import capo_emr.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_emr.types.monitoring_configuration.serialize_aws_json_1_1(
+            capo_emr.types.monitoring_configuration._serialize_aws_json_1_1(
                 value["monitoring_configuration"]
             )
         )

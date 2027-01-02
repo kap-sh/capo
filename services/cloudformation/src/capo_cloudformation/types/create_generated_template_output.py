@@ -18,7 +18,7 @@ class CreateGeneratedTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateGeneratedTemplateOutput:
+def _deserialize_query(el: Element) -> CreateGeneratedTemplateOutput:
     out: CreateGeneratedTemplateOutput = {}  # type: ignore[typeddict-item]
     child_generated_template_id = el.find("GeneratedTemplateId")
     if child_generated_template_id is not None:

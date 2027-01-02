@@ -45,7 +45,7 @@ class Recommender(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Recommender:
+def _deserialize_aws_json_1_1(data: dict) -> Recommender:
     out: Recommender = {}  # type: ignore[typeddict-item]
     if data.get("recommenderArn") is not None:
         out["recommender_arn"] = data["recommenderArn"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recommender:
         import capo_personalize.types.recommender_config
 
         out["recommender_config"] = (
-            capo_personalize.types.recommender_config.deserialize_aws_json_1_1(
+            capo_personalize.types.recommender_config._deserialize_aws_json_1_1(
                 data["recommenderConfig"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recommender:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recommender:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -87,14 +87,14 @@ def deserialize_aws_json_1_1(data: dict) -> Recommender:
         import capo_personalize.types.recommender_update_summary
 
         out["latest_recommender_update"] = (
-            capo_personalize.types.recommender_update_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.recommender_update_summary._deserialize_aws_json_1_1(
                 data["latestRecommenderUpdate"]
             )
         )
     if data.get("modelMetrics") is not None:
         import capo_personalize.types.metrics
 
-        out["model_metrics"] = capo_personalize.types.metrics.deserialize_aws_json_1_1(
+        out["model_metrics"] = capo_personalize.types.metrics._deserialize_aws_json_1_1(
             data["modelMetrics"]
         )
     return out

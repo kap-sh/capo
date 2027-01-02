@@ -19,7 +19,9 @@ class CreateCertificateAuthorityAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCertificateAuthorityAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: CreateCertificateAuthorityAssociationRequest,
+) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["AssociatedResourceArn"] = value["associated_resource_arn"]
@@ -27,7 +29,7 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityAssociationRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCertificateAuthorityAssociationRequest) -> dict:
+def _serialize_cbor(value: CreateCertificateAuthorityAssociationRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["AssociatedResourceArn"] = value["associated_resource_arn"]

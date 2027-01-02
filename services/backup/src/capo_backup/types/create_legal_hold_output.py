@@ -32,14 +32,14 @@ class CreateLegalHoldOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLegalHoldOutput:
+def _deserialize_json(data: dict) -> CreateLegalHoldOutput:
     out: CreateLegalHoldOutput = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
     if data.get("Status") is not None:
         import capo_backup.types.legal_hold_status
 
-        out["status"] = capo_backup.types.legal_hold_status.deserialize_json(
+        out["status"] = capo_backup.types.legal_hold_status._deserialize_json(
             data["Status"]
         )
     if data.get("Description") is not None:
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> CreateLegalHoldOutput:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("RecoveryPointSelection") is not None:
         import capo_backup.types.recovery_point_selection
 
         out["recovery_point_selection"] = (
-            capo_backup.types.recovery_point_selection.deserialize_json(
+            capo_backup.types.recovery_point_selection._deserialize_json(
                 data["RecoveryPointSelection"]
             )
         )

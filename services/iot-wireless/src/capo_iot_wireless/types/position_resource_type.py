@@ -9,9 +9,9 @@ PositionResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PositionResourceType) -> str:
+def _serialize_json(value: PositionResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PositionResourceType:
+def _deserialize_json(data: str) -> PositionResourceType:
     return cast(PositionResourceType, data)

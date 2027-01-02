@@ -14,11 +14,11 @@ class QuickManagedAuthCodeQuickAuthenticationConfigInput(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickManagedAuthCodeQuickAuthenticationConfigInput) -> dict:
+def _serialize_json(value: QuickManagedAuthCodeQuickAuthenticationConfigInput) -> dict:
     out: dict = {}
     import capo_quicksight.types.redirect_uri_list
 
-    out["RedirectUris"] = capo_quicksight.types.redirect_uri_list.serialize_json(
+    out["RedirectUris"] = capo_quicksight.types.redirect_uri_list._serialize_json(
         value["redirect_uris"]
     )
     return out

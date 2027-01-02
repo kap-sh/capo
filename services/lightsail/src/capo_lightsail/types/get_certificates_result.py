@@ -19,13 +19,13 @@ class GetCertificatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCertificatesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetCertificatesResult:
     out: GetCertificatesResult = {}  # type: ignore[typeddict-item]
     if data.get("certificates") is not None:
         import capo_lightsail.types.certificate_summary_list
 
         out["certificates"] = (
-            capo_lightsail.types.certificate_summary_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.certificate_summary_list._deserialize_aws_json_1_1(
                 data["certificates"]
             )
         )

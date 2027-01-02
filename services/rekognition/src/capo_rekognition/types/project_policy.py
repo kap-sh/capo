@@ -34,7 +34,7 @@ class ProjectPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProjectPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectPolicy:
     out: ProjectPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectPolicy:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectPolicy:
         import capo_rekognition.types.date_time
 
         out["last_updated_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedTimestamp"]
             )
         )

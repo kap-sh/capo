@@ -20,7 +20,7 @@ class TrinoParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrinoParameters) -> dict:
+def _serialize_json(value: TrinoParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_json(value: TrinoParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrinoParameters:
+def _deserialize_json(data: dict) -> TrinoParameters:
     out: TrinoParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

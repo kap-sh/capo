@@ -11,12 +11,12 @@ SchemaConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SchemaConfigurationList:
+def _deserialize_json(data: list) -> SchemaConfigurationList:
     import capo_cleanrooms.types.schema_configuration
 
     out: SchemaConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.schema_configuration.deserialize_json(item))
+        out.append(capo_cleanrooms.types.schema_configuration._deserialize_json(item))
     return out

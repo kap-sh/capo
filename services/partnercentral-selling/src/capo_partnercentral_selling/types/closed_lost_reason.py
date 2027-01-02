@@ -27,9 +27,9 @@ ClosedLostReason: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClosedLostReason) -> str:
+def _serialize_aws_json_1_0(value: ClosedLostReason) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ClosedLostReason:
+def _deserialize_aws_json_1_0(data: str) -> ClosedLostReason:
     return cast(ClosedLostReason, data)

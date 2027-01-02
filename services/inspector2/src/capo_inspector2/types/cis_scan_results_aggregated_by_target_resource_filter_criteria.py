@@ -56,7 +56,7 @@ class CisScanResultsAggregatedByTargetResourceFilterCriteria(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: CisScanResultsAggregatedByTargetResourceFilterCriteria,
 ) -> dict:
     out: dict = {}
@@ -64,7 +64,7 @@ def serialize_json(
         import capo_inspector2.types.account_id_filter_list
 
         out["accountIdFilters"] = (
-            capo_inspector2.types.account_id_filter_list.serialize_json(
+            capo_inspector2.types.account_id_filter_list._serialize_json(
                 value["account_id_filters"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(
         import capo_inspector2.types.cis_result_status_filter_list
 
         out["statusFilters"] = (
-            capo_inspector2.types.cis_result_status_filter_list.serialize_json(
+            capo_inspector2.types.cis_result_status_filter_list._serialize_json(
                 value["status_filters"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(
         import capo_inspector2.types.check_id_filter_list
 
         out["checkIdFilters"] = (
-            capo_inspector2.types.check_id_filter_list.serialize_json(
+            capo_inspector2.types.check_id_filter_list._serialize_json(
                 value["check_id_filters"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(
         import capo_inspector2.types.resource_id_filter_list
 
         out["targetResourceIdFilters"] = (
-            capo_inspector2.types.resource_id_filter_list.serialize_json(
+            capo_inspector2.types.resource_id_filter_list._serialize_json(
                 value["target_resource_id_filters"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(
         import capo_inspector2.types.resource_tag_filter_list
 
         out["targetResourceTagFilters"] = (
-            capo_inspector2.types.resource_tag_filter_list.serialize_json(
+            capo_inspector2.types.resource_tag_filter_list._serialize_json(
                 value["target_resource_tag_filters"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(
         import capo_inspector2.types.platform_filter_list
 
         out["platformFilters"] = (
-            capo_inspector2.types.platform_filter_list.serialize_json(
+            capo_inspector2.types.platform_filter_list._serialize_json(
                 value["platform_filters"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(
         import capo_inspector2.types.target_status_filter_list
 
         out["targetStatusFilters"] = (
-            capo_inspector2.types.target_status_filter_list.serialize_json(
+            capo_inspector2.types.target_status_filter_list._serialize_json(
                 value["target_status_filters"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(
         import capo_inspector2.types.target_status_reason_filter_list
 
         out["targetStatusReasonFilters"] = (
-            capo_inspector2.types.target_status_reason_filter_list.serialize_json(
+            capo_inspector2.types.target_status_reason_filter_list._serialize_json(
                 value["target_status_reason_filters"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(
         import capo_inspector2.types.cis_number_filter_list
 
         out["failedChecksFilters"] = (
-            capo_inspector2.types.cis_number_filter_list.serialize_json(
+            capo_inspector2.types.cis_number_filter_list._serialize_json(
                 value["failed_checks_filters"]
             )
         )

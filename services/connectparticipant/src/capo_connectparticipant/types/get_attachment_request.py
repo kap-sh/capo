@@ -27,7 +27,7 @@ class GetAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAttachmentRequest) -> dict:
+def _serialize_json(value: GetAttachmentRequest) -> dict:
     out: dict = {}
     out["AttachmentId"] = value["attachment_id"]
     if "url_expiry_in_seconds" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: GetAttachmentRequest) -> dict:
         import capo_connectparticipant.types.content_disposition
 
         out["UrlContentDisposition"] = (
-            capo_connectparticipant.types.content_disposition.serialize_json(
+            capo_connectparticipant.types.content_disposition._serialize_json(
                 value["url_content_disposition"]
             )
         )

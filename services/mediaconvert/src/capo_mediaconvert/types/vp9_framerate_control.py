@@ -10,9 +10,9 @@ Vp9FramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vp9FramerateControl) -> str:
+def _serialize_json(value: Vp9FramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vp9FramerateControl:
+def _deserialize_json(data: str) -> Vp9FramerateControl:
     return cast(Vp9FramerateControl, data)

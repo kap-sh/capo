@@ -69,7 +69,7 @@ class Fleet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Fleet:
+def _deserialize_aws_json_1_1(data: dict) -> Fleet:
     out: Fleet = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -80,19 +80,19 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("lastModified") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["lastModified"]
         )
     if data.get("status") is not None:
         import capo_codebuild.types.fleet_status
 
-        out["status"] = capo_codebuild.types.fleet_status.deserialize_aws_json_1_1(
+        out["status"] = capo_codebuild.types.fleet_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("baseCapacity") is not None:
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_codebuild.types.environment_type
 
         out["environment_type"] = (
-            capo_codebuild.types.environment_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.environment_type._deserialize_aws_json_1_1(
                 data["environmentType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_codebuild.types.compute_type
 
         out["compute_type"] = (
-            capo_codebuild.types.compute_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.compute_type._deserialize_aws_json_1_1(
                 data["computeType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_codebuild.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_codebuild.types.compute_configuration.deserialize_aws_json_1_1(
+            capo_codebuild.types.compute_configuration._deserialize_aws_json_1_1(
                 data["computeConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_codebuild.types.scaling_configuration_output
 
         out["scaling_configuration"] = (
-            capo_codebuild.types.scaling_configuration_output.deserialize_aws_json_1_1(
+            capo_codebuild.types.scaling_configuration_output._deserialize_aws_json_1_1(
                 data["scalingConfiguration"]
             )
         )
@@ -133,21 +133,21 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_codebuild.types.fleet_overflow_behavior
 
         out["overflow_behavior"] = (
-            capo_codebuild.types.fleet_overflow_behavior.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleet_overflow_behavior._deserialize_aws_json_1_1(
                 data["overflowBehavior"]
             )
         )
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("proxyConfiguration") is not None:
         import capo_codebuild.types.proxy_configuration
 
         out["proxy_configuration"] = (
-            capo_codebuild.types.proxy_configuration.deserialize_aws_json_1_1(
+            capo_codebuild.types.proxy_configuration._deserialize_aws_json_1_1(
                 data["proxyConfiguration"]
             )
         )
@@ -158,14 +158,14 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
     if data.get("tags") is not None:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Fleet:
+def _deserialize_cbor(data: dict) -> Fleet:
     out: Fleet = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -176,19 +176,19 @@ def deserialize_cbor(data: dict) -> Fleet:
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("lastModified") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["last_modified"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["lastModified"]
         )
     if data.get("status") is not None:
         import capo_codebuild.types.fleet_status
 
-        out["status"] = capo_codebuild.types.fleet_status.deserialize_cbor(
+        out["status"] = capo_codebuild.types.fleet_status._deserialize_cbor(
             data["status"]
         )
     if data.get("baseCapacity") is not None:
@@ -197,21 +197,21 @@ def deserialize_cbor(data: dict) -> Fleet:
         import capo_codebuild.types.environment_type
 
         out["environment_type"] = (
-            capo_codebuild.types.environment_type.deserialize_cbor(
+            capo_codebuild.types.environment_type._deserialize_cbor(
                 data["environmentType"]
             )
         )
     if data.get("computeType") is not None:
         import capo_codebuild.types.compute_type
 
-        out["compute_type"] = capo_codebuild.types.compute_type.deserialize_cbor(
+        out["compute_type"] = capo_codebuild.types.compute_type._deserialize_cbor(
             data["computeType"]
         )
     if data.get("computeConfiguration") is not None:
         import capo_codebuild.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_codebuild.types.compute_configuration.deserialize_cbor(
+            capo_codebuild.types.compute_configuration._deserialize_cbor(
                 data["computeConfiguration"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_cbor(data: dict) -> Fleet:
         import capo_codebuild.types.scaling_configuration_output
 
         out["scaling_configuration"] = (
-            capo_codebuild.types.scaling_configuration_output.deserialize_cbor(
+            capo_codebuild.types.scaling_configuration_output._deserialize_cbor(
                 data["scalingConfiguration"]
             )
         )
@@ -227,21 +227,21 @@ def deserialize_cbor(data: dict) -> Fleet:
         import capo_codebuild.types.fleet_overflow_behavior
 
         out["overflow_behavior"] = (
-            capo_codebuild.types.fleet_overflow_behavior.deserialize_cbor(
+            capo_codebuild.types.fleet_overflow_behavior._deserialize_cbor(
                 data["overflowBehavior"]
             )
         )
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_cbor(
             data["vpcConfig"]
         )
     if data.get("proxyConfiguration") is not None:
         import capo_codebuild.types.proxy_configuration
 
         out["proxy_configuration"] = (
-            capo_codebuild.types.proxy_configuration.deserialize_cbor(
+            capo_codebuild.types.proxy_configuration._deserialize_cbor(
                 data["proxyConfiguration"]
             )
         )
@@ -252,5 +252,5 @@ def deserialize_cbor(data: dict) -> Fleet:
     if data.get("tags") is not None:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._deserialize_cbor(data["tags"])
     return out

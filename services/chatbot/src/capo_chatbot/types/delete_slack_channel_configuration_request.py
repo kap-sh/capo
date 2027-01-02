@@ -16,7 +16,7 @@ class DeleteSlackChannelConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSlackChannelConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteSlackChannelConfigurationRequest) -> dict:
     out: dict = {}
     out["ChatConfigurationArn"] = value["chat_configuration_arn"]
     return out

@@ -11,9 +11,9 @@ ServerProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerProtocol) -> str:
+def _serialize_json(value: ServerProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServerProtocol:
+def _deserialize_json(data: str) -> ServerProtocol:
     return cast(ServerProtocol, data)

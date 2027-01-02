@@ -19,13 +19,13 @@ class Options(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Options) -> dict:
+def _serialize_aws_json_1_1(value: Options) -> dict:
     out: dict = {}
     if "activation_override_behavior" in value:
         import capo_license_manager.types.activation_override_behavior
 
         out["ActivationOverrideBehavior"] = (
-            capo_license_manager.types.activation_override_behavior.serialize_aws_json_1_1(
+            capo_license_manager.types.activation_override_behavior._serialize_aws_json_1_1(
                 value["activation_override_behavior"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: Options) -> dict:
         import capo_license_manager.types.grant_status
 
         out["DesiredStatus"] = (
-            capo_license_manager.types.grant_status.serialize_aws_json_1_1(
+            capo_license_manager.types.grant_status._serialize_aws_json_1_1(
                 value["desired_status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Options:
+def _deserialize_aws_json_1_1(data: dict) -> Options:
     out: Options = {}  # type: ignore[typeddict-item]
     if data.get("ActivationOverrideBehavior") is not None:
         import capo_license_manager.types.activation_override_behavior
 
         out["activation_override_behavior"] = (
-            capo_license_manager.types.activation_override_behavior.deserialize_aws_json_1_1(
+            capo_license_manager.types.activation_override_behavior._deserialize_aws_json_1_1(
                 data["ActivationOverrideBehavior"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Options:
         import capo_license_manager.types.grant_status
 
         out["desired_status"] = (
-            capo_license_manager.types.grant_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.grant_status._deserialize_aws_json_1_1(
                 data["DesiredStatus"]
             )
         )

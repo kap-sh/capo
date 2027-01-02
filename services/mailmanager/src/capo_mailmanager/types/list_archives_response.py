@@ -17,13 +17,15 @@ class ListArchivesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListArchivesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListArchivesResponse:
     out: ListArchivesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Archives") is not None:
         import capo_mailmanager.types.archives_list
 
-        out["archives"] = capo_mailmanager.types.archives_list.deserialize_aws_json_1_0(
-            data["Archives"]
+        out["archives"] = (
+            capo_mailmanager.types.archives_list._deserialize_aws_json_1_0(
+                data["Archives"]
+            )
         )
     else:
         out["archives"] = []
@@ -33,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListArchivesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListArchivesResponse:
+def _deserialize_cbor(data: dict) -> ListArchivesResponse:
     out: ListArchivesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Archives") is not None:
         import capo_mailmanager.types.archives_list
 
-        out["archives"] = capo_mailmanager.types.archives_list.deserialize_cbor(
+        out["archives"] = capo_mailmanager.types.archives_list._deserialize_cbor(
             data["Archives"]
         )
     else:

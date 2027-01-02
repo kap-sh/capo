@@ -43,13 +43,13 @@ class SolutionContentRecommendations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SolutionContentRecommendations:
+def _deserialize_json(data: dict) -> SolutionContentRecommendations:
     out: SolutionContentRecommendations = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["title"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["Title"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["short_description"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["ShortDescription"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["long_description"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["LongDescription"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["integration_details"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["IntegrationDetails"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["additional_resources"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["AdditionalResources"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["use_cases"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["UseCases"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["case_studies"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["CaseStudies"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> SolutionContentRecommendations:
         import capo_marketplace_catalog.types.citation_list
 
         out["citations"] = (
-            capo_marketplace_catalog.types.citation_list.deserialize_json(
+            capo_marketplace_catalog.types.citation_list._deserialize_json(
                 data["Citations"]
             )
         )

@@ -30,7 +30,7 @@ class StatusCodes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StatusCodes:
+def _deserialize_query(el: Element) -> StatusCodes:
     out: StatusCodes = {}  # type: ignore[typeddict-item]
     child_status2xx = el.find("Status2xx")
     if child_status2xx is not None:

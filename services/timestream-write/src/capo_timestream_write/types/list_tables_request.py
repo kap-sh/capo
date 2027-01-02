@@ -22,7 +22,7 @@ class ListTablesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTablesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListTablesRequest) -> dict:
     out: dict = {}
     if "database_name" in value:
         out["DatabaseName"] = value["database_name"]

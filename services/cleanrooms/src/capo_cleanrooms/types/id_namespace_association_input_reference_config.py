@@ -16,14 +16,14 @@ class IdNamespaceAssociationInputReferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceAssociationInputReferenceConfig) -> dict:
+def _serialize_json(value: IdNamespaceAssociationInputReferenceConfig) -> dict:
     out: dict = {}
     out["inputReferenceArn"] = value["input_reference_arn"]
     out["manageResourcePolicies"] = value["manage_resource_policies"]
     return out
 
 
-def deserialize_json(data: dict) -> IdNamespaceAssociationInputReferenceConfig:
+def _deserialize_json(data: dict) -> IdNamespaceAssociationInputReferenceConfig:
     out: IdNamespaceAssociationInputReferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("inputReferenceArn") is not None:
         out["input_reference_arn"] = data["inputReferenceArn"]

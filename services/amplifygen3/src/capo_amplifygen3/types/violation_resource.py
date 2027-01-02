@@ -14,7 +14,7 @@ class ViolationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ViolationResource:
+def _deserialize_json(data: dict) -> ViolationResource:
     out: ViolationResource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

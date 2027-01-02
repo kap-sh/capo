@@ -19,13 +19,13 @@ class DescribeSlackWorkspacesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSlackWorkspacesResult:
+def _deserialize_json(data: dict) -> DescribeSlackWorkspacesResult:
     out: DescribeSlackWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("SlackWorkspaces") is not None:
         import capo_chatbot.types.slack_workspaces_list
 
         out["slack_workspaces"] = (
-            capo_chatbot.types.slack_workspaces_list.deserialize_json(
+            capo_chatbot.types.slack_workspaces_list._deserialize_json(
                 data["SlackWorkspaces"]
             )
         )

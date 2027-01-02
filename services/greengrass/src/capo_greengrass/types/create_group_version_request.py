@@ -42,7 +42,7 @@ class CreateGroupVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupVersionRequest) -> dict:
+def _serialize_json(value: CreateGroupVersionRequest) -> dict:
     out: dict = {}
     if "connector_definition_version_arn" in value:
         out["ConnectorDefinitionVersionArn"] = value["connector_definition_version_arn"]

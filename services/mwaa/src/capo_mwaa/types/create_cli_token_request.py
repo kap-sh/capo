@@ -14,6 +14,6 @@ class CreateCliTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCliTokenRequest) -> dict:
+def _serialize_json(value: CreateCliTokenRequest) -> dict:
     out: dict = {}
     return out

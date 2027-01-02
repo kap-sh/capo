@@ -22,35 +22,35 @@ class StatefulRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StatefulRule) -> dict:
+def _serialize_aws_json_1_0(value: StatefulRule) -> dict:
     out: dict = {}
     import capo_network_firewall.types.stateful_action
 
-    out["Action"] = capo_network_firewall.types.stateful_action.serialize_aws_json_1_0(
+    out["Action"] = capo_network_firewall.types.stateful_action._serialize_aws_json_1_0(
         value["action"]
     )
     import capo_network_firewall.types.header
 
-    out["Header"] = capo_network_firewall.types.header.serialize_aws_json_1_0(
+    out["Header"] = capo_network_firewall.types.header._serialize_aws_json_1_0(
         value["header"]
     )
     import capo_network_firewall.types.rule_options
 
     out["RuleOptions"] = (
-        capo_network_firewall.types.rule_options.serialize_aws_json_1_0(
+        capo_network_firewall.types.rule_options._serialize_aws_json_1_0(
             value["rule_options"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StatefulRule:
+def _deserialize_aws_json_1_0(data: dict) -> StatefulRule:
     out: StatefulRule = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_network_firewall.types.stateful_action
 
         out["action"] = (
-            capo_network_firewall.types.stateful_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_action._deserialize_aws_json_1_0(
                 data["Action"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulRule:
     if data.get("Header") is not None:
         import capo_network_firewall.types.header
 
-        out["header"] = capo_network_firewall.types.header.deserialize_aws_json_1_0(
+        out["header"] = capo_network_firewall.types.header._deserialize_aws_json_1_0(
             data["Header"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulRule:
         import capo_network_firewall.types.rule_options
 
         out["rule_options"] = (
-            capo_network_firewall.types.rule_options.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_options._deserialize_aws_json_1_0(
                 data["RuleOptions"]
             )
         )
@@ -82,30 +82,30 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatefulRule) -> dict:
+def _serialize_cbor(value: StatefulRule) -> dict:
     out: dict = {}
     import capo_network_firewall.types.stateful_action
 
-    out["Action"] = capo_network_firewall.types.stateful_action.serialize_cbor(
+    out["Action"] = capo_network_firewall.types.stateful_action._serialize_cbor(
         value["action"]
     )
     import capo_network_firewall.types.header
 
-    out["Header"] = capo_network_firewall.types.header.serialize_cbor(value["header"])
+    out["Header"] = capo_network_firewall.types.header._serialize_cbor(value["header"])
     import capo_network_firewall.types.rule_options
 
-    out["RuleOptions"] = capo_network_firewall.types.rule_options.serialize_cbor(
+    out["RuleOptions"] = capo_network_firewall.types.rule_options._serialize_cbor(
         value["rule_options"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> StatefulRule:
+def _deserialize_cbor(data: dict) -> StatefulRule:
     out: StatefulRule = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_network_firewall.types.stateful_action
 
-        out["action"] = capo_network_firewall.types.stateful_action.deserialize_cbor(
+        out["action"] = capo_network_firewall.types.stateful_action._deserialize_cbor(
             data["Action"]
         )
     else:
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> StatefulRule:
     if data.get("Header") is not None:
         import capo_network_firewall.types.header
 
-        out["header"] = capo_network_firewall.types.header.deserialize_cbor(
+        out["header"] = capo_network_firewall.types.header._deserialize_cbor(
             data["Header"]
         )
     else:
@@ -125,8 +125,10 @@ def deserialize_cbor(data: dict) -> StatefulRule:
     if data.get("RuleOptions") is not None:
         import capo_network_firewall.types.rule_options
 
-        out["rule_options"] = capo_network_firewall.types.rule_options.deserialize_cbor(
-            data["RuleOptions"]
+        out["rule_options"] = (
+            capo_network_firewall.types.rule_options._deserialize_cbor(
+                data["RuleOptions"]
+            )
         )
     else:
         out["rule_options"] = []

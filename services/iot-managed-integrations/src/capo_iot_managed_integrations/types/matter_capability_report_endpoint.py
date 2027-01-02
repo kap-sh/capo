@@ -35,20 +35,20 @@ class MatterCapabilityReportEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCapabilityReportEndpoint) -> dict:
+def _serialize_json(value: MatterCapabilityReportEndpoint) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_iot_managed_integrations.types.device_types
 
     out["deviceTypes"] = (
-        capo_iot_managed_integrations.types.device_types.serialize_json(
+        capo_iot_managed_integrations.types.device_types._serialize_json(
             value["device_types"]
         )
     )
     import capo_iot_managed_integrations.types.matter_capability_report_clusters
 
     out["clusters"] = (
-        capo_iot_managed_integrations.types.matter_capability_report_clusters.serialize_json(
+        capo_iot_managed_integrations.types.matter_capability_report_clusters._serialize_json(
             value["clusters"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_json(value: MatterCapabilityReportEndpoint) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_endpoint_parts
 
         out["parts"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_endpoint_parts.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_endpoint_parts._serialize_json(
                 value["parts"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: MatterCapabilityReportEndpoint) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_endpoint_semantic_tags
 
         out["semanticTags"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_endpoint_semantic_tags.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_endpoint_semantic_tags._serialize_json(
                 value["semantic_tags"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: MatterCapabilityReportEndpoint) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_endpoint_client_clusters
 
         out["clientClusters"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_endpoint_client_clusters.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_endpoint_client_clusters._serialize_json(
                 value["client_clusters"]
             )
         )

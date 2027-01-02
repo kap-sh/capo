@@ -20,6 +20,6 @@ class ListKxScalingGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKxScalingGroupsRequest) -> dict:
+def _serialize_json(value: ListKxScalingGroupsRequest) -> dict:
     out: dict = {}
     return out

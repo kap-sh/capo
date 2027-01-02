@@ -32,7 +32,7 @@ class UpdateQuotaShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuotaShareRequest) -> dict:
+def _serialize_json(value: UpdateQuotaShareRequest) -> dict:
     out: dict = {}
     if "quota_share_arn" in value:
         out["quotaShareArn"] = value["quota_share_arn"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateQuotaShareRequest) -> dict:
         import capo_batch.types.quota_share_capacity_limits
 
         out["capacityLimits"] = (
-            capo_batch.types.quota_share_capacity_limits.serialize_json(
+            capo_batch.types.quota_share_capacity_limits._serialize_json(
                 value["capacity_limits"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateQuotaShareRequest) -> dict:
         import capo_batch.types.quota_share_resource_sharing_configuration
 
         out["resourceSharingConfiguration"] = (
-            capo_batch.types.quota_share_resource_sharing_configuration.serialize_json(
+            capo_batch.types.quota_share_resource_sharing_configuration._serialize_json(
                 value["resource_sharing_configuration"]
             )
         )
@@ -56,12 +56,14 @@ def serialize_json(value: UpdateQuotaShareRequest) -> dict:
         import capo_batch.types.quota_share_preemption_configuration
 
         out["preemptionConfiguration"] = (
-            capo_batch.types.quota_share_preemption_configuration.serialize_json(
+            capo_batch.types.quota_share_preemption_configuration._serialize_json(
                 value["preemption_configuration"]
             )
         )
     if "state" in value:
         import capo_batch.types.quota_share_state
 
-        out["state"] = capo_batch.types.quota_share_state.serialize_json(value["state"])
+        out["state"] = capo_batch.types.quota_share_state._serialize_json(
+            value["state"]
+        )
     return out

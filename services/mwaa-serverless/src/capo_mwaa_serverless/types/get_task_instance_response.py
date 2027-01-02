@@ -56,7 +56,7 @@ class GetTaskInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
     out: GetTaskInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
         import capo_mwaa_serverless.types.task_instance_status
 
         out["status"] = (
-            capo_mwaa_serverless.types.task_instance_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.task_instance_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["modified_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["ended_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["EndedAt"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["started_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
     if data.get("Xcom") is not None:
         import capo_mwaa_serverless.types.generic_map
 
-        out["xcom"] = capo_mwaa_serverless.types.generic_map.deserialize_aws_json_1_0(
+        out["xcom"] = capo_mwaa_serverless.types.generic_map._deserialize_aws_json_1_0(
             data["Xcom"]
         )
     return out

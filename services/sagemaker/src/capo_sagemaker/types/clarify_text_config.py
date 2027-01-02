@@ -21,13 +21,13 @@ class ClarifyTextConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyTextConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClarifyTextConfig) -> dict:
     out: dict = {}
     if "language" in value:
         import capo_sagemaker.types.clarify_text_language
 
         out["Language"] = (
-            capo_sagemaker.types.clarify_text_language.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_text_language._serialize_aws_json_1_1(
                 value["language"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ClarifyTextConfig) -> dict:
         import capo_sagemaker.types.clarify_text_granularity
 
         out["Granularity"] = (
-            capo_sagemaker.types.clarify_text_granularity.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_text_granularity._serialize_aws_json_1_1(
                 value["granularity"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClarifyTextConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClarifyTextConfig:
     out: ClarifyTextConfig = {}  # type: ignore[typeddict-item]
     if data.get("Language") is not None:
         import capo_sagemaker.types.clarify_text_language
 
         out["language"] = (
-            capo_sagemaker.types.clarify_text_language.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_text_language._deserialize_aws_json_1_1(
                 data["Language"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyTextConfig:
         import capo_sagemaker.types.clarify_text_granularity
 
         out["granularity"] = (
-            capo_sagemaker.types.clarify_text_granularity.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_text_granularity._deserialize_aws_json_1_1(
                 data["Granularity"]
             )
         )

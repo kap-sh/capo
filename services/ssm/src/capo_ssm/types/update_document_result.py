@@ -16,13 +16,13 @@ class UpdateDocumentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDocumentResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDocumentResult:
     out: UpdateDocumentResult = {}  # type: ignore[typeddict-item]
     if data.get("DocumentDescription") is not None:
         import capo_ssm.types.document_description
 
         out["document_description"] = (
-            capo_ssm.types.document_description.deserialize_aws_json_1_1(
+            capo_ssm.types.document_description._deserialize_aws_json_1_1(
                 data["DocumentDescription"]
             )
         )

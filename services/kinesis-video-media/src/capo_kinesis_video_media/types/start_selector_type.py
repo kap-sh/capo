@@ -13,5 +13,5 @@ StartSelectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSelectorType) -> str:
+def _serialize_json(value: StartSelectorType) -> str:
     return value

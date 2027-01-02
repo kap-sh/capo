@@ -17,7 +17,7 @@ class DeleteXssMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteXssMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteXssMatchSetRequest) -> dict:
     out: dict = {}
     out["XssMatchSetId"] = value["xss_match_set_id"]
     out["ChangeToken"] = value["change_token"]

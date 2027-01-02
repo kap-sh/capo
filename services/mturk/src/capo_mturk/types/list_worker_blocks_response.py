@@ -19,7 +19,7 @@ class ListWorkerBlocksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWorkerBlocksResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListWorkerBlocksResponse:
     out: ListWorkerBlocksResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListWorkerBlocksResponse:
         import capo_mturk.types.worker_block_list
 
         out["worker_blocks"] = (
-            capo_mturk.types.worker_block_list.deserialize_aws_json_1_1(
+            capo_mturk.types.worker_block_list._deserialize_aws_json_1_1(
                 data["WorkerBlocks"]
             )
         )

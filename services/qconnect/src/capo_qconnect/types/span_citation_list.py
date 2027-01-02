@@ -9,18 +9,18 @@ SpanCitationList: TypeAlias = list["capo_qconnect.types.span_citation.SpanCitati
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpanCitationList:
+def _deserialize_json(data: list) -> SpanCitationList:
     import capo_qconnect.types.span_citation
 
     out: SpanCitationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.span_citation.deserialize_json(item))
+        out.append(capo_qconnect.types.span_citation._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SpanCitationList) -> list[Any]:
+def _redact_sensitive(value: SpanCitationList) -> list[Any]:
     import capo_qconnect.types.span_citation
 
-    return [capo_qconnect.types.span_citation.redact_sensitive(item) for item in value]
+    return [capo_qconnect.types.span_citation._redact_sensitive(item) for item in value]

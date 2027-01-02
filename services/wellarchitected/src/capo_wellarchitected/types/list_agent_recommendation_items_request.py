@@ -27,6 +27,6 @@ class ListAgentRecommendationItemsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentRecommendationItemsRequest) -> dict:
+def _serialize_json(value: ListAgentRecommendationItemsRequest) -> dict:
     out: dict = {}
     return out

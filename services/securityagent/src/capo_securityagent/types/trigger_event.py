@@ -11,9 +11,9 @@ TriggerEvent: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerEvent) -> str:
+def _serialize_json(value: TriggerEvent) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TriggerEvent:
+def _deserialize_json(data: str) -> TriggerEvent:
     return cast(TriggerEvent, data)

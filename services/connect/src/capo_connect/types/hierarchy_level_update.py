@@ -14,7 +14,7 @@ class HierarchyLevelUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyLevelUpdate) -> dict:
+def _serialize_json(value: HierarchyLevelUpdate) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

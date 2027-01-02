@@ -11,7 +11,7 @@ SupportPermitRequests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SupportPermitRequests:
+def _deserialize_json(data: list) -> SupportPermitRequests:
     import capo_supportauthz.types.support_permit_request
 
     out: SupportPermitRequests = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SupportPermitRequests:
         if item is None:
             continue
         out.append(
-            capo_supportauthz.types.support_permit_request.deserialize_json(item)
+            capo_supportauthz.types.support_permit_request._deserialize_json(item)
         )
     return out

@@ -270,7 +270,7 @@ class AsyncTranscribeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncTranscribeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -362,7 +362,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCallAnalyticsCategory")
         )
         input_: capo_transcribe.types.create_call_analytics_category_request.CreateCallAnalyticsCategoryRequest = {
@@ -440,7 +440,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLanguageModel")
         )
         input_: capo_transcribe.types.create_language_model_request.CreateLanguageModelRequest = {
@@ -514,7 +514,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMedicalVocabulary")
         )
         input_: capo_transcribe.types.create_medical_vocabulary_request.CreateMedicalVocabularyRequest = {
@@ -595,7 +595,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVocabulary")
         )
         input_: capo_transcribe.types.create_vocabulary_request.CreateVocabularyRequest = {
@@ -683,7 +683,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVocabularyFilter")
         )
         input_: capo_transcribe.types.create_vocabulary_filter_request.CreateVocabularyFilterRequest = {
@@ -755,7 +755,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCallAnalyticsCategory")
         )
         input_: capo_transcribe.types.delete_call_analytics_category_request.DeleteCallAnalyticsCategoryRequest = {
@@ -815,7 +815,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCallAnalyticsJob")
         )
         input_: capo_transcribe.types.delete_call_analytics_job_request.DeleteCallAnalyticsJobRequest = {
@@ -873,7 +873,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLanguageModel")
         )
         input_: capo_transcribe.types.delete_language_model_request.DeleteLanguageModelRequest = {
@@ -931,7 +931,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMedicalScribeJob")
         )
         input_: capo_transcribe.types.delete_medical_scribe_job_request.DeleteMedicalScribeJobRequest = {
@@ -989,7 +989,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMedicalTranscriptionJob")
         )
         input_: capo_transcribe.types.delete_medical_transcription_job_request.DeleteMedicalTranscriptionJobRequest = {
@@ -1048,7 +1048,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMedicalVocabulary")
         )
         input_: capo_transcribe.types.delete_medical_vocabulary_request.DeleteMedicalVocabularyRequest = {
@@ -1106,7 +1106,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTranscriptionJob")
         )
         input_: capo_transcribe.types.delete_transcription_job_request.DeleteTranscriptionJobRequest = {
@@ -1165,7 +1165,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVocabulary")
         )
         input_: capo_transcribe.types.delete_vocabulary_request.DeleteVocabularyRequest = {
@@ -1224,7 +1224,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVocabularyFilter")
         )
         input_: capo_transcribe.types.delete_vocabulary_filter_request.DeleteVocabularyFilterRequest = {
@@ -1285,7 +1285,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLanguageModel")
         )
         input_: capo_transcribe.types.describe_language_model_request.DescribeLanguageModelRequest = {
@@ -1402,7 +1402,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCallAnalyticsCategory")
         )
         input_: capo_transcribe.types.get_call_analytics_category_request.GetCallAnalyticsCategoryRequest = {
@@ -1463,7 +1463,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCallAnalyticsJob")
         )
         input_: capo_transcribe.types.get_call_analytics_job_request.GetCallAnalyticsJobRequest = {
@@ -1585,7 +1585,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMedicalScribeJob")
         )
         input_: capo_transcribe.types.get_medical_scribe_job_request.GetMedicalScribeJobRequest = {
@@ -1707,7 +1707,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMedicalTranscriptionJob")
         )
         input_: capo_transcribe.types.get_medical_transcription_job_request.GetMedicalTranscriptionJobRequest = {
@@ -1831,7 +1831,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMedicalVocabulary")
         )
         input_: capo_transcribe.types.get_medical_vocabulary_request.GetMedicalVocabularyRequest = {
@@ -1944,7 +1944,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTranscriptionJob")
         )
         input_: capo_transcribe.types.get_transcription_job_request.GetTranscriptionJobRequest = {
@@ -2066,7 +2066,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVocabulary")
         )
         input_: capo_transcribe.types.get_vocabulary_request.GetVocabularyRequest = {
@@ -2179,7 +2179,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVocabularyFilter")
         )
         input_: capo_transcribe.types.get_vocabulary_filter_request.GetVocabularyFilterRequest = {
@@ -2241,7 +2241,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCallAnalyticsCategories")
         )
         input_: capo_transcribe.types.list_call_analytics_categories_request.ListCallAnalyticsCategoriesRequest = {}
@@ -2333,7 +2333,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCallAnalyticsJobs")
         )
         input_: capo_transcribe.types.list_call_analytics_jobs_request.ListCallAnalyticsJobsRequest = {}
@@ -2437,7 +2437,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLanguageModels")
         )
         input_: capo_transcribe.types.list_language_models_request.ListLanguageModelsRequest = {}
@@ -2539,7 +2539,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMedicalScribeJobs")
         )
         input_: capo_transcribe.types.list_medical_scribe_jobs_request.ListMedicalScribeJobsRequest = {}
@@ -2643,7 +2643,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMedicalTranscriptionJobs")
         )
         input_: capo_transcribe.types.list_medical_transcription_jobs_request.ListMedicalTranscriptionJobsRequest = {}
@@ -2747,7 +2747,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMedicalVocabularies")
         )
         input_: capo_transcribe.types.list_medical_vocabularies_request.ListMedicalVocabulariesRequest = {}
@@ -2842,7 +2842,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_transcribe.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2912,7 +2912,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTranscriptionJobs")
         )
         input_: capo_transcribe.types.list_transcription_jobs_request.ListTranscriptionJobsRequest = {}
@@ -3016,7 +3016,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVocabularies")
         )
         input_: capo_transcribe.types.list_vocabularies_request.ListVocabulariesRequest = {}
@@ -3116,7 +3116,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVocabularyFilters")
         )
         input_: capo_transcribe.types.list_vocabulary_filters_request.ListVocabularyFiltersRequest = {}
@@ -3227,7 +3227,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCallAnalyticsJob")
         )
         input_: capo_transcribe.types.start_call_analytics_job_request.StartCallAnalyticsJobRequest = {
@@ -3331,13 +3331,11 @@ class AsyncTranscribeClient:
         ) -> dict[str, Any]:
             import capo_transcribe.types.start_medical_scribe_job_request
 
-            return (
-                capo_transcribe.types.start_medical_scribe_job_request.redact_sensitive(
-                    input_
-                )
+            return capo_transcribe.types.start_medical_scribe_job_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartMedicalScribeJob", redact_input=_redact_input),
         )
@@ -3448,7 +3446,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMedicalTranscriptionJob")
         )
         input_: capo_transcribe.types.start_medical_transcription_job_request.StartMedicalTranscriptionJobRequest = {
@@ -3592,7 +3590,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTranscriptionJob")
         )
         input_: capo_transcribe.types.start_transcription_job_request.StartTranscriptionJobRequest = {
@@ -3693,7 +3691,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_transcribe.types.tag_resource_request.TagResourceRequest = {
@@ -3790,7 +3788,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TranscribeAudio")
         )
         input_: capo_transcribe.types.transcribe_audio_request.TranscribeAudioRequest = {
@@ -3874,7 +3872,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_transcribe.types.untag_resource_request.UntagResourceRequest = {
@@ -3941,7 +3939,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCallAnalyticsCategory")
         )
         input_: capo_transcribe.types.update_call_analytics_category_request.UpdateCallAnalyticsCategoryRequest = {
@@ -4014,7 +4012,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLanguageModel")
         )
         input_: capo_transcribe.types.update_language_model_request.UpdateLanguageModelRequest = {
@@ -4084,7 +4082,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMedicalVocabulary")
         )
         input_: capo_transcribe.types.update_medical_vocabulary_request.UpdateMedicalVocabularyRequest = {
@@ -4162,7 +4160,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVocabulary")
         )
         input_: capo_transcribe.types.update_vocabulary_request.UpdateVocabularyRequest = {
@@ -4245,7 +4243,7 @@ class AsyncTranscribeClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVocabularyFilter")
         )
         input_: capo_transcribe.types.update_vocabulary_filter_request.UpdateVocabularyFilterRequest = {

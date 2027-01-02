@@ -14,6 +14,6 @@ class DeleteVoiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVoiceInput) -> dict:
+def _serialize_json(value: DeleteVoiceInput) -> dict:
     out: dict = {}
     return out

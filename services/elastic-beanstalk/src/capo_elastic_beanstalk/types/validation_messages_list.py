@@ -13,23 +13,23 @@ ValidationMessagesList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidationMessagesList:
+def _deserialize_query(el: Element) -> ValidationMessagesList:
     import capo_elastic_beanstalk.types.validation_message
 
     out: ValidationMessagesList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.validation_message.deserialize_query(child)
+            capo_elastic_beanstalk.types.validation_message._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ValidationMessagesList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ValidationMessagesList:
     import capo_elastic_beanstalk.types.validation_message
 
     out: ValidationMessagesList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.validation_message.deserialize_query(child)
+            capo_elastic_beanstalk.types.validation_message._deserialize_query(child)
         )
     return out

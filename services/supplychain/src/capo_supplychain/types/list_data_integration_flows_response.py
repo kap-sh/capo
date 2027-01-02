@@ -19,13 +19,13 @@ class ListDataIntegrationFlowsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataIntegrationFlowsResponse:
+def _deserialize_json(data: dict) -> ListDataIntegrationFlowsResponse:
     out: ListDataIntegrationFlowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flows") is not None:
         import capo_supplychain.types.data_integration_flow_list
 
         out["flows"] = (
-            capo_supplychain.types.data_integration_flow_list.deserialize_json(
+            capo_supplychain.types.data_integration_flow_list._deserialize_json(
                 data["flows"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListDataIntegrationFlowsResponse:
     return out
 
 
-def redact_sensitive(value: ListDataIntegrationFlowsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataIntegrationFlowsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flows" in value:
         import capo_supplychain.types.data_integration_flow_list
 
         out["flows"] = (
-            capo_supplychain.types.data_integration_flow_list.redact_sensitive(
+            capo_supplychain.types.data_integration_flow_list._redact_sensitive(
                 value["flows"]
             )
         )

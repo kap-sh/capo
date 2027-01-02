@@ -10,9 +10,9 @@ HlsIvSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsIvSource) -> str:
+def _serialize_json(value: HlsIvSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsIvSource:
+def _deserialize_json(data: str) -> HlsIvSource:
     return cast(HlsIvSource, data)

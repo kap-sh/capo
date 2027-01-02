@@ -23,6 +23,6 @@ class ListAccessEntriesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessEntriesRequest) -> dict:
+def _serialize_json(value: ListAccessEntriesRequest) -> dict:
     out: dict = {}
     return out

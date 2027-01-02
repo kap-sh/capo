@@ -20,7 +20,7 @@ class DestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationSummary:
+def _deserialize_json(data: dict) -> DestinationSummary:
     out: DestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Uri") is not None:
         out["uri"] = data["Uri"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> DestinationSummary:
         import capo_customer_profiles.types.event_stream_destination_status
 
         out["status"] = (
-            capo_customer_profiles.types.event_stream_destination_status.deserialize_json(
+            capo_customer_profiles.types.event_stream_destination_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DestinationSummary:
         import capo_customer_profiles.types.timestamp
 
         out["unhealthy_since"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["UnhealthySince"]
             )
         )

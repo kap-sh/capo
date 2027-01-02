@@ -35,7 +35,7 @@ class StartMediaAnalysisJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMediaAnalysisJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartMediaAnalysisJobRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -44,19 +44,19 @@ def serialize_aws_json_1_1(value: StartMediaAnalysisJobRequest) -> dict:
     import capo_rekognition.types.media_analysis_operations_config
 
     out["OperationsConfig"] = (
-        capo_rekognition.types.media_analysis_operations_config.serialize_aws_json_1_1(
+        capo_rekognition.types.media_analysis_operations_config._serialize_aws_json_1_1(
             value["operations_config"]
         )
     )
     import capo_rekognition.types.media_analysis_input
 
-    out["Input"] = capo_rekognition.types.media_analysis_input.serialize_aws_json_1_1(
+    out["Input"] = capo_rekognition.types.media_analysis_input._serialize_aws_json_1_1(
         value["input"]
     )
     import capo_rekognition.types.media_analysis_output_config
 
     out["OutputConfig"] = (
-        capo_rekognition.types.media_analysis_output_config.serialize_aws_json_1_1(
+        capo_rekognition.types.media_analysis_output_config._serialize_aws_json_1_1(
             value["output_config"]
         )
     )

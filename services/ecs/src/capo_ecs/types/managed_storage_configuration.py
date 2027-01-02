@@ -16,7 +16,7 @@ class ManagedStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedStorageConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ManagedStorageConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ManagedStorageConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedStorageConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedStorageConfiguration:
     out: ManagedStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

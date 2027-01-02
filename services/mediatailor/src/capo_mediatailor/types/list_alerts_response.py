@@ -17,12 +17,12 @@ class ListAlertsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAlertsResponse:
+def _deserialize_json(data: dict) -> ListAlertsResponse:
     out: ListAlertsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediatailor.types.__list_of_alert
 
-        out["items"] = capo_mediatailor.types.__list_of_alert.deserialize_json(
+        out["items"] = capo_mediatailor.types.__list_of_alert._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

@@ -169,7 +169,7 @@ class SchedulerClient:
         self.schedule = Schedule(self)
         self.schedule_group = ScheduleGroup(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SchedulerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -239,7 +239,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_scheduler.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -290,7 +290,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_scheduler.types.tag_resource_input.TagResourceInput = {
@@ -342,7 +342,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_scheduler.types.untag_resource_input.UntagResourceInput = {
@@ -423,7 +423,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchedule")
         )
         input_: capo_scheduler.types.create_schedule_input.CreateScheduleInput = {
@@ -498,7 +498,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchedule")
         )
         input_: capo_scheduler.types.get_schedule_input.GetScheduleInput = {
@@ -580,7 +580,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchedule")
         )
         input_: capo_scheduler.types.update_schedule_input.UpdateScheduleInput = {
@@ -658,7 +658,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchedule")
         )
         input_: capo_scheduler.types.delete_schedule_input.DeleteScheduleInput = {
@@ -721,7 +721,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchedules")
         )
         input_: capo_scheduler.types.list_schedules_input.ListSchedulesInput = {}
@@ -812,7 +812,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduleGroup")
         )
         input_: capo_scheduler.types.create_schedule_group_input.CreateScheduleGroupInput = {
@@ -865,7 +865,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScheduleGroup")
         )
         input_: capo_scheduler.types.get_schedule_group_input.GetScheduleGroupInput = {
@@ -916,7 +916,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduleGroup")
         )
         input_: capo_scheduler.types.delete_schedule_group_input.DeleteScheduleGroupInput = {
@@ -972,7 +972,7 @@ class SchedulerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduleGroups")
         )
         input_: capo_scheduler.types.list_schedule_groups_input.ListScheduleGroupsInput = {}

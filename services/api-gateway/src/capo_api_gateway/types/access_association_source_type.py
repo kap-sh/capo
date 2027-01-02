@@ -6,9 +6,9 @@ AccessAssociationSourceType: TypeAlias = Literal["VPCE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessAssociationSourceType) -> str:
+def _serialize_json(value: AccessAssociationSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessAssociationSourceType:
+def _deserialize_json(data: str) -> AccessAssociationSourceType:
     return cast(AccessAssociationSourceType, data)

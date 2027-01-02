@@ -25,7 +25,7 @@ class SourceAlgorithm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceAlgorithm) -> dict:
+def _serialize_aws_json_1_1(value: SourceAlgorithm) -> dict:
     out: dict = {}
     if "model_data_url" in value:
         out["ModelDataUrl"] = value["model_data_url"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: SourceAlgorithm) -> dict:
         import capo_sagemaker.types.model_data_source
 
         out["ModelDataSource"] = (
-            capo_sagemaker.types.model_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_source._serialize_aws_json_1_1(
                 value["model_data_source"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: SourceAlgorithm) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceAlgorithm:
+def _deserialize_aws_json_1_1(data: dict) -> SourceAlgorithm:
     out: SourceAlgorithm = {}  # type: ignore[typeddict-item]
     if data.get("ModelDataUrl") is not None:
         out["model_data_url"] = data["ModelDataUrl"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceAlgorithm:
         import capo_sagemaker.types.model_data_source
 
         out["model_data_source"] = (
-            capo_sagemaker.types.model_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_source._deserialize_aws_json_1_1(
                 data["ModelDataSource"]
             )
         )

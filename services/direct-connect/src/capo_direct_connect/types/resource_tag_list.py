@@ -9,7 +9,7 @@ ResourceTagList: TypeAlias = list["capo_direct_connect.types.resource_tag.Resour
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceTagList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceTagList:
     import capo_direct_connect.types.resource_tag
 
     out: ResourceTagList = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> ResourceTagList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.resource_tag.deserialize_aws_json_1_1(item)
+            capo_direct_connect.types.resource_tag._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourceTagList:
+def _deserialize_cbor(data: list) -> ResourceTagList:
     import capo_direct_connect.types.resource_tag
 
     out: ResourceTagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.resource_tag.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.resource_tag._deserialize_cbor(item))
     return out

@@ -19,32 +19,32 @@ class ImageStandardExtraction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageStandardExtraction) -> dict:
+def _serialize_json(value: ImageStandardExtraction) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.image_extraction_category
 
     out["category"] = (
-        capo_bedrock_data_automation.types.image_extraction_category.serialize_json(
+        capo_bedrock_data_automation.types.image_extraction_category._serialize_json(
             value["category"]
         )
     )
     import capo_bedrock_data_automation.types.image_bounding_box
 
     out["boundingBox"] = (
-        capo_bedrock_data_automation.types.image_bounding_box.serialize_json(
+        capo_bedrock_data_automation.types.image_bounding_box._serialize_json(
             value["bounding_box"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImageStandardExtraction:
+def _deserialize_json(data: dict) -> ImageStandardExtraction:
     out: ImageStandardExtraction = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_bedrock_data_automation.types.image_extraction_category
 
         out["category"] = (
-            capo_bedrock_data_automation.types.image_extraction_category.deserialize_json(
+            capo_bedrock_data_automation.types.image_extraction_category._deserialize_json(
                 data["category"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ImageStandardExtraction:
         import capo_bedrock_data_automation.types.image_bounding_box
 
         out["bounding_box"] = (
-            capo_bedrock_data_automation.types.image_bounding_box.deserialize_json(
+            capo_bedrock_data_automation.types.image_bounding_box._deserialize_json(
                 data["boundingBox"]
             )
         )

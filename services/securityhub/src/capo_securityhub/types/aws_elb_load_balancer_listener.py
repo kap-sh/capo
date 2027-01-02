@@ -27,7 +27,7 @@ class AwsElbLoadBalancerListener(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerListener) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerListener) -> dict:
     out: dict = {}
     if "instance_port" in value:
         out["InstancePort"] = value["instance_port"]
@@ -42,7 +42,7 @@ def serialize_json(value: AwsElbLoadBalancerListener) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerListener:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerListener:
     out: AwsElbLoadBalancerListener = {}  # type: ignore[typeddict-item]
     if data.get("InstancePort") is not None:
         out["instance_port"] = data["InstancePort"]

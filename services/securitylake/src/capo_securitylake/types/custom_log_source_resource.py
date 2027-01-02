@@ -31,7 +31,7 @@ class CustomLogSourceResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLogSourceResource) -> dict:
+def _serialize_json(value: CustomLogSourceResource) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["sourceName"] = value["source_name"]
@@ -41,7 +41,7 @@ def serialize_json(value: CustomLogSourceResource) -> dict:
         import capo_securitylake.types.custom_log_source_provider
 
         out["provider"] = (
-            capo_securitylake.types.custom_log_source_provider.serialize_json(
+            capo_securitylake.types.custom_log_source_provider._serialize_json(
                 value["provider"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: CustomLogSourceResource) -> dict:
         import capo_securitylake.types.custom_log_source_attributes
 
         out["attributes"] = (
-            capo_securitylake.types.custom_log_source_attributes.serialize_json(
+            capo_securitylake.types.custom_log_source_attributes._serialize_json(
                 value["attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomLogSourceResource:
+def _deserialize_json(data: dict) -> CustomLogSourceResource:
     out: CustomLogSourceResource = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:
         out["source_name"] = data["sourceName"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CustomLogSourceResource:
         import capo_securitylake.types.custom_log_source_provider
 
         out["provider"] = (
-            capo_securitylake.types.custom_log_source_provider.deserialize_json(
+            capo_securitylake.types.custom_log_source_provider._deserialize_json(
                 data["provider"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CustomLogSourceResource:
         import capo_securitylake.types.custom_log_source_attributes
 
         out["attributes"] = (
-            capo_securitylake.types.custom_log_source_attributes.deserialize_json(
+            capo_securitylake.types.custom_log_source_attributes._deserialize_json(
                 data["attributes"]
             )
         )

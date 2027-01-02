@@ -25,7 +25,7 @@ class ContextDataType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContextDataType) -> dict:
+def _serialize_aws_json_1_1(value: ContextDataType) -> dict:
     out: dict = {}
     out["IpAddress"] = value["ip_address"]
     out["ServerName"] = value["server_name"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ContextDataType) -> dict:
     import capo_cognito_identity_provider.types.http_header_list
 
     out["HttpHeaders"] = (
-        capo_cognito_identity_provider.types.http_header_list.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.http_header_list._serialize_aws_json_1_1(
             value["http_headers"]
         )
     )

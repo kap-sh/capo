@@ -60,18 +60,18 @@ class SynthesisTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SynthesisTask:
+def _deserialize_json(data: dict) -> SynthesisTask:
     out: SynthesisTask = {}  # type: ignore[typeddict-item]
     if data.get("Engine") is not None:
         import capo_polly.types.engine
 
-        out["engine"] = capo_polly.types.engine.deserialize_json(data["Engine"])
+        out["engine"] = capo_polly.types.engine._deserialize_json(data["Engine"])
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
     if data.get("TaskStatus") is not None:
         import capo_polly.types.task_status
 
-        out["task_status"] = capo_polly.types.task_status.deserialize_json(
+        out["task_status"] = capo_polly.types.task_status._deserialize_json(
             data["TaskStatus"]
         )
     if data.get("TaskStatusReason") is not None:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> SynthesisTask:
     if data.get("CreationTime") is not None:
         import capo_polly.types.date_time
 
-        out["creation_time"] = capo_polly.types.date_time.deserialize_json(
+        out["creation_time"] = capo_polly.types.date_time._deserialize_json(
             data["CreationTime"]
         )
     if data.get("RequestCharacters") is not None:
@@ -93,13 +93,13 @@ def deserialize_json(data: dict) -> SynthesisTask:
     if data.get("LexiconNames") is not None:
         import capo_polly.types.lexicon_name_list
 
-        out["lexicon_names"] = capo_polly.types.lexicon_name_list.deserialize_json(
+        out["lexicon_names"] = capo_polly.types.lexicon_name_list._deserialize_json(
             data["LexiconNames"]
         )
     if data.get("OutputFormat") is not None:
         import capo_polly.types.output_format
 
-        out["output_format"] = capo_polly.types.output_format.deserialize_json(
+        out["output_format"] = capo_polly.types.output_format._deserialize_json(
             data["OutputFormat"]
         )
     if data.get("SampleRate") is not None:
@@ -108,22 +108,24 @@ def deserialize_json(data: dict) -> SynthesisTask:
         import capo_polly.types.speech_mark_type_list
 
         out["speech_mark_types"] = (
-            capo_polly.types.speech_mark_type_list.deserialize_json(
+            capo_polly.types.speech_mark_type_list._deserialize_json(
                 data["SpeechMarkTypes"]
             )
         )
     if data.get("TextType") is not None:
         import capo_polly.types.text_type
 
-        out["text_type"] = capo_polly.types.text_type.deserialize_json(data["TextType"])
+        out["text_type"] = capo_polly.types.text_type._deserialize_json(
+            data["TextType"]
+        )
     if data.get("VoiceId") is not None:
         import capo_polly.types.voice_id
 
-        out["voice_id"] = capo_polly.types.voice_id.deserialize_json(data["VoiceId"])
+        out["voice_id"] = capo_polly.types.voice_id._deserialize_json(data["VoiceId"])
     if data.get("LanguageCode") is not None:
         import capo_polly.types.language_code
 
-        out["language_code"] = capo_polly.types.language_code.deserialize_json(
+        out["language_code"] = capo_polly.types.language_code._deserialize_json(
             data["LanguageCode"]
         )
     return out

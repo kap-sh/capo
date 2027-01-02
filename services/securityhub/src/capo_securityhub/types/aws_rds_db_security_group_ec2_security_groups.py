@@ -11,20 +11,20 @@ AwsRdsDbSecurityGroupEc2SecurityGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSecurityGroupEc2SecurityGroups) -> list:
+def _serialize_json(value: AwsRdsDbSecurityGroupEc2SecurityGroups) -> list:
     import capo_securityhub.types.aws_rds_db_security_group_ec2_security_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_rds_db_security_group_ec2_security_group.serialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ec2_security_group._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRdsDbSecurityGroupEc2SecurityGroups:
+def _deserialize_json(data: list) -> AwsRdsDbSecurityGroupEc2SecurityGroups:
     import capo_securityhub.types.aws_rds_db_security_group_ec2_security_group
 
     out: AwsRdsDbSecurityGroupEc2SecurityGroups = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsRdsDbSecurityGroupEc2SecurityGroups:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_rds_db_security_group_ec2_security_group.deserialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ec2_security_group._deserialize_json(
                 item
             )
         )

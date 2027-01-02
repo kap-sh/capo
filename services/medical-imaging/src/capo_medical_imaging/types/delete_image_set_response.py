@@ -25,7 +25,7 @@ class DeleteImageSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteImageSetResponse:
+def _deserialize_json(data: dict) -> DeleteImageSetResponse:
     out: DeleteImageSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:
         out["datastore_id"] = data["datastoreId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DeleteImageSetResponse:
         import capo_medical_imaging.types.image_set_state
 
         out["image_set_state"] = (
-            capo_medical_imaging.types.image_set_state.deserialize_json(
+            capo_medical_imaging.types.image_set_state._deserialize_json(
                 data["imageSetState"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DeleteImageSetResponse:
         import capo_medical_imaging.types.image_set_workflow_status
 
         out["image_set_workflow_status"] = (
-            capo_medical_imaging.types.image_set_workflow_status.deserialize_json(
+            capo_medical_imaging.types.image_set_workflow_status._deserialize_json(
                 data["imageSetWorkflowStatus"]
             )
         )

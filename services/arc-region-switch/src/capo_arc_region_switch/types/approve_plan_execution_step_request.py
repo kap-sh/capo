@@ -28,14 +28,14 @@ class ApprovePlanExecutionStepRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ApprovePlanExecutionStepRequest) -> dict:
+def _serialize_aws_json_1_0(value: ApprovePlanExecutionStepRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
     out["stepName"] = value["step_name"]
     import capo_arc_region_switch.types.approval
 
-    out["approval"] = capo_arc_region_switch.types.approval.serialize_aws_json_1_0(
+    out["approval"] = capo_arc_region_switch.types.approval._serialize_aws_json_1_0(
         value["approval"]
     )
     if "comment" in value:
@@ -44,14 +44,14 @@ def serialize_aws_json_1_0(value: ApprovePlanExecutionStepRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApprovePlanExecutionStepRequest) -> dict:
+def _serialize_cbor(value: ApprovePlanExecutionStepRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
     out["stepName"] = value["step_name"]
     import capo_arc_region_switch.types.approval
 
-    out["approval"] = capo_arc_region_switch.types.approval.serialize_cbor(
+    out["approval"] = capo_arc_region_switch.types.approval._serialize_cbor(
         value["approval"]
     )
     if "comment" in value:

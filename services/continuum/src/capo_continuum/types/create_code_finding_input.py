@@ -21,7 +21,7 @@ class CreateCodeFindingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeFindingInput) -> dict:
+def _serialize_json(value: CreateCodeFindingInput) -> dict:
     out: dict = {}
     out["ocsfDocument"] = value["ocsf_document"]
     if "client_token" in value:

@@ -17,6 +17,6 @@ class DeleteCustomDetectionRuleOrgConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomDetectionRuleOrgConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteCustomDetectionRuleOrgConfigurationRequest) -> dict:
     out: dict = {}
     return out

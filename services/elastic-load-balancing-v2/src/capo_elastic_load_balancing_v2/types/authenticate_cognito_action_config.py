@@ -53,7 +53,7 @@ class AuthenticateCognitoActionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AuthenticateCognitoActionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -76,7 +76,7 @@ def serialize_query(
     if "authentication_request_extra_params" in value:
         import capo_elastic_load_balancing_v2.types.authenticate_cognito_action_authentication_request_extra_params
 
-        capo_elastic_load_balancing_v2.types.authenticate_cognito_action_authentication_request_extra_params.serialize_query(
+        capo_elastic_load_balancing_v2.types.authenticate_cognito_action_authentication_request_extra_params._serialize_query(
             value["authentication_request_extra_params"],
             pairs,
             f"{key_prefix}AuthenticationRequestExtraParams",
@@ -84,14 +84,14 @@ def serialize_query(
     if "on_unauthenticated_request" in value:
         import capo_elastic_load_balancing_v2.types.authenticate_cognito_action_conditional_behavior_enum
 
-        capo_elastic_load_balancing_v2.types.authenticate_cognito_action_conditional_behavior_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.authenticate_cognito_action_conditional_behavior_enum._serialize_query(
             value["on_unauthenticated_request"],
             pairs,
             f"{key_prefix}OnUnauthenticatedRequest",
         )
 
 
-def deserialize_query(el: Element) -> AuthenticateCognitoActionConfig:
+def _deserialize_query(el: Element) -> AuthenticateCognitoActionConfig:
     out: AuthenticateCognitoActionConfig = {}  # type: ignore[typeddict-item]
     child_user_pool_arn = el.find("UserPoolArn")
     if child_user_pool_arn is not None:
@@ -118,7 +118,7 @@ def deserialize_query(el: Element) -> AuthenticateCognitoActionConfig:
         import capo_elastic_load_balancing_v2.types.authenticate_cognito_action_authentication_request_extra_params
 
         out["authentication_request_extra_params"] = (
-            capo_elastic_load_balancing_v2.types.authenticate_cognito_action_authentication_request_extra_params.deserialize_query(
+            capo_elastic_load_balancing_v2.types.authenticate_cognito_action_authentication_request_extra_params._deserialize_query(
                 child_authentication_request_extra_params
             )
         )
@@ -127,7 +127,7 @@ def deserialize_query(el: Element) -> AuthenticateCognitoActionConfig:
         import capo_elastic_load_balancing_v2.types.authenticate_cognito_action_conditional_behavior_enum
 
         out["on_unauthenticated_request"] = (
-            capo_elastic_load_balancing_v2.types.authenticate_cognito_action_conditional_behavior_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.authenticate_cognito_action_conditional_behavior_enum._deserialize_query(
                 child_on_unauthenticated_request
             )
         )

@@ -17,13 +17,13 @@ class ValidatePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidatePolicyResponse:
+def _deserialize_json(data: dict) -> ValidatePolicyResponse:
     out: ValidatePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_accessanalyzer.types.validate_policy_finding_list
 
         out["findings"] = (
-            capo_accessanalyzer.types.validate_policy_finding_list.deserialize_json(
+            capo_accessanalyzer.types.validate_policy_finding_list._deserialize_json(
                 data["findings"]
             )
         )

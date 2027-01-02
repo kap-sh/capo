@@ -14,7 +14,7 @@ class CreateContextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateContextResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateContextResponse:
     out: CreateContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextArn") is not None:
         out["context_arn"] = data["ContextArn"]

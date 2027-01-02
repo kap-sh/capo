@@ -17,14 +17,14 @@ class AuthorizeCacheSecurityGroupIngressResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AuthorizeCacheSecurityGroupIngressResult:
+def _deserialize_query(el: Element) -> AuthorizeCacheSecurityGroupIngressResult:
     out: AuthorizeCacheSecurityGroupIngressResult = {}  # type: ignore[typeddict-item]
     child_cache_security_group = el.find("CacheSecurityGroup")
     if child_cache_security_group is not None:
         import capo_elasticache.types.cache_security_group
 
         out["cache_security_group"] = (
-            capo_elasticache.types.cache_security_group.deserialize_query(
+            capo_elasticache.types.cache_security_group._deserialize_query(
                 child_cache_security_group
             )
         )

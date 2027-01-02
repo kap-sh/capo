@@ -48,7 +48,7 @@ class GetFieldResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFieldResponse:
+def _deserialize_json(data: dict) -> GetFieldResponse:
     out: GetFieldResponse = {}  # type: ignore[typeddict-item]
     if data.get("fieldId") is not None:
         out["field_id"] = data["fieldId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetFieldResponse:
     if data.get("tags") is not None:
         import capo_connectcases.types.tags
 
-        out["tags"] = capo_connectcases.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_connectcases.types.tags._deserialize_json(data["tags"])
     if data.get("deleted") is not None:
         out["deleted"] = data["deleted"]
     else:
@@ -83,21 +83,21 @@ def deserialize_json(data: dict) -> GetFieldResponse:
     if data.get("createdTime") is not None:
         import capo_connectcases.types.created_time
 
-        out["created_time"] = capo_connectcases.types.created_time.deserialize_json(
+        out["created_time"] = capo_connectcases.types.created_time._deserialize_json(
             data["createdTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_connectcases.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_connectcases.types.last_modified_time.deserialize_json(
+            capo_connectcases.types.last_modified_time._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     if data.get("attributes") is not None:
         import capo_connectcases.types.field_attributes
 
-        out["attributes"] = capo_connectcases.types.field_attributes.deserialize_json(
+        out["attributes"] = capo_connectcases.types.field_attributes._deserialize_json(
             data["attributes"]
         )
     return out

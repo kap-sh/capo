@@ -45,7 +45,7 @@ class ChargeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
     out: ChargeSummary = {}  # type: ignore[typeddict-item]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.expected_charge_list
 
         out["expected_charges"] = (
-            capo_marketplace_agreement.types.expected_charge_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.expected_charge_list._deserialize_aws_json_1_0(
                 data["expectedCharges"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.estimated_taxes
 
         out["estimated_taxes"] = (
-            capo_marketplace_agreement.types.estimated_taxes.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.estimated_taxes._deserialize_aws_json_1_0(
                 data["estimatedTaxes"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.itemized_charge_list
 
         out["itemized_charges"] = (
-            capo_marketplace_agreement.types.itemized_charge_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.itemized_charge_list._deserialize_aws_json_1_0(
                 data["itemizedCharges"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.invoicing_entity
 
         out["invoicing_entity"] = (
-            capo_marketplace_agreement.types.invoicing_entity.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.invoicing_entity._deserialize_aws_json_1_0(
                 data["invoicingEntity"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChargeSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChargeSummary:
+def _deserialize_cbor(data: dict) -> ChargeSummary:
     out: ChargeSummary = {}  # type: ignore[typeddict-item]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.expected_charge_list
 
         out["expected_charges"] = (
-            capo_marketplace_agreement.types.expected_charge_list.deserialize_cbor(
+            capo_marketplace_agreement.types.expected_charge_list._deserialize_cbor(
                 data["expectedCharges"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.estimated_taxes
 
         out["estimated_taxes"] = (
-            capo_marketplace_agreement.types.estimated_taxes.deserialize_cbor(
+            capo_marketplace_agreement.types.estimated_taxes._deserialize_cbor(
                 data["estimatedTaxes"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.itemized_charge_list
 
         out["itemized_charges"] = (
-            capo_marketplace_agreement.types.itemized_charge_list.deserialize_cbor(
+            capo_marketplace_agreement.types.itemized_charge_list._deserialize_cbor(
                 data["itemizedCharges"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> ChargeSummary:
         import capo_marketplace_agreement.types.invoicing_entity
 
         out["invoicing_entity"] = (
-            capo_marketplace_agreement.types.invoicing_entity.deserialize_cbor(
+            capo_marketplace_agreement.types.invoicing_entity._deserialize_cbor(
                 data["invoicingEntity"]
             )
         )

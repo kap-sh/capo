@@ -11,7 +11,7 @@ class TaskError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskError:
+def _deserialize_json(data: dict) -> TaskError:
     out: TaskError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         out["error_code"] = data["errorCode"]

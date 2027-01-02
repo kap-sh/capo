@@ -9,9 +9,9 @@ NetworkProfileType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkProfileType) -> str:
+def _serialize_aws_json_1_1(value: NetworkProfileType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NetworkProfileType:
+def _deserialize_aws_json_1_1(data: str) -> NetworkProfileType:
     return cast(NetworkProfileType, data)

@@ -12,19 +12,19 @@ OnStackFailure: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: OnStackFailure) -> str:
+def _to_query_text(value: OnStackFailure) -> str:
     return value
 
 
-def from_query_text(text: str) -> OnStackFailure:
+def _from_query_text(text: str) -> OnStackFailure:
     return cast(OnStackFailure, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: OnStackFailure, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> OnStackFailure:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> OnStackFailure:
+    return _from_query_text(el.text or "")

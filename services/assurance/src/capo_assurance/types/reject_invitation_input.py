@@ -14,7 +14,7 @@ class RejectInvitationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RejectInvitationInput) -> dict:
+def _serialize_cbor(value: RejectInvitationInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     return out

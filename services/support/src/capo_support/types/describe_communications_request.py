@@ -29,7 +29,7 @@ class DescribeCommunicationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCommunicationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCommunicationsRequest) -> dict:
     out: dict = {}
     out["caseId"] = value["case_id"]
     if "before_time" in value:

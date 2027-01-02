@@ -39,7 +39,7 @@ class AwsApiGatewayV2ApiDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayV2ApiDetails) -> dict:
+def _serialize_json(value: AwsApiGatewayV2ApiDetails) -> dict:
     out: dict = {}
     if "api_endpoint" in value:
         out["ApiEndpoint"] = value["api_endpoint"]
@@ -63,14 +63,14 @@ def serialize_json(value: AwsApiGatewayV2ApiDetails) -> dict:
         import capo_securityhub.types.aws_cors_configuration
 
         out["CorsConfiguration"] = (
-            capo_securityhub.types.aws_cors_configuration.serialize_json(
+            capo_securityhub.types.aws_cors_configuration._serialize_json(
                 value["cors_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayV2ApiDetails:
+def _deserialize_json(data: dict) -> AwsApiGatewayV2ApiDetails:
     out: AwsApiGatewayV2ApiDetails = {}  # type: ignore[typeddict-item]
     if data.get("ApiEndpoint") is not None:
         out["api_endpoint"] = data["ApiEndpoint"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayV2ApiDetails:
         import capo_securityhub.types.aws_cors_configuration
 
         out["cors_configuration"] = (
-            capo_securityhub.types.aws_cors_configuration.deserialize_json(
+            capo_securityhub.types.aws_cors_configuration._deserialize_json(
                 data["CorsConfiguration"]
             )
         )

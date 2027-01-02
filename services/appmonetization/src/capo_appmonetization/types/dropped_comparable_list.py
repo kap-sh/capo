@@ -11,21 +11,23 @@ DroppedComparableList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DroppedComparableList:
+def _deserialize_json(data: list) -> DroppedComparableList:
     import capo_appmonetization.types.dropped_comparable
 
     out: DroppedComparableList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.dropped_comparable.deserialize_json(item))
+        out.append(
+            capo_appmonetization.types.dropped_comparable._deserialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: DroppedComparableList) -> list[Any]:
+def _redact_sensitive(value: DroppedComparableList) -> list[Any]:
     import capo_appmonetization.types.dropped_comparable
 
     return [
-        capo_appmonetization.types.dropped_comparable.redact_sensitive(item)
+        capo_appmonetization.types.dropped_comparable._redact_sensitive(item)
         for item in value
     ]

@@ -10,9 +10,9 @@ InboundTokenClaimValueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundTokenClaimValueType) -> str:
+def _serialize_json(value: InboundTokenClaimValueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InboundTokenClaimValueType:
+def _deserialize_json(data: str) -> InboundTokenClaimValueType:
     return cast(InboundTokenClaimValueType, data)

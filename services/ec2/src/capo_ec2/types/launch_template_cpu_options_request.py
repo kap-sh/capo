@@ -26,7 +26,7 @@ class LaunchTemplateCpuOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateCpuOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,12 +37,12 @@ def serialize_ec2_query(
     if "amd_sev_snp" in value:
         import capo_ec2.types.amd_sev_snp_specification
 
-        capo_ec2.types.amd_sev_snp_specification.serialize_ec2_query(
+        capo_ec2.types.amd_sev_snp_specification._serialize_ec2_query(
             value["amd_sev_snp"], pairs, f"{key_prefix}AmdSevSnp"
         )
     if "nested_virtualization" in value:
         import capo_ec2.types.nested_virtualization_specification
 
-        capo_ec2.types.nested_virtualization_specification.serialize_ec2_query(
+        capo_ec2.types.nested_virtualization_specification._serialize_ec2_query(
             value["nested_virtualization"], pairs, f"{key_prefix}NestedVirtualization"
         )

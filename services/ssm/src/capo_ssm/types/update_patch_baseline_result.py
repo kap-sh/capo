@@ -58,7 +58,7 @@ class UpdatePatchBaselineResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
     out: UpdatePatchBaselineResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:
         out["baseline_id"] = data["BaselineId"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
         import capo_ssm.types.operating_system
 
         out["operating_system"] = (
-            capo_ssm.types.operating_system.deserialize_aws_json_1_1(
+            capo_ssm.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
         import capo_ssm.types.patch_filter_group
 
         out["global_filters"] = (
-            capo_ssm.types.patch_filter_group.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_filter_group._deserialize_aws_json_1_1(
                 data["GlobalFilters"]
             )
         )
@@ -84,21 +84,23 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
         import capo_ssm.types.patch_rule_group
 
         out["approval_rules"] = (
-            capo_ssm.types.patch_rule_group.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_rule_group._deserialize_aws_json_1_1(
                 data["ApprovalRules"]
             )
         )
     if data.get("ApprovedPatches") is not None:
         import capo_ssm.types.patch_id_list
 
-        out["approved_patches"] = capo_ssm.types.patch_id_list.deserialize_aws_json_1_1(
-            data["ApprovedPatches"]
+        out["approved_patches"] = (
+            capo_ssm.types.patch_id_list._deserialize_aws_json_1_1(
+                data["ApprovedPatches"]
+            )
         )
     if data.get("ApprovedPatchesComplianceLevel") is not None:
         import capo_ssm.types.patch_compliance_level
 
         out["approved_patches_compliance_level"] = (
-            capo_ssm.types.patch_compliance_level.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_level._deserialize_aws_json_1_1(
                 data["ApprovedPatchesComplianceLevel"]
             )
         )
@@ -109,27 +111,29 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
     if data.get("RejectedPatches") is not None:
         import capo_ssm.types.patch_id_list
 
-        out["rejected_patches"] = capo_ssm.types.patch_id_list.deserialize_aws_json_1_1(
-            data["RejectedPatches"]
+        out["rejected_patches"] = (
+            capo_ssm.types.patch_id_list._deserialize_aws_json_1_1(
+                data["RejectedPatches"]
+            )
         )
     if data.get("RejectedPatchesAction") is not None:
         import capo_ssm.types.patch_action
 
         out["rejected_patches_action"] = (
-            capo_ssm.types.patch_action.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_action._deserialize_aws_json_1_1(
                 data["RejectedPatchesAction"]
             )
         )
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["created_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("ModifiedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["modified_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["modified_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ModifiedDate"]
         )
     if data.get("Description") is not None:
@@ -137,26 +141,26 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePatchBaselineResult:
     if data.get("Sources") is not None:
         import capo_ssm.types.patch_source_list
 
-        out["sources"] = capo_ssm.types.patch_source_list.deserialize_aws_json_1_1(
+        out["sources"] = capo_ssm.types.patch_source_list._deserialize_aws_json_1_1(
             data["Sources"]
         )
     if data.get("AvailableSecurityUpdatesComplianceStatus") is not None:
         import capo_ssm.types.patch_compliance_status
 
         out["available_security_updates_compliance_status"] = (
-            capo_ssm.types.patch_compliance_status.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_status._deserialize_aws_json_1_1(
                 data["AvailableSecurityUpdatesComplianceStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePatchBaselineResult) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePatchBaselineResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sources" in value:
         import capo_ssm.types.patch_source_list
 
-        out["sources"] = capo_ssm.types.patch_source_list.redact_sensitive(
+        out["sources"] = capo_ssm.types.patch_source_list._redact_sensitive(
             value["sources"]
         )
     return out

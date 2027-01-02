@@ -9,7 +9,7 @@ class LakehousePropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LakehousePropertiesOutput:
+def _deserialize_json(data: dict) -> LakehousePropertiesOutput:
     out: LakehousePropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("glueLineageSyncEnabled") is not None:
         out["glue_lineage_sync_enabled"] = data["glueLineageSyncEnabled"]

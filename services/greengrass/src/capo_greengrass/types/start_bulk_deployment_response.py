@@ -16,7 +16,7 @@ class StartBulkDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartBulkDeploymentResponse:
+def _deserialize_json(data: dict) -> StartBulkDeploymentResponse:
     out: StartBulkDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("BulkDeploymentArn") is not None:
         out["bulk_deployment_arn"] = data["BulkDeploymentArn"]

@@ -10,9 +10,9 @@ Scte35WebDeliveryAllowedFlag: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35WebDeliveryAllowedFlag) -> str:
+def _serialize_json(value: Scte35WebDeliveryAllowedFlag) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35WebDeliveryAllowedFlag:
+def _deserialize_json(data: str) -> Scte35WebDeliveryAllowedFlag:
     return cast(Scte35WebDeliveryAllowedFlag, data)

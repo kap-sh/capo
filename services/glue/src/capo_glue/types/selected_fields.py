@@ -9,5 +9,5 @@ SelectedFields: TypeAlias = list["capo_glue.types.entity_field_name.EntityFieldN
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectedFields) -> list:
+def _serialize_aws_json_1_1(value: SelectedFields) -> list:
     return list(value)

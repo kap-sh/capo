@@ -11,7 +11,7 @@ SchemaMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SchemaMappingList:
+def _deserialize_json(data: list) -> SchemaMappingList:
     import capo_entityresolution.types.schema_mapping_summary
 
     out: SchemaMappingList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SchemaMappingList:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.schema_mapping_summary.deserialize_json(item)
+            capo_entityresolution.types.schema_mapping_summary._deserialize_json(item)
         )
     return out

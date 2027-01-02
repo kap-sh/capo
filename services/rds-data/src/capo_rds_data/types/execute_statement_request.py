@@ -45,7 +45,7 @@ class ExecuteStatementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteStatementRequest) -> dict:
+def _serialize_json(value: ExecuteStatementRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["secretArn"] = value["secret_arn"]
@@ -57,7 +57,7 @@ def serialize_json(value: ExecuteStatementRequest) -> dict:
     if "parameters" in value:
         import capo_rds_data.types.sql_parameters_list
 
-        out["parameters"] = capo_rds_data.types.sql_parameters_list.serialize_json(
+        out["parameters"] = capo_rds_data.types.sql_parameters_list._serialize_json(
             value["parameters"]
         )
     if "transaction_id" in value:
@@ -67,13 +67,17 @@ def serialize_json(value: ExecuteStatementRequest) -> dict:
     if "result_set_options" in value:
         import capo_rds_data.types.result_set_options
 
-        out["resultSetOptions"] = capo_rds_data.types.result_set_options.serialize_json(
-            value["result_set_options"]
+        out["resultSetOptions"] = (
+            capo_rds_data.types.result_set_options._serialize_json(
+                value["result_set_options"]
+            )
         )
     if "format_records_as" in value:
         import capo_rds_data.types.records_format_type
 
-        out["formatRecordsAs"] = capo_rds_data.types.records_format_type.serialize_json(
-            value["format_records_as"]
+        out["formatRecordsAs"] = (
+            capo_rds_data.types.records_format_type._serialize_json(
+                value["format_records_as"]
+            )
         )
     return out

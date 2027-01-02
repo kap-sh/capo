@@ -88,7 +88,7 @@ class KafkaStreamingSourceOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KafkaStreamingSourceOptions) -> dict:
+def _serialize_aws_json_1_1(value: KafkaStreamingSourceOptions) -> dict:
     out: dict = {}
     if "bootstrap_servers" in value:
         out["BootstrapServers"] = value["bootstrap_servers"]
@@ -130,14 +130,14 @@ def serialize_aws_json_1_1(value: KafkaStreamingSourceOptions) -> dict:
         import capo_glue.types.iso8601_date_time
 
         out["StartingTimestamp"] = (
-            capo_glue.types.iso8601_date_time.serialize_aws_json_1_1(
+            capo_glue.types.iso8601_date_time._serialize_aws_json_1_1(
                 value["starting_timestamp"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KafkaStreamingSourceOptions:
+def _deserialize_aws_json_1_1(data: dict) -> KafkaStreamingSourceOptions:
     out: KafkaStreamingSourceOptions = {}  # type: ignore[typeddict-item]
     if data.get("BootstrapServers") is not None:
         out["bootstrap_servers"] = data["BootstrapServers"]
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_1(data: dict) -> KafkaStreamingSourceOptions:
         import capo_glue.types.iso8601_date_time
 
         out["starting_timestamp"] = (
-            capo_glue.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_glue.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["StartingTimestamp"]
             )
         )

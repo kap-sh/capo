@@ -47,7 +47,7 @@ class AgentRuntimeEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentRuntimeEndpoint:
+def _deserialize_json(data: dict) -> AgentRuntimeEndpoint:
     out: AgentRuntimeEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AgentRuntimeEndpoint:
         import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status._deserialize_json(
                 data["status"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AgentRuntimeEndpoint:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AgentRuntimeEndpoint:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> AgentRuntimeEndpoint:
     return out
 
 
-def redact_sensitive(value: AgentRuntimeEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: AgentRuntimeEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

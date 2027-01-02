@@ -65,13 +65,13 @@ class UpdateInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInputRequest) -> dict:
+def _serialize_json(value: UpdateInputRequest) -> dict:
     out: dict = {}
     if "destinations" in value:
         import capo_medialive.types.__list_of_input_destination_request
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_input_destination_request.serialize_json(
+            capo_medialive.types.__list_of_input_destination_request._serialize_json(
                 value["destinations"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateInputRequest) -> dict:
         import capo_medialive.types.__list_of_input_device_request
 
         out["inputDevices"] = (
-            capo_medialive.types.__list_of_input_device_request.serialize_json(
+            capo_medialive.types.__list_of_input_device_request._serialize_json(
                 value["input_devices"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: UpdateInputRequest) -> dict:
         import capo_medialive.types.__list_of__string
 
         out["inputSecurityGroups"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["input_security_groups"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: UpdateInputRequest) -> dict:
         import capo_medialive.types.__list_of_media_connect_flow_request
 
         out["mediaConnectFlows"] = (
-            capo_medialive.types.__list_of_media_connect_flow_request.serialize_json(
+            capo_medialive.types.__list_of_media_connect_flow_request._serialize_json(
                 value["media_connect_flows"]
             )
         )
@@ -107,21 +107,21 @@ def serialize_json(value: UpdateInputRequest) -> dict:
         import capo_medialive.types.__list_of_input_source_request
 
         out["sources"] = (
-            capo_medialive.types.__list_of_input_source_request.serialize_json(
+            capo_medialive.types.__list_of_input_source_request._serialize_json(
                 value["sources"]
             )
         )
     if "srt_settings" in value:
         import capo_medialive.types.srt_settings_request
 
-        out["srtSettings"] = capo_medialive.types.srt_settings_request.serialize_json(
+        out["srtSettings"] = capo_medialive.types.srt_settings_request._serialize_json(
             value["srt_settings"]
         )
     if "multicast_settings" in value:
         import capo_medialive.types.multicast_settings_update_request
 
         out["multicastSettings"] = (
-            capo_medialive.types.multicast_settings_update_request.serialize_json(
+            capo_medialive.types.multicast_settings_update_request._serialize_json(
                 value["multicast_settings"]
             )
         )
@@ -129,21 +129,21 @@ def serialize_json(value: UpdateInputRequest) -> dict:
         import capo_medialive.types.smpte2110_receiver_group_settings
 
         out["smpte2110ReceiverGroupSettings"] = (
-            capo_medialive.types.smpte2110_receiver_group_settings.serialize_json(
+            capo_medialive.types.smpte2110_receiver_group_settings._serialize_json(
                 value["smpte2110_receiver_group_settings"]
             )
         )
     if "sdi_sources" in value:
         import capo_medialive.types.input_sdi_sources
 
-        out["sdiSources"] = capo_medialive.types.input_sdi_sources.serialize_json(
+        out["sdiSources"] = capo_medialive.types.input_sdi_sources._serialize_json(
             value["sdi_sources"]
         )
     if "special_router_settings" in value:
         import capo_medialive.types.special_router_settings
 
         out["specialRouterSettings"] = (
-            capo_medialive.types.special_router_settings.serialize_json(
+            capo_medialive.types.special_router_settings._serialize_json(
                 value["special_router_settings"]
             )
         )

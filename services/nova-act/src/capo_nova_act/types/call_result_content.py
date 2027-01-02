@@ -16,7 +16,7 @@ CallResultContent: TypeAlias = CallResultContentTextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallResultContent) -> dict:
+def _serialize_json(value: CallResultContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CallResultContent: cannot serialize unknown variant {value['$unknown']['name']!r}"

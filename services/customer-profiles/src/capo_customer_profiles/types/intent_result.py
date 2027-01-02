@@ -24,12 +24,12 @@ class IntentResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentResult:
+def _deserialize_json(data: dict) -> IntentResult:
     out: IntentResult = {}  # type: ignore[typeddict-item]
     if data.get("IntentType") is not None:
         import capo_customer_profiles.types.intent_type
 
-        out["intent_type"] = capo_customer_profiles.types.intent_type.deserialize_json(
+        out["intent_type"] = capo_customer_profiles.types.intent_type._deserialize_json(
             data["IntentType"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> IntentResult:
     return out
 
 
-def redact_sensitive(value: IntentResult) -> dict[str, Any]:
+def _redact_sensitive(value: IntentResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "summary" in value:
         out["summary"] = "*** Sensitive Data Redacted ***"

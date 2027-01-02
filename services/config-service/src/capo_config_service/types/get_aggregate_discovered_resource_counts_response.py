@@ -27,7 +27,7 @@ class GetAggregateDiscoveredResourceCountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAggregateDiscoveredResourceCountsResponse:
     out: GetAggregateDiscoveredResourceCountsResponse = {}  # type: ignore[typeddict-item]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.grouped_resource_count_list
 
         out["grouped_resource_counts"] = (
-            capo_config_service.types.grouped_resource_count_list.deserialize_aws_json_1_1(
+            capo_config_service.types.grouped_resource_count_list._deserialize_aws_json_1_1(
                 data["GroupedResourceCounts"]
             )
         )

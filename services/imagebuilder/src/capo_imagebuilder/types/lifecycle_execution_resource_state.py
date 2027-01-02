@@ -19,13 +19,13 @@ class LifecycleExecutionResourceState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifecycleExecutionResourceState:
+def _deserialize_json(data: dict) -> LifecycleExecutionResourceState:
     out: LifecycleExecutionResourceState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_imagebuilder.types.lifecycle_execution_resource_status
 
         out["status"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_status.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_resource_status._deserialize_json(
                 data["status"]
             )
         )

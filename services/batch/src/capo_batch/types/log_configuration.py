@@ -22,49 +22,49 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogConfiguration) -> dict:
+def _serialize_json(value: LogConfiguration) -> dict:
     out: dict = {}
     if "log_driver" in value:
         import capo_batch.types.log_driver
 
-        out["logDriver"] = capo_batch.types.log_driver.serialize_json(
+        out["logDriver"] = capo_batch.types.log_driver._serialize_json(
             value["log_driver"]
         )
     if "options" in value:
         import capo_batch.types.log_configuration_options_map
 
-        out["options"] = capo_batch.types.log_configuration_options_map.serialize_json(
+        out["options"] = capo_batch.types.log_configuration_options_map._serialize_json(
             value["options"]
         )
     if "secret_options" in value:
         import capo_batch.types.secret_list
 
-        out["secretOptions"] = capo_batch.types.secret_list.serialize_json(
+        out["secretOptions"] = capo_batch.types.secret_list._serialize_json(
             value["secret_options"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogConfiguration:
+def _deserialize_json(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logDriver") is not None:
         import capo_batch.types.log_driver
 
-        out["log_driver"] = capo_batch.types.log_driver.deserialize_json(
+        out["log_driver"] = capo_batch.types.log_driver._deserialize_json(
             data["logDriver"]
         )
     if data.get("options") is not None:
         import capo_batch.types.log_configuration_options_map
 
         out["options"] = (
-            capo_batch.types.log_configuration_options_map.deserialize_json(
+            capo_batch.types.log_configuration_options_map._deserialize_json(
                 data["options"]
             )
         )
     if data.get("secretOptions") is not None:
         import capo_batch.types.secret_list
 
-        out["secret_options"] = capo_batch.types.secret_list.deserialize_json(
+        out["secret_options"] = capo_batch.types.secret_list._deserialize_json(
             data["secretOptions"]
         )
     return out

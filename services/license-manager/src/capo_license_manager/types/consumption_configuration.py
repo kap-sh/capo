@@ -24,19 +24,21 @@ class ConsumptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConsumptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConsumptionConfiguration) -> dict:
     out: dict = {}
     if "renew_type" in value:
         import capo_license_manager.types.renew_type
 
-        out["RenewType"] = capo_license_manager.types.renew_type.serialize_aws_json_1_1(
-            value["renew_type"]
+        out["RenewType"] = (
+            capo_license_manager.types.renew_type._serialize_aws_json_1_1(
+                value["renew_type"]
+            )
         )
     if "provisional_configuration" in value:
         import capo_license_manager.types.provisional_configuration
 
         out["ProvisionalConfiguration"] = (
-            capo_license_manager.types.provisional_configuration.serialize_aws_json_1_1(
+            capo_license_manager.types.provisional_configuration._serialize_aws_json_1_1(
                 value["provisional_configuration"]
             )
         )
@@ -44,20 +46,20 @@ def serialize_aws_json_1_1(value: ConsumptionConfiguration) -> dict:
         import capo_license_manager.types.borrow_configuration
 
         out["BorrowConfiguration"] = (
-            capo_license_manager.types.borrow_configuration.serialize_aws_json_1_1(
+            capo_license_manager.types.borrow_configuration._serialize_aws_json_1_1(
                 value["borrow_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConsumptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConsumptionConfiguration:
     out: ConsumptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RenewType") is not None:
         import capo_license_manager.types.renew_type
 
         out["renew_type"] = (
-            capo_license_manager.types.renew_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.renew_type._deserialize_aws_json_1_1(
                 data["RenewType"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConsumptionConfiguration:
         import capo_license_manager.types.provisional_configuration
 
         out["provisional_configuration"] = (
-            capo_license_manager.types.provisional_configuration.deserialize_aws_json_1_1(
+            capo_license_manager.types.provisional_configuration._deserialize_aws_json_1_1(
                 data["ProvisionalConfiguration"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConsumptionConfiguration:
         import capo_license_manager.types.borrow_configuration
 
         out["borrow_configuration"] = (
-            capo_license_manager.types.borrow_configuration.deserialize_aws_json_1_1(
+            capo_license_manager.types.borrow_configuration._deserialize_aws_json_1_1(
                 data["BorrowConfiguration"]
             )
         )

@@ -9,9 +9,9 @@ PrimaryKeyList: TypeAlias = list["capo_glue.types.string128.String128"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrimaryKeyList) -> list:
+def _serialize_aws_json_1_1(value: PrimaryKeyList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> PrimaryKeyList:
+def _deserialize_aws_json_1_1(data: list) -> PrimaryKeyList:
     return [item for item in data if item is not None]

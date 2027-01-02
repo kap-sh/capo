@@ -23,13 +23,13 @@ class UpdateDomainAssociationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateDomainAssociationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Domain").text = str(value["domain"])
     import capo_cloudfront.types.distribution_resource_id
 
-    capo_cloudfront.types.distribution_resource_id.serialize_xml(
+    capo_cloudfront.types.distribution_resource_id._serialize_xml(
         value["target_resource"], el, "TargetResource"
     )

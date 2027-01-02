@@ -13,26 +13,26 @@ StorageLensConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> StorageLensConfigurationList:
+def _deserialize_xml(el: Element) -> StorageLensConfigurationList:
     import capo_s3_control.types.list_storage_lens_configuration_entry
 
     out: StorageLensConfigurationList = []
     for child in el.findall("StorageLensConfiguration"):
         out.append(
-            capo_s3_control.types.list_storage_lens_configuration_entry.deserialize_xml(
+            capo_s3_control.types.list_storage_lens_configuration_entry._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> StorageLensConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> StorageLensConfigurationList:
     import capo_s3_control.types.list_storage_lens_configuration_entry
 
     out: StorageLensConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.list_storage_lens_configuration_entry.deserialize_xml(
+            capo_s3_control.types.list_storage_lens_configuration_entry._deserialize_xml(
                 child
             )
         )

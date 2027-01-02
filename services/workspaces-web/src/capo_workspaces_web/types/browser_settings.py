@@ -35,7 +35,7 @@ class BrowserSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrowserSettings:
+def _deserialize_json(data: dict) -> BrowserSettings:
     out: BrowserSettings = {}  # type: ignore[typeddict-item]
     if data.get("browserSettingsArn") is not None:
         out["browser_settings_arn"] = data["browserSettingsArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> BrowserSettings:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> BrowserSettings:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
+            capo_workspaces_web.types.encryption_context_map._deserialize_json(
                 data["additionalEncryptionContext"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> BrowserSettings:
         import capo_workspaces_web.types.web_content_filtering_policy
 
         out["web_content_filtering_policy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.deserialize_json(
+            capo_workspaces_web.types.web_content_filtering_policy._deserialize_json(
                 data["webContentFilteringPolicy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BrowserSettings) -> dict[str, Any]:
+def _redact_sensitive(value: BrowserSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "browser_policy" in value:
         out["browser_policy"] = "*** Sensitive Data Redacted ***"
@@ -80,7 +80,7 @@ def redact_sensitive(value: BrowserSettings) -> dict[str, Any]:
         import capo_workspaces_web.types.web_content_filtering_policy
 
         out["web_content_filtering_policy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.redact_sensitive(
+            capo_workspaces_web.types.web_content_filtering_policy._redact_sensitive(
                 value["web_content_filtering_policy"]
             )
         )

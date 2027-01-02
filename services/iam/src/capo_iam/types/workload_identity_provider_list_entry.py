@@ -41,7 +41,7 @@ class WorkloadIdentityProviderListEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityProviderListEntry:
+def _deserialize_query(el: Element) -> WorkloadIdentityProviderListEntry:
     out: WorkloadIdentityProviderListEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityProviderListEntry:
         import capo_iam.types.workload_identity_provider_scope_type
 
         out["resource_scope"] = (
-            capo_iam.types.workload_identity_provider_scope_type.deserialize_query(
+            capo_iam.types.workload_identity_provider_scope_type._deserialize_query(
                 child_resource_scope
             )
         )
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityProviderListEntry:
         import capo_iam.types.workload_identity_provider_scheme_type
 
         out["scheme"] = (
-            capo_iam.types.workload_identity_provider_scheme_type.deserialize_query(
+            capo_iam.types.workload_identity_provider_scheme_type._deserialize_query(
                 child_scheme
             )
         )
@@ -100,7 +100,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityProviderListEntry:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:

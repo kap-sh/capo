@@ -17,7 +17,7 @@ class GlobalIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalIdentity) -> dict:
+def _serialize_json(value: GlobalIdentity) -> dict:
     out: dict = {}
     out["Lac"] = value["lac"]
     out["GeranCid"] = value["geran_cid"]

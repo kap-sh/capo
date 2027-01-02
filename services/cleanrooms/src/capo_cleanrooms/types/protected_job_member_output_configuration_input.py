@@ -14,7 +14,7 @@ class ProtectedJobMemberOutputConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobMemberOutputConfigurationInput) -> dict:
+def _serialize_json(value: ProtectedJobMemberOutputConfigurationInput) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     return out

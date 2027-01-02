@@ -31,13 +31,13 @@ class Ec2AutoScalingGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroupConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroupConfiguration:
     out: Ec2AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instance") is not None:
         import capo_cost_optimization_hub.types.instance_configuration
 
         out["instance"] = (
-            capo_cost_optimization_hub.types.instance_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.instance_configuration._deserialize_aws_json_1_0(
                 data["instance"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroupConfiguration:
         import capo_cost_optimization_hub.types.mixed_instance_configuration_list
 
         out["mixed_instances"] = (
-            capo_cost_optimization_hub.types.mixed_instance_configuration_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.mixed_instance_configuration_list._deserialize_aws_json_1_0(
                 data["mixedInstances"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroupConfiguration:
         import capo_cost_optimization_hub.types.ec2_auto_scaling_group_type
 
         out["type"] = (
-            capo_cost_optimization_hub.types.ec2_auto_scaling_group_type.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.ec2_auto_scaling_group_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroupConfiguration:
         import capo_cost_optimization_hub.types.allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_cost_optimization_hub.types.allocation_strategy.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.allocation_strategy._deserialize_aws_json_1_0(
                 data["allocationStrategy"]
             )
         )

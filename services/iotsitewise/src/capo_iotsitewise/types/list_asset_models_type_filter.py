@@ -11,10 +11,10 @@ ListAssetModelsTypeFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssetModelsTypeFilter) -> list:
+def _serialize_json(value: ListAssetModelsTypeFilter) -> list:
     import capo_iotsitewise.types.asset_model_type
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.asset_model_type.serialize_json(item))
+        out.append(capo_iotsitewise.types.asset_model_type._serialize_json(item))
     return out

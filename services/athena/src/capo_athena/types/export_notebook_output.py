@@ -19,13 +19,15 @@ class ExportNotebookOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportNotebookOutput:
+def _deserialize_json(data: dict) -> ExportNotebookOutput:
     out: ExportNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookMetadata") is not None:
         import capo_athena.types.notebook_metadata
 
-        out["notebook_metadata"] = capo_athena.types.notebook_metadata.deserialize_json(
-            data["NotebookMetadata"]
+        out["notebook_metadata"] = (
+            capo_athena.types.notebook_metadata._deserialize_json(
+                data["NotebookMetadata"]
+            )
         )
     if data.get("Payload") is not None:
         out["payload"] = data["Payload"]

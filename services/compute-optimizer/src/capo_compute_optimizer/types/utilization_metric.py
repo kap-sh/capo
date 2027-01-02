@@ -22,19 +22,21 @@ class UtilizationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UtilizationMetric:
+def _deserialize_aws_json_1_0(data: dict) -> UtilizationMetric:
     out: UtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.metric_name
 
-        out["name"] = capo_compute_optimizer.types.metric_name.deserialize_aws_json_1_0(
-            data["name"]
+        out["name"] = (
+            capo_compute_optimizer.types.metric_name._deserialize_aws_json_1_0(
+                data["name"]
+            )
         )
     if data.get("statistic") is not None:
         import capo_compute_optimizer.types.metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.metric_statistic.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.metric_statistic._deserialize_aws_json_1_0(
                 data["statistic"]
             )
         )
@@ -46,19 +48,19 @@ def deserialize_aws_json_1_0(data: dict) -> UtilizationMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UtilizationMetric:
+def _deserialize_cbor(data: dict) -> UtilizationMetric:
     out: UtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.metric_name
 
-        out["name"] = capo_compute_optimizer.types.metric_name.deserialize_cbor(
+        out["name"] = capo_compute_optimizer.types.metric_name._deserialize_cbor(
             data["name"]
         )
     if data.get("statistic") is not None:
         import capo_compute_optimizer.types.metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.metric_statistic.deserialize_cbor(
+            capo_compute_optimizer.types.metric_statistic._deserialize_cbor(
                 data["statistic"]
             )
         )

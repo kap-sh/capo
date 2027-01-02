@@ -23,7 +23,7 @@ class UpdateWaveRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWaveRequest) -> dict:
+def _serialize_json(value: UpdateWaveRequest) -> dict:
     out: dict = {}
     out["waveID"] = value["wave_id"]
     if "name" in value:

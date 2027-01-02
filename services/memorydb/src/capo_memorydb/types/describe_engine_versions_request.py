@@ -26,7 +26,7 @@ class DescribeEngineVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEngineVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEngineVersionsRequest) -> dict:
     out: dict = {}
     if "engine" in value:
         out["Engine"] = value["engine"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: DescribeEngineVersionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEngineVersionsRequest) -> dict:
+def _serialize_cbor(value: DescribeEngineVersionsRequest) -> dict:
     out: dict = {}
     if "engine" in value:
         out["Engine"] = value["engine"]

@@ -16,13 +16,13 @@ class LakeFormationDataPermissionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LakeFormationDataPermissionDetails:
+def _deserialize_json(data: dict) -> LakeFormationDataPermissionDetails:
     out: LakeFormationDataPermissionDetails = {}  # type: ignore[typeddict-item]
     if data.get("LFTagPolicy") is not None:
         import capo_dataexchange.types.lf_tag_policy_details
 
         out["lf_tag_policy"] = (
-            capo_dataexchange.types.lf_tag_policy_details.deserialize_json(
+            capo_dataexchange.types.lf_tag_policy_details._deserialize_json(
                 data["LFTagPolicy"]
             )
         )

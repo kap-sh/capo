@@ -13,12 +13,12 @@ MapOfKeyUsages: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MapOfKeyUsages:
+def _deserialize_json(data: dict) -> MapOfKeyUsages:
     out: MapOfKeyUsages = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_api_gateway.types.list_of_usage
 
-        out[key] = capo_api_gateway.types.list_of_usage.deserialize_json(value)
+        out[key] = capo_api_gateway.types.list_of_usage._deserialize_json(value)
     return out

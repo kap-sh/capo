@@ -17,12 +17,12 @@ class UpdateSoftwareSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSoftwareSetRequest) -> dict:
+def _serialize_json(value: UpdateSoftwareSetRequest) -> dict:
     out: dict = {}
     import capo_workspaces_thin_client.types.software_set_validation_status
 
     out["validationStatus"] = (
-        capo_workspaces_thin_client.types.software_set_validation_status.serialize_json(
+        capo_workspaces_thin_client.types.software_set_validation_status._serialize_json(
             value["validation_status"]
         )
     )

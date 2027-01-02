@@ -110,7 +110,7 @@ class AccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_account_association_request
 
-            return capo_iot_managed_integrations.types.create_account_association_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_account_association_request._redact_sensitive(
                 input_
             )
 
@@ -119,11 +119,11 @@ class AccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_account_association_response
 
-            return capo_iot_managed_integrations.types.create_account_association_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_account_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAccountAssociation",
@@ -194,11 +194,11 @@ class AccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_account_association_response
 
-            return capo_iot_managed_integrations.types.get_account_association_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_account_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAccountAssociation", redact_output=_redact_output),
         )
@@ -256,7 +256,7 @@ class AccountAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.update_account_association_request.UpdateAccountAssociationRequest = {
@@ -308,7 +308,7 @@ class AccountAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.delete_account_association_request.DeleteAccountAssociationRequest = {
@@ -367,7 +367,7 @@ class AccountAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccountAssociations")
         )
         input_: capo_iot_managed_integrations.types.list_account_associations_request.ListAccountAssociationsRequest = {}
@@ -427,11 +427,11 @@ class AccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.start_account_association_refresh_response
 
-            return capo_iot_managed_integrations.types.start_account_association_refresh_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.start_account_association_refresh_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAccountAssociationRefresh", redact_output=_redact_output
@@ -515,7 +515,7 @@ class AsyncAccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_account_association_request
 
-            return capo_iot_managed_integrations.types.create_account_association_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_account_association_request._redact_sensitive(
                 input_
             )
 
@@ -524,11 +524,11 @@ class AsyncAccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_account_association_response
 
-            return capo_iot_managed_integrations.types.create_account_association_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_account_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAccountAssociation",
@@ -600,11 +600,11 @@ class AsyncAccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_account_association_response
 
-            return capo_iot_managed_integrations.types.get_account_association_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_account_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAccountAssociation", redact_output=_redact_output),
         )
@@ -663,7 +663,7 @@ class AsyncAccountAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.update_account_association_request.UpdateAccountAssociationRequest = {
@@ -716,7 +716,7 @@ class AsyncAccountAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccountAssociation")
         )
         input_: capo_iot_managed_integrations.types.delete_account_association_request.DeleteAccountAssociationRequest = {
@@ -776,7 +776,7 @@ class AsyncAccountAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccountAssociations")
         )
         input_: capo_iot_managed_integrations.types.list_account_associations_request.ListAccountAssociationsRequest = {}
@@ -837,11 +837,11 @@ class AsyncAccountAssociationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.start_account_association_refresh_response
 
-            return capo_iot_managed_integrations.types.start_account_association_refresh_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.start_account_association_refresh_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAccountAssociationRefresh", redact_output=_redact_output

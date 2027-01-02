@@ -9,5 +9,5 @@ LinkedServices: TypeAlias = list["capo_iottwinmaker.types.linked_service.LinkedS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LinkedServices:
+def _deserialize_json(data: list) -> LinkedServices:
     return [item for item in data if item is not None]

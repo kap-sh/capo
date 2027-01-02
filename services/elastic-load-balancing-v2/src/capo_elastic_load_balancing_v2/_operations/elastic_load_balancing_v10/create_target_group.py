@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DuplicateTargetGroupName":
-            raise capo_elastic_load_balancing_v2.errors.duplicate_target_group_name_exception.DuplicateTargetGroupNameException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.duplicate_target_group_name_exception.DuplicateTargetGroupNameException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTags":
-            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTargetGroups":
-            raise capo_elastic_load_balancing_v2.errors.too_many_target_groups_exception.TooManyTargetGroupsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_target_groups_exception.TooManyTargetGroupsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput:
     root = fromstring(response.read())
     result = root.find("CreateTargetGroupResult")
-    out: capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput = capo_elastic_load_balancing_v2.types.create_target_group_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput = capo_elastic_load_balancing_v2.types.create_target_group_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput:
     root = fromstring(await response.aread())
     result = root.find("CreateTargetGroupResult")
-    out: capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput = capo_elastic_load_balancing_v2.types.create_target_group_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput = capo_elastic_load_balancing_v2.types.create_target_group_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -135,7 +135,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateTargetGroup"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.create_target_group_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.create_target_group_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

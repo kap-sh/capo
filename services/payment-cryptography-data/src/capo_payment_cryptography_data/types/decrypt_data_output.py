@@ -22,7 +22,7 @@ class DecryptDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DecryptDataOutput:
+def _deserialize_json(data: dict) -> DecryptDataOutput:
     out: DecryptDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DecryptDataOutput:
     return out
 
 
-def redact_sensitive(value: DecryptDataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DecryptDataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plain_text" in value:
         out["plain_text"] = "*** Sensitive Data Redacted ***"

@@ -10,9 +10,9 @@ BlackoutSlateNetworkEndBlackout: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlackoutSlateNetworkEndBlackout) -> str:
+def _serialize_json(value: BlackoutSlateNetworkEndBlackout) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BlackoutSlateNetworkEndBlackout:
+def _deserialize_json(data: str) -> BlackoutSlateNetworkEndBlackout:
     return cast(BlackoutSlateNetworkEndBlackout, data)

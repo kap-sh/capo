@@ -22,7 +22,7 @@ class DiskInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DiskInfo:
+def _deserialize_ec2_query(el: Element) -> DiskInfo:
     out: DiskInfo = {}  # type: ignore[typeddict-item]
     child_size_in_gb = el.find("sizeInGB")
     if child_size_in_gb is not None:
@@ -34,5 +34,5 @@ def deserialize_ec2_query(el: Element) -> DiskInfo:
     if child_type is not None:
         import capo_ec2.types.disk_type
 
-        out["type"] = capo_ec2.types.disk_type.deserialize_ec2_query(child_type)
+        out["type"] = capo_ec2.types.disk_type._deserialize_ec2_query(child_type)
     return out

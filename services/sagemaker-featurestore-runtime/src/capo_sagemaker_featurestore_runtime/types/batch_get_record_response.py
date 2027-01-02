@@ -26,13 +26,13 @@ class BatchGetRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetRecordResponse:
+def _deserialize_json(data: dict) -> BatchGetRecordResponse:
     out: BatchGetRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_sagemaker_featurestore_runtime.types.batch_get_record_result_details
 
         out["records"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_result_details.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_get_record_result_details._deserialize_json(
                 data["Records"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchGetRecordResponse:
         import capo_sagemaker_featurestore_runtime.types.batch_get_record_errors
 
         out["errors"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_errors.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_get_record_errors._deserialize_json(
                 data["Errors"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> BatchGetRecordResponse:
         import capo_sagemaker_featurestore_runtime.types.unprocessed_identifiers
 
         out["unprocessed_identifiers"] = (
-            capo_sagemaker_featurestore_runtime.types.unprocessed_identifiers.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.unprocessed_identifiers._deserialize_json(
                 data["UnprocessedIdentifiers"]
             )
         )

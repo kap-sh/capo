@@ -19,14 +19,14 @@ class PutDeliverabilityDashboardOptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDeliverabilityDashboardOptionRequest) -> dict:
+def _serialize_json(value: PutDeliverabilityDashboardOptionRequest) -> dict:
     out: dict = {}
     out["DashboardEnabled"] = value["dashboard_enabled"]
     if "subscribed_domains" in value:
         import capo_sesv2.types.domain_deliverability_tracking_options
 
         out["SubscribedDomains"] = (
-            capo_sesv2.types.domain_deliverability_tracking_options.serialize_json(
+            capo_sesv2.types.domain_deliverability_tracking_options._serialize_json(
                 value["subscribed_domains"]
             )
         )

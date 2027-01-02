@@ -14,23 +14,23 @@ class NlpConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NlpConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: NlpConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_healthlake.types.nlp_status
 
-        out["Status"] = capo_healthlake.types.nlp_status.serialize_aws_json_1_0(
+        out["Status"] = capo_healthlake.types.nlp_status._serialize_aws_json_1_0(
             value["status"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NlpConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> NlpConfiguration:
     out: NlpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_healthlake.types.nlp_status
 
-        out["status"] = capo_healthlake.types.nlp_status.deserialize_aws_json_1_0(
+        out["status"] = capo_healthlake.types.nlp_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     return out

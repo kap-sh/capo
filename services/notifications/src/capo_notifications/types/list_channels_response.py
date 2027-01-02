@@ -17,14 +17,14 @@ class ListChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelsResponse:
+def _deserialize_json(data: dict) -> ListChannelsResponse:
     out: ListChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("channels") is not None:
         import capo_notifications.types.channels
 
-        out["channels"] = capo_notifications.types.channels.deserialize_json(
+        out["channels"] = capo_notifications.types.channels._deserialize_json(
             data["channels"]
         )
     else:

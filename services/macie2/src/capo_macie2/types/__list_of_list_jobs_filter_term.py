@@ -11,10 +11,10 @@ __listOfListJobsFilterTerm: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfListJobsFilterTerm) -> list:
+def _serialize_json(value: __listOfListJobsFilterTerm) -> list:
     import capo_macie2.types.list_jobs_filter_term
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.list_jobs_filter_term.serialize_json(item))
+        out.append(capo_macie2.types.list_jobs_filter_term._serialize_json(item))
     return out

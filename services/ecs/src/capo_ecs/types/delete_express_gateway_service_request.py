@@ -14,7 +14,7 @@ class DeleteExpressGatewayServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExpressGatewayServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteExpressGatewayServiceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     return out

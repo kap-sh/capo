@@ -11,7 +11,7 @@ InstanceRecommendationFindingReasonCodes: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InstanceRecommendationFindingReasonCodes:
+def _deserialize_aws_json_1_0(data: list) -> InstanceRecommendationFindingReasonCodes:
     import capo_compute_optimizer.types.instance_recommendation_finding_reason_code
 
     out: InstanceRecommendationFindingReasonCodes = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> InstanceRecommendationFindingReasonC
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.instance_recommendation_finding_reason_code.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.instance_recommendation_finding_reason_code._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> InstanceRecommendationFindingReasonC
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InstanceRecommendationFindingReasonCodes:
+def _deserialize_cbor(data: list) -> InstanceRecommendationFindingReasonCodes:
     import capo_compute_optimizer.types.instance_recommendation_finding_reason_code
 
     out: InstanceRecommendationFindingReasonCodes = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> InstanceRecommendationFindingReasonCodes:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.instance_recommendation_finding_reason_code.deserialize_cbor(
+            capo_compute_optimizer.types.instance_recommendation_finding_reason_code._deserialize_cbor(
                 item
             )
         )

@@ -11,12 +11,12 @@ AppComponentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppComponentList:
+def _deserialize_json(data: list) -> AppComponentList:
     import capo_resiliencehub.types.app_component
 
     out: AppComponentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.app_component.deserialize_json(item))
+        out.append(capo_resiliencehub.types.app_component._deserialize_json(item))
     return out

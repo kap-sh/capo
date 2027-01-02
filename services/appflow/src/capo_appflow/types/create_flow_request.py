@@ -45,7 +45,7 @@ class CreateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFlowRequest) -> dict:
+def _serialize_json(value: CreateFlowRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     if "description" in value:
@@ -54,33 +54,33 @@ def serialize_json(value: CreateFlowRequest) -> dict:
         out["kmsArn"] = value["kms_arn"]
     import capo_appflow.types.trigger_config
 
-    out["triggerConfig"] = capo_appflow.types.trigger_config.serialize_json(
+    out["triggerConfig"] = capo_appflow.types.trigger_config._serialize_json(
         value["trigger_config"]
     )
     import capo_appflow.types.source_flow_config
 
-    out["sourceFlowConfig"] = capo_appflow.types.source_flow_config.serialize_json(
+    out["sourceFlowConfig"] = capo_appflow.types.source_flow_config._serialize_json(
         value["source_flow_config"]
     )
     import capo_appflow.types.destination_flow_config_list
 
     out["destinationFlowConfigList"] = (
-        capo_appflow.types.destination_flow_config_list.serialize_json(
+        capo_appflow.types.destination_flow_config_list._serialize_json(
             value["destination_flow_config_list"]
         )
     )
     import capo_appflow.types.tasks
 
-    out["tasks"] = capo_appflow.types.tasks.serialize_json(value["tasks"])
+    out["tasks"] = capo_appflow.types.tasks._serialize_json(value["tasks"])
     if "tags" in value:
         import capo_appflow.types.tag_map
 
-        out["tags"] = capo_appflow.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appflow.types.tag_map._serialize_json(value["tags"])
     if "metadata_catalog_config" in value:
         import capo_appflow.types.metadata_catalog_config
 
         out["metadataCatalogConfig"] = (
-            capo_appflow.types.metadata_catalog_config.serialize_json(
+            capo_appflow.types.metadata_catalog_config._serialize_json(
                 value["metadata_catalog_config"]
             )
         )

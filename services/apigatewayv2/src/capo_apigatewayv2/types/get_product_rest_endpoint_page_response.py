@@ -50,13 +50,13 @@ class GetProductRestEndpointPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProductRestEndpointPageResponse:
+def _deserialize_json(data: dict) -> GetProductRestEndpointPageResponse:
     out: GetProductRestEndpointPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayContent") is not None:
         import capo_apigatewayv2.types.endpoint_display_content_response
 
         out["display_content"] = (
-            capo_apigatewayv2.types.endpoint_display_content_response.deserialize_json(
+            capo_apigatewayv2.types.endpoint_display_content_response._deserialize_json(
                 data["displayContent"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetProductRestEndpointPageResponse:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_modified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastModified"]
             )
         )
@@ -78,26 +78,26 @@ def deserialize_json(data: dict) -> GetProductRestEndpointPageResponse:
         import capo_apigatewayv2.types.rest_endpoint_identifier
 
         out["rest_endpoint_identifier"] = (
-            capo_apigatewayv2.types.rest_endpoint_identifier.deserialize_json(
+            capo_apigatewayv2.types.rest_endpoint_identifier._deserialize_json(
                 data["restEndpointIdentifier"]
             )
         )
     if data.get("status") is not None:
         import capo_apigatewayv2.types.status
 
-        out["status"] = capo_apigatewayv2.types.status.deserialize_json(data["status"])
+        out["status"] = capo_apigatewayv2.types.status._deserialize_json(data["status"])
     if data.get("statusException") is not None:
         import capo_apigatewayv2.types.status_exception
 
         out["status_exception"] = (
-            capo_apigatewayv2.types.status_exception.deserialize_json(
+            capo_apigatewayv2.types.status_exception._deserialize_json(
                 data["statusException"]
             )
         )
     if data.get("tryItState") is not None:
         import capo_apigatewayv2.types.try_it_state
 
-        out["try_it_state"] = capo_apigatewayv2.types.try_it_state.deserialize_json(
+        out["try_it_state"] = capo_apigatewayv2.types.try_it_state._deserialize_json(
             data["tryItState"]
         )
     return out

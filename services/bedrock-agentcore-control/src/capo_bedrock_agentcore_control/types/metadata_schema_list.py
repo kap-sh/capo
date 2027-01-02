@@ -11,20 +11,20 @@ MetadataSchemaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataSchemaList) -> list:
+def _serialize_json(value: MetadataSchemaList) -> list:
     import capo_bedrock_agentcore_control.types.metadata_schema_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.metadata_schema_entry.serialize_json(
+            capo_bedrock_agentcore_control.types.metadata_schema_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> MetadataSchemaList:
+def _deserialize_json(data: list) -> MetadataSchemaList:
     import capo_bedrock_agentcore_control.types.metadata_schema_entry
 
     out: MetadataSchemaList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> MetadataSchemaList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.metadata_schema_entry.deserialize_json(
+            capo_bedrock_agentcore_control.types.metadata_schema_entry._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MetadataSchemaList) -> list[Any]:
+def _redact_sensitive(value: MetadataSchemaList) -> list[Any]:
     import capo_bedrock_agentcore_control.types.metadata_schema_entry
 
     return [
-        capo_bedrock_agentcore_control.types.metadata_schema_entry.redact_sensitive(
+        capo_bedrock_agentcore_control.types.metadata_schema_entry._redact_sensitive(
             item
         )
         for item in value

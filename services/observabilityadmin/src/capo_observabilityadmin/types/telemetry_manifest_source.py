@@ -21,7 +21,7 @@ TelemetryManifestSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryManifestSource) -> dict:
+def _serialize_json(value: TelemetryManifestSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TelemetryManifestSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: TelemetryManifestSource) -> dict:
         import capo_observabilityadmin.types.azure_sources
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_sources.serialize_json(
+            "Azure": capo_observabilityadmin.types.azure_sources._serialize_json(
                 value["Azure"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: TelemetryManifestSource) -> dict:
         raise SerializationError("TelemetryManifestSource: no variant present")
 
 
-def deserialize_json(data: dict) -> TelemetryManifestSource:
+def _deserialize_json(data: dict) -> TelemetryManifestSource:
     if data.get("Azure") is not None:
         import capo_observabilityadmin.types.azure_sources
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_sources.deserialize_json(
+            "Azure": capo_observabilityadmin.types.azure_sources._deserialize_json(
                 data["Azure"]
             )
         }

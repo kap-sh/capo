@@ -14,6 +14,6 @@ class DeleteElasticsearchDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteElasticsearchDomainRequest) -> dict:
+def _serialize_json(value: DeleteElasticsearchDomainRequest) -> dict:
     out: dict = {}
     return out

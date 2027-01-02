@@ -9,9 +9,9 @@ IPAddressType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPAddressType) -> str:
+def _serialize_aws_json_1_1(value: IPAddressType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IPAddressType:
+def _deserialize_aws_json_1_1(data: str) -> IPAddressType:
     return cast(IPAddressType, data)

@@ -33,7 +33,7 @@ class Evaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Evaluation:
+def _deserialize_json(data: dict) -> Evaluation:
     out: Evaluation = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("context") is not None:
         import capo_iam_toolbox.types.authorization_context
 
-        out["context"] = capo_iam_toolbox.types.authorization_context.deserialize_json(
+        out["context"] = capo_iam_toolbox.types.authorization_context._deserialize_json(
             data["context"]
         )
     if data.get("evaluatedEffect") is not None:
         import capo_iam_toolbox.types.evaluated_effect
 
         out["evaluated_effect"] = (
-            capo_iam_toolbox.types.evaluated_effect.deserialize_json(
+            capo_iam_toolbox.types.evaluated_effect._deserialize_json(
                 data["evaluatedEffect"]
             )
         )
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> Evaluation:
         import capo_iam_toolbox.types.matched_policy_list
 
         out["matched_policies"] = (
-            capo_iam_toolbox.types.matched_policy_list.deserialize_json(
+            capo_iam_toolbox.types.matched_policy_list._deserialize_json(
                 data["matchedPolicies"]
             )
         )
     if data.get("checks") is not None:
         import capo_iam_toolbox.types.check_list
 
-        out["checks"] = capo_iam_toolbox.types.check_list.deserialize_json(
+        out["checks"] = capo_iam_toolbox.types.check_list._deserialize_json(
             data["checks"]
         )
     return out

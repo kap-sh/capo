@@ -11,12 +11,12 @@ DeploymentEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentEvents:
+def _deserialize_json(data: list) -> DeploymentEvents:
     import capo_appconfig.types.deployment_event
 
     out: DeploymentEvents = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appconfig.types.deployment_event.deserialize_json(item))
+        out.append(capo_appconfig.types.deployment_event._deserialize_json(item))
     return out

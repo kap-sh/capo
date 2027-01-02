@@ -14,12 +14,12 @@ class DescribeServicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeServicesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeServicesResponse:
     out: DescribeServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("services") is not None:
         import capo_support.types.service_list
 
-        out["services"] = capo_support.types.service_list.deserialize_aws_json_1_1(
+        out["services"] = capo_support.types.service_list._deserialize_aws_json_1_1(
             data["services"]
         )
     return out

@@ -48,19 +48,19 @@ class UpdateMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorInput) -> dict:
+def _serialize_json(value: UpdateMonitorInput) -> dict:
     out: dict = {}
     if "resources_to_add" in value:
         import capo_internetmonitor.types.set_of_ar_ns
 
-        out["ResourcesToAdd"] = capo_internetmonitor.types.set_of_ar_ns.serialize_json(
+        out["ResourcesToAdd"] = capo_internetmonitor.types.set_of_ar_ns._serialize_json(
             value["resources_to_add"]
         )
     if "resources_to_remove" in value:
         import capo_internetmonitor.types.set_of_ar_ns
 
         out["ResourcesToRemove"] = (
-            capo_internetmonitor.types.set_of_ar_ns.serialize_json(
+            capo_internetmonitor.types.set_of_ar_ns._serialize_json(
                 value["resources_to_remove"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
         import capo_internetmonitor.types.internet_measurements_log_delivery
 
         out["InternetMeasurementsLogDelivery"] = (
-            capo_internetmonitor.types.internet_measurements_log_delivery.serialize_json(
+            capo_internetmonitor.types.internet_measurements_log_delivery._serialize_json(
                 value["internet_measurements_log_delivery"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
         import capo_internetmonitor.types.health_events_config
 
         out["HealthEventsConfig"] = (
-            capo_internetmonitor.types.health_events_config.serialize_json(
+            capo_internetmonitor.types.health_events_config._serialize_json(
                 value["health_events_config"]
             )
         )

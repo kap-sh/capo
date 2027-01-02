@@ -25,12 +25,12 @@ class SearchUsersByImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchUsersByImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchUsersByImageRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     if "user_match_threshold" in value:
         out["UserMatchThreshold"] = (
             "NaN"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: SearchUsersByImageRequest) -> dict:
         import capo_rekognition.types.quality_filter
 
         out["QualityFilter"] = (
-            capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.quality_filter._serialize_aws_json_1_1(
                 value["quality_filter"]
             )
         )

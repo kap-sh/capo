@@ -41,7 +41,7 @@ class ExtractedInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtractedInformation:
+def _deserialize_json(data: dict) -> ExtractedInformation:
     out: ExtractedInformation = {}  # type: ignore[typeddict-item]
     if data.get("ExtractionDefinitionId") is not None:
         out["extraction_definition_id"] = data["ExtractionDefinitionId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ExtractedInformation:
         import capo_connect_contact_lens.types.extracted_information_values
 
         out["extracted_values"] = (
-            capo_connect_contact_lens.types.extracted_information_values.deserialize_json(
+            capo_connect_contact_lens.types.extracted_information_values._deserialize_json(
                 data["ExtractedValues"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ExtractedInformation:
         import capo_connect_contact_lens.types.extracted_information_failure_code
 
         out["failure_code"] = (
-            capo_connect_contact_lens.types.extracted_information_failure_code.deserialize_json(
+            capo_connect_contact_lens.types.extracted_information_failure_code._deserialize_json(
                 data["FailureCode"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ExtractedInformation:
         import capo_connect_contact_lens.types.interaction_stage
 
         out["interaction_stage"] = (
-            capo_connect_contact_lens.types.interaction_stage.deserialize_json(
+            capo_connect_contact_lens.types.interaction_stage._deserialize_json(
                 data["InteractionStage"]
             )
         )

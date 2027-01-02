@@ -26,7 +26,7 @@ class HandshakeResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HandshakeResource:
+def _deserialize_aws_json_1_1(data: dict) -> HandshakeResource:
     out: HandshakeResource = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> HandshakeResource:
         import capo_organizations.types.handshake_resource_type
 
         out["type"] = (
-            capo_organizations.types.handshake_resource_type.deserialize_aws_json_1_1(
+            capo_organizations.types.handshake_resource_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> HandshakeResource:
         import capo_organizations.types.handshake_resources
 
         out["resources"] = (
-            capo_organizations.types.handshake_resources.deserialize_aws_json_1_1(
+            capo_organizations.types.handshake_resources._deserialize_aws_json_1_1(
                 data["Resources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HandshakeResource) -> dict[str, Any]:
+def _redact_sensitive(value: HandshakeResource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"
@@ -57,7 +57,7 @@ def redact_sensitive(value: HandshakeResource) -> dict[str, Any]:
         import capo_organizations.types.handshake_resources
 
         out["resources"] = (
-            capo_organizations.types.handshake_resources.redact_sensitive(
+            capo_organizations.types.handshake_resources._redact_sensitive(
                 value["resources"]
             )
         )

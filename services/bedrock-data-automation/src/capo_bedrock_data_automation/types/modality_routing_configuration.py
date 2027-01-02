@@ -24,44 +24,50 @@ class ModalityRoutingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModalityRoutingConfiguration) -> dict:
+def _serialize_json(value: ModalityRoutingConfiguration) -> dict:
     out: dict = {}
     if "jpeg" in value:
         import capo_bedrock_data_automation.types.desired_modality
 
         out["jpeg"] = (
-            capo_bedrock_data_automation.types.desired_modality.serialize_json(
+            capo_bedrock_data_automation.types.desired_modality._serialize_json(
                 value["jpeg"]
             )
         )
     if "png" in value:
         import capo_bedrock_data_automation.types.desired_modality
 
-        out["png"] = capo_bedrock_data_automation.types.desired_modality.serialize_json(
-            value["png"]
+        out["png"] = (
+            capo_bedrock_data_automation.types.desired_modality._serialize_json(
+                value["png"]
+            )
         )
     if "mp4" in value:
         import capo_bedrock_data_automation.types.desired_modality
 
-        out["mp4"] = capo_bedrock_data_automation.types.desired_modality.serialize_json(
-            value["mp4"]
+        out["mp4"] = (
+            capo_bedrock_data_automation.types.desired_modality._serialize_json(
+                value["mp4"]
+            )
         )
     if "mov" in value:
         import capo_bedrock_data_automation.types.desired_modality
 
-        out["mov"] = capo_bedrock_data_automation.types.desired_modality.serialize_json(
-            value["mov"]
+        out["mov"] = (
+            capo_bedrock_data_automation.types.desired_modality._serialize_json(
+                value["mov"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ModalityRoutingConfiguration:
+def _deserialize_json(data: dict) -> ModalityRoutingConfiguration:
     out: ModalityRoutingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("jpeg") is not None:
         import capo_bedrock_data_automation.types.desired_modality
 
         out["jpeg"] = (
-            capo_bedrock_data_automation.types.desired_modality.deserialize_json(
+            capo_bedrock_data_automation.types.desired_modality._deserialize_json(
                 data["jpeg"]
             )
         )
@@ -69,7 +75,7 @@ def deserialize_json(data: dict) -> ModalityRoutingConfiguration:
         import capo_bedrock_data_automation.types.desired_modality
 
         out["png"] = (
-            capo_bedrock_data_automation.types.desired_modality.deserialize_json(
+            capo_bedrock_data_automation.types.desired_modality._deserialize_json(
                 data["png"]
             )
         )
@@ -77,7 +83,7 @@ def deserialize_json(data: dict) -> ModalityRoutingConfiguration:
         import capo_bedrock_data_automation.types.desired_modality
 
         out["mp4"] = (
-            capo_bedrock_data_automation.types.desired_modality.deserialize_json(
+            capo_bedrock_data_automation.types.desired_modality._deserialize_json(
                 data["mp4"]
             )
         )
@@ -85,7 +91,7 @@ def deserialize_json(data: dict) -> ModalityRoutingConfiguration:
         import capo_bedrock_data_automation.types.desired_modality
 
         out["mov"] = (
-            capo_bedrock_data_automation.types.desired_modality.deserialize_json(
+            capo_bedrock_data_automation.types.desired_modality._deserialize_json(
                 data["mov"]
             )
         )

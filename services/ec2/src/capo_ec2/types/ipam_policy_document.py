@@ -29,7 +29,7 @@ class IpamPolicyDocument(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPolicyDocument:
+def _deserialize_ec2_query(el: Element) -> IpamPolicyDocument:
     out: IpamPolicyDocument = {}  # type: ignore[typeddict-item]
     child_ipam_policy_id = el.find("ipamPolicyId")
     if child_ipam_policy_id is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> IpamPolicyDocument:
         import capo_ec2.types.ipam_policy_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.ipam_policy_resource_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_policy_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> IpamPolicyDocument:
         import capo_ec2.types.ipam_policy_allocation_rule_list
 
         out["allocation_rules"] = (
-            capo_ec2.types.ipam_policy_allocation_rule_list.deserialize_ec2_query(
+            capo_ec2.types.ipam_policy_allocation_rule_list._deserialize_ec2_query(
                 child_allocation_rules
             )
         )

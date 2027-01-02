@@ -9,12 +9,12 @@ Namespaces: TypeAlias = list["capo_quicksight.types.namespace_info_v2.NamespaceI
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Namespaces:
+def _deserialize_json(data: list) -> Namespaces:
     import capo_quicksight.types.namespace_info_v2
 
     out: Namespaces = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.namespace_info_v2.deserialize_json(item))
+        out.append(capo_quicksight.types.namespace_info_v2._deserialize_json(item))
     return out

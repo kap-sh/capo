@@ -16,11 +16,11 @@ class AccountingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountingRequest) -> dict:
+def _serialize_aws_json_1_0(value: AccountingRequest) -> dict:
     out: dict = {}
     if "default_purge_time_in_days" in value:
         out["defaultPurgeTimeInDays"] = value["default_purge_time_in_days"]
     import capo_pcs.types.accounting_mode
 
-    out["mode"] = capo_pcs.types.accounting_mode.serialize_aws_json_1_0(value["mode"])
+    out["mode"] = capo_pcs.types.accounting_mode._serialize_aws_json_1_0(value["mode"])
     return out

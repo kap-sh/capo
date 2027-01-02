@@ -6,9 +6,9 @@ CACertificateUpdateAction: TypeAlias = Literal["DEACTIVATE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CACertificateUpdateAction) -> str:
+def _serialize_json(value: CACertificateUpdateAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CACertificateUpdateAction:
+def _deserialize_json(data: str) -> CACertificateUpdateAction:
     return cast(CACertificateUpdateAction, data)

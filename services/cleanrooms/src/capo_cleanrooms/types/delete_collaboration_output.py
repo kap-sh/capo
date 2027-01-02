@@ -8,6 +8,6 @@ class DeleteCollaborationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCollaborationOutput:
+def _deserialize_json(data: dict) -> DeleteCollaborationOutput:
     out: DeleteCollaborationOutput = {}  # type: ignore[typeddict-item]
     return out

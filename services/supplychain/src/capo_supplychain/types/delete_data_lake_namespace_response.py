@@ -17,7 +17,7 @@ class DeleteDataLakeNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataLakeNamespaceResponse:
+def _deserialize_json(data: dict) -> DeleteDataLakeNamespaceResponse:
     out: DeleteDataLakeNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]

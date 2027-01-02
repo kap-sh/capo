@@ -20,7 +20,7 @@ class IntermediateTableOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableOutputConfiguration) -> dict:
+def _serialize_json(value: IntermediateTableOutputConfiguration) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["arn"] = value["arn"]
@@ -28,7 +28,7 @@ def serialize_json(value: IntermediateTableOutputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntermediateTableOutputConfiguration:
+def _deserialize_json(data: dict) -> IntermediateTableOutputConfiguration:
     out: IntermediateTableOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

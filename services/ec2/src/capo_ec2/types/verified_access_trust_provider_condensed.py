@@ -33,7 +33,7 @@ class VerifiedAccessTrustProviderCondensed(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderCondensed:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderCondensed:
     out: VerifiedAccessTrustProviderCondensed = {}  # type: ignore[typeddict-item]
     child_verified_access_trust_provider_id = el.find("verifiedAccessTrustProviderId")
     if child_verified_access_trust_provider_id is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderCondensed:
         import capo_ec2.types.trust_provider_type
 
         out["trust_provider_type"] = (
-            capo_ec2.types.trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.trust_provider_type._deserialize_ec2_query(
                 child_trust_provider_type
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderCondensed:
         import capo_ec2.types.user_trust_provider_type
 
         out["user_trust_provider_type"] = (
-            capo_ec2.types.user_trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.user_trust_provider_type._deserialize_ec2_query(
                 child_user_trust_provider_type
             )
         )
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderCondensed:
         import capo_ec2.types.device_trust_provider_type
 
         out["device_trust_provider_type"] = (
-            capo_ec2.types.device_trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.device_trust_provider_type._deserialize_ec2_query(
                 child_device_trust_provider_type
             )
         )

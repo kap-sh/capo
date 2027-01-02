@@ -21,20 +21,20 @@ class SelfManagedConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedConfigurationInput) -> dict:
+def _serialize_json(value: SelfManagedConfigurationInput) -> dict:
     out: dict = {}
     if "trigger_conditions" in value:
         import capo_bedrock_agentcore_control.types.trigger_condition_input_list
 
         out["triggerConditions"] = (
-            capo_bedrock_agentcore_control.types.trigger_condition_input_list.serialize_json(
+            capo_bedrock_agentcore_control.types.trigger_condition_input_list._serialize_json(
                 value["trigger_conditions"]
             )
         )
     import capo_bedrock_agentcore_control.types.invocation_configuration_input
 
     out["invocationConfiguration"] = (
-        capo_bedrock_agentcore_control.types.invocation_configuration_input.serialize_json(
+        capo_bedrock_agentcore_control.types.invocation_configuration_input._serialize_json(
             value["invocation_configuration"]
         )
     )

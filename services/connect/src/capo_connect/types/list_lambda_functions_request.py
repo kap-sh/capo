@@ -20,6 +20,6 @@ class ListLambdaFunctionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLambdaFunctionsRequest) -> dict:
+def _serialize_json(value: ListLambdaFunctionsRequest) -> dict:
     out: dict = {}
     return out

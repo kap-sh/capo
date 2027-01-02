@@ -22,13 +22,13 @@ class BatchRevokeSessionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRevokeSessionsInput) -> dict:
+def _serialize_json(value: BatchRevokeSessionsInput) -> dict:
     out: dict = {}
     if "principal_arn" in value:
         out["principalArn"] = value["principal_arn"]
     import capo_signin.types.session_arn_list
 
-    out["sessionArns"] = capo_signin.types.session_arn_list.serialize_json(
+    out["sessionArns"] = capo_signin.types.session_arn_list._serialize_json(
         value["session_arns"]
     )
     if "reason" in value:

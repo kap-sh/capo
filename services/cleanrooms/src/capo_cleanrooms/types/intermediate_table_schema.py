@@ -14,12 +14,12 @@ class IntermediateTableSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableSchema:
+def _deserialize_json(data: dict) -> IntermediateTableSchema:
     out: IntermediateTableSchema = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:
         import capo_cleanrooms.types.column_list
 
-        out["columns"] = capo_cleanrooms.types.column_list.deserialize_json(
+        out["columns"] = capo_cleanrooms.types.column_list._deserialize_json(
             data["columns"]
         )
     else:

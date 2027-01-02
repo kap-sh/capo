@@ -16,7 +16,7 @@ class UpdateRepositoryNameInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRepositoryNameInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRepositoryNameInput) -> dict:
     out: dict = {}
     out["oldName"] = value["old_name"]
     out["newName"] = value["new_name"]

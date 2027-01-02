@@ -19,7 +19,7 @@ EnableImageResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableImageResult:
+def _deserialize_ec2_query(el: Element) -> EnableImageResult:
     out: EnableImageResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

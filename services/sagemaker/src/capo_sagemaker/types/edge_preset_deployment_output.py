@@ -29,13 +29,13 @@ class EdgePresetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EdgePresetDeploymentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> EdgePresetDeploymentOutput:
     out: EdgePresetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sagemaker.types.edge_preset_deployment_type
 
         out["type"] = (
-            capo_sagemaker.types.edge_preset_deployment_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_preset_deployment_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> EdgePresetDeploymentOutput:
         import capo_sagemaker.types.edge_preset_deployment_status
 
         out["status"] = (
-            capo_sagemaker.types.edge_preset_deployment_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_preset_deployment_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

@@ -21,14 +21,14 @@ class FleetLaunchTemplateConfigRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetLaunchTemplateConfigRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_template_specification" in value:
         import capo_ec2.types.fleet_launch_template_specification_request
 
-        capo_ec2.types.fleet_launch_template_specification_request.serialize_ec2_query(
+        capo_ec2.types.fleet_launch_template_specification_request._serialize_ec2_query(
             value["launch_template_specification"],
             pairs,
             f"{key_prefix}LaunchTemplateSpecification",
@@ -36,18 +36,18 @@ def serialize_ec2_query(
     if "overrides" in value:
         import capo_ec2.types.fleet_launch_template_overrides_list_request
 
-        capo_ec2.types.fleet_launch_template_overrides_list_request.serialize_ec2_query(
+        capo_ec2.types.fleet_launch_template_overrides_list_request._serialize_ec2_query(
             value["overrides"], pairs, f"{key_prefix}Overrides"
         )
 
 
-def redact_sensitive(value: FleetLaunchTemplateConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: FleetLaunchTemplateConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_template_specification" in value:
         import capo_ec2.types.fleet_launch_template_specification_request
 
         out["launch_template_specification"] = (
-            capo_ec2.types.fleet_launch_template_specification_request.redact_sensitive(
+            capo_ec2.types.fleet_launch_template_specification_request._redact_sensitive(
                 value["launch_template_specification"]
             )
         )

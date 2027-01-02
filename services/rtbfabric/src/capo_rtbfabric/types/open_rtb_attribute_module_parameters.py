@@ -24,23 +24,23 @@ class OpenRtbAttributeModuleParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenRtbAttributeModuleParameters) -> dict:
+def _serialize_json(value: OpenRtbAttributeModuleParameters) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.filter_type
 
-    out["filterType"] = capo_rtbfabric.types.filter_type.serialize_json(
+    out["filterType"] = capo_rtbfabric.types.filter_type._serialize_json(
         value["filter_type"]
     )
     import capo_rtbfabric.types.filter_configuration
 
     out["filterConfiguration"] = (
-        capo_rtbfabric.types.filter_configuration.serialize_json(
+        capo_rtbfabric.types.filter_configuration._serialize_json(
             value["filter_configuration"]
         )
     )
     import capo_rtbfabric.types.action
 
-    out["action"] = capo_rtbfabric.types.action.serialize_json(value["action"])
+    out["action"] = capo_rtbfabric.types.action._serialize_json(value["action"])
     out["holdbackPercentage"] = (
         "NaN"
         if value["holdback_percentage"] != value["holdback_percentage"]
@@ -53,12 +53,12 @@ def serialize_json(value: OpenRtbAttributeModuleParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OpenRtbAttributeModuleParameters:
+def _deserialize_json(data: dict) -> OpenRtbAttributeModuleParameters:
     out: OpenRtbAttributeModuleParameters = {}  # type: ignore[typeddict-item]
     if data.get("filterType") is not None:
         import capo_rtbfabric.types.filter_type
 
-        out["filter_type"] = capo_rtbfabric.types.filter_type.deserialize_json(
+        out["filter_type"] = capo_rtbfabric.types.filter_type._deserialize_json(
             data["filterType"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> OpenRtbAttributeModuleParameters:
         import capo_rtbfabric.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_rtbfabric.types.filter_configuration.deserialize_json(
+            capo_rtbfabric.types.filter_configuration._deserialize_json(
                 data["filterConfiguration"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> OpenRtbAttributeModuleParameters:
     if data.get("action") is not None:
         import capo_rtbfabric.types.action
 
-        out["action"] = capo_rtbfabric.types.action.deserialize_json(data["action"])
+        out["action"] = capo_rtbfabric.types.action._deserialize_json(data["action"])
     else:
         out["action"] = {"$unknown": {"name": ""}}
     if data.get("holdbackPercentage") is not None:

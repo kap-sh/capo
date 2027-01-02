@@ -36,13 +36,13 @@ class StripeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StripeConfigurationOutput:
+def _deserialize_json(data: dict) -> StripeConfigurationOutput:
     out: StripeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("restrictedKeyArn") is not None:
         import capo_bedrock_agentcore_control.types.secret
 
         out["restricted_key_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["restrictedKeyArn"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StripeConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["restricted_key_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["restrictedKeySource"]
             )
         )

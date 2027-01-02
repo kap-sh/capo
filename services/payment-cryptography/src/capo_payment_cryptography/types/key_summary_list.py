@@ -11,7 +11,7 @@ KeySummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> KeySummaryList:
+def _deserialize_aws_json_1_0(data: list) -> KeySummaryList:
     import capo_payment_cryptography.types.key_summary
 
     out: KeySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> KeySummaryList:
         if item is None:
             continue
         out.append(
-            capo_payment_cryptography.types.key_summary.deserialize_aws_json_1_0(item)
+            capo_payment_cryptography.types.key_summary._deserialize_aws_json_1_0(item)
         )
     return out

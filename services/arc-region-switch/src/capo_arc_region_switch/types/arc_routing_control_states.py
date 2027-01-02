@@ -11,20 +11,20 @@ ArcRoutingControlStates: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArcRoutingControlStates) -> list:
+def _serialize_aws_json_1_0(value: ArcRoutingControlStates) -> list:
     import capo_arc_region_switch.types.arc_routing_control_state
 
     out: list = []
     for item in value:
         out.append(
-            capo_arc_region_switch.types.arc_routing_control_state.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.arc_routing_control_state._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ArcRoutingControlStates:
+def _deserialize_aws_json_1_0(data: list) -> ArcRoutingControlStates:
     import capo_arc_region_switch.types.arc_routing_control_state
 
     out: ArcRoutingControlStates = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ArcRoutingControlStates:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.arc_routing_control_state.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.arc_routing_control_state._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_0(data: list) -> ArcRoutingControlStates:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArcRoutingControlStates) -> list:
+def _serialize_cbor(value: ArcRoutingControlStates) -> list:
     import capo_arc_region_switch.types.arc_routing_control_state
 
     out: list = []
     for item in value:
         out.append(
-            capo_arc_region_switch.types.arc_routing_control_state.serialize_cbor(item)
+            capo_arc_region_switch.types.arc_routing_control_state._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ArcRoutingControlStates:
+def _deserialize_cbor(data: list) -> ArcRoutingControlStates:
     import capo_arc_region_switch.types.arc_routing_control_state
 
     out: ArcRoutingControlStates = []
@@ -59,7 +59,7 @@ def deserialize_cbor(data: list) -> ArcRoutingControlStates:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.arc_routing_control_state.deserialize_cbor(
+            capo_arc_region_switch.types.arc_routing_control_state._deserialize_cbor(
                 item
             )
         )

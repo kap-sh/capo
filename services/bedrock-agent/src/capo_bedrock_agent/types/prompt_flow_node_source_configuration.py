@@ -28,7 +28,7 @@ PromptFlowNodeSourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptFlowNodeSourceConfiguration) -> dict:
+def _serialize_json(value: PromptFlowNodeSourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PromptFlowNodeSourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: PromptFlowNodeSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_flow_node_resource_configuration
 
         return {
-            "resource": capo_bedrock_agent.types.prompt_flow_node_resource_configuration.serialize_json(
+            "resource": capo_bedrock_agent.types.prompt_flow_node_resource_configuration._serialize_json(
                 value["resource"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: PromptFlowNodeSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_flow_node_inline_configuration
 
         return {
-            "inline": capo_bedrock_agent.types.prompt_flow_node_inline_configuration.serialize_json(
+            "inline": capo_bedrock_agent.types.prompt_flow_node_inline_configuration._serialize_json(
                 value["inline"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: PromptFlowNodeSourceConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> PromptFlowNodeSourceConfiguration:
+def _deserialize_json(data: dict) -> PromptFlowNodeSourceConfiguration:
     if data.get("resource") is not None:
         import capo_bedrock_agent.types.prompt_flow_node_resource_configuration
 
         return {
-            "resource": capo_bedrock_agent.types.prompt_flow_node_resource_configuration.deserialize_json(
+            "resource": capo_bedrock_agent.types.prompt_flow_node_resource_configuration._deserialize_json(
                 data["resource"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> PromptFlowNodeSourceConfiguration:
         import capo_bedrock_agent.types.prompt_flow_node_inline_configuration
 
         return {
-            "inline": capo_bedrock_agent.types.prompt_flow_node_inline_configuration.deserialize_json(
+            "inline": capo_bedrock_agent.types.prompt_flow_node_inline_configuration._deserialize_json(
                 data["inline"]
             )
         }
@@ -83,13 +83,13 @@ def deserialize_json(data: dict) -> PromptFlowNodeSourceConfiguration:
         )
 
 
-def redact_sensitive(value: PromptFlowNodeSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PromptFlowNodeSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline" in value:
         import capo_bedrock_agent.types.prompt_flow_node_inline_configuration
 
         out["inline"] = (
-            capo_bedrock_agent.types.prompt_flow_node_inline_configuration.redact_sensitive(
+            capo_bedrock_agent.types.prompt_flow_node_inline_configuration._redact_sensitive(
                 value["inline"]
             )
         )

@@ -27,7 +27,7 @@ class DiscovererSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DiscovererSummary:
+def _deserialize_json(data: dict) -> DiscovererSummary:
     out: DiscovererSummary = {}  # type: ignore[typeddict-item]
     if data.get("DiscovererArn") is not None:
         out["discoverer_arn"] = data["DiscovererArn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> DiscovererSummary:
     if data.get("State") is not None:
         import capo_schemas.types.discoverer_state
 
-        out["state"] = capo_schemas.types.discoverer_state.deserialize_json(
+        out["state"] = capo_schemas.types.discoverer_state._deserialize_json(
             data["State"]
         )
     if data.get("CrossAccount") is not None:
@@ -46,5 +46,5 @@ def deserialize_json(data: dict) -> DiscovererSummary:
     if data.get("tags") is not None:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_schemas.types.tags._deserialize_json(data["tags"])
     return out

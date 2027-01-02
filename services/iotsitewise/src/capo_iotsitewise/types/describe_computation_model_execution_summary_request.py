@@ -21,6 +21,6 @@ class DescribeComputationModelExecutionSummaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeComputationModelExecutionSummaryRequest) -> dict:
+def _serialize_json(value: DescribeComputationModelExecutionSummaryRequest) -> dict:
     out: dict = {}
     return out

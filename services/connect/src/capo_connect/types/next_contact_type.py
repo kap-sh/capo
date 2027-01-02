@@ -6,5 +6,5 @@ NextContactType: TypeAlias = Literal["QUICK_CONNECT",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NextContactType:
+def _deserialize_json(data: str) -> NextContactType:
     return cast(NextContactType, data)

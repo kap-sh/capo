@@ -21,7 +21,7 @@ class PutIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutIntegrationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutIntegrationResponse:
     out: PutIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationName") is not None:
         out["integration_name"] = data["integrationName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutIntegrationResponse:
         import capo_cloudwatch_logs.types.integration_status
 
         out["integration_status"] = (
-            capo_cloudwatch_logs.types.integration_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_status._deserialize_aws_json_1_1(
                 data["integrationStatus"]
             )
         )

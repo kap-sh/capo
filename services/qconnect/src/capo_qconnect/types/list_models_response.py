@@ -17,13 +17,13 @@ class ListModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListModelsResponse:
+def _deserialize_json(data: dict) -> ListModelsResponse:
     out: ListModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelSummaries") is not None:
         import capo_qconnect.types.model_summary_list
 
         out["model_summaries"] = (
-            capo_qconnect.types.model_summary_list.deserialize_json(
+            capo_qconnect.types.model_summary_list._deserialize_json(
                 data["modelSummaries"]
             )
         )

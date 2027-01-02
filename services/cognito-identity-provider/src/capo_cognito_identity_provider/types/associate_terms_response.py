@@ -16,13 +16,13 @@ class AssociateTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateTermsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateTermsResponse:
     out: AssociateTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TermsAssociation") is not None:
         import capo_cognito_identity_provider.types.terms_association_type
 
         out["terms_association"] = (
-            capo_cognito_identity_provider.types.terms_association_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.terms_association_type._deserialize_aws_json_1_1(
                 data["TermsAssociation"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateTermsResponse:
     return out
 
 
-def redact_sensitive(value: AssociateTermsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateTermsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "terms_association" in value:
         import capo_cognito_identity_provider.types.terms_association_type
 
         out["terms_association"] = (
-            capo_cognito_identity_provider.types.terms_association_type.redact_sensitive(
+            capo_cognito_identity_provider.types.terms_association_type._redact_sensitive(
                 value["terms_association"]
             )
         )

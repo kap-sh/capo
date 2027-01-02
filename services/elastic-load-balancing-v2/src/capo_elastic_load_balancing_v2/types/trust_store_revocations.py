@@ -13,26 +13,26 @@ TrustStoreRevocations: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrustStoreRevocations:
+def _deserialize_query(el: Element) -> TrustStoreRevocations:
     import capo_elastic_load_balancing_v2.types.trust_store_revocation
 
     out: TrustStoreRevocations = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.trust_store_revocation.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_revocation._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TrustStoreRevocations:
+def _deserialize_query_flat(parent: Element, tag: str) -> TrustStoreRevocations:
     import capo_elastic_load_balancing_v2.types.trust_store_revocation
 
     out: TrustStoreRevocations = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.trust_store_revocation.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_revocation._deserialize_query(
                 child
             )
         )

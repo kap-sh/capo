@@ -19,13 +19,13 @@ class ListEntitiesDetectionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEntitiesDetectionJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEntitiesDetectionJobsResponse:
     out: ListEntitiesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitiesDetectionJobPropertiesList") is not None:
         import capo_comprehend.types.entities_detection_job_properties_list
 
         out["entities_detection_job_properties_list"] = (
-            capo_comprehend.types.entities_detection_job_properties_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entities_detection_job_properties_list._deserialize_aws_json_1_1(
                 data["EntitiesDetectionJobPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntitiesDetectionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEntitiesDetectionJobsResponse:
+def _deserialize_cbor(data: dict) -> ListEntitiesDetectionJobsResponse:
     out: ListEntitiesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitiesDetectionJobPropertiesList") is not None:
         import capo_comprehend.types.entities_detection_job_properties_list
 
         out["entities_detection_job_properties_list"] = (
-            capo_comprehend.types.entities_detection_job_properties_list.deserialize_cbor(
+            capo_comprehend.types.entities_detection_job_properties_list._deserialize_cbor(
                 data["EntitiesDetectionJobPropertiesList"]
             )
         )

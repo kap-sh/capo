@@ -11,21 +11,21 @@ GeocodePreferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodePreferenceList) -> list:
+def _serialize_json(value: GeocodePreferenceList) -> list:
     import capo_quicksight.types.geocode_preference
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.geocode_preference.serialize_json(item))
+        out.append(capo_quicksight.types.geocode_preference._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> GeocodePreferenceList:
+def _deserialize_json(data: list) -> GeocodePreferenceList:
     import capo_quicksight.types.geocode_preference
 
     out: GeocodePreferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.geocode_preference.deserialize_json(item))
+        out.append(capo_quicksight.types.geocode_preference._deserialize_json(item))
     return out

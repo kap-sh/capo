@@ -17,12 +17,12 @@ class ListFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFiltersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFiltersResponse:
     out: ListFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Filters") is not None:
         import capo_personalize.types.filters
 
-        out["filters"] = capo_personalize.types.filters.deserialize_aws_json_1_1(
+        out["filters"] = capo_personalize.types.filters._deserialize_aws_json_1_1(
             data["Filters"]
         )
     if data.get("nextToken") is not None:

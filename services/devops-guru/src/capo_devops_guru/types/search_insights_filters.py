@@ -28,25 +28,25 @@ class SearchInsightsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInsightsFilters) -> dict:
+def _serialize_json(value: SearchInsightsFilters) -> dict:
     out: dict = {}
     if "severities" in value:
         import capo_devops_guru.types.insight_severities
 
-        out["Severities"] = capo_devops_guru.types.insight_severities.serialize_json(
+        out["Severities"] = capo_devops_guru.types.insight_severities._serialize_json(
             value["severities"]
         )
     if "statuses" in value:
         import capo_devops_guru.types.insight_statuses
 
-        out["Statuses"] = capo_devops_guru.types.insight_statuses.serialize_json(
+        out["Statuses"] = capo_devops_guru.types.insight_statuses._serialize_json(
             value["statuses"]
         )
     if "resource_collection" in value:
         import capo_devops_guru.types.resource_collection
 
         out["ResourceCollection"] = (
-            capo_devops_guru.types.resource_collection.serialize_json(
+            capo_devops_guru.types.resource_collection._serialize_json(
                 value["resource_collection"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: SearchInsightsFilters) -> dict:
         import capo_devops_guru.types.service_collection
 
         out["ServiceCollection"] = (
-            capo_devops_guru.types.service_collection.serialize_json(
+            capo_devops_guru.types.service_collection._serialize_json(
                 value["service_collection"]
             )
         )

@@ -29,13 +29,13 @@ class IdentitySourceItemDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdentitySourceItemDetails:
+def _deserialize_aws_json_1_0(data: dict) -> IdentitySourceItemDetails:
     out: IdentitySourceItemDetails = {}  # type: ignore[typeddict-item]
     if data.get("clientIds") is not None:
         import capo_verifiedpermissions.types.client_ids
 
         out["client_ids"] = (
-            capo_verifiedpermissions.types.client_ids.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.client_ids._deserialize_aws_json_1_0(
                 data["clientIds"]
             )
         )
@@ -47,19 +47,19 @@ def deserialize_aws_json_1_0(data: dict) -> IdentitySourceItemDetails:
         import capo_verifiedpermissions.types.open_id_issuer
 
         out["open_id_issuer"] = (
-            capo_verifiedpermissions.types.open_id_issuer.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.open_id_issuer._deserialize_aws_json_1_0(
                 data["openIdIssuer"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IdentitySourceItemDetails) -> dict[str, Any]:
+def _redact_sensitive(value: IdentitySourceItemDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
-        out["client_ids"] = capo_verifiedpermissions.types.client_ids.redact_sensitive(
+        out["client_ids"] = capo_verifiedpermissions.types.client_ids._redact_sensitive(
             value["client_ids"]
         )
     return out

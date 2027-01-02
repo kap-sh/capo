@@ -185,7 +185,7 @@ class DetectiveClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DetectiveClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -254,7 +254,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInvitation")
         )
         input_: capo_detective.types.accept_invitation_request.AcceptInvitationRequest = {
@@ -304,7 +304,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetGraphMemberDatasources")
         )
         input_: capo_detective.types.batch_get_graph_member_datasources_request.BatchGetGraphMemberDatasourcesRequest = {
@@ -353,7 +353,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetMembershipDatasources")
         )
         input_: capo_detective.types.batch_get_membership_datasources_request.BatchGetMembershipDatasourcesRequest = {
@@ -401,7 +401,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGraph")
         )
         input_: capo_detective.types.create_graph_request.CreateGraphRequest = {}
@@ -463,16 +463,18 @@ class DetectiveClient:
         ) -> dict[str, Any]:
             import capo_detective.types.create_members_request
 
-            return capo_detective.types.create_members_request.redact_sensitive(input_)
+            return capo_detective.types.create_members_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_detective.types.create_members_response.CreateMembersResponse",
         ) -> dict[str, Any]:
             import capo_detective.types.create_members_response
 
-            return capo_detective.types.create_members_response.redact_sensitive(output)
+            return capo_detective.types.create_members_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMembers",
@@ -528,7 +530,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGraph")
         )
         input_: capo_detective.types.delete_graph_request.DeleteGraphRequest = {
@@ -579,7 +581,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMembers")
         )
         input_: capo_detective.types.delete_members_request.DeleteMembersRequest = {
@@ -628,7 +630,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfiguration")
         )
         input_: capo_detective.types.describe_organization_configuration_request.DescribeOrganizationConfigurationRequest = {
@@ -666,7 +668,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOrganizationAdminAccount")
         )
 
@@ -710,7 +712,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMembership")
         )
         input_: capo_detective.types.disassociate_membership_request.DisassociateMembershipRequest = {
@@ -756,7 +758,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOrganizationAdminAccount")
         )
         input_: capo_detective.types.enable_organization_admin_account_request.EnableOrganizationAdminAccountRequest = {
@@ -807,7 +809,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvestigation")
         )
         input_: capo_detective.types.get_investigation_request.GetInvestigationRequest = {
@@ -863,9 +865,9 @@ class DetectiveClient:
         ) -> dict[str, Any]:
             import capo_detective.types.get_members_response
 
-            return capo_detective.types.get_members_response.redact_sensitive(output)
+            return capo_detective.types.get_members_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMembers", redact_output=_redact_output),
         )
@@ -923,7 +925,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasourcePackages")
         )
         input_: capo_detective.types.list_datasource_packages_request.ListDatasourcePackagesRequest = {
@@ -1006,7 +1008,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGraphs")
         )
         input_: capo_detective.types.list_graphs_request.ListGraphsRequest = {}
@@ -1093,7 +1095,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndicators")
         )
         input_: capo_detective.types.list_indicators_request.ListIndicatorsRequest = {
@@ -1163,7 +1165,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvestigations")
         )
         input_: capo_detective.types.list_investigations_request.ListInvestigationsRequest = {
@@ -1229,11 +1231,11 @@ class DetectiveClient:
         ) -> dict[str, Any]:
             import capo_detective.types.list_invitations_response
 
-            return capo_detective.types.list_invitations_response.redact_sensitive(
+            return capo_detective.types.list_invitations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListInvitations", redact_output=_redact_output),
         )
@@ -1321,9 +1323,9 @@ class DetectiveClient:
         ) -> dict[str, Any]:
             import capo_detective.types.list_members_response
 
-            return capo_detective.types.list_members_response.redact_sensitive(output)
+            return capo_detective.types.list_members_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListMembers", redact_output=_redact_output),
         )
@@ -1408,7 +1410,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationAdminAccounts")
         )
         input_: capo_detective.types.list_organization_admin_accounts_request.ListOrganizationAdminAccountsRequest = {}
@@ -1482,7 +1484,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_detective.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1529,7 +1531,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectInvitation")
         )
         input_: capo_detective.types.reject_invitation_request.RejectInvitationRequest = {
@@ -1584,7 +1586,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInvestigation")
         )
         input_: capo_detective.types.start_investigation_request.StartInvestigationRequest = {
@@ -1637,7 +1639,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMonitoringMember")
         )
         input_: capo_detective.types.start_monitoring_member_request.StartMonitoringMemberRequest = {
@@ -1688,7 +1690,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_detective.types.tag_resource_request.TagResourceRequest = {
@@ -1739,7 +1741,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_detective.types.untag_resource_request.UntagResourceRequest = {
@@ -1789,7 +1791,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDatasourcePackages")
         )
         input_: capo_detective.types.update_datasource_packages_request.UpdateDatasourcePackagesRequest = {
@@ -1841,7 +1843,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInvestigationState")
         )
         input_: capo_detective.types.update_investigation_state_request.UpdateInvestigationStateRequest = {
@@ -1891,7 +1893,7 @@ class DetectiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOrganizationConfiguration")
         )
         input_: capo_detective.types.update_organization_configuration_request.UpdateOrganizationConfigurationRequest = {

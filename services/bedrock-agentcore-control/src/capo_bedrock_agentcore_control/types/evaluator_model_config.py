@@ -31,7 +31,7 @@ EvaluatorModelConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorModelConfig) -> dict:
+def _serialize_json(value: EvaluatorModelConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluatorModelConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: EvaluatorModelConfig) -> dict:
         import capo_bedrock_agentcore_control.types.bedrock_evaluator_model_config
 
         return {
-            "bedrockEvaluatorModelConfig": capo_bedrock_agentcore_control.types.bedrock_evaluator_model_config.serialize_json(
+            "bedrockEvaluatorModelConfig": capo_bedrock_agentcore_control.types.bedrock_evaluator_model_config._serialize_json(
                 value["bedrockEvaluatorModelConfig"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: EvaluatorModelConfig) -> dict:
         import capo_bedrock_agentcore_control.types.open_responses_evaluator_model_config
 
         return {
-            "responsesEvaluatorModelConfig": capo_bedrock_agentcore_control.types.open_responses_evaluator_model_config.serialize_json(
+            "responsesEvaluatorModelConfig": capo_bedrock_agentcore_control.types.open_responses_evaluator_model_config._serialize_json(
                 value["responsesEvaluatorModelConfig"]
             )
         }
@@ -56,12 +56,12 @@ def serialize_json(value: EvaluatorModelConfig) -> dict:
         raise SerializationError("EvaluatorModelConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluatorModelConfig:
+def _deserialize_json(data: dict) -> EvaluatorModelConfig:
     if data.get("bedrockEvaluatorModelConfig") is not None:
         import capo_bedrock_agentcore_control.types.bedrock_evaluator_model_config
 
         return {
-            "bedrockEvaluatorModelConfig": capo_bedrock_agentcore_control.types.bedrock_evaluator_model_config.deserialize_json(
+            "bedrockEvaluatorModelConfig": capo_bedrock_agentcore_control.types.bedrock_evaluator_model_config._deserialize_json(
                 data["bedrockEvaluatorModelConfig"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> EvaluatorModelConfig:
         import capo_bedrock_agentcore_control.types.open_responses_evaluator_model_config
 
         return {
-            "responsesEvaluatorModelConfig": capo_bedrock_agentcore_control.types.open_responses_evaluator_model_config.deserialize_json(
+            "responsesEvaluatorModelConfig": capo_bedrock_agentcore_control.types.open_responses_evaluator_model_config._deserialize_json(
                 data["responsesEvaluatorModelConfig"]
             )
         }

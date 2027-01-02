@@ -24,7 +24,7 @@ class AcceptAgreementPaymentRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptAgreementPaymentRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: AcceptAgreementPaymentRequestInput) -> dict:
     out: dict = {}
     out["paymentRequestId"] = value["payment_request_id"]
     out["agreementId"] = value["agreement_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: AcceptAgreementPaymentRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptAgreementPaymentRequestInput) -> dict:
+def _serialize_cbor(value: AcceptAgreementPaymentRequestInput) -> dict:
     out: dict = {}
     out["paymentRequestId"] = value["payment_request_id"]
     out["agreementId"] = value["agreement_id"]

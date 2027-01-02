@@ -82,7 +82,7 @@ class Config:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfig")
         )
         input_: capo_groundstation.types.create_config_request.CreateConfigRequest = {
@@ -134,7 +134,7 @@ class Config:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfig")
         )
         input_: capo_groundstation.types.get_config_request.GetConfigRequest = {
@@ -188,7 +188,7 @@ class Config:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfig")
         )
         input_: capo_groundstation.types.update_config_request.UpdateConfigRequest = {
@@ -240,7 +240,7 @@ class Config:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfig")
         )
         input_: capo_groundstation.types.delete_config_request.DeleteConfigRequest = {
@@ -294,7 +294,7 @@ class Config:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfigs")
         )
         input_: capo_groundstation.types.list_configs_request.ListConfigsRequest = {}
@@ -354,7 +354,7 @@ class AsyncConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfig")
         )
         input_: capo_groundstation.types.create_config_request.CreateConfigRequest = {
@@ -407,7 +407,7 @@ class AsyncConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfig")
         )
         input_: capo_groundstation.types.get_config_request.GetConfigRequest = {
@@ -462,7 +462,7 @@ class AsyncConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfig")
         )
         input_: capo_groundstation.types.update_config_request.UpdateConfigRequest = {
@@ -515,7 +515,7 @@ class AsyncConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfig")
         )
         input_: capo_groundstation.types.delete_config_request.DeleteConfigRequest = {
@@ -570,7 +570,7 @@ class AsyncConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfigs")
         )
         input_: capo_groundstation.types.list_configs_request.ListConfigsRequest = {}

@@ -70,7 +70,7 @@ class Ipam(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ipam:
+def _deserialize_ec2_query(el: Element) -> Ipam:
     out: Ipam = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -101,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> Ipam:
         import capo_ec2.types.ipam_operating_region_set
 
         out["operating_regions"] = (
-            capo_ec2.types.ipam_operating_region_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_operating_region_set._deserialize_ec2_query(
                 child_operating_regions
             )
         )
@@ -109,12 +109,12 @@ def deserialize_ec2_query(el: Element) -> Ipam:
     if child_state is not None:
         import capo_ec2.types.ipam_state
 
-        out["state"] = capo_ec2.types.ipam_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.ipam_state._deserialize_ec2_query(child_state)
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_default_resource_discovery_id = el.find("defaultResourceDiscoveryId")
     if child_default_resource_discovery_id is not None:
         out["default_resource_discovery_id"] = str(
@@ -141,7 +141,7 @@ def deserialize_ec2_query(el: Element) -> Ipam:
     if child_tier is not None:
         import capo_ec2.types.ipam_tier
 
-        out["tier"] = capo_ec2.types.ipam_tier.deserialize_ec2_query(child_tier)
+        out["tier"] = capo_ec2.types.ipam_tier._deserialize_ec2_query(child_tier)
     child_enable_private_gua = el.find("enablePrivateGua")
     if child_enable_private_gua is not None:
         out["enable_private_gua"] = (
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> Ipam:
         import capo_ec2.types.ipam_metered_account
 
         out["metered_account"] = (
-            capo_ec2.types.ipam_metered_account.deserialize_ec2_query(
+            capo_ec2.types.ipam_metered_account._deserialize_ec2_query(
                 child_metered_account
             )
         )

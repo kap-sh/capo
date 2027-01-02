@@ -20,39 +20,39 @@ class ClientAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientAuthentication) -> dict:
+def _serialize_json(value: ClientAuthentication) -> dict:
     out: dict = {}
     if "sasl" in value:
         import capo_kafka.types.sasl
 
-        out["sasl"] = capo_kafka.types.sasl.serialize_json(value["sasl"])
+        out["sasl"] = capo_kafka.types.sasl._serialize_json(value["sasl"])
     if "tls" in value:
         import capo_kafka.types.tls
 
-        out["tls"] = capo_kafka.types.tls.serialize_json(value["tls"])
+        out["tls"] = capo_kafka.types.tls._serialize_json(value["tls"])
     if "unauthenticated" in value:
         import capo_kafka.types.unauthenticated
 
-        out["unauthenticated"] = capo_kafka.types.unauthenticated.serialize_json(
+        out["unauthenticated"] = capo_kafka.types.unauthenticated._serialize_json(
             value["unauthenticated"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClientAuthentication:
+def _deserialize_json(data: dict) -> ClientAuthentication:
     out: ClientAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("sasl") is not None:
         import capo_kafka.types.sasl
 
-        out["sasl"] = capo_kafka.types.sasl.deserialize_json(data["sasl"])
+        out["sasl"] = capo_kafka.types.sasl._deserialize_json(data["sasl"])
     if data.get("tls") is not None:
         import capo_kafka.types.tls
 
-        out["tls"] = capo_kafka.types.tls.deserialize_json(data["tls"])
+        out["tls"] = capo_kafka.types.tls._deserialize_json(data["tls"])
     if data.get("unauthenticated") is not None:
         import capo_kafka.types.unauthenticated
 
-        out["unauthenticated"] = capo_kafka.types.unauthenticated.deserialize_json(
+        out["unauthenticated"] = capo_kafka.types.unauthenticated._deserialize_json(
             data["unauthenticated"]
         )
     return out

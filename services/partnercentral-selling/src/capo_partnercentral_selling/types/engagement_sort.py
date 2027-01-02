@@ -17,19 +17,19 @@ class EngagementSort(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSort) -> dict:
+def _serialize_aws_json_1_0(value: EngagementSort) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.sort_order
 
     out["SortOrder"] = (
-        capo_partnercentral_selling.types.sort_order.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.sort_order._serialize_aws_json_1_0(
             value["sort_order"]
         )
     )
     import capo_partnercentral_selling.types.engagement_sort_name
 
     out["SortBy"] = (
-        capo_partnercentral_selling.types.engagement_sort_name.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_sort_name._serialize_aws_json_1_0(
             value["sort_by"]
         )
     )

@@ -20,7 +20,7 @@ class MongoDBTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MongoDBTarget) -> dict:
+def _serialize_aws_json_1_1(value: MongoDBTarget) -> dict:
     out: dict = {}
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: MongoDBTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MongoDBTarget:
+def _deserialize_aws_json_1_1(data: dict) -> MongoDBTarget:
     out: MongoDBTarget = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]

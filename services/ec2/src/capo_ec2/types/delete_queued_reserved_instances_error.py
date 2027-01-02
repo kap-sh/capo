@@ -21,14 +21,14 @@ class DeleteQueuedReservedInstancesError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesError:
+def _deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesError:
     out: DeleteQueuedReservedInstancesError = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:
         import capo_ec2.types.delete_queued_reserved_instances_error_code
 
         out["code"] = (
-            capo_ec2.types.delete_queued_reserved_instances_error_code.deserialize_ec2_query(
+            capo_ec2.types.delete_queued_reserved_instances_error_code._deserialize_ec2_query(
                 child_code
             )
         )

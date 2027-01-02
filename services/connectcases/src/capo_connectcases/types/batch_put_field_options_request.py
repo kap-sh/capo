@@ -20,11 +20,11 @@ class BatchPutFieldOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutFieldOptionsRequest) -> dict:
+def _serialize_json(value: BatchPutFieldOptionsRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_options_list
 
-    out["options"] = capo_connectcases.types.field_options_list.serialize_json(
+    out["options"] = capo_connectcases.types.field_options_list._serialize_json(
         value["options"]
     )
     return out

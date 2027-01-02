@@ -29,7 +29,7 @@ class InstanceTopology(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceTopology:
+def _deserialize_ec2_query(el: Element) -> InstanceTopology:
     out: InstanceTopology = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTopology:
     if child_network_nodes is not None:
         import capo_ec2.types.network_nodes_list
 
-        out["network_nodes"] = capo_ec2.types.network_nodes_list.deserialize_ec2_query(
+        out["network_nodes"] = capo_ec2.types.network_nodes_list._deserialize_ec2_query(
             child_network_nodes
         )
     child_availability_zone = el.find("availabilityZone")

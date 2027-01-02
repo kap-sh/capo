@@ -19,13 +19,13 @@ class GetManagedPrefixListEntriesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetManagedPrefixListEntriesResult:
+def _deserialize_ec2_query(el: Element) -> GetManagedPrefixListEntriesResult:
     out: GetManagedPrefixListEntriesResult = {}  # type: ignore[typeddict-item]
     child_entries = el.find("entrySet")
     if child_entries is not None:
         import capo_ec2.types.prefix_list_entry_set
 
-        out["entries"] = capo_ec2.types.prefix_list_entry_set.deserialize_ec2_query(
+        out["entries"] = capo_ec2.types.prefix_list_entry_set._deserialize_ec2_query(
             child_entries
         )
     child_next_token = el.find("nextToken")

@@ -16,13 +16,13 @@ class VirtualGateways(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VirtualGateways:
+def _deserialize_aws_json_1_1(data: dict) -> VirtualGateways:
     out: VirtualGateways = {}  # type: ignore[typeddict-item]
     if data.get("virtualGateways") is not None:
         import capo_direct_connect.types.virtual_gateway_list
 
         out["virtual_gateways"] = (
-            capo_direct_connect.types.virtual_gateway_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.virtual_gateway_list._deserialize_aws_json_1_1(
                 data["virtualGateways"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualGateways:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualGateways:
+def _deserialize_cbor(data: dict) -> VirtualGateways:
     out: VirtualGateways = {}  # type: ignore[typeddict-item]
     if data.get("virtualGateways") is not None:
         import capo_direct_connect.types.virtual_gateway_list
 
         out["virtual_gateways"] = (
-            capo_direct_connect.types.virtual_gateway_list.deserialize_cbor(
+            capo_direct_connect.types.virtual_gateway_list._deserialize_cbor(
                 data["virtualGateways"]
             )
         )

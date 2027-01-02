@@ -19,7 +19,7 @@ class PropertyFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyFilter) -> dict:
+def _serialize_json(value: PropertyFilter) -> dict:
     out: dict = {}
     if "property_name" in value:
         out["propertyName"] = value["property_name"]
@@ -28,5 +28,7 @@ def serialize_json(value: PropertyFilter) -> dict:
     if "value" in value:
         import capo_iottwinmaker.types.data_value
 
-        out["value"] = capo_iottwinmaker.types.data_value.serialize_json(value["value"])
+        out["value"] = capo_iottwinmaker.types.data_value._serialize_json(
+            value["value"]
+        )
     return out

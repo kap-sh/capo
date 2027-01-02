@@ -9,10 +9,10 @@ __listOfUser: TypeAlias = list["capo_mq.types.user.User"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfUser) -> list:
+def _serialize_json(value: __listOfUser) -> list:
     import capo_mq.types.user
 
     out: list = []
     for item in value:
-        out.append(capo_mq.types.user.serialize_json(item))
+        out.append(capo_mq.types.user._serialize_json(item))
     return out

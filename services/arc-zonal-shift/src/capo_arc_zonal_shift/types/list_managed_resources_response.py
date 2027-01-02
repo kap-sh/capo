@@ -18,13 +18,13 @@ class ListManagedResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedResourcesResponse:
+def _deserialize_json(data: dict) -> ListManagedResourcesResponse:
     out: ListManagedResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_arc_zonal_shift.types.managed_resource_summaries
 
         out["items"] = (
-            capo_arc_zonal_shift.types.managed_resource_summaries.deserialize_json(
+            capo_arc_zonal_shift.types.managed_resource_summaries._deserialize_json(
                 data["items"]
             )
         )

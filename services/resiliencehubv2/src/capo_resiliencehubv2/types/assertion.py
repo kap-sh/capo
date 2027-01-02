@@ -28,7 +28,7 @@ class Assertion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Assertion:
+def _deserialize_json(data: dict) -> Assertion:
     out: Assertion = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> Assertion:
     if data.get("source") is not None:
         import capo_resiliencehubv2.types.assertion_source
 
-        out["source"] = capo_resiliencehubv2.types.assertion_source.deserialize_json(
+        out["source"] = capo_resiliencehubv2.types.assertion_source._deserialize_json(
             data["source"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Assertion:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> Assertion:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

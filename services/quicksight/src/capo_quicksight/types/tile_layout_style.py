@@ -17,35 +17,35 @@ class TileLayoutStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TileLayoutStyle) -> dict:
+def _serialize_json(value: TileLayoutStyle) -> dict:
     out: dict = {}
     if "gutter" in value:
         import capo_quicksight.types.gutter_style
 
-        out["Gutter"] = capo_quicksight.types.gutter_style.serialize_json(
+        out["Gutter"] = capo_quicksight.types.gutter_style._serialize_json(
             value["gutter"]
         )
     if "margin" in value:
         import capo_quicksight.types.margin_style
 
-        out["Margin"] = capo_quicksight.types.margin_style.serialize_json(
+        out["Margin"] = capo_quicksight.types.margin_style._serialize_json(
             value["margin"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TileLayoutStyle:
+def _deserialize_json(data: dict) -> TileLayoutStyle:
     out: TileLayoutStyle = {}  # type: ignore[typeddict-item]
     if data.get("Gutter") is not None:
         import capo_quicksight.types.gutter_style
 
-        out["gutter"] = capo_quicksight.types.gutter_style.deserialize_json(
+        out["gutter"] = capo_quicksight.types.gutter_style._deserialize_json(
             data["Gutter"]
         )
     if data.get("Margin") is not None:
         import capo_quicksight.types.margin_style
 
-        out["margin"] = capo_quicksight.types.margin_style.deserialize_json(
+        out["margin"] = capo_quicksight.types.margin_style._deserialize_json(
             data["Margin"]
         )
     return out

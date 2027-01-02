@@ -11,7 +11,7 @@ EnabledBaselineParameterSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnabledBaselineParameterSummaries:
+def _deserialize_json(data: list) -> EnabledBaselineParameterSummaries:
     import capo_controltower.types.enabled_baseline_parameter_summary
 
     out: EnabledBaselineParameterSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EnabledBaselineParameterSummaries:
         if item is None:
             continue
         out.append(
-            capo_controltower.types.enabled_baseline_parameter_summary.deserialize_json(
+            capo_controltower.types.enabled_baseline_parameter_summary._deserialize_json(
                 item
             )
         )

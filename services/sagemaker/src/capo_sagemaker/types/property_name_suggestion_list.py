@@ -11,7 +11,7 @@ PropertyNameSuggestionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PropertyNameSuggestionList:
+def _deserialize_aws_json_1_1(data: list) -> PropertyNameSuggestionList:
     import capo_sagemaker.types.property_name_suggestion
 
     out: PropertyNameSuggestionList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> PropertyNameSuggestionList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.property_name_suggestion.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.property_name_suggestion._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

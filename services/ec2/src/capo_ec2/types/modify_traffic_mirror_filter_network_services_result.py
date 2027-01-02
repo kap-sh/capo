@@ -18,7 +18,7 @@ class ModifyTrafficMirrorFilterNetworkServicesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> ModifyTrafficMirrorFilterNetworkServicesResult:
     out: ModifyTrafficMirrorFilterNetworkServicesResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.traffic_mirror_filter
 
         out["traffic_mirror_filter"] = (
-            capo_ec2.types.traffic_mirror_filter.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_filter._deserialize_ec2_query(
                 child_traffic_mirror_filter
             )
         )

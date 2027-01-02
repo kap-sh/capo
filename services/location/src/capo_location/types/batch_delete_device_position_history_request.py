@@ -17,11 +17,11 @@ class BatchDeleteDevicePositionHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDevicePositionHistoryRequest) -> dict:
+def _serialize_json(value: BatchDeleteDevicePositionHistoryRequest) -> dict:
     out: dict = {}
     import capo_location.types.device_ids_list
 
-    out["DeviceIds"] = capo_location.types.device_ids_list.serialize_json(
+    out["DeviceIds"] = capo_location.types.device_ids_list._serialize_json(
         value["device_ids"]
     )
     return out

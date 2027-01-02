@@ -11,19 +11,19 @@ UsageClassTypeList: TypeAlias = list["capo_ec2.types.usage_class_type.UsageClass
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UsageClassTypeList:
+def _deserialize_ec2_query(el: Element) -> UsageClassTypeList:
     import capo_ec2.types.usage_class_type
 
     out: UsageClassTypeList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.usage_class_type.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.usage_class_type._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> UsageClassTypeList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> UsageClassTypeList:
     import capo_ec2.types.usage_class_type
 
     out: UsageClassTypeList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.usage_class_type.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.usage_class_type._deserialize_ec2_query(child))
     return out

@@ -13,10 +13,10 @@ ConfigurationSetFilter: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ConfigurationSetFilter) -> dict:
+def _serialize_json(input_to_serialize: ConfigurationSetFilter) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sesv2.types.configuration_set_filter_key
 
-        out[capo_sesv2.types.configuration_set_filter_key.serialize_json(key)] = value
+        out[capo_sesv2.types.configuration_set_filter_key._serialize_json(key)] = value
     return out

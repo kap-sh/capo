@@ -22,9 +22,9 @@ ROS2PrimitiveType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ROS2PrimitiveType) -> str:
+def _serialize_aws_json_1_0(value: ROS2PrimitiveType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ROS2PrimitiveType:
+def _deserialize_aws_json_1_0(data: str) -> ROS2PrimitiveType:
     return cast(ROS2PrimitiveType, data)

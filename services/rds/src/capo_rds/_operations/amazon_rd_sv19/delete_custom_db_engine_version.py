@@ -48,11 +48,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CustomDBEngineVersionNotFoundFault":
-            raise capo_rds.errors.custom_db_engine_version_not_found_fault.CustomDBEngineVersionNotFoundFault.from_query(
+            raise capo_rds.errors.custom_db_engine_version_not_found_fault.CustomDBEngineVersionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidCustomDBEngineVersionStateFault":
-            raise capo_rds.errors.invalid_custom_db_engine_version_state_fault.InvalidCustomDBEngineVersionStateFault.from_query(
+            raise capo_rds.errors.invalid_custom_db_engine_version_state_fault.InvalidCustomDBEngineVersionStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DeleteCustomDBEngineVersionResult")
     out: capo_rds.types.db_engine_version.DBEngineVersion = (
-        capo_rds.types.db_engine_version.deserialize_query(
+        capo_rds.types.db_engine_version._deserialize_query(
             result if result is not None else root
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DeleteCustomDBEngineVersionResult")
     out: capo_rds.types.db_engine_version.DBEngineVersion = (
-        capo_rds.types.db_engine_version.deserialize_query(
+        capo_rds.types.db_engine_version._deserialize_query(
             result if result is not None else root
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteCustomDBEngineVersion"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.delete_custom_db_engine_version_message.serialize_query(
+    capo_rds.types.delete_custom_db_engine_version_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

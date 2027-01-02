@@ -38,7 +38,7 @@ class Api(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Api:
+def _deserialize_json(data: dict) -> Api:
     out: Api = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]
@@ -49,11 +49,11 @@ def deserialize_json(data: dict) -> Api:
     if data.get("tags") is not None:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_appsync.types.tag_map._deserialize_json(data["tags"])
     if data.get("dns") is not None:
         import capo_appsync.types.map_of_string_to_string
 
-        out["dns"] = capo_appsync.types.map_of_string_to_string.deserialize_json(
+        out["dns"] = capo_appsync.types.map_of_string_to_string._deserialize_json(
             data["dns"]
         )
     if data.get("apiArn") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Api:
     if data.get("created") is not None:
         import capo_appsync.types.timestamp
 
-        out["created"] = capo_appsync.types.timestamp.deserialize_json(data["created"])
+        out["created"] = capo_appsync.types.timestamp._deserialize_json(data["created"])
     if data.get("xrayEnabled") is not None:
         out["xray_enabled"] = data["xrayEnabled"]
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> Api:
     if data.get("eventConfig") is not None:
         import capo_appsync.types.event_config
 
-        out["event_config"] = capo_appsync.types.event_config.deserialize_json(
+        out["event_config"] = capo_appsync.types.event_config._deserialize_json(
             data["eventConfig"]
         )
     return out

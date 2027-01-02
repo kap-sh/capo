@@ -12,5 +12,5 @@ FargateProfileStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FargateProfileStatus:
+def _deserialize_json(data: str) -> FargateProfileStatus:
     return cast(FargateProfileStatus, data)

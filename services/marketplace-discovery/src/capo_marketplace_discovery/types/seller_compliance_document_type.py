@@ -11,5 +11,5 @@ SellerComplianceDocumentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SellerComplianceDocumentType:
+def _deserialize_json(data: str) -> SellerComplianceDocumentType:
     return cast(SellerComplianceDocumentType, data)

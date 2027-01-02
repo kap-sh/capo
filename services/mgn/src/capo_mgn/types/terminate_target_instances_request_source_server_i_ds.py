@@ -11,5 +11,5 @@ TerminateTargetInstancesRequestSourceServerIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminateTargetInstancesRequestSourceServerIDs) -> list:
+def _serialize_json(value: TerminateTargetInstancesRequestSourceServerIDs) -> list:
     return list(value)

@@ -24,14 +24,14 @@ class NluImprovementSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NluImprovementSpecification) -> dict:
+def _serialize_json(value: NluImprovementSpecification) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "assisted_nlu_mode" in value:
         import capo_lex_models_v2.types.assisted_nlu_mode
 
         out["assistedNluMode"] = (
-            capo_lex_models_v2.types.assisted_nlu_mode.serialize_json(
+            capo_lex_models_v2.types.assisted_nlu_mode._serialize_json(
                 value["assisted_nlu_mode"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: NluImprovementSpecification) -> dict:
         import capo_lex_models_v2.types.intent_disambiguation_settings
 
         out["intentDisambiguationSettings"] = (
-            capo_lex_models_v2.types.intent_disambiguation_settings.serialize_json(
+            capo_lex_models_v2.types.intent_disambiguation_settings._serialize_json(
                 value["intent_disambiguation_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NluImprovementSpecification:
+def _deserialize_json(data: dict) -> NluImprovementSpecification:
     out: NluImprovementSpecification = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> NluImprovementSpecification:
         import capo_lex_models_v2.types.assisted_nlu_mode
 
         out["assisted_nlu_mode"] = (
-            capo_lex_models_v2.types.assisted_nlu_mode.deserialize_json(
+            capo_lex_models_v2.types.assisted_nlu_mode._deserialize_json(
                 data["assistedNluMode"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> NluImprovementSpecification:
         import capo_lex_models_v2.types.intent_disambiguation_settings
 
         out["intent_disambiguation_settings"] = (
-            capo_lex_models_v2.types.intent_disambiguation_settings.deserialize_json(
+            capo_lex_models_v2.types.intent_disambiguation_settings._deserialize_json(
                 data["intentDisambiguationSettings"]
             )
         )

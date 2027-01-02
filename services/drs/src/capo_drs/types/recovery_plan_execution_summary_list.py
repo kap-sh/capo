@@ -11,7 +11,7 @@ RecoveryPlanExecutionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecoveryPlanExecutionSummaryList:
+def _deserialize_json(data: list) -> RecoveryPlanExecutionSummaryList:
     import capo_drs.types.recovery_plan_execution_summary
 
     out: RecoveryPlanExecutionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RecoveryPlanExecutionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_drs.types.recovery_plan_execution_summary.deserialize_json(item)
+            capo_drs.types.recovery_plan_execution_summary._deserialize_json(item)
         )
     return out

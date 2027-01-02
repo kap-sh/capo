@@ -38,47 +38,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApprovalRuleTemplateDoesNotExistException":
-            raise capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ApprovalRuleTemplateNameRequiredException":
-            raise capo_codecommit.errors.approval_rule_template_name_required_exception.ApprovalRuleTemplateNameRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.approval_rule_template_name_required_exception.ApprovalRuleTemplateNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionIntegrityChecksFailedException":
-            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyAccessDeniedException":
-            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyDisabledException":
-            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyNotFoundException":
-            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyUnavailableException":
-            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApprovalRuleTemplateNameException":
-            raise capo_codecommit.errors.invalid_approval_rule_template_name_exception.InvalidApprovalRuleTemplateNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_approval_rule_template_name_exception.InvalidApprovalRuleTemplateNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRepositoryNameException":
-            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryDoesNotExistException":
-            raise capo_codecommit.errors.repository_does_not_exist_exception.RepositoryDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.repository_does_not_exist_exception.RepositoryDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNameRequiredException":
-            raise capo_codecommit.errors.repository_name_required_exception.RepositoryNameRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.repository_name_required_exception.RepositoryNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -132,7 +132,7 @@ def build_request(
         "CodeCommit_20150413.DisassociateApprovalRuleTemplateFromRepository"
     )
     body: bytes | None = json.dumps(
-        capo_codecommit.types.disassociate_approval_rule_template_from_repository_input.serialize_aws_json_1_1(
+        capo_codecommit.types.disassociate_approval_rule_template_from_repository_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

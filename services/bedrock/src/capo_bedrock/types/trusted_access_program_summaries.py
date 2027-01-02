@@ -11,7 +11,7 @@ TrustedAccessProgramSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrustedAccessProgramSummaries:
+def _deserialize_json(data: list) -> TrustedAccessProgramSummaries:
     import capo_bedrock.types.trusted_access_program_summary
 
     out: TrustedAccessProgramSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TrustedAccessProgramSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.trusted_access_program_summary.deserialize_json(item)
+            capo_bedrock.types.trusted_access_program_summary._deserialize_json(item)
         )
     return out

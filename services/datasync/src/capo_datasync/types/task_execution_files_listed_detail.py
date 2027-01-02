@@ -16,7 +16,7 @@ class TaskExecutionFilesListedDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFilesListedDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TaskExecutionFilesListedDetail:
     out: TaskExecutionFilesListedDetail = {}  # type: ignore[typeddict-item]
     if data.get("AtSource") is not None:
         out["at_source"] = data["AtSource"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFilesListedDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskExecutionFilesListedDetail:
+def _deserialize_cbor(data: dict) -> TaskExecutionFilesListedDetail:
     out: TaskExecutionFilesListedDetail = {}  # type: ignore[typeddict-item]
     if data.get("AtSource") is not None:
         out["at_source"] = data["AtSource"]

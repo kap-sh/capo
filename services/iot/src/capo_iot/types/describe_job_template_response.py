@@ -56,7 +56,7 @@ class DescribeJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeJobTemplateResponse:
+def _deserialize_json(data: dict) -> DescribeJobTemplateResponse:
     out: DescribeJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobTemplateArn") is not None:
         out["job_template_arn"] = data["jobTemplateArn"]
@@ -71,12 +71,14 @@ def deserialize_json(data: dict) -> DescribeJobTemplateResponse:
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("presignedUrlConfig") is not None:
         import capo_iot.types.presigned_url_config
 
         out["presigned_url_config"] = (
-            capo_iot.types.presigned_url_config.deserialize_json(
+            capo_iot.types.presigned_url_config._deserialize_json(
                 data["presignedUrlConfig"]
             )
         )
@@ -84,27 +86,27 @@ def deserialize_json(data: dict) -> DescribeJobTemplateResponse:
         import capo_iot.types.job_executions_rollout_config
 
         out["job_executions_rollout_config"] = (
-            capo_iot.types.job_executions_rollout_config.deserialize_json(
+            capo_iot.types.job_executions_rollout_config._deserialize_json(
                 data["jobExecutionsRolloutConfig"]
             )
         )
     if data.get("abortConfig") is not None:
         import capo_iot.types.abort_config
 
-        out["abort_config"] = capo_iot.types.abort_config.deserialize_json(
+        out["abort_config"] = capo_iot.types.abort_config._deserialize_json(
             data["abortConfig"]
         )
     if data.get("timeoutConfig") is not None:
         import capo_iot.types.timeout_config
 
-        out["timeout_config"] = capo_iot.types.timeout_config.deserialize_json(
+        out["timeout_config"] = capo_iot.types.timeout_config._deserialize_json(
             data["timeoutConfig"]
         )
     if data.get("jobExecutionsRetryConfig") is not None:
         import capo_iot.types.job_executions_retry_config
 
         out["job_executions_retry_config"] = (
-            capo_iot.types.job_executions_retry_config.deserialize_json(
+            capo_iot.types.job_executions_retry_config._deserialize_json(
                 data["jobExecutionsRetryConfig"]
             )
         )
@@ -112,7 +114,7 @@ def deserialize_json(data: dict) -> DescribeJobTemplateResponse:
         import capo_iot.types.maintenance_windows
 
         out["maintenance_windows"] = (
-            capo_iot.types.maintenance_windows.deserialize_json(
+            capo_iot.types.maintenance_windows._deserialize_json(
                 data["maintenanceWindows"]
             )
         )
@@ -120,7 +122,7 @@ def deserialize_json(data: dict) -> DescribeJobTemplateResponse:
         import capo_iot.types.destination_package_versions
 
         out["destination_package_versions"] = (
-            capo_iot.types.destination_package_versions.deserialize_json(
+            capo_iot.types.destination_package_versions._deserialize_json(
                 data["destinationPackageVersions"]
             )
         )

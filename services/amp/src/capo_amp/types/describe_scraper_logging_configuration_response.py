@@ -31,13 +31,13 @@ class DescribeScraperLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeScraperLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeScraperLoggingConfigurationResponse:
     out: DescribeScraperLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_amp.types.scraper_logging_configuration_status
 
         out["status"] = (
-            capo_amp.types.scraper_logging_configuration_status.deserialize_json(
+            capo_amp.types.scraper_logging_configuration_status._deserialize_json(
                 data["status"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DescribeScraperLoggingConfigurationResponse:
         import capo_amp.types.scraper_logging_destination
 
         out["logging_destination"] = (
-            capo_amp.types.scraper_logging_destination.deserialize_json(
+            capo_amp.types.scraper_logging_destination._deserialize_json(
                 data["loggingDestination"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DescribeScraperLoggingConfigurationResponse:
     if data.get("scraperComponents") is not None:
         import capo_amp.types.scraper_components
 
-        out["scraper_components"] = capo_amp.types.scraper_components.deserialize_json(
+        out["scraper_components"] = capo_amp.types.scraper_components._deserialize_json(
             data["scraperComponents"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DescribeScraperLoggingConfigurationResponse:
     if data.get("modifiedAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["modified_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["modified_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     else:

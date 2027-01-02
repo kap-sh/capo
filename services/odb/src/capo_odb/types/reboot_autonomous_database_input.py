@@ -16,7 +16,7 @@ class RebootAutonomousDatabaseInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RebootAutonomousDatabaseInput) -> dict:
+def _serialize_aws_json_1_0(value: RebootAutonomousDatabaseInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     if "is_online_reboot" in value:

@@ -24,19 +24,21 @@ class AzureScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AzureScopeConfiguration:
+def _deserialize_json(data: dict) -> AzureScopeConfiguration:
     out: AzureScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vmScanning") is not None:
         import capo_inspector2.types.scope_configuration
 
-        out["vm_scanning"] = capo_inspector2.types.scope_configuration.deserialize_json(
-            data["vmScanning"]
+        out["vm_scanning"] = (
+            capo_inspector2.types.scope_configuration._deserialize_json(
+                data["vmScanning"]
+            )
         )
     if data.get("containerImageScanning") is not None:
         import capo_inspector2.types.scope_configuration
 
         out["container_image_scanning"] = (
-            capo_inspector2.types.scope_configuration.deserialize_json(
+            capo_inspector2.types.scope_configuration._deserialize_json(
                 data["containerImageScanning"]
             )
         )
@@ -44,7 +46,7 @@ def deserialize_json(data: dict) -> AzureScopeConfiguration:
         import capo_inspector2.types.scope_configuration
 
         out["serverless_scanning"] = (
-            capo_inspector2.types.scope_configuration.deserialize_json(
+            capo_inspector2.types.scope_configuration._deserialize_json(
                 data["serverlessScanning"]
             )
         )

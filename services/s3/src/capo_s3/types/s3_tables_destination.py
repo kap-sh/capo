@@ -19,7 +19,7 @@ class S3TablesDestination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3TablesDestination, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3TablesDestination, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "TableBucketArn").text = str(value["table_bucket_arn"])
     SubElement(el, "TableName").text = str(value["table_name"])

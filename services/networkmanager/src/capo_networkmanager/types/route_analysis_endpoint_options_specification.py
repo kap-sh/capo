@@ -19,7 +19,7 @@ class RouteAnalysisEndpointOptionsSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAnalysisEndpointOptionsSpecification) -> dict:
+def _serialize_json(value: RouteAnalysisEndpointOptionsSpecification) -> dict:
     out: dict = {}
     if "transit_gateway_attachment_arn" in value:
         out["TransitGatewayAttachmentArn"] = value["transit_gateway_attachment_arn"]

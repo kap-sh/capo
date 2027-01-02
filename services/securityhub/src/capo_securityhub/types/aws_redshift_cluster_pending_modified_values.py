@@ -48,7 +48,7 @@ class AwsRedshiftClusterPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterPendingModifiedValues) -> dict:
+def _serialize_json(value: AwsRedshiftClusterPendingModifiedValues) -> dict:
     out: dict = {}
     if "automated_snapshot_retention_period" in value:
         out["AutomatedSnapshotRetentionPeriod"] = value[
@@ -77,7 +77,7 @@ def serialize_json(value: AwsRedshiftClusterPendingModifiedValues) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterPendingModifiedValues:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterPendingModifiedValues:
     out: AwsRedshiftClusterPendingModifiedValues = {}  # type: ignore[typeddict-item]
     if data.get("AutomatedSnapshotRetentionPeriod") is not None:
         out["automated_snapshot_retention_period"] = data[

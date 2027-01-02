@@ -22,20 +22,20 @@ class TypedLinkFacet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkFacet) -> dict:
+def _serialize_json(value: TypedLinkFacet) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_clouddirectory.types.typed_link_attribute_definition_list
 
     out["Attributes"] = (
-        capo_clouddirectory.types.typed_link_attribute_definition_list.serialize_json(
+        capo_clouddirectory.types.typed_link_attribute_definition_list._serialize_json(
             value["attributes"]
         )
     )
     import capo_clouddirectory.types.attribute_name_list
 
     out["IdentityAttributeOrder"] = (
-        capo_clouddirectory.types.attribute_name_list.serialize_json(
+        capo_clouddirectory.types.attribute_name_list._serialize_json(
             value["identity_attribute_order"]
         )
     )

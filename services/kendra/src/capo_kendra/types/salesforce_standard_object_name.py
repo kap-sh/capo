@@ -24,9 +24,9 @@ SalesforceStandardObjectName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceStandardObjectName) -> str:
+def _serialize_aws_json_1_1(value: SalesforceStandardObjectName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SalesforceStandardObjectName:
+def _deserialize_aws_json_1_1(data: str) -> SalesforceStandardObjectName:
     return cast(SalesforceStandardObjectName, data)

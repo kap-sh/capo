@@ -16,7 +16,7 @@ class MemoryMiBRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MemoryMiBRequest) -> dict:
+def _serialize_aws_json_1_1(value: MemoryMiBRequest) -> dict:
     out: dict = {}
     out["min"] = value["min"]
     if "max" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: MemoryMiBRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MemoryMiBRequest:
+def _deserialize_aws_json_1_1(data: dict) -> MemoryMiBRequest:
     out: MemoryMiBRequest = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

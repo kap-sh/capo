@@ -23,7 +23,9 @@ class AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails) -> dict:
+def _serialize_json(
+    value: AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails,
+) -> dict:
     out: dict = {}
     if "enable_resource_name_dns_aaaa_record" in value:
         out["EnableResourceNameDnsAAAARecord"] = value[
@@ -36,7 +38,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails) 
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails:
     out: AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails = {}  # type: ignore[typeddict-item]

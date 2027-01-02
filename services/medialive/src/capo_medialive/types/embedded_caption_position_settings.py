@@ -16,14 +16,14 @@ class EmbeddedCaptionPositionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedCaptionPositionSettings) -> dict:
+def _serialize_json(value: EmbeddedCaptionPositionSettings) -> dict:
     out: dict = {}
     if "y_position_line" in value:
         out["yPositionLine"] = value["y_position_line"]
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddedCaptionPositionSettings:
+def _deserialize_json(data: dict) -> EmbeddedCaptionPositionSettings:
     out: EmbeddedCaptionPositionSettings = {}  # type: ignore[typeddict-item]
     if data.get("yPositionLine") is not None:
         out["y_position_line"] = data["yPositionLine"]

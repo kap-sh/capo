@@ -17,7 +17,7 @@ class LaunchTemplateTagSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateTagSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -26,12 +26,12 @@ def serialize_ec2_query(
     if "resource_type" in value:
         import capo_ec2.types.resource_type
 
-        capo_ec2.types.resource_type.serialize_ec2_query(
+        capo_ec2.types.resource_type._serialize_ec2_query(
             value["resource_type"], pairs, f"{key_prefix}ResourceType"
         )
     if "tags" in value:
         import capo_ec2.types.tag_list
 
-        capo_ec2.types.tag_list.serialize_ec2_query(
+        capo_ec2.types.tag_list._serialize_ec2_query(
             value["tags"], pairs, f"{key_prefix}Tag"
         )

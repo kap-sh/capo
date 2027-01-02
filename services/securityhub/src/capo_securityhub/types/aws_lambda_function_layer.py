@@ -17,7 +17,7 @@ class AwsLambdaFunctionLayer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionLayer) -> dict:
+def _serialize_json(value: AwsLambdaFunctionLayer) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsLambdaFunctionLayer) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionLayer:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionLayer:
     out: AwsLambdaFunctionLayer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

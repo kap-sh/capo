@@ -32,7 +32,7 @@ class AssetBundleImportJobDataSourceOverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDataSourceOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobDataSourceOverrideParameters) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     if "name" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: AssetBundleImportJobDataSourceOverrideParameters) -> d
         import capo_quicksight.types.data_source_parameters
 
         out["DataSourceParameters"] = (
-            capo_quicksight.types.data_source_parameters.serialize_json(
+            capo_quicksight.types.data_source_parameters._serialize_json(
                 value["data_source_parameters"]
             )
         )
@@ -49,28 +49,28 @@ def serialize_json(value: AssetBundleImportJobDataSourceOverrideParameters) -> d
         import capo_quicksight.types.vpc_connection_properties
 
         out["VpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
+            capo_quicksight.types.vpc_connection_properties._serialize_json(
                 value["vpc_connection_properties"]
             )
         )
     if "ssl_properties" in value:
         import capo_quicksight.types.ssl_properties
 
-        out["SslProperties"] = capo_quicksight.types.ssl_properties.serialize_json(
+        out["SslProperties"] = capo_quicksight.types.ssl_properties._serialize_json(
             value["ssl_properties"]
         )
     if "credentials" in value:
         import capo_quicksight.types.asset_bundle_import_job_data_source_credentials
 
         out["Credentials"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_credentials.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_credentials._serialize_json(
                 value["credentials"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDataSourceOverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDataSourceOverrideParameters:
     out: AssetBundleImportJobDataSourceOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceId") is not None:
         out["data_source_id"] = data["DataSourceId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDataSourceOverrideParame
         import capo_quicksight.types.data_source_parameters
 
         out["data_source_parameters"] = (
-            capo_quicksight.types.data_source_parameters.deserialize_json(
+            capo_quicksight.types.data_source_parameters._deserialize_json(
                 data["DataSourceParameters"]
             )
         )
@@ -90,28 +90,28 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDataSourceOverrideParame
         import capo_quicksight.types.vpc_connection_properties
 
         out["vpc_connection_properties"] = (
-            capo_quicksight.types.vpc_connection_properties.deserialize_json(
+            capo_quicksight.types.vpc_connection_properties._deserialize_json(
                 data["VpcConnectionProperties"]
             )
         )
     if data.get("SslProperties") is not None:
         import capo_quicksight.types.ssl_properties
 
-        out["ssl_properties"] = capo_quicksight.types.ssl_properties.deserialize_json(
+        out["ssl_properties"] = capo_quicksight.types.ssl_properties._deserialize_json(
             data["SslProperties"]
         )
     if data.get("Credentials") is not None:
         import capo_quicksight.types.asset_bundle_import_job_data_source_credentials
 
         out["credentials"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_credentials.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_credentials._deserialize_json(
                 data["Credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssetBundleImportJobDataSourceOverrideParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -119,7 +119,7 @@ def redact_sensitive(
         import capo_quicksight.types.asset_bundle_import_job_data_source_credentials
 
         out["credentials"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_credentials.redact_sensitive(
+            capo_quicksight.types.asset_bundle_import_job_data_source_credentials._redact_sensitive(
                 value["credentials"]
             )
         )

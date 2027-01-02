@@ -12,9 +12,9 @@ ApplicationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationType) -> str:
+def _serialize_json(value: ApplicationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApplicationType:
+def _deserialize_json(data: str) -> ApplicationType:
     return cast(ApplicationType, data)

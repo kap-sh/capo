@@ -17,24 +17,24 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_mailmanager.types.tag_key_list
 
-    out["TagKeys"] = capo_mailmanager.types.tag_key_list.serialize_aws_json_1_0(
+    out["TagKeys"] = capo_mailmanager.types.tag_key_list._serialize_aws_json_1_0(
         value["tag_keys"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UntagResourceRequest) -> dict:
+def _serialize_cbor(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_mailmanager.types.tag_key_list
 
-    out["TagKeys"] = capo_mailmanager.types.tag_key_list.serialize_cbor(
+    out["TagKeys"] = capo_mailmanager.types.tag_key_list._serialize_cbor(
         value["tag_keys"]
     )
     return out

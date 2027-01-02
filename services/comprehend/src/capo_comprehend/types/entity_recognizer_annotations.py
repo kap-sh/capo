@@ -16,7 +16,7 @@ class EntityRecognizerAnnotations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerAnnotations) -> dict:
+def _serialize_aws_json_1_1(value: EntityRecognizerAnnotations) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "test_s3_uri" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: EntityRecognizerAnnotations) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerAnnotations:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerAnnotations:
     out: EntityRecognizerAnnotations = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerAnnotations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerAnnotations) -> dict:
+def _serialize_cbor(value: EntityRecognizerAnnotations) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "test_s3_uri" in value:
@@ -44,7 +44,7 @@ def serialize_cbor(value: EntityRecognizerAnnotations) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EntityRecognizerAnnotations:
+def _deserialize_cbor(data: dict) -> EntityRecognizerAnnotations:
     out: EntityRecognizerAnnotations = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

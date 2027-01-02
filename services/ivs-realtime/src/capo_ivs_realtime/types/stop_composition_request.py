@@ -14,7 +14,7 @@ class StopCompositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCompositionRequest) -> dict:
+def _serialize_json(value: StopCompositionRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

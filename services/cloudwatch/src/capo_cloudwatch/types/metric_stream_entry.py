@@ -36,21 +36,23 @@ class MetricStreamEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MetricStreamEntry:
+def _deserialize_aws_json_1_0(data: dict) -> MetricStreamEntry:
     out: MetricStreamEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("CreationDate") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["creation_date"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["CreationDate"]
+        out["creation_date"] = (
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
+                data["CreationDate"]
+            )
         )
     if data.get("LastUpdateDate") is not None:
         import capo_cloudwatch.types.timestamp
 
         out["last_update_date"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdateDate"]
             )
         )
@@ -64,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamEntry:
         import capo_cloudwatch.types.metric_stream_output_format
 
         out["output_format"] = (
-            capo_cloudwatch.types.metric_stream_output_format.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_output_format._deserialize_aws_json_1_0(
                 data["OutputFormat"]
             )
         )
@@ -72,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamEntry:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricStreamEntry:
+def _deserialize_query(el: Element) -> MetricStreamEntry:
     out: MetricStreamEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -81,14 +83,14 @@ def deserialize_query(el: Element) -> MetricStreamEntry:
     if child_creation_date is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["creation_date"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["creation_date"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_creation_date
         )
     child_last_update_date = el.find("LastUpdateDate")
     if child_last_update_date is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["last_update_date"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["last_update_date"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_last_update_date
         )
     child_name = el.find("Name")
@@ -105,7 +107,7 @@ def deserialize_query(el: Element) -> MetricStreamEntry:
         import capo_cloudwatch.types.metric_stream_output_format
 
         out["output_format"] = (
-            capo_cloudwatch.types.metric_stream_output_format.deserialize_query(
+            capo_cloudwatch.types.metric_stream_output_format._deserialize_query(
                 child_output_format
             )
         )
@@ -113,20 +115,20 @@ def deserialize_query(el: Element) -> MetricStreamEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricStreamEntry:
+def _deserialize_cbor(data: dict) -> MetricStreamEntry:
     out: MetricStreamEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("CreationDate") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["creation_date"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["creation_date"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["CreationDate"]
         )
     if data.get("LastUpdateDate") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["last_update_date"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["last_update_date"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["LastUpdateDate"]
         )
     if data.get("Name") is not None:
@@ -139,7 +141,7 @@ def deserialize_cbor(data: dict) -> MetricStreamEntry:
         import capo_cloudwatch.types.metric_stream_output_format
 
         out["output_format"] = (
-            capo_cloudwatch.types.metric_stream_output_format.deserialize_cbor(
+            capo_cloudwatch.types.metric_stream_output_format._deserialize_cbor(
                 data["OutputFormat"]
             )
         )

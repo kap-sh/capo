@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_datazone.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_datazone.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_datazone.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_datazone.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_datazone.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_datazone.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_datazone.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_datazone.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_datazone.errors.validation_exception.ValidationException.from_json(
+            raise capo_datazone.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_datazone.types.list_connections_output.ListConnectionsOutput:
     out: capo_datazone.types.list_connections_output.ListConnectionsOutput = (
-        capo_datazone.types.list_connections_output.deserialize_json(
+        capo_datazone.types.list_connections_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datazone.types.list_connections_output.ListConnectionsOutput:
     out: capo_datazone.types.list_connections_output.ListConnectionsOutput = (
-        capo_datazone.types.list_connections_output.deserialize_json(
+        capo_datazone.types.list_connections_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -137,7 +137,7 @@ def build_request(
         params.append(
             (
                 "sortBy",
-                capo_datazone.types.sort_field_connection.serialize_json(
+                capo_datazone.types.sort_field_connection._serialize_json(
                     input_["sort_by"]
                 ),
             )
@@ -146,7 +146,7 @@ def build_request(
         params.append(
             (
                 "sortOrder",
-                capo_datazone.types.sort_order.serialize_json(input_["sort_order"]),
+                capo_datazone.types.sort_order._serialize_json(input_["sort_order"]),
             )
         )
     if "name" in input_:
@@ -157,13 +157,16 @@ def build_request(
         params.append(("projectIdentifier", input_["project_identifier"]))
     if "type" in input_:
         params.append(
-            ("type", capo_datazone.types.connection_type.serialize_json(input_["type"]))
+            (
+                "type",
+                capo_datazone.types.connection_type._serialize_json(input_["type"]),
+            )
         )
     if "scope" in input_:
         params.append(
             (
                 "scope",
-                capo_datazone.types.connection_scope.serialize_json(input_["scope"]),
+                capo_datazone.types.connection_scope._serialize_json(input_["scope"]),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

@@ -30,7 +30,7 @@ class AcmeAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmeAccount:
+def _deserialize_aws_json_1_1(data: dict) -> AcmeAccount:
     out: AcmeAccount = {}  # type: ignore[typeddict-item]
     if data.get("AccountUrl") is not None:
         out["account_url"] = data["AccountUrl"]
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeAccount:
     if data.get("Status") is not None:
         import capo_acm.types.acme_account_status
 
-        out["status"] = capo_acm.types.acme_account_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.acme_account_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["created_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("AcmeExternalAccountBindingArn") is not None:
@@ -53,13 +53,13 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeAccount:
     if data.get("Contacts") is not None:
         import capo_acm.types.contact_list
 
-        out["contacts"] = capo_acm.types.contact_list.deserialize_aws_json_1_1(
+        out["contacts"] = capo_acm.types.contact_list._deserialize_aws_json_1_1(
             data["Contacts"]
         )
     return out
 
 
-def redact_sensitive(value: AcmeAccount) -> dict[str, Any]:
+def _redact_sensitive(value: AcmeAccount) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contacts" in value:
         out["contacts"] = "*** Sensitive Data Redacted ***"

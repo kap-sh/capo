@@ -31,7 +31,7 @@ class AddClusterNodeSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddClusterNodeSpecification) -> dict:
+def _serialize_aws_json_1_1(value: AddClusterNodeSpecification) -> dict:
     out: dict = {}
     out["InstanceGroupName"] = value["instance_group_name"]
     out["IncrementTargetCountBy"] = value["increment_target_count_by"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: AddClusterNodeSpecification) -> dict:
         import capo_sagemaker.types.cluster_availability_zones
 
         out["AvailabilityZones"] = (
-            capo_sagemaker.types.cluster_availability_zones.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_availability_zones._serialize_aws_json_1_1(
                 value["availability_zones"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: AddClusterNodeSpecification) -> dict:
         import capo_sagemaker.types.cluster_instance_types
 
         out["InstanceTypes"] = (
-            capo_sagemaker.types.cluster_instance_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_types._serialize_aws_json_1_1(
                 value["instance_types"]
             )
         )

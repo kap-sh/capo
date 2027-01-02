@@ -11,7 +11,7 @@ MetadataModelReferenceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MetadataModelReferenceList:
+def _deserialize_aws_json_1_1(data: list) -> MetadataModelReferenceList:
     import capo_database_migration_service.types.metadata_model_reference
 
     out: MetadataModelReferenceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MetadataModelReferenceList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.metadata_model_reference.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.metadata_model_reference._deserialize_aws_json_1_1(
                 item
             )
         )

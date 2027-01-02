@@ -45,7 +45,7 @@ class CreateMissionProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMissionProfileRequest) -> dict:
+def _serialize_json(value: CreateMissionProfileRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "contact_pre_pass_duration_seconds" in value:
@@ -61,7 +61,7 @@ def serialize_json(value: CreateMissionProfileRequest) -> dict:
     ]
     import capo_groundstation.types.dataflow_edge_list
 
-    out["dataflowEdges"] = capo_groundstation.types.dataflow_edge_list.serialize_json(
+    out["dataflowEdges"] = capo_groundstation.types.dataflow_edge_list._serialize_json(
         value["dataflow_edges"]
     )
     out["trackingConfigArn"] = value["tracking_config_arn"]
@@ -70,11 +70,11 @@ def serialize_json(value: CreateMissionProfileRequest) -> dict:
     if "tags" in value:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._serialize_json(value["tags"])
     if "streams_kms_key" in value:
         import capo_groundstation.types.kms_key
 
-        out["streamsKmsKey"] = capo_groundstation.types.kms_key.serialize_json(
+        out["streamsKmsKey"] = capo_groundstation.types.kms_key._serialize_json(
             value["streams_kms_key"]
         )
     if "streams_kms_role" in value:

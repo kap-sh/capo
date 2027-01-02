@@ -17,12 +17,12 @@ class ListScriptsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListScriptsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListScriptsOutput:
     out: ListScriptsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Scripts") is not None:
         import capo_gamelift.types.script_list
 
-        out["scripts"] = capo_gamelift.types.script_list.deserialize_aws_json_1_1(
+        out["scripts"] = capo_gamelift.types.script_list._deserialize_aws_json_1_1(
             data["Scripts"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListScriptsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListScriptsOutput:
+def _deserialize_cbor(data: dict) -> ListScriptsOutput:
     out: ListScriptsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Scripts") is not None:
         import capo_gamelift.types.script_list
 
-        out["scripts"] = capo_gamelift.types.script_list.deserialize_cbor(
+        out["scripts"] = capo_gamelift.types.script_list._deserialize_cbor(
             data["Scripts"]
         )
     if data.get("NextToken") is not None:

@@ -21,7 +21,7 @@ class ValidAdditionalStorageOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidAdditionalStorageOptions:
+def _deserialize_query(el: Element) -> ValidAdditionalStorageOptions:
     out: ValidAdditionalStorageOptions = {}  # type: ignore[typeddict-item]
     child_supports_additional_storage_volumes = el.find(
         "SupportsAdditionalStorageVolumes"
@@ -34,7 +34,7 @@ def deserialize_query(el: Element) -> ValidAdditionalStorageOptions:
     if child_volumes is not None:
         import capo_rds.types.valid_volume_options_list
 
-        out["volumes"] = capo_rds.types.valid_volume_options_list.deserialize_query(
+        out["volumes"] = capo_rds.types.valid_volume_options_list._deserialize_query(
             child_volumes
         )
     return out

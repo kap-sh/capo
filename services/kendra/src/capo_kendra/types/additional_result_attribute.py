@@ -22,7 +22,7 @@ class AdditionalResultAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttribute:
     out: AdditionalResultAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttribute:
         import capo_kendra.types.additional_result_attribute_value_type
 
         out["value_type"] = (
-            capo_kendra.types.additional_result_attribute_value_type.deserialize_aws_json_1_1(
+            capo_kendra.types.additional_result_attribute_value_type._deserialize_aws_json_1_1(
                 data["ValueType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttribute:
         import capo_kendra.types.additional_result_attribute_value
 
         out["value"] = (
-            capo_kendra.types.additional_result_attribute_value.deserialize_aws_json_1_1(
+            capo_kendra.types.additional_result_attribute_value._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

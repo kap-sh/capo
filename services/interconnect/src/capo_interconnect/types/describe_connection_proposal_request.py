@@ -14,20 +14,20 @@ class DescribeConnectionProposalRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeConnectionProposalRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeConnectionProposalRequest) -> dict:
     out: dict = {}
     out["activationKey"] = value["activation_key"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionProposalRequest) -> dict:
+def _serialize_cbor(value: DescribeConnectionProposalRequest) -> dict:
     out: dict = {}
     out["activationKey"] = value["activation_key"]
     return out
 
 
-def redact_sensitive(value: DescribeConnectionProposalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeConnectionProposalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "activation_key" in value:
         out["activation_key"] = "*** Sensitive Data Redacted ***"

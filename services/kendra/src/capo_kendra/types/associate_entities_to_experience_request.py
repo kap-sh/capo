@@ -20,13 +20,13 @@ class AssociateEntitiesToExperienceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateEntitiesToExperienceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateEntitiesToExperienceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.associate_entity_list
 
-    out["EntityList"] = capo_kendra.types.associate_entity_list.serialize_aws_json_1_1(
+    out["EntityList"] = capo_kendra.types.associate_entity_list._serialize_aws_json_1_1(
         value["entity_list"]
     )
     return out

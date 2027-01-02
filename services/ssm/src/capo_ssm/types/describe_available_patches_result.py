@@ -17,12 +17,12 @@ class DescribeAvailablePatchesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAvailablePatchesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAvailablePatchesResult:
     out: DescribeAvailablePatchesResult = {}  # type: ignore[typeddict-item]
     if data.get("Patches") is not None:
         import capo_ssm.types.patch_list
 
-        out["patches"] = capo_ssm.types.patch_list.deserialize_aws_json_1_1(
+        out["patches"] = capo_ssm.types.patch_list._deserialize_aws_json_1_1(
             data["Patches"]
         )
     if data.get("NextToken") is not None:

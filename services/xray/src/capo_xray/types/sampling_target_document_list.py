@@ -11,12 +11,12 @@ SamplingTargetDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SamplingTargetDocumentList:
+def _deserialize_json(data: list) -> SamplingTargetDocumentList:
     import capo_xray.types.sampling_target_document
 
     out: SamplingTargetDocumentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.sampling_target_document.deserialize_json(item))
+        out.append(capo_xray.types.sampling_target_document._deserialize_json(item))
     return out

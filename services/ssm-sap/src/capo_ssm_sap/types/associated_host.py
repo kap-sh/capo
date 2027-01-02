@@ -20,7 +20,7 @@ class AssociatedHost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedHost:
+def _deserialize_json(data: dict) -> AssociatedHost:
     out: AssociatedHost = {}  # type: ignore[typeddict-item]
     if data.get("Hostname") is not None:
         out["hostname"] = data["Hostname"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AssociatedHost:
     if data.get("IpAddresses") is not None:
         import capo_ssm_sap.types.ip_address_list
 
-        out["ip_addresses"] = capo_ssm_sap.types.ip_address_list.deserialize_json(
+        out["ip_addresses"] = capo_ssm_sap.types.ip_address_list._deserialize_json(
             data["IpAddresses"]
         )
     if data.get("OsVersion") is not None:

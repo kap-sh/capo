@@ -27,7 +27,7 @@ class GetJobOutputOutput(TypedDict, closed=True):
     """<p>The description of an archive.</p>"""
 
 
-def redact_sensitive(value: GetJobOutputOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetJobOutputOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

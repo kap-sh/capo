@@ -17,12 +17,14 @@ class InvalidTestCaseException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidTestCaseException_:
+def _deserialize_json(data: dict) -> InvalidTestCaseException_:
     out: InvalidTestCaseException_ = {}  # type: ignore[typeddict-item]
     if data.get("Problems") is not None:
         import capo_connect.types.problems
 
-        out["problems"] = capo_connect.types.problems.deserialize_json(data["Problems"])
+        out["problems"] = capo_connect.types.problems._deserialize_json(
+            data["Problems"]
+        )
     return out
 
 
@@ -49,7 +51,7 @@ class InvalidTestCaseException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidTestCaseException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

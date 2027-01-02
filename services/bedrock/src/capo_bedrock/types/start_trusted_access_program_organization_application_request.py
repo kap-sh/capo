@@ -14,7 +14,7 @@ class StartTrustedAccessProgramOrganizationApplicationRequest(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: StartTrustedAccessProgramOrganizationApplicationRequest,
 ) -> dict:
     out: dict = {}

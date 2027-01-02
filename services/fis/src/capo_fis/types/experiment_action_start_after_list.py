@@ -11,5 +11,5 @@ ExperimentActionStartAfterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentActionStartAfterList:
+def _deserialize_json(data: list) -> ExperimentActionStartAfterList:
     return [item for item in data if item is not None]

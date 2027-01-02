@@ -16,13 +16,13 @@ class DescribeRoleAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRoleAliasResponse:
+def _deserialize_json(data: dict) -> DescribeRoleAliasResponse:
     out: DescribeRoleAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleAliasDescription") is not None:
         import capo_iot.types.role_alias_description
 
         out["role_alias_description"] = (
-            capo_iot.types.role_alias_description.deserialize_json(
+            capo_iot.types.role_alias_description._deserialize_json(
                 data["roleAliasDescription"]
             )
         )

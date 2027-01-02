@@ -27,7 +27,7 @@ class BuildConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BuildConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,7 +39,7 @@ def serialize_query(
     if "compute_type" in value:
         import capo_elastic_beanstalk.types.compute_type
 
-        capo_elastic_beanstalk.types.compute_type.serialize_query(
+        capo_elastic_beanstalk.types.compute_type._serialize_query(
             value["compute_type"], pairs, f"{key_prefix}ComputeType"
         )
     pairs.append((f"{key_prefix}Image", str(value["image"])))

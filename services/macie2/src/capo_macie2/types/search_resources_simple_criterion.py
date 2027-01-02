@@ -24,13 +24,13 @@ class SearchResourcesSimpleCriterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesSimpleCriterion) -> dict:
+def _serialize_json(value: SearchResourcesSimpleCriterion) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.search_resources_comparator
 
         out["comparator"] = (
-            capo_macie2.types.search_resources_comparator.serialize_json(
+            capo_macie2.types.search_resources_comparator._serialize_json(
                 value["comparator"]
             )
         )
@@ -38,14 +38,14 @@ def serialize_json(value: SearchResourcesSimpleCriterion) -> dict:
         import capo_macie2.types.search_resources_simple_criterion_key
 
         out["key"] = (
-            capo_macie2.types.search_resources_simple_criterion_key.serialize_json(
+            capo_macie2.types.search_resources_simple_criterion_key._serialize_json(
                 value["key"]
             )
         )
     if "values" in value:
         import capo_macie2.types.__list_of__string
 
-        out["values"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["values"] = capo_macie2.types.__list_of__string._serialize_json(
             value["values"]
         )
     return out

@@ -11,20 +11,20 @@ GlobalInferenceGatewayMembers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalInferenceGatewayMembers) -> list:
+def _serialize_aws_json_1_1(value: GlobalInferenceGatewayMembers) -> list:
     import capo_sagemaker.types.global_inference_gateway_member
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.global_inference_gateway_member.serialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_member._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewayMembers:
+def _deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewayMembers:
     import capo_sagemaker.types.global_inference_gateway_member
 
     out: GlobalInferenceGatewayMembers = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewayMembers:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.global_inference_gateway_member.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_member._deserialize_aws_json_1_1(
                 item
             )
         )

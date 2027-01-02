@@ -11,7 +11,7 @@ ConfigurationEventList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConfigurationEventList:
+def _deserialize_aws_json_1_1(data: list) -> ConfigurationEventList:
     import capo_application_insights.types.configuration_event
 
     out: ConfigurationEventList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigurationEventList:
         if item is None:
             continue
         out.append(
-            capo_application_insights.types.configuration_event.deserialize_aws_json_1_1(
+            capo_application_insights.types.configuration_event._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigurationEventList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConfigurationEventList:
+def _deserialize_cbor(data: list) -> ConfigurationEventList:
     import capo_application_insights.types.configuration_event
 
     out: ConfigurationEventList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ConfigurationEventList:
         if item is None:
             continue
         out.append(
-            capo_application_insights.types.configuration_event.deserialize_cbor(item)
+            capo_application_insights.types.configuration_event._deserialize_cbor(item)
         )
     return out

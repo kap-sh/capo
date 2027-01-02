@@ -16,7 +16,7 @@ class EventDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventDescription:
+def _deserialize_aws_json_1_1(data: dict) -> EventDescription:
     out: EventDescription = {}  # type: ignore[typeddict-item]
     if data.get("latestDescription") is not None:
         out["latest_description"] = data["latestDescription"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EventDescription:
+def _deserialize_cbor(data: dict) -> EventDescription:
     out: EventDescription = {}  # type: ignore[typeddict-item]
     if data.get("latestDescription") is not None:
         out["latest_description"] = data["latestDescription"]

@@ -11,12 +11,12 @@ ApplicationTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationTypeList:
+def _deserialize_json(data: list) -> ApplicationTypeList:
     import capo_ssm_sap.types.application_type
 
     out: ApplicationTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.application_type.deserialize_json(item))
+        out.append(capo_ssm_sap.types.application_type._deserialize_json(item))
     return out

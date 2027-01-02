@@ -16,13 +16,13 @@ class UpdateColumnStatisticsForTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateColumnStatisticsForTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateColumnStatisticsForTableResponse:
     out: UpdateColumnStatisticsForTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_glue.types.column_statistics_errors
 
         out["errors"] = (
-            capo_glue.types.column_statistics_errors.deserialize_aws_json_1_1(
+            capo_glue.types.column_statistics_errors._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )

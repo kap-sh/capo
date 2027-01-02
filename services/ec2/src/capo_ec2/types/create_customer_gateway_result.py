@@ -16,13 +16,15 @@ class CreateCustomerGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateCustomerGatewayResult:
+def _deserialize_ec2_query(el: Element) -> CreateCustomerGatewayResult:
     out: CreateCustomerGatewayResult = {}  # type: ignore[typeddict-item]
     child_customer_gateway = el.find("customerGateway")
     if child_customer_gateway is not None:
         import capo_ec2.types.customer_gateway
 
-        out["customer_gateway"] = capo_ec2.types.customer_gateway.deserialize_ec2_query(
-            child_customer_gateway
+        out["customer_gateway"] = (
+            capo_ec2.types.customer_gateway._deserialize_ec2_query(
+                child_customer_gateway
+            )
         )
     return out

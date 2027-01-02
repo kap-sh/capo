@@ -14,25 +14,25 @@ class DeduplicationConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeduplicationConfiguration) -> dict:
+def _serialize_cbor(value: DeduplicationConfiguration) -> dict:
     out: dict = {}
     import capo_eventbridgev2.types.deduplication_type
 
     out["DeduplicationType"] = (
-        capo_eventbridgev2.types.deduplication_type.serialize_cbor(
+        capo_eventbridgev2.types.deduplication_type._serialize_cbor(
             value["deduplication_type"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> DeduplicationConfiguration:
+def _deserialize_cbor(data: dict) -> DeduplicationConfiguration:
     out: DeduplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DeduplicationType") is not None:
         import capo_eventbridgev2.types.deduplication_type
 
         out["deduplication_type"] = (
-            capo_eventbridgev2.types.deduplication_type.deserialize_cbor(
+            capo_eventbridgev2.types.deduplication_type._deserialize_cbor(
                 data["DeduplicationType"]
             )
         )

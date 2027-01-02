@@ -9,12 +9,12 @@ DataSources: TypeAlias = list["capo_observabilityadmin.types.data_source.DataSou
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSources:
+def _deserialize_json(data: list) -> DataSources:
     import capo_observabilityadmin.types.data_source
 
     out: DataSources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.data_source.deserialize_json(item))
+        out.append(capo_observabilityadmin.types.data_source._deserialize_json(item))
     return out

@@ -18,7 +18,7 @@ class EC2UnexpectedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EC2UnexpectedException_:
+def _deserialize_json(data: dict) -> EC2UnexpectedException_:
     out: EC2UnexpectedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -52,7 +52,7 @@ class EC2UnexpectedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "EC2UnexpectedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

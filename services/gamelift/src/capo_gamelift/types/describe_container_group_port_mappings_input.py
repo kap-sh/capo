@@ -32,7 +32,7 @@ class DescribeContainerGroupPortMappingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeContainerGroupPortMappingsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeContainerGroupPortMappingsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DescribeContainerGroupPortMappingsInput) -> di
         import capo_gamelift.types.container_group_type
 
         out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_aws_json_1_1(
+            capo_gamelift.types.container_group_type._serialize_aws_json_1_1(
                 value["container_group_type"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: DescribeContainerGroupPortMappingsInput) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeContainerGroupPortMappingsInput) -> dict:
+def _serialize_cbor(value: DescribeContainerGroupPortMappingsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -62,7 +62,7 @@ def serialize_cbor(value: DescribeContainerGroupPortMappingsInput) -> dict:
         import capo_gamelift.types.container_group_type
 
         out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_cbor(
+            capo_gamelift.types.container_group_type._serialize_cbor(
                 value["container_group_type"]
             )
         )

@@ -9,9 +9,9 @@ PublishDeploymentStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PublishDeploymentStatus) -> str:
+def _serialize_aws_json_1_0(value: PublishDeploymentStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> PublishDeploymentStatus:
+def _deserialize_aws_json_1_0(data: str) -> PublishDeploymentStatus:
     return cast(PublishDeploymentStatus, data)

@@ -23,7 +23,7 @@ class ResourceExistsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceExistsException_:
+def _deserialize_json(data: dict) -> ResourceExistsException_:
     out: ResourceExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ResourceExistsException_:
         import capo_quicksight.types.exception_resource_type
 
         out["resource_type"] = (
-            capo_quicksight.types.exception_resource_type.deserialize_json(
+            capo_quicksight.types.exception_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -63,7 +63,7 @@ class ResourceExistsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceExistsException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

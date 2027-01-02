@@ -46,7 +46,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Address) -> dict:
+def _serialize_json(value: Address) -> dict:
     out: dict = {}
     out["ContactName"] = value["contact_name"]
     out["ContactPhoneNumber"] = value["contact_phone_number"]
@@ -66,7 +66,7 @@ def serialize_json(value: Address) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Address:
+def _deserialize_json(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("ContactName") is not None:
         out["contact_name"] = data["ContactName"]

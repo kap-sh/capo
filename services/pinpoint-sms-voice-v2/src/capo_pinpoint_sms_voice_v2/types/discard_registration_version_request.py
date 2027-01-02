@@ -16,7 +16,7 @@ class DiscardRegistrationVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DiscardRegistrationVersionRequest) -> dict:
+def _serialize_aws_json_1_0(value: DiscardRegistrationVersionRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     return out

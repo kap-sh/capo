@@ -9,12 +9,12 @@ Controls: TypeAlias = list["capo_controlcatalog.types.control_summary.ControlSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Controls:
+def _deserialize_json(data: list) -> Controls:
     import capo_controlcatalog.types.control_summary
 
     out: Controls = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_controlcatalog.types.control_summary.deserialize_json(item))
+        out.append(capo_controlcatalog.types.control_summary._deserialize_json(item))
     return out

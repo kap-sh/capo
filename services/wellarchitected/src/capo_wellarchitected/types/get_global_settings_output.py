@@ -26,13 +26,13 @@ class GetGlobalSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGlobalSettingsOutput:
+def _deserialize_json(data: dict) -> GetGlobalSettingsOutput:
     out: GetGlobalSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationSharingStatus") is not None:
         import capo_wellarchitected.types.organization_sharing_status
 
         out["organization_sharing_status"] = (
-            capo_wellarchitected.types.organization_sharing_status.deserialize_json(
+            capo_wellarchitected.types.organization_sharing_status._deserialize_json(
                 data["OrganizationSharingStatus"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetGlobalSettingsOutput:
         import capo_wellarchitected.types.discovery_integration_status
 
         out["discovery_integration_status"] = (
-            capo_wellarchitected.types.discovery_integration_status.deserialize_json(
+            capo_wellarchitected.types.discovery_integration_status._deserialize_json(
                 data["DiscoveryIntegrationStatus"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetGlobalSettingsOutput:
         import capo_wellarchitected.types.account_jira_configuration_output
 
         out["jira_configuration"] = (
-            capo_wellarchitected.types.account_jira_configuration_output.deserialize_json(
+            capo_wellarchitected.types.account_jira_configuration_output._deserialize_json(
                 data["JiraConfiguration"]
             )
         )

@@ -14,7 +14,7 @@ class StartApplicationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartApplicationOutput:
+def _deserialize_json(data: dict) -> StartApplicationOutput:
     out: StartApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]

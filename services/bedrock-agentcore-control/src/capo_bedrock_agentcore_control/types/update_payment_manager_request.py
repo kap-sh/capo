@@ -44,7 +44,7 @@ class UpdatePaymentManagerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePaymentManagerRequest) -> dict:
+def _serialize_json(value: UpdatePaymentManagerRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdatePaymentManagerRequest) -> dict:
         import capo_bedrock_agentcore_control.types.payments_authorizer_type
 
         out["authorizerType"] = (
-            capo_bedrock_agentcore_control.types.payments_authorizer_type.serialize_json(
+            capo_bedrock_agentcore_control.types.payments_authorizer_type._serialize_json(
                 value["authorizer_type"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: UpdatePaymentManagerRequest) -> dict:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )

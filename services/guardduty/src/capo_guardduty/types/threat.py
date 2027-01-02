@@ -27,7 +27,7 @@ class Threat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Threat:
+def _deserialize_json(data: dict) -> Threat:
     out: Threat = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> Threat:
     if data.get("itemPaths") is not None:
         import capo_guardduty.types.item_paths
 
-        out["item_paths"] = capo_guardduty.types.item_paths.deserialize_json(
+        out["item_paths"] = capo_guardduty.types.item_paths._deserialize_json(
             data["itemPaths"]
         )
     if data.get("count") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Threat:
     if data.get("itemDetails") is not None:
         import capo_guardduty.types.item_details_list
 
-        out["item_details"] = capo_guardduty.types.item_details_list.deserialize_json(
+        out["item_details"] = capo_guardduty.types.item_details_list._deserialize_json(
             data["itemDetails"]
         )
     return out

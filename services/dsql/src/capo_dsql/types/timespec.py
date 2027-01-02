@@ -11,7 +11,7 @@ class Timespec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Timespec) -> dict:
+def _serialize_json(value: Timespec) -> dict:
     out: dict = {}
     out["seconds"] = value["seconds"]
     out["nanoseconds"] = value.get("nanoseconds", 0)

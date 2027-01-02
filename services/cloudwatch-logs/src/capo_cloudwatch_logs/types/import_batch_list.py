@@ -9,7 +9,7 @@ ImportBatchList: TypeAlias = list["capo_cloudwatch_logs.types.import_batch.Impor
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImportBatchList:
+def _deserialize_aws_json_1_1(data: list) -> ImportBatchList:
     import capo_cloudwatch_logs.types.import_batch
 
     out: ImportBatchList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ImportBatchList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.import_batch.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.import_batch._deserialize_aws_json_1_1(item)
         )
     return out

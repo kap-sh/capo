@@ -9,9 +9,9 @@ ServerSideEncryptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerSideEncryptionType) -> str:
+def _serialize_json(value: ServerSideEncryptionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServerSideEncryptionType:
+def _deserialize_json(data: str) -> ServerSideEncryptionType:
     return cast(ServerSideEncryptionType, data)

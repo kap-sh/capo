@@ -38,12 +38,12 @@ class ConverseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConverseResponse:
+def _deserialize_json(data: dict) -> ConverseResponse:
     out: ConverseResponse = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:
         import capo_bedrock_runtime.types.converse_output
 
-        out["output"] = capo_bedrock_runtime.types.converse_output.deserialize_json(
+        out["output"] = capo_bedrock_runtime.types.converse_output._deserialize_json(
             data["output"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ConverseResponse:
     if data.get("stopReason") is not None:
         import capo_bedrock_runtime.types.stop_reason
 
-        out["stop_reason"] = capo_bedrock_runtime.types.stop_reason.deserialize_json(
+        out["stop_reason"] = capo_bedrock_runtime.types.stop_reason._deserialize_json(
             data["stopReason"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ConverseResponse:
     if data.get("usage") is not None:
         import capo_bedrock_runtime.types.token_usage
 
-        out["usage"] = capo_bedrock_runtime.types.token_usage.deserialize_json(
+        out["usage"] = capo_bedrock_runtime.types.token_usage._deserialize_json(
             data["usage"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ConverseResponse:
     if data.get("metrics") is not None:
         import capo_bedrock_runtime.types.converse_metrics
 
-        out["metrics"] = capo_bedrock_runtime.types.converse_metrics.deserialize_json(
+        out["metrics"] = capo_bedrock_runtime.types.converse_metrics._deserialize_json(
             data["metrics"]
         )
     else:
@@ -81,38 +81,38 @@ def deserialize_json(data: dict) -> ConverseResponse:
     if data.get("trace") is not None:
         import capo_bedrock_runtime.types.converse_trace
 
-        out["trace"] = capo_bedrock_runtime.types.converse_trace.deserialize_json(
+        out["trace"] = capo_bedrock_runtime.types.converse_trace._deserialize_json(
             data["trace"]
         )
     if data.get("performanceConfig") is not None:
         import capo_bedrock_runtime.types.performance_configuration
 
         out["performance_config"] = (
-            capo_bedrock_runtime.types.performance_configuration.deserialize_json(
+            capo_bedrock_runtime.types.performance_configuration._deserialize_json(
                 data["performanceConfig"]
             )
         )
     if data.get("serviceTier") is not None:
         import capo_bedrock_runtime.types.service_tier
 
-        out["service_tier"] = capo_bedrock_runtime.types.service_tier.deserialize_json(
+        out["service_tier"] = capo_bedrock_runtime.types.service_tier._deserialize_json(
             data["serviceTier"]
         )
     return out
 
 
-def redact_sensitive(value: ConverseResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ConverseResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         import capo_bedrock_runtime.types.converse_output
 
-        out["output"] = capo_bedrock_runtime.types.converse_output.redact_sensitive(
+        out["output"] = capo_bedrock_runtime.types.converse_output._redact_sensitive(
             value["output"]
         )
     if "trace" in value:
         import capo_bedrock_runtime.types.converse_trace
 
-        out["trace"] = capo_bedrock_runtime.types.converse_trace.redact_sensitive(
+        out["trace"] = capo_bedrock_runtime.types.converse_trace._redact_sensitive(
             value["trace"]
         )
     return out

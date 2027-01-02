@@ -9,9 +9,9 @@ UserGroupResolutionMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserGroupResolutionMode) -> str:
+def _serialize_aws_json_1_1(value: UserGroupResolutionMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UserGroupResolutionMode:
+def _deserialize_aws_json_1_1(data: str) -> UserGroupResolutionMode:
     return cast(UserGroupResolutionMode, data)

@@ -73,7 +73,7 @@ class InstanceGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
     out: InstanceGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -82,14 +82,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
     if data.get("Market") is not None:
         import capo_emr.types.market_type
 
-        out["market"] = capo_emr.types.market_type.deserialize_aws_json_1_1(
+        out["market"] = capo_emr.types.market_type._deserialize_aws_json_1_1(
             data["Market"]
         )
     if data.get("InstanceGroupType") is not None:
         import capo_emr.types.instance_group_type
 
         out["instance_group_type"] = (
-            capo_emr.types.instance_group_type.deserialize_aws_json_1_1(
+            capo_emr.types.instance_group_type._deserialize_aws_json_1_1(
                 data["InstanceGroupType"]
             )
         )
@@ -104,14 +104,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
     if data.get("Status") is not None:
         import capo_emr.types.instance_group_status
 
-        out["status"] = capo_emr.types.instance_group_status.deserialize_aws_json_1_1(
+        out["status"] = capo_emr.types.instance_group_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Configurations") is not None:
         import capo_emr.types.configuration_list
 
         out["configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
+            capo_emr.types.configuration_list._deserialize_aws_json_1_1(
                 data["Configurations"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
         import capo_emr.types.configuration_list
 
         out["last_successfully_applied_configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
+            capo_emr.types.configuration_list._deserialize_aws_json_1_1(
                 data["LastSuccessfullyAppliedConfigurations"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
         import capo_emr.types.ebs_block_device_list
 
         out["ebs_block_devices"] = (
-            capo_emr.types.ebs_block_device_list.deserialize_aws_json_1_1(
+            capo_emr.types.ebs_block_device_list._deserialize_aws_json_1_1(
                 data["EbsBlockDevices"]
             )
         )
@@ -142,14 +142,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroup:
     if data.get("ShrinkPolicy") is not None:
         import capo_emr.types.shrink_policy
 
-        out["shrink_policy"] = capo_emr.types.shrink_policy.deserialize_aws_json_1_1(
+        out["shrink_policy"] = capo_emr.types.shrink_policy._deserialize_aws_json_1_1(
             data["ShrinkPolicy"]
         )
     if data.get("AutoScalingPolicy") is not None:
         import capo_emr.types.auto_scaling_policy_description
 
         out["auto_scaling_policy"] = (
-            capo_emr.types.auto_scaling_policy_description.deserialize_aws_json_1_1(
+            capo_emr.types.auto_scaling_policy_description._deserialize_aws_json_1_1(
                 data["AutoScalingPolicy"]
             )
         )

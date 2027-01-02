@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_lakeformation.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_lakeformation.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "AlreadyExistsException":
-            raise capo_lakeformation.errors.already_exists_exception.AlreadyExistsException.from_json(
+            raise capo_lakeformation.errors.already_exists_exception.AlreadyExistsException._from_json(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException.from_json(
+            raise capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_lakeformation.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_lakeformation.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_lakeformation.errors.invalid_input_exception.InvalidInputException.from_json(
+            raise capo_lakeformation.errors.invalid_input_exception.InvalidInputException._from_json(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_lakeformation.errors.operation_timeout_exception.OperationTimeoutException.from_json(
+            raise capo_lakeformation.errors.operation_timeout_exception.OperationTimeoutException._from_json(
                 data, message, response=response
             )
         case "ResourceNumberLimitExceededException":
-            raise capo_lakeformation.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException.from_json(
+            raise capo_lakeformation.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException._from_json(
                 data, message, response=response
             )
         case _:
@@ -124,7 +124,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_lakeformation.types.register_resource_request.serialize_json(input_),
+        capo_lakeformation.types.register_resource_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

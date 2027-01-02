@@ -57,7 +57,7 @@ class UpdateUserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserSettingsRequest) -> dict:
+def _serialize_json(value: UpdateUserSettingsRequest) -> dict:
     out: dict = {}
     if "copy_allowed" in value:
         out["copyAllowed"] = value["copy_allowed"]
@@ -81,7 +81,7 @@ def serialize_json(value: UpdateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.cookie_synchronization_configuration
 
         out["cookieSynchronizationConfiguration"] = (
-            capo_workspaces_web.types.cookie_synchronization_configuration.serialize_json(
+            capo_workspaces_web.types.cookie_synchronization_configuration._serialize_json(
                 value["cookie_synchronization_configuration"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: UpdateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.toolbar_configuration
 
         out["toolbarConfiguration"] = (
-            capo_workspaces_web.types.toolbar_configuration.serialize_json(
+            capo_workspaces_web.types.toolbar_configuration._serialize_json(
                 value["toolbar_configuration"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: UpdateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.branding_configuration_update_input
 
         out["brandingConfigurationInput"] = (
-            capo_workspaces_web.types.branding_configuration_update_input.serialize_json(
+            capo_workspaces_web.types.branding_configuration_update_input._serialize_json(
                 value["branding_configuration_input"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: UpdateUserSettingsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateUserSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cookie_synchronization_configuration" in value:
         out["cookie_synchronization_configuration"] = "*** Sensitive Data Redacted ***"
@@ -116,7 +116,7 @@ def redact_sensitive(value: UpdateUserSettingsRequest) -> dict[str, Any]:
         import capo_workspaces_web.types.branding_configuration_update_input
 
         out["branding_configuration_input"] = (
-            capo_workspaces_web.types.branding_configuration_update_input.redact_sensitive(
+            capo_workspaces_web.types.branding_configuration_update_input._redact_sensitive(
                 value["branding_configuration_input"]
             )
         )

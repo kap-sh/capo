@@ -16,14 +16,14 @@ class ConfirmPublicVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmPublicVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfirmPublicVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfirmPublicVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: ConfirmPublicVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     return out

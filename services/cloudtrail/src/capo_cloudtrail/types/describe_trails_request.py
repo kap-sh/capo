@@ -17,13 +17,13 @@ class DescribeTrailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTrailsRequest) -> dict:
     out: dict = {}
     if "trail_name_list" in value:
         import capo_cloudtrail.types.trail_name_list
 
         out["trailNameList"] = (
-            capo_cloudtrail.types.trail_name_list.serialize_aws_json_1_1(
+            capo_cloudtrail.types.trail_name_list._serialize_aws_json_1_1(
                 value["trail_name_list"]
             )
         )

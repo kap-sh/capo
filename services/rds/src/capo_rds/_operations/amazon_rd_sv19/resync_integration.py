@@ -43,15 +43,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "IntegrationConflictOperationFault":
-            raise capo_rds.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault.from_query(
+            raise capo_rds.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault._from_query(
                 error_el, message, response=response
             )
         case "IntegrationNotFoundFault":
-            raise capo_rds.errors.integration_not_found_fault.IntegrationNotFoundFault.from_query(
+            raise capo_rds.errors.integration_not_found_fault.IntegrationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidIntegrationStateFault":
-            raise capo_rds.errors.invalid_integration_state_fault.InvalidIntegrationStateFault.from_query(
+            raise capo_rds.errors.invalid_integration_state_fault.InvalidIntegrationStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ResyncIntegrationResult")
     out: capo_rds.types.integration.Integration = (
-        capo_rds.types.integration.deserialize_query(
+        capo_rds.types.integration._deserialize_query(
             result if result is not None else root
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ResyncIntegrationResult")
     out: capo_rds.types.integration.Integration = (
-        capo_rds.types.integration.deserialize_query(
+        capo_rds.types.integration._deserialize_query(
             result if result is not None else root
         )
     )
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ResyncIntegration"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.resync_integration_message.serialize_query(input_, pairs, "")
+    capo_rds.types.resync_integration_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

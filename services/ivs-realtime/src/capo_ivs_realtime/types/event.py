@@ -47,7 +47,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Event:
+def _deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Event:
     if data.get("eventTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["event_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["event_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["eventTime"]
         )
     if data.get("remoteParticipantId") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Event:
     if data.get("errorCode") is not None:
         import capo_ivs_realtime.types.event_error_code
 
-        out["error_code"] = capo_ivs_realtime.types.event_error_code.deserialize_json(
+        out["error_code"] = capo_ivs_realtime.types.event_error_code._deserialize_json(
             data["errorCode"]
         )
     if data.get("destinationStageArn") is not None:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_ivs_realtime.types.exchanged_participant_token
 
         out["previous_token"] = (
-            capo_ivs_realtime.types.exchanged_participant_token.deserialize_json(
+            capo_ivs_realtime.types.exchanged_participant_token._deserialize_json(
                 data["previousToken"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_ivs_realtime.types.exchanged_participant_token
 
         out["new_token"] = (
-            capo_ivs_realtime.types.exchanged_participant_token.deserialize_json(
+            capo_ivs_realtime.types.exchanged_participant_token._deserialize_json(
                 data["newToken"]
             )
         )

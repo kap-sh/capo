@@ -7,5 +7,5 @@ DynamicInstrumentationDeletionStatus: TypeAlias = Literal["DELETED",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DynamicInstrumentationDeletionStatus:
+def _deserialize_json(data: str) -> DynamicInstrumentationDeletionStatus:
     return cast(DynamicInstrumentationDeletionStatus, data)

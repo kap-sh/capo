@@ -18,7 +18,7 @@ class RtmpPushOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpPushOutputSettings) -> dict:
+def _serialize_json(value: RtmpPushOutputSettings) -> dict:
     out: dict = {}
     if "application_name" in value:
         out["applicationName"] = value["application_name"]
@@ -27,13 +27,13 @@ def serialize_json(value: RtmpPushOutputSettings) -> dict:
     if "tls_encryption" in value:
         import capo_mediaconnect.types.tls_encryption
 
-        out["tlsEncryption"] = capo_mediaconnect.types.tls_encryption.serialize_json(
+        out["tlsEncryption"] = capo_mediaconnect.types.tls_encryption._serialize_json(
             value["tls_encryption"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RtmpPushOutputSettings:
+def _deserialize_json(data: dict) -> RtmpPushOutputSettings:
     out: RtmpPushOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -42,7 +42,9 @@ def deserialize_json(data: dict) -> RtmpPushOutputSettings:
     if data.get("tlsEncryption") is not None:
         import capo_mediaconnect.types.tls_encryption
 
-        out["tls_encryption"] = capo_mediaconnect.types.tls_encryption.deserialize_json(
-            data["tlsEncryption"]
+        out["tls_encryption"] = (
+            capo_mediaconnect.types.tls_encryption._deserialize_json(
+                data["tlsEncryption"]
+            )
         )
     return out

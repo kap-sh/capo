@@ -25,7 +25,7 @@ class CreateSchemaMappingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSchemaMappingInput) -> dict:
+def _serialize_json(value: CreateSchemaMappingInput) -> dict:
     out: dict = {}
     out["schemaName"] = value["schema_name"]
     if "description" in value:
@@ -33,12 +33,12 @@ def serialize_json(value: CreateSchemaMappingInput) -> dict:
     import capo_entityresolution.types.schema_input_attributes
 
     out["mappedInputFields"] = (
-        capo_entityresolution.types.schema_input_attributes.serialize_json(
+        capo_entityresolution.types.schema_input_attributes._serialize_json(
             value["mapped_input_fields"]
         )
     )
     if "tags" in value:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._serialize_json(value["tags"])
     return out

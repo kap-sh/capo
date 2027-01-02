@@ -24,7 +24,7 @@ class ListPlanExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPlanExecutionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListPlanExecutionsRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     if "max_results" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: ListPlanExecutionsRequest) -> dict:
         import capo_arc_region_switch.types.execution_state
 
         out["state"] = (
-            capo_arc_region_switch.types.execution_state.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_state._serialize_aws_json_1_0(
                 value["state"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ListPlanExecutionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPlanExecutionsRequest) -> dict:
+def _serialize_cbor(value: ListPlanExecutionsRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     if "max_results" in value:
@@ -53,7 +53,7 @@ def serialize_cbor(value: ListPlanExecutionsRequest) -> dict:
     if "state" in value:
         import capo_arc_region_switch.types.execution_state
 
-        out["state"] = capo_arc_region_switch.types.execution_state.serialize_cbor(
+        out["state"] = capo_arc_region_switch.types.execution_state._serialize_cbor(
             value["state"]
         )
     return out

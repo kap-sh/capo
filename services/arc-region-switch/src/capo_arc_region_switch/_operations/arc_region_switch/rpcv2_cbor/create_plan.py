@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.create_plan_response.CreatePlanResponse:
     out: capo_arc_region_switch.types.create_plan_response.CreatePlanResponse = (
-        capo_arc_region_switch.types.create_plan_response.deserialize_cbor(
+        capo_arc_region_switch.types.create_plan_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.create_plan_response.CreatePlanResponse:
     out: capo_arc_region_switch.types.create_plan_response.CreatePlanResponse = (
-        capo_arc_region_switch.types.create_plan_response.deserialize_cbor(
+        capo_arc_region_switch.types.create_plan_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -108,7 +108,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_arc_region_switch.types.create_plan_request.serialize_cbor(input_)
+        capo_arc_region_switch.types.create_plan_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

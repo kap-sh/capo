@@ -73,7 +73,7 @@ class ProcurementPortalPreferenceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
     out: ProcurementPortalPreferenceSummary = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types.procurement_portal_name
 
         out["procurement_portal_name"] = (
-            capo_invoicing.types.procurement_portal_name.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_name._deserialize_aws_json_1_0(
                 data["ProcurementPortalName"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types.buyer_domain
 
         out["buyer_domain"] = (
-            capo_invoicing.types.buyer_domain.deserialize_aws_json_1_0(
+            capo_invoicing.types.buyer_domain._deserialize_aws_json_1_0(
                 data["BuyerDomain"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types.supplier_domain
 
         out["supplier_domain"] = (
-            capo_invoicing.types.supplier_domain.deserialize_aws_json_1_0(
+            capo_invoicing.types.supplier_domain._deserialize_aws_json_1_0(
                 data["SupplierDomain"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types.procurement_portal_preference_selector
 
         out["selector"] = (
-            capo_invoicing.types.procurement_portal_preference_selector.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_selector._deserialize_aws_json_1_0(
                 data["Selector"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types.procurement_portal_preference_status
 
         out["einvoice_delivery_preference_status"] = (
-            capo_invoicing.types.procurement_portal_preference_status.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_status._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryPreferenceStatus"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types.procurement_portal_preference_status
 
         out["purchase_order_retrieval_preference_status"] = (
-            capo_invoicing.types.procurement_portal_preference_status.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_status._deserialize_aws_json_1_0(
                 data["PurchaseOrderRetrievalPreferenceStatus"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types._prelude.timestamp
 
         out["create_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreateDate"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreferenceSummary:
         import capo_invoicing.types._prelude.timestamp
 
         out["last_update_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdateDate"]
             )
         )

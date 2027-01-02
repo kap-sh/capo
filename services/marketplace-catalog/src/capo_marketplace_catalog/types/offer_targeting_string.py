@@ -11,9 +11,9 @@ OfferTargetingString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferTargetingString) -> str:
+def _serialize_json(value: OfferTargetingString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OfferTargetingString:
+def _deserialize_json(data: str) -> OfferTargetingString:
     return cast(OfferTargetingString, data)

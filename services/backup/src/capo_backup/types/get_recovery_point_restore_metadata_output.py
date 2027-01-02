@@ -22,7 +22,7 @@ class GetRecoveryPointRestoreMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecoveryPointRestoreMetadataOutput:
+def _deserialize_json(data: dict) -> GetRecoveryPointRestoreMetadataOutput:
     out: GetRecoveryPointRestoreMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultArn") is not None:
         out["backup_vault_arn"] = data["BackupVaultArn"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetRecoveryPointRestoreMetadataOutput:
     if data.get("RestoreMetadata") is not None:
         import capo_backup.types.metadata
 
-        out["restore_metadata"] = capo_backup.types.metadata.deserialize_json(
+        out["restore_metadata"] = capo_backup.types.metadata._deserialize_json(
             data["RestoreMetadata"]
         )
     if data.get("ResourceType") is not None:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetRecoveryPointRestoreMetadataOutput:
     return out
 
 
-def redact_sensitive(value: GetRecoveryPointRestoreMetadataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecoveryPointRestoreMetadataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_metadata" in value:
         out["restore_metadata"] = "*** Sensitive Data Redacted ***"

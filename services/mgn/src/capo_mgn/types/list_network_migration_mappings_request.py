@@ -32,7 +32,7 @@ class ListNetworkMigrationMappingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationMappingsRequest) -> dict:
+def _serialize_json(value: ListNetworkMigrationMappingsRequest) -> dict:
     out: dict = {}
     out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
@@ -40,7 +40,7 @@ def serialize_json(value: ListNetworkMigrationMappingsRequest) -> dict:
         import capo_mgn.types.list_network_migration_mappings_filters
 
         out["filters"] = (
-            capo_mgn.types.list_network_migration_mappings_filters.serialize_json(
+            capo_mgn.types.list_network_migration_mappings_filters._serialize_json(
                 value["filters"]
             )
         )

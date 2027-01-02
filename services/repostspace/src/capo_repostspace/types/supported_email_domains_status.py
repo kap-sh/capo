@@ -21,32 +21,32 @@ class SupportedEmailDomainsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SupportedEmailDomainsStatus:
+def _deserialize_json(data: dict) -> SupportedEmailDomainsStatus:
     out: SupportedEmailDomainsStatus = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         import capo_repostspace.types.feature_enable_status
 
-        out["enabled"] = capo_repostspace.types.feature_enable_status.deserialize_json(
+        out["enabled"] = capo_repostspace.types.feature_enable_status._deserialize_json(
             data["enabled"]
         )
     if data.get("allowedDomains") is not None:
         import capo_repostspace.types.allowed_domains_list
 
         out["allowed_domains"] = (
-            capo_repostspace.types.allowed_domains_list.deserialize_json(
+            capo_repostspace.types.allowed_domains_list._deserialize_json(
                 data["allowedDomains"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SupportedEmailDomainsStatus) -> dict[str, Any]:
+def _redact_sensitive(value: SupportedEmailDomainsStatus) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allowed_domains" in value:
         import capo_repostspace.types.allowed_domains_list
 
         out["allowed_domains"] = (
-            capo_repostspace.types.allowed_domains_list.redact_sensitive(
+            capo_repostspace.types.allowed_domains_list._redact_sensitive(
                 value["allowed_domains"]
             )
         )

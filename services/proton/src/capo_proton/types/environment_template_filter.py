@@ -17,7 +17,7 @@ class EnvironmentTemplateFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnvironmentTemplateFilter) -> dict:
+def _serialize_aws_json_1_0(value: EnvironmentTemplateFilter) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     out["majorVersion"] = value["major_version"]

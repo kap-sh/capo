@@ -19,7 +19,7 @@ class CrossRegionCopyRetainRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyRetainRule) -> dict:
+def _serialize_json(value: CrossRegionCopyRetainRule) -> dict:
     out: dict = {}
     if "interval" in value:
         out["Interval"] = value["interval"]
@@ -27,14 +27,14 @@ def serialize_json(value: CrossRegionCopyRetainRule) -> dict:
         import capo_dlm.types.retention_interval_unit_values
 
         out["IntervalUnit"] = (
-            capo_dlm.types.retention_interval_unit_values.serialize_json(
+            capo_dlm.types.retention_interval_unit_values._serialize_json(
                 value["interval_unit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossRegionCopyRetainRule:
+def _deserialize_json(data: dict) -> CrossRegionCopyRetainRule:
     out: CrossRegionCopyRetainRule = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         out["interval"] = data["Interval"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CrossRegionCopyRetainRule:
         import capo_dlm.types.retention_interval_unit_values
 
         out["interval_unit"] = (
-            capo_dlm.types.retention_interval_unit_values.deserialize_json(
+            capo_dlm.types.retention_interval_unit_values._deserialize_json(
                 data["IntervalUnit"]
             )
         )

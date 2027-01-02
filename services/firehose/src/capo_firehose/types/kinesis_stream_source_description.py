@@ -24,7 +24,7 @@ class KinesisStreamSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KinesisStreamSourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> KinesisStreamSourceDescription:
     out: KinesisStreamSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("KinesisStreamARN") is not None:
         out["kinesis_stream_arn"] = data["KinesisStreamARN"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> KinesisStreamSourceDescription:
         import capo_firehose.types.delivery_start_timestamp
 
         out["delivery_start_timestamp"] = (
-            capo_firehose.types.delivery_start_timestamp.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_start_timestamp._deserialize_aws_json_1_1(
                 data["DeliveryStartTimestamp"]
             )
         )

@@ -16,12 +16,12 @@ class GetReputationEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReputationEntityResponse:
+def _deserialize_json(data: dict) -> GetReputationEntityResponse:
     out: GetReputationEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReputationEntity") is not None:
         import capo_sesv2.types.reputation_entity
 
-        out["reputation_entity"] = capo_sesv2.types.reputation_entity.deserialize_json(
+        out["reputation_entity"] = capo_sesv2.types.reputation_entity._deserialize_json(
             data["ReputationEntity"]
         )
     return out

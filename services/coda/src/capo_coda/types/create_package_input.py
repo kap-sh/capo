@@ -26,14 +26,14 @@ class CreatePackageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePackageInput) -> dict:
+def _serialize_aws_json_1_0(value: CreatePackageInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["Name"] = value["name"]
     import capo_coda.types.capability_arn_list
 
-    out["CapabilityArns"] = capo_coda.types.capability_arn_list.serialize_aws_json_1_0(
+    out["CapabilityArns"] = capo_coda.types.capability_arn_list._serialize_aws_json_1_0(
         value["capability_arns"]
     )
     if "description" in value:
@@ -41,5 +41,5 @@ def serialize_aws_json_1_0(value: CreatePackageInput) -> dict:
     if "tags" in value:
         import capo_coda.types.tag_map
 
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
+        out["Tags"] = capo_coda.types.tag_map._serialize_aws_json_1_0(value["tags"])
     return out

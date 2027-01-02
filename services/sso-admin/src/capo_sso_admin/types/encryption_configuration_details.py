@@ -23,12 +23,12 @@ class EncryptionConfigurationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EncryptionConfigurationDetails:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionConfigurationDetails:
     out: EncryptionConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("KeyType") is not None:
         import capo_sso_admin.types.kms_key_type
 
-        out["key_type"] = capo_sso_admin.types.kms_key_type.deserialize_aws_json_1_1(
+        out["key_type"] = capo_sso_admin.types.kms_key_type._deserialize_aws_json_1_1(
             data["KeyType"]
         )
     if data.get("KmsKeyArn") is not None:
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfigurationDetails:
         import capo_sso_admin.types.kms_key_status
 
         out["encryption_status"] = (
-            capo_sso_admin.types.kms_key_status.deserialize_aws_json_1_1(
+            capo_sso_admin.types.kms_key_status._deserialize_aws_json_1_1(
                 data["EncryptionStatus"]
             )
         )

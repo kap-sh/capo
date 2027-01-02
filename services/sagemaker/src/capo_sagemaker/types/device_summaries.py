@@ -9,12 +9,12 @@ DeviceSummaries: TypeAlias = list["capo_sagemaker.types.device_summary.DeviceSum
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeviceSummaries:
+def _deserialize_aws_json_1_1(data: list) -> DeviceSummaries:
     import capo_sagemaker.types.device_summary
 
     out: DeviceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.device_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.device_summary._deserialize_aws_json_1_1(item))
     return out

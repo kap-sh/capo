@@ -8,6 +8,6 @@ class StopSuiteRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopSuiteRunResponse:
+def _deserialize_json(data: dict) -> StopSuiteRunResponse:
     out: StopSuiteRunResponse = {}  # type: ignore[typeddict-item]
     return out

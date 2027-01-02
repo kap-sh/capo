@@ -11,12 +11,14 @@ DeletedUniqueIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeletedUniqueIdList:
+def _deserialize_json(data: list) -> DeletedUniqueIdList:
     import capo_entityresolution.types.deleted_unique_id
 
     out: DeletedUniqueIdList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.deleted_unique_id.deserialize_json(item))
+        out.append(
+            capo_entityresolution.types.deleted_unique_id._deserialize_json(item)
+        )
     return out

@@ -25,7 +25,7 @@ class AddAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddAssociationRequest) -> dict:
     out: dict = {}
     if "source_arn" in value:
         out["SourceArn"] = value["source_arn"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: AddAssociationRequest) -> dict:
         import capo_sagemaker.types.association_edge_type
 
         out["AssociationType"] = (
-            capo_sagemaker.types.association_edge_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.association_edge_type._serialize_aws_json_1_1(
                 value["association_type"]
             )
         )

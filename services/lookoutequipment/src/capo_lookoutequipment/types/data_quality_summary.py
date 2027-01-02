@@ -38,13 +38,13 @@ class DataQualitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
+def _deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
     out: DataQualitySummary = {}  # type: ignore[typeddict-item]
     if data.get("InsufficientSensorData") is not None:
         import capo_lookoutequipment.types.insufficient_sensor_data
 
         out["insufficient_sensor_data"] = (
-            capo_lookoutequipment.types.insufficient_sensor_data.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.insufficient_sensor_data._deserialize_aws_json_1_0(
                 data["InsufficientSensorData"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
         import capo_lookoutequipment.types.missing_sensor_data
 
         out["missing_sensor_data"] = (
-            capo_lookoutequipment.types.missing_sensor_data.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.missing_sensor_data._deserialize_aws_json_1_0(
                 data["MissingSensorData"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
         import capo_lookoutequipment.types.invalid_sensor_data
 
         out["invalid_sensor_data"] = (
-            capo_lookoutequipment.types.invalid_sensor_data.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.invalid_sensor_data._deserialize_aws_json_1_0(
                 data["InvalidSensorData"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
         import capo_lookoutequipment.types.unsupported_timestamps
 
         out["unsupported_timestamps"] = (
-            capo_lookoutequipment.types.unsupported_timestamps.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.unsupported_timestamps._deserialize_aws_json_1_0(
                 data["UnsupportedTimestamps"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
         import capo_lookoutequipment.types.duplicate_timestamps
 
         out["duplicate_timestamps"] = (
-            capo_lookoutequipment.types.duplicate_timestamps.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.duplicate_timestamps._deserialize_aws_json_1_0(
                 data["DuplicateTimestamps"]
             )
         )

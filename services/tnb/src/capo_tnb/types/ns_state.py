@@ -18,5 +18,5 @@ NsState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NsState:
+def _deserialize_json(data: str) -> NsState:
     return cast(NsState, data)

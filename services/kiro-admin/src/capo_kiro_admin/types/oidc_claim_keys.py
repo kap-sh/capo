@@ -18,7 +18,7 @@ class OIDCClaimKeys(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OIDCClaimKeys) -> dict:
+def _serialize_aws_json_1_0(value: OIDCClaimKeys) -> dict:
     out: dict = {}
     out["tokenIdClaimKey"] = value["token_id_claim_key"]
     out["userIdClaimKey"] = value["user_id_claim_key"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: OIDCClaimKeys) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OIDCClaimKeys) -> dict:
+def _serialize_cbor(value: OIDCClaimKeys) -> dict:
     out: dict = {}
     out["tokenIdClaimKey"] = value["token_id_claim_key"]
     out["userIdClaimKey"] = value["user_id_claim_key"]
@@ -35,7 +35,7 @@ def serialize_cbor(value: OIDCClaimKeys) -> dict:
     return out
 
 
-def redact_sensitive(value: OIDCClaimKeys) -> dict[str, Any]:
+def _redact_sensitive(value: OIDCClaimKeys) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_id_claim_key" in value:
         out["token_id_claim_key"] = "*** Sensitive Data Redacted ***"

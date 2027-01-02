@@ -37,7 +37,7 @@ class RegisterCACertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterCACertificateRequest) -> dict:
+def _serialize_json(value: RegisterCACertificateRequest) -> dict:
     out: dict = {}
     out["caCertificate"] = value["ca_certificate"]
     if "verification_certificate" in value:
@@ -45,17 +45,17 @@ def serialize_json(value: RegisterCACertificateRequest) -> dict:
     if "registration_config" in value:
         import capo_iot.types.registration_config
 
-        out["registrationConfig"] = capo_iot.types.registration_config.serialize_json(
+        out["registrationConfig"] = capo_iot.types.registration_config._serialize_json(
             value["registration_config"]
         )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     if "certificate_mode" in value:
         import capo_iot.types.certificate_mode
 
-        out["certificateMode"] = capo_iot.types.certificate_mode.serialize_json(
+        out["certificateMode"] = capo_iot.types.certificate_mode._serialize_json(
             value["certificate_mode"]
         )
     return out

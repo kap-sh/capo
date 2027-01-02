@@ -9,7 +9,7 @@ class OAuthAdditionalStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OAuthAdditionalStepDetails:
+def _deserialize_json(data: dict) -> OAuthAdditionalStepDetails:
     out: OAuthAdditionalStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:
         out["authorization_url"] = data["authorizationUrl"]

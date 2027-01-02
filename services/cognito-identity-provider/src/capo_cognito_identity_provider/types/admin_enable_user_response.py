@@ -8,6 +8,6 @@ class AdminEnableUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminEnableUserResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminEnableUserResponse:
     out: AdminEnableUserResponse = {}  # type: ignore[typeddict-item]
     return out

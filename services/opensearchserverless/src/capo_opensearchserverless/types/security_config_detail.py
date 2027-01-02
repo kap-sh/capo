@@ -50,7 +50,7 @@ class SecurityConfigDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SecurityConfigDetail:
+def _deserialize_aws_json_1_0(data: dict) -> SecurityConfigDetail:
     out: SecurityConfigDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> SecurityConfigDetail:
         import capo_opensearchserverless.types.saml_config_options
 
         out["saml_options"] = (
-            capo_opensearchserverless.types.saml_config_options.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.saml_config_options._deserialize_aws_json_1_0(
                 data["samlOptions"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> SecurityConfigDetail:
         import capo_opensearchserverless.types.iam_identity_center_config_options
 
         out["iam_identity_center_options"] = (
-            capo_opensearchserverless.types.iam_identity_center_config_options.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.iam_identity_center_config_options._deserialize_aws_json_1_0(
                 data["iamIdentityCenterOptions"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> SecurityConfigDetail:
         import capo_opensearchserverless.types.iam_federation_config_options
 
         out["iam_federation_options"] = (
-            capo_opensearchserverless.types.iam_federation_config_options.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.iam_federation_config_options._deserialize_aws_json_1_0(
                 data["iamFederationOptions"]
             )
         )

@@ -28,13 +28,13 @@ class TableSideBorderOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableSideBorderOptions) -> dict:
+def _serialize_json(value: TableSideBorderOptions) -> dict:
     out: dict = {}
     if "inner_vertical" in value:
         import capo_quicksight.types.table_border_options
 
         out["InnerVertical"] = (
-            capo_quicksight.types.table_border_options.serialize_json(
+            capo_quicksight.types.table_border_options._serialize_json(
                 value["inner_vertical"]
             )
         )
@@ -42,44 +42,44 @@ def serialize_json(value: TableSideBorderOptions) -> dict:
         import capo_quicksight.types.table_border_options
 
         out["InnerHorizontal"] = (
-            capo_quicksight.types.table_border_options.serialize_json(
+            capo_quicksight.types.table_border_options._serialize_json(
                 value["inner_horizontal"]
             )
         )
     if "left" in value:
         import capo_quicksight.types.table_border_options
 
-        out["Left"] = capo_quicksight.types.table_border_options.serialize_json(
+        out["Left"] = capo_quicksight.types.table_border_options._serialize_json(
             value["left"]
         )
     if "right" in value:
         import capo_quicksight.types.table_border_options
 
-        out["Right"] = capo_quicksight.types.table_border_options.serialize_json(
+        out["Right"] = capo_quicksight.types.table_border_options._serialize_json(
             value["right"]
         )
     if "top" in value:
         import capo_quicksight.types.table_border_options
 
-        out["Top"] = capo_quicksight.types.table_border_options.serialize_json(
+        out["Top"] = capo_quicksight.types.table_border_options._serialize_json(
             value["top"]
         )
     if "bottom" in value:
         import capo_quicksight.types.table_border_options
 
-        out["Bottom"] = capo_quicksight.types.table_border_options.serialize_json(
+        out["Bottom"] = capo_quicksight.types.table_border_options._serialize_json(
             value["bottom"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableSideBorderOptions:
+def _deserialize_json(data: dict) -> TableSideBorderOptions:
     out: TableSideBorderOptions = {}  # type: ignore[typeddict-item]
     if data.get("InnerVertical") is not None:
         import capo_quicksight.types.table_border_options
 
         out["inner_vertical"] = (
-            capo_quicksight.types.table_border_options.deserialize_json(
+            capo_quicksight.types.table_border_options._deserialize_json(
                 data["InnerVertical"]
             )
         )
@@ -87,32 +87,32 @@ def deserialize_json(data: dict) -> TableSideBorderOptions:
         import capo_quicksight.types.table_border_options
 
         out["inner_horizontal"] = (
-            capo_quicksight.types.table_border_options.deserialize_json(
+            capo_quicksight.types.table_border_options._deserialize_json(
                 data["InnerHorizontal"]
             )
         )
     if data.get("Left") is not None:
         import capo_quicksight.types.table_border_options
 
-        out["left"] = capo_quicksight.types.table_border_options.deserialize_json(
+        out["left"] = capo_quicksight.types.table_border_options._deserialize_json(
             data["Left"]
         )
     if data.get("Right") is not None:
         import capo_quicksight.types.table_border_options
 
-        out["right"] = capo_quicksight.types.table_border_options.deserialize_json(
+        out["right"] = capo_quicksight.types.table_border_options._deserialize_json(
             data["Right"]
         )
     if data.get("Top") is not None:
         import capo_quicksight.types.table_border_options
 
-        out["top"] = capo_quicksight.types.table_border_options.deserialize_json(
+        out["top"] = capo_quicksight.types.table_border_options._deserialize_json(
             data["Top"]
         )
     if data.get("Bottom") is not None:
         import capo_quicksight.types.table_border_options
 
-        out["bottom"] = capo_quicksight.types.table_border_options.deserialize_json(
+        out["bottom"] = capo_quicksight.types.table_border_options._deserialize_json(
             data["Bottom"]
         )
     return out

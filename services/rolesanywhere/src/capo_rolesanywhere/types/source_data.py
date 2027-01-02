@@ -22,7 +22,7 @@ SourceData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceData) -> dict:
+def _serialize_json(value: SourceData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: SourceData) -> dict:
         raise SerializationError("SourceData: no variant present")
 
 
-def deserialize_json(data: dict) -> SourceData:
+def _deserialize_json(data: dict) -> SourceData:
     if data.get("x509CertificateData") is not None:
         return {"x509CertificateData": data["x509CertificateData"]}
     elif data.get("acmPcaArn") is not None:

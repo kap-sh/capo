@@ -14,7 +14,7 @@ class DeleteIdentityPoolInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIdentityPoolInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteIdentityPoolInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     return out

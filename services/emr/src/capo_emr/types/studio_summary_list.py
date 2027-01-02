@@ -9,12 +9,12 @@ StudioSummaryList: TypeAlias = list["capo_emr.types.studio_summary.StudioSummary
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StudioSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> StudioSummaryList:
     import capo_emr.types.studio_summary
 
     out: StudioSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.studio_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.studio_summary._deserialize_aws_json_1_1(item))
     return out

@@ -22,13 +22,13 @@ class ExportTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportTaskDetails:
+def _deserialize_json(data: dict) -> ExportTaskDetails:
     out: ExportTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_neptune_graph.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_neptune_graph.types._prelude.timestamp.deserialize_json(
+            capo_neptune_graph.types._prelude.timestamp._deserialize_json(
                 data["startTime"]
             )
         )

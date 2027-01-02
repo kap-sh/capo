@@ -32,7 +32,7 @@ class UpdateAgentInsightStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
+def _deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
     out: UpdateAgentInsightStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentInsightStoreArn") is not None:
         out["agent_insight_store_arn"] = data["agentInsightStoreArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
         import capo_bedrock_agentcore_control.types.agent_insight_store_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_status._deserialize_json(
                 data["status"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
         import capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status
 
         out["enablement_status"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status._deserialize_json(
                 data["enablementStatus"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
     return out
 
 
-def redact_sensitive(value: UpdateAgentInsightStoreResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentInsightStoreResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "failure_reason" in value:
         out["failure_reason"] = "*** Sensitive Data Redacted ***"

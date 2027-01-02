@@ -36,7 +36,7 @@ class SearchEventsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchEventsInput) -> dict:
+def _serialize_aws_json_1_0(value: SearchEventsInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["actorId"] = value["actor_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: SearchEventsInput) -> dict:
         import capo_opensearchmemory.types.session_id_list
 
         out["sessionIds"] = (
-            capo_opensearchmemory.types.session_id_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.session_id_list._serialize_aws_json_1_0(
                 value["session_ids"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: SearchEventsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchEventsInput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchEventsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         out["query"] = "*** Sensitive Data Redacted ***"

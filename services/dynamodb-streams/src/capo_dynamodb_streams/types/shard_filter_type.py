@@ -6,5 +6,5 @@ ShardFilterType: TypeAlias = Literal["CHILD_SHARDS",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ShardFilterType) -> str:
+def _serialize_aws_json_1_0(value: ShardFilterType) -> str:
     return value

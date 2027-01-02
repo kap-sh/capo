@@ -20,26 +20,26 @@ class CreateHybridADRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHybridADRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHybridADRequest) -> dict:
     out: dict = {}
     out["SecretArn"] = value["secret_arn"]
     out["AssessmentId"] = value["assessment_id"]
     if "tags" in value:
         import capo_directory_service.types.tags
 
-        out["Tags"] = capo_directory_service.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_directory_service.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateHybridADRequest) -> dict:
+def _serialize_cbor(value: CreateHybridADRequest) -> dict:
     out: dict = {}
     out["SecretArn"] = value["secret_arn"]
     out["AssessmentId"] = value["assessment_id"]
     if "tags" in value:
         import capo_directory_service.types.tags
 
-        out["Tags"] = capo_directory_service.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_directory_service.types.tags._serialize_cbor(value["tags"])
     return out

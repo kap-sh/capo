@@ -56,7 +56,7 @@ class GetPatientInsightsJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
+def _deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
     out: GetPatientInsightsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
     if data.get("jobStatus") is not None:
         import capo_connecthealth.types.job_status
 
-        out["job_status"] = capo_connecthealth.types.job_status.deserialize_json(
+        out["job_status"] = capo_connecthealth.types.job_status._deserialize_json(
             data["jobStatus"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
         import capo_connecthealth.types.insights_output
 
         out["insights_output"] = (
-            capo_connecthealth.types.insights_output.deserialize_json(
+            capo_connecthealth.types.insights_output._deserialize_json(
                 data["insightsOutput"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
         import capo_connecthealth.types.patient_insights_patient_context
 
         out["patient_context"] = (
-            capo_connecthealth.types.patient_insights_patient_context.deserialize_json(
+            capo_connecthealth.types.patient_insights_patient_context._deserialize_json(
                 data["patientContext"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
         import capo_connecthealth.types.insights_context
 
         out["insights_context"] = (
-            capo_connecthealth.types.insights_context.deserialize_json(
+            capo_connecthealth.types.insights_context._deserialize_json(
                 data["insightsContext"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
         import capo_connecthealth.types.patient_insights_encounter_context
 
         out["encounter_context"] = (
-            capo_connecthealth.types.patient_insights_encounter_context.deserialize_json(
+            capo_connecthealth.types.patient_insights_encounter_context._deserialize_json(
                 data["encounterContext"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
     if data.get("userContext") is not None:
         import capo_connecthealth.types.user_context
 
-        out["user_context"] = capo_connecthealth.types.user_context.deserialize_json(
+        out["user_context"] = capo_connecthealth.types.user_context._deserialize_json(
             data["userContext"]
         )
     else:
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
         import capo_connecthealth.types.input_data_config
 
         out["input_data_config"] = (
-            capo_connecthealth.types.input_data_config.deserialize_json(
+            capo_connecthealth.types.input_data_config._deserialize_json(
                 data["inputDataConfig"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
         import capo_connecthealth.types.output_data_config
 
         out["output_data_config"] = (
-            capo_connecthealth.types.output_data_config.deserialize_json(
+            capo_connecthealth.types.output_data_config._deserialize_json(
                 data["outputDataConfig"]
             )
         )
@@ -173,13 +173,13 @@ def deserialize_json(data: dict) -> GetPatientInsightsJobResponse:
     return out
 
 
-def redact_sensitive(value: GetPatientInsightsJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPatientInsightsJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "patient_context" in value:
         import capo_connecthealth.types.patient_insights_patient_context
 
         out["patient_context"] = (
-            capo_connecthealth.types.patient_insights_patient_context.redact_sensitive(
+            capo_connecthealth.types.patient_insights_patient_context._redact_sensitive(
                 value["patient_context"]
             )
         )
@@ -187,21 +187,21 @@ def redact_sensitive(value: GetPatientInsightsJobResponse) -> dict[str, Any]:
         import capo_connecthealth.types.patient_insights_encounter_context
 
         out["encounter_context"] = (
-            capo_connecthealth.types.patient_insights_encounter_context.redact_sensitive(
+            capo_connecthealth.types.patient_insights_encounter_context._redact_sensitive(
                 value["encounter_context"]
             )
         )
     if "user_context" in value:
         import capo_connecthealth.types.user_context
 
-        out["user_context"] = capo_connecthealth.types.user_context.redact_sensitive(
+        out["user_context"] = capo_connecthealth.types.user_context._redact_sensitive(
             value["user_context"]
         )
     if "input_data_config" in value:
         import capo_connecthealth.types.input_data_config
 
         out["input_data_config"] = (
-            capo_connecthealth.types.input_data_config.redact_sensitive(
+            capo_connecthealth.types.input_data_config._redact_sensitive(
                 value["input_data_config"]
             )
         )

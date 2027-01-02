@@ -11,7 +11,7 @@ LabelDetections: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LabelDetections:
+def _deserialize_aws_json_1_1(data: list) -> LabelDetections:
     import capo_rekognition.types.label_detection
 
     out: LabelDetections = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> LabelDetections:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.label_detection.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.label_detection._deserialize_aws_json_1_1(item)
         )
     return out

@@ -34,7 +34,7 @@ class DBProxyTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBProxyTarget:
+def _deserialize_query(el: Element) -> DBProxyTarget:
     out: DBProxyTarget = {}  # type: ignore[typeddict-item]
     child_target_arn = el.find("TargetArn")
     if child_target_arn is not None:
@@ -55,17 +55,17 @@ def deserialize_query(el: Element) -> DBProxyTarget:
     if child_type is not None:
         import capo_rds.types.target_type
 
-        out["type"] = capo_rds.types.target_type.deserialize_query(child_type)
+        out["type"] = capo_rds.types.target_type._deserialize_query(child_type)
     child_role = el.find("Role")
     if child_role is not None:
         import capo_rds.types.target_role
 
-        out["role"] = capo_rds.types.target_role.deserialize_query(child_role)
+        out["role"] = capo_rds.types.target_role._deserialize_query(child_role)
     child_target_health = el.find("TargetHealth")
     if child_target_health is not None:
         import capo_rds.types.target_health
 
-        out["target_health"] = capo_rds.types.target_health.deserialize_query(
+        out["target_health"] = capo_rds.types.target_health._deserialize_query(
             child_target_health
         )
     return out

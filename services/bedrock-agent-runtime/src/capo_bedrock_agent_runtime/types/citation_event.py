@@ -27,19 +27,19 @@ class CitationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CitationEvent:
+def _deserialize_json(data: dict) -> CitationEvent:
     out: CitationEvent = {}  # type: ignore[typeddict-item]
     if data.get("citation") is not None:
         import capo_bedrock_agent_runtime.types.citation
 
-        out["citation"] = capo_bedrock_agent_runtime.types.citation.deserialize_json(
+        out["citation"] = capo_bedrock_agent_runtime.types.citation._deserialize_json(
             data["citation"]
         )
     if data.get("generatedResponsePart") is not None:
         import capo_bedrock_agent_runtime.types.generated_response_part
 
         out["generated_response_part"] = (
-            capo_bedrock_agent_runtime.types.generated_response_part.deserialize_json(
+            capo_bedrock_agent_runtime.types.generated_response_part._deserialize_json(
                 data["generatedResponsePart"]
             )
         )
@@ -47,35 +47,35 @@ def deserialize_json(data: dict) -> CitationEvent:
         import capo_bedrock_agent_runtime.types.retrieved_references
 
         out["retrieved_references"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieved_references._deserialize_json(
                 data["retrievedReferences"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> CitationEvent:
+def _deserialize_event_json(message: Message) -> CitationEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: CitationEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: CitationEvent) -> dict[str, Any]:
+def _redact_sensitive(value: CitationEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "citation" in value:
         import capo_bedrock_agent_runtime.types.citation
 
-        out["citation"] = capo_bedrock_agent_runtime.types.citation.redact_sensitive(
+        out["citation"] = capo_bedrock_agent_runtime.types.citation._redact_sensitive(
             value["citation"]
         )
     if "generated_response_part" in value:
         import capo_bedrock_agent_runtime.types.generated_response_part
 
         out["generated_response_part"] = (
-            capo_bedrock_agent_runtime.types.generated_response_part.redact_sensitive(
+            capo_bedrock_agent_runtime.types.generated_response_part._redact_sensitive(
                 value["generated_response_part"]
             )
         )
@@ -83,7 +83,7 @@ def redact_sensitive(value: CitationEvent) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.retrieved_references
 
         out["retrieved_references"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.redact_sensitive(
+            capo_bedrock_agent_runtime.types.retrieved_references._redact_sensitive(
                 value["retrieved_references"]
             )
         )

@@ -13,14 +13,14 @@ InvalidParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidParameterMap:
+def _deserialize_json(data: dict) -> InvalidParameterMap:
     out: InvalidParameterMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_appconfigdata.types.invalid_parameter_detail
 
-        out[key] = capo_appconfigdata.types.invalid_parameter_detail.deserialize_json(
+        out[key] = capo_appconfigdata.types.invalid_parameter_detail._deserialize_json(
             value
         )
     return out

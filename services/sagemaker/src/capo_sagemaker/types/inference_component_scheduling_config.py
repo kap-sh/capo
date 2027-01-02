@@ -21,13 +21,13 @@ class InferenceComponentSchedulingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentSchedulingConfig) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentSchedulingConfig) -> dict:
     out: dict = {}
     if "placement_strategy" in value:
         import capo_sagemaker.types.inference_component_placement_strategy
 
         out["PlacementStrategy"] = (
-            capo_sagemaker.types.inference_component_placement_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_placement_strategy._serialize_aws_json_1_1(
                 value["placement_strategy"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: InferenceComponentSchedulingConfig) -> dict:
         import capo_sagemaker.types.inference_component_availability_zone_balance
 
         out["AvailabilityZoneBalance"] = (
-            capo_sagemaker.types.inference_component_availability_zone_balance.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_availability_zone_balance._serialize_aws_json_1_1(
                 value["availability_zone_balance"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSchedulingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentSchedulingConfig:
     out: InferenceComponentSchedulingConfig = {}  # type: ignore[typeddict-item]
     if data.get("PlacementStrategy") is not None:
         import capo_sagemaker.types.inference_component_placement_strategy
 
         out["placement_strategy"] = (
-            capo_sagemaker.types.inference_component_placement_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_placement_strategy._deserialize_aws_json_1_1(
                 data["PlacementStrategy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSchedulingConfig:
         import capo_sagemaker.types.inference_component_availability_zone_balance
 
         out["availability_zone_balance"] = (
-            capo_sagemaker.types.inference_component_availability_zone_balance.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_availability_zone_balance._deserialize_aws_json_1_1(
                 data["AvailabilityZoneBalance"]
             )
         )

@@ -34,14 +34,14 @@ class DukptEncryptionAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DukptEncryptionAttributes) -> dict:
+def _serialize_json(value: DukptEncryptionAttributes) -> dict:
     out: dict = {}
     out["KeySerialNumber"] = value["key_serial_number"]
     if "mode" in value:
         import capo_payment_cryptography_data.types.dukpt_encryption_mode
 
         out["Mode"] = (
-            capo_payment_cryptography_data.types.dukpt_encryption_mode.serialize_json(
+            capo_payment_cryptography_data.types.dukpt_encryption_mode._serialize_json(
                 value["mode"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: DukptEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.dukpt_derivation_type
 
         out["DukptKeyDerivationType"] = (
-            capo_payment_cryptography_data.types.dukpt_derivation_type.serialize_json(
+            capo_payment_cryptography_data.types.dukpt_derivation_type._serialize_json(
                 value["dukpt_key_derivation_type"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: DukptEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.dukpt_key_variant
 
         out["DukptKeyVariant"] = (
-            capo_payment_cryptography_data.types.dukpt_key_variant.serialize_json(
+            capo_payment_cryptography_data.types.dukpt_key_variant._serialize_json(
                 value["dukpt_key_variant"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: DukptEncryptionAttributes) -> dict:
     return out
 
 
-def redact_sensitive(value: DukptEncryptionAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: DukptEncryptionAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "initialization_vector" in value:
         out["initialization_vector"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ PrincipalOutputList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PrincipalOutputList:
+def _deserialize_aws_json_1_1(data: list) -> PrincipalOutputList:
     import capo_redshift_serverless.types.principal_output
 
     out: PrincipalOutputList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PrincipalOutputList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.principal_output.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.principal_output._deserialize_aws_json_1_1(
                 item
             )
         )

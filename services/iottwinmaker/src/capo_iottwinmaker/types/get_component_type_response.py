@@ -69,7 +69,7 @@ class GetComponentTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetComponentTypeResponse:
+def _deserialize_json(data: dict) -> GetComponentTypeResponse:
     out: GetComponentTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:
         out["workspace_id"] = data["workspaceId"]
@@ -87,26 +87,26 @@ def deserialize_json(data: dict) -> GetComponentTypeResponse:
         import capo_iottwinmaker.types.property_definitions_response
 
         out["property_definitions"] = (
-            capo_iottwinmaker.types.property_definitions_response.deserialize_json(
+            capo_iottwinmaker.types.property_definitions_response._deserialize_json(
                 data["propertyDefinitions"]
             )
         )
     if data.get("extendsFrom") is not None:
         import capo_iottwinmaker.types.extends_from
 
-        out["extends_from"] = capo_iottwinmaker.types.extends_from.deserialize_json(
+        out["extends_from"] = capo_iottwinmaker.types.extends_from._deserialize_json(
             data["extendsFrom"]
         )
     if data.get("functions") is not None:
         import capo_iottwinmaker.types.functions_response
 
-        out["functions"] = capo_iottwinmaker.types.functions_response.deserialize_json(
+        out["functions"] = capo_iottwinmaker.types.functions_response._deserialize_json(
             data["functions"]
         )
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> GetComponentTypeResponse:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:
@@ -138,12 +138,12 @@ def deserialize_json(data: dict) -> GetComponentTypeResponse:
     if data.get("status") is not None:
         import capo_iottwinmaker.types.status
 
-        out["status"] = capo_iottwinmaker.types.status.deserialize_json(data["status"])
+        out["status"] = capo_iottwinmaker.types.status._deserialize_json(data["status"])
     if data.get("propertyGroups") is not None:
         import capo_iottwinmaker.types.property_groups_response
 
         out["property_groups"] = (
-            capo_iottwinmaker.types.property_groups_response.deserialize_json(
+            capo_iottwinmaker.types.property_groups_response._deserialize_json(
                 data["propertyGroups"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> GetComponentTypeResponse:
         import capo_iottwinmaker.types.composite_component_types_response
 
         out["composite_component_types"] = (
-            capo_iottwinmaker.types.composite_component_types_response.deserialize_json(
+            capo_iottwinmaker.types.composite_component_types_response._deserialize_json(
                 data["compositeComponentTypes"]
             )
         )

@@ -26,13 +26,13 @@ class ListHostedZonesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListHostedZonesResponse:
+def _deserialize_xml(el: Element) -> ListHostedZonesResponse:
     out: ListHostedZonesResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zones = el.find("HostedZones")
     if child_hosted_zones is not None:
         import capo_route_53.types.hosted_zones
 
-        out["hosted_zones"] = capo_route_53.types.hosted_zones.deserialize_xml(
+        out["hosted_zones"] = capo_route_53.types.hosted_zones._deserialize_xml(
             child_hosted_zones
         )
     else:

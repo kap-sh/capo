@@ -40,12 +40,12 @@ Conflict: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Conflict:
+def _deserialize_json(data: dict) -> Conflict:
     if data.get("duplicateValue") is not None:
         import capo_cloudextensions.types.duplicate_value_conflict
 
         return {
-            "duplicateValue": capo_cloudextensions.types.duplicate_value_conflict.deserialize_json(
+            "duplicateValue": capo_cloudextensions.types.duplicate_value_conflict._deserialize_json(
                 data["duplicateValue"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Conflict:
         import capo_cloudextensions.types.resource_state_conflict
 
         return {
-            "resourceState": capo_cloudextensions.types.resource_state_conflict.deserialize_json(
+            "resourceState": capo_cloudextensions.types.resource_state_conflict._deserialize_json(
                 data["resourceState"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Conflict:
         import capo_cloudextensions.types.dependency_state_conflict
 
         return {
-            "dependencyState": capo_cloudextensions.types.dependency_state_conflict.deserialize_json(
+            "dependencyState": capo_cloudextensions.types.dependency_state_conflict._deserialize_json(
                 data["dependencyState"]
             )
         }

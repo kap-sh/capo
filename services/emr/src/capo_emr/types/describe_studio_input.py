@@ -14,7 +14,7 @@ class DescribeStudioInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStudioInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeStudioInput) -> dict:
     out: dict = {}
     if "studio_id" in value:
         out["StudioId"] = value["studio_id"]

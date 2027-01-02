@@ -18,7 +18,7 @@ class AssociateIpamResourceDiscoveryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateIpamResourceDiscoveryResult:
+def _deserialize_ec2_query(el: Element) -> AssociateIpamResourceDiscoveryResult:
     out: AssociateIpamResourceDiscoveryResult = {}  # type: ignore[typeddict-item]
     child_ipam_resource_discovery_association = el.find(
         "ipamResourceDiscoveryAssociation"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> AssociateIpamResourceDiscoveryResult:
         import capo_ec2.types.ipam_resource_discovery_association
 
         out["ipam_resource_discovery_association"] = (
-            capo_ec2.types.ipam_resource_discovery_association.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_discovery_association._deserialize_ec2_query(
                 child_ipam_resource_discovery_association
             )
         )

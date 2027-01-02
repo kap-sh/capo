@@ -25,13 +25,13 @@ class GetTerminologyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTerminologyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTerminologyResponse:
     out: GetTerminologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TerminologyProperties") is not None:
         import capo_translate.types.terminology_properties
 
         out["terminology_properties"] = (
-            capo_translate.types.terminology_properties.deserialize_aws_json_1_1(
+            capo_translate.types.terminology_properties._deserialize_aws_json_1_1(
                 data["TerminologyProperties"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTerminologyResponse:
         import capo_translate.types.terminology_data_location
 
         out["terminology_data_location"] = (
-            capo_translate.types.terminology_data_location.deserialize_aws_json_1_1(
+            capo_translate.types.terminology_data_location._deserialize_aws_json_1_1(
                 data["TerminologyDataLocation"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTerminologyResponse:
         import capo_translate.types.terminology_data_location
 
         out["auxiliary_data_location"] = (
-            capo_translate.types.terminology_data_location.deserialize_aws_json_1_1(
+            capo_translate.types.terminology_data_location._deserialize_aws_json_1_1(
                 data["AuxiliaryDataLocation"]
             )
         )
@@ -55,13 +55,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetTerminologyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTerminologyResponse:
+def _deserialize_cbor(data: dict) -> GetTerminologyResponse:
     out: GetTerminologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TerminologyProperties") is not None:
         import capo_translate.types.terminology_properties
 
         out["terminology_properties"] = (
-            capo_translate.types.terminology_properties.deserialize_cbor(
+            capo_translate.types.terminology_properties._deserialize_cbor(
                 data["TerminologyProperties"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> GetTerminologyResponse:
         import capo_translate.types.terminology_data_location
 
         out["terminology_data_location"] = (
-            capo_translate.types.terminology_data_location.deserialize_cbor(
+            capo_translate.types.terminology_data_location._deserialize_cbor(
                 data["TerminologyDataLocation"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> GetTerminologyResponse:
         import capo_translate.types.terminology_data_location
 
         out["auxiliary_data_location"] = (
-            capo_translate.types.terminology_data_location.deserialize_cbor(
+            capo_translate.types.terminology_data_location._deserialize_cbor(
                 data["AuxiliaryDataLocation"]
             )
         )

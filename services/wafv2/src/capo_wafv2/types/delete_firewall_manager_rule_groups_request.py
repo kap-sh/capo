@@ -17,7 +17,7 @@ class DeleteFirewallManagerRuleGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFirewallManagerRuleGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFirewallManagerRuleGroupsRequest) -> dict:
     out: dict = {}
     out["WebACLArn"] = value["web_acl_arn"]
     out["WebACLLockToken"] = value["web_acl_lock_token"]

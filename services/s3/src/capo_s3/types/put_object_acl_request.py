@@ -58,11 +58,11 @@ class PutObjectAclRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutObjectAclRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutObjectAclRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "access_control_policy" in value:
         import capo_s3.types.access_control_policy
 
-        capo_s3.types.access_control_policy.serialize_xml(
+        capo_s3.types.access_control_policy._serialize_xml(
             value["access_control_policy"], el, "AccessControlPolicy"
         )

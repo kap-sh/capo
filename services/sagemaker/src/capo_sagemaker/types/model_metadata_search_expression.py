@@ -16,13 +16,13 @@ class ModelMetadataSearchExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMetadataSearchExpression) -> dict:
+def _serialize_aws_json_1_1(value: ModelMetadataSearchExpression) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_sagemaker.types.model_metadata_filters
 
         out["Filters"] = (
-            capo_sagemaker.types.model_metadata_filters.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_metadata_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

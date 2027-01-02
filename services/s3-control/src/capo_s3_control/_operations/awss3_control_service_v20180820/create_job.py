@@ -47,19 +47,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BadRequestException":
-            raise capo_s3_control.errors.bad_request_exception.BadRequestException.from_xml(
+            raise capo_s3_control.errors.bad_request_exception.BadRequestException._from_xml(
                 error_el, message, response=response
             )
         case "IdempotencyException":
-            raise capo_s3_control.errors.idempotency_exception.IdempotencyException.from_xml(
+            raise capo_s3_control.errors.idempotency_exception.IdempotencyException._from_xml(
                 error_el, message, response=response
             )
         case "InternalServiceException":
-            raise capo_s3_control.errors.internal_service_exception.InternalServiceException.from_xml(
+            raise capo_s3_control.errors.internal_service_exception.InternalServiceException._from_xml(
                 error_el, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException.from_xml(
+            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_job_result.CreateJobResult:
     out: capo_s3_control.types.create_job_result.CreateJobResult = (
-        capo_s3_control.types.create_job_result.deserialize_xml(
+        capo_s3_control.types.create_job_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_job_result.CreateJobResult:
     out: capo_s3_control.types.create_job_result.CreateJobResult = (
-        capo_s3_control.types.create_job_result.deserialize_xml(
+        capo_s3_control.types.create_job_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -153,15 +153,17 @@ def build_request(
             "true" if input_["confirmation_required"] else "false"
         )
     if "operation" in input_:
-        capo_s3_control.types.job_operation.serialize_xml(
+        capo_s3_control.types.job_operation._serialize_xml(
             input_["operation"], root, "Operation"
         )
     if "report" in input_:
-        capo_s3_control.types.job_report.serialize_xml(input_["report"], root, "Report")
+        capo_s3_control.types.job_report._serialize_xml(
+            input_["report"], root, "Report"
+        )
     if "client_request_token" in input_:
         SubElement(root, "ClientRequestToken").text = input_["client_request_token"]
     if "manifest" in input_:
-        capo_s3_control.types.job_manifest.serialize_xml(
+        capo_s3_control.types.job_manifest._serialize_xml(
             input_["manifest"], root, "Manifest"
         )
     if "description" in input_:
@@ -171,9 +173,9 @@ def build_request(
     if "role_arn" in input_:
         SubElement(root, "RoleArn").text = input_["role_arn"]
     if "tags" in input_:
-        capo_s3_control.types.s3_tag_set.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.s3_tag_set._serialize_xml(input_["tags"], root, "Tags")
     if "manifest_generator" in input_:
-        capo_s3_control.types.job_manifest_generator.serialize_xml(
+        capo_s3_control.types.job_manifest_generator._serialize_xml(
             input_["manifest_generator"], root, "ManifestGenerator"
         )
     body: bytes | None = tostring(root)

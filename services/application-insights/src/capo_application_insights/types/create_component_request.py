@@ -24,14 +24,14 @@ class CreateComponentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateComponentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateComponentRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
     import capo_application_insights.types.resource_list
 
     out["ResourceList"] = (
-        capo_application_insights.types.resource_list.serialize_aws_json_1_1(
+        capo_application_insights.types.resource_list._serialize_aws_json_1_1(
             value["resource_list"]
         )
     )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: CreateComponentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateComponentRequest) -> dict:
+def _serialize_cbor(value: CreateComponentRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
     import capo_application_insights.types.resource_list
 
-    out["ResourceList"] = capo_application_insights.types.resource_list.serialize_cbor(
+    out["ResourceList"] = capo_application_insights.types.resource_list._serialize_cbor(
         value["resource_list"]
     )
     return out

@@ -16,11 +16,11 @@ class BatchGetFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFindingsInput) -> dict:
+def _serialize_json(value: BatchGetFindingsInput) -> dict:
     out: dict = {}
     import capo_securityagent.types.finding_id_list
 
-    out["findingIds"] = capo_securityagent.types.finding_id_list.serialize_json(
+    out["findingIds"] = capo_securityagent.types.finding_id_list._serialize_json(
         value["finding_ids"]
     )
     out["agentSpaceId"] = value["agent_space_id"]

@@ -19,13 +19,13 @@ class ExpressionStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ExpressionStatus:
+def _deserialize_query(el: Element) -> ExpressionStatus:
     out: ExpressionStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")
     if child_options is not None:
         import capo_cloudsearch.types.expression
 
-        out["options"] = capo_cloudsearch.types.expression.deserialize_query(
+        out["options"] = capo_cloudsearch.types.expression._deserialize_query(
             child_options
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_query(el: Element) -> ExpressionStatus:
     if child_status is not None:
         import capo_cloudsearch.types.option_status
 
-        out["status"] = capo_cloudsearch.types.option_status.deserialize_query(
+        out["status"] = capo_cloudsearch.types.option_status._deserialize_query(
             child_status
         )
     else:

@@ -24,7 +24,7 @@ class DomainConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainConfigurationSummary:
+def _deserialize_json(data: dict) -> DomainConfigurationSummary:
     out: DomainConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainConfigurationName") is not None:
         out["domain_configuration_name"] = data["domainConfigurationName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> DomainConfigurationSummary:
     if data.get("serviceType") is not None:
         import capo_iot.types.service_type
 
-        out["service_type"] = capo_iot.types.service_type.deserialize_json(
+        out["service_type"] = capo_iot.types.service_type._deserialize_json(
             data["serviceType"]
         )
     return out

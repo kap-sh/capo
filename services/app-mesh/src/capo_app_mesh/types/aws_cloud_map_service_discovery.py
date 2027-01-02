@@ -24,7 +24,7 @@ class AwsCloudMapServiceDiscovery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudMapServiceDiscovery) -> dict:
+def _serialize_json(value: AwsCloudMapServiceDiscovery) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     out["serviceName"] = value["service_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: AwsCloudMapServiceDiscovery) -> dict:
         import capo_app_mesh.types.aws_cloud_map_instance_attributes
 
         out["attributes"] = (
-            capo_app_mesh.types.aws_cloud_map_instance_attributes.serialize_json(
+            capo_app_mesh.types.aws_cloud_map_instance_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: AwsCloudMapServiceDiscovery) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudMapServiceDiscovery:
+def _deserialize_json(data: dict) -> AwsCloudMapServiceDiscovery:
     out: AwsCloudMapServiceDiscovery = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:
         out["namespace_name"] = data["namespaceName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AwsCloudMapServiceDiscovery:
         import capo_app_mesh.types.aws_cloud_map_instance_attributes
 
         out["attributes"] = (
-            capo_app_mesh.types.aws_cloud_map_instance_attributes.deserialize_json(
+            capo_app_mesh.types.aws_cloud_map_instance_attributes._deserialize_json(
                 data["attributes"]
             )
         )

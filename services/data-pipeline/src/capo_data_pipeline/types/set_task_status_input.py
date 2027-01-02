@@ -25,12 +25,12 @@ class SetTaskStatusInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetTaskStatusInput) -> dict:
+def _serialize_aws_json_1_1(value: SetTaskStatusInput) -> dict:
     out: dict = {}
     out["taskId"] = value["task_id"]
     import capo_data_pipeline.types.task_status
 
-    out["taskStatus"] = capo_data_pipeline.types.task_status.serialize_aws_json_1_1(
+    out["taskStatus"] = capo_data_pipeline.types.task_status._serialize_aws_json_1_1(
         value["task_status"]
     )
     if "error_id" in value:

@@ -13,9 +13,9 @@ DataRetentionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionMode) -> str:
+def _serialize_json(value: DataRetentionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataRetentionMode:
+def _deserialize_json(data: str) -> DataRetentionMode:
     return cast(DataRetentionMode, data)

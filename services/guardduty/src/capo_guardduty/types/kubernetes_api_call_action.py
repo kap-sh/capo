@@ -38,7 +38,7 @@ class KubernetesApiCallAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesApiCallAction:
+def _deserialize_json(data: dict) -> KubernetesApiCallAction:
     out: KubernetesApiCallAction = {}  # type: ignore[typeddict-item]
     if data.get("requestUri") is not None:
         out["request_uri"] = data["requestUri"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> KubernetesApiCallAction:
     if data.get("sourceIPs") is not None:
         import capo_guardduty.types.source_ips
 
-        out["source_ips"] = capo_guardduty.types.source_ips.deserialize_json(
+        out["source_ips"] = capo_guardduty.types.source_ips._deserialize_json(
             data["sourceIPs"]
         )
     if data.get("userAgent") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> KubernetesApiCallAction:
         import capo_guardduty.types.remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_guardduty.types.remote_ip_details.deserialize_json(
+            capo_guardduty.types.remote_ip_details._deserialize_json(
                 data["remoteIpDetails"]
             )
         )
@@ -75,13 +75,13 @@ def deserialize_json(data: dict) -> KubernetesApiCallAction:
     return out
 
 
-def redact_sensitive(value: KubernetesApiCallAction) -> dict[str, Any]:
+def _redact_sensitive(value: KubernetesApiCallAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "remote_ip_details" in value:
         import capo_guardduty.types.remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_guardduty.types.remote_ip_details.redact_sensitive(
+            capo_guardduty.types.remote_ip_details._redact_sensitive(
                 value["remote_ip_details"]
             )
         )

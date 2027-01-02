@@ -17,21 +17,21 @@ class StreamSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StreamSpecification) -> dict:
+def _serialize_aws_json_1_0(value: StreamSpecification) -> dict:
     out: dict = {}
     out["StreamEnabled"] = value["stream_enabled"]
     if "stream_view_type" in value:
         import capo_dynamodb.types.stream_view_type
 
         out["StreamViewType"] = (
-            capo_dynamodb.types.stream_view_type.serialize_aws_json_1_0(
+            capo_dynamodb.types.stream_view_type._serialize_aws_json_1_0(
                 value["stream_view_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StreamSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> StreamSpecification:
     out: StreamSpecification = {}  # type: ignore[typeddict-item]
     if data.get("StreamEnabled") is not None:
         out["stream_enabled"] = data["StreamEnabled"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> StreamSpecification:
         import capo_dynamodb.types.stream_view_type
 
         out["stream_view_type"] = (
-            capo_dynamodb.types.stream_view_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.stream_view_type._deserialize_aws_json_1_0(
                 data["StreamViewType"]
             )
         )

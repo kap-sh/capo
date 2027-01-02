@@ -21,7 +21,7 @@ UpdateProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProviderConfiguration) -> dict:
+def _serialize_json(value: UpdateProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateProviderConfiguration) -> dict:
         import capo_continuum.types.update_s3_configuration
 
         return {
-            "s3": capo_continuum.types.update_s3_configuration.serialize_json(
+            "s3": capo_continuum.types.update_s3_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: UpdateProviderConfiguration) -> dict:
         raise SerializationError("UpdateProviderConfiguration: no variant present")
 
 
-def redact_sensitive(value: UpdateProviderConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProviderConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3" in value:
         import capo_continuum.types.update_s3_configuration
 
-        out["s3"] = capo_continuum.types.update_s3_configuration.redact_sensitive(
+        out["s3"] = capo_continuum.types.update_s3_configuration._redact_sensitive(
             value["s3"]
         )
     return out

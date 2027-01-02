@@ -19,7 +19,7 @@ class PutEventsSystemMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutEventsSystemMetadata) -> dict:
+def _serialize_cbor(value: PutEventsSystemMetadata) -> dict:
     out: dict = {}
     if "event_group_id" in value:
         out["EventGroupId"] = value["event_group_id"]

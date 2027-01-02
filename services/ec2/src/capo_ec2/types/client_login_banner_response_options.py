@@ -19,7 +19,7 @@ class ClientLoginBannerResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientLoginBannerResponseOptions:
+def _deserialize_ec2_query(el: Element) -> ClientLoginBannerResponseOptions:
     out: ClientLoginBannerResponseOptions = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")
     if child_enabled is not None:

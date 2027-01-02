@@ -113,12 +113,12 @@ class CalculateRoutesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRoutesRequest) -> dict:
+def _serialize_json(value: CalculateRoutesRequest) -> dict:
     out: dict = {}
     if "allow" in value:
         import capo_geo_routes.types.route_allow_options
 
-        out["Allow"] = capo_geo_routes.types.route_allow_options.serialize_json(
+        out["Allow"] = capo_geo_routes.types.route_allow_options._serialize_json(
             value["allow"]
         )
     if "arrival_time" in value:
@@ -126,7 +126,7 @@ def serialize_json(value: CalculateRoutesRequest) -> dict:
     if "avoid" in value:
         import capo_geo_routes.types.route_avoidance_options
 
-        out["Avoid"] = capo_geo_routes.types.route_avoidance_options.serialize_json(
+        out["Avoid"] = capo_geo_routes.types.route_avoidance_options._serialize_json(
             value["avoid"]
         )
     if "depart_now" in value:
@@ -135,56 +135,58 @@ def serialize_json(value: CalculateRoutesRequest) -> dict:
         out["DepartureTime"] = value["departure_time"]
     import capo_geo_routes.types.position
 
-    out["Destination"] = capo_geo_routes.types.position.serialize_json(
+    out["Destination"] = capo_geo_routes.types.position._serialize_json(
         value["destination"]
     )
     if "destination_options" in value:
         import capo_geo_routes.types.route_destination_options
 
         out["DestinationOptions"] = (
-            capo_geo_routes.types.route_destination_options.serialize_json(
+            capo_geo_routes.types.route_destination_options._serialize_json(
                 value["destination_options"]
             )
         )
     if "driver" in value:
         import capo_geo_routes.types.route_driver_options
 
-        out["Driver"] = capo_geo_routes.types.route_driver_options.serialize_json(
+        out["Driver"] = capo_geo_routes.types.route_driver_options._serialize_json(
             value["driver"]
         )
     if "exclude" in value:
         import capo_geo_routes.types.route_exclusion_options
 
-        out["Exclude"] = capo_geo_routes.types.route_exclusion_options.serialize_json(
+        out["Exclude"] = capo_geo_routes.types.route_exclusion_options._serialize_json(
             value["exclude"]
         )
     if "instructions_measurement_system" in value:
         import capo_geo_routes.types.measurement_system
 
         out["InstructionsMeasurementSystem"] = (
-            capo_geo_routes.types.measurement_system.serialize_json(
+            capo_geo_routes.types.measurement_system._serialize_json(
                 value["instructions_measurement_system"]
             )
         )
     if "languages" in value:
         import capo_geo_routes.types.language_tag_list
 
-        out["Languages"] = capo_geo_routes.types.language_tag_list.serialize_json(
+        out["Languages"] = capo_geo_routes.types.language_tag_list._serialize_json(
             value["languages"]
         )
     if "leg_additional_features" in value:
         import capo_geo_routes.types.route_leg_additional_feature_list
 
         out["LegAdditionalFeatures"] = (
-            capo_geo_routes.types.route_leg_additional_feature_list.serialize_json(
+            capo_geo_routes.types.route_leg_additional_feature_list._serialize_json(
                 value["leg_additional_features"]
             )
         )
     if "leg_geometry_format" in value:
         import capo_geo_routes.types.geometry_format
 
-        out["LegGeometryFormat"] = capo_geo_routes.types.geometry_format.serialize_json(
-            value["leg_geometry_format"]
+        out["LegGeometryFormat"] = (
+            capo_geo_routes.types.geometry_format._serialize_json(
+                value["leg_geometry_format"]
+            )
         )
     if "max_alternatives" in value:
         out["MaxAlternatives"] = value["max_alternatives"]
@@ -192,18 +194,18 @@ def serialize_json(value: CalculateRoutesRequest) -> dict:
         import capo_geo_routes.types.routing_objective
 
         out["OptimizeRoutingFor"] = (
-            capo_geo_routes.types.routing_objective.serialize_json(
+            capo_geo_routes.types.routing_objective._serialize_json(
                 value["optimize_routing_for"]
             )
         )
     import capo_geo_routes.types.position
 
-    out["Origin"] = capo_geo_routes.types.position.serialize_json(value["origin"])
+    out["Origin"] = capo_geo_routes.types.position._serialize_json(value["origin"])
     if "origin_options" in value:
         import capo_geo_routes.types.route_origin_options
 
         out["OriginOptions"] = (
-            capo_geo_routes.types.route_origin_options.serialize_json(
+            capo_geo_routes.types.route_origin_options._serialize_json(
                 value["origin_options"]
             )
         )
@@ -211,33 +213,33 @@ def serialize_json(value: CalculateRoutesRequest) -> dict:
         import capo_geo_routes.types.route_span_additional_feature_list
 
         out["SpanAdditionalFeatures"] = (
-            capo_geo_routes.types.route_span_additional_feature_list.serialize_json(
+            capo_geo_routes.types.route_span_additional_feature_list._serialize_json(
                 value["span_additional_features"]
             )
         )
     if "tolls" in value:
         import capo_geo_routes.types.route_toll_options
 
-        out["Tolls"] = capo_geo_routes.types.route_toll_options.serialize_json(
+        out["Tolls"] = capo_geo_routes.types.route_toll_options._serialize_json(
             value["tolls"]
         )
     if "traffic" in value:
         import capo_geo_routes.types.route_traffic_options
 
-        out["Traffic"] = capo_geo_routes.types.route_traffic_options.serialize_json(
+        out["Traffic"] = capo_geo_routes.types.route_traffic_options._serialize_json(
             value["traffic"]
         )
     if "travel_mode" in value:
         import capo_geo_routes.types.route_travel_mode
 
-        out["TravelMode"] = capo_geo_routes.types.route_travel_mode.serialize_json(
+        out["TravelMode"] = capo_geo_routes.types.route_travel_mode._serialize_json(
             value["travel_mode"]
         )
     if "travel_mode_options" in value:
         import capo_geo_routes.types.route_travel_mode_options
 
         out["TravelModeOptions"] = (
-            capo_geo_routes.types.route_travel_mode_options.serialize_json(
+            capo_geo_routes.types.route_travel_mode_options._serialize_json(
                 value["travel_mode_options"]
             )
         )
@@ -245,25 +247,25 @@ def serialize_json(value: CalculateRoutesRequest) -> dict:
         import capo_geo_routes.types.route_travel_step_type
 
         out["TravelStepType"] = (
-            capo_geo_routes.types.route_travel_step_type.serialize_json(
+            capo_geo_routes.types.route_travel_step_type._serialize_json(
                 value["travel_step_type"]
             )
         )
     if "waypoints" in value:
         import capo_geo_routes.types.route_waypoint_list
 
-        out["Waypoints"] = capo_geo_routes.types.route_waypoint_list.serialize_json(
+        out["Waypoints"] = capo_geo_routes.types.route_waypoint_list._serialize_json(
             value["waypoints"]
         )
     return out
 
 
-def redact_sensitive(value: CalculateRoutesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRoutesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allow" in value:
         import capo_geo_routes.types.route_allow_options
 
-        out["allow"] = capo_geo_routes.types.route_allow_options.redact_sensitive(
+        out["allow"] = capo_geo_routes.types.route_allow_options._redact_sensitive(
             value["allow"]
         )
     if "arrival_time" in value:
@@ -271,7 +273,7 @@ def redact_sensitive(value: CalculateRoutesRequest) -> dict[str, Any]:
     if "avoid" in value:
         import capo_geo_routes.types.route_avoidance_options
 
-        out["avoid"] = capo_geo_routes.types.route_avoidance_options.redact_sensitive(
+        out["avoid"] = capo_geo_routes.types.route_avoidance_options._redact_sensitive(
             value["avoid"]
         )
     if "depart_now" in value:
@@ -284,21 +286,23 @@ def redact_sensitive(value: CalculateRoutesRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_destination_options
 
         out["destination_options"] = (
-            capo_geo_routes.types.route_destination_options.redact_sensitive(
+            capo_geo_routes.types.route_destination_options._redact_sensitive(
                 value["destination_options"]
             )
         )
     if "driver" in value:
         import capo_geo_routes.types.route_driver_options
 
-        out["driver"] = capo_geo_routes.types.route_driver_options.redact_sensitive(
+        out["driver"] = capo_geo_routes.types.route_driver_options._redact_sensitive(
             value["driver"]
         )
     if "exclude" in value:
         import capo_geo_routes.types.route_exclusion_options
 
-        out["exclude"] = capo_geo_routes.types.route_exclusion_options.redact_sensitive(
-            value["exclude"]
+        out["exclude"] = (
+            capo_geo_routes.types.route_exclusion_options._redact_sensitive(
+                value["exclude"]
+            )
         )
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"
@@ -306,7 +310,7 @@ def redact_sensitive(value: CalculateRoutesRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_leg_additional_feature_list
 
         out["leg_additional_features"] = (
-            capo_geo_routes.types.route_leg_additional_feature_list.redact_sensitive(
+            capo_geo_routes.types.route_leg_additional_feature_list._redact_sensitive(
                 value["leg_additional_features"]
             )
         )
@@ -316,34 +320,34 @@ def redact_sensitive(value: CalculateRoutesRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_origin_options
 
         out["origin_options"] = (
-            capo_geo_routes.types.route_origin_options.redact_sensitive(
+            capo_geo_routes.types.route_origin_options._redact_sensitive(
                 value["origin_options"]
             )
         )
     if "tolls" in value:
         import capo_geo_routes.types.route_toll_options
 
-        out["tolls"] = capo_geo_routes.types.route_toll_options.redact_sensitive(
+        out["tolls"] = capo_geo_routes.types.route_toll_options._redact_sensitive(
             value["tolls"]
         )
     if "traffic" in value:
         import capo_geo_routes.types.route_traffic_options
 
-        out["traffic"] = capo_geo_routes.types.route_traffic_options.redact_sensitive(
+        out["traffic"] = capo_geo_routes.types.route_traffic_options._redact_sensitive(
             value["traffic"]
         )
     if "travel_mode_options" in value:
         import capo_geo_routes.types.route_travel_mode_options
 
         out["travel_mode_options"] = (
-            capo_geo_routes.types.route_travel_mode_options.redact_sensitive(
+            capo_geo_routes.types.route_travel_mode_options._redact_sensitive(
                 value["travel_mode_options"]
             )
         )
     if "waypoints" in value:
         import capo_geo_routes.types.route_waypoint_list
 
-        out["waypoints"] = capo_geo_routes.types.route_waypoint_list.redact_sensitive(
+        out["waypoints"] = capo_geo_routes.types.route_waypoint_list._redact_sensitive(
             value["waypoints"]
         )
     return out

@@ -11,14 +11,14 @@ class SocketAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SocketAddress) -> dict:
+def _serialize_json(value: SocketAddress) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["port"] = value["port"]
     return out
 
 
-def deserialize_json(data: dict) -> SocketAddress:
+def _deserialize_json(data: dict) -> SocketAddress:
     out: SocketAddress = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

@@ -50,7 +50,7 @@ class TimeSeriesForecastingJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
     out: dict = {}
     if "feature_specification_s3_uri" in value:
         out["FeatureSpecificationS3Uri"] = value["feature_specification_s3_uri"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._serialize_aws_json_1_1(
                 value["completion_criteria"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
         import capo_sagemaker.types.forecast_quantiles
 
         out["ForecastQuantiles"] = (
-            capo_sagemaker.types.forecast_quantiles.serialize_aws_json_1_1(
+            capo_sagemaker.types.forecast_quantiles._serialize_aws_json_1_1(
                 value["forecast_quantiles"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
         import capo_sagemaker.types.time_series_transformations
 
         out["Transformations"] = (
-            capo_sagemaker.types.time_series_transformations.serialize_aws_json_1_1(
+            capo_sagemaker.types.time_series_transformations._serialize_aws_json_1_1(
                 value["transformations"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
         import capo_sagemaker.types.time_series_config
 
         out["TimeSeriesConfig"] = (
-            capo_sagemaker.types.time_series_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.time_series_config._serialize_aws_json_1_1(
                 value["time_series_config"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
         import capo_sagemaker.types.holiday_config
 
         out["HolidayConfig"] = (
-            capo_sagemaker.types.holiday_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.holiday_config._serialize_aws_json_1_1(
                 value["holiday_config"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_aws_json_1_1(value: TimeSeriesForecastingJobConfig) -> dict:
         import capo_sagemaker.types.candidate_generation_config
 
         out["CandidateGenerationConfig"] = (
-            capo_sagemaker.types.candidate_generation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_generation_config._serialize_aws_json_1_1(
                 value["candidate_generation_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
     out: TimeSeriesForecastingJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("FeatureSpecificationS3Uri") is not None:
         out["feature_specification_s3_uri"] = data["FeatureSpecificationS3Uri"]
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
         import capo_sagemaker.types.forecast_quantiles
 
         out["forecast_quantiles"] = (
-            capo_sagemaker.types.forecast_quantiles.deserialize_aws_json_1_1(
+            capo_sagemaker.types.forecast_quantiles._deserialize_aws_json_1_1(
                 data["ForecastQuantiles"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
         import capo_sagemaker.types.time_series_transformations
 
         out["transformations"] = (
-            capo_sagemaker.types.time_series_transformations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.time_series_transformations._deserialize_aws_json_1_1(
                 data["Transformations"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
         import capo_sagemaker.types.time_series_config
 
         out["time_series_config"] = (
-            capo_sagemaker.types.time_series_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.time_series_config._deserialize_aws_json_1_1(
                 data["TimeSeriesConfig"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
         import capo_sagemaker.types.holiday_config
 
         out["holiday_config"] = (
-            capo_sagemaker.types.holiday_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.holiday_config._deserialize_aws_json_1_1(
                 data["HolidayConfig"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesForecastingJobConfig:
         import capo_sagemaker.types.candidate_generation_config
 
         out["candidate_generation_config"] = (
-            capo_sagemaker.types.candidate_generation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_generation_config._deserialize_aws_json_1_1(
                 data["CandidateGenerationConfig"]
             )
         )

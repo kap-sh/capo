@@ -38,7 +38,7 @@ class SummaryMemoryStrategyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryMemoryStrategyInput) -> dict:
+def _serialize_json(value: SummaryMemoryStrategyInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: SummaryMemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.serialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._serialize_json(
                 value["namespaces"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: SummaryMemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespaceTemplates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.serialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._serialize_json(
                 value["namespace_templates"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: SummaryMemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memoryRecordSchema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.serialize_json(
+            capo_bedrock_agentcore_control.types.memory_record_schema._serialize_json(
                 value["memory_record_schema"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_json(value: SummaryMemoryStrategyInput) -> dict:
         import capo_bedrock_agentcore_control.types.record_expiry_specification
 
         out["recordExpirySpecification"] = (
-            capo_bedrock_agentcore_control.types.record_expiry_specification.serialize_json(
+            capo_bedrock_agentcore_control.types.record_expiry_specification._serialize_json(
                 value["record_expiry_specification"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SummaryMemoryStrategyInput) -> dict[str, Any]:
+def _redact_sensitive(value: SummaryMemoryStrategyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -86,7 +86,7 @@ def redact_sensitive(value: SummaryMemoryStrategyInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.redact_sensitive(
+            capo_bedrock_agentcore_control.types.memory_record_schema._redact_sensitive(
                 value["memory_record_schema"]
             )
         )

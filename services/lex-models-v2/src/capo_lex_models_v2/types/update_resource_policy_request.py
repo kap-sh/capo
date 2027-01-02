@@ -20,7 +20,7 @@ class UpdateResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourcePolicyRequest) -> dict:
+def _serialize_json(value: UpdateResourcePolicyRequest) -> dict:
     out: dict = {}
     out["policy"] = value["policy"]
     return out

@@ -16,13 +16,13 @@ class DeleteDBProxyEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteDBProxyEndpointResponse:
+def _deserialize_query(el: Element) -> DeleteDBProxyEndpointResponse:
     out: DeleteDBProxyEndpointResponse = {}  # type: ignore[typeddict-item]
     child_db_proxy_endpoint = el.find("DBProxyEndpoint")
     if child_db_proxy_endpoint is not None:
         import capo_rds.types.db_proxy_endpoint
 
-        out["db_proxy_endpoint"] = capo_rds.types.db_proxy_endpoint.deserialize_query(
+        out["db_proxy_endpoint"] = capo_rds.types.db_proxy_endpoint._deserialize_query(
             child_db_proxy_endpoint
         )
     return out

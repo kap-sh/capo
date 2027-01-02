@@ -11,12 +11,12 @@ __listOfSourceLocation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfSourceLocation:
+def _deserialize_json(data: list) -> __listOfSourceLocation:
     import capo_mediatailor.types.source_location
 
     out: __listOfSourceLocation = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.source_location.deserialize_json(item))
+        out.append(capo_mediatailor.types.source_location._deserialize_json(item))
     return out

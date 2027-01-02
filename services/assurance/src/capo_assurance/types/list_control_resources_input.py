@@ -32,7 +32,7 @@ class ListControlResourcesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListControlResourcesInput) -> dict:
+def _serialize_cbor(value: ListControlResourcesInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["framework"] = value["framework"]

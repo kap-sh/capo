@@ -32,9 +32,9 @@ CredentialProviderVendorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialProviderVendorType) -> str:
+def _serialize_json(value: CredentialProviderVendorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CredentialProviderVendorType:
+def _deserialize_json(data: str) -> CredentialProviderVendorType:
     return cast(CredentialProviderVendorType, data)

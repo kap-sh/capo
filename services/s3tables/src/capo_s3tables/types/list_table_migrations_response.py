@@ -17,13 +17,15 @@ class ListTableMigrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTableMigrationsResponse:
+def _deserialize_json(data: dict) -> ListTableMigrationsResponse:
     out: ListTableMigrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrations") is not None:
         import capo_s3tables.types.migration_summary_list
 
-        out["migrations"] = capo_s3tables.types.migration_summary_list.deserialize_json(
-            data["migrations"]
+        out["migrations"] = (
+            capo_s3tables.types.migration_summary_list._deserialize_json(
+                data["migrations"]
+            )
         )
     else:
         out["migrations"] = []

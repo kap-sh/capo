@@ -29,7 +29,7 @@ class UpdateHypervisorInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateHypervisorInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateHypervisorInput) -> dict:
     out: dict = {}
     out["HypervisorArn"] = value["hypervisor_arn"]
     if "host" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: UpdateHypervisorInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateHypervisorInput) -> dict:
+def _serialize_cbor(value: UpdateHypervisorInput) -> dict:
     out: dict = {}
     out["HypervisorArn"] = value["hypervisor_arn"]
     if "host" in value:
@@ -62,7 +62,7 @@ def serialize_cbor(value: UpdateHypervisorInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateHypervisorInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateHypervisorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

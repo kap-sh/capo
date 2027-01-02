@@ -24,7 +24,7 @@ class CreateDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDatabaseRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateDatabaseRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     if "kms_key_id" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: CreateDatabaseRequest) -> dict:
     if "tags" in value:
         import capo_timestream_write.types.tag_list
 
-        out["Tags"] = capo_timestream_write.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_timestream_write.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

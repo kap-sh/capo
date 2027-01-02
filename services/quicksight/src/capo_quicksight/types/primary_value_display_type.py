@@ -10,9 +10,9 @@ PrimaryValueDisplayType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryValueDisplayType) -> str:
+def _serialize_json(value: PrimaryValueDisplayType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrimaryValueDisplayType:
+def _deserialize_json(data: str) -> PrimaryValueDisplayType:
     return cast(PrimaryValueDisplayType, data)

@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EntityNotExistsException":
-            raise capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException.from_json(
+            raise capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException._from_json(
                 data, message, response=response
             )
         case "FailedDependencyException":
-            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException.from_json(
+            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException._from_json(
                 data, message, response=response
             )
         case "ProhibitedStateException":
-            raise capo_workdocs.errors.prohibited_state_exception.ProhibitedStateException.from_json(
+            raise capo_workdocs.errors.prohibited_state_exception.ProhibitedStateException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedOperationException":
-            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException.from_json(
+            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedResourceAccessException":
-            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException.from_json(
+            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException._from_json(
                 data, message, response=response
             )
         case _:

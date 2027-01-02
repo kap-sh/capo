@@ -6,9 +6,9 @@ ServiceJobType: TypeAlias = Literal["SAGEMAKER_TRAINING",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobType) -> str:
+def _serialize_json(value: ServiceJobType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceJobType:
+def _deserialize_json(data: str) -> ServiceJobType:
     return cast(ServiceJobType, data)

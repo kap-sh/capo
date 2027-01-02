@@ -79,7 +79,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteAlarmMuteRule"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.delete_alarm_mute_rule_input.serialize_query(
+    capo_cloudwatch.types.delete_alarm_mute_rule_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -75,7 +75,7 @@ class TaskInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTaskInstance")
         )
         input_: capo_mwaa_serverless.types.get_task_instance_request.GetTaskInstanceRequest = {
@@ -132,7 +132,7 @@ class TaskInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTaskInstances")
         )
         input_: capo_mwaa_serverless.types.list_task_instances_request.ListTaskInstancesRequest = {
@@ -199,7 +199,7 @@ class AsyncTaskInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTaskInstance")
         )
         input_: capo_mwaa_serverless.types.get_task_instance_request.GetTaskInstanceRequest = {
@@ -257,7 +257,7 @@ class AsyncTaskInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTaskInstances")
         )
         input_: capo_mwaa_serverless.types.list_task_instances_request.ListTaskInstancesRequest = {

@@ -16,7 +16,7 @@ class StartCommandExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartCommandExecutionResponse:
+def _deserialize_json(data: dict) -> StartCommandExecutionResponse:
     out: StartCommandExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]

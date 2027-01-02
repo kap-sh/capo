@@ -26,12 +26,12 @@ class HostPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HostPropertiesResponse:
+def _deserialize_json(data: dict) -> HostPropertiesResponse:
     out: HostPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipAddresses") is not None:
         import capo_deadline.types.ip_addresses
 
-        out["ip_addresses"] = capo_deadline.types.ip_addresses.deserialize_json(
+        out["ip_addresses"] = capo_deadline.types.ip_addresses._deserialize_json(
             data["ipAddresses"]
         )
     if data.get("hostName") is not None:

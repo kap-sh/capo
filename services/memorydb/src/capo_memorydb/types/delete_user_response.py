@@ -14,20 +14,20 @@ class DeleteUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteUserResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteUserResponse:
     out: DeleteUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:
         import capo_memorydb.types.user
 
-        out["user"] = capo_memorydb.types.user.deserialize_aws_json_1_1(data["User"])
+        out["user"] = capo_memorydb.types.user._deserialize_aws_json_1_1(data["User"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteUserResponse:
+def _deserialize_cbor(data: dict) -> DeleteUserResponse:
     out: DeleteUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:
         import capo_memorydb.types.user
 
-        out["user"] = capo_memorydb.types.user.deserialize_cbor(data["User"])
+        out["user"] = capo_memorydb.types.user._deserialize_cbor(data["User"])
     return out

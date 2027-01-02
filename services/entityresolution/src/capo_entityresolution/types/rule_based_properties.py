@@ -22,33 +22,33 @@ class RuleBasedProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleBasedProperties) -> dict:
+def _serialize_json(value: RuleBasedProperties) -> dict:
     out: dict = {}
     import capo_entityresolution.types.rule_list
 
-    out["rules"] = capo_entityresolution.types.rule_list.serialize_json(value["rules"])
+    out["rules"] = capo_entityresolution.types.rule_list._serialize_json(value["rules"])
     import capo_entityresolution.types.attribute_matching_model
 
     out["attributeMatchingModel"] = (
-        capo_entityresolution.types.attribute_matching_model.serialize_json(
+        capo_entityresolution.types.attribute_matching_model._serialize_json(
             value["attribute_matching_model"]
         )
     )
     if "match_purpose" in value:
         import capo_entityresolution.types.match_purpose
 
-        out["matchPurpose"] = capo_entityresolution.types.match_purpose.serialize_json(
+        out["matchPurpose"] = capo_entityresolution.types.match_purpose._serialize_json(
             value["match_purpose"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleBasedProperties:
+def _deserialize_json(data: dict) -> RuleBasedProperties:
     out: RuleBasedProperties = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_entityresolution.types.rule_list
 
-        out["rules"] = capo_entityresolution.types.rule_list.deserialize_json(
+        out["rules"] = capo_entityresolution.types.rule_list._deserialize_json(
             data["rules"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RuleBasedProperties:
         import capo_entityresolution.types.attribute_matching_model
 
         out["attribute_matching_model"] = (
-            capo_entityresolution.types.attribute_matching_model.deserialize_json(
+            capo_entityresolution.types.attribute_matching_model._deserialize_json(
                 data["attributeMatchingModel"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RuleBasedProperties:
         import capo_entityresolution.types.match_purpose
 
         out["match_purpose"] = (
-            capo_entityresolution.types.match_purpose.deserialize_json(
+            capo_entityresolution.types.match_purpose._deserialize_json(
                 data["matchPurpose"]
             )
         )

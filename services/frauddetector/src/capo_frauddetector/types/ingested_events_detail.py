@@ -18,25 +18,25 @@ class IngestedEventsDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IngestedEventsDetail) -> dict:
+def _serialize_aws_json_1_1(value: IngestedEventsDetail) -> dict:
     out: dict = {}
     import capo_frauddetector.types.ingested_events_time_window
 
     out["ingestedEventsTimeWindow"] = (
-        capo_frauddetector.types.ingested_events_time_window.serialize_aws_json_1_1(
+        capo_frauddetector.types.ingested_events_time_window._serialize_aws_json_1_1(
             value["ingested_events_time_window"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IngestedEventsDetail:
+def _deserialize_aws_json_1_1(data: dict) -> IngestedEventsDetail:
     out: IngestedEventsDetail = {}  # type: ignore[typeddict-item]
     if data.get("ingestedEventsTimeWindow") is not None:
         import capo_frauddetector.types.ingested_events_time_window
 
         out["ingested_events_time_window"] = (
-            capo_frauddetector.types.ingested_events_time_window.deserialize_aws_json_1_1(
+            capo_frauddetector.types.ingested_events_time_window._deserialize_aws_json_1_1(
                 data["ingestedEventsTimeWindow"]
             )
         )

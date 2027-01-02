@@ -16,13 +16,13 @@ class DescribeWebAppCustomizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWebAppCustomizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWebAppCustomizationResponse:
     out: DescribeWebAppCustomizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebAppCustomization") is not None:
         import capo_transfer.types.described_web_app_customization
 
         out["web_app_customization"] = (
-            capo_transfer.types.described_web_app_customization.deserialize_aws_json_1_1(
+            capo_transfer.types.described_web_app_customization._deserialize_aws_json_1_1(
                 data["WebAppCustomization"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWebAppCustomizationResponse:
     return out
 
 
-def redact_sensitive(value: DescribeWebAppCustomizationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeWebAppCustomizationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "web_app_customization" in value:
         import capo_transfer.types.described_web_app_customization
 
         out["web_app_customization"] = (
-            capo_transfer.types.described_web_app_customization.redact_sensitive(
+            capo_transfer.types.described_web_app_customization._redact_sensitive(
                 value["web_app_customization"]
             )
         )

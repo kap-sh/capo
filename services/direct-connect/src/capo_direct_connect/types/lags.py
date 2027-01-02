@@ -19,12 +19,12 @@ class Lags(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Lags:
+def _deserialize_aws_json_1_1(data: dict) -> Lags:
     out: Lags = {}  # type: ignore[typeddict-item]
     if data.get("lags") is not None:
         import capo_direct_connect.types.lag_list
 
-        out["lags"] = capo_direct_connect.types.lag_list.deserialize_aws_json_1_1(
+        out["lags"] = capo_direct_connect.types.lag_list._deserialize_aws_json_1_1(
             data["lags"]
         )
     if data.get("nextToken") is not None:
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> Lags:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Lags:
+def _deserialize_cbor(data: dict) -> Lags:
     out: Lags = {}  # type: ignore[typeddict-item]
     if data.get("lags") is not None:
         import capo_direct_connect.types.lag_list
 
-        out["lags"] = capo_direct_connect.types.lag_list.deserialize_cbor(data["lags"])
+        out["lags"] = capo_direct_connect.types.lag_list._deserialize_cbor(data["lags"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

@@ -17,15 +17,15 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     import capo_account_access.types.identity_source
 
-    out["identitySource"] = capo_account_access.types.identity_source.serialize_json(
+    out["identitySource"] = capo_account_access.types.identity_source._serialize_json(
         value["identity_source"]
     )
     if "tags" in value:
         import capo_account_access.types.tags_map
 
-        out["tags"] = capo_account_access.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_account_access.types.tags_map._serialize_json(value["tags"])
     return out

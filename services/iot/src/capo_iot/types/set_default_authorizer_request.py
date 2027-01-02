@@ -14,7 +14,7 @@ class SetDefaultAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetDefaultAuthorizerRequest) -> dict:
+def _serialize_json(value: SetDefaultAuthorizerRequest) -> dict:
     out: dict = {}
     out["authorizerName"] = value["authorizer_name"]
     return out

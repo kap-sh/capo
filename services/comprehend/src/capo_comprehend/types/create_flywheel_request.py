@@ -44,7 +44,7 @@ class CreateFlywheelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFlywheelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFlywheelRequest) -> dict:
     out: dict = {}
     out["FlywheelName"] = value["flywheel_name"]
     if "active_model_arn" in value:
@@ -53,13 +53,13 @@ def serialize_aws_json_1_1(value: CreateFlywheelRequest) -> dict:
     if "task_config" in value:
         import capo_comprehend.types.task_config
 
-        out["TaskConfig"] = capo_comprehend.types.task_config.serialize_aws_json_1_1(
+        out["TaskConfig"] = capo_comprehend.types.task_config._serialize_aws_json_1_1(
             value["task_config"]
         )
     if "model_type" in value:
         import capo_comprehend.types.model_type
 
-        out["ModelType"] = capo_comprehend.types.model_type.serialize_aws_json_1_1(
+        out["ModelType"] = capo_comprehend.types.model_type._serialize_aws_json_1_1(
             value["model_type"]
         )
     out["DataLakeS3Uri"] = value["data_lake_s3_uri"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CreateFlywheelRequest) -> dict:
         import capo_comprehend.types.data_security_config
 
         out["DataSecurityConfig"] = (
-            capo_comprehend.types.data_security_config.serialize_aws_json_1_1(
+            capo_comprehend.types.data_security_config._serialize_aws_json_1_1(
                 value["data_security_config"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_aws_json_1_1(value: CreateFlywheelRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFlywheelRequest) -> dict:
+def _serialize_cbor(value: CreateFlywheelRequest) -> dict:
     out: dict = {}
     out["FlywheelName"] = value["flywheel_name"]
     if "active_model_arn" in value:
@@ -92,13 +92,13 @@ def serialize_cbor(value: CreateFlywheelRequest) -> dict:
     if "task_config" in value:
         import capo_comprehend.types.task_config
 
-        out["TaskConfig"] = capo_comprehend.types.task_config.serialize_cbor(
+        out["TaskConfig"] = capo_comprehend.types.task_config._serialize_cbor(
             value["task_config"]
         )
     if "model_type" in value:
         import capo_comprehend.types.model_type
 
-        out["ModelType"] = capo_comprehend.types.model_type.serialize_cbor(
+        out["ModelType"] = capo_comprehend.types.model_type._serialize_cbor(
             value["model_type"]
         )
     out["DataLakeS3Uri"] = value["data_lake_s3_uri"]
@@ -106,7 +106,7 @@ def serialize_cbor(value: CreateFlywheelRequest) -> dict:
         import capo_comprehend.types.data_security_config
 
         out["DataSecurityConfig"] = (
-            capo_comprehend.types.data_security_config.serialize_cbor(
+            capo_comprehend.types.data_security_config._serialize_cbor(
                 value["data_security_config"]
             )
         )
@@ -115,5 +115,5 @@ def serialize_cbor(value: CreateFlywheelRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_cbor(value["tags"])
     return out

@@ -14,10 +14,10 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPolicyResponse:
+def _deserialize_json(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         import capo_mediaconvert.types.policy
 
-        out["policy"] = capo_mediaconvert.types.policy.deserialize_json(data["policy"])
+        out["policy"] = capo_mediaconvert.types.policy._deserialize_json(data["policy"])
     return out

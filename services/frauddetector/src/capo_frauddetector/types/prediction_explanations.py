@@ -21,13 +21,13 @@ class PredictionExplanations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PredictionExplanations:
+def _deserialize_aws_json_1_1(data: dict) -> PredictionExplanations:
     out: PredictionExplanations = {}  # type: ignore[typeddict-item]
     if data.get("variableImpactExplanations") is not None:
         import capo_frauddetector.types.list_of_variable_impact_explanations
 
         out["variable_impact_explanations"] = (
-            capo_frauddetector.types.list_of_variable_impact_explanations.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_variable_impact_explanations._deserialize_aws_json_1_1(
                 data["variableImpactExplanations"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictionExplanations:
         import capo_frauddetector.types.list_of_aggregated_variables_impact_explanations
 
         out["aggregated_variables_impact_explanations"] = (
-            capo_frauddetector.types.list_of_aggregated_variables_impact_explanations.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_aggregated_variables_impact_explanations._deserialize_aws_json_1_1(
                 data["aggregatedVariablesImpactExplanations"]
             )
         )

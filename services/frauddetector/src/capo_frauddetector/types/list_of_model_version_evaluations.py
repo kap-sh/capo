@@ -11,7 +11,7 @@ ListOfModelVersionEvaluations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfModelVersionEvaluations:
+def _deserialize_aws_json_1_1(data: list) -> ListOfModelVersionEvaluations:
     import capo_frauddetector.types.model_version_evaluation
 
     out: ListOfModelVersionEvaluations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfModelVersionEvaluations:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.model_version_evaluation.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_version_evaluation._deserialize_aws_json_1_1(
                 item
             )
         )

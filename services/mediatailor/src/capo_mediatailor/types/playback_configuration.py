@@ -126,7 +126,7 @@ class PlaybackConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlaybackConfiguration:
+def _deserialize_json(data: dict) -> PlaybackConfiguration:
     out: PlaybackConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AdDecisionServerUrl") is not None:
         out["ad_decision_server_url"] = data["AdDecisionServerUrl"]
@@ -134,19 +134,19 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.avail_suppression
 
         out["avail_suppression"] = (
-            capo_mediatailor.types.avail_suppression.deserialize_json(
+            capo_mediatailor.types.avail_suppression._deserialize_json(
                 data["AvailSuppression"]
             )
         )
     if data.get("Bumper") is not None:
         import capo_mediatailor.types.bumper
 
-        out["bumper"] = capo_mediatailor.types.bumper.deserialize_json(data["Bumper"])
+        out["bumper"] = capo_mediatailor.types.bumper._deserialize_json(data["Bumper"])
     if data.get("CdnConfiguration") is not None:
         import capo_mediatailor.types.cdn_configuration
 
         out["cdn_configuration"] = (
-            capo_mediatailor.types.cdn_configuration.deserialize_json(
+            capo_mediatailor.types.cdn_configuration._deserialize_json(
                 data["CdnConfiguration"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.configuration_aliases_response
 
         out["configuration_aliases"] = (
-            capo_mediatailor.types.configuration_aliases_response.deserialize_json(
+            capo_mediatailor.types.configuration_aliases_response._deserialize_json(
                 data["ConfigurationAliases"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.dash_configuration
 
         out["dash_configuration"] = (
-            capo_mediatailor.types.dash_configuration.deserialize_json(
+            capo_mediatailor.types.dash_configuration._deserialize_json(
                 data["DashConfiguration"]
             )
         )
@@ -170,14 +170,14 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.hls_configuration
 
         out["hls_configuration"] = (
-            capo_mediatailor.types.hls_configuration.deserialize_json(
+            capo_mediatailor.types.hls_configuration._deserialize_json(
                 data["HlsConfiguration"]
             )
         )
     if data.get("InsertionMode") is not None:
         import capo_mediatailor.types.insertion_mode
 
-        out["insertion_mode"] = capo_mediatailor.types.insertion_mode.deserialize_json(
+        out["insertion_mode"] = capo_mediatailor.types.insertion_mode._deserialize_json(
             data["InsertionMode"]
         )
     else:
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.live_pre_roll_configuration
 
         out["live_pre_roll_configuration"] = (
-            capo_mediatailor.types.live_pre_roll_configuration.deserialize_json(
+            capo_mediatailor.types.live_pre_roll_configuration._deserialize_json(
                 data["LivePreRollConfiguration"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.log_configuration
 
         out["log_configuration"] = (
-            capo_mediatailor.types.log_configuration.deserialize_json(
+            capo_mediatailor.types.log_configuration._deserialize_json(
                 data["LogConfiguration"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.manifest_processing_rules
 
         out["manifest_processing_rules"] = (
-            capo_mediatailor.types.manifest_processing_rules.deserialize_json(
+            capo_mediatailor.types.manifest_processing_rules._deserialize_json(
                 data["ManifestProcessingRules"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     if data.get("TranscodeProfileName") is not None:
@@ -244,7 +244,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.ad_conditioning_configuration
 
         out["ad_conditioning_configuration"] = (
-            capo_mediatailor.types.ad_conditioning_configuration.deserialize_json(
+            capo_mediatailor.types.ad_conditioning_configuration._deserialize_json(
                 data["AdConditioningConfiguration"]
             )
         )
@@ -252,7 +252,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.ad_decision_server_configuration
 
         out["ad_decision_server_configuration"] = (
-            capo_mediatailor.types.ad_decision_server_configuration.deserialize_json(
+            capo_mediatailor.types.ad_decision_server_configuration._deserialize_json(
                 data["AdDecisionServerConfiguration"]
             )
         )
@@ -260,7 +260,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.yield_optimization_configuration
 
         out["yield_optimization_configuration"] = (
-            capo_mediatailor.types.yield_optimization_configuration.deserialize_json(
+            capo_mediatailor.types.yield_optimization_configuration._deserialize_json(
                 data["YieldOptimizationConfiguration"]
             )
         )
@@ -268,7 +268,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.function_mapping
 
         out["function_mapping"] = (
-            capo_mediatailor.types.function_mapping.deserialize_json(
+            capo_mediatailor.types.function_mapping._deserialize_json(
                 data["FunctionMapping"]
             )
         )
@@ -276,7 +276,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.ads_personalization_timeouts
 
         out["ads_personalization_timeouts"] = (
-            capo_mediatailor.types.ads_personalization_timeouts.deserialize_json(
+            capo_mediatailor.types.ads_personalization_timeouts._deserialize_json(
                 data["AdsPersonalizationTimeouts"]
             )
         )
@@ -284,7 +284,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.ads_personalization_concurrency
 
         out["ads_personalization_concurrency"] = (
-            capo_mediatailor.types.ads_personalization_concurrency.deserialize_json(
+            capo_mediatailor.types.ads_personalization_concurrency._deserialize_json(
                 data["AdsPersonalizationConcurrency"]
             )
         )
@@ -292,7 +292,7 @@ def deserialize_json(data: dict) -> PlaybackConfiguration:
         import capo_mediatailor.types.beaconing_configuration
 
         out["beaconing_configuration"] = (
-            capo_mediatailor.types.beaconing_configuration.deserialize_json(
+            capo_mediatailor.types.beaconing_configuration._deserialize_json(
                 data["BeaconingConfiguration"]
             )
         )

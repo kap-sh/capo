@@ -31,7 +31,7 @@ class McpServerDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpServerDescriptor) -> dict:
+def _serialize_json(value: McpServerDescriptor) -> dict:
     out: dict = {}
     if "data" in value:
         out["data"] = value["data"]
@@ -41,7 +41,7 @@ def serialize_json(value: McpServerDescriptor) -> dict:
         import capo_agent_registry_control.types.mcp_server_additional_data
 
         out["additionalData"] = (
-            capo_agent_registry_control.types.mcp_server_additional_data.serialize_json(
+            capo_agent_registry_control.types.mcp_server_additional_data._serialize_json(
                 value["additional_data"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: McpServerDescriptor) -> dict:
         import capo_agent_registry_control.types.descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.descriptor_source.serialize_json(
+            capo_agent_registry_control.types.descriptor_source._serialize_json(
                 value["source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> McpServerDescriptor:
+def _deserialize_json(data: dict) -> McpServerDescriptor:
     out: McpServerDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> McpServerDescriptor:
         import capo_agent_registry_control.types.mcp_server_additional_data
 
         out["additional_data"] = (
-            capo_agent_registry_control.types.mcp_server_additional_data.deserialize_json(
+            capo_agent_registry_control.types.mcp_server_additional_data._deserialize_json(
                 data["additionalData"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> McpServerDescriptor:
         import capo_agent_registry_control.types.descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.descriptor_source.deserialize_json(
+            capo_agent_registry_control.types.descriptor_source._deserialize_json(
                 data["source"]
             )
         )
     return out
 
 
-def redact_sensitive(value: McpServerDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: McpServerDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"
@@ -89,7 +89,7 @@ def redact_sensitive(value: McpServerDescriptor) -> dict[str, Any]:
         import capo_agent_registry_control.types.mcp_server_additional_data
 
         out["additional_data"] = (
-            capo_agent_registry_control.types.mcp_server_additional_data.redact_sensitive(
+            capo_agent_registry_control.types.mcp_server_additional_data._redact_sensitive(
                 value["additional_data"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: McpServerDescriptor) -> dict[str, Any]:
         import capo_agent_registry_control.types.descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.descriptor_source.redact_sensitive(
+            capo_agent_registry_control.types.descriptor_source._redact_sensitive(
                 value["source"]
             )
         )

@@ -8,6 +8,6 @@ class UpdatePublisherAssociationApprovalStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePublisherAssociationApprovalStatusResponse:
+def _deserialize_json(data: dict) -> UpdatePublisherAssociationApprovalStatusResponse:
     out: UpdatePublisherAssociationApprovalStatusResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,21 +11,21 @@ Functions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Functions) -> list:
+def _serialize_json(value: Functions) -> list:
     import capo_bedrock_agent_runtime.types.function_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.function_definition.serialize_json(item)
+            capo_bedrock_agent_runtime.types.function_definition._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: Functions) -> list[Any]:
+def _redact_sensitive(value: Functions) -> list[Any]:
     import capo_bedrock_agent_runtime.types.function_definition
 
     return [
-        capo_bedrock_agent_runtime.types.function_definition.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.function_definition._redact_sensitive(item)
         for item in value
     ]

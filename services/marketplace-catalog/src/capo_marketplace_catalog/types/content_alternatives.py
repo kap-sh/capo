@@ -46,12 +46,12 @@ ContentAlternatives: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentAlternatives:
+def _deserialize_json(data: dict) -> ContentAlternatives:
     if data.get("Text") is not None:
         import capo_marketplace_catalog.types.text_alternative_list
 
         return {
-            "Text": capo_marketplace_catalog.types.text_alternative_list.deserialize_json(
+            "Text": capo_marketplace_catalog.types.text_alternative_list._deserialize_json(
                 data["Text"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ContentAlternatives:
         import capo_marketplace_catalog.types.text_list_alternative_list
 
         return {
-            "TextList": capo_marketplace_catalog.types.text_list_alternative_list.deserialize_json(
+            "TextList": capo_marketplace_catalog.types.text_list_alternative_list._deserialize_json(
                 data["TextList"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ContentAlternatives:
         import capo_marketplace_catalog.types.additional_resources_alternative_list
 
         return {
-            "AdditionalResources": capo_marketplace_catalog.types.additional_resources_alternative_list.deserialize_json(
+            "AdditionalResources": capo_marketplace_catalog.types.additional_resources_alternative_list._deserialize_json(
                 data["AdditionalResources"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ContentAlternatives:
         import capo_marketplace_catalog.types.use_cases_alternative_list
 
         return {
-            "UseCases": capo_marketplace_catalog.types.use_cases_alternative_list.deserialize_json(
+            "UseCases": capo_marketplace_catalog.types.use_cases_alternative_list._deserialize_json(
                 data["UseCases"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ContentAlternatives:
         import capo_marketplace_catalog.types.case_studies_alternative_list
 
         return {
-            "CaseStudies": capo_marketplace_catalog.types.case_studies_alternative_list.deserialize_json(
+            "CaseStudies": capo_marketplace_catalog.types.case_studies_alternative_list._deserialize_json(
                 data["CaseStudies"]
             )
         }

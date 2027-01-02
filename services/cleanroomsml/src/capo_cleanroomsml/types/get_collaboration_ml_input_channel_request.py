@@ -19,6 +19,6 @@ class GetCollaborationMLInputChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCollaborationMLInputChannelRequest) -> dict:
+def _serialize_json(value: GetCollaborationMLInputChannelRequest) -> dict:
     out: dict = {}
     return out

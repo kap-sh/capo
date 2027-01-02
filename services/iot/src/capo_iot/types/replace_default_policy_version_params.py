@@ -14,22 +14,22 @@ class ReplaceDefaultPolicyVersionParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplaceDefaultPolicyVersionParams) -> dict:
+def _serialize_json(value: ReplaceDefaultPolicyVersionParams) -> dict:
     out: dict = {}
     import capo_iot.types.policy_template_name
 
-    out["templateName"] = capo_iot.types.policy_template_name.serialize_json(
+    out["templateName"] = capo_iot.types.policy_template_name._serialize_json(
         value["template_name"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ReplaceDefaultPolicyVersionParams:
+def _deserialize_json(data: dict) -> ReplaceDefaultPolicyVersionParams:
     out: ReplaceDefaultPolicyVersionParams = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:
         import capo_iot.types.policy_template_name
 
-        out["template_name"] = capo_iot.types.policy_template_name.deserialize_json(
+        out["template_name"] = capo_iot.types.policy_template_name._deserialize_json(
             data["templateName"]
         )
     else:

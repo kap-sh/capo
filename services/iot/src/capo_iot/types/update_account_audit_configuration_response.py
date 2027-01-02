@@ -8,6 +8,6 @@ class UpdateAccountAuditConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccountAuditConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateAccountAuditConfigurationResponse:
     out: UpdateAccountAuditConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

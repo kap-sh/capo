@@ -17,13 +17,15 @@ class GetActiveNamesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetActiveNamesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetActiveNamesResult:
     out: GetActiveNamesResult = {}  # type: ignore[typeddict-item]
     if data.get("activeNames") is not None:
         import capo_lightsail.types.string_list
 
-        out["active_names"] = capo_lightsail.types.string_list.deserialize_aws_json_1_1(
-            data["activeNames"]
+        out["active_names"] = (
+            capo_lightsail.types.string_list._deserialize_aws_json_1_1(
+                data["activeNames"]
+            )
         )
     if data.get("nextPageToken") is not None:
         out["next_page_token"] = data["nextPageToken"]

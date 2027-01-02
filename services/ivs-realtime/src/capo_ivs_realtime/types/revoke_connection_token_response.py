@@ -8,6 +8,6 @@ class RevokeConnectionTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RevokeConnectionTokenResponse:
+def _deserialize_json(data: dict) -> RevokeConnectionTokenResponse:
     out: RevokeConnectionTokenResponse = {}  # type: ignore[typeddict-item]
     return out

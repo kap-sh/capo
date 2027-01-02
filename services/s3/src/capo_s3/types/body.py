@@ -9,9 +9,9 @@ Body: TypeAlias = bytes
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> Body:
+def _from_xml_text(text: str) -> Body:
     return base64.b64decode(text)
 
 
-def deserialize_xml(el: Element) -> Body:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> Body:
+    return _from_xml_text(el.text or "")

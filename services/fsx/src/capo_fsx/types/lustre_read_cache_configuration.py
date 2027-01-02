@@ -19,13 +19,13 @@ class LustreReadCacheConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LustreReadCacheConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LustreReadCacheConfiguration) -> dict:
     out: dict = {}
     if "sizing_mode" in value:
         import capo_fsx.types.lustre_read_cache_sizing_mode
 
         out["SizingMode"] = (
-            capo_fsx.types.lustre_read_cache_sizing_mode.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_read_cache_sizing_mode._serialize_aws_json_1_1(
                 value["sizing_mode"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: LustreReadCacheConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LustreReadCacheConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LustreReadCacheConfiguration:
     out: LustreReadCacheConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SizingMode") is not None:
         import capo_fsx.types.lustre_read_cache_sizing_mode
 
         out["sizing_mode"] = (
-            capo_fsx.types.lustre_read_cache_sizing_mode.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_read_cache_sizing_mode._deserialize_aws_json_1_1(
                 data["SizingMode"]
             )
         )

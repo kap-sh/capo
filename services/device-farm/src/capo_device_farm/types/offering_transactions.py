@@ -11,7 +11,7 @@ OfferingTransactions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OfferingTransactions:
+def _deserialize_aws_json_1_1(data: list) -> OfferingTransactions:
     import capo_device_farm.types.offering_transaction
 
     out: OfferingTransactions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> OfferingTransactions:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.offering_transaction.deserialize_aws_json_1_1(item)
+            capo_device_farm.types.offering_transaction._deserialize_aws_json_1_1(item)
         )
     return out

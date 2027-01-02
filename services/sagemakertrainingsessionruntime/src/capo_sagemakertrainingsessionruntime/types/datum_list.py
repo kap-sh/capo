@@ -9,16 +9,16 @@ DatumList: TypeAlias = list["capo_sagemakertrainingsessionruntime.types.datum.Da
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatumList) -> list:
+def _serialize_json(value: DatumList) -> list:
     import capo_sagemakertrainingsessionruntime.types.datum
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemakertrainingsessionruntime.types.datum.serialize_json(item)
+            capo_sagemakertrainingsessionruntime.types.datum._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: DatumList) -> list[Any]:
+def _redact_sensitive(value: DatumList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

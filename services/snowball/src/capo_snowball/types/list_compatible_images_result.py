@@ -19,13 +19,13 @@ class ListCompatibleImagesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCompatibleImagesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListCompatibleImagesResult:
     out: ListCompatibleImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleImages") is not None:
         import capo_snowball.types.compatible_image_list
 
         out["compatible_images"] = (
-            capo_snowball.types.compatible_image_list.deserialize_aws_json_1_1(
+            capo_snowball.types.compatible_image_list._deserialize_aws_json_1_1(
                 data["CompatibleImages"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListCompatibleImagesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCompatibleImagesResult:
+def _deserialize_cbor(data: dict) -> ListCompatibleImagesResult:
     out: ListCompatibleImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleImages") is not None:
         import capo_snowball.types.compatible_image_list
 
         out["compatible_images"] = (
-            capo_snowball.types.compatible_image_list.deserialize_cbor(
+            capo_snowball.types.compatible_image_list._deserialize_cbor(
                 data["CompatibleImages"]
             )
         )

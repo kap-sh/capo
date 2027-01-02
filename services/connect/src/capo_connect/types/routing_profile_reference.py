@@ -17,7 +17,7 @@ class RoutingProfileReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingProfileReference:
+def _deserialize_json(data: dict) -> RoutingProfileReference:
     out: RoutingProfileReference = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

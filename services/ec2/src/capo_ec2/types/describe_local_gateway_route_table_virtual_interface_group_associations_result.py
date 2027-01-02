@@ -23,7 +23,7 @@ class DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult:
     out: DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult = {}  # type: ignore[typeddict-item]
@@ -34,7 +34,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.local_gateway_route_table_virtual_interface_group_association_set
 
         out["local_gateway_route_table_virtual_interface_group_associations"] = (
-            capo_ec2.types.local_gateway_route_table_virtual_interface_group_association_set.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_route_table_virtual_interface_group_association_set._deserialize_ec2_query(
                 child_local_gateway_route_table_virtual_interface_group_associations
             )
         )

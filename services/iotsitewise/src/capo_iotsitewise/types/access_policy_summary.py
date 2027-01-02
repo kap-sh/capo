@@ -30,7 +30,7 @@ class AccessPolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessPolicySummary:
+def _deserialize_json(data: dict) -> AccessPolicySummary:
     out: AccessPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> AccessPolicySummary:
     if data.get("identity") is not None:
         import capo_iotsitewise.types.identity
 
-        out["identity"] = capo_iotsitewise.types.identity.deserialize_json(
+        out["identity"] = capo_iotsitewise.types.identity._deserialize_json(
             data["identity"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AccessPolicySummary:
     if data.get("resource") is not None:
         import capo_iotsitewise.types.resource
 
-        out["resource"] = capo_iotsitewise.types.resource.deserialize_json(
+        out["resource"] = capo_iotsitewise.types.resource._deserialize_json(
             data["resource"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AccessPolicySummary:
     if data.get("permission") is not None:
         import capo_iotsitewise.types.permission
 
-        out["permission"] = capo_iotsitewise.types.permission.deserialize_json(
+        out["permission"] = capo_iotsitewise.types.permission._deserialize_json(
             data["permission"]
         )
     else:
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> AccessPolicySummary:
     if data.get("creationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastUpdateDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["last_update_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["last_update_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["lastUpdateDate"]
         )
     return out

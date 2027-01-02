@@ -18,12 +18,12 @@ class ListIndexesForMembersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndexesForMembersInput) -> dict:
+def _serialize_json(value: ListIndexesForMembersInput) -> dict:
     out: dict = {}
     import capo_resource_explorer_2.types.account_id_list
 
     out["AccountIdList"] = (
-        capo_resource_explorer_2.types.account_id_list.serialize_json(
+        capo_resource_explorer_2.types.account_id_list._serialize_json(
             value["account_id_list"]
         )
     )

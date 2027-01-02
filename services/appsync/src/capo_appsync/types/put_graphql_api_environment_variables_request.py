@@ -19,12 +19,12 @@ class PutGraphqlApiEnvironmentVariablesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGraphqlApiEnvironmentVariablesRequest) -> dict:
+def _serialize_json(value: PutGraphqlApiEnvironmentVariablesRequest) -> dict:
     out: dict = {}
     import capo_appsync.types.environment_variable_map
 
     out["environmentVariables"] = (
-        capo_appsync.types.environment_variable_map.serialize_json(
+        capo_appsync.types.environment_variable_map._serialize_json(
             value["environment_variables"]
         )
     )

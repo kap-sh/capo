@@ -7,5 +7,5 @@ UserPropertiesBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UserPropertiesBlob:
+def _deserialize_json(data: str) -> UserPropertiesBlob:
     return base64.b64decode(data)

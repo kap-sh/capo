@@ -145,7 +145,7 @@ class MetricAlarm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
+def _deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
     out: MetricAlarm = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:
         out["alarm_name"] = data["AlarmName"]
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["alarm_configuration_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["AlarmConfigurationUpdatedTimestamp"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["ok_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._deserialize_aws_json_1_0(
                 data["OKActions"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["alarm_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._deserialize_aws_json_1_0(
                 data["AlarmActions"]
             )
         )
@@ -183,15 +183,17 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._deserialize_aws_json_1_0(
                 data["InsufficientDataActions"]
             )
         )
     if data.get("StateValue") is not None:
         import capo_cloudwatch.types.state_value
 
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_aws_json_1_0(
-            data["StateValue"]
+        out["state_value"] = (
+            capo_cloudwatch.types.state_value._deserialize_aws_json_1_0(
+                data["StateValue"]
+            )
         )
     if data.get("StateReason") is not None:
         out["state_reason"] = data["StateReason"]
@@ -201,7 +203,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["StateUpdatedTimestamp"]
             )
         )
@@ -212,7 +214,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
     if data.get("Statistic") is not None:
         import capo_cloudwatch.types.statistic
 
-        out["statistic"] = capo_cloudwatch.types.statistic.deserialize_aws_json_1_0(
+        out["statistic"] = capo_cloudwatch.types.statistic._deserialize_aws_json_1_0(
             data["Statistic"]
         )
     if data.get("ExtendedStatistic") is not None:
@@ -220,7 +222,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_aws_json_1_0(
             data["Dimensions"]
         )
     if data.get("Period") is not None:
@@ -228,7 +230,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
     if data.get("Unit") is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_aws_json_1_0(
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_aws_json_1_0(
             data["Unit"]
         )
     if data.get("EvaluationPeriods") is not None:
@@ -241,7 +243,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_cloudwatch.types.comparison_operator.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.comparison_operator._deserialize_aws_json_1_0(
                 data["ComparisonOperator"]
             )
         )
@@ -255,7 +257,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.metric_data_queries
 
         out["metrics"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_queries._deserialize_aws_json_1_0(
                 data["Metrics"]
             )
         )
@@ -265,7 +267,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_state
 
         out["evaluation_state"] = (
-            capo_cloudwatch.types.evaluation_state.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.evaluation_state._deserialize_aws_json_1_0(
                 data["EvaluationState"]
             )
         )
@@ -273,7 +275,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["StateTransitionedTimestamp"]
             )
         )
@@ -281,7 +283,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_window
 
         out["evaluation_window"] = (
-            capo_cloudwatch.types.evaluation_window.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.evaluation_window._deserialize_aws_json_1_0(
                 data["EvaluationWindow"]
             )
         )
@@ -289,7 +291,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.warm_up_configuration
 
         out["warm_up_configuration"] = (
-            capo_cloudwatch.types.warm_up_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.warm_up_configuration._deserialize_aws_json_1_0(
                 data["WarmUpConfiguration"]
             )
         )
@@ -297,7 +299,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_criteria
 
         out["evaluation_criteria"] = (
-            capo_cloudwatch.types.evaluation_criteria.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.evaluation_criteria._deserialize_aws_json_1_0(
                 data["EvaluationCriteria"]
             )
         )
@@ -307,7 +309,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.action_configuration
 
         out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.action_configuration._deserialize_aws_json_1_0(
                 data["ActionConfiguration"]
             )
         )
@@ -315,7 +317,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricAlarm:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricAlarm:
+def _deserialize_query(el: Element) -> MetricAlarm:
     out: MetricAlarm = {}  # type: ignore[typeddict-item]
     child_alarm_name = el.find("AlarmName")
     if child_alarm_name is not None:
@@ -333,7 +335,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["alarm_configuration_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_alarm_configuration_updated_timestamp
             )
         )
@@ -344,14 +346,14 @@ def deserialize_query(el: Element) -> MetricAlarm:
     if child_ok_actions is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["ok_actions"] = capo_cloudwatch.types.resource_list.deserialize_query(
+        out["ok_actions"] = capo_cloudwatch.types.resource_list._deserialize_query(
             child_ok_actions
         )
     child_alarm_actions = el.find("AlarmActions")
     if child_alarm_actions is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["alarm_actions"] = capo_cloudwatch.types.resource_list.deserialize_query(
+        out["alarm_actions"] = capo_cloudwatch.types.resource_list._deserialize_query(
             child_alarm_actions
         )
     child_insufficient_data_actions = el.find("InsufficientDataActions")
@@ -359,7 +361,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_query(
+            capo_cloudwatch.types.resource_list._deserialize_query(
                 child_insufficient_data_actions
             )
         )
@@ -367,7 +369,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
     if child_state_value is not None:
         import capo_cloudwatch.types.state_value
 
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_query(
+        out["state_value"] = capo_cloudwatch.types.state_value._deserialize_query(
             child_state_value
         )
     child_state_reason = el.find("StateReason")
@@ -381,7 +383,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_state_updated_timestamp
             )
         )
@@ -395,7 +397,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
     if child_statistic is not None:
         import capo_cloudwatch.types.statistic
 
-        out["statistic"] = capo_cloudwatch.types.statistic.deserialize_query(
+        out["statistic"] = capo_cloudwatch.types.statistic._deserialize_query(
             child_statistic
         )
     child_extended_statistic = el.find("ExtendedStatistic")
@@ -405,7 +407,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
     if child_dimensions is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_query(
             child_dimensions
         )
     child_period = el.find("Period")
@@ -415,7 +417,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
     if child_unit is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_query(child_unit)
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_query(child_unit)
     child_evaluation_periods = el.find("EvaluationPeriods")
     if child_evaluation_periods is not None:
         out["evaluation_periods"] = int(child_evaluation_periods.text or "")
@@ -430,7 +432,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_cloudwatch.types.comparison_operator.deserialize_query(
+            capo_cloudwatch.types.comparison_operator._deserialize_query(
                 child_comparison_operator
             )
         )
@@ -448,7 +450,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
     if child_metrics is not None:
         import capo_cloudwatch.types.metric_data_queries
 
-        out["metrics"] = capo_cloudwatch.types.metric_data_queries.deserialize_query(
+        out["metrics"] = capo_cloudwatch.types.metric_data_queries._deserialize_query(
             child_metrics
         )
     child_threshold_metric_id = el.find("ThresholdMetricId")
@@ -459,7 +461,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_state
 
         out["evaluation_state"] = (
-            capo_cloudwatch.types.evaluation_state.deserialize_query(
+            capo_cloudwatch.types.evaluation_state._deserialize_query(
                 child_evaluation_state
             )
         )
@@ -468,7 +470,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_state_transitioned_timestamp
             )
         )
@@ -477,7 +479,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_window
 
         out["evaluation_window"] = (
-            capo_cloudwatch.types.evaluation_window.deserialize_query(
+            capo_cloudwatch.types.evaluation_window._deserialize_query(
                 child_evaluation_window
             )
         )
@@ -486,7 +488,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.warm_up_configuration
 
         out["warm_up_configuration"] = (
-            capo_cloudwatch.types.warm_up_configuration.deserialize_query(
+            capo_cloudwatch.types.warm_up_configuration._deserialize_query(
                 child_warm_up_configuration
             )
         )
@@ -495,7 +497,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_criteria
 
         out["evaluation_criteria"] = (
-            capo_cloudwatch.types.evaluation_criteria.deserialize_query(
+            capo_cloudwatch.types.evaluation_criteria._deserialize_query(
                 child_evaluation_criteria
             )
         )
@@ -507,7 +509,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
         import capo_cloudwatch.types.action_configuration
 
         out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_query(
+            capo_cloudwatch.types.action_configuration._deserialize_query(
                 child_action_configuration
             )
         )
@@ -515,7 +517,7 @@ def deserialize_query(el: Element) -> MetricAlarm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricAlarm:
+def _deserialize_cbor(data: dict) -> MetricAlarm:
     out: MetricAlarm = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:
         out["alarm_name"] = data["AlarmName"]
@@ -527,7 +529,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["alarm_configuration_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["AlarmConfigurationUpdatedTimestamp"]
             )
         )
@@ -536,27 +538,27 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
     if data.get("OKActions") is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["ok_actions"] = capo_cloudwatch.types.resource_list.deserialize_cbor(
+        out["ok_actions"] = capo_cloudwatch.types.resource_list._deserialize_cbor(
             data["OKActions"]
         )
     if data.get("AlarmActions") is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["alarm_actions"] = capo_cloudwatch.types.resource_list.deserialize_cbor(
+        out["alarm_actions"] = capo_cloudwatch.types.resource_list._deserialize_cbor(
             data["AlarmActions"]
         )
     if data.get("InsufficientDataActions") is not None:
         import capo_cloudwatch.types.resource_list
 
         out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_cbor(
+            capo_cloudwatch.types.resource_list._deserialize_cbor(
                 data["InsufficientDataActions"]
             )
         )
     if data.get("StateValue") is not None:
         import capo_cloudwatch.types.state_value
 
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_cbor(
+        out["state_value"] = capo_cloudwatch.types.state_value._deserialize_cbor(
             data["StateValue"]
         )
     if data.get("StateReason") is not None:
@@ -567,7 +569,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["StateUpdatedTimestamp"]
             )
         )
@@ -578,7 +580,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
     if data.get("Statistic") is not None:
         import capo_cloudwatch.types.statistic
 
-        out["statistic"] = capo_cloudwatch.types.statistic.deserialize_cbor(
+        out["statistic"] = capo_cloudwatch.types.statistic._deserialize_cbor(
             data["Statistic"]
         )
     if data.get("ExtendedStatistic") is not None:
@@ -586,7 +588,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_cbor(
             data["Dimensions"]
         )
     if data.get("Period") is not None:
@@ -594,7 +596,9 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
     if data.get("Unit") is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_cbor(data["Unit"])
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_cbor(
+            data["Unit"]
+        )
     if data.get("EvaluationPeriods") is not None:
         out["evaluation_periods"] = data["EvaluationPeriods"]
     if data.get("DatapointsToAlarm") is not None:
@@ -605,7 +609,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_cloudwatch.types.comparison_operator.deserialize_cbor(
+            capo_cloudwatch.types.comparison_operator._deserialize_cbor(
                 data["ComparisonOperator"]
             )
         )
@@ -618,7 +622,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
     if data.get("Metrics") is not None:
         import capo_cloudwatch.types.metric_data_queries
 
-        out["metrics"] = capo_cloudwatch.types.metric_data_queries.deserialize_cbor(
+        out["metrics"] = capo_cloudwatch.types.metric_data_queries._deserialize_cbor(
             data["Metrics"]
         )
     if data.get("ThresholdMetricId") is not None:
@@ -627,7 +631,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_state
 
         out["evaluation_state"] = (
-            capo_cloudwatch.types.evaluation_state.deserialize_cbor(
+            capo_cloudwatch.types.evaluation_state._deserialize_cbor(
                 data["EvaluationState"]
             )
         )
@@ -635,7 +639,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["StateTransitionedTimestamp"]
             )
         )
@@ -643,7 +647,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_window
 
         out["evaluation_window"] = (
-            capo_cloudwatch.types.evaluation_window.deserialize_cbor(
+            capo_cloudwatch.types.evaluation_window._deserialize_cbor(
                 data["EvaluationWindow"]
             )
         )
@@ -651,7 +655,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.warm_up_configuration
 
         out["warm_up_configuration"] = (
-            capo_cloudwatch.types.warm_up_configuration.deserialize_cbor(
+            capo_cloudwatch.types.warm_up_configuration._deserialize_cbor(
                 data["WarmUpConfiguration"]
             )
         )
@@ -659,7 +663,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.evaluation_criteria
 
         out["evaluation_criteria"] = (
-            capo_cloudwatch.types.evaluation_criteria.deserialize_cbor(
+            capo_cloudwatch.types.evaluation_criteria._deserialize_cbor(
                 data["EvaluationCriteria"]
             )
         )
@@ -669,7 +673,7 @@ def deserialize_cbor(data: dict) -> MetricAlarm:
         import capo_cloudwatch.types.action_configuration
 
         out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_cbor(
+            capo_cloudwatch.types.action_configuration._deserialize_cbor(
                 data["ActionConfiguration"]
             )
         )

@@ -79,7 +79,7 @@ _OptimizedPromptStream: TypeAlias = (
 OptimizedPromptStream: TypeAlias = AnyIterator[_OptimizedPromptStream]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _OptimizedPromptStream:
     headers = message.headers
@@ -90,7 +90,7 @@ def deserialize_event_json(
             case "internalServerException":
                 import capo_bedrock_agent_runtime.errors.internal_server_exception
 
-                data = capo_bedrock_agent_runtime.errors.internal_server_exception.deserialize_event_json(
+                data = capo_bedrock_agent_runtime.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agent_runtime.errors.internal_server_exception.InternalServerException(
@@ -99,7 +99,7 @@ def deserialize_event_json(
             case "throttlingException":
                 import capo_bedrock_agent_runtime.errors.throttling_exception
 
-                data = capo_bedrock_agent_runtime.errors.throttling_exception.deserialize_event_json(
+                data = capo_bedrock_agent_runtime.errors.throttling_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agent_runtime.errors.throttling_exception.ThrottlingException(
@@ -108,7 +108,7 @@ def deserialize_event_json(
             case "validationException":
                 import capo_bedrock_agent_runtime.errors.validation_exception
 
-                data = capo_bedrock_agent_runtime.errors.validation_exception.deserialize_event_json(
+                data = capo_bedrock_agent_runtime.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agent_runtime.errors.validation_exception.ValidationException(
@@ -117,7 +117,7 @@ def deserialize_event_json(
             case "dependencyFailedException":
                 import capo_bedrock_agent_runtime.errors.dependency_failed_exception
 
-                data = capo_bedrock_agent_runtime.errors.dependency_failed_exception.deserialize_event_json(
+                data = capo_bedrock_agent_runtime.errors.dependency_failed_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agent_runtime.errors.dependency_failed_exception.DependencyFailedException(
@@ -126,7 +126,7 @@ def deserialize_event_json(
             case "accessDeniedException":
                 import capo_bedrock_agent_runtime.errors.access_denied_exception
 
-                data = capo_bedrock_agent_runtime.errors.access_denied_exception.deserialize_event_json(
+                data = capo_bedrock_agent_runtime.errors.access_denied_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException(
@@ -135,7 +135,7 @@ def deserialize_event_json(
             case "badGatewayException":
                 import capo_bedrock_agent_runtime.errors.bad_gateway_exception
 
-                data = capo_bedrock_agent_runtime.errors.bad_gateway_exception.deserialize_event_json(
+                data = capo_bedrock_agent_runtime.errors.bad_gateway_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agent_runtime.errors.bad_gateway_exception.BadGatewayException(
@@ -158,7 +158,7 @@ def deserialize_event_json(
             import capo_bedrock_agent_runtime.types.optimized_prompt_event
 
             return {
-                "optimizedPromptEvent": capo_bedrock_agent_runtime.types.optimized_prompt_event.deserialize_event_json(
+                "optimizedPromptEvent": capo_bedrock_agent_runtime.types.optimized_prompt_event._deserialize_event_json(
                     message
                 )
             }
@@ -166,7 +166,7 @@ def deserialize_event_json(
             import capo_bedrock_agent_runtime.types.analyze_prompt_event
 
             return {
-                "analyzePromptEvent": capo_bedrock_agent_runtime.types.analyze_prompt_event.deserialize_event_json(
+                "analyzePromptEvent": capo_bedrock_agent_runtime.types.analyze_prompt_event._deserialize_event_json(
                     message
                 )
             }

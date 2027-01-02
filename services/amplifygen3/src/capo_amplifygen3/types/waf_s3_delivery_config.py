@@ -24,12 +24,12 @@ class WafS3DeliveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WafS3DeliveryConfig:
+def _deserialize_json(data: dict) -> WafS3DeliveryConfig:
     out: WafS3DeliveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.waf_s3_delivery_status
 
-        out["status"] = capo_amplifygen3.types.waf_s3_delivery_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.waf_s3_delivery_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> WafS3DeliveryConfig:
     if data.get("Scope") is not None:
         import capo_amplifygen3.types.waf_log_scope
 
-        out["scope"] = capo_amplifygen3.types.waf_log_scope.deserialize_json(
+        out["scope"] = capo_amplifygen3.types.waf_log_scope._deserialize_json(
             data["Scope"]
         )
     if data.get("BucketArn") is not None:

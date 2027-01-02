@@ -16,14 +16,14 @@ class VpcInfoIpv6CidrBlockSetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInfoIpv6CidrBlockSetDetails) -> dict:
+def _serialize_json(value: VpcInfoIpv6CidrBlockSetDetails) -> dict:
     out: dict = {}
     if "ipv6_cidr_block" in value:
         out["Ipv6CidrBlock"] = value["ipv6_cidr_block"]
     return out
 
 
-def deserialize_json(data: dict) -> VpcInfoIpv6CidrBlockSetDetails:
+def _deserialize_json(data: dict) -> VpcInfoIpv6CidrBlockSetDetails:
     out: VpcInfoIpv6CidrBlockSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("Ipv6CidrBlock") is not None:
         out["ipv6_cidr_block"] = data["Ipv6CidrBlock"]

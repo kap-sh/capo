@@ -18,7 +18,7 @@ class CapabilityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityConfiguration) -> dict:
+def _serialize_json(value: CapabilityConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -26,14 +26,14 @@ def serialize_json(value: CapabilityConfiguration) -> dict:
         import capo_devops_agent.types.trigger_filter_groups
 
         out["triggerFilterGroups"] = (
-            capo_devops_agent.types.trigger_filter_groups.serialize_json(
+            capo_devops_agent.types.trigger_filter_groups._serialize_json(
                 value["trigger_filter_groups"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CapabilityConfiguration:
+def _deserialize_json(data: dict) -> CapabilityConfiguration:
     out: CapabilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CapabilityConfiguration:
         import capo_devops_agent.types.trigger_filter_groups
 
         out["trigger_filter_groups"] = (
-            capo_devops_agent.types.trigger_filter_groups.deserialize_json(
+            capo_devops_agent.types.trigger_filter_groups._deserialize_json(
                 data["triggerFilterGroups"]
             )
         )

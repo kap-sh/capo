@@ -56,7 +56,7 @@ class UpdateFleetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFleetInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "base_capacity" in value:
@@ -65,21 +65,21 @@ def serialize_aws_json_1_1(value: UpdateFleetInput) -> dict:
         import capo_codebuild.types.environment_type
 
         out["environmentType"] = (
-            capo_codebuild.types.environment_type.serialize_aws_json_1_1(
+            capo_codebuild.types.environment_type._serialize_aws_json_1_1(
                 value["environment_type"]
             )
         )
     if "compute_type" in value:
         import capo_codebuild.types.compute_type
 
-        out["computeType"] = capo_codebuild.types.compute_type.serialize_aws_json_1_1(
+        out["computeType"] = capo_codebuild.types.compute_type._serialize_aws_json_1_1(
             value["compute_type"]
         )
     if "compute_configuration" in value:
         import capo_codebuild.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_codebuild.types.compute_configuration.serialize_aws_json_1_1(
+            capo_codebuild.types.compute_configuration._serialize_aws_json_1_1(
                 value["compute_configuration"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: UpdateFleetInput) -> dict:
         import capo_codebuild.types.scaling_configuration_input
 
         out["scalingConfiguration"] = (
-            capo_codebuild.types.scaling_configuration_input.serialize_aws_json_1_1(
+            capo_codebuild.types.scaling_configuration_input._serialize_aws_json_1_1(
                 value["scaling_configuration"]
             )
         )
@@ -95,21 +95,21 @@ def serialize_aws_json_1_1(value: UpdateFleetInput) -> dict:
         import capo_codebuild.types.fleet_overflow_behavior
 
         out["overflowBehavior"] = (
-            capo_codebuild.types.fleet_overflow_behavior.serialize_aws_json_1_1(
+            capo_codebuild.types.fleet_overflow_behavior._serialize_aws_json_1_1(
                 value["overflow_behavior"]
             )
         )
     if "vpc_config" in value:
         import capo_codebuild.types.vpc_config
 
-        out["vpcConfig"] = capo_codebuild.types.vpc_config.serialize_aws_json_1_1(
+        out["vpcConfig"] = capo_codebuild.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "proxy_configuration" in value:
         import capo_codebuild.types.proxy_configuration
 
         out["proxyConfiguration"] = (
-            capo_codebuild.types.proxy_configuration.serialize_aws_json_1_1(
+            capo_codebuild.types.proxy_configuration._serialize_aws_json_1_1(
                 value["proxy_configuration"]
             )
         )
@@ -120,14 +120,14 @@ def serialize_aws_json_1_1(value: UpdateFleetInput) -> dict:
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetInput) -> dict:
+def _serialize_cbor(value: UpdateFleetInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "base_capacity" in value:
@@ -135,20 +135,20 @@ def serialize_cbor(value: UpdateFleetInput) -> dict:
     if "environment_type" in value:
         import capo_codebuild.types.environment_type
 
-        out["environmentType"] = capo_codebuild.types.environment_type.serialize_cbor(
+        out["environmentType"] = capo_codebuild.types.environment_type._serialize_cbor(
             value["environment_type"]
         )
     if "compute_type" in value:
         import capo_codebuild.types.compute_type
 
-        out["computeType"] = capo_codebuild.types.compute_type.serialize_cbor(
+        out["computeType"] = capo_codebuild.types.compute_type._serialize_cbor(
             value["compute_type"]
         )
     if "compute_configuration" in value:
         import capo_codebuild.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_codebuild.types.compute_configuration.serialize_cbor(
+            capo_codebuild.types.compute_configuration._serialize_cbor(
                 value["compute_configuration"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_cbor(value: UpdateFleetInput) -> dict:
         import capo_codebuild.types.scaling_configuration_input
 
         out["scalingConfiguration"] = (
-            capo_codebuild.types.scaling_configuration_input.serialize_cbor(
+            capo_codebuild.types.scaling_configuration_input._serialize_cbor(
                 value["scaling_configuration"]
             )
         )
@@ -164,21 +164,21 @@ def serialize_cbor(value: UpdateFleetInput) -> dict:
         import capo_codebuild.types.fleet_overflow_behavior
 
         out["overflowBehavior"] = (
-            capo_codebuild.types.fleet_overflow_behavior.serialize_cbor(
+            capo_codebuild.types.fleet_overflow_behavior._serialize_cbor(
                 value["overflow_behavior"]
             )
         )
     if "vpc_config" in value:
         import capo_codebuild.types.vpc_config
 
-        out["vpcConfig"] = capo_codebuild.types.vpc_config.serialize_cbor(
+        out["vpcConfig"] = capo_codebuild.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "proxy_configuration" in value:
         import capo_codebuild.types.proxy_configuration
 
         out["proxyConfiguration"] = (
-            capo_codebuild.types.proxy_configuration.serialize_cbor(
+            capo_codebuild.types.proxy_configuration._serialize_cbor(
                 value["proxy_configuration"]
             )
         )
@@ -189,5 +189,5 @@ def serialize_cbor(value: UpdateFleetInput) -> dict:
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._serialize_cbor(value["tags"])
     return out

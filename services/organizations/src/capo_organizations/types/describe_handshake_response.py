@@ -14,23 +14,23 @@ class DescribeHandshakeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHandshakeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHandshakeResponse:
     out: DescribeHandshakeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Handshake") is not None:
         import capo_organizations.types.handshake
 
-        out["handshake"] = capo_organizations.types.handshake.deserialize_aws_json_1_1(
+        out["handshake"] = capo_organizations.types.handshake._deserialize_aws_json_1_1(
             data["Handshake"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeHandshakeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeHandshakeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "handshake" in value:
         import capo_organizations.types.handshake
 
-        out["handshake"] = capo_organizations.types.handshake.redact_sensitive(
+        out["handshake"] = capo_organizations.types.handshake._redact_sensitive(
             value["handshake"]
         )
     return out

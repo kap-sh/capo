@@ -27,13 +27,13 @@ class ListMedicalTranscriptionJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMedicalTranscriptionJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListMedicalTranscriptionJobsRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_transcribe.types.transcription_job_status
 
         out["Status"] = (
-            capo_transcribe.types.transcription_job_status.serialize_aws_json_1_1(
+            capo_transcribe.types.transcription_job_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -47,12 +47,12 @@ def serialize_aws_json_1_1(value: ListMedicalTranscriptionJobsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMedicalTranscriptionJobsRequest) -> dict:
+def _serialize_cbor(value: ListMedicalTranscriptionJobsRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_transcribe.types.transcription_job_status
 
-        out["Status"] = capo_transcribe.types.transcription_job_status.serialize_cbor(
+        out["Status"] = capo_transcribe.types.transcription_job_status._serialize_cbor(
             value["status"]
         )
     if "job_name_contains" in value:

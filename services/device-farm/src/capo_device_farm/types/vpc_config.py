@@ -22,31 +22,31 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfig) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfig) -> dict:
     out: dict = {}
     import capo_device_farm.types.vpc_security_group_ids
 
     out["securityGroupIds"] = (
-        capo_device_farm.types.vpc_security_group_ids.serialize_aws_json_1_1(
+        capo_device_farm.types.vpc_security_group_ids._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     )
     import capo_device_farm.types.vpc_subnet_ids
 
-    out["subnetIds"] = capo_device_farm.types.vpc_subnet_ids.serialize_aws_json_1_1(
+    out["subnetIds"] = capo_device_farm.types.vpc_subnet_ids._serialize_aws_json_1_1(
         value["subnet_ids"]
     )
     out["vpcId"] = value["vpc_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("securityGroupIds") is not None:
         import capo_device_farm.types.vpc_security_group_ids
 
         out["security_group_ids"] = (
-            capo_device_farm.types.vpc_security_group_ids.deserialize_aws_json_1_1(
+            capo_device_farm.types.vpc_security_group_ids._deserialize_aws_json_1_1(
                 data["securityGroupIds"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
         import capo_device_farm.types.vpc_subnet_ids
 
         out["subnet_ids"] = (
-            capo_device_farm.types.vpc_subnet_ids.deserialize_aws_json_1_1(
+            capo_device_farm.types.vpc_subnet_ids._deserialize_aws_json_1_1(
                 data["subnetIds"]
             )
         )

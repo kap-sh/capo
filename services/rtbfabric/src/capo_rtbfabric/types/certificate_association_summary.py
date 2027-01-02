@@ -23,7 +23,7 @@ class CertificateAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CertificateAssociationSummary:
+def _deserialize_json(data: dict) -> CertificateAssociationSummary:
     out: CertificateAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("acmCertificateArn") is not None:
         out["acm_certificate_arn"] = data["acmCertificateArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CertificateAssociationSummary:
         import capo_rtbfabric.types.certificate_association_status
 
         out["status"] = (
-            capo_rtbfabric.types.certificate_association_status.deserialize_json(
+            capo_rtbfabric.types.certificate_association_status._deserialize_json(
                 data["status"]
             )
         )
@@ -47,13 +47,15 @@ def deserialize_json(data: dict) -> CertificateAssociationSummary:
     if data.get("associatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["associated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
-            data["associatedAt"]
+        out["associated_at"] = (
+            capo_rtbfabric.types._prelude.timestamp._deserialize_json(
+                data["associatedAt"]
+            )
         )
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

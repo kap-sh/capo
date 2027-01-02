@@ -31,6 +31,6 @@ class GetSubscriptionHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSubscriptionHistoryRequest) -> dict:
+def _serialize_json(value: GetSubscriptionHistoryRequest) -> dict:
     out: dict = {}
     return out

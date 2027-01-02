@@ -21,7 +21,7 @@ class CertificateProviderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CertificateProviderSummary:
+def _deserialize_json(data: dict) -> CertificateProviderSummary:
     out: CertificateProviderSummary = {}  # type: ignore[typeddict-item]
     if data.get("certificateProviderName") is not None:
         out["certificate_provider_name"] = data["certificateProviderName"]

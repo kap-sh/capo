@@ -13,11 +13,13 @@ class DeleteEntitiesInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEntitiesInfo) -> dict:
+def _serialize_json(value: DeleteEntitiesInfo) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.entity_id_list
 
-    out["entityIds"] = capo_bedrock_data_automation.types.entity_id_list.serialize_json(
-        value["entity_ids"]
+    out["entityIds"] = (
+        capo_bedrock_data_automation.types.entity_id_list._serialize_json(
+            value["entity_ids"]
+        )
     )
     return out

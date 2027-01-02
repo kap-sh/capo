@@ -12,9 +12,9 @@ EventName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventName) -> str:
+def _serialize_json(value: EventName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventName:
+def _deserialize_json(data: str) -> EventName:
     return cast(EventName, data)

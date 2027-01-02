@@ -9,9 +9,9 @@ SipRuleTriggerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipRuleTriggerType) -> str:
+def _serialize_json(value: SipRuleTriggerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SipRuleTriggerType:
+def _deserialize_json(data: str) -> SipRuleTriggerType:
     return cast(SipRuleTriggerType, data)

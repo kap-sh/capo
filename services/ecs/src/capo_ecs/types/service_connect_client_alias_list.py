@@ -11,18 +11,18 @@ ServiceConnectClientAliasList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectClientAliasList) -> list:
+def _serialize_aws_json_1_1(value: ServiceConnectClientAliasList) -> list:
     import capo_ecs.types.service_connect_client_alias
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.service_connect_client_alias.serialize_aws_json_1_1(item)
+            capo_ecs.types.service_connect_client_alias._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ServiceConnectClientAliasList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceConnectClientAliasList:
     import capo_ecs.types.service_connect_client_alias
 
     out: ServiceConnectClientAliasList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ServiceConnectClientAliasList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_connect_client_alias.deserialize_aws_json_1_1(item)
+            capo_ecs.types.service_connect_client_alias._deserialize_aws_json_1_1(item)
         )
     return out

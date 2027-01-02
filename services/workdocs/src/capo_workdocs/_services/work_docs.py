@@ -251,7 +251,7 @@ class WorkDocsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[WorkDocsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -333,11 +333,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.abort_document_version_upload_request
 
-            return capo_workdocs.types.abort_document_version_upload_request.redact_sensitive(
+            return capo_workdocs.types.abort_document_version_upload_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AbortDocumentVersionUpload", redact_input=_redact_input),
         )
@@ -399,16 +399,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.activate_user_request
 
-            return capo_workdocs.types.activate_user_request.redact_sensitive(input_)
+            return capo_workdocs.types.activate_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.activate_user_response.ActivateUserResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.activate_user_response
 
-            return capo_workdocs.types.activate_user_response.redact_sensitive(output)
+            return capo_workdocs.types.activate_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ActivateUser", redact_input=_redact_input, redact_output=_redact_output
@@ -478,7 +478,7 @@ class WorkDocsClient:
             import capo_workdocs.types.add_resource_permissions_request
 
             return (
-                capo_workdocs.types.add_resource_permissions_request.redact_sensitive(
+                capo_workdocs.types.add_resource_permissions_request._redact_sensitive(
                     input_
                 )
             )
@@ -489,12 +489,12 @@ class WorkDocsClient:
             import capo_workdocs.types.add_resource_permissions_response
 
             return (
-                capo_workdocs.types.add_resource_permissions_response.redact_sensitive(
+                capo_workdocs.types.add_resource_permissions_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AddResourcePermissions",
@@ -581,16 +581,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_comment_request
 
-            return capo_workdocs.types.create_comment_request.redact_sensitive(input_)
+            return capo_workdocs.types.create_comment_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.create_comment_response.CreateCommentResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_comment_response
 
-            return capo_workdocs.types.create_comment_response.redact_sensitive(output)
+            return capo_workdocs.types.create_comment_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateComment",
@@ -673,11 +673,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_custom_metadata_request
 
-            return capo_workdocs.types.create_custom_metadata_request.redact_sensitive(
+            return capo_workdocs.types.create_custom_metadata_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCustomMetadata", redact_input=_redact_input),
         )
@@ -750,16 +750,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_folder_request
 
-            return capo_workdocs.types.create_folder_request.redact_sensitive(input_)
+            return capo_workdocs.types.create_folder_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.create_folder_response.CreateFolderResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_folder_response
 
-            return capo_workdocs.types.create_folder_response.redact_sensitive(output)
+            return capo_workdocs.types.create_folder_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFolder", redact_input=_redact_input, redact_output=_redact_output
@@ -827,9 +827,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_labels_request
 
-            return capo_workdocs.types.create_labels_request.redact_sensitive(input_)
+            return capo_workdocs.types.create_labels_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLabels", redact_input=_redact_input),
         )
@@ -887,7 +887,7 @@ class WorkDocsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotificationSubscription")
         )
         input_: capo_workdocs.types.create_notification_subscription_request.CreateNotificationSubscriptionRequest = {
@@ -968,16 +968,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_user_request
 
-            return capo_workdocs.types.create_user_request.redact_sensitive(input_)
+            return capo_workdocs.types.create_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.create_user_response.CreateUserResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.create_user_response
 
-            return capo_workdocs.types.create_user_response.redact_sensitive(output)
+            return capo_workdocs.types.create_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateUser", redact_input=_redact_input, redact_output=_redact_output
@@ -1049,9 +1049,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.deactivate_user_request
 
-            return capo_workdocs.types.deactivate_user_request.redact_sensitive(input_)
+            return capo_workdocs.types.deactivate_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeactivateUser", redact_input=_redact_input),
         )
@@ -1116,9 +1116,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_comment_request
 
-            return capo_workdocs.types.delete_comment_request.redact_sensitive(input_)
+            return capo_workdocs.types.delete_comment_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteComment", redact_input=_redact_input),
         )
@@ -1192,11 +1192,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_custom_metadata_request
 
-            return capo_workdocs.types.delete_custom_metadata_request.redact_sensitive(
+            return capo_workdocs.types.delete_custom_metadata_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteCustomMetadata", redact_input=_redact_input),
         )
@@ -1265,9 +1265,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_document_request
 
-            return capo_workdocs.types.delete_document_request.redact_sensitive(input_)
+            return capo_workdocs.types.delete_document_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDocument", redact_input=_redact_input),
         )
@@ -1333,11 +1333,13 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_document_version_request
 
-            return capo_workdocs.types.delete_document_version_request.redact_sensitive(
-                input_
+            return (
+                capo_workdocs.types.delete_document_version_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDocumentVersion", redact_input=_redact_input),
         )
@@ -1402,9 +1404,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_folder_request
 
-            return capo_workdocs.types.delete_folder_request.redact_sensitive(input_)
+            return capo_workdocs.types.delete_folder_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteFolder", redact_input=_redact_input),
         )
@@ -1465,11 +1467,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_folder_contents_request
 
-            return capo_workdocs.types.delete_folder_contents_request.redact_sensitive(
+            return capo_workdocs.types.delete_folder_contents_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteFolderContents", redact_input=_redact_input),
         )
@@ -1535,9 +1537,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_labels_request
 
-            return capo_workdocs.types.delete_labels_request.redact_sensitive(input_)
+            return capo_workdocs.types.delete_labels_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteLabels", redact_input=_redact_input),
         )
@@ -1592,7 +1594,7 @@ class WorkDocsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotificationSubscription")
         )
         input_: capo_workdocs.types.delete_notification_subscription_request.DeleteNotificationSubscriptionRequest = {
@@ -1649,9 +1651,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.delete_user_request
 
-            return capo_workdocs.types.delete_user_request.redact_sensitive(input_)
+            return capo_workdocs.types.delete_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser", redact_input=_redact_input)
         )
         input_: capo_workdocs.types.delete_user_request.DeleteUserRequest = {
@@ -1733,7 +1735,7 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_activities_request
 
-            return capo_workdocs.types.describe_activities_request.redact_sensitive(
+            return capo_workdocs.types.describe_activities_request._redact_sensitive(
                 input_
             )
 
@@ -1742,11 +1744,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_activities_response
 
-            return capo_workdocs.types.describe_activities_response.redact_sensitive(
+            return capo_workdocs.types.describe_activities_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeActivities",
@@ -1880,7 +1882,7 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_comments_request
 
-            return capo_workdocs.types.describe_comments_request.redact_sensitive(
+            return capo_workdocs.types.describe_comments_request._redact_sensitive(
                 input_
             )
 
@@ -1889,11 +1891,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_comments_response
 
-            return capo_workdocs.types.describe_comments_response.redact_sensitive(
+            return capo_workdocs.types.describe_comments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeComments",
@@ -2004,10 +2006,8 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_document_versions_request
 
-            return (
-                capo_workdocs.types.describe_document_versions_request.redact_sensitive(
-                    input_
-                )
+            return capo_workdocs.types.describe_document_versions_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2015,11 +2015,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_document_versions_response
 
-            return capo_workdocs.types.describe_document_versions_response.redact_sensitive(
+            return capo_workdocs.types.describe_document_versions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDocumentVersions",
@@ -2142,7 +2142,7 @@ class WorkDocsClient:
             import capo_workdocs.types.describe_folder_contents_request
 
             return (
-                capo_workdocs.types.describe_folder_contents_request.redact_sensitive(
+                capo_workdocs.types.describe_folder_contents_request._redact_sensitive(
                     input_
                 )
             )
@@ -2153,12 +2153,12 @@ class WorkDocsClient:
             import capo_workdocs.types.describe_folder_contents_response
 
             return (
-                capo_workdocs.types.describe_folder_contents_response.redact_sensitive(
+                capo_workdocs.types.describe_folder_contents_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeFolderContents",
@@ -2280,9 +2280,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_groups_request
 
-            return capo_workdocs.types.describe_groups_request.redact_sensitive(input_)
+            return capo_workdocs.types.describe_groups_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeGroups", redact_input=_redact_input),
         )
@@ -2374,7 +2374,7 @@ class WorkDocsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotificationSubscriptions")
         )
         input_: capo_workdocs.types.describe_notification_subscriptions_request.DescribeNotificationSubscriptionsRequest = {
@@ -2466,11 +2466,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_resource_permissions_request
 
-            return capo_workdocs.types.describe_resource_permissions_request.redact_sensitive(
+            return capo_workdocs.types.describe_resource_permissions_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeResourcePermissions", redact_input=_redact_input),
         )
@@ -2569,7 +2569,7 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_root_folders_request
 
-            return capo_workdocs.types.describe_root_folders_request.redact_sensitive(
+            return capo_workdocs.types.describe_root_folders_request._redact_sensitive(
                 input_
             )
 
@@ -2578,11 +2578,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_root_folders_response
 
-            return capo_workdocs.types.describe_root_folders_response.redact_sensitive(
+            return capo_workdocs.types.describe_root_folders_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeRootFolders",
@@ -2691,16 +2691,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_users_request
 
-            return capo_workdocs.types.describe_users_request.redact_sensitive(input_)
+            return capo_workdocs.types.describe_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.describe_users_response.DescribeUsersResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.describe_users_response
 
-            return capo_workdocs.types.describe_users_response.redact_sensitive(output)
+            return capo_workdocs.types.describe_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeUsers",
@@ -2817,18 +2817,20 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_current_user_request
 
-            return capo_workdocs.types.get_current_user_request.redact_sensitive(input_)
+            return capo_workdocs.types.get_current_user_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_workdocs.types.get_current_user_response.GetCurrentUserResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_current_user_response
 
-            return capo_workdocs.types.get_current_user_response.redact_sensitive(
+            return capo_workdocs.types.get_current_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCurrentUser",
@@ -2897,16 +2899,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_document_request
 
-            return capo_workdocs.types.get_document_request.redact_sensitive(input_)
+            return capo_workdocs.types.get_document_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.get_document_response.GetDocumentResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_document_response
 
-            return capo_workdocs.types.get_document_response.redact_sensitive(output)
+            return capo_workdocs.types.get_document_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDocument", redact_input=_redact_input, redact_output=_redact_output
@@ -2977,7 +2979,7 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_document_path_request
 
-            return capo_workdocs.types.get_document_path_request.redact_sensitive(
+            return capo_workdocs.types.get_document_path_request._redact_sensitive(
                 input_
             )
 
@@ -2986,11 +2988,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_document_path_response
 
-            return capo_workdocs.types.get_document_path_response.redact_sensitive(
+            return capo_workdocs.types.get_document_path_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDocumentPath",
@@ -3071,7 +3073,7 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_document_version_request
 
-            return capo_workdocs.types.get_document_version_request.redact_sensitive(
+            return capo_workdocs.types.get_document_version_request._redact_sensitive(
                 input_
             )
 
@@ -3080,11 +3082,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_document_version_response
 
-            return capo_workdocs.types.get_document_version_response.redact_sensitive(
+            return capo_workdocs.types.get_document_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDocumentVersion",
@@ -3160,16 +3162,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_folder_request
 
-            return capo_workdocs.types.get_folder_request.redact_sensitive(input_)
+            return capo_workdocs.types.get_folder_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.get_folder_response.GetFolderResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_folder_response
 
-            return capo_workdocs.types.get_folder_response.redact_sensitive(output)
+            return capo_workdocs.types.get_folder_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetFolder", redact_input=_redact_input, redact_output=_redact_output
@@ -3240,16 +3242,18 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_folder_path_request
 
-            return capo_workdocs.types.get_folder_path_request.redact_sensitive(input_)
+            return capo_workdocs.types.get_folder_path_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.get_folder_path_response.GetFolderPathResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_folder_path_response
 
-            return capo_workdocs.types.get_folder_path_response.redact_sensitive(output)
+            return capo_workdocs.types.get_folder_path_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetFolderPath",
@@ -3328,16 +3332,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_resources_request
 
-            return capo_workdocs.types.get_resources_request.redact_sensitive(input_)
+            return capo_workdocs.types.get_resources_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.get_resources_response.GetResourcesResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.get_resources_response
 
-            return capo_workdocs.types.get_resources_response.redact_sensitive(output)
+            return capo_workdocs.types.get_resources_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetResources", redact_input=_redact_input, redact_output=_redact_output
@@ -3439,7 +3443,7 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.initiate_document_version_upload_request
 
-            return capo_workdocs.types.initiate_document_version_upload_request.redact_sensitive(
+            return capo_workdocs.types.initiate_document_version_upload_request._redact_sensitive(
                 input_
             )
 
@@ -3448,11 +3452,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.initiate_document_version_upload_response
 
-            return capo_workdocs.types.initiate_document_version_upload_response.redact_sensitive(
+            return capo_workdocs.types.initiate_document_version_upload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InitiateDocumentVersionUpload",
@@ -3526,11 +3530,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.remove_all_resource_permissions_request
 
-            return capo_workdocs.types.remove_all_resource_permissions_request.redact_sensitive(
+            return capo_workdocs.types.remove_all_resource_permissions_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RemoveAllResourcePermissions", redact_input=_redact_input
@@ -3596,13 +3600,11 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.remove_resource_permission_request
 
-            return (
-                capo_workdocs.types.remove_resource_permission_request.redact_sensitive(
-                    input_
-                )
+            return capo_workdocs.types.remove_resource_permission_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RemoveResourcePermission", redact_input=_redact_input),
         )
@@ -3668,12 +3670,12 @@ class WorkDocsClient:
             import capo_workdocs.types.restore_document_versions_request
 
             return (
-                capo_workdocs.types.restore_document_versions_request.redact_sensitive(
+                capo_workdocs.types.restore_document_versions_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RestoreDocumentVersions", redact_input=_redact_input),
         )
@@ -3757,18 +3759,20 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.search_resources_request
 
-            return capo_workdocs.types.search_resources_request.redact_sensitive(input_)
+            return capo_workdocs.types.search_resources_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_workdocs.types.search_resources_response.SearchResourcesResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.search_resources_response
 
-            return capo_workdocs.types.search_resources_response.redact_sensitive(
+            return capo_workdocs.types.search_resources_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchResources",
@@ -3910,9 +3914,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.update_document_request
 
-            return capo_workdocs.types.update_document_request.redact_sensitive(input_)
+            return capo_workdocs.types.update_document_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDocument", redact_input=_redact_input),
         )
@@ -3986,11 +3990,13 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.update_document_version_request
 
-            return capo_workdocs.types.update_document_version_request.redact_sensitive(
-                input_
+            return (
+                capo_workdocs.types.update_document_version_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDocumentVersion", redact_input=_redact_input),
         )
@@ -4069,9 +4075,9 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.update_folder_request
 
-            return capo_workdocs.types.update_folder_request.redact_sensitive(input_)
+            return capo_workdocs.types.update_folder_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateFolder", redact_input=_redact_input),
         )
@@ -4166,16 +4172,16 @@ class WorkDocsClient:
         ) -> dict[str, Any]:
             import capo_workdocs.types.update_user_request
 
-            return capo_workdocs.types.update_user_request.redact_sensitive(input_)
+            return capo_workdocs.types.update_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_workdocs.types.update_user_response.UpdateUserResponse",
         ) -> dict[str, Any]:
             import capo_workdocs.types.update_user_response
 
-            return capo_workdocs.types.update_user_response.redact_sensitive(output)
+            return capo_workdocs.types.update_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateUser", redact_input=_redact_input, redact_output=_redact_output

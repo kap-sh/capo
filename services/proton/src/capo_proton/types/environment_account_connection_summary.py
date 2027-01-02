@@ -39,7 +39,7 @@ class EnvironmentAccountConnectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EnvironmentAccountConnectionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EnvironmentAccountConnectionSummary:
     out: EnvironmentAccountConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentAccountConnectionSummary:
         import capo_proton.types._prelude.timestamp
 
         out["requested_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["requestedAt"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentAccountConnectionSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )

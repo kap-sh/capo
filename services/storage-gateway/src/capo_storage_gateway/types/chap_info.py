@@ -26,7 +26,7 @@ class ChapInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChapInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ChapInfo:
     out: ChapInfo = {}  # type: ignore[typeddict-item]
     if data.get("TargetARN") is not None:
         out["target_arn"] = data["TargetARN"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChapInfo:
     return out
 
 
-def redact_sensitive(value: ChapInfo) -> dict[str, Any]:
+def _redact_sensitive(value: ChapInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_to_authenticate_initiator" in value:
         out["secret_to_authenticate_initiator"] = "*** Sensitive Data Redacted ***"

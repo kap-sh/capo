@@ -16,6 +16,6 @@ class GetComponentPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentPolicyRequest) -> dict:
+def _serialize_json(value: GetComponentPolicyRequest) -> dict:
     out: dict = {}
     return out

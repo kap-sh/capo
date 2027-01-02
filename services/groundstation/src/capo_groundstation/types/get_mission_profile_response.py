@@ -60,7 +60,7 @@ class GetMissionProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMissionProfileResponse:
+def _deserialize_json(data: dict) -> GetMissionProfileResponse:
     out: GetMissionProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("missionProfileId") is not None:
         out["mission_profile_id"] = data["missionProfileId"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetMissionProfileResponse:
         import capo_groundstation.types.dataflow_edge_list
 
         out["dataflow_edges"] = (
-            capo_groundstation.types.dataflow_edge_list.deserialize_json(
+            capo_groundstation.types.dataflow_edge_list._deserialize_json(
                 data["dataflowEdges"]
             )
         )
@@ -95,11 +95,11 @@ def deserialize_json(data: dict) -> GetMissionProfileResponse:
     if data.get("tags") is not None:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._deserialize_json(data["tags"])
     if data.get("streamsKmsKey") is not None:
         import capo_groundstation.types.kms_key
 
-        out["streams_kms_key"] = capo_groundstation.types.kms_key.deserialize_json(
+        out["streams_kms_key"] = capo_groundstation.types.kms_key._deserialize_json(
             data["streamsKmsKey"]
         )
     if data.get("streamsKmsRole") is not None:

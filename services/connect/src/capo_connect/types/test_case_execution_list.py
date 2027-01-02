@@ -11,12 +11,12 @@ TestCaseExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestCaseExecutionList:
+def _deserialize_json(data: list) -> TestCaseExecutionList:
     import capo_connect.types.test_case_execution
 
     out: TestCaseExecutionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.test_case_execution.deserialize_json(item))
+        out.append(capo_connect.types.test_case_execution._deserialize_json(item))
     return out

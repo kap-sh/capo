@@ -6,5 +6,5 @@ ApiKeysFormat: TypeAlias = Literal["csv",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeysFormat) -> str:
+def _serialize_json(value: ApiKeysFormat) -> str:
     return value

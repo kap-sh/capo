@@ -30,7 +30,7 @@ class StartReplayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartReplayRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartReplayRequest) -> dict:
     out: dict = {}
     out["ReplayName"] = value["replay_name"]
     if "description" in value:
@@ -38,18 +38,18 @@ def serialize_aws_json_1_1(value: StartReplayRequest) -> dict:
     out["EventSourceArn"] = value["event_source_arn"]
     import capo_eventbridge.types.timestamp
 
-    out["EventStartTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
+    out["EventStartTime"] = capo_eventbridge.types.timestamp._serialize_aws_json_1_1(
         value["event_start_time"]
     )
     import capo_eventbridge.types.timestamp
 
-    out["EventEndTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
+    out["EventEndTime"] = capo_eventbridge.types.timestamp._serialize_aws_json_1_1(
         value["event_end_time"]
     )
     import capo_eventbridge.types.replay_destination
 
     out["Destination"] = (
-        capo_eventbridge.types.replay_destination.serialize_aws_json_1_1(
+        capo_eventbridge.types.replay_destination._serialize_aws_json_1_1(
             value["destination"]
         )
     )

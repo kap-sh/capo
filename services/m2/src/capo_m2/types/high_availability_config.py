@@ -14,13 +14,13 @@ class HighAvailabilityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HighAvailabilityConfig) -> dict:
+def _serialize_json(value: HighAvailabilityConfig) -> dict:
     out: dict = {}
     out["desiredCapacity"] = value["desired_capacity"]
     return out
 
 
-def deserialize_json(data: dict) -> HighAvailabilityConfig:
+def _deserialize_json(data: dict) -> HighAvailabilityConfig:
     out: HighAvailabilityConfig = {}  # type: ignore[typeddict-item]
     if data.get("desiredCapacity") is not None:
         out["desired_capacity"] = data["desiredCapacity"]

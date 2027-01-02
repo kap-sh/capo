@@ -26,13 +26,13 @@ class ListContainerGroupDefinitionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContainerGroupDefinitionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListContainerGroupDefinitionsInput) -> dict:
     out: dict = {}
     if "container_group_type" in value:
         import capo_gamelift.types.container_group_type
 
         out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_aws_json_1_1(
+            capo_gamelift.types.container_group_type._serialize_aws_json_1_1(
                 value["container_group_type"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_aws_json_1_1(value: ListContainerGroupDefinitionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListContainerGroupDefinitionsInput) -> dict:
+def _serialize_cbor(value: ListContainerGroupDefinitionsInput) -> dict:
     out: dict = {}
     if "container_group_type" in value:
         import capo_gamelift.types.container_group_type
 
         out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_cbor(
+            capo_gamelift.types.container_group_type._serialize_cbor(
                 value["container_group_type"]
             )
         )

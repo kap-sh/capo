@@ -11,9 +11,9 @@ DataSourceTypesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceTypesList) -> list:
+def _serialize_json(value: DataSourceTypesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DataSourceTypesList:
+def _deserialize_json(data: list) -> DataSourceTypesList:
     return [item for item in data if item is not None]

@@ -191,7 +191,7 @@ class IoTEventsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -292,7 +292,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlarmModel")
         )
         input_: capo_iot_events.types.create_alarm_model_request.CreateAlarmModelRequest = {
@@ -377,7 +377,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDetectorModel")
         )
         input_: capo_iot_events.types.create_detector_model_request.CreateDetectorModelRequest = {
@@ -444,7 +444,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInput")
         )
         input_: capo_iot_events.types.create_input_request.CreateInputRequest = {
@@ -499,7 +499,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlarmModel")
         )
         input_: capo_iot_events.types.delete_alarm_model_request.DeleteAlarmModelRequest = {
@@ -549,7 +549,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDetectorModel")
         )
         input_: capo_iot_events.types.delete_detector_model_request.DeleteDetectorModelRequest = {
@@ -599,7 +599,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInput")
         )
         input_: capo_iot_events.types.delete_input_request.DeleteInputRequest = {
@@ -654,7 +654,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlarmModel")
         )
         input_: capo_iot_events.types.describe_alarm_model_request.DescribeAlarmModelRequest = {
@@ -709,7 +709,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDetectorModel")
         )
         input_: capo_iot_events.types.describe_detector_model_request.DescribeDetectorModelRequest = {
@@ -760,7 +760,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDetectorModelAnalysis")
         )
         input_: capo_iot_events.types.describe_detector_model_analysis_request.DescribeDetectorModelAnalysisRequest = {
@@ -809,7 +809,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInput")
         )
         input_: capo_iot_events.types.describe_input_request.DescribeInputRequest = {
@@ -853,7 +853,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoggingOptions")
         )
         input_: capo_iot_events.types.describe_logging_options_request.DescribeLoggingOptionsRequest = {}
@@ -906,7 +906,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDetectorModelAnalysisResults")
         )
         input_: capo_iot_events.types.get_detector_model_analysis_results_request.GetDetectorModelAnalysisResultsRequest = {
@@ -960,7 +960,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlarmModels")
         )
         input_: capo_iot_events.types.list_alarm_models_request.ListAlarmModelsRequest = {}
@@ -1015,7 +1015,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlarmModelVersions")
         )
         input_: capo_iot_events.types.list_alarm_model_versions_request.ListAlarmModelVersionsRequest = {
@@ -1071,7 +1071,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDetectorModels")
         )
         input_: capo_iot_events.types.list_detector_models_request.ListDetectorModelsRequest = {}
@@ -1126,7 +1126,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDetectorModelVersions")
         )
         input_: capo_iot_events.types.list_detector_model_versions_request.ListDetectorModelVersionsRequest = {
@@ -1183,7 +1183,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInputRoutings")
         )
         input_: capo_iot_events.types.list_input_routings_request.ListInputRoutingsRequest = {
@@ -1237,7 +1237,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInputs")
         )
         input_: capo_iot_events.types.list_inputs_request.ListInputsRequest = {}
@@ -1288,7 +1288,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iot_events.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1336,7 +1336,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLoggingOptions")
         )
         input_: capo_iot_events.types.put_logging_options_request.PutLoggingOptionsRequest = {
@@ -1382,7 +1382,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDetectorModelAnalysis")
         )
         input_: capo_iot_events.types.start_detector_model_analysis_request.StartDetectorModelAnalysisRequest = {
@@ -1434,7 +1434,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iot_events.types.tag_resource_request.TagResourceRequest = {
@@ -1486,7 +1486,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iot_events.types.untag_resource_request.UntagResourceRequest = {
@@ -1559,7 +1559,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAlarmModel")
         )
         input_: capo_iot_events.types.update_alarm_model_request.UpdateAlarmModelRequest = {
@@ -1633,7 +1633,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDetectorModel")
         )
         input_: capo_iot_events.types.update_detector_model_request.UpdateDetectorModelRequest = {
@@ -1695,7 +1695,7 @@ class IoTEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInput")
         )
         input_: capo_iot_events.types.update_input_request.UpdateInputRequest = {

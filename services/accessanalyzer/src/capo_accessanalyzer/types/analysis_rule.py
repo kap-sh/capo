@@ -16,26 +16,26 @@ class AnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRule) -> dict:
+def _serialize_json(value: AnalysisRule) -> dict:
     out: dict = {}
     if "exclusions" in value:
         import capo_accessanalyzer.types.analysis_rule_criteria_list
 
         out["exclusions"] = (
-            capo_accessanalyzer.types.analysis_rule_criteria_list.serialize_json(
+            capo_accessanalyzer.types.analysis_rule_criteria_list._serialize_json(
                 value["exclusions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisRule:
+def _deserialize_json(data: dict) -> AnalysisRule:
     out: AnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("exclusions") is not None:
         import capo_accessanalyzer.types.analysis_rule_criteria_list
 
         out["exclusions"] = (
-            capo_accessanalyzer.types.analysis_rule_criteria_list.deserialize_json(
+            capo_accessanalyzer.types.analysis_rule_criteria_list._deserialize_json(
                 data["exclusions"]
             )
         )

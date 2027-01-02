@@ -21,13 +21,13 @@ class TtlDuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtlDuration) -> dict:
+def _serialize_json(value: TtlDuration) -> dict:
     out: dict = {}
     if "unit" in value:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration_unit
 
         out["Unit"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration_unit.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration_unit._serialize_json(
                 value["unit"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: TtlDuration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TtlDuration:
+def _deserialize_json(data: dict) -> TtlDuration:
     out: TtlDuration = {}  # type: ignore[typeddict-item]
     if data.get("Unit") is not None:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration_unit
 
         out["unit"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration_unit.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration_unit._deserialize_json(
                 data["Unit"]
             )
         )

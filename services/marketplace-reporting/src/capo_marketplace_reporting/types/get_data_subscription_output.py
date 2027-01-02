@@ -37,7 +37,7 @@ class GetDataSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
+def _deserialize_json(data: dict) -> GetDataSubscriptionOutput:
     out: GetDataSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:
         out["data_subscription_identifier"] = data["dataSubscriptionIdentifier"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
         import capo_marketplace_reporting.types.delivery_method
 
         out["delivery_method"] = (
-            capo_marketplace_reporting.types.delivery_method.deserialize_json(
+            capo_marketplace_reporting.types.delivery_method._deserialize_json(
                 data["deliveryMethod"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
         import capo_marketplace_reporting.types._prelude.timestamp
 
         out["create_timestamp"] = (
-            capo_marketplace_reporting.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_reporting.types._prelude.timestamp._deserialize_json(
                 data["createTimestamp"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
         import capo_marketplace_reporting.types._prelude.timestamp
 
         out["delivery_completeness"] = (
-            capo_marketplace_reporting.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_reporting.types._prelude.timestamp._deserialize_json(
                 data["deliveryCompleteness"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
         import capo_marketplace_reporting.types.delivery_status
 
         out["delivery_status"] = (
-            capo_marketplace_reporting.types.delivery_status.deserialize_json(
+            capo_marketplace_reporting.types.delivery_status._deserialize_json(
                 data["deliveryStatus"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
         import capo_marketplace_reporting.types._prelude.timestamp
 
         out["delete_timestamp"] = (
-            capo_marketplace_reporting.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_reporting.types._prelude.timestamp._deserialize_json(
                 data["deleteTimestamp"]
             )
         )

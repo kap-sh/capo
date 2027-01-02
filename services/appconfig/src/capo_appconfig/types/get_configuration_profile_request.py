@@ -17,6 +17,6 @@ class GetConfigurationProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationProfileRequest) -> dict:
+def _serialize_json(value: GetConfigurationProfileRequest) -> dict:
     out: dict = {}
     return out

@@ -19,12 +19,12 @@ class GetIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIntegrationsResponse:
+def _deserialize_json(data: dict) -> GetIntegrationsResponse:
     out: GetIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_integration
 
-        out["items"] = capo_apigatewayv2.types.__list_of_integration.deserialize_json(
+        out["items"] = capo_apigatewayv2.types.__list_of_integration._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

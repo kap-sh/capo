@@ -18,13 +18,13 @@ class GetPropertygraphSummaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPropertygraphSummaryOutput:
+def _deserialize_json(data: dict) -> GetPropertygraphSummaryOutput:
     out: GetPropertygraphSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("payload") is not None:
         import capo_neptunedata.types.propertygraph_summary_value_map
 
         out["payload"] = (
-            capo_neptunedata.types.propertygraph_summary_value_map.deserialize_json(
+            capo_neptunedata.types.propertygraph_summary_value_map._deserialize_json(
                 data["payload"]
             )
         )

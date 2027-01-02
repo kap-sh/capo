@@ -31,7 +31,7 @@ class RecoveryPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecoveryPoint:
+def _deserialize_aws_json_1_1(data: dict) -> RecoveryPoint:
     out: RecoveryPoint = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPointId") is not None:
         out["recovery_point_id"] = data["recoveryPointId"]

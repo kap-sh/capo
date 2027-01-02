@@ -30,7 +30,7 @@ class SubmitContainerStateChangeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubmitContainerStateChangeRequest) -> dict:
+def _serialize_aws_json_1_1(value: SubmitContainerStateChangeRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -49,7 +49,9 @@ def serialize_aws_json_1_1(value: SubmitContainerStateChangeRequest) -> dict:
     if "network_bindings" in value:
         import capo_ecs.types.network_bindings
 
-        out["networkBindings"] = capo_ecs.types.network_bindings.serialize_aws_json_1_1(
-            value["network_bindings"]
+        out["networkBindings"] = (
+            capo_ecs.types.network_bindings._serialize_aws_json_1_1(
+                value["network_bindings"]
+            )
         )
     return out

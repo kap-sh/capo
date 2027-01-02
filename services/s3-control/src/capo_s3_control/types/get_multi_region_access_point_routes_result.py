@@ -21,7 +21,7 @@ class GetMultiRegionAccessPointRoutesResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetMultiRegionAccessPointRoutesResult:
+def _deserialize_xml(el: Element) -> GetMultiRegionAccessPointRoutesResult:
     out: GetMultiRegionAccessPointRoutesResult = {}  # type: ignore[typeddict-item]
     child_mrap = el.find("Mrap")
     if child_mrap is not None:
@@ -30,5 +30,5 @@ def deserialize_xml(el: Element) -> GetMultiRegionAccessPointRoutesResult:
     if child_routes is not None:
         import capo_s3_control.types.route_list
 
-        out["routes"] = capo_s3_control.types.route_list.deserialize_xml(child_routes)
+        out["routes"] = capo_s3_control.types.route_list._deserialize_xml(child_routes)
     return out

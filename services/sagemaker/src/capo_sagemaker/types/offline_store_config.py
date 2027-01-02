@@ -27,13 +27,13 @@ class OfflineStoreConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OfflineStoreConfig) -> dict:
+def _serialize_aws_json_1_1(value: OfflineStoreConfig) -> dict:
     out: dict = {}
     if "s3_storage_config" in value:
         import capo_sagemaker.types.s3_storage_config
 
         out["S3StorageConfig"] = (
-            capo_sagemaker.types.s3_storage_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.s3_storage_config._serialize_aws_json_1_1(
                 value["s3_storage_config"]
             )
         )
@@ -43,26 +43,26 @@ def serialize_aws_json_1_1(value: OfflineStoreConfig) -> dict:
         import capo_sagemaker.types.data_catalog_config
 
         out["DataCatalogConfig"] = (
-            capo_sagemaker.types.data_catalog_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.data_catalog_config._serialize_aws_json_1_1(
                 value["data_catalog_config"]
             )
         )
     if "table_format" in value:
         import capo_sagemaker.types.table_format
 
-        out["TableFormat"] = capo_sagemaker.types.table_format.serialize_aws_json_1_1(
+        out["TableFormat"] = capo_sagemaker.types.table_format._serialize_aws_json_1_1(
             value["table_format"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OfflineStoreConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OfflineStoreConfig:
     out: OfflineStoreConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3StorageConfig") is not None:
         import capo_sagemaker.types.s3_storage_config
 
         out["s3_storage_config"] = (
-            capo_sagemaker.types.s3_storage_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.s3_storage_config._deserialize_aws_json_1_1(
                 data["S3StorageConfig"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> OfflineStoreConfig:
         import capo_sagemaker.types.data_catalog_config
 
         out["data_catalog_config"] = (
-            capo_sagemaker.types.data_catalog_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.data_catalog_config._deserialize_aws_json_1_1(
                 data["DataCatalogConfig"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> OfflineStoreConfig:
         import capo_sagemaker.types.table_format
 
         out["table_format"] = (
-            capo_sagemaker.types.table_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.table_format._deserialize_aws_json_1_1(
                 data["TableFormat"]
             )
         )

@@ -19,13 +19,13 @@ class ListVPCEConfigurationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVPCEConfigurationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListVPCEConfigurationsResult:
     out: ListVPCEConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("vpceConfigurations") is not None:
         import capo_device_farm.types.vpce_configurations
 
         out["vpce_configurations"] = (
-            capo_device_farm.types.vpce_configurations.deserialize_aws_json_1_1(
+            capo_device_farm.types.vpce_configurations._deserialize_aws_json_1_1(
                 data["vpceConfigurations"]
             )
         )

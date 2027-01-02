@@ -11,7 +11,7 @@ MetricReferences: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricReferences:
+def _deserialize_json(data: list) -> MetricReferences:
     import capo_application_signals.types.metric_reference
 
     out: MetricReferences = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MetricReferences:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.metric_reference.deserialize_json(item)
+            capo_application_signals.types.metric_reference._deserialize_json(item)
         )
     return out

@@ -14,7 +14,7 @@ class UndetectedSignature(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UndetectedSignature:
+def _deserialize_aws_json_1_1(data: dict) -> UndetectedSignature:
     out: UndetectedSignature = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> UndetectedSignature:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UndetectedSignature:
+def _deserialize_cbor(data: dict) -> UndetectedSignature:
     out: UndetectedSignature = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]

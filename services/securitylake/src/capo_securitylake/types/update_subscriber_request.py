@@ -30,13 +30,15 @@ class UpdateSubscriberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSubscriberRequest) -> dict:
+def _serialize_json(value: UpdateSubscriberRequest) -> dict:
     out: dict = {}
     if "subscriber_identity" in value:
         import capo_securitylake.types.aws_identity
 
-        out["subscriberIdentity"] = capo_securitylake.types.aws_identity.serialize_json(
-            value["subscriber_identity"]
+        out["subscriberIdentity"] = (
+            capo_securitylake.types.aws_identity._serialize_json(
+                value["subscriber_identity"]
+            )
         )
     if "subscriber_name" in value:
         out["subscriberName"] = value["subscriber_name"]
@@ -46,7 +48,7 @@ def serialize_json(value: UpdateSubscriberRequest) -> dict:
         import capo_securitylake.types.log_source_resource_list
 
         out["sources"] = (
-            capo_securitylake.types.log_source_resource_list.serialize_json(
+            capo_securitylake.types.log_source_resource_list._serialize_json(
                 value["sources"]
             )
         )

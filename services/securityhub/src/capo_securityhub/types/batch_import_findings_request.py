@@ -16,13 +16,13 @@ class BatchImportFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchImportFindingsRequest) -> dict:
+def _serialize_json(value: BatchImportFindingsRequest) -> dict:
     out: dict = {}
     if "findings" in value:
         import capo_securityhub.types.batch_import_findings_request_finding_list
 
         out["Findings"] = (
-            capo_securityhub.types.batch_import_findings_request_finding_list.serialize_json(
+            capo_securityhub.types.batch_import_findings_request_finding_list._serialize_json(
                 value["findings"]
             )
         )

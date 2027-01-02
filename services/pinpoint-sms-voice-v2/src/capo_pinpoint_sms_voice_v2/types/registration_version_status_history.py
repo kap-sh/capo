@@ -32,13 +32,13 @@ class RegistrationVersionStatusHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
     out: RegistrationVersionStatusHistory = {}  # type: ignore[typeddict-item]
     if data.get("DraftTimestamp") is not None:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["draft_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["DraftTimestamp"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["submitted_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["SubmittedTimestamp"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["aws_reviewing_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["AwsReviewingTimestamp"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["reviewing_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ReviewingTimestamp"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["requires_authentication_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["RequiresAuthenticationTimestamp"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["approved_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ApprovedTimestamp"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["discarded_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["DiscardedTimestamp"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["denied_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["DeniedTimestamp"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["revoked_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["RevokedTimestamp"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionStatusHistory:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["archived_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ArchivedTimestamp"]
             )
         )

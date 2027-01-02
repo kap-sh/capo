@@ -16,13 +16,13 @@ class AssociateManagedApisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateManagedApisResponse:
+def _deserialize_json(data: dict) -> AssociateManagedApisResponse:
     out: AssociateManagedApisResponse = {}  # type: ignore[typeddict-item]
     if data.get("failedItems") is not None:
         import capo_apiportal.types.failed_managed_api_item_list
 
         out["failed_items"] = (
-            capo_apiportal.types.failed_managed_api_item_list.deserialize_json(
+            capo_apiportal.types.failed_managed_api_item_list._deserialize_json(
                 data["failedItems"]
             )
         )

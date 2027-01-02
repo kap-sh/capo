@@ -11,12 +11,12 @@ ChatSessionSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ChatSessionSummaryList:
+def _deserialize_cbor(data: list) -> ChatSessionSummaryList:
     import capo_assurance.types.chat_session_summary
 
     out: ChatSessionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.chat_session_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.chat_session_summary._deserialize_cbor(item))
     return out

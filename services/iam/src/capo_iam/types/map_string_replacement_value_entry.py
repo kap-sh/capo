@@ -13,7 +13,7 @@ mapStringReplacementValueEntry: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     input_to_serialize: mapStringReplacementValueEntry,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -22,12 +22,12 @@ def serialize_query(
 
     for n, (key, value) in enumerate(input_to_serialize.items(), 1):
         pairs.append((f"{prefix}.entry.{n}.key", str(key)))
-        capo_iam.types.replacement_value_entry.serialize_query(
+        capo_iam.types.replacement_value_entry._serialize_query(
             value, pairs, f"{prefix}.entry.{n}.value"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     input_to_serialize: mapStringReplacementValueEntry,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -36,6 +36,6 @@ def serialize_query_flat(
 
     for n, (key, value) in enumerate(input_to_serialize.items(), 1):
         pairs.append((f"{prefix}.{n}.key", str(key)))
-        capo_iam.types.replacement_value_entry.serialize_query(
+        capo_iam.types.replacement_value_entry._serialize_query(
             value, pairs, f"{prefix}.{n}.value"
         )

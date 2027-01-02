@@ -17,14 +17,14 @@ class TimestreamTimestamp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestreamTimestamp) -> dict:
+def _serialize_json(value: TimestreamTimestamp) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     out["unit"] = value["unit"]
     return out
 
 
-def deserialize_json(data: dict) -> TimestreamTimestamp:
+def _deserialize_json(data: dict) -> TimestreamTimestamp:
     out: TimestreamTimestamp = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

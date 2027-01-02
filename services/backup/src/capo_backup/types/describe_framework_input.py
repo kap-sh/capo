@@ -14,6 +14,6 @@ class DescribeFrameworkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFrameworkInput) -> dict:
+def _serialize_json(value: DescribeFrameworkInput) -> dict:
     out: dict = {}
     return out

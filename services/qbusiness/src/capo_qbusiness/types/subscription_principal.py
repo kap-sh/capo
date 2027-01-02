@@ -28,7 +28,7 @@ SubscriptionPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionPrincipal) -> dict:
+def _serialize_json(value: SubscriptionPrincipal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SubscriptionPrincipal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: SubscriptionPrincipal) -> dict:
         raise SerializationError("SubscriptionPrincipal: no variant present")
 
 
-def deserialize_json(data: dict) -> SubscriptionPrincipal:
+def _deserialize_json(data: dict) -> SubscriptionPrincipal:
     if data.get("user") is not None:
         return {"user": data["user"]}
     elif data.get("group") is not None:

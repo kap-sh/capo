@@ -21,18 +21,18 @@ class RestartBatchJobIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestartBatchJobIdentifier) -> dict:
+def _serialize_json(value: RestartBatchJobIdentifier) -> dict:
     out: dict = {}
     out["executionId"] = value["execution_id"]
     import capo_m2.types.job_step_restart_marker
 
-    out["jobStepRestartMarker"] = capo_m2.types.job_step_restart_marker.serialize_json(
+    out["jobStepRestartMarker"] = capo_m2.types.job_step_restart_marker._serialize_json(
         value["job_step_restart_marker"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RestartBatchJobIdentifier:
+def _deserialize_json(data: dict) -> RestartBatchJobIdentifier:
     out: RestartBatchJobIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RestartBatchJobIdentifier:
         import capo_m2.types.job_step_restart_marker
 
         out["job_step_restart_marker"] = (
-            capo_m2.types.job_step_restart_marker.deserialize_json(
+            capo_m2.types.job_step_restart_marker._deserialize_json(
                 data["jobStepRestartMarker"]
             )
         )

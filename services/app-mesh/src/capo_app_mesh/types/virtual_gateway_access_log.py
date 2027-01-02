@@ -21,7 +21,7 @@ VirtualGatewayAccessLog: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayAccessLog) -> dict:
+def _serialize_json(value: VirtualGatewayAccessLog) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VirtualGatewayAccessLog: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: VirtualGatewayAccessLog) -> dict:
         import capo_app_mesh.types.virtual_gateway_file_access_log
 
         return {
-            "file": capo_app_mesh.types.virtual_gateway_file_access_log.serialize_json(
+            "file": capo_app_mesh.types.virtual_gateway_file_access_log._serialize_json(
                 value["file"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: VirtualGatewayAccessLog) -> dict:
         raise SerializationError("VirtualGatewayAccessLog: no variant present")
 
 
-def deserialize_json(data: dict) -> VirtualGatewayAccessLog:
+def _deserialize_json(data: dict) -> VirtualGatewayAccessLog:
     if data.get("file") is not None:
         import capo_app_mesh.types.virtual_gateway_file_access_log
 
         return {
-            "file": capo_app_mesh.types.virtual_gateway_file_access_log.deserialize_json(
+            "file": capo_app_mesh.types.virtual_gateway_file_access_log._deserialize_json(
                 data["file"]
             )
         }

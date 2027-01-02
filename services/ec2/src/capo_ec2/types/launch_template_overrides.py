@@ -39,14 +39,14 @@ class LaunchTemplateOverrides(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateOverrides, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "spot_price" in value:
@@ -88,7 +88,7 @@ def serialize_ec2_query(
     if "instance_requirements" in value:
         import capo_ec2.types.instance_requirements
 
-        capo_ec2.types.instance_requirements.serialize_ec2_query(
+        capo_ec2.types.instance_requirements._serialize_ec2_query(
             value["instance_requirements"], pairs, f"{key_prefix}InstanceRequirements"
         )
     if "availability_zone_id" in value:
@@ -97,13 +97,13 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> LaunchTemplateOverrides:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateOverrides:
     out: LaunchTemplateOverrides = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_spot_price = el.find("spotPrice")
@@ -126,7 +126,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateOverrides:
         import capo_ec2.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements.deserialize_ec2_query(
+            capo_ec2.types.instance_requirements._deserialize_ec2_query(
                 child_instance_requirements
             )
         )

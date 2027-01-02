@@ -20,6 +20,6 @@ class ListChatResponseConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChatResponseConfigurationsRequest) -> dict:
+def _serialize_json(value: ListChatResponseConfigurationsRequest) -> dict:
     out: dict = {}
     return out

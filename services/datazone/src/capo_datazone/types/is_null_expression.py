@@ -9,13 +9,13 @@ class IsNullExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsNullExpression) -> dict:
+def _serialize_json(value: IsNullExpression) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     return out
 
 
-def deserialize_json(data: dict) -> IsNullExpression:
+def _deserialize_json(data: dict) -> IsNullExpression:
     out: IsNullExpression = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]

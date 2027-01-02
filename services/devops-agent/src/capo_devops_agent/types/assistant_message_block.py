@@ -24,7 +24,7 @@ AssistantMessageBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantMessageBlock:
+def _deserialize_json(data: dict) -> AssistantMessageBlock:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("toolUse") is not None:

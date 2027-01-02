@@ -23,13 +23,13 @@ class CreateUploadRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUploadRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUploadRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     out["name"] = value["name"]
     import capo_device_farm.types.upload_type
 
-    out["type"] = capo_device_farm.types.upload_type.serialize_aws_json_1_1(
+    out["type"] = capo_device_farm.types.upload_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "content_type" in value:

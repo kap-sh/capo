@@ -22,7 +22,7 @@ class UpdatePricingPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePricingPlanInput) -> dict:
+def _serialize_json(value: UpdatePricingPlanInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "name" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: UpdatePricingPlanInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdatePricingPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePricingPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

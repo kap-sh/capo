@@ -21,7 +21,7 @@ class GetIdentityProviderByIdentifierRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIdentityProviderByIdentifierRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetIdentityProviderByIdentifierRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["IdpIdentifier"] = value["idp_identifier"]

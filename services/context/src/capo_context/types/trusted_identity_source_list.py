@@ -11,21 +11,21 @@ TrustedIdentitySourceList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TrustedIdentitySourceList) -> list:
+def _serialize_cbor(value: TrustedIdentitySourceList) -> list:
     import capo_context.types.trusted_identity_source
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.trusted_identity_source.serialize_cbor(item))
+        out.append(capo_context.types.trusted_identity_source._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> TrustedIdentitySourceList:
+def _deserialize_cbor(data: list) -> TrustedIdentitySourceList:
     import capo_context.types.trusted_identity_source
 
     out: TrustedIdentitySourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.trusted_identity_source.deserialize_cbor(item))
+        out.append(capo_context.types.trusted_identity_source._deserialize_cbor(item))
     return out

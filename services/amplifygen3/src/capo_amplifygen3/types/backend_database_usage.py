@@ -16,13 +16,13 @@ class BackendDatabaseUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackendDatabaseUsage:
+def _deserialize_json(data: dict) -> BackendDatabaseUsage:
     out: BackendDatabaseUsage = {}  # type: ignore[typeddict-item]
     if data.get("LastUsedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["last_used_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["LastUsedAt"]
             )
         )

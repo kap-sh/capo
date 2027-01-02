@@ -45,7 +45,7 @@ class RemoteSourceAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoteSourceAction:
+def _deserialize_json(data: dict) -> RemoteSourceAction:
     out: RemoteSourceAction = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionID") is not None:
         out["remote_source_action_id"] = data["remoteSourceActionID"]
@@ -64,11 +64,11 @@ def deserialize_json(data: dict) -> RemoteSourceAction:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: RemoteSourceAction) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteSourceAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

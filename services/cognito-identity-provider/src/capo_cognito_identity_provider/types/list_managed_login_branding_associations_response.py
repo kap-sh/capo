@@ -19,7 +19,7 @@ class ListManagedLoginBrandingAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListManagedLoginBrandingAssociationsResponse:
     out: ListManagedLoginBrandingAssociationsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_cognito_identity_provider.types.managed_login_branding_association_list_type
 
         out["managed_login_branding_associations"] = (
-            capo_cognito_identity_provider.types.managed_login_branding_association_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.managed_login_branding_association_list_type._deserialize_aws_json_1_1(
                 data["ManagedLoginBrandingAssociations"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListManagedLoginBrandingAssociationsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -46,7 +46,7 @@ def redact_sensitive(
         import capo_cognito_identity_provider.types.managed_login_branding_association_list_type
 
         out["managed_login_branding_associations"] = (
-            capo_cognito_identity_provider.types.managed_login_branding_association_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.managed_login_branding_association_list_type._redact_sensitive(
                 value["managed_login_branding_associations"]
             )
         )

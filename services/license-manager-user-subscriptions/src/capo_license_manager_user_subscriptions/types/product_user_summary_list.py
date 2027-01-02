@@ -11,7 +11,7 @@ ProductUserSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProductUserSummaryList:
+def _deserialize_json(data: list) -> ProductUserSummaryList:
     import capo_license_manager_user_subscriptions.types.product_user_summary
 
     out: ProductUserSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProductUserSummaryList:
         if item is None:
             continue
         out.append(
-            capo_license_manager_user_subscriptions.types.product_user_summary.deserialize_json(
+            capo_license_manager_user_subscriptions.types.product_user_summary._deserialize_json(
                 item
             )
         )

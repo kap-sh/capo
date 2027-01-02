@@ -59,7 +59,7 @@ class Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         out["action_type"] = data["actionType"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.aws_api_call_action
 
         out["aws_api_call_action"] = (
-            capo_guardduty.types.aws_api_call_action.deserialize_json(
+            capo_guardduty.types.aws_api_call_action._deserialize_json(
                 data["awsApiCallAction"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.dns_request_action
 
         out["dns_request_action"] = (
-            capo_guardduty.types.dns_request_action.deserialize_json(
+            capo_guardduty.types.dns_request_action._deserialize_json(
                 data["dnsRequestAction"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.network_connection_action
 
         out["network_connection_action"] = (
-            capo_guardduty.types.network_connection_action.deserialize_json(
+            capo_guardduty.types.network_connection_action._deserialize_json(
                 data["networkConnectionAction"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.port_probe_action
 
         out["port_probe_action"] = (
-            capo_guardduty.types.port_probe_action.deserialize_json(
+            capo_guardduty.types.port_probe_action._deserialize_json(
                 data["portProbeAction"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.kubernetes_api_call_action
 
         out["kubernetes_api_call_action"] = (
-            capo_guardduty.types.kubernetes_api_call_action.deserialize_json(
+            capo_guardduty.types.kubernetes_api_call_action._deserialize_json(
                 data["kubernetesApiCallAction"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.kubernetes_permission_checked_details
 
         out["kubernetes_permission_checked_details"] = (
-            capo_guardduty.types.kubernetes_permission_checked_details.deserialize_json(
+            capo_guardduty.types.kubernetes_permission_checked_details._deserialize_json(
                 data["kubernetesPermissionCheckedDetails"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.kubernetes_role_binding_details
 
         out["kubernetes_role_binding_details"] = (
-            capo_guardduty.types.kubernetes_role_binding_details.deserialize_json(
+            capo_guardduty.types.kubernetes_role_binding_details._deserialize_json(
                 data["kubernetesRoleBindingDetails"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.kubernetes_role_details
 
         out["kubernetes_role_details"] = (
-            capo_guardduty.types.kubernetes_role_details.deserialize_json(
+            capo_guardduty.types.kubernetes_role_details._deserialize_json(
                 data["kubernetesRoleDetails"]
             )
         )
@@ -131,20 +131,20 @@ def deserialize_json(data: dict) -> Action:
         import capo_guardduty.types.rds_login_attempt_action
 
         out["rds_login_attempt_action"] = (
-            capo_guardduty.types.rds_login_attempt_action.deserialize_json(
+            capo_guardduty.types.rds_login_attempt_action._deserialize_json(
                 data["rdsLoginAttemptAction"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Action) -> dict[str, Any]:
+def _redact_sensitive(value: Action) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "aws_api_call_action" in value:
         import capo_guardduty.types.aws_api_call_action
 
         out["aws_api_call_action"] = (
-            capo_guardduty.types.aws_api_call_action.redact_sensitive(
+            capo_guardduty.types.aws_api_call_action._redact_sensitive(
                 value["aws_api_call_action"]
             )
         )
@@ -152,7 +152,7 @@ def redact_sensitive(value: Action) -> dict[str, Any]:
         import capo_guardduty.types.network_connection_action
 
         out["network_connection_action"] = (
-            capo_guardduty.types.network_connection_action.redact_sensitive(
+            capo_guardduty.types.network_connection_action._redact_sensitive(
                 value["network_connection_action"]
             )
         )
@@ -160,7 +160,7 @@ def redact_sensitive(value: Action) -> dict[str, Any]:
         import capo_guardduty.types.port_probe_action
 
         out["port_probe_action"] = (
-            capo_guardduty.types.port_probe_action.redact_sensitive(
+            capo_guardduty.types.port_probe_action._redact_sensitive(
                 value["port_probe_action"]
             )
         )
@@ -168,7 +168,7 @@ def redact_sensitive(value: Action) -> dict[str, Any]:
         import capo_guardduty.types.kubernetes_api_call_action
 
         out["kubernetes_api_call_action"] = (
-            capo_guardduty.types.kubernetes_api_call_action.redact_sensitive(
+            capo_guardduty.types.kubernetes_api_call_action._redact_sensitive(
                 value["kubernetes_api_call_action"]
             )
         )
@@ -176,7 +176,7 @@ def redact_sensitive(value: Action) -> dict[str, Any]:
         import capo_guardduty.types.rds_login_attempt_action
 
         out["rds_login_attempt_action"] = (
-            capo_guardduty.types.rds_login_attempt_action.redact_sensitive(
+            capo_guardduty.types.rds_login_attempt_action._redact_sensitive(
                 value["rds_login_attempt_action"]
             )
         )

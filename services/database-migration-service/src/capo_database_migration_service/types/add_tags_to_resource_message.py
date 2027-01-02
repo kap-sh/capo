@@ -17,12 +17,14 @@ class AddTagsToResourceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsToResourceMessage) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsToResourceMessage) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_database_migration_service.types.tag_list
 
-    out["Tags"] = capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
-        value["tags"]
+    out["Tags"] = (
+        capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     )
     return out

@@ -38,7 +38,7 @@ class SyncBlocker(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
+def _deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
     out: SyncBlocker = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codestar_connections.types.blocker_type
 
         out["type"] = (
-            capo_codestar_connections.types.blocker_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.blocker_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codestar_connections.types.blocker_status
 
         out["status"] = (
-            capo_codestar_connections.types.blocker_status.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.blocker_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codestar_connections.types.timestamp
 
         out["created_at"] = (
-            capo_codestar_connections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codestar_connections.types.sync_blocker_context_list
 
         out["contexts"] = (
-            capo_codestar_connections.types.sync_blocker_context_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.sync_blocker_context_list._deserialize_aws_json_1_0(
                 data["Contexts"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_codestar_connections.types.timestamp
 
         out["resolved_at"] = (
-            capo_codestar_connections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.timestamp._deserialize_aws_json_1_0(
                 data["ResolvedAt"]
             )
         )

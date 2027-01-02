@@ -25,13 +25,13 @@ class ListRemoteSourceActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRemoteSourceActionsRequest) -> dict:
+def _serialize_json(value: ListRemoteSourceActionsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_mgn.types.list_remote_source_actions_request_filters
 
         out["filters"] = (
-            capo_mgn.types.list_remote_source_actions_request_filters.serialize_json(
+            capo_mgn.types.list_remote_source_actions_request_filters._serialize_json(
                 value["filters"]
             )
         )

@@ -32,12 +32,12 @@ class SearchScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchScope) -> dict:
+def _serialize_json(value: SearchScope) -> dict:
     out: dict = {}
     import capo_backupsearch.types.resource_type_list
 
     out["BackupResourceTypes"] = (
-        capo_backupsearch.types.resource_type_list.serialize_json(
+        capo_backupsearch.types.resource_type_list._serialize_json(
             value["backup_resource_types"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: SearchScope) -> dict:
         import capo_backupsearch.types.backup_creation_time_filter
 
         out["BackupResourceCreationTime"] = (
-            capo_backupsearch.types.backup_creation_time_filter.serialize_json(
+            capo_backupsearch.types.backup_creation_time_filter._serialize_json(
                 value["backup_resource_creation_time"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: SearchScope) -> dict:
         import capo_backupsearch.types.resource_arn_list
 
         out["SourceResourceArns"] = (
-            capo_backupsearch.types.resource_arn_list.serialize_json(
+            capo_backupsearch.types.resource_arn_list._serialize_json(
                 value["source_resource_arns"]
             )
         )
@@ -61,26 +61,26 @@ def serialize_json(value: SearchScope) -> dict:
         import capo_backupsearch.types.recovery_point_arn_list
 
         out["BackupResourceArns"] = (
-            capo_backupsearch.types.recovery_point_arn_list.serialize_json(
+            capo_backupsearch.types.recovery_point_arn_list._serialize_json(
                 value["backup_resource_arns"]
             )
         )
     if "backup_resource_tags" in value:
         import capo_backupsearch.types.tag_map
 
-        out["BackupResourceTags"] = capo_backupsearch.types.tag_map.serialize_json(
+        out["BackupResourceTags"] = capo_backupsearch.types.tag_map._serialize_json(
             value["backup_resource_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SearchScope:
+def _deserialize_json(data: dict) -> SearchScope:
     out: SearchScope = {}  # type: ignore[typeddict-item]
     if data.get("BackupResourceTypes") is not None:
         import capo_backupsearch.types.resource_type_list
 
         out["backup_resource_types"] = (
-            capo_backupsearch.types.resource_type_list.deserialize_json(
+            capo_backupsearch.types.resource_type_list._deserialize_json(
                 data["BackupResourceTypes"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> SearchScope:
         import capo_backupsearch.types.backup_creation_time_filter
 
         out["backup_resource_creation_time"] = (
-            capo_backupsearch.types.backup_creation_time_filter.deserialize_json(
+            capo_backupsearch.types.backup_creation_time_filter._deserialize_json(
                 data["BackupResourceCreationTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> SearchScope:
         import capo_backupsearch.types.resource_arn_list
 
         out["source_resource_arns"] = (
-            capo_backupsearch.types.resource_arn_list.deserialize_json(
+            capo_backupsearch.types.resource_arn_list._deserialize_json(
                 data["SourceResourceArns"]
             )
         )
@@ -106,14 +106,14 @@ def deserialize_json(data: dict) -> SearchScope:
         import capo_backupsearch.types.recovery_point_arn_list
 
         out["backup_resource_arns"] = (
-            capo_backupsearch.types.recovery_point_arn_list.deserialize_json(
+            capo_backupsearch.types.recovery_point_arn_list._deserialize_json(
                 data["BackupResourceArns"]
             )
         )
     if data.get("BackupResourceTags") is not None:
         import capo_backupsearch.types.tag_map
 
-        out["backup_resource_tags"] = capo_backupsearch.types.tag_map.deserialize_json(
+        out["backup_resource_tags"] = capo_backupsearch.types.tag_map._deserialize_json(
             data["BackupResourceTags"]
         )
     return out

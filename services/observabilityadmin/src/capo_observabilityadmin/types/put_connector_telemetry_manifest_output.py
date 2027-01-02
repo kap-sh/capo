@@ -9,7 +9,7 @@ class PutConnectorTelemetryManifestOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutConnectorTelemetryManifestOutput:
+def _deserialize_json(data: dict) -> PutConnectorTelemetryManifestOutput:
     out: PutConnectorTelemetryManifestOutput = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]

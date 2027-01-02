@@ -16,25 +16,25 @@ class IoTJobAbortConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobAbortConfig) -> dict:
+def _serialize_json(value: IoTJobAbortConfig) -> dict:
     out: dict = {}
     import capo_greengrassv2.types.io_t_job_abort_criteria_list
 
     out["criteriaList"] = (
-        capo_greengrassv2.types.io_t_job_abort_criteria_list.serialize_json(
+        capo_greengrassv2.types.io_t_job_abort_criteria_list._serialize_json(
             value["criteria_list"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> IoTJobAbortConfig:
+def _deserialize_json(data: dict) -> IoTJobAbortConfig:
     out: IoTJobAbortConfig = {}  # type: ignore[typeddict-item]
     if data.get("criteriaList") is not None:
         import capo_greengrassv2.types.io_t_job_abort_criteria_list
 
         out["criteria_list"] = (
-            capo_greengrassv2.types.io_t_job_abort_criteria_list.deserialize_json(
+            capo_greengrassv2.types.io_t_job_abort_criteria_list._deserialize_json(
                 data["criteriaList"]
             )
         )

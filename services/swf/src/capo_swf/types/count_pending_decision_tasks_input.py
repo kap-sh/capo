@@ -17,12 +17,12 @@ class CountPendingDecisionTasksInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CountPendingDecisionTasksInput) -> dict:
+def _serialize_aws_json_1_0(value: CountPendingDecisionTasksInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     import capo_swf.types.task_list
 
-    out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
+    out["taskList"] = capo_swf.types.task_list._serialize_aws_json_1_0(
         value["task_list"]
     )
     return out

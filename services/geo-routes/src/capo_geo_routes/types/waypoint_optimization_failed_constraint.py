@@ -19,13 +19,13 @@ class WaypointOptimizationFailedConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaypointOptimizationFailedConstraint:
+def _deserialize_json(data: dict) -> WaypointOptimizationFailedConstraint:
     out: WaypointOptimizationFailedConstraint = {}  # type: ignore[typeddict-item]
     if data.get("Constraint") is not None:
         import capo_geo_routes.types.waypoint_optimization_constraint
 
         out["constraint"] = (
-            capo_geo_routes.types.waypoint_optimization_constraint.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_constraint._deserialize_json(
                 data["Constraint"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> WaypointOptimizationFailedConstraint:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationFailedConstraint) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationFailedConstraint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "constraint" in value:
         out["constraint"] = "*** Sensitive Data Redacted ***"

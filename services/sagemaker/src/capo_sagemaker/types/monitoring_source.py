@@ -30,7 +30,7 @@ MonitoringSource: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringSource) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MonitoringSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: MonitoringSource) -> dict:
         import capo_sagemaker.types.sage_maker_endpoint_source
 
         return {
-            "SageMakerEndpoint": capo_sagemaker.types.sage_maker_endpoint_source.serialize_aws_json_1_1(
+            "SageMakerEndpoint": capo_sagemaker.types.sage_maker_endpoint_source._serialize_aws_json_1_1(
                 value["SageMakerEndpoint"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: MonitoringSource) -> dict:
         import capo_sagemaker.types.bedrock_model_source
 
         return {
-            "BedrockModel": capo_sagemaker.types.bedrock_model_source.serialize_aws_json_1_1(
+            "BedrockModel": capo_sagemaker.types.bedrock_model_source._serialize_aws_json_1_1(
                 value["BedrockModel"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_aws_json_1_1(value: MonitoringSource) -> dict:
         raise SerializationError("MonitoringSource: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringSource:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringSource:
     if data.get("SageMakerEndpoint") is not None:
         import capo_sagemaker.types.sage_maker_endpoint_source
 
         return {
-            "SageMakerEndpoint": capo_sagemaker.types.sage_maker_endpoint_source.deserialize_aws_json_1_1(
+            "SageMakerEndpoint": capo_sagemaker.types.sage_maker_endpoint_source._deserialize_aws_json_1_1(
                 data["SageMakerEndpoint"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringSource:
         import capo_sagemaker.types.bedrock_model_source
 
         return {
-            "BedrockModel": capo_sagemaker.types.bedrock_model_source.deserialize_aws_json_1_1(
+            "BedrockModel": capo_sagemaker.types.bedrock_model_source._deserialize_aws_json_1_1(
                 data["BedrockModel"]
             )
         }

@@ -21,13 +21,13 @@ class FeatureActivations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureActivations) -> dict:
+def _serialize_json(value: FeatureActivations) -> dict:
     out: dict = {}
     if "input_prepare_schedule_actions" in value:
         import capo_medialive.types.feature_activations_input_prepare_schedule_actions
 
         out["inputPrepareScheduleActions"] = (
-            capo_medialive.types.feature_activations_input_prepare_schedule_actions.serialize_json(
+            capo_medialive.types.feature_activations_input_prepare_schedule_actions._serialize_json(
                 value["input_prepare_schedule_actions"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: FeatureActivations) -> dict:
         import capo_medialive.types.feature_activations_output_static_image_overlay_schedule_actions
 
         out["outputStaticImageOverlayScheduleActions"] = (
-            capo_medialive.types.feature_activations_output_static_image_overlay_schedule_actions.serialize_json(
+            capo_medialive.types.feature_activations_output_static_image_overlay_schedule_actions._serialize_json(
                 value["output_static_image_overlay_schedule_actions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FeatureActivations:
+def _deserialize_json(data: dict) -> FeatureActivations:
     out: FeatureActivations = {}  # type: ignore[typeddict-item]
     if data.get("inputPrepareScheduleActions") is not None:
         import capo_medialive.types.feature_activations_input_prepare_schedule_actions
 
         out["input_prepare_schedule_actions"] = (
-            capo_medialive.types.feature_activations_input_prepare_schedule_actions.deserialize_json(
+            capo_medialive.types.feature_activations_input_prepare_schedule_actions._deserialize_json(
                 data["inputPrepareScheduleActions"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FeatureActivations:
         import capo_medialive.types.feature_activations_output_static_image_overlay_schedule_actions
 
         out["output_static_image_overlay_schedule_actions"] = (
-            capo_medialive.types.feature_activations_output_static_image_overlay_schedule_actions.deserialize_json(
+            capo_medialive.types.feature_activations_output_static_image_overlay_schedule_actions._deserialize_json(
                 data["outputStaticImageOverlayScheduleActions"]
             )
         )

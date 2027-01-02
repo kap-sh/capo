@@ -19,7 +19,7 @@ class BinaryColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BinaryColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: BinaryColumnStatisticsData) -> dict:
     out: dict = {}
     out["MaximumLength"] = value.get("maximum_length", 0)
     out["AverageLength"] = (
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: BinaryColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BinaryColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> BinaryColumnStatisticsData:
     out: BinaryColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("MaximumLength") is not None:
         out["maximum_length"] = data["MaximumLength"]

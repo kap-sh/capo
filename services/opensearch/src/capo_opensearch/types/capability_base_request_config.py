@@ -21,7 +21,7 @@ CapabilityBaseRequestConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityBaseRequestConfig) -> dict:
+def _serialize_json(value: CapabilityBaseRequestConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CapabilityBaseRequestConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: CapabilityBaseRequestConfig) -> dict:
         import capo_opensearch.types.ai_config
 
         return {
-            "aiConfig": capo_opensearch.types.ai_config.serialize_json(
+            "aiConfig": capo_opensearch.types.ai_config._serialize_json(
                 value["aiConfig"]
             )
         }

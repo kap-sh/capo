@@ -14,10 +14,10 @@ class ListTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsResponse:
+def _deserialize_json(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_lambda.types.tags
 
-        out["tags"] = capo_lambda.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_lambda.types.tags._deserialize_json(data["Tags"])
     return out

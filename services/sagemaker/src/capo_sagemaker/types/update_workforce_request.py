@@ -32,7 +32,7 @@ class UpdateWorkforceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkforceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWorkforceRequest) -> dict:
     out: dict = {}
     if "workforce_name" in value:
         out["WorkforceName"] = value["workforce_name"]
@@ -40,21 +40,21 @@ def serialize_aws_json_1_1(value: UpdateWorkforceRequest) -> dict:
         import capo_sagemaker.types.source_ip_config
 
         out["SourceIpConfig"] = (
-            capo_sagemaker.types.source_ip_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.source_ip_config._serialize_aws_json_1_1(
                 value["source_ip_config"]
             )
         )
     if "oidc_config" in value:
         import capo_sagemaker.types.oidc_config
 
-        out["OidcConfig"] = capo_sagemaker.types.oidc_config.serialize_aws_json_1_1(
+        out["OidcConfig"] = capo_sagemaker.types.oidc_config._serialize_aws_json_1_1(
             value["oidc_config"]
         )
     if "workforce_vpc_config" in value:
         import capo_sagemaker.types.workforce_vpc_config_request
 
         out["WorkforceVpcConfig"] = (
-            capo_sagemaker.types.workforce_vpc_config_request.serialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_vpc_config_request._serialize_aws_json_1_1(
                 value["workforce_vpc_config"]
             )
         )
@@ -62,19 +62,19 @@ def serialize_aws_json_1_1(value: UpdateWorkforceRequest) -> dict:
         import capo_sagemaker.types.workforce_ip_address_type
 
         out["IpAddressType"] = (
-            capo_sagemaker.types.workforce_ip_address_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateWorkforceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWorkforceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oidc_config" in value:
         import capo_sagemaker.types.oidc_config
 
-        out["oidc_config"] = capo_sagemaker.types.oidc_config.redact_sensitive(
+        out["oidc_config"] = capo_sagemaker.types.oidc_config._redact_sensitive(
             value["oidc_config"]
         )
     return out

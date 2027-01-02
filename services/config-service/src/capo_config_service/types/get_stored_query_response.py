@@ -14,13 +14,13 @@ class GetStoredQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetStoredQueryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetStoredQueryResponse:
     out: GetStoredQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("StoredQuery") is not None:
         import capo_config_service.types.stored_query
 
         out["stored_query"] = (
-            capo_config_service.types.stored_query.deserialize_aws_json_1_1(
+            capo_config_service.types.stored_query._deserialize_aws_json_1_1(
                 data["StoredQuery"]
             )
         )

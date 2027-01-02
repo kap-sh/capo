@@ -36,50 +36,50 @@ class StorageLensGroupAndOperator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensGroupAndOperator, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "match_any_prefix" in value:
         import capo_s3_control.types.match_any_prefix
 
-        capo_s3_control.types.match_any_prefix.serialize_xml(
+        capo_s3_control.types.match_any_prefix._serialize_xml(
             value["match_any_prefix"], el, "MatchAnyPrefix"
         )
     if "match_any_suffix" in value:
         import capo_s3_control.types.match_any_suffix
 
-        capo_s3_control.types.match_any_suffix.serialize_xml(
+        capo_s3_control.types.match_any_suffix._serialize_xml(
             value["match_any_suffix"], el, "MatchAnySuffix"
         )
     if "match_any_tag" in value:
         import capo_s3_control.types.match_any_tag
 
-        capo_s3_control.types.match_any_tag.serialize_xml(
+        capo_s3_control.types.match_any_tag._serialize_xml(
             value["match_any_tag"], el, "MatchAnyTag"
         )
     if "match_object_age" in value:
         import capo_s3_control.types.match_object_age
 
-        capo_s3_control.types.match_object_age.serialize_xml(
+        capo_s3_control.types.match_object_age._serialize_xml(
             value["match_object_age"], el, "MatchObjectAge"
         )
     if "match_object_size" in value:
         import capo_s3_control.types.match_object_size
 
-        capo_s3_control.types.match_object_size.serialize_xml(
+        capo_s3_control.types.match_object_size._serialize_xml(
             value["match_object_size"], el, "MatchObjectSize"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensGroupAndOperator:
+def _deserialize_xml(el: Element) -> StorageLensGroupAndOperator:
     out: StorageLensGroupAndOperator = {}  # type: ignore[typeddict-item]
     child_match_any_prefix = el.find("MatchAnyPrefix")
     if child_match_any_prefix is not None:
         import capo_s3_control.types.match_any_prefix
 
         out["match_any_prefix"] = (
-            capo_s3_control.types.match_any_prefix.deserialize_xml(
+            capo_s3_control.types.match_any_prefix._deserialize_xml(
                 child_match_any_prefix
             )
         )
@@ -88,7 +88,7 @@ def deserialize_xml(el: Element) -> StorageLensGroupAndOperator:
         import capo_s3_control.types.match_any_suffix
 
         out["match_any_suffix"] = (
-            capo_s3_control.types.match_any_suffix.deserialize_xml(
+            capo_s3_control.types.match_any_suffix._deserialize_xml(
                 child_match_any_suffix
             )
         )
@@ -96,7 +96,7 @@ def deserialize_xml(el: Element) -> StorageLensGroupAndOperator:
     if child_match_any_tag is not None:
         import capo_s3_control.types.match_any_tag
 
-        out["match_any_tag"] = capo_s3_control.types.match_any_tag.deserialize_xml(
+        out["match_any_tag"] = capo_s3_control.types.match_any_tag._deserialize_xml(
             child_match_any_tag
         )
     child_match_object_age = el.find("MatchObjectAge")
@@ -104,7 +104,7 @@ def deserialize_xml(el: Element) -> StorageLensGroupAndOperator:
         import capo_s3_control.types.match_object_age
 
         out["match_object_age"] = (
-            capo_s3_control.types.match_object_age.deserialize_xml(
+            capo_s3_control.types.match_object_age._deserialize_xml(
                 child_match_object_age
             )
         )
@@ -113,7 +113,7 @@ def deserialize_xml(el: Element) -> StorageLensGroupAndOperator:
         import capo_s3_control.types.match_object_size
 
         out["match_object_size"] = (
-            capo_s3_control.types.match_object_size.deserialize_xml(
+            capo_s3_control.types.match_object_size._deserialize_xml(
                 child_match_object_size
             )
         )

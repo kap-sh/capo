@@ -231,7 +231,7 @@ class AsyncEventBridgeV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -329,7 +329,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventBus")
         )
         input_: capo_eventbridgev2.types.create_event_bus_request.CreateEventBusRequest = {
@@ -415,7 +415,7 @@ class AsyncEventBridgeV2Client:
             import capo_eventbridgev2.types.create_event_source_request
 
             return (
-                capo_eventbridgev2.types.create_event_source_request.redact_sensitive(
+                capo_eventbridgev2.types.create_event_source_request._redact_sensitive(
                     input_
                 )
             )
@@ -426,12 +426,12 @@ class AsyncEventBridgeV2Client:
             import capo_eventbridgev2.types.create_event_source_response
 
             return (
-                capo_eventbridgev2.types.create_event_source_response.redact_sensitive(
+                capo_eventbridgev2.types.create_event_source_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEventSource",
@@ -557,11 +557,11 @@ class AsyncEventBridgeV2Client:
         ) -> dict[str, Any]:
             import capo_eventbridgev2.types.create_subscriber_request
 
-            return capo_eventbridgev2.types.create_subscriber_request.redact_sensitive(
+            return capo_eventbridgev2.types.create_subscriber_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSubscriber", redact_input=_redact_input),
         )
@@ -644,7 +644,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventBus")
         )
         input_: capo_eventbridgev2.types.delete_event_bus_request.DeleteEventBusRequest = {
@@ -696,7 +696,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSource")
         )
         input_: capo_eventbridgev2.types.delete_event_source_request.DeleteEventSourceRequest = {
@@ -754,7 +754,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_eventbridgev2.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -809,7 +809,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscriber")
         )
         input_: capo_eventbridgev2.types.delete_subscriber_request.DeleteSubscriberRequest = {
@@ -861,7 +861,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventBus")
         )
         input_: capo_eventbridgev2.types.describe_event_bus_request.DescribeEventBusRequest = {
@@ -1034,11 +1034,11 @@ class AsyncEventBridgeV2Client:
         ) -> dict[str, Any]:
             import capo_eventbridgev2.types.describe_event_source_response
 
-            return capo_eventbridgev2.types.describe_event_source_response.redact_sensitive(
+            return capo_eventbridgev2.types.describe_event_source_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEventSource", redact_output=_redact_output),
         )
@@ -1095,12 +1095,12 @@ class AsyncEventBridgeV2Client:
             import capo_eventbridgev2.types.describe_subscriber_response
 
             return (
-                capo_eventbridgev2.types.describe_subscriber_response.redact_sensitive(
+                capo_eventbridgev2.types.describe_subscriber_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSubscriber", redact_output=_redact_output),
         )
@@ -1213,7 +1213,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_eventbridgev2.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1274,7 +1274,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventBuses")
         )
         input_: capo_eventbridgev2.types.list_event_buses_request.ListEventBusesRequest = {}
@@ -1372,7 +1372,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventSources")
         )
         input_: capo_eventbridgev2.types.list_event_sources_request.ListEventSourcesRequest = {}
@@ -1462,7 +1462,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcePolicies")
         )
         input_: capo_eventbridgev2.types.list_resource_policies_request.ListResourcePoliciesRequest = {
@@ -1550,7 +1550,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscribers")
         )
         input_: capo_eventbridgev2.types.list_subscribers_request.ListSubscribersRequest = {}
@@ -1636,7 +1636,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_eventbridgev2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1698,9 +1698,9 @@ class AsyncEventBridgeV2Client:
         ) -> dict[str, Any]:
             import capo_eventbridgev2.types.put_events_request
 
-            return capo_eventbridgev2.types.put_events_request.redact_sensitive(input_)
+            return capo_eventbridgev2.types.put_events_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvents", redact_input=_redact_input)
         )
         input_: capo_eventbridgev2.types.put_events_request.PutEventsRequest = {
@@ -1770,11 +1770,11 @@ class AsyncEventBridgeV2Client:
         ) -> dict[str, Any]:
             import capo_eventbridgev2.types.put_raw_events_request
 
-            return capo_eventbridgev2.types.put_raw_events_request.redact_sensitive(
+            return capo_eventbridgev2.types.put_raw_events_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutRawEvents", redact_input=_redact_input),
         )
@@ -1842,7 +1842,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_eventbridgev2.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1899,7 +1899,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeResource")
         )
         input_: capo_eventbridgev2.types.revoke_resource_request.RevokeResourceRequest = {
@@ -1966,11 +1966,11 @@ class AsyncEventBridgeV2Client:
         ) -> dict[str, Any]:
             import capo_eventbridgev2.types.rotate_webhook_credentials_request
 
-            return capo_eventbridgev2.types.rotate_webhook_credentials_request.redact_sensitive(
+            return capo_eventbridgev2.types.rotate_webhook_credentials_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RotateWebhookCredentials", redact_input=_redact_input),
         )
@@ -2031,7 +2031,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_eventbridgev2.types.tag_resource_request.TagResourceRequest = {
@@ -2086,7 +2086,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_eventbridgev2.types.untag_resource_request.UntagResourceRequest = {
@@ -2151,7 +2151,7 @@ class AsyncEventBridgeV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventBus")
         )
         input_: capo_eventbridgev2.types.update_event_bus_request.UpdateEventBusRequest = {
@@ -2224,12 +2224,12 @@ class AsyncEventBridgeV2Client:
             import capo_eventbridgev2.types.update_event_source_request
 
             return (
-                capo_eventbridgev2.types.update_event_source_request.redact_sensitive(
+                capo_eventbridgev2.types.update_event_source_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEventSource", redact_input=_redact_input),
         )
@@ -2332,11 +2332,11 @@ class AsyncEventBridgeV2Client:
         ) -> dict[str, Any]:
             import capo_eventbridgev2.types.update_subscriber_request
 
-            return capo_eventbridgev2.types.update_subscriber_request.redact_sensitive(
+            return capo_eventbridgev2.types.update_subscriber_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSubscriber", redact_input=_redact_input),
         )

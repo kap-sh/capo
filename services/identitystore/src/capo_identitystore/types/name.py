@@ -36,7 +36,7 @@ class Name(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Name) -> dict:
+def _serialize_aws_json_1_1(value: Name) -> dict:
     out: dict = {}
     if "formatted" in value:
         out["Formatted"] = value["formatted"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: Name) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Name:
+def _deserialize_aws_json_1_1(data: dict) -> Name:
     out: Name = {}  # type: ignore[typeddict-item]
     if data.get("Formatted") is not None:
         out["formatted"] = data["Formatted"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Name:
     return out
 
 
-def redact_sensitive(value: Name) -> dict[str, Any]:
+def _redact_sensitive(value: Name) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "formatted" in value:
         out["formatted"] = "*** Sensitive Data Redacted ***"

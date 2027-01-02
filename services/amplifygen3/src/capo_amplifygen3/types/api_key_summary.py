@@ -23,7 +23,7 @@ class ApiKeySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiKeySummary:
+def _deserialize_json(data: dict) -> ApiKeySummary:
     out: ApiKeySummary = {}  # type: ignore[typeddict-item]
     if data.get("ApiKeyId") is not None:
         out["api_key_id"] = data["ApiKeyId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ApiKeySummary:
     if data.get("Status") is not None:
         import capo_amplifygen3.types.api_key_status
 
-        out["status"] = capo_amplifygen3.types.api_key_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.api_key_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ApiKeySummary:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ApiKeySummary:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

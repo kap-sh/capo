@@ -16,11 +16,11 @@ class GetAccessPointScopeResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccessPointScopeResult:
+def _deserialize_xml(el: Element) -> GetAccessPointScopeResult:
     out: GetAccessPointScopeResult = {}  # type: ignore[typeddict-item]
     child_scope = el.find("Scope")
     if child_scope is not None:
         import capo_s3_control.types.scope
 
-        out["scope"] = capo_s3_control.types.scope.deserialize_xml(child_scope)
+        out["scope"] = capo_s3_control.types.scope._deserialize_xml(child_scope)
     return out

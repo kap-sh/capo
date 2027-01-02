@@ -22,7 +22,7 @@ class CreateOneTimeCheckoutSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOneTimeCheckoutSessionResponse:
+def _deserialize_json(data: dict) -> CreateOneTimeCheckoutSessionResponse:
     out: CreateOneTimeCheckoutSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("checkoutUrl") is not None:
         out["checkout_url"] = data["checkoutUrl"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CreateOneTimeCheckoutSessionResponse:
     if data.get("expiresAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["expires_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["expiresAt"]
         )
     else:

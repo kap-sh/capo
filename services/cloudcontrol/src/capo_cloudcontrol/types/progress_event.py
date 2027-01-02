@@ -48,7 +48,7 @@ class ProgressEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
+def _deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
     out: ProgressEvent = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
     if data.get("EventTime") is not None:
         import capo_cloudcontrol.types.timestamp
 
-        out["event_time"] = capo_cloudcontrol.types.timestamp.deserialize_aws_json_1_0(
+        out["event_time"] = capo_cloudcontrol.types.timestamp._deserialize_aws_json_1_0(
             data["EventTime"]
         )
     if data.get("ResourceModel") is not None:
@@ -77,13 +77,15 @@ def deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
     if data.get("RetryAfter") is not None:
         import capo_cloudcontrol.types.timestamp
 
-        out["retry_after"] = capo_cloudcontrol.types.timestamp.deserialize_aws_json_1_0(
-            data["RetryAfter"]
+        out["retry_after"] = (
+            capo_cloudcontrol.types.timestamp._deserialize_aws_json_1_0(
+                data["RetryAfter"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: ProgressEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ProgressEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_model" in value:
         out["resource_model"] = "*** Sensitive Data Redacted ***"

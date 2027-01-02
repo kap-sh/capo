@@ -11,12 +11,12 @@ RecommendationSteps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationSteps:
+def _deserialize_json(data: list) -> RecommendationSteps:
     import capo_securityhub.types.recommendation_step
 
     out: RecommendationSteps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.recommendation_step.deserialize_json(item))
+        out.append(capo_securityhub.types.recommendation_step._deserialize_json(item))
     return out

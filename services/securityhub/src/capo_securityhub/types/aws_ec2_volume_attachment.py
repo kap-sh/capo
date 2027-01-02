@@ -21,7 +21,7 @@ class AwsEc2VolumeAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VolumeAttachment) -> dict:
+def _serialize_json(value: AwsEc2VolumeAttachment) -> dict:
     out: dict = {}
     if "attach_time" in value:
         out["AttachTime"] = value["attach_time"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsEc2VolumeAttachment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VolumeAttachment:
+def _deserialize_json(data: dict) -> AwsEc2VolumeAttachment:
     out: AwsEc2VolumeAttachment = {}  # type: ignore[typeddict-item]
     if data.get("AttachTime") is not None:
         out["attach_time"] = data["AttachTime"]

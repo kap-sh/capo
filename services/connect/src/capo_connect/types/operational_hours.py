@@ -11,12 +11,12 @@ OperationalHours: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OperationalHours:
+def _deserialize_json(data: list) -> OperationalHours:
     import capo_connect.types.operational_hour
 
     out: OperationalHours = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.operational_hour.deserialize_json(item))
+        out.append(capo_connect.types.operational_hour._deserialize_json(item))
     return out

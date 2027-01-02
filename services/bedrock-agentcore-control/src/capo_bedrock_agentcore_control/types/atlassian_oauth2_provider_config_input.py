@@ -27,7 +27,7 @@ class AtlassianOauth2ProviderConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AtlassianOauth2ProviderConfigInput) -> dict:
+def _serialize_json(value: AtlassianOauth2ProviderConfigInput) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["clientSecret"] = value.get("client_secret", "")
@@ -35,7 +35,7 @@ def serialize_json(value: AtlassianOauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["clientSecretConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["client_secret_config"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_json(value: AtlassianOauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["clientSecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["client_secret_source"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AtlassianOauth2ProviderConfigInput) -> dict[str, Any]:
+def _redact_sensitive(value: AtlassianOauth2ProviderConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

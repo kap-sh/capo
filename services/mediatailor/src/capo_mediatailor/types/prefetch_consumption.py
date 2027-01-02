@@ -21,44 +21,44 @@ class PrefetchConsumption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrefetchConsumption) -> dict:
+def _serialize_json(value: PrefetchConsumption) -> dict:
     out: dict = {}
     if "avail_matching_criteria" in value:
         import capo_mediatailor.types.__list_of_avail_matching_criteria
 
         out["AvailMatchingCriteria"] = (
-            capo_mediatailor.types.__list_of_avail_matching_criteria.serialize_json(
+            capo_mediatailor.types.__list_of_avail_matching_criteria._serialize_json(
                 value["avail_matching_criteria"]
             )
         )
     import capo_mediatailor.types.__timestamp_unix
 
-    out["EndTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
+    out["EndTime"] = capo_mediatailor.types.__timestamp_unix._serialize_json(
         value["end_time"]
     )
     if "start_time" in value:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["StartTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
+        out["StartTime"] = capo_mediatailor.types.__timestamp_unix._serialize_json(
             value["start_time"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrefetchConsumption:
+def _deserialize_json(data: dict) -> PrefetchConsumption:
     out: PrefetchConsumption = {}  # type: ignore[typeddict-item]
     if data.get("AvailMatchingCriteria") is not None:
         import capo_mediatailor.types.__list_of_avail_matching_criteria
 
         out["avail_matching_criteria"] = (
-            capo_mediatailor.types.__list_of_avail_matching_criteria.deserialize_json(
+            capo_mediatailor.types.__list_of_avail_matching_criteria._deserialize_json(
                 data["AvailMatchingCriteria"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["end_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
+        out["end_time"] = capo_mediatailor.types.__timestamp_unix._deserialize_json(
             data["EndTime"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> PrefetchConsumption:
     if data.get("StartTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["start_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
+        out["start_time"] = capo_mediatailor.types.__timestamp_unix._deserialize_json(
             data["StartTime"]
         )
     return out

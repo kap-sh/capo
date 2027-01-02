@@ -16,20 +16,20 @@ class TriggerCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TriggerCondition) -> dict:
+def _serialize_aws_json_1_0(value: TriggerCondition) -> dict:
     out: dict = {}
     out["associatedAlarmName"] = value["associated_alarm_name"]
     import capo_arc_region_switch.types.alarm_condition
 
     out["condition"] = (
-        capo_arc_region_switch.types.alarm_condition.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.alarm_condition._serialize_aws_json_1_0(
             value["condition"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TriggerCondition:
+def _deserialize_aws_json_1_0(data: dict) -> TriggerCondition:
     out: TriggerCondition = {}  # type: ignore[typeddict-item]
     if data.get("associatedAlarmName") is not None:
         out["associated_alarm_name"] = data["associatedAlarmName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> TriggerCondition:
         import capo_arc_region_switch.types.alarm_condition
 
         out["condition"] = (
-            capo_arc_region_switch.types.alarm_condition.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.alarm_condition._deserialize_aws_json_1_0(
                 data["condition"]
             )
         )
@@ -53,18 +53,18 @@ def deserialize_aws_json_1_0(data: dict) -> TriggerCondition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TriggerCondition) -> dict:
+def _serialize_cbor(value: TriggerCondition) -> dict:
     out: dict = {}
     out["associatedAlarmName"] = value["associated_alarm_name"]
     import capo_arc_region_switch.types.alarm_condition
 
-    out["condition"] = capo_arc_region_switch.types.alarm_condition.serialize_cbor(
+    out["condition"] = capo_arc_region_switch.types.alarm_condition._serialize_cbor(
         value["condition"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> TriggerCondition:
+def _deserialize_cbor(data: dict) -> TriggerCondition:
     out: TriggerCondition = {}  # type: ignore[typeddict-item]
     if data.get("associatedAlarmName") is not None:
         out["associated_alarm_name"] = data["associatedAlarmName"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> TriggerCondition:
         import capo_arc_region_switch.types.alarm_condition
 
         out["condition"] = (
-            capo_arc_region_switch.types.alarm_condition.deserialize_cbor(
+            capo_arc_region_switch.types.alarm_condition._deserialize_cbor(
                 data["condition"]
             )
         )

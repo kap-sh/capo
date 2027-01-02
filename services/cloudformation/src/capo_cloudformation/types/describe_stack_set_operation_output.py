@@ -18,14 +18,14 @@ class DescribeStackSetOperationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStackSetOperationOutput:
+def _deserialize_query(el: Element) -> DescribeStackSetOperationOutput:
     out: DescribeStackSetOperationOutput = {}  # type: ignore[typeddict-item]
     child_stack_set_operation = el.find("StackSetOperation")
     if child_stack_set_operation is not None:
         import capo_cloudformation.types.stack_set_operation
 
         out["stack_set_operation"] = (
-            capo_cloudformation.types.stack_set_operation.deserialize_query(
+            capo_cloudformation.types.stack_set_operation._deserialize_query(
                 child_stack_set_operation
             )
         )

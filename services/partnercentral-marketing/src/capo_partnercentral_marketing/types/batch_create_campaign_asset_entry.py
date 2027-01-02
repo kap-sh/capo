@@ -16,7 +16,7 @@ class BatchCreateCampaignAssetEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateCampaignAssetEntry) -> dict:
+def _serialize_cbor(value: BatchCreateCampaignAssetEntry) -> dict:
     out: dict = {}
     out["SourceAssetTemplateIdentifier"] = value["source_asset_template_identifier"]
     return out

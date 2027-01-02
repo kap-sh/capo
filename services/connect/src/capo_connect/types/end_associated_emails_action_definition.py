@@ -8,11 +8,11 @@ class EndAssociatedEmailsActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndAssociatedEmailsActionDefinition) -> dict:
+def _serialize_json(value: EndAssociatedEmailsActionDefinition) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> EndAssociatedEmailsActionDefinition:
+def _deserialize_json(data: dict) -> EndAssociatedEmailsActionDefinition:
     out: EndAssociatedEmailsActionDefinition = {}  # type: ignore[typeddict-item]
     return out

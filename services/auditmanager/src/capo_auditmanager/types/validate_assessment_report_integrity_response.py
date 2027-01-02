@@ -26,7 +26,7 @@ class ValidateAssessmentReportIntegrityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidateAssessmentReportIntegrityResponse:
+def _deserialize_json(data: dict) -> ValidateAssessmentReportIntegrityResponse:
     out: ValidateAssessmentReportIntegrityResponse = {}  # type: ignore[typeddict-item]
     if data.get("signatureValid") is not None:
         out["signature_valid"] = data["signatureValid"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ValidateAssessmentReportIntegrityResponse:
         import capo_auditmanager.types.validation_errors
 
         out["validation_errors"] = (
-            capo_auditmanager.types.validation_errors.deserialize_json(
+            capo_auditmanager.types.validation_errors._deserialize_json(
                 data["validationErrors"]
             )
         )

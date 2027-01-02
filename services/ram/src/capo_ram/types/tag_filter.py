@@ -17,14 +17,14 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilter) -> dict:
+def _serialize_json(value: TagFilter) -> dict:
     out: dict = {}
     if "tag_key" in value:
         out["tagKey"] = value["tag_key"]
     if "tag_values" in value:
         import capo_ram.types.tag_value_list
 
-        out["tagValues"] = capo_ram.types.tag_value_list.serialize_json(
+        out["tagValues"] = capo_ram.types.tag_value_list._serialize_json(
             value["tag_values"]
         )
     return out

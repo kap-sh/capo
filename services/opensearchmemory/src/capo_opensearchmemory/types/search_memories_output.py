@@ -21,13 +21,13 @@ class SearchMemoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SearchMemoriesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> SearchMemoriesOutput:
     out: SearchMemoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("memories") is not None:
         import capo_opensearchmemory.types.memory_search_summary_list
 
         out["memories"] = (
-            capo_opensearchmemory.types.memory_search_summary_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_search_summary_list._deserialize_aws_json_1_0(
                 data["memories"]
             )
         )
@@ -38,13 +38,13 @@ def deserialize_aws_json_1_0(data: dict) -> SearchMemoriesOutput:
     return out
 
 
-def redact_sensitive(value: SearchMemoriesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchMemoriesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memories" in value:
         import capo_opensearchmemory.types.memory_search_summary_list
 
         out["memories"] = (
-            capo_opensearchmemory.types.memory_search_summary_list.redact_sensitive(
+            capo_opensearchmemory.types.memory_search_summary_list._redact_sensitive(
                 value["memories"]
             )
         )

@@ -25,12 +25,12 @@ class BatchWriteItemInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchWriteItemInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchWriteItemInput) -> dict:
     out: dict = {}
     import capo_dynamodb.types.batch_write_item_request_map
 
     out["RequestItems"] = (
-        capo_dynamodb.types.batch_write_item_request_map.serialize_aws_json_1_0(
+        capo_dynamodb.types.batch_write_item_request_map._serialize_aws_json_1_0(
             value["request_items"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: BatchWriteItemInput) -> dict:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: BatchWriteItemInput) -> dict:
         import capo_dynamodb.types.return_item_collection_metrics
 
         out["ReturnItemCollectionMetrics"] = (
-            capo_dynamodb.types.return_item_collection_metrics.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_item_collection_metrics._serialize_aws_json_1_0(
                 value["return_item_collection_metrics"]
             )
         )

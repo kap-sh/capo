@@ -36,21 +36,21 @@ class PutComplianceInquiryFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutComplianceInquiryFeedbackRequest) -> dict:
+def _serialize_json(value: PutComplianceInquiryFeedbackRequest) -> dict:
     out: dict = {}
     out["complianceInquiryId"] = value["compliance_inquiry_id"]
     if "query_identifier" in value:
         out["queryIdentifier"] = value["query_identifier"]
     import capo_artifact.types.feedback_rating
 
-    out["rating"] = capo_artifact.types.feedback_rating.serialize_json(value["rating"])
+    out["rating"] = capo_artifact.types.feedback_rating._serialize_json(value["rating"])
     if "response_revision_id" in value:
         out["responseRevisionId"] = value["response_revision_id"]
     if "reason_codes" in value:
         import capo_artifact.types.feedback_reason_code_list
 
         out["reasonCodes"] = (
-            capo_artifact.types.feedback_reason_code_list.serialize_json(
+            capo_artifact.types.feedback_reason_code_list._serialize_json(
                 value["reason_codes"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: PutComplianceInquiryFeedbackRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutComplianceInquiryFeedbackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutComplianceInquiryFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         out["comment"] = "*** Sensitive Data Redacted ***"

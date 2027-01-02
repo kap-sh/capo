@@ -37,13 +37,13 @@ class CreateStorageVirtualMachineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStorageVirtualMachineRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateStorageVirtualMachineRequest) -> dict:
     out: dict = {}
     if "active_directory_configuration" in value:
         import capo_fsx.types.create_svm_active_directory_configuration
 
         out["ActiveDirectoryConfiguration"] = (
-            capo_fsx.types.create_svm_active_directory_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_svm_active_directory_configuration._serialize_aws_json_1_1(
                 value["active_directory_configuration"]
             )
         )
@@ -58,25 +58,25 @@ def serialize_aws_json_1_1(value: CreateStorageVirtualMachineRequest) -> dict:
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     if "root_volume_security_style" in value:
         import capo_fsx.types.storage_virtual_machine_root_volume_security_style
 
         out["RootVolumeSecurityStyle"] = (
-            capo_fsx.types.storage_virtual_machine_root_volume_security_style.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_root_volume_security_style._serialize_aws_json_1_1(
                 value["root_volume_security_style"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateStorageVirtualMachineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStorageVirtualMachineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "active_directory_configuration" in value:
         import capo_fsx.types.create_svm_active_directory_configuration
 
         out["active_directory_configuration"] = (
-            capo_fsx.types.create_svm_active_directory_configuration.redact_sensitive(
+            capo_fsx.types.create_svm_active_directory_configuration._redact_sensitive(
                 value["active_directory_configuration"]
             )
         )

@@ -11,7 +11,7 @@ FlowTraceNodeInputFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowTraceNodeInputFields:
+def _deserialize_json(data: list) -> FlowTraceNodeInputFields:
     import capo_bedrock_agent_runtime.types.flow_trace_node_input_field
 
     out: FlowTraceNodeInputFields = []
@@ -19,12 +19,12 @@ def deserialize_json(data: list) -> FlowTraceNodeInputFields:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_trace_node_input_field.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_trace_node_input_field._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: FlowTraceNodeInputFields) -> list[Any]:
+def _redact_sensitive(value: FlowTraceNodeInputFields) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

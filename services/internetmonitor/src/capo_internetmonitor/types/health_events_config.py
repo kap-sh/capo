@@ -25,7 +25,7 @@ class HealthEventsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthEventsConfig) -> dict:
+def _serialize_json(value: HealthEventsConfig) -> dict:
     out: dict = {}
     out["AvailabilityScoreThreshold"] = (
         "NaN"
@@ -51,7 +51,7 @@ def serialize_json(value: HealthEventsConfig) -> dict:
         import capo_internetmonitor.types.local_health_events_config
 
         out["AvailabilityLocalHealthEventsConfig"] = (
-            capo_internetmonitor.types.local_health_events_config.serialize_json(
+            capo_internetmonitor.types.local_health_events_config._serialize_json(
                 value["availability_local_health_events_config"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_json(value: HealthEventsConfig) -> dict:
         import capo_internetmonitor.types.local_health_events_config
 
         out["PerformanceLocalHealthEventsConfig"] = (
-            capo_internetmonitor.types.local_health_events_config.serialize_json(
+            capo_internetmonitor.types.local_health_events_config._serialize_json(
                 value["performance_local_health_events_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HealthEventsConfig:
+def _deserialize_json(data: dict) -> HealthEventsConfig:
     out: HealthEventsConfig = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityScoreThreshold") is not None:
         out["availability_score_threshold"] = float(data["AvailabilityScoreThreshold"])
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> HealthEventsConfig:
         import capo_internetmonitor.types.local_health_events_config
 
         out["availability_local_health_events_config"] = (
-            capo_internetmonitor.types.local_health_events_config.deserialize_json(
+            capo_internetmonitor.types.local_health_events_config._deserialize_json(
                 data["AvailabilityLocalHealthEventsConfig"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> HealthEventsConfig:
         import capo_internetmonitor.types.local_health_events_config
 
         out["performance_local_health_events_config"] = (
-            capo_internetmonitor.types.local_health_events_config.deserialize_json(
+            capo_internetmonitor.types.local_health_events_config._deserialize_json(
                 data["PerformanceLocalHealthEventsConfig"]
             )
         )

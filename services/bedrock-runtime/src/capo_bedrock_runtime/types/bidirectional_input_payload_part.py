@@ -17,23 +17,23 @@ class BidirectionalInputPayloadPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BidirectionalInputPayloadPart) -> dict:
+def _serialize_json(value: BidirectionalInputPayloadPart) -> dict:
     out: dict = {}
     if "bytes" in value:
         import capo_bedrock_runtime.types.part_body
 
-        out["bytes"] = capo_bedrock_runtime.types.part_body.serialize_json(
+        out["bytes"] = capo_bedrock_runtime.types.part_body._serialize_json(
             value["bytes"]
         )
     return out
 
 
-def serialize_event_json(value: BidirectionalInputPayloadPart) -> bytes:
+def _serialize_event_json(value: BidirectionalInputPayloadPart) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "chunk",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

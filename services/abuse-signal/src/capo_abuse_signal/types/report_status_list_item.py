@@ -25,7 +25,7 @@ class ReportStatusListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportStatusListItem:
+def _deserialize_json(data: dict) -> ReportStatusListItem:
     out: ReportStatusListItem = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ReportStatusListItem:
         import capo_abuse_signal.types.report_submission_status
 
         out["status"] = (
-            capo_abuse_signal.types.report_submission_status.deserialize_json(
+            capo_abuse_signal.types.report_submission_status._deserialize_json(
                 data["status"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ReportStatusListItem:
     if data.get("reasonCode") is not None:
         import capo_abuse_signal.types.reason_code
 
-        out["reason_code"] = capo_abuse_signal.types.reason_code.deserialize_json(
+        out["reason_code"] = capo_abuse_signal.types.reason_code._deserialize_json(
             data["reasonCode"]
         )
     return out

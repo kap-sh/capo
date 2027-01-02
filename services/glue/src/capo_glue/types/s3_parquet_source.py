@@ -53,19 +53,21 @@ class S3ParquetSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ParquetSource) -> dict:
+def _serialize_aws_json_1_1(value: S3ParquetSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.enclosed_in_string_properties
 
-    out["Paths"] = capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
-        value["paths"]
+    out["Paths"] = (
+        capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
+            value["paths"]
+        )
     )
     if "compression_type" in value:
         import capo_glue.types.parquet_compression_type
 
         out["CompressionType"] = (
-            capo_glue.types.parquet_compression_type.serialize_aws_json_1_1(
+            capo_glue.types.parquet_compression_type._serialize_aws_json_1_1(
                 value["compression_type"]
             )
         )
@@ -73,7 +75,7 @@ def serialize_aws_json_1_1(value: S3ParquetSource) -> dict:
         import capo_glue.types.enclosed_in_string_properties
 
         out["Exclusions"] = (
-            capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
                 value["exclusions"]
             )
         )
@@ -91,20 +93,20 @@ def serialize_aws_json_1_1(value: S3ParquetSource) -> dict:
         import capo_glue.types.s3_direct_source_additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.s3_direct_source_additional_options.serialize_aws_json_1_1(
+            capo_glue.types.s3_direct_source_additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3ParquetSource:
+def _deserialize_aws_json_1_1(data: dict) -> S3ParquetSource:
     out: S3ParquetSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -114,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ParquetSource:
         import capo_glue.types.enclosed_in_string_properties
 
         out["paths"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["Paths"]
             )
         )
@@ -124,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ParquetSource:
         import capo_glue.types.parquet_compression_type
 
         out["compression_type"] = (
-            capo_glue.types.parquet_compression_type.deserialize_aws_json_1_1(
+            capo_glue.types.parquet_compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ParquetSource:
         import capo_glue.types.enclosed_in_string_properties
 
         out["exclusions"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["Exclusions"]
             )
         )
@@ -150,14 +152,14 @@ def deserialize_aws_json_1_1(data: dict) -> S3ParquetSource:
         import capo_glue.types.s3_direct_source_additional_options
 
         out["additional_options"] = (
-            capo_glue.types.s3_direct_source_additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.s3_direct_source_additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

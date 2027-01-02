@@ -21,14 +21,14 @@ class TagFieldSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TagFieldSpecificationResponse:
+def _deserialize_ec2_query(el: Element) -> TagFieldSpecificationResponse:
     out: TagFieldSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("resourceType")
     if child_resource_type is not None:
         import capo_ec2.types.taggable_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.taggable_resource_type.deserialize_ec2_query(
+            capo_ec2.types.taggable_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> TagFieldSpecificationResponse:
     if child_tag_keys is not None:
         import capo_ec2.types.tag_key_list
 
-        out["tag_keys"] = capo_ec2.types.tag_key_list.deserialize_ec2_query(
+        out["tag_keys"] = capo_ec2.types.tag_key_list._deserialize_ec2_query(
             child_tag_keys
         )
     return out

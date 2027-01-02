@@ -28,6 +28,6 @@ class DeleteAssetModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssetModelRequest) -> dict:
+def _serialize_json(value: DeleteAssetModelRequest) -> dict:
     out: dict = {}
     return out

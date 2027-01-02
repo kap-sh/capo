@@ -27,7 +27,7 @@ class StartMatchBackfillInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMatchBackfillInput) -> dict:
+def _serialize_aws_json_1_1(value: StartMatchBackfillInput) -> dict:
     out: dict = {}
     if "ticket_id" in value:
         out["TicketId"] = value["ticket_id"]
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: StartMatchBackfillInput) -> dict:
     if "players" in value:
         import capo_gamelift.types.player_list
 
-        out["Players"] = capo_gamelift.types.player_list.serialize_aws_json_1_1(
+        out["Players"] = capo_gamelift.types.player_list._serialize_aws_json_1_1(
             value["players"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartMatchBackfillInput) -> dict:
+def _serialize_cbor(value: StartMatchBackfillInput) -> dict:
     out: dict = {}
     if "ticket_id" in value:
         out["TicketId"] = value["ticket_id"]
@@ -56,18 +56,18 @@ def serialize_cbor(value: StartMatchBackfillInput) -> dict:
     if "players" in value:
         import capo_gamelift.types.player_list
 
-        out["Players"] = capo_gamelift.types.player_list.serialize_cbor(
+        out["Players"] = capo_gamelift.types.player_list._serialize_cbor(
             value["players"]
         )
     return out
 
 
-def redact_sensitive(value: StartMatchBackfillInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartMatchBackfillInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "players" in value:
         import capo_gamelift.types.player_list
 
-        out["players"] = capo_gamelift.types.player_list.redact_sensitive(
+        out["players"] = capo_gamelift.types.player_list._redact_sensitive(
             value["players"]
         )
     return out

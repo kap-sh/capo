@@ -20,7 +20,7 @@ class ListTestRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTestRecommendationsRequest) -> dict:
+def _serialize_json(value: ListTestRecommendationsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

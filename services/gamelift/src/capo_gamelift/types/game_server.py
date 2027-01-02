@@ -54,7 +54,7 @@ class GameServer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameServer:
+def _deserialize_aws_json_1_1(data: dict) -> GameServer:
     out: GameServer = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
         out["game_server_group_name"] = data["GameServerGroupName"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServer:
         import capo_gamelift.types.game_server_claim_status
 
         out["claim_status"] = (
-            capo_gamelift.types.game_server_claim_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_claim_status._deserialize_aws_json_1_1(
                 data["ClaimStatus"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServer:
         import capo_gamelift.types.game_server_utilization_status
 
         out["utilization_status"] = (
-            capo_gamelift.types.game_server_utilization_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_utilization_status._deserialize_aws_json_1_1(
                 data["UtilizationStatus"]
             )
         )
@@ -88,21 +88,23 @@ def deserialize_aws_json_1_1(data: dict) -> GameServer:
         import capo_gamelift.types.timestamp
 
         out["registration_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["RegistrationTime"]
             )
         )
     if data.get("LastClaimTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["last_claim_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
-            data["LastClaimTime"]
+        out["last_claim_time"] = (
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
+                data["LastClaimTime"]
+            )
         )
     if data.get("LastHealthCheckTime") is not None:
         import capo_gamelift.types.timestamp
 
         out["last_health_check_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["LastHealthCheckTime"]
             )
         )
@@ -110,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServer:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameServer:
+def _deserialize_cbor(data: dict) -> GameServer:
     out: GameServer = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
         out["game_server_group_name"] = data["GameServerGroupName"]
@@ -128,7 +130,7 @@ def deserialize_cbor(data: dict) -> GameServer:
         import capo_gamelift.types.game_server_claim_status
 
         out["claim_status"] = (
-            capo_gamelift.types.game_server_claim_status.deserialize_cbor(
+            capo_gamelift.types.game_server_claim_status._deserialize_cbor(
                 data["ClaimStatus"]
             )
         )
@@ -136,32 +138,32 @@ def deserialize_cbor(data: dict) -> GameServer:
         import capo_gamelift.types.game_server_utilization_status
 
         out["utilization_status"] = (
-            capo_gamelift.types.game_server_utilization_status.deserialize_cbor(
+            capo_gamelift.types.game_server_utilization_status._deserialize_cbor(
                 data["UtilizationStatus"]
             )
         )
     if data.get("RegistrationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["registration_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["registration_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["RegistrationTime"]
         )
     if data.get("LastClaimTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["last_claim_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["last_claim_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["LastClaimTime"]
         )
     if data.get("LastHealthCheckTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["last_health_check_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["last_health_check_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["LastHealthCheckTime"]
         )
     return out
 
 
-def redact_sensitive(value: GameServer) -> dict[str, Any]:
+def _redact_sensitive(value: GameServer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_data" in value:
         out["game_server_data"] = "*** Sensitive Data Redacted ***"

@@ -26,17 +26,17 @@ class ListAvailableResourceMetricsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAvailableResourceMetricsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAvailableResourceMetricsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.metric_type_list
 
-    out["MetricTypes"] = capo_pi.types.metric_type_list.serialize_aws_json_1_1(
+    out["MetricTypes"] = capo_pi.types.metric_type_list._serialize_aws_json_1_1(
         value["metric_types"]
     )
     if "next_token" in value:
@@ -47,17 +47,17 @@ def serialize_aws_json_1_1(value: ListAvailableResourceMetricsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAvailableResourceMetricsRequest) -> dict:
+def _serialize_cbor(value: ListAvailableResourceMetricsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.metric_type_list
 
-    out["MetricTypes"] = capo_pi.types.metric_type_list.serialize_cbor(
+    out["MetricTypes"] = capo_pi.types.metric_type_list._serialize_cbor(
         value["metric_types"]
     )
     if "next_token" in value:

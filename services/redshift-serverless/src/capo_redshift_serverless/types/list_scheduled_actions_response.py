@@ -21,7 +21,7 @@ class ListScheduledActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListScheduledActionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListScheduledActionsResponse:
     out: ListScheduledActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListScheduledActionsResponse:
         import capo_redshift_serverless.types.scheduled_actions_list
 
         out["scheduled_actions"] = (
-            capo_redshift_serverless.types.scheduled_actions_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.scheduled_actions_list._deserialize_aws_json_1_1(
                 data["scheduledActions"]
             )
         )

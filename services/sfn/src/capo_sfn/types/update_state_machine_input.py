@@ -42,7 +42,7 @@ class UpdateStateMachineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateStateMachineInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateStateMachineInput) -> dict:
     out: dict = {}
     out["stateMachineArn"] = value["state_machine_arn"]
     if "definition" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: UpdateStateMachineInput) -> dict:
         import capo_sfn.types.logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_sfn.types.logging_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.logging_configuration._serialize_aws_json_1_0(
                 value["logging_configuration"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: UpdateStateMachineInput) -> dict:
         import capo_sfn.types.tracing_configuration
 
         out["tracingConfiguration"] = (
-            capo_sfn.types.tracing_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.tracing_configuration._serialize_aws_json_1_0(
                 value["tracing_configuration"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_aws_json_1_0(value: UpdateStateMachineInput) -> dict:
         import capo_sfn.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_sfn.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateStateMachineInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateStateMachineInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

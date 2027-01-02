@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "LimitExceededFault":
-            raise capo_swf.errors.limit_exceeded_fault.LimitExceededFault.from_aws_json_1_0(
+            raise capo_swf.errors.limit_exceeded_fault.LimitExceededFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "OperationNotPermittedFault":
-            raise capo_swf.errors.operation_not_permitted_fault.OperationNotPermittedFault.from_aws_json_1_0(
+            raise capo_swf.errors.operation_not_permitted_fault.OperationNotPermittedFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "UnknownResourceFault":
-            raise capo_swf.errors.unknown_resource_fault.UnknownResourceFault.from_aws_json_1_0(
+            raise capo_swf.errors.unknown_resource_fault.UnknownResourceFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_swf.types.list_tags_for_resource_output.ListTagsForResourceOutput:
     out: capo_swf.types.list_tags_for_resource_output.ListTagsForResourceOutput = (
-        capo_swf.types.list_tags_for_resource_output.deserialize_aws_json_1_0(
+        capo_swf.types.list_tags_for_resource_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_swf.types.list_tags_for_resource_output.ListTagsForResourceOutput:
     out: capo_swf.types.list_tags_for_resource_output.ListTagsForResourceOutput = (
-        capo_swf.types.list_tags_for_resource_output.deserialize_aws_json_1_0(
+        capo_swf.types.list_tags_for_resource_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SimpleWorkflowService.ListTagsForResource"
     body: bytes | None = json.dumps(
-        capo_swf.types.list_tags_for_resource_input.serialize_aws_json_1_0(input_),
+        capo_swf.types.list_tags_for_resource_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

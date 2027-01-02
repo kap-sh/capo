@@ -11,9 +11,9 @@ S3TablesBucketType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> S3TablesBucketType:
+def _from_xml_text(text: str) -> S3TablesBucketType:
     return cast(S3TablesBucketType, text)
 
 
-def deserialize_xml(el: Element) -> S3TablesBucketType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> S3TablesBucketType:
+    return _from_xml_text(el.text or "")

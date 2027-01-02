@@ -19,7 +19,7 @@ class ErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorInfo:
+def _deserialize_json(data: dict) -> ErrorInfo:
     out: ErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("putFailuresCount") is not None:
         out["put_failures_count"] = data["putFailuresCount"]

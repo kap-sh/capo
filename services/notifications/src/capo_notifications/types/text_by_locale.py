@@ -9,7 +9,7 @@ TextByLocale: TypeAlias = dict["capo_notifications.types.locale_code.LocaleCode"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextByLocale:
+def _deserialize_json(data: dict) -> TextByLocale:
     out: TextByLocale = {}
     for key, value in data.items():
         if value is None:

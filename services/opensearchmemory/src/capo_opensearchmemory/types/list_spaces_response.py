@@ -17,13 +17,13 @@ class ListSpacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListSpacesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListSpacesResponse:
     out: ListSpacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaces") is not None:
         import capo_opensearchmemory.types.space_summary_list
 
         out["spaces"] = (
-            capo_opensearchmemory.types.space_summary_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.space_summary_list._deserialize_aws_json_1_0(
                 data["spaces"]
             )
         )

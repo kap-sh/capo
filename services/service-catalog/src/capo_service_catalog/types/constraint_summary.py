@@ -19,7 +19,7 @@ class ConstraintSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConstraintSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ConstraintSummary:
     out: ConstraintSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConstraintSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConstraintSummary:
+def _deserialize_cbor(data: dict) -> ConstraintSummary:
     out: ConstraintSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

@@ -17,25 +17,25 @@ class SubscribedUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedUser:
+def _deserialize_json(data: dict) -> SubscribedUser:
     out: SubscribedUser = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("details") is not None:
         import capo_datazone.types.user_profile_details
 
-        out["details"] = capo_datazone.types.user_profile_details.deserialize_json(
+        out["details"] = capo_datazone.types.user_profile_details._deserialize_json(
             data["details"]
         )
     return out
 
 
-def redact_sensitive(value: SubscribedUser) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedUser) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_datazone.types.user_profile_details
 
-        out["details"] = capo_datazone.types.user_profile_details.redact_sensitive(
+        out["details"] = capo_datazone.types.user_profile_details._redact_sensitive(
             value["details"]
         )
     return out

@@ -16,7 +16,7 @@ class Country(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Country:
+def _deserialize_json(data: dict) -> Country:
     out: Country = {}  # type: ignore[typeddict-item]
     if data.get("countryCode") is not None:
         out["country_code"] = data["countryCode"]

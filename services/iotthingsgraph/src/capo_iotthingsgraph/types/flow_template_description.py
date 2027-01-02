@@ -26,13 +26,13 @@ class FlowTemplateDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlowTemplateDescription:
+def _deserialize_aws_json_1_1(data: dict) -> FlowTemplateDescription:
     out: FlowTemplateDescription = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         import capo_iotthingsgraph.types.flow_template_summary
 
         out["summary"] = (
-            capo_iotthingsgraph.types.flow_template_summary.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_template_summary._deserialize_aws_json_1_1(
                 data["summary"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlowTemplateDescription:
         import capo_iotthingsgraph.types.definition_document
 
         out["definition"] = (
-            capo_iotthingsgraph.types.definition_document.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.definition_document._deserialize_aws_json_1_1(
                 data["definition"]
             )
         )

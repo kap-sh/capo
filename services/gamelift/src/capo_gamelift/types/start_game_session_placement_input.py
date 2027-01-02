@@ -54,7 +54,7 @@ class StartGameSessionPlacementInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
+def _serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
     out: dict = {}
     if "placement_id" in value:
         out["PlacementId"] = value["placement_id"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
         import capo_gamelift.types.game_property_list
 
         out["GameProperties"] = (
-            capo_gamelift.types.game_property_list.serialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._serialize_aws_json_1_1(
                 value["game_properties"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
         import capo_gamelift.types.player_latency_list
 
         out["PlayerLatencies"] = (
-            capo_gamelift.types.player_latency_list.serialize_aws_json_1_1(
+            capo_gamelift.types.player_latency_list._serialize_aws_json_1_1(
                 value["player_latencies"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
         import capo_gamelift.types.desired_player_session_list
 
         out["DesiredPlayerSessions"] = (
-            capo_gamelift.types.desired_player_session_list.serialize_aws_json_1_1(
+            capo_gamelift.types.desired_player_session_list._serialize_aws_json_1_1(
                 value["desired_player_sessions"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
         import capo_gamelift.types.priority_configuration_override
 
         out["PriorityConfigurationOverride"] = (
-            capo_gamelift.types.priority_configuration_override.serialize_aws_json_1_1(
+            capo_gamelift.types.priority_configuration_override._serialize_aws_json_1_1(
                 value["priority_configuration_override"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
+def _serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
     out: dict = {}
     if "placement_id" in value:
         out["PlacementId"] = value["placement_id"]
@@ -111,7 +111,7 @@ def serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
-        out["GameProperties"] = capo_gamelift.types.game_property_list.serialize_cbor(
+        out["GameProperties"] = capo_gamelift.types.game_property_list._serialize_cbor(
             value["game_properties"]
         )
     if "maximum_player_session_count" in value:
@@ -121,14 +121,16 @@ def serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
     if "player_latencies" in value:
         import capo_gamelift.types.player_latency_list
 
-        out["PlayerLatencies"] = capo_gamelift.types.player_latency_list.serialize_cbor(
-            value["player_latencies"]
+        out["PlayerLatencies"] = (
+            capo_gamelift.types.player_latency_list._serialize_cbor(
+                value["player_latencies"]
+            )
         )
     if "desired_player_sessions" in value:
         import capo_gamelift.types.desired_player_session_list
 
         out["DesiredPlayerSessions"] = (
-            capo_gamelift.types.desired_player_session_list.serialize_cbor(
+            capo_gamelift.types.desired_player_session_list._serialize_cbor(
                 value["desired_player_sessions"]
             )
         )
@@ -138,20 +140,20 @@ def serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
         import capo_gamelift.types.priority_configuration_override
 
         out["PriorityConfigurationOverride"] = (
-            capo_gamelift.types.priority_configuration_override.serialize_cbor(
+            capo_gamelift.types.priority_configuration_override._serialize_cbor(
                 value["priority_configuration_override"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartGameSessionPlacementInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartGameSessionPlacementInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )
@@ -159,7 +161,7 @@ def redact_sensitive(value: StartGameSessionPlacementInput) -> dict[str, Any]:
         import capo_gamelift.types.player_latency_list
 
         out["player_latencies"] = (
-            capo_gamelift.types.player_latency_list.redact_sensitive(
+            capo_gamelift.types.player_latency_list._redact_sensitive(
                 value["player_latencies"]
             )
         )
@@ -167,7 +169,7 @@ def redact_sensitive(value: StartGameSessionPlacementInput) -> dict[str, Any]:
         import capo_gamelift.types.desired_player_session_list
 
         out["desired_player_sessions"] = (
-            capo_gamelift.types.desired_player_session_list.redact_sensitive(
+            capo_gamelift.types.desired_player_session_list._redact_sensitive(
                 value["desired_player_sessions"]
             )
         )

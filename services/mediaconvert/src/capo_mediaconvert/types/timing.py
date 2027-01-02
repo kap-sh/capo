@@ -18,24 +18,24 @@ class Timing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Timing:
+def _deserialize_json(data: dict) -> Timing:
     out: Timing = {}  # type: ignore[typeddict-item]
     if data.get("finishTime") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["finish_time"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["finish_time"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["finishTime"]
         )
     if data.get("startTime") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["start_time"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["start_time"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["startTime"]
         )
     if data.get("submitTime") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["submit_time"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["submit_time"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["submitTime"]
         )
     return out

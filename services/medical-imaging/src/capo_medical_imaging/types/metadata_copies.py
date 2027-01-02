@@ -16,13 +16,13 @@ class MetadataCopies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataCopies) -> dict:
+def _serialize_json(value: MetadataCopies) -> dict:
     out: dict = {}
     out["copiableAttributes"] = value["copiable_attributes"]
     return out
 
 
-def redact_sensitive(value: MetadataCopies) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataCopies) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "copiable_attributes" in value:
         out["copiable_attributes"] = "*** Sensitive Data Redacted ***"

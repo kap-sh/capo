@@ -19,13 +19,15 @@ class CreateSocialConnectionAuthorizationUrlResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateSocialConnectionAuthorizationUrlResponse:
+def _deserialize_cbor(data: dict) -> CreateSocialConnectionAuthorizationUrlResponse:
     out: CreateSocialConnectionAuthorizationUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Platform") is not None:
         import capo_partnercentral_marketing.types.platform
 
-        out["platform"] = capo_partnercentral_marketing.types.platform.deserialize_cbor(
-            data["Platform"]
+        out["platform"] = (
+            capo_partnercentral_marketing.types.platform._deserialize_cbor(
+                data["Platform"]
+            )
         )
     else:
         import typing
@@ -40,7 +42,7 @@ def deserialize_cbor(data: dict) -> CreateSocialConnectionAuthorizationUrlRespon
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateSocialConnectionAuthorizationUrlResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -13,23 +13,23 @@ OriginAccessControlSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> OriginAccessControlSummaryList:
+def _deserialize_xml(el: Element) -> OriginAccessControlSummaryList:
     import capo_cloudfront.types.origin_access_control_summary
 
     out: OriginAccessControlSummaryList = []
     for child in el.findall("OriginAccessControlSummary"):
         out.append(
-            capo_cloudfront.types.origin_access_control_summary.deserialize_xml(child)
+            capo_cloudfront.types.origin_access_control_summary._deserialize_xml(child)
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> OriginAccessControlSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> OriginAccessControlSummaryList:
     import capo_cloudfront.types.origin_access_control_summary
 
     out: OriginAccessControlSummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.origin_access_control_summary.deserialize_xml(child)
+            capo_cloudfront.types.origin_access_control_summary._deserialize_xml(child)
         )
     return out

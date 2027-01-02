@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_guardduty.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_guardduty.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_guardduty.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_guardduty.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_guardduty.types.get_detector_response.GetDetectorResponse:
     out: capo_guardduty.types.get_detector_response.GetDetectorResponse = (
-        capo_guardduty.types.get_detector_response.deserialize_json(
+        capo_guardduty.types.get_detector_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_guardduty.types.get_detector_response.GetDetectorResponse:
     out: capo_guardduty.types.get_detector_response.GetDetectorResponse = (
-        capo_guardduty.types.get_detector_response.deserialize_json(
+        capo_guardduty.types.get_detector_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

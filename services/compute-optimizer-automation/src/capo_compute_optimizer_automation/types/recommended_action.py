@@ -67,7 +67,7 @@ class RecommendedAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionId") is not None:
         out["recommended_action_id"] = data["recommendedActionId"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer_automation.types.resource_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.recommended_action_type
 
         out["recommended_action_type"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action_type._deserialize_aws_json_1_0(
                 data["recommendedActionType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.resource_details
 
         out["current_resource_details"] = (
-            capo_compute_optimizer_automation.types.resource_details.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.resource_details._deserialize_aws_json_1_0(
                 data["currentResourceDetails"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.resource_details
 
         out["recommended_resource_details"] = (
-            capo_compute_optimizer_automation.types.resource_details.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.resource_details._deserialize_aws_json_1_0(
                 data["recommendedResourceDetails"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.tag_list
 
         out["resource_tags"] = (
-            capo_compute_optimizer_automation.types.tag_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.tag_list._deserialize_aws_json_1_0(
                 data["resourceTags"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecommendedAction:
+def _deserialize_cbor(data: dict) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionId") is not None:
         out["recommended_action_id"] = data["recommendedActionId"]
@@ -155,7 +155,7 @@ def deserialize_cbor(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer_automation.types.resource_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.resource_type._deserialize_cbor(
                 data["resourceType"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_cbor(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.recommended_action_type
 
         out["recommended_action_type"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action_type._deserialize_cbor(
                 data["recommendedActionType"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.resource_details
 
         out["current_resource_details"] = (
-            capo_compute_optimizer_automation.types.resource_details.deserialize_cbor(
+            capo_compute_optimizer_automation.types.resource_details._deserialize_cbor(
                 data["currentResourceDetails"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_cbor(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.resource_details
 
         out["recommended_resource_details"] = (
-            capo_compute_optimizer_automation.types.resource_details.deserialize_cbor(
+            capo_compute_optimizer_automation.types.resource_details._deserialize_cbor(
                 data["recommendedResourceDetails"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_cbor(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_cbor(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_cbor(data: dict) -> RecommendedAction:
         import capo_compute_optimizer_automation.types.tag_list
 
         out["resource_tags"] = (
-            capo_compute_optimizer_automation.types.tag_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.tag_list._deserialize_cbor(
                 data["resourceTags"]
             )
         )

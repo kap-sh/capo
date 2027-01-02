@@ -19,7 +19,7 @@ class PolicyGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyGroup:
+def _deserialize_query(el: Element) -> PolicyGroup:
     out: PolicyGroup = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("GroupName")
     if child_group_name is not None:

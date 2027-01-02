@@ -21,13 +21,13 @@ class BillEstimateCostSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillEstimateCostSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BillEstimateCostSummary:
     out: BillEstimateCostSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalCostDifference") is not None:
         import capo_bcm_pricing_calculator.types.cost_difference
 
         out["total_cost_difference"] = (
-            capo_bcm_pricing_calculator.types.cost_difference.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.cost_difference._deserialize_aws_json_1_0(
                 data["totalCostDifference"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateCostSummary:
         import capo_bcm_pricing_calculator.types.service_cost_difference_map
 
         out["service_cost_differences"] = (
-            capo_bcm_pricing_calculator.types.service_cost_difference_map.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.service_cost_difference_map._deserialize_aws_json_1_0(
                 data["serviceCostDifferences"]
             )
         )

@@ -20,7 +20,7 @@ class CreateUploadUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateUploadUrlResponse:
+def _deserialize_json(data: dict) -> CreateUploadUrlResponse:
     out: CreateUploadUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3Url") is not None:
         out["s3_url"] = data["s3Url"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> CreateUploadUrlResponse:
         import capo_codeguru_security.types.request_header_map
 
         out["request_headers"] = (
-            capo_codeguru_security.types.request_header_map.deserialize_json(
+            capo_codeguru_security.types.request_header_map._deserialize_json(
                 data["requestHeaders"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateUploadUrlResponse:
     return out
 
 
-def redact_sensitive(value: CreateUploadUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUploadUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3_url" in value:
         out["s3_url"] = "*** Sensitive Data Redacted ***"

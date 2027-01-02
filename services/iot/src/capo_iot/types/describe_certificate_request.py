@@ -14,6 +14,6 @@ class DescribeCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCertificateRequest) -> dict:
+def _serialize_json(value: DescribeCertificateRequest) -> dict:
     out: dict = {}
     return out

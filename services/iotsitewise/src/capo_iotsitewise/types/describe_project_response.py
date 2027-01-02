@@ -30,7 +30,7 @@ class DescribeProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeProjectResponse:
+def _deserialize_json(data: dict) -> DescribeProjectResponse:
     out: DescribeProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectId") is not None:
         out["project_id"] = data["projectId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> DescribeProjectResponse:
         import capo_iotsitewise.types.timestamp
 
         out["project_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["projectCreationDate"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DescribeProjectResponse:
         import capo_iotsitewise.types.timestamp
 
         out["project_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["projectLastUpdateDate"]
             )
         )

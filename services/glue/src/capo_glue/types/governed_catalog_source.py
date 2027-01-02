@@ -28,7 +28,7 @@ class GovernedCatalogSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GovernedCatalogSource) -> dict:
+def _serialize_aws_json_1_1(value: GovernedCatalogSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: GovernedCatalogSource) -> dict:
         import capo_glue.types.s3_source_additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.s3_source_additional_options.serialize_aws_json_1_1(
+            capo_glue.types.s3_source_additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GovernedCatalogSource:
+def _deserialize_aws_json_1_1(data: dict) -> GovernedCatalogSource:
     out: GovernedCatalogSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> GovernedCatalogSource:
         import capo_glue.types.s3_source_additional_options
 
         out["additional_options"] = (
-            capo_glue.types.s3_source_additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.s3_source_additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )

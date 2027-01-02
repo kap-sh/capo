@@ -20,7 +20,7 @@ class MonitoredResourceInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitoredResourceInfo:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoredResourceInfo:
     out: MonitoredResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoredResourceInfo:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )

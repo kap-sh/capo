@@ -10,18 +10,18 @@ class StopOTelEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StopOTelEnrichmentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> StopOTelEnrichmentOutput:
     out: StopOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StopOTelEnrichmentOutput:
+def _deserialize_query(el: Element) -> StopOTelEnrichmentOutput:
     out: StopOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopOTelEnrichmentOutput:
+def _deserialize_cbor(data: dict) -> StopOTelEnrichmentOutput:
     out: StopOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     return out

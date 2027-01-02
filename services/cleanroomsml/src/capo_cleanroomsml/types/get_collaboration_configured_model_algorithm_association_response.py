@@ -45,7 +45,7 @@ class GetCollaborationConfiguredModelAlgorithmAssociationResponse(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GetCollaborationConfiguredModelAlgorithmAssociationResponse:
     out: GetCollaborationConfiguredModelAlgorithmAssociationResponse = {}  # type: ignore[typeddict-item]
@@ -105,7 +105,7 @@ def deserialize_json(
         import capo_cleanroomsml.types.privacy_configuration
 
         out["privacy_configuration"] = (
-            capo_cleanroomsml.types.privacy_configuration.deserialize_json(
+            capo_cleanroomsml.types.privacy_configuration._deserialize_json(
                 data["privacyConfiguration"]
             )
         )

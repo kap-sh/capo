@@ -8,6 +8,6 @@ class DeleteAccessLogSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccessLogSubscriptionResponse:
+def _deserialize_json(data: dict) -> DeleteAccessLogSubscriptionResponse:
     out: DeleteAccessLogSubscriptionResponse = {}  # type: ignore[typeddict-item]
     return out

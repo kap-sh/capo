@@ -21,14 +21,14 @@ class TaggedResourceListMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TaggedResourceListMessage:
+def _deserialize_query(el: Element) -> TaggedResourceListMessage:
     out: TaggedResourceListMessage = {}  # type: ignore[typeddict-item]
     child_tagged_resources = el.find("TaggedResources")
     if child_tagged_resources is not None:
         import capo_redshift.types.tagged_resource_list
 
         out["tagged_resources"] = (
-            capo_redshift.types.tagged_resource_list.deserialize_query(
+            capo_redshift.types.tagged_resource_list._deserialize_query(
                 child_tagged_resources
             )
         )

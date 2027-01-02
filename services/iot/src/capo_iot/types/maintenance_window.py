@@ -17,14 +17,14 @@ class MaintenanceWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceWindow) -> dict:
+def _serialize_json(value: MaintenanceWindow) -> dict:
     out: dict = {}
     out["startTime"] = value["start_time"]
     out["durationInMinutes"] = value["duration_in_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> MaintenanceWindow:
+def _deserialize_json(data: dict) -> MaintenanceWindow:
     out: MaintenanceWindow = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         out["start_time"] = data["startTime"]

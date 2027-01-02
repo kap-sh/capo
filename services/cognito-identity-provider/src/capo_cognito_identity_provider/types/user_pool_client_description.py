@@ -26,7 +26,7 @@ class UserPoolClientDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserPoolClientDescription:
+def _deserialize_aws_json_1_1(data: dict) -> UserPoolClientDescription:
     out: UserPoolClientDescription = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolClientDescription:
     return out
 
 
-def redact_sensitive(value: UserPoolClientDescription) -> dict[str, Any]:
+def _redact_sensitive(value: UserPoolClientDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

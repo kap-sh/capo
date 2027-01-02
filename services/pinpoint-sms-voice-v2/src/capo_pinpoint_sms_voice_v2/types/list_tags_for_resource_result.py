@@ -19,7 +19,7 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResult:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResult:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
         out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.tag_list._deserialize_aws_json_1_0(
                 data["Tags"]
             )
         )

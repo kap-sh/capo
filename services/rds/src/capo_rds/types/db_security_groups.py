@@ -11,19 +11,19 @@ DBSecurityGroups: TypeAlias = list["capo_rds.types.db_security_group.DBSecurityG
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSecurityGroups:
+def _deserialize_query(el: Element) -> DBSecurityGroups:
     import capo_rds.types.db_security_group
 
     out: DBSecurityGroups = []
     for child in el.findall("DBSecurityGroup"):
-        out.append(capo_rds.types.db_security_group.deserialize_query(child))
+        out.append(capo_rds.types.db_security_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBSecurityGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBSecurityGroups:
     import capo_rds.types.db_security_group
 
     out: DBSecurityGroups = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_security_group.deserialize_query(child))
+        out.append(capo_rds.types.db_security_group._deserialize_query(child))
     return out

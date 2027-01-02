@@ -10,9 +10,9 @@ SmoothGroupStreamManifestBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmoothGroupStreamManifestBehavior) -> str:
+def _serialize_json(value: SmoothGroupStreamManifestBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmoothGroupStreamManifestBehavior:
+def _deserialize_json(data: str) -> SmoothGroupStreamManifestBehavior:
     return cast(SmoothGroupStreamManifestBehavior, data)

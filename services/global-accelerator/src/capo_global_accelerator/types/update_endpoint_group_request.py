@@ -54,14 +54,14 @@ class UpdateEndpointGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEndpointGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEndpointGroupRequest) -> dict:
     out: dict = {}
     out["EndpointGroupArn"] = value["endpoint_group_arn"]
     if "endpoint_configurations" in value:
         import capo_global_accelerator.types.endpoint_configurations
 
         out["EndpointConfigurations"] = (
-            capo_global_accelerator.types.endpoint_configurations.serialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_configurations._serialize_aws_json_1_1(
                 value["endpoint_configurations"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: UpdateEndpointGroupRequest) -> dict:
         import capo_global_accelerator.types.health_check_protocol
 
         out["HealthCheckProtocol"] = (
-            capo_global_accelerator.types.health_check_protocol.serialize_aws_json_1_1(
+            capo_global_accelerator.types.health_check_protocol._serialize_aws_json_1_1(
                 value["health_check_protocol"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: UpdateEndpointGroupRequest) -> dict:
         import capo_global_accelerator.types.port_overrides
 
         out["PortOverrides"] = (
-            capo_global_accelerator.types.port_overrides.serialize_aws_json_1_1(
+            capo_global_accelerator.types.port_overrides._serialize_aws_json_1_1(
                 value["port_overrides"]
             )
         )

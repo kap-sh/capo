@@ -22,7 +22,7 @@ class DeleteObjectInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteObjectInput) -> dict:
+def _serialize_json(value: DeleteObjectInput) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     if "e_tag" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: DeleteObjectInput) -> dict:
         import capo_lakeformation.types.partition_values_list
 
         out["PartitionValues"] = (
-            capo_lakeformation.types.partition_values_list.serialize_json(
+            capo_lakeformation.types.partition_values_list._serialize_json(
                 value["partition_values"]
             )
         )

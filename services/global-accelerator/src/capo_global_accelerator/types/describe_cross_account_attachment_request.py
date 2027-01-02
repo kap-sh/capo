@@ -14,7 +14,7 @@ class DescribeCrossAccountAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCrossAccountAttachmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCrossAccountAttachmentRequest) -> dict:
     out: dict = {}
     out["AttachmentArn"] = value["attachment_arn"]
     return out

@@ -14,7 +14,7 @@ class CreateExperimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateExperimentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateExperimentResponse:
     out: CreateExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentArn") is not None:
         out["experiment_arn"] = data["ExperimentArn"]

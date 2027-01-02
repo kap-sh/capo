@@ -16,25 +16,25 @@ class ObfuscationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObfuscationSetting) -> dict:
+def _serialize_json(value: ObfuscationSetting) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.obfuscation_setting_type
 
     out["obfuscationSettingType"] = (
-        capo_lex_models_v2.types.obfuscation_setting_type.serialize_json(
+        capo_lex_models_v2.types.obfuscation_setting_type._serialize_json(
             value["obfuscation_setting_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ObfuscationSetting:
+def _deserialize_json(data: dict) -> ObfuscationSetting:
     out: ObfuscationSetting = {}  # type: ignore[typeddict-item]
     if data.get("obfuscationSettingType") is not None:
         import capo_lex_models_v2.types.obfuscation_setting_type
 
         out["obfuscation_setting_type"] = (
-            capo_lex_models_v2.types.obfuscation_setting_type.deserialize_json(
+            capo_lex_models_v2.types.obfuscation_setting_type._deserialize_json(
                 data["obfuscationSettingType"]
             )
         )

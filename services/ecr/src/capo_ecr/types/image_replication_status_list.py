@@ -11,7 +11,7 @@ ImageReplicationStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImageReplicationStatusList:
+def _deserialize_aws_json_1_1(data: list) -> ImageReplicationStatusList:
     import capo_ecr.types.image_replication_status
 
     out: ImageReplicationStatusList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ImageReplicationStatusList:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.image_replication_status.deserialize_aws_json_1_1(item)
+            capo_ecr.types.image_replication_status._deserialize_aws_json_1_1(item)
         )
     return out

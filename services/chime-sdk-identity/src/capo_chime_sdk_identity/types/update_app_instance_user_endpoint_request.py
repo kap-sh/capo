@@ -27,7 +27,7 @@ class UpdateAppInstanceUserEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppInstanceUserEndpointRequest) -> dict:
+def _serialize_json(value: UpdateAppInstanceUserEndpointRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,14 +35,14 @@ def serialize_json(value: UpdateAppInstanceUserEndpointRequest) -> dict:
         import capo_chime_sdk_identity.types.allow_messages
 
         out["AllowMessages"] = (
-            capo_chime_sdk_identity.types.allow_messages.serialize_json(
+            capo_chime_sdk_identity.types.allow_messages._serialize_json(
                 value["allow_messages"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAppInstanceUserEndpointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAppInstanceUserEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

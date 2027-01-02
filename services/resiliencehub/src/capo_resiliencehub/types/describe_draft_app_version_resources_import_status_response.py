@@ -33,7 +33,7 @@ class DescribeDraftAppVersionResourcesImportStatusResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DescribeDraftAppVersionResourcesImportStatusResponse:
     out: DescribeDraftAppVersionResourcesImportStatusResponse = {}  # type: ignore[typeddict-item]
@@ -49,7 +49,7 @@ def deserialize_json(
         import capo_resiliencehub.types.resource_import_status_type
 
         out["status"] = (
-            capo_resiliencehub.types.resource_import_status_type.deserialize_json(
+            capo_resiliencehub.types.resource_import_status_type._deserialize_json(
                 data["status"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(
         import capo_resiliencehub.types.time_stamp
 
         out["status_change_time"] = (
-            capo_resiliencehub.types.time_stamp.deserialize_json(
+            capo_resiliencehub.types.time_stamp._deserialize_json(
                 data["statusChangeTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(
         import capo_resiliencehub.types.error_detail_list
 
         out["error_details"] = (
-            capo_resiliencehub.types.error_detail_list.deserialize_json(
+            capo_resiliencehub.types.error_detail_list._deserialize_json(
                 data["errorDetails"]
             )
         )

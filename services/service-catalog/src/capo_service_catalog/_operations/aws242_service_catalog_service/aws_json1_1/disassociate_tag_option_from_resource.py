@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagOptionNotMigratedException":
-            raise capo_service_catalog.errors.tag_option_not_migrated_exception.TagOptionNotMigratedException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.tag_option_not_migrated_exception.TagOptionNotMigratedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
         "AWS242ServiceCatalogService.DisassociateTagOptionFromResource"
     )
     body: bytes | None = json.dumps(
-        capo_service_catalog.types.disassociate_tag_option_from_resource_input.serialize_aws_json_1_1(
+        capo_service_catalog.types.disassociate_tag_option_from_resource_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

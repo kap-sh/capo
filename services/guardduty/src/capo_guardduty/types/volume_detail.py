@@ -27,7 +27,7 @@ class VolumeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VolumeDetail:
+def _deserialize_json(data: dict) -> VolumeDetail:
     out: VolumeDetail = {}  # type: ignore[typeddict-item]
     if data.get("volumeArn") is not None:
         out["volume_arn"] = data["volumeArn"]

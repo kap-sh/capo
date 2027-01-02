@@ -30,7 +30,7 @@ class ChainedInvokeStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChainedInvokeStartedDetails:
+def _deserialize_json(data: dict) -> ChainedInvokeStartedDetails:
     out: ChainedInvokeStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("FunctionName") is not None:
         out["function_name"] = data["FunctionName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ChainedInvokeStartedDetails:
     if data.get("Input") is not None:
         import capo_lambda.types.event_input
 
-        out["input"] = capo_lambda.types.event_input.deserialize_json(data["Input"])
+        out["input"] = capo_lambda.types.event_input._deserialize_json(data["Input"])
     if data.get("ExecutedVersion") is not None:
         out["executed_version"] = data["ExecutedVersion"]
     if data.get("DurableExecutionArn") is not None:
@@ -49,10 +49,10 @@ def deserialize_json(data: dict) -> ChainedInvokeStartedDetails:
     return out
 
 
-def redact_sensitive(value: ChainedInvokeStartedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ChainedInvokeStartedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_lambda.types.event_input
 
-        out["input"] = capo_lambda.types.event_input.redact_sensitive(value["input"])
+        out["input"] = capo_lambda.types.event_input._redact_sensitive(value["input"])
     return out

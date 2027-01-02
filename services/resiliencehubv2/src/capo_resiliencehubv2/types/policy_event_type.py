@@ -11,9 +11,9 @@ PolicyEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyEventType) -> str:
+def _serialize_json(value: PolicyEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PolicyEventType:
+def _deserialize_json(data: str) -> PolicyEventType:
     return cast(PolicyEventType, data)

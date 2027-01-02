@@ -16,14 +16,14 @@ class ExtractionDefinitionDisplay(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionDefinitionDisplay) -> dict:
+def _serialize_json(value: ExtractionDefinitionDisplay) -> dict:
     out: dict = {}
     if "label" in value:
         out["Label"] = value["label"]
     return out
 
 
-def deserialize_json(data: dict) -> ExtractionDefinitionDisplay:
+def _deserialize_json(data: dict) -> ExtractionDefinitionDisplay:
     out: ExtractionDefinitionDisplay = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]

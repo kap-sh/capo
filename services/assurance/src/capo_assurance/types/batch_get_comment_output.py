@@ -17,12 +17,12 @@ class BatchGetCommentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetCommentOutput:
+def _deserialize_cbor(data: dict) -> BatchGetCommentOutput:
     out: BatchGetCommentOutput = {}  # type: ignore[typeddict-item]
     if data.get("comments") is not None:
         import capo_assurance.types.comment_list
 
-        out["comments"] = capo_assurance.types.comment_list.deserialize_cbor(
+        out["comments"] = capo_assurance.types.comment_list._deserialize_cbor(
             data["comments"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_cbor(data: dict) -> BatchGetCommentOutput:
         import capo_assurance.types.batch_get_comment_error_list
 
         out["errors"] = (
-            capo_assurance.types.batch_get_comment_error_list.deserialize_cbor(
+            capo_assurance.types.batch_get_comment_error_list._deserialize_cbor(
                 data["errors"]
             )
         )
@@ -40,12 +40,12 @@ def deserialize_cbor(data: dict) -> BatchGetCommentOutput:
     return out
 
 
-def redact_sensitive(value: BatchGetCommentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetCommentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:
         import capo_assurance.types.comment_list
 
-        out["comments"] = capo_assurance.types.comment_list.redact_sensitive(
+        out["comments"] = capo_assurance.types.comment_list._redact_sensitive(
             value["comments"]
         )
     return out

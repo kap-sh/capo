@@ -20,6 +20,6 @@ class ListRestoreTestingSelectionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRestoreTestingSelectionsInput) -> dict:
+def _serialize_json(value: ListRestoreTestingSelectionsInput) -> dict:
     out: dict = {}
     return out

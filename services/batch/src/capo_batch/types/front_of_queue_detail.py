@@ -19,13 +19,15 @@ class FrontOfQueueDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FrontOfQueueDetail:
+def _deserialize_json(data: dict) -> FrontOfQueueDetail:
     out: FrontOfQueueDetail = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_batch.types.front_of_queue_job_summary_list
 
-        out["jobs"] = capo_batch.types.front_of_queue_job_summary_list.deserialize_json(
-            data["jobs"]
+        out["jobs"] = (
+            capo_batch.types.front_of_queue_job_summary_list._deserialize_json(
+                data["jobs"]
+            )
         )
     if data.get("lastUpdatedAt") is not None:
         out["last_updated_at"] = data["lastUpdatedAt"]

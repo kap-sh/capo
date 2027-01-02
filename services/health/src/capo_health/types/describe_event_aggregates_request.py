@@ -23,18 +23,18 @@ class DescribeEventAggregatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventAggregatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventAggregatesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.event_filter
 
-        out["filter"] = capo_health.types.event_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_health.types.event_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     import capo_health.types.event_aggregate_field
 
     out["aggregateField"] = (
-        capo_health.types.event_aggregate_field.serialize_aws_json_1_1(
+        capo_health.types.event_aggregate_field._serialize_aws_json_1_1(
             value["aggregate_field"]
         )
     )
@@ -46,15 +46,15 @@ def serialize_aws_json_1_1(value: DescribeEventAggregatesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventAggregatesRequest) -> dict:
+def _serialize_cbor(value: DescribeEventAggregatesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.event_filter
 
-        out["filter"] = capo_health.types.event_filter.serialize_cbor(value["filter"])
+        out["filter"] = capo_health.types.event_filter._serialize_cbor(value["filter"])
     import capo_health.types.event_aggregate_field
 
-    out["aggregateField"] = capo_health.types.event_aggregate_field.serialize_cbor(
+    out["aggregateField"] = capo_health.types.event_aggregate_field._serialize_cbor(
         value["aggregate_field"]
     )
     if "max_results" in value:

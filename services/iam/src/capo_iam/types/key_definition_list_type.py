@@ -13,7 +13,7 @@ keyDefinitionListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: keyDefinitionListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_iam.types.context_provider_key_definition
@@ -22,23 +22,23 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_iam.types.context_provider_key_definition.serialize_query(
+        capo_iam.types.context_provider_key_definition._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> keyDefinitionListType:
+def _deserialize_query(el: Element) -> keyDefinitionListType:
     import capo_iam.types.context_provider_key_definition
 
     out: keyDefinitionListType = []
     for child in el.findall("member"):
         out.append(
-            capo_iam.types.context_provider_key_definition.deserialize_query(child)
+            capo_iam.types.context_provider_key_definition._deserialize_query(child)
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: keyDefinitionListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_iam.types.context_provider_key_definition
@@ -47,17 +47,17 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_iam.types.context_provider_key_definition.serialize_query(
+        capo_iam.types.context_provider_key_definition._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> keyDefinitionListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> keyDefinitionListType:
     import capo_iam.types.context_provider_key_definition
 
     out: keyDefinitionListType = []
     for child in parent.findall(tag):
         out.append(
-            capo_iam.types.context_provider_key_definition.deserialize_query(child)
+            capo_iam.types.context_provider_key_definition._deserialize_query(child)
         )
     return out

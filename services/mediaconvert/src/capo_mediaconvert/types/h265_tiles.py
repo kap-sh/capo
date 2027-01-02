@@ -10,9 +10,9 @@ H265Tiles: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265Tiles) -> str:
+def _serialize_json(value: H265Tiles) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265Tiles:
+def _deserialize_json(data: str) -> H265Tiles:
     return cast(H265Tiles, data)

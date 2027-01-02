@@ -14,7 +14,7 @@ class GetSqlInjectionMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSqlInjectionMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSqlInjectionMatchSetRequest) -> dict:
     out: dict = {}
     out["SqlInjectionMatchSetId"] = value["sql_injection_match_set_id"]
     return out

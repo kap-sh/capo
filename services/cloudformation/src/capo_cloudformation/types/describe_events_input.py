@@ -28,7 +28,7 @@ class DescribeEventsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeEventsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,7 +41,7 @@ def serialize_query(
     if "filters" in value:
         import capo_cloudformation.types.event_filter
 
-        capo_cloudformation.types.event_filter.serialize_query(
+        capo_cloudformation.types.event_filter._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "next_token" in value:

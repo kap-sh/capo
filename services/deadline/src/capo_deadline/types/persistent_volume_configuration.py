@@ -28,7 +28,7 @@ class PersistentVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersistentVolumeConfiguration) -> dict:
+def _serialize_json(value: PersistentVolumeConfiguration) -> dict:
     out: dict = {}
     out["sizeGiB"] = value.get("size_gi_b", 250)
     out["iops"] = value.get("iops", 3000)
@@ -38,7 +38,7 @@ def serialize_json(value: PersistentVolumeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PersistentVolumeConfiguration:
+def _deserialize_json(data: dict) -> PersistentVolumeConfiguration:
     out: PersistentVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sizeGiB") is not None:
         out["size_gi_b"] = data["sizeGiB"]

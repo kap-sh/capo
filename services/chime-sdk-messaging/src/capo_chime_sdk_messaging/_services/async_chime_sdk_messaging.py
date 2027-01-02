@@ -244,7 +244,7 @@ class AsyncChimeSDKMessagingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -321,7 +321,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateChannelFlow")
         )
         input_: capo_chime_sdk_messaging.types.associate_channel_flow_request.AssociateChannelFlowRequest = {
@@ -393,11 +393,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.batch_create_channel_membership_response
 
-            return capo_chime_sdk_messaging.types.batch_create_channel_membership_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.batch_create_channel_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchCreateChannelMembership", redact_output=_redact_output
@@ -473,11 +473,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.channel_flow_callback_request
 
-            return capo_chime_sdk_messaging.types.channel_flow_callback_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.channel_flow_callback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ChannelFlowCallback", redact_input=_redact_input),
         )
@@ -583,12 +583,12 @@ class AsyncChimeSDKMessagingClient:
             import capo_chime_sdk_messaging.types.create_channel_request
 
             return (
-                capo_chime_sdk_messaging.types.create_channel_request.redact_sensitive(
+                capo_chime_sdk_messaging.types.create_channel_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannel", redact_input=_redact_input),
         )
@@ -674,11 +674,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.create_channel_ban_response
 
-            return capo_chime_sdk_messaging.types.create_channel_ban_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.create_channel_ban_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannelBan", redact_output=_redact_output),
         )
@@ -749,11 +749,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.create_channel_flow_request
 
-            return capo_chime_sdk_messaging.types.create_channel_flow_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.create_channel_flow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannelFlow", redact_input=_redact_input),
         )
@@ -830,11 +830,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.create_channel_membership_response
 
-            return capo_chime_sdk_messaging.types.create_channel_membership_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.create_channel_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannelMembership", redact_output=_redact_output),
         )
@@ -902,11 +902,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.create_channel_moderator_response
 
-            return capo_chime_sdk_messaging.types.create_channel_moderator_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.create_channel_moderator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannelModerator", redact_output=_redact_output),
         )
@@ -961,7 +961,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_chime_sdk_messaging.types.delete_channel_request.DeleteChannelRequest = {
@@ -1015,7 +1015,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelBan")
         )
         input_: capo_chime_sdk_messaging.types.delete_channel_ban_request.DeleteChannelBanRequest = {
@@ -1067,7 +1067,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelFlow")
         )
         input_: capo_chime_sdk_messaging.types.delete_channel_flow_request.DeleteChannelFlowRequest = {
@@ -1125,7 +1125,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelMembership")
         )
         input_: capo_chime_sdk_messaging.types.delete_channel_membership_request.DeleteChannelMembershipRequest = {
@@ -1186,7 +1186,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelMessage")
         )
         input_: capo_chime_sdk_messaging.types.delete_channel_message_request.DeleteChannelMessageRequest = {
@@ -1243,7 +1243,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelModerator")
         )
         input_: capo_chime_sdk_messaging.types.delete_channel_moderator_request.DeleteChannelModeratorRequest = {
@@ -1294,7 +1294,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMessagingStreamingConfigurations")
         )
         input_: capo_chime_sdk_messaging.types.delete_messaging_streaming_configurations_request.DeleteMessagingStreamingConfigurationsRequest = {
@@ -1352,11 +1352,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChannel", redact_output=_redact_output),
         )
@@ -1419,11 +1419,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_ban_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_ban_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_ban_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChannelBan", redact_output=_redact_output),
         )
@@ -1482,11 +1482,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_flow_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_flow_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChannelFlow", redact_output=_redact_output),
         )
@@ -1552,11 +1552,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_membership_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_membership_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChannelMembership", redact_output=_redact_output),
         )
@@ -1621,11 +1621,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_membership_for_app_instance_user_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_membership_for_app_instance_user_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_membership_for_app_instance_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeChannelMembershipForAppInstanceUser",
@@ -1691,11 +1691,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_moderated_by_app_instance_user_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_moderated_by_app_instance_user_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_moderated_by_app_instance_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeChannelModeratedByAppInstanceUser",
@@ -1762,11 +1762,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.describe_channel_moderator_response
 
-            return capo_chime_sdk_messaging.types.describe_channel_moderator_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.describe_channel_moderator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChannelModerator", redact_output=_redact_output),
         )
@@ -1824,7 +1824,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateChannelFlow")
         )
         input_: capo_chime_sdk_messaging.types.disassociate_channel_flow_request.DisassociateChannelFlowRequest = {
@@ -1886,11 +1886,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.get_channel_membership_preferences_response
 
-            return capo_chime_sdk_messaging.types.get_channel_membership_preferences_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.get_channel_membership_preferences_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetChannelMembershipPreferences", redact_output=_redact_output
@@ -1960,11 +1960,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.get_channel_message_response
 
-            return capo_chime_sdk_messaging.types.get_channel_message_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.get_channel_message_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetChannelMessage", redact_output=_redact_output),
         )
@@ -2028,7 +2028,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannelMessageStatus")
         )
         input_: capo_chime_sdk_messaging.types.get_channel_message_status_request.GetChannelMessageStatusRequest = {
@@ -2084,7 +2084,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMessagingSessionEndpoint")
         )
         input_: capo_chime_sdk_messaging.types.get_messaging_session_endpoint_request.GetMessagingSessionEndpointRequest = {}
@@ -2136,7 +2136,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMessagingStreamingConfigurations")
         )
         input_: capo_chime_sdk_messaging.types.get_messaging_streaming_configurations_request.GetMessagingStreamingConfigurationsRequest = {
@@ -2202,7 +2202,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_bans_request
 
-            return capo_chime_sdk_messaging.types.list_channel_bans_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_bans_request._redact_sensitive(
                 input_
             )
 
@@ -2211,11 +2211,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_bans_response
 
-            return capo_chime_sdk_messaging.types.list_channel_bans_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_bans_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelBans",
@@ -2317,7 +2317,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_flows_request
 
-            return capo_chime_sdk_messaging.types.list_channel_flows_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_flows_request._redact_sensitive(
                 input_
             )
 
@@ -2326,11 +2326,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_flows_response
 
-            return capo_chime_sdk_messaging.types.list_channel_flows_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_flows_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelFlows",
@@ -2439,7 +2439,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_memberships_request
 
-            return capo_chime_sdk_messaging.types.list_channel_memberships_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_memberships_request._redact_sensitive(
                 input_
             )
 
@@ -2448,11 +2448,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_memberships_response
 
-            return capo_chime_sdk_messaging.types.list_channel_memberships_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_memberships_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelMemberships",
@@ -2570,7 +2570,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_memberships_for_app_instance_user_request
 
-            return capo_chime_sdk_messaging.types.list_channel_memberships_for_app_instance_user_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_memberships_for_app_instance_user_request._redact_sensitive(
                 input_
             )
 
@@ -2579,11 +2579,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_memberships_for_app_instance_user_response
 
-            return capo_chime_sdk_messaging.types.list_channel_memberships_for_app_instance_user_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_memberships_for_app_instance_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelMembershipsForAppInstanceUser",
@@ -2706,7 +2706,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_messages_request
 
-            return capo_chime_sdk_messaging.types.list_channel_messages_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_messages_request._redact_sensitive(
                 input_
             )
 
@@ -2715,11 +2715,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_messages_response
 
-            return capo_chime_sdk_messaging.types.list_channel_messages_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_messages_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelMessages",
@@ -2847,7 +2847,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_moderators_request
 
-            return capo_chime_sdk_messaging.types.list_channel_moderators_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_moderators_request._redact_sensitive(
                 input_
             )
 
@@ -2856,11 +2856,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channel_moderators_response
 
-            return capo_chime_sdk_messaging.types.list_channel_moderators_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channel_moderators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelModerators",
@@ -2969,7 +2969,7 @@ class AsyncChimeSDKMessagingClient:
             import capo_chime_sdk_messaging.types.list_channels_request
 
             return (
-                capo_chime_sdk_messaging.types.list_channels_request.redact_sensitive(
+                capo_chime_sdk_messaging.types.list_channels_request._redact_sensitive(
                     input_
                 )
             )
@@ -2980,12 +2980,12 @@ class AsyncChimeSDKMessagingClient:
             import capo_chime_sdk_messaging.types.list_channels_response
 
             return (
-                capo_chime_sdk_messaging.types.list_channels_response.redact_sensitive(
+                capo_chime_sdk_messaging.types.list_channels_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannels", redact_input=_redact_input, redact_output=_redact_output
@@ -3091,7 +3091,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channels_associated_with_channel_flow_request
 
-            return capo_chime_sdk_messaging.types.list_channels_associated_with_channel_flow_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channels_associated_with_channel_flow_request._redact_sensitive(
                 input_
             )
 
@@ -3100,11 +3100,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channels_associated_with_channel_flow_response
 
-            return capo_chime_sdk_messaging.types.list_channels_associated_with_channel_flow_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channels_associated_with_channel_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelsAssociatedWithChannelFlow",
@@ -3207,7 +3207,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channels_moderated_by_app_instance_user_request
 
-            return capo_chime_sdk_messaging.types.list_channels_moderated_by_app_instance_user_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channels_moderated_by_app_instance_user_request._redact_sensitive(
                 input_
             )
 
@@ -3216,11 +3216,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_channels_moderated_by_app_instance_user_response
 
-            return capo_chime_sdk_messaging.types.list_channels_moderated_by_app_instance_user_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_channels_moderated_by_app_instance_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListChannelsModeratedByAppInstanceUser",
@@ -3327,7 +3327,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_sub_channels_request
 
-            return capo_chime_sdk_messaging.types.list_sub_channels_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_sub_channels_request._redact_sensitive(
                 input_
             )
 
@@ -3336,11 +3336,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_sub_channels_response
 
-            return capo_chime_sdk_messaging.types.list_sub_channels_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_sub_channels_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListSubChannels",
@@ -3434,11 +3434,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.list_tags_for_resource_response
 
-            return capo_chime_sdk_messaging.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -3499,7 +3499,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutChannelExpirationSettings")
         )
         input_: capo_chime_sdk_messaging.types.put_channel_expiration_settings_request.PutChannelExpirationSettingsRequest = {
@@ -3566,7 +3566,7 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.put_channel_membership_preferences_request
 
-            return capo_chime_sdk_messaging.types.put_channel_membership_preferences_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.put_channel_membership_preferences_request._redact_sensitive(
                 input_
             )
 
@@ -3575,11 +3575,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.put_channel_membership_preferences_response
 
-            return capo_chime_sdk_messaging.types.put_channel_membership_preferences_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.put_channel_membership_preferences_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutChannelMembershipPreferences",
@@ -3642,7 +3642,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMessagingStreamingConfigurations")
         )
         input_: capo_chime_sdk_messaging.types.put_messaging_streaming_configurations_request.PutMessagingStreamingConfigurationsRequest = {
@@ -3703,7 +3703,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RedactChannelMessage")
         )
         input_: capo_chime_sdk_messaging.types.redact_channel_message_request.RedactChannelMessageRequest = {
@@ -3777,10 +3777,8 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.search_channels_request
 
-            return (
-                capo_chime_sdk_messaging.types.search_channels_request.redact_sensitive(
-                    input_
-                )
+            return capo_chime_sdk_messaging.types.search_channels_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -3788,11 +3786,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.search_channels_response
 
-            return capo_chime_sdk_messaging.types.search_channels_response.redact_sensitive(
+            return capo_chime_sdk_messaging.types.search_channels_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchChannels",
@@ -3924,11 +3922,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.send_channel_message_request
 
-            return capo_chime_sdk_messaging.types.send_channel_message_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.send_channel_message_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendChannelMessage", redact_input=_redact_input),
         )
@@ -4005,11 +4003,13 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.tag_resource_request
 
-            return capo_chime_sdk_messaging.types.tag_resource_request.redact_sensitive(
-                input_
+            return (
+                capo_chime_sdk_messaging.types.tag_resource_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -4068,12 +4068,12 @@ class AsyncChimeSDKMessagingClient:
             import capo_chime_sdk_messaging.types.untag_resource_request
 
             return (
-                capo_chime_sdk_messaging.types.untag_resource_request.redact_sensitive(
+                capo_chime_sdk_messaging.types.untag_resource_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -4145,12 +4145,12 @@ class AsyncChimeSDKMessagingClient:
             import capo_chime_sdk_messaging.types.update_channel_request
 
             return (
-                capo_chime_sdk_messaging.types.update_channel_request.redact_sensitive(
+                capo_chime_sdk_messaging.types.update_channel_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChannel", redact_input=_redact_input),
         )
@@ -4219,11 +4219,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.update_channel_flow_request
 
-            return capo_chime_sdk_messaging.types.update_channel_flow_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.update_channel_flow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChannelFlow", redact_input=_redact_input),
         )
@@ -4299,11 +4299,11 @@ class AsyncChimeSDKMessagingClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_messaging.types.update_channel_message_request
 
-            return capo_chime_sdk_messaging.types.update_channel_message_request.redact_sensitive(
+            return capo_chime_sdk_messaging.types.update_channel_message_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChannelMessage", redact_input=_redact_input),
         )
@@ -4367,7 +4367,7 @@ class AsyncChimeSDKMessagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannelReadMarker")
         )
         input_: capo_chime_sdk_messaging.types.update_channel_read_marker_request.UpdateChannelReadMarkerRequest = {

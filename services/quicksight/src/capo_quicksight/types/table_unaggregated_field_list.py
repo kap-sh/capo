@@ -11,30 +11,30 @@ TableUnaggregatedFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableUnaggregatedFieldList) -> list:
+def _serialize_json(value: TableUnaggregatedFieldList) -> list:
     import capo_quicksight.types.unaggregated_field
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.unaggregated_field.serialize_json(item))
+        out.append(capo_quicksight.types.unaggregated_field._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TableUnaggregatedFieldList:
+def _deserialize_json(data: list) -> TableUnaggregatedFieldList:
     import capo_quicksight.types.unaggregated_field
 
     out: TableUnaggregatedFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.unaggregated_field.deserialize_json(item))
+        out.append(capo_quicksight.types.unaggregated_field._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TableUnaggregatedFieldList) -> list[Any]:
+def _redact_sensitive(value: TableUnaggregatedFieldList) -> list[Any]:
     import capo_quicksight.types.unaggregated_field
 
     return [
-        capo_quicksight.types.unaggregated_field.redact_sensitive(item)
+        capo_quicksight.types.unaggregated_field._redact_sensitive(item)
         for item in value
     ]

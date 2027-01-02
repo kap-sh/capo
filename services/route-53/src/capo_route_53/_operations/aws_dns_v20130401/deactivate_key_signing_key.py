@@ -50,31 +50,31 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidKeySigningKeyStatus":
-            raise capo_route_53.errors.invalid_key_signing_key_status.InvalidKeySigningKeyStatus.from_xml(
+            raise capo_route_53.errors.invalid_key_signing_key_status.InvalidKeySigningKeyStatus._from_xml(
                 error_el, message, response=response
             )
         case "InvalidSigningStatus":
-            raise capo_route_53.errors.invalid_signing_status.InvalidSigningStatus.from_xml(
+            raise capo_route_53.errors.invalid_signing_status.InvalidSigningStatus._from_xml(
                 error_el, message, response=response
             )
         case "KeySigningKeyInParentDSRecord":
-            raise capo_route_53.errors.key_signing_key_in_parent_ds_record.KeySigningKeyInParentDSRecord.from_xml(
+            raise capo_route_53.errors.key_signing_key_in_parent_ds_record.KeySigningKeyInParentDSRecord._from_xml(
                 error_el, message, response=response
             )
         case "KeySigningKeyInUse":
-            raise capo_route_53.errors.key_signing_key_in_use.KeySigningKeyInUse.from_xml(
+            raise capo_route_53.errors.key_signing_key_in_use.KeySigningKeyInUse._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchKeySigningKey":
-            raise capo_route_53.errors.no_such_key_signing_key.NoSuchKeySigningKey.from_xml(
+            raise capo_route_53.errors.no_such_key_signing_key.NoSuchKeySigningKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -84,7 +84,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse:
-    out: capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse = capo_route_53.types.deactivate_key_signing_key_response.deserialize_xml(
+    out: capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse = capo_route_53.types.deactivate_key_signing_key_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -93,7 +93,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse:
-    out: capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse = capo_route_53.types.deactivate_key_signing_key_response.deserialize_xml(
+    out: capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse = capo_route_53.types.deactivate_key_signing_key_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

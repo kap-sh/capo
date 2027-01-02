@@ -35,7 +35,7 @@ class UpdateRecommendationStatusRequestEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationStatusRequestEntry) -> dict:
+def _serialize_json(value: UpdateRecommendationStatusRequestEntry) -> dict:
     out: dict = {}
     out["entryId"] = value["entry_id"]
     out["referenceId"] = value["reference_id"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateRecommendationStatusRequestEntry) -> dict:
         import capo_resiliencehub.types.update_recommendation_status_item
 
         out["item"] = (
-            capo_resiliencehub.types.update_recommendation_status_item.serialize_json(
+            capo_resiliencehub.types.update_recommendation_status_item._serialize_json(
                 value["item"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateRecommendationStatusRequestEntry) -> dict:
         import capo_resiliencehub.types.exclude_recommendation_reason
 
         out["excludeReason"] = (
-            capo_resiliencehub.types.exclude_recommendation_reason.serialize_json(
+            capo_resiliencehub.types.exclude_recommendation_reason._serialize_json(
                 value["exclude_reason"]
             )
         )

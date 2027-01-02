@@ -12,5 +12,5 @@ OverallChangeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OverallChangeStatus:
+def _deserialize_json(data: str) -> OverallChangeStatus:
     return cast(OverallChangeStatus, data)

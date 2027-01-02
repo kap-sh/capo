@@ -29,7 +29,7 @@ class DescribeReportCreationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReportCreationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReportCreationOutput:
     out: DescribeReportCreationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReportCreationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeReportCreationOutput:
+def _deserialize_cbor(data: dict) -> DescribeReportCreationOutput:
     out: DescribeReportCreationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

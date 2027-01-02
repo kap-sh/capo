@@ -11,7 +11,7 @@ CloudWatchLoggingOptionDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CloudWatchLoggingOptionDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> CloudWatchLoggingOptionDescriptions:
     import capo_kinesis_analytics.types.cloud_watch_logging_option_description
 
     out: CloudWatchLoggingOptionDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CloudWatchLoggingOptionDescriptions:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics.types.cloud_watch_logging_option_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.cloud_watch_logging_option_description._deserialize_aws_json_1_1(
                 item
             )
         )

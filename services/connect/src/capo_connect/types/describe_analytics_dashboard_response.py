@@ -18,13 +18,13 @@ class DescribeAnalyticsDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAnalyticsDashboardResponse:
+def _deserialize_json(data: dict) -> DescribeAnalyticsDashboardResponse:
     out: DescribeAnalyticsDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dashboard") is not None:
         import capo_connect.types.analytics_dashboard_definition
 
         out["dashboard"] = (
-            capo_connect.types.analytics_dashboard_definition.deserialize_json(
+            capo_connect.types.analytics_dashboard_definition._deserialize_json(
                 data["Dashboard"]
             )
         )

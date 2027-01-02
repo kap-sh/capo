@@ -19,13 +19,13 @@ class ListModelCardVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListModelCardVersionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListModelCardVersionsResponse:
     out: ListModelCardVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardVersionSummaryList") is not None:
         import capo_sagemaker.types.model_card_version_summary_list
 
         out["model_card_version_summary_list"] = (
-            capo_sagemaker.types.model_card_version_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_version_summary_list._deserialize_aws_json_1_1(
                 data["ModelCardVersionSummaryList"]
             )
         )

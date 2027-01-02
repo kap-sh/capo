@@ -20,13 +20,13 @@ class UpdateCaseCommentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCaseCommentRequest) -> dict:
+def _serialize_json(value: UpdateCaseCommentRequest) -> dict:
     out: dict = {}
     out["body"] = value["body"]
     return out
 
 
-def redact_sensitive(value: UpdateCaseCommentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCaseCommentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

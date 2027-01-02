@@ -37,7 +37,7 @@ class ListFHIRExportJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFHIRExportJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFHIRExportJobsRequest) -> dict:
     out: dict = {}
     out["DatastoreId"] = value["datastore_id"]
     if "next_token" in value:
@@ -49,14 +49,14 @@ def serialize_aws_json_1_0(value: ListFHIRExportJobsRequest) -> dict:
     if "job_status" in value:
         import capo_healthlake.types.job_status
 
-        out["JobStatus"] = capo_healthlake.types.job_status.serialize_aws_json_1_0(
+        out["JobStatus"] = capo_healthlake.types.job_status._serialize_aws_json_1_0(
             value["job_status"]
         )
     if "submitted_before" in value:
         import capo_healthlake.types.health_lake_timestamp
 
         out["SubmittedBefore"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._serialize_aws_json_1_0(
                 value["submitted_before"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: ListFHIRExportJobsRequest) -> dict:
         import capo_healthlake.types.health_lake_timestamp
 
         out["SubmittedAfter"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._serialize_aws_json_1_0(
                 value["submitted_after"]
             )
         )

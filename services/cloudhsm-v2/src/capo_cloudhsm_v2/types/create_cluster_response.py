@@ -14,24 +14,24 @@ class CreateClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateClusterResponse:
     out: CreateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:
         import capo_cloudhsm_v2.types.cluster
 
-        out["cluster"] = capo_cloudhsm_v2.types.cluster.deserialize_aws_json_1_1(
+        out["cluster"] = capo_cloudhsm_v2.types.cluster._deserialize_aws_json_1_1(
             data["Cluster"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateClusterResponse:
+def _deserialize_cbor(data: dict) -> CreateClusterResponse:
     out: CreateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:
         import capo_cloudhsm_v2.types.cluster
 
-        out["cluster"] = capo_cloudhsm_v2.types.cluster.deserialize_cbor(
+        out["cluster"] = capo_cloudhsm_v2.types.cluster._deserialize_cbor(
             data["Cluster"]
         )
     return out

@@ -16,26 +16,26 @@ class RuntimeHints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeHints) -> dict:
+def _serialize_json(value: RuntimeHints) -> dict:
     out: dict = {}
     if "slot_hints" in value:
         import capo_lex_runtime_v2.types.slot_hints_intent_map
 
         out["slotHints"] = (
-            capo_lex_runtime_v2.types.slot_hints_intent_map.serialize_json(
+            capo_lex_runtime_v2.types.slot_hints_intent_map._serialize_json(
                 value["slot_hints"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeHints:
+def _deserialize_json(data: dict) -> RuntimeHints:
     out: RuntimeHints = {}  # type: ignore[typeddict-item]
     if data.get("slotHints") is not None:
         import capo_lex_runtime_v2.types.slot_hints_intent_map
 
         out["slot_hints"] = (
-            capo_lex_runtime_v2.types.slot_hints_intent_map.deserialize_json(
+            capo_lex_runtime_v2.types.slot_hints_intent_map._deserialize_json(
                 data["slotHints"]
             )
         )

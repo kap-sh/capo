@@ -35,7 +35,7 @@ class GetMetricDataQueryDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetMetricDataQueryDefinitionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetMetricDataQueryDefinitionOutput:
     out: GetMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,26 +48,26 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricDataQueryDefinitionOutput:
     if data.get("Type") is not None:
         import capo_cloudwatch.types.query_type
 
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_aws_json_1_0(
+        out["type"] = capo_cloudwatch.types.query_type._deserialize_aws_json_1_0(
             data["Type"]
         )
     if data.get("CreatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetMetricDataQueryDefinitionOutput:
+def _deserialize_query(el: Element) -> GetMetricDataQueryDefinitionOutput:
     out: GetMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -85,26 +85,26 @@ def deserialize_query(el: Element) -> GetMetricDataQueryDefinitionOutput:
     if child_type is not None:
         import capo_cloudwatch.types.query_type
 
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_query(child_type)
+        out["type"] = capo_cloudwatch.types.query_type._deserialize_query(child_type)
     child_created_at = el.find("CreatedAt")
     if child_created_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_created_at
         )
     child_updated_at = el.find("UpdatedAt")
     if child_updated_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_updated_at
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMetricDataQueryDefinitionOutput:
+def _deserialize_cbor(data: dict) -> GetMetricDataQueryDefinitionOutput:
     out: GetMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -117,23 +117,23 @@ def deserialize_cbor(data: dict) -> GetMetricDataQueryDefinitionOutput:
     if data.get("Type") is not None:
         import capo_cloudwatch.types.query_type
 
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_cloudwatch.types.query_type._deserialize_cbor(data["Type"])
     if data.get("CreatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetMetricDataQueryDefinitionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetMetricDataQueryDefinitionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

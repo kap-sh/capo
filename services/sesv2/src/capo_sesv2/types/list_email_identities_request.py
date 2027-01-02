@@ -20,12 +20,14 @@ class ListEmailIdentitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEmailIdentitiesRequest) -> dict:
+def _serialize_json(value: ListEmailIdentitiesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_sesv2.types.identity_filter
 
-        out["Filter"] = capo_sesv2.types.identity_filter.serialize_json(value["filter"])
+        out["Filter"] = capo_sesv2.types.identity_filter._serialize_json(
+            value["filter"]
+        )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "page_size" in value:

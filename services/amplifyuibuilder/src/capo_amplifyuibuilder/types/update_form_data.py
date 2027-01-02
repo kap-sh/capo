@@ -45,7 +45,7 @@ class UpdateFormData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFormData) -> dict:
+def _serialize_json(value: UpdateFormData) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateFormData) -> dict:
         import capo_amplifyuibuilder.types.form_data_type_config
 
         out["dataType"] = (
-            capo_amplifyuibuilder.types.form_data_type_config.serialize_json(
+            capo_amplifyuibuilder.types.form_data_type_config._serialize_json(
                 value["data_type"]
             )
         )
@@ -61,27 +61,27 @@ def serialize_json(value: UpdateFormData) -> dict:
         import capo_amplifyuibuilder.types.form_action_type
 
         out["formActionType"] = (
-            capo_amplifyuibuilder.types.form_action_type.serialize_json(
+            capo_amplifyuibuilder.types.form_action_type._serialize_json(
                 value["form_action_type"]
             )
         )
     if "fields" in value:
         import capo_amplifyuibuilder.types.fields_map
 
-        out["fields"] = capo_amplifyuibuilder.types.fields_map.serialize_json(
+        out["fields"] = capo_amplifyuibuilder.types.fields_map._serialize_json(
             value["fields"]
         )
     if "style" in value:
         import capo_amplifyuibuilder.types.form_style
 
-        out["style"] = capo_amplifyuibuilder.types.form_style.serialize_json(
+        out["style"] = capo_amplifyuibuilder.types.form_style._serialize_json(
             value["style"]
         )
     if "sectional_elements" in value:
         import capo_amplifyuibuilder.types.sectional_element_map
 
         out["sectionalElements"] = (
-            capo_amplifyuibuilder.types.sectional_element_map.serialize_json(
+            capo_amplifyuibuilder.types.sectional_element_map._serialize_json(
                 value["sectional_elements"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateFormData) -> dict:
     if "cta" in value:
         import capo_amplifyuibuilder.types.form_cta
 
-        out["cta"] = capo_amplifyuibuilder.types.form_cta.serialize_json(value["cta"])
+        out["cta"] = capo_amplifyuibuilder.types.form_cta._serialize_json(value["cta"])
     if "label_decorator" in value:
         out["labelDecorator"] = value["label_decorator"]
     return out

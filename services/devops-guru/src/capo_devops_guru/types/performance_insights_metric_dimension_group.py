@@ -26,7 +26,7 @@ class PerformanceInsightsMetricDimensionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceInsightsMetricDimensionGroup:
+def _deserialize_json(data: dict) -> PerformanceInsightsMetricDimensionGroup:
     out: PerformanceInsightsMetricDimensionGroup = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         out["group"] = data["Group"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricDimensionGroup:
         import capo_devops_guru.types.performance_insights_metric_dimensions
 
         out["dimensions"] = (
-            capo_devops_guru.types.performance_insights_metric_dimensions.deserialize_json(
+            capo_devops_guru.types.performance_insights_metric_dimensions._deserialize_json(
                 data["Dimensions"]
             )
         )

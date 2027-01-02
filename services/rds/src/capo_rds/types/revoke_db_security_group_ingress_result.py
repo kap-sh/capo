@@ -15,13 +15,13 @@ class RevokeDBSecurityGroupIngressResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RevokeDBSecurityGroupIngressResult:
+def _deserialize_query(el: Element) -> RevokeDBSecurityGroupIngressResult:
     out: RevokeDBSecurityGroupIngressResult = {}  # type: ignore[typeddict-item]
     child_db_security_group = el.find("DBSecurityGroup")
     if child_db_security_group is not None:
         import capo_rds.types.db_security_group
 
-        out["db_security_group"] = capo_rds.types.db_security_group.deserialize_query(
+        out["db_security_group"] = capo_rds.types.db_security_group._deserialize_query(
             child_db_security_group
         )
     return out

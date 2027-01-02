@@ -15,7 +15,7 @@ S3UserMetadata: TypeAlias = dict[
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     input_to_serialize: S3UserMetadata, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -25,7 +25,7 @@ def serialize_xml(
         SubElement(entry, "value").text = str(value)
 
 
-def deserialize_xml(el: Element) -> S3UserMetadata:
+def _deserialize_xml(el: Element) -> S3UserMetadata:
     out: S3UserMetadata = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -38,7 +38,7 @@ def deserialize_xml(el: Element) -> S3UserMetadata:
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     input_to_serialize: S3UserMetadata, parent: Element, tag: str
 ) -> None:
     for key, value in input_to_serialize.items():
@@ -47,7 +47,7 @@ def serialize_xml_flat(
         SubElement(entry, "value").text = str(value)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> S3UserMetadata:
+def _deserialize_xml_flat(parent: Element, tag: str) -> S3UserMetadata:
     out: S3UserMetadata = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

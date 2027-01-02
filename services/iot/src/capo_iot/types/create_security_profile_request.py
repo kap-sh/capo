@@ -43,25 +43,25 @@ class CreateSecurityProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityProfileRequest) -> dict:
+def _serialize_json(value: CreateSecurityProfileRequest) -> dict:
     out: dict = {}
     if "security_profile_description" in value:
         out["securityProfileDescription"] = value["security_profile_description"]
     if "behaviors" in value:
         import capo_iot.types.behaviors
 
-        out["behaviors"] = capo_iot.types.behaviors.serialize_json(value["behaviors"])
+        out["behaviors"] = capo_iot.types.behaviors._serialize_json(value["behaviors"])
     if "alert_targets" in value:
         import capo_iot.types.alert_targets
 
-        out["alertTargets"] = capo_iot.types.alert_targets.serialize_json(
+        out["alertTargets"] = capo_iot.types.alert_targets._serialize_json(
             value["alert_targets"]
         )
     if "additional_metrics_to_retain" in value:
         import capo_iot.types.additional_metrics_to_retain_list
 
         out["additionalMetricsToRetain"] = (
-            capo_iot.types.additional_metrics_to_retain_list.serialize_json(
+            capo_iot.types.additional_metrics_to_retain_list._serialize_json(
                 value["additional_metrics_to_retain"]
             )
         )
@@ -69,19 +69,19 @@ def serialize_json(value: CreateSecurityProfileRequest) -> dict:
         import capo_iot.types.additional_metrics_to_retain_v2_list
 
         out["additionalMetricsToRetainV2"] = (
-            capo_iot.types.additional_metrics_to_retain_v2_list.serialize_json(
+            capo_iot.types.additional_metrics_to_retain_v2_list._serialize_json(
                 value["additional_metrics_to_retain_v2"]
             )
         )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     if "metrics_export_config" in value:
         import capo_iot.types.metrics_export_config
 
         out["metricsExportConfig"] = (
-            capo_iot.types.metrics_export_config.serialize_json(
+            capo_iot.types.metrics_export_config._serialize_json(
                 value["metrics_export_config"]
             )
         )

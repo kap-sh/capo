@@ -12,9 +12,9 @@ SimpleCriterionKeyForJob: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleCriterionKeyForJob) -> str:
+def _serialize_json(value: SimpleCriterionKeyForJob) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SimpleCriterionKeyForJob:
+def _deserialize_json(data: str) -> SimpleCriterionKeyForJob:
     return cast(SimpleCriterionKeyForJob, data)

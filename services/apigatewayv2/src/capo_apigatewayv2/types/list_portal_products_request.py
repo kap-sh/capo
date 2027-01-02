@@ -18,6 +18,6 @@ class ListPortalProductsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPortalProductsRequest) -> dict:
+def _serialize_json(value: ListPortalProductsRequest) -> dict:
     out: dict = {}
     return out

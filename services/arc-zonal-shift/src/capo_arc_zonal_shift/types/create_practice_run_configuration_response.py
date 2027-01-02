@@ -29,7 +29,7 @@ class CreatePracticeRunConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePracticeRunConfigurationResponse:
+def _deserialize_json(data: dict) -> CreatePracticeRunConfigurationResponse:
     out: CreatePracticeRunConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreatePracticeRunConfigurationResponse:
         import capo_arc_zonal_shift.types.zonal_autoshift_status
 
         out["zonal_autoshift_status"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.deserialize_json(
+            capo_arc_zonal_shift.types.zonal_autoshift_status._deserialize_json(
                 data["zonalAutoshiftStatus"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CreatePracticeRunConfigurationResponse:
         import capo_arc_zonal_shift.types.practice_run_configuration
 
         out["practice_run_configuration"] = (
-            capo_arc_zonal_shift.types.practice_run_configuration.deserialize_json(
+            capo_arc_zonal_shift.types.practice_run_configuration._deserialize_json(
                 data["practiceRunConfiguration"]
             )
         )

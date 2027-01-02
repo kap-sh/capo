@@ -17,21 +17,21 @@ class FieldsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FieldsData:
+def _deserialize_aws_json_1_1(data: dict) -> FieldsData:
     out: FieldsData = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         import capo_cloudwatch_logs.types.data
 
-        out["data"] = capo_cloudwatch_logs.types.data.deserialize_aws_json_1_1(
+        out["data"] = capo_cloudwatch_logs.types.data._deserialize_aws_json_1_1(
             data["data"]
         )
     return out
 
 
-def deserialize_event_aws_json_1_1(message: Message) -> FieldsData:
+def _deserialize_event_aws_json_1_1(message: Message) -> FieldsData:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: FieldsData = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_1(json.loads(payload))
+        out = _deserialize_aws_json_1_1(json.loads(payload))
     return out

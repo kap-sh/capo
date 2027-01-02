@@ -25,7 +25,7 @@ class JobDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobDetails:
+def _deserialize_json(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> JobDetails:
     if data.get("startedOn") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["started_on"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["started_on"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["startedOn"]
         )
     else:
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> JobDetails:
     if data.get("completedOn") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["completed_on"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["completed_on"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["completedOn"]
         )
     if data.get("jobError") is not None:
         import capo_accessanalyzer.types.job_error
 
-        out["job_error"] = capo_accessanalyzer.types.job_error.deserialize_json(
+        out["job_error"] = capo_accessanalyzer.types.job_error._deserialize_json(
             data["jobError"]
         )
     return out

@@ -19,13 +19,13 @@ class ListAccessProfilesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAccessProfilesOutput:
+def _deserialize_cbor(data: dict) -> ListAccessProfilesOutput:
     out: ListAccessProfilesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudwatchomni.types.access_profile_summary_list
 
         out["items"] = (
-            capo_cloudwatchomni.types.access_profile_summary_list.deserialize_cbor(
+            capo_cloudwatchomni.types.access_profile_summary_list._deserialize_cbor(
                 data["items"]
             )
         )

@@ -35,12 +35,12 @@ class UpdateModelVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateModelVersionRequest) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     import capo_frauddetector.types.model_type_enum
 
-    out["modelType"] = capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
+    out["modelType"] = capo_frauddetector.types.model_type_enum._serialize_aws_json_1_1(
         value["model_type"]
     )
     out["majorVersionNumber"] = value["major_version_number"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateModelVersionRequest) -> dict:
         import capo_frauddetector.types.external_events_detail
 
         out["externalEventsDetail"] = (
-            capo_frauddetector.types.external_events_detail.serialize_aws_json_1_1(
+            capo_frauddetector.types.external_events_detail._serialize_aws_json_1_1(
                 value["external_events_detail"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_1(value: UpdateModelVersionRequest) -> dict:
         import capo_frauddetector.types.ingested_events_detail
 
         out["ingestedEventsDetail"] = (
-            capo_frauddetector.types.ingested_events_detail.serialize_aws_json_1_1(
+            capo_frauddetector.types.ingested_events_detail._serialize_aws_json_1_1(
                 value["ingested_events_detail"]
             )
         )
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

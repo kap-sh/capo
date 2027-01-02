@@ -19,7 +19,7 @@ class UserProficiencyDisassociate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserProficiencyDisassociate) -> dict:
+def _serialize_json(value: UserProficiencyDisassociate) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     out["AttributeValue"] = value["attribute_value"]

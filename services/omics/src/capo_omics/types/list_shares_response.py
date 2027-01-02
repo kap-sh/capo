@@ -16,12 +16,12 @@ class ListSharesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSharesResponse:
+def _deserialize_json(data: dict) -> ListSharesResponse:
     out: ListSharesResponse = {}  # type: ignore[typeddict-item]
     if data.get("shares") is not None:
         import capo_omics.types.share_details_list
 
-        out["shares"] = capo_omics.types.share_details_list.deserialize_json(
+        out["shares"] = capo_omics.types.share_details_list._deserialize_json(
             data["shares"]
         )
     else:

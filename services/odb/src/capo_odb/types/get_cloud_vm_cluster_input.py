@@ -14,7 +14,7 @@ class GetCloudVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCloudVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: GetCloudVmClusterInput) -> dict:
     out: dict = {}
     out["cloudVmClusterId"] = value["cloud_vm_cluster_id"]
     return out

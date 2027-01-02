@@ -19,7 +19,7 @@ class PostgreSQLCatalogSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostgreSQLCatalogSource) -> dict:
+def _serialize_aws_json_1_1(value: PostgreSQLCatalogSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: PostgreSQLCatalogSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PostgreSQLCatalogSource:
+def _deserialize_aws_json_1_1(data: dict) -> PostgreSQLCatalogSource:
     out: PostgreSQLCatalogSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

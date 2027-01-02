@@ -25,7 +25,7 @@ class SourceRegion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SourceRegion:
+def _deserialize_query(el: Element) -> SourceRegion:
     out: SourceRegion = {}  # type: ignore[typeddict-item]
     child_region_name = el.find("RegionName")
     if child_region_name is not None:

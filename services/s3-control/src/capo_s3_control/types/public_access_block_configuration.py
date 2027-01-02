@@ -22,7 +22,7 @@ class PublicAccessBlockConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PublicAccessBlockConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -40,7 +40,7 @@ def serialize_xml(
     )
 
 
-def deserialize_xml(el: Element) -> PublicAccessBlockConfiguration:
+def _deserialize_xml(el: Element) -> PublicAccessBlockConfiguration:
     out: PublicAccessBlockConfiguration = {}  # type: ignore[typeddict-item]
     child_block_public_acls = el.find("BlockPublicAcls")
     if child_block_public_acls is not None:

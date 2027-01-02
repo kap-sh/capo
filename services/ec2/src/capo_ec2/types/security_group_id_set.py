@@ -11,14 +11,14 @@ SecurityGroupIdSet: TypeAlias = list["capo_ec2.types.security_group_id.SecurityG
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroupIdSet:
+def _deserialize_ec2_query(el: Element) -> SecurityGroupIdSet:
     out: SecurityGroupIdSet = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SecurityGroupIdSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SecurityGroupIdSet:
     out: SecurityGroupIdSet = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

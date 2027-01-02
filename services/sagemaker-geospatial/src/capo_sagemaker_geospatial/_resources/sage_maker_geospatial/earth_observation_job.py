@@ -113,7 +113,7 @@ class EarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.start_earth_observation_job_input
 
-            return capo_sagemaker_geospatial.types.start_earth_observation_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.start_earth_observation_job_input._redact_sensitive(
                 input_
             )
 
@@ -122,11 +122,11 @@ class EarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.start_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.start_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.start_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartEarthObservationJob",
@@ -195,11 +195,11 @@ class EarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.get_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.get_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.get_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEarthObservationJob", redact_output=_redact_output),
         )
@@ -250,7 +250,7 @@ class EarthObservationJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.delete_earth_observation_job_input.DeleteEarthObservationJobInput = {
@@ -318,7 +318,7 @@ class EarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_earth_observation_job_input
 
-            return capo_sagemaker_geospatial.types.list_earth_observation_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_earth_observation_job_input._redact_sensitive(
                 input_
             )
 
@@ -327,11 +327,11 @@ class EarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.list_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEarthObservationJobs",
@@ -403,7 +403,7 @@ class EarthObservationJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.export_earth_observation_job_input.ExportEarthObservationJobInput = {
@@ -491,11 +491,11 @@ class EarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.get_tile_output
 
-            return capo_sagemaker_geospatial.types.get_tile_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.get_tile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTile", redact_output=_redact_output)
         )
         input_: capo_sagemaker_geospatial.types.get_tile_input.GetTileInput = {
@@ -564,7 +564,7 @@ class EarthObservationJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.stop_earth_observation_job_input.StopEarthObservationJobInput = {
@@ -638,7 +638,7 @@ class AsyncEarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.start_earth_observation_job_input
 
-            return capo_sagemaker_geospatial.types.start_earth_observation_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.start_earth_observation_job_input._redact_sensitive(
                 input_
             )
 
@@ -647,11 +647,11 @@ class AsyncEarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.start_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.start_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.start_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartEarthObservationJob",
@@ -721,11 +721,11 @@ class AsyncEarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.get_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.get_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.get_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEarthObservationJob", redact_output=_redact_output),
         )
@@ -777,7 +777,7 @@ class AsyncEarthObservationJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.delete_earth_observation_job_input.DeleteEarthObservationJobInput = {
@@ -846,7 +846,7 @@ class AsyncEarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_earth_observation_job_input
 
-            return capo_sagemaker_geospatial.types.list_earth_observation_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_earth_observation_job_input._redact_sensitive(
                 input_
             )
 
@@ -855,11 +855,11 @@ class AsyncEarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.list_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEarthObservationJobs",
@@ -932,7 +932,7 @@ class AsyncEarthObservationJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.export_earth_observation_job_input.ExportEarthObservationJobInput = {
@@ -1023,11 +1023,11 @@ class AsyncEarthObservationJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.get_tile_output
 
-            return capo_sagemaker_geospatial.types.get_tile_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.get_tile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTile", redact_output=_redact_output)
         )
         input_: capo_sagemaker_geospatial.types.get_tile_input.GetTileInput = {
@@ -1097,7 +1097,7 @@ class AsyncEarthObservationJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.stop_earth_observation_job_input.StopEarthObservationJobInput = {

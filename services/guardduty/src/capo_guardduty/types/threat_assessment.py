@@ -17,13 +17,15 @@ class ThreatAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatAssessment:
+def _deserialize_json(data: dict) -> ThreatAssessment:
     out: ThreatAssessment = {}  # type: ignore[typeddict-item]
     if data.get("attackProgression") is not None:
         import capo_guardduty.types.attack_phases
 
-        out["attack_progression"] = capo_guardduty.types.attack_phases.deserialize_json(
-            data["attackProgression"]
+        out["attack_progression"] = (
+            capo_guardduty.types.attack_phases._deserialize_json(
+                data["attackProgression"]
+            )
         )
     if data.get("threatActorProfile") is not None:
         out["threat_actor_profile"] = data["threatActorProfile"]

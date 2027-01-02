@@ -20,7 +20,7 @@ class SloStateTransitionMeasurement(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SloStateTransitionMeasurement:
+def _deserialize_cbor(data: dict) -> SloStateTransitionMeasurement:
     out: SloStateTransitionMeasurement = {}  # type: ignore[typeddict-item]
     if data.get("attainment") is not None:
         out["attainment"] = float(data["attainment"])
@@ -30,7 +30,7 @@ def deserialize_cbor(data: dict) -> SloStateTransitionMeasurement:
         import capo_cloudwatchomni.types.slo_error_budget
 
         out["error_budget"] = (
-            capo_cloudwatchomni.types.slo_error_budget.deserialize_cbor(
+            capo_cloudwatchomni.types.slo_error_budget._deserialize_cbor(
                 data["errorBudget"]
             )
         )

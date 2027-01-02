@@ -20,7 +20,7 @@ class ListDeadLetterSourceQueuesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDeadLetterSourceQueuesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListDeadLetterSourceQueuesRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     if "next_token" in value:

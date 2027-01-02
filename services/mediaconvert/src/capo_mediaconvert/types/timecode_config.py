@@ -28,14 +28,14 @@ class TimecodeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeConfig) -> dict:
+def _serialize_json(value: TimecodeConfig) -> dict:
     out: dict = {}
     if "anchor" in value:
         out["anchor"] = value["anchor"]
     if "source" in value:
         import capo_mediaconvert.types.timecode_source
 
-        out["source"] = capo_mediaconvert.types.timecode_source.serialize_json(
+        out["source"] = capo_mediaconvert.types.timecode_source._serialize_json(
             value["source"]
         )
     if "start" in value:
@@ -45,14 +45,14 @@ def serialize_json(value: TimecodeConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimecodeConfig:
+def _deserialize_json(data: dict) -> TimecodeConfig:
     out: TimecodeConfig = {}  # type: ignore[typeddict-item]
     if data.get("anchor") is not None:
         out["anchor"] = data["anchor"]
     if data.get("source") is not None:
         import capo_mediaconvert.types.timecode_source
 
-        out["source"] = capo_mediaconvert.types.timecode_source.deserialize_json(
+        out["source"] = capo_mediaconvert.types.timecode_source._deserialize_json(
             data["source"]
         )
     if data.get("start") is not None:

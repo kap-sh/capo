@@ -11,7 +11,7 @@ FileDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> FileDetails:
+def _deserialize_aws_json_1_0(data: list) -> FileDetails:
     import capo_partnercentral_benefits.types.file_detail
 
     out: FileDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> FileDetails:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_benefits.types.file_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.file_detail._deserialize_aws_json_1_0(
                 item
             )
         )

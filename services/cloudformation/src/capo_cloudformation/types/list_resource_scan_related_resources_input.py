@@ -29,7 +29,7 @@ class ListResourceScanRelatedResourcesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListResourceScanRelatedResourcesInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -40,7 +40,7 @@ def serialize_query(
     if "resources" in value:
         import capo_cloudformation.types.scanned_resource_identifiers
 
-        capo_cloudformation.types.scanned_resource_identifiers.serialize_query(
+        capo_cloudformation.types.scanned_resource_identifiers._serialize_query(
             value["resources"], pairs, f"{key_prefix}Resources"
         )
     if "next_token" in value:

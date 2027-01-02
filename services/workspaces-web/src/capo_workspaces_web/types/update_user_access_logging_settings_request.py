@@ -22,7 +22,7 @@ class UpdateUserAccessLoggingSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserAccessLoggingSettingsRequest) -> dict:
+def _serialize_json(value: UpdateUserAccessLoggingSettingsRequest) -> dict:
     out: dict = {}
     if "kinesis_stream_arn" in value:
         out["kinesisStreamArn"] = value["kinesis_stream_arn"]

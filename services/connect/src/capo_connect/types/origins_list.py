@@ -9,5 +9,5 @@ OriginsList: TypeAlias = list["capo_connect.types.origin.Origin"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OriginsList:
+def _deserialize_json(data: list) -> OriginsList:
     return [item for item in data if item is not None]

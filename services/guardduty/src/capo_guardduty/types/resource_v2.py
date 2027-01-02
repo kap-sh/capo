@@ -35,7 +35,7 @@ class ResourceV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceV2:
+def _deserialize_json(data: dict) -> ResourceV2:
     out: ResourceV2 = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ResourceV2:
         import capo_guardduty.types.finding_resource_type
 
         out["resource_type"] = (
-            capo_guardduty.types.finding_resource_type.deserialize_json(
+            capo_guardduty.types.finding_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -60,18 +60,20 @@ def deserialize_json(data: dict) -> ResourceV2:
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     if data.get("data") is not None:
         import capo_guardduty.types.resource_data
 
-        out["data"] = capo_guardduty.types.resource_data.deserialize_json(data["data"])
+        out["data"] = capo_guardduty.types.resource_data._deserialize_json(data["data"])
     return out
 
 
-def redact_sensitive(value: ResourceV2) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceV2) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_guardduty.types.resource_data
 
-        out["data"] = capo_guardduty.types.resource_data.redact_sensitive(value["data"])
+        out["data"] = capo_guardduty.types.resource_data._redact_sensitive(
+            value["data"]
+        )
     return out

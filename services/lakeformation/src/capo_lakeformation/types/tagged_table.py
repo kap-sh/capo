@@ -24,19 +24,19 @@ class TaggedTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaggedTable:
+def _deserialize_json(data: dict) -> TaggedTable:
     out: TaggedTable = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:
         import capo_lakeformation.types.table_resource
 
-        out["table"] = capo_lakeformation.types.table_resource.deserialize_json(
+        out["table"] = capo_lakeformation.types.table_resource._deserialize_json(
             data["Table"]
         )
     if data.get("LFTagOnDatabase") is not None:
         import capo_lakeformation.types.lf_tags_list
 
         out["lf_tag_on_database"] = (
-            capo_lakeformation.types.lf_tags_list.deserialize_json(
+            capo_lakeformation.types.lf_tags_list._deserialize_json(
                 data["LFTagOnDatabase"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> TaggedTable:
         import capo_lakeformation.types.lf_tags_list
 
         out["lf_tags_on_table"] = (
-            capo_lakeformation.types.lf_tags_list.deserialize_json(
+            capo_lakeformation.types.lf_tags_list._deserialize_json(
                 data["LFTagsOnTable"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> TaggedTable:
         import capo_lakeformation.types.column_lf_tags_list
 
         out["lf_tags_on_columns"] = (
-            capo_lakeformation.types.column_lf_tags_list.deserialize_json(
+            capo_lakeformation.types.column_lf_tags_list._deserialize_json(
                 data["LFTagsOnColumns"]
             )
         )

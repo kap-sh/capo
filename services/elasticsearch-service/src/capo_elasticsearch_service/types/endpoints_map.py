@@ -13,7 +13,7 @@ EndpointsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndpointsMap:
+def _deserialize_json(data: dict) -> EndpointsMap:
     out: EndpointsMap = {}
     for key, value in data.items():
         if value is None:

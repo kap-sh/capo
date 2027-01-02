@@ -19,21 +19,25 @@ class DiscoveryData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveryData) -> dict:
+def _serialize_json(value: DiscoveryData) -> dict:
     out: dict = {}
     import capo_groundstation.types.ip_address_list
 
-    out["publicIpAddresses"] = capo_groundstation.types.ip_address_list.serialize_json(
+    out["publicIpAddresses"] = capo_groundstation.types.ip_address_list._serialize_json(
         value["public_ip_addresses"]
     )
     import capo_groundstation.types.ip_address_list
 
-    out["privateIpAddresses"] = capo_groundstation.types.ip_address_list.serialize_json(
-        value["private_ip_addresses"]
+    out["privateIpAddresses"] = (
+        capo_groundstation.types.ip_address_list._serialize_json(
+            value["private_ip_addresses"]
+        )
     )
     import capo_groundstation.types.capability_arn_list
 
-    out["capabilityArns"] = capo_groundstation.types.capability_arn_list.serialize_json(
-        value["capability_arns"]
+    out["capabilityArns"] = (
+        capo_groundstation.types.capability_arn_list._serialize_json(
+            value["capability_arns"]
+        )
     )
     return out

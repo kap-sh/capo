@@ -28,7 +28,7 @@ class ListExportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExportsResponse:
+def _deserialize_json(data: dict) -> ListExportsResponse:
     out: ListExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListExportsResponse:
         import capo_lex_models_v2.types.export_summary_list
 
         out["export_summaries"] = (
-            capo_lex_models_v2.types.export_summary_list.deserialize_json(
+            capo_lex_models_v2.types.export_summary_list._deserialize_json(
                 data["exportSummaries"]
             )
         )

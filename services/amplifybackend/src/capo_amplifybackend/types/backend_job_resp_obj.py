@@ -28,7 +28,7 @@ class BackendJobRespObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackendJobRespObj:
+def _deserialize_json(data: dict) -> BackendJobRespObj:
     out: BackendJobRespObj = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

@@ -14,7 +14,7 @@ class CreateAnomalySubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAnomalySubscriptionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAnomalySubscriptionResponse:
     out: CreateAnomalySubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionArn") is not None:
         out["subscription_arn"] = data["SubscriptionArn"]

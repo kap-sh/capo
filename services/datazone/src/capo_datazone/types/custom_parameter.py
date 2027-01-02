@@ -26,7 +26,7 @@ class CustomParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomParameter) -> dict:
+def _serialize_json(value: CustomParameter) -> dict:
     out: dict = {}
     out["keyName"] = value["key_name"]
     if "description" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CustomParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomParameter:
+def _deserialize_json(data: dict) -> CustomParameter:
     out: CustomParameter = {}  # type: ignore[typeddict-item]
     if data.get("keyName") is not None:
         out["key_name"] = data["keyName"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CustomParameter:
     return out
 
 
-def redact_sensitive(value: CustomParameter) -> dict[str, Any]:
+def _redact_sensitive(value: CustomParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

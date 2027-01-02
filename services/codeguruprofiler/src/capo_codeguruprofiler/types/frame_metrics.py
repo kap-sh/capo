@@ -9,10 +9,10 @@ FrameMetrics: TypeAlias = list["capo_codeguruprofiler.types.frame_metric.FrameMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameMetrics) -> list:
+def _serialize_json(value: FrameMetrics) -> list:
     import capo_codeguruprofiler.types.frame_metric
 
     out: list = []
     for item in value:
-        out.append(capo_codeguruprofiler.types.frame_metric.serialize_json(item))
+        out.append(capo_codeguruprofiler.types.frame_metric._serialize_json(item))
     return out

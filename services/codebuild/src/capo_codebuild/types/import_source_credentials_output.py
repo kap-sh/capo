@@ -14,7 +14,7 @@ class ImportSourceCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportSourceCredentialsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ImportSourceCredentialsOutput:
     out: ImportSourceCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportSourceCredentialsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImportSourceCredentialsOutput:
+def _deserialize_cbor(data: dict) -> ImportSourceCredentialsOutput:
     out: ImportSourceCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

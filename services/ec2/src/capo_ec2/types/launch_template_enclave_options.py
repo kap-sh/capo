@@ -16,7 +16,7 @@ class LaunchTemplateEnclaveOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateEnclaveOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateEnclaveOptions:
     out: LaunchTemplateEnclaveOptions = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")
     if child_enabled is not None:

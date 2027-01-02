@@ -23,7 +23,7 @@ class RetireGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetireGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: RetireGrantRequest) -> dict:
     out: dict = {}
     if "grant_token" in value:
         out["GrantToken"] = value["grant_token"]

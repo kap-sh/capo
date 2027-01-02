@@ -16,7 +16,7 @@ class GetPublicKeyCertificateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPublicKeyCertificateInput) -> dict:
+def _serialize_aws_json_1_0(value: GetPublicKeyCertificateInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     return out

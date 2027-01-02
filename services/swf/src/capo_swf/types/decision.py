@@ -79,18 +79,18 @@ class Decision(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Decision) -> dict:
+def _serialize_aws_json_1_0(value: Decision) -> dict:
     out: dict = {}
     import capo_swf.types.decision_type
 
-    out["decisionType"] = capo_swf.types.decision_type.serialize_aws_json_1_0(
+    out["decisionType"] = capo_swf.types.decision_type._serialize_aws_json_1_0(
         value["decision_type"]
     )
     if "schedule_activity_task_decision_attributes" in value:
         import capo_swf.types.schedule_activity_task_decision_attributes
 
         out["scheduleActivityTaskDecisionAttributes"] = (
-            capo_swf.types.schedule_activity_task_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.schedule_activity_task_decision_attributes._serialize_aws_json_1_0(
                 value["schedule_activity_task_decision_attributes"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.request_cancel_activity_task_decision_attributes
 
         out["requestCancelActivityTaskDecisionAttributes"] = (
-            capo_swf.types.request_cancel_activity_task_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.request_cancel_activity_task_decision_attributes._serialize_aws_json_1_0(
                 value["request_cancel_activity_task_decision_attributes"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.complete_workflow_execution_decision_attributes
 
         out["completeWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.complete_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.complete_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["complete_workflow_execution_decision_attributes"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.fail_workflow_execution_decision_attributes
 
         out["failWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.fail_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.fail_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["fail_workflow_execution_decision_attributes"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.cancel_workflow_execution_decision_attributes
 
         out["cancelWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.cancel_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.cancel_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["cancel_workflow_execution_decision_attributes"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.continue_as_new_workflow_execution_decision_attributes
 
         out["continueAsNewWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.continue_as_new_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.continue_as_new_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["continue_as_new_workflow_execution_decision_attributes"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.record_marker_decision_attributes
 
         out["recordMarkerDecisionAttributes"] = (
-            capo_swf.types.record_marker_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.record_marker_decision_attributes._serialize_aws_json_1_0(
                 value["record_marker_decision_attributes"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.start_timer_decision_attributes
 
         out["startTimerDecisionAttributes"] = (
-            capo_swf.types.start_timer_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.start_timer_decision_attributes._serialize_aws_json_1_0(
                 value["start_timer_decision_attributes"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.cancel_timer_decision_attributes
 
         out["cancelTimerDecisionAttributes"] = (
-            capo_swf.types.cancel_timer_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.cancel_timer_decision_attributes._serialize_aws_json_1_0(
                 value["cancel_timer_decision_attributes"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.signal_external_workflow_execution_decision_attributes
 
         out["signalExternalWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.signal_external_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.signal_external_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["signal_external_workflow_execution_decision_attributes"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.request_cancel_external_workflow_execution_decision_attributes
 
         out["requestCancelExternalWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.request_cancel_external_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.request_cancel_external_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["request_cancel_external_workflow_execution_decision_attributes"]
             )
         )
@@ -178,7 +178,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.start_child_workflow_execution_decision_attributes
 
         out["startChildWorkflowExecutionDecisionAttributes"] = (
-            capo_swf.types.start_child_workflow_execution_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.start_child_workflow_execution_decision_attributes._serialize_aws_json_1_0(
                 value["start_child_workflow_execution_decision_attributes"]
             )
         )
@@ -186,7 +186,7 @@ def serialize_aws_json_1_0(value: Decision) -> dict:
         import capo_swf.types.schedule_lambda_function_decision_attributes
 
         out["scheduleLambdaFunctionDecisionAttributes"] = (
-            capo_swf.types.schedule_lambda_function_decision_attributes.serialize_aws_json_1_0(
+            capo_swf.types.schedule_lambda_function_decision_attributes._serialize_aws_json_1_0(
                 value["schedule_lambda_function_decision_attributes"]
             )
         )

@@ -21,7 +21,7 @@ class OpenSearchWorkspace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchWorkspace:
+def _deserialize_aws_json_1_1(data: dict) -> OpenSearchWorkspace:
     out: OpenSearchWorkspace = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:
         out["workspace_id"] = data["workspaceId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchWorkspace:
         import capo_cloudwatch_logs.types.open_search_resource_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_resource_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

@@ -70,7 +70,7 @@ class GetRunTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRunTaskResponse:
+def _deserialize_json(data: dict) -> GetRunTaskResponse:
     out: GetRunTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -89,19 +89,19 @@ def deserialize_json(data: dict) -> GetRunTaskResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.task_timestamp
 
-        out["creation_time"] = capo_omics.types.task_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.task_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("startTime") is not None:
         import capo_omics.types.task_timestamp
 
-        out["start_time"] = capo_omics.types.task_timestamp.deserialize_json(
+        out["start_time"] = capo_omics.types.task_timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("stopTime") is not None:
         import capo_omics.types.task_timestamp
 
-        out["stop_time"] = capo_omics.types.task_timestamp.deserialize_json(
+        out["stop_time"] = capo_omics.types.task_timestamp._deserialize_json(
             data["stopTime"]
         )
     if data.get("statusMessage") is not None:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GetRunTaskResponse:
     if data.get("imageDetails") is not None:
         import capo_omics.types.image_details
 
-        out["image_details"] = capo_omics.types.image_details.deserialize_json(
+        out["image_details"] = capo_omics.types.image_details._deserialize_json(
             data["imageDetails"]
         )
     if data.get("uuid") is not None:
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> GetRunTaskResponse:
     if data.get("configuration") is not None:
         import capo_omics.types.configuration_details
 
-        out["configuration"] = capo_omics.types.configuration_details.deserialize_json(
+        out["configuration"] = capo_omics.types.configuration_details._deserialize_json(
             data["configuration"]
         )
     return out

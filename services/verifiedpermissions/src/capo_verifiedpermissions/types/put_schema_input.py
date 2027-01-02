@@ -17,26 +17,26 @@ class PutSchemaInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutSchemaInput) -> dict:
+def _serialize_aws_json_1_0(value: PutSchemaInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     import capo_verifiedpermissions.types.schema_definition
 
     out["definition"] = (
-        capo_verifiedpermissions.types.schema_definition.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.schema_definition._serialize_aws_json_1_0(
             value["definition"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutSchemaInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutSchemaInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_verifiedpermissions.types.schema_definition
 
         out["definition"] = (
-            capo_verifiedpermissions.types.schema_definition.redact_sensitive(
+            capo_verifiedpermissions.types.schema_definition._redact_sensitive(
                 value["definition"]
             )
         )

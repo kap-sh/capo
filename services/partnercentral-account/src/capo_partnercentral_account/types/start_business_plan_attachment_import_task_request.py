@@ -30,7 +30,9 @@ class StartBusinessPlanAttachmentImportTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartBusinessPlanAttachmentImportTaskRequest) -> dict:
+def _serialize_aws_json_1_0(
+    value: StartBusinessPlanAttachmentImportTaskRequest,
+) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["PlanIdentifier"] = value["plan_identifier"]
@@ -42,7 +44,7 @@ def serialize_aws_json_1_0(value: StartBusinessPlanAttachmentImportTaskRequest) 
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartBusinessPlanAttachmentImportTaskRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

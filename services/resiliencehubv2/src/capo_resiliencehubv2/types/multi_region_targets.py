@@ -20,7 +20,7 @@ class MultiRegionTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiRegionTargets) -> dict:
+def _serialize_json(value: MultiRegionTargets) -> dict:
     out: dict = {}
     if "rto_in_minutes" in value:
         out["rtoInMinutes"] = value["rto_in_minutes"]
@@ -30,14 +30,14 @@ def serialize_json(value: MultiRegionTargets) -> dict:
         import capo_resiliencehubv2.types.multi_region_disaster_recovery_approach
 
         out["disasterRecoveryApproach"] = (
-            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach.serialize_json(
+            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach._serialize_json(
                 value["disaster_recovery_approach"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiRegionTargets:
+def _deserialize_json(data: dict) -> MultiRegionTargets:
     out: MultiRegionTargets = {}  # type: ignore[typeddict-item]
     if data.get("rtoInMinutes") is not None:
         out["rto_in_minutes"] = data["rtoInMinutes"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> MultiRegionTargets:
         import capo_resiliencehubv2.types.multi_region_disaster_recovery_approach
 
         out["disaster_recovery_approach"] = (
-            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach.deserialize_json(
+            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach._deserialize_json(
                 data["disasterRecoveryApproach"]
             )
         )

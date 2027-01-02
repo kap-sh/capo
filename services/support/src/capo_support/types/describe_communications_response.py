@@ -19,13 +19,13 @@ class DescribeCommunicationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCommunicationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCommunicationsResponse:
     out: DescribeCommunicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("communications") is not None:
         import capo_support.types.communication_list
 
         out["communications"] = (
-            capo_support.types.communication_list.deserialize_aws_json_1_1(
+            capo_support.types.communication_list._deserialize_aws_json_1_1(
                 data["communications"]
             )
         )

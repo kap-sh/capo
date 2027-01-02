@@ -36,13 +36,13 @@ class ResourceDataContainer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDataContainer) -> dict:
+def _serialize_json(value: ResourceDataContainer) -> dict:
     out: dict = {}
     if "local_device_resource_data" in value:
         import capo_greengrass.types.local_device_resource_data
 
         out["LocalDeviceResourceData"] = (
-            capo_greengrass.types.local_device_resource_data.serialize_json(
+            capo_greengrass.types.local_device_resource_data._serialize_json(
                 value["local_device_resource_data"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: ResourceDataContainer) -> dict:
         import capo_greengrass.types.local_volume_resource_data
 
         out["LocalVolumeResourceData"] = (
-            capo_greengrass.types.local_volume_resource_data.serialize_json(
+            capo_greengrass.types.local_volume_resource_data._serialize_json(
                 value["local_volume_resource_data"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: ResourceDataContainer) -> dict:
         import capo_greengrass.types.s3_machine_learning_model_resource_data
 
         out["S3MachineLearningModelResourceData"] = (
-            capo_greengrass.types.s3_machine_learning_model_resource_data.serialize_json(
+            capo_greengrass.types.s3_machine_learning_model_resource_data._serialize_json(
                 value["s3_machine_learning_model_resource_data"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: ResourceDataContainer) -> dict:
         import capo_greengrass.types.sage_maker_machine_learning_model_resource_data
 
         out["SageMakerMachineLearningModelResourceData"] = (
-            capo_greengrass.types.sage_maker_machine_learning_model_resource_data.serialize_json(
+            capo_greengrass.types.sage_maker_machine_learning_model_resource_data._serialize_json(
                 value["sage_maker_machine_learning_model_resource_data"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: ResourceDataContainer) -> dict:
         import capo_greengrass.types.secrets_manager_secret_resource_data
 
         out["SecretsManagerSecretResourceData"] = (
-            capo_greengrass.types.secrets_manager_secret_resource_data.serialize_json(
+            capo_greengrass.types.secrets_manager_secret_resource_data._serialize_json(
                 value["secrets_manager_secret_resource_data"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceDataContainer:
+def _deserialize_json(data: dict) -> ResourceDataContainer:
     out: ResourceDataContainer = {}  # type: ignore[typeddict-item]
     if data.get("LocalDeviceResourceData") is not None:
         import capo_greengrass.types.local_device_resource_data
 
         out["local_device_resource_data"] = (
-            capo_greengrass.types.local_device_resource_data.deserialize_json(
+            capo_greengrass.types.local_device_resource_data._deserialize_json(
                 data["LocalDeviceResourceData"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ResourceDataContainer:
         import capo_greengrass.types.local_volume_resource_data
 
         out["local_volume_resource_data"] = (
-            capo_greengrass.types.local_volume_resource_data.deserialize_json(
+            capo_greengrass.types.local_volume_resource_data._deserialize_json(
                 data["LocalVolumeResourceData"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ResourceDataContainer:
         import capo_greengrass.types.s3_machine_learning_model_resource_data
 
         out["s3_machine_learning_model_resource_data"] = (
-            capo_greengrass.types.s3_machine_learning_model_resource_data.deserialize_json(
+            capo_greengrass.types.s3_machine_learning_model_resource_data._deserialize_json(
                 data["S3MachineLearningModelResourceData"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> ResourceDataContainer:
         import capo_greengrass.types.sage_maker_machine_learning_model_resource_data
 
         out["sage_maker_machine_learning_model_resource_data"] = (
-            capo_greengrass.types.sage_maker_machine_learning_model_resource_data.deserialize_json(
+            capo_greengrass.types.sage_maker_machine_learning_model_resource_data._deserialize_json(
                 data["SageMakerMachineLearningModelResourceData"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> ResourceDataContainer:
         import capo_greengrass.types.secrets_manager_secret_resource_data
 
         out["secrets_manager_secret_resource_data"] = (
-            capo_greengrass.types.secrets_manager_secret_resource_data.deserialize_json(
+            capo_greengrass.types.secrets_manager_secret_resource_data._deserialize_json(
                 data["SecretsManagerSecretResourceData"]
             )
         )

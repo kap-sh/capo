@@ -31,7 +31,7 @@ class LaunchInstancesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchInstancesResult:
+def _deserialize_query(el: Element) -> LaunchInstancesResult:
     out: LaunchInstancesResult = {}  # type: ignore[typeddict-item]
     child_auto_scaling_group_name = el.find("AutoScalingGroupName")
     if child_auto_scaling_group_name is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> LaunchInstancesResult:
         import capo_auto_scaling.types.instance_collections
 
         out["instances"] = (
-            capo_auto_scaling.types.instance_collections.deserialize_query(
+            capo_auto_scaling.types.instance_collections._deserialize_query(
                 child_instances
             )
         )
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> LaunchInstancesResult:
         import capo_auto_scaling.types.launch_instances_errors
 
         out["errors"] = (
-            capo_auto_scaling.types.launch_instances_errors.deserialize_query(
+            capo_auto_scaling.types.launch_instances_errors._deserialize_query(
                 child_errors
             )
         )

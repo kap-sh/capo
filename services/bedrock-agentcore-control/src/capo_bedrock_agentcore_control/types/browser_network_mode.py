@@ -9,9 +9,9 @@ BrowserNetworkMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserNetworkMode) -> str:
+def _serialize_json(value: BrowserNetworkMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BrowserNetworkMode:
+def _deserialize_json(data: str) -> BrowserNetworkMode:
     return cast(BrowserNetworkMode, data)

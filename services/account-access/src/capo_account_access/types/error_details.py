@@ -16,12 +16,12 @@ class ErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorDetails:
+def _deserialize_json(data: dict) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_account_access.types.error_code
 
-        out["code"] = capo_account_access.types.error_code.deserialize_json(
+        out["code"] = capo_account_access.types.error_code._deserialize_json(
             data["code"]
         )
     else:

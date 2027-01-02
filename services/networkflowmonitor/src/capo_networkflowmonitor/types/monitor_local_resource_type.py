@@ -12,9 +12,9 @@ MonitorLocalResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorLocalResourceType) -> str:
+def _serialize_json(value: MonitorLocalResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MonitorLocalResourceType:
+def _deserialize_json(data: str) -> MonitorLocalResourceType:
     return cast(MonitorLocalResourceType, data)

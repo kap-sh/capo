@@ -20,10 +20,10 @@ class CreateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentRequest) -> dict:
+def _serialize_json(value: CreateDeploymentRequest) -> dict:
     out: dict = {}
     if "file_map" in value:
         import capo_amplify.types.file_map
 
-        out["fileMap"] = capo_amplify.types.file_map.serialize_json(value["file_map"])
+        out["fileMap"] = capo_amplify.types.file_map._serialize_json(value["file_map"])
     return out

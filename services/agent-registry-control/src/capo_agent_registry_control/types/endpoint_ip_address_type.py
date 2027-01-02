@@ -10,9 +10,9 @@ EndpointIpAddressType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointIpAddressType) -> str:
+def _serialize_json(value: EndpointIpAddressType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EndpointIpAddressType:
+def _deserialize_json(data: str) -> EndpointIpAddressType:
     return cast(EndpointIpAddressType, data)

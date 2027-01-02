@@ -19,13 +19,13 @@ class ListS3TableIntegrationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListS3TableIntegrationsOutput:
+def _deserialize_json(data: dict) -> ListS3TableIntegrationsOutput:
     out: ListS3TableIntegrationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationSummaries") is not None:
         import capo_observabilityadmin.types.integration_summaries
 
         out["integration_summaries"] = (
-            capo_observabilityadmin.types.integration_summaries.deserialize_json(
+            capo_observabilityadmin.types.integration_summaries._deserialize_json(
                 data["IntegrationSummaries"]
             )
         )

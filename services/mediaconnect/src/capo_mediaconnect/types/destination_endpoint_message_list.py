@@ -11,7 +11,7 @@ DestinationEndpointMessageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DestinationEndpointMessageList:
+def _deserialize_json(data: list) -> DestinationEndpointMessageList:
     import capo_mediaconnect.types.destination_endpoint_message
 
     out: DestinationEndpointMessageList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DestinationEndpointMessageList:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.destination_endpoint_message.deserialize_json(item)
+            capo_mediaconnect.types.destination_endpoint_message._deserialize_json(item)
         )
     return out

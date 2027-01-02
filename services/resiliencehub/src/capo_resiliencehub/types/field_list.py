@@ -9,10 +9,10 @@ FieldList: TypeAlias = list["capo_resiliencehub.types.field.Field"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldList) -> list:
+def _serialize_json(value: FieldList) -> list:
     import capo_resiliencehub.types.field
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehub.types.field.serialize_json(item))
+        out.append(capo_resiliencehub.types.field._serialize_json(item))
     return out

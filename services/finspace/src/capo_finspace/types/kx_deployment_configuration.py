@@ -16,12 +16,12 @@ class KxDeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDeploymentConfiguration) -> dict:
+def _serialize_json(value: KxDeploymentConfiguration) -> dict:
     out: dict = {}
     import capo_finspace.types.kx_deployment_strategy
 
     out["deploymentStrategy"] = (
-        capo_finspace.types.kx_deployment_strategy.serialize_json(
+        capo_finspace.types.kx_deployment_strategy._serialize_json(
             value["deployment_strategy"]
         )
     )

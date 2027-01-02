@@ -10,9 +10,9 @@ Alignment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Alignment) -> str:
+def _serialize_json(value: Alignment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Alignment:
+def _deserialize_json(data: str) -> Alignment:
     return cast(Alignment, data)

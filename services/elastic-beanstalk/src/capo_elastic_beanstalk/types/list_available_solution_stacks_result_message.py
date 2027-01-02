@@ -23,14 +23,14 @@ class ListAvailableSolutionStacksResultMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListAvailableSolutionStacksResultMessage:
+def _deserialize_query(el: Element) -> ListAvailableSolutionStacksResultMessage:
     out: ListAvailableSolutionStacksResultMessage = {}  # type: ignore[typeddict-item]
     child_solution_stacks = el.find("SolutionStacks")
     if child_solution_stacks is not None:
         import capo_elastic_beanstalk.types.available_solution_stack_names_list
 
         out["solution_stacks"] = (
-            capo_elastic_beanstalk.types.available_solution_stack_names_list.deserialize_query(
+            capo_elastic_beanstalk.types.available_solution_stack_names_list._deserialize_query(
                 child_solution_stacks
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> ListAvailableSolutionStacksResultMessage:
         import capo_elastic_beanstalk.types.available_solution_stack_details_list
 
         out["solution_stack_details"] = (
-            capo_elastic_beanstalk.types.available_solution_stack_details_list.deserialize_query(
+            capo_elastic_beanstalk.types.available_solution_stack_details_list._deserialize_query(
                 child_solution_stack_details
             )
         )

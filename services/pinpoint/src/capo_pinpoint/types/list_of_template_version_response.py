@@ -11,12 +11,14 @@ ListOfTemplateVersionResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfTemplateVersionResponse:
+def _deserialize_json(data: list) -> ListOfTemplateVersionResponse:
     import capo_pinpoint.types.template_version_response
 
     out: ListOfTemplateVersionResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.template_version_response.deserialize_json(item))
+        out.append(
+            capo_pinpoint.types.template_version_response._deserialize_json(item)
+        )
     return out

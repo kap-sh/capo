@@ -27,7 +27,7 @@ class Tag(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "resource_id" in value:
         pairs.append((f"{key_prefix}ResourceId", str(value["resource_id"])))

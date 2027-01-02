@@ -18,7 +18,7 @@ class Pose(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Pose:
+def _deserialize_aws_json_1_1(data: dict) -> Pose:
     out: Pose = {}  # type: ignore[typeddict-item]
     if data.get("Roll") is not None:
         out["roll"] = float(data["Roll"])

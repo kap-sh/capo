@@ -19,7 +19,7 @@ EvaluationInput: TypeAlias = EvaluationInputSessionSpansMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationInput) -> dict:
+def _serialize_json(value: EvaluationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: EvaluationInput) -> dict:
         import capo_bedrock_agentcore.types.spans
 
         return {
-            "sessionSpans": capo_bedrock_agentcore.types.spans.serialize_json(
+            "sessionSpans": capo_bedrock_agentcore.types.spans._serialize_json(
                 value["sessionSpans"]
             )
         }
@@ -36,7 +36,7 @@ def serialize_json(value: EvaluationInput) -> dict:
         raise SerializationError("EvaluationInput: no variant present")
 
 
-def redact_sensitive(value: EvaluationInput) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sessionSpans" in value:
         out["sessionSpans"] = "*** Sensitive Data Redacted ***"

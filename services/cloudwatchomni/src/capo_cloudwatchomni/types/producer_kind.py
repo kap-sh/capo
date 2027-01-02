@@ -10,9 +10,9 @@ ProducerKind: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProducerKind) -> str:
+def _serialize_cbor(value: ProducerKind) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ProducerKind:
+def _deserialize_cbor(data: str) -> ProducerKind:
     return cast(ProducerKind, data)

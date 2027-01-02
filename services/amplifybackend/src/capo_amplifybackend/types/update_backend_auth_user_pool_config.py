@@ -36,13 +36,13 @@ class UpdateBackendAuthUserPoolConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
+def _serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
     out: dict = {}
     if "forgot_password" in value:
         import capo_amplifybackend.types.update_backend_auth_forgot_password_config
 
         out["forgotPassword"] = (
-            capo_amplifybackend.types.update_backend_auth_forgot_password_config.serialize_json(
+            capo_amplifybackend.types.update_backend_auth_forgot_password_config._serialize_json(
                 value["forgot_password"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.update_backend_auth_mfa_config
 
         out["mfa"] = (
-            capo_amplifybackend.types.update_backend_auth_mfa_config.serialize_json(
+            capo_amplifybackend.types.update_backend_auth_mfa_config._serialize_json(
                 value["mfa"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.update_backend_auth_o_auth_config
 
         out["oAuth"] = (
-            capo_amplifybackend.types.update_backend_auth_o_auth_config.serialize_json(
+            capo_amplifybackend.types.update_backend_auth_o_auth_config._serialize_json(
                 value["o_auth"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.update_backend_auth_password_policy_config
 
         out["passwordPolicy"] = (
-            capo_amplifybackend.types.update_backend_auth_password_policy_config.serialize_json(
+            capo_amplifybackend.types.update_backend_auth_password_policy_config._serialize_json(
                 value["password_policy"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.update_backend_auth_verification_message_config
 
         out["verificationMessage"] = (
-            capo_amplifybackend.types.update_backend_auth_verification_message_config.serialize_json(
+            capo_amplifybackend.types.update_backend_auth_verification_message_config._serialize_json(
                 value["verification_message"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBackendAuthUserPoolConfig) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBackendAuthUserPoolConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forgot_password" in value:
         import capo_amplifybackend.types.update_backend_auth_forgot_password_config
 
         out["forgot_password"] = (
-            capo_amplifybackend.types.update_backend_auth_forgot_password_config.redact_sensitive(
+            capo_amplifybackend.types.update_backend_auth_forgot_password_config._redact_sensitive(
                 value["forgot_password"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: UpdateBackendAuthUserPoolConfig) -> dict[str, Any]:
         import capo_amplifybackend.types.update_backend_auth_o_auth_config
 
         out["o_auth"] = (
-            capo_amplifybackend.types.update_backend_auth_o_auth_config.redact_sensitive(
+            capo_amplifybackend.types.update_backend_auth_o_auth_config._redact_sensitive(
                 value["o_auth"]
             )
         )
@@ -103,7 +103,7 @@ def redact_sensitive(value: UpdateBackendAuthUserPoolConfig) -> dict[str, Any]:
         import capo_amplifybackend.types.update_backend_auth_verification_message_config
 
         out["verification_message"] = (
-            capo_amplifybackend.types.update_backend_auth_verification_message_config.redact_sensitive(
+            capo_amplifybackend.types.update_backend_auth_verification_message_config._redact_sensitive(
                 value["verification_message"]
             )
         )

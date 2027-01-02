@@ -25,7 +25,7 @@ class DescribeRepositoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRepositoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRepositoriesRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DescribeRepositoriesRequest) -> dict:
         import capo_ecr.types.repository_name_list
 
         out["repositoryNames"] = (
-            capo_ecr.types.repository_name_list.serialize_aws_json_1_1(
+            capo_ecr.types.repository_name_list._serialize_aws_json_1_1(
                 value["repository_names"]
             )
         )

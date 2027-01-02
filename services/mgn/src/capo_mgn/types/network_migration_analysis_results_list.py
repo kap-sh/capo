@@ -11,7 +11,7 @@ NetworkMigrationAnalysisResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkMigrationAnalysisResultsList:
+def _deserialize_json(data: list) -> NetworkMigrationAnalysisResultsList:
     import capo_mgn.types.network_migration_analysis_result
 
     out: NetworkMigrationAnalysisResultsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NetworkMigrationAnalysisResultsList:
         if item is None:
             continue
         out.append(
-            capo_mgn.types.network_migration_analysis_result.deserialize_json(item)
+            capo_mgn.types.network_migration_analysis_result._deserialize_json(item)
         )
     return out

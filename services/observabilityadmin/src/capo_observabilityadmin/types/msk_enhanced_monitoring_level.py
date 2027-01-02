@@ -12,9 +12,9 @@ MskEnhancedMonitoringLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MskEnhancedMonitoringLevel) -> str:
+def _serialize_json(value: MskEnhancedMonitoringLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MskEnhancedMonitoringLevel:
+def _deserialize_json(data: str) -> MskEnhancedMonitoringLevel:
     return cast(MskEnhancedMonitoringLevel, data)

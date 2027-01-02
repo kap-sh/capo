@@ -16,14 +16,14 @@ class NotebookInstanceLifecycleHook(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceLifecycleHook) -> dict:
+def _serialize_aws_json_1_1(value: NotebookInstanceLifecycleHook) -> dict:
     out: dict = {}
     if "content" in value:
         out["Content"] = value["content"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleHook:
+def _deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleHook:
     out: NotebookInstanceLifecycleHook = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         out["content"] = data["Content"]

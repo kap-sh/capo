@@ -14,14 +14,14 @@ class SegmentCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentCondition) -> dict:
+def _serialize_json(value: SegmentCondition) -> dict:
     out: dict = {}
     if "segment_id" in value:
         out["SegmentId"] = value["segment_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SegmentCondition:
+def _deserialize_json(data: dict) -> SegmentCondition:
     out: SegmentCondition = {}  # type: ignore[typeddict-item]
     if data.get("SegmentId") is not None:
         out["segment_id"] = data["SegmentId"]

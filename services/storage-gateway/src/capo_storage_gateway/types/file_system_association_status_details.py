@@ -11,7 +11,7 @@ FileSystemAssociationStatusDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FileSystemAssociationStatusDetails:
+def _deserialize_aws_json_1_1(data: list) -> FileSystemAssociationStatusDetails:
     import capo_storage_gateway.types.file_system_association_status_detail
 
     out: FileSystemAssociationStatusDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FileSystemAssociationStatusDetails:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.file_system_association_status_detail.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.file_system_association_status_detail._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -13,19 +13,19 @@ DnsRecordIpType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: DnsRecordIpType) -> str:
+def _to_ec2_query_text(value: DnsRecordIpType) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> DnsRecordIpType:
+def _from_ec2_query_text(text: str) -> DnsRecordIpType:
     return cast(DnsRecordIpType, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DnsRecordIpType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> DnsRecordIpType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> DnsRecordIpType:
+    return _from_ec2_query_text(el.text or "")

@@ -19,13 +19,13 @@ class ListDataQualityStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityStatisticsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDataQualityStatisticsResponse:
     out: ListDataQualityStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statistics") is not None:
         import capo_glue.types.statistic_summary_list
 
         out["statistics"] = (
-            capo_glue.types.statistic_summary_list.deserialize_aws_json_1_1(
+            capo_glue.types.statistic_summary_list._deserialize_aws_json_1_1(
                 data["Statistics"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListDataQualityStatisticsResponse:
     return out
 
 
-def redact_sensitive(value: ListDataQualityStatisticsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataQualityStatisticsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "statistics" in value:
         import capo_glue.types.statistic_summary_list
 
-        out["statistics"] = capo_glue.types.statistic_summary_list.redact_sensitive(
+        out["statistics"] = capo_glue.types.statistic_summary_list._redact_sensitive(
             value["statistics"]
         )
     return out

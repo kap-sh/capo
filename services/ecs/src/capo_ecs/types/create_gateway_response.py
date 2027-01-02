@@ -19,7 +19,7 @@ class CreateGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGatewayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGatewayResponse:
     out: CreateGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGatewayResponse:
     if data.get("status") is not None:
         import capo_ecs.types.gateway_status
 
-        out["status"] = capo_ecs.types.gateway_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.gateway_status._deserialize_aws_json_1_1(
             data["status"]
         )
     return out

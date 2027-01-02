@@ -9,9 +9,9 @@ PerformanceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceMode) -> str:
+def _serialize_json(value: PerformanceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PerformanceMode:
+def _deserialize_json(data: str) -> PerformanceMode:
     return cast(PerformanceMode, data)

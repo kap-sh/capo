@@ -25,7 +25,7 @@ class DeleteTimeSeriesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTimeSeriesRequest) -> dict:
+def _serialize_json(value: DeleteTimeSeriesRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

@@ -11,18 +11,18 @@ __listOfCmafAdditionalManifest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCmafAdditionalManifest) -> list:
+def _serialize_json(value: __listOfCmafAdditionalManifest) -> list:
     import capo_mediaconvert.types.cmaf_additional_manifest
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.cmaf_additional_manifest.serialize_json(item)
+            capo_mediaconvert.types.cmaf_additional_manifest._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfCmafAdditionalManifest:
+def _deserialize_json(data: list) -> __listOfCmafAdditionalManifest:
     import capo_mediaconvert.types.cmaf_additional_manifest
 
     out: __listOfCmafAdditionalManifest = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfCmafAdditionalManifest:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.cmaf_additional_manifest.deserialize_json(item)
+            capo_mediaconvert.types.cmaf_additional_manifest._deserialize_json(item)
         )
     return out

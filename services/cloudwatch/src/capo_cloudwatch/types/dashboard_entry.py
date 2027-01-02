@@ -25,7 +25,7 @@ class DashboardEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DashboardEntry:
+def _deserialize_aws_json_1_0(data: dict) -> DashboardEntry:
     out: DashboardEntry = {}  # type: ignore[typeddict-item]
     if data.get("DashboardName") is not None:
         out["dashboard_name"] = data["DashboardName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardEntry:
         import capo_cloudwatch.types.last_modified
 
         out["last_modified"] = (
-            capo_cloudwatch.types.last_modified.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.last_modified._deserialize_aws_json_1_0(
                 data["LastModified"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardEntry:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DashboardEntry:
+def _deserialize_query(el: Element) -> DashboardEntry:
     out: DashboardEntry = {}  # type: ignore[typeddict-item]
     child_dashboard_name = el.find("DashboardName")
     if child_dashboard_name is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DashboardEntry:
     if child_last_modified is not None:
         import capo_cloudwatch.types.last_modified
 
-        out["last_modified"] = capo_cloudwatch.types.last_modified.deserialize_query(
+        out["last_modified"] = capo_cloudwatch.types.last_modified._deserialize_query(
             child_last_modified
         )
     child_size = el.find("Size")
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> DashboardEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DashboardEntry:
+def _deserialize_cbor(data: dict) -> DashboardEntry:
     out: DashboardEntry = {}  # type: ignore[typeddict-item]
     if data.get("DashboardName") is not None:
         out["dashboard_name"] = data["DashboardName"]
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> DashboardEntry:
     if data.get("LastModified") is not None:
         import capo_cloudwatch.types.last_modified
 
-        out["last_modified"] = capo_cloudwatch.types.last_modified.deserialize_cbor(
+        out["last_modified"] = capo_cloudwatch.types.last_modified._deserialize_cbor(
             data["LastModified"]
         )
     if data.get("Size") is not None:

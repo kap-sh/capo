@@ -37,7 +37,7 @@ InvokeWithResponseStreamResponseEvent: TypeAlias = AnyIterator[
 ]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _InvokeWithResponseStreamResponseEvent:
     headers = message.headers
@@ -61,7 +61,7 @@ def deserialize_event_json(
             import capo_lambda.types.invoke_response_stream_update
 
             return {
-                "PayloadChunk": capo_lambda.types.invoke_response_stream_update.deserialize_event_json(
+                "PayloadChunk": capo_lambda.types.invoke_response_stream_update._deserialize_event_json(
                     message
                 )
             }
@@ -69,7 +69,7 @@ def deserialize_event_json(
             import capo_lambda.types.invoke_with_response_stream_complete_event
 
             return {
-                "InvokeComplete": capo_lambda.types.invoke_with_response_stream_complete_event.deserialize_event_json(
+                "InvokeComplete": capo_lambda.types.invoke_with_response_stream_complete_event._deserialize_event_json(
                     message
                 )
             }

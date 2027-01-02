@@ -28,17 +28,17 @@ class ListTasksRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTasksRequest) -> dict:
+def _serialize_cbor(value: ListTasksRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     if "status" in value:
         import capo_context.types.task_status
 
-        out["status"] = capo_context.types.task_status.serialize_cbor(value["status"])
+        out["status"] = capo_context.types.task_status._serialize_cbor(value["status"])
     if "type" in value:
         import capo_context.types.task_type
 
-        out["type"] = capo_context.types.task_type.serialize_cbor(value["type"])
+        out["type"] = capo_context.types.task_type._serialize_cbor(value["type"])
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:

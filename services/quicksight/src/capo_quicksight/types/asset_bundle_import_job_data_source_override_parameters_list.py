@@ -11,20 +11,22 @@ AssetBundleImportJobDataSourceOverrideParametersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDataSourceOverrideParametersList) -> list:
+def _serialize_json(
+    value: AssetBundleImportJobDataSourceOverrideParametersList,
+) -> list:
     import capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AssetBundleImportJobDataSourceOverrideParametersList:
     import capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters
@@ -34,20 +36,20 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssetBundleImportJobDataSourceOverrideParametersList,
 ) -> list[Any]:
     import capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters
 
     return [
-        capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters.redact_sensitive(
+        capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters._redact_sensitive(
             item
         )
         for item in value

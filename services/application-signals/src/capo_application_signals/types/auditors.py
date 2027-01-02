@@ -6,5 +6,5 @@ Auditors: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Auditors) -> list:
+def _serialize_json(value: Auditors) -> list:
     return list(value)

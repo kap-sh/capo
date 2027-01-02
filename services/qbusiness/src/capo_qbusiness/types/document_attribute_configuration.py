@@ -22,31 +22,33 @@ class DocumentAttributeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeConfiguration) -> dict:
+def _serialize_json(value: DocumentAttributeConfiguration) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "type" in value:
         import capo_qbusiness.types.attribute_type
 
-        out["type"] = capo_qbusiness.types.attribute_type.serialize_json(value["type"])
+        out["type"] = capo_qbusiness.types.attribute_type._serialize_json(value["type"])
     if "search" in value:
         import capo_qbusiness.types.status
 
-        out["search"] = capo_qbusiness.types.status.serialize_json(value["search"])
+        out["search"] = capo_qbusiness.types.status._serialize_json(value["search"])
     return out
 
 
-def deserialize_json(data: dict) -> DocumentAttributeConfiguration:
+def _deserialize_json(data: dict) -> DocumentAttributeConfiguration:
     out: DocumentAttributeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("type") is not None:
         import capo_qbusiness.types.attribute_type
 
-        out["type"] = capo_qbusiness.types.attribute_type.deserialize_json(data["type"])
+        out["type"] = capo_qbusiness.types.attribute_type._deserialize_json(
+            data["type"]
+        )
     if data.get("search") is not None:
         import capo_qbusiness.types.status
 
-        out["search"] = capo_qbusiness.types.status.deserialize_json(data["search"])
+        out["search"] = capo_qbusiness.types.status._deserialize_json(data["search"])
     return out

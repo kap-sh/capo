@@ -19,13 +19,13 @@ class DescribeHybridADUpdateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHybridADUpdateResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHybridADUpdateResult:
     out: DescribeHybridADUpdateResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdateActivities") is not None:
         import capo_directory_service.types.hybrid_update_activities
 
         out["update_activities"] = (
-            capo_directory_service.types.hybrid_update_activities.deserialize_aws_json_1_1(
+            capo_directory_service.types.hybrid_update_activities._deserialize_aws_json_1_1(
                 data["UpdateActivities"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHybridADUpdateResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeHybridADUpdateResult:
+def _deserialize_cbor(data: dict) -> DescribeHybridADUpdateResult:
     out: DescribeHybridADUpdateResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdateActivities") is not None:
         import capo_directory_service.types.hybrid_update_activities
 
         out["update_activities"] = (
-            capo_directory_service.types.hybrid_update_activities.deserialize_cbor(
+            capo_directory_service.types.hybrid_update_activities._deserialize_cbor(
                 data["UpdateActivities"]
             )
         )

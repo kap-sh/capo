@@ -16,25 +16,25 @@ class BatchDeleteEvaluationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteEvaluationJobRequest) -> dict:
+def _serialize_json(value: BatchDeleteEvaluationJobRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.evaluation_job_identifiers
 
     out["jobIdentifiers"] = (
-        capo_bedrock.types.evaluation_job_identifiers.serialize_json(
+        capo_bedrock.types.evaluation_job_identifiers._serialize_json(
             value["job_identifiers"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchDeleteEvaluationJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDeleteEvaluationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_identifiers" in value:
         import capo_bedrock.types.evaluation_job_identifiers
 
         out["job_identifiers"] = (
-            capo_bedrock.types.evaluation_job_identifiers.redact_sensitive(
+            capo_bedrock.types.evaluation_job_identifiers._redact_sensitive(
                 value["job_identifiers"]
             )
         )

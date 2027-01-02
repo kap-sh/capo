@@ -17,16 +17,18 @@ class EventsBatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventsBatch) -> dict:
+def _serialize_json(value: EventsBatch) -> dict:
     out: dict = {}
     if "endpoint" in value:
         import capo_pinpoint.types.public_endpoint
 
-        out["Endpoint"] = capo_pinpoint.types.public_endpoint.serialize_json(
+        out["Endpoint"] = capo_pinpoint.types.public_endpoint._serialize_json(
             value["endpoint"]
         )
     if "events" in value:
         import capo_pinpoint.types.map_of_event
 
-        out["Events"] = capo_pinpoint.types.map_of_event.serialize_json(value["events"])
+        out["Events"] = capo_pinpoint.types.map_of_event._serialize_json(
+            value["events"]
+        )
     return out

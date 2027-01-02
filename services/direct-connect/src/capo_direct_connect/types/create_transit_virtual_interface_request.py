@@ -17,13 +17,13 @@ class CreateTransitVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTransitVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTransitVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     import capo_direct_connect.types.new_transit_virtual_interface
 
     out["newTransitVirtualInterface"] = (
-        capo_direct_connect.types.new_transit_virtual_interface.serialize_aws_json_1_1(
+        capo_direct_connect.types.new_transit_virtual_interface._serialize_aws_json_1_1(
             value["new_transit_virtual_interface"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: CreateTransitVirtualInterfaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTransitVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: CreateTransitVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     import capo_direct_connect.types.new_transit_virtual_interface
 
     out["newTransitVirtualInterface"] = (
-        capo_direct_connect.types.new_transit_virtual_interface.serialize_cbor(
+        capo_direct_connect.types.new_transit_virtual_interface._serialize_cbor(
             value["new_transit_virtual_interface"]
         )
     )

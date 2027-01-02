@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_migration_hub_refactor_spaces.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_migration_hub_refactor_spaces.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidResourcePolicyException":
-            raise capo_migration_hub_refactor_spaces.errors.invalid_resource_policy_exception.InvalidResourcePolicyException.from_json(
+            raise capo_migration_hub_refactor_spaces.errors.invalid_resource_policy_exception.InvalidResourcePolicyException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_migration_hub_refactor_spaces.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_migration_hub_refactor_spaces.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_migration_hub_refactor_spaces.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_migration_hub_refactor_spaces.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_migration_hub_refactor_spaces.errors.validation_exception.ValidationException.from_json(
+            raise capo_migration_hub_refactor_spaces.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -126,7 +126,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_migration_hub_refactor_spaces.types.put_resource_policy_request.serialize_json(
+        capo_migration_hub_refactor_spaces.types.put_resource_policy_request._serialize_json(
             input_
         ),
         allow_nan=False,

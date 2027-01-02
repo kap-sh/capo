@@ -23,7 +23,7 @@ class PolicyAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyAttachment:
+def _deserialize_json(data: dict) -> PolicyAttachment:
     out: PolicyAttachment = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]

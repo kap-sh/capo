@@ -34,7 +34,7 @@ class AppInstanceBot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstanceBot:
+def _deserialize_json(data: dict) -> AppInstanceBot:
     out: AppInstanceBot = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceBotArn") is not None:
         out["app_instance_bot_arn"] = data["AppInstanceBotArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AppInstanceBot:
         import capo_chime_sdk_identity.types.configuration
 
         out["configuration"] = (
-            capo_chime_sdk_identity.types.configuration.deserialize_json(
+            capo_chime_sdk_identity.types.configuration._deserialize_json(
                 data["Configuration"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AppInstanceBot:
         import capo_chime_sdk_identity.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AppInstanceBot:
         import capo_chime_sdk_identity.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AppInstanceBot:
     return out
 
 
-def redact_sensitive(value: AppInstanceBot) -> dict[str, Any]:
+def _redact_sensitive(value: AppInstanceBot) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -11,9 +11,9 @@ MitigationInEffectEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> MitigationInEffectEnum:
+def _from_query_text(text: str) -> MitigationInEffectEnum:
     return cast(MitigationInEffectEnum, text)
 
 
-def deserialize_query(el: Element) -> MitigationInEffectEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> MitigationInEffectEnum:
+    return _from_query_text(el.text or "")

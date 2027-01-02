@@ -19,13 +19,13 @@ class ListSecretsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSecretsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSecretsResponse:
     out: ListSecretsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretList") is not None:
         import capo_secrets_manager.types.secret_list_type
 
         out["secret_list"] = (
-            capo_secrets_manager.types.secret_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_list_type._deserialize_aws_json_1_1(
                 data["SecretList"]
             )
         )

@@ -14,12 +14,12 @@ class AllowedValuesConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AllowedValuesConstraint:
+def _deserialize_json(data: dict) -> AllowedValuesConstraint:
     out: AllowedValuesConstraint = {}  # type: ignore[typeddict-item]
     if data.get("allowedValues") is not None:
         import capo_eks.types.allowed_values_list
 
-        out["allowed_values"] = capo_eks.types.allowed_values_list.deserialize_json(
+        out["allowed_values"] = capo_eks.types.allowed_values_list._deserialize_json(
             data["allowedValues"]
         )
     return out

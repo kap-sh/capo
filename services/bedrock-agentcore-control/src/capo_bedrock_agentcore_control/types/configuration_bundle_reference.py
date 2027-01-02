@@ -16,14 +16,14 @@ class ConfigurationBundleReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleReference) -> dict:
+def _serialize_json(value: ConfigurationBundleReference) -> dict:
     out: dict = {}
     out["bundleArn"] = value["bundle_arn"]
     out["bundleVersion"] = value["bundle_version"]
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationBundleReference:
+def _deserialize_json(data: dict) -> ConfigurationBundleReference:
     out: ConfigurationBundleReference = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]

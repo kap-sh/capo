@@ -18,7 +18,7 @@ class NullCheckBoxList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NullCheckBoxList) -> dict:
+def _serialize_aws_json_1_1(value: NullCheckBoxList) -> dict:
     out: dict = {}
     if "is_empty" in value:
         out["IsEmpty"] = value["is_empty"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: NullCheckBoxList) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NullCheckBoxList:
+def _deserialize_aws_json_1_1(data: dict) -> NullCheckBoxList:
     out: NullCheckBoxList = {}  # type: ignore[typeddict-item]
     if data.get("IsEmpty") is not None:
         out["is_empty"] = data["IsEmpty"]

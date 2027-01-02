@@ -19,21 +19,21 @@ class CustomDomainConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomDomainConfigType) -> dict:
+def _serialize_aws_json_1_1(value: CustomDomainConfigType) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     if "security_policy" in value:
         import capo_cognito_identity_provider.types.security_policy_type
 
         out["SecurityPolicy"] = (
-            capo_cognito_identity_provider.types.security_policy_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.security_policy_type._serialize_aws_json_1_1(
                 value["security_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomDomainConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> CustomDomainConfigType:
     out: CustomDomainConfigType = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomDomainConfigType:
         import capo_cognito_identity_provider.types.security_policy_type
 
         out["security_policy"] = (
-            capo_cognito_identity_provider.types.security_policy_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.security_policy_type._deserialize_aws_json_1_1(
                 data["SecurityPolicy"]
             )
         )

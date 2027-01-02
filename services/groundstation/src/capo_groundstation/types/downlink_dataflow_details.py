@@ -23,7 +23,7 @@ DownlinkDataflowDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DownlinkDataflowDetails) -> dict:
+def _serialize_json(value: DownlinkDataflowDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DownlinkDataflowDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: DownlinkDataflowDetails) -> dict:
         import capo_groundstation.types.downlink_connection_details
 
         return {
-            "agentConnectionDetails": capo_groundstation.types.downlink_connection_details.serialize_json(
+            "agentConnectionDetails": capo_groundstation.types.downlink_connection_details._serialize_json(
                 value["agentConnectionDetails"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: DownlinkDataflowDetails) -> dict:
         raise SerializationError("DownlinkDataflowDetails: no variant present")
 
 
-def deserialize_json(data: dict) -> DownlinkDataflowDetails:
+def _deserialize_json(data: dict) -> DownlinkDataflowDetails:
     if data.get("agentConnectionDetails") is not None:
         import capo_groundstation.types.downlink_connection_details
 
         return {
-            "agentConnectionDetails": capo_groundstation.types.downlink_connection_details.deserialize_json(
+            "agentConnectionDetails": capo_groundstation.types.downlink_connection_details._deserialize_json(
                 data["agentConnectionDetails"]
             )
         }

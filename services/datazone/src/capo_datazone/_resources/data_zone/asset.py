@@ -119,16 +119,16 @@ class Asset:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_input
 
-            return capo_datazone.types.create_asset_input.redact_sensitive(input_)
+            return capo_datazone.types.create_asset_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_asset_output.CreateAssetOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_output
 
-            return capo_datazone.types.create_asset_output.redact_sensitive(output)
+            return capo_datazone.types.create_asset_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAsset", redact_input=_redact_input, redact_output=_redact_output
@@ -206,9 +206,9 @@ class Asset:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_output
 
-            return capo_datazone.types.get_asset_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAsset", redact_output=_redact_output)
         )
         input_: capo_datazone.types.get_asset_input.GetAssetInput = {
@@ -264,7 +264,7 @@ class Asset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_datazone.types.delete_asset_input.DeleteAssetInput = {
@@ -343,7 +343,7 @@ class Asset:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_revision_input
 
-            return capo_datazone.types.create_asset_revision_input.redact_sensitive(
+            return capo_datazone.types.create_asset_revision_input._redact_sensitive(
                 input_
             )
 
@@ -352,11 +352,11 @@ class Asset:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_revision_output
 
-            return capo_datazone.types.create_asset_revision_output.redact_sensitive(
+            return capo_datazone.types.create_asset_revision_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetRevision",
@@ -434,7 +434,7 @@ class Asset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAssetOwner")
         )
         input_: capo_datazone.types.update_asset_owner_input.UpdateAssetOwnerInput = {
@@ -530,16 +530,16 @@ class AsyncAsset:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_input
 
-            return capo_datazone.types.create_asset_input.redact_sensitive(input_)
+            return capo_datazone.types.create_asset_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_asset_output.CreateAssetOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_output
 
-            return capo_datazone.types.create_asset_output.redact_sensitive(output)
+            return capo_datazone.types.create_asset_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAsset", redact_input=_redact_input, redact_output=_redact_output
@@ -620,9 +620,9 @@ class AsyncAsset:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_output
 
-            return capo_datazone.types.get_asset_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAsset", redact_output=_redact_output)
         )
         input_: capo_datazone.types.get_asset_input.GetAssetInput = {
@@ -679,7 +679,7 @@ class AsyncAsset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_datazone.types.delete_asset_input.DeleteAssetInput = {
@@ -759,7 +759,7 @@ class AsyncAsset:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_revision_input
 
-            return capo_datazone.types.create_asset_revision_input.redact_sensitive(
+            return capo_datazone.types.create_asset_revision_input._redact_sensitive(
                 input_
             )
 
@@ -768,11 +768,11 @@ class AsyncAsset:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_revision_output
 
-            return capo_datazone.types.create_asset_revision_output.redact_sensitive(
+            return capo_datazone.types.create_asset_revision_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetRevision",
@@ -851,7 +851,7 @@ class AsyncAsset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAssetOwner")
         )
         input_: capo_datazone.types.update_asset_owner_input.UpdateAssetOwnerInput = {

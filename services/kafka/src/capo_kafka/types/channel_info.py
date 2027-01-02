@@ -31,7 +31,7 @@ class ChannelInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelInfo:
+def _deserialize_json(data: dict) -> ChannelInfo:
     out: ChannelInfo = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:
         out["channel_arn"] = data["channelArn"]
@@ -40,18 +40,20 @@ def deserialize_json(data: dict) -> ChannelInfo:
     if data.get("status") is not None:
         import capo_kafka.types.channel_status
 
-        out["status"] = capo_kafka.types.channel_status.deserialize_json(data["status"])
+        out["status"] = capo_kafka.types.channel_status._deserialize_json(
+            data["status"]
+        )
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("destinationType") is not None:
         import capo_kafka.types.channel_destination_type
 
         out["destination_type"] = (
-            capo_kafka.types.channel_destination_type.deserialize_json(
+            capo_kafka.types.channel_destination_type._deserialize_json(
                 data["destinationType"]
             )
         )

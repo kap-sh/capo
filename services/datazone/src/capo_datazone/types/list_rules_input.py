@@ -42,6 +42,6 @@ class ListRulesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRulesInput) -> dict:
+def _serialize_json(value: ListRulesInput) -> dict:
     out: dict = {}
     return out

@@ -14,23 +14,23 @@ class UpdateFileSystemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemResponse:
     out: UpdateFileSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystem") is not None:
         import capo_fsx.types.file_system
 
-        out["file_system"] = capo_fsx.types.file_system.deserialize_aws_json_1_1(
+        out["file_system"] = capo_fsx.types.file_system._deserialize_aws_json_1_1(
             data["FileSystem"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateFileSystemResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFileSystemResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system" in value:
         import capo_fsx.types.file_system
 
-        out["file_system"] = capo_fsx.types.file_system.redact_sensitive(
+        out["file_system"] = capo_fsx.types.file_system._redact_sensitive(
             value["file_system"]
         )
     return out

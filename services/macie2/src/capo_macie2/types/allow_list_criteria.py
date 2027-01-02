@@ -19,27 +19,27 @@ class AllowListCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowListCriteria) -> dict:
+def _serialize_json(value: AllowListCriteria) -> dict:
     out: dict = {}
     if "regex" in value:
         out["regex"] = value["regex"]
     if "s3_words_list" in value:
         import capo_macie2.types.s3_words_list
 
-        out["s3WordsList"] = capo_macie2.types.s3_words_list.serialize_json(
+        out["s3WordsList"] = capo_macie2.types.s3_words_list._serialize_json(
             value["s3_words_list"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AllowListCriteria:
+def _deserialize_json(data: dict) -> AllowListCriteria:
     out: AllowListCriteria = {}  # type: ignore[typeddict-item]
     if data.get("regex") is not None:
         out["regex"] = data["regex"]
     if data.get("s3WordsList") is not None:
         import capo_macie2.types.s3_words_list
 
-        out["s3_words_list"] = capo_macie2.types.s3_words_list.deserialize_json(
+        out["s3_words_list"] = capo_macie2.types.s3_words_list._deserialize_json(
             data["s3WordsList"]
         )
     return out

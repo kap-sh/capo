@@ -35,7 +35,7 @@ class UpdateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowRequest) -> dict:
+def _serialize_json(value: UpdateFlowRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateFlowRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:
         out["flow_definition"] = "*** Sensitive Data Redacted ***"

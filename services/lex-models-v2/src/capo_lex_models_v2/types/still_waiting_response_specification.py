@@ -23,11 +23,11 @@ class StillWaitingResponseSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StillWaitingResponseSpecification) -> dict:
+def _serialize_json(value: StillWaitingResponseSpecification) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.message_groups_list
 
-    out["messageGroups"] = capo_lex_models_v2.types.message_groups_list.serialize_json(
+    out["messageGroups"] = capo_lex_models_v2.types.message_groups_list._serialize_json(
         value["message_groups"]
     )
     out["frequencyInSeconds"] = value["frequency_in_seconds"]
@@ -37,13 +37,13 @@ def serialize_json(value: StillWaitingResponseSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StillWaitingResponseSpecification:
+def _deserialize_json(data: dict) -> StillWaitingResponseSpecification:
     out: StillWaitingResponseSpecification = {}  # type: ignore[typeddict-item]
     if data.get("messageGroups") is not None:
         import capo_lex_models_v2.types.message_groups_list
 
         out["message_groups"] = (
-            capo_lex_models_v2.types.message_groups_list.deserialize_json(
+            capo_lex_models_v2.types.message_groups_list._deserialize_json(
                 data["messageGroups"]
             )
         )

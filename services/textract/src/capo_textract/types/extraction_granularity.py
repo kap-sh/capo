@@ -16,26 +16,26 @@ class ExtractionGranularity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtractionGranularity) -> dict:
+def _serialize_aws_json_1_1(value: ExtractionGranularity) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_textract.types.extraction_granularity_types
 
         out["Types"] = (
-            capo_textract.types.extraction_granularity_types.serialize_aws_json_1_1(
+            capo_textract.types.extraction_granularity_types._serialize_aws_json_1_1(
                 value["types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExtractionGranularity:
+def _deserialize_aws_json_1_1(data: dict) -> ExtractionGranularity:
     out: ExtractionGranularity = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_textract.types.extraction_granularity_types
 
         out["types"] = (
-            capo_textract.types.extraction_granularity_types.deserialize_aws_json_1_1(
+            capo_textract.types.extraction_granularity_types._deserialize_aws_json_1_1(
                 data["Types"]
             )
         )
@@ -43,24 +43,24 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractionGranularity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtractionGranularity) -> dict:
+def _serialize_cbor(value: ExtractionGranularity) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_textract.types.extraction_granularity_types
 
-        out["Types"] = capo_textract.types.extraction_granularity_types.serialize_cbor(
+        out["Types"] = capo_textract.types.extraction_granularity_types._serialize_cbor(
             value["types"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ExtractionGranularity:
+def _deserialize_cbor(data: dict) -> ExtractionGranularity:
     out: ExtractionGranularity = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_textract.types.extraction_granularity_types
 
         out["types"] = (
-            capo_textract.types.extraction_granularity_types.deserialize_cbor(
+            capo_textract.types.extraction_granularity_types._deserialize_cbor(
                 data["Types"]
             )
         )

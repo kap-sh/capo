@@ -16,12 +16,12 @@ class CreateAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppResponse:
+def _deserialize_json(data: dict) -> CreateAppResponse:
     out: CreateAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:
         import capo_appmonetization.types.app
 
-        out["app"] = capo_appmonetization.types.app.deserialize_json(data["app"])
+        out["app"] = capo_appmonetization.types.app._deserialize_json(data["app"])
     else:
         raise DeserializationError("CreateAppResponse.app required")
     return out

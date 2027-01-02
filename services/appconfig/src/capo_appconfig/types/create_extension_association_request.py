@@ -27,7 +27,7 @@ class CreateExtensionAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExtensionAssociationRequest) -> dict:
+def _serialize_json(value: CreateExtensionAssociationRequest) -> dict:
     out: dict = {}
     out["ExtensionIdentifier"] = value["extension_identifier"]
     if "extension_version_number" in value:
@@ -36,11 +36,11 @@ def serialize_json(value: CreateExtensionAssociationRequest) -> dict:
     if "parameters" in value:
         import capo_appconfig.types.parameter_value_map
 
-        out["Parameters"] = capo_appconfig.types.parameter_value_map.serialize_json(
+        out["Parameters"] = capo_appconfig.types.parameter_value_map._serialize_json(
             value["parameters"]
         )
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out

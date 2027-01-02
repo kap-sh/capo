@@ -27,7 +27,7 @@ class SharePointParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePointParameters) -> dict:
+def _serialize_json(value: SharePointParameters) -> dict:
     out: dict = {}
     out["SharePointDomain"] = value["share_point_domain"]
     if "tenant_id" in value:
@@ -37,13 +37,13 @@ def serialize_json(value: SharePointParameters) -> dict:
     if "auth_type" in value:
         import capo_quicksight.types.auth_type
 
-        out["AuthType"] = capo_quicksight.types.auth_type.serialize_json(
+        out["AuthType"] = capo_quicksight.types.auth_type._serialize_json(
             value["auth_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SharePointParameters:
+def _deserialize_json(data: dict) -> SharePointParameters:
     out: SharePointParameters = {}  # type: ignore[typeddict-item]
     if data.get("SharePointDomain") is not None:
         out["share_point_domain"] = data["SharePointDomain"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SharePointParameters:
     if data.get("AuthType") is not None:
         import capo_quicksight.types.auth_type
 
-        out["auth_type"] = capo_quicksight.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_quicksight.types.auth_type._deserialize_json(
             data["AuthType"]
         )
     return out

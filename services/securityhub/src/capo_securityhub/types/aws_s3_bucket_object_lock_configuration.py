@@ -21,7 +21,7 @@ class AwsS3BucketObjectLockConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketObjectLockConfiguration) -> dict:
+def _serialize_json(value: AwsS3BucketObjectLockConfiguration) -> dict:
     out: dict = {}
     if "object_lock_enabled" in value:
         out["ObjectLockEnabled"] = value["object_lock_enabled"]
@@ -29,14 +29,14 @@ def serialize_json(value: AwsS3BucketObjectLockConfiguration) -> dict:
         import capo_securityhub.types.aws_s3_bucket_object_lock_configuration_rule_details
 
         out["Rule"] = (
-            capo_securityhub.types.aws_s3_bucket_object_lock_configuration_rule_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_object_lock_configuration_rule_details._serialize_json(
                 value["rule"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketObjectLockConfiguration:
+def _deserialize_json(data: dict) -> AwsS3BucketObjectLockConfiguration:
     out: AwsS3BucketObjectLockConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ObjectLockEnabled") is not None:
         out["object_lock_enabled"] = data["ObjectLockEnabled"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AwsS3BucketObjectLockConfiguration:
         import capo_securityhub.types.aws_s3_bucket_object_lock_configuration_rule_details
 
         out["rule"] = (
-            capo_securityhub.types.aws_s3_bucket_object_lock_configuration_rule_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_object_lock_configuration_rule_details._deserialize_json(
                 data["Rule"]
             )
         )

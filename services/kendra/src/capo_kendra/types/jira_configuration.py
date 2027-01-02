@@ -69,7 +69,7 @@ class JiraConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
     out: dict = {}
     out["JiraAccountUrl"] = value["jira_account_url"]
     out["SecretArn"] = value["secret_arn"]
@@ -77,26 +77,26 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
     if "project" in value:
         import capo_kendra.types.project
 
-        out["Project"] = capo_kendra.types.project.serialize_aws_json_1_1(
+        out["Project"] = capo_kendra.types.project._serialize_aws_json_1_1(
             value["project"]
         )
     if "issue_type" in value:
         import capo_kendra.types.issue_type
 
-        out["IssueType"] = capo_kendra.types.issue_type.serialize_aws_json_1_1(
+        out["IssueType"] = capo_kendra.types.issue_type._serialize_aws_json_1_1(
             value["issue_type"]
         )
     if "status" in value:
         import capo_kendra.types.jira_status
 
-        out["Status"] = capo_kendra.types.jira_status.serialize_aws_json_1_1(
+        out["Status"] = capo_kendra.types.jira_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "issue_sub_entity_filter" in value:
         import capo_kendra.types.issue_sub_entity_filter
 
         out["IssueSubEntityFilter"] = (
-            capo_kendra.types.issue_sub_entity_filter.serialize_aws_json_1_1(
+            capo_kendra.types.issue_sub_entity_filter._serialize_aws_json_1_1(
                 value["issue_sub_entity_filter"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["AttachmentFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["attachment_field_mappings"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["CommentFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["comment_field_mappings"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["IssueFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["issue_field_mappings"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["ProjectFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["project_field_mappings"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["WorkLogFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["work_log_field_mappings"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -160,14 +160,14 @@ def serialize_aws_json_1_1(value: JiraConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
     out: JiraConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("JiraAccountUrl") is not None:
         out["jira_account_url"] = data["JiraAccountUrl"]
@@ -184,26 +184,26 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
     if data.get("Project") is not None:
         import capo_kendra.types.project
 
-        out["project"] = capo_kendra.types.project.deserialize_aws_json_1_1(
+        out["project"] = capo_kendra.types.project._deserialize_aws_json_1_1(
             data["Project"]
         )
     if data.get("IssueType") is not None:
         import capo_kendra.types.issue_type
 
-        out["issue_type"] = capo_kendra.types.issue_type.deserialize_aws_json_1_1(
+        out["issue_type"] = capo_kendra.types.issue_type._deserialize_aws_json_1_1(
             data["IssueType"]
         )
     if data.get("Status") is not None:
         import capo_kendra.types.jira_status
 
-        out["status"] = capo_kendra.types.jira_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.jira_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("IssueSubEntityFilter") is not None:
         import capo_kendra.types.issue_sub_entity_filter
 
         out["issue_sub_entity_filter"] = (
-            capo_kendra.types.issue_sub_entity_filter.deserialize_aws_json_1_1(
+            capo_kendra.types.issue_sub_entity_filter._deserialize_aws_json_1_1(
                 data["IssueSubEntityFilter"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["attachment_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["AttachmentFieldMappings"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["comment_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["CommentFieldMappings"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["issue_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["IssueFieldMappings"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["project_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["ProjectFieldMappings"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["work_log_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["WorkLogFieldMappings"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -267,7 +267,7 @@ def deserialize_aws_json_1_1(data: dict) -> JiraConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )

@@ -9,21 +9,21 @@ SignalsList: TypeAlias = list["capo_securityhub.types.signal.Signal"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalsList) -> list:
+def _serialize_json(value: SignalsList) -> list:
     import capo_securityhub.types.signal
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.signal.serialize_json(item))
+        out.append(capo_securityhub.types.signal._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SignalsList:
+def _deserialize_json(data: list) -> SignalsList:
     import capo_securityhub.types.signal
 
     out: SignalsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.signal.deserialize_json(item))
+        out.append(capo_securityhub.types.signal._deserialize_json(item))
     return out

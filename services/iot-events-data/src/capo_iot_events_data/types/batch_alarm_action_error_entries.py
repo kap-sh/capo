@@ -11,7 +11,7 @@ BatchAlarmActionErrorEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchAlarmActionErrorEntries:
+def _deserialize_json(data: list) -> BatchAlarmActionErrorEntries:
     import capo_iot_events_data.types.batch_alarm_action_error_entry
 
     out: BatchAlarmActionErrorEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchAlarmActionErrorEntries:
         if item is None:
             continue
         out.append(
-            capo_iot_events_data.types.batch_alarm_action_error_entry.deserialize_json(
+            capo_iot_events_data.types.batch_alarm_action_error_entry._deserialize_json(
                 item
             )
         )

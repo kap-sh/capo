@@ -29,7 +29,7 @@ class AgreementApprovalProposalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
     out: AgreementApprovalProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
         out["offer_id"] = data["offerId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
         import capo_marketplace_agreement.types.agreement_approval_resources
 
         out["resources"] = (
-            capo_marketplace_agreement.types.agreement_approval_resources.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_resources._deserialize_aws_json_1_0(
                 data["resources"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
         import capo_marketplace_agreement.types.offer_visibility_scope
 
         out["visibility_scope"] = (
-            capo_marketplace_agreement.types.offer_visibility_scope.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.offer_visibility_scope._deserialize_aws_json_1_0(
                 data["visibilityScope"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementApprovalProposalSummary:
+def _deserialize_cbor(data: dict) -> AgreementApprovalProposalSummary:
     out: AgreementApprovalProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
         out["offer_id"] = data["offerId"]
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> AgreementApprovalProposalSummary:
         import capo_marketplace_agreement.types.agreement_approval_resources
 
         out["resources"] = (
-            capo_marketplace_agreement.types.agreement_approval_resources.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_resources._deserialize_cbor(
                 data["resources"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> AgreementApprovalProposalSummary:
         import capo_marketplace_agreement.types.offer_visibility_scope
 
         out["visibility_scope"] = (
-            capo_marketplace_agreement.types.offer_visibility_scope.deserialize_cbor(
+            capo_marketplace_agreement.types.offer_visibility_scope._deserialize_cbor(
                 data["visibilityScope"]
             )
         )

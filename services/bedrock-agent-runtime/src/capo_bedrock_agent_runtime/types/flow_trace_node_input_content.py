@@ -18,7 +18,7 @@ FlowTraceNodeInputContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTraceNodeInputContent:
+def _deserialize_json(data: dict) -> FlowTraceNodeInputContent:
     if data.get("document") is not None:
         return {"document": data["document"]}
     else:

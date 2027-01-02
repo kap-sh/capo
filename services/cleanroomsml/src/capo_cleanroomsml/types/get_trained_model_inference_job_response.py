@@ -94,7 +94,7 @@ class GetTrainedModelInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
+def _deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
     out: GetTrainedModelInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
         import capo_cleanroomsml.types.trained_model_inference_job_status
 
         out["status"] = (
-            capo_cleanroomsml.types.trained_model_inference_job_status.deserialize_json(
+            capo_cleanroomsml.types.trained_model_inference_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
         import capo_cleanroomsml.types.inference_resource_config
 
         out["resource_config"] = (
-            capo_cleanroomsml.types.inference_resource_config.deserialize_json(
+            capo_cleanroomsml.types.inference_resource_config._deserialize_json(
                 data["resourceConfig"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
         import capo_cleanroomsml.types.inference_output_configuration
 
         out["output_configuration"] = (
-            capo_cleanroomsml.types.inference_output_configuration.deserialize_json(
+            capo_cleanroomsml.types.inference_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
         import capo_cleanroomsml.types.model_inference_data_source
 
         out["data_source"] = (
-            capo_cleanroomsml.types.model_inference_data_source.deserialize_json(
+            capo_cleanroomsml.types.model_inference_data_source._deserialize_json(
                 data["dataSource"]
             )
         )
@@ -197,15 +197,17 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
         import capo_cleanroomsml.types.inference_container_execution_parameters
 
         out["container_execution_parameters"] = (
-            capo_cleanroomsml.types.inference_container_execution_parameters.deserialize_json(
+            capo_cleanroomsml.types.inference_container_execution_parameters._deserialize_json(
                 data["containerExecutionParameters"]
             )
         )
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -215,7 +217,7 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
         import capo_cleanroomsml.types.inference_environment_map
 
         out["environment"] = (
-            capo_cleanroomsml.types.inference_environment_map.deserialize_json(
+            capo_cleanroomsml.types.inference_environment_map._deserialize_json(
                 data["environment"]
             )
         )
@@ -224,15 +226,17 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
     if data.get("metricsStatus") is not None:
         import capo_cleanroomsml.types.metrics_status
 
-        out["metrics_status"] = capo_cleanroomsml.types.metrics_status.deserialize_json(
-            data["metricsStatus"]
+        out["metrics_status"] = (
+            capo_cleanroomsml.types.metrics_status._deserialize_json(
+                data["metricsStatus"]
+            )
         )
     if data.get("metricsStatusDetails") is not None:
         out["metrics_status_details"] = data["metricsStatusDetails"]
     if data.get("logsStatus") is not None:
         import capo_cleanroomsml.types.logs_status
 
-        out["logs_status"] = capo_cleanroomsml.types.logs_status.deserialize_json(
+        out["logs_status"] = capo_cleanroomsml.types.logs_status._deserialize_json(
             data["logsStatus"]
         )
     if data.get("logsStatusDetails") is not None:
@@ -240,7 +244,7 @@ def deserialize_json(data: dict) -> GetTrainedModelInferenceJobResponse:
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("mlModelInferencePayerAccountId") is not None:
         out["ml_model_inference_payer_account_id"] = data[
             "mlModelInferencePayerAccountId"

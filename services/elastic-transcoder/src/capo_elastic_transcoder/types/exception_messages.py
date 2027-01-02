@@ -9,5 +9,5 @@ ExceptionMessages: TypeAlias = list["capo_elastic_transcoder.types.string.String
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExceptionMessages:
+def _deserialize_json(data: list) -> ExceptionMessages:
     return [item for item in data if item is not None]

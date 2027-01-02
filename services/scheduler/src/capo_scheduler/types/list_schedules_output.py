@@ -17,14 +17,14 @@ class ListSchedulesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSchedulesOutput:
+def _deserialize_json(data: dict) -> ListSchedulesOutput:
     out: ListSchedulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Schedules") is not None:
         import capo_scheduler.types.schedule_list
 
-        out["schedules"] = capo_scheduler.types.schedule_list.deserialize_json(
+        out["schedules"] = capo_scheduler.types.schedule_list._deserialize_json(
             data["Schedules"]
         )
     else:

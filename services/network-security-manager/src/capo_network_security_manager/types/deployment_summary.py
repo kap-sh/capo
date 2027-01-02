@@ -42,7 +42,7 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSummary:
+def _deserialize_json(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
         import capo_network_security_manager.types.entity_status
 
         out["status"] = (
-            capo_network_security_manager.types.entity_status.deserialize_json(
+            capo_network_security_manager.types.entity_status._deserialize_json(
                 data["status"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

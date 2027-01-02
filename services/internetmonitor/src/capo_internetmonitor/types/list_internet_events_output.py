@@ -18,13 +18,13 @@ class ListInternetEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInternetEventsOutput:
+def _deserialize_json(data: dict) -> ListInternetEventsOutput:
     out: ListInternetEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("InternetEvents") is not None:
         import capo_internetmonitor.types.internet_events_list
 
         out["internet_events"] = (
-            capo_internetmonitor.types.internet_events_list.deserialize_json(
+            capo_internetmonitor.types.internet_events_list._deserialize_json(
                 data["InternetEvents"]
             )
         )

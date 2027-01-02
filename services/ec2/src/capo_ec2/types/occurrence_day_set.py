@@ -11,14 +11,14 @@ OccurrenceDaySet: TypeAlias = list["capo_ec2.types.integer.Integer"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> OccurrenceDaySet:
+def _deserialize_ec2_query(el: Element) -> OccurrenceDaySet:
     out: OccurrenceDaySet = []
     for child in el.findall("item"):
         out.append(int(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> OccurrenceDaySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> OccurrenceDaySet:
     out: OccurrenceDaySet = []
     for child in parent.findall(tag):
         out.append(int(child.text or ""))

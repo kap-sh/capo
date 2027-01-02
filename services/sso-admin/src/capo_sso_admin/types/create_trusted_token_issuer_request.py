@@ -31,21 +31,21 @@ class CreateTrustedTokenIssuerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrustedTokenIssuerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTrustedTokenIssuerRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["Name"] = value["name"]
     import capo_sso_admin.types.trusted_token_issuer_type
 
     out["TrustedTokenIssuerType"] = (
-        capo_sso_admin.types.trusted_token_issuer_type.serialize_aws_json_1_1(
+        capo_sso_admin.types.trusted_token_issuer_type._serialize_aws_json_1_1(
             value["trusted_token_issuer_type"]
         )
     )
     import capo_sso_admin.types.trusted_token_issuer_configuration
 
     out["TrustedTokenIssuerConfiguration"] = (
-        capo_sso_admin.types.trusted_token_issuer_configuration.serialize_aws_json_1_1(
+        capo_sso_admin.types.trusted_token_issuer_configuration._serialize_aws_json_1_1(
             value["trusted_token_issuer_configuration"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CreateTrustedTokenIssuerRequest) -> dict:
     if "tags" in value:
         import capo_sso_admin.types.tag_list
 
-        out["Tags"] = capo_sso_admin.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sso_admin.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

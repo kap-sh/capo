@@ -19,7 +19,7 @@ class DiscoveredResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoveredResource) -> dict:
+def _serialize_aws_json_1_1(value: DiscoveredResource) -> dict:
     out: dict = {}
     out["ConfigurationId"] = value["configuration_id"]
     if "description" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DiscoveredResource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DiscoveredResource:
+def _deserialize_aws_json_1_1(data: dict) -> DiscoveredResource:
     out: DiscoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationId") is not None:
         out["configuration_id"] = data["ConfigurationId"]

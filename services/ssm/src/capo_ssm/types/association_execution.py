@@ -48,7 +48,7 @@ class AssociationExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationExecution:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationExecution:
     out: AssociationExecution = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationExecution:
     if data.get("CreatedTime") is not None:
         import capo_ssm.types.date_time
 
-        out["created_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("LastExecutionDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_execution_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_execution_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastExecutionDate"]
         )
     if data.get("ResourceCountByStatus") is not None:
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationExecution:
         import capo_ssm.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["AlarmConfiguration"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationExecution:
         import capo_ssm.types.alarm_state_information_list
 
         out["triggered_alarms"] = (
-            capo_ssm.types.alarm_state_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_state_information_list._deserialize_aws_json_1_1(
                 data["TriggeredAlarms"]
             )
         )

@@ -11,7 +11,7 @@ AutomatedReasoningPolicyStatementReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyStatementReferenceList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyStatementReferenceList:
     import capo_bedrock.types.automated_reasoning_policy_statement_reference
 
     out: AutomatedReasoningPolicyStatementReferenceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyStatementReferenceLi
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_statement_reference.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_statement_reference._deserialize_json(
                 item
             )
         )

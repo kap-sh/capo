@@ -31,7 +31,7 @@ class ResourceSnapshotJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotJobSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotJobSummary:
     out: ResourceSnapshotJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotJobSummary:
         import capo_partnercentral_selling.types.resource_snapshot_job_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.resource_snapshot_job_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_snapshot_job_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

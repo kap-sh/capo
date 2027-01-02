@@ -30,7 +30,7 @@ class CreateFirewallDomainListInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFirewallDomainListInput) -> dict:
+def _serialize_json(value: CreateFirewallDomainListInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateFirewallDomainListInput) -> dict:
     if "tags" in value:
         import capo_route53globalresolver.types.tags
 
-        out["tags"] = capo_route53globalresolver.types.tags.serialize_json(
+        out["tags"] = capo_route53globalresolver.types.tags._serialize_json(
             value["tags"]
         )
     return out

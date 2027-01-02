@@ -22,7 +22,7 @@ class DeleteResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteResourcePolicyRequest) -> dict:
+def _serialize_cbor(value: DeleteResourcePolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "policy_name" in value:

@@ -16,25 +16,25 @@ class AcceleratorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorConfig) -> dict:
+def _serialize_json(value: AcceleratorConfig) -> dict:
     out: dict = {}
     import capo_lambda.types.accelerator_memory_gb
 
     out["AcceleratorMemorySize"] = (
-        capo_lambda.types.accelerator_memory_gb.serialize_json(
+        capo_lambda.types.accelerator_memory_gb._serialize_json(
             value["accelerator_memory_size"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AcceleratorConfig:
+def _deserialize_json(data: dict) -> AcceleratorConfig:
     out: AcceleratorConfig = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorMemorySize") is not None:
         import capo_lambda.types.accelerator_memory_gb
 
         out["accelerator_memory_size"] = (
-            capo_lambda.types.accelerator_memory_gb.deserialize_json(
+            capo_lambda.types.accelerator_memory_gb._deserialize_json(
                 data["AcceleratorMemorySize"]
             )
         )

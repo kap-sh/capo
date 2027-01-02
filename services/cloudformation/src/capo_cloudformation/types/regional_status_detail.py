@@ -16,13 +16,13 @@ class RegionalStatusDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegionalStatusDetail:
+def _deserialize_query(el: Element) -> RegionalStatusDetail:
     out: RegionalStatusDetail = {}  # type: ignore[typeddict-item]
     child_stages = el.find("Stages")
     if child_stages is not None:
         import capo_cloudformation.types.regional_stages
 
-        out["stages"] = capo_cloudformation.types.regional_stages.deserialize_query(
+        out["stages"] = capo_cloudformation.types.regional_stages._deserialize_query(
             child_stages
         )
     return out

@@ -17,10 +17,12 @@ class DocumentFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentFilter) -> dict:
+def _serialize_aws_json_1_1(value: DocumentFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.document_filter_key
 
-    out["key"] = capo_ssm.types.document_filter_key.serialize_aws_json_1_1(value["key"])
+    out["key"] = capo_ssm.types.document_filter_key._serialize_aws_json_1_1(
+        value["key"]
+    )
     out["value"] = value["value"]
     return out

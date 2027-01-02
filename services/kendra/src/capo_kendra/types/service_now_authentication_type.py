@@ -9,9 +9,9 @@ ServiceNowAuthenticationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceNowAuthenticationType) -> str:
+def _serialize_aws_json_1_1(value: ServiceNowAuthenticationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ServiceNowAuthenticationType:
+def _deserialize_aws_json_1_1(data: str) -> ServiceNowAuthenticationType:
     return cast(ServiceNowAuthenticationType, data)

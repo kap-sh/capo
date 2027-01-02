@@ -14,13 +14,13 @@ class InputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: InputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InputDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> InputDataConfig:
     out: InputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

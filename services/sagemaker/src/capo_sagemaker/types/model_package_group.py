@@ -37,7 +37,7 @@ class ModelPackageGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageGroup:
     out: ModelPackageGroup = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupName") is not None:
         out["model_package_group_name"] = data["ModelPackageGroupName"]
@@ -49,28 +49,28 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroup:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("ModelPackageGroupStatus") is not None:
         import capo_sagemaker.types.model_package_group_status
 
         out["model_package_group_status"] = (
-            capo_sagemaker.types.model_package_group_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_group_status._deserialize_aws_json_1_1(
                 data["ModelPackageGroupStatus"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

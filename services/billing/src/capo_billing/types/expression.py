@@ -25,65 +25,65 @@ class Expression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Expression) -> dict:
+def _serialize_aws_json_1_0(value: Expression) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_billing.types.dimension_values
 
-        out["dimensions"] = capo_billing.types.dimension_values.serialize_aws_json_1_0(
+        out["dimensions"] = capo_billing.types.dimension_values._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "tags" in value:
         import capo_billing.types.tag_values
 
-        out["tags"] = capo_billing.types.tag_values.serialize_aws_json_1_0(
+        out["tags"] = capo_billing.types.tag_values._serialize_aws_json_1_0(
             value["tags"]
         )
     if "cost_categories" in value:
         import capo_billing.types.cost_category_values
 
         out["costCategories"] = (
-            capo_billing.types.cost_category_values.serialize_aws_json_1_0(
+            capo_billing.types.cost_category_values._serialize_aws_json_1_0(
                 value["cost_categories"]
             )
         )
     if "time_range" in value:
         import capo_billing.types.time_range
 
-        out["timeRange"] = capo_billing.types.time_range.serialize_aws_json_1_0(
+        out["timeRange"] = capo_billing.types.time_range._serialize_aws_json_1_0(
             value["time_range"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Expression:
+def _deserialize_aws_json_1_0(data: dict) -> Expression:
     out: Expression = {}  # type: ignore[typeddict-item]
     if data.get("dimensions") is not None:
         import capo_billing.types.dimension_values
 
         out["dimensions"] = (
-            capo_billing.types.dimension_values.deserialize_aws_json_1_0(
+            capo_billing.types.dimension_values._deserialize_aws_json_1_0(
                 data["dimensions"]
             )
         )
     if data.get("tags") is not None:
         import capo_billing.types.tag_values
 
-        out["tags"] = capo_billing.types.tag_values.deserialize_aws_json_1_0(
+        out["tags"] = capo_billing.types.tag_values._deserialize_aws_json_1_0(
             data["tags"]
         )
     if data.get("costCategories") is not None:
         import capo_billing.types.cost_category_values
 
         out["cost_categories"] = (
-            capo_billing.types.cost_category_values.deserialize_aws_json_1_0(
+            capo_billing.types.cost_category_values._deserialize_aws_json_1_0(
                 data["costCategories"]
             )
         )
     if data.get("timeRange") is not None:
         import capo_billing.types.time_range
 
-        out["time_range"] = capo_billing.types.time_range.deserialize_aws_json_1_0(
+        out["time_range"] = capo_billing.types.time_range._deserialize_aws_json_1_0(
             data["timeRange"]
         )
     return out

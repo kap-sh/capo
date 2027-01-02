@@ -27,7 +27,7 @@ class AwsRedshiftClusterClusterSnapshotCopyStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterSnapshotCopyStatus) -> dict:
+def _serialize_json(value: AwsRedshiftClusterClusterSnapshotCopyStatus) -> dict:
     out: dict = {}
     if "destination_region" in value:
         out["DestinationRegion"] = value["destination_region"]
@@ -40,7 +40,7 @@ def serialize_json(value: AwsRedshiftClusterClusterSnapshotCopyStatus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterClusterSnapshotCopyStatus:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterClusterSnapshotCopyStatus:
     out: AwsRedshiftClusterClusterSnapshotCopyStatus = {}  # type: ignore[typeddict-item]
     if data.get("DestinationRegion") is not None:
         out["destination_region"] = data["DestinationRegion"]

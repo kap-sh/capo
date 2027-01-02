@@ -389,7 +389,7 @@ class AsyncContinuumClient:
         self.environment = AsyncEnvironment(self)
         self.integration = AsyncIntegration(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -467,11 +467,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.batch_delete_pentests_output
 
-            return capo_continuum.types.batch_delete_pentests_output.redact_sensitive(
+            return capo_continuum.types.batch_delete_pentests_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeletePentests", redact_output=_redact_output),
         )
@@ -530,13 +530,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.batch_get_pentest_findings_output
 
-            return (
-                capo_continuum.types.batch_get_pentest_findings_output.redact_sensitive(
-                    output
-                )
+            return capo_continuum.types.batch_get_pentest_findings_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentestFindings", redact_output=_redact_output),
         )
@@ -595,11 +593,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.batch_get_pentest_jobs_output
 
-            return capo_continuum.types.batch_get_pentest_jobs_output.redact_sensitive(
+            return capo_continuum.types.batch_get_pentest_jobs_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentestJobs", redact_output=_redact_output),
         )
@@ -658,11 +656,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.batch_get_pentest_job_tasks_output
 
-            return capo_continuum.types.batch_get_pentest_job_tasks_output.redact_sensitive(
+            return capo_continuum.types.batch_get_pentest_job_tasks_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentestJobTasks", redact_output=_redact_output),
         )
@@ -721,11 +719,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.batch_get_pentests_output
 
-            return capo_continuum.types.batch_get_pentests_output.redact_sensitive(
+            return capo_continuum.types.batch_get_pentests_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentests", redact_output=_redact_output),
         )
@@ -784,11 +782,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.batch_get_pentest_threat_model_runs_output
 
-            return capo_continuum.types.batch_get_pentest_threat_model_runs_output.redact_sensitive(
+            return capo_continuum.types.batch_get_pentest_threat_model_runs_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetPentestThreatModelRuns", redact_output=_redact_output
@@ -850,12 +848,12 @@ class AsyncContinuumClient:
             import capo_continuum.types.batch_get_pentest_threats_output
 
             return (
-                capo_continuum.types.batch_get_pentest_threats_output.redact_sensitive(
+                capo_continuum.types.batch_get_pentest_threats_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetPentestThreats", redact_output=_redact_output),
         )
@@ -907,7 +905,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTargetDomains")
         )
         input_: capo_continuum.types.batch_get_target_domains_input.BatchGetTargetDomainsInput = {
@@ -958,7 +956,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackageDecision")
         )
         input_: capo_continuum.types.create_package_decision_request.CreatePackageDecisionRequest = {
@@ -1060,16 +1058,16 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.create_pentest_input
 
-            return capo_continuum.types.create_pentest_input.redact_sensitive(input_)
+            return capo_continuum.types.create_pentest_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_continuum.types.create_pentest_output.CreatePentestOutput",
         ) -> dict[str, Any]:
             import capo_continuum.types.create_pentest_output
 
-            return capo_continuum.types.create_pentest_output.redact_sensitive(output)
+            return capo_continuum.types.create_pentest_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePentest",
@@ -1151,7 +1149,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSupplyChainPolicy")
         )
         input_: capo_continuum.types.create_supply_chain_policy_request.CreateSupplyChainPolicyRequest = {
@@ -1211,7 +1209,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSupplyChainPolicyException")
         )
         input_: capo_continuum.types.create_supply_chain_policy_exception_request.CreateSupplyChainPolicyExceptionRequest = {
@@ -1271,7 +1269,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTargetDomain")
         )
         input_: capo_continuum.types.create_target_domain_input.CreateTargetDomainInput = {
@@ -1322,7 +1320,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSupplyChainPolicy")
         )
         input_: capo_continuum.types.delete_supply_chain_policy_request.DeleteSupplyChainPolicyRequest = {
@@ -1370,7 +1368,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSupplyChainPolicyException")
         )
         input_: capo_continuum.types.delete_supply_chain_policy_exception_request.DeleteSupplyChainPolicyExceptionRequest = {
@@ -1421,7 +1419,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTargetDomain")
         )
         input_: capo_continuum.types.delete_target_domain_input.DeleteTargetDomainInput = {
@@ -1473,7 +1471,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPackageDecision")
         )
         input_: capo_continuum.types.get_package_decision_request.GetPackageDecisionRequest = {
@@ -1528,11 +1526,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.get_resource_policy_output
 
-            return capo_continuum.types.get_resource_policy_output.redact_sensitive(
+            return capo_continuum.types.get_resource_policy_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResourcePolicy", redact_output=_redact_output),
         )
@@ -1583,7 +1581,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSupplyChainManagedPolicy")
         )
         input_: capo_continuum.types.get_supply_chain_managed_policy_request.GetSupplyChainManagedPolicyRequest = {
@@ -1633,7 +1631,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSupplyChainPolicy")
         )
         input_: capo_continuum.types.get_supply_chain_policy_request.GetSupplyChainPolicyRequest = {
@@ -1683,7 +1681,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSupplyChainPolicyException")
         )
         input_: capo_continuum.types.get_supply_chain_policy_exception_request.GetSupplyChainPolicyExceptionRequest = {
@@ -1733,7 +1731,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVulnerability")
         )
         input_: capo_continuum.types.get_vulnerability_request.GetVulnerabilityRequest = {
@@ -1787,7 +1785,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDecisionEvidence")
         )
         input_: capo_continuum.types.list_decision_evidence_request.ListDecisionEvidenceRequest = {
@@ -1870,7 +1868,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackageDecisions")
         )
         input_: capo_continuum.types.list_package_decisions_request.ListPackageDecisionsRequest = {}
@@ -1965,11 +1963,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.list_pentest_actor_messages_output
 
-            return capo_continuum.types.list_pentest_actor_messages_output.redact_sensitive(
+            return capo_continuum.types.list_pentest_actor_messages_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPentestActorMessages", redact_output=_redact_output),
         )
@@ -2069,11 +2067,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.list_pentest_discovered_endpoints_output
 
-            return capo_continuum.types.list_pentest_discovered_endpoints_output.redact_sensitive(
+            return capo_continuum.types.list_pentest_discovered_endpoints_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListPentestDiscoveredEndpoints", redact_output=_redact_output
@@ -2183,7 +2181,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestFindings")
         )
         input_: capo_continuum.types.list_pentest_findings_input.ListPentestFindingsInput = {
@@ -2303,7 +2301,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestIntegratedResources")
         )
         input_: capo_continuum.types.list_pentest_integrated_resources_input.ListPentestIntegratedResourcesInput = {
@@ -2403,7 +2401,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestJobs")
         )
         input_: capo_continuum.types.list_pentest_jobs_input.ListPentestJobsInput = {
@@ -2502,7 +2500,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestJobTasks")
         )
         input_: capo_continuum.types.list_pentest_job_tasks_input.ListPentestJobTasksInput = {
@@ -2597,7 +2595,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentests")
         )
         input_: capo_continuum.types.list_pentests_input.ListPentestsInput = {
@@ -2681,7 +2679,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPentestThreatModelRuns")
         )
         input_: capo_continuum.types.list_pentest_threat_model_runs_input.ListPentestThreatModelRunsInput = {
@@ -2773,11 +2771,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.list_pentest_threats_output
 
-            return capo_continuum.types.list_pentest_threats_output.redact_sensitive(
+            return capo_continuum.types.list_pentest_threats_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPentestThreats", redact_output=_redact_output),
         )
@@ -2864,7 +2862,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupplyChainPolicies")
         )
         input_: capo_continuum.types.list_supply_chain_policies_request.ListSupplyChainPoliciesRequest = {}
@@ -2945,7 +2943,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupplyChainPolicyExceptions")
         )
         input_: capo_continuum.types.list_supply_chain_policy_exceptions_request.ListSupplyChainPolicyExceptionsRequest = {}
@@ -3019,7 +3017,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_continuum.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -3070,7 +3068,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetDomains")
         )
         input_: capo_continuum.types.list_target_domains_input.ListTargetDomainsInput = {}
@@ -3160,7 +3158,7 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.put_resource_policy_input
 
-            return capo_continuum.types.put_resource_policy_input.redact_sensitive(
+            return capo_continuum.types.put_resource_policy_input._redact_sensitive(
                 input_
             )
 
@@ -3169,11 +3167,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.put_resource_policy_output
 
-            return capo_continuum.types.put_resource_policy_output.redact_sensitive(
+            return capo_continuum.types.put_resource_policy_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutResourcePolicy",
@@ -3240,11 +3238,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.start_integration_authorization_output
 
-            return capo_continuum.types.start_integration_authorization_output.redact_sensitive(
+            return capo_continuum.types.start_integration_authorization_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartIntegrationAuthorization", redact_output=_redact_output
@@ -3305,7 +3303,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPentestCodeRemediation")
         )
         input_: capo_continuum.types.start_pentest_code_remediation_input.StartPentestCodeRemediationInput = {
@@ -3369,7 +3367,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPentestJob")
         )
         input_: capo_continuum.types.start_pentest_job_input.StartPentestJobInput = {
@@ -3428,7 +3426,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPentestThreatModelRun")
         )
         input_: capo_continuum.types.start_pentest_threat_model_run_input.StartPentestThreatModelRunInput = {
@@ -3482,7 +3480,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPentestJob")
         )
         input_: capo_continuum.types.stop_pentest_job_input.StopPentestJobInput = {
@@ -3536,7 +3534,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPentestThreatModelRun")
         )
         input_: capo_continuum.types.stop_pentest_threat_model_run_input.StopPentestThreatModelRunInput = {
@@ -3589,7 +3587,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_continuum.types.tag_resource_input.TagResourceInput = {
@@ -3642,7 +3640,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_continuum.types.untag_resource_input.UntagResourceInput = {
@@ -3743,16 +3741,16 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.update_pentest_input
 
-            return capo_continuum.types.update_pentest_input.redact_sensitive(input_)
+            return capo_continuum.types.update_pentest_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_continuum.types.update_pentest_output.UpdatePentestOutput",
         ) -> dict[str, Any]:
             import capo_continuum.types.update_pentest_output
 
-            return capo_continuum.types.update_pentest_output.redact_sensitive(output)
+            return capo_continuum.types.update_pentest_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePentest",
@@ -3872,11 +3870,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.update_pentest_finding_input
 
-            return capo_continuum.types.update_pentest_finding_input.redact_sensitive(
+            return capo_continuum.types.update_pentest_finding_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePentestFinding", redact_input=_redact_input),
         )
@@ -3951,7 +3949,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePentestIntegratedResources")
         )
         input_: capo_continuum.types.update_pentest_integrated_resources_input.UpdatePentestIntegratedResourcesInput = {
@@ -4006,7 +4004,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSupplyChainPolicy")
         )
         input_: capo_continuum.types.update_supply_chain_policy_request.UpdateSupplyChainPolicyRequest = {
@@ -4060,7 +4058,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSupplyChainPolicyException")
         )
         input_: capo_continuum.types.update_supply_chain_policy_exception_request.UpdateSupplyChainPolicyExceptionRequest = {
@@ -4114,7 +4112,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTargetDomain")
         )
         input_: capo_continuum.types.update_target_domain_input.UpdateTargetDomainInput = {
@@ -4166,7 +4164,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyTargetDomain")
         )
         input_: capo_continuum.types.verify_target_domain_input.VerifyTargetDomainInput = {
@@ -4232,9 +4230,9 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.create_collector_input
 
-            return capo_continuum.types.create_collector_input.redact_sensitive(input_)
+            return capo_continuum.types.create_collector_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCollector", redact_input=_redact_input),
         )
@@ -4292,7 +4290,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollector")
         )
         input_: capo_continuum.types.get_collector_input.GetCollectorInput = {
@@ -4354,9 +4352,9 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.update_collector_input
 
-            return capo_continuum.types.update_collector_input.redact_sensitive(input_)
+            return capo_continuum.types.update_collector_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCollector", redact_input=_redact_input),
         )
@@ -4410,7 +4408,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollector")
         )
         input_: capo_continuum.types.delete_collector_input.DeleteCollectorInput = {
@@ -4453,7 +4451,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollectors")
         )
         input_: capo_continuum.types.list_collectors_input.ListCollectorsInput = {}
@@ -4506,7 +4504,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollectorDataAccessAuthorization")
         )
         input_: capo_continuum.types.get_collector_data_access_authorization_input.GetCollectorDataAccessAuthorizationInput = {
@@ -4563,7 +4561,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedEnvironments")
         )
         input_: capo_continuum.types.list_associated_environments_input.ListAssociatedEnvironmentsInput = {
@@ -4649,7 +4647,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_continuum.types.create_environment_input.CreateEnvironmentInput = {
@@ -4703,7 +4701,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_continuum.types.get_environment_input.GetEnvironmentInput = {
@@ -4760,7 +4758,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_continuum.types.update_environment_input.UpdateEnvironmentInput = {
@@ -4813,7 +4811,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_continuum.types.delete_environment_input.DeleteEnvironmentInput = {
@@ -4864,7 +4862,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_continuum.types.list_environments_input.ListEnvironmentsInput = {}
@@ -4947,7 +4945,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCollector")
         )
         input_: capo_continuum.types.associate_collector_input.AssociateCollectorInput = {
@@ -5002,7 +5000,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCollector")
         )
         input_: capo_continuum.types.disassociate_collector_input.DisassociateCollectorInput = {
@@ -5057,7 +5055,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedCollectors")
         )
         input_: capo_continuum.types.list_associated_collectors_input.ListAssociatedCollectorsInput = {
@@ -5142,7 +5140,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCodeFinding")
         )
         input_: capo_continuum.types.create_code_finding_input.CreateCodeFindingInput = {
@@ -5198,7 +5196,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeFinding")
         )
         input_: capo_continuum.types.get_code_finding_input.GetCodeFindingInput = {
@@ -5253,7 +5251,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeFindings")
         )
         input_: capo_continuum.types.list_code_findings_input.ListCodeFindingsInput = {
@@ -5333,7 +5331,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeIssue")
         )
         input_: capo_continuum.types.get_code_issue_input.GetCodeIssueInput = {
@@ -5388,7 +5386,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeIssues")
         )
         input_: capo_continuum.types.list_code_issues_input.ListCodeIssuesInput = {
@@ -5472,7 +5470,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeIssueArtifact")
         )
         input_: capo_continuum.types.get_code_issue_artifact_input.GetCodeIssueArtifactInput = {
@@ -5534,7 +5532,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeIssueArtifacts")
         )
         input_: capo_continuum.types.list_code_issue_artifacts_input.ListCodeIssueArtifactsInput = {
@@ -5627,7 +5625,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCodeScan")
         )
         input_: capo_continuum.types.create_code_scan_input.CreateCodeScanInput = {
@@ -5682,7 +5680,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeScan")
         )
         input_: capo_continuum.types.get_code_scan_input.GetCodeScanInput = {
@@ -5793,7 +5791,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeScans")
         )
         input_: capo_continuum.types.list_code_scans_input.ListCodeScansInput = {
@@ -5887,11 +5885,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.create_integration_input
 
-            return capo_continuum.types.create_integration_input.redact_sensitive(
+            return capo_continuum.types.create_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIntegration", redact_input=_redact_input),
         )
@@ -5950,7 +5948,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_continuum.types.get_integration_input.GetIntegrationInput = {
@@ -6008,11 +6006,11 @@ class AsyncContinuumClient:
         ) -> dict[str, Any]:
             import capo_continuum.types.update_integration_input
 
-            return capo_continuum.types.update_integration_input.redact_sensitive(
+            return capo_continuum.types.update_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIntegration", redact_input=_redact_input),
         )
@@ -6063,7 +6061,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_continuum.types.delete_integration_input.DeleteIntegrationInput = {
@@ -6114,7 +6112,7 @@ class AsyncContinuumClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_continuum.types.list_integrations_input.ListIntegrationsInput = {}

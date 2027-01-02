@@ -11,19 +11,19 @@ PrefixListEntrySet: TypeAlias = list["capo_ec2.types.prefix_list_entry.PrefixLis
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrefixListEntrySet:
+def _deserialize_ec2_query(el: Element) -> PrefixListEntrySet:
     import capo_ec2.types.prefix_list_entry
 
     out: PrefixListEntrySet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.prefix_list_entry.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.prefix_list_entry._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PrefixListEntrySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PrefixListEntrySet:
     import capo_ec2.types.prefix_list_entry
 
     out: PrefixListEntrySet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.prefix_list_entry.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.prefix_list_entry._deserialize_ec2_query(child))
     return out

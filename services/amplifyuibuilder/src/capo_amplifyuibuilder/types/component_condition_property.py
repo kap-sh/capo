@@ -27,7 +27,7 @@ ComponentConditionProperty = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentConditionProperty) -> dict:
+def _serialize_json(value: ComponentConditionProperty) -> dict:
     out: dict = {}
     if "property" in value:
         out["property"] = value["property"]
@@ -40,13 +40,13 @@ def serialize_json(value: ComponentConditionProperty) -> dict:
     if "then" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["then"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["then"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["then"]
         )
     if "else" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["else"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["else"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["else"]
         )
     if "operand_type" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: ComponentConditionProperty) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentConditionProperty:
+def _deserialize_json(data: dict) -> ComponentConditionProperty:
     out: ComponentConditionProperty = {}  # type: ignore[typeddict-item]
     if data.get("property") is not None:
         out["property"] = data["property"]
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> ComponentConditionProperty:
     if data.get("then") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["then"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
+        out["then"] = capo_amplifyuibuilder.types.component_property._deserialize_json(
             data["then"]
         )
     if data.get("else") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["else"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
+        out["else"] = capo_amplifyuibuilder.types.component_property._deserialize_json(
             data["else"]
         )
     if data.get("operandType") is not None:

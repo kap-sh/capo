@@ -11,7 +11,7 @@ RoleAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RoleAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> RoleAssociationList:
     import capo_redshift_serverless.types.role_association_entry
 
     out: RoleAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RoleAssociationList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.role_association_entry.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.role_association_entry._deserialize_aws_json_1_1(
                 item
             )
         )

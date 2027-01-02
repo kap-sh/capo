@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidInputException":
-            raise capo_forecast.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_forecast.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_forecast.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_forecast.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_forecast.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_forecast.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonForecast.StopResource"
     body: bytes | None = json.dumps(
-        capo_forecast.types.stop_resource_request.serialize_aws_json_1_1(input_),
+        capo_forecast.types.stop_resource_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

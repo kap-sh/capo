@@ -49,7 +49,7 @@ class OperationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationUpdate) -> dict:
+def _serialize_json(value: OperationUpdate) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "parent_id" in value:
@@ -58,59 +58,59 @@ def serialize_json(value: OperationUpdate) -> dict:
         out["Name"] = value["name"]
     import capo_lambda.types.operation_type
 
-    out["Type"] = capo_lambda.types.operation_type.serialize_json(value["type"])
+    out["Type"] = capo_lambda.types.operation_type._serialize_json(value["type"])
     if "sub_type" in value:
         out["SubType"] = value["sub_type"]
     import capo_lambda.types.operation_action
 
-    out["Action"] = capo_lambda.types.operation_action.serialize_json(value["action"])
+    out["Action"] = capo_lambda.types.operation_action._serialize_json(value["action"])
     if "payload" in value:
         out["Payload"] = value["payload"]
     if "error" in value:
         import capo_lambda.types.error_object
 
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
+        out["Error"] = capo_lambda.types.error_object._serialize_json(value["error"])
     if "context_options" in value:
         import capo_lambda.types.context_options
 
-        out["ContextOptions"] = capo_lambda.types.context_options.serialize_json(
+        out["ContextOptions"] = capo_lambda.types.context_options._serialize_json(
             value["context_options"]
         )
     if "step_options" in value:
         import capo_lambda.types.step_options
 
-        out["StepOptions"] = capo_lambda.types.step_options.serialize_json(
+        out["StepOptions"] = capo_lambda.types.step_options._serialize_json(
             value["step_options"]
         )
     if "wait_options" in value:
         import capo_lambda.types.wait_options
 
-        out["WaitOptions"] = capo_lambda.types.wait_options.serialize_json(
+        out["WaitOptions"] = capo_lambda.types.wait_options._serialize_json(
             value["wait_options"]
         )
     if "callback_options" in value:
         import capo_lambda.types.callback_options
 
-        out["CallbackOptions"] = capo_lambda.types.callback_options.serialize_json(
+        out["CallbackOptions"] = capo_lambda.types.callback_options._serialize_json(
             value["callback_options"]
         )
     if "chained_invoke_options" in value:
         import capo_lambda.types.chained_invoke_options
 
         out["ChainedInvokeOptions"] = (
-            capo_lambda.types.chained_invoke_options.serialize_json(
+            capo_lambda.types.chained_invoke_options._serialize_json(
                 value["chained_invoke_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OperationUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: OperationUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"
     if "error" in value:
         import capo_lambda.types.error_object
 
-        out["error"] = capo_lambda.types.error_object.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.error_object._redact_sensitive(value["error"])
     return out

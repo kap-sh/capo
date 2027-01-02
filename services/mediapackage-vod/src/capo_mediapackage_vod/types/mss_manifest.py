@@ -18,7 +18,7 @@ class MssManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MssManifest) -> dict:
+def _serialize_json(value: MssManifest) -> dict:
     out: dict = {}
     if "manifest_name" in value:
         out["manifestName"] = value["manifest_name"]
@@ -26,14 +26,14 @@ def serialize_json(value: MssManifest) -> dict:
         import capo_mediapackage_vod.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage_vod.types.stream_selection.serialize_json(
+            capo_mediapackage_vod.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MssManifest:
+def _deserialize_json(data: dict) -> MssManifest:
     out: MssManifest = {}  # type: ignore[typeddict-item]
     if data.get("manifestName") is not None:
         out["manifest_name"] = data["manifestName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> MssManifest:
         import capo_mediapackage_vod.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage_vod.types.stream_selection.deserialize_json(
+            capo_mediapackage_vod.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )

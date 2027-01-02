@@ -9,12 +9,12 @@ LogMetadataList: TypeAlias = list["capo_cloudwatchomni.types.log_metadata.LogMet
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LogMetadataList:
+def _deserialize_cbor(data: list) -> LogMetadataList:
     import capo_cloudwatchomni.types.log_metadata
 
     out: LogMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.log_metadata.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.log_metadata._deserialize_cbor(item))
     return out

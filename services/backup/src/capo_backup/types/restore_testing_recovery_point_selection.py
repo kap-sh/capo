@@ -29,33 +29,33 @@ class RestoreTestingRecoveryPointSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreTestingRecoveryPointSelection) -> dict:
+def _serialize_json(value: RestoreTestingRecoveryPointSelection) -> dict:
     out: dict = {}
     if "algorithm" in value:
         import capo_backup.types.restore_testing_recovery_point_selection_algorithm
 
         out["Algorithm"] = (
-            capo_backup.types.restore_testing_recovery_point_selection_algorithm.serialize_json(
+            capo_backup.types.restore_testing_recovery_point_selection_algorithm._serialize_json(
                 value["algorithm"]
             )
         )
     if "exclude_vaults" in value:
         import capo_backup.types.string_list
 
-        out["ExcludeVaults"] = capo_backup.types.string_list.serialize_json(
+        out["ExcludeVaults"] = capo_backup.types.string_list._serialize_json(
             value["exclude_vaults"]
         )
     if "include_vaults" in value:
         import capo_backup.types.string_list
 
-        out["IncludeVaults"] = capo_backup.types.string_list.serialize_json(
+        out["IncludeVaults"] = capo_backup.types.string_list._serialize_json(
             value["include_vaults"]
         )
     if "recovery_point_types" in value:
         import capo_backup.types.restore_testing_recovery_point_type_list
 
         out["RecoveryPointTypes"] = (
-            capo_backup.types.restore_testing_recovery_point_type_list.serialize_json(
+            capo_backup.types.restore_testing_recovery_point_type_list._serialize_json(
                 value["recovery_point_types"]
             )
         )
@@ -63,33 +63,33 @@ def serialize_json(value: RestoreTestingRecoveryPointSelection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RestoreTestingRecoveryPointSelection:
+def _deserialize_json(data: dict) -> RestoreTestingRecoveryPointSelection:
     out: RestoreTestingRecoveryPointSelection = {}  # type: ignore[typeddict-item]
     if data.get("Algorithm") is not None:
         import capo_backup.types.restore_testing_recovery_point_selection_algorithm
 
         out["algorithm"] = (
-            capo_backup.types.restore_testing_recovery_point_selection_algorithm.deserialize_json(
+            capo_backup.types.restore_testing_recovery_point_selection_algorithm._deserialize_json(
                 data["Algorithm"]
             )
         )
     if data.get("ExcludeVaults") is not None:
         import capo_backup.types.string_list
 
-        out["exclude_vaults"] = capo_backup.types.string_list.deserialize_json(
+        out["exclude_vaults"] = capo_backup.types.string_list._deserialize_json(
             data["ExcludeVaults"]
         )
     if data.get("IncludeVaults") is not None:
         import capo_backup.types.string_list
 
-        out["include_vaults"] = capo_backup.types.string_list.deserialize_json(
+        out["include_vaults"] = capo_backup.types.string_list._deserialize_json(
             data["IncludeVaults"]
         )
     if data.get("RecoveryPointTypes") is not None:
         import capo_backup.types.restore_testing_recovery_point_type_list
 
         out["recovery_point_types"] = (
-            capo_backup.types.restore_testing_recovery_point_type_list.deserialize_json(
+            capo_backup.types.restore_testing_recovery_point_type_list._deserialize_json(
                 data["RecoveryPointTypes"]
             )
         )

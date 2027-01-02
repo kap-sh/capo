@@ -8,6 +8,6 @@ class AssociateServiceQuotaTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateServiceQuotaTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateServiceQuotaTemplateRequest) -> dict:
     out: dict = {}
     return out

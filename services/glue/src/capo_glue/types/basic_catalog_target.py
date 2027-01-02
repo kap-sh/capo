@@ -27,17 +27,17 @@ class BasicCatalogTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BasicCatalogTarget) -> dict:
+def _serialize_aws_json_1_1(value: BasicCatalogTarget) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     if "partition_keys" in value:
         import capo_glue.types.glue_studio_path_list
 
         out["PartitionKeys"] = (
-            capo_glue.types.glue_studio_path_list.serialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._serialize_aws_json_1_1(
                 value["partition_keys"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: BasicCatalogTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BasicCatalogTarget:
+def _deserialize_aws_json_1_1(data: dict) -> BasicCatalogTarget:
     out: BasicCatalogTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> BasicCatalogTarget:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> BasicCatalogTarget:
         import capo_glue.types.glue_studio_path_list
 
         out["partition_keys"] = (
-            capo_glue.types.glue_studio_path_list.deserialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._deserialize_aws_json_1_1(
                 data["PartitionKeys"]
             )
         )

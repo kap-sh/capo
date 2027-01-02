@@ -28,29 +28,29 @@ class DatasetParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetParameter) -> dict:
+def _serialize_json(value: DatasetParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_databrew.types.parameter_type
 
-    out["Type"] = capo_databrew.types.parameter_type.serialize_json(value["type"])
+    out["Type"] = capo_databrew.types.parameter_type._serialize_json(value["type"])
     if "datetime_options" in value:
         import capo_databrew.types.datetime_options
 
-        out["DatetimeOptions"] = capo_databrew.types.datetime_options.serialize_json(
+        out["DatetimeOptions"] = capo_databrew.types.datetime_options._serialize_json(
             value["datetime_options"]
         )
     out["CreateColumn"] = value.get("create_column", False)
     if "filter" in value:
         import capo_databrew.types.filter_expression
 
-        out["Filter"] = capo_databrew.types.filter_expression.serialize_json(
+        out["Filter"] = capo_databrew.types.filter_expression._serialize_json(
             value["filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetParameter:
+def _deserialize_json(data: dict) -> DatasetParameter:
     out: DatasetParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DatasetParameter:
     if data.get("Type") is not None:
         import capo_databrew.types.parameter_type
 
-        out["type"] = capo_databrew.types.parameter_type.deserialize_json(data["Type"])
+        out["type"] = capo_databrew.types.parameter_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -69,8 +69,10 @@ def deserialize_json(data: dict) -> DatasetParameter:
     if data.get("DatetimeOptions") is not None:
         import capo_databrew.types.datetime_options
 
-        out["datetime_options"] = capo_databrew.types.datetime_options.deserialize_json(
-            data["DatetimeOptions"]
+        out["datetime_options"] = (
+            capo_databrew.types.datetime_options._deserialize_json(
+                data["DatetimeOptions"]
+            )
         )
     if data.get("CreateColumn") is not None:
         out["create_column"] = data["CreateColumn"]
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> DatasetParameter:
     if data.get("Filter") is not None:
         import capo_databrew.types.filter_expression
 
-        out["filter"] = capo_databrew.types.filter_expression.deserialize_json(
+        out["filter"] = capo_databrew.types.filter_expression._deserialize_json(
             data["Filter"]
         )
     return out

@@ -19,13 +19,13 @@ class ReferenceLineStyleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineStyleConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineStyleConfiguration) -> dict:
     out: dict = {}
     if "pattern" in value:
         import capo_quicksight.types.reference_line_pattern_type
 
         out["Pattern"] = (
-            capo_quicksight.types.reference_line_pattern_type.serialize_json(
+            capo_quicksight.types.reference_line_pattern_type._serialize_json(
                 value["pattern"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: ReferenceLineStyleConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineStyleConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineStyleConfiguration:
     out: ReferenceLineStyleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Pattern") is not None:
         import capo_quicksight.types.reference_line_pattern_type
 
         out["pattern"] = (
-            capo_quicksight.types.reference_line_pattern_type.deserialize_json(
+            capo_quicksight.types.reference_line_pattern_type._deserialize_json(
                 data["Pattern"]
             )
         )

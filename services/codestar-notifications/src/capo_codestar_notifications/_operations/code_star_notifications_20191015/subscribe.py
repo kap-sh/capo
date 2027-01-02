@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConfigurationException":
-            raise capo_codestar_notifications.errors.configuration_exception.ConfigurationException.from_json(
+            raise capo_codestar_notifications.errors.configuration_exception.ConfigurationException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codestar_notifications.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_codestar_notifications.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codestar_notifications.errors.validation_exception.ValidationException.from_json(
+            raise capo_codestar_notifications.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codestar_notifications.types.subscribe_result.SubscribeResult:
     out: capo_codestar_notifications.types.subscribe_result.SubscribeResult = (
-        capo_codestar_notifications.types.subscribe_result.deserialize_json(
+        capo_codestar_notifications.types.subscribe_result._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codestar_notifications.types.subscribe_result.SubscribeResult:
     out: capo_codestar_notifications.types.subscribe_result.SubscribeResult = (
-        capo_codestar_notifications.types.subscribe_result.deserialize_json(
+        capo_codestar_notifications.types.subscribe_result._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -118,7 +118,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_codestar_notifications.types.subscribe_request.serialize_json(input_),
+        capo_codestar_notifications.types.subscribe_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

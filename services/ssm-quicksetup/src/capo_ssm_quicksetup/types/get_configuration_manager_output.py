@@ -36,7 +36,7 @@ class GetConfigurationManagerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationManagerOutput:
+def _deserialize_json(data: dict) -> GetConfigurationManagerOutput:
     out: GetConfigurationManagerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagerArn") is not None:
         out["manager_arn"] = data["ManagerArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetConfigurationManagerOutput:
         import capo_ssm_quicksetup.types.status_summaries_list
 
         out["status_summaries"] = (
-            capo_ssm_quicksetup.types.status_summaries_list.deserialize_json(
+            capo_ssm_quicksetup.types.status_summaries_list._deserialize_json(
                 data["StatusSummaries"]
             )
         )
@@ -70,18 +70,18 @@ def deserialize_json(data: dict) -> GetConfigurationManagerOutput:
         import capo_ssm_quicksetup.types.configuration_definitions_list
 
         out["configuration_definitions"] = (
-            capo_ssm_quicksetup.types.configuration_definitions_list.deserialize_json(
+            capo_ssm_quicksetup.types.configuration_definitions_list._deserialize_json(
                 data["ConfigurationDefinitions"]
             )
         )
     if data.get("Tags") is not None:
         import capo_ssm_quicksetup.types.tags_map
 
-        out["tags"] = capo_ssm_quicksetup.types.tags_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_ssm_quicksetup.types.tags_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: GetConfigurationManagerOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetConfigurationManagerOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -11,12 +11,12 @@ CoveredResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoveredResources:
+def _deserialize_json(data: list) -> CoveredResources:
     import capo_inspector2.types.covered_resource
 
     out: CoveredResources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.covered_resource.deserialize_json(item))
+        out.append(capo_inspector2.types.covered_resource._deserialize_json(item))
     return out

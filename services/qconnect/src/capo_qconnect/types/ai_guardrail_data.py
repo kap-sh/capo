@@ -81,7 +81,7 @@ class AIGuardrailData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIGuardrailData:
+def _deserialize_json(data: dict) -> AIGuardrailData:
     out: AIGuardrailData = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:
         out["assistant_id"] = data["assistantId"]
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AIGuardrailData:
         import capo_qconnect.types.ai_guardrail_topic_policy_config
 
         out["topic_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_topic_policy_config.deserialize_json(
+            capo_qconnect.types.ai_guardrail_topic_policy_config._deserialize_json(
                 data["topicPolicyConfig"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> AIGuardrailData:
         import capo_qconnect.types.ai_guardrail_content_policy_config
 
         out["content_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_content_policy_config.deserialize_json(
+            capo_qconnect.types.ai_guardrail_content_policy_config._deserialize_json(
                 data["contentPolicyConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> AIGuardrailData:
         import capo_qconnect.types.ai_guardrail_word_policy_config
 
         out["word_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_word_policy_config.deserialize_json(
+            capo_qconnect.types.ai_guardrail_word_policy_config._deserialize_json(
                 data["wordPolicyConfig"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> AIGuardrailData:
         import capo_qconnect.types.ai_guardrail_sensitive_information_policy_config
 
         out["sensitive_information_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config.deserialize_json(
+            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config._deserialize_json(
                 data["sensitiveInformationPolicyConfig"]
             )
         )
@@ -153,27 +153,27 @@ def deserialize_json(data: dict) -> AIGuardrailData:
         import capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config
 
         out["contextual_grounding_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config.deserialize_json(
+            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config._deserialize_json(
                 data["contextualGroundingPolicyConfig"]
             )
         )
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("status") is not None:
         out["status"] = data["status"]
     if data.get("modifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
-        out["modified_time"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
+        out["modified_time"] = capo_qconnect.types._prelude.timestamp._deserialize_json(
             data["modifiedTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> AIGuardrailData:
     return out
 
 
-def redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
+def _redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blocked_input_messaging" in value:
         out["blocked_input_messaging"] = "*** Sensitive Data Redacted ***"
@@ -194,7 +194,7 @@ def redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_topic_policy_config
 
         out["topic_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_topic_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_topic_policy_config._redact_sensitive(
                 value["topic_policy_config"]
             )
         )
@@ -202,7 +202,7 @@ def redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_content_policy_config
 
         out["content_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_content_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_content_policy_config._redact_sensitive(
                 value["content_policy_config"]
             )
         )
@@ -210,7 +210,7 @@ def redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_word_policy_config
 
         out["word_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_word_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_word_policy_config._redact_sensitive(
                 value["word_policy_config"]
             )
         )
@@ -218,7 +218,7 @@ def redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_sensitive_information_policy_config
 
         out["sensitive_information_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config._redact_sensitive(
                 value["sensitive_information_policy_config"]
             )
         )
@@ -226,7 +226,7 @@ def redact_sensitive(value: AIGuardrailData) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config
 
         out["contextual_grounding_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config._redact_sensitive(
                 value["contextual_grounding_policy_config"]
             )
         )

@@ -14,7 +14,7 @@ class GetSinkPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSinkPolicyInput) -> dict:
+def _serialize_json(value: GetSinkPolicyInput) -> dict:
     out: dict = {}
     out["SinkIdentifier"] = value["sink_identifier"]
     return out

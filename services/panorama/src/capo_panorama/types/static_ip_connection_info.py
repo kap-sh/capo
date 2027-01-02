@@ -23,18 +23,18 @@ class StaticIpConnectionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticIpConnectionInfo) -> dict:
+def _serialize_json(value: StaticIpConnectionInfo) -> dict:
     out: dict = {}
     out["IpAddress"] = value["ip_address"]
     out["Mask"] = value["mask"]
     import capo_panorama.types.dns_list
 
-    out["Dns"] = capo_panorama.types.dns_list.serialize_json(value["dns"])
+    out["Dns"] = capo_panorama.types.dns_list._serialize_json(value["dns"])
     out["DefaultGateway"] = value["default_gateway"]
     return out
 
 
-def deserialize_json(data: dict) -> StaticIpConnectionInfo:
+def _deserialize_json(data: dict) -> StaticIpConnectionInfo:
     out: StaticIpConnectionInfo = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
         out["ip_address"] = data["IpAddress"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> StaticIpConnectionInfo:
     if data.get("Dns") is not None:
         import capo_panorama.types.dns_list
 
-        out["dns"] = capo_panorama.types.dns_list.deserialize_json(data["Dns"])
+        out["dns"] = capo_panorama.types.dns_list._deserialize_json(data["Dns"])
     else:
         out["dns"] = []
     if data.get("DefaultGateway") is not None:

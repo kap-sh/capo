@@ -11,12 +11,12 @@ SourceUploadSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SourceUploadSummaryList:
+def _deserialize_json(data: list) -> SourceUploadSummaryList:
     import capo_amplifygen3.types.source_upload_summary
 
     out: SourceUploadSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.source_upload_summary.deserialize_json(item))
+        out.append(capo_amplifygen3.types.source_upload_summary._deserialize_json(item))
     return out

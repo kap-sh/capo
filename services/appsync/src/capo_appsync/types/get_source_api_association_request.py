@@ -16,6 +16,6 @@ class GetSourceApiAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSourceApiAssociationRequest) -> dict:
+def _serialize_json(value: GetSourceApiAssociationRequest) -> dict:
     out: dict = {}
     return out

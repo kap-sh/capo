@@ -14,14 +14,14 @@ class GetAdminScopeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAdminScopeRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAdminScopeRequest) -> dict:
     out: dict = {}
     out["AdminAccount"] = value["admin_account"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAdminScopeRequest) -> dict:
+def _serialize_cbor(value: GetAdminScopeRequest) -> dict:
     out: dict = {}
     out["AdminAccount"] = value["admin_account"]
     return out

@@ -45,27 +45,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidOperationException":
-            raise capo_cloudformation.errors.invalid_operation_exception.InvalidOperationException.from_query(
+            raise capo_cloudformation.errors.invalid_operation_exception.InvalidOperationException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "OperationIdAlreadyExistsException":
-            raise capo_cloudformation.errors.operation_id_already_exists_exception.OperationIdAlreadyExistsException.from_query(
+            raise capo_cloudformation.errors.operation_id_already_exists_exception.OperationIdAlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "OperationInProgressException":
-            raise capo_cloudformation.errors.operation_in_progress_exception.OperationInProgressException.from_query(
+            raise capo_cloudformation.errors.operation_in_progress_exception.OperationInProgressException._from_query(
                 error_el, message, response=response
             )
         case "StackSetNotFoundException":
-            raise capo_cloudformation.errors.stack_set_not_found_exception.StackSetNotFoundException.from_query(
+            raise capo_cloudformation.errors.stack_set_not_found_exception.StackSetNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "StaleRequestException":
-            raise capo_cloudformation.errors.stale_request_exception.StaleRequestException.from_query(
+            raise capo_cloudformation.errors.stale_request_exception.StaleRequestException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_cloudformation.types.create_stack_instances_output.CreateStackInstancesOutput:
     root = fromstring(response.read())
     result = root.find("CreateStackInstancesResult")
-    out: capo_cloudformation.types.create_stack_instances_output.CreateStackInstancesOutput = capo_cloudformation.types.create_stack_instances_output.deserialize_query(
+    out: capo_cloudformation.types.create_stack_instances_output.CreateStackInstancesOutput = capo_cloudformation.types.create_stack_instances_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.create_stack_instances_output.CreateStackInstancesOutput:
     root = fromstring(await response.aread())
     result = root.find("CreateStackInstancesResult")
-    out: capo_cloudformation.types.create_stack_instances_output.CreateStackInstancesOutput = capo_cloudformation.types.create_stack_instances_output.deserialize_query(
+    out: capo_cloudformation.types.create_stack_instances_output.CreateStackInstancesOutput = capo_cloudformation.types.create_stack_instances_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -140,7 +140,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateStackInstances"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.create_stack_instances_input.serialize_query(
+    capo_cloudformation.types.create_stack_instances_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

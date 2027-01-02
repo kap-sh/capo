@@ -16,7 +16,7 @@ class LongRangeType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LongRangeType) -> dict:
+def _serialize_json(value: LongRangeType) -> dict:
     out: dict = {}
     if "start_value" in value:
         out["StartValue"] = value["start_value"]

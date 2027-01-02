@@ -21,13 +21,13 @@ class CostEstimationResourceCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostEstimationResourceCollectionFilter) -> dict:
+def _serialize_json(value: CostEstimationResourceCollectionFilter) -> dict:
     out: dict = {}
     if "cloud_formation" in value:
         import capo_devops_guru.types.cloud_formation_cost_estimation_resource_collection_filter
 
         out["CloudFormation"] = (
-            capo_devops_guru.types.cloud_formation_cost_estimation_resource_collection_filter.serialize_json(
+            capo_devops_guru.types.cloud_formation_cost_estimation_resource_collection_filter._serialize_json(
                 value["cloud_formation"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: CostEstimationResourceCollectionFilter) -> dict:
         import capo_devops_guru.types.tag_cost_estimation_resource_collection_filters
 
         out["Tags"] = (
-            capo_devops_guru.types.tag_cost_estimation_resource_collection_filters.serialize_json(
+            capo_devops_guru.types.tag_cost_estimation_resource_collection_filters._serialize_json(
                 value["tags"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CostEstimationResourceCollectionFilter:
+def _deserialize_json(data: dict) -> CostEstimationResourceCollectionFilter:
     out: CostEstimationResourceCollectionFilter = {}  # type: ignore[typeddict-item]
     if data.get("CloudFormation") is not None:
         import capo_devops_guru.types.cloud_formation_cost_estimation_resource_collection_filter
 
         out["cloud_formation"] = (
-            capo_devops_guru.types.cloud_formation_cost_estimation_resource_collection_filter.deserialize_json(
+            capo_devops_guru.types.cloud_formation_cost_estimation_resource_collection_filter._deserialize_json(
                 data["CloudFormation"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CostEstimationResourceCollectionFilter:
         import capo_devops_guru.types.tag_cost_estimation_resource_collection_filters
 
         out["tags"] = (
-            capo_devops_guru.types.tag_cost_estimation_resource_collection_filters.deserialize_json(
+            capo_devops_guru.types.tag_cost_estimation_resource_collection_filters._deserialize_json(
                 data["Tags"]
             )
         )

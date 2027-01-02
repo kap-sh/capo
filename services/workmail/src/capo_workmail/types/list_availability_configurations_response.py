@@ -19,13 +19,13 @@ class ListAvailabilityConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAvailabilityConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAvailabilityConfigurationsResponse:
     out: ListAvailabilityConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityConfigurations") is not None:
         import capo_workmail.types.availability_configuration_list
 
         out["availability_configurations"] = (
-            capo_workmail.types.availability_configuration_list.deserialize_aws_json_1_1(
+            capo_workmail.types.availability_configuration_list._deserialize_aws_json_1_1(
                 data["AvailabilityConfigurations"]
             )
         )

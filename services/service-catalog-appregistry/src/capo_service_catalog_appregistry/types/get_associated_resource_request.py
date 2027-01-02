@@ -37,6 +37,6 @@ class GetAssociatedResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssociatedResourceRequest) -> dict:
+def _serialize_json(value: GetAssociatedResourceRequest) -> dict:
     out: dict = {}
     return out

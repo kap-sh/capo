@@ -11,18 +11,18 @@ __listOfVideoMonitoringSetting: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfVideoMonitoringSetting) -> list:
+def _serialize_json(value: __listOfVideoMonitoringSetting) -> list:
     import capo_mediaconnect.types.video_monitoring_setting
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.video_monitoring_setting.serialize_json(item)
+            capo_mediaconnect.types.video_monitoring_setting._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfVideoMonitoringSetting:
+def _deserialize_json(data: list) -> __listOfVideoMonitoringSetting:
     import capo_mediaconnect.types.video_monitoring_setting
 
     out: __listOfVideoMonitoringSetting = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfVideoMonitoringSetting:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.video_monitoring_setting.deserialize_json(item)
+            capo_mediaconnect.types.video_monitoring_setting._deserialize_json(item)
         )
     return out

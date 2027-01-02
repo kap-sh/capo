@@ -16,11 +16,11 @@ class CreateUserResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateUserResponse:
+def _deserialize_query(el: Element) -> CreateUserResponse:
     out: CreateUserResponse = {}  # type: ignore[typeddict-item]
     child_user = el.find("User")
     if child_user is not None:
         import capo_iam.types.user
 
-        out["user"] = capo_iam.types.user.deserialize_query(child_user)
+        out["user"] = capo_iam.types.user._deserialize_query(child_user)
     return out

@@ -11,18 +11,18 @@ TargetStores: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetStores) -> list:
+def _serialize_json(value: TargetStores) -> list:
     import capo_sagemaker_featurestore_runtime.types.target_store
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker_featurestore_runtime.types.target_store.serialize_json(item)
+            capo_sagemaker_featurestore_runtime.types.target_store._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TargetStores:
+def _deserialize_json(data: list) -> TargetStores:
     import capo_sagemaker_featurestore_runtime.types.target_store
 
     out: TargetStores = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> TargetStores:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_featurestore_runtime.types.target_store.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.target_store._deserialize_json(
                 item
             )
         )

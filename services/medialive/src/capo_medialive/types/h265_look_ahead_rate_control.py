@@ -11,9 +11,9 @@ H265LookAheadRateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265LookAheadRateControl) -> str:
+def _serialize_json(value: H265LookAheadRateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265LookAheadRateControl:
+def _deserialize_json(data: str) -> H265LookAheadRateControl:
     return cast(H265LookAheadRateControl, data)

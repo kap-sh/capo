@@ -14,7 +14,7 @@ class GetSoftwareUpdatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSoftwareUpdatesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetSoftwareUpdatesResult:
     out: GetSoftwareUpdatesResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdatesURI") is not None:
         out["updates_uri"] = data["UpdatesURI"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSoftwareUpdatesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSoftwareUpdatesResult:
+def _deserialize_cbor(data: dict) -> GetSoftwareUpdatesResult:
     out: GetSoftwareUpdatesResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdatesURI") is not None:
         out["updates_uri"] = data["UpdatesURI"]

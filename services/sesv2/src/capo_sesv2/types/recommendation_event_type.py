@@ -11,9 +11,9 @@ RecommendationEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationEventType) -> str:
+def _serialize_json(value: RecommendationEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecommendationEventType:
+def _deserialize_json(data: str) -> RecommendationEventType:
     return cast(RecommendationEventType, data)

@@ -16,7 +16,7 @@ class SimulationAppPortMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SimulationAppPortMapping:
+def _deserialize_json(data: dict) -> SimulationAppPortMapping:
     out: SimulationAppPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("Declared") is not None:
         out["declared"] = data["Declared"]

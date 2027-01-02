@@ -17,13 +17,13 @@ class ListEventBusesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEventBusesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEventBusesResponse:
     out: ListEventBusesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventBuses") is not None:
         import capo_eventbridge.types.event_bus_list
 
         out["event_buses"] = (
-            capo_eventbridge.types.event_bus_list.deserialize_aws_json_1_1(
+            capo_eventbridge.types.event_bus_list._deserialize_aws_json_1_1(
                 data["EventBuses"]
             )
         )

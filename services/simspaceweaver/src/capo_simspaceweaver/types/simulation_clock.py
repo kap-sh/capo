@@ -19,7 +19,7 @@ class SimulationClock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SimulationClock:
+def _deserialize_json(data: dict) -> SimulationClock:
     out: SimulationClock = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

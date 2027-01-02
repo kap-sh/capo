@@ -10,9 +10,9 @@ HostMetricLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HostMetricLevel) -> str:
+def _serialize_aws_json_1_1(value: HostMetricLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HostMetricLevel:
+def _deserialize_aws_json_1_1(data: str) -> HostMetricLevel:
     return cast(HostMetricLevel, data)

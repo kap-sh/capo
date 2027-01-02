@@ -14,7 +14,7 @@ class DeleteLinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLinkInput) -> dict:
+def _serialize_json(value: DeleteLinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out

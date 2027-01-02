@@ -22,50 +22,50 @@ class FilterAggMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterAggMetrics) -> dict:
+def _serialize_json(value: FilterAggMetrics) -> dict:
     out: dict = {}
     if "metric_operand" in value:
         import capo_quicksight.types.identifier
 
-        out["MetricOperand"] = capo_quicksight.types.identifier.serialize_json(
+        out["MetricOperand"] = capo_quicksight.types.identifier._serialize_json(
             value["metric_operand"]
         )
     if "function" in value:
         import capo_quicksight.types.agg_type
 
-        out["Function"] = capo_quicksight.types.agg_type.serialize_json(
+        out["Function"] = capo_quicksight.types.agg_type._serialize_json(
             value["function"]
         )
     if "sort_direction" in value:
         import capo_quicksight.types.topic_sort_direction
 
         out["SortDirection"] = (
-            capo_quicksight.types.topic_sort_direction.serialize_json(
+            capo_quicksight.types.topic_sort_direction._serialize_json(
                 value["sort_direction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterAggMetrics:
+def _deserialize_json(data: dict) -> FilterAggMetrics:
     out: FilterAggMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MetricOperand") is not None:
         import capo_quicksight.types.identifier
 
-        out["metric_operand"] = capo_quicksight.types.identifier.deserialize_json(
+        out["metric_operand"] = capo_quicksight.types.identifier._deserialize_json(
             data["MetricOperand"]
         )
     if data.get("Function") is not None:
         import capo_quicksight.types.agg_type
 
-        out["function"] = capo_quicksight.types.agg_type.deserialize_json(
+        out["function"] = capo_quicksight.types.agg_type._deserialize_json(
             data["Function"]
         )
     if data.get("SortDirection") is not None:
         import capo_quicksight.types.topic_sort_direction
 
         out["sort_direction"] = (
-            capo_quicksight.types.topic_sort_direction.deserialize_json(
+            capo_quicksight.types.topic_sort_direction._deserialize_json(
                 data["SortDirection"]
             )
         )

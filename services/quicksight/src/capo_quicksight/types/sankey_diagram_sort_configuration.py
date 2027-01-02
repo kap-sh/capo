@@ -25,13 +25,13 @@ class SankeyDiagramSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SankeyDiagramSortConfiguration) -> dict:
+def _serialize_json(value: SankeyDiagramSortConfiguration) -> dict:
     out: dict = {}
     if "weight_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["WeightSort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["weight_sort"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: SankeyDiagramSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["SourceItemsLimit"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["source_items_limit"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: SankeyDiagramSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["DestinationItemsLimit"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["destination_items_limit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SankeyDiagramSortConfiguration:
+def _deserialize_json(data: dict) -> SankeyDiagramSortConfiguration:
     out: SankeyDiagramSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WeightSort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["weight_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["WeightSort"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> SankeyDiagramSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["source_items_limit"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["SourceItemsLimit"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> SankeyDiagramSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["destination_items_limit"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["DestinationItemsLimit"]
             )
         )

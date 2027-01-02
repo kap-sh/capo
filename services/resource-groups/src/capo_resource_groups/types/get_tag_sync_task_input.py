@@ -14,7 +14,7 @@ class GetTagSyncTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTagSyncTaskInput) -> dict:
+def _serialize_json(value: GetTagSyncTaskInput) -> dict:
     out: dict = {}
     out["TaskArn"] = value["task_arn"]
     return out

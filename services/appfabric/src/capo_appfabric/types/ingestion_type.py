@@ -6,9 +6,9 @@ IngestionType: TypeAlias = Literal["auditLog",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionType) -> str:
+def _serialize_json(value: IngestionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IngestionType:
+def _deserialize_json(data: str) -> IngestionType:
     return cast(IngestionType, data)

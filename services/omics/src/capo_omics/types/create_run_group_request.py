@@ -28,7 +28,7 @@ class CreateRunGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRunGroupRequest) -> dict:
+def _serialize_json(value: CreateRunGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -41,7 +41,7 @@ def serialize_json(value: CreateRunGroupRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     out["requestId"] = value["request_id"]
     if "max_gpus" in value:
         out["maxGpus"] = value["max_gpus"]

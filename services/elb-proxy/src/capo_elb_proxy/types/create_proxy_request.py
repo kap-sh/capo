@@ -45,30 +45,30 @@ class CreateProxyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProxyRequest) -> dict:
+def _serialize_cbor(value: CreateProxyRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_elb_proxy.types.proxy_type
 
-    out["type"] = capo_elb_proxy.types.proxy_type.serialize_cbor(value["type"])
+    out["type"] = capo_elb_proxy.types.proxy_type._serialize_cbor(value["type"])
     out["proxyVersion"] = value["proxy_version"]
     out["roleArn"] = value["role_arn"]
     import capo_elb_proxy.types.proxy_configuration
 
-    out["configuration"] = capo_elb_proxy.types.proxy_configuration.serialize_cbor(
+    out["configuration"] = capo_elb_proxy.types.proxy_configuration._serialize_cbor(
         value["configuration"]
     )
     import capo_elb_proxy.types.proxy_network_user_configuration
 
     out["networkConfiguration"] = (
-        capo_elb_proxy.types.proxy_network_user_configuration.serialize_cbor(
+        capo_elb_proxy.types.proxy_network_user_configuration._serialize_cbor(
             value["network_configuration"]
         )
     )
     if "attributes" in value:
         import capo_elb_proxy.types.proxy_attribute_list
 
-        out["attributes"] = capo_elb_proxy.types.proxy_attribute_list.serialize_cbor(
+        out["attributes"] = capo_elb_proxy.types.proxy_attribute_list._serialize_cbor(
             value["attributes"]
         )
     if "customer_kms_key_arn" in value:
@@ -76,19 +76,19 @@ def serialize_cbor(value: CreateProxyRequest) -> dict:
     if "tags" in value:
         import capo_elb_proxy.types.tag_map
 
-        out["tags"] = capo_elb_proxy.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_elb_proxy.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateProxyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProxyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_elb_proxy.types.proxy_configuration
 
         out["configuration"] = (
-            capo_elb_proxy.types.proxy_configuration.redact_sensitive(
+            capo_elb_proxy.types.proxy_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

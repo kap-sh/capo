@@ -64,7 +64,7 @@ class CreateFileSystemOntapConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
     out: dict = {}
     if "automatic_backup_retention_days" in value:
         out["AutomaticBackupRetentionDays"] = value["automatic_backup_retention_days"]
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
         import capo_fsx.types.ontap_deployment_type
 
         out["DeploymentType"] = (
-            capo_fsx.types.ontap_deployment_type.serialize_aws_json_1_1(
+            capo_fsx.types.ontap_deployment_type._serialize_aws_json_1_1(
                 value["deployment_type"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
         import capo_fsx.types.disk_iops_configuration
 
         out["DiskIopsConfiguration"] = (
-            capo_fsx.types.disk_iops_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._serialize_aws_json_1_1(
                 value["disk_iops_configuration"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
     if "route_table_ids" in value:
         import capo_fsx.types.route_table_ids
 
-        out["RouteTableIds"] = capo_fsx.types.route_table_ids.serialize_aws_json_1_1(
+        out["RouteTableIds"] = capo_fsx.types.route_table_ids._serialize_aws_json_1_1(
             value["route_table_ids"]
         )
     if "throughput_capacity" in value:
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateFileSystemOntapConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFileSystemOntapConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fsx_admin_password" in value:
         out["fsx_admin_password"] = "*** Sensitive Data Redacted ***"

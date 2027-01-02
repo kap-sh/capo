@@ -21,13 +21,13 @@ class UpdateMemberInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMemberInput) -> dict:
+def _serialize_json(value: UpdateMemberInput) -> dict:
     out: dict = {}
     if "log_publishing_configuration" in value:
         import capo_managedblockchain.types.member_log_publishing_configuration
 
         out["LogPublishingConfiguration"] = (
-            capo_managedblockchain.types.member_log_publishing_configuration.serialize_json(
+            capo_managedblockchain.types.member_log_publishing_configuration._serialize_json(
                 value["log_publishing_configuration"]
             )
         )

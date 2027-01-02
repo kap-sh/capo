@@ -11,19 +11,19 @@ EndpointAccesses: TypeAlias = list["capo_redshift.types.endpoint_access.Endpoint
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EndpointAccesses:
+def _deserialize_query(el: Element) -> EndpointAccesses:
     import capo_redshift.types.endpoint_access
 
     out: EndpointAccesses = []
     for child in el.findall("member"):
-        out.append(capo_redshift.types.endpoint_access.deserialize_query(child))
+        out.append(capo_redshift.types.endpoint_access._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EndpointAccesses:
+def _deserialize_query_flat(parent: Element, tag: str) -> EndpointAccesses:
     import capo_redshift.types.endpoint_access
 
     out: EndpointAccesses = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.endpoint_access.deserialize_query(child))
+        out.append(capo_redshift.types.endpoint_access._deserialize_query(child))
     return out

@@ -19,7 +19,7 @@ class DeregisterNotificationHubResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeregisterNotificationHubResponse:
+def _deserialize_json(data: dict) -> DeregisterNotificationHubResponse:
     out: DeregisterNotificationHubResponse = {}  # type: ignore[typeddict-item]
     if data.get("notificationHubRegion") is not None:
         out["notification_hub_region"] = data["notificationHubRegion"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DeregisterNotificationHubResponse:
         import capo_notifications.types.notification_hub_status_summary
 
         out["status_summary"] = (
-            capo_notifications.types.notification_hub_status_summary.deserialize_json(
+            capo_notifications.types.notification_hub_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )

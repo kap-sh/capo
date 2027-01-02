@@ -24,7 +24,7 @@ class ModifyVpcBlockPublicAccessExclusionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcBlockPublicAccessExclusionRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -37,7 +37,7 @@ def serialize_ec2_query(
     if "internet_gateway_exclusion_mode" in value:
         import capo_ec2.types.internet_gateway_exclusion_mode
 
-        capo_ec2.types.internet_gateway_exclusion_mode.serialize_ec2_query(
+        capo_ec2.types.internet_gateway_exclusion_mode._serialize_ec2_query(
             value["internet_gateway_exclusion_mode"],
             pairs,
             f"{key_prefix}InternetGatewayExclusionMode",

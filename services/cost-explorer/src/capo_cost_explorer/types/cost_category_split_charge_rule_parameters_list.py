@@ -11,20 +11,20 @@ CostCategorySplitChargeRuleParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategorySplitChargeRuleParametersList) -> list:
+def _serialize_aws_json_1_1(value: CostCategorySplitChargeRuleParametersList) -> list:
     import capo_cost_explorer.types.cost_category_split_charge_rule_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_explorer.types.cost_category_split_charge_rule_parameter.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_parameter._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CostCategorySplitChargeRuleParametersList:
+def _deserialize_aws_json_1_1(data: list) -> CostCategorySplitChargeRuleParametersList:
     import capo_cost_explorer.types.cost_category_split_charge_rule_parameter
 
     out: CostCategorySplitChargeRuleParametersList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> CostCategorySplitChargeRuleParameter
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_category_split_charge_rule_parameter.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_parameter._deserialize_aws_json_1_1(
                 item
             )
         )

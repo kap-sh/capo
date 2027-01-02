@@ -21,13 +21,13 @@ class HybridSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HybridSettingsDescription:
+def _deserialize_aws_json_1_1(data: dict) -> HybridSettingsDescription:
     out: HybridSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("SelfManagedDnsIpAddrs") is not None:
         import capo_directory_service.types.ip_addrs
 
         out["self_managed_dns_ip_addrs"] = (
-            capo_directory_service.types.ip_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.ip_addrs._deserialize_aws_json_1_1(
                 data["SelfManagedDnsIpAddrs"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> HybridSettingsDescription:
         import capo_directory_service.types.assessment_instance_ids
 
         out["self_managed_instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_instance_ids._deserialize_aws_json_1_1(
                 data["SelfManagedInstanceIds"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> HybridSettingsDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HybridSettingsDescription:
+def _deserialize_cbor(data: dict) -> HybridSettingsDescription:
     out: HybridSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("SelfManagedDnsIpAddrs") is not None:
         import capo_directory_service.types.ip_addrs
 
         out["self_managed_dns_ip_addrs"] = (
-            capo_directory_service.types.ip_addrs.deserialize_cbor(
+            capo_directory_service.types.ip_addrs._deserialize_cbor(
                 data["SelfManagedDnsIpAddrs"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> HybridSettingsDescription:
         import capo_directory_service.types.assessment_instance_ids
 
         out["self_managed_instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_cbor(
+            capo_directory_service.types.assessment_instance_ids._deserialize_cbor(
                 data["SelfManagedInstanceIds"]
             )
         )

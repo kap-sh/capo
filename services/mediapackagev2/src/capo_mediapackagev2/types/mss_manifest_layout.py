@@ -9,9 +9,9 @@ MssManifestLayout: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MssManifestLayout) -> str:
+def _serialize_json(value: MssManifestLayout) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MssManifestLayout:
+def _deserialize_json(data: str) -> MssManifestLayout:
     return cast(MssManifestLayout, data)

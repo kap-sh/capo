@@ -16,7 +16,7 @@ class RuntimeValidationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuntimeValidationConfig) -> dict:
+def _serialize_aws_json_1_1(value: RuntimeValidationConfig) -> dict:
     out: dict = {}
     if "intended_instance_type" in value:
         out["IntendedInstanceType"] = value["intended_instance_type"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: RuntimeValidationConfig) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuntimeValidationConfig) -> dict:
+def _serialize_cbor(value: RuntimeValidationConfig) -> dict:
     out: dict = {}
     if "intended_instance_type" in value:
         out["IntendedInstanceType"] = value["intended_instance_type"]

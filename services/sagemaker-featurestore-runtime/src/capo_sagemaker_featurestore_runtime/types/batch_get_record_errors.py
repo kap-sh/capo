@@ -11,7 +11,7 @@ BatchGetRecordErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetRecordErrors:
+def _deserialize_json(data: list) -> BatchGetRecordErrors:
     import capo_sagemaker_featurestore_runtime.types.batch_get_record_error
 
     out: BatchGetRecordErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetRecordErrors:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_error.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_get_record_error._deserialize_json(
                 item
             )
         )

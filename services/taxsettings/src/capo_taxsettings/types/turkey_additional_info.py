@@ -25,7 +25,7 @@ class TurkeyAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TurkeyAdditionalInfo) -> dict:
+def _serialize_json(value: TurkeyAdditionalInfo) -> dict:
     out: dict = {}
     if "tax_office" in value:
         out["taxOffice"] = value["tax_office"]
@@ -36,13 +36,13 @@ def serialize_json(value: TurkeyAdditionalInfo) -> dict:
     if "industries" in value:
         import capo_taxsettings.types.industries
 
-        out["industries"] = capo_taxsettings.types.industries.serialize_json(
+        out["industries"] = capo_taxsettings.types.industries._serialize_json(
             value["industries"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TurkeyAdditionalInfo:
+def _deserialize_json(data: dict) -> TurkeyAdditionalInfo:
     out: TurkeyAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("taxOffice") is not None:
         out["tax_office"] = data["taxOffice"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> TurkeyAdditionalInfo:
     if data.get("industries") is not None:
         import capo_taxsettings.types.industries
 
-        out["industries"] = capo_taxsettings.types.industries.deserialize_json(
+        out["industries"] = capo_taxsettings.types.industries._deserialize_json(
             data["industries"]
         )
     return out

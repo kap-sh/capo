@@ -46,7 +46,7 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TemplateSummary:
+def _deserialize_query(el: Element) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     child_generated_template_id = el.find("GeneratedTemplateId")
     if child_generated_template_id is not None:
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> TemplateSummary:
         import capo_cloudformation.types.generated_template_status
 
         out["status"] = (
-            capo_cloudformation.types.generated_template_status.deserialize_query(
+            capo_cloudformation.types.generated_template_status._deserialize_query(
                 child_status
             )
         )
@@ -71,7 +71,7 @@ def deserialize_query(el: Element) -> TemplateSummary:
         import capo_cloudformation.types.creation_time
 
         out["creation_time"] = (
-            capo_cloudformation.types.creation_time.deserialize_query(
+            capo_cloudformation.types.creation_time._deserialize_query(
                 child_creation_time
             )
         )
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> TemplateSummary:
         import capo_cloudformation.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_cloudformation.types.last_updated_time.deserialize_query(
+            capo_cloudformation.types.last_updated_time._deserialize_query(
                 child_last_updated_time
             )
         )

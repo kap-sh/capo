@@ -26,21 +26,21 @@ class CreateDomainAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainAssociationRequest) -> dict:
+def _serialize_json(value: CreateDomainAssociationRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     import capo_amplifygen3.types.routing
 
-    out["Routing"] = capo_amplifygen3.types.routing.serialize_json(value["routing"])
+    out["Routing"] = capo_amplifygen3.types.routing._serialize_json(value["routing"])
     import capo_amplifygen3.types.dns_management_type
 
     out["DnsManagementType"] = (
-        capo_amplifygen3.types.dns_management_type.serialize_json(
+        capo_amplifygen3.types.dns_management_type._serialize_json(
             value["dns_management_type"]
         )
     )
     if "tags" in value:
         import capo_amplifygen3.types.tag_map
 
-        out["Tags"] = capo_amplifygen3.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_amplifygen3.types.tag_map._serialize_json(value["tags"])
     return out

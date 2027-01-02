@@ -27,7 +27,7 @@ class AwsDynamoDbTableRestoreSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableRestoreSummary) -> dict:
+def _serialize_json(value: AwsDynamoDbTableRestoreSummary) -> dict:
     out: dict = {}
     if "source_backup_arn" in value:
         out["SourceBackupArn"] = value["source_backup_arn"]
@@ -40,7 +40,7 @@ def serialize_json(value: AwsDynamoDbTableRestoreSummary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableRestoreSummary:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableRestoreSummary:
     out: AwsDynamoDbTableRestoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("SourceBackupArn") is not None:
         out["source_backup_arn"] = data["SourceBackupArn"]

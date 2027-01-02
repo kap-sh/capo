@@ -14,14 +14,14 @@ class ParameterConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterConstraints) -> dict:
+def _serialize_json(value: ParameterConstraints) -> dict:
     out: dict = {}
     if "required" in value:
         out["required"] = value["required"]
     return out
 
 
-def deserialize_json(data: dict) -> ParameterConstraints:
+def _deserialize_json(data: dict) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     if data.get("required") is not None:
         out["required"] = data["required"]

@@ -16,7 +16,7 @@ class ProtectedJobS3OutputConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobS3OutputConfigurationOutput:
+def _deserialize_json(data: dict) -> ProtectedJobS3OutputConfigurationOutput:
     out: ProtectedJobS3OutputConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

@@ -28,14 +28,14 @@ class TransitGatewayMulticastDomainOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainOptions:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainOptions:
     out: TransitGatewayMulticastDomainOptions = {}  # type: ignore[typeddict-item]
     child_igmpv2_support = el.find("igmpv2Support")
     if child_igmpv2_support is not None:
         import capo_ec2.types.igmpv2_support_value
 
         out["igmpv2_support"] = (
-            capo_ec2.types.igmpv2_support_value.deserialize_ec2_query(
+            capo_ec2.types.igmpv2_support_value._deserialize_ec2_query(
                 child_igmpv2_support
             )
         )
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainOptions:
         import capo_ec2.types.static_sources_support_value
 
         out["static_sources_support"] = (
-            capo_ec2.types.static_sources_support_value.deserialize_ec2_query(
+            capo_ec2.types.static_sources_support_value._deserialize_ec2_query(
                 child_static_sources_support
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainOptions:
         import capo_ec2.types.auto_accept_shared_associations_value
 
         out["auto_accept_shared_associations"] = (
-            capo_ec2.types.auto_accept_shared_associations_value.deserialize_ec2_query(
+            capo_ec2.types.auto_accept_shared_associations_value._deserialize_ec2_query(
                 child_auto_accept_shared_associations
             )
         )

@@ -6,7 +6,7 @@ LongMap: TypeAlias = dict["str", "int"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LongMap:
+def _deserialize_aws_json_1_0(data: dict) -> LongMap:
     out: LongMap = {}
     for key, value in data.items():
         if value is None:

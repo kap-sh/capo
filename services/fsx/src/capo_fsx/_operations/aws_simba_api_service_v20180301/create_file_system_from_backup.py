@@ -46,39 +46,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ActiveDirectoryError":
-            raise capo_fsx.errors.active_directory_error.ActiveDirectoryError.from_aws_json_1_1(
+            raise capo_fsx.errors.active_directory_error.ActiveDirectoryError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BackupNotFound":
-            raise capo_fsx.errors.backup_not_found.BackupNotFound.from_aws_json_1_1(
+            raise capo_fsx.errors.backup_not_found.BackupNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BadRequest":
-            raise capo_fsx.errors.bad_request.BadRequest.from_aws_json_1_1(
+            raise capo_fsx.errors.bad_request.BadRequest._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IncompatibleParameterError":
-            raise capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError.from_aws_json_1_1(
+            raise capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_fsx.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_fsx.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNetworkSettings":
-            raise capo_fsx.errors.invalid_network_settings.InvalidNetworkSettings.from_aws_json_1_1(
+            raise capo_fsx.errors.invalid_network_settings.InvalidNetworkSettings._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPerUnitStorageThroughput":
-            raise capo_fsx.errors.invalid_per_unit_storage_throughput.InvalidPerUnitStorageThroughput.from_aws_json_1_1(
+            raise capo_fsx.errors.invalid_per_unit_storage_throughput.InvalidPerUnitStorageThroughput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MissingFileSystemConfiguration":
-            raise capo_fsx.errors.missing_file_system_configuration.MissingFileSystemConfiguration.from_aws_json_1_1(
+            raise capo_fsx.errors.missing_file_system_configuration.MissingFileSystemConfiguration._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceLimitExceeded":
-            raise capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded.from_aws_json_1_1(
+            raise capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -88,7 +88,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.create_file_system_from_backup_response.CreateFileSystemFromBackupResponse:
-    out: capo_fsx.types.create_file_system_from_backup_response.CreateFileSystemFromBackupResponse = capo_fsx.types.create_file_system_from_backup_response.deserialize_aws_json_1_1(
+    out: capo_fsx.types.create_file_system_from_backup_response.CreateFileSystemFromBackupResponse = capo_fsx.types.create_file_system_from_backup_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -97,7 +97,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.create_file_system_from_backup_response.CreateFileSystemFromBackupResponse:
-    out: capo_fsx.types.create_file_system_from_backup_response.CreateFileSystemFromBackupResponse = capo_fsx.types.create_file_system_from_backup_response.deserialize_aws_json_1_1(
+    out: capo_fsx.types.create_file_system_from_backup_response.CreateFileSystemFromBackupResponse = capo_fsx.types.create_file_system_from_backup_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -148,7 +148,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSSimbaAPIService_v20180301.CreateFileSystemFromBackup"
     body: bytes | None = json.dumps(
-        capo_fsx.types.create_file_system_from_backup_request.serialize_aws_json_1_1(
+        capo_fsx.types.create_file_system_from_backup_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

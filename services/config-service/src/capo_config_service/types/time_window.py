@@ -16,18 +16,18 @@ class TimeWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeWindow) -> dict:
+def _serialize_aws_json_1_1(value: TimeWindow) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_config_service.types.date
 
-        out["StartTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
+        out["StartTime"] = capo_config_service.types.date._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_config_service.types.date
 
-        out["EndTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
+        out["EndTime"] = capo_config_service.types.date._serialize_aws_json_1_1(
             value["end_time"]
         )
     return out

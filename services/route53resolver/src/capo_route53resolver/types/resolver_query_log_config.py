@@ -51,7 +51,7 @@ class ResolverQueryLogConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfig:
     out: ResolverQueryLogConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfig:
         import capo_route53resolver.types.resolver_query_log_config_status
 
         out["status"] = (
-            capo_route53resolver.types.resolver_query_log_config_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfig:
         import capo_route53resolver.types.share_status
 
         out["share_status"] = (
-            capo_route53resolver.types.share_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.share_status._deserialize_aws_json_1_1(
                 data["ShareStatus"]
             )
         )

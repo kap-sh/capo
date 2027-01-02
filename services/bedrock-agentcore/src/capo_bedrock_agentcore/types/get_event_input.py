@@ -23,6 +23,6 @@ class GetEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventInput) -> dict:
+def _serialize_json(value: GetEventInput) -> dict:
     out: dict = {}
     return out

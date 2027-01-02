@@ -9,9 +9,9 @@ AppAssessmentScheduleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppAssessmentScheduleType) -> str:
+def _serialize_json(value: AppAssessmentScheduleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AppAssessmentScheduleType:
+def _deserialize_json(data: str) -> AppAssessmentScheduleType:
     return cast(AppAssessmentScheduleType, data)

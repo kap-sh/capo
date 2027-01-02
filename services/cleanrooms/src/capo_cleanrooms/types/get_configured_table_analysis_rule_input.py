@@ -19,6 +19,6 @@ class GetConfiguredTableAnalysisRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredTableAnalysisRuleInput) -> dict:
+def _serialize_json(value: GetConfiguredTableAnalysisRuleInput) -> dict:
     out: dict = {}
     return out

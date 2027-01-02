@@ -39,13 +39,13 @@ class ListImageVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
     out: dict = {}
     if "creation_time_after" in value:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["LastModifiedTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["last_modified_time_after"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["LastModifiedTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["last_modified_time_before"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
         import capo_sagemaker.types.image_version_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.image_version_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.image_version_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: ListImageVersionsRequest) -> dict:
         import capo_sagemaker.types.image_version_sort_order
 
         out["SortOrder"] = (
-            capo_sagemaker.types.image_version_sort_order.serialize_aws_json_1_1(
+            capo_sagemaker.types.image_version_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

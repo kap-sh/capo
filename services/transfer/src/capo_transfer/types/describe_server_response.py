@@ -16,12 +16,12 @@ class DescribeServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeServerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeServerResponse:
     out: DescribeServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Server") is not None:
         import capo_transfer.types.described_server
 
-        out["server"] = capo_transfer.types.described_server.deserialize_aws_json_1_1(
+        out["server"] = capo_transfer.types.described_server._deserialize_aws_json_1_1(
             data["Server"]
         )
     else:

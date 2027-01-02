@@ -75,7 +75,7 @@ Value: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Value:
+def _deserialize_json(data: dict) -> Value:
     if data.get("isNull") is not None:
         return {"isNull": data["isNull"]}
     elif data.get("bitValue") is not None:
@@ -94,13 +94,13 @@ def deserialize_json(data: dict) -> Value:
         import capo_rds_data.types.blob
 
         return {
-            "blobValue": capo_rds_data.types.blob.deserialize_json(data["blobValue"])
+            "blobValue": capo_rds_data.types.blob._deserialize_json(data["blobValue"])
         }
     elif data.get("arrayValues") is not None:
         import capo_rds_data.types.array_value_list
 
         return {
-            "arrayValues": capo_rds_data.types.array_value_list.deserialize_json(
+            "arrayValues": capo_rds_data.types.array_value_list._deserialize_json(
                 data["arrayValues"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> Value:
         import capo_rds_data.types.struct_value
 
         return {
-            "structValue": capo_rds_data.types.struct_value.deserialize_json(
+            "structValue": capo_rds_data.types.struct_value._deserialize_json(
                 data["structValue"]
             )
         }

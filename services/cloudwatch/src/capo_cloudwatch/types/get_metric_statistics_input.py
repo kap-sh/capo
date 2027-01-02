@@ -39,7 +39,7 @@ class GetMetricStatisticsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMetricStatisticsInput) -> dict:
+def _serialize_aws_json_1_0(value: GetMetricStatisticsInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -48,19 +48,19 @@ def serialize_aws_json_1_0(value: GetMetricStatisticsInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartTime"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["StartTime"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndTime"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["EndTime"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["end_time"]
         )
     if "period" in value:
@@ -68,28 +68,28 @@ def serialize_aws_json_1_0(value: GetMetricStatisticsInput) -> dict:
     if "statistics" in value:
         import capo_cloudwatch.types.statistics
 
-        out["Statistics"] = capo_cloudwatch.types.statistics.serialize_aws_json_1_0(
+        out["Statistics"] = capo_cloudwatch.types.statistics._serialize_aws_json_1_0(
             value["statistics"]
         )
     if "extended_statistics" in value:
         import capo_cloudwatch.types.extended_statistics
 
         out["ExtendedStatistics"] = (
-            capo_cloudwatch.types.extended_statistics.serialize_aws_json_1_0(
+            capo_cloudwatch.types.extended_statistics._serialize_aws_json_1_0(
                 value["extended_statistics"]
             )
         )
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_aws_json_1_0(
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetMetricStatisticsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -100,19 +100,19 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "period" in value:
@@ -120,25 +120,25 @@ def serialize_query(
     if "statistics" in value:
         import capo_cloudwatch.types.statistics
 
-        capo_cloudwatch.types.statistics.serialize_query(
+        capo_cloudwatch.types.statistics._serialize_query(
             value["statistics"], pairs, f"{key_prefix}Statistics"
         )
     if "extended_statistics" in value:
         import capo_cloudwatch.types.extended_statistics
 
-        capo_cloudwatch.types.extended_statistics.serialize_query(
+        capo_cloudwatch.types.extended_statistics._serialize_query(
             value["extended_statistics"], pairs, f"{key_prefix}ExtendedStatistics"
         )
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        capo_cloudwatch.types.standard_unit.serialize_query(
+        capo_cloudwatch.types.standard_unit._serialize_query(
             value["unit"], pairs, f"{key_prefix}Unit"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMetricStatisticsInput) -> dict:
+def _serialize_cbor(value: GetMetricStatisticsInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -147,19 +147,19 @@ def serialize_cbor(value: GetMetricStatisticsInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartTime"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["StartTime"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndTime"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["EndTime"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["end_time"]
         )
     if "period" in value:
@@ -167,19 +167,19 @@ def serialize_cbor(value: GetMetricStatisticsInput) -> dict:
     if "statistics" in value:
         import capo_cloudwatch.types.statistics
 
-        out["Statistics"] = capo_cloudwatch.types.statistics.serialize_cbor(
+        out["Statistics"] = capo_cloudwatch.types.statistics._serialize_cbor(
             value["statistics"]
         )
     if "extended_statistics" in value:
         import capo_cloudwatch.types.extended_statistics
 
         out["ExtendedStatistics"] = (
-            capo_cloudwatch.types.extended_statistics.serialize_cbor(
+            capo_cloudwatch.types.extended_statistics._serialize_cbor(
                 value["extended_statistics"]
             )
         )
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_cbor(value["unit"])
     return out

@@ -36,7 +36,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Event:
+def _deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
     if data.get("EventCode") is not None:
         import capo_gamelift.types.event_code
 
-        out["event_code"] = capo_gamelift.types.event_code.deserialize_aws_json_1_1(
+        out["event_code"] = capo_gamelift.types.event_code._deserialize_aws_json_1_1(
             data["EventCode"]
         )
     if data.get("Message") is not None:
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
     if data.get("EventTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["event_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["event_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["EventTime"]
         )
     if data.get("PreSignedLogUrl") is not None:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Event:
+def _deserialize_cbor(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> Event:
     if data.get("EventCode") is not None:
         import capo_gamelift.types.event_code
 
-        out["event_code"] = capo_gamelift.types.event_code.deserialize_cbor(
+        out["event_code"] = capo_gamelift.types.event_code._deserialize_cbor(
             data["EventCode"]
         )
     if data.get("Message") is not None:
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> Event:
     if data.get("EventTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["event_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["event_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["EventTime"]
         )
     if data.get("PreSignedLogUrl") is not None:

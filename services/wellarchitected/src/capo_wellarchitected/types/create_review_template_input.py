@@ -33,7 +33,7 @@ class CreateReviewTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReviewTemplateInput) -> dict:
+def _serialize_json(value: CreateReviewTemplateInput) -> dict:
     out: dict = {}
     if "template_name" in value:
         out["TemplateName"] = value["template_name"]
@@ -43,7 +43,7 @@ def serialize_json(value: CreateReviewTemplateInput) -> dict:
         import capo_wellarchitected.types.review_template_lenses
 
         out["Lenses"] = (
-            capo_wellarchitected.types.review_template_lenses.serialize_json(
+            capo_wellarchitected.types.review_template_lenses._serialize_json(
                 value["lenses"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: CreateReviewTemplateInput) -> dict:
     if "tags" in value:
         import capo_wellarchitected.types.tag_map
 
-        out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_wellarchitected.types.tag_map._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out

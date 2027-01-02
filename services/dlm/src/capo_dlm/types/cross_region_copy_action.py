@@ -23,7 +23,7 @@ class CrossRegionCopyAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyAction) -> dict:
+def _serialize_json(value: CrossRegionCopyAction) -> dict:
     out: dict = {}
     if "target" in value:
         out["Target"] = value["target"]
@@ -31,20 +31,22 @@ def serialize_json(value: CrossRegionCopyAction) -> dict:
         import capo_dlm.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_dlm.types.encryption_configuration.serialize_json(
+            capo_dlm.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "retain_rule" in value:
         import capo_dlm.types.cross_region_copy_retain_rule
 
-        out["RetainRule"] = capo_dlm.types.cross_region_copy_retain_rule.serialize_json(
-            value["retain_rule"]
+        out["RetainRule"] = (
+            capo_dlm.types.cross_region_copy_retain_rule._serialize_json(
+                value["retain_rule"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossRegionCopyAction:
+def _deserialize_json(data: dict) -> CrossRegionCopyAction:
     out: CrossRegionCopyAction = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         out["target"] = data["Target"]
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> CrossRegionCopyAction:
         import capo_dlm.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_dlm.types.encryption_configuration.deserialize_json(
+            capo_dlm.types.encryption_configuration._deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )
@@ -60,7 +62,7 @@ def deserialize_json(data: dict) -> CrossRegionCopyAction:
         import capo_dlm.types.cross_region_copy_retain_rule
 
         out["retain_rule"] = (
-            capo_dlm.types.cross_region_copy_retain_rule.deserialize_json(
+            capo_dlm.types.cross_region_copy_retain_rule._deserialize_json(
                 data["RetainRule"]
             )
         )

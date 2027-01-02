@@ -65,13 +65,13 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentSummary:
+def _deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("listServerStrategySummary") is not None:
         import capo_migrationhubstrategy.types.list_strategy_summary
 
         out["list_server_strategy_summary"] = (
-            capo_migrationhubstrategy.types.list_strategy_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_strategy_summary._deserialize_json(
                 data["listServerStrategySummary"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.list_strategy_summary
 
         out["list_application_component_strategy_summary"] = (
-            capo_migrationhubstrategy.types.list_strategy_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_strategy_summary._deserialize_json(
                 data["listApplicationComponentStrategySummary"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.list_antipattern_severity_summary
 
         out["list_antipattern_severity_summary"] = (
-            capo_migrationhubstrategy.types.list_antipattern_severity_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_antipattern_severity_summary._deserialize_json(
                 data["listAntipatternSeveritySummary"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.list_application_component_summary
 
         out["list_application_component_summary"] = (
-            capo_migrationhubstrategy.types.list_application_component_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_application_component_summary._deserialize_json(
                 data["listApplicationComponentSummary"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.list_server_summary
 
         out["list_server_summary"] = (
-            capo_migrationhubstrategy.types.list_server_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_server_summary._deserialize_json(
                 data["listServerSummary"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.s3_object
 
         out["antipattern_report_s3_object"] = (
-            capo_migrationhubstrategy.types.s3_object.deserialize_json(
+            capo_migrationhubstrategy.types.s3_object._deserialize_json(
                 data["antipatternReportS3Object"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.time_stamp
 
         out["last_analyzed_timestamp"] = (
-            capo_migrationhubstrategy.types.time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
                 data["lastAnalyzedTimestamp"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.list_application_component_status_summary
 
         out["list_application_component_status_summary"] = (
-            capo_migrationhubstrategy.types.list_application_component_status_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_application_component_status_summary._deserialize_json(
                 data["listApplicationComponentStatusSummary"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_migrationhubstrategy.types.list_server_status_summary
 
         out["list_server_status_summary"] = (
-            capo_migrationhubstrategy.types.list_server_status_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_server_status_summary._deserialize_json(
                 data["listServerStatusSummary"]
             )
         )

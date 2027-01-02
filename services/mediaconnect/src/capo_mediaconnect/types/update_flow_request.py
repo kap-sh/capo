@@ -39,46 +39,46 @@ class UpdateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowRequest) -> dict:
+def _serialize_json(value: UpdateFlowRequest) -> dict:
     out: dict = {}
     if "source_failover_config" in value:
         import capo_mediaconnect.types.update_failover_config
 
         out["sourceFailoverConfig"] = (
-            capo_mediaconnect.types.update_failover_config.serialize_json(
+            capo_mediaconnect.types.update_failover_config._serialize_json(
                 value["source_failover_config"]
             )
         )
     if "maintenance" in value:
         import capo_mediaconnect.types.update_maintenance
 
-        out["maintenance"] = capo_mediaconnect.types.update_maintenance.serialize_json(
+        out["maintenance"] = capo_mediaconnect.types.update_maintenance._serialize_json(
             value["maintenance"]
         )
     if "source_monitoring_config" in value:
         import capo_mediaconnect.types.monitoring_config
 
         out["sourceMonitoringConfig"] = (
-            capo_mediaconnect.types.monitoring_config.serialize_json(
+            capo_mediaconnect.types.monitoring_config._serialize_json(
                 value["source_monitoring_config"]
             )
         )
     if "ndi_config" in value:
         import capo_mediaconnect.types.ndi_config
 
-        out["ndiConfig"] = capo_mediaconnect.types.ndi_config.serialize_json(
+        out["ndiConfig"] = capo_mediaconnect.types.ndi_config._serialize_json(
             value["ndi_config"]
         )
     if "flow_size" in value:
         import capo_mediaconnect.types.flow_size
 
-        out["flowSize"] = capo_mediaconnect.types.flow_size.serialize_json(
+        out["flowSize"] = capo_mediaconnect.types.flow_size._serialize_json(
             value["flow_size"]
         )
     if "encoding_config" in value:
         import capo_mediaconnect.types.encoding_config
 
-        out["encodingConfig"] = capo_mediaconnect.types.encoding_config.serialize_json(
+        out["encodingConfig"] = capo_mediaconnect.types.encoding_config._serialize_json(
             value["encoding_config"]
         )
     return out

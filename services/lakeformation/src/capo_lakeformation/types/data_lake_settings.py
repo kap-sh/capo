@@ -58,13 +58,13 @@ class DataLakeSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeSettings) -> dict:
+def _serialize_json(value: DataLakeSettings) -> dict:
     out: dict = {}
     if "data_lake_admins" in value:
         import capo_lakeformation.types.data_lake_principal_list
 
         out["DataLakeAdmins"] = (
-            capo_lakeformation.types.data_lake_principal_list.serialize_json(
+            capo_lakeformation.types.data_lake_principal_list._serialize_json(
                 value["data_lake_admins"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: DataLakeSettings) -> dict:
         import capo_lakeformation.types.data_lake_principal_list
 
         out["ReadOnlyAdmins"] = (
-            capo_lakeformation.types.data_lake_principal_list.serialize_json(
+            capo_lakeformation.types.data_lake_principal_list._serialize_json(
                 value["read_only_admins"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: DataLakeSettings) -> dict:
         import capo_lakeformation.types.principal_permissions_list
 
         out["CreateDatabaseDefaultPermissions"] = (
-            capo_lakeformation.types.principal_permissions_list.serialize_json(
+            capo_lakeformation.types.principal_permissions_list._serialize_json(
                 value["create_database_default_permissions"]
             )
         )
@@ -88,21 +88,21 @@ def serialize_json(value: DataLakeSettings) -> dict:
         import capo_lakeformation.types.principal_permissions_list
 
         out["CreateTableDefaultPermissions"] = (
-            capo_lakeformation.types.principal_permissions_list.serialize_json(
+            capo_lakeformation.types.principal_permissions_list._serialize_json(
                 value["create_table_default_permissions"]
             )
         )
     if "parameters" in value:
         import capo_lakeformation.types.parameters_map
 
-        out["Parameters"] = capo_lakeformation.types.parameters_map.serialize_json(
+        out["Parameters"] = capo_lakeformation.types.parameters_map._serialize_json(
             value["parameters"]
         )
     if "trusted_resource_owners" in value:
         import capo_lakeformation.types.trusted_resource_owners
 
         out["TrustedResourceOwners"] = (
-            capo_lakeformation.types.trusted_resource_owners.serialize_json(
+            capo_lakeformation.types.trusted_resource_owners._serialize_json(
                 value["trusted_resource_owners"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: DataLakeSettings) -> dict:
         import capo_lakeformation.types.data_lake_principal_list
 
         out["ExternalDataFilteringAllowList"] = (
-            capo_lakeformation.types.data_lake_principal_list.serialize_json(
+            capo_lakeformation.types.data_lake_principal_list._serialize_json(
                 value["external_data_filtering_allow_list"]
             )
         )
@@ -124,26 +124,26 @@ def serialize_json(value: DataLakeSettings) -> dict:
         import capo_lakeformation.types.authorized_session_tag_value_list
 
         out["AuthorizedSessionTagValueList"] = (
-            capo_lakeformation.types.authorized_session_tag_value_list.serialize_json(
+            capo_lakeformation.types.authorized_session_tag_value_list._serialize_json(
                 value["authorized_session_tag_value_list"]
             )
         )
     if "idp_settings" in value:
         import capo_lakeformation.types.idp_settings
 
-        out["IdpSettings"] = capo_lakeformation.types.idp_settings.serialize_json(
+        out["IdpSettings"] = capo_lakeformation.types.idp_settings._serialize_json(
             value["idp_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeSettings:
+def _deserialize_json(data: dict) -> DataLakeSettings:
     out: DataLakeSettings = {}  # type: ignore[typeddict-item]
     if data.get("DataLakeAdmins") is not None:
         import capo_lakeformation.types.data_lake_principal_list
 
         out["data_lake_admins"] = (
-            capo_lakeformation.types.data_lake_principal_list.deserialize_json(
+            capo_lakeformation.types.data_lake_principal_list._deserialize_json(
                 data["DataLakeAdmins"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> DataLakeSettings:
         import capo_lakeformation.types.data_lake_principal_list
 
         out["read_only_admins"] = (
-            capo_lakeformation.types.data_lake_principal_list.deserialize_json(
+            capo_lakeformation.types.data_lake_principal_list._deserialize_json(
                 data["ReadOnlyAdmins"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> DataLakeSettings:
         import capo_lakeformation.types.principal_permissions_list
 
         out["create_database_default_permissions"] = (
-            capo_lakeformation.types.principal_permissions_list.deserialize_json(
+            capo_lakeformation.types.principal_permissions_list._deserialize_json(
                 data["CreateDatabaseDefaultPermissions"]
             )
         )
@@ -167,21 +167,21 @@ def deserialize_json(data: dict) -> DataLakeSettings:
         import capo_lakeformation.types.principal_permissions_list
 
         out["create_table_default_permissions"] = (
-            capo_lakeformation.types.principal_permissions_list.deserialize_json(
+            capo_lakeformation.types.principal_permissions_list._deserialize_json(
                 data["CreateTableDefaultPermissions"]
             )
         )
     if data.get("Parameters") is not None:
         import capo_lakeformation.types.parameters_map
 
-        out["parameters"] = capo_lakeformation.types.parameters_map.deserialize_json(
+        out["parameters"] = capo_lakeformation.types.parameters_map._deserialize_json(
             data["Parameters"]
         )
     if data.get("TrustedResourceOwners") is not None:
         import capo_lakeformation.types.trusted_resource_owners
 
         out["trusted_resource_owners"] = (
-            capo_lakeformation.types.trusted_resource_owners.deserialize_json(
+            capo_lakeformation.types.trusted_resource_owners._deserialize_json(
                 data["TrustedResourceOwners"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> DataLakeSettings:
         import capo_lakeformation.types.data_lake_principal_list
 
         out["external_data_filtering_allow_list"] = (
-            capo_lakeformation.types.data_lake_principal_list.deserialize_json(
+            capo_lakeformation.types.data_lake_principal_list._deserialize_json(
                 data["ExternalDataFilteringAllowList"]
             )
         )
@@ -203,14 +203,14 @@ def deserialize_json(data: dict) -> DataLakeSettings:
         import capo_lakeformation.types.authorized_session_tag_value_list
 
         out["authorized_session_tag_value_list"] = (
-            capo_lakeformation.types.authorized_session_tag_value_list.deserialize_json(
+            capo_lakeformation.types.authorized_session_tag_value_list._deserialize_json(
                 data["AuthorizedSessionTagValueList"]
             )
         )
     if data.get("IdpSettings") is not None:
         import capo_lakeformation.types.idp_settings
 
-        out["idp_settings"] = capo_lakeformation.types.idp_settings.deserialize_json(
+        out["idp_settings"] = capo_lakeformation.types.idp_settings._deserialize_json(
             data["IdpSettings"]
         )
     return out

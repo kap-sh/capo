@@ -22,19 +22,19 @@ class ListWorkloadEstimatesFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWorkloadEstimatesFilter) -> dict:
+def _serialize_aws_json_1_0(value: ListWorkloadEstimatesFilter) -> dict:
     out: dict = {}
     import capo_bcm_pricing_calculator.types.list_workload_estimates_filter_name
 
     out["name"] = (
-        capo_bcm_pricing_calculator.types.list_workload_estimates_filter_name.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.list_workload_estimates_filter_name._serialize_aws_json_1_0(
             value["name"]
         )
     )
     import capo_bcm_pricing_calculator.types.list_workload_estimates_filter_values
 
     out["values"] = (
-        capo_bcm_pricing_calculator.types.list_workload_estimates_filter_values.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.list_workload_estimates_filter_values._serialize_aws_json_1_0(
             value["values"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: ListWorkloadEstimatesFilter) -> dict:
         import capo_bcm_pricing_calculator.types.match_option
 
         out["matchOption"] = (
-            capo_bcm_pricing_calculator.types.match_option.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.match_option._serialize_aws_json_1_0(
                 value["match_option"]
             )
         )

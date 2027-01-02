@@ -24,7 +24,7 @@ class PerformanceInsightsMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PerformanceInsightsMetric:
+def _deserialize_aws_json_1_1(data: dict) -> PerformanceInsightsMetric:
     out: PerformanceInsightsMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_1(data: dict) -> PerformanceInsightsMetric:
     if data.get("Dimensions") is not None:
         import capo_pi.types.descriptive_map
 
-        out["dimensions"] = capo_pi.types.descriptive_map.deserialize_aws_json_1_1(
+        out["dimensions"] = capo_pi.types.descriptive_map._deserialize_aws_json_1_1(
             data["Dimensions"]
         )
     if data.get("Filter") is not None:
         import capo_pi.types.descriptive_map
 
-        out["filter"] = capo_pi.types.descriptive_map.deserialize_aws_json_1_1(
+        out["filter"] = capo_pi.types.descriptive_map._deserialize_aws_json_1_1(
             data["Filter"]
         )
     if data.get("Value") is not None:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> PerformanceInsightsMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PerformanceInsightsMetric:
+def _deserialize_cbor(data: dict) -> PerformanceInsightsMetric:
     out: PerformanceInsightsMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
@@ -57,13 +57,13 @@ def deserialize_cbor(data: dict) -> PerformanceInsightsMetric:
     if data.get("Dimensions") is not None:
         import capo_pi.types.descriptive_map
 
-        out["dimensions"] = capo_pi.types.descriptive_map.deserialize_cbor(
+        out["dimensions"] = capo_pi.types.descriptive_map._deserialize_cbor(
             data["Dimensions"]
         )
     if data.get("Filter") is not None:
         import capo_pi.types.descriptive_map
 
-        out["filter"] = capo_pi.types.descriptive_map.deserialize_cbor(data["Filter"])
+        out["filter"] = capo_pi.types.descriptive_map._deserialize_cbor(data["Filter"])
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])
     return out

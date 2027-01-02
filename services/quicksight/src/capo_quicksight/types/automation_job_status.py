@@ -12,5 +12,5 @@ AutomationJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AutomationJobStatus:
+def _deserialize_json(data: str) -> AutomationJobStatus:
     return cast(AutomationJobStatus, data)

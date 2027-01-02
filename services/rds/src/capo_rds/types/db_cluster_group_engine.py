@@ -11,9 +11,9 @@ DBClusterGroupEngine: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DBClusterGroupEngine:
+def _from_query_text(text: str) -> DBClusterGroupEngine:
     return cast(DBClusterGroupEngine, text)
 
 
-def deserialize_query(el: Element) -> DBClusterGroupEngine:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DBClusterGroupEngine:
+    return _from_query_text(el.text or "")

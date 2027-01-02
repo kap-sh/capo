@@ -8,6 +8,6 @@ class DisassociateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateChannelResponse:
+def _deserialize_json(data: dict) -> DisassociateChannelResponse:
     out: DisassociateChannelResponse = {}  # type: ignore[typeddict-item]
     return out

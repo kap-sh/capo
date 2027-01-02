@@ -8,6 +8,6 @@ class UpdateTelemetryPipelineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTelemetryPipelineOutput:
+def _deserialize_json(data: dict) -> UpdateTelemetryPipelineOutput:
     out: UpdateTelemetryPipelineOutput = {}  # type: ignore[typeddict-item]
     return out

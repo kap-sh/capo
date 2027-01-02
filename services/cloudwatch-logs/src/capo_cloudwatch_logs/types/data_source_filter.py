@@ -17,7 +17,7 @@ class DataSourceFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceFilter) -> dict:
+def _serialize_aws_json_1_1(value: DataSourceFilter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "type" in value:

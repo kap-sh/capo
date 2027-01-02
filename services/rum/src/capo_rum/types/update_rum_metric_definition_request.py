@@ -28,14 +28,14 @@ class UpdateRumMetricDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRumMetricDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateRumMetricDefinitionRequest) -> dict:
     out: dict = {}
     out["Destination"] = value["destination"]
     if "destination_arn" in value:
         out["DestinationArn"] = value["destination_arn"]
     import capo_rum.types.metric_definition_request
 
-    out["MetricDefinition"] = capo_rum.types.metric_definition_request.serialize_json(
+    out["MetricDefinition"] = capo_rum.types.metric_definition_request._serialize_json(
         value["metric_definition"]
     )
     out["MetricDefinitionId"] = value["metric_definition_id"]

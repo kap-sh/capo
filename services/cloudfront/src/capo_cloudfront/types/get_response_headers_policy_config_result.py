@@ -21,14 +21,14 @@ class GetResponseHeadersPolicyConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetResponseHeadersPolicyConfigResult:
+def _deserialize_xml(el: Element) -> GetResponseHeadersPolicyConfigResult:
     out: GetResponseHeadersPolicyConfigResult = {}  # type: ignore[typeddict-item]
     child_response_headers_policy_config = el.find("ResponseHeadersPolicyConfig")
     if child_response_headers_policy_config is not None:
         import capo_cloudfront.types.response_headers_policy_config
 
         out["response_headers_policy_config"] = (
-            capo_cloudfront.types.response_headers_policy_config.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_config._deserialize_xml(
                 child_response_headers_policy_config
             )
         )

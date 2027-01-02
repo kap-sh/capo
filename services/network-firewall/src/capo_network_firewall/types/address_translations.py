@@ -21,13 +21,13 @@ class AddressTranslations(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AddressTranslations:
+def _deserialize_aws_json_1_0(data: dict) -> AddressTranslations:
     out: AddressTranslations = {}  # type: ignore[typeddict-item]
     if data.get("PublicIPv6Addresses") is not None:
         import capo_network_firewall.types.public_i_pv6_addresses
 
         out["public_i_pv6_addresses"] = (
-            capo_network_firewall.types.public_i_pv6_addresses.deserialize_aws_json_1_0(
+            capo_network_firewall.types.public_i_pv6_addresses._deserialize_aws_json_1_0(
                 data["PublicIPv6Addresses"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> AddressTranslations:
         import capo_network_firewall.types.public_i_pv4_addresses
 
         out["public_i_pv4_addresses"] = (
-            capo_network_firewall.types.public_i_pv4_addresses.deserialize_aws_json_1_0(
+            capo_network_firewall.types.public_i_pv4_addresses._deserialize_aws_json_1_0(
                 data["PublicIPv4Addresses"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_0(data: dict) -> AddressTranslations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AddressTranslations:
+def _deserialize_cbor(data: dict) -> AddressTranslations:
     out: AddressTranslations = {}  # type: ignore[typeddict-item]
     if data.get("PublicIPv6Addresses") is not None:
         import capo_network_firewall.types.public_i_pv6_addresses
 
         out["public_i_pv6_addresses"] = (
-            capo_network_firewall.types.public_i_pv6_addresses.deserialize_cbor(
+            capo_network_firewall.types.public_i_pv6_addresses._deserialize_cbor(
                 data["PublicIPv6Addresses"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> AddressTranslations:
         import capo_network_firewall.types.public_i_pv4_addresses
 
         out["public_i_pv4_addresses"] = (
-            capo_network_firewall.types.public_i_pv4_addresses.deserialize_cbor(
+            capo_network_firewall.types.public_i_pv4_addresses._deserialize_cbor(
                 data["PublicIPv4Addresses"]
             )
         )

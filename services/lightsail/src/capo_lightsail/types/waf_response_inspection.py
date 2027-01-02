@@ -20,13 +20,13 @@ class WafResponseInspection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafResponseInspection) -> dict:
+def _serialize_aws_json_1_1(value: WafResponseInspection) -> dict:
     out: dict = {}
     if "success_codes" in value:
         import capo_lightsail.types.waf_status_code_list
 
         out["successCodes"] = (
-            capo_lightsail.types.waf_status_code_list.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_status_code_list._serialize_aws_json_1_1(
                 value["success_codes"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: WafResponseInspection) -> dict:
         import capo_lightsail.types.waf_status_code_list
 
         out["failureCodes"] = (
-            capo_lightsail.types.waf_status_code_list.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_status_code_list._serialize_aws_json_1_1(
                 value["failure_codes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WafResponseInspection:
+def _deserialize_aws_json_1_1(data: dict) -> WafResponseInspection:
     out: WafResponseInspection = {}  # type: ignore[typeddict-item]
     if data.get("successCodes") is not None:
         import capo_lightsail.types.waf_status_code_list
 
         out["success_codes"] = (
-            capo_lightsail.types.waf_status_code_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_status_code_list._deserialize_aws_json_1_1(
                 data["successCodes"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafResponseInspection:
         import capo_lightsail.types.waf_status_code_list
 
         out["failure_codes"] = (
-            capo_lightsail.types.waf_status_code_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_status_code_list._deserialize_aws_json_1_1(
                 data["failureCodes"]
             )
         )

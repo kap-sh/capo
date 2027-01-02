@@ -18,13 +18,13 @@ class GetRepositorySyncStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRepositorySyncStatusOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetRepositorySyncStatusOutput:
     out: GetRepositorySyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("LatestSync") is not None:
         import capo_codestar_connections.types.repository_sync_attempt
 
         out["latest_sync"] = (
-            capo_codestar_connections.types.repository_sync_attempt.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.repository_sync_attempt._deserialize_aws_json_1_0(
                 data["LatestSync"]
             )
         )

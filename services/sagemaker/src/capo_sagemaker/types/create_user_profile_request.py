@@ -33,7 +33,7 @@ class CreateUserProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserProfileRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -46,13 +46,15 @@ def serialize_aws_json_1_1(value: CreateUserProfileRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "user_settings" in value:
         import capo_sagemaker.types.user_settings
 
-        out["UserSettings"] = capo_sagemaker.types.user_settings.serialize_aws_json_1_1(
-            value["user_settings"]
+        out["UserSettings"] = (
+            capo_sagemaker.types.user_settings._serialize_aws_json_1_1(
+                value["user_settings"]
+            )
         )
     return out

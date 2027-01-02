@@ -20,25 +20,25 @@ class JobManifest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobManifest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JobManifest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.job_manifest_spec
 
-    capo_s3_control.types.job_manifest_spec.serialize_xml(value["spec"], el, "Spec")
+    capo_s3_control.types.job_manifest_spec._serialize_xml(value["spec"], el, "Spec")
     import capo_s3_control.types.job_manifest_location
 
-    capo_s3_control.types.job_manifest_location.serialize_xml(
+    capo_s3_control.types.job_manifest_location._serialize_xml(
         value["location"], el, "Location"
     )
 
 
-def deserialize_xml(el: Element) -> JobManifest:
+def _deserialize_xml(el: Element) -> JobManifest:
     out: JobManifest = {}  # type: ignore[typeddict-item]
     child_spec = el.find("Spec")
     if child_spec is not None:
         import capo_s3_control.types.job_manifest_spec
 
-        out["spec"] = capo_s3_control.types.job_manifest_spec.deserialize_xml(
+        out["spec"] = capo_s3_control.types.job_manifest_spec._deserialize_xml(
             child_spec
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_xml(el: Element) -> JobManifest:
     if child_location is not None:
         import capo_s3_control.types.job_manifest_location
 
-        out["location"] = capo_s3_control.types.job_manifest_location.deserialize_xml(
+        out["location"] = capo_s3_control.types.job_manifest_location._deserialize_xml(
             child_location
         )
     else:

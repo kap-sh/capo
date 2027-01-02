@@ -37,12 +37,12 @@ class RestoreTestingPlanForGet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreTestingPlanForGet:
+def _deserialize_json(data: dict) -> RestoreTestingPlanForGet:
     out: RestoreTestingPlanForGet = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -57,21 +57,23 @@ def deserialize_json(data: dict) -> RestoreTestingPlanForGet:
         import capo_backup.types._prelude.timestamp
 
         out["last_execution_time"] = (
-            capo_backup.types._prelude.timestamp.deserialize_json(
+            capo_backup.types._prelude.timestamp._deserialize_json(
                 data["LastExecutionTime"]
             )
         )
     if data.get("LastUpdateTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["last_update_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
-            data["LastUpdateTime"]
+        out["last_update_time"] = (
+            capo_backup.types._prelude.timestamp._deserialize_json(
+                data["LastUpdateTime"]
+            )
         )
     if data.get("RecoveryPointSelection") is not None:
         import capo_backup.types.restore_testing_recovery_point_selection
 
         out["recovery_point_selection"] = (
-            capo_backup.types.restore_testing_recovery_point_selection.deserialize_json(
+            capo_backup.types.restore_testing_recovery_point_selection._deserialize_json(
                 data["RecoveryPointSelection"]
             )
         )

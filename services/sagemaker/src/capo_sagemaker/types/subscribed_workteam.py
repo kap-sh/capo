@@ -24,7 +24,7 @@ class SubscribedWorkteam(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubscribedWorkteam:
+def _deserialize_aws_json_1_1(data: dict) -> SubscribedWorkteam:
     out: SubscribedWorkteam = {}  # type: ignore[typeddict-item]
     if data.get("WorkteamArn") is not None:
         out["workteam_arn"] = data["WorkteamArn"]

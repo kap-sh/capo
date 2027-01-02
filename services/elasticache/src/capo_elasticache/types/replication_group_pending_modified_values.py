@@ -52,7 +52,7 @@ class ReplicationGroupPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
+def _deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
     out: ReplicationGroupPendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_primary_cluster_id = el.find("PrimaryClusterId")
     if child_primary_cluster_id is not None:
@@ -62,7 +62,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
         import capo_elasticache.types.pending_automatic_failover_status
 
         out["automatic_failover_status"] = (
-            capo_elasticache.types.pending_automatic_failover_status.deserialize_query(
+            capo_elasticache.types.pending_automatic_failover_status._deserialize_query(
                 child_automatic_failover_status
             )
         )
@@ -70,7 +70,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
     if child_resharding is not None:
         import capo_elasticache.types.resharding_status
 
-        out["resharding"] = capo_elasticache.types.resharding_status.deserialize_query(
+        out["resharding"] = capo_elasticache.types.resharding_status._deserialize_query(
             child_resharding
         )
     child_auth_token_status = el.find("AuthTokenStatus")
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
         import capo_elasticache.types.auth_token_update_status
 
         out["auth_token_status"] = (
-            capo_elasticache.types.auth_token_update_status.deserialize_query(
+            capo_elasticache.types.auth_token_update_status._deserialize_query(
                 child_auth_token_status
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
         import capo_elasticache.types.user_groups_update_status
 
         out["user_groups"] = (
-            capo_elasticache.types.user_groups_update_status.deserialize_query(
+            capo_elasticache.types.user_groups_update_status._deserialize_query(
                 child_user_groups
             )
         )
@@ -96,7 +96,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
         import capo_elasticache.types.pending_log_delivery_configuration_list
 
         out["log_delivery_configurations"] = (
-            capo_elasticache.types.pending_log_delivery_configuration_list.deserialize_query(
+            capo_elasticache.types.pending_log_delivery_configuration_list._deserialize_query(
                 child_log_delivery_configurations
             )
         )
@@ -110,7 +110,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
         import capo_elasticache.types.transit_encryption_mode
 
         out["transit_encryption_mode"] = (
-            capo_elasticache.types.transit_encryption_mode.deserialize_query(
+            capo_elasticache.types.transit_encryption_mode._deserialize_query(
                 child_transit_encryption_mode
             )
         )
@@ -118,7 +118,7 @@ def deserialize_query(el: Element) -> ReplicationGroupPendingModifiedValues:
     if child_cluster_mode is not None:
         import capo_elasticache.types.cluster_mode
 
-        out["cluster_mode"] = capo_elasticache.types.cluster_mode.deserialize_query(
+        out["cluster_mode"] = capo_elasticache.types.cluster_mode._deserialize_query(
             child_cluster_mode
         )
     return out

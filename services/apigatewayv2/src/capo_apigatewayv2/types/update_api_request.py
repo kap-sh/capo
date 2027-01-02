@@ -66,14 +66,14 @@ class UpdateApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApiRequest) -> dict:
+def _serialize_json(value: UpdateApiRequest) -> dict:
     out: dict = {}
     if "api_key_selection_expression" in value:
         out["apiKeySelectionExpression"] = value["api_key_selection_expression"]
     if "cors_configuration" in value:
         import capo_apigatewayv2.types.cors
 
-        out["corsConfiguration"] = capo_apigatewayv2.types.cors.serialize_json(
+        out["corsConfiguration"] = capo_apigatewayv2.types.cors._serialize_json(
             value["cors_configuration"]
         )
     if "credentials_arn" in value:
@@ -87,7 +87,7 @@ def serialize_json(value: UpdateApiRequest) -> dict:
     if "ip_address_type" in value:
         import capo_apigatewayv2.types.ip_address_type
 
-        out["ipAddressType"] = capo_apigatewayv2.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_apigatewayv2.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "name" in value:

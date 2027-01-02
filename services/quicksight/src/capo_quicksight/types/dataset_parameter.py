@@ -31,13 +31,13 @@ class DatasetParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetParameter) -> dict:
+def _serialize_json(value: DatasetParameter) -> dict:
     out: dict = {}
     if "string_dataset_parameter" in value:
         import capo_quicksight.types.string_dataset_parameter
 
         out["StringDatasetParameter"] = (
-            capo_quicksight.types.string_dataset_parameter.serialize_json(
+            capo_quicksight.types.string_dataset_parameter._serialize_json(
                 value["string_dataset_parameter"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: DatasetParameter) -> dict:
         import capo_quicksight.types.decimal_dataset_parameter
 
         out["DecimalDatasetParameter"] = (
-            capo_quicksight.types.decimal_dataset_parameter.serialize_json(
+            capo_quicksight.types.decimal_dataset_parameter._serialize_json(
                 value["decimal_dataset_parameter"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: DatasetParameter) -> dict:
         import capo_quicksight.types.integer_dataset_parameter
 
         out["IntegerDatasetParameter"] = (
-            capo_quicksight.types.integer_dataset_parameter.serialize_json(
+            capo_quicksight.types.integer_dataset_parameter._serialize_json(
                 value["integer_dataset_parameter"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: DatasetParameter) -> dict:
         import capo_quicksight.types.date_time_dataset_parameter
 
         out["DateTimeDatasetParameter"] = (
-            capo_quicksight.types.date_time_dataset_parameter.serialize_json(
+            capo_quicksight.types.date_time_dataset_parameter._serialize_json(
                 value["date_time_dataset_parameter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetParameter:
+def _deserialize_json(data: dict) -> DatasetParameter:
     out: DatasetParameter = {}  # type: ignore[typeddict-item]
     if data.get("StringDatasetParameter") is not None:
         import capo_quicksight.types.string_dataset_parameter
 
         out["string_dataset_parameter"] = (
-            capo_quicksight.types.string_dataset_parameter.deserialize_json(
+            capo_quicksight.types.string_dataset_parameter._deserialize_json(
                 data["StringDatasetParameter"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DatasetParameter:
         import capo_quicksight.types.decimal_dataset_parameter
 
         out["decimal_dataset_parameter"] = (
-            capo_quicksight.types.decimal_dataset_parameter.deserialize_json(
+            capo_quicksight.types.decimal_dataset_parameter._deserialize_json(
                 data["DecimalDatasetParameter"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> DatasetParameter:
         import capo_quicksight.types.integer_dataset_parameter
 
         out["integer_dataset_parameter"] = (
-            capo_quicksight.types.integer_dataset_parameter.deserialize_json(
+            capo_quicksight.types.integer_dataset_parameter._deserialize_json(
                 data["IntegerDatasetParameter"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> DatasetParameter:
         import capo_quicksight.types.date_time_dataset_parameter
 
         out["date_time_dataset_parameter"] = (
-            capo_quicksight.types.date_time_dataset_parameter.deserialize_json(
+            capo_quicksight.types.date_time_dataset_parameter._deserialize_json(
                 data["DateTimeDatasetParameter"]
             )
         )

@@ -6,9 +6,9 @@ ServiceLevelObjectiveIds: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelObjectiveIds) -> list:
+def _serialize_json(value: ServiceLevelObjectiveIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ServiceLevelObjectiveIds:
+def _deserialize_json(data: list) -> ServiceLevelObjectiveIds:
     return [item for item in data if item is not None]

@@ -19,31 +19,33 @@ class SearchableContactAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableContactAttributes) -> dict:
+def _serialize_json(value: SearchableContactAttributes) -> dict:
     out: dict = {}
     import capo_connect.types.searchable_contact_attributes_criteria_list
 
     out["Criteria"] = (
-        capo_connect.types.searchable_contact_attributes_criteria_list.serialize_json(
+        capo_connect.types.searchable_contact_attributes_criteria_list._serialize_json(
             value["criteria"]
         )
     )
     if "match_type" in value:
         import capo_connect.types.search_contacts_match_type
 
-        out["MatchType"] = capo_connect.types.search_contacts_match_type.serialize_json(
-            value["match_type"]
+        out["MatchType"] = (
+            capo_connect.types.search_contacts_match_type._serialize_json(
+                value["match_type"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: SearchableContactAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: SearchableContactAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "criteria" in value:
         import capo_connect.types.searchable_contact_attributes_criteria_list
 
         out["criteria"] = (
-            capo_connect.types.searchable_contact_attributes_criteria_list.redact_sensitive(
+            capo_connect.types.searchable_contact_attributes_criteria_list._redact_sensitive(
                 value["criteria"]
             )
         )

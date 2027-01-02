@@ -11,12 +11,12 @@ DeletionFailureDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeletionFailureDetailsList:
+def _deserialize_json(data: list) -> DeletionFailureDetailsList:
     import capo_mpa.types.deletion_failure_detail
 
     out: DeletionFailureDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mpa.types.deletion_failure_detail.deserialize_json(item))
+        out.append(capo_mpa.types.deletion_failure_detail._deserialize_json(item))
     return out

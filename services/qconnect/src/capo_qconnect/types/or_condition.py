@@ -26,7 +26,7 @@ OrCondition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrCondition) -> dict:
+def _serialize_json(value: OrCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OrCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: OrCondition) -> dict:
         import capo_qconnect.types.and_conditions
 
         return {
-            "andConditions": capo_qconnect.types.and_conditions.serialize_json(
+            "andConditions": capo_qconnect.types.and_conditions._serialize_json(
                 value["andConditions"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: OrCondition) -> dict:
         import capo_qconnect.types.tag_condition
 
         return {
-            "tagCondition": capo_qconnect.types.tag_condition.serialize_json(
+            "tagCondition": capo_qconnect.types.tag_condition._serialize_json(
                 value["tagCondition"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: OrCondition) -> dict:
         raise SerializationError("OrCondition: no variant present")
 
 
-def deserialize_json(data: dict) -> OrCondition:
+def _deserialize_json(data: dict) -> OrCondition:
     if data.get("andConditions") is not None:
         import capo_qconnect.types.and_conditions
 
         return {
-            "andConditions": capo_qconnect.types.and_conditions.deserialize_json(
+            "andConditions": capo_qconnect.types.and_conditions._deserialize_json(
                 data["andConditions"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> OrCondition:
         import capo_qconnect.types.tag_condition
 
         return {
-            "tagCondition": capo_qconnect.types.tag_condition.deserialize_json(
+            "tagCondition": capo_qconnect.types.tag_condition._deserialize_json(
                 data["tagCondition"]
             )
         }

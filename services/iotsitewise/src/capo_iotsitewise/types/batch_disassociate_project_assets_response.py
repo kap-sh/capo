@@ -16,13 +16,13 @@ class BatchDisassociateProjectAssetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDisassociateProjectAssetsResponse:
+def _deserialize_json(data: dict) -> BatchDisassociateProjectAssetsResponse:
     out: BatchDisassociateProjectAssetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_iotsitewise.types.batch_disassociate_project_assets_errors
 
         out["errors"] = (
-            capo_iotsitewise.types.batch_disassociate_project_assets_errors.deserialize_json(
+            capo_iotsitewise.types.batch_disassociate_project_assets_errors._deserialize_json(
                 data["errors"]
             )
         )

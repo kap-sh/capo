@@ -20,12 +20,12 @@ class ListTenantsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTenantsRequest) -> dict:
+def _serialize_json(value: ListTenantsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_sesv2.types.list_tenants_filter
 
-        out["Filter"] = capo_sesv2.types.list_tenants_filter.serialize_json(
+        out["Filter"] = capo_sesv2.types.list_tenants_filter._serialize_json(
             value["filter"]
         )
     if "next_token" in value:

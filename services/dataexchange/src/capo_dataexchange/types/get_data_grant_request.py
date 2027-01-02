@@ -14,6 +14,6 @@ class GetDataGrantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataGrantRequest) -> dict:
+def _serialize_json(value: GetDataGrantRequest) -> dict:
     out: dict = {}
     return out

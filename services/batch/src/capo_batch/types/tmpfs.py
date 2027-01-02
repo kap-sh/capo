@@ -20,7 +20,7 @@ class Tmpfs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tmpfs) -> dict:
+def _serialize_json(value: Tmpfs) -> dict:
     out: dict = {}
     if "container_path" in value:
         out["containerPath"] = value["container_path"]
@@ -29,13 +29,13 @@ def serialize_json(value: Tmpfs) -> dict:
     if "mount_options" in value:
         import capo_batch.types.string_list
 
-        out["mountOptions"] = capo_batch.types.string_list.serialize_json(
+        out["mountOptions"] = capo_batch.types.string_list._serialize_json(
             value["mount_options"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Tmpfs:
+def _deserialize_json(data: dict) -> Tmpfs:
     out: Tmpfs = {}  # type: ignore[typeddict-item]
     if data.get("containerPath") is not None:
         out["container_path"] = data["containerPath"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> Tmpfs:
     if data.get("mountOptions") is not None:
         import capo_batch.types.string_list
 
-        out["mount_options"] = capo_batch.types.string_list.deserialize_json(
+        out["mount_options"] = capo_batch.types.string_list._deserialize_json(
             data["mountOptions"]
         )
     return out

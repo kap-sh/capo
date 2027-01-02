@@ -17,7 +17,7 @@ class Duration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Duration) -> dict:
+def _serialize_json(value: Duration) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
@@ -26,7 +26,7 @@ def serialize_json(value: Duration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Duration:
+def _deserialize_json(data: dict) -> Duration:
     out: Duration = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

@@ -16,7 +16,7 @@ class AwsEcsTaskDefinitionInferenceAcceleratorsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionInferenceAcceleratorsDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDefinitionInferenceAcceleratorsDetails) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsEcsTaskDefinitionInferenceAcceleratorsDetails) -> d
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDefinitionInferenceAcceleratorsDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDefinitionInferenceAcceleratorsDetails:
     out: AwsEcsTaskDefinitionInferenceAcceleratorsDetails = {}  # type: ignore[typeddict-item]
     if data.get("DeviceName") is not None:
         out["device_name"] = data["DeviceName"]

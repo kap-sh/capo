@@ -18,13 +18,13 @@ class ListZonalShiftsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListZonalShiftsResponse:
+def _deserialize_json(data: dict) -> ListZonalShiftsResponse:
     out: ListZonalShiftsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_arc_zonal_shift.types.zonal_shift_summaries
 
         out["items"] = (
-            capo_arc_zonal_shift.types.zonal_shift_summaries.deserialize_json(
+            capo_arc_zonal_shift.types.zonal_shift_summaries._deserialize_json(
                 data["items"]
             )
         )

@@ -30,7 +30,7 @@ class DataCaptureConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataCaptureConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DataCaptureConfigSummary:
     out: DataCaptureConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("EnableCapture") is not None:
         out["enable_capture"] = data["EnableCapture"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataCaptureConfigSummary:
         import capo_sagemaker.types.capture_status
 
         out["capture_status"] = (
-            capo_sagemaker.types.capture_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capture_status._deserialize_aws_json_1_1(
                 data["CaptureStatus"]
             )
         )

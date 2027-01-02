@@ -17,7 +17,7 @@ class GetOmniDashboardInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOmniDashboardInput) -> dict:
+def _serialize_cbor(value: GetOmniDashboardInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["dashboardId"] = value["dashboard_id"]

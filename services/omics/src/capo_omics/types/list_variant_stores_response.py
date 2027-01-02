@@ -18,12 +18,12 @@ class ListVariantStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVariantStoresResponse:
+def _deserialize_json(data: dict) -> ListVariantStoresResponse:
     out: ListVariantStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("variantStores") is not None:
         import capo_omics.types.variant_store_items
 
-        out["variant_stores"] = capo_omics.types.variant_store_items.deserialize_json(
+        out["variant_stores"] = capo_omics.types.variant_store_items._deserialize_json(
             data["variantStores"]
         )
     if data.get("nextToken") is not None:

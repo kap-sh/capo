@@ -17,12 +17,12 @@ class CapacitySize(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacitySize) -> dict:
+def _serialize_aws_json_1_1(value: CapacitySize) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_sagemaker.types.capacity_size_type
 
-        out["Type"] = capo_sagemaker.types.capacity_size_type.serialize_aws_json_1_1(
+        out["Type"] = capo_sagemaker.types.capacity_size_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: CapacitySize) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CapacitySize:
+def _deserialize_aws_json_1_1(data: dict) -> CapacitySize:
     out: CapacitySize = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sagemaker.types.capacity_size_type
 
-        out["type"] = capo_sagemaker.types.capacity_size_type.deserialize_aws_json_1_1(
+        out["type"] = capo_sagemaker.types.capacity_size_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Value") is not None:

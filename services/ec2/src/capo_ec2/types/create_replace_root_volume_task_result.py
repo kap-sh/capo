@@ -18,14 +18,14 @@ class CreateReplaceRootVolumeTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateReplaceRootVolumeTaskResult:
+def _deserialize_ec2_query(el: Element) -> CreateReplaceRootVolumeTaskResult:
     out: CreateReplaceRootVolumeTaskResult = {}  # type: ignore[typeddict-item]
     child_replace_root_volume_task = el.find("replaceRootVolumeTask")
     if child_replace_root_volume_task is not None:
         import capo_ec2.types.replace_root_volume_task
 
         out["replace_root_volume_task"] = (
-            capo_ec2.types.replace_root_volume_task.deserialize_ec2_query(
+            capo_ec2.types.replace_root_volume_task._deserialize_ec2_query(
                 child_replace_root_volume_task
             )
         )

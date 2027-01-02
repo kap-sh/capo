@@ -86,24 +86,24 @@ class TaskContainerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskContainerDetails:
+def _deserialize_json(data: dict) -> TaskContainerDetails:
     out: TaskContainerDetails = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.deserialize_json(data["command"])
+        out["command"] = capo_batch.types.string_list._deserialize_json(data["command"])
     if data.get("dependsOn") is not None:
         import capo_batch.types.task_container_dependency_list
 
         out["depends_on"] = (
-            capo_batch.types.task_container_dependency_list.deserialize_json(
+            capo_batch.types.task_container_dependency_list._deserialize_json(
                 data["dependsOn"]
             )
         )
     if data.get("environment") is not None:
         import capo_batch.types.environment_variables
 
-        out["environment"] = capo_batch.types.environment_variables.deserialize_json(
+        out["environment"] = capo_batch.types.environment_variables._deserialize_json(
             data["environment"]
         )
     if data.get("essential") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> TaskContainerDetails:
         import capo_batch.types.firelens_configuration
 
         out["firelens_configuration"] = (
-            capo_batch.types.firelens_configuration.deserialize_json(
+            capo_batch.types.firelens_configuration._deserialize_json(
                 data["firelensConfiguration"]
             )
         )
@@ -121,19 +121,19 @@ def deserialize_json(data: dict) -> TaskContainerDetails:
     if data.get("linuxParameters") is not None:
         import capo_batch.types.linux_parameters
 
-        out["linux_parameters"] = capo_batch.types.linux_parameters.deserialize_json(
+        out["linux_parameters"] = capo_batch.types.linux_parameters._deserialize_json(
             data["linuxParameters"]
         )
     if data.get("logConfiguration") is not None:
         import capo_batch.types.log_configuration
 
-        out["log_configuration"] = capo_batch.types.log_configuration.deserialize_json(
+        out["log_configuration"] = capo_batch.types.log_configuration._deserialize_json(
             data["logConfiguration"]
         )
     if data.get("mountPoints") is not None:
         import capo_batch.types.mount_points
 
-        out["mount_points"] = capo_batch.types.mount_points.deserialize_json(
+        out["mount_points"] = capo_batch.types.mount_points._deserialize_json(
             data["mountPoints"]
         )
     if data.get("name") is not None:
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> TaskContainerDetails:
         import capo_batch.types.repository_credentials
 
         out["repository_credentials"] = (
-            capo_batch.types.repository_credentials.deserialize_json(
+            capo_batch.types.repository_credentials._deserialize_json(
                 data["repositoryCredentials"]
             )
         )
@@ -154,18 +154,18 @@ def deserialize_json(data: dict) -> TaskContainerDetails:
         import capo_batch.types.resource_requirements
 
         out["resource_requirements"] = (
-            capo_batch.types.resource_requirements.deserialize_json(
+            capo_batch.types.resource_requirements._deserialize_json(
                 data["resourceRequirements"]
             )
         )
     if data.get("secrets") is not None:
         import capo_batch.types.secret_list
 
-        out["secrets"] = capo_batch.types.secret_list.deserialize_json(data["secrets"])
+        out["secrets"] = capo_batch.types.secret_list._deserialize_json(data["secrets"])
     if data.get("ulimits") is not None:
         import capo_batch.types.ulimits
 
-        out["ulimits"] = capo_batch.types.ulimits.deserialize_json(data["ulimits"])
+        out["ulimits"] = capo_batch.types.ulimits._deserialize_json(data["ulimits"])
     if data.get("user") is not None:
         out["user"] = data["user"]
     if data.get("startTimeout") is not None:
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> TaskContainerDetails:
         import capo_batch.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_batch.types.network_interface_list.deserialize_json(
+            capo_batch.types.network_interface_list._deserialize_json(
                 data["networkInterfaces"]
             )
         )

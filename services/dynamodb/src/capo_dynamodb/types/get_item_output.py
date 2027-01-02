@@ -19,19 +19,19 @@ class GetItemOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetItemOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetItemOutput:
     out: GetItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_dynamodb.types.attribute_map
 
-        out["item"] = capo_dynamodb.types.attribute_map.deserialize_aws_json_1_0(
+        out["item"] = capo_dynamodb.types.attribute_map._deserialize_aws_json_1_0(
             data["Item"]
         )
     if data.get("ConsumedCapacity") is not None:
         import capo_dynamodb.types.consumed_capacity
 
         out["consumed_capacity"] = (
-            capo_dynamodb.types.consumed_capacity.deserialize_aws_json_1_0(
+            capo_dynamodb.types.consumed_capacity._deserialize_aws_json_1_0(
                 data["ConsumedCapacity"]
             )
         )

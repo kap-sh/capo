@@ -10,9 +10,9 @@ ServiceAuthorization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceAuthorization) -> str:
+def _serialize_json(value: ServiceAuthorization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceAuthorization:
+def _deserialize_json(data: str) -> ServiceAuthorization:
     return cast(ServiceAuthorization, data)

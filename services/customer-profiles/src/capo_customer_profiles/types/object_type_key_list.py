@@ -11,21 +11,21 @@ ObjectTypeKeyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectTypeKeyList) -> list:
+def _serialize_json(value: ObjectTypeKeyList) -> list:
     import capo_customer_profiles.types.object_type_key
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.object_type_key.serialize_json(item))
+        out.append(capo_customer_profiles.types.object_type_key._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ObjectTypeKeyList:
+def _deserialize_json(data: list) -> ObjectTypeKeyList:
     import capo_customer_profiles.types.object_type_key
 
     out: ObjectTypeKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.object_type_key.deserialize_json(item))
+        out.append(capo_customer_profiles.types.object_type_key._deserialize_json(item))
     return out

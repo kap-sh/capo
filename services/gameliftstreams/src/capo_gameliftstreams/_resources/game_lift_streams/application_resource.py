@@ -106,7 +106,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_gameliftstreams.types.create_application_input.CreateApplicationInput = {
@@ -167,7 +167,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_gameliftstreams.types.get_application_input.GetApplicationInput = {
@@ -228,7 +228,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_gameliftstreams.types.update_application_input.UpdateApplicationInput = {
@@ -282,7 +282,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_gameliftstreams.types.delete_application_input.DeleteApplicationInput = {
@@ -334,7 +334,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_gameliftstreams.types.list_applications_input.ListApplicationsInput = {}
@@ -412,7 +412,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_gameliftstreams.types.create_application_input.CreateApplicationInput = {
@@ -474,7 +474,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_gameliftstreams.types.get_application_input.GetApplicationInput = {
@@ -536,7 +536,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_gameliftstreams.types.update_application_input.UpdateApplicationInput = {
@@ -591,7 +591,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_gameliftstreams.types.delete_application_input.DeleteApplicationInput = {
@@ -644,7 +644,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_gameliftstreams.types.list_applications_input.ListApplicationsInput = {}

@@ -26,7 +26,7 @@ class Reservation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Reservation:
+def _deserialize_ec2_query(el: Element) -> Reservation:
     out: Reservation = {}  # type: ignore[typeddict-item]
     child_reservation_id = el.find("reservationId")
     if child_reservation_id is not None:
@@ -41,14 +41,14 @@ def deserialize_ec2_query(el: Element) -> Reservation:
     if child_groups is not None:
         import capo_ec2.types.group_identifier_list
 
-        out["groups"] = capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_list._deserialize_ec2_query(
             child_groups
         )
     child_instances = el.find("instancesSet")
     if child_instances is not None:
         import capo_ec2.types.instance_list
 
-        out["instances"] = capo_ec2.types.instance_list.deserialize_ec2_query(
+        out["instances"] = capo_ec2.types.instance_list._deserialize_ec2_query(
             child_instances
         )
     return out

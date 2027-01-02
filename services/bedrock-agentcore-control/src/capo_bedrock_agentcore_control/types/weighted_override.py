@@ -16,25 +16,25 @@ class WeightedOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightedOverride) -> dict:
+def _serialize_json(value: WeightedOverride) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.traffic_split_entries
 
     out["trafficSplit"] = (
-        capo_bedrock_agentcore_control.types.traffic_split_entries.serialize_json(
+        capo_bedrock_agentcore_control.types.traffic_split_entries._serialize_json(
             value["traffic_split"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> WeightedOverride:
+def _deserialize_json(data: dict) -> WeightedOverride:
     out: WeightedOverride = {}  # type: ignore[typeddict-item]
     if data.get("trafficSplit") is not None:
         import capo_bedrock_agentcore_control.types.traffic_split_entries
 
         out["traffic_split"] = (
-            capo_bedrock_agentcore_control.types.traffic_split_entries.deserialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_entries._deserialize_json(
                 data["trafficSplit"]
             )
         )

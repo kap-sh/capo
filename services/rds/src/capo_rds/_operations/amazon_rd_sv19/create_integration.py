@@ -45,27 +45,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "IntegrationAlreadyExistsFault":
-            raise capo_rds.errors.integration_already_exists_fault.IntegrationAlreadyExistsFault.from_query(
+            raise capo_rds.errors.integration_already_exists_fault.IntegrationAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "IntegrationConflictOperationFault":
-            raise capo_rds.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault.from_query(
+            raise capo_rds.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault._from_query(
                 error_el, message, response=response
             )
         case "IntegrationQuotaExceededFault":
-            raise capo_rds.errors.integration_quota_exceeded_fault.IntegrationQuotaExceededFault.from_query(
+            raise capo_rds.errors.integration_quota_exceeded_fault.IntegrationQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateIntegrationResult")
     out: capo_rds.types.integration.Integration = (
-        capo_rds.types.integration.deserialize_query(
+        capo_rds.types.integration._deserialize_query(
             result if result is not None else root
         )
     )
@@ -91,7 +91,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateIntegrationResult")
     out: capo_rds.types.integration.Integration = (
-        capo_rds.types.integration.deserialize_query(
+        capo_rds.types.integration._deserialize_query(
             result if result is not None else root
         )
     )
@@ -144,7 +144,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateIntegration"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_integration_message.serialize_query(input_, pairs, "")
+    capo_rds.types.create_integration_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

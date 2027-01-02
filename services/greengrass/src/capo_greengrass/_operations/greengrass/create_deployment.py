@@ -31,7 +31,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_greengrass.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_greengrass.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case _:
@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.create_deployment_response.CreateDeploymentResponse:
     out: capo_greengrass.types.create_deployment_response.CreateDeploymentResponse = (
-        capo_greengrass.types.create_deployment_response.deserialize_json(
+        capo_greengrass.types.create_deployment_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -53,7 +53,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.create_deployment_response.CreateDeploymentResponse:
     out: capo_greengrass.types.create_deployment_response.CreateDeploymentResponse = (
-        capo_greengrass.types.create_deployment_response.deserialize_json(
+        capo_greengrass.types.create_deployment_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -107,7 +107,7 @@ def build_request(
     if "amzn_client_token" in input_:
         headers["X-Amzn-Client-Token"] = input_["amzn_client_token"]
     body: bytes | None = json.dumps(
-        capo_greengrass.types.create_deployment_request.serialize_json(input_),
+        capo_greengrass.types.create_deployment_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

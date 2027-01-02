@@ -19,13 +19,13 @@ class CreateRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateRouteTableResult:
+def _deserialize_ec2_query(el: Element) -> CreateRouteTableResult:
     out: CreateRouteTableResult = {}  # type: ignore[typeddict-item]
     child_route_table = el.find("routeTable")
     if child_route_table is not None:
         import capo_ec2.types.route_table
 
-        out["route_table"] = capo_ec2.types.route_table.deserialize_ec2_query(
+        out["route_table"] = capo_ec2.types.route_table._deserialize_ec2_query(
             child_route_table
         )
     child_client_token = el.find("clientToken")

@@ -33,7 +33,7 @@ class UpdateCustomVerificationEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomVerificationEmailTemplateRequest) -> dict:
+def _serialize_json(value: UpdateCustomVerificationEmailTemplateRequest) -> dict:
     out: dict = {}
     out["FromEmailAddress"] = value["from_email_address"]
     out["TemplateSubject"] = value["template_subject"]

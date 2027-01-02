@@ -34,29 +34,33 @@ class StartTestExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartTestExecutionResponse:
+def _deserialize_json(data: dict) -> StartTestExecutionResponse:
     out: StartTestExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("testExecutionId") is not None:
         out["test_execution_id"] = data["testExecutionId"]
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("testSetId") is not None:
         out["test_set_id"] = data["testSetId"]
     if data.get("target") is not None:
         import capo_lex_models_v2.types.test_execution_target
 
-        out["target"] = capo_lex_models_v2.types.test_execution_target.deserialize_json(
-            data["target"]
+        out["target"] = (
+            capo_lex_models_v2.types.test_execution_target._deserialize_json(
+                data["target"]
+            )
         )
     if data.get("apiMode") is not None:
         import capo_lex_models_v2.types.test_execution_api_mode
 
         out["api_mode"] = (
-            capo_lex_models_v2.types.test_execution_api_mode.deserialize_json(
+            capo_lex_models_v2.types.test_execution_api_mode._deserialize_json(
                 data["apiMode"]
             )
         )
@@ -64,7 +68,7 @@ def deserialize_json(data: dict) -> StartTestExecutionResponse:
         import capo_lex_models_v2.types.test_execution_modality
 
         out["test_execution_modality"] = (
-            capo_lex_models_v2.types.test_execution_modality.deserialize_json(
+            capo_lex_models_v2.types.test_execution_modality._deserialize_json(
                 data["testExecutionModality"]
             )
         )

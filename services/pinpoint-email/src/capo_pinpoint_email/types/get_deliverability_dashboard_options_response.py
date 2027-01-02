@@ -33,7 +33,7 @@ class GetDeliverabilityDashboardOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
+def _deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
     out: GetDeliverabilityDashboardOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardEnabled") is not None:
         out["dashboard_enabled"] = data["DashboardEnabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
         import capo_pinpoint_email.types.timestamp
 
         out["subscription_expiry_date"] = (
-            capo_pinpoint_email.types.timestamp.deserialize_json(
+            capo_pinpoint_email.types.timestamp._deserialize_json(
                 data["SubscriptionExpiryDate"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
         import capo_pinpoint_email.types.deliverability_dashboard_account_status
 
         out["account_status"] = (
-            capo_pinpoint_email.types.deliverability_dashboard_account_status.deserialize_json(
+            capo_pinpoint_email.types.deliverability_dashboard_account_status._deserialize_json(
                 data["AccountStatus"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
         import capo_pinpoint_email.types.domain_deliverability_tracking_options
 
         out["active_subscribed_domains"] = (
-            capo_pinpoint_email.types.domain_deliverability_tracking_options.deserialize_json(
+            capo_pinpoint_email.types.domain_deliverability_tracking_options._deserialize_json(
                 data["ActiveSubscribedDomains"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
         import capo_pinpoint_email.types.domain_deliverability_tracking_options
 
         out["pending_expiration_subscribed_domains"] = (
-            capo_pinpoint_email.types.domain_deliverability_tracking_options.deserialize_json(
+            capo_pinpoint_email.types.domain_deliverability_tracking_options._deserialize_json(
                 data["PendingExpirationSubscribedDomains"]
             )
         )

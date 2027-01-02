@@ -14,6 +14,6 @@ class CreateProvisioningClaimRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningClaimRequest) -> dict:
+def _serialize_json(value: CreateProvisioningClaimRequest) -> dict:
     out: dict = {}
     return out

@@ -14,12 +14,12 @@ class PutConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationRequest) -> dict:
+def _serialize_json(value: PutConfigurationRequest) -> dict:
     out: dict = {}
     import capo_service_catalog_appregistry.types.app_registry_configuration
 
     out["configuration"] = (
-        capo_service_catalog_appregistry.types.app_registry_configuration.serialize_json(
+        capo_service_catalog_appregistry.types.app_registry_configuration._serialize_json(
             value["configuration"]
         )
     )

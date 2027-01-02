@@ -23,14 +23,14 @@ class PathStatement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PathStatement:
+def _deserialize_ec2_query(el: Element) -> PathStatement:
     out: PathStatement = {}  # type: ignore[typeddict-item]
     child_packet_header_statement = el.find("packetHeaderStatement")
     if child_packet_header_statement is not None:
         import capo_ec2.types.packet_header_statement
 
         out["packet_header_statement"] = (
-            capo_ec2.types.packet_header_statement.deserialize_ec2_query(
+            capo_ec2.types.packet_header_statement._deserialize_ec2_query(
                 child_packet_header_statement
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> PathStatement:
         import capo_ec2.types.resource_statement
 
         out["resource_statement"] = (
-            capo_ec2.types.resource_statement.deserialize_ec2_query(
+            capo_ec2.types.resource_statement._deserialize_ec2_query(
                 child_resource_statement
             )
         )

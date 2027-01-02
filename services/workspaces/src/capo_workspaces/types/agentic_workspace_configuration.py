@@ -49,13 +49,13 @@ class AgenticWorkspaceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
     out: AgenticWorkspaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
         import capo_workspaces.types.workspace_model_list
 
         out["models"] = (
-            capo_workspaces.types.workspace_model_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_model_list._deserialize_aws_json_1_1(
                 data["Models"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_agent_runtime
 
         out["agent_runtime"] = (
-            capo_workspaces.types.workspace_agent_runtime.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_agent_runtime._deserialize_aws_json_1_1(
                 data["AgentRuntime"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_agentic_connector_list
 
         out["connectors"] = (
-            capo_workspaces.types.workspace_agentic_connector_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_agentic_connector_list._deserialize_aws_json_1_1(
                 data["Connectors"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_agentic_context_list
 
         out["contexts"] = (
-            capo_workspaces.types.workspace_agentic_context_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_agentic_context_list._deserialize_aws_json_1_1(
                 data["Contexts"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_enforced_policy_association
 
         out["workspace_enforced_policy"] = (
-            capo_workspaces.types.workspace_enforced_policy_association.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_enforced_policy_association._deserialize_aws_json_1_1(
                 data["WorkspaceEnforcedPolicy"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.agent_enforced_policy_association
 
         out["agent_enforced_policy"] = (
-            capo_workspaces.types.agent_enforced_policy_association.deserialize_aws_json_1_1(
+            capo_workspaces.types.agent_enforced_policy_association._deserialize_aws_json_1_1(
                 data["AgentEnforcedPolicy"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.agentic_runtime_state
 
         out["agentic_runtime_state"] = (
-            capo_workspaces.types.agentic_runtime_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_runtime_state._deserialize_aws_json_1_1(
                 data["AgenticRuntimeState"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.agentic_management_mode
 
         out["agentic_management_mode"] = (
-            capo_workspaces.types.agentic_management_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_management_mode._deserialize_aws_json_1_1(
                 data["AgenticManagementMode"]
             )
         )
@@ -125,12 +125,12 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
+def _deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
     out: AgenticWorkspaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
         import capo_workspaces.types.workspace_model_list
 
-        out["models"] = capo_workspaces.types.workspace_model_list.deserialize_cbor(
+        out["models"] = capo_workspaces.types.workspace_model_list._deserialize_cbor(
             data["Models"]
         )
     else:
@@ -139,7 +139,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_agent_runtime
 
         out["agent_runtime"] = (
-            capo_workspaces.types.workspace_agent_runtime.deserialize_cbor(
+            capo_workspaces.types.workspace_agent_runtime._deserialize_cbor(
                 data["AgentRuntime"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_agentic_connector_list
 
         out["connectors"] = (
-            capo_workspaces.types.workspace_agentic_connector_list.deserialize_cbor(
+            capo_workspaces.types.workspace_agentic_connector_list._deserialize_cbor(
                 data["Connectors"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_agentic_context_list
 
         out["contexts"] = (
-            capo_workspaces.types.workspace_agentic_context_list.deserialize_cbor(
+            capo_workspaces.types.workspace_agentic_context_list._deserialize_cbor(
                 data["Contexts"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.workspace_enforced_policy_association
 
         out["workspace_enforced_policy"] = (
-            capo_workspaces.types.workspace_enforced_policy_association.deserialize_cbor(
+            capo_workspaces.types.workspace_enforced_policy_association._deserialize_cbor(
                 data["WorkspaceEnforcedPolicy"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.agent_enforced_policy_association
 
         out["agent_enforced_policy"] = (
-            capo_workspaces.types.agent_enforced_policy_association.deserialize_cbor(
+            capo_workspaces.types.agent_enforced_policy_association._deserialize_cbor(
                 data["AgentEnforcedPolicy"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.agentic_runtime_state
 
         out["agentic_runtime_state"] = (
-            capo_workspaces.types.agentic_runtime_state.deserialize_cbor(
+            capo_workspaces.types.agentic_runtime_state._deserialize_cbor(
                 data["AgenticRuntimeState"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         import capo_workspaces.types.agentic_management_mode
 
         out["agentic_management_mode"] = (
-            capo_workspaces.types.agentic_management_mode.deserialize_cbor(
+            capo_workspaces.types.agentic_management_mode._deserialize_cbor(
                 data["AgenticManagementMode"]
             )
         )

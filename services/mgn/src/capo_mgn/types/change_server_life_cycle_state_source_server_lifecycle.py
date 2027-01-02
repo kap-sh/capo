@@ -14,7 +14,7 @@ class ChangeServerLifeCycleStateSourceServerLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeServerLifeCycleStateSourceServerLifecycle) -> dict:
+def _serialize_json(value: ChangeServerLifeCycleStateSourceServerLifecycle) -> dict:
     out: dict = {}
     out["state"] = value["state"]
     return out

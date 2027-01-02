@@ -34,18 +34,18 @@ class StartSegmentDetectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSegmentDetectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartSegmentDetectionRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.video
 
-    out["Video"] = capo_rekognition.types.video.serialize_aws_json_1_1(value["video"])
+    out["Video"] = capo_rekognition.types.video._serialize_aws_json_1_1(value["video"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "notification_channel" in value:
         import capo_rekognition.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_rekognition.types.notification_channel.serialize_aws_json_1_1(
+            capo_rekognition.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )
@@ -55,13 +55,13 @@ def serialize_aws_json_1_1(value: StartSegmentDetectionRequest) -> dict:
         import capo_rekognition.types.start_segment_detection_filters
 
         out["Filters"] = (
-            capo_rekognition.types.start_segment_detection_filters.serialize_aws_json_1_1(
+            capo_rekognition.types.start_segment_detection_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
     import capo_rekognition.types.segment_types
 
-    out["SegmentTypes"] = capo_rekognition.types.segment_types.serialize_aws_json_1_1(
+    out["SegmentTypes"] = capo_rekognition.types.segment_types._serialize_aws_json_1_1(
         value["segment_types"]
     )
     return out

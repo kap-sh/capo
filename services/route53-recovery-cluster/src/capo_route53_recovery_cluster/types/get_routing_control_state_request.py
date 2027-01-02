@@ -14,7 +14,7 @@ class GetRoutingControlStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRoutingControlStateRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetRoutingControlStateRequest) -> dict:
     out: dict = {}
     out["RoutingControlArn"] = value["routing_control_arn"]
     return out

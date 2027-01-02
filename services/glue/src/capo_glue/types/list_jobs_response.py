@@ -17,12 +17,12 @@ class ListJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListJobsResponse:
     out: ListJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobNames") is not None:
         import capo_glue.types.job_name_list
 
-        out["job_names"] = capo_glue.types.job_name_list.deserialize_aws_json_1_1(
+        out["job_names"] = capo_glue.types.job_name_list._deserialize_aws_json_1_1(
             data["JobNames"]
         )
     if data.get("NextToken") is not None:

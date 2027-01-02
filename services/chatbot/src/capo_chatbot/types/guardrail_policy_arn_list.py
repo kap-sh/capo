@@ -11,9 +11,9 @@ GuardrailPolicyArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPolicyArnList) -> list:
+def _serialize_json(value: GuardrailPolicyArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GuardrailPolicyArnList:
+def _deserialize_json(data: list) -> GuardrailPolicyArnList:
     return [item for item in data if item is not None]

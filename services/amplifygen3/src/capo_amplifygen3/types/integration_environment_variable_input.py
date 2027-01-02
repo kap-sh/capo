@@ -28,7 +28,7 @@ class IntegrationEnvironmentVariableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationEnvironmentVariableInput) -> dict:
+def _serialize_json(value: IntegrationEnvironmentVariableInput) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "key_override" in value:
@@ -38,13 +38,13 @@ def serialize_json(value: IntegrationEnvironmentVariableInput) -> dict:
     if "type" in value:
         import capo_amplifygen3.types.environment_variable_type
 
-        out["Type"] = capo_amplifygen3.types.environment_variable_type.serialize_json(
+        out["Type"] = capo_amplifygen3.types.environment_variable_type._serialize_json(
             value["type"]
         )
     return out
 
 
-def redact_sensitive(value: IntegrationEnvironmentVariableInput) -> dict[str, Any]:
+def _redact_sensitive(value: IntegrationEnvironmentVariableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

@@ -17,14 +17,14 @@ class Price(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Price) -> dict:
+def _serialize_json(value: Price) -> dict:
     out: dict = {}
     out["currencyCode"] = value["currency_code"]
     out["amount"] = value["amount"]
     return out
 
 
-def deserialize_json(data: dict) -> Price:
+def _deserialize_json(data: dict) -> Price:
     out: Price = {}  # type: ignore[typeddict-item]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]

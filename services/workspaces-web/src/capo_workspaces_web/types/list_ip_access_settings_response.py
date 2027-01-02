@@ -21,13 +21,13 @@ class ListIpAccessSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIpAccessSettingsResponse:
+def _deserialize_json(data: dict) -> ListIpAccessSettingsResponse:
     out: ListIpAccessSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipAccessSettings") is not None:
         import capo_workspaces_web.types.ip_access_settings_list
 
         out["ip_access_settings"] = (
-            capo_workspaces_web.types.ip_access_settings_list.deserialize_json(
+            capo_workspaces_web.types.ip_access_settings_list._deserialize_json(
                 data["ipAccessSettings"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListIpAccessSettingsResponse:
     return out
 
 
-def redact_sensitive(value: ListIpAccessSettingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListIpAccessSettingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_access_settings" in value:
         import capo_workspaces_web.types.ip_access_settings_list
 
         out["ip_access_settings"] = (
-            capo_workspaces_web.types.ip_access_settings_list.redact_sensitive(
+            capo_workspaces_web.types.ip_access_settings_list._redact_sensitive(
                 value["ip_access_settings"]
             )
         )

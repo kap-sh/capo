@@ -33,7 +33,7 @@ class CreateTenantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTenantResponse:
+def _deserialize_json(data: dict) -> CreateTenantResponse:
     out: CreateTenantResponse = {}  # type: ignore[typeddict-item]
     if data.get("TenantName") is not None:
         out["tenant_name"] = data["TenantName"]
@@ -44,24 +44,24 @@ def deserialize_json(data: dict) -> CreateTenantResponse:
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("Tags") is not None:
         import capo_sesv2.types.tag_list
 
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_sesv2.types.tag_list._deserialize_json(data["Tags"])
     if data.get("SendingStatus") is not None:
         import capo_sesv2.types.sending_status
 
-        out["sending_status"] = capo_sesv2.types.sending_status.deserialize_json(
+        out["sending_status"] = capo_sesv2.types.sending_status._deserialize_json(
             data["SendingStatus"]
         )
     if data.get("SuppressionAttributes") is not None:
         import capo_sesv2.types.tenant_suppression_attributes
 
         out["suppression_attributes"] = (
-            capo_sesv2.types.tenant_suppression_attributes.deserialize_json(
+            capo_sesv2.types.tenant_suppression_attributes._deserialize_json(
                 data["SuppressionAttributes"]
             )
         )

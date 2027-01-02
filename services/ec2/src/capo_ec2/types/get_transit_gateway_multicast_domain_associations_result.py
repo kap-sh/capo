@@ -21,7 +21,7 @@ class GetTransitGatewayMulticastDomainAssociationsResult(TypedDict, closed=True)
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetTransitGatewayMulticastDomainAssociationsResult:
     out: GetTransitGatewayMulticastDomainAssociationsResult = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_multicast_domain_association_list
 
         out["multicast_domain_associations"] = (
-            capo_ec2.types.transit_gateway_multicast_domain_association_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain_association_list._deserialize_ec2_query(
                 child_multicast_domain_associations
             )
         )

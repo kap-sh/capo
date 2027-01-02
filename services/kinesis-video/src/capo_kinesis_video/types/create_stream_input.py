@@ -36,7 +36,7 @@ class CreateStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamInput) -> dict:
+def _serialize_json(value: CreateStreamInput) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]
@@ -50,14 +50,14 @@ def serialize_json(value: CreateStreamInput) -> dict:
     if "tags" in value:
         import capo_kinesis_video.types.resource_tags
 
-        out["Tags"] = capo_kinesis_video.types.resource_tags.serialize_json(
+        out["Tags"] = capo_kinesis_video.types.resource_tags._serialize_json(
             value["tags"]
         )
     if "stream_storage_configuration" in value:
         import capo_kinesis_video.types.stream_storage_configuration
 
         out["StreamStorageConfiguration"] = (
-            capo_kinesis_video.types.stream_storage_configuration.serialize_json(
+            capo_kinesis_video.types.stream_storage_configuration._serialize_json(
                 value["stream_storage_configuration"]
             )
         )

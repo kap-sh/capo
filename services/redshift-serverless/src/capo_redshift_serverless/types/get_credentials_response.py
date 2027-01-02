@@ -23,7 +23,7 @@ class GetCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCredentialsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCredentialsResponse:
     out: GetCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dbUser") is not None:
         out["db_user"] = data["dbUser"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCredentialsResponse:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["expiration"] = (
-            capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["expiration"]
             )
         )
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetCredentialsResponse:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["next_refresh_time"] = (
-            capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["nextRefreshTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetCredentialsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCredentialsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "db_user" in value:
         out["db_user"] = "*** Sensitive Data Redacted ***"

@@ -20,16 +20,16 @@ class Indicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Indicator:
+def _deserialize_json(data: dict) -> Indicator:
     out: Indicator = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_guardduty.types.indicator_type
 
-        out["key"] = capo_guardduty.types.indicator_type.deserialize_json(data["key"])
+        out["key"] = capo_guardduty.types.indicator_type._deserialize_json(data["key"])
     if data.get("values") is not None:
         import capo_guardduty.types.indicator_values
 
-        out["values"] = capo_guardduty.types.indicator_values.deserialize_json(
+        out["values"] = capo_guardduty.types.indicator_values._deserialize_json(
             data["values"]
         )
     if data.get("title") is not None:

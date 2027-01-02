@@ -14,7 +14,7 @@ class ParticipantDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantDetails) -> dict:
+def _serialize_json(value: ParticipantDetails) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     return out

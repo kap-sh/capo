@@ -11,9 +11,9 @@ GrpcRetryPolicyEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcRetryPolicyEvents) -> list:
+def _serialize_json(value: GrpcRetryPolicyEvents) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GrpcRetryPolicyEvents:
+def _deserialize_json(data: list) -> GrpcRetryPolicyEvents:
     return [item for item in data if item is not None]

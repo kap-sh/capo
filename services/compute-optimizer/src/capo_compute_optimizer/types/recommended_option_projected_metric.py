@@ -24,7 +24,7 @@ class RecommendedOptionProjectedMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendedOptionProjectedMetric:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendedOptionProjectedMetric:
     out: RecommendedOptionProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("recommendedInstanceType") is not None:
         out["recommended_instance_type"] = data["recommendedInstanceType"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedOptionProjectedMetric:
         import capo_compute_optimizer.types.projected_metrics
 
         out["projected_metrics"] = (
-            capo_compute_optimizer.types.projected_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.projected_metrics._deserialize_aws_json_1_0(
                 data["projectedMetrics"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedOptionProjectedMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecommendedOptionProjectedMetric:
+def _deserialize_cbor(data: dict) -> RecommendedOptionProjectedMetric:
     out: RecommendedOptionProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("recommendedInstanceType") is not None:
         out["recommended_instance_type"] = data["recommendedInstanceType"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> RecommendedOptionProjectedMetric:
         import capo_compute_optimizer.types.projected_metrics
 
         out["projected_metrics"] = (
-            capo_compute_optimizer.types.projected_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.projected_metrics._deserialize_cbor(
                 data["projectedMetrics"]
             )
         )

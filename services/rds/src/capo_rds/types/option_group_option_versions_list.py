@@ -13,19 +13,19 @@ OptionGroupOptionVersionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupOptionVersionsList:
+def _deserialize_query(el: Element) -> OptionGroupOptionVersionsList:
     import capo_rds.types.option_version
 
     out: OptionGroupOptionVersionsList = []
     for child in el.findall("OptionVersion"):
-        out.append(capo_rds.types.option_version.deserialize_query(child))
+        out.append(capo_rds.types.option_version._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OptionGroupOptionVersionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> OptionGroupOptionVersionsList:
     import capo_rds.types.option_version
 
     out: OptionGroupOptionVersionsList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.option_version.deserialize_query(child))
+        out.append(capo_rds.types.option_version._deserialize_query(child))
     return out

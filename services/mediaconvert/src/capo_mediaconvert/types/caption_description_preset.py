@@ -27,7 +27,7 @@ class CaptionDescriptionPreset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionDescriptionPreset) -> dict:
+def _serialize_json(value: CaptionDescriptionPreset) -> dict:
     out: dict = {}
     if "custom_language_code" in value:
         out["customLanguageCode"] = value["custom_language_code"]
@@ -35,14 +35,14 @@ def serialize_json(value: CaptionDescriptionPreset) -> dict:
         import capo_mediaconvert.types.caption_destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.caption_destination_settings.serialize_json(
+            capo_mediaconvert.types.caption_destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "language_description" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: CaptionDescriptionPreset) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaptionDescriptionPreset:
+def _deserialize_json(data: dict) -> CaptionDescriptionPreset:
     out: CaptionDescriptionPreset = {}  # type: ignore[typeddict-item]
     if data.get("customLanguageCode") is not None:
         out["custom_language_code"] = data["customLanguageCode"]
@@ -58,14 +58,14 @@ def deserialize_json(data: dict) -> CaptionDescriptionPreset:
         import capo_mediaconvert.types.caption_destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.caption_destination_settings.deserialize_json(
+            capo_mediaconvert.types.caption_destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("languageDescription") is not None:

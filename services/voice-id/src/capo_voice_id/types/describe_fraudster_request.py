@@ -17,14 +17,14 @@ class DescribeFraudsterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFraudsterRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeFraudsterRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["FraudsterId"] = value["fraudster_id"]
     return out
 
 
-def redact_sensitive(value: DescribeFraudsterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeFraudsterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fraudster_id" in value:
         out["fraudster_id"] = "*** Sensitive Data Redacted ***"

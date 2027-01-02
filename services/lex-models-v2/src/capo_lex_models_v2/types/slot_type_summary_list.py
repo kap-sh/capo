@@ -11,12 +11,12 @@ SlotTypeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SlotTypeSummaryList:
+def _deserialize_json(data: list) -> SlotTypeSummaryList:
     import capo_lex_models_v2.types.slot_type_summary
 
     out: SlotTypeSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.slot_type_summary.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.slot_type_summary._deserialize_json(item))
     return out

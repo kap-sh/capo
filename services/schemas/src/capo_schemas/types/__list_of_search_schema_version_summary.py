@@ -11,7 +11,7 @@ __listOfSearchSchemaVersionSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfSearchSchemaVersionSummary:
+def _deserialize_json(data: list) -> __listOfSearchSchemaVersionSummary:
     import capo_schemas.types.search_schema_version_summary
 
     out: __listOfSearchSchemaVersionSummary = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfSearchSchemaVersionSummary:
         if item is None:
             continue
         out.append(
-            capo_schemas.types.search_schema_version_summary.deserialize_json(item)
+            capo_schemas.types.search_schema_version_summary._deserialize_json(item)
         )
     return out

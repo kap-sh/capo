@@ -16,13 +16,13 @@ class PointsOfInterest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PointsOfInterest:
+def _deserialize_json(data: dict) -> PointsOfInterest:
     out: PointsOfInterest = {}  # type: ignore[typeddict-item]
     if data.get("TimestampRanges") is not None:
         import capo_transcribe_streaming.types.timestamp_ranges
 
         out["timestamp_ranges"] = (
-            capo_transcribe_streaming.types.timestamp_ranges.deserialize_json(
+            capo_transcribe_streaming.types.timestamp_ranges._deserialize_json(
                 data["TimestampRanges"]
             )
         )

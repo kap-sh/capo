@@ -9,9 +9,9 @@ AuditResults: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditResults) -> str:
+def _serialize_json(value: AuditResults) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuditResults:
+def _deserialize_json(data: str) -> AuditResults:
     return cast(AuditResults, data)

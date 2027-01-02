@@ -21,12 +21,12 @@ class AnalyticsIntentGroupByKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsIntentGroupByKey:
+def _deserialize_json(data: dict) -> AnalyticsIntentGroupByKey:
     out: AnalyticsIntentGroupByKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_lex_models_v2.types.analytics_intent_field
 
-        out["name"] = capo_lex_models_v2.types.analytics_intent_field.deserialize_json(
+        out["name"] = capo_lex_models_v2.types.analytics_intent_field._deserialize_json(
             data["name"]
         )
     if data.get("value") is not None:

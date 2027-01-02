@@ -16,7 +16,7 @@ class ImageMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageMapping) -> dict:
+def _serialize_json(value: ImageMapping) -> dict:
     out: dict = {}
     if "source_image" in value:
         out["sourceImage"] = value["source_image"]
@@ -25,7 +25,7 @@ def serialize_json(value: ImageMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImageMapping:
+def _deserialize_json(data: dict) -> ImageMapping:
     out: ImageMapping = {}  # type: ignore[typeddict-item]
     if data.get("sourceImage") is not None:
         out["source_image"] = data["sourceImage"]

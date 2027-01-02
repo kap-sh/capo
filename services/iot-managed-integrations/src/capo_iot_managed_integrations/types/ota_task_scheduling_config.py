@@ -29,13 +29,13 @@ class OtaTaskSchedulingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskSchedulingConfig) -> dict:
+def _serialize_json(value: OtaTaskSchedulingConfig) -> dict:
     out: dict = {}
     if "end_behavior" in value:
         import capo_iot_managed_integrations.types.scheduling_config_end_behavior
 
         out["EndBehavior"] = (
-            capo_iot_managed_integrations.types.scheduling_config_end_behavior.serialize_json(
+            capo_iot_managed_integrations.types.scheduling_config_end_behavior._serialize_json(
                 value["end_behavior"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: OtaTaskSchedulingConfig) -> dict:
         import capo_iot_managed_integrations.types.schedule_maintenance_window_list
 
         out["MaintenanceWindows"] = (
-            capo_iot_managed_integrations.types.schedule_maintenance_window_list.serialize_json(
+            capo_iot_managed_integrations.types.schedule_maintenance_window_list._serialize_json(
                 value["maintenance_windows"]
             )
         )
@@ -54,13 +54,13 @@ def serialize_json(value: OtaTaskSchedulingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OtaTaskSchedulingConfig:
+def _deserialize_json(data: dict) -> OtaTaskSchedulingConfig:
     out: OtaTaskSchedulingConfig = {}  # type: ignore[typeddict-item]
     if data.get("EndBehavior") is not None:
         import capo_iot_managed_integrations.types.scheduling_config_end_behavior
 
         out["end_behavior"] = (
-            capo_iot_managed_integrations.types.scheduling_config_end_behavior.deserialize_json(
+            capo_iot_managed_integrations.types.scheduling_config_end_behavior._deserialize_json(
                 data["EndBehavior"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> OtaTaskSchedulingConfig:
         import capo_iot_managed_integrations.types.schedule_maintenance_window_list
 
         out["maintenance_windows"] = (
-            capo_iot_managed_integrations.types.schedule_maintenance_window_list.deserialize_json(
+            capo_iot_managed_integrations.types.schedule_maintenance_window_list._deserialize_json(
                 data["MaintenanceWindows"]
             )
         )

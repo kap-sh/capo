@@ -19,13 +19,13 @@ class BatchDeleteImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteImageResponse:
     out: BatchDeleteImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageIds") is not None:
         import capo_ecr_public.types.image_identifier_list
 
         out["image_ids"] = (
-            capo_ecr_public.types.image_identifier_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_identifier_list._deserialize_aws_json_1_1(
                 data["imageIds"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImageResponse:
         import capo_ecr_public.types.image_failure_list
 
         out["failures"] = (
-            capo_ecr_public.types.image_failure_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_failure_list._deserialize_aws_json_1_1(
                 data["failures"]
             )
         )

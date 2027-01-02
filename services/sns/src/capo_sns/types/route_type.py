@@ -13,9 +13,9 @@ RouteType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> RouteType:
+def _from_query_text(text: str) -> RouteType:
     return cast(RouteType, text)
 
 
-def deserialize_query(el: Element) -> RouteType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> RouteType:
+    return _from_query_text(el.text or "")

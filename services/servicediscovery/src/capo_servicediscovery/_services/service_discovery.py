@@ -216,7 +216,7 @@ class ServiceDiscoveryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -317,7 +317,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHttpNamespace")
         )
         input_: capo_servicediscovery.types.create_http_namespace_request.CreateHttpNamespaceRequest = {
@@ -406,7 +406,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrivateDnsNamespace")
         )
         input_: capo_servicediscovery.types.create_private_dns_namespace_request.CreatePrivateDnsNamespaceRequest = {
@@ -496,7 +496,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePublicDnsNamespace")
         )
         input_: capo_servicediscovery.types.create_public_dns_namespace_request.CreatePublicDnsNamespaceRequest = {
@@ -601,7 +601,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_servicediscovery.types.create_service_request.CreateServiceRequest = {
@@ -689,7 +689,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNamespace")
         )
         input_: capo_servicediscovery.types.delete_namespace_request.DeleteNamespaceRequest = {
@@ -757,7 +757,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_servicediscovery.types.delete_service_request.DeleteServiceRequest = {
@@ -826,7 +826,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceAttributes")
         )
         input_: capo_servicediscovery.types.delete_service_attributes_request.DeleteServiceAttributesRequest = {
@@ -899,7 +899,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterInstance")
         )
         input_: capo_servicediscovery.types.deregister_instance_request.DeregisterInstanceRequest = {
@@ -991,7 +991,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DiscoverInstances")
         )
         input_: capo_servicediscovery.types.discover_instances_request.DiscoverInstancesRequest = {
@@ -1077,7 +1077,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DiscoverInstancesRevision")
         )
         input_: capo_servicediscovery.types.discover_instances_revision_request.DiscoverInstancesRevisionRequest = {
@@ -1150,7 +1150,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstance")
         )
         input_: capo_servicediscovery.types.get_instance_request.GetInstanceRequest = {
@@ -1229,7 +1229,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstancesHealthStatus")
         )
         input_: capo_servicediscovery.types.get_instances_health_status_request.GetInstancesHealthStatusRequest = {
@@ -1320,7 +1320,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNamespace")
         )
         input_: capo_servicediscovery.types.get_namespace_request.GetNamespaceRequest = {
@@ -1387,7 +1387,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperation")
         )
         input_: capo_servicediscovery.types.get_operation_request.GetOperationRequest = {
@@ -1452,7 +1452,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetService")
         )
         input_: capo_servicediscovery.types.get_service_request.GetServiceRequest = {
@@ -1519,7 +1519,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceAttributes")
         )
         input_: capo_servicediscovery.types.get_service_attributes_request.GetServiceAttributesRequest = {
@@ -1592,7 +1592,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_servicediscovery.types.list_instances_request.ListInstancesRequest = {
@@ -1694,7 +1694,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNamespaces")
         )
         input_: capo_servicediscovery.types.list_namespaces_request.ListNamespacesRequest = {}
@@ -1794,7 +1794,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOperations")
         )
         input_: capo_servicediscovery.types.list_operations_request.ListOperationsRequest = {}
@@ -1894,7 +1894,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_servicediscovery.types.list_services_request.ListServicesRequest = {}
@@ -1987,7 +1987,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_servicediscovery.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2065,7 +2065,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterInstance")
         )
         input_: capo_servicediscovery.types.register_instance_request.RegisterInstanceRequest = {
@@ -2136,7 +2136,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_servicediscovery.types.tag_resource_request.TagResourceRequest = {
@@ -2202,7 +2202,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_servicediscovery.types.untag_resource_request.UntagResourceRequest = {
@@ -2278,7 +2278,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHttpNamespace")
         )
         input_: capo_servicediscovery.types.update_http_namespace_request.UpdateHttpNamespaceRequest = {
@@ -2353,7 +2353,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInstanceCustomHealthStatus")
         )
         input_: capo_servicediscovery.types.update_instance_custom_health_status_request.UpdateInstanceCustomHealthStatusRequest = {
@@ -2430,7 +2430,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePrivateDnsNamespace")
         )
         input_: capo_servicediscovery.types.update_private_dns_namespace_request.UpdatePrivateDnsNamespaceRequest = {
@@ -2509,7 +2509,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePublicDnsNamespace")
         )
         input_: capo_servicediscovery.types.update_public_dns_namespace_request.UpdatePublicDnsNamespaceRequest = {
@@ -2583,7 +2583,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_servicediscovery.types.update_service_request.UpdateServiceRequest = {
@@ -2654,7 +2654,7 @@ class ServiceDiscoveryClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceAttributes")
         )
         input_: capo_servicediscovery.types.update_service_attributes_request.UpdateServiceAttributesRequest = {

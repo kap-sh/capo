@@ -18,7 +18,7 @@ class DataLakeSourceStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataLakeSourceStatus:
+def _deserialize_json(data: dict) -> DataLakeSourceStatus:
     out: DataLakeSourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         out["resource"] = data["resource"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> DataLakeSourceStatus:
         import capo_securitylake.types.source_collection_status
 
         out["status"] = (
-            capo_securitylake.types.source_collection_status.deserialize_json(
+            capo_securitylake.types.source_collection_status._deserialize_json(
                 data["status"]
             )
         )

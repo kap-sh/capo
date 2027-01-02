@@ -27,7 +27,7 @@ class JobStateTimeLimitAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStateTimeLimitAction) -> dict:
+def _serialize_json(value: JobStateTimeLimitAction) -> dict:
     out: dict = {}
     if "reason" in value:
         out["reason"] = value["reason"]
@@ -35,7 +35,7 @@ def serialize_json(value: JobStateTimeLimitAction) -> dict:
         import capo_batch.types.job_state_time_limit_actions_state
 
         out["state"] = (
-            capo_batch.types.job_state_time_limit_actions_state.serialize_json(
+            capo_batch.types.job_state_time_limit_actions_state._serialize_json(
                 value["state"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_json(value: JobStateTimeLimitAction) -> dict:
         import capo_batch.types.job_state_time_limit_actions_action
 
         out["action"] = (
-            capo_batch.types.job_state_time_limit_actions_action.serialize_json(
+            capo_batch.types.job_state_time_limit_actions_action._serialize_json(
                 value["action"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobStateTimeLimitAction:
+def _deserialize_json(data: dict) -> JobStateTimeLimitAction:
     out: JobStateTimeLimitAction = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> JobStateTimeLimitAction:
         import capo_batch.types.job_state_time_limit_actions_state
 
         out["state"] = (
-            capo_batch.types.job_state_time_limit_actions_state.deserialize_json(
+            capo_batch.types.job_state_time_limit_actions_state._deserialize_json(
                 data["state"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> JobStateTimeLimitAction:
         import capo_batch.types.job_state_time_limit_actions_action
 
         out["action"] = (
-            capo_batch.types.job_state_time_limit_actions_action.deserialize_json(
+            capo_batch.types.job_state_time_limit_actions_action._deserialize_json(
                 data["action"]
             )
         )

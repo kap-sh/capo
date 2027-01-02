@@ -14,25 +14,27 @@ class InfluxDBv3EnterpriseDeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseDeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: InfluxDBv3EnterpriseDeploymentConfiguration) -> dict:
     out: dict = {}
     import capo_timestream_influxdb.types.node_group_list
 
     out["nodeGroups"] = (
-        capo_timestream_influxdb.types.node_group_list.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.node_group_list._serialize_aws_json_1_0(
             value["node_groups"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseDeploymentConfiguration:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> InfluxDBv3EnterpriseDeploymentConfiguration:
     out: InfluxDBv3EnterpriseDeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("nodeGroups") is not None:
         import capo_timestream_influxdb.types.node_group_list
 
         out["node_groups"] = (
-            capo_timestream_influxdb.types.node_group_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.node_group_list._deserialize_aws_json_1_0(
                 data["nodeGroups"]
             )
         )

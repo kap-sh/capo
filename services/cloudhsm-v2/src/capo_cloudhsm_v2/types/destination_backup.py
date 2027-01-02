@@ -23,13 +23,13 @@ class DestinationBackup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DestinationBackup:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationBackup:
     out: DestinationBackup = {}  # type: ignore[typeddict-item]
     if data.get("CreateTimestamp") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
         out["create_timestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateTimestamp"]
             )
         )
@@ -43,12 +43,12 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationBackup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DestinationBackup:
+def _deserialize_cbor(data: dict) -> DestinationBackup:
     out: DestinationBackup = {}  # type: ignore[typeddict-item]
     if data.get("CreateTimestamp") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
-        out["create_timestamp"] = capo_cloudhsm_v2.types.timestamp.deserialize_cbor(
+        out["create_timestamp"] = capo_cloudhsm_v2.types.timestamp._deserialize_cbor(
             data["CreateTimestamp"]
         )
     if data.get("SourceRegion") is not None:

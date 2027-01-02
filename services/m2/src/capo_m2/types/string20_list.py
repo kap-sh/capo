@@ -9,5 +9,5 @@ String20List: TypeAlias = list["capo_m2.types.string20.String20"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: String20List) -> list:
+def _serialize_json(value: String20List) -> list:
     return list(value)

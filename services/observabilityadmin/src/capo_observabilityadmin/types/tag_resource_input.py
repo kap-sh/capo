@@ -17,12 +17,12 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceInput) -> dict:
+def _serialize_json(value: TagResourceInput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     import capo_observabilityadmin.types.tag_map_input
 
-    out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+    out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
         value["tags"]
     )
     return out

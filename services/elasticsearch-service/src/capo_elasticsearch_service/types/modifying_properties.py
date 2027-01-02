@@ -23,7 +23,7 @@ class ModifyingProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModifyingProperties:
+def _deserialize_json(data: dict) -> ModifyingProperties:
     out: ModifyingProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ModifyingProperties:
         import capo_elasticsearch_service.types.property_value_type
 
         out["value_type"] = (
-            capo_elasticsearch_service.types.property_value_type.deserialize_json(
+            capo_elasticsearch_service.types.property_value_type._deserialize_json(
                 data["ValueType"]
             )
         )

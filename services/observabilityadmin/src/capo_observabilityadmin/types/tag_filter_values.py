@@ -11,9 +11,9 @@ TagFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilterValues) -> list:
+def _serialize_json(value: TagFilterValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TagFilterValues:
+def _deserialize_json(data: list) -> TagFilterValues:
     return [item for item in data if item is not None]

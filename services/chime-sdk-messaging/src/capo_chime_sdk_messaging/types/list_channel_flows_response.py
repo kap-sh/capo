@@ -19,13 +19,13 @@ class ListChannelFlowsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelFlowsResponse:
+def _deserialize_json(data: dict) -> ListChannelFlowsResponse:
     out: ListChannelFlowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelFlows") is not None:
         import capo_chime_sdk_messaging.types.channel_flow_summary_list
 
         out["channel_flows"] = (
-            capo_chime_sdk_messaging.types.channel_flow_summary_list.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_flow_summary_list._deserialize_json(
                 data["ChannelFlows"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListChannelFlowsResponse:
     return out
 
 
-def redact_sensitive(value: ListChannelFlowsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelFlowsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_flows" in value:
         import capo_chime_sdk_messaging.types.channel_flow_summary_list
 
         out["channel_flows"] = (
-            capo_chime_sdk_messaging.types.channel_flow_summary_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_flow_summary_list._redact_sensitive(
                 value["channel_flows"]
             )
         )

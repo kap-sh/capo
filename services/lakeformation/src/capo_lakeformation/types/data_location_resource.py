@@ -19,7 +19,7 @@ class DataLocationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLocationResource) -> dict:
+def _serialize_json(value: DataLocationResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: DataLocationResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataLocationResource:
+def _deserialize_json(data: dict) -> DataLocationResource:
     out: DataLocationResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]

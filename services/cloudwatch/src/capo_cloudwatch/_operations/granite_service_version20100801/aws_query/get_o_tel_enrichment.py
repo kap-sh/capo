@@ -43,7 +43,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetOTelEnrichmentResult")
     out: capo_cloudwatch.types.get_o_tel_enrichment_output.GetOTelEnrichmentOutput = (
-        capo_cloudwatch.types.get_o_tel_enrichment_output.deserialize_query(
+        capo_cloudwatch.types.get_o_tel_enrichment_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetOTelEnrichmentResult")
     out: capo_cloudwatch.types.get_o_tel_enrichment_output.GetOTelEnrichmentOutput = (
-        capo_cloudwatch.types.get_o_tel_enrichment_output.deserialize_query(
+        capo_cloudwatch.types.get_o_tel_enrichment_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetOTelEnrichment"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.get_o_tel_enrichment_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.get_o_tel_enrichment_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

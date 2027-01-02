@@ -19,7 +19,7 @@ ManifestPayload: TypeAlias = ManifestPayloadPayloadDataMember | UnknownUnionMemb
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManifestPayload) -> dict:
+def _serialize_json(value: ManifestPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ManifestPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ManifestPayload) -> dict:
         raise SerializationError("ManifestPayload: no variant present")
 
 
-def deserialize_json(data: dict) -> ManifestPayload:
+def _deserialize_json(data: dict) -> ManifestPayload:
     if data.get("PayloadData") is not None:
         return {"PayloadData": data["PayloadData"]}
     else:

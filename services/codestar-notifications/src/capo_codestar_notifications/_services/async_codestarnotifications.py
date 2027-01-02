@@ -164,7 +164,7 @@ class AsynccodestarnotificationsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -260,11 +260,11 @@ class AsynccodestarnotificationsClient:
         ) -> dict[str, Any]:
             import capo_codestar_notifications.types.create_notification_rule_request
 
-            return capo_codestar_notifications.types.create_notification_rule_request.redact_sensitive(
+            return capo_codestar_notifications.types.create_notification_rule_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateNotificationRule", redact_input=_redact_input),
         )
@@ -324,7 +324,7 @@ class AsynccodestarnotificationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotificationRule")
         )
         input_: capo_codestar_notifications.types.delete_notification_rule_request.DeleteNotificationRuleRequest = {
@@ -379,11 +379,11 @@ class AsynccodestarnotificationsClient:
         ) -> dict[str, Any]:
             import capo_codestar_notifications.types.delete_target_request
 
-            return capo_codestar_notifications.types.delete_target_request.redact_sensitive(
+            return capo_codestar_notifications.types.delete_target_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTarget", redact_input=_redact_input),
         )
@@ -438,11 +438,11 @@ class AsynccodestarnotificationsClient:
         ) -> dict[str, Any]:
             import capo_codestar_notifications.types.describe_notification_rule_result
 
-            return capo_codestar_notifications.types.describe_notification_rule_result.redact_sensitive(
+            return capo_codestar_notifications.types.describe_notification_rule_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeNotificationRule", redact_output=_redact_output),
         )
@@ -502,7 +502,7 @@ class AsynccodestarnotificationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventTypes")
         )
         input_: capo_codestar_notifications.types.list_event_types_request.ListEventTypesRequest = {}
@@ -593,7 +593,7 @@ class AsynccodestarnotificationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotificationRules")
         )
         input_: capo_codestar_notifications.types.list_notification_rules_request.ListNotificationRulesRequest = {}
@@ -674,7 +674,7 @@ class AsynccodestarnotificationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codestar_notifications.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -737,12 +737,12 @@ class AsynccodestarnotificationsClient:
             import capo_codestar_notifications.types.list_targets_result
 
             return (
-                capo_codestar_notifications.types.list_targets_result.redact_sensitive(
+                capo_codestar_notifications.types.list_targets_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTargets", redact_output=_redact_output),
         )
@@ -837,11 +837,13 @@ class AsynccodestarnotificationsClient:
         ) -> dict[str, Any]:
             import capo_codestar_notifications.types.subscribe_request
 
-            return capo_codestar_notifications.types.subscribe_request.redact_sensitive(
-                input_
+            return (
+                capo_codestar_notifications.types.subscribe_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Subscribe", redact_input=_redact_input)
         )
         input_: capo_codestar_notifications.types.subscribe_request.SubscribeRequest = {
@@ -895,7 +897,7 @@ class AsynccodestarnotificationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codestar_notifications.types.tag_resource_request.TagResourceRequest = {
@@ -950,12 +952,12 @@ class AsynccodestarnotificationsClient:
             import capo_codestar_notifications.types.unsubscribe_request
 
             return (
-                capo_codestar_notifications.types.unsubscribe_request.redact_sensitive(
+                capo_codestar_notifications.types.unsubscribe_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("Unsubscribe", redact_input=_redact_input),
         )
@@ -1008,7 +1010,7 @@ class AsynccodestarnotificationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codestar_notifications.types.untag_resource_request.UntagResourceRequest = {
@@ -1080,11 +1082,11 @@ class AsynccodestarnotificationsClient:
         ) -> dict[str, Any]:
             import capo_codestar_notifications.types.update_notification_rule_request
 
-            return capo_codestar_notifications.types.update_notification_rule_request.redact_sensitive(
+            return capo_codestar_notifications.types.update_notification_rule_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateNotificationRule", redact_input=_redact_input),
         )

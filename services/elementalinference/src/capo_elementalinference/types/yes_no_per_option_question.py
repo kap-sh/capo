@@ -20,21 +20,21 @@ class YesNoPerOptionQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: YesNoPerOptionQuestion) -> dict:
+def _serialize_json(value: YesNoPerOptionQuestion) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["question"] = value["question"]
     import capo_elementalinference.types.yes_no_per_option_option_list
 
     out["options"] = (
-        capo_elementalinference.types.yes_no_per_option_option_list.serialize_json(
+        capo_elementalinference.types.yes_no_per_option_option_list._serialize_json(
             value["options"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> YesNoPerOptionQuestion:
+def _deserialize_json(data: dict) -> YesNoPerOptionQuestion:
     out: YesNoPerOptionQuestion = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> YesNoPerOptionQuestion:
         import capo_elementalinference.types.yes_no_per_option_option_list
 
         out["options"] = (
-            capo_elementalinference.types.yes_no_per_option_option_list.deserialize_json(
+            capo_elementalinference.types.yes_no_per_option_option_list._deserialize_json(
                 data["options"]
             )
         )

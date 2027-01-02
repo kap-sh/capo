@@ -7,9 +7,9 @@ InventoryNotificationChannel: TypeAlias = Literal["SNS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryNotificationChannel) -> str:
+def _serialize_aws_json_1_1(value: InventoryNotificationChannel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InventoryNotificationChannel:
+def _deserialize_aws_json_1_1(data: str) -> InventoryNotificationChannel:
     return cast(InventoryNotificationChannel, data)

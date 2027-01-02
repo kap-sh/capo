@@ -18,13 +18,13 @@ class DescribeQueryDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeQueryDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeQueryDefinitionsResponse:
     out: DescribeQueryDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryDefinitions") is not None:
         import capo_cloudwatch_logs.types.query_definition_list
 
         out["query_definitions"] = (
-            capo_cloudwatch_logs.types.query_definition_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_definition_list._deserialize_aws_json_1_1(
                 data["queryDefinitions"]
             )
         )

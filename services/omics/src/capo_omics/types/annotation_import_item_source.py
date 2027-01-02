@@ -14,7 +14,7 @@ class AnnotationImportItemSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnnotationImportItemSource) -> dict:
+def _serialize_json(value: AnnotationImportItemSource) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     return out

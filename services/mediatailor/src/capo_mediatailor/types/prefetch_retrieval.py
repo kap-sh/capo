@@ -36,32 +36,32 @@ class PrefetchRetrieval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrefetchRetrieval) -> dict:
+def _serialize_json(value: PrefetchRetrieval) -> dict:
     out: dict = {}
     if "dynamic_variables" in value:
         import capo_mediatailor.types.__map_of__string
 
         out["DynamicVariables"] = (
-            capo_mediatailor.types.__map_of__string.serialize_json(
+            capo_mediatailor.types.__map_of__string._serialize_json(
                 value["dynamic_variables"]
             )
         )
     import capo_mediatailor.types.__timestamp_unix
 
-    out["EndTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
+    out["EndTime"] = capo_mediatailor.types.__timestamp_unix._serialize_json(
         value["end_time"]
     )
     if "start_time" in value:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["StartTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
+        out["StartTime"] = capo_mediatailor.types.__timestamp_unix._serialize_json(
             value["start_time"]
         )
     if "traffic_shaping_type" in value:
         import capo_mediatailor.types.traffic_shaping_type
 
         out["TrafficShapingType"] = (
-            capo_mediatailor.types.traffic_shaping_type.serialize_json(
+            capo_mediatailor.types.traffic_shaping_type._serialize_json(
                 value["traffic_shaping_type"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: PrefetchRetrieval) -> dict:
         import capo_mediatailor.types.traffic_shaping_retrieval_window
 
         out["TrafficShapingRetrievalWindow"] = (
-            capo_mediatailor.types.traffic_shaping_retrieval_window.serialize_json(
+            capo_mediatailor.types.traffic_shaping_retrieval_window._serialize_json(
                 value["traffic_shaping_retrieval_window"]
             )
         )
@@ -77,27 +77,27 @@ def serialize_json(value: PrefetchRetrieval) -> dict:
         import capo_mediatailor.types.traffic_shaping_tps_configuration
 
         out["TrafficShapingTpsConfiguration"] = (
-            capo_mediatailor.types.traffic_shaping_tps_configuration.serialize_json(
+            capo_mediatailor.types.traffic_shaping_tps_configuration._serialize_json(
                 value["traffic_shaping_tps_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrefetchRetrieval:
+def _deserialize_json(data: dict) -> PrefetchRetrieval:
     out: PrefetchRetrieval = {}  # type: ignore[typeddict-item]
     if data.get("DynamicVariables") is not None:
         import capo_mediatailor.types.__map_of__string
 
         out["dynamic_variables"] = (
-            capo_mediatailor.types.__map_of__string.deserialize_json(
+            capo_mediatailor.types.__map_of__string._deserialize_json(
                 data["DynamicVariables"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["end_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
+        out["end_time"] = capo_mediatailor.types.__timestamp_unix._deserialize_json(
             data["EndTime"]
         )
     else:
@@ -107,14 +107,14 @@ def deserialize_json(data: dict) -> PrefetchRetrieval:
     if data.get("StartTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["start_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
+        out["start_time"] = capo_mediatailor.types.__timestamp_unix._deserialize_json(
             data["StartTime"]
         )
     if data.get("TrafficShapingType") is not None:
         import capo_mediatailor.types.traffic_shaping_type
 
         out["traffic_shaping_type"] = (
-            capo_mediatailor.types.traffic_shaping_type.deserialize_json(
+            capo_mediatailor.types.traffic_shaping_type._deserialize_json(
                 data["TrafficShapingType"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> PrefetchRetrieval:
         import capo_mediatailor.types.traffic_shaping_retrieval_window
 
         out["traffic_shaping_retrieval_window"] = (
-            capo_mediatailor.types.traffic_shaping_retrieval_window.deserialize_json(
+            capo_mediatailor.types.traffic_shaping_retrieval_window._deserialize_json(
                 data["TrafficShapingRetrievalWindow"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> PrefetchRetrieval:
         import capo_mediatailor.types.traffic_shaping_tps_configuration
 
         out["traffic_shaping_tps_configuration"] = (
-            capo_mediatailor.types.traffic_shaping_tps_configuration.deserialize_json(
+            capo_mediatailor.types.traffic_shaping_tps_configuration._deserialize_json(
                 data["TrafficShapingTpsConfiguration"]
             )
         )

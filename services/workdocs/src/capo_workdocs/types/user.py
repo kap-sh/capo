@@ -62,7 +62,7 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> User:
+def _deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -83,41 +83,45 @@ def deserialize_json(data: dict) -> User:
     if data.get("Status") is not None:
         import capo_workdocs.types.user_status_type
 
-        out["status"] = capo_workdocs.types.user_status_type.deserialize_json(
+        out["status"] = capo_workdocs.types.user_status_type._deserialize_json(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_workdocs.types.user_type
 
-        out["type"] = capo_workdocs.types.user_type.deserialize_json(data["Type"])
+        out["type"] = capo_workdocs.types.user_type._deserialize_json(data["Type"])
     if data.get("CreatedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["created_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
+        out["created_timestamp"] = capo_workdocs.types.timestamp_type._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("ModifiedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["modified_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
-            data["ModifiedTimestamp"]
+        out["modified_timestamp"] = (
+            capo_workdocs.types.timestamp_type._deserialize_json(
+                data["ModifiedTimestamp"]
+            )
         )
     if data.get("TimeZoneId") is not None:
         out["time_zone_id"] = data["TimeZoneId"]
     if data.get("Locale") is not None:
         import capo_workdocs.types.locale_type
 
-        out["locale"] = capo_workdocs.types.locale_type.deserialize_json(data["Locale"])
+        out["locale"] = capo_workdocs.types.locale_type._deserialize_json(
+            data["Locale"]
+        )
     if data.get("Storage") is not None:
         import capo_workdocs.types.user_storage_metadata
 
-        out["storage"] = capo_workdocs.types.user_storage_metadata.deserialize_json(
+        out["storage"] = capo_workdocs.types.user_storage_metadata._deserialize_json(
             data["Storage"]
         )
     return out
 
 
-def redact_sensitive(value: User) -> dict[str, Any]:
+def _redact_sensitive(value: User) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

@@ -13,20 +13,20 @@ ServerlessV2PlatformVersionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessV2PlatformVersionList:
+def _deserialize_query(el: Element) -> ServerlessV2PlatformVersionList:
     import capo_neptune.types.serverless_v2_platform_version_info
 
     out: ServerlessV2PlatformVersionList = []
     for child in el.findall("member"):
         out.append(
-            capo_neptune.types.serverless_v2_platform_version_info.deserialize_query(
+            capo_neptune.types.serverless_v2_platform_version_info._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ServerlessV2PlatformVersionList:
     import capo_neptune.types.serverless_v2_platform_version_info
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: ServerlessV2PlatformVersionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_neptune.types.serverless_v2_platform_version_info.deserialize_query(
+            capo_neptune.types.serverless_v2_platform_version_info._deserialize_query(
                 child
             )
         )

@@ -16,9 +16,11 @@ class CompletedMultipartUpload(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CompletedMultipartUpload, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CompletedMultipartUpload, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "parts" in value:
         import capo_s3.types.completed_part_list
 
-        capo_s3.types.completed_part_list.serialize_xml_flat(value["parts"], el, "Part")
+        capo_s3.types.completed_part_list._serialize_xml_flat(
+            value["parts"], el, "Part"
+        )

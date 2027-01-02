@@ -22,12 +22,12 @@ class ZkaDecryptAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZkaDecryptAttributes) -> dict:
+def _serialize_json(value: ZkaDecryptAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.zka_encryption_mode
 
     out["Mode"] = (
-        capo_payment_cryptography_data.types.zka_encryption_mode.serialize_json(
+        capo_payment_cryptography_data.types.zka_encryption_mode._serialize_json(
             value["mode"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: ZkaDecryptAttributes) -> dict:
     return out
 
 
-def redact_sensitive(value: ZkaDecryptAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: ZkaDecryptAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_value" in value:
         out["random_value"] = "*** Sensitive Data Redacted ***"

@@ -34,7 +34,7 @@ class ComputeCapacityStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComputeCapacityStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeCapacityStatus:
     out: ComputeCapacityStatus = {}  # type: ignore[typeddict-item]
     if data.get("Desired") is not None:
         out["desired"] = data["Desired"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeCapacityStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ComputeCapacityStatus:
+def _deserialize_cbor(data: dict) -> ComputeCapacityStatus:
     out: ComputeCapacityStatus = {}  # type: ignore[typeddict-item]
     if data.get("Desired") is not None:
         out["desired"] = data["Desired"]

@@ -19,13 +19,13 @@ class AssetBundleImportSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportSource) -> dict:
+def _serialize_json(value: AssetBundleImportSource) -> dict:
     out: dict = {}
     if "body" in value:
         import capo_quicksight.types.asset_bundle_import_body_blob
 
         out["Body"] = (
-            capo_quicksight.types.asset_bundle_import_body_blob.serialize_json(
+            capo_quicksight.types.asset_bundle_import_body_blob._serialize_json(
                 value["body"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: AssetBundleImportSource) -> dict:
     return out
 
 
-def redact_sensitive(value: AssetBundleImportSource) -> dict[str, Any]:
+def _redact_sensitive(value: AssetBundleImportSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

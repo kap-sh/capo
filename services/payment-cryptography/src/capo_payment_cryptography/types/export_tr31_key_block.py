@@ -21,27 +21,27 @@ class ExportTr31KeyBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportTr31KeyBlock) -> dict:
+def _serialize_aws_json_1_0(value: ExportTr31KeyBlock) -> dict:
     out: dict = {}
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     if "key_block_headers" in value:
         import capo_payment_cryptography.types.key_block_headers
 
         out["KeyBlockHeaders"] = (
-            capo_payment_cryptography.types.key_block_headers.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_block_headers._serialize_aws_json_1_0(
                 value["key_block_headers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExportTr31KeyBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ExportTr31KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_block_headers" in value:
         import capo_payment_cryptography.types.key_block_headers
 
         out["key_block_headers"] = (
-            capo_payment_cryptography.types.key_block_headers.redact_sensitive(
+            capo_payment_cryptography.types.key_block_headers._redact_sensitive(
                 value["key_block_headers"]
             )
         )

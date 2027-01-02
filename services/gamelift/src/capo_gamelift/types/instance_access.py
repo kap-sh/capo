@@ -30,7 +30,7 @@ class InstanceAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
     out: InstanceAccess = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
         import capo_gamelift.types.operating_system
 
         out["operating_system"] = (
-            capo_gamelift.types.operating_system.deserialize_aws_json_1_1(
+            capo_gamelift.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
         import capo_gamelift.types.instance_credentials
 
         out["credentials"] = (
-            capo_gamelift.types.instance_credentials.deserialize_aws_json_1_1(
+            capo_gamelift.types.instance_credentials._deserialize_aws_json_1_1(
                 data["Credentials"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InstanceAccess:
+def _deserialize_cbor(data: dict) -> InstanceAccess:
     out: InstanceAccess = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -69,19 +69,21 @@ def deserialize_cbor(data: dict) -> InstanceAccess:
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.operating_system
 
-        out["operating_system"] = capo_gamelift.types.operating_system.deserialize_cbor(
-            data["OperatingSystem"]
+        out["operating_system"] = (
+            capo_gamelift.types.operating_system._deserialize_cbor(
+                data["OperatingSystem"]
+            )
         )
     if data.get("Credentials") is not None:
         import capo_gamelift.types.instance_credentials
 
-        out["credentials"] = capo_gamelift.types.instance_credentials.deserialize_cbor(
+        out["credentials"] = capo_gamelift.types.instance_credentials._deserialize_cbor(
             data["Credentials"]
         )
     return out
 
 
-def redact_sensitive(value: InstanceAccess) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceAccess) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"

@@ -30,7 +30,7 @@ class AmiDistributionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiDistributionConfiguration) -> dict:
+def _serialize_json(value: AmiDistributionConfiguration) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -39,13 +39,13 @@ def serialize_json(value: AmiDistributionConfiguration) -> dict:
     if "target_account_ids" in value:
         import capo_imagebuilder.types.account_list
 
-        out["targetAccountIds"] = capo_imagebuilder.types.account_list.serialize_json(
+        out["targetAccountIds"] = capo_imagebuilder.types.account_list._serialize_json(
             value["target_account_ids"]
         )
     if "ami_tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["amiTags"] = capo_imagebuilder.types.tag_map.serialize_json(
+        out["amiTags"] = capo_imagebuilder.types.tag_map._serialize_json(
             value["ami_tags"]
         )
     if "kms_key_id" in value:
@@ -54,14 +54,14 @@ def serialize_json(value: AmiDistributionConfiguration) -> dict:
         import capo_imagebuilder.types.launch_permission_configuration
 
         out["launchPermission"] = (
-            capo_imagebuilder.types.launch_permission_configuration.serialize_json(
+            capo_imagebuilder.types.launch_permission_configuration._serialize_json(
                 value["launch_permission"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AmiDistributionConfiguration:
+def _deserialize_json(data: dict) -> AmiDistributionConfiguration:
     out: AmiDistributionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> AmiDistributionConfiguration:
         import capo_imagebuilder.types.account_list
 
         out["target_account_ids"] = (
-            capo_imagebuilder.types.account_list.deserialize_json(
+            capo_imagebuilder.types.account_list._deserialize_json(
                 data["targetAccountIds"]
             )
         )
     if data.get("amiTags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["ami_tags"] = capo_imagebuilder.types.tag_map.deserialize_json(
+        out["ami_tags"] = capo_imagebuilder.types.tag_map._deserialize_json(
             data["amiTags"]
         )
     if data.get("kmsKeyId") is not None:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> AmiDistributionConfiguration:
         import capo_imagebuilder.types.launch_permission_configuration
 
         out["launch_permission"] = (
-            capo_imagebuilder.types.launch_permission_configuration.deserialize_json(
+            capo_imagebuilder.types.launch_permission_configuration._deserialize_json(
                 data["launchPermission"]
             )
         )

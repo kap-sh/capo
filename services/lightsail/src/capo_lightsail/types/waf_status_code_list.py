@@ -9,9 +9,9 @@ WafStatusCodeList: TypeAlias = list["capo_lightsail.types.integer.integer"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafStatusCodeList) -> list:
+def _serialize_aws_json_1_1(value: WafStatusCodeList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> WafStatusCodeList:
+def _deserialize_aws_json_1_1(data: list) -> WafStatusCodeList:
     return [item for item in data if item is not None]

@@ -25,7 +25,7 @@ class LaunchPathSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LaunchPathSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LaunchPathSummary:
     out: LaunchPathSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> LaunchPathSummary:
         import capo_service_catalog.types.constraint_summaries
 
         out["constraint_summaries"] = (
-            capo_service_catalog.types.constraint_summaries.deserialize_aws_json_1_1(
+            capo_service_catalog.types.constraint_summaries._deserialize_aws_json_1_1(
                 data["ConstraintSummaries"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_service_catalog.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("Name") is not None:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> LaunchPathSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LaunchPathSummary:
+def _deserialize_cbor(data: dict) -> LaunchPathSummary:
     out: LaunchPathSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -57,14 +57,14 @@ def deserialize_cbor(data: dict) -> LaunchPathSummary:
         import capo_service_catalog.types.constraint_summaries
 
         out["constraint_summaries"] = (
-            capo_service_catalog.types.constraint_summaries.deserialize_cbor(
+            capo_service_catalog.types.constraint_summaries._deserialize_cbor(
                 data["ConstraintSummaries"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_service_catalog.types.tags._deserialize_cbor(data["Tags"])
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     return out

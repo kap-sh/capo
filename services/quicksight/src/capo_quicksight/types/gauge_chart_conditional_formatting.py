@@ -16,39 +16,39 @@ class GaugeChartConditionalFormatting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GaugeChartConditionalFormatting) -> dict:
+def _serialize_json(value: GaugeChartConditionalFormatting) -> dict:
     out: dict = {}
     if "conditional_formatting_options" in value:
         import capo_quicksight.types.gauge_chart_conditional_formatting_option_list
 
         out["ConditionalFormattingOptions"] = (
-            capo_quicksight.types.gauge_chart_conditional_formatting_option_list.serialize_json(
+            capo_quicksight.types.gauge_chart_conditional_formatting_option_list._serialize_json(
                 value["conditional_formatting_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GaugeChartConditionalFormatting:
+def _deserialize_json(data: dict) -> GaugeChartConditionalFormatting:
     out: GaugeChartConditionalFormatting = {}  # type: ignore[typeddict-item]
     if data.get("ConditionalFormattingOptions") is not None:
         import capo_quicksight.types.gauge_chart_conditional_formatting_option_list
 
         out["conditional_formatting_options"] = (
-            capo_quicksight.types.gauge_chart_conditional_formatting_option_list.deserialize_json(
+            capo_quicksight.types.gauge_chart_conditional_formatting_option_list._deserialize_json(
                 data["ConditionalFormattingOptions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GaugeChartConditionalFormatting) -> dict[str, Any]:
+def _redact_sensitive(value: GaugeChartConditionalFormatting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conditional_formatting_options" in value:
         import capo_quicksight.types.gauge_chart_conditional_formatting_option_list
 
         out["conditional_formatting_options"] = (
-            capo_quicksight.types.gauge_chart_conditional_formatting_option_list.redact_sensitive(
+            capo_quicksight.types.gauge_chart_conditional_formatting_option_list._redact_sensitive(
                 value["conditional_formatting_options"]
             )
         )

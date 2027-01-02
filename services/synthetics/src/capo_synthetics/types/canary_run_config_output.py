@@ -29,7 +29,7 @@ class CanaryRunConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CanaryRunConfigOutput:
+def _deserialize_json(data: dict) -> CanaryRunConfigOutput:
     out: CanaryRunConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("TimeoutInSeconds") is not None:
         out["timeout_in_seconds"] = data["TimeoutInSeconds"]

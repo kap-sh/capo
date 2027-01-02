@@ -169,7 +169,7 @@ class AsyncWorkspacesInstancesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncWorkspacesInstancesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -258,7 +258,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateVolume")
         )
         input_: capo_workspaces_instances.types.associate_volume_request.AssociateVolumeRequest = {
@@ -363,12 +363,12 @@ class AsyncWorkspacesInstancesClient:
             import capo_workspaces_instances.types.create_volume_request
 
             return (
-                capo_workspaces_instances.types.create_volume_request.redact_sensitive(
+                capo_workspaces_instances.types.create_volume_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVolume", redact_input=_redact_input),
         )
@@ -466,11 +466,11 @@ class AsyncWorkspacesInstancesClient:
         ) -> dict[str, Any]:
             import capo_workspaces_instances.types.create_workspace_instance_request
 
-            return capo_workspaces_instances.types.create_workspace_instance_request.redact_sensitive(
+            return capo_workspaces_instances.types.create_workspace_instance_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWorkspaceInstance", redact_input=_redact_input),
         )
@@ -541,7 +541,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVolume")
         )
         input_: capo_workspaces_instances.types.delete_volume_request.DeleteVolumeRequest = {
@@ -604,7 +604,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceInstance")
         )
         input_: capo_workspaces_instances.types.delete_workspace_instance_request.DeleteWorkspaceInstanceRequest = {
@@ -677,7 +677,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateVolume")
         )
         input_: capo_workspaces_instances.types.disassociate_volume_request.DisassociateVolumeRequest = {
@@ -744,7 +744,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkspaceInstance")
         )
         input_: capo_workspaces_instances.types.get_workspace_instance_request.GetWorkspaceInstanceRequest = {
@@ -820,7 +820,7 @@ class AsyncWorkspacesInstancesClient:
         ) -> dict[str, Any]:
             import capo_workspaces_instances.types.list_instance_types_request
 
-            return capo_workspaces_instances.types.list_instance_types_request.redact_sensitive(
+            return capo_workspaces_instances.types.list_instance_types_request._redact_sensitive(
                 input_
             )
 
@@ -829,11 +829,11 @@ class AsyncWorkspacesInstancesClient:
         ) -> dict[str, Any]:
             import capo_workspaces_instances.types.list_instance_types_response
 
-            return capo_workspaces_instances.types.list_instance_types_response.redact_sensitive(
+            return capo_workspaces_instances.types.list_instance_types_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListInstanceTypes",
@@ -945,7 +945,7 @@ class AsyncWorkspacesInstancesClient:
             import capo_workspaces_instances.types.list_regions_request
 
             return (
-                capo_workspaces_instances.types.list_regions_request.redact_sensitive(
+                capo_workspaces_instances.types.list_regions_request._redact_sensitive(
                     input_
                 )
             )
@@ -956,12 +956,12 @@ class AsyncWorkspacesInstancesClient:
             import capo_workspaces_instances.types.list_regions_response
 
             return (
-                capo_workspaces_instances.types.list_regions_response.redact_sensitive(
+                capo_workspaces_instances.types.list_regions_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListRegions", redact_input=_redact_input, redact_output=_redact_output
@@ -1054,7 +1054,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_workspaces_instances.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1130,7 +1130,7 @@ class AsyncWorkspacesInstancesClient:
         ) -> dict[str, Any]:
             import capo_workspaces_instances.types.list_workspace_instances_request
 
-            return capo_workspaces_instances.types.list_workspace_instances_request.redact_sensitive(
+            return capo_workspaces_instances.types.list_workspace_instances_request._redact_sensitive(
                 input_
             )
 
@@ -1139,11 +1139,11 @@ class AsyncWorkspacesInstancesClient:
         ) -> dict[str, Any]:
             import capo_workspaces_instances.types.list_workspace_instances_response
 
-            return capo_workspaces_instances.types.list_workspace_instances_response.redact_sensitive(
+            return capo_workspaces_instances.types.list_workspace_instances_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListWorkspaceInstances",
@@ -1273,12 +1273,12 @@ class AsyncWorkspacesInstancesClient:
             import capo_workspaces_instances.types.modify_volume_request
 
             return (
-                capo_workspaces_instances.types.modify_volume_request.redact_sensitive(
+                capo_workspaces_instances.types.modify_volume_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyVolume", redact_input=_redact_input),
         )
@@ -1354,7 +1354,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_workspaces_instances.types.tag_resource_request.TagResourceRequest = {
@@ -1421,7 +1421,7 @@ class AsyncWorkspacesInstancesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_workspaces_instances.types.untag_resource_request.UntagResourceRequest = {

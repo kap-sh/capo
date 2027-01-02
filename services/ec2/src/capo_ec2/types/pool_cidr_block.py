@@ -16,7 +16,7 @@ class PoolCidrBlock(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PoolCidrBlock:
+def _deserialize_ec2_query(el: Element) -> PoolCidrBlock:
     out: PoolCidrBlock = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("poolCidrBlock")
     if child_cidr is not None:

@@ -26,12 +26,12 @@ class ReplicationRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationRule) -> dict:
+def _serialize_aws_json_1_1(value: ReplicationRule) -> dict:
     out: dict = {}
     import capo_ecr.types.replication_destination_list
 
     out["destinations"] = (
-        capo_ecr.types.replication_destination_list.serialize_aws_json_1_1(
+        capo_ecr.types.replication_destination_list._serialize_aws_json_1_1(
             value["destinations"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ReplicationRule) -> dict:
         import capo_ecr.types.repository_filter_list
 
         out["repositoryFilters"] = (
-            capo_ecr.types.repository_filter_list.serialize_aws_json_1_1(
+            capo_ecr.types.repository_filter_list._serialize_aws_json_1_1(
                 value["repository_filters"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_aws_json_1_1(value: ReplicationRule) -> dict:
         import capo_ecr.types.delete_replication
 
         out["deleteReplication"] = (
-            capo_ecr.types.delete_replication.serialize_aws_json_1_1(
+            capo_ecr.types.delete_replication._serialize_aws_json_1_1(
                 value["delete_replication"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReplicationRule:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationRule:
     out: ReplicationRule = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:
         import capo_ecr.types.replication_destination_list
 
         out["destinations"] = (
-            capo_ecr.types.replication_destination_list.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_destination_list._deserialize_aws_json_1_1(
                 data["destinations"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationRule:
         import capo_ecr.types.repository_filter_list
 
         out["repository_filters"] = (
-            capo_ecr.types.repository_filter_list.deserialize_aws_json_1_1(
+            capo_ecr.types.repository_filter_list._deserialize_aws_json_1_1(
                 data["repositoryFilters"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationRule:
         import capo_ecr.types.delete_replication
 
         out["delete_replication"] = (
-            capo_ecr.types.delete_replication.deserialize_aws_json_1_1(
+            capo_ecr.types.delete_replication._deserialize_aws_json_1_1(
                 data["deleteReplication"]
             )
         )

@@ -19,7 +19,7 @@ class DescribeMetadataModelExportsToTargetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeMetadataModelExportsToTargetResponse:
     out: DescribeMetadataModelExportsToTargetResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_database_migration_service.types.schema_conversion_request_list
 
         out["requests"] = (
-            capo_database_migration_service.types.schema_conversion_request_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.schema_conversion_request_list._deserialize_aws_json_1_1(
                 data["Requests"]
             )
         )

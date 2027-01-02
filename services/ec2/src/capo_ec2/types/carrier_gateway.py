@@ -30,7 +30,7 @@ class CarrierGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CarrierGateway:
+def _deserialize_ec2_query(el: Element) -> CarrierGateway:
     out: CarrierGateway = {}  # type: ignore[typeddict-item]
     child_carrier_gateway_id = el.find("carrierGatewayId")
     if child_carrier_gateway_id is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> CarrierGateway:
     if child_state is not None:
         import capo_ec2.types.carrier_gateway_state
 
-        out["state"] = capo_ec2.types.carrier_gateway_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.carrier_gateway_state._deserialize_ec2_query(
             child_state
         )
     child_owner_id = el.find("ownerId")
@@ -52,5 +52,5 @@ def deserialize_ec2_query(el: Element) -> CarrierGateway:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

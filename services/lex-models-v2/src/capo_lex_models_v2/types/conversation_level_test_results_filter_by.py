@@ -16,13 +16,13 @@ class ConversationLevelTestResultsFilterBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLevelTestResultsFilterBy) -> dict:
+def _serialize_json(value: ConversationLevelTestResultsFilterBy) -> dict:
     out: dict = {}
     if "end_to_end_result" in value:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["endToEndResult"] = (
-            capo_lex_models_v2.types.test_result_match_status.serialize_json(
+            capo_lex_models_v2.types.test_result_match_status._serialize_json(
                 value["end_to_end_result"]
             )
         )

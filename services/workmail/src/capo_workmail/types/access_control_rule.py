@@ -55,7 +55,7 @@ class AccessControlRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccessControlRule:
+def _deserialize_aws_json_1_1(data: dict) -> AccessControlRule:
     out: AccessControlRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccessControlRule:
         import capo_workmail.types.access_control_rule_effect
 
         out["effect"] = (
-            capo_workmail.types.access_control_rule_effect.deserialize_aws_json_1_1(
+            capo_workmail.types.access_control_rule_effect._deserialize_aws_json_1_1(
                 data["Effect"]
             )
         )
@@ -72,58 +72,60 @@ def deserialize_aws_json_1_1(data: dict) -> AccessControlRule:
     if data.get("IpRanges") is not None:
         import capo_workmail.types.ip_range_list
 
-        out["ip_ranges"] = capo_workmail.types.ip_range_list.deserialize_aws_json_1_1(
+        out["ip_ranges"] = capo_workmail.types.ip_range_list._deserialize_aws_json_1_1(
             data["IpRanges"]
         )
     if data.get("NotIpRanges") is not None:
         import capo_workmail.types.ip_range_list
 
         out["not_ip_ranges"] = (
-            capo_workmail.types.ip_range_list.deserialize_aws_json_1_1(
+            capo_workmail.types.ip_range_list._deserialize_aws_json_1_1(
                 data["NotIpRanges"]
             )
         )
     if data.get("Actions") is not None:
         import capo_workmail.types.actions_list
 
-        out["actions"] = capo_workmail.types.actions_list.deserialize_aws_json_1_1(
+        out["actions"] = capo_workmail.types.actions_list._deserialize_aws_json_1_1(
             data["Actions"]
         )
     if data.get("NotActions") is not None:
         import capo_workmail.types.actions_list
 
-        out["not_actions"] = capo_workmail.types.actions_list.deserialize_aws_json_1_1(
+        out["not_actions"] = capo_workmail.types.actions_list._deserialize_aws_json_1_1(
             data["NotActions"]
         )
     if data.get("UserIds") is not None:
         import capo_workmail.types.user_id_list
 
-        out["user_ids"] = capo_workmail.types.user_id_list.deserialize_aws_json_1_1(
+        out["user_ids"] = capo_workmail.types.user_id_list._deserialize_aws_json_1_1(
             data["UserIds"]
         )
     if data.get("NotUserIds") is not None:
         import capo_workmail.types.user_id_list
 
-        out["not_user_ids"] = capo_workmail.types.user_id_list.deserialize_aws_json_1_1(
-            data["NotUserIds"]
+        out["not_user_ids"] = (
+            capo_workmail.types.user_id_list._deserialize_aws_json_1_1(
+                data["NotUserIds"]
+            )
         )
     if data.get("DateCreated") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_created"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_created"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateCreated"]
         )
     if data.get("DateModified") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_modified"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_modified"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateModified"]
         )
     if data.get("ImpersonationRoleIds") is not None:
         import capo_workmail.types.impersonation_role_id_list
 
         out["impersonation_role_ids"] = (
-            capo_workmail.types.impersonation_role_id_list.deserialize_aws_json_1_1(
+            capo_workmail.types.impersonation_role_id_list._deserialize_aws_json_1_1(
                 data["ImpersonationRoleIds"]
             )
         )
@@ -131,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccessControlRule:
         import capo_workmail.types.impersonation_role_id_list
 
         out["not_impersonation_role_ids"] = (
-            capo_workmail.types.impersonation_role_id_list.deserialize_aws_json_1_1(
+            capo_workmail.types.impersonation_role_id_list._deserialize_aws_json_1_1(
                 data["NotImpersonationRoleIds"]
             )
         )

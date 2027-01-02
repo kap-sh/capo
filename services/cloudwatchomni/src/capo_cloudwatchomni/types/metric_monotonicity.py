@@ -10,5 +10,5 @@ MetricMonotonicity: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> MetricMonotonicity:
+def _deserialize_cbor(data: str) -> MetricMonotonicity:
     return cast(MetricMonotonicity, data)

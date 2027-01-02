@@ -20,14 +20,14 @@ class BatchUpdateDetectorErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateDetectorErrorEntry:
+def _deserialize_json(data: dict) -> BatchUpdateDetectorErrorEntry:
     out: BatchUpdateDetectorErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:
         out["message_id"] = data["messageId"]
     if data.get("errorCode") is not None:
         import capo_iot_events_data.types.error_code
 
-        out["error_code"] = capo_iot_events_data.types.error_code.deserialize_json(
+        out["error_code"] = capo_iot_events_data.types.error_code._deserialize_json(
             data["errorCode"]
         )
     if data.get("errorMessage") is not None:

@@ -11,7 +11,7 @@ ManagedNotificationChannelAssociations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedNotificationChannelAssociations:
+def _deserialize_json(data: list) -> ManagedNotificationChannelAssociations:
     import capo_notifications.types.managed_notification_channel_association_summary
 
     out: ManagedNotificationChannelAssociations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ManagedNotificationChannelAssociations:
         if item is None:
             continue
         out.append(
-            capo_notifications.types.managed_notification_channel_association_summary.deserialize_json(
+            capo_notifications.types.managed_notification_channel_association_summary._deserialize_json(
                 item
             )
         )

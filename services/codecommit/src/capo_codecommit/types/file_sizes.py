@@ -18,7 +18,7 @@ class FileSizes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileSizes:
+def _deserialize_aws_json_1_1(data: dict) -> FileSizes:
     out: FileSizes = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

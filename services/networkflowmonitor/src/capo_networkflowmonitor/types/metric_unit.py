@@ -34,5 +34,5 @@ MetricUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MetricUnit:
+def _deserialize_json(data: str) -> MetricUnit:
     return cast(MetricUnit, data)

@@ -15,13 +15,13 @@ class DescribeFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFeedbackResponse:
+def _deserialize_json(data: dict) -> DescribeFeedbackResponse:
     out: DescribeFeedbackResponse = {}  # type: ignore[typeddict-item]
     if data.get("InsightFeedback") is not None:
         import capo_devops_guru.types.insight_feedback
 
         out["insight_feedback"] = (
-            capo_devops_guru.types.insight_feedback.deserialize_json(
+            capo_devops_guru.types.insight_feedback._deserialize_json(
                 data["InsightFeedback"]
             )
         )

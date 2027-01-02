@@ -14,6 +14,6 @@ class GetConnectorDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorDestinationRequest) -> dict:
+def _serialize_json(value: GetConnectorDestinationRequest) -> dict:
     out: dict = {}
     return out

@@ -23,19 +23,19 @@ class DescribeRecommendationExportJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRecommendationExportJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRecommendationExportJobsRequest) -> dict:
     out: dict = {}
     if "job_ids" in value:
         import capo_compute_optimizer.types.job_ids
 
-        out["jobIds"] = capo_compute_optimizer.types.job_ids.serialize_aws_json_1_0(
+        out["jobIds"] = capo_compute_optimizer.types.job_ids._serialize_aws_json_1_0(
             value["job_ids"]
         )
     if "filters" in value:
         import capo_compute_optimizer.types.job_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.job_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.job_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -47,18 +47,18 @@ def serialize_aws_json_1_0(value: DescribeRecommendationExportJobsRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRecommendationExportJobsRequest) -> dict:
+def _serialize_cbor(value: DescribeRecommendationExportJobsRequest) -> dict:
     out: dict = {}
     if "job_ids" in value:
         import capo_compute_optimizer.types.job_ids
 
-        out["jobIds"] = capo_compute_optimizer.types.job_ids.serialize_cbor(
+        out["jobIds"] = capo_compute_optimizer.types.job_ids._serialize_cbor(
             value["job_ids"]
         )
     if "filters" in value:
         import capo_compute_optimizer.types.job_filters
 
-        out["filters"] = capo_compute_optimizer.types.job_filters.serialize_cbor(
+        out["filters"] = capo_compute_optimizer.types.job_filters._serialize_cbor(
             value["filters"]
         )
     if "next_token" in value:

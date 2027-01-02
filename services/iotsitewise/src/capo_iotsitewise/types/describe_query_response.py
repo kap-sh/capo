@@ -31,7 +31,7 @@ class DescribeQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeQueryResponse:
+def _deserialize_json(data: dict) -> DescribeQueryResponse:
     out: DescribeQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:
         out["query_id"] = data["queryId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DescribeQueryResponse:
     if data.get("status") is not None:
         import capo_iotsitewise.types.query_status
 
-        out["status"] = capo_iotsitewise.types.query_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.query_status._deserialize_json(
             data["status"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DescribeQueryResponse:
         import capo_iotsitewise.types._prelude.timestamp
 
         out["submitted_at"] = (
-            capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            capo_iotsitewise.types._prelude.timestamp._deserialize_json(
                 data["submittedAt"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_json(data: dict) -> DescribeQueryResponse:
         import capo_iotsitewise.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            capo_iotsitewise.types._prelude.timestamp._deserialize_json(
                 data["completedAt"]
             )
         )
     if data.get("statistics") is not None:
         import capo_iotsitewise.types.query_statistics
 
-        out["statistics"] = capo_iotsitewise.types.query_statistics.deserialize_json(
+        out["statistics"] = capo_iotsitewise.types.query_statistics._deserialize_json(
             data["statistics"]
         )
     if data.get("errorMessage") is not None:

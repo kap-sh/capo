@@ -28,7 +28,7 @@ class GetMessageInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMessageInsightsResponse:
+def _deserialize_json(data: dict) -> GetMessageInsightsResponse:
     out: GetMessageInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]
@@ -39,19 +39,19 @@ def deserialize_json(data: dict) -> GetMessageInsightsResponse:
     if data.get("EmailTags") is not None:
         import capo_sesv2.types.message_tag_list
 
-        out["email_tags"] = capo_sesv2.types.message_tag_list.deserialize_json(
+        out["email_tags"] = capo_sesv2.types.message_tag_list._deserialize_json(
             data["EmailTags"]
         )
     if data.get("Insights") is not None:
         import capo_sesv2.types.email_insights_list
 
-        out["insights"] = capo_sesv2.types.email_insights_list.deserialize_json(
+        out["insights"] = capo_sesv2.types.email_insights_list._deserialize_json(
             data["Insights"]
         )
     return out
 
 
-def redact_sensitive(value: GetMessageInsightsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMessageInsightsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_email_address" in value:
         out["from_email_address"] = "*** Sensitive Data Redacted ***"
@@ -60,7 +60,7 @@ def redact_sensitive(value: GetMessageInsightsResponse) -> dict[str, Any]:
     if "insights" in value:
         import capo_sesv2.types.email_insights_list
 
-        out["insights"] = capo_sesv2.types.email_insights_list.redact_sensitive(
+        out["insights"] = capo_sesv2.types.email_insights_list._redact_sensitive(
             value["insights"]
         )
     return out

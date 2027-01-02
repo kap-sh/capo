@@ -14,13 +14,13 @@ class Validator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Validator) -> dict:
+def _serialize_json(value: Validator) -> dict:
     out: dict = {}
     out["s3Uri"] = value["s3_uri"]
     return out
 
 
-def deserialize_json(data: dict) -> Validator:
+def _deserialize_json(data: dict) -> Validator:
     out: Validator = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:
         out["s3_uri"] = data["s3Uri"]

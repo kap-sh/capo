@@ -35,7 +35,7 @@ class CreateAgentSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentSpaceInput) -> dict:
+def _serialize_json(value: CreateAgentSpaceInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -43,14 +43,14 @@ def serialize_json(value: CreateAgentSpaceInput) -> dict:
     if "aws_resources" in value:
         import capo_securityagent.types.aws_resources
 
-        out["awsResources"] = capo_securityagent.types.aws_resources.serialize_json(
+        out["awsResources"] = capo_securityagent.types.aws_resources._serialize_json(
             value["aws_resources"]
         )
     if "target_domain_ids" in value:
         import capo_securityagent.types.target_domain_id_list
 
         out["targetDomainIds"] = (
-            capo_securityagent.types.target_domain_id_list.serialize_json(
+            capo_securityagent.types.target_domain_id_list._serialize_json(
                 value["target_domain_ids"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: CreateAgentSpaceInput) -> dict:
         import capo_securityagent.types.code_review_settings
 
         out["codeReviewSettings"] = (
-            capo_securityagent.types.code_review_settings.serialize_json(
+            capo_securityagent.types.code_review_settings._serialize_json(
                 value["code_review_settings"]
             )
         )
@@ -67,5 +67,5 @@ def serialize_json(value: CreateAgentSpaceInput) -> dict:
     if "tags" in value:
         import capo_securityagent.types.tag_map
 
-        out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_securityagent.types.tag_map._serialize_json(value["tags"])
     return out

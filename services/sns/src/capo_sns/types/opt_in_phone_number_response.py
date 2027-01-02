@@ -10,6 +10,6 @@ class OptInPhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptInPhoneNumberResponse:
+def _deserialize_query(el: Element) -> OptInPhoneNumberResponse:
     out: OptInPhoneNumberResponse = {}  # type: ignore[typeddict-item]
     return out

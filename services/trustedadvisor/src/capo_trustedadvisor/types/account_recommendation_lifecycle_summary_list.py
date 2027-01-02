@@ -11,7 +11,7 @@ AccountRecommendationLifecycleSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountRecommendationLifecycleSummaryList:
+def _deserialize_json(data: list) -> AccountRecommendationLifecycleSummaryList:
     import capo_trustedadvisor.types.account_recommendation_lifecycle_summary
 
     out: AccountRecommendationLifecycleSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AccountRecommendationLifecycleSummaryList:
         if item is None:
             continue
         out.append(
-            capo_trustedadvisor.types.account_recommendation_lifecycle_summary.deserialize_json(
+            capo_trustedadvisor.types.account_recommendation_lifecycle_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AccountRecommendationLifecycleSummaryList) -> list[Any]:
+def _redact_sensitive(value: AccountRecommendationLifecycleSummaryList) -> list[Any]:
     import capo_trustedadvisor.types.account_recommendation_lifecycle_summary
 
     return [
-        capo_trustedadvisor.types.account_recommendation_lifecycle_summary.redact_sensitive(
+        capo_trustedadvisor.types.account_recommendation_lifecycle_summary._redact_sensitive(
             item
         )
         for item in value

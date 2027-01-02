@@ -10,9 +10,9 @@ AnalyticsStringConditionComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsStringConditionComparison) -> str:
+def _serialize_json(value: AnalyticsStringConditionComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsStringConditionComparison:
+def _deserialize_json(data: str) -> AnalyticsStringConditionComparison:
     return cast(AnalyticsStringConditionComparison, data)

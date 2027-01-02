@@ -19,7 +19,7 @@ class PredictiveScalingPredefinedScalingMetricSpecification(TypedDict, closed=Tr
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: PredictiveScalingPredefinedScalingMetricSpecification,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> PredictiveScalingPredefinedScalingMetricSpecification:
     out: PredictiveScalingPredefinedScalingMetricSpecification = {}  # type: ignore[typeddict-item]

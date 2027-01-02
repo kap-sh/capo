@@ -14,18 +14,18 @@ class BatchGetSandboxesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetSandboxesInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetSandboxesInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.sandbox_ids
 
-    out["ids"] = capo_codebuild.types.sandbox_ids.serialize_aws_json_1_1(value["ids"])
+    out["ids"] = capo_codebuild.types.sandbox_ids._serialize_aws_json_1_1(value["ids"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetSandboxesInput) -> dict:
+def _serialize_cbor(value: BatchGetSandboxesInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.sandbox_ids
 
-    out["ids"] = capo_codebuild.types.sandbox_ids.serialize_cbor(value["ids"])
+    out["ids"] = capo_codebuild.types.sandbox_ids._serialize_cbor(value["ids"])
     return out

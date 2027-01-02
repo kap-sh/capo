@@ -21,20 +21,20 @@ class TierBand(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TierBand) -> dict:
+def _serialize_json(value: TierBand) -> dict:
     out: dict = {}
     out["firstUnit"] = value["first_unit"]
     if "last_unit" in value:
         out["lastUnit"] = value["last_unit"]
     import capo_appmonetization.types.price
 
-    out["unitPrice"] = capo_appmonetization.types.price.serialize_json(
+    out["unitPrice"] = capo_appmonetization.types.price._serialize_json(
         value["unit_price"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TierBand:
+def _deserialize_json(data: dict) -> TierBand:
     out: TierBand = {}  # type: ignore[typeddict-item]
     if data.get("firstUnit") is not None:
         out["first_unit"] = data["firstUnit"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> TierBand:
     if data.get("unitPrice") is not None:
         import capo_appmonetization.types.price
 
-        out["unit_price"] = capo_appmonetization.types.price.deserialize_json(
+        out["unit_price"] = capo_appmonetization.types.price._deserialize_json(
             data["unitPrice"]
         )
     else:

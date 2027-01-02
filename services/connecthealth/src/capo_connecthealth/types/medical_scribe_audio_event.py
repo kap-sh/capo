@@ -17,22 +17,22 @@ class MedicalScribeAudioEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeAudioEvent) -> dict:
+def _serialize_json(value: MedicalScribeAudioEvent) -> dict:
     out: dict = {}
     import capo_connecthealth.types.audio_chunk
 
-    out["audioChunk"] = capo_connecthealth.types.audio_chunk.serialize_json(
+    out["audioChunk"] = capo_connecthealth.types.audio_chunk._serialize_json(
         value["audio_chunk"]
     )
     return out
 
 
-def serialize_event_json(value: MedicalScribeAudioEvent) -> bytes:
+def _serialize_event_json(value: MedicalScribeAudioEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "audioEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

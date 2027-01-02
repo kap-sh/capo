@@ -54,7 +54,7 @@ class CreateRegistryRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRegistryRecordRequest) -> dict:
+def _serialize_json(value: CreateRegistryRecordRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
     import capo_bedrock_agentcore_control.types.descriptor_type
 
     out["descriptorType"] = (
-        capo_bedrock_agentcore_control.types.descriptor_type.serialize_json(
+        capo_bedrock_agentcore_control.types.descriptor_type._serialize_json(
             value["descriptor_type"]
         )
     )
@@ -70,7 +70,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.descriptors
 
         out["descriptors"] = (
-            capo_bedrock_agentcore_control.types.descriptors.serialize_json(
+            capo_bedrock_agentcore_control.types.descriptors._serialize_json(
                 value["descriptors"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.synchronization_type
 
         out["synchronizationType"] = (
-            capo_bedrock_agentcore_control.types.synchronization_type.serialize_json(
+            capo_bedrock_agentcore_control.types.synchronization_type._serialize_json(
                 value["synchronization_type"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.synchronization_configuration
 
         out["synchronizationConfiguration"] = (
-            capo_bedrock_agentcore_control.types.synchronization_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.synchronization_configuration._serialize_json(
                 value["synchronization_configuration"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

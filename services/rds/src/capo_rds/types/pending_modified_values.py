@@ -82,7 +82,7 @@ class PendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingModifiedValues:
+def _deserialize_query(el: Element) -> PendingModifiedValues:
     out: PendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_db_instance_class = el.find("DBInstanceClass")
     if child_db_instance_class is not None:
@@ -133,7 +133,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_rds.types.pending_cloudwatch_logs_exports
 
         out["pending_cloudwatch_logs_exports"] = (
-            capo_rds.types.pending_cloudwatch_logs_exports.deserialize_query(
+            capo_rds.types.pending_cloudwatch_logs_exports._deserialize_query(
                 child_pending_cloudwatch_logs_exports
             )
         )
@@ -142,7 +142,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_rds.types.processor_feature_list
 
         out["processor_features"] = (
-            capo_rds.types.processor_feature_list.deserialize_query(
+            capo_rds.types.processor_feature_list._deserialize_query(
                 child_processor_features
             )
         )
@@ -150,7 +150,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
     if child_automation_mode is not None:
         import capo_rds.types.automation_mode
 
-        out["automation_mode"] = capo_rds.types.automation_mode.deserialize_query(
+        out["automation_mode"] = capo_rds.types.automation_mode._deserialize_query(
             child_automation_mode
         )
     child_resume_full_automation_mode_time = el.find("ResumeFullAutomationModeTime")
@@ -158,7 +158,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_rds.types.t_stamp
 
         out["resume_full_automation_mode_time"] = (
-            capo_rds.types.t_stamp.deserialize_query(
+            capo_rds.types.t_stamp._deserialize_query(
                 child_resume_full_automation_mode_time
             )
         )
@@ -185,7 +185,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_rds.types.additional_storage_volumes_list
 
         out["additional_storage_volumes"] = (
-            capo_rds.types.additional_storage_volumes_list.deserialize_query(
+            capo_rds.types.additional_storage_volumes_list._deserialize_query(
                 child_additional_storage_volumes
             )
         )
@@ -199,7 +199,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
     return out
 
 
-def redact_sensitive(value: PendingModifiedValues) -> dict[str, Any]:
+def _redact_sensitive(value: PendingModifiedValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

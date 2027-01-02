@@ -9,5 +9,5 @@ ListEventTypesFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventTypesFilterName) -> str:
+def _serialize_json(value: ListEventTypesFilterName) -> str:
     return value

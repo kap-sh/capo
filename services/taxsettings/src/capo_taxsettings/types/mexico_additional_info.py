@@ -26,7 +26,7 @@ class MexicoAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MexicoAdditionalInfo) -> dict:
+def _serialize_json(value: MexicoAdditionalInfo) -> dict:
     out: dict = {}
     if "tax_regime" in value:
         out["taxRegime"] = value["tax_regime"]
@@ -37,7 +37,7 @@ def serialize_json(value: MexicoAdditionalInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MexicoAdditionalInfo:
+def _deserialize_json(data: dict) -> MexicoAdditionalInfo:
     out: MexicoAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("taxRegime") is not None:
         out["tax_regime"] = data["taxRegime"]

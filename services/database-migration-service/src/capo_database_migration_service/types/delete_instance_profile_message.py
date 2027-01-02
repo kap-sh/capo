@@ -14,7 +14,7 @@ class DeleteInstanceProfileMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteInstanceProfileMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteInstanceProfileMessage) -> dict:
     out: dict = {}
     out["InstanceProfileIdentifier"] = value["instance_profile_identifier"]
     return out

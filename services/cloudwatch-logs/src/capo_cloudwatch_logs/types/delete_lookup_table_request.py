@@ -14,7 +14,7 @@ class DeleteLookupTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLookupTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLookupTableRequest) -> dict:
     out: dict = {}
     out["lookupTableArn"] = value["lookup_table_arn"]
     return out

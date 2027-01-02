@@ -21,7 +21,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationException_:
+def _deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ValidationException_:
         import capo_bedrock_agentcore_control.types.validation_exception_reason
 
         out["reason"] = (
-            capo_bedrock_agentcore_control.types.validation_exception_reason.deserialize_json(
+            capo_bedrock_agentcore_control.types.validation_exception_reason._deserialize_json(
                 data["reason"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ValidationException_:
         import capo_bedrock_agentcore_control.types.validation_exception_field_list
 
         out["field_list"] = (
-            capo_bedrock_agentcore_control.types.validation_exception_field_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.validation_exception_field_list._deserialize_json(
                 data["fieldList"]
             )
         )
@@ -76,7 +76,7 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

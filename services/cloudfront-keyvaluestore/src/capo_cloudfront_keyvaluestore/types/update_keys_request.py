@@ -27,13 +27,13 @@ class UpdateKeysRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKeysRequest) -> dict:
+def _serialize_json(value: UpdateKeysRequest) -> dict:
     out: dict = {}
     if "puts" in value:
         import capo_cloudfront_keyvaluestore.types.put_key_requests_list
 
         out["Puts"] = (
-            capo_cloudfront_keyvaluestore.types.put_key_requests_list.serialize_json(
+            capo_cloudfront_keyvaluestore.types.put_key_requests_list._serialize_json(
                 value["puts"]
             )
         )
@@ -41,20 +41,20 @@ def serialize_json(value: UpdateKeysRequest) -> dict:
         import capo_cloudfront_keyvaluestore.types.delete_key_requests_list
 
         out["Deletes"] = (
-            capo_cloudfront_keyvaluestore.types.delete_key_requests_list.serialize_json(
+            capo_cloudfront_keyvaluestore.types.delete_key_requests_list._serialize_json(
                 value["deletes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateKeysRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateKeysRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "puts" in value:
         import capo_cloudfront_keyvaluestore.types.put_key_requests_list
 
         out["puts"] = (
-            capo_cloudfront_keyvaluestore.types.put_key_requests_list.redact_sensitive(
+            capo_cloudfront_keyvaluestore.types.put_key_requests_list._redact_sensitive(
                 value["puts"]
             )
         )

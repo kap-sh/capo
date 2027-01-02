@@ -11,7 +11,7 @@ LogSubscriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LogSubscriptions:
+def _deserialize_aws_json_1_1(data: list) -> LogSubscriptions:
     import capo_directory_service.types.log_subscription
 
     out: LogSubscriptions = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> LogSubscriptions:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.log_subscription.deserialize_aws_json_1_1(item)
+            capo_directory_service.types.log_subscription._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LogSubscriptions:
+def _deserialize_cbor(data: list) -> LogSubscriptions:
     import capo_directory_service.types.log_subscription
 
     out: LogSubscriptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_directory_service.types.log_subscription.deserialize_cbor(item))
+        out.append(
+            capo_directory_service.types.log_subscription._deserialize_cbor(item)
+        )
     return out

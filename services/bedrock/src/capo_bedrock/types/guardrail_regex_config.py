@@ -32,7 +32,7 @@ class GuardrailRegexConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailRegexConfig) -> dict:
+def _serialize_json(value: GuardrailRegexConfig) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: GuardrailRegexConfig) -> dict:
     import capo_bedrock.types.guardrail_sensitive_information_action
 
     out["action"] = (
-        capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
+        capo_bedrock.types.guardrail_sensitive_information_action._serialize_json(
             value["action"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: GuardrailRegexConfig) -> dict:
         import capo_bedrock.types.guardrail_sensitive_information_action
 
         out["inputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
+            capo_bedrock.types.guardrail_sensitive_information_action._serialize_json(
                 value["input_action"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: GuardrailRegexConfig) -> dict:
         import capo_bedrock.types.guardrail_sensitive_information_action
 
         out["outputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
+            capo_bedrock.types.guardrail_sensitive_information_action._serialize_json(
                 value["output_action"]
             )
         )

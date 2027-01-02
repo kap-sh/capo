@@ -9,9 +9,9 @@ TemplateParameterDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateParameterDataType) -> str:
+def _serialize_json(value: TemplateParameterDataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TemplateParameterDataType:
+def _deserialize_json(data: str) -> TemplateParameterDataType:
     return cast(TemplateParameterDataType, data)

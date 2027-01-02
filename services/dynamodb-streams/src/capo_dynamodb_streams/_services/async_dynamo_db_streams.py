@@ -139,7 +139,7 @@ class AsyncDynamoDBStreamsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDynamoDBStreamsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -224,7 +224,7 @@ class AsyncDynamoDBStreamsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStream")
         )
         input_: capo_dynamodb_streams.types.describe_stream_input.DescribeStreamInput = {
@@ -284,7 +284,7 @@ class AsyncDynamoDBStreamsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecords")
         )
         input_: capo_dynamodb_streams.types.get_records_input.GetRecordsInput = {
@@ -350,7 +350,7 @@ class AsyncDynamoDBStreamsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetShardIterator")
         )
         input_: capo_dynamodb_streams.types.get_shard_iterator_input.GetShardIteratorInput = {
@@ -417,7 +417,7 @@ class AsyncDynamoDBStreamsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_dynamodb_streams.types.list_streams_input.ListStreamsInput = {}

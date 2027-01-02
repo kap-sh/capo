@@ -63,7 +63,7 @@ class CreateStudioInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStudioInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateStudioInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateStudioInput) -> dict:
     if "auth_mode" in value:
         import capo_emr.types.auth_mode
 
-        out["AuthMode"] = capo_emr.types.auth_mode.serialize_aws_json_1_1(
+        out["AuthMode"] = capo_emr.types.auth_mode._serialize_aws_json_1_1(
             value["auth_mode"]
         )
     if "vpc_id" in value:
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: CreateStudioInput) -> dict:
     if "subnet_ids" in value:
         import capo_emr.types.subnet_id_list
 
-        out["SubnetIds"] = capo_emr.types.subnet_id_list.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_emr.types.subnet_id_list._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "service_role" in value:
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateStudioInput) -> dict:
     if "tags" in value:
         import capo_emr.types.tag_list
 
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_emr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "trusted_identity_propagation_enabled" in value:
         out["TrustedIdentityPropagationEnabled"] = value[
             "trusted_identity_propagation_enabled"
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: CreateStudioInput) -> dict:
         import capo_emr.types.idc_user_assignment
 
         out["IdcUserAssignment"] = (
-            capo_emr.types.idc_user_assignment.serialize_aws_json_1_1(
+            capo_emr.types.idc_user_assignment._serialize_aws_json_1_1(
                 value["idc_user_assignment"]
             )
         )

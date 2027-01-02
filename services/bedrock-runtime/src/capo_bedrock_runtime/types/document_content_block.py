@@ -16,7 +16,7 @@ DocumentContentBlock: TypeAlias = DocumentContentBlockTextMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentContentBlock) -> dict:
+def _serialize_json(value: DocumentContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DocumentContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,7 +27,7 @@ def serialize_json(value: DocumentContentBlock) -> dict:
         raise SerializationError("DocumentContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> DocumentContentBlock:
+def _deserialize_json(data: dict) -> DocumentContentBlock:
     if data.get("text") is not None:
         return {"text": data["text"]}
     else:

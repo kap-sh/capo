@@ -11,21 +11,21 @@ PropagatingAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagatingAttributeList) -> list:
+def _serialize_json(value: PropagatingAttributeList) -> list:
     import capo_iot.types.propagating_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.propagating_attribute.serialize_json(item))
+        out.append(capo_iot.types.propagating_attribute._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PropagatingAttributeList:
+def _deserialize_json(data: list) -> PropagatingAttributeList:
     import capo_iot.types.propagating_attribute
 
     out: PropagatingAttributeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.propagating_attribute.deserialize_json(item))
+        out.append(capo_iot.types.propagating_attribute._deserialize_json(item))
     return out

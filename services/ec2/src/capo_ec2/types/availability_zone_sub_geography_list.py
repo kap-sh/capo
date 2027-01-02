@@ -13,18 +13,18 @@ AvailabilityZoneSubGeographyList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AvailabilityZoneSubGeographyList:
+def _deserialize_ec2_query(el: Element) -> AvailabilityZoneSubGeographyList:
     import capo_ec2.types.availability_zone_sub_geography
 
     out: AvailabilityZoneSubGeographyList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.availability_zone_sub_geography.deserialize_ec2_query(child)
+            capo_ec2.types.availability_zone_sub_geography._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> AvailabilityZoneSubGeographyList:
     import capo_ec2.types.availability_zone_sub_geography
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: AvailabilityZoneSubGeographyList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.availability_zone_sub_geography.deserialize_ec2_query(child)
+            capo_ec2.types.availability_zone_sub_geography._deserialize_ec2_query(child)
         )
     return out

@@ -9,5 +9,5 @@ OrderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OrderType:
+def _deserialize_json(data: str) -> OrderType:
     return cast(OrderType, data)

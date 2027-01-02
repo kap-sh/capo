@@ -27,7 +27,7 @@ class DocumentAttributeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentAttributeValue) -> dict:
+def _serialize_aws_json_1_1(value: DocumentAttributeValue) -> dict:
     out: dict = {}
     if "string_value" in value:
         out["StringValue"] = value["string_value"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DocumentAttributeValue) -> dict:
         import capo_kendra.types.document_attribute_string_list_value
 
         out["StringListValue"] = (
-            capo_kendra.types.document_attribute_string_list_value.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_string_list_value._serialize_aws_json_1_1(
                 value["string_list_value"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_aws_json_1_1(value: DocumentAttributeValue) -> dict:
     if "date_value" in value:
         import capo_kendra.types.timestamp
 
-        out["DateValue"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
+        out["DateValue"] = capo_kendra.types.timestamp._serialize_aws_json_1_1(
             value["date_value"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeValue:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentAttributeValue:
     out: DocumentAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("StringValue") is not None:
         out["string_value"] = data["StringValue"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeValue:
         import capo_kendra.types.document_attribute_string_list_value
 
         out["string_list_value"] = (
-            capo_kendra.types.document_attribute_string_list_value.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_string_list_value._deserialize_aws_json_1_1(
                 data["StringListValue"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeValue:
     if data.get("DateValue") is not None:
         import capo_kendra.types.timestamp
 
-        out["date_value"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["date_value"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["DateValue"]
         )
     return out

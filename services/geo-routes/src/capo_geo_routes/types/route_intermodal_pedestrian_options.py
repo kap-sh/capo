@@ -19,7 +19,7 @@ class RouteIntermodalPedestrianOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteIntermodalPedestrianOptions) -> dict:
+def _serialize_json(value: RouteIntermodalPedestrianOptions) -> dict:
     out: dict = {}
     if "max_distance" in value:
         out["MaxDistance"] = value["max_distance"]
@@ -36,7 +36,7 @@ def serialize_json(value: RouteIntermodalPedestrianOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: RouteIntermodalPedestrianOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteIntermodalPedestrianOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "max_distance" in value:
         out["max_distance"] = "*** Sensitive Data Redacted ***"

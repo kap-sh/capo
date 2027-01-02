@@ -16,7 +16,7 @@ class AssociatedObjectiveSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedObjectiveSummary:
+def _deserialize_json(data: dict) -> AssociatedObjectiveSummary:
     out: AssociatedObjectiveSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

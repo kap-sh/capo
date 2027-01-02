@@ -26,7 +26,7 @@ SecretKey: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretKey) -> dict:
+def _serialize_json(value: SecretKey) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SecretKey: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: SecretKey) -> dict:
         raise SerializationError("SecretKey: no variant present")
 
 
-def deserialize_json(data: dict) -> SecretKey:
+def _deserialize_json(data: dict) -> SecretKey:
     if data.get("literal") is not None:
         return {"literal": data["literal"]}
     elif data.get("reference") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> SecretKey:
         raise DeserializationError("SecretKey: no recognized variant key")
 
 
-def redact_sensitive(value: SecretKey) -> dict[str, Any]:
+def _redact_sensitive(value: SecretKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "literal" in value:
         out["literal"] = "*** Sensitive Data Redacted ***"

@@ -26,7 +26,7 @@ class DurationControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurationControl) -> dict:
+def _serialize_json(value: DurationControl) -> dict:
     out: dict = {}
     if "integer_duration_maximum_compression_denominator" in value:
         out["integerDurationMaximumCompressionDenominator"] = value[
@@ -43,7 +43,7 @@ def serialize_json(value: DurationControl) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DurationControl:
+def _deserialize_json(data: dict) -> DurationControl:
     out: DurationControl = {}  # type: ignore[typeddict-item]
     if data.get("integerDurationMaximumCompressionDenominator") is not None:
         out["integer_duration_maximum_compression_denominator"] = data[

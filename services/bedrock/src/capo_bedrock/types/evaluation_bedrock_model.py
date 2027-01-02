@@ -22,7 +22,7 @@ class EvaluationBedrockModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationBedrockModel) -> dict:
+def _serialize_json(value: EvaluationBedrockModel) -> dict:
     out: dict = {}
     out["modelIdentifier"] = value["model_identifier"]
     out["inferenceParams"] = value.get("inference_params", "{}")
@@ -30,14 +30,14 @@ def serialize_json(value: EvaluationBedrockModel) -> dict:
         import capo_bedrock.types.performance_configuration
 
         out["performanceConfig"] = (
-            capo_bedrock.types.performance_configuration.serialize_json(
+            capo_bedrock.types.performance_configuration._serialize_json(
                 value["performance_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationBedrockModel:
+def _deserialize_json(data: dict) -> EvaluationBedrockModel:
     out: EvaluationBedrockModel = {}  # type: ignore[typeddict-item]
     if data.get("modelIdentifier") is not None:
         out["model_identifier"] = data["modelIdentifier"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> EvaluationBedrockModel:
         import capo_bedrock.types.performance_configuration
 
         out["performance_config"] = (
-            capo_bedrock.types.performance_configuration.deserialize_json(
+            capo_bedrock.types.performance_configuration._deserialize_json(
                 data["performanceConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluationBedrockModel) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationBedrockModel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inference_params" in value:
         out["inference_params"] = "*** Sensitive Data Redacted ***"

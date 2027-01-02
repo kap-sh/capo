@@ -17,13 +17,13 @@ class ListRegionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRegionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_sso_admin.types.region_metadata_list
 
         out["regions"] = (
-            capo_sso_admin.types.region_metadata_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.region_metadata_list._deserialize_aws_json_1_1(
                 data["Regions"]
             )
         )

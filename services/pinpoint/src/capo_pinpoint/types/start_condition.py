@@ -23,7 +23,7 @@ class StartCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCondition) -> dict:
+def _serialize_json(value: StartCondition) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -31,7 +31,7 @@ def serialize_json(value: StartCondition) -> dict:
         import capo_pinpoint.types.event_start_condition
 
         out["EventStartCondition"] = (
-            capo_pinpoint.types.event_start_condition.serialize_json(
+            capo_pinpoint.types.event_start_condition._serialize_json(
                 value["event_start_condition"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: StartCondition) -> dict:
         import capo_pinpoint.types.segment_condition
 
         out["SegmentStartCondition"] = (
-            capo_pinpoint.types.segment_condition.serialize_json(
+            capo_pinpoint.types.segment_condition._serialize_json(
                 value["segment_start_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StartCondition:
+def _deserialize_json(data: dict) -> StartCondition:
     out: StartCondition = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> StartCondition:
         import capo_pinpoint.types.event_start_condition
 
         out["event_start_condition"] = (
-            capo_pinpoint.types.event_start_condition.deserialize_json(
+            capo_pinpoint.types.event_start_condition._deserialize_json(
                 data["EventStartCondition"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> StartCondition:
         import capo_pinpoint.types.segment_condition
 
         out["segment_start_condition"] = (
-            capo_pinpoint.types.segment_condition.deserialize_json(
+            capo_pinpoint.types.segment_condition._deserialize_json(
                 data["SegmentStartCondition"]
             )
         )

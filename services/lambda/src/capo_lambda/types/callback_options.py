@@ -16,7 +16,7 @@ class CallbackOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallbackOptions) -> dict:
+def _serialize_json(value: CallbackOptions) -> dict:
     out: dict = {}
     out["TimeoutSeconds"] = value.get("timeout_seconds", 0)
     out["HeartbeatTimeoutSeconds"] = value.get("heartbeat_timeout_seconds", 0)

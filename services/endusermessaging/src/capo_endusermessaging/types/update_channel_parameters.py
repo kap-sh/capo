@@ -31,48 +31,13 @@ class UpdateChannelParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelParameters) -> dict:
+def _serialize_json(value: UpdateChannelParameters) -> dict:
     out: dict = {}
     if "text" in value:
         import capo_endusermessaging.types.update_text_parameters
 
-        out["text"] = capo_endusermessaging.types.update_text_parameters.serialize_json(
-            value["text"]
-        )
-    if "voice" in value:
-        import capo_endusermessaging.types.update_voice_parameters
-
-        out["voice"] = (
-            capo_endusermessaging.types.update_voice_parameters.serialize_json(
-                value["voice"]
-            )
-        )
-    if "notify" in value:
-        import capo_endusermessaging.types.update_notify_parameters
-
-        out["notify"] = (
-            capo_endusermessaging.types.update_notify_parameters.serialize_json(
-                value["notify"]
-            )
-        )
-    if "whats_app" in value:
-        import capo_endusermessaging.types.update_whats_app_parameters
-
-        out["whatsApp"] = (
-            capo_endusermessaging.types.update_whats_app_parameters.serialize_json(
-                value["whats_app"]
-            )
-        )
-    return out
-
-
-def redact_sensitive(value: UpdateChannelParameters) -> dict[str, Any]:
-    out: dict[str, Any] = dict(value)
-    if "text" in value:
-        import capo_endusermessaging.types.update_text_parameters
-
         out["text"] = (
-            capo_endusermessaging.types.update_text_parameters.redact_sensitive(
+            capo_endusermessaging.types.update_text_parameters._serialize_json(
                 value["text"]
             )
         )
@@ -80,7 +45,44 @@ def redact_sensitive(value: UpdateChannelParameters) -> dict[str, Any]:
         import capo_endusermessaging.types.update_voice_parameters
 
         out["voice"] = (
-            capo_endusermessaging.types.update_voice_parameters.redact_sensitive(
+            capo_endusermessaging.types.update_voice_parameters._serialize_json(
+                value["voice"]
+            )
+        )
+    if "notify" in value:
+        import capo_endusermessaging.types.update_notify_parameters
+
+        out["notify"] = (
+            capo_endusermessaging.types.update_notify_parameters._serialize_json(
+                value["notify"]
+            )
+        )
+    if "whats_app" in value:
+        import capo_endusermessaging.types.update_whats_app_parameters
+
+        out["whatsApp"] = (
+            capo_endusermessaging.types.update_whats_app_parameters._serialize_json(
+                value["whats_app"]
+            )
+        )
+    return out
+
+
+def _redact_sensitive(value: UpdateChannelParameters) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "text" in value:
+        import capo_endusermessaging.types.update_text_parameters
+
+        out["text"] = (
+            capo_endusermessaging.types.update_text_parameters._redact_sensitive(
+                value["text"]
+            )
+        )
+    if "voice" in value:
+        import capo_endusermessaging.types.update_voice_parameters
+
+        out["voice"] = (
+            capo_endusermessaging.types.update_voice_parameters._redact_sensitive(
                 value["voice"]
             )
         )

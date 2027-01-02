@@ -65,7 +65,7 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcConfiguration:
+def _deserialize_json(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcConfigurationId") is not None:
         out["vpc_configuration_id"] = data["vpcConfigurationId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
         import capo_bedrock_agent.types.vpc_configuration_status
 
         out["status"] = (
-            capo_bedrock_agent.types.vpc_configuration_status.deserialize_json(
+            capo_bedrock_agent.types.vpc_configuration_status._deserialize_json(
                 data["status"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
     if data.get("subnetIds") is not None:
         import capo_bedrock_agent.types.subnet_id_list
 
-        out["subnet_ids"] = capo_bedrock_agent.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_bedrock_agent.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
     if data.get("protocol") is not None:
         import capo_bedrock_agent.types.vpc_protocol
 
-        out["protocol"] = capo_bedrock_agent.types.vpc_protocol.deserialize_json(
+        out["protocol"] = capo_bedrock_agent.types.vpc_protocol._deserialize_json(
             data["protocol"]
         )
     else:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
         import capo_bedrock_agent.types.vpc_resolution_mode
 
         out["resolution_mode"] = (
-            capo_bedrock_agent.types.vpc_resolution_mode.deserialize_json(
+            capo_bedrock_agent.types.vpc_resolution_mode._deserialize_json(
                 data["resolutionMode"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

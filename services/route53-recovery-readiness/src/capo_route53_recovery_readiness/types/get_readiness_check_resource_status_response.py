@@ -22,7 +22,7 @@ class GetReadinessCheckResourceStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReadinessCheckResourceStatusResponse:
+def _deserialize_json(data: dict) -> GetReadinessCheckResourceStatusResponse:
     out: GetReadinessCheckResourceStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GetReadinessCheckResourceStatusResponse:
         import capo_route53_recovery_readiness.types.readiness
 
         out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness._deserialize_json(
                 data["readiness"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetReadinessCheckResourceStatusResponse:
         import capo_route53_recovery_readiness.types.__list_of_rule_result
 
         out["rules"] = (
-            capo_route53_recovery_readiness.types.__list_of_rule_result.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_rule_result._deserialize_json(
                 data["rules"]
             )
         )

@@ -50,7 +50,7 @@ class Method(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Method:
+def _deserialize_json(data: dict) -> Method:
     out: Method = {}  # type: ignore[typeddict-item]
     if data.get("httpMethod") is not None:
         out["http_method"] = data["httpMethod"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Method:
         import capo_api_gateway.types.map_of_string_to_boolean
 
         out["request_parameters"] = (
-            capo_api_gateway.types.map_of_string_to_boolean.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_boolean._deserialize_json(
                 data["requestParameters"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> Method:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["request_models"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["requestModels"]
             )
         )
@@ -84,21 +84,23 @@ def deserialize_json(data: dict) -> Method:
         import capo_api_gateway.types.map_of_method_response
 
         out["method_responses"] = (
-            capo_api_gateway.types.map_of_method_response.deserialize_json(
+            capo_api_gateway.types.map_of_method_response._deserialize_json(
                 data["methodResponses"]
             )
         )
     if data.get("methodIntegration") is not None:
         import capo_api_gateway.types.integration
 
-        out["method_integration"] = capo_api_gateway.types.integration.deserialize_json(
-            data["methodIntegration"]
+        out["method_integration"] = (
+            capo_api_gateway.types.integration._deserialize_json(
+                data["methodIntegration"]
+            )
         )
     if data.get("authorizationScopes") is not None:
         import capo_api_gateway.types.list_of_string
 
         out["authorization_scopes"] = (
-            capo_api_gateway.types.list_of_string.deserialize_json(
+            capo_api_gateway.types.list_of_string._deserialize_json(
                 data["authorizationScopes"]
             )
         )

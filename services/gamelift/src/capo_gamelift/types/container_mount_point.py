@@ -26,7 +26,7 @@ class ContainerMountPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerMountPoint) -> dict:
+def _serialize_aws_json_1_1(value: ContainerMountPoint) -> dict:
     out: dict = {}
     if "instance_path" in value:
         out["InstancePath"] = value["instance_path"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: ContainerMountPoint) -> dict:
         import capo_gamelift.types.container_mount_point_access_level
 
         out["AccessLevel"] = (
-            capo_gamelift.types.container_mount_point_access_level.serialize_aws_json_1_1(
+            capo_gamelift.types.container_mount_point_access_level._serialize_aws_json_1_1(
                 value["access_level"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerMountPoint:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerMountPoint:
     out: ContainerMountPoint = {}  # type: ignore[typeddict-item]
     if data.get("InstancePath") is not None:
         out["instance_path"] = data["InstancePath"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerMountPoint:
         import capo_gamelift.types.container_mount_point_access_level
 
         out["access_level"] = (
-            capo_gamelift.types.container_mount_point_access_level.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_mount_point_access_level._deserialize_aws_json_1_1(
                 data["AccessLevel"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerMountPoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerMountPoint) -> dict:
+def _serialize_cbor(value: ContainerMountPoint) -> dict:
     out: dict = {}
     if "instance_path" in value:
         out["InstancePath"] = value["instance_path"]
@@ -71,14 +71,14 @@ def serialize_cbor(value: ContainerMountPoint) -> dict:
         import capo_gamelift.types.container_mount_point_access_level
 
         out["AccessLevel"] = (
-            capo_gamelift.types.container_mount_point_access_level.serialize_cbor(
+            capo_gamelift.types.container_mount_point_access_level._serialize_cbor(
                 value["access_level"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerMountPoint:
+def _deserialize_cbor(data: dict) -> ContainerMountPoint:
     out: ContainerMountPoint = {}  # type: ignore[typeddict-item]
     if data.get("InstancePath") is not None:
         out["instance_path"] = data["InstancePath"]
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> ContainerMountPoint:
         import capo_gamelift.types.container_mount_point_access_level
 
         out["access_level"] = (
-            capo_gamelift.types.container_mount_point_access_level.deserialize_cbor(
+            capo_gamelift.types.container_mount_point_access_level._deserialize_cbor(
                 data["AccessLevel"]
             )
         )

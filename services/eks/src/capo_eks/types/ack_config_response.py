@@ -19,7 +19,7 @@ class AckConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AckConfigResponse:
+def _deserialize_json(data: dict) -> AckConfigResponse:
     out: AckConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("enableCrossNamespace") is not None:
         out["enable_cross_namespace"] = data["enableCrossNamespace"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AckConfigResponse:
         import capo_eks.types.ack_disabled_services_list
 
         out["disabled_services"] = (
-            capo_eks.types.ack_disabled_services_list.deserialize_json(
+            capo_eks.types.ack_disabled_services_list._deserialize_json(
                 data["disabledServices"]
             )
         )

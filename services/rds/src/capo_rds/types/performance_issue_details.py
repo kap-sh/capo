@@ -24,23 +24,23 @@ class PerformanceIssueDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PerformanceIssueDetails:
+def _deserialize_query(el: Element) -> PerformanceIssueDetails:
     out: PerformanceIssueDetails = {}  # type: ignore[typeddict-item]
     child_start_time = el.find("StartTime")
     if child_start_time is not None:
         import capo_rds.types.t_stamp
 
-        out["start_time"] = capo_rds.types.t_stamp.deserialize_query(child_start_time)
+        out["start_time"] = capo_rds.types.t_stamp._deserialize_query(child_start_time)
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_rds.types.t_stamp
 
-        out["end_time"] = capo_rds.types.t_stamp.deserialize_query(child_end_time)
+        out["end_time"] = capo_rds.types.t_stamp._deserialize_query(child_end_time)
     child_metrics = el.find("Metrics")
     if child_metrics is not None:
         import capo_rds.types.metric_list
 
-        out["metrics"] = capo_rds.types.metric_list.deserialize_query(child_metrics)
+        out["metrics"] = capo_rds.types.metric_list._deserialize_query(child_metrics)
     child_analysis = el.find("Analysis")
     if child_analysis is not None:
         out["analysis"] = str(child_analysis.text or "")

@@ -11,12 +11,14 @@ AudioMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AudioMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> AudioMetadataList:
     import capo_rekognition.types.audio_metadata
 
     out: AudioMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.audio_metadata.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_rekognition.types.audio_metadata._deserialize_aws_json_1_1(item)
+        )
     return out

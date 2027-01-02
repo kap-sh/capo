@@ -19,13 +19,13 @@ class RecentCaseCommunications(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecentCaseCommunications:
+def _deserialize_aws_json_1_1(data: dict) -> RecentCaseCommunications:
     out: RecentCaseCommunications = {}  # type: ignore[typeddict-item]
     if data.get("communications") is not None:
         import capo_support.types.communication_list
 
         out["communications"] = (
-            capo_support.types.communication_list.deserialize_aws_json_1_1(
+            capo_support.types.communication_list._deserialize_aws_json_1_1(
                 data["communications"]
             )
         )

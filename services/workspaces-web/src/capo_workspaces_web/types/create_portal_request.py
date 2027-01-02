@@ -46,21 +46,21 @@ class CreatePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePortalRequest) -> dict:
+def _serialize_json(value: CreatePortalRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "customer_managed_key" in value:
         out["customerManagedKey"] = value["customer_managed_key"]
     if "additional_encryption_context" in value:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
+            capo_workspaces_web.types.encryption_context_map._serialize_json(
                 value["additional_encryption_context"]
             )
         )
@@ -77,12 +77,14 @@ def serialize_json(value: CreatePortalRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePortalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     return out

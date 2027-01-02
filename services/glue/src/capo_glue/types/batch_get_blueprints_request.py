@@ -21,11 +21,11 @@ class BatchGetBlueprintsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetBlueprintsRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetBlueprintsRequest) -> dict:
     out: dict = {}
     import capo_glue.types.batch_get_blueprint_names
 
-    out["Names"] = capo_glue.types.batch_get_blueprint_names.serialize_aws_json_1_1(
+    out["Names"] = capo_glue.types.batch_get_blueprint_names._serialize_aws_json_1_1(
         value["names"]
     )
     if "include_blueprint" in value:

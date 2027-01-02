@@ -23,7 +23,7 @@ SelfManagedLatticeResource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedLatticeResource) -> dict:
+def _serialize_json(value: SelfManagedLatticeResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SelfManagedLatticeResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: SelfManagedLatticeResource) -> dict:
         raise SerializationError("SelfManagedLatticeResource: no variant present")
 
 
-def deserialize_json(data: dict) -> SelfManagedLatticeResource:
+def _deserialize_json(data: dict) -> SelfManagedLatticeResource:
     if data.get("resourceConfigurationIdentifier") is not None:
         return {
             "resourceConfigurationIdentifier": data["resourceConfigurationIdentifier"]

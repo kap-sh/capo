@@ -13,19 +13,19 @@ GlobalNodeGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalNodeGroupList:
+def _deserialize_query(el: Element) -> GlobalNodeGroupList:
     import capo_elasticache.types.global_node_group
 
     out: GlobalNodeGroupList = []
     for child in el.findall("GlobalNodeGroup"):
-        out.append(capo_elasticache.types.global_node_group.deserialize_query(child))
+        out.append(capo_elasticache.types.global_node_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> GlobalNodeGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> GlobalNodeGroupList:
     import capo_elasticache.types.global_node_group
 
     out: GlobalNodeGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.global_node_group.deserialize_query(child))
+        out.append(capo_elasticache.types.global_node_group._deserialize_query(child))
     return out

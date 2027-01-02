@@ -8,6 +8,6 @@ class DeleteResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourcePolicyOutput:
+def _deserialize_json(data: dict) -> DeleteResourcePolicyOutput:
     out: DeleteResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     return out

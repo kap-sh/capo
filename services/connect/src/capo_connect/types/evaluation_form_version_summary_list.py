@@ -11,7 +11,7 @@ EvaluationFormVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationFormVersionSummaryList:
+def _deserialize_json(data: list) -> EvaluationFormVersionSummaryList:
     import capo_connect.types.evaluation_form_version_summary
 
     out: EvaluationFormVersionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EvaluationFormVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_version_summary.deserialize_json(item)
+            capo_connect.types.evaluation_form_version_summary._deserialize_json(item)
         )
     return out

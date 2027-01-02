@@ -44,7 +44,7 @@ class ContactMethod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
+def _deserialize_aws_json_1_1(data: dict) -> ContactMethod:
     out: ContactMethod = {}  # type: ignore[typeddict-item]
     if data.get("contactEndpoint") is not None:
         out["contact_endpoint"] = data["contactEndpoint"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
         import capo_lightsail.types.contact_method_status
 
         out["status"] = (
-            capo_lightsail.types.contact_method_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.contact_method_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
         import capo_lightsail.types.contact_protocol
 
         out["protocol"] = (
-            capo_lightsail.types.contact_protocol.deserialize_aws_json_1_1(
+            capo_lightsail.types.contact_protocol._deserialize_aws_json_1_1(
                 data["protocol"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

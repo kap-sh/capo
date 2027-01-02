@@ -24,12 +24,12 @@ class OnBehalfOfTokenExchangeConfigType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnBehalfOfTokenExchangeConfigType) -> dict:
+def _serialize_json(value: OnBehalfOfTokenExchangeConfigType) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_grant_type_type
 
     out["grantType"] = (
-        capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_grant_type_type.serialize_json(
+        capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_grant_type_type._serialize_json(
             value["grant_type"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: OnBehalfOfTokenExchangeConfigType) -> dict:
         import capo_bedrock_agentcore_control.types.token_exchange_grant_type_config_type
 
         out["tokenExchangeGrantTypeConfig"] = (
-            capo_bedrock_agentcore_control.types.token_exchange_grant_type_config_type.serialize_json(
+            capo_bedrock_agentcore_control.types.token_exchange_grant_type_config_type._serialize_json(
                 value["token_exchange_grant_type_config"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: OnBehalfOfTokenExchangeConfigType) -> dict:
         import capo_bedrock_agentcore_control.types.on_behalf_of_authentication_config
 
         out["onBehalfOfAuthenticationConfig"] = (
-            capo_bedrock_agentcore_control.types.on_behalf_of_authentication_config.serialize_json(
+            capo_bedrock_agentcore_control.types.on_behalf_of_authentication_config._serialize_json(
                 value["on_behalf_of_authentication_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigType:
+def _deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigType:
     out: OnBehalfOfTokenExchangeConfigType = {}  # type: ignore[typeddict-item]
     if data.get("grantType") is not None:
         import capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_grant_type_type
 
         out["grant_type"] = (
-            capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_grant_type_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_grant_type_type._deserialize_json(
                 data["grantType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigType:
         import capo_bedrock_agentcore_control.types.token_exchange_grant_type_config_type
 
         out["token_exchange_grant_type_config"] = (
-            capo_bedrock_agentcore_control.types.token_exchange_grant_type_config_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.token_exchange_grant_type_config_type._deserialize_json(
                 data["tokenExchangeGrantTypeConfig"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigType:
         import capo_bedrock_agentcore_control.types.on_behalf_of_authentication_config
 
         out["on_behalf_of_authentication_config"] = (
-            capo_bedrock_agentcore_control.types.on_behalf_of_authentication_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.on_behalf_of_authentication_config._deserialize_json(
                 data["onBehalfOfAuthenticationConfig"]
             )
         )

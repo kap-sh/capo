@@ -14,7 +14,7 @@ class GetPermissionPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPermissionPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPermissionPolicyResponse:
     out: GetPermissionPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

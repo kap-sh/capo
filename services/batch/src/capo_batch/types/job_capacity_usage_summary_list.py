@@ -11,12 +11,12 @@ JobCapacityUsageSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobCapacityUsageSummaryList:
+def _deserialize_json(data: list) -> JobCapacityUsageSummaryList:
     import capo_batch.types.job_capacity_usage_summary
 
     out: JobCapacityUsageSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.job_capacity_usage_summary.deserialize_json(item))
+        out.append(capo_batch.types.job_capacity_usage_summary._deserialize_json(item))
     return out

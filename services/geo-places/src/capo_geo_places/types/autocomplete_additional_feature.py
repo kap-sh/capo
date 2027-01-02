@@ -6,5 +6,5 @@ AutocompleteAdditionalFeature: TypeAlias = Literal["Core",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteAdditionalFeature) -> str:
+def _serialize_json(value: AutocompleteAdditionalFeature) -> str:
     return value

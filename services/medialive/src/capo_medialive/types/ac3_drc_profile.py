@@ -10,9 +10,9 @@ Ac3DrcProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3DrcProfile) -> str:
+def _serialize_json(value: Ac3DrcProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac3DrcProfile:
+def _deserialize_json(data: str) -> Ac3DrcProfile:
     return cast(Ac3DrcProfile, data)

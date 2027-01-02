@@ -14,11 +14,11 @@ class BatchGetInvoiceProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetInvoiceProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetInvoiceProfileRequest) -> dict:
     out: dict = {}
     import capo_invoicing.types.account_id_list
 
-    out["AccountIds"] = capo_invoicing.types.account_id_list.serialize_aws_json_1_0(
+    out["AccountIds"] = capo_invoicing.types.account_id_list._serialize_aws_json_1_0(
         value["account_ids"]
     )
     return out

@@ -9,9 +9,9 @@ AccessControlTokenType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlTokenType) -> str:
+def _serialize_json(value: AccessControlTokenType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessControlTokenType:
+def _deserialize_json(data: str) -> AccessControlTokenType:
     return cast(AccessControlTokenType, data)

@@ -11,21 +11,21 @@ __listOfInputClipping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputClipping) -> list:
+def _serialize_json(value: __listOfInputClipping) -> list:
     import capo_mediaconvert.types.input_clipping
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.input_clipping.serialize_json(item))
+        out.append(capo_mediaconvert.types.input_clipping._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfInputClipping:
+def _deserialize_json(data: list) -> __listOfInputClipping:
     import capo_mediaconvert.types.input_clipping
 
     out: __listOfInputClipping = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.input_clipping.deserialize_json(item))
+        out.append(capo_mediaconvert.types.input_clipping._deserialize_json(item))
     return out

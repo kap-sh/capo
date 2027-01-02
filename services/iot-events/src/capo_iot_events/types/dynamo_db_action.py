@@ -40,7 +40,7 @@ class DynamoDBAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamoDBAction) -> dict:
+def _serialize_json(value: DynamoDBAction) -> dict:
     out: dict = {}
     if "hash_key_type" in value:
         out["hashKeyType"] = value["hash_key_type"]
@@ -60,11 +60,11 @@ def serialize_json(value: DynamoDBAction) -> dict:
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> DynamoDBAction:
+def _deserialize_json(data: dict) -> DynamoDBAction:
     out: DynamoDBAction = {}  # type: ignore[typeddict-item]
     if data.get("hashKeyType") is not None:
         out["hash_key_type"] = data["hashKeyType"]
@@ -93,5 +93,7 @@ def deserialize_json(data: dict) -> DynamoDBAction:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

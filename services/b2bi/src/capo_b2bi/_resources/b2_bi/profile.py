@@ -99,16 +99,16 @@ class Profile:
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_profile_request
 
-            return capo_b2bi.types.create_profile_request.redact_sensitive(input_)
+            return capo_b2bi.types.create_profile_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.create_profile_response.CreateProfileResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_profile_response
 
-            return capo_b2bi.types.create_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.create_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProfile",
@@ -180,9 +180,9 @@ class Profile:
         ) -> dict[str, Any]:
             import capo_b2bi.types.get_profile_response
 
-            return capo_b2bi.types.get_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.get_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetProfile", redact_output=_redact_output),
         )
@@ -252,16 +252,16 @@ class Profile:
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_profile_request
 
-            return capo_b2bi.types.update_profile_request.redact_sensitive(input_)
+            return capo_b2bi.types.update_profile_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.update_profile_response.UpdateProfileResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_profile_response
 
-            return capo_b2bi.types.update_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.update_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProfile",
@@ -327,7 +327,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_b2bi.types.delete_profile_request.DeleteProfileRequest = {
@@ -382,7 +382,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_b2bi.types.list_profiles_request.ListProfilesRequest = {}
@@ -463,16 +463,16 @@ class AsyncProfile:
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_profile_request
 
-            return capo_b2bi.types.create_profile_request.redact_sensitive(input_)
+            return capo_b2bi.types.create_profile_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.create_profile_response.CreateProfileResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_profile_response
 
-            return capo_b2bi.types.create_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.create_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProfile",
@@ -547,9 +547,9 @@ class AsyncProfile:
         ) -> dict[str, Any]:
             import capo_b2bi.types.get_profile_response
 
-            return capo_b2bi.types.get_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.get_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetProfile", redact_output=_redact_output),
         )
@@ -620,16 +620,16 @@ class AsyncProfile:
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_profile_request
 
-            return capo_b2bi.types.update_profile_request.redact_sensitive(input_)
+            return capo_b2bi.types.update_profile_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.update_profile_response.UpdateProfileResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_profile_response
 
-            return capo_b2bi.types.update_profile_response.redact_sensitive(output)
+            return capo_b2bi.types.update_profile_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProfile",
@@ -696,7 +696,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_b2bi.types.delete_profile_request.DeleteProfileRequest = {
@@ -752,7 +752,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_b2bi.types.list_profiles_request.ListProfilesRequest = {}

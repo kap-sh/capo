@@ -40,7 +40,7 @@ class RegistrySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistrySummary:
+def _deserialize_json(data: dict) -> RegistrySummary:
     out: RegistrySummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_bedrock_agentcore_control.types.registry_authorizer_type
 
         out["authorizer_type"] = (
-            capo_bedrock_agentcore_control.types.registry_authorizer_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_authorizer_type._deserialize_json(
                 data["authorizerType"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_bedrock_agentcore_control.types.registry_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.registry_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_status._deserialize_json(
                 data["status"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> RegistrySummary:
     return out
 
 
-def redact_sensitive(value: RegistrySummary) -> dict[str, Any]:
+def _redact_sensitive(value: RegistrySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

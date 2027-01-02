@@ -20,11 +20,11 @@ class ChangeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeRequest) -> dict:
+def _serialize_json(value: ChangeRequest) -> dict:
     out: dict = {}
     import capo_finspace.types.change_type
 
-    out["changeType"] = capo_finspace.types.change_type.serialize_json(
+    out["changeType"] = capo_finspace.types.change_type._serialize_json(
         value["change_type"]
     )
     if "s3_path" in value:
@@ -33,12 +33,12 @@ def serialize_json(value: ChangeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ChangeRequest:
+def _deserialize_json(data: dict) -> ChangeRequest:
     out: ChangeRequest = {}  # type: ignore[typeddict-item]
     if data.get("changeType") is not None:
         import capo_finspace.types.change_type
 
-        out["change_type"] = capo_finspace.types.change_type.deserialize_json(
+        out["change_type"] = capo_finspace.types.change_type._deserialize_json(
             data["changeType"]
         )
     else:

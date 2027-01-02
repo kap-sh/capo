@@ -59,7 +59,7 @@ class OutpostResolver(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OutpostResolver:
+def _deserialize_aws_json_1_1(data: dict) -> OutpostResolver:
     out: OutpostResolver = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutpostResolver:
         import capo_route53resolver.types.outpost_resolver_status
 
         out["status"] = (
-            capo_route53resolver.types.outpost_resolver_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.outpost_resolver_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

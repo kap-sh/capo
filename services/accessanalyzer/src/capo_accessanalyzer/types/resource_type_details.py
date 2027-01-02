@@ -13,7 +13,7 @@ class ResourceTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTypeDetails:
+def _deserialize_json(data: dict) -> ResourceTypeDetails:
     out: ResourceTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("totalActivePublic") is not None:
         out["total_active_public"] = data["totalActivePublic"]

@@ -11,21 +11,23 @@ SsmParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SsmParameters) -> dict:
+def _serialize_json(input_to_serialize: SsmParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_ssm_incidents.types.ssm_parameter_values
 
-        out[key] = capo_ssm_incidents.types.ssm_parameter_values.serialize_json(value)
+        out[key] = capo_ssm_incidents.types.ssm_parameter_values._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> SsmParameters:
+def _deserialize_json(data: dict) -> SsmParameters:
     out: SsmParameters = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_ssm_incidents.types.ssm_parameter_values
 
-        out[key] = capo_ssm_incidents.types.ssm_parameter_values.deserialize_json(value)
+        out[key] = capo_ssm_incidents.types.ssm_parameter_values._deserialize_json(
+            value
+        )
     return out

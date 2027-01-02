@@ -11,7 +11,7 @@ UserProfileList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UserProfileList:
+def _deserialize_aws_json_1_1(data: list) -> UserProfileList:
     import capo_sagemaker.types.user_profile_details
 
     out: UserProfileList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> UserProfileList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.user_profile_details.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.user_profile_details._deserialize_aws_json_1_1(item)
         )
     return out

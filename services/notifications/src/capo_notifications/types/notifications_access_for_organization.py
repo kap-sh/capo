@@ -14,12 +14,12 @@ class NotificationsAccessForOrganization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationsAccessForOrganization:
+def _deserialize_json(data: dict) -> NotificationsAccessForOrganization:
     out: NotificationsAccessForOrganization = {}  # type: ignore[typeddict-item]
     if data.get("accessStatus") is not None:
         import capo_notifications.types.access_status
 
-        out["access_status"] = capo_notifications.types.access_status.deserialize_json(
+        out["access_status"] = capo_notifications.types.access_status._deserialize_json(
             data["accessStatus"]
         )
     else:

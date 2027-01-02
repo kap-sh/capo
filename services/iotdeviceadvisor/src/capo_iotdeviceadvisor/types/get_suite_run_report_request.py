@@ -16,6 +16,6 @@ class GetSuiteRunReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSuiteRunReportRequest) -> dict:
+def _serialize_json(value: GetSuiteRunReportRequest) -> dict:
     out: dict = {}
     return out

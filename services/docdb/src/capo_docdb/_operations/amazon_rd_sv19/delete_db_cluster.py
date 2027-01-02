@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterSnapshotAlreadyExistsFault":
-            raise capo_docdb.errors.db_cluster_snapshot_already_exists_fault.DBClusterSnapshotAlreadyExistsFault.from_query(
+            raise capo_docdb.errors.db_cluster_snapshot_already_exists_fault.DBClusterSnapshotAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterSnapshotStateFault":
-            raise capo_docdb.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotQuotaExceeded":
-            raise capo_docdb.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault.from_query(
+            raise capo_docdb.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DeleteDBClusterResult")
     out: capo_docdb.types.delete_db_cluster_result.DeleteDBClusterResult = (
-        capo_docdb.types.delete_db_cluster_result.deserialize_query(
+        capo_docdb.types.delete_db_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DeleteDBClusterResult")
     out: capo_docdb.types.delete_db_cluster_result.DeleteDBClusterResult = (
-        capo_docdb.types.delete_db_cluster_result.deserialize_query(
+        capo_docdb.types.delete_db_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteDBCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.delete_db_cluster_message.serialize_query(input_, pairs, "")
+    capo_docdb.types.delete_db_cluster_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

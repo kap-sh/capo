@@ -21,26 +21,26 @@ class LoggingDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingDestination) -> dict:
+def _serialize_json(value: LoggingDestination) -> dict:
     out: dict = {}
     import capo_amp.types.cloud_watch_log_destination
 
-    out["cloudWatchLogs"] = capo_amp.types.cloud_watch_log_destination.serialize_json(
+    out["cloudWatchLogs"] = capo_amp.types.cloud_watch_log_destination._serialize_json(
         value["cloud_watch_logs"]
     )
     import capo_amp.types.logging_filter
 
-    out["filters"] = capo_amp.types.logging_filter.serialize_json(value["filters"])
+    out["filters"] = capo_amp.types.logging_filter._serialize_json(value["filters"])
     return out
 
 
-def deserialize_json(data: dict) -> LoggingDestination:
+def _deserialize_json(data: dict) -> LoggingDestination:
     out: LoggingDestination = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogs") is not None:
         import capo_amp.types.cloud_watch_log_destination
 
         out["cloud_watch_logs"] = (
-            capo_amp.types.cloud_watch_log_destination.deserialize_json(
+            capo_amp.types.cloud_watch_log_destination._deserialize_json(
                 data["cloudWatchLogs"]
             )
         )
@@ -49,7 +49,9 @@ def deserialize_json(data: dict) -> LoggingDestination:
     if data.get("filters") is not None:
         import capo_amp.types.logging_filter
 
-        out["filters"] = capo_amp.types.logging_filter.deserialize_json(data["filters"])
+        out["filters"] = capo_amp.types.logging_filter._deserialize_json(
+            data["filters"]
+        )
     else:
         raise DeserializationError("LoggingDestination.filters required")
     return out

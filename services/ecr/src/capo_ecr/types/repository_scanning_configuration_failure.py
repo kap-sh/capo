@@ -24,7 +24,7 @@ class RepositoryScanningConfigurationFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RepositoryScanningConfigurationFailure:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryScanningConfigurationFailure:
     out: RepositoryScanningConfigurationFailure = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryScanningConfigurationFailu
         import capo_ecr.types.scanning_configuration_failure_code
 
         out["failure_code"] = (
-            capo_ecr.types.scanning_configuration_failure_code.deserialize_aws_json_1_1(
+            capo_ecr.types.scanning_configuration_failure_code._deserialize_aws_json_1_1(
                 data["failureCode"]
             )
         )

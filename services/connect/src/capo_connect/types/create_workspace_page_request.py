@@ -29,7 +29,7 @@ class CreateWorkspacePageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspacePageRequest) -> dict:
+def _serialize_json(value: CreateWorkspacePageRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Page"] = value["page"]

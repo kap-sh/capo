@@ -19,13 +19,13 @@ class JobEngineVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobEngineVersion:
+def _deserialize_json(data: dict) -> JobEngineVersion:
     out: JobEngineVersion = {}  # type: ignore[typeddict-item]
     if data.get("expirationDate") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
         out["expiration_date"] = (
-            capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+            capo_mediaconvert.types.__timestamp_unix._deserialize_json(
                 data["expirationDate"]
             )
         )

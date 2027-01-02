@@ -14,6 +14,6 @@ class DeleteIdMappingWorkflowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIdMappingWorkflowInput) -> dict:
+def _serialize_json(value: DeleteIdMappingWorkflowInput) -> dict:
     out: dict = {}
     return out

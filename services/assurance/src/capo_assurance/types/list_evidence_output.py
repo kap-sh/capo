@@ -17,12 +17,12 @@ class ListEvidenceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEvidenceOutput:
+def _deserialize_cbor(data: dict) -> ListEvidenceOutput:
     out: ListEvidenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("evidence") is not None:
         import capo_assurance.types.evidence_summary_list
 
-        out["evidence"] = capo_assurance.types.evidence_summary_list.deserialize_cbor(
+        out["evidence"] = capo_assurance.types.evidence_summary_list._deserialize_cbor(
             data["evidence"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_cbor(data: dict) -> ListEvidenceOutput:
     return out
 
 
-def redact_sensitive(value: ListEvidenceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEvidenceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "evidence" in value:
         import capo_assurance.types.evidence_summary_list
 
-        out["evidence"] = capo_assurance.types.evidence_summary_list.redact_sensitive(
+        out["evidence"] = capo_assurance.types.evidence_summary_list._redact_sensitive(
             value["evidence"]
         )
     return out

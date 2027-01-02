@@ -19,12 +19,12 @@ class TextToSqlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextToSqlConfiguration) -> dict:
+def _serialize_json(value: TextToSqlConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.text_to_sql_configuration_type
 
     out["type"] = (
-        capo_bedrock_agent_runtime.types.text_to_sql_configuration_type.serialize_json(
+        capo_bedrock_agent_runtime.types.text_to_sql_configuration_type._serialize_json(
             value["type"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: TextToSqlConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.text_to_sql_knowledge_base_configuration
 
         out["knowledgeBaseConfiguration"] = (
-            capo_bedrock_agent_runtime.types.text_to_sql_knowledge_base_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.text_to_sql_knowledge_base_configuration._serialize_json(
                 value["knowledge_base_configuration"]
             )
         )

@@ -18,7 +18,7 @@ class BatchGetCollaborationAnalysisTemplateError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateError:
+def _deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateError:
     out: BatchGetCollaborationAnalysisTemplateError = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

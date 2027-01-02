@@ -28,7 +28,7 @@ GuardrailContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentBlock) -> dict:
+def _serialize_json(value: GuardrailContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GuardrailContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: GuardrailContentBlock) -> dict:
         import capo_bedrock_runtime.types.guardrail_text_block
 
         return {
-            "text": capo_bedrock_runtime.types.guardrail_text_block.serialize_json(
+            "text": capo_bedrock_runtime.types.guardrail_text_block._serialize_json(
                 value["text"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: GuardrailContentBlock) -> dict:
         import capo_bedrock_runtime.types.guardrail_image_block
 
         return {
-            "image": capo_bedrock_runtime.types.guardrail_image_block.serialize_json(
+            "image": capo_bedrock_runtime.types.guardrail_image_block._serialize_json(
                 value["image"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: GuardrailContentBlock) -> dict:
         raise SerializationError("GuardrailContentBlock: no variant present")
 
 
-def redact_sensitive(value: GuardrailContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         out["image"] = "*** Sensitive Data Redacted ***"

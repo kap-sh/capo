@@ -19,12 +19,12 @@ class UpdateUserHierarchyStructureRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserHierarchyStructureRequest) -> dict:
+def _serialize_json(value: UpdateUserHierarchyStructureRequest) -> dict:
     out: dict = {}
     import capo_connect.types.hierarchy_structure_update
 
     out["HierarchyStructure"] = (
-        capo_connect.types.hierarchy_structure_update.serialize_json(
+        capo_connect.types.hierarchy_structure_update._serialize_json(
             value["hierarchy_structure"]
         )
     )

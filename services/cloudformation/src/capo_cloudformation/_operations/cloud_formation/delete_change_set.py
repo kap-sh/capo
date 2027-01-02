@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidChangeSetStatus":
-            raise capo_cloudformation.errors.invalid_change_set_status_exception.InvalidChangeSetStatusException.from_query(
+            raise capo_cloudformation.errors.invalid_change_set_status_exception.InvalidChangeSetStatusException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -103,7 +103,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteChangeSet"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.delete_change_set_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.delete_change_set_input._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

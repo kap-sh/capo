@@ -29,7 +29,7 @@ class ListPropertiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPropertiesRequest) -> dict:
+def _serialize_json(value: ListPropertiesRequest) -> dict:
     out: dict = {}
     if "component_name" in value:
         out["componentName"] = value["component_name"]

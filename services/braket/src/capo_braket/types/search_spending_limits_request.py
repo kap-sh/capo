@@ -20,7 +20,7 @@ class SearchSpendingLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSpendingLimitsRequest) -> dict:
+def _serialize_json(value: SearchSpendingLimitsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -30,7 +30,7 @@ def serialize_json(value: SearchSpendingLimitsRequest) -> dict:
         import capo_braket.types.search_spending_limits_filter_list
 
         out["filters"] = (
-            capo_braket.types.search_spending_limits_filter_list.serialize_json(
+            capo_braket.types.search_spending_limits_filter_list._serialize_json(
                 value["filters"]
             )
         )

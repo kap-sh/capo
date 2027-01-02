@@ -25,21 +25,21 @@ class DefinitionRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefinitionRepository) -> dict:
+def _serialize_json(value: DefinitionRepository) -> dict:
     out: dict = {}
     out["connectionArn"] = value["connection_arn"]
     out["fullRepositoryId"] = value["full_repository_id"]
     if "source_reference" in value:
         import capo_omics.types.source_reference
 
-        out["sourceReference"] = capo_omics.types.source_reference.serialize_json(
+        out["sourceReference"] = capo_omics.types.source_reference._serialize_json(
             value["source_reference"]
         )
     if "exclude_file_patterns" in value:
         import capo_omics.types.exclude_file_pattern_list
 
         out["excludeFilePatterns"] = (
-            capo_omics.types.exclude_file_pattern_list.serialize_json(
+            capo_omics.types.exclude_file_pattern_list._serialize_json(
                 value["exclude_file_patterns"]
             )
         )

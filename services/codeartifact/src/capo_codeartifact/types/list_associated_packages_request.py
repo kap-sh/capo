@@ -31,6 +31,6 @@ class ListAssociatedPackagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedPackagesRequest) -> dict:
+def _serialize_json(value: ListAssociatedPackagesRequest) -> dict:
     out: dict = {}
     return out

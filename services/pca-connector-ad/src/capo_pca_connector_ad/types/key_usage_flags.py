@@ -17,7 +17,7 @@ class KeyUsageFlags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyUsageFlags) -> dict:
+def _serialize_json(value: KeyUsageFlags) -> dict:
     out: dict = {}
     if "digital_signature" in value:
         out["DigitalSignature"] = value["digital_signature"]
@@ -32,7 +32,7 @@ def serialize_json(value: KeyUsageFlags) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KeyUsageFlags:
+def _deserialize_json(data: dict) -> KeyUsageFlags:
     out: KeyUsageFlags = {}  # type: ignore[typeddict-item]
     if data.get("DigitalSignature") is not None:
         out["digital_signature"] = data["DigitalSignature"]

@@ -23,7 +23,7 @@ class AvailabilityZoneImpairmentPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AvailabilityZoneImpairmentPolicy, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,14 +37,14 @@ def serialize_query(
     if "impaired_zone_health_check_behavior" in value:
         import capo_auto_scaling.types.impaired_zone_health_check_behavior
 
-        capo_auto_scaling.types.impaired_zone_health_check_behavior.serialize_query(
+        capo_auto_scaling.types.impaired_zone_health_check_behavior._serialize_query(
             value["impaired_zone_health_check_behavior"],
             pairs,
             f"{key_prefix}ImpairedZoneHealthCheckBehavior",
         )
 
 
-def deserialize_query(el: Element) -> AvailabilityZoneImpairmentPolicy:
+def _deserialize_query(el: Element) -> AvailabilityZoneImpairmentPolicy:
     out: AvailabilityZoneImpairmentPolicy = {}  # type: ignore[typeddict-item]
     child_zonal_shift_enabled = el.find("ZonalShiftEnabled")
     if child_zonal_shift_enabled is not None:
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> AvailabilityZoneImpairmentPolicy:
         import capo_auto_scaling.types.impaired_zone_health_check_behavior
 
         out["impaired_zone_health_check_behavior"] = (
-            capo_auto_scaling.types.impaired_zone_health_check_behavior.deserialize_query(
+            capo_auto_scaling.types.impaired_zone_health_check_behavior._deserialize_query(
                 child_impaired_zone_health_check_behavior
             )
         )

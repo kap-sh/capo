@@ -11,18 +11,18 @@ MatchingAttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingAttributesList) -> list:
+def _serialize_json(value: MatchingAttributesList) -> list:
     import capo_customer_profiles.types.matching_attributes
 
     out: list = []
     for item in value:
         out.append(
-            capo_customer_profiles.types.matching_attributes.serialize_json(item)
+            capo_customer_profiles.types.matching_attributes._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MatchingAttributesList:
+def _deserialize_json(data: list) -> MatchingAttributesList:
     import capo_customer_profiles.types.matching_attributes
 
     out: MatchingAttributesList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> MatchingAttributesList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.matching_attributes.deserialize_json(item)
+            capo_customer_profiles.types.matching_attributes._deserialize_json(item)
         )
     return out

@@ -26,13 +26,13 @@ class WorkerLogDeliveryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkerLogDeliveryDescription:
+def _deserialize_json(data: dict) -> WorkerLogDeliveryDescription:
     out: WorkerLogDeliveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogs") is not None:
         import capo_kafkaconnect.types.cloud_watch_logs_log_delivery_description
 
         out["cloud_watch_logs"] = (
-            capo_kafkaconnect.types.cloud_watch_logs_log_delivery_description.deserialize_json(
+            capo_kafkaconnect.types.cloud_watch_logs_log_delivery_description._deserialize_json(
                 data["cloudWatchLogs"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> WorkerLogDeliveryDescription:
         import capo_kafkaconnect.types.firehose_log_delivery_description
 
         out["firehose"] = (
-            capo_kafkaconnect.types.firehose_log_delivery_description.deserialize_json(
+            capo_kafkaconnect.types.firehose_log_delivery_description._deserialize_json(
                 data["firehose"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> WorkerLogDeliveryDescription:
         import capo_kafkaconnect.types.s3_log_delivery_description
 
         out["s3"] = (
-            capo_kafkaconnect.types.s3_log_delivery_description.deserialize_json(
+            capo_kafkaconnect.types.s3_log_delivery_description._deserialize_json(
                 data["s3"]
             )
         )

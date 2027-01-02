@@ -61,7 +61,7 @@ class StackInstance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackInstance:
+def _deserialize_query(el: Element) -> StackInstance:
     out: StackInstance = {}  # type: ignore[typeddict-item]
     child_stack_set_id = el.find("StackSetId")
     if child_stack_set_id is not None:
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> StackInstance:
         import capo_cloudformation.types.parameters
 
         out["parameter_overrides"] = (
-            capo_cloudformation.types.parameters.deserialize_query(
+            capo_cloudformation.types.parameters._deserialize_query(
                 child_parameter_overrides
             )
         )
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> StackInstance:
         import capo_cloudformation.types.stack_instance_status
 
         out["status"] = (
-            capo_cloudformation.types.stack_instance_status.deserialize_query(
+            capo_cloudformation.types.stack_instance_status._deserialize_query(
                 child_status
             )
         )
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> StackInstance:
         import capo_cloudformation.types.stack_instance_comprehensive_status
 
         out["stack_instance_status"] = (
-            capo_cloudformation.types.stack_instance_comprehensive_status.deserialize_query(
+            capo_cloudformation.types.stack_instance_comprehensive_status._deserialize_query(
                 child_stack_instance_status
             )
         )
@@ -113,7 +113,7 @@ def deserialize_query(el: Element) -> StackInstance:
         import capo_cloudformation.types.stack_drift_status
 
         out["drift_status"] = (
-            capo_cloudformation.types.stack_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_drift_status._deserialize_query(
                 child_drift_status
             )
         )
@@ -122,7 +122,7 @@ def deserialize_query(el: Element) -> StackInstance:
         import capo_cloudformation.types.timestamp
 
         out["last_drift_check_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_last_drift_check_timestamp
             )
         )

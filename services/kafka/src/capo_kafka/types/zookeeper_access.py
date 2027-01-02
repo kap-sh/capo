@@ -14,14 +14,14 @@ class ZookeeperAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZookeeperAccess) -> dict:
+def _serialize_json(value: ZookeeperAccess) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> ZookeeperAccess:
+def _deserialize_json(data: dict) -> ZookeeperAccess:
     out: ZookeeperAccess = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

@@ -22,51 +22,51 @@ class DiscoveryExclusionFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveryExclusionFilters) -> dict:
+def _serialize_json(value: DiscoveryExclusionFilters) -> dict:
     out: dict = {}
     if "organizational_unit_ids" in value:
         import capo_apiportal.types.organizational_unit_id_list
 
         out["organizationalUnitIds"] = (
-            capo_apiportal.types.organizational_unit_id_list.serialize_json(
+            capo_apiportal.types.organizational_unit_id_list._serialize_json(
                 value["organizational_unit_ids"]
             )
         )
     if "account_ids" in value:
         import capo_apiportal.types.account_id_list
 
-        out["accountIds"] = capo_apiportal.types.account_id_list.serialize_json(
+        out["accountIds"] = capo_apiportal.types.account_id_list._serialize_json(
             value["account_ids"]
         )
     if "resource_arns" in value:
         import capo_apiportal.types.resource_arn_list
 
-        out["resourceArns"] = capo_apiportal.types.resource_arn_list.serialize_json(
+        out["resourceArns"] = capo_apiportal.types.resource_arn_list._serialize_json(
             value["resource_arns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DiscoveryExclusionFilters:
+def _deserialize_json(data: dict) -> DiscoveryExclusionFilters:
     out: DiscoveryExclusionFilters = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitIds") is not None:
         import capo_apiportal.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_apiportal.types.organizational_unit_id_list.deserialize_json(
+            capo_apiportal.types.organizational_unit_id_list._deserialize_json(
                 data["organizationalUnitIds"]
             )
         )
     if data.get("accountIds") is not None:
         import capo_apiportal.types.account_id_list
 
-        out["account_ids"] = capo_apiportal.types.account_id_list.deserialize_json(
+        out["account_ids"] = capo_apiportal.types.account_id_list._deserialize_json(
             data["accountIds"]
         )
     if data.get("resourceArns") is not None:
         import capo_apiportal.types.resource_arn_list
 
-        out["resource_arns"] = capo_apiportal.types.resource_arn_list.deserialize_json(
+        out["resource_arns"] = capo_apiportal.types.resource_arn_list._deserialize_json(
             data["resourceArns"]
         )
     return out

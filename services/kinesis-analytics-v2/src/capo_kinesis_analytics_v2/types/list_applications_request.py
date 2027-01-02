@@ -21,7 +21,7 @@ class ListApplicationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
     out: dict = {}
     if "limit" in value:
         out["Limit"] = value["limit"]

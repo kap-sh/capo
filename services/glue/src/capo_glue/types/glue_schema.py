@@ -16,26 +16,26 @@ class GlueSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlueSchema) -> dict:
+def _serialize_aws_json_1_1(value: GlueSchema) -> dict:
     out: dict = {}
     if "columns" in value:
         import capo_glue.types.glue_studio_schema_column_list
 
         out["Columns"] = (
-            capo_glue.types.glue_studio_schema_column_list.serialize_aws_json_1_1(
+            capo_glue.types.glue_studio_schema_column_list._serialize_aws_json_1_1(
                 value["columns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlueSchema:
+def _deserialize_aws_json_1_1(data: dict) -> GlueSchema:
     out: GlueSchema = {}  # type: ignore[typeddict-item]
     if data.get("Columns") is not None:
         import capo_glue.types.glue_studio_schema_column_list
 
         out["columns"] = (
-            capo_glue.types.glue_studio_schema_column_list.deserialize_aws_json_1_1(
+            capo_glue.types.glue_studio_schema_column_list._deserialize_aws_json_1_1(
                 data["Columns"]
             )
         )

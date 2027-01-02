@@ -8,11 +8,11 @@ class InternetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternetConfiguration) -> dict:
+def _serialize_json(value: InternetConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> InternetConfiguration:
+def _deserialize_json(data: dict) -> InternetConfiguration:
     out: InternetConfiguration = {}  # type: ignore[typeddict-item]
     return out

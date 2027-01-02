@@ -9,9 +9,9 @@ InferenceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceType) -> str:
+def _serialize_json(value: InferenceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InferenceType:
+def _deserialize_json(data: str) -> InferenceType:
     return cast(InferenceType, data)

@@ -25,6 +25,6 @@ class ListThemeAliasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThemeAliasesRequest) -> dict:
+def _serialize_json(value: ListThemeAliasesRequest) -> dict:
     out: dict = {}
     return out

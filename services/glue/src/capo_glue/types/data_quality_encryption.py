@@ -19,13 +19,13 @@ class DataQualityEncryption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityEncryption) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityEncryption) -> dict:
     out: dict = {}
     if "data_quality_encryption_mode" in value:
         import capo_glue.types.data_quality_encryption_mode
 
         out["DataQualityEncryptionMode"] = (
-            capo_glue.types.data_quality_encryption_mode.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_encryption_mode._serialize_aws_json_1_1(
                 value["data_quality_encryption_mode"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: DataQualityEncryption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityEncryption:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityEncryption:
     out: DataQualityEncryption = {}  # type: ignore[typeddict-item]
     if data.get("DataQualityEncryptionMode") is not None:
         import capo_glue.types.data_quality_encryption_mode
 
         out["data_quality_encryption_mode"] = (
-            capo_glue.types.data_quality_encryption_mode.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_encryption_mode._deserialize_aws_json_1_1(
                 data["DataQualityEncryptionMode"]
             )
         )

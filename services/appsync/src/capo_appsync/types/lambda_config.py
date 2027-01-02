@@ -14,23 +14,23 @@ class LambdaConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaConfig) -> dict:
+def _serialize_json(value: LambdaConfig) -> dict:
     out: dict = {}
     if "invoke_type" in value:
         import capo_appsync.types.invoke_type
 
-        out["invokeType"] = capo_appsync.types.invoke_type.serialize_json(
+        out["invokeType"] = capo_appsync.types.invoke_type._serialize_json(
             value["invoke_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LambdaConfig:
+def _deserialize_json(data: dict) -> LambdaConfig:
     out: LambdaConfig = {}  # type: ignore[typeddict-item]
     if data.get("invokeType") is not None:
         import capo_appsync.types.invoke_type
 
-        out["invoke_type"] = capo_appsync.types.invoke_type.deserialize_json(
+        out["invoke_type"] = capo_appsync.types.invoke_type._deserialize_json(
             data["invokeType"]
         )
     return out

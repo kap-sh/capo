@@ -17,21 +17,21 @@ class SendDurableExecutionCallbackFailureRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDurableExecutionCallbackFailureRequest) -> dict:
+def _serialize_json(value: SendDurableExecutionCallbackFailureRequest) -> dict:
     out: dict = {}
     if "error" in value:
         import capo_lambda.types.error_object
 
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
+        out["Error"] = capo_lambda.types.error_object._serialize_json(value["error"])
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SendDurableExecutionCallbackFailureRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_lambda.types.error_object
 
-        out["error"] = capo_lambda.types.error_object.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.error_object._redact_sensitive(value["error"])
     return out

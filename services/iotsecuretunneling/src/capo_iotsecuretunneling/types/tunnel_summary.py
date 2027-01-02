@@ -28,7 +28,7 @@ class TunnelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TunnelSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TunnelSummary:
     out: TunnelSummary = {}  # type: ignore[typeddict-item]
     if data.get("tunnelId") is not None:
         out["tunnel_id"] = data["tunnelId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> TunnelSummary:
         import capo_iotsecuretunneling.types.tunnel_status
 
         out["status"] = (
-            capo_iotsecuretunneling.types.tunnel_status.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.tunnel_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> TunnelSummary:
         import capo_iotsecuretunneling.types.date_type
 
         out["created_at"] = (
-            capo_iotsecuretunneling.types.date_type.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.date_type._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> TunnelSummary:
         import capo_iotsecuretunneling.types.date_type
 
         out["last_updated_at"] = (
-            capo_iotsecuretunneling.types.date_type.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.date_type._deserialize_aws_json_1_1(
                 data["lastUpdatedAt"]
             )
         )

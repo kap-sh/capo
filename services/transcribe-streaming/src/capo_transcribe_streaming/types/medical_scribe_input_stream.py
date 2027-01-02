@@ -34,7 +34,7 @@ _MedicalScribeInputStream: TypeAlias = (
 MedicalScribeInputStream: TypeAlias = AnyIterator[_MedicalScribeInputStream]
 
 
-def serialize_event_json(value: _MedicalScribeInputStream) -> bytes:
+def _serialize_event_json(value: _MedicalScribeInputStream) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(
@@ -43,19 +43,19 @@ def serialize_event_json(value: _MedicalScribeInputStream) -> bytes:
         case {"AudioEvent": payload}:
             import capo_transcribe_streaming.types.medical_scribe_audio_event
 
-            return capo_transcribe_streaming.types.medical_scribe_audio_event.serialize_event_json(
+            return capo_transcribe_streaming.types.medical_scribe_audio_event._serialize_event_json(
                 payload
             )
         case {"SessionControlEvent": payload}:
             import capo_transcribe_streaming.types.medical_scribe_session_control_event
 
-            return capo_transcribe_streaming.types.medical_scribe_session_control_event.serialize_event_json(
+            return capo_transcribe_streaming.types.medical_scribe_session_control_event._serialize_event_json(
                 payload
             )
         case {"ConfigurationEvent": payload}:
             import capo_transcribe_streaming.types.medical_scribe_configuration_event
 
-            return capo_transcribe_streaming.types.medical_scribe_configuration_event.serialize_event_json(
+            return capo_transcribe_streaming.types.medical_scribe_configuration_event._serialize_event_json(
                 payload
             )
         case _:

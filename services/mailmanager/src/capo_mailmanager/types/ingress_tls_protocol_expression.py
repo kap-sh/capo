@@ -20,39 +20,39 @@ class IngressTlsProtocolExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressTlsProtocolExpression) -> dict:
+def _serialize_aws_json_1_0(value: IngressTlsProtocolExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ingress_tls_protocol_to_evaluate
 
     out["Evaluate"] = (
-        capo_mailmanager.types.ingress_tls_protocol_to_evaluate.serialize_aws_json_1_0(
+        capo_mailmanager.types.ingress_tls_protocol_to_evaluate._serialize_aws_json_1_0(
             value["evaluate"]
         )
     )
     import capo_mailmanager.types.ingress_tls_protocol_operator
 
     out["Operator"] = (
-        capo_mailmanager.types.ingress_tls_protocol_operator.serialize_aws_json_1_0(
+        capo_mailmanager.types.ingress_tls_protocol_operator._serialize_aws_json_1_0(
             value["operator"]
         )
     )
     import capo_mailmanager.types.ingress_tls_protocol_attribute
 
     out["Value"] = (
-        capo_mailmanager.types.ingress_tls_protocol_attribute.serialize_aws_json_1_0(
+        capo_mailmanager.types.ingress_tls_protocol_attribute._serialize_aws_json_1_0(
             value["value"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressTlsProtocolExpression:
+def _deserialize_aws_json_1_0(data: dict) -> IngressTlsProtocolExpression:
     out: IngressTlsProtocolExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.ingress_tls_protocol_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.ingress_tls_protocol_to_evaluate.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_tls_protocol_to_evaluate._deserialize_aws_json_1_0(
                 data["Evaluate"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressTlsProtocolExpression:
         import capo_mailmanager.types.ingress_tls_protocol_operator
 
         out["operator"] = (
-            capo_mailmanager.types.ingress_tls_protocol_operator.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_tls_protocol_operator._deserialize_aws_json_1_0(
                 data["Operator"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressTlsProtocolExpression:
         import capo_mailmanager.types.ingress_tls_protocol_attribute
 
         out["value"] = (
-            capo_mailmanager.types.ingress_tls_protocol_attribute.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_tls_protocol_attribute._deserialize_aws_json_1_0(
                 data["Value"]
             )
         )
@@ -92,37 +92,39 @@ def deserialize_aws_json_1_0(data: dict) -> IngressTlsProtocolExpression:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressTlsProtocolExpression) -> dict:
+def _serialize_cbor(value: IngressTlsProtocolExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ingress_tls_protocol_to_evaluate
 
     out["Evaluate"] = (
-        capo_mailmanager.types.ingress_tls_protocol_to_evaluate.serialize_cbor(
+        capo_mailmanager.types.ingress_tls_protocol_to_evaluate._serialize_cbor(
             value["evaluate"]
         )
     )
     import capo_mailmanager.types.ingress_tls_protocol_operator
 
     out["Operator"] = (
-        capo_mailmanager.types.ingress_tls_protocol_operator.serialize_cbor(
+        capo_mailmanager.types.ingress_tls_protocol_operator._serialize_cbor(
             value["operator"]
         )
     )
     import capo_mailmanager.types.ingress_tls_protocol_attribute
 
-    out["Value"] = capo_mailmanager.types.ingress_tls_protocol_attribute.serialize_cbor(
-        value["value"]
+    out["Value"] = (
+        capo_mailmanager.types.ingress_tls_protocol_attribute._serialize_cbor(
+            value["value"]
+        )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> IngressTlsProtocolExpression:
+def _deserialize_cbor(data: dict) -> IngressTlsProtocolExpression:
     out: IngressTlsProtocolExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.ingress_tls_protocol_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.ingress_tls_protocol_to_evaluate.deserialize_cbor(
+            capo_mailmanager.types.ingress_tls_protocol_to_evaluate._deserialize_cbor(
                 data["Evaluate"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_cbor(data: dict) -> IngressTlsProtocolExpression:
         import capo_mailmanager.types.ingress_tls_protocol_operator
 
         out["operator"] = (
-            capo_mailmanager.types.ingress_tls_protocol_operator.deserialize_cbor(
+            capo_mailmanager.types.ingress_tls_protocol_operator._deserialize_cbor(
                 data["Operator"]
             )
         )
@@ -147,7 +149,7 @@ def deserialize_cbor(data: dict) -> IngressTlsProtocolExpression:
         import capo_mailmanager.types.ingress_tls_protocol_attribute
 
         out["value"] = (
-            capo_mailmanager.types.ingress_tls_protocol_attribute.deserialize_cbor(
+            capo_mailmanager.types.ingress_tls_protocol_attribute._deserialize_cbor(
                 data["Value"]
             )
         )

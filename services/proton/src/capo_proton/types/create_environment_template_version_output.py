@@ -18,13 +18,13 @@ class CreateEnvironmentTemplateVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentTemplateVersionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentTemplateVersionOutput:
     out: CreateEnvironmentTemplateVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentTemplateVersion") is not None:
         import capo_proton.types.environment_template_version
 
         out["environment_template_version"] = (
-            capo_proton.types.environment_template_version.deserialize_aws_json_1_0(
+            capo_proton.types.environment_template_version._deserialize_aws_json_1_0(
                 data["environmentTemplateVersion"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentTemplateVersionOutp
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentTemplateVersionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentTemplateVersionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_template_version" in value:
         import capo_proton.types.environment_template_version
 
         out["environment_template_version"] = (
-            capo_proton.types.environment_template_version.redact_sensitive(
+            capo_proton.types.environment_template_version._redact_sensitive(
                 value["environment_template_version"]
             )
         )

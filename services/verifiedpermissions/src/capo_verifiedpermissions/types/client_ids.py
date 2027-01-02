@@ -9,13 +9,13 @@ ClientIds: TypeAlias = list["capo_verifiedpermissions.types.client_id.ClientId"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClientIds) -> list:
+def _serialize_aws_json_1_0(value: ClientIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> ClientIds:
+def _deserialize_aws_json_1_0(data: list) -> ClientIds:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: ClientIds) -> list[Any]:
+def _redact_sensitive(value: ClientIds) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

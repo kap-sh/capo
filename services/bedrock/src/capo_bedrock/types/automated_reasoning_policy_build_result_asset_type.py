@@ -15,9 +15,9 @@ AutomatedReasoningPolicyBuildResultAssetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildResultAssetType) -> str:
+def _serialize_json(value: AutomatedReasoningPolicyBuildResultAssetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutomatedReasoningPolicyBuildResultAssetType:
+def _deserialize_json(data: str) -> AutomatedReasoningPolicyBuildResultAssetType:
     return cast(AutomatedReasoningPolicyBuildResultAssetType, data)

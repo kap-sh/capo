@@ -16,13 +16,13 @@ class GetReviewTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReviewTemplateOutput:
+def _deserialize_json(data: dict) -> GetReviewTemplateOutput:
     out: GetReviewTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReviewTemplate") is not None:
         import capo_wellarchitected.types.review_template
 
         out["review_template"] = (
-            capo_wellarchitected.types.review_template.deserialize_json(
+            capo_wellarchitected.types.review_template._deserialize_json(
                 data["ReviewTemplate"]
             )
         )

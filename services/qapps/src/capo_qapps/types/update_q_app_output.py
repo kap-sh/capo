@@ -46,7 +46,7 @@ class UpdateQAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateQAppOutput:
+def _deserialize_json(data: dict) -> UpdateQAppOutput:
     out: UpdateQAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> UpdateQAppOutput:
     if data.get("status") is not None:
         import capo_qapps.types.app_status
 
-        out["status"] = capo_qapps.types.app_status.deserialize_json(data["status"])
+        out["status"] = capo_qapps.types.app_status._deserialize_json(data["status"])
     else:
         import typing
 
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> UpdateQAppOutput:
     if data.get("createdAt") is not None:
         import capo_qapps.types.q_apps_timestamp
 
-        out["created_at"] = capo_qapps.types.q_apps_timestamp.deserialize_json(
+        out["created_at"] = capo_qapps.types.q_apps_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> UpdateQAppOutput:
     if data.get("updatedAt") is not None:
         import capo_qapps.types.q_apps_timestamp
 
-        out["updated_at"] = capo_qapps.types.q_apps_timestamp.deserialize_json(
+        out["updated_at"] = capo_qapps.types.q_apps_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> UpdateQAppOutput:
         import capo_qapps.types.app_required_capabilities
 
         out["required_capabilities"] = (
-            capo_qapps.types.app_required_capabilities.deserialize_json(
+            capo_qapps.types.app_required_capabilities._deserialize_json(
                 data["requiredCapabilities"]
             )
         )

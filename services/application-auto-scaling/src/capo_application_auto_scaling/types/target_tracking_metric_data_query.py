@@ -30,7 +30,7 @@ class TargetTrackingMetricDataQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingMetricDataQuery) -> dict:
+def _serialize_aws_json_1_1(value: TargetTrackingMetricDataQuery) -> dict:
     out: dict = {}
     if "expression" in value:
         out["Expression"] = value["expression"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: TargetTrackingMetricDataQuery) -> dict:
         import capo_application_auto_scaling.types.target_tracking_metric_stat
 
         out["MetricStat"] = (
-            capo_application_auto_scaling.types.target_tracking_metric_stat.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_metric_stat._serialize_aws_json_1_1(
                 value["metric_stat"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: TargetTrackingMetricDataQuery) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetTrackingMetricDataQuery:
+def _deserialize_aws_json_1_1(data: dict) -> TargetTrackingMetricDataQuery:
     out: TargetTrackingMetricDataQuery = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetTrackingMetricDataQuery:
         import capo_application_auto_scaling.types.target_tracking_metric_stat
 
         out["metric_stat"] = (
-            capo_application_auto_scaling.types.target_tracking_metric_stat.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_metric_stat._deserialize_aws_json_1_1(
                 data["MetricStat"]
             )
         )

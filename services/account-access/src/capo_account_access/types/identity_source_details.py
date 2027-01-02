@@ -23,12 +23,12 @@ IdentitySourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentitySourceDetails:
+def _deserialize_json(data: dict) -> IdentitySourceDetails:
     if data.get("identityCenter") is not None:
         import capo_account_access.types.identity_center_details
 
         return {
-            "identityCenter": capo_account_access.types.identity_center_details.deserialize_json(
+            "identityCenter": capo_account_access.types.identity_center_details._deserialize_json(
                 data["identityCenter"]
             )
         }

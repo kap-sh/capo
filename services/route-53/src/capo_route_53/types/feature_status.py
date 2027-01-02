@@ -13,9 +13,9 @@ FeatureStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> FeatureStatus:
+def _from_xml_text(text: str) -> FeatureStatus:
     return cast(FeatureStatus, text)
 
 
-def deserialize_xml(el: Element) -> FeatureStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> FeatureStatus:
+    return _from_xml_text(el.text or "")

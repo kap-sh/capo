@@ -11,9 +11,9 @@ ChunkingStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChunkingStrategy) -> str:
+def _serialize_json(value: ChunkingStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChunkingStrategy:
+def _deserialize_json(data: str) -> ChunkingStrategy:
     return cast(ChunkingStrategy, data)

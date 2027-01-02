@@ -16,13 +16,13 @@ class GetPipelineChangeProgressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPipelineChangeProgressResponse:
+def _deserialize_json(data: dict) -> GetPipelineChangeProgressResponse:
     out: GetPipelineChangeProgressResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeProgressStatuses") is not None:
         import capo_osis.types.change_progress_status_list
 
         out["change_progress_statuses"] = (
-            capo_osis.types.change_progress_status_list.deserialize_json(
+            capo_osis.types.change_progress_status_list._deserialize_json(
                 data["ChangeProgressStatuses"]
             )
         )

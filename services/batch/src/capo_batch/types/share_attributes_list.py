@@ -11,21 +11,21 @@ ShareAttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareAttributesList) -> list:
+def _serialize_json(value: ShareAttributesList) -> list:
     import capo_batch.types.share_attributes
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.share_attributes.serialize_json(item))
+        out.append(capo_batch.types.share_attributes._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ShareAttributesList:
+def _deserialize_json(data: list) -> ShareAttributesList:
     import capo_batch.types.share_attributes
 
     out: ShareAttributesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.share_attributes.deserialize_json(item))
+        out.append(capo_batch.types.share_attributes._deserialize_json(item))
     return out

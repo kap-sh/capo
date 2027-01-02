@@ -9,9 +9,9 @@ CEState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CEState) -> str:
+def _serialize_json(value: CEState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CEState:
+def _deserialize_json(data: str) -> CEState:
     return cast(CEState, data)

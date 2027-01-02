@@ -32,13 +32,13 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("identitySource") is not None:
         import capo_account_access.types.identity_source_details
 
         out["identity_source"] = (
-            capo_account_access.types.identity_source_details.deserialize_json(
+            capo_account_access.types.identity_source_details._deserialize_json(
                 data["identitySource"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("status") is not None:
         import capo_account_access.types.status
 
-        out["status"] = capo_account_access.types.status.deserialize_json(
+        out["status"] = capo_account_access.types.status._deserialize_json(
             data["status"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("createdAt") is not None:
         import capo_account_access.types.date_time
 
-        out["created_at"] = capo_account_access.types.date_time.deserialize_json(
+        out["created_at"] = capo_account_access.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("updatedAt") is not None:
         import capo_account_access.types.date_time
 
-        out["updated_at"] = capo_account_access.types.date_time.deserialize_json(
+        out["updated_at"] = capo_account_access.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -79,11 +79,11 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("tags") is not None:
         import capo_account_access.types.tags_map
 
-        out["tags"] = capo_account_access.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_account_access.types.tags_map._deserialize_json(data["tags"])
     if data.get("error") is not None:
         import capo_account_access.types.error_details
 
-        out["error"] = capo_account_access.types.error_details.deserialize_json(
+        out["error"] = capo_account_access.types.error_details._deserialize_json(
             data["error"]
         )
     return out

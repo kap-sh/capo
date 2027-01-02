@@ -21,7 +21,7 @@ class CreateFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFlowResponse:
+def _deserialize_json(data: dict) -> CreateFlowResponse:
     out: CreateFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

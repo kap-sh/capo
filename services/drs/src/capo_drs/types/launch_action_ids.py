@@ -9,5 +9,5 @@ LaunchActionIds: TypeAlias = list["capo_drs.types.launch_action_id.LaunchActionI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchActionIds) -> list:
+def _serialize_json(value: LaunchActionIds) -> list:
     return list(value)

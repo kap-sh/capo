@@ -11,9 +11,9 @@ DatasetSchemaType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetSchemaType) -> str:
+def _serialize_json(value: DatasetSchemaType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatasetSchemaType:
+def _deserialize_json(data: str) -> DatasetSchemaType:
     return cast(DatasetSchemaType, data)

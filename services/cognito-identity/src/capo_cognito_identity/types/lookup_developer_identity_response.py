@@ -22,7 +22,7 @@ class LookupDeveloperIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LookupDeveloperIdentityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> LookupDeveloperIdentityResponse:
     out: LookupDeveloperIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:
         out["identity_id"] = data["IdentityId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> LookupDeveloperIdentityResponse:
         import capo_cognito_identity.types.developer_user_identifier_list
 
         out["developer_user_identifier_list"] = (
-            capo_cognito_identity.types.developer_user_identifier_list.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.developer_user_identifier_list._deserialize_aws_json_1_1(
                 data["DeveloperUserIdentifierList"]
             )
         )

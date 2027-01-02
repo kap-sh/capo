@@ -20,7 +20,7 @@ class Range(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Range) -> dict:
+def _serialize_json(value: Range) -> dict:
     out: dict = {}
     if "min_proficiency_level" in value:
         out["MinProficiencyLevel"] = (
@@ -45,7 +45,7 @@ def serialize_json(value: Range) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Range:
+def _deserialize_json(data: dict) -> Range:
     out: Range = {}  # type: ignore[typeddict-item]
     if data.get("MinProficiencyLevel") is not None:
         out["min_proficiency_level"] = float(data["MinProficiencyLevel"])

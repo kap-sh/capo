@@ -136,7 +136,7 @@ class ReplicationGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReplicationGroup:
+def _deserialize_query(el: Element) -> ReplicationGroup:
     out: ReplicationGroup = {}  # type: ignore[typeddict-item]
     child_replication_group_id = el.find("ReplicationGroupId")
     if child_replication_group_id is not None:
@@ -149,7 +149,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.global_replication_group_info
 
         out["global_replication_group_info"] = (
-            capo_elasticache.types.global_replication_group_info.deserialize_query(
+            capo_elasticache.types.global_replication_group_info._deserialize_query(
                 child_global_replication_group_info
             )
         )
@@ -161,7 +161,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.replication_group_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_elasticache.types.replication_group_pending_modified_values.deserialize_query(
+            capo_elasticache.types.replication_group_pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -170,7 +170,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.cluster_id_list
 
         out["member_clusters"] = (
-            capo_elasticache.types.cluster_id_list.deserialize_query(
+            capo_elasticache.types.cluster_id_list._deserialize_query(
                 child_member_clusters
             )
         )
@@ -178,7 +178,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
     if child_node_groups is not None:
         import capo_elasticache.types.node_group_list
 
-        out["node_groups"] = capo_elasticache.types.node_group_list.deserialize_query(
+        out["node_groups"] = capo_elasticache.types.node_group_list._deserialize_query(
             child_node_groups
         )
     child_snapshotting_cluster_id = el.find("SnapshottingClusterId")
@@ -189,7 +189,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.automatic_failover_status
 
         out["automatic_failover"] = (
-            capo_elasticache.types.automatic_failover_status.deserialize_query(
+            capo_elasticache.types.automatic_failover_status._deserialize_query(
                 child_automatic_failover
             )
         )
@@ -197,7 +197,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
     if child_multi_az is not None:
         import capo_elasticache.types.multi_az_status
 
-        out["multi_az"] = capo_elasticache.types.multi_az_status.deserialize_query(
+        out["multi_az"] = capo_elasticache.types.multi_az_status._deserialize_query(
             child_multi_az
         )
     child_configuration_endpoint = el.find("ConfigurationEndpoint")
@@ -205,7 +205,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.endpoint
 
         out["configuration_endpoint"] = (
-            capo_elasticache.types.endpoint.deserialize_query(
+            capo_elasticache.types.endpoint._deserialize_query(
                 child_configuration_endpoint
             )
         )
@@ -231,7 +231,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.t_stamp
 
         out["auth_token_last_modified_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_auth_token_last_modified_date
             )
         )
@@ -250,7 +250,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.replication_group_outpost_arn_list
 
         out["member_clusters_outpost_arns"] = (
-            capo_elasticache.types.replication_group_outpost_arn_list.deserialize_query(
+            capo_elasticache.types.replication_group_outpost_arn_list._deserialize_query(
                 child_member_clusters_outpost_arns
             )
         )
@@ -262,7 +262,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_elasticache.types.storage_encryption_type.deserialize_query(
+            capo_elasticache.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -274,7 +274,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.user_group_id_list
 
         out["user_group_ids"] = (
-            capo_elasticache.types.user_group_id_list.deserialize_query(
+            capo_elasticache.types.user_group_id_list._deserialize_query(
                 child_user_group_ids
             )
         )
@@ -283,7 +283,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.log_delivery_configuration_list
 
         out["log_delivery_configurations"] = (
-            capo_elasticache.types.log_delivery_configuration_list.deserialize_query(
+            capo_elasticache.types.log_delivery_configuration_list._deserialize_query(
                 child_log_delivery_configurations
             )
         )
@@ -292,7 +292,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.t_stamp
 
         out["replication_group_create_time"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_replication_group_create_time
             )
         )
@@ -301,7 +301,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.data_tiering_status
 
         out["data_tiering"] = (
-            capo_elasticache.types.data_tiering_status.deserialize_query(
+            capo_elasticache.types.data_tiering_status._deserialize_query(
                 child_data_tiering
             )
         )
@@ -314,14 +314,14 @@ def deserialize_query(el: Element) -> ReplicationGroup:
     if child_network_type is not None:
         import capo_elasticache.types.network_type
 
-        out["network_type"] = capo_elasticache.types.network_type.deserialize_query(
+        out["network_type"] = capo_elasticache.types.network_type._deserialize_query(
             child_network_type
         )
     child_ip_discovery = el.find("IpDiscovery")
     if child_ip_discovery is not None:
         import capo_elasticache.types.ip_discovery
 
-        out["ip_discovery"] = capo_elasticache.types.ip_discovery.deserialize_query(
+        out["ip_discovery"] = capo_elasticache.types.ip_discovery._deserialize_query(
             child_ip_discovery
         )
     child_transit_encryption_mode = el.find("TransitEncryptionMode")
@@ -329,7 +329,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.transit_encryption_mode
 
         out["transit_encryption_mode"] = (
-            capo_elasticache.types.transit_encryption_mode.deserialize_query(
+            capo_elasticache.types.transit_encryption_mode._deserialize_query(
                 child_transit_encryption_mode
             )
         )
@@ -337,7 +337,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
     if child_cluster_mode is not None:
         import capo_elasticache.types.cluster_mode
 
-        out["cluster_mode"] = capo_elasticache.types.cluster_mode.deserialize_query(
+        out["cluster_mode"] = capo_elasticache.types.cluster_mode._deserialize_query(
             child_cluster_mode
         )
     child_engine = el.find("Engine")
@@ -347,7 +347,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
     if child_durability is not None:
         import capo_elasticache.types.durability
 
-        out["durability"] = capo_elasticache.types.durability.deserialize_query(
+        out["durability"] = capo_elasticache.types.durability._deserialize_query(
             child_durability
         )
     child_effective_durability = el.find("EffectiveDurability")
@@ -355,7 +355,7 @@ def deserialize_query(el: Element) -> ReplicationGroup:
         import capo_elasticache.types.effective_durability
 
         out["effective_durability"] = (
-            capo_elasticache.types.effective_durability.deserialize_query(
+            capo_elasticache.types.effective_durability._deserialize_query(
                 child_effective_durability
             )
         )

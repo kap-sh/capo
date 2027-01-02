@@ -14,13 +14,13 @@ class DescribeLanguageModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLanguageModelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLanguageModelResponse:
     out: DescribeLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("LanguageModel") is not None:
         import capo_transcribe.types.language_model
 
         out["language_model"] = (
-            capo_transcribe.types.language_model.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_model._deserialize_aws_json_1_1(
                 data["LanguageModel"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLanguageModelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLanguageModelResponse:
+def _deserialize_cbor(data: dict) -> DescribeLanguageModelResponse:
     out: DescribeLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("LanguageModel") is not None:
         import capo_transcribe.types.language_model
 
-        out["language_model"] = capo_transcribe.types.language_model.deserialize_cbor(
+        out["language_model"] = capo_transcribe.types.language_model._deserialize_cbor(
             data["LanguageModel"]
         )
     return out

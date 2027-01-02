@@ -17,6 +17,6 @@ class ListConfiguredAudienceModelsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfiguredAudienceModelsRequest) -> dict:
+def _serialize_json(value: ListConfiguredAudienceModelsRequest) -> dict:
     out: dict = {}
     return out

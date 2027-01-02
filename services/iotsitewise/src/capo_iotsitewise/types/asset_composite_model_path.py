@@ -11,7 +11,7 @@ AssetCompositeModelPath: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetCompositeModelPath:
+def _deserialize_json(data: list) -> AssetCompositeModelPath:
     import capo_iotsitewise.types.asset_composite_model_path_segment
 
     out: AssetCompositeModelPath = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssetCompositeModelPath:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.asset_composite_model_path_segment.deserialize_json(
+            capo_iotsitewise.types.asset_composite_model_path_segment._deserialize_json(
                 item
             )
         )

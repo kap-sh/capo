@@ -19,13 +19,13 @@ class ListTrialComponentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTrialComponentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTrialComponentsResponse:
     out: ListTrialComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialComponentSummaries") is not None:
         import capo_sagemaker.types.trial_component_summaries
 
         out["trial_component_summaries"] = (
-            capo_sagemaker.types.trial_component_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_summaries._deserialize_aws_json_1_1(
                 data["TrialComponentSummaries"]
             )
         )

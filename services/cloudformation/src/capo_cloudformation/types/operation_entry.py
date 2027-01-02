@@ -21,14 +21,14 @@ class OperationEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OperationEntry:
+def _deserialize_query(el: Element) -> OperationEntry:
     out: OperationEntry = {}  # type: ignore[typeddict-item]
     child_operation_type = el.find("OperationType")
     if child_operation_type is not None:
         import capo_cloudformation.types.operation_type
 
         out["operation_type"] = (
-            capo_cloudformation.types.operation_type.deserialize_query(
+            capo_cloudformation.types.operation_type._deserialize_query(
                 child_operation_type
             )
         )

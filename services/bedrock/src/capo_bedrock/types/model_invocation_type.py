@@ -9,9 +9,9 @@ ModelInvocationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInvocationType) -> str:
+def _serialize_json(value: ModelInvocationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ModelInvocationType:
+def _deserialize_json(data: str) -> ModelInvocationType:
     return cast(ModelInvocationType, data)

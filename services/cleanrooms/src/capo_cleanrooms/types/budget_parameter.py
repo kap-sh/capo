@@ -20,27 +20,29 @@ class BudgetParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetParameter) -> dict:
+def _serialize_json(value: BudgetParameter) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.access_budget_type
 
-    out["type"] = capo_cleanrooms.types.access_budget_type.serialize_json(value["type"])
+    out["type"] = capo_cleanrooms.types.access_budget_type._serialize_json(
+        value["type"]
+    )
     out["budget"] = value["budget"]
     if "auto_refresh" in value:
         import capo_cleanrooms.types.auto_refresh_mode
 
-        out["autoRefresh"] = capo_cleanrooms.types.auto_refresh_mode.serialize_json(
+        out["autoRefresh"] = capo_cleanrooms.types.auto_refresh_mode._serialize_json(
             value["auto_refresh"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BudgetParameter:
+def _deserialize_json(data: dict) -> BudgetParameter:
     out: BudgetParameter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cleanrooms.types.access_budget_type
 
-        out["type"] = capo_cleanrooms.types.access_budget_type.deserialize_json(
+        out["type"] = capo_cleanrooms.types.access_budget_type._deserialize_json(
             data["type"]
         )
     else:
@@ -56,7 +58,7 @@ def deserialize_json(data: dict) -> BudgetParameter:
     if data.get("autoRefresh") is not None:
         import capo_cleanrooms.types.auto_refresh_mode
 
-        out["auto_refresh"] = capo_cleanrooms.types.auto_refresh_mode.deserialize_json(
+        out["auto_refresh"] = capo_cleanrooms.types.auto_refresh_mode._deserialize_json(
             data["autoRefresh"]
         )
     return out

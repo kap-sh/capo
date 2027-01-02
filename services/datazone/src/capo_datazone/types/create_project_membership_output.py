@@ -8,6 +8,6 @@ class CreateProjectMembershipOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProjectMembershipOutput:
+def _deserialize_json(data: dict) -> CreateProjectMembershipOutput:
     out: CreateProjectMembershipOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -21,12 +21,12 @@ class CompositeSliConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeSliConfig) -> dict:
+def _serialize_json(value: CompositeSliConfig) -> dict:
     out: dict = {}
     import capo_application_signals.types.selection_config
 
     out["SelectionConfig"] = (
-        capo_application_signals.types.selection_config.serialize_json(
+        capo_application_signals.types.selection_config._serialize_json(
             value["selection_config"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: CompositeSliConfig) -> dict:
         import capo_application_signals.types.composite_sli_components
 
         out["Components"] = (
-            capo_application_signals.types.composite_sli_components.serialize_json(
+            capo_application_signals.types.composite_sli_components._serialize_json(
                 value["components"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CompositeSliConfig:
+def _deserialize_json(data: dict) -> CompositeSliConfig:
     out: CompositeSliConfig = {}  # type: ignore[typeddict-item]
     if data.get("SelectionConfig") is not None:
         import capo_application_signals.types.selection_config
 
         out["selection_config"] = (
-            capo_application_signals.types.selection_config.deserialize_json(
+            capo_application_signals.types.selection_config._deserialize_json(
                 data["SelectionConfig"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CompositeSliConfig:
         import capo_application_signals.types.composite_sli_components
 
         out["components"] = (
-            capo_application_signals.types.composite_sli_components.deserialize_json(
+            capo_application_signals.types.composite_sli_components._deserialize_json(
                 data["Components"]
             )
         )

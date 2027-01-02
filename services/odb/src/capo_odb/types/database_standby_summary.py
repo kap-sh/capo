@@ -34,7 +34,7 @@ class DatabaseStandbySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DatabaseStandbySummary:
+def _deserialize_aws_json_1_0(data: dict) -> DatabaseStandbySummary:
     out: DatabaseStandbySummary = {}  # type: ignore[typeddict-item]
     if data.get("availabilityDomain") is not None:
         out["availability_domain"] = data["availabilityDomain"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatabaseStandbySummary:
         import capo_odb.types.autonomous_database_resource_status
 
         out["status"] = (
-            capo_odb.types.autonomous_database_resource_status.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_resource_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

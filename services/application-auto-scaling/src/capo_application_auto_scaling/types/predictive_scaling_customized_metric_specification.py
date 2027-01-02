@@ -14,21 +14,21 @@ class PredictiveScalingCustomizedMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: PredictiveScalingCustomizedMetricSpecification,
 ) -> dict:
     out: dict = {}
     import capo_application_auto_scaling.types.predictive_scaling_metric_data_queries
 
     out["MetricDataQueries"] = (
-        capo_application_auto_scaling.types.predictive_scaling_metric_data_queries.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.predictive_scaling_metric_data_queries._serialize_aws_json_1_1(
             value["metric_data_queries"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> PredictiveScalingCustomizedMetricSpecification:
     out: PredictiveScalingCustomizedMetricSpecification = {}  # type: ignore[typeddict-item]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(
         import capo_application_auto_scaling.types.predictive_scaling_metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_application_auto_scaling.types.predictive_scaling_metric_data_queries.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_metric_data_queries._deserialize_aws_json_1_1(
                 data["MetricDataQueries"]
             )
         )

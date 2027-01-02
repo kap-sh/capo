@@ -27,12 +27,12 @@ class DescribeCapacityProvidersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCapacityProvidersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCapacityProvidersRequest) -> dict:
     out: dict = {}
     if "capacity_providers" in value:
         import capo_ecs.types.string_list
 
-        out["capacityProviders"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["capacityProviders"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["capacity_providers"]
         )
     if "cluster" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: DescribeCapacityProvidersRequest) -> dict:
         import capo_ecs.types.capacity_provider_field_list
 
         out["include"] = (
-            capo_ecs.types.capacity_provider_field_list.serialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_field_list._serialize_aws_json_1_1(
                 value["include"]
             )
         )

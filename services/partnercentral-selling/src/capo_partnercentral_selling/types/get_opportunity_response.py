@@ -69,7 +69,7 @@ class GetOpportunityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
     out: GetOpportunityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.primary_needs_from_aws
 
         out["primary_needs_from_aws"] = (
-            capo_partnercentral_selling.types.primary_needs_from_aws.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.primary_needs_from_aws._deserialize_aws_json_1_0(
                 data["PrimaryNeedsFromAws"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.national_security
 
         out["national_security"] = (
-            capo_partnercentral_selling.types.national_security.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.national_security._deserialize_aws_json_1_0(
                 data["NationalSecurity"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.project
 
         out["project"] = (
-            capo_partnercentral_selling.types.project.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.project._deserialize_aws_json_1_0(
                 data["Project"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.opportunity_type
 
         out["opportunity_type"] = (
-            capo_partnercentral_selling.types.opportunity_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_type._deserialize_aws_json_1_0(
                 data["OpportunityType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.marketing
 
         out["marketing"] = (
-            capo_partnercentral_selling.types.marketing.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.marketing._deserialize_aws_json_1_0(
                 data["Marketing"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.software_revenue
 
         out["software_revenue"] = (
-            capo_partnercentral_selling.types.software_revenue.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.software_revenue._deserialize_aws_json_1_0(
                 data["SoftwareRevenue"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastModifiedDate"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.related_entity_identifiers
 
         out["related_entity_identifiers"] = (
-            capo_partnercentral_selling.types.related_entity_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.related_entity_identifiers._deserialize_aws_json_1_0(
                 data["RelatedEntityIdentifiers"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.life_cycle
 
         out["life_cycle"] = (
-            capo_partnercentral_selling.types.life_cycle.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.life_cycle._deserialize_aws_json_1_0(
                 data["LifeCycle"]
             )
         )
@@ -191,32 +191,32 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityResponse:
         import capo_partnercentral_selling.types.partner_opportunity_team_members_list
 
         out["opportunity_team"] = (
-            capo_partnercentral_selling.types.partner_opportunity_team_members_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.partner_opportunity_team_members_list._deserialize_aws_json_1_0(
                 data["OpportunityTeam"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetOpportunityResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOpportunityResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.customer
 
-        out["customer"] = capo_partnercentral_selling.types.customer.redact_sensitive(
+        out["customer"] = capo_partnercentral_selling.types.customer._redact_sensitive(
             value["customer"]
         )
     if "project" in value:
         import capo_partnercentral_selling.types.project
 
-        out["project"] = capo_partnercentral_selling.types.project.redact_sensitive(
+        out["project"] = capo_partnercentral_selling.types.project._redact_sensitive(
             value["project"]
         )
     if "software_revenue" in value:
         import capo_partnercentral_selling.types.software_revenue
 
         out["software_revenue"] = (
-            capo_partnercentral_selling.types.software_revenue.redact_sensitive(
+            capo_partnercentral_selling.types.software_revenue._redact_sensitive(
                 value["software_revenue"]
             )
         )
@@ -224,7 +224,7 @@ def redact_sensitive(value: GetOpportunityResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.life_cycle
 
         out["life_cycle"] = (
-            capo_partnercentral_selling.types.life_cycle.redact_sensitive(
+            capo_partnercentral_selling.types.life_cycle._redact_sensitive(
                 value["life_cycle"]
             )
         )
@@ -232,7 +232,7 @@ def redact_sensitive(value: GetOpportunityResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.partner_opportunity_team_members_list
 
         out["opportunity_team"] = (
-            capo_partnercentral_selling.types.partner_opportunity_team_members_list.redact_sensitive(
+            capo_partnercentral_selling.types.partner_opportunity_team_members_list._redact_sensitive(
                 value["opportunity_team"]
             )
         )

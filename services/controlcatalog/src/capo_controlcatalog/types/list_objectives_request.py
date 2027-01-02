@@ -26,13 +26,13 @@ class ListObjectivesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListObjectivesRequest) -> dict:
+def _serialize_json(value: ListObjectivesRequest) -> dict:
     out: dict = {}
     if "objective_filter" in value:
         import capo_controlcatalog.types.objective_filter
 
         out["ObjectiveFilter"] = (
-            capo_controlcatalog.types.objective_filter.serialize_json(
+            capo_controlcatalog.types.objective_filter._serialize_json(
                 value["objective_filter"]
             )
         )

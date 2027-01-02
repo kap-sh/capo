@@ -28,7 +28,7 @@ class UpdateCloudExadataInfrastructureInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCloudExadataInfrastructureInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCloudExadataInfrastructureInput) -> dict:
     out: dict = {}
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     if "display_name" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: UpdateCloudExadataInfrastructureInput) -> dict
         import capo_odb.types.maintenance_window
 
         out["maintenanceWindow"] = (
-            capo_odb.types.maintenance_window.serialize_aws_json_1_0(
+            capo_odb.types.maintenance_window._serialize_aws_json_1_0(
                 value["maintenance_window"]
             )
         )

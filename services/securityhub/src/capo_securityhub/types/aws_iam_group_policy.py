@@ -14,14 +14,14 @@ class AwsIamGroupPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamGroupPolicy) -> dict:
+def _serialize_json(value: AwsIamGroupPolicy) -> dict:
     out: dict = {}
     if "policy_name" in value:
         out["PolicyName"] = value["policy_name"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamGroupPolicy:
+def _deserialize_json(data: dict) -> AwsIamGroupPolicy:
     out: AwsIamGroupPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:
         out["policy_name"] = data["PolicyName"]

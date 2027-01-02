@@ -11,7 +11,7 @@ ConsentPortalSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConsentPortalSummaries:
+def _deserialize_json(data: list) -> ConsentPortalSummaries:
     import capo_bedrock_agentcore_control.types.consent_portal_summary
 
     out: ConsentPortalSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConsentPortalSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.consent_portal_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.consent_portal_summary._deserialize_json(
                 item
             )
         )

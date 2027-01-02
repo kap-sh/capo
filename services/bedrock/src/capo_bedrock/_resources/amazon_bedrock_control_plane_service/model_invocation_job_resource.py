@@ -113,7 +113,7 @@ class ModelInvocationJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelInvocationJob")
         )
         input_: capo_bedrock.types.create_model_invocation_job_request.CreateModelInvocationJobRequest = {
@@ -183,12 +183,12 @@ class ModelInvocationJobResource:
             import capo_bedrock.types.get_model_invocation_job_response
 
             return (
-                capo_bedrock.types.get_model_invocation_job_response.redact_sensitive(
+                capo_bedrock.types.get_model_invocation_job_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetModelInvocationJob", redact_output=_redact_output),
         )
@@ -262,13 +262,11 @@ class ModelInvocationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_model_invocation_jobs_response
 
-            return (
-                capo_bedrock.types.list_model_invocation_jobs_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock.types.list_model_invocation_jobs_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListModelInvocationJobs", redact_output=_redact_output),
         )
@@ -333,7 +331,7 @@ class ModelInvocationJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopModelInvocationJob")
         )
         input_: capo_bedrock.types.stop_model_invocation_job_request.StopModelInvocationJobRequest = {
@@ -414,7 +412,7 @@ class AsyncModelInvocationJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelInvocationJob")
         )
         input_: capo_bedrock.types.create_model_invocation_job_request.CreateModelInvocationJobRequest = {
@@ -485,12 +483,12 @@ class AsyncModelInvocationJobResource:
             import capo_bedrock.types.get_model_invocation_job_response
 
             return (
-                capo_bedrock.types.get_model_invocation_job_response.redact_sensitive(
+                capo_bedrock.types.get_model_invocation_job_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetModelInvocationJob", redact_output=_redact_output),
         )
@@ -565,13 +563,11 @@ class AsyncModelInvocationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_model_invocation_jobs_response
 
-            return (
-                capo_bedrock.types.list_model_invocation_jobs_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock.types.list_model_invocation_jobs_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListModelInvocationJobs", redact_output=_redact_output),
         )
@@ -637,7 +633,7 @@ class AsyncModelInvocationJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopModelInvocationJob")
         )
         input_: capo_bedrock.types.stop_model_invocation_job_request.StopModelInvocationJobRequest = {

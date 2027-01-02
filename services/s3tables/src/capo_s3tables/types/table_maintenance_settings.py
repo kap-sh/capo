@@ -30,7 +30,7 @@ TableMaintenanceSettings: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableMaintenanceSettings) -> dict:
+def _serialize_json(value: TableMaintenanceSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TableMaintenanceSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: TableMaintenanceSettings) -> dict:
         import capo_s3tables.types.iceberg_compaction_settings
 
         return {
-            "icebergCompaction": capo_s3tables.types.iceberg_compaction_settings.serialize_json(
+            "icebergCompaction": capo_s3tables.types.iceberg_compaction_settings._serialize_json(
                 value["icebergCompaction"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: TableMaintenanceSettings) -> dict:
         import capo_s3tables.types.iceberg_snapshot_management_settings
 
         return {
-            "icebergSnapshotManagement": capo_s3tables.types.iceberg_snapshot_management_settings.serialize_json(
+            "icebergSnapshotManagement": capo_s3tables.types.iceberg_snapshot_management_settings._serialize_json(
                 value["icebergSnapshotManagement"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: TableMaintenanceSettings) -> dict:
         raise SerializationError("TableMaintenanceSettings: no variant present")
 
 
-def deserialize_json(data: dict) -> TableMaintenanceSettings:
+def _deserialize_json(data: dict) -> TableMaintenanceSettings:
     if data.get("icebergCompaction") is not None:
         import capo_s3tables.types.iceberg_compaction_settings
 
         return {
-            "icebergCompaction": capo_s3tables.types.iceberg_compaction_settings.deserialize_json(
+            "icebergCompaction": capo_s3tables.types.iceberg_compaction_settings._deserialize_json(
                 data["icebergCompaction"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> TableMaintenanceSettings:
         import capo_s3tables.types.iceberg_snapshot_management_settings
 
         return {
-            "icebergSnapshotManagement": capo_s3tables.types.iceberg_snapshot_management_settings.deserialize_json(
+            "icebergSnapshotManagement": capo_s3tables.types.iceberg_snapshot_management_settings._deserialize_json(
                 data["icebergSnapshotManagement"]
             )
         }

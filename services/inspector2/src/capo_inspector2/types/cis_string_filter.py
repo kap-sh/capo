@@ -16,11 +16,11 @@ class CisStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisStringFilter) -> dict:
+def _serialize_json(value: CisStringFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.cis_string_comparison
 
-    out["comparison"] = capo_inspector2.types.cis_string_comparison.serialize_json(
+    out["comparison"] = capo_inspector2.types.cis_string_comparison._serialize_json(
         value["comparison"]
     )
     out["value"] = value["value"]

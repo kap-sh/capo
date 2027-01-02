@@ -17,7 +17,7 @@ class ResourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceDescription:
     out: ResourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDescription:
     return out
 
 
-def redact_sensitive(value: ResourceDescription) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties" in value:
         out["properties"] = "*** Sensitive Data Redacted ***"

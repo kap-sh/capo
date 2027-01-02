@@ -17,7 +17,7 @@ class ListEngagementsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEngagementsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListEngagementsResult:
     out: ListEngagementsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListEngagementsResult:
         import capo_ssm_contacts.types.engagements_list
 
         out["engagements"] = (
-            capo_ssm_contacts.types.engagements_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.engagements_list._deserialize_aws_json_1_1(
                 data["Engagements"]
             )
         )

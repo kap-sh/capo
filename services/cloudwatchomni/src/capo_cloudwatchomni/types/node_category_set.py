@@ -11,10 +11,10 @@ NodeCategorySet: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NodeCategorySet) -> list:
+def _serialize_cbor(value: NodeCategorySet) -> list:
     import capo_cloudwatchomni.types.node_category
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.node_category.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.node_category._serialize_cbor(item))
     return out

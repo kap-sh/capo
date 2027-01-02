@@ -40,12 +40,12 @@ AutomatedReasoningPolicyDefinitionElement: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionElement:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionElement:
     if data.get("policyDefinitionVariable") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable
 
         return {
-            "policyDefinitionVariable": capo_bedrock.types.automated_reasoning_policy_definition_variable.deserialize_json(
+            "policyDefinitionVariable": capo_bedrock.types.automated_reasoning_policy_definition_variable._deserialize_json(
                 data["policyDefinitionVariable"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionElement:
         import capo_bedrock.types.automated_reasoning_policy_definition_type
 
         return {
-            "policyDefinitionType": capo_bedrock.types.automated_reasoning_policy_definition_type.deserialize_json(
+            "policyDefinitionType": capo_bedrock.types.automated_reasoning_policy_definition_type._deserialize_json(
                 data["policyDefinitionType"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionElement:
         import capo_bedrock.types.automated_reasoning_policy_definition_rule
 
         return {
-            "policyDefinitionRule": capo_bedrock.types.automated_reasoning_policy_definition_rule.deserialize_json(
+            "policyDefinitionRule": capo_bedrock.types.automated_reasoning_policy_definition_rule._deserialize_json(
                 data["policyDefinitionRule"]
             )
         }
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionElement:
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyDefinitionElement,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -84,7 +84,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_variable
 
         out["policyDefinitionVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable._redact_sensitive(
                 value["policyDefinitionVariable"]
             )
         )
@@ -92,7 +92,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_type
 
         out["policyDefinitionType"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_type._redact_sensitive(
                 value["policyDefinitionType"]
             )
         )
@@ -100,7 +100,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_rule
 
         out["policyDefinitionRule"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule._redact_sensitive(
                 value["policyDefinitionRule"]
             )
         )

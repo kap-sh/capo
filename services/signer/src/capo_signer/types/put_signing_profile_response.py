@@ -20,7 +20,7 @@ class PutSigningProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSigningProfileResponse:
+def _deserialize_json(data: dict) -> PutSigningProfileResponse:
     out: PutSigningProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

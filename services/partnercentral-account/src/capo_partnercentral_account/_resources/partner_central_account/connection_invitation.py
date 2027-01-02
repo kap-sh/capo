@@ -109,7 +109,7 @@ class ConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_connection_invitation_request
 
-            return capo_partnercentral_account.types.create_connection_invitation_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_connection_invitation_request._redact_sensitive(
                 input_
             )
 
@@ -118,11 +118,11 @@ class ConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_connection_invitation_response
 
-            return capo_partnercentral_account.types.create_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateConnectionInvitation",
@@ -191,11 +191,11 @@ class ConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_connection_invitation_response
 
-            return capo_partnercentral_account.types.get_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConnectionInvitation", redact_output=_redact_output),
         )
@@ -269,7 +269,7 @@ class ConnectionInvitation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnectionInvitations")
         )
         input_: capo_partnercentral_account.types.list_connection_invitations_request.ListConnectionInvitationsRequest = {
@@ -343,11 +343,11 @@ class ConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.accept_connection_invitation_response
 
-            return capo_partnercentral_account.types.accept_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.accept_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptConnectionInvitation", redact_output=_redact_output
@@ -415,11 +415,11 @@ class ConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_connection_invitation_response
 
-            return capo_partnercentral_account.types.cancel_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelConnectionInvitation", redact_output=_redact_output
@@ -489,11 +489,11 @@ class ConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.reject_connection_invitation_response
 
-            return capo_partnercentral_account.types.reject_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.reject_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RejectConnectionInvitation", redact_output=_redact_output
@@ -578,7 +578,7 @@ class AsyncConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_connection_invitation_request
 
-            return capo_partnercentral_account.types.create_connection_invitation_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_connection_invitation_request._redact_sensitive(
                 input_
             )
 
@@ -587,11 +587,11 @@ class AsyncConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_connection_invitation_response
 
-            return capo_partnercentral_account.types.create_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateConnectionInvitation",
@@ -661,11 +661,11 @@ class AsyncConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_connection_invitation_response
 
-            return capo_partnercentral_account.types.get_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConnectionInvitation", redact_output=_redact_output),
         )
@@ -740,7 +740,7 @@ class AsyncConnectionInvitation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnectionInvitations")
         )
         input_: capo_partnercentral_account.types.list_connection_invitations_request.ListConnectionInvitationsRequest = {
@@ -815,11 +815,11 @@ class AsyncConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.accept_connection_invitation_response
 
-            return capo_partnercentral_account.types.accept_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.accept_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptConnectionInvitation", redact_output=_redact_output
@@ -888,11 +888,11 @@ class AsyncConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_connection_invitation_response
 
-            return capo_partnercentral_account.types.cancel_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelConnectionInvitation", redact_output=_redact_output
@@ -963,11 +963,11 @@ class AsyncConnectionInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.reject_connection_invitation_response
 
-            return capo_partnercentral_account.types.reject_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.reject_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RejectConnectionInvitation", redact_output=_redact_output

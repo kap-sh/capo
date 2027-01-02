@@ -19,23 +19,23 @@ class Recording(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recording) -> dict:
+def _serialize_json(value: Recording) -> dict:
     out: dict = {}
     import capo_polly.types.audio_format
 
-    out["Format"] = capo_polly.types.audio_format.serialize_json(value["format"])
+    out["Format"] = capo_polly.types.audio_format._serialize_json(value["format"])
     import capo_polly.types.recording_data
 
-    out["Data"] = capo_polly.types.recording_data.serialize_json(value["data"])
+    out["Data"] = capo_polly.types.recording_data._serialize_json(value["data"])
     return out
 
 
-def deserialize_json(data: dict) -> Recording:
+def _deserialize_json(data: dict) -> Recording:
     out: Recording = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         import capo_polly.types.audio_format
 
-        out["format"] = capo_polly.types.audio_format.deserialize_json(data["Format"])
+        out["format"] = capo_polly.types.audio_format._deserialize_json(data["Format"])
     else:
         import typing
 
@@ -43,16 +43,16 @@ def deserialize_json(data: dict) -> Recording:
     if data.get("Data") is not None:
         import capo_polly.types.recording_data
 
-        out["data"] = capo_polly.types.recording_data.deserialize_json(data["Data"])
+        out["data"] = capo_polly.types.recording_data._deserialize_json(data["Data"])
     else:
         raise DeserializationError("Recording.data required")
     return out
 
 
-def redact_sensitive(value: Recording) -> dict[str, Any]:
+def _redact_sensitive(value: Recording) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_polly.types.recording_data
 
-        out["data"] = capo_polly.types.recording_data.redact_sensitive(value["data"])
+        out["data"] = capo_polly.types.recording_data._redact_sensitive(value["data"])
     return out

@@ -21,7 +21,7 @@ class AIRecommendationPriceFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationPriceFilter:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationPriceFilter:
     out: AIRecommendationPriceFilter = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:
         out["field"] = data["Field"]

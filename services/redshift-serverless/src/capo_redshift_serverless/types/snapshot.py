@@ -66,7 +66,7 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Snapshot:
+def _deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:
         out["namespace_name"] = data["namespaceName"]
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_redshift_serverless.types.account_id_list
 
         out["accounts_with_restore_access"] = (
-            capo_redshift_serverless.types.account_id_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.account_id_list._deserialize_aws_json_1_1(
                 data["accountsWithRestoreAccess"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_redshift_serverless.types.account_id_list
 
         out["accounts_with_provisioned_restore_access"] = (
-            capo_redshift_serverless.types.account_id_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.account_id_list._deserialize_aws_json_1_1(
                 data["accountsWithProvisionedRestoreAccess"]
             )
         )

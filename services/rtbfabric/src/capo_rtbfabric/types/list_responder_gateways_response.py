@@ -16,12 +16,12 @@ class ListResponderGatewaysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResponderGatewaysResponse:
+def _deserialize_json(data: dict) -> ListResponderGatewaysResponse:
     out: ListResponderGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayIds") is not None:
         import capo_rtbfabric.types.gateway_id_list
 
-        out["gateway_ids"] = capo_rtbfabric.types.gateway_id_list.deserialize_json(
+        out["gateway_ids"] = capo_rtbfabric.types.gateway_id_list._deserialize_json(
             data["gatewayIds"]
         )
     if data.get("nextToken") is not None:

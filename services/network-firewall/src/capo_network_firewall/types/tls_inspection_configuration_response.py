@@ -59,7 +59,7 @@ class TLSInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
     out: TLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TLSInspectionConfigurationArn") is not None:
         out["tls_inspection_configuration_arn"] = data["TLSInspectionConfigurationArn"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
         import capo_network_firewall.types.resource_status
 
         out["tls_inspection_configuration_status"] = (
-            capo_network_firewall.types.resource_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.resource_status._deserialize_aws_json_1_0(
                 data["TLSInspectionConfigurationStatus"]
             )
         )
@@ -88,14 +88,14 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.last_update_time._deserialize_aws_json_1_0(
                 data["LastModifiedTime"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
         import capo_network_firewall.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["EncryptionConfiguration"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
         import capo_network_firewall.types.certificates
 
         out["certificates"] = (
-            capo_network_firewall.types.certificates.deserialize_aws_json_1_0(
+            capo_network_firewall.types.certificates._deserialize_aws_json_1_0(
                 data["Certificates"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
         import capo_network_firewall.types.tls_certificate_data
 
         out["certificate_authority"] = (
-            capo_network_firewall.types.tls_certificate_data.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_certificate_data._deserialize_aws_json_1_0(
                 data["CertificateAuthority"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TLSInspectionConfigurationResponse:
+def _deserialize_cbor(data: dict) -> TLSInspectionConfigurationResponse:
     out: TLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TLSInspectionConfigurationArn") is not None:
         out["tls_inspection_configuration_arn"] = data["TLSInspectionConfigurationArn"]
@@ -149,7 +149,7 @@ def deserialize_cbor(data: dict) -> TLSInspectionConfigurationResponse:
         import capo_network_firewall.types.resource_status
 
         out["tls_inspection_configuration_status"] = (
-            capo_network_firewall.types.resource_status.deserialize_cbor(
+            capo_network_firewall.types.resource_status._deserialize_cbor(
                 data["TLSInspectionConfigurationStatus"]
             )
         )
@@ -158,14 +158,14 @@ def deserialize_cbor(data: dict) -> TLSInspectionConfigurationResponse:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_cbor(
+            capo_network_firewall.types.last_update_time._deserialize_cbor(
                 data["LastModifiedTime"]
             )
         )
@@ -175,21 +175,23 @@ def deserialize_cbor(data: dict) -> TLSInspectionConfigurationResponse:
         import capo_network_firewall.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_cbor(
+            capo_network_firewall.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )
     if data.get("Certificates") is not None:
         import capo_network_firewall.types.certificates
 
-        out["certificates"] = capo_network_firewall.types.certificates.deserialize_cbor(
-            data["Certificates"]
+        out["certificates"] = (
+            capo_network_firewall.types.certificates._deserialize_cbor(
+                data["Certificates"]
+            )
         )
     if data.get("CertificateAuthority") is not None:
         import capo_network_firewall.types.tls_certificate_data
 
         out["certificate_authority"] = (
-            capo_network_firewall.types.tls_certificate_data.deserialize_cbor(
+            capo_network_firewall.types.tls_certificate_data._deserialize_cbor(
                 data["CertificateAuthority"]
             )
         )

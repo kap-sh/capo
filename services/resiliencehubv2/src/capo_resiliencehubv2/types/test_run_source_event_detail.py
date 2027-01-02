@@ -32,12 +32,12 @@ TestRunSourceEventDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunSourceEventDetail:
+def _deserialize_json(data: dict) -> TestRunSourceEventDetail:
     if data.get("alarmStateChange") is not None:
         import capo_resiliencehubv2.types.alarm_state_change_detail
 
         return {
-            "alarmStateChange": capo_resiliencehubv2.types.alarm_state_change_detail.deserialize_json(
+            "alarmStateChange": capo_resiliencehubv2.types.alarm_state_change_detail._deserialize_json(
                 data["alarmStateChange"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> TestRunSourceEventDetail:
         import capo_resiliencehubv2.types.test_run_source_event_error
 
         return {
-            "error": capo_resiliencehubv2.types.test_run_source_event_error.deserialize_json(
+            "error": capo_resiliencehubv2.types.test_run_source_event_error._deserialize_json(
                 data["error"]
             )
         }

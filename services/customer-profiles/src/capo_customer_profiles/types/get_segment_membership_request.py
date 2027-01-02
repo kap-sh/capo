@@ -19,11 +19,11 @@ class GetSegmentMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentMembershipRequest) -> dict:
+def _serialize_json(value: GetSegmentMembershipRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.profile_ids
 
-    out["ProfileIds"] = capo_customer_profiles.types.profile_ids.serialize_json(
+    out["ProfileIds"] = capo_customer_profiles.types.profile_ids._serialize_json(
         value["profile_ids"]
     )
     return out

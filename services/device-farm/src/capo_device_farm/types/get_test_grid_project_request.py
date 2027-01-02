@@ -14,7 +14,7 @@ class GetTestGridProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTestGridProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTestGridProjectRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     return out

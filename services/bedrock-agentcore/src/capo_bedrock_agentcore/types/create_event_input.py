@@ -45,7 +45,7 @@ class CreateEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventInput) -> dict:
+def _serialize_json(value: CreateEventInput) -> dict:
     out: dict = {}
     out["actorId"] = value["actor_id"]
     if "session_id" in value:
@@ -53,19 +53,19 @@ def serialize_json(value: CreateEventInput) -> dict:
     import capo_bedrock_agentcore.types._prelude.timestamp
 
     out["eventTimestamp"] = (
-        capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
+        capo_bedrock_agentcore.types._prelude.timestamp._serialize_json(
             value["event_timestamp"]
         )
     )
     import capo_bedrock_agentcore.types.payload_type_list
 
-    out["payload"] = capo_bedrock_agentcore.types.payload_type_list.serialize_json(
+    out["payload"] = capo_bedrock_agentcore.types.payload_type_list._serialize_json(
         value["payload"]
     )
     if "branch" in value:
         import capo_bedrock_agentcore.types.branch
 
-        out["branch"] = capo_bedrock_agentcore.types.branch.serialize_json(
+        out["branch"] = capo_bedrock_agentcore.types.branch._serialize_json(
             value["branch"]
         )
     if "client_token" in value:
@@ -73,14 +73,14 @@ def serialize_json(value: CreateEventInput) -> dict:
     if "metadata" in value:
         import capo_bedrock_agentcore.types.metadata_map
 
-        out["metadata"] = capo_bedrock_agentcore.types.metadata_map.serialize_json(
+        out["metadata"] = capo_bedrock_agentcore.types.metadata_map._serialize_json(
             value["metadata"]
         )
     if "extraction_mode" in value:
         import capo_bedrock_agentcore.types.extraction_mode
 
         out["extractionMode"] = (
-            capo_bedrock_agentcore.types.extraction_mode.serialize_json(
+            capo_bedrock_agentcore.types.extraction_mode._serialize_json(
                 value["extraction_mode"]
             )
         )
@@ -88,20 +88,20 @@ def serialize_json(value: CreateEventInput) -> dict:
         import capo_bedrock_agentcore.types.extraction_config
 
         out["extractionConfig"] = (
-            capo_bedrock_agentcore.types.extraction_config.serialize_json(
+            capo_bedrock_agentcore.types.extraction_config._serialize_json(
                 value["extraction_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateEventInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_bedrock_agentcore.types.payload_type_list
 
         out["payload"] = (
-            capo_bedrock_agentcore.types.payload_type_list.redact_sensitive(
+            capo_bedrock_agentcore.types.payload_type_list._redact_sensitive(
                 value["payload"]
             )
         )

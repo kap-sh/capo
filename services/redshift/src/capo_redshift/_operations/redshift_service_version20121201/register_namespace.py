@@ -39,15 +39,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidNamespaceFault":
-            raise capo_redshift.errors.invalid_namespace_fault.InvalidNamespaceFault.from_query(
+            raise capo_redshift.errors.invalid_namespace_fault.InvalidNamespaceFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("RegisterNamespaceResult")
-    out: capo_redshift.types.register_namespace_output_message.RegisterNamespaceOutputMessage = capo_redshift.types.register_namespace_output_message.deserialize_query(
+    out: capo_redshift.types.register_namespace_output_message.RegisterNamespaceOutputMessage = capo_redshift.types.register_namespace_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("RegisterNamespaceResult")
-    out: capo_redshift.types.register_namespace_output_message.RegisterNamespaceOutputMessage = capo_redshift.types.register_namespace_output_message.deserialize_query(
+    out: capo_redshift.types.register_namespace_output_message.RegisterNamespaceOutputMessage = capo_redshift.types.register_namespace_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RegisterNamespace"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.register_namespace_input_message.serialize_query(
+    capo_redshift.types.register_namespace_input_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

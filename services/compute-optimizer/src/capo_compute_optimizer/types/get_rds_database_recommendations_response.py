@@ -24,7 +24,7 @@ class GetRDSDatabaseRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsResponse:
     out: GetRDSDatabaseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsRespons
         import capo_compute_optimizer.types.rdsdb_recommendations
 
         out["rds_db_recommendations"] = (
-            capo_compute_optimizer.types.rdsdb_recommendations.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_recommendations._deserialize_aws_json_1_0(
                 data["rdsDBRecommendations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsRespons
         import capo_compute_optimizer.types.get_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.get_recommendation_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRDSDatabaseRecommendationsResponse:
+def _deserialize_cbor(data: dict) -> GetRDSDatabaseRecommendationsResponse:
     out: GetRDSDatabaseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> GetRDSDatabaseRecommendationsResponse:
         import capo_compute_optimizer.types.rdsdb_recommendations
 
         out["rds_db_recommendations"] = (
-            capo_compute_optimizer.types.rdsdb_recommendations.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_recommendations._deserialize_cbor(
                 data["rdsDBRecommendations"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> GetRDSDatabaseRecommendationsResponse:
         import capo_compute_optimizer.types.get_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.deserialize_cbor(
+            capo_compute_optimizer.types.get_recommendation_errors._deserialize_cbor(
                 data["errors"]
             )
         )

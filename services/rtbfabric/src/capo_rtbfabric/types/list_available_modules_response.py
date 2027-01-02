@@ -18,13 +18,13 @@ class ListAvailableModulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAvailableModulesResponse:
+def _deserialize_json(data: dict) -> ListAvailableModulesResponse:
     out: ListAvailableModulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("modules") is not None:
         import capo_rtbfabric.types.available_module_summary_list
 
         out["modules"] = (
-            capo_rtbfabric.types.available_module_summary_list.deserialize_json(
+            capo_rtbfabric.types.available_module_summary_list._deserialize_json(
                 data["modules"]
             )
         )

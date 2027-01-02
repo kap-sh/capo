@@ -19,7 +19,7 @@ class CreateAssessmentTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssessmentTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAssessmentTargetRequest) -> dict:
     out: dict = {}
     out["assessmentTargetName"] = value["assessment_target_name"]
     if "resource_group_arn" in value:

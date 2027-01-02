@@ -14,7 +14,7 @@ class CreateLocationSmbResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLocationSmbResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLocationSmbResponse:
     out: CreateLocationSmbResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationSmbResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateLocationSmbResponse:
+def _deserialize_cbor(data: dict) -> CreateLocationSmbResponse:
     out: CreateLocationSmbResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]

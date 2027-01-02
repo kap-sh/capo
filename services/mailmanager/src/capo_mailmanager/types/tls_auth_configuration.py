@@ -14,24 +14,24 @@ class TlsAuthConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TlsAuthConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TlsAuthConfiguration) -> dict:
     out: dict = {}
     if "trust_store" in value:
         import capo_mailmanager.types.trust_store
 
-        out["TrustStore"] = capo_mailmanager.types.trust_store.serialize_aws_json_1_0(
+        out["TrustStore"] = capo_mailmanager.types.trust_store._serialize_aws_json_1_0(
             value["trust_store"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TlsAuthConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> TlsAuthConfiguration:
     out: TlsAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TrustStore") is not None:
         import capo_mailmanager.types.trust_store
 
         out["trust_store"] = (
-            capo_mailmanager.types.trust_store.deserialize_aws_json_1_0(
+            capo_mailmanager.types.trust_store._deserialize_aws_json_1_0(
                 data["TrustStore"]
             )
         )
@@ -39,34 +39,34 @@ def deserialize_aws_json_1_0(data: dict) -> TlsAuthConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TlsAuthConfiguration) -> dict:
+def _serialize_cbor(value: TlsAuthConfiguration) -> dict:
     out: dict = {}
     if "trust_store" in value:
         import capo_mailmanager.types.trust_store
 
-        out["TrustStore"] = capo_mailmanager.types.trust_store.serialize_cbor(
+        out["TrustStore"] = capo_mailmanager.types.trust_store._serialize_cbor(
             value["trust_store"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TlsAuthConfiguration:
+def _deserialize_cbor(data: dict) -> TlsAuthConfiguration:
     out: TlsAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TrustStore") is not None:
         import capo_mailmanager.types.trust_store
 
-        out["trust_store"] = capo_mailmanager.types.trust_store.deserialize_cbor(
+        out["trust_store"] = capo_mailmanager.types.trust_store._deserialize_cbor(
             data["TrustStore"]
         )
     return out
 
 
-def redact_sensitive(value: TlsAuthConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TlsAuthConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trust_store" in value:
         import capo_mailmanager.types.trust_store
 
-        out["trust_store"] = capo_mailmanager.types.trust_store.redact_sensitive(
+        out["trust_store"] = capo_mailmanager.types.trust_store._redact_sensitive(
             value["trust_store"]
         )
     return out

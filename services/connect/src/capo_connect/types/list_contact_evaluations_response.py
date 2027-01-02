@@ -19,13 +19,13 @@ class ListContactEvaluationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListContactEvaluationsResponse:
+def _deserialize_json(data: dict) -> ListContactEvaluationsResponse:
     out: ListContactEvaluationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationSummaryList") is not None:
         import capo_connect.types.evaluation_summary_list
 
         out["evaluation_summary_list"] = (
-            capo_connect.types.evaluation_summary_list.deserialize_json(
+            capo_connect.types.evaluation_summary_list._deserialize_json(
                 data["EvaluationSummaryList"]
             )
         )

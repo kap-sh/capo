@@ -14,7 +14,7 @@ class GetDeviceFleetReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeviceFleetReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDeviceFleetReportRequest) -> dict:
     out: dict = {}
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]

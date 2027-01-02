@@ -17,7 +17,7 @@ class EventRuleStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventRuleStatusSummary:
+def _deserialize_json(data: dict) -> EventRuleStatusSummary:
     out: EventRuleStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

@@ -22,7 +22,7 @@ class StackInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StackInstance:
+def _deserialize_aws_json_1_1(data: dict) -> StackInstance:
     out: StackInstance = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         out["account"] = data["Account"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> StackInstance:
         import capo_service_catalog.types.stack_instance_status
 
         out["stack_instance_status"] = (
-            capo_service_catalog.types.stack_instance_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.stack_instance_status._deserialize_aws_json_1_1(
                 data["StackInstanceStatus"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> StackInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StackInstance:
+def _deserialize_cbor(data: dict) -> StackInstance:
     out: StackInstance = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         out["account"] = data["Account"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> StackInstance:
         import capo_service_catalog.types.stack_instance_status
 
         out["stack_instance_status"] = (
-            capo_service_catalog.types.stack_instance_status.deserialize_cbor(
+            capo_service_catalog.types.stack_instance_status._deserialize_cbor(
                 data["StackInstanceStatus"]
             )
         )

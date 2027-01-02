@@ -13,19 +13,19 @@ PartnerIntegrationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: PartnerIntegrationStatus) -> str:
+def _to_query_text(value: PartnerIntegrationStatus) -> str:
     return value
 
 
-def from_query_text(text: str) -> PartnerIntegrationStatus:
+def _from_query_text(text: str) -> PartnerIntegrationStatus:
     return cast(PartnerIntegrationStatus, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: PartnerIntegrationStatus, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> PartnerIntegrationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> PartnerIntegrationStatus:
+    return _from_query_text(el.text or "")

@@ -11,7 +11,7 @@ DataSubscriptionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSubscriptionSummaryList:
+def _deserialize_json(data: list) -> DataSubscriptionSummaryList:
     import capo_partnercentral_analytics.types.data_subscription_summary
 
     out: DataSubscriptionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DataSubscriptionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_analytics.types.data_subscription_summary.deserialize_json(
+            capo_partnercentral_analytics.types.data_subscription_summary._deserialize_json(
                 item
             )
         )

@@ -25,7 +25,7 @@ class CampaignInAppMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignInAppMessage) -> dict:
+def _serialize_json(value: CampaignInAppMessage) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]
@@ -33,24 +33,24 @@ def serialize_json(value: CampaignInAppMessage) -> dict:
         import capo_pinpoint.types.list_of_in_app_message_content
 
         out["Content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.serialize_json(
+            capo_pinpoint.types.list_of_in_app_message_content._serialize_json(
                 value["content"]
             )
         )
     if "custom_config" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["CustomConfig"] = capo_pinpoint.types.map_of__string.serialize_json(
+        out["CustomConfig"] = capo_pinpoint.types.map_of__string._serialize_json(
             value["custom_config"]
         )
     if "layout" in value:
         import capo_pinpoint.types.layout
 
-        out["Layout"] = capo_pinpoint.types.layout.serialize_json(value["layout"])
+        out["Layout"] = capo_pinpoint.types.layout._serialize_json(value["layout"])
     return out
 
 
-def deserialize_json(data: dict) -> CampaignInAppMessage:
+def _deserialize_json(data: dict) -> CampaignInAppMessage:
     out: CampaignInAppMessage = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         out["body"] = data["Body"]
@@ -58,18 +58,18 @@ def deserialize_json(data: dict) -> CampaignInAppMessage:
         import capo_pinpoint.types.list_of_in_app_message_content
 
         out["content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.deserialize_json(
+            capo_pinpoint.types.list_of_in_app_message_content._deserialize_json(
                 data["Content"]
             )
         )
     if data.get("CustomConfig") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["custom_config"] = capo_pinpoint.types.map_of__string.deserialize_json(
+        out["custom_config"] = capo_pinpoint.types.map_of__string._deserialize_json(
             data["CustomConfig"]
         )
     if data.get("Layout") is not None:
         import capo_pinpoint.types.layout
 
-        out["layout"] = capo_pinpoint.types.layout.deserialize_json(data["Layout"])
+        out["layout"] = capo_pinpoint.types.layout._deserialize_json(data["Layout"])
     return out

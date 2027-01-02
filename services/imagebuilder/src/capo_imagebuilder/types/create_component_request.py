@@ -51,7 +51,7 @@ class CreateComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComponentRequest) -> dict:
+def _serialize_json(value: CreateComponentRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["semanticVersion"] = value["semantic_version"]
@@ -61,12 +61,14 @@ def serialize_json(value: CreateComponentRequest) -> dict:
         out["changeDescription"] = value["change_description"]
     import capo_imagebuilder.types.platform
 
-    out["platform"] = capo_imagebuilder.types.platform.serialize_json(value["platform"])
+    out["platform"] = capo_imagebuilder.types.platform._serialize_json(
+        value["platform"]
+    )
     if "supported_os_versions" in value:
         import capo_imagebuilder.types.os_version_list
 
         out["supportedOsVersions"] = (
-            capo_imagebuilder.types.os_version_list.serialize_json(
+            capo_imagebuilder.types.os_version_list._serialize_json(
                 value["supported_os_versions"]
             )
         )
@@ -79,7 +81,7 @@ def serialize_json(value: CreateComponentRequest) -> dict:
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]

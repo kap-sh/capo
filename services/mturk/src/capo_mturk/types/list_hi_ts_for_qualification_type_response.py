@@ -19,7 +19,7 @@ class ListHITsForQualificationTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHITsForQualificationTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHITsForQualificationTypeResponse:
     out: ListHITsForQualificationTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -28,5 +28,5 @@ def deserialize_aws_json_1_1(data: dict) -> ListHITsForQualificationTypeResponse
     if data.get("HITs") is not None:
         import capo_mturk.types.hit_list
 
-        out["hi_ts"] = capo_mturk.types.hit_list.deserialize_aws_json_1_1(data["HITs"])
+        out["hi_ts"] = capo_mturk.types.hit_list._deserialize_aws_json_1_1(data["HITs"])
     return out

@@ -40,7 +40,7 @@ ProviderUpdateConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderUpdateConfiguration) -> dict:
+def _serialize_json(value: ProviderUpdateConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderUpdateConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: ProviderUpdateConfiguration) -> dict:
         import capo_securityhub.types.jira_cloud_update_configuration
 
         return {
-            "JiraCloud": capo_securityhub.types.jira_cloud_update_configuration.serialize_json(
+            "JiraCloud": capo_securityhub.types.jira_cloud_update_configuration._serialize_json(
                 value["JiraCloud"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: ProviderUpdateConfiguration) -> dict:
         import capo_securityhub.types.service_now_update_configuration
 
         return {
-            "ServiceNow": capo_securityhub.types.service_now_update_configuration.serialize_json(
+            "ServiceNow": capo_securityhub.types.service_now_update_configuration._serialize_json(
                 value["ServiceNow"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: ProviderUpdateConfiguration) -> dict:
         import capo_securityhub.types.azure_update_configuration
 
         return {
-            "Azure": capo_securityhub.types.azure_update_configuration.serialize_json(
+            "Azure": capo_securityhub.types.azure_update_configuration._serialize_json(
                 value["Azure"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: ProviderUpdateConfiguration) -> dict:
         import capo_securityhub.types.gcp_update_configuration
 
         return {
-            "GCP": capo_securityhub.types.gcp_update_configuration.serialize_json(
+            "GCP": capo_securityhub.types.gcp_update_configuration._serialize_json(
                 value["GCP"]
             )
         }

@@ -36,13 +36,13 @@ class ConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationSummary:
+def _deserialize_json(data: dict) -> ConfigurationSummary:
     out: ConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("vcenterBasedRemoteInfoList") is not None:
         import capo_migrationhubstrategy.types.vcenter_based_remote_info_list
 
         out["vcenter_based_remote_info_list"] = (
-            capo_migrationhubstrategy.types.vcenter_based_remote_info_list.deserialize_json(
+            capo_migrationhubstrategy.types.vcenter_based_remote_info_list._deserialize_json(
                 data["vcenterBasedRemoteInfoList"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
         import capo_migrationhubstrategy.types.ip_address_based_remote_info_list
 
         out["ip_address_based_remote_info_list"] = (
-            capo_migrationhubstrategy.types.ip_address_based_remote_info_list.deserialize_json(
+            capo_migrationhubstrategy.types.ip_address_based_remote_info_list._deserialize_json(
                 data["ipAddressBasedRemoteInfoList"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
         import capo_migrationhubstrategy.types.version_control_info_list
 
         out["version_control_info_list"] = (
-            capo_migrationhubstrategy.types.version_control_info_list.deserialize_json(
+            capo_migrationhubstrategy.types.version_control_info_list._deserialize_json(
                 data["versionControlInfoList"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
         import capo_migrationhubstrategy.types.pipeline_info_list
 
         out["pipeline_info_list"] = (
-            capo_migrationhubstrategy.types.pipeline_info_list.deserialize_json(
+            capo_migrationhubstrategy.types.pipeline_info_list._deserialize_json(
                 data["pipelineInfoList"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
         import capo_migrationhubstrategy.types.remote_source_code_analysis_server_info
 
         out["remote_source_code_analysis_server_info"] = (
-            capo_migrationhubstrategy.types.remote_source_code_analysis_server_info.deserialize_json(
+            capo_migrationhubstrategy.types.remote_source_code_analysis_server_info._deserialize_json(
                 data["remoteSourceCodeAnalysisServerInfo"]
             )
         )

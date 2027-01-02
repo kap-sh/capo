@@ -18,6 +18,6 @@ class GetContentAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContentAssociationRequest) -> dict:
+def _serialize_json(value: GetContentAssociationRequest) -> dict:
     out: dict = {}
     return out

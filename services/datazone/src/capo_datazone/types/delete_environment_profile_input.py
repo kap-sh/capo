@@ -17,6 +17,6 @@ class DeleteEnvironmentProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEnvironmentProfileInput) -> dict:
+def _serialize_json(value: DeleteEnvironmentProfileInput) -> dict:
     out: dict = {}
     return out

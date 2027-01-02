@@ -14,9 +14,9 @@ AacCodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacCodingMode) -> str:
+def _serialize_json(value: AacCodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacCodingMode:
+def _deserialize_json(data: str) -> AacCodingMode:
     return cast(AacCodingMode, data)

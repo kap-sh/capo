@@ -64,7 +64,7 @@ class SendTextMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendTextMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendTextMessageRequest) -> dict:
     out: dict = {}
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
     if "origination_identity" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: SendTextMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.context_map
 
         out["Context"] = (
-            capo_pinpoint_sms_voice_v2.types.context_map.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.context_map._serialize_aws_json_1_0(
                 value["context"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: SendTextMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.destination_country_parameters
 
         out["DestinationCountryParameters"] = (
-            capo_pinpoint_sms_voice_v2.types.destination_country_parameters.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.destination_country_parameters._serialize_aws_json_1_0(
                 value["destination_country_parameters"]
             )
         )

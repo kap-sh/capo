@@ -11,9 +11,9 @@ HyperParameterScalingType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterScalingType) -> str:
+def _serialize_aws_json_1_1(value: HyperParameterScalingType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HyperParameterScalingType:
+def _deserialize_aws_json_1_1(data: str) -> HyperParameterScalingType:
     return cast(HyperParameterScalingType, data)

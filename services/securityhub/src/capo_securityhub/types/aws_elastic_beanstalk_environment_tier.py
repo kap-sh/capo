@@ -18,7 +18,7 @@ class AwsElasticBeanstalkEnvironmentTier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticBeanstalkEnvironmentTier) -> dict:
+def _serialize_json(value: AwsElasticBeanstalkEnvironmentTier) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsElasticBeanstalkEnvironmentTier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentTier:
+def _deserialize_json(data: dict) -> AwsElasticBeanstalkEnvironmentTier:
     out: AwsElasticBeanstalkEnvironmentTier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

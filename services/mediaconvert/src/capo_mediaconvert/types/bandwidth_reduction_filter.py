@@ -21,13 +21,13 @@ class BandwidthReductionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BandwidthReductionFilter) -> dict:
+def _serialize_json(value: BandwidthReductionFilter) -> dict:
     out: dict = {}
     if "sharpening" in value:
         import capo_mediaconvert.types.bandwidth_reduction_filter_sharpening
 
         out["sharpening"] = (
-            capo_mediaconvert.types.bandwidth_reduction_filter_sharpening.serialize_json(
+            capo_mediaconvert.types.bandwidth_reduction_filter_sharpening._serialize_json(
                 value["sharpening"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BandwidthReductionFilter) -> dict:
         import capo_mediaconvert.types.bandwidth_reduction_filter_strength
 
         out["strength"] = (
-            capo_mediaconvert.types.bandwidth_reduction_filter_strength.serialize_json(
+            capo_mediaconvert.types.bandwidth_reduction_filter_strength._serialize_json(
                 value["strength"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BandwidthReductionFilter:
+def _deserialize_json(data: dict) -> BandwidthReductionFilter:
     out: BandwidthReductionFilter = {}  # type: ignore[typeddict-item]
     if data.get("sharpening") is not None:
         import capo_mediaconvert.types.bandwidth_reduction_filter_sharpening
 
         out["sharpening"] = (
-            capo_mediaconvert.types.bandwidth_reduction_filter_sharpening.deserialize_json(
+            capo_mediaconvert.types.bandwidth_reduction_filter_sharpening._deserialize_json(
                 data["sharpening"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BandwidthReductionFilter:
         import capo_mediaconvert.types.bandwidth_reduction_filter_strength
 
         out["strength"] = (
-            capo_mediaconvert.types.bandwidth_reduction_filter_strength.deserialize_json(
+            capo_mediaconvert.types.bandwidth_reduction_filter_strength._deserialize_json(
                 data["strength"]
             )
         )

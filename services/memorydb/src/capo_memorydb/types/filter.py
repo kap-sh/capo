@@ -17,24 +17,24 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_memorydb.types.filter_value_list
 
-    out["Values"] = capo_memorydb.types.filter_value_list.serialize_aws_json_1_1(
+    out["Values"] = capo_memorydb.types.filter_value_list._serialize_aws_json_1_1(
         value["values"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Filter) -> dict:
+def _serialize_cbor(value: Filter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_memorydb.types.filter_value_list
 
-    out["Values"] = capo_memorydb.types.filter_value_list.serialize_cbor(
+    out["Values"] = capo_memorydb.types.filter_value_list._serialize_cbor(
         value["values"]
     )
     return out

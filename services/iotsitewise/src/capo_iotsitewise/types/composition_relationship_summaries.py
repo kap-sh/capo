@@ -11,7 +11,7 @@ CompositionRelationshipSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CompositionRelationshipSummaries:
+def _deserialize_json(data: list) -> CompositionRelationshipSummaries:
     import capo_iotsitewise.types.composition_relationship_summary
 
     out: CompositionRelationshipSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CompositionRelationshipSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.composition_relationship_summary.deserialize_json(
+            capo_iotsitewise.types.composition_relationship_summary._deserialize_json(
                 item
             )
         )

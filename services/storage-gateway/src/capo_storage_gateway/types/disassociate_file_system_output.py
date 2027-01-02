@@ -16,7 +16,7 @@ class DisassociateFileSystemOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateFileSystemOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateFileSystemOutput:
     out: DisassociateFileSystemOutput = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemAssociationARN") is not None:
         out["file_system_association_arn"] = data["FileSystemAssociationARN"]

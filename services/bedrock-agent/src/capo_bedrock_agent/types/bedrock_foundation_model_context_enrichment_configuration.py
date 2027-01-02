@@ -19,12 +19,14 @@ class BedrockFoundationModelContextEnrichmentConfiguration(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockFoundationModelContextEnrichmentConfiguration) -> dict:
+def _serialize_json(
+    value: BedrockFoundationModelContextEnrichmentConfiguration,
+) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enrichment_strategy_configuration
 
     out["enrichmentStrategyConfiguration"] = (
-        capo_bedrock_agent.types.enrichment_strategy_configuration.serialize_json(
+        capo_bedrock_agent.types.enrichment_strategy_configuration._serialize_json(
             value["enrichment_strategy_configuration"]
         )
     )
@@ -32,7 +34,7 @@ def serialize_json(value: BedrockFoundationModelContextEnrichmentConfiguration) 
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> BedrockFoundationModelContextEnrichmentConfiguration:
     out: BedrockFoundationModelContextEnrichmentConfiguration = {}  # type: ignore[typeddict-item]
@@ -40,7 +42,7 @@ def deserialize_json(
         import capo_bedrock_agent.types.enrichment_strategy_configuration
 
         out["enrichment_strategy_configuration"] = (
-            capo_bedrock_agent.types.enrichment_strategy_configuration.deserialize_json(
+            capo_bedrock_agent.types.enrichment_strategy_configuration._deserialize_json(
                 data["enrichmentStrategyConfiguration"]
             )
         )

@@ -9,5 +9,5 @@ TagKeyList: TypeAlias = list["capo_resiliencehub.types.tag_key.TagKey"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeyList) -> list:
+def _serialize_json(value: TagKeyList) -> list:
     return list(value)

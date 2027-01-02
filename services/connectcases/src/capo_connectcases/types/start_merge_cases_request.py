@@ -33,18 +33,18 @@ class StartMergeCasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMergeCasesRequest) -> dict:
+def _serialize_json(value: StartMergeCasesRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.case_id_list
 
-    out["secondaryCaseIds"] = capo_connectcases.types.case_id_list.serialize_json(
+    out["secondaryCaseIds"] = capo_connectcases.types.case_id_list._serialize_json(
         value["secondary_case_ids"]
     )
     if "fields_configuration" in value:
         import capo_connectcases.types.fields_configuration_list
 
         out["fieldsConfiguration"] = (
-            capo_connectcases.types.fields_configuration_list.serialize_json(
+            capo_connectcases.types.fields_configuration_list._serialize_json(
                 value["fields_configuration"]
             )
         )
@@ -52,25 +52,25 @@ def serialize_json(value: StartMergeCasesRequest) -> dict:
         import capo_connectcases.types.related_items_configuration
 
         out["relatedItemsConfiguration"] = (
-            capo_connectcases.types.related_items_configuration.serialize_json(
+            capo_connectcases.types.related_items_configuration._serialize_json(
                 value["related_items_configuration"]
             )
         )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performedBy"] = capo_connectcases.types.user_union.serialize_json(
+        out["performedBy"] = capo_connectcases.types.user_union._serialize_json(
             value["performed_by"]
         )
     return out
 
 
-def redact_sensitive(value: StartMergeCasesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartMergeCasesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.redact_sensitive(
+        out["performed_by"] = capo_connectcases.types.user_union._redact_sensitive(
             value["performed_by"]
         )
     return out

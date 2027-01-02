@@ -24,7 +24,7 @@ class CreateFleetResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateFleetResult:
+def _deserialize_ec2_query(el: Element) -> CreateFleetResult:
     out: CreateFleetResult = {}  # type: ignore[typeddict-item]
     child_fleet_id = el.find("fleetId")
     if child_fleet_id is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> CreateFleetResult:
     if child_errors is not None:
         import capo_ec2.types.create_fleet_errors_set
 
-        out["errors"] = capo_ec2.types.create_fleet_errors_set.deserialize_ec2_query(
+        out["errors"] = capo_ec2.types.create_fleet_errors_set._deserialize_ec2_query(
             child_errors
         )
     child_instances = el.find("fleetInstanceSet")
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> CreateFleetResult:
         import capo_ec2.types.create_fleet_instances_set
 
         out["instances"] = (
-            capo_ec2.types.create_fleet_instances_set.deserialize_ec2_query(
+            capo_ec2.types.create_fleet_instances_set._deserialize_ec2_query(
                 child_instances
             )
         )

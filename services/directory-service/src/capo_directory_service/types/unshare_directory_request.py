@@ -17,13 +17,13 @@ class UnshareDirectoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnshareDirectoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: UnshareDirectoryRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.unshare_target
 
     out["UnshareTarget"] = (
-        capo_directory_service.types.unshare_target.serialize_aws_json_1_1(
+        capo_directory_service.types.unshare_target._serialize_aws_json_1_1(
             value["unshare_target"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: UnshareDirectoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UnshareDirectoryRequest) -> dict:
+def _serialize_cbor(value: UnshareDirectoryRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.unshare_target
 
-    out["UnshareTarget"] = capo_directory_service.types.unshare_target.serialize_cbor(
+    out["UnshareTarget"] = capo_directory_service.types.unshare_target._serialize_cbor(
         value["unshare_target"]
     )
     return out

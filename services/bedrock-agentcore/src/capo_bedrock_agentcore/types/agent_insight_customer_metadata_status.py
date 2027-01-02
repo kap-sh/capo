@@ -11,5 +11,5 @@ AgentInsightCustomerMetadataStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AgentInsightCustomerMetadataStatus:
+def _deserialize_json(data: str) -> AgentInsightCustomerMetadataStatus:
     return cast(AgentInsightCustomerMetadataStatus, data)

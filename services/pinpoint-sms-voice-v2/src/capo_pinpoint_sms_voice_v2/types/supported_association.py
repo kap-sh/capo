@@ -24,7 +24,7 @@ class SupportedAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SupportedAssociation:
+def _deserialize_aws_json_1_0(data: dict) -> SupportedAssociation:
     out: SupportedAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]

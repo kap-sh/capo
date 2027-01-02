@@ -11,7 +11,7 @@ LogFieldsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LogFieldsList:
+def _deserialize_aws_json_1_1(data: list) -> LogFieldsList:
     import capo_cloudwatch_logs.types.log_fields_list_item
 
     out: LogFieldsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LogFieldsList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.log_fields_list_item.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_fields_list_item._deserialize_aws_json_1_1(
                 item
             )
         )

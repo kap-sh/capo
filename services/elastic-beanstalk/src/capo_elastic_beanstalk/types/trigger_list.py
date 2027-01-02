@@ -11,19 +11,19 @@ TriggerList: TypeAlias = list["capo_elastic_beanstalk.types.trigger.Trigger"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TriggerList:
+def _deserialize_query(el: Element) -> TriggerList:
     import capo_elastic_beanstalk.types.trigger
 
     out: TriggerList = []
     for child in el.findall("member"):
-        out.append(capo_elastic_beanstalk.types.trigger.deserialize_query(child))
+        out.append(capo_elastic_beanstalk.types.trigger._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TriggerList:
+def _deserialize_query_flat(parent: Element, tag: str) -> TriggerList:
     import capo_elastic_beanstalk.types.trigger
 
     out: TriggerList = []
     for child in parent.findall(tag):
-        out.append(capo_elastic_beanstalk.types.trigger.deserialize_query(child))
+        out.append(capo_elastic_beanstalk.types.trigger._deserialize_query(child))
     return out

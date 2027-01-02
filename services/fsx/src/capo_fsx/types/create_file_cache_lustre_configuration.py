@@ -28,7 +28,7 @@ class CreateFileCacheLustreConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileCacheLustreConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileCacheLustreConfiguration) -> dict:
     out: dict = {}
     if "per_unit_storage_throughput" in value:
         out["PerUnitStorageThroughput"] = value["per_unit_storage_throughput"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CreateFileCacheLustreConfiguration) -> dict:
         import capo_fsx.types.file_cache_lustre_deployment_type
 
         out["DeploymentType"] = (
-            capo_fsx.types.file_cache_lustre_deployment_type.serialize_aws_json_1_1(
+            capo_fsx.types.file_cache_lustre_deployment_type._serialize_aws_json_1_1(
                 value["deployment_type"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateFileCacheLustreConfiguration) -> dict:
         import capo_fsx.types.file_cache_lustre_metadata_configuration
 
         out["MetadataConfiguration"] = (
-            capo_fsx.types.file_cache_lustre_metadata_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.file_cache_lustre_metadata_configuration._serialize_aws_json_1_1(
                 value["metadata_configuration"]
             )
         )

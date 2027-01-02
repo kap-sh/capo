@@ -99,11 +99,11 @@ class EngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.create_engagement_invitation_request
 
-            return capo_partnercentral_selling.types.create_engagement_invitation_request.redact_sensitive(
+            return capo_partnercentral_selling.types.create_engagement_invitation_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEngagementInvitation", redact_input=_redact_input),
         )
@@ -165,11 +165,11 @@ class EngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_engagement_invitation_response
 
-            return capo_partnercentral_selling.types.get_engagement_invitation_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_engagement_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEngagementInvitation", redact_output=_redact_output),
         )
@@ -253,7 +253,7 @@ class EngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagement_invitations_request
 
-            return capo_partnercentral_selling.types.list_engagement_invitations_request.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagement_invitations_request._redact_sensitive(
                 input_
             )
 
@@ -262,11 +262,11 @@ class EngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagement_invitations_response
 
-            return capo_partnercentral_selling.types.list_engagement_invitations_response.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagement_invitations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEngagementInvitations",
@@ -336,7 +336,7 @@ class EngagementInvitation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptEngagementInvitation")
         )
         input_: capo_partnercentral_selling.types.accept_engagement_invitation_request.AcceptEngagementInvitationRequest = {
@@ -391,7 +391,7 @@ class EngagementInvitation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RejectEngagementInvitation")
         )
         input_: capo_partnercentral_selling.types.reject_engagement_invitation_request.RejectEngagementInvitationRequest = {
@@ -464,11 +464,11 @@ class AsyncEngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.create_engagement_invitation_request
 
-            return capo_partnercentral_selling.types.create_engagement_invitation_request.redact_sensitive(
+            return capo_partnercentral_selling.types.create_engagement_invitation_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEngagementInvitation", redact_input=_redact_input),
         )
@@ -531,11 +531,11 @@ class AsyncEngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_engagement_invitation_response
 
-            return capo_partnercentral_selling.types.get_engagement_invitation_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_engagement_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEngagementInvitation", redact_output=_redact_output),
         )
@@ -620,7 +620,7 @@ class AsyncEngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagement_invitations_request
 
-            return capo_partnercentral_selling.types.list_engagement_invitations_request.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagement_invitations_request._redact_sensitive(
                 input_
             )
 
@@ -629,11 +629,11 @@ class AsyncEngagementInvitation:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.list_engagement_invitations_response
 
-            return capo_partnercentral_selling.types.list_engagement_invitations_response.redact_sensitive(
+            return capo_partnercentral_selling.types.list_engagement_invitations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEngagementInvitations",
@@ -704,7 +704,7 @@ class AsyncEngagementInvitation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptEngagementInvitation")
         )
         input_: capo_partnercentral_selling.types.accept_engagement_invitation_request.AcceptEngagementInvitationRequest = {
@@ -760,7 +760,7 @@ class AsyncEngagementInvitation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RejectEngagementInvitation")
         )
         input_: capo_partnercentral_selling.types.reject_engagement_invitation_request.RejectEngagementInvitationRequest = {

@@ -21,14 +21,14 @@ class LaunchConfigurationsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchConfigurationsType:
+def _deserialize_query(el: Element) -> LaunchConfigurationsType:
     out: LaunchConfigurationsType = {}  # type: ignore[typeddict-item]
     child_launch_configurations = el.find("LaunchConfigurations")
     if child_launch_configurations is not None:
         import capo_auto_scaling.types.launch_configurations
 
         out["launch_configurations"] = (
-            capo_auto_scaling.types.launch_configurations.deserialize_query(
+            capo_auto_scaling.types.launch_configurations._deserialize_query(
                 child_launch_configurations
             )
         )

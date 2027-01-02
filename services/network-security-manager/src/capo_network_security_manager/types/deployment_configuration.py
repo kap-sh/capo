@@ -14,7 +14,7 @@ class DeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentConfiguration) -> dict:
+def _serialize_json(value: DeploymentConfiguration) -> dict:
     out: dict = {}
     out["enableCrossAccountVisibility"] = value.get(
         "enable_cross_account_visibility", False
@@ -22,7 +22,7 @@ def serialize_json(value: DeploymentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentConfiguration:
+def _deserialize_json(data: dict) -> DeploymentConfiguration:
     out: DeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enableCrossAccountVisibility") is not None:
         out["enable_cross_account_visibility"] = data["enableCrossAccountVisibility"]

@@ -14,12 +14,12 @@ class StopExperimentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopExperimentResponse:
+def _deserialize_json(data: dict) -> StopExperimentResponse:
     out: StopExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("experiment") is not None:
         import capo_fis.types.experiment
 
-        out["experiment"] = capo_fis.types.experiment.deserialize_json(
+        out["experiment"] = capo_fis.types.experiment._deserialize_json(
             data["experiment"]
         )
     return out

@@ -22,13 +22,13 @@ class RDSDBUtilizationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RDSDBUtilizationMetric:
+def _deserialize_aws_json_1_0(data: dict) -> RDSDBUtilizationMetric:
     out: RDSDBUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.rdsdb_metric_name
 
         out["name"] = (
-            capo_compute_optimizer.types.rdsdb_metric_name.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_metric_name._deserialize_aws_json_1_0(
                 data["name"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBUtilizationMetric:
         import capo_compute_optimizer.types.rdsdb_metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.rdsdb_metric_statistic.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_metric_statistic._deserialize_aws_json_1_0(
                 data["statistic"]
             )
         )
@@ -48,19 +48,19 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBUtilizationMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RDSDBUtilizationMetric:
+def _deserialize_cbor(data: dict) -> RDSDBUtilizationMetric:
     out: RDSDBUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.rdsdb_metric_name
 
-        out["name"] = capo_compute_optimizer.types.rdsdb_metric_name.deserialize_cbor(
+        out["name"] = capo_compute_optimizer.types.rdsdb_metric_name._deserialize_cbor(
             data["name"]
         )
     if data.get("statistic") is not None:
         import capo_compute_optimizer.types.rdsdb_metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.rdsdb_metric_statistic.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_metric_statistic._deserialize_cbor(
                 data["statistic"]
             )
         )

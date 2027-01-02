@@ -17,7 +17,7 @@ class TransferParticipant(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TransferParticipant:
+def _deserialize_aws_json_1_1(data: dict) -> TransferParticipant:
     out: TransferParticipant = {}  # type: ignore[typeddict-item]
     if data.get("ManagementAccountId") is not None:
         out["management_account_id"] = data["ManagementAccountId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransferParticipant:
     return out
 
 
-def redact_sensitive(value: TransferParticipant) -> dict[str, Any]:
+def _redact_sensitive(value: TransferParticipant) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "management_account_email" in value:
         out["management_account_email"] = "*** Sensitive Data Redacted ***"

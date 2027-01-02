@@ -50,7 +50,7 @@ class DataSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSetSummary:
+def _deserialize_json(data: dict) -> DataSetSummary:
     out: DataSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> DataSetSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("ImportMode") is not None:
         import capo_quicksight.types.data_set_import_mode
 
         out["import_mode"] = (
-            capo_quicksight.types.data_set_import_mode.deserialize_json(
+            capo_quicksight.types.data_set_import_mode._deserialize_json(
                 data["ImportMode"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DataSetSummary:
         import capo_quicksight.types.row_level_permission_data_set
 
         out["row_level_permission_data_set"] = (
-            capo_quicksight.types.row_level_permission_data_set.deserialize_json(
+            capo_quicksight.types.row_level_permission_data_set._deserialize_json(
                 data["RowLevelPermissionDataSet"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> DataSetSummary:
         import capo_quicksight.types.row_level_permission_data_set_map
 
         out["row_level_permission_data_set_map"] = (
-            capo_quicksight.types.row_level_permission_data_set_map.deserialize_json(
+            capo_quicksight.types.row_level_permission_data_set_map._deserialize_json(
                 data["RowLevelPermissionDataSetMap"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> DataSetSummary:
     if data.get("UseAs") is not None:
         import capo_quicksight.types.data_set_use_as
 
-        out["use_as"] = capo_quicksight.types.data_set_use_as.deserialize_json(
+        out["use_as"] = capo_quicksight.types.data_set_use_as._deserialize_json(
             data["UseAs"]
         )
     return out

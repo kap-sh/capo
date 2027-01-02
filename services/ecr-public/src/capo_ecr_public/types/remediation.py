@@ -14,13 +14,13 @@ class Remediation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Remediation:
+def _deserialize_aws_json_1_1(data: dict) -> Remediation:
     out: Remediation = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:
         import capo_ecr_public.types.recommendation
 
         out["recommendation"] = (
-            capo_ecr_public.types.recommendation.deserialize_aws_json_1_1(
+            capo_ecr_public.types.recommendation._deserialize_aws_json_1_1(
                 data["recommendation"]
             )
         )

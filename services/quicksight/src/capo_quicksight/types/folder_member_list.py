@@ -11,12 +11,12 @@ FolderMemberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FolderMemberList:
+def _deserialize_json(data: list) -> FolderMemberList:
     import capo_quicksight.types.member_id_arn_pair
 
     out: FolderMemberList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.member_id_arn_pair.deserialize_json(item))
+        out.append(capo_quicksight.types.member_id_arn_pair._deserialize_json(item))
     return out

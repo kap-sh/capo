@@ -10,9 +10,9 @@ ResourceConfigDnsResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfigDnsResolution) -> str:
+def _serialize_json(value: ResourceConfigDnsResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourceConfigDnsResolution:
+def _deserialize_json(data: str) -> ResourceConfigDnsResolution:
     return cast(ResourceConfigDnsResolution, data)

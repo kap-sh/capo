@@ -30,7 +30,7 @@ class CopySnapshotAndUpdateVolumeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopySnapshotAndUpdateVolumeRequest) -> dict:
+def _serialize_aws_json_1_1(value: CopySnapshotAndUpdateVolumeRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CopySnapshotAndUpdateVolumeRequest) -> dict:
         import capo_fsx.types.open_zfs_copy_strategy
 
         out["CopyStrategy"] = (
-            capo_fsx.types.open_zfs_copy_strategy.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_copy_strategy._serialize_aws_json_1_1(
                 value["copy_strategy"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CopySnapshotAndUpdateVolumeRequest) -> dict:
         import capo_fsx.types.update_open_zfs_volume_options
 
         out["Options"] = (
-            capo_fsx.types.update_open_zfs_volume_options.serialize_aws_json_1_1(
+            capo_fsx.types.update_open_zfs_volume_options._serialize_aws_json_1_1(
                 value["options"]
             )
         )

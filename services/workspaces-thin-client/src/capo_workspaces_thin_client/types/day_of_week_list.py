@@ -11,21 +11,23 @@ DayOfWeekList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DayOfWeekList) -> list:
+def _serialize_json(value: DayOfWeekList) -> list:
     import capo_workspaces_thin_client.types.day_of_week
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces_thin_client.types.day_of_week.serialize_json(item))
+        out.append(capo_workspaces_thin_client.types.day_of_week._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DayOfWeekList:
+def _deserialize_json(data: list) -> DayOfWeekList:
     import capo_workspaces_thin_client.types.day_of_week
 
     out: DayOfWeekList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces_thin_client.types.day_of_week.deserialize_json(item))
+        out.append(
+            capo_workspaces_thin_client.types.day_of_week._deserialize_json(item)
+        )
     return out

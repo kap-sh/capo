@@ -34,7 +34,7 @@ class DescribeRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
     out: DescribeRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
         import capo_network_firewall.types.rule_group
 
         out["rule_group"] = (
-            capo_network_firewall.types.rule_group.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group._deserialize_aws_json_1_0(
                 data["RuleGroup"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
         import capo_network_firewall.types.firewall_rule_group
 
         out["firewall_rule_group"] = (
-            capo_network_firewall.types.firewall_rule_group.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group._deserialize_aws_json_1_0(
                 data["FirewallRuleGroup"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
         import capo_network_firewall.types.ips_rule_group
 
         out["ips_rule_group"] = (
-            capo_network_firewall.types.ips_rule_group.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group._deserialize_aws_json_1_0(
                 data["IpsRuleGroup"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
         import capo_network_firewall.types.rule_group_response
 
         out["rule_group_response"] = (
-            capo_network_firewall.types.rule_group_response.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_response._deserialize_aws_json_1_0(
                 data["RuleGroupResponse"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRuleGroupResponse:
+def _deserialize_cbor(data: dict) -> DescribeRuleGroupResponse:
     out: DescribeRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -89,14 +89,14 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupResponse:
     if data.get("RuleGroup") is not None:
         import capo_network_firewall.types.rule_group
 
-        out["rule_group"] = capo_network_firewall.types.rule_group.deserialize_cbor(
+        out["rule_group"] = capo_network_firewall.types.rule_group._deserialize_cbor(
             data["RuleGroup"]
         )
     if data.get("FirewallRuleGroup") is not None:
         import capo_network_firewall.types.firewall_rule_group
 
         out["firewall_rule_group"] = (
-            capo_network_firewall.types.firewall_rule_group.deserialize_cbor(
+            capo_network_firewall.types.firewall_rule_group._deserialize_cbor(
                 data["FirewallRuleGroup"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupResponse:
         import capo_network_firewall.types.ips_rule_group
 
         out["ips_rule_group"] = (
-            capo_network_firewall.types.ips_rule_group.deserialize_cbor(
+            capo_network_firewall.types.ips_rule_group._deserialize_cbor(
                 data["IpsRuleGroup"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupResponse:
         import capo_network_firewall.types.rule_group_response
 
         out["rule_group_response"] = (
-            capo_network_firewall.types.rule_group_response.deserialize_cbor(
+            capo_network_firewall.types.rule_group_response._deserialize_cbor(
                 data["RuleGroupResponse"]
             )
         )

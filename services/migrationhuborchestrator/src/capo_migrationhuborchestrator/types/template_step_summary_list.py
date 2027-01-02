@@ -11,7 +11,7 @@ TemplateStepSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TemplateStepSummaryList:
+def _deserialize_json(data: list) -> TemplateStepSummaryList:
     import capo_migrationhuborchestrator.types.template_step_summary
 
     out: TemplateStepSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TemplateStepSummaryList:
         if item is None:
             continue
         out.append(
-            capo_migrationhuborchestrator.types.template_step_summary.deserialize_json(
+            capo_migrationhuborchestrator.types.template_step_summary._deserialize_json(
                 item
             )
         )

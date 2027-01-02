@@ -182,7 +182,7 @@ class InternetMonitorClient:
         self.internet_event_resource = InternetEventResource(self)
         self.monitor_resource = MonitorResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[InternetMonitorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -253,7 +253,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_internetmonitor.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -304,7 +304,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_internetmonitor.types.tag_resource_input.TagResourceInput = {
@@ -356,7 +356,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_internetmonitor.types.untag_resource_input.UntagResourceInput = {
@@ -405,7 +405,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInternetEvent")
         )
         input_: capo_internetmonitor.types.get_internet_event_input.GetInternetEventInput = {
@@ -465,7 +465,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInternetEvents")
         )
         input_: capo_internetmonitor.types.list_internet_events_input.ListInternetEventsInput = {}
@@ -579,7 +579,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_internetmonitor.types.create_monitor_input.CreateMonitorInput = {
@@ -648,7 +648,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_internetmonitor.types.get_monitor_input.GetMonitorInput = {
@@ -730,7 +730,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_internetmonitor.types.update_monitor_input.UpdateMonitorInput = {
@@ -797,7 +797,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_internetmonitor.types.delete_monitor_input.DeleteMonitorInput = {
@@ -853,7 +853,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_internetmonitor.types.list_monitors_input.ListMonitorsInput = {}
@@ -944,7 +944,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryResults")
         )
         input_: capo_internetmonitor.types.get_query_results_input.GetQueryResultsInput = {
@@ -1026,7 +1026,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryStatus")
         )
         input_: capo_internetmonitor.types.get_query_status_input.GetQueryStatusInput = {
@@ -1090,7 +1090,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQuery")
         )
         input_: capo_internetmonitor.types.start_query_input.StartQueryInput = {
@@ -1148,7 +1148,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopQuery")
         )
         input_: capo_internetmonitor.types.stop_query_input.StopQueryInput = {
@@ -1203,7 +1203,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHealthEvent")
         )
         input_: capo_internetmonitor.types.get_health_event_input.GetHealthEventInput = {
@@ -1272,7 +1272,7 @@ class InternetMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHealthEvents")
         )
         input_: capo_internetmonitor.types.list_health_events_input.ListHealthEventsInput = {

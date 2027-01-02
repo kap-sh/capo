@@ -28,12 +28,12 @@ class UpdateDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDestinationRequest) -> dict:
+def _serialize_json(value: UpdateDestinationRequest) -> dict:
     out: dict = {}
     if "expression_type" in value:
         import capo_iot_wireless.types.expression_type
 
-        out["ExpressionType"] = capo_iot_wireless.types.expression_type.serialize_json(
+        out["ExpressionType"] = capo_iot_wireless.types.expression_type._serialize_json(
             value["expression_type"]
         )
     if "expression" in value:

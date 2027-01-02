@@ -27,13 +27,13 @@ class UpdateAssistantAIAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssistantAIAgentRequest) -> dict:
+def _serialize_json(value: UpdateAssistantAIAgentRequest) -> dict:
     out: dict = {}
     out["aiAgentType"] = value["ai_agent_type"]
     import capo_qconnect.types.ai_agent_configuration_data
 
     out["configuration"] = (
-        capo_qconnect.types.ai_agent_configuration_data.serialize_json(
+        capo_qconnect.types.ai_agent_configuration_data._serialize_json(
             value["configuration"]
         )
     )

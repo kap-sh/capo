@@ -10,10 +10,10 @@ class EventBridgeConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EventBridgeConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: EventBridgeConfiguration, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> EventBridgeConfiguration:
+def _deserialize_xml(el: Element) -> EventBridgeConfiguration:
     out: EventBridgeConfiguration = {}  # type: ignore[typeddict-item]
     return out

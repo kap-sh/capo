@@ -16,14 +16,14 @@ class DeleteVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: DeleteVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     return out

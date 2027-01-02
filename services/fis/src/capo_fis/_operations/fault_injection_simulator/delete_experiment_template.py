@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_fis.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_fis.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_fis.errors.validation_exception.ValidationException.from_json(
+            raise capo_fis.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> (
     capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse
 ):
-    out: capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse = capo_fis.types.delete_experiment_template_response.deserialize_json(
+    out: capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse = capo_fis.types.delete_experiment_template_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> (
     capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse
 ):
-    out: capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse = capo_fis.types.delete_experiment_template_response.deserialize_json(
+    out: capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse = capo_fis.types.delete_experiment_template_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

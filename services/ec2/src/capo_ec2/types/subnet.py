@@ -79,7 +79,7 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Subnet:
+def _deserialize_ec2_query(el: Element) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:
@@ -110,7 +110,7 @@ def deserialize_ec2_query(el: Element) -> Subnet:
         import capo_ec2.types.subnet_ipv6_cidr_block_association_set
 
         out["ipv6_cidr_block_association_set"] = (
-            capo_ec2.types.subnet_ipv6_cidr_block_association_set.deserialize_ec2_query(
+            capo_ec2.types.subnet_ipv6_cidr_block_association_set._deserialize_ec2_query(
                 child_ipv6_cidr_block_association_set
             )
         )
@@ -118,7 +118,7 @@ def deserialize_ec2_query(el: Element) -> Subnet:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_subnet_arn = el.find("subnetArn")
     if child_subnet_arn is not None:
         out["subnet_arn"] = str(child_subnet_arn.text or "")
@@ -136,7 +136,7 @@ def deserialize_ec2_query(el: Element) -> Subnet:
         import capo_ec2.types.private_dns_name_options_on_launch
 
         out["private_dns_name_options_on_launch"] = (
-            capo_ec2.types.private_dns_name_options_on_launch.deserialize_ec2_query(
+            capo_ec2.types.private_dns_name_options_on_launch._deserialize_ec2_query(
                 child_private_dns_name_options_on_launch
             )
         )
@@ -145,7 +145,7 @@ def deserialize_ec2_query(el: Element) -> Subnet:
         import capo_ec2.types.block_public_access_states
 
         out["block_public_access_states"] = (
-            capo_ec2.types.block_public_access_states.deserialize_ec2_query(
+            capo_ec2.types.block_public_access_states._deserialize_ec2_query(
                 child_block_public_access_states
             )
         )
@@ -159,7 +159,7 @@ def deserialize_ec2_query(el: Element) -> Subnet:
         import capo_ec2.types.network_firewall_connectivity_type
 
         out["network_firewall_connectivity_type"] = (
-            capo_ec2.types.network_firewall_connectivity_type.deserialize_ec2_query(
+            capo_ec2.types.network_firewall_connectivity_type._deserialize_ec2_query(
                 child_network_firewall_connectivity_type
             )
         )
@@ -170,7 +170,7 @@ def deserialize_ec2_query(el: Element) -> Subnet:
     if child_state is not None:
         import capo_ec2.types.subnet_state
 
-        out["state"] = capo_ec2.types.subnet_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.subnet_state._deserialize_ec2_query(child_state)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")

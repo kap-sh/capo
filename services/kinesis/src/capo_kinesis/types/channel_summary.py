@@ -41,7 +41,7 @@ class ChannelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
     out: ChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
         import capo_kinesis.types.channel_status
 
         out["channel_status"] = (
-            capo_kinesis.types.channel_status.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_status._deserialize_aws_json_1_1(
                 data["ChannelStatus"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
         import capo_kinesis.types.timestamp
 
         out["channel_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["ChannelCreationTimestamp"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
         import capo_kinesis.types.channel_destination_type
 
         out["channel_destination_type"] = (
-            capo_kinesis.types.channel_destination_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_destination_type._deserialize_aws_json_1_1(
                 data["ChannelDestinationType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
         import capo_kinesis.types.channel_stream_identifier_list
 
         out["streams"] = (
-            capo_kinesis.types.channel_stream_identifier_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_stream_identifier_list._deserialize_aws_json_1_1(
                 data["Streams"]
             )
         )

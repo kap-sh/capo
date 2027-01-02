@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_appsync.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_appsync.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_appsync.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_appsync.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_appsync.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_appsync.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_appsync.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_appsync.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:

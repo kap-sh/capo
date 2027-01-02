@@ -26,13 +26,13 @@ class ListAggregateDiscoveredResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAggregateDiscoveredResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAggregateDiscoveredResourcesRequest) -> dict:
     out: dict = {}
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
     import capo_config_service.types.resource_type
 
     out["ResourceType"] = (
-        capo_config_service.types.resource_type.serialize_aws_json_1_1(
+        capo_config_service.types.resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListAggregateDiscoveredResourcesRequest) -> di
         import capo_config_service.types.resource_filters
 
         out["Filters"] = (
-            capo_config_service.types.resource_filters.serialize_aws_json_1_1(
+            capo_config_service.types.resource_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

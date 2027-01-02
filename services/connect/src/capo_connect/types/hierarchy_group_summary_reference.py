@@ -17,7 +17,7 @@ class HierarchyGroupSummaryReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HierarchyGroupSummaryReference:
+def _deserialize_json(data: dict) -> HierarchyGroupSummaryReference:
     out: HierarchyGroupSummaryReference = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

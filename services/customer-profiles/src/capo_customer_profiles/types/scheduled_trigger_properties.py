@@ -36,27 +36,27 @@ class ScheduledTriggerProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledTriggerProperties) -> dict:
+def _serialize_json(value: ScheduledTriggerProperties) -> dict:
     out: dict = {}
     out["ScheduleExpression"] = value["schedule_expression"]
     if "data_pull_mode" in value:
         import capo_customer_profiles.types.data_pull_mode
 
         out["DataPullMode"] = (
-            capo_customer_profiles.types.data_pull_mode.serialize_json(
+            capo_customer_profiles.types.data_pull_mode._serialize_json(
                 value["data_pull_mode"]
             )
         )
     if "schedule_start_time" in value:
         import capo_customer_profiles.types.date
 
-        out["ScheduleStartTime"] = capo_customer_profiles.types.date.serialize_json(
+        out["ScheduleStartTime"] = capo_customer_profiles.types.date._serialize_json(
             value["schedule_start_time"]
         )
     if "schedule_end_time" in value:
         import capo_customer_profiles.types.date
 
-        out["ScheduleEndTime"] = capo_customer_profiles.types.date.serialize_json(
+        out["ScheduleEndTime"] = capo_customer_profiles.types.date._serialize_json(
             value["schedule_end_time"]
         )
     if "timezone" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: ScheduledTriggerProperties) -> dict:
     if "first_execution_from" in value:
         import capo_customer_profiles.types.date
 
-        out["FirstExecutionFrom"] = capo_customer_profiles.types.date.serialize_json(
+        out["FirstExecutionFrom"] = capo_customer_profiles.types.date._serialize_json(
             value["first_execution_from"]
         )
     return out

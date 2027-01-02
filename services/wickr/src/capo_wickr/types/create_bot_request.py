@@ -24,7 +24,7 @@ class CreateBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotRequest) -> dict:
+def _serialize_json(value: CreateBotRequest) -> dict:
     out: dict = {}
     out["username"] = value["username"]
     if "display_name" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: CreateBotRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateBotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "challenge" in value:
         out["challenge"] = "*** Sensitive Data Redacted ***"

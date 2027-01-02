@@ -21,13 +21,13 @@ class CreateEnvironmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentConfiguration) -> dict:
+def _serialize_json(value: CreateEnvironmentConfiguration) -> dict:
     out: dict = {}
     if "code_configuration" in value:
         import capo_continuum.types.create_code_configuration
 
         out["codeConfiguration"] = (
-            capo_continuum.types.create_code_configuration.serialize_json(
+            capo_continuum.types.create_code_configuration._serialize_json(
                 value["code_configuration"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: CreateEnvironmentConfiguration) -> dict:
         import capo_continuum.types.pentest_configuration_input
 
         out["pentestConfiguration"] = (
-            capo_continuum.types.pentest_configuration_input.serialize_json(
+            capo_continuum.types.pentest_configuration_input._serialize_json(
                 value["pentest_configuration"]
             )
         )

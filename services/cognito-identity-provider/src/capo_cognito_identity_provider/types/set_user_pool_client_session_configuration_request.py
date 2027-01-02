@@ -22,21 +22,23 @@ class SetUserPoolClientSessionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUserPoolClientSessionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: SetUserPoolClientSessionConfigurationRequest,
+) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["ClientId"] = value["client_id"]
     import capo_cognito_identity_provider.types.client_sso_session_config_type
 
     out["SSOSession"] = (
-        capo_cognito_identity_provider.types.client_sso_session_config_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.client_sso_session_config_type._serialize_aws_json_1_1(
             value["sso_session"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SetUserPoolClientSessionConfigurationRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -37,7 +37,7 @@ class UpdateEventBridgeRuleTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventBridgeRuleTemplateRequest) -> dict:
+def _serialize_json(value: UpdateEventBridgeRuleTemplateRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateEventBridgeRuleTemplateRequest) -> dict:
         import capo_medialive.types.__list_of_event_bridge_rule_template_target
 
         out["eventTargets"] = (
-            capo_medialive.types.__list_of_event_bridge_rule_template_target.serialize_json(
+            capo_medialive.types.__list_of_event_bridge_rule_template_target._serialize_json(
                 value["event_targets"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateEventBridgeRuleTemplateRequest) -> dict:
         import capo_medialive.types.event_bridge_rule_template_event_type
 
         out["eventType"] = (
-            capo_medialive.types.event_bridge_rule_template_event_type.serialize_json(
+            capo_medialive.types.event_bridge_rule_template_event_type._serialize_json(
                 value["event_type"]
             )
         )

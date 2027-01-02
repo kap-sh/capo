@@ -13,12 +13,12 @@ EvaluationScoresMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationScoresMap:
+def _deserialize_json(data: dict) -> EvaluationScoresMap:
     out: EvaluationScoresMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_connect.types.evaluation_score
 
-        out[key] = capo_connect.types.evaluation_score.deserialize_json(value)
+        out[key] = capo_connect.types.evaluation_score._deserialize_json(value)
     return out

@@ -58,7 +58,7 @@ class VerifiedAccessTrustProvider(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
     out: VerifiedAccessTrustProvider = {}  # type: ignore[typeddict-item]
     child_verified_access_trust_provider_id = el.find("verifiedAccessTrustProviderId")
     if child_verified_access_trust_provider_id is not None:
@@ -73,7 +73,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
         import capo_ec2.types.trust_provider_type
 
         out["trust_provider_type"] = (
-            capo_ec2.types.trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.trust_provider_type._deserialize_ec2_query(
                 child_trust_provider_type
             )
         )
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
         import capo_ec2.types.user_trust_provider_type
 
         out["user_trust_provider_type"] = (
-            capo_ec2.types.user_trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.user_trust_provider_type._deserialize_ec2_query(
                 child_user_trust_provider_type
             )
         )
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
         import capo_ec2.types.device_trust_provider_type
 
         out["device_trust_provider_type"] = (
-            capo_ec2.types.device_trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.device_trust_provider_type._deserialize_ec2_query(
                 child_device_trust_provider_type
             )
         )
@@ -99,14 +99,14 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
     if child_oidc_options is not None:
         import capo_ec2.types.oidc_options
 
-        out["oidc_options"] = capo_ec2.types.oidc_options.deserialize_ec2_query(
+        out["oidc_options"] = capo_ec2.types.oidc_options._deserialize_ec2_query(
             child_oidc_options
         )
     child_device_options = el.find("deviceOptions")
     if child_device_options is not None:
         import capo_ec2.types.device_options
 
-        out["device_options"] = capo_ec2.types.device_options.deserialize_ec2_query(
+        out["device_options"] = capo_ec2.types.device_options._deserialize_ec2_query(
             child_device_options
         )
     child_policy_reference_name = el.find("policyReferenceName")
@@ -122,13 +122,13 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_sse_specification = el.find("sseSpecification")
     if child_sse_specification is not None:
         import capo_ec2.types.verified_access_sse_specification_response
 
         out["sse_specification"] = (
-            capo_ec2.types.verified_access_sse_specification_response.deserialize_ec2_query(
+            capo_ec2.types.verified_access_sse_specification_response._deserialize_ec2_query(
                 child_sse_specification
             )
         )
@@ -137,19 +137,19 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProvider:
         import capo_ec2.types.native_application_oidc_options
 
         out["native_application_oidc_options"] = (
-            capo_ec2.types.native_application_oidc_options.deserialize_ec2_query(
+            capo_ec2.types.native_application_oidc_options._deserialize_ec2_query(
                 child_native_application_oidc_options
             )
         )
     return out
 
 
-def redact_sensitive(value: VerifiedAccessTrustProvider) -> dict[str, Any]:
+def _redact_sensitive(value: VerifiedAccessTrustProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oidc_options" in value:
         import capo_ec2.types.oidc_options
 
-        out["oidc_options"] = capo_ec2.types.oidc_options.redact_sensitive(
+        out["oidc_options"] = capo_ec2.types.oidc_options._redact_sensitive(
             value["oidc_options"]
         )
     return out

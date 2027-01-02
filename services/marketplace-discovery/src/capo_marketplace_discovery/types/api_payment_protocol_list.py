@@ -11,7 +11,7 @@ ApiPaymentProtocolList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiPaymentProtocolList:
+def _deserialize_json(data: list) -> ApiPaymentProtocolList:
     import capo_marketplace_discovery.types.api_payment_protocol
 
     out: ApiPaymentProtocolList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ApiPaymentProtocolList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.api_payment_protocol.deserialize_json(item)
+            capo_marketplace_discovery.types.api_payment_protocol._deserialize_json(
+                item
+            )
         )
     return out

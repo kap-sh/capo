@@ -20,17 +20,17 @@ class PutLexiconInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutLexiconInput) -> dict:
+def _serialize_json(value: PutLexiconInput) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     if "tags" in value:
         import capo_polly.types.tag_map
 
-        out["Tags"] = capo_polly.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_polly.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: PutLexiconInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutLexiconInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

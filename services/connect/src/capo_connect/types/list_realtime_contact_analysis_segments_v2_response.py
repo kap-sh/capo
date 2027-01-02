@@ -23,13 +23,13 @@ class ListRealtimeContactAnalysisSegmentsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsV2Response:
+def _deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsV2Response:
     out: ListRealtimeContactAnalysisSegmentsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.real_time_contact_analysis_supported_channel
 
         out["channel"] = (
-            capo_connect.types.real_time_contact_analysis_supported_channel.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_supported_channel._deserialize_json(
                 data["Channel"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsV2Respons
         import capo_connect.types.real_time_contact_analysis_status
 
         out["status"] = (
-            capo_connect.types.real_time_contact_analysis_status.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsV2Respons
         import capo_connect.types.realtime_contact_analysis_segments
 
         out["segments"] = (
-            capo_connect.types.realtime_contact_analysis_segments.deserialize_json(
+            capo_connect.types.realtime_contact_analysis_segments._deserialize_json(
                 data["Segments"]
             )
         )

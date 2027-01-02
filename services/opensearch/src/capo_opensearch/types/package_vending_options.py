@@ -14,13 +14,13 @@ class PackageVendingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVendingOptions) -> dict:
+def _serialize_json(value: PackageVendingOptions) -> dict:
     out: dict = {}
     out["VendingEnabled"] = value["vending_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> PackageVendingOptions:
+def _deserialize_json(data: dict) -> PackageVendingOptions:
     out: PackageVendingOptions = {}  # type: ignore[typeddict-item]
     if data.get("VendingEnabled") is not None:
         out["vending_enabled"] = data["VendingEnabled"]

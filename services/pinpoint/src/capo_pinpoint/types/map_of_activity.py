@@ -12,21 +12,21 @@ MapOfActivity: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfActivity) -> dict:
+def _serialize_json(input_to_serialize: MapOfActivity) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_pinpoint.types.activity
 
-        out[key] = capo_pinpoint.types.activity.serialize_json(value)
+        out[key] = capo_pinpoint.types.activity._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> MapOfActivity:
+def _deserialize_json(data: dict) -> MapOfActivity:
     out: MapOfActivity = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pinpoint.types.activity
 
-        out[key] = capo_pinpoint.types.activity.deserialize_json(value)
+        out[key] = capo_pinpoint.types.activity._deserialize_json(value)
     return out

@@ -13,19 +13,19 @@ snapshotTierStatusSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> snapshotTierStatusSet:
+def _deserialize_ec2_query(el: Element) -> snapshotTierStatusSet:
     import capo_ec2.types.snapshot_tier_status
 
     out: snapshotTierStatusSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.snapshot_tier_status.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.snapshot_tier_status._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> snapshotTierStatusSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> snapshotTierStatusSet:
     import capo_ec2.types.snapshot_tier_status
 
     out: snapshotTierStatusSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.snapshot_tier_status.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.snapshot_tier_status._deserialize_ec2_query(child))
     return out

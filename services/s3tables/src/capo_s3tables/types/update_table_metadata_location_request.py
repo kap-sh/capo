@@ -26,7 +26,7 @@ class UpdateTableMetadataLocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTableMetadataLocationRequest) -> dict:
+def _serialize_json(value: UpdateTableMetadataLocationRequest) -> dict:
     out: dict = {}
     out["versionToken"] = value["version_token"]
     out["metadataLocation"] = value["metadata_location"]

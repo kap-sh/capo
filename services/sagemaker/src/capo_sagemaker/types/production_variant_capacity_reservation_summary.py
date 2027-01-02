@@ -33,7 +33,9 @@ class ProductionVariantCapacityReservationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantCapacityReservationSummary:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ProductionVariantCapacityReservationSummary:
     out: ProductionVariantCapacityReservationSummary = {}  # type: ignore[typeddict-item]
     if data.get("MlReservationArn") is not None:
         out["ml_reservation_arn"] = data["MlReservationArn"]
@@ -41,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantCapacityReservation
         import capo_sagemaker.types.capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_sagemaker.types.capacity_reservation_preference.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_preference._deserialize_aws_json_1_1(
                 data["CapacityReservationPreference"]
             )
         )
@@ -55,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantCapacityReservation
         import capo_sagemaker.types.ec2_capacity_reservations_list
 
         out["ec2_capacity_reservations"] = (
-            capo_sagemaker.types.ec2_capacity_reservations_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ec2_capacity_reservations_list._deserialize_aws_json_1_1(
                 data["Ec2CapacityReservations"]
             )
         )

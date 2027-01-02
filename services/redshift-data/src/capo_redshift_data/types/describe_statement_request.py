@@ -19,7 +19,7 @@ class DescribeStatementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStatementRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeStatementRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "wait_time_seconds" in value:

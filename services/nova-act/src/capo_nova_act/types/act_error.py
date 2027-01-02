@@ -16,7 +16,7 @@ class ActError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActError) -> dict:
+def _serialize_json(value: ActError) -> dict:
     out: dict = {}
     out["message"] = value["message"]
     if "type" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: ActError) -> dict:
     return out
 
 
-def redact_sensitive(value: ActError) -> dict[str, Any]:
+def _redact_sensitive(value: ActError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

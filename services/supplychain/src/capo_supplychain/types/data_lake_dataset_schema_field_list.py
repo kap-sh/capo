@@ -11,18 +11,18 @@ DataLakeDatasetSchemaFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetSchemaFieldList) -> list:
+def _serialize_json(value: DataLakeDatasetSchemaFieldList) -> list:
     import capo_supplychain.types.data_lake_dataset_schema_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_supplychain.types.data_lake_dataset_schema_field.serialize_json(item)
+            capo_supplychain.types.data_lake_dataset_schema_field._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DataLakeDatasetSchemaFieldList:
+def _deserialize_json(data: list) -> DataLakeDatasetSchemaFieldList:
     import capo_supplychain.types.data_lake_dataset_schema_field
 
     out: DataLakeDatasetSchemaFieldList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> DataLakeDatasetSchemaFieldList:
         if item is None:
             continue
         out.append(
-            capo_supplychain.types.data_lake_dataset_schema_field.deserialize_json(item)
+            capo_supplychain.types.data_lake_dataset_schema_field._deserialize_json(
+                item
+            )
         )
     return out

@@ -16,6 +16,6 @@ class GetCapacityProviderInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCapacityProviderInput) -> dict:
+def _serialize_json(value: GetCapacityProviderInput) -> dict:
     out: dict = {}
     return out

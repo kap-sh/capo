@@ -24,12 +24,12 @@ class TrustedCertificatePublicKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TrustedCertificatePublicKey) -> dict:
+def _serialize_aws_json_1_0(value: TrustedCertificatePublicKey) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.key_attributes
 
     out["KeyAttributes"] = (
-        capo_payment_cryptography.types.key_attributes.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_attributes._serialize_aws_json_1_0(
             value["key_attributes"]
         )
     )

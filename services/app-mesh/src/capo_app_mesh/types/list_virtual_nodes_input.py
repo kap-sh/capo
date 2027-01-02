@@ -24,6 +24,6 @@ class ListVirtualNodesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVirtualNodesInput) -> dict:
+def _serialize_json(value: ListVirtualNodesInput) -> dict:
     out: dict = {}
     return out

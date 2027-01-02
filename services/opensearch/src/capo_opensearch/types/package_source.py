@@ -17,7 +17,7 @@ class PackageSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageSource) -> dict:
+def _serialize_json(value: PackageSource) -> dict:
     out: dict = {}
     if "s3_bucket_name" in value:
         out["S3BucketName"] = value["s3_bucket_name"]

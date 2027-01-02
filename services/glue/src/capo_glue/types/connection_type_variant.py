@@ -24,7 +24,7 @@ class ConnectionTypeVariant(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionTypeVariant:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionTypeVariant:
     out: ConnectionTypeVariant = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionTypeVariantName") is not None:
         out["connection_type_variant_name"] = data["ConnectionTypeVariantName"]

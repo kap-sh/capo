@@ -48,7 +48,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationRequest) -> dict:
+def _serialize_json(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     if "identity_center_instance_arn" in value:
         out["identityCenterInstanceArn"] = value["identity_center_instance_arn"]
@@ -62,7 +62,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_qbusiness.types.attachments_configuration
 
         out["attachmentsConfiguration"] = (
-            capo_qbusiness.types.attachments_configuration.serialize_json(
+            capo_qbusiness.types.attachments_configuration._serialize_json(
                 value["attachments_configuration"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_qbusiness.types.q_apps_configuration
 
         out["qAppsConfiguration"] = (
-            capo_qbusiness.types.q_apps_configuration.serialize_json(
+            capo_qbusiness.types.q_apps_configuration._serialize_json(
                 value["q_apps_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_qbusiness.types.personalization_configuration
 
         out["personalizationConfiguration"] = (
-            capo_qbusiness.types.personalization_configuration.serialize_json(
+            capo_qbusiness.types.personalization_configuration._serialize_json(
                 value["personalization_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_qbusiness.types.auto_subscription_configuration
 
         out["autoSubscriptionConfiguration"] = (
-            capo_qbusiness.types.auto_subscription_configuration.serialize_json(
+            capo_qbusiness.types.auto_subscription_configuration._serialize_json(
                 value["auto_subscription_configuration"]
             )
         )

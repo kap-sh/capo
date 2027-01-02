@@ -37,20 +37,20 @@ class GetInsightRuleReportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetInsightRuleReportInput) -> dict:
+def _serialize_aws_json_1_0(value: GetInsightRuleReportInput) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartTime"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["StartTime"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndTime"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["EndTime"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["end_time"]
         )
     if "period" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: GetInsightRuleReportInput) -> dict:
         import capo_cloudwatch.types.insight_rule_metric_list
 
         out["Metrics"] = (
-            capo_cloudwatch.types.insight_rule_metric_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_metric_list._serialize_aws_json_1_0(
                 value["metrics"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: GetInsightRuleReportInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetInsightRuleReportInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -80,13 +80,13 @@ def serialize_query(
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "period" in value:
@@ -98,7 +98,7 @@ def serialize_query(
     if "metrics" in value:
         import capo_cloudwatch.types.insight_rule_metric_list
 
-        capo_cloudwatch.types.insight_rule_metric_list.serialize_query(
+        capo_cloudwatch.types.insight_rule_metric_list._serialize_query(
             value["metrics"], pairs, f"{key_prefix}Metrics"
         )
     if "order_by" in value:
@@ -106,20 +106,20 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetInsightRuleReportInput) -> dict:
+def _serialize_cbor(value: GetInsightRuleReportInput) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartTime"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["StartTime"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndTime"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["EndTime"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["end_time"]
         )
     if "period" in value:
@@ -129,7 +129,7 @@ def serialize_cbor(value: GetInsightRuleReportInput) -> dict:
     if "metrics" in value:
         import capo_cloudwatch.types.insight_rule_metric_list
 
-        out["Metrics"] = capo_cloudwatch.types.insight_rule_metric_list.serialize_cbor(
+        out["Metrics"] = capo_cloudwatch.types.insight_rule_metric_list._serialize_cbor(
             value["metrics"]
         )
     if "order_by" in value:

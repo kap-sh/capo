@@ -19,7 +19,9 @@ class GetWorkloadIdentityProviderResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResourcePolicyResponse:
+def _deserialize_query(
+    el: Element,
+) -> GetWorkloadIdentityProviderResourcePolicyResponse:
     out: GetWorkloadIdentityProviderResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:

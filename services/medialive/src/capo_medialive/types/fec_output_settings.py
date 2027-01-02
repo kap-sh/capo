@@ -26,14 +26,14 @@ class FecOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FecOutputSettings) -> dict:
+def _serialize_json(value: FecOutputSettings) -> dict:
     out: dict = {}
     if "column_depth" in value:
         out["columnDepth"] = value["column_depth"]
     if "include_fec" in value:
         import capo_medialive.types.fec_output_include_fec
 
-        out["includeFec"] = capo_medialive.types.fec_output_include_fec.serialize_json(
+        out["includeFec"] = capo_medialive.types.fec_output_include_fec._serialize_json(
             value["include_fec"]
         )
     if "row_length" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: FecOutputSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FecOutputSettings:
+def _deserialize_json(data: dict) -> FecOutputSettings:
     out: FecOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("columnDepth") is not None:
         out["column_depth"] = data["columnDepth"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> FecOutputSettings:
         import capo_medialive.types.fec_output_include_fec
 
         out["include_fec"] = (
-            capo_medialive.types.fec_output_include_fec.deserialize_json(
+            capo_medialive.types.fec_output_include_fec._deserialize_json(
                 data["includeFec"]
             )
         )

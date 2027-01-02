@@ -8,6 +8,6 @@ class DisassociateEmailAddressAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateEmailAddressAliasResponse:
+def _deserialize_json(data: dict) -> DisassociateEmailAddressAliasResponse:
     out: DisassociateEmailAddressAliasResponse = {}  # type: ignore[typeddict-item]
     return out

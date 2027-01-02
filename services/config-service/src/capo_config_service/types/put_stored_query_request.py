@@ -17,17 +17,17 @@ class PutStoredQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutStoredQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutStoredQueryRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.stored_query
 
-    out["StoredQuery"] = capo_config_service.types.stored_query.serialize_aws_json_1_1(
+    out["StoredQuery"] = capo_config_service.types.stored_query._serialize_aws_json_1_1(
         value["stored_query"]
     )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

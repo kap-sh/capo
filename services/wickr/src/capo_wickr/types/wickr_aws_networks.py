@@ -17,14 +17,14 @@ class WickrAwsNetworks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WickrAwsNetworks) -> dict:
+def _serialize_json(value: WickrAwsNetworks) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     out["networkId"] = value["network_id"]
     return out
 
 
-def deserialize_json(data: dict) -> WickrAwsNetworks:
+def _deserialize_json(data: dict) -> WickrAwsNetworks:
     out: WickrAwsNetworks = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

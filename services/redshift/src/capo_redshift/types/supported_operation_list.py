@@ -13,19 +13,19 @@ SupportedOperationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedOperationList:
+def _deserialize_query(el: Element) -> SupportedOperationList:
     import capo_redshift.types.supported_operation
 
     out: SupportedOperationList = []
     for child in el.findall("SupportedOperation"):
-        out.append(capo_redshift.types.supported_operation.deserialize_query(child))
+        out.append(capo_redshift.types.supported_operation._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedOperationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedOperationList:
     import capo_redshift.types.supported_operation
 
     out: SupportedOperationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.supported_operation.deserialize_query(child))
+        out.append(capo_redshift.types.supported_operation._deserialize_query(child))
     return out

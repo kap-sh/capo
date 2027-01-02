@@ -8,6 +8,6 @@ class UpdateNotificationRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateNotificationRuleResult:
+def _deserialize_json(data: dict) -> UpdateNotificationRuleResult:
     out: UpdateNotificationRuleResult = {}  # type: ignore[typeddict-item]
     return out

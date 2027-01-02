@@ -16,18 +16,18 @@ class AdditionalEmailRecipients(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalEmailRecipients:
+def _deserialize_json(data: dict) -> AdditionalEmailRecipients:
     out: AdditionalEmailRecipients = {}  # type: ignore[typeddict-item]
     if data.get("ToList") is not None:
         import capo_connect.types.email_recipients_list
 
-        out["to_list"] = capo_connect.types.email_recipients_list.deserialize_json(
+        out["to_list"] = capo_connect.types.email_recipients_list._deserialize_json(
             data["ToList"]
         )
     if data.get("CcList") is not None:
         import capo_connect.types.email_recipients_list
 
-        out["cc_list"] = capo_connect.types.email_recipients_list.deserialize_json(
+        out["cc_list"] = capo_connect.types.email_recipients_list._deserialize_json(
             data["CcList"]
         )
     return out

@@ -14,7 +14,7 @@ class CreateAPIKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAPIKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAPIKeyResponse:
     out: CreateAPIKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("APIKey") is not None:
         out["api_key"] = data["APIKey"]

@@ -21,13 +21,13 @@ class ConfigurationRecorderFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationRecorderFilter) -> dict:
+def _serialize_aws_json_1_1(value: ConfigurationRecorderFilter) -> dict:
     out: dict = {}
     if "filter_name" in value:
         import capo_config_service.types.configuration_recorder_filter_name
 
         out["filterName"] = (
-            capo_config_service.types.configuration_recorder_filter_name.serialize_aws_json_1_1(
+            capo_config_service.types.configuration_recorder_filter_name._serialize_aws_json_1_1(
                 value["filter_name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ConfigurationRecorderFilter) -> dict:
         import capo_config_service.types.configuration_recorder_filter_values
 
         out["filterValue"] = (
-            capo_config_service.types.configuration_recorder_filter_values.serialize_aws_json_1_1(
+            capo_config_service.types.configuration_recorder_filter_values._serialize_aws_json_1_1(
                 value["filter_value"]
             )
         )

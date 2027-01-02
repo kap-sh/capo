@@ -8,6 +8,6 @@ class CancelHarvestJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelHarvestJobResponse:
+def _deserialize_json(data: dict) -> CancelHarvestJobResponse:
     out: CancelHarvestJobResponse = {}  # type: ignore[typeddict-item]
     return out

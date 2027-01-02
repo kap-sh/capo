@@ -14,12 +14,12 @@ class QueryInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryInsights) -> dict:
+def _serialize_aws_json_1_0(value: QueryInsights) -> dict:
     out: dict = {}
     import capo_timestream_query.types.query_insights_mode
 
     out["Mode"] = (
-        capo_timestream_query.types.query_insights_mode.serialize_aws_json_1_0(
+        capo_timestream_query.types.query_insights_mode._serialize_aws_json_1_0(
             value["mode"]
         )
     )

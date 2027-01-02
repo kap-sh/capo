@@ -9,9 +9,9 @@ BillingGroupType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingGroupType) -> str:
+def _serialize_json(value: BillingGroupType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BillingGroupType:
+def _deserialize_json(data: str) -> BillingGroupType:
     return cast(BillingGroupType, data)

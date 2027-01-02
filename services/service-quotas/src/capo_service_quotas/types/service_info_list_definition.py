@@ -11,7 +11,7 @@ ServiceInfoListDefinition: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceInfoListDefinition:
+def _deserialize_aws_json_1_1(data: list) -> ServiceInfoListDefinition:
     import capo_service_quotas.types.service_info
 
     out: ServiceInfoListDefinition = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ServiceInfoListDefinition:
         if item is None:
             continue
         out.append(
-            capo_service_quotas.types.service_info.deserialize_aws_json_1_1(item)
+            capo_service_quotas.types.service_info._deserialize_aws_json_1_1(item)
         )
     return out

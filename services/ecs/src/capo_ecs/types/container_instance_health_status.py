@@ -21,13 +21,13 @@ class ContainerInstanceHealthStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerInstanceHealthStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerInstanceHealthStatus:
     out: ContainerInstanceHealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("overallStatus") is not None:
         import capo_ecs.types.instance_health_check_state
 
         out["overall_status"] = (
-            capo_ecs.types.instance_health_check_state.deserialize_aws_json_1_1(
+            capo_ecs.types.instance_health_check_state._deserialize_aws_json_1_1(
                 data["overallStatus"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerInstanceHealthStatus:
         import capo_ecs.types.instance_health_check_result_list
 
         out["details"] = (
-            capo_ecs.types.instance_health_check_result_list.deserialize_aws_json_1_1(
+            capo_ecs.types.instance_health_check_result_list._deserialize_aws_json_1_1(
                 data["details"]
             )
         )

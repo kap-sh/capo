@@ -98,14 +98,14 @@ class CreateDeliveryStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     if "delivery_stream_type" in value:
         import capo_firehose.types.delivery_stream_type
 
         out["DeliveryStreamType"] = (
-            capo_firehose.types.delivery_stream_type.serialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_type._serialize_aws_json_1_1(
                 value["delivery_stream_type"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.direct_put_source_configuration
 
         out["DirectPutSourceConfiguration"] = (
-            capo_firehose.types.direct_put_source_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.direct_put_source_configuration._serialize_aws_json_1_1(
                 value["direct_put_source_configuration"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.kinesis_stream_source_configuration
 
         out["KinesisStreamSourceConfiguration"] = (
-            capo_firehose.types.kinesis_stream_source_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.kinesis_stream_source_configuration._serialize_aws_json_1_1(
                 value["kinesis_stream_source_configuration"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.delivery_stream_encryption_configuration_input
 
         out["DeliveryStreamEncryptionConfigurationInput"] = (
-            capo_firehose.types.delivery_stream_encryption_configuration_input.serialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_encryption_configuration_input._serialize_aws_json_1_1(
                 value["delivery_stream_encryption_configuration_input"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.s3_destination_configuration
 
         out["S3DestinationConfiguration"] = (
-            capo_firehose.types.s3_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_configuration._serialize_aws_json_1_1(
                 value["s3_destination_configuration"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.extended_s3_destination_configuration
 
         out["ExtendedS3DestinationConfiguration"] = (
-            capo_firehose.types.extended_s3_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.extended_s3_destination_configuration._serialize_aws_json_1_1(
                 value["extended_s3_destination_configuration"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.redshift_destination_configuration
 
         out["RedshiftDestinationConfiguration"] = (
-            capo_firehose.types.redshift_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.redshift_destination_configuration._serialize_aws_json_1_1(
                 value["redshift_destination_configuration"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.elasticsearch_destination_configuration
 
         out["ElasticsearchDestinationConfiguration"] = (
-            capo_firehose.types.elasticsearch_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.elasticsearch_destination_configuration._serialize_aws_json_1_1(
                 value["elasticsearch_destination_configuration"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.amazonopensearchservice_destination_configuration
 
         out["AmazonopensearchserviceDestinationConfiguration"] = (
-            capo_firehose.types.amazonopensearchservice_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.amazonopensearchservice_destination_configuration._serialize_aws_json_1_1(
                 value["amazonopensearchservice_destination_configuration"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.splunk_destination_configuration
 
         out["SplunkDestinationConfiguration"] = (
-            capo_firehose.types.splunk_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.splunk_destination_configuration._serialize_aws_json_1_1(
                 value["splunk_destination_configuration"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.http_endpoint_destination_configuration
 
         out["HttpEndpointDestinationConfiguration"] = (
-            capo_firehose.types.http_endpoint_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_destination_configuration._serialize_aws_json_1_1(
                 value["http_endpoint_destination_configuration"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.tag_delivery_stream_input_tag_list
 
         out["Tags"] = (
-            capo_firehose.types.tag_delivery_stream_input_tag_list.serialize_aws_json_1_1(
+            capo_firehose.types.tag_delivery_stream_input_tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.amazon_open_search_serverless_destination_configuration
 
         out["AmazonOpenSearchServerlessDestinationConfiguration"] = (
-            capo_firehose.types.amazon_open_search_serverless_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.amazon_open_search_serverless_destination_configuration._serialize_aws_json_1_1(
                 value["amazon_open_search_serverless_destination_configuration"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.msk_source_configuration
 
         out["MSKSourceConfiguration"] = (
-            capo_firehose.types.msk_source_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.msk_source_configuration._serialize_aws_json_1_1(
                 value["msk_source_configuration"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.snowflake_destination_configuration
 
         out["SnowflakeDestinationConfiguration"] = (
-            capo_firehose.types.snowflake_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_destination_configuration._serialize_aws_json_1_1(
                 value["snowflake_destination_configuration"]
             )
         )
@@ -225,7 +225,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.iceberg_destination_configuration
 
         out["IcebergDestinationConfiguration"] = (
-            capo_firehose.types.iceberg_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.iceberg_destination_configuration._serialize_aws_json_1_1(
                 value["iceberg_destination_configuration"]
             )
         )
@@ -233,20 +233,20 @@ def serialize_aws_json_1_1(value: CreateDeliveryStreamInput) -> dict:
         import capo_firehose.types.database_source_configuration
 
         out["DatabaseSourceConfiguration"] = (
-            capo_firehose.types.database_source_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.database_source_configuration._serialize_aws_json_1_1(
                 value["database_source_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateDeliveryStreamInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDeliveryStreamInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "redshift_destination_configuration" in value:
         import capo_firehose.types.redshift_destination_configuration
 
         out["redshift_destination_configuration"] = (
-            capo_firehose.types.redshift_destination_configuration.redact_sensitive(
+            capo_firehose.types.redshift_destination_configuration._redact_sensitive(
                 value["redshift_destination_configuration"]
             )
         )
@@ -254,7 +254,7 @@ def redact_sensitive(value: CreateDeliveryStreamInput) -> dict[str, Any]:
         import capo_firehose.types.http_endpoint_destination_configuration
 
         out["http_endpoint_destination_configuration"] = (
-            capo_firehose.types.http_endpoint_destination_configuration.redact_sensitive(
+            capo_firehose.types.http_endpoint_destination_configuration._redact_sensitive(
                 value["http_endpoint_destination_configuration"]
             )
         )
@@ -262,7 +262,7 @@ def redact_sensitive(value: CreateDeliveryStreamInput) -> dict[str, Any]:
         import capo_firehose.types.snowflake_destination_configuration
 
         out["snowflake_destination_configuration"] = (
-            capo_firehose.types.snowflake_destination_configuration.redact_sensitive(
+            capo_firehose.types.snowflake_destination_configuration._redact_sensitive(
                 value["snowflake_destination_configuration"]
             )
         )

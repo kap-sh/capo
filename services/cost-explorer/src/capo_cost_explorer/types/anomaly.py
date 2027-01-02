@@ -45,7 +45,7 @@ class Anomaly(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Anomaly:
+def _deserialize_aws_json_1_1(data: dict) -> Anomaly:
     out: Anomaly = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyId") is not None:
         out["anomaly_id"] = data["AnomalyId"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cost_explorer.types.root_causes
 
         out["root_causes"] = (
-            capo_cost_explorer.types.root_causes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.root_causes._deserialize_aws_json_1_1(
                 data["RootCauses"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cost_explorer.types.anomaly_score
 
         out["anomaly_score"] = (
-            capo_cost_explorer.types.anomaly_score.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.anomaly_score._deserialize_aws_json_1_1(
                 data["AnomalyScore"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
     if data.get("Impact") is not None:
         import capo_cost_explorer.types.impact
 
-        out["impact"] = capo_cost_explorer.types.impact.deserialize_aws_json_1_1(
+        out["impact"] = capo_cost_explorer.types.impact._deserialize_aws_json_1_1(
             data["Impact"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cost_explorer.types.anomaly_feedback_type
 
         out["feedback"] = (
-            capo_cost_explorer.types.anomaly_feedback_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.anomaly_feedback_type._deserialize_aws_json_1_1(
                 data["Feedback"]
             )
         )

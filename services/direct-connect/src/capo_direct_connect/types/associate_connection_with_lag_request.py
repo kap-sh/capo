@@ -17,7 +17,7 @@ class AssociateConnectionWithLagRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateConnectionWithLagRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateConnectionWithLagRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["lagId"] = value["lag_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AssociateConnectionWithLagRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateConnectionWithLagRequest) -> dict:
+def _serialize_cbor(value: AssociateConnectionWithLagRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["lagId"] = value["lag_id"]

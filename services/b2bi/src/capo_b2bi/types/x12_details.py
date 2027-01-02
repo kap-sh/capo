@@ -19,39 +19,39 @@ class X12Details(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12Details) -> dict:
+def _serialize_aws_json_1_0(value: X12Details) -> dict:
     out: dict = {}
     if "transaction_set" in value:
         import capo_b2bi.types.x12_transaction_set
 
         out["transactionSet"] = (
-            capo_b2bi.types.x12_transaction_set.serialize_aws_json_1_0(
+            capo_b2bi.types.x12_transaction_set._serialize_aws_json_1_0(
                 value["transaction_set"]
             )
         )
     if "version" in value:
         import capo_b2bi.types.x12_version
 
-        out["version"] = capo_b2bi.types.x12_version.serialize_aws_json_1_0(
+        out["version"] = capo_b2bi.types.x12_version._serialize_aws_json_1_0(
             value["version"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12Details:
+def _deserialize_aws_json_1_0(data: dict) -> X12Details:
     out: X12Details = {}  # type: ignore[typeddict-item]
     if data.get("transactionSet") is not None:
         import capo_b2bi.types.x12_transaction_set
 
         out["transaction_set"] = (
-            capo_b2bi.types.x12_transaction_set.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_transaction_set._deserialize_aws_json_1_0(
                 data["transactionSet"]
             )
         )
     if data.get("version") is not None:
         import capo_b2bi.types.x12_version
 
-        out["version"] = capo_b2bi.types.x12_version.deserialize_aws_json_1_0(
+        out["version"] = capo_b2bi.types.x12_version._deserialize_aws_json_1_0(
             data["version"]
         )
     return out

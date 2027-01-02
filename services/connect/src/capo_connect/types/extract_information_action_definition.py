@@ -14,25 +14,25 @@ class ExtractInformationActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractInformationActionDefinition) -> dict:
+def _serialize_json(value: ExtractInformationActionDefinition) -> dict:
     out: dict = {}
     import capo_connect.types.rules_extraction_definition_identifier_list
 
     out["RulesExtractionDefinitions"] = (
-        capo_connect.types.rules_extraction_definition_identifier_list.serialize_json(
+        capo_connect.types.rules_extraction_definition_identifier_list._serialize_json(
             value["rules_extraction_definitions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExtractInformationActionDefinition:
+def _deserialize_json(data: dict) -> ExtractInformationActionDefinition:
     out: ExtractInformationActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("RulesExtractionDefinitions") is not None:
         import capo_connect.types.rules_extraction_definition_identifier_list
 
         out["rules_extraction_definitions"] = (
-            capo_connect.types.rules_extraction_definition_identifier_list.deserialize_json(
+            capo_connect.types.rules_extraction_definition_identifier_list._deserialize_json(
                 data["RulesExtractionDefinitions"]
             )
         )

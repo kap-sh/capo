@@ -9,9 +9,9 @@ DataIntegrationFlowSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowSourceType) -> str:
+def _serialize_json(value: DataIntegrationFlowSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataIntegrationFlowSourceType:
+def _deserialize_json(data: str) -> DataIntegrationFlowSourceType:
     return cast(DataIntegrationFlowSourceType, data)

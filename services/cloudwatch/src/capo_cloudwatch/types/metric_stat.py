@@ -25,12 +25,12 @@ class MetricStat(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStat) -> dict:
+def _serialize_aws_json_1_0(value: MetricStat) -> dict:
     out: dict = {}
     if "metric" in value:
         import capo_cloudwatch.types.metric
 
-        out["Metric"] = capo_cloudwatch.types.metric.serialize_aws_json_1_0(
+        out["Metric"] = capo_cloudwatch.types.metric._serialize_aws_json_1_0(
             value["metric"]
         )
     if "period" in value:
@@ -40,18 +40,18 @@ def serialize_aws_json_1_0(value: MetricStat) -> dict:
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_aws_json_1_0(
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricStat:
+def _deserialize_aws_json_1_0(data: dict) -> MetricStat:
     out: MetricStat = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_cloudwatch.types.metric
 
-        out["metric"] = capo_cloudwatch.types.metric.deserialize_aws_json_1_0(
+        out["metric"] = capo_cloudwatch.types.metric._deserialize_aws_json_1_0(
             data["Metric"]
         )
     if data.get("Period") is not None:
@@ -61,21 +61,21 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStat:
     if data.get("Unit") is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_aws_json_1_0(
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_aws_json_1_0(
             data["Unit"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricStat, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "metric" in value:
         import capo_cloudwatch.types.metric
 
-        capo_cloudwatch.types.metric.serialize_query(
+        capo_cloudwatch.types.metric._serialize_query(
             value["metric"], pairs, f"{key_prefix}Metric"
         )
     if "period" in value:
@@ -85,18 +85,18 @@ def serialize_query(
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        capo_cloudwatch.types.standard_unit.serialize_query(
+        capo_cloudwatch.types.standard_unit._serialize_query(
             value["unit"], pairs, f"{key_prefix}Unit"
         )
 
 
-def deserialize_query(el: Element) -> MetricStat:
+def _deserialize_query(el: Element) -> MetricStat:
     out: MetricStat = {}  # type: ignore[typeddict-item]
     child_metric = el.find("Metric")
     if child_metric is not None:
         import capo_cloudwatch.types.metric
 
-        out["metric"] = capo_cloudwatch.types.metric.deserialize_query(child_metric)
+        out["metric"] = capo_cloudwatch.types.metric._deserialize_query(child_metric)
     child_period = el.find("Period")
     if child_period is not None:
         out["period"] = int(child_period.text or "")
@@ -107,17 +107,17 @@ def deserialize_query(el: Element) -> MetricStat:
     if child_unit is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_query(child_unit)
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_query(child_unit)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricStat) -> dict:
+def _serialize_cbor(value: MetricStat) -> dict:
     out: dict = {}
     if "metric" in value:
         import capo_cloudwatch.types.metric
 
-        out["Metric"] = capo_cloudwatch.types.metric.serialize_cbor(value["metric"])
+        out["Metric"] = capo_cloudwatch.types.metric._serialize_cbor(value["metric"])
     if "period" in value:
         out["Period"] = value["period"]
     if "stat" in value:
@@ -125,16 +125,16 @@ def serialize_cbor(value: MetricStat) -> dict:
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_cbor(value["unit"])
     return out
 
 
-def deserialize_cbor(data: dict) -> MetricStat:
+def _deserialize_cbor(data: dict) -> MetricStat:
     out: MetricStat = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_cloudwatch.types.metric
 
-        out["metric"] = capo_cloudwatch.types.metric.deserialize_cbor(data["Metric"])
+        out["metric"] = capo_cloudwatch.types.metric._deserialize_cbor(data["Metric"])
     if data.get("Period") is not None:
         out["period"] = data["Period"]
     if data.get("Stat") is not None:
@@ -142,5 +142,7 @@ def deserialize_cbor(data: dict) -> MetricStat:
     if data.get("Unit") is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_cbor(data["Unit"])
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_cbor(
+            data["Unit"]
+        )
     return out

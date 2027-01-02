@@ -24,7 +24,7 @@ class LocalizedContent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LocalizedContent) -> dict:
+def _serialize_aws_json_1_0(value: LocalizedContent) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     out["Description"] = value["description"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: LocalizedContent) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LocalizedContent:
+def _deserialize_aws_json_1_0(data: dict) -> LocalizedContent:
     out: LocalizedContent = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]

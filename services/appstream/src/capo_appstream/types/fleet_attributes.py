@@ -9,20 +9,20 @@ FleetAttributes: TypeAlias = list["capo_appstream.types.fleet_attribute.FleetAtt
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetAttributes) -> list:
+def _serialize_aws_json_1_1(value: FleetAttributes) -> list:
     import capo_appstream.types.fleet_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_appstream.types.fleet_attribute.serialize_aws_json_1_1(item))
+        out.append(capo_appstream.types.fleet_attribute._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetAttributes) -> list:
+def _serialize_cbor(value: FleetAttributes) -> list:
     import capo_appstream.types.fleet_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_appstream.types.fleet_attribute.serialize_cbor(item))
+        out.append(capo_appstream.types.fleet_attribute._serialize_cbor(item))
     return out

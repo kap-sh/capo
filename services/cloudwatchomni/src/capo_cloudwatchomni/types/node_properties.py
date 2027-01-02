@@ -24,7 +24,7 @@ class NodeProperties(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NodeProperties:
+def _deserialize_cbor(data: dict) -> NodeProperties:
     out: NodeProperties = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> NodeProperties:
     if data.get("category") is not None:
         import capo_cloudwatchomni.types.node_category
 
-        out["category"] = capo_cloudwatchomni.types.node_category.deserialize_cbor(
+        out["category"] = capo_cloudwatchomni.types.node_category._deserialize_cbor(
             data["category"]
         )
     if data.get("stage") is not None:

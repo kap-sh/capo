@@ -16,13 +16,13 @@ class UpdateExperimentTemplateExperimentOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExperimentTemplateExperimentOptionsInput) -> dict:
+def _serialize_json(value: UpdateExperimentTemplateExperimentOptionsInput) -> dict:
     out: dict = {}
     if "empty_target_resolution_mode" in value:
         import capo_fis.types.empty_target_resolution_mode
 
         out["emptyTargetResolutionMode"] = (
-            capo_fis.types.empty_target_resolution_mode.serialize_json(
+            capo_fis.types.empty_target_resolution_mode._serialize_json(
                 value["empty_target_resolution_mode"]
             )
         )

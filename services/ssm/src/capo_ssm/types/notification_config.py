@@ -22,7 +22,7 @@ class NotificationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationConfig) -> dict:
+def _serialize_aws_json_1_1(value: NotificationConfig) -> dict:
     out: dict = {}
     if "notification_arn" in value:
         out["NotificationArn"] = value["notification_arn"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: NotificationConfig) -> dict:
         import capo_ssm.types.notification_event_list
 
         out["NotificationEvents"] = (
-            capo_ssm.types.notification_event_list.serialize_aws_json_1_1(
+            capo_ssm.types.notification_event_list._serialize_aws_json_1_1(
                 value["notification_events"]
             )
         )
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: NotificationConfig) -> dict:
         import capo_ssm.types.notification_type
 
         out["NotificationType"] = (
-            capo_ssm.types.notification_type.serialize_aws_json_1_1(
+            capo_ssm.types.notification_type._serialize_aws_json_1_1(
                 value["notification_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotificationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> NotificationConfig:
     out: NotificationConfig = {}  # type: ignore[typeddict-item]
     if data.get("NotificationArn") is not None:
         out["notification_arn"] = data["NotificationArn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotificationConfig:
         import capo_ssm.types.notification_event_list
 
         out["notification_events"] = (
-            capo_ssm.types.notification_event_list.deserialize_aws_json_1_1(
+            capo_ssm.types.notification_event_list._deserialize_aws_json_1_1(
                 data["NotificationEvents"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotificationConfig:
         import capo_ssm.types.notification_type
 
         out["notification_type"] = (
-            capo_ssm.types.notification_type.deserialize_aws_json_1_1(
+            capo_ssm.types.notification_type._deserialize_aws_json_1_1(
                 data["NotificationType"]
             )
         )

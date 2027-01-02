@@ -17,19 +17,19 @@ class ReplicationDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationDestination) -> dict:
+def _serialize_json(value: ReplicationDestination) -> dict:
     out: dict = {}
     out["destinationTableBucketARN"] = value["destination_table_bucket_arn"]
     if "metrics" in value:
         import capo_s3tables.types.replication_metrics
 
-        out["metrics"] = capo_s3tables.types.replication_metrics.serialize_json(
+        out["metrics"] = capo_s3tables.types.replication_metrics._serialize_json(
             value["metrics"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReplicationDestination:
+def _deserialize_json(data: dict) -> ReplicationDestination:
     out: ReplicationDestination = {}  # type: ignore[typeddict-item]
     if data.get("destinationTableBucketARN") is not None:
         out["destination_table_bucket_arn"] = data["destinationTableBucketARN"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ReplicationDestination:
     if data.get("metrics") is not None:
         import capo_s3tables.types.replication_metrics
 
-        out["metrics"] = capo_s3tables.types.replication_metrics.deserialize_json(
+        out["metrics"] = capo_s3tables.types.replication_metrics._deserialize_json(
             data["metrics"]
         )
     return out

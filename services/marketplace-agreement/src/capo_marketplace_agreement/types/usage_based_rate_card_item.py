@@ -16,13 +16,13 @@ class UsageBasedRateCardItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UsageBasedRateCardItem:
+def _deserialize_aws_json_1_0(data: dict) -> UsageBasedRateCardItem:
     out: UsageBasedRateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("rateCard") is not None:
         import capo_marketplace_agreement.types.rate_card_list
 
         out["rate_card"] = (
-            capo_marketplace_agreement.types.rate_card_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.rate_card_list._deserialize_aws_json_1_0(
                 data["rateCard"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> UsageBasedRateCardItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UsageBasedRateCardItem:
+def _deserialize_cbor(data: dict) -> UsageBasedRateCardItem:
     out: UsageBasedRateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("rateCard") is not None:
         import capo_marketplace_agreement.types.rate_card_list
 
         out["rate_card"] = (
-            capo_marketplace_agreement.types.rate_card_list.deserialize_cbor(
+            capo_marketplace_agreement.types.rate_card_list._deserialize_cbor(
                 data["rateCard"]
             )
         )

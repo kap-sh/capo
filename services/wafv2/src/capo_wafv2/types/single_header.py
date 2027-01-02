@@ -14,13 +14,13 @@ class SingleHeader(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SingleHeader) -> dict:
+def _serialize_aws_json_1_1(value: SingleHeader) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SingleHeader:
+def _deserialize_aws_json_1_1(data: dict) -> SingleHeader:
     out: SingleHeader = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

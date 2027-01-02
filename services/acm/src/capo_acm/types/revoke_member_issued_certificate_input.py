@@ -26,14 +26,14 @@ class RevokeMemberIssuedCertificateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevokeMemberIssuedCertificateInput) -> dict:
+def _serialize_aws_json_1_1(value: RevokeMemberIssuedCertificateInput) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["CertificateSerial"] = value["certificate_serial"]
     import capo_acm.types.private_ca_revocation_reason
 
     out["RevocationReason"] = (
-        capo_acm.types.private_ca_revocation_reason.serialize_aws_json_1_1(
+        capo_acm.types.private_ca_revocation_reason._serialize_aws_json_1_1(
             value["revocation_reason"]
         )
     )

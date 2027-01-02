@@ -16,26 +16,26 @@ class S3StorageOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3StorageOptions) -> dict:
+def _serialize_aws_json_1_1(value: S3StorageOptions) -> dict:
     out: dict = {}
     if "directory_listing_optimization" in value:
         import capo_transfer.types.directory_listing_optimization
 
         out["DirectoryListingOptimization"] = (
-            capo_transfer.types.directory_listing_optimization.serialize_aws_json_1_1(
+            capo_transfer.types.directory_listing_optimization._serialize_aws_json_1_1(
                 value["directory_listing_optimization"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3StorageOptions:
+def _deserialize_aws_json_1_1(data: dict) -> S3StorageOptions:
     out: S3StorageOptions = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryListingOptimization") is not None:
         import capo_transfer.types.directory_listing_optimization
 
         out["directory_listing_optimization"] = (
-            capo_transfer.types.directory_listing_optimization.deserialize_aws_json_1_1(
+            capo_transfer.types.directory_listing_optimization._deserialize_aws_json_1_1(
                 data["DirectoryListingOptimization"]
             )
         )

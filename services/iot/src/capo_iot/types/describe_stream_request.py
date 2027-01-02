@@ -14,6 +14,6 @@ class DescribeStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStreamRequest) -> dict:
+def _serialize_json(value: DescribeStreamRequest) -> dict:
     out: dict = {}
     return out

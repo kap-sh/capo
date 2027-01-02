@@ -11,18 +11,18 @@ CustomerContactsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerContactsList) -> list:
+def _serialize_aws_json_1_0(value: CustomerContactsList) -> list:
     import capo_partnercentral_selling.types.contact
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.contact.serialize_aws_json_1_0(item)
+            capo_partnercentral_selling.types.contact._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> CustomerContactsList:
+def _deserialize_aws_json_1_0(data: list) -> CustomerContactsList:
     import capo_partnercentral_selling.types.contact
 
     out: CustomerContactsList = []
@@ -30,15 +30,15 @@ def deserialize_aws_json_1_0(data: list) -> CustomerContactsList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.contact.deserialize_aws_json_1_0(item)
+            capo_partnercentral_selling.types.contact._deserialize_aws_json_1_0(item)
         )
     return out
 
 
-def redact_sensitive(value: CustomerContactsList) -> list[Any]:
+def _redact_sensitive(value: CustomerContactsList) -> list[Any]:
     import capo_partnercentral_selling.types.contact
 
     return [
-        capo_partnercentral_selling.types.contact.redact_sensitive(item)
+        capo_partnercentral_selling.types.contact._redact_sensitive(item)
         for item in value
     ]

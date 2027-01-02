@@ -10,6 +10,6 @@ class CreateLoadBalancerListenerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateLoadBalancerListenerOutput:
+def _deserialize_query(el: Element) -> CreateLoadBalancerListenerOutput:
     out: CreateLoadBalancerListenerOutput = {}  # type: ignore[typeddict-item]
     return out

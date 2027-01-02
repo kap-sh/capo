@@ -16,7 +16,7 @@ class AsyncInferenceClientConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsyncInferenceClientConfig) -> dict:
+def _serialize_aws_json_1_1(value: AsyncInferenceClientConfig) -> dict:
     out: dict = {}
     if "max_concurrent_invocations_per_instance" in value:
         out["MaxConcurrentInvocationsPerInstance"] = value[
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AsyncInferenceClientConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceClientConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AsyncInferenceClientConfig:
     out: AsyncInferenceClientConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaxConcurrentInvocationsPerInstance") is not None:
         out["max_concurrent_invocations_per_instance"] = data[

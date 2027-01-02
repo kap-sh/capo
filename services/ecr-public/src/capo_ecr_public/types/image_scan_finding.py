@@ -66,7 +66,7 @@ class ImageScanFinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
+def _deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
     out: ImageScanFinding = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]
@@ -77,34 +77,38 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
     if data.get("firstObservedAt") is not None:
         import capo_ecr_public.types.date
 
-        out["first_observed_at"] = capo_ecr_public.types.date.deserialize_aws_json_1_1(
+        out["first_observed_at"] = capo_ecr_public.types.date._deserialize_aws_json_1_1(
             data["firstObservedAt"]
         )
     if data.get("lastObservedAt") is not None:
         import capo_ecr_public.types.date
 
-        out["last_observed_at"] = capo_ecr_public.types.date.deserialize_aws_json_1_1(
+        out["last_observed_at"] = capo_ecr_public.types.date._deserialize_aws_json_1_1(
             data["lastObservedAt"]
         )
     if data.get("packageVulnerabilityDetails") is not None:
         import capo_ecr_public.types.package_vulnerability_details
 
         out["package_vulnerability_details"] = (
-            capo_ecr_public.types.package_vulnerability_details.deserialize_aws_json_1_1(
+            capo_ecr_public.types.package_vulnerability_details._deserialize_aws_json_1_1(
                 data["packageVulnerabilityDetails"]
             )
         )
     if data.get("remediation") is not None:
         import capo_ecr_public.types.remediation
 
-        out["remediation"] = capo_ecr_public.types.remediation.deserialize_aws_json_1_1(
-            data["remediation"]
+        out["remediation"] = (
+            capo_ecr_public.types.remediation._deserialize_aws_json_1_1(
+                data["remediation"]
+            )
         )
     if data.get("resources") is not None:
         import capo_ecr_public.types.resource_list
 
-        out["resources"] = capo_ecr_public.types.resource_list.deserialize_aws_json_1_1(
-            data["resources"]
+        out["resources"] = (
+            capo_ecr_public.types.resource_list._deserialize_aws_json_1_1(
+                data["resources"]
+            )
         )
     if data.get("score") is not None:
         out["score"] = float(data["score"])
@@ -114,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
         import capo_ecr_public.types.score_details
 
         out["score_details"] = (
-            capo_ecr_public.types.score_details.deserialize_aws_json_1_1(
+            capo_ecr_public.types.score_details._deserialize_aws_json_1_1(
                 data["scoreDetails"]
             )
         )
@@ -129,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFinding:
     if data.get("updatedAt") is not None:
         import capo_ecr_public.types.date
 
-        out["updated_at"] = capo_ecr_public.types.date.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecr_public.types.date._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     if data.get("fixAvailable") is not None:

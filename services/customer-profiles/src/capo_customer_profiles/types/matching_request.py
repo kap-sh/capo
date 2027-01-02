@@ -25,26 +25,26 @@ class MatchingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingRequest) -> dict:
+def _serialize_json(value: MatchingRequest) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "job_schedule" in value:
         import capo_customer_profiles.types.job_schedule
 
-        out["JobSchedule"] = capo_customer_profiles.types.job_schedule.serialize_json(
+        out["JobSchedule"] = capo_customer_profiles.types.job_schedule._serialize_json(
             value["job_schedule"]
         )
     if "auto_merging" in value:
         import capo_customer_profiles.types.auto_merging
 
-        out["AutoMerging"] = capo_customer_profiles.types.auto_merging.serialize_json(
+        out["AutoMerging"] = capo_customer_profiles.types.auto_merging._serialize_json(
             value["auto_merging"]
         )
     if "exporting_config" in value:
         import capo_customer_profiles.types.exporting_config
 
         out["ExportingConfig"] = (
-            capo_customer_profiles.types.exporting_config.serialize_json(
+            capo_customer_profiles.types.exporting_config._serialize_json(
                 value["exporting_config"]
             )
         )

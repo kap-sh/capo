@@ -9,9 +9,9 @@ NodeUnavailabilityType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NodeUnavailabilityType) -> str:
+def _serialize_aws_json_1_1(value: NodeUnavailabilityType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NodeUnavailabilityType:
+def _deserialize_aws_json_1_1(data: str) -> NodeUnavailabilityType:
     return cast(NodeUnavailabilityType, data)

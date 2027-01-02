@@ -11,7 +11,7 @@ class FileBatchJobIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileBatchJobIdentifier) -> dict:
+def _serialize_json(value: FileBatchJobIdentifier) -> dict:
     out: dict = {}
     out["fileName"] = value["file_name"]
     if "folder_path" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: FileBatchJobIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FileBatchJobIdentifier:
+def _deserialize_json(data: dict) -> FileBatchJobIdentifier:
     out: FileBatchJobIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]

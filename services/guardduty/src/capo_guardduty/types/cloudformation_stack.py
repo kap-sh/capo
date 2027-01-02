@@ -16,13 +16,13 @@ class CloudformationStack(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudformationStack:
+def _deserialize_json(data: dict) -> CloudformationStack:
     out: CloudformationStack = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceUids") is not None:
         import capo_guardduty.types.ec2_instance_uids
 
         out["ec2_instance_uids"] = (
-            capo_guardduty.types.ec2_instance_uids.deserialize_json(
+            capo_guardduty.types.ec2_instance_uids._deserialize_json(
                 data["ec2InstanceUids"]
             )
         )

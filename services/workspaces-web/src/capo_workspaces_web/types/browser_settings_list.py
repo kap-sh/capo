@@ -11,7 +11,7 @@ BrowserSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BrowserSettingsList:
+def _deserialize_json(data: list) -> BrowserSettingsList:
     import capo_workspaces_web.types.browser_settings_summary
 
     out: BrowserSettingsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BrowserSettingsList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.browser_settings_summary.deserialize_json(item)
+            capo_workspaces_web.types.browser_settings_summary._deserialize_json(item)
         )
     return out

@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ExecutionDoesNotExist":
-            raise capo_sfn.errors.execution_does_not_exist.ExecutionDoesNotExist.from_aws_json_1_0(
+            raise capo_sfn.errors.execution_does_not_exist.ExecutionDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ExecutionLimitExceeded":
-            raise capo_sfn.errors.execution_limit_exceeded.ExecutionLimitExceeded.from_aws_json_1_0(
+            raise capo_sfn.errors.execution_limit_exceeded.ExecutionLimitExceeded._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ExecutionNotRedrivable":
-            raise capo_sfn.errors.execution_not_redrivable.ExecutionNotRedrivable.from_aws_json_1_0(
+            raise capo_sfn.errors.execution_not_redrivable.ExecutionNotRedrivable._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidArn":
-            raise capo_sfn.errors.invalid_arn.InvalidArn.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_arn.InvalidArn._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_sfn.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_sfn.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.redrive_execution_output.RedriveExecutionOutput:
     out: capo_sfn.types.redrive_execution_output.RedriveExecutionOutput = (
-        capo_sfn.types.redrive_execution_output.deserialize_aws_json_1_0(
+        capo_sfn.types.redrive_execution_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.redrive_execution_output.RedriveExecutionOutput:
     out: capo_sfn.types.redrive_execution_output.RedriveExecutionOutput = (
-        capo_sfn.types.redrive_execution_output.deserialize_aws_json_1_0(
+        capo_sfn.types.redrive_execution_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.RedriveExecution"
     body: bytes | None = json.dumps(
-        capo_sfn.types.redrive_execution_input.serialize_aws_json_1_0(input_),
+        capo_sfn.types.redrive_execution_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

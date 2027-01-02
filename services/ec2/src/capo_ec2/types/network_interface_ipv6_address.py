@@ -21,7 +21,7 @@ class NetworkInterfaceIpv6Address(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfaceIpv6Address:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfaceIpv6Address:
     out: NetworkInterfaceIpv6Address = {}  # type: ignore[typeddict-item]
     child_ipv6_address = el.find("ipv6Address")
     if child_ipv6_address is not None:

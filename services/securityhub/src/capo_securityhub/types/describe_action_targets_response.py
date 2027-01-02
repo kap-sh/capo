@@ -19,13 +19,13 @@ class DescribeActionTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeActionTargetsResponse:
+def _deserialize_json(data: dict) -> DescribeActionTargetsResponse:
     out: DescribeActionTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionTargets") is not None:
         import capo_securityhub.types.action_target_list
 
         out["action_targets"] = (
-            capo_securityhub.types.action_target_list.deserialize_json(
+            capo_securityhub.types.action_target_list._deserialize_json(
                 data["ActionTargets"]
             )
         )

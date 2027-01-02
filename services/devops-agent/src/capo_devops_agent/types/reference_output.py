@@ -17,7 +17,7 @@ class ReferenceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReferenceOutput:
+def _deserialize_json(data: dict) -> ReferenceOutput:
     out: ReferenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("system") is not None:
         out["system"] = data["system"]

@@ -26,7 +26,7 @@ class GetReservedNodeExchangeConfigurationOptionsInputMessage(TypedDict, closed=
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetReservedNodeExchangeConfigurationOptionsInputMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_query(
     if "action_type" in value:
         import capo_redshift.types.reserved_node_exchange_action_type
 
-        capo_redshift.types.reserved_node_exchange_action_type.serialize_query(
+        capo_redshift.types.reserved_node_exchange_action_type._serialize_query(
             value["action_type"], pairs, f"{key_prefix}ActionType"
         )
     if "cluster_identifier" in value:

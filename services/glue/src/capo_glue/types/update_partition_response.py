@@ -8,6 +8,6 @@ class UpdatePartitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePartitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePartitionResponse:
     out: UpdatePartitionResponse = {}  # type: ignore[typeddict-item]
     return out

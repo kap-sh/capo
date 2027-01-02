@@ -9,14 +9,14 @@ class RecommendationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationConfiguration) -> dict:
+def _serialize_json(value: RecommendationConfiguration) -> dict:
     out: dict = {}
     if "enable_business_name_generation" in value:
         out["enableBusinessNameGeneration"] = value["enable_business_name_generation"]
     return out
 
 
-def deserialize_json(data: dict) -> RecommendationConfiguration:
+def _deserialize_json(data: dict) -> RecommendationConfiguration:
     out: RecommendationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enableBusinessNameGeneration") is not None:
         out["enable_business_name_generation"] = data["enableBusinessNameGeneration"]

@@ -47,14 +47,14 @@ class AdminInitiateAuthRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["ClientId"] = value["client_id"]
     import capo_cognito_identity_provider.types.auth_flow_type
 
     out["AuthFlow"] = (
-        capo_cognito_identity_provider.types.auth_flow_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.auth_flow_type._serialize_aws_json_1_1(
             value["auth_flow"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
         import capo_cognito_identity_provider.types.auth_parameters_type
 
         out["AuthParameters"] = (
-            capo_cognito_identity_provider.types.auth_parameters_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.auth_parameters_type._serialize_aws_json_1_1(
                 value["auth_parameters"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
         import capo_cognito_identity_provider.types.analytics_metadata_type
 
         out["AnalyticsMetadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.analytics_metadata_type._serialize_aws_json_1_1(
                 value["analytics_metadata"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
         import capo_cognito_identity_provider.types.context_data_type
 
         out["ContextData"] = (
-            capo_cognito_identity_provider.types.context_data_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.context_data_type._serialize_aws_json_1_1(
                 value["context_data"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AdminInitiateAuthRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminInitiateAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

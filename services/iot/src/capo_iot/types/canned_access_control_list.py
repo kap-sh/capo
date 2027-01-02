@@ -15,9 +15,9 @@ CannedAccessControlList: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CannedAccessControlList) -> str:
+def _serialize_json(value: CannedAccessControlList) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CannedAccessControlList:
+def _deserialize_json(data: str) -> CannedAccessControlList:
     return cast(CannedAccessControlList, data)

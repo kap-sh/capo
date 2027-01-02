@@ -30,12 +30,12 @@ class StartResourceEvaluationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartResourceEvaluationRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartResourceEvaluationRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.resource_details
 
     out["ResourceDetails"] = (
-        capo_config_service.types.resource_details.serialize_aws_json_1_1(
+        capo_config_service.types.resource_details._serialize_aws_json_1_1(
             value["resource_details"]
         )
     )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: StartResourceEvaluationRequest) -> dict:
         import capo_config_service.types.evaluation_context
 
         out["EvaluationContext"] = (
-            capo_config_service.types.evaluation_context.serialize_aws_json_1_1(
+            capo_config_service.types.evaluation_context._serialize_aws_json_1_1(
                 value["evaluation_context"]
             )
         )
     import capo_config_service.types.evaluation_mode
 
     out["EvaluationMode"] = (
-        capo_config_service.types.evaluation_mode.serialize_aws_json_1_1(
+        capo_config_service.types.evaluation_mode._serialize_aws_json_1_1(
             value["evaluation_mode"]
         )
     )

@@ -26,13 +26,13 @@ class AIMLOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIMLOptionsOutput:
+def _deserialize_json(data: dict) -> AIMLOptionsOutput:
     out: AIMLOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NaturalLanguageQueryGenerationOptions") is not None:
         import capo_opensearch.types.natural_language_query_generation_options_output
 
         out["natural_language_query_generation_options"] = (
-            capo_opensearch.types.natural_language_query_generation_options_output.deserialize_json(
+            capo_opensearch.types.natural_language_query_generation_options_output._deserialize_json(
                 data["NaturalLanguageQueryGenerationOptions"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AIMLOptionsOutput:
         import capo_opensearch.types.s3_vectors_engine
 
         out["s3_vectors_engine"] = (
-            capo_opensearch.types.s3_vectors_engine.deserialize_json(
+            capo_opensearch.types.s3_vectors_engine._deserialize_json(
                 data["S3VectorsEngine"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AIMLOptionsOutput:
         import capo_opensearch.types.serverless_vector_acceleration
 
         out["serverless_vector_acceleration"] = (
-            capo_opensearch.types.serverless_vector_acceleration.deserialize_json(
+            capo_opensearch.types.serverless_vector_acceleration._deserialize_json(
                 data["ServerlessVectorAcceleration"]
             )
         )

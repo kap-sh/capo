@@ -9,13 +9,13 @@ class TextPrompt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextPrompt) -> dict:
+def _serialize_json(value: TextPrompt) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> TextPrompt:
+def _deserialize_json(data: dict) -> TextPrompt:
     out: TextPrompt = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

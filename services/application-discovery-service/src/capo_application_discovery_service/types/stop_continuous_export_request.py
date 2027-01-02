@@ -14,7 +14,7 @@ class StopContinuousExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopContinuousExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopContinuousExportRequest) -> dict:
     out: dict = {}
     out["exportId"] = value["export_id"]
     return out

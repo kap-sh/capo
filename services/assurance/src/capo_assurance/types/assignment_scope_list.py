@@ -11,10 +11,10 @@ AssignmentScopeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssignmentScopeList) -> list:
+def _serialize_cbor(value: AssignmentScopeList) -> list:
     import capo_assurance.types.assignment_scope
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.assignment_scope.serialize_cbor(item))
+        out.append(capo_assurance.types.assignment_scope._serialize_cbor(item))
     return out

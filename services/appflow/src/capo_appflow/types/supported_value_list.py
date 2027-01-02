@@ -9,5 +9,5 @@ SupportedValueList: TypeAlias = list["capo_appflow.types.value.Value"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SupportedValueList:
+def _deserialize_json(data: list) -> SupportedValueList:
     return [item for item in data if item is not None]

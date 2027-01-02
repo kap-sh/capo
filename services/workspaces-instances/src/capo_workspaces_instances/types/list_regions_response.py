@@ -17,13 +17,13 @@ class ListRegionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRegionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_workspaces_instances.types.region_list
 
         out["regions"] = (
-            capo_workspaces_instances.types.region_list.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.region_list._deserialize_aws_json_1_0(
                 data["Regions"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListRegionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRegionsResponse:
+def _deserialize_cbor(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_workspaces_instances.types.region_list
 
-        out["regions"] = capo_workspaces_instances.types.region_list.deserialize_cbor(
+        out["regions"] = capo_workspaces_instances.types.region_list._deserialize_cbor(
             data["Regions"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> ListRegionsResponse:
     return out
 
 
-def redact_sensitive(value: ListRegionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRegionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

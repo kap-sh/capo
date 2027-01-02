@@ -17,14 +17,14 @@ class SetSMBGuestPasswordInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetSMBGuestPasswordInput) -> dict:
+def _serialize_aws_json_1_1(value: SetSMBGuestPasswordInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["Password"] = value["password"]
     return out
 
 
-def redact_sensitive(value: SetSMBGuestPasswordInput) -> dict[str, Any]:
+def _redact_sensitive(value: SetSMBGuestPasswordInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

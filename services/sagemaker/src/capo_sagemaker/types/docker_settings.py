@@ -23,13 +23,13 @@ class DockerSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DockerSettings) -> dict:
+def _serialize_aws_json_1_1(value: DockerSettings) -> dict:
     out: dict = {}
     if "enable_docker_access" in value:
         import capo_sagemaker.types.feature_status
 
         out["EnableDockerAccess"] = (
-            capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
                 value["enable_docker_access"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DockerSettings) -> dict:
         import capo_sagemaker.types.vpc_only_trusted_accounts
 
         out["VpcOnlyTrustedAccounts"] = (
-            capo_sagemaker.types.vpc_only_trusted_accounts.serialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_only_trusted_accounts._serialize_aws_json_1_1(
                 value["vpc_only_trusted_accounts"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_aws_json_1_1(value: DockerSettings) -> dict:
         import capo_sagemaker.types.feature_status
 
         out["RootlessDocker"] = (
-            capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
                 value["rootless_docker"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DockerSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DockerSettings:
     out: DockerSettings = {}  # type: ignore[typeddict-item]
     if data.get("EnableDockerAccess") is not None:
         import capo_sagemaker.types.feature_status
 
         out["enable_docker_access"] = (
-            capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
                 data["EnableDockerAccess"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> DockerSettings:
         import capo_sagemaker.types.vpc_only_trusted_accounts
 
         out["vpc_only_trusted_accounts"] = (
-            capo_sagemaker.types.vpc_only_trusted_accounts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_only_trusted_accounts._deserialize_aws_json_1_1(
                 data["VpcOnlyTrustedAccounts"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DockerSettings:
         import capo_sagemaker.types.feature_status
 
         out["rootless_docker"] = (
-            capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
                 data["RootlessDocker"]
             )
         )

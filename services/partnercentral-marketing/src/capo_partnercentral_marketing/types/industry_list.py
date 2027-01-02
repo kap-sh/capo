@@ -9,21 +9,21 @@ IndustryList: TypeAlias = list["capo_partnercentral_marketing.types.industry.Ind
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IndustryList) -> list:
+def _serialize_cbor(value: IndustryList) -> list:
     import capo_partnercentral_marketing.types.industry
 
     out: list = []
     for item in value:
-        out.append(capo_partnercentral_marketing.types.industry.serialize_cbor(item))
+        out.append(capo_partnercentral_marketing.types.industry._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> IndustryList:
+def _deserialize_cbor(data: list) -> IndustryList:
     import capo_partnercentral_marketing.types.industry
 
     out: IndustryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_partnercentral_marketing.types.industry.deserialize_cbor(item))
+        out.append(capo_partnercentral_marketing.types.industry._deserialize_cbor(item))
     return out

@@ -40,7 +40,7 @@ class DaemonRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonRevision:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonRevision:
     out: DaemonRevision = {}  # type: ignore[typeddict-item]
     if data.get("daemonRevisionArn") is not None:
         out["daemon_revision_arn"] = data["daemonRevisionArn"]
@@ -53,14 +53,14 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonRevision:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("containerImages") is not None:
         import capo_ecs.types.daemon_container_images
 
         out["container_images"] = (
-            capo_ecs.types.daemon_container_images.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_container_images._deserialize_aws_json_1_1(
                 data["containerImages"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonRevision:
         import capo_ecs.types.daemon_propagate_tags
 
         out["propagate_tags"] = (
-            capo_ecs.types.daemon_propagate_tags.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_propagate_tags._deserialize_aws_json_1_1(
                 data["propagateTags"]
             )
         )

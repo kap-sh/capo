@@ -24,7 +24,7 @@ class ListConnectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConnectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListConnectorsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListConnectorsRequest) -> dict:
         import capo_config_service.types.connector_filter_list
 
         out["Filters"] = (
-            capo_config_service.types.connector_filter_list.serialize_aws_json_1_1(
+            capo_config_service.types.connector_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

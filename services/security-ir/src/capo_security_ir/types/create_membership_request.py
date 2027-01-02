@@ -29,7 +29,7 @@ class CreateMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembershipRequest) -> dict:
+def _serialize_json(value: CreateMembershipRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -37,26 +37,26 @@ def serialize_json(value: CreateMembershipRequest) -> dict:
     import capo_security_ir.types.incident_response_team
 
     out["incidentResponseTeam"] = (
-        capo_security_ir.types.incident_response_team.serialize_json(
+        capo_security_ir.types.incident_response_team._serialize_json(
             value["incident_response_team"]
         )
     )
     if "opt_in_features" in value:
         import capo_security_ir.types.opt_in_features
 
-        out["optInFeatures"] = capo_security_ir.types.opt_in_features.serialize_json(
+        out["optInFeatures"] = capo_security_ir.types.opt_in_features._serialize_json(
             value["opt_in_features"]
         )
     if "tags" in value:
         import capo_security_ir.types.tag_map
 
-        out["tags"] = capo_security_ir.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_security_ir.types.tag_map._serialize_json(value["tags"])
     if "cover_entire_organization" in value:
         out["coverEntireOrganization"] = value["cover_entire_organization"]
     return out
 
 
-def redact_sensitive(value: CreateMembershipRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMembershipRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "membership_name" in value:
         out["membership_name"] = "*** Sensitive Data Redacted ***"
@@ -64,7 +64,7 @@ def redact_sensitive(value: CreateMembershipRequest) -> dict[str, Any]:
         import capo_security_ir.types.incident_response_team
 
         out["incident_response_team"] = (
-            capo_security_ir.types.incident_response_team.redact_sensitive(
+            capo_security_ir.types.incident_response_team._redact_sensitive(
                 value["incident_response_team"]
             )
         )

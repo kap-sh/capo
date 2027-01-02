@@ -20,11 +20,11 @@ class ListInputRoutingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInputRoutingsRequest) -> dict:
+def _serialize_json(value: ListInputRoutingsRequest) -> dict:
     out: dict = {}
     import capo_iot_events.types.input_identifier
 
-    out["inputIdentifier"] = capo_iot_events.types.input_identifier.serialize_json(
+    out["inputIdentifier"] = capo_iot_events.types.input_identifier._serialize_json(
         value["input_identifier"]
     )
     if "max_results" in value:

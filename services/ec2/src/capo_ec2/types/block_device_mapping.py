@@ -23,14 +23,14 @@ class BlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: BlockDeviceMapping, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "ebs" in value:
         import capo_ec2.types.ebs_block_device
 
-        capo_ec2.types.ebs_block_device.serialize_ec2_query(
+        capo_ec2.types.ebs_block_device._serialize_ec2_query(
             value["ebs"], pairs, f"{key_prefix}Ebs"
         )
     if "no_device" in value:
@@ -41,13 +41,13 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}VirtualName", str(value["virtual_name"])))
 
 
-def deserialize_ec2_query(el: Element) -> BlockDeviceMapping:
+def _deserialize_ec2_query(el: Element) -> BlockDeviceMapping:
     out: BlockDeviceMapping = {}  # type: ignore[typeddict-item]
     child_ebs = el.find("ebs")
     if child_ebs is not None:
         import capo_ec2.types.ebs_block_device
 
-        out["ebs"] = capo_ec2.types.ebs_block_device.deserialize_ec2_query(child_ebs)
+        out["ebs"] = capo_ec2.types.ebs_block_device._deserialize_ec2_query(child_ebs)
     child_no_device = el.find("noDevice")
     if child_no_device is not None:
         out["no_device"] = str(child_no_device.text or "")

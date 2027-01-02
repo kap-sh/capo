@@ -16,13 +16,13 @@ class StartServiceSoftwareUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartServiceSoftwareUpdateResponse:
+def _deserialize_json(data: dict) -> StartServiceSoftwareUpdateResponse:
     out: StartServiceSoftwareUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSoftwareOptions") is not None:
         import capo_opensearch.types.service_software_options
 
         out["service_software_options"] = (
-            capo_opensearch.types.service_software_options.deserialize_json(
+            capo_opensearch.types.service_software_options._deserialize_json(
                 data["ServiceSoftwareOptions"]
             )
         )

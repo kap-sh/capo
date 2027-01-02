@@ -16,32 +16,32 @@ class WaypointOptimizationRestCycles(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationRestCycles) -> dict:
+def _serialize_json(value: WaypointOptimizationRestCycles) -> dict:
     out: dict = {}
     import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
 
     out["LongCycle"] = (
-        capo_geo_routes.types.waypoint_optimization_rest_cycle_durations.serialize_json(
+        capo_geo_routes.types.waypoint_optimization_rest_cycle_durations._serialize_json(
             value["long_cycle"]
         )
     )
     import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
 
     out["ShortCycle"] = (
-        capo_geo_routes.types.waypoint_optimization_rest_cycle_durations.serialize_json(
+        capo_geo_routes.types.waypoint_optimization_rest_cycle_durations._serialize_json(
             value["short_cycle"]
         )
     )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationRestCycles) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationRestCycles) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "long_cycle" in value:
         import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
 
         out["long_cycle"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycle_durations.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_rest_cycle_durations._redact_sensitive(
                 value["long_cycle"]
             )
         )
@@ -49,7 +49,7 @@ def redact_sensitive(value: WaypointOptimizationRestCycles) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
 
         out["short_cycle"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycle_durations.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_rest_cycle_durations._redact_sensitive(
                 value["short_cycle"]
             )
         )

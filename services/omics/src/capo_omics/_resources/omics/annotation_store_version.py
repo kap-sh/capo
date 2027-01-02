@@ -90,7 +90,7 @@ class AnnotationStoreVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAnnotationStoreVersion")
         )
         input_: capo_omics.types.create_annotation_store_version_request.CreateAnnotationStoreVersionRequest = {
@@ -148,7 +148,7 @@ class AnnotationStoreVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnnotationStoreVersion")
         )
         input_: capo_omics.types.get_annotation_store_version_request.GetAnnotationStoreVersionRequest = {
@@ -202,7 +202,7 @@ class AnnotationStoreVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAnnotationStoreVersion")
         )
         input_: capo_omics.types.update_annotation_store_version_request.UpdateAnnotationStoreVersionRequest = {
@@ -262,7 +262,7 @@ class AnnotationStoreVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnnotationStoreVersions")
         )
         input_: capo_omics.types.list_annotation_store_versions_request.ListAnnotationStoreVersionsRequest = {
@@ -322,7 +322,7 @@ class AnnotationStoreVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnnotationStoreVersions")
         )
         input_: capo_omics.types.delete_annotation_store_versions_request.DeleteAnnotationStoreVersionsRequest = {
@@ -392,7 +392,7 @@ class AsyncAnnotationStoreVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAnnotationStoreVersion")
         )
         input_: capo_omics.types.create_annotation_store_version_request.CreateAnnotationStoreVersionRequest = {
@@ -451,7 +451,7 @@ class AsyncAnnotationStoreVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnnotationStoreVersion")
         )
         input_: capo_omics.types.get_annotation_store_version_request.GetAnnotationStoreVersionRequest = {
@@ -506,7 +506,7 @@ class AsyncAnnotationStoreVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAnnotationStoreVersion")
         )
         input_: capo_omics.types.update_annotation_store_version_request.UpdateAnnotationStoreVersionRequest = {
@@ -567,7 +567,7 @@ class AsyncAnnotationStoreVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnnotationStoreVersions")
         )
         input_: capo_omics.types.list_annotation_store_versions_request.ListAnnotationStoreVersionsRequest = {
@@ -628,7 +628,7 @@ class AsyncAnnotationStoreVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnnotationStoreVersions")
         )
         input_: capo_omics.types.delete_annotation_store_versions_request.DeleteAnnotationStoreVersionsRequest = {

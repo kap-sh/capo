@@ -9,12 +9,12 @@ ImageDetailList: TypeAlias = list["capo_ecr_public.types.image_detail.ImageDetai
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImageDetailList:
+def _deserialize_aws_json_1_1(data: list) -> ImageDetailList:
     import capo_ecr_public.types.image_detail
 
     out: ImageDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr_public.types.image_detail.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr_public.types.image_detail._deserialize_aws_json_1_1(item))
     return out

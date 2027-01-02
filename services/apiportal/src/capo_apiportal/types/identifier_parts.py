@@ -20,7 +20,7 @@ class IdentifierParts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentifierParts:
+def _deserialize_json(data: dict) -> IdentifierParts:
     out: IdentifierParts = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

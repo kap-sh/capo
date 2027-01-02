@@ -28,13 +28,13 @@ class GetECSServiceRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetECSServiceRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetECSServiceRecommendationsRequest) -> dict:
     out: dict = {}
     if "service_arns" in value:
         import capo_compute_optimizer.types.service_arns
 
         out["serviceArns"] = (
-            capo_compute_optimizer.types.service_arns.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.service_arns._serialize_aws_json_1_0(
                 value["service_arns"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: GetECSServiceRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.ecs_service_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.ecs_service_recommendation_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.ecs_service_recommendation_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: GetECSServiceRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -62,12 +62,12 @@ def serialize_aws_json_1_0(value: GetECSServiceRecommendationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetECSServiceRecommendationsRequest) -> dict:
+def _serialize_cbor(value: GetECSServiceRecommendationsRequest) -> dict:
     out: dict = {}
     if "service_arns" in value:
         import capo_compute_optimizer.types.service_arns
 
-        out["serviceArns"] = capo_compute_optimizer.types.service_arns.serialize_cbor(
+        out["serviceArns"] = capo_compute_optimizer.types.service_arns._serialize_cbor(
             value["service_arns"]
         )
     if "next_token" in value:
@@ -78,14 +78,14 @@ def serialize_cbor(value: GetECSServiceRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.ecs_service_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.ecs_service_recommendation_filters.serialize_cbor(
+            capo_compute_optimizer.types.ecs_service_recommendation_filters._serialize_cbor(
                 value["filters"]
             )
         )
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     return out

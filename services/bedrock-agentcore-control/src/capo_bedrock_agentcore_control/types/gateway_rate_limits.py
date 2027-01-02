@@ -11,7 +11,7 @@ GatewayRateLimits: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GatewayRateLimits:
+def _deserialize_json(data: list) -> GatewayRateLimits:
     import capo_bedrock_agentcore_control.types.gateway_rate_limit_detail
 
     out: GatewayRateLimits = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GatewayRateLimits:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.gateway_rate_limit_detail.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rate_limit_detail._deserialize_json(
                 item
             )
         )

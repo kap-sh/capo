@@ -17,14 +17,14 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationsResponse:
+def _deserialize_json(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("applications") is not None:
         import capo_iotsitewise.types.application_list
 
-        out["applications"] = capo_iotsitewise.types.application_list.deserialize_json(
+        out["applications"] = capo_iotsitewise.types.application_list._deserialize_json(
             data["applications"]
         )
     else:

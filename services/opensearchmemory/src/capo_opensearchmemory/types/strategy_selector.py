@@ -19,18 +19,18 @@ class StrategySelector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StrategySelector) -> dict:
+def _serialize_aws_json_1_0(value: StrategySelector) -> dict:
     out: dict = {}
     import capo_opensearchmemory.types.memory_type
 
-    out["memoryType"] = capo_opensearchmemory.types.memory_type.serialize_aws_json_1_0(
+    out["memoryType"] = capo_opensearchmemory.types.memory_type._serialize_aws_json_1_0(
         value["memory_type"]
     )
     if "memory_strategy_names" in value:
         import capo_opensearchmemory.types.strategy_name_list
 
         out["memoryStrategyNames"] = (
-            capo_opensearchmemory.types.strategy_name_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.strategy_name_list._serialize_aws_json_1_0(
                 value["memory_strategy_names"]
             )
         )

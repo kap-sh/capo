@@ -20,6 +20,6 @@ class GetJourneyRunsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJourneyRunsRequest) -> dict:
+def _serialize_json(value: GetJourneyRunsRequest) -> dict:
     out: dict = {}
     return out

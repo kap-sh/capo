@@ -17,14 +17,14 @@ class RegisterPullTimeUpdateExclusionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterPullTimeUpdateExclusionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterPullTimeUpdateExclusionResponse:
     out: RegisterPullTimeUpdateExclusionResponse = {}  # type: ignore[typeddict-item]
     if data.get("principalArn") is not None:
         out["principal_arn"] = data["principalArn"]
     if data.get("createdAt") is not None:
         import capo_ecr.types.creation_timestamp
 
-        out["created_at"] = capo_ecr.types.creation_timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecr.types.creation_timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     return out

@@ -17,7 +17,7 @@ class ContainerServiceECRImagePullerRole(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceECRImagePullerRole:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceECRImagePullerRole:
     out: ContainerServiceECRImagePullerRole = {}  # type: ignore[typeddict-item]
     if data.get("isActive") is not None:
         out["is_active"] = data["isActive"]

@@ -11,7 +11,7 @@ ConfiguredTableAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfiguredTableAssociationSummaryList:
+def _deserialize_json(data: list) -> ConfiguredTableAssociationSummaryList:
     import capo_cleanrooms.types.configured_table_association_summary
 
     out: ConfiguredTableAssociationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfiguredTableAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.configured_table_association_summary.deserialize_json(
+            capo_cleanrooms.types.configured_table_association_summary._deserialize_json(
                 item
             )
         )

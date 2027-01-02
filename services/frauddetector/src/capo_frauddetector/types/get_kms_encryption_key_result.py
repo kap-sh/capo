@@ -14,12 +14,12 @@ class GetKMSEncryptionKeyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetKMSEncryptionKeyResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetKMSEncryptionKeyResult:
     out: GetKMSEncryptionKeyResult = {}  # type: ignore[typeddict-item]
     if data.get("kmsKey") is not None:
         import capo_frauddetector.types.kms_key
 
-        out["kms_key"] = capo_frauddetector.types.kms_key.deserialize_aws_json_1_1(
+        out["kms_key"] = capo_frauddetector.types.kms_key._deserialize_aws_json_1_1(
             data["kmsKey"]
         )
     return out

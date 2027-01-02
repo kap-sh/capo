@@ -17,13 +17,15 @@ class ListNamespacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNamespacesResponse:
+def _deserialize_json(data: dict) -> ListNamespacesResponse:
     out: ListNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaces") is not None:
         import capo_s3tables.types.namespace_summary_list
 
-        out["namespaces"] = capo_s3tables.types.namespace_summary_list.deserialize_json(
-            data["namespaces"]
+        out["namespaces"] = (
+            capo_s3tables.types.namespace_summary_list._deserialize_json(
+                data["namespaces"]
+            )
         )
     else:
         out["namespaces"] = []

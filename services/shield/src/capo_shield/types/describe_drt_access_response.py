@@ -17,7 +17,7 @@ class DescribeDRTAccessResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDRTAccessResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDRTAccessResponse:
     out: DescribeDRTAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDRTAccessResponse:
         import capo_shield.types.log_bucket_list
 
         out["log_bucket_list"] = (
-            capo_shield.types.log_bucket_list.deserialize_aws_json_1_1(
+            capo_shield.types.log_bucket_list._deserialize_aws_json_1_1(
                 data["LogBucketList"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDRTAccessResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDRTAccessResponse:
+def _deserialize_cbor(data: dict) -> DescribeDRTAccessResponse:
     out: DescribeDRTAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
     if data.get("LogBucketList") is not None:
         import capo_shield.types.log_bucket_list
 
-        out["log_bucket_list"] = capo_shield.types.log_bucket_list.deserialize_cbor(
+        out["log_bucket_list"] = capo_shield.types.log_bucket_list._deserialize_cbor(
             data["LogBucketList"]
         )
     return out

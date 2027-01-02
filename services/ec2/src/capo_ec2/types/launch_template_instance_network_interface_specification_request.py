@@ -83,7 +83,7 @@ class LaunchTemplateInstanceNetworkInterfaceSpecificationRequest(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateInstanceNetworkInterfaceSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -117,7 +117,7 @@ def serialize_ec2_query(
     if "groups" in value:
         import capo_ec2.types.security_group_id_string_list
 
-        capo_ec2.types.security_group_id_string_list.serialize_ec2_query(
+        capo_ec2.types.security_group_id_string_list._serialize_ec2_query(
             value["groups"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "interface_type" in value:
@@ -129,7 +129,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.instance_ipv6_address_list_request
 
-        capo_ec2.types.instance_ipv6_address_list_request.serialize_ec2_query(
+        capo_ec2.types.instance_ipv6_address_list_request._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Addresses"
         )
     if "network_interface_id" in value:
@@ -143,7 +143,7 @@ def serialize_ec2_query(
     if "private_ip_addresses" in value:
         import capo_ec2.types.private_ip_address_specification_list
 
-        capo_ec2.types.private_ip_address_specification_list.serialize_ec2_query(
+        capo_ec2.types.private_ip_address_specification_list._serialize_ec2_query(
             value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddresses"
         )
     if "secondary_private_ip_address_count" in value:
@@ -162,7 +162,7 @@ def serialize_ec2_query(
     if "ipv4_prefixes" in value:
         import capo_ec2.types.ipv4_prefix_list
 
-        capo_ec2.types.ipv4_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ipv4_prefix_list._serialize_ec2_query(
             value["ipv4_prefixes"], pairs, f"{key_prefix}Ipv4Prefix"
         )
     if "ipv4_prefix_count" in value:
@@ -170,7 +170,7 @@ def serialize_ec2_query(
     if "ipv6_prefixes" in value:
         import capo_ec2.types.ipv6_prefix_list
 
-        capo_ec2.types.ipv6_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ipv6_prefix_list._serialize_ec2_query(
             value["ipv6_prefixes"], pairs, f"{key_prefix}Ipv6Prefix"
         )
     if "ipv6_prefix_count" in value:
@@ -182,13 +182,13 @@ def serialize_ec2_query(
     if "ena_srd_specification" in value:
         import capo_ec2.types.ena_srd_specification_request
 
-        capo_ec2.types.ena_srd_specification_request.serialize_ec2_query(
+        capo_ec2.types.ena_srd_specification_request._serialize_ec2_query(
             value["ena_srd_specification"], pairs, f"{key_prefix}EnaSrdSpecification"
         )
     if "connection_tracking_specification" in value:
         import capo_ec2.types.connection_tracking_specification_request
 
-        capo_ec2.types.connection_tracking_specification_request.serialize_ec2_query(
+        capo_ec2.types.connection_tracking_specification_request._serialize_ec2_query(
             value["connection_tracking_specification"],
             pairs,
             f"{key_prefix}ConnectionTrackingSpecification",

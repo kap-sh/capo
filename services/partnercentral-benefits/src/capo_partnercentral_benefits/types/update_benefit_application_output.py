@@ -20,7 +20,7 @@ class UpdateBenefitApplicationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateBenefitApplicationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateBenefitApplicationOutput:
     out: UpdateBenefitApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

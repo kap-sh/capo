@@ -34,7 +34,7 @@ class GetCodeIssueArtifactOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeIssueArtifactOutput:
+def _deserialize_json(data: dict) -> GetCodeIssueArtifactOutput:
     out: GetCodeIssueArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("artifactId") is not None:
         out["artifact_id"] = data["artifactId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetCodeIssueArtifactOutput:
         import capo_continuum.types.issue_artifact_type
 
         out["artifact_type"] = (
-            capo_continuum.types.issue_artifact_type.deserialize_json(
+            capo_continuum.types.issue_artifact_type._deserialize_json(
                 data["artifactType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetCodeIssueArtifactOutput:
     if data.get("body") is not None:
         import capo_continuum.types.issue_artifact_body
 
-        out["body"] = capo_continuum.types.issue_artifact_body.deserialize_json(
+        out["body"] = capo_continuum.types.issue_artifact_body._deserialize_json(
             data["body"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetCodeIssueArtifactOutput:
         import capo_continuum.types.issue_artifact_producer_summary
 
         out["producer"] = (
-            capo_continuum.types.issue_artifact_producer_summary.deserialize_json(
+            capo_continuum.types.issue_artifact_producer_summary._deserialize_json(
                 data["producer"]
             )
         )

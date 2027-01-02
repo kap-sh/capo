@@ -126,12 +126,12 @@ FulfillmentOption: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FulfillmentOption:
+def _deserialize_json(data: dict) -> FulfillmentOption:
     if data.get("amazonMachineImageFulfillmentOption") is not None:
         import capo_marketplace_discovery.types.amazon_machine_image_fulfillment_option
 
         return {
-            "amazonMachineImageFulfillmentOption": capo_marketplace_discovery.types.amazon_machine_image_fulfillment_option.deserialize_json(
+            "amazonMachineImageFulfillmentOption": capo_marketplace_discovery.types.amazon_machine_image_fulfillment_option._deserialize_json(
                 data["amazonMachineImageFulfillmentOption"]
             )
         }
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.api_fulfillment_option
 
         return {
-            "apiFulfillmentOption": capo_marketplace_discovery.types.api_fulfillment_option.deserialize_json(
+            "apiFulfillmentOption": capo_marketplace_discovery.types.api_fulfillment_option._deserialize_json(
                 data["apiFulfillmentOption"]
             )
         }
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.cloud_formation_fulfillment_option
 
         return {
-            "cloudFormationFulfillmentOption": capo_marketplace_discovery.types.cloud_formation_fulfillment_option.deserialize_json(
+            "cloudFormationFulfillmentOption": capo_marketplace_discovery.types.cloud_formation_fulfillment_option._deserialize_json(
                 data["cloudFormationFulfillmentOption"]
             )
         }
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.container_fulfillment_option
 
         return {
-            "containerFulfillmentOption": capo_marketplace_discovery.types.container_fulfillment_option.deserialize_json(
+            "containerFulfillmentOption": capo_marketplace_discovery.types.container_fulfillment_option._deserialize_json(
                 data["containerFulfillmentOption"]
             )
         }
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.helm_fulfillment_option
 
         return {
-            "helmFulfillmentOption": capo_marketplace_discovery.types.helm_fulfillment_option.deserialize_json(
+            "helmFulfillmentOption": capo_marketplace_discovery.types.helm_fulfillment_option._deserialize_json(
                 data["helmFulfillmentOption"]
             )
         }
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.eks_add_on_fulfillment_option
 
         return {
-            "eksAddOnFulfillmentOption": capo_marketplace_discovery.types.eks_add_on_fulfillment_option.deserialize_json(
+            "eksAddOnFulfillmentOption": capo_marketplace_discovery.types.eks_add_on_fulfillment_option._deserialize_json(
                 data["eksAddOnFulfillmentOption"]
             )
         }
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.ec2_image_builder_component_fulfillment_option
 
         return {
-            "ec2ImageBuilderComponentFulfillmentOption": capo_marketplace_discovery.types.ec2_image_builder_component_fulfillment_option.deserialize_json(
+            "ec2ImageBuilderComponentFulfillmentOption": capo_marketplace_discovery.types.ec2_image_builder_component_fulfillment_option._deserialize_json(
                 data["ec2ImageBuilderComponentFulfillmentOption"]
             )
         }
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.data_exchange_fulfillment_option
 
         return {
-            "dataExchangeFulfillmentOption": capo_marketplace_discovery.types.data_exchange_fulfillment_option.deserialize_json(
+            "dataExchangeFulfillmentOption": capo_marketplace_discovery.types.data_exchange_fulfillment_option._deserialize_json(
                 data["dataExchangeFulfillmentOption"]
             )
         }
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.professional_services_fulfillment_option
 
         return {
-            "professionalServicesFulfillmentOption": capo_marketplace_discovery.types.professional_services_fulfillment_option.deserialize_json(
+            "professionalServicesFulfillmentOption": capo_marketplace_discovery.types.professional_services_fulfillment_option._deserialize_json(
                 data["professionalServicesFulfillmentOption"]
             )
         }
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.saas_fulfillment_option
 
         return {
-            "saasFulfillmentOption": capo_marketplace_discovery.types.saas_fulfillment_option.deserialize_json(
+            "saasFulfillmentOption": capo_marketplace_discovery.types.saas_fulfillment_option._deserialize_json(
                 data["saasFulfillmentOption"]
             )
         }
@@ -211,7 +211,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.sage_maker_algorithm_fulfillment_option
 
         return {
-            "sageMakerAlgorithmFulfillmentOption": capo_marketplace_discovery.types.sage_maker_algorithm_fulfillment_option.deserialize_json(
+            "sageMakerAlgorithmFulfillmentOption": capo_marketplace_discovery.types.sage_maker_algorithm_fulfillment_option._deserialize_json(
                 data["sageMakerAlgorithmFulfillmentOption"]
             )
         }
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.sage_maker_model_fulfillment_option
 
         return {
-            "sageMakerModelFulfillmentOption": capo_marketplace_discovery.types.sage_maker_model_fulfillment_option.deserialize_json(
+            "sageMakerModelFulfillmentOption": capo_marketplace_discovery.types.sage_maker_model_fulfillment_option._deserialize_json(
                 data["sageMakerModelFulfillmentOption"]
             )
         }
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.rtb_module_fulfillment_option
 
         return {
-            "rtbModuleFulfillmentOption": capo_marketplace_discovery.types.rtb_module_fulfillment_option.deserialize_json(
+            "rtbModuleFulfillmentOption": capo_marketplace_discovery.types.rtb_module_fulfillment_option._deserialize_json(
                 data["rtbModuleFulfillmentOption"]
             )
         }
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.ecr_public_fulfillment_option
 
         return {
-            "ecrPublicFulfillmentOption": capo_marketplace_discovery.types.ecr_public_fulfillment_option.deserialize_json(
+            "ecrPublicFulfillmentOption": capo_marketplace_discovery.types.ecr_public_fulfillment_option._deserialize_json(
                 data["ecrPublicFulfillmentOption"]
             )
         }
@@ -243,7 +243,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.data_as_a_service_fulfillment_option
 
         return {
-            "dataAsAServiceFulfillmentOption": capo_marketplace_discovery.types.data_as_a_service_fulfillment_option.deserialize_json(
+            "dataAsAServiceFulfillmentOption": capo_marketplace_discovery.types.data_as_a_service_fulfillment_option._deserialize_json(
                 data["dataAsAServiceFulfillmentOption"]
             )
         }
@@ -251,7 +251,7 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         import capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option
 
         return {
-            "awsVpcSseConnectFulfillmentOption": capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option.deserialize_json(
+            "awsVpcSseConnectFulfillmentOption": capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option._deserialize_json(
                 data["awsVpcSseConnectFulfillmentOption"]
             )
         }

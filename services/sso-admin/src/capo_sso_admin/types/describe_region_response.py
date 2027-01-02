@@ -23,20 +23,20 @@ class DescribeRegionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRegionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRegionResponse:
     out: DescribeRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
     if data.get("Status") is not None:
         import capo_sso_admin.types.region_status
 
-        out["status"] = capo_sso_admin.types.region_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sso_admin.types.region_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("AddedDate") is not None:
         import capo_sso_admin.types.date
 
-        out["added_date"] = capo_sso_admin.types.date.deserialize_aws_json_1_1(
+        out["added_date"] = capo_sso_admin.types.date._deserialize_aws_json_1_1(
             data["AddedDate"]
         )
     if data.get("IsPrimaryRegion") is not None:

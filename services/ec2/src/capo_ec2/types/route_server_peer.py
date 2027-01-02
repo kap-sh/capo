@@ -65,7 +65,7 @@ class RouteServerPeer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerPeer:
+def _deserialize_ec2_query(el: Element) -> RouteServerPeer:
     out: RouteServerPeer = {}  # type: ignore[typeddict-item]
     child_route_server_peer_id = el.find("routeServerPeerId")
     if child_route_server_peer_id is not None:
@@ -86,7 +86,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerPeer:
     if child_state is not None:
         import capo_ec2.types.route_server_peer_state
 
-        out["state"] = capo_ec2.types.route_server_peer_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.route_server_peer_state._deserialize_ec2_query(
             child_state
         )
     child_failure_reason = el.find("failureReason")
@@ -106,7 +106,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerPeer:
         import capo_ec2.types.route_server_bgp_options
 
         out["bgp_options"] = (
-            capo_ec2.types.route_server_bgp_options.deserialize_ec2_query(
+            capo_ec2.types.route_server_bgp_options._deserialize_ec2_query(
                 child_bgp_options
             )
         )
@@ -115,7 +115,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerPeer:
         import capo_ec2.types.route_server_bgp_status
 
         out["bgp_status"] = (
-            capo_ec2.types.route_server_bgp_status.deserialize_ec2_query(
+            capo_ec2.types.route_server_bgp_status._deserialize_ec2_query(
                 child_bgp_status
             )
         )
@@ -124,7 +124,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerPeer:
         import capo_ec2.types.route_server_bfd_status
 
         out["bfd_status"] = (
-            capo_ec2.types.route_server_bfd_status.deserialize_ec2_query(
+            capo_ec2.types.route_server_bfd_status._deserialize_ec2_query(
                 child_bfd_status
             )
         )
@@ -132,5 +132,5 @@ def deserialize_ec2_query(el: Element) -> RouteServerPeer:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

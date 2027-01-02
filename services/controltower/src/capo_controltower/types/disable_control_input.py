@@ -24,7 +24,7 @@ class DisableControlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableControlInput) -> dict:
+def _serialize_json(value: DisableControlInput) -> dict:
     out: dict = {}
     if "control_identifier" in value:
         out["controlIdentifier"] = value["control_identifier"]

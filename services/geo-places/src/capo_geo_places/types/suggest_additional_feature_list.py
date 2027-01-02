@@ -11,12 +11,12 @@ SuggestAdditionalFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestAdditionalFeatureList) -> list:
+def _serialize_json(value: SuggestAdditionalFeatureList) -> list:
     import capo_geo_places.types.suggest_additional_feature
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_places.types.suggest_additional_feature.serialize_json(item)
+            capo_geo_places.types.suggest_additional_feature._serialize_json(item)
         )
     return out

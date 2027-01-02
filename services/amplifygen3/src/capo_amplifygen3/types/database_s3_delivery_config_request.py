@@ -23,11 +23,11 @@ class DatabaseS3DeliveryConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseS3DeliveryConfigRequest) -> dict:
+def _serialize_json(value: DatabaseS3DeliveryConfigRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.database_s3_delivery_status
 
-    out["Status"] = capo_amplifygen3.types.database_s3_delivery_status.serialize_json(
+    out["Status"] = capo_amplifygen3.types.database_s3_delivery_status._serialize_json(
         value["status"]
     )
     if "sampling_rate" in value:

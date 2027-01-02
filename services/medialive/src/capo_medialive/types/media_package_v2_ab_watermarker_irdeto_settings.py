@@ -54,13 +54,13 @@ class MediaPackageV2AbWatermarkerIrdetoSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageV2AbWatermarkerIrdetoSettings) -> dict:
+def _serialize_json(value: MediaPackageV2AbWatermarkerIrdetoSettings) -> dict:
     out: dict = {}
     if "additional_destinations_alternate_destinations" in value:
         import capo_medialive.types.__list_of_output_location_ref
 
         out["additionalDestinationsAlternateDestinations"] = (
-            capo_medialive.types.__list_of_output_location_ref.serialize_json(
+            capo_medialive.types.__list_of_output_location_ref._serialize_json(
                 value["additional_destinations_alternate_destinations"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: MediaPackageV2AbWatermarkerIrdetoSettings) -> dict:
         import capo_medialive.types.output_location_ref
 
         out["alternateDestination"] = (
-            capo_medialive.types.output_location_ref.serialize_json(
+            capo_medialive.types.output_location_ref._serialize_json(
                 value["alternate_destination"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: MediaPackageV2AbWatermarkerIrdetoSettings) -> dict:
         import capo_medialive.types.ab_watermarking_custom_profile
 
         out["customProfile"] = (
-            capo_medialive.types.ab_watermarking_custom_profile.serialize_json(
+            capo_medialive.types.ab_watermarking_custom_profile._serialize_json(
                 value["custom_profile"]
             )
         )
@@ -89,14 +89,14 @@ def serialize_json(value: MediaPackageV2AbWatermarkerIrdetoSettings) -> dict:
     if "profile" in value:
         import capo_medialive.types.ab_watermarking_profile
 
-        out["profile"] = capo_medialive.types.ab_watermarking_profile.serialize_json(
+        out["profile"] = capo_medialive.types.ab_watermarking_profile._serialize_json(
             value["profile"]
         )
     if "watermark_id_length" in value:
         import capo_medialive.types.ab_watermarker_id_length
 
         out["watermarkIdLength"] = (
-            capo_medialive.types.ab_watermarker_id_length.serialize_json(
+            capo_medialive.types.ab_watermarker_id_length._serialize_json(
                 value["watermark_id_length"]
             )
         )
@@ -104,20 +104,20 @@ def serialize_json(value: MediaPackageV2AbWatermarkerIrdetoSettings) -> dict:
         import capo_medialive.types.ab_watermarking_vmask_profile
 
         out["vmaskProfile"] = (
-            capo_medialive.types.ab_watermarking_vmask_profile.serialize_json(
+            capo_medialive.types.ab_watermarking_vmask_profile._serialize_json(
                 value["vmask_profile"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageV2AbWatermarkerIrdetoSettings:
+def _deserialize_json(data: dict) -> MediaPackageV2AbWatermarkerIrdetoSettings:
     out: MediaPackageV2AbWatermarkerIrdetoSettings = {}  # type: ignore[typeddict-item]
     if data.get("additionalDestinationsAlternateDestinations") is not None:
         import capo_medialive.types.__list_of_output_location_ref
 
         out["additional_destinations_alternate_destinations"] = (
-            capo_medialive.types.__list_of_output_location_ref.deserialize_json(
+            capo_medialive.types.__list_of_output_location_ref._deserialize_json(
                 data["additionalDestinationsAlternateDestinations"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> MediaPackageV2AbWatermarkerIrdetoSettings:
         import capo_medialive.types.output_location_ref
 
         out["alternate_destination"] = (
-            capo_medialive.types.output_location_ref.deserialize_json(
+            capo_medialive.types.output_location_ref._deserialize_json(
                 data["alternateDestination"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> MediaPackageV2AbWatermarkerIrdetoSettings:
         import capo_medialive.types.ab_watermarking_custom_profile
 
         out["custom_profile"] = (
-            capo_medialive.types.ab_watermarking_custom_profile.deserialize_json(
+            capo_medialive.types.ab_watermarking_custom_profile._deserialize_json(
                 data["customProfile"]
             )
         )
@@ -146,14 +146,14 @@ def deserialize_json(data: dict) -> MediaPackageV2AbWatermarkerIrdetoSettings:
     if data.get("profile") is not None:
         import capo_medialive.types.ab_watermarking_profile
 
-        out["profile"] = capo_medialive.types.ab_watermarking_profile.deserialize_json(
+        out["profile"] = capo_medialive.types.ab_watermarking_profile._deserialize_json(
             data["profile"]
         )
     if data.get("watermarkIdLength") is not None:
         import capo_medialive.types.ab_watermarker_id_length
 
         out["watermark_id_length"] = (
-            capo_medialive.types.ab_watermarker_id_length.deserialize_json(
+            capo_medialive.types.ab_watermarker_id_length._deserialize_json(
                 data["watermarkIdLength"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> MediaPackageV2AbWatermarkerIrdetoSettings:
         import capo_medialive.types.ab_watermarking_vmask_profile
 
         out["vmask_profile"] = (
-            capo_medialive.types.ab_watermarking_vmask_profile.deserialize_json(
+            capo_medialive.types.ab_watermarking_vmask_profile._deserialize_json(
                 data["vmaskProfile"]
             )
         )

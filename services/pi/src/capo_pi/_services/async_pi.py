@@ -173,7 +173,7 @@ class AsyncPIClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -266,7 +266,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePerformanceAnalysisReport")
         )
         input_: capo_pi.types.create_performance_analysis_report_request.CreatePerformanceAnalysisReportRequest = {
@@ -336,7 +336,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePerformanceAnalysisReport")
         )
         input_: capo_pi.types.delete_performance_analysis_report_request.DeletePerformanceAnalysisReportRequest = {
@@ -424,7 +424,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDimensionKeys")
         )
         input_: capo_pi.types.describe_dimension_keys_request.DescribeDimensionKeysRequest = {
@@ -555,7 +555,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDimensionKeyDetails")
         )
         input_: capo_pi.types.get_dimension_key_details_request.GetDimensionKeyDetailsRequest = {
@@ -635,13 +635,11 @@ class AsyncPIClient:
         ) -> dict[str, Any]:
             import capo_pi.types.get_performance_analysis_report_response
 
-            return (
-                capo_pi.types.get_performance_analysis_report_response.redact_sensitive(
-                    output
-                )
+            return capo_pi.types.get_performance_analysis_report_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPerformanceAnalysisReport", redact_output=_redact_output
@@ -712,7 +710,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceMetadata")
         )
         input_: capo_pi.types.get_resource_metadata_request.GetResourceMetadataRequest = {
@@ -791,7 +789,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceMetrics")
         )
         input_: capo_pi.types.get_resource_metrics_request.GetResourceMetricsRequest = {
@@ -911,7 +909,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableResourceDimensions")
         )
         input_: capo_pi.types.list_available_resource_dimensions_request.ListAvailableResourceDimensionsRequest = {
@@ -1017,7 +1015,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableResourceMetrics")
         )
         input_: capo_pi.types.list_available_resource_metrics_request.ListAvailableResourceMetricsRequest = {
@@ -1126,11 +1124,11 @@ class AsyncPIClient:
         ) -> dict[str, Any]:
             import capo_pi.types.list_performance_analysis_report_recommendations_response
 
-            return capo_pi.types.list_performance_analysis_report_recommendations_response.redact_sensitive(
+            return capo_pi.types.list_performance_analysis_report_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListPerformanceAnalysisReportRecommendations",
@@ -1242,7 +1240,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPerformanceAnalysisReports")
         )
         input_: capo_pi.types.list_performance_analysis_reports_request.ListPerformanceAnalysisReportsRequest = {
@@ -1337,7 +1335,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pi.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1402,7 +1400,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pi.types.tag_resource_request.TagResourceRequest = {
@@ -1468,7 +1466,7 @@ class AsyncPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pi.types.untag_resource_request.UntagResourceRequest = {

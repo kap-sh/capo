@@ -34,13 +34,13 @@ class DecryptStepDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DecryptStepDetails) -> dict:
+def _serialize_aws_json_1_1(value: DecryptStepDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     import capo_transfer.types.encryption_type
 
-    out["Type"] = capo_transfer.types.encryption_type.serialize_aws_json_1_1(
+    out["Type"] = capo_transfer.types.encryption_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "source_file_location" in value:
@@ -49,28 +49,28 @@ def serialize_aws_json_1_1(value: DecryptStepDetails) -> dict:
         import capo_transfer.types.overwrite_existing
 
         out["OverwriteExisting"] = (
-            capo_transfer.types.overwrite_existing.serialize_aws_json_1_1(
+            capo_transfer.types.overwrite_existing._serialize_aws_json_1_1(
                 value["overwrite_existing"]
             )
         )
     import capo_transfer.types.input_file_location
 
     out["DestinationFileLocation"] = (
-        capo_transfer.types.input_file_location.serialize_aws_json_1_1(
+        capo_transfer.types.input_file_location._serialize_aws_json_1_1(
             value["destination_file_location"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DecryptStepDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DecryptStepDetails:
     out: DecryptStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_transfer.types.encryption_type
 
-        out["type"] = capo_transfer.types.encryption_type.deserialize_aws_json_1_1(
+        out["type"] = capo_transfer.types.encryption_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> DecryptStepDetails:
         import capo_transfer.types.overwrite_existing
 
         out["overwrite_existing"] = (
-            capo_transfer.types.overwrite_existing.deserialize_aws_json_1_1(
+            capo_transfer.types.overwrite_existing._deserialize_aws_json_1_1(
                 data["OverwriteExisting"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> DecryptStepDetails:
         import capo_transfer.types.input_file_location
 
         out["destination_file_location"] = (
-            capo_transfer.types.input_file_location.deserialize_aws_json_1_1(
+            capo_transfer.types.input_file_location._deserialize_aws_json_1_1(
                 data["DestinationFileLocation"]
             )
         )

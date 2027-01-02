@@ -15,9 +15,9 @@ SecondarySubnetState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> SecondarySubnetState:
+def _from_ec2_query_text(text: str) -> SecondarySubnetState:
     return cast(SecondarySubnetState, text)
 
 
-def deserialize_ec2_query(el: Element) -> SecondarySubnetState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> SecondarySubnetState:
+    return _from_ec2_query_text(el.text or "")

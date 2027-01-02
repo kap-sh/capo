@@ -111,7 +111,7 @@ class Profile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Profile:
+def _deserialize_json(data: dict) -> Profile:
     out: Profile = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> Profile:
     if data.get("PartyType") is not None:
         import capo_customer_profiles.types.party_type
 
-        out["party_type"] = capo_customer_profiles.types.party_type.deserialize_json(
+        out["party_type"] = capo_customer_profiles.types.party_type._deserialize_json(
             data["PartyType"]
         )
     if data.get("BusinessName") is not None:
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> Profile:
     if data.get("Gender") is not None:
         import capo_customer_profiles.types.gender
 
-        out["gender"] = capo_customer_profiles.types.gender.deserialize_json(
+        out["gender"] = capo_customer_profiles.types.gender._deserialize_json(
             data["Gender"]
         )
     if data.get("PhoneNumber") is not None:
@@ -158,38 +158,40 @@ def deserialize_json(data: dict) -> Profile:
     if data.get("Address") is not None:
         import capo_customer_profiles.types.address
 
-        out["address"] = capo_customer_profiles.types.address.deserialize_json(
+        out["address"] = capo_customer_profiles.types.address._deserialize_json(
             data["Address"]
         )
     if data.get("ShippingAddress") is not None:
         import capo_customer_profiles.types.address
 
-        out["shipping_address"] = capo_customer_profiles.types.address.deserialize_json(
-            data["ShippingAddress"]
+        out["shipping_address"] = (
+            capo_customer_profiles.types.address._deserialize_json(
+                data["ShippingAddress"]
+            )
         )
     if data.get("MailingAddress") is not None:
         import capo_customer_profiles.types.address
 
-        out["mailing_address"] = capo_customer_profiles.types.address.deserialize_json(
+        out["mailing_address"] = capo_customer_profiles.types.address._deserialize_json(
             data["MailingAddress"]
         )
     if data.get("BillingAddress") is not None:
         import capo_customer_profiles.types.address
 
-        out["billing_address"] = capo_customer_profiles.types.address.deserialize_json(
+        out["billing_address"] = capo_customer_profiles.types.address._deserialize_json(
             data["BillingAddress"]
         )
     if data.get("Attributes") is not None:
         import capo_customer_profiles.types.attributes
 
-        out["attributes"] = capo_customer_profiles.types.attributes.deserialize_json(
+        out["attributes"] = capo_customer_profiles.types.attributes._deserialize_json(
             data["Attributes"]
         )
     if data.get("FoundByItems") is not None:
         import capo_customer_profiles.types.found_by_list
 
         out["found_by_items"] = (
-            capo_customer_profiles.types.found_by_list.deserialize_json(
+            capo_customer_profiles.types.found_by_list._deserialize_json(
                 data["FoundByItems"]
             )
         )
@@ -201,7 +203,7 @@ def deserialize_json(data: dict) -> Profile:
         import capo_customer_profiles.types.profile_type
 
         out["profile_type"] = (
-            capo_customer_profiles.types.profile_type.deserialize_json(
+            capo_customer_profiles.types.profile_type._deserialize_json(
                 data["ProfileType"]
             )
         )
@@ -209,14 +211,14 @@ def deserialize_json(data: dict) -> Profile:
         import capo_customer_profiles.types.engagement_preferences
 
         out["engagement_preferences"] = (
-            capo_customer_profiles.types.engagement_preferences.deserialize_json(
+            capo_customer_profiles.types.engagement_preferences._deserialize_json(
                 data["EngagementPreferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Profile) -> dict[str, Any]:
+def _redact_sensitive(value: Profile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_number" in value:
         out["account_number"] = "*** Sensitive Data Redacted ***"

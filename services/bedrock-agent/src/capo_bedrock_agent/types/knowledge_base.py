@@ -64,7 +64,7 @@ class KnowledgeBase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBase:
+def _deserialize_json(data: dict) -> KnowledgeBase:
     out: KnowledgeBase = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_bedrock_agent.types.knowledge_base_configuration
 
         out["knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_configuration.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_configuration._deserialize_json(
                 data["knowledgeBaseConfiguration"]
             )
         )
@@ -100,15 +100,17 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_bedrock_agent.types.storage_configuration
 
         out["storage_configuration"] = (
-            capo_bedrock_agent.types.storage_configuration.deserialize_json(
+            capo_bedrock_agent.types.storage_configuration._deserialize_json(
                 data["storageConfiguration"]
             )
         )
     if data.get("status") is not None:
         import capo_bedrock_agent.types.knowledge_base_status
 
-        out["status"] = capo_bedrock_agent.types.knowledge_base_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_bedrock_agent.types.knowledge_base_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -119,7 +121,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -129,7 +131,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -140,7 +142,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_bedrock_agent.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_bedrock_agent.types.failure_reasons.deserialize_json(
+            capo_bedrock_agent.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
@@ -148,7 +150,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_bedrock_agent.types.metadata_configurations
 
         out["metadata_configurations"] = (
-            capo_bedrock_agent.types.metadata_configurations.deserialize_json(
+            capo_bedrock_agent.types.metadata_configurations._deserialize_json(
                 data["metadataConfigurations"]
             )
         )
@@ -156,7 +158,7 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_bedrock_agent.types.user_context_mode_for_retrieval
 
         out["user_context_mode_for_retrieval"] = (
-            capo_bedrock_agent.types.user_context_mode_for_retrieval.deserialize_json(
+            capo_bedrock_agent.types.user_context_mode_for_retrieval._deserialize_json(
                 data["userContextModeForRetrieval"]
             )
         )
@@ -164,20 +166,20 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         import capo_bedrock_agent.types.trusted_identity_sources
 
         out["trusted_identity_sources"] = (
-            capo_bedrock_agent.types.trusted_identity_sources.deserialize_json(
+            capo_bedrock_agent.types.trusted_identity_sources._deserialize_json(
                 data["trustedIdentitySources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:
         import capo_bedrock_agent.types.knowledge_base_configuration
 
         out["knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_configuration.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_configuration._redact_sensitive(
                 value["knowledge_base_configuration"]
             )
         )
@@ -185,7 +187,7 @@ def redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
         import capo_bedrock_agent.types.storage_configuration
 
         out["storage_configuration"] = (
-            capo_bedrock_agent.types.storage_configuration.redact_sensitive(
+            capo_bedrock_agent.types.storage_configuration._redact_sensitive(
                 value["storage_configuration"]
             )
         )
@@ -193,7 +195,7 @@ def redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
         import capo_bedrock_agent.types.metadata_configurations
 
         out["metadata_configurations"] = (
-            capo_bedrock_agent.types.metadata_configurations.redact_sensitive(
+            capo_bedrock_agent.types.metadata_configurations._redact_sensitive(
                 value["metadata_configurations"]
             )
         )

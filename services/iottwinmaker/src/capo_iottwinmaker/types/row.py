@@ -14,12 +14,12 @@ class Row(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Row:
+def _deserialize_json(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("rowData") is not None:
         import capo_iottwinmaker.types.row_data
 
-        out["row_data"] = capo_iottwinmaker.types.row_data.deserialize_json(
+        out["row_data"] = capo_iottwinmaker.types.row_data._deserialize_json(
             data["rowData"]
         )
     return out

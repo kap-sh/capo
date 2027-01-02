@@ -14,13 +14,13 @@ class DataPrivacy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPrivacy) -> dict:
+def _serialize_json(value: DataPrivacy) -> dict:
     out: dict = {}
     out["childDirected"] = value.get("child_directed", False)
     return out
 
 
-def deserialize_json(data: dict) -> DataPrivacy:
+def _deserialize_json(data: dict) -> DataPrivacy:
     out: DataPrivacy = {}  # type: ignore[typeddict-item]
     if data.get("childDirected") is not None:
         out["child_directed"] = data["childDirected"]

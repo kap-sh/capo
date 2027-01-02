@@ -18,7 +18,7 @@ class OpenSearchServerlessFieldMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchServerlessFieldMapping) -> dict:
+def _serialize_json(value: OpenSearchServerlessFieldMapping) -> dict:
     out: dict = {}
     out["vectorField"] = value["vector_field"]
     out["textField"] = value["text_field"]
@@ -26,7 +26,7 @@ def serialize_json(value: OpenSearchServerlessFieldMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OpenSearchServerlessFieldMapping:
+def _deserialize_json(data: dict) -> OpenSearchServerlessFieldMapping:
     out: OpenSearchServerlessFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("vectorField") is not None:
         out["vector_field"] = data["vectorField"]

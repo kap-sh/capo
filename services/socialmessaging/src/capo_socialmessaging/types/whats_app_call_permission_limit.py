@@ -22,7 +22,7 @@ class WhatsAppCallPermissionLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WhatsAppCallPermissionLimit:
+def _deserialize_json(data: dict) -> WhatsAppCallPermissionLimit:
     out: WhatsAppCallPermissionLimit = {}  # type: ignore[typeddict-item]
     if data.get("timePeriod") is not None:
         out["time_period"] = data["timePeriod"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> WhatsAppCallPermissionLimit:
         import capo_socialmessaging.types._prelude.timestamp
 
         out["limit_expiration_time"] = (
-            capo_socialmessaging.types._prelude.timestamp.deserialize_json(
+            capo_socialmessaging.types._prelude.timestamp._deserialize_json(
                 data["limitExpirationTime"]
             )
         )

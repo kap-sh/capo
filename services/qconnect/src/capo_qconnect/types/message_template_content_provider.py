@@ -42,7 +42,7 @@ MessageTemplateContentProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateContentProvider) -> dict:
+def _serialize_json(value: MessageTemplateContentProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MessageTemplateContentProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: MessageTemplateContentProvider) -> dict:
         import capo_qconnect.types.email_message_template_content
 
         return {
-            "email": capo_qconnect.types.email_message_template_content.serialize_json(
+            "email": capo_qconnect.types.email_message_template_content._serialize_json(
                 value["email"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: MessageTemplateContentProvider) -> dict:
         import capo_qconnect.types.sms_message_template_content
 
         return {
-            "sms": capo_qconnect.types.sms_message_template_content.serialize_json(
+            "sms": capo_qconnect.types.sms_message_template_content._serialize_json(
                 value["sms"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: MessageTemplateContentProvider) -> dict:
         import capo_qconnect.types.whats_app_message_template_content
 
         return {
-            "whatsApp": capo_qconnect.types.whats_app_message_template_content.serialize_json(
+            "whatsApp": capo_qconnect.types.whats_app_message_template_content._serialize_json(
                 value["whatsApp"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: MessageTemplateContentProvider) -> dict:
         import capo_qconnect.types.push_message_template_content
 
         return {
-            "push": capo_qconnect.types.push_message_template_content.serialize_json(
+            "push": capo_qconnect.types.push_message_template_content._serialize_json(
                 value["push"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_json(value: MessageTemplateContentProvider) -> dict:
         raise SerializationError("MessageTemplateContentProvider: no variant present")
 
 
-def deserialize_json(data: dict) -> MessageTemplateContentProvider:
+def _deserialize_json(data: dict) -> MessageTemplateContentProvider:
     if data.get("email") is not None:
         import capo_qconnect.types.email_message_template_content
 
         return {
-            "email": capo_qconnect.types.email_message_template_content.deserialize_json(
+            "email": capo_qconnect.types.email_message_template_content._deserialize_json(
                 data["email"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> MessageTemplateContentProvider:
         import capo_qconnect.types.sms_message_template_content
 
         return {
-            "sms": capo_qconnect.types.sms_message_template_content.deserialize_json(
+            "sms": capo_qconnect.types.sms_message_template_content._deserialize_json(
                 data["sms"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> MessageTemplateContentProvider:
         import capo_qconnect.types.whats_app_message_template_content
 
         return {
-            "whatsApp": capo_qconnect.types.whats_app_message_template_content.deserialize_json(
+            "whatsApp": capo_qconnect.types.whats_app_message_template_content._deserialize_json(
                 data["whatsApp"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> MessageTemplateContentProvider:
         import capo_qconnect.types.push_message_template_content
 
         return {
-            "push": capo_qconnect.types.push_message_template_content.deserialize_json(
+            "push": capo_qconnect.types.push_message_template_content._deserialize_json(
                 data["push"]
             )
         }
@@ -127,27 +127,27 @@ def deserialize_json(data: dict) -> MessageTemplateContentProvider:
         )
 
 
-def redact_sensitive(value: MessageTemplateContentProvider) -> dict[str, Any]:
+def _redact_sensitive(value: MessageTemplateContentProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         import capo_qconnect.types.email_message_template_content
 
         out["email"] = (
-            capo_qconnect.types.email_message_template_content.redact_sensitive(
+            capo_qconnect.types.email_message_template_content._redact_sensitive(
                 value["email"]
             )
         )
     if "sms" in value:
         import capo_qconnect.types.sms_message_template_content
 
-        out["sms"] = capo_qconnect.types.sms_message_template_content.redact_sensitive(
+        out["sms"] = capo_qconnect.types.sms_message_template_content._redact_sensitive(
             value["sms"]
         )
     if "push" in value:
         import capo_qconnect.types.push_message_template_content
 
         out["push"] = (
-            capo_qconnect.types.push_message_template_content.redact_sensitive(
+            capo_qconnect.types.push_message_template_content._redact_sensitive(
                 value["push"]
             )
         )

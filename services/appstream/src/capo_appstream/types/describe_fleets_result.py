@@ -17,12 +17,12 @@ class DescribeFleetsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFleetsResult:
     out: DescribeFleetsResult = {}  # type: ignore[typeddict-item]
     if data.get("Fleets") is not None:
         import capo_appstream.types.fleet_list
 
-        out["fleets"] = capo_appstream.types.fleet_list.deserialize_aws_json_1_1(
+        out["fleets"] = capo_appstream.types.fleet_list._deserialize_aws_json_1_1(
             data["Fleets"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFleetsResult:
+def _deserialize_cbor(data: dict) -> DescribeFleetsResult:
     out: DescribeFleetsResult = {}  # type: ignore[typeddict-item]
     if data.get("Fleets") is not None:
         import capo_appstream.types.fleet_list
 
-        out["fleets"] = capo_appstream.types.fleet_list.deserialize_cbor(data["Fleets"])
+        out["fleets"] = capo_appstream.types.fleet_list._deserialize_cbor(
+            data["Fleets"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

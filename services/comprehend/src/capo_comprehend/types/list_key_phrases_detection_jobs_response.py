@@ -19,13 +19,13 @@ class ListKeyPhrasesDetectionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
     out: ListKeyPhrasesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyPhrasesDetectionJobPropertiesList") is not None:
         import capo_comprehend.types.key_phrases_detection_job_properties_list
 
         out["key_phrases_detection_job_properties_list"] = (
-            capo_comprehend.types.key_phrases_detection_job_properties_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.key_phrases_detection_job_properties_list._deserialize_aws_json_1_1(
                 data["KeyPhrasesDetectionJobPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
+def _deserialize_cbor(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
     out: ListKeyPhrasesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyPhrasesDetectionJobPropertiesList") is not None:
         import capo_comprehend.types.key_phrases_detection_job_properties_list
 
         out["key_phrases_detection_job_properties_list"] = (
-            capo_comprehend.types.key_phrases_detection_job_properties_list.deserialize_cbor(
+            capo_comprehend.types.key_phrases_detection_job_properties_list._deserialize_cbor(
                 data["KeyPhrasesDetectionJobPropertiesList"]
             )
         )

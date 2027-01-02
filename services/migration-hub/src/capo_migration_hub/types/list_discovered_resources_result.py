@@ -19,7 +19,7 @@ class ListDiscoveredResourcesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResult:
     out: ListDiscoveredResourcesResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResult:
         import capo_migration_hub.types.discovered_resource_list
 
         out["discovered_resource_list"] = (
-            capo_migration_hub.types.discovered_resource_list.deserialize_aws_json_1_1(
+            capo_migration_hub.types.discovered_resource_list._deserialize_aws_json_1_1(
                 data["DiscoveredResourceList"]
             )
         )

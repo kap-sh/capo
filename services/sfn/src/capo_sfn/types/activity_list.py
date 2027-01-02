@@ -9,12 +9,12 @@ ActivityList: TypeAlias = list["capo_sfn.types.activity_list_item.ActivityListIt
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ActivityList:
+def _deserialize_aws_json_1_0(data: list) -> ActivityList:
     import capo_sfn.types.activity_list_item
 
     out: ActivityList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sfn.types.activity_list_item.deserialize_aws_json_1_0(item))
+        out.append(capo_sfn.types.activity_list_item._deserialize_aws_json_1_0(item))
     return out

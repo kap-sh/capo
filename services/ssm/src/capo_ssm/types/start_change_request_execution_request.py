@@ -49,12 +49,12 @@ class StartChangeRequestExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartChangeRequestExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartChangeRequestExecutionRequest) -> dict:
     out: dict = {}
     if "scheduled_time" in value:
         import capo_ssm.types.date_time
 
-        out["ScheduledTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["ScheduledTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["scheduled_time"]
         )
     out["DocumentName"] = value["document_name"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: StartChangeRequestExecutionRequest) -> dict:
         import capo_ssm.types.automation_parameter_map
 
         out["Parameters"] = (
-            capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -76,15 +76,15 @@ def serialize_aws_json_1_1(value: StartChangeRequestExecutionRequest) -> dict:
         out["AutoApprove"] = value["auto_approve"]
     import capo_ssm.types.runbooks
 
-    out["Runbooks"] = capo_ssm.types.runbooks.serialize_aws_json_1_1(value["runbooks"])
+    out["Runbooks"] = capo_ssm.types.runbooks._serialize_aws_json_1_1(value["runbooks"])
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "scheduled_end_time" in value:
         import capo_ssm.types.date_time
 
-        out["ScheduledEndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["ScheduledEndTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["scheduled_end_time"]
         )
     if "change_details" in value:

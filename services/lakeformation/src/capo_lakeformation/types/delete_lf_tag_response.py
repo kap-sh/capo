@@ -8,6 +8,6 @@ class DeleteLFTagResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLFTagResponse:
+def _deserialize_json(data: dict) -> DeleteLFTagResponse:
     out: DeleteLFTagResponse = {}  # type: ignore[typeddict-item]
     return out

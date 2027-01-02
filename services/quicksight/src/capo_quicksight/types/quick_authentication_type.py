@@ -7,9 +7,9 @@ QuickAuthenticationType: TypeAlias = Literal["QUICK_MANAGED_PUBLIC_AUTH_CODE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickAuthenticationType) -> str:
+def _serialize_json(value: QuickAuthenticationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuickAuthenticationType:
+def _deserialize_json(data: str) -> QuickAuthenticationType:
     return cast(QuickAuthenticationType, data)

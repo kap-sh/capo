@@ -36,13 +36,13 @@ class Scope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Scope) -> dict:
+def _serialize_aws_json_1_1(value: Scope) -> dict:
     out: dict = {}
     if "compliance_resource_types" in value:
         import capo_config_service.types.compliance_resource_types
 
         out["ComplianceResourceTypes"] = (
-            capo_config_service.types.compliance_resource_types.serialize_aws_json_1_1(
+            capo_config_service.types.compliance_resource_types._serialize_aws_json_1_1(
                 value["compliance_resource_types"]
             )
         )
@@ -56,20 +56,20 @@ def serialize_aws_json_1_1(value: Scope) -> dict:
         import capo_config_service.types.service_principals
 
         out["ServicePrincipals"] = (
-            capo_config_service.types.service_principals.serialize_aws_json_1_1(
+            capo_config_service.types.service_principals._serialize_aws_json_1_1(
                 value["service_principals"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Scope:
+def _deserialize_aws_json_1_1(data: dict) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceResourceTypes") is not None:
         import capo_config_service.types.compliance_resource_types
 
         out["compliance_resource_types"] = (
-            capo_config_service.types.compliance_resource_types.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_resource_types._deserialize_aws_json_1_1(
                 data["ComplianceResourceTypes"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Scope:
         import capo_config_service.types.service_principals
 
         out["service_principals"] = (
-            capo_config_service.types.service_principals.deserialize_aws_json_1_1(
+            capo_config_service.types.service_principals._deserialize_aws_json_1_1(
                 data["ServicePrincipals"]
             )
         )

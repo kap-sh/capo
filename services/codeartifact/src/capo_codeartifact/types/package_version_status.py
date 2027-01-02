@@ -13,9 +13,9 @@ PackageVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionStatus) -> str:
+def _serialize_json(value: PackageVersionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageVersionStatus:
+def _deserialize_json(data: str) -> PackageVersionStatus:
     return cast(PackageVersionStatus, data)

@@ -19,12 +19,12 @@ DatasetArtifacts: TypeAlias = DatasetArtifactsMedicalCodingMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetArtifacts:
+def _deserialize_json(data: dict) -> DatasetArtifacts:
     if data.get("medicalCoding") is not None:
         import capo_connecthealth.types.medical_coding_dataset_artifacts
 
         return {
-            "medicalCoding": capo_connecthealth.types.medical_coding_dataset_artifacts.deserialize_json(
+            "medicalCoding": capo_connecthealth.types.medical_coding_dataset_artifacts._deserialize_json(
                 data["medicalCoding"]
             )
         }

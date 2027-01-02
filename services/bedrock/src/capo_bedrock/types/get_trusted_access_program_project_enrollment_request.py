@@ -17,6 +17,6 @@ class GetTrustedAccessProgramProjectEnrollmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrustedAccessProgramProjectEnrollmentRequest) -> dict:
+def _serialize_json(value: GetTrustedAccessProgramProjectEnrollmentRequest) -> dict:
     out: dict = {}
     return out

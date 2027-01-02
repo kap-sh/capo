@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_pipes.errors.internal_exception.InternalException.from_json(
+            raise capo_pipes.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_pipes.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_pipes.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_pipes.errors.validation_exception.ValidationException.from_json(
+            raise capo_pipes.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_pipes.types.tag_resource_request.serialize_json(input_), allow_nan=False
+        capo_pipes.types.tag_resource_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

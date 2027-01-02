@@ -17,13 +17,13 @@ class DescribeDataSourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourcesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDataSourcesOutput:
     out: DescribeDataSourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_machine_learning.types.data_sources
 
         out["results"] = (
-            capo_machine_learning.types.data_sources.deserialize_aws_json_1_1(
+            capo_machine_learning.types.data_sources._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )

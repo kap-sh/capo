@@ -30,7 +30,7 @@ class ProtectConfigurationRuleSetNumberOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProtectConfigurationRuleSetNumberOverride:
+def _deserialize_aws_json_1_0(data: dict) -> ProtectConfigurationRuleSetNumberOverride:
     out: ProtectConfigurationRuleSetNumberOverride = {}  # type: ignore[typeddict-item]
     if data.get("DestinationPhoneNumber") is not None:
         out["destination_phone_number"] = data["DestinationPhoneNumber"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProtectConfigurationRuleSetNumberOve
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProtectConfigurationRuleSetNumberOve
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["expiration_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ExpirationTimestamp"]
             )
         )

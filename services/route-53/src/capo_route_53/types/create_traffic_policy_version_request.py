@@ -24,7 +24,7 @@ class CreateTrafficPolicyVersionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateTrafficPolicyVersionRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

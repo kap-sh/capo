@@ -81,7 +81,7 @@ class ModelInvocationJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModelInvocationJobSummary:
+def _deserialize_json(data: dict) -> ModelInvocationJobSummary:
     out: ModelInvocationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -104,15 +104,17 @@ def deserialize_json(data: dict) -> ModelInvocationJobSummary:
     if data.get("status") is not None:
         import capo_bedrock.types.model_invocation_job_status
 
-        out["status"] = capo_bedrock.types.model_invocation_job_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_bedrock.types.model_invocation_job_status._deserialize_json(
+                data["status"]
+            )
         )
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("submitTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["submit_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["submit_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["submitTime"]
         )
     else:
@@ -124,18 +126,20 @@ def deserialize_json(data: dict) -> ModelInvocationJobSummary:
     if data.get("lastModifiedTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_modified_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastModifiedTime"]
         )
     if data.get("endTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["end_time"] = capo_bedrock.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_bedrock.types.timestamp._deserialize_json(
+            data["endTime"]
+        )
     if data.get("inputDataConfig") is not None:
         import capo_bedrock.types.model_invocation_job_input_data_config
 
         out["input_data_config"] = (
-            capo_bedrock.types.model_invocation_job_input_data_config.deserialize_json(
+            capo_bedrock.types.model_invocation_job_input_data_config._deserialize_json(
                 data["inputDataConfig"]
             )
         )
@@ -145,7 +149,7 @@ def deserialize_json(data: dict) -> ModelInvocationJobSummary:
         import capo_bedrock.types.model_invocation_job_output_data_config
 
         out["output_data_config"] = (
-            capo_bedrock.types.model_invocation_job_output_data_config.deserialize_json(
+            capo_bedrock.types.model_invocation_job_output_data_config._deserialize_json(
                 data["outputDataConfig"]
             )
         )
@@ -154,7 +158,7 @@ def deserialize_json(data: dict) -> ModelInvocationJobSummary:
     if data.get("vpcConfig") is not None:
         import capo_bedrock.types.vpc_config
 
-        out["vpc_config"] = capo_bedrock.types.vpc_config.deserialize_json(
+        out["vpc_config"] = capo_bedrock.types.vpc_config._deserialize_json(
             data["vpcConfig"]
         )
     if data.get("timeoutDurationInHours") is not None:
@@ -162,14 +166,14 @@ def deserialize_json(data: dict) -> ModelInvocationJobSummary:
     if data.get("jobExpirationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["job_expiration_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["job_expiration_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["jobExpirationTime"]
         )
     if data.get("modelInvocationType") is not None:
         import capo_bedrock.types.model_invocation_type
 
         out["model_invocation_type"] = (
-            capo_bedrock.types.model_invocation_type.deserialize_json(
+            capo_bedrock.types.model_invocation_type._deserialize_json(
                 data["modelInvocationType"]
             )
         )
@@ -184,7 +188,7 @@ def deserialize_json(data: dict) -> ModelInvocationJobSummary:
     return out
 
 
-def redact_sensitive(value: ModelInvocationJobSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ModelInvocationJobSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

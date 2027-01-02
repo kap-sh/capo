@@ -21,7 +21,7 @@ class MapFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapFilter) -> dict:
+def _serialize_json(value: MapFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -30,13 +30,15 @@ def serialize_json(value: MapFilter) -> dict:
     if "comparison" in value:
         import capo_securityhub.types.map_filter_comparison
 
-        out["Comparison"] = capo_securityhub.types.map_filter_comparison.serialize_json(
-            value["comparison"]
+        out["Comparison"] = (
+            capo_securityhub.types.map_filter_comparison._serialize_json(
+                value["comparison"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MapFilter:
+def _deserialize_json(data: dict) -> MapFilter:
     out: MapFilter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -46,7 +48,7 @@ def deserialize_json(data: dict) -> MapFilter:
         import capo_securityhub.types.map_filter_comparison
 
         out["comparison"] = (
-            capo_securityhub.types.map_filter_comparison.deserialize_json(
+            capo_securityhub.types.map_filter_comparison._deserialize_json(
                 data["Comparison"]
             )
         )

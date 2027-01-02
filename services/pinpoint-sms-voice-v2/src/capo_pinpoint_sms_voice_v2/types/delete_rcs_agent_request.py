@@ -14,7 +14,7 @@ class DeleteRcsAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRcsAgentRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRcsAgentRequest) -> dict:
     out: dict = {}
     out["RcsAgentId"] = value["rcs_agent_id"]
     return out

@@ -19,7 +19,7 @@ class AssociateResolverRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateResolverRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateResolverRuleRequest) -> dict:
     out: dict = {}
     out["ResolverRuleId"] = value["resolver_rule_id"]
     if "name" in value:

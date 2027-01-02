@@ -10,9 +10,9 @@ Av1SceneChangeDetect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1SceneChangeDetect) -> str:
+def _serialize_json(value: Av1SceneChangeDetect) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1SceneChangeDetect:
+def _deserialize_json(data: str) -> Av1SceneChangeDetect:
     return cast(Av1SceneChangeDetect, data)

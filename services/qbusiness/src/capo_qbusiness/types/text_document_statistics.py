@@ -21,7 +21,7 @@ class TextDocumentStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextDocumentStatistics:
+def _deserialize_json(data: dict) -> TextDocumentStatistics:
     out: TextDocumentStatistics = {}  # type: ignore[typeddict-item]
     if data.get("indexedTextBytes") is not None:
         out["indexed_text_bytes"] = data["indexedTextBytes"]

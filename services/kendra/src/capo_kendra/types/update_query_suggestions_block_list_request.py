@@ -31,7 +31,7 @@ class UpdateQuerySuggestionsBlockListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateQuerySuggestionsBlockListRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateQuerySuggestionsBlockListRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["Id"] = value["id"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: UpdateQuerySuggestionsBlockListRequest) -> dic
     if "source_s3_path" in value:
         import capo_kendra.types.s3_path
 
-        out["SourceS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+        out["SourceS3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
             value["source_s3_path"]
         )
     if "role_arn" in value:

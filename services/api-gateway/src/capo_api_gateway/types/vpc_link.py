@@ -31,7 +31,7 @@ class VpcLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcLink:
+def _deserialize_json(data: dict) -> VpcLink:
     out: VpcLink = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> VpcLink:
     if data.get("targetArns") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["target_arns"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["target_arns"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["targetArns"]
         )
     if data.get("status") is not None:
         import capo_api_gateway.types.vpc_link_status
 
-        out["status"] = capo_api_gateway.types.vpc_link_status.deserialize_json(
+        out["status"] = capo_api_gateway.types.vpc_link_status._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> VpcLink:
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     return out

@@ -18,19 +18,19 @@ class SentimentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SentimentResponse:
+def _deserialize_json(data: dict) -> SentimentResponse:
     out: SentimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("sentiment") is not None:
         import capo_lex_runtime_v2.types.sentiment_type
 
-        out["sentiment"] = capo_lex_runtime_v2.types.sentiment_type.deserialize_json(
+        out["sentiment"] = capo_lex_runtime_v2.types.sentiment_type._deserialize_json(
             data["sentiment"]
         )
     if data.get("sentimentScore") is not None:
         import capo_lex_runtime_v2.types.sentiment_score
 
         out["sentiment_score"] = (
-            capo_lex_runtime_v2.types.sentiment_score.deserialize_json(
+            capo_lex_runtime_v2.types.sentiment_score._deserialize_json(
                 data["sentimentScore"]
             )
         )

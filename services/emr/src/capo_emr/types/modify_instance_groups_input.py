@@ -19,7 +19,7 @@ class ModifyInstanceGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyInstanceGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: ModifyInstanceGroupsInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ModifyInstanceGroupsInput) -> dict:
         import capo_emr.types.instance_group_modify_config_list
 
         out["InstanceGroups"] = (
-            capo_emr.types.instance_group_modify_config_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_group_modify_config_list._serialize_aws_json_1_1(
                 value["instance_groups"]
             )
         )

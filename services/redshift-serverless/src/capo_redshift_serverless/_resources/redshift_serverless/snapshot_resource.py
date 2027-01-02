@@ -105,7 +105,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_redshift_serverless.types.create_snapshot_request.CreateSnapshotRequest = {
@@ -168,7 +168,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.create_snapshot_copy_configuration_request.CreateSnapshotCopyConfigurationRequest = {
@@ -223,7 +223,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_redshift_serverless.types.delete_snapshot_request.DeleteSnapshotRequest = {
@@ -272,7 +272,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.delete_snapshot_copy_configuration_request.DeleteSnapshotCopyConfigurationRequest = {
@@ -323,7 +323,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSnapshot")
         )
         input_: capo_redshift_serverless.types.get_snapshot_request.GetSnapshotRequest = {}
@@ -373,7 +373,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableRestoreStatus")
         )
         input_: capo_redshift_serverless.types.get_table_restore_status_request.GetTableRestoreStatusRequest = {
@@ -430,7 +430,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSnapshotCopyConfigurations")
         )
         input_: capo_redshift_serverless.types.list_snapshot_copy_configurations_request.ListSnapshotCopyConfigurationsRequest = {}
@@ -493,7 +493,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSnapshots")
         )
         input_: capo_redshift_serverless.types.list_snapshots_request.ListSnapshotsRequest = {}
@@ -560,7 +560,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTableRestoreStatus")
         )
         input_: capo_redshift_serverless.types.list_table_restore_status_request.ListTableRestoreStatusRequest = {}
@@ -636,11 +636,11 @@ class SnapshotResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.restore_from_snapshot_response
 
-            return capo_redshift_serverless.types.restore_from_snapshot_response.redact_sensitive(
+            return capo_redshift_serverless.types.restore_from_snapshot_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RestoreFromSnapshot", redact_output=_redact_output),
         )
@@ -722,7 +722,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreTableFromSnapshot")
         )
         input_: capo_redshift_serverless.types.restore_table_from_snapshot_request.RestoreTableFromSnapshotRequest = {
@@ -789,7 +789,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSnapshot")
         )
         input_: capo_redshift_serverless.types.update_snapshot_request.UpdateSnapshotRequest = {
@@ -842,7 +842,7 @@ class SnapshotResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.update_snapshot_copy_configuration_request.UpdateSnapshotCopyConfigurationRequest = {
@@ -908,7 +908,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_redshift_serverless.types.create_snapshot_request.CreateSnapshotRequest = {
@@ -972,7 +972,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.create_snapshot_copy_configuration_request.CreateSnapshotCopyConfigurationRequest = {
@@ -1028,7 +1028,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_redshift_serverless.types.delete_snapshot_request.DeleteSnapshotRequest = {
@@ -1078,7 +1078,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.delete_snapshot_copy_configuration_request.DeleteSnapshotCopyConfigurationRequest = {
@@ -1130,7 +1130,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSnapshot")
         )
         input_: capo_redshift_serverless.types.get_snapshot_request.GetSnapshotRequest = {}
@@ -1181,7 +1181,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableRestoreStatus")
         )
         input_: capo_redshift_serverless.types.get_table_restore_status_request.GetTableRestoreStatusRequest = {
@@ -1239,7 +1239,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSnapshotCopyConfigurations")
         )
         input_: capo_redshift_serverless.types.list_snapshot_copy_configurations_request.ListSnapshotCopyConfigurationsRequest = {}
@@ -1303,7 +1303,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSnapshots")
         )
         input_: capo_redshift_serverless.types.list_snapshots_request.ListSnapshotsRequest = {}
@@ -1371,7 +1371,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTableRestoreStatus")
         )
         input_: capo_redshift_serverless.types.list_table_restore_status_request.ListTableRestoreStatusRequest = {}
@@ -1448,11 +1448,11 @@ class AsyncSnapshotResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.restore_from_snapshot_response
 
-            return capo_redshift_serverless.types.restore_from_snapshot_response.redact_sensitive(
+            return capo_redshift_serverless.types.restore_from_snapshot_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RestoreFromSnapshot", redact_output=_redact_output),
         )
@@ -1535,7 +1535,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreTableFromSnapshot")
         )
         input_: capo_redshift_serverless.types.restore_table_from_snapshot_request.RestoreTableFromSnapshotRequest = {
@@ -1603,7 +1603,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSnapshot")
         )
         input_: capo_redshift_serverless.types.update_snapshot_request.UpdateSnapshotRequest = {
@@ -1657,7 +1657,7 @@ class AsyncSnapshotResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSnapshotCopyConfiguration")
         )
         input_: capo_redshift_serverless.types.update_snapshot_copy_configuration_request.UpdateSnapshotCopyConfigurationRequest = {

@@ -33,7 +33,7 @@ class SpotMarketOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpotMarketOptions) -> dict:
+def _serialize_aws_json_1_0(value: SpotMarketOptions) -> dict:
     out: dict = {}
     if "block_duration_minutes" in value:
         out["BlockDurationMinutes"] = value["block_duration_minutes"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: SpotMarketOptions) -> dict:
         import capo_workspaces_instances.types.instance_interruption_behavior_enum
 
         out["InstanceInterruptionBehavior"] = (
-            capo_workspaces_instances.types.instance_interruption_behavior_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_interruption_behavior_enum._serialize_aws_json_1_0(
                 value["instance_interruption_behavior"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: SpotMarketOptions) -> dict:
         import capo_workspaces_instances.types.spot_instance_type_enum
 
         out["SpotInstanceType"] = (
-            capo_workspaces_instances.types.spot_instance_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.spot_instance_type_enum._serialize_aws_json_1_0(
                 value["spot_instance_type"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: SpotMarketOptions) -> dict:
         import capo_workspaces_instances.types._prelude.timestamp
 
         out["ValidUntilUtc"] = (
-            capo_workspaces_instances.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_workspaces_instances.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["valid_until_utc"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: SpotMarketOptions) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpotMarketOptions) -> dict:
+def _serialize_cbor(value: SpotMarketOptions) -> dict:
     out: dict = {}
     if "block_duration_minutes" in value:
         out["BlockDurationMinutes"] = value["block_duration_minutes"]
@@ -75,7 +75,7 @@ def serialize_cbor(value: SpotMarketOptions) -> dict:
         import capo_workspaces_instances.types.instance_interruption_behavior_enum
 
         out["InstanceInterruptionBehavior"] = (
-            capo_workspaces_instances.types.instance_interruption_behavior_enum.serialize_cbor(
+            capo_workspaces_instances.types.instance_interruption_behavior_enum._serialize_cbor(
                 value["instance_interruption_behavior"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_cbor(value: SpotMarketOptions) -> dict:
         import capo_workspaces_instances.types.spot_instance_type_enum
 
         out["SpotInstanceType"] = (
-            capo_workspaces_instances.types.spot_instance_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.spot_instance_type_enum._serialize_cbor(
                 value["spot_instance_type"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_cbor(value: SpotMarketOptions) -> dict:
         import capo_workspaces_instances.types._prelude.timestamp
 
         out["ValidUntilUtc"] = (
-            capo_workspaces_instances.types._prelude.timestamp.serialize_cbor(
+            capo_workspaces_instances.types._prelude.timestamp._serialize_cbor(
                 value["valid_until_utc"]
             )
         )

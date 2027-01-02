@@ -19,21 +19,21 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKeyId"] = value["kms_key_id"]
     if "kms_encryption_context" in value:
         import capo_textract.types.kms_encryption_context
 
         out["KmsEncryptionContext"] = (
-            capo_textract.types.kms_encryption_context.serialize_aws_json_1_1(
+            capo_textract.types.kms_encryption_context._serialize_aws_json_1_1(
                 value["kms_encryption_context"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
         import capo_textract.types.kms_encryption_context
 
         out["kms_encryption_context"] = (
-            capo_textract.types.kms_encryption_context.deserialize_aws_json_1_1(
+            capo_textract.types.kms_encryption_context._deserialize_aws_json_1_1(
                 data["KmsEncryptionContext"]
             )
         )
@@ -51,21 +51,21 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionConfiguration) -> dict:
+def _serialize_cbor(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKeyId"] = value["kms_key_id"]
     if "kms_encryption_context" in value:
         import capo_textract.types.kms_encryption_context
 
         out["KmsEncryptionContext"] = (
-            capo_textract.types.kms_encryption_context.serialize_cbor(
+            capo_textract.types.kms_encryption_context._serialize_cbor(
                 value["kms_encryption_context"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionConfiguration:
+def _deserialize_cbor(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> EncryptionConfiguration:
         import capo_textract.types.kms_encryption_context
 
         out["kms_encryption_context"] = (
-            capo_textract.types.kms_encryption_context.deserialize_cbor(
+            capo_textract.types.kms_encryption_context._deserialize_cbor(
                 data["KmsEncryptionContext"]
             )
         )

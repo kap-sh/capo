@@ -14,7 +14,7 @@ class AwsOrganizationAdminApprover(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsOrganizationAdminApprover:
+def _deserialize_aws_json_1_0(data: dict) -> AwsOrganizationAdminApprover:
     out: AwsOrganizationAdminApprover = {}  # type: ignore[typeddict-item]
     if data.get("organizationId") is not None:
         out["organization_id"] = data["organizationId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOrganizationAdminApprover:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AwsOrganizationAdminApprover:
+def _deserialize_cbor(data: dict) -> AwsOrganizationAdminApprover:
     out: AwsOrganizationAdminApprover = {}  # type: ignore[typeddict-item]
     if data.get("organizationId") is not None:
         out["organization_id"] = data["organizationId"]

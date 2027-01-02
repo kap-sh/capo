@@ -16,10 +16,10 @@ class FilterAttribute(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterAttribute) -> dict:
+def _serialize_cbor(value: FilterAttribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_context.types.filter_value
 
-    out["value"] = capo_context.types.filter_value.serialize_cbor(value["value"])
+    out["value"] = capo_context.types.filter_value._serialize_cbor(value["value"])
     return out

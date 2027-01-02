@@ -25,7 +25,7 @@ class InferenceComponentRuntimeConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentRuntimeConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentRuntimeConfigSummary:
     out: InferenceComponentRuntimeConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("DesiredCopyCount") is not None:
         out["desired_copy_count"] = data["DesiredCopyCount"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentRuntimeConfigSumma
         import capo_sagemaker.types.inference_component_placement_status_list
 
         out["placement_status"] = (
-            capo_sagemaker.types.inference_component_placement_status_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_placement_status_list._deserialize_aws_json_1_1(
                 data["PlacementStatus"]
             )
         )

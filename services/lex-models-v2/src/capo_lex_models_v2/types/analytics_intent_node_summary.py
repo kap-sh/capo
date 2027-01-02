@@ -32,7 +32,7 @@ class AnalyticsIntentNodeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsIntentNodeSummary:
+def _deserialize_json(data: dict) -> AnalyticsIntentNodeSummary:
     out: AnalyticsIntentNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AnalyticsIntentNodeSummary:
         import capo_lex_models_v2.types.analytics_node_type
 
         out["node_type"] = (
-            capo_lex_models_v2.types.analytics_node_type.deserialize_json(
+            capo_lex_models_v2.types.analytics_node_type._deserialize_json(
                 data["nodeType"]
             )
         )

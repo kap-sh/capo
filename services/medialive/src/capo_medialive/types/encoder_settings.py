@@ -72,41 +72,41 @@ class EncoderSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncoderSettings) -> dict:
+def _serialize_json(value: EncoderSettings) -> dict:
     out: dict = {}
     if "audio_descriptions" in value:
         import capo_medialive.types.__list_of_audio_description
 
         out["audioDescriptions"] = (
-            capo_medialive.types.__list_of_audio_description.serialize_json(
+            capo_medialive.types.__list_of_audio_description._serialize_json(
                 value["audio_descriptions"]
             )
         )
     if "avail_blanking" in value:
         import capo_medialive.types.avail_blanking
 
-        out["availBlanking"] = capo_medialive.types.avail_blanking.serialize_json(
+        out["availBlanking"] = capo_medialive.types.avail_blanking._serialize_json(
             value["avail_blanking"]
         )
     if "avail_configuration" in value:
         import capo_medialive.types.avail_configuration
 
         out["availConfiguration"] = (
-            capo_medialive.types.avail_configuration.serialize_json(
+            capo_medialive.types.avail_configuration._serialize_json(
                 value["avail_configuration"]
             )
         )
     if "blackout_slate" in value:
         import capo_medialive.types.blackout_slate
 
-        out["blackoutSlate"] = capo_medialive.types.blackout_slate.serialize_json(
+        out["blackoutSlate"] = capo_medialive.types.blackout_slate._serialize_json(
             value["blackout_slate"]
         )
     if "caption_descriptions" in value:
         import capo_medialive.types.__list_of_caption_description
 
         out["captionDescriptions"] = (
-            capo_medialive.types.__list_of_caption_description.serialize_json(
+            capo_medialive.types.__list_of_caption_description._serialize_json(
                 value["caption_descriptions"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.feature_activations
 
         out["featureActivations"] = (
-            capo_medialive.types.feature_activations.serialize_json(
+            capo_medialive.types.feature_activations._serialize_json(
                 value["feature_activations"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.global_configuration
 
         out["globalConfiguration"] = (
-            capo_medialive.types.global_configuration.serialize_json(
+            capo_medialive.types.global_configuration._serialize_json(
                 value["global_configuration"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.motion_graphics_configuration
 
         out["motionGraphicsConfiguration"] = (
-            capo_medialive.types.motion_graphics_configuration.serialize_json(
+            capo_medialive.types.motion_graphics_configuration._serialize_json(
                 value["motion_graphics_configuration"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.nielsen_configuration
 
         out["nielsenConfiguration"] = (
-            capo_medialive.types.nielsen_configuration.serialize_json(
+            capo_medialive.types.nielsen_configuration._serialize_json(
                 value["nielsen_configuration"]
             )
         )
@@ -146,21 +146,21 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.__list_of_output_group
 
         out["outputGroups"] = (
-            capo_medialive.types.__list_of_output_group.serialize_json(
+            capo_medialive.types.__list_of_output_group._serialize_json(
                 value["output_groups"]
             )
         )
     if "timecode_config" in value:
         import capo_medialive.types.timecode_config
 
-        out["timecodeConfig"] = capo_medialive.types.timecode_config.serialize_json(
+        out["timecodeConfig"] = capo_medialive.types.timecode_config._serialize_json(
             value["timecode_config"]
         )
     if "video_descriptions" in value:
         import capo_medialive.types.__list_of_video_description
 
         out["videoDescriptions"] = (
-            capo_medialive.types.__list_of_video_description.serialize_json(
+            capo_medialive.types.__list_of_video_description._serialize_json(
                 value["video_descriptions"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.thumbnail_configuration
 
         out["thumbnailConfiguration"] = (
-            capo_medialive.types.thumbnail_configuration.serialize_json(
+            capo_medialive.types.thumbnail_configuration._serialize_json(
                 value["thumbnail_configuration"]
             )
         )
@@ -176,48 +176,48 @@ def serialize_json(value: EncoderSettings) -> dict:
         import capo_medialive.types.color_correction_settings
 
         out["colorCorrectionSettings"] = (
-            capo_medialive.types.color_correction_settings.serialize_json(
+            capo_medialive.types.color_correction_settings._serialize_json(
                 value["color_correction_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EncoderSettings:
+def _deserialize_json(data: dict) -> EncoderSettings:
     out: EncoderSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioDescriptions") is not None:
         import capo_medialive.types.__list_of_audio_description
 
         out["audio_descriptions"] = (
-            capo_medialive.types.__list_of_audio_description.deserialize_json(
+            capo_medialive.types.__list_of_audio_description._deserialize_json(
                 data["audioDescriptions"]
             )
         )
     if data.get("availBlanking") is not None:
         import capo_medialive.types.avail_blanking
 
-        out["avail_blanking"] = capo_medialive.types.avail_blanking.deserialize_json(
+        out["avail_blanking"] = capo_medialive.types.avail_blanking._deserialize_json(
             data["availBlanking"]
         )
     if data.get("availConfiguration") is not None:
         import capo_medialive.types.avail_configuration
 
         out["avail_configuration"] = (
-            capo_medialive.types.avail_configuration.deserialize_json(
+            capo_medialive.types.avail_configuration._deserialize_json(
                 data["availConfiguration"]
             )
         )
     if data.get("blackoutSlate") is not None:
         import capo_medialive.types.blackout_slate
 
-        out["blackout_slate"] = capo_medialive.types.blackout_slate.deserialize_json(
+        out["blackout_slate"] = capo_medialive.types.blackout_slate._deserialize_json(
             data["blackoutSlate"]
         )
     if data.get("captionDescriptions") is not None:
         import capo_medialive.types.__list_of_caption_description
 
         out["caption_descriptions"] = (
-            capo_medialive.types.__list_of_caption_description.deserialize_json(
+            capo_medialive.types.__list_of_caption_description._deserialize_json(
                 data["captionDescriptions"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.feature_activations
 
         out["feature_activations"] = (
-            capo_medialive.types.feature_activations.deserialize_json(
+            capo_medialive.types.feature_activations._deserialize_json(
                 data["featureActivations"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.global_configuration
 
         out["global_configuration"] = (
-            capo_medialive.types.global_configuration.deserialize_json(
+            capo_medialive.types.global_configuration._deserialize_json(
                 data["globalConfiguration"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.motion_graphics_configuration
 
         out["motion_graphics_configuration"] = (
-            capo_medialive.types.motion_graphics_configuration.deserialize_json(
+            capo_medialive.types.motion_graphics_configuration._deserialize_json(
                 data["motionGraphicsConfiguration"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.nielsen_configuration
 
         out["nielsen_configuration"] = (
-            capo_medialive.types.nielsen_configuration.deserialize_json(
+            capo_medialive.types.nielsen_configuration._deserialize_json(
                 data["nielsenConfiguration"]
             )
         )
@@ -257,21 +257,21 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.__list_of_output_group
 
         out["output_groups"] = (
-            capo_medialive.types.__list_of_output_group.deserialize_json(
+            capo_medialive.types.__list_of_output_group._deserialize_json(
                 data["outputGroups"]
             )
         )
     if data.get("timecodeConfig") is not None:
         import capo_medialive.types.timecode_config
 
-        out["timecode_config"] = capo_medialive.types.timecode_config.deserialize_json(
+        out["timecode_config"] = capo_medialive.types.timecode_config._deserialize_json(
             data["timecodeConfig"]
         )
     if data.get("videoDescriptions") is not None:
         import capo_medialive.types.__list_of_video_description
 
         out["video_descriptions"] = (
-            capo_medialive.types.__list_of_video_description.deserialize_json(
+            capo_medialive.types.__list_of_video_description._deserialize_json(
                 data["videoDescriptions"]
             )
         )
@@ -279,7 +279,7 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.thumbnail_configuration
 
         out["thumbnail_configuration"] = (
-            capo_medialive.types.thumbnail_configuration.deserialize_json(
+            capo_medialive.types.thumbnail_configuration._deserialize_json(
                 data["thumbnailConfiguration"]
             )
         )
@@ -287,7 +287,7 @@ def deserialize_json(data: dict) -> EncoderSettings:
         import capo_medialive.types.color_correction_settings
 
         out["color_correction_settings"] = (
-            capo_medialive.types.color_correction_settings.deserialize_json(
+            capo_medialive.types.color_correction_settings._deserialize_json(
                 data["colorCorrectionSettings"]
             )
         )

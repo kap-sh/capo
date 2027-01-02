@@ -14,13 +14,13 @@ class DemodulationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DemodulationConfig) -> dict:
+def _serialize_json(value: DemodulationConfig) -> dict:
     out: dict = {}
     out["unvalidatedJSON"] = value["unvalidated_json"]
     return out
 
 
-def deserialize_json(data: dict) -> DemodulationConfig:
+def _deserialize_json(data: dict) -> DemodulationConfig:
     out: DemodulationConfig = {}  # type: ignore[typeddict-item]
     if data.get("unvalidatedJSON") is not None:
         out["unvalidated_json"] = data["unvalidatedJSON"]

@@ -10,5 +10,5 @@ ZipClassificationCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ZipClassificationCode:
+def _deserialize_json(data: str) -> ZipClassificationCode:
     return cast(ZipClassificationCode, data)

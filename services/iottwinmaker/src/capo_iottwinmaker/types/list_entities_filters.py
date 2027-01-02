@@ -11,10 +11,10 @@ ListEntitiesFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitiesFilters) -> list:
+def _serialize_json(value: ListEntitiesFilters) -> list:
     import capo_iottwinmaker.types.list_entities_filter
 
     out: list = []
     for item in value:
-        out.append(capo_iottwinmaker.types.list_entities_filter.serialize_json(item))
+        out.append(capo_iottwinmaker.types.list_entities_filter._serialize_json(item))
     return out

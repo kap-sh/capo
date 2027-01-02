@@ -11,17 +11,17 @@ CachePolicyType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: CachePolicyType) -> str:
+def _to_xml_text(value: CachePolicyType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> CachePolicyType:
+def _from_xml_text(text: str) -> CachePolicyType:
     return cast(CachePolicyType, text)
 
 
-def serialize_xml(value: CachePolicyType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: CachePolicyType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> CachePolicyType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> CachePolicyType:
+    return _from_xml_text(el.text or "")

@@ -17,7 +17,7 @@ class BigQueryParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BigQueryParameters) -> dict:
+def _serialize_json(value: BigQueryParameters) -> dict:
     out: dict = {}
     out["ProjectId"] = value["project_id"]
     if "data_set_region" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: BigQueryParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BigQueryParameters:
+def _deserialize_json(data: dict) -> BigQueryParameters:
     out: BigQueryParameters = {}  # type: ignore[typeddict-item]
     if data.get("ProjectId") is not None:
         out["project_id"] = data["ProjectId"]

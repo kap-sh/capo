@@ -17,6 +17,6 @@ class DisassociateConnectPeerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateConnectPeerRequest) -> dict:
+def _serialize_json(value: DisassociateConnectPeerRequest) -> dict:
     out: dict = {}
     return out

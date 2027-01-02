@@ -24,7 +24,7 @@ class PutEmailIdentityMailFromAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEmailIdentityMailFromAttributesRequest) -> dict:
+def _serialize_json(value: PutEmailIdentityMailFromAttributesRequest) -> dict:
     out: dict = {}
     if "mail_from_domain" in value:
         out["MailFromDomain"] = value["mail_from_domain"]
@@ -32,7 +32,7 @@ def serialize_json(value: PutEmailIdentityMailFromAttributesRequest) -> dict:
         import capo_sesv2.types.behavior_on_mx_failure
 
         out["BehaviorOnMxFailure"] = (
-            capo_sesv2.types.behavior_on_mx_failure.serialize_json(
+            capo_sesv2.types.behavior_on_mx_failure._serialize_json(
                 value["behavior_on_mx_failure"]
             )
         )

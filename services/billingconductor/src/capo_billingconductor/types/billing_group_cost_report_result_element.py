@@ -36,7 +36,7 @@ class BillingGroupCostReportResultElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BillingGroupCostReportResultElement:
+def _deserialize_json(data: dict) -> BillingGroupCostReportResultElement:
     out: BillingGroupCostReportResultElement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> BillingGroupCostReportResultElement:
         import capo_billingconductor.types.attributes_list
 
         out["attributes"] = (
-            capo_billingconductor.types.attributes_list.deserialize_json(
+            capo_billingconductor.types.attributes_list._deserialize_json(
                 data["Attributes"]
             )
         )

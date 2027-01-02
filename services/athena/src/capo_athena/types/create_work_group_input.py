@@ -27,14 +27,14 @@ class CreateWorkGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkGroupInput) -> dict:
+def _serialize_json(value: CreateWorkGroupInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "configuration" in value:
         import capo_athena.types.work_group_configuration
 
         out["Configuration"] = (
-            capo_athena.types.work_group_configuration.serialize_json(
+            capo_athena.types.work_group_configuration._serialize_json(
                 value["configuration"]
             )
         )
@@ -43,5 +43,5 @@ def serialize_json(value: CreateWorkGroupInput) -> dict:
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list._serialize_json(value["tags"])
     return out

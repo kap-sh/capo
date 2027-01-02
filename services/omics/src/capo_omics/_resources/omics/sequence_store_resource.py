@@ -172,7 +172,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSequenceStore")
         )
         input_: capo_omics.types.create_sequence_store_request.CreateSequenceStoreRequest = {
@@ -239,7 +239,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSequenceStore")
         )
         input_: capo_omics.types.get_sequence_store_request.GetSequenceStoreRequest = {
@@ -310,7 +310,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSequenceStore")
         )
         input_: capo_omics.types.update_sequence_store_request.UpdateSequenceStoreRequest = {
@@ -374,7 +374,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSequenceStore")
         )
         input_: capo_omics.types.delete_sequence_store_request.DeleteSequenceStoreRequest = {
@@ -429,7 +429,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSequenceStores")
         )
         input_: capo_omics.types.list_sequence_stores_request.ListSequenceStoresRequest = {}
@@ -487,7 +487,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AbortMultipartReadSetUpload")
         )
         input_: capo_omics.types.abort_multipart_read_set_upload_request.AbortMultipartReadSetUploadRequest = {
@@ -544,7 +544,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CompleteMultipartReadSetUpload")
         )
         input_: capo_omics.types.complete_multipart_read_set_upload_request.CompleteMultipartReadSetUploadRequest = {
@@ -620,7 +620,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMultipartReadSetUpload")
         )
         input_: capo_omics.types.create_multipart_read_set_upload_request.CreateMultipartReadSetUploadRequest = {
@@ -686,7 +686,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReadSetActivationJob")
         )
         input_: capo_omics.types.get_read_set_activation_job_request.GetReadSetActivationJobRequest = {
@@ -741,7 +741,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReadSetExportJob")
         )
         input_: capo_omics.types.get_read_set_export_job_request.GetReadSetExportJobRequest = {
@@ -796,7 +796,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReadSetImportJob")
         )
         input_: capo_omics.types.get_read_set_import_job_request.GetReadSetImportJobRequest = {
@@ -853,7 +853,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMultipartReadSetUploads")
         )
         input_: capo_omics.types.list_multipart_read_set_uploads_request.ListMultipartReadSetUploadsRequest = {
@@ -915,7 +915,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetActivationJobs")
         )
         input_: capo_omics.types.list_read_set_activation_jobs_request.ListReadSetActivationJobsRequest = {
@@ -979,7 +979,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetExportJobs")
         )
         input_: capo_omics.types.list_read_set_export_jobs_request.ListReadSetExportJobsRequest = {
@@ -1043,7 +1043,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetImportJobs")
         )
         input_: capo_omics.types.list_read_set_import_jobs_request.ListReadSetImportJobsRequest = {
@@ -1113,7 +1113,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetUploadParts")
         )
         input_: capo_omics.types.list_read_set_upload_parts_request.ListReadSetUploadPartsRequest = {
@@ -1176,7 +1176,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReadSetActivationJob")
         )
         input_: capo_omics.types.start_read_set_activation_job_request.StartReadSetActivationJobRequest = {
@@ -1238,7 +1238,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReadSetExportJob")
         )
         input_: capo_omics.types.start_read_set_export_job_request.StartReadSetExportJobRequest = {
@@ -1300,7 +1300,7 @@ class SequenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReadSetImportJob")
         )
         input_: capo_omics.types.start_read_set_import_job_request.StartReadSetImportJobRequest = {
@@ -1369,11 +1369,11 @@ class SequenceStoreResource:
         ) -> dict[str, Any]:
             import capo_omics.types.upload_read_set_part_request
 
-            return capo_omics.types.upload_read_set_part_request.redact_sensitive(
+            return capo_omics.types.upload_read_set_part_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UploadReadSetPart", redact_input=_redact_input),
         )
@@ -1461,7 +1461,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSequenceStore")
         )
         input_: capo_omics.types.create_sequence_store_request.CreateSequenceStoreRequest = {
@@ -1529,7 +1529,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSequenceStore")
         )
         input_: capo_omics.types.get_sequence_store_request.GetSequenceStoreRequest = {
@@ -1601,7 +1601,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSequenceStore")
         )
         input_: capo_omics.types.update_sequence_store_request.UpdateSequenceStoreRequest = {
@@ -1666,7 +1666,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSequenceStore")
         )
         input_: capo_omics.types.delete_sequence_store_request.DeleteSequenceStoreRequest = {
@@ -1722,7 +1722,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSequenceStores")
         )
         input_: capo_omics.types.list_sequence_stores_request.ListSequenceStoresRequest = {}
@@ -1781,7 +1781,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AbortMultipartReadSetUpload")
         )
         input_: capo_omics.types.abort_multipart_read_set_upload_request.AbortMultipartReadSetUploadRequest = {
@@ -1839,7 +1839,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CompleteMultipartReadSetUpload")
         )
         input_: capo_omics.types.complete_multipart_read_set_upload_request.CompleteMultipartReadSetUploadRequest = {
@@ -1916,7 +1916,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMultipartReadSetUpload")
         )
         input_: capo_omics.types.create_multipart_read_set_upload_request.CreateMultipartReadSetUploadRequest = {
@@ -1983,7 +1983,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReadSetActivationJob")
         )
         input_: capo_omics.types.get_read_set_activation_job_request.GetReadSetActivationJobRequest = {
@@ -2039,7 +2039,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReadSetExportJob")
         )
         input_: capo_omics.types.get_read_set_export_job_request.GetReadSetExportJobRequest = {
@@ -2095,7 +2095,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReadSetImportJob")
         )
         input_: capo_omics.types.get_read_set_import_job_request.GetReadSetImportJobRequest = {
@@ -2153,7 +2153,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMultipartReadSetUploads")
         )
         input_: capo_omics.types.list_multipart_read_set_uploads_request.ListMultipartReadSetUploadsRequest = {
@@ -2216,7 +2216,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetActivationJobs")
         )
         input_: capo_omics.types.list_read_set_activation_jobs_request.ListReadSetActivationJobsRequest = {
@@ -2281,7 +2281,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetExportJobs")
         )
         input_: capo_omics.types.list_read_set_export_jobs_request.ListReadSetExportJobsRequest = {
@@ -2346,7 +2346,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetImportJobs")
         )
         input_: capo_omics.types.list_read_set_import_jobs_request.ListReadSetImportJobsRequest = {
@@ -2417,7 +2417,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReadSetUploadParts")
         )
         input_: capo_omics.types.list_read_set_upload_parts_request.ListReadSetUploadPartsRequest = {
@@ -2481,7 +2481,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReadSetActivationJob")
         )
         input_: capo_omics.types.start_read_set_activation_job_request.StartReadSetActivationJobRequest = {
@@ -2544,7 +2544,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReadSetExportJob")
         )
         input_: capo_omics.types.start_read_set_export_job_request.StartReadSetExportJobRequest = {
@@ -2607,7 +2607,7 @@ class AsyncSequenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReadSetImportJob")
         )
         input_: capo_omics.types.start_read_set_import_job_request.StartReadSetImportJobRequest = {
@@ -2677,11 +2677,11 @@ class AsyncSequenceStoreResource:
         ) -> dict[str, Any]:
             import capo_omics.types.upload_read_set_part_request
 
-            return capo_omics.types.upload_read_set_part_request.redact_sensitive(
+            return capo_omics.types.upload_read_set_part_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UploadReadSetPart", redact_input=_redact_input),
         )

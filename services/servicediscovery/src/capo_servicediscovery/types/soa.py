@@ -14,13 +14,13 @@ class SOA(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SOA) -> dict:
+def _serialize_aws_json_1_1(value: SOA) -> dict:
     out: dict = {}
     out["TTL"] = value["ttl"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SOA:
+def _deserialize_aws_json_1_1(data: dict) -> SOA:
     out: SOA = {}  # type: ignore[typeddict-item]
     if data.get("TTL") is not None:
         out["ttl"] = data["TTL"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> SOA:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SOA) -> dict:
+def _serialize_cbor(value: SOA) -> dict:
     out: dict = {}
     out["TTL"] = value["ttl"]
     return out
 
 
-def deserialize_cbor(data: dict) -> SOA:
+def _deserialize_cbor(data: dict) -> SOA:
     out: SOA = {}  # type: ignore[typeddict-item]
     if data.get("TTL") is not None:
         out["ttl"] = data["TTL"]

@@ -20,14 +20,14 @@ class AllocateTransitVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllocateTransitVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AllocateTransitVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["ownerAccount"] = value["owner_account"]
     import capo_direct_connect.types.new_transit_virtual_interface_allocation
 
     out["newTransitVirtualInterfaceAllocation"] = (
-        capo_direct_connect.types.new_transit_virtual_interface_allocation.serialize_aws_json_1_1(
+        capo_direct_connect.types.new_transit_virtual_interface_allocation._serialize_aws_json_1_1(
             value["new_transit_virtual_interface_allocation"]
         )
     )
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: AllocateTransitVirtualInterfaceRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AllocateTransitVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: AllocateTransitVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["ownerAccount"] = value["owner_account"]
     import capo_direct_connect.types.new_transit_virtual_interface_allocation
 
     out["newTransitVirtualInterfaceAllocation"] = (
-        capo_direct_connect.types.new_transit_virtual_interface_allocation.serialize_cbor(
+        capo_direct_connect.types.new_transit_virtual_interface_allocation._serialize_cbor(
             value["new_transit_virtual_interface_allocation"]
         )
     )

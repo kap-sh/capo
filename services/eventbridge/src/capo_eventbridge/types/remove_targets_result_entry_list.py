@@ -11,7 +11,7 @@ RemoveTargetsResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RemoveTargetsResultEntryList:
+def _deserialize_aws_json_1_1(data: list) -> RemoveTargetsResultEntryList:
     import capo_eventbridge.types.remove_targets_result_entry
 
     out: RemoveTargetsResultEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RemoveTargetsResultEntryList:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.remove_targets_result_entry.deserialize_aws_json_1_1(
+            capo_eventbridge.types.remove_targets_result_entry._deserialize_aws_json_1_1(
                 item
             )
         )

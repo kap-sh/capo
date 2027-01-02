@@ -30,13 +30,13 @@ class InventoryRelatedResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResource:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResource:
     out: InventoryRelatedResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_acm.types.related_resource_type
 
         out["resource_type"] = (
-            capo_acm.types.related_resource_type.deserialize_aws_json_1_1(
+            capo_acm.types.related_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
@@ -53,14 +53,14 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResource:
     if data.get("IssuanceType") is not None:
         import capo_acm.types.issuance_type
 
-        out["issuance_type"] = capo_acm.types.issuance_type.deserialize_aws_json_1_1(
+        out["issuance_type"] = capo_acm.types.issuance_type._deserialize_aws_json_1_1(
             data["IssuanceType"]
         )
     if data.get("AssociationStatus") is not None:
         import capo_acm.types.inventory_association_status
 
         out["association_status"] = (
-            capo_acm.types.inventory_association_status.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_association_status._deserialize_aws_json_1_1(
                 data["AssociationStatus"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResource:
         import capo_acm.types.inventory_related_resource_metadata
 
         out["metadata"] = (
-            capo_acm.types.inventory_related_resource_metadata.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_related_resource_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )

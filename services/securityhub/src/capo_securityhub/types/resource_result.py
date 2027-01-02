@@ -95,7 +95,7 @@ class ResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceResult:
+def _deserialize_json(data: dict) -> ResourceResult:
     out: ResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGuid") is not None:
         out["resource_guid"] = data["ResourceGuid"]
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_securityhub.types.resource_category
 
         out["resource_category"] = (
-            capo_securityhub.types.resource_category.deserialize_json(
+            capo_securityhub.types.resource_category._deserialize_json(
                 data["ResourceCategory"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_securityhub.types.resource_findings_summary_list
 
         out["findings_summary"] = (
-            capo_securityhub.types.resource_findings_summary_list.deserialize_json(
+            capo_securityhub.types.resource_findings_summary_list._deserialize_json(
                 data["FindingsSummary"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_securityhub.types.resource_tag_list
 
         out["resource_tags"] = (
-            capo_securityhub.types.resource_tag_list.deserialize_json(
+            capo_securityhub.types.resource_tag_list._deserialize_json(
                 data["ResourceTags"]
             )
         )
@@ -155,27 +155,27 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_securityhub.types.resource_sub_category
 
         out["resource_sub_category"] = (
-            capo_securityhub.types.resource_sub_category.deserialize_json(
+            capo_securityhub.types.resource_sub_category._deserialize_json(
                 data["ResourceSubCategory"]
             )
         )
     if data.get("DiscoveryType") is not None:
         import capo_securityhub.types.discovery_type
 
-        out["discovery_type"] = capo_securityhub.types.discovery_type.deserialize_json(
+        out["discovery_type"] = capo_securityhub.types.discovery_type._deserialize_json(
             data["DiscoveryType"]
         )
     if data.get("ResourceInfo") is not None:
         import capo_securityhub.types.resource_info
 
-        out["resource_info"] = capo_securityhub.types.resource_info.deserialize_json(
+        out["resource_info"] = capo_securityhub.types.resource_info._deserialize_json(
             data["ResourceInfo"]
         )
     if data.get("ResourceCriticality") is not None:
         import capo_securityhub.types.resource_criticality
 
         out["resource_criticality"] = (
-            capo_securityhub.types.resource_criticality.deserialize_json(
+            capo_securityhub.types.resource_criticality._deserialize_json(
                 data["ResourceCriticality"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_securityhub.types.criticality_source_list
 
         out["criticality_sources"] = (
-            capo_securityhub.types.criticality_source_list.deserialize_json(
+            capo_securityhub.types.criticality_source_list._deserialize_json(
                 data["CriticalitySources"]
             )
         )

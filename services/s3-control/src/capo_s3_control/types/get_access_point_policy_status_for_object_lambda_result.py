@@ -15,13 +15,13 @@ class GetAccessPointPolicyStatusForObjectLambdaResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccessPointPolicyStatusForObjectLambdaResult:
+def _deserialize_xml(el: Element) -> GetAccessPointPolicyStatusForObjectLambdaResult:
     out: GetAccessPointPolicyStatusForObjectLambdaResult = {}  # type: ignore[typeddict-item]
     child_policy_status = el.find("PolicyStatus")
     if child_policy_status is not None:
         import capo_s3_control.types.policy_status
 
-        out["policy_status"] = capo_s3_control.types.policy_status.deserialize_xml(
+        out["policy_status"] = capo_s3_control.types.policy_status._deserialize_xml(
             child_policy_status
         )
     return out

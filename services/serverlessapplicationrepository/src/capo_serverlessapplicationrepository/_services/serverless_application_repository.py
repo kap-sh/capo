@@ -151,7 +151,7 @@ class ServerlessApplicationRepositoryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -280,7 +280,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_serverlessapplicationrepository.types.create_application_request.CreateApplicationRequest = {}
@@ -375,7 +375,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationVersion")
         )
         input_: capo_serverlessapplicationrepository.types.create_application_version_request.CreateApplicationVersionRequest = {
@@ -480,7 +480,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudFormationChangeSet")
         )
         input_: capo_serverlessapplicationrepository.types.create_cloud_formation_change_set_request.CreateCloudFormationChangeSetRequest = {
@@ -557,7 +557,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudFormationTemplate")
         )
         input_: capo_serverlessapplicationrepository.types.create_cloud_formation_template_request.CreateCloudFormationTemplateRequest = {
@@ -607,7 +607,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_serverlessapplicationrepository.types.delete_application_request.DeleteApplicationRequest = {
@@ -660,7 +660,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_serverlessapplicationrepository.types.get_application_request.GetApplicationRequest = {
@@ -711,7 +711,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationPolicy")
         )
         input_: capo_serverlessapplicationrepository.types.get_application_policy_request.GetApplicationPolicyRequest = {
@@ -762,7 +762,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudFormationTemplate")
         )
         input_: capo_serverlessapplicationrepository.types.get_cloud_formation_template_request.GetCloudFormationTemplateRequest = {
@@ -824,7 +824,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationDependencies")
         )
         input_: capo_serverlessapplicationrepository.types.list_application_dependencies_request.ListApplicationDependenciesRequest = {
@@ -914,7 +914,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_serverlessapplicationrepository.types.list_applications_request.ListApplicationsRequest = {}
@@ -997,7 +997,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationVersions")
         )
         input_: capo_serverlessapplicationrepository.types.list_application_versions_request.ListApplicationVersionsRequest = {
@@ -1080,7 +1080,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApplicationPolicy")
         )
         input_: capo_serverlessapplicationrepository.types.put_application_policy_request.PutApplicationPolicyRequest = {
@@ -1133,7 +1133,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnshareApplication")
         )
         input_: capo_serverlessapplicationrepository.types.unshare_application_request.UnshareApplicationRequest = {
@@ -1209,7 +1209,7 @@ class ServerlessApplicationRepositoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_serverlessapplicationrepository.types.update_application_request.UpdateApplicationRequest = {

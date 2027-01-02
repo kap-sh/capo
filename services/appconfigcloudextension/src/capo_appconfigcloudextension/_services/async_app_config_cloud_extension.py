@@ -114,7 +114,7 @@ class AsyncAppConfigCloudExtensionClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAppConfigCloudExtensionClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -190,7 +190,7 @@ class AsyncAppConfigCloudExtensionClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
         input_: capo_appconfigcloudextension.types.get_configuration_request.GetConfigurationRequest = {
@@ -256,7 +256,7 @@ class AsyncAppConfigCloudExtensionClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlag")
         )
         input_: capo_appconfigcloudextension.types.get_flag_request.GetFlagRequest = {

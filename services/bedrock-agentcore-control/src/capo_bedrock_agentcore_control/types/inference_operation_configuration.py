@@ -23,7 +23,7 @@ class InferenceOperationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceOperationConfiguration) -> dict:
+def _serialize_json(value: InferenceOperationConfiguration) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "provider_path" in value:
@@ -32,14 +32,14 @@ def serialize_json(value: InferenceOperationConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.model_entries
 
         out["models"] = (
-            capo_bedrock_agentcore_control.types.model_entries.serialize_json(
+            capo_bedrock_agentcore_control.types.model_entries._serialize_json(
                 value["models"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InferenceOperationConfiguration:
+def _deserialize_json(data: dict) -> InferenceOperationConfiguration:
     out: InferenceOperationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> InferenceOperationConfiguration:
         import capo_bedrock_agentcore_control.types.model_entries
 
         out["models"] = (
-            capo_bedrock_agentcore_control.types.model_entries.deserialize_json(
+            capo_bedrock_agentcore_control.types.model_entries._deserialize_json(
                 data["models"]
             )
         )

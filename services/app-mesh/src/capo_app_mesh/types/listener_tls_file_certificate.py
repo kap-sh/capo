@@ -16,14 +16,14 @@ class ListenerTlsFileCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListenerTlsFileCertificate) -> dict:
+def _serialize_json(value: ListenerTlsFileCertificate) -> dict:
     out: dict = {}
     out["certificateChain"] = value["certificate_chain"]
     out["privateKey"] = value["private_key"]
     return out
 
 
-def deserialize_json(data: dict) -> ListenerTlsFileCertificate:
+def _deserialize_json(data: dict) -> ListenerTlsFileCertificate:
     out: ListenerTlsFileCertificate = {}  # type: ignore[typeddict-item]
     if data.get("certificateChain") is not None:
         out["certificate_chain"] = data["certificateChain"]

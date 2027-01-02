@@ -9,9 +9,9 @@ WafLogScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafLogScope) -> str:
+def _serialize_json(value: WafLogScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WafLogScope:
+def _deserialize_json(data: str) -> WafLogScope:
     return cast(WafLogScope, data)

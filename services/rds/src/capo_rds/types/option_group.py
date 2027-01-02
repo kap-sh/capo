@@ -43,7 +43,7 @@ class OptionGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroup:
+def _deserialize_query(el: Element) -> OptionGroup:
     out: OptionGroup = {}  # type: ignore[typeddict-item]
     child_option_group_name = el.find("OptionGroupName")
     if child_option_group_name is not None:
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> OptionGroup:
     if child_options is not None:
         import capo_rds.types.options_list
 
-        out["options"] = capo_rds.types.options_list.deserialize_query(child_options)
+        out["options"] = capo_rds.types.options_list._deserialize_query(child_options)
     child_allows_vpc_and_non_vpc_instance_memberships = el.find(
         "AllowsVpcAndNonVpcInstanceMemberships"
     )
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> OptionGroup:
     if child_copy_timestamp is not None:
         import capo_rds.types.t_stamp
 
-        out["copy_timestamp"] = capo_rds.types.t_stamp.deserialize_query(
+        out["copy_timestamp"] = capo_rds.types.t_stamp._deserialize_query(
             child_copy_timestamp
         )
     child_source_region = el.find("SourceRegion")
@@ -94,10 +94,10 @@ def deserialize_query(el: Element) -> OptionGroup:
     return out
 
 
-def redact_sensitive(value: OptionGroup) -> dict[str, Any]:
+def _redact_sensitive(value: OptionGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "options" in value:
         import capo_rds.types.options_list
 
-        out["options"] = capo_rds.types.options_list.redact_sensitive(value["options"])
+        out["options"] = capo_rds.types.options_list._redact_sensitive(value["options"])
     return out

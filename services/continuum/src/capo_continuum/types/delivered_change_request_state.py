@@ -11,5 +11,5 @@ DeliveredChangeRequestState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeliveredChangeRequestState:
+def _deserialize_json(data: str) -> DeliveredChangeRequestState:
     return cast(DeliveredChangeRequestState, data)

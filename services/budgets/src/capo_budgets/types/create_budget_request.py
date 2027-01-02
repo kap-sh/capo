@@ -25,17 +25,17 @@ class CreateBudgetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBudgetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBudgetRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     import capo_budgets.types.budget
 
-    out["Budget"] = capo_budgets.types.budget.serialize_aws_json_1_1(value["budget"])
+    out["Budget"] = capo_budgets.types.budget._serialize_aws_json_1_1(value["budget"])
     if "notifications_with_subscribers" in value:
         import capo_budgets.types.notification_with_subscribers_list
 
         out["NotificationsWithSubscribers"] = (
-            capo_budgets.types.notification_with_subscribers_list.serialize_aws_json_1_1(
+            capo_budgets.types.notification_with_subscribers_list._serialize_aws_json_1_1(
                 value["notifications_with_subscribers"]
             )
         )
@@ -43,24 +43,24 @@ def serialize_aws_json_1_1(value: CreateBudgetRequest) -> dict:
         import capo_budgets.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_budgets.types.resource_tag_list.serialize_aws_json_1_1(
+            capo_budgets.types.resource_tag_list._serialize_aws_json_1_1(
                 value["resource_tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBudgetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBudgetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "budget" in value:
         import capo_budgets.types.budget
 
-        out["budget"] = capo_budgets.types.budget.redact_sensitive(value["budget"])
+        out["budget"] = capo_budgets.types.budget._redact_sensitive(value["budget"])
     if "notifications_with_subscribers" in value:
         import capo_budgets.types.notification_with_subscribers_list
 
         out["notifications_with_subscribers"] = (
-            capo_budgets.types.notification_with_subscribers_list.redact_sensitive(
+            capo_budgets.types.notification_with_subscribers_list._redact_sensitive(
                 value["notifications_with_subscribers"]
             )
         )

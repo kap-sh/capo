@@ -27,7 +27,7 @@ class EMRServerlessStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EMRServerlessStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> EMRServerlessStepMetadata:
     out: EMRServerlessStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

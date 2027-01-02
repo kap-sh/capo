@@ -31,7 +31,7 @@ class PhysicalNetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhysicalNetworkInterface:
+def _deserialize_json(data: dict) -> PhysicalNetworkInterface:
     out: PhysicalNetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("physicalNetworkInterfaceId") is not None:
         out["physical_network_interface_id"] = data["physicalNetworkInterfaceId"]

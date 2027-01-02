@@ -11,18 +11,18 @@ StreamingConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingConfigurationList) -> list:
+def _serialize_json(value: StreamingConfigurationList) -> list:
     import capo_chime_sdk_messaging.types.streaming_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_messaging.types.streaming_configuration.serialize_json(item)
+            capo_chime_sdk_messaging.types.streaming_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> StreamingConfigurationList:
+def _deserialize_json(data: list) -> StreamingConfigurationList:
     import capo_chime_sdk_messaging.types.streaming_configuration
 
     out: StreamingConfigurationList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> StreamingConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_messaging.types.streaming_configuration.deserialize_json(
+            capo_chime_sdk_messaging.types.streaming_configuration._deserialize_json(
                 item
             )
         )

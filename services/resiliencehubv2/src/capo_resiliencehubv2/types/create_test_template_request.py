@@ -34,35 +34,35 @@ class CreateTestTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTestTemplateRequest) -> dict:
+def _serialize_json(value: CreateTestTemplateRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["description"] = value["description"]
     import capo_resiliencehubv2.types.test_template_test_boundary
 
     out["testBoundary"] = (
-        capo_resiliencehubv2.types.test_template_test_boundary.serialize_json(
+        capo_resiliencehubv2.types.test_template_test_boundary._serialize_json(
             value["test_boundary"]
         )
     )
     import capo_resiliencehubv2.types.test_template_evaluation_criteria
 
     out["evaluationCriteria"] = (
-        capo_resiliencehubv2.types.test_template_evaluation_criteria.serialize_json(
+        capo_resiliencehubv2.types.test_template_evaluation_criteria._serialize_json(
             value["evaluation_criteria"]
         )
     )
     import capo_resiliencehubv2.types.test_template_action_inputs_list
 
     out["actions"] = (
-        capo_resiliencehubv2.types.test_template_action_inputs_list.serialize_json(
+        capo_resiliencehubv2.types.test_template_action_inputs_list._serialize_json(
             value["actions"]
         )
     )
     if "tags" in value:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._serialize_json(value["tags"])
     if "sharing_enabled" in value:
         out["sharingEnabled"] = value["sharing_enabled"]
     if "client_token" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: CreateTestTemplateRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateTestTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTestTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

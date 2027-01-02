@@ -19,17 +19,17 @@ class TraversalStrategy(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraversalStrategy) -> dict:
+def _serialize_cbor(value: TraversalStrategy) -> dict:
     out: dict = {}
     if "edge_types" in value:
         import capo_context.types.edge_type_list
 
-        out["edgeTypes"] = capo_context.types.edge_type_list.serialize_cbor(
+        out["edgeTypes"] = capo_context.types.edge_type_list._serialize_cbor(
             value["edge_types"]
         )
     import capo_context.types.traversal_direction
 
-    out["direction"] = capo_context.types.traversal_direction.serialize_cbor(
+    out["direction"] = capo_context.types.traversal_direction._serialize_cbor(
         value["direction"]
     )
     out["maxDepth"] = value["max_depth"]

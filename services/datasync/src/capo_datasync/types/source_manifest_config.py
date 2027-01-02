@@ -16,22 +16,22 @@ class SourceManifestConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceManifestConfig) -> dict:
+def _serialize_aws_json_1_1(value: SourceManifestConfig) -> dict:
     out: dict = {}
     import capo_datasync.types.s3_manifest_config
 
-    out["S3"] = capo_datasync.types.s3_manifest_config.serialize_aws_json_1_1(
+    out["S3"] = capo_datasync.types.s3_manifest_config._serialize_aws_json_1_1(
         value["s3"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceManifestConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SourceManifestConfig:
     out: SourceManifestConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:
         import capo_datasync.types.s3_manifest_config
 
-        out["s3"] = capo_datasync.types.s3_manifest_config.deserialize_aws_json_1_1(
+        out["s3"] = capo_datasync.types.s3_manifest_config._deserialize_aws_json_1_1(
             data["S3"]
         )
     else:
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_1(data: dict) -> SourceManifestConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceManifestConfig) -> dict:
+def _serialize_cbor(value: SourceManifestConfig) -> dict:
     out: dict = {}
     import capo_datasync.types.s3_manifest_config
 
-    out["S3"] = capo_datasync.types.s3_manifest_config.serialize_cbor(value["s3"])
+    out["S3"] = capo_datasync.types.s3_manifest_config._serialize_cbor(value["s3"])
     return out
 
 
-def deserialize_cbor(data: dict) -> SourceManifestConfig:
+def _deserialize_cbor(data: dict) -> SourceManifestConfig:
     out: SourceManifestConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:
         import capo_datasync.types.s3_manifest_config
 
-        out["s3"] = capo_datasync.types.s3_manifest_config.deserialize_cbor(data["S3"])
+        out["s3"] = capo_datasync.types.s3_manifest_config._deserialize_cbor(data["S3"])
     else:
         raise DeserializationError("SourceManifestConfig.s3 required")
     return out

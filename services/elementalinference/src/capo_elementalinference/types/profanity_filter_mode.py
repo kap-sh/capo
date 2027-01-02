@@ -10,9 +10,9 @@ ProfanityFilterMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfanityFilterMode) -> str:
+def _serialize_json(value: ProfanityFilterMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProfanityFilterMode:
+def _deserialize_json(data: str) -> ProfanityFilterMode:
     return cast(ProfanityFilterMode, data)

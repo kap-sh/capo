@@ -21,13 +21,13 @@ class ExportAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportAttributes) -> dict:
+def _serialize_aws_json_1_0(value: ExportAttributes) -> dict:
     out: dict = {}
     if "export_dukpt_initial_key" in value:
         import capo_payment_cryptography.types.export_dukpt_initial_key
 
         out["ExportDukptInitialKey"] = (
-            capo_payment_cryptography.types.export_dukpt_initial_key.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.export_dukpt_initial_key._serialize_aws_json_1_0(
                 value["export_dukpt_initial_key"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: ExportAttributes) -> dict:
         import capo_payment_cryptography.types.key_check_value_algorithm
 
         out["KeyCheckValueAlgorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_check_value_algorithm._serialize_aws_json_1_0(
                 value["key_check_value_algorithm"]
             )
         )

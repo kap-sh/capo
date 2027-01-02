@@ -26,7 +26,7 @@ class KnowledgeBase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBase) -> dict:
+def _serialize_json(value: KnowledgeBase) -> dict:
     out: dict = {}
     out["knowledgeBaseId"] = value["knowledge_base_id"]
     out["description"] = value["description"]
@@ -34,14 +34,14 @@ def serialize_json(value: KnowledgeBase) -> dict:
         import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
 
         out["retrievalConfiguration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration._serialize_json(
                 value["retrieval_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -49,7 +49,7 @@ def redact_sensitive(value: KnowledgeBase) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
 
         out["retrieval_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration._redact_sensitive(
                 value["retrieval_configuration"]
             )
         )

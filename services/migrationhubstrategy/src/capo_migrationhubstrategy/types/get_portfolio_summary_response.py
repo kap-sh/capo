@@ -16,13 +16,13 @@ class GetPortfolioSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPortfolioSummaryResponse:
+def _deserialize_json(data: dict) -> GetPortfolioSummaryResponse:
     out: GetPortfolioSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentSummary") is not None:
         import capo_migrationhubstrategy.types.assessment_summary
 
         out["assessment_summary"] = (
-            capo_migrationhubstrategy.types.assessment_summary.deserialize_json(
+            capo_migrationhubstrategy.types.assessment_summary._deserialize_json(
                 data["assessmentSummary"]
             )
         )

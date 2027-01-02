@@ -9,5 +9,5 @@ Behavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Behavior) -> str:
+def _serialize_json(value: Behavior) -> str:
     return value

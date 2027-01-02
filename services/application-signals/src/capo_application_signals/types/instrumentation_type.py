@@ -10,9 +10,9 @@ InstrumentationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationType) -> str:
+def _serialize_json(value: InstrumentationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InstrumentationType:
+def _deserialize_json(data: str) -> InstrumentationType:
     return cast(InstrumentationType, data)

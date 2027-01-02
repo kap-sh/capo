@@ -31,13 +31,13 @@ class AIRecommendationComputeSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationComputeSpec) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationComputeSpec) -> dict:
     out: dict = {}
     if "instance_types" in value:
         import capo_sagemaker.types.ai_recommendation_instance_type_list
 
         out["InstanceTypes"] = (
-            capo_sagemaker.types.ai_recommendation_instance_type_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_instance_type_list._serialize_aws_json_1_1(
                 value["instance_types"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: AIRecommendationComputeSpec) -> dict:
         import capo_sagemaker.types.ai_capacity_reservation_config
 
         out["CapacityReservationConfig"] = (
-            capo_sagemaker.types.ai_capacity_reservation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_capacity_reservation_config._serialize_aws_json_1_1(
                 value["capacity_reservation_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: AIRecommendationComputeSpec) -> dict:
         import capo_sagemaker.types.ai_recommendation_cluster_config
 
         out["ClusterConfig"] = (
-            capo_sagemaker.types.ai_recommendation_cluster_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_cluster_config._serialize_aws_json_1_1(
                 value["cluster_config"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_aws_json_1_1(value: AIRecommendationComputeSpec) -> dict:
         import capo_sagemaker.types.ai_recommendation_resource_limits
 
         out["ResourceLimits"] = (
-            capo_sagemaker.types.ai_recommendation_resource_limits.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_resource_limits._serialize_aws_json_1_1(
                 value["resource_limits"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationComputeSpec:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationComputeSpec:
     out: AIRecommendationComputeSpec = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:
         import capo_sagemaker.types.ai_recommendation_instance_type_list
 
         out["instance_types"] = (
-            capo_sagemaker.types.ai_recommendation_instance_type_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_instance_type_list._deserialize_aws_json_1_1(
                 data["InstanceTypes"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationComputeSpec:
         import capo_sagemaker.types.ai_capacity_reservation_config
 
         out["capacity_reservation_config"] = (
-            capo_sagemaker.types.ai_capacity_reservation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_capacity_reservation_config._deserialize_aws_json_1_1(
                 data["CapacityReservationConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationComputeSpec:
         import capo_sagemaker.types.ai_recommendation_cluster_config
 
         out["cluster_config"] = (
-            capo_sagemaker.types.ai_recommendation_cluster_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_cluster_config._deserialize_aws_json_1_1(
                 data["ClusterConfig"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationComputeSpec:
         import capo_sagemaker.types.ai_recommendation_resource_limits
 
         out["resource_limits"] = (
-            capo_sagemaker.types.ai_recommendation_resource_limits.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_resource_limits._deserialize_aws_json_1_1(
                 data["ResourceLimits"]
             )
         )

@@ -40,7 +40,7 @@ class RecommendationForResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationForResourceSummary:
+def _deserialize_json(data: dict) -> RecommendationForResourceSummary:
     out: RecommendationForResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("checkArn") is not None:
         out["check_arn"] = data["checkArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RecommendationForResourceSummary:
     if data.get("status") is not None:
         import capo_trustedadvisor.types.resource_status
 
-        out["status"] = capo_trustedadvisor.types.resource_status.deserialize_json(
+        out["status"] = capo_trustedadvisor.types.resource_status._deserialize_json(
             data["status"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> RecommendationForResourceSummary:
         import capo_trustedadvisor.types.exclusion_status
 
         out["exclusion_status"] = (
-            capo_trustedadvisor.types.exclusion_status.deserialize_json(
+            capo_trustedadvisor.types.exclusion_status._deserialize_json(
                 data["exclusionStatus"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> RecommendationForResourceSummary:
     if data.get("metadata") is not None:
         import capo_trustedadvisor.types.string_map
 
-        out["metadata"] = capo_trustedadvisor.types.string_map.deserialize_json(
+        out["metadata"] = capo_trustedadvisor.types.string_map._deserialize_json(
             data["metadata"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> RecommendationForResourceSummary:
         import capo_trustedadvisor.types.recommendation_pillar_list
 
         out["pillars"] = (
-            capo_trustedadvisor.types.recommendation_pillar_list.deserialize_json(
+            capo_trustedadvisor.types.recommendation_pillar_list._deserialize_json(
                 data["pillars"]
             )
         )

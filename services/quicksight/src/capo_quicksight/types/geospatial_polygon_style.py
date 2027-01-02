@@ -16,26 +16,26 @@ class GeospatialPolygonStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialPolygonStyle) -> dict:
+def _serialize_json(value: GeospatialPolygonStyle) -> dict:
     out: dict = {}
     if "polygon_symbol_style" in value:
         import capo_quicksight.types.geospatial_polygon_symbol_style
 
         out["PolygonSymbolStyle"] = (
-            capo_quicksight.types.geospatial_polygon_symbol_style.serialize_json(
+            capo_quicksight.types.geospatial_polygon_symbol_style._serialize_json(
                 value["polygon_symbol_style"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialPolygonStyle:
+def _deserialize_json(data: dict) -> GeospatialPolygonStyle:
     out: GeospatialPolygonStyle = {}  # type: ignore[typeddict-item]
     if data.get("PolygonSymbolStyle") is not None:
         import capo_quicksight.types.geospatial_polygon_symbol_style
 
         out["polygon_symbol_style"] = (
-            capo_quicksight.types.geospatial_polygon_symbol_style.deserialize_json(
+            capo_quicksight.types.geospatial_polygon_symbol_style._deserialize_json(
                 data["PolygonSymbolStyle"]
             )
         )

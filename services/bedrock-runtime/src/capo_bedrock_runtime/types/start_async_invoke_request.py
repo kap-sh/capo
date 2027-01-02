@@ -28,7 +28,7 @@ class StartAsyncInvokeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAsyncInvokeRequest) -> dict:
+def _serialize_json(value: StartAsyncInvokeRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
@@ -37,18 +37,18 @@ def serialize_json(value: StartAsyncInvokeRequest) -> dict:
     import capo_bedrock_runtime.types.async_invoke_output_data_config
 
     out["outputDataConfig"] = (
-        capo_bedrock_runtime.types.async_invoke_output_data_config.serialize_json(
+        capo_bedrock_runtime.types.async_invoke_output_data_config._serialize_json(
             value["output_data_config"]
         )
     )
     if "tags" in value:
         import capo_bedrock_runtime.types.tag_list
 
-        out["tags"] = capo_bedrock_runtime.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_runtime.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartAsyncInvokeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartAsyncInvokeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_input" in value:
         out["model_input"] = "*** Sensitive Data Redacted ***"

@@ -14,7 +14,7 @@ class DeleteIndexRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIndexRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteIndexRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out

@@ -19,13 +19,13 @@ class ListDeviceResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDeviceResourcesOutput:
+def _deserialize_json(data: dict) -> ListDeviceResourcesOutput:
     out: ListDeviceResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_snow_device_management.types.resource_summary_list
 
         out["resources"] = (
-            capo_snow_device_management.types.resource_summary_list.deserialize_json(
+            capo_snow_device_management.types.resource_summary_list._deserialize_json(
                 data["resources"]
             )
         )

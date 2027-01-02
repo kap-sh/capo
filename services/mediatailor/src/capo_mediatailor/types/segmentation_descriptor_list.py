@@ -11,16 +11,16 @@ SegmentationDescriptorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentationDescriptorList) -> list:
+def _serialize_json(value: SegmentationDescriptorList) -> list:
     import capo_mediatailor.types.segmentation_descriptor
 
     out: list = []
     for item in value:
-        out.append(capo_mediatailor.types.segmentation_descriptor.serialize_json(item))
+        out.append(capo_mediatailor.types.segmentation_descriptor._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SegmentationDescriptorList:
+def _deserialize_json(data: list) -> SegmentationDescriptorList:
     import capo_mediatailor.types.segmentation_descriptor
 
     out: SegmentationDescriptorList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> SegmentationDescriptorList:
         if item is None:
             continue
         out.append(
-            capo_mediatailor.types.segmentation_descriptor.deserialize_json(item)
+            capo_mediatailor.types.segmentation_descriptor._deserialize_json(item)
         )
     return out

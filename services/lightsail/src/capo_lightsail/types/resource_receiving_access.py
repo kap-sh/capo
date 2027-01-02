@@ -16,7 +16,7 @@ class ResourceReceivingAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceReceivingAccess:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceReceivingAccess:
     out: ResourceReceivingAccess = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

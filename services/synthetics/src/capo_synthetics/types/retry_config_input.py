@@ -14,7 +14,7 @@ class RetryConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryConfigInput) -> dict:
+def _serialize_json(value: RetryConfigInput) -> dict:
     out: dict = {}
     out["MaxRetries"] = value["max_retries"]
     return out

@@ -32,7 +32,7 @@ class CreateThesaurusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateThesaurusRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateThesaurusRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["Name"] = value["name"]
@@ -42,10 +42,10 @@ def serialize_aws_json_1_1(value: CreateThesaurusRequest) -> dict:
     if "tags" in value:
         import capo_kendra.types.tag_list
 
-        out["Tags"] = capo_kendra.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kendra.types.tag_list._serialize_aws_json_1_1(value["tags"])
     import capo_kendra.types.s3_path
 
-    out["SourceS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+    out["SourceS3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
         value["source_s3_path"]
     )
     if "client_token" in value:

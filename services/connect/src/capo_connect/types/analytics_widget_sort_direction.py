@@ -10,9 +10,9 @@ AnalyticsWidgetSortDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetSortDirection) -> str:
+def _serialize_json(value: AnalyticsWidgetSortDirection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsWidgetSortDirection:
+def _deserialize_json(data: str) -> AnalyticsWidgetSortDirection:
     return cast(AnalyticsWidgetSortDirection, data)

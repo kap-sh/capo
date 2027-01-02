@@ -19,14 +19,14 @@ class MultiRegionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiRegionProperties) -> dict:
+def _serialize_json(value: MultiRegionProperties) -> dict:
     out: dict = {}
     if "witness_region" in value:
         out["witnessRegion"] = value["witness_region"]
     if "clusters" in value:
         import capo_dsql.types.cluster_arn_list
 
-        out["clusters"] = capo_dsql.types.cluster_arn_list.serialize_json(
+        out["clusters"] = capo_dsql.types.cluster_arn_list._serialize_json(
             value["clusters"]
         )
     if "multi_region_enabled" in value:
@@ -34,14 +34,14 @@ def serialize_json(value: MultiRegionProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiRegionProperties:
+def _deserialize_json(data: dict) -> MultiRegionProperties:
     out: MultiRegionProperties = {}  # type: ignore[typeddict-item]
     if data.get("witnessRegion") is not None:
         out["witness_region"] = data["witnessRegion"]
     if data.get("clusters") is not None:
         import capo_dsql.types.cluster_arn_list
 
-        out["clusters"] = capo_dsql.types.cluster_arn_list.deserialize_json(
+        out["clusters"] = capo_dsql.types.cluster_arn_list._deserialize_json(
             data["clusters"]
         )
     if data.get("multiRegionEnabled") is not None:

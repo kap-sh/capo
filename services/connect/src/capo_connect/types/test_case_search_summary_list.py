@@ -9,18 +9,18 @@ TestCaseSearchSummaryList: TypeAlias = list["capo_connect.types.test_case.TestCa
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestCaseSearchSummaryList:
+def _deserialize_json(data: list) -> TestCaseSearchSummaryList:
     import capo_connect.types.test_case
 
     out: TestCaseSearchSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.test_case.deserialize_json(item))
+        out.append(capo_connect.types.test_case._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TestCaseSearchSummaryList) -> list[Any]:
+def _redact_sensitive(value: TestCaseSearchSummaryList) -> list[Any]:
     import capo_connect.types.test_case
 
-    return [capo_connect.types.test_case.redact_sensitive(item) for item in value]
+    return [capo_connect.types.test_case._redact_sensitive(item) for item in value]

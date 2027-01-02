@@ -19,7 +19,7 @@ class ProfileTemplateChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileTemplateChoice:
+def _deserialize_json(data: dict) -> ProfileTemplateChoice:
     out: ProfileTemplateChoice = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:
         out["choice_id"] = data["ChoiceId"]

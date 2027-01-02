@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidAccountStatusException":
-            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_cbor(
+            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_cbor(
+            raise capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_theme_for_stack_result.CreateThemeForStackResult:
-    out: capo_appstream.types.create_theme_for_stack_result.CreateThemeForStackResult = capo_appstream.types.create_theme_for_stack_result.deserialize_cbor(
+    out: capo_appstream.types.create_theme_for_stack_result.CreateThemeForStackResult = capo_appstream.types.create_theme_for_stack_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -75,7 +75,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_theme_for_stack_result.CreateThemeForStackResult:
-    out: capo_appstream.types.create_theme_for_stack_result.CreateThemeForStackResult = capo_appstream.types.create_theme_for_stack_result.deserialize_cbor(
+    out: capo_appstream.types.create_theme_for_stack_result.CreateThemeForStackResult = capo_appstream.types.create_theme_for_stack_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.create_theme_for_stack_request.serialize_cbor(input_)
+        capo_appstream.types.create_theme_for_stack_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

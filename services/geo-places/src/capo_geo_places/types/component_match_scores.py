@@ -19,7 +19,7 @@ class ComponentMatchScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentMatchScores:
+def _deserialize_json(data: dict) -> ComponentMatchScores:
     out: ComponentMatchScores = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = float(data["Title"])
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ComponentMatchScores:
         import capo_geo_places.types.address_component_match_scores
 
         out["address"] = (
-            capo_geo_places.types.address_component_match_scores.deserialize_json(
+            capo_geo_places.types.address_component_match_scores._deserialize_json(
                 data["Address"]
             )
         )

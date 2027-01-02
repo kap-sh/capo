@@ -38,27 +38,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidEncodingException":
-            raise capo_comprehendmedical.errors.invalid_encoding_exception.InvalidEncodingException.from_cbor(
+            raise capo_comprehendmedical.errors.invalid_encoding_exception.InvalidEncodingException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_comprehendmedical.errors.service_unavailable_exception.ServiceUnavailableException.from_cbor(
+            raise capo_comprehendmedical.errors.service_unavailable_exception.ServiceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case "TextSizeLimitExceededException":
-            raise capo_comprehendmedical.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException.from_cbor(
+            raise capo_comprehendmedical.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehendmedical.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_comprehendmedical.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse:
     out: capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse = (
-        capo_comprehendmedical.types.infer_snomedct_response.deserialize_cbor(
+        capo_comprehendmedical.types.infer_snomedct_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse:
     out: capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse = (
-        capo_comprehendmedical.types.infer_snomedct_response.deserialize_cbor(
+        capo_comprehendmedical.types.infer_snomedct_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -136,7 +136,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_comprehendmedical.types.infer_snomedct_request.serialize_cbor(input_)
+        capo_comprehendmedical.types.infer_snomedct_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -20,6 +20,6 @@ class ListProvisioningTemplateVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProvisioningTemplateVersionsRequest) -> dict:
+def _serialize_json(value: ListProvisioningTemplateVersionsRequest) -> dict:
     out: dict = {}
     return out

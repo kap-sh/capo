@@ -9,7 +9,7 @@ class PartialResults(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PartialResults:
+def _deserialize_cbor(data: dict) -> PartialResults:
     out: PartialResults = {}  # type: ignore[typeddict-item]
     if data.get("partialResultsDetected") is not None:
         out["partial_results_detected"] = data["partialResultsDetected"]

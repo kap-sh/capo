@@ -16,7 +16,7 @@ class AwsEc2NetworkInterfaceSecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfaceSecurityGroup) -> dict:
+def _serialize_json(value: AwsEc2NetworkInterfaceSecurityGroup) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsEc2NetworkInterfaceSecurityGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceSecurityGroup:
+def _deserialize_json(data: dict) -> AwsEc2NetworkInterfaceSecurityGroup:
     out: AwsEc2NetworkInterfaceSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]

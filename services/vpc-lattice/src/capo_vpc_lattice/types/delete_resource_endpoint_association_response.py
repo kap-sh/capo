@@ -34,7 +34,7 @@ class DeleteResourceEndpointAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourceEndpointAssociationResponse:
+def _deserialize_json(data: dict) -> DeleteResourceEndpointAssociationResponse:
     out: DeleteResourceEndpointAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

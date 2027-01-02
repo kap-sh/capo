@@ -18,13 +18,13 @@ class UpdateEmailChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEmailChannelRequest) -> dict:
+def _serialize_json(value: UpdateEmailChannelRequest) -> dict:
     out: dict = {}
     if "email_channel_request" in value:
         import capo_pinpoint.types.email_channel_request
 
         out["EmailChannelRequest"] = (
-            capo_pinpoint.types.email_channel_request.serialize_json(
+            capo_pinpoint.types.email_channel_request._serialize_json(
                 value["email_channel_request"]
             )
         )

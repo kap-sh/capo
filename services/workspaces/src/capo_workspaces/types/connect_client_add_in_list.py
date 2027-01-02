@@ -11,7 +11,7 @@ ConnectClientAddInList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConnectClientAddInList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectClientAddInList:
     import capo_workspaces.types.connect_client_add_in
 
     out: ConnectClientAddInList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ConnectClientAddInList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.connect_client_add_in.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.connect_client_add_in._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConnectClientAddInList:
+def _deserialize_cbor(data: list) -> ConnectClientAddInList:
     import capo_workspaces.types.connect_client_add_in
 
     out: ConnectClientAddInList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.connect_client_add_in.deserialize_cbor(item))
+        out.append(capo_workspaces.types.connect_client_add_in._deserialize_cbor(item))
     return out

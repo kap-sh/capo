@@ -9,12 +9,12 @@ AuditFindings: TypeAlias = list["capo_iot.types.audit_finding.AuditFinding"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditFindings:
+def _deserialize_json(data: list) -> AuditFindings:
     import capo_iot.types.audit_finding
 
     out: AuditFindings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.audit_finding.deserialize_json(item))
+        out.append(capo_iot.types.audit_finding._deserialize_json(item))
     return out

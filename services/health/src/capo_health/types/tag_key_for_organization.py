@@ -17,7 +17,7 @@ class TagKeyForOrganization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagKeyForOrganization) -> dict:
+def _serialize_aws_json_1_1(value: TagKeyForOrganization) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["enabledForEventBridge"] = value.get("enabled_for_event_bridge", False)
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: TagKeyForOrganization) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagKeyForOrganization) -> dict:
+def _serialize_cbor(value: TagKeyForOrganization) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["enabledForEventBridge"] = value.get("enabled_for_event_bridge", False)

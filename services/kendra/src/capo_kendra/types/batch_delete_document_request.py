@@ -21,19 +21,19 @@ class BatchDeleteDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDeleteDocumentRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.document_id_list
 
-    out["DocumentIdList"] = capo_kendra.types.document_id_list.serialize_aws_json_1_1(
+    out["DocumentIdList"] = capo_kendra.types.document_id_list._serialize_aws_json_1_1(
         value["document_id_list"]
     )
     if "data_source_sync_job_metric_target" in value:
         import capo_kendra.types.data_source_sync_job_metric_target
 
         out["DataSourceSyncJobMetricTarget"] = (
-            capo_kendra.types.data_source_sync_job_metric_target.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_sync_job_metric_target._serialize_aws_json_1_1(
                 value["data_source_sync_job_metric_target"]
             )
         )

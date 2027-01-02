@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientException":
-            raise capo_eks.errors.client_exception.ClientException.from_json(
+            raise capo_eks.errors.client_exception.ClientException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_eks.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_eks.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_eks.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_json(
+            raise capo_eks.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_eks.errors.server_exception.ServerException.from_json(
+            raise capo_eks.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case "UnsupportedAvailabilityZoneException":
-            raise capo_eks.errors.unsupported_availability_zone_exception.UnsupportedAvailabilityZoneException.from_json(
+            raise capo_eks.errors.unsupported_availability_zone_exception.UnsupportedAvailabilityZoneException._from_json(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.create_fargate_profile_response.CreateFargateProfileResponse:
     out: capo_eks.types.create_fargate_profile_response.CreateFargateProfileResponse = (
-        capo_eks.types.create_fargate_profile_response.deserialize_json(
+        capo_eks.types.create_fargate_profile_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.create_fargate_profile_response.CreateFargateProfileResponse:
     out: capo_eks.types.create_fargate_profile_response.CreateFargateProfileResponse = (
-        capo_eks.types.create_fargate_profile_response.deserialize_json(
+        capo_eks.types.create_fargate_profile_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -133,7 +133,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_eks.types.create_fargate_profile_request.serialize_json(input_),
+        capo_eks.types.create_fargate_profile_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

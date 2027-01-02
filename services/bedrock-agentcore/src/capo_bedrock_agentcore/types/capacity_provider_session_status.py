@@ -13,5 +13,5 @@ CapacityProviderSessionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CapacityProviderSessionStatus:
+def _deserialize_json(data: str) -> CapacityProviderSessionStatus:
     return cast(CapacityProviderSessionStatus, data)

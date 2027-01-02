@@ -9,12 +9,12 @@ ResourceList: TypeAlias = list["capo_datazone.types.resource.Resource"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceList:
+def _deserialize_json(data: list) -> ResourceList:
     import capo_datazone.types.resource
 
     out: ResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.resource.deserialize_json(item))
+        out.append(capo_datazone.types.resource._deserialize_json(item))
     return out

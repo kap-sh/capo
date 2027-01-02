@@ -11,7 +11,7 @@ DataQualityEvaluationConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataQualityEvaluationConfigList:
+def _deserialize_aws_json_1_1(data: list) -> DataQualityEvaluationConfigList:
     import capo_glue.types.data_quality_evaluation_config_list_details
 
     out: DataQualityEvaluationConfigList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DataQualityEvaluationConfigList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.data_quality_evaluation_config_list_details.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_list_details._deserialize_aws_json_1_1(
                 item
             )
         )

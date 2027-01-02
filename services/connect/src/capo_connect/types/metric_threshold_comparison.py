@@ -11,9 +11,9 @@ MetricThresholdComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricThresholdComparison) -> str:
+def _serialize_json(value: MetricThresholdComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetricThresholdComparison:
+def _deserialize_json(data: str) -> MetricThresholdComparison:
     return cast(MetricThresholdComparison, data)

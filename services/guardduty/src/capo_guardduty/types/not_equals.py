@@ -9,9 +9,9 @@ NotEquals: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotEquals) -> list:
+def _serialize_json(value: NotEquals) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NotEquals:
+def _deserialize_json(data: list) -> NotEquals:
     return [item for item in data if item is not None]

@@ -11,12 +11,12 @@ BlockingResourceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BlockingResourceTypeList:
+def _deserialize_json(data: list) -> BlockingResourceTypeList:
     import capo_outposts.types.blocking_resource_type
 
     out: BlockingResourceTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.blocking_resource_type.deserialize_json(item))
+        out.append(capo_outposts.types.blocking_resource_type._deserialize_json(item))
     return out

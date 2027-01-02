@@ -14,11 +14,11 @@ class StartOnDemandAuditTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOnDemandAuditTaskRequest) -> dict:
+def _serialize_json(value: StartOnDemandAuditTaskRequest) -> dict:
     out: dict = {}
     import capo_iot.types.target_audit_check_names
 
-    out["targetCheckNames"] = capo_iot.types.target_audit_check_names.serialize_json(
+    out["targetCheckNames"] = capo_iot.types.target_audit_check_names._serialize_json(
         value["target_check_names"]
     )
     return out

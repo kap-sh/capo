@@ -30,14 +30,14 @@ class CreateVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVpcEndpointRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateVpcEndpointRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["vpcId"] = value["vpc_id"]
     import capo_opensearchserverless.types.subnet_ids
 
     out["subnetIds"] = (
-        capo_opensearchserverless.types.subnet_ids.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.subnet_ids._serialize_aws_json_1_0(
             value["subnet_ids"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: CreateVpcEndpointRequest) -> dict:
         import capo_opensearchserverless.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_opensearchserverless.types.security_group_ids.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_group_ids._serialize_aws_json_1_0(
                 value["security_group_ids"]
             )
         )

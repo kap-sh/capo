@@ -17,14 +17,14 @@ class DeleteAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAssessmentResponse:
+def _deserialize_json(data: dict) -> DeleteAssessmentResponse:
     out: DeleteAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentArn") is not None:
         out["assessment_arn"] = data["assessmentArn"]
     if data.get("status") is not None:
         import capo_kafka.types.assessment_status
 
-        out["status"] = capo_kafka.types.assessment_status.deserialize_json(
+        out["status"] = capo_kafka.types.assessment_status._deserialize_json(
             data["status"]
         )
     return out

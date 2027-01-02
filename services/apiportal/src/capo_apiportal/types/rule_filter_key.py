@@ -14,9 +14,9 @@ RuleFilterKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleFilterKey) -> str:
+def _serialize_json(value: RuleFilterKey) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RuleFilterKey:
+def _deserialize_json(data: str) -> RuleFilterKey:
     return cast(RuleFilterKey, data)

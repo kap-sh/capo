@@ -38,7 +38,7 @@ class TargetTrackingScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingScalingPolicyConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TargetTrackingScalingPolicyConfiguration) -> dict:
     out: dict = {}
     out["TargetValue"] = (
         "NaN"
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: TargetTrackingScalingPolicyConfiguration) -> d
         import capo_application_auto_scaling.types.predefined_metric_specification
 
         out["PredefinedMetricSpecification"] = (
-            capo_application_auto_scaling.types.predefined_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predefined_metric_specification._serialize_aws_json_1_1(
                 value["predefined_metric_specification"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: TargetTrackingScalingPolicyConfiguration) -> d
         import capo_application_auto_scaling.types.customized_metric_specification
 
         out["CustomizedMetricSpecification"] = (
-            capo_application_auto_scaling.types.customized_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.customized_metric_specification._serialize_aws_json_1_1(
                 value["customized_metric_specification"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: TargetTrackingScalingPolicyConfiguration) -> d
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfiguration:
     out: TargetTrackingScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetValue") is not None:
         out["target_value"] = float(data["TargetValue"])
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfigura
         import capo_application_auto_scaling.types.predefined_metric_specification
 
         out["predefined_metric_specification"] = (
-            capo_application_auto_scaling.types.predefined_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predefined_metric_specification._deserialize_aws_json_1_1(
                 data["PredefinedMetricSpecification"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfigura
         import capo_application_auto_scaling.types.customized_metric_specification
 
         out["customized_metric_specification"] = (
-            capo_application_auto_scaling.types.customized_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.customized_metric_specification._deserialize_aws_json_1_1(
                 data["CustomizedMetricSpecification"]
             )
         )

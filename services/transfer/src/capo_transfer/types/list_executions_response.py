@@ -20,7 +20,7 @@ class ListExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListExecutionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListExecutionsResponse:
     out: ListExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListExecutionsResponse:
         import capo_transfer.types.listed_executions
 
         out["executions"] = (
-            capo_transfer.types.listed_executions.deserialize_aws_json_1_1(
+            capo_transfer.types.listed_executions._deserialize_aws_json_1_1(
                 data["Executions"]
             )
         )

@@ -17,7 +17,7 @@ class MapRunFailedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MapRunFailedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> MapRunFailedEventDetails:
     out: MapRunFailedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         out["error"] = data["error"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> MapRunFailedEventDetails:
     return out
 
 
-def redact_sensitive(value: MapRunFailedEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: MapRunFailedEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

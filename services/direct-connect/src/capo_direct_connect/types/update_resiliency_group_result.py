@@ -16,13 +16,13 @@ class UpdateResiliencyGroupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateResiliencyGroupResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateResiliencyGroupResult:
     out: UpdateResiliencyGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyGroup") is not None:
         import capo_direct_connect.types.resiliency_group
 
         out["resiliency_group"] = (
-            capo_direct_connect.types.resiliency_group.deserialize_aws_json_1_1(
+            capo_direct_connect.types.resiliency_group._deserialize_aws_json_1_1(
                 data["resiliencyGroup"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateResiliencyGroupResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateResiliencyGroupResult:
+def _deserialize_cbor(data: dict) -> UpdateResiliencyGroupResult:
     out: UpdateResiliencyGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyGroup") is not None:
         import capo_direct_connect.types.resiliency_group
 
         out["resiliency_group"] = (
-            capo_direct_connect.types.resiliency_group.deserialize_cbor(
+            capo_direct_connect.types.resiliency_group._deserialize_cbor(
                 data["resiliencyGroup"]
             )
         )

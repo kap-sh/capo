@@ -19,14 +19,14 @@ class GetIpamPoolCidrsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamPoolCidrsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamPoolCidrsResult:
     out: GetIpamPoolCidrsResult = {}  # type: ignore[typeddict-item]
     child_ipam_pool_cidrs = el.find("ipamPoolCidrSet")
     if child_ipam_pool_cidrs is not None:
         import capo_ec2.types.ipam_pool_cidr_set
 
         out["ipam_pool_cidrs"] = (
-            capo_ec2.types.ipam_pool_cidr_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_cidr_set._deserialize_ec2_query(
                 child_ipam_pool_cidrs
             )
         )

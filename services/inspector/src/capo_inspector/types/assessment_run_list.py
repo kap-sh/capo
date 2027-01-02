@@ -9,12 +9,12 @@ AssessmentRunList: TypeAlias = list["capo_inspector.types.assessment_run.Assessm
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssessmentRunList:
+def _deserialize_aws_json_1_1(data: list) -> AssessmentRunList:
     import capo_inspector.types.assessment_run
 
     out: AssessmentRunList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector.types.assessment_run.deserialize_aws_json_1_1(item))
+        out.append(capo_inspector.types.assessment_run._deserialize_aws_json_1_1(item))
     return out

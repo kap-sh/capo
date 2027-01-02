@@ -16,7 +16,7 @@ class AcceptReservedInstancesExchangeQuoteResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AcceptReservedInstancesExchangeQuoteResult:
+def _deserialize_ec2_query(el: Element) -> AcceptReservedInstancesExchangeQuoteResult:
     out: AcceptReservedInstancesExchangeQuoteResult = {}  # type: ignore[typeddict-item]
     child_exchange_id = el.find("exchangeId")
     if child_exchange_id is not None:

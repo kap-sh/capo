@@ -19,12 +19,12 @@ class ComputeNodeExecutionStateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeNodeExecutionStateDetails:
+def _deserialize_json(data: dict) -> ComputeNodeExecutionStateDetails:
     out: ComputeNodeExecutionStateDetails = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_iotsitewise.types.compute_node_error_code
 
-        out["code"] = capo_iotsitewise.types.compute_node_error_code.deserialize_json(
+        out["code"] = capo_iotsitewise.types.compute_node_error_code._deserialize_json(
             data["code"]
         )
     else:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ComputeNodeExecutionStateDetails:
     if data.get("details") is not None:
         import capo_iotsitewise.types.detailed_error_list
 
-        out["details"] = capo_iotsitewise.types.detailed_error_list.deserialize_json(
+        out["details"] = capo_iotsitewise.types.detailed_error_list._deserialize_json(
             data["details"]
         )
     return out

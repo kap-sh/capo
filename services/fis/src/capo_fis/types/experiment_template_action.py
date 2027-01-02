@@ -34,7 +34,7 @@ class ExperimentTemplateAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateAction:
+def _deserialize_json(data: dict) -> ExperimentTemplateAction:
     out: ExperimentTemplateAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:
         out["action_id"] = data["actionId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ExperimentTemplateAction:
         import capo_fis.types.experiment_template_action_parameter_map
 
         out["parameters"] = (
-            capo_fis.types.experiment_template_action_parameter_map.deserialize_json(
+            capo_fis.types.experiment_template_action_parameter_map._deserialize_json(
                 data["parameters"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ExperimentTemplateAction:
         import capo_fis.types.experiment_template_action_target_map
 
         out["targets"] = (
-            capo_fis.types.experiment_template_action_target_map.deserialize_json(
+            capo_fis.types.experiment_template_action_target_map._deserialize_json(
                 data["targets"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ExperimentTemplateAction:
         import capo_fis.types.experiment_template_action_start_after_list
 
         out["start_after"] = (
-            capo_fis.types.experiment_template_action_start_after_list.deserialize_json(
+            capo_fis.types.experiment_template_action_start_after_list._deserialize_json(
                 data["startAfter"]
             )
         )

@@ -8,6 +8,6 @@ class SAPODataMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SAPODataMetadata:
+def _deserialize_json(data: dict) -> SAPODataMetadata:
     out: SAPODataMetadata = {}  # type: ignore[typeddict-item]
     return out

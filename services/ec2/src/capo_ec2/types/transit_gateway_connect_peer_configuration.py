@@ -31,7 +31,7 @@ class TransitGatewayConnectPeerConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerConfiguration:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerConfiguration:
     out: TransitGatewayConnectPeerConfiguration = {}  # type: ignore[typeddict-item]
     child_transit_gateway_address = el.find("transitGatewayAddress")
     if child_transit_gateway_address is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerConfiguration
         import capo_ec2.types.inside_cidr_blocks_string_list
 
         out["inside_cidr_blocks"] = (
-            capo_ec2.types.inside_cidr_blocks_string_list.deserialize_ec2_query(
+            capo_ec2.types.inside_cidr_blocks_string_list._deserialize_ec2_query(
                 child_inside_cidr_blocks
             )
         )
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerConfiguration
     if child_protocol is not None:
         import capo_ec2.types.protocol_value
 
-        out["protocol"] = capo_ec2.types.protocol_value.deserialize_ec2_query(
+        out["protocol"] = capo_ec2.types.protocol_value._deserialize_ec2_query(
             child_protocol
         )
     child_bgp_configurations = el.find("bgpConfigurations")
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeerConfiguration
         import capo_ec2.types.transit_gateway_attachment_bgp_configuration_list
 
         out["bgp_configurations"] = (
-            capo_ec2.types.transit_gateway_attachment_bgp_configuration_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_bgp_configuration_list._deserialize_ec2_query(
                 child_bgp_configurations
             )
         )

@@ -56,14 +56,14 @@ class UpdateOpportunityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "primary_needs_from_aws" in value:
         import capo_partnercentral_selling.types.primary_needs_from_aws
 
         out["PrimaryNeedsFromAws"] = (
-            capo_partnercentral_selling.types.primary_needs_from_aws.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.primary_needs_from_aws._serialize_aws_json_1_0(
                 value["primary_needs_from_aws"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.national_security
 
         out["NationalSecurity"] = (
-            capo_partnercentral_selling.types.national_security.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.national_security._serialize_aws_json_1_0(
                 value["national_security"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.customer
 
         out["Customer"] = (
-            capo_partnercentral_selling.types.customer.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer._serialize_aws_json_1_0(
                 value["customer"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.project
 
         out["Project"] = (
-            capo_partnercentral_selling.types.project.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.project._serialize_aws_json_1_0(
                 value["project"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.opportunity_type
 
         out["OpportunityType"] = (
-            capo_partnercentral_selling.types.opportunity_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_type._serialize_aws_json_1_0(
                 value["opportunity_type"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.marketing
 
         out["Marketing"] = (
-            capo_partnercentral_selling.types.marketing.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.marketing._serialize_aws_json_1_0(
                 value["marketing"]
             )
         )
@@ -113,14 +113,14 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.software_revenue
 
         out["SoftwareRevenue"] = (
-            capo_partnercentral_selling.types.software_revenue.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.software_revenue._serialize_aws_json_1_0(
                 value["software_revenue"]
             )
         )
     import capo_partnercentral_selling.types.date_time
 
     out["LastModifiedDate"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
             value["last_modified_date"]
         )
     )
@@ -129,32 +129,32 @@ def serialize_aws_json_1_0(value: UpdateOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.life_cycle
 
         out["LifeCycle"] = (
-            capo_partnercentral_selling.types.life_cycle.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.life_cycle._serialize_aws_json_1_0(
                 value["life_cycle"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateOpportunityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateOpportunityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.customer
 
-        out["customer"] = capo_partnercentral_selling.types.customer.redact_sensitive(
+        out["customer"] = capo_partnercentral_selling.types.customer._redact_sensitive(
             value["customer"]
         )
     if "project" in value:
         import capo_partnercentral_selling.types.project
 
-        out["project"] = capo_partnercentral_selling.types.project.redact_sensitive(
+        out["project"] = capo_partnercentral_selling.types.project._redact_sensitive(
             value["project"]
         )
     if "software_revenue" in value:
         import capo_partnercentral_selling.types.software_revenue
 
         out["software_revenue"] = (
-            capo_partnercentral_selling.types.software_revenue.redact_sensitive(
+            capo_partnercentral_selling.types.software_revenue._redact_sensitive(
                 value["software_revenue"]
             )
         )
@@ -162,7 +162,7 @@ def redact_sensitive(value: UpdateOpportunityRequest) -> dict[str, Any]:
         import capo_partnercentral_selling.types.life_cycle
 
         out["life_cycle"] = (
-            capo_partnercentral_selling.types.life_cycle.redact_sensitive(
+            capo_partnercentral_selling.types.life_cycle._redact_sensitive(
                 value["life_cycle"]
             )
         )

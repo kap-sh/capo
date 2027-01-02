@@ -27,7 +27,7 @@ class ListSourceRepositoriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceRepositoriesItem:
+def _deserialize_json(data: dict) -> ListSourceRepositoriesItem:
     out: ListSourceRepositoriesItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ListSourceRepositoriesItem:
     if data.get("lastUpdatedTime") is not None:
         import capo_codecatalyst.types.timestamp
 
-        out["last_updated_time"] = capo_codecatalyst.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_codecatalyst.types.timestamp._deserialize_json(
             data["lastUpdatedTime"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ListSourceRepositoriesItem:
     if data.get("createdTime") is not None:
         import capo_codecatalyst.types.timestamp
 
-        out["created_time"] = capo_codecatalyst.types.timestamp.deserialize_json(
+        out["created_time"] = capo_codecatalyst.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     else:

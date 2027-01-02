@@ -23,13 +23,13 @@ class BatchAssociateDataSegmentsToDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchAssociateDataSegmentsToDatasetRequest) -> dict:
+def _serialize_json(value: BatchAssociateDataSegmentsToDatasetRequest) -> dict:
     out: dict = {}
     out["workspaceName"] = value["workspace_name"]
     import capo_iotsitewise.types.associate_data_segment_entries
 
     out["associateDataSegmentEntries"] = (
-        capo_iotsitewise.types.associate_data_segment_entries.serialize_json(
+        capo_iotsitewise.types.associate_data_segment_entries._serialize_json(
             value["associate_data_segment_entries"]
         )
     )

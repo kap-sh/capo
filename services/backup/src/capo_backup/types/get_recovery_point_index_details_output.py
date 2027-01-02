@@ -34,7 +34,7 @@ class GetRecoveryPointIndexDetailsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecoveryPointIndexDetailsOutput:
+def _deserialize_json(data: dict) -> GetRecoveryPointIndexDetailsOutput:
     out: GetRecoveryPointIndexDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:
         out["recovery_point_arn"] = data["RecoveryPointArn"]
@@ -45,25 +45,25 @@ def deserialize_json(data: dict) -> GetRecoveryPointIndexDetailsOutput:
     if data.get("IndexCreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["index_creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["index_creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["IndexCreationDate"]
         )
     if data.get("IndexDeletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["index_deletion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["index_deletion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["IndexDeletionDate"]
         )
     if data.get("IndexCompletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["index_completion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["index_completion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["IndexCompletionDate"]
         )
     if data.get("IndexStatus") is not None:
         import capo_backup.types.index_status
 
-        out["index_status"] = capo_backup.types.index_status.deserialize_json(
+        out["index_status"] = capo_backup.types.index_status._deserialize_json(
             data["IndexStatus"]
         )
     if data.get("IndexStatusMessage") is not None:

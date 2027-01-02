@@ -16,14 +16,14 @@ class GetMedicalScribeJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMedicalScribeJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMedicalScribeJobRequest) -> dict:
     out: dict = {}
     out["MedicalScribeJobName"] = value["medical_scribe_job_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMedicalScribeJobRequest) -> dict:
+def _serialize_cbor(value: GetMedicalScribeJobRequest) -> dict:
     out: dict = {}
     out["MedicalScribeJobName"] = value["medical_scribe_job_name"]
     return out

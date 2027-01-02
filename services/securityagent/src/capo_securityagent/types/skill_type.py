@@ -10,9 +10,9 @@ SkillType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SkillType) -> str:
+def _serialize_json(value: SkillType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SkillType:
+def _deserialize_json(data: str) -> SkillType:
     return cast(SkillType, data)

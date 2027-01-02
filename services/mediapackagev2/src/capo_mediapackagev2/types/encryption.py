@@ -25,14 +25,14 @@ class Encryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Encryption) -> dict:
+def _serialize_json(value: Encryption) -> dict:
     out: dict = {}
     if "constant_initialization_vector" in value:
         out["ConstantInitializationVector"] = value["constant_initialization_vector"]
     import capo_mediapackagev2.types.encryption_method
 
     out["EncryptionMethod"] = (
-        capo_mediapackagev2.types.encryption_method.serialize_json(
+        capo_mediapackagev2.types.encryption_method._serialize_json(
             value["encryption_method"]
         )
     )
@@ -45,14 +45,14 @@ def serialize_json(value: Encryption) -> dict:
     import capo_mediapackagev2.types.speke_key_provider
 
     out["SpekeKeyProvider"] = (
-        capo_mediapackagev2.types.speke_key_provider.serialize_json(
+        capo_mediapackagev2.types.speke_key_provider._serialize_json(
             value["speke_key_provider"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Encryption:
+def _deserialize_json(data: dict) -> Encryption:
     out: Encryption = {}  # type: ignore[typeddict-item]
     if data.get("ConstantInitializationVector") is not None:
         out["constant_initialization_vector"] = data["ConstantInitializationVector"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Encryption:
         import capo_mediapackagev2.types.encryption_method
 
         out["encryption_method"] = (
-            capo_mediapackagev2.types.encryption_method.deserialize_json(
+            capo_mediapackagev2.types.encryption_method._deserialize_json(
                 data["EncryptionMethod"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Encryption:
         import capo_mediapackagev2.types.speke_key_provider
 
         out["speke_key_provider"] = (
-            capo_mediapackagev2.types.speke_key_provider.deserialize_json(
+            capo_mediapackagev2.types.speke_key_provider._deserialize_json(
                 data["SpekeKeyProvider"]
             )
         )

@@ -19,13 +19,13 @@ class ListAssociatedCollectorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssociatedCollectorsOutput:
+def _deserialize_json(data: dict) -> ListAssociatedCollectorsOutput:
     out: ListAssociatedCollectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("associatedCollectors") is not None:
         import capo_continuum.types.associated_collectors
 
         out["associated_collectors"] = (
-            capo_continuum.types.associated_collectors.deserialize_json(
+            capo_continuum.types.associated_collectors._deserialize_json(
                 data["associatedCollectors"]
             )
         )

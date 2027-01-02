@@ -11,7 +11,7 @@ WorkspaceAssociationSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkspaceAssociationSearchSummaryList:
+def _deserialize_json(data: list) -> WorkspaceAssociationSearchSummaryList:
     import capo_connect.types.workspace_association_search_summary
 
     out: WorkspaceAssociationSearchSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WorkspaceAssociationSearchSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.workspace_association_search_summary.deserialize_json(
+            capo_connect.types.workspace_association_search_summary._deserialize_json(
                 item
             )
         )

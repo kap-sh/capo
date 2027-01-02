@@ -8,6 +8,6 @@ class GetPortfolioSummaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPortfolioSummaryRequest) -> dict:
+def _serialize_json(value: GetPortfolioSummaryRequest) -> dict:
     out: dict = {}
     return out

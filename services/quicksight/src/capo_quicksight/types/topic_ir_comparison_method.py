@@ -24,36 +24,36 @@ class TopicIRComparisonMethod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIRComparisonMethod) -> dict:
+def _serialize_json(value: TopicIRComparisonMethod) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_quicksight.types.comparison_method_type
 
-        out["Type"] = capo_quicksight.types.comparison_method_type.serialize_json(
+        out["Type"] = capo_quicksight.types.comparison_method_type._serialize_json(
             value["type"]
         )
     if "period" in value:
         import capo_quicksight.types.topic_time_granularity
 
-        out["Period"] = capo_quicksight.types.topic_time_granularity.serialize_json(
+        out["Period"] = capo_quicksight.types.topic_time_granularity._serialize_json(
             value["period"]
         )
     out["WindowSize"] = value.get("window_size", 0)
     return out
 
 
-def deserialize_json(data: dict) -> TopicIRComparisonMethod:
+def _deserialize_json(data: dict) -> TopicIRComparisonMethod:
     out: TopicIRComparisonMethod = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_quicksight.types.comparison_method_type
 
-        out["type"] = capo_quicksight.types.comparison_method_type.deserialize_json(
+        out["type"] = capo_quicksight.types.comparison_method_type._deserialize_json(
             data["Type"]
         )
     if data.get("Period") is not None:
         import capo_quicksight.types.topic_time_granularity
 
-        out["period"] = capo_quicksight.types.topic_time_granularity.deserialize_json(
+        out["period"] = capo_quicksight.types.topic_time_granularity._deserialize_json(
             data["Period"]
         )
     if data.get("WindowSize") is not None:

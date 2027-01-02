@@ -9,9 +9,9 @@ RegistrationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrationType) -> str:
+def _serialize_json(value: RegistrationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RegistrationType:
+def _deserialize_json(data: str) -> RegistrationType:
     return cast(RegistrationType, data)

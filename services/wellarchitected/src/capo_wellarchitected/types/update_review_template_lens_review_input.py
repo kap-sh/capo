@@ -20,14 +20,14 @@ class UpdateReviewTemplateLensReviewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReviewTemplateLensReviewInput) -> dict:
+def _serialize_json(value: UpdateReviewTemplateLensReviewInput) -> dict:
     out: dict = {}
     if "lens_notes" in value:
         out["LensNotes"] = value["lens_notes"]
     if "pillar_notes" in value:
         import capo_wellarchitected.types.pillar_notes
 
-        out["PillarNotes"] = capo_wellarchitected.types.pillar_notes.serialize_json(
+        out["PillarNotes"] = capo_wellarchitected.types.pillar_notes._serialize_json(
             value["pillar_notes"]
         )
     return out

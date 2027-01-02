@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput:
-    out: capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput = capo_securityagent.types.delete_target_domain_output.deserialize_json(
+    out: capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput = capo_securityagent.types.delete_target_domain_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -43,7 +43,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput:
-    out: capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput = capo_securityagent.types.delete_target_domain_output.deserialize_json(
+    out: capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput = capo_securityagent.types.delete_target_domain_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -90,7 +90,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_securityagent.types.delete_target_domain_input.serialize_json(input_),
+        capo_securityagent.types.delete_target_domain_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

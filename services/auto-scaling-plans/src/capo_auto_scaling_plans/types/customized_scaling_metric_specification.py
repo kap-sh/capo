@@ -28,7 +28,7 @@ class CustomizedScalingMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomizedScalingMetricSpecification) -> dict:
+def _serialize_aws_json_1_1(value: CustomizedScalingMetricSpecification) -> dict:
     out: dict = {}
     out["MetricName"] = value["metric_name"]
     out["Namespace"] = value["namespace"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: CustomizedScalingMetricSpecification) -> dict:
         import capo_auto_scaling_plans.types.metric_dimensions
 
         out["Dimensions"] = (
-            capo_auto_scaling_plans.types.metric_dimensions.serialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.metric_dimensions._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
     import capo_auto_scaling_plans.types.metric_statistic
 
     out["Statistic"] = (
-        capo_auto_scaling_plans.types.metric_statistic.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.metric_statistic._serialize_aws_json_1_1(
             value["statistic"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CustomizedScalingMetricSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomizedScalingMetricSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> CustomizedScalingMetricSpecification:
     out: CustomizedScalingMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomizedScalingMetricSpecification
         import capo_auto_scaling_plans.types.metric_dimensions
 
         out["dimensions"] = (
-            capo_auto_scaling_plans.types.metric_dimensions.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.metric_dimensions._deserialize_aws_json_1_1(
                 data["Dimensions"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomizedScalingMetricSpecification
         import capo_auto_scaling_plans.types.metric_statistic
 
         out["statistic"] = (
-            capo_auto_scaling_plans.types.metric_statistic.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.metric_statistic._deserialize_aws_json_1_1(
                 data["Statistic"]
             )
         )

@@ -17,7 +17,7 @@ class UpdateVTLDeviceTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateVTLDeviceTypeInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateVTLDeviceTypeInput) -> dict:
     out: dict = {}
     out["VTLDeviceARN"] = value["vtl_device_arn"]
     out["DeviceType"] = value["device_type"]

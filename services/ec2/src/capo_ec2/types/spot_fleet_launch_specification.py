@@ -79,7 +79,7 @@ class SpotFleetLaunchSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SpotFleetLaunchSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -88,7 +88,7 @@ def serialize_ec2_query(
     if "block_device_mappings" in value:
         import capo_ec2.types.block_device_mapping_list
 
-        capo_ec2.types.block_device_mapping_list.serialize_ec2_query(
+        capo_ec2.types.block_device_mapping_list._serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
     if "ebs_optimized" in value:
@@ -98,7 +98,7 @@ def serialize_ec2_query(
     if "iam_instance_profile" in value:
         import capo_ec2.types.iam_instance_profile_specification
 
-        capo_ec2.types.iam_instance_profile_specification.serialize_ec2_query(
+        capo_ec2.types.iam_instance_profile_specification._serialize_ec2_query(
             value["iam_instance_profile"], pairs, f"{key_prefix}IamInstanceProfile"
         )
     if "image_id" in value:
@@ -106,7 +106,7 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "kernel_id" in value:
@@ -116,19 +116,19 @@ def serialize_ec2_query(
     if "monitoring" in value:
         import capo_ec2.types.spot_fleet_monitoring
 
-        capo_ec2.types.spot_fleet_monitoring.serialize_ec2_query(
+        capo_ec2.types.spot_fleet_monitoring._serialize_ec2_query(
             value["monitoring"], pairs, f"{key_prefix}Monitoring"
         )
     if "network_interfaces" in value:
         import capo_ec2.types.instance_network_interface_specification_list
 
-        capo_ec2.types.instance_network_interface_specification_list.serialize_ec2_query(
+        capo_ec2.types.instance_network_interface_specification_list._serialize_ec2_query(
             value["network_interfaces"], pairs, f"{key_prefix}NetworkInterfaceSet"
         )
     if "placement" in value:
         import capo_ec2.types.spot_placement
 
-        capo_ec2.types.spot_placement.serialize_ec2_query(
+        capo_ec2.types.spot_placement._serialize_ec2_query(
             value["placement"], pairs, f"{key_prefix}Placement"
         )
     if "ramdisk_id" in value:
@@ -157,24 +157,24 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.spot_fleet_tag_specification_list
 
-        capo_ec2.types.spot_fleet_tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.spot_fleet_tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecificationSet"
         )
     if "instance_requirements" in value:
         import capo_ec2.types.instance_requirements
 
-        capo_ec2.types.instance_requirements.serialize_ec2_query(
+        capo_ec2.types.instance_requirements._serialize_ec2_query(
             value["instance_requirements"], pairs, f"{key_prefix}InstanceRequirements"
         )
     if "security_groups" in value:
         import capo_ec2.types.group_identifier_list
 
-        capo_ec2.types.group_identifier_list.serialize_ec2_query(
+        capo_ec2.types.group_identifier_list._serialize_ec2_query(
             value["security_groups"], pairs, f"{key_prefix}GroupSet"
         )
 
 
-def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
+def _deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
     out: SpotFleetLaunchSpecification = {}  # type: ignore[typeddict-item]
     child_addressing_type = el.find("addressingType")
     if child_addressing_type is not None:
@@ -184,7 +184,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
         import capo_ec2.types.block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.block_device_mapping_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )
@@ -196,7 +196,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
         import capo_ec2.types.iam_instance_profile_specification
 
         out["iam_instance_profile"] = (
-            capo_ec2.types.iam_instance_profile_specification.deserialize_ec2_query(
+            capo_ec2.types.iam_instance_profile_specification._deserialize_ec2_query(
                 child_iam_instance_profile
             )
         )
@@ -207,7 +207,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_kernel_id = el.find("kernelId")
@@ -220,7 +220,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
     if child_monitoring is not None:
         import capo_ec2.types.spot_fleet_monitoring
 
-        out["monitoring"] = capo_ec2.types.spot_fleet_monitoring.deserialize_ec2_query(
+        out["monitoring"] = capo_ec2.types.spot_fleet_monitoring._deserialize_ec2_query(
             child_monitoring
         )
     child_network_interfaces = el.find("networkInterfaceSet")
@@ -228,7 +228,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
         import capo_ec2.types.instance_network_interface_specification_list
 
         out["network_interfaces"] = (
-            capo_ec2.types.instance_network_interface_specification_list.deserialize_ec2_query(
+            capo_ec2.types.instance_network_interface_specification_list._deserialize_ec2_query(
                 child_network_interfaces
             )
         )
@@ -236,7 +236,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
     if child_placement is not None:
         import capo_ec2.types.spot_placement
 
-        out["placement"] = capo_ec2.types.spot_placement.deserialize_ec2_query(
+        out["placement"] = capo_ec2.types.spot_placement._deserialize_ec2_query(
             child_placement
         )
     child_ramdisk_id = el.find("ramdiskId")
@@ -259,7 +259,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
         import capo_ec2.types.spot_fleet_tag_specification_list
 
         out["tag_specifications"] = (
-            capo_ec2.types.spot_fleet_tag_specification_list.deserialize_ec2_query(
+            capo_ec2.types.spot_fleet_tag_specification_list._deserialize_ec2_query(
                 child_tag_specifications
             )
         )
@@ -268,7 +268,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
         import capo_ec2.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements.deserialize_ec2_query(
+            capo_ec2.types.instance_requirements._deserialize_ec2_query(
                 child_instance_requirements
             )
         )
@@ -277,14 +277,14 @@ def deserialize_ec2_query(el: Element) -> SpotFleetLaunchSpecification:
         import capo_ec2.types.group_identifier_list
 
         out["security_groups"] = (
-            capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+            capo_ec2.types.group_identifier_list._deserialize_ec2_query(
                 child_security_groups
             )
         )
     return out
 
 
-def redact_sensitive(value: SpotFleetLaunchSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: SpotFleetLaunchSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_data" in value:
         out["user_data"] = "*** Sensitive Data Redacted ***"

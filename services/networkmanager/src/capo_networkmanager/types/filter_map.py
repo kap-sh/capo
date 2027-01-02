@@ -13,10 +13,10 @@ FilterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FilterMap) -> dict:
+def _serialize_json(input_to_serialize: FilterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_networkmanager.types.filter_values
 
-        out[key] = capo_networkmanager.types.filter_values.serialize_json(value)
+        out[key] = capo_networkmanager.types.filter_values._serialize_json(value)
     return out

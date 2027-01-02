@@ -29,7 +29,7 @@ class ResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDetails) -> dict:
+def _serialize_aws_json_1_1(value: ResourceDetails) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     out["ResourceType"] = value["resource_type"]
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: ResourceDetails) -> dict:
         import capo_config_service.types.resource_configuration_schema_type
 
         out["ResourceConfigurationSchemaType"] = (
-            capo_config_service.types.resource_configuration_schema_type.serialize_aws_json_1_1(
+            capo_config_service.types.resource_configuration_schema_type._serialize_aws_json_1_1(
                 value["resource_configuration_schema_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
     out: ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
         import capo_config_service.types.resource_configuration_schema_type
 
         out["resource_configuration_schema_type"] = (
-            capo_config_service.types.resource_configuration_schema_type.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_configuration_schema_type._deserialize_aws_json_1_1(
                 data["ResourceConfigurationSchemaType"]
             )
         )

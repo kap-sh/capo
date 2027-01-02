@@ -14,14 +14,14 @@ class DeletePlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeletePlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeletePlanRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeletePlanRequest) -> dict:
+def _serialize_cbor(value: DeletePlanRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

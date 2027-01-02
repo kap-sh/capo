@@ -16,12 +16,12 @@ class UpdateDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataSourceResponse:
+def _deserialize_json(data: dict) -> UpdateDataSourceResponse:
     out: UpdateDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         import capo_bedrock_agent.types.data_source
 
-        out["data_source"] = capo_bedrock_agent.types.data_source.deserialize_json(
+        out["data_source"] = capo_bedrock_agent.types.data_source._deserialize_json(
             data["dataSource"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> UpdateDataSourceResponse:
     return out
 
 
-def redact_sensitive(value: UpdateDataSourceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataSourceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_source" in value:
         import capo_bedrock_agent.types.data_source
 
-        out["data_source"] = capo_bedrock_agent.types.data_source.redact_sensitive(
+        out["data_source"] = capo_bedrock_agent.types.data_source._redact_sensitive(
             value["data_source"]
         )
     return out

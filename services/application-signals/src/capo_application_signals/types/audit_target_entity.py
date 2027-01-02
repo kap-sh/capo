@@ -42,7 +42,7 @@ AuditTargetEntity: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditTargetEntity) -> dict:
+def _serialize_json(value: AuditTargetEntity) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AuditTargetEntity: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: AuditTargetEntity) -> dict:
         import capo_application_signals.types.service_entity
 
         return {
-            "Service": capo_application_signals.types.service_entity.serialize_json(
+            "Service": capo_application_signals.types.service_entity._serialize_json(
                 value["Service"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: AuditTargetEntity) -> dict:
         import capo_application_signals.types.service_level_objective_entity
 
         return {
-            "Slo": capo_application_signals.types.service_level_objective_entity.serialize_json(
+            "Slo": capo_application_signals.types.service_level_objective_entity._serialize_json(
                 value["Slo"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: AuditTargetEntity) -> dict:
         import capo_application_signals.types.service_operation_entity
 
         return {
-            "ServiceOperation": capo_application_signals.types.service_operation_entity.serialize_json(
+            "ServiceOperation": capo_application_signals.types.service_operation_entity._serialize_json(
                 value["ServiceOperation"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: AuditTargetEntity) -> dict:
         import capo_application_signals.types.canary_entity
 
         return {
-            "Canary": capo_application_signals.types.canary_entity.serialize_json(
+            "Canary": capo_application_signals.types.canary_entity._serialize_json(
                 value["Canary"]
             )
         }

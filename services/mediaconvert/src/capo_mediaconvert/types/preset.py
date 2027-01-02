@@ -33,7 +33,7 @@ class Preset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Preset:
+def _deserialize_json(data: dict) -> Preset:
     out: Preset = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Preset:
     if data.get("createdAt") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["created_at"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["created_at"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["createdAt"]
         )
     if data.get("description") is not None:
@@ -50,19 +50,21 @@ def deserialize_json(data: dict) -> Preset:
     if data.get("lastUpdated") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["last_updated"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
-            data["lastUpdated"]
+        out["last_updated"] = (
+            capo_mediaconvert.types.__timestamp_unix._deserialize_json(
+                data["lastUpdated"]
+            )
         )
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("settings") is not None:
         import capo_mediaconvert.types.preset_settings
 
-        out["settings"] = capo_mediaconvert.types.preset_settings.deserialize_json(
+        out["settings"] = capo_mediaconvert.types.preset_settings._deserialize_json(
             data["settings"]
         )
     if data.get("type") is not None:
         import capo_mediaconvert.types.type
 
-        out["type"] = capo_mediaconvert.types.type.deserialize_json(data["type"])
+        out["type"] = capo_mediaconvert.types.type._deserialize_json(data["type"])
     return out

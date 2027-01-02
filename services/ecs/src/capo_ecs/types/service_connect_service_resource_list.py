@@ -11,7 +11,7 @@ ServiceConnectServiceResourceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceConnectServiceResourceList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceConnectServiceResourceList:
     import capo_ecs.types.service_connect_service_resource
 
     out: ServiceConnectServiceResourceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ServiceConnectServiceResourceList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_connect_service_resource.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_service_resource._deserialize_aws_json_1_1(
                 item
             )
         )

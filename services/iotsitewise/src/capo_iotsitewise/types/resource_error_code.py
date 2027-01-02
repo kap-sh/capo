@@ -10,5 +10,5 @@ ResourceErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceErrorCode:
+def _deserialize_json(data: str) -> ResourceErrorCode:
     return cast(ResourceErrorCode, data)

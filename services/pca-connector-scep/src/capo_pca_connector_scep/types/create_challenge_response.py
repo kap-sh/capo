@@ -14,23 +14,23 @@ class CreateChallengeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChallengeResponse:
+def _deserialize_json(data: dict) -> CreateChallengeResponse:
     out: CreateChallengeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Challenge") is not None:
         import capo_pca_connector_scep.types.challenge
 
-        out["challenge"] = capo_pca_connector_scep.types.challenge.deserialize_json(
+        out["challenge"] = capo_pca_connector_scep.types.challenge._deserialize_json(
             data["Challenge"]
         )
     return out
 
 
-def redact_sensitive(value: CreateChallengeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChallengeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "challenge" in value:
         import capo_pca_connector_scep.types.challenge
 
-        out["challenge"] = capo_pca_connector_scep.types.challenge.redact_sensitive(
+        out["challenge"] = capo_pca_connector_scep.types.challenge._redact_sensitive(
             value["challenge"]
         )
     return out

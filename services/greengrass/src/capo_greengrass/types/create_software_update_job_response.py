@@ -18,7 +18,7 @@ class CreateSoftwareUpdateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSoftwareUpdateJobResponse:
+def _deserialize_json(data: dict) -> CreateSoftwareUpdateJobResponse:
     out: CreateSoftwareUpdateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("IotJobArn") is not None:
         out["iot_job_arn"] = data["IotJobArn"]

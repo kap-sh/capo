@@ -35,7 +35,7 @@ class DescribedAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedAccess:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedAccess:
     out: DescribedAccess = {}  # type: ignore[typeddict-item]
     if data.get("HomeDirectory") is not None:
         out["home_directory"] = data["HomeDirectory"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAccess:
         import capo_transfer.types.home_directory_mappings
 
         out["home_directory_mappings"] = (
-            capo_transfer.types.home_directory_mappings.deserialize_aws_json_1_1(
+            capo_transfer.types.home_directory_mappings._deserialize_aws_json_1_1(
                 data["HomeDirectoryMappings"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAccess:
         import capo_transfer.types.home_directory_type
 
         out["home_directory_type"] = (
-            capo_transfer.types.home_directory_type.deserialize_aws_json_1_1(
+            capo_transfer.types.home_directory_type._deserialize_aws_json_1_1(
                 data["HomeDirectoryType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAccess:
         import capo_transfer.types.posix_profile
 
         out["posix_profile"] = (
-            capo_transfer.types.posix_profile.deserialize_aws_json_1_1(
+            capo_transfer.types.posix_profile._deserialize_aws_json_1_1(
                 data["PosixProfile"]
             )
         )

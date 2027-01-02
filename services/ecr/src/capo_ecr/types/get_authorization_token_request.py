@@ -16,13 +16,13 @@ class GetAuthorizationTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAuthorizationTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAuthorizationTokenRequest) -> dict:
     out: dict = {}
     if "registry_ids" in value:
         import capo_ecr.types.get_authorization_token_registry_id_list
 
         out["registryIds"] = (
-            capo_ecr.types.get_authorization_token_registry_id_list.serialize_aws_json_1_1(
+            capo_ecr.types.get_authorization_token_registry_id_list._serialize_aws_json_1_1(
                 value["registry_ids"]
             )
         )

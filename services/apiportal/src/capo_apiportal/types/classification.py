@@ -12,5 +12,5 @@ Classification: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Classification:
+def _deserialize_json(data: str) -> Classification:
     return cast(Classification, data)

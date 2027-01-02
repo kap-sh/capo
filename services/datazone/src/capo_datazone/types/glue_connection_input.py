@@ -51,13 +51,13 @@ class GlueConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueConnectionInput) -> dict:
+def _serialize_json(value: GlueConnectionInput) -> dict:
     out: dict = {}
     if "connection_properties" in value:
         import capo_datazone.types.connection_properties
 
         out["connectionProperties"] = (
-            capo_datazone.types.connection_properties.serialize_json(
+            capo_datazone.types.connection_properties._serialize_json(
                 value["connection_properties"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: GlueConnectionInput) -> dict:
         import capo_datazone.types.physical_connection_requirements
 
         out["physicalConnectionRequirements"] = (
-            capo_datazone.types.physical_connection_requirements.serialize_json(
+            capo_datazone.types.physical_connection_requirements._serialize_json(
                 value["physical_connection_requirements"]
             )
         )
@@ -76,8 +76,10 @@ def serialize_json(value: GlueConnectionInput) -> dict:
     if "connection_type" in value:
         import capo_datazone.types.glue_connection_type
 
-        out["connectionType"] = capo_datazone.types.glue_connection_type.serialize_json(
-            value["connection_type"]
+        out["connectionType"] = (
+            capo_datazone.types.glue_connection_type._serialize_json(
+                value["connection_type"]
+            )
         )
     if "match_criteria" in value:
         out["matchCriteria"] = value["match_criteria"]
@@ -87,46 +89,46 @@ def serialize_json(value: GlueConnectionInput) -> dict:
         import capo_datazone.types.compute_environments_list
 
         out["validateForComputeEnvironments"] = (
-            capo_datazone.types.compute_environments_list.serialize_json(
+            capo_datazone.types.compute_environments_list._serialize_json(
                 value["validate_for_compute_environments"]
             )
         )
     if "spark_properties" in value:
         import capo_datazone.types.property_map
 
-        out["sparkProperties"] = capo_datazone.types.property_map.serialize_json(
+        out["sparkProperties"] = capo_datazone.types.property_map._serialize_json(
             value["spark_properties"]
         )
     if "athena_properties" in value:
         import capo_datazone.types.property_map
 
-        out["athenaProperties"] = capo_datazone.types.property_map.serialize_json(
+        out["athenaProperties"] = capo_datazone.types.property_map._serialize_json(
             value["athena_properties"]
         )
     if "python_properties" in value:
         import capo_datazone.types.property_map
 
-        out["pythonProperties"] = capo_datazone.types.property_map.serialize_json(
+        out["pythonProperties"] = capo_datazone.types.property_map._serialize_json(
             value["python_properties"]
         )
     if "authentication_configuration" in value:
         import capo_datazone.types.authentication_configuration_input
 
         out["authenticationConfiguration"] = (
-            capo_datazone.types.authentication_configuration_input.serialize_json(
+            capo_datazone.types.authentication_configuration_input._serialize_json(
                 value["authentication_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GlueConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: GlueConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_configuration" in value:
         import capo_datazone.types.authentication_configuration_input
 
         out["authentication_configuration"] = (
-            capo_datazone.types.authentication_configuration_input.redact_sensitive(
+            capo_datazone.types.authentication_configuration_input._redact_sensitive(
                 value["authentication_configuration"]
             )
         )

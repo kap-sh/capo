@@ -14,25 +14,25 @@ class IgwFirewallConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IgwFirewallConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IgwFirewallConfiguration) -> dict:
     out: dict = {}
     import capo_network_firewall.types.enforcement_mode
 
     out["EnforcementMode"] = (
-        capo_network_firewall.types.enforcement_mode.serialize_aws_json_1_0(
+        capo_network_firewall.types.enforcement_mode._serialize_aws_json_1_0(
             value["enforcement_mode"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IgwFirewallConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IgwFirewallConfiguration:
     out: IgwFirewallConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnforcementMode") is not None:
         import capo_network_firewall.types.enforcement_mode
 
         out["enforcement_mode"] = (
-            capo_network_firewall.types.enforcement_mode.deserialize_aws_json_1_0(
+            capo_network_firewall.types.enforcement_mode._deserialize_aws_json_1_0(
                 data["EnforcementMode"]
             )
         )
@@ -46,25 +46,25 @@ def deserialize_aws_json_1_0(data: dict) -> IgwFirewallConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IgwFirewallConfiguration) -> dict:
+def _serialize_cbor(value: IgwFirewallConfiguration) -> dict:
     out: dict = {}
     import capo_network_firewall.types.enforcement_mode
 
     out["EnforcementMode"] = (
-        capo_network_firewall.types.enforcement_mode.serialize_cbor(
+        capo_network_firewall.types.enforcement_mode._serialize_cbor(
             value["enforcement_mode"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> IgwFirewallConfiguration:
+def _deserialize_cbor(data: dict) -> IgwFirewallConfiguration:
     out: IgwFirewallConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnforcementMode") is not None:
         import capo_network_firewall.types.enforcement_mode
 
         out["enforcement_mode"] = (
-            capo_network_firewall.types.enforcement_mode.deserialize_cbor(
+            capo_network_firewall.types.enforcement_mode._deserialize_cbor(
                 data["EnforcementMode"]
             )
         )

@@ -38,36 +38,38 @@ class CreatePromptRouterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePromptRouterRequest) -> dict:
+def _serialize_json(value: CreatePromptRouterRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     out["promptRouterName"] = value["prompt_router_name"]
     import capo_bedrock.types.prompt_router_target_models
 
-    out["models"] = capo_bedrock.types.prompt_router_target_models.serialize_json(
+    out["models"] = capo_bedrock.types.prompt_router_target_models._serialize_json(
         value["models"]
     )
     if "description" in value:
         out["description"] = value["description"]
     import capo_bedrock.types.routing_criteria
 
-    out["routingCriteria"] = capo_bedrock.types.routing_criteria.serialize_json(
+    out["routingCriteria"] = capo_bedrock.types.routing_criteria._serialize_json(
         value["routing_criteria"]
     )
     import capo_bedrock.types.prompt_router_target_model
 
-    out["fallbackModel"] = capo_bedrock.types.prompt_router_target_model.serialize_json(
-        value["fallback_model"]
+    out["fallbackModel"] = (
+        capo_bedrock.types.prompt_router_target_model._serialize_json(
+            value["fallback_model"]
+        )
     )
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreatePromptRouterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePromptRouterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

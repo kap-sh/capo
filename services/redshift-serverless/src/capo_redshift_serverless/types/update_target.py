@@ -16,7 +16,7 @@ class UpdateTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateTarget:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateTarget:
     out: UpdateTarget = {}  # type: ignore[typeddict-item]
     if data.get("trackName") is not None:
         out["track_name"] = data["trackName"]

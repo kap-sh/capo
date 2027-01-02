@@ -19,11 +19,11 @@ class AddThingsToThingGroupParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddThingsToThingGroupParams) -> dict:
+def _serialize_json(value: AddThingsToThingGroupParams) -> dict:
     out: dict = {}
     import capo_iot.types.thing_group_names
 
-    out["thingGroupNames"] = capo_iot.types.thing_group_names.serialize_json(
+    out["thingGroupNames"] = capo_iot.types.thing_group_names._serialize_json(
         value["thing_group_names"]
     )
     if "override_dynamic_groups" in value:
@@ -31,12 +31,12 @@ def serialize_json(value: AddThingsToThingGroupParams) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AddThingsToThingGroupParams:
+def _deserialize_json(data: dict) -> AddThingsToThingGroupParams:
     out: AddThingsToThingGroupParams = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupNames") is not None:
         import capo_iot.types.thing_group_names
 
-        out["thing_group_names"] = capo_iot.types.thing_group_names.deserialize_json(
+        out["thing_group_names"] = capo_iot.types.thing_group_names._deserialize_json(
             data["thingGroupNames"]
         )
     else:

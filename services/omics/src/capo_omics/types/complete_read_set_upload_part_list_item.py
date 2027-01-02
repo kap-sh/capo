@@ -18,7 +18,7 @@ class CompleteReadSetUploadPartListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteReadSetUploadPartListItem) -> dict:
+def _serialize_json(value: CompleteReadSetUploadPartListItem) -> dict:
     out: dict = {}
     out["partNumber"] = value["part_number"]
     out["partSource"] = value["part_source"]

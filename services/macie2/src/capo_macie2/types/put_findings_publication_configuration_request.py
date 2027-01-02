@@ -19,7 +19,7 @@ class PutFindingsPublicationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFindingsPublicationConfigurationRequest) -> dict:
+def _serialize_json(value: PutFindingsPublicationConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -27,7 +27,7 @@ def serialize_json(value: PutFindingsPublicationConfigurationRequest) -> dict:
         import capo_macie2.types.security_hub_configuration
 
         out["securityHubConfiguration"] = (
-            capo_macie2.types.security_hub_configuration.serialize_json(
+            capo_macie2.types.security_hub_configuration._serialize_json(
                 value["security_hub_configuration"]
             )
         )

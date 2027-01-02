@@ -11,7 +11,7 @@ MatchingWorkflowList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MatchingWorkflowList:
+def _deserialize_json(data: list) -> MatchingWorkflowList:
     import capo_entityresolution.types.matching_workflow_summary
 
     out: MatchingWorkflowList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> MatchingWorkflowList:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.matching_workflow_summary.deserialize_json(item)
+            capo_entityresolution.types.matching_workflow_summary._deserialize_json(
+                item
+            )
         )
     return out

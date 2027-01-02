@@ -17,14 +17,14 @@ class ConversationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationSource) -> dict:
+def _serialize_json(value: ConversationSource) -> dict:
     out: dict = {}
     out["conversationId"] = value["conversation_id"]
     out["attachmentId"] = value["attachment_id"]
     return out
 
 
-def deserialize_json(data: dict) -> ConversationSource:
+def _deserialize_json(data: dict) -> ConversationSource:
     out: ConversationSource = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]

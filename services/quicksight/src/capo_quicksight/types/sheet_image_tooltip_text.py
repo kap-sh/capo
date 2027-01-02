@@ -14,14 +14,14 @@ class SheetImageTooltipText(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetImageTooltipText) -> dict:
+def _serialize_json(value: SheetImageTooltipText) -> dict:
     out: dict = {}
     if "plain_text" in value:
         out["PlainText"] = value["plain_text"]
     return out
 
 
-def deserialize_json(data: dict) -> SheetImageTooltipText:
+def _deserialize_json(data: dict) -> SheetImageTooltipText:
     out: SheetImageTooltipText = {}  # type: ignore[typeddict-item]
     if data.get("PlainText") is not None:
         out["plain_text"] = data["PlainText"]

@@ -8,6 +8,6 @@ class DeleteApplicationFromEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteApplicationFromEnvironmentResponse:
+def _deserialize_json(data: dict) -> DeleteApplicationFromEnvironmentResponse:
     out: DeleteApplicationFromEnvironmentResponse = {}  # type: ignore[typeddict-item]
     return out

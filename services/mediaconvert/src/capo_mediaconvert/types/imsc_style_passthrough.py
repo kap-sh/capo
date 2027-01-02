@@ -10,9 +10,9 @@ ImscStylePassthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImscStylePassthrough) -> str:
+def _serialize_json(value: ImscStylePassthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ImscStylePassthrough:
+def _deserialize_json(data: str) -> ImscStylePassthrough:
     return cast(ImscStylePassthrough, data)

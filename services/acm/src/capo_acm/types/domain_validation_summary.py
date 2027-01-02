@@ -23,7 +23,7 @@ class DomainValidationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainValidationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DomainValidationSummary:
     out: DomainValidationSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidationSummary:
         import capo_acm.types.validation_configuration
 
         out["active_validation_configuration"] = (
-            capo_acm.types.validation_configuration.deserialize_aws_json_1_1(
+            capo_acm.types.validation_configuration._deserialize_aws_json_1_1(
                 data["ActiveValidationConfiguration"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidationSummary:
         import capo_acm.types.validation_configuration
 
         out["requested_validation_configuration"] = (
-            capo_acm.types.validation_configuration.deserialize_aws_json_1_1(
+            capo_acm.types.validation_configuration._deserialize_aws_json_1_1(
                 data["RequestedValidationConfiguration"]
             )
         )

@@ -22,13 +22,13 @@ class HookConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HookConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: HookConfiguration) -> dict:
     out: dict = {}
     if "invocation_condition" in value:
         import capo_kendra.types.document_attribute_condition
 
         out["InvocationCondition"] = (
-            capo_kendra.types.document_attribute_condition.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_condition._serialize_aws_json_1_1(
                 value["invocation_condition"]
             )
         )
@@ -37,13 +37,13 @@ def serialize_aws_json_1_1(value: HookConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HookConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> HookConfiguration:
     out: HookConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InvocationCondition") is not None:
         import capo_kendra.types.document_attribute_condition
 
         out["invocation_condition"] = (
-            capo_kendra.types.document_attribute_condition.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_condition._deserialize_aws_json_1_1(
                 data["InvocationCondition"]
             )
         )

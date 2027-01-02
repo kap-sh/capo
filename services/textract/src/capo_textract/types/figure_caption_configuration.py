@@ -14,20 +14,22 @@ class FigureCaptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FigureCaptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FigureCaptionConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
-    out["State"] = capo_textract.types.state.serialize_aws_json_1_1(value["state"])
+    out["State"] = capo_textract.types.state._serialize_aws_json_1_1(value["state"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FigureCaptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FigureCaptionConfiguration:
     out: FigureCaptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_textract.types.state
 
-        out["state"] = capo_textract.types.state.deserialize_aws_json_1_1(data["State"])
+        out["state"] = capo_textract.types.state._deserialize_aws_json_1_1(
+            data["State"]
+        )
     else:
         import typing
 
@@ -36,20 +38,20 @@ def deserialize_aws_json_1_1(data: dict) -> FigureCaptionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FigureCaptionConfiguration) -> dict:
+def _serialize_cbor(value: FigureCaptionConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
-    out["State"] = capo_textract.types.state.serialize_cbor(value["state"])
+    out["State"] = capo_textract.types.state._serialize_cbor(value["state"])
     return out
 
 
-def deserialize_cbor(data: dict) -> FigureCaptionConfiguration:
+def _deserialize_cbor(data: dict) -> FigureCaptionConfiguration:
     out: FigureCaptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_textract.types.state
 
-        out["state"] = capo_textract.types.state.deserialize_cbor(data["State"])
+        out["state"] = capo_textract.types.state._deserialize_cbor(data["State"])
     else:
         import typing
 

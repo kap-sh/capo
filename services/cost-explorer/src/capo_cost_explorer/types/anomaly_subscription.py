@@ -37,7 +37,7 @@ class AnomalySubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalySubscription) -> dict:
+def _serialize_aws_json_1_1(value: AnomalySubscription) -> dict:
     out: dict = {}
     if "subscription_arn" in value:
         out["SubscriptionArn"] = value["subscription_arn"]
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: AnomalySubscription) -> dict:
     import capo_cost_explorer.types.monitor_arn_list
 
     out["MonitorArnList"] = (
-        capo_cost_explorer.types.monitor_arn_list.serialize_aws_json_1_1(
+        capo_cost_explorer.types.monitor_arn_list._serialize_aws_json_1_1(
             value["monitor_arn_list"]
         )
     )
     import capo_cost_explorer.types.subscribers
 
-    out["Subscribers"] = capo_cost_explorer.types.subscribers.serialize_aws_json_1_1(
+    out["Subscribers"] = capo_cost_explorer.types.subscribers._serialize_aws_json_1_1(
         value["subscribers"]
     )
     if "threshold" in value:
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: AnomalySubscription) -> dict:
     import capo_cost_explorer.types.anomaly_subscription_frequency
 
     out["Frequency"] = (
-        capo_cost_explorer.types.anomaly_subscription_frequency.serialize_aws_json_1_1(
+        capo_cost_explorer.types.anomaly_subscription_frequency._serialize_aws_json_1_1(
             value["frequency"]
         )
     )
@@ -77,14 +77,14 @@ def serialize_aws_json_1_1(value: AnomalySubscription) -> dict:
         import capo_cost_explorer.types.expression
 
         out["ThresholdExpression"] = (
-            capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+            capo_cost_explorer.types.expression._serialize_aws_json_1_1(
                 value["threshold_expression"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AnomalySubscription:
+def _deserialize_aws_json_1_1(data: dict) -> AnomalySubscription:
     out: AnomalySubscription = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionArn") is not None:
         out["subscription_arn"] = data["SubscriptionArn"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalySubscription:
         import capo_cost_explorer.types.monitor_arn_list
 
         out["monitor_arn_list"] = (
-            capo_cost_explorer.types.monitor_arn_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.monitor_arn_list._deserialize_aws_json_1_1(
                 data["MonitorArnList"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalySubscription:
         import capo_cost_explorer.types.subscribers
 
         out["subscribers"] = (
-            capo_cost_explorer.types.subscribers.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.subscribers._deserialize_aws_json_1_1(
                 data["Subscribers"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalySubscription:
         import capo_cost_explorer.types.anomaly_subscription_frequency
 
         out["frequency"] = (
-            capo_cost_explorer.types.anomaly_subscription_frequency.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.anomaly_subscription_frequency._deserialize_aws_json_1_1(
                 data["Frequency"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalySubscription:
         import capo_cost_explorer.types.expression
 
         out["threshold_expression"] = (
-            capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.expression._deserialize_aws_json_1_1(
                 data["ThresholdExpression"]
             )
         )

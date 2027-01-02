@@ -44,7 +44,7 @@ class EndpointSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointSetting:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointSetting:
     out: EndpointSetting = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointSetting:
         import capo_database_migration_service.types.endpoint_setting_type_value
 
         out["type"] = (
-            capo_database_migration_service.types.endpoint_setting_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.endpoint_setting_type_value._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointSetting:
         import capo_database_migration_service.types.endpoint_setting_enum_values
 
         out["enum_values"] = (
-            capo_database_migration_service.types.endpoint_setting_enum_values.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.endpoint_setting_enum_values._deserialize_aws_json_1_1(
                 data["EnumValues"]
             )
         )

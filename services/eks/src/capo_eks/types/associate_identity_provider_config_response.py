@@ -16,14 +16,14 @@ class AssociateIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateIdentityProviderConfigResponse:
+def _deserialize_json(data: dict) -> AssociateIdentityProviderConfigResponse:
     out: AssociateIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:
         import capo_eks.types.update
 
-        out["update"] = capo_eks.types.update.deserialize_json(data["update"])
+        out["update"] = capo_eks.types.update._deserialize_json(data["update"])
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     return out

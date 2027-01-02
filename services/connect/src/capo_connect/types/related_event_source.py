@@ -34,7 +34,7 @@ class RelatedEventSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedEventSource) -> dict:
+def _serialize_json(value: RelatedEventSource) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     if "parent_alias" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: RelatedEventSource) -> dict:
         import capo_connect.types.relationship_cardinality
 
         out["RelationshipCardinality"] = (
-            capo_connect.types.relationship_cardinality.serialize_json(
+            capo_connect.types.relationship_cardinality._serialize_json(
                 value["relationship_cardinality"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: RelatedEventSource) -> dict:
         import capo_connect.types.related_event_source_condition_list
 
         out["Conditions"] = (
-            capo_connect.types.related_event_source_condition_list.serialize_json(
+            capo_connect.types.related_event_source_condition_list._serialize_json(
                 value["conditions"]
             )
         )
@@ -60,14 +60,14 @@ def serialize_json(value: RelatedEventSource) -> dict:
         import capo_connect.types.relationship_cardinality_reduction
 
         out["RelationshipCardinalityReduction"] = (
-            capo_connect.types.relationship_cardinality_reduction.serialize_json(
+            capo_connect.types.relationship_cardinality_reduction._serialize_json(
                 value["relationship_cardinality_reduction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RelatedEventSource:
+def _deserialize_json(data: dict) -> RelatedEventSource:
     out: RelatedEventSource = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> RelatedEventSource:
         import capo_connect.types.relationship_cardinality
 
         out["relationship_cardinality"] = (
-            capo_connect.types.relationship_cardinality.deserialize_json(
+            capo_connect.types.relationship_cardinality._deserialize_json(
                 data["RelationshipCardinality"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RelatedEventSource:
         import capo_connect.types.related_event_source_condition_list
 
         out["conditions"] = (
-            capo_connect.types.related_event_source_condition_list.deserialize_json(
+            capo_connect.types.related_event_source_condition_list._deserialize_json(
                 data["Conditions"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> RelatedEventSource:
         import capo_connect.types.relationship_cardinality_reduction
 
         out["relationship_cardinality_reduction"] = (
-            capo_connect.types.relationship_cardinality_reduction.deserialize_json(
+            capo_connect.types.relationship_cardinality_reduction._deserialize_json(
                 data["RelationshipCardinalityReduction"]
             )
         )

@@ -11,20 +11,20 @@ AwsEcsServicePlacementStrategiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServicePlacementStrategiesList) -> list:
+def _serialize_json(value: AwsEcsServicePlacementStrategiesList) -> list:
     import capo_securityhub.types.aws_ecs_service_placement_strategies_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_service_placement_strategies_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_placement_strategies_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsServicePlacementStrategiesList:
+def _deserialize_json(data: list) -> AwsEcsServicePlacementStrategiesList:
     import capo_securityhub.types.aws_ecs_service_placement_strategies_details
 
     out: AwsEcsServicePlacementStrategiesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEcsServicePlacementStrategiesList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_service_placement_strategies_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_placement_strategies_details._deserialize_json(
                 item
             )
         )

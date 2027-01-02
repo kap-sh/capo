@@ -34,7 +34,7 @@ class VpcEndpointAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociation:
+def _deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociation:
     out: VpcEndpointAssociation = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociationId") is not None:
         out["vpc_endpoint_association_id"] = data["VpcEndpointAssociationId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociation:
         import capo_network_firewall.types.subnet_mapping
 
         out["subnet_mapping"] = (
-            capo_network_firewall.types.subnet_mapping.deserialize_aws_json_1_0(
+            capo_network_firewall.types.subnet_mapping._deserialize_aws_json_1_0(
                 data["SubnetMapping"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociation:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VpcEndpointAssociation:
+def _deserialize_cbor(data: dict) -> VpcEndpointAssociation:
     out: VpcEndpointAssociation = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociationId") is not None:
         out["vpc_endpoint_association_id"] = data["VpcEndpointAssociationId"]
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> VpcEndpointAssociation:
         import capo_network_firewall.types.subnet_mapping
 
         out["subnet_mapping"] = (
-            capo_network_firewall.types.subnet_mapping.deserialize_cbor(
+            capo_network_firewall.types.subnet_mapping._deserialize_cbor(
                 data["SubnetMapping"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> VpcEndpointAssociation:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     return out

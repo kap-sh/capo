@@ -11,7 +11,7 @@ GatewayRules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GatewayRules:
+def _deserialize_json(data: list) -> GatewayRules:
     import capo_bedrock_agentcore_control.types.gateway_rule_detail
 
     out: GatewayRules = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> GatewayRules:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.gateway_rule_detail.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rule_detail._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: GatewayRules) -> list[Any]:
+def _redact_sensitive(value: GatewayRules) -> list[Any]:
     import capo_bedrock_agentcore_control.types.gateway_rule_detail
 
     return [
-        capo_bedrock_agentcore_control.types.gateway_rule_detail.redact_sensitive(item)
+        capo_bedrock_agentcore_control.types.gateway_rule_detail._redact_sensitive(item)
         for item in value
     ]

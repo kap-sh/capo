@@ -46,7 +46,7 @@ class CreateNetworkingFlexCostAllocationPolicyRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateNetworkingFlexCostAllocationPolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -55,19 +55,19 @@ def serialize_ec2_query(
     if "network_resource_type" in value:
         import capo_ec2.types.flex_cost_allocation_network_resource_type
 
-        capo_ec2.types.flex_cost_allocation_network_resource_type.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_network_resource_type._serialize_ec2_query(
             value["network_resource_type"], pairs, f"{key_prefix}NetworkResourceType"
         )
     if "nat_fca_policy_document" in value:
         import capo_ec2.types.nat_flex_cost_allocation_policy_document
 
-        capo_ec2.types.nat_flex_cost_allocation_policy_document.serialize_ec2_query(
+        capo_ec2.types.nat_flex_cost_allocation_policy_document._serialize_ec2_query(
             value["nat_fca_policy_document"], pairs, f"{key_prefix}NatFcaPolicyDocument"
         )
     if "instance_fca_policy_document" in value:
         import capo_ec2.types.instance_flex_cost_allocation_policy_document
 
-        capo_ec2.types.instance_flex_cost_allocation_policy_document.serialize_ec2_query(
+        capo_ec2.types.instance_flex_cost_allocation_policy_document._serialize_ec2_query(
             value["instance_fca_policy_document"],
             pairs,
             f"{key_prefix}InstanceFcaPolicyDocument",
@@ -75,7 +75,7 @@ def serialize_ec2_query(
     if "pcx_fca_policy_document" in value:
         import capo_ec2.types.pcx_flex_cost_allocation_policy_document
 
-        capo_ec2.types.pcx_flex_cost_allocation_policy_document.serialize_ec2_query(
+        capo_ec2.types.pcx_flex_cost_allocation_policy_document._serialize_ec2_query(
             value["pcx_fca_policy_document"], pairs, f"{key_prefix}PcxFcaPolicyDocument"
         )
     if "show_back_enabled" in value:
@@ -90,7 +90,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "client_token" in value:

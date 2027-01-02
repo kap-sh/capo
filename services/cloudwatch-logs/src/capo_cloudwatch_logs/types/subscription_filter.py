@@ -56,7 +56,7 @@ class SubscriptionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
+def _deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
     out: SubscriptionFilter = {}  # type: ignore[typeddict-item]
     if data.get("filterName") is not None:
         out["filter_name"] = data["filterName"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
         import capo_cloudwatch_logs.types.distribution
 
         out["distribution"] = (
-            capo_cloudwatch_logs.types.distribution.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.distribution._deserialize_aws_json_1_1(
                 data["distribution"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
         import capo_cloudwatch_logs.types.emit_system_fields
 
         out["emit_system_fields"] = (
-            capo_cloudwatch_logs.types.emit_system_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.emit_system_fields._deserialize_aws_json_1_1(
                 data["emitSystemFields"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
         import capo_cloudwatch_logs.types.otlp_destination_configuration
 
         out["otlp_destination"] = (
-            capo_cloudwatch_logs.types.otlp_destination_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.otlp_destination_configuration._deserialize_aws_json_1_1(
                 data["otlpDestination"]
             )
         )

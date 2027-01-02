@@ -11,7 +11,7 @@ ProfileObjectTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileObjectTypeList:
+def _deserialize_json(data: list) -> ProfileObjectTypeList:
     import capo_customer_profiles.types.list_profile_object_type_item
 
     out: ProfileObjectTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProfileObjectTypeList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.list_profile_object_type_item.deserialize_json(
+            capo_customer_profiles.types.list_profile_object_type_item._deserialize_json(
                 item
             )
         )

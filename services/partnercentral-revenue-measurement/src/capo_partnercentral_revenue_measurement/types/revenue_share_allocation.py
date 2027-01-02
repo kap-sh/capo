@@ -41,12 +41,12 @@ class RevenueShareAllocation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueShareAllocation) -> dict:
+def _serialize_cbor(value: RevenueShareAllocation) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action
 
     out["Action"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action._serialize_cbor(
             value["action"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_cbor(value: RevenueShareAllocation) -> dict:
     import capo_partnercentral_revenue_measurement.types.entity_type
 
     out["EntityType"] = (
-        capo_partnercentral_revenue_measurement.types.entity_type.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.entity_type._serialize_cbor(
             value["entity_type"]
         )
     )
@@ -70,14 +70,14 @@ def serialize_cbor(value: RevenueShareAllocation) -> dict:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["Status"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._serialize_cbor(
                 value["status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RevenueShareAllocation) -> dict[str, Any]:
+def _redact_sensitive(value: RevenueShareAllocation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_aws_account_id" in value:
         out["customer_aws_account_id"] = "*** Sensitive Data Redacted ***"

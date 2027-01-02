@@ -14,10 +14,10 @@ class ListTagsForVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForVaultOutput:
+def _deserialize_json(data: dict) -> ListTagsForVaultOutput:
     out: ListTagsForVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_glacier.types.tag_map
 
-        out["tags"] = capo_glacier.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_glacier.types.tag_map._deserialize_json(data["Tags"])
     return out

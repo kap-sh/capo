@@ -17,6 +17,6 @@ class ListGraphsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGraphsInput) -> dict:
+def _serialize_json(value: ListGraphsInput) -> dict:
     out: dict = {}
     return out

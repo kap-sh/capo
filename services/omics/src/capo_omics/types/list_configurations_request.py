@@ -18,6 +18,6 @@ class ListConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationsRequest) -> dict:
+def _serialize_json(value: ListConfigurationsRequest) -> dict:
     out: dict = {}
     return out

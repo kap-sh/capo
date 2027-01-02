@@ -41,7 +41,7 @@ class UserDefinedFunction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserDefinedFunction:
+def _deserialize_aws_json_1_1(data: dict) -> UserDefinedFunction:
     out: UserDefinedFunction = {}  # type: ignore[typeddict-item]
     if data.get("FunctionName") is not None:
         out["function_name"] = data["FunctionName"]
@@ -54,26 +54,26 @@ def deserialize_aws_json_1_1(data: dict) -> UserDefinedFunction:
     if data.get("FunctionType") is not None:
         import capo_glue.types.function_type
 
-        out["function_type"] = capo_glue.types.function_type.deserialize_aws_json_1_1(
+        out["function_type"] = capo_glue.types.function_type._deserialize_aws_json_1_1(
             data["FunctionType"]
         )
     if data.get("OwnerType") is not None:
         import capo_glue.types.principal_type
 
-        out["owner_type"] = capo_glue.types.principal_type.deserialize_aws_json_1_1(
+        out["owner_type"] = capo_glue.types.principal_type._deserialize_aws_json_1_1(
             data["OwnerType"]
         )
     if data.get("CreateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["create_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("ResourceUris") is not None:
         import capo_glue.types.resource_uri_list
 
         out["resource_uris"] = (
-            capo_glue.types.resource_uri_list.deserialize_aws_json_1_1(
+            capo_glue.types.resource_uri_list._deserialize_aws_json_1_1(
                 data["ResourceUris"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserDefinedFunction:
         import capo_glue.types.governance_mode
 
         out["governance_mode"] = (
-            capo_glue.types.governance_mode.deserialize_aws_json_1_1(
+            capo_glue.types.governance_mode._deserialize_aws_json_1_1(
                 data["GovernanceMode"]
             )
         )

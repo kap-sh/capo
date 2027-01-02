@@ -98,7 +98,7 @@ class InstanceNetworkInterfaceSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict:
+def _serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict:
     out: dict = {}
     if "associate_carrier_ip_address" in value:
         out["AssociateCarrierIpAddress"] = value["associate_carrier_ip_address"]
@@ -108,7 +108,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.connection_tracking_specification_request
 
         out["ConnectionTrackingSpecification"] = (
-            capo_workspaces_instances.types.connection_tracking_specification_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.connection_tracking_specification_request._serialize_aws_json_1_0(
                 value["connection_tracking_specification"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.ena_srd_specification_request
 
         out["EnaSrdSpecification"] = (
-            capo_workspaces_instances.types.ena_srd_specification_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ena_srd_specification_request._serialize_aws_json_1_0(
                 value["ena_srd_specification"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.interface_type_enum
 
         out["InterfaceType"] = (
-            capo_workspaces_instances.types.interface_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.interface_type_enum._serialize_aws_json_1_0(
                 value["interface_type"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.ipv4_prefixes
 
         out["Ipv4Prefixes"] = (
-            capo_workspaces_instances.types.ipv4_prefixes.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ipv4_prefixes._serialize_aws_json_1_0(
                 value["ipv4_prefixes"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.ipv6_addresses
 
         out["Ipv6Addresses"] = (
-            capo_workspaces_instances.types.ipv6_addresses.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ipv6_addresses._serialize_aws_json_1_0(
                 value["ipv6_addresses"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.ipv6_prefixes
 
         out["Ipv6Prefixes"] = (
-            capo_workspaces_instances.types.ipv6_prefixes.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ipv6_prefixes._serialize_aws_json_1_0(
                 value["ipv6_prefixes"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.private_ip_addresses
 
         out["PrivateIpAddresses"] = (
-            capo_workspaces_instances.types.private_ip_addresses.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.private_ip_addresses._serialize_aws_json_1_0(
                 value["private_ip_addresses"]
             )
         )
@@ -186,7 +186,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
         import capo_workspaces_instances.types.security_group_ids
 
         out["Groups"] = (
-            capo_workspaces_instances.types.security_group_ids.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.security_group_ids._serialize_aws_json_1_0(
                 value["groups"]
             )
         )
@@ -196,7 +196,7 @@ def serialize_aws_json_1_0(value: InstanceNetworkInterfaceSpecification) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
+def _serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
     out: dict = {}
     if "associate_carrier_ip_address" in value:
         out["AssociateCarrierIpAddress"] = value["associate_carrier_ip_address"]
@@ -206,7 +206,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.connection_tracking_specification_request
 
         out["ConnectionTrackingSpecification"] = (
-            capo_workspaces_instances.types.connection_tracking_specification_request.serialize_cbor(
+            capo_workspaces_instances.types.connection_tracking_specification_request._serialize_cbor(
                 value["connection_tracking_specification"]
             )
         )
@@ -218,7 +218,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.ena_srd_specification_request
 
         out["EnaSrdSpecification"] = (
-            capo_workspaces_instances.types.ena_srd_specification_request.serialize_cbor(
+            capo_workspaces_instances.types.ena_srd_specification_request._serialize_cbor(
                 value["ena_srd_specification"]
             )
         )
@@ -226,7 +226,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.interface_type_enum
 
         out["InterfaceType"] = (
-            capo_workspaces_instances.types.interface_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.interface_type_enum._serialize_cbor(
                 value["interface_type"]
             )
         )
@@ -234,7 +234,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.ipv4_prefixes
 
         out["Ipv4Prefixes"] = (
-            capo_workspaces_instances.types.ipv4_prefixes.serialize_cbor(
+            capo_workspaces_instances.types.ipv4_prefixes._serialize_cbor(
                 value["ipv4_prefixes"]
             )
         )
@@ -246,7 +246,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.ipv6_addresses
 
         out["Ipv6Addresses"] = (
-            capo_workspaces_instances.types.ipv6_addresses.serialize_cbor(
+            capo_workspaces_instances.types.ipv6_addresses._serialize_cbor(
                 value["ipv6_addresses"]
             )
         )
@@ -254,7 +254,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.ipv6_prefixes
 
         out["Ipv6Prefixes"] = (
-            capo_workspaces_instances.types.ipv6_prefixes.serialize_cbor(
+            capo_workspaces_instances.types.ipv6_prefixes._serialize_cbor(
                 value["ipv6_prefixes"]
             )
         )
@@ -272,7 +272,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.private_ip_addresses
 
         out["PrivateIpAddresses"] = (
-            capo_workspaces_instances.types.private_ip_addresses.serialize_cbor(
+            capo_workspaces_instances.types.private_ip_addresses._serialize_cbor(
                 value["private_ip_addresses"]
             )
         )
@@ -284,7 +284,7 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
         import capo_workspaces_instances.types.security_group_ids
 
         out["Groups"] = (
-            capo_workspaces_instances.types.security_group_ids.serialize_cbor(
+            capo_workspaces_instances.types.security_group_ids._serialize_cbor(
                 value["groups"]
             )
         )
@@ -293,13 +293,13 @@ def serialize_cbor(value: InstanceNetworkInterfaceSpecification) -> dict:
     return out
 
 
-def redact_sensitive(value: InstanceNetworkInterfaceSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceNetworkInterfaceSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ipv6_addresses" in value:
         import capo_workspaces_instances.types.ipv6_addresses
 
         out["ipv6_addresses"] = (
-            capo_workspaces_instances.types.ipv6_addresses.redact_sensitive(
+            capo_workspaces_instances.types.ipv6_addresses._redact_sensitive(
                 value["ipv6_addresses"]
             )
         )
@@ -309,7 +309,7 @@ def redact_sensitive(value: InstanceNetworkInterfaceSpecification) -> dict[str, 
         import capo_workspaces_instances.types.private_ip_addresses
 
         out["private_ip_addresses"] = (
-            capo_workspaces_instances.types.private_ip_addresses.redact_sensitive(
+            capo_workspaces_instances.types.private_ip_addresses._redact_sensitive(
                 value["private_ip_addresses"]
             )
         )

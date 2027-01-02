@@ -11,18 +11,18 @@ CapabilityHealthReasonList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityHealthReasonList) -> list:
+def _serialize_json(value: CapabilityHealthReasonList) -> list:
     import capo_groundstation.types.capability_health_reason
 
     out: list = []
     for item in value:
         out.append(
-            capo_groundstation.types.capability_health_reason.serialize_json(item)
+            capo_groundstation.types.capability_health_reason._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CapabilityHealthReasonList:
+def _deserialize_json(data: list) -> CapabilityHealthReasonList:
     import capo_groundstation.types.capability_health_reason
 
     out: CapabilityHealthReasonList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CapabilityHealthReasonList:
         if item is None:
             continue
         out.append(
-            capo_groundstation.types.capability_health_reason.deserialize_json(item)
+            capo_groundstation.types.capability_health_reason._deserialize_json(item)
         )
     return out

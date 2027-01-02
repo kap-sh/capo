@@ -6,18 +6,18 @@ LoaContentType: TypeAlias = Literal["application/pdf",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoaContentType) -> str:
+def _serialize_aws_json_1_1(value: LoaContentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LoaContentType:
+def _deserialize_aws_json_1_1(data: str) -> LoaContentType:
     return cast(LoaContentType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LoaContentType) -> str:
+def _serialize_cbor(value: LoaContentType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> LoaContentType:
+def _deserialize_cbor(data: str) -> LoaContentType:
     return cast(LoaContentType, data)

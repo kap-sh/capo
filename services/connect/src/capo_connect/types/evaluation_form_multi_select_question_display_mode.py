@@ -9,9 +9,9 @@ EvaluationFormMultiSelectQuestionDisplayMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormMultiSelectQuestionDisplayMode) -> str:
+def _serialize_json(value: EvaluationFormMultiSelectQuestionDisplayMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormMultiSelectQuestionDisplayMode:
+def _deserialize_json(data: str) -> EvaluationFormMultiSelectQuestionDisplayMode:
     return cast(EvaluationFormMultiSelectQuestionDisplayMode, data)

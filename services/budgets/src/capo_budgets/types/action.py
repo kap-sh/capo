@@ -40,7 +40,7 @@ class Action(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Action:
+def _deserialize_aws_json_1_1(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("ActionId") is not None:
         out["action_id"] = data["ActionId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
         import capo_budgets.types.notification_type
 
         out["notification_type"] = (
-            capo_budgets.types.notification_type.deserialize_aws_json_1_1(
+            capo_budgets.types.notification_type._deserialize_aws_json_1_1(
                 data["NotificationType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
     if data.get("ActionType") is not None:
         import capo_budgets.types.action_type
 
-        out["action_type"] = capo_budgets.types.action_type.deserialize_aws_json_1_1(
+        out["action_type"] = capo_budgets.types.action_type._deserialize_aws_json_1_1(
             data["ActionType"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
         import capo_budgets.types.action_threshold
 
         out["action_threshold"] = (
-            capo_budgets.types.action_threshold.deserialize_aws_json_1_1(
+            capo_budgets.types.action_threshold._deserialize_aws_json_1_1(
                 data["ActionThreshold"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
     if data.get("Definition") is not None:
         import capo_budgets.types.definition
 
-        out["definition"] = capo_budgets.types.definition.deserialize_aws_json_1_1(
+        out["definition"] = capo_budgets.types.definition._deserialize_aws_json_1_1(
             data["Definition"]
         )
     else:
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
         import capo_budgets.types.approval_model
 
         out["approval_model"] = (
-            capo_budgets.types.approval_model.deserialize_aws_json_1_1(
+            capo_budgets.types.approval_model._deserialize_aws_json_1_1(
                 data["ApprovalModel"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
     if data.get("Status") is not None:
         import capo_budgets.types.action_status
 
-        out["status"] = capo_budgets.types.action_status.deserialize_aws_json_1_1(
+        out["status"] = capo_budgets.types.action_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
     if data.get("Subscribers") is not None:
         import capo_budgets.types.subscribers
 
-        out["subscribers"] = capo_budgets.types.subscribers.deserialize_aws_json_1_1(
+        out["subscribers"] = capo_budgets.types.subscribers._deserialize_aws_json_1_1(
             data["Subscribers"]
         )
     else:
@@ -133,12 +133,12 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
     return out
 
 
-def redact_sensitive(value: Action) -> dict[str, Any]:
+def _redact_sensitive(value: Action) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribers" in value:
         import capo_budgets.types.subscribers
 
-        out["subscribers"] = capo_budgets.types.subscribers.redact_sensitive(
+        out["subscribers"] = capo_budgets.types.subscribers._redact_sensitive(
             value["subscribers"]
         )
     return out

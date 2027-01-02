@@ -17,7 +17,7 @@ class MergeConstruct(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeConstruct) -> dict:
+def _serialize_json(value: MergeConstruct) -> dict:
     out: dict = {}
     if "segment_id" in value:
         out["segmentID"] = value["segment_id"]

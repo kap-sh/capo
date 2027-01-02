@@ -26,7 +26,7 @@ class HarnessManagedMemoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessManagedMemoryConfiguration) -> dict:
+def _serialize_json(value: HarnessManagedMemoryConfiguration) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: HarnessManagedMemoryConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_managed_memory_strategy_list
 
         out["strategies"] = (
-            capo_bedrock_agentcore_control.types.harness_managed_memory_strategy_list.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_managed_memory_strategy_list._serialize_json(
                 value["strategies"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: HarnessManagedMemoryConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessManagedMemoryConfiguration:
+def _deserialize_json(data: dict) -> HarnessManagedMemoryConfiguration:
     out: HarnessManagedMemoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> HarnessManagedMemoryConfiguration:
         import capo_bedrock_agentcore_control.types.harness_managed_memory_strategy_list
 
         out["strategies"] = (
-            capo_bedrock_agentcore_control.types.harness_managed_memory_strategy_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_managed_memory_strategy_list._deserialize_json(
                 data["strategies"]
             )
         )

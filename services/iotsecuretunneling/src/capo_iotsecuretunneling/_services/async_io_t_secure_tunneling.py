@@ -144,7 +144,7 @@ class AsyncIoTSecureTunnelingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -214,7 +214,7 @@ class AsyncIoTSecureTunnelingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CloseTunnel")
         )
         input_: capo_iotsecuretunneling.types.close_tunnel_request.CloseTunnelRequest = {
@@ -264,7 +264,7 @@ class AsyncIoTSecureTunnelingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTunnel")
         )
         input_: capo_iotsecuretunneling.types.describe_tunnel_request.DescribeTunnelRequest = {
@@ -310,7 +310,7 @@ class AsyncIoTSecureTunnelingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iotsecuretunneling.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -365,7 +365,7 @@ class AsyncIoTSecureTunnelingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTunnels")
         )
         input_: capo_iotsecuretunneling.types.list_tunnels_request.ListTunnelsRequest = {}
@@ -460,11 +460,11 @@ class AsyncIoTSecureTunnelingClient:
         ) -> dict[str, Any]:
             import capo_iotsecuretunneling.types.open_tunnel_response
 
-            return capo_iotsecuretunneling.types.open_tunnel_response.redact_sensitive(
+            return capo_iotsecuretunneling.types.open_tunnel_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("OpenTunnel", redact_output=_redact_output),
         )
@@ -527,11 +527,11 @@ class AsyncIoTSecureTunnelingClient:
         ) -> dict[str, Any]:
             import capo_iotsecuretunneling.types.rotate_tunnel_access_token_response
 
-            return capo_iotsecuretunneling.types.rotate_tunnel_access_token_response.redact_sensitive(
+            return capo_iotsecuretunneling.types.rotate_tunnel_access_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RotateTunnelAccessToken", redact_output=_redact_output),
         )
@@ -583,7 +583,7 @@ class AsyncIoTSecureTunnelingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iotsecuretunneling.types.tag_resource_request.TagResourceRequest = {
@@ -632,7 +632,7 @@ class AsyncIoTSecureTunnelingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iotsecuretunneling.types.untag_resource_request.UntagResourceRequest = {

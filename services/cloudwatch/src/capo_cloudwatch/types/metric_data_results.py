@@ -13,7 +13,7 @@ MetricDataResults: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricDataResults:
+def _deserialize_aws_json_1_0(data: list) -> MetricDataResults:
     import capo_cloudwatch.types.metric_data_result
 
     out: MetricDataResults = []
@@ -21,37 +21,37 @@ def deserialize_aws_json_1_0(data: list) -> MetricDataResults:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_data_result.deserialize_aws_json_1_0(item)
+            capo_cloudwatch.types.metric_data_result._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricDataResults:
+def _deserialize_query(el: Element) -> MetricDataResults:
     import capo_cloudwatch.types.metric_data_result
 
     out: MetricDataResults = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.metric_data_result.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_data_result._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricDataResults:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricDataResults:
     import capo_cloudwatch.types.metric_data_result
 
     out: MetricDataResults = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.metric_data_result.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_data_result._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricDataResults:
+def _deserialize_cbor(data: list) -> MetricDataResults:
     import capo_cloudwatch.types.metric_data_result
 
     out: MetricDataResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric_data_result.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.metric_data_result._deserialize_cbor(item))
     return out

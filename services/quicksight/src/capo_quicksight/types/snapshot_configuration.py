@@ -21,37 +21,37 @@ class SnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotConfiguration) -> dict:
+def _serialize_json(value: SnapshotConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.snapshot_file_group_list
 
-    out["FileGroups"] = capo_quicksight.types.snapshot_file_group_list.serialize_json(
+    out["FileGroups"] = capo_quicksight.types.snapshot_file_group_list._serialize_json(
         value["file_groups"]
     )
     if "destination_configuration" in value:
         import capo_quicksight.types.snapshot_destination_configuration
 
         out["DestinationConfiguration"] = (
-            capo_quicksight.types.snapshot_destination_configuration.serialize_json(
+            capo_quicksight.types.snapshot_destination_configuration._serialize_json(
                 value["destination_configuration"]
             )
         )
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["Parameters"] = capo_quicksight.types.parameters.serialize_json(
+        out["Parameters"] = capo_quicksight.types.parameters._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotConfiguration:
+def _deserialize_json(data: dict) -> SnapshotConfiguration:
     out: SnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FileGroups") is not None:
         import capo_quicksight.types.snapshot_file_group_list
 
         out["file_groups"] = (
-            capo_quicksight.types.snapshot_file_group_list.deserialize_json(
+            capo_quicksight.types.snapshot_file_group_list._deserialize_json(
                 data["FileGroups"]
             )
         )
@@ -61,25 +61,25 @@ def deserialize_json(data: dict) -> SnapshotConfiguration:
         import capo_quicksight.types.snapshot_destination_configuration
 
         out["destination_configuration"] = (
-            capo_quicksight.types.snapshot_destination_configuration.deserialize_json(
+            capo_quicksight.types.snapshot_destination_configuration._deserialize_json(
                 data["DestinationConfiguration"]
             )
         )
     if data.get("Parameters") is not None:
         import capo_quicksight.types.parameters
 
-        out["parameters"] = capo_quicksight.types.parameters.deserialize_json(
+        out["parameters"] = capo_quicksight.types.parameters._deserialize_json(
             data["Parameters"]
         )
     return out
 
 
-def redact_sensitive(value: SnapshotConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["parameters"] = capo_quicksight.types.parameters.redact_sensitive(
+        out["parameters"] = capo_quicksight.types.parameters._redact_sensitive(
             value["parameters"]
         )
     return out

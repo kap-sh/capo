@@ -23,7 +23,7 @@ class ListAccessGrantsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListAccessGrantsResult:
+def _deserialize_xml(el: Element) -> ListAccessGrantsResult:
     out: ListAccessGrantsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -33,7 +33,7 @@ def deserialize_xml(el: Element) -> ListAccessGrantsResult:
         import capo_s3_control.types.access_grants_list
 
         out["access_grants_list"] = (
-            capo_s3_control.types.access_grants_list.deserialize_xml(
+            capo_s3_control.types.access_grants_list._deserialize_xml(
                 child_access_grants_list
             )
         )

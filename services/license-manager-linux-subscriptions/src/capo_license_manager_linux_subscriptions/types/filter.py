@@ -23,7 +23,7 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -31,7 +31,7 @@ def serialize_json(value: Filter) -> dict:
         import capo_license_manager_linux_subscriptions.types.string_list
 
         out["Values"] = (
-            capo_license_manager_linux_subscriptions.types.string_list.serialize_json(
+            capo_license_manager_linux_subscriptions.types.string_list._serialize_json(
                 value["values"]
             )
         )

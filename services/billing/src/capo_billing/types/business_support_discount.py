@@ -15,7 +15,7 @@ class BusinessSupportDiscount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessSupportDiscount:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessSupportDiscount:
     out: BusinessSupportDiscount = {}  # type: ignore[typeddict-item]
     if data.get("discountAmount") is not None:
         out["discount_amount"] = data["discountAmount"]

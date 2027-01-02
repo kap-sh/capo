@@ -23,12 +23,12 @@ class SearchDataSourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchDataSourcesRequest) -> dict:
+def _serialize_json(value: SearchDataSourcesRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_source_search_filter_list
 
     out["Filters"] = (
-        capo_quicksight.types.data_source_search_filter_list.serialize_json(
+        capo_quicksight.types.data_source_search_filter_list._serialize_json(
             value["filters"]
         )
     )

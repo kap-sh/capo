@@ -113,7 +113,7 @@ class JobRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobRun:
+def _deserialize_json(data: dict) -> JobRun:
     out: JobRun = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("createdAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("updatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.job_run_execution_iam_policy
 
         out["execution_iam_policy"] = (
-            capo_emr_serverless.types.job_run_execution_iam_policy.deserialize_json(
+            capo_emr_serverless.types.job_run_execution_iam_policy._deserialize_json(
                 data["executionIamPolicy"]
             )
         )
@@ -181,14 +181,14 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_serverless.types.configuration_overrides.deserialize_json(
+            capo_emr_serverless.types.configuration_overrides._deserialize_json(
                 data["configurationOverrides"]
             )
         )
     if data.get("jobDriver") is not None:
         import capo_emr_serverless.types.job_driver
 
-        out["job_driver"] = capo_emr_serverless.types.job_driver.deserialize_json(
+        out["job_driver"] = capo_emr_serverless.types.job_driver._deserialize_json(
             data["jobDriver"]
         )
     else:
@@ -196,12 +196,12 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("tags") is not None:
         import capo_emr_serverless.types.tag_map
 
-        out["tags"] = capo_emr_serverless.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_serverless.types.tag_map._deserialize_json(data["tags"])
     if data.get("totalResourceUtilization") is not None:
         import capo_emr_serverless.types.total_resource_utilization
 
         out["total_resource_utilization"] = (
-            capo_emr_serverless.types.total_resource_utilization.deserialize_json(
+            capo_emr_serverless.types.total_resource_utilization._deserialize_json(
                 data["totalResourceUtilization"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.network_configuration
 
         out["network_configuration"] = (
-            capo_emr_serverless.types.network_configuration.deserialize_json(
+            capo_emr_serverless.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.resource_utilization
 
         out["billed_resource_utilization"] = (
-            capo_emr_serverless.types.resource_utilization.deserialize_json(
+            capo_emr_serverless.types.resource_utilization._deserialize_json(
                 data["billedResourceUtilization"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("retryPolicy") is not None:
         import capo_emr_serverless.types.retry_policy
 
-        out["retry_policy"] = capo_emr_serverless.types.retry_policy.deserialize_json(
+        out["retry_policy"] = capo_emr_serverless.types.retry_policy._deserialize_json(
             data["retryPolicy"]
         )
     if data.get("attempt") is not None:
@@ -238,25 +238,25 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("attemptCreatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["attempt_created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["attempt_created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["attemptCreatedAt"]
         )
     if data.get("attemptUpdatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["attempt_updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["attempt_updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["attemptUpdatedAt"]
         )
     if data.get("startedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["started_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["started_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["ended_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["ended_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["endedAt"]
         )
     if data.get("queuedDurationMilliseconds") is not None:
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.image_configuration
 
         out["image_configuration"] = (
-            capo_emr_serverless.types.image_configuration.deserialize_json(
+            capo_emr_serverless.types.image_configuration._deserialize_json(
                 data["imageConfiguration"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.worker_type_specification_map
 
         out["worker_type_specifications"] = (
-            capo_emr_serverless.types.worker_type_specification_map.deserialize_json(
+            capo_emr_serverless.types.worker_type_specification_map._deserialize_json(
                 data["workerTypeSpecifications"]
             )
         )
@@ -281,27 +281,27 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_serverless.types.flex_execution
 
         out["flex_execution"] = (
-            capo_emr_serverless.types.flex_execution.deserialize_json(
+            capo_emr_serverless.types.flex_execution._deserialize_json(
                 data["flexExecution"]
             )
         )
     return out
 
 
-def redact_sensitive(value: JobRun) -> dict[str, Any]:
+def _redact_sensitive(value: JobRun) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_serverless.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_serverless.types.configuration_overrides.redact_sensitive(
+            capo_emr_serverless.types.configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )
     if "job_driver" in value:
         import capo_emr_serverless.types.job_driver
 
-        out["job_driver"] = capo_emr_serverless.types.job_driver.redact_sensitive(
+        out["job_driver"] = capo_emr_serverless.types.job_driver._redact_sensitive(
             value["job_driver"]
         )
     return out

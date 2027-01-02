@@ -32,21 +32,21 @@ class RegionFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionFailure:
+def _deserialize_json(data: dict) -> RegionFailure:
     out: RegionFailure = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
     if data.get("status") is not None:
         import capo_imagebuilder.types.region_failure_status
 
-        out["status"] = capo_imagebuilder.types.region_failure_status.deserialize_json(
+        out["status"] = capo_imagebuilder.types.region_failure_status._deserialize_json(
             data["status"]
         )
     if data.get("imageConfigurationStep") is not None:
         import capo_imagebuilder.types.image_configuration_step
 
         out["image_configuration_step"] = (
-            capo_imagebuilder.types.image_configuration_step.deserialize_json(
+            capo_imagebuilder.types.image_configuration_step._deserialize_json(
                 data["imageConfigurationStep"]
             )
         )

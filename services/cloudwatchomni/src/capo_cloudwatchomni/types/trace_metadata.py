@@ -15,13 +15,13 @@ class TraceMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TraceMetadata:
+def _deserialize_cbor(data: dict) -> TraceMetadata:
     out: TraceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_cloudwatchomni.types.trace_metadata_attribute_map
 
         out["attributes"] = (
-            capo_cloudwatchomni.types.trace_metadata_attribute_map.deserialize_cbor(
+            capo_cloudwatchomni.types.trace_metadata_attribute_map._deserialize_cbor(
                 data["attributes"]
             )
         )

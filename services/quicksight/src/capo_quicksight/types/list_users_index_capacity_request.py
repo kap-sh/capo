@@ -39,7 +39,7 @@ class ListUsersIndexCapacityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUsersIndexCapacityRequest) -> dict:
+def _serialize_json(value: ListUsersIndexCapacityRequest) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
@@ -47,7 +47,7 @@ def serialize_json(value: ListUsersIndexCapacityRequest) -> dict:
         import capo_quicksight.types.user_index_capacity_filters
 
         out["filters"] = (
-            capo_quicksight.types.user_index_capacity_filters.serialize_json(
+            capo_quicksight.types.user_index_capacity_filters._serialize_json(
                 value["filters"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: ListUsersIndexCapacityRequest) -> dict:
         import capo_quicksight.types.user_index_capacity_sort_by
 
         out["sortBy"] = (
-            capo_quicksight.types.user_index_capacity_sort_by.serialize_json(
+            capo_quicksight.types.user_index_capacity_sort_by._serialize_json(
                 value["sort_by"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: ListUsersIndexCapacityRequest) -> dict:
         import capo_quicksight.types.user_index_capacity_sort_order
 
         out["sortOrder"] = (
-            capo_quicksight.types.user_index_capacity_sort_order.serialize_json(
+            capo_quicksight.types.user_index_capacity_sort_order._serialize_json(
                 value["sort_order"]
             )
         )

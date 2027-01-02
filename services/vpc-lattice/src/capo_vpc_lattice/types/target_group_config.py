@@ -40,7 +40,7 @@ class TargetGroupConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetGroupConfig) -> dict:
+def _serialize_json(value: TargetGroupConfig) -> dict:
     out: dict = {}
     if "port" in value:
         out["port"] = value["port"]
@@ -55,7 +55,7 @@ def serialize_json(value: TargetGroupConfig) -> dict:
     if "health_check" in value:
         import capo_vpc_lattice.types.health_check_config
 
-        out["healthCheck"] = capo_vpc_lattice.types.health_check_config.serialize_json(
+        out["healthCheck"] = capo_vpc_lattice.types.health_check_config._serialize_json(
             value["health_check"]
         )
     if "lambda_event_structure_version" in value:
@@ -63,7 +63,7 @@ def serialize_json(value: TargetGroupConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TargetGroupConfig:
+def _deserialize_json(data: dict) -> TargetGroupConfig:
     out: TargetGroupConfig = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> TargetGroupConfig:
         import capo_vpc_lattice.types.health_check_config
 
         out["health_check"] = (
-            capo_vpc_lattice.types.health_check_config.deserialize_json(
+            capo_vpc_lattice.types.health_check_config._deserialize_json(
                 data["healthCheck"]
             )
         )

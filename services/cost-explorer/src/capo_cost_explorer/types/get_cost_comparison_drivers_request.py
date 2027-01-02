@@ -39,21 +39,21 @@ class GetCostComparisonDriversRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostComparisonDriversRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCostComparisonDriversRequest) -> dict:
     out: dict = {}
     if "billing_view_arn" in value:
         out["BillingViewArn"] = value["billing_view_arn"]
     import capo_cost_explorer.types.date_interval
 
     out["BaselineTimePeriod"] = (
-        capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+        capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
             value["baseline_time_period"]
         )
     )
     import capo_cost_explorer.types.date_interval
 
     out["ComparisonTimePeriod"] = (
-        capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+        capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
             value["comparison_time_period"]
         )
     )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_1(value: GetCostComparisonDriversRequest) -> dict:
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "group_by" in value:
         import capo_cost_explorer.types.group_definitions
 
         out["GroupBy"] = (
-            capo_cost_explorer.types.group_definitions.serialize_aws_json_1_1(
+            capo_cost_explorer.types.group_definitions._serialize_aws_json_1_1(
                 value["group_by"]
             )
         )

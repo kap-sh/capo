@@ -14,7 +14,7 @@ class SendConnectorEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendConnectorEventResponse:
+def _deserialize_json(data: dict) -> SendConnectorEventResponse:
     out: SendConnectorEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorId") is not None:
         out["connector_id"] = data["ConnectorId"]

@@ -12,5 +12,5 @@ UpdateTargetsOperatingSystem: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTargetsOperatingSystem) -> str:
+def _serialize_json(value: UpdateTargetsOperatingSystem) -> str:
     return value

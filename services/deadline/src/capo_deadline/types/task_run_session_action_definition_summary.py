@@ -20,7 +20,7 @@ class TaskRunSessionActionDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskRunSessionActionDefinitionSummary:
+def _deserialize_json(data: dict) -> TaskRunSessionActionDefinitionSummary:
     out: TaskRunSessionActionDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> TaskRunSessionActionDefinitionSummary:
     if data.get("parameters") is not None:
         import capo_deadline.types.task_parameters
 
-        out["parameters"] = capo_deadline.types.task_parameters.deserialize_json(
+        out["parameters"] = capo_deadline.types.task_parameters._deserialize_json(
             data["parameters"]
         )
     return out
 
 
-def redact_sensitive(value: TaskRunSessionActionDefinitionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: TaskRunSessionActionDefinitionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

@@ -29,6 +29,6 @@ class GetBuiltinSlotTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuiltinSlotTypesRequest) -> dict:
+def _serialize_json(value: GetBuiltinSlotTypesRequest) -> dict:
     out: dict = {}
     return out

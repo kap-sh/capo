@@ -9,7 +9,7 @@ DoubleArray: TypeAlias = list["capo_rds_data.types.boxed_double.BoxedDouble | No
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DoubleArray) -> list:
+def _serialize_json(value: DoubleArray) -> list:
     return [
         (
             "NaN"
@@ -24,5 +24,5 @@ def serialize_json(value: DoubleArray) -> list:
     ]
 
 
-def deserialize_json(data: list) -> DoubleArray:
+def _deserialize_json(data: list) -> DoubleArray:
     return [None if item is None else float(item) for item in data]

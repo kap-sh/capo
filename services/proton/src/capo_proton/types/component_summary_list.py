@@ -11,20 +11,20 @@ ComponentSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ComponentSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ComponentSummaryList:
     import capo_proton.types.component_summary
 
     out: ComponentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_proton.types.component_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_proton.types.component_summary._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: ComponentSummaryList) -> list[Any]:
+def _redact_sensitive(value: ComponentSummaryList) -> list[Any]:
     import capo_proton.types.component_summary
 
     return [
-        capo_proton.types.component_summary.redact_sensitive(item) for item in value
+        capo_proton.types.component_summary._redact_sensitive(item) for item in value
     ]

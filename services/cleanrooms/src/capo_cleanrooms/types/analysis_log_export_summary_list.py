@@ -11,7 +11,7 @@ AnalysisLogExportSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalysisLogExportSummaryList:
+def _deserialize_json(data: list) -> AnalysisLogExportSummaryList:
     import capo_cleanrooms.types.analysis_log_export_summary
 
     out: AnalysisLogExportSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnalysisLogExportSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.analysis_log_export_summary.deserialize_json(item)
+            capo_cleanrooms.types.analysis_log_export_summary._deserialize_json(item)
         )
     return out

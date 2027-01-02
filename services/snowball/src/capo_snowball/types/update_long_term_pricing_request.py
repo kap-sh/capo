@@ -22,7 +22,7 @@ class UpdateLongTermPricingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLongTermPricingRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLongTermPricingRequest) -> dict:
     out: dict = {}
     out["LongTermPricingId"] = value["long_term_pricing_id"]
     if "replacement_job" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateLongTermPricingRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLongTermPricingRequest) -> dict:
+def _serialize_cbor(value: UpdateLongTermPricingRequest) -> dict:
     out: dict = {}
     out["LongTermPricingId"] = value["long_term_pricing_id"]
     if "replacement_job" in value:

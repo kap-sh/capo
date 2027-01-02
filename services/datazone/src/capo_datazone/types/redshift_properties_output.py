@@ -39,20 +39,20 @@ class RedshiftPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RedshiftPropertiesOutput:
+def _deserialize_json(data: dict) -> RedshiftPropertiesOutput:
     out: RedshiftPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("storage") is not None:
         import capo_datazone.types.redshift_storage_properties
 
         out["storage"] = (
-            capo_datazone.types.redshift_storage_properties.deserialize_json(
+            capo_datazone.types.redshift_storage_properties._deserialize_json(
                 data["storage"]
             )
         )
     if data.get("credentials") is not None:
         import capo_datazone.types.redshift_credentials
 
-        out["credentials"] = capo_datazone.types.redshift_credentials.deserialize_json(
+        out["credentials"] = capo_datazone.types.redshift_credentials._deserialize_json(
             data["credentials"]
         )
     if data.get("isProvisionedSecret") is not None:
@@ -67,14 +67,14 @@ def deserialize_json(data: dict) -> RedshiftPropertiesOutput:
         import capo_datazone.types.redshift_lineage_sync_configuration_output
 
         out["lineage_sync"] = (
-            capo_datazone.types.redshift_lineage_sync_configuration_output.deserialize_json(
+            capo_datazone.types.redshift_lineage_sync_configuration_output._deserialize_json(
                 data["lineageSync"]
             )
         )
     if data.get("status") is not None:
         import capo_datazone.types.connection_status
 
-        out["status"] = capo_datazone.types.connection_status.deserialize_json(
+        out["status"] = capo_datazone.types.connection_status._deserialize_json(
             data["status"]
         )
     if data.get("databaseName") is not None:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> RedshiftPropertiesOutput:
     return out
 
 
-def redact_sensitive(value: RedshiftPropertiesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftPropertiesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

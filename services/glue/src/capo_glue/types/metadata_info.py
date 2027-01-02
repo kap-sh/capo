@@ -24,7 +24,7 @@ class MetadataInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetadataInfo:
+def _deserialize_aws_json_1_1(data: dict) -> MetadataInfo:
     out: MetadataInfo = {}  # type: ignore[typeddict-item]
     if data.get("MetadataValue") is not None:
         out["metadata_value"] = data["MetadataValue"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetadataInfo:
         import capo_glue.types.other_metadata_value_list
 
         out["other_metadata_value_list"] = (
-            capo_glue.types.other_metadata_value_list.deserialize_aws_json_1_1(
+            capo_glue.types.other_metadata_value_list._deserialize_aws_json_1_1(
                 data["OtherMetadataValueList"]
             )
         )

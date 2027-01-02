@@ -32,7 +32,7 @@ NotificationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationConfiguration) -> dict:
+def _serialize_json(value: NotificationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NotificationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: NotificationConfiguration) -> dict:
         import capo_securitylake.types.sqs_notification_configuration
 
         return {
-            "sqsNotificationConfiguration": capo_securitylake.types.sqs_notification_configuration.serialize_json(
+            "sqsNotificationConfiguration": capo_securitylake.types.sqs_notification_configuration._serialize_json(
                 value["sqsNotificationConfiguration"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: NotificationConfiguration) -> dict:
         import capo_securitylake.types.https_notification_configuration
 
         return {
-            "httpsNotificationConfiguration": capo_securitylake.types.https_notification_configuration.serialize_json(
+            "httpsNotificationConfiguration": capo_securitylake.types.https_notification_configuration._serialize_json(
                 value["httpsNotificationConfiguration"]
             )
         }

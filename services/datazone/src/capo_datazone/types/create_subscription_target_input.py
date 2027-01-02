@@ -47,21 +47,21 @@ class CreateSubscriptionTargetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionTargetInput) -> dict:
+def _serialize_json(value: CreateSubscriptionTargetInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["type"] = value["type"]
     import capo_datazone.types.subscription_target_forms
 
     out["subscriptionTargetConfig"] = (
-        capo_datazone.types.subscription_target_forms.serialize_json(
+        capo_datazone.types.subscription_target_forms._serialize_json(
             value["subscription_target_config"]
         )
     )
     import capo_datazone.types.authorized_principal_identifiers
 
     out["authorizedPrincipals"] = (
-        capo_datazone.types.authorized_principal_identifiers.serialize_json(
+        capo_datazone.types.authorized_principal_identifiers._serialize_json(
             value["authorized_principals"]
         )
     )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateSubscriptionTargetInput) -> dict:
     import capo_datazone.types.applicable_asset_types
 
     out["applicableAssetTypes"] = (
-        capo_datazone.types.applicable_asset_types.serialize_json(
+        capo_datazone.types.applicable_asset_types._serialize_json(
             value["applicable_asset_types"]
         )
     )
@@ -81,14 +81,14 @@ def serialize_json(value: CreateSubscriptionTargetInput) -> dict:
         import capo_datazone.types.subscription_grant_creation_mode
 
         out["subscriptionGrantCreationMode"] = (
-            capo_datazone.types.subscription_grant_creation_mode.serialize_json(
+            capo_datazone.types.subscription_grant_creation_mode._serialize_json(
                 value["subscription_grant_creation_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSubscriptionTargetInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSubscriptionTargetInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

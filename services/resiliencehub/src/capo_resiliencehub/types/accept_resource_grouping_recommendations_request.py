@@ -17,13 +17,13 @@ class AcceptResourceGroupingRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptResourceGroupingRecommendationsRequest) -> dict:
+def _serialize_json(value: AcceptResourceGroupingRecommendationsRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     import capo_resiliencehub.types.accept_grouping_recommendation_entries
 
     out["entries"] = (
-        capo_resiliencehub.types.accept_grouping_recommendation_entries.serialize_json(
+        capo_resiliencehub.types.accept_grouping_recommendation_entries._serialize_json(
             value["entries"]
         )
     )

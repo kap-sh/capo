@@ -14,14 +14,14 @@ class CustomEvents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomEvents) -> dict:
+def _serialize_json(value: CustomEvents) -> dict:
     out: dict = {}
     if "status" in value:
         out["Status"] = value["status"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomEvents:
+def _deserialize_json(data: dict) -> CustomEvents:
     out: CustomEvents = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

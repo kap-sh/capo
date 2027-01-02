@@ -29,13 +29,13 @@ class CodeRepository(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CodeRepository) -> dict:
+def _serialize_aws_json_1_0(value: CodeRepository) -> dict:
     out: dict = {}
     out["RepositoryUrl"] = value["repository_url"]
     import capo_apprunner.types.source_code_version
 
     out["SourceCodeVersion"] = (
-        capo_apprunner.types.source_code_version.serialize_aws_json_1_0(
+        capo_apprunner.types.source_code_version._serialize_aws_json_1_0(
             value["source_code_version"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: CodeRepository) -> dict:
         import capo_apprunner.types.code_configuration
 
         out["CodeConfiguration"] = (
-            capo_apprunner.types.code_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.code_configuration._serialize_aws_json_1_0(
                 value["code_configuration"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: CodeRepository) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CodeRepository:
+def _deserialize_aws_json_1_0(data: dict) -> CodeRepository:
     out: CodeRepository = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryUrl") is not None:
         out["repository_url"] = data["RepositoryUrl"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> CodeRepository:
         import capo_apprunner.types.source_code_version
 
         out["source_code_version"] = (
-            capo_apprunner.types.source_code_version.deserialize_aws_json_1_0(
+            capo_apprunner.types.source_code_version._deserialize_aws_json_1_0(
                 data["SourceCodeVersion"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> CodeRepository:
         import capo_apprunner.types.code_configuration
 
         out["code_configuration"] = (
-            capo_apprunner.types.code_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.code_configuration._deserialize_aws_json_1_0(
                 data["CodeConfiguration"]
             )
         )
@@ -81,13 +81,13 @@ def deserialize_aws_json_1_0(data: dict) -> CodeRepository:
     return out
 
 
-def redact_sensitive(value: CodeRepository) -> dict[str, Any]:
+def _redact_sensitive(value: CodeRepository) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_configuration" in value:
         import capo_apprunner.types.code_configuration
 
         out["code_configuration"] = (
-            capo_apprunner.types.code_configuration.redact_sensitive(
+            capo_apprunner.types.code_configuration._redact_sensitive(
                 value["code_configuration"]
             )
         )

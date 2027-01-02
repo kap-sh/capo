@@ -19,15 +19,15 @@ class StreamingDistributionConfigWithTags(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StreamingDistributionConfigWithTags, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.streaming_distribution_config
 
-    capo_cloudfront.types.streaming_distribution_config.serialize_xml(
+    capo_cloudfront.types.streaming_distribution_config._serialize_xml(
         value["streaming_distribution_config"], el, "StreamingDistributionConfig"
     )
     import capo_cloudfront.types.tags
 
-    capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+    capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")

@@ -40,7 +40,7 @@ class FlowDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowDetail:
+def _deserialize_json(data: dict) -> FlowDetail:
     out: FlowDetail = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> FlowDetail:
         import capo_quicksight.types.flow_publish_state
 
         out["publish_state"] = (
-            capo_quicksight.types.flow_publish_state.deserialize_json(
+            capo_quicksight.types.flow_publish_state._deserialize_json(
                 data["PublishState"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> FlowDetail:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> FlowDetail:
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("LastUpdatedBy") is not None:
@@ -99,13 +99,13 @@ def deserialize_json(data: dict) -> FlowDetail:
     if data.get("StepAliases") is not None:
         import capo_quicksight.types.step_alias_list
 
-        out["step_aliases"] = capo_quicksight.types.step_alias_list.deserialize_json(
+        out["step_aliases"] = capo_quicksight.types.step_alias_list._deserialize_json(
             data["StepAliases"]
         )
     return out
 
 
-def redact_sensitive(value: FlowDetail) -> dict[str, Any]:
+def _redact_sensitive(value: FlowDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:
         out["flow_definition"] = "*** Sensitive Data Redacted ***"

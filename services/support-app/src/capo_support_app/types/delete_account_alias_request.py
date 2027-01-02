@@ -8,6 +8,6 @@ class DeleteAccountAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccountAliasRequest) -> dict:
+def _serialize_json(value: DeleteAccountAliasRequest) -> dict:
     out: dict = {}
     return out

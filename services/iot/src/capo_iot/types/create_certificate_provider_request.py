@@ -28,13 +28,13 @@ class CreateCertificateProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCertificateProviderRequest) -> dict:
+def _serialize_json(value: CreateCertificateProviderRequest) -> dict:
     out: dict = {}
     out["lambdaFunctionArn"] = value["lambda_function_arn"]
     import capo_iot.types.certificate_provider_account_default_for_operations
 
     out["accountDefaultForOperations"] = (
-        capo_iot.types.certificate_provider_account_default_for_operations.serialize_json(
+        capo_iot.types.certificate_provider_account_default_for_operations._serialize_json(
             value["account_default_for_operations"]
         )
     )
@@ -43,5 +43,5 @@ def serialize_json(value: CreateCertificateProviderRequest) -> dict:
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

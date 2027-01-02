@@ -176,7 +176,7 @@ class AsyncCloudHSMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -248,7 +248,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_cloudhsm.types.add_tags_to_resource_request.AddTagsToResourceRequest = {
@@ -297,7 +297,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHapg")
         )
         input_: capo_cloudhsm.types.create_hapg_request.CreateHapgRequest = {
@@ -358,7 +358,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHsm")
         )
         input_: capo_cloudhsm.types.create_hsm_request.CreateHsmRequest = {
@@ -419,7 +419,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLunaClient")
         )
         input_: capo_cloudhsm.types.create_luna_client_request.CreateLunaClientRequest = {
@@ -469,7 +469,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHapg")
         )
         input_: capo_cloudhsm.types.delete_hapg_request.DeleteHapgRequest = {
@@ -517,7 +517,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHsm")
         )
         input_: capo_cloudhsm.types.delete_hsm_request.DeleteHsmRequest = {
@@ -565,7 +565,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLunaClient")
         )
         input_: capo_cloudhsm.types.delete_luna_client_request.DeleteLunaClientRequest = {
@@ -613,7 +613,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHapg")
         )
         input_: capo_cloudhsm.types.describe_hapg_request.DescribeHapgRequest = {
@@ -665,7 +665,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHsm")
         )
         input_: capo_cloudhsm.types.describe_hsm_request.DescribeHsmRequest = {}
@@ -719,7 +719,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLunaClient")
         )
         input_: capo_cloudhsm.types.describe_luna_client_request.DescribeLunaClientRequest = {}
@@ -773,7 +773,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfig")
         )
         input_: capo_cloudhsm.types.get_config_request.GetConfigRequest = {
@@ -817,7 +817,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableZones")
         )
         input_: capo_cloudhsm.types.list_available_zones_request.ListAvailableZonesRequest = {}
@@ -865,7 +865,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHapgs")
         )
         input_: capo_cloudhsm.types.list_hapgs_request.ListHapgsRequest = {}
@@ -915,7 +915,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHsms")
         )
         input_: capo_cloudhsm.types.list_hsms_request.ListHsmsRequest = {}
@@ -965,7 +965,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLunaClients")
         )
         input_: capo_cloudhsm.types.list_luna_clients_request.ListLunaClientsRequest = {}
@@ -1013,7 +1013,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cloudhsm.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1067,7 +1067,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyHapg")
         )
         input_: capo_cloudhsm.types.modify_hapg_request.ModifyHapgRequest = {
@@ -1129,7 +1129,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyHsm")
         )
         input_: capo_cloudhsm.types.modify_hsm_request.ModifyHsmRequest = {
@@ -1187,7 +1187,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyLunaClient")
         )
         input_: capo_cloudhsm.types.modify_luna_client_request.ModifyLunaClientRequest = {
@@ -1238,7 +1238,7 @@ class AsyncCloudHSMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_cloudhsm.types.remove_tags_from_resource_request.RemoveTagsFromResourceRequest = {

@@ -27,7 +27,7 @@ class SpanGuardrailAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanGuardrailAssessment:
+def _deserialize_json(data: dict) -> SpanGuardrailAssessment:
     out: SpanGuardrailAssessment = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:
         out["guardrail_id"] = data["guardrailId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SpanGuardrailAssessment:
         import capo_qconnect.types.guardrail_policy_result_list
 
         out["policies"] = (
-            capo_qconnect.types.guardrail_policy_result_list.deserialize_json(
+            capo_qconnect.types.guardrail_policy_result_list._deserialize_json(
                 data["policies"]
             )
         )

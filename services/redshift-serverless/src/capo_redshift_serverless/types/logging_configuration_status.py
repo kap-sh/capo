@@ -21,13 +21,13 @@ class LoggingConfigurationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LoggingConfigurationStatus:
+def _deserialize_aws_json_1_1(data: dict) -> LoggingConfigurationStatus:
     out: LoggingConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("logExports") is not None:
         import capo_redshift_serverless.types.log_export_list
 
         out["log_exports"] = (
-            capo_redshift_serverless.types.log_export_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.log_export_list._deserialize_aws_json_1_1(
                 data["logExports"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingConfigurationStatus:
         import capo_redshift_serverless.types.express_s3_table_publish_status
 
         out["s3_table_publish_status"] = (
-            capo_redshift_serverless.types.express_s3_table_publish_status.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.express_s3_table_publish_status._deserialize_aws_json_1_1(
                 data["s3TablePublishStatus"]
             )
         )

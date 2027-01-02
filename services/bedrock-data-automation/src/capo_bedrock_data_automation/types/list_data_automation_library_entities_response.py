@@ -19,13 +19,13 @@ class ListDataAutomationLibraryEntitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataAutomationLibraryEntitiesResponse:
+def _deserialize_json(data: dict) -> ListDataAutomationLibraryEntitiesResponse:
     out: ListDataAutomationLibraryEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_bedrock_data_automation.types.data_automation_library_entity_summaries
 
         out["entities"] = (
-            capo_bedrock_data_automation.types.data_automation_library_entity_summaries.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_entity_summaries._deserialize_json(
                 data["entities"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListDataAutomationLibraryEntitiesResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListDataAutomationLibraryEntitiesResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -42,7 +42,7 @@ def redact_sensitive(
         import capo_bedrock_data_automation.types.data_automation_library_entity_summaries
 
         out["entities"] = (
-            capo_bedrock_data_automation.types.data_automation_library_entity_summaries.redact_sensitive(
+            capo_bedrock_data_automation.types.data_automation_library_entity_summaries._redact_sensitive(
                 value["entities"]
             )
         )

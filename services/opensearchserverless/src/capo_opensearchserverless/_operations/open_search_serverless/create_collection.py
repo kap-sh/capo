@@ -40,23 +40,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_opensearchserverless.errors.conflict_exception.ConflictException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.conflict_exception.ConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_opensearchserverless.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "OcuLimitExceededException":
-            raise capo_opensearchserverless.errors.ocu_limit_exceeded_exception.OcuLimitExceededException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.ocu_limit_exceeded_exception.OcuLimitExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_opensearchserverless.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_opensearchserverless.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
 ) -> (
     capo_opensearchserverless.types.create_collection_response.CreateCollectionResponse
 ):
-    out: capo_opensearchserverless.types.create_collection_response.CreateCollectionResponse = capo_opensearchserverless.types.create_collection_response.deserialize_aws_json_1_0(
+    out: capo_opensearchserverless.types.create_collection_response.CreateCollectionResponse = capo_opensearchserverless.types.create_collection_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> (
     capo_opensearchserverless.types.create_collection_response.CreateCollectionResponse
 ):
-    out: capo_opensearchserverless.types.create_collection_response.CreateCollectionResponse = capo_opensearchserverless.types.create_collection_response.deserialize_aws_json_1_0(
+    out: capo_opensearchserverless.types.create_collection_response.CreateCollectionResponse = capo_opensearchserverless.types.create_collection_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -132,7 +132,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "OpenSearchServerless.CreateCollection"
     body: bytes | None = json.dumps(
-        capo_opensearchserverless.types.create_collection_request.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.create_collection_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

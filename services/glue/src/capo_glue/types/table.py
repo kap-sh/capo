@@ -92,7 +92,7 @@ class Table(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Table:
+def _deserialize_aws_json_1_1(data: dict) -> Table:
     out: Table = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -107,25 +107,25 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
     if data.get("CreateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["create_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("UpdateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["update_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["update_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["UpdateTime"]
         )
     if data.get("LastAccessTime") is not None:
         import capo_glue.types.timestamp
 
-        out["last_access_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_access_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastAccessTime"]
         )
     if data.get("LastAnalyzedTime") is not None:
         import capo_glue.types.timestamp
 
-        out["last_analyzed_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_analyzed_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastAnalyzedTime"]
         )
     if data.get("Retention") is not None:
@@ -136,14 +136,14 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
         import capo_glue.types.storage_descriptor
 
         out["storage_descriptor"] = (
-            capo_glue.types.storage_descriptor.deserialize_aws_json_1_1(
+            capo_glue.types.storage_descriptor._deserialize_aws_json_1_1(
                 data["StorageDescriptor"]
             )
         )
     if data.get("PartitionKeys") is not None:
         import capo_glue.types.column_list
 
-        out["partition_keys"] = capo_glue.types.column_list.deserialize_aws_json_1_1(
+        out["partition_keys"] = capo_glue.types.column_list._deserialize_aws_json_1_1(
             data["PartitionKeys"]
         )
     if data.get("ViewOriginalText") is not None:
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
     if data.get("Parameters") is not None:
         import capo_glue.types.parameters_map
 
-        out["parameters"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("CreatedBy") is not None:
@@ -167,8 +167,10 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
     if data.get("TargetTable") is not None:
         import capo_glue.types.table_identifier
 
-        out["target_table"] = capo_glue.types.table_identifier.deserialize_aws_json_1_1(
-            data["TargetTable"]
+        out["target_table"] = (
+            capo_glue.types.table_identifier._deserialize_aws_json_1_1(
+                data["TargetTable"]
+            )
         )
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -178,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
         import capo_glue.types.federated_table
 
         out["federated_table"] = (
-            capo_glue.types.federated_table.deserialize_aws_json_1_1(
+            capo_glue.types.federated_table._deserialize_aws_json_1_1(
                 data["FederatedTable"]
             )
         )
@@ -186,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
         import capo_glue.types.view_definition
 
         out["view_definition"] = (
-            capo_glue.types.view_definition.deserialize_aws_json_1_1(
+            capo_glue.types.view_definition._deserialize_aws_json_1_1(
                 data["ViewDefinition"]
             )
         )
@@ -198,20 +200,22 @@ def deserialize_aws_json_1_1(data: dict) -> Table:
         import capo_glue.types.iceberg_table_metadata
 
         out["iceberg_table_metadata"] = (
-            capo_glue.types.iceberg_table_metadata.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_table_metadata._deserialize_aws_json_1_1(
                 data["IcebergTableMetadata"]
             )
         )
     if data.get("Status") is not None:
         import capo_glue.types.table_status
 
-        out["status"] = capo_glue.types.table_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.table_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("RLSProperties") is not None:
         import capo_glue.types.rls_properties
 
-        out["rls_properties"] = capo_glue.types.rls_properties.deserialize_aws_json_1_1(
-            data["RLSProperties"]
+        out["rls_properties"] = (
+            capo_glue.types.rls_properties._deserialize_aws_json_1_1(
+                data["RLSProperties"]
+            )
         )
     return out

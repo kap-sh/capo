@@ -11,7 +11,7 @@ MicrovmImageSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MicrovmImageSummaries:
+def _deserialize_json(data: list) -> MicrovmImageSummaries:
     import capo_lambda_microvms.types.microvm_image_summary
 
     out: MicrovmImageSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MicrovmImageSummaries:
         if item is None:
             continue
         out.append(
-            capo_lambda_microvms.types.microvm_image_summary.deserialize_json(item)
+            capo_lambda_microvms.types.microvm_image_summary._deserialize_json(item)
         )
     return out

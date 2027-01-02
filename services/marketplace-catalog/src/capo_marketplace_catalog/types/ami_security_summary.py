@@ -16,7 +16,7 @@ class AMISecuritySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AMISecuritySummary:
+def _deserialize_json(data: dict) -> AMISecuritySummary:
     out: AMISecuritySummary = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryOptionId") is not None:
         out["delivery_option_id"] = data["DeliveryOptionId"]

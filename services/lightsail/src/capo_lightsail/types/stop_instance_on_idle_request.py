@@ -16,7 +16,7 @@ class StopInstanceOnIdleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopInstanceOnIdleRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopInstanceOnIdleRequest) -> dict:
     out: dict = {}
     if "threshold" in value:
         out["threshold"] = value["threshold"]

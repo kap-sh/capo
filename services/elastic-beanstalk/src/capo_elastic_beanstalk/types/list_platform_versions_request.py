@@ -24,14 +24,14 @@ class ListPlatformVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListPlatformVersionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "filters" in value:
         import capo_elastic_beanstalk.types.platform_filters
 
-        capo_elastic_beanstalk.types.platform_filters.serialize_query(
+        capo_elastic_beanstalk.types.platform_filters._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "max_records" in value:

@@ -8,6 +8,6 @@ class UpdateLinkAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLinkAttributesResponse:
+def _deserialize_json(data: dict) -> UpdateLinkAttributesResponse:
     out: UpdateLinkAttributesResponse = {}  # type: ignore[typeddict-item]
     return out

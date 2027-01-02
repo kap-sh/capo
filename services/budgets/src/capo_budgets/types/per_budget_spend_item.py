@@ -42,37 +42,37 @@ class PerBudgetSpendItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PerBudgetSpendItem:
+def _deserialize_aws_json_1_1(data: dict) -> PerBudgetSpendItem:
     out: PerBudgetSpendItem = {}  # type: ignore[typeddict-item]
     if data.get("BudgetName") is not None:
         out["budget_name"] = data["BudgetName"]
     if data.get("BudgetLimit") is not None:
         import capo_budgets.types.spend
 
-        out["budget_limit"] = capo_budgets.types.spend.deserialize_aws_json_1_1(
+        out["budget_limit"] = capo_budgets.types.spend._deserialize_aws_json_1_1(
             data["BudgetLimit"]
         )
     if data.get("TimePeriod") is not None:
         import capo_budgets.types.time_period
 
-        out["time_period"] = capo_budgets.types.time_period.deserialize_aws_json_1_1(
+        out["time_period"] = capo_budgets.types.time_period._deserialize_aws_json_1_1(
             data["TimePeriod"]
         )
     if data.get("Spend") is not None:
         import capo_budgets.types.spend
 
-        out["spend"] = capo_budgets.types.spend.deserialize_aws_json_1_1(data["Spend"])
+        out["spend"] = capo_budgets.types.spend._deserialize_aws_json_1_1(data["Spend"])
     if data.get("LimitStatus") is not None:
         import capo_budgets.types.limit_status
 
-        out["limit_status"] = capo_budgets.types.limit_status.deserialize_aws_json_1_1(
+        out["limit_status"] = capo_budgets.types.limit_status._deserialize_aws_json_1_1(
             data["LimitStatus"]
         )
     if data.get("LastUsageTime") is not None:
         import capo_budgets.types.generic_timestamp
 
         out["last_usage_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastUsageTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> PerBudgetSpendItem:
         import capo_budgets.types.budget_limit_dimensions
 
         out["budget_limit_dimensions"] = (
-            capo_budgets.types.budget_limit_dimensions.deserialize_aws_json_1_1(
+            capo_budgets.types.budget_limit_dimensions._deserialize_aws_json_1_1(
                 data["BudgetLimitDimensions"]
             )
         )
@@ -88,20 +88,20 @@ def deserialize_aws_json_1_1(data: dict) -> PerBudgetSpendItem:
         import capo_budgets.types.generic_timestamp
 
         out["last_updated_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
     if data.get("Keys") is not None:
         import capo_budgets.types.spend_group_keys
 
-        out["keys"] = capo_budgets.types.spend_group_keys.deserialize_aws_json_1_1(
+        out["keys"] = capo_budgets.types.spend_group_keys._deserialize_aws_json_1_1(
             data["Keys"]
         )
     return out
 
 
-def redact_sensitive(value: PerBudgetSpendItem) -> dict[str, Any]:
+def _redact_sensitive(value: PerBudgetSpendItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "keys" in value:
         out["keys"] = "*** Sensitive Data Redacted ***"

@@ -11,13 +11,13 @@ WorkspaceAssociationSearchConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceAssociationSearchConditionList) -> list:
+def _serialize_json(value: WorkspaceAssociationSearchConditionList) -> list:
     import capo_connect.types.workspace_association_search_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.workspace_association_search_criteria.serialize_json(
+            capo_connect.types.workspace_association_search_criteria._serialize_json(
                 item
             )
         )

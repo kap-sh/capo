@@ -24,31 +24,31 @@ class NetworkStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkStatus:
+def _deserialize_json(data: dict) -> NetworkStatus:
     out: NetworkStatus = {}  # type: ignore[typeddict-item]
     if data.get("Ethernet0Status") is not None:
         import capo_panorama.types.ethernet_status
 
-        out["ethernet0_status"] = capo_panorama.types.ethernet_status.deserialize_json(
+        out["ethernet0_status"] = capo_panorama.types.ethernet_status._deserialize_json(
             data["Ethernet0Status"]
         )
     if data.get("Ethernet1Status") is not None:
         import capo_panorama.types.ethernet_status
 
-        out["ethernet1_status"] = capo_panorama.types.ethernet_status.deserialize_json(
+        out["ethernet1_status"] = capo_panorama.types.ethernet_status._deserialize_json(
             data["Ethernet1Status"]
         )
     if data.get("NtpStatus") is not None:
         import capo_panorama.types.ntp_status
 
-        out["ntp_status"] = capo_panorama.types.ntp_status.deserialize_json(
+        out["ntp_status"] = capo_panorama.types.ntp_status._deserialize_json(
             data["NtpStatus"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_panorama.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_panorama.types.last_updated_time.deserialize_json(
+            capo_panorama.types.last_updated_time._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )

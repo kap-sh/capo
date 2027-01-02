@@ -19,13 +19,13 @@ class GetRelationalDatabaseBlueprintsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseBlueprintsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseBlueprintsResult:
     out: GetRelationalDatabaseBlueprintsResult = {}  # type: ignore[typeddict-item]
     if data.get("blueprints") is not None:
         import capo_lightsail.types.relational_database_blueprint_list
 
         out["blueprints"] = (
-            capo_lightsail.types.relational_database_blueprint_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_blueprint_list._deserialize_aws_json_1_1(
                 data["blueprints"]
             )
         )

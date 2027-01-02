@@ -27,7 +27,7 @@ class AnalysisReport(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AnalysisReport:
+def _deserialize_aws_json_1_0(data: dict) -> AnalysisReport:
     out: AnalysisReport = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisReport:
         import capo_network_firewall.types.enabled_analysis_type
 
         out["analysis_type"] = (
-            capo_network_firewall.types.enabled_analysis_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.enabled_analysis_type._deserialize_aws_json_1_0(
                 data["AnalysisType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisReport:
         import capo_network_firewall.types.report_time
 
         out["report_time"] = (
-            capo_network_firewall.types.report_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.report_time._deserialize_aws_json_1_0(
                 data["ReportTime"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisReport:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalysisReport:
+def _deserialize_cbor(data: dict) -> AnalysisReport:
     out: AnalysisReport = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]
@@ -61,14 +61,14 @@ def deserialize_cbor(data: dict) -> AnalysisReport:
         import capo_network_firewall.types.enabled_analysis_type
 
         out["analysis_type"] = (
-            capo_network_firewall.types.enabled_analysis_type.deserialize_cbor(
+            capo_network_firewall.types.enabled_analysis_type._deserialize_cbor(
                 data["AnalysisType"]
             )
         )
     if data.get("ReportTime") is not None:
         import capo_network_firewall.types.report_time
 
-        out["report_time"] = capo_network_firewall.types.report_time.deserialize_cbor(
+        out["report_time"] = capo_network_firewall.types.report_time._deserialize_cbor(
             data["ReportTime"]
         )
     if data.get("Status") is not None:

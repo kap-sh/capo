@@ -7,5 +7,5 @@ FeatureName: TypeAlias = Literal["NETWORK_SCANNING",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureName) -> str:
+def _serialize_json(value: FeatureName) -> str:
     return value

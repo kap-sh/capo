@@ -19,7 +19,7 @@ ExportDestination: TypeAlias = ExportDestinationS3Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDestination) -> dict:
+def _serialize_json(value: ExportDestination) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportDestination: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ExportDestination) -> dict:
         import capo_securityhub.types.s3_export_destination
 
         return {
-            "S3": capo_securityhub.types.s3_export_destination.serialize_json(
+            "S3": capo_securityhub.types.s3_export_destination._serialize_json(
                 value["S3"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ExportDestination) -> dict:
         raise SerializationError("ExportDestination: no variant present")
 
 
-def deserialize_json(data: dict) -> ExportDestination:
+def _deserialize_json(data: dict) -> ExportDestination:
     if data.get("S3") is not None:
         import capo_securityhub.types.s3_export_destination
 
         return {
-            "S3": capo_securityhub.types.s3_export_destination.deserialize_json(
+            "S3": capo_securityhub.types.s3_export_destination._deserialize_json(
                 data["S3"]
             )
         }

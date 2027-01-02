@@ -21,7 +21,7 @@ class UpdateBuildInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBuildInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBuildInput) -> dict:
     out: dict = {}
     if "build_id" in value:
         out["BuildId"] = value["build_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateBuildInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateBuildInput) -> dict:
+def _serialize_cbor(value: UpdateBuildInput) -> dict:
     out: dict = {}
     if "build_id" in value:
         out["BuildId"] = value["build_id"]

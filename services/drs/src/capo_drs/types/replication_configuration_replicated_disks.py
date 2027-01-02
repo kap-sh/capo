@@ -11,20 +11,20 @@ ReplicationConfigurationReplicatedDisks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationConfigurationReplicatedDisks) -> list:
+def _serialize_json(value: ReplicationConfigurationReplicatedDisks) -> list:
     import capo_drs.types.replication_configuration_replicated_disk
 
     out: list = []
     for item in value:
         out.append(
-            capo_drs.types.replication_configuration_replicated_disk.serialize_json(
+            capo_drs.types.replication_configuration_replicated_disk._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ReplicationConfigurationReplicatedDisks:
+def _deserialize_json(data: list) -> ReplicationConfigurationReplicatedDisks:
     import capo_drs.types.replication_configuration_replicated_disk
 
     out: ReplicationConfigurationReplicatedDisks = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ReplicationConfigurationReplicatedDisks:
         if item is None:
             continue
         out.append(
-            capo_drs.types.replication_configuration_replicated_disk.deserialize_json(
+            capo_drs.types.replication_configuration_replicated_disk._deserialize_json(
                 item
             )
         )

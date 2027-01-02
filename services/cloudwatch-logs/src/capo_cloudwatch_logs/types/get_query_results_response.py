@@ -37,13 +37,13 @@ class GetQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
     out: GetQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryLanguage") is not None:
         import capo_cloudwatch_logs.types.query_language
 
         out["query_language"] = (
-            capo_cloudwatch_logs.types.query_language.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_language._deserialize_aws_json_1_1(
                 data["queryLanguage"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
         import capo_cloudwatch_logs.types.query_results
 
         out["results"] = (
-            capo_cloudwatch_logs.types.query_results.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_results._deserialize_aws_json_1_1(
                 data["results"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
         import capo_cloudwatch_logs.types.query_statistics
 
         out["statistics"] = (
-            capo_cloudwatch_logs.types.query_statistics.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_statistics._deserialize_aws_json_1_1(
                 data["statistics"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
         import capo_cloudwatch_logs.types.query_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.query_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

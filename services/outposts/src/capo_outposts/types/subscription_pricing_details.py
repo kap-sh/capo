@@ -27,18 +27,18 @@ class SubscriptionPricingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscriptionPricingDetails:
+def _deserialize_json(data: dict) -> SubscriptionPricingDetails:
     out: SubscriptionPricingDetails = {}  # type: ignore[typeddict-item]
     if data.get("PaymentOption") is not None:
         import capo_outposts.types.payment_option
 
-        out["payment_option"] = capo_outposts.types.payment_option.deserialize_json(
+        out["payment_option"] = capo_outposts.types.payment_option._deserialize_json(
             data["PaymentOption"]
         )
     if data.get("PaymentTerm") is not None:
         import capo_outposts.types.payment_term
 
-        out["payment_term"] = capo_outposts.types.payment_term.deserialize_json(
+        out["payment_term"] = capo_outposts.types.payment_term._deserialize_json(
             data["PaymentTerm"]
         )
     if data.get("UpfrontPrice") is not None:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> SubscriptionPricingDetails:
     if data.get("Currency") is not None:
         import capo_outposts.types.currency_code
 
-        out["currency"] = capo_outposts.types.currency_code.deserialize_json(
+        out["currency"] = capo_outposts.types.currency_code._deserialize_json(
             data["Currency"]
         )
     return out

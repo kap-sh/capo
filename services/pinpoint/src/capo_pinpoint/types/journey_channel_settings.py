@@ -18,7 +18,7 @@ class JourneyChannelSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyChannelSettings) -> dict:
+def _serialize_json(value: JourneyChannelSettings) -> dict:
     out: dict = {}
     if "connect_campaign_arn" in value:
         out["ConnectCampaignArn"] = value["connect_campaign_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: JourneyChannelSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JourneyChannelSettings:
+def _deserialize_json(data: dict) -> JourneyChannelSettings:
     out: JourneyChannelSettings = {}  # type: ignore[typeddict-item]
     if data.get("ConnectCampaignArn") is not None:
         out["connect_campaign_arn"] = data["ConnectCampaignArn"]

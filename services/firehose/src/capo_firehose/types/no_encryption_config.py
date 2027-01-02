@@ -6,9 +6,9 @@ NoEncryptionConfig: TypeAlias = Literal["NoEncryption",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NoEncryptionConfig) -> str:
+def _serialize_aws_json_1_1(value: NoEncryptionConfig) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NoEncryptionConfig:
+def _deserialize_aws_json_1_1(data: str) -> NoEncryptionConfig:
     return cast(NoEncryptionConfig, data)

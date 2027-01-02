@@ -29,7 +29,7 @@ class BatchUpdateTaskItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateTaskItem) -> dict:
+def _serialize_json(value: BatchUpdateTaskItem) -> dict:
     out: dict = {}
     out["farmId"] = value["farm_id"]
     out["queueId"] = value["queue_id"]
@@ -38,7 +38,7 @@ def serialize_json(value: BatchUpdateTaskItem) -> dict:
     out["taskId"] = value["task_id"]
     import capo_deadline.types.task_target_run_status
 
-    out["targetRunStatus"] = capo_deadline.types.task_target_run_status.serialize_json(
+    out["targetRunStatus"] = capo_deadline.types.task_target_run_status._serialize_json(
         value["target_run_status"]
     )
     return out

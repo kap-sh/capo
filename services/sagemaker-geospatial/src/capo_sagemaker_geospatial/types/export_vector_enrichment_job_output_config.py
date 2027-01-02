@@ -16,25 +16,25 @@ class ExportVectorEnrichmentJobOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportVectorEnrichmentJobOutputConfig) -> dict:
+def _serialize_json(value: ExportVectorEnrichmentJobOutputConfig) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data
 
     out["S3Data"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data.serialize_json(
+        capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data._serialize_json(
             value["s3_data"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExportVectorEnrichmentJobOutputConfig:
+def _deserialize_json(data: dict) -> ExportVectorEnrichmentJobOutputConfig:
     out: ExportVectorEnrichmentJobOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Data") is not None:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data
 
         out["s3_data"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data.deserialize_json(
+            capo_sagemaker_geospatial.types.vector_enrichment_job_s3_data._deserialize_json(
                 data["S3Data"]
             )
         )

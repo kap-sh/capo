@@ -18,14 +18,14 @@ class ListRealtimeLogConfigsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListRealtimeLogConfigsResult:
+def _deserialize_xml(el: Element) -> ListRealtimeLogConfigsResult:
     out: ListRealtimeLogConfigsResult = {}  # type: ignore[typeddict-item]
     child_realtime_log_configs = el.find("RealtimeLogConfigs")
     if child_realtime_log_configs is not None:
         import capo_cloudfront.types.realtime_log_configs
 
         out["realtime_log_configs"] = (
-            capo_cloudfront.types.realtime_log_configs.deserialize_xml(
+            capo_cloudfront.types.realtime_log_configs._deserialize_xml(
                 child_realtime_log_configs
             )
         )

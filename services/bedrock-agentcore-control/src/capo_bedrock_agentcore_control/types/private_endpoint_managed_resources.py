@@ -11,7 +11,7 @@ PrivateEndpointManagedResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrivateEndpointManagedResources:
+def _deserialize_json(data: list) -> PrivateEndpointManagedResources:
     import capo_bedrock_agentcore_control.types.managed_resource_details
 
     out: PrivateEndpointManagedResources = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PrivateEndpointManagedResources:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.managed_resource_details.deserialize_json(
+            capo_bedrock_agentcore_control.types.managed_resource_details._deserialize_json(
                 item
             )
         )

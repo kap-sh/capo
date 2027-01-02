@@ -36,13 +36,13 @@ class ResourceTargetConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurations) -> dict:
+def _serialize_json(value: ResourceTargetConfigurations) -> dict:
     out: dict = {}
     if "mssql_database" in value:
         import capo_backup_external.types.resource_target_configuration_for_mssql_database
 
         out["MssqlDatabase"] = (
-            capo_backup_external.types.resource_target_configuration_for_mssql_database.serialize_json(
+            capo_backup_external.types.resource_target_configuration_for_mssql_database._serialize_json(
                 value["mssql_database"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: ResourceTargetConfigurations) -> dict:
         import capo_backup_external.types.resource_target_configuration_for_nas_filesystem
 
         out["NasFilesystem"] = (
-            capo_backup_external.types.resource_target_configuration_for_nas_filesystem.serialize_json(
+            capo_backup_external.types.resource_target_configuration_for_nas_filesystem._serialize_json(
                 value["nas_filesystem"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: ResourceTargetConfigurations) -> dict:
         import capo_backup_external.types.resource_target_configuration_for_oracledb_database
 
         out["OracledbDatabase"] = (
-            capo_backup_external.types.resource_target_configuration_for_oracledb_database.serialize_json(
+            capo_backup_external.types.resource_target_configuration_for_oracledb_database._serialize_json(
                 value["oracledb_database"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: ResourceTargetConfigurations) -> dict:
         import capo_backup_external.types.resource_target_configuration_for_server_filesystem
 
         out["ServerFilesystem"] = (
-            capo_backup_external.types.resource_target_configuration_for_server_filesystem.serialize_json(
+            capo_backup_external.types.resource_target_configuration_for_server_filesystem._serialize_json(
                 value["server_filesystem"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: ResourceTargetConfigurations) -> dict:
         import capo_backup_external.types.resource_target_configuration_for_vmware_vm
 
         out["VmwareVm"] = (
-            capo_backup_external.types.resource_target_configuration_for_vmware_vm.serialize_json(
+            capo_backup_external.types.resource_target_configuration_for_vmware_vm._serialize_json(
                 value["vmware_vm"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTargetConfigurations:
+def _deserialize_json(data: dict) -> ResourceTargetConfigurations:
     out: ResourceTargetConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("MssqlDatabase") is not None:
         import capo_backup_external.types.resource_target_configuration_for_mssql_database
 
         out["mssql_database"] = (
-            capo_backup_external.types.resource_target_configuration_for_mssql_database.deserialize_json(
+            capo_backup_external.types.resource_target_configuration_for_mssql_database._deserialize_json(
                 data["MssqlDatabase"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ResourceTargetConfigurations:
         import capo_backup_external.types.resource_target_configuration_for_nas_filesystem
 
         out["nas_filesystem"] = (
-            capo_backup_external.types.resource_target_configuration_for_nas_filesystem.deserialize_json(
+            capo_backup_external.types.resource_target_configuration_for_nas_filesystem._deserialize_json(
                 data["NasFilesystem"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ResourceTargetConfigurations:
         import capo_backup_external.types.resource_target_configuration_for_oracledb_database
 
         out["oracledb_database"] = (
-            capo_backup_external.types.resource_target_configuration_for_oracledb_database.deserialize_json(
+            capo_backup_external.types.resource_target_configuration_for_oracledb_database._deserialize_json(
                 data["OracledbDatabase"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> ResourceTargetConfigurations:
         import capo_backup_external.types.resource_target_configuration_for_server_filesystem
 
         out["server_filesystem"] = (
-            capo_backup_external.types.resource_target_configuration_for_server_filesystem.deserialize_json(
+            capo_backup_external.types.resource_target_configuration_for_server_filesystem._deserialize_json(
                 data["ServerFilesystem"]
             )
         )
@@ -119,20 +119,20 @@ def deserialize_json(data: dict) -> ResourceTargetConfigurations:
         import capo_backup_external.types.resource_target_configuration_for_vmware_vm
 
         out["vmware_vm"] = (
-            capo_backup_external.types.resource_target_configuration_for_vmware_vm.deserialize_json(
+            capo_backup_external.types.resource_target_configuration_for_vmware_vm._deserialize_json(
                 data["VmwareVm"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ResourceTargetConfigurations) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceTargetConfigurations) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "server_filesystem" in value:
         import capo_backup_external.types.resource_target_configuration_for_server_filesystem
 
         out["server_filesystem"] = (
-            capo_backup_external.types.resource_target_configuration_for_server_filesystem.redact_sensitive(
+            capo_backup_external.types.resource_target_configuration_for_server_filesystem._redact_sensitive(
                 value["server_filesystem"]
             )
         )

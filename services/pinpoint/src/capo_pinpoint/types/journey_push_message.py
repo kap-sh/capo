@@ -14,14 +14,14 @@ class JourneyPushMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyPushMessage) -> dict:
+def _serialize_json(value: JourneyPushMessage) -> dict:
     out: dict = {}
     if "time_to_live" in value:
         out["TimeToLive"] = value["time_to_live"]
     return out
 
 
-def deserialize_json(data: dict) -> JourneyPushMessage:
+def _deserialize_json(data: dict) -> JourneyPushMessage:
     out: JourneyPushMessage = {}  # type: ignore[typeddict-item]
     if data.get("TimeToLive") is not None:
         out["time_to_live"] = data["TimeToLive"]

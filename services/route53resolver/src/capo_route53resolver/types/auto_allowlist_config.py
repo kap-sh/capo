@@ -23,7 +23,7 @@ class AutoAllowlistConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoAllowlistConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoAllowlistConfig) -> dict:
     out: dict = {}
     out["InitialDataTimeframeHours"] = value["initial_data_timeframe_hours"]
     if "import_from_firewall_domain_list_id" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AutoAllowlistConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoAllowlistConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoAllowlistConfig:
     out: AutoAllowlistConfig = {}  # type: ignore[typeddict-item]
     if data.get("InitialDataTimeframeHours") is not None:
         out["initial_data_timeframe_hours"] = data["InitialDataTimeframeHours"]

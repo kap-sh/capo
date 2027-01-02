@@ -20,7 +20,7 @@ class StartFHIRExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartFHIRExportJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartFHIRExportJobResponse:
     out: StartFHIRExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartFHIRExportJobResponse:
     if data.get("JobStatus") is not None:
         import capo_healthlake.types.job_status
 
-        out["job_status"] = capo_healthlake.types.job_status.deserialize_aws_json_1_0(
+        out["job_status"] = capo_healthlake.types.job_status._deserialize_aws_json_1_0(
             data["JobStatus"]
         )
     else:

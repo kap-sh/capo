@@ -18,7 +18,7 @@ PercentVisibleRange = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PercentVisibleRange) -> dict:
+def _serialize_json(value: PercentVisibleRange) -> dict:
     out: dict = {}
     if "from" in value:
         out["From"] = (
@@ -43,7 +43,7 @@ def serialize_json(value: PercentVisibleRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PercentVisibleRange:
+def _deserialize_json(data: dict) -> PercentVisibleRange:
     out: PercentVisibleRange = {}  # type: ignore[typeddict-item]
     if data.get("From") is not None:
         out["from"] = float(data["From"])

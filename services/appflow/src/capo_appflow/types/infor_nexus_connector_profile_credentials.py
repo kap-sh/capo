@@ -22,7 +22,7 @@ class InforNexusConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InforNexusConnectorProfileCredentials) -> dict:
+def _serialize_json(value: InforNexusConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["accessKeyId"] = value["access_key_id"]
     out["userId"] = value["user_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: InforNexusConnectorProfileCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: InforNexusConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: InforNexusConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_key_id" in value:
         out["access_key_id"] = "*** Sensitive Data Redacted ***"

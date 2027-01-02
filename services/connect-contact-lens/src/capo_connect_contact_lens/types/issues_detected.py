@@ -11,7 +11,7 @@ IssuesDetected: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IssuesDetected:
+def _deserialize_json(data: list) -> IssuesDetected:
     import capo_connect_contact_lens.types.issue_detected
 
     out: IssuesDetected = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IssuesDetected:
         if item is None:
             continue
         out.append(
-            capo_connect_contact_lens.types.issue_detected.deserialize_json(item)
+            capo_connect_contact_lens.types.issue_detected._deserialize_json(item)
         )
     return out

@@ -30,7 +30,7 @@ OrganizationTarget: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationTarget) -> dict:
+def _serialize_aws_json_1_0(value: OrganizationTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OrganizationTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: OrganizationTarget) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationTarget) -> dict:
+def _serialize_cbor(value: OrganizationTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OrganizationTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"

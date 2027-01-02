@@ -14,7 +14,7 @@ class GetDiskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDiskRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDiskRequest) -> dict:
     out: dict = {}
     out["diskName"] = value["disk_name"]
     return out

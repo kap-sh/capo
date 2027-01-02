@@ -36,19 +36,19 @@ class Ec2Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2Configuration) -> dict:
+def _serialize_json(value: Ec2Configuration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.launch_template_source
 
     out["launchTemplateSource"] = (
-        capo_bedrock_agentcore_control.types.launch_template_source.serialize_json(
+        capo_bedrock_agentcore_control.types.launch_template_source._serialize_json(
             value["launch_template_source"]
         )
     )
     import capo_bedrock_agentcore_control.types.vpc_configuration
 
     out["vpcConfiguration"] = (
-        capo_bedrock_agentcore_control.types.vpc_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.vpc_configuration._serialize_json(
             value["vpc_configuration"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_json(value: Ec2Configuration) -> dict:
         import capo_bedrock_agentcore_control.types.volume_configuration_list
 
         out["volumes"] = (
-            capo_bedrock_agentcore_control.types.volume_configuration_list.serialize_json(
+            capo_bedrock_agentcore_control.types.volume_configuration_list._serialize_json(
                 value["volumes"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: Ec2Configuration) -> dict:
         import capo_bedrock_agentcore_control.types.instance_lifecycle_configuration
 
         out["lifecycleConfiguration"] = (
-            capo_bedrock_agentcore_control.types.instance_lifecycle_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.instance_lifecycle_configuration._serialize_json(
                 value["lifecycle_configuration"]
             )
         )
@@ -72,20 +72,20 @@ def serialize_json(value: Ec2Configuration) -> dict:
         import capo_bedrock_agentcore_control.types.root_volume_configuration
 
         out["rootVolume"] = (
-            capo_bedrock_agentcore_control.types.root_volume_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.root_volume_configuration._serialize_json(
                 value["root_volume"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Ec2Configuration:
+def _deserialize_json(data: dict) -> Ec2Configuration:
     out: Ec2Configuration = {}  # type: ignore[typeddict-item]
     if data.get("launchTemplateSource") is not None:
         import capo_bedrock_agentcore_control.types.launch_template_source
 
         out["launch_template_source"] = (
-            capo_bedrock_agentcore_control.types.launch_template_source.deserialize_json(
+            capo_bedrock_agentcore_control.types.launch_template_source._deserialize_json(
                 data["launchTemplateSource"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Ec2Configuration:
         import capo_bedrock_agentcore_control.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_bedrock_agentcore_control.types.vpc_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> Ec2Configuration:
         import capo_bedrock_agentcore_control.types.volume_configuration_list
 
         out["volumes"] = (
-            capo_bedrock_agentcore_control.types.volume_configuration_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.volume_configuration_list._deserialize_json(
                 data["volumes"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> Ec2Configuration:
         import capo_bedrock_agentcore_control.types.instance_lifecycle_configuration
 
         out["lifecycle_configuration"] = (
-            capo_bedrock_agentcore_control.types.instance_lifecycle_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.instance_lifecycle_configuration._deserialize_json(
                 data["lifecycleConfiguration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> Ec2Configuration:
         import capo_bedrock_agentcore_control.types.root_volume_configuration
 
         out["root_volume"] = (
-            capo_bedrock_agentcore_control.types.root_volume_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.root_volume_configuration._deserialize_json(
                 data["rootVolume"]
             )
         )

@@ -16,14 +16,14 @@ class Secret(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Secret) -> dict:
+def _serialize_aws_json_1_1(value: Secret) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["valueFrom"] = value["value_from"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Secret:
+def _deserialize_aws_json_1_1(data: dict) -> Secret:
     out: Secret = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

@@ -91,16 +91,16 @@ class FormType:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_form_type_input
 
-            return capo_datazone.types.create_form_type_input.redact_sensitive(input_)
+            return capo_datazone.types.create_form_type_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_form_type_output.CreateFormTypeOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_form_type_output
 
-            return capo_datazone.types.create_form_type_output.redact_sensitive(output)
+            return capo_datazone.types.create_form_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFormType",
@@ -165,7 +165,7 @@ class FormType:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFormType")
         )
         input_: capo_datazone.types.delete_form_type_input.DeleteFormTypeInput = {
@@ -225,9 +225,9 @@ class FormType:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_form_type_output
 
-            return capo_datazone.types.get_form_type_output.redact_sensitive(output)
+            return capo_datazone.types.get_form_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetFormType", redact_output=_redact_output),
         )
@@ -303,16 +303,16 @@ class AsyncFormType:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_form_type_input
 
-            return capo_datazone.types.create_form_type_input.redact_sensitive(input_)
+            return capo_datazone.types.create_form_type_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_form_type_output.CreateFormTypeOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_form_type_output
 
-            return capo_datazone.types.create_form_type_output.redact_sensitive(output)
+            return capo_datazone.types.create_form_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFormType",
@@ -378,7 +378,7 @@ class AsyncFormType:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFormType")
         )
         input_: capo_datazone.types.delete_form_type_input.DeleteFormTypeInput = {
@@ -439,9 +439,9 @@ class AsyncFormType:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_form_type_output
 
-            return capo_datazone.types.get_form_type_output.redact_sensitive(output)
+            return capo_datazone.types.get_form_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetFormType", redact_output=_redact_output),
         )

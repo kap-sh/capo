@@ -32,7 +32,7 @@ class AutomatedReasoningPolicyDefinitionQualityReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityReport:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityReport:
     out: AutomatedReasoningPolicyDefinitionQualityReport = {}  # type: ignore[typeddict-item]
     if data.get("typeCount") is not None:
         out["type_count"] = data["typeCount"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityRep
         import capo_bedrock.types.automated_reasoning_policy_definition_type_name_list
 
         out["unused_types"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_name_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_name_list._deserialize_json(
                 data["unusedTypes"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityRep
         import capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list
 
         out["unused_type_values"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list._deserialize_json(
                 data["unusedTypeValues"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityRep
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list
 
         out["unused_variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list._deserialize_json(
                 data["unusedVariables"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityRep
         import capo_bedrock.types.automated_reasoning_policy_conflicted_rule_id_list
 
         out["conflicting_rules"] = (
-            capo_bedrock.types.automated_reasoning_policy_conflicted_rule_id_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_conflicted_rule_id_list._deserialize_json(
                 data["conflictingRules"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityRep
         import capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list
 
         out["disjoint_rule_sets"] = (
-            capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list._deserialize_json(
                 data["disjointRuleSets"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityRep
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyDefinitionQualityReport,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -107,7 +107,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_type_name_list
 
         out["unused_types"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_name_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_name_list._redact_sensitive(
                 value["unused_types"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list
 
         out["unused_type_values"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list._redact_sensitive(
                 value["unused_type_values"]
             )
         )
@@ -123,7 +123,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list
 
         out["unused_variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list._redact_sensitive(
                 value["unused_variables"]
             )
         )
@@ -131,7 +131,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list
 
         out["disjoint_rule_sets"] = (
-            capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list._redact_sensitive(
                 value["disjoint_rule_sets"]
             )
         )

@@ -23,7 +23,7 @@ class ProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileSummary:
+def _deserialize_json(data: dict) -> ProfileSummary:
     out: ProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ProfileSummary:
     if data.get("ShareStatus") is not None:
         import capo_route53profiles.types.share_status
 
-        out["share_status"] = capo_route53profiles.types.share_status.deserialize_json(
+        out["share_status"] = capo_route53profiles.types.share_status._deserialize_json(
             data["ShareStatus"]
         )
     return out

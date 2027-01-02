@@ -16,13 +16,13 @@ class UpdateTableOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateTableOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateTableOutput:
     out: UpdateTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableDescription") is not None:
         import capo_dynamodb.types.table_description
 
         out["table_description"] = (
-            capo_dynamodb.types.table_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_description._deserialize_aws_json_1_0(
                 data["TableDescription"]
             )
         )

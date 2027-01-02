@@ -29,12 +29,12 @@ class UpdateFindingsFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingsFilterRequest) -> dict:
+def _serialize_json(value: UpdateFindingsFilterRequest) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_macie2.types.findings_filter_action
 
-        out["action"] = capo_macie2.types.findings_filter_action.serialize_json(
+        out["action"] = capo_macie2.types.findings_filter_action._serialize_json(
             value["action"]
         )
     if "client_token" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateFindingsFilterRequest) -> dict:
     if "finding_criteria" in value:
         import capo_macie2.types.finding_criteria
 
-        out["findingCriteria"] = capo_macie2.types.finding_criteria.serialize_json(
+        out["findingCriteria"] = capo_macie2.types.finding_criteria._serialize_json(
             value["finding_criteria"]
         )
     if "name" in value:

@@ -11,9 +11,9 @@ DestinationPackageVersions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationPackageVersions) -> list:
+def _serialize_json(value: DestinationPackageVersions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DestinationPackageVersions:
+def _deserialize_json(data: list) -> DestinationPackageVersions:
     return [item for item in data if item is not None]

@@ -6,9 +6,9 @@ DescriptorContentType: TypeAlias = Literal["text/plain",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescriptorContentType) -> str:
+def _serialize_json(value: DescriptorContentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DescriptorContentType:
+def _deserialize_json(data: str) -> DescriptorContentType:
     return cast(DescriptorContentType, data)

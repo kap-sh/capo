@@ -41,7 +41,7 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserRequest) -> dict:
+def _serialize_json(value: CreateUserRequest) -> dict:
     out: dict = {}
     if "organization_id" in value:
         out["OrganizationId"] = value["organization_id"]
@@ -56,13 +56,13 @@ def serialize_json(value: CreateUserRequest) -> dict:
     if "storage_rule" in value:
         import capo_workdocs.types.storage_rule_type
 
-        out["StorageRule"] = capo_workdocs.types.storage_rule_type.serialize_json(
+        out["StorageRule"] = capo_workdocs.types.storage_rule_type._serialize_json(
             value["storage_rule"]
         )
     return out
 
 
-def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

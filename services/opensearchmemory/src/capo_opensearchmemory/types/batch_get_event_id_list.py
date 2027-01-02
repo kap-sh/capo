@@ -9,5 +9,5 @@ BatchGetEventIdList: TypeAlias = list["capo_opensearchmemory.types.event_id.Even
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetEventIdList) -> list:
+def _serialize_aws_json_1_0(value: BatchGetEventIdList) -> list:
     return list(value)

@@ -9,9 +9,9 @@ MetricFilterValueList: TypeAlias = list["capo_connect.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilterValueList) -> list:
+def _serialize_json(value: MetricFilterValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MetricFilterValueList:
+def _deserialize_json(data: list) -> MetricFilterValueList:
     return [item for item in data if item is not None]

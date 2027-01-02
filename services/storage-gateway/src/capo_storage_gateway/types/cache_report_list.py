@@ -11,7 +11,7 @@ CacheReportList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CacheReportList:
+def _deserialize_aws_json_1_1(data: list) -> CacheReportList:
     import capo_storage_gateway.types.cache_report_info
 
     out: CacheReportList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CacheReportList:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.cache_report_info.deserialize_aws_json_1_1(item)
+            capo_storage_gateway.types.cache_report_info._deserialize_aws_json_1_1(item)
         )
     return out

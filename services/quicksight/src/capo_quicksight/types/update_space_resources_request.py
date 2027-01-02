@@ -26,13 +26,13 @@ class UpdateSpaceResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSpaceResourcesRequest) -> dict:
+def _serialize_json(value: UpdateSpaceResourcesRequest) -> dict:
     out: dict = {}
     if "add_resources" in value:
         import capo_quicksight.types.space_resource_operations
 
         out["AddResources"] = (
-            capo_quicksight.types.space_resource_operations.serialize_json(
+            capo_quicksight.types.space_resource_operations._serialize_json(
                 value["add_resources"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateSpaceResourcesRequest) -> dict:
         import capo_quicksight.types.space_resource_operations
 
         out["RemoveResources"] = (
-            capo_quicksight.types.space_resource_operations.serialize_json(
+            capo_quicksight.types.space_resource_operations._serialize_json(
                 value["remove_resources"]
             )
         )

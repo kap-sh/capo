@@ -18,7 +18,7 @@ class SelectedPillar(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedPillar) -> dict:
+def _serialize_json(value: SelectedPillar) -> dict:
     out: dict = {}
     if "pillar_id" in value:
         out["PillarId"] = value["pillar_id"]
@@ -26,14 +26,14 @@ def serialize_json(value: SelectedPillar) -> dict:
         import capo_wellarchitected.types.selected_question_ids
 
         out["SelectedQuestionIds"] = (
-            capo_wellarchitected.types.selected_question_ids.serialize_json(
+            capo_wellarchitected.types.selected_question_ids._serialize_json(
                 value["selected_question_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelectedPillar:
+def _deserialize_json(data: dict) -> SelectedPillar:
     out: SelectedPillar = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:
         out["pillar_id"] = data["PillarId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SelectedPillar:
         import capo_wellarchitected.types.selected_question_ids
 
         out["selected_question_ids"] = (
-            capo_wellarchitected.types.selected_question_ids.deserialize_json(
+            capo_wellarchitected.types.selected_question_ids._deserialize_json(
                 data["SelectedQuestionIds"]
             )
         )

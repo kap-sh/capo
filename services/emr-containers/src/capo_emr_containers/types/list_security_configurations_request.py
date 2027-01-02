@@ -22,6 +22,6 @@ class ListSecurityConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityConfigurationsRequest) -> dict:
+def _serialize_json(value: ListSecurityConfigurationsRequest) -> dict:
     out: dict = {}
     return out

@@ -35,7 +35,7 @@ class VpcPeeringConnectionVpcInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionVpcInfo:
+def _deserialize_ec2_query(el: Element) -> VpcPeeringConnectionVpcInfo:
     out: VpcPeeringConnectionVpcInfo = {}  # type: ignore[typeddict-item]
     child_cidr_block = el.find("cidrBlock")
     if child_cidr_block is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionVpcInfo:
         import capo_ec2.types.ipv6_cidr_block_set
 
         out["ipv6_cidr_block_set"] = (
-            capo_ec2.types.ipv6_cidr_block_set.deserialize_ec2_query(
+            capo_ec2.types.ipv6_cidr_block_set._deserialize_ec2_query(
                 child_ipv6_cidr_block_set
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionVpcInfo:
     if child_cidr_block_set is not None:
         import capo_ec2.types.cidr_block_set
 
-        out["cidr_block_set"] = capo_ec2.types.cidr_block_set.deserialize_ec2_query(
+        out["cidr_block_set"] = capo_ec2.types.cidr_block_set._deserialize_ec2_query(
             child_cidr_block_set
         )
     child_owner_id = el.find("ownerId")
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionVpcInfo:
         import capo_ec2.types.vpc_peering_connection_options_description
 
         out["peering_options"] = (
-            capo_ec2.types.vpc_peering_connection_options_description.deserialize_ec2_query(
+            capo_ec2.types.vpc_peering_connection_options_description._deserialize_ec2_query(
                 child_peering_options
             )
         )

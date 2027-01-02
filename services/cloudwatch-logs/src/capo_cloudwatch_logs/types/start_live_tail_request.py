@@ -28,12 +28,12 @@ class StartLiveTailRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartLiveTailRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartLiveTailRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers
 
     out["logGroupIdentifiers"] = (
-        capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers._serialize_aws_json_1_1(
             value["log_group_identifiers"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: StartLiveTailRequest) -> dict:
         import capo_cloudwatch_logs.types.input_log_stream_names
 
         out["logStreamNames"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.input_log_stream_names._serialize_aws_json_1_1(
                 value["log_stream_names"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: StartLiveTailRequest) -> dict:
         import capo_cloudwatch_logs.types.input_log_stream_names
 
         out["logStreamNamePrefixes"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.input_log_stream_names._serialize_aws_json_1_1(
                 value["log_stream_name_prefixes"]
             )
         )

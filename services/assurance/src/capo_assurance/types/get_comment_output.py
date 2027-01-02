@@ -16,21 +16,23 @@ class GetCommentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCommentOutput:
+def _deserialize_cbor(data: dict) -> GetCommentOutput:
     out: GetCommentOutput = {}  # type: ignore[typeddict-item]
     if data.get("comment") is not None:
         import capo_assurance.types.comment
 
-        out["comment"] = capo_assurance.types.comment.deserialize_cbor(data["comment"])
+        out["comment"] = capo_assurance.types.comment._deserialize_cbor(data["comment"])
     else:
         raise DeserializationError("GetCommentOutput.comment required")
     return out
 
 
-def redact_sensitive(value: GetCommentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetCommentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         import capo_assurance.types.comment
 
-        out["comment"] = capo_assurance.types.comment.redact_sensitive(value["comment"])
+        out["comment"] = capo_assurance.types.comment._redact_sensitive(
+            value["comment"]
+        )
     return out

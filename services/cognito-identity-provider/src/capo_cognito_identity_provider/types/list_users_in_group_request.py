@@ -29,7 +29,7 @@ class ListUsersInGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersInGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUsersInGroupRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["GroupName"] = value["group_name"]

@@ -19,12 +19,12 @@ class AwsCloudFrontDistributionOriginSslProtocols(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOriginSslProtocols) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionOriginSslProtocols) -> dict:
     out: dict = {}
     if "items" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Items"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Items"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["items"]
         )
     if "quantity" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: AwsCloudFrontDistributionOriginSslProtocols) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginSslProtocols:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginSslProtocols:
     out: AwsCloudFrontDistributionOriginSslProtocols = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["items"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["items"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Items"]
         )
     if data.get("Quantity") is not None:

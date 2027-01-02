@@ -14,7 +14,7 @@ class CreateEvaluationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateEvaluationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateEvaluationOutput:
     out: CreateEvaluationOutput = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]

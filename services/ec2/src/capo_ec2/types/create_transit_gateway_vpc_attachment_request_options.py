@@ -27,7 +27,7 @@ class CreateTransitGatewayVpcAttachmentRequestOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateTransitGatewayVpcAttachmentRequestOptions,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -36,13 +36,13 @@ def serialize_ec2_query(
     if "dns_support" in value:
         import capo_ec2.types.dns_support_value
 
-        capo_ec2.types.dns_support_value.serialize_ec2_query(
+        capo_ec2.types.dns_support_value._serialize_ec2_query(
             value["dns_support"], pairs, f"{key_prefix}DnsSupport"
         )
     if "security_group_referencing_support" in value:
         import capo_ec2.types.security_group_referencing_support_value
 
-        capo_ec2.types.security_group_referencing_support_value.serialize_ec2_query(
+        capo_ec2.types.security_group_referencing_support_value._serialize_ec2_query(
             value["security_group_referencing_support"],
             pairs,
             f"{key_prefix}SecurityGroupReferencingSupport",
@@ -50,12 +50,12 @@ def serialize_ec2_query(
     if "ipv6_support" in value:
         import capo_ec2.types.ipv6_support_value
 
-        capo_ec2.types.ipv6_support_value.serialize_ec2_query(
+        capo_ec2.types.ipv6_support_value._serialize_ec2_query(
             value["ipv6_support"], pairs, f"{key_prefix}Ipv6Support"
         )
     if "appliance_mode_support" in value:
         import capo_ec2.types.appliance_mode_support_value
 
-        capo_ec2.types.appliance_mode_support_value.serialize_ec2_query(
+        capo_ec2.types.appliance_mode_support_value._serialize_ec2_query(
             value["appliance_mode_support"], pairs, f"{key_prefix}ApplianceModeSupport"
         )

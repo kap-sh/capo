@@ -38,27 +38,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DnssecLimitExceeded":
-            raise capo_route_53_domains.errors.dnssec_limit_exceeded.DnssecLimitExceeded.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.dnssec_limit_exceeded.DnssecLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DuplicateRequest":
-            raise capo_route_53_domains.errors.duplicate_request.DuplicateRequest.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.duplicate_request.DuplicateRequest._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationLimitExceeded":
-            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TLDRulesViolation":
-            raise capo_route_53_domains.errors.tld_rules_violation.TLDRulesViolation.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.tld_rules_violation.TLDRulesViolation._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse:
-    out: capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse = capo_route_53_domains.types.associate_delegation_signer_to_domain_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse = capo_route_53_domains.types.associate_delegation_signer_to_domain_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -77,7 +77,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse:
-    out: capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse = capo_route_53_domains.types.associate_delegation_signer_to_domain_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse = capo_route_53_domains.types.associate_delegation_signer_to_domain_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
         "Route53Domains_v20140515.AssociateDelegationSignerToDomain"
     )
     body: bytes | None = json.dumps(
-        capo_route_53_domains.types.associate_delegation_signer_to_domain_request.serialize_aws_json_1_1(
+        capo_route_53_domains.types.associate_delegation_signer_to_domain_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

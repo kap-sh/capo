@@ -17,7 +17,7 @@ class S3ObjectSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3ObjectSource) -> dict:
+def _serialize_aws_json_1_0(value: S3ObjectSource) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     out["key"] = value["key"]

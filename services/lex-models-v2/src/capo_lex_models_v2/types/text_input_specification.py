@@ -16,13 +16,13 @@ class TextInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextInputSpecification) -> dict:
+def _serialize_json(value: TextInputSpecification) -> dict:
     out: dict = {}
     out["startTimeoutMs"] = value["start_timeout_ms"]
     return out
 
 
-def deserialize_json(data: dict) -> TextInputSpecification:
+def _deserialize_json(data: dict) -> TextInputSpecification:
     out: TextInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("startTimeoutMs") is not None:
         out["start_timeout_ms"] = data["startTimeoutMs"]

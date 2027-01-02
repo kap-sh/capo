@@ -14,7 +14,7 @@ class GetQualificationTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQualificationTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetQualificationTypeRequest) -> dict:
     out: dict = {}
     out["QualificationTypeId"] = value["qualification_type_id"]
     return out

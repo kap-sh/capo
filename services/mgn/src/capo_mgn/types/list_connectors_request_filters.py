@@ -16,12 +16,12 @@ class ListConnectorsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorsRequestFilters) -> dict:
+def _serialize_json(value: ListConnectorsRequestFilters) -> dict:
     out: dict = {}
     if "connector_i_ds" in value:
         import capo_mgn.types.connector_i_ds_filter
 
-        out["connectorIDs"] = capo_mgn.types.connector_i_ds_filter.serialize_json(
+        out["connectorIDs"] = capo_mgn.types.connector_i_ds_filter._serialize_json(
             value["connector_i_ds"]
         )
     return out

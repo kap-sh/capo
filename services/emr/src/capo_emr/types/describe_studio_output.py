@@ -14,10 +14,10 @@ class DescribeStudioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeStudioOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeStudioOutput:
     out: DescribeStudioOutput = {}  # type: ignore[typeddict-item]
     if data.get("Studio") is not None:
         import capo_emr.types.studio
 
-        out["studio"] = capo_emr.types.studio.deserialize_aws_json_1_1(data["Studio"])
+        out["studio"] = capo_emr.types.studio._deserialize_aws_json_1_1(data["Studio"])
     return out

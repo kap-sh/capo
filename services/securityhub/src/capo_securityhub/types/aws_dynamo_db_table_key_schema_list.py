@@ -11,18 +11,18 @@ AwsDynamoDbTableKeySchemaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableKeySchemaList) -> list:
+def _serialize_json(value: AwsDynamoDbTableKeySchemaList) -> list:
     import capo_securityhub.types.aws_dynamo_db_table_key_schema
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_key_schema.serialize_json(item)
+            capo_securityhub.types.aws_dynamo_db_table_key_schema._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsDynamoDbTableKeySchemaList:
+def _deserialize_json(data: list) -> AwsDynamoDbTableKeySchemaList:
     import capo_securityhub.types.aws_dynamo_db_table_key_schema
 
     out: AwsDynamoDbTableKeySchemaList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> AwsDynamoDbTableKeySchemaList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_key_schema.deserialize_json(item)
+            capo_securityhub.types.aws_dynamo_db_table_key_schema._deserialize_json(
+                item
+            )
         )
     return out

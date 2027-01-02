@@ -11,20 +11,20 @@ IdMappingJobOutputSourceConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingJobOutputSourceConfig) -> list:
+def _serialize_json(value: IdMappingJobOutputSourceConfig) -> list:
     import capo_entityresolution.types.id_mapping_job_output_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.id_mapping_job_output_source.serialize_json(
+            capo_entityresolution.types.id_mapping_job_output_source._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> IdMappingJobOutputSourceConfig:
+def _deserialize_json(data: list) -> IdMappingJobOutputSourceConfig:
     import capo_entityresolution.types.id_mapping_job_output_source
 
     out: IdMappingJobOutputSourceConfig = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> IdMappingJobOutputSourceConfig:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.id_mapping_job_output_source.deserialize_json(
+            capo_entityresolution.types.id_mapping_job_output_source._deserialize_json(
                 item
             )
         )

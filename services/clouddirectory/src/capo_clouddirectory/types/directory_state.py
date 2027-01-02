@@ -10,9 +10,9 @@ DirectoryState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectoryState) -> str:
+def _serialize_json(value: DirectoryState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DirectoryState:
+def _deserialize_json(data: str) -> DirectoryState:
     return cast(DirectoryState, data)

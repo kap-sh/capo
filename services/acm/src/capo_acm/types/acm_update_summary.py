@@ -23,32 +23,32 @@ class AcmUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmUpdateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AcmUpdateSummary:
     out: AcmUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_acm.types.acm_update_status
 
-        out["status"] = capo_acm.types.acm_update_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.acm_update_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_acm.types.acm_update_type
 
-        out["type"] = capo_acm.types.acm_update_type.deserialize_aws_json_1_1(
+        out["type"] = capo_acm.types.acm_update_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("RequestedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
         out["requested_at"] = (
-            capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["RequestedAt"]
             )
         )
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

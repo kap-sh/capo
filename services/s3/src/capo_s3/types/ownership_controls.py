@@ -16,21 +16,21 @@ class OwnershipControls(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OwnershipControls, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OwnershipControls, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.ownership_controls_rules
 
-    capo_s3.types.ownership_controls_rules.serialize_xml_flat(
+    capo_s3.types.ownership_controls_rules._serialize_xml_flat(
         value["rules"], el, "Rule"
     )
 
 
-def deserialize_xml(el: Element) -> OwnershipControls:
+def _deserialize_xml(el: Element) -> OwnershipControls:
     out: OwnershipControls = {}  # type: ignore[typeddict-item]
     if el.find("Rule") is not None:
         import capo_s3.types.ownership_controls_rules
 
-        out["rules"] = capo_s3.types.ownership_controls_rules.deserialize_xml_flat(
+        out["rules"] = capo_s3.types.ownership_controls_rules._deserialize_xml_flat(
             el, "Rule"
         )
     else:

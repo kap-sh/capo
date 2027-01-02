@@ -51,7 +51,7 @@ class StartMLModelTrainingJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMLModelTrainingJobInput) -> dict:
+def _serialize_json(value: StartMLModelTrainingJobInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -80,13 +80,13 @@ def serialize_json(value: StartMLModelTrainingJobInput) -> dict:
     if "subnets" in value:
         import capo_neptunedata.types.string_list
 
-        out["subnets"] = capo_neptunedata.types.string_list.serialize_json(
+        out["subnets"] = capo_neptunedata.types.string_list._serialize_json(
             value["subnets"]
         )
     if "security_group_ids" in value:
         import capo_neptunedata.types.string_list
 
-        out["securityGroupIds"] = capo_neptunedata.types.string_list.serialize_json(
+        out["securityGroupIds"] = capo_neptunedata.types.string_list._serialize_json(
             value["security_group_ids"]
         )
     if "volume_encryption_kms_key" in value:
@@ -99,7 +99,7 @@ def serialize_json(value: StartMLModelTrainingJobInput) -> dict:
         import capo_neptunedata.types.custom_model_training_parameters
 
         out["customModelTrainingParameters"] = (
-            capo_neptunedata.types.custom_model_training_parameters.serialize_json(
+            capo_neptunedata.types.custom_model_training_parameters._serialize_json(
                 value["custom_model_training_parameters"]
             )
         )

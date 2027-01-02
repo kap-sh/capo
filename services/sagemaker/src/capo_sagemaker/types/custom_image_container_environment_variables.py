@@ -13,7 +13,7 @@ CustomImageContainerEnvironmentVariables: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     input_to_serialize: CustomImageContainerEnvironmentVariables,
 ) -> dict:
     out: dict = {}
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomImageContainerEnvironmentVariables:
+def _deserialize_aws_json_1_1(data: dict) -> CustomImageContainerEnvironmentVariables:
     out: CustomImageContainerEnvironmentVariables = {}
     for key, value in data.items():
         if value is None:

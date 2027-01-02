@@ -14,12 +14,12 @@ class ImportDataDictionaryTaskSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImportDataDictionaryTaskSummary:
+def _deserialize_cbor(data: dict) -> ImportDataDictionaryTaskSummary:
     out: ImportDataDictionaryTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("documents") is not None:
         import capo_context.types.task_document_list
 
-        out["documents"] = capo_context.types.task_document_list.deserialize_cbor(
+        out["documents"] = capo_context.types.task_document_list._deserialize_cbor(
             data["documents"]
         )
     else:
@@ -27,12 +27,12 @@ def deserialize_cbor(data: dict) -> ImportDataDictionaryTaskSummary:
     return out
 
 
-def redact_sensitive(value: ImportDataDictionaryTaskSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ImportDataDictionaryTaskSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:
         import capo_context.types.task_document_list
 
-        out["documents"] = capo_context.types.task_document_list.redact_sensitive(
+        out["documents"] = capo_context.types.task_document_list._redact_sensitive(
             value["documents"]
         )
     return out

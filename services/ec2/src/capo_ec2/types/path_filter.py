@@ -25,7 +25,7 @@ class PathFilter(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PathFilter:
+def _deserialize_ec2_query(el: Element) -> PathFilter:
     out: PathFilter = {}  # type: ignore[typeddict-item]
     child_source_address = el.find("sourceAddress")
     if child_source_address is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> PathFilter:
         import capo_ec2.types.filter_port_range
 
         out["source_port_range"] = (
-            capo_ec2.types.filter_port_range.deserialize_ec2_query(
+            capo_ec2.types.filter_port_range._deserialize_ec2_query(
                 child_source_port_range
             )
         )
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> PathFilter:
         import capo_ec2.types.filter_port_range
 
         out["destination_port_range"] = (
-            capo_ec2.types.filter_port_range.deserialize_ec2_query(
+            capo_ec2.types.filter_port_range._deserialize_ec2_query(
                 child_destination_port_range
             )
         )

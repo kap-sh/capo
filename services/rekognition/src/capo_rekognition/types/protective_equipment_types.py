@@ -11,13 +11,13 @@ ProtectiveEquipmentTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectiveEquipmentTypes) -> list:
+def _serialize_aws_json_1_1(value: ProtectiveEquipmentTypes) -> list:
     import capo_rekognition.types.protective_equipment_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_rekognition.types.protective_equipment_type.serialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_type._serialize_aws_json_1_1(
                 item
             )
         )

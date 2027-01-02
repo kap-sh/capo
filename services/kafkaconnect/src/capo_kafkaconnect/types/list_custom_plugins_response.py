@@ -19,13 +19,13 @@ class ListCustomPluginsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomPluginsResponse:
+def _deserialize_json(data: dict) -> ListCustomPluginsResponse:
     out: ListCustomPluginsResponse = {}  # type: ignore[typeddict-item]
     if data.get("customPlugins") is not None:
         import capo_kafkaconnect.types.__list_of_custom_plugin_summary
 
         out["custom_plugins"] = (
-            capo_kafkaconnect.types.__list_of_custom_plugin_summary.deserialize_json(
+            capo_kafkaconnect.types.__list_of_custom_plugin_summary._deserialize_json(
                 data["customPlugins"]
             )
         )

@@ -25,7 +25,7 @@ class WabaPhoneNumberSetupFinalization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WabaPhoneNumberSetupFinalization) -> dict:
+def _serialize_json(value: WabaPhoneNumberSetupFinalization) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["twoFactorPin"] = value["two_factor_pin"]
@@ -34,11 +34,11 @@ def serialize_json(value: WabaPhoneNumberSetupFinalization) -> dict:
     if "tags" in value:
         import capo_socialmessaging.types.tag_list
 
-        out["tags"] = capo_socialmessaging.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_socialmessaging.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: WabaPhoneNumberSetupFinalization) -> dict[str, Any]:
+def _redact_sensitive(value: WabaPhoneNumberSetupFinalization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "two_factor_pin" in value:
         out["two_factor_pin"] = "*** Sensitive Data Redacted ***"

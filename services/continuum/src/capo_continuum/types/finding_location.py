@@ -18,7 +18,7 @@ class FindingLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingLocation:
+def _deserialize_json(data: dict) -> FindingLocation:
     out: FindingLocation = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:
         out["file_path"] = data["filePath"]

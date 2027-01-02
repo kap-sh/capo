@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidNextToken":
-            raise capo_auto_scaling.errors.invalid_next_token.InvalidNextToken.from_query(
+            raise capo_auto_scaling.errors.invalid_next_token.InvalidNextToken._from_query(
                 error_el, message, response=response
             )
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeLaunchConfigurationsResult")
     out: capo_auto_scaling.types.launch_configurations_type.LaunchConfigurationsType = (
-        capo_auto_scaling.types.launch_configurations_type.deserialize_query(
+        capo_auto_scaling.types.launch_configurations_type._deserialize_query(
             result if result is not None else root
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeLaunchConfigurationsResult")
     out: capo_auto_scaling.types.launch_configurations_type.LaunchConfigurationsType = (
-        capo_auto_scaling.types.launch_configurations_type.deserialize_query(
+        capo_auto_scaling.types.launch_configurations_type._deserialize_query(
             result if result is not None else root
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeLaunchConfigurations"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.launch_configuration_names_type.serialize_query(
+    capo_auto_scaling.types.launch_configuration_names_type._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

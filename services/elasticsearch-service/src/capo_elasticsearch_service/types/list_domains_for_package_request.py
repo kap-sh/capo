@@ -20,6 +20,6 @@ class ListDomainsForPackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainsForPackageRequest) -> dict:
+def _serialize_json(value: ListDomainsForPackageRequest) -> dict:
     out: dict = {}
     return out

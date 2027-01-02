@@ -69,7 +69,7 @@ class FirewallPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
     out: FirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyName") is not None:
         out["firewall_policy_name"] = data["FirewallPolicyName"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.resource_status
 
         out["firewall_policy_status"] = (
-            capo_network_firewall.types.resource_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.resource_status._deserialize_aws_json_1_0(
                 data["FirewallPolicyStatus"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     if data.get("ConsumedStatelessRuleCapacity") is not None:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["EncryptionConfiguration"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.firewall_policy_errors
 
         out["errors"] = (
-            capo_network_firewall.types.firewall_policy_errors.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policy_errors._deserialize_aws_json_1_0(
                 data["Errors"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.last_update_time._deserialize_aws_json_1_0(
                 data["LastModifiedTime"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallPolicyResponse:
+def _deserialize_cbor(data: dict) -> FirewallPolicyResponse:
     out: FirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyName") is not None:
         out["firewall_policy_name"] = data["FirewallPolicyName"]
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.resource_status
 
         out["firewall_policy_status"] = (
-            capo_network_firewall.types.resource_status.deserialize_cbor(
+            capo_network_firewall.types.resource_status._deserialize_cbor(
                 data["FirewallPolicyStatus"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyResponse:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     if data.get("ConsumedStatelessRuleCapacity") is not None:
@@ -185,7 +185,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_cbor(
+            capo_network_firewall.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.firewall_policy_errors
 
         out["errors"] = (
-            capo_network_firewall.types.firewall_policy_errors.deserialize_cbor(
+            capo_network_firewall.types.firewall_policy_errors._deserialize_cbor(
                 data["Errors"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicyResponse:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_cbor(
+            capo_network_firewall.types.last_update_time._deserialize_cbor(
                 data["LastModifiedTime"]
             )
         )

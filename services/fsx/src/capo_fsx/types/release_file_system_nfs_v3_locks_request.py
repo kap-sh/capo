@@ -17,7 +17,7 @@ class ReleaseFileSystemNfsV3LocksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReleaseFileSystemNfsV3LocksRequest) -> dict:
+def _serialize_aws_json_1_1(value: ReleaseFileSystemNfsV3LocksRequest) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]

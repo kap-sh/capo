@@ -223,7 +223,7 @@ class AsyncEMRServerlessClient:
         self.job_run_resource = AsyncJobRunResource(self)
         self.session_resource = AsyncSessionResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -293,7 +293,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_emr_serverless.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -343,7 +343,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_emr_serverless.types.tag_resource_request.TagResourceRequest = {
@@ -394,7 +394,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_emr_serverless.types.untag_resource_request.UntagResourceRequest = {
@@ -522,12 +522,12 @@ class AsyncEMRServerlessClient:
             import capo_emr_serverless.types.create_application_request
 
             return (
-                capo_emr_serverless.types.create_application_request.redact_sensitive(
+                capo_emr_serverless.types.create_application_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateApplication", redact_input=_redact_input),
         )
@@ -621,11 +621,11 @@ class AsyncEMRServerlessClient:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_application_response
 
-            return capo_emr_serverless.types.get_application_response.redact_sensitive(
+            return capo_emr_serverless.types.get_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetApplication", redact_output=_redact_output),
         )
@@ -747,7 +747,7 @@ class AsyncEMRServerlessClient:
             import capo_emr_serverless.types.update_application_request
 
             return (
-                capo_emr_serverless.types.update_application_request.redact_sensitive(
+                capo_emr_serverless.types.update_application_request._redact_sensitive(
                     input_
                 )
             )
@@ -758,12 +758,12 @@ class AsyncEMRServerlessClient:
             import capo_emr_serverless.types.update_application_response
 
             return (
-                capo_emr_serverless.types.update_application_response.redact_sensitive(
+                capo_emr_serverless.types.update_application_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateApplication",
@@ -853,7 +853,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_emr_serverless.types.delete_application_request.DeleteApplicationRequest = {
@@ -908,7 +908,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_emr_serverless.types.list_applications_request.ListApplicationsRequest = {}
@@ -992,7 +992,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceDashboard")
         )
         input_: capo_emr_serverless.types.get_resource_dashboard_request.GetResourceDashboardRequest = {
@@ -1047,7 +1047,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplication")
         )
         input_: capo_emr_serverless.types.start_application_request.StartApplicationRequest = {
@@ -1095,7 +1095,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopApplication")
         )
         input_: capo_emr_serverless.types.stop_application_request.StopApplicationRequest = {
@@ -1183,11 +1183,11 @@ class AsyncEMRServerlessClient:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.start_job_run_request
 
-            return capo_emr_serverless.types.start_job_run_request.redact_sensitive(
+            return capo_emr_serverless.types.start_job_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartJobRun", redact_input=_redact_input),
         )
@@ -1269,11 +1269,11 @@ class AsyncEMRServerlessClient:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_job_run_response
 
-            return capo_emr_serverless.types.get_job_run_response.redact_sensitive(
+            return capo_emr_serverless.types.get_job_run_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetJobRun", redact_output=_redact_output),
         )
@@ -1331,7 +1331,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJobRun")
         )
         input_: capo_emr_serverless.types.cancel_job_run_request.CancelJobRunRequest = {
@@ -1397,7 +1397,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobRuns")
         )
         input_: capo_emr_serverless.types.list_job_runs_request.ListJobRunsRequest = {
@@ -1499,7 +1499,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDashboardForJobRun")
         )
         input_: capo_emr_serverless.types.get_dashboard_for_job_run_request.GetDashboardForJobRunRequest = {
@@ -1558,7 +1558,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobRunAttempts")
         )
         input_: capo_emr_serverless.types.list_job_run_attempts_request.ListJobRunAttemptsRequest = {
@@ -1662,11 +1662,11 @@ class AsyncEMRServerlessClient:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.start_session_request
 
-            return capo_emr_serverless.types.start_session_request.redact_sensitive(
+            return capo_emr_serverless.types.start_session_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartSession", redact_input=_redact_input),
         )
@@ -1734,11 +1734,11 @@ class AsyncEMRServerlessClient:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_session_response
 
-            return capo_emr_serverless.types.get_session_response.redact_sensitive(
+            return capo_emr_serverless.types.get_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -1792,7 +1792,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateSession")
         )
         input_: capo_emr_serverless.types.terminate_session_request.TerminateSessionRequest = {
@@ -1853,7 +1853,7 @@ class AsyncEMRServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_emr_serverless.types.list_sessions_request.ListSessionsRequest = {
@@ -1950,11 +1950,11 @@ class AsyncEMRServerlessClient:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_session_endpoint_response
 
-            return capo_emr_serverless.types.get_session_endpoint_response.redact_sensitive(
+            return capo_emr_serverless.types.get_session_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )

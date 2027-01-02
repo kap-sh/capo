@@ -26,6 +26,6 @@ class ListServiceScoreEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceScoreEventsRequest) -> dict:
+def _serialize_json(value: ListServiceScoreEventsRequest) -> dict:
     out: dict = {}
     return out

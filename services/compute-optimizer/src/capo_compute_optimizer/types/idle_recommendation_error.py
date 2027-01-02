@@ -25,7 +25,7 @@ class IdleRecommendationError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdleRecommendationError:
+def _deserialize_aws_json_1_0(data: dict) -> IdleRecommendationError:
     out: IdleRecommendationError = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendationError:
         import capo_compute_optimizer.types.idle_recommendation_resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer.types.idle_recommendation_resource_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_recommendation_resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleRecommendationError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdleRecommendationError:
+def _deserialize_cbor(data: dict) -> IdleRecommendationError:
     out: IdleRecommendationError = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> IdleRecommendationError:
         import capo_compute_optimizer.types.idle_recommendation_resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer.types.idle_recommendation_resource_type.deserialize_cbor(
+            capo_compute_optimizer.types.idle_recommendation_resource_type._deserialize_cbor(
                 data["resourceType"]
             )
         )

@@ -9,24 +9,24 @@ ModelErrorList: TypeAlias = list["capo_workspaces.types.model_error.ModelError"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelErrorList:
+def _deserialize_aws_json_1_1(data: list) -> ModelErrorList:
     import capo_workspaces.types.model_error
 
     out: ModelErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.model_error.deserialize_aws_json_1_1(item))
+        out.append(capo_workspaces.types.model_error._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ModelErrorList:
+def _deserialize_cbor(data: list) -> ModelErrorList:
     import capo_workspaces.types.model_error
 
     out: ModelErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.model_error.deserialize_cbor(item))
+        out.append(capo_workspaces.types.model_error._deserialize_cbor(item))
     return out

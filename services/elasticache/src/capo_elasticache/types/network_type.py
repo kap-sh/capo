@@ -12,19 +12,19 @@ NetworkType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: NetworkType) -> str:
+def _to_query_text(value: NetworkType) -> str:
     return value
 
 
-def from_query_text(text: str) -> NetworkType:
+def _from_query_text(text: str) -> NetworkType:
     return cast(NetworkType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: NetworkType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> NetworkType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> NetworkType:
+    return _from_query_text(el.text or "")

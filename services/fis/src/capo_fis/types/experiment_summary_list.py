@@ -11,12 +11,12 @@ ExperimentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentSummaryList:
+def _deserialize_json(data: list) -> ExperimentSummaryList:
     import capo_fis.types.experiment_summary
 
     out: ExperimentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fis.types.experiment_summary.deserialize_json(item))
+        out.append(capo_fis.types.experiment_summary._deserialize_json(item))
     return out

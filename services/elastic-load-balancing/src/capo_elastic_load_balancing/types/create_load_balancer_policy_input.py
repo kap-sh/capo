@@ -29,7 +29,7 @@ class CreateLoadBalancerPolicyInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateLoadBalancerPolicyInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,6 +39,6 @@ def serialize_query(
     if "policy_attributes" in value:
         import capo_elastic_load_balancing.types.policy_attributes
 
-        capo_elastic_load_balancing.types.policy_attributes.serialize_query(
+        capo_elastic_load_balancing.types.policy_attributes._serialize_query(
             value["policy_attributes"], pairs, f"{key_prefix}PolicyAttributes"
         )

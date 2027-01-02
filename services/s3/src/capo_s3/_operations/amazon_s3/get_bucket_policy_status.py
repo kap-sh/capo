@@ -44,7 +44,7 @@ def handle_response(
     payload = response.read()
     out: capo_s3.types.get_bucket_policy_status_output.GetBucketPolicyStatusOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["policy_status"] = capo_s3.types.policy_status.deserialize_xml(
+        out["policy_status"] = capo_s3.types.policy_status._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -56,7 +56,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_s3.types.get_bucket_policy_status_output.GetBucketPolicyStatusOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["policy_status"] = capo_s3.types.policy_status.deserialize_xml(
+        out["policy_status"] = capo_s3.types.policy_status._deserialize_xml(
             fromstring(payload)
         )
     return out

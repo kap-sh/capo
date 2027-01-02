@@ -70,7 +70,7 @@ class ReplicationTaskAssessmentRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRun:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRun:
     out: ReplicationTaskAssessmentRun = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskAssessmentRunArn") is not None:
         out["replication_task_assessment_run_arn"] = data[
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRun:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_task_assessment_run_creation_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationTaskAssessmentRunCreationDate"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRun:
         import capo_database_migration_service.types.replication_task_assessment_run_progress
 
         out["assessment_progress"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_progress.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_assessment_run_progress._deserialize_aws_json_1_1(
                 data["AssessmentProgress"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRun:
         import capo_database_migration_service.types.replication_task_assessment_run_result_statistic
 
         out["result_statistic"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_result_statistic.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_assessment_run_result_statistic._deserialize_aws_json_1_1(
                 data["ResultStatistic"]
             )
         )

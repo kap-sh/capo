@@ -20,13 +20,13 @@ class VoiceAnalyticsProcessorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceAnalyticsProcessorConfiguration) -> dict:
+def _serialize_json(value: VoiceAnalyticsProcessorConfiguration) -> dict:
     out: dict = {}
     if "speaker_search_status" in value:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status
 
         out["SpeakerSearchStatus"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status.serialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status._serialize_json(
                 value["speaker_search_status"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: VoiceAnalyticsProcessorConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status
 
         out["VoiceToneAnalysisStatus"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status.serialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status._serialize_json(
                 value["voice_tone_analysis_status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VoiceAnalyticsProcessorConfiguration:
+def _deserialize_json(data: dict) -> VoiceAnalyticsProcessorConfiguration:
     out: VoiceAnalyticsProcessorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSearchStatus") is not None:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status
 
         out["speaker_search_status"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status._deserialize_json(
                 data["SpeakerSearchStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> VoiceAnalyticsProcessorConfiguration:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status
 
         out["voice_tone_analysis_status"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_analytics_configuration_status._deserialize_json(
                 data["VoiceToneAnalysisStatus"]
             )
         )

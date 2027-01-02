@@ -14,23 +14,23 @@ class CreateAIPromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAIPromptResponse:
+def _deserialize_json(data: dict) -> CreateAIPromptResponse:
     out: CreateAIPromptResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiPrompt") is not None:
         import capo_qconnect.types.ai_prompt_data
 
-        out["ai_prompt"] = capo_qconnect.types.ai_prompt_data.deserialize_json(
+        out["ai_prompt"] = capo_qconnect.types.ai_prompt_data._deserialize_json(
             data["aiPrompt"]
         )
     return out
 
 
-def redact_sensitive(value: CreateAIPromptResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAIPromptResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_prompt" in value:
         import capo_qconnect.types.ai_prompt_data
 
-        out["ai_prompt"] = capo_qconnect.types.ai_prompt_data.redact_sensitive(
+        out["ai_prompt"] = capo_qconnect.types.ai_prompt_data._redact_sensitive(
             value["ai_prompt"]
         )
     return out

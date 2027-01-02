@@ -51,7 +51,7 @@ class GetMetadataTransferJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
+def _deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
     out: GetMetadataTransferJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobId") is not None:
         out["metadata_transfer_job_id"] = data["metadataTransferJobId"]
@@ -66,8 +66,10 @@ def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
     if data.get("sources") is not None:
         import capo_iottwinmaker.types.source_configurations
 
-        out["sources"] = capo_iottwinmaker.types.source_configurations.deserialize_json(
-            data["sources"]
+        out["sources"] = (
+            capo_iottwinmaker.types.source_configurations._deserialize_json(
+                data["sources"]
+            )
         )
     else:
         out["sources"] = []
@@ -75,7 +77,7 @@ def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
         import capo_iottwinmaker.types.destination_configuration
 
         out["destination"] = (
-            capo_iottwinmaker.types.destination_configuration.deserialize_json(
+            capo_iottwinmaker.types.destination_configuration._deserialize_json(
                 data["destination"]
             )
         )
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
         import capo_iottwinmaker.types.metadata_transfer_job_status
 
         out["status"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_status.deserialize_json(
+            capo_iottwinmaker.types.metadata_transfer_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -127,7 +129,7 @@ def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
         import capo_iottwinmaker.types.metadata_transfer_job_progress
 
         out["progress"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_progress.deserialize_json(
+            capo_iottwinmaker.types.metadata_transfer_job_progress._deserialize_json(
                 data["progress"]
             )
         )

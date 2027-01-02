@@ -23,22 +23,22 @@ class Actor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Actor:
+def _deserialize_json(data: dict) -> Actor:
     out: Actor = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("user") is not None:
         import capo_guardduty.types.user
 
-        out["user"] = capo_guardduty.types.user.deserialize_json(data["user"])
+        out["user"] = capo_guardduty.types.user._deserialize_json(data["user"])
     if data.get("session") is not None:
         import capo_guardduty.types.session
 
-        out["session"] = capo_guardduty.types.session.deserialize_json(data["session"])
+        out["session"] = capo_guardduty.types.session._deserialize_json(data["session"])
     if data.get("process") is not None:
         import capo_guardduty.types.actor_process
 
-        out["process"] = capo_guardduty.types.actor_process.deserialize_json(
+        out["process"] = capo_guardduty.types.actor_process._deserialize_json(
             data["process"]
         )
     return out

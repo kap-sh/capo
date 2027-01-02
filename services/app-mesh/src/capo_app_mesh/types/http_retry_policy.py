@@ -29,11 +29,11 @@ class HttpRetryPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpRetryPolicy) -> dict:
+def _serialize_json(value: HttpRetryPolicy) -> dict:
     out: dict = {}
     import capo_app_mesh.types.duration
 
-    out["perRetryTimeout"] = capo_app_mesh.types.duration.serialize_json(
+    out["perRetryTimeout"] = capo_app_mesh.types.duration._serialize_json(
         value["per_retry_timeout"]
     )
     out["maxRetries"] = value["max_retries"]
@@ -41,7 +41,7 @@ def serialize_json(value: HttpRetryPolicy) -> dict:
         import capo_app_mesh.types.http_retry_policy_events
 
         out["httpRetryEvents"] = (
-            capo_app_mesh.types.http_retry_policy_events.serialize_json(
+            capo_app_mesh.types.http_retry_policy_events._serialize_json(
                 value["http_retry_events"]
             )
         )
@@ -49,19 +49,19 @@ def serialize_json(value: HttpRetryPolicy) -> dict:
         import capo_app_mesh.types.tcp_retry_policy_events
 
         out["tcpRetryEvents"] = (
-            capo_app_mesh.types.tcp_retry_policy_events.serialize_json(
+            capo_app_mesh.types.tcp_retry_policy_events._serialize_json(
                 value["tcp_retry_events"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpRetryPolicy:
+def _deserialize_json(data: dict) -> HttpRetryPolicy:
     out: HttpRetryPolicy = {}  # type: ignore[typeddict-item]
     if data.get("perRetryTimeout") is not None:
         import capo_app_mesh.types.duration
 
-        out["per_retry_timeout"] = capo_app_mesh.types.duration.deserialize_json(
+        out["per_retry_timeout"] = capo_app_mesh.types.duration._deserialize_json(
             data["perRetryTimeout"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> HttpRetryPolicy:
         import capo_app_mesh.types.http_retry_policy_events
 
         out["http_retry_events"] = (
-            capo_app_mesh.types.http_retry_policy_events.deserialize_json(
+            capo_app_mesh.types.http_retry_policy_events._deserialize_json(
                 data["httpRetryEvents"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> HttpRetryPolicy:
         import capo_app_mesh.types.tcp_retry_policy_events
 
         out["tcp_retry_events"] = (
-            capo_app_mesh.types.tcp_retry_policy_events.deserialize_json(
+            capo_app_mesh.types.tcp_retry_policy_events._deserialize_json(
                 data["tcpRetryEvents"]
             )
         )

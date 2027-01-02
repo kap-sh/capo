@@ -32,7 +32,7 @@ class CreateCapacityManagerDataExportRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateCapacityManagerDataExportRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -45,13 +45,13 @@ def serialize_ec2_query(
     if "schedule" in value:
         import capo_ec2.types.schedule
 
-        capo_ec2.types.schedule.serialize_ec2_query(
+        capo_ec2.types.schedule._serialize_ec2_query(
             value["schedule"], pairs, f"{key_prefix}Schedule"
         )
     if "output_format" in value:
         import capo_ec2.types.output_format
 
-        capo_ec2.types.output_format.serialize_ec2_query(
+        capo_ec2.types.output_format._serialize_ec2_query(
             value["output_format"], pairs, f"{key_prefix}OutputFormat"
         )
     if "client_token" in value:
@@ -61,6 +61,6 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )

@@ -19,17 +19,17 @@ class GetCostEstimateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostEstimateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCostEstimateRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     import capo_lightsail.types.iso_date
 
-    out["startTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+    out["startTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_lightsail.types.iso_date
 
-    out["endTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+    out["endTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
         value["end_time"]
     )
     return out

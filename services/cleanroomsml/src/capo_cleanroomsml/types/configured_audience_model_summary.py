@@ -39,7 +39,7 @@ class ConfiguredAudienceModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredAudienceModelSummary:
+def _deserialize_json(data: dict) -> ConfiguredAudienceModelSummary:
     out: ConfiguredAudienceModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ConfiguredAudienceModelSummary:
         import capo_cleanroomsml.types.configured_audience_model_output_config
 
         out["output_config"] = (
-            capo_cleanroomsml.types.configured_audience_model_output_config.deserialize_json(
+            capo_cleanroomsml.types.configured_audience_model_output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ConfiguredAudienceModelSummary:
         import capo_cleanroomsml.types.configured_audience_model_status
 
         out["status"] = (
-            capo_cleanroomsml.types.configured_audience_model_status.deserialize_json(
+            capo_cleanroomsml.types.configured_audience_model_status._deserialize_json(
                 data["status"]
             )
         )

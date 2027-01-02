@@ -17,7 +17,7 @@ class GlobalTable(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GlobalTable:
+def _deserialize_aws_json_1_0(data: dict) -> GlobalTable:
     out: GlobalTable = {}  # type: ignore[typeddict-item]
     if data.get("GlobalTableName") is not None:
         out["global_table_name"] = data["GlobalTableName"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalTable:
         import capo_dynamodb.types.replica_list
 
         out["replication_group"] = (
-            capo_dynamodb.types.replica_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_list._deserialize_aws_json_1_0(
                 data["ReplicationGroup"]
             )
         )

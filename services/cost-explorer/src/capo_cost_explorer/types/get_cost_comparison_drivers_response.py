@@ -21,13 +21,13 @@ class GetCostComparisonDriversResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCostComparisonDriversResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCostComparisonDriversResponse:
     out: GetCostComparisonDriversResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostComparisonDrivers") is not None:
         import capo_cost_explorer.types.cost_comparison_drivers
 
         out["cost_comparison_drivers"] = (
-            capo_cost_explorer.types.cost_comparison_drivers.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_comparison_drivers._deserialize_aws_json_1_1(
                 data["CostComparisonDrivers"]
             )
         )

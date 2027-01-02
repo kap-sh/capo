@@ -20,7 +20,7 @@ class ApplicationAssignmentForPrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationAssignmentForPrincipal:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationAssignmentForPrincipal:
     out: ApplicationAssignmentForPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationAssignmentForPrincipal:
         import capo_sso_admin.types.principal_type
 
         out["principal_type"] = (
-            capo_sso_admin.types.principal_type.deserialize_aws_json_1_1(
+            capo_sso_admin.types.principal_type._deserialize_aws_json_1_1(
                 data["PrincipalType"]
             )
         )

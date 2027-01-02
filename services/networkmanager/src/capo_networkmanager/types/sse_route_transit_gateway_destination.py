@@ -16,7 +16,7 @@ class SseRouteTransitGatewayDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseRouteTransitGatewayDestination:
+def _deserialize_json(data: dict) -> SseRouteTransitGatewayDestination:
     out: SseRouteTransitGatewayDestination = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectTransitGatewayAttachmentId") is not None:
         out["sse_connect_transit_gateway_attachment_id"] = data[

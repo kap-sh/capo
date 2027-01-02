@@ -23,7 +23,7 @@ class DeleteNetworkingFlexCostAllocationPoliciesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DeleteNetworkingFlexCostAllocationPoliciesResult:
     out: DeleteNetworkingFlexCostAllocationPoliciesResult = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.flex_cost_allocation_policy_id_list
 
         out["successful"] = (
-            capo_ec2.types.flex_cost_allocation_policy_id_list.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_policy_id_list._deserialize_ec2_query(
                 child_successful
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.flex_cost_allocation_operation_failure_list
 
         out["failed"] = (
-            capo_ec2.types.flex_cost_allocation_operation_failure_list.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_operation_failure_list._deserialize_ec2_query(
                 child_failed
             )
         )

@@ -27,12 +27,12 @@ class UpdateAllowListRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAllowListRequest) -> dict:
+def _serialize_json(value: UpdateAllowListRequest) -> dict:
     out: dict = {}
     if "criteria" in value:
         import capo_macie2.types.allow_list_criteria
 
-        out["criteria"] = capo_macie2.types.allow_list_criteria.serialize_json(
+        out["criteria"] = capo_macie2.types.allow_list_criteria._serialize_json(
             value["criteria"]
         )
     if "description" in value:

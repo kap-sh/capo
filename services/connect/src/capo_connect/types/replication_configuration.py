@@ -24,13 +24,13 @@ class ReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationConfiguration:
+def _deserialize_json(data: dict) -> ReplicationConfiguration:
     out: ReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationStatusSummaryList") is not None:
         import capo_connect.types.replication_status_summary_list
 
         out["replication_status_summary_list"] = (
-            capo_connect.types.replication_status_summary_list.deserialize_json(
+            capo_connect.types.replication_status_summary_list._deserialize_json(
                 data["ReplicationStatusSummaryList"]
             )
         )

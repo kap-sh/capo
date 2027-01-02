@@ -38,7 +38,7 @@ class CreateDecoderManifestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDecoderManifestRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateDecoderManifestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: CreateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.signal_decoders
 
         out["signalDecoders"] = (
-            capo_iotfleetwise.types.signal_decoders.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_decoders._serialize_aws_json_1_0(
                 value["signal_decoders"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: CreateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.network_interfaces
 
         out["networkInterfaces"] = (
-            capo_iotfleetwise.types.network_interfaces.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.network_interfaces._serialize_aws_json_1_0(
                 value["network_interfaces"]
             )
         )
@@ -64,14 +64,14 @@ def serialize_aws_json_1_0(value: CreateDecoderManifestRequest) -> dict:
         import capo_iotfleetwise.types.default_for_unmapped_signals_type
 
         out["defaultForUnmappedSignals"] = (
-            capo_iotfleetwise.types.default_for_unmapped_signals_type.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.default_for_unmapped_signals_type._serialize_aws_json_1_0(
                 value["default_for_unmapped_signals"]
             )
         )
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

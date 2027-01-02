@@ -42,7 +42,7 @@ class Trigger(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Trigger:
+def _deserialize_aws_json_1_1(data: dict) -> Trigger:
     out: Trigger = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -53,13 +53,13 @@ def deserialize_aws_json_1_1(data: dict) -> Trigger:
     if data.get("Type") is not None:
         import capo_glue.types.trigger_type
 
-        out["type"] = capo_glue.types.trigger_type.deserialize_aws_json_1_1(
+        out["type"] = capo_glue.types.trigger_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("State") is not None:
         import capo_glue.types.trigger_state
 
-        out["state"] = capo_glue.types.trigger_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.trigger_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Description") is not None:
@@ -69,20 +69,20 @@ def deserialize_aws_json_1_1(data: dict) -> Trigger:
     if data.get("Actions") is not None:
         import capo_glue.types.action_list
 
-        out["actions"] = capo_glue.types.action_list.deserialize_aws_json_1_1(
+        out["actions"] = capo_glue.types.action_list._deserialize_aws_json_1_1(
             data["Actions"]
         )
     if data.get("Predicate") is not None:
         import capo_glue.types.predicate
 
-        out["predicate"] = capo_glue.types.predicate.deserialize_aws_json_1_1(
+        out["predicate"] = capo_glue.types.predicate._deserialize_aws_json_1_1(
             data["Predicate"]
         )
     if data.get("EventBatchingCondition") is not None:
         import capo_glue.types.event_batching_condition
 
         out["event_batching_condition"] = (
-            capo_glue.types.event_batching_condition.deserialize_aws_json_1_1(
+            capo_glue.types.event_batching_condition._deserialize_aws_json_1_1(
                 data["EventBatchingCondition"]
             )
         )

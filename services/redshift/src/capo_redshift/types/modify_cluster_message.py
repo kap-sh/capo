@@ -104,7 +104,7 @@ class ModifyClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyClusterMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -121,7 +121,7 @@ def serialize_query(
     if "cluster_security_groups" in value:
         import capo_redshift.types.cluster_security_group_name_list
 
-        capo_redshift.types.cluster_security_group_name_list.serialize_query(
+        capo_redshift.types.cluster_security_group_name_list._serialize_query(
             value["cluster_security_groups"],
             pairs,
             f"{key_prefix}ClusterSecurityGroups",
@@ -129,7 +129,7 @@ def serialize_query(
     if "vpc_security_group_ids" in value:
         import capo_redshift.types.vpc_security_group_id_list
 
-        capo_redshift.types.vpc_security_group_id_list.serialize_query(
+        capo_redshift.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "master_user_password" in value:
@@ -258,12 +258,12 @@ def serialize_query(
     if "identity_configuration" in value:
         import capo_redshift.types.identity_configuration
 
-        capo_redshift.types.identity_configuration.serialize_query(
+        capo_redshift.types.identity_configuration._serialize_query(
             value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
         )
 
 
-def redact_sensitive(value: ModifyClusterMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyClusterMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

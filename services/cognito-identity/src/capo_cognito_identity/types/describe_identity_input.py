@@ -14,7 +14,7 @@ class DescribeIdentityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeIdentityInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeIdentityInput) -> dict:
     out: dict = {}
     out["IdentityId"] = value["identity_id"]
     return out

@@ -20,7 +20,7 @@ class GetEnvironmentCredentialsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnvironmentCredentialsOutput:
+def _deserialize_json(data: dict) -> GetEnvironmentCredentialsOutput:
     out: GetEnvironmentCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]

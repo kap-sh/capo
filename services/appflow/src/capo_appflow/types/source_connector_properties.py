@@ -92,27 +92,27 @@ class SourceConnectorProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConnectorProperties) -> dict:
+def _serialize_json(value: SourceConnectorProperties) -> dict:
     out: dict = {}
     if "amplitude" in value:
         import capo_appflow.types.amplitude_source_properties
 
         out["Amplitude"] = (
-            capo_appflow.types.amplitude_source_properties.serialize_json(
+            capo_appflow.types.amplitude_source_properties._serialize_json(
                 value["amplitude"]
             )
         )
     if "datadog" in value:
         import capo_appflow.types.datadog_source_properties
 
-        out["Datadog"] = capo_appflow.types.datadog_source_properties.serialize_json(
+        out["Datadog"] = capo_appflow.types.datadog_source_properties._serialize_json(
             value["datadog"]
         )
     if "dynatrace" in value:
         import capo_appflow.types.dynatrace_source_properties
 
         out["Dynatrace"] = (
-            capo_appflow.types.dynatrace_source_properties.serialize_json(
+            capo_appflow.types.dynatrace_source_properties._serialize_json(
                 value["dynatrace"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: SourceConnectorProperties) -> dict:
         import capo_appflow.types.google_analytics_source_properties
 
         out["GoogleAnalytics"] = (
-            capo_appflow.types.google_analytics_source_properties.serialize_json(
+            capo_appflow.types.google_analytics_source_properties._serialize_json(
                 value["google_analytics"]
             )
         )
@@ -128,25 +128,25 @@ def serialize_json(value: SourceConnectorProperties) -> dict:
         import capo_appflow.types.infor_nexus_source_properties
 
         out["InforNexus"] = (
-            capo_appflow.types.infor_nexus_source_properties.serialize_json(
+            capo_appflow.types.infor_nexus_source_properties._serialize_json(
                 value["infor_nexus"]
             )
         )
     if "marketo" in value:
         import capo_appflow.types.marketo_source_properties
 
-        out["Marketo"] = capo_appflow.types.marketo_source_properties.serialize_json(
+        out["Marketo"] = capo_appflow.types.marketo_source_properties._serialize_json(
             value["marketo"]
         )
     if "s3" in value:
         import capo_appflow.types.s3_source_properties
 
-        out["S3"] = capo_appflow.types.s3_source_properties.serialize_json(value["s3"])
+        out["S3"] = capo_appflow.types.s3_source_properties._serialize_json(value["s3"])
     if "salesforce" in value:
         import capo_appflow.types.salesforce_source_properties
 
         out["Salesforce"] = (
-            capo_appflow.types.salesforce_source_properties.serialize_json(
+            capo_appflow.types.salesforce_source_properties._serialize_json(
                 value["salesforce"]
             )
         )
@@ -154,86 +154,88 @@ def serialize_json(value: SourceConnectorProperties) -> dict:
         import capo_appflow.types.service_now_source_properties
 
         out["ServiceNow"] = (
-            capo_appflow.types.service_now_source_properties.serialize_json(
+            capo_appflow.types.service_now_source_properties._serialize_json(
                 value["service_now"]
             )
         )
     if "singular" in value:
         import capo_appflow.types.singular_source_properties
 
-        out["Singular"] = capo_appflow.types.singular_source_properties.serialize_json(
+        out["Singular"] = capo_appflow.types.singular_source_properties._serialize_json(
             value["singular"]
         )
     if "slack" in value:
         import capo_appflow.types.slack_source_properties
 
-        out["Slack"] = capo_appflow.types.slack_source_properties.serialize_json(
+        out["Slack"] = capo_appflow.types.slack_source_properties._serialize_json(
             value["slack"]
         )
     if "trendmicro" in value:
         import capo_appflow.types.trendmicro_source_properties
 
         out["Trendmicro"] = (
-            capo_appflow.types.trendmicro_source_properties.serialize_json(
+            capo_appflow.types.trendmicro_source_properties._serialize_json(
                 value["trendmicro"]
             )
         )
     if "veeva" in value:
         import capo_appflow.types.veeva_source_properties
 
-        out["Veeva"] = capo_appflow.types.veeva_source_properties.serialize_json(
+        out["Veeva"] = capo_appflow.types.veeva_source_properties._serialize_json(
             value["veeva"]
         )
     if "zendesk" in value:
         import capo_appflow.types.zendesk_source_properties
 
-        out["Zendesk"] = capo_appflow.types.zendesk_source_properties.serialize_json(
+        out["Zendesk"] = capo_appflow.types.zendesk_source_properties._serialize_json(
             value["zendesk"]
         )
     if "sapo_data" in value:
         import capo_appflow.types.sapo_data_source_properties
 
-        out["SAPOData"] = capo_appflow.types.sapo_data_source_properties.serialize_json(
-            value["sapo_data"]
+        out["SAPOData"] = (
+            capo_appflow.types.sapo_data_source_properties._serialize_json(
+                value["sapo_data"]
+            )
         )
     if "custom_connector" in value:
         import capo_appflow.types.custom_connector_source_properties
 
         out["CustomConnector"] = (
-            capo_appflow.types.custom_connector_source_properties.serialize_json(
+            capo_appflow.types.custom_connector_source_properties._serialize_json(
                 value["custom_connector"]
             )
         )
     if "pardot" in value:
         import capo_appflow.types.pardot_source_properties
 
-        out["Pardot"] = capo_appflow.types.pardot_source_properties.serialize_json(
+        out["Pardot"] = capo_appflow.types.pardot_source_properties._serialize_json(
             value["pardot"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceConnectorProperties:
+def _deserialize_json(data: dict) -> SourceConnectorProperties:
     out: SourceConnectorProperties = {}  # type: ignore[typeddict-item]
     if data.get("Amplitude") is not None:
         import capo_appflow.types.amplitude_source_properties
 
         out["amplitude"] = (
-            capo_appflow.types.amplitude_source_properties.deserialize_json(
+            capo_appflow.types.amplitude_source_properties._deserialize_json(
                 data["Amplitude"]
             )
         )
     if data.get("Datadog") is not None:
         import capo_appflow.types.datadog_source_properties
 
-        out["datadog"] = capo_appflow.types.datadog_source_properties.deserialize_json(
+        out["datadog"] = capo_appflow.types.datadog_source_properties._deserialize_json(
             data["Datadog"]
         )
     if data.get("Dynatrace") is not None:
         import capo_appflow.types.dynatrace_source_properties
 
         out["dynatrace"] = (
-            capo_appflow.types.dynatrace_source_properties.deserialize_json(
+            capo_appflow.types.dynatrace_source_properties._deserialize_json(
                 data["Dynatrace"]
             )
         )
@@ -241,7 +243,7 @@ def deserialize_json(data: dict) -> SourceConnectorProperties:
         import capo_appflow.types.google_analytics_source_properties
 
         out["google_analytics"] = (
-            capo_appflow.types.google_analytics_source_properties.deserialize_json(
+            capo_appflow.types.google_analytics_source_properties._deserialize_json(
                 data["GoogleAnalytics"]
             )
         )
@@ -249,25 +251,27 @@ def deserialize_json(data: dict) -> SourceConnectorProperties:
         import capo_appflow.types.infor_nexus_source_properties
 
         out["infor_nexus"] = (
-            capo_appflow.types.infor_nexus_source_properties.deserialize_json(
+            capo_appflow.types.infor_nexus_source_properties._deserialize_json(
                 data["InforNexus"]
             )
         )
     if data.get("Marketo") is not None:
         import capo_appflow.types.marketo_source_properties
 
-        out["marketo"] = capo_appflow.types.marketo_source_properties.deserialize_json(
+        out["marketo"] = capo_appflow.types.marketo_source_properties._deserialize_json(
             data["Marketo"]
         )
     if data.get("S3") is not None:
         import capo_appflow.types.s3_source_properties
 
-        out["s3"] = capo_appflow.types.s3_source_properties.deserialize_json(data["S3"])
+        out["s3"] = capo_appflow.types.s3_source_properties._deserialize_json(
+            data["S3"]
+        )
     if data.get("Salesforce") is not None:
         import capo_appflow.types.salesforce_source_properties
 
         out["salesforce"] = (
-            capo_appflow.types.salesforce_source_properties.deserialize_json(
+            capo_appflow.types.salesforce_source_properties._deserialize_json(
                 data["Salesforce"]
             )
         )
@@ -275,7 +279,7 @@ def deserialize_json(data: dict) -> SourceConnectorProperties:
         import capo_appflow.types.service_now_source_properties
 
         out["service_now"] = (
-            capo_appflow.types.service_now_source_properties.deserialize_json(
+            capo_appflow.types.service_now_source_properties._deserialize_json(
                 data["ServiceNow"]
             )
         )
@@ -283,41 +287,41 @@ def deserialize_json(data: dict) -> SourceConnectorProperties:
         import capo_appflow.types.singular_source_properties
 
         out["singular"] = (
-            capo_appflow.types.singular_source_properties.deserialize_json(
+            capo_appflow.types.singular_source_properties._deserialize_json(
                 data["Singular"]
             )
         )
     if data.get("Slack") is not None:
         import capo_appflow.types.slack_source_properties
 
-        out["slack"] = capo_appflow.types.slack_source_properties.deserialize_json(
+        out["slack"] = capo_appflow.types.slack_source_properties._deserialize_json(
             data["Slack"]
         )
     if data.get("Trendmicro") is not None:
         import capo_appflow.types.trendmicro_source_properties
 
         out["trendmicro"] = (
-            capo_appflow.types.trendmicro_source_properties.deserialize_json(
+            capo_appflow.types.trendmicro_source_properties._deserialize_json(
                 data["Trendmicro"]
             )
         )
     if data.get("Veeva") is not None:
         import capo_appflow.types.veeva_source_properties
 
-        out["veeva"] = capo_appflow.types.veeva_source_properties.deserialize_json(
+        out["veeva"] = capo_appflow.types.veeva_source_properties._deserialize_json(
             data["Veeva"]
         )
     if data.get("Zendesk") is not None:
         import capo_appflow.types.zendesk_source_properties
 
-        out["zendesk"] = capo_appflow.types.zendesk_source_properties.deserialize_json(
+        out["zendesk"] = capo_appflow.types.zendesk_source_properties._deserialize_json(
             data["Zendesk"]
         )
     if data.get("SAPOData") is not None:
         import capo_appflow.types.sapo_data_source_properties
 
         out["sapo_data"] = (
-            capo_appflow.types.sapo_data_source_properties.deserialize_json(
+            capo_appflow.types.sapo_data_source_properties._deserialize_json(
                 data["SAPOData"]
             )
         )
@@ -325,14 +329,14 @@ def deserialize_json(data: dict) -> SourceConnectorProperties:
         import capo_appflow.types.custom_connector_source_properties
 
         out["custom_connector"] = (
-            capo_appflow.types.custom_connector_source_properties.deserialize_json(
+            capo_appflow.types.custom_connector_source_properties._deserialize_json(
                 data["CustomConnector"]
             )
         )
     if data.get("Pardot") is not None:
         import capo_appflow.types.pardot_source_properties
 
-        out["pardot"] = capo_appflow.types.pardot_source_properties.deserialize_json(
+        out["pardot"] = capo_appflow.types.pardot_source_properties._deserialize_json(
             data["Pardot"]
         )
     return out

@@ -22,7 +22,7 @@ class ListDelegatedAdministratorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDelegatedAdministratorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDelegatedAdministratorsRequest) -> dict:
     out: dict = {}
     if "service_principal" in value:
         out["ServicePrincipal"] = value["service_principal"]

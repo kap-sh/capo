@@ -231,7 +231,7 @@ class AsyncAccessAnalyzerClient:
         # resources
         self.analyzer = AsyncAnalyzer(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAccessAnalyzerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -305,7 +305,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyArchiveRule")
         )
         input_: capo_accessanalyzer.types.apply_archive_rule_request.ApplyArchiveRuleRequest = {
@@ -358,7 +358,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelPolicyGeneration")
         )
         input_: capo_accessanalyzer.types.cancel_policy_generation_request.CancelPolicyGenerationRequest = {
@@ -429,11 +429,11 @@ class AsyncAccessAnalyzerClient:
         ) -> dict[str, Any]:
             import capo_accessanalyzer.types.check_access_not_granted_request
 
-            return capo_accessanalyzer.types.check_access_not_granted_request.redact_sensitive(
+            return capo_accessanalyzer.types.check_access_not_granted_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CheckAccessNotGranted", redact_input=_redact_input),
         )
@@ -497,12 +497,12 @@ class AsyncAccessAnalyzerClient:
             import capo_accessanalyzer.types.check_no_new_access_request
 
             return (
-                capo_accessanalyzer.types.check_no_new_access_request.redact_sensitive(
+                capo_accessanalyzer.types.check_no_new_access_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CheckNoNewAccess", redact_input=_redact_input),
         )
@@ -571,11 +571,11 @@ class AsyncAccessAnalyzerClient:
         ) -> dict[str, Any]:
             import capo_accessanalyzer.types.check_no_public_access_request
 
-            return capo_accessanalyzer.types.check_no_public_access_request.redact_sensitive(
+            return capo_accessanalyzer.types.check_no_public_access_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CheckNoPublicAccess", redact_input=_redact_input),
         )
@@ -633,7 +633,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPreview")
         )
         input_: capo_accessanalyzer.types.create_access_preview_request.CreateAccessPreviewRequest = {
@@ -698,7 +698,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceLinkedAnalyzer")
         )
         input_: capo_accessanalyzer.types.create_service_linked_analyzer_request.CreateServiceLinkedAnalyzerRequest = {
@@ -762,7 +762,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateFindingRecommendation")
         )
         input_: capo_accessanalyzer.types.generate_finding_recommendation_request.GenerateFindingRecommendationRequest = {
@@ -817,7 +817,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPreview")
         )
         input_: capo_accessanalyzer.types.get_access_preview_request.GetAccessPreviewRequest = {
@@ -870,7 +870,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnalyzedResource")
         )
         input_: capo_accessanalyzer.types.get_analyzed_resource_request.GetAnalyzedResourceRequest = {
@@ -923,7 +923,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFinding")
         )
         input_: capo_accessanalyzer.types.get_finding_request.GetFindingRequest = {
@@ -994,7 +994,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingRecommendation")
         )
         input_: capo_accessanalyzer.types.get_finding_recommendation_request.GetFindingRecommendationRequest = {
@@ -1075,7 +1075,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsStatistics")
         )
         input_: capo_accessanalyzer.types.get_findings_statistics_request.GetFindingsStatisticsRequest = {
@@ -1131,7 +1131,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingV2")
         )
         input_: capo_accessanalyzer.types.get_finding_v2_request.GetFindingV2Request = {
@@ -1215,7 +1215,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGeneratedPolicy")
         )
         input_: capo_accessanalyzer.types.get_generated_policy_request.GetGeneratedPolicyRequest = {
@@ -1280,7 +1280,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPreviewFindings")
         )
         input_: capo_accessanalyzer.types.list_access_preview_findings_request.ListAccessPreviewFindingsRequest = {
@@ -1371,7 +1371,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPreviews")
         )
         input_: capo_accessanalyzer.types.list_access_previews_request.ListAccessPreviewsRequest = {
@@ -1457,7 +1457,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyzedResources")
         )
         input_: capo_accessanalyzer.types.list_analyzed_resources_request.ListAnalyzedResourcesRequest = {
@@ -1551,7 +1551,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindings")
         )
         input_: capo_accessanalyzer.types.list_findings_request.ListFindingsRequest = {
@@ -1648,7 +1648,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindingsV2")
         )
         input_: capo_accessanalyzer.types.list_findings_v2_request.ListFindingsV2Request = {
@@ -1741,7 +1741,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyGenerations")
         )
         input_: capo_accessanalyzer.types.list_policy_generations_request.ListPolicyGenerationsRequest = {}
@@ -1821,7 +1821,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_accessanalyzer.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1878,7 +1878,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPolicyGeneration")
         )
         input_: capo_accessanalyzer.types.start_policy_generation_request.StartPolicyGenerationRequest = {
@@ -1935,7 +1935,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceScan")
         )
         input_: capo_accessanalyzer.types.start_resource_scan_request.StartResourceScanRequest = {
@@ -1990,7 +1990,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_accessanalyzer.types.tag_resource_request.TagResourceRequest = {
@@ -2043,7 +2043,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_accessanalyzer.types.untag_resource_request.UntagResourceRequest = {
@@ -2102,7 +2102,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFindings")
         )
         input_: capo_accessanalyzer.types.update_findings_request.UpdateFindingsRequest = {
@@ -2171,7 +2171,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidatePolicy")
         )
         input_: capo_accessanalyzer.types.validate_policy_request.ValidatePolicyRequest = {
@@ -2277,7 +2277,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnalyzer")
         )
         input_: capo_accessanalyzer.types.create_analyzer_request.CreateAnalyzerRequest = {
@@ -2337,7 +2337,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnalyzer")
         )
         input_: capo_accessanalyzer.types.get_analyzer_request.GetAnalyzerRequest = {
@@ -2391,7 +2391,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnalyzer")
         )
         input_: capo_accessanalyzer.types.update_analyzer_request.UpdateAnalyzerRequest = {
@@ -2443,7 +2443,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnalyzer")
         )
         input_: capo_accessanalyzer.types.delete_analyzer_request.DeleteAnalyzerRequest = {
@@ -2499,7 +2499,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyzers")
         )
         input_: capo_accessanalyzer.types.list_analyzers_request.ListAnalyzersRequest = {}
@@ -2578,7 +2578,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceLinkedAnalyzer")
         )
         input_: capo_accessanalyzer.types.delete_service_linked_analyzer_request.DeleteServiceLinkedAnalyzerRequest = {
@@ -2637,7 +2637,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateArchiveRule")
         )
         input_: capo_accessanalyzer.types.create_archive_rule_request.CreateArchiveRuleRequest = {
@@ -2694,7 +2694,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArchiveRule")
         )
         input_: capo_accessanalyzer.types.get_archive_rule_request.GetArchiveRuleRequest = {
@@ -2749,7 +2749,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateArchiveRule")
         )
         input_: capo_accessanalyzer.types.update_archive_rule_request.UpdateArchiveRuleRequest = {
@@ -2806,7 +2806,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArchiveRule")
         )
         input_: capo_accessanalyzer.types.delete_archive_rule_request.DeleteArchiveRuleRequest = {
@@ -2865,7 +2865,7 @@ class AsyncAccessAnalyzerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArchiveRules")
         )
         input_: capo_accessanalyzer.types.list_archive_rules_request.ListArchiveRulesRequest = {

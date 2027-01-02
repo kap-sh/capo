@@ -8,6 +8,6 @@ class DeleteOntologyInductionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteOntologyInductionResponse:
+def _deserialize_cbor(data: dict) -> DeleteOntologyInductionResponse:
     out: DeleteOntologyInductionResponse = {}  # type: ignore[typeddict-item]
     return out

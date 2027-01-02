@@ -92,13 +92,13 @@ class AwsEcsServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceDetails) -> dict:
+def _serialize_json(value: AwsEcsServiceDetails) -> dict:
     out: dict = {}
     if "capacity_provider_strategy" in value:
         import capo_securityhub.types.aws_ecs_service_capacity_provider_strategy_list
 
         out["CapacityProviderStrategy"] = (
-            capo_securityhub.types.aws_ecs_service_capacity_provider_strategy_list.serialize_json(
+            capo_securityhub.types.aws_ecs_service_capacity_provider_strategy_list._serialize_json(
                 value["capacity_provider_strategy"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_deployment_configuration_details
 
         out["DeploymentConfiguration"] = (
-            capo_securityhub.types.aws_ecs_service_deployment_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_deployment_configuration_details._serialize_json(
                 value["deployment_configuration"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_deployment_controller_details
 
         out["DeploymentController"] = (
-            capo_securityhub.types.aws_ecs_service_deployment_controller_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_deployment_controller_details._serialize_json(
                 value["deployment_controller"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_load_balancers_list
 
         out["LoadBalancers"] = (
-            capo_securityhub.types.aws_ecs_service_load_balancers_list.serialize_json(
+            capo_securityhub.types.aws_ecs_service_load_balancers_list._serialize_json(
                 value["load_balancers"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_network_configuration_details
 
         out["NetworkConfiguration"] = (
-            capo_securityhub.types.aws_ecs_service_network_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_network_configuration_details._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_placement_constraints_list
 
         out["PlacementConstraints"] = (
-            capo_securityhub.types.aws_ecs_service_placement_constraints_list.serialize_json(
+            capo_securityhub.types.aws_ecs_service_placement_constraints_list._serialize_json(
                 value["placement_constraints"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_placement_strategies_list
 
         out["PlacementStrategies"] = (
-            capo_securityhub.types.aws_ecs_service_placement_strategies_list.serialize_json(
+            capo_securityhub.types.aws_ecs_service_placement_strategies_list._serialize_json(
                 value["placement_strategies"]
             )
         )
@@ -182,7 +182,7 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
         import capo_securityhub.types.aws_ecs_service_service_registries_list
 
         out["ServiceRegistries"] = (
-            capo_securityhub.types.aws_ecs_service_service_registries_list.serialize_json(
+            capo_securityhub.types.aws_ecs_service_service_registries_list._serialize_json(
                 value["service_registries"]
             )
         )
@@ -191,13 +191,13 @@ def serialize_json(value: AwsEcsServiceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServiceDetails:
+def _deserialize_json(data: dict) -> AwsEcsServiceDetails:
     out: AwsEcsServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderStrategy") is not None:
         import capo_securityhub.types.aws_ecs_service_capacity_provider_strategy_list
 
         out["capacity_provider_strategy"] = (
-            capo_securityhub.types.aws_ecs_service_capacity_provider_strategy_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_capacity_provider_strategy_list._deserialize_json(
                 data["CapacityProviderStrategy"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_deployment_configuration_details
 
         out["deployment_configuration"] = (
-            capo_securityhub.types.aws_ecs_service_deployment_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_deployment_configuration_details._deserialize_json(
                 data["DeploymentConfiguration"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_deployment_controller_details
 
         out["deployment_controller"] = (
-            capo_securityhub.types.aws_ecs_service_deployment_controller_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_deployment_controller_details._deserialize_json(
                 data["DeploymentController"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_load_balancers_list
 
         out["load_balancers"] = (
-            capo_securityhub.types.aws_ecs_service_load_balancers_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_load_balancers_list._deserialize_json(
                 data["LoadBalancers"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_network_configuration_details
 
         out["network_configuration"] = (
-            capo_securityhub.types.aws_ecs_service_network_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_network_configuration_details._deserialize_json(
                 data["NetworkConfiguration"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_placement_constraints_list
 
         out["placement_constraints"] = (
-            capo_securityhub.types.aws_ecs_service_placement_constraints_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_placement_constraints_list._deserialize_json(
                 data["PlacementConstraints"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_placement_strategies_list
 
         out["placement_strategies"] = (
-            capo_securityhub.types.aws_ecs_service_placement_strategies_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_placement_strategies_list._deserialize_json(
                 data["PlacementStrategies"]
             )
         )
@@ -279,7 +279,7 @@ def deserialize_json(data: dict) -> AwsEcsServiceDetails:
         import capo_securityhub.types.aws_ecs_service_service_registries_list
 
         out["service_registries"] = (
-            capo_securityhub.types.aws_ecs_service_service_registries_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_service_registries_list._deserialize_json(
                 data["ServiceRegistries"]
             )
         )

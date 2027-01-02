@@ -23,14 +23,14 @@ class GetWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetWebACLRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "scope" in value:
         import capo_wafv2.types.scope
 
-        out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+        out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     if "id" in value:
         out["Id"] = value["id"]
     if "arn" in value:

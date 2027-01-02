@@ -34,21 +34,21 @@ class CreateAppImageConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppImageConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAppImageConfigRequest) -> dict:
     out: dict = {}
     if "app_image_config_name" in value:
         out["AppImageConfigName"] = value["app_image_config_name"]
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "kernel_gateway_image_config" in value:
         import capo_sagemaker.types.kernel_gateway_image_config
 
         out["KernelGatewayImageConfig"] = (
-            capo_sagemaker.types.kernel_gateway_image_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_gateway_image_config._serialize_aws_json_1_1(
                 value["kernel_gateway_image_config"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: CreateAppImageConfigRequest) -> dict:
         import capo_sagemaker.types.jupyter_lab_app_image_config
 
         out["JupyterLabAppImageConfig"] = (
-            capo_sagemaker.types.jupyter_lab_app_image_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_lab_app_image_config._serialize_aws_json_1_1(
                 value["jupyter_lab_app_image_config"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateAppImageConfigRequest) -> dict:
         import capo_sagemaker.types.code_editor_app_image_config
 
         out["CodeEditorAppImageConfig"] = (
-            capo_sagemaker.types.code_editor_app_image_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.code_editor_app_image_config._serialize_aws_json_1_1(
                 value["code_editor_app_image_config"]
             )
         )

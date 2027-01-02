@@ -44,7 +44,7 @@ class UpdateFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionRequest) -> dict:
+def _serialize_json(value: UpdateFunctionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: UpdateFunctionRequest) -> dict:
     if "sync_config" in value:
         import capo_appsync.types.sync_config
 
-        out["syncConfig"] = capo_appsync.types.sync_config.serialize_json(
+        out["syncConfig"] = capo_appsync.types.sync_config._serialize_json(
             value["sync_config"]
         )
     if "max_batch_size" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: UpdateFunctionRequest) -> dict:
     if "runtime" in value:
         import capo_appsync.types.app_sync_runtime
 
-        out["runtime"] = capo_appsync.types.app_sync_runtime.serialize_json(
+        out["runtime"] = capo_appsync.types.app_sync_runtime._serialize_json(
             value["runtime"]
         )
     if "code" in value:

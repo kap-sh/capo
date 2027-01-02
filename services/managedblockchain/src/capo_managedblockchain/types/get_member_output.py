@@ -14,12 +14,12 @@ class GetMemberOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMemberOutput:
+def _deserialize_json(data: dict) -> GetMemberOutput:
     out: GetMemberOutput = {}  # type: ignore[typeddict-item]
     if data.get("Member") is not None:
         import capo_managedblockchain.types.member
 
-        out["member"] = capo_managedblockchain.types.member.deserialize_json(
+        out["member"] = capo_managedblockchain.types.member._deserialize_json(
             data["Member"]
         )
     return out

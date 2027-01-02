@@ -17,7 +17,7 @@ class ParametricS3MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParametricS3MonitoringConfiguration) -> dict:
+def _serialize_json(value: ParametricS3MonitoringConfiguration) -> dict:
     out: dict = {}
     if "log_uri" in value:
         out["logUri"] = value["log_uri"]
@@ -26,7 +26,7 @@ def serialize_json(value: ParametricS3MonitoringConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ParametricS3MonitoringConfiguration:
+def _deserialize_json(data: dict) -> ParametricS3MonitoringConfiguration:
     out: ParametricS3MonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logUri") is not None:
         out["log_uri"] = data["logUri"]

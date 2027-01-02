@@ -14,7 +14,7 @@ class GetChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetChannelRequest) -> dict:
     out: dict = {}
     out["Channel"] = value["channel"]
     return out

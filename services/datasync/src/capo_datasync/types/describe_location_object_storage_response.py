@@ -63,7 +63,7 @@ class DescribeLocationObjectStorageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageResponse:
     out: DescribeLocationObjectStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageRespons
         import capo_datasync.types.object_storage_federated_identity_config
 
         out["federated_identity"] = (
-            capo_datasync.types.object_storage_federated_identity_config.deserialize_aws_json_1_1(
+            capo_datasync.types.object_storage_federated_identity_config._deserialize_aws_json_1_1(
                 data["FederatedIdentity"]
             )
         )
@@ -85,27 +85,29 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageRespons
         import capo_datasync.types.object_storage_server_protocol
 
         out["server_protocol"] = (
-            capo_datasync.types.object_storage_server_protocol.deserialize_aws_json_1_1(
+            capo_datasync.types.object_storage_server_protocol._deserialize_aws_json_1_1(
                 data["ServerProtocol"]
             )
         )
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_aws_json_1_1(
-            data["AgentArns"]
+        out["agent_arns"] = (
+            capo_datasync.types.agent_arn_list._deserialize_aws_json_1_1(
+                data["AgentArns"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ServerCertificate") is not None:
         import capo_datasync.types.object_storage_certificate
 
         out["server_certificate"] = (
-            capo_datasync.types.object_storage_certificate.deserialize_aws_json_1_1(
+            capo_datasync.types.object_storage_certificate._deserialize_aws_json_1_1(
                 data["ServerCertificate"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageRespons
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.managed_secret_config._deserialize_aws_json_1_1(
                 data["ManagedSecretConfig"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageRespons
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._deserialize_aws_json_1_1(
                 data["CmkSecretConfig"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageRespons
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._deserialize_aws_json_1_1(
                 data["CustomSecretConfig"]
             )
         )
@@ -137,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationObjectStorageRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
     out: DescribeLocationObjectStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -149,7 +151,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
         import capo_datasync.types.object_storage_federated_identity_config
 
         out["federated_identity"] = (
-            capo_datasync.types.object_storage_federated_identity_config.deserialize_cbor(
+            capo_datasync.types.object_storage_federated_identity_config._deserialize_cbor(
                 data["FederatedIdentity"]
             )
         )
@@ -159,27 +161,27 @@ def deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
         import capo_datasync.types.object_storage_server_protocol
 
         out["server_protocol"] = (
-            capo_datasync.types.object_storage_server_protocol.deserialize_cbor(
+            capo_datasync.types.object_storage_server_protocol._deserialize_cbor(
                 data["ServerProtocol"]
             )
         )
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_cbor(
+        out["agent_arns"] = capo_datasync.types.agent_arn_list._deserialize_cbor(
             data["AgentArns"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("ServerCertificate") is not None:
         import capo_datasync.types.object_storage_certificate
 
         out["server_certificate"] = (
-            capo_datasync.types.object_storage_certificate.deserialize_cbor(
+            capo_datasync.types.object_storage_certificate._deserialize_cbor(
                 data["ServerCertificate"]
             )
         )
@@ -187,7 +189,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_cbor(
+            capo_datasync.types.managed_secret_config._deserialize_cbor(
                 data["ManagedSecretConfig"]
             )
         )
@@ -195,7 +197,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
+            capo_datasync.types.cmk_secret_config._deserialize_cbor(
                 data["CmkSecretConfig"]
             )
         )
@@ -203,7 +205,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationObjectStorageResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
+            capo_datasync.types.custom_secret_config._deserialize_cbor(
                 data["CustomSecretConfig"]
             )
         )

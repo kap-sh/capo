@@ -114,7 +114,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAppMonitor")
         )
         input_: capo_rum.types.get_app_monitor_request.GetAppMonitorRequest = {
@@ -182,7 +182,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAppMonitor")
         )
         input_: capo_rum.types.update_app_monitor_request.UpdateAppMonitorRequest = {
@@ -244,7 +244,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAppMonitor")
         )
         input_: capo_rum.types.delete_app_monitor_request.DeleteAppMonitorRequest = {
@@ -296,7 +296,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAppMonitors")
         )
         input_: capo_rum.types.list_app_monitors_request.ListAppMonitorsRequest = {}
@@ -357,7 +357,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchCreateRumMetricDefinitions")
         )
         input_: capo_rum.types.batch_create_rum_metric_definitions_request.BatchCreateRumMetricDefinitionsRequest = {
@@ -419,7 +419,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteRumMetricDefinitions")
         )
         input_: capo_rum.types.batch_delete_rum_metric_definitions_request.BatchDeleteRumMetricDefinitionsRequest = {
@@ -483,7 +483,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetRumMetricDefinitions")
         )
         input_: capo_rum.types.batch_get_rum_metric_definitions_request.BatchGetRumMetricDefinitionsRequest = {
@@ -565,7 +565,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAppMonitor")
         )
         input_: capo_rum.types.create_app_monitor_request.CreateAppMonitorRequest = {
@@ -637,7 +637,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_rum.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -695,7 +695,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRumMetricsDestination")
         )
         input_: capo_rum.types.delete_rum_metrics_destination_request.DeleteRumMetricsDestinationRequest = {
@@ -757,7 +757,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAppMonitorData")
         )
         input_: capo_rum.types.get_app_monitor_data_request.GetAppMonitorDataRequest = {
@@ -815,7 +815,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_rum.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -869,7 +869,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRumMetricsDestinations")
         )
         input_: capo_rum.types.list_rum_metrics_destinations_request.ListRumMetricsDestinationsRequest = {
@@ -932,7 +932,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_rum.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -993,7 +993,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutRumMetricsDestination")
         )
         input_: capo_rum.types.put_rum_metrics_destination_request.PutRumMetricsDestinationRequest = {
@@ -1059,7 +1059,7 @@ class AppMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRumMetricDefinition")
         )
         input_: capo_rum.types.update_rum_metric_definition_request.UpdateRumMetricDefinitionRequest = {
@@ -1119,7 +1119,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAppMonitor")
         )
         input_: capo_rum.types.get_app_monitor_request.GetAppMonitorRequest = {
@@ -1188,7 +1188,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAppMonitor")
         )
         input_: capo_rum.types.update_app_monitor_request.UpdateAppMonitorRequest = {
@@ -1251,7 +1251,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAppMonitor")
         )
         input_: capo_rum.types.delete_app_monitor_request.DeleteAppMonitorRequest = {
@@ -1304,7 +1304,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAppMonitors")
         )
         input_: capo_rum.types.list_app_monitors_request.ListAppMonitorsRequest = {}
@@ -1366,7 +1366,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchCreateRumMetricDefinitions")
         )
         input_: capo_rum.types.batch_create_rum_metric_definitions_request.BatchCreateRumMetricDefinitionsRequest = {
@@ -1429,7 +1429,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteRumMetricDefinitions")
         )
         input_: capo_rum.types.batch_delete_rum_metric_definitions_request.BatchDeleteRumMetricDefinitionsRequest = {
@@ -1494,7 +1494,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetRumMetricDefinitions")
         )
         input_: capo_rum.types.batch_get_rum_metric_definitions_request.BatchGetRumMetricDefinitionsRequest = {
@@ -1577,7 +1577,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAppMonitor")
         )
         input_: capo_rum.types.create_app_monitor_request.CreateAppMonitorRequest = {
@@ -1650,7 +1650,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_rum.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -1709,7 +1709,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRumMetricsDestination")
         )
         input_: capo_rum.types.delete_rum_metrics_destination_request.DeleteRumMetricsDestinationRequest = {
@@ -1772,7 +1772,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAppMonitorData")
         )
         input_: capo_rum.types.get_app_monitor_data_request.GetAppMonitorDataRequest = {
@@ -1831,7 +1831,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_rum.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1886,7 +1886,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRumMetricsDestinations")
         )
         input_: capo_rum.types.list_rum_metrics_destinations_request.ListRumMetricsDestinationsRequest = {
@@ -1950,7 +1950,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_rum.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -2012,7 +2012,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutRumMetricsDestination")
         )
         input_: capo_rum.types.put_rum_metrics_destination_request.PutRumMetricsDestinationRequest = {
@@ -2079,7 +2079,7 @@ class AsyncAppMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRumMetricDefinition")
         )
         input_: capo_rum.types.update_rum_metric_definition_request.UpdateRumMetricDefinitionRequest = {

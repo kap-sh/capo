@@ -20,7 +20,7 @@ class AssociateEmailIdentityCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateEmailIdentityCertificateRequest) -> dict:
+def _serialize_json(value: AssociateEmailIdentityCertificateRequest) -> dict:
     out: dict = {}
     out["EmailIdentity"] = value["email_identity"]
     if "from_address" in value:

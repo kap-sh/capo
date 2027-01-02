@@ -75,33 +75,33 @@ class StartChatContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartChatContactRequest) -> dict:
+def _serialize_json(value: StartChatContactRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactFlowId"] = value["contact_flow_id"]
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     import capo_connect.types.participant_details
 
-    out["ParticipantDetails"] = capo_connect.types.participant_details.serialize_json(
+    out["ParticipantDetails"] = capo_connect.types.participant_details._serialize_json(
         value["participant_details"]
     )
     if "participant_configuration" in value:
         import capo_connect.types.participant_configuration
 
         out["ParticipantConfiguration"] = (
-            capo_connect.types.participant_configuration.serialize_json(
+            capo_connect.types.participant_configuration._serialize_json(
                 value["participant_configuration"]
             )
         )
     if "initial_message" in value:
         import capo_connect.types.chat_message
 
-        out["InitialMessage"] = capo_connect.types.chat_message.serialize_json(
+        out["InitialMessage"] = capo_connect.types.chat_message._serialize_json(
             value["initial_message"]
         )
     if "client_token" in value:
@@ -112,14 +112,14 @@ def serialize_json(value: StartChatContactRequest) -> dict:
         import capo_connect.types.supported_messaging_content_types
 
         out["SupportedMessagingContentTypes"] = (
-            capo_connect.types.supported_messaging_content_types.serialize_json(
+            capo_connect.types.supported_messaging_content_types._serialize_json(
                 value["supported_messaging_content_types"]
             )
         )
     if "persistent_chat" in value:
         import capo_connect.types.persistent_chat
 
-        out["PersistentChat"] = capo_connect.types.persistent_chat.serialize_json(
+        out["PersistentChat"] = capo_connect.types.persistent_chat._serialize_json(
             value["persistent_chat"]
         )
     if "related_contact_id" in value:
@@ -127,8 +127,10 @@ def serialize_json(value: StartChatContactRequest) -> dict:
     if "segment_attributes" in value:
         import capo_connect.types.segment_attributes
 
-        out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
-            value["segment_attributes"]
+        out["SegmentAttributes"] = (
+            capo_connect.types.segment_attributes._serialize_json(
+                value["segment_attributes"]
+            )
         )
     if "customer_id" in value:
         out["CustomerId"] = value["customer_id"]
@@ -136,28 +138,30 @@ def serialize_json(value: StartChatContactRequest) -> dict:
         import capo_connect.types.disconnect_on_customer_exit
 
         out["DisconnectOnCustomerExit"] = (
-            capo_connect.types.disconnect_on_customer_exit.serialize_json(
+            capo_connect.types.disconnect_on_customer_exit._serialize_json(
                 value["disconnect_on_customer_exit"]
             )
         )
     if "connection_types" in value:
         import capo_connect.types.connection_type_list
 
-        out["ConnectionTypes"] = capo_connect.types.connection_type_list.serialize_json(
-            value["connection_types"]
+        out["ConnectionTypes"] = (
+            capo_connect.types.connection_type_list._serialize_json(
+                value["connection_types"]
+            )
         )
     if "chat_streaming_configuration" in value:
         import capo_connect.types.chat_streaming_configuration
 
         out["ChatStreamingConfiguration"] = (
-            capo_connect.types.chat_streaming_configuration.serialize_json(
+            capo_connect.types.chat_streaming_configuration._serialize_json(
                 value["chat_streaming_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartChatContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartChatContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_id" in value:
         out["customer_id"] = "*** Sensitive Data Redacted ***"

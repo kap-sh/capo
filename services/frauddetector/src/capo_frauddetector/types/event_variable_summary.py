@@ -18,7 +18,7 @@ class EventVariableSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventVariableSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EventVariableSummary:
     out: EventVariableSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventVariableSummary:
     return out
 
 
-def redact_sensitive(value: EventVariableSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EventVariableSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -11,5 +11,5 @@ BatchUpdateFindingsV2UnprocessedFindingErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchUpdateFindingsV2UnprocessedFindingErrorCode:
+def _deserialize_json(data: str) -> BatchUpdateFindingsV2UnprocessedFindingErrorCode:
     return cast(BatchUpdateFindingsV2UnprocessedFindingErrorCode, data)

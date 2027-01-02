@@ -50,13 +50,13 @@ class GuardrailAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAssessment:
+def _deserialize_json(data: dict) -> GuardrailAssessment:
     out: GuardrailAssessment = {}  # type: ignore[typeddict-item]
     if data.get("topicPolicy") is not None:
         import capo_bedrock_runtime.types.guardrail_topic_policy_assessment
 
         out["topic_policy"] = (
-            capo_bedrock_runtime.types.guardrail_topic_policy_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_topic_policy_assessment._deserialize_json(
                 data["topicPolicy"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.guardrail_content_policy_assessment
 
         out["content_policy"] = (
-            capo_bedrock_runtime.types.guardrail_content_policy_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_content_policy_assessment._deserialize_json(
                 data["contentPolicy"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.guardrail_word_policy_assessment
 
         out["word_policy"] = (
-            capo_bedrock_runtime.types.guardrail_word_policy_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_word_policy_assessment._deserialize_json(
                 data["wordPolicy"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.guardrail_sensitive_information_policy_assessment
 
         out["sensitive_information_policy"] = (
-            capo_bedrock_runtime.types.guardrail_sensitive_information_policy_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_sensitive_information_policy_assessment._deserialize_json(
                 data["sensitiveInformationPolicy"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.guardrail_contextual_grounding_policy_assessment
 
         out["contextual_grounding_policy"] = (
-            capo_bedrock_runtime.types.guardrail_contextual_grounding_policy_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_contextual_grounding_policy_assessment._deserialize_json(
                 data["contextualGroundingPolicy"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_policy_assessment
 
         out["automated_reasoning_policy"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_policy_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_policy_assessment._deserialize_json(
                 data["automatedReasoningPolicy"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.guardrail_invocation_metrics
 
         out["invocation_metrics"] = (
-            capo_bedrock_runtime.types.guardrail_invocation_metrics.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_invocation_metrics._deserialize_json(
                 data["invocationMetrics"]
             )
         )
@@ -112,20 +112,20 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_runtime.types.applied_guardrail_details
 
         out["applied_guardrail_details"] = (
-            capo_bedrock_runtime.types.applied_guardrail_details.deserialize_json(
+            capo_bedrock_runtime.types.applied_guardrail_details._deserialize_json(
                 data["appliedGuardrailDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailAssessment) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailAssessment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "automated_reasoning_policy" in value:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_policy_assessment
 
         out["automated_reasoning_policy"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_policy_assessment.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_policy_assessment._redact_sensitive(
                 value["automated_reasoning_policy"]
             )
         )

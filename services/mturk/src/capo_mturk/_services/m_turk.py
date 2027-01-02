@@ -216,7 +216,7 @@ class MTurkClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MTurkClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -286,7 +286,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptQualificationRequest")
         )
         input_: capo_mturk.types.accept_qualification_request_request.AcceptQualificationRequestRequest = {
@@ -338,7 +338,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApproveAssignment")
         )
         input_: capo_mturk.types.approve_assignment_request.ApproveAssignmentRequest = {
@@ -394,7 +394,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateQualificationWithWorker")
         )
         input_: capo_mturk.types.associate_qualification_with_worker_request.AssociateQualificationWithWorkerRequest = {
@@ -451,7 +451,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAdditionalAssignmentsForHIT")
         )
         input_: capo_mturk.types.create_additional_assignments_for_hit_request.CreateAdditionalAssignmentsForHITRequest = {
@@ -540,7 +540,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHIT")
         )
         input_: capo_mturk.types.create_hit_request.CreateHITRequest = {
@@ -626,7 +626,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHITType")
         )
         input_: capo_mturk.types.create_hit_type_request.CreateHITTypeRequest = {
@@ -707,7 +707,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHITWithHITType")
         )
         input_: capo_mturk.types.create_hit_with_hit_type_request.CreateHITWithHITTypeRequest = {
@@ -788,7 +788,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQualificationType")
         )
         input_: capo_mturk.types.create_qualification_type_request.CreateQualificationTypeRequest = {
@@ -852,7 +852,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkerBlock")
         )
         input_: capo_mturk.types.create_worker_block_request.CreateWorkerBlockRequest = {
@@ -899,7 +899,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHIT")
         )
         input_: capo_mturk.types.delete_hit_request.DeleteHITRequest = {
@@ -945,7 +945,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQualificationType")
         )
         input_: capo_mturk.types.delete_qualification_type_request.DeleteQualificationTypeRequest = {
@@ -993,7 +993,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkerBlock")
         )
         input_: capo_mturk.types.delete_worker_block_request.DeleteWorkerBlockRequest = {
@@ -1045,7 +1045,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateQualificationFromWorker")
         )
         input_: capo_mturk.types.disassociate_qualification_from_worker_request.DisassociateQualificationFromWorkerRequest = {
@@ -1088,7 +1088,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountBalance")
         )
         input_: capo_mturk.types.get_account_balance_request.GetAccountBalanceRequest = {}
@@ -1132,7 +1132,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssignment")
         )
         input_: capo_mturk.types.get_assignment_request.GetAssignmentRequest = {
@@ -1180,7 +1180,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFileUploadURL")
         )
         input_: capo_mturk.types.get_file_upload_url_request.GetFileUploadURLRequest = {
@@ -1225,7 +1225,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHIT")
         )
         input_: capo_mturk.types.get_hit_request.GetHITRequest = {"hit_id": hit_id}
@@ -1271,7 +1271,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQualificationScore")
         )
         input_: capo_mturk.types.get_qualification_score_request.GetQualificationScoreRequest = {
@@ -1320,7 +1320,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQualificationType")
         )
         input_: capo_mturk.types.get_qualification_type_request.GetQualificationTypeRequest = {
@@ -1375,7 +1375,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssignmentsForHIT")
         )
         input_: capo_mturk.types.list_assignments_for_hit_request.ListAssignmentsForHITRequest = {
@@ -1462,7 +1462,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBonusPayments")
         )
         input_: capo_mturk.types.list_bonus_payments_request.ListBonusPaymentsRequest = {}
@@ -1541,7 +1541,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHITs")
         )
         input_: capo_mturk.types.list_hi_ts_request.ListHITsRequest = {}
@@ -1617,7 +1617,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHITsForQualificationType")
         )
         input_: capo_mturk.types.list_hi_ts_for_qualification_type_request.ListHITsForQualificationTypeRequest = {
@@ -1696,7 +1696,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQualificationRequests")
         )
         input_: capo_mturk.types.list_qualification_requests_request.ListQualificationRequestsRequest = {}
@@ -1779,7 +1779,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQualificationTypes")
         )
         input_: capo_mturk.types.list_qualification_types_request.ListQualificationTypesRequest = {
@@ -1871,7 +1871,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReviewableHITs")
         )
         input_: capo_mturk.types.list_reviewable_hi_ts_request.ListReviewableHITsRequest = {}
@@ -1965,7 +1965,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReviewPolicyResultsForHIT")
         )
         input_: capo_mturk.types.list_review_policy_results_for_hit_request.ListReviewPolicyResultsForHITRequest = {
@@ -2056,7 +2056,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkerBlocks")
         )
         input_: capo_mturk.types.list_worker_blocks_request.ListWorkerBlocksRequest = {}
@@ -2136,7 +2136,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkersWithQualificationType")
         )
         input_: capo_mturk.types.list_workers_with_qualification_type_request.ListWorkersWithQualificationTypeRequest = {
@@ -2220,7 +2220,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("NotifyWorkers")
         )
         input_: capo_mturk.types.notify_workers_request.NotifyWorkersRequest = {
@@ -2270,7 +2270,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectAssignment")
         )
         input_: capo_mturk.types.reject_assignment_request.RejectAssignmentRequest = {
@@ -2319,7 +2319,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectQualificationRequest")
         )
         input_: capo_mturk.types.reject_qualification_request_request.RejectQualificationRequestRequest = {
@@ -2377,7 +2377,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendBonus")
         )
         input_: capo_mturk.types.send_bonus_request.SendBonusRequest = {
@@ -2430,7 +2430,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendTestEventNotification")
         )
         input_: capo_mturk.types.send_test_event_notification_request.SendTestEventNotificationRequest = {
@@ -2479,7 +2479,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExpirationForHIT")
         )
         input_: capo_mturk.types.update_expiration_for_hit_request.UpdateExpirationForHITRequest = {
@@ -2528,7 +2528,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHITReviewStatus")
         )
         input_: capo_mturk.types.update_hit_review_status_request.UpdateHITReviewStatusRequest = {
@@ -2578,7 +2578,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHITTypeOfHIT")
         )
         input_: capo_mturk.types.update_hit_type_of_hit_request.UpdateHITTypeOfHITRequest = {
@@ -2631,7 +2631,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotificationSettings")
         )
         input_: capo_mturk.types.update_notification_settings_request.UpdateNotificationSettingsRequest = {
@@ -2699,7 +2699,7 @@ class MTurkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQualificationType")
         )
         input_: capo_mturk.types.update_qualification_type_request.UpdateQualificationTypeRequest = {

@@ -19,36 +19,36 @@ class SegmentGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentGroup) -> dict:
+def _serialize_json(value: SegmentGroup) -> dict:
     out: dict = {}
     if "groups" in value:
         import capo_customer_profiles.types.segment_group_list
 
-        out["Groups"] = capo_customer_profiles.types.segment_group_list.serialize_json(
+        out["Groups"] = capo_customer_profiles.types.segment_group_list._serialize_json(
             value["groups"]
         )
     import capo_customer_profiles.types.include_options
 
-    out["Include"] = capo_customer_profiles.types.include_options.serialize_json(
+    out["Include"] = capo_customer_profiles.types.include_options._serialize_json(
         value.get("include", "ALL")
     )
     return out
 
 
-def deserialize_json(data: dict) -> SegmentGroup:
+def _deserialize_json(data: dict) -> SegmentGroup:
     out: SegmentGroup = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_customer_profiles.types.segment_group_list
 
         out["groups"] = (
-            capo_customer_profiles.types.segment_group_list.deserialize_json(
+            capo_customer_profiles.types.segment_group_list._deserialize_json(
                 data["Groups"]
             )
         )
     if data.get("Include") is not None:
         import capo_customer_profiles.types.include_options
 
-        out["include"] = capo_customer_profiles.types.include_options.deserialize_json(
+        out["include"] = capo_customer_profiles.types.include_options._deserialize_json(
             data["Include"]
         )
     else:

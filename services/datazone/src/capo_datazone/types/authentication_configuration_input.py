@@ -35,21 +35,23 @@ class AuthenticationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationConfigurationInput) -> dict:
+def _serialize_json(value: AuthenticationConfigurationInput) -> dict:
     out: dict = {}
     if "authentication_type" in value:
         import capo_datazone.types.authentication_type
 
         out["authenticationType"] = (
-            capo_datazone.types.authentication_type.serialize_json(
+            capo_datazone.types.authentication_type._serialize_json(
                 value["authentication_type"]
             )
         )
     if "o_auth2_properties" in value:
         import capo_datazone.types.o_auth2_properties
 
-        out["oAuth2Properties"] = capo_datazone.types.o_auth2_properties.serialize_json(
-            value["o_auth2_properties"]
+        out["oAuth2Properties"] = (
+            capo_datazone.types.o_auth2_properties._serialize_json(
+                value["o_auth2_properties"]
+            )
         )
     if "secret_arn" in value:
         out["secretArn"] = value["secret_arn"]
@@ -59,7 +61,7 @@ def serialize_json(value: AuthenticationConfigurationInput) -> dict:
         import capo_datazone.types.basic_authentication_credentials
 
         out["basicAuthenticationCredentials"] = (
-            capo_datazone.types.basic_authentication_credentials.serialize_json(
+            capo_datazone.types.basic_authentication_credentials._serialize_json(
                 value["basic_authentication_credentials"]
             )
         )
@@ -67,20 +69,20 @@ def serialize_json(value: AuthenticationConfigurationInput) -> dict:
         import capo_datazone.types.credential_map
 
         out["customAuthenticationCredentials"] = (
-            capo_datazone.types.credential_map.serialize_json(
+            capo_datazone.types.credential_map._serialize_json(
                 value["custom_authentication_credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth2_properties" in value:
         import capo_datazone.types.o_auth2_properties
 
         out["o_auth2_properties"] = (
-            capo_datazone.types.o_auth2_properties.redact_sensitive(
+            capo_datazone.types.o_auth2_properties._redact_sensitive(
                 value["o_auth2_properties"]
             )
         )

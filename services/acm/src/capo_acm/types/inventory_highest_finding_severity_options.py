@@ -16,13 +16,13 @@ class InventoryHighestFindingSeverityOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryHighestFindingSeverityOptions) -> dict:
+def _serialize_aws_json_1_1(value: InventoryHighestFindingSeverityOptions) -> dict:
     out: dict = {}
     if "group_by" in value:
         import capo_acm.types.inventory_highest_finding_severity_group_by
 
         out["GroupBy"] = (
-            capo_acm.types.inventory_highest_finding_severity_group_by.serialize_aws_json_1_1(
+            capo_acm.types.inventory_highest_finding_severity_group_by._serialize_aws_json_1_1(
                 value["group_by"]
             )
         )

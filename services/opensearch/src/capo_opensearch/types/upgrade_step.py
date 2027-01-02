@@ -10,5 +10,5 @@ UpgradeStep: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UpgradeStep:
+def _deserialize_json(data: str) -> UpgradeStep:
     return cast(UpgradeStep, data)

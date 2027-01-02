@@ -43,14 +43,14 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cluster:
+def _deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("activeOperationArn") is not None:
         out["active_operation_arn"] = data["activeOperationArn"]
     if data.get("clusterType") is not None:
         import capo_kafka.types.cluster_type
 
-        out["cluster_type"] = capo_kafka.types.cluster_type.deserialize_json(
+        out["cluster_type"] = capo_kafka.types.cluster_type._deserialize_json(
             data["clusterType"]
         )
     if data.get("clusterArn") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("currentVersion") is not None:
@@ -68,27 +68,27 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("state") is not None:
         import capo_kafka.types.cluster_state
 
-        out["state"] = capo_kafka.types.cluster_state.deserialize_json(data["state"])
+        out["state"] = capo_kafka.types.cluster_state._deserialize_json(data["state"])
     if data.get("stateInfo") is not None:
         import capo_kafka.types.state_info
 
-        out["state_info"] = capo_kafka.types.state_info.deserialize_json(
+        out["state_info"] = capo_kafka.types.state_info._deserialize_json(
             data["stateInfo"]
         )
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     if data.get("provisioned") is not None:
         import capo_kafka.types.provisioned
 
-        out["provisioned"] = capo_kafka.types.provisioned.deserialize_json(
+        out["provisioned"] = capo_kafka.types.provisioned._deserialize_json(
             data["provisioned"]
         )
     if data.get("serverless") is not None:
         import capo_kafka.types.serverless
 
-        out["serverless"] = capo_kafka.types.serverless.deserialize_json(
+        out["serverless"] = capo_kafka.types.serverless._deserialize_json(
             data["serverless"]
         )
     return out

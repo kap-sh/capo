@@ -13,7 +13,7 @@ WaterAllocationMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaterAllocationMap:
+def _deserialize_json(data: dict) -> WaterAllocationMap:
     out: WaterAllocationMap = {}
     for key, value in data.items():
         import capo_sustainability.types.water_allocation_type
@@ -22,7 +22,7 @@ def deserialize_json(data: dict) -> WaterAllocationMap:
             continue
         import capo_sustainability.types.water_allocation
 
-        out[capo_sustainability.types.water_allocation_type.deserialize_json(key)] = (
-            capo_sustainability.types.water_allocation.deserialize_json(value)
+        out[capo_sustainability.types.water_allocation_type._deserialize_json(key)] = (
+            capo_sustainability.types.water_allocation._deserialize_json(value)
         )
     return out

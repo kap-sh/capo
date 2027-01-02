@@ -16,7 +16,7 @@ class CryptoX402PaymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CryptoX402PaymentOutput:
+def _deserialize_json(data: dict) -> CryptoX402PaymentOutput:
     out: CryptoX402PaymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CryptoX402PaymentOutput:
     return out
 
 
-def redact_sensitive(value: CryptoX402PaymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CryptoX402PaymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

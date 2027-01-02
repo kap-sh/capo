@@ -13,7 +13,7 @@ PerformanceInsightsMetricFilterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceInsightsMetricFilterMap:
+def _deserialize_json(data: dict) -> PerformanceInsightsMetricFilterMap:
     out: PerformanceInsightsMetricFilterMap = {}
     for key, value in data.items():
         if value is None:

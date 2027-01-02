@@ -17,7 +17,7 @@ class PasswordRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PasswordRequirements) -> dict:
+def _serialize_json(value: PasswordRequirements) -> dict:
     out: dict = {}
     if "lowercase" in value:
         out["lowercase"] = value["lowercase"]
@@ -32,7 +32,7 @@ def serialize_json(value: PasswordRequirements) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PasswordRequirements:
+def _deserialize_json(data: dict) -> PasswordRequirements:
     out: PasswordRequirements = {}  # type: ignore[typeddict-item]
     if data.get("lowercase") is not None:
         out["lowercase"] = data["lowercase"]

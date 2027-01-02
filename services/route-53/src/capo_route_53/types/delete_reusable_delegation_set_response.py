@@ -10,6 +10,6 @@ class DeleteReusableDelegationSetResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteReusableDelegationSetResponse:
+def _deserialize_xml(el: Element) -> DeleteReusableDelegationSetResponse:
     out: DeleteReusableDelegationSetResponse = {}  # type: ignore[typeddict-item]
     return out

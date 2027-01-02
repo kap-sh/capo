@@ -14,12 +14,12 @@ class DeviceJobConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceJobConfig) -> dict:
+def _serialize_json(value: DeviceJobConfig) -> dict:
     out: dict = {}
     if "ota_job_config" in value:
         import capo_panorama.types.ota_job_config
 
-        out["OTAJobConfig"] = capo_panorama.types.ota_job_config.serialize_json(
+        out["OTAJobConfig"] = capo_panorama.types.ota_job_config._serialize_json(
             value["ota_job_config"]
         )
     return out

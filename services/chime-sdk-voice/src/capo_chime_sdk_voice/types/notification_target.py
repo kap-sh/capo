@@ -10,9 +10,9 @@ NotificationTarget: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationTarget) -> str:
+def _serialize_json(value: NotificationTarget) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotificationTarget:
+def _deserialize_json(data: str) -> NotificationTarget:
     return cast(NotificationTarget, data)

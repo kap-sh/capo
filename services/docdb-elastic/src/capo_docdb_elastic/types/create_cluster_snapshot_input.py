@@ -18,12 +18,12 @@ class CreateClusterSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterSnapshotInput) -> dict:
+def _serialize_json(value: CreateClusterSnapshotInput) -> dict:
     out: dict = {}
     out["clusterArn"] = value["cluster_arn"]
     out["snapshotName"] = value["snapshot_name"]
     if "tags" in value:
         import capo_docdb_elastic.types.tag_map
 
-        out["tags"] = capo_docdb_elastic.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_docdb_elastic.types.tag_map._serialize_json(value["tags"])
     return out

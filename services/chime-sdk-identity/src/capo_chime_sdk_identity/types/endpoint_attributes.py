@@ -18,7 +18,7 @@ class EndpointAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointAttributes) -> dict:
+def _serialize_json(value: EndpointAttributes) -> dict:
     out: dict = {}
     out["DeviceToken"] = value["device_token"]
     if "voip_device_token" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: EndpointAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EndpointAttributes:
+def _deserialize_json(data: dict) -> EndpointAttributes:
     out: EndpointAttributes = {}  # type: ignore[typeddict-item]
     if data.get("DeviceToken") is not None:
         out["device_token"] = data["DeviceToken"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> EndpointAttributes:
     return out
 
 
-def redact_sensitive(value: EndpointAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: EndpointAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_token" in value:
         out["device_token"] = "*** Sensitive Data Redacted ***"

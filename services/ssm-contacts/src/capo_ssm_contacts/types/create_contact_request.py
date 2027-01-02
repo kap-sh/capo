@@ -31,23 +31,23 @@ class CreateContactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContactRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateContactRequest) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
     import capo_ssm_contacts.types.contact_type
 
-    out["Type"] = capo_ssm_contacts.types.contact_type.serialize_aws_json_1_1(
+    out["Type"] = capo_ssm_contacts.types.contact_type._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_ssm_contacts.types.plan
 
-    out["Plan"] = capo_ssm_contacts.types.plan.serialize_aws_json_1_1(value["plan"])
+    out["Plan"] = capo_ssm_contacts.types.plan._serialize_aws_json_1_1(value["plan"])
     if "tags" in value:
         import capo_ssm_contacts.types.tags_list
 
-        out["Tags"] = capo_ssm_contacts.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_ssm_contacts.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "idempotency_token" in value:

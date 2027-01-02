@@ -31,7 +31,7 @@ class WebACL(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WebACL:
+def _deserialize_aws_json_1_1(data: dict) -> WebACL:
     out: WebACL = {}  # type: ignore[typeddict-item]
     if data.get("WebACLId") is not None:
         out["web_acl_id"] = data["WebACLId"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_waf_regional.types.waf_action
 
         out["default_action"] = (
-            capo_waf_regional.types.waf_action.deserialize_aws_json_1_1(
+            capo_waf_regional.types.waf_action._deserialize_aws_json_1_1(
                 data["DefaultAction"]
             )
         )
@@ -54,8 +54,10 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
     if data.get("Rules") is not None:
         import capo_waf_regional.types.activated_rules
 
-        out["rules"] = capo_waf_regional.types.activated_rules.deserialize_aws_json_1_1(
-            data["Rules"]
+        out["rules"] = (
+            capo_waf_regional.types.activated_rules._deserialize_aws_json_1_1(
+                data["Rules"]
+            )
         )
     else:
         out["rules"] = []

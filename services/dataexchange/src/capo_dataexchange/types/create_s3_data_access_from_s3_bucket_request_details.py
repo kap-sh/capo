@@ -19,12 +19,12 @@ class CreateS3DataAccessFromS3BucketRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateS3DataAccessFromS3BucketRequestDetails) -> dict:
+def _serialize_json(value: CreateS3DataAccessFromS3BucketRequestDetails) -> dict:
     out: dict = {}
     import capo_dataexchange.types.s3_data_access_asset_source_entry
 
     out["AssetSource"] = (
-        capo_dataexchange.types.s3_data_access_asset_source_entry.serialize_json(
+        capo_dataexchange.types.s3_data_access_asset_source_entry._serialize_json(
             value["asset_source"]
         )
     )

@@ -8,6 +8,6 @@ class CreateEmailIdentityPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEmailIdentityPolicyResponse:
+def _deserialize_json(data: dict) -> CreateEmailIdentityPolicyResponse:
     out: CreateEmailIdentityPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

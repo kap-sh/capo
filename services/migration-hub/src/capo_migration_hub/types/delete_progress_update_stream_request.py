@@ -19,7 +19,7 @@ class DeleteProgressUpdateStreamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteProgressUpdateStreamRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteProgressUpdateStreamRequest) -> dict:
     out: dict = {}
     out["ProgressUpdateStreamName"] = value["progress_update_stream_name"]
     if "dry_run" in value:

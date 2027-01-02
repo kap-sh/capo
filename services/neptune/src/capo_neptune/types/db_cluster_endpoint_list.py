@@ -13,19 +13,19 @@ DBClusterEndpointList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterEndpointList:
+def _deserialize_query(el: Element) -> DBClusterEndpointList:
     import capo_neptune.types.db_cluster_endpoint
 
     out: DBClusterEndpointList = []
     for child in el.findall("DBClusterEndpointList"):
-        out.append(capo_neptune.types.db_cluster_endpoint.deserialize_query(child))
+        out.append(capo_neptune.types.db_cluster_endpoint._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterEndpointList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterEndpointList:
     import capo_neptune.types.db_cluster_endpoint
 
     out: DBClusterEndpointList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.db_cluster_endpoint.deserialize_query(child))
+        out.append(capo_neptune.types.db_cluster_endpoint._deserialize_query(child))
     return out

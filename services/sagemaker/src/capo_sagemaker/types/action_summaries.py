@@ -9,12 +9,12 @@ ActionSummaries: TypeAlias = list["capo_sagemaker.types.action_summary.ActionSum
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ActionSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ActionSummaries:
     import capo_sagemaker.types.action_summary
 
     out: ActionSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.action_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.action_summary._deserialize_aws_json_1_1(item))
     return out

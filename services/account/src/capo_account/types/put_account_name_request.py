@@ -17,7 +17,7 @@ class PutAccountNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountNameRequest) -> dict:
+def _serialize_json(value: PutAccountNameRequest) -> dict:
     out: dict = {}
     out["AccountName"] = value["account_name"]
     if "account_id" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: PutAccountNameRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutAccountNameRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutAccountNameRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_name" in value:
         out["account_name"] = "*** Sensitive Data Redacted ***"

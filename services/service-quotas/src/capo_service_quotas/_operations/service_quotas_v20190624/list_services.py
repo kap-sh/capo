@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_service_quotas.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IllegalArgumentException":
-            raise capo_service_quotas.errors.illegal_argument_exception.IllegalArgumentException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.illegal_argument_exception.IllegalArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPaginationTokenException":
-            raise capo_service_quotas.errors.invalid_pagination_token_exception.InvalidPaginationTokenException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.invalid_pagination_token_exception.InvalidPaginationTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_service_quotas.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_service_quotas.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_service_quotas.types.list_services_response.ListServicesResponse:
     out: capo_service_quotas.types.list_services_response.ListServicesResponse = (
-        capo_service_quotas.types.list_services_response.deserialize_aws_json_1_1(
+        capo_service_quotas.types.list_services_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_quotas.types.list_services_response.ListServicesResponse:
     out: capo_service_quotas.types.list_services_response.ListServicesResponse = (
-        capo_service_quotas.types.list_services_response.deserialize_aws_json_1_1(
+        capo_service_quotas.types.list_services_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ServiceQuotasV20190624.ListServices"
     body: bytes | None = json.dumps(
-        capo_service_quotas.types.list_services_request.serialize_aws_json_1_1(input_),
+        capo_service_quotas.types.list_services_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -32,23 +32,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_ivs.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_ivs.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_ivs.errors.conflict_exception.ConflictException.from_json(
+            raise capo_ivs.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "PendingVerification":
-            raise capo_ivs.errors.pending_verification.PendingVerification.from_json(
+            raise capo_ivs.errors.pending_verification.PendingVerification._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_ivs.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_ivs.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ivs.errors.validation_exception.ValidationException.from_json(
+            raise capo_ivs.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -99,7 +99,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_ivs.types.delete_playback_restriction_policy_request.serialize_json(
+        capo_ivs.types.delete_playback_restriction_policy_request._serialize_json(
             input_
         ),
         allow_nan=False,

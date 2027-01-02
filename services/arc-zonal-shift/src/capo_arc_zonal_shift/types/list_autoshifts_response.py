@@ -18,12 +18,12 @@ class ListAutoshiftsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAutoshiftsResponse:
+def _deserialize_json(data: dict) -> ListAutoshiftsResponse:
     out: ListAutoshiftsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_arc_zonal_shift.types.autoshift_summaries
 
-        out["items"] = capo_arc_zonal_shift.types.autoshift_summaries.deserialize_json(
+        out["items"] = capo_arc_zonal_shift.types.autoshift_summaries._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

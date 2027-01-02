@@ -14,5 +14,5 @@ AssessmentPhase: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AssessmentPhase:
+def _deserialize_cbor(data: str) -> AssessmentPhase:
     return cast(AssessmentPhase, data)

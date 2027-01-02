@@ -17,7 +17,7 @@ class ListKeyspacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListKeyspacesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListKeyspacesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: ListKeyspacesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListKeyspacesRequest) -> dict:
+def _serialize_cbor(value: ListKeyspacesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

@@ -14,7 +14,7 @@ class CreateDataSetExportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataSetExportTaskResponse:
+def _deserialize_json(data: dict) -> CreateDataSetExportTaskResponse:
     out: CreateDataSetExportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]

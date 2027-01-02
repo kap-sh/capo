@@ -11,7 +11,7 @@ ResourceCoverageSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceCoverageSummaryList:
+def _deserialize_json(data: list) -> ResourceCoverageSummaryList:
     import capo_network_security_manager.types.resource_coverage_summary
 
     out: ResourceCoverageSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourceCoverageSummaryList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.resource_coverage_summary.deserialize_json(
+            capo_network_security_manager.types.resource_coverage_summary._deserialize_json(
                 item
             )
         )

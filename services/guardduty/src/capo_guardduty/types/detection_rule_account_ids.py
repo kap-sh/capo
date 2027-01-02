@@ -9,9 +9,9 @@ DetectionRuleAccountIds: TypeAlias = list["capo_guardduty.types.account_id.Accou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionRuleAccountIds) -> list:
+def _serialize_json(value: DetectionRuleAccountIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DetectionRuleAccountIds:
+def _deserialize_json(data: list) -> DetectionRuleAccountIds:
     return [item for item in data if item is not None]

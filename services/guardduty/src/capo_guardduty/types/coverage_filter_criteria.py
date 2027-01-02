@@ -16,13 +16,13 @@ class CoverageFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageFilterCriteria) -> dict:
+def _serialize_json(value: CoverageFilterCriteria) -> dict:
     out: dict = {}
     if "filter_criterion" in value:
         import capo_guardduty.types.coverage_filter_criterion_list
 
         out["filterCriterion"] = (
-            capo_guardduty.types.coverage_filter_criterion_list.serialize_json(
+            capo_guardduty.types.coverage_filter_criterion_list._serialize_json(
                 value["filter_criterion"]
             )
         )

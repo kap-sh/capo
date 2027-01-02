@@ -20,7 +20,7 @@ class ServiceAccountCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceAccountCredentials) -> dict:
+def _serialize_json(value: ServiceAccountCredentials) -> dict:
     out: dict = {}
     out["AdminAccountEmail"] = value["admin_account_email"]
     out["ServiceAccountPrivateKey"] = value["service_account_private_key"]
@@ -28,7 +28,7 @@ def serialize_json(value: ServiceAccountCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: ServiceAccountCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceAccountCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_account_private_key" in value:
         out["service_account_private_key"] = "*** Sensitive Data Redacted ***"

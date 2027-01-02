@@ -19,13 +19,13 @@ class ModifyWorkspaceAccessPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyWorkspaceAccessPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyWorkspaceAccessPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.workspace_access_properties
 
     out["WorkspaceAccessProperties"] = (
-        capo_workspaces.types.workspace_access_properties.serialize_aws_json_1_1(
+        capo_workspaces.types.workspace_access_properties._serialize_aws_json_1_1(
             value["workspace_access_properties"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: ModifyWorkspaceAccessPropertiesRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyWorkspaceAccessPropertiesRequest) -> dict:
+def _serialize_cbor(value: ModifyWorkspaceAccessPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.workspace_access_properties
 
     out["WorkspaceAccessProperties"] = (
-        capo_workspaces.types.workspace_access_properties.serialize_cbor(
+        capo_workspaces.types.workspace_access_properties._serialize_cbor(
             value["workspace_access_properties"]
         )
     )

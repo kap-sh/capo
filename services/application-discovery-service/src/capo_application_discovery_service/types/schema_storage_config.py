@@ -13,7 +13,7 @@ SchemaStorageConfig: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SchemaStorageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaStorageConfig:
     out: SchemaStorageConfig = {}
     for key, value in data.items():
         if value is None:

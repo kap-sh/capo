@@ -11,20 +11,20 @@ AwsRdsDbSecurityGroupIpRanges: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSecurityGroupIpRanges) -> list:
+def _serialize_json(value: AwsRdsDbSecurityGroupIpRanges) -> list:
     import capo_securityhub.types.aws_rds_db_security_group_ip_range
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_rds_db_security_group_ip_range.serialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ip_range._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRdsDbSecurityGroupIpRanges:
+def _deserialize_json(data: list) -> AwsRdsDbSecurityGroupIpRanges:
     import capo_securityhub.types.aws_rds_db_security_group_ip_range
 
     out: AwsRdsDbSecurityGroupIpRanges = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsRdsDbSecurityGroupIpRanges:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_rds_db_security_group_ip_range.deserialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ip_range._deserialize_json(
                 item
             )
         )

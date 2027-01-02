@@ -11,9 +11,9 @@ ArchiveStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ArchiveStatus:
+def _from_xml_text(text: str) -> ArchiveStatus:
     return cast(ArchiveStatus, text)
 
 
-def deserialize_xml(el: Element) -> ArchiveStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ArchiveStatus:
+    return _from_xml_text(el.text or "")

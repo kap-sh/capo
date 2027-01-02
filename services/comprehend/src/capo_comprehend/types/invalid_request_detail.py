@@ -16,13 +16,13 @@ class InvalidRequestDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidRequestDetail:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidRequestDetail:
     out: InvalidRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         import capo_comprehend.types.invalid_request_detail_reason
 
         out["reason"] = (
-            capo_comprehend.types.invalid_request_detail_reason.deserialize_aws_json_1_1(
+            capo_comprehend.types.invalid_request_detail_reason._deserialize_aws_json_1_1(
                 data["Reason"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InvalidRequestDetail:
+def _deserialize_cbor(data: dict) -> InvalidRequestDetail:
     out: InvalidRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         import capo_comprehend.types.invalid_request_detail_reason
 
         out["reason"] = (
-            capo_comprehend.types.invalid_request_detail_reason.deserialize_cbor(
+            capo_comprehend.types.invalid_request_detail_reason._deserialize_cbor(
                 data["Reason"]
             )
         )

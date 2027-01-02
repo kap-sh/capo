@@ -11,7 +11,7 @@ __listOfBatchFailedResultModel: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfBatchFailedResultModel:
+def _deserialize_json(data: list) -> __listOfBatchFailedResultModel:
     import capo_medialive.types.batch_failed_result_model
 
     out: __listOfBatchFailedResultModel = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfBatchFailedResultModel:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.batch_failed_result_model.deserialize_json(item)
+            capo_medialive.types.batch_failed_result_model._deserialize_json(item)
         )
     return out

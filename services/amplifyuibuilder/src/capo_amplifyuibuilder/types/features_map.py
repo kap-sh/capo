@@ -6,7 +6,7 @@ FeaturesMap: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FeaturesMap:
+def _deserialize_json(data: dict) -> FeaturesMap:
     out: FeaturesMap = {}
     for key, value in data.items():
         if value is None:

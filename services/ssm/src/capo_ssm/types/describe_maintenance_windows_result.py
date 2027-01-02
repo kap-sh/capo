@@ -19,13 +19,13 @@ class DescribeMaintenanceWindowsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowsResult:
     out: DescribeMaintenanceWindowsResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowIdentities") is not None:
         import capo_ssm.types.maintenance_window_identity_list
 
         out["window_identities"] = (
-            capo_ssm.types.maintenance_window_identity_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_identity_list._deserialize_aws_json_1_1(
                 data["WindowIdentities"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowsResult:
     return out
 
 
-def redact_sensitive(value: DescribeMaintenanceWindowsResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeMaintenanceWindowsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "window_identities" in value:
         import capo_ssm.types.maintenance_window_identity_list
 
         out["window_identities"] = (
-            capo_ssm.types.maintenance_window_identity_list.redact_sensitive(
+            capo_ssm.types.maintenance_window_identity_list._redact_sensitive(
                 value["window_identities"]
             )
         )

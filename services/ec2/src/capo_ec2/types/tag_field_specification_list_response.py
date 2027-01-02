@@ -13,18 +13,20 @@ TagFieldSpecificationListResponse: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TagFieldSpecificationListResponse:
+def _deserialize_ec2_query(el: Element) -> TagFieldSpecificationListResponse:
     import capo_ec2.types.tag_field_specification_response
 
     out: TagFieldSpecificationListResponse = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.tag_field_specification_response.deserialize_ec2_query(child)
+            capo_ec2.types.tag_field_specification_response._deserialize_ec2_query(
+                child
+            )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TagFieldSpecificationListResponse:
     import capo_ec2.types.tag_field_specification_response
@@ -32,6 +34,8 @@ def deserialize_ec2_query_flat(
     out: TagFieldSpecificationListResponse = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.tag_field_specification_response.deserialize_ec2_query(child)
+            capo_ec2.types.tag_field_specification_response._deserialize_ec2_query(
+                child
+            )
         )
     return out

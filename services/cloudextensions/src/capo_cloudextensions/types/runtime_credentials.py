@@ -8,11 +8,11 @@ class RuntimeCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeCredentials) -> dict:
+def _serialize_json(value: RuntimeCredentials) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeCredentials:
+def _deserialize_json(data: dict) -> RuntimeCredentials:
     out: RuntimeCredentials = {}  # type: ignore[typeddict-item]
     return out

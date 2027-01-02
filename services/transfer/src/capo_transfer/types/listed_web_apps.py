@@ -9,12 +9,12 @@ ListedWebApps: TypeAlias = list["capo_transfer.types.listed_web_app.ListedWebApp
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListedWebApps:
+def _deserialize_aws_json_1_1(data: list) -> ListedWebApps:
     import capo_transfer.types.listed_web_app
 
     out: ListedWebApps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transfer.types.listed_web_app.deserialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.listed_web_app._deserialize_aws_json_1_1(item))
     return out

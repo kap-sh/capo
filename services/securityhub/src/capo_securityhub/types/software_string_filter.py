@@ -19,18 +19,18 @@ class SoftwareStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareStringFilter) -> dict:
+def _serialize_json(value: SoftwareStringFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_securityhub.types.software_string_field
 
-        out["FieldName"] = capo_securityhub.types.software_string_field.serialize_json(
+        out["FieldName"] = capo_securityhub.types.software_string_field._serialize_json(
             value["field_name"]
         )
     if "filter" in value:
         import capo_securityhub.types.string_filter
 
-        out["Filter"] = capo_securityhub.types.string_filter.serialize_json(
+        out["Filter"] = capo_securityhub.types.string_filter._serialize_json(
             value["filter"]
         )
     return out

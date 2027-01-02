@@ -269,7 +269,7 @@ class AsyncChimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -353,11 +353,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.associate_phone_number_with_user_request
 
-            return capo_chime.types.associate_phone_number_with_user_request.redact_sensitive(
+            return capo_chime.types.associate_phone_number_with_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociatePhoneNumberWithUser", redact_input=_redact_input
@@ -416,7 +416,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateSigninDelegateGroupsWithAccount"),
         )
@@ -474,7 +474,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateRoomMembership")
         )
         input_: capo_chime.types.batch_create_room_membership_request.BatchCreateRoomMembershipRequest = {
@@ -528,7 +528,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeletePhoneNumber")
         )
         input_: capo_chime.types.batch_delete_phone_number_request.BatchDeletePhoneNumberRequest = {
@@ -582,7 +582,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchSuspendUser")
         )
         input_: capo_chime.types.batch_suspend_user_request.BatchSuspendUserRequest = {
@@ -637,7 +637,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUnsuspendUser")
         )
         input_: capo_chime.types.batch_unsuspend_user_request.BatchUnsuspendUserRequest = {
@@ -695,11 +695,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.batch_update_phone_number_request
 
-            return capo_chime.types.batch_update_phone_number_request.redact_sensitive(
+            return capo_chime.types.batch_update_phone_number_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdatePhoneNumber", redact_input=_redact_input),
         )
@@ -759,9 +759,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.batch_update_user_request
 
-            return capo_chime.types.batch_update_user_request.redact_sensitive(input_)
+            return capo_chime.types.batch_update_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateUser", redact_input=_redact_input),
         )
@@ -815,7 +815,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccount")
         )
         input_: capo_chime.types.create_account_request.CreateAccountRequest = {
@@ -877,16 +877,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_bot_request
 
-            return capo_chime.types.create_bot_request.redact_sensitive(input_)
+            return capo_chime.types.create_bot_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.create_bot_response.CreateBotResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.create_bot_response
 
-            return capo_chime.types.create_bot_response.redact_sensitive(output)
+            return capo_chime.types.create_bot_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBot", redact_input=_redact_input, redact_output=_redact_output
@@ -958,11 +958,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_meeting_dial_out_request
 
-            return capo_chime.types.create_meeting_dial_out_request.redact_sensitive(
+            return capo_chime.types.create_meeting_dial_out_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMeetingDialOut", redact_input=_redact_input),
         )
@@ -1026,7 +1026,7 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_phone_number_order_request
 
-            return capo_chime.types.create_phone_number_order_request.redact_sensitive(
+            return capo_chime.types.create_phone_number_order_request._redact_sensitive(
                 input_
             )
 
@@ -1035,11 +1035,13 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_phone_number_order_response
 
-            return capo_chime.types.create_phone_number_order_response.redact_sensitive(
-                output
+            return (
+                capo_chime.types.create_phone_number_order_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePhoneNumberOrder",
@@ -1109,16 +1111,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_room_request
 
-            return capo_chime.types.create_room_request.redact_sensitive(input_)
+            return capo_chime.types.create_room_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.create_room_response.CreateRoomResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.create_room_response
 
-            return capo_chime.types.create_room_response.redact_sensitive(output)
+            return capo_chime.types.create_room_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRoom", redact_input=_redact_input, redact_output=_redact_output
@@ -1194,11 +1196,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_room_membership_response
 
-            return capo_chime.types.create_room_membership_response.redact_sensitive(
+            return capo_chime.types.create_room_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRoomMembership", redact_output=_redact_output),
         )
@@ -1267,16 +1269,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.create_user_request
 
-            return capo_chime.types.create_user_request.redact_sensitive(input_)
+            return capo_chime.types.create_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.create_user_response.CreateUserResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.create_user_response
 
-            return capo_chime.types.create_user_response.redact_sensitive(output)
+            return capo_chime.types.create_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateUser", redact_input=_redact_input, redact_output=_redact_output
@@ -1338,7 +1340,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccount")
         )
         input_: capo_chime.types.delete_account_request.DeleteAccountRequest = {
@@ -1389,7 +1391,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventsConfiguration")
         )
         input_: capo_chime.types.delete_events_configuration_request.DeleteEventsConfigurationRequest = {
@@ -1440,7 +1442,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePhoneNumber")
         )
         input_: capo_chime.types.delete_phone_number_request.DeletePhoneNumberRequest = {
@@ -1492,7 +1494,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoom")
         )
         input_: capo_chime.types.delete_room_request.DeleteRoomRequest = {
@@ -1547,7 +1549,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoomMembership")
         )
         input_: capo_chime.types.delete_room_membership_request.DeleteRoomMembershipRequest = {
@@ -1603,7 +1605,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePhoneNumberFromUser")
         )
         input_: capo_chime.types.disassociate_phone_number_from_user_request.DisassociatePhoneNumberFromUserRequest = {
@@ -1658,7 +1660,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateSigninDelegateGroupsFromAccount"),
         )
@@ -1712,7 +1714,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccount")
         )
         input_: capo_chime.types.get_account_request.GetAccountRequest = {
@@ -1764,7 +1766,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_chime.types.get_account_settings_request.GetAccountSettingsRequest = {
@@ -1821,9 +1823,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_bot_response
 
-            return capo_chime.types.get_bot_response.redact_sensitive(output)
+            return capo_chime.types.get_bot_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBot", redact_output=_redact_output)
         )
         input_: capo_chime.types.get_bot_request.GetBotRequest = {
@@ -1883,11 +1885,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_events_configuration_response
 
-            return capo_chime.types.get_events_configuration_response.redact_sensitive(
+            return capo_chime.types.get_events_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEventsConfiguration", redact_output=_redact_output),
         )
@@ -1934,7 +1936,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlobalSettings")
         )
 
@@ -1988,9 +1990,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_phone_number_response
 
-            return capo_chime.types.get_phone_number_response.redact_sensitive(output)
+            return capo_chime.types.get_phone_number_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPhoneNumber", redact_output=_redact_output),
         )
@@ -2048,11 +2050,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_phone_number_order_response
 
-            return capo_chime.types.get_phone_number_order_response.redact_sensitive(
+            return capo_chime.types.get_phone_number_order_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPhoneNumberOrder", redact_output=_redact_output),
         )
@@ -2103,11 +2105,13 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_phone_number_settings_response
 
-            return capo_chime.types.get_phone_number_settings_response.redact_sensitive(
-                output
+            return (
+                capo_chime.types.get_phone_number_settings_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPhoneNumberSettings", redact_output=_redact_output),
         )
@@ -2159,7 +2163,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRetentionSettings")
         )
         input_: capo_chime.types.get_retention_settings_request.GetRetentionSettingsRequest = {
@@ -2218,9 +2222,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_room_response
 
-            return capo_chime.types.get_room_response.redact_sensitive(output)
+            return capo_chime.types.get_room_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoom", redact_output=_redact_output)
         )
         input_: capo_chime.types.get_room_request.GetRoomRequest = {
@@ -2280,9 +2284,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.get_user_response
 
-            return capo_chime.types.get_user_response.redact_sensitive(output)
+            return capo_chime.types.get_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUser", redact_output=_redact_output)
         )
         input_: capo_chime.types.get_user_request.GetUserRequest = {
@@ -2337,7 +2341,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserSettings")
         )
         input_: capo_chime.types.get_user_settings_request.GetUserSettingsRequest = {
@@ -2399,16 +2403,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.invite_users_request
 
-            return capo_chime.types.invite_users_request.redact_sensitive(input_)
+            return capo_chime.types.invite_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.invite_users_response.InviteUsersResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.invite_users_response
 
-            return capo_chime.types.invite_users_response.redact_sensitive(output)
+            return capo_chime.types.invite_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InviteUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -2479,9 +2483,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_accounts_request
 
-            return capo_chime.types.list_accounts_request.redact_sensitive(input_)
+            return capo_chime.types.list_accounts_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccounts", redact_input=_redact_input),
         )
@@ -2575,9 +2579,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_bots_response
 
-            return capo_chime.types.list_bots_response.redact_sensitive(output)
+            return capo_chime.types.list_bots_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBots", redact_output=_redact_output)
         )
         input_: capo_chime.types.list_bots_request.ListBotsRequest = {
@@ -2661,11 +2665,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_phone_number_orders_response
 
-            return capo_chime.types.list_phone_number_orders_response.redact_sensitive(
+            return capo_chime.types.list_phone_number_orders_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPhoneNumberOrders", redact_output=_redact_output),
         )
@@ -2761,9 +2765,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_phone_numbers_response
 
-            return capo_chime.types.list_phone_numbers_response.redact_sensitive(output)
+            return capo_chime.types.list_phone_numbers_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPhoneNumbers", redact_output=_redact_output),
         )
@@ -2871,11 +2877,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_room_memberships_response
 
-            return capo_chime.types.list_room_memberships_response.redact_sensitive(
+            return capo_chime.types.list_room_memberships_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRoomMemberships", redact_output=_redact_output),
         )
@@ -2968,9 +2974,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_rooms_response
 
-            return capo_chime.types.list_rooms_response.redact_sensitive(output)
+            return capo_chime.types.list_rooms_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRooms", redact_output=_redact_output),
         )
@@ -3053,7 +3059,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupportedPhoneNumberCountries")
         )
         input_: capo_chime.types.list_supported_phone_number_countries_request.ListSupportedPhoneNumberCountriesRequest = {
@@ -3120,16 +3126,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.list_users_request
 
-            return capo_chime.types.list_users_request.redact_sensitive(input_)
+            return capo_chime.types.list_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.list_users_response.ListUsersResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.list_users_response
 
-            return capo_chime.types.list_users_response.redact_sensitive(output)
+            return capo_chime.types.list_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -3222,7 +3228,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LogoutUser")
         )
         input_: capo_chime.types.logout_user_request.LogoutUserRequest = {
@@ -3290,7 +3296,7 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.put_events_configuration_request
 
-            return capo_chime.types.put_events_configuration_request.redact_sensitive(
+            return capo_chime.types.put_events_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -3299,11 +3305,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.put_events_configuration_response
 
-            return capo_chime.types.put_events_configuration_response.redact_sensitive(
+            return capo_chime.types.put_events_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutEventsConfiguration",
@@ -3370,7 +3376,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRetentionSettings")
         )
         input_: capo_chime.types.put_retention_settings_request.PutRetentionSettingsRequest = {
@@ -3427,7 +3433,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RedactConversationMessage")
         )
         input_: capo_chime.types.redact_conversation_message_request.RedactConversationMessageRequest = {
@@ -3485,7 +3491,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RedactRoomMessage")
         )
         input_: capo_chime.types.redact_room_message_request.RedactRoomMessageRequest = {
@@ -3546,11 +3552,13 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.regenerate_security_token_response
 
-            return capo_chime.types.regenerate_security_token_response.redact_sensitive(
-                output
+            return (
+                capo_chime.types.regenerate_security_token_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegenerateSecurityToken", redact_output=_redact_output),
         )
@@ -3611,9 +3619,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.reset_personal_pin_response
 
-            return capo_chime.types.reset_personal_pin_response.redact_sensitive(output)
+            return capo_chime.types.reset_personal_pin_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResetPersonalPIN", redact_output=_redact_output),
         )
@@ -3673,11 +3683,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.restore_phone_number_response
 
-            return capo_chime.types.restore_phone_number_response.redact_sensitive(
+            return capo_chime.types.restore_phone_number_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RestorePhoneNumber", redact_output=_redact_output),
         )
@@ -3757,11 +3767,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.search_available_phone_numbers_response
 
-            return capo_chime.types.search_available_phone_numbers_response.redact_sensitive(
+            return capo_chime.types.search_available_phone_numbers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchAvailablePhoneNumbers", redact_output=_redact_output
@@ -3874,7 +3884,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccount")
         )
         input_: capo_chime.types.update_account_request.UpdateAccountRequest = {
@@ -3933,7 +3943,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_chime.types.update_account_settings_request.UpdateAccountSettingsRequest = {
@@ -3995,9 +4005,9 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.update_bot_response
 
-            return capo_chime.types.update_bot_response.redact_sensitive(output)
+            return capo_chime.types.update_bot_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBot", redact_output=_redact_output),
         )
@@ -4056,7 +4066,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalSettings")
         )
         input_: capo_chime.types.update_global_settings_request.UpdateGlobalSettingsRequest = {}
@@ -4122,18 +4132,20 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.update_phone_number_request
 
-            return capo_chime.types.update_phone_number_request.redact_sensitive(input_)
+            return capo_chime.types.update_phone_number_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_chime.types.update_phone_number_response.UpdatePhoneNumberResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.update_phone_number_response
 
-            return capo_chime.types.update_phone_number_response.redact_sensitive(
+            return capo_chime.types.update_phone_number_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePhoneNumber",
@@ -4197,12 +4209,12 @@ class AsyncChimeClient:
             import capo_chime.types.update_phone_number_settings_request
 
             return (
-                capo_chime.types.update_phone_number_settings_request.redact_sensitive(
+                capo_chime.types.update_phone_number_settings_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePhoneNumberSettings", redact_input=_redact_input),
         )
@@ -4264,16 +4276,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.update_room_request
 
-            return capo_chime.types.update_room_request.redact_sensitive(input_)
+            return capo_chime.types.update_room_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.update_room_response.UpdateRoomResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.update_room_response
 
-            return capo_chime.types.update_room_response.redact_sensitive(output)
+            return capo_chime.types.update_room_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRoom", redact_input=_redact_input, redact_output=_redact_output
@@ -4346,11 +4358,11 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.update_room_membership_response
 
-            return capo_chime.types.update_room_membership_response.redact_sensitive(
+            return capo_chime.types.update_room_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRoomMembership", redact_output=_redact_output),
         )
@@ -4422,16 +4434,16 @@ class AsyncChimeClient:
         ) -> dict[str, Any]:
             import capo_chime.types.update_user_request
 
-            return capo_chime.types.update_user_request.redact_sensitive(input_)
+            return capo_chime.types.update_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_chime.types.update_user_response.UpdateUserResponse",
         ) -> dict[str, Any]:
             import capo_chime.types.update_user_response
 
-            return capo_chime.types.update_user_response.redact_sensitive(output)
+            return capo_chime.types.update_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateUser", redact_input=_redact_input, redact_output=_redact_output
@@ -4495,7 +4507,7 @@ class AsyncChimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserSettings")
         )
         input_: capo_chime.types.update_user_settings_request.UpdateUserSettingsRequest = {

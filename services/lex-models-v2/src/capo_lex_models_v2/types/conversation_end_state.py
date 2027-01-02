@@ -10,5 +10,5 @@ ConversationEndState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConversationEndState:
+def _deserialize_json(data: str) -> ConversationEndState:
     return cast(ConversationEndState, data)

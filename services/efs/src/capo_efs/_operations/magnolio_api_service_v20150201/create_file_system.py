@@ -43,35 +43,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemAlreadyExists":
-            raise capo_efs.errors.file_system_already_exists.FileSystemAlreadyExists.from_json(
+            raise capo_efs.errors.file_system_already_exists.FileSystemAlreadyExists._from_json(
                 data, message, response=response
             )
         case "FileSystemLimitExceeded":
-            raise capo_efs.errors.file_system_limit_exceeded.FileSystemLimitExceeded.from_json(
+            raise capo_efs.errors.file_system_limit_exceeded.FileSystemLimitExceeded._from_json(
                 data, message, response=response
             )
         case "InsufficientThroughputCapacity":
-            raise capo_efs.errors.insufficient_throughput_capacity.InsufficientThroughputCapacity.from_json(
+            raise capo_efs.errors.insufficient_throughput_capacity.InsufficientThroughputCapacity._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_efs.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ThroughputLimitExceeded":
-            raise capo_efs.errors.throughput_limit_exceeded.ThroughputLimitExceeded.from_json(
+            raise capo_efs.errors.throughput_limit_exceeded.ThroughputLimitExceeded._from_json(
                 data, message, response=response
             )
         case "UnsupportedAvailabilityZone":
-            raise capo_efs.errors.unsupported_availability_zone.UnsupportedAvailabilityZone.from_json(
+            raise capo_efs.errors.unsupported_availability_zone.UnsupportedAvailabilityZone._from_json(
                 data, message, response=response
             )
         case _:
@@ -82,7 +82,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.file_system_description.FileSystemDescription:
     out: capo_efs.types.file_system_description.FileSystemDescription = (
-        capo_efs.types.file_system_description.deserialize_json(
+        capo_efs.types.file_system_description._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -93,7 +93,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.file_system_description.FileSystemDescription:
     out: capo_efs.types.file_system_description.FileSystemDescription = (
-        capo_efs.types.file_system_description.deserialize_json(
+        capo_efs.types.file_system_description._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -144,7 +144,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_efs.types.create_file_system_request.serialize_json(input_),
+        capo_efs.types.create_file_system_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

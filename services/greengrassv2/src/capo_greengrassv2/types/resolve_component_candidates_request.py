@@ -21,19 +21,19 @@ class ResolveComponentCandidatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolveComponentCandidatesRequest) -> dict:
+def _serialize_json(value: ResolveComponentCandidatesRequest) -> dict:
     out: dict = {}
     if "platform" in value:
         import capo_greengrassv2.types.component_platform
 
-        out["platform"] = capo_greengrassv2.types.component_platform.serialize_json(
+        out["platform"] = capo_greengrassv2.types.component_platform._serialize_json(
             value["platform"]
         )
     if "component_candidates" in value:
         import capo_greengrassv2.types.component_candidate_list
 
         out["componentCandidates"] = (
-            capo_greengrassv2.types.component_candidate_list.serialize_json(
+            capo_greengrassv2.types.component_candidate_list._serialize_json(
                 value["component_candidates"]
             )
         )

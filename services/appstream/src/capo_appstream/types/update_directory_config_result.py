@@ -16,13 +16,13 @@ class UpdateDirectoryConfigResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDirectoryConfigResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDirectoryConfigResult:
     out: UpdateDirectoryConfigResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfig") is not None:
         import capo_appstream.types.directory_config
 
         out["directory_config"] = (
-            capo_appstream.types.directory_config.deserialize_aws_json_1_1(
+            capo_appstream.types.directory_config._deserialize_aws_json_1_1(
                 data["DirectoryConfig"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDirectoryConfigResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateDirectoryConfigResult:
+def _deserialize_cbor(data: dict) -> UpdateDirectoryConfigResult:
     out: UpdateDirectoryConfigResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfig") is not None:
         import capo_appstream.types.directory_config
 
         out["directory_config"] = (
-            capo_appstream.types.directory_config.deserialize_cbor(
+            capo_appstream.types.directory_config._deserialize_cbor(
                 data["DirectoryConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDirectoryConfigResult) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDirectoryConfigResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "directory_config" in value:
         import capo_appstream.types.directory_config
 
         out["directory_config"] = (
-            capo_appstream.types.directory_config.redact_sensitive(
+            capo_appstream.types.directory_config._redact_sensitive(
                 value["directory_config"]
             )
         )

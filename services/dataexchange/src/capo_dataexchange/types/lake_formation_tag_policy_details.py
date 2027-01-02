@@ -16,7 +16,7 @@ class LakeFormationTagPolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationTagPolicyDetails) -> dict:
+def _serialize_json(value: LakeFormationTagPolicyDetails) -> dict:
     out: dict = {}
     if "database" in value:
         out["Database"] = value["database"]

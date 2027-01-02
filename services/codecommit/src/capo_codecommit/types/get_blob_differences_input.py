@@ -33,7 +33,7 @@ class GetBlobDifferencesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlobDifferencesInput) -> dict:
+def _serialize_aws_json_1_1(value: GetBlobDifferencesInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["afterBlobId"] = value["after_blob_id"]

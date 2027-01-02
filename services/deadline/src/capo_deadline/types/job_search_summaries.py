@@ -11,20 +11,20 @@ JobSearchSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobSearchSummaries:
+def _deserialize_json(data: list) -> JobSearchSummaries:
     import capo_deadline.types.job_search_summary
 
     out: JobSearchSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.job_search_summary.deserialize_json(item))
+        out.append(capo_deadline.types.job_search_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: JobSearchSummaries) -> list[Any]:
+def _redact_sensitive(value: JobSearchSummaries) -> list[Any]:
     import capo_deadline.types.job_search_summary
 
     return [
-        capo_deadline.types.job_search_summary.redact_sensitive(item) for item in value
+        capo_deadline.types.job_search_summary._redact_sensitive(item) for item in value
     ]

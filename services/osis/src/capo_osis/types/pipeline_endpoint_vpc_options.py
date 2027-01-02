@@ -19,35 +19,37 @@ class PipelineEndpointVpcOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineEndpointVpcOptions) -> dict:
+def _serialize_json(value: PipelineEndpointVpcOptions) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_osis.types.subnet_ids
 
-        out["SubnetIds"] = capo_osis.types.subnet_ids.serialize_json(
+        out["SubnetIds"] = capo_osis.types.subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_osis.types.security_group_ids
 
-        out["SecurityGroupIds"] = capo_osis.types.security_group_ids.serialize_json(
+        out["SecurityGroupIds"] = capo_osis.types.security_group_ids._serialize_json(
             value["security_group_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipelineEndpointVpcOptions:
+def _deserialize_json(data: dict) -> PipelineEndpointVpcOptions:
     out: PipelineEndpointVpcOptions = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_osis.types.subnet_ids
 
-        out["subnet_ids"] = capo_osis.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_osis.types.subnet_ids._deserialize_json(
             data["SubnetIds"]
         )
     if data.get("SecurityGroupIds") is not None:
         import capo_osis.types.security_group_ids
 
-        out["security_group_ids"] = capo_osis.types.security_group_ids.deserialize_json(
-            data["SecurityGroupIds"]
+        out["security_group_ids"] = (
+            capo_osis.types.security_group_ids._deserialize_json(
+                data["SecurityGroupIds"]
+            )
         )
     return out

@@ -9,42 +9,42 @@ ActionList: TypeAlias = list["capo_acm_pca.types.action_type.ActionType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionList) -> list:
+def _serialize_aws_json_1_1(value: ActionList) -> list:
     import capo_acm_pca.types.action_type
 
     out: list = []
     for item in value:
-        out.append(capo_acm_pca.types.action_type.serialize_aws_json_1_1(item))
+        out.append(capo_acm_pca.types.action_type._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ActionList:
+def _deserialize_aws_json_1_1(data: list) -> ActionList:
     import capo_acm_pca.types.action_type
 
     out: ActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm_pca.types.action_type.deserialize_aws_json_1_1(item))
+        out.append(capo_acm_pca.types.action_type._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionList) -> list:
+def _serialize_cbor(value: ActionList) -> list:
     import capo_acm_pca.types.action_type
 
     out: list = []
     for item in value:
-        out.append(capo_acm_pca.types.action_type.serialize_cbor(item))
+        out.append(capo_acm_pca.types.action_type._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ActionList:
+def _deserialize_cbor(data: list) -> ActionList:
     import capo_acm_pca.types.action_type
 
     out: ActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm_pca.types.action_type.deserialize_cbor(item))
+        out.append(capo_acm_pca.types.action_type._deserialize_cbor(item))
     return out

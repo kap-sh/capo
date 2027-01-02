@@ -20,16 +20,16 @@ class CreatePrivateConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivateConnectionInput) -> dict:
+def _serialize_json(value: CreatePrivateConnectionInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_devops_agent.types.private_connection_mode
 
-    out["mode"] = capo_devops_agent.types.private_connection_mode.serialize_json(
+    out["mode"] = capo_devops_agent.types.private_connection_mode._serialize_json(
         value["mode"]
     )
     if "tags" in value:
         import capo_devops_agent.types.tags
 
-        out["tags"] = capo_devops_agent.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_devops_agent.types.tags._serialize_json(value["tags"])
     return out

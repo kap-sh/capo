@@ -14,14 +14,14 @@ class IpResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpResource) -> dict:
+def _serialize_json(value: IpResource) -> dict:
     out: dict = {}
     if "ip_address" in value:
         out["ipAddress"] = value["ip_address"]
     return out
 
 
-def deserialize_json(data: dict) -> IpResource:
+def _deserialize_json(data: dict) -> IpResource:
     out: IpResource = {}  # type: ignore[typeddict-item]
     if data.get("ipAddress") is not None:
         out["ip_address"] = data["ipAddress"]

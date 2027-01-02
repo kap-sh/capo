@@ -32,7 +32,7 @@ class AdsPersonalizationTimeouts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdsPersonalizationTimeouts) -> dict:
+def _serialize_json(value: AdsPersonalizationTimeouts) -> dict:
     out: dict = {}
     if "ads_request_timeout_milliseconds" in value:
         out["AdsRequestTimeoutMilliseconds"] = value["ads_request_timeout_milliseconds"]
@@ -55,7 +55,7 @@ def serialize_json(value: AdsPersonalizationTimeouts) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AdsPersonalizationTimeouts:
+def _deserialize_json(data: dict) -> AdsPersonalizationTimeouts:
     out: AdsPersonalizationTimeouts = {}  # type: ignore[typeddict-item]
     if data.get("AdsRequestTimeoutMilliseconds") is not None:
         out["ads_request_timeout_milliseconds"] = data["AdsRequestTimeoutMilliseconds"]

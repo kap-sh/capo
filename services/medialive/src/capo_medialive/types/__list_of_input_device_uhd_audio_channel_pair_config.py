@@ -11,7 +11,7 @@ __listOfInputDeviceUhdAudioChannelPairConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfInputDeviceUhdAudioChannelPairConfig:
+def _deserialize_json(data: list) -> __listOfInputDeviceUhdAudioChannelPairConfig:
     import capo_medialive.types.input_device_uhd_audio_channel_pair_config
 
     out: __listOfInputDeviceUhdAudioChannelPairConfig = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfInputDeviceUhdAudioChannelPairConfig
         if item is None:
             continue
         out.append(
-            capo_medialive.types.input_device_uhd_audio_channel_pair_config.deserialize_json(
+            capo_medialive.types.input_device_uhd_audio_channel_pair_config._deserialize_json(
                 item
             )
         )

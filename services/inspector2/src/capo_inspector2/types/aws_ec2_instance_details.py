@@ -44,7 +44,7 @@ class AwsEc2InstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
+def _deserialize_json(data: dict) -> AwsEc2InstanceDetails:
     out: AwsEc2InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
         import capo_inspector2.types.ip_v4_address_list
 
         out["ip_v4_addresses"] = (
-            capo_inspector2.types.ip_v4_address_list.deserialize_json(
+            capo_inspector2.types.ip_v4_address_list._deserialize_json(
                 data["ipV4Addresses"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
         import capo_inspector2.types.ip_v6_address_list
 
         out["ip_v6_addresses"] = (
-            capo_inspector2.types.ip_v6_address_list.deserialize_json(
+            capo_inspector2.types.ip_v6_address_list._deserialize_json(
                 data["ipV6Addresses"]
             )
         )
@@ -77,8 +77,10 @@ def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
     if data.get("launchedAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["launched_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
-            data["launchedAt"]
+        out["launched_at"] = (
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
+                data["launchedAt"]
+            )
         )
     if data.get("platform") is not None:
         out["platform"] = data["platform"]

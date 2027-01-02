@@ -16,20 +16,20 @@ class ListVoiceConnectorTerminationCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVoiceConnectorTerminationCredentialsResponse:
+def _deserialize_json(data: dict) -> ListVoiceConnectorTerminationCredentialsResponse:
     out: ListVoiceConnectorTerminationCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Usernames") is not None:
         import capo_chime_sdk_voice.types.sensitive_string_list
 
         out["usernames"] = (
-            capo_chime_sdk_voice.types.sensitive_string_list.deserialize_json(
+            capo_chime_sdk_voice.types.sensitive_string_list._deserialize_json(
                 data["Usernames"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListVoiceConnectorTerminationCredentialsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.sensitive_string_list
 
         out["usernames"] = (
-            capo_chime_sdk_voice.types.sensitive_string_list.redact_sensitive(
+            capo_chime_sdk_voice.types.sensitive_string_list._redact_sensitive(
                 value["usernames"]
             )
         )

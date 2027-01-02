@@ -19,7 +19,7 @@ class PutContainerRecipePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutContainerRecipePolicyResponse:
+def _deserialize_json(data: dict) -> PutContainerRecipePolicyResponse:
     out: PutContainerRecipePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]

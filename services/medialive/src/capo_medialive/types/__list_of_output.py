@@ -9,21 +9,21 @@ __listOfOutput: TypeAlias = list["capo_medialive.types.output.Output"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfOutput) -> list:
+def _serialize_json(value: __listOfOutput) -> list:
     import capo_medialive.types.output
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.output.serialize_json(item))
+        out.append(capo_medialive.types.output._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfOutput:
+def _deserialize_json(data: list) -> __listOfOutput:
     import capo_medialive.types.output
 
     out: __listOfOutput = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.output.deserialize_json(item))
+        out.append(capo_medialive.types.output._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ CostAllocationTagList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostAllocationTagList:
+def _deserialize_aws_json_1_1(data: list) -> CostAllocationTagList:
     import capo_cost_explorer.types.cost_allocation_tag
 
     out: CostAllocationTagList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CostAllocationTagList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_allocation_tag.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.cost_allocation_tag._deserialize_aws_json_1_1(item)
         )
     return out

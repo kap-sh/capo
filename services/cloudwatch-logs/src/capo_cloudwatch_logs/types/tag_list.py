@@ -9,5 +9,5 @@ TagList: TypeAlias = list["capo_cloudwatch_logs.types.tag_key.TagKey"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagList) -> list:
+def _serialize_aws_json_1_1(value: TagList) -> list:
     return list(value)

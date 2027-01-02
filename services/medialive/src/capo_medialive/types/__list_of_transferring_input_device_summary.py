@@ -11,7 +11,7 @@ __listOfTransferringInputDeviceSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfTransferringInputDeviceSummary:
+def _deserialize_json(data: list) -> __listOfTransferringInputDeviceSummary:
     import capo_medialive.types.transferring_input_device_summary
 
     out: __listOfTransferringInputDeviceSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfTransferringInputDeviceSummary:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.transferring_input_device_summary.deserialize_json(
+            capo_medialive.types.transferring_input_device_summary._deserialize_json(
                 item
             )
         )

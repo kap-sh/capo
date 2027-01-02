@@ -23,7 +23,7 @@ class DeleteMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMigrationWorkflowResponse:
+def _deserialize_json(data: dict) -> DeleteMigrationWorkflowResponse:
     out: DeleteMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

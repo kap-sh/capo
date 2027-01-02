@@ -31,13 +31,13 @@ class MachineLearningProductFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineLearningProductFilters) -> dict:
+def _serialize_json(value: MachineLearningProductFilters) -> dict:
     out: dict = {}
     if "entity_id" in value:
         import capo_marketplace_catalog.types.machine_learning_product_entity_id_filter
 
         out["EntityId"] = (
-            capo_marketplace_catalog.types.machine_learning_product_entity_id_filter.serialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_entity_id_filter._serialize_json(
                 value["entity_id"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: MachineLearningProductFilters) -> dict:
         import capo_marketplace_catalog.types.machine_learning_product_last_modified_date_filter
 
         out["LastModifiedDate"] = (
-            capo_marketplace_catalog.types.machine_learning_product_last_modified_date_filter.serialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_last_modified_date_filter._serialize_json(
                 value["last_modified_date"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: MachineLearningProductFilters) -> dict:
         import capo_marketplace_catalog.types.machine_learning_product_title_filter
 
         out["ProductTitle"] = (
-            capo_marketplace_catalog.types.machine_learning_product_title_filter.serialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_title_filter._serialize_json(
                 value["product_title"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: MachineLearningProductFilters) -> dict:
         import capo_marketplace_catalog.types.machine_learning_product_visibility_filter
 
         out["Visibility"] = (
-            capo_marketplace_catalog.types.machine_learning_product_visibility_filter.serialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_visibility_filter._serialize_json(
                 value["visibility"]
             )
         )

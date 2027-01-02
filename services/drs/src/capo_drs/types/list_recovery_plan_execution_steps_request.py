@@ -25,14 +25,14 @@ class ListRecoveryPlanExecutionStepsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPlanExecutionStepsRequest) -> dict:
+def _serialize_json(value: ListRecoveryPlanExecutionStepsRequest) -> dict:
     out: dict = {}
     out["recoveryPlanExecutionArn"] = value["recovery_plan_execution_arn"]
     if "filter" in value:
         import capo_drs.types.list_recovery_plan_execution_steps_filter
 
         out["filter"] = (
-            capo_drs.types.list_recovery_plan_execution_steps_filter.serialize_json(
+            capo_drs.types.list_recovery_plan_execution_steps_filter._serialize_json(
                 value["filter"]
             )
         )

@@ -16,26 +16,26 @@ class TickerplantLogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TickerplantLogConfiguration) -> dict:
+def _serialize_json(value: TickerplantLogConfiguration) -> dict:
     out: dict = {}
     if "tickerplant_log_volumes" in value:
         import capo_finspace.types.tickerplant_log_volumes
 
         out["tickerplantLogVolumes"] = (
-            capo_finspace.types.tickerplant_log_volumes.serialize_json(
+            capo_finspace.types.tickerplant_log_volumes._serialize_json(
                 value["tickerplant_log_volumes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TickerplantLogConfiguration:
+def _deserialize_json(data: dict) -> TickerplantLogConfiguration:
     out: TickerplantLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tickerplantLogVolumes") is not None:
         import capo_finspace.types.tickerplant_log_volumes
 
         out["tickerplant_log_volumes"] = (
-            capo_finspace.types.tickerplant_log_volumes.deserialize_json(
+            capo_finspace.types.tickerplant_log_volumes._deserialize_json(
                 data["tickerplantLogVolumes"]
             )
         )

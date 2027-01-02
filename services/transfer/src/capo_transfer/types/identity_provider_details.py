@@ -28,7 +28,7 @@ class IdentityProviderDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityProviderDetails) -> dict:
+def _serialize_aws_json_1_1(value: IdentityProviderDetails) -> dict:
     out: dict = {}
     if "url" in value:
         out["Url"] = value["url"]
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: IdentityProviderDetails) -> dict:
         import capo_transfer.types.sftp_authentication_methods
 
         out["SftpAuthenticationMethods"] = (
-            capo_transfer.types.sftp_authentication_methods.serialize_aws_json_1_1(
+            capo_transfer.types.sftp_authentication_methods._serialize_aws_json_1_1(
                 value["sftp_authentication_methods"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityProviderDetails:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityProviderDetails:
     out: IdentityProviderDetails = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderDetails:
         import capo_transfer.types.sftp_authentication_methods
 
         out["sftp_authentication_methods"] = (
-            capo_transfer.types.sftp_authentication_methods.deserialize_aws_json_1_1(
+            capo_transfer.types.sftp_authentication_methods._deserialize_aws_json_1_1(
                 data["SftpAuthenticationMethods"]
             )
         )

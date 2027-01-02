@@ -17,14 +17,14 @@ class RecipeReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecipeReference) -> dict:
+def _serialize_aws_json_1_1(value: RecipeReference) -> dict:
     out: dict = {}
     out["RecipeArn"] = value["recipe_arn"]
     out["RecipeVersion"] = value["recipe_version"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecipeReference:
+def _deserialize_aws_json_1_1(data: dict) -> RecipeReference:
     out: RecipeReference = {}  # type: ignore[typeddict-item]
     if data.get("RecipeArn") is not None:
         out["recipe_arn"] = data["RecipeArn"]

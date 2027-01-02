@@ -22,13 +22,13 @@ class CreateDirectConnectGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDirectConnectGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDirectConnectGatewayRequest) -> dict:
     out: dict = {}
     out["directConnectGatewayName"] = value["direct_connect_gateway_name"]
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "amazon_side_asn" in value:
@@ -37,13 +37,13 @@ def serialize_aws_json_1_1(value: CreateDirectConnectGatewayRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDirectConnectGatewayRequest) -> dict:
+def _serialize_cbor(value: CreateDirectConnectGatewayRequest) -> dict:
     out: dict = {}
     out["directConnectGatewayName"] = value["direct_connect_gateway_name"]
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     if "amazon_side_asn" in value:
         out["amazonSideAsn"] = value["amazon_side_asn"]
     return out

@@ -30,20 +30,20 @@ class UpdateKxClusterDatabasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKxClusterDatabasesRequest) -> dict:
+def _serialize_json(value: UpdateKxClusterDatabasesRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_finspace.types.kx_database_configurations
 
-    out["databases"] = capo_finspace.types.kx_database_configurations.serialize_json(
+    out["databases"] = capo_finspace.types.kx_database_configurations._serialize_json(
         value["databases"]
     )
     if "deployment_configuration" in value:
         import capo_finspace.types.kx_deployment_configuration
 
         out["deploymentConfiguration"] = (
-            capo_finspace.types.kx_deployment_configuration.serialize_json(
+            capo_finspace.types.kx_deployment_configuration._serialize_json(
                 value["deployment_configuration"]
             )
         )

@@ -16,7 +16,7 @@ class WarmThroughput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WarmThroughput) -> dict:
+def _serialize_aws_json_1_0(value: WarmThroughput) -> dict:
     out: dict = {}
     if "read_units_per_second" in value:
         out["ReadUnitsPerSecond"] = value["read_units_per_second"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: WarmThroughput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WarmThroughput:
+def _deserialize_aws_json_1_0(data: dict) -> WarmThroughput:
     out: WarmThroughput = {}  # type: ignore[typeddict-item]
     if data.get("ReadUnitsPerSecond") is not None:
         out["read_units_per_second"] = data["ReadUnitsPerSecond"]

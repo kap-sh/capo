@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DeleteTeamsChannelConfigurationException":
-            raise capo_chatbot.errors.delete_teams_channel_configuration_exception.DeleteTeamsChannelConfigurationException.from_json(
+            raise capo_chatbot.errors.delete_teams_channel_configuration_exception.DeleteTeamsChannelConfigurationException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_chatbot.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_chatbot.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -109,7 +109,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_chatbot.types.delete_teams_channel_configuration_request.serialize_json(
+        capo_chatbot.types.delete_teams_channel_configuration_request._serialize_json(
             input_
         ),
         allow_nan=False,

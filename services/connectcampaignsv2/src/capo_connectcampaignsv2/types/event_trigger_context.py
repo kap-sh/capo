@@ -17,7 +17,7 @@ class EventTriggerContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTriggerContext) -> dict:
+def _serialize_json(value: EventTriggerContext) -> dict:
     out: dict = {}
     if "source_event" in value:
         out["sourceEvent"] = value["source_event"]
@@ -25,7 +25,7 @@ def serialize_json(value: EventTriggerContext) -> dict:
         import capo_connectcampaignsv2.types.channel_context
 
         out["channelContext"] = (
-            capo_connectcampaignsv2.types.channel_context.serialize_json(
+            capo_connectcampaignsv2.types.channel_context._serialize_json(
                 value["channel_context"]
             )
         )

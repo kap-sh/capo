@@ -8,6 +8,6 @@ class CreateDedicatedIpPoolResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDedicatedIpPoolResponse:
+def _deserialize_json(data: dict) -> CreateDedicatedIpPoolResponse:
     out: CreateDedicatedIpPoolResponse = {}  # type: ignore[typeddict-item]
     return out

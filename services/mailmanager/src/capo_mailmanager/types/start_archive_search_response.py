@@ -14,7 +14,7 @@ class StartArchiveSearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartArchiveSearchResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartArchiveSearchResponse:
     out: StartArchiveSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("SearchId") is not None:
         out["search_id"] = data["SearchId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartArchiveSearchResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartArchiveSearchResponse:
+def _deserialize_cbor(data: dict) -> StartArchiveSearchResponse:
     out: StartArchiveSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("SearchId") is not None:
         out["search_id"] = data["SearchId"]

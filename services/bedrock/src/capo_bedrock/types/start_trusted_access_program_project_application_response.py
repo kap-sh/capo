@@ -14,13 +14,15 @@ class StartTrustedAccessProgramProjectApplicationResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartTrustedAccessProgramProjectApplicationResponse:
+def _deserialize_json(
+    data: dict,
+) -> StartTrustedAccessProgramProjectApplicationResponse:
     out: StartTrustedAccessProgramProjectApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:
         import capo_bedrock.types.trusted_access_program_application_result
 
         out["result"] = (
-            capo_bedrock.types.trusted_access_program_application_result.deserialize_json(
+            capo_bedrock.types.trusted_access_program_application_result._deserialize_json(
                 data["result"]
             )
         )
@@ -29,7 +31,7 @@ def deserialize_json(data: dict) -> StartTrustedAccessProgramProjectApplicationR
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartTrustedAccessProgramProjectApplicationResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +39,7 @@ def redact_sensitive(
         import capo_bedrock.types.trusted_access_program_application_result
 
         out["result"] = (
-            capo_bedrock.types.trusted_access_program_application_result.redact_sensitive(
+            capo_bedrock.types.trusted_access_program_application_result._redact_sensitive(
                 value["result"]
             )
         )

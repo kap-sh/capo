@@ -29,13 +29,13 @@ class ClusterKubernetesConfigNodeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfigNodeDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfigNodeDetails:
     out: ClusterKubernetesConfigNodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentLabels") is not None:
         import capo_sagemaker.types.cluster_kubernetes_labels
 
         out["current_labels"] = (
-            capo_sagemaker.types.cluster_kubernetes_labels.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_labels._deserialize_aws_json_1_1(
                 data["CurrentLabels"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfigNodeDetails:
         import capo_sagemaker.types.cluster_kubernetes_labels
 
         out["desired_labels"] = (
-            capo_sagemaker.types.cluster_kubernetes_labels.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_labels._deserialize_aws_json_1_1(
                 data["DesiredLabels"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfigNodeDetails:
         import capo_sagemaker.types.cluster_kubernetes_taints
 
         out["current_taints"] = (
-            capo_sagemaker.types.cluster_kubernetes_taints.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_taints._deserialize_aws_json_1_1(
                 data["CurrentTaints"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfigNodeDetails:
         import capo_sagemaker.types.cluster_kubernetes_taints
 
         out["desired_taints"] = (
-            capo_sagemaker.types.cluster_kubernetes_taints.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_taints._deserialize_aws_json_1_1(
                 data["DesiredTaints"]
             )
         )

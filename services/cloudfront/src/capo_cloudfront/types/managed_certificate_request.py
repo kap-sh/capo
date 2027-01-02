@@ -26,11 +26,11 @@ class ManagedCertificateRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ManagedCertificateRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ManagedCertificateRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.validation_token_host
 
-    capo_cloudfront.types.validation_token_host.serialize_xml(
+    capo_cloudfront.types.validation_token_host._serialize_xml(
         value["validation_token_host"], el, "ValidationTokenHost"
     )
     if "primary_domain_name" in value:
@@ -38,7 +38,7 @@ def serialize_xml(value: ManagedCertificateRequest, parent: Element, tag: str) -
     if "certificate_transparency_logging_preference" in value:
         import capo_cloudfront.types.certificate_transparency_logging_preference
 
-        capo_cloudfront.types.certificate_transparency_logging_preference.serialize_xml(
+        capo_cloudfront.types.certificate_transparency_logging_preference._serialize_xml(
             value["certificate_transparency_logging_preference"],
             el,
             "CertificateTransparencyLoggingPreference",

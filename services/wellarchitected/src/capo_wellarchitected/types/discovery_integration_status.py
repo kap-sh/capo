@@ -9,9 +9,9 @@ DiscoveryIntegrationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveryIntegrationStatus) -> str:
+def _serialize_json(value: DiscoveryIntegrationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DiscoveryIntegrationStatus:
+def _deserialize_json(data: str) -> DiscoveryIntegrationStatus:
     return cast(DiscoveryIntegrationStatus, data)

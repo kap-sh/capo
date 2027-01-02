@@ -33,7 +33,7 @@ class CreateBillingPortalSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBillingPortalSessionRequest) -> dict:
+def _serialize_json(value: CreateBillingPortalSessionRequest) -> dict:
     out: dict = {}
     out["returnUrl"] = value["return_url"]
     out["refreshUrl"] = value["refresh_url"]

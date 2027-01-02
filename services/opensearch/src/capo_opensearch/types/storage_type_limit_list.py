@@ -11,12 +11,12 @@ StorageTypeLimitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageTypeLimitList:
+def _deserialize_json(data: list) -> StorageTypeLimitList:
     import capo_opensearch.types.storage_type_limit
 
     out: StorageTypeLimitList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.storage_type_limit.deserialize_json(item))
+        out.append(capo_opensearch.types.storage_type_limit._deserialize_json(item))
     return out

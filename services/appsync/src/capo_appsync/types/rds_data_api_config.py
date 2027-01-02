@@ -22,7 +22,7 @@ class RdsDataApiConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDataApiConfig) -> dict:
+def _serialize_json(value: RdsDataApiConfig) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["secretArn"] = value["secret_arn"]

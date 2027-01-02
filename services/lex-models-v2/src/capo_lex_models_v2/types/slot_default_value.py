@@ -16,13 +16,13 @@ class SlotDefaultValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotDefaultValue) -> dict:
+def _serialize_json(value: SlotDefaultValue) -> dict:
     out: dict = {}
     out["defaultValue"] = value["default_value"]
     return out
 
 
-def deserialize_json(data: dict) -> SlotDefaultValue:
+def _deserialize_json(data: dict) -> SlotDefaultValue:
     out: SlotDefaultValue = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:
         out["default_value"] = data["defaultValue"]

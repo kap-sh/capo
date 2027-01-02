@@ -18,7 +18,7 @@ class UpdateVoiceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceProfileRequest) -> dict:
+def _serialize_json(value: UpdateVoiceProfileRequest) -> dict:
     out: dict = {}
     out["SpeakerSearchTaskId"] = value["speaker_search_task_id"]
     return out

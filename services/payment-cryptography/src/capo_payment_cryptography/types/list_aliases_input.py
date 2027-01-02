@@ -20,7 +20,7 @@ class ListAliasesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAliasesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAliasesInput) -> dict:
     out: dict = {}
     if "key_arn" in value:
         out["KeyArn"] = value["key_arn"]

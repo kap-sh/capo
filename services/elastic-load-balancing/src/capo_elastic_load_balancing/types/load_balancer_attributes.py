@@ -36,14 +36,14 @@ class LoadBalancerAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LoadBalancerAttributes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "cross_zone_load_balancing" in value:
         import capo_elastic_load_balancing.types.cross_zone_load_balancing
 
-        capo_elastic_load_balancing.types.cross_zone_load_balancing.serialize_query(
+        capo_elastic_load_balancing.types.cross_zone_load_balancing._serialize_query(
             value["cross_zone_load_balancing"],
             pairs,
             f"{key_prefix}CrossZoneLoadBalancing",
@@ -51,37 +51,37 @@ def serialize_query(
     if "access_log" in value:
         import capo_elastic_load_balancing.types.access_log
 
-        capo_elastic_load_balancing.types.access_log.serialize_query(
+        capo_elastic_load_balancing.types.access_log._serialize_query(
             value["access_log"], pairs, f"{key_prefix}AccessLog"
         )
     if "connection_draining" in value:
         import capo_elastic_load_balancing.types.connection_draining
 
-        capo_elastic_load_balancing.types.connection_draining.serialize_query(
+        capo_elastic_load_balancing.types.connection_draining._serialize_query(
             value["connection_draining"], pairs, f"{key_prefix}ConnectionDraining"
         )
     if "connection_settings" in value:
         import capo_elastic_load_balancing.types.connection_settings
 
-        capo_elastic_load_balancing.types.connection_settings.serialize_query(
+        capo_elastic_load_balancing.types.connection_settings._serialize_query(
             value["connection_settings"], pairs, f"{key_prefix}ConnectionSettings"
         )
     if "additional_attributes" in value:
         import capo_elastic_load_balancing.types.additional_attributes
 
-        capo_elastic_load_balancing.types.additional_attributes.serialize_query(
+        capo_elastic_load_balancing.types.additional_attributes._serialize_query(
             value["additional_attributes"], pairs, f"{key_prefix}AdditionalAttributes"
         )
 
 
-def deserialize_query(el: Element) -> LoadBalancerAttributes:
+def _deserialize_query(el: Element) -> LoadBalancerAttributes:
     out: LoadBalancerAttributes = {}  # type: ignore[typeddict-item]
     child_cross_zone_load_balancing = el.find("CrossZoneLoadBalancing")
     if child_cross_zone_load_balancing is not None:
         import capo_elastic_load_balancing.types.cross_zone_load_balancing
 
         out["cross_zone_load_balancing"] = (
-            capo_elastic_load_balancing.types.cross_zone_load_balancing.deserialize_query(
+            capo_elastic_load_balancing.types.cross_zone_load_balancing._deserialize_query(
                 child_cross_zone_load_balancing
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> LoadBalancerAttributes:
         import capo_elastic_load_balancing.types.access_log
 
         out["access_log"] = (
-            capo_elastic_load_balancing.types.access_log.deserialize_query(
+            capo_elastic_load_balancing.types.access_log._deserialize_query(
                 child_access_log
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> LoadBalancerAttributes:
         import capo_elastic_load_balancing.types.connection_draining
 
         out["connection_draining"] = (
-            capo_elastic_load_balancing.types.connection_draining.deserialize_query(
+            capo_elastic_load_balancing.types.connection_draining._deserialize_query(
                 child_connection_draining
             )
         )
@@ -108,7 +108,7 @@ def deserialize_query(el: Element) -> LoadBalancerAttributes:
         import capo_elastic_load_balancing.types.connection_settings
 
         out["connection_settings"] = (
-            capo_elastic_load_balancing.types.connection_settings.deserialize_query(
+            capo_elastic_load_balancing.types.connection_settings._deserialize_query(
                 child_connection_settings
             )
         )
@@ -117,7 +117,7 @@ def deserialize_query(el: Element) -> LoadBalancerAttributes:
         import capo_elastic_load_balancing.types.additional_attributes
 
         out["additional_attributes"] = (
-            capo_elastic_load_balancing.types.additional_attributes.deserialize_query(
+            capo_elastic_load_balancing.types.additional_attributes._deserialize_query(
                 child_additional_attributes
             )
         )

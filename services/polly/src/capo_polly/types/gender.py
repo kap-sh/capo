@@ -9,5 +9,5 @@ Gender: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Gender:
+def _deserialize_json(data: str) -> Gender:
     return cast(Gender, data)

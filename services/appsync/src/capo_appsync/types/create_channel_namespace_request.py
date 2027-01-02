@@ -30,19 +30,19 @@ class CreateChannelNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelNamespaceRequest) -> dict:
+def _serialize_json(value: CreateChannelNamespaceRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "subscribe_auth_modes" in value:
         import capo_appsync.types.auth_modes
 
-        out["subscribeAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
+        out["subscribeAuthModes"] = capo_appsync.types.auth_modes._serialize_json(
             value["subscribe_auth_modes"]
         )
     if "publish_auth_modes" in value:
         import capo_appsync.types.auth_modes
 
-        out["publishAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
+        out["publishAuthModes"] = capo_appsync.types.auth_modes._serialize_json(
             value["publish_auth_modes"]
         )
     if "code_handlers" in value:
@@ -50,11 +50,11 @@ def serialize_json(value: CreateChannelNamespaceRequest) -> dict:
     if "tags" in value:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appsync.types.tag_map._serialize_json(value["tags"])
     if "handler_configs" in value:
         import capo_appsync.types.handler_configs
 
-        out["handlerConfigs"] = capo_appsync.types.handler_configs.serialize_json(
+        out["handlerConfigs"] = capo_appsync.types.handler_configs._serialize_json(
             value["handler_configs"]
         )
     return out

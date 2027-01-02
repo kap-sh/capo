@@ -38,7 +38,7 @@ class APNSSandboxChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> APNSSandboxChannelResponse:
+def _deserialize_json(data: dict) -> APNSSandboxChannelResponse:
     out: APNSSandboxChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

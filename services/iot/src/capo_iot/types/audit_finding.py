@@ -49,7 +49,7 @@ class AuditFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditFinding:
+def _deserialize_json(data: dict) -> AuditFinding:
     out: AuditFinding = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -60,33 +60,33 @@ def deserialize_json(data: dict) -> AuditFinding:
     if data.get("taskStartTime") is not None:
         import capo_iot.types.timestamp
 
-        out["task_start_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["task_start_time"] = capo_iot.types.timestamp._deserialize_json(
             data["taskStartTime"]
         )
     if data.get("findingTime") is not None:
         import capo_iot.types.timestamp
 
-        out["finding_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["finding_time"] = capo_iot.types.timestamp._deserialize_json(
             data["findingTime"]
         )
     if data.get("severity") is not None:
         import capo_iot.types.audit_finding_severity
 
-        out["severity"] = capo_iot.types.audit_finding_severity.deserialize_json(
+        out["severity"] = capo_iot.types.audit_finding_severity._deserialize_json(
             data["severity"]
         )
     if data.get("nonCompliantResource") is not None:
         import capo_iot.types.non_compliant_resource
 
         out["non_compliant_resource"] = (
-            capo_iot.types.non_compliant_resource.deserialize_json(
+            capo_iot.types.non_compliant_resource._deserialize_json(
                 data["nonCompliantResource"]
             )
         )
     if data.get("relatedResources") is not None:
         import capo_iot.types.related_resources
 
-        out["related_resources"] = capo_iot.types.related_resources.deserialize_json(
+        out["related_resources"] = capo_iot.types.related_resources._deserialize_json(
             data["relatedResources"]
         )
     if data.get("reasonForNonCompliance") is not None:

@@ -30,7 +30,7 @@ class FixedUpfrontPricingTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FixedUpfrontPricingTerm:
+def _deserialize_json(data: dict) -> FixedUpfrontPricingTerm:
     out: FixedUpfrontPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> FixedUpfrontPricingTerm:
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.term_type
 
-        out["type"] = capo_marketplace_discovery.types.term_type.deserialize_json(
+        out["type"] = capo_marketplace_discovery.types.term_type._deserialize_json(
             data["type"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> FixedUpfrontPricingTerm:
     if data.get("grants") is not None:
         import capo_marketplace_discovery.types.grant_list
 
-        out["grants"] = capo_marketplace_discovery.types.grant_list.deserialize_json(
+        out["grants"] = capo_marketplace_discovery.types.grant_list._deserialize_json(
             data["grants"]
         )
     else:

@@ -25,7 +25,7 @@ class CreateDomainInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainInput) -> dict:
+def _serialize_json(value: CreateDomainInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "kms_key_arn" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: CreateDomainInput) -> dict:
         import capo_connecthealth.types.create_web_app_configuration
 
         out["webAppSetupConfiguration"] = (
-            capo_connecthealth.types.create_web_app_configuration.serialize_json(
+            capo_connecthealth.types.create_web_app_configuration._serialize_json(
                 value["web_app_setup_configuration"]
             )
         )
     if "tags" in value:
         import capo_connecthealth.types.tag_map
 
-        out["tags"] = capo_connecthealth.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_connecthealth.types.tag_map._serialize_json(value["tags"])
     return out

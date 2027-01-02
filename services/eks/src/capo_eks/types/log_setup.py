@@ -17,23 +17,23 @@ class LogSetup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSetup) -> dict:
+def _serialize_json(value: LogSetup) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_eks.types.log_types
 
-        out["types"] = capo_eks.types.log_types.serialize_json(value["types"])
+        out["types"] = capo_eks.types.log_types._serialize_json(value["types"])
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> LogSetup:
+def _deserialize_json(data: dict) -> LogSetup:
     out: LogSetup = {}  # type: ignore[typeddict-item]
     if data.get("types") is not None:
         import capo_eks.types.log_types
 
-        out["types"] = capo_eks.types.log_types.deserialize_json(data["types"])
+        out["types"] = capo_eks.types.log_types._deserialize_json(data["types"])
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
     return out

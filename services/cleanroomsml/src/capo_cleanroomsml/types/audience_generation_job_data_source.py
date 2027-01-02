@@ -26,12 +26,12 @@ class AudienceGenerationJobDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceGenerationJobDataSource) -> dict:
+def _serialize_json(value: AudienceGenerationJobDataSource) -> dict:
     out: dict = {}
     if "data_source" in value:
         import capo_cleanroomsml.types.s3_config_map
 
-        out["dataSource"] = capo_cleanroomsml.types.s3_config_map.serialize_json(
+        out["dataSource"] = capo_cleanroomsml.types.s3_config_map._serialize_json(
             value["data_source"]
         )
     out["roleArn"] = value["role_arn"]
@@ -39,7 +39,7 @@ def serialize_json(value: AudienceGenerationJobDataSource) -> dict:
         import capo_cleanroomsml.types.protected_query_sql_parameters
 
         out["sqlParameters"] = (
-            capo_cleanroomsml.types.protected_query_sql_parameters.serialize_json(
+            capo_cleanroomsml.types.protected_query_sql_parameters._serialize_json(
                 value["sql_parameters"]
             )
         )
@@ -47,19 +47,19 @@ def serialize_json(value: AudienceGenerationJobDataSource) -> dict:
         import capo_cleanroomsml.types.compute_configuration
 
         out["sqlComputeConfiguration"] = (
-            capo_cleanroomsml.types.compute_configuration.serialize_json(
+            capo_cleanroomsml.types.compute_configuration._serialize_json(
                 value["sql_compute_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudienceGenerationJobDataSource:
+def _deserialize_json(data: dict) -> AudienceGenerationJobDataSource:
     out: AudienceGenerationJobDataSource = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         import capo_cleanroomsml.types.s3_config_map
 
-        out["data_source"] = capo_cleanroomsml.types.s3_config_map.deserialize_json(
+        out["data_source"] = capo_cleanroomsml.types.s3_config_map._deserialize_json(
             data["dataSource"]
         )
     if data.get("roleArn") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AudienceGenerationJobDataSource:
         import capo_cleanroomsml.types.protected_query_sql_parameters
 
         out["sql_parameters"] = (
-            capo_cleanroomsml.types.protected_query_sql_parameters.deserialize_json(
+            capo_cleanroomsml.types.protected_query_sql_parameters._deserialize_json(
                 data["sqlParameters"]
             )
         )
@@ -78,14 +78,14 @@ def deserialize_json(data: dict) -> AudienceGenerationJobDataSource:
         import capo_cleanroomsml.types.compute_configuration
 
         out["sql_compute_configuration"] = (
-            capo_cleanroomsml.types.compute_configuration.deserialize_json(
+            capo_cleanroomsml.types.compute_configuration._deserialize_json(
                 data["sqlComputeConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AudienceGenerationJobDataSource) -> dict[str, Any]:
+def _redact_sensitive(value: AudienceGenerationJobDataSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_parameters" in value:
         out["sql_parameters"] = "*** Sensitive Data Redacted ***"

@@ -14,14 +14,14 @@ class DeleteProtectionGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteProtectionGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteProtectionGroupRequest) -> dict:
+def _serialize_cbor(value: DeleteProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
     return out

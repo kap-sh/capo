@@ -35,7 +35,7 @@ class UpdateAnomalyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAnomalyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAnomalyRequest) -> dict:
     out: dict = {}
     if "anomaly_id" in value:
         out["anomalyId"] = value["anomaly_id"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateAnomalyRequest) -> dict:
         import capo_cloudwatch_logs.types.suppression_type
 
         out["suppressionType"] = (
-            capo_cloudwatch_logs.types.suppression_type.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.suppression_type._serialize_aws_json_1_1(
                 value["suppression_type"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateAnomalyRequest) -> dict:
         import capo_cloudwatch_logs.types.suppression_period
 
         out["suppressionPeriod"] = (
-            capo_cloudwatch_logs.types.suppression_period.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.suppression_period._serialize_aws_json_1_1(
                 value["suppression_period"]
             )
         )

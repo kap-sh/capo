@@ -16,7 +16,7 @@ class UpdateAppImageConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateAppImageConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateAppImageConfigResponse:
     out: UpdateAppImageConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppImageConfigArn") is not None:
         out["app_image_config_arn"] = data["AppImageConfigArn"]

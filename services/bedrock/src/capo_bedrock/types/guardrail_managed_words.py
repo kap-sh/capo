@@ -27,12 +27,12 @@ class GuardrailManagedWords(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailManagedWords:
+def _deserialize_json(data: dict) -> GuardrailManagedWords:
     out: GuardrailManagedWords = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock.types.guardrail_managed_words_type
 
-        out["type"] = capo_bedrock.types.guardrail_managed_words_type.deserialize_json(
+        out["type"] = capo_bedrock.types.guardrail_managed_words_type._deserialize_json(
             data["type"]
         )
     else:
@@ -45,14 +45,16 @@ def deserialize_json(data: dict) -> GuardrailManagedWords:
     if data.get("inputAction") is not None:
         import capo_bedrock.types.guardrail_word_action
 
-        out["input_action"] = capo_bedrock.types.guardrail_word_action.deserialize_json(
-            data["inputAction"]
+        out["input_action"] = (
+            capo_bedrock.types.guardrail_word_action._deserialize_json(
+                data["inputAction"]
+            )
         )
     if data.get("outputAction") is not None:
         import capo_bedrock.types.guardrail_word_action
 
         out["output_action"] = (
-            capo_bedrock.types.guardrail_word_action.deserialize_json(
+            capo_bedrock.types.guardrail_word_action._deserialize_json(
                 data["outputAction"]
             )
         )
@@ -63,7 +65,7 @@ def deserialize_json(data: dict) -> GuardrailManagedWords:
     return out
 
 
-def redact_sensitive(value: GuardrailManagedWords) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailManagedWords) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_action" in value:
         out["input_action"] = "*** Sensitive Data Redacted ***"

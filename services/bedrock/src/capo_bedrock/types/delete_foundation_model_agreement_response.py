@@ -8,6 +8,6 @@ class DeleteFoundationModelAgreementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteFoundationModelAgreementResponse:
+def _deserialize_json(data: dict) -> DeleteFoundationModelAgreementResponse:
     out: DeleteFoundationModelAgreementResponse = {}  # type: ignore[typeddict-item]
     return out

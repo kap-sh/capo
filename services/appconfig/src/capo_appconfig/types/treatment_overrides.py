@@ -19,7 +19,7 @@ TreatmentOverrides: TypeAlias = TreatmentOverridesInlineMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreatmentOverrides) -> dict:
+def _serialize_json(value: TreatmentOverrides) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TreatmentOverrides: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: TreatmentOverrides) -> dict:
         import capo_appconfig.types.treatment_override_map
 
         return {
-            "Inline": capo_appconfig.types.treatment_override_map.serialize_json(
+            "Inline": capo_appconfig.types.treatment_override_map._serialize_json(
                 value["Inline"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: TreatmentOverrides) -> dict:
         raise SerializationError("TreatmentOverrides: no variant present")
 
 
-def deserialize_json(data: dict) -> TreatmentOverrides:
+def _deserialize_json(data: dict) -> TreatmentOverrides:
     if data.get("Inline") is not None:
         import capo_appconfig.types.treatment_override_map
 
         return {
-            "Inline": capo_appconfig.types.treatment_override_map.deserialize_json(
+            "Inline": capo_appconfig.types.treatment_override_map._deserialize_json(
                 data["Inline"]
             )
         }

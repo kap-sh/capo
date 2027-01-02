@@ -26,13 +26,13 @@ class ConfigExportDeliveryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigExportDeliveryInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigExportDeliveryInfo:
     out: ConfigExportDeliveryInfo = {}  # type: ignore[typeddict-item]
     if data.get("lastStatus") is not None:
         import capo_config_service.types.delivery_status
 
         out["last_status"] = (
-            capo_config_service.types.delivery_status.deserialize_aws_json_1_1(
+            capo_config_service.types.delivery_status._deserialize_aws_json_1_1(
                 data["lastStatus"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigExportDeliveryInfo:
         import capo_config_service.types.date
 
         out["last_attempt_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["lastAttemptTime"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigExportDeliveryInfo:
         import capo_config_service.types.date
 
         out["last_successful_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["lastSuccessfulTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigExportDeliveryInfo:
         import capo_config_service.types.date
 
         out["next_delivery_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["nextDeliveryTime"]
             )
         )

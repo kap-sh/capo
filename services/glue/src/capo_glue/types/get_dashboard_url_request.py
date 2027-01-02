@@ -22,12 +22,12 @@ class GetDashboardUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDashboardUrlRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDashboardUrlRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_glue.types.glue_resource_type
 
-    out["ResourceType"] = capo_glue.types.glue_resource_type.serialize_aws_json_1_1(
+    out["ResourceType"] = capo_glue.types.glue_resource_type._serialize_aws_json_1_1(
         value["resource_type"]
     )
     if "request_origin" in value:

@@ -10,9 +10,9 @@ FunctionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FunctionType) -> str:
+def _serialize_aws_json_1_1(value: FunctionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FunctionType:
+def _deserialize_aws_json_1_1(data: str) -> FunctionType:
     return cast(FunctionType, data)

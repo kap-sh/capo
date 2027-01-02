@@ -11,20 +11,20 @@ Route53ResourceRecordSetList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Route53ResourceRecordSetList) -> list:
+def _serialize_aws_json_1_0(value: Route53ResourceRecordSetList) -> list:
     import capo_arc_region_switch.types.route53_resource_record_set
 
     out: list = []
     for item in value:
         out.append(
-            capo_arc_region_switch.types.route53_resource_record_set.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.route53_resource_record_set._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> Route53ResourceRecordSetList:
+def _deserialize_aws_json_1_0(data: list) -> Route53ResourceRecordSetList:
     import capo_arc_region_switch.types.route53_resource_record_set
 
     out: Route53ResourceRecordSetList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> Route53ResourceRecordSetList:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.route53_resource_record_set.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.route53_resource_record_set._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> Route53ResourceRecordSetList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Route53ResourceRecordSetList) -> list:
+def _serialize_cbor(value: Route53ResourceRecordSetList) -> list:
     import capo_arc_region_switch.types.route53_resource_record_set
 
     out: list = []
     for item in value:
         out.append(
-            capo_arc_region_switch.types.route53_resource_record_set.serialize_cbor(
+            capo_arc_region_switch.types.route53_resource_record_set._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> Route53ResourceRecordSetList:
+def _deserialize_cbor(data: list) -> Route53ResourceRecordSetList:
     import capo_arc_region_switch.types.route53_resource_record_set
 
     out: Route53ResourceRecordSetList = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> Route53ResourceRecordSetList:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.route53_resource_record_set.deserialize_cbor(
+            capo_arc_region_switch.types.route53_resource_record_set._deserialize_cbor(
                 item
             )
         )

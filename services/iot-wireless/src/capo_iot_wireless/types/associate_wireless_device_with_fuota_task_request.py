@@ -15,7 +15,7 @@ class AssociateWirelessDeviceWithFuotaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessDeviceWithFuotaTaskRequest) -> dict:
+def _serialize_json(value: AssociateWirelessDeviceWithFuotaTaskRequest) -> dict:
     out: dict = {}
     out["WirelessDeviceId"] = value["wireless_device_id"]
     return out

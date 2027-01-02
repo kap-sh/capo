@@ -14,7 +14,7 @@ class DataSetNumericFilterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetNumericFilterValue) -> dict:
+def _serialize_json(value: DataSetNumericFilterValue) -> dict:
     out: dict = {}
     if "static_value" in value:
         out["StaticValue"] = (
@@ -29,14 +29,14 @@ def serialize_json(value: DataSetNumericFilterValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataSetNumericFilterValue:
+def _deserialize_json(data: dict) -> DataSetNumericFilterValue:
     out: DataSetNumericFilterValue = {}  # type: ignore[typeddict-item]
     if data.get("StaticValue") is not None:
         out["static_value"] = float(data["StaticValue"])
     return out
 
 
-def redact_sensitive(value: DataSetNumericFilterValue) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetNumericFilterValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static_value" in value:
         out["static_value"] = "*** Sensitive Data Redacted ***"

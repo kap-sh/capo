@@ -19,20 +19,20 @@ class QuotaSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaSettings) -> dict:
+def _serialize_json(value: QuotaSettings) -> dict:
     out: dict = {}
     out["limit"] = value.get("limit", 0)
     out["offset"] = value.get("offset", 0)
     if "period" in value:
         import capo_api_gateway.types.quota_period_type
 
-        out["period"] = capo_api_gateway.types.quota_period_type.serialize_json(
+        out["period"] = capo_api_gateway.types.quota_period_type._serialize_json(
             value["period"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> QuotaSettings:
+def _deserialize_json(data: dict) -> QuotaSettings:
     out: QuotaSettings = {}  # type: ignore[typeddict-item]
     if data.get("limit") is not None:
         out["limit"] = data["limit"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> QuotaSettings:
     if data.get("period") is not None:
         import capo_api_gateway.types.quota_period_type
 
-        out["period"] = capo_api_gateway.types.quota_period_type.deserialize_json(
+        out["period"] = capo_api_gateway.types.quota_period_type._deserialize_json(
             data["period"]
         )
     return out

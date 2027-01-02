@@ -20,18 +20,20 @@ class UserPendingChanges(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserPendingChanges:
+def _deserialize_json(data: dict) -> UserPendingChanges:
     out: UserPendingChanges = {}  # type: ignore[typeddict-item]
     if data.get("consoleAccess") is not None:
         out["console_access"] = data["consoleAccess"]
     if data.get("groups") is not None:
         import capo_mq.types.__list_of__string
 
-        out["groups"] = capo_mq.types.__list_of__string.deserialize_json(data["groups"])
+        out["groups"] = capo_mq.types.__list_of__string._deserialize_json(
+            data["groups"]
+        )
     if data.get("pendingChange") is not None:
         import capo_mq.types.change_type
 
-        out["pending_change"] = capo_mq.types.change_type.deserialize_json(
+        out["pending_change"] = capo_mq.types.change_type._deserialize_json(
             data["pendingChange"]
         )
     return out

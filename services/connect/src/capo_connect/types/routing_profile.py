@@ -73,7 +73,7 @@ class RoutingProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingProfile:
+def _deserialize_json(data: dict) -> RoutingProfile:
     out: RoutingProfile = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> RoutingProfile:
         import capo_connect.types.media_concurrencies
 
         out["media_concurrencies"] = (
-            capo_connect.types.media_concurrencies.deserialize_json(
+            capo_connect.types.media_concurrencies._deserialize_json(
                 data["MediaConcurrencies"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> RoutingProfile:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("NumberOfAssociatedQueues") is not None:
         out["number_of_associated_queues"] = data["NumberOfAssociatedQueues"]
     if data.get("NumberOfAssociatedManualAssignmentQueues") is not None:
@@ -111,14 +111,14 @@ def deserialize_json(data: dict) -> RoutingProfile:
         import capo_connect.types.agent_availability_timer
 
         out["agent_availability_timer"] = (
-            capo_connect.types.agent_availability_timer.deserialize_json(
+            capo_connect.types.agent_availability_timer._deserialize_json(
                 data["AgentAvailabilityTimer"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> RoutingProfile:
         import capo_connect.types.associated_queue_id_list
 
         out["associated_queue_ids"] = (
-            capo_connect.types.associated_queue_id_list.deserialize_json(
+            capo_connect.types.associated_queue_id_list._deserialize_json(
                 data["AssociatedQueueIds"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> RoutingProfile:
         import capo_connect.types.associated_queue_id_list
 
         out["associated_manual_assignment_queue_ids"] = (
-            capo_connect.types.associated_queue_id_list.deserialize_json(
+            capo_connect.types.associated_queue_id_list._deserialize_json(
                 data["AssociatedManualAssignmentQueueIds"]
             )
         )

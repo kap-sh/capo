@@ -19,12 +19,12 @@ class RefreshTokenRotationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshTokenRotationType) -> dict:
+def _serialize_aws_json_1_1(value: RefreshTokenRotationType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.feature_type
 
     out["Feature"] = (
-        capo_cognito_identity_provider.types.feature_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.feature_type._serialize_aws_json_1_1(
             value["feature"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: RefreshTokenRotationType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RefreshTokenRotationType:
+def _deserialize_aws_json_1_1(data: dict) -> RefreshTokenRotationType:
     out: RefreshTokenRotationType = {}  # type: ignore[typeddict-item]
     if data.get("Feature") is not None:
         import capo_cognito_identity_provider.types.feature_type
 
         out["feature"] = (
-            capo_cognito_identity_provider.types.feature_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.feature_type._deserialize_aws_json_1_1(
                 data["Feature"]
             )
         )

@@ -28,7 +28,7 @@ class GeoLocation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GeoLocation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GeoLocation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "continent_code" in value:
         SubElement(el, "ContinentCode").text = str(value["continent_code"])
@@ -38,7 +38,7 @@ def serialize_xml(value: GeoLocation, parent: Element, tag: str) -> None:
         SubElement(el, "SubdivisionCode").text = str(value["subdivision_code"])
 
 
-def deserialize_xml(el: Element) -> GeoLocation:
+def _deserialize_xml(el: Element) -> GeoLocation:
     out: GeoLocation = {}  # type: ignore[typeddict-item]
     child_continent_code = el.find("ContinentCode")
     if child_continent_code is not None:

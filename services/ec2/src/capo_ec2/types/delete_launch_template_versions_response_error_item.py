@@ -24,7 +24,9 @@ class DeleteLaunchTemplateVersionsResponseErrorItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResponseErrorItem:
+def _deserialize_ec2_query(
+    el: Element,
+) -> DeleteLaunchTemplateVersionsResponseErrorItem:
     out: DeleteLaunchTemplateVersionsResponseErrorItem = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("launchTemplateId")
     if child_launch_template_id is not None:
@@ -39,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResponseEr
     if child_response_error is not None:
         import capo_ec2.types.response_error
 
-        out["response_error"] = capo_ec2.types.response_error.deserialize_ec2_query(
+        out["response_error"] = capo_ec2.types.response_error._deserialize_ec2_query(
             child_response_error
         )
     return out

@@ -9,10 +9,10 @@ CustomerAccountTagList: TypeAlias = list["capo_partnercentral_selling.types.tag.
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountTagList) -> list:
+def _serialize_aws_json_1_0(value: CustomerAccountTagList) -> list:
     import capo_partnercentral_selling.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_partnercentral_selling.types.tag.serialize_aws_json_1_0(item))
+        out.append(capo_partnercentral_selling.types.tag._serialize_aws_json_1_0(item))
     return out

@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ReplicationBackfillInvalidStatusException":
-            raise capo_ecr.errors.replication_backfill_invalid_status_exception.ReplicationBackfillInvalidStatusException.from_aws_json_1_1(
+            raise capo_ecr.errors.replication_backfill_invalid_status_exception.ReplicationBackfillInvalidStatusException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ReplicationBackfillNotFoundException":
-            raise capo_ecr.errors.replication_backfill_not_found_exception.ReplicationBackfillNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.replication_backfill_not_found_exception.ReplicationBackfillNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ecr.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ecr.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.stop_replication_backfill_response.StopReplicationBackfillResponse:
-    out: capo_ecr.types.stop_replication_backfill_response.StopReplicationBackfillResponse = capo_ecr.types.stop_replication_backfill_response.deserialize_aws_json_1_1(
+    out: capo_ecr.types.stop_replication_backfill_response.StopReplicationBackfillResponse = capo_ecr.types.stop_replication_backfill_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -71,7 +71,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.stop_replication_backfill_response.StopReplicationBackfillResponse:
-    out: capo_ecr.types.stop_replication_backfill_response.StopReplicationBackfillResponse = capo_ecr.types.stop_replication_backfill_response.deserialize_aws_json_1_1(
+    out: capo_ecr.types.stop_replication_backfill_response.StopReplicationBackfillResponse = capo_ecr.types.stop_replication_backfill_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,9 @@ def build_request(
         "AmazonEC2ContainerRegistry_V20150921.StopReplicationBackfill"
     )
     body: bytes | None = json.dumps(
-        capo_ecr.types.stop_replication_backfill_request.serialize_aws_json_1_1(input_),
+        capo_ecr.types.stop_replication_backfill_request._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

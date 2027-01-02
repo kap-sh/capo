@@ -17,6 +17,6 @@ class GetReadSetMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReadSetMetadataRequest) -> dict:
+def _serialize_json(value: GetReadSetMetadataRequest) -> dict:
     out: dict = {}
     return out

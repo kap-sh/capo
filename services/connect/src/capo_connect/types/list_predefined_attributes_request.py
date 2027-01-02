@@ -20,6 +20,6 @@ class ListPredefinedAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPredefinedAttributesRequest) -> dict:
+def _serialize_json(value: ListPredefinedAttributesRequest) -> dict:
     out: dict = {}
     return out

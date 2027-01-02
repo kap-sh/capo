@@ -26,7 +26,7 @@ class AwsS3ObjectDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3ObjectDetails) -> dict:
+def _serialize_json(value: AwsS3ObjectDetails) -> dict:
     out: dict = {}
     if "last_modified" in value:
         out["LastModified"] = value["last_modified"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsS3ObjectDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3ObjectDetails:
+def _deserialize_json(data: dict) -> AwsS3ObjectDetails:
     out: AwsS3ObjectDetails = {}  # type: ignore[typeddict-item]
     if data.get("LastModified") is not None:
         out["last_modified"] = data["LastModified"]

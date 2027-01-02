@@ -22,7 +22,7 @@ class CreateUserJourneyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserJourneyRequest) -> dict:
+def _serialize_json(value: CreateUserJourneyRequest) -> dict:
     out: dict = {}
     out["systemArn"] = value["system_arn"]
     out["name"] = value["name"]

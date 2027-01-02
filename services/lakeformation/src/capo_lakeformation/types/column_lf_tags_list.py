@@ -9,12 +9,12 @@ ColumnLFTagsList: TypeAlias = list["capo_lakeformation.types.column_lf_tag.Colum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ColumnLFTagsList:
+def _deserialize_json(data: list) -> ColumnLFTagsList:
     import capo_lakeformation.types.column_lf_tag
 
     out: ColumnLFTagsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.column_lf_tag.deserialize_json(item))
+        out.append(capo_lakeformation.types.column_lf_tag._deserialize_json(item))
     return out

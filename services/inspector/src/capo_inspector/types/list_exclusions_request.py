@@ -20,7 +20,7 @@ class ListExclusionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListExclusionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListExclusionsRequest) -> dict:
     out: dict = {}
     out["assessmentRunArn"] = value["assessment_run_arn"]
     if "next_token" in value:

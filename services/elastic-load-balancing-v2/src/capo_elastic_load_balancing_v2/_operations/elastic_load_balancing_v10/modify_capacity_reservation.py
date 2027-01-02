@@ -47,35 +47,35 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CapacityDecreaseRequestLimitExceeded":
-            raise capo_elastic_load_balancing_v2.errors.capacity_decrease_requests_limit_exceeded_exception.CapacityDecreaseRequestsLimitExceededException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.capacity_decrease_requests_limit_exceeded_exception.CapacityDecreaseRequestsLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "CapacityReservationPending":
-            raise capo_elastic_load_balancing_v2.errors.capacity_reservation_pending_exception.CapacityReservationPendingException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.capacity_reservation_pending_exception.CapacityReservationPendingException._from_query(
                 error_el, message, response=response
             )
         case "CapacityUnitsLimitExceeded":
-            raise capo_elastic_load_balancing_v2.errors.capacity_units_limit_exceeded_exception.CapacityUnitsLimitExceededException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.capacity_units_limit_exceeded_exception.CapacityUnitsLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "InsufficientCapacity":
-            raise capo_elastic_load_balancing_v2.errors.insufficient_capacity_exception.InsufficientCapacityException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.insufficient_capacity_exception.InsufficientCapacityException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "OperationNotPermitted":
-            raise capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception.OperationNotPermittedException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception.OperationNotPermittedException._from_query(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_elastic_load_balancing_v2.errors.prior_request_not_complete_exception.PriorRequestNotCompleteException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.prior_request_not_complete_exception.PriorRequestNotCompleteException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -87,7 +87,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.ModifyCapacityReservationOutput:
     root = fromstring(response.read())
     result = root.find("ModifyCapacityReservationResult")
-    out: capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.ModifyCapacityReservationOutput = capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.ModifyCapacityReservationOutput = capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -98,7 +98,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.ModifyCapacityReservationOutput:
     root = fromstring(await response.aread())
     result = root.find("ModifyCapacityReservationResult")
-    out: capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.ModifyCapacityReservationOutput = capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output.ModifyCapacityReservationOutput = capo_elastic_load_balancing_v2.types.modify_capacity_reservation_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -152,7 +152,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyCapacityReservation"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.modify_capacity_reservation_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.modify_capacity_reservation_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

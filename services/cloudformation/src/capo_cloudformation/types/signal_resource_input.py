@@ -29,7 +29,7 @@ class SignalResourceInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SignalResourceInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,6 +44,6 @@ def serialize_query(
     if "status" in value:
         import capo_cloudformation.types.resource_signal_status
 
-        capo_cloudformation.types.resource_signal_status.serialize_query(
+        capo_cloudformation.types.resource_signal_status._serialize_query(
             value["status"], pairs, f"{key_prefix}Status"
         )

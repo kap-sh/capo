@@ -14,13 +14,13 @@ class ProvisionalConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionalConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ProvisionalConfiguration) -> dict:
     out: dict = {}
     out["MaxTimeToLiveInMinutes"] = value["max_time_to_live_in_minutes"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProvisionalConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisionalConfiguration:
     out: ProvisionalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxTimeToLiveInMinutes") is not None:
         out["max_time_to_live_in_minutes"] = data["MaxTimeToLiveInMinutes"]

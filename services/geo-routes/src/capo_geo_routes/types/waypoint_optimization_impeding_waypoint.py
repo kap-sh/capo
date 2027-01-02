@@ -20,13 +20,13 @@ class WaypointOptimizationImpedingWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaypointOptimizationImpedingWaypoint:
+def _deserialize_json(data: dict) -> WaypointOptimizationImpedingWaypoint:
     out: WaypointOptimizationImpedingWaypoint = {}  # type: ignore[typeddict-item]
     if data.get("FailedConstraints") is not None:
         import capo_geo_routes.types.waypoint_optimization_failed_constraint_list
 
         out["failed_constraints"] = (
-            capo_geo_routes.types.waypoint_optimization_failed_constraint_list.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_failed_constraint_list._deserialize_json(
                 data["FailedConstraints"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> WaypointOptimizationImpedingWaypoint:
     if data.get("Position") is not None:
         import capo_geo_routes.types.position
 
-        out["position"] = capo_geo_routes.types.position.deserialize_json(
+        out["position"] = capo_geo_routes.types.position._deserialize_json(
             data["Position"]
         )
     else:
@@ -47,13 +47,13 @@ def deserialize_json(data: dict) -> WaypointOptimizationImpedingWaypoint:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationImpedingWaypoint) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationImpedingWaypoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "failed_constraints" in value:
         import capo_geo_routes.types.waypoint_optimization_failed_constraint_list
 
         out["failed_constraints"] = (
-            capo_geo_routes.types.waypoint_optimization_failed_constraint_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_failed_constraint_list._redact_sensitive(
                 value["failed_constraints"]
             )
         )

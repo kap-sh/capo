@@ -205,7 +205,7 @@ class AsyncEMRcontainersClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -276,7 +276,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJobRun")
         )
         input_: capo_emr_containers.types.cancel_job_run_request.CancelJobRunRequest = {
@@ -341,12 +341,12 @@ class AsyncEMRcontainersClient:
             import capo_emr_containers.types.create_job_template_request
 
             return (
-                capo_emr_containers.types.create_job_template_request.redact_sensitive(
+                capo_emr_containers.types.create_job_template_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateJobTemplate", redact_input=_redact_input),
         )
@@ -434,11 +434,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.create_managed_endpoint_request
 
-            return capo_emr_containers.types.create_managed_endpoint_request.redact_sensitive(
+            return capo_emr_containers.types.create_managed_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateManagedEndpoint", redact_input=_redact_input),
         )
@@ -513,7 +513,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfiguration")
         )
         input_: capo_emr_containers.types.create_security_configuration_request.CreateSecurityConfigurationRequest = {
@@ -588,7 +588,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualCluster")
         )
         input_: capo_emr_containers.types.create_virtual_cluster_request.CreateVirtualClusterRequest = {
@@ -647,7 +647,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJobTemplate")
         )
         input_: capo_emr_containers.types.delete_job_template_request.DeleteJobTemplateRequest = {
@@ -696,7 +696,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteManagedEndpoint")
         )
         input_: capo_emr_containers.types.delete_managed_endpoint_request.DeleteManagedEndpointRequest = {
@@ -744,7 +744,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfiguration")
         )
         input_: capo_emr_containers.types.delete_security_configuration_request.DeleteSecurityConfigurationRequest = {
@@ -791,7 +791,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualCluster")
         )
         input_: capo_emr_containers.types.delete_virtual_cluster_request.DeleteVirtualClusterRequest = {
@@ -846,11 +846,13 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.describe_job_run_response
 
-            return capo_emr_containers.types.describe_job_run_response.redact_sensitive(
-                output
+            return (
+                capo_emr_containers.types.describe_job_run_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeJobRun", redact_output=_redact_output),
         )
@@ -905,11 +907,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.describe_job_template_response
 
-            return capo_emr_containers.types.describe_job_template_response.redact_sensitive(
+            return capo_emr_containers.types.describe_job_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeJobTemplate", redact_output=_redact_output),
         )
@@ -965,11 +967,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.describe_managed_endpoint_response
 
-            return capo_emr_containers.types.describe_managed_endpoint_response.redact_sensitive(
+            return capo_emr_containers.types.describe_managed_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeManagedEndpoint", redact_output=_redact_output),
         )
@@ -1019,7 +1021,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityConfiguration")
         )
         input_: capo_emr_containers.types.describe_security_configuration_request.DescribeSecurityConfigurationRequest = {
@@ -1067,7 +1069,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualCluster")
         )
         input_: capo_emr_containers.types.describe_virtual_cluster_request.DescribeVirtualClusterRequest = {
@@ -1139,11 +1141,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.get_managed_endpoint_session_credentials_response
 
-            return capo_emr_containers.types.get_managed_endpoint_session_credentials_response.redact_sensitive(
+            return capo_emr_containers.types.get_managed_endpoint_session_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetManagedEndpointSessionCredentials", redact_output=_redact_output
@@ -1226,11 +1228,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.list_job_runs_response
 
-            return capo_emr_containers.types.list_job_runs_response.redact_sensitive(
+            return capo_emr_containers.types.list_job_runs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListJobRuns", redact_output=_redact_output),
         )
@@ -1344,12 +1346,12 @@ class AsyncEMRcontainersClient:
             import capo_emr_containers.types.list_job_templates_response
 
             return (
-                capo_emr_containers.types.list_job_templates_response.redact_sensitive(
+                capo_emr_containers.types.list_job_templates_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListJobTemplates", redact_output=_redact_output),
         )
@@ -1454,11 +1456,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.list_managed_endpoints_response
 
-            return capo_emr_containers.types.list_managed_endpoints_response.redact_sensitive(
+            return capo_emr_containers.types.list_managed_endpoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListManagedEndpoints", redact_output=_redact_output),
         )
@@ -1564,7 +1566,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityConfigurations")
         )
         input_: capo_emr_containers.types.list_security_configurations_request.ListSecurityConfigurationsRequest = {}
@@ -1646,7 +1648,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_emr_containers.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1717,7 +1719,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualClusters")
         )
         input_: capo_emr_containers.types.list_virtual_clusters_request.ListVirtualClustersRequest = {}
@@ -1864,11 +1866,11 @@ class AsyncEMRcontainersClient:
         ) -> dict[str, Any]:
             import capo_emr_containers.types.start_job_run_request
 
-            return capo_emr_containers.types.start_job_run_request.redact_sensitive(
+            return capo_emr_containers.types.start_job_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartJobRun", redact_input=_redact_input),
         )
@@ -1940,7 +1942,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_emr_containers.types.tag_resource_request.TagResourceRequest = {
@@ -1991,7 +1993,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_emr_containers.types.untag_resource_request.UntagResourceRequest = {
@@ -2048,7 +2050,7 @@ class AsyncEMRcontainersClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVirtualCluster")
         )
         input_: capo_emr_containers.types.update_virtual_cluster_request.UpdateVirtualClusterRequest = {

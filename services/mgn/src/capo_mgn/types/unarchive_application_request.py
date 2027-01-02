@@ -17,7 +17,7 @@ class UnarchiveApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnarchiveApplicationRequest) -> dict:
+def _serialize_json(value: UnarchiveApplicationRequest) -> dict:
     out: dict = {}
     out["applicationID"] = value["application_id"]
     if "account_id" in value:

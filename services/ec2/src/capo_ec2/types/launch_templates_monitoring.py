@@ -21,7 +21,7 @@ class LaunchTemplatesMonitoring(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplatesMonitoring:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplatesMonitoring:
     out: LaunchTemplatesMonitoring = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")
     if child_enabled is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplatesMonitoring:
         import capo_ec2.types.metric_category_id_list
 
         out["metric_category_ids"] = (
-            capo_ec2.types.metric_category_id_list.deserialize_ec2_query(
+            capo_ec2.types.metric_category_id_list._deserialize_ec2_query(
                 child_metric_category_ids
             )
         )

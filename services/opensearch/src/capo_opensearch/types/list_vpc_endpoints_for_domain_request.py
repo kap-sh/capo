@@ -17,6 +17,6 @@ class ListVpcEndpointsForDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVpcEndpointsForDomainRequest) -> dict:
+def _serialize_json(value: ListVpcEndpointsForDomainRequest) -> dict:
     out: dict = {}
     return out

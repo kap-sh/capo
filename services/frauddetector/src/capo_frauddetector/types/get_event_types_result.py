@@ -17,13 +17,13 @@ class GetEventTypesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEventTypesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetEventTypesResult:
     out: GetEventTypesResult = {}  # type: ignore[typeddict-item]
     if data.get("eventTypes") is not None:
         import capo_frauddetector.types.event_type_list
 
         out["event_types"] = (
-            capo_frauddetector.types.event_type_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.event_type_list._deserialize_aws_json_1_1(
                 data["eventTypes"]
             )
         )
@@ -32,12 +32,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventTypesResult:
     return out
 
 
-def redact_sensitive(value: GetEventTypesResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetEventTypesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_types" in value:
         import capo_frauddetector.types.event_type_list
 
-        out["event_types"] = capo_frauddetector.types.event_type_list.redact_sensitive(
+        out["event_types"] = capo_frauddetector.types.event_type_list._redact_sensitive(
             value["event_types"]
         )
     return out

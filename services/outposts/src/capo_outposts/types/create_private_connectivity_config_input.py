@@ -17,11 +17,13 @@ class CreatePrivateConnectivityConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivateConnectivityConfigInput) -> dict:
+def _serialize_json(value: CreatePrivateConnectivityConfigInput) -> dict:
     out: dict = {}
     import capo_outposts.types.vpc_information_list
 
-    out["VpcInformationList"] = capo_outposts.types.vpc_information_list.serialize_json(
-        value["vpc_information_list"]
+    out["VpcInformationList"] = (
+        capo_outposts.types.vpc_information_list._serialize_json(
+            value["vpc_information_list"]
+        )
     )
     return out

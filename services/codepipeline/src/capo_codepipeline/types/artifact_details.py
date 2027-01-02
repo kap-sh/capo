@@ -17,14 +17,14 @@ class ArtifactDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactDetails) -> dict:
+def _serialize_aws_json_1_1(value: ArtifactDetails) -> dict:
     out: dict = {}
     out["minimumCount"] = value.get("minimum_count", 0)
     out["maximumCount"] = value.get("maximum_count", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ArtifactDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactDetails:
     out: ArtifactDetails = {}  # type: ignore[typeddict-item]
     if data.get("minimumCount") is not None:
         out["minimum_count"] = data["minimumCount"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArtifactDetails) -> dict:
+def _serialize_cbor(value: ArtifactDetails) -> dict:
     out: dict = {}
     out["minimumCount"] = value.get("minimum_count", 0)
     out["maximumCount"] = value.get("maximum_count", 0)
     return out
 
 
-def deserialize_cbor(data: dict) -> ArtifactDetails:
+def _deserialize_cbor(data: dict) -> ArtifactDetails:
     out: ArtifactDetails = {}  # type: ignore[typeddict-item]
     if data.get("minimumCount") is not None:
         out["minimum_count"] = data["minimumCount"]

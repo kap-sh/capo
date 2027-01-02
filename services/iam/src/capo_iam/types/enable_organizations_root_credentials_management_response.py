@@ -21,7 +21,7 @@ class EnableOrganizationsRootCredentialsManagementResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> EnableOrganizationsRootCredentialsManagementResponse:
     out: EnableOrganizationsRootCredentialsManagementResponse = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_query(
     if child_enabled_features is not None:
         import capo_iam.types.features_list_type
 
-        out["enabled_features"] = capo_iam.types.features_list_type.deserialize_query(
+        out["enabled_features"] = capo_iam.types.features_list_type._deserialize_query(
             child_enabled_features
         )
     return out

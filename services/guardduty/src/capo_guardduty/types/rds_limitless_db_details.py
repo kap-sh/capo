@@ -27,7 +27,7 @@ class RdsLimitlessDbDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RdsLimitlessDbDetails:
+def _deserialize_json(data: dict) -> RdsLimitlessDbDetails:
     out: RdsLimitlessDbDetails = {}  # type: ignore[typeddict-item]
     if data.get("dbShardGroupIdentifier") is not None:
         out["db_shard_group_identifier"] = data["dbShardGroupIdentifier"]
@@ -44,5 +44,5 @@ def deserialize_json(data: dict) -> RdsLimitlessDbDetails:
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     return out

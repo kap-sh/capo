@@ -11,7 +11,7 @@ class MessageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageConfiguration) -> dict:
+def _serialize_json(value: MessageConfiguration) -> dict:
     out: dict = {}
     if "generate_filler_message" in value:
         out["generateFillerMessage"] = value["generate_filler_message"]
@@ -20,7 +20,7 @@ def serialize_json(value: MessageConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MessageConfiguration:
+def _deserialize_json(data: dict) -> MessageConfiguration:
     out: MessageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("generateFillerMessage") is not None:
         out["generate_filler_message"] = data["generateFillerMessage"]

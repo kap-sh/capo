@@ -32,7 +32,7 @@ class IdentityCenterOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterOptionsInput) -> dict:
+def _serialize_json(value: IdentityCenterOptionsInput) -> dict:
     out: dict = {}
     if "enabled_api_access" in value:
         out["EnabledAPIAccess"] = value["enabled_api_access"]
@@ -44,14 +44,14 @@ def serialize_json(value: IdentityCenterOptionsInput) -> dict:
         import capo_opensearch.types.subject_key_id_c_option
 
         out["SubjectKey"] = (
-            capo_opensearch.types.subject_key_id_c_option.serialize_json(
+            capo_opensearch.types.subject_key_id_c_option._serialize_json(
                 value["subject_key"]
             )
         )
     if "roles_key" in value:
         import capo_opensearch.types.roles_key_id_c_option
 
-        out["RolesKey"] = capo_opensearch.types.roles_key_id_c_option.serialize_json(
+        out["RolesKey"] = capo_opensearch.types.roles_key_id_c_option._serialize_json(
             value["roles_key"]
         )
     return out

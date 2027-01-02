@@ -17,19 +17,19 @@ class NFSOnDeviceServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NFSOnDeviceServiceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: NFSOnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     out["StorageLimit"] = value.get("storage_limit", 0)
     if "storage_unit" in value:
         import capo_snowball.types.storage_unit
 
-        out["StorageUnit"] = capo_snowball.types.storage_unit.serialize_aws_json_1_1(
+        out["StorageUnit"] = capo_snowball.types.storage_unit._serialize_aws_json_1_1(
             value["storage_unit"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NFSOnDeviceServiceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> NFSOnDeviceServiceConfiguration:
     out: NFSOnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StorageLimit") is not None:
         out["storage_limit"] = data["StorageLimit"]
@@ -38,26 +38,28 @@ def deserialize_aws_json_1_1(data: dict) -> NFSOnDeviceServiceConfiguration:
     if data.get("StorageUnit") is not None:
         import capo_snowball.types.storage_unit
 
-        out["storage_unit"] = capo_snowball.types.storage_unit.deserialize_aws_json_1_1(
-            data["StorageUnit"]
+        out["storage_unit"] = (
+            capo_snowball.types.storage_unit._deserialize_aws_json_1_1(
+                data["StorageUnit"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NFSOnDeviceServiceConfiguration) -> dict:
+def _serialize_cbor(value: NFSOnDeviceServiceConfiguration) -> dict:
     out: dict = {}
     out["StorageLimit"] = value.get("storage_limit", 0)
     if "storage_unit" in value:
         import capo_snowball.types.storage_unit
 
-        out["StorageUnit"] = capo_snowball.types.storage_unit.serialize_cbor(
+        out["StorageUnit"] = capo_snowball.types.storage_unit._serialize_cbor(
             value["storage_unit"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> NFSOnDeviceServiceConfiguration:
+def _deserialize_cbor(data: dict) -> NFSOnDeviceServiceConfiguration:
     out: NFSOnDeviceServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StorageLimit") is not None:
         out["storage_limit"] = data["StorageLimit"]
@@ -66,7 +68,7 @@ def deserialize_cbor(data: dict) -> NFSOnDeviceServiceConfiguration:
     if data.get("StorageUnit") is not None:
         import capo_snowball.types.storage_unit
 
-        out["storage_unit"] = capo_snowball.types.storage_unit.deserialize_cbor(
+        out["storage_unit"] = capo_snowball.types.storage_unit._deserialize_cbor(
             data["StorageUnit"]
         )
     return out

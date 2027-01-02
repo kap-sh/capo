@@ -9,10 +9,10 @@ IssueCertificateReturnValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IssueCertificateReturnValue) -> str:
+def _serialize_aws_json_1_1(value: IssueCertificateReturnValue) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IssueCertificateReturnValue) -> str:
+def _serialize_cbor(value: IssueCertificateReturnValue) -> str:
     return value

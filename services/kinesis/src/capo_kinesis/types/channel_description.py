@@ -59,7 +59,7 @@ class ChannelDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
     out: ChannelDescription = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.channel_status
 
         out["channel_status"] = (
-            capo_kinesis.types.channel_status.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_status._deserialize_aws_json_1_1(
                 data["ChannelStatus"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.timestamp
 
         out["channel_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["ChannelCreationTimestamp"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.channel_stream_description_list
 
         out["stream_configuration_list"] = (
-            capo_kinesis.types.channel_stream_description_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_stream_description_list._deserialize_aws_json_1_1(
                 data["StreamConfigurationList"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.s3_destination_description
 
         out["s3_destination_configuration"] = (
-            capo_kinesis.types.s3_destination_description.deserialize_aws_json_1_1(
+            capo_kinesis.types.s3_destination_description._deserialize_aws_json_1_1(
                 data["S3DestinationConfiguration"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.s3_tables_destination_description
 
         out["s3_tables_destination_configuration"] = (
-            capo_kinesis.types.s3_tables_destination_description.deserialize_aws_json_1_1(
+            capo_kinesis.types.s3_tables_destination_description._deserialize_aws_json_1_1(
                 data["S3TablesDestinationConfiguration"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.channel_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_kinesis.types.channel_encryption_configuration.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
         import capo_kinesis.types.channel_logging_configuration
 
         out["logging_configuration"] = (
-            capo_kinesis.types.channel_logging_configuration.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_logging_configuration._deserialize_aws_json_1_1(
                 data["LoggingConfiguration"]
             )
         )

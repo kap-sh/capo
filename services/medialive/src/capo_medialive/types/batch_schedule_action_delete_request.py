@@ -14,12 +14,12 @@ class BatchScheduleActionDeleteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchScheduleActionDeleteRequest) -> dict:
+def _serialize_json(value: BatchScheduleActionDeleteRequest) -> dict:
     out: dict = {}
     if "action_names" in value:
         import capo_medialive.types.__list_of__string
 
-        out["actionNames"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["actionNames"] = capo_medialive.types.__list_of__string._serialize_json(
             value["action_names"]
         )
     return out

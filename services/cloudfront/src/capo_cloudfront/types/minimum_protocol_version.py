@@ -18,17 +18,17 @@ MinimumProtocolVersion: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: MinimumProtocolVersion) -> str:
+def _to_xml_text(value: MinimumProtocolVersion) -> str:
     return value
 
 
-def from_xml_text(text: str) -> MinimumProtocolVersion:
+def _from_xml_text(text: str) -> MinimumProtocolVersion:
     return cast(MinimumProtocolVersion, text)
 
 
-def serialize_xml(value: MinimumProtocolVersion, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: MinimumProtocolVersion, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> MinimumProtocolVersion:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> MinimumProtocolVersion:
+    return _from_xml_text(el.text or "")

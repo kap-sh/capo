@@ -16,13 +16,15 @@ class DescribeConfigurationRecorderStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationRecorderStatusResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DescribeConfigurationRecorderStatusResponse:
     out: DescribeConfigurationRecorderStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationRecordersStatus") is not None:
         import capo_config_service.types.configuration_recorder_status_list
 
         out["configuration_recorders_status"] = (
-            capo_config_service.types.configuration_recorder_status_list.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_recorder_status_list._deserialize_aws_json_1_1(
                 data["ConfigurationRecordersStatus"]
             )
         )

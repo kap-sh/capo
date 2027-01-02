@@ -19,7 +19,7 @@ class ListDataSubscriptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSubscriptionsInput) -> dict:
+def _serialize_json(value: ListDataSubscriptionsInput) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     if "max_results" in value:

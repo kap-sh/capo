@@ -11,12 +11,12 @@ MetricDataResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricDataResultList:
+def _deserialize_json(data: list) -> MetricDataResultList:
     import capo_sesv2.types.metric_data_result
 
     out: MetricDataResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.metric_data_result.deserialize_json(item))
+        out.append(capo_sesv2.types.metric_data_result._deserialize_json(item))
     return out

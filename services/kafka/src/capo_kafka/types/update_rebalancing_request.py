@@ -19,14 +19,14 @@ class UpdateRebalancingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRebalancingRequest) -> dict:
+def _serialize_json(value: UpdateRebalancingRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]
     if "rebalancing" in value:
         import capo_kafka.types.rebalancing
 
-        out["rebalancing"] = capo_kafka.types.rebalancing.serialize_json(
+        out["rebalancing"] = capo_kafka.types.rebalancing._serialize_json(
             value["rebalancing"]
         )
     return out

@@ -22,7 +22,7 @@ class ControlComment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlComment:
+def _deserialize_json(data: dict) -> ControlComment:
     out: ControlComment = {}  # type: ignore[typeddict-item]
     if data.get("authorName") is not None:
         out["author_name"] = data["authorName"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> ControlComment:
     if data.get("postedDate") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["posted_date"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["posted_date"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["postedDate"]
         )
     return out
 
 
-def redact_sensitive(value: ControlComment) -> dict[str, Any]:
+def _redact_sensitive(value: ControlComment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "author_name" in value:
         out["author_name"] = "*** Sensitive Data Redacted ***"

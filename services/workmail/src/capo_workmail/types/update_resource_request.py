@@ -36,7 +36,7 @@ class UpdateResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResourceRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["ResourceId"] = value["resource_id"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateResourceRequest) -> dict:
         import capo_workmail.types.booking_options
 
         out["BookingOptions"] = (
-            capo_workmail.types.booking_options.serialize_aws_json_1_1(
+            capo_workmail.types.booking_options._serialize_aws_json_1_1(
                 value["booking_options"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateResourceRequest) -> dict:
     if "type" in value:
         import capo_workmail.types.resource_type
 
-        out["Type"] = capo_workmail.types.resource_type.serialize_aws_json_1_1(
+        out["Type"] = capo_workmail.types.resource_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "hidden_from_global_address_list" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: UpdateResourceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

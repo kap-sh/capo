@@ -17,7 +17,7 @@ class DeleteMetricFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMetricFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMetricFilterRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["filterName"] = value["filter_name"]

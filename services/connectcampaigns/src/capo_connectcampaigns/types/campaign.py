@@ -29,7 +29,7 @@ class Campaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Campaign:
+def _deserialize_json(data: dict) -> Campaign:
     out: Campaign = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> Campaign:
         import capo_connectcampaigns.types.dialer_config
 
         out["dialer_config"] = (
-            capo_connectcampaigns.types.dialer_config.deserialize_json(
+            capo_connectcampaigns.types.dialer_config._deserialize_json(
                 data["dialerConfig"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Campaign:
         import capo_connectcampaigns.types.outbound_call_config
 
         out["outbound_call_config"] = (
-            capo_connectcampaigns.types.outbound_call_config.deserialize_json(
+            capo_connectcampaigns.types.outbound_call_config._deserialize_json(
                 data["outboundCallConfig"]
             )
         )
@@ -70,5 +70,7 @@ def deserialize_json(data: dict) -> Campaign:
     if data.get("tags") is not None:
         import capo_connectcampaigns.types.tag_map
 
-        out["tags"] = capo_connectcampaigns.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_connectcampaigns.types.tag_map._deserialize_json(
+            data["tags"]
+        )
     return out

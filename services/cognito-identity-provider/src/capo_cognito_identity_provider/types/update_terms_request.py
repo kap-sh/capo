@@ -37,7 +37,7 @@ class UpdateTermsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTermsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTermsRequest) -> dict:
     out: dict = {}
     out["TermsId"] = value["terms_id"]
     out["UserPoolId"] = value["user_pool_id"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateTermsRequest) -> dict:
         import capo_cognito_identity_provider.types.terms_source_type
 
         out["TermsSource"] = (
-            capo_cognito_identity_provider.types.terms_source_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.terms_source_type._serialize_aws_json_1_1(
                 value["terms_source"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateTermsRequest) -> dict:
         import capo_cognito_identity_provider.types.terms_enforcement_type
 
         out["Enforcement"] = (
-            capo_cognito_identity_provider.types.terms_enforcement_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.terms_enforcement_type._serialize_aws_json_1_1(
                 value["enforcement"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: UpdateTermsRequest) -> dict:
         import capo_cognito_identity_provider.types.links_type
 
         out["Links"] = (
-            capo_cognito_identity_provider.types.links_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.links_type._serialize_aws_json_1_1(
                 value["links"]
             )
         )

@@ -17,13 +17,13 @@ class ListCaseRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCaseRulesResponse:
+def _deserialize_json(data: dict) -> ListCaseRulesResponse:
     out: ListCaseRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseRules") is not None:
         import capo_connectcases.types.case_rule_summary_list
 
         out["case_rules"] = (
-            capo_connectcases.types.case_rule_summary_list.deserialize_json(
+            capo_connectcases.types.case_rule_summary_list._deserialize_json(
                 data["caseRules"]
             )
         )

@@ -11,12 +11,12 @@ ThingTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThingTypeList:
+def _deserialize_json(data: list) -> ThingTypeList:
     import capo_iot.types.thing_type_definition
 
     out: ThingTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.thing_type_definition.deserialize_json(item))
+        out.append(capo_iot.types.thing_type_definition._deserialize_json(item))
     return out

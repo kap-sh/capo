@@ -23,14 +23,14 @@ class AssociatedGateway(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociatedGateway:
+def _deserialize_aws_json_1_1(data: dict) -> AssociatedGateway:
     out: AssociatedGateway = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("type") is not None:
         import capo_direct_connect.types.gateway_type
 
-        out["type"] = capo_direct_connect.types.gateway_type.deserialize_aws_json_1_1(
+        out["type"] = capo_direct_connect.types.gateway_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("ownerAccount") is not None:
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_1(data: dict) -> AssociatedGateway:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociatedGateway:
+def _deserialize_cbor(data: dict) -> AssociatedGateway:
     out: AssociatedGateway = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("type") is not None:
         import capo_direct_connect.types.gateway_type
 
-        out["type"] = capo_direct_connect.types.gateway_type.deserialize_cbor(
+        out["type"] = capo_direct_connect.types.gateway_type._deserialize_cbor(
             data["type"]
         )
     if data.get("ownerAccount") is not None:

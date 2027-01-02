@@ -35,7 +35,7 @@ class CreateProvisionedModelThroughputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisionedModelThroughputRequest) -> dict:
+def _serialize_json(value: CreateProvisionedModelThroughputRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
@@ -46,12 +46,12 @@ def serialize_json(value: CreateProvisionedModelThroughputRequest) -> dict:
         import capo_bedrock.types.commitment_duration
 
         out["commitmentDuration"] = (
-            capo_bedrock.types.commitment_duration.serialize_json(
+            capo_bedrock.types.commitment_duration._serialize_json(
                 value["commitment_duration"]
             )
         )
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     return out

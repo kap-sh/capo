@@ -16,25 +16,25 @@ class CloudWatchDestination(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CloudWatchDestination, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.cloud_watch_dimension_configurations
 
-    capo_ses.types.cloud_watch_dimension_configurations.serialize_query(
+    capo_ses.types.cloud_watch_dimension_configurations._serialize_query(
         value["dimension_configurations"], pairs, f"{key_prefix}DimensionConfigurations"
     )
 
 
-def deserialize_query(el: Element) -> CloudWatchDestination:
+def _deserialize_query(el: Element) -> CloudWatchDestination:
     out: CloudWatchDestination = {}  # type: ignore[typeddict-item]
     child_dimension_configurations = el.find("DimensionConfigurations")
     if child_dimension_configurations is not None:
         import capo_ses.types.cloud_watch_dimension_configurations
 
         out["dimension_configurations"] = (
-            capo_ses.types.cloud_watch_dimension_configurations.deserialize_query(
+            capo_ses.types.cloud_watch_dimension_configurations._deserialize_query(
                 child_dimension_configurations
             )
         )

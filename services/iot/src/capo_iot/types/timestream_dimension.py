@@ -17,14 +17,14 @@ class TimestreamDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestreamDimension) -> dict:
+def _serialize_json(value: TimestreamDimension) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> TimestreamDimension:
+def _deserialize_json(data: dict) -> TimestreamDimension:
     out: TimestreamDimension = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

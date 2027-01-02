@@ -11,12 +11,12 @@ __listOfBridgeOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfBridgeOutput:
+def _deserialize_json(data: list) -> __listOfBridgeOutput:
     import capo_mediaconnect.types.bridge_output
 
     out: __listOfBridgeOutput = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.bridge_output.deserialize_json(item))
+        out.append(capo_mediaconnect.types.bridge_output._deserialize_json(item))
     return out

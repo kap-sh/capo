@@ -25,7 +25,7 @@ class ListedAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListedAccess:
+def _deserialize_aws_json_1_1(data: dict) -> ListedAccess:
     out: ListedAccess = {}  # type: ignore[typeddict-item]
     if data.get("HomeDirectory") is not None:
         out["home_directory"] = data["HomeDirectory"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListedAccess:
         import capo_transfer.types.home_directory_type
 
         out["home_directory_type"] = (
-            capo_transfer.types.home_directory_type.deserialize_aws_json_1_1(
+            capo_transfer.types.home_directory_type._deserialize_aws_json_1_1(
                 data["HomeDirectoryType"]
             )
         )

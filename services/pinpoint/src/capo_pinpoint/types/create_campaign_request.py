@@ -18,13 +18,13 @@ class CreateCampaignRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCampaignRequest) -> dict:
+def _serialize_json(value: CreateCampaignRequest) -> dict:
     out: dict = {}
     if "write_campaign_request" in value:
         import capo_pinpoint.types.write_campaign_request
 
         out["WriteCampaignRequest"] = (
-            capo_pinpoint.types.write_campaign_request.serialize_json(
+            capo_pinpoint.types.write_campaign_request._serialize_json(
                 value["write_campaign_request"]
             )
         )

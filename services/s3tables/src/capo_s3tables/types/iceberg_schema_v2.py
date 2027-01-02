@@ -22,14 +22,16 @@ class IcebergSchemaV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergSchemaV2) -> dict:
+def _serialize_json(value: IcebergSchemaV2) -> dict:
     out: dict = {}
     import capo_s3tables.types.schema_v2_field_type
 
-    out["type"] = capo_s3tables.types.schema_v2_field_type.serialize_json(value["type"])
+    out["type"] = capo_s3tables.types.schema_v2_field_type._serialize_json(
+        value["type"]
+    )
     import capo_s3tables.types.schema_v2_field_list
 
-    out["fields"] = capo_s3tables.types.schema_v2_field_list.serialize_json(
+    out["fields"] = capo_s3tables.types.schema_v2_field_list._serialize_json(
         value["fields"]
     )
     if "schema_id" in value:
@@ -37,7 +39,7 @@ def serialize_json(value: IcebergSchemaV2) -> dict:
     if "identifier_field_ids" in value:
         import capo_s3tables.types.integer_list
 
-        out["identifier-field-ids"] = capo_s3tables.types.integer_list.serialize_json(
+        out["identifier-field-ids"] = capo_s3tables.types.integer_list._serialize_json(
             value["identifier_field_ids"]
         )
     return out

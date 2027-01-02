@@ -16,31 +16,31 @@ class DataSetDateFilterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetDateFilterValue) -> dict:
+def _serialize_json(value: DataSetDateFilterValue) -> dict:
     out: dict = {}
     if "static_value" in value:
         import capo_quicksight.types.sensitive_timestamp
 
-        out["StaticValue"] = capo_quicksight.types.sensitive_timestamp.serialize_json(
+        out["StaticValue"] = capo_quicksight.types.sensitive_timestamp._serialize_json(
             value["static_value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetDateFilterValue:
+def _deserialize_json(data: dict) -> DataSetDateFilterValue:
     out: DataSetDateFilterValue = {}  # type: ignore[typeddict-item]
     if data.get("StaticValue") is not None:
         import capo_quicksight.types.sensitive_timestamp
 
         out["static_value"] = (
-            capo_quicksight.types.sensitive_timestamp.deserialize_json(
+            capo_quicksight.types.sensitive_timestamp._deserialize_json(
                 data["StaticValue"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSetDateFilterValue) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetDateFilterValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static_value" in value:
         out["static_value"] = "*** Sensitive Data Redacted ***"

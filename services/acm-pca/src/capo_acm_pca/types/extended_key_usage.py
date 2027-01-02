@@ -21,13 +21,13 @@ class ExtendedKeyUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendedKeyUsage) -> dict:
+def _serialize_aws_json_1_1(value: ExtendedKeyUsage) -> dict:
     out: dict = {}
     if "extended_key_usage_type" in value:
         import capo_acm_pca.types.extended_key_usage_type
 
         out["ExtendedKeyUsageType"] = (
-            capo_acm_pca.types.extended_key_usage_type.serialize_aws_json_1_1(
+            capo_acm_pca.types.extended_key_usage_type._serialize_aws_json_1_1(
                 value["extended_key_usage_type"]
             )
         )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: ExtendedKeyUsage) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtendedKeyUsage) -> dict:
+def _serialize_cbor(value: ExtendedKeyUsage) -> dict:
     out: dict = {}
     if "extended_key_usage_type" in value:
         import capo_acm_pca.types.extended_key_usage_type
 
         out["ExtendedKeyUsageType"] = (
-            capo_acm_pca.types.extended_key_usage_type.serialize_cbor(
+            capo_acm_pca.types.extended_key_usage_type._serialize_cbor(
                 value["extended_key_usage_type"]
             )
         )

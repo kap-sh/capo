@@ -9,9 +9,9 @@ WordCloudCloudLayout: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudCloudLayout) -> str:
+def _serialize_json(value: WordCloudCloudLayout) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WordCloudCloudLayout:
+def _deserialize_json(data: str) -> WordCloudCloudLayout:
     return cast(WordCloudCloudLayout, data)

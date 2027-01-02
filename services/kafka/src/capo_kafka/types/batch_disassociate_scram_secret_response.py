@@ -19,7 +19,7 @@ class BatchDisassociateScramSecretResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDisassociateScramSecretResponse:
+def _deserialize_json(data: dict) -> BatchDisassociateScramSecretResponse:
     out: BatchDisassociateScramSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> BatchDisassociateScramSecretResponse:
         import capo_kafka.types.__list_of_unprocessed_scram_secret
 
         out["unprocessed_scram_secrets"] = (
-            capo_kafka.types.__list_of_unprocessed_scram_secret.deserialize_json(
+            capo_kafka.types.__list_of_unprocessed_scram_secret._deserialize_json(
                 data["unprocessedScramSecrets"]
             )
         )

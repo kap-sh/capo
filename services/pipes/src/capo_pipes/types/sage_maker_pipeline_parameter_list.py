@@ -11,16 +11,16 @@ SageMakerPipelineParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SageMakerPipelineParameterList) -> list:
+def _serialize_json(value: SageMakerPipelineParameterList) -> list:
     import capo_pipes.types.sage_maker_pipeline_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_pipes.types.sage_maker_pipeline_parameter.serialize_json(item))
+        out.append(capo_pipes.types.sage_maker_pipeline_parameter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SageMakerPipelineParameterList:
+def _deserialize_json(data: list) -> SageMakerPipelineParameterList:
     import capo_pipes.types.sage_maker_pipeline_parameter
 
     out: SageMakerPipelineParameterList = []
@@ -28,15 +28,15 @@ def deserialize_json(data: list) -> SageMakerPipelineParameterList:
         if item is None:
             continue
         out.append(
-            capo_pipes.types.sage_maker_pipeline_parameter.deserialize_json(item)
+            capo_pipes.types.sage_maker_pipeline_parameter._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SageMakerPipelineParameterList) -> list[Any]:
+def _redact_sensitive(value: SageMakerPipelineParameterList) -> list[Any]:
     import capo_pipes.types.sage_maker_pipeline_parameter
 
     return [
-        capo_pipes.types.sage_maker_pipeline_parameter.redact_sensitive(item)
+        capo_pipes.types.sage_maker_pipeline_parameter._redact_sensitive(item)
         for item in value
     ]

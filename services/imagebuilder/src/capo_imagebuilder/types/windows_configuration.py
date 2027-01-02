@@ -14,7 +14,7 @@ class WindowsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WindowsConfiguration) -> dict:
+def _serialize_json(value: WindowsConfiguration) -> dict:
     out: dict = {}
     out["imageIndex"] = value["image_index"]
     return out

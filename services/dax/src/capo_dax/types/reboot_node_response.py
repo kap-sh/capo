@@ -14,12 +14,12 @@ class RebootNodeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RebootNodeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RebootNodeResponse:
     out: RebootNodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:
         import capo_dax.types.cluster
 
-        out["cluster"] = capo_dax.types.cluster.deserialize_aws_json_1_1(
+        out["cluster"] = capo_dax.types.cluster._deserialize_aws_json_1_1(
             data["Cluster"]
         )
     return out

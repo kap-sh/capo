@@ -27,7 +27,7 @@ class DataAutomationProjectSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataAutomationProjectSummary:
+def _deserialize_json(data: dict) -> DataAutomationProjectSummary:
     out: DataAutomationProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:
         out["project_arn"] = data["projectArn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DataAutomationProjectSummary:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 
         out["project_stage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage._deserialize_json(
                 data["projectStage"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DataAutomationProjectSummary:
         import capo_bedrock_data_automation.types.data_automation_project_type
 
         out["project_type"] = (
-            capo_bedrock_data_automation.types.data_automation_project_type.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_type._deserialize_json(
                 data["projectType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataAutomationProjectSummary:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DataAutomationProjectSummary:
     return out
 
 
-def redact_sensitive(value: DataAutomationProjectSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DataAutomationProjectSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "project_name" in value:
         out["project_name"] = "*** Sensitive Data Redacted ***"

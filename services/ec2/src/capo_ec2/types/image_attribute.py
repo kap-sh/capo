@@ -52,55 +52,57 @@ class ImageAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageAttribute:
+def _deserialize_ec2_query(el: Element) -> ImageAttribute:
     out: ImageAttribute = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
         import capo_ec2.types.attribute_value
 
-        out["description"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["description"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_description
         )
     child_kernel_id = el.find("kernel")
     if child_kernel_id is not None:
         import capo_ec2.types.attribute_value
 
-        out["kernel_id"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["kernel_id"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_kernel_id
         )
     child_ramdisk_id = el.find("ramdisk")
     if child_ramdisk_id is not None:
         import capo_ec2.types.attribute_value
 
-        out["ramdisk_id"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["ramdisk_id"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_ramdisk_id
         )
     child_sriov_net_support = el.find("sriovNetSupport")
     if child_sriov_net_support is not None:
         import capo_ec2.types.attribute_value
 
-        out["sriov_net_support"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
-            child_sriov_net_support
+        out["sriov_net_support"] = (
+            capo_ec2.types.attribute_value._deserialize_ec2_query(
+                child_sriov_net_support
+            )
         )
     child_boot_mode = el.find("bootMode")
     if child_boot_mode is not None:
         import capo_ec2.types.attribute_value
 
-        out["boot_mode"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["boot_mode"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_boot_mode
         )
     child_tpm_support = el.find("tpmSupport")
     if child_tpm_support is not None:
         import capo_ec2.types.attribute_value
 
-        out["tpm_support"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["tpm_support"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_tpm_support
         )
     child_uefi_data = el.find("uefiData")
     if child_uefi_data is not None:
         import capo_ec2.types.attribute_value
 
-        out["uefi_data"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["uefi_data"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_uefi_data
         )
     child_last_launched_time = el.find("lastLaunchedTime")
@@ -108,7 +110,7 @@ def deserialize_ec2_query(el: Element) -> ImageAttribute:
         import capo_ec2.types.attribute_value
 
         out["last_launched_time"] = (
-            capo_ec2.types.attribute_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_value._deserialize_ec2_query(
                 child_last_launched_time
             )
         )
@@ -116,7 +118,7 @@ def deserialize_ec2_query(el: Element) -> ImageAttribute:
     if child_imds_support is not None:
         import capo_ec2.types.attribute_value
 
-        out["imds_support"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
+        out["imds_support"] = capo_ec2.types.attribute_value._deserialize_ec2_query(
             child_imds_support
         )
     child_deregistration_protection = el.find("deregistrationProtection")
@@ -124,7 +126,7 @@ def deserialize_ec2_query(el: Element) -> ImageAttribute:
         import capo_ec2.types.attribute_value
 
         out["deregistration_protection"] = (
-            capo_ec2.types.attribute_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_value._deserialize_ec2_query(
                 child_deregistration_protection
             )
         )
@@ -136,7 +138,7 @@ def deserialize_ec2_query(el: Element) -> ImageAttribute:
         import capo_ec2.types.launch_permission_list
 
         out["launch_permissions"] = (
-            capo_ec2.types.launch_permission_list.deserialize_ec2_query(
+            capo_ec2.types.launch_permission_list._deserialize_ec2_query(
                 child_launch_permissions
             )
         )
@@ -144,7 +146,7 @@ def deserialize_ec2_query(el: Element) -> ImageAttribute:
     if child_product_codes is not None:
         import capo_ec2.types.product_code_list
 
-        out["product_codes"] = capo_ec2.types.product_code_list.deserialize_ec2_query(
+        out["product_codes"] = capo_ec2.types.product_code_list._deserialize_ec2_query(
             child_product_codes
         )
     child_block_device_mappings = el.find("blockDeviceMapping")
@@ -152,7 +154,7 @@ def deserialize_ec2_query(el: Element) -> ImageAttribute:
         import capo_ec2.types.block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.block_device_mapping_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )

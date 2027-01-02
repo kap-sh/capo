@@ -9,9 +9,9 @@ RadarChartShape: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RadarChartShape) -> str:
+def _serialize_json(value: RadarChartShape) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RadarChartShape:
+def _deserialize_json(data: str) -> RadarChartShape:
     return cast(RadarChartShape, data)

@@ -11,7 +11,7 @@ Explainabilities: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Explainabilities:
+def _deserialize_aws_json_1_1(data: list) -> Explainabilities:
     import capo_forecast.types.explainability_summary
 
     out: Explainabilities = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> Explainabilities:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.explainability_summary.deserialize_aws_json_1_1(item)
+            capo_forecast.types.explainability_summary._deserialize_aws_json_1_1(item)
         )
     return out

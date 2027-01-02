@@ -27,7 +27,7 @@ class ProviderServiceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderServiceSummary:
+def _deserialize_json(data: dict) -> ProviderServiceSummary:
     out: ProviderServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("providerServiceArn") is not None:
         out["provider_service_arn"] = data["providerServiceArn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ProviderServiceSummary:
         import capo_entityresolution.types.service_type
 
         out["provider_service_type"] = (
-            capo_entityresolution.types.service_type.deserialize_json(
+            capo_entityresolution.types.service_type._deserialize_json(
                 data["providerServiceType"]
             )
         )

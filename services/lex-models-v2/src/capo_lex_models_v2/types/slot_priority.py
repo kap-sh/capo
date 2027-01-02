@@ -17,14 +17,14 @@ class SlotPriority(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotPriority) -> dict:
+def _serialize_json(value: SlotPriority) -> dict:
     out: dict = {}
     out["priority"] = value["priority"]
     out["slotId"] = value["slot_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SlotPriority:
+def _deserialize_json(data: dict) -> SlotPriority:
     out: SlotPriority = {}  # type: ignore[typeddict-item]
     if data.get("priority") is not None:
         out["priority"] = data["priority"]

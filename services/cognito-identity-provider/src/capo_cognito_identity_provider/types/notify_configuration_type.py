@@ -34,7 +34,7 @@ NotifyConfigurationType = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: NotifyConfigurationType) -> dict:
     out: dict = {}
     if "from" in value:
         out["From"] = value["from"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: NotifyConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.notify_email_type
 
         out["BlockEmail"] = (
-            capo_cognito_identity_provider.types.notify_email_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_email_type._serialize_aws_json_1_1(
                 value["block_email"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: NotifyConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.notify_email_type
 
         out["NoActionEmail"] = (
-            capo_cognito_identity_provider.types.notify_email_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_email_type._serialize_aws_json_1_1(
                 value["no_action_email"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_1(value: NotifyConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.notify_email_type
 
         out["MfaEmail"] = (
-            capo_cognito_identity_provider.types.notify_email_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_email_type._serialize_aws_json_1_1(
                 value["mfa_email"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotifyConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> NotifyConfigurationType:
     out: NotifyConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("From") is not None:
         out["from"] = data["From"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotifyConfigurationType:
         import capo_cognito_identity_provider.types.notify_email_type
 
         out["block_email"] = (
-            capo_cognito_identity_provider.types.notify_email_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_email_type._deserialize_aws_json_1_1(
                 data["BlockEmail"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotifyConfigurationType:
         import capo_cognito_identity_provider.types.notify_email_type
 
         out["no_action_email"] = (
-            capo_cognito_identity_provider.types.notify_email_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_email_type._deserialize_aws_json_1_1(
                 data["NoActionEmail"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotifyConfigurationType:
         import capo_cognito_identity_provider.types.notify_email_type
 
         out["mfa_email"] = (
-            capo_cognito_identity_provider.types.notify_email_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.notify_email_type._deserialize_aws_json_1_1(
                 data["MfaEmail"]
             )
         )

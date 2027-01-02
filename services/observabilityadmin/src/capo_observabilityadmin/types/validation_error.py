@@ -18,7 +18,7 @@ class ValidationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationError:
+def _deserialize_json(data: dict) -> ValidationError:
     out: ValidationError = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ValidationError:
     if data.get("FieldMap") is not None:
         import capo_observabilityadmin.types.field_map
 
-        out["field_map"] = capo_observabilityadmin.types.field_map.deserialize_json(
+        out["field_map"] = capo_observabilityadmin.types.field_map._deserialize_json(
             data["FieldMap"]
         )
     return out

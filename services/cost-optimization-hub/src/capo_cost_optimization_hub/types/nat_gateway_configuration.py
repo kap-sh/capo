@@ -13,7 +13,7 @@ class NatGatewayConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> NatGatewayConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> NatGatewayConfiguration:
     out: NatGatewayConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("activeConnectionCount") is not None:
         out["active_connection_count"] = data["activeConnectionCount"]

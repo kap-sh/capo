@@ -166,7 +166,7 @@ class FunctionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionConfiguration:
+def _deserialize_json(data: dict) -> FunctionConfiguration:
     out: FunctionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FunctionName") is not None:
         out["function_name"] = data["FunctionName"]
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("Runtime") is not None:
         import capo_lambda.types.runtime
 
-        out["runtime"] = capo_lambda.types.runtime.deserialize_json(data["Runtime"])
+        out["runtime"] = capo_lambda.types.runtime._deserialize_json(data["Runtime"])
     if data.get("Role") is not None:
         out["role"] = data["Role"]
     if data.get("Handler") is not None:
@@ -199,21 +199,21 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("VpcConfig") is not None:
         import capo_lambda.types.vpc_config_response
 
-        out["vpc_config"] = capo_lambda.types.vpc_config_response.deserialize_json(
+        out["vpc_config"] = capo_lambda.types.vpc_config_response._deserialize_json(
             data["VpcConfig"]
         )
     if data.get("DeadLetterConfig") is not None:
         import capo_lambda.types.dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_lambda.types.dead_letter_config.deserialize_json(
+            capo_lambda.types.dead_letter_config._deserialize_json(
                 data["DeadLetterConfig"]
             )
         )
     if data.get("Environment") is not None:
         import capo_lambda.types.environment_response
 
-        out["environment"] = capo_lambda.types.environment_response.deserialize_json(
+        out["environment"] = capo_lambda.types.environment_response._deserialize_json(
             data["Environment"]
         )
     if data.get("KMSKeyArn") is not None:
@@ -222,7 +222,7 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
         import capo_lambda.types.tracing_config_response
 
         out["tracing_config"] = (
-            capo_lambda.types.tracing_config_response.deserialize_json(
+            capo_lambda.types.tracing_config_response._deserialize_json(
                 data["TracingConfig"]
             )
         )
@@ -233,26 +233,28 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("Layers") is not None:
         import capo_lambda.types.layers_reference_list
 
-        out["layers"] = capo_lambda.types.layers_reference_list.deserialize_json(
+        out["layers"] = capo_lambda.types.layers_reference_list._deserialize_json(
             data["Layers"]
         )
     if data.get("State") is not None:
         import capo_lambda.types.state
 
-        out["state"] = capo_lambda.types.state.deserialize_json(data["State"])
+        out["state"] = capo_lambda.types.state._deserialize_json(data["State"])
     if data.get("StateReason") is not None:
         out["state_reason"] = data["StateReason"]
     if data.get("StateReasonCode") is not None:
         import capo_lambda.types.state_reason_code
 
-        out["state_reason_code"] = capo_lambda.types.state_reason_code.deserialize_json(
-            data["StateReasonCode"]
+        out["state_reason_code"] = (
+            capo_lambda.types.state_reason_code._deserialize_json(
+                data["StateReasonCode"]
+            )
         )
     if data.get("LastUpdateStatus") is not None:
         import capo_lambda.types.last_update_status
 
         out["last_update_status"] = (
-            capo_lambda.types.last_update_status.deserialize_json(
+            capo_lambda.types.last_update_status._deserialize_json(
                 data["LastUpdateStatus"]
             )
         )
@@ -262,7 +264,7 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
         import capo_lambda.types.last_update_status_reason_code
 
         out["last_update_status_reason_code"] = (
-            capo_lambda.types.last_update_status_reason_code.deserialize_json(
+            capo_lambda.types.last_update_status_reason_code._deserialize_json(
                 data["LastUpdateStatusReasonCode"]
             )
         )
@@ -270,7 +272,7 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
         import capo_lambda.types.file_system_config_list
 
         out["file_system_configs"] = (
-            capo_lambda.types.file_system_config_list.deserialize_json(
+            capo_lambda.types.file_system_config_list._deserialize_json(
                 data["FileSystemConfigs"]
             )
         )
@@ -281,60 +283,62 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("PackageType") is not None:
         import capo_lambda.types.package_type
 
-        out["package_type"] = capo_lambda.types.package_type.deserialize_json(
+        out["package_type"] = capo_lambda.types.package_type._deserialize_json(
             data["PackageType"]
         )
     if data.get("ImageConfigResponse") is not None:
         import capo_lambda.types.image_config_response
 
         out["image_config_response"] = (
-            capo_lambda.types.image_config_response.deserialize_json(
+            capo_lambda.types.image_config_response._deserialize_json(
                 data["ImageConfigResponse"]
             )
         )
     if data.get("Architectures") is not None:
         import capo_lambda.types.architectures_list
 
-        out["architectures"] = capo_lambda.types.architectures_list.deserialize_json(
+        out["architectures"] = capo_lambda.types.architectures_list._deserialize_json(
             data["Architectures"]
         )
     if data.get("EphemeralStorage") is not None:
         import capo_lambda.types.ephemeral_storage
 
-        out["ephemeral_storage"] = capo_lambda.types.ephemeral_storage.deserialize_json(
-            data["EphemeralStorage"]
+        out["ephemeral_storage"] = (
+            capo_lambda.types.ephemeral_storage._deserialize_json(
+                data["EphemeralStorage"]
+            )
         )
     if data.get("SnapStart") is not None:
         import capo_lambda.types.snap_start_response
 
-        out["snap_start"] = capo_lambda.types.snap_start_response.deserialize_json(
+        out["snap_start"] = capo_lambda.types.snap_start_response._deserialize_json(
             data["SnapStart"]
         )
     if data.get("RuntimeVersionConfig") is not None:
         import capo_lambda.types.runtime_version_config
 
         out["runtime_version_config"] = (
-            capo_lambda.types.runtime_version_config.deserialize_json(
+            capo_lambda.types.runtime_version_config._deserialize_json(
                 data["RuntimeVersionConfig"]
             )
         )
     if data.get("LoggingConfig") is not None:
         import capo_lambda.types.logging_config
 
-        out["logging_config"] = capo_lambda.types.logging_config.deserialize_json(
+        out["logging_config"] = capo_lambda.types.logging_config._deserialize_json(
             data["LoggingConfig"]
         )
     if data.get("TenancyConfig") is not None:
         import capo_lambda.types.tenancy_config
 
-        out["tenancy_config"] = capo_lambda.types.tenancy_config.deserialize_json(
+        out["tenancy_config"] = capo_lambda.types.tenancy_config._deserialize_json(
             data["TenancyConfig"]
         )
     if data.get("CapacityProviderConfig") is not None:
         import capo_lambda.types.capacity_provider_config
 
         out["capacity_provider_config"] = (
-            capo_lambda.types.capacity_provider_config.deserialize_json(
+            capo_lambda.types.capacity_provider_config._deserialize_json(
                 data["CapacityProviderConfig"]
             )
         )
@@ -343,14 +347,14 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
     if data.get("DurableConfig") is not None:
         import capo_lambda.types.durable_config
 
-        out["durable_config"] = capo_lambda.types.durable_config.deserialize_json(
+        out["durable_config"] = capo_lambda.types.durable_config._deserialize_json(
             data["DurableConfig"]
         )
     if data.get("RuntimeConfig") is not None:
         import capo_lambda.types.function_runtime_config
 
         out["runtime_config"] = (
-            capo_lambda.types.function_runtime_config.deserialize_json(
+            capo_lambda.types.function_runtime_config._deserialize_json(
                 data["RuntimeConfig"]
             )
         )
@@ -358,26 +362,26 @@ def deserialize_json(data: dict) -> FunctionConfiguration:
         import capo_lambda.types.accelerator_config
 
         out["accelerator_config"] = (
-            capo_lambda.types.accelerator_config.deserialize_json(
+            capo_lambda.types.accelerator_config._deserialize_json(
                 data["AcceleratorConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FunctionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_lambda.types.environment_response
 
-        out["environment"] = capo_lambda.types.environment_response.redact_sensitive(
+        out["environment"] = capo_lambda.types.environment_response._redact_sensitive(
             value["environment"]
         )
     if "image_config_response" in value:
         import capo_lambda.types.image_config_response
 
         out["image_config_response"] = (
-            capo_lambda.types.image_config_response.redact_sensitive(
+            capo_lambda.types.image_config_response._redact_sensitive(
                 value["image_config_response"]
             )
         )
@@ -385,7 +389,7 @@ def redact_sensitive(value: FunctionConfiguration) -> dict[str, Any]:
         import capo_lambda.types.runtime_version_config
 
         out["runtime_version_config"] = (
-            capo_lambda.types.runtime_version_config.redact_sensitive(
+            capo_lambda.types.runtime_version_config._redact_sensitive(
                 value["runtime_version_config"]
             )
         )

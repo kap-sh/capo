@@ -19,13 +19,13 @@ class DetectFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectFacesResponse:
     out: DetectFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FaceDetails") is not None:
         import capo_rekognition.types.face_detail_list
 
         out["face_details"] = (
-            capo_rekognition.types.face_detail_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_detail_list._deserialize_aws_json_1_1(
                 data["FaceDetails"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectFacesResponse:
         import capo_rekognition.types.orientation_correction
 
         out["orientation_correction"] = (
-            capo_rekognition.types.orientation_correction.deserialize_aws_json_1_1(
+            capo_rekognition.types.orientation_correction._deserialize_aws_json_1_1(
                 data["OrientationCorrection"]
             )
         )

@@ -9,13 +9,13 @@ class StoppingCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StoppingCondition) -> dict:
+def _serialize_json(value: StoppingCondition) -> dict:
     out: dict = {}
     out["maxRuntimeInSeconds"] = value.get("max_runtime_in_seconds", 86400)
     return out
 
 
-def deserialize_json(data: dict) -> StoppingCondition:
+def _deserialize_json(data: dict) -> StoppingCondition:
     out: StoppingCondition = {}  # type: ignore[typeddict-item]
     if data.get("maxRuntimeInSeconds") is not None:
         out["max_runtime_in_seconds"] = data["maxRuntimeInSeconds"]

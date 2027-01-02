@@ -59,7 +59,7 @@ McpTargetConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpTargetConfiguration) -> dict:
+def _serialize_json(value: McpTargetConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"McpTargetConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -68,7 +68,7 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         return {
-            "openApiSchema": capo_bedrock_agentcore_control.types.api_schema_configuration.serialize_json(
+            "openApiSchema": capo_bedrock_agentcore_control.types.api_schema_configuration._serialize_json(
                 value["openApiSchema"]
             )
         }
@@ -76,7 +76,7 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         return {
-            "smithyModel": capo_bedrock_agentcore_control.types.api_schema_configuration.serialize_json(
+            "smithyModel": capo_bedrock_agentcore_control.types.api_schema_configuration._serialize_json(
                 value["smithyModel"]
             )
         }
@@ -84,7 +84,7 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration
 
         return {
-            "lambda": capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration.serialize_json(
+            "lambda": capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration._serialize_json(
                 value["lambda"]
             )
         }
@@ -92,7 +92,7 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.mcp_server_target_configuration
 
         return {
-            "mcpServer": capo_bedrock_agentcore_control.types.mcp_server_target_configuration.serialize_json(
+            "mcpServer": capo_bedrock_agentcore_control.types.mcp_server_target_configuration._serialize_json(
                 value["mcpServer"]
             )
         }
@@ -100,7 +100,7 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.api_gateway_target_configuration
 
         return {
-            "apiGateway": capo_bedrock_agentcore_control.types.api_gateway_target_configuration.serialize_json(
+            "apiGateway": capo_bedrock_agentcore_control.types.api_gateway_target_configuration._serialize_json(
                 value["apiGateway"]
             )
         }
@@ -108,7 +108,7 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.connector_target_configuration
 
         return {
-            "connector": capo_bedrock_agentcore_control.types.connector_target_configuration.serialize_json(
+            "connector": capo_bedrock_agentcore_control.types.connector_target_configuration._serialize_json(
                 value["connector"]
             )
         }
@@ -116,12 +116,12 @@ def serialize_json(value: McpTargetConfiguration) -> dict:
         raise SerializationError("McpTargetConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> McpTargetConfiguration:
+def _deserialize_json(data: dict) -> McpTargetConfiguration:
     if data.get("openApiSchema") is not None:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         return {
-            "openApiSchema": capo_bedrock_agentcore_control.types.api_schema_configuration.deserialize_json(
+            "openApiSchema": capo_bedrock_agentcore_control.types.api_schema_configuration._deserialize_json(
                 data["openApiSchema"]
             )
         }
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> McpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         return {
-            "smithyModel": capo_bedrock_agentcore_control.types.api_schema_configuration.deserialize_json(
+            "smithyModel": capo_bedrock_agentcore_control.types.api_schema_configuration._deserialize_json(
                 data["smithyModel"]
             )
         }
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> McpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration
 
         return {
-            "lambda": capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration.deserialize_json(
+            "lambda": capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration._deserialize_json(
                 data["lambda"]
             )
         }
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> McpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.mcp_server_target_configuration
 
         return {
-            "mcpServer": capo_bedrock_agentcore_control.types.mcp_server_target_configuration.deserialize_json(
+            "mcpServer": capo_bedrock_agentcore_control.types.mcp_server_target_configuration._deserialize_json(
                 data["mcpServer"]
             )
         }
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> McpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.api_gateway_target_configuration
 
         return {
-            "apiGateway": capo_bedrock_agentcore_control.types.api_gateway_target_configuration.deserialize_json(
+            "apiGateway": capo_bedrock_agentcore_control.types.api_gateway_target_configuration._deserialize_json(
                 data["apiGateway"]
             )
         }
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> McpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.connector_target_configuration
 
         return {
-            "connector": capo_bedrock_agentcore_control.types.connector_target_configuration.deserialize_json(
+            "connector": capo_bedrock_agentcore_control.types.connector_target_configuration._deserialize_json(
                 data["connector"]
             )
         }
@@ -174,13 +174,13 @@ def deserialize_json(data: dict) -> McpTargetConfiguration:
         raise DeserializationError("McpTargetConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: McpTargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: McpTargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "openApiSchema" in value:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         out["openApiSchema"] = (
-            capo_bedrock_agentcore_control.types.api_schema_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.api_schema_configuration._redact_sensitive(
                 value["openApiSchema"]
             )
         )
@@ -188,7 +188,7 @@ def redact_sensitive(value: McpTargetConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         out["smithyModel"] = (
-            capo_bedrock_agentcore_control.types.api_schema_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.api_schema_configuration._redact_sensitive(
                 value["smithyModel"]
             )
         )
@@ -196,7 +196,7 @@ def redact_sensitive(value: McpTargetConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration
 
         out["lambda"] = (
-            capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.mcp_lambda_target_configuration._redact_sensitive(
                 value["lambda"]
             )
         )
@@ -204,7 +204,7 @@ def redact_sensitive(value: McpTargetConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.mcp_server_target_configuration
 
         out["mcpServer"] = (
-            capo_bedrock_agentcore_control.types.mcp_server_target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.mcp_server_target_configuration._redact_sensitive(
                 value["mcpServer"]
             )
         )

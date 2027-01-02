@@ -35,7 +35,7 @@ class UpdateSecurityPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSecurityPolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSecurityPolicyRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["name"] = value["name"]

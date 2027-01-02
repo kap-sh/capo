@@ -14,12 +14,12 @@ class GetOdbNetworkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetOdbNetworkOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetOdbNetworkOutput:
     out: GetOdbNetworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("odbNetwork") is not None:
         import capo_odb.types.odb_network
 
-        out["odb_network"] = capo_odb.types.odb_network.deserialize_aws_json_1_0(
+        out["odb_network"] = capo_odb.types.odb_network._deserialize_aws_json_1_0(
             data["odbNetwork"]
         )
     return out

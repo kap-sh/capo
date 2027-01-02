@@ -9,9 +9,9 @@ TagOnCreatePolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagOnCreatePolicy) -> str:
+def _serialize_json(value: TagOnCreatePolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TagOnCreatePolicy:
+def _deserialize_json(data: str) -> TagOnCreatePolicy:
     return cast(TagOnCreatePolicy, data)

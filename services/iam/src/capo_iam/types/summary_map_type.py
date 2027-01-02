@@ -15,7 +15,7 @@ summaryMapType: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> summaryMapType:
+def _deserialize_query(el: Element) -> summaryMapType:
     out: summaryMapType = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -24,13 +24,13 @@ def deserialize_query(el: Element) -> summaryMapType:
             continue
         import capo_iam.types.summary_key_type
 
-        key = capo_iam.types.summary_key_type.deserialize_query(key_element)
+        key = capo_iam.types.summary_key_type._deserialize_query(key_element)
         value = int(str(value_element.text))
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> summaryMapType:
+def _deserialize_query_flat(parent: Element, tag: str) -> summaryMapType:
     out: summaryMapType = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -39,7 +39,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> summaryMapType:
             continue
         import capo_iam.types.summary_key_type
 
-        key = capo_iam.types.summary_key_type.deserialize_query(key_element)
+        key = capo_iam.types.summary_key_type._deserialize_query(key_element)
         value = int(str(value_element.text))
         out[key] = value
     return out

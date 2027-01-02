@@ -17,10 +17,12 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_swf.types.resource_tag_list
 
-    out["tags"] = capo_swf.types.resource_tag_list.serialize_aws_json_1_0(value["tags"])
+    out["tags"] = capo_swf.types.resource_tag_list._serialize_aws_json_1_0(
+        value["tags"]
+    )
     return out

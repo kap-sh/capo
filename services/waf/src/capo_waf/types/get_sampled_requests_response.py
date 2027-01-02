@@ -22,13 +22,13 @@ class GetSampledRequestsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSampledRequestsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSampledRequestsResponse:
     out: GetSampledRequestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SampledRequests") is not None:
         import capo_waf.types.sampled_http_requests
 
         out["sampled_requests"] = (
-            capo_waf.types.sampled_http_requests.deserialize_aws_json_1_1(
+            capo_waf.types.sampled_http_requests._deserialize_aws_json_1_1(
                 data["SampledRequests"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSampledRequestsResponse:
     if data.get("TimeWindow") is not None:
         import capo_waf.types.time_window
 
-        out["time_window"] = capo_waf.types.time_window.deserialize_aws_json_1_1(
+        out["time_window"] = capo_waf.types.time_window._deserialize_aws_json_1_1(
             data["TimeWindow"]
         )
     return out

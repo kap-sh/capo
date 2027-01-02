@@ -19,13 +19,13 @@ class CreateCidrCollectionResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateCidrCollectionResponse:
+def _deserialize_xml(el: Element) -> CreateCidrCollectionResponse:
     out: CreateCidrCollectionResponse = {}  # type: ignore[typeddict-item]
     child_collection = el.find("Collection")
     if child_collection is not None:
         import capo_route_53.types.cidr_collection
 
-        out["collection"] = capo_route_53.types.cidr_collection.deserialize_xml(
+        out["collection"] = capo_route_53.types.cidr_collection._deserialize_xml(
             child_collection
         )
     return out

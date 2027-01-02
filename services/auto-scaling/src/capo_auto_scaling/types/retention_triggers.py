@@ -18,26 +18,26 @@ class RetentionTriggers(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RetentionTriggers, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "terminate_hook_abandon" in value:
         import capo_auto_scaling.types.retention_action
 
-        capo_auto_scaling.types.retention_action.serialize_query(
+        capo_auto_scaling.types.retention_action._serialize_query(
             value["terminate_hook_abandon"], pairs, f"{key_prefix}TerminateHookAbandon"
         )
 
 
-def deserialize_query(el: Element) -> RetentionTriggers:
+def _deserialize_query(el: Element) -> RetentionTriggers:
     out: RetentionTriggers = {}  # type: ignore[typeddict-item]
     child_terminate_hook_abandon = el.find("TerminateHookAbandon")
     if child_terminate_hook_abandon is not None:
         import capo_auto_scaling.types.retention_action
 
         out["terminate_hook_abandon"] = (
-            capo_auto_scaling.types.retention_action.deserialize_query(
+            capo_auto_scaling.types.retention_action._deserialize_query(
                 child_terminate_hook_abandon
             )
         )

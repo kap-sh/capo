@@ -21,19 +21,19 @@ class SendWhatsAppMessageInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendWhatsAppMessageInput) -> dict:
+def _serialize_json(value: SendWhatsAppMessageInput) -> dict:
     out: dict = {}
     out["originationPhoneNumberId"] = value["origination_phone_number_id"]
     import capo_socialmessaging.types.whats_app_message_blob
 
-    out["message"] = capo_socialmessaging.types.whats_app_message_blob.serialize_json(
+    out["message"] = capo_socialmessaging.types.whats_app_message_blob._serialize_json(
         value["message"]
     )
     out["metaApiVersion"] = value["meta_api_version"]
     return out
 
 
-def redact_sensitive(value: SendWhatsAppMessageInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendWhatsAppMessageInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

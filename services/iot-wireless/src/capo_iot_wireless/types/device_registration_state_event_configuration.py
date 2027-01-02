@@ -21,13 +21,13 @@ class DeviceRegistrationStateEventConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceRegistrationStateEventConfiguration) -> dict:
+def _serialize_json(value: DeviceRegistrationStateEventConfiguration) -> dict:
     out: dict = {}
     if "sidewalk" in value:
         import capo_iot_wireless.types.sidewalk_event_notification_configurations
 
         out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_event_notification_configurations.serialize_json(
+            capo_iot_wireless.types.sidewalk_event_notification_configurations._serialize_json(
                 value["sidewalk"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DeviceRegistrationStateEventConfiguration) -> dict:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["WirelessDeviceIdEventTopic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.serialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._serialize_json(
                 value["wireless_device_id_event_topic"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeviceRegistrationStateEventConfiguration:
+def _deserialize_json(data: dict) -> DeviceRegistrationStateEventConfiguration:
     out: DeviceRegistrationStateEventConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_event_notification_configurations
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_event_notification_configurations.deserialize_json(
+            capo_iot_wireless.types.sidewalk_event_notification_configurations._deserialize_json(
                 data["Sidewalk"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DeviceRegistrationStateEventConfiguration:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["wireless_device_id_event_topic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.deserialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._deserialize_json(
                 data["WirelessDeviceIdEventTopic"]
             )
         )

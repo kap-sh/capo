@@ -23,27 +23,27 @@ class SearchResultBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResultBlock) -> dict:
+def _serialize_json(value: SearchResultBlock) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     out["title"] = value["title"]
     import capo_bedrock_runtime.types.search_result_content_blocks
 
     out["content"] = (
-        capo_bedrock_runtime.types.search_result_content_blocks.serialize_json(
+        capo_bedrock_runtime.types.search_result_content_blocks._serialize_json(
             value["content"]
         )
     )
     if "citations" in value:
         import capo_bedrock_runtime.types.citations_config
 
-        out["citations"] = capo_bedrock_runtime.types.citations_config.serialize_json(
+        out["citations"] = capo_bedrock_runtime.types.citations_config._serialize_json(
             value["citations"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SearchResultBlock:
+def _deserialize_json(data: dict) -> SearchResultBlock:
     out: SearchResultBlock = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SearchResultBlock:
         import capo_bedrock_runtime.types.search_result_content_blocks
 
         out["content"] = (
-            capo_bedrock_runtime.types.search_result_content_blocks.deserialize_json(
+            capo_bedrock_runtime.types.search_result_content_blocks._deserialize_json(
                 data["content"]
             )
         )
@@ -66,7 +66,9 @@ def deserialize_json(data: dict) -> SearchResultBlock:
     if data.get("citations") is not None:
         import capo_bedrock_runtime.types.citations_config
 
-        out["citations"] = capo_bedrock_runtime.types.citations_config.deserialize_json(
-            data["citations"]
+        out["citations"] = (
+            capo_bedrock_runtime.types.citations_config._deserialize_json(
+                data["citations"]
+            )
         )
     return out

@@ -14,19 +14,21 @@ class FilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCriteria) -> dict:
+def _serialize_json(value: FilterCriteria) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_lambda.types.filter_list
 
-        out["Filters"] = capo_lambda.types.filter_list.serialize_json(value["filters"])
+        out["Filters"] = capo_lambda.types.filter_list._serialize_json(value["filters"])
     return out
 
 
-def deserialize_json(data: dict) -> FilterCriteria:
+def _deserialize_json(data: dict) -> FilterCriteria:
     out: FilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Filters") is not None:
         import capo_lambda.types.filter_list
 
-        out["filters"] = capo_lambda.types.filter_list.deserialize_json(data["Filters"])
+        out["filters"] = capo_lambda.types.filter_list._deserialize_json(
+            data["Filters"]
+        )
     return out

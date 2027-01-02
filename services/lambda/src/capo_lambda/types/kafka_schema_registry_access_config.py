@@ -19,12 +19,12 @@ class KafkaSchemaRegistryAccessConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaRegistryAccessConfig) -> dict:
+def _serialize_json(value: KafkaSchemaRegistryAccessConfig) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_lambda.types.kafka_schema_registry_auth_type
 
-        out["Type"] = capo_lambda.types.kafka_schema_registry_auth_type.serialize_json(
+        out["Type"] = capo_lambda.types.kafka_schema_registry_auth_type._serialize_json(
             value["type"]
         )
     if "uri" in value:
@@ -32,13 +32,13 @@ def serialize_json(value: KafkaSchemaRegistryAccessConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KafkaSchemaRegistryAccessConfig:
+def _deserialize_json(data: dict) -> KafkaSchemaRegistryAccessConfig:
     out: KafkaSchemaRegistryAccessConfig = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_lambda.types.kafka_schema_registry_auth_type
 
         out["type"] = (
-            capo_lambda.types.kafka_schema_registry_auth_type.deserialize_json(
+            capo_lambda.types.kafka_schema_registry_auth_type._deserialize_json(
                 data["Type"]
             )
         )

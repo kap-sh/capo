@@ -45,13 +45,13 @@ class RtmpGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpGroupSettings) -> dict:
+def _serialize_json(value: RtmpGroupSettings) -> dict:
     out: dict = {}
     if "ad_markers" in value:
         import capo_medialive.types.__list_of_rtmp_ad_markers
 
         out["adMarkers"] = (
-            capo_medialive.types.__list_of_rtmp_ad_markers.serialize_json(
+            capo_medialive.types.__list_of_rtmp_ad_markers._serialize_json(
                 value["ad_markers"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: RtmpGroupSettings) -> dict:
         import capo_medialive.types.authentication_scheme
 
         out["authenticationScheme"] = (
-            capo_medialive.types.authentication_scheme.serialize_json(
+            capo_medialive.types.authentication_scheme._serialize_json(
                 value["authentication_scheme"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: RtmpGroupSettings) -> dict:
         import capo_medialive.types.rtmp_cache_full_behavior
 
         out["cacheFullBehavior"] = (
-            capo_medialive.types.rtmp_cache_full_behavior.serialize_json(
+            capo_medialive.types.rtmp_cache_full_behavior._serialize_json(
                 value["cache_full_behavior"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_json(value: RtmpGroupSettings) -> dict:
     if "caption_data" in value:
         import capo_medialive.types.rtmp_caption_data
 
-        out["captionData"] = capo_medialive.types.rtmp_caption_data.serialize_json(
+        out["captionData"] = capo_medialive.types.rtmp_caption_data._serialize_json(
             value["caption_data"]
         )
     if "input_loss_action" in value:
         import capo_medialive.types.input_loss_action_for_rtmp_out
 
         out["inputLossAction"] = (
-            capo_medialive.types.input_loss_action_for_rtmp_out.serialize_json(
+            capo_medialive.types.input_loss_action_for_rtmp_out._serialize_json(
                 value["input_loss_action"]
             )
         )
@@ -93,20 +93,20 @@ def serialize_json(value: RtmpGroupSettings) -> dict:
         import capo_medialive.types.include_filler_nal_units
 
         out["includeFillerNalUnits"] = (
-            capo_medialive.types.include_filler_nal_units.serialize_json(
+            capo_medialive.types.include_filler_nal_units._serialize_json(
                 value["include_filler_nal_units"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RtmpGroupSettings:
+def _deserialize_json(data: dict) -> RtmpGroupSettings:
     out: RtmpGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:
         import capo_medialive.types.__list_of_rtmp_ad_markers
 
         out["ad_markers"] = (
-            capo_medialive.types.__list_of_rtmp_ad_markers.deserialize_json(
+            capo_medialive.types.__list_of_rtmp_ad_markers._deserialize_json(
                 data["adMarkers"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> RtmpGroupSettings:
         import capo_medialive.types.authentication_scheme
 
         out["authentication_scheme"] = (
-            capo_medialive.types.authentication_scheme.deserialize_json(
+            capo_medialive.types.authentication_scheme._deserialize_json(
                 data["authenticationScheme"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> RtmpGroupSettings:
         import capo_medialive.types.rtmp_cache_full_behavior
 
         out["cache_full_behavior"] = (
-            capo_medialive.types.rtmp_cache_full_behavior.deserialize_json(
+            capo_medialive.types.rtmp_cache_full_behavior._deserialize_json(
                 data["cacheFullBehavior"]
             )
         )
@@ -131,14 +131,14 @@ def deserialize_json(data: dict) -> RtmpGroupSettings:
     if data.get("captionData") is not None:
         import capo_medialive.types.rtmp_caption_data
 
-        out["caption_data"] = capo_medialive.types.rtmp_caption_data.deserialize_json(
+        out["caption_data"] = capo_medialive.types.rtmp_caption_data._deserialize_json(
             data["captionData"]
         )
     if data.get("inputLossAction") is not None:
         import capo_medialive.types.input_loss_action_for_rtmp_out
 
         out["input_loss_action"] = (
-            capo_medialive.types.input_loss_action_for_rtmp_out.deserialize_json(
+            capo_medialive.types.input_loss_action_for_rtmp_out._deserialize_json(
                 data["inputLossAction"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> RtmpGroupSettings:
         import capo_medialive.types.include_filler_nal_units
 
         out["include_filler_nal_units"] = (
-            capo_medialive.types.include_filler_nal_units.deserialize_json(
+            capo_medialive.types.include_filler_nal_units._deserialize_json(
                 data["includeFillerNalUnits"]
             )
         )

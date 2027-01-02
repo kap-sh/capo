@@ -11,7 +11,7 @@ IntentMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntentMetadataList:
+def _deserialize_json(data: list) -> IntentMetadataList:
     import capo_lex_model_building_service.types.intent_metadata
 
     out: IntentMetadataList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> IntentMetadataList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.intent_metadata.deserialize_json(item)
+            capo_lex_model_building_service.types.intent_metadata._deserialize_json(
+                item
+            )
         )
     return out

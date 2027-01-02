@@ -26,7 +26,7 @@ class AddApplicationOutputResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddApplicationOutputResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddApplicationOutputResponse:
     out: AddApplicationOutputResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationARN") is not None:
         out["application_arn"] = data["ApplicationARN"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> AddApplicationOutputResponse:
         import capo_kinesis_analytics_v2.types.output_descriptions
 
         out["output_descriptions"] = (
-            capo_kinesis_analytics_v2.types.output_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.output_descriptions._deserialize_aws_json_1_1(
                 data["OutputDescriptions"]
             )
         )

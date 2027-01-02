@@ -9,9 +9,9 @@ DimensionValueOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionValueOperator) -> str:
+def _serialize_json(value: DimensionValueOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DimensionValueOperator:
+def _deserialize_json(data: str) -> DimensionValueOperator:
     return cast(DimensionValueOperator, data)

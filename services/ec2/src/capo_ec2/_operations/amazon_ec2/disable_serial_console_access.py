@@ -39,7 +39,7 @@ def handle_response(
 ) -> (
     capo_ec2.types.disable_serial_console_access_result.DisableSerialConsoleAccessResult
 ):
-    out: capo_ec2.types.disable_serial_console_access_result.DisableSerialConsoleAccessResult = capo_ec2.types.disable_serial_console_access_result.deserialize_ec2_query(
+    out: capo_ec2.types.disable_serial_console_access_result.DisableSerialConsoleAccessResult = capo_ec2.types.disable_serial_console_access_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -50,7 +50,7 @@ async def async_handle_response(
 ) -> (
     capo_ec2.types.disable_serial_console_access_result.DisableSerialConsoleAccessResult
 ):
-    out: capo_ec2.types.disable_serial_console_access_result.DisableSerialConsoleAccessResult = capo_ec2.types.disable_serial_console_access_result.deserialize_ec2_query(
+    out: capo_ec2.types.disable_serial_console_access_result.DisableSerialConsoleAccessResult = capo_ec2.types.disable_serial_console_access_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -102,7 +102,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DisableSerialConsoleAccess"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.disable_serial_console_access_request.serialize_ec2_query(
+    capo_ec2.types.disable_serial_console_access_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

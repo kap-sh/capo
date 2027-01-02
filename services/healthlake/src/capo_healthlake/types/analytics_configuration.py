@@ -14,23 +14,25 @@ class AnalyticsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AnalyticsConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: AnalyticsConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_healthlake.types.analytics_status
 
-        out["Status"] = capo_healthlake.types.analytics_status.serialize_aws_json_1_0(
+        out["Status"] = capo_healthlake.types.analytics_status._serialize_aws_json_1_0(
             value["status"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AnalyticsConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AnalyticsConfiguration:
     out: AnalyticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_healthlake.types.analytics_status
 
-        out["status"] = capo_healthlake.types.analytics_status.deserialize_aws_json_1_0(
-            data["Status"]
+        out["status"] = (
+            capo_healthlake.types.analytics_status._deserialize_aws_json_1_0(
+                data["Status"]
+            )
         )
     return out

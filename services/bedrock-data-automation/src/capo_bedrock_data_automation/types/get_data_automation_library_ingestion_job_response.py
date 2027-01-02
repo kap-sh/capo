@@ -16,13 +16,13 @@ class GetDataAutomationLibraryIngestionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataAutomationLibraryIngestionJobResponse:
+def _deserialize_json(data: dict) -> GetDataAutomationLibraryIngestionJobResponse:
     out: GetDataAutomationLibraryIngestionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         import capo_bedrock_data_automation.types.data_automation_library_ingestion_job
 
         out["job"] = (
-            capo_bedrock_data_automation.types.data_automation_library_ingestion_job.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_ingestion_job._deserialize_json(
                 data["job"]
             )
         )

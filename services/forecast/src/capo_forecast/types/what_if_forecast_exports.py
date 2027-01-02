@@ -11,7 +11,7 @@ WhatIfForecastExports: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WhatIfForecastExports:
+def _deserialize_aws_json_1_1(data: list) -> WhatIfForecastExports:
     import capo_forecast.types.what_if_forecast_export_summary
 
     out: WhatIfForecastExports = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WhatIfForecastExports:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.what_if_forecast_export_summary.deserialize_aws_json_1_1(
+            capo_forecast.types.what_if_forecast_export_summary._deserialize_aws_json_1_1(
                 item
             )
         )

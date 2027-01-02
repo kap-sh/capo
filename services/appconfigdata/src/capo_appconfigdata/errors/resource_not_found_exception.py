@@ -22,7 +22,7 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceNotFoundException_:
+def _deserialize_json(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ResourceNotFoundException_:
     if data.get("ReferencedBy") is not None:
         import capo_appconfigdata.types.string_map
 
-        out["referenced_by"] = capo_appconfigdata.types.string_map.deserialize_json(
+        out["referenced_by"] = capo_appconfigdata.types.string_map._deserialize_json(
             data["ReferencedBy"]
         )
     return out
@@ -60,7 +60,7 @@ class ResourceNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

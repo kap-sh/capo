@@ -21,13 +21,13 @@ class TableFieldLinkContentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldLinkContentConfiguration) -> dict:
+def _serialize_json(value: TableFieldLinkContentConfiguration) -> dict:
     out: dict = {}
     if "custom_text_content" in value:
         import capo_quicksight.types.table_field_custom_text_content
 
         out["CustomTextContent"] = (
-            capo_quicksight.types.table_field_custom_text_content.serialize_json(
+            capo_quicksight.types.table_field_custom_text_content._serialize_json(
                 value["custom_text_content"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TableFieldLinkContentConfiguration) -> dict:
         import capo_quicksight.types.table_field_custom_icon_content
 
         out["CustomIconContent"] = (
-            capo_quicksight.types.table_field_custom_icon_content.serialize_json(
+            capo_quicksight.types.table_field_custom_icon_content._serialize_json(
                 value["custom_icon_content"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldLinkContentConfiguration:
+def _deserialize_json(data: dict) -> TableFieldLinkContentConfiguration:
     out: TableFieldLinkContentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CustomTextContent") is not None:
         import capo_quicksight.types.table_field_custom_text_content
 
         out["custom_text_content"] = (
-            capo_quicksight.types.table_field_custom_text_content.deserialize_json(
+            capo_quicksight.types.table_field_custom_text_content._deserialize_json(
                 data["CustomTextContent"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TableFieldLinkContentConfiguration:
         import capo_quicksight.types.table_field_custom_icon_content
 
         out["custom_icon_content"] = (
-            capo_quicksight.types.table_field_custom_icon_content.deserialize_json(
+            capo_quicksight.types.table_field_custom_icon_content._deserialize_json(
                 data["CustomIconContent"]
             )
         )

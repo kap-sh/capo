@@ -20,7 +20,7 @@ class DescribeSoftwareAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSoftwareAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSoftwareAssociationsRequest) -> dict:
     out: dict = {}
     if "associated_resource" in value:
         out["AssociatedResource"] = value["associated_resource"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DescribeSoftwareAssociationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSoftwareAssociationsRequest) -> dict:
+def _serialize_cbor(value: DescribeSoftwareAssociationsRequest) -> dict:
     out: dict = {}
     if "associated_resource" in value:
         out["AssociatedResource"] = value["associated_resource"]

@@ -13,19 +13,23 @@ TargetReservationValueSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TargetReservationValueSet:
+def _deserialize_ec2_query(el: Element) -> TargetReservationValueSet:
     import capo_ec2.types.target_reservation_value
 
     out: TargetReservationValueSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.target_reservation_value.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.target_reservation_value._deserialize_ec2_query(child)
+        )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> TargetReservationValueSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> TargetReservationValueSet:
     import capo_ec2.types.target_reservation_value
 
     out: TargetReservationValueSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.target_reservation_value.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.target_reservation_value._deserialize_ec2_query(child)
+        )
     return out

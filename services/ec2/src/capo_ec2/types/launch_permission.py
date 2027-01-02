@@ -23,7 +23,7 @@ class LaunchPermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchPermission, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,12 +41,12 @@ def serialize_ec2_query(
     if "group" in value:
         import capo_ec2.types.permission_group
 
-        capo_ec2.types.permission_group.serialize_ec2_query(
+        capo_ec2.types.permission_group._serialize_ec2_query(
             value["group"], pairs, f"{key_prefix}Group"
         )
 
 
-def deserialize_ec2_query(el: Element) -> LaunchPermission:
+def _deserialize_ec2_query(el: Element) -> LaunchPermission:
     out: LaunchPermission = {}  # type: ignore[typeddict-item]
     child_organization_arn = el.find("organizationArn")
     if child_organization_arn is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> LaunchPermission:
     if child_group is not None:
         import capo_ec2.types.permission_group
 
-        out["group"] = capo_ec2.types.permission_group.deserialize_ec2_query(
+        out["group"] = capo_ec2.types.permission_group._deserialize_ec2_query(
             child_group
         )
     return out

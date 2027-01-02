@@ -19,19 +19,19 @@ class WriteOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteOperation) -> dict:
+def _serialize_json(value: WriteOperation) -> dict:
     out: dict = {}
     if "add_object" in value:
         import capo_lakeformation.types.add_object_input
 
-        out["AddObject"] = capo_lakeformation.types.add_object_input.serialize_json(
+        out["AddObject"] = capo_lakeformation.types.add_object_input._serialize_json(
             value["add_object"]
         )
     if "delete_object" in value:
         import capo_lakeformation.types.delete_object_input
 
         out["DeleteObject"] = (
-            capo_lakeformation.types.delete_object_input.serialize_json(
+            capo_lakeformation.types.delete_object_input._serialize_json(
                 value["delete_object"]
             )
         )

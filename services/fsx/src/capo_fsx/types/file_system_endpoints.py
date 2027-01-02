@@ -16,13 +16,13 @@ class FileSystemEndpoints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileSystemEndpoints:
+def _deserialize_aws_json_1_1(data: dict) -> FileSystemEndpoints:
     out: FileSystemEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("Intercluster") is not None:
         import capo_fsx.types.file_system_endpoint
 
         out["intercluster"] = (
-            capo_fsx.types.file_system_endpoint.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_endpoint._deserialize_aws_json_1_1(
                 data["Intercluster"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemEndpoints:
         import capo_fsx.types.file_system_endpoint
 
         out["management"] = (
-            capo_fsx.types.file_system_endpoint.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_endpoint._deserialize_aws_json_1_1(
                 data["Management"]
             )
         )

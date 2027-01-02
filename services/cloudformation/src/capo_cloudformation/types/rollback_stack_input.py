@@ -32,7 +32,7 @@ class RollbackStackInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RollbackStackInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,6 +54,6 @@ def serialize_query(
     if "deployment_config" in value:
         import capo_cloudformation.types.deployment_config
 
-        capo_cloudformation.types.deployment_config.serialize_query(
+        capo_cloudformation.types.deployment_config._serialize_query(
             value["deployment_config"], pairs, f"{key_prefix}DeploymentConfig"
         )

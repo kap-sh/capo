@@ -10,5 +10,5 @@ BrowserActionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BrowserActionStatus:
+def _deserialize_json(data: str) -> BrowserActionStatus:
     return cast(BrowserActionStatus, data)

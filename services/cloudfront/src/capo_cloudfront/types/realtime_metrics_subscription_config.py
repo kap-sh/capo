@@ -16,20 +16,20 @@ class RealtimeMetricsSubscriptionConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: RealtimeMetricsSubscriptionConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.realtime_metrics_subscription_status
 
-    capo_cloudfront.types.realtime_metrics_subscription_status.serialize_xml(
+    capo_cloudfront.types.realtime_metrics_subscription_status._serialize_xml(
         value["realtime_metrics_subscription_status"],
         el,
         "RealtimeMetricsSubscriptionStatus",
     )
 
 
-def deserialize_xml(el: Element) -> RealtimeMetricsSubscriptionConfig:
+def _deserialize_xml(el: Element) -> RealtimeMetricsSubscriptionConfig:
     out: RealtimeMetricsSubscriptionConfig = {}  # type: ignore[typeddict-item]
     child_realtime_metrics_subscription_status = el.find(
         "RealtimeMetricsSubscriptionStatus"
@@ -38,7 +38,7 @@ def deserialize_xml(el: Element) -> RealtimeMetricsSubscriptionConfig:
         import capo_cloudfront.types.realtime_metrics_subscription_status
 
         out["realtime_metrics_subscription_status"] = (
-            capo_cloudfront.types.realtime_metrics_subscription_status.deserialize_xml(
+            capo_cloudfront.types.realtime_metrics_subscription_status._deserialize_xml(
                 child_realtime_metrics_subscription_status
             )
         )

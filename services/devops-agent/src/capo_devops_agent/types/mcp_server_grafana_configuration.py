@@ -23,7 +23,7 @@ class MCPServerGrafanaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerGrafanaConfiguration) -> dict:
+def _serialize_json(value: MCPServerGrafanaConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     if "organization_id" in value:
@@ -31,21 +31,21 @@ def serialize_json(value: MCPServerGrafanaConfiguration) -> dict:
     if "tools" in value:
         import capo_devops_agent.types.mcp_tools_list
 
-        out["tools"] = capo_devops_agent.types.mcp_tools_list.serialize_json(
+        out["tools"] = capo_devops_agent.types.mcp_tools_list._serialize_json(
             value["tools"]
         )
     if "enabled_elevated_tools" in value:
         import capo_devops_agent.types.mcp_tool_details_list
 
         out["enabledElevatedTools"] = (
-            capo_devops_agent.types.mcp_tool_details_list.serialize_json(
+            capo_devops_agent.types.mcp_tool_details_list._serialize_json(
                 value["enabled_elevated_tools"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerGrafanaConfiguration:
+def _deserialize_json(data: dict) -> MCPServerGrafanaConfiguration:
     out: MCPServerGrafanaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> MCPServerGrafanaConfiguration:
     if data.get("tools") is not None:
         import capo_devops_agent.types.mcp_tools_list
 
-        out["tools"] = capo_devops_agent.types.mcp_tools_list.deserialize_json(
+        out["tools"] = capo_devops_agent.types.mcp_tools_list._deserialize_json(
             data["tools"]
         )
     if data.get("enabledElevatedTools") is not None:
         import capo_devops_agent.types.mcp_tool_details_list
 
         out["enabled_elevated_tools"] = (
-            capo_devops_agent.types.mcp_tool_details_list.deserialize_json(
+            capo_devops_agent.types.mcp_tool_details_list._deserialize_json(
                 data["enabledElevatedTools"]
             )
         )

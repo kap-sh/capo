@@ -11,7 +11,7 @@ MetricsSource: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricsSource:
+def _deserialize_aws_json_1_0(data: list) -> MetricsSource:
     import capo_compute_optimizer.types.metric_source
 
     out: MetricsSource = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> MetricsSource:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.metric_source.deserialize_aws_json_1_0(item)
+            capo_compute_optimizer.types.metric_source._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricsSource:
+def _deserialize_cbor(data: list) -> MetricsSource:
     import capo_compute_optimizer.types.metric_source
 
     out: MetricsSource = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_compute_optimizer.types.metric_source.deserialize_cbor(item))
+        out.append(capo_compute_optimizer.types.metric_source._deserialize_cbor(item))
     return out

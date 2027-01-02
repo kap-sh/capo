@@ -14,13 +14,13 @@ class AcrLevelConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcrLevelConfigType) -> dict:
+def _serialize_aws_json_1_1(value: AcrLevelConfigType) -> dict:
     out: dict = {}
     out["AcrValue"] = value["acr_value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AcrLevelConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> AcrLevelConfigType:
     out: AcrLevelConfigType = {}  # type: ignore[typeddict-item]
     if data.get("AcrValue") is not None:
         out["acr_value"] = data["AcrValue"]

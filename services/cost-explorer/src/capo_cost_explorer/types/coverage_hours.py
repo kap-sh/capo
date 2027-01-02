@@ -29,7 +29,7 @@ class CoverageHours(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CoverageHours:
+def _deserialize_aws_json_1_1(data: dict) -> CoverageHours:
     out: CoverageHours = {}  # type: ignore[typeddict-item]
     if data.get("OnDemandHours") is not None:
         out["on_demand_hours"] = data["OnDemandHours"]

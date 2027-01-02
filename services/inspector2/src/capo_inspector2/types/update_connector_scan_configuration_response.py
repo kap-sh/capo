@@ -8,6 +8,6 @@ class UpdateConnectorScanConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConnectorScanConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateConnectorScanConfigurationResponse:
     out: UpdateConnectorScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

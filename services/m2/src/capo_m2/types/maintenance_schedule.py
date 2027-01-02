@@ -16,14 +16,14 @@ class MaintenanceSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MaintenanceSchedule:
+def _deserialize_json(data: dict) -> MaintenanceSchedule:
     out: MaintenanceSchedule = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_m2.types.timestamp
 
-        out["start_time"] = capo_m2.types.timestamp.deserialize_json(data["startTime"])
+        out["start_time"] = capo_m2.types.timestamp._deserialize_json(data["startTime"])
     if data.get("endTime") is not None:
         import capo_m2.types.timestamp
 
-        out["end_time"] = capo_m2.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_m2.types.timestamp._deserialize_json(data["endTime"])
     return out

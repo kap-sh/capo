@@ -56,7 +56,7 @@ class AwsAppSyncGraphQlApiDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
+def _serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
     out: dict = {}
     if "api_id" in value:
         out["ApiId"] = value["api_id"]
@@ -66,7 +66,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_open_id_connect_config_details
 
         out["OpenIdConnectConfig"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_open_id_connect_config_details.serialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_open_id_connect_config_details._serialize_json(
                 value["open_id_connect_config"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_lambda_authorizer_config_details
 
         out["LambdaAuthorizerConfig"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_lambda_authorizer_config_details.serialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_lambda_authorizer_config_details._serialize_json(
                 value["lambda_authorizer_config"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_user_pool_config_details
 
         out["UserPoolConfig"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_user_pool_config_details.serialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_user_pool_config_details._serialize_json(
                 value["user_pool_config"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_log_config_details
 
         out["LogConfig"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_log_config_details.serialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_log_config_details._serialize_json(
                 value["log_config"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_additional_authentication_providers_list
 
         out["AdditionalAuthenticationProviders"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_additional_authentication_providers_list.serialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_additional_authentication_providers_list._serialize_json(
                 value["additional_authentication_providers"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
+def _deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
     out: AwsAppSyncGraphQlApiDetails = {}  # type: ignore[typeddict-item]
     if data.get("ApiId") is not None:
         out["api_id"] = data["ApiId"]
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_open_id_connect_config_details
 
         out["open_id_connect_config"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_open_id_connect_config_details.deserialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_open_id_connect_config_details._deserialize_json(
                 data["OpenIdConnectConfig"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_lambda_authorizer_config_details
 
         out["lambda_authorizer_config"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_lambda_authorizer_config_details.deserialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_lambda_authorizer_config_details._deserialize_json(
                 data["LambdaAuthorizerConfig"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_user_pool_config_details
 
         out["user_pool_config"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_user_pool_config_details.deserialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_user_pool_config_details._deserialize_json(
                 data["UserPoolConfig"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_log_config_details
 
         out["log_config"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_log_config_details.deserialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_log_config_details._deserialize_json(
                 data["LogConfig"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiDetails:
         import capo_securityhub.types.aws_app_sync_graph_ql_api_additional_authentication_providers_list
 
         out["additional_authentication_providers"] = (
-            capo_securityhub.types.aws_app_sync_graph_ql_api_additional_authentication_providers_list.deserialize_json(
+            capo_securityhub.types.aws_app_sync_graph_ql_api_additional_authentication_providers_list._deserialize_json(
                 data["AdditionalAuthenticationProviders"]
             )
         )

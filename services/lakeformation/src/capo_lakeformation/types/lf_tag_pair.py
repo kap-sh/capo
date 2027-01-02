@@ -22,20 +22,20 @@ class LFTagPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LFTagPair) -> dict:
+def _serialize_json(value: LFTagPair) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     out["TagKey"] = value["tag_key"]
     import capo_lakeformation.types.tag_value_list
 
-    out["TagValues"] = capo_lakeformation.types.tag_value_list.serialize_json(
+    out["TagValues"] = capo_lakeformation.types.tag_value_list._serialize_json(
         value["tag_values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LFTagPair:
+def _deserialize_json(data: dict) -> LFTagPair:
     out: LFTagPair = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> LFTagPair:
     if data.get("TagValues") is not None:
         import capo_lakeformation.types.tag_value_list
 
-        out["tag_values"] = capo_lakeformation.types.tag_value_list.deserialize_json(
+        out["tag_values"] = capo_lakeformation.types.tag_value_list._deserialize_json(
             data["TagValues"]
         )
     else:

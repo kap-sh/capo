@@ -38,7 +38,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -49,27 +49,29 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("targetSelection") is not None:
         import capo_iot.types.target_selection
 
-        out["target_selection"] = capo_iot.types.target_selection.deserialize_json(
+        out["target_selection"] = capo_iot.types.target_selection._deserialize_json(
             data["targetSelection"]
         )
     if data.get("status") is not None:
         import capo_iot.types.job_status
 
-        out["status"] = capo_iot.types.job_status.deserialize_json(data["status"])
+        out["status"] = capo_iot.types.job_status._deserialize_json(data["status"])
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_iot.types.date_type
 
-        out["completed_at"] = capo_iot.types.date_type.deserialize_json(
+        out["completed_at"] = capo_iot.types.date_type._deserialize_json(
             data["completedAt"]
         )
     if data.get("isConcurrent") is not None:

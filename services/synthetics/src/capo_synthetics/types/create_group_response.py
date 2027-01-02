@@ -14,10 +14,10 @@ class CreateGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGroupResponse:
+def _deserialize_json(data: dict) -> CreateGroupResponse:
     out: CreateGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         import capo_synthetics.types.group
 
-        out["group"] = capo_synthetics.types.group.deserialize_json(data["Group"])
+        out["group"] = capo_synthetics.types.group._deserialize_json(data["Group"])
     return out

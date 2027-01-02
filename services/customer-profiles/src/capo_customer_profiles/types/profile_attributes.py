@@ -103,13 +103,13 @@ class ProfileAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileAttributes) -> dict:
+def _serialize_json(value: ProfileAttributes) -> dict:
     out: dict = {}
     if "account_number" in value:
         import capo_customer_profiles.types.profile_dimension
 
         out["AccountNumber"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["account_number"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.extra_length_value_profile_dimension
 
         out["AdditionalInformation"] = (
-            capo_customer_profiles.types.extra_length_value_profile_dimension.serialize_json(
+            capo_customer_profiles.types.extra_length_value_profile_dimension._serialize_json(
                 value["additional_information"]
             )
         )
@@ -125,21 +125,23 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["FirstName"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["first_name"]
             )
         )
     if "last_name" in value:
         import capo_customer_profiles.types.profile_dimension
 
-        out["LastName"] = capo_customer_profiles.types.profile_dimension.serialize_json(
-            value["last_name"]
+        out["LastName"] = (
+            capo_customer_profiles.types.profile_dimension._serialize_json(
+                value["last_name"]
+            )
         )
     if "middle_name" in value:
         import capo_customer_profiles.types.profile_dimension
 
         out["MiddleName"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["middle_name"]
             )
         )
@@ -147,7 +149,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["GenderString"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["gender_string"]
             )
         )
@@ -155,21 +157,21 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["PartyTypeString"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["party_type_string"]
             )
         )
     if "birth_date" in value:
         import capo_customer_profiles.types.date_dimension
 
-        out["BirthDate"] = capo_customer_profiles.types.date_dimension.serialize_json(
+        out["BirthDate"] = capo_customer_profiles.types.date_dimension._serialize_json(
             value["birth_date"]
         )
     if "phone_number" in value:
         import capo_customer_profiles.types.profile_dimension
 
         out["PhoneNumber"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["phone_number"]
             )
         )
@@ -177,7 +179,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["BusinessName"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["business_name"]
             )
         )
@@ -185,7 +187,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["BusinessPhoneNumber"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["business_phone_number"]
             )
         )
@@ -193,7 +195,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["HomePhoneNumber"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["home_phone_number"]
             )
         )
@@ -201,7 +203,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["MobilePhoneNumber"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["mobile_phone_number"]
             )
         )
@@ -209,7 +211,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["EmailAddress"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["email_address"]
             )
         )
@@ -217,7 +219,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["PersonalEmailAddress"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["personal_email_address"]
             )
         )
@@ -225,21 +227,21 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_dimension
 
         out["BusinessEmailAddress"] = (
-            capo_customer_profiles.types.profile_dimension.serialize_json(
+            capo_customer_profiles.types.profile_dimension._serialize_json(
                 value["business_email_address"]
             )
         )
     if "address" in value:
         import capo_customer_profiles.types.address_dimension
 
-        out["Address"] = capo_customer_profiles.types.address_dimension.serialize_json(
+        out["Address"] = capo_customer_profiles.types.address_dimension._serialize_json(
             value["address"]
         )
     if "shipping_address" in value:
         import capo_customer_profiles.types.address_dimension
 
         out["ShippingAddress"] = (
-            capo_customer_profiles.types.address_dimension.serialize_json(
+            capo_customer_profiles.types.address_dimension._serialize_json(
                 value["shipping_address"]
             )
         )
@@ -247,7 +249,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.address_dimension
 
         out["MailingAddress"] = (
-            capo_customer_profiles.types.address_dimension.serialize_json(
+            capo_customer_profiles.types.address_dimension._serialize_json(
                 value["mailing_address"]
             )
         )
@@ -255,7 +257,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.address_dimension
 
         out["BillingAddress"] = (
-            capo_customer_profiles.types.address_dimension.serialize_json(
+            capo_customer_profiles.types.address_dimension._serialize_json(
                 value["billing_address"]
             )
         )
@@ -263,7 +265,7 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.custom_attributes
 
         out["Attributes"] = (
-            capo_customer_profiles.types.custom_attributes.serialize_json(
+            capo_customer_profiles.types.custom_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -271,20 +273,20 @@ def serialize_json(value: ProfileAttributes) -> dict:
         import capo_customer_profiles.types.profile_type_dimension
 
         out["ProfileType"] = (
-            capo_customer_profiles.types.profile_type_dimension.serialize_json(
+            capo_customer_profiles.types.profile_type_dimension._serialize_json(
                 value["profile_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProfileAttributes:
+def _deserialize_json(data: dict) -> ProfileAttributes:
     out: ProfileAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AccountNumber") is not None:
         import capo_customer_profiles.types.profile_dimension
 
         out["account_number"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["AccountNumber"]
             )
         )
@@ -292,7 +294,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.extra_length_value_profile_dimension
 
         out["additional_information"] = (
-            capo_customer_profiles.types.extra_length_value_profile_dimension.deserialize_json(
+            capo_customer_profiles.types.extra_length_value_profile_dimension._deserialize_json(
                 data["AdditionalInformation"]
             )
         )
@@ -300,7 +302,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["first_name"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["FirstName"]
             )
         )
@@ -308,7 +310,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["last_name"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["LastName"]
             )
         )
@@ -316,7 +318,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["middle_name"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["MiddleName"]
             )
         )
@@ -324,7 +326,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["gender_string"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["GenderString"]
             )
         )
@@ -332,7 +334,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["party_type_string"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["PartyTypeString"]
             )
         )
@@ -340,7 +342,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.date_dimension
 
         out["birth_date"] = (
-            capo_customer_profiles.types.date_dimension.deserialize_json(
+            capo_customer_profiles.types.date_dimension._deserialize_json(
                 data["BirthDate"]
             )
         )
@@ -348,7 +350,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["phone_number"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["PhoneNumber"]
             )
         )
@@ -356,7 +358,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["business_name"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["BusinessName"]
             )
         )
@@ -364,7 +366,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["business_phone_number"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["BusinessPhoneNumber"]
             )
         )
@@ -372,7 +374,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["home_phone_number"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["HomePhoneNumber"]
             )
         )
@@ -380,7 +382,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["mobile_phone_number"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["MobilePhoneNumber"]
             )
         )
@@ -388,7 +390,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["email_address"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["EmailAddress"]
             )
         )
@@ -396,7 +398,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["personal_email_address"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["PersonalEmailAddress"]
             )
         )
@@ -404,7 +406,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_dimension
 
         out["business_email_address"] = (
-            capo_customer_profiles.types.profile_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_dimension._deserialize_json(
                 data["BusinessEmailAddress"]
             )
         )
@@ -412,7 +414,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.address_dimension
 
         out["address"] = (
-            capo_customer_profiles.types.address_dimension.deserialize_json(
+            capo_customer_profiles.types.address_dimension._deserialize_json(
                 data["Address"]
             )
         )
@@ -420,7 +422,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.address_dimension
 
         out["shipping_address"] = (
-            capo_customer_profiles.types.address_dimension.deserialize_json(
+            capo_customer_profiles.types.address_dimension._deserialize_json(
                 data["ShippingAddress"]
             )
         )
@@ -428,7 +430,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.address_dimension
 
         out["mailing_address"] = (
-            capo_customer_profiles.types.address_dimension.deserialize_json(
+            capo_customer_profiles.types.address_dimension._deserialize_json(
                 data["MailingAddress"]
             )
         )
@@ -436,7 +438,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.address_dimension
 
         out["billing_address"] = (
-            capo_customer_profiles.types.address_dimension.deserialize_json(
+            capo_customer_profiles.types.address_dimension._deserialize_json(
                 data["BillingAddress"]
             )
         )
@@ -444,7 +446,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.custom_attributes
 
         out["attributes"] = (
-            capo_customer_profiles.types.custom_attributes.deserialize_json(
+            capo_customer_profiles.types.custom_attributes._deserialize_json(
                 data["Attributes"]
             )
         )
@@ -452,7 +454,7 @@ def deserialize_json(data: dict) -> ProfileAttributes:
         import capo_customer_profiles.types.profile_type_dimension
 
         out["profile_type"] = (
-            capo_customer_profiles.types.profile_type_dimension.deserialize_json(
+            capo_customer_profiles.types.profile_type_dimension._deserialize_json(
                 data["ProfileType"]
             )
         )

@@ -16,7 +16,7 @@ class StatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusReason) -> dict:
+def _serialize_json(value: StatusReason) -> dict:
     out: dict = {}
     if "reason_code" in value:
         out["ReasonCode"] = value["reason_code"]
@@ -25,7 +25,7 @@ def serialize_json(value: StatusReason) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StatusReason:
+def _deserialize_json(data: dict) -> StatusReason:
     out: StatusReason = {}  # type: ignore[typeddict-item]
     if data.get("ReasonCode") is not None:
         out["reason_code"] = data["ReasonCode"]

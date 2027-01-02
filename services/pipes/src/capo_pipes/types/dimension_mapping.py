@@ -20,7 +20,7 @@ class DimensionMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionMapping) -> dict:
+def _serialize_json(value: DimensionMapping) -> dict:
     out: dict = {}
     out["DimensionValue"] = value["dimension_value"]
     out["DimensionValueType"] = value["dimension_value_type"]
@@ -28,7 +28,7 @@ def serialize_json(value: DimensionMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DimensionMapping:
+def _deserialize_json(data: dict) -> DimensionMapping:
     out: DimensionMapping = {}  # type: ignore[typeddict-item]
     if data.get("DimensionValue") is not None:
         out["dimension_value"] = data["DimensionValue"]

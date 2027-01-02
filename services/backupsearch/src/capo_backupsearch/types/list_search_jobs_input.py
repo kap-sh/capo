@@ -18,6 +18,6 @@ class ListSearchJobsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSearchJobsInput) -> dict:
+def _serialize_json(value: ListSearchJobsInput) -> dict:
     out: dict = {}
     return out

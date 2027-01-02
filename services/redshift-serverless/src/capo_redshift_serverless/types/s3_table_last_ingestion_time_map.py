@@ -6,7 +6,7 @@ S3TableLastIngestionTimeMap: TypeAlias = dict["str", "str"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3TableLastIngestionTimeMap:
+def _deserialize_aws_json_1_1(data: dict) -> S3TableLastIngestionTimeMap:
     out: S3TableLastIngestionTimeMap = {}
     for key, value in data.items():
         if value is None:

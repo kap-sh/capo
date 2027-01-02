@@ -17,13 +17,13 @@ class SetEndpointAttributesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetEndpointAttributesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}EndpointArn", str(value["endpoint_arn"])))
     import capo_sns.types.map_string_to_string
 
-    capo_sns.types.map_string_to_string.serialize_query(
+    capo_sns.types.map_string_to_string._serialize_query(
         value["attributes"], pairs, f"{key_prefix}Attributes"
     )

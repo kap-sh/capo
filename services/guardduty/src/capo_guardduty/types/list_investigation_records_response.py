@@ -25,29 +25,31 @@ class ListInvestigationRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInvestigationRecordsResponse:
+def _deserialize_json(data: dict) -> ListInvestigationRecordsResponse:
     out: ListInvestigationRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("investigationId") is not None:
         out["investigation_id"] = data["investigationId"]
     if data.get("status") is not None:
         import capo_guardduty.types.investigation_status
 
-        out["status"] = capo_guardduty.types.investigation_status.deserialize_json(
+        out["status"] = capo_guardduty.types.investigation_status._deserialize_json(
             data["status"]
         )
     if data.get("records") is not None:
         import capo_guardduty.types.records
 
-        out["records"] = capo_guardduty.types.records.deserialize_json(data["records"])
+        out["records"] = capo_guardduty.types.records._deserialize_json(data["records"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out
 
 
-def redact_sensitive(value: ListInvestigationRecordsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListInvestigationRecordsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "records" in value:
         import capo_guardduty.types.records
 
-        out["records"] = capo_guardduty.types.records.redact_sensitive(value["records"])
+        out["records"] = capo_guardduty.types.records._redact_sensitive(
+            value["records"]
+        )
     return out

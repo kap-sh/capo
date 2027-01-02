@@ -40,7 +40,7 @@ class PushAPNSMessageTemplateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushAPNSMessageTemplateContent) -> dict:
+def _serialize_json(value: PushAPNSMessageTemplateContent) -> dict:
     out: dict = {}
     if "title" in value:
         out["title"] = value["title"]
@@ -48,7 +48,7 @@ def serialize_json(value: PushAPNSMessageTemplateContent) -> dict:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["body"] = (
-            capo_qconnect.types.message_template_body_content_provider.serialize_json(
+            capo_qconnect.types.message_template_body_content_provider._serialize_json(
                 value["body"]
             )
         )
@@ -64,14 +64,14 @@ def serialize_json(value: PushAPNSMessageTemplateContent) -> dict:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["rawContent"] = (
-            capo_qconnect.types.message_template_body_content_provider.serialize_json(
+            capo_qconnect.types.message_template_body_content_provider._serialize_json(
                 value["raw_content"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PushAPNSMessageTemplateContent:
+def _deserialize_json(data: dict) -> PushAPNSMessageTemplateContent:
     out: PushAPNSMessageTemplateContent = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> PushAPNSMessageTemplateContent:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["body"] = (
-            capo_qconnect.types.message_template_body_content_provider.deserialize_json(
+            capo_qconnect.types.message_template_body_content_provider._deserialize_json(
                 data["body"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> PushAPNSMessageTemplateContent:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["raw_content"] = (
-            capo_qconnect.types.message_template_body_content_provider.deserialize_json(
+            capo_qconnect.types.message_template_body_content_provider._deserialize_json(
                 data["rawContent"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PushAPNSMessageTemplateContent) -> dict[str, Any]:
+def _redact_sensitive(value: PushAPNSMessageTemplateContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -110,7 +110,7 @@ def redact_sensitive(value: PushAPNSMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["body"] = (
-            capo_qconnect.types.message_template_body_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_body_content_provider._redact_sensitive(
                 value["body"]
             )
         )
@@ -124,7 +124,7 @@ def redact_sensitive(value: PushAPNSMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["raw_content"] = (
-            capo_qconnect.types.message_template_body_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_body_content_provider._redact_sensitive(
                 value["raw_content"]
             )
         )

@@ -24,13 +24,13 @@ class ServiceJobPreemptedAttempt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceJobPreemptedAttempt:
+def _deserialize_json(data: dict) -> ServiceJobPreemptedAttempt:
     out: ServiceJobPreemptedAttempt = {}  # type: ignore[typeddict-item]
     if data.get("serviceResourceId") is not None:
         import capo_batch.types.service_resource_id
 
         out["service_resource_id"] = (
-            capo_batch.types.service_resource_id.deserialize_json(
+            capo_batch.types.service_resource_id._deserialize_json(
                 data["serviceResourceId"]
             )
         )

@@ -16,7 +16,7 @@ class AvailabilityZoneGeography(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AvailabilityZoneGeography:
+def _deserialize_ec2_query(el: Element) -> AvailabilityZoneGeography:
     out: AvailabilityZoneGeography = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")
     if child_name is not None:

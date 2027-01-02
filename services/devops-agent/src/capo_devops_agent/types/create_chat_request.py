@@ -22,6 +22,6 @@ class CreateChatRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChatRequest) -> dict:
+def _serialize_json(value: CreateChatRequest) -> dict:
     out: dict = {}
     return out

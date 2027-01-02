@@ -27,12 +27,12 @@ class GetServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceOutput:
+def _deserialize_json(data: dict) -> GetServiceOutput:
     out: GetServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         import capo_application_signals.types.service
 
-        out["service"] = capo_application_signals.types.service.deserialize_json(
+        out["service"] = capo_application_signals.types.service._deserialize_json(
             data["Service"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GetServiceOutput:
         import capo_application_signals.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetServiceOutput:
         import capo_application_signals.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["EndTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetServiceOutput:
         import capo_application_signals.types.log_group_references
 
         out["log_group_references"] = (
-            capo_application_signals.types.log_group_references.deserialize_json(
+            capo_application_signals.types.log_group_references._deserialize_json(
                 data["LogGroupReferences"]
             )
         )

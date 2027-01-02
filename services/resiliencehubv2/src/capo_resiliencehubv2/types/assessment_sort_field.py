@@ -7,5 +7,5 @@ AssessmentSortField: TypeAlias = Literal["STARTED_AT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentSortField) -> str:
+def _serialize_json(value: AssessmentSortField) -> str:
     return value

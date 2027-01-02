@@ -23,29 +23,29 @@ class CreateSubscriberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSubscriberRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSubscriberRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     import capo_budgets.types.notification
 
-    out["Notification"] = capo_budgets.types.notification.serialize_aws_json_1_1(
+    out["Notification"] = capo_budgets.types.notification._serialize_aws_json_1_1(
         value["notification"]
     )
     import capo_budgets.types.subscriber
 
-    out["Subscriber"] = capo_budgets.types.subscriber.serialize_aws_json_1_1(
+    out["Subscriber"] = capo_budgets.types.subscriber._serialize_aws_json_1_1(
         value["subscriber"]
     )
     return out
 
 
-def redact_sensitive(value: CreateSubscriberRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSubscriberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscriber" in value:
         import capo_budgets.types.subscriber
 
-        out["subscriber"] = capo_budgets.types.subscriber.redact_sensitive(
+        out["subscriber"] = capo_budgets.types.subscriber._redact_sensitive(
             value["subscriber"]
         )
     return out

@@ -9,9 +9,9 @@ ConversationRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationRole) -> str:
+def _serialize_json(value: ConversationRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConversationRole:
+def _deserialize_json(data: str) -> ConversationRole:
     return cast(ConversationRole, data)

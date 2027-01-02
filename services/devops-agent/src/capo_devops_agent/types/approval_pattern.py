@@ -17,12 +17,14 @@ class ApprovalPattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalPattern) -> dict:
+def _serialize_json(value: ApprovalPattern) -> dict:
     out: dict = {}
     out["tool"] = value["tool"]
     import capo_devops_agent.types.approval_argument_pins
 
-    out["argumentPins"] = capo_devops_agent.types.approval_argument_pins.serialize_json(
-        value["argument_pins"]
+    out["argumentPins"] = (
+        capo_devops_agent.types.approval_argument_pins._serialize_json(
+            value["argument_pins"]
+        )
     )
     return out

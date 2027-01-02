@@ -22,13 +22,13 @@ class ListGroupsForUserResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListGroupsForUserResponse:
+def _deserialize_query(el: Element) -> ListGroupsForUserResponse:
     out: ListGroupsForUserResponse = {}  # type: ignore[typeddict-item]
     child_groups = el.find("Groups")
     if child_groups is not None:
         import capo_iam.types.group_list_type
 
-        out["groups"] = capo_iam.types.group_list_type.deserialize_query(child_groups)
+        out["groups"] = capo_iam.types.group_list_type._deserialize_query(child_groups)
     else:
         out["groups"] = []
     child_is_truncated = el.find("IsTruncated")

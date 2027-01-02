@@ -14,7 +14,7 @@ class UpdateCustomLineItemPercentageChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomLineItemPercentageChargeDetails) -> dict:
+def _serialize_json(value: UpdateCustomLineItemPercentageChargeDetails) -> dict:
     out: dict = {}
     out["PercentageValue"] = (
         "NaN"

@@ -73,14 +73,14 @@ class CreateBusinessPlanItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["PlanIdentifier"] = value["plan_identifier"]
     import capo_partnercentral_account.types.business_plan_item_type
 
     out["Type"] = (
-        capo_partnercentral_account.types.business_plan_item_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.business_plan_item_type._serialize_aws_json_1_0(
             value["type"]
         )
     )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_item_status
 
         out["Status"] = (
-            capo_partnercentral_account.types.business_plan_item_status.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_location
 
         out["Location"] = (
-            capo_partnercentral_account.types.business_plan_location.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_location._serialize_aws_json_1_0(
                 value["location"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_item_stage
 
         out["Stage"] = (
-            capo_partnercentral_account.types.business_plan_item_stage.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_stage._serialize_aws_json_1_0(
                 value["stage"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
         import capo_partnercentral_account.types.date_time
 
         out["DueAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._serialize_aws_json_1_0(
                 value["due_at"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_item_id_list
 
         out["ContributesToItemIds"] = (
-            capo_partnercentral_account.types.business_plan_item_id_list.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_id_list._serialize_aws_json_1_0(
                 value["contributes_to_item_ids"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_item_keyword_list
 
         out["Keywords"] = (
-            capo_partnercentral_account.types.business_plan_item_keyword_list.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_keyword_list._serialize_aws_json_1_0(
                 value["keywords"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanItemRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateBusinessPlanItemRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBusinessPlanItemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner" in value:
         out["owner"] = "*** Sensitive Data Redacted ***"

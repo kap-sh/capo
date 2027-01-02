@@ -14,9 +14,9 @@ JobScheduleDayOfTheWeek: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobScheduleDayOfTheWeek) -> str:
+def _serialize_json(value: JobScheduleDayOfTheWeek) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobScheduleDayOfTheWeek:
+def _deserialize_json(data: str) -> JobScheduleDayOfTheWeek:
     return cast(JobScheduleDayOfTheWeek, data)

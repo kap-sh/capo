@@ -11,21 +11,21 @@ ListOfAssetSourceEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfAssetSourceEntry) -> list:
+def _serialize_json(value: ListOfAssetSourceEntry) -> list:
     import capo_dataexchange.types.asset_source_entry
 
     out: list = []
     for item in value:
-        out.append(capo_dataexchange.types.asset_source_entry.serialize_json(item))
+        out.append(capo_dataexchange.types.asset_source_entry._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ListOfAssetSourceEntry:
+def _deserialize_json(data: list) -> ListOfAssetSourceEntry:
     import capo_dataexchange.types.asset_source_entry
 
     out: ListOfAssetSourceEntry = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dataexchange.types.asset_source_entry.deserialize_json(item))
+        out.append(capo_dataexchange.types.asset_source_entry._deserialize_json(item))
     return out

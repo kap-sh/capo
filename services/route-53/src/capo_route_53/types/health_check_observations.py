@@ -13,19 +13,19 @@ HealthCheckObservations: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HealthCheckObservations:
+def _deserialize_xml(el: Element) -> HealthCheckObservations:
     import capo_route_53.types.health_check_observation
 
     out: HealthCheckObservations = []
     for child in el.findall("HealthCheckObservation"):
-        out.append(capo_route_53.types.health_check_observation.deserialize_xml(child))
+        out.append(capo_route_53.types.health_check_observation._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> HealthCheckObservations:
+def _deserialize_xml_flat(parent: Element, tag: str) -> HealthCheckObservations:
     import capo_route_53.types.health_check_observation
 
     out: HealthCheckObservations = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.health_check_observation.deserialize_xml(child))
+        out.append(capo_route_53.types.health_check_observation._deserialize_xml(child))
     return out

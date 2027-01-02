@@ -17,6 +17,6 @@ class ListTrainingDatasetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrainingDatasetsRequest) -> dict:
+def _serialize_json(value: ListTrainingDatasetsRequest) -> dict:
     out: dict = {}
     return out

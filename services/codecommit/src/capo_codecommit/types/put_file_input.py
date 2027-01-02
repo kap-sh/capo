@@ -38,13 +38,13 @@ class PutFileInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutFileInput) -> dict:
+def _serialize_aws_json_1_1(value: PutFileInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["branchName"] = value["branch_name"]
     import capo_codecommit.types.file_content
 
-    out["fileContent"] = capo_codecommit.types.file_content.serialize_aws_json_1_1(
+    out["fileContent"] = capo_codecommit.types.file_content._serialize_aws_json_1_1(
         value["file_content"]
     )
     out["filePath"] = value["file_path"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: PutFileInput) -> dict:
         import capo_codecommit.types.file_mode_type_enum
 
         out["fileMode"] = (
-            capo_codecommit.types.file_mode_type_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._serialize_aws_json_1_1(
                 value["file_mode"]
             )
         )

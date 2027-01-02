@@ -21,12 +21,12 @@ MessageTemplateSourceConfigurationSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageTemplateSourceConfigurationSummary:
+def _deserialize_json(data: dict) -> MessageTemplateSourceConfigurationSummary:
     if data.get("whatsApp") is not None:
         import capo_qconnect.types.whats_app_message_template_source_configuration_summary
 
         return {
-            "whatsApp": capo_qconnect.types.whats_app_message_template_source_configuration_summary.deserialize_json(
+            "whatsApp": capo_qconnect.types.whats_app_message_template_source_configuration_summary._deserialize_json(
                 data["whatsApp"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> MessageTemplateSourceConfigurationSummary:
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: MessageTemplateSourceConfigurationSummary,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -49,7 +49,7 @@ def redact_sensitive(
         import capo_qconnect.types.whats_app_message_template_source_configuration_summary
 
         out["whatsApp"] = (
-            capo_qconnect.types.whats_app_message_template_source_configuration_summary.redact_sensitive(
+            capo_qconnect.types.whats_app_message_template_source_configuration_summary._redact_sensitive(
                 value["whatsApp"]
             )
         )

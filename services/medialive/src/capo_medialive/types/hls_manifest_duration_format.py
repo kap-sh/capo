@@ -10,9 +10,9 @@ HlsManifestDurationFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsManifestDurationFormat) -> str:
+def _serialize_json(value: HlsManifestDurationFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsManifestDurationFormat:
+def _deserialize_json(data: str) -> HlsManifestDurationFormat:
     return cast(HlsManifestDurationFormat, data)

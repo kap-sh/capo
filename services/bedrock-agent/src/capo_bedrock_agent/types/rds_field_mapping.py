@@ -24,7 +24,7 @@ class RdsFieldMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsFieldMapping) -> dict:
+def _serialize_json(value: RdsFieldMapping) -> dict:
     out: dict = {}
     out["primaryKeyField"] = value["primary_key_field"]
     out["vectorField"] = value["vector_field"]
@@ -35,7 +35,7 @@ def serialize_json(value: RdsFieldMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RdsFieldMapping:
+def _deserialize_json(data: dict) -> RdsFieldMapping:
     out: RdsFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("primaryKeyField") is not None:
         out["primary_key_field"] = data["primaryKeyField"]

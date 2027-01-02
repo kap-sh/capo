@@ -39,7 +39,7 @@ class CreateGlobalInferenceGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGlobalInferenceGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGlobalInferenceGatewayRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: CreateGlobalInferenceGatewayRequest) -> dict:
         import capo_sagemaker.types.global_inference_gateway_routing
 
         out["Routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.serialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_routing._serialize_aws_json_1_1(
                 value["routing"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CreateGlobalInferenceGatewayRequest) -> dict:
         import capo_sagemaker.types.global_inference_gateway_members
 
         out["Gateways"] = (
-            capo_sagemaker.types.global_inference_gateway_members.serialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_members._serialize_aws_json_1_1(
                 value["gateways"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateGlobalInferenceGatewayRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

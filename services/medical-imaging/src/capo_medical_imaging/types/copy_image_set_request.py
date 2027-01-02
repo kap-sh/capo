@@ -26,25 +26,25 @@ class CopyImageSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyImageSetRequest) -> dict:
+def _serialize_json(value: CopyImageSetRequest) -> dict:
     out: dict = {}
     import capo_medical_imaging.types.copy_image_set_information
 
     out["copyImageSetInformation"] = (
-        capo_medical_imaging.types.copy_image_set_information.serialize_json(
+        capo_medical_imaging.types.copy_image_set_information._serialize_json(
             value["copy_image_set_information"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CopyImageSetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CopyImageSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "copy_image_set_information" in value:
         import capo_medical_imaging.types.copy_image_set_information
 
         out["copy_image_set_information"] = (
-            capo_medical_imaging.types.copy_image_set_information.redact_sensitive(
+            capo_medical_imaging.types.copy_image_set_information._redact_sensitive(
                 value["copy_image_set_information"]
             )
         )

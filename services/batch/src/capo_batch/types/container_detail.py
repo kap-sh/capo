@@ -105,7 +105,7 @@ class ContainerDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerDetail:
+def _deserialize_json(data: dict) -> ContainerDetail:
     out: ContainerDetail = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
         out["image"] = data["image"]
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ContainerDetail:
     if data.get("command") is not None:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.deserialize_json(data["command"])
+        out["command"] = capo_batch.types.string_list._deserialize_json(data["command"])
     if data.get("jobRoleArn") is not None:
         out["job_role_arn"] = data["jobRoleArn"]
     if data.get("executionRoleArn") is not None:
@@ -124,17 +124,17 @@ def deserialize_json(data: dict) -> ContainerDetail:
     if data.get("volumes") is not None:
         import capo_batch.types.volumes
 
-        out["volumes"] = capo_batch.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_batch.types.volumes._deserialize_json(data["volumes"])
     if data.get("environment") is not None:
         import capo_batch.types.environment_variables
 
-        out["environment"] = capo_batch.types.environment_variables.deserialize_json(
+        out["environment"] = capo_batch.types.environment_variables._deserialize_json(
             data["environment"]
         )
     if data.get("mountPoints") is not None:
         import capo_batch.types.mount_points
 
-        out["mount_points"] = capo_batch.types.mount_points.deserialize_json(
+        out["mount_points"] = capo_batch.types.mount_points._deserialize_json(
             data["mountPoints"]
         )
     if data.get("readonlyRootFilesystem") is not None:
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> ContainerDetail:
     if data.get("ulimits") is not None:
         import capo_batch.types.ulimits
 
-        out["ulimits"] = capo_batch.types.ulimits.deserialize_json(data["ulimits"])
+        out["ulimits"] = capo_batch.types.ulimits._deserialize_json(data["ulimits"])
     if data.get("privileged") is not None:
         out["privileged"] = data["privileged"]
     if data.get("user") is not None:
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> ContainerDetail:
         import capo_batch.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_batch.types.network_interface_list.deserialize_json(
+            capo_batch.types.network_interface_list._deserialize_json(
                 data["networkInterfaces"]
             )
         )
@@ -171,31 +171,31 @@ def deserialize_json(data: dict) -> ContainerDetail:
         import capo_batch.types.resource_requirements
 
         out["resource_requirements"] = (
-            capo_batch.types.resource_requirements.deserialize_json(
+            capo_batch.types.resource_requirements._deserialize_json(
                 data["resourceRequirements"]
             )
         )
     if data.get("linuxParameters") is not None:
         import capo_batch.types.linux_parameters
 
-        out["linux_parameters"] = capo_batch.types.linux_parameters.deserialize_json(
+        out["linux_parameters"] = capo_batch.types.linux_parameters._deserialize_json(
             data["linuxParameters"]
         )
     if data.get("logConfiguration") is not None:
         import capo_batch.types.log_configuration
 
-        out["log_configuration"] = capo_batch.types.log_configuration.deserialize_json(
+        out["log_configuration"] = capo_batch.types.log_configuration._deserialize_json(
             data["logConfiguration"]
         )
     if data.get("secrets") is not None:
         import capo_batch.types.secret_list
 
-        out["secrets"] = capo_batch.types.secret_list.deserialize_json(data["secrets"])
+        out["secrets"] = capo_batch.types.secret_list._deserialize_json(data["secrets"])
     if data.get("networkConfiguration") is not None:
         import capo_batch.types.network_configuration
 
         out["network_configuration"] = (
-            capo_batch.types.network_configuration.deserialize_json(
+            capo_batch.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -203,27 +203,27 @@ def deserialize_json(data: dict) -> ContainerDetail:
         import capo_batch.types.fargate_platform_configuration
 
         out["fargate_platform_configuration"] = (
-            capo_batch.types.fargate_platform_configuration.deserialize_json(
+            capo_batch.types.fargate_platform_configuration._deserialize_json(
                 data["fargatePlatformConfiguration"]
             )
         )
     if data.get("ephemeralStorage") is not None:
         import capo_batch.types.ephemeral_storage
 
-        out["ephemeral_storage"] = capo_batch.types.ephemeral_storage.deserialize_json(
+        out["ephemeral_storage"] = capo_batch.types.ephemeral_storage._deserialize_json(
             data["ephemeralStorage"]
         )
     if data.get("runtimePlatform") is not None:
         import capo_batch.types.runtime_platform
 
-        out["runtime_platform"] = capo_batch.types.runtime_platform.deserialize_json(
+        out["runtime_platform"] = capo_batch.types.runtime_platform._deserialize_json(
             data["runtimePlatform"]
         )
     if data.get("repositoryCredentials") is not None:
         import capo_batch.types.repository_credentials
 
         out["repository_credentials"] = (
-            capo_batch.types.repository_credentials.deserialize_json(
+            capo_batch.types.repository_credentials._deserialize_json(
                 data["repositoryCredentials"]
             )
         )

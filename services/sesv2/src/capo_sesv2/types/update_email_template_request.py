@@ -17,11 +17,11 @@ class UpdateEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEmailTemplateRequest) -> dict:
+def _serialize_json(value: UpdateEmailTemplateRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.email_template_content
 
-    out["TemplateContent"] = capo_sesv2.types.email_template_content.serialize_json(
+    out["TemplateContent"] = capo_sesv2.types.email_template_content._serialize_json(
         value["template_content"]
     )
     return out

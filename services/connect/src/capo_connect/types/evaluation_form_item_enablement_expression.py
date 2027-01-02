@@ -22,39 +22,39 @@ class EvaluationFormItemEnablementExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementExpression) -> dict:
+def _serialize_json(value: EvaluationFormItemEnablementExpression) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_item_enablement_source
 
     out["Source"] = (
-        capo_connect.types.evaluation_form_item_enablement_source.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_source._serialize_json(
             value["source"]
         )
     )
     import capo_connect.types.evaluation_form_item_enablement_source_value_list
 
     out["Values"] = (
-        capo_connect.types.evaluation_form_item_enablement_source_value_list.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_source_value_list._serialize_json(
             value["values"]
         )
     )
     import capo_connect.types.evaluation_form_item_source_values_comparator
 
     out["Comparator"] = (
-        capo_connect.types.evaluation_form_item_source_values_comparator.serialize_json(
+        capo_connect.types.evaluation_form_item_source_values_comparator._serialize_json(
             value["comparator"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormItemEnablementExpression:
+def _deserialize_json(data: dict) -> EvaluationFormItemEnablementExpression:
     out: EvaluationFormItemEnablementExpression = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_connect.types.evaluation_form_item_enablement_source
 
         out["source"] = (
-            capo_connect.types.evaluation_form_item_enablement_source.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementExpression:
         import capo_connect.types.evaluation_form_item_enablement_source_value_list
 
         out["values"] = (
-            capo_connect.types.evaluation_form_item_enablement_source_value_list.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_source_value_list._deserialize_json(
                 data["Values"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementExpression:
         import capo_connect.types.evaluation_form_item_source_values_comparator
 
         out["comparator"] = (
-            capo_connect.types.evaluation_form_item_source_values_comparator.deserialize_json(
+            capo_connect.types.evaluation_form_item_source_values_comparator._deserialize_json(
                 data["Comparator"]
             )
         )

@@ -46,7 +46,7 @@ AttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeValue) -> dict:
+def _serialize_json(value: AttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -71,7 +71,7 @@ def serialize_json(value: AttributeValue) -> dict:
         import capo_appconfig.types.string_list
 
         return {
-            "StringArray": capo_appconfig.types.string_list.serialize_json(
+            "StringArray": capo_appconfig.types.string_list._serialize_json(
                 value["StringArray"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: AttributeValue) -> dict:
         import capo_appconfig.types.number_list
 
         return {
-            "NumberArray": capo_appconfig.types.number_list.serialize_json(
+            "NumberArray": capo_appconfig.types.number_list._serialize_json(
                 value["NumberArray"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: AttributeValue) -> dict:
         raise SerializationError("AttributeValue: no variant present")
 
 
-def deserialize_json(data: dict) -> AttributeValue:
+def _deserialize_json(data: dict) -> AttributeValue:
     if data.get("StringValue") is not None:
         return {"StringValue": data["StringValue"]}
     elif data.get("NumberValue") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AttributeValue:
         import capo_appconfig.types.string_list
 
         return {
-            "StringArray": capo_appconfig.types.string_list.deserialize_json(
+            "StringArray": capo_appconfig.types.string_list._deserialize_json(
                 data["StringArray"]
             )
         }
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> AttributeValue:
         import capo_appconfig.types.number_list
 
         return {
-            "NumberArray": capo_appconfig.types.number_list.deserialize_json(
+            "NumberArray": capo_appconfig.types.number_list._deserialize_json(
                 data["NumberArray"]
             )
         }

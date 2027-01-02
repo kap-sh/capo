@@ -31,13 +31,13 @@ class FlinkApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlinkApplicationConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> FlinkApplicationConfigurationDescription:
     out: FlinkApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("CheckpointConfigurationDescription") is not None:
         import capo_kinesis_analytics_v2.types.checkpoint_configuration_description
 
         out["checkpoint_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.checkpoint_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.checkpoint_configuration_description._deserialize_aws_json_1_1(
                 data["CheckpointConfigurationDescription"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlinkApplicationConfigurationDescrip
         import capo_kinesis_analytics_v2.types.monitoring_configuration_description
 
         out["monitoring_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.monitoring_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.monitoring_configuration_description._deserialize_aws_json_1_1(
                 data["MonitoringConfigurationDescription"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlinkApplicationConfigurationDescrip
         import capo_kinesis_analytics_v2.types.parallelism_configuration_description
 
         out["parallelism_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.parallelism_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.parallelism_configuration_description._deserialize_aws_json_1_1(
                 data["ParallelismConfigurationDescription"]
             )
         )

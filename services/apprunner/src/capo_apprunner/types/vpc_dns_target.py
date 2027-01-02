@@ -22,7 +22,7 @@ class VpcDNSTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VpcDNSTarget:
+def _deserialize_aws_json_1_0(data: dict) -> VpcDNSTarget:
     out: VpcDNSTarget = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionArn") is not None:
         out["vpc_ingress_connection_arn"] = data["VpcIngressConnectionArn"]

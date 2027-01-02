@@ -11,18 +11,18 @@ TopicIdentifierDeclarationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIdentifierDeclarationList) -> list:
+def _serialize_json(value: TopicIdentifierDeclarationList) -> list:
     import capo_quicksight.types.topic_identifier_declaration
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.topic_identifier_declaration.serialize_json(item)
+            capo_quicksight.types.topic_identifier_declaration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TopicIdentifierDeclarationList:
+def _deserialize_json(data: list) -> TopicIdentifierDeclarationList:
     import capo_quicksight.types.topic_identifier_declaration
 
     out: TopicIdentifierDeclarationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> TopicIdentifierDeclarationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.topic_identifier_declaration.deserialize_json(item)
+            capo_quicksight.types.topic_identifier_declaration._deserialize_json(item)
         )
     return out

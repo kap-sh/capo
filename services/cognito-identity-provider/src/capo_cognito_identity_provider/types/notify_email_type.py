@@ -23,7 +23,7 @@ class NotifyEmailType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyEmailType) -> dict:
+def _serialize_aws_json_1_1(value: NotifyEmailType) -> dict:
     out: dict = {}
     out["Subject"] = value["subject"]
     if "html_body" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: NotifyEmailType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotifyEmailType:
+def _deserialize_aws_json_1_1(data: dict) -> NotifyEmailType:
     out: NotifyEmailType = {}  # type: ignore[typeddict-item]
     if data.get("Subject") is not None:
         out["subject"] = data["Subject"]

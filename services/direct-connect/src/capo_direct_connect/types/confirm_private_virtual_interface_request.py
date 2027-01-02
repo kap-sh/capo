@@ -26,7 +26,7 @@ class ConfirmPrivateVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmPrivateVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfirmPrivateVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "virtual_gateway_id" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ConfirmPrivateVirtualInterfaceRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfirmPrivateVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: ConfirmPrivateVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "virtual_gateway_id" in value:

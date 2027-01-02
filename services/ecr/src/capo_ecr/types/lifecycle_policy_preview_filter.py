@@ -14,12 +14,12 @@ class LifecyclePolicyPreviewFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecyclePolicyPreviewFilter) -> dict:
+def _serialize_aws_json_1_1(value: LifecyclePolicyPreviewFilter) -> dict:
     out: dict = {}
     if "tag_status" in value:
         import capo_ecr.types.tag_status
 
-        out["tagStatus"] = capo_ecr.types.tag_status.serialize_aws_json_1_1(
+        out["tagStatus"] = capo_ecr.types.tag_status._serialize_aws_json_1_1(
             value["tag_status"]
         )
     return out

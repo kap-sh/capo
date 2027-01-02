@@ -17,14 +17,14 @@ class DisassociateApplicationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateApplicationsOutput:
+def _deserialize_json(data: dict) -> DisassociateApplicationsOutput:
     out: DisassociateApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("ApplicationArns") is not None:
         import capo_gameliftstreams.types.arn_list
 
-        out["application_arns"] = capo_gameliftstreams.types.arn_list.deserialize_json(
+        out["application_arns"] = capo_gameliftstreams.types.arn_list._deserialize_json(
             data["ApplicationArns"]
         )
     return out

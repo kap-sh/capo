@@ -15,12 +15,12 @@ class ListSitesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSitesOutput:
+def _deserialize_json(data: dict) -> ListSitesOutput:
     out: ListSitesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Sites") is not None:
         import capo_outposts.types.site_list_definition
 
-        out["sites"] = capo_outposts.types.site_list_definition.deserialize_json(
+        out["sites"] = capo_outposts.types.site_list_definition._deserialize_json(
             data["Sites"]
         )
     if data.get("NextToken") is not None:

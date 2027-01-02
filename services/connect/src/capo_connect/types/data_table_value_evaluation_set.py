@@ -19,17 +19,17 @@ class DataTableValueEvaluationSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableValueEvaluationSet) -> dict:
+def _serialize_json(value: DataTableValueEvaluationSet) -> dict:
     out: dict = {}
     if "primary_values" in value:
         import capo_connect.types.primary_values_set
 
-        out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
+        out["PrimaryValues"] = capo_connect.types.primary_values_set._serialize_json(
             value["primary_values"]
         )
     import capo_connect.types.attribute_name_list
 
-    out["AttributeNames"] = capo_connect.types.attribute_name_list.serialize_json(
+    out["AttributeNames"] = capo_connect.types.attribute_name_list._serialize_json(
         value["attribute_names"]
     )
     return out

@@ -9,12 +9,12 @@ ListTagsForDeliveryStreamOutputTagList: TypeAlias = list["capo_firehose.types.ta
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListTagsForDeliveryStreamOutputTagList:
+def _deserialize_aws_json_1_1(data: list) -> ListTagsForDeliveryStreamOutputTagList:
     import capo_firehose.types.tag
 
     out: ListTagsForDeliveryStreamOutputTagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_firehose.types.tag.deserialize_aws_json_1_1(item))
+        out.append(capo_firehose.types.tag._deserialize_aws_json_1_1(item))
     return out

@@ -9,24 +9,24 @@ RelationshipList: TypeAlias = list["capo_textract.types.relationship.Relationshi
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelationshipList:
+def _deserialize_aws_json_1_1(data: list) -> RelationshipList:
     import capo_textract.types.relationship
 
     out: RelationshipList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.relationship.deserialize_aws_json_1_1(item))
+        out.append(capo_textract.types.relationship._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RelationshipList:
+def _deserialize_cbor(data: list) -> RelationshipList:
     import capo_textract.types.relationship
 
     out: RelationshipList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.relationship.deserialize_cbor(item))
+        out.append(capo_textract.types.relationship._deserialize_cbor(item))
     return out

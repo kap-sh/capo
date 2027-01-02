@@ -320,7 +320,7 @@ class PartnerCentralAccountClient:
         self.connection_resource = ConnectionResource(self)
         self.partner = Partner(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -392,7 +392,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanSettings")
         )
         input_: capo_partnercentral_account.types.get_business_plan_settings_request.GetBusinessPlanSettingsRequest = {
@@ -446,11 +446,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_verification_response
 
-            return capo_partnercentral_account.types.get_verification_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_verification_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetVerification", redact_output=_redact_output),
         )
@@ -500,7 +500,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_partnercentral_account.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -562,7 +562,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBusinessPlanSettings")
         )
         input_: capo_partnercentral_account.types.put_business_plan_settings_request.PutBusinessPlanSettingsRequest = {
@@ -618,7 +618,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEmailVerificationCode")
         )
         input_: capo_partnercentral_account.types.send_email_verification_code_request.SendEmailVerificationCodeRequest = {
@@ -680,7 +680,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.start_verification_request
 
-            return capo_partnercentral_account.types.start_verification_request.redact_sensitive(
+            return capo_partnercentral_account.types.start_verification_request._redact_sensitive(
                 input_
             )
 
@@ -689,11 +689,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.start_verification_response
 
-            return capo_partnercentral_account.types.start_verification_response.redact_sensitive(
+            return capo_partnercentral_account.types.start_verification_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartVerification",
@@ -753,7 +753,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_partnercentral_account.types.tag_resource_request.TagResourceRequest = {
@@ -806,7 +806,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_partnercentral_account.types.untag_resource_request.UntagResourceRequest = {
@@ -885,7 +885,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_request
 
-            return capo_partnercentral_account.types.create_business_plan_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_request._redact_sensitive(
                 input_
             )
 
@@ -894,11 +894,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_response
 
-            return capo_partnercentral_account.types.create_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBusinessPlan",
@@ -975,11 +975,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_response
 
-            return capo_partnercentral_account.types.get_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlan", redact_output=_redact_output),
         )
@@ -1059,7 +1059,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_request
 
-            return capo_partnercentral_account.types.update_business_plan_request.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_request._redact_sensitive(
                 input_
             )
 
@@ -1068,11 +1068,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_response
 
-            return capo_partnercentral_account.types.update_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBusinessPlan",
@@ -1167,7 +1167,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessPlans")
         )
         input_: capo_partnercentral_account.types.list_business_plans_request.ListBusinessPlansRequest = {
@@ -1289,7 +1289,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateBusinessPlan")
         )
         input_: capo_partnercentral_account.types.associate_business_plan_request.AssociateBusinessPlanRequest = {
@@ -1358,11 +1358,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_business_plan_response
 
-            return capo_partnercentral_account.types.cancel_business_plan_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_business_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelBusinessPlan", redact_output=_redact_output),
         )
@@ -1430,7 +1430,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.cancel_business_plan_submission_task_request.CancelBusinessPlanSubmissionTaskRequest = {
@@ -1538,7 +1538,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_item_request
 
-            return capo_partnercentral_account.types.create_business_plan_item_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_item_request._redact_sensitive(
                 input_
             )
 
@@ -1547,11 +1547,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_business_plan_item_response
 
-            return capo_partnercentral_account.types.create_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBusinessPlanItem",
@@ -1642,7 +1642,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBusinessPlanAttachment")
         )
         input_: capo_partnercentral_account.types.delete_business_plan_attachment_request.DeleteBusinessPlanAttachmentRequest = {
@@ -1706,7 +1706,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBusinessPlanItem")
         )
         input_: capo_partnercentral_account.types.delete_business_plan_item_request.DeleteBusinessPlanItemRequest = {
@@ -1768,7 +1768,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateBusinessPlan")
         )
         input_: capo_partnercentral_account.types.disassociate_business_plan_request.DisassociateBusinessPlanRequest = {
@@ -1834,11 +1834,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_attachment_response
 
-            return capo_partnercentral_account.types.get_business_plan_attachment_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_attachment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlanAttachment", redact_output=_redact_output),
         )
@@ -1899,7 +1899,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanAttachmentImportTask")
         )
         input_: capo_partnercentral_account.types.get_business_plan_attachment_import_task_request.GetBusinessPlanAttachmentImportTaskRequest = {
@@ -1964,11 +1964,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_business_plan_item_response
 
-            return capo_partnercentral_account.types.get_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBusinessPlanItem", redact_output=_redact_output),
         )
@@ -2027,7 +2027,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanItemSchema")
         )
         input_: capo_partnercentral_account.types.get_business_plan_item_schema_request.GetBusinessPlanItemSchemaRequest = {
@@ -2086,7 +2086,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.get_business_plan_submission_task_request.GetBusinessPlanSubmissionTaskRequest = {
@@ -2152,7 +2152,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAttachmentImportTasks")
         )
         input_: capo_partnercentral_account.types.list_business_plan_attachment_import_tasks_request.ListBusinessPlanAttachmentImportTasksRequest = {
@@ -2255,7 +2255,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAttachments")
         )
         input_: capo_partnercentral_account.types.list_business_plan_attachments_request.ListBusinessPlanAttachmentsRequest = {
@@ -2377,11 +2377,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_business_plan_history_response
 
-            return capo_partnercentral_account.types.list_business_plan_history_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_business_plan_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBusinessPlanHistory", redact_output=_redact_output),
         )
@@ -2499,7 +2499,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanSubmissionTasks")
         )
         input_: capo_partnercentral_account.types.list_business_plan_submission_tasks_request.ListBusinessPlanSubmissionTasksRequest = {
@@ -2607,11 +2607,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.start_business_plan_attachment_import_task_request
 
-            return capo_partnercentral_account.types.start_business_plan_attachment_import_task_request.redact_sensitive(
+            return capo_partnercentral_account.types.start_business_plan_attachment_import_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartBusinessPlanAttachmentImportTask", redact_input=_redact_input
@@ -2682,7 +2682,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBusinessPlanSubmissionTask")
         )
         input_: capo_partnercentral_account.types.start_business_plan_submission_task_request.StartBusinessPlanSubmissionTaskRequest = {
@@ -2790,7 +2790,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_item_request
 
-            return capo_partnercentral_account.types.update_business_plan_item_request.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_item_request._redact_sensitive(
                 input_
             )
 
@@ -2799,11 +2799,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.update_business_plan_item_response
 
-            return capo_partnercentral_account.types.update_business_plan_item_response.redact_sensitive(
+            return capo_partnercentral_account.types.update_business_plan_item_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBusinessPlanItem",
@@ -2900,7 +2900,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessPlanAssociations")
         )
         input_: capo_partnercentral_account.types.list_business_plan_associations_request.ListBusinessPlanAssociationsRequest = {
@@ -3038,11 +3038,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_business_plan_items_response
 
-            return capo_partnercentral_account.types.list_business_plan_items_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_business_plan_items_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBusinessPlanItems", redact_output=_redact_output),
         )
@@ -3187,7 +3187,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_connection_invitation_request
 
-            return capo_partnercentral_account.types.create_connection_invitation_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_connection_invitation_request._redact_sensitive(
                 input_
             )
 
@@ -3196,11 +3196,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_connection_invitation_response
 
-            return capo_partnercentral_account.types.create_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateConnectionInvitation",
@@ -3269,11 +3269,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_connection_invitation_response
 
-            return capo_partnercentral_account.types.get_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConnectionInvitation", redact_output=_redact_output),
         )
@@ -3347,7 +3347,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectionInvitations")
         )
         input_: capo_partnercentral_account.types.list_connection_invitations_request.ListConnectionInvitationsRequest = {
@@ -3465,11 +3465,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.accept_connection_invitation_response
 
-            return capo_partnercentral_account.types.accept_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.accept_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptConnectionInvitation", redact_output=_redact_output
@@ -3537,11 +3537,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_connection_invitation_response
 
-            return capo_partnercentral_account.types.cancel_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelConnectionInvitation", redact_output=_redact_output
@@ -3611,11 +3611,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.reject_connection_invitation_response
 
-            return capo_partnercentral_account.types.reject_connection_invitation_response.redact_sensitive(
+            return capo_partnercentral_account.types.reject_connection_invitation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RejectConnectionInvitation", redact_output=_redact_output
@@ -3672,7 +3672,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectionPreferences")
         )
         input_: capo_partnercentral_account.types.get_connection_preferences_request.GetConnectionPreferencesRequest = {
@@ -3729,7 +3729,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectionPreferences")
         )
         input_: capo_partnercentral_account.types.update_connection_preferences_request.UpdateConnectionPreferencesRequest = {
@@ -3791,11 +3791,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_connection_response
 
-            return capo_partnercentral_account.types.get_connection_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConnection", redact_output=_redact_output),
         )
@@ -3861,7 +3861,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_partnercentral_account.types.list_connections_request.ListConnectionsRequest = {
@@ -3970,11 +3970,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.cancel_connection_response
 
-            return capo_partnercentral_account.types.cancel_connection_response.redact_sensitive(
+            return capo_partnercentral_account.types.cancel_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelConnection", redact_output=_redact_output),
         )
@@ -4049,7 +4049,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_partner_request
 
-            return capo_partnercentral_account.types.create_partner_request.redact_sensitive(
+            return capo_partnercentral_account.types.create_partner_request._redact_sensitive(
                 input_
             )
 
@@ -4058,11 +4058,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.create_partner_response
 
-            return capo_partnercentral_account.types.create_partner_response.redact_sensitive(
+            return capo_partnercentral_account.types.create_partner_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePartner",
@@ -4132,13 +4132,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_partner_response
 
-            return (
-                capo_partnercentral_account.types.get_partner_response.redact_sensitive(
-                    output
-                )
+            return capo_partnercentral_account.types.get_partner_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPartner", redact_output=_redact_output),
         )
@@ -4199,11 +4197,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.list_partners_response
 
-            return capo_partnercentral_account.types.list_partners_response.redact_sensitive(
+            return capo_partnercentral_account.types.list_partners_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPartners", redact_output=_redact_output),
         )
@@ -4295,11 +4293,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.associate_aws_training_certification_email_domain_request
 
-            return capo_partnercentral_account.types.associate_aws_training_certification_email_domain_request.redact_sensitive(
+            return capo_partnercentral_account.types.associate_aws_training_certification_email_domain_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateAwsTrainingCertificationEmailDomain",
@@ -4367,7 +4365,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelProfileUpdateTask")
         )
         input_: capo_partnercentral_account.types.cancel_profile_update_task_request.CancelProfileUpdateTaskRequest = {
@@ -4429,7 +4427,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateAwsTrainingCertificationEmailDomain"),
         )
@@ -4491,11 +4489,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.get_alliance_lead_contact_response
 
-            return capo_partnercentral_account.types.get_alliance_lead_contact_response.redact_sensitive(
+            return capo_partnercentral_account.types.get_alliance_lead_contact_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAllianceLeadContact", redact_output=_redact_output),
         )
@@ -4548,7 +4546,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfileUpdateTask")
         )
         input_: capo_partnercentral_account.types.get_profile_update_task_request.GetProfileUpdateTaskRequest = {
@@ -4600,7 +4598,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfileVisibility")
         )
         input_: capo_partnercentral_account.types.get_profile_visibility_request.GetProfileVisibilityRequest = {
@@ -4652,7 +4650,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQualificationsAssociationDetails")
         )
         input_: capo_partnercentral_account.types.get_qualifications_association_details_request.GetQualificationsAssociationDetailsRequest = {
@@ -4704,7 +4702,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQualificationsAssociationTask")
         )
         input_: capo_partnercentral_account.types.get_qualifications_association_task_request.GetQualificationsAssociationTaskRequest = {
@@ -4756,7 +4754,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQualificationsDisassociationTask")
         )
         input_: capo_partnercentral_account.types.get_qualifications_disassociation_task_request.GetQualificationsDisassociationTaskRequest = {
@@ -4819,7 +4817,7 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.put_alliance_lead_contact_request
 
-            return capo_partnercentral_account.types.put_alliance_lead_contact_request.redact_sensitive(
+            return capo_partnercentral_account.types.put_alliance_lead_contact_request._redact_sensitive(
                 input_
             )
 
@@ -4828,11 +4826,11 @@ class PartnerCentralAccountClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_account.types.put_alliance_lead_contact_response
 
-            return capo_partnercentral_account.types.put_alliance_lead_contact_response.redact_sensitive(
+            return capo_partnercentral_account.types.put_alliance_lead_contact_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutAllianceLeadContact",
@@ -4895,7 +4893,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProfileVisibility")
         )
         input_: capo_partnercentral_account.types.put_profile_visibility_request.PutProfileVisibilityRequest = {
@@ -4956,7 +4954,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartProfileUpdateTask")
         )
         input_: capo_partnercentral_account.types.start_profile_update_task_request.StartProfileUpdateTaskRequest = {
@@ -5019,7 +5017,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQualificationsAssociationTask")
         )
         input_: capo_partnercentral_account.types.start_qualifications_association_task_request.StartQualificationsAssociationTaskRequest = {
@@ -5082,7 +5080,7 @@ class PartnerCentralAccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQualificationsDisassociationTask")
         )
         input_: capo_partnercentral_account.types.start_qualifications_disassociation_task_request.StartQualificationsDisassociationTaskRequest = {

@@ -16,13 +16,13 @@ class BatchDeleteWorkloadEstimateUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchDeleteWorkloadEstimateUsageResponse:
+def _deserialize_aws_json_1_0(data: dict) -> BatchDeleteWorkloadEstimateUsageResponse:
     out: BatchDeleteWorkloadEstimateUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_errors
 
         out["errors"] = (
-            capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_errors.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )

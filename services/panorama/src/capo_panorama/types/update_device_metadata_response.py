@@ -14,7 +14,7 @@ class UpdateDeviceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDeviceMetadataResponse:
+def _deserialize_json(data: dict) -> UpdateDeviceMetadataResponse:
     out: UpdateDeviceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]

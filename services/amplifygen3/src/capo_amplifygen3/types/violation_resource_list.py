@@ -11,12 +11,12 @@ ViolationResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ViolationResourceList:
+def _deserialize_json(data: list) -> ViolationResourceList:
     import capo_amplifygen3.types.violation_resource
 
     out: ViolationResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.violation_resource.deserialize_json(item))
+        out.append(capo_amplifygen3.types.violation_resource._deserialize_json(item))
     return out

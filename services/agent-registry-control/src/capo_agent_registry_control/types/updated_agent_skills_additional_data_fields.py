@@ -31,13 +31,13 @@ class UpdatedAgentSkillsAdditionalDataFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAgentSkillsAdditionalDataFields) -> dict:
+def _serialize_json(value: UpdatedAgentSkillsAdditionalDataFields) -> dict:
     out: dict = {}
     if "skill_md" in value:
         import capo_agent_registry_control.types.updated_agent_skills_md_descriptor
 
         out["skillMd"] = (
-            capo_agent_registry_control.types.updated_agent_skills_md_descriptor.serialize_json(
+            capo_agent_registry_control.types.updated_agent_skills_md_descriptor._serialize_json(
                 value["skill_md"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: UpdatedAgentSkillsAdditionalDataFields) -> dict:
         import capo_agent_registry_control.types.updated_agent_skills_package_descriptor
 
         out["skillPackage"] = (
-            capo_agent_registry_control.types.updated_agent_skills_package_descriptor.serialize_json(
+            capo_agent_registry_control.types.updated_agent_skills_package_descriptor._serialize_json(
                 value["skill_package"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdatedAgentSkillsAdditionalDataFields) -> dict:
         import capo_agent_registry_control.types.updated_agent_skills_repository_provider
 
         out["repositoryProvider"] = (
-            capo_agent_registry_control.types.updated_agent_skills_repository_provider.serialize_json(
+            capo_agent_registry_control.types.updated_agent_skills_repository_provider._serialize_json(
                 value["repository_provider"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: UpdatedAgentSkillsAdditionalDataFields) -> dict:
         import capo_agent_registry_control.types.updated_agent_skills_source_configuration
 
         out["sourceConfiguration"] = (
-            capo_agent_registry_control.types.updated_agent_skills_source_configuration.serialize_json(
+            capo_agent_registry_control.types.updated_agent_skills_source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedAgentSkillsAdditionalDataFields) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedAgentSkillsAdditionalDataFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "skill_md" in value:
         import capo_agent_registry_control.types.updated_agent_skills_md_descriptor
 
         out["skill_md"] = (
-            capo_agent_registry_control.types.updated_agent_skills_md_descriptor.redact_sensitive(
+            capo_agent_registry_control.types.updated_agent_skills_md_descriptor._redact_sensitive(
                 value["skill_md"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: UpdatedAgentSkillsAdditionalDataFields) -> dict[str,
         import capo_agent_registry_control.types.updated_agent_skills_package_descriptor
 
         out["skill_package"] = (
-            capo_agent_registry_control.types.updated_agent_skills_package_descriptor.redact_sensitive(
+            capo_agent_registry_control.types.updated_agent_skills_package_descriptor._redact_sensitive(
                 value["skill_package"]
             )
         )

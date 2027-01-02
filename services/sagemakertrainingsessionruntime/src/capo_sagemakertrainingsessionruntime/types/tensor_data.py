@@ -20,7 +20,7 @@ class TensorData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TensorData) -> dict:
+def _serialize_json(value: TensorData) -> dict:
     out: dict = {}
     out["data"] = value["data"]
     out["dtype"] = value["dtype"]
@@ -28,14 +28,14 @@ def serialize_json(value: TensorData) -> dict:
         import capo_sagemakertrainingsessionruntime.types.integer_list
 
         out["shape"] = (
-            capo_sagemakertrainingsessionruntime.types.integer_list.serialize_json(
+            capo_sagemakertrainingsessionruntime.types.integer_list._serialize_json(
                 value["shape"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TensorData:
+def _deserialize_json(data: dict) -> TensorData:
     out: TensorData = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TensorData:
         import capo_sagemakertrainingsessionruntime.types.integer_list
 
         out["shape"] = (
-            capo_sagemakertrainingsessionruntime.types.integer_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.integer_list._deserialize_json(
                 data["shape"]
             )
         )

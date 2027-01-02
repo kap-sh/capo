@@ -24,7 +24,7 @@ class TransportStreamProgram(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransportStreamProgram:
+def _deserialize_json(data: dict) -> TransportStreamProgram:
     out: TransportStreamProgram = {}  # type: ignore[typeddict-item]
     if data.get("pcrPid") is not None:
         out["pcr_pid"] = data["pcrPid"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> TransportStreamProgram:
         import capo_mediaconnect.types.__list_of_transport_stream
 
         out["streams"] = (
-            capo_mediaconnect.types.__list_of_transport_stream.deserialize_json(
+            capo_mediaconnect.types.__list_of_transport_stream._deserialize_json(
                 data["streams"]
             )
         )

@@ -29,7 +29,7 @@ class SemanticTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticTable) -> dict:
+def _serialize_json(value: SemanticTable) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     out["DestinationTableId"] = value["destination_table_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: SemanticTable) -> dict:
         import capo_quicksight.types.row_level_permission_configuration
 
         out["RowLevelPermissionConfiguration"] = (
-            capo_quicksight.types.row_level_permission_configuration.serialize_json(
+            capo_quicksight.types.row_level_permission_configuration._serialize_json(
                 value["row_level_permission_configuration"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_json(value: SemanticTable) -> dict:
         import capo_quicksight.types.table_semantic_metadata
 
         out["SemanticMetadata"] = (
-            capo_quicksight.types.table_semantic_metadata.serialize_json(
+            capo_quicksight.types.table_semantic_metadata._serialize_json(
                 value["semantic_metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SemanticTable:
+def _deserialize_json(data: dict) -> SemanticTable:
     out: SemanticTable = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> SemanticTable:
         import capo_quicksight.types.row_level_permission_configuration
 
         out["row_level_permission_configuration"] = (
-            capo_quicksight.types.row_level_permission_configuration.deserialize_json(
+            capo_quicksight.types.row_level_permission_configuration._deserialize_json(
                 data["RowLevelPermissionConfiguration"]
             )
         )
@@ -74,20 +74,20 @@ def deserialize_json(data: dict) -> SemanticTable:
         import capo_quicksight.types.table_semantic_metadata
 
         out["semantic_metadata"] = (
-            capo_quicksight.types.table_semantic_metadata.deserialize_json(
+            capo_quicksight.types.table_semantic_metadata._deserialize_json(
                 data["SemanticMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SemanticTable) -> dict[str, Any]:
+def _redact_sensitive(value: SemanticTable) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "row_level_permission_configuration" in value:
         import capo_quicksight.types.row_level_permission_configuration
 
         out["row_level_permission_configuration"] = (
-            capo_quicksight.types.row_level_permission_configuration.redact_sensitive(
+            capo_quicksight.types.row_level_permission_configuration._redact_sensitive(
                 value["row_level_permission_configuration"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: SemanticTable) -> dict[str, Any]:
         import capo_quicksight.types.table_semantic_metadata
 
         out["semantic_metadata"] = (
-            capo_quicksight.types.table_semantic_metadata.redact_sensitive(
+            capo_quicksight.types.table_semantic_metadata._redact_sensitive(
                 value["semantic_metadata"]
             )
         )

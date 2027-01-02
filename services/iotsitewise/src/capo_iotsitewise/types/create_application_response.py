@@ -26,7 +26,7 @@ class CreateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApplicationResponse:
+def _deserialize_json(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CreateApplicationResponse:
     if data.get("status") is not None:
         import capo_iotsitewise.types.application_status
 
-        out["status"] = capo_iotsitewise.types.application_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.application_status._deserialize_json(
             data["status"]
         )
     else:

@@ -56,12 +56,12 @@ class Action(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Action, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Action, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "type" in value:
         import capo_elastic_load_balancing_v2.types.action_type_enum
 
-        capo_elastic_load_balancing_v2.types.action_type_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.action_type_enum._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "target_group_arn" in value:
@@ -69,7 +69,7 @@ def serialize_query(value: Action, pairs: list[tuple[str, str]], prefix: str) ->
     if "authenticate_oidc_config" in value:
         import capo_elastic_load_balancing_v2.types.authenticate_oidc_action_config
 
-        capo_elastic_load_balancing_v2.types.authenticate_oidc_action_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.authenticate_oidc_action_config._serialize_query(
             value["authenticate_oidc_config"],
             pairs,
             f"{key_prefix}AuthenticateOidcConfig",
@@ -77,7 +77,7 @@ def serialize_query(value: Action, pairs: list[tuple[str, str]], prefix: str) ->
     if "authenticate_cognito_config" in value:
         import capo_elastic_load_balancing_v2.types.authenticate_cognito_action_config
 
-        capo_elastic_load_balancing_v2.types.authenticate_cognito_action_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.authenticate_cognito_action_config._serialize_query(
             value["authenticate_cognito_config"],
             pairs,
             f"{key_prefix}AuthenticateCognitoConfig",
@@ -87,37 +87,37 @@ def serialize_query(value: Action, pairs: list[tuple[str, str]], prefix: str) ->
     if "redirect_config" in value:
         import capo_elastic_load_balancing_v2.types.redirect_action_config
 
-        capo_elastic_load_balancing_v2.types.redirect_action_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.redirect_action_config._serialize_query(
             value["redirect_config"], pairs, f"{key_prefix}RedirectConfig"
         )
     if "fixed_response_config" in value:
         import capo_elastic_load_balancing_v2.types.fixed_response_action_config
 
-        capo_elastic_load_balancing_v2.types.fixed_response_action_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.fixed_response_action_config._serialize_query(
             value["fixed_response_config"], pairs, f"{key_prefix}FixedResponseConfig"
         )
     if "forward_config" in value:
         import capo_elastic_load_balancing_v2.types.forward_action_config
 
-        capo_elastic_load_balancing_v2.types.forward_action_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.forward_action_config._serialize_query(
             value["forward_config"], pairs, f"{key_prefix}ForwardConfig"
         )
     if "jwt_validation_config" in value:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_config
 
-        capo_elastic_load_balancing_v2.types.jwt_validation_action_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.jwt_validation_action_config._serialize_query(
             value["jwt_validation_config"], pairs, f"{key_prefix}JwtValidationConfig"
         )
 
 
-def deserialize_query(el: Element) -> Action:
+def _deserialize_query(el: Element) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_elastic_load_balancing_v2.types.action_type_enum
 
         out["type"] = (
-            capo_elastic_load_balancing_v2.types.action_type_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.action_type_enum._deserialize_query(
                 child_type
             )
         )
@@ -129,7 +129,7 @@ def deserialize_query(el: Element) -> Action:
         import capo_elastic_load_balancing_v2.types.authenticate_oidc_action_config
 
         out["authenticate_oidc_config"] = (
-            capo_elastic_load_balancing_v2.types.authenticate_oidc_action_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.authenticate_oidc_action_config._deserialize_query(
                 child_authenticate_oidc_config
             )
         )
@@ -138,7 +138,7 @@ def deserialize_query(el: Element) -> Action:
         import capo_elastic_load_balancing_v2.types.authenticate_cognito_action_config
 
         out["authenticate_cognito_config"] = (
-            capo_elastic_load_balancing_v2.types.authenticate_cognito_action_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.authenticate_cognito_action_config._deserialize_query(
                 child_authenticate_cognito_config
             )
         )
@@ -150,7 +150,7 @@ def deserialize_query(el: Element) -> Action:
         import capo_elastic_load_balancing_v2.types.redirect_action_config
 
         out["redirect_config"] = (
-            capo_elastic_load_balancing_v2.types.redirect_action_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.redirect_action_config._deserialize_query(
                 child_redirect_config
             )
         )
@@ -159,7 +159,7 @@ def deserialize_query(el: Element) -> Action:
         import capo_elastic_load_balancing_v2.types.fixed_response_action_config
 
         out["fixed_response_config"] = (
-            capo_elastic_load_balancing_v2.types.fixed_response_action_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.fixed_response_action_config._deserialize_query(
                 child_fixed_response_config
             )
         )
@@ -168,7 +168,7 @@ def deserialize_query(el: Element) -> Action:
         import capo_elastic_load_balancing_v2.types.forward_action_config
 
         out["forward_config"] = (
-            capo_elastic_load_balancing_v2.types.forward_action_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.forward_action_config._deserialize_query(
                 child_forward_config
             )
         )
@@ -177,7 +177,7 @@ def deserialize_query(el: Element) -> Action:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_config
 
         out["jwt_validation_config"] = (
-            capo_elastic_load_balancing_v2.types.jwt_validation_action_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.jwt_validation_action_config._deserialize_query(
                 child_jwt_validation_config
             )
         )

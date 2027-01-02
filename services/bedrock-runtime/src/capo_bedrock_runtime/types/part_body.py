@@ -7,9 +7,9 @@ PartBody: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartBody) -> str:
+def _serialize_json(value: PartBody) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> PartBody:
+def _deserialize_json(data: str) -> PartBody:
     return base64.b64decode(data)

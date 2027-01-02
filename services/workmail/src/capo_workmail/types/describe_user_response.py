@@ -75,7 +75,7 @@ class DescribeUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
     out: DescribeUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
@@ -88,32 +88,32 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
     if data.get("State") is not None:
         import capo_workmail.types.entity_state
 
-        out["state"] = capo_workmail.types.entity_state.deserialize_aws_json_1_1(
+        out["state"] = capo_workmail.types.entity_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("UserRole") is not None:
         import capo_workmail.types.user_role
 
-        out["user_role"] = capo_workmail.types.user_role.deserialize_aws_json_1_1(
+        out["user_role"] = capo_workmail.types.user_role._deserialize_aws_json_1_1(
             data["UserRole"]
         )
     if data.get("EnabledDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["enabled_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["enabled_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["EnabledDate"]
         )
     if data.get("DisabledDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["disabled_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["disabled_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DisabledDate"]
         )
     if data.get("MailboxProvisionedDate") is not None:
         import capo_workmail.types.timestamp
 
         out["mailbox_provisioned_date"] = (
-            capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+            capo_workmail.types.timestamp._deserialize_aws_json_1_1(
                 data["MailboxProvisionedDate"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
         import capo_workmail.types.timestamp
 
         out["mailbox_deprovisioned_date"] = (
-            capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+            capo_workmail.types.timestamp._deserialize_aws_json_1_1(
                 data["MailboxDeprovisionedDate"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
     return out
 
 
-def redact_sensitive(value: DescribeUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

@@ -18,7 +18,7 @@ class DeviceMinutes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeviceMinutes:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceMinutes:
     out: DeviceMinutes = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
         out["total"] = float(data["total"])

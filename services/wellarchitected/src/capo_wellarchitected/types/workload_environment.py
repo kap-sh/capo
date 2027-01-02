@@ -10,9 +10,9 @@ WorkloadEnvironment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadEnvironment) -> str:
+def _serialize_json(value: WorkloadEnvironment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WorkloadEnvironment:
+def _deserialize_json(data: str) -> WorkloadEnvironment:
     return cast(WorkloadEnvironment, data)

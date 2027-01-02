@@ -49,7 +49,7 @@ class RemoteSourceActionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoteSourceActionJob:
+def _deserialize_json(data: dict) -> RemoteSourceActionJob:
     out: RemoteSourceActionJob = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionJobID") is not None:
         out["remote_source_action_job_id"] = data["remoteSourceActionJobID"]
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> RemoteSourceActionJob:
     if data.get("sourceServerArns") is not None:
         import capo_mgn.types.source_server_arns
 
-        out["source_server_arns"] = capo_mgn.types.source_server_arns.deserialize_json(
+        out["source_server_arns"] = capo_mgn.types.source_server_arns._deserialize_json(
             data["sourceServerArns"]
         )
     if data.get("remoteSourceActionArns") is not None:
         import capo_mgn.types.remote_source_action_arns
 
         out["remote_source_action_arns"] = (
-            capo_mgn.types.remote_source_action_arns.deserialize_json(
+            capo_mgn.types.remote_source_action_arns._deserialize_json(
                 data["remoteSourceActionArns"]
             )
         )
@@ -76,13 +76,13 @@ def deserialize_json(data: dict) -> RemoteSourceActionJob:
     if data.get("startedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["started_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["ended_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["endedAt"]
         )
     if data.get("statusReason") is not None:
@@ -90,11 +90,11 @@ def deserialize_json(data: dict) -> RemoteSourceActionJob:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: RemoteSourceActionJob) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteSourceActionJob) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

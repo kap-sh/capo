@@ -16,39 +16,39 @@ class TableSemanticMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableSemanticMetadata) -> dict:
+def _serialize_json(value: TableSemanticMetadata) -> dict:
     out: dict = {}
     if "column_metadata" in value:
         import capo_quicksight.types.shared_column_semantic_metadata_list
 
         out["ColumnMetadata"] = (
-            capo_quicksight.types.shared_column_semantic_metadata_list.serialize_json(
+            capo_quicksight.types.shared_column_semantic_metadata_list._serialize_json(
                 value["column_metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableSemanticMetadata:
+def _deserialize_json(data: dict) -> TableSemanticMetadata:
     out: TableSemanticMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ColumnMetadata") is not None:
         import capo_quicksight.types.shared_column_semantic_metadata_list
 
         out["column_metadata"] = (
-            capo_quicksight.types.shared_column_semantic_metadata_list.deserialize_json(
+            capo_quicksight.types.shared_column_semantic_metadata_list._deserialize_json(
                 data["ColumnMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TableSemanticMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: TableSemanticMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "column_metadata" in value:
         import capo_quicksight.types.shared_column_semantic_metadata_list
 
         out["column_metadata"] = (
-            capo_quicksight.types.shared_column_semantic_metadata_list.redact_sensitive(
+            capo_quicksight.types.shared_column_semantic_metadata_list._redact_sensitive(
                 value["column_metadata"]
             )
         )

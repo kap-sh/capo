@@ -22,7 +22,7 @@ class DiscoverInstancesRevisionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverInstancesRevisionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DiscoverInstancesRevisionRequest) -> dict:
     out: dict = {}
     out["NamespaceName"] = value["namespace_name"]
     out["ServiceName"] = value["service_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DiscoverInstancesRevisionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoverInstancesRevisionRequest) -> dict:
+def _serialize_cbor(value: DiscoverInstancesRevisionRequest) -> dict:
     out: dict = {}
     out["NamespaceName"] = value["namespace_name"]
     out["ServiceName"] = value["service_name"]

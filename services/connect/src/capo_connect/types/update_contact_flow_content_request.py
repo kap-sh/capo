@@ -20,7 +20,7 @@ class UpdateContactFlowContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactFlowContentRequest) -> dict:
+def _serialize_json(value: UpdateContactFlowContentRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     return out

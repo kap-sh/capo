@@ -11,21 +11,21 @@ DeploymentParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentParameterList) -> list:
+def _serialize_json(value: DeploymentParameterList) -> list:
     import capo_securityhub.types.deployment_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.deployment_parameter.serialize_json(item))
+        out.append(capo_securityhub.types.deployment_parameter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DeploymentParameterList:
+def _deserialize_json(data: list) -> DeploymentParameterList:
     import capo_securityhub.types.deployment_parameter
 
     out: DeploymentParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.deployment_parameter.deserialize_json(item))
+        out.append(capo_securityhub.types.deployment_parameter._deserialize_json(item))
     return out

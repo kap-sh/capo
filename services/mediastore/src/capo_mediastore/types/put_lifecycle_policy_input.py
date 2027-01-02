@@ -17,7 +17,7 @@ class PutLifecyclePolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLifecyclePolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutLifecyclePolicyInput) -> dict:
     out: dict = {}
     out["ContainerName"] = value["container_name"]
     out["LifecyclePolicy"] = value["lifecycle_policy"]

@@ -16,14 +16,14 @@ class DeleteRouteServerPeerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteRouteServerPeerResult:
+def _deserialize_ec2_query(el: Element) -> DeleteRouteServerPeerResult:
     out: DeleteRouteServerPeerResult = {}  # type: ignore[typeddict-item]
     child_route_server_peer = el.find("routeServerPeer")
     if child_route_server_peer is not None:
         import capo_ec2.types.route_server_peer
 
         out["route_server_peer"] = (
-            capo_ec2.types.route_server_peer.deserialize_ec2_query(
+            capo_ec2.types.route_server_peer._deserialize_ec2_query(
                 child_route_server_peer
             )
         )

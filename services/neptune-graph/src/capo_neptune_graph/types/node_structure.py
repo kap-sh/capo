@@ -23,7 +23,7 @@ class NodeStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeStructure:
+def _deserialize_json(data: dict) -> NodeStructure:
     out: NodeStructure = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:
         out["count"] = data["count"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> NodeStructure:
         import capo_neptune_graph.types.node_properties
 
         out["node_properties"] = (
-            capo_neptune_graph.types.node_properties.deserialize_json(
+            capo_neptune_graph.types.node_properties._deserialize_json(
                 data["nodeProperties"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> NodeStructure:
         import capo_neptune_graph.types.outgoing_edge_labels
 
         out["distinct_outgoing_edge_labels"] = (
-            capo_neptune_graph.types.outgoing_edge_labels.deserialize_json(
+            capo_neptune_graph.types.outgoing_edge_labels._deserialize_json(
                 data["distinctOutgoingEdgeLabels"]
             )
         )

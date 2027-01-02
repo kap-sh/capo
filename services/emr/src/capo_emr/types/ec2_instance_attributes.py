@@ -44,7 +44,7 @@ class Ec2InstanceAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
     out: Ec2InstanceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Ec2KeyName") is not None:
         out["ec2_key_name"] = data["Ec2KeyName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
         import capo_emr.types.xml_string_max_len256_list
 
         out["requested_ec2_subnet_ids"] = (
-            capo_emr.types.xml_string_max_len256_list.deserialize_aws_json_1_1(
+            capo_emr.types.xml_string_max_len256_list._deserialize_aws_json_1_1(
                 data["RequestedEc2SubnetIds"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
         import capo_emr.types.xml_string_max_len256_list
 
         out["requested_ec2_availability_zones"] = (
-            capo_emr.types.xml_string_max_len256_list.deserialize_aws_json_1_1(
+            capo_emr.types.xml_string_max_len256_list._deserialize_aws_json_1_1(
                 data["RequestedEc2AvailabilityZones"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
         import capo_emr.types.string_list
 
         out["additional_master_security_groups"] = (
-            capo_emr.types.string_list.deserialize_aws_json_1_1(
+            capo_emr.types.string_list._deserialize_aws_json_1_1(
                 data["AdditionalMasterSecurityGroups"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
         import capo_emr.types.string_list
 
         out["additional_slave_security_groups"] = (
-            capo_emr.types.string_list.deserialize_aws_json_1_1(
+            capo_emr.types.string_list._deserialize_aws_json_1_1(
                 data["AdditionalSlaveSecurityGroups"]
             )
         )

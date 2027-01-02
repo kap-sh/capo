@@ -6,9 +6,9 @@ LiveConnectorSourceType: TypeAlias = Literal["ChimeSdkMeeting",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorSourceType) -> str:
+def _serialize_json(value: LiveConnectorSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LiveConnectorSourceType:
+def _deserialize_json(data: str) -> LiveConnectorSourceType:
     return cast(LiveConnectorSourceType, data)

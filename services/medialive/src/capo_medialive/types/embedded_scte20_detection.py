@@ -10,9 +10,9 @@ EmbeddedScte20Detection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedScte20Detection) -> str:
+def _serialize_json(value: EmbeddedScte20Detection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmbeddedScte20Detection:
+def _deserialize_json(data: str) -> EmbeddedScte20Detection:
     return cast(EmbeddedScte20Detection, data)

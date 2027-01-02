@@ -11,7 +11,7 @@ LDAPSSettingsInfo: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LDAPSSettingsInfo:
+def _deserialize_aws_json_1_1(data: list) -> LDAPSSettingsInfo:
     import capo_directory_service.types.ldaps_setting_info
 
     out: LDAPSSettingsInfo = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LDAPSSettingsInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.ldaps_setting_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.ldaps_setting_info._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> LDAPSSettingsInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LDAPSSettingsInfo:
+def _deserialize_cbor(data: list) -> LDAPSSettingsInfo:
     import capo_directory_service.types.ldaps_setting_info
 
     out: LDAPSSettingsInfo = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> LDAPSSettingsInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.ldaps_setting_info.deserialize_cbor(item)
+            capo_directory_service.types.ldaps_setting_info._deserialize_cbor(item)
         )
     return out

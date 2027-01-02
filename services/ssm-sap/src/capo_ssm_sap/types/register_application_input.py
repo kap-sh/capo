@@ -44,17 +44,17 @@ class RegisterApplicationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterApplicationInput) -> dict:
+def _serialize_json(value: RegisterApplicationInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     import capo_ssm_sap.types.application_type
 
-    out["ApplicationType"] = capo_ssm_sap.types.application_type.serialize_json(
+    out["ApplicationType"] = capo_ssm_sap.types.application_type._serialize_json(
         value["application_type"]
     )
     import capo_ssm_sap.types.instance_list
 
-    out["Instances"] = capo_ssm_sap.types.instance_list.serialize_json(
+    out["Instances"] = capo_ssm_sap.types.instance_list._serialize_json(
         value["instances"]
     )
     if "sap_instance_number" in value:
@@ -64,10 +64,10 @@ def serialize_json(value: RegisterApplicationInput) -> dict:
     if "tags" in value:
         import capo_ssm_sap.types.tag_map
 
-        out["Tags"] = capo_ssm_sap.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_ssm_sap.types.tag_map._serialize_json(value["tags"])
     import capo_ssm_sap.types.application_credential_list
 
-    out["Credentials"] = capo_ssm_sap.types.application_credential_list.serialize_json(
+    out["Credentials"] = capo_ssm_sap.types.application_credential_list._serialize_json(
         value.get("credentials", [])
     )
     if "database_arn" in value:
@@ -75,19 +75,19 @@ def serialize_json(value: RegisterApplicationInput) -> dict:
     if "components_info" in value:
         import capo_ssm_sap.types.component_info_list
 
-        out["ComponentsInfo"] = capo_ssm_sap.types.component_info_list.serialize_json(
+        out["ComponentsInfo"] = capo_ssm_sap.types.component_info_list._serialize_json(
             value["components_info"]
         )
     return out
 
 
-def redact_sensitive(value: RegisterApplicationInput) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterApplicationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_ssm_sap.types.application_credential_list
 
         out["credentials"] = (
-            capo_ssm_sap.types.application_credential_list.redact_sensitive(
+            capo_ssm_sap.types.application_credential_list._redact_sensitive(
                 value["credentials"]
             )
         )

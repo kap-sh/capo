@@ -26,13 +26,13 @@ class ComputeQuotaConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeQuotaConfig) -> dict:
+def _serialize_aws_json_1_1(value: ComputeQuotaConfig) -> dict:
     out: dict = {}
     if "compute_quota_resources" in value:
         import capo_sagemaker.types.compute_quota_resource_config_list
 
         out["ComputeQuotaResources"] = (
-            capo_sagemaker.types.compute_quota_resource_config_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_resource_config_list._serialize_aws_json_1_1(
                 value["compute_quota_resources"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ComputeQuotaConfig) -> dict:
         import capo_sagemaker.types.resource_sharing_config
 
         out["ResourceSharingConfig"] = (
-            capo_sagemaker.types.resource_sharing_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_sharing_config._serialize_aws_json_1_1(
                 value["resource_sharing_config"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: ComputeQuotaConfig) -> dict:
         import capo_sagemaker.types.preempt_team_tasks
 
         out["PreemptTeamTasks"] = (
-            capo_sagemaker.types.preempt_team_tasks.serialize_aws_json_1_1(
+            capo_sagemaker.types.preempt_team_tasks._serialize_aws_json_1_1(
                 value["preempt_team_tasks"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeQuotaConfig:
     out: ComputeQuotaConfig = {}  # type: ignore[typeddict-item]
     if data.get("ComputeQuotaResources") is not None:
         import capo_sagemaker.types.compute_quota_resource_config_list
 
         out["compute_quota_resources"] = (
-            capo_sagemaker.types.compute_quota_resource_config_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_resource_config_list._deserialize_aws_json_1_1(
                 data["ComputeQuotaResources"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaConfig:
         import capo_sagemaker.types.resource_sharing_config
 
         out["resource_sharing_config"] = (
-            capo_sagemaker.types.resource_sharing_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_sharing_config._deserialize_aws_json_1_1(
                 data["ResourceSharingConfig"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaConfig:
         import capo_sagemaker.types.preempt_team_tasks
 
         out["preempt_team_tasks"] = (
-            capo_sagemaker.types.preempt_team_tasks.deserialize_aws_json_1_1(
+            capo_sagemaker.types.preempt_team_tasks._deserialize_aws_json_1_1(
                 data["PreemptTeamTasks"]
             )
         )

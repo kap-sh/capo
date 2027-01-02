@@ -26,7 +26,7 @@ class GetLaunchConfigurationDefaultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLaunchConfigurationDefaultsResponse:
+def _deserialize_json(data: dict) -> GetLaunchConfigurationDefaultsResponse:
     out: GetLaunchConfigurationDefaultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetLaunchConfigurationDefaultsResponse:
         import capo_mgn.types.source_server_volume_configuration
 
         out["small_volume_configuration"] = (
-            capo_mgn.types.source_server_volume_configuration.deserialize_json(
+            capo_mgn.types.source_server_volume_configuration._deserialize_json(
                 data["smallVolumeConfiguration"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetLaunchConfigurationDefaultsResponse:
         import capo_mgn.types.source_server_volume_configuration
 
         out["large_volume_configuration"] = (
-            capo_mgn.types.source_server_volume_configuration.deserialize_json(
+            capo_mgn.types.source_server_volume_configuration._deserialize_json(
                 data["largeVolumeConfiguration"]
             )
         )

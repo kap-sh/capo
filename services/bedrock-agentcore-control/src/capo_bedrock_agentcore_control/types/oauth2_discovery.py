@@ -33,7 +33,7 @@ Oauth2Discovery: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Oauth2Discovery) -> dict:
+def _serialize_json(value: Oauth2Discovery) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Oauth2Discovery: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_json(value: Oauth2Discovery) -> dict:
         import capo_bedrock_agentcore_control.types.oauth2_authorization_server_metadata
 
         return {
-            "authorizationServerMetadata": capo_bedrock_agentcore_control.types.oauth2_authorization_server_metadata.serialize_json(
+            "authorizationServerMetadata": capo_bedrock_agentcore_control.types.oauth2_authorization_server_metadata._serialize_json(
                 value["authorizationServerMetadata"]
             )
         }
@@ -52,14 +52,14 @@ def serialize_json(value: Oauth2Discovery) -> dict:
         raise SerializationError("Oauth2Discovery: no variant present")
 
 
-def deserialize_json(data: dict) -> Oauth2Discovery:
+def _deserialize_json(data: dict) -> Oauth2Discovery:
     if data.get("discoveryUrl") is not None:
         return {"discoveryUrl": data["discoveryUrl"]}
     elif data.get("authorizationServerMetadata") is not None:
         import capo_bedrock_agentcore_control.types.oauth2_authorization_server_metadata
 
         return {
-            "authorizationServerMetadata": capo_bedrock_agentcore_control.types.oauth2_authorization_server_metadata.deserialize_json(
+            "authorizationServerMetadata": capo_bedrock_agentcore_control.types.oauth2_authorization_server_metadata._deserialize_json(
                 data["authorizationServerMetadata"]
             )
         }

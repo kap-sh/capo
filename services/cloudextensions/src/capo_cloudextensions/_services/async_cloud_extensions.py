@@ -173,7 +173,7 @@ class AsyncCloudExtensionsClient:
         self.extension = AsyncExtension(self)
         self.profile = AsyncProfile(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -242,7 +242,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cloudextensions.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -294,7 +294,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cloudextensions.types.tag_resource_input.TagResourceInput = {
@@ -347,7 +347,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cloudextensions.types.untag_resource_input.UntagResourceInput = {
@@ -402,7 +402,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExtension")
         )
         input_: capo_cloudextensions.types.get_extension_input.GetExtensionInput = {
@@ -457,7 +457,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExtensions")
         )
         input_: capo_cloudextensions.types.list_extensions_input.ListExtensionsInput = {}
@@ -543,7 +543,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExtensionVersions")
         )
         input_: capo_cloudextensions.types.list_extension_versions_input.ListExtensionVersionsInput = {
@@ -648,7 +648,7 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.create_profile_input
 
-            return capo_cloudextensions.types.create_profile_input.redact_sensitive(
+            return capo_cloudextensions.types.create_profile_input._redact_sensitive(
                 input_
             )
 
@@ -657,11 +657,11 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.create_profile_output
 
-            return capo_cloudextensions.types.create_profile_output.redact_sensitive(
+            return capo_cloudextensions.types.create_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProfile",
@@ -730,11 +730,11 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.get_profile_output
 
-            return capo_cloudextensions.types.get_profile_output.redact_sensitive(
+            return capo_cloudextensions.types.get_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProfile", redact_output=_redact_output),
         )
@@ -801,7 +801,7 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.update_profile_input
 
-            return capo_cloudextensions.types.update_profile_input.redact_sensitive(
+            return capo_cloudextensions.types.update_profile_input._redact_sensitive(
                 input_
             )
 
@@ -810,11 +810,11 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.update_profile_output
 
-            return capo_cloudextensions.types.update_profile_output.redact_sensitive(
+            return capo_cloudextensions.types.update_profile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProfile",
@@ -874,7 +874,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_cloudextensions.types.delete_profile_input.DeleteProfileInput = {
@@ -929,7 +929,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_cloudextensions.types.list_profiles_input.ListProfilesInput = {}
@@ -1046,7 +1046,7 @@ class AsyncCloudExtensionsClient:
             import capo_cloudextensions.types.create_profile_entry_input
 
             return (
-                capo_cloudextensions.types.create_profile_entry_input.redact_sensitive(
+                capo_cloudextensions.types.create_profile_entry_input._redact_sensitive(
                     input_
                 )
             )
@@ -1056,13 +1056,11 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.create_profile_entry_output
 
-            return (
-                capo_cloudextensions.types.create_profile_entry_output.redact_sensitive(
-                    output
-                )
+            return capo_cloudextensions.types.create_profile_entry_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProfileEntry",
@@ -1144,11 +1142,13 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.get_profile_entry_output
 
-            return capo_cloudextensions.types.get_profile_entry_output.redact_sensitive(
-                output
+            return (
+                capo_cloudextensions.types.get_profile_entry_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProfileEntry", redact_output=_redact_output),
         )
@@ -1233,7 +1233,7 @@ class AsyncCloudExtensionsClient:
             import capo_cloudextensions.types.update_profile_entry_input
 
             return (
-                capo_cloudextensions.types.update_profile_entry_input.redact_sensitive(
+                capo_cloudextensions.types.update_profile_entry_input._redact_sensitive(
                     input_
                 )
             )
@@ -1243,13 +1243,11 @@ class AsyncCloudExtensionsClient:
         ) -> dict[str, Any]:
             import capo_cloudextensions.types.update_profile_entry_output
 
-            return (
-                capo_cloudextensions.types.update_profile_entry_output.redact_sensitive(
-                    output
-                )
+            return capo_cloudextensions.types.update_profile_entry_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProfileEntry",
@@ -1320,7 +1318,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfileEntry")
         )
         input_: capo_cloudextensions.types.delete_profile_entry_input.DeleteProfileEntryInput = {
@@ -1377,7 +1375,7 @@ class AsyncCloudExtensionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileEntries")
         )
         input_: capo_cloudextensions.types.list_profile_entries_input.ListProfileEntriesInput = {

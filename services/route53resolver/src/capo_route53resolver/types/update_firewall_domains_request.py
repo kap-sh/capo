@@ -20,19 +20,21 @@ class UpdateFirewallDomainsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFirewallDomainsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFirewallDomainsRequest) -> dict:
     out: dict = {}
     out["FirewallDomainListId"] = value["firewall_domain_list_id"]
     import capo_route53resolver.types.firewall_domain_update_operation
 
     out["Operation"] = (
-        capo_route53resolver.types.firewall_domain_update_operation.serialize_aws_json_1_1(
+        capo_route53resolver.types.firewall_domain_update_operation._serialize_aws_json_1_1(
             value["operation"]
         )
     )
     import capo_route53resolver.types.firewall_domains
 
-    out["Domains"] = capo_route53resolver.types.firewall_domains.serialize_aws_json_1_1(
-        value["domains"]
+    out["Domains"] = (
+        capo_route53resolver.types.firewall_domains._serialize_aws_json_1_1(
+            value["domains"]
+        )
     )
     return out

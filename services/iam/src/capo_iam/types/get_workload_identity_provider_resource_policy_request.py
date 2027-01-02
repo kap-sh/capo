@@ -14,7 +14,7 @@ class GetWorkloadIdentityProviderResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetWorkloadIdentityProviderResourcePolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

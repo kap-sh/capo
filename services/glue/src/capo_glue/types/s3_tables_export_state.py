@@ -14,12 +14,12 @@ class S3TablesExportState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3TablesExportState:
+def _deserialize_aws_json_1_1(data: dict) -> S3TablesExportState:
     out: S3TablesExportState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_glue.types.export_status
 
-        out["status"] = capo_glue.types.export_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.export_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

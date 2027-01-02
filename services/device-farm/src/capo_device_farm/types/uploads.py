@@ -9,18 +9,18 @@ Uploads: TypeAlias = list["capo_device_farm.types.upload.Upload"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Uploads:
+def _deserialize_aws_json_1_1(data: list) -> Uploads:
     import capo_device_farm.types.upload
 
     out: Uploads = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.upload.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.upload._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: Uploads) -> list[Any]:
+def _redact_sensitive(value: Uploads) -> list[Any]:
     import capo_device_farm.types.upload
 
-    return [capo_device_farm.types.upload.redact_sensitive(item) for item in value]
+    return [capo_device_farm.types.upload._redact_sensitive(item) for item in value]

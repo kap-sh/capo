@@ -11,7 +11,7 @@ PipelineExecutionStepList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PipelineExecutionStepList:
+def _deserialize_aws_json_1_1(data: list) -> PipelineExecutionStepList:
     import capo_sagemaker.types.pipeline_execution_step
 
     out: PipelineExecutionStepList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PipelineExecutionStepList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.pipeline_execution_step.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.pipeline_execution_step._deserialize_aws_json_1_1(item)
         )
     return out

@@ -56,7 +56,7 @@ class UpdateRegistryRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
+def _serialize_json(value: UpdateRegistryRecordRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.descriptor_type
 
         out["descriptorType"] = (
-            capo_bedrock_agentcore_control.types.descriptor_type.serialize_json(
+            capo_bedrock_agentcore_control.types.descriptor_type._serialize_json(
                 value["descriptor_type"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_descriptors
 
         out["descriptors"] = (
-            capo_bedrock_agentcore_control.types.updated_descriptors.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_descriptors._serialize_json(
                 value["descriptors"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_synchronization_type
 
         out["synchronizationType"] = (
-            capo_bedrock_agentcore_control.types.updated_synchronization_type.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_synchronization_type._serialize_json(
                 value["synchronization_type"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_synchronization_configuration
 
         out["synchronizationConfiguration"] = (
-            capo_bedrock_agentcore_control.types.updated_synchronization_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_synchronization_configuration._serialize_json(
                 value["synchronization_configuration"]
             )
         )
@@ -107,13 +107,13 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.redact_sensitive(
+            capo_bedrock_agentcore_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )

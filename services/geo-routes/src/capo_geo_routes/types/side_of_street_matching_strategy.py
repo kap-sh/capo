@@ -9,5 +9,5 @@ SideOfStreetMatchingStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SideOfStreetMatchingStrategy) -> str:
+def _serialize_json(value: SideOfStreetMatchingStrategy) -> str:
     return value

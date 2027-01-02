@@ -11,21 +11,21 @@ CustomActionColumnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionColumnList) -> list:
+def _serialize_json(value: CustomActionColumnList) -> list:
     import capo_quicksight.types.column_identifier
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.column_identifier.serialize_json(item))
+        out.append(capo_quicksight.types.column_identifier._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CustomActionColumnList:
+def _deserialize_json(data: list) -> CustomActionColumnList:
     import capo_quicksight.types.column_identifier
 
     out: CustomActionColumnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.column_identifier.deserialize_json(item))
+        out.append(capo_quicksight.types.column_identifier._deserialize_json(item))
     return out

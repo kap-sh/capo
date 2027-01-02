@@ -19,7 +19,7 @@ class ListGroundStationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroundStationsResponse:
+def _deserialize_json(data: dict) -> ListGroundStationsResponse:
     out: ListGroundStationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListGroundStationsResponse:
         import capo_groundstation.types.ground_station_list
 
         out["ground_station_list"] = (
-            capo_groundstation.types.ground_station_list.deserialize_json(
+            capo_groundstation.types.ground_station_list._deserialize_json(
                 data["groundStationList"]
             )
         )

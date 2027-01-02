@@ -14,23 +14,23 @@ class RecipientDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipientDetail) -> dict:
+def _serialize_json(value: RecipientDetail) -> dict:
     out: dict = {}
     if "sso_identity" in value:
         import capo_iot_events.types.sso_identity
 
-        out["ssoIdentity"] = capo_iot_events.types.sso_identity.serialize_json(
+        out["ssoIdentity"] = capo_iot_events.types.sso_identity._serialize_json(
             value["sso_identity"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecipientDetail:
+def _deserialize_json(data: dict) -> RecipientDetail:
     out: RecipientDetail = {}  # type: ignore[typeddict-item]
     if data.get("ssoIdentity") is not None:
         import capo_iot_events.types.sso_identity
 
-        out["sso_identity"] = capo_iot_events.types.sso_identity.deserialize_json(
+        out["sso_identity"] = capo_iot_events.types.sso_identity._deserialize_json(
             data["ssoIdentity"]
         )
     return out

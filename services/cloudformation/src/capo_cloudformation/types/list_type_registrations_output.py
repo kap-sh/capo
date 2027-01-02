@@ -21,14 +21,14 @@ class ListTypeRegistrationsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListTypeRegistrationsOutput:
+def _deserialize_query(el: Element) -> ListTypeRegistrationsOutput:
     out: ListTypeRegistrationsOutput = {}  # type: ignore[typeddict-item]
     child_registration_token_list = el.find("RegistrationTokenList")
     if child_registration_token_list is not None:
         import capo_cloudformation.types.registration_token_list
 
         out["registration_token_list"] = (
-            capo_cloudformation.types.registration_token_list.deserialize_query(
+            capo_cloudformation.types.registration_token_list._deserialize_query(
                 child_registration_token_list
             )
         )

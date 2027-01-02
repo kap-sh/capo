@@ -423,7 +423,7 @@ class DatabaseMigrationServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DatabaseMigrationServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -499,7 +499,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_database_migration_service.types.add_tags_to_resource_message.AddTagsToResourceMessage = {
@@ -549,7 +549,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyPendingMaintenanceAction")
         )
         input_: capo_database_migration_service.types.apply_pending_maintenance_action_message.ApplyPendingMaintenanceActionMessage = {
@@ -600,7 +600,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchStartRecommendations")
         )
         input_: capo_database_migration_service.types.batch_start_recommendations_request.BatchStartRecommendationsRequest = {}
@@ -655,7 +655,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMetadataModelConversion")
         )
         input_: capo_database_migration_service.types.cancel_metadata_model_conversion_message.CancelMetadataModelConversionMessage = {
@@ -711,7 +711,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMetadataModelCreation")
         )
         input_: capo_database_migration_service.types.cancel_metadata_model_creation_message.CancelMetadataModelCreationMessage = {
@@ -759,7 +759,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelReplicationTaskAssessmentRun")
         )
         input_: capo_database_migration_service.types.cancel_replication_task_assessment_run_message.CancelReplicationTaskAssessmentRunMessage = {
@@ -843,7 +843,7 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.create_data_migration_message
 
-            return capo_database_migration_service.types.create_data_migration_message.redact_sensitive(
+            return capo_database_migration_service.types.create_data_migration_message._redact_sensitive(
                 input_
             )
 
@@ -852,11 +852,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.create_data_migration_response
 
-            return capo_database_migration_service.types.create_data_migration_response.redact_sensitive(
+            return capo_database_migration_service.types.create_data_migration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataMigration",
@@ -947,7 +947,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataProvider")
         )
         input_: capo_database_migration_service.types.create_data_provider_message.CreateDataProviderMessage = {
@@ -1146,7 +1146,7 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.create_endpoint_message
 
-            return capo_database_migration_service.types.create_endpoint_message.redact_sensitive(
+            return capo_database_migration_service.types.create_endpoint_message._redact_sensitive(
                 input_
             )
 
@@ -1155,11 +1155,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.create_endpoint_response
 
-            return capo_database_migration_service.types.create_endpoint_response.redact_sensitive(
+            return capo_database_migration_service.types.create_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEndpoint",
@@ -1304,7 +1304,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventSubscription")
         )
         input_: capo_database_migration_service.types.create_event_subscription_message.CreateEventSubscriptionMessage = {
@@ -1372,7 +1372,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFleetAdvisorCollector")
         )
         input_: capo_database_migration_service.types.create_fleet_advisor_collector_request.CreateFleetAdvisorCollectorRequest = {
@@ -1467,7 +1467,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstanceProfile")
         )
         input_: capo_database_migration_service.types.create_instance_profile_message.CreateInstanceProfileMessage = {}
@@ -1562,7 +1562,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMigrationProject")
         )
         input_: capo_database_migration_service.types.create_migration_project_message.CreateMigrationProjectMessage = {
@@ -1652,7 +1652,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationConfig")
         )
         input_: capo_database_migration_service.types.create_replication_config_message.CreateReplicationConfigMessage = {
@@ -1785,7 +1785,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationInstance")
         )
         input_: capo_database_migration_service.types.create_replication_instance_message.CreateReplicationInstanceMessage = {
@@ -1882,7 +1882,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationSubnetGroup")
         )
         input_: capo_database_migration_service.types.create_replication_subnet_group_message.CreateReplicationSubnetGroupMessage = {
@@ -1978,7 +1978,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationTask")
         )
         input_: capo_database_migration_service.types.create_replication_task_message.CreateReplicationTaskMessage = {
@@ -2049,7 +2049,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificate")
         )
         input_: capo_database_migration_service.types.delete_certificate_message.DeleteCertificateMessage = {
@@ -2104,7 +2104,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_database_migration_service.types.delete_connection_message.DeleteConnectionMessage = {
@@ -2157,11 +2157,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.delete_data_migration_response
 
-            return capo_database_migration_service.types.delete_data_migration_response.redact_sensitive(
+            return capo_database_migration_service.types.delete_data_migration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDataMigration", redact_output=_redact_output),
         )
@@ -2216,7 +2216,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataProvider")
         )
         input_: capo_database_migration_service.types.delete_data_provider_message.DeleteDataProviderMessage = {
@@ -2274,11 +2274,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.delete_endpoint_response
 
-            return capo_database_migration_service.types.delete_endpoint_response.redact_sensitive(
+            return capo_database_migration_service.types.delete_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteEndpoint", redact_output=_redact_output),
         )
@@ -2326,7 +2326,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSubscription")
         )
         input_: capo_database_migration_service.types.delete_event_subscription_message.DeleteEventSubscriptionMessage = {
@@ -2371,7 +2371,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleetAdvisorCollector")
         )
         input_: capo_database_migration_service.types.delete_collector_request.DeleteCollectorRequest = {
@@ -2418,7 +2418,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleetAdvisorDatabases")
         )
         input_: capo_database_migration_service.types.delete_fleet_advisor_databases_request.DeleteFleetAdvisorDatabasesRequest = {
@@ -2472,7 +2472,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceProfile")
         )
         input_: capo_database_migration_service.types.delete_instance_profile_message.DeleteInstanceProfileMessage = {
@@ -2526,7 +2526,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMigrationProject")
         )
         input_: capo_database_migration_service.types.delete_migration_project_message.DeleteMigrationProjectMessage = {
@@ -2573,7 +2573,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationConfig")
         )
         input_: capo_database_migration_service.types.delete_replication_config_message.DeleteReplicationConfigMessage = {
@@ -2627,7 +2627,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationInstance")
         )
         input_: capo_database_migration_service.types.delete_replication_instance_message.DeleteReplicationInstanceMessage = {
@@ -2680,7 +2680,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationSubnetGroup")
         )
         input_: capo_database_migration_service.types.delete_replication_subnet_group_message.DeleteReplicationSubnetGroupMessage = {
@@ -2732,7 +2732,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationTask")
         )
         input_: capo_database_migration_service.types.delete_replication_task_message.DeleteReplicationTaskMessage = {
@@ -2779,7 +2779,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationTaskAssessmentRun")
         )
         input_: capo_database_migration_service.types.delete_replication_task_assessment_run_message.DeleteReplicationTaskAssessmentRunMessage = {
@@ -2823,7 +2823,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountAttributes")
         )
         input_: capo_database_migration_service.types.describe_account_attributes_message.DescribeAccountAttributesMessage = {}
@@ -2896,7 +2896,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeApplicableIndividualAssessments"),
         )
@@ -3016,7 +3016,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificates")
         )
         input_: capo_database_migration_service.types.describe_certificates_message.DescribeCertificatesMessage = {}
@@ -3105,7 +3105,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnections")
         )
         input_: capo_database_migration_service.types.describe_connections_message.DescribeConnectionsMessage = {}
@@ -3253,7 +3253,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConversionConfiguration")
         )
         input_: capo_database_migration_service.types.describe_conversion_configuration_message.DescribeConversionConfigurationMessage = {
@@ -3321,11 +3321,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.describe_data_migrations_response
 
-            return capo_database_migration_service.types.describe_data_migrations_response.redact_sensitive(
+            return capo_database_migration_service.types.describe_data_migrations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDataMigrations", redact_output=_redact_output),
         )
@@ -3431,7 +3431,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataProviders")
         )
         input_: capo_database_migration_service.types.describe_data_providers_message.DescribeDataProvidersMessage = {}
@@ -3525,11 +3525,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.describe_endpoints_response
 
-            return capo_database_migration_service.types.describe_endpoints_response.redact_sensitive(
+            return capo_database_migration_service.types.describe_endpoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEndpoints", redact_output=_redact_output),
         )
@@ -3682,7 +3682,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpointSettings")
         )
         input_: capo_database_migration_service.types.describe_endpoint_settings_message.DescribeEndpointSettingsMessage = {
@@ -3768,7 +3768,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpointTypes")
         )
         input_: capo_database_migration_service.types.describe_endpoint_types_message.DescribeEndpointTypesMessage = {}
@@ -3846,7 +3846,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineVersions")
         )
         input_: capo_database_migration_service.types.describe_engine_versions_message.DescribeEngineVersionsMessage = {}
@@ -3920,7 +3920,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventCategories")
         )
         input_: capo_database_migration_service.types.describe_event_categories_message.DescribeEventCategoriesMessage = {}
@@ -3998,7 +3998,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_database_migration_service.types.describe_events_message.DescribeEventsMessage = {}
@@ -4121,7 +4121,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSubscriptions")
         )
         input_: capo_database_migration_service.types.describe_event_subscriptions_message.DescribeEventSubscriptionsMessage = {}
@@ -4217,7 +4217,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExtensionPackAssociations")
         )
         input_: capo_database_migration_service.types.describe_extension_pack_associations_message.DescribeExtensionPackAssociationsMessage = {
@@ -4376,7 +4376,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetAdvisorCollectors")
         )
         input_: capo_database_migration_service.types.describe_fleet_advisor_collectors_request.DescribeFleetAdvisorCollectorsRequest = {}
@@ -4463,7 +4463,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetAdvisorDatabases")
         )
         input_: capo_database_migration_service.types.describe_fleet_advisor_databases_request.DescribeFleetAdvisorDatabasesRequest = {}
@@ -4546,7 +4546,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetAdvisorLsaAnalysis")
         )
         input_: capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_request.DescribeFleetAdvisorLsaAnalysisRequest = {}
@@ -4627,7 +4627,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFleetAdvisorSchemaObjectSummary"),
         )
@@ -4715,7 +4715,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetAdvisorSchemas")
         )
         input_: capo_database_migration_service.types.describe_fleet_advisor_schemas_request.DescribeFleetAdvisorSchemasRequest = {}
@@ -4808,7 +4808,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceProfiles")
         )
         input_: capo_database_migration_service.types.describe_instance_profiles_message.DescribeInstanceProfilesMessage = {}
@@ -4894,7 +4894,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModel")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_message.DescribeMetadataModelMessage = {
@@ -4957,7 +4957,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelAssessments")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_assessments_message.DescribeMetadataModelAssessmentsMessage = {
@@ -5123,7 +5123,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelChildren")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_children_message.DescribeMetadataModelChildrenMessage = {
@@ -5220,7 +5220,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelConversions")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_conversions_message.DescribeMetadataModelConversionsMessage = {
@@ -5458,7 +5458,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelCreations")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_creations_message.DescribeMetadataModelCreationsMessage = {
@@ -5697,7 +5697,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelExportsAsScript")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_exports_as_script_message.DescribeMetadataModelExportsAsScriptMessage = {
@@ -5864,7 +5864,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelExportsToTarget")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_exports_to_target_message.DescribeMetadataModelExportsToTargetMessage = {
@@ -6031,7 +6031,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetadataModelImports")
         )
         input_: capo_database_migration_service.types.describe_metadata_model_imports_message.DescribeMetadataModelImportsMessage = {
@@ -6196,7 +6196,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMigrationProjects")
         )
         input_: capo_database_migration_service.types.describe_migration_projects_message.DescribeMigrationProjectsMessage = {}
@@ -6280,7 +6280,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrderableReplicationInstances")
         )
         input_: capo_database_migration_service.types.describe_orderable_replication_instances_message.DescribeOrderableReplicationInstancesMessage = {}
@@ -6361,7 +6361,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePendingMaintenanceActions")
         )
         input_: capo_database_migration_service.types.describe_pending_maintenance_actions_message.DescribePendingMaintenanceActionsMessage = {}
@@ -6453,7 +6453,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecommendationLimitations")
         )
         input_: capo_database_migration_service.types.describe_recommendation_limitations_request.DescribeRecommendationLimitationsRequest = {}
@@ -6541,7 +6541,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecommendations")
         )
         input_: capo_database_migration_service.types.describe_recommendations_request.DescribeRecommendationsRequest = {}
@@ -6625,7 +6625,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRefreshSchemasStatus")
         )
         input_: capo_database_migration_service.types.describe_refresh_schemas_status_message.DescribeRefreshSchemasStatusMessage = {
@@ -6678,7 +6678,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationConfigs")
         )
         input_: capo_database_migration_service.types.describe_replication_configs_message.DescribeReplicationConfigsMessage = {}
@@ -6767,7 +6767,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationInstances")
         )
         input_: capo_database_migration_service.types.describe_replication_instances_message.DescribeReplicationInstancesMessage = {}
@@ -7020,7 +7020,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationInstanceTaskLogs")
         )
         input_: capo_database_migration_service.types.describe_replication_instance_task_logs_message.DescribeReplicationInstanceTaskLogsMessage = {
@@ -7101,7 +7101,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplications")
         )
         input_: capo_database_migration_service.types.describe_replications_message.DescribeReplicationsMessage = {}
@@ -7190,7 +7190,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationSubnetGroups")
         )
         input_: capo_database_migration_service.types.describe_replication_subnet_groups_message.DescribeReplicationSubnetGroupsMessage = {}
@@ -7276,7 +7276,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationTableStatistics")
         )
         input_: capo_database_migration_service.types.describe_replication_table_statistics_message.DescribeReplicationTableStatisticsMessage = {
@@ -7368,11 +7368,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.describe_replication_task_assessment_results_response
 
-            return capo_database_migration_service.types.describe_replication_task_assessment_results_response.redact_sensitive(
+            return capo_database_migration_service.types.describe_replication_task_assessment_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeReplicationTaskAssessmentResults", redact_output=_redact_output
@@ -7458,7 +7458,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationTaskAssessmentRuns")
         )
         input_: capo_database_migration_service.types.describe_replication_task_assessment_runs_message.DescribeReplicationTaskAssessmentRunsMessage = {}
@@ -7541,7 +7541,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeReplicationTaskIndividualAssessments"),
         )
@@ -7635,7 +7635,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationTasks")
         )
         input_: capo_database_migration_service.types.describe_replication_tasks_message.DescribeReplicationTasksMessage = {}
@@ -8229,7 +8229,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchemas")
         )
         input_: capo_database_migration_service.types.describe_schemas_message.DescribeSchemasMessage = {
@@ -8320,7 +8320,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTableStatistics")
         )
         input_: capo_database_migration_service.types.describe_table_statistics_message.DescribeTableStatisticsMessage = {
@@ -8415,7 +8415,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportMetadataModelAssessment")
         )
         input_: capo_database_migration_service.types.export_metadata_model_assessment_message.ExportMetadataModelAssessmentMessage = {
@@ -8475,7 +8475,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTargetSelectionRules")
         )
         input_: capo_database_migration_service.types.get_target_selection_rules_message.GetTargetSelectionRulesMessage = {
@@ -8549,11 +8549,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.import_certificate_message
 
-            return capo_database_migration_service.types.import_certificate_message.redact_sensitive(
+            return capo_database_migration_service.types.import_certificate_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportCertificate", redact_input=_redact_input),
         )
@@ -8620,7 +8620,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_database_migration_service.types.list_tags_for_resource_message.ListTagsForResourceMessage = {}
@@ -8676,7 +8676,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyConversionConfiguration")
         )
         input_: capo_database_migration_service.types.modify_conversion_configuration_message.ModifyConversionConfigurationMessage = {
@@ -8761,7 +8761,7 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.modify_data_migration_message
 
-            return capo_database_migration_service.types.modify_data_migration_message.redact_sensitive(
+            return capo_database_migration_service.types.modify_data_migration_message._redact_sensitive(
                 input_
             )
 
@@ -8770,11 +8770,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.modify_data_migration_response
 
-            return capo_database_migration_service.types.modify_data_migration_response.redact_sensitive(
+            return capo_database_migration_service.types.modify_data_migration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyDataMigration",
@@ -8871,7 +8871,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDataProvider")
         )
         input_: capo_database_migration_service.types.modify_data_provider_message.ModifyDataProviderMessage = {
@@ -9074,7 +9074,7 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.modify_endpoint_message
 
-            return capo_database_migration_service.types.modify_endpoint_message.redact_sensitive(
+            return capo_database_migration_service.types.modify_endpoint_message._redact_sensitive(
                 input_
             )
 
@@ -9083,11 +9083,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.modify_endpoint_response
 
-            return capo_database_migration_service.types.modify_endpoint_response.redact_sensitive(
+            return capo_database_migration_service.types.modify_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyEndpoint",
@@ -9228,7 +9228,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEventSubscription")
         )
         input_: capo_database_migration_service.types.modify_event_subscription_message.ModifyEventSubscriptionMessage = {
@@ -9325,7 +9325,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceProfile")
         )
         input_: capo_database_migration_service.types.modify_instance_profile_message.ModifyInstanceProfileMessage = {
@@ -9425,7 +9425,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyMigrationProject")
         )
         input_: capo_database_migration_service.types.modify_migration_project_message.ModifyMigrationProjectMessage = {
@@ -9527,7 +9527,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReplicationConfig")
         )
         input_: capo_database_migration_service.types.modify_replication_config_message.ModifyReplicationConfigMessage = {
@@ -9648,7 +9648,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReplicationInstance")
         )
         input_: capo_database_migration_service.types.modify_replication_instance_message.ModifyReplicationInstanceMessage = {
@@ -9736,7 +9736,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReplicationSubnetGroup")
         )
         input_: capo_database_migration_service.types.modify_replication_subnet_group_message.ModifyReplicationSubnetGroupMessage = {
@@ -9821,7 +9821,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReplicationTask")
         )
         input_: capo_database_migration_service.types.modify_replication_task_message.ModifyReplicationTaskMessage = {
@@ -9888,7 +9888,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveReplicationTask")
         )
         input_: capo_database_migration_service.types.move_replication_task_message.MoveReplicationTaskMessage = {
@@ -9943,7 +9943,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootReplicationInstance")
         )
         input_: capo_database_migration_service.types.reboot_replication_instance_message.RebootReplicationInstanceMessage = {
@@ -10003,7 +10003,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RefreshSchemas")
         )
         input_: capo_database_migration_service.types.refresh_schemas_message.RefreshSchemasMessage = {
@@ -10056,7 +10056,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReloadReplicationTables")
         )
         input_: capo_database_migration_service.types.reload_replication_tables_message.ReloadReplicationTablesMessage = {
@@ -10111,7 +10111,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReloadTables")
         )
         input_: capo_database_migration_service.types.reload_tables_message.ReloadTablesMessage = {
@@ -10168,7 +10168,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_database_migration_service.types.remove_tags_from_resource_message.RemoveTagsFromResourceMessage = {
@@ -10209,7 +10209,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RunFleetAdvisorLsaAnalysis")
         )
 
@@ -10262,11 +10262,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.start_data_migration_response
 
-            return capo_database_migration_service.types.start_data_migration_response.redact_sensitive(
+            return capo_database_migration_service.types.start_data_migration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDataMigration", redact_output=_redact_output),
         )
@@ -10326,7 +10326,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExtensionPackAssociation")
         )
         input_: capo_database_migration_service.types.start_extension_pack_association_message.StartExtensionPackAssociationMessage = {
@@ -10386,7 +10386,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataModelAssessment")
         )
         input_: capo_database_migration_service.types.start_metadata_model_assessment_message.StartMetadataModelAssessmentMessage = {
@@ -10447,7 +10447,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataModelConversion")
         )
         input_: capo_database_migration_service.types.start_metadata_model_conversion_message.StartMetadataModelConversionMessage = {
@@ -10508,7 +10508,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataModelCreation")
         )
         input_: capo_database_migration_service.types.start_metadata_model_creation_message.StartMetadataModelCreationMessage = {
@@ -10577,7 +10577,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataModelExportAsScript")
         )
         input_: capo_database_migration_service.types.start_metadata_model_export_as_script_message.StartMetadataModelExportAsScriptMessage = {
@@ -10645,7 +10645,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataModelExportToTarget")
         )
         input_: capo_database_migration_service.types.start_metadata_model_export_to_target_message.StartMetadataModelExportToTargetMessage = {
@@ -10714,7 +10714,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetadataModelImport")
         )
         input_: capo_database_migration_service.types.start_metadata_model_import_message.StartMetadataModelImportMessage = {
@@ -10765,7 +10765,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRecommendations")
         )
         input_: capo_database_migration_service.types.start_recommendations_request.StartRecommendationsRequest = {
@@ -10831,7 +10831,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplication")
         )
         input_: capo_database_migration_service.types.start_replication_message.StartReplicationMessage = {
@@ -10909,7 +10909,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplicationTask")
         )
         input_: capo_database_migration_service.types.start_replication_task_message.StartReplicationTaskMessage = {
@@ -10962,7 +10962,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplicationTaskAssessment")
         )
         input_: capo_database_migration_service.types.start_replication_task_assessment_message.StartReplicationTaskAssessmentMessage = {
@@ -11046,7 +11046,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplicationTaskAssessmentRun")
         )
         input_: capo_database_migration_service.types.start_replication_task_assessment_run_message.StartReplicationTaskAssessmentRunMessage = {
@@ -11113,11 +11113,11 @@ class DatabaseMigrationServiceClient:
         ) -> dict[str, Any]:
             import capo_database_migration_service.types.stop_data_migration_response
 
-            return capo_database_migration_service.types.stop_data_migration_response.redact_sensitive(
+            return capo_database_migration_service.types.stop_data_migration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopDataMigration", redact_output=_redact_output),
         )
@@ -11165,7 +11165,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopReplication")
         )
         input_: capo_database_migration_service.types.stop_replication_message.StopReplicationMessage = {
@@ -11217,7 +11217,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopReplicationTask")
         )
         input_: capo_database_migration_service.types.stop_replication_task_message.StopReplicationTaskMessage = {
@@ -11274,7 +11274,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestConnection")
         )
         input_: capo_database_migration_service.types.test_connection_message.TestConnectionMessage = {
@@ -11323,7 +11323,7 @@ class DatabaseMigrationServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubscriptionsToEventBridge")
         )
         input_: capo_database_migration_service.types.update_subscriptions_to_event_bridge_message.UpdateSubscriptionsToEventBridgeMessage = {}

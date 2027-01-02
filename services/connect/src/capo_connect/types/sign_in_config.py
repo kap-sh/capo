@@ -14,23 +14,23 @@ class SignInConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignInConfig) -> dict:
+def _serialize_json(value: SignInConfig) -> dict:
     out: dict = {}
     import capo_connect.types.sign_in_distribution_list
 
-    out["Distributions"] = capo_connect.types.sign_in_distribution_list.serialize_json(
+    out["Distributions"] = capo_connect.types.sign_in_distribution_list._serialize_json(
         value["distributions"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SignInConfig:
+def _deserialize_json(data: dict) -> SignInConfig:
     out: SignInConfig = {}  # type: ignore[typeddict-item]
     if data.get("Distributions") is not None:
         import capo_connect.types.sign_in_distribution_list
 
         out["distributions"] = (
-            capo_connect.types.sign_in_distribution_list.deserialize_json(
+            capo_connect.types.sign_in_distribution_list._deserialize_json(
                 data["Distributions"]
             )
         )

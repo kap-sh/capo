@@ -16,13 +16,13 @@ class DescribeClusterNodeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterNodeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClusterNodeResponse:
     out: DescribeClusterNodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("NodeDetails") is not None:
         import capo_sagemaker.types.cluster_node_details
 
         out["node_details"] = (
-            capo_sagemaker.types.cluster_node_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_details._deserialize_aws_json_1_1(
                 data["NodeDetails"]
             )
         )

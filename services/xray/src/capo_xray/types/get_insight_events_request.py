@@ -22,7 +22,7 @@ class GetInsightEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightEventsRequest) -> dict:
+def _serialize_json(value: GetInsightEventsRequest) -> dict:
     out: dict = {}
     out["InsightId"] = value["insight_id"]
     if "max_results" in value:

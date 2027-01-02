@@ -25,7 +25,7 @@ class GetFlowLogsIntegrationTemplateRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetFlowLogsIntegrationTemplateRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -45,6 +45,6 @@ def serialize_ec2_query(
     if "integrate_services" in value:
         import capo_ec2.types.integrate_services
 
-        capo_ec2.types.integrate_services.serialize_ec2_query(
+        capo_ec2.types.integrate_services._serialize_ec2_query(
             value["integrate_services"], pairs, f"{key_prefix}IntegrateService"
         )

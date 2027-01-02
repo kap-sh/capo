@@ -17,13 +17,13 @@ class GetBlueprintsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBlueprintsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetBlueprintsResult:
     out: GetBlueprintsResult = {}  # type: ignore[typeddict-item]
     if data.get("blueprints") is not None:
         import capo_lightsail.types.blueprint_list
 
         out["blueprints"] = (
-            capo_lightsail.types.blueprint_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.blueprint_list._deserialize_aws_json_1_1(
                 data["blueprints"]
             )
         )

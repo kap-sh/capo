@@ -19,13 +19,13 @@ class ListingRecommendationsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingRecommendationsSummary:
+def _deserialize_json(data: dict) -> ListingRecommendationsSummary:
     out: ListingRecommendationsSummary = {}  # type: ignore[typeddict-item]
     if data.get("Tier") is not None:
         import capo_marketplace_catalog.types.listing_quality_tier
 
         out["tier"] = (
-            capo_marketplace_catalog.types.listing_quality_tier.deserialize_json(
+            capo_marketplace_catalog.types.listing_quality_tier._deserialize_json(
                 data["Tier"]
             )
         )

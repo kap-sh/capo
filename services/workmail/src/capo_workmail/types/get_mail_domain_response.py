@@ -28,12 +28,12 @@ class GetMailDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMailDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetMailDomainResponse:
     out: GetMailDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_workmail.types.dns_records
 
-        out["records"] = capo_workmail.types.dns_records.deserialize_aws_json_1_1(
+        out["records"] = capo_workmail.types.dns_records._deserialize_aws_json_1_1(
             data["Records"]
         )
     if data.get("IsTestDomain") is not None:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMailDomainResponse:
         import capo_workmail.types.dns_record_verification_status
 
         out["ownership_verification_status"] = (
-            capo_workmail.types.dns_record_verification_status.deserialize_aws_json_1_1(
+            capo_workmail.types.dns_record_verification_status._deserialize_aws_json_1_1(
                 data["OwnershipVerificationStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMailDomainResponse:
         import capo_workmail.types.dns_record_verification_status
 
         out["dkim_verification_status"] = (
-            capo_workmail.types.dns_record_verification_status.deserialize_aws_json_1_1(
+            capo_workmail.types.dns_record_verification_status._deserialize_aws_json_1_1(
                 data["DkimVerificationStatus"]
             )
         )

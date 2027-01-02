@@ -9,9 +9,9 @@ ExperimentRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentRunStatus) -> str:
+def _serialize_json(value: ExperimentRunStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExperimentRunStatus:
+def _deserialize_json(data: str) -> ExperimentRunStatus:
     return cast(ExperimentRunStatus, data)

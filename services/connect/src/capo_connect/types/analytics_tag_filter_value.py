@@ -16,14 +16,14 @@ class AnalyticsTagFilterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsTagFilterValue) -> dict:
+def _serialize_json(value: AnalyticsTagFilterValue) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsTagFilterValue:
+def _deserialize_json(data: dict) -> AnalyticsTagFilterValue:
     out: AnalyticsTagFilterValue = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

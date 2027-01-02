@@ -19,13 +19,13 @@ class ListAgentSpacesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentSpacesOutput:
+def _deserialize_json(data: dict) -> ListAgentSpacesOutput:
     out: ListAgentSpacesOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceSummaries") is not None:
         import capo_securityagent.types.agent_space_summary_list
 
         out["agent_space_summaries"] = (
-            capo_securityagent.types.agent_space_summary_list.deserialize_json(
+            capo_securityagent.types.agent_space_summary_list._deserialize_json(
                 data["agentSpaceSummaries"]
             )
         )

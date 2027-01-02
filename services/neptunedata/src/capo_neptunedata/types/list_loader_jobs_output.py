@@ -18,7 +18,7 @@ class ListLoaderJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLoaderJobsOutput:
+def _deserialize_json(data: dict) -> ListLoaderJobsOutput:
     out: ListLoaderJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListLoaderJobsOutput:
     if data.get("payload") is not None:
         import capo_neptunedata.types.loader_id_result
 
-        out["payload"] = capo_neptunedata.types.loader_id_result.deserialize_json(
+        out["payload"] = capo_neptunedata.types.loader_id_result._deserialize_json(
             data["payload"]
         )
     else:

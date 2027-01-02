@@ -28,7 +28,7 @@ class DestinationToCreate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationToCreate) -> dict:
+def _serialize_json(value: DestinationToCreate) -> dict:
     out: dict = {}
     if "region" in value:
         out["Region"] = value["region"]

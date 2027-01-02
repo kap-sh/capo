@@ -36,20 +36,20 @@ class StartRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRecommendationRequest) -> dict:
+def _serialize_json(value: StartRecommendationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_bedrock_agentcore.types.recommendation_type
 
-    out["type"] = capo_bedrock_agentcore.types.recommendation_type.serialize_json(
+    out["type"] = capo_bedrock_agentcore.types.recommendation_type._serialize_json(
         value["type"]
     )
     import capo_bedrock_agentcore.types.recommendation_config
 
     out["recommendationConfig"] = (
-        capo_bedrock_agentcore.types.recommendation_config.serialize_json(
+        capo_bedrock_agentcore.types.recommendation_config._serialize_json(
             value["recommendation_config"]
         )
     )
@@ -60,19 +60,19 @@ def serialize_json(value: StartRecommendationRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: StartRecommendationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartRecommendationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation_config" in value:
         import capo_bedrock_agentcore.types.recommendation_config
 
         out["recommendation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_config.redact_sensitive(
+            capo_bedrock_agentcore.types.recommendation_config._redact_sensitive(
                 value["recommendation_config"]
             )
         )

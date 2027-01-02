@@ -11,21 +11,21 @@ AgenticRetrieveFailureList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticRetrieveFailureList:
+def _deserialize_cbor(data: list) -> AgenticRetrieveFailureList:
     import capo_context.types.agentic_retrieve_failure
 
     out: AgenticRetrieveFailureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.agentic_retrieve_failure.deserialize_cbor(item))
+        out.append(capo_context.types.agentic_retrieve_failure._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveFailureList) -> list[Any]:
+def _redact_sensitive(value: AgenticRetrieveFailureList) -> list[Any]:
     import capo_context.types.agentic_retrieve_failure
 
     return [
-        capo_context.types.agentic_retrieve_failure.redact_sensitive(item)
+        capo_context.types.agentic_retrieve_failure._redact_sensitive(item)
         for item in value
     ]

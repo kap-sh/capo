@@ -64,7 +64,7 @@ class ModifyApplicationStatusCheckRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyApplicationStatusCheckRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -80,19 +80,19 @@ def serialize_ec2_query(
     if "aggregation" in value:
         import capo_ec2.types.aggregation_status_enum
 
-        capo_ec2.types.aggregation_status_enum.serialize_ec2_query(
+        capo_ec2.types.aggregation_status_enum._serialize_ec2_query(
             value["aggregation"], pairs, f"{key_prefix}Aggregation"
         )
     if "health_check_paths" in value:
         import capo_ec2.types.health_check_path_request_list
 
-        capo_ec2.types.health_check_path_request_list.serialize_ec2_query(
+        capo_ec2.types.health_check_path_request_list._serialize_ec2_query(
             value["health_check_paths"], pairs, f"{key_prefix}HealthCheckPath"
         )
     if "protocol" in value:
         import capo_ec2.types.network_protocol_enum
 
-        capo_ec2.types.network_protocol_enum.serialize_ec2_query(
+        capo_ec2.types.network_protocol_enum._serialize_ec2_query(
             value["protocol"], pairs, f"{key_prefix}Protocol"
         )
     if "port" in value:
@@ -104,13 +104,13 @@ def serialize_ec2_query(
     if "ip_version" in value:
         import capo_ec2.types.ip_version_enum
 
-        capo_ec2.types.ip_version_enum.serialize_ec2_query(
+        capo_ec2.types.ip_version_enum._serialize_ec2_query(
             value["ip_version"], pairs, f"{key_prefix}IpVersion"
         )
     if "ip_scope" in value:
         import capo_ec2.types.ip_scope_enum
 
-        capo_ec2.types.ip_scope_enum.serialize_ec2_query(
+        capo_ec2.types.ip_scope_enum._serialize_ec2_query(
             value["ip_scope"], pairs, f"{key_prefix}IpScope"
         )
     if "interval" in value:

@@ -22,7 +22,7 @@ class NumberFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberFilter) -> dict:
+def _serialize_json(value: NumberFilter) -> dict:
     out: dict = {}
     if "gte" in value:
         out["Gte"] = (
@@ -77,7 +77,7 @@ def serialize_json(value: NumberFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NumberFilter:
+def _deserialize_json(data: dict) -> NumberFilter:
     out: NumberFilter = {}  # type: ignore[typeddict-item]
     if data.get("Gte") is not None:
         out["gte"] = float(data["Gte"])

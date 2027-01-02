@@ -47,7 +47,7 @@ class CommandExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
+def _deserialize_aws_json_1_1(data: dict) -> CommandExecution:
     out: CommandExecution = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -56,19 +56,19 @@ def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
     if data.get("submitTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["submit_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["submit_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["submitTime"]
         )
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("status") is not None:
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
     if data.get("type") is not None:
         import capo_codebuild.types.command_type
 
-        out["type"] = capo_codebuild.types.command_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.command_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("exitCode") is not None:
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
     if data.get("logs") is not None:
         import capo_codebuild.types.logs_location
 
-        out["logs"] = capo_codebuild.types.logs_location.deserialize_aws_json_1_1(
+        out["logs"] = capo_codebuild.types.logs_location._deserialize_aws_json_1_1(
             data["logs"]
         )
     if data.get("sandboxArn") is not None:
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CommandExecution:
+def _deserialize_cbor(data: dict) -> CommandExecution:
     out: CommandExecution = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -108,19 +108,19 @@ def deserialize_cbor(data: dict) -> CommandExecution:
     if data.get("submitTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["submit_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["submit_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["submitTime"]
         )
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("status") is not None:
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> CommandExecution:
     if data.get("type") is not None:
         import capo_codebuild.types.command_type
 
-        out["type"] = capo_codebuild.types.command_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.command_type._deserialize_cbor(data["type"])
     if data.get("exitCode") is not None:
         out["exit_code"] = data["exitCode"]
     if data.get("standardOutputContent") is not None:
@@ -140,13 +140,13 @@ def deserialize_cbor(data: dict) -> CommandExecution:
     if data.get("logs") is not None:
         import capo_codebuild.types.logs_location
 
-        out["logs"] = capo_codebuild.types.logs_location.deserialize_cbor(data["logs"])
+        out["logs"] = capo_codebuild.types.logs_location._deserialize_cbor(data["logs"])
     if data.get("sandboxArn") is not None:
         out["sandbox_arn"] = data["sandboxArn"]
     return out
 
 
-def redact_sensitive(value: CommandExecution) -> dict[str, Any]:
+def _redact_sensitive(value: CommandExecution) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "command" in value:
         out["command"] = "*** Sensitive Data Redacted ***"

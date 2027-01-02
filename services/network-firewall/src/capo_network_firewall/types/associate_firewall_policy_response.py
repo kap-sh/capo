@@ -24,7 +24,7 @@ class AssociateFirewallPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AssociateFirewallPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> AssociateFirewallPolicyResponse:
     out: AssociateFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociateFirewallPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateFirewallPolicyResponse:
+def _deserialize_cbor(data: dict) -> AssociateFirewallPolicyResponse:
     out: AssociateFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]

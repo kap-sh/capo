@@ -22,13 +22,13 @@ class HealthCheckObservation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HealthCheckObservation:
+def _deserialize_xml(el: Element) -> HealthCheckObservation:
     out: HealthCheckObservation = {}  # type: ignore[typeddict-item]
     child_region = el.find("Region")
     if child_region is not None:
         import capo_route_53.types.health_check_region
 
-        out["region"] = capo_route_53.types.health_check_region.deserialize_xml(
+        out["region"] = capo_route_53.types.health_check_region._deserialize_xml(
             child_region
         )
     child_ip_address = el.find("IPAddress")
@@ -38,7 +38,7 @@ def deserialize_xml(el: Element) -> HealthCheckObservation:
     if child_status_report is not None:
         import capo_route_53.types.status_report
 
-        out["status_report"] = capo_route_53.types.status_report.deserialize_xml(
+        out["status_report"] = capo_route_53.types.status_report._deserialize_xml(
             child_status_report
         )
     return out

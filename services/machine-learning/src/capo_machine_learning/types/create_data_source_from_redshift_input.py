@@ -28,7 +28,7 @@ class CreateDataSourceFromRedshiftInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataSourceFromRedshiftInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataSourceFromRedshiftInput) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     if "data_source_name" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CreateDataSourceFromRedshiftInput) -> dict:
     import capo_machine_learning.types.redshift_data_spec
 
     out["DataSpec"] = (
-        capo_machine_learning.types.redshift_data_spec.serialize_aws_json_1_1(
+        capo_machine_learning.types.redshift_data_spec._serialize_aws_json_1_1(
             value["data_spec"]
         )
     )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: CreateDataSourceFromRedshiftInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDataSourceFromRedshiftInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataSourceFromRedshiftInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_spec" in value:
         import capo_machine_learning.types.redshift_data_spec
 
         out["data_spec"] = (
-            capo_machine_learning.types.redshift_data_spec.redact_sensitive(
+            capo_machine_learning.types.redshift_data_spec._redact_sensitive(
                 value["data_spec"]
             )
         )

@@ -11,12 +11,12 @@ ChangeSetSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ChangeSetSummaryList:
+def _deserialize_cbor(data: list) -> ChangeSetSummaryList:
     import capo_context.types.change_set_summary
 
     out: ChangeSetSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.change_set_summary.deserialize_cbor(item))
+        out.append(capo_context.types.change_set_summary._deserialize_cbor(item))
     return out

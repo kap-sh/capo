@@ -17,7 +17,7 @@ class DeleteFileShareInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileShareInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFileShareInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     if "force_delete" in value:

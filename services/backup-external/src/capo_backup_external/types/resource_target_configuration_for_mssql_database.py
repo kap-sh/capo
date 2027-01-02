@@ -17,7 +17,7 @@ class ResourceTargetConfigurationForMssqlDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurationForMssqlDatabase) -> dict:
+def _serialize_json(value: ResourceTargetConfigurationForMssqlDatabase) -> dict:
     out: dict = {}
     out["FullBackupAfterDays"] = value["full_backup_after_days"]
     if "full_backup_after_schedule_expression" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: ResourceTargetConfigurationForMssqlDatabase) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTargetConfigurationForMssqlDatabase:
+def _deserialize_json(data: dict) -> ResourceTargetConfigurationForMssqlDatabase:
     out: ResourceTargetConfigurationForMssqlDatabase = {}  # type: ignore[typeddict-item]
     if data.get("FullBackupAfterDays") is not None:
         out["full_backup_after_days"] = data["FullBackupAfterDays"]

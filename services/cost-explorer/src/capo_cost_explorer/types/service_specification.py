@@ -16,26 +16,26 @@ class ServiceSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ServiceSpecification) -> dict:
     out: dict = {}
     if "ec2_specification" in value:
         import capo_cost_explorer.types.ec2_specification
 
         out["EC2Specification"] = (
-            capo_cost_explorer.types.ec2_specification.serialize_aws_json_1_1(
+            capo_cost_explorer.types.ec2_specification._serialize_aws_json_1_1(
                 value["ec2_specification"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceSpecification:
     out: ServiceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("EC2Specification") is not None:
         import capo_cost_explorer.types.ec2_specification
 
         out["ec2_specification"] = (
-            capo_cost_explorer.types.ec2_specification.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.ec2_specification._deserialize_aws_json_1_1(
                 data["EC2Specification"]
             )
         )

@@ -40,9 +40,9 @@ VocabularyLanguageCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VocabularyLanguageCode) -> str:
+def _serialize_json(value: VocabularyLanguageCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VocabularyLanguageCode:
+def _deserialize_json(data: str) -> VocabularyLanguageCode:
     return cast(VocabularyLanguageCode, data)

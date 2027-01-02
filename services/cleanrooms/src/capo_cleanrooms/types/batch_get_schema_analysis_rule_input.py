@@ -19,12 +19,12 @@ class BatchGetSchemaAnalysisRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSchemaAnalysisRuleInput) -> dict:
+def _serialize_json(value: BatchGetSchemaAnalysisRuleInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.schema_analysis_rule_request_list
 
     out["schemaAnalysisRuleRequests"] = (
-        capo_cleanrooms.types.schema_analysis_rule_request_list.serialize_json(
+        capo_cleanrooms.types.schema_analysis_rule_request_list._serialize_json(
             value["schema_analysis_rule_requests"]
         )
     )

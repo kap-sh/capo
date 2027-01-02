@@ -16,7 +16,7 @@ class PolicyOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyOverride) -> dict:
+def _serialize_json(value: PolicyOverride) -> dict:
     out: dict = {}
     out["policyUri"] = value["policy_uri"]
     out["policyDocument"] = value["policy_document"]

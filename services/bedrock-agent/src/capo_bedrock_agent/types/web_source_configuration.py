@@ -16,23 +16,25 @@ class WebSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebSourceConfiguration) -> dict:
+def _serialize_json(value: WebSourceConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.url_configuration
 
-    out["urlConfiguration"] = capo_bedrock_agent.types.url_configuration.serialize_json(
-        value["url_configuration"]
+    out["urlConfiguration"] = (
+        capo_bedrock_agent.types.url_configuration._serialize_json(
+            value["url_configuration"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> WebSourceConfiguration:
+def _deserialize_json(data: dict) -> WebSourceConfiguration:
     out: WebSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("urlConfiguration") is not None:
         import capo_bedrock_agent.types.url_configuration
 
         out["url_configuration"] = (
-            capo_bedrock_agent.types.url_configuration.deserialize_json(
+            capo_bedrock_agent.types.url_configuration._deserialize_json(
                 data["urlConfiguration"]
             )
         )

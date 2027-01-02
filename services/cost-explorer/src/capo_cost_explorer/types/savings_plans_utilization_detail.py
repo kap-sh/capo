@@ -34,7 +34,7 @@ class SavingsPlansUtilizationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
     out: SavingsPlansUtilizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlanArn") is not None:
         out["savings_plan_arn"] = data["SavingsPlanArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
         import capo_cost_explorer.types.attributes
 
         out["attributes"] = (
-            capo_cost_explorer.types.attributes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
         import capo_cost_explorer.types.savings_plans_utilization
 
         out["utilization"] = (
-            capo_cost_explorer.types.savings_plans_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilization._deserialize_aws_json_1_1(
                 data["Utilization"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
         import capo_cost_explorer.types.savings_plans_savings
 
         out["savings"] = (
-            capo_cost_explorer.types.savings_plans_savings.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_savings._deserialize_aws_json_1_1(
                 data["Savings"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
         import capo_cost_explorer.types.savings_plans_amortized_commitment
 
         out["amortized_commitment"] = (
-            capo_cost_explorer.types.savings_plans_amortized_commitment.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_amortized_commitment._deserialize_aws_json_1_1(
                 data["AmortizedCommitment"]
             )
         )

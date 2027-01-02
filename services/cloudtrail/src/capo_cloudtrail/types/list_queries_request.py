@@ -30,7 +30,7 @@ class ListQueriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListQueriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListQueriesRequest) -> dict:
     out: dict = {}
     out["EventDataStore"] = value["event_data_store"]
     if "next_token" in value:
@@ -40,19 +40,19 @@ def serialize_aws_json_1_1(value: ListQueriesRequest) -> dict:
     if "start_time" in value:
         import capo_cloudtrail.types.date
 
-        out["StartTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["StartTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudtrail.types.date
 
-        out["EndTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["EndTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "query_status" in value:
         import capo_cloudtrail.types.query_status
 
-        out["QueryStatus"] = capo_cloudtrail.types.query_status.serialize_aws_json_1_1(
+        out["QueryStatus"] = capo_cloudtrail.types.query_status._serialize_aws_json_1_1(
             value["query_status"]
         )
     return out

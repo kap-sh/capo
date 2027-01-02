@@ -13,7 +13,7 @@ PrivateIpAddressSpecificationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PrivateIpAddressSpecificationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,23 +21,25 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.private_ip_address_specification
 
-        capo_ec2.types.private_ip_address_specification.serialize_ec2_query(
+        capo_ec2.types.private_ip_address_specification._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> PrivateIpAddressSpecificationList:
+def _deserialize_ec2_query(el: Element) -> PrivateIpAddressSpecificationList:
     import capo_ec2.types.private_ip_address_specification
 
     out: PrivateIpAddressSpecificationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.private_ip_address_specification.deserialize_ec2_query(child)
+            capo_ec2.types.private_ip_address_specification._deserialize_ec2_query(
+                child
+            )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> PrivateIpAddressSpecificationList:
     import capo_ec2.types.private_ip_address_specification
@@ -45,6 +47,8 @@ def deserialize_ec2_query_flat(
     out: PrivateIpAddressSpecificationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.private_ip_address_specification.deserialize_ec2_query(child)
+            capo_ec2.types.private_ip_address_specification._deserialize_ec2_query(
+                child
+            )
         )
     return out

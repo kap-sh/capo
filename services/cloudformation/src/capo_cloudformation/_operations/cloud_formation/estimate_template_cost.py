@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_cloudformation.types.estimate_template_cost_output.EstimateTemplateCostOutput:
     root = fromstring(response.read())
     result = root.find("EstimateTemplateCostResult")
-    out: capo_cloudformation.types.estimate_template_cost_output.EstimateTemplateCostOutput = capo_cloudformation.types.estimate_template_cost_output.deserialize_query(
+    out: capo_cloudformation.types.estimate_template_cost_output.EstimateTemplateCostOutput = capo_cloudformation.types.estimate_template_cost_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.estimate_template_cost_output.EstimateTemplateCostOutput:
     root = fromstring(await response.aread())
     result = root.find("EstimateTemplateCostResult")
-    out: capo_cloudformation.types.estimate_template_cost_output.EstimateTemplateCostOutput = capo_cloudformation.types.estimate_template_cost_output.deserialize_query(
+    out: capo_cloudformation.types.estimate_template_cost_output.EstimateTemplateCostOutput = capo_cloudformation.types.estimate_template_cost_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "EstimateTemplateCost"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.estimate_template_cost_input.serialize_query(
+    capo_cloudformation.types.estimate_template_cost_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

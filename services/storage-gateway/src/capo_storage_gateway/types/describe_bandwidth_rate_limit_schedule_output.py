@@ -18,7 +18,7 @@ class DescribeBandwidthRateLimitScheduleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBandwidthRateLimitScheduleOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBandwidthRateLimitScheduleOutput:
     out: DescribeBandwidthRateLimitScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBandwidthRateLimitScheduleOu
         import capo_storage_gateway.types.bandwidth_rate_limit_intervals
 
         out["bandwidth_rate_limit_intervals"] = (
-            capo_storage_gateway.types.bandwidth_rate_limit_intervals.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.bandwidth_rate_limit_intervals._deserialize_aws_json_1_1(
                 data["BandwidthRateLimitIntervals"]
             )
         )

@@ -35,27 +35,27 @@ class CreateDlpSettingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDlpSettingRequest) -> dict:
+def _serialize_json(value: CreateDlpSettingRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_quicksight.types.dlp_provider_type
 
-    out["ProviderType"] = capo_quicksight.types.dlp_provider_type.serialize_json(
+    out["ProviderType"] = capo_quicksight.types.dlp_provider_type._serialize_json(
         value["provider_type"]
     )
     import capo_quicksight.types.provider_config
 
-    out["ProviderConfig"] = capo_quicksight.types.provider_config.serialize_json(
+    out["ProviderConfig"] = capo_quicksight.types.provider_config._serialize_json(
         value["provider_config"]
     )
     import capo_quicksight.types.dlp_action
 
-    out["ProviderOutageAction"] = capo_quicksight.types.dlp_action.serialize_json(
+    out["ProviderOutageAction"] = capo_quicksight.types.dlp_action._serialize_json(
         value["provider_outage_action"]
     )
     out["Enabled"] = value["enabled"]
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

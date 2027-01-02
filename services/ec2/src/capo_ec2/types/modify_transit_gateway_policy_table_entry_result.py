@@ -18,14 +18,14 @@ class ModifyTransitGatewayPolicyTableEntryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyTransitGatewayPolicyTableEntryResult:
+def _deserialize_ec2_query(el: Element) -> ModifyTransitGatewayPolicyTableEntryResult:
     out: ModifyTransitGatewayPolicyTableEntryResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_policy_table_entry = el.find("transitGatewayPolicyTableEntry")
     if child_transit_gateway_policy_table_entry is not None:
         import capo_ec2.types.transit_gateway_policy_table_entry
 
         out["transit_gateway_policy_table_entry"] = (
-            capo_ec2.types.transit_gateway_policy_table_entry.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_table_entry._deserialize_ec2_query(
                 child_transit_gateway_policy_table_entry
             )
         )

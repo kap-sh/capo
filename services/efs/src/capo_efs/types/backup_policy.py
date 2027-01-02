@@ -14,20 +14,20 @@ class BackupPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupPolicy) -> dict:
+def _serialize_json(value: BackupPolicy) -> dict:
     out: dict = {}
     import capo_efs.types.status
 
-    out["Status"] = capo_efs.types.status.serialize_json(value["status"])
+    out["Status"] = capo_efs.types.status._serialize_json(value["status"])
     return out
 
 
-def deserialize_json(data: dict) -> BackupPolicy:
+def _deserialize_json(data: dict) -> BackupPolicy:
     out: BackupPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_efs.types.status
 
-        out["status"] = capo_efs.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_efs.types.status._deserialize_json(data["Status"])
     else:
         import typing
 

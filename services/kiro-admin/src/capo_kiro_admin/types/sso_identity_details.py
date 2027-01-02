@@ -17,7 +17,7 @@ class SSOIdentityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SSOIdentityDetails:
+def _deserialize_aws_json_1_0(data: dict) -> SSOIdentityDetails:
     out: SSOIdentityDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> SSOIdentityDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SSOIdentityDetails:
+def _deserialize_cbor(data: dict) -> SSOIdentityDetails:
     out: SSOIdentityDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]

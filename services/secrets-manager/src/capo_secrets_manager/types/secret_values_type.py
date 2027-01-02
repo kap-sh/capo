@@ -11,7 +11,7 @@ SecretValuesType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecretValuesType:
+def _deserialize_aws_json_1_1(data: list) -> SecretValuesType:
     import capo_secrets_manager.types.secret_value_entry
 
     out: SecretValuesType = []
@@ -19,15 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> SecretValuesType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.secret_value_entry.deserialize_aws_json_1_1(item)
+            capo_secrets_manager.types.secret_value_entry._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: SecretValuesType) -> list[Any]:
+def _redact_sensitive(value: SecretValuesType) -> list[Any]:
     import capo_secrets_manager.types.secret_value_entry
 
     return [
-        capo_secrets_manager.types.secret_value_entry.redact_sensitive(item)
+        capo_secrets_manager.types.secret_value_entry._redact_sensitive(item)
         for item in value
     ]

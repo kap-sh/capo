@@ -17,18 +17,18 @@ class RuntimeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeDetails:
+def _deserialize_json(data: dict) -> RuntimeDetails:
     out: RuntimeDetails = {}  # type: ignore[typeddict-item]
     if data.get("process") is not None:
         import capo_guardduty.types.process_details
 
-        out["process"] = capo_guardduty.types.process_details.deserialize_json(
+        out["process"] = capo_guardduty.types.process_details._deserialize_json(
             data["process"]
         )
     if data.get("context") is not None:
         import capo_guardduty.types.runtime_context
 
-        out["context"] = capo_guardduty.types.runtime_context.deserialize_json(
+        out["context"] = capo_guardduty.types.runtime_context._deserialize_json(
             data["context"]
         )
     return out

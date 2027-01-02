@@ -18,14 +18,14 @@ class GetObjectLockConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetObjectLockConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetObjectLockConfigurationOutput:
     out: GetObjectLockConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_object_lock_configuration = el.find("ObjectLockConfiguration")
     if child_object_lock_configuration is not None:
         import capo_s3.types.object_lock_configuration
 
         out["object_lock_configuration"] = (
-            capo_s3.types.object_lock_configuration.deserialize_xml(
+            capo_s3.types.object_lock_configuration._deserialize_xml(
                 child_object_lock_configuration
             )
         )

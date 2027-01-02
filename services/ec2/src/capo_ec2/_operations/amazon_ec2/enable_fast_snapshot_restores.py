@@ -44,7 +44,7 @@ def handle_response(
 ) -> (
     capo_ec2.types.enable_fast_snapshot_restores_result.EnableFastSnapshotRestoresResult
 ):
-    out: capo_ec2.types.enable_fast_snapshot_restores_result.EnableFastSnapshotRestoresResult = capo_ec2.types.enable_fast_snapshot_restores_result.deserialize_ec2_query(
+    out: capo_ec2.types.enable_fast_snapshot_restores_result.EnableFastSnapshotRestoresResult = capo_ec2.types.enable_fast_snapshot_restores_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> (
     capo_ec2.types.enable_fast_snapshot_restores_result.EnableFastSnapshotRestoresResult
 ):
-    out: capo_ec2.types.enable_fast_snapshot_restores_result.EnableFastSnapshotRestoresResult = capo_ec2.types.enable_fast_snapshot_restores_result.deserialize_ec2_query(
+    out: capo_ec2.types.enable_fast_snapshot_restores_result.EnableFastSnapshotRestoresResult = capo_ec2.types.enable_fast_snapshot_restores_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "EnableFastSnapshotRestores"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.enable_fast_snapshot_restores_request.serialize_ec2_query(
+    capo_ec2.types.enable_fast_snapshot_restores_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

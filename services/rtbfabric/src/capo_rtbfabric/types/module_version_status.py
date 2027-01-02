@@ -12,9 +12,9 @@ ModuleVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModuleVersionStatus) -> str:
+def _serialize_json(value: ModuleVersionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ModuleVersionStatus:
+def _deserialize_json(data: str) -> ModuleVersionStatus:
     return cast(ModuleVersionStatus, data)

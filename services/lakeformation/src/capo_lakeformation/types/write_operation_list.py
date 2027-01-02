@@ -11,10 +11,10 @@ WriteOperationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteOperationList) -> list:
+def _serialize_json(value: WriteOperationList) -> list:
     import capo_lakeformation.types.write_operation
 
     out: list = []
     for item in value:
-        out.append(capo_lakeformation.types.write_operation.serialize_json(item))
+        out.append(capo_lakeformation.types.write_operation._serialize_json(item))
     return out

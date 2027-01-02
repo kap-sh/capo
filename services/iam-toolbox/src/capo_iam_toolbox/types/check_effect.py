@@ -12,5 +12,5 @@ CheckEffect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CheckEffect:
+def _deserialize_json(data: str) -> CheckEffect:
     return cast(CheckEffect, data)

@@ -18,7 +18,7 @@ class InvalidNextToken_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvalidNextToken_:
+def _deserialize_aws_json_1_0(data: dict) -> InvalidNextToken_:
     out: InvalidNextToken_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvalidNextToken_:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InvalidNextToken_:
+def _deserialize_query(el: Element) -> InvalidNextToken_:
     out: InvalidNextToken_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> InvalidNextToken_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InvalidNextToken_:
+def _deserialize_cbor(data: dict) -> InvalidNextToken_:
     out: InvalidNextToken_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -65,19 +65,19 @@ class InvalidNextToken(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidNextToken":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidNextToken":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidNextToken":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

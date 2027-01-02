@@ -11,7 +11,7 @@ SuccessfulCampaignStateResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuccessfulCampaignStateResponseList:
+def _deserialize_json(data: list) -> SuccessfulCampaignStateResponseList:
     import capo_connectcampaignsv2.types.successful_campaign_state_response
 
     out: SuccessfulCampaignStateResponseList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SuccessfulCampaignStateResponseList:
         if item is None:
             continue
         out.append(
-            capo_connectcampaignsv2.types.successful_campaign_state_response.deserialize_json(
+            capo_connectcampaignsv2.types.successful_campaign_state_response._deserialize_json(
                 item
             )
         )

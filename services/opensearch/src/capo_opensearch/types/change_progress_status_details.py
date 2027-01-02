@@ -64,33 +64,33 @@ class ChangeProgressStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
+def _deserialize_json(data: dict) -> ChangeProgressStatusDetails:
     out: ChangeProgressStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChangeId") is not None:
         out["change_id"] = data["ChangeId"]
     if data.get("StartTime") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["start_time"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["start_time"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.overall_change_status
 
-        out["status"] = capo_opensearch.types.overall_change_status.deserialize_json(
+        out["status"] = capo_opensearch.types.overall_change_status._deserialize_json(
             data["Status"]
         )
     if data.get("PendingProperties") is not None:
         import capo_opensearch.types.string_list
 
-        out["pending_properties"] = capo_opensearch.types.string_list.deserialize_json(
+        out["pending_properties"] = capo_opensearch.types.string_list._deserialize_json(
             data["PendingProperties"]
         )
     if data.get("CompletedProperties") is not None:
         import capo_opensearch.types.string_list
 
         out["completed_properties"] = (
-            capo_opensearch.types.string_list.deserialize_json(
+            capo_opensearch.types.string_list._deserialize_json(
                 data["CompletedProperties"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_opensearch.types.change_progress_stage_list
 
         out["change_progress_stages"] = (
-            capo_opensearch.types.change_progress_stage_list.deserialize_json(
+            capo_opensearch.types.change_progress_stage_list._deserialize_json(
                 data["ChangeProgressStages"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_opensearch.types.update_timestamp
 
         out["last_updated_time"] = (
-            capo_opensearch.types.update_timestamp.deserialize_json(
+            capo_opensearch.types.update_timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -118,21 +118,21 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_opensearch.types.config_change_status
 
         out["config_change_status"] = (
-            capo_opensearch.types.config_change_status.deserialize_json(
+            capo_opensearch.types.config_change_status._deserialize_json(
                 data["ConfigChangeStatus"]
             )
         )
     if data.get("InitiatedBy") is not None:
         import capo_opensearch.types.initiated_by
 
-        out["initiated_by"] = capo_opensearch.types.initiated_by.deserialize_json(
+        out["initiated_by"] = capo_opensearch.types.initiated_by._deserialize_json(
             data["InitiatedBy"]
         )
     if data.get("ClonedBlueGreenUpgradeDetails") is not None:
         import capo_opensearch.types.cloned_blue_green_upgrade_details
 
         out["cloned_blue_green_upgrade_details"] = (
-            capo_opensearch.types.cloned_blue_green_upgrade_details.deserialize_json(
+            capo_opensearch.types.cloned_blue_green_upgrade_details._deserialize_json(
                 data["ClonedBlueGreenUpgradeDetails"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_opensearch.types.validation_failures
 
         out["validation_failures"] = (
-            capo_opensearch.types.validation_failures.deserialize_json(
+            capo_opensearch.types.validation_failures._deserialize_json(
                 data["ValidationFailures"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_opensearch.types.accepted_warnings_list
 
         out["accepted_warnings"] = (
-            capo_opensearch.types.accepted_warnings_list.deserialize_json(
+            capo_opensearch.types.accepted_warnings_list._deserialize_json(
                 data["AcceptedWarnings"]
             )
         )

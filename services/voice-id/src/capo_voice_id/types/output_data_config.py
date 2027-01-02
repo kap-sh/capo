@@ -17,7 +17,7 @@ class OutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "kms_key_id" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OutputDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> OutputDataConfig:
     out: OutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

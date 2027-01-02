@@ -11,7 +11,7 @@ metricDataPointsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> metricDataPointsList:
+def _deserialize_aws_json_1_1(data: list) -> metricDataPointsList:
     import capo_frauddetector.types.metric_data_point
 
     out: metricDataPointsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> metricDataPointsList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.metric_data_point.deserialize_aws_json_1_1(item)
+            capo_frauddetector.types.metric_data_point._deserialize_aws_json_1_1(item)
         )
     return out

@@ -11,12 +11,12 @@ EventLogEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventLogEntries:
+def _deserialize_json(data: list) -> EventLogEntries:
     import capo_codecatalyst.types.event_log_entry
 
     out: EventLogEntries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecatalyst.types.event_log_entry.deserialize_json(item))
+        out.append(capo_codecatalyst.types.event_log_entry._deserialize_json(item))
     return out

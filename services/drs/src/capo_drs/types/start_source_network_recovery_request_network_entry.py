@@ -17,7 +17,7 @@ class StartSourceNetworkRecoveryRequestNetworkEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSourceNetworkRecoveryRequestNetworkEntry) -> dict:
+def _serialize_json(value: StartSourceNetworkRecoveryRequestNetworkEntry) -> dict:
     out: dict = {}
     out["sourceNetworkID"] = value["source_network_id"]
     if "cfn_stack_name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: StartSourceNetworkRecoveryRequestNetworkEntry) -> dict
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartSourceNetworkRecoveryRequestNetworkEntry,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

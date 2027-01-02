@@ -9,12 +9,12 @@ __listOfFinding: TypeAlias = list["capo_macie2.types.finding.Finding"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfFinding:
+def _deserialize_json(data: list) -> __listOfFinding:
     import capo_macie2.types.finding
 
     out: __listOfFinding = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.finding.deserialize_json(item))
+        out.append(capo_macie2.types.finding._deserialize_json(item))
     return out

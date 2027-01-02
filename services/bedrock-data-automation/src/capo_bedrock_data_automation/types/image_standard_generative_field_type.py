@@ -9,9 +9,9 @@ ImageStandardGenerativeFieldType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageStandardGenerativeFieldType) -> str:
+def _serialize_json(value: ImageStandardGenerativeFieldType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ImageStandardGenerativeFieldType:
+def _deserialize_json(data: str) -> ImageStandardGenerativeFieldType:
     return cast(ImageStandardGenerativeFieldType, data)

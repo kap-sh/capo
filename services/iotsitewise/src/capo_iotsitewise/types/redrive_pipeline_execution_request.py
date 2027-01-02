@@ -28,13 +28,13 @@ class RedrivePipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedrivePipelineExecutionRequest) -> dict:
+def _serialize_json(value: RedrivePipelineExecutionRequest) -> dict:
     out: dict = {}
     if "compute_node_names" in value:
         import capo_iotsitewise.types.redrive_compute_node_name_list
 
         out["computeNodeNames"] = (
-            capo_iotsitewise.types.redrive_compute_node_name_list.serialize_json(
+            capo_iotsitewise.types.redrive_compute_node_name_list._serialize_json(
                 value["compute_node_names"]
             )
         )

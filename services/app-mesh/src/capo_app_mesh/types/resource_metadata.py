@@ -29,7 +29,7 @@ class ResourceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceMetadata:
+def _deserialize_json(data: dict) -> ResourceMetadata:
     out: ResourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ResourceMetadata:
     if data.get("createdAt") is not None:
         import capo_app_mesh.types._prelude.timestamp
 
-        out["created_at"] = capo_app_mesh.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_app_mesh.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ResourceMetadata:
         import capo_app_mesh.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_app_mesh.types._prelude.timestamp.deserialize_json(
+            capo_app_mesh.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

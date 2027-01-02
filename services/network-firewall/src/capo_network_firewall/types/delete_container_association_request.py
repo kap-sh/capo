@@ -21,7 +21,7 @@ class DeleteContainerAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteContainerAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteContainerAssociationRequest) -> dict:
     out: dict = {}
     if "container_association_name" in value:
         out["ContainerAssociationName"] = value["container_association_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: DeleteContainerAssociationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteContainerAssociationRequest) -> dict:
+def _serialize_cbor(value: DeleteContainerAssociationRequest) -> dict:
     out: dict = {}
     if "container_association_name" in value:
         out["ContainerAssociationName"] = value["container_association_name"]

@@ -18,18 +18,18 @@ SnowballCapacity: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowballCapacity) -> str:
+def _serialize_aws_json_1_1(value: SnowballCapacity) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnowballCapacity:
+def _deserialize_aws_json_1_1(data: str) -> SnowballCapacity:
     return cast(SnowballCapacity, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnowballCapacity) -> str:
+def _serialize_cbor(value: SnowballCapacity) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SnowballCapacity:
+def _deserialize_cbor(data: str) -> SnowballCapacity:
     return cast(SnowballCapacity, data)

@@ -23,13 +23,13 @@ class DataIntegrationFlowDatasetOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowDatasetOptions) -> dict:
+def _serialize_json(value: DataIntegrationFlowDatasetOptions) -> dict:
     out: dict = {}
     if "load_type" in value:
         import capo_supplychain.types.data_integration_flow_load_type
 
         out["loadType"] = (
-            capo_supplychain.types.data_integration_flow_load_type.serialize_json(
+            capo_supplychain.types.data_integration_flow_load_type._serialize_json(
                 value["load_type"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: DataIntegrationFlowDatasetOptions) -> dict:
         import capo_supplychain.types.data_integration_flow_dedupe_strategy
 
         out["dedupeStrategy"] = (
-            capo_supplychain.types.data_integration_flow_dedupe_strategy.serialize_json(
+            capo_supplychain.types.data_integration_flow_dedupe_strategy._serialize_json(
                 value["dedupe_strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowDatasetOptions:
+def _deserialize_json(data: dict) -> DataIntegrationFlowDatasetOptions:
     out: DataIntegrationFlowDatasetOptions = {}  # type: ignore[typeddict-item]
     if data.get("loadType") is not None:
         import capo_supplychain.types.data_integration_flow_load_type
 
         out["load_type"] = (
-            capo_supplychain.types.data_integration_flow_load_type.deserialize_json(
+            capo_supplychain.types.data_integration_flow_load_type._deserialize_json(
                 data["loadType"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowDatasetOptions:
         import capo_supplychain.types.data_integration_flow_dedupe_strategy
 
         out["dedupe_strategy"] = (
-            capo_supplychain.types.data_integration_flow_dedupe_strategy.deserialize_json(
+            capo_supplychain.types.data_integration_flow_dedupe_strategy._deserialize_json(
                 data["dedupeStrategy"]
             )
         )

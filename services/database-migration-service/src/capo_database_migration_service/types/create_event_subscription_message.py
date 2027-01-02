@@ -36,7 +36,7 @@ class CreateEventSubscriptionMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEventSubscriptionMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateEventSubscriptionMessage) -> dict:
     out: dict = {}
     out["SubscriptionName"] = value["subscription_name"]
     out["SnsTopicArn"] = value["sns_topic_arn"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateEventSubscriptionMessage) -> dict:
         import capo_database_migration_service.types.event_categories_list
 
         out["EventCategories"] = (
-            capo_database_migration_service.types.event_categories_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.event_categories_list._serialize_aws_json_1_1(
                 value["event_categories"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CreateEventSubscriptionMessage) -> dict:
         import capo_database_migration_service.types.source_ids_list
 
         out["SourceIds"] = (
-            capo_database_migration_service.types.source_ids_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.source_ids_list._serialize_aws_json_1_1(
                 value["source_ids"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateEventSubscriptionMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

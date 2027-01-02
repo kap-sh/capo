@@ -23,7 +23,7 @@ class CreatePolicyStoreAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreatePolicyStoreAliasOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreatePolicyStoreAliasOutput:
     out: CreatePolicyStoreAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("aliasName") is not None:
         out["alias_name"] = data["aliasName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePolicyStoreAliasOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_at"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )

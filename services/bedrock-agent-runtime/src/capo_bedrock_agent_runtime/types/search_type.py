@@ -9,5 +9,5 @@ SearchType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchType) -> str:
+def _serialize_json(value: SearchType) -> str:
     return value

@@ -20,22 +20,24 @@ class DeploymentSteps(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSteps:
+def _deserialize_json(data: dict) -> DeploymentSteps:
     out: DeploymentSteps = {}  # type: ignore[typeddict-item]
     if data.get("Build") is not None:
         import capo_amplifygen3.types.build_step
 
-        out["build"] = capo_amplifygen3.types.build_step.deserialize_json(data["Build"])
+        out["build"] = capo_amplifygen3.types.build_step._deserialize_json(
+            data["Build"]
+        )
     if data.get("Migration") is not None:
         import capo_amplifygen3.types.migration_step
 
-        out["migration"] = capo_amplifygen3.types.migration_step.deserialize_json(
+        out["migration"] = capo_amplifygen3.types.migration_step._deserialize_json(
             data["Migration"]
         )
     if data.get("Deploy") is not None:
         import capo_amplifygen3.types.deploy_step
 
-        out["deploy"] = capo_amplifygen3.types.deploy_step.deserialize_json(
+        out["deploy"] = capo_amplifygen3.types.deploy_step._deserialize_json(
             data["Deploy"]
         )
     return out

@@ -13,9 +13,9 @@ BatchLoadStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchLoadStatus) -> str:
+def _serialize_aws_json_1_0(value: BatchLoadStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BatchLoadStatus:
+def _deserialize_aws_json_1_0(data: str) -> BatchLoadStatus:
     return cast(BatchLoadStatus, data)

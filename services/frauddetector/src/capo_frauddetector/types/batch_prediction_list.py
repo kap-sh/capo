@@ -11,7 +11,7 @@ BatchPredictionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchPredictionList:
+def _deserialize_aws_json_1_1(data: list) -> BatchPredictionList:
     import capo_frauddetector.types.batch_prediction
 
     out: BatchPredictionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> BatchPredictionList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.batch_prediction.deserialize_aws_json_1_1(item)
+            capo_frauddetector.types.batch_prediction._deserialize_aws_json_1_1(item)
         )
     return out

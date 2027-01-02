@@ -19,28 +19,28 @@ class BooleanOperands(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanOperands) -> dict:
+def _serialize_json(value: BooleanOperands) -> dict:
     out: dict = {}
     import capo_connectcases.types.operand_one
 
-    out["operandOne"] = capo_connectcases.types.operand_one.serialize_json(
+    out["operandOne"] = capo_connectcases.types.operand_one._serialize_json(
         value["operand_one"]
     )
     import capo_connectcases.types.operand_two
 
-    out["operandTwo"] = capo_connectcases.types.operand_two.serialize_json(
+    out["operandTwo"] = capo_connectcases.types.operand_two._serialize_json(
         value["operand_two"]
     )
     out["result"] = value["result"]
     return out
 
 
-def deserialize_json(data: dict) -> BooleanOperands:
+def _deserialize_json(data: dict) -> BooleanOperands:
     out: BooleanOperands = {}  # type: ignore[typeddict-item]
     if data.get("operandOne") is not None:
         import capo_connectcases.types.operand_one
 
-        out["operand_one"] = capo_connectcases.types.operand_one.deserialize_json(
+        out["operand_one"] = capo_connectcases.types.operand_one._deserialize_json(
             data["operandOne"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> BooleanOperands:
     if data.get("operandTwo") is not None:
         import capo_connectcases.types.operand_two
 
-        out["operand_two"] = capo_connectcases.types.operand_two.deserialize_json(
+        out["operand_two"] = capo_connectcases.types.operand_two._deserialize_json(
             data["operandTwo"]
         )
     else:

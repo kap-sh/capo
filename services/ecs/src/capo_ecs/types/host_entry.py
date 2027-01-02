@@ -16,14 +16,14 @@ class HostEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HostEntry) -> dict:
+def _serialize_aws_json_1_1(value: HostEntry) -> dict:
     out: dict = {}
     out["hostname"] = value["hostname"]
     out["ipAddress"] = value["ip_address"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HostEntry:
+def _deserialize_aws_json_1_1(data: dict) -> HostEntry:
     out: HostEntry = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:
         out["hostname"] = data["hostname"]

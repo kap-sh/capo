@@ -23,13 +23,13 @@ class AudioOverrideConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioOverrideConfiguration) -> dict:
+def _serialize_json(value: AudioOverrideConfiguration) -> dict:
     out: dict = {}
     if "modality_processing" in value:
         import capo_bedrock_data_automation.types.modality_processing_configuration
 
         out["modalityProcessing"] = (
-            capo_bedrock_data_automation.types.modality_processing_configuration.serialize_json(
+            capo_bedrock_data_automation.types.modality_processing_configuration._serialize_json(
                 value["modality_processing"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: AudioOverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.audio_language_configuration
 
         out["languageConfiguration"] = (
-            capo_bedrock_data_automation.types.audio_language_configuration.serialize_json(
+            capo_bedrock_data_automation.types.audio_language_configuration._serialize_json(
                 value["language_configuration"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: AudioOverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.sensitive_data_configuration
 
         out["sensitiveDataConfiguration"] = (
-            capo_bedrock_data_automation.types.sensitive_data_configuration.serialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_configuration._serialize_json(
                 value["sensitive_data_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioOverrideConfiguration:
+def _deserialize_json(data: dict) -> AudioOverrideConfiguration:
     out: AudioOverrideConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("modalityProcessing") is not None:
         import capo_bedrock_data_automation.types.modality_processing_configuration
 
         out["modality_processing"] = (
-            capo_bedrock_data_automation.types.modality_processing_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.modality_processing_configuration._deserialize_json(
                 data["modalityProcessing"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AudioOverrideConfiguration:
         import capo_bedrock_data_automation.types.audio_language_configuration
 
         out["language_configuration"] = (
-            capo_bedrock_data_automation.types.audio_language_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.audio_language_configuration._deserialize_json(
                 data["languageConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AudioOverrideConfiguration:
         import capo_bedrock_data_automation.types.sensitive_data_configuration
 
         out["sensitive_data_configuration"] = (
-            capo_bedrock_data_automation.types.sensitive_data_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_configuration._deserialize_json(
                 data["sensitiveDataConfiguration"]
             )
         )

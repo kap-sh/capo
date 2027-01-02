@@ -29,7 +29,7 @@ class UpdateHubContentReferenceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHubContentReferenceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHubContentReferenceRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateHubContentReferenceRequest) -> dict:
         import capo_sagemaker.types.hub_content_type
 
         out["HubContentType"] = (
-            capo_sagemaker.types.hub_content_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_type._serialize_aws_json_1_1(
                 value["hub_content_type"]
             )
         )

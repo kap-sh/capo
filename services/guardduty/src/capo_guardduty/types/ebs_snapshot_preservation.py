@@ -9,9 +9,9 @@ EbsSnapshotPreservation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsSnapshotPreservation) -> str:
+def _serialize_json(value: EbsSnapshotPreservation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EbsSnapshotPreservation:
+def _deserialize_json(data: str) -> EbsSnapshotPreservation:
     return cast(EbsSnapshotPreservation, data)

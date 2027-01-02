@@ -13,7 +13,7 @@ S3ExpressDirectoryAccessPointConfigurationsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     input_to_serialize: S3ExpressDirectoryAccessPointConfigurationsMap,
 ) -> dict:
     out: dict = {}
@@ -21,14 +21,14 @@ def serialize_json(
         import capo_accessanalyzer.types.s3_express_directory_access_point_configuration
 
         out[key] = (
-            capo_accessanalyzer.types.s3_express_directory_access_point_configuration.serialize_json(
+            capo_accessanalyzer.types.s3_express_directory_access_point_configuration._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3ExpressDirectoryAccessPointConfigurationsMap:
+def _deserialize_json(data: dict) -> S3ExpressDirectoryAccessPointConfigurationsMap:
     out: S3ExpressDirectoryAccessPointConfigurationsMap = {}
     for key, value in data.items():
         if value is None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> S3ExpressDirectoryAccessPointConfigurationsM
         import capo_accessanalyzer.types.s3_express_directory_access_point_configuration
 
         out[key] = (
-            capo_accessanalyzer.types.s3_express_directory_access_point_configuration.deserialize_json(
+            capo_accessanalyzer.types.s3_express_directory_access_point_configuration._deserialize_json(
                 value
             )
         )

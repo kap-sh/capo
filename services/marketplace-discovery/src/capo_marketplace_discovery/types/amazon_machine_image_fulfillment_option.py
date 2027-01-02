@@ -53,7 +53,7 @@ class AmazonMachineImageFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
+def _deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
     out: AmazonMachineImageFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:
         out["fulfillment_option_id"] = data["fulfillmentOptionId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
         import capo_marketplace_discovery.types.fulfillment_option_type
 
         out["fulfillment_option_type"] = (
-            capo_marketplace_discovery.types.fulfillment_option_type.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_type._deserialize_json(
                 data["fulfillmentOptionType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
         import capo_marketplace_discovery.types.amazon_machine_image_operating_system_list
 
         out["operating_systems"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_operating_system_list.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_operating_system_list._deserialize_json(
                 data["operatingSystems"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
         import capo_marketplace_discovery.types.amazon_machine_image_recommendation
 
         out["recommendation"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_recommendation.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_recommendation._deserialize_json(
                 data["recommendation"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["available_from_time"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["availableFromTime"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
         import capo_marketplace_discovery.types.amazon_machine_image_ebs_volume
 
         out["ebs_volume"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_ebs_volume.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_ebs_volume._deserialize_json(
                 data["ebsVolume"]
             )
         )

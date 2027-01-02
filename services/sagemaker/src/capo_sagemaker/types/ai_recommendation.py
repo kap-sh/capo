@@ -54,7 +54,7 @@ class AIRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
     out: AIRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationDescription") is not None:
         out["recommendation_description"] = data["RecommendationDescription"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.ai_recommendation_optimization_detail_list
 
         out["optimization_details"] = (
-            capo_sagemaker.types.ai_recommendation_optimization_detail_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_optimization_detail_list._deserialize_aws_json_1_1(
                 data["OptimizationDetails"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.ai_recommendation_model_details
 
         out["model_details"] = (
-            capo_sagemaker.types.ai_recommendation_model_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_model_details._deserialize_aws_json_1_1(
                 data["ModelDetails"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.ai_recommendation_deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_sagemaker.types.ai_recommendation_deployment_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_deployment_configuration._deserialize_aws_json_1_1(
                 data["DeploymentConfiguration"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.expected_performance_list
 
         out["expected_performance"] = (
-            capo_sagemaker.types.expected_performance_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.expected_performance_list._deserialize_aws_json_1_1(
                 data["ExpectedPerformance"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.ai_recommendation_adapter_details
 
         out["adapter_details"] = (
-            capo_sagemaker.types.ai_recommendation_adapter_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_adapter_details._deserialize_aws_json_1_1(
                 data["AdapterDetails"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.ai_recommendation_target_evaluation_list
 
         out["target_evaluations"] = (
-            capo_sagemaker.types.ai_recommendation_target_evaluation_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_target_evaluation_list._deserialize_aws_json_1_1(
                 data["TargetEvaluations"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendation:
         import capo_sagemaker.types.ai_recommendation_estimated_cost
 
         out["estimated_cost"] = (
-            capo_sagemaker.types.ai_recommendation_estimated_cost.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_estimated_cost._deserialize_aws_json_1_1(
                 data["EstimatedCost"]
             )
         )

@@ -47,7 +47,7 @@ class CreateCommitInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCommitInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateCommitInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["branchName"] = value["branch_name"]
@@ -64,14 +64,16 @@ def serialize_aws_json_1_1(value: CreateCommitInput) -> dict:
     if "put_files" in value:
         import capo_codecommit.types.put_file_entries
 
-        out["putFiles"] = capo_codecommit.types.put_file_entries.serialize_aws_json_1_1(
-            value["put_files"]
+        out["putFiles"] = (
+            capo_codecommit.types.put_file_entries._serialize_aws_json_1_1(
+                value["put_files"]
+            )
         )
     if "delete_files" in value:
         import capo_codecommit.types.delete_file_entries
 
         out["deleteFiles"] = (
-            capo_codecommit.types.delete_file_entries.serialize_aws_json_1_1(
+            capo_codecommit.types.delete_file_entries._serialize_aws_json_1_1(
                 value["delete_files"]
             )
         )
@@ -79,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateCommitInput) -> dict:
         import capo_codecommit.types.set_file_mode_entries
 
         out["setFileModes"] = (
-            capo_codecommit.types.set_file_mode_entries.serialize_aws_json_1_1(
+            capo_codecommit.types.set_file_mode_entries._serialize_aws_json_1_1(
                 value["set_file_modes"]
             )
         )

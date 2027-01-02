@@ -19,13 +19,13 @@ class ListSettlementRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSettlementRecordsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSettlementRecordsResponse:
     out: ListSettlementRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Settlements") is not None:
         import capo_wafv2.types.settlement_record_list
 
         out["settlements"] = (
-            capo_wafv2.types.settlement_record_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.settlement_record_list._deserialize_aws_json_1_1(
                 data["Settlements"]
             )
         )

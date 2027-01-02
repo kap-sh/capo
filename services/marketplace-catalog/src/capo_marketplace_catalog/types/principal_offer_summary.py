@@ -50,7 +50,7 @@ class PrincipalOfferSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrincipalOfferSummary:
+def _deserialize_json(data: dict) -> PrincipalOfferSummary:
     out: PrincipalOfferSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> PrincipalOfferSummary:
         import capo_marketplace_catalog.types.principal_offer_buyer_accounts_list
 
         out["buyer_accounts"] = (
-            capo_marketplace_catalog.types.principal_offer_buyer_accounts_list.deserialize_json(
+            capo_marketplace_catalog.types.principal_offer_buyer_accounts_list._deserialize_json(
                 data["BuyerAccounts"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PrincipalOfferSummary:
         import capo_marketplace_catalog.types.principal_offer_state_string
 
         out["state"] = (
-            capo_marketplace_catalog.types.principal_offer_state_string.deserialize_json(
+            capo_marketplace_catalog.types.principal_offer_state_string._deserialize_json(
                 data["State"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> PrincipalOfferSummary:
         import capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string
 
         out["target_agreement_intent"] = (
-            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string.deserialize_json(
+            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string._deserialize_json(
                 data["TargetAgreementIntent"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PrincipalOfferSummary:
         import capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string
 
         out["acceptance_strategy"] = (
-            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string.deserialize_json(
+            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string._deserialize_json(
                 data["AcceptanceStrategy"]
             )
         )

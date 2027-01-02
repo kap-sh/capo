@@ -17,7 +17,7 @@ class UpdateDefaultBranchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDefaultBranchInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDefaultBranchInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["defaultBranchName"] = value["default_branch_name"]

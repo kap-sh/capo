@@ -9,12 +9,12 @@ ContactsList: TypeAlias = list["capo_ssm_contacts.types.contact.Contact"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContactsList:
+def _deserialize_aws_json_1_1(data: list) -> ContactsList:
     import capo_ssm_contacts.types.contact
 
     out: ContactsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_contacts.types.contact.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm_contacts.types.contact._deserialize_aws_json_1_1(item))
     return out

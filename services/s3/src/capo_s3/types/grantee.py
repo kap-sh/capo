@@ -28,7 +28,7 @@ class Grantee(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Grantee, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Grantee, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "display_name" in value:
         SubElement(el, "DisplayName").text = str(value["display_name"])
@@ -40,10 +40,10 @@ def serialize_xml(value: Grantee, parent: Element, tag: str) -> None:
         SubElement(el, "URI").text = str(value["uri"])
     import capo_s3.types.type
 
-    el.set("xsi:type", capo_s3.types.type.to_xml_text(value["type"]))
+    el.set("xsi:type", capo_s3.types.type._to_xml_text(value["type"]))
 
 
-def deserialize_xml(el: Element) -> Grantee:
+def _deserialize_xml(el: Element) -> Grantee:
     out: Grantee = {}  # type: ignore[typeddict-item]
     child_display_name = el.find("DisplayName")
     if child_display_name is not None:
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> Grantee:
     if attr_type is not None:
         import capo_s3.types.type
 
-        out["type"] = capo_s3.types.type.from_xml_text(attr_type)
+        out["type"] = capo_s3.types.type._from_xml_text(attr_type)
     else:
         import typing
 

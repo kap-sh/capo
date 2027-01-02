@@ -11,10 +11,10 @@ PreferenceUpdates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferenceUpdates) -> list:
+def _serialize_json(value: PreferenceUpdates) -> list:
     import capo_wellarchitected.types.preference_update
 
     out: list = []
     for item in value:
-        out.append(capo_wellarchitected.types.preference_update.serialize_json(item))
+        out.append(capo_wellarchitected.types.preference_update._serialize_json(item))
     return out

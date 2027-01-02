@@ -21,7 +21,7 @@ class ListFileSystemAssociationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFileSystemAssociationsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListFileSystemAssociationsInput) -> dict:
     out: dict = {}
     if "gateway_arn" in value:
         out["GatewayARN"] = value["gateway_arn"]

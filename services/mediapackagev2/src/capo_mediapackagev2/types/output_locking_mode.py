@@ -9,9 +9,9 @@ OutputLockingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputLockingMode) -> str:
+def _serialize_json(value: OutputLockingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OutputLockingMode:
+def _deserialize_json(data: str) -> OutputLockingMode:
     return cast(OutputLockingMode, data)

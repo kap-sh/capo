@@ -20,11 +20,11 @@ class CreateFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFormRequest) -> dict:
+def _serialize_json(value: CreateFormRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.create_form_data
 
-    out["formToCreate"] = capo_amplifyuibuilder.types.create_form_data.serialize_json(
+    out["formToCreate"] = capo_amplifyuibuilder.types.create_form_data._serialize_json(
         value["form_to_create"]
     )
     return out

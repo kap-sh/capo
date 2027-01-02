@@ -48,7 +48,7 @@ class DestinationPortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
     out: DestinationPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorArn") is not None:
         out["accelerator_arn"] = data["AcceleratorArn"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
         import capo_global_accelerator.types.socket_addresses
 
         out["accelerator_socket_addresses"] = (
-            capo_global_accelerator.types.socket_addresses.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.socket_addresses._deserialize_aws_json_1_1(
                 data["AcceleratorSocketAddresses"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
         import capo_global_accelerator.types.socket_address
 
         out["destination_socket_address"] = (
-            capo_global_accelerator.types.socket_address.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.socket_address._deserialize_aws_json_1_1(
                 data["DestinationSocketAddress"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
         import capo_global_accelerator.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_global_accelerator.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
         import capo_global_accelerator.types.custom_routing_destination_traffic_state
 
         out["destination_traffic_state"] = (
-            capo_global_accelerator.types.custom_routing_destination_traffic_state.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_destination_traffic_state._deserialize_aws_json_1_1(
                 data["DestinationTrafficState"]
             )
         )

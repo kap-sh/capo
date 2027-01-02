@@ -23,7 +23,7 @@ class StartConfigurationSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartConfigurationSessionRequest) -> dict:
+def _serialize_json(value: StartConfigurationSessionRequest) -> dict:
     out: dict = {}
     out["ApplicationIdentifier"] = value["application_identifier"]
     out["EnvironmentIdentifier"] = value["environment_identifier"]

@@ -17,23 +17,25 @@ class AppConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppConfig) -> dict:
+def _serialize_json(value: AppConfig) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_opensearch.types.app_config_type
 
-        out["key"] = capo_opensearch.types.app_config_type.serialize_json(value["key"])
+        out["key"] = capo_opensearch.types.app_config_type._serialize_json(value["key"])
     if "value" in value:
         out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> AppConfig:
+def _deserialize_json(data: dict) -> AppConfig:
     out: AppConfig = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_opensearch.types.app_config_type
 
-        out["key"] = capo_opensearch.types.app_config_type.deserialize_json(data["key"])
+        out["key"] = capo_opensearch.types.app_config_type._deserialize_json(
+            data["key"]
+        )
     if data.get("value") is not None:
         out["value"] = data["value"]
     return out

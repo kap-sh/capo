@@ -11,12 +11,12 @@ BatchUpdateTaskErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateTaskErrors:
+def _deserialize_json(data: list) -> BatchUpdateTaskErrors:
     import capo_deadline.types.batch_update_task_error
 
     out: BatchUpdateTaskErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.batch_update_task_error.deserialize_json(item))
+        out.append(capo_deadline.types.batch_update_task_error._deserialize_json(item))
     return out

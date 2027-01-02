@@ -18,14 +18,14 @@ class ModifyAccountAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyAccountAttributesResult:
+def _deserialize_query(el: Element) -> ModifyAccountAttributesResult:
     out: ModifyAccountAttributesResult = {}  # type: ignore[typeddict-item]
     child_identity_configuration = el.find("IdentityConfiguration")
     if child_identity_configuration is not None:
         import capo_redshift.types.account_identity_configuration
 
         out["identity_configuration"] = (
-            capo_redshift.types.account_identity_configuration.deserialize_query(
+            capo_redshift.types.account_identity_configuration._deserialize_query(
                 child_identity_configuration
             )
         )

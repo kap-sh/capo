@@ -9,5 +9,5 @@ String256List: TypeAlias = list["capo_braket.types.string256.String256"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: String256List) -> list:
+def _serialize_json(value: String256List) -> list:
     return list(value)

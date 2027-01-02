@@ -9,7 +9,7 @@ class DeleteResourcePermissionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourcePermissionOutput:
+def _deserialize_json(data: dict) -> DeleteResourcePermissionOutput:
     out: DeleteResourcePermissionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

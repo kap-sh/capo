@@ -25,40 +25,40 @@ class UpdateSubscriberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSubscriberRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSubscriberRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     import capo_budgets.types.notification
 
-    out["Notification"] = capo_budgets.types.notification.serialize_aws_json_1_1(
+    out["Notification"] = capo_budgets.types.notification._serialize_aws_json_1_1(
         value["notification"]
     )
     import capo_budgets.types.subscriber
 
-    out["OldSubscriber"] = capo_budgets.types.subscriber.serialize_aws_json_1_1(
+    out["OldSubscriber"] = capo_budgets.types.subscriber._serialize_aws_json_1_1(
         value["old_subscriber"]
     )
     import capo_budgets.types.subscriber
 
-    out["NewSubscriber"] = capo_budgets.types.subscriber.serialize_aws_json_1_1(
+    out["NewSubscriber"] = capo_budgets.types.subscriber._serialize_aws_json_1_1(
         value["new_subscriber"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateSubscriberRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSubscriberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "old_subscriber" in value:
         import capo_budgets.types.subscriber
 
-        out["old_subscriber"] = capo_budgets.types.subscriber.redact_sensitive(
+        out["old_subscriber"] = capo_budgets.types.subscriber._redact_sensitive(
             value["old_subscriber"]
         )
     if "new_subscriber" in value:
         import capo_budgets.types.subscriber
 
-        out["new_subscriber"] = capo_budgets.types.subscriber.redact_sensitive(
+        out["new_subscriber"] = capo_budgets.types.subscriber._redact_sensitive(
             value["new_subscriber"]
         )
     return out

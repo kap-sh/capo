@@ -34,7 +34,7 @@ class RoutingControl(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RoutingControl:
+def _deserialize_aws_json_1_0(data: dict) -> RoutingControl:
     out: RoutingControl = {}  # type: ignore[typeddict-item]
     if data.get("ControlPanelArn") is not None:
         out["control_panel_arn"] = data["ControlPanelArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> RoutingControl:
         import capo_route53_recovery_cluster.types.routing_control_state
 
         out["routing_control_state"] = (
-            capo_route53_recovery_cluster.types.routing_control_state.deserialize_aws_json_1_0(
+            capo_route53_recovery_cluster.types.routing_control_state._deserialize_aws_json_1_0(
                 data["RoutingControlState"]
             )
         )

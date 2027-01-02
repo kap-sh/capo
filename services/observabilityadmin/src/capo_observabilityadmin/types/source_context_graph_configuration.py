@@ -8,11 +8,11 @@ class SourceContextGraphConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceContextGraphConfiguration) -> dict:
+def _serialize_json(value: SourceContextGraphConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> SourceContextGraphConfiguration:
+def _deserialize_json(data: dict) -> SourceContextGraphConfiguration:
     out: SourceContextGraphConfiguration = {}  # type: ignore[typeddict-item]
     return out

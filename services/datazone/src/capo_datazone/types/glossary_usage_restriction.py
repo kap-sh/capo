@@ -6,9 +6,9 @@ GlossaryUsageRestriction: TypeAlias = Literal["ASSET_GOVERNED_TERMS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlossaryUsageRestriction) -> str:
+def _serialize_json(value: GlossaryUsageRestriction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GlossaryUsageRestriction:
+def _deserialize_json(data: str) -> GlossaryUsageRestriction:
     return cast(GlossaryUsageRestriction, data)

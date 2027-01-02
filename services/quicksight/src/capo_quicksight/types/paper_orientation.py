@@ -9,9 +9,9 @@ PaperOrientation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaperOrientation) -> str:
+def _serialize_json(value: PaperOrientation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaperOrientation:
+def _deserialize_json(data: str) -> PaperOrientation:
     return cast(PaperOrientation, data)

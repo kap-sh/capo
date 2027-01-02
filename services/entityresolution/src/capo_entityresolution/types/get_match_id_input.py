@@ -19,11 +19,11 @@ class GetMatchIdInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMatchIdInput) -> dict:
+def _serialize_json(value: GetMatchIdInput) -> dict:
     out: dict = {}
     import capo_entityresolution.types.record_attribute_map
 
-    out["record"] = capo_entityresolution.types.record_attribute_map.serialize_json(
+    out["record"] = capo_entityresolution.types.record_attribute_map._serialize_json(
         value["record"]
     )
     if "apply_normalization" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: GetMatchIdInput) -> dict:
     return out
 
 
-def redact_sensitive(value: GetMatchIdInput) -> dict[str, Any]:
+def _redact_sensitive(value: GetMatchIdInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "record" in value:
         out["record"] = "*** Sensitive Data Redacted ***"

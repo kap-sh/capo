@@ -9,5 +9,5 @@ ResourceTagKeyList: TypeAlias = list["capo_swf.types.resource_tag_key.ResourceTa
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceTagKeyList) -> list:
+def _serialize_aws_json_1_0(value: ResourceTagKeyList) -> list:
     return list(value)

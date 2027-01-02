@@ -20,7 +20,7 @@ class CallbackDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CallbackDetails:
+def _deserialize_json(data: dict) -> CallbackDetails:
     out: CallbackDetails = {}  # type: ignore[typeddict-item]
     if data.get("CallbackId") is not None:
         out["callback_id"] = data["CallbackId"]
@@ -29,16 +29,16 @@ def deserialize_json(data: dict) -> CallbackDetails:
     if data.get("Error") is not None:
         import capo_lambda.types.error_object
 
-        out["error"] = capo_lambda.types.error_object.deserialize_json(data["Error"])
+        out["error"] = capo_lambda.types.error_object._deserialize_json(data["Error"])
     return out
 
 
-def redact_sensitive(value: CallbackDetails) -> dict[str, Any]:
+def _redact_sensitive(value: CallbackDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:
         out["result"] = "*** Sensitive Data Redacted ***"
     if "error" in value:
         import capo_lambda.types.error_object
 
-        out["error"] = capo_lambda.types.error_object.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.error_object._redact_sensitive(value["error"])
     return out

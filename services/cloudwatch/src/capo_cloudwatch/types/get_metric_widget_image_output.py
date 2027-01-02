@@ -18,13 +18,13 @@ class GetMetricWidgetImageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetMetricWidgetImageOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetMetricWidgetImageOutput:
     out: GetMetricWidgetImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricWidgetImage") is not None:
         import capo_cloudwatch.types.metric_widget_image
 
         out["metric_widget_image"] = (
-            capo_cloudwatch.types.metric_widget_image.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_widget_image._deserialize_aws_json_1_0(
                 data["MetricWidgetImage"]
             )
         )
@@ -32,14 +32,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricWidgetImageOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetMetricWidgetImageOutput:
+def _deserialize_query(el: Element) -> GetMetricWidgetImageOutput:
     out: GetMetricWidgetImageOutput = {}  # type: ignore[typeddict-item]
     child_metric_widget_image = el.find("MetricWidgetImage")
     if child_metric_widget_image is not None:
         import capo_cloudwatch.types.metric_widget_image
 
         out["metric_widget_image"] = (
-            capo_cloudwatch.types.metric_widget_image.deserialize_query(
+            capo_cloudwatch.types.metric_widget_image._deserialize_query(
                 child_metric_widget_image
             )
         )
@@ -47,13 +47,13 @@ def deserialize_query(el: Element) -> GetMetricWidgetImageOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMetricWidgetImageOutput:
+def _deserialize_cbor(data: dict) -> GetMetricWidgetImageOutput:
     out: GetMetricWidgetImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricWidgetImage") is not None:
         import capo_cloudwatch.types.metric_widget_image
 
         out["metric_widget_image"] = (
-            capo_cloudwatch.types.metric_widget_image.deserialize_cbor(
+            capo_cloudwatch.types.metric_widget_image._deserialize_cbor(
                 data["MetricWidgetImage"]
             )
         )

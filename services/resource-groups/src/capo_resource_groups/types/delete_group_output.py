@@ -14,10 +14,10 @@ class DeleteGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGroupOutput:
+def _deserialize_json(data: dict) -> DeleteGroupOutput:
     out: DeleteGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         import capo_resource_groups.types.group
 
-        out["group"] = capo_resource_groups.types.group.deserialize_json(data["Group"])
+        out["group"] = capo_resource_groups.types.group._deserialize_json(data["Group"])
     return out

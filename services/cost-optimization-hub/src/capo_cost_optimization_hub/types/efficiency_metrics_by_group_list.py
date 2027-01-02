@@ -11,7 +11,7 @@ EfficiencyMetricsByGroupList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EfficiencyMetricsByGroupList:
+def _deserialize_aws_json_1_0(data: list) -> EfficiencyMetricsByGroupList:
     import capo_cost_optimization_hub.types.efficiency_metrics_by_group
 
     out: EfficiencyMetricsByGroupList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> EfficiencyMetricsByGroupList:
         if item is None:
             continue
         out.append(
-            capo_cost_optimization_hub.types.efficiency_metrics_by_group.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.efficiency_metrics_by_group._deserialize_aws_json_1_0(
                 item
             )
         )

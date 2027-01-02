@@ -71,7 +71,7 @@ class CampaignTemplate(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignTemplate:
+def _deserialize_cbor(data: dict) -> CampaignTemplate:
     out: CampaignTemplate = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -84,8 +84,10 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
     if data.get("Industry") is not None:
         import capo_partnercentral_marketing.types.industry
 
-        out["industry"] = capo_partnercentral_marketing.types.industry.deserialize_cbor(
-            data["Industry"]
+        out["industry"] = (
+            capo_partnercentral_marketing.types.industry._deserialize_cbor(
+                data["Industry"]
+            )
         )
     if data.get("UseCase") is not None:
         out["use_case"] = data["UseCase"]
@@ -95,7 +97,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.asset_language
 
         out["language_code"] = (
-            capo_partnercentral_marketing.types.asset_language.deserialize_cbor(
+            capo_partnercentral_marketing.types.asset_language._deserialize_cbor(
                 data["LanguageCode"]
             )
         )
@@ -103,7 +105,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.campaign_template_collection
 
         out["collection"] = (
-            capo_partnercentral_marketing.types.campaign_template_collection.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_template_collection._deserialize_cbor(
                 data["Collection"]
             )
         )
@@ -118,7 +120,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.aws_services_list
 
         out["aws_services"] = (
-            capo_partnercentral_marketing.types.aws_services_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.aws_services_list._deserialize_cbor(
                 data["AwsServices"]
             )
         )
@@ -126,15 +128,17 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.customer_segment_list
 
         out["customer_segments"] = (
-            capo_partnercentral_marketing.types.customer_segment_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.customer_segment_list._deserialize_cbor(
                 data["CustomerSegments"]
             )
         )
     if data.get("Themes") is not None:
         import capo_partnercentral_marketing.types.theme_list
 
-        out["themes"] = capo_partnercentral_marketing.types.theme_list.deserialize_cbor(
-            data["Themes"]
+        out["themes"] = (
+            capo_partnercentral_marketing.types.theme_list._deserialize_cbor(
+                data["Themes"]
+            )
         )
     if data.get("SetupDuration") is not None:
         out["setup_duration"] = data["SetupDuration"]
@@ -144,7 +148,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.timestamp
 
         out["effective_date_begin"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["EffectiveDateBegin"]
             )
         )
@@ -152,7 +156,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.campaign_asset_template_list
 
         out["asset_templates"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_template_list._deserialize_cbor(
                 data["AssetTemplates"]
             )
         )
@@ -160,7 +164,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.reference_material_list
 
         out["reference_materials"] = (
-            capo_partnercentral_marketing.types.reference_material_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.reference_material_list._deserialize_cbor(
                 data["ReferenceMaterials"]
             )
         )
@@ -168,7 +172,7 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["CreatedAt"]
             )
         )
@@ -176,20 +180,20 @@ def deserialize_cbor(data: dict) -> CampaignTemplate:
         import capo_partnercentral_marketing.types.timestamp
 
         out["updated_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["UpdatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CampaignTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: CampaignTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asset_templates" in value:
         import capo_partnercentral_marketing.types.campaign_asset_template_list
 
         out["asset_templates"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_list.redact_sensitive(
+            capo_partnercentral_marketing.types.campaign_asset_template_list._redact_sensitive(
                 value["asset_templates"]
             )
         )

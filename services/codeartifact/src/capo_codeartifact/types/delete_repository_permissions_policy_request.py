@@ -25,6 +25,6 @@ class DeleteRepositoryPermissionsPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRepositoryPermissionsPolicyRequest) -> dict:
+def _serialize_json(value: DeleteRepositoryPermissionsPolicyRequest) -> dict:
     out: dict = {}
     return out

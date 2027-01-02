@@ -20,24 +20,24 @@ class ConnectionHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectionHealth:
+def _deserialize_json(data: dict) -> ConnectionHealth:
     out: ConnectionHealth = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_networkmanager.types.connection_type
 
-        out["type"] = capo_networkmanager.types.connection_type.deserialize_json(
+        out["type"] = capo_networkmanager.types.connection_type._deserialize_json(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_networkmanager.types.connection_status
 
-        out["status"] = capo_networkmanager.types.connection_status.deserialize_json(
+        out["status"] = capo_networkmanager.types.connection_status._deserialize_json(
             data["Status"]
         )
     if data.get("Timestamp") is not None:
         import capo_networkmanager.types.date_time
 
-        out["timestamp"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["timestamp"] = capo_networkmanager.types.date_time._deserialize_json(
             data["Timestamp"]
         )
     return out

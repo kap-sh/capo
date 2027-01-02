@@ -17,12 +17,12 @@ class ListShardsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListShardsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListShardsOutput:
     out: ListShardsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Shards") is not None:
         import capo_kinesis.types.shard_list
 
-        out["shards"] = capo_kinesis.types.shard_list.deserialize_aws_json_1_1(
+        out["shards"] = capo_kinesis.types.shard_list._deserialize_aws_json_1_1(
             data["Shards"]
         )
     if data.get("NextToken") is not None:

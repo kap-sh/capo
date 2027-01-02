@@ -18,7 +18,7 @@ class CacheNodeTypeSpecificValue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNodeTypeSpecificValue:
+def _deserialize_query(el: Element) -> CacheNodeTypeSpecificValue:
     out: CacheNodeTypeSpecificValue = {}  # type: ignore[typeddict-item]
     child_cache_node_type = el.find("CacheNodeType")
     if child_cache_node_type is not None:

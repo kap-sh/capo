@@ -9,13 +9,13 @@ ElementsList: TypeAlias = list["capo_frauddetector.types.elements.Elements"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElementsList) -> list:
+def _serialize_aws_json_1_1(value: ElementsList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ElementsList:
+def _deserialize_aws_json_1_1(data: list) -> ElementsList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: ElementsList) -> list[Any]:
+def _redact_sensitive(value: ElementsList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

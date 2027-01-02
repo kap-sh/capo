@@ -8,6 +8,6 @@ class PublishMetricsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublishMetricsOutput:
+def _deserialize_json(data: dict) -> PublishMetricsOutput:
     out: PublishMetricsOutput = {}  # type: ignore[typeddict-item]
     return out

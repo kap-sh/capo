@@ -10,5 +10,5 @@ SelfUpgradeAdminAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfUpgradeAdminAction) -> str:
+def _serialize_json(value: SelfUpgradeAdminAction) -> str:
     return value

@@ -43,7 +43,7 @@ class ModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModelSummary:
+def _deserialize_json(data: dict) -> ModelSummary:
     out: ModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ModelSummary:
         import capo_qconnect.types.ai_prompt_type_list
 
         out["supported_ai_prompt_types"] = (
-            capo_qconnect.types.ai_prompt_type_list.deserialize_json(
+            capo_qconnect.types.ai_prompt_type_list._deserialize_json(
                 data["supportedAIPromptTypes"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ModelSummary:
         import capo_qconnect.types._prelude.timestamp
 
         out["legacy_timestamp"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["legacyTimestamp"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ModelSummary:
         import capo_qconnect.types._prelude.timestamp
 
         out["end_of_life_timestamp"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["endOfLifeTimestamp"]
             )
         )

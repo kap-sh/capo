@@ -14,13 +14,13 @@ class AgentFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentFlowNodeConfiguration) -> dict:
+def _serialize_json(value: AgentFlowNodeConfiguration) -> dict:
     out: dict = {}
     out["agentAliasArn"] = value.get("agent_alias_arn", "")
     return out
 
 
-def deserialize_json(data: dict) -> AgentFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> AgentFlowNodeConfiguration:
     out: AgentFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("agentAliasArn") is not None:
         out["agent_alias_arn"] = data["agentAliasArn"]

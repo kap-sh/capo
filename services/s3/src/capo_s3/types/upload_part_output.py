@@ -76,12 +76,12 @@ class UploadPartOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UploadPartOutput:
+def _deserialize_xml(el: Element) -> UploadPartOutput:
     out: UploadPartOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
-def redact_sensitive(value: UploadPartOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UploadPartOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"

@@ -9,9 +9,9 @@ SoftwareSetValidationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareSetValidationStatus) -> str:
+def _serialize_json(value: SoftwareSetValidationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SoftwareSetValidationStatus:
+def _deserialize_json(data: str) -> SoftwareSetValidationStatus:
     return cast(SoftwareSetValidationStatus, data)

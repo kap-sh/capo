@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidOutput":
-            raise capo_sfn.errors.invalid_output.InvalidOutput.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_output.InvalidOutput._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidToken":
-            raise capo_sfn.errors.invalid_token.InvalidToken.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_token.InvalidToken._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsAccessDeniedException":
-            raise capo_sfn.errors.kms_access_denied_exception.KmsAccessDeniedException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_access_denied_exception.KmsAccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsInvalidStateException":
-            raise capo_sfn.errors.kms_invalid_state_exception.KmsInvalidStateException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_invalid_state_exception.KmsInvalidStateException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsThrottlingException":
-            raise capo_sfn.errors.kms_throttling_exception.KmsThrottlingException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_throttling_exception.KmsThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TaskDoesNotExist":
-            raise capo_sfn.errors.task_does_not_exist.TaskDoesNotExist.from_aws_json_1_0(
+            raise capo_sfn.errors.task_does_not_exist.TaskDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TaskTimedOut":
-            raise capo_sfn.errors.task_timed_out.TaskTimedOut.from_aws_json_1_0(
+            raise capo_sfn.errors.task_timed_out.TaskTimedOut._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.SendTaskSuccess"
     body: bytes | None = json.dumps(
-        capo_sfn.types.send_task_success_input.serialize_aws_json_1_0(input_),
+        capo_sfn.types.send_task_success_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

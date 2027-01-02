@@ -14,13 +14,13 @@ class FixedResponseAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedResponseAction) -> dict:
+def _serialize_json(value: FixedResponseAction) -> dict:
     out: dict = {}
     out["statusCode"] = value["status_code"]
     return out
 
 
-def deserialize_json(data: dict) -> FixedResponseAction:
+def _deserialize_json(data: dict) -> FixedResponseAction:
     out: FixedResponseAction = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]

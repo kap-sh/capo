@@ -23,7 +23,7 @@ class SetRepositoryStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SetRepositoryStateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SetRepositoryStateResponse:
     out: SetRepositoryStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> SetRepositoryStateResponse:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )
     if data.get("state") is not None:
         import capo_ecr_public.types.repository_state
 
-        out["state"] = capo_ecr_public.types.repository_state.deserialize_aws_json_1_1(
+        out["state"] = capo_ecr_public.types.repository_state._deserialize_aws_json_1_1(
             data["state"]
         )
     return out

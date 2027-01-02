@@ -11,7 +11,7 @@ GetMembershipAccountDetailItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GetMembershipAccountDetailItems:
+def _deserialize_json(data: list) -> GetMembershipAccountDetailItems:
     import capo_security_ir.types.get_membership_account_detail_item
 
     out: GetMembershipAccountDetailItems = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GetMembershipAccountDetailItems:
         if item is None:
             continue
         out.append(
-            capo_security_ir.types.get_membership_account_detail_item.deserialize_json(
+            capo_security_ir.types.get_membership_account_detail_item._deserialize_json(
                 item
             )
         )

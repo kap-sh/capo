@@ -31,7 +31,7 @@ class VerifyTargetDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifyTargetDomainOutput:
+def _deserialize_json(data: dict) -> VerifyTargetDomainOutput:
     out: VerifyTargetDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:
         out["target_domain_id"] = data["targetDomainId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> VerifyTargetDomainOutput:
     if data.get("status") is not None:
         import capo_continuum.types.target_domain_status
 
-        out["status"] = capo_continuum.types.target_domain_status.deserialize_json(
+        out["status"] = capo_continuum.types.target_domain_status._deserialize_json(
             data["status"]
         )
     if data.get("verificationStatusReason") is not None:

@@ -11,7 +11,7 @@ OnlineEvaluationConfigSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OnlineEvaluationConfigSummaryList:
+def _deserialize_json(data: list) -> OnlineEvaluationConfigSummaryList:
     import capo_bedrock_agentcore_control.types.online_evaluation_config_summary
 
     out: OnlineEvaluationConfigSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> OnlineEvaluationConfigSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.online_evaluation_config_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_config_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: OnlineEvaluationConfigSummaryList) -> list[Any]:
+def _redact_sensitive(value: OnlineEvaluationConfigSummaryList) -> list[Any]:
     import capo_bedrock_agentcore_control.types.online_evaluation_config_summary
 
     return [
-        capo_bedrock_agentcore_control.types.online_evaluation_config_summary.redact_sensitive(
+        capo_bedrock_agentcore_control.types.online_evaluation_config_summary._redact_sensitive(
             item
         )
         for item in value

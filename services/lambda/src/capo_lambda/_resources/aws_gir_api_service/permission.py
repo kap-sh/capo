@@ -121,7 +121,7 @@ class Permission:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddPermission")
         )
         input_: capo_lambda.types.add_permission_request.AddPermissionRequest = {
@@ -203,7 +203,7 @@ class Permission:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_lambda.types.remove_permission_request.RemovePermissionRequest = {
@@ -308,7 +308,7 @@ class AsyncPermission:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddPermission")
         )
         input_: capo_lambda.types.add_permission_request.AddPermissionRequest = {
@@ -391,7 +391,7 @@ class AsyncPermission:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_lambda.types.remove_permission_request.RemovePermissionRequest = {

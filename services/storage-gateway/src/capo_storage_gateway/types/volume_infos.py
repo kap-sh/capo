@@ -9,7 +9,7 @@ VolumeInfos: TypeAlias = list["capo_storage_gateway.types.volume_info.VolumeInfo
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VolumeInfos:
+def _deserialize_aws_json_1_1(data: list) -> VolumeInfos:
     import capo_storage_gateway.types.volume_info
 
     out: VolumeInfos = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> VolumeInfos:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.volume_info.deserialize_aws_json_1_1(item)
+            capo_storage_gateway.types.volume_info._deserialize_aws_json_1_1(item)
         )
     return out

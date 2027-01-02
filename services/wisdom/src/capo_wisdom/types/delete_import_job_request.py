@@ -17,6 +17,6 @@ class DeleteImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteImportJobRequest) -> dict:
+def _serialize_json(value: DeleteImportJobRequest) -> dict:
     out: dict = {}
     return out

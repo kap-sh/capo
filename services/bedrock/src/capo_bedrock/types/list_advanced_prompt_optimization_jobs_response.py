@@ -19,13 +19,13 @@ class ListAdvancedPromptOptimizationJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAdvancedPromptOptimizationJobsResponse:
+def _deserialize_json(data: dict) -> ListAdvancedPromptOptimizationJobsResponse:
     out: ListAdvancedPromptOptimizationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobSummaries") is not None:
         import capo_bedrock.types.advanced_prompt_optimization_job_summaries
 
         out["job_summaries"] = (
-            capo_bedrock.types.advanced_prompt_optimization_job_summaries.deserialize_json(
+            capo_bedrock.types.advanced_prompt_optimization_job_summaries._deserialize_json(
                 data["jobSummaries"]
             )
         )

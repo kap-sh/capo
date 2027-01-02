@@ -72,7 +72,7 @@ class Channel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Channel:
+def _deserialize_json(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> Channel:
     if data.get("type") is not None:
         import capo_ivs.types.channel_type
 
-        out["type"] = capo_ivs.types.channel_type.deserialize_json(data["type"])
+        out["type"] = capo_ivs.types.channel_type._deserialize_json(data["type"])
     if data.get("recordingConfigurationArn") is not None:
         out["recording_configuration_arn"] = data["recordingConfigurationArn"]
     if data.get("ingestEndpoint") is not None:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Channel:
     if data.get("tags") is not None:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs.types.tags._deserialize_json(data["tags"])
     if data.get("insecureIngest") is not None:
         out["insecure_ingest"] = data["insecureIngest"]
     else:
@@ -105,18 +105,20 @@ def deserialize_json(data: dict) -> Channel:
     if data.get("preset") is not None:
         import capo_ivs.types.transcode_preset
 
-        out["preset"] = capo_ivs.types.transcode_preset.deserialize_json(data["preset"])
+        out["preset"] = capo_ivs.types.transcode_preset._deserialize_json(
+            data["preset"]
+        )
     if data.get("srt") is not None:
         import capo_ivs.types.srt
 
-        out["srt"] = capo_ivs.types.srt.deserialize_json(data["srt"])
+        out["srt"] = capo_ivs.types.srt._deserialize_json(data["srt"])
     if data.get("playbackRestrictionPolicyArn") is not None:
         out["playback_restriction_policy_arn"] = data["playbackRestrictionPolicyArn"]
     if data.get("multitrackInputConfiguration") is not None:
         import capo_ivs.types.multitrack_input_configuration
 
         out["multitrack_input_configuration"] = (
-            capo_ivs.types.multitrack_input_configuration.deserialize_json(
+            capo_ivs.types.multitrack_input_configuration._deserialize_json(
                 data["multitrackInputConfiguration"]
             )
         )
@@ -129,10 +131,10 @@ def deserialize_json(data: dict) -> Channel:
     return out
 
 
-def redact_sensitive(value: Channel) -> dict[str, Any]:
+def _redact_sensitive(value: Channel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "srt" in value:
         import capo_ivs.types.srt
 
-        out["srt"] = capo_ivs.types.srt.redact_sensitive(value["srt"])
+        out["srt"] = capo_ivs.types.srt._redact_sensitive(value["srt"])
     return out

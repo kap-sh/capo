@@ -31,14 +31,14 @@ class HealthCheckConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthCheckConfig) -> dict:
+def _serialize_json(value: HealthCheckConfig) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     out["path"] = value["path"]
     if "protocol" in value:
         import capo_rtbfabric.types.protocol
 
-        out["protocol"] = capo_rtbfabric.types.protocol.serialize_json(
+        out["protocol"] = capo_rtbfabric.types.protocol._serialize_json(
             value["protocol"]
         )
     if "timeout_ms" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: HealthCheckConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HealthCheckConfig:
+def _deserialize_json(data: dict) -> HealthCheckConfig:
     out: HealthCheckConfig = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> HealthCheckConfig:
     if data.get("protocol") is not None:
         import capo_rtbfabric.types.protocol
 
-        out["protocol"] = capo_rtbfabric.types.protocol.deserialize_json(
+        out["protocol"] = capo_rtbfabric.types.protocol._deserialize_json(
             data["protocol"]
         )
     if data.get("timeoutMs") is not None:

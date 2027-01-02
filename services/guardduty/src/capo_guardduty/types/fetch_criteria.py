@@ -9,12 +9,12 @@ FetchCriteria: TypeAlias = list["capo_guardduty.types.fetch_criterion.FetchCrite
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FetchCriteria:
+def _deserialize_json(data: list) -> FetchCriteria:
     import capo_guardduty.types.fetch_criterion
 
     out: FetchCriteria = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.fetch_criterion.deserialize_json(item))
+        out.append(capo_guardduty.types.fetch_criterion._deserialize_json(item))
     return out

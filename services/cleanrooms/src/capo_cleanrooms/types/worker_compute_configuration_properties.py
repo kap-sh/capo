@@ -21,7 +21,7 @@ WorkerComputeConfigurationProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerComputeConfigurationProperties) -> dict:
+def _serialize_json(value: WorkerComputeConfigurationProperties) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WorkerComputeConfigurationProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: WorkerComputeConfigurationProperties) -> dict:
         import capo_cleanrooms.types.spark_properties
 
         return {
-            "spark": capo_cleanrooms.types.spark_properties.serialize_json(
+            "spark": capo_cleanrooms.types.spark_properties._serialize_json(
                 value["spark"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: WorkerComputeConfigurationProperties) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> WorkerComputeConfigurationProperties:
+def _deserialize_json(data: dict) -> WorkerComputeConfigurationProperties:
     if data.get("spark") is not None:
         import capo_cleanrooms.types.spark_properties
 
         return {
-            "spark": capo_cleanrooms.types.spark_properties.deserialize_json(
+            "spark": capo_cleanrooms.types.spark_properties._deserialize_json(
                 data["spark"]
             )
         }

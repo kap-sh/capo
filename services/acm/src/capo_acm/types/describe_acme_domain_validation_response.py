@@ -16,13 +16,13 @@ class DescribeAcmeDomainValidationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAcmeDomainValidationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAcmeDomainValidationResponse:
     out: DescribeAcmeDomainValidationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeDomainValidation") is not None:
         import capo_acm.types.acme_domain_validation
 
         out["acme_domain_validation"] = (
-            capo_acm.types.acme_domain_validation.deserialize_aws_json_1_1(
+            capo_acm.types.acme_domain_validation._deserialize_aws_json_1_1(
                 data["AcmeDomainValidation"]
             )
         )

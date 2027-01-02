@@ -35,7 +35,7 @@ class UpdateExtractionDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExtractionDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateExtractionDefinitionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateExtractionDefinitionRequest) -> dict:
     import capo_connect.types.extraction_configuration
 
     out["ExtractionConfiguration"] = (
-        capo_connect.types.extraction_configuration.serialize_json(
+        capo_connect.types.extraction_configuration._serialize_json(
             value["extraction_configuration"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateExtractionDefinitionRequest) -> dict:
         import capo_connect.types.extraction_definition_display
 
         out["Display"] = (
-            capo_connect.types.extraction_definition_display.serialize_json(
+            capo_connect.types.extraction_definition_display._serialize_json(
                 value["display"]
             )
         )

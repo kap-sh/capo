@@ -16,13 +16,13 @@ class AutomatedReasoningPolicyUpdateTypeMutation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeMutation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeMutation:
     out: AutomatedReasoningPolicyUpdateTypeMutation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition_type
 
         out["type"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type._deserialize_json(
                 data["type"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeMutation:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyUpdateTypeMutation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_type
 
         out["type"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_type._redact_sensitive(
                 value["type"]
             )
         )

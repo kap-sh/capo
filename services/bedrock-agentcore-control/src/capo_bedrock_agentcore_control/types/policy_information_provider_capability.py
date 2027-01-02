@@ -24,13 +24,13 @@ class PolicyInformationProviderCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyInformationProviderCapability:
+def _deserialize_json(data: dict) -> PolicyInformationProviderCapability:
     out: PolicyInformationProviderCapability = {}  # type: ignore[typeddict-item]
     if data.get("argumentTypes") is not None:
         import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_types
 
         out["argument_types"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_types.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_types._deserialize_json(
                 data["argumentTypes"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderCapability:
         import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type
 
         out["output_type"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type._deserialize_json(
                 data["outputType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderCapability:
         import capo_bedrock_agentcore_control.types.policy_information_provider_methods
 
         out["available_methods"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_methods.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_methods._deserialize_json(
                 data["availableMethods"]
             )
         )

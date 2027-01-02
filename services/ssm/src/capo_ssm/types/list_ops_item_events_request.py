@@ -22,12 +22,12 @@ class ListOpsItemEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOpsItemEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOpsItemEventsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_ssm.types.ops_item_event_filters
 
-        out["Filters"] = capo_ssm.types.ops_item_event_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.ops_item_event_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_results" in value:

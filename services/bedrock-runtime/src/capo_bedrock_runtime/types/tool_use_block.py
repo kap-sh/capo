@@ -22,7 +22,7 @@ class ToolUseBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolUseBlock) -> dict:
+def _serialize_json(value: ToolUseBlock) -> dict:
     out: dict = {}
     out["toolUseId"] = value["tool_use_id"]
     out["name"] = value["name"]
@@ -30,13 +30,13 @@ def serialize_json(value: ToolUseBlock) -> dict:
     if "type" in value:
         import capo_bedrock_runtime.types.tool_use_type
 
-        out["type"] = capo_bedrock_runtime.types.tool_use_type.serialize_json(
+        out["type"] = capo_bedrock_runtime.types.tool_use_type._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ToolUseBlock:
+def _deserialize_json(data: dict) -> ToolUseBlock:
     out: ToolUseBlock = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:
         out["tool_use_id"] = data["toolUseId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ToolUseBlock:
     if data.get("type") is not None:
         import capo_bedrock_runtime.types.tool_use_type
 
-        out["type"] = capo_bedrock_runtime.types.tool_use_type.deserialize_json(
+        out["type"] = capo_bedrock_runtime.types.tool_use_type._deserialize_json(
             data["type"]
         )
     return out

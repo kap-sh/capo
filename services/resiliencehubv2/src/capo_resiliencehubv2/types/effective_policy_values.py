@@ -40,33 +40,37 @@ class EffectivePolicyValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EffectivePolicyValues:
+def _deserialize_json(data: dict) -> EffectivePolicyValues:
     out: EffectivePolicyValues = {}  # type: ignore[typeddict-item]
     if data.get("availabilitySlo") is not None:
         import capo_resiliencehubv2.types.slo_source
 
         out["availability_slo"] = (
-            capo_resiliencehubv2.types.slo_source.deserialize_json(
+            capo_resiliencehubv2.types.slo_source._deserialize_json(
                 data["availabilitySlo"]
             )
         )
     if data.get("multiAzRto") is not None:
         import capo_resiliencehubv2.types.target_source
 
-        out["multi_az_rto"] = capo_resiliencehubv2.types.target_source.deserialize_json(
-            data["multiAzRto"]
+        out["multi_az_rto"] = (
+            capo_resiliencehubv2.types.target_source._deserialize_json(
+                data["multiAzRto"]
+            )
         )
     if data.get("multiAzRpo") is not None:
         import capo_resiliencehubv2.types.target_source
 
-        out["multi_az_rpo"] = capo_resiliencehubv2.types.target_source.deserialize_json(
-            data["multiAzRpo"]
+        out["multi_az_rpo"] = (
+            capo_resiliencehubv2.types.target_source._deserialize_json(
+                data["multiAzRpo"]
+            )
         )
     if data.get("multiAzDrApproach") is not None:
         import capo_resiliencehubv2.types.disaster_recovery_source
 
         out["multi_az_dr_approach"] = (
-            capo_resiliencehubv2.types.disaster_recovery_source.deserialize_json(
+            capo_resiliencehubv2.types.disaster_recovery_source._deserialize_json(
                 data["multiAzDrApproach"]
             )
         )
@@ -74,7 +78,7 @@ def deserialize_json(data: dict) -> EffectivePolicyValues:
         import capo_resiliencehubv2.types.target_source
 
         out["multi_region_rto"] = (
-            capo_resiliencehubv2.types.target_source.deserialize_json(
+            capo_resiliencehubv2.types.target_source._deserialize_json(
                 data["multiRegionRto"]
             )
         )
@@ -82,7 +86,7 @@ def deserialize_json(data: dict) -> EffectivePolicyValues:
         import capo_resiliencehubv2.types.target_source
 
         out["multi_region_rpo"] = (
-            capo_resiliencehubv2.types.target_source.deserialize_json(
+            capo_resiliencehubv2.types.target_source._deserialize_json(
                 data["multiRegionRpo"]
             )
         )
@@ -90,7 +94,7 @@ def deserialize_json(data: dict) -> EffectivePolicyValues:
         import capo_resiliencehubv2.types.disaster_recovery_source
 
         out["multi_region_dr_approach"] = (
-            capo_resiliencehubv2.types.disaster_recovery_source.deserialize_json(
+            capo_resiliencehubv2.types.disaster_recovery_source._deserialize_json(
                 data["multiRegionDrApproach"]
             )
         )
@@ -98,7 +102,7 @@ def deserialize_json(data: dict) -> EffectivePolicyValues:
         import capo_resiliencehubv2.types.target_source
 
         out["data_recovery_time_between_backups"] = (
-            capo_resiliencehubv2.types.target_source.deserialize_json(
+            capo_resiliencehubv2.types.target_source._deserialize_json(
                 data["dataRecoveryTimeBetweenBackups"]
             )
         )

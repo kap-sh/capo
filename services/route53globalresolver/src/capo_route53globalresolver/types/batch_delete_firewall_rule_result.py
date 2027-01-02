@@ -27,7 +27,7 @@ class BatchDeleteFirewallRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteFirewallRuleResult:
+def _deserialize_json(data: dict) -> BatchDeleteFirewallRuleResult:
     out: BatchDeleteFirewallRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> BatchDeleteFirewallRuleResult:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )

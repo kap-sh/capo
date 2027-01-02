@@ -16,7 +16,7 @@ class TimeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeFilter) -> dict:
+def _serialize_json(value: TimeFilter) -> dict:
     out: dict = {}
     if "after" in value:
         out["after"] = value["after"]

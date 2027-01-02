@@ -25,7 +25,7 @@ class SearchPublicRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPublicRecordsRequest) -> dict:
+def _serialize_json(value: SearchPublicRecordsRequest) -> dict:
     out: dict = {}
     if "search_query" in value:
         out["query"] = value["search_query"]

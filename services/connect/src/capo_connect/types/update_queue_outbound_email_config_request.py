@@ -22,12 +22,12 @@ class UpdateQueueOutboundEmailConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueOutboundEmailConfigRequest) -> dict:
+def _serialize_json(value: UpdateQueueOutboundEmailConfigRequest) -> dict:
     out: dict = {}
     import capo_connect.types.outbound_email_config
 
     out["OutboundEmailConfig"] = (
-        capo_connect.types.outbound_email_config.serialize_json(
+        capo_connect.types.outbound_email_config._serialize_json(
             value["outbound_email_config"]
         )
     )

@@ -59,13 +59,13 @@ class Scte35SegmentationDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35SegmentationDescriptor) -> dict:
+def _serialize_json(value: Scte35SegmentationDescriptor) -> dict:
     out: dict = {}
     if "delivery_restrictions" in value:
         import capo_medialive.types.scte35_delivery_restrictions
 
         out["deliveryRestrictions"] = (
-            capo_medialive.types.scte35_delivery_restrictions.serialize_json(
+            capo_medialive.types.scte35_delivery_restrictions._serialize_json(
                 value["delivery_restrictions"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: Scte35SegmentationDescriptor) -> dict:
         import capo_medialive.types.scte35_segmentation_cancel_indicator
 
         out["segmentationCancelIndicator"] = (
-            capo_medialive.types.scte35_segmentation_cancel_indicator.serialize_json(
+            capo_medialive.types.scte35_segmentation_cancel_indicator._serialize_json(
                 value["segmentation_cancel_indicator"]
             )
         )
@@ -98,13 +98,13 @@ def serialize_json(value: Scte35SegmentationDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Scte35SegmentationDescriptor:
+def _deserialize_json(data: dict) -> Scte35SegmentationDescriptor:
     out: Scte35SegmentationDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("deliveryRestrictions") is not None:
         import capo_medialive.types.scte35_delivery_restrictions
 
         out["delivery_restrictions"] = (
-            capo_medialive.types.scte35_delivery_restrictions.deserialize_json(
+            capo_medialive.types.scte35_delivery_restrictions._deserialize_json(
                 data["deliveryRestrictions"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> Scte35SegmentationDescriptor:
         import capo_medialive.types.scte35_segmentation_cancel_indicator
 
         out["segmentation_cancel_indicator"] = (
-            capo_medialive.types.scte35_segmentation_cancel_indicator.deserialize_json(
+            capo_medialive.types.scte35_segmentation_cancel_indicator._deserialize_json(
                 data["segmentationCancelIndicator"]
             )
         )

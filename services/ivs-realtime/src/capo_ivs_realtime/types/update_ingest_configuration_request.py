@@ -24,7 +24,7 @@ class UpdateIngestConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIngestConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateIngestConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "stage_arn" in value:

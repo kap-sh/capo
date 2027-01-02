@@ -18,7 +18,7 @@ class ECPUPerSecond(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ECPUPerSecond, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Minimum", str(value["minimum"])))
 
 
-def deserialize_query(el: Element) -> ECPUPerSecond:
+def _deserialize_query(el: Element) -> ECPUPerSecond:
     out: ECPUPerSecond = {}  # type: ignore[typeddict-item]
     child_maximum = el.find("Maximum")
     if child_maximum is not None:

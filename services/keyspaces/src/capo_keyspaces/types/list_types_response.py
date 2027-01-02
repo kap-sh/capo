@@ -17,14 +17,14 @@ class ListTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTypesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTypesResponse:
     out: ListTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("types") is not None:
         import capo_keyspaces.types.type_name_list
 
-        out["types"] = capo_keyspaces.types.type_name_list.deserialize_aws_json_1_0(
+        out["types"] = capo_keyspaces.types.type_name_list._deserialize_aws_json_1_0(
             data["types"]
         )
     else:
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListTypesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTypesResponse:
+def _deserialize_cbor(data: dict) -> ListTypesResponse:
     out: ListTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("types") is not None:
         import capo_keyspaces.types.type_name_list
 
-        out["types"] = capo_keyspaces.types.type_name_list.deserialize_cbor(
+        out["types"] = capo_keyspaces.types.type_name_list._deserialize_cbor(
             data["types"]
         )
     else:

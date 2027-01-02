@@ -14,6 +14,6 @@ class DisableDirectoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableDirectoryRequest) -> dict:
+def _serialize_json(value: DisableDirectoryRequest) -> dict:
     out: dict = {}
     return out

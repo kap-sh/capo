@@ -19,12 +19,12 @@ class ListJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsRequest) -> dict:
+def _serialize_json(value: ListJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_location.types.jobs_filter
 
-        out["Filter"] = capo_location.types.jobs_filter.serialize_json(value["filter"])
+        out["Filter"] = capo_location.types.jobs_filter._serialize_json(value["filter"])
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:

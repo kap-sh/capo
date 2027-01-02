@@ -9,9 +9,9 @@ ActorSessionMfaStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorSessionMfaStatus) -> str:
+def _serialize_json(value: ActorSessionMfaStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ActorSessionMfaStatus:
+def _deserialize_json(data: str) -> ActorSessionMfaStatus:
     return cast(ActorSessionMfaStatus, data)

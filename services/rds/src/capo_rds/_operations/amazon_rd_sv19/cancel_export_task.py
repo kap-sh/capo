@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ExportTaskNotFound":
-            raise capo_rds.errors.export_task_not_found_fault.ExportTaskNotFoundFault.from_query(
+            raise capo_rds.errors.export_task_not_found_fault.ExportTaskNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidExportTaskStateFault":
-            raise capo_rds.errors.invalid_export_task_state_fault.InvalidExportTaskStateFault.from_query(
+            raise capo_rds.errors.invalid_export_task_state_fault.InvalidExportTaskStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(response: zapros.Response) -> capo_rds.types.export_task.Exp
     root = fromstring(response.read())
     result = root.find("CancelExportTaskResult")
     out: capo_rds.types.export_task.ExportTask = (
-        capo_rds.types.export_task.deserialize_query(
+        capo_rds.types.export_task._deserialize_query(
             result if result is not None else root
         )
     )
@@ -66,7 +66,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CancelExportTaskResult")
     out: capo_rds.types.export_task.ExportTask = (
-        capo_rds.types.export_task.deserialize_query(
+        capo_rds.types.export_task._deserialize_query(
             result if result is not None else root
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CancelExportTask"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.cancel_export_task_message.serialize_query(input_, pairs, "")
+    capo_rds.types.cancel_export_task_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

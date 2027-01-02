@@ -19,13 +19,13 @@ class MediaConnectRouterOutputDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConnectRouterOutputDestinationSettings) -> dict:
+def _serialize_json(value: MediaConnectRouterOutputDestinationSettings) -> dict:
     out: dict = {}
     if "encryption_type" in value:
         import capo_medialive.types.media_connect_router_output_encryption_type
 
         out["encryptionType"] = (
-            capo_medialive.types.media_connect_router_output_encryption_type.serialize_json(
+            capo_medialive.types.media_connect_router_output_encryption_type._serialize_json(
                 value["encryption_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: MediaConnectRouterOutputDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MediaConnectRouterOutputDestinationSettings:
+def _deserialize_json(data: dict) -> MediaConnectRouterOutputDestinationSettings:
     out: MediaConnectRouterOutputDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:
         import capo_medialive.types.media_connect_router_output_encryption_type
 
         out["encryption_type"] = (
-            capo_medialive.types.media_connect_router_output_encryption_type.deserialize_json(
+            capo_medialive.types.media_connect_router_output_encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )

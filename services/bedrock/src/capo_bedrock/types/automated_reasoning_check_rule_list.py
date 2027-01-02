@@ -11,7 +11,7 @@ AutomatedReasoningCheckRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningCheckRuleList:
+def _deserialize_json(data: list) -> AutomatedReasoningCheckRuleList:
     import capo_bedrock.types.automated_reasoning_check_rule
 
     out: AutomatedReasoningCheckRuleList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AutomatedReasoningCheckRuleList:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_check_rule.deserialize_json(item)
+            capo_bedrock.types.automated_reasoning_check_rule._deserialize_json(item)
         )
     return out

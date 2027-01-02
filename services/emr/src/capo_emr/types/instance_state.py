@@ -12,9 +12,9 @@ InstanceState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceState) -> str:
+def _serialize_aws_json_1_1(value: InstanceState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InstanceState:
+def _deserialize_aws_json_1_1(data: str) -> InstanceState:
     return cast(InstanceState, data)

@@ -21,13 +21,13 @@ class AdminScopeSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminScopeSelection:
+def _deserialize_json(data: dict) -> AdminScopeSelection:
     out: AdminScopeSelection = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:
         import capo_network_security_manager.types.account_reference_list
 
         out["accounts"] = (
-            capo_network_security_manager.types.account_reference_list.deserialize_json(
+            capo_network_security_manager.types.account_reference_list._deserialize_json(
                 data["accounts"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> AdminScopeSelection:
         import capo_network_security_manager.types.organizational_unit_reference_list
 
         out["organizational_units"] = (
-            capo_network_security_manager.types.organizational_unit_reference_list.deserialize_json(
+            capo_network_security_manager.types.organizational_unit_reference_list._deserialize_json(
                 data["organizationalUnits"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminScopeSelection) -> dict[str, Any]:
+def _redact_sensitive(value: AdminScopeSelection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accounts" in value:
         import capo_network_security_manager.types.account_reference_list
 
         out["accounts"] = (
-            capo_network_security_manager.types.account_reference_list.redact_sensitive(
+            capo_network_security_manager.types.account_reference_list._redact_sensitive(
                 value["accounts"]
             )
         )

@@ -19,13 +19,13 @@ class ListIngestConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIngestConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListIngestConfigurationsResponse:
     out: ListIngestConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestConfigurations") is not None:
         import capo_ivs_realtime.types.ingest_configuration_list
 
         out["ingest_configurations"] = (
-            capo_ivs_realtime.types.ingest_configuration_list.deserialize_json(
+            capo_ivs_realtime.types.ingest_configuration_list._deserialize_json(
                 data["ingestConfigurations"]
             )
         )

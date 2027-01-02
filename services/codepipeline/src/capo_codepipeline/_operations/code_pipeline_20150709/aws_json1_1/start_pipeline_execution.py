@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentPipelineExecutionsLimitExceededException":
-            raise capo_codepipeline.errors.concurrent_pipeline_executions_limit_exceeded_exception.ConcurrentPipelineExecutionsLimitExceededException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.concurrent_pipeline_executions_limit_exceeded_exception.ConcurrentPipelineExecutionsLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_codepipeline.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> (
     capo_codepipeline.types.start_pipeline_execution_output.StartPipelineExecutionOutput
 ):
-    out: capo_codepipeline.types.start_pipeline_execution_output.StartPipelineExecutionOutput = capo_codepipeline.types.start_pipeline_execution_output.deserialize_aws_json_1_1(
+    out: capo_codepipeline.types.start_pipeline_execution_output.StartPipelineExecutionOutput = capo_codepipeline.types.start_pipeline_execution_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> (
     capo_codepipeline.types.start_pipeline_execution_output.StartPipelineExecutionOutput
 ):
-    out: capo_codepipeline.types.start_pipeline_execution_output.StartPipelineExecutionOutput = capo_codepipeline.types.start_pipeline_execution_output.deserialize_aws_json_1_1(
+    out: capo_codepipeline.types.start_pipeline_execution_output.StartPipelineExecutionOutput = capo_codepipeline.types.start_pipeline_execution_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.StartPipelineExecution"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.start_pipeline_execution_input.serialize_aws_json_1_1(
+        capo_codepipeline.types.start_pipeline_execution_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

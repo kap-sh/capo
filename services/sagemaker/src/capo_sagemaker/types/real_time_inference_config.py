@@ -19,13 +19,13 @@ class RealTimeInferenceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RealTimeInferenceConfig) -> dict:
+def _serialize_aws_json_1_1(value: RealTimeInferenceConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: RealTimeInferenceConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceConfig:
     out: RealTimeInferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )

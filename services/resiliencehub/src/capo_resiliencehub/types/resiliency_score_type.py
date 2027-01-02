@@ -11,5 +11,5 @@ ResiliencyScoreType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResiliencyScoreType:
+def _deserialize_json(data: str) -> ResiliencyScoreType:
     return cast(ResiliencyScoreType, data)

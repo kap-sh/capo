@@ -9,5 +9,5 @@ resourceArnListMaxLimit100: TypeAlias = list["capo_connect.types.arn.ARN"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: resourceArnListMaxLimit100) -> list:
+def _serialize_json(value: resourceArnListMaxLimit100) -> list:
     return list(value)

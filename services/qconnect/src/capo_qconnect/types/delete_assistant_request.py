@@ -14,6 +14,6 @@ class DeleteAssistantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssistantRequest) -> dict:
+def _serialize_json(value: DeleteAssistantRequest) -> dict:
     out: dict = {}
     return out

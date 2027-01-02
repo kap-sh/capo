@@ -44,14 +44,14 @@ class GetCustomDataIdentifierResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCustomDataIdentifierResponse:
+def _deserialize_json(data: dict) -> GetCustomDataIdentifierResponse:
     out: GetCustomDataIdentifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("createdAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["created_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("deleted") is not None:
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> GetCustomDataIdentifierResponse:
     if data.get("ignoreWords") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["ignore_words"] = capo_macie2.types.__list_of__string.deserialize_json(
+        out["ignore_words"] = capo_macie2.types.__list_of__string._deserialize_json(
             data["ignoreWords"]
         )
     if data.get("keywords") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["keywords"] = capo_macie2.types.__list_of__string.deserialize_json(
+        out["keywords"] = capo_macie2.types.__list_of__string._deserialize_json(
             data["keywords"]
         )
     if data.get("maximumMatchDistance") is not None:
@@ -81,11 +81,13 @@ def deserialize_json(data: dict) -> GetCustomDataIdentifierResponse:
     if data.get("severityLevels") is not None:
         import capo_macie2.types.severity_level_list
 
-        out["severity_levels"] = capo_macie2.types.severity_level_list.deserialize_json(
-            data["severityLevels"]
+        out["severity_levels"] = (
+            capo_macie2.types.severity_level_list._deserialize_json(
+                data["severityLevels"]
+            )
         )
     if data.get("tags") is not None:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_macie2.types.tag_map._deserialize_json(data["tags"])
     return out

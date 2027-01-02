@@ -97,7 +97,7 @@ class KafkaSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KafkaSettings) -> dict:
+def _serialize_aws_json_1_1(value: KafkaSettings) -> dict:
     out: dict = {}
     if "broker" in value:
         out["Broker"] = value["broker"]
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: KafkaSettings) -> dict:
         import capo_database_migration_service.types.message_format_value
 
         out["MessageFormat"] = (
-            capo_database_migration_service.types.message_format_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.message_format_value._serialize_aws_json_1_1(
                 value["message_format"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: KafkaSettings) -> dict:
         import capo_database_migration_service.types.kafka_security_protocol
 
         out["SecurityProtocol"] = (
-            capo_database_migration_service.types.kafka_security_protocol.serialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_security_protocol._serialize_aws_json_1_1(
                 value["security_protocol"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_aws_json_1_1(value: KafkaSettings) -> dict:
         import capo_database_migration_service.types.kafka_sasl_mechanism
 
         out["SaslMechanism"] = (
-            capo_database_migration_service.types.kafka_sasl_mechanism.serialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_sasl_mechanism._serialize_aws_json_1_1(
                 value["sasl_mechanism"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_aws_json_1_1(value: KafkaSettings) -> dict:
         import capo_database_migration_service.types.kafka_ssl_endpoint_identification_algorithm
 
         out["SslEndpointIdentificationAlgorithm"] = (
-            capo_database_migration_service.types.kafka_ssl_endpoint_identification_algorithm.serialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_ssl_endpoint_identification_algorithm._serialize_aws_json_1_1(
                 value["ssl_endpoint_identification_algorithm"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_aws_json_1_1(value: KafkaSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
+def _deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
     out: KafkaSettings = {}  # type: ignore[typeddict-item]
     if data.get("Broker") is not None:
         out["broker"] = data["Broker"]
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
         import capo_database_migration_service.types.message_format_value
 
         out["message_format"] = (
-            capo_database_migration_service.types.message_format_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.message_format_value._deserialize_aws_json_1_1(
                 data["MessageFormat"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
         import capo_database_migration_service.types.kafka_security_protocol
 
         out["security_protocol"] = (
-            capo_database_migration_service.types.kafka_security_protocol.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_security_protocol._deserialize_aws_json_1_1(
                 data["SecurityProtocol"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
         import capo_database_migration_service.types.kafka_sasl_mechanism
 
         out["sasl_mechanism"] = (
-            capo_database_migration_service.types.kafka_sasl_mechanism.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_sasl_mechanism._deserialize_aws_json_1_1(
                 data["SaslMechanism"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
         import capo_database_migration_service.types.kafka_ssl_endpoint_identification_algorithm
 
         out["ssl_endpoint_identification_algorithm"] = (
-            capo_database_migration_service.types.kafka_ssl_endpoint_identification_algorithm.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_ssl_endpoint_identification_algorithm._deserialize_aws_json_1_1(
                 data["SslEndpointIdentificationAlgorithm"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_aws_json_1_1(data: dict) -> KafkaSettings:
     return out
 
 
-def redact_sensitive(value: KafkaSettings) -> dict[str, Any]:
+def _redact_sensitive(value: KafkaSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssl_client_key_password" in value:
         out["ssl_client_key_password"] = "*** Sensitive Data Redacted ***"

@@ -42,18 +42,18 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attachment) -> dict:
+def _serialize_json(value: Attachment) -> dict:
     out: dict = {}
     import capo_sesv2.types.raw_attachment_data
 
-    out["RawContent"] = capo_sesv2.types.raw_attachment_data.serialize_json(
+    out["RawContent"] = capo_sesv2.types.raw_attachment_data._serialize_json(
         value["raw_content"]
     )
     if "content_disposition" in value:
         import capo_sesv2.types.attachment_content_disposition
 
         out["ContentDisposition"] = (
-            capo_sesv2.types.attachment_content_disposition.serialize_json(
+            capo_sesv2.types.attachment_content_disposition._serialize_json(
                 value["content_disposition"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: Attachment) -> dict:
         import capo_sesv2.types.attachment_content_transfer_encoding
 
         out["ContentTransferEncoding"] = (
-            capo_sesv2.types.attachment_content_transfer_encoding.serialize_json(
+            capo_sesv2.types.attachment_content_transfer_encoding._serialize_json(
                 value["content_transfer_encoding"]
             )
         )

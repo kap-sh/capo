@@ -27,7 +27,7 @@ class UpdateRescoreExecutionPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRescoreExecutionPlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRescoreExecutionPlanRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: UpdateRescoreExecutionPlanRequest) -> dict:
         import capo_kendra_ranking.types.capacity_units_configuration
 
         out["CapacityUnits"] = (
-            capo_kendra_ranking.types.capacity_units_configuration.serialize_aws_json_1_0(
+            capo_kendra_ranking.types.capacity_units_configuration._serialize_aws_json_1_0(
                 value["capacity_units"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: UpdateRescoreExecutionPlanRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRescoreExecutionPlanRequest) -> dict:
+def _serialize_cbor(value: UpdateRescoreExecutionPlanRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -57,7 +57,7 @@ def serialize_cbor(value: UpdateRescoreExecutionPlanRequest) -> dict:
         import capo_kendra_ranking.types.capacity_units_configuration
 
         out["CapacityUnits"] = (
-            capo_kendra_ranking.types.capacity_units_configuration.serialize_cbor(
+            capo_kendra_ranking.types.capacity_units_configuration._serialize_cbor(
                 value["capacity_units"]
             )
         )

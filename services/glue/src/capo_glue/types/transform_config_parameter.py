@@ -35,12 +35,12 @@ class TransformConfigParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformConfigParameter) -> dict:
+def _serialize_aws_json_1_1(value: TransformConfigParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.param_type
 
-    out["Type"] = capo_glue.types.param_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_glue.types.param_type._serialize_aws_json_1_1(value["type"])
     if "validation_rule" in value:
         out["ValidationRule"] = value["validation_rule"]
     if "validation_message" in value:
@@ -49,14 +49,14 @@ def serialize_aws_json_1_1(value: TransformConfigParameter) -> dict:
         import capo_glue.types.enclosed_in_string_properties
 
         out["Value"] = (
-            capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     if "list_type" in value:
         import capo_glue.types.param_type
 
-        out["ListType"] = capo_glue.types.param_type.serialize_aws_json_1_1(
+        out["ListType"] = capo_glue.types.param_type._serialize_aws_json_1_1(
             value["list_type"]
         )
     if "is_optional" in value:
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: TransformConfigParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransformConfigParameter:
+def _deserialize_aws_json_1_1(data: dict) -> TransformConfigParameter:
     out: TransformConfigParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformConfigParameter:
     if data.get("Type") is not None:
         import capo_glue.types.param_type
 
-        out["type"] = capo_glue.types.param_type.deserialize_aws_json_1_1(data["Type"])
+        out["type"] = capo_glue.types.param_type._deserialize_aws_json_1_1(data["Type"])
     else:
         import typing
 
@@ -86,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> TransformConfigParameter:
         import capo_glue.types.enclosed_in_string_properties
 
         out["value"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )
     if data.get("ListType") is not None:
         import capo_glue.types.param_type
 
-        out["list_type"] = capo_glue.types.param_type.deserialize_aws_json_1_1(
+        out["list_type"] = capo_glue.types.param_type._deserialize_aws_json_1_1(
             data["ListType"]
         )
     if data.get("IsOptional") is not None:

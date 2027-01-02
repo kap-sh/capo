@@ -10,9 +10,9 @@ ProresTelecine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresTelecine) -> str:
+def _serialize_json(value: ProresTelecine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProresTelecine:
+def _deserialize_json(data: str) -> ProresTelecine:
     return cast(ProresTelecine, data)

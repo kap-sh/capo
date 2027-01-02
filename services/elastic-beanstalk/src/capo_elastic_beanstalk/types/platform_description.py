@@ -113,7 +113,7 @@ class PlatformDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformDescription:
+def _deserialize_query(el: Element) -> PlatformDescription:
     out: PlatformDescription = {}  # type: ignore[typeddict-item]
     child_platform_arn = el.find("PlatformArn")
     if child_platform_arn is not None:
@@ -135,7 +135,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.platform_status
 
         out["platform_status"] = (
-            capo_elastic_beanstalk.types.platform_status.deserialize_query(
+            capo_elastic_beanstalk.types.platform_status._deserialize_query(
                 child_platform_status
             )
         )
@@ -144,7 +144,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.creation_date
 
         out["date_created"] = (
-            capo_elastic_beanstalk.types.creation_date.deserialize_query(
+            capo_elastic_beanstalk.types.creation_date._deserialize_query(
                 child_date_created
             )
         )
@@ -153,7 +153,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.update_date
 
         out["date_updated"] = (
-            capo_elastic_beanstalk.types.update_date.deserialize_query(
+            capo_elastic_beanstalk.types.update_date._deserialize_query(
                 child_date_updated
             )
         )
@@ -177,7 +177,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.platform_programming_languages
 
         out["programming_languages"] = (
-            capo_elastic_beanstalk.types.platform_programming_languages.deserialize_query(
+            capo_elastic_beanstalk.types.platform_programming_languages._deserialize_query(
                 child_programming_languages
             )
         )
@@ -186,7 +186,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.platform_frameworks
 
         out["frameworks"] = (
-            capo_elastic_beanstalk.types.platform_frameworks.deserialize_query(
+            capo_elastic_beanstalk.types.platform_frameworks._deserialize_query(
                 child_frameworks
             )
         )
@@ -195,7 +195,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.custom_ami_list
 
         out["custom_ami_list"] = (
-            capo_elastic_beanstalk.types.custom_ami_list.deserialize_query(
+            capo_elastic_beanstalk.types.custom_ami_list._deserialize_query(
                 child_custom_ami_list
             )
         )
@@ -204,7 +204,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.default_ami_list
 
         out["default_ami_list"] = (
-            capo_elastic_beanstalk.types.default_ami_list.deserialize_query(
+            capo_elastic_beanstalk.types.default_ami_list._deserialize_query(
                 child_default_ami_list
             )
         )
@@ -213,7 +213,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.supported_tier_list
 
         out["supported_tier_list"] = (
-            capo_elastic_beanstalk.types.supported_tier_list.deserialize_query(
+            capo_elastic_beanstalk.types.supported_tier_list._deserialize_query(
                 child_supported_tier_list
             )
         )
@@ -222,7 +222,7 @@ def deserialize_query(el: Element) -> PlatformDescription:
         import capo_elastic_beanstalk.types.supported_addon_list
 
         out["supported_addon_list"] = (
-            capo_elastic_beanstalk.types.supported_addon_list.deserialize_query(
+            capo_elastic_beanstalk.types.supported_addon_list._deserialize_query(
                 child_supported_addon_list
             )
         )

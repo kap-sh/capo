@@ -11,10 +11,12 @@ VectorIndexUpdateList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorIndexUpdateList) -> list:
+def _serialize_aws_json_1_0(value: VectorIndexUpdateList) -> list:
     import capo_dynamodb.types.vector_index_update
 
     out: list = []
     for item in value:
-        out.append(capo_dynamodb.types.vector_index_update.serialize_aws_json_1_0(item))
+        out.append(
+            capo_dynamodb.types.vector_index_update._serialize_aws_json_1_0(item)
+        )
     return out

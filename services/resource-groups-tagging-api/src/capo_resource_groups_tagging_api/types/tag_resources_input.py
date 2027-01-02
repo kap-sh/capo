@@ -17,36 +17,38 @@ class TagResourcesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourcesInput) -> dict:
+def _serialize_aws_json_1_1(value: TagResourcesInput) -> dict:
     out: dict = {}
     import capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag
 
     out["ResourceARNList"] = (
-        capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.serialize_aws_json_1_1(
+        capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag._serialize_aws_json_1_1(
             value["resource_arn_list"]
         )
     )
     import capo_resource_groups_tagging_api.types.tag_map
 
-    out["Tags"] = capo_resource_groups_tagging_api.types.tag_map.serialize_aws_json_1_1(
-        value["tags"]
+    out["Tags"] = (
+        capo_resource_groups_tagging_api.types.tag_map._serialize_aws_json_1_1(
+            value["tags"]
+        )
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourcesInput) -> dict:
+def _serialize_cbor(value: TagResourcesInput) -> dict:
     out: dict = {}
     import capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag
 
     out["ResourceARNList"] = (
-        capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.serialize_cbor(
+        capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag._serialize_cbor(
             value["resource_arn_list"]
         )
     )
     import capo_resource_groups_tagging_api.types.tag_map
 
-    out["Tags"] = capo_resource_groups_tagging_api.types.tag_map.serialize_cbor(
+    out["Tags"] = capo_resource_groups_tagging_api.types.tag_map._serialize_cbor(
         value["tags"]
     )
     return out

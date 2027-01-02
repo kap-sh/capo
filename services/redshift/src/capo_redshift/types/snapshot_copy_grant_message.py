@@ -21,7 +21,7 @@ class SnapshotCopyGrantMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SnapshotCopyGrantMessage:
+def _deserialize_query(el: Element) -> SnapshotCopyGrantMessage:
     out: SnapshotCopyGrantMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> SnapshotCopyGrantMessage:
         import capo_redshift.types.snapshot_copy_grant_list
 
         out["snapshot_copy_grants"] = (
-            capo_redshift.types.snapshot_copy_grant_list.deserialize_query(
+            capo_redshift.types.snapshot_copy_grant_list._deserialize_query(
                 child_snapshot_copy_grants
             )
         )

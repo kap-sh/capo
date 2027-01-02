@@ -31,7 +31,7 @@ class GameServerInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameServerInstance:
+def _deserialize_aws_json_1_1(data: dict) -> GameServerInstance:
     out: GameServerInstance = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
         out["game_server_group_name"] = data["GameServerGroupName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerInstance:
         import capo_gamelift.types.game_server_instance_status
 
         out["instance_status"] = (
-            capo_gamelift.types.game_server_instance_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_instance_status._deserialize_aws_json_1_1(
                 data["InstanceStatus"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameServerInstance:
+def _deserialize_cbor(data: dict) -> GameServerInstance:
     out: GameServerInstance = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
         out["game_server_group_name"] = data["GameServerGroupName"]
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> GameServerInstance:
         import capo_gamelift.types.game_server_instance_status
 
         out["instance_status"] = (
-            capo_gamelift.types.game_server_instance_status.deserialize_cbor(
+            capo_gamelift.types.game_server_instance_status._deserialize_cbor(
                 data["InstanceStatus"]
             )
         )

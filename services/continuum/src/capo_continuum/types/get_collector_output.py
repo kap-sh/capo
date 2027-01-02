@@ -42,7 +42,7 @@ class GetCollectorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCollectorOutput:
+def _deserialize_json(data: dict) -> GetCollectorOutput:
     out: GetCollectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("collectorId") is not None:
         out["collector_id"] = data["collectorId"]
@@ -55,7 +55,9 @@ def deserialize_json(data: dict) -> GetCollectorOutput:
     if data.get("type") is not None:
         import capo_continuum.types.collector_type
 
-        out["type"] = capo_continuum.types.collector_type.deserialize_json(data["type"])
+        out["type"] = capo_continuum.types.collector_type._deserialize_json(
+            data["type"]
+        )
     else:
         import typing
 
@@ -65,7 +67,7 @@ def deserialize_json(data: dict) -> GetCollectorOutput:
     if data.get("status") is not None:
         import capo_continuum.types.collector_status
 
-        out["status"] = capo_continuum.types.collector_status.deserialize_json(
+        out["status"] = capo_continuum.types.collector_status._deserialize_json(
             data["status"]
         )
     else:
@@ -101,5 +103,5 @@ def deserialize_json(data: dict) -> GetCollectorOutput:
     if data.get("tags") is not None:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_continuum.types.tag_map._deserialize_json(data["tags"])
     return out

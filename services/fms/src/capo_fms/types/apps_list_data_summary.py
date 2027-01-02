@@ -23,7 +23,7 @@ class AppsListDataSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppsListDataSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AppsListDataSummary:
     out: AppsListDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("ListArn") is not None:
         out["list_arn"] = data["ListArn"]
@@ -34,14 +34,14 @@ def deserialize_aws_json_1_1(data: dict) -> AppsListDataSummary:
     if data.get("AppsList") is not None:
         import capo_fms.types.apps_list
 
-        out["apps_list"] = capo_fms.types.apps_list.deserialize_aws_json_1_1(
+        out["apps_list"] = capo_fms.types.apps_list._deserialize_aws_json_1_1(
             data["AppsList"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AppsListDataSummary:
+def _deserialize_cbor(data: dict) -> AppsListDataSummary:
     out: AppsListDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("ListArn") is not None:
         out["list_arn"] = data["ListArn"]
@@ -52,5 +52,5 @@ def deserialize_cbor(data: dict) -> AppsListDataSummary:
     if data.get("AppsList") is not None:
         import capo_fms.types.apps_list
 
-        out["apps_list"] = capo_fms.types.apps_list.deserialize_cbor(data["AppsList"])
+        out["apps_list"] = capo_fms.types.apps_list._deserialize_cbor(data["AppsList"])
     return out

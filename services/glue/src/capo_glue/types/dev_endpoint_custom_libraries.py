@@ -18,7 +18,7 @@ class DevEndpointCustomLibraries(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DevEndpointCustomLibraries) -> dict:
+def _serialize_aws_json_1_1(value: DevEndpointCustomLibraries) -> dict:
     out: dict = {}
     if "extra_python_libs_s3_path" in value:
         out["ExtraPythonLibsS3Path"] = value["extra_python_libs_s3_path"]

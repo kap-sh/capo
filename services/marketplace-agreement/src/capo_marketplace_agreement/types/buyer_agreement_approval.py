@@ -62,13 +62,13 @@ class BuyerAgreementApproval(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
+def _deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
     out: BuyerAgreementApproval = {}  # type: ignore[typeddict-item]
     if data.get("approvalType") is not None:
         import capo_marketplace_agreement.types.agreement_approval_type
 
         out["approval_type"] = (
-            capo_marketplace_agreement.types.agreement_approval_type.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_type._deserialize_aws_json_1_0(
                 data["approvalType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_approval_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_requester
 
         out["requester"] = (
-            capo_marketplace_agreement.types.agreement_approval_requester.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_requester._deserialize_aws_json_1_0(
                 data["requester"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.timestamp
 
         out["created_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.timestamp
 
         out["updated_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.timestamp
 
         out["started_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["startedAt"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.timestamp
 
         out["expires_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["expiresAt"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.timestamp
 
         out["approval_needed_by"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["approvalNeededBy"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.buyer_agreement_approval_levels
 
         out["levels"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_levels.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_levels._deserialize_aws_json_1_0(
                 data["levels"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan_input
 
         out["plan_input"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_input.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan_input._deserialize_aws_json_1_0(
                 data["planInput"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_proposer
 
         out["proposer"] = (
-            capo_marketplace_agreement.types.agreement_approval_proposer.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_proposer._deserialize_aws_json_1_0(
                 data["proposer"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_proposal_summary
 
         out["proposal_summary"] = (
-            capo_marketplace_agreement.types.agreement_approval_proposal_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_proposal_summary._deserialize_aws_json_1_0(
                 data["proposalSummary"]
             )
         )
@@ -214,13 +214,13 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApproval:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
+def _deserialize_cbor(data: dict) -> BuyerAgreementApproval:
     out: BuyerAgreementApproval = {}  # type: ignore[typeddict-item]
     if data.get("approvalType") is not None:
         import capo_marketplace_agreement.types.agreement_approval_type
 
         out["approval_type"] = (
-            capo_marketplace_agreement.types.agreement_approval_type.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_type._deserialize_cbor(
                 data["approvalType"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_approval_status.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -262,7 +262,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_requester
 
         out["requester"] = (
-            capo_marketplace_agreement.types.agreement_approval_requester.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_requester._deserialize_cbor(
                 data["requester"]
             )
         )
@@ -271,8 +271,10 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["created_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -281,8 +283,10 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
     if data.get("updatedAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["updated_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime
@@ -291,20 +295,24 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
     if data.get("startedAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["started_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["startedAt"]
+        out["started_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["startedAt"]
+            )
         )
     if data.get("expiresAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["expires_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["expiresAt"]
+        out["expires_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["expiresAt"]
+            )
         )
     if data.get("approvalNeededBy") is not None:
         import capo_marketplace_agreement.types.timestamp
 
         out["approval_needed_by"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["approvalNeededBy"]
             )
         )
@@ -318,7 +326,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.buyer_agreement_approval_levels
 
         out["levels"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_levels.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_levels._deserialize_cbor(
                 data["levels"]
             )
         )
@@ -328,7 +336,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan_input
 
         out["plan_input"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_input.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan_input._deserialize_cbor(
                 data["planInput"]
             )
         )
@@ -338,7 +346,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_proposer
 
         out["proposer"] = (
-            capo_marketplace_agreement.types.agreement_approval_proposer.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_proposer._deserialize_cbor(
                 data["proposer"]
             )
         )
@@ -348,7 +356,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
         import capo_marketplace_agreement.types.agreement_approval_proposal_summary
 
         out["proposal_summary"] = (
-            capo_marketplace_agreement.types.agreement_approval_proposal_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_proposal_summary._deserialize_cbor(
                 data["proposalSummary"]
             )
         )
@@ -357,13 +365,13 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApproval:
     return out
 
 
-def redact_sensitive(value: BuyerAgreementApproval) -> dict[str, Any]:
+def _redact_sensitive(value: BuyerAgreementApproval) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "levels" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval_levels
 
         out["levels"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_levels.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_agreement_approval_levels._redact_sensitive(
                 value["levels"]
             )
         )
@@ -371,7 +379,7 @@ def redact_sensitive(value: BuyerAgreementApproval) -> dict[str, Any]:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan_input
 
         out["plan_input"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_input.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan_input._redact_sensitive(
                 value["plan_input"]
             )
         )

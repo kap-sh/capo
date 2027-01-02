@@ -14,7 +14,7 @@ class DeleteResourceMetricsConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteResourceMetricsConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteResourceMetricsConfigurationInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: DeleteResourceMetricsConfigurationInput) -> di
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteResourceMetricsConfigurationInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -33,7 +33,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteResourceMetricsConfigurationInput) -> dict:
+def _serialize_cbor(value: DeleteResourceMetricsConfigurationInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]

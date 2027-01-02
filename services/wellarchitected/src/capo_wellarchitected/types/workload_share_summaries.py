@@ -11,7 +11,7 @@ WorkloadShareSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkloadShareSummaries:
+def _deserialize_json(data: list) -> WorkloadShareSummaries:
     import capo_wellarchitected.types.workload_share_summary
 
     out: WorkloadShareSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> WorkloadShareSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.workload_share_summary.deserialize_json(item)
+            capo_wellarchitected.types.workload_share_summary._deserialize_json(item)
         )
     return out

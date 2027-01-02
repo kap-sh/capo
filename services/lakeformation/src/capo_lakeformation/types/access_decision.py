@@ -36,13 +36,13 @@ class AccessDecision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessDecision:
+def _deserialize_json(data: dict) -> AccessDecision:
     out: AccessDecision = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:
         import capo_lakeformation.types.data_lake_principal
 
         out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
+            capo_lakeformation.types.data_lake_principal._deserialize_json(
                 data["Principal"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AccessDecision:
         import capo_lakeformation.types.permission_list
 
         out["authorized_actions"] = (
-            capo_lakeformation.types.permission_list.deserialize_json(
+            capo_lakeformation.types.permission_list._deserialize_json(
                 data["AuthorizedActions"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AccessDecision:
         import capo_lakeformation.types.select_action_details
 
         out["select_action_details"] = (
-            capo_lakeformation.types.select_action_details.deserialize_json(
+            capo_lakeformation.types.select_action_details._deserialize_json(
                 data["SelectActionDetails"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AccessDecision:
         import capo_lakeformation.types.access_contribution_list
 
         out["contributing_grants"] = (
-            capo_lakeformation.types.access_contribution_list.deserialize_json(
+            capo_lakeformation.types.access_contribution_list._deserialize_json(
                 data["ContributingGrants"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AccessDecision:
         import capo_lakeformation.types.rls_contribution_list
 
         out["contributing_rls_policies"] = (
-            capo_lakeformation.types.rls_contribution_list.deserialize_json(
+            capo_lakeformation.types.rls_contribution_list._deserialize_json(
                 data["ContributingRLSPolicies"]
             )
         )

@@ -11,10 +11,10 @@ Entries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Entries) -> list:
+def _serialize_json(value: Entries) -> list:
     import capo_iottwinmaker.types.property_value_entry
 
     out: list = []
     for item in value:
-        out.append(capo_iottwinmaker.types.property_value_entry.serialize_json(item))
+        out.append(capo_iottwinmaker.types.property_value_entry._serialize_json(item))
     return out

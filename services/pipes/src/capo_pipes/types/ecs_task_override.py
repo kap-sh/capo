@@ -36,13 +36,13 @@ class EcsTaskOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsTaskOverride) -> dict:
+def _serialize_json(value: EcsTaskOverride) -> dict:
     out: dict = {}
     if "container_overrides" in value:
         import capo_pipes.types.ecs_container_override_list
 
         out["ContainerOverrides"] = (
-            capo_pipes.types.ecs_container_override_list.serialize_json(
+            capo_pipes.types.ecs_container_override_list._serialize_json(
                 value["container_overrides"]
             )
         )
@@ -51,8 +51,10 @@ def serialize_json(value: EcsTaskOverride) -> dict:
     if "ephemeral_storage" in value:
         import capo_pipes.types.ecs_ephemeral_storage
 
-        out["EphemeralStorage"] = capo_pipes.types.ecs_ephemeral_storage.serialize_json(
-            value["ephemeral_storage"]
+        out["EphemeralStorage"] = (
+            capo_pipes.types.ecs_ephemeral_storage._serialize_json(
+                value["ephemeral_storage"]
+            )
         )
     if "execution_role_arn" in value:
         out["ExecutionRoleArn"] = value["execution_role_arn"]
@@ -60,7 +62,7 @@ def serialize_json(value: EcsTaskOverride) -> dict:
         import capo_pipes.types.ecs_inference_accelerator_override_list
 
         out["InferenceAcceleratorOverrides"] = (
-            capo_pipes.types.ecs_inference_accelerator_override_list.serialize_json(
+            capo_pipes.types.ecs_inference_accelerator_override_list._serialize_json(
                 value["inference_accelerator_overrides"]
             )
         )
@@ -71,13 +73,13 @@ def serialize_json(value: EcsTaskOverride) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EcsTaskOverride:
+def _deserialize_json(data: dict) -> EcsTaskOverride:
     out: EcsTaskOverride = {}  # type: ignore[typeddict-item]
     if data.get("ContainerOverrides") is not None:
         import capo_pipes.types.ecs_container_override_list
 
         out["container_overrides"] = (
-            capo_pipes.types.ecs_container_override_list.deserialize_json(
+            capo_pipes.types.ecs_container_override_list._deserialize_json(
                 data["ContainerOverrides"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> EcsTaskOverride:
         import capo_pipes.types.ecs_ephemeral_storage
 
         out["ephemeral_storage"] = (
-            capo_pipes.types.ecs_ephemeral_storage.deserialize_json(
+            capo_pipes.types.ecs_ephemeral_storage._deserialize_json(
                 data["EphemeralStorage"]
             )
         )
@@ -97,7 +99,7 @@ def deserialize_json(data: dict) -> EcsTaskOverride:
         import capo_pipes.types.ecs_inference_accelerator_override_list
 
         out["inference_accelerator_overrides"] = (
-            capo_pipes.types.ecs_inference_accelerator_override_list.deserialize_json(
+            capo_pipes.types.ecs_inference_accelerator_override_list._deserialize_json(
                 data["InferenceAcceleratorOverrides"]
             )
         )

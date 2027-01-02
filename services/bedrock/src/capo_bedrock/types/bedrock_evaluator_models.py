@@ -11,21 +11,21 @@ BedrockEvaluatorModels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockEvaluatorModels) -> list:
+def _serialize_json(value: BedrockEvaluatorModels) -> list:
     import capo_bedrock.types.bedrock_evaluator_model
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.bedrock_evaluator_model.serialize_json(item))
+        out.append(capo_bedrock.types.bedrock_evaluator_model._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> BedrockEvaluatorModels:
+def _deserialize_json(data: list) -> BedrockEvaluatorModels:
     import capo_bedrock.types.bedrock_evaluator_model
 
     out: BedrockEvaluatorModels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.bedrock_evaluator_model.deserialize_json(item))
+        out.append(capo_bedrock.types.bedrock_evaluator_model._deserialize_json(item))
     return out

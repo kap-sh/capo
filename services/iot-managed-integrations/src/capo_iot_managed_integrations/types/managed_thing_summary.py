@@ -89,7 +89,7 @@ class ManagedThingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedThingSummary:
+def _deserialize_json(data: dict) -> ManagedThingSummary:
     out: ManagedThingSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -121,14 +121,14 @@ def deserialize_json(data: dict) -> ManagedThingSummary:
         import capo_iot_managed_integrations.types.provisioning_status
 
         out["provisioning_status"] = (
-            capo_iot_managed_integrations.types.provisioning_status.deserialize_json(
+            capo_iot_managed_integrations.types.provisioning_status._deserialize_json(
                 data["ProvisioningStatus"]
             )
         )
     if data.get("Role") is not None:
         import capo_iot_managed_integrations.types.role
 
-        out["role"] = capo_iot_managed_integrations.types.role.deserialize_json(
+        out["role"] = capo_iot_managed_integrations.types.role._deserialize_json(
             data["Role"]
         )
     if data.get("SerialNumber") is not None:
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> ManagedThingSummary:
         import capo_iot_managed_integrations.types.created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> ManagedThingSummary:
         import capo_iot_managed_integrations.types.created_at
 
         out["updated_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -153,14 +153,14 @@ def deserialize_json(data: dict) -> ManagedThingSummary:
         import capo_iot_managed_integrations.types.setup_at
 
         out["activated_at"] = (
-            capo_iot_managed_integrations.types.setup_at.deserialize_json(
+            capo_iot_managed_integrations.types.setup_at._deserialize_json(
                 data["ActivatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ManagedThingSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedThingSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "brand" in value:
         out["brand"] = "*** Sensitive Data Redacted ***"

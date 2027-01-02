@@ -43,14 +43,14 @@ class ListMemoriesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMemoriesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListMemoriesInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.strategy_selector_list
 
         out["memoryStrategies"] = (
-            capo_opensearchmemory.types.strategy_selector_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.strategy_selector_list._serialize_aws_json_1_0(
                 value["memory_strategies"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: ListMemoriesInput) -> dict:
         import capo_opensearchmemory.types.actor_id_list
 
         out["actorIds"] = (
-            capo_opensearchmemory.types.actor_id_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.actor_id_list._serialize_aws_json_1_0(
                 value["actor_ids"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: ListMemoriesInput) -> dict:
         import capo_opensearchmemory.types.session_id_list
 
         out["sessionIds"] = (
-            capo_opensearchmemory.types.session_id_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.session_id_list._serialize_aws_json_1_0(
                 value["session_ids"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: ListMemoriesInput) -> dict:
         import capo_opensearchmemory.types.memory_sort_field
 
         out["sortBy"] = (
-            capo_opensearchmemory.types.memory_sort_field.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_sort_field._serialize_aws_json_1_0(
                 value["sort_by"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: ListMemoriesInput) -> dict:
         import capo_opensearchmemory.types.sort_order
 
         out["sortOrder"] = (
-            capo_opensearchmemory.types.sort_order.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.sort_order._serialize_aws_json_1_0(
                 value["sort_order"]
             )
         )

@@ -11,7 +11,7 @@ SyncBlockerContextList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
+def _deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
     import capo_codeconnections.types.sync_blocker_context
 
     out: SyncBlockerContextList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.sync_blocker_context.deserialize_aws_json_1_0(
+            capo_codeconnections.types.sync_blocker_context._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SyncBlockerContextList:
+def _deserialize_cbor(data: list) -> SyncBlockerContextList:
     import capo_codeconnections.types.sync_blocker_context
 
     out: SyncBlockerContextList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> SyncBlockerContextList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.sync_blocker_context.deserialize_cbor(item)
+            capo_codeconnections.types.sync_blocker_context._deserialize_cbor(item)
         )
     return out

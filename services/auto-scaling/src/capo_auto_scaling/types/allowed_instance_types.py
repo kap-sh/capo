@@ -13,7 +13,7 @@ AllowedInstanceTypes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AllowedInstanceTypes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -23,14 +23,14 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> AllowedInstanceTypes:
+def _deserialize_query(el: Element) -> AllowedInstanceTypes:
     out: AllowedInstanceTypes = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: AllowedInstanceTypes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -40,7 +40,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AllowedInstanceTypes:
+def _deserialize_query_flat(parent: Element, tag: str) -> AllowedInstanceTypes:
     out: AllowedInstanceTypes = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

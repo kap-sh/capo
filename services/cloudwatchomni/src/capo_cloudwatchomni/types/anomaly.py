@@ -61,7 +61,7 @@ class Anomaly(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Anomaly:
+def _deserialize_cbor(data: dict) -> Anomaly:
     out: Anomaly = {}  # type: ignore[typeddict-item]
     if data.get("anomalyId") is not None:
         out["anomaly_id"] = data["anomalyId"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> Anomaly:
         import capo_cloudwatchomni.types.anomaly_signal_type
 
         out["signal_type"] = (
-            capo_cloudwatchomni.types.anomaly_signal_type.deserialize_cbor(
+            capo_cloudwatchomni.types.anomaly_signal_type._deserialize_cbor(
                 data["signalType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> Anomaly:
     if data.get("severity") is not None:
         import capo_cloudwatchomni.types.severity
 
-        out["severity"] = capo_cloudwatchomni.types.severity.deserialize_cbor(
+        out["severity"] = capo_cloudwatchomni.types.severity._deserialize_cbor(
             data["severity"]
         )
     if data.get("description") is not None:
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> Anomaly:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["last_seen_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["lastSeenAt"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_cbor(data: dict) -> Anomaly:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["first_seen_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["firstSeenAt"]
             )
         )
     if data.get("details") is not None:
         import capo_cloudwatchomni.types.anomaly_details
 
-        out["details"] = capo_cloudwatchomni.types.anomaly_details.deserialize_cbor(
+        out["details"] = capo_cloudwatchomni.types.anomaly_details._deserialize_cbor(
             data["details"]
         )
     if data.get("title") is not None:
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> Anomaly:
     if data.get("nodeType") is not None:
         import capo_cloudwatchomni.types.node_type
 
-        out["node_type"] = capo_cloudwatchomni.types.node_type.deserialize_cbor(
+        out["node_type"] = capo_cloudwatchomni.types.node_type._deserialize_cbor(
             data["nodeType"]
         )
     if data.get("cloudProvider") is not None:
@@ -139,14 +139,14 @@ def deserialize_cbor(data: dict) -> Anomaly:
         import capo_cloudwatchomni.types.evidence_list
 
         out["evidence_samples"] = (
-            capo_cloudwatchomni.types.evidence_list.deserialize_cbor(
+            capo_cloudwatchomni.types.evidence_list._deserialize_cbor(
                 data["evidenceSamples"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Anomaly) -> dict[str, Any]:
+def _redact_sensitive(value: Anomaly) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -158,7 +158,7 @@ def redact_sensitive(value: Anomaly) -> dict[str, Any]:
         import capo_cloudwatchomni.types.evidence_list
 
         out["evidence_samples"] = (
-            capo_cloudwatchomni.types.evidence_list.redact_sensitive(
+            capo_cloudwatchomni.types.evidence_list._redact_sensitive(
                 value["evidence_samples"]
             )
         )

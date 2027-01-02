@@ -16,7 +16,7 @@ class ServiceConnectServiceResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectServiceResource:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectServiceResource:
     out: ServiceConnectServiceResource = {}  # type: ignore[typeddict-item]
     if data.get("discoveryName") is not None:
         out["discovery_name"] = data["discoveryName"]

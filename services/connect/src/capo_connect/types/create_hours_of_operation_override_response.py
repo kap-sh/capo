@@ -16,7 +16,7 @@ class CreateHoursOfOperationOverrideResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateHoursOfOperationOverrideResponse:
+def _deserialize_json(data: dict) -> CreateHoursOfOperationOverrideResponse:
     out: CreateHoursOfOperationOverrideResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationOverrideId") is not None:
         out["hours_of_operation_override_id"] = data["HoursOfOperationOverrideId"]

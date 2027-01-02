@@ -11,7 +11,7 @@ IntegrationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntegrationSummaries:
+def _deserialize_json(data: list) -> IntegrationSummaries:
     import capo_inspector2.types.code_security_integration_summary
 
     out: IntegrationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IntegrationSummaries:
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.code_security_integration_summary.deserialize_json(
+            capo_inspector2.types.code_security_integration_summary._deserialize_json(
                 item
             )
         )

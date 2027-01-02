@@ -24,5 +24,5 @@ SavingsPlanRateUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SavingsPlanRateUnit:
+def _deserialize_json(data: str) -> SavingsPlanRateUnit:
     return cast(SavingsPlanRateUnit, data)

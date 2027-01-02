@@ -19,5 +19,5 @@ RouteLegAdditionalFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteLegAdditionalFeature) -> str:
+def _serialize_json(value: RouteLegAdditionalFeature) -> str:
     return value

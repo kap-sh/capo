@@ -17,26 +17,26 @@ class PutAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAdminAccountRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAdminAccountRequest) -> dict:
     out: dict = {}
     out["AdminAccount"] = value["admin_account"]
     if "admin_scope" in value:
         import capo_fms.types.admin_scope
 
-        out["AdminScope"] = capo_fms.types.admin_scope.serialize_aws_json_1_1(
+        out["AdminScope"] = capo_fms.types.admin_scope._serialize_aws_json_1_1(
             value["admin_scope"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutAdminAccountRequest) -> dict:
+def _serialize_cbor(value: PutAdminAccountRequest) -> dict:
     out: dict = {}
     out["AdminAccount"] = value["admin_account"]
     if "admin_scope" in value:
         import capo_fms.types.admin_scope
 
-        out["AdminScope"] = capo_fms.types.admin_scope.serialize_cbor(
+        out["AdminScope"] = capo_fms.types.admin_scope._serialize_cbor(
             value["admin_scope"]
         )
     return out

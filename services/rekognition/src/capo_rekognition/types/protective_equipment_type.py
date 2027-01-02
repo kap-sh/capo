@@ -10,9 +10,9 @@ ProtectiveEquipmentType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectiveEquipmentType) -> str:
+def _serialize_aws_json_1_1(value: ProtectiveEquipmentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProtectiveEquipmentType:
+def _deserialize_aws_json_1_1(data: str) -> ProtectiveEquipmentType:
     return cast(ProtectiveEquipmentType, data)

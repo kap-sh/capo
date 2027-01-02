@@ -11,7 +11,7 @@ CoreNetworkSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkSummaryList:
+def _deserialize_json(data: list) -> CoreNetworkSummaryList:
     import capo_networkmanager.types.core_network_summary
 
     out: CoreNetworkSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CoreNetworkSummaryList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.core_network_summary.deserialize_json(item)
+            capo_networkmanager.types.core_network_summary._deserialize_json(item)
         )
     return out

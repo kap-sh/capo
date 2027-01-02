@@ -25,13 +25,13 @@ class AssetOwnershipTransfer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetOwnershipTransfer:
+def _deserialize_json(data: dict) -> AssetOwnershipTransfer:
     out: AssetOwnershipTransfer = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_datazone.types.asset_ownership_transfer_status
 
         out["status"] = (
-            capo_datazone.types.asset_ownership_transfer_status.deserialize_json(
+            capo_datazone.types.asset_ownership_transfer_status._deserialize_json(
                 data["status"]
             )
         )
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> AssetOwnershipTransfer:
     if data.get("startedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["started_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["updated_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

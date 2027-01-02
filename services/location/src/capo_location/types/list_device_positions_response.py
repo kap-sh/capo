@@ -17,13 +17,13 @@ class ListDevicePositionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevicePositionsResponse:
+def _deserialize_json(data: dict) -> ListDevicePositionsResponse:
     out: ListDevicePositionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entries") is not None:
         import capo_location.types.list_device_positions_response_entry_list
 
         out["entries"] = (
-            capo_location.types.list_device_positions_response_entry_list.deserialize_json(
+            capo_location.types.list_device_positions_response_entry_list._deserialize_json(
                 data["Entries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListDevicePositionsResponse:
     return out
 
 
-def redact_sensitive(value: ListDevicePositionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDevicePositionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_location.types.list_device_positions_response_entry_list
 
         out["entries"] = (
-            capo_location.types.list_device_positions_response_entry_list.redact_sensitive(
+            capo_location.types.list_device_positions_response_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

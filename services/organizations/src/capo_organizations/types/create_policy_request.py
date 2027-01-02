@@ -26,20 +26,20 @@ class CreatePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePolicyRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     out["Description"] = value["description"]
     out["Name"] = value["name"]
     import capo_organizations.types.policy_type
 
-    out["Type"] = capo_organizations.types.policy_type.serialize_aws_json_1_1(
+    out["Type"] = capo_organizations.types.policy_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "tags" in value:
         import capo_organizations.types.tags
 
-        out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_organizations.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

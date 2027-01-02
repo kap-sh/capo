@@ -11,7 +11,7 @@ ServiceRevisionLoadBalancers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceRevisionLoadBalancers:
+def _deserialize_aws_json_1_1(data: list) -> ServiceRevisionLoadBalancers:
     import capo_ecs.types.service_revision_load_balancer
 
     out: ServiceRevisionLoadBalancers = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> ServiceRevisionLoadBalancers:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_revision_load_balancer.deserialize_aws_json_1_1(item)
+            capo_ecs.types.service_revision_load_balancer._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

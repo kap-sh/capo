@@ -19,13 +19,13 @@ class ListAvailableManagementCidrRangesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAvailableManagementCidrRangesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAvailableManagementCidrRangesResult:
     out: ListAvailableManagementCidrRangesResult = {}  # type: ignore[typeddict-item]
     if data.get("ManagementCidrRanges") is not None:
         import capo_workspaces.types.dedicated_tenancy_cidr_range_list
 
         out["management_cidr_ranges"] = (
-            capo_workspaces.types.dedicated_tenancy_cidr_range_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.dedicated_tenancy_cidr_range_list._deserialize_aws_json_1_1(
                 data["ManagementCidrRanges"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAvailableManagementCidrRangesRes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAvailableManagementCidrRangesResult:
+def _deserialize_cbor(data: dict) -> ListAvailableManagementCidrRangesResult:
     out: ListAvailableManagementCidrRangesResult = {}  # type: ignore[typeddict-item]
     if data.get("ManagementCidrRanges") is not None:
         import capo_workspaces.types.dedicated_tenancy_cidr_range_list
 
         out["management_cidr_ranges"] = (
-            capo_workspaces.types.dedicated_tenancy_cidr_range_list.deserialize_cbor(
+            capo_workspaces.types.dedicated_tenancy_cidr_range_list._deserialize_cbor(
                 data["ManagementCidrRanges"]
             )
         )

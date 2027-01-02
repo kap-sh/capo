@@ -38,7 +38,7 @@ class NetworkMigrationDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationDefinitionSummary:
+def _deserialize_json(data: dict) -> NetworkMigrationDefinitionSummary:
     out: NetworkMigrationDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("networkMigrationDefinitionID") is not None:
         out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
@@ -51,11 +51,11 @@ def deserialize_json(data: dict) -> NetworkMigrationDefinitionSummary:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     if data.get("scopeTags") is not None:
         import capo_mgn.types.scope_tags_map
 
-        out["scope_tags"] = capo_mgn.types.scope_tags_map.deserialize_json(
+        out["scope_tags"] = capo_mgn.types.scope_tags_map._deserialize_json(
             data["scopeTags"]
         )
     if data.get("definitionType") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> NetworkMigrationDefinitionSummary:
     return out
 
 
-def redact_sensitive(value: NetworkMigrationDefinitionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: NetworkMigrationDefinitionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

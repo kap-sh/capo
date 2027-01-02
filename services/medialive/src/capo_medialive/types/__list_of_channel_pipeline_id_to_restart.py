@@ -11,12 +11,12 @@ __listOfChannelPipelineIdToRestart: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfChannelPipelineIdToRestart) -> list:
+def _serialize_json(value: __listOfChannelPipelineIdToRestart) -> list:
     import capo_medialive.types.channel_pipeline_id_to_restart
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.channel_pipeline_id_to_restart.serialize_json(item)
+            capo_medialive.types.channel_pipeline_id_to_restart._serialize_json(item)
         )
     return out

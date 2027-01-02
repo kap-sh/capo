@@ -11,7 +11,7 @@ ListOfRelationships: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfRelationships:
+def _deserialize_aws_json_1_1(data: list) -> ListOfRelationships:
     import capo_comprehend.types.relationships_list_item
 
     out: ListOfRelationships = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> ListOfRelationships:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.relationships_list_item.deserialize_aws_json_1_1(item)
+            capo_comprehend.types.relationships_list_item._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfRelationships:
+def _deserialize_cbor(data: list) -> ListOfRelationships:
     import capo_comprehend.types.relationships_list_item
 
     out: ListOfRelationships = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.relationships_list_item.deserialize_cbor(item))
+        out.append(
+            capo_comprehend.types.relationships_list_item._deserialize_cbor(item)
+        )
     return out

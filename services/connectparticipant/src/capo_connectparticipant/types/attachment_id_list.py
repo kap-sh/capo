@@ -11,5 +11,5 @@ AttachmentIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentIdList) -> list:
+def _serialize_json(value: AttachmentIdList) -> list:
     return list(value)

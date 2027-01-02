@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CustomVerificationEmailInvalidContent":
-            raise capo_ses.errors.custom_verification_email_invalid_content_exception.CustomVerificationEmailInvalidContentException.from_query(
+            raise capo_ses.errors.custom_verification_email_invalid_content_exception.CustomVerificationEmailInvalidContentException._from_query(
                 error_el, message, response=response
             )
         case "CustomVerificationEmailTemplateDoesNotExist":
-            raise capo_ses.errors.custom_verification_email_template_does_not_exist_exception.CustomVerificationEmailTemplateDoesNotExistException.from_query(
+            raise capo_ses.errors.custom_verification_email_template_does_not_exist_exception.CustomVerificationEmailTemplateDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "FromEmailAddressNotVerified":
-            raise capo_ses.errors.from_email_address_not_verified_exception.FromEmailAddressNotVerifiedException.from_query(
+            raise capo_ses.errors.from_email_address_not_verified_exception.FromEmailAddressNotVerifiedException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UpdateCustomVerificationEmailTemplate"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.update_custom_verification_email_template_request.serialize_query(
+    capo_ses.types.update_custom_verification_email_template_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

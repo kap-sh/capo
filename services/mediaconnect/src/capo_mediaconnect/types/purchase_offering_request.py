@@ -13,7 +13,7 @@ class PurchaseOfferingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOfferingRequest) -> dict:
+def _serialize_json(value: PurchaseOfferingRequest) -> dict:
     out: dict = {}
     if "reservation_name" in value:
         out["reservationName"] = value["reservation_name"]

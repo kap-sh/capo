@@ -17,28 +17,28 @@ class DescribeSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsResponse:
     out: DescribeSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Snapshots") is not None:
         import capo_memorydb.types.snapshot_list
 
-        out["snapshots"] = capo_memorydb.types.snapshot_list.deserialize_aws_json_1_1(
+        out["snapshots"] = capo_memorydb.types.snapshot_list._deserialize_aws_json_1_1(
             data["Snapshots"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSnapshotsResponse:
+def _deserialize_cbor(data: dict) -> DescribeSnapshotsResponse:
     out: DescribeSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Snapshots") is not None:
         import capo_memorydb.types.snapshot_list
 
-        out["snapshots"] = capo_memorydb.types.snapshot_list.deserialize_cbor(
+        out["snapshots"] = capo_memorydb.types.snapshot_list._deserialize_cbor(
             data["Snapshots"]
         )
     return out

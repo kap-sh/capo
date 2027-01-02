@@ -17,7 +17,7 @@ class ListCapabilitiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCapabilitiesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListCapabilitiesOutput:
     out: ListCapabilitiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListCapabilitiesOutput:
         import capo_coda.types.capability_summary_list
 
         out["capabilities"] = (
-            capo_coda.types.capability_summary_list.deserialize_aws_json_1_0(
+            capo_coda.types.capability_summary_list._deserialize_aws_json_1_0(
                 data["Capabilities"]
             )
         )

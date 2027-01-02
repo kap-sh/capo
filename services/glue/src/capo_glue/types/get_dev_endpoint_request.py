@@ -14,7 +14,7 @@ class GetDevEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDevEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDevEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     return out

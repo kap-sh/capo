@@ -38,21 +38,21 @@ class CreateSnapmirrorRelationshipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapmirrorRelationshipRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapmirrorRelationshipRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "source" in value:
         import capo_fsx.types.create_snapmirror_source
 
-        out["Source"] = capo_fsx.types.create_snapmirror_source.serialize_aws_json_1_1(
+        out["Source"] = capo_fsx.types.create_snapmirror_source._serialize_aws_json_1_1(
             value["source"]
         )
     if "destination" in value:
         import capo_fsx.types.create_snapmirror_destination
 
         out["Destination"] = (
-            capo_fsx.types.create_snapmirror_destination.serialize_aws_json_1_1(
+            capo_fsx.types.create_snapmirror_destination._serialize_aws_json_1_1(
                 value["destination"]
             )
         )
@@ -65,5 +65,5 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorRelationshipRequest) -> dict:
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

@@ -17,14 +17,14 @@ class ListFunctionsByCodeSigningConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFunctionsByCodeSigningConfigResponse:
+def _deserialize_json(data: dict) -> ListFunctionsByCodeSigningConfigResponse:
     out: ListFunctionsByCodeSigningConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
     if data.get("FunctionArns") is not None:
         import capo_lambda.types.function_arn_list
 
-        out["function_arns"] = capo_lambda.types.function_arn_list.deserialize_json(
+        out["function_arns"] = capo_lambda.types.function_arn_list._deserialize_json(
             data["FunctionArns"]
         )
     return out

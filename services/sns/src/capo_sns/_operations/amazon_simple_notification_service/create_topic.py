@@ -44,39 +44,39 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "ConcurrentAccess":
-            raise capo_sns.errors.concurrent_access_exception.ConcurrentAccessException.from_query(
+            raise capo_sns.errors.concurrent_access_exception.ConcurrentAccessException._from_query(
                 error_el, message, response=response
             )
         case "InternalError":
-            raise capo_sns.errors.internal_error_exception.InternalErrorException.from_query(
+            raise capo_sns.errors.internal_error_exception.InternalErrorException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSecurity":
-            raise capo_sns.errors.invalid_security_exception.InvalidSecurityException.from_query(
+            raise capo_sns.errors.invalid_security_exception.InvalidSecurityException._from_query(
                 error_el, message, response=response
             )
         case "StaleTag":
-            raise capo_sns.errors.stale_tag_exception.StaleTagException.from_query(
+            raise capo_sns.errors.stale_tag_exception.StaleTagException._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceeded":
-            raise capo_sns.errors.tag_limit_exceeded_exception.TagLimitExceededException.from_query(
+            raise capo_sns.errors.tag_limit_exceeded_exception.TagLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "TagPolicy":
-            raise capo_sns.errors.tag_policy_exception.TagPolicyException.from_query(
+            raise capo_sns.errors.tag_policy_exception.TagPolicyException._from_query(
                 error_el, message, response=response
             )
         case "TopicLimitExceeded":
-            raise capo_sns.errors.topic_limit_exceeded_exception.TopicLimitExceededException.from_query(
+            raise capo_sns.errors.topic_limit_exceeded_exception.TopicLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateTopicResult")
     out: capo_sns.types.create_topic_response.CreateTopicResponse = (
-        capo_sns.types.create_topic_response.deserialize_query(
+        capo_sns.types.create_topic_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -102,7 +102,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateTopicResult")
     out: capo_sns.types.create_topic_response.CreateTopicResponse = (
-        capo_sns.types.create_topic_response.deserialize_query(
+        capo_sns.types.create_topic_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -155,7 +155,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateTopic"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.create_topic_input.serialize_query(input_, pairs, "")
+    capo_sns.types.create_topic_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

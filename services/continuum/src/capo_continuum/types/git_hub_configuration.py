@@ -26,13 +26,13 @@ class GitHubConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubConfiguration) -> dict:
+def _serialize_json(value: GitHubConfiguration) -> dict:
     out: dict = {}
     if "authorization" in value:
         import capo_continuum.types.git_hub_authorization_configuration
 
         out["authorization"] = (
-            capo_continuum.types.git_hub_authorization_configuration.serialize_json(
+            capo_continuum.types.git_hub_authorization_configuration._serialize_json(
                 value["authorization"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_json(value: GitHubConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: GitHubConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GitHubConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization" in value:
         import capo_continuum.types.git_hub_authorization_configuration
 
         out["authorization"] = (
-            capo_continuum.types.git_hub_authorization_configuration.redact_sensitive(
+            capo_continuum.types.git_hub_authorization_configuration._redact_sensitive(
                 value["authorization"]
             )
         )

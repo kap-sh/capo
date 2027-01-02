@@ -43,7 +43,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_account_limits_output.DescribeAccountLimitsOutput:
     root = fromstring(response.read())
     result = root.find("DescribeAccountLimitsResult")
-    out: capo_elastic_load_balancing_v2.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_elastic_load_balancing_v2.types.describe_account_limits_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_elastic_load_balancing_v2.types.describe_account_limits_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_account_limits_output.DescribeAccountLimitsOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeAccountLimitsResult")
-    out: capo_elastic_load_balancing_v2.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_elastic_load_balancing_v2.types.describe_account_limits_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_elastic_load_balancing_v2.types.describe_account_limits_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -108,7 +108,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeAccountLimits"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.describe_account_limits_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.describe_account_limits_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -41,26 +41,26 @@ class UpdateOriginEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
+def _serialize_json(value: UpdateOriginEndpointRequest) -> dict:
     out: dict = {}
     if "authorization" in value:
         import capo_mediapackage.types.authorization
 
-        out["authorization"] = capo_mediapackage.types.authorization.serialize_json(
+        out["authorization"] = capo_mediapackage.types.authorization._serialize_json(
             value["authorization"]
         )
     if "cmaf_package" in value:
         import capo_mediapackage.types.cmaf_package_create_or_update_parameters
 
         out["cmafPackage"] = (
-            capo_mediapackage.types.cmaf_package_create_or_update_parameters.serialize_json(
+            capo_mediapackage.types.cmaf_package_create_or_update_parameters._serialize_json(
                 value["cmaf_package"]
             )
         )
     if "dash_package" in value:
         import capo_mediapackage.types.dash_package
 
-        out["dashPackage"] = capo_mediapackage.types.dash_package.serialize_json(
+        out["dashPackage"] = capo_mediapackage.types.dash_package._serialize_json(
             value["dash_package"]
         )
     if "description" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
     if "hls_package" in value:
         import capo_mediapackage.types.hls_package
 
-        out["hlsPackage"] = capo_mediapackage.types.hls_package.serialize_json(
+        out["hlsPackage"] = capo_mediapackage.types.hls_package._serialize_json(
             value["hls_package"]
         )
     if "manifest_name" in value:
@@ -76,13 +76,13 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
     if "mss_package" in value:
         import capo_mediapackage.types.mss_package
 
-        out["mssPackage"] = capo_mediapackage.types.mss_package.serialize_json(
+        out["mssPackage"] = capo_mediapackage.types.mss_package._serialize_json(
             value["mss_package"]
         )
     if "origination" in value:
         import capo_mediapackage.types.origination
 
-        out["origination"] = capo_mediapackage.types.origination.serialize_json(
+        out["origination"] = capo_mediapackage.types.origination._serialize_json(
             value["origination"]
         )
     if "startover_window_seconds" in value:
@@ -92,7 +92,7 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
     if "whitelist" in value:
         import capo_mediapackage.types.__list_of__string
 
-        out["whitelist"] = capo_mediapackage.types.__list_of__string.serialize_json(
+        out["whitelist"] = capo_mediapackage.types.__list_of__string._serialize_json(
             value["whitelist"]
         )
     return out

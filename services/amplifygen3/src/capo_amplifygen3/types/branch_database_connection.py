@@ -15,7 +15,7 @@ class BranchDatabaseConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BranchDatabaseConnection:
+def _deserialize_json(data: dict) -> BranchDatabaseConnection:
     out: BranchDatabaseConnection = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

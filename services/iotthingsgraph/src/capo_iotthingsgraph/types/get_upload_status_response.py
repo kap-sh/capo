@@ -34,7 +34,7 @@ class GetUploadStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUploadStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUploadStatusResponse:
     out: GetUploadStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:
         out["upload_id"] = data["uploadId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUploadStatusResponse:
         import capo_iotthingsgraph.types.upload_status
 
         out["upload_status"] = (
-            capo_iotthingsgraph.types.upload_status.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.upload_status._deserialize_aws_json_1_1(
                 data["uploadStatus"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUploadStatusResponse:
         import capo_iotthingsgraph.types.string_list
 
         out["failure_reason"] = (
-            capo_iotthingsgraph.types.string_list.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.string_list._deserialize_aws_json_1_1(
                 data["failureReason"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUploadStatusResponse:
         import capo_iotthingsgraph.types.timestamp
 
         out["created_date"] = (
-            capo_iotthingsgraph.types.timestamp.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.timestamp._deserialize_aws_json_1_1(
                 data["createdDate"]
             )
         )

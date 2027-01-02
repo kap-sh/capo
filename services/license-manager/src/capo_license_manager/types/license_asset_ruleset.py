@@ -22,7 +22,7 @@ class LicenseAssetRuleset(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LicenseAssetRuleset:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseAssetRuleset:
     out: LicenseAssetRuleset = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetRuleset:
         import capo_license_manager.types.license_asset_rule_list
 
         out["rules"] = (
-            capo_license_manager.types.license_asset_rule_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_rule_list._deserialize_aws_json_1_1(
                 data["Rules"]
             )
         )

@@ -14,14 +14,14 @@ class ShardConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShardConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ShardConfigurationRequest) -> dict:
     out: dict = {}
     out["ShardCount"] = value.get("shard_count", 0)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShardConfigurationRequest) -> dict:
+def _serialize_cbor(value: ShardConfigurationRequest) -> dict:
     out: dict = {}
     out["ShardCount"] = value.get("shard_count", 0)
     return out

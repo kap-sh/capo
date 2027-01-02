@@ -24,18 +24,18 @@ class AddOnRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddOnRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddOnRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.add_on_type
 
-    out["addOnType"] = capo_lightsail.types.add_on_type.serialize_aws_json_1_1(
+    out["addOnType"] = capo_lightsail.types.add_on_type._serialize_aws_json_1_1(
         value["add_on_type"]
     )
     if "auto_snapshot_add_on_request" in value:
         import capo_lightsail.types.auto_snapshot_add_on_request
 
         out["autoSnapshotAddOnRequest"] = (
-            capo_lightsail.types.auto_snapshot_add_on_request.serialize_aws_json_1_1(
+            capo_lightsail.types.auto_snapshot_add_on_request._serialize_aws_json_1_1(
                 value["auto_snapshot_add_on_request"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: AddOnRequest) -> dict:
         import capo_lightsail.types.stop_instance_on_idle_request
 
         out["stopInstanceOnIdleRequest"] = (
-            capo_lightsail.types.stop_instance_on_idle_request.serialize_aws_json_1_1(
+            capo_lightsail.types.stop_instance_on_idle_request._serialize_aws_json_1_1(
                 value["stop_instance_on_idle_request"]
             )
         )

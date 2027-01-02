@@ -11,13 +11,13 @@ CreateAssessmentFrameworkControlSets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssessmentFrameworkControlSets) -> list:
+def _serialize_json(value: CreateAssessmentFrameworkControlSets) -> list:
     import capo_auditmanager.types.create_assessment_framework_control_set
 
     out: list = []
     for item in value:
         out.append(
-            capo_auditmanager.types.create_assessment_framework_control_set.serialize_json(
+            capo_auditmanager.types.create_assessment_framework_control_set._serialize_json(
                 item
             )
         )

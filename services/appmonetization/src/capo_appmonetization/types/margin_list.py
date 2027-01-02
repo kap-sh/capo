@@ -11,7 +11,7 @@ MarginList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarginList) -> list:
+def _serialize_json(value: MarginList) -> list:
     return [
         (
             "NaN"

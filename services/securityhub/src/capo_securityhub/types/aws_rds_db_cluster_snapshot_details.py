@@ -70,12 +70,12 @@ class AwsRdsDbClusterSnapshotDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbClusterSnapshotDetails) -> dict:
+def _serialize_json(value: AwsRdsDbClusterSnapshotDetails) -> dict:
     out: dict = {}
     if "availability_zones" in value:
         import capo_securityhub.types.string_list
 
-        out["AvailabilityZones"] = capo_securityhub.types.string_list.serialize_json(
+        out["AvailabilityZones"] = capo_securityhub.types.string_list._serialize_json(
             value["availability_zones"]
         )
     if "snapshot_create_time" in value:
@@ -118,20 +118,22 @@ def serialize_json(value: AwsRdsDbClusterSnapshotDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_cluster_snapshot_db_cluster_snapshot_attributes
 
         out["DbClusterSnapshotAttributes"] = (
-            capo_securityhub.types.aws_rds_db_cluster_snapshot_db_cluster_snapshot_attributes.serialize_json(
+            capo_securityhub.types.aws_rds_db_cluster_snapshot_db_cluster_snapshot_attributes._serialize_json(
                 value["db_cluster_snapshot_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbClusterSnapshotDetails:
+def _deserialize_json(data: dict) -> AwsRdsDbClusterSnapshotDetails:
     out: AwsRdsDbClusterSnapshotDetails = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZones") is not None:
         import capo_securityhub.types.string_list
 
-        out["availability_zones"] = capo_securityhub.types.string_list.deserialize_json(
-            data["AvailabilityZones"]
+        out["availability_zones"] = (
+            capo_securityhub.types.string_list._deserialize_json(
+                data["AvailabilityZones"]
+            )
         )
     if data.get("SnapshotCreateTime") is not None:
         out["snapshot_create_time"] = data["SnapshotCreateTime"]
@@ -173,7 +175,7 @@ def deserialize_json(data: dict) -> AwsRdsDbClusterSnapshotDetails:
         import capo_securityhub.types.aws_rds_db_cluster_snapshot_db_cluster_snapshot_attributes
 
         out["db_cluster_snapshot_attributes"] = (
-            capo_securityhub.types.aws_rds_db_cluster_snapshot_db_cluster_snapshot_attributes.deserialize_json(
+            capo_securityhub.types.aws_rds_db_cluster_snapshot_db_cluster_snapshot_attributes._deserialize_json(
                 data["DbClusterSnapshotAttributes"]
             )
         )

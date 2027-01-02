@@ -19,7 +19,7 @@ ToolDescriptionConfig: TypeAlias = ToolDescriptionConfigTextMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionConfig) -> dict:
+def _serialize_json(value: ToolDescriptionConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolDescriptionConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ToolDescriptionConfig) -> dict:
         raise SerializationError("ToolDescriptionConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolDescriptionConfig:
+def _deserialize_json(data: dict) -> ToolDescriptionConfig:
     if data.get("text") is not None:
         return {"text": data["text"]}
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ToolDescriptionConfig:
         raise DeserializationError("ToolDescriptionConfig: no recognized variant key")
 
 
-def redact_sensitive(value: ToolDescriptionConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ToolDescriptionConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

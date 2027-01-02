@@ -20,13 +20,13 @@ class DescribeReportDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReportDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReportDefinitionsResponse:
     out: DescribeReportDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportDefinitions") is not None:
         import capo_cost_and_usage_report_service.types.report_definition_list
 
         out["report_definitions"] = (
-            capo_cost_and_usage_report_service.types.report_definition_list.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.report_definition_list._deserialize_aws_json_1_1(
                 data["ReportDefinitions"]
             )
         )

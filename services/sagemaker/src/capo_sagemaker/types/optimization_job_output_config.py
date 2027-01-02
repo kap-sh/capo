@@ -22,7 +22,7 @@ class OptimizationJobOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationJobOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationJobOutputConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: OptimizationJobOutputConfig) -> dict:
         import capo_sagemaker.types.optimization_sage_maker_model
 
         out["SageMakerModel"] = (
-            capo_sagemaker.types.optimization_sage_maker_model.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_sage_maker_model._serialize_aws_json_1_1(
                 value["sage_maker_model"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationJobOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationJobOutputConfig:
     out: OptimizationJobOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationJobOutputConfig:
         import capo_sagemaker.types.optimization_sage_maker_model
 
         out["sage_maker_model"] = (
-            capo_sagemaker.types.optimization_sage_maker_model.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_sage_maker_model._deserialize_aws_json_1_1(
                 data["SageMakerModel"]
             )
         )

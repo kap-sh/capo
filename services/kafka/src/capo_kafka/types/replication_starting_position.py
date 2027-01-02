@@ -16,26 +16,26 @@ class ReplicationStartingPosition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationStartingPosition) -> dict:
+def _serialize_json(value: ReplicationStartingPosition) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_kafka.types.replication_starting_position_type
 
         out["type"] = (
-            capo_kafka.types.replication_starting_position_type.serialize_json(
+            capo_kafka.types.replication_starting_position_type._serialize_json(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReplicationStartingPosition:
+def _deserialize_json(data: dict) -> ReplicationStartingPosition:
     out: ReplicationStartingPosition = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_kafka.types.replication_starting_position_type
 
         out["type"] = (
-            capo_kafka.types.replication_starting_position_type.deserialize_json(
+            capo_kafka.types.replication_starting_position_type._deserialize_json(
                 data["type"]
             )
         )

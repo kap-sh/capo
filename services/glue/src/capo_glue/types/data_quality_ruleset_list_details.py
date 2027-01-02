@@ -33,7 +33,7 @@ class DataQualityRulesetListDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataQualityRulesetListDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityRulesetListDetails:
     out: DataQualityRulesetListDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,20 +42,20 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityRulesetListDetails:
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["created_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModifiedOn"]
         )
     if data.get("TargetTable") is not None:
         import capo_glue.types.data_quality_target_table
 
         out["target_table"] = (
-            capo_glue.types.data_quality_target_table.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_target_table._deserialize_aws_json_1_1(
                 data["TargetTable"]
             )
         )

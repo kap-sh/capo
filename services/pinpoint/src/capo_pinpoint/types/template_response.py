@@ -32,7 +32,7 @@ class TemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateResponse:
+def _deserialize_json(data: dict) -> TemplateResponse:
     out: TemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> TemplateResponse:
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     if data.get("TemplateDescription") is not None:
         out["template_description"] = data["TemplateDescription"]
     if data.get("TemplateName") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> TemplateResponse:
     if data.get("TemplateType") is not None:
         import capo_pinpoint.types.template_type
 
-        out["template_type"] = capo_pinpoint.types.template_type.deserialize_json(
+        out["template_type"] = capo_pinpoint.types.template_type._deserialize_json(
             data["TemplateType"]
         )
     if data.get("Version") is not None:

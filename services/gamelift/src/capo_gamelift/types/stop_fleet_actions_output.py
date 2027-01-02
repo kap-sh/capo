@@ -17,7 +17,7 @@ class StopFleetActionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopFleetActionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StopFleetActionsOutput:
     out: StopFleetActionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> StopFleetActionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopFleetActionsOutput:
+def _deserialize_cbor(data: dict) -> StopFleetActionsOutput:
     out: StopFleetActionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]

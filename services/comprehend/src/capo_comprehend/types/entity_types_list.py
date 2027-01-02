@@ -11,18 +11,18 @@ EntityTypesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityTypesList) -> list:
+def _serialize_aws_json_1_1(value: EntityTypesList) -> list:
     import capo_comprehend.types.entity_types_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.entity_types_list_item.serialize_aws_json_1_1(item)
+            capo_comprehend.types.entity_types_list_item._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EntityTypesList:
+def _deserialize_aws_json_1_1(data: list) -> EntityTypesList:
     import capo_comprehend.types.entity_types_list_item
 
     out: EntityTypesList = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_1(data: list) -> EntityTypesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_types_list_item.deserialize_aws_json_1_1(item)
+            capo_comprehend.types.entity_types_list_item._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityTypesList) -> list:
+def _serialize_cbor(value: EntityTypesList) -> list:
     import capo_comprehend.types.entity_types_list_item
 
     out: list = []
     for item in value:
-        out.append(capo_comprehend.types.entity_types_list_item.serialize_cbor(item))
+        out.append(capo_comprehend.types.entity_types_list_item._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> EntityTypesList:
+def _deserialize_cbor(data: list) -> EntityTypesList:
     import capo_comprehend.types.entity_types_list_item
 
     out: EntityTypesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.entity_types_list_item.deserialize_cbor(item))
+        out.append(capo_comprehend.types.entity_types_list_item._deserialize_cbor(item))
     return out

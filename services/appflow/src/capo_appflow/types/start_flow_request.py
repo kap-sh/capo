@@ -17,7 +17,7 @@ class StartFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFlowRequest) -> dict:
+def _serialize_json(value: StartFlowRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     if "client_token" in value:

@@ -24,20 +24,20 @@ class RouteFerryPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteFerryPlace:
+def _deserialize_json(data: dict) -> RouteFerryPlace:
     out: RouteFerryPlace = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("OriginalPosition") is not None:
         import capo_geo_routes.types.position23
 
-        out["original_position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["original_position"] = capo_geo_routes.types.position23._deserialize_json(
             data["OriginalPosition"]
         )
     if data.get("Position") is not None:
         import capo_geo_routes.types.position23
 
-        out["position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["position"] = capo_geo_routes.types.position23._deserialize_json(
             data["Position"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> RouteFerryPlace:
     return out
 
 
-def redact_sensitive(value: RouteFerryPlace) -> dict[str, Any]:
+def _redact_sensitive(value: RouteFerryPlace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

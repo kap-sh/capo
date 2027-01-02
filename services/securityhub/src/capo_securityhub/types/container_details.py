@@ -32,7 +32,7 @@ class ContainerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerDetails) -> dict:
+def _serialize_json(value: ContainerDetails) -> dict:
     out: dict = {}
     if "container_runtime" in value:
         out["ContainerRuntime"] = value["container_runtime"]
@@ -47,7 +47,7 @@ def serialize_json(value: ContainerDetails) -> dict:
     if "volume_mounts" in value:
         import capo_securityhub.types.volume_mount_list
 
-        out["VolumeMounts"] = capo_securityhub.types.volume_mount_list.serialize_json(
+        out["VolumeMounts"] = capo_securityhub.types.volume_mount_list._serialize_json(
             value["volume_mounts"]
         )
     if "privileged" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: ContainerDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContainerDetails:
+def _deserialize_json(data: dict) -> ContainerDetails:
     out: ContainerDetails = {}  # type: ignore[typeddict-item]
     if data.get("ContainerRuntime") is not None:
         out["container_runtime"] = data["ContainerRuntime"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ContainerDetails:
         import capo_securityhub.types.volume_mount_list
 
         out["volume_mounts"] = (
-            capo_securityhub.types.volume_mount_list.deserialize_json(
+            capo_securityhub.types.volume_mount_list._deserialize_json(
                 data["VolumeMounts"]
             )
         )

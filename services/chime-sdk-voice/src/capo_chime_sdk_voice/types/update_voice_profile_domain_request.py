@@ -26,7 +26,7 @@ class UpdateVoiceProfileDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceProfileDomainRequest) -> dict:
+def _serialize_json(value: UpdateVoiceProfileDomainRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

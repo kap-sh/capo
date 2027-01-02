@@ -34,7 +34,7 @@ class AwsEfsAccessPointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEfsAccessPointDetails) -> dict:
+def _serialize_json(value: AwsEfsAccessPointDetails) -> dict:
     out: dict = {}
     if "access_point_id" in value:
         out["AccessPointId"] = value["access_point_id"]
@@ -48,7 +48,7 @@ def serialize_json(value: AwsEfsAccessPointDetails) -> dict:
         import capo_securityhub.types.aws_efs_access_point_posix_user_details
 
         out["PosixUser"] = (
-            capo_securityhub.types.aws_efs_access_point_posix_user_details.serialize_json(
+            capo_securityhub.types.aws_efs_access_point_posix_user_details._serialize_json(
                 value["posix_user"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: AwsEfsAccessPointDetails) -> dict:
         import capo_securityhub.types.aws_efs_access_point_root_directory_details
 
         out["RootDirectory"] = (
-            capo_securityhub.types.aws_efs_access_point_root_directory_details.serialize_json(
+            capo_securityhub.types.aws_efs_access_point_root_directory_details._serialize_json(
                 value["root_directory"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEfsAccessPointDetails:
+def _deserialize_json(data: dict) -> AwsEfsAccessPointDetails:
     out: AwsEfsAccessPointDetails = {}  # type: ignore[typeddict-item]
     if data.get("AccessPointId") is not None:
         out["access_point_id"] = data["AccessPointId"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AwsEfsAccessPointDetails:
         import capo_securityhub.types.aws_efs_access_point_posix_user_details
 
         out["posix_user"] = (
-            capo_securityhub.types.aws_efs_access_point_posix_user_details.deserialize_json(
+            capo_securityhub.types.aws_efs_access_point_posix_user_details._deserialize_json(
                 data["PosixUser"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> AwsEfsAccessPointDetails:
         import capo_securityhub.types.aws_efs_access_point_root_directory_details
 
         out["root_directory"] = (
-            capo_securityhub.types.aws_efs_access_point_root_directory_details.deserialize_json(
+            capo_securityhub.types.aws_efs_access_point_root_directory_details._deserialize_json(
                 data["RootDirectory"]
             )
         )

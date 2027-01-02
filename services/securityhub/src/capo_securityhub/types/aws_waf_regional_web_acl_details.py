@@ -27,7 +27,7 @@ class AwsWafRegionalWebAclDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafRegionalWebAclDetails) -> dict:
+def _serialize_json(value: AwsWafRegionalWebAclDetails) -> dict:
     out: dict = {}
     if "default_action" in value:
         out["DefaultAction"] = value["default_action"]
@@ -39,7 +39,7 @@ def serialize_json(value: AwsWafRegionalWebAclDetails) -> dict:
         import capo_securityhub.types.aws_waf_regional_web_acl_rules_list
 
         out["RulesList"] = (
-            capo_securityhub.types.aws_waf_regional_web_acl_rules_list.serialize_json(
+            capo_securityhub.types.aws_waf_regional_web_acl_rules_list._serialize_json(
                 value["rules_list"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: AwsWafRegionalWebAclDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafRegionalWebAclDetails:
+def _deserialize_json(data: dict) -> AwsWafRegionalWebAclDetails:
     out: AwsWafRegionalWebAclDetails = {}  # type: ignore[typeddict-item]
     if data.get("DefaultAction") is not None:
         out["default_action"] = data["DefaultAction"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AwsWafRegionalWebAclDetails:
         import capo_securityhub.types.aws_waf_regional_web_acl_rules_list
 
         out["rules_list"] = (
-            capo_securityhub.types.aws_waf_regional_web_acl_rules_list.deserialize_json(
+            capo_securityhub.types.aws_waf_regional_web_acl_rules_list._deserialize_json(
                 data["RulesList"]
             )
         )

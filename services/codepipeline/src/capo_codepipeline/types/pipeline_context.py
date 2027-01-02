@@ -28,21 +28,23 @@ class PipelineContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineContext:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineContext:
     out: PipelineContext = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:
         out["pipeline_name"] = data["pipelineName"]
     if data.get("stage") is not None:
         import capo_codepipeline.types.stage_context
 
-        out["stage"] = capo_codepipeline.types.stage_context.deserialize_aws_json_1_1(
+        out["stage"] = capo_codepipeline.types.stage_context._deserialize_aws_json_1_1(
             data["stage"]
         )
     if data.get("action") is not None:
         import capo_codepipeline.types.action_context
 
-        out["action"] = capo_codepipeline.types.action_context.deserialize_aws_json_1_1(
-            data["action"]
+        out["action"] = (
+            capo_codepipeline.types.action_context._deserialize_aws_json_1_1(
+                data["action"]
+            )
         )
     if data.get("pipelineArn") is not None:
         out["pipeline_arn"] = data["pipelineArn"]
@@ -52,20 +54,20 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PipelineContext:
+def _deserialize_cbor(data: dict) -> PipelineContext:
     out: PipelineContext = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:
         out["pipeline_name"] = data["pipelineName"]
     if data.get("stage") is not None:
         import capo_codepipeline.types.stage_context
 
-        out["stage"] = capo_codepipeline.types.stage_context.deserialize_cbor(
+        out["stage"] = capo_codepipeline.types.stage_context._deserialize_cbor(
             data["stage"]
         )
     if data.get("action") is not None:
         import capo_codepipeline.types.action_context
 
-        out["action"] = capo_codepipeline.types.action_context.deserialize_cbor(
+        out["action"] = capo_codepipeline.types.action_context._deserialize_cbor(
             data["action"]
         )
     if data.get("pipelineArn") is not None:

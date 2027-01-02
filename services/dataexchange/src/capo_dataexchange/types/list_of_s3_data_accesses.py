@@ -11,10 +11,10 @@ ListOfS3DataAccesses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfS3DataAccesses) -> list:
+def _serialize_json(value: ListOfS3DataAccesses) -> list:
     import capo_dataexchange.types.s3_data_access_details
 
     out: list = []
     for item in value:
-        out.append(capo_dataexchange.types.s3_data_access_details.serialize_json(item))
+        out.append(capo_dataexchange.types.s3_data_access_details._serialize_json(item))
     return out

@@ -27,12 +27,12 @@ class SampleConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleConfig) -> dict:
+def _serialize_json(value: SampleConfig) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.model_input
 
     out["prompt"] = (
-        capo_sagemakertrainingsessionruntime.types.model_input.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.model_input._serialize_json(
             value["prompt"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: SampleConfig) -> dict:
     import capo_sagemakertrainingsessionruntime.types.sampling_params
 
     out["samplingParams"] = (
-        capo_sagemakertrainingsessionruntime.types.sampling_params.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.sampling_params._serialize_json(
             value["sampling_params"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: SampleConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: SampleConfig) -> dict[str, Any]:
+def _redact_sensitive(value: SampleConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt" in value:
         out["prompt"] = "*** Sensitive Data Redacted ***"

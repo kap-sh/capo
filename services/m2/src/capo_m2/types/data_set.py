@@ -23,21 +23,21 @@ class DataSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSet) -> dict:
+def _serialize_json(value: DataSet) -> dict:
     out: dict = {}
     if "storage_type" in value:
         out["storageType"] = value["storage_type"]
     out["datasetName"] = value["dataset_name"]
     import capo_m2.types.dataset_org_attributes
 
-    out["datasetOrg"] = capo_m2.types.dataset_org_attributes.serialize_json(
+    out["datasetOrg"] = capo_m2.types.dataset_org_attributes._serialize_json(
         value["dataset_org"]
     )
     if "relative_path" in value:
         out["relativePath"] = value["relative_path"]
     import capo_m2.types.record_length
 
-    out["recordLength"] = capo_m2.types.record_length.serialize_json(
+    out["recordLength"] = capo_m2.types.record_length._serialize_json(
         value["record_length"]
     )
     return out

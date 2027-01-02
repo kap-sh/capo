@@ -17,7 +17,7 @@ class CreateIntegrationConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationConnectionRequest) -> dict:
+def _serialize_json(value: CreateIntegrationConnectionRequest) -> dict:
     out: dict = {}
     out["IntegrationArn"] = value["integration_arn"]
     out["EnvironmentArn"] = value["environment_arn"]

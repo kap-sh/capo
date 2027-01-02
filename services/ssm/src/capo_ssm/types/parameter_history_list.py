@@ -11,18 +11,18 @@ ParameterHistoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ParameterHistoryList:
+def _deserialize_aws_json_1_1(data: list) -> ParameterHistoryList:
     import capo_ssm.types.parameter_history
 
     out: ParameterHistoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.parameter_history.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.parameter_history._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: ParameterHistoryList) -> list[Any]:
+def _redact_sensitive(value: ParameterHistoryList) -> list[Any]:
     import capo_ssm.types.parameter_history
 
-    return [capo_ssm.types.parameter_history.redact_sensitive(item) for item in value]
+    return [capo_ssm.types.parameter_history._redact_sensitive(item) for item in value]

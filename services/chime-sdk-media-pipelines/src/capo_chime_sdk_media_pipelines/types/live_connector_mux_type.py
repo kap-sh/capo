@@ -9,9 +9,9 @@ LiveConnectorMuxType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorMuxType) -> str:
+def _serialize_json(value: LiveConnectorMuxType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LiveConnectorMuxType:
+def _deserialize_json(data: str) -> LiveConnectorMuxType:
     return cast(LiveConnectorMuxType, data)

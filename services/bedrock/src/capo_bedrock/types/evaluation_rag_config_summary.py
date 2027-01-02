@@ -21,13 +21,13 @@ class EvaluationRagConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationRagConfigSummary:
+def _deserialize_json(data: dict) -> EvaluationRagConfigSummary:
     out: EvaluationRagConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("bedrockKnowledgeBaseIdentifiers") is not None:
         import capo_bedrock.types.evaluation_bedrock_knowledge_base_identifiers
 
         out["bedrock_knowledge_base_identifiers"] = (
-            capo_bedrock.types.evaluation_bedrock_knowledge_base_identifiers.deserialize_json(
+            capo_bedrock.types.evaluation_bedrock_knowledge_base_identifiers._deserialize_json(
                 data["bedrockKnowledgeBaseIdentifiers"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EvaluationRagConfigSummary:
         import capo_bedrock.types.evaluation_precomputed_rag_source_identifiers
 
         out["precomputed_rag_source_identifiers"] = (
-            capo_bedrock.types.evaluation_precomputed_rag_source_identifiers.deserialize_json(
+            capo_bedrock.types.evaluation_precomputed_rag_source_identifiers._deserialize_json(
                 data["precomputedRagSourceIdentifiers"]
             )
         )

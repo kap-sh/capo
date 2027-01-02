@@ -34,7 +34,7 @@ class UpdatePipelineVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePipelineVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePipelineVersionRequest) -> dict:
     out: dict = {}
     if "pipeline_arn" in value:
         out["PipelineArn"] = value["pipeline_arn"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdatePipelineVersionRequest) -> dict:
         import capo_sagemaker.types.alias_operations
 
         out["PipelineVersionAliasOperations"] = (
-            capo_sagemaker.types.alias_operations.serialize_aws_json_1_1(
+            capo_sagemaker.types.alias_operations._serialize_aws_json_1_1(
                 value["pipeline_version_alias_operations"]
             )
         )

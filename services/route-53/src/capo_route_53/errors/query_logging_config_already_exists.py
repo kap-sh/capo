@@ -17,7 +17,7 @@ class QueryLoggingConfigAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> QueryLoggingConfigAlreadyExists_:
+def _deserialize_xml(el: Element) -> QueryLoggingConfigAlreadyExists_:
     out: QueryLoggingConfigAlreadyExists_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class QueryLoggingConfigAlreadyExists(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "QueryLoggingConfigAlreadyExists":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

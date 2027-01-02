@@ -10,5 +10,5 @@ OperatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperatorType) -> str:
+def _serialize_json(value: OperatorType) -> str:
     return value

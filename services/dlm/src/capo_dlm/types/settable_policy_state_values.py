@@ -9,5 +9,5 @@ SettablePolicyStateValues: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SettablePolicyStateValues) -> str:
+def _serialize_json(value: SettablePolicyStateValues) -> str:
     return value

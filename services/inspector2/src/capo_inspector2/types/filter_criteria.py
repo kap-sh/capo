@@ -283,91 +283,93 @@ class FilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCriteria) -> dict:
+def _serialize_json(value: FilterCriteria) -> dict:
     out: dict = {}
     if "finding_arn" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["findingArn"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["findingArn"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["finding_arn"]
         )
     if "aws_account_id" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["awsAccountId"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["awsAccountId"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["aws_account_id"]
         )
     if "finding_type" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["findingType"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["findingType"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["finding_type"]
         )
     if "severity" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["severity"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["severity"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["severity"]
         )
     if "first_observed_at" in value:
         import capo_inspector2.types.date_filter_list
 
-        out["firstObservedAt"] = capo_inspector2.types.date_filter_list.serialize_json(
+        out["firstObservedAt"] = capo_inspector2.types.date_filter_list._serialize_json(
             value["first_observed_at"]
         )
     if "last_observed_at" in value:
         import capo_inspector2.types.date_filter_list
 
-        out["lastObservedAt"] = capo_inspector2.types.date_filter_list.serialize_json(
+        out["lastObservedAt"] = capo_inspector2.types.date_filter_list._serialize_json(
             value["last_observed_at"]
         )
     if "updated_at" in value:
         import capo_inspector2.types.date_filter_list
 
-        out["updatedAt"] = capo_inspector2.types.date_filter_list.serialize_json(
+        out["updatedAt"] = capo_inspector2.types.date_filter_list._serialize_json(
             value["updated_at"]
         )
     if "finding_status" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["findingStatus"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["findingStatus"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["finding_status"]
         )
     if "title" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["title"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["title"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["title"]
         )
     if "inspector_score" in value:
         import capo_inspector2.types.number_filter_list
 
-        out["inspectorScore"] = capo_inspector2.types.number_filter_list.serialize_json(
-            value["inspector_score"]
+        out["inspectorScore"] = (
+            capo_inspector2.types.number_filter_list._serialize_json(
+                value["inspector_score"]
+            )
         )
     if "resource_type" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceType"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceType"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_type"]
         )
     if "resource_id" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceId"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceId"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_id"]
         )
     if "resource_tags" in value:
         import capo_inspector2.types.map_filter_list
 
-        out["resourceTags"] = capo_inspector2.types.map_filter_list.serialize_json(
+        out["resourceTags"] = capo_inspector2.types.map_filter_list._serialize_json(
             value["resource_tags"]
         )
     if "ec2_instance_image_id" in value:
         import capo_inspector2.types.string_filter_list
 
         out["ec2InstanceImageId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["ec2_instance_image_id"]
             )
         )
@@ -375,7 +377,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["ec2InstanceVpcId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["ec2_instance_vpc_id"]
             )
         )
@@ -383,21 +385,23 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["ec2InstanceSubnetId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["ec2_instance_subnet_id"]
             )
         )
     if "ecr_image_pushed_at" in value:
         import capo_inspector2.types.date_filter_list
 
-        out["ecrImagePushedAt"] = capo_inspector2.types.date_filter_list.serialize_json(
-            value["ecr_image_pushed_at"]
+        out["ecrImagePushedAt"] = (
+            capo_inspector2.types.date_filter_list._serialize_json(
+                value["ecr_image_pushed_at"]
+            )
         )
     if "ecr_image_architecture" in value:
         import capo_inspector2.types.string_filter_list
 
         out["ecrImageArchitecture"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["ecr_image_architecture"]
             )
         )
@@ -405,7 +409,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["ecrImageRegistry"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["ecr_image_registry"]
             )
         )
@@ -413,27 +417,27 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["ecrImageRepositoryName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["ecr_image_repository_name"]
             )
         )
     if "ecr_image_tags" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["ecrImageTags"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["ecrImageTags"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["ecr_image_tags"]
         )
     if "ecr_image_hash" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["ecrImageHash"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["ecrImageHash"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["ecr_image_hash"]
         )
     if "ecr_image_last_in_use_at" in value:
         import capo_inspector2.types.date_filter_list
 
         out["ecrImageLastInUseAt"] = (
-            capo_inspector2.types.date_filter_list.serialize_json(
+            capo_inspector2.types.date_filter_list._serialize_json(
                 value["ecr_image_last_in_use_at"]
             )
         )
@@ -441,41 +445,41 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.number_filter_list
 
         out["ecrImageInUseCount"] = (
-            capo_inspector2.types.number_filter_list.serialize_json(
+            capo_inspector2.types.number_filter_list._serialize_json(
                 value["ecr_image_in_use_count"]
             )
         )
     if "port_range" in value:
         import capo_inspector2.types.port_range_filter_list
 
-        out["portRange"] = capo_inspector2.types.port_range_filter_list.serialize_json(
+        out["portRange"] = capo_inspector2.types.port_range_filter_list._serialize_json(
             value["port_range"]
         )
     if "network_protocol" in value:
         import capo_inspector2.types.string_filter_list
 
         out["networkProtocol"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["network_protocol"]
             )
         )
     if "component_id" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["componentId"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["componentId"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["component_id"]
         )
     if "component_type" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["componentType"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["componentType"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["component_type"]
         )
     if "vulnerability_id" in value:
         import capo_inspector2.types.string_filter_list
 
         out["vulnerabilityId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["vulnerability_id"]
             )
         )
@@ -483,21 +487,23 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["vulnerabilitySource"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["vulnerability_source"]
             )
         )
     if "vendor_severity" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["vendorSeverity"] = capo_inspector2.types.string_filter_list.serialize_json(
-            value["vendor_severity"]
+        out["vendorSeverity"] = (
+            capo_inspector2.types.string_filter_list._serialize_json(
+                value["vendor_severity"]
+            )
         )
     if "vulnerable_packages" in value:
         import capo_inspector2.types.package_filter_list
 
         out["vulnerablePackages"] = (
-            capo_inspector2.types.package_filter_list.serialize_json(
+            capo_inspector2.types.package_filter_list._serialize_json(
                 value["vulnerable_packages"]
             )
         )
@@ -505,21 +511,21 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["relatedVulnerabilities"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["related_vulnerabilities"]
             )
         )
     if "fix_available" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["fixAvailable"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["fixAvailable"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["fix_available"]
         )
     if "lambda_function_name" in value:
         import capo_inspector2.types.string_filter_list
 
         out["lambdaFunctionName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["lambda_function_name"]
             )
         )
@@ -527,7 +533,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["lambdaFunctionLayers"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["lambda_function_layers"]
             )
         )
@@ -535,7 +541,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["lambdaFunctionRuntime"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["lambda_function_runtime"]
             )
         )
@@ -543,7 +549,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.date_filter_list
 
         out["lambdaFunctionLastModifiedAt"] = (
-            capo_inspector2.types.date_filter_list.serialize_json(
+            capo_inspector2.types.date_filter_list._serialize_json(
                 value["lambda_function_last_modified_at"]
             )
         )
@@ -551,7 +557,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["lambdaFunctionExecutionRoleArn"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["lambda_function_execution_role_arn"]
             )
         )
@@ -559,7 +565,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["exploitAvailable"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["exploit_available"]
             )
         )
@@ -567,7 +573,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["codeVulnerabilityDetectorName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["code_vulnerability_detector_name"]
             )
         )
@@ -575,7 +581,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["codeVulnerabilityDetectorTags"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["code_vulnerability_detector_tags"]
             )
         )
@@ -583,21 +589,21 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["codeVulnerabilityFilePath"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["code_vulnerability_file_path"]
             )
         )
     if "epss_score" in value:
         import capo_inspector2.types.number_filter_list
 
-        out["epssScore"] = capo_inspector2.types.number_filter_list.serialize_json(
+        out["epssScore"] = capo_inspector2.types.number_filter_list._serialize_json(
             value["epss_score"]
         )
     if "code_repository_project_name" in value:
         import capo_inspector2.types.string_filter_list
 
         out["codeRepositoryProjectName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["code_repository_project_name"]
             )
         )
@@ -605,21 +611,23 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["codeRepositoryProviderType"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["code_repository_provider_type"]
             )
         )
     if "machine_image_id" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["machineImageId"] = capo_inspector2.types.string_filter_list.serialize_json(
-            value["machine_image_id"]
+        out["machineImageId"] = (
+            capo_inspector2.types.string_filter_list._serialize_json(
+                value["machine_image_id"]
+            )
         )
     if "machine_image_name" in value:
         import capo_inspector2.types.string_filter_list
 
         out["machineImageName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["machine_image_name"]
             )
         )
@@ -627,7 +635,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["machineImageOwnerAccountId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["machine_image_owner_account_id"]
             )
         )
@@ -635,21 +643,21 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["machineImagePlatform"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["machine_image_platform"]
             )
         )
     if "cloud_provider" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudProvider"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["cloudProvider"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["cloud_provider"]
         )
     if "cloud_provider_region" in value:
         import capo_inspector2.types.string_filter_list
 
         out["cloudProviderRegion"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_provider_region"]
             )
         )
@@ -657,7 +665,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudProviderAccountId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_provider_account_id"]
             )
         )
@@ -665,7 +673,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudProviderOrgId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_provider_org_id"]
             )
         )
@@ -673,7 +681,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudVmImageReference"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_vm_image_reference"]
             )
         )
@@ -681,7 +689,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudVmNetworkId"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_vm_network_id"]
             )
         )
@@ -689,7 +697,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudVmSubnetIds"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_vm_subnet_ids"]
             )
         )
@@ -697,7 +705,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudImageRepositoryName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_image_repository_name"]
             )
         )
@@ -705,7 +713,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudImageRegistry"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_image_registry"]
             )
         )
@@ -713,21 +721,23 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudImageDigest"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_image_digest"]
             )
         )
     if "cloud_image_tags" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudImageTags"] = capo_inspector2.types.string_filter_list.serialize_json(
-            value["cloud_image_tags"]
+        out["cloudImageTags"] = (
+            capo_inspector2.types.string_filter_list._serialize_json(
+                value["cloud_image_tags"]
+            )
         )
     if "cloud_image_pushed_at" in value:
         import capo_inspector2.types.date_filter_list
 
         out["cloudImagePushedAt"] = (
-            capo_inspector2.types.date_filter_list.serialize_json(
+            capo_inspector2.types.date_filter_list._serialize_json(
                 value["cloud_image_pushed_at"]
             )
         )
@@ -735,7 +745,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudImageArchitecture"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_image_architecture"]
             )
         )
@@ -743,7 +753,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.date_filter_list
 
         out["cloudImageLastInUseAt"] = (
-            capo_inspector2.types.date_filter_list.serialize_json(
+            capo_inspector2.types.date_filter_list._serialize_json(
                 value["cloud_image_last_in_use_at"]
             )
         )
@@ -751,7 +761,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.number_filter_list
 
         out["cloudImageInUseCount"] = (
-            capo_inspector2.types.number_filter_list.serialize_json(
+            capo_inspector2.types.number_filter_list._serialize_json(
                 value["cloud_image_in_use_count"]
             )
         )
@@ -759,7 +769,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudServerlessFunctionName"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_serverless_function_name"]
             )
         )
@@ -767,7 +777,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudServerlessFunctionRuntime"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_serverless_function_runtime"]
             )
         )
@@ -775,7 +785,7 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.date_filter_list
 
         out["cloudServerlessFunctionLastModifiedAt"] = (
-            capo_inspector2.types.date_filter_list.serialize_json(
+            capo_inspector2.types.date_filter_list._serialize_json(
                 value["cloud_serverless_function_last_modified_at"]
             )
         )
@@ -783,46 +793,48 @@ def serialize_json(value: FilterCriteria) -> dict:
         import capo_inspector2.types.string_filter_list
 
         out["cloudServerlessFunctionExecutionRole"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_serverless_function_execution_role"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterCriteria:
+def _deserialize_json(data: dict) -> FilterCriteria:
     out: FilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:
         import capo_inspector2.types.string_filter_list
 
-        out["finding_arn"] = capo_inspector2.types.string_filter_list.deserialize_json(
+        out["finding_arn"] = capo_inspector2.types.string_filter_list._deserialize_json(
             data["findingArn"]
         )
     if data.get("awsAccountId") is not None:
         import capo_inspector2.types.string_filter_list
 
         out["aws_account_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["awsAccountId"]
             )
         )
     if data.get("findingType") is not None:
         import capo_inspector2.types.string_filter_list
 
-        out["finding_type"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["findingType"]
+        out["finding_type"] = (
+            capo_inspector2.types.string_filter_list._deserialize_json(
+                data["findingType"]
+            )
         )
     if data.get("severity") is not None:
         import capo_inspector2.types.string_filter_list
 
-        out["severity"] = capo_inspector2.types.string_filter_list.deserialize_json(
+        out["severity"] = capo_inspector2.types.string_filter_list._deserialize_json(
             data["severity"]
         )
     if data.get("firstObservedAt") is not None:
         import capo_inspector2.types.date_filter_list
 
         out["first_observed_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["firstObservedAt"]
             )
         )
@@ -830,35 +842,35 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["last_observed_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["lastObservedAt"]
             )
         )
     if data.get("updatedAt") is not None:
         import capo_inspector2.types.date_filter_list
 
-        out["updated_at"] = capo_inspector2.types.date_filter_list.deserialize_json(
+        out["updated_at"] = capo_inspector2.types.date_filter_list._deserialize_json(
             data["updatedAt"]
         )
     if data.get("findingStatus") is not None:
         import capo_inspector2.types.string_filter_list
 
         out["finding_status"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["findingStatus"]
             )
         )
     if data.get("title") is not None:
         import capo_inspector2.types.string_filter_list
 
-        out["title"] = capo_inspector2.types.string_filter_list.deserialize_json(
+        out["title"] = capo_inspector2.types.string_filter_list._deserialize_json(
             data["title"]
         )
     if data.get("inspectorScore") is not None:
         import capo_inspector2.types.number_filter_list
 
         out["inspector_score"] = (
-            capo_inspector2.types.number_filter_list.deserialize_json(
+            capo_inspector2.types.number_filter_list._deserialize_json(
                 data["inspectorScore"]
             )
         )
@@ -866,27 +878,27 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["resource_type"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["resourceType"]
             )
         )
     if data.get("resourceId") is not None:
         import capo_inspector2.types.string_filter_list
 
-        out["resource_id"] = capo_inspector2.types.string_filter_list.deserialize_json(
+        out["resource_id"] = capo_inspector2.types.string_filter_list._deserialize_json(
             data["resourceId"]
         )
     if data.get("resourceTags") is not None:
         import capo_inspector2.types.map_filter_list
 
-        out["resource_tags"] = capo_inspector2.types.map_filter_list.deserialize_json(
+        out["resource_tags"] = capo_inspector2.types.map_filter_list._deserialize_json(
             data["resourceTags"]
         )
     if data.get("ec2InstanceImageId") is not None:
         import capo_inspector2.types.string_filter_list
 
         out["ec2_instance_image_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ec2InstanceImageId"]
             )
         )
@@ -894,7 +906,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ec2_instance_vpc_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ec2InstanceVpcId"]
             )
         )
@@ -902,7 +914,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ec2_instance_subnet_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ec2InstanceSubnetId"]
             )
         )
@@ -910,7 +922,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["ecr_image_pushed_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["ecrImagePushedAt"]
             )
         )
@@ -918,7 +930,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ecr_image_architecture"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ecrImageArchitecture"]
             )
         )
@@ -926,7 +938,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ecr_image_registry"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ecrImageRegistry"]
             )
         )
@@ -934,7 +946,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ecr_image_repository_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ecrImageRepositoryName"]
             )
         )
@@ -942,7 +954,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ecr_image_tags"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ecrImageTags"]
             )
         )
@@ -950,7 +962,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["ecr_image_hash"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["ecrImageHash"]
             )
         )
@@ -958,7 +970,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["ecr_image_last_in_use_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["ecrImageLastInUseAt"]
             )
         )
@@ -966,7 +978,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.number_filter_list
 
         out["ecr_image_in_use_count"] = (
-            capo_inspector2.types.number_filter_list.deserialize_json(
+            capo_inspector2.types.number_filter_list._deserialize_json(
                 data["ecrImageInUseCount"]
             )
         )
@@ -974,7 +986,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.port_range_filter_list
 
         out["port_range"] = (
-            capo_inspector2.types.port_range_filter_list.deserialize_json(
+            capo_inspector2.types.port_range_filter_list._deserialize_json(
                 data["portRange"]
             )
         )
@@ -982,21 +994,23 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["network_protocol"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["networkProtocol"]
             )
         )
     if data.get("componentId") is not None:
         import capo_inspector2.types.string_filter_list
 
-        out["component_id"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["componentId"]
+        out["component_id"] = (
+            capo_inspector2.types.string_filter_list._deserialize_json(
+                data["componentId"]
+            )
         )
     if data.get("componentType") is not None:
         import capo_inspector2.types.string_filter_list
 
         out["component_type"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["componentType"]
             )
         )
@@ -1004,7 +1018,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["vulnerability_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["vulnerabilityId"]
             )
         )
@@ -1012,7 +1026,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["vulnerability_source"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["vulnerabilitySource"]
             )
         )
@@ -1020,7 +1034,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["vendor_severity"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["vendorSeverity"]
             )
         )
@@ -1028,7 +1042,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.package_filter_list
 
         out["vulnerable_packages"] = (
-            capo_inspector2.types.package_filter_list.deserialize_json(
+            capo_inspector2.types.package_filter_list._deserialize_json(
                 data["vulnerablePackages"]
             )
         )
@@ -1036,7 +1050,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["related_vulnerabilities"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["relatedVulnerabilities"]
             )
         )
@@ -1044,7 +1058,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["fix_available"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["fixAvailable"]
             )
         )
@@ -1052,7 +1066,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["lambda_function_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["lambdaFunctionName"]
             )
         )
@@ -1060,7 +1074,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["lambda_function_layers"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["lambdaFunctionLayers"]
             )
         )
@@ -1068,7 +1082,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["lambda_function_runtime"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["lambdaFunctionRuntime"]
             )
         )
@@ -1076,7 +1090,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["lambda_function_last_modified_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["lambdaFunctionLastModifiedAt"]
             )
         )
@@ -1084,7 +1098,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["lambda_function_execution_role_arn"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["lambdaFunctionExecutionRoleArn"]
             )
         )
@@ -1092,7 +1106,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["exploit_available"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["exploitAvailable"]
             )
         )
@@ -1100,7 +1114,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["code_vulnerability_detector_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["codeVulnerabilityDetectorName"]
             )
         )
@@ -1108,7 +1122,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["code_vulnerability_detector_tags"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["codeVulnerabilityDetectorTags"]
             )
         )
@@ -1116,21 +1130,21 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["code_vulnerability_file_path"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["codeVulnerabilityFilePath"]
             )
         )
     if data.get("epssScore") is not None:
         import capo_inspector2.types.number_filter_list
 
-        out["epss_score"] = capo_inspector2.types.number_filter_list.deserialize_json(
+        out["epss_score"] = capo_inspector2.types.number_filter_list._deserialize_json(
             data["epssScore"]
         )
     if data.get("codeRepositoryProjectName") is not None:
         import capo_inspector2.types.string_filter_list
 
         out["code_repository_project_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["codeRepositoryProjectName"]
             )
         )
@@ -1138,7 +1152,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["code_repository_provider_type"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["codeRepositoryProviderType"]
             )
         )
@@ -1146,7 +1160,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["machine_image_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["machineImageId"]
             )
         )
@@ -1154,7 +1168,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["machine_image_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["machineImageName"]
             )
         )
@@ -1162,7 +1176,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["machine_image_owner_account_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["machineImageOwnerAccountId"]
             )
         )
@@ -1170,7 +1184,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["machine_image_platform"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["machineImagePlatform"]
             )
         )
@@ -1178,7 +1192,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_provider"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudProvider"]
             )
         )
@@ -1186,7 +1200,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_provider_region"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudProviderRegion"]
             )
         )
@@ -1194,7 +1208,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_provider_account_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudProviderAccountId"]
             )
         )
@@ -1202,7 +1216,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_provider_org_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudProviderOrgId"]
             )
         )
@@ -1210,7 +1224,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_vm_image_reference"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudVmImageReference"]
             )
         )
@@ -1218,7 +1232,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_vm_network_id"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudVmNetworkId"]
             )
         )
@@ -1226,7 +1240,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_vm_subnet_ids"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudVmSubnetIds"]
             )
         )
@@ -1234,7 +1248,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_image_repository_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudImageRepositoryName"]
             )
         )
@@ -1242,7 +1256,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_image_registry"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudImageRegistry"]
             )
         )
@@ -1250,7 +1264,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_image_digest"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudImageDigest"]
             )
         )
@@ -1258,7 +1272,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_image_tags"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudImageTags"]
             )
         )
@@ -1266,7 +1280,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["cloud_image_pushed_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["cloudImagePushedAt"]
             )
         )
@@ -1274,7 +1288,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_image_architecture"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudImageArchitecture"]
             )
         )
@@ -1282,7 +1296,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["cloud_image_last_in_use_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["cloudImageLastInUseAt"]
             )
         )
@@ -1290,7 +1304,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.number_filter_list
 
         out["cloud_image_in_use_count"] = (
-            capo_inspector2.types.number_filter_list.deserialize_json(
+            capo_inspector2.types.number_filter_list._deserialize_json(
                 data["cloudImageInUseCount"]
             )
         )
@@ -1298,7 +1312,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_serverless_function_name"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudServerlessFunctionName"]
             )
         )
@@ -1306,7 +1320,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_serverless_function_runtime"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudServerlessFunctionRuntime"]
             )
         )
@@ -1314,7 +1328,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.date_filter_list
 
         out["cloud_serverless_function_last_modified_at"] = (
-            capo_inspector2.types.date_filter_list.deserialize_json(
+            capo_inspector2.types.date_filter_list._deserialize_json(
                 data["cloudServerlessFunctionLastModifiedAt"]
             )
         )
@@ -1322,7 +1336,7 @@ def deserialize_json(data: dict) -> FilterCriteria:
         import capo_inspector2.types.string_filter_list
 
         out["cloud_serverless_function_execution_role"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
+            capo_inspector2.types.string_filter_list._deserialize_json(
                 data["cloudServerlessFunctionExecutionRole"]
             )
         )

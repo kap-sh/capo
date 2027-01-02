@@ -9,5 +9,5 @@ Audiences: TypeAlias = list["capo_credentialbroker.types.audience_value.Audience
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Audiences) -> list:
+def _serialize_json(value: Audiences) -> list:
     return list(value)

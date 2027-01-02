@@ -46,19 +46,21 @@ class AnalysisRuleAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleAggregation) -> dict:
+def _serialize_json(value: AnalysisRuleAggregation) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.aggregate_column_list
 
     out["aggregateColumns"] = (
-        capo_cleanrooms.types.aggregate_column_list.serialize_json(
+        capo_cleanrooms.types.aggregate_column_list._serialize_json(
             value["aggregate_columns"]
         )
     )
     import capo_cleanrooms.types.analysis_rule_column_list
 
-    out["joinColumns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-        value["join_columns"]
+    out["joinColumns"] = (
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
+            value["join_columns"]
+        )
     )
     if "join_required" in value:
         out["joinRequired"] = value["join_required"]
@@ -66,26 +68,28 @@ def serialize_json(value: AnalysisRuleAggregation) -> dict:
         import capo_cleanrooms.types.join_operators_list
 
         out["allowedJoinOperators"] = (
-            capo_cleanrooms.types.join_operators_list.serialize_json(
+            capo_cleanrooms.types.join_operators_list._serialize_json(
                 value["allowed_join_operators"]
             )
         )
     import capo_cleanrooms.types.analysis_rule_column_list
 
     out["dimensionColumns"] = (
-        capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
             value["dimension_columns"]
         )
     )
     import capo_cleanrooms.types.scalar_functions_list
 
-    out["scalarFunctions"] = capo_cleanrooms.types.scalar_functions_list.serialize_json(
-        value["scalar_functions"]
+    out["scalarFunctions"] = (
+        capo_cleanrooms.types.scalar_functions_list._serialize_json(
+            value["scalar_functions"]
+        )
     )
     import capo_cleanrooms.types.aggregation_constraints
 
     out["outputConstraints"] = (
-        capo_cleanrooms.types.aggregation_constraints.serialize_json(
+        capo_cleanrooms.types.aggregation_constraints._serialize_json(
             value["output_constraints"]
         )
     )
@@ -93,20 +97,20 @@ def serialize_json(value: AnalysisRuleAggregation) -> dict:
         import capo_cleanrooms.types.additional_analyses
 
         out["additionalAnalyses"] = (
-            capo_cleanrooms.types.additional_analyses.serialize_json(
+            capo_cleanrooms.types.additional_analyses._serialize_json(
                 value["additional_analyses"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisRuleAggregation:
+def _deserialize_json(data: dict) -> AnalysisRuleAggregation:
     out: AnalysisRuleAggregation = {}  # type: ignore[typeddict-item]
     if data.get("aggregateColumns") is not None:
         import capo_cleanrooms.types.aggregate_column_list
 
         out["aggregate_columns"] = (
-            capo_cleanrooms.types.aggregate_column_list.deserialize_json(
+            capo_cleanrooms.types.aggregate_column_list._deserialize_json(
                 data["aggregateColumns"]
             )
         )
@@ -116,7 +120,7 @@ def deserialize_json(data: dict) -> AnalysisRuleAggregation:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["join_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["joinColumns"]
             )
         )
@@ -128,7 +132,7 @@ def deserialize_json(data: dict) -> AnalysisRuleAggregation:
         import capo_cleanrooms.types.join_operators_list
 
         out["allowed_join_operators"] = (
-            capo_cleanrooms.types.join_operators_list.deserialize_json(
+            capo_cleanrooms.types.join_operators_list._deserialize_json(
                 data["allowedJoinOperators"]
             )
         )
@@ -136,7 +140,7 @@ def deserialize_json(data: dict) -> AnalysisRuleAggregation:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["dimension_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["dimensionColumns"]
             )
         )
@@ -146,7 +150,7 @@ def deserialize_json(data: dict) -> AnalysisRuleAggregation:
         import capo_cleanrooms.types.scalar_functions_list
 
         out["scalar_functions"] = (
-            capo_cleanrooms.types.scalar_functions_list.deserialize_json(
+            capo_cleanrooms.types.scalar_functions_list._deserialize_json(
                 data["scalarFunctions"]
             )
         )
@@ -156,7 +160,7 @@ def deserialize_json(data: dict) -> AnalysisRuleAggregation:
         import capo_cleanrooms.types.aggregation_constraints
 
         out["output_constraints"] = (
-            capo_cleanrooms.types.aggregation_constraints.deserialize_json(
+            capo_cleanrooms.types.aggregation_constraints._deserialize_json(
                 data["outputConstraints"]
             )
         )
@@ -166,7 +170,7 @@ def deserialize_json(data: dict) -> AnalysisRuleAggregation:
         import capo_cleanrooms.types.additional_analyses
 
         out["additional_analyses"] = (
-            capo_cleanrooms.types.additional_analyses.deserialize_json(
+            capo_cleanrooms.types.additional_analyses._deserialize_json(
                 data["additionalAnalyses"]
             )
         )

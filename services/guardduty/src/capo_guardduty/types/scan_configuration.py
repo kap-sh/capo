@@ -27,21 +27,21 @@ class ScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanConfiguration:
+def _deserialize_json(data: dict) -> ScanConfiguration:
     out: ScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
         out["role"] = data["role"]
     if data.get("triggerDetails") is not None:
         import capo_guardduty.types.trigger_details
 
-        out["trigger_details"] = capo_guardduty.types.trigger_details.deserialize_json(
+        out["trigger_details"] = capo_guardduty.types.trigger_details._deserialize_json(
             data["triggerDetails"]
         )
     if data.get("incrementalScanDetails") is not None:
         import capo_guardduty.types.incremental_scan_details
 
         out["incremental_scan_details"] = (
-            capo_guardduty.types.incremental_scan_details.deserialize_json(
+            capo_guardduty.types.incremental_scan_details._deserialize_json(
                 data["incrementalScanDetails"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ScanConfiguration:
         import capo_guardduty.types.scan_configuration_recovery_point
 
         out["recovery_point"] = (
-            capo_guardduty.types.scan_configuration_recovery_point.deserialize_json(
+            capo_guardduty.types.scan_configuration_recovery_point._deserialize_json(
                 data["recoveryPoint"]
             )
         )

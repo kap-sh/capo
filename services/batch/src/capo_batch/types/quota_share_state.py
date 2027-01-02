@@ -9,9 +9,9 @@ QuotaShareState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaShareState) -> str:
+def _serialize_json(value: QuotaShareState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuotaShareState:
+def _deserialize_json(data: str) -> QuotaShareState:
     return cast(QuotaShareState, data)

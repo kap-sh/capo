@@ -17,7 +17,7 @@ class Phrase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Phrase) -> dict:
+def _serialize_json(value: Phrase) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "display_as_text" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: Phrase) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Phrase:
+def _deserialize_json(data: dict) -> Phrase:
     out: Phrase = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> Phrase:
     return out
 
 
-def redact_sensitive(value: Phrase) -> dict[str, Any]:
+def _redact_sensitive(value: Phrase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

@@ -22,11 +22,11 @@ class VocabularyFilterEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VocabularyFilterEntry) -> dict:
+def _serialize_aws_json_1_1(value: VocabularyFilterEntry) -> dict:
     out: dict = {}
     import capo_transcribe.types.sync_language
 
-    out["Language"] = capo_transcribe.types.sync_language.serialize_aws_json_1_1(
+    out["Language"] = capo_transcribe.types.sync_language._serialize_aws_json_1_1(
         value["language"]
     )
     if "vocabulary_filter_name" in value:
@@ -34,18 +34,18 @@ def serialize_aws_json_1_1(value: VocabularyFilterEntry) -> dict:
     if "words" in value:
         import capo_transcribe.types.words
 
-        out["Words"] = capo_transcribe.types.words.serialize_aws_json_1_1(
+        out["Words"] = capo_transcribe.types.words._serialize_aws_json_1_1(
             value["words"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VocabularyFilterEntry) -> dict:
+def _serialize_cbor(value: VocabularyFilterEntry) -> dict:
     out: dict = {}
     import capo_transcribe.types.sync_language
 
-    out["Language"] = capo_transcribe.types.sync_language.serialize_cbor(
+    out["Language"] = capo_transcribe.types.sync_language._serialize_cbor(
         value["language"]
     )
     if "vocabulary_filter_name" in value:
@@ -53,5 +53,5 @@ def serialize_cbor(value: VocabularyFilterEntry) -> dict:
     if "words" in value:
         import capo_transcribe.types.words
 
-        out["Words"] = capo_transcribe.types.words.serialize_cbor(value["words"])
+        out["Words"] = capo_transcribe.types.words._serialize_cbor(value["words"])
     return out

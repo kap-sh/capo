@@ -14,13 +14,13 @@ class SlotTypeRegexConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeRegexConfiguration) -> dict:
+def _serialize_json(value: SlotTypeRegexConfiguration) -> dict:
     out: dict = {}
     out["pattern"] = value["pattern"]
     return out
 
 
-def deserialize_json(data: dict) -> SlotTypeRegexConfiguration:
+def _deserialize_json(data: dict) -> SlotTypeRegexConfiguration:
     out: SlotTypeRegexConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("pattern") is not None:
         out["pattern"] = data["pattern"]

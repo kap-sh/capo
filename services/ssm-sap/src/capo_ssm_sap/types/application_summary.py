@@ -28,7 +28,7 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationSummary:
+def _deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -36,18 +36,20 @@ def deserialize_json(data: dict) -> ApplicationSummary:
         import capo_ssm_sap.types.application_discovery_status
 
         out["discovery_status"] = (
-            capo_ssm_sap.types.application_discovery_status.deserialize_json(
+            capo_ssm_sap.types.application_discovery_status._deserialize_json(
                 data["DiscoveryStatus"]
             )
         )
     if data.get("Type") is not None:
         import capo_ssm_sap.types.application_type
 
-        out["type"] = capo_ssm_sap.types.application_type.deserialize_json(data["Type"])
+        out["type"] = capo_ssm_sap.types.application_type._deserialize_json(
+            data["Type"]
+        )
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("Tags") is not None:
         import capo_ssm_sap.types.tag_map
 
-        out["tags"] = capo_ssm_sap.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_ssm_sap.types.tag_map._deserialize_json(data["Tags"])
     return out

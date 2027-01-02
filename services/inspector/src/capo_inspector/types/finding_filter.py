@@ -40,53 +40,53 @@ class FindingFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FindingFilter) -> dict:
+def _serialize_aws_json_1_1(value: FindingFilter) -> dict:
     out: dict = {}
     if "agent_ids" in value:
         import capo_inspector.types.agent_id_list
 
-        out["agentIds"] = capo_inspector.types.agent_id_list.serialize_aws_json_1_1(
+        out["agentIds"] = capo_inspector.types.agent_id_list._serialize_aws_json_1_1(
             value["agent_ids"]
         )
     if "auto_scaling_groups" in value:
         import capo_inspector.types.auto_scaling_group_list
 
         out["autoScalingGroups"] = (
-            capo_inspector.types.auto_scaling_group_list.serialize_aws_json_1_1(
+            capo_inspector.types.auto_scaling_group_list._serialize_aws_json_1_1(
                 value["auto_scaling_groups"]
             )
         )
     if "rule_names" in value:
         import capo_inspector.types.rule_name_list
 
-        out["ruleNames"] = capo_inspector.types.rule_name_list.serialize_aws_json_1_1(
+        out["ruleNames"] = capo_inspector.types.rule_name_list._serialize_aws_json_1_1(
             value["rule_names"]
         )
     if "severities" in value:
         import capo_inspector.types.severity_list
 
-        out["severities"] = capo_inspector.types.severity_list.serialize_aws_json_1_1(
+        out["severities"] = capo_inspector.types.severity_list._serialize_aws_json_1_1(
             value["severities"]
         )
     if "rules_package_arns" in value:
         import capo_inspector.types.filter_rules_package_arn_list
 
         out["rulesPackageArns"] = (
-            capo_inspector.types.filter_rules_package_arn_list.serialize_aws_json_1_1(
+            capo_inspector.types.filter_rules_package_arn_list._serialize_aws_json_1_1(
                 value["rules_package_arns"]
             )
         )
     if "attributes" in value:
         import capo_inspector.types.attribute_list
 
-        out["attributes"] = capo_inspector.types.attribute_list.serialize_aws_json_1_1(
+        out["attributes"] = capo_inspector.types.attribute_list._serialize_aws_json_1_1(
             value["attributes"]
         )
     if "user_attributes" in value:
         import capo_inspector.types.attribute_list
 
         out["userAttributes"] = (
-            capo_inspector.types.attribute_list.serialize_aws_json_1_1(
+            capo_inspector.types.attribute_list._serialize_aws_json_1_1(
                 value["user_attributes"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: FindingFilter) -> dict:
         import capo_inspector.types.timestamp_range
 
         out["creationTimeRange"] = (
-            capo_inspector.types.timestamp_range.serialize_aws_json_1_1(
+            capo_inspector.types.timestamp_range._serialize_aws_json_1_1(
                 value["creation_time_range"]
             )
         )

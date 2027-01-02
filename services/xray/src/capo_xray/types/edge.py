@@ -33,43 +33,43 @@ class Edge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Edge:
+def _deserialize_json(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:
         out["reference_id"] = data["ReferenceId"]
     if data.get("StartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_xray.types.timestamp
 
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_xray.types.timestamp._deserialize_json(data["EndTime"])
     if data.get("SummaryStatistics") is not None:
         import capo_xray.types.edge_statistics
 
-        out["summary_statistics"] = capo_xray.types.edge_statistics.deserialize_json(
+        out["summary_statistics"] = capo_xray.types.edge_statistics._deserialize_json(
             data["SummaryStatistics"]
         )
     if data.get("ResponseTimeHistogram") is not None:
         import capo_xray.types.histogram
 
-        out["response_time_histogram"] = capo_xray.types.histogram.deserialize_json(
+        out["response_time_histogram"] = capo_xray.types.histogram._deserialize_json(
             data["ResponseTimeHistogram"]
         )
     if data.get("Aliases") is not None:
         import capo_xray.types.alias_list
 
-        out["aliases"] = capo_xray.types.alias_list.deserialize_json(data["Aliases"])
+        out["aliases"] = capo_xray.types.alias_list._deserialize_json(data["Aliases"])
     if data.get("EdgeType") is not None:
         out["edge_type"] = data["EdgeType"]
     if data.get("ReceivedEventAgeHistogram") is not None:
         import capo_xray.types.histogram
 
         out["received_event_age_histogram"] = (
-            capo_xray.types.histogram.deserialize_json(
+            capo_xray.types.histogram._deserialize_json(
                 data["ReceivedEventAgeHistogram"]
             )
         )

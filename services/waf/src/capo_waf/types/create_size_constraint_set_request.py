@@ -17,7 +17,7 @@ class CreateSizeConstraintSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSizeConstraintSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSizeConstraintSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ChangeToken"] = value["change_token"]

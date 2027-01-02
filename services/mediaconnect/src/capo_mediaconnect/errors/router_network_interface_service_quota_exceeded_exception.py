@@ -11,7 +11,7 @@ class RouterNetworkInterfaceServiceQuotaExceededException_(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> RouterNetworkInterfaceServiceQuotaExceededException_:
     out: RouterNetworkInterfaceServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
@@ -45,7 +45,7 @@ class RouterNetworkInterfaceServiceQuotaExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "RouterNetworkInterfaceServiceQuotaExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

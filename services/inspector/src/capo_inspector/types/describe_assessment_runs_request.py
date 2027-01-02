@@ -16,12 +16,12 @@ class DescribeAssessmentRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAssessmentRunsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAssessmentRunsRequest) -> dict:
     out: dict = {}
     import capo_inspector.types.batch_describe_arn_list
 
     out["assessmentRunArns"] = (
-        capo_inspector.types.batch_describe_arn_list.serialize_aws_json_1_1(
+        capo_inspector.types.batch_describe_arn_list._serialize_aws_json_1_1(
             value["assessment_run_arns"]
         )
     )

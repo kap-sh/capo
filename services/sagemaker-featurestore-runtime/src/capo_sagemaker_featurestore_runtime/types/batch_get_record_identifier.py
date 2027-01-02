@@ -26,7 +26,7 @@ class BatchGetRecordIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRecordIdentifier) -> dict:
+def _serialize_json(value: BatchGetRecordIdentifier) -> dict:
     out: dict = {}
     if "feature_group_name" in value:
         out["FeatureGroupName"] = value["feature_group_name"]
@@ -34,7 +34,7 @@ def serialize_json(value: BatchGetRecordIdentifier) -> dict:
         import capo_sagemaker_featurestore_runtime.types.record_identifiers
 
         out["RecordIdentifiersValueAsString"] = (
-            capo_sagemaker_featurestore_runtime.types.record_identifiers.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.record_identifiers._serialize_json(
                 value["record_identifiers_value_as_string"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: BatchGetRecordIdentifier) -> dict:
         import capo_sagemaker_featurestore_runtime.types.feature_names
 
         out["FeatureNames"] = (
-            capo_sagemaker_featurestore_runtime.types.feature_names.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.feature_names._serialize_json(
                 value["feature_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BatchGetRecordIdentifier:
+def _deserialize_json(data: dict) -> BatchGetRecordIdentifier:
     out: BatchGetRecordIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:
         out["feature_group_name"] = data["FeatureGroupName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> BatchGetRecordIdentifier:
         import capo_sagemaker_featurestore_runtime.types.record_identifiers
 
         out["record_identifiers_value_as_string"] = (
-            capo_sagemaker_featurestore_runtime.types.record_identifiers.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.record_identifiers._deserialize_json(
                 data["RecordIdentifiersValueAsString"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> BatchGetRecordIdentifier:
         import capo_sagemaker_featurestore_runtime.types.feature_names
 
         out["feature_names"] = (
-            capo_sagemaker_featurestore_runtime.types.feature_names.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.feature_names._deserialize_json(
                 data["FeatureNames"]
             )
         )

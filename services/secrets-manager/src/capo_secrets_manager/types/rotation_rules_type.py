@@ -24,7 +24,7 @@ class RotationRulesType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotationRulesType) -> dict:
+def _serialize_aws_json_1_1(value: RotationRulesType) -> dict:
     out: dict = {}
     if "automatically_after_days" in value:
         out["AutomaticallyAfterDays"] = value["automatically_after_days"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: RotationRulesType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RotationRulesType:
+def _deserialize_aws_json_1_1(data: dict) -> RotationRulesType:
     out: RotationRulesType = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticallyAfterDays") is not None:
         out["automatically_after_days"] = data["AutomaticallyAfterDays"]

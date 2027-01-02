@@ -36,39 +36,39 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "CertificateMismatchException":
-            raise capo_acm_pca.errors.certificate_mismatch_exception.CertificateMismatchException.from_cbor(
+            raise capo_acm_pca.errors.certificate_mismatch_exception.CertificateMismatchException._from_cbor(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_acm_pca.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_acm_pca.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException.from_cbor(
+            raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_acm_pca.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_acm_pca.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "InvalidStateException":
-            raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException.from_cbor(
+            raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException._from_cbor(
                 data, message, response=response
             )
         case "MalformedCertificateException":
-            raise capo_acm_pca.errors.malformed_certificate_exception.MalformedCertificateException.from_cbor(
+            raise capo_acm_pca.errors.malformed_certificate_exception.MalformedCertificateException._from_cbor(
                 data, message, response=response
             )
         case "RequestFailedException":
-            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException.from_cbor(
+            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException._from_cbor(
                 data, message, response=response
             )
         case "RequestInProgressException":
-            raise capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException.from_cbor(
+            raise capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -124,7 +124,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_acm_pca.types.import_certificate_authority_certificate_request.serialize_cbor(
+        capo_acm_pca.types.import_certificate_authority_certificate_request._serialize_cbor(
             input_
         )
     )

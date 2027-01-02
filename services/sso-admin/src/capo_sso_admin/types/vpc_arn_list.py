@@ -9,9 +9,9 @@ VpcArnList: TypeAlias = list["capo_sso_admin.types.vpc_arn.VpcArn"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcArnList) -> list:
+def _serialize_aws_json_1_1(value: VpcArnList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> VpcArnList:
+def _deserialize_aws_json_1_1(data: list) -> VpcArnList:
     return [item for item in data if item is not None]

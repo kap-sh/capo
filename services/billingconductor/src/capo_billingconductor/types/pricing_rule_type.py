@@ -10,9 +10,9 @@ PricingRuleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingRuleType) -> str:
+def _serialize_json(value: PricingRuleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PricingRuleType:
+def _deserialize_json(data: str) -> PricingRuleType:
     return cast(PricingRuleType, data)

@@ -19,13 +19,13 @@ class ListFHIRDatastoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFHIRDatastoresResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListFHIRDatastoresResponse:
     out: ListFHIRDatastoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatastorePropertiesList") is not None:
         import capo_healthlake.types.datastore_properties_list
 
         out["datastore_properties_list"] = (
-            capo_healthlake.types.datastore_properties_list.deserialize_aws_json_1_0(
+            capo_healthlake.types.datastore_properties_list._deserialize_aws_json_1_0(
                 data["DatastorePropertiesList"]
             )
         )

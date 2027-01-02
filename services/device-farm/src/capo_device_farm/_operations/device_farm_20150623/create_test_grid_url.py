@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ArgumentException":
-            raise capo_device_farm.errors.argument_exception.ArgumentException.from_aws_json_1_1(
+            raise capo_device_farm.errors.argument_exception.ArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_device_farm.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_device_farm.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_device_farm.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_device_farm.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_device_farm.types.create_test_grid_url_result.CreateTestGridUrlResult:
     out: capo_device_farm.types.create_test_grid_url_result.CreateTestGridUrlResult = (
-        capo_device_farm.types.create_test_grid_url_result.deserialize_aws_json_1_1(
+        capo_device_farm.types.create_test_grid_url_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_device_farm.types.create_test_grid_url_result.CreateTestGridUrlResult:
     out: capo_device_farm.types.create_test_grid_url_result.CreateTestGridUrlResult = (
-        capo_device_farm.types.create_test_grid_url_result.deserialize_aws_json_1_1(
+        capo_device_farm.types.create_test_grid_url_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DeviceFarm_20150623.CreateTestGridUrl"
     body: bytes | None = json.dumps(
-        capo_device_farm.types.create_test_grid_url_request.serialize_aws_json_1_1(
+        capo_device_farm.types.create_test_grid_url_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

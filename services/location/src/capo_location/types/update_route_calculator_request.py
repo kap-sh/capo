@@ -22,7 +22,7 @@ class UpdateRouteCalculatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRouteCalculatorRequest) -> dict:
+def _serialize_json(value: UpdateRouteCalculatorRequest) -> dict:
     out: dict = {}
     if "pricing_plan" in value:
         out["PricingPlan"] = value["pricing_plan"]

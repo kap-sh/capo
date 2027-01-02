@@ -22,13 +22,13 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListUsersResponse:
+def _deserialize_query(el: Element) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     child_users = el.find("Users")
     if child_users is not None:
         import capo_iam.types.user_list_type
 
-        out["users"] = capo_iam.types.user_list_type.deserialize_query(child_users)
+        out["users"] = capo_iam.types.user_list_type._deserialize_query(child_users)
     else:
         out["users"] = []
     child_is_truncated = el.find("IsTruncated")

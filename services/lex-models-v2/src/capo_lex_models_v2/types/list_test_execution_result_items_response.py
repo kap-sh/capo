@@ -19,13 +19,13 @@ class ListTestExecutionResultItemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTestExecutionResultItemsResponse:
+def _deserialize_json(data: dict) -> ListTestExecutionResultItemsResponse:
     out: ListTestExecutionResultItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("testExecutionResults") is not None:
         import capo_lex_models_v2.types.test_execution_result_items
 
         out["test_execution_results"] = (
-            capo_lex_models_v2.types.test_execution_result_items.deserialize_json(
+            capo_lex_models_v2.types.test_execution_result_items._deserialize_json(
                 data["testExecutionResults"]
             )
         )

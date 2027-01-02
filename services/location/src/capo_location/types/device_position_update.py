@@ -28,35 +28,35 @@ class DevicePositionUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevicePositionUpdate) -> dict:
+def _serialize_json(value: DevicePositionUpdate) -> dict:
     out: dict = {}
     out["DeviceId"] = value["device_id"]
     import capo_location.types.timestamp
 
-    out["SampleTime"] = capo_location.types.timestamp.serialize_json(
+    out["SampleTime"] = capo_location.types.timestamp._serialize_json(
         value["sample_time"]
     )
     import capo_location.types.position
 
-    out["Position"] = capo_location.types.position.serialize_json(value["position"])
+    out["Position"] = capo_location.types.position._serialize_json(value["position"])
     if "accuracy" in value:
         import capo_location.types.positional_accuracy
 
-        out["Accuracy"] = capo_location.types.positional_accuracy.serialize_json(
+        out["Accuracy"] = capo_location.types.positional_accuracy._serialize_json(
             value["accuracy"]
         )
     if "position_properties" in value:
         import capo_location.types.position_property_map
 
         out["PositionProperties"] = (
-            capo_location.types.position_property_map.serialize_json(
+            capo_location.types.position_property_map._serialize_json(
                 value["position_properties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DevicePositionUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: DevicePositionUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample_time" in value:
         out["sample_time"] = "*** Sensitive Data Redacted ***"
@@ -65,7 +65,7 @@ def redact_sensitive(value: DevicePositionUpdate) -> dict[str, Any]:
     if "accuracy" in value:
         import capo_location.types.positional_accuracy
 
-        out["accuracy"] = capo_location.types.positional_accuracy.redact_sensitive(
+        out["accuracy"] = capo_location.types.positional_accuracy._redact_sensitive(
             value["accuracy"]
         )
     if "position_properties" in value:

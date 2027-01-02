@@ -9,6 +9,6 @@ class GetAnnotationStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnnotationStoreRequest) -> dict:
+def _serialize_json(value: GetAnnotationStoreRequest) -> dict:
     out: dict = {}
     return out

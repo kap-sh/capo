@@ -16,6 +16,6 @@ class GetSegmentDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentDefinitionRequest) -> dict:
+def _serialize_json(value: GetSegmentDefinitionRequest) -> dict:
     out: dict = {}
     return out

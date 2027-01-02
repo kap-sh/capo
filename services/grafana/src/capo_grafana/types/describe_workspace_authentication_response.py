@@ -18,13 +18,13 @@ class DescribeWorkspaceAuthenticationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeWorkspaceAuthenticationResponse:
+def _deserialize_json(data: dict) -> DescribeWorkspaceAuthenticationResponse:
     out: DescribeWorkspaceAuthenticationResponse = {}  # type: ignore[typeddict-item]
     if data.get("authentication") is not None:
         import capo_grafana.types.authentication_description
 
         out["authentication"] = (
-            capo_grafana.types.authentication_description.deserialize_json(
+            capo_grafana.types.authentication_description._deserialize_json(
                 data["authentication"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> DescribeWorkspaceAuthenticationResponse:
     return out
 
 
-def redact_sensitive(value: DescribeWorkspaceAuthenticationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeWorkspaceAuthenticationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication" in value:
         import capo_grafana.types.authentication_description
 
         out["authentication"] = (
-            capo_grafana.types.authentication_description.redact_sensitive(
+            capo_grafana.types.authentication_description._redact_sensitive(
                 value["authentication"]
             )
         )

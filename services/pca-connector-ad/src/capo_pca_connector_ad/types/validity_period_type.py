@@ -12,9 +12,9 @@ ValidityPeriodType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidityPeriodType) -> str:
+def _serialize_json(value: ValidityPeriodType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ValidityPeriodType:
+def _deserialize_json(data: str) -> ValidityPeriodType:
     return cast(ValidityPeriodType, data)

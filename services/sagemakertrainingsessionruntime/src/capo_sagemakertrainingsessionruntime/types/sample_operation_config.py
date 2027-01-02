@@ -36,7 +36,7 @@ SampleOperationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleOperationConfig) -> dict:
+def _serialize_json(value: SampleOperationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SampleOperationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: SampleOperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.sample_config
 
         return {
-            "sample": capo_sagemakertrainingsessionruntime.types.sample_config.serialize_json(
+            "sample": capo_sagemakertrainingsessionruntime.types.sample_config._serialize_json(
                 value["sample"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: SampleOperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.compute_logprobs_config
 
         return {
-            "computeLogprobs": capo_sagemakertrainingsessionruntime.types.compute_logprobs_config.serialize_json(
+            "computeLogprobs": capo_sagemakertrainingsessionruntime.types.compute_logprobs_config._serialize_json(
                 value["computeLogprobs"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: SampleOperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_config
 
         return {
-            "loadWeightsForSampling": capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_config.serialize_json(
+            "loadWeightsForSampling": capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_config._serialize_json(
                 value["loadWeightsForSampling"]
             )
         }
@@ -69,13 +69,13 @@ def serialize_json(value: SampleOperationConfig) -> dict:
         raise SerializationError("SampleOperationConfig: no variant present")
 
 
-def redact_sensitive(value: SampleOperationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: SampleOperationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample" in value:
         import capo_sagemakertrainingsessionruntime.types.sample_config
 
         out["sample"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_config.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.sample_config._redact_sensitive(
                 value["sample"]
             )
         )
@@ -83,7 +83,7 @@ def redact_sensitive(value: SampleOperationConfig) -> dict[str, Any]:
         import capo_sagemakertrainingsessionruntime.types.compute_logprobs_config
 
         out["computeLogprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.compute_logprobs_config.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.compute_logprobs_config._redact_sensitive(
                 value["computeLogprobs"]
             )
         )

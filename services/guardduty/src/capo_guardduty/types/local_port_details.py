@@ -17,7 +17,7 @@ class LocalPortDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LocalPortDetails:
+def _deserialize_json(data: dict) -> LocalPortDetails:
     out: LocalPortDetails = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]

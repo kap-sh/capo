@@ -19,7 +19,7 @@ class S3SourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3SourceProperties) -> dict:
+def _serialize_json(value: S3SourceProperties) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     if "bucket_prefix" in value:

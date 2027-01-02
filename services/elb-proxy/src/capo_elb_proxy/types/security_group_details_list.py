@@ -11,21 +11,21 @@ SecurityGroupDetailsList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SecurityGroupDetailsList) -> list:
+def _serialize_cbor(value: SecurityGroupDetailsList) -> list:
     import capo_elb_proxy.types.security_group_details
 
     out: list = []
     for item in value:
-        out.append(capo_elb_proxy.types.security_group_details.serialize_cbor(item))
+        out.append(capo_elb_proxy.types.security_group_details._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> SecurityGroupDetailsList:
+def _deserialize_cbor(data: list) -> SecurityGroupDetailsList:
     import capo_elb_proxy.types.security_group_details
 
     out: SecurityGroupDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elb_proxy.types.security_group_details.deserialize_cbor(item))
+        out.append(capo_elb_proxy.types.security_group_details._deserialize_cbor(item))
     return out

@@ -16,26 +16,26 @@ class CreateMessageTemplateAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMessageTemplateAttachmentResponse:
+def _deserialize_json(data: dict) -> CreateMessageTemplateAttachmentResponse:
     out: CreateMessageTemplateAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachment") is not None:
         import capo_qconnect.types.message_template_attachment
 
         out["attachment"] = (
-            capo_qconnect.types.message_template_attachment.deserialize_json(
+            capo_qconnect.types.message_template_attachment._deserialize_json(
                 data["attachment"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateMessageTemplateAttachmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMessageTemplateAttachmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attachment" in value:
         import capo_qconnect.types.message_template_attachment
 
         out["attachment"] = (
-            capo_qconnect.types.message_template_attachment.redact_sensitive(
+            capo_qconnect.types.message_template_attachment._redact_sensitive(
                 value["attachment"]
             )
         )

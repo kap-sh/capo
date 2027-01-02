@@ -24,7 +24,7 @@ class GetBlueprintRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBlueprintRequest) -> dict:
+def _serialize_json(value: GetBlueprintRequest) -> dict:
     out: dict = {}
     if "blueprint_version" in value:
         out["blueprintVersion"] = value["blueprint_version"]
@@ -32,7 +32,7 @@ def serialize_json(value: GetBlueprintRequest) -> dict:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprintStage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
                 value["blueprint_stage"]
             )
         )

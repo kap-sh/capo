@@ -17,21 +17,21 @@ class PutVoiceConnectorEmergencyCallingConfigurationRequest(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: PutVoiceConnectorEmergencyCallingConfigurationRequest,
 ) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.emergency_calling_configuration
 
     out["EmergencyCallingConfiguration"] = (
-        capo_chime_sdk_voice.types.emergency_calling_configuration.serialize_json(
+        capo_chime_sdk_voice.types.emergency_calling_configuration._serialize_json(
             value["emergency_calling_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: PutVoiceConnectorEmergencyCallingConfigurationRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -39,7 +39,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.emergency_calling_configuration
 
         out["emergency_calling_configuration"] = (
-            capo_chime_sdk_voice.types.emergency_calling_configuration.redact_sensitive(
+            capo_chime_sdk_voice.types.emergency_calling_configuration._redact_sensitive(
                 value["emergency_calling_configuration"]
             )
         )

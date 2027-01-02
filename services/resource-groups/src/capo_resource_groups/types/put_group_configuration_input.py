@@ -19,7 +19,7 @@ class PutGroupConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGroupConfigurationInput) -> dict:
+def _serialize_json(value: PutGroupConfigurationInput) -> dict:
     out: dict = {}
     if "group" in value:
         out["Group"] = value["group"]
@@ -27,7 +27,7 @@ def serialize_json(value: PutGroupConfigurationInput) -> dict:
         import capo_resource_groups.types.group_configuration_list
 
         out["Configuration"] = (
-            capo_resource_groups.types.group_configuration_list.serialize_json(
+            capo_resource_groups.types.group_configuration_list._serialize_json(
                 value["configuration"]
             )
         )

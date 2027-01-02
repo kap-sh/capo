@@ -40,7 +40,7 @@ class Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Location:
+def _deserialize_aws_json_1_1(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("locationCode") is not None:
         out["location_code"] = data["locationCode"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
         import capo_direct_connect.types.available_port_speeds
 
         out["available_port_speeds"] = (
-            capo_direct_connect.types.available_port_speeds.deserialize_aws_json_1_1(
+            capo_direct_connect.types.available_port_speeds._deserialize_aws_json_1_1(
                 data["availablePortSpeeds"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
         import capo_direct_connect.types.provider_list
 
         out["available_providers"] = (
-            capo_direct_connect.types.provider_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.provider_list._deserialize_aws_json_1_1(
                 data["availableProviders"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
         import capo_direct_connect.types.available_mac_sec_port_speeds
 
         out["available_mac_sec_port_speeds"] = (
-            capo_direct_connect.types.available_mac_sec_port_speeds.deserialize_aws_json_1_1(
+            capo_direct_connect.types.available_mac_sec_port_speeds._deserialize_aws_json_1_1(
                 data["availableMacSecPortSpeeds"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
         import capo_direct_connect.types.available_billing_mode_list
 
         out["available_billing_modes"] = (
-            capo_direct_connect.types.available_billing_mode_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.available_billing_mode_list._deserialize_aws_json_1_1(
                 data["availableBillingModes"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Location:
+def _deserialize_cbor(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("locationCode") is not None:
         out["location_code"] = data["locationCode"]
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> Location:
         import capo_direct_connect.types.available_port_speeds
 
         out["available_port_speeds"] = (
-            capo_direct_connect.types.available_port_speeds.deserialize_cbor(
+            capo_direct_connect.types.available_port_speeds._deserialize_cbor(
                 data["availablePortSpeeds"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> Location:
         import capo_direct_connect.types.provider_list
 
         out["available_providers"] = (
-            capo_direct_connect.types.provider_list.deserialize_cbor(
+            capo_direct_connect.types.provider_list._deserialize_cbor(
                 data["availableProviders"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> Location:
         import capo_direct_connect.types.available_mac_sec_port_speeds
 
         out["available_mac_sec_port_speeds"] = (
-            capo_direct_connect.types.available_mac_sec_port_speeds.deserialize_cbor(
+            capo_direct_connect.types.available_mac_sec_port_speeds._deserialize_cbor(
                 data["availableMacSecPortSpeeds"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_cbor(data: dict) -> Location:
         import capo_direct_connect.types.available_billing_mode_list
 
         out["available_billing_modes"] = (
-            capo_direct_connect.types.available_billing_mode_list.deserialize_cbor(
+            capo_direct_connect.types.available_billing_mode_list._deserialize_cbor(
                 data["availableBillingModes"]
             )
         )

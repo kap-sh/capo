@@ -14,6 +14,6 @@ class DeleteBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBatchRequest) -> dict:
+def _serialize_json(value: DeleteBatchRequest) -> dict:
     out: dict = {}
     return out

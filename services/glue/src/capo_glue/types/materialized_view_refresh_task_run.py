@@ -57,7 +57,7 @@ class MaterializedViewRefreshTaskRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MaterializedViewRefreshTaskRun:
+def _deserialize_aws_json_1_1(data: dict) -> MaterializedViewRefreshTaskRun:
     out: MaterializedViewRefreshTaskRun = {}  # type: ignore[typeddict-item]
     if data.get("CustomerId") is not None:
         out["customer_id"] = data["CustomerId"]
@@ -77,32 +77,32 @@ def deserialize_aws_json_1_1(data: dict) -> MaterializedViewRefreshTaskRun:
         import capo_glue.types.materialized_view_refresh_state
 
         out["status"] = (
-            capo_glue.types.materialized_view_refresh_state.deserialize_aws_json_1_1(
+            capo_glue.types.materialized_view_refresh_state._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdated") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdated"]
         )
     if data.get("StartTime") is not None:
         import capo_glue.types.timestamp
 
-        out["start_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_glue.types.timestamp
 
-        out["end_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("ErrorMessage") is not None:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaterializedViewRefreshTaskRun:
         import capo_glue.types.materialized_view_refresh_type
 
         out["refresh_type"] = (
-            capo_glue.types.materialized_view_refresh_type.deserialize_aws_json_1_1(
+            capo_glue.types.materialized_view_refresh_type._deserialize_aws_json_1_1(
                 data["RefreshType"]
             )
         )

@@ -11,24 +11,26 @@ WorkspaceImageList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspaceImageList:
+def _deserialize_aws_json_1_1(data: list) -> WorkspaceImageList:
     import capo_workspaces.types.workspace_image
 
     out: WorkspaceImageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.workspace_image.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_workspaces.types.workspace_image._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspaceImageList:
+def _deserialize_cbor(data: list) -> WorkspaceImageList:
     import capo_workspaces.types.workspace_image
 
     out: WorkspaceImageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.workspace_image.deserialize_cbor(item))
+        out.append(capo_workspaces.types.workspace_image._deserialize_cbor(item))
     return out

@@ -62,7 +62,7 @@ class ChangeProgressStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
+def _deserialize_json(data: dict) -> ChangeProgressStatusDetails:
     out: ChangeProgressStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChangeId") is not None:
         out["change_id"] = data["ChangeId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.update_timestamp
 
         out["start_time"] = (
-            capo_elasticsearch_service.types.update_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.update_timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.overall_change_status
 
         out["status"] = (
-            capo_elasticsearch_service.types.overall_change_status.deserialize_json(
+            capo_elasticsearch_service.types.overall_change_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.string_list
 
         out["pending_properties"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
+            capo_elasticsearch_service.types.string_list._deserialize_json(
                 data["PendingProperties"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.string_list
 
         out["completed_properties"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
+            capo_elasticsearch_service.types.string_list._deserialize_json(
                 data["CompletedProperties"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.change_progress_stage_list
 
         out["change_progress_stages"] = (
-            capo_elasticsearch_service.types.change_progress_stage_list.deserialize_json(
+            capo_elasticsearch_service.types.change_progress_stage_list._deserialize_json(
                 data["ChangeProgressStages"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.config_change_status
 
         out["config_change_status"] = (
-            capo_elasticsearch_service.types.config_change_status.deserialize_json(
+            capo_elasticsearch_service.types.config_change_status._deserialize_json(
                 data["ConfigChangeStatus"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.update_timestamp
 
         out["last_updated_time"] = (
-            capo_elasticsearch_service.types.update_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.update_timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.initiated_by
 
         out["initiated_by"] = (
-            capo_elasticsearch_service.types.initiated_by.deserialize_json(
+            capo_elasticsearch_service.types.initiated_by._deserialize_json(
                 data["InitiatedBy"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatusDetails:
         import capo_elasticsearch_service.types.cloned_blue_green_upgrade_details
 
         out["cloned_blue_green_upgrade_details"] = (
-            capo_elasticsearch_service.types.cloned_blue_green_upgrade_details.deserialize_json(
+            capo_elasticsearch_service.types.cloned_blue_green_upgrade_details._deserialize_json(
                 data["ClonedBlueGreenUpgradeDetails"]
             )
         )

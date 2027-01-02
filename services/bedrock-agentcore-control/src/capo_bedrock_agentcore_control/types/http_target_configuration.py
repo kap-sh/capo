@@ -37,7 +37,7 @@ HttpTargetConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpTargetConfiguration) -> dict:
+def _serialize_json(value: HttpTargetConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HttpTargetConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -46,7 +46,7 @@ def serialize_json(value: HttpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.runtime_target_configuration
 
         return {
-            "agentcoreRuntime": capo_bedrock_agentcore_control.types.runtime_target_configuration.serialize_json(
+            "agentcoreRuntime": capo_bedrock_agentcore_control.types.runtime_target_configuration._serialize_json(
                 value["agentcoreRuntime"]
             )
         }
@@ -54,7 +54,7 @@ def serialize_json(value: HttpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.passthrough_target_configuration
 
         return {
-            "passthrough": capo_bedrock_agentcore_control.types.passthrough_target_configuration.serialize_json(
+            "passthrough": capo_bedrock_agentcore_control.types.passthrough_target_configuration._serialize_json(
                 value["passthrough"]
             )
         }
@@ -62,7 +62,7 @@ def serialize_json(value: HttpTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.http_connector_target_configuration
 
         return {
-            "connector": capo_bedrock_agentcore_control.types.http_connector_target_configuration.serialize_json(
+            "connector": capo_bedrock_agentcore_control.types.http_connector_target_configuration._serialize_json(
                 value["connector"]
             )
         }
@@ -70,12 +70,12 @@ def serialize_json(value: HttpTargetConfiguration) -> dict:
         raise SerializationError("HttpTargetConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> HttpTargetConfiguration:
+def _deserialize_json(data: dict) -> HttpTargetConfiguration:
     if data.get("agentcoreRuntime") is not None:
         import capo_bedrock_agentcore_control.types.runtime_target_configuration
 
         return {
-            "agentcoreRuntime": capo_bedrock_agentcore_control.types.runtime_target_configuration.deserialize_json(
+            "agentcoreRuntime": capo_bedrock_agentcore_control.types.runtime_target_configuration._deserialize_json(
                 data["agentcoreRuntime"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> HttpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.passthrough_target_configuration
 
         return {
-            "passthrough": capo_bedrock_agentcore_control.types.passthrough_target_configuration.deserialize_json(
+            "passthrough": capo_bedrock_agentcore_control.types.passthrough_target_configuration._deserialize_json(
                 data["passthrough"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> HttpTargetConfiguration:
         import capo_bedrock_agentcore_control.types.http_connector_target_configuration
 
         return {
-            "connector": capo_bedrock_agentcore_control.types.http_connector_target_configuration.deserialize_json(
+            "connector": capo_bedrock_agentcore_control.types.http_connector_target_configuration._deserialize_json(
                 data["connector"]
             )
         }
@@ -104,13 +104,13 @@ def deserialize_json(data: dict) -> HttpTargetConfiguration:
         raise DeserializationError("HttpTargetConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: HttpTargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HttpTargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agentcoreRuntime" in value:
         import capo_bedrock_agentcore_control.types.runtime_target_configuration
 
         out["agentcoreRuntime"] = (
-            capo_bedrock_agentcore_control.types.runtime_target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.runtime_target_configuration._redact_sensitive(
                 value["agentcoreRuntime"]
             )
         )
@@ -118,7 +118,7 @@ def redact_sensitive(value: HttpTargetConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.passthrough_target_configuration
 
         out["passthrough"] = (
-            capo_bedrock_agentcore_control.types.passthrough_target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.passthrough_target_configuration._redact_sensitive(
                 value["passthrough"]
             )
         )

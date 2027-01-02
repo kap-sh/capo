@@ -25,7 +25,7 @@ class UpdateModelManifestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateModelManifestRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateModelManifestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -33,21 +33,21 @@ def serialize_aws_json_1_0(value: UpdateModelManifestRequest) -> dict:
     if "nodes_to_add" in value:
         import capo_iotfleetwise.types.node_paths
 
-        out["nodesToAdd"] = capo_iotfleetwise.types.node_paths.serialize_aws_json_1_0(
+        out["nodesToAdd"] = capo_iotfleetwise.types.node_paths._serialize_aws_json_1_0(
             value["nodes_to_add"]
         )
     if "nodes_to_remove" in value:
         import capo_iotfleetwise.types.node_paths
 
         out["nodesToRemove"] = (
-            capo_iotfleetwise.types.node_paths.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.node_paths._serialize_aws_json_1_0(
                 value["nodes_to_remove"]
             )
         )
     if "status" in value:
         import capo_iotfleetwise.types.manifest_status
 
-        out["status"] = capo_iotfleetwise.types.manifest_status.serialize_aws_json_1_0(
+        out["status"] = capo_iotfleetwise.types.manifest_status._serialize_aws_json_1_0(
             value["status"]
         )
     return out

@@ -209,7 +209,7 @@ class AsyncInspectorClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncInspectorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -289,7 +289,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddAttributesToFindings")
         )
         input_: capo_inspector.types.add_attributes_to_findings_request.AddAttributesToFindingsRequest = {
@@ -350,7 +350,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssessmentTarget")
         )
         input_: capo_inspector.types.create_assessment_target_request.CreateAssessmentTargetRequest = {
@@ -419,7 +419,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssessmentTemplate")
         )
         input_: capo_inspector.types.create_assessment_template_request.CreateAssessmentTemplateRequest = {
@@ -475,7 +475,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExclusionsPreview")
         )
         input_: capo_inspector.types.create_exclusions_preview_request.CreateExclusionsPreviewRequest = {
@@ -531,7 +531,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceGroup")
         )
         input_: capo_inspector.types.create_resource_group_request.CreateResourceGroupRequest = {
@@ -586,7 +586,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessmentRun")
         )
         input_: capo_inspector.types.delete_assessment_run_request.DeleteAssessmentRunRequest = {
@@ -641,7 +641,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessmentTarget")
         )
         input_: capo_inspector.types.delete_assessment_target_request.DeleteAssessmentTargetRequest = {
@@ -696,7 +696,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessmentTemplate")
         )
         input_: capo_inspector.types.delete_assessment_template_request.DeleteAssessmentTemplateRequest = {
@@ -743,7 +743,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssessmentRuns")
         )
         input_: capo_inspector.types.describe_assessment_runs_request.DescribeAssessmentRunsRequest = {
@@ -790,7 +790,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssessmentTargets")
         )
         input_: capo_inspector.types.describe_assessment_targets_request.DescribeAssessmentTargetsRequest = {
@@ -834,7 +834,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssessmentTemplates")
         )
         input_: capo_inspector.types.describe_assessment_templates_request.DescribeAssessmentTemplatesRequest = {
@@ -874,7 +874,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCrossAccountAccessRole")
         )
 
@@ -920,7 +920,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExclusions")
         )
         input_: capo_inspector.types.describe_exclusions_request.DescribeExclusionsRequest = {
@@ -971,7 +971,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFindings")
         )
         input_: capo_inspector.types.describe_findings_request.DescribeFindingsRequest = {
@@ -1020,7 +1020,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourceGroups")
         )
         input_: capo_inspector.types.describe_resource_groups_request.DescribeResourceGroupsRequest = {
@@ -1075,7 +1075,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRulesPackages")
         )
         input_: capo_inspector.types.describe_rules_packages_request.DescribeRulesPackagesRequest = {
@@ -1133,7 +1133,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssessmentReport")
         )
         input_: capo_inspector.types.get_assessment_report_request.GetAssessmentReportRequest = {
@@ -1196,7 +1196,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExclusionsPreview")
         )
         input_: capo_inspector.types.get_exclusions_preview_request.GetExclusionsPreviewRequest = {
@@ -1288,7 +1288,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryMetadata")
         )
         input_: capo_inspector.types.get_telemetry_metadata_request.GetTelemetryMetadataRequest = {
@@ -1353,7 +1353,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentRunAgents")
         )
         input_: capo_inspector.types.list_assessment_run_agents_request.ListAssessmentRunAgentsRequest = {
@@ -1458,7 +1458,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentRuns")
         )
         input_: capo_inspector.types.list_assessment_runs_request.ListAssessmentRunsRequest = {}
@@ -1560,7 +1560,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentTargets")
         )
         input_: capo_inspector.types.list_assessment_targets_request.ListAssessmentTargetsRequest = {}
@@ -1661,7 +1661,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentTemplates")
         )
         input_: capo_inspector.types.list_assessment_templates_request.ListAssessmentTemplatesRequest = {}
@@ -1756,7 +1756,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventSubscriptions")
         )
         input_: capo_inspector.types.list_event_subscriptions_request.ListEventSubscriptionsRequest = {}
@@ -1843,7 +1843,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExclusions")
         )
         input_: capo_inspector.types.list_exclusions_request.ListExclusionsRequest = {
@@ -1940,7 +1940,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindings")
         )
         input_: capo_inspector.types.list_findings_request.ListFindingsRequest = {}
@@ -2036,7 +2036,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRulesPackages")
         )
         input_: capo_inspector.types.list_rules_packages_request.ListRulesPackagesRequest = {}
@@ -2117,7 +2117,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_inspector.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2181,7 +2181,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PreviewAgents")
         )
         input_: capo_inspector.types.preview_agents_request.PreviewAgentsRequest = {
@@ -2265,7 +2265,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterCrossAccountAccessRole")
         )
         input_: capo_inspector.types.register_cross_account_access_role_request.RegisterCrossAccountAccessRoleRequest = {
@@ -2323,7 +2323,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAttributesFromFindings")
         )
         input_: capo_inspector.types.remove_attributes_from_findings_request.RemoveAttributesFromFindingsRequest = {
@@ -2380,7 +2380,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTagsForResource")
         )
         input_: capo_inspector.types.set_tags_for_resource_request.SetTagsForResourceRequest = {
@@ -2447,7 +2447,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssessmentRun")
         )
         input_: capo_inspector.types.start_assessment_run_request.StartAssessmentRunRequest = {
@@ -2505,7 +2505,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAssessmentRun")
         )
         input_: capo_inspector.types.stop_assessment_run_request.StopAssessmentRunRequest = {
@@ -2566,7 +2566,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubscribeToEvent")
         )
         input_: capo_inspector.types.subscribe_to_event_request.SubscribeToEventRequest = {
@@ -2626,7 +2626,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnsubscribeFromEvent")
         )
         input_: capo_inspector.types.unsubscribe_from_event_request.UnsubscribeFromEventRequest = {
@@ -2686,7 +2686,7 @@ class AsyncInspectorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssessmentTarget")
         )
         input_: capo_inspector.types.update_assessment_target_request.UpdateAssessmentTargetRequest = {

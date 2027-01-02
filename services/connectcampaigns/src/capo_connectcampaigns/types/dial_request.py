@@ -21,24 +21,24 @@ class DialRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialRequest) -> dict:
+def _serialize_json(value: DialRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["phoneNumber"] = value["phone_number"]
     import capo_connectcampaigns.types.time_stamp
 
-    out["expirationTime"] = capo_connectcampaigns.types.time_stamp.serialize_json(
+    out["expirationTime"] = capo_connectcampaigns.types.time_stamp._serialize_json(
         value["expiration_time"]
     )
     import capo_connectcampaigns.types.attributes
 
-    out["attributes"] = capo_connectcampaigns.types.attributes.serialize_json(
+    out["attributes"] = capo_connectcampaigns.types.attributes._serialize_json(
         value["attributes"]
     )
     return out
 
 
-def redact_sensitive(value: DialRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DialRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

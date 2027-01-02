@@ -14,13 +14,13 @@ class PutEvaluationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutEvaluationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutEvaluationsResponse:
     out: PutEvaluationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEvaluations") is not None:
         import capo_config_service.types.evaluations
 
         out["failed_evaluations"] = (
-            capo_config_service.types.evaluations.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluations._deserialize_aws_json_1_1(
                 data["FailedEvaluations"]
             )
         )

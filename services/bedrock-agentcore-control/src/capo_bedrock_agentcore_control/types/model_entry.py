@@ -14,13 +14,13 @@ class ModelEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelEntry) -> dict:
+def _serialize_json(value: ModelEntry) -> dict:
     out: dict = {}
     out["model"] = value["model"]
     return out
 
 
-def deserialize_json(data: dict) -> ModelEntry:
+def _deserialize_json(data: dict) -> ModelEntry:
     out: ModelEntry = {}  # type: ignore[typeddict-item]
     if data.get("model") is not None:
         out["model"] = data["model"]

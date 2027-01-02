@@ -22,12 +22,12 @@ class ListFHIRDatastoresRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFHIRDatastoresRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFHIRDatastoresRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_healthlake.types.datastore_filter
 
-        out["Filter"] = capo_healthlake.types.datastore_filter.serialize_aws_json_1_0(
+        out["Filter"] = capo_healthlake.types.datastore_filter._serialize_aws_json_1_0(
             value["filter"]
         )
     if "next_token" in value:

@@ -17,7 +17,7 @@ class ProductViewAggregationValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProductViewAggregationValue:
+def _deserialize_aws_json_1_1(data: dict) -> ProductViewAggregationValue:
     out: ProductViewAggregationValue = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewAggregationValue:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProductViewAggregationValue:
+def _deserialize_cbor(data: dict) -> ProductViewAggregationValue:
     out: ProductViewAggregationValue = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

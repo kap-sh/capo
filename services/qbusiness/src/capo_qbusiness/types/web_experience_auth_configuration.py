@@ -21,7 +21,7 @@ WebExperienceAuthConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebExperienceAuthConfiguration) -> dict:
+def _serialize_json(value: WebExperienceAuthConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WebExperienceAuthConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: WebExperienceAuthConfiguration) -> dict:
         import capo_qbusiness.types.saml_configuration
 
         return {
-            "samlConfiguration": capo_qbusiness.types.saml_configuration.serialize_json(
+            "samlConfiguration": capo_qbusiness.types.saml_configuration._serialize_json(
                 value["samlConfiguration"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: WebExperienceAuthConfiguration) -> dict:
         raise SerializationError("WebExperienceAuthConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> WebExperienceAuthConfiguration:
+def _deserialize_json(data: dict) -> WebExperienceAuthConfiguration:
     if data.get("samlConfiguration") is not None:
         import capo_qbusiness.types.saml_configuration
 
         return {
-            "samlConfiguration": capo_qbusiness.types.saml_configuration.deserialize_json(
+            "samlConfiguration": capo_qbusiness.types.saml_configuration._deserialize_json(
                 data["samlConfiguration"]
             )
         }

@@ -25,7 +25,7 @@ class CollectionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CollectionSummary:
+def _deserialize_xml(el: Element) -> CollectionSummary:
     out: CollectionSummary = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:

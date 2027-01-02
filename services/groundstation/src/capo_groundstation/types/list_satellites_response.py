@@ -17,14 +17,14 @@ class ListSatellitesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSatellitesResponse:
+def _deserialize_json(data: dict) -> ListSatellitesResponse:
     out: ListSatellitesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("satellites") is not None:
         import capo_groundstation.types.satellite_list
 
-        out["satellites"] = capo_groundstation.types.satellite_list.deserialize_json(
+        out["satellites"] = capo_groundstation.types.satellite_list._deserialize_json(
             data["satellites"]
         )
     return out

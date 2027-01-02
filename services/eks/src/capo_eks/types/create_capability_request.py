@@ -33,31 +33,31 @@ class CreateCapabilityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCapabilityRequest) -> dict:
+def _serialize_json(value: CreateCapabilityRequest) -> dict:
     out: dict = {}
     out["capabilityName"] = value["capability_name"]
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     import capo_eks.types.capability_type
 
-    out["type"] = capo_eks.types.capability_type.serialize_json(value["type"])
+    out["type"] = capo_eks.types.capability_type._serialize_json(value["type"])
     out["roleArn"] = value["role_arn"]
     if "configuration" in value:
         import capo_eks.types.capability_configuration_request
 
         out["configuration"] = (
-            capo_eks.types.capability_configuration_request.serialize_json(
+            capo_eks.types.capability_configuration_request._serialize_json(
                 value["configuration"]
             )
         )
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     import capo_eks.types.capability_delete_propagation_policy
 
     out["deletePropagationPolicy"] = (
-        capo_eks.types.capability_delete_propagation_policy.serialize_json(
+        capo_eks.types.capability_delete_propagation_policy._serialize_json(
             value["delete_propagation_policy"]
         )
     )

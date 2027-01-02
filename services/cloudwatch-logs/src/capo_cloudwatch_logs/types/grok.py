@@ -17,7 +17,7 @@ class Grok(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Grok) -> dict:
+def _serialize_aws_json_1_1(value: Grok) -> dict:
     out: dict = {}
     if "source" in value:
         out["source"] = value["source"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: Grok) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Grok:
+def _deserialize_aws_json_1_1(data: dict) -> Grok:
     out: Grok = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

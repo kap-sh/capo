@@ -11,7 +11,7 @@ ProjectContinuousIntegrationScanConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProjectContinuousIntegrationScanConfigurationList:
+def _deserialize_json(data: list) -> ProjectContinuousIntegrationScanConfigurationList:
     import capo_inspector2.types.project_continuous_integration_scan_configuration
 
     out: ProjectContinuousIntegrationScanConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProjectContinuousIntegrationScanConfiguratio
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.project_continuous_integration_scan_configuration.deserialize_json(
+            capo_inspector2.types.project_continuous_integration_scan_configuration._deserialize_json(
                 item
             )
         )

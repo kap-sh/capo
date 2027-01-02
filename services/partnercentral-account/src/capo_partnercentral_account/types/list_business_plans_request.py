@@ -40,7 +40,7 @@ class ListBusinessPlansRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBusinessPlansRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBusinessPlansRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ListBusinessPlansRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_status
 
         out["Status"] = (
-            capo_partnercentral_account.types.business_plan_status.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListBusinessPlansRequest) -> dict:
         import capo_partnercentral_account.types.business_plan_location
 
         out["Location"] = (
-            capo_partnercentral_account.types.business_plan_location.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_location._serialize_aws_json_1_0(
                 value["location"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: ListBusinessPlansRequest) -> dict:
         import capo_partnercentral_account.types.date_time
 
         out["EndedAfter"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._serialize_aws_json_1_0(
                 value["ended_after"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: ListBusinessPlansRequest) -> dict:
         import capo_partnercentral_account.types.date_time
 
         out["EndedBefore"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._serialize_aws_json_1_0(
                 value["ended_before"]
             )
         )

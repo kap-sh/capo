@@ -9,12 +9,12 @@ DeployedImages: TypeAlias = list["capo_sagemaker.types.deployed_image.DeployedIm
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeployedImages:
+def _deserialize_aws_json_1_1(data: list) -> DeployedImages:
     import capo_sagemaker.types.deployed_image
 
     out: DeployedImages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.deployed_image.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.deployed_image._deserialize_aws_json_1_1(item))
     return out

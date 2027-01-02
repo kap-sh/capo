@@ -16,7 +16,7 @@ class KinesisVideoStreamConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamConfigurationUpdate) -> dict:
+def _serialize_json(value: KinesisVideoStreamConfigurationUpdate) -> dict:
     out: dict = {}
     if "data_retention_in_hours" in value:
         out["DataRetentionInHours"] = value["data_retention_in_hours"]

@@ -21,13 +21,13 @@ class NetworkTrafficConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkTrafficConfig) -> dict:
+def _serialize_json(value: NetworkTrafficConfig) -> dict:
     out: dict = {}
     if "rules" in value:
         import capo_securityagent.types.network_traffic_rule_list
 
         out["rules"] = (
-            capo_securityagent.types.network_traffic_rule_list.serialize_json(
+            capo_securityagent.types.network_traffic_rule_list._serialize_json(
                 value["rules"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: NetworkTrafficConfig) -> dict:
         import capo_securityagent.types.custom_header_list
 
         out["customHeaders"] = (
-            capo_securityagent.types.custom_header_list.serialize_json(
+            capo_securityagent.types.custom_header_list._serialize_json(
                 value["custom_headers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkTrafficConfig:
+def _deserialize_json(data: dict) -> NetworkTrafficConfig:
     out: NetworkTrafficConfig = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_securityagent.types.network_traffic_rule_list
 
         out["rules"] = (
-            capo_securityagent.types.network_traffic_rule_list.deserialize_json(
+            capo_securityagent.types.network_traffic_rule_list._deserialize_json(
                 data["rules"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> NetworkTrafficConfig:
         import capo_securityagent.types.custom_header_list
 
         out["custom_headers"] = (
-            capo_securityagent.types.custom_header_list.deserialize_json(
+            capo_securityagent.types.custom_header_list._deserialize_json(
                 data["customHeaders"]
             )
         )

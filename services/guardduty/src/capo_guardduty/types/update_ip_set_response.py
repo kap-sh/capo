@@ -8,6 +8,6 @@ class UpdateIPSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIPSetResponse:
+def _deserialize_json(data: dict) -> UpdateIPSetResponse:
     out: UpdateIPSetResponse = {}  # type: ignore[typeddict-item]
     return out

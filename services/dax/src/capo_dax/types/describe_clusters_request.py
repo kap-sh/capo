@@ -20,12 +20,12 @@ class DescribeClustersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClustersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClustersRequest) -> dict:
     out: dict = {}
     if "cluster_names" in value:
         import capo_dax.types.cluster_name_list
 
-        out["ClusterNames"] = capo_dax.types.cluster_name_list.serialize_aws_json_1_1(
+        out["ClusterNames"] = capo_dax.types.cluster_name_list._serialize_aws_json_1_1(
             value["cluster_names"]
         )
     if "max_results" in value:

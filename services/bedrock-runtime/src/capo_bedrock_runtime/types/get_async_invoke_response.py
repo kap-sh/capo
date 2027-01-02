@@ -40,7 +40,7 @@ class GetAsyncInvokeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAsyncInvokeResponse:
+def _deserialize_json(data: dict) -> GetAsyncInvokeResponse:
     out: GetAsyncInvokeResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationArn") is not None:
         out["invocation_arn"] = data["invocationArn"]
@@ -55,8 +55,10 @@ def deserialize_json(data: dict) -> GetAsyncInvokeResponse:
     if data.get("status") is not None:
         import capo_bedrock_runtime.types.async_invoke_status
 
-        out["status"] = capo_bedrock_runtime.types.async_invoke_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_bedrock_runtime.types.async_invoke_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -69,7 +71,7 @@ def deserialize_json(data: dict) -> GetAsyncInvokeResponse:
     if data.get("submitTime") is not None:
         import capo_bedrock_runtime.types.timestamp
 
-        out["submit_time"] = capo_bedrock_runtime.types.timestamp.deserialize_json(
+        out["submit_time"] = capo_bedrock_runtime.types.timestamp._deserialize_json(
             data["submitTime"]
         )
     else:
@@ -82,21 +84,21 @@ def deserialize_json(data: dict) -> GetAsyncInvokeResponse:
         import capo_bedrock_runtime.types.timestamp
 
         out["last_modified_time"] = (
-            capo_bedrock_runtime.types.timestamp.deserialize_json(
+            capo_bedrock_runtime.types.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_bedrock_runtime.types.timestamp
 
-        out["end_time"] = capo_bedrock_runtime.types.timestamp.deserialize_json(
+        out["end_time"] = capo_bedrock_runtime.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("outputDataConfig") is not None:
         import capo_bedrock_runtime.types.async_invoke_output_data_config
 
         out["output_data_config"] = (
-            capo_bedrock_runtime.types.async_invoke_output_data_config.deserialize_json(
+            capo_bedrock_runtime.types.async_invoke_output_data_config._deserialize_json(
                 data["outputDataConfig"]
             )
         )
@@ -105,7 +107,7 @@ def deserialize_json(data: dict) -> GetAsyncInvokeResponse:
     return out
 
 
-def redact_sensitive(value: GetAsyncInvokeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAsyncInvokeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "failure_message" in value:
         out["failure_message"] = "*** Sensitive Data Redacted ***"

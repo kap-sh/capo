@@ -11,10 +11,12 @@ DomainValidationOptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainValidationOptionList) -> list:
+def _serialize_aws_json_1_1(value: DomainValidationOptionList) -> list:
     import capo_acm.types.domain_validation_option
 
     out: list = []
     for item in value:
-        out.append(capo_acm.types.domain_validation_option.serialize_aws_json_1_1(item))
+        out.append(
+            capo_acm.types.domain_validation_option._serialize_aws_json_1_1(item)
+        )
     return out

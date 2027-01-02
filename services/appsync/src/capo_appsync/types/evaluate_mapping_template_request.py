@@ -17,7 +17,7 @@ class EvaluateMappingTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateMappingTemplateRequest) -> dict:
+def _serialize_json(value: EvaluateMappingTemplateRequest) -> dict:
     out: dict = {}
     out["template"] = value["template"]
     out["context"] = value["context"]

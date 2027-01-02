@@ -17,12 +17,12 @@ class BatchGetCommitsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCommitsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetCommitsInput) -> dict:
     out: dict = {}
     import capo_codecommit.types.commit_ids_input_list
 
     out["commitIds"] = (
-        capo_codecommit.types.commit_ids_input_list.serialize_aws_json_1_1(
+        capo_codecommit.types.commit_ids_input_list._serialize_aws_json_1_1(
             value["commit_ids"]
         )
     )

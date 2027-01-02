@@ -38,7 +38,7 @@ class UpdateEntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEntityRequest) -> dict:
+def _serialize_json(value: UpdateEntityRequest) -> dict:
     out: dict = {}
     if "entity_name" in value:
         out["entityName"] = value["entity_name"]
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateEntityRequest) -> dict:
         import capo_iottwinmaker.types.component_updates_map_request
 
         out["componentUpdates"] = (
-            capo_iottwinmaker.types.component_updates_map_request.serialize_json(
+            capo_iottwinmaker.types.component_updates_map_request._serialize_json(
                 value["component_updates"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: UpdateEntityRequest) -> dict:
         import capo_iottwinmaker.types.composite_component_updates_map_request
 
         out["compositeComponentUpdates"] = (
-            capo_iottwinmaker.types.composite_component_updates_map_request.serialize_json(
+            capo_iottwinmaker.types.composite_component_updates_map_request._serialize_json(
                 value["composite_component_updates"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateEntityRequest) -> dict:
         import capo_iottwinmaker.types.parent_entity_update_request
 
         out["parentEntityUpdate"] = (
-            capo_iottwinmaker.types.parent_entity_update_request.serialize_json(
+            capo_iottwinmaker.types.parent_entity_update_request._serialize_json(
                 value["parent_entity_update"]
             )
         )

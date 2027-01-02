@@ -15,26 +15,26 @@ class Mpeg2FilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2FilterSettings) -> dict:
+def _serialize_json(value: Mpeg2FilterSettings) -> dict:
     out: dict = {}
     if "temporal_filter_settings" in value:
         import capo_medialive.types.temporal_filter_settings
 
         out["temporalFilterSettings"] = (
-            capo_medialive.types.temporal_filter_settings.serialize_json(
+            capo_medialive.types.temporal_filter_settings._serialize_json(
                 value["temporal_filter_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Mpeg2FilterSettings:
+def _deserialize_json(data: dict) -> Mpeg2FilterSettings:
     out: Mpeg2FilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("temporalFilterSettings") is not None:
         import capo_medialive.types.temporal_filter_settings
 
         out["temporal_filter_settings"] = (
-            capo_medialive.types.temporal_filter_settings.deserialize_json(
+            capo_medialive.types.temporal_filter_settings._deserialize_json(
                 data["temporalFilterSettings"]
             )
         )

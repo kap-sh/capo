@@ -20,6 +20,6 @@ class ListFlowAliasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFlowAliasesRequest) -> dict:
+def _serialize_json(value: ListFlowAliasesRequest) -> dict:
     out: dict = {}
     return out

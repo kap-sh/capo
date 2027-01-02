@@ -19,7 +19,7 @@ class ListOriginEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOriginEndpointsResponse:
+def _deserialize_json(data: dict) -> ListOriginEndpointsResponse:
     out: ListOriginEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListOriginEndpointsResponse:
         import capo_mediapackage.types.__list_of_origin_endpoint
 
         out["origin_endpoints"] = (
-            capo_mediapackage.types.__list_of_origin_endpoint.deserialize_json(
+            capo_mediapackage.types.__list_of_origin_endpoint._deserialize_json(
                 data["originEndpoints"]
             )
         )

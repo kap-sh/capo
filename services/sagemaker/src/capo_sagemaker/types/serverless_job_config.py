@@ -39,33 +39,33 @@ class ServerlessJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServerlessJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: ServerlessJobConfig) -> dict:
     out: dict = {}
     out["BaseModelArn"] = value["base_model_arn"]
     if "accept_eula" in value:
         out["AcceptEula"] = value["accept_eula"]
     import capo_sagemaker.types.serverless_job_type
 
-    out["JobType"] = capo_sagemaker.types.serverless_job_type.serialize_aws_json_1_1(
+    out["JobType"] = capo_sagemaker.types.serverless_job_type._serialize_aws_json_1_1(
         value["job_type"]
     )
     if "customization_technique" in value:
         import capo_sagemaker.types.customization_technique
 
         out["CustomizationTechnique"] = (
-            capo_sagemaker.types.customization_technique.serialize_aws_json_1_1(
+            capo_sagemaker.types.customization_technique._serialize_aws_json_1_1(
                 value["customization_technique"]
             )
         )
     if "peft" in value:
         import capo_sagemaker.types.peft
 
-        out["Peft"] = capo_sagemaker.types.peft.serialize_aws_json_1_1(value["peft"])
+        out["Peft"] = capo_sagemaker.types.peft._serialize_aws_json_1_1(value["peft"])
     if "evaluation_type" in value:
         import capo_sagemaker.types.evaluation_type
 
         out["EvaluationType"] = (
-            capo_sagemaker.types.evaluation_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.evaluation_type._serialize_aws_json_1_1(
                 value["evaluation_type"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: ServerlessJobConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServerlessJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ServerlessJobConfig:
     out: ServerlessJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("BaseModelArn") is not None:
         out["base_model_arn"] = data["BaseModelArn"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServerlessJobConfig:
         import capo_sagemaker.types.serverless_job_type
 
         out["job_type"] = (
-            capo_sagemaker.types.serverless_job_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.serverless_job_type._deserialize_aws_json_1_1(
                 data["JobType"]
             )
         )
@@ -102,19 +102,19 @@ def deserialize_aws_json_1_1(data: dict) -> ServerlessJobConfig:
         import capo_sagemaker.types.customization_technique
 
         out["customization_technique"] = (
-            capo_sagemaker.types.customization_technique.deserialize_aws_json_1_1(
+            capo_sagemaker.types.customization_technique._deserialize_aws_json_1_1(
                 data["CustomizationTechnique"]
             )
         )
     if data.get("Peft") is not None:
         import capo_sagemaker.types.peft
 
-        out["peft"] = capo_sagemaker.types.peft.deserialize_aws_json_1_1(data["Peft"])
+        out["peft"] = capo_sagemaker.types.peft._deserialize_aws_json_1_1(data["Peft"])
     if data.get("EvaluationType") is not None:
         import capo_sagemaker.types.evaluation_type
 
         out["evaluation_type"] = (
-            capo_sagemaker.types.evaluation_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.evaluation_type._deserialize_aws_json_1_1(
                 data["EvaluationType"]
             )
         )

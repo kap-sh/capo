@@ -19,19 +19,19 @@ class CustomAuthCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomAuthCredentials) -> dict:
+def _serialize_json(value: CustomAuthCredentials) -> dict:
     out: dict = {}
     out["customAuthenticationType"] = value["custom_authentication_type"]
     if "credentials_map" in value:
         import capo_appflow.types.credentials_map
 
-        out["credentialsMap"] = capo_appflow.types.credentials_map.serialize_json(
+        out["credentialsMap"] = capo_appflow.types.credentials_map._serialize_json(
             value["credentials_map"]
         )
     return out
 
 
-def redact_sensitive(value: CustomAuthCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: CustomAuthCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials_map" in value:
         out["credentials_map"] = "*** Sensitive Data Redacted ***"

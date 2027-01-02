@@ -12,5 +12,5 @@ TopicState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TopicState:
+def _deserialize_json(data: str) -> TopicState:
     return cast(TopicState, data)

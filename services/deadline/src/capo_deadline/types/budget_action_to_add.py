@@ -20,11 +20,11 @@ class BudgetActionToAdd(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetActionToAdd) -> dict:
+def _serialize_json(value: BudgetActionToAdd) -> dict:
     out: dict = {}
     import capo_deadline.types.budget_action_type
 
-    out["type"] = capo_deadline.types.budget_action_type.serialize_json(value["type"])
+    out["type"] = capo_deadline.types.budget_action_type._serialize_json(value["type"])
     out["thresholdPercentage"] = (
         "NaN"
         if value["threshold_percentage"] != value["threshold_percentage"]
@@ -39,7 +39,7 @@ def serialize_json(value: BudgetActionToAdd) -> dict:
     return out
 
 
-def redact_sensitive(value: BudgetActionToAdd) -> dict[str, Any]:
+def _redact_sensitive(value: BudgetActionToAdd) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

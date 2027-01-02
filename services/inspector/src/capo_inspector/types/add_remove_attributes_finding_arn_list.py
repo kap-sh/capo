@@ -9,5 +9,5 @@ AddRemoveAttributesFindingArnList: TypeAlias = list["capo_inspector.types.arn.Ar
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddRemoveAttributesFindingArnList) -> list:
+def _serialize_aws_json_1_1(value: AddRemoveAttributesFindingArnList) -> list:
     return list(value)

@@ -14,10 +14,10 @@ class PutPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPolicyRequest) -> dict:
+def _serialize_json(value: PutPolicyRequest) -> dict:
     out: dict = {}
     if "policy" in value:
         import capo_mediaconvert.types.policy
 
-        out["policy"] = capo_mediaconvert.types.policy.serialize_json(value["policy"])
+        out["policy"] = capo_mediaconvert.types.policy._serialize_json(value["policy"])
     return out

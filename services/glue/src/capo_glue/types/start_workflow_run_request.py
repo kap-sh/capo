@@ -19,14 +19,14 @@ class StartWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartWorkflowRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartWorkflowRunRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "run_properties" in value:
         import capo_glue.types.workflow_run_properties
 
         out["RunProperties"] = (
-            capo_glue.types.workflow_run_properties.serialize_aws_json_1_1(
+            capo_glue.types.workflow_run_properties._serialize_aws_json_1_1(
                 value["run_properties"]
             )
         )

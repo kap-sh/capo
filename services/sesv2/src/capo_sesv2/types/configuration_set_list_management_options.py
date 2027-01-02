@@ -17,7 +17,7 @@ class ConfigurationSetListManagementOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationSetListManagementOptions) -> dict:
+def _serialize_json(value: ConfigurationSetListManagementOptions) -> dict:
     out: dict = {}
     out["ContactListName"] = value["contact_list_name"]
     if "topic_name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ConfigurationSetListManagementOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationSetListManagementOptions:
+def _deserialize_json(data: dict) -> ConfigurationSetListManagementOptions:
     out: ConfigurationSetListManagementOptions = {}  # type: ignore[typeddict-item]
     if data.get("ContactListName") is not None:
         out["contact_list_name"] = data["ContactListName"]

@@ -14,14 +14,14 @@ class OptimizationSageMakerModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationSageMakerModel) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationSageMakerModel) -> dict:
     out: dict = {}
     if "model_name" in value:
         out["ModelName"] = value["model_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationSageMakerModel:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationSageMakerModel:
     out: OptimizationSageMakerModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]

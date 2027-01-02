@@ -86,7 +86,7 @@ class ThemeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTheme")
         )
         input_: capo_amplifyuibuilder.types.create_theme_request.CreateThemeRequest = {
@@ -142,7 +142,7 @@ class ThemeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTheme")
         )
         input_: capo_amplifyuibuilder.types.get_theme_request.GetThemeRequest = {
@@ -199,7 +199,7 @@ class ThemeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTheme")
         )
         input_: capo_amplifyuibuilder.types.update_theme_request.UpdateThemeRequest = {
@@ -254,7 +254,7 @@ class ThemeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTheme")
         )
         input_: capo_amplifyuibuilder.types.delete_theme_request.DeleteThemeRequest = {
@@ -310,7 +310,7 @@ class ThemeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListThemes")
         )
         input_: capo_amplifyuibuilder.types.list_themes_request.ListThemesRequest = {
@@ -365,7 +365,7 @@ class ThemeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportThemes")
         )
         input_: capo_amplifyuibuilder.types.export_themes_request.ExportThemesRequest = {
@@ -428,7 +428,7 @@ class AsyncThemeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTheme")
         )
         input_: capo_amplifyuibuilder.types.create_theme_request.CreateThemeRequest = {
@@ -485,7 +485,7 @@ class AsyncThemeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTheme")
         )
         input_: capo_amplifyuibuilder.types.get_theme_request.GetThemeRequest = {
@@ -543,7 +543,7 @@ class AsyncThemeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTheme")
         )
         input_: capo_amplifyuibuilder.types.update_theme_request.UpdateThemeRequest = {
@@ -599,7 +599,7 @@ class AsyncThemeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTheme")
         )
         input_: capo_amplifyuibuilder.types.delete_theme_request.DeleteThemeRequest = {
@@ -656,7 +656,7 @@ class AsyncThemeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListThemes")
         )
         input_: capo_amplifyuibuilder.types.list_themes_request.ListThemesRequest = {
@@ -712,7 +712,7 @@ class AsyncThemeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportThemes")
         )
         input_: capo_amplifyuibuilder.types.export_themes_request.ExportThemesRequest = {

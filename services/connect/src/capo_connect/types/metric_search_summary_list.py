@@ -11,12 +11,12 @@ MetricSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricSearchSummaryList:
+def _deserialize_json(data: list) -> MetricSearchSummaryList:
     import capo_connect.types.metric_definition
 
     out: MetricSearchSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.metric_definition.deserialize_json(item))
+        out.append(capo_connect.types.metric_definition._deserialize_json(item))
     return out

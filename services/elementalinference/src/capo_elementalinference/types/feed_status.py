@@ -14,5 +14,5 @@ FeedStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FeedStatus:
+def _deserialize_json(data: str) -> FeedStatus:
     return cast(FeedStatus, data)

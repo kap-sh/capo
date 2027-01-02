@@ -17,13 +17,13 @@ class RemoveTagsFromResourceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromResourceMessage) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromResourceMessage) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_database_migration_service.types.key_list
 
     out["TagKeys"] = (
-        capo_database_migration_service.types.key_list.serialize_aws_json_1_1(
+        capo_database_migration_service.types.key_list._serialize_aws_json_1_1(
             value["tag_keys"]
         )
     )

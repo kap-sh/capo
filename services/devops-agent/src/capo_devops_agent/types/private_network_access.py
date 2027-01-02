@@ -19,14 +19,14 @@ class PrivateNetworkAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateNetworkAccess) -> dict:
+def _serialize_json(value: PrivateNetworkAccess) -> dict:
     out: dict = {}
     out["privateConnectionName"] = value["private_connection_name"]
     out["runtimeRoleArn"] = value["runtime_role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PrivateNetworkAccess:
+def _deserialize_json(data: dict) -> PrivateNetworkAccess:
     out: PrivateNetworkAccess = {}  # type: ignore[typeddict-item]
     if data.get("privateConnectionName") is not None:
         out["private_connection_name"] = data["privateConnectionName"]

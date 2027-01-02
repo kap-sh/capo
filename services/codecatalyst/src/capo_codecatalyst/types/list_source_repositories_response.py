@@ -18,13 +18,13 @@ class ListSourceRepositoriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceRepositoriesResponse:
+def _deserialize_json(data: dict) -> ListSourceRepositoriesResponse:
     out: ListSourceRepositoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_codecatalyst.types.list_source_repositories_items
 
         out["items"] = (
-            capo_codecatalyst.types.list_source_repositories_items.deserialize_json(
+            capo_codecatalyst.types.list_source_repositories_items._deserialize_json(
                 data["items"]
             )
         )

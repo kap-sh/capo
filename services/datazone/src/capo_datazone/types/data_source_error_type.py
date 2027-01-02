@@ -14,5 +14,5 @@ DataSourceErrorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataSourceErrorType:
+def _deserialize_json(data: str) -> DataSourceErrorType:
     return cast(DataSourceErrorType, data)

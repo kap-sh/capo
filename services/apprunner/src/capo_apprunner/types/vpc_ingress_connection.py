@@ -48,7 +48,7 @@ class VpcIngressConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VpcIngressConnection:
+def _deserialize_aws_json_1_0(data: dict) -> VpcIngressConnection:
     out: VpcIngressConnection = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionArn") is not None:
         out["vpc_ingress_connection_arn"] = data["VpcIngressConnectionArn"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> VpcIngressConnection:
         import capo_apprunner.types.vpc_ingress_connection_status
 
         out["status"] = (
-            capo_apprunner.types.vpc_ingress_connection_status.deserialize_aws_json_1_0(
+            capo_apprunner.types.vpc_ingress_connection_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -72,20 +72,20 @@ def deserialize_aws_json_1_0(data: dict) -> VpcIngressConnection:
         import capo_apprunner.types.ingress_vpc_configuration
 
         out["ingress_vpc_configuration"] = (
-            capo_apprunner.types.ingress_vpc_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.ingress_vpc_configuration._deserialize_aws_json_1_0(
                 data["IngressVpcConfiguration"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["created_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("DeletedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["deleted_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["deleted_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["DeletedAt"]
         )
     return out

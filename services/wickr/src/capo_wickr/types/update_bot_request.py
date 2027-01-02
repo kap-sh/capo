@@ -27,7 +27,7 @@ class UpdateBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBotRequest) -> dict:
+def _serialize_json(value: UpdateBotRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateBotRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateBotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "challenge" in value:
         out["challenge"] = "*** Sensitive Data Redacted ***"

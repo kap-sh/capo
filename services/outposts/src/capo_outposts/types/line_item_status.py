@@ -16,5 +16,5 @@ LineItemStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LineItemStatus:
+def _deserialize_json(data: str) -> LineItemStatus:
     return cast(LineItemStatus, data)

@@ -41,7 +41,7 @@ class CreateDataIntegrationAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataIntegrationAssociationRequest) -> dict:
+def _serialize_json(value: CreateDataIntegrationAssociationRequest) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["ClientId"] = value["client_id"]
@@ -49,7 +49,7 @@ def serialize_json(value: CreateDataIntegrationAssociationRequest) -> dict:
         import capo_appintegrations.types.object_configuration
 
         out["ObjectConfiguration"] = (
-            capo_appintegrations.types.object_configuration.serialize_json(
+            capo_appintegrations.types.object_configuration._serialize_json(
                 value["object_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CreateDataIntegrationAssociationRequest) -> dict:
         import capo_appintegrations.types.client_association_metadata
 
         out["ClientAssociationMetadata"] = (
-            capo_appintegrations.types.client_association_metadata.serialize_json(
+            capo_appintegrations.types.client_association_metadata._serialize_json(
                 value["client_association_metadata"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateDataIntegrationAssociationRequest) -> dict:
         import capo_appintegrations.types.execution_configuration
 
         out["ExecutionConfiguration"] = (
-            capo_appintegrations.types.execution_configuration.serialize_json(
+            capo_appintegrations.types.execution_configuration._serialize_json(
                 value["execution_configuration"]
             )
         )

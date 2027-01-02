@@ -14,14 +14,14 @@ class SimpleClusterMarker(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleClusterMarker) -> dict:
+def _serialize_json(value: SimpleClusterMarker) -> dict:
     out: dict = {}
     if "color" in value:
         out["Color"] = value["color"]
     return out
 
 
-def deserialize_json(data: dict) -> SimpleClusterMarker:
+def _deserialize_json(data: dict) -> SimpleClusterMarker:
     out: SimpleClusterMarker = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]

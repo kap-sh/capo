@@ -17,7 +17,7 @@ class ResultReuseByAgeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultReuseByAgeConfiguration) -> dict:
+def _serialize_json(value: ResultReuseByAgeConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     if "max_age_in_minutes" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ResultReuseByAgeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResultReuseByAgeConfiguration:
+def _deserialize_json(data: dict) -> ResultReuseByAgeConfiguration:
     out: ResultReuseByAgeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

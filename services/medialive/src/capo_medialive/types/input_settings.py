@@ -62,13 +62,13 @@ class InputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSettings) -> dict:
+def _serialize_json(value: InputSettings) -> dict:
     out: dict = {}
     if "audio_selectors" in value:
         import capo_medialive.types.__list_of_audio_selector
 
         out["audioSelectors"] = (
-            capo_medialive.types.__list_of_audio_selector.serialize_json(
+            capo_medialive.types.__list_of_audio_selector._serialize_json(
                 value["audio_selectors"]
             )
         )
@@ -76,35 +76,39 @@ def serialize_json(value: InputSettings) -> dict:
         import capo_medialive.types.__list_of_caption_selector
 
         out["captionSelectors"] = (
-            capo_medialive.types.__list_of_caption_selector.serialize_json(
+            capo_medialive.types.__list_of_caption_selector._serialize_json(
                 value["caption_selectors"]
             )
         )
     if "deblock_filter" in value:
         import capo_medialive.types.input_deblock_filter
 
-        out["deblockFilter"] = capo_medialive.types.input_deblock_filter.serialize_json(
-            value["deblock_filter"]
+        out["deblockFilter"] = (
+            capo_medialive.types.input_deblock_filter._serialize_json(
+                value["deblock_filter"]
+            )
         )
     if "denoise_filter" in value:
         import capo_medialive.types.input_denoise_filter
 
-        out["denoiseFilter"] = capo_medialive.types.input_denoise_filter.serialize_json(
-            value["denoise_filter"]
+        out["denoiseFilter"] = (
+            capo_medialive.types.input_denoise_filter._serialize_json(
+                value["denoise_filter"]
+            )
         )
     if "filter_strength" in value:
         out["filterStrength"] = value["filter_strength"]
     if "input_filter" in value:
         import capo_medialive.types.input_filter
 
-        out["inputFilter"] = capo_medialive.types.input_filter.serialize_json(
+        out["inputFilter"] = capo_medialive.types.input_filter._serialize_json(
             value["input_filter"]
         )
     if "network_input_settings" in value:
         import capo_medialive.types.network_input_settings
 
         out["networkInputSettings"] = (
-            capo_medialive.types.network_input_settings.serialize_json(
+            capo_medialive.types.network_input_settings._serialize_json(
                 value["network_input_settings"]
             )
         )
@@ -114,7 +118,7 @@ def serialize_json(value: InputSettings) -> dict:
         import capo_medialive.types.smpte2038_data_preference
 
         out["smpte2038DataPreference"] = (
-            capo_medialive.types.smpte2038_data_preference.serialize_json(
+            capo_medialive.types.smpte2038_data_preference._serialize_json(
                 value["smpte2038_data_preference"]
             )
         )
@@ -122,26 +126,26 @@ def serialize_json(value: InputSettings) -> dict:
         import capo_medialive.types.input_source_end_behavior
 
         out["sourceEndBehavior"] = (
-            capo_medialive.types.input_source_end_behavior.serialize_json(
+            capo_medialive.types.input_source_end_behavior._serialize_json(
                 value["source_end_behavior"]
             )
         )
     if "video_selector" in value:
         import capo_medialive.types.video_selector
 
-        out["videoSelector"] = capo_medialive.types.video_selector.serialize_json(
+        out["videoSelector"] = capo_medialive.types.video_selector._serialize_json(
             value["video_selector"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InputSettings:
+def _deserialize_json(data: dict) -> InputSettings:
     out: InputSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioSelectors") is not None:
         import capo_medialive.types.__list_of_audio_selector
 
         out["audio_selectors"] = (
-            capo_medialive.types.__list_of_audio_selector.deserialize_json(
+            capo_medialive.types.__list_of_audio_selector._deserialize_json(
                 data["audioSelectors"]
             )
         )
@@ -149,7 +153,7 @@ def deserialize_json(data: dict) -> InputSettings:
         import capo_medialive.types.__list_of_caption_selector
 
         out["caption_selectors"] = (
-            capo_medialive.types.__list_of_caption_selector.deserialize_json(
+            capo_medialive.types.__list_of_caption_selector._deserialize_json(
                 data["captionSelectors"]
             )
         )
@@ -157,7 +161,7 @@ def deserialize_json(data: dict) -> InputSettings:
         import capo_medialive.types.input_deblock_filter
 
         out["deblock_filter"] = (
-            capo_medialive.types.input_deblock_filter.deserialize_json(
+            capo_medialive.types.input_deblock_filter._deserialize_json(
                 data["deblockFilter"]
             )
         )
@@ -165,7 +169,7 @@ def deserialize_json(data: dict) -> InputSettings:
         import capo_medialive.types.input_denoise_filter
 
         out["denoise_filter"] = (
-            capo_medialive.types.input_denoise_filter.deserialize_json(
+            capo_medialive.types.input_denoise_filter._deserialize_json(
                 data["denoiseFilter"]
             )
         )
@@ -174,14 +178,14 @@ def deserialize_json(data: dict) -> InputSettings:
     if data.get("inputFilter") is not None:
         import capo_medialive.types.input_filter
 
-        out["input_filter"] = capo_medialive.types.input_filter.deserialize_json(
+        out["input_filter"] = capo_medialive.types.input_filter._deserialize_json(
             data["inputFilter"]
         )
     if data.get("networkInputSettings") is not None:
         import capo_medialive.types.network_input_settings
 
         out["network_input_settings"] = (
-            capo_medialive.types.network_input_settings.deserialize_json(
+            capo_medialive.types.network_input_settings._deserialize_json(
                 data["networkInputSettings"]
             )
         )
@@ -191,7 +195,7 @@ def deserialize_json(data: dict) -> InputSettings:
         import capo_medialive.types.smpte2038_data_preference
 
         out["smpte2038_data_preference"] = (
-            capo_medialive.types.smpte2038_data_preference.deserialize_json(
+            capo_medialive.types.smpte2038_data_preference._deserialize_json(
                 data["smpte2038DataPreference"]
             )
         )
@@ -199,14 +203,14 @@ def deserialize_json(data: dict) -> InputSettings:
         import capo_medialive.types.input_source_end_behavior
 
         out["source_end_behavior"] = (
-            capo_medialive.types.input_source_end_behavior.deserialize_json(
+            capo_medialive.types.input_source_end_behavior._deserialize_json(
                 data["sourceEndBehavior"]
             )
         )
     if data.get("videoSelector") is not None:
         import capo_medialive.types.video_selector
 
-        out["video_selector"] = capo_medialive.types.video_selector.deserialize_json(
+        out["video_selector"] = capo_medialive.types.video_selector._deserialize_json(
             data["videoSelector"]
         )
     return out

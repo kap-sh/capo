@@ -11,7 +11,7 @@ SearchRelatedItemsResponseItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchRelatedItemsResponseItemList:
+def _deserialize_json(data: list) -> SearchRelatedItemsResponseItemList:
     import capo_connectcases.types.search_related_items_response_item
 
     out: SearchRelatedItemsResponseItemList = []
@@ -20,20 +20,20 @@ def deserialize_json(data: list) -> SearchRelatedItemsResponseItemList:
             out.append(None)
             continue
         out.append(
-            capo_connectcases.types.search_related_items_response_item.deserialize_json(
+            capo_connectcases.types.search_related_items_response_item._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchRelatedItemsResponseItemList) -> list[Any]:
+def _redact_sensitive(value: SearchRelatedItemsResponseItemList) -> list[Any]:
     import capo_connectcases.types.search_related_items_response_item
 
     return [
         None
         if item is None
-        else capo_connectcases.types.search_related_items_response_item.redact_sensitive(
+        else capo_connectcases.types.search_related_items_response_item._redact_sensitive(
             item
         )
         for item in value

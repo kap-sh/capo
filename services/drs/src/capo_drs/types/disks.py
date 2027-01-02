@@ -9,12 +9,12 @@ Disks: TypeAlias = list["capo_drs.types.disk.Disk"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Disks:
+def _deserialize_json(data: list) -> Disks:
     import capo_drs.types.disk
 
     out: Disks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.disk.deserialize_json(item))
+        out.append(capo_drs.types.disk._deserialize_json(item))
     return out

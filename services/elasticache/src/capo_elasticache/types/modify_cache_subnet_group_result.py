@@ -17,14 +17,14 @@ class ModifyCacheSubnetGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyCacheSubnetGroupResult:
+def _deserialize_query(el: Element) -> ModifyCacheSubnetGroupResult:
     out: ModifyCacheSubnetGroupResult = {}  # type: ignore[typeddict-item]
     child_cache_subnet_group = el.find("CacheSubnetGroup")
     if child_cache_subnet_group is not None:
         import capo_elasticache.types.cache_subnet_group
 
         out["cache_subnet_group"] = (
-            capo_elasticache.types.cache_subnet_group.deserialize_query(
+            capo_elasticache.types.cache_subnet_group._deserialize_query(
                 child_cache_subnet_group
             )
         )

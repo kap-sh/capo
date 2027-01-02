@@ -18,14 +18,14 @@ class ListOfferingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOfferingsResponse:
+def _deserialize_json(data: dict) -> ListOfferingsResponse:
     out: ListOfferingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("offerings") is not None:
         import capo_mediaconnect.types.__list_of_offering
 
-        out["offerings"] = capo_mediaconnect.types.__list_of_offering.deserialize_json(
+        out["offerings"] = capo_mediaconnect.types.__list_of_offering._deserialize_json(
             data["offerings"]
         )
     return out

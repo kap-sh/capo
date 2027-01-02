@@ -20,12 +20,12 @@ class ListKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListKeysResponse:
     out: ListKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_kms.types.key_list
 
-        out["keys"] = capo_kms.types.key_list.deserialize_aws_json_1_1(data["Keys"])
+        out["keys"] = capo_kms.types.key_list._deserialize_aws_json_1_1(data["Keys"])
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
     if data.get("Truncated") is not None:

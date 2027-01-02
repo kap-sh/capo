@@ -17,11 +17,11 @@ class DisassociateSigninDelegateGroupsFromAccountRequest(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateSigninDelegateGroupsFromAccountRequest) -> dict:
+def _serialize_json(value: DisassociateSigninDelegateGroupsFromAccountRequest) -> dict:
     out: dict = {}
     import capo_chime.types.non_empty_string_list
 
-    out["GroupNames"] = capo_chime.types.non_empty_string_list.serialize_json(
+    out["GroupNames"] = capo_chime.types.non_empty_string_list._serialize_json(
         value["group_names"]
     )
     return out

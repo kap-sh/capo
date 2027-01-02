@@ -11,14 +11,14 @@ class IntegratedDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedDocument) -> dict:
+def _serialize_json(value: IntegratedDocument) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     out["resourceId"] = value["resource_id"]
     return out
 
 
-def deserialize_json(data: dict) -> IntegratedDocument:
+def _deserialize_json(data: dict) -> IntegratedDocument:
     out: IntegratedDocument = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]

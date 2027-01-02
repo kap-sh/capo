@@ -11,10 +11,12 @@ WorkerAttributeCapabilityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerAttributeCapabilityList) -> list:
+def _serialize_json(value: WorkerAttributeCapabilityList) -> list:
     import capo_deadline.types.worker_attribute_capability
 
     out: list = []
     for item in value:
-        out.append(capo_deadline.types.worker_attribute_capability.serialize_json(item))
+        out.append(
+            capo_deadline.types.worker_attribute_capability._serialize_json(item)
+        )
     return out

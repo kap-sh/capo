@@ -16,12 +16,12 @@ class DescribeMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMetricResponse:
+def _deserialize_json(data: dict) -> DescribeMetricResponse:
     out: DescribeMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_connect.types.metric_definition
 
-        out["metric"] = capo_connect.types.metric_definition.deserialize_json(
+        out["metric"] = capo_connect.types.metric_definition._deserialize_json(
             data["Metric"]
         )
     else:

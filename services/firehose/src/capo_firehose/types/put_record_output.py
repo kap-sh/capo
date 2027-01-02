@@ -17,7 +17,7 @@ class PutRecordOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRecordOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutRecordOutput:
     out: PutRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
         out["record_id"] = data["RecordId"]

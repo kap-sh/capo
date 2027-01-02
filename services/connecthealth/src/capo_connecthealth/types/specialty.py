@@ -6,9 +6,9 @@ Specialty: TypeAlias = Literal["PRIMARY_CARE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Specialty) -> str:
+def _serialize_json(value: Specialty) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Specialty:
+def _deserialize_json(data: str) -> Specialty:
     return cast(Specialty, data)

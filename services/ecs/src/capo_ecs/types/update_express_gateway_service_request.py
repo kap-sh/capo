@@ -46,7 +46,7 @@ class UpdateExpressGatewayServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     if "execution_role_arn" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
         import capo_ecs.types.express_gateway_container
 
         out["primaryContainer"] = (
-            capo_ecs.types.express_gateway_container.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_container._serialize_aws_json_1_1(
                 value["primary_container"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
         import capo_ecs.types.express_gateway_service_network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.express_gateway_service_network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
         import capo_ecs.types.express_cpu_architecture
 
         out["cpuArchitecture"] = (
-            capo_ecs.types.express_cpu_architecture.serialize_aws_json_1_1(
+            capo_ecs.types.express_cpu_architecture._serialize_aws_json_1_1(
                 value["cpu_architecture"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
         import capo_ecs.types.express_gateway_scaling_target
 
         out["scalingTarget"] = (
-            capo_ecs.types.express_gateway_scaling_target.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_scaling_target._serialize_aws_json_1_1(
                 value["scaling_target"]
             )
         )
@@ -96,13 +96,13 @@ def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateExpressGatewayServiceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateExpressGatewayServiceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_container" in value:
         import capo_ecs.types.express_gateway_container
 
         out["primary_container"] = (
-            capo_ecs.types.express_gateway_container.redact_sensitive(
+            capo_ecs.types.express_gateway_container._redact_sensitive(
                 value["primary_container"]
             )
         )

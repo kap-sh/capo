@@ -50,7 +50,7 @@ class CreateListenerInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateListenerInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -59,7 +59,7 @@ def serialize_query(
     if "protocol" in value:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
-        capo_elastic_load_balancing_v2.types.protocol_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.protocol_enum._serialize_query(
             value["protocol"], pairs, f"{key_prefix}Protocol"
         )
     if "port" in value:
@@ -69,30 +69,30 @@ def serialize_query(
     if "certificates" in value:
         import capo_elastic_load_balancing_v2.types.certificate_list
 
-        capo_elastic_load_balancing_v2.types.certificate_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.certificate_list._serialize_query(
             value["certificates"], pairs, f"{key_prefix}Certificates"
         )
     if "default_actions" in value:
         import capo_elastic_load_balancing_v2.types.actions
 
-        capo_elastic_load_balancing_v2.types.actions.serialize_query(
+        capo_elastic_load_balancing_v2.types.actions._serialize_query(
             value["default_actions"], pairs, f"{key_prefix}DefaultActions"
         )
     if "alpn_policy" in value:
         import capo_elastic_load_balancing_v2.types.alpn_policy_name
 
-        capo_elastic_load_balancing_v2.types.alpn_policy_name.serialize_query(
+        capo_elastic_load_balancing_v2.types.alpn_policy_name._serialize_query(
             value["alpn_policy"], pairs, f"{key_prefix}AlpnPolicy"
         )
     if "tags" in value:
         import capo_elastic_load_balancing_v2.types.tag_list
 
-        capo_elastic_load_balancing_v2.types.tag_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "mutual_authentication" in value:
         import capo_elastic_load_balancing_v2.types.mutual_authentication_attributes
 
-        capo_elastic_load_balancing_v2.types.mutual_authentication_attributes.serialize_query(
+        capo_elastic_load_balancing_v2.types.mutual_authentication_attributes._serialize_query(
             value["mutual_authentication"], pairs, f"{key_prefix}MutualAuthentication"
         )

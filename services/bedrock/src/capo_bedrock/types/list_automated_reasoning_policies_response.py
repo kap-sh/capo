@@ -17,13 +17,13 @@ class ListAutomatedReasoningPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAutomatedReasoningPoliciesResponse:
+def _deserialize_json(data: dict) -> ListAutomatedReasoningPoliciesResponse:
     out: ListAutomatedReasoningPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automatedReasoningPolicySummaries") is not None:
         import capo_bedrock.types.automated_reasoning_policy_summaries
 
         out["automated_reasoning_policy_summaries"] = (
-            capo_bedrock.types.automated_reasoning_policy_summaries.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_summaries._deserialize_json(
                 data["automatedReasoningPolicySummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAutomatedReasoningPoliciesResponse:
     return out
 
 
-def redact_sensitive(value: ListAutomatedReasoningPoliciesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAutomatedReasoningPoliciesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "automated_reasoning_policy_summaries" in value:
         import capo_bedrock.types.automated_reasoning_policy_summaries
 
         out["automated_reasoning_policy_summaries"] = (
-            capo_bedrock.types.automated_reasoning_policy_summaries.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_summaries._redact_sensitive(
                 value["automated_reasoning_policy_summaries"]
             )
         )

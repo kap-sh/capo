@@ -74,20 +74,20 @@ class CreateDashboardRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDashboardRequest) -> dict:
+def _serialize_json(value: CreateDashboardRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["Parameters"] = capo_quicksight.types.parameters.serialize_json(
+        out["Parameters"] = capo_quicksight.types.parameters._serialize_json(
             value["parameters"]
         )
     if "permissions" in value:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
@@ -95,21 +95,21 @@ def serialize_json(value: CreateDashboardRequest) -> dict:
         import capo_quicksight.types.dashboard_source_entity
 
         out["SourceEntity"] = (
-            capo_quicksight.types.dashboard_source_entity.serialize_json(
+            capo_quicksight.types.dashboard_source_entity._serialize_json(
                 value["source_entity"]
             )
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     if "version_description" in value:
         out["VersionDescription"] = value["version_description"]
     if "dashboard_publish_options" in value:
         import capo_quicksight.types.dashboard_publish_options
 
         out["DashboardPublishOptions"] = (
-            capo_quicksight.types.dashboard_publish_options.serialize_json(
+            capo_quicksight.types.dashboard_publish_options._serialize_json(
                 value["dashboard_publish_options"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_json(value: CreateDashboardRequest) -> dict:
         import capo_quicksight.types.dashboard_version_definition
 
         out["Definition"] = (
-            capo_quicksight.types.dashboard_version_definition.serialize_json(
+            capo_quicksight.types.dashboard_version_definition._serialize_json(
                 value["definition"]
             )
         )
@@ -127,46 +127,48 @@ def serialize_json(value: CreateDashboardRequest) -> dict:
         import capo_quicksight.types.validation_strategy
 
         out["ValidationStrategy"] = (
-            capo_quicksight.types.validation_strategy.serialize_json(
+            capo_quicksight.types.validation_strategy._serialize_json(
                 value["validation_strategy"]
             )
         )
     if "folder_arns" in value:
         import capo_quicksight.types.folder_arn_list
 
-        out["FolderArns"] = capo_quicksight.types.folder_arn_list.serialize_json(
+        out["FolderArns"] = capo_quicksight.types.folder_arn_list._serialize_json(
             value["folder_arns"]
         )
     if "link_sharing_configuration" in value:
         import capo_quicksight.types.link_sharing_configuration
 
         out["LinkSharingConfiguration"] = (
-            capo_quicksight.types.link_sharing_configuration.serialize_json(
+            capo_quicksight.types.link_sharing_configuration._serialize_json(
                 value["link_sharing_configuration"]
             )
         )
     if "link_entities" in value:
         import capo_quicksight.types.link_entity_arn_list
 
-        out["LinkEntities"] = capo_quicksight.types.link_entity_arn_list.serialize_json(
-            value["link_entities"]
+        out["LinkEntities"] = (
+            capo_quicksight.types.link_entity_arn_list._serialize_json(
+                value["link_entities"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CreateDashboardRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDashboardRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["parameters"] = capo_quicksight.types.parameters.redact_sensitive(
+        out["parameters"] = capo_quicksight.types.parameters._redact_sensitive(
             value["parameters"]
         )
     if "definition" in value:
         import capo_quicksight.types.dashboard_version_definition
 
         out["definition"] = (
-            capo_quicksight.types.dashboard_version_definition.redact_sensitive(
+            capo_quicksight.types.dashboard_version_definition._redact_sensitive(
                 value["definition"]
             )
         )

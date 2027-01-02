@@ -11,21 +11,21 @@ __listOfInputDeviceSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputDeviceSettings) -> list:
+def _serialize_json(value: __listOfInputDeviceSettings) -> list:
     import capo_medialive.types.input_device_settings
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.input_device_settings.serialize_json(item))
+        out.append(capo_medialive.types.input_device_settings._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfInputDeviceSettings:
+def _deserialize_json(data: list) -> __listOfInputDeviceSettings:
     import capo_medialive.types.input_device_settings
 
     out: __listOfInputDeviceSettings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.input_device_settings.deserialize_json(item))
+        out.append(capo_medialive.types.input_device_settings._deserialize_json(item))
     return out

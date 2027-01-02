@@ -16,13 +16,13 @@ class PopulationAnalysisJobParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulationAnalysisJobParameters) -> dict:
+def _serialize_json(value: PopulationAnalysisJobParameters) -> dict:
     out: dict = {}
     out["analysisTemplateArn"] = value["analysis_template_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PopulationAnalysisJobParameters:
+def _deserialize_json(data: dict) -> PopulationAnalysisJobParameters:
     out: PopulationAnalysisJobParameters = {}  # type: ignore[typeddict-item]
     if data.get("analysisTemplateArn") is not None:
         out["analysis_template_arn"] = data["analysisTemplateArn"]

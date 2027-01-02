@@ -48,7 +48,7 @@ class UpdateOdbNetworkInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateOdbNetworkInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateOdbNetworkInput) -> dict:
     out: dict = {}
     out["odbNetworkId"] = value["odb_network_id"]
     if "display_name" in value:
@@ -56,39 +56,41 @@ def serialize_aws_json_1_0(value: UpdateOdbNetworkInput) -> dict:
     if "peered_cidrs_to_be_added" in value:
         import capo_odb.types.string_list
 
-        out["peeredCidrsToBeAdded"] = capo_odb.types.string_list.serialize_aws_json_1_0(
-            value["peered_cidrs_to_be_added"]
+        out["peeredCidrsToBeAdded"] = (
+            capo_odb.types.string_list._serialize_aws_json_1_0(
+                value["peered_cidrs_to_be_added"]
+            )
         )
     if "peered_cidrs_to_be_removed" in value:
         import capo_odb.types.string_list
 
         out["peeredCidrsToBeRemoved"] = (
-            capo_odb.types.string_list.serialize_aws_json_1_0(
+            capo_odb.types.string_list._serialize_aws_json_1_0(
                 value["peered_cidrs_to_be_removed"]
             )
         )
     if "s3_access" in value:
         import capo_odb.types.access
 
-        out["s3Access"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["s3Access"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["s3_access"]
         )
     if "zero_etl_access" in value:
         import capo_odb.types.access
 
-        out["zeroEtlAccess"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["zeroEtlAccess"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["zero_etl_access"]
         )
     if "sts_access" in value:
         import capo_odb.types.access
 
-        out["stsAccess"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["stsAccess"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["sts_access"]
         )
     if "kms_access" in value:
         import capo_odb.types.access
 
-        out["kmsAccess"] = capo_odb.types.access.serialize_aws_json_1_0(
+        out["kmsAccess"] = capo_odb.types.access._serialize_aws_json_1_0(
             value["kms_access"]
         )
     if "s3_policy_document" in value:
@@ -101,7 +103,7 @@ def serialize_aws_json_1_0(value: UpdateOdbNetworkInput) -> dict:
         import capo_odb.types.string_list
 
         out["crossRegionS3RestoreSourcesToEnable"] = (
-            capo_odb.types.string_list.serialize_aws_json_1_0(
+            capo_odb.types.string_list._serialize_aws_json_1_0(
                 value["cross_region_s3_restore_sources_to_enable"]
             )
         )
@@ -109,7 +111,7 @@ def serialize_aws_json_1_0(value: UpdateOdbNetworkInput) -> dict:
         import capo_odb.types.string_list
 
         out["crossRegionS3RestoreSourcesToDisable"] = (
-            capo_odb.types.string_list.serialize_aws_json_1_0(
+            capo_odb.types.string_list._serialize_aws_json_1_0(
                 value["cross_region_s3_restore_sources_to_disable"]
             )
         )

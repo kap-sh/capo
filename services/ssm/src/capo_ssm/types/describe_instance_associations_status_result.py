@@ -19,13 +19,13 @@ class DescribeInstanceAssociationsStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceAssociationsStatusResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstanceAssociationsStatusResult:
     out: DescribeInstanceAssociationsStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("InstanceAssociationStatusInfos") is not None:
         import capo_ssm.types.instance_association_status_infos
 
         out["instance_association_status_infos"] = (
-            capo_ssm.types.instance_association_status_infos.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_association_status_infos._deserialize_aws_json_1_1(
                 data["InstanceAssociationStatusInfos"]
             )
         )

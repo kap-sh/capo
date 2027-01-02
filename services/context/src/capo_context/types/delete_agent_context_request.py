@@ -16,7 +16,7 @@ class DeleteAgentContextRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAgentContextRequest) -> dict:
+def _serialize_cbor(value: DeleteAgentContextRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     return out

@@ -24,7 +24,7 @@ class ObservabilityConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ObservabilityConfigurationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ObservabilityConfigurationSummary:
     out: ObservabilityConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityConfigurationArn") is not None:
         out["observability_configuration_arn"] = data["ObservabilityConfigurationArn"]

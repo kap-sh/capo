@@ -19,13 +19,13 @@ class ListPredictorBacktestExportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPredictorBacktestExportJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPredictorBacktestExportJobsResponse:
     out: ListPredictorBacktestExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorBacktestExportJobs") is not None:
         import capo_forecast.types.predictor_backtest_export_jobs
 
         out["predictor_backtest_export_jobs"] = (
-            capo_forecast.types.predictor_backtest_export_jobs.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_backtest_export_jobs._deserialize_aws_json_1_1(
                 data["PredictorBacktestExportJobs"]
             )
         )

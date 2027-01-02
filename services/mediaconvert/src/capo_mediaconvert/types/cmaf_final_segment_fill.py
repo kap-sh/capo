@@ -11,9 +11,9 @@ CmafFinalSegmentFill: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafFinalSegmentFill) -> str:
+def _serialize_json(value: CmafFinalSegmentFill) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafFinalSegmentFill:
+def _deserialize_json(data: str) -> CmafFinalSegmentFill:
     return cast(CmafFinalSegmentFill, data)

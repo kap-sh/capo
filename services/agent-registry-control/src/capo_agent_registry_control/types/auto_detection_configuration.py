@@ -16,12 +16,12 @@ class AutoDetectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoDetectionConfiguration) -> dict:
+def _serialize_json(value: AutoDetectionConfiguration) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.auto_detection_scope
 
     out["scope"] = (
-        capo_agent_registry_control.types.auto_detection_scope.serialize_json(
+        capo_agent_registry_control.types.auto_detection_scope._serialize_json(
             value["scope"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_json(value: AutoDetectionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoDetectionConfiguration:
+def _deserialize_json(data: dict) -> AutoDetectionConfiguration:
     out: AutoDetectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:
         import capo_agent_registry_control.types.auto_detection_scope
 
         out["scope"] = (
-            capo_agent_registry_control.types.auto_detection_scope.deserialize_json(
+            capo_agent_registry_control.types.auto_detection_scope._deserialize_json(
                 data["scope"]
             )
         )

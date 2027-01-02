@@ -49,7 +49,7 @@ class DeviceDeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeviceDeploymentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceDeploymentSummary:
     out: DeviceDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("EdgeDeploymentPlanArn") is not None:
         out["edge_deployment_plan_arn"] = data["EdgeDeploymentPlanArn"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceDeploymentSummary:
         import capo_sagemaker.types.device_deployment_status
 
         out["device_deployment_status"] = (
-            capo_sagemaker.types.device_deployment_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.device_deployment_status._deserialize_aws_json_1_1(
                 data["DeviceDeploymentStatus"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceDeploymentSummary:
         import capo_sagemaker.types.timestamp
 
         out["deployment_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["DeploymentStartTime"]
             )
         )

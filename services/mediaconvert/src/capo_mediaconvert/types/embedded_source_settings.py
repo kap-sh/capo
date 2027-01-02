@@ -31,13 +31,13 @@ class EmbeddedSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedSourceSettings) -> dict:
+def _serialize_json(value: EmbeddedSourceSettings) -> dict:
     out: dict = {}
     if "convert608_to708" in value:
         import capo_mediaconvert.types.embedded_convert608_to708
 
         out["convert608To708"] = (
-            capo_mediaconvert.types.embedded_convert608_to708.serialize_json(
+            capo_mediaconvert.types.embedded_convert608_to708._serialize_json(
                 value["convert608_to708"]
             )
         )
@@ -49,20 +49,20 @@ def serialize_json(value: EmbeddedSourceSettings) -> dict:
         import capo_mediaconvert.types.embedded_terminate_captions
 
         out["terminateCaptions"] = (
-            capo_mediaconvert.types.embedded_terminate_captions.serialize_json(
+            capo_mediaconvert.types.embedded_terminate_captions._serialize_json(
                 value["terminate_captions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddedSourceSettings:
+def _deserialize_json(data: dict) -> EmbeddedSourceSettings:
     out: EmbeddedSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("convert608To708") is not None:
         import capo_mediaconvert.types.embedded_convert608_to708
 
         out["convert608_to708"] = (
-            capo_mediaconvert.types.embedded_convert608_to708.deserialize_json(
+            capo_mediaconvert.types.embedded_convert608_to708._deserialize_json(
                 data["convert608To708"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> EmbeddedSourceSettings:
         import capo_mediaconvert.types.embedded_terminate_captions
 
         out["terminate_captions"] = (
-            capo_mediaconvert.types.embedded_terminate_captions.deserialize_json(
+            capo_mediaconvert.types.embedded_terminate_captions._deserialize_json(
                 data["terminateCaptions"]
             )
         )

@@ -72,7 +72,7 @@ class CreditData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreditData:
+def _deserialize_aws_json_1_0(data: dict) -> CreditData:
     out: CreditData = {}  # type: ignore[typeddict-item]
     if data.get("creditId") is not None:
         out["credit_id"] = data["creditId"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
     if data.get("initialAmount") is not None:
         import capo_billing.types.amount
 
-        out["initial_amount"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["initial_amount"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["initialAmount"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
     if data.get("remainingAmount") is not None:
         import capo_billing.types.amount
 
-        out["remaining_amount"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["remaining_amount"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["remainingAmount"]
         )
     else:
@@ -105,14 +105,14 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
     if data.get("estimatedAmount") is not None:
         import capo_billing.types.amount
 
-        out["estimated_amount"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["estimated_amount"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["estimatedAmount"]
         )
     if data.get("applicableProductNames") is not None:
         import capo_billing.types.product_names
 
         out["applicable_product_names"] = (
-            capo_billing.types.product_names.deserialize_aws_json_1_0(
+            capo_billing.types.product_names._deserialize_aws_json_1_0(
                 data["applicableProductNames"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types._prelude.timestamp
 
         out["start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startDate"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types._prelude.timestamp
 
         out["end_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endDate"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types._prelude.timestamp
 
         out["exhaust_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["exhaustDate"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types.application_type
 
         out["application_type"] = (
-            capo_billing.types.application_type.deserialize_aws_json_1_0(
+            capo_billing.types.application_type._deserialize_aws_json_1_0(
                 data["applicationType"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types.shareable_account_ids
 
         out["shareable_accounts"] = (
-            capo_billing.types.shareable_account_ids.deserialize_aws_json_1_0(
+            capo_billing.types.shareable_account_ids._deserialize_aws_json_1_0(
                 data["shareableAccounts"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types.credit_sharing_type
 
         out["credit_sharing_type"] = (
-            capo_billing.types.credit_sharing_type.deserialize_aws_json_1_0(
+            capo_billing.types.credit_sharing_type._deserialize_aws_json_1_0(
                 data["creditSharingType"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types.credit_status
 
         out["credit_status"] = (
-            capo_billing.types.credit_status.deserialize_aws_json_1_0(
+            capo_billing.types.credit_status._deserialize_aws_json_1_0(
                 data["creditStatus"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditData:
         import capo_billing.types.purchase_type_applications
 
         out["purchase_type_applications"] = (
-            capo_billing.types.purchase_type_applications.deserialize_aws_json_1_0(
+            capo_billing.types.purchase_type_applications._deserialize_aws_json_1_0(
                 data["purchaseTypeApplications"]
             )
         )

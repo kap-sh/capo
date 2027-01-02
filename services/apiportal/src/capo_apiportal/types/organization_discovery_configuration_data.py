@@ -45,7 +45,7 @@ class OrganizationDiscoveryConfigurationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationDiscoveryConfigurationData:
+def _deserialize_json(data: dict) -> OrganizationDiscoveryConfigurationData:
     out: OrganizationDiscoveryConfigurationData = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> OrganizationDiscoveryConfigurationData:
         import capo_apiportal.types.discovery_configuration_status
 
         out["status"] = (
-            capo_apiportal.types.discovery_configuration_status.deserialize_json(
+            capo_apiportal.types.discovery_configuration_status._deserialize_json(
                 data["status"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> OrganizationDiscoveryConfigurationData:
         import capo_apiportal.types.discovery_source_list
 
         out["discovery_sources"] = (
-            capo_apiportal.types.discovery_source_list.deserialize_json(
+            capo_apiportal.types.discovery_source_list._deserialize_json(
                 data["discoverySources"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> OrganizationDiscoveryConfigurationData:
         import capo_apiportal.types.discovery_exclusion_filters
 
         out["exclusion_filters"] = (
-            capo_apiportal.types.discovery_exclusion_filters.deserialize_json(
+            capo_apiportal.types.discovery_exclusion_filters._deserialize_json(
                 data["exclusionFilters"]
             )
         )
@@ -79,26 +79,26 @@ def deserialize_json(data: dict) -> OrganizationDiscoveryConfigurationData:
         import capo_apiportal.types.organization_discovery_filters
 
         out["discovery_filters"] = (
-            capo_apiportal.types.organization_discovery_filters.deserialize_json(
+            capo_apiportal.types.organization_discovery_filters._deserialize_json(
                 data["discoveryFilters"]
             )
         )
     if data.get("features") is not None:
         import capo_apiportal.types.discovery_feature_list
 
-        out["features"] = capo_apiportal.types.discovery_feature_list.deserialize_json(
+        out["features"] = capo_apiportal.types.discovery_feature_list._deserialize_json(
             data["features"]
         )
     if data.get("createdAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["created_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

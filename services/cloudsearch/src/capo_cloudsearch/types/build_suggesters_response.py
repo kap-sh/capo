@@ -15,13 +15,13 @@ class BuildSuggestersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BuildSuggestersResponse:
+def _deserialize_query(el: Element) -> BuildSuggestersResponse:
     out: BuildSuggestersResponse = {}  # type: ignore[typeddict-item]
     child_field_names = el.find("FieldNames")
     if child_field_names is not None:
         import capo_cloudsearch.types.field_name_list
 
-        out["field_names"] = capo_cloudsearch.types.field_name_list.deserialize_query(
+        out["field_names"] = capo_cloudsearch.types.field_name_list._deserialize_query(
             child_field_names
         )
     return out

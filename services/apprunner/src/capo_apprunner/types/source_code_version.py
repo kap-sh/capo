@@ -17,24 +17,24 @@ class SourceCodeVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceCodeVersion) -> dict:
+def _serialize_aws_json_1_0(value: SourceCodeVersion) -> dict:
     out: dict = {}
     import capo_apprunner.types.source_code_version_type
 
-    out["Type"] = capo_apprunner.types.source_code_version_type.serialize_aws_json_1_0(
+    out["Type"] = capo_apprunner.types.source_code_version_type._serialize_aws_json_1_0(
         value["type"]
     )
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SourceCodeVersion:
+def _deserialize_aws_json_1_0(data: dict) -> SourceCodeVersion:
     out: SourceCodeVersion = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_apprunner.types.source_code_version_type
 
         out["type"] = (
-            capo_apprunner.types.source_code_version_type.deserialize_aws_json_1_0(
+            capo_apprunner.types.source_code_version_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )

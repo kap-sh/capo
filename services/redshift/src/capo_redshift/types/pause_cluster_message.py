@@ -16,7 +16,7 @@ class PauseClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PauseClusterMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -26,7 +26,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PauseClusterMessage:
+def _deserialize_query(el: Element) -> PauseClusterMessage:
     out: PauseClusterMessage = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:

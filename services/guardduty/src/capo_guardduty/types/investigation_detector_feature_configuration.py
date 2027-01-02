@@ -22,26 +22,26 @@ class InvestigationDetectorFeatureConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationDetectorFeatureConfiguration:
+def _deserialize_json(data: dict) -> InvestigationDetectorFeatureConfiguration:
     out: InvestigationDetectorFeatureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_guardduty.types.investigation_detector_feature
 
         out["name"] = (
-            capo_guardduty.types.investigation_detector_feature.deserialize_json(
+            capo_guardduty.types.investigation_detector_feature._deserialize_json(
                 data["name"]
             )
         )
     if data.get("status") is not None:
         import capo_guardduty.types.feature_status
 
-        out["status"] = capo_guardduty.types.feature_status.deserialize_json(
+        out["status"] = capo_guardduty.types.feature_status._deserialize_json(
             data["status"]
         )
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

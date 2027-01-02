@@ -17,12 +17,14 @@ class UserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIdentity:
+def _deserialize_json(data: dict) -> UserIdentity:
     out: UserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_kafka.types.user_identity_type
 
-        out["type"] = capo_kafka.types.user_identity_type.deserialize_json(data["type"])
+        out["type"] = capo_kafka.types.user_identity_type._deserialize_json(
+            data["type"]
+        )
     if data.get("principalId") is not None:
         out["principal_id"] = data["principalId"]
     return out

@@ -27,7 +27,7 @@ class PaletteNavigation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaletteNavigation) -> dict:
+def _serialize_json(value: PaletteNavigation) -> dict:
     out: dict = {}
     if "background" in value:
         out["Background"] = value["background"]
@@ -45,7 +45,7 @@ def serialize_json(value: PaletteNavigation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PaletteNavigation:
+def _deserialize_json(data: dict) -> PaletteNavigation:
     out: PaletteNavigation = {}  # type: ignore[typeddict-item]
     if data.get("Background") is not None:
         out["background"] = data["Background"]

@@ -21,5 +21,5 @@ AnsweringMachineDetectionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AnsweringMachineDetectionStatus:
+def _deserialize_json(data: str) -> AnsweringMachineDetectionStatus:
     return cast(AnsweringMachineDetectionStatus, data)

@@ -9,12 +9,12 @@ ModelDetails: TypeAlias = list["capo_guardduty.types.model_detail.ModelDetail"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelDetails:
+def _deserialize_json(data: list) -> ModelDetails:
     import capo_guardduty.types.model_detail
 
     out: ModelDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.model_detail.deserialize_json(item))
+        out.append(capo_guardduty.types.model_detail._deserialize_json(item))
     return out

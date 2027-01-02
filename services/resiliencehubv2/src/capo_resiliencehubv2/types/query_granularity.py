@@ -9,9 +9,9 @@ QueryGranularity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGranularity) -> str:
+def _serialize_json(value: QueryGranularity) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QueryGranularity:
+def _deserialize_json(data: str) -> QueryGranularity:
     return cast(QueryGranularity, data)

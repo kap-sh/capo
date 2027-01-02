@@ -31,7 +31,7 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Member:
+def _deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> Member:
     return out
 
 
-def redact_sensitive(value: Member) -> dict[str, Any]:
+def _redact_sensitive(value: Member) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

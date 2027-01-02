@@ -14,7 +14,7 @@ class GetTelemetryPipelineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTelemetryPipelineInput) -> dict:
+def _serialize_json(value: GetTelemetryPipelineInput) -> dict:
     out: dict = {}
     out["PipelineIdentifier"] = value["pipeline_identifier"]
     return out

@@ -42,20 +42,20 @@ class InlineRedactionPattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineRedactionPattern) -> dict:
+def _serialize_json(value: InlineRedactionPattern) -> dict:
     out: dict = {}
     if "built_in_pattern_id" in value:
         out["builtInPatternId"] = value["built_in_pattern_id"]
     if "custom_pattern" in value:
         import capo_workspaces_web.types.custom_pattern
 
-        out["customPattern"] = capo_workspaces_web.types.custom_pattern.serialize_json(
+        out["customPattern"] = capo_workspaces_web.types.custom_pattern._serialize_json(
             value["custom_pattern"]
         )
     import capo_workspaces_web.types.redaction_place_holder
 
     out["redactionPlaceHolder"] = (
-        capo_workspaces_web.types.redaction_place_holder.serialize_json(
+        capo_workspaces_web.types.redaction_place_holder._serialize_json(
             value["redaction_place_holder"]
         )
     )
@@ -63,7 +63,7 @@ def serialize_json(value: InlineRedactionPattern) -> dict:
         import capo_workspaces_web.types.inline_redaction_urls
 
         out["enforcedUrls"] = (
-            capo_workspaces_web.types.inline_redaction_urls.serialize_json(
+            capo_workspaces_web.types.inline_redaction_urls._serialize_json(
                 value["enforced_urls"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: InlineRedactionPattern) -> dict:
         import capo_workspaces_web.types.inline_redaction_urls
 
         out["exemptUrls"] = (
-            capo_workspaces_web.types.inline_redaction_urls.serialize_json(
+            capo_workspaces_web.types.inline_redaction_urls._serialize_json(
                 value["exempt_urls"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: InlineRedactionPattern) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InlineRedactionPattern:
+def _deserialize_json(data: dict) -> InlineRedactionPattern:
     out: InlineRedactionPattern = {}  # type: ignore[typeddict-item]
     if data.get("builtInPatternId") is not None:
         out["built_in_pattern_id"] = data["builtInPatternId"]
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> InlineRedactionPattern:
         import capo_workspaces_web.types.custom_pattern
 
         out["custom_pattern"] = (
-            capo_workspaces_web.types.custom_pattern.deserialize_json(
+            capo_workspaces_web.types.custom_pattern._deserialize_json(
                 data["customPattern"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> InlineRedactionPattern:
         import capo_workspaces_web.types.redaction_place_holder
 
         out["redaction_place_holder"] = (
-            capo_workspaces_web.types.redaction_place_holder.deserialize_json(
+            capo_workspaces_web.types.redaction_place_holder._deserialize_json(
                 data["redactionPlaceHolder"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> InlineRedactionPattern:
         import capo_workspaces_web.types.inline_redaction_urls
 
         out["enforced_urls"] = (
-            capo_workspaces_web.types.inline_redaction_urls.deserialize_json(
+            capo_workspaces_web.types.inline_redaction_urls._deserialize_json(
                 data["enforcedUrls"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> InlineRedactionPattern:
         import capo_workspaces_web.types.inline_redaction_urls
 
         out["exempt_urls"] = (
-            capo_workspaces_web.types.inline_redaction_urls.deserialize_json(
+            capo_workspaces_web.types.inline_redaction_urls._deserialize_json(
                 data["exemptUrls"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> InlineRedactionPattern:
     return out
 
 
-def redact_sensitive(value: InlineRedactionPattern) -> dict[str, Any]:
+def _redact_sensitive(value: InlineRedactionPattern) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "built_in_pattern_id" in value:
         out["built_in_pattern_id"] = "*** Sensitive Data Redacted ***"
@@ -133,7 +133,7 @@ def redact_sensitive(value: InlineRedactionPattern) -> dict[str, Any]:
         import capo_workspaces_web.types.custom_pattern
 
         out["custom_pattern"] = (
-            capo_workspaces_web.types.custom_pattern.redact_sensitive(
+            capo_workspaces_web.types.custom_pattern._redact_sensitive(
                 value["custom_pattern"]
             )
         )
@@ -141,7 +141,7 @@ def redact_sensitive(value: InlineRedactionPattern) -> dict[str, Any]:
         import capo_workspaces_web.types.redaction_place_holder
 
         out["redaction_place_holder"] = (
-            capo_workspaces_web.types.redaction_place_holder.redact_sensitive(
+            capo_workspaces_web.types.redaction_place_holder._redact_sensitive(
                 value["redaction_place_holder"]
             )
         )
@@ -149,7 +149,7 @@ def redact_sensitive(value: InlineRedactionPattern) -> dict[str, Any]:
         import capo_workspaces_web.types.inline_redaction_urls
 
         out["enforced_urls"] = (
-            capo_workspaces_web.types.inline_redaction_urls.redact_sensitive(
+            capo_workspaces_web.types.inline_redaction_urls._redact_sensitive(
                 value["enforced_urls"]
             )
         )
@@ -157,7 +157,7 @@ def redact_sensitive(value: InlineRedactionPattern) -> dict[str, Any]:
         import capo_workspaces_web.types.inline_redaction_urls
 
         out["exempt_urls"] = (
-            capo_workspaces_web.types.inline_redaction_urls.redact_sensitive(
+            capo_workspaces_web.types.inline_redaction_urls._redact_sensitive(
                 value["exempt_urls"]
             )
         )

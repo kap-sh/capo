@@ -17,7 +17,7 @@ class CreateRelatedItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRelatedItemResponse:
+def _deserialize_json(data: dict) -> CreateRelatedItemResponse:
     out: CreateRelatedItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("relatedItemId") is not None:
         out["related_item_id"] = data["relatedItemId"]

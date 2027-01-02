@@ -11,7 +11,7 @@ SnapshotInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SnapshotInfoList:
+def _deserialize_aws_json_1_1(data: list) -> SnapshotInfoList:
     import capo_kinesis_analytics_v2.types.snapshot_info
 
     out: SnapshotInfoList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotInfoList:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics_v2.types.snapshot_info.deserialize_aws_json_1_1(item)
+            capo_kinesis_analytics_v2.types.snapshot_info._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

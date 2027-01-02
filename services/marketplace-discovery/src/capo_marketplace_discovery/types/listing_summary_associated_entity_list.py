@@ -11,7 +11,7 @@ ListingSummaryAssociatedEntityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListingSummaryAssociatedEntityList:
+def _deserialize_json(data: list) -> ListingSummaryAssociatedEntityList:
     import capo_marketplace_discovery.types.listing_summary_associated_entity
 
     out: ListingSummaryAssociatedEntityList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListingSummaryAssociatedEntityList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.listing_summary_associated_entity.deserialize_json(
+            capo_marketplace_discovery.types.listing_summary_associated_entity._deserialize_json(
                 item
             )
         )

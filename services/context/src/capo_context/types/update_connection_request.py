@@ -36,7 +36,7 @@ class UpdateConnectionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConnectionRequest) -> dict:
+def _serialize_cbor(value: UpdateConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     if "name" in value:
@@ -44,31 +44,31 @@ def serialize_cbor(value: UpdateConnectionRequest) -> dict:
     if "scope" in value:
         import capo_context.types.data_source_scope
 
-        out["scope"] = capo_context.types.data_source_scope.serialize_cbor(
+        out["scope"] = capo_context.types.data_source_scope._serialize_cbor(
             value["scope"]
         )
     if "access_config" in value:
         import capo_context.types.access_config
 
-        out["accessConfig"] = capo_context.types.access_config.serialize_cbor(
+        out["accessConfig"] = capo_context.types.access_config._serialize_cbor(
             value["access_config"]
         )
     if "sync_schedule" in value:
         import capo_context.types.sync_schedule
 
-        out["syncSchedule"] = capo_context.types.sync_schedule.serialize_cbor(
+        out["syncSchedule"] = capo_context.types.sync_schedule._serialize_cbor(
             value["sync_schedule"]
         )
     import capo_context.types.ingestion_config
 
-    out["ingestionConfig"] = capo_context.types.ingestion_config.serialize_cbor(
+    out["ingestionConfig"] = capo_context.types.ingestion_config._serialize_cbor(
         value["ingestion_config"]
     )
     if "glue_connection_mappings" in value:
         import capo_context.types.glue_connection_mapping_list
 
         out["glueConnectionMappings"] = (
-            capo_context.types.glue_connection_mapping_list.serialize_cbor(
+            capo_context.types.glue_connection_mapping_list._serialize_cbor(
                 value["glue_connection_mappings"]
             )
         )

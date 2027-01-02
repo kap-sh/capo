@@ -23,7 +23,7 @@ class InsertAdBreakRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsertAdBreakRequest) -> dict:
+def _serialize_json(value: InsertAdBreakRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     out["durationSeconds"] = value["duration_seconds"]
@@ -32,7 +32,7 @@ def serialize_json(value: InsertAdBreakRequest) -> dict:
     if "target_start_at" in value:
         import capo_ivs.types.time
 
-        out["targetStartAt"] = capo_ivs.types.time.serialize_json(
+        out["targetStartAt"] = capo_ivs.types.time._serialize_json(
             value["target_start_at"]
         )
     return out

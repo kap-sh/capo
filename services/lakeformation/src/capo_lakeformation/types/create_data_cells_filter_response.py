@@ -8,6 +8,6 @@ class CreateDataCellsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataCellsFilterResponse:
+def _deserialize_json(data: dict) -> CreateDataCellsFilterResponse:
     out: CreateDataCellsFilterResponse = {}  # type: ignore[typeddict-item]
     return out

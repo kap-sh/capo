@@ -16,13 +16,13 @@ class ListFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFunctionsResponse:
+def _deserialize_json(data: dict) -> ListFunctionsResponse:
     out: ListFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("functions") is not None:
         import capo_elementalinference.types.function_summary_list
 
         out["functions"] = (
-            capo_elementalinference.types.function_summary_list.deserialize_json(
+            capo_elementalinference.types.function_summary_list._deserialize_json(
                 data["functions"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListFunctionsResponse:
     return out
 
 
-def redact_sensitive(value: ListFunctionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListFunctionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "functions" in value:
         import capo_elementalinference.types.function_summary_list
 
         out["functions"] = (
-            capo_elementalinference.types.function_summary_list.redact_sensitive(
+            capo_elementalinference.types.function_summary_list._redact_sensitive(
                 value["functions"]
             )
         )

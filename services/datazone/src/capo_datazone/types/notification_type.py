@@ -9,9 +9,9 @@ NotificationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationType) -> str:
+def _serialize_json(value: NotificationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotificationType:
+def _deserialize_json(data: str) -> NotificationType:
     return cast(NotificationType, data)

@@ -27,25 +27,25 @@ class AddResourcePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddResourcePermissionsRequest) -> dict:
+def _serialize_json(value: AddResourcePermissionsRequest) -> dict:
     out: dict = {}
     import capo_workdocs.types.share_principal_list
 
-    out["Principals"] = capo_workdocs.types.share_principal_list.serialize_json(
+    out["Principals"] = capo_workdocs.types.share_principal_list._serialize_json(
         value["principals"]
     )
     if "notification_options" in value:
         import capo_workdocs.types.notification_options
 
         out["NotificationOptions"] = (
-            capo_workdocs.types.notification_options.serialize_json(
+            capo_workdocs.types.notification_options._serialize_json(
                 value["notification_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AddResourcePermissionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AddResourcePermissionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"
@@ -53,7 +53,7 @@ def redact_sensitive(value: AddResourcePermissionsRequest) -> dict[str, Any]:
         import capo_workdocs.types.notification_options
 
         out["notification_options"] = (
-            capo_workdocs.types.notification_options.redact_sensitive(
+            capo_workdocs.types.notification_options._redact_sensitive(
                 value["notification_options"]
             )
         )

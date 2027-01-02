@@ -17,7 +17,7 @@ class HoldoutActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoldoutActivity) -> dict:
+def _serialize_json(value: HoldoutActivity) -> dict:
     out: dict = {}
     if "next_activity" in value:
         out["NextActivity"] = value["next_activity"]
@@ -26,7 +26,7 @@ def serialize_json(value: HoldoutActivity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HoldoutActivity:
+def _deserialize_json(data: dict) -> HoldoutActivity:
     out: HoldoutActivity = {}  # type: ignore[typeddict-item]
     if data.get("NextActivity") is not None:
         out["next_activity"] = data["NextActivity"]

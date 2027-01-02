@@ -32,7 +32,7 @@ class PickupDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PickupDetails) -> dict:
+def _serialize_aws_json_1_1(value: PickupDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: PickupDetails) -> dict:
         import capo_snowball.types.timestamp
 
         out["IdentificationExpirationDate"] = (
-            capo_snowball.types.timestamp.serialize_aws_json_1_1(
+            capo_snowball.types.timestamp._serialize_aws_json_1_1(
                 value["identification_expiration_date"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: PickupDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PickupDetails:
+def _deserialize_aws_json_1_1(data: dict) -> PickupDetails:
     out: PickupDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> PickupDetails:
         import capo_snowball.types.timestamp
 
         out["identification_expiration_date"] = (
-            capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+            capo_snowball.types.timestamp._deserialize_aws_json_1_1(
                 data["IdentificationExpirationDate"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> PickupDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PickupDetails) -> dict:
+def _serialize_cbor(value: PickupDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -97,7 +97,7 @@ def serialize_cbor(value: PickupDetails) -> dict:
         import capo_snowball.types.timestamp
 
         out["IdentificationExpirationDate"] = (
-            capo_snowball.types.timestamp.serialize_cbor(
+            capo_snowball.types.timestamp._serialize_cbor(
                 value["identification_expiration_date"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_cbor(value: PickupDetails) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PickupDetails:
+def _deserialize_cbor(data: dict) -> PickupDetails:
     out: PickupDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> PickupDetails:
         import capo_snowball.types.timestamp
 
         out["identification_expiration_date"] = (
-            capo_snowball.types.timestamp.deserialize_cbor(
+            capo_snowball.types.timestamp._deserialize_cbor(
                 data["IdentificationExpirationDate"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> PickupDetails:
     return out
 
 
-def redact_sensitive(value: PickupDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PickupDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

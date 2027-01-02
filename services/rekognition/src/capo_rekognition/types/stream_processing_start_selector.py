@@ -16,13 +16,13 @@ class StreamProcessingStartSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessingStartSelector) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessingStartSelector) -> dict:
     out: dict = {}
     if "kvs_stream_start_selector" in value:
         import capo_rekognition.types.kinesis_video_stream_start_selector
 
         out["KVSStreamStartSelector"] = (
-            capo_rekognition.types.kinesis_video_stream_start_selector.serialize_aws_json_1_1(
+            capo_rekognition.types.kinesis_video_stream_start_selector._serialize_aws_json_1_1(
                 value["kvs_stream_start_selector"]
             )
         )

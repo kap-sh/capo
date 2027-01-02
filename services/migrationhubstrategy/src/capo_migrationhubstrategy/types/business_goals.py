@@ -28,7 +28,7 @@ class BusinessGoals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BusinessGoals) -> dict:
+def _serialize_json(value: BusinessGoals) -> dict:
     out: dict = {}
     if "speed_of_migration" in value:
         out["speedOfMigration"] = value["speed_of_migration"]
@@ -45,7 +45,7 @@ def serialize_json(value: BusinessGoals) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BusinessGoals:
+def _deserialize_json(data: dict) -> BusinessGoals:
     out: BusinessGoals = {}  # type: ignore[typeddict-item]
     if data.get("speedOfMigration") is not None:
         out["speed_of_migration"] = data["speedOfMigration"]

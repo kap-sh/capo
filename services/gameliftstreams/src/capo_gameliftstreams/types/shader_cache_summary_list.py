@@ -11,7 +11,7 @@ ShaderCacheSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ShaderCacheSummaryList:
+def _deserialize_json(data: list) -> ShaderCacheSummaryList:
     import capo_gameliftstreams.types.shader_cache_summary
 
     out: ShaderCacheSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ShaderCacheSummaryList:
         if item is None:
             continue
         out.append(
-            capo_gameliftstreams.types.shader_cache_summary.deserialize_json(item)
+            capo_gameliftstreams.types.shader_cache_summary._deserialize_json(item)
         )
     return out

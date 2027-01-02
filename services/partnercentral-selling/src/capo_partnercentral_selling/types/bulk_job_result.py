@@ -22,7 +22,7 @@ class BulkJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BulkJobResult:
+def _deserialize_aws_json_1_0(data: dict) -> BulkJobResult:
     out: BulkJobResult = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkJobResult:
         import capo_partnercentral_selling.types.bulk_record_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.bulk_record_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_record_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

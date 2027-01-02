@@ -19,13 +19,13 @@ class EncryptionAtRestOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EncryptionAtRestOptionsStatus:
+def _deserialize_json(data: dict) -> EncryptionAtRestOptionsStatus:
     out: EncryptionAtRestOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_elasticsearch_service.types.encryption_at_rest_options
 
         out["options"] = (
-            capo_elasticsearch_service.types.encryption_at_rest_options.deserialize_json(
+            capo_elasticsearch_service.types.encryption_at_rest_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -34,8 +34,10 @@ def deserialize_json(data: dict) -> EncryptionAtRestOptionsStatus:
     if data.get("Status") is not None:
         import capo_elasticsearch_service.types.option_status
 
-        out["status"] = capo_elasticsearch_service.types.option_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_elasticsearch_service.types.option_status._deserialize_json(
+                data["Status"]
+            )
         )
     else:
         raise DeserializationError("EncryptionAtRestOptionsStatus.status required")

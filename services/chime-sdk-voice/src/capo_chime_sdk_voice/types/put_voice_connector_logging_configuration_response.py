@@ -16,13 +16,13 @@ class PutVoiceConnectorLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutVoiceConnectorLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> PutVoiceConnectorLoggingConfigurationResponse:
     out: PutVoiceConnectorLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoggingConfiguration") is not None:
         import capo_chime_sdk_voice.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_chime_sdk_voice.types.logging_configuration.deserialize_json(
+            capo_chime_sdk_voice.types.logging_configuration._deserialize_json(
                 data["LoggingConfiguration"]
             )
         )

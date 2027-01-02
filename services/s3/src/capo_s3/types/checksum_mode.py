@@ -8,9 +8,9 @@ ChecksumMode: TypeAlias = Literal["ENABLED",]
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ChecksumMode) -> str:
+def _to_xml_text(value: ChecksumMode) -> str:
     return value
 
 
-def serialize_xml(value: ChecksumMode, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: ChecksumMode, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)

@@ -12,14 +12,14 @@ TagMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TagMap) -> dict:
+def _serialize_json(input_to_serialize: TagMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> TagMap:
+def _deserialize_json(data: dict) -> TagMap:
     out: TagMap = {}
     for key, value in data.items():
         if value is None:
@@ -28,5 +28,5 @@ def deserialize_json(data: dict) -> TagMap:
     return out
 
 
-def redact_sensitive(value: TagMap) -> dict[str, Any]:
+def _redact_sensitive(value: TagMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

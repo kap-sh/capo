@@ -6,5 +6,5 @@ PlaceAttribute: TypeAlias = Literal["DriveThrough",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PlaceAttribute:
+def _deserialize_json(data: str) -> PlaceAttribute:
     return cast(PlaceAttribute, data)

@@ -25,7 +25,7 @@ class ListAlarmMuteRulesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAlarmMuteRulesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAlarmMuteRulesInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: ListAlarmMuteRulesInput) -> dict:
         import capo_cloudwatch.types.alarm_mute_rule_statuses
 
         out["Statuses"] = (
-            capo_cloudwatch.types.alarm_mute_rule_statuses.serialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_mute_rule_statuses._serialize_aws_json_1_0(
                 value["statuses"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ListAlarmMuteRulesInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListAlarmMuteRulesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,7 +54,7 @@ def serialize_query(
     if "statuses" in value:
         import capo_cloudwatch.types.alarm_mute_rule_statuses
 
-        capo_cloudwatch.types.alarm_mute_rule_statuses.serialize_query(
+        capo_cloudwatch.types.alarm_mute_rule_statuses._serialize_query(
             value["statuses"], pairs, f"{key_prefix}Statuses"
         )
     if "max_records" in value:
@@ -64,15 +64,17 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAlarmMuteRulesInput) -> dict:
+def _serialize_cbor(value: ListAlarmMuteRulesInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
     if "statuses" in value:
         import capo_cloudwatch.types.alarm_mute_rule_statuses
 
-        out["Statuses"] = capo_cloudwatch.types.alarm_mute_rule_statuses.serialize_cbor(
-            value["statuses"]
+        out["Statuses"] = (
+            capo_cloudwatch.types.alarm_mute_rule_statuses._serialize_cbor(
+                value["statuses"]
+            )
         )
     if "max_records" in value:
         out["MaxRecords"] = value["max_records"]

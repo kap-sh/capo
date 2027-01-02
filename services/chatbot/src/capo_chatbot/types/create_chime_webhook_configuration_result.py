@@ -16,26 +16,26 @@ class CreateChimeWebhookConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChimeWebhookConfigurationResult:
+def _deserialize_json(data: dict) -> CreateChimeWebhookConfigurationResult:
     out: CreateChimeWebhookConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("WebhookConfiguration") is not None:
         import capo_chatbot.types.chime_webhook_configuration
 
         out["webhook_configuration"] = (
-            capo_chatbot.types.chime_webhook_configuration.deserialize_json(
+            capo_chatbot.types.chime_webhook_configuration._deserialize_json(
                 data["WebhookConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateChimeWebhookConfigurationResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChimeWebhookConfigurationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_configuration" in value:
         import capo_chatbot.types.chime_webhook_configuration
 
         out["webhook_configuration"] = (
-            capo_chatbot.types.chime_webhook_configuration.redact_sensitive(
+            capo_chatbot.types.chime_webhook_configuration._redact_sensitive(
                 value["webhook_configuration"]
             )
         )

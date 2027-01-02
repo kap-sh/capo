@@ -14,12 +14,12 @@ class SignatureAgentCardAdditionalData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignatureAgentCardAdditionalData:
+def _deserialize_json(data: dict) -> SignatureAgentCardAdditionalData:
     out: SignatureAgentCardAdditionalData = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_agent_registry.types.bot_category
 
-        out["category"] = capo_agent_registry.types.bot_category.deserialize_json(
+        out["category"] = capo_agent_registry.types.bot_category._deserialize_json(
             data["category"]
         )
     return out

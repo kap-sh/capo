@@ -14,7 +14,7 @@ class JobAttachmentDetailsIdentifiers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobAttachmentDetailsIdentifiers) -> dict:
+def _serialize_json(value: JobAttachmentDetailsIdentifiers) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     return out

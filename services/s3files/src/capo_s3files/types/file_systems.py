@@ -11,7 +11,7 @@ FileSystems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FileSystems:
+def _deserialize_json(data: list) -> FileSystems:
     import capo_s3files.types.list_file_systems_description
 
     out: FileSystems = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FileSystems:
         if item is None:
             continue
         out.append(
-            capo_s3files.types.list_file_systems_description.deserialize_json(item)
+            capo_s3files.types.list_file_systems_description._deserialize_json(item)
         )
     return out

@@ -43,55 +43,55 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_neptunedata.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_neptunedata.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ClientTimeoutException":
-            raise capo_neptunedata.errors.client_timeout_exception.ClientTimeoutException.from_json(
+            raise capo_neptunedata.errors.client_timeout_exception.ClientTimeoutException._from_json(
                 data, message, response=response
             )
         case "ConstraintViolationException":
-            raise capo_neptunedata.errors.constraint_violation_exception.ConstraintViolationException.from_json(
+            raise capo_neptunedata.errors.constraint_violation_exception.ConstraintViolationException._from_json(
                 data, message, response=response
             )
         case "IllegalArgumentException":
-            raise capo_neptunedata.errors.illegal_argument_exception.IllegalArgumentException.from_json(
+            raise capo_neptunedata.errors.illegal_argument_exception.IllegalArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_neptunedata.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_neptunedata.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_neptunedata.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_neptunedata.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "MethodNotAllowedException":
-            raise capo_neptunedata.errors.method_not_allowed_exception.MethodNotAllowedException.from_json(
+            raise capo_neptunedata.errors.method_not_allowed_exception.MethodNotAllowedException._from_json(
                 data, message, response=response
             )
         case "MissingParameterException":
-            raise capo_neptunedata.errors.missing_parameter_exception.MissingParameterException.from_json(
+            raise capo_neptunedata.errors.missing_parameter_exception.MissingParameterException._from_json(
                 data, message, response=response
             )
         case "PreconditionsFailedException":
-            raise capo_neptunedata.errors.preconditions_failed_exception.PreconditionsFailedException.from_json(
+            raise capo_neptunedata.errors.preconditions_failed_exception.PreconditionsFailedException._from_json(
                 data, message, response=response
             )
         case "ReadOnlyViolationException":
-            raise capo_neptunedata.errors.read_only_violation_exception.ReadOnlyViolationException.from_json(
+            raise capo_neptunedata.errors.read_only_violation_exception.ReadOnlyViolationException._from_json(
                 data, message, response=response
             )
         case "ServerShutdownException":
-            raise capo_neptunedata.errors.server_shutdown_exception.ServerShutdownException.from_json(
+            raise capo_neptunedata.errors.server_shutdown_exception.ServerShutdownException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_neptunedata.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_neptunedata.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_neptunedata.errors.unsupported_operation_exception.UnsupportedOperationException.from_json(
+            raise capo_neptunedata.errors.unsupported_operation_exception.UnsupportedOperationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.execute_fast_reset_output.ExecuteFastResetOutput:
     out: capo_neptunedata.types.execute_fast_reset_output.ExecuteFastResetOutput = (
-        capo_neptunedata.types.execute_fast_reset_output.deserialize_json(
+        capo_neptunedata.types.execute_fast_reset_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -113,7 +113,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.execute_fast_reset_output.ExecuteFastResetOutput:
     out: capo_neptunedata.types.execute_fast_reset_output.ExecuteFastResetOutput = (
-        capo_neptunedata.types.execute_fast_reset_output.deserialize_json(
+        capo_neptunedata.types.execute_fast_reset_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -164,7 +164,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_neptunedata.types.execute_fast_reset_input.serialize_json(input_),
+        capo_neptunedata.types.execute_fast_reset_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

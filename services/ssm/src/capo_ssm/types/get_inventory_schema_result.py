@@ -19,13 +19,13 @@ class GetInventorySchemaResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInventorySchemaResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetInventorySchemaResult:
     out: GetInventorySchemaResult = {}  # type: ignore[typeddict-item]
     if data.get("Schemas") is not None:
         import capo_ssm.types.inventory_item_schema_result_list
 
         out["schemas"] = (
-            capo_ssm.types.inventory_item_schema_result_list.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_item_schema_result_list._deserialize_aws_json_1_1(
                 data["Schemas"]
             )
         )

@@ -19,20 +19,20 @@ class BatchGetAttributesMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAttributesMetadataOutput:
+def _deserialize_json(data: dict) -> BatchGetAttributesMetadataOutput:
     out: BatchGetAttributesMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_datazone.types.batch_get_attribute_items
 
         out["attributes"] = (
-            capo_datazone.types.batch_get_attribute_items.deserialize_json(
+            capo_datazone.types.batch_get_attribute_items._deserialize_json(
                 data["attributes"]
             )
         )
     if data.get("errors") is not None:
         import capo_datazone.types.attributes_errors
 
-        out["errors"] = capo_datazone.types.attributes_errors.deserialize_json(
+        out["errors"] = capo_datazone.types.attributes_errors._deserialize_json(
             data["errors"]
         )
     else:
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> BatchGetAttributesMetadataOutput:
     return out
 
 
-def redact_sensitive(value: BatchGetAttributesMetadataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetAttributesMetadataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_datazone.types.batch_get_attribute_items
 
         out["attributes"] = (
-            capo_datazone.types.batch_get_attribute_items.redact_sensitive(
+            capo_datazone.types.batch_get_attribute_items._redact_sensitive(
                 value["attributes"]
             )
         )

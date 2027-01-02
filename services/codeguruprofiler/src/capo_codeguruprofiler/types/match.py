@@ -13,7 +13,7 @@ class Match(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Match:
+def _deserialize_json(data: dict) -> Match:
     out: Match = {}  # type: ignore[typeddict-item]
     if data.get("targetFramesIndex") is not None:
         out["target_frames_index"] = data["targetFramesIndex"]

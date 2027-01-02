@@ -16,13 +16,13 @@ class DisassociateLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateLinkResponse:
+def _deserialize_json(data: dict) -> DisassociateLinkResponse:
     out: DisassociateLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("LinkAssociation") is not None:
         import capo_networkmanager.types.link_association
 
         out["link_association"] = (
-            capo_networkmanager.types.link_association.deserialize_json(
+            capo_networkmanager.types.link_association._deserialize_json(
                 data["LinkAssociation"]
             )
         )

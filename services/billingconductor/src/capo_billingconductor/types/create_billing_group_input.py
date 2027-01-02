@@ -36,20 +36,20 @@ class CreateBillingGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBillingGroupInput) -> dict:
+def _serialize_json(value: CreateBillingGroupInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_billingconductor.types.account_grouping
 
     out["AccountGrouping"] = (
-        capo_billingconductor.types.account_grouping.serialize_json(
+        capo_billingconductor.types.account_grouping._serialize_json(
             value["account_grouping"]
         )
     )
     import capo_billingconductor.types.computation_preference
 
     out["ComputationPreference"] = (
-        capo_billingconductor.types.computation_preference.serialize_json(
+        capo_billingconductor.types.computation_preference._serialize_json(
             value["computation_preference"]
         )
     )
@@ -60,11 +60,11 @@ def serialize_json(value: CreateBillingGroupInput) -> dict:
     if "tags" in value:
         import capo_billingconductor.types.tag_map
 
-        out["Tags"] = capo_billingconductor.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_billingconductor.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateBillingGroupInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBillingGroupInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

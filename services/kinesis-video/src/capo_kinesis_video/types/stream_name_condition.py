@@ -19,13 +19,13 @@ class StreamNameCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamNameCondition) -> dict:
+def _serialize_json(value: StreamNameCondition) -> dict:
     out: dict = {}
     if "comparison_operator" in value:
         import capo_kinesis_video.types.comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_kinesis_video.types.comparison_operator.serialize_json(
+            capo_kinesis_video.types.comparison_operator._serialize_json(
                 value["comparison_operator"]
             )
         )

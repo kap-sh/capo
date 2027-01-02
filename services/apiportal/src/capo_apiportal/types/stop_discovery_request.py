@@ -14,6 +14,6 @@ class StopDiscoveryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDiscoveryRequest) -> dict:
+def _serialize_json(value: StopDiscoveryRequest) -> dict:
     out: dict = {}
     return out

@@ -17,7 +17,7 @@ class Tag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Tag) -> dict:
+def _serialize_aws_json_1_1(value: Tag) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]

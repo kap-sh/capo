@@ -19,7 +19,7 @@ class CustomLineItemPercentageChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemPercentageChargeDetails) -> dict:
+def _serialize_json(value: CustomLineItemPercentageChargeDetails) -> dict:
     out: dict = {}
     out["PercentageValue"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: CustomLineItemPercentageChargeDetails) -> dict:
         import capo_billingconductor.types.custom_line_item_associations_list
 
         out["AssociatedValues"] = (
-            capo_billingconductor.types.custom_line_item_associations_list.serialize_json(
+            capo_billingconductor.types.custom_line_item_associations_list._serialize_json(
                 value["associated_values"]
             )
         )

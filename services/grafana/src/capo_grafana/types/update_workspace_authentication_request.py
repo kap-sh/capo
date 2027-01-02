@@ -24,31 +24,33 @@ class UpdateWorkspaceAuthenticationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceAuthenticationRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceAuthenticationRequest) -> dict:
     out: dict = {}
     import capo_grafana.types.authentication_providers
 
     out["authenticationProviders"] = (
-        capo_grafana.types.authentication_providers.serialize_json(
+        capo_grafana.types.authentication_providers._serialize_json(
             value["authentication_providers"]
         )
     )
     if "saml_configuration" in value:
         import capo_grafana.types.saml_configuration
 
-        out["samlConfiguration"] = capo_grafana.types.saml_configuration.serialize_json(
-            value["saml_configuration"]
+        out["samlConfiguration"] = (
+            capo_grafana.types.saml_configuration._serialize_json(
+                value["saml_configuration"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: UpdateWorkspaceAuthenticationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWorkspaceAuthenticationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "saml_configuration" in value:
         import capo_grafana.types.saml_configuration
 
         out["saml_configuration"] = (
-            capo_grafana.types.saml_configuration.redact_sensitive(
+            capo_grafana.types.saml_configuration._redact_sensitive(
                 value["saml_configuration"]
             )
         )

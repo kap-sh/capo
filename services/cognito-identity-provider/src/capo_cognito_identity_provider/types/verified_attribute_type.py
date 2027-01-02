@@ -9,9 +9,9 @@ VerifiedAttributeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifiedAttributeType) -> str:
+def _serialize_aws_json_1_1(value: VerifiedAttributeType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> VerifiedAttributeType:
+def _deserialize_aws_json_1_1(data: str) -> VerifiedAttributeType:
     return cast(VerifiedAttributeType, data)

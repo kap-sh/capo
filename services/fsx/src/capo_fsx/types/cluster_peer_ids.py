@@ -9,5 +9,5 @@ ClusterPeerIds: TypeAlias = list["capo_fsx.types.cluster_peer_id.ClusterPeerId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterPeerIds) -> list:
+def _serialize_aws_json_1_1(value: ClusterPeerIds) -> list:
     return list(value)

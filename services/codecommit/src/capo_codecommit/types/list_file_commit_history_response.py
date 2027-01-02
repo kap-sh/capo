@@ -17,13 +17,13 @@ class ListFileCommitHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFileCommitHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFileCommitHistoryResponse:
     out: ListFileCommitHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("revisionDag") is not None:
         import capo_codecommit.types.revision_dag
 
         out["revision_dag"] = (
-            capo_codecommit.types.revision_dag.deserialize_aws_json_1_1(
+            capo_codecommit.types.revision_dag._deserialize_aws_json_1_1(
                 data["revisionDag"]
             )
         )

@@ -31,7 +31,7 @@ class Execution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Execution:
+def _deserialize_json(data: dict) -> Execution:
     out: Execution = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Execution:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types.journal_timestamp
 
-        out["created_at"] = capo_devops_agent.types.journal_timestamp.deserialize_json(
+        out["created_at"] = capo_devops_agent.types.journal_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Execution:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types.journal_timestamp
 
-        out["updated_at"] = capo_devops_agent.types.journal_timestamp.deserialize_json(
+        out["updated_at"] = capo_devops_agent.types.journal_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> Execution:
         import capo_devops_agent.types.execution_status
 
         out["execution_status"] = (
-            capo_devops_agent.types.execution_status.deserialize_json(
+            capo_devops_agent.types.execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )

@@ -29,7 +29,7 @@ class PutEventConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEventConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutEventConfigurationRequest) -> dict:
     out: dict = {}
     if "trail_name" in value:
         out["TrailName"] = value["trail_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: PutEventConfigurationRequest) -> dict:
         import capo_cloudtrail.types.max_event_size
 
         out["MaxEventSize"] = (
-            capo_cloudtrail.types.max_event_size.serialize_aws_json_1_1(
+            capo_cloudtrail.types.max_event_size._serialize_aws_json_1_1(
                 value["max_event_size"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: PutEventConfigurationRequest) -> dict:
         import capo_cloudtrail.types.context_key_selectors
 
         out["ContextKeySelectors"] = (
-            capo_cloudtrail.types.context_key_selectors.serialize_aws_json_1_1(
+            capo_cloudtrail.types.context_key_selectors._serialize_aws_json_1_1(
                 value["context_key_selectors"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: PutEventConfigurationRequest) -> dict:
         import capo_cloudtrail.types.aggregation_configurations
 
         out["AggregationConfigurations"] = (
-            capo_cloudtrail.types.aggregation_configurations.serialize_aws_json_1_1(
+            capo_cloudtrail.types.aggregation_configurations._serialize_aws_json_1_1(
                 value["aggregation_configurations"]
             )
         )

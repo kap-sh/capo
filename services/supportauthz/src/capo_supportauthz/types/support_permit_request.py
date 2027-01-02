@@ -33,7 +33,7 @@ class SupportPermitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SupportPermitRequest:
+def _deserialize_json(data: dict) -> SupportPermitRequest:
     out: SupportPermitRequest = {}  # type: ignore[typeddict-item]
     if data.get("requestArn") is not None:
         out["request_arn"] = data["requestArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SupportPermitRequest:
     if data.get("permit") is not None:
         import capo_supportauthz.types.permit
 
-        out["permit"] = capo_supportauthz.types.permit.deserialize_json(data["permit"])
+        out["permit"] = capo_supportauthz.types.permit._deserialize_json(data["permit"])
     else:
         raise DeserializationError("SupportPermitRequest.permit required")
     if data.get("supportCaseDisplayId") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> SupportPermitRequest:
         import capo_supportauthz.types.support_permit_request_status
 
         out["status"] = (
-            capo_supportauthz.types.support_permit_request_status.deserialize_json(
+            capo_supportauthz.types.support_permit_request_status._deserialize_json(
                 data["status"]
             )
         )
@@ -67,8 +67,10 @@ def deserialize_json(data: dict) -> SupportPermitRequest:
     if data.get("createdAt") is not None:
         import capo_supportauthz.types._prelude.timestamp
 
-        out["created_at"] = capo_supportauthz.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_supportauthz.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -77,8 +79,10 @@ def deserialize_json(data: dict) -> SupportPermitRequest:
     if data.get("updatedAt") is not None:
         import capo_supportauthz.types._prelude.timestamp
 
-        out["updated_at"] = capo_supportauthz.types._prelude.timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_supportauthz.types._prelude.timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

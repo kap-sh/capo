@@ -42,26 +42,26 @@ class CrawlerHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CrawlerHistory:
+def _deserialize_aws_json_1_1(data: dict) -> CrawlerHistory:
     out: CrawlerHistory = {}  # type: ignore[typeddict-item]
     if data.get("CrawlId") is not None:
         out["crawl_id"] = data["CrawlId"]
     if data.get("State") is not None:
         import capo_glue.types.crawler_history_state
 
-        out["state"] = capo_glue.types.crawler_history_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.crawler_history_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StartTime") is not None:
         import capo_glue.types.timestamp
 
-        out["start_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_glue.types.timestamp
 
-        out["end_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Summary") is not None:

@@ -25,32 +25,32 @@ class DetectorAdditionalConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectorAdditionalConfigurationResult:
+def _deserialize_json(data: dict) -> DetectorAdditionalConfigurationResult:
     out: DetectorAdditionalConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_guardduty.types.feature_additional_configuration
 
         out["name"] = (
-            capo_guardduty.types.feature_additional_configuration.deserialize_json(
+            capo_guardduty.types.feature_additional_configuration._deserialize_json(
                 data["name"]
             )
         )
     if data.get("status") is not None:
         import capo_guardduty.types.feature_status
 
-        out["status"] = capo_guardduty.types.feature_status.deserialize_json(
+        out["status"] = capo_guardduty.types.feature_status._deserialize_json(
             data["status"]
         )
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("managedBy") is not None:
         import capo_guardduty.types.managed_by
 
-        out["managed_by"] = capo_guardduty.types.managed_by.deserialize_json(
+        out["managed_by"] = capo_guardduty.types.managed_by._deserialize_json(
             data["managedBy"]
         )
     return out

@@ -11,18 +11,18 @@ TableInlineVisualizationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableInlineVisualizationList) -> list:
+def _serialize_json(value: TableInlineVisualizationList) -> list:
     import capo_quicksight.types.table_inline_visualization
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.table_inline_visualization.serialize_json(item)
+            capo_quicksight.types.table_inline_visualization._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TableInlineVisualizationList:
+def _deserialize_json(data: list) -> TableInlineVisualizationList:
     import capo_quicksight.types.table_inline_visualization
 
     out: TableInlineVisualizationList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> TableInlineVisualizationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.table_inline_visualization.deserialize_json(item)
+            capo_quicksight.types.table_inline_visualization._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: TableInlineVisualizationList) -> list[Any]:
+def _redact_sensitive(value: TableInlineVisualizationList) -> list[Any]:
     import capo_quicksight.types.table_inline_visualization
 
     return [
-        capo_quicksight.types.table_inline_visualization.redact_sensitive(item)
+        capo_quicksight.types.table_inline_visualization._redact_sensitive(item)
         for item in value
     ]

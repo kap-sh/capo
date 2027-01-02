@@ -22,18 +22,18 @@ class GetFindingsTrendsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsTrendsV2Response:
+def _deserialize_json(data: dict) -> GetFindingsTrendsV2Response:
     out: GetFindingsTrendsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Granularity") is not None:
         import capo_securityhub.types.granularity_field
 
-        out["granularity"] = capo_securityhub.types.granularity_field.deserialize_json(
+        out["granularity"] = capo_securityhub.types.granularity_field._deserialize_json(
             data["Granularity"]
         )
     if data.get("TrendsMetrics") is not None:
         import capo_securityhub.types.trends_metrics
 
-        out["trends_metrics"] = capo_securityhub.types.trends_metrics.deserialize_json(
+        out["trends_metrics"] = capo_securityhub.types.trends_metrics._deserialize_json(
             data["TrendsMetrics"]
         )
     if data.get("NextToken") is not None:

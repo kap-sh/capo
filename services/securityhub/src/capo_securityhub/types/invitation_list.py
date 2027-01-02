@@ -9,12 +9,12 @@ InvitationList: TypeAlias = list["capo_securityhub.types.invitation.Invitation"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvitationList:
+def _deserialize_json(data: list) -> InvitationList:
     import capo_securityhub.types.invitation
 
     out: InvitationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.invitation.deserialize_json(item))
+        out.append(capo_securityhub.types.invitation._deserialize_json(item))
     return out

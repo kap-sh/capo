@@ -21,7 +21,7 @@ CodeSecurityResource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSecurityResource) -> dict:
+def _serialize_json(value: CodeSecurityResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CodeSecurityResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: CodeSecurityResource) -> dict:
         raise SerializationError("CodeSecurityResource: no variant present")
 
 
-def deserialize_json(data: dict) -> CodeSecurityResource:
+def _deserialize_json(data: dict) -> CodeSecurityResource:
     if data.get("projectId") is not None:
         return {"projectId": data["projectId"]}
     else:

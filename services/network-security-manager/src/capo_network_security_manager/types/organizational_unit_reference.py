@@ -16,7 +16,7 @@ class OrganizationalUnitReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationalUnitReference:
+def _deserialize_json(data: dict) -> OrganizationalUnitReference:
     out: OrganizationalUnitReference = {}  # type: ignore[typeddict-item]
     if data.get("ouId") is not None:
         out["ou_id"] = data["ouId"]

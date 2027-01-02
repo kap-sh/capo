@@ -43,26 +43,26 @@ class SlotValueElicitationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotValueElicitationSetting) -> dict:
+def _serialize_json(value: SlotValueElicitationSetting) -> dict:
     out: dict = {}
     if "default_value_specification" in value:
         import capo_lex_models_v2.types.slot_default_value_specification
 
         out["defaultValueSpecification"] = (
-            capo_lex_models_v2.types.slot_default_value_specification.serialize_json(
+            capo_lex_models_v2.types.slot_default_value_specification._serialize_json(
                 value["default_value_specification"]
             )
         )
     import capo_lex_models_v2.types.slot_constraint
 
-    out["slotConstraint"] = capo_lex_models_v2.types.slot_constraint.serialize_json(
+    out["slotConstraint"] = capo_lex_models_v2.types.slot_constraint._serialize_json(
         value["slot_constraint"]
     )
     if "prompt_specification" in value:
         import capo_lex_models_v2.types.prompt_specification
 
         out["promptSpecification"] = (
-            capo_lex_models_v2.types.prompt_specification.serialize_json(
+            capo_lex_models_v2.types.prompt_specification._serialize_json(
                 value["prompt_specification"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: SlotValueElicitationSetting) -> dict:
         import capo_lex_models_v2.types.sample_utterances_list
 
         out["sampleUtterances"] = (
-            capo_lex_models_v2.types.sample_utterances_list.serialize_json(
+            capo_lex_models_v2.types.sample_utterances_list._serialize_json(
                 value["sample_utterances"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: SlotValueElicitationSetting) -> dict:
         import capo_lex_models_v2.types.wait_and_continue_specification
 
         out["waitAndContinueSpecification"] = (
-            capo_lex_models_v2.types.wait_and_continue_specification.serialize_json(
+            capo_lex_models_v2.types.wait_and_continue_specification._serialize_json(
                 value["wait_and_continue_specification"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: SlotValueElicitationSetting) -> dict:
         import capo_lex_models_v2.types.slot_capture_setting
 
         out["slotCaptureSetting"] = (
-            capo_lex_models_v2.types.slot_capture_setting.serialize_json(
+            capo_lex_models_v2.types.slot_capture_setting._serialize_json(
                 value["slot_capture_setting"]
             )
         )
@@ -94,20 +94,20 @@ def serialize_json(value: SlotValueElicitationSetting) -> dict:
         import capo_lex_models_v2.types.slot_resolution_setting
 
         out["slotResolutionSetting"] = (
-            capo_lex_models_v2.types.slot_resolution_setting.serialize_json(
+            capo_lex_models_v2.types.slot_resolution_setting._serialize_json(
                 value["slot_resolution_setting"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlotValueElicitationSetting:
+def _deserialize_json(data: dict) -> SlotValueElicitationSetting:
     out: SlotValueElicitationSetting = {}  # type: ignore[typeddict-item]
     if data.get("defaultValueSpecification") is not None:
         import capo_lex_models_v2.types.slot_default_value_specification
 
         out["default_value_specification"] = (
-            capo_lex_models_v2.types.slot_default_value_specification.deserialize_json(
+            capo_lex_models_v2.types.slot_default_value_specification._deserialize_json(
                 data["defaultValueSpecification"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> SlotValueElicitationSetting:
         import capo_lex_models_v2.types.slot_constraint
 
         out["slot_constraint"] = (
-            capo_lex_models_v2.types.slot_constraint.deserialize_json(
+            capo_lex_models_v2.types.slot_constraint._deserialize_json(
                 data["slotConstraint"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> SlotValueElicitationSetting:
         import capo_lex_models_v2.types.prompt_specification
 
         out["prompt_specification"] = (
-            capo_lex_models_v2.types.prompt_specification.deserialize_json(
+            capo_lex_models_v2.types.prompt_specification._deserialize_json(
                 data["promptSpecification"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> SlotValueElicitationSetting:
         import capo_lex_models_v2.types.sample_utterances_list
 
         out["sample_utterances"] = (
-            capo_lex_models_v2.types.sample_utterances_list.deserialize_json(
+            capo_lex_models_v2.types.sample_utterances_list._deserialize_json(
                 data["sampleUtterances"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> SlotValueElicitationSetting:
         import capo_lex_models_v2.types.wait_and_continue_specification
 
         out["wait_and_continue_specification"] = (
-            capo_lex_models_v2.types.wait_and_continue_specification.deserialize_json(
+            capo_lex_models_v2.types.wait_and_continue_specification._deserialize_json(
                 data["waitAndContinueSpecification"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> SlotValueElicitationSetting:
         import capo_lex_models_v2.types.slot_capture_setting
 
         out["slot_capture_setting"] = (
-            capo_lex_models_v2.types.slot_capture_setting.deserialize_json(
+            capo_lex_models_v2.types.slot_capture_setting._deserialize_json(
                 data["slotCaptureSetting"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> SlotValueElicitationSetting:
         import capo_lex_models_v2.types.slot_resolution_setting
 
         out["slot_resolution_setting"] = (
-            capo_lex_models_v2.types.slot_resolution_setting.deserialize_json(
+            capo_lex_models_v2.types.slot_resolution_setting._deserialize_json(
                 data["slotResolutionSetting"]
             )
         )

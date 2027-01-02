@@ -11,7 +11,7 @@ ProgramManagementAccountSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ProgramManagementAccountSummaries:
+def _deserialize_aws_json_1_0(data: list) -> ProgramManagementAccountSummaries:
     import capo_partnercentral_channel.types.program_management_account_summary
 
     out: ProgramManagementAccountSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ProgramManagementAccountSummaries:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_channel.types.program_management_account_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_summary._deserialize_aws_json_1_0(
                 item
             )
         )

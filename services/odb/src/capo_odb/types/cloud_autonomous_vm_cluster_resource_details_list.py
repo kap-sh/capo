@@ -11,7 +11,9 @@ CloudAutonomousVmClusterResourceDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CloudAutonomousVmClusterResourceDetailsList:
+def _deserialize_aws_json_1_0(
+    data: list,
+) -> CloudAutonomousVmClusterResourceDetailsList:
     import capo_odb.types.cloud_autonomous_vm_cluster_resource_details
 
     out: CloudAutonomousVmClusterResourceDetailsList = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> CloudAutonomousVmClusterResourceDeta
         if item is None:
             continue
         out.append(
-            capo_odb.types.cloud_autonomous_vm_cluster_resource_details.deserialize_aws_json_1_0(
+            capo_odb.types.cloud_autonomous_vm_cluster_resource_details._deserialize_aws_json_1_0(
                 item
             )
         )

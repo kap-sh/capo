@@ -11,5 +11,5 @@ GuardrailChecksRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksRole) -> str:
+def _serialize_json(value: GuardrailChecksRole) -> str:
     return value

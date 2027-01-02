@@ -11,12 +11,12 @@ ColumnInformationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ColumnInformationList:
+def _deserialize_json(data: list) -> ColumnInformationList:
     import capo_iotsitewise.types.column_information
 
     out: ColumnInformationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.column_information.deserialize_json(item))
+        out.append(capo_iotsitewise.types.column_information._deserialize_json(item))
     return out

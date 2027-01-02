@@ -82,7 +82,7 @@ class RepositoryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRepository")
         )
         input_: capo_proton.types.create_repository_input.CreateRepositoryInput = {
@@ -139,7 +139,7 @@ class RepositoryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRepository")
         )
         input_: capo_proton.types.get_repository_input.GetRepositoryInput = {
@@ -192,7 +192,7 @@ class RepositoryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRepository")
         )
         input_: capo_proton.types.delete_repository_input.DeleteRepositoryInput = {
@@ -246,7 +246,7 @@ class RepositoryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRepositories")
         )
         input_: capo_proton.types.list_repositories_input.ListRepositoriesInput = {}
@@ -312,7 +312,7 @@ class AsyncRepositoryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRepository")
         )
         input_: capo_proton.types.create_repository_input.CreateRepositoryInput = {
@@ -370,7 +370,7 @@ class AsyncRepositoryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRepository")
         )
         input_: capo_proton.types.get_repository_input.GetRepositoryInput = {
@@ -424,7 +424,7 @@ class AsyncRepositoryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRepository")
         )
         input_: capo_proton.types.delete_repository_input.DeleteRepositoryInput = {
@@ -479,7 +479,7 @@ class AsyncRepositoryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRepositories")
         )
         input_: capo_proton.types.list_repositories_input.ListRepositoriesInput = {}

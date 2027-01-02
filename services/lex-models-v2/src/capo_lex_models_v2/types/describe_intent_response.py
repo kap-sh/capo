@@ -105,7 +105,7 @@ class DescribeIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeIntentResponse:
+def _deserialize_json(data: dict) -> DescribeIntentResponse:
     out: DescribeIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("intentId") is not None:
         out["intent_id"] = data["intentId"]
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.sample_utterances_list
 
         out["sample_utterances"] = (
-            capo_lex_models_v2.types.sample_utterances_list.deserialize_json(
+            capo_lex_models_v2.types.sample_utterances_list._deserialize_json(
                 data["sampleUtterances"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.dialog_code_hook_settings
 
         out["dialog_code_hook"] = (
-            capo_lex_models_v2.types.dialog_code_hook_settings.deserialize_json(
+            capo_lex_models_v2.types.dialog_code_hook_settings._deserialize_json(
                 data["dialogCodeHook"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.fulfillment_code_hook_settings
 
         out["fulfillment_code_hook"] = (
-            capo_lex_models_v2.types.fulfillment_code_hook_settings.deserialize_json(
+            capo_lex_models_v2.types.fulfillment_code_hook_settings._deserialize_json(
                 data["fulfillmentCodeHook"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.slot_priorities_list
 
         out["slot_priorities"] = (
-            capo_lex_models_v2.types.slot_priorities_list.deserialize_json(
+            capo_lex_models_v2.types.slot_priorities_list._deserialize_json(
                 data["slotPriorities"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.intent_confirmation_setting
 
         out["intent_confirmation_setting"] = (
-            capo_lex_models_v2.types.intent_confirmation_setting.deserialize_json(
+            capo_lex_models_v2.types.intent_confirmation_setting._deserialize_json(
                 data["intentConfirmationSetting"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.intent_closing_setting
 
         out["intent_closing_setting"] = (
-            capo_lex_models_v2.types.intent_closing_setting.deserialize_json(
+            capo_lex_models_v2.types.intent_closing_setting._deserialize_json(
                 data["intentClosingSetting"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.input_contexts_list
 
         out["input_contexts"] = (
-            capo_lex_models_v2.types.input_contexts_list.deserialize_json(
+            capo_lex_models_v2.types.input_contexts_list._deserialize_json(
                 data["inputContexts"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.output_contexts_list
 
         out["output_contexts"] = (
-            capo_lex_models_v2.types.output_contexts_list.deserialize_json(
+            capo_lex_models_v2.types.output_contexts_list._deserialize_json(
                 data["outputContexts"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.kendra_configuration
 
         out["kendra_configuration"] = (
-            capo_lex_models_v2.types.kendra_configuration.deserialize_json(
+            capo_lex_models_v2.types.kendra_configuration._deserialize_json(
                 data["kendraConfiguration"]
             )
         )
@@ -198,14 +198,16 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -213,7 +215,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.initial_response_setting
 
         out["initial_response_setting"] = (
-            capo_lex_models_v2.types.initial_response_setting.deserialize_json(
+            capo_lex_models_v2.types.initial_response_setting._deserialize_json(
                 data["initialResponseSetting"]
             )
         )
@@ -221,7 +223,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.qn_a_intent_configuration
 
         out["qn_a_intent_configuration"] = (
-            capo_lex_models_v2.types.qn_a_intent_configuration.deserialize_json(
+            capo_lex_models_v2.types.qn_a_intent_configuration._deserialize_json(
                 data["qnAIntentConfiguration"]
             )
         )
@@ -229,7 +231,7 @@ def deserialize_json(data: dict) -> DescribeIntentResponse:
         import capo_lex_models_v2.types.q_in_connect_intent_configuration
 
         out["q_in_connect_intent_configuration"] = (
-            capo_lex_models_v2.types.q_in_connect_intent_configuration.deserialize_json(
+            capo_lex_models_v2.types.q_in_connect_intent_configuration._deserialize_json(
                 data["qInConnectIntentConfiguration"]
             )
         )

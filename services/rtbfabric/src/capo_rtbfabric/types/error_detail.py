@@ -21,12 +21,12 @@ class ErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorDetail:
+def _deserialize_json(data: dict) -> ErrorDetail:
     out: ErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_rtbfabric.types.error_code
 
-        out["code"] = capo_rtbfabric.types.error_code.deserialize_json(data["code"])
+        out["code"] = capo_rtbfabric.types.error_code._deserialize_json(data["code"])
     else:
         import typing
 
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ErrorDetail:
         import capo_rtbfabric.types.aws_resource_id_list
 
         out["resource_ids"] = (
-            capo_rtbfabric.types.aws_resource_id_list.deserialize_json(
+            capo_rtbfabric.types.aws_resource_id_list._deserialize_json(
                 data["resourceIds"]
             )
         )

@@ -21,7 +21,7 @@ class DBParameterGroupsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBParameterGroupsMessage:
+def _deserialize_query(el: Element) -> DBParameterGroupsMessage:
     out: DBParameterGroupsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> DBParameterGroupsMessage:
         import capo_neptune.types.db_parameter_group_list
 
         out["db_parameter_groups"] = (
-            capo_neptune.types.db_parameter_group_list.deserialize_query(
+            capo_neptune.types.db_parameter_group_list._deserialize_query(
                 child_db_parameter_groups
             )
         )

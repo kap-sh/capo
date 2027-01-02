@@ -27,7 +27,7 @@ class ListGroupMembersResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupMembersResult:
+def _deserialize_json(data: dict) -> ListGroupMembersResult:
     out: ListGroupMembersResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -38,15 +38,17 @@ def deserialize_json(data: dict) -> ListGroupMembersResult:
     if data.get("Members") is not None:
         import capo_directory_service_data.types.member_list
 
-        out["members"] = capo_directory_service_data.types.member_list.deserialize_json(
-            data["Members"]
+        out["members"] = (
+            capo_directory_service_data.types.member_list._deserialize_json(
+                data["Members"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: ListGroupMembersResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListGroupMembersResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

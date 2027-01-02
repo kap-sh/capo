@@ -19,7 +19,7 @@ class ListLabelGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListLabelGroupsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListLabelGroupsResponse:
     out: ListLabelGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListLabelGroupsResponse:
         import capo_lookoutequipment.types.label_group_summaries
 
         out["label_group_summaries"] = (
-            capo_lookoutequipment.types.label_group_summaries.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.label_group_summaries._deserialize_aws_json_1_0(
                 data["LabelGroupSummaries"]
             )
         )

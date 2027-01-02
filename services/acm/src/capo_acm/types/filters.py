@@ -30,38 +30,40 @@ class Filters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filters) -> dict:
+def _serialize_aws_json_1_1(value: Filters) -> dict:
     out: dict = {}
     if "extended_key_usage" in value:
         import capo_acm.types.extended_key_usage_filter_list
 
         out["extendedKeyUsage"] = (
-            capo_acm.types.extended_key_usage_filter_list.serialize_aws_json_1_1(
+            capo_acm.types.extended_key_usage_filter_list._serialize_aws_json_1_1(
                 value["extended_key_usage"]
             )
         )
     if "key_usage" in value:
         import capo_acm.types.key_usage_filter_list
 
-        out["keyUsage"] = capo_acm.types.key_usage_filter_list.serialize_aws_json_1_1(
+        out["keyUsage"] = capo_acm.types.key_usage_filter_list._serialize_aws_json_1_1(
             value["key_usage"]
         )
     if "key_types" in value:
         import capo_acm.types.key_algorithm_list
 
-        out["keyTypes"] = capo_acm.types.key_algorithm_list.serialize_aws_json_1_1(
+        out["keyTypes"] = capo_acm.types.key_algorithm_list._serialize_aws_json_1_1(
             value["key_types"]
         )
     if "export_option" in value:
         import capo_acm.types.certificate_export
 
-        out["exportOption"] = capo_acm.types.certificate_export.serialize_aws_json_1_1(
+        out["exportOption"] = capo_acm.types.certificate_export._serialize_aws_json_1_1(
             value["export_option"]
         )
     if "managed_by" in value:
         import capo_acm.types.certificate_managed_by
 
-        out["managedBy"] = capo_acm.types.certificate_managed_by.serialize_aws_json_1_1(
-            value["managed_by"]
+        out["managedBy"] = (
+            capo_acm.types.certificate_managed_by._serialize_aws_json_1_1(
+                value["managed_by"]
+            )
         )
     return out

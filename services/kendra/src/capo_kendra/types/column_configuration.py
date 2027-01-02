@@ -28,7 +28,7 @@ class ColumnConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ColumnConfiguration) -> dict:
     out: dict = {}
     out["DocumentIdColumnName"] = value["document_id_column_name"]
     out["DocumentDataColumnName"] = value["document_data_column_name"]
@@ -38,21 +38,21 @@ def serialize_aws_json_1_1(value: ColumnConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     import capo_kendra.types.change_detecting_columns
 
     out["ChangeDetectingColumns"] = (
-        capo_kendra.types.change_detecting_columns.serialize_aws_json_1_1(
+        capo_kendra.types.change_detecting_columns._serialize_aws_json_1_1(
             value["change_detecting_columns"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ColumnConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnConfiguration:
     out: ColumnConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DocumentIdColumnName") is not None:
         out["document_id_column_name"] = data["DocumentIdColumnName"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnConfiguration:
         import capo_kendra.types.change_detecting_columns
 
         out["change_detecting_columns"] = (
-            capo_kendra.types.change_detecting_columns.deserialize_aws_json_1_1(
+            capo_kendra.types.change_detecting_columns._deserialize_aws_json_1_1(
                 data["ChangeDetectingColumns"]
             )
         )

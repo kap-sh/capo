@@ -57,12 +57,12 @@ class DatabaseSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
     out: DatabaseSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_firehose.types.database_type
 
-        out["type"] = capo_firehose.types.database_type.deserialize_aws_json_1_1(
+        out["type"] = capo_firehose.types.database_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Endpoint") is not None:
@@ -72,20 +72,20 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
     if data.get("SSLMode") is not None:
         import capo_firehose.types.ssl_mode
 
-        out["ssl_mode"] = capo_firehose.types.ssl_mode.deserialize_aws_json_1_1(
+        out["ssl_mode"] = capo_firehose.types.ssl_mode._deserialize_aws_json_1_1(
             data["SSLMode"]
         )
     if data.get("Databases") is not None:
         import capo_firehose.types.database_list
 
-        out["databases"] = capo_firehose.types.database_list.deserialize_aws_json_1_1(
+        out["databases"] = capo_firehose.types.database_list._deserialize_aws_json_1_1(
             data["Databases"]
         )
     if data.get("Tables") is not None:
         import capo_firehose.types.database_table_list
 
         out["tables"] = (
-            capo_firehose.types.database_table_list.deserialize_aws_json_1_1(
+            capo_firehose.types.database_table_list._deserialize_aws_json_1_1(
                 data["Tables"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
         import capo_firehose.types.database_column_list
 
         out["columns"] = (
-            capo_firehose.types.database_column_list.deserialize_aws_json_1_1(
+            capo_firehose.types.database_column_list._deserialize_aws_json_1_1(
                 data["Columns"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
         import capo_firehose.types.database_column_include_or_exclude_list
 
         out["surrogate_keys"] = (
-            capo_firehose.types.database_column_include_or_exclude_list.deserialize_aws_json_1_1(
+            capo_firehose.types.database_column_include_or_exclude_list._deserialize_aws_json_1_1(
                 data["SurrogateKeys"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
         import capo_firehose.types.database_snapshot_info_list
 
         out["snapshot_info"] = (
-            capo_firehose.types.database_snapshot_info_list.deserialize_aws_json_1_1(
+            capo_firehose.types.database_snapshot_info_list._deserialize_aws_json_1_1(
                 data["SnapshotInfo"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
         import capo_firehose.types.database_source_authentication_configuration
 
         out["database_source_authentication_configuration"] = (
-            capo_firehose.types.database_source_authentication_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.database_source_authentication_configuration._deserialize_aws_json_1_1(
                 data["DatabaseSourceAuthenticationConfiguration"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceDescription:
         import capo_firehose.types.database_source_vpc_configuration
 
         out["database_source_vpc_configuration"] = (
-            capo_firehose.types.database_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.database_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["DatabaseSourceVPCConfiguration"]
             )
         )

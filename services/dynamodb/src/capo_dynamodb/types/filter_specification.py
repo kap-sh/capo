@@ -36,7 +36,7 @@ class FilterSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterSpecification) -> dict:
+def _serialize_aws_json_1_0(value: FilterSpecification) -> dict:
     out: dict = {}
     if "filter_expression" in value:
         out["FilterExpression"] = value["filter_expression"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: FilterSpecification) -> dict:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["ExpressionAttributeNames"] = (
-            capo_dynamodb.types.expression_attribute_name_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._serialize_aws_json_1_0(
                 value["expression_attribute_names"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_0(value: FilterSpecification) -> dict:
         import capo_dynamodb.types.expression_attribute_value_map
 
         out["ExpressionAttributeValues"] = (
-            capo_dynamodb.types.expression_attribute_value_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_value_map._serialize_aws_json_1_0(
                 value["expression_attribute_values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FilterSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> FilterSpecification:
     out: FilterSpecification = {}  # type: ignore[typeddict-item]
     if data.get("FilterExpression") is not None:
         out["filter_expression"] = data["FilterExpression"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> FilterSpecification:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["expression_attribute_names"] = (
-            capo_dynamodb.types.expression_attribute_name_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._deserialize_aws_json_1_0(
                 data["ExpressionAttributeNames"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> FilterSpecification:
         import capo_dynamodb.types.expression_attribute_value_map
 
         out["expression_attribute_values"] = (
-            capo_dynamodb.types.expression_attribute_value_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_value_map._deserialize_aws_json_1_0(
                 data["ExpressionAttributeValues"]
             )
         )

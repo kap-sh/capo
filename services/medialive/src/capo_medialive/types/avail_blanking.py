@@ -19,37 +19,37 @@ class AvailBlanking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailBlanking) -> dict:
+def _serialize_json(value: AvailBlanking) -> dict:
     out: dict = {}
     if "avail_blanking_image" in value:
         import capo_medialive.types.input_location
 
-        out["availBlankingImage"] = capo_medialive.types.input_location.serialize_json(
+        out["availBlankingImage"] = capo_medialive.types.input_location._serialize_json(
             value["avail_blanking_image"]
         )
     if "state" in value:
         import capo_medialive.types.avail_blanking_state
 
-        out["state"] = capo_medialive.types.avail_blanking_state.serialize_json(
+        out["state"] = capo_medialive.types.avail_blanking_state._serialize_json(
             value["state"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AvailBlanking:
+def _deserialize_json(data: dict) -> AvailBlanking:
     out: AvailBlanking = {}  # type: ignore[typeddict-item]
     if data.get("availBlankingImage") is not None:
         import capo_medialive.types.input_location
 
         out["avail_blanking_image"] = (
-            capo_medialive.types.input_location.deserialize_json(
+            capo_medialive.types.input_location._deserialize_json(
                 data["availBlankingImage"]
             )
         )
     if data.get("state") is not None:
         import capo_medialive.types.avail_blanking_state
 
-        out["state"] = capo_medialive.types.avail_blanking_state.deserialize_json(
+        out["state"] = capo_medialive.types.avail_blanking_state._deserialize_json(
             data["state"]
         )
     return out

@@ -31,31 +31,31 @@ class SharePointSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePointSourceConfiguration) -> dict:
+def _serialize_json(value: SharePointSourceConfiguration) -> dict:
     out: dict = {}
     if "tenant_id" in value:
         out["tenantId"] = value["tenant_id"]
     out["domain"] = value["domain"]
     import capo_bedrock_agent.types.share_point_site_urls
 
-    out["siteUrls"] = capo_bedrock_agent.types.share_point_site_urls.serialize_json(
+    out["siteUrls"] = capo_bedrock_agent.types.share_point_site_urls._serialize_json(
         value["site_urls"]
     )
     import capo_bedrock_agent.types.share_point_host_type
 
-    out["hostType"] = capo_bedrock_agent.types.share_point_host_type.serialize_json(
+    out["hostType"] = capo_bedrock_agent.types.share_point_host_type._serialize_json(
         value["host_type"]
     )
     import capo_bedrock_agent.types.share_point_auth_type
 
-    out["authType"] = capo_bedrock_agent.types.share_point_auth_type.serialize_json(
+    out["authType"] = capo_bedrock_agent.types.share_point_auth_type._serialize_json(
         value["auth_type"]
     )
     out["credentialsSecretArn"] = value["credentials_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SharePointSourceConfiguration:
+def _deserialize_json(data: dict) -> SharePointSourceConfiguration:
     out: SharePointSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tenantId") is not None:
         out["tenant_id"] = data["tenantId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SharePointSourceConfiguration:
         import capo_bedrock_agent.types.share_point_site_urls
 
         out["site_urls"] = (
-            capo_bedrock_agent.types.share_point_site_urls.deserialize_json(
+            capo_bedrock_agent.types.share_point_site_urls._deserialize_json(
                 data["siteUrls"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> SharePointSourceConfiguration:
         import capo_bedrock_agent.types.share_point_host_type
 
         out["host_type"] = (
-            capo_bedrock_agent.types.share_point_host_type.deserialize_json(
+            capo_bedrock_agent.types.share_point_host_type._deserialize_json(
                 data["hostType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> SharePointSourceConfiguration:
         import capo_bedrock_agent.types.share_point_auth_type
 
         out["auth_type"] = (
-            capo_bedrock_agent.types.share_point_auth_type.deserialize_json(
+            capo_bedrock_agent.types.share_point_auth_type._deserialize_json(
                 data["authType"]
             )
         )

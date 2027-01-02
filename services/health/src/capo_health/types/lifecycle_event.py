@@ -25,25 +25,27 @@ class LifecycleEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
+def _deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
     out: LifecycleEvent = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventType") is not None:
         out["lifecycle_event_type"] = data["lifecycleEventType"]
     if data.get("date") is not None:
         import capo_health.types.timestamp
 
-        out["date"] = capo_health.types.timestamp.deserialize_aws_json_1_1(data["date"])
+        out["date"] = capo_health.types.timestamp._deserialize_aws_json_1_1(
+            data["date"]
+        )
     if data.get("regions") is not None:
         import capo_health.types.region_list
 
-        out["regions"] = capo_health.types.region_list.deserialize_aws_json_1_1(
+        out["regions"] = capo_health.types.region_list._deserialize_aws_json_1_1(
             data["regions"]
         )
     if data.get("impactRisks") is not None:
         import capo_health.types.impact_risk_list
 
         out["impact_risks"] = (
-            capo_health.types.impact_risk_list.deserialize_aws_json_1_1(
+            capo_health.types.impact_risk_list._deserialize_aws_json_1_1(
                 data["impactRisks"]
             )
         )
@@ -53,22 +55,24 @@ def deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LifecycleEvent:
+def _deserialize_cbor(data: dict) -> LifecycleEvent:
     out: LifecycleEvent = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventType") is not None:
         out["lifecycle_event_type"] = data["lifecycleEventType"]
     if data.get("date") is not None:
         import capo_health.types.timestamp
 
-        out["date"] = capo_health.types.timestamp.deserialize_cbor(data["date"])
+        out["date"] = capo_health.types.timestamp._deserialize_cbor(data["date"])
     if data.get("regions") is not None:
         import capo_health.types.region_list
 
-        out["regions"] = capo_health.types.region_list.deserialize_cbor(data["regions"])
+        out["regions"] = capo_health.types.region_list._deserialize_cbor(
+            data["regions"]
+        )
     if data.get("impactRisks") is not None:
         import capo_health.types.impact_risk_list
 
-        out["impact_risks"] = capo_health.types.impact_risk_list.deserialize_cbor(
+        out["impact_risks"] = capo_health.types.impact_risk_list._deserialize_cbor(
             data["impactRisks"]
         )
     if data.get("description") is not None:

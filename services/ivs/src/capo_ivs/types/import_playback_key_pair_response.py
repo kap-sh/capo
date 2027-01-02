@@ -14,12 +14,12 @@ class ImportPlaybackKeyPairResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportPlaybackKeyPairResponse:
+def _deserialize_json(data: dict) -> ImportPlaybackKeyPairResponse:
     out: ImportPlaybackKeyPairResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyPair") is not None:
         import capo_ivs.types.playback_key_pair
 
-        out["key_pair"] = capo_ivs.types.playback_key_pair.deserialize_json(
+        out["key_pair"] = capo_ivs.types.playback_key_pair._deserialize_json(
             data["keyPair"]
         )
     return out

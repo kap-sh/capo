@@ -21,13 +21,13 @@ class ListDirectoryBucketsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListDirectoryBucketsOutput:
+def _deserialize_xml(el: Element) -> ListDirectoryBucketsOutput:
     out: ListDirectoryBucketsOutput = {}  # type: ignore[typeddict-item]
     child_buckets = el.find("Buckets")
     if child_buckets is not None:
         import capo_s3.types.buckets
 
-        out["buckets"] = capo_s3.types.buckets.deserialize_xml(child_buckets)
+        out["buckets"] = capo_s3.types.buckets._deserialize_xml(child_buckets)
     child_continuation_token = el.find("ContinuationToken")
     if child_continuation_token is not None:
         out["continuation_token"] = str(child_continuation_token.text or "")

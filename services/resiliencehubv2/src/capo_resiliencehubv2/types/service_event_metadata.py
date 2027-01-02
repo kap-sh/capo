@@ -140,12 +140,12 @@ ServiceEventMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceEventMetadata:
+def _deserialize_json(data: dict) -> ServiceEventMetadata:
     if data.get("serviceCreated") is not None:
         import capo_resiliencehubv2.types.service_created_metadata
 
         return {
-            "serviceCreated": capo_resiliencehubv2.types.service_created_metadata.deserialize_json(
+            "serviceCreated": capo_resiliencehubv2.types.service_created_metadata._deserialize_json(
                 data["serviceCreated"]
             )
         }
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_deleted_metadata
 
         return {
-            "serviceDeleted": capo_resiliencehubv2.types.service_deleted_metadata.deserialize_json(
+            "serviceDeleted": capo_resiliencehubv2.types.service_deleted_metadata._deserialize_json(
                 data["serviceDeleted"]
             )
         }
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_system_associated_metadata
 
         return {
-            "serviceSystemAssociated": capo_resiliencehubv2.types.service_system_associated_metadata.deserialize_json(
+            "serviceSystemAssociated": capo_resiliencehubv2.types.service_system_associated_metadata._deserialize_json(
                 data["serviceSystemAssociated"]
             )
         }
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_system_disassociated_metadata
 
         return {
-            "serviceSystemDisassociated": capo_resiliencehubv2.types.service_system_disassociated_metadata.deserialize_json(
+            "serviceSystemDisassociated": capo_resiliencehubv2.types.service_system_disassociated_metadata._deserialize_json(
                 data["serviceSystemDisassociated"]
             )
         }
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_resources_associated_metadata
 
         return {
-            "serviceResourcesAssociated": capo_resiliencehubv2.types.service_resources_associated_metadata.deserialize_json(
+            "serviceResourcesAssociated": capo_resiliencehubv2.types.service_resources_associated_metadata._deserialize_json(
                 data["serviceResourcesAssociated"]
             )
         }
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_resources_disassociated_metadata
 
         return {
-            "serviceResourcesDisassociated": capo_resiliencehubv2.types.service_resources_disassociated_metadata.deserialize_json(
+            "serviceResourcesDisassociated": capo_resiliencehubv2.types.service_resources_disassociated_metadata._deserialize_json(
                 data["serviceResourcesDisassociated"]
             )
         }
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_workflow_updated_metadata
 
         return {
-            "serviceWorkflowUpdated": capo_resiliencehubv2.types.service_workflow_updated_metadata.deserialize_json(
+            "serviceWorkflowUpdated": capo_resiliencehubv2.types.service_workflow_updated_metadata._deserialize_json(
                 data["serviceWorkflowUpdated"]
             )
         }
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_input_sources_updated_metadata
 
         return {
-            "serviceInputSourcesUpdated": capo_resiliencehubv2.types.service_input_sources_updated_metadata.deserialize_json(
+            "serviceInputSourcesUpdated": capo_resiliencehubv2.types.service_input_sources_updated_metadata._deserialize_json(
                 data["serviceInputSourcesUpdated"]
             )
         }
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_policy_associated_metadata
 
         return {
-            "servicePolicyAssociated": capo_resiliencehubv2.types.service_policy_associated_metadata.deserialize_json(
+            "servicePolicyAssociated": capo_resiliencehubv2.types.service_policy_associated_metadata._deserialize_json(
                 data["servicePolicyAssociated"]
             )
         }
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_policy_disassociated_metadata
 
         return {
-            "servicePolicyDisassociated": capo_resiliencehubv2.types.service_policy_disassociated_metadata.deserialize_json(
+            "servicePolicyDisassociated": capo_resiliencehubv2.types.service_policy_disassociated_metadata._deserialize_json(
                 data["servicePolicyDisassociated"]
             )
         }
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_function_created_metadata
 
         return {
-            "serviceFunctionCreated": capo_resiliencehubv2.types.service_function_created_metadata.deserialize_json(
+            "serviceFunctionCreated": capo_resiliencehubv2.types.service_function_created_metadata._deserialize_json(
                 data["serviceFunctionCreated"]
             )
         }
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_function_updated_metadata
 
         return {
-            "serviceFunctionUpdated": capo_resiliencehubv2.types.service_function_updated_metadata.deserialize_json(
+            "serviceFunctionUpdated": capo_resiliencehubv2.types.service_function_updated_metadata._deserialize_json(
                 data["serviceFunctionUpdated"]
             )
         }
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_function_deleted_metadata
 
         return {
-            "serviceFunctionDeleted": capo_resiliencehubv2.types.service_function_deleted_metadata.deserialize_json(
+            "serviceFunctionDeleted": capo_resiliencehubv2.types.service_function_deleted_metadata._deserialize_json(
                 data["serviceFunctionDeleted"]
             )
         }
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_function_resources_added_metadata
 
         return {
-            "serviceFunctionResourcesAdded": capo_resiliencehubv2.types.service_function_resources_added_metadata.deserialize_json(
+            "serviceFunctionResourcesAdded": capo_resiliencehubv2.types.service_function_resources_added_metadata._deserialize_json(
                 data["serviceFunctionResourcesAdded"]
             )
         }
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_function_resources_removed_metadata
 
         return {
-            "serviceFunctionResourcesRemoved": capo_resiliencehubv2.types.service_function_resources_removed_metadata.deserialize_json(
+            "serviceFunctionResourcesRemoved": capo_resiliencehubv2.types.service_function_resources_removed_metadata._deserialize_json(
                 data["serviceFunctionResourcesRemoved"]
             )
         }
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.service_achievability_updated_metadata
 
         return {
-            "serviceAchievabilityUpdated": capo_resiliencehubv2.types.service_achievability_updated_metadata.deserialize_json(
+            "serviceAchievabilityUpdated": capo_resiliencehubv2.types.service_achievability_updated_metadata._deserialize_json(
                 data["serviceAchievabilityUpdated"]
             )
         }
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.assertion_created_metadata
 
         return {
-            "assertionCreated": capo_resiliencehubv2.types.assertion_created_metadata.deserialize_json(
+            "assertionCreated": capo_resiliencehubv2.types.assertion_created_metadata._deserialize_json(
                 data["assertionCreated"]
             )
         }
@@ -281,7 +281,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.assertion_updated_metadata
 
         return {
-            "assertionUpdated": capo_resiliencehubv2.types.assertion_updated_metadata.deserialize_json(
+            "assertionUpdated": capo_resiliencehubv2.types.assertion_updated_metadata._deserialize_json(
                 data["assertionUpdated"]
             )
         }
@@ -289,7 +289,7 @@ def deserialize_json(data: dict) -> ServiceEventMetadata:
         import capo_resiliencehubv2.types.assertion_deleted_metadata
 
         return {
-            "assertionDeleted": capo_resiliencehubv2.types.assertion_deleted_metadata.deserialize_json(
+            "assertionDeleted": capo_resiliencehubv2.types.assertion_deleted_metadata._deserialize_json(
                 data["assertionDeleted"]
             )
         }

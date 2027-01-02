@@ -17,14 +17,14 @@ class EventBridgeParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeParameters) -> dict:
+def _serialize_json(value: EventBridgeParameters) -> dict:
     out: dict = {}
     out["DetailType"] = value["detail_type"]
     out["Source"] = value["source"]
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgeParameters:
+def _deserialize_json(data: dict) -> EventBridgeParameters:
     out: EventBridgeParameters = {}  # type: ignore[typeddict-item]
     if data.get("DetailType") is not None:
         out["detail_type"] = data["DetailType"]

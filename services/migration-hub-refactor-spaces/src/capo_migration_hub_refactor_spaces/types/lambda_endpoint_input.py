@@ -14,13 +14,13 @@ class LambdaEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaEndpointInput) -> dict:
+def _serialize_json(value: LambdaEndpointInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LambdaEndpointInput:
+def _deserialize_json(data: dict) -> LambdaEndpointInput:
     out: LambdaEndpointInput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

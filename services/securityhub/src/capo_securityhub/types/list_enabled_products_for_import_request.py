@@ -17,6 +17,6 @@ class ListEnabledProductsForImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnabledProductsForImportRequest) -> dict:
+def _serialize_json(value: ListEnabledProductsForImportRequest) -> dict:
     out: dict = {}
     return out

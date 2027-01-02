@@ -22,11 +22,11 @@ class UpdateRulesetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRulesetRequest) -> dict:
+def _serialize_json(value: UpdateRulesetRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_databrew.types.rule_list
 
-    out["Rules"] = capo_databrew.types.rule_list.serialize_json(value["rules"])
+    out["Rules"] = capo_databrew.types.rule_list._serialize_json(value["rules"])
     return out

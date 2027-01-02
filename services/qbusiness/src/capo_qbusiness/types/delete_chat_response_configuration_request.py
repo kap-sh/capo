@@ -17,6 +17,6 @@ class DeleteChatResponseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteChatResponseConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteChatResponseConfigurationRequest) -> dict:
     out: dict = {}
     return out

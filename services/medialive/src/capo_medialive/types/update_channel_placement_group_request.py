@@ -21,14 +21,14 @@ class UpdateChannelPlacementGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelPlacementGroupRequest) -> dict:
+def _serialize_json(value: UpdateChannelPlacementGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "nodes" in value:
         import capo_medialive.types.__list_of__string
 
-        out["nodes"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["nodes"] = capo_medialive.types.__list_of__string._serialize_json(
             value["nodes"]
         )
     return out

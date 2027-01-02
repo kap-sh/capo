@@ -43,7 +43,7 @@ class ConnectionGroup(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConnectionGroup:
+def _deserialize_xml(el: Element) -> ConnectionGroup:
     out: ConnectionGroup = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -58,21 +58,21 @@ def deserialize_xml(el: Element) -> ConnectionGroup:
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     child_last_modified_time = el.find("LastModifiedTime")
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_cloudfront.types.tags
 
-        out["tags"] = capo_cloudfront.types.tags.deserialize_xml(child_tags)
+        out["tags"] = capo_cloudfront.types.tags._deserialize_xml(child_tags)
     child_ipv6_enabled = el.find("Ipv6Enabled")
     if child_ipv6_enabled is not None:
         out["ipv6_enabled"] = (child_ipv6_enabled.text or "").lower() == "true"
@@ -95,7 +95,7 @@ def deserialize_xml(el: Element) -> ConnectionGroup:
     if child_viewer_fallback is not None:
         import capo_cloudfront.types.viewer_fallback
 
-        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback.deserialize_xml(
+        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback._deserialize_xml(
             child_viewer_fallback
         )
     return out

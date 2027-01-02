@@ -11,7 +11,7 @@ TabularPropertyValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TabularPropertyValues:
+def _deserialize_json(data: list) -> TabularPropertyValues:
     import capo_iottwinmaker.types.tabular_property_value
 
     out: TabularPropertyValues = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TabularPropertyValues:
         if item is None:
             continue
         out.append(
-            capo_iottwinmaker.types.tabular_property_value.deserialize_json(item)
+            capo_iottwinmaker.types.tabular_property_value._deserialize_json(item)
         )
     return out

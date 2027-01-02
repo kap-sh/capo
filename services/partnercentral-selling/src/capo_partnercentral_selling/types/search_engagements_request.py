@@ -40,7 +40,7 @@ class SearchEngagementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchEngagementsRequest) -> dict:
+def _serialize_aws_json_1_0(value: SearchEngagementsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "keyword" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: SearchEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_search_filter
 
         out["Filter"] = (
-            capo_partnercentral_selling.types.engagement_search_filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: SearchEngagementsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_search_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.engagement_search_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: SearchEngagementsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchEngagementsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchEngagementsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "keyword" in value:
         out["keyword"] = "*** Sensitive Data Redacted ***"
@@ -78,7 +78,7 @@ def redact_sensitive(value: SearchEngagementsRequest) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_filter
 
         out["filter"] = (
-            capo_partnercentral_selling.types.engagement_search_filter.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_filter._redact_sensitive(
                 value["filter"]
             )
         )

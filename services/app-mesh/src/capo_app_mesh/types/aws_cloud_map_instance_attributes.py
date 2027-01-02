@@ -11,18 +11,18 @@ AwsCloudMapInstanceAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudMapInstanceAttributes) -> list:
+def _serialize_json(value: AwsCloudMapInstanceAttributes) -> list:
     import capo_app_mesh.types.aws_cloud_map_instance_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_app_mesh.types.aws_cloud_map_instance_attribute.serialize_json(item)
+            capo_app_mesh.types.aws_cloud_map_instance_attribute._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsCloudMapInstanceAttributes:
+def _deserialize_json(data: list) -> AwsCloudMapInstanceAttributes:
     import capo_app_mesh.types.aws_cloud_map_instance_attribute
 
     out: AwsCloudMapInstanceAttributes = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsCloudMapInstanceAttributes:
         if item is None:
             continue
         out.append(
-            capo_app_mesh.types.aws_cloud_map_instance_attribute.deserialize_json(item)
+            capo_app_mesh.types.aws_cloud_map_instance_attribute._deserialize_json(item)
         )
     return out

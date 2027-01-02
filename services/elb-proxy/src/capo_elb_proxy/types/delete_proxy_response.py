@@ -20,7 +20,7 @@ class DeleteProxyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteProxyResponse:
+def _deserialize_cbor(data: dict) -> DeleteProxyResponse:
     out: DeleteProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> DeleteProxyResponse:
     if data.get("status") is not None:
         import capo_elb_proxy.types.proxy_status
 
-        out["status"] = capo_elb_proxy.types.proxy_status.deserialize_cbor(
+        out["status"] = capo_elb_proxy.types.proxy_status._deserialize_cbor(
             data["status"]
         )
     return out

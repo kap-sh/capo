@@ -11,7 +11,7 @@ class JiraResourceCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraResourceCapabilities) -> dict:
+def _serialize_json(value: JiraResourceCapabilities) -> dict:
     out: dict = {}
     if "create_issue" in value:
         out["createIssue"] = value["create_issue"]
@@ -20,7 +20,7 @@ def serialize_json(value: JiraResourceCapabilities) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JiraResourceCapabilities:
+def _deserialize_json(data: dict) -> JiraResourceCapabilities:
     out: JiraResourceCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("createIssue") is not None:
         out["create_issue"] = data["createIssue"]

@@ -24,20 +24,20 @@ class BatchDescribeUserLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeUserLimitsRequest) -> dict:
+def _serialize_json(value: BatchDescribeUserLimitsRequest) -> dict:
     out: dict = {}
     if "users" in value:
         import capo_quicksight.types.batch_describe_user_limits_request_users_list
 
         out["users"] = (
-            capo_quicksight.types.batch_describe_user_limits_request_users_list.serialize_json(
+            capo_quicksight.types.batch_describe_user_limits_request_users_list._serialize_json(
                 value["users"]
             )
         )
     if "resource_types" in value:
         import capo_quicksight.types.resource_type_list
 
-        out["resourceTypes"] = capo_quicksight.types.resource_type_list.serialize_json(
+        out["resourceTypes"] = capo_quicksight.types.resource_type_list._serialize_json(
             value["resource_types"]
         )
     return out

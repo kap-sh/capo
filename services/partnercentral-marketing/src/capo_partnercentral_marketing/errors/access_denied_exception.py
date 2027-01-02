@@ -22,7 +22,7 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccessDeniedException_:
+def _deserialize_cbor(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> AccessDeniedException_:
         import capo_partnercentral_marketing.types.access_denied_exception_reason
 
         out["reason"] = (
-            capo_partnercentral_marketing.types.access_denied_exception_reason.deserialize_cbor(
+            capo_partnercentral_marketing.types.access_denied_exception_reason._deserialize_cbor(
                 data["Reason"]
             )
         )
@@ -62,7 +62,7 @@ class AccessDeniedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDeniedException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

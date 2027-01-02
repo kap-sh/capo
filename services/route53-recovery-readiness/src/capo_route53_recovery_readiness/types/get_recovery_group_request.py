@@ -14,6 +14,6 @@ class GetRecoveryGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecoveryGroupRequest) -> dict:
+def _serialize_json(value: GetRecoveryGroupRequest) -> dict:
     out: dict = {}
     return out

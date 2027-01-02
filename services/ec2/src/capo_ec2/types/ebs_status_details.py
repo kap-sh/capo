@@ -24,14 +24,14 @@ class EbsStatusDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsStatusDetails:
+def _deserialize_ec2_query(el: Element) -> EbsStatusDetails:
     out: EbsStatusDetails = {}  # type: ignore[typeddict-item]
     child_impaired_since = el.find("impairedSince")
     if child_impaired_since is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["impaired_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_impaired_since
             )
         )
@@ -39,10 +39,10 @@ def deserialize_ec2_query(el: Element) -> EbsStatusDetails:
     if child_name is not None:
         import capo_ec2.types.status_name
 
-        out["name"] = capo_ec2.types.status_name.deserialize_ec2_query(child_name)
+        out["name"] = capo_ec2.types.status_name._deserialize_ec2_query(child_name)
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.status_type
 
-        out["status"] = capo_ec2.types.status_type.deserialize_ec2_query(child_status)
+        out["status"] = capo_ec2.types.status_type._deserialize_ec2_query(child_status)
     return out

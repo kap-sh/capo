@@ -26,12 +26,12 @@ class DbBackupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbBackupConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: DbBackupConfiguration) -> dict:
     out: dict = {}
     import capo_timestream_influxdb.types.automated_db_backup_type
 
     out["type"] = (
-        capo_timestream_influxdb.types.automated_db_backup_type.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.automated_db_backup_type._serialize_aws_json_1_0(
             value["type"]
         )
     )

@@ -16,26 +16,26 @@ class FilterSelectableValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterSelectableValues) -> dict:
+def _serialize_json(value: FilterSelectableValues) -> dict:
     out: dict = {}
     if "values" in value:
         import capo_quicksight.types.parameter_selectable_value_list
 
         out["Values"] = (
-            capo_quicksight.types.parameter_selectable_value_list.serialize_json(
+            capo_quicksight.types.parameter_selectable_value_list._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterSelectableValues:
+def _deserialize_json(data: dict) -> FilterSelectableValues:
     out: FilterSelectableValues = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:
         import capo_quicksight.types.parameter_selectable_value_list
 
         out["values"] = (
-            capo_quicksight.types.parameter_selectable_value_list.deserialize_json(
+            capo_quicksight.types.parameter_selectable_value_list._deserialize_json(
                 data["Values"]
             )
         )

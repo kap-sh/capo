@@ -17,7 +17,7 @@ class MetricUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricUsage:
+def _deserialize_json(data: dict) -> MetricUsage:
     out: MetricUsage = {}  # type: ignore[typeddict-item]
     if data.get("metricId") is not None:
         out["metric_id"] = data["metricId"]

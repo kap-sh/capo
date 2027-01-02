@@ -44,7 +44,7 @@ class ModifyServerlessCacheRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyServerlessCacheRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -57,7 +57,7 @@ def serialize_query(
     if "cache_usage_limits" in value:
         import capo_elasticache.types.cache_usage_limits
 
-        capo_elasticache.types.cache_usage_limits.serialize_query(
+        capo_elasticache.types.cache_usage_limits._serialize_query(
             value["cache_usage_limits"], pairs, f"{key_prefix}CacheUsageLimits"
         )
     if "remove_user_group" in value:
@@ -72,7 +72,7 @@ def serialize_query(
     if "security_group_ids" in value:
         import capo_elasticache.types.security_group_ids_list
 
-        capo_elasticache.types.security_group_ids_list.serialize_query(
+        capo_elasticache.types.security_group_ids_list._serialize_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupIds"
         )
     if "snapshot_retention_limit" in value:

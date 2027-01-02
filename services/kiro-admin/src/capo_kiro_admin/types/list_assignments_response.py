@@ -19,13 +19,13 @@ class ListAssignmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAssignmentsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAssignmentsResponse:
     out: ListAssignmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assignments") is not None:
         import capo_kiro_admin.types.assignment_summary_list
 
         out["assignments"] = (
-            capo_kiro_admin.types.assignment_summary_list.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.assignment_summary_list._deserialize_aws_json_1_0(
                 data["assignments"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAssignmentsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAssignmentsResponse:
+def _deserialize_cbor(data: dict) -> ListAssignmentsResponse:
     out: ListAssignmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assignments") is not None:
         import capo_kiro_admin.types.assignment_summary_list
 
         out["assignments"] = (
-            capo_kiro_admin.types.assignment_summary_list.deserialize_cbor(
+            capo_kiro_admin.types.assignment_summary_list._deserialize_cbor(
                 data["assignments"]
             )
         )

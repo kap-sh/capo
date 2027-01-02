@@ -20,32 +20,32 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UntagResourceRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["ResourceARN"] = value["resource_arn"]
     import capo_pi.types.tag_key_list
 
-    out["TagKeys"] = capo_pi.types.tag_key_list.serialize_aws_json_1_1(
+    out["TagKeys"] = capo_pi.types.tag_key_list._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UntagResourceRequest) -> dict:
+def _serialize_cbor(value: UntagResourceRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["ResourceARN"] = value["resource_arn"]
     import capo_pi.types.tag_key_list
 
-    out["TagKeys"] = capo_pi.types.tag_key_list.serialize_cbor(value["tag_keys"])
+    out["TagKeys"] = capo_pi.types.tag_key_list._serialize_cbor(value["tag_keys"])
     return out

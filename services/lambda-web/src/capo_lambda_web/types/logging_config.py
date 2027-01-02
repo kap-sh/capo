@@ -23,7 +23,7 @@ class LoggingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfig) -> dict:
+def _serialize_json(value: LoggingConfig) -> dict:
     out: dict = {}
     if "log_group" in value:
         out["logGroup"] = value["log_group"]
@@ -31,20 +31,20 @@ def serialize_json(value: LoggingConfig) -> dict:
         import capo_lambda_web.types.application_log_level
 
         out["applicationLogLevel"] = (
-            capo_lambda_web.types.application_log_level.serialize_json(
+            capo_lambda_web.types.application_log_level._serialize_json(
                 value["application_log_level"]
             )
         )
     if "system_log_level" in value:
         import capo_lambda_web.types.system_log_level
 
-        out["systemLogLevel"] = capo_lambda_web.types.system_log_level.serialize_json(
+        out["systemLogLevel"] = capo_lambda_web.types.system_log_level._serialize_json(
             value["system_log_level"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoggingConfig:
+def _deserialize_json(data: dict) -> LoggingConfig:
     out: LoggingConfig = {}  # type: ignore[typeddict-item]
     if data.get("logGroup") is not None:
         out["log_group"] = data["logGroup"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> LoggingConfig:
         import capo_lambda_web.types.application_log_level
 
         out["application_log_level"] = (
-            capo_lambda_web.types.application_log_level.deserialize_json(
+            capo_lambda_web.types.application_log_level._deserialize_json(
                 data["applicationLogLevel"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> LoggingConfig:
         import capo_lambda_web.types.system_log_level
 
         out["system_log_level"] = (
-            capo_lambda_web.types.system_log_level.deserialize_json(
+            capo_lambda_web.types.system_log_level._deserialize_json(
                 data["systemLogLevel"]
             )
         )

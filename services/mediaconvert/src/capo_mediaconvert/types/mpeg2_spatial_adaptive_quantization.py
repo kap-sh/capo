@@ -10,9 +10,9 @@ Mpeg2SpatialAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2SpatialAdaptiveQuantization) -> str:
+def _serialize_json(value: Mpeg2SpatialAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2SpatialAdaptiveQuantization:
+def _deserialize_json(data: str) -> Mpeg2SpatialAdaptiveQuantization:
     return cast(Mpeg2SpatialAdaptiveQuantization, data)

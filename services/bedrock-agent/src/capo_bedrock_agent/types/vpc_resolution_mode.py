@@ -10,9 +10,9 @@ VpcResolutionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcResolutionMode) -> str:
+def _serialize_json(value: VpcResolutionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VpcResolutionMode:
+def _deserialize_json(data: str) -> VpcResolutionMode:
     return cast(VpcResolutionMode, data)

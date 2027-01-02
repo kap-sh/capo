@@ -248,7 +248,7 @@ class TextractClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[TextractClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -352,7 +352,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AnalyzeDocument")
         )
         input_: capo_textract.types.analyze_document_request.AnalyzeDocumentRequest = {
@@ -420,7 +420,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AnalyzeExpense")
         )
         input_: capo_textract.types.analyze_expense_request.AnalyzeExpenseRequest = {
@@ -484,7 +484,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AnalyzeID")
         )
         input_: capo_textract.types.analyze_id_request.AnalyzeIDRequest = {
@@ -563,7 +563,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAdapter")
         )
         input_: capo_textract.types.create_adapter_request.CreateAdapterRequest = {
@@ -652,7 +652,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAdapterVersion")
         )
         input_: capo_textract.types.create_adapter_version_request.CreateAdapterVersionRequest = {
@@ -735,7 +735,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBlueprint")
         )
         input_: capo_textract.types.create_blueprint_request.CreateBlueprintRequest = {
@@ -810,7 +810,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBlueprintVersion")
         )
         input_: capo_textract.types.create_blueprint_version_request.CreateBlueprintVersionRequest = {
@@ -908,7 +908,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_textract.types.create_project_request.CreateProjectRequest = {
@@ -989,7 +989,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAdapter")
         )
         input_: capo_textract.types.delete_adapter_request.DeleteAdapterRequest = {
@@ -1054,7 +1054,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAdapterVersion")
         )
         input_: capo_textract.types.delete_adapter_version_request.DeleteAdapterVersionRequest = {
@@ -1121,7 +1121,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBlueprint")
         )
         input_: capo_textract.types.delete_blueprint_request.DeleteBlueprintRequest = {
@@ -1184,7 +1184,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_textract.types.delete_project_request.DeleteProjectRequest = {
@@ -1248,7 +1248,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectDocumentText")
         )
         input_: capo_textract.types.detect_document_text_request.DetectDocumentTextRequest = {
@@ -1310,7 +1310,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdapter")
         )
         input_: capo_textract.types.get_adapter_request.GetAdapterRequest = {
@@ -1374,7 +1374,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdapterVersion")
         )
         input_: capo_textract.types.get_adapter_version_request.GetAdapterVersionRequest = {
@@ -1440,7 +1440,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlueprint")
         )
         input_: capo_textract.types.get_blueprint_request.GetBlueprintRequest = {
@@ -1513,7 +1513,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentAnalysis")
         )
         input_: capo_textract.types.get_document_analysis_request.GetDocumentAnalysisRequest = {
@@ -1580,7 +1580,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentInsights")
         )
         input_: capo_textract.types.get_document_insights_request.GetDocumentInsightsRequest = {
@@ -1649,7 +1649,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentTextDetection")
         )
         input_: capo_textract.types.get_document_text_detection_request.GetDocumentTextDetectionRequest = {
@@ -1722,7 +1722,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExpenseAnalysis")
         )
         input_: capo_textract.types.get_expense_analysis_request.GetExpenseAnalysisRequest = {
@@ -1795,7 +1795,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLendingAnalysis")
         )
         input_: capo_textract.types.get_lending_analysis_request.GetLendingAnalysisRequest = {
@@ -1862,7 +1862,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLendingAnalysisSummary")
         )
         input_: capo_textract.types.get_lending_analysis_summary_request.GetLendingAnalysisSummaryRequest = {
@@ -1923,7 +1923,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProject")
         )
         input_: capo_textract.types.get_project_request.GetProjectRequest = {
@@ -1992,7 +1992,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAdapters")
         )
         input_: capo_textract.types.list_adapters_request.ListAdaptersRequest = {}
@@ -2100,7 +2100,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAdapterVersions")
         )
         input_: capo_textract.types.list_adapter_versions_request.ListAdapterVersionsRequest = {}
@@ -2217,7 +2217,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBlueprints")
         )
         input_: capo_textract.types.list_blueprints_request.ListBlueprintsRequest = {}
@@ -2330,7 +2330,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjects")
         )
         input_: capo_textract.types.list_projects_request.ListProjectsRequest = {}
@@ -2424,7 +2424,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_textract.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2516,7 +2516,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDocumentAnalysis")
         )
         input_: capo_textract.types.start_document_analysis_request.StartDocumentAnalysisRequest = {
@@ -2611,7 +2611,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDocumentInsights")
         )
         input_: capo_textract.types.start_document_insights_request.StartDocumentInsightsRequest = {
@@ -2705,7 +2705,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDocumentTextDetection")
         )
         input_: capo_textract.types.start_document_text_detection_request.StartDocumentTextDetectionRequest = {
@@ -2798,7 +2798,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExpenseAnalysis")
         )
         input_: capo_textract.types.start_expense_analysis_request.StartExpenseAnalysisRequest = {
@@ -2888,7 +2888,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartLendingAnalysis")
         )
         input_: capo_textract.types.start_lending_analysis_request.StartLendingAnalysisRequest = {
@@ -2963,7 +2963,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_textract.types.tag_resource_request.TagResourceRequest = {
@@ -3028,7 +3028,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_textract.types.untag_resource_request.UntagResourceRequest = {
@@ -3100,7 +3100,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAdapter")
         )
         input_: capo_textract.types.update_adapter_request.UpdateAdapterRequest = {
@@ -3174,7 +3174,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBlueprint")
         )
         input_: capo_textract.types.update_blueprint_request.UpdateBlueprintRequest = {
@@ -3269,7 +3269,7 @@ class TextractClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProject")
         )
         input_: capo_textract.types.update_project_request.UpdateProjectRequest = {

@@ -16,12 +16,12 @@ class ListWavesRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWavesRequestFilters) -> dict:
+def _serialize_json(value: ListWavesRequestFilters) -> dict:
     out: dict = {}
     if "wave_i_ds" in value:
         import capo_mgn.types.wave_i_ds_filter
 
-        out["waveIDs"] = capo_mgn.types.wave_i_ds_filter.serialize_json(
+        out["waveIDs"] = capo_mgn.types.wave_i_ds_filter._serialize_json(
             value["wave_i_ds"]
         )
     if "is_archived" in value:

@@ -11,14 +11,14 @@ ImportTablesCompleted: TypeAlias = list["capo_redshift.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ImportTablesCompleted:
+def _deserialize_query(el: Element) -> ImportTablesCompleted:
     out: ImportTablesCompleted = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ImportTablesCompleted:
+def _deserialize_query_flat(parent: Element, tag: str) -> ImportTablesCompleted:
     out: ImportTablesCompleted = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

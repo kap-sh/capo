@@ -11,20 +11,20 @@ BatchGetJobItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetJobItems:
+def _deserialize_json(data: list) -> BatchGetJobItems:
     import capo_deadline.types.batch_get_job_item
 
     out: BatchGetJobItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.batch_get_job_item.deserialize_json(item))
+        out.append(capo_deadline.types.batch_get_job_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: BatchGetJobItems) -> list[Any]:
+def _redact_sensitive(value: BatchGetJobItems) -> list[Any]:
     import capo_deadline.types.batch_get_job_item
 
     return [
-        capo_deadline.types.batch_get_job_item.redact_sensitive(item) for item in value
+        capo_deadline.types.batch_get_job_item._redact_sensitive(item) for item in value
     ]

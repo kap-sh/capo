@@ -20,7 +20,9 @@ class CreateSnapshotFromVolumeRecoveryPointOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotFromVolumeRecoveryPointOutput:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> CreateSnapshotFromVolumeRecoveryPointOutput:
     out: CreateSnapshotFromVolumeRecoveryPointOutput = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:
         out["snapshot_id"] = data["SnapshotId"]

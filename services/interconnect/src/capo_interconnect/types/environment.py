@@ -38,12 +38,12 @@ class Environment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Environment:
+def _deserialize_aws_json_1_0(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_aws_json_1_0(
+        out["provider"] = capo_interconnect.types.provider._deserialize_aws_json_1_0(
             data["provider"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
         import capo_interconnect.types.environment_state
 
         out["state"] = (
-            capo_interconnect.types.environment_state.deserialize_aws_json_1_0(
+            capo_interconnect.types.environment_state._deserialize_aws_json_1_0(
                 data["state"]
             )
         )
@@ -73,8 +73,10 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
     if data.get("bandwidths") is not None:
         import capo_interconnect.types.bandwidths
 
-        out["bandwidths"] = capo_interconnect.types.bandwidths.deserialize_aws_json_1_0(
-            data["bandwidths"]
+        out["bandwidths"] = (
+            capo_interconnect.types.bandwidths._deserialize_aws_json_1_0(
+                data["bandwidths"]
+            )
         )
     else:
         raise DeserializationError("Environment.bandwidths required")
@@ -88,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
         import capo_interconnect.types.remote_account_identifier_type
 
         out["remote_identifier_type"] = (
-            capo_interconnect.types.remote_account_identifier_type.deserialize_aws_json_1_0(
+            capo_interconnect.types.remote_account_identifier_type._deserialize_aws_json_1_0(
                 data["remoteIdentifierType"]
             )
         )
@@ -96,12 +98,12 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Environment:
+def _deserialize_cbor(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_cbor(
+        out["provider"] = capo_interconnect.types.provider._deserialize_cbor(
             data["provider"]
         )
     else:
@@ -117,7 +119,7 @@ def deserialize_cbor(data: dict) -> Environment:
     if data.get("state") is not None:
         import capo_interconnect.types.environment_state
 
-        out["state"] = capo_interconnect.types.environment_state.deserialize_cbor(
+        out["state"] = capo_interconnect.types.environment_state._deserialize_cbor(
             data["state"]
         )
     else:
@@ -129,7 +131,7 @@ def deserialize_cbor(data: dict) -> Environment:
     if data.get("bandwidths") is not None:
         import capo_interconnect.types.bandwidths
 
-        out["bandwidths"] = capo_interconnect.types.bandwidths.deserialize_cbor(
+        out["bandwidths"] = capo_interconnect.types.bandwidths._deserialize_cbor(
             data["bandwidths"]
         )
     else:
@@ -144,7 +146,7 @@ def deserialize_cbor(data: dict) -> Environment:
         import capo_interconnect.types.remote_account_identifier_type
 
         out["remote_identifier_type"] = (
-            capo_interconnect.types.remote_account_identifier_type.deserialize_cbor(
+            capo_interconnect.types.remote_account_identifier_type._deserialize_cbor(
                 data["remoteIdentifierType"]
             )
         )

@@ -23,12 +23,12 @@ class StartPolicyGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPolicyGenerationRequest) -> dict:
+def _serialize_json(value: StartPolicyGenerationRequest) -> dict:
     out: dict = {}
     import capo_accessanalyzer.types.policy_generation_details
 
     out["policyGenerationDetails"] = (
-        capo_accessanalyzer.types.policy_generation_details.serialize_json(
+        capo_accessanalyzer.types.policy_generation_details._serialize_json(
             value["policy_generation_details"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_json(value: StartPolicyGenerationRequest) -> dict:
         import capo_accessanalyzer.types.cloud_trail_details
 
         out["cloudTrailDetails"] = (
-            capo_accessanalyzer.types.cloud_trail_details.serialize_json(
+            capo_accessanalyzer.types.cloud_trail_details._serialize_json(
                 value["cloud_trail_details"]
             )
         )

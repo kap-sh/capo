@@ -20,7 +20,7 @@ class ListStreamSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamSessionsRequest) -> dict:
+def _serialize_json(value: ListStreamSessionsRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     if "next_token" in value:

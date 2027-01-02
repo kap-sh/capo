@@ -27,16 +27,18 @@ class PutStorageLensConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutStorageLensConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.storage_lens_configuration
 
-    capo_s3_control.types.storage_lens_configuration.serialize_xml(
+    capo_s3_control.types.storage_lens_configuration._serialize_xml(
         value["storage_lens_configuration"], el, "StorageLensConfiguration"
     )
     if "tags" in value:
         import capo_s3_control.types.storage_lens_tags
 
-        capo_s3_control.types.storage_lens_tags.serialize_xml(value["tags"], el, "Tags")
+        capo_s3_control.types.storage_lens_tags._serialize_xml(
+            value["tags"], el, "Tags"
+        )

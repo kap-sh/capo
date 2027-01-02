@@ -16,24 +16,24 @@ class ImportInstanceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportInstanceResult:
+def _deserialize_ec2_query(el: Element) -> ImportInstanceResult:
     out: ImportInstanceResult = {}  # type: ignore[typeddict-item]
     child_conversion_task = el.find("conversionTask")
     if child_conversion_task is not None:
         import capo_ec2.types.conversion_task
 
-        out["conversion_task"] = capo_ec2.types.conversion_task.deserialize_ec2_query(
+        out["conversion_task"] = capo_ec2.types.conversion_task._deserialize_ec2_query(
             child_conversion_task
         )
     return out
 
 
-def redact_sensitive(value: ImportInstanceResult) -> dict[str, Any]:
+def _redact_sensitive(value: ImportInstanceResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conversion_task" in value:
         import capo_ec2.types.conversion_task
 
-        out["conversion_task"] = capo_ec2.types.conversion_task.redact_sensitive(
+        out["conversion_task"] = capo_ec2.types.conversion_task._redact_sensitive(
             value["conversion_task"]
         )
     return out

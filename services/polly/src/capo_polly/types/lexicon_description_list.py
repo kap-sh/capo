@@ -11,12 +11,12 @@ LexiconDescriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LexiconDescriptionList:
+def _deserialize_json(data: list) -> LexiconDescriptionList:
     import capo_polly.types.lexicon_description
 
     out: LexiconDescriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_polly.types.lexicon_description.deserialize_json(item))
+        out.append(capo_polly.types.lexicon_description._deserialize_json(item))
     return out

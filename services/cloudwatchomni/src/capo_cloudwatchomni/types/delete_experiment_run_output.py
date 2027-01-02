@@ -8,6 +8,6 @@ class DeleteExperimentRunOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteExperimentRunOutput:
+def _deserialize_cbor(data: dict) -> DeleteExperimentRunOutput:
     out: DeleteExperimentRunOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -18,7 +18,7 @@ class NdiSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiSourceSettings) -> dict:
+def _serialize_json(value: NdiSourceSettings) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["sourceName"] = value["source_name"]
@@ -27,7 +27,7 @@ def serialize_json(value: NdiSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NdiSourceSettings:
+def _deserialize_json(data: dict) -> NdiSourceSettings:
     out: NdiSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:
         out["source_name"] = data["sourceName"]

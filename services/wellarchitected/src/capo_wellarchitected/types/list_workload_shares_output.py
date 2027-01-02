@@ -19,7 +19,7 @@ class ListWorkloadSharesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkloadSharesOutput:
+def _deserialize_json(data: dict) -> ListWorkloadSharesOutput:
     out: ListWorkloadSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListWorkloadSharesOutput:
         import capo_wellarchitected.types.workload_share_summaries
 
         out["workload_share_summaries"] = (
-            capo_wellarchitected.types.workload_share_summaries.deserialize_json(
+            capo_wellarchitected.types.workload_share_summaries._deserialize_json(
                 data["WorkloadShareSummaries"]
             )
         )

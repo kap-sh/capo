@@ -16,7 +16,7 @@ class VocabularyPhrase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VocabularyPhrase) -> dict:
+def _serialize_aws_json_1_1(value: VocabularyPhrase) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "display_as" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: VocabularyPhrase) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VocabularyPhrase) -> dict:
+def _serialize_cbor(value: VocabularyPhrase) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "display_as" in value:

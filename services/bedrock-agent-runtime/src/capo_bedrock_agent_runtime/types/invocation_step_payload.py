@@ -21,7 +21,7 @@ InvocationStepPayload: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationStepPayload) -> dict:
+def _serialize_json(value: InvocationStepPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InvocationStepPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: InvocationStepPayload) -> dict:
         import capo_bedrock_agent_runtime.types.bedrock_session_content_blocks
 
         return {
-            "contentBlocks": capo_bedrock_agent_runtime.types.bedrock_session_content_blocks.serialize_json(
+            "contentBlocks": capo_bedrock_agent_runtime.types.bedrock_session_content_blocks._serialize_json(
                 value["contentBlocks"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: InvocationStepPayload) -> dict:
         raise SerializationError("InvocationStepPayload: no variant present")
 
 
-def deserialize_json(data: dict) -> InvocationStepPayload:
+def _deserialize_json(data: dict) -> InvocationStepPayload:
     if data.get("contentBlocks") is not None:
         import capo_bedrock_agent_runtime.types.bedrock_session_content_blocks
 
         return {
-            "contentBlocks": capo_bedrock_agent_runtime.types.bedrock_session_content_blocks.deserialize_json(
+            "contentBlocks": capo_bedrock_agent_runtime.types.bedrock_session_content_blocks._deserialize_json(
                 data["contentBlocks"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> InvocationStepPayload:
         raise DeserializationError("InvocationStepPayload: no recognized variant key")
 
 
-def redact_sensitive(value: InvocationStepPayload) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationStepPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contentBlocks" in value:
         import capo_bedrock_agent_runtime.types.bedrock_session_content_blocks
 
         out["contentBlocks"] = (
-            capo_bedrock_agent_runtime.types.bedrock_session_content_blocks.redact_sensitive(
+            capo_bedrock_agent_runtime.types.bedrock_session_content_blocks._redact_sensitive(
                 value["contentBlocks"]
             )
         )

@@ -9,9 +9,9 @@ SsmParameterDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsmParameterDataType) -> str:
+def _serialize_json(value: SsmParameterDataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SsmParameterDataType:
+def _deserialize_json(data: str) -> SsmParameterDataType:
     return cast(SsmParameterDataType, data)

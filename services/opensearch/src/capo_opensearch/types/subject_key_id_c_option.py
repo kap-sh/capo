@@ -10,9 +10,9 @@ SubjectKeyIdCOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectKeyIdCOption) -> str:
+def _serialize_json(value: SubjectKeyIdCOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SubjectKeyIdCOption:
+def _deserialize_json(data: str) -> SubjectKeyIdCOption:
     return cast(SubjectKeyIdCOption, data)

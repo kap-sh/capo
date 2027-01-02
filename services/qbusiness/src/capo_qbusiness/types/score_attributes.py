@@ -16,13 +16,13 @@ class ScoreAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScoreAttributes:
+def _deserialize_json(data: dict) -> ScoreAttributes:
     out: ScoreAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scoreConfidence") is not None:
         import capo_qbusiness.types.score_confidence
 
         out["score_confidence"] = (
-            capo_qbusiness.types.score_confidence.deserialize_json(
+            capo_qbusiness.types.score_confidence._deserialize_json(
                 data["scoreConfidence"]
             )
         )

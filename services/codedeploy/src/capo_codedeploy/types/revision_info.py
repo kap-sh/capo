@@ -21,13 +21,13 @@ class RevisionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RevisionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> RevisionInfo:
     out: RevisionInfo = {}  # type: ignore[typeddict-item]
     if data.get("revisionLocation") is not None:
         import capo_codedeploy.types.revision_location
 
         out["revision_location"] = (
-            capo_codedeploy.types.revision_location.deserialize_aws_json_1_1(
+            capo_codedeploy.types.revision_location._deserialize_aws_json_1_1(
                 data["revisionLocation"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RevisionInfo:
         import capo_codedeploy.types.generic_revision_info
 
         out["generic_revision_info"] = (
-            capo_codedeploy.types.generic_revision_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.generic_revision_info._deserialize_aws_json_1_1(
                 data["genericRevisionInfo"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> RevisionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RevisionInfo:
+def _deserialize_cbor(data: dict) -> RevisionInfo:
     out: RevisionInfo = {}  # type: ignore[typeddict-item]
     if data.get("revisionLocation") is not None:
         import capo_codedeploy.types.revision_location
 
         out["revision_location"] = (
-            capo_codedeploy.types.revision_location.deserialize_cbor(
+            capo_codedeploy.types.revision_location._deserialize_cbor(
                 data["revisionLocation"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> RevisionInfo:
         import capo_codedeploy.types.generic_revision_info
 
         out["generic_revision_info"] = (
-            capo_codedeploy.types.generic_revision_info.deserialize_cbor(
+            capo_codedeploy.types.generic_revision_info._deserialize_cbor(
                 data["genericRevisionInfo"]
             )
         )

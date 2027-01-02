@@ -11,21 +11,21 @@ QuoteConstraintList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteConstraintList) -> list:
+def _serialize_json(value: QuoteConstraintList) -> list:
     import capo_outposts.types.quote_constraint
 
     out: list = []
     for item in value:
-        out.append(capo_outposts.types.quote_constraint.serialize_json(item))
+        out.append(capo_outposts.types.quote_constraint._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> QuoteConstraintList:
+def _deserialize_json(data: list) -> QuoteConstraintList:
     import capo_outposts.types.quote_constraint
 
     out: QuoteConstraintList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.quote_constraint.deserialize_json(item))
+        out.append(capo_outposts.types.quote_constraint._deserialize_json(item))
     return out

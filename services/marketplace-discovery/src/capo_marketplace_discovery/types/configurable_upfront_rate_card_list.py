@@ -11,7 +11,7 @@ ConfigurableUpfrontRateCardList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurableUpfrontRateCardList:
+def _deserialize_json(data: list) -> ConfigurableUpfrontRateCardList:
     import capo_marketplace_discovery.types.configurable_upfront_rate_card_item
 
     out: ConfigurableUpfrontRateCardList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfigurableUpfrontRateCardList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.configurable_upfront_rate_card_item.deserialize_json(
+            capo_marketplace_discovery.types.configurable_upfront_rate_card_item._deserialize_json(
                 item
             )
         )

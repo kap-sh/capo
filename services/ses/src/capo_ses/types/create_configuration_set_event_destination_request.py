@@ -17,7 +17,7 @@ class CreateConfigurationSetEventDestinationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateConfigurationSetEventDestinationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -28,6 +28,6 @@ def serialize_query(
     )
     import capo_ses.types.event_destination
 
-    capo_ses.types.event_destination.serialize_query(
+    capo_ses.types.event_destination._serialize_query(
         value["event_destination"], pairs, f"{key_prefix}EventDestination"
     )

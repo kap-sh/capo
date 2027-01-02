@@ -8,6 +8,6 @@ class DeleteGraphqlApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGraphqlApiResponse:
+def _deserialize_json(data: dict) -> DeleteGraphqlApiResponse:
     out: DeleteGraphqlApiResponse = {}  # type: ignore[typeddict-item]
     return out

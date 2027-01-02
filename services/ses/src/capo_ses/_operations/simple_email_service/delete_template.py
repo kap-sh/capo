@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteTemplate"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.delete_template_request.serialize_query(input_, pairs, "")
+    capo_ses.types.delete_template_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

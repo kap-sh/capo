@@ -11,7 +11,7 @@ NodeGroupConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: NodeGroupConfigurationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elasticache.types.node_group_configuration
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elasticache.types.node_group_configuration.serialize_query(
+        capo_elasticache.types.node_group_configuration._serialize_query(
             item, pairs, f"{prefix}.NodeGroupConfiguration.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: NodeGroupConfigurationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elasticache.types.node_group_configuration
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elasticache.types.node_group_configuration.serialize_query(
+        capo_elasticache.types.node_group_configuration._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

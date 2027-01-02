@@ -11,5 +11,5 @@ AllocationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AllocationType:
+def _deserialize_json(data: str) -> AllocationType:
     return cast(AllocationType, data)

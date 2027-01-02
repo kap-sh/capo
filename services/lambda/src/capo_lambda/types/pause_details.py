@@ -22,13 +22,13 @@ class PauseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PauseDetails:
+def _deserialize_json(data: dict) -> PauseDetails:
     out: PauseDetails = {}  # type: ignore[typeddict-item]
     if data.get("PauseRequestTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
         out["pause_request_timestamp"] = (
-            capo_lambda.types.execution_timestamp.deserialize_json(
+            capo_lambda.types.execution_timestamp._deserialize_json(
                 data["PauseRequestTimestamp"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PauseDetails:
     return out
 
 
-def redact_sensitive(value: PauseDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PauseDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:
         out["reason"] = "*** Sensitive Data Redacted ***"

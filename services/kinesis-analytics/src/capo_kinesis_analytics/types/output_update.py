@@ -39,7 +39,7 @@ class OutputUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputUpdate) -> dict:
+def _serialize_aws_json_1_1(value: OutputUpdate) -> dict:
     out: dict = {}
     out["OutputId"] = value["output_id"]
     if "name_update" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: OutputUpdate) -> dict:
         import capo_kinesis_analytics.types.kinesis_streams_output_update
 
         out["KinesisStreamsOutputUpdate"] = (
-            capo_kinesis_analytics.types.kinesis_streams_output_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_streams_output_update._serialize_aws_json_1_1(
                 value["kinesis_streams_output_update"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: OutputUpdate) -> dict:
         import capo_kinesis_analytics.types.kinesis_firehose_output_update
 
         out["KinesisFirehoseOutputUpdate"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_output_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_firehose_output_update._serialize_aws_json_1_1(
                 value["kinesis_firehose_output_update"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: OutputUpdate) -> dict:
         import capo_kinesis_analytics.types.lambda_output_update
 
         out["LambdaOutputUpdate"] = (
-            capo_kinesis_analytics.types.lambda_output_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.lambda_output_update._serialize_aws_json_1_1(
                 value["lambda_output_update"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: OutputUpdate) -> dict:
         import capo_kinesis_analytics.types.destination_schema
 
         out["DestinationSchemaUpdate"] = (
-            capo_kinesis_analytics.types.destination_schema.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.destination_schema._serialize_aws_json_1_1(
                 value["destination_schema_update"]
             )
         )

@@ -99,7 +99,7 @@ class KinesisStreamingSourceOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisStreamingSourceOptions) -> dict:
+def _serialize_aws_json_1_1(value: KinesisStreamingSourceOptions) -> dict:
     out: dict = {}
     if "endpoint_url" in value:
         out["EndpointUrl"] = value["endpoint_url"]
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: KinesisStreamingSourceOptions) -> dict:
         import capo_glue.types.starting_position
 
         out["StartingPosition"] = (
-            capo_glue.types.starting_position.serialize_aws_json_1_1(
+            capo_glue.types.starting_position._serialize_aws_json_1_1(
                 value["starting_position"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_aws_json_1_1(value: KinesisStreamingSourceOptions) -> dict:
         import capo_glue.types.iso8601_date_time
 
         out["StartingTimestamp"] = (
-            capo_glue.types.iso8601_date_time.serialize_aws_json_1_1(
+            capo_glue.types.iso8601_date_time._serialize_aws_json_1_1(
                 value["starting_timestamp"]
             )
         )
@@ -160,7 +160,7 @@ def serialize_aws_json_1_1(value: KinesisStreamingSourceOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KinesisStreamingSourceOptions:
+def _deserialize_aws_json_1_1(data: dict) -> KinesisStreamingSourceOptions:
     out: KinesisStreamingSourceOptions = {}  # type: ignore[typeddict-item]
     if data.get("EndpointUrl") is not None:
         out["endpoint_url"] = data["EndpointUrl"]
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> KinesisStreamingSourceOptions:
         import capo_glue.types.starting_position
 
         out["starting_position"] = (
-            capo_glue.types.starting_position.deserialize_aws_json_1_1(
+            capo_glue.types.starting_position._deserialize_aws_json_1_1(
                 data["StartingPosition"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_aws_json_1_1(data: dict) -> KinesisStreamingSourceOptions:
         import capo_glue.types.iso8601_date_time
 
         out["starting_timestamp"] = (
-            capo_glue.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_glue.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["StartingTimestamp"]
             )
         )

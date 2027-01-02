@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ForbiddenException":
-            raise capo_cognito_identity_provider.errors.forbidden_exception.ForbiddenException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.forbidden_exception.ForbiddenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalErrorException":
-            raise capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotEnabledException":
-            raise capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_cognito_identity_provider.errors.unauthorized_exception.UnauthorizedException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.unauthorized_exception.UnauthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cognito_identity_provider.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedTokenTypeException":
-            raise capo_cognito_identity_provider.errors.unsupported_token_type_exception.UnsupportedTokenTypeException.from_aws_json_1_1(
+            raise capo_cognito_identity_provider.errors.unsupported_token_type_exception.UnsupportedTokenTypeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSCognitoIdentityProviderService.RevokeToken"
     body: bytes | None = json.dumps(
-        capo_cognito_identity_provider.types.revoke_token_request.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.revoke_token_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

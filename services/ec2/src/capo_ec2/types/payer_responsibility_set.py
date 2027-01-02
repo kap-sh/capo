@@ -13,23 +13,23 @@ PayerResponsibilitySet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PayerResponsibilitySet:
+def _deserialize_ec2_query(el: Element) -> PayerResponsibilitySet:
     import capo_ec2.types.payer_responsibility_entry
 
     out: PayerResponsibilitySet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.payer_responsibility_entry.deserialize_ec2_query(child)
+            capo_ec2.types.payer_responsibility_entry._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PayerResponsibilitySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PayerResponsibilitySet:
     import capo_ec2.types.payer_responsibility_entry
 
     out: PayerResponsibilitySet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.payer_responsibility_entry.deserialize_ec2_query(child)
+            capo_ec2.types.payer_responsibility_entry._deserialize_ec2_query(child)
         )
     return out

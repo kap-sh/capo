@@ -16,9 +16,9 @@ stateType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> stateType:
+def _from_query_text(text: str) -> stateType:
     return cast(stateType, text)
 
 
-def deserialize_query(el: Element) -> stateType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> stateType:
+    return _from_query_text(el.text or "")

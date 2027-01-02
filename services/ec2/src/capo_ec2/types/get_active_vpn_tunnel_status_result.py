@@ -18,14 +18,14 @@ class GetActiveVpnTunnelStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetActiveVpnTunnelStatusResult:
+def _deserialize_ec2_query(el: Element) -> GetActiveVpnTunnelStatusResult:
     out: GetActiveVpnTunnelStatusResult = {}  # type: ignore[typeddict-item]
     child_active_vpn_tunnel_status = el.find("activeVpnTunnelStatus")
     if child_active_vpn_tunnel_status is not None:
         import capo_ec2.types.active_vpn_tunnel_status
 
         out["active_vpn_tunnel_status"] = (
-            capo_ec2.types.active_vpn_tunnel_status.deserialize_ec2_query(
+            capo_ec2.types.active_vpn_tunnel_status._deserialize_ec2_query(
                 child_active_vpn_tunnel_status
             )
         )

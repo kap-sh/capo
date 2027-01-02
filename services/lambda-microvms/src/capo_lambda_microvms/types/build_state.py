@@ -11,5 +11,5 @@ BuildState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BuildState:
+def _deserialize_json(data: str) -> BuildState:
     return cast(BuildState, data)

@@ -17,12 +17,12 @@ class ListActivitiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListActivitiesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListActivitiesOutput:
     out: ListActivitiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("activities") is not None:
         import capo_sfn.types.activity_list
 
-        out["activities"] = capo_sfn.types.activity_list.deserialize_aws_json_1_0(
+        out["activities"] = capo_sfn.types.activity_list._deserialize_aws_json_1_0(
             data["activities"]
         )
     else:

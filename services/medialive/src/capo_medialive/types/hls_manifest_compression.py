@@ -10,9 +10,9 @@ HlsManifestCompression: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsManifestCompression) -> str:
+def _serialize_json(value: HlsManifestCompression) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsManifestCompression:
+def _deserialize_json(data: str) -> HlsManifestCompression:
     return cast(HlsManifestCompression, data)

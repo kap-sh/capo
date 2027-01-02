@@ -28,7 +28,7 @@ class Qualification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Qualification:
+def _deserialize_aws_json_1_1(data: dict) -> Qualification:
     out: Qualification = {}  # type: ignore[typeddict-item]
     if data.get("QualificationTypeId") is not None:
         out["qualification_type_id"] = data["QualificationTypeId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> Qualification:
     if data.get("GrantTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["grant_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["grant_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["GrantTime"]
         )
     if data.get("IntegerValue") is not None:
@@ -45,13 +45,13 @@ def deserialize_aws_json_1_1(data: dict) -> Qualification:
     if data.get("LocaleValue") is not None:
         import capo_mturk.types.locale
 
-        out["locale_value"] = capo_mturk.types.locale.deserialize_aws_json_1_1(
+        out["locale_value"] = capo_mturk.types.locale._deserialize_aws_json_1_1(
             data["LocaleValue"]
         )
     if data.get("Status") is not None:
         import capo_mturk.types.qualification_status
 
-        out["status"] = capo_mturk.types.qualification_status.deserialize_aws_json_1_1(
+        out["status"] = capo_mturk.types.qualification_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

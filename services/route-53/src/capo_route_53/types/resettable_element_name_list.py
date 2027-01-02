@@ -13,21 +13,21 @@ ResettableElementNameList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ResettableElementNameList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ResettableElementNameList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_route_53.types.resettable_element_name
 
-        capo_route_53.types.resettable_element_name.serialize_xml(
+        capo_route_53.types.resettable_element_name._serialize_xml(
             item, el, "ResettableElementName"
         )
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: ResettableElementNameList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_route_53.types.resettable_element_name
 
-        capo_route_53.types.resettable_element_name.serialize_xml(item, parent, tag)
+        capo_route_53.types.resettable_element_name._serialize_xml(item, parent, tag)

@@ -14,14 +14,14 @@ class CrossRegionCopyTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyTarget) -> dict:
+def _serialize_json(value: CrossRegionCopyTarget) -> dict:
     out: dict = {}
     if "target_region" in value:
         out["TargetRegion"] = value["target_region"]
     return out
 
 
-def deserialize_json(data: dict) -> CrossRegionCopyTarget:
+def _deserialize_json(data: dict) -> CrossRegionCopyTarget:
     out: CrossRegionCopyTarget = {}  # type: ignore[typeddict-item]
     if data.get("TargetRegion") is not None:
         out["target_region"] = data["TargetRegion"]

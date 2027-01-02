@@ -26,7 +26,7 @@ class UpdateLimitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLimitRequest) -> dict:
+def _serialize_json(value: UpdateLimitRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateLimitRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateLimitRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateLimitRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

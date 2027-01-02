@@ -10,5 +10,5 @@ AutoEvaluationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AutoEvaluationStatus:
+def _deserialize_json(data: str) -> AutoEvaluationStatus:
     return cast(AutoEvaluationStatus, data)

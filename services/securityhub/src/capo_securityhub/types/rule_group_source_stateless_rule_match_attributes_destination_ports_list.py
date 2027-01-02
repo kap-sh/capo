@@ -11,7 +11,7 @@ RuleGroupSourceStatelessRuleMatchAttributesDestinationPortsList: TypeAlias = lis
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: RuleGroupSourceStatelessRuleMatchAttributesDestinationPortsList,
 ) -> list:
     import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> RuleGroupSourceStatelessRuleMatchAttributesDestinationPortsList:
     import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports._deserialize_json(
                 item
             )
         )

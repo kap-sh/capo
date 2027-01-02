@@ -16,13 +16,13 @@ class UpdateIdMappingTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIdMappingTableOutput:
+def _deserialize_json(data: dict) -> UpdateIdMappingTableOutput:
     out: UpdateIdMappingTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("idMappingTable") is not None:
         import capo_cleanrooms.types.id_mapping_table
 
         out["id_mapping_table"] = (
-            capo_cleanrooms.types.id_mapping_table.deserialize_json(
+            capo_cleanrooms.types.id_mapping_table._deserialize_json(
                 data["idMappingTable"]
             )
         )

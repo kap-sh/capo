@@ -17,10 +17,10 @@ class PrimaryAttributeValueFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryAttributeValueFilter) -> dict:
+def _serialize_json(value: PrimaryAttributeValueFilter) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_connect.types.value_list
 
-    out["Values"] = capo_connect.types.value_list.serialize_json(value["values"])
+    out["Values"] = capo_connect.types.value_list._serialize_json(value["values"])
     return out

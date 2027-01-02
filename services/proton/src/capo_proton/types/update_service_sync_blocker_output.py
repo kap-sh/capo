@@ -21,7 +21,7 @@ class UpdateServiceSyncBlockerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateServiceSyncBlockerOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateServiceSyncBlockerOutput:
     out: UpdateServiceSyncBlockerOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateServiceSyncBlockerOutput:
         import capo_proton.types.sync_blocker
 
         out["service_sync_blocker"] = (
-            capo_proton.types.sync_blocker.deserialize_aws_json_1_0(
+            capo_proton.types.sync_blocker._deserialize_aws_json_1_0(
                 data["serviceSyncBlocker"]
             )
         )

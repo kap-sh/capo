@@ -19,14 +19,14 @@ class ModifyStreamingPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyStreamingPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyStreamingPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "streaming_properties" in value:
         import capo_workspaces.types.streaming_properties
 
         out["StreamingProperties"] = (
-            capo_workspaces.types.streaming_properties.serialize_aws_json_1_1(
+            capo_workspaces.types.streaming_properties._serialize_aws_json_1_1(
                 value["streaming_properties"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: ModifyStreamingPropertiesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyStreamingPropertiesRequest) -> dict:
+def _serialize_cbor(value: ModifyStreamingPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "streaming_properties" in value:
         import capo_workspaces.types.streaming_properties
 
         out["StreamingProperties"] = (
-            capo_workspaces.types.streaming_properties.serialize_cbor(
+            capo_workspaces.types.streaming_properties._serialize_cbor(
                 value["streaming_properties"]
             )
         )

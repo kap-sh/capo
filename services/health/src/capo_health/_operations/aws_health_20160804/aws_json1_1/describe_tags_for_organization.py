@@ -31,7 +31,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidPaginationToken":
-            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken.from_aws_json_1_1(
+            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -41,7 +41,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_tags_for_organization_response.DescribeTagsForOrganizationResponse:
-    out: capo_health.types.describe_tags_for_organization_response.DescribeTagsForOrganizationResponse = capo_health.types.describe_tags_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_tags_for_organization_response.DescribeTagsForOrganizationResponse = capo_health.types.describe_tags_for_organization_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -50,7 +50,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_tags_for_organization_response.DescribeTagsForOrganizationResponse:
-    out: capo_health.types.describe_tags_for_organization_response.DescribeTagsForOrganizationResponse = capo_health.types.describe_tags_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_tags_for_organization_response.DescribeTagsForOrganizationResponse = capo_health.types.describe_tags_for_organization_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -101,7 +101,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSHealth_20160804.DescribeTagsForOrganization"
     body: bytes | None = json.dumps(
-        capo_health.types.describe_tags_for_organization_request.serialize_aws_json_1_1(
+        capo_health.types.describe_tags_for_organization_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

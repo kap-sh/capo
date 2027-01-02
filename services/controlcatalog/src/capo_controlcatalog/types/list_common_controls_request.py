@@ -26,13 +26,13 @@ class ListCommonControlsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCommonControlsRequest) -> dict:
+def _serialize_json(value: ListCommonControlsRequest) -> dict:
     out: dict = {}
     if "common_control_filter" in value:
         import capo_controlcatalog.types.common_control_filter
 
         out["CommonControlFilter"] = (
-            capo_controlcatalog.types.common_control_filter.serialize_json(
+            capo_controlcatalog.types.common_control_filter._serialize_json(
                 value["common_control_filter"]
             )
         )

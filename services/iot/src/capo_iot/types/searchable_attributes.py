@@ -9,9 +9,9 @@ SearchableAttributes: TypeAlias = list["capo_iot.types.attribute_name.AttributeN
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableAttributes) -> list:
+def _serialize_json(value: SearchableAttributes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SearchableAttributes:
+def _deserialize_json(data: list) -> SearchableAttributes:
     return [item for item in data if item is not None]

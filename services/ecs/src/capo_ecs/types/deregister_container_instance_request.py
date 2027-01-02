@@ -19,7 +19,7 @@ class DeregisterContainerInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterContainerInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeregisterContainerInstanceRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]

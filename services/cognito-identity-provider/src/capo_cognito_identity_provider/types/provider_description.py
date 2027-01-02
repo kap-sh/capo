@@ -30,7 +30,7 @@ class ProviderDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProviderDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ProviderDescription:
     out: ProviderDescription = {}  # type: ignore[typeddict-item]
     if data.get("ProviderName") is not None:
         out["provider_name"] = data["ProviderName"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProviderDescription:
         import capo_cognito_identity_provider.types.identity_provider_type_type
 
         out["provider_type"] = (
-            capo_cognito_identity_provider.types.identity_provider_type_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.identity_provider_type_type._deserialize_aws_json_1_1(
                 data["ProviderType"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProviderDescription:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProviderDescription:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )

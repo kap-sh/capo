@@ -22,11 +22,11 @@ class PermissionModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionModel) -> dict:
+def _serialize_json(value: PermissionModel) -> dict:
     out: dict = {}
     import capo_resiliencehub.types.permission_model_type
 
-    out["type"] = capo_resiliencehub.types.permission_model_type.serialize_json(
+    out["type"] = capo_resiliencehub.types.permission_model_type._serialize_json(
         value["type"]
     )
     if "invoker_role_name" in value:
@@ -35,19 +35,19 @@ def serialize_json(value: PermissionModel) -> dict:
         import capo_resiliencehub.types.iam_role_arn_list
 
         out["crossAccountRoleArns"] = (
-            capo_resiliencehub.types.iam_role_arn_list.serialize_json(
+            capo_resiliencehub.types.iam_role_arn_list._serialize_json(
                 value["cross_account_role_arns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PermissionModel:
+def _deserialize_json(data: dict) -> PermissionModel:
     out: PermissionModel = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_resiliencehub.types.permission_model_type
 
-        out["type"] = capo_resiliencehub.types.permission_model_type.deserialize_json(
+        out["type"] = capo_resiliencehub.types.permission_model_type._deserialize_json(
             data["type"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> PermissionModel:
         import capo_resiliencehub.types.iam_role_arn_list
 
         out["cross_account_role_arns"] = (
-            capo_resiliencehub.types.iam_role_arn_list.deserialize_json(
+            capo_resiliencehub.types.iam_role_arn_list._deserialize_json(
                 data["crossAccountRoleArns"]
             )
         )

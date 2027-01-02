@@ -17,18 +17,18 @@ class MetadataAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataAttribute) -> dict:
+def _serialize_json(value: MetadataAttribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bedrock_agent.types.metadata_attribute_value
 
-    out["value"] = capo_bedrock_agent.types.metadata_attribute_value.serialize_json(
+    out["value"] = capo_bedrock_agent.types.metadata_attribute_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def redact_sensitive(value: MetadataAttribute) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataAttribute) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"
@@ -36,7 +36,7 @@ def redact_sensitive(value: MetadataAttribute) -> dict[str, Any]:
         import capo_bedrock_agent.types.metadata_attribute_value
 
         out["value"] = (
-            capo_bedrock_agent.types.metadata_attribute_value.redact_sensitive(
+            capo_bedrock_agent.types.metadata_attribute_value._redact_sensitive(
                 value["value"]
             )
         )

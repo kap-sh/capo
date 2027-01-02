@@ -21,13 +21,13 @@ class ArtifactLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ArtifactLocation:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactLocation:
     out: ArtifactLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codepipeline.types.artifact_location_type
 
         out["type"] = (
-            capo_codepipeline.types.artifact_location_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_location_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactLocation:
         import capo_codepipeline.types.s3_artifact_location
 
         out["s3_location"] = (
-            capo_codepipeline.types.s3_artifact_location.deserialize_aws_json_1_1(
+            capo_codepipeline.types.s3_artifact_location._deserialize_aws_json_1_1(
                 data["s3Location"]
             )
         )
@@ -43,19 +43,19 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ArtifactLocation:
+def _deserialize_cbor(data: dict) -> ArtifactLocation:
     out: ArtifactLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codepipeline.types.artifact_location_type
 
-        out["type"] = capo_codepipeline.types.artifact_location_type.deserialize_cbor(
+        out["type"] = capo_codepipeline.types.artifact_location_type._deserialize_cbor(
             data["type"]
         )
     if data.get("s3Location") is not None:
         import capo_codepipeline.types.s3_artifact_location
 
         out["s3_location"] = (
-            capo_codepipeline.types.s3_artifact_location.deserialize_cbor(
+            capo_codepipeline.types.s3_artifact_location._deserialize_cbor(
                 data["s3Location"]
             )
         )

@@ -38,12 +38,12 @@ class CreateDataLakeDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataLakeDatasetRequest) -> dict:
+def _serialize_json(value: CreateDataLakeDatasetRequest) -> dict:
     out: dict = {}
     if "schema" in value:
         import capo_supplychain.types.data_lake_dataset_schema
 
-        out["schema"] = capo_supplychain.types.data_lake_dataset_schema.serialize_json(
+        out["schema"] = capo_supplychain.types.data_lake_dataset_schema._serialize_json(
             value["schema"]
         )
     if "description" in value:
@@ -52,12 +52,12 @@ def serialize_json(value: CreateDataLakeDatasetRequest) -> dict:
         import capo_supplychain.types.data_lake_dataset_partition_spec
 
         out["partitionSpec"] = (
-            capo_supplychain.types.data_lake_dataset_partition_spec.serialize_json(
+            capo_supplychain.types.data_lake_dataset_partition_spec._serialize_json(
                 value["partition_spec"]
             )
         )
     if "tags" in value:
         import capo_supplychain.types.tag_map
 
-        out["tags"] = capo_supplychain.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_supplychain.types.tag_map._serialize_json(value["tags"])
     return out

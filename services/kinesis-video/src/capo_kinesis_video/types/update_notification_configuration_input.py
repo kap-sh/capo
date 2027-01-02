@@ -22,7 +22,7 @@ class UpdateNotificationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNotificationConfigurationInput) -> dict:
+def _serialize_json(value: UpdateNotificationConfigurationInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateNotificationConfigurationInput) -> dict:
         import capo_kinesis_video.types.notification_configuration
 
         out["NotificationConfiguration"] = (
-            capo_kinesis_video.types.notification_configuration.serialize_json(
+            capo_kinesis_video.types.notification_configuration._serialize_json(
                 value["notification_configuration"]
             )
         )

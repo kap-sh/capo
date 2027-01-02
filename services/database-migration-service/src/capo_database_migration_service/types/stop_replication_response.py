@@ -16,13 +16,13 @@ class StopReplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopReplicationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopReplicationResponse:
     out: StopReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replication") is not None:
         import capo_database_migration_service.types.replication
 
         out["replication"] = (
-            capo_database_migration_service.types.replication.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication._deserialize_aws_json_1_1(
                 data["Replication"]
             )
         )

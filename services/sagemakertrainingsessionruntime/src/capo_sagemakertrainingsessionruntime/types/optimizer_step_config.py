@@ -16,12 +16,12 @@ class OptimizerStepConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptimizerStepConfig) -> dict:
+def _serialize_json(value: OptimizerStepConfig) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.adam_params_config
 
     out["adamParamsConfig"] = (
-        capo_sagemakertrainingsessionruntime.types.adam_params_config.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.adam_params_config._serialize_json(
             value["adam_params_config"]
         )
     )

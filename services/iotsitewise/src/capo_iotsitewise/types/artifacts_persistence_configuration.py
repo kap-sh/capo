@@ -14,7 +14,7 @@ class ArtifactsPersistenceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactsPersistenceConfiguration) -> dict:
+def _serialize_json(value: ArtifactsPersistenceConfiguration) -> dict:
     out: dict = {}
     out["failedExecutionRetentionInHours"] = value[
         "failed_execution_retention_in_hours"
@@ -22,7 +22,7 @@ def serialize_json(value: ArtifactsPersistenceConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ArtifactsPersistenceConfiguration:
+def _deserialize_json(data: dict) -> ArtifactsPersistenceConfiguration:
     out: ArtifactsPersistenceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("failedExecutionRetentionInHours") is not None:
         out["failed_execution_retention_in_hours"] = data[

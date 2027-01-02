@@ -20,7 +20,7 @@ class Watcher(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Watcher) -> dict:
+def _serialize_json(value: Watcher) -> dict:
     out: dict = {}
     out["email"] = value["email"]
     if "name" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: Watcher) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Watcher:
+def _deserialize_json(data: dict) -> Watcher:
     out: Watcher = {}  # type: ignore[typeddict-item]
     if data.get("email") is not None:
         out["email"] = data["email"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Watcher:
     return out
 
 
-def redact_sensitive(value: Watcher) -> dict[str, Any]:
+def _redact_sensitive(value: Watcher) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

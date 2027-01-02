@@ -14,7 +14,7 @@ class DeleteBatchPredictionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBatchPredictionInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBatchPredictionInput) -> dict:
     out: dict = {}
     out["BatchPredictionId"] = value["batch_prediction_id"]
     return out

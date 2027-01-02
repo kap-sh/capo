@@ -27,7 +27,7 @@ class RestoreSnapshotTierResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RestoreSnapshotTierResult:
+def _deserialize_ec2_query(el: Element) -> RestoreSnapshotTierResult:
     out: RestoreSnapshotTierResult = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> RestoreSnapshotTierResult:
         import capo_ec2.types.millisecond_date_time
 
         out["restore_start_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_restore_start_time
             )
         )

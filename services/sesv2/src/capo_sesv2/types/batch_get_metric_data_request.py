@@ -14,11 +14,11 @@ class BatchGetMetricDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMetricDataRequest) -> dict:
+def _serialize_json(value: BatchGetMetricDataRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.batch_get_metric_data_queries
 
-    out["Queries"] = capo_sesv2.types.batch_get_metric_data_queries.serialize_json(
+    out["Queries"] = capo_sesv2.types.batch_get_metric_data_queries._serialize_json(
         value["queries"]
     )
     return out

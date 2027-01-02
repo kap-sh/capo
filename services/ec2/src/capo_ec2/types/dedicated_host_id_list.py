@@ -13,7 +13,7 @@ DedicatedHostIdList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DedicatedHostIdList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -22,14 +22,14 @@ def serialize_ec2_query(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_ec2_query(el: Element) -> DedicatedHostIdList:
+def _deserialize_ec2_query(el: Element) -> DedicatedHostIdList:
     out: DedicatedHostIdList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> DedicatedHostIdList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> DedicatedHostIdList:
     out: DedicatedHostIdList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -9,9 +9,9 @@ StateDBType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StateDBType) -> str:
+def _serialize_json(value: StateDBType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StateDBType:
+def _deserialize_json(data: str) -> StateDBType:
     return cast(StateDBType, data)

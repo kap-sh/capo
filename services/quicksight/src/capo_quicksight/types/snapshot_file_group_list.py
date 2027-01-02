@@ -11,21 +11,21 @@ SnapshotFileGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotFileGroupList) -> list:
+def _serialize_json(value: SnapshotFileGroupList) -> list:
     import capo_quicksight.types.snapshot_file_group
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.snapshot_file_group.serialize_json(item))
+        out.append(capo_quicksight.types.snapshot_file_group._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SnapshotFileGroupList:
+def _deserialize_json(data: list) -> SnapshotFileGroupList:
     import capo_quicksight.types.snapshot_file_group
 
     out: SnapshotFileGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.snapshot_file_group.deserialize_json(item))
+        out.append(capo_quicksight.types.snapshot_file_group._deserialize_json(item))
     return out

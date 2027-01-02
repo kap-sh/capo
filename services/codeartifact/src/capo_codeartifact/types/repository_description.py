@@ -41,7 +41,7 @@ class RepositoryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepositoryDescription:
+def _deserialize_json(data: dict) -> RepositoryDescription:
     out: RepositoryDescription = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> RepositoryDescription:
         import capo_codeartifact.types.upstream_repository_info_list
 
         out["upstreams"] = (
-            capo_codeartifact.types.upstream_repository_info_list.deserialize_json(
+            capo_codeartifact.types.upstream_repository_info_list._deserialize_json(
                 data["upstreams"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_json(data: dict) -> RepositoryDescription:
         import capo_codeartifact.types.repository_external_connection_info_list
 
         out["external_connections"] = (
-            capo_codeartifact.types.repository_external_connection_info_list.deserialize_json(
+            capo_codeartifact.types.repository_external_connection_info_list._deserialize_json(
                 data["externalConnections"]
             )
         )
     if data.get("createdTime") is not None:
         import capo_codeartifact.types.timestamp
 
-        out["created_time"] = capo_codeartifact.types.timestamp.deserialize_json(
+        out["created_time"] = capo_codeartifact.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     return out

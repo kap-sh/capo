@@ -9,6 +9,6 @@ class GetOpenCypherQueryStatusInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOpenCypherQueryStatusInput) -> dict:
+def _serialize_json(value: GetOpenCypherQueryStatusInput) -> dict:
     out: dict = {}
     return out

@@ -34,7 +34,7 @@ class LifecyclePolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifecyclePolicySummary:
+def _deserialize_json(data: dict) -> LifecyclePolicySummary:
     out: LifecyclePolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -43,17 +43,17 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
     if data.get("State") is not None:
         import capo_dlm.types.gettable_policy_state_values
 
-        out["state"] = capo_dlm.types.gettable_policy_state_values.deserialize_json(
+        out["state"] = capo_dlm.types.gettable_policy_state_values._deserialize_json(
             data["State"]
         )
     if data.get("Tags") is not None:
         import capo_dlm.types.tag_map
 
-        out["tags"] = capo_dlm.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_dlm.types.tag_map._deserialize_json(data["Tags"])
     if data.get("PolicyType") is not None:
         import capo_dlm.types.policy_type_values
 
-        out["policy_type"] = capo_dlm.types.policy_type_values.deserialize_json(
+        out["policy_type"] = capo_dlm.types.policy_type_values._deserialize_json(
             data["PolicyType"]
         )
     if data.get("DefaultPolicy") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
     if data.get("PolicyClass") is not None:
         import capo_dlm.types.policy_class_values
 
-        out["policy_class"] = capo_dlm.types.policy_class_values.deserialize_json(
+        out["policy_class"] = capo_dlm.types.policy_class_values._deserialize_json(
             data["PolicyClass"]
         )
     return out

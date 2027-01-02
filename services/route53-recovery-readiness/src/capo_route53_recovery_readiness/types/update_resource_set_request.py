@@ -24,7 +24,7 @@ class UpdateResourceSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceSetRequest) -> dict:
+def _serialize_json(value: UpdateResourceSetRequest) -> dict:
     out: dict = {}
     if "resource_set_type" in value:
         out["resourceSetType"] = value["resource_set_type"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateResourceSetRequest) -> dict:
         import capo_route53_recovery_readiness.types.__list_of_resource
 
         out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource.serialize_json(
+            capo_route53_recovery_readiness.types.__list_of_resource._serialize_json(
                 value["resources"]
             )
         )

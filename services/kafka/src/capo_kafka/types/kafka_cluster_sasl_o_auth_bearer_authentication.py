@@ -40,7 +40,7 @@ class KafkaClusterSaslOAuthBearerAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
+def _serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
     out: dict = {}
     if "token_endpoint_url" in value:
         out["tokenEndpointUrl"] = value["token_endpoint_url"]
@@ -48,7 +48,7 @@ def serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
         import capo_kafka.types.kafka_cluster_o_auth_client_credentials
 
         out["clientCredentials"] = (
-            capo_kafka.types.kafka_cluster_o_auth_client_credentials.serialize_json(
+            capo_kafka.types.kafka_cluster_o_auth_client_credentials._serialize_json(
                 value["client_credentials"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
         import capo_kafka.types.kafka_cluster_o_auth_iam_jwt_bearer
 
         out["iamJwtBearer"] = (
-            capo_kafka.types.kafka_cluster_o_auth_iam_jwt_bearer.serialize_json(
+            capo_kafka.types.kafka_cluster_o_auth_iam_jwt_bearer._serialize_json(
                 value["iam_jwt_bearer"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
         import capo_kafka.types.kafka_cluster_o_auth_client_credentials_assertion
 
         out["clientCredentialsAssertion"] = (
-            capo_kafka.types.kafka_cluster_o_auth_client_credentials_assertion.serialize_json(
+            capo_kafka.types.kafka_cluster_o_auth_client_credentials_assertion._serialize_json(
                 value["client_credentials_assertion"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
         import capo_kafka.types.token_endpoint_authentication_method
 
         out["tokenEndpointAuthenticationMethod"] = (
-            capo_kafka.types.token_endpoint_authentication_method.serialize_json(
+            capo_kafka.types.token_endpoint_authentication_method._serialize_json(
                 value["token_endpoint_authentication_method"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: KafkaClusterSaslOAuthBearerAuthentication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterSaslOAuthBearerAuthentication:
+def _deserialize_json(data: dict) -> KafkaClusterSaslOAuthBearerAuthentication:
     out: KafkaClusterSaslOAuthBearerAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("tokenEndpointUrl") is not None:
         out["token_endpoint_url"] = data["tokenEndpointUrl"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> KafkaClusterSaslOAuthBearerAuthentication:
         import capo_kafka.types.kafka_cluster_o_auth_client_credentials
 
         out["client_credentials"] = (
-            capo_kafka.types.kafka_cluster_o_auth_client_credentials.deserialize_json(
+            capo_kafka.types.kafka_cluster_o_auth_client_credentials._deserialize_json(
                 data["clientCredentials"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> KafkaClusterSaslOAuthBearerAuthentication:
         import capo_kafka.types.kafka_cluster_o_auth_iam_jwt_bearer
 
         out["iam_jwt_bearer"] = (
-            capo_kafka.types.kafka_cluster_o_auth_iam_jwt_bearer.deserialize_json(
+            capo_kafka.types.kafka_cluster_o_auth_iam_jwt_bearer._deserialize_json(
                 data["iamJwtBearer"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> KafkaClusterSaslOAuthBearerAuthentication:
         import capo_kafka.types.kafka_cluster_o_auth_client_credentials_assertion
 
         out["client_credentials_assertion"] = (
-            capo_kafka.types.kafka_cluster_o_auth_client_credentials_assertion.deserialize_json(
+            capo_kafka.types.kafka_cluster_o_auth_client_credentials_assertion._deserialize_json(
                 data["clientCredentialsAssertion"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> KafkaClusterSaslOAuthBearerAuthentication:
         import capo_kafka.types.token_endpoint_authentication_method
 
         out["token_endpoint_authentication_method"] = (
-            capo_kafka.types.token_endpoint_authentication_method.deserialize_json(
+            capo_kafka.types.token_endpoint_authentication_method._deserialize_json(
                 data["tokenEndpointAuthenticationMethod"]
             )
         )

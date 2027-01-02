@@ -13,6 +13,6 @@ class GetInstanceCommunicationLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInstanceCommunicationLimitsRequest) -> dict:
+def _serialize_json(value: GetInstanceCommunicationLimitsRequest) -> dict:
     out: dict = {}
     return out

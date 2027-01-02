@@ -23,19 +23,19 @@ class ApiSignature(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiSignature) -> dict:
+def _serialize_json(value: ApiSignature) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_apiportal.types.http_method
 
-    out["method"] = capo_apiportal.types.http_method.serialize_json(value["method"])
+    out["method"] = capo_apiportal.types.http_method._serialize_json(value["method"])
     out["hostname"] = value["hostname"]
     out["port"] = value["port"]
     out["path"] = value["path"]
     return out
 
 
-def deserialize_json(data: dict) -> ApiSignature:
+def _deserialize_json(data: dict) -> ApiSignature:
     out: ApiSignature = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ApiSignature:
     if data.get("method") is not None:
         import capo_apiportal.types.http_method
 
-        out["method"] = capo_apiportal.types.http_method.deserialize_json(
+        out["method"] = capo_apiportal.types.http_method._deserialize_json(
             data["method"]
         )
     else:

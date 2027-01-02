@@ -35,7 +35,7 @@ class IpPermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IpPermission, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,30 +48,30 @@ def serialize_ec2_query(
     if "user_id_group_pairs" in value:
         import capo_ec2.types.user_id_group_pair_list
 
-        capo_ec2.types.user_id_group_pair_list.serialize_ec2_query(
+        capo_ec2.types.user_id_group_pair_list._serialize_ec2_query(
             value["user_id_group_pairs"], pairs, f"{key_prefix}Groups"
         )
     if "ip_ranges" in value:
         import capo_ec2.types.ip_range_list
 
-        capo_ec2.types.ip_range_list.serialize_ec2_query(
+        capo_ec2.types.ip_range_list._serialize_ec2_query(
             value["ip_ranges"], pairs, f"{key_prefix}IpRanges"
         )
     if "ipv6_ranges" in value:
         import capo_ec2.types.ipv6_range_list
 
-        capo_ec2.types.ipv6_range_list.serialize_ec2_query(
+        capo_ec2.types.ipv6_range_list._serialize_ec2_query(
             value["ipv6_ranges"], pairs, f"{key_prefix}Ipv6Ranges"
         )
     if "prefix_list_ids" in value:
         import capo_ec2.types.prefix_list_id_list
 
-        capo_ec2.types.prefix_list_id_list.serialize_ec2_query(
+        capo_ec2.types.prefix_list_id_list._serialize_ec2_query(
             value["prefix_list_ids"], pairs, f"{key_prefix}PrefixListIds"
         )
 
 
-def deserialize_ec2_query(el: Element) -> IpPermission:
+def _deserialize_ec2_query(el: Element) -> IpPermission:
     out: IpPermission = {}  # type: ignore[typeddict-item]
     child_ip_protocol = el.find("ipProtocol")
     if child_ip_protocol is not None:
@@ -87,7 +87,7 @@ def deserialize_ec2_query(el: Element) -> IpPermission:
         import capo_ec2.types.user_id_group_pair_list
 
         out["user_id_group_pairs"] = (
-            capo_ec2.types.user_id_group_pair_list.deserialize_ec2_query(
+            capo_ec2.types.user_id_group_pair_list._deserialize_ec2_query(
                 child_user_id_group_pairs
             )
         )
@@ -95,14 +95,14 @@ def deserialize_ec2_query(el: Element) -> IpPermission:
     if child_ip_ranges is not None:
         import capo_ec2.types.ip_range_list
 
-        out["ip_ranges"] = capo_ec2.types.ip_range_list.deserialize_ec2_query(
+        out["ip_ranges"] = capo_ec2.types.ip_range_list._deserialize_ec2_query(
             child_ip_ranges
         )
     child_ipv6_ranges = el.find("ipv6Ranges")
     if child_ipv6_ranges is not None:
         import capo_ec2.types.ipv6_range_list
 
-        out["ipv6_ranges"] = capo_ec2.types.ipv6_range_list.deserialize_ec2_query(
+        out["ipv6_ranges"] = capo_ec2.types.ipv6_range_list._deserialize_ec2_query(
             child_ipv6_ranges
         )
     child_prefix_list_ids = el.find("prefixListIds")
@@ -110,7 +110,7 @@ def deserialize_ec2_query(el: Element) -> IpPermission:
         import capo_ec2.types.prefix_list_id_list
 
         out["prefix_list_ids"] = (
-            capo_ec2.types.prefix_list_id_list.deserialize_ec2_query(
+            capo_ec2.types.prefix_list_id_list._deserialize_ec2_query(
                 child_prefix_list_ids
             )
         )

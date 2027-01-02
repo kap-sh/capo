@@ -10,5 +10,5 @@ ImageSetState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImageSetState:
+def _deserialize_json(data: str) -> ImageSetState:
     return cast(ImageSetState, data)

@@ -29,13 +29,13 @@ class ProjectConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProjectConfigDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectConfigDetails:
     out: ProjectConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryConfig") is not None:
         import capo_sagemaker.types.repository_config
 
         out["repository_config"] = (
-            capo_sagemaker.types.repository_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.repository_config._deserialize_aws_json_1_1(
                 data["RepositoryConfig"]
             )
         )

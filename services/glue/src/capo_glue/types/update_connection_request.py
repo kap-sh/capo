@@ -20,25 +20,25 @@ class UpdateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     out["Name"] = value["name"]
     import capo_glue.types.connection_input
 
-    out["ConnectionInput"] = capo_glue.types.connection_input.serialize_aws_json_1_1(
+    out["ConnectionInput"] = capo_glue.types.connection_input._serialize_aws_json_1_1(
         value["connection_input"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateConnectionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_input" in value:
         import capo_glue.types.connection_input
 
-        out["connection_input"] = capo_glue.types.connection_input.redact_sensitive(
+        out["connection_input"] = capo_glue.types.connection_input._redact_sensitive(
             value["connection_input"]
         )
     return out

@@ -11,10 +11,10 @@ ParameterNameValueList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterNameValueList) -> list:
+def _serialize_aws_json_1_1(value: ParameterNameValueList) -> list:
     import capo_dax.types.parameter_name_value
 
     out: list = []
     for item in value:
-        out.append(capo_dax.types.parameter_name_value.serialize_aws_json_1_1(item))
+        out.append(capo_dax.types.parameter_name_value._serialize_aws_json_1_1(item))
     return out

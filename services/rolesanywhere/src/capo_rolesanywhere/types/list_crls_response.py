@@ -16,14 +16,14 @@ class ListCrlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCrlsResponse:
+def _deserialize_json(data: dict) -> ListCrlsResponse:
     out: ListCrlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("crls") is not None:
         import capo_rolesanywhere.types.crl_details
 
-        out["crls"] = capo_rolesanywhere.types.crl_details.deserialize_json(
+        out["crls"] = capo_rolesanywhere.types.crl_details._deserialize_json(
             data["crls"]
         )
     return out

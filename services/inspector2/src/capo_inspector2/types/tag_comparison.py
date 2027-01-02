@@ -6,5 +6,5 @@ TagComparison: TypeAlias = Literal["EQUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagComparison) -> str:
+def _serialize_json(value: TagComparison) -> str:
     return value

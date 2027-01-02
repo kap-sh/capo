@@ -598,7 +598,7 @@ class AsyncCognitoIdentityProviderClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -674,7 +674,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddCustomAttributes")
         )
         input_: capo_cognito_identity_provider.types.add_custom_attributes_request.AddCustomAttributesRequest = {
@@ -737,7 +737,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.add_user_pool_client_secret_request
 
-            return capo_cognito_identity_provider.types.add_user_pool_client_secret_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.add_user_pool_client_secret_request._redact_sensitive(
                 input_
             )
 
@@ -746,11 +746,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.add_user_pool_client_secret_response
 
-            return capo_cognito_identity_provider.types.add_user_pool_client_secret_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.add_user_pool_client_secret_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AddUserPoolClientSecret",
@@ -817,11 +817,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_add_user_to_group_request
 
-            return capo_cognito_identity_provider.types.admin_add_user_to_group_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_add_user_to_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminAddUserToGroup", redact_input=_redact_input),
         )
@@ -892,11 +892,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_confirm_sign_up_request
 
-            return capo_cognito_identity_provider.types.admin_confirm_sign_up_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_confirm_sign_up_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminConfirmSignUp", redact_input=_redact_input),
         )
@@ -1003,7 +1003,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_create_user_request
 
-            return capo_cognito_identity_provider.types.admin_create_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_create_user_request._redact_sensitive(
                 input_
             )
 
@@ -1012,11 +1012,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_create_user_response
 
-            return capo_cognito_identity_provider.types.admin_create_user_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_create_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminCreateUser",
@@ -1096,11 +1096,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_delete_software_token_request
 
-            return capo_cognito_identity_provider.types.admin_delete_software_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_delete_software_token_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminDeleteSoftwareToken", redact_input=_redact_input),
         )
@@ -1159,11 +1159,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_delete_user_request
 
-            return capo_cognito_identity_provider.types.admin_delete_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_delete_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminDeleteUser", redact_input=_redact_input),
         )
@@ -1226,11 +1226,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_delete_user_attributes_request
 
-            return capo_cognito_identity_provider.types.admin_delete_user_attributes_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_delete_user_attributes_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminDeleteUserAttributes", redact_input=_redact_input),
         )
@@ -1288,7 +1288,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AdminDisableProviderForUser")
         )
         input_: capo_cognito_identity_provider.types.admin_disable_provider_for_user_request.AdminDisableProviderForUserRequest = {
@@ -1348,11 +1348,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_disable_user_request
 
-            return capo_cognito_identity_provider.types.admin_disable_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_disable_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminDisableUser", redact_input=_redact_input),
         )
@@ -1413,11 +1413,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_enable_user_request
 
-            return capo_cognito_identity_provider.types.admin_enable_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_enable_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminEnableUser", redact_input=_redact_input),
         )
@@ -1479,11 +1479,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_forget_device_request
 
-            return capo_cognito_identity_provider.types.admin_forget_device_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_forget_device_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminForgetDevice", redact_input=_redact_input),
         )
@@ -1547,7 +1547,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_get_device_request
 
-            return capo_cognito_identity_provider.types.admin_get_device_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_get_device_request._redact_sensitive(
                 input_
             )
 
@@ -1556,11 +1556,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_get_device_response
 
-            return capo_cognito_identity_provider.types.admin_get_device_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_get_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminGetDevice",
@@ -1626,7 +1626,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_get_user_request
 
-            return capo_cognito_identity_provider.types.admin_get_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_get_user_request._redact_sensitive(
                 input_
             )
 
@@ -1635,11 +1635,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_get_user_response
 
-            return capo_cognito_identity_provider.types.admin_get_user_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_get_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminGetUser", redact_input=_redact_input, redact_output=_redact_output
@@ -1702,7 +1702,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_get_user_auth_factors_request
 
-            return capo_cognito_identity_provider.types.admin_get_user_auth_factors_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_get_user_auth_factors_request._redact_sensitive(
                 input_
             )
 
@@ -1711,11 +1711,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_get_user_auth_factors_response
 
-            return capo_cognito_identity_provider.types.admin_get_user_auth_factors_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_get_user_auth_factors_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminGetUserAuthFactors",
@@ -1814,7 +1814,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_initiate_auth_request
 
-            return capo_cognito_identity_provider.types.admin_initiate_auth_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_initiate_auth_request._redact_sensitive(
                 input_
             )
 
@@ -1823,11 +1823,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_initiate_auth_response
 
-            return capo_cognito_identity_provider.types.admin_initiate_auth_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_initiate_auth_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminInitiateAuth",
@@ -1902,7 +1902,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AdminLinkProviderForUser")
         )
         input_: capo_cognito_identity_provider.types.admin_link_provider_for_user_request.AdminLinkProviderForUserRequest = {
@@ -1971,7 +1971,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_list_devices_request
 
-            return capo_cognito_identity_provider.types.admin_list_devices_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_list_devices_request._redact_sensitive(
                 input_
             )
 
@@ -1980,11 +1980,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_list_devices_response
 
-            return capo_cognito_identity_provider.types.admin_list_devices_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_list_devices_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminListDevices",
@@ -2061,11 +2061,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_list_groups_for_user_request
 
-            return capo_cognito_identity_provider.types.admin_list_groups_for_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_list_groups_for_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminListGroupsForUser", redact_input=_redact_input),
         )
@@ -2169,11 +2169,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_list_user_auth_events_request
 
-            return capo_cognito_identity_provider.types.admin_list_user_auth_events_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_list_user_auth_events_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminListUserAuthEvents", redact_input=_redact_input),
         )
@@ -2278,7 +2278,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_list_user_sessions_request
 
-            return capo_cognito_identity_provider.types.admin_list_user_sessions_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_list_user_sessions_request._redact_sensitive(
                 input_
             )
 
@@ -2287,11 +2287,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_list_user_sessions_response
 
-            return capo_cognito_identity_provider.types.admin_list_user_sessions_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_list_user_sessions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminListUserSessions",
@@ -2358,11 +2358,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_remove_user_from_group_request
 
-            return capo_cognito_identity_provider.types.admin_remove_user_from_group_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_remove_user_from_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminRemoveUserFromGroup", redact_input=_redact_input),
         )
@@ -2439,11 +2439,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_reset_user_password_request
 
-            return capo_cognito_identity_provider.types.admin_reset_user_password_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_reset_user_password_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminResetUserPassword", redact_input=_redact_input),
         )
@@ -2546,7 +2546,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_request
 
-            return capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_request._redact_sensitive(
                 input_
             )
 
@@ -2555,11 +2555,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_response
 
-            return capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminRespondToAuthChallenge",
@@ -2647,11 +2647,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_revoke_user_session_request
 
-            return capo_cognito_identity_provider.types.admin_revoke_user_session_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_revoke_user_session_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminRevokeUserSession", redact_input=_redact_input),
         )
@@ -2732,11 +2732,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_set_user_mfa_preference_request
 
-            return capo_cognito_identity_provider.types.admin_set_user_mfa_preference_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_set_user_mfa_preference_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminSetUserMFAPreference", redact_input=_redact_input),
         )
@@ -2813,11 +2813,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_set_user_password_request
 
-            return capo_cognito_identity_provider.types.admin_set_user_password_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_set_user_password_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminSetUserPassword", redact_input=_redact_input),
         )
@@ -2882,11 +2882,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_set_user_settings_request
 
-            return capo_cognito_identity_provider.types.admin_set_user_settings_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_set_user_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminSetUserSettings", redact_input=_redact_input),
         )
@@ -2953,11 +2953,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_update_auth_event_feedback_request
 
-            return capo_cognito_identity_provider.types.admin_update_auth_event_feedback_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_update_auth_event_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AdminUpdateAuthEventFeedback", redact_input=_redact_input
@@ -3029,11 +3029,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_update_device_status_request
 
-            return capo_cognito_identity_provider.types.admin_update_device_status_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_update_device_status_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminUpdateDeviceStatus", redact_input=_redact_input),
         )
@@ -3110,11 +3110,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_update_user_attributes_request
 
-            return capo_cognito_identity_provider.types.admin_update_user_attributes_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_update_user_attributes_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminUpdateUserAttributes", redact_input=_redact_input),
         )
@@ -3178,11 +3178,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.admin_user_global_sign_out_request
 
-            return capo_cognito_identity_provider.types.admin_user_global_sign_out_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.admin_user_global_sign_out_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AdminUserGlobalSignOut", redact_input=_redact_input),
         )
@@ -3245,7 +3245,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.associate_managed_login_branding_request
 
-            return capo_cognito_identity_provider.types.associate_managed_login_branding_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.associate_managed_login_branding_request._redact_sensitive(
                 input_
             )
 
@@ -3254,11 +3254,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.associate_managed_login_branding_response
 
-            return capo_cognito_identity_provider.types.associate_managed_login_branding_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.associate_managed_login_branding_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateManagedLoginBranding",
@@ -3329,7 +3329,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.associate_software_token_request
 
-            return capo_cognito_identity_provider.types.associate_software_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.associate_software_token_request._redact_sensitive(
                 input_
             )
 
@@ -3338,11 +3338,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.associate_software_token_response
 
-            return capo_cognito_identity_provider.types.associate_software_token_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.associate_software_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateSoftwareToken",
@@ -3410,7 +3410,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.associate_terms_request
 
-            return capo_cognito_identity_provider.types.associate_terms_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.associate_terms_request._redact_sensitive(
                 input_
             )
 
@@ -3419,11 +3419,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.associate_terms_response
 
-            return capo_cognito_identity_provider.types.associate_terms_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.associate_terms_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateTerms",
@@ -3485,7 +3485,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelPointInTimeRecovery")
         )
         input_: capo_cognito_identity_provider.types.cancel_point_in_time_recovery_request.CancelPointInTimeRecoveryRequest = {
@@ -3555,11 +3555,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.change_password_request
 
-            return capo_cognito_identity_provider.types.change_password_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.change_password_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ChangePassword", redact_input=_redact_input),
         )
@@ -3629,11 +3629,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.complete_web_authn_registration_request
 
-            return capo_cognito_identity_provider.types.complete_web_authn_registration_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.complete_web_authn_registration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CompleteWebAuthnRegistration", redact_input=_redact_input
@@ -3712,11 +3712,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.confirm_device_request
 
-            return capo_cognito_identity_provider.types.confirm_device_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.confirm_device_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ConfirmDevice", redact_input=_redact_input),
         )
@@ -3812,11 +3812,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.confirm_forgot_password_request
 
-            return capo_cognito_identity_provider.types.confirm_forgot_password_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.confirm_forgot_password_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ConfirmForgotPassword", redact_input=_redact_input),
         )
@@ -3922,7 +3922,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.confirm_sign_up_request
 
-            return capo_cognito_identity_provider.types.confirm_sign_up_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.confirm_sign_up_request._redact_sensitive(
                 input_
             )
 
@@ -3931,11 +3931,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.confirm_sign_up_response
 
-            return capo_cognito_identity_provider.types.confirm_sign_up_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.confirm_sign_up_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ConfirmSignUp",
@@ -4023,7 +4023,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.create_cimd_policy_request
 
-            return capo_cognito_identity_provider.types.create_cimd_policy_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.create_cimd_policy_request._redact_sensitive(
                 input_
             )
 
@@ -4032,11 +4032,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.create_cimd_policy_response
 
-            return capo_cognito_identity_provider.types.create_cimd_policy_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.create_cimd_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCIMDPolicy",
@@ -4115,7 +4115,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_cognito_identity_provider.types.create_group_request.CreateGroupRequest = {
@@ -4192,7 +4192,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdentityProvider")
         )
         input_: capo_cognito_identity_provider.types.create_identity_provider_request.CreateIdentityProviderRequest = {
@@ -4275,7 +4275,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateManagedLoginBranding")
         )
         input_: capo_cognito_identity_provider.types.create_managed_login_branding_request.CreateManagedLoginBrandingRequest = {
@@ -4345,7 +4345,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceServer")
         )
         input_: capo_cognito_identity_provider.types.create_resource_server_request.CreateResourceServerRequest = {
@@ -4419,7 +4419,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTerms")
         )
         input_: capo_cognito_identity_provider.types.create_terms_request.CreateTermsRequest = {
@@ -4487,7 +4487,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserImportJob")
         )
         input_: capo_cognito_identity_provider.types.create_user_import_job_request.CreateUserImportJobRequest = {
@@ -4661,7 +4661,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserPool")
         )
         input_: capo_cognito_identity_provider.types.create_user_pool_request.CreateUserPoolRequest = {
@@ -4875,7 +4875,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.create_user_pool_client_request
 
-            return capo_cognito_identity_provider.types.create_user_pool_client_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.create_user_pool_client_request._redact_sensitive(
                 input_
             )
 
@@ -4884,11 +4884,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.create_user_pool_client_response
 
-            return capo_cognito_identity_provider.types.create_user_pool_client_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.create_user_pool_client_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateUserPoolClient",
@@ -5013,7 +5013,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserPoolDomain")
         )
         input_: capo_cognito_identity_provider.types.create_user_pool_domain_request.CreateUserPoolDomainRequest = {
@@ -5086,7 +5086,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserPoolReplica")
         )
         input_: capo_cognito_identity_provider.types.create_user_pool_replica_request.CreateUserPoolReplicaRequest = {
@@ -5143,7 +5143,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCIMDPolicy")
         )
         input_: capo_cognito_identity_provider.types.delete_cimd_policy_request.DeleteCIMDPolicyRequest = {
@@ -5195,7 +5195,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_cognito_identity_provider.types.delete_group_request.DeleteGroupRequest = {
@@ -5248,7 +5248,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityProvider")
         )
         input_: capo_cognito_identity_provider.types.delete_identity_provider_request.DeleteIdentityProviderRequest = {
@@ -5301,7 +5301,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteManagedLoginBranding")
         )
         input_: capo_cognito_identity_provider.types.delete_managed_login_branding_request.DeleteManagedLoginBrandingRequest = {
@@ -5353,7 +5353,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceServer")
         )
         input_: capo_cognito_identity_provider.types.delete_resource_server_request.DeleteResourceServerRequest = {
@@ -5406,7 +5406,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTerms")
         )
         input_: capo_cognito_identity_provider.types.delete_terms_request.DeleteTermsRequest = {
@@ -5465,11 +5465,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.delete_user_request
 
-            return capo_cognito_identity_provider.types.delete_user_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.delete_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser", redact_input=_redact_input)
         )
         input_: capo_cognito_identity_provider.types.delete_user_request.DeleteUserRequest = {
@@ -5531,11 +5531,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.delete_user_attributes_request
 
-            return capo_cognito_identity_provider.types.delete_user_attributes_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.delete_user_attributes_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteUserAttributes", redact_input=_redact_input),
         )
@@ -5587,7 +5587,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserPool")
         )
         input_: capo_cognito_identity_provider.types.delete_user_pool_request.DeleteUserPoolRequest = {
@@ -5644,11 +5644,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.delete_user_pool_client_request
 
-            return capo_cognito_identity_provider.types.delete_user_pool_client_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.delete_user_pool_client_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteUserPoolClient", redact_input=_redact_input),
         )
@@ -5709,11 +5709,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.delete_user_pool_client_secret_request
 
-            return capo_cognito_identity_provider.types.delete_user_pool_client_secret_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.delete_user_pool_client_secret_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteUserPoolClientSecret", redact_input=_redact_input),
         )
@@ -5769,7 +5769,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserPoolDomain")
         )
         input_: capo_cognito_identity_provider.types.delete_user_pool_domain_request.DeleteUserPoolDomainRequest = {
@@ -5829,7 +5829,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserPoolReplica")
         )
         input_: capo_cognito_identity_provider.types.delete_user_pool_replica_request.DeleteUserPoolReplicaRequest = {
@@ -5891,11 +5891,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.delete_web_authn_credential_request
 
-            return capo_cognito_identity_provider.types.delete_web_authn_credential_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.delete_web_authn_credential_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteWebAuthnCredential", redact_input=_redact_input),
         )
@@ -5954,11 +5954,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_cimd_policy_response
 
-            return capo_cognito_identity_provider.types.describe_cimd_policy_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_cimd_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCIMDPolicy", redact_output=_redact_output),
         )
@@ -6012,7 +6012,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityProvider")
         )
         input_: capo_cognito_identity_provider.types.describe_identity_provider_request.DescribeIdentityProviderRequest = {
@@ -6070,7 +6070,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeManagedLoginBranding")
         )
         input_: capo_cognito_identity_provider.types.describe_managed_login_branding_request.DescribeManagedLoginBrandingRequest = {
@@ -6135,11 +6135,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_managed_login_branding_by_client_request
 
-            return capo_cognito_identity_provider.types.describe_managed_login_branding_by_client_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_managed_login_branding_by_client_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeManagedLoginBrandingByClient", redact_input=_redact_input
@@ -6199,7 +6199,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePointInTimeRecovery")
         )
         input_: capo_cognito_identity_provider.types.describe_point_in_time_recovery_request.DescribePointInTimeRecoveryRequest = {
@@ -6253,7 +6253,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourceServer")
         )
         input_: capo_cognito_identity_provider.types.describe_resource_server_request.DescribeResourceServerRequest = {
@@ -6315,7 +6315,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_risk_configuration_request
 
-            return capo_cognito_identity_provider.types.describe_risk_configuration_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_risk_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -6324,11 +6324,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_risk_configuration_response
 
-            return capo_cognito_identity_provider.types.describe_risk_configuration_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_risk_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeRiskConfiguration",
@@ -6388,7 +6388,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTerms")
         )
         input_: capo_cognito_identity_provider.types.describe_terms_request.DescribeTermsRequest = {
@@ -6449,11 +6449,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_terms_by_client_request
 
-            return capo_cognito_identity_provider.types.describe_terms_by_client_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_terms_by_client_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTermsByClient", redact_input=_redact_input),
         )
@@ -6509,7 +6509,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserImportJob")
         )
         input_: capo_cognito_identity_provider.types.describe_user_import_job_request.DescribeUserImportJobRequest = {
@@ -6562,7 +6562,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserPool")
         )
         input_: capo_cognito_identity_provider.types.describe_user_pool_request.DescribeUserPoolRequest = {
@@ -6620,7 +6620,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_user_pool_client_request
 
-            return capo_cognito_identity_provider.types.describe_user_pool_client_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_user_pool_client_request._redact_sensitive(
                 input_
             )
 
@@ -6629,11 +6629,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.describe_user_pool_client_response
 
-            return capo_cognito_identity_provider.types.describe_user_pool_client_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.describe_user_pool_client_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeUserPoolClient",
@@ -6689,7 +6689,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserPoolDomain")
         )
         input_: capo_cognito_identity_provider.types.describe_user_pool_domain_request.DescribeUserPoolDomainRequest = {
@@ -6750,11 +6750,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.disassociate_managed_login_branding_request
 
-            return capo_cognito_identity_provider.types.disassociate_managed_login_branding_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.disassociate_managed_login_branding_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DisassociateManagedLoginBranding", redact_input=_redact_input
@@ -6820,11 +6820,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.disassociate_terms_request
 
-            return capo_cognito_identity_provider.types.disassociate_terms_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.disassociate_terms_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateTerms", redact_input=_redact_input),
         )
@@ -6890,11 +6890,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.forget_device_request
 
-            return capo_cognito_identity_provider.types.forget_device_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.forget_device_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ForgetDevice", redact_input=_redact_input),
         )
@@ -6981,11 +6981,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.forgot_password_request
 
-            return capo_cognito_identity_provider.types.forgot_password_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.forgot_password_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ForgotPassword", redact_input=_redact_input),
         )
@@ -7068,7 +7068,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_client_token_request
 
-            return capo_cognito_identity_provider.types.get_client_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_client_token_request._redact_sensitive(
                 input_
             )
 
@@ -7077,11 +7077,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_client_token_response
 
-            return capo_cognito_identity_provider.types.get_client_token_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_client_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetClientToken",
@@ -7142,7 +7142,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCSVHeader")
         )
         input_: capo_cognito_identity_provider.types.get_csv_header_request.GetCSVHeaderRequest = {
@@ -7249,7 +7249,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_derived_token_request
 
-            return capo_cognito_identity_provider.types.get_derived_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_derived_token_request._redact_sensitive(
                 input_
             )
 
@@ -7258,11 +7258,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_derived_token_response
 
-            return capo_cognito_identity_provider.types.get_derived_token_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_derived_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDerivedToken",
@@ -7352,7 +7352,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_device_request
 
-            return capo_cognito_identity_provider.types.get_device_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_device_request._redact_sensitive(
                 input_
             )
 
@@ -7361,11 +7361,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_device_response
 
-            return capo_cognito_identity_provider.types.get_device_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDevice", redact_input=_redact_input, redact_output=_redact_output
@@ -7423,7 +7423,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroup")
         )
         input_: capo_cognito_identity_provider.types.get_group_request.GetGroupRequest = {
@@ -7476,7 +7476,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityProviderByIdentifier")
         )
         input_: capo_cognito_identity_provider.types.get_identity_provider_by_identifier_request.GetIdentityProviderByIdentifierRequest = {
@@ -7527,7 +7527,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogDeliveryConfiguration")
         )
         input_: capo_cognito_identity_provider.types.get_log_delivery_configuration_request.GetLogDeliveryConfigurationRequest = {
@@ -7583,7 +7583,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProvisionedLimit")
         )
         input_: capo_cognito_identity_provider.types.get_provisioned_limit_request.GetProvisionedLimitRequest = {
@@ -7632,7 +7632,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSigningCertificate")
         )
         input_: capo_cognito_identity_provider.types.get_signing_certificate_request.GetSigningCertificateRequest = {
@@ -7708,7 +7708,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_tokens_from_refresh_token_request
 
-            return capo_cognito_identity_provider.types.get_tokens_from_refresh_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_tokens_from_refresh_token_request._redact_sensitive(
                 input_
             )
 
@@ -7717,11 +7717,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_tokens_from_refresh_token_response
 
-            return capo_cognito_identity_provider.types.get_tokens_from_refresh_token_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_tokens_from_refresh_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetTokensFromRefreshToken",
@@ -7793,7 +7793,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_ui_customization_request
 
-            return capo_cognito_identity_provider.types.get_ui_customization_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_ui_customization_request._redact_sensitive(
                 input_
             )
 
@@ -7802,11 +7802,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_ui_customization_response
 
-            return capo_cognito_identity_provider.types.get_ui_customization_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_ui_customization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetUICustomization",
@@ -7874,7 +7874,7 @@ class AsyncCognitoIdentityProviderClient:
             import capo_cognito_identity_provider.types.get_user_request
 
             return (
-                capo_cognito_identity_provider.types.get_user_request.redact_sensitive(
+                capo_cognito_identity_provider.types.get_user_request._redact_sensitive(
                     input_
                 )
             )
@@ -7884,13 +7884,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_user_response
 
-            return (
-                capo_cognito_identity_provider.types.get_user_response.redact_sensitive(
-                    output
-                )
+            return capo_cognito_identity_provider.types.get_user_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetUser", redact_input=_redact_input, redact_output=_redact_output
@@ -7967,11 +7965,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_user_attribute_verification_code_request
 
-            return capo_cognito_identity_provider.types.get_user_attribute_verification_code_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_user_attribute_verification_code_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetUserAttributeVerificationCode", redact_input=_redact_input
@@ -8037,7 +8035,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_user_auth_factors_request
 
-            return capo_cognito_identity_provider.types.get_user_auth_factors_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_user_auth_factors_request._redact_sensitive(
                 input_
             )
 
@@ -8046,11 +8044,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_user_auth_factors_response
 
-            return capo_cognito_identity_provider.types.get_user_auth_factors_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_user_auth_factors_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetUserAuthFactors",
@@ -8119,7 +8117,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_request
 
-            return capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -8128,11 +8126,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_response
 
-            return capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetUserPoolClientSessionConfiguration",
@@ -8188,7 +8186,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserPoolMfaConfig")
         )
         input_: capo_cognito_identity_provider.types.get_user_pool_mfa_config_request.GetUserPoolMfaConfigRequest = {
@@ -8245,7 +8243,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserPoolSessionConfiguration")
         )
         input_: capo_cognito_identity_provider.types.get_user_pool_session_configuration_request.GetUserPoolSessionConfigurationRequest = {
@@ -8304,11 +8302,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.global_sign_out_request
 
-            return capo_cognito_identity_provider.types.global_sign_out_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.global_sign_out_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GlobalSignOut", redact_input=_redact_input),
         )
@@ -8406,7 +8404,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.initiate_auth_request
 
-            return capo_cognito_identity_provider.types.initiate_auth_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.initiate_auth_request._redact_sensitive(
                 input_
             )
 
@@ -8415,11 +8413,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.initiate_auth_response
 
-            return capo_cognito_identity_provider.types.initiate_auth_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.initiate_auth_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InitiateAuth", redact_input=_redact_input, redact_output=_redact_output
@@ -8489,7 +8487,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitiatePointInTimeRecovery")
         )
         input_: capo_cognito_identity_provider.types.initiate_point_in_time_recovery_request.InitiatePointInTimeRecoveryRequest = {
@@ -8553,11 +8551,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_cimd_policies_response
 
-            return capo_cognito_identity_provider.types.list_cimd_policies_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_cimd_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCIMDPolicies", redact_output=_redact_output),
         )
@@ -8650,7 +8648,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClientMetadataURLs")
         )
         input_: capo_cognito_identity_provider.types.list_client_metadata_ur_ls_request.ListClientMetadataURLsRequest = {
@@ -8756,7 +8754,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_devices_request
 
-            return capo_cognito_identity_provider.types.list_devices_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_devices_request._redact_sensitive(
                 input_
             )
 
@@ -8765,11 +8763,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_devices_response
 
-            return capo_cognito_identity_provider.types.list_devices_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_devices_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDevices", redact_input=_redact_input, redact_output=_redact_output
@@ -8835,7 +8833,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_cognito_identity_provider.types.list_groups_request.ListGroupsRequest = {
@@ -8925,7 +8923,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityProviders")
         )
         input_: capo_cognito_identity_provider.types.list_identity_providers_request.ListIdentityProvidersRequest = {
@@ -9023,11 +9021,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_managed_login_branding_associations_response
 
-            return capo_cognito_identity_provider.types.list_managed_login_branding_associations_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_managed_login_branding_associations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListManagedLoginBrandingAssociations", redact_output=_redact_output
@@ -9094,7 +9092,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedLoginBrandings")
         )
         input_: capo_cognito_identity_provider.types.list_managed_login_brandings_request.ListManagedLoginBrandingsRequest = {
@@ -9158,7 +9156,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPointInTimeRecoveries")
         )
         input_: capo_cognito_identity_provider.types.list_point_in_time_recoveries_request.ListPointInTimeRecoveriesRequest = {
@@ -9221,7 +9219,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceServers")
         )
         input_: capo_cognito_identity_provider.types.list_resource_servers_request.ListResourceServersRequest = {
@@ -9304,7 +9302,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cognito_identity_provider.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -9363,7 +9361,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTerms")
         )
         input_: capo_cognito_identity_provider.types.list_terms_request.ListTermsRequest = {
@@ -9433,11 +9431,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_terms_associations_response
 
-            return capo_cognito_identity_provider.types.list_terms_associations_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_terms_associations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTermsAssociations", redact_output=_redact_output),
         )
@@ -9500,7 +9498,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserImportJobs")
         )
         input_: capo_cognito_identity_provider.types.list_user_import_jobs_request.ListUserImportJobsRequest = {
@@ -9571,11 +9569,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_user_pool_clients_response
 
-            return capo_cognito_identity_provider.types.list_user_pool_clients_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_user_pool_clients_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListUserPoolClients", redact_output=_redact_output),
         )
@@ -9675,7 +9673,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_user_pool_client_secrets_request
 
-            return capo_cognito_identity_provider.types.list_user_pool_client_secrets_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_user_pool_client_secrets_request._redact_sensitive(
                 input_
             )
 
@@ -9684,11 +9682,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_user_pool_client_secrets_response
 
-            return capo_cognito_identity_provider.types.list_user_pool_client_secrets_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_user_pool_client_secrets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUserPoolClientSecrets",
@@ -9757,7 +9755,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserPoolReplicas")
         )
         input_: capo_cognito_identity_provider.types.list_user_pool_replicas_request.ListUserPoolReplicasRequest = {
@@ -9812,7 +9810,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserPools")
         )
         input_: capo_cognito_identity_provider.types.list_user_pools_request.ListUserPoolsRequest = {
@@ -9916,11 +9914,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_users_response
 
-            return capo_cognito_identity_provider.types.list_users_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_users_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListUsers", redact_output=_redact_output),
         )
@@ -10035,7 +10033,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_user_sessions_request
 
-            return capo_cognito_identity_provider.types.list_user_sessions_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_user_sessions_request._redact_sensitive(
                 input_
             )
 
@@ -10044,11 +10042,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_user_sessions_response
 
-            return capo_cognito_identity_provider.types.list_user_sessions_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_user_sessions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUserSessions",
@@ -10121,11 +10119,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_users_in_group_response
 
-            return capo_cognito_identity_provider.types.list_users_in_group_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_users_in_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListUsersInGroup", redact_output=_redact_output),
         )
@@ -10227,11 +10225,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.list_web_authn_credentials_request
 
-            return capo_cognito_identity_provider.types.list_web_authn_credentials_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.list_web_authn_credentials_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListWebAuthnCredentials", redact_input=_redact_input),
         )
@@ -10320,11 +10318,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.resend_confirmation_code_request
 
-            return capo_cognito_identity_provider.types.resend_confirmation_code_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.resend_confirmation_code_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResendConfirmationCode", redact_input=_redact_input),
         )
@@ -10430,7 +10428,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.respond_to_auth_challenge_request
 
-            return capo_cognito_identity_provider.types.respond_to_auth_challenge_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.respond_to_auth_challenge_request._redact_sensitive(
                 input_
             )
 
@@ -10439,11 +10437,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.respond_to_auth_challenge_response
 
-            return capo_cognito_identity_provider.types.respond_to_auth_challenge_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.respond_to_auth_challenge_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RespondToAuthChallenge",
@@ -10529,11 +10527,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.revoke_token_request
 
-            return capo_cognito_identity_provider.types.revoke_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.revoke_token_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RevokeToken", redact_input=_redact_input),
         )
@@ -10611,11 +10609,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.revoke_user_session_request
 
-            return capo_cognito_identity_provider.types.revoke_user_session_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.revoke_user_session_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RevokeUserSession", redact_input=_redact_input),
         )
@@ -10672,7 +10670,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetLogDeliveryConfiguration")
         )
         input_: capo_cognito_identity_provider.types.set_log_delivery_configuration_request.SetLogDeliveryConfigurationRequest = {
@@ -10748,7 +10746,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_risk_configuration_request
 
-            return capo_cognito_identity_provider.types.set_risk_configuration_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_risk_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -10757,11 +10755,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_risk_configuration_response
 
-            return capo_cognito_identity_provider.types.set_risk_configuration_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_risk_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SetRiskConfiguration",
@@ -10844,7 +10842,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_ui_customization_request
 
-            return capo_cognito_identity_provider.types.set_ui_customization_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_ui_customization_request._redact_sensitive(
                 input_
             )
 
@@ -10853,11 +10851,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_ui_customization_response
 
-            return capo_cognito_identity_provider.types.set_ui_customization_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_ui_customization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SetUICustomization",
@@ -10943,11 +10941,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_user_mfa_preference_request
 
-            return capo_cognito_identity_provider.types.set_user_mfa_preference_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_user_mfa_preference_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetUserMFAPreference", redact_input=_redact_input),
         )
@@ -11024,7 +11022,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_request
 
-            return capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -11033,11 +11031,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_response
 
-            return capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SetUserPoolClientSessionConfiguration",
@@ -11119,7 +11117,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetUserPoolMfaConfig")
         )
         input_: capo_cognito_identity_provider.types.set_user_pool_mfa_config_request.SetUserPoolMfaConfigRequest = {
@@ -11194,7 +11192,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetUserPoolSessionConfiguration")
         )
         input_: capo_cognito_identity_provider.types.set_user_pool_session_configuration_request.SetUserPoolSessionConfigurationRequest = {
@@ -11257,11 +11255,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.set_user_settings_request
 
-            return capo_cognito_identity_provider.types.set_user_settings_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.set_user_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetUserSettings", redact_input=_redact_input),
         )
@@ -11361,7 +11359,7 @@ class AsyncCognitoIdentityProviderClient:
             import capo_cognito_identity_provider.types.sign_up_request
 
             return (
-                capo_cognito_identity_provider.types.sign_up_request.redact_sensitive(
+                capo_cognito_identity_provider.types.sign_up_request._redact_sensitive(
                     input_
                 )
             )
@@ -11372,12 +11370,12 @@ class AsyncCognitoIdentityProviderClient:
             import capo_cognito_identity_provider.types.sign_up_response
 
             return (
-                capo_cognito_identity_provider.types.sign_up_response.redact_sensitive(
+                capo_cognito_identity_provider.types.sign_up_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SignUp", redact_input=_redact_input, redact_output=_redact_output
@@ -11450,7 +11448,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPointInTimeRecovery")
         )
         input_: capo_cognito_identity_provider.types.start_point_in_time_recovery_request.StartPointInTimeRecoveryRequest = {
@@ -11505,7 +11503,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartUserImportJob")
         )
         input_: capo_cognito_identity_provider.types.start_user_import_job_request.StartUserImportJobRequest = {
@@ -11566,11 +11564,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.start_web_authn_registration_request
 
-            return capo_cognito_identity_provider.types.start_web_authn_registration_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.start_web_authn_registration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartWebAuthnRegistration", redact_input=_redact_input),
         )
@@ -11625,7 +11623,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopUserImportJob")
         )
         input_: capo_cognito_identity_provider.types.stop_user_import_job_request.StopUserImportJobRequest = {
@@ -11681,7 +11679,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cognito_identity_provider.types.tag_resource_request.TagResourceRequest = {
@@ -11735,7 +11733,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cognito_identity_provider.types.untag_resource_request.UntagResourceRequest = {
@@ -11802,11 +11800,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_auth_event_feedback_request
 
-            return capo_cognito_identity_provider.types.update_auth_event_feedback_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_auth_event_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAuthEventFeedback", redact_input=_redact_input),
         )
@@ -11884,7 +11882,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_cimd_policy_request
 
-            return capo_cognito_identity_provider.types.update_cimd_policy_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_cimd_policy_request._redact_sensitive(
                 input_
             )
 
@@ -11893,11 +11891,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_cimd_policy_response
 
-            return capo_cognito_identity_provider.types.update_cimd_policy_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_cimd_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCIMDPolicy",
@@ -11968,7 +11966,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClientMetadataURLState")
         )
         input_: capo_cognito_identity_provider.types.update_client_metadata_url_state_request.UpdateClientMetadataURLStateRequest = {
@@ -12038,11 +12036,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_device_status_request
 
-            return capo_cognito_identity_provider.types.update_device_status_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_device_status_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDeviceStatus", redact_input=_redact_input),
         )
@@ -12113,7 +12111,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_cognito_identity_provider.types.update_group_request.UpdateGroupRequest = {
@@ -12190,7 +12188,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdentityProvider")
         )
         input_: capo_cognito_identity_provider.types.update_identity_provider_request.UpdateIdentityProviderRequest = {
@@ -12273,7 +12271,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateManagedLoginBranding")
         )
         input_: capo_cognito_identity_provider.types.update_managed_login_branding_request.UpdateManagedLoginBrandingRequest = {}
@@ -12342,7 +12340,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProvisionedLimit")
         )
         input_: capo_cognito_identity_provider.types.update_provisioned_limit_request.UpdateProvisionedLimitRequest = {
@@ -12402,7 +12400,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceServer")
         )
         input_: capo_cognito_identity_provider.types.update_resource_server_request.UpdateResourceServerRequest = {
@@ -12479,7 +12477,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTerms")
         )
         input_: capo_cognito_identity_provider.types.update_terms_request.UpdateTermsRequest = {
@@ -12564,11 +12562,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_user_attributes_request
 
-            return capo_cognito_identity_provider.types.update_user_attributes_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_user_attributes_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateUserAttributes", redact_input=_redact_input),
         )
@@ -12727,7 +12725,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserPool")
         )
         input_: capo_cognito_identity_provider.types.update_user_pool_request.UpdateUserPoolRequest = {
@@ -12925,7 +12923,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_user_pool_client_request
 
-            return capo_cognito_identity_provider.types.update_user_pool_client_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_user_pool_client_request._redact_sensitive(
                 input_
             )
 
@@ -12934,11 +12932,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.update_user_pool_client_response
 
-            return capo_cognito_identity_provider.types.update_user_pool_client_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.update_user_pool_client_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateUserPoolClient",
@@ -13061,7 +13059,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserPoolDomain")
         )
         input_: capo_cognito_identity_provider.types.update_user_pool_domain_request.UpdateUserPoolDomainRequest = {
@@ -13129,7 +13127,7 @@ class AsyncCognitoIdentityProviderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserPoolReplica")
         )
         input_: capo_cognito_identity_provider.types.update_user_pool_replica_request.UpdateUserPoolReplicaRequest = {
@@ -13207,7 +13205,7 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.verify_software_token_request
 
-            return capo_cognito_identity_provider.types.verify_software_token_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.verify_software_token_request._redact_sensitive(
                 input_
             )
 
@@ -13216,11 +13214,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.verify_software_token_response
 
-            return capo_cognito_identity_provider.types.verify_software_token_response.redact_sensitive(
+            return capo_cognito_identity_provider.types.verify_software_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "VerifySoftwareToken",
@@ -13299,11 +13297,11 @@ class AsyncCognitoIdentityProviderClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity_provider.types.verify_user_attribute_request
 
-            return capo_cognito_identity_provider.types.verify_user_attribute_request.redact_sensitive(
+            return capo_cognito_identity_provider.types.verify_user_attribute_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("VerifyUserAttribute", redact_input=_redact_input),
         )

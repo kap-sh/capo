@@ -17,13 +17,13 @@ class UpdateReceiptRuleRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateReceiptRuleRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}RuleSetName", str(value["rule_set_name"])))
     import capo_ses.types.receipt_rule
 
-    capo_ses.types.receipt_rule.serialize_query(
+    capo_ses.types.receipt_rule._serialize_query(
         value["rule"], pairs, f"{key_prefix}Rule"
     )

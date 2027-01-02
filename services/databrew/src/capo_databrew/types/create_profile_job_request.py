@@ -60,7 +60,7 @@ class CreateProfileJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileJobRequest) -> dict:
+def _serialize_json(value: CreateProfileJobRequest) -> dict:
     out: dict = {}
     out["DatasetName"] = value["dataset_name"]
     if "encryption_key_arn" in value:
@@ -68,14 +68,14 @@ def serialize_json(value: CreateProfileJobRequest) -> dict:
     if "encryption_mode" in value:
         import capo_databrew.types.encryption_mode
 
-        out["EncryptionMode"] = capo_databrew.types.encryption_mode.serialize_json(
+        out["EncryptionMode"] = capo_databrew.types.encryption_mode._serialize_json(
             value["encryption_mode"]
         )
     out["Name"] = value["name"]
     if "log_subscription" in value:
         import capo_databrew.types.log_subscription
 
-        out["LogSubscription"] = capo_databrew.types.log_subscription.serialize_json(
+        out["LogSubscription"] = capo_databrew.types.log_subscription._serialize_json(
             value["log_subscription"]
         )
     if "max_capacity" in value:
@@ -84,20 +84,22 @@ def serialize_json(value: CreateProfileJobRequest) -> dict:
         out["MaxRetries"] = value["max_retries"]
     import capo_databrew.types.s3_location
 
-    out["OutputLocation"] = capo_databrew.types.s3_location.serialize_json(
+    out["OutputLocation"] = capo_databrew.types.s3_location._serialize_json(
         value["output_location"]
     )
     if "configuration" in value:
         import capo_databrew.types.profile_configuration
 
-        out["Configuration"] = capo_databrew.types.profile_configuration.serialize_json(
-            value["configuration"]
+        out["Configuration"] = (
+            capo_databrew.types.profile_configuration._serialize_json(
+                value["configuration"]
+            )
         )
     if "validation_configurations" in value:
         import capo_databrew.types.validation_configuration_list
 
         out["ValidationConfigurations"] = (
-            capo_databrew.types.validation_configuration_list.serialize_json(
+            capo_databrew.types.validation_configuration_list._serialize_json(
                 value["validation_configurations"]
             )
         )
@@ -105,13 +107,13 @@ def serialize_json(value: CreateProfileJobRequest) -> dict:
     if "tags" in value:
         import capo_databrew.types.tag_map
 
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_databrew.types.tag_map._serialize_json(value["tags"])
     if "timeout" in value:
         out["Timeout"] = value["timeout"]
     if "job_sample" in value:
         import capo_databrew.types.job_sample
 
-        out["JobSample"] = capo_databrew.types.job_sample.serialize_json(
+        out["JobSample"] = capo_databrew.types.job_sample._serialize_json(
             value["job_sample"]
         )
     return out

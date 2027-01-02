@@ -18,7 +18,7 @@ class DeleteNetworkInsightsAccessScopeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsAccessScopeResult:
+def _deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsAccessScopeResult:
     out: DeleteNetworkInsightsAccessScopeResult = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_id = el.find("networkInsightsAccessScopeId")
     if child_network_insights_access_scope_id is not None:

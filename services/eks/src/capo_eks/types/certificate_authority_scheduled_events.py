@@ -16,18 +16,18 @@ class CertificateAuthorityScheduledEvents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CertificateAuthorityScheduledEvents:
+def _deserialize_json(data: dict) -> CertificateAuthorityScheduledEvents:
     out: CertificateAuthorityScheduledEvents = {}  # type: ignore[typeddict-item]
     if data.get("firstAutoActivation") is not None:
         import capo_eks.types.timestamp
 
-        out["first_auto_activation"] = capo_eks.types.timestamp.deserialize_json(
+        out["first_auto_activation"] = capo_eks.types.timestamp._deserialize_json(
             data["firstAutoActivation"]
         )
     if data.get("finalAutoActivation") is not None:
         import capo_eks.types.timestamp
 
-        out["final_auto_activation"] = capo_eks.types.timestamp.deserialize_json(
+        out["final_auto_activation"] = capo_eks.types.timestamp._deserialize_json(
             data["finalAutoActivation"]
         )
     return out

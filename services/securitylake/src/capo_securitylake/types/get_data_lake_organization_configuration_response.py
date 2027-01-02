@@ -16,13 +16,13 @@ class GetDataLakeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataLakeOrganizationConfigurationResponse:
+def _deserialize_json(data: dict) -> GetDataLakeOrganizationConfigurationResponse:
     out: GetDataLakeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnableNewAccount") is not None:
         import capo_securitylake.types.data_lake_auto_enable_new_account_configuration_list
 
         out["auto_enable_new_account"] = (
-            capo_securitylake.types.data_lake_auto_enable_new_account_configuration_list.deserialize_json(
+            capo_securitylake.types.data_lake_auto_enable_new_account_configuration_list._deserialize_json(
                 data["autoEnableNewAccount"]
             )
         )

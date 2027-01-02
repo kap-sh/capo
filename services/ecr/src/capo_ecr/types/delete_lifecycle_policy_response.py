@@ -27,7 +27,7 @@ class DeleteLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteLifecyclePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteLifecyclePolicyResponse:
     out: DeleteLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteLifecyclePolicyResponse:
         import capo_ecr.types.evaluation_timestamp
 
         out["last_evaluated_at"] = (
-            capo_ecr.types.evaluation_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.evaluation_timestamp._deserialize_aws_json_1_1(
                 data["lastEvaluatedAt"]
             )
         )

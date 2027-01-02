@@ -10,5 +10,5 @@ VaultState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VaultState:
+def _deserialize_json(data: str) -> VaultState:
     return cast(VaultState, data)

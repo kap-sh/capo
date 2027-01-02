@@ -62,7 +62,7 @@ class AwsRdsDbPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbPendingModifiedValues) -> dict:
+def _serialize_json(value: AwsRdsDbPendingModifiedValues) -> dict:
     out: dict = {}
     if "db_instance_class" in value:
         out["DbInstanceClass"] = value["db_instance_class"]
@@ -94,7 +94,7 @@ def serialize_json(value: AwsRdsDbPendingModifiedValues) -> dict:
         import capo_securityhub.types.aws_rds_pending_cloud_watch_logs_exports
 
         out["PendingCloudWatchLogsExports"] = (
-            capo_securityhub.types.aws_rds_pending_cloud_watch_logs_exports.serialize_json(
+            capo_securityhub.types.aws_rds_pending_cloud_watch_logs_exports._serialize_json(
                 value["pending_cloud_watch_logs_exports"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_json(value: AwsRdsDbPendingModifiedValues) -> dict:
         import capo_securityhub.types.aws_rds_db_processor_features
 
         out["ProcessorFeatures"] = (
-            capo_securityhub.types.aws_rds_db_processor_features.serialize_json(
+            capo_securityhub.types.aws_rds_db_processor_features._serialize_json(
                 value["processor_features"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbPendingModifiedValues:
+def _deserialize_json(data: dict) -> AwsRdsDbPendingModifiedValues:
     out: AwsRdsDbPendingModifiedValues = {}  # type: ignore[typeddict-item]
     if data.get("DbInstanceClass") is not None:
         out["db_instance_class"] = data["DbInstanceClass"]
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> AwsRdsDbPendingModifiedValues:
         import capo_securityhub.types.aws_rds_pending_cloud_watch_logs_exports
 
         out["pending_cloud_watch_logs_exports"] = (
-            capo_securityhub.types.aws_rds_pending_cloud_watch_logs_exports.deserialize_json(
+            capo_securityhub.types.aws_rds_pending_cloud_watch_logs_exports._deserialize_json(
                 data["PendingCloudWatchLogsExports"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> AwsRdsDbPendingModifiedValues:
         import capo_securityhub.types.aws_rds_db_processor_features
 
         out["processor_features"] = (
-            capo_securityhub.types.aws_rds_db_processor_features.deserialize_json(
+            capo_securityhub.types.aws_rds_db_processor_features._deserialize_json(
                 data["ProcessorFeatures"]
             )
         )

@@ -17,7 +17,7 @@ class DeleteFaqRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFaqRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFaqRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]

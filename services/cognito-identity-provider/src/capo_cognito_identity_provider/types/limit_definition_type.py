@@ -17,32 +17,32 @@ class LimitDefinitionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LimitDefinitionType) -> dict:
+def _serialize_aws_json_1_1(value: LimitDefinitionType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.limit_class
 
     out["LimitClass"] = (
-        capo_cognito_identity_provider.types.limit_class.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.limit_class._serialize_aws_json_1_1(
             value["limit_class"]
         )
     )
     import capo_cognito_identity_provider.types.string_to_string_map_type
 
     out["Attributes"] = (
-        capo_cognito_identity_provider.types.string_to_string_map_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.string_to_string_map_type._serialize_aws_json_1_1(
             value["attributes"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LimitDefinitionType:
+def _deserialize_aws_json_1_1(data: dict) -> LimitDefinitionType:
     out: LimitDefinitionType = {}  # type: ignore[typeddict-item]
     if data.get("LimitClass") is not None:
         import capo_cognito_identity_provider.types.limit_class
 
         out["limit_class"] = (
-            capo_cognito_identity_provider.types.limit_class.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.limit_class._deserialize_aws_json_1_1(
                 data["LimitClass"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> LimitDefinitionType:
         import capo_cognito_identity_provider.types.string_to_string_map_type
 
         out["attributes"] = (
-            capo_cognito_identity_provider.types.string_to_string_map_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.string_to_string_map_type._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )

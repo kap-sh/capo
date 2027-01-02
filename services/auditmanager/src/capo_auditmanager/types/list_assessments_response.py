@@ -19,13 +19,13 @@ class ListAssessmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssessmentsResponse:
+def _deserialize_json(data: dict) -> ListAssessmentsResponse:
     out: ListAssessmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentMetadata") is not None:
         import capo_auditmanager.types.list_assessment_metadata
 
         out["assessment_metadata"] = (
-            capo_auditmanager.types.list_assessment_metadata.deserialize_json(
+            capo_auditmanager.types.list_assessment_metadata._deserialize_json(
                 data["assessmentMetadata"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAssessmentsResponse:
     return out
 
 
-def redact_sensitive(value: ListAssessmentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAssessmentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessment_metadata" in value:
         import capo_auditmanager.types.list_assessment_metadata
 
         out["assessment_metadata"] = (
-            capo_auditmanager.types.list_assessment_metadata.redact_sensitive(
+            capo_auditmanager.types.list_assessment_metadata._redact_sensitive(
                 value["assessment_metadata"]
             )
         )

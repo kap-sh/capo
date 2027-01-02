@@ -19,7 +19,7 @@ class CreateFleetLocationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFleetLocationsInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateFleetLocationsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: CreateFleetLocationsInput) -> dict:
         import capo_gamelift.types.location_configuration_list
 
         out["Locations"] = (
-            capo_gamelift.types.location_configuration_list.serialize_aws_json_1_1(
+            capo_gamelift.types.location_configuration_list._serialize_aws_json_1_1(
                 value["locations"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: CreateFleetLocationsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFleetLocationsInput) -> dict:
+def _serialize_cbor(value: CreateFleetLocationsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: CreateFleetLocationsInput) -> dict:
         import capo_gamelift.types.location_configuration_list
 
         out["Locations"] = (
-            capo_gamelift.types.location_configuration_list.serialize_cbor(
+            capo_gamelift.types.location_configuration_list._serialize_cbor(
                 value["locations"]
             )
         )

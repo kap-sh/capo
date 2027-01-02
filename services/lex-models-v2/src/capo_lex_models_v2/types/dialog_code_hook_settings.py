@@ -14,13 +14,13 @@ class DialogCodeHookSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogCodeHookSettings) -> dict:
+def _serialize_json(value: DialogCodeHookSettings) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> DialogCodeHookSettings:
+def _deserialize_json(data: dict) -> DialogCodeHookSettings:
     out: DialogCodeHookSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

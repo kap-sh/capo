@@ -14,12 +14,12 @@ class DisableDefaultKeyReplicationRegionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisableDefaultKeyReplicationRegionsInput) -> dict:
+def _serialize_aws_json_1_0(value: DisableDefaultKeyReplicationRegionsInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.regions
 
     out["ReplicationRegions"] = (
-        capo_payment_cryptography.types.regions.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.regions._serialize_aws_json_1_0(
             value["replication_regions"]
         )
     )

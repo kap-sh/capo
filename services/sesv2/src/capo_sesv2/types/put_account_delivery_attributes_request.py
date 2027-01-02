@@ -14,12 +14,12 @@ class PutAccountDeliveryAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountDeliveryAttributesRequest) -> dict:
+def _serialize_json(value: PutAccountDeliveryAttributesRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.account_shared_pool_delivery_mode
 
     out["SharedPoolDeliveryMode"] = (
-        capo_sesv2.types.account_shared_pool_delivery_mode.serialize_json(
+        capo_sesv2.types.account_shared_pool_delivery_mode._serialize_json(
             value["shared_pool_delivery_mode"]
         )
     )

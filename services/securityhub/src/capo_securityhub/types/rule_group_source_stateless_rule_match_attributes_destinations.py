@@ -16,7 +16,7 @@ class RuleGroupSourceStatelessRuleMatchAttributesDestinations(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: RuleGroupSourceStatelessRuleMatchAttributesDestinations,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> RuleGroupSourceStatelessRuleMatchAttributesDestinations:
     out: RuleGroupSourceStatelessRuleMatchAttributesDestinations = {}  # type: ignore[typeddict-item]

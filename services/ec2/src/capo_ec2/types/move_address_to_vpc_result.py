@@ -19,7 +19,7 @@ class MoveAddressToVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MoveAddressToVpcResult:
+def _deserialize_ec2_query(el: Element) -> MoveAddressToVpcResult:
     out: MoveAddressToVpcResult = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")
     if child_allocation_id is not None:
@@ -28,5 +28,5 @@ def deserialize_ec2_query(el: Element) -> MoveAddressToVpcResult:
     if child_status is not None:
         import capo_ec2.types.status
 
-        out["status"] = capo_ec2.types.status.deserialize_ec2_query(child_status)
+        out["status"] = capo_ec2.types.status._deserialize_ec2_query(child_status)
     return out

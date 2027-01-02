@@ -14,23 +14,23 @@ class CreateRoomMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRoomMembershipResponse:
+def _deserialize_json(data: dict) -> CreateRoomMembershipResponse:
     out: CreateRoomMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoomMembership") is not None:
         import capo_chime.types.room_membership
 
-        out["room_membership"] = capo_chime.types.room_membership.deserialize_json(
+        out["room_membership"] = capo_chime.types.room_membership._deserialize_json(
             data["RoomMembership"]
         )
     return out
 
 
-def redact_sensitive(value: CreateRoomMembershipResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRoomMembershipResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "room_membership" in value:
         import capo_chime.types.room_membership
 
-        out["room_membership"] = capo_chime.types.room_membership.redact_sensitive(
+        out["room_membership"] = capo_chime.types.room_membership._redact_sensitive(
             value["room_membership"]
         )
     return out

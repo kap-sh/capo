@@ -17,12 +17,12 @@ class ListChannelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListChannelsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListChannelsResponse:
     out: ListChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Channels") is not None:
         import capo_cloudtrail.types.channels
 
-        out["channels"] = capo_cloudtrail.types.channels.deserialize_aws_json_1_1(
+        out["channels"] = capo_cloudtrail.types.channels._deserialize_aws_json_1_1(
             data["Channels"]
         )
     if data.get("NextToken") is not None:

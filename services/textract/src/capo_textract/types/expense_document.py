@@ -27,7 +27,7 @@ class ExpenseDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpenseDocument:
+def _deserialize_aws_json_1_1(data: dict) -> ExpenseDocument:
     out: ExpenseDocument = {}  # type: ignore[typeddict-item]
     if data.get("ExpenseIndex") is not None:
         out["expense_index"] = data["ExpenseIndex"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseDocument:
         import capo_textract.types.expense_field_list
 
         out["summary_fields"] = (
-            capo_textract.types.expense_field_list.deserialize_aws_json_1_1(
+            capo_textract.types.expense_field_list._deserialize_aws_json_1_1(
                 data["SummaryFields"]
             )
         )
@@ -43,40 +43,42 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseDocument:
         import capo_textract.types.line_item_group_list
 
         out["line_item_groups"] = (
-            capo_textract.types.line_item_group_list.deserialize_aws_json_1_1(
+            capo_textract.types.line_item_group_list._deserialize_aws_json_1_1(
                 data["LineItemGroups"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_textract.types.block_list
 
-        out["blocks"] = capo_textract.types.block_list.deserialize_aws_json_1_1(
+        out["blocks"] = capo_textract.types.block_list._deserialize_aws_json_1_1(
             data["Blocks"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpenseDocument:
+def _deserialize_cbor(data: dict) -> ExpenseDocument:
     out: ExpenseDocument = {}  # type: ignore[typeddict-item]
     if data.get("ExpenseIndex") is not None:
         out["expense_index"] = data["ExpenseIndex"]
     if data.get("SummaryFields") is not None:
         import capo_textract.types.expense_field_list
 
-        out["summary_fields"] = capo_textract.types.expense_field_list.deserialize_cbor(
-            data["SummaryFields"]
+        out["summary_fields"] = (
+            capo_textract.types.expense_field_list._deserialize_cbor(
+                data["SummaryFields"]
+            )
         )
     if data.get("LineItemGroups") is not None:
         import capo_textract.types.line_item_group_list
 
         out["line_item_groups"] = (
-            capo_textract.types.line_item_group_list.deserialize_cbor(
+            capo_textract.types.line_item_group_list._deserialize_cbor(
                 data["LineItemGroups"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_textract.types.block_list
 
-        out["blocks"] = capo_textract.types.block_list.deserialize_cbor(data["Blocks"])
+        out["blocks"] = capo_textract.types.block_list._deserialize_cbor(data["Blocks"])
     return out

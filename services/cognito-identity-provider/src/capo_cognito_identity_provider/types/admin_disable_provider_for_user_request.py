@@ -17,13 +17,13 @@ class AdminDisableProviderForUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminDisableProviderForUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminDisableProviderForUserRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     import capo_cognito_identity_provider.types.provider_user_identifier_type
 
     out["User"] = (
-        capo_cognito_identity_provider.types.provider_user_identifier_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.provider_user_identifier_type._serialize_aws_json_1_1(
             value["user"]
         )
     )

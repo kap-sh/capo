@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_bucket_encryption_output.GetBucketEncryptionOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["server_side_encryption_configuration"] = (
-            capo_s3.types.server_side_encryption_configuration.deserialize_xml(
+            capo_s3.types.server_side_encryption_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -59,7 +59,7 @@ async def async_handle_response(
     out: capo_s3.types.get_bucket_encryption_output.GetBucketEncryptionOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["server_side_encryption_configuration"] = (
-            capo_s3.types.server_side_encryption_configuration.deserialize_xml(
+            capo_s3.types.server_side_encryption_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )

@@ -20,16 +20,16 @@ class CreateCatalogRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCatalogRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCatalogRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.catalog_input
 
-    out["CatalogInput"] = capo_glue.types.catalog_input.serialize_aws_json_1_1(
+    out["CatalogInput"] = capo_glue.types.catalog_input._serialize_aws_json_1_1(
         value["catalog_input"]
     )
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

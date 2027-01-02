@@ -11,7 +11,7 @@ GroupingIdentifiers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GroupingIdentifiers:
+def _deserialize_aws_json_1_1(data: list) -> GroupingIdentifiers:
     import capo_cloudwatch_logs.types.grouping_identifier
 
     out: GroupingIdentifiers = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> GroupingIdentifiers:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.grouping_identifier.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.grouping_identifier._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -19,16 +19,16 @@ class ExpressionVariable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressionVariable) -> dict:
+def _serialize_json(value: ExpressionVariable) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_iotsitewise.types.variable_value
 
-    out["value"] = capo_iotsitewise.types.variable_value.serialize_json(value["value"])
+    out["value"] = capo_iotsitewise.types.variable_value._serialize_json(value["value"])
     return out
 
 
-def deserialize_json(data: dict) -> ExpressionVariable:
+def _deserialize_json(data: dict) -> ExpressionVariable:
     out: ExpressionVariable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ExpressionVariable:
     if data.get("value") is not None:
         import capo_iotsitewise.types.variable_value
 
-        out["value"] = capo_iotsitewise.types.variable_value.deserialize_json(
+        out["value"] = capo_iotsitewise.types.variable_value._deserialize_json(
             data["value"]
         )
     else:

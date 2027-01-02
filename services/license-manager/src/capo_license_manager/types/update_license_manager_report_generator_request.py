@@ -33,7 +33,7 @@ class UpdateLicenseManagerReportGeneratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLicenseManagerReportGeneratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLicenseManagerReportGeneratorRequest) -> dict:
     out: dict = {}
     out["LicenseManagerReportGeneratorArn"] = value[
         "license_manager_report_generator_arn"
@@ -41,20 +41,20 @@ def serialize_aws_json_1_1(value: UpdateLicenseManagerReportGeneratorRequest) ->
     out["ReportGeneratorName"] = value["report_generator_name"]
     import capo_license_manager.types.report_type_list
 
-    out["Type"] = capo_license_manager.types.report_type_list.serialize_aws_json_1_1(
+    out["Type"] = capo_license_manager.types.report_type_list._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_license_manager.types.report_context
 
     out["ReportContext"] = (
-        capo_license_manager.types.report_context.serialize_aws_json_1_1(
+        capo_license_manager.types.report_context._serialize_aws_json_1_1(
             value["report_context"]
         )
     )
     import capo_license_manager.types.report_frequency
 
     out["ReportFrequency"] = (
-        capo_license_manager.types.report_frequency.serialize_aws_json_1_1(
+        capo_license_manager.types.report_frequency._serialize_aws_json_1_1(
             value["report_frequency"]
         )
     )

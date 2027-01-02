@@ -22,13 +22,13 @@ class ListSecurityRequirementPacksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityRequirementPacksInput) -> dict:
+def _serialize_json(value: ListSecurityRequirementPacksInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_securityagent.types.list_security_requirement_pack_filter
 
         out["filter"] = (
-            capo_securityagent.types.list_security_requirement_pack_filter.serialize_json(
+            capo_securityagent.types.list_security_requirement_pack_filter._serialize_json(
                 value["filter"]
             )
         )

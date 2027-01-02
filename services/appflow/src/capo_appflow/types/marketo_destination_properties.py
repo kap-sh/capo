@@ -18,21 +18,21 @@ class MarketoDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarketoDestinationProperties) -> dict:
+def _serialize_json(value: MarketoDestinationProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     if "error_handling_config" in value:
         import capo_appflow.types.error_handling_config
 
         out["errorHandlingConfig"] = (
-            capo_appflow.types.error_handling_config.serialize_json(
+            capo_appflow.types.error_handling_config._serialize_json(
                 value["error_handling_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MarketoDestinationProperties:
+def _deserialize_json(data: dict) -> MarketoDestinationProperties:
     out: MarketoDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MarketoDestinationProperties:
         import capo_appflow.types.error_handling_config
 
         out["error_handling_config"] = (
-            capo_appflow.types.error_handling_config.deserialize_json(
+            capo_appflow.types.error_handling_config._deserialize_json(
                 data["errorHandlingConfig"]
             )
         )

@@ -28,7 +28,7 @@ class PutAssetPropertyValueEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAssetPropertyValueEntry) -> dict:
+def _serialize_json(value: PutAssetPropertyValueEntry) -> dict:
     out: dict = {}
     if "entry_id" in value:
         out["entryId"] = value["entry_id"]
@@ -40,13 +40,13 @@ def serialize_json(value: PutAssetPropertyValueEntry) -> dict:
         out["propertyAlias"] = value["property_alias"]
     import capo_iot.types.asset_property_value_list
 
-    out["propertyValues"] = capo_iot.types.asset_property_value_list.serialize_json(
+    out["propertyValues"] = capo_iot.types.asset_property_value_list._serialize_json(
         value["property_values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PutAssetPropertyValueEntry:
+def _deserialize_json(data: dict) -> PutAssetPropertyValueEntry:
     out: PutAssetPropertyValueEntry = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:
         out["entry_id"] = data["entryId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> PutAssetPropertyValueEntry:
         import capo_iot.types.asset_property_value_list
 
         out["property_values"] = (
-            capo_iot.types.asset_property_value_list.deserialize_json(
+            capo_iot.types.asset_property_value_list._deserialize_json(
                 data["propertyValues"]
             )
         )

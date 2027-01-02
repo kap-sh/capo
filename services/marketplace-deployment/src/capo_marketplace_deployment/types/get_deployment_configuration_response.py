@@ -14,13 +14,13 @@ class GetDeploymentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentConfigurationResponse:
+def _deserialize_json(data: dict) -> GetDeploymentConfigurationResponse:
     out: GetDeploymentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_marketplace_deployment.types.deployment_configuration_detail
 
         out["configuration"] = (
-            capo_marketplace_deployment.types.deployment_configuration_detail.deserialize_json(
+            capo_marketplace_deployment.types.deployment_configuration_detail._deserialize_json(
                 data["configuration"]
             )
         )

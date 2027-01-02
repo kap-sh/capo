@@ -53,27 +53,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -86,7 +86,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_anycast_ip_list_result.CreateAnycastIpListResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["anycast_ip_list"] = capo_cloudfront.types.anycast_ip_list.deserialize_xml(
+        out["anycast_ip_list"] = capo_cloudfront.types.anycast_ip_list._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -100,7 +100,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_anycast_ip_list_result.CreateAnycastIpListResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["anycast_ip_list"] = capo_cloudfront.types.anycast_ip_list.deserialize_xml(
+        out["anycast_ip_list"] = capo_cloudfront.types.anycast_ip_list._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -161,13 +161,13 @@ def build_request(
     if "ip_count" in input_:
         SubElement(root, "IpCount").text = str(input_["ip_count"])
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     if "ip_address_type" in input_:
-        capo_cloudfront.types.ip_address_type.serialize_xml(
+        capo_cloudfront.types.ip_address_type._serialize_xml(
             input_["ip_address_type"], root, "IpAddressType"
         )
     if "ipam_cidr_configs" in input_:
-        capo_cloudfront.types.ipam_cidr_config_list.serialize_xml(
+        capo_cloudfront.types.ipam_cidr_config_list._serialize_xml(
             input_["ipam_cidr_configs"], root, "IpamCidrConfigs"
         )
     body: bytes | None = tostring(root)

@@ -19,7 +19,7 @@ class ListPolicyTemplatesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListPolicyTemplatesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListPolicyTemplatesOutput:
     out: ListPolicyTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListPolicyTemplatesOutput:
         import capo_verifiedpermissions.types.policy_templates_list
 
         out["policy_templates"] = (
-            capo_verifiedpermissions.types.policy_templates_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_templates_list._deserialize_aws_json_1_0(
                 data["policyTemplates"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListPolicyTemplatesOutput:
     return out
 
 
-def redact_sensitive(value: ListPolicyTemplatesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListPolicyTemplatesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_templates" in value:
         import capo_verifiedpermissions.types.policy_templates_list
 
         out["policy_templates"] = (
-            capo_verifiedpermissions.types.policy_templates_list.redact_sensitive(
+            capo_verifiedpermissions.types.policy_templates_list._redact_sensitive(
                 value["policy_templates"]
             )
         )

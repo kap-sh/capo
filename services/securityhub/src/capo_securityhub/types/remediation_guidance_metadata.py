@@ -41,7 +41,7 @@ class RemediationGuidanceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationGuidanceMetadata:
+def _deserialize_json(data: dict) -> RemediationGuidanceMetadata:
     out: RemediationGuidanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RemediationGuidanceMetadata:
         import capo_securityhub.types.remediation_string_list
 
         out["trait_titles"] = (
-            capo_securityhub.types.remediation_string_list.deserialize_json(
+            capo_securityhub.types.remediation_string_list._deserialize_json(
                 data["TraitTitles"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> RemediationGuidanceMetadata:
     if data.get("GeneratedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["generated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["generated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["GeneratedAt"]
         )
     if data.get("VerificationStatus") is not None:

@@ -19,13 +19,13 @@ class ListAggregatorsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAggregatorsV2Response:
+def _deserialize_json(data: dict) -> ListAggregatorsV2Response:
     out: ListAggregatorsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AggregatorsV2") is not None:
         import capo_securityhub.types.aggregator_v2_list
 
         out["aggregators_v2"] = (
-            capo_securityhub.types.aggregator_v2_list.deserialize_json(
+            capo_securityhub.types.aggregator_v2_list._deserialize_json(
                 data["AggregatorsV2"]
             )
         )

@@ -277,7 +277,7 @@ class AsyncGroundStationClient:
         self.mission_profile = AsyncMissionProfile(self)
         self.satellite = AsyncSatellite(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -349,7 +349,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentTaskResponseUrl")
         )
         input_: capo_groundstation.types.get_agent_task_response_url_request.GetAgentTaskResponseUrlRequest = {
@@ -400,7 +400,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMinuteUsage")
         )
         input_: capo_groundstation.types.get_minute_usage_request.GetMinuteUsageRequest = {
@@ -449,7 +449,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_groundstation.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -499,7 +499,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_groundstation.types.tag_resource_request.TagResourceRequest = {
@@ -550,7 +550,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_groundstation.types.untag_resource_request.UntagResourceRequest = {
@@ -603,7 +603,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterAgent")
         )
         input_: capo_groundstation.types.register_agent_request.RegisterAgentRequest = {
@@ -654,7 +654,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentConfiguration")
         )
         input_: capo_groundstation.types.get_agent_configuration_request.GetAgentConfigurationRequest = {
@@ -708,7 +708,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgentStatus")
         )
         input_: capo_groundstation.types.update_agent_status_request.UpdateAgentStatusRequest = {
@@ -764,7 +764,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfig")
         )
         input_: capo_groundstation.types.create_config_request.CreateConfigRequest = {
@@ -817,7 +817,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfig")
         )
         input_: capo_groundstation.types.get_config_request.GetConfigRequest = {
@@ -872,7 +872,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfig")
         )
         input_: capo_groundstation.types.update_config_request.UpdateConfigRequest = {
@@ -925,7 +925,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfig")
         )
         input_: capo_groundstation.types.delete_config_request.DeleteConfigRequest = {
@@ -980,7 +980,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigs")
         )
         input_: capo_groundstation.types.list_configs_request.ListConfigsRequest = {}
@@ -1073,7 +1073,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReserveContact")
         )
         input_: capo_groundstation.types.reserve_contact_request.ReserveContactRequest = {
@@ -1130,7 +1130,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContact")
         )
         input_: capo_groundstation.types.describe_contact_request.DescribeContactRequest = {
@@ -1246,7 +1246,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContact")
         )
         input_: capo_groundstation.types.update_contact_request.UpdateContactRequest = {
@@ -1301,7 +1301,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelContact")
         )
         input_: capo_groundstation.types.cancel_contact_request.CancelContactRequest = {
@@ -1377,7 +1377,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContacts")
         )
         input_: capo_groundstation.types.list_contacts_request.ListContactsRequest = {
@@ -1489,7 +1489,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContactVersion")
         )
         input_: capo_groundstation.types.describe_contact_version_request.DescribeContactVersionRequest = {
@@ -1604,7 +1604,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactVersions")
         )
         input_: capo_groundstation.types.list_contact_versions_request.ListContactVersionsRequest = {
@@ -1694,7 +1694,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataflowEndpointGroup")
         )
         input_: capo_groundstation.types.create_dataflow_endpoint_group_request.CreateDataflowEndpointGroupRequest = {
@@ -1752,7 +1752,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataflowEndpointGroup")
         )
         input_: capo_groundstation.types.get_dataflow_endpoint_group_request.GetDataflowEndpointGroupRequest = {
@@ -1800,7 +1800,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataflowEndpointGroup")
         )
         input_: capo_groundstation.types.delete_dataflow_endpoint_group_request.DeleteDataflowEndpointGroupRequest = {
@@ -1854,7 +1854,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataflowEndpointGroups")
         )
         input_: capo_groundstation.types.list_dataflow_endpoint_groups_request.ListDataflowEndpointGroupsRequest = {}
@@ -1941,7 +1941,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataflowEndpointGroupV2")
         )
         input_: capo_groundstation.types.create_dataflow_endpoint_group_v2_request.CreateDataflowEndpointGroupV2Request = {
@@ -2017,7 +2017,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEphemeris")
         )
         input_: capo_groundstation.types.create_ephemeris_request.CreateEphemerisRequest = {
@@ -2081,7 +2081,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEphemeris")
         )
         input_: capo_groundstation.types.describe_ephemeris_request.DescribeEphemerisRequest = {
@@ -2137,7 +2137,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEphemeris")
         )
         input_: capo_groundstation.types.update_ephemeris_request.UpdateEphemerisRequest = {
@@ -2191,7 +2191,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEphemeris")
         )
         input_: capo_groundstation.types.delete_ephemeris_request.DeleteEphemerisRequest = {
@@ -2259,7 +2259,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEphemerides")
         )
         input_: capo_groundstation.types.list_ephemerides_request.ListEphemeridesRequest = {
@@ -2366,7 +2366,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroundStations")
         )
         input_: capo_groundstation.types.list_ground_stations_request.ListGroundStationsRequest = {}
@@ -2455,7 +2455,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAntennas")
         )
         input_: capo_groundstation.types.list_antennas_request.ListAntennasRequest = {
@@ -2550,7 +2550,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroundStationReservations")
         )
         input_: capo_groundstation.types.list_ground_station_reservations_request.ListGroundStationReservationsRequest = {
@@ -2668,7 +2668,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMissionProfile")
         )
         input_: capo_groundstation.types.create_mission_profile_request.CreateMissionProfileRequest = {
@@ -2735,7 +2735,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMissionProfile")
         )
         input_: capo_groundstation.types.get_mission_profile_request.GetMissionProfileRequest = {
@@ -2815,7 +2815,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMissionProfile")
         )
         input_: capo_groundstation.types.update_mission_profile_request.UpdateMissionProfileRequest = {
@@ -2889,7 +2889,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMissionProfile")
         )
         input_: capo_groundstation.types.delete_mission_profile_request.DeleteMissionProfileRequest = {
@@ -2943,7 +2943,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMissionProfiles")
         )
         input_: capo_groundstation.types.list_mission_profiles_request.ListMissionProfilesRequest = {}
@@ -3019,7 +3019,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSatellite")
         )
         input_: capo_groundstation.types.get_satellite_request.GetSatelliteRequest = {
@@ -3073,7 +3073,7 @@ class AsyncGroundStationClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSatellites")
         )
         input_: capo_groundstation.types.list_satellites_request.ListSatellitesRequest = {}

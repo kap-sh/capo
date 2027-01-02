@@ -20,7 +20,7 @@ class PipelineLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineLoggingConfiguration) -> dict:
+def _serialize_json(value: PipelineLoggingConfiguration) -> dict:
     out: dict = {}
     if "image_log_group_name" in value:
         out["imageLogGroupName"] = value["image_log_group_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: PipelineLoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipelineLoggingConfiguration:
+def _deserialize_json(data: dict) -> PipelineLoggingConfiguration:
     out: PipelineLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageLogGroupName") is not None:
         out["image_log_group_name"] = data["imageLogGroupName"]

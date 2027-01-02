@@ -11,9 +11,9 @@ DeviceTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceTypes) -> list:
+def _serialize_json(value: DeviceTypes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DeviceTypes:
+def _deserialize_json(data: list) -> DeviceTypes:
     return [item for item in data if item is not None]

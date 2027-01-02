@@ -17,12 +17,12 @@ class ListCampaignsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCampaignsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCampaignsResponse:
     out: ListCampaignsResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaigns") is not None:
         import capo_personalize.types.campaigns
 
-        out["campaigns"] = capo_personalize.types.campaigns.deserialize_aws_json_1_1(
+        out["campaigns"] = capo_personalize.types.campaigns._deserialize_aws_json_1_1(
             data["campaigns"]
         )
     if data.get("nextToken") is not None:

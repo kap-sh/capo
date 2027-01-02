@@ -19,20 +19,20 @@ class BotAliasHistoryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotAliasHistoryEvent:
+def _deserialize_json(data: dict) -> BotAliasHistoryEvent:
     out: BotAliasHistoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("botVersion") is not None:
         out["bot_version"] = data["botVersion"]
     if data.get("startDate") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["start_date"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["start_date"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["startDate"]
         )
     if data.get("endDate") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["end_date"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["end_date"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["endDate"]
         )
     return out

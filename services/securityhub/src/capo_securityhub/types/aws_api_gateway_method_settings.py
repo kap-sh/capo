@@ -43,7 +43,7 @@ class AwsApiGatewayMethodSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayMethodSettings) -> dict:
+def _serialize_json(value: AwsApiGatewayMethodSettings) -> dict:
     out: dict = {}
     if "metrics_enabled" in value:
         out["MetricsEnabled"] = value["metrics_enabled"]
@@ -84,7 +84,7 @@ def serialize_json(value: AwsApiGatewayMethodSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayMethodSettings:
+def _deserialize_json(data: dict) -> AwsApiGatewayMethodSettings:
     out: AwsApiGatewayMethodSettings = {}  # type: ignore[typeddict-item]
     if data.get("MetricsEnabled") is not None:
         out["metrics_enabled"] = data["MetricsEnabled"]

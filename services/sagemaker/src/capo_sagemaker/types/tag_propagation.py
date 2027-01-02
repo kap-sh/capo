@@ -9,9 +9,9 @@ TagPropagation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagPropagation) -> str:
+def _serialize_aws_json_1_1(value: TagPropagation) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TagPropagation:
+def _deserialize_aws_json_1_1(data: str) -> TagPropagation:
     return cast(TagPropagation, data)

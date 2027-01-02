@@ -20,6 +20,6 @@ class GetDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSourceRequest) -> dict:
+def _serialize_json(value: GetDataSourceRequest) -> dict:
     out: dict = {}
     return out

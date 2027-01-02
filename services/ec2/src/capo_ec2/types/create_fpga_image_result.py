@@ -18,7 +18,7 @@ class CreateFpgaImageResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateFpgaImageResult:
+def _deserialize_ec2_query(el: Element) -> CreateFpgaImageResult:
     out: CreateFpgaImageResult = {}  # type: ignore[typeddict-item]
     child_fpga_image_id = el.find("fpgaImageId")
     if child_fpga_image_id is not None:

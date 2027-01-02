@@ -7,5 +7,5 @@ PassphraseBlob: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PassphraseBlob) -> str:
+def _serialize_aws_json_1_1(value: PassphraseBlob) -> str:
     return base64.b64encode(value).decode("ascii")

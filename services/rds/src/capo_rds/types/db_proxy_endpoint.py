@@ -48,7 +48,7 @@ class DBProxyEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBProxyEndpoint:
+def _deserialize_query(el: Element) -> DBProxyEndpoint:
     out: DBProxyEndpoint = {}  # type: ignore[typeddict-item]
     child_db_proxy_endpoint_name = el.find("DBProxyEndpointName")
     if child_db_proxy_endpoint_name is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> DBProxyEndpoint:
     if child_status is not None:
         import capo_rds.types.db_proxy_endpoint_status
 
-        out["status"] = capo_rds.types.db_proxy_endpoint_status.deserialize_query(
+        out["status"] = capo_rds.types.db_proxy_endpoint_status._deserialize_query(
             child_status
         )
     child_vpc_id = el.find("VpcId")
@@ -73,14 +73,14 @@ def deserialize_query(el: Element) -> DBProxyEndpoint:
     if child_vpc_security_group_ids is not None:
         import capo_rds.types.string_list
 
-        out["vpc_security_group_ids"] = capo_rds.types.string_list.deserialize_query(
+        out["vpc_security_group_ids"] = capo_rds.types.string_list._deserialize_query(
             child_vpc_security_group_ids
         )
     child_vpc_subnet_ids = el.find("VpcSubnetIds")
     if child_vpc_subnet_ids is not None:
         import capo_rds.types.string_list
 
-        out["vpc_subnet_ids"] = capo_rds.types.string_list.deserialize_query(
+        out["vpc_subnet_ids"] = capo_rds.types.string_list._deserialize_query(
             child_vpc_subnet_ids
         )
     child_endpoint = el.find("Endpoint")
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> DBProxyEndpoint:
     if child_created_date is not None:
         import capo_rds.types.t_stamp
 
-        out["created_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["created_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_created_date
         )
     child_target_role = el.find("TargetRole")
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> DBProxyEndpoint:
         import capo_rds.types.db_proxy_endpoint_target_role
 
         out["target_role"] = (
-            capo_rds.types.db_proxy_endpoint_target_role.deserialize_query(
+            capo_rds.types.db_proxy_endpoint_target_role._deserialize_query(
                 child_target_role
             )
         )
@@ -110,7 +110,7 @@ def deserialize_query(el: Element) -> DBProxyEndpoint:
         import capo_rds.types.endpoint_network_type
 
         out["endpoint_network_type"] = (
-            capo_rds.types.endpoint_network_type.deserialize_query(
+            capo_rds.types.endpoint_network_type._deserialize_query(
                 child_endpoint_network_type
             )
         )

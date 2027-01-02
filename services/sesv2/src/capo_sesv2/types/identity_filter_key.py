@@ -11,5 +11,5 @@ IdentityFilterKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityFilterKey) -> str:
+def _serialize_json(value: IdentityFilterKey) -> str:
     return value

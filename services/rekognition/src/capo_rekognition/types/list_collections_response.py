@@ -24,13 +24,13 @@ class ListCollectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCollectionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCollectionsResponse:
     out: ListCollectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectionIds") is not None:
         import capo_rekognition.types.collection_id_list
 
         out["collection_ids"] = (
-            capo_rekognition.types.collection_id_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.collection_id_list._deserialize_aws_json_1_1(
                 data["CollectionIds"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCollectionsResponse:
         import capo_rekognition.types.face_model_version_list
 
         out["face_model_versions"] = (
-            capo_rekognition.types.face_model_version_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_model_version_list._deserialize_aws_json_1_1(
                 data["FaceModelVersions"]
             )
         )

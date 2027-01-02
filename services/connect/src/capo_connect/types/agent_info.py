@@ -62,7 +62,7 @@ class AgentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentInfo:
+def _deserialize_json(data: dict) -> AgentInfo:
     out: AgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -70,21 +70,21 @@ def deserialize_json(data: dict) -> AgentInfo:
         import capo_connect.types.timestamp
 
         out["accepted_by_agent_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["AcceptedByAgentTimestamp"]
             )
         )
     if data.get("PreviewEndTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["preview_end_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["preview_end_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["PreviewEndTimestamp"]
         )
     if data.get("ConnectedToAgentTimestamp") is not None:
         import capo_connect.types.timestamp
 
         out["connected_to_agent_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["ConnectedToAgentTimestamp"]
             )
         )
@@ -93,20 +93,20 @@ def deserialize_json(data: dict) -> AgentInfo:
     if data.get("HierarchyGroups") is not None:
         import capo_connect.types.hierarchy_groups
 
-        out["hierarchy_groups"] = capo_connect.types.hierarchy_groups.deserialize_json(
+        out["hierarchy_groups"] = capo_connect.types.hierarchy_groups._deserialize_json(
             data["HierarchyGroups"]
         )
     if data.get("DeviceInfo") is not None:
         import capo_connect.types.device_info
 
-        out["device_info"] = capo_connect.types.device_info.deserialize_json(
+        out["device_info"] = capo_connect.types.device_info._deserialize_json(
             data["DeviceInfo"]
         )
     if data.get("Capabilities") is not None:
         import capo_connect.types.participant_capabilities
 
         out["capabilities"] = (
-            capo_connect.types.participant_capabilities.deserialize_json(
+            capo_connect.types.participant_capabilities._deserialize_json(
                 data["Capabilities"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AgentInfo:
         import capo_connect.types.timestamp
 
         out["after_contact_work_start_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["AfterContactWorkStartTimestamp"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> AgentInfo:
         import capo_connect.types.timestamp
 
         out["after_contact_work_end_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["AfterContactWorkEndTimestamp"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> AgentInfo:
         import capo_connect.types.state_transitions
 
         out["state_transitions"] = (
-            capo_connect.types.state_transitions.deserialize_json(
+            capo_connect.types.state_transitions._deserialize_json(
                 data["StateTransitions"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> AgentInfo:
         import capo_connect.types.voice_enhancement_mode
 
         out["voice_enhancement_mode"] = (
-            capo_connect.types.voice_enhancement_mode.deserialize_json(
+            capo_connect.types.voice_enhancement_mode._deserialize_json(
                 data["VoiceEnhancementMode"]
             )
         )

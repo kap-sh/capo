@@ -17,7 +17,7 @@ class UpdateResourceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceProfileRequest) -> dict:
+def _serialize_json(value: UpdateResourceProfileRequest) -> dict:
     out: dict = {}
     if "sensitivity_score_override" in value:
         out["sensitivityScoreOverride"] = value["sensitivity_score_override"]

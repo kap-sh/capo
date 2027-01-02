@@ -14,12 +14,12 @@ class BackupPolicyDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupPolicyDescription:
+def _deserialize_json(data: dict) -> BackupPolicyDescription:
     out: BackupPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("BackupPolicy") is not None:
         import capo_efs.types.backup_policy
 
-        out["backup_policy"] = capo_efs.types.backup_policy.deserialize_json(
+        out["backup_policy"] = capo_efs.types.backup_policy._deserialize_json(
             data["BackupPolicy"]
         )
     return out

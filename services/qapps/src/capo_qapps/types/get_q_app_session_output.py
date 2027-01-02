@@ -31,7 +31,7 @@ class GetQAppSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQAppSessionOutput:
+def _deserialize_json(data: dict) -> GetQAppSessionOutput:
     out: GetQAppSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetQAppSessionOutput:
     if data.get("status") is not None:
         import capo_qapps.types.execution_status
 
-        out["status"] = capo_qapps.types.execution_status.deserialize_json(
+        out["status"] = capo_qapps.types.execution_status._deserialize_json(
             data["status"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetQAppSessionOutput:
     if data.get("cardStatus") is not None:
         import capo_qapps.types.card_status_map
 
-        out["card_status"] = capo_qapps.types.card_status_map.deserialize_json(
+        out["card_status"] = capo_qapps.types.card_status_map._deserialize_json(
             data["cardStatus"]
         )
     else:

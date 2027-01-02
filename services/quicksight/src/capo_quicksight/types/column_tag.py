@@ -21,13 +21,13 @@ class ColumnTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnTag) -> dict:
+def _serialize_json(value: ColumnTag) -> dict:
     out: dict = {}
     if "column_geographic_role" in value:
         import capo_quicksight.types.geo_spatial_data_role
 
         out["ColumnGeographicRole"] = (
-            capo_quicksight.types.geo_spatial_data_role.serialize_json(
+            capo_quicksight.types.geo_spatial_data_role._serialize_json(
                 value["column_geographic_role"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ColumnTag) -> dict:
         import capo_quicksight.types.column_description
 
         out["ColumnDescription"] = (
-            capo_quicksight.types.column_description.serialize_json(
+            capo_quicksight.types.column_description._serialize_json(
                 value["column_description"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnTag:
+def _deserialize_json(data: dict) -> ColumnTag:
     out: ColumnTag = {}  # type: ignore[typeddict-item]
     if data.get("ColumnGeographicRole") is not None:
         import capo_quicksight.types.geo_spatial_data_role
 
         out["column_geographic_role"] = (
-            capo_quicksight.types.geo_spatial_data_role.deserialize_json(
+            capo_quicksight.types.geo_spatial_data_role._deserialize_json(
                 data["ColumnGeographicRole"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ColumnTag:
         import capo_quicksight.types.column_description
 
         out["column_description"] = (
-            capo_quicksight.types.column_description.deserialize_json(
+            capo_quicksight.types.column_description._deserialize_json(
                 data["ColumnDescription"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ColumnTag) -> dict[str, Any]:
+def _redact_sensitive(value: ColumnTag) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "column_description" in value:
         import capo_quicksight.types.column_description
 
         out["column_description"] = (
-            capo_quicksight.types.column_description.redact_sensitive(
+            capo_quicksight.types.column_description._redact_sensitive(
                 value["column_description"]
             )
         )

@@ -11,7 +11,7 @@ AccessControlAllowOriginsList: TypeAlias = list["capo_cloudfront.types.string.st
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: AccessControlAllowOriginsList, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -19,14 +19,14 @@ def serialize_xml(
         SubElement(el, "Origin").text = str(item)
 
 
-def deserialize_xml(el: Element) -> AccessControlAllowOriginsList:
+def _deserialize_xml(el: Element) -> AccessControlAllowOriginsList:
     out: AccessControlAllowOriginsList = []
     for child in el.findall("Origin"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: AccessControlAllowOriginsList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
@@ -34,7 +34,7 @@ def serialize_xml_flat(
         SubElement(parent, tag).text = str(item)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AccessControlAllowOriginsList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AccessControlAllowOriginsList:
     out: AccessControlAllowOriginsList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

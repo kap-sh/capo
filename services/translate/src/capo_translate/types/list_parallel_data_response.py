@@ -19,13 +19,13 @@ class ListParallelDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListParallelDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListParallelDataResponse:
     out: ListParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataPropertiesList") is not None:
         import capo_translate.types.parallel_data_properties_list
 
         out["parallel_data_properties_list"] = (
-            capo_translate.types.parallel_data_properties_list.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_properties_list._deserialize_aws_json_1_1(
                 data["ParallelDataPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListParallelDataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListParallelDataResponse:
+def _deserialize_cbor(data: dict) -> ListParallelDataResponse:
     out: ListParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataPropertiesList") is not None:
         import capo_translate.types.parallel_data_properties_list
 
         out["parallel_data_properties_list"] = (
-            capo_translate.types.parallel_data_properties_list.deserialize_cbor(
+            capo_translate.types.parallel_data_properties_list._deserialize_cbor(
                 data["ParallelDataPropertiesList"]
             )
         )

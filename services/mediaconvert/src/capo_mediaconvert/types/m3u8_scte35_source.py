@@ -11,9 +11,9 @@ M3u8Scte35Source: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8Scte35Source) -> str:
+def _serialize_json(value: M3u8Scte35Source) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M3u8Scte35Source:
+def _deserialize_json(data: str) -> M3u8Scte35Source:
     return cast(M3u8Scte35Source, data)

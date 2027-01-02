@@ -47,7 +47,7 @@ ObjectEncryptionFilter: TypeAlias = (
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectEncryptionFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectEncryptionFilter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "$unknown" in value:
         raise SerializationError(
@@ -56,60 +56,60 @@ def serialize_xml(value: ObjectEncryptionFilter, parent: Element, tag: str) -> N
     elif "SSES3" in value:
         import capo_s3_control.types.sses3_filter
 
-        capo_s3_control.types.sses3_filter.serialize_xml(value["SSES3"], el, "SSE-S3")
+        capo_s3_control.types.sses3_filter._serialize_xml(value["SSES3"], el, "SSE-S3")
     elif "SSEKMS" in value:
         import capo_s3_control.types.ssekms_filter
 
-        capo_s3_control.types.ssekms_filter.serialize_xml(
+        capo_s3_control.types.ssekms_filter._serialize_xml(
             value["SSEKMS"], el, "SSE-KMS"
         )
     elif "DSSEKMS" in value:
         import capo_s3_control.types.dssekms_filter
 
-        capo_s3_control.types.dssekms_filter.serialize_xml(
+        capo_s3_control.types.dssekms_filter._serialize_xml(
             value["DSSEKMS"], el, "DSSE-KMS"
         )
     elif "SSEC" in value:
         import capo_s3_control.types.ssec_filter
 
-        capo_s3_control.types.ssec_filter.serialize_xml(value["SSEC"], el, "SSE-C")
+        capo_s3_control.types.ssec_filter._serialize_xml(value["SSEC"], el, "SSE-C")
     elif "NOTSSE" in value:
         import capo_s3_control.types.not_sse_filter
 
-        capo_s3_control.types.not_sse_filter.serialize_xml(
+        capo_s3_control.types.not_sse_filter._serialize_xml(
             value["NOTSSE"], el, "NOT-SSE"
         )
     else:
         raise SerializationError("ObjectEncryptionFilter: no variant present")
 
 
-def deserialize_xml(el: Element) -> ObjectEncryptionFilter:
+def _deserialize_xml(el: Element) -> ObjectEncryptionFilter:
     for child in el:
         if child.tag == "SSE-S3":
             import capo_s3_control.types.sses3_filter
 
-            return {"SSES3": capo_s3_control.types.sses3_filter.deserialize_xml(child)}
+            return {"SSES3": capo_s3_control.types.sses3_filter._deserialize_xml(child)}
         elif child.tag == "SSE-KMS":
             import capo_s3_control.types.ssekms_filter
 
             return {
-                "SSEKMS": capo_s3_control.types.ssekms_filter.deserialize_xml(child)
+                "SSEKMS": capo_s3_control.types.ssekms_filter._deserialize_xml(child)
             }
         elif child.tag == "DSSE-KMS":
             import capo_s3_control.types.dssekms_filter
 
             return {
-                "DSSEKMS": capo_s3_control.types.dssekms_filter.deserialize_xml(child)
+                "DSSEKMS": capo_s3_control.types.dssekms_filter._deserialize_xml(child)
             }
         elif child.tag == "SSE-C":
             import capo_s3_control.types.ssec_filter
 
-            return {"SSEC": capo_s3_control.types.ssec_filter.deserialize_xml(child)}
+            return {"SSEC": capo_s3_control.types.ssec_filter._deserialize_xml(child)}
         elif child.tag == "NOT-SSE":
             import capo_s3_control.types.not_sse_filter
 
             return {
-                "NOTSSE": capo_s3_control.types.not_sse_filter.deserialize_xml(child)
+                "NOTSSE": capo_s3_control.types.not_sse_filter._deserialize_xml(child)
             }
         else:
             return {"$unknown": {"name": child.tag}}

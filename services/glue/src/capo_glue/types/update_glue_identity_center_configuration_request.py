@@ -21,13 +21,15 @@ class UpdateGlueIdentityCenterConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGlueIdentityCenterConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: UpdateGlueIdentityCenterConfigurationRequest,
+) -> dict:
     out: dict = {}
     if "scopes" in value:
         import capo_glue.types.identity_center_scopes_list
 
         out["Scopes"] = (
-            capo_glue.types.identity_center_scopes_list.serialize_aws_json_1_1(
+            capo_glue.types.identity_center_scopes_list._serialize_aws_json_1_1(
                 value["scopes"]
             )
         )

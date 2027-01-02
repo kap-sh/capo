@@ -19,12 +19,12 @@ class GetQueryResultsPerformanceMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQueryResultsPerformanceMonitorOutput:
+def _deserialize_json(data: dict) -> GetQueryResultsPerformanceMonitorOutput:
     out: GetQueryResultsPerformanceMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_networkflowmonitor.types.query_fields
 
-        out["fields"] = capo_networkflowmonitor.types.query_fields.deserialize_json(
+        out["fields"] = capo_networkflowmonitor.types.query_fields._deserialize_json(
             data["fields"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetQueryResultsPerformanceMonitorOutput:
     if data.get("data") is not None:
         import capo_networkflowmonitor.types.query_data
 
-        out["data"] = capo_networkflowmonitor.types.query_data.deserialize_json(
+        out["data"] = capo_networkflowmonitor.types.query_data._deserialize_json(
             data["data"]
         )
     else:

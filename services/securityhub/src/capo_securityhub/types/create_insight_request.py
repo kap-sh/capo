@@ -23,7 +23,7 @@ class CreateInsightRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInsightRequest) -> dict:
+def _serialize_json(value: CreateInsightRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -31,7 +31,7 @@ def serialize_json(value: CreateInsightRequest) -> dict:
         import capo_securityhub.types.aws_security_finding_filters
 
         out["Filters"] = (
-            capo_securityhub.types.aws_security_finding_filters.serialize_json(
+            capo_securityhub.types.aws_security_finding_filters._serialize_json(
                 value["filters"]
             )
         )

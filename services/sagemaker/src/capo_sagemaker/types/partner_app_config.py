@@ -36,13 +36,13 @@ class PartnerAppConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
+def _serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
     out: dict = {}
     if "admin_users" in value:
         import capo_sagemaker.types.partner_app_admin_user_list
 
         out["AdminUsers"] = (
-            capo_sagemaker.types.partner_app_admin_user_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_admin_user_list._serialize_aws_json_1_1(
                 value["admin_users"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
         import capo_sagemaker.types.partner_app_arguments
 
         out["Arguments"] = (
-            capo_sagemaker.types.partner_app_arguments.serialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_arguments._serialize_aws_json_1_1(
                 value["arguments"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
         import capo_sagemaker.types.assigned_group_patterns_list
 
         out["AssignedGroupPatterns"] = (
-            capo_sagemaker.types.assigned_group_patterns_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.assigned_group_patterns_list._serialize_aws_json_1_1(
                 value["assigned_group_patterns"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
         import capo_sagemaker.types.role_group_assignments_list
 
         out["RoleGroupAssignments"] = (
-            capo_sagemaker.types.role_group_assignments_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.role_group_assignments_list._serialize_aws_json_1_1(
                 value["role_group_assignments"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
         import capo_sagemaker.types.partner_app_event_bridge_configuration
 
         out["EventBridgeConfiguration"] = (
-            capo_sagemaker.types.partner_app_event_bridge_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_event_bridge_configuration._serialize_aws_json_1_1(
                 value["event_bridge_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
     out: PartnerAppConfig = {}  # type: ignore[typeddict-item]
     if data.get("AdminUsers") is not None:
         import capo_sagemaker.types.partner_app_admin_user_list
 
         out["admin_users"] = (
-            capo_sagemaker.types.partner_app_admin_user_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_admin_user_list._deserialize_aws_json_1_1(
                 data["AdminUsers"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
         import capo_sagemaker.types.partner_app_arguments
 
         out["arguments"] = (
-            capo_sagemaker.types.partner_app_arguments.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_arguments._deserialize_aws_json_1_1(
                 data["Arguments"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
         import capo_sagemaker.types.assigned_group_patterns_list
 
         out["assigned_group_patterns"] = (
-            capo_sagemaker.types.assigned_group_patterns_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.assigned_group_patterns_list._deserialize_aws_json_1_1(
                 data["AssignedGroupPatterns"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
         import capo_sagemaker.types.role_group_assignments_list
 
         out["role_group_assignments"] = (
-            capo_sagemaker.types.role_group_assignments_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.role_group_assignments_list._deserialize_aws_json_1_1(
                 data["RoleGroupAssignments"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
         import capo_sagemaker.types.partner_app_event_bridge_configuration
 
         out["event_bridge_configuration"] = (
-            capo_sagemaker.types.partner_app_event_bridge_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_event_bridge_configuration._deserialize_aws_json_1_1(
                 data["EventBridgeConfiguration"]
             )
         )

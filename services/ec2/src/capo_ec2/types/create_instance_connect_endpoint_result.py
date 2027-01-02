@@ -21,14 +21,14 @@ class CreateInstanceConnectEndpointResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateInstanceConnectEndpointResult:
+def _deserialize_ec2_query(el: Element) -> CreateInstanceConnectEndpointResult:
     out: CreateInstanceConnectEndpointResult = {}  # type: ignore[typeddict-item]
     child_instance_connect_endpoint = el.find("instanceConnectEndpoint")
     if child_instance_connect_endpoint is not None:
         import capo_ec2.types.ec2_instance_connect_endpoint
 
         out["instance_connect_endpoint"] = (
-            capo_ec2.types.ec2_instance_connect_endpoint.deserialize_ec2_query(
+            capo_ec2.types.ec2_instance_connect_endpoint._deserialize_ec2_query(
                 child_instance_connect_endpoint
             )
         )

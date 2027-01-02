@@ -54,7 +54,7 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSummary:
+def _deserialize_json(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentNumber") is not None:
         out["deployment_number"] = data["DeploymentNumber"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("GrowthType") is not None:
         import capo_appconfig.types.growth_type
 
-        out["growth_type"] = capo_appconfig.types.growth_type.deserialize_json(
+        out["growth_type"] = capo_appconfig.types.growth_type._deserialize_json(
             data["GrowthType"]
         )
     if data.get("GrowthFactor") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("State") is not None:
         import capo_appconfig.types.deployment_state
 
-        out["state"] = capo_appconfig.types.deployment_state.deserialize_json(
+        out["state"] = capo_appconfig.types.deployment_state._deserialize_json(
             data["State"]
         )
     if data.get("PercentageComplete") is not None:
@@ -93,13 +93,13 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("StartedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["started_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["started_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["StartedAt"]
         )
     if data.get("CompletedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["completed_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["completed_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["CompletedAt"]
         )
     if data.get("VersionLabel") is not None:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("Type") is not None:
         import capo_appconfig.types.deployment_type
 
-        out["type"] = capo_appconfig.types.deployment_type.deserialize_json(
+        out["type"] = capo_appconfig.types.deployment_type._deserialize_json(
             data["Type"]
         )
     return out

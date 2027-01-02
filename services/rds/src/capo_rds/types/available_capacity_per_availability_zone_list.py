@@ -13,20 +13,20 @@ AvailableCapacityPerAvailabilityZoneList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableCapacityPerAvailabilityZoneList:
+def _deserialize_query(el: Element) -> AvailableCapacityPerAvailabilityZoneList:
     import capo_rds.types.available_capacity_per_availability_zone
 
     out: AvailableCapacityPerAvailabilityZoneList = []
     for child in el.findall("AvailableCapacityPerAvailabilityZone"):
         out.append(
-            capo_rds.types.available_capacity_per_availability_zone.deserialize_query(
+            capo_rds.types.available_capacity_per_availability_zone._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> AvailableCapacityPerAvailabilityZoneList:
     import capo_rds.types.available_capacity_per_availability_zone
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: AvailableCapacityPerAvailabilityZoneList = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.available_capacity_per_availability_zone.deserialize_query(
+            capo_rds.types.available_capacity_per_availability_zone._deserialize_query(
                 child
             )
         )

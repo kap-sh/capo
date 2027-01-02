@@ -11,7 +11,7 @@ MigrationAlerts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MigrationAlerts:
+def _deserialize_json(data: list) -> MigrationAlerts:
     import capo_lex_model_building_service.types.migration_alert
 
     out: MigrationAlerts = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> MigrationAlerts:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.migration_alert.deserialize_json(item)
+            capo_lex_model_building_service.types.migration_alert._deserialize_json(
+                item
+            )
         )
     return out

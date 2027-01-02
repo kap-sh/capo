@@ -21,14 +21,14 @@ class UpdateAcmeDomainValidationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAcmeDomainValidationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAcmeDomainValidationRequest) -> dict:
     out: dict = {}
     out["AcmeDomainValidationArn"] = value["acme_domain_validation_arn"]
     if "prevalidation_options" in value:
         import capo_acm.types.prevalidation_options
 
         out["PrevalidationOptions"] = (
-            capo_acm.types.prevalidation_options.serialize_aws_json_1_1(
+            capo_acm.types.prevalidation_options._serialize_aws_json_1_1(
                 value["prevalidation_options"]
             )
         )

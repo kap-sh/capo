@@ -11,18 +11,20 @@ LaunchTemplateSpecificationOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchTemplateSpecificationOverrideList) -> list:
+def _serialize_json(value: LaunchTemplateSpecificationOverrideList) -> list:
     import capo_batch.types.launch_template_specification_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_batch.types.launch_template_specification_override.serialize_json(item)
+            capo_batch.types.launch_template_specification_override._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> LaunchTemplateSpecificationOverrideList:
+def _deserialize_json(data: list) -> LaunchTemplateSpecificationOverrideList:
     import capo_batch.types.launch_template_specification_override
 
     out: LaunchTemplateSpecificationOverrideList = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> LaunchTemplateSpecificationOverrideList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.launch_template_specification_override.deserialize_json(
+            capo_batch.types.launch_template_specification_override._deserialize_json(
                 item
             )
         )

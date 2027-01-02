@@ -14,14 +14,14 @@ class ClientCertAuthSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientCertAuthSettings) -> dict:
+def _serialize_aws_json_1_1(value: ClientCertAuthSettings) -> dict:
     out: dict = {}
     if "ocsp_url" in value:
         out["OCSPUrl"] = value["ocsp_url"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClientCertAuthSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ClientCertAuthSettings:
     out: ClientCertAuthSettings = {}  # type: ignore[typeddict-item]
     if data.get("OCSPUrl") is not None:
         out["ocsp_url"] = data["OCSPUrl"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> ClientCertAuthSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClientCertAuthSettings) -> dict:
+def _serialize_cbor(value: ClientCertAuthSettings) -> dict:
     out: dict = {}
     if "ocsp_url" in value:
         out["OCSPUrl"] = value["ocsp_url"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ClientCertAuthSettings:
+def _deserialize_cbor(data: dict) -> ClientCertAuthSettings:
     out: ClientCertAuthSettings = {}  # type: ignore[typeddict-item]
     if data.get("OCSPUrl") is not None:
         out["ocsp_url"] = data["OCSPUrl"]

@@ -13,7 +13,7 @@ ApplicationTag: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationTag:
+def _deserialize_json(data: dict) -> ApplicationTag:
     out: ApplicationTag = {}
     for key, value in data.items():
         if value is None:

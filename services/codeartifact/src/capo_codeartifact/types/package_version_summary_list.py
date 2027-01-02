@@ -11,7 +11,7 @@ PackageVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageVersionSummaryList:
+def _deserialize_json(data: list) -> PackageVersionSummaryList:
     import capo_codeartifact.types.package_version_summary
 
     out: PackageVersionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PackageVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_codeartifact.types.package_version_summary.deserialize_json(item)
+            capo_codeartifact.types.package_version_summary._deserialize_json(item)
         )
     return out

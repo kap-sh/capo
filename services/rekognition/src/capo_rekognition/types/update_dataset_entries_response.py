@@ -8,6 +8,6 @@ class UpdateDatasetEntriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDatasetEntriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDatasetEntriesResponse:
     out: UpdateDatasetEntriesResponse = {}  # type: ignore[typeddict-item]
     return out

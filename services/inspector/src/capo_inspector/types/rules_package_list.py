@@ -9,12 +9,12 @@ RulesPackageList: TypeAlias = list["capo_inspector.types.rules_package.RulesPack
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RulesPackageList:
+def _deserialize_aws_json_1_1(data: list) -> RulesPackageList:
     import capo_inspector.types.rules_package
 
     out: RulesPackageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector.types.rules_package.deserialize_aws_json_1_1(item))
+        out.append(capo_inspector.types.rules_package._deserialize_aws_json_1_1(item))
     return out

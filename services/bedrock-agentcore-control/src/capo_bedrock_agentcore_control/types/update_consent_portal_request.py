@@ -29,7 +29,7 @@ class UpdateConsentPortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConsentPortalRequest) -> dict:
+def _serialize_json(value: UpdateConsentPortalRequest) -> dict:
     out: dict = {}
     out["consentPortalIdentifier"] = value["consent_portal_identifier"]
     if "execution_role_arn" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateConsentPortalRequest) -> dict:
         import capo_bedrock_agentcore_control.types.consent_portal_idp_config
 
         out["idpConfig"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_idp_config.serialize_json(
+            capo_bedrock_agentcore_control.types.consent_portal_idp_config._serialize_json(
                 value["idp_config"]
             )
         )

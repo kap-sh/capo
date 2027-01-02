@@ -114,7 +114,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.associate_agent_knowledge_base_request.AssociateAgentKnowledgeBaseRequest = {
@@ -200,10 +200,8 @@ class KnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_knowledge_base_request
 
-            return (
-                capo_bedrock_agent.types.create_knowledge_base_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock_agent.types.create_knowledge_base_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -211,11 +209,11 @@ class KnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_knowledge_base_response
 
-            return capo_bedrock_agent.types.create_knowledge_base_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_knowledge_base_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateKnowledgeBase",
@@ -285,7 +283,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.delete_knowledge_base_request.DeleteKnowledgeBaseRequest = {
@@ -339,7 +337,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.disassociate_agent_knowledge_base_request.DisassociateAgentKnowledgeBaseRequest = {
@@ -394,7 +392,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.get_agent_knowledge_base_request.GetAgentKnowledgeBaseRequest = {
@@ -453,12 +451,12 @@ class KnowledgeBaseResource:
             import capo_bedrock_agent.types.get_knowledge_base_response
 
             return (
-                capo_bedrock_agent.types.get_knowledge_base_response.redact_sensitive(
+                capo_bedrock_agent.types.get_knowledge_base_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetKnowledgeBase", redact_output=_redact_output),
         )
@@ -514,7 +512,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentKnowledgeBases")
         )
         input_: capo_bedrock_agent.types.list_agent_knowledge_bases_request.ListAgentKnowledgeBasesRequest = {
@@ -569,7 +567,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKnowledgeBases")
         )
         input_: capo_bedrock_agent.types.list_knowledge_bases_request.ListKnowledgeBasesRequest = {}
@@ -633,7 +631,7 @@ class KnowledgeBaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.update_agent_knowledge_base_request.UpdateAgentKnowledgeBaseRequest = {
@@ -720,10 +718,8 @@ class KnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_knowledge_base_request
 
-            return (
-                capo_bedrock_agent.types.update_knowledge_base_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock_agent.types.update_knowledge_base_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -731,11 +727,11 @@ class KnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_knowledge_base_response
 
-            return capo_bedrock_agent.types.update_knowledge_base_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_knowledge_base_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateKnowledgeBase",
@@ -820,7 +816,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.associate_agent_knowledge_base_request.AssociateAgentKnowledgeBaseRequest = {
@@ -907,10 +903,8 @@ class AsyncKnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_knowledge_base_request
 
-            return (
-                capo_bedrock_agent.types.create_knowledge_base_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock_agent.types.create_knowledge_base_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -918,11 +912,11 @@ class AsyncKnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_knowledge_base_response
 
-            return capo_bedrock_agent.types.create_knowledge_base_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_knowledge_base_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateKnowledgeBase",
@@ -993,7 +987,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.delete_knowledge_base_request.DeleteKnowledgeBaseRequest = {
@@ -1048,7 +1042,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.disassociate_agent_knowledge_base_request.DisassociateAgentKnowledgeBaseRequest = {
@@ -1104,7 +1098,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.get_agent_knowledge_base_request.GetAgentKnowledgeBaseRequest = {
@@ -1164,12 +1158,12 @@ class AsyncKnowledgeBaseResource:
             import capo_bedrock_agent.types.get_knowledge_base_response
 
             return (
-                capo_bedrock_agent.types.get_knowledge_base_response.redact_sensitive(
+                capo_bedrock_agent.types.get_knowledge_base_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetKnowledgeBase", redact_output=_redact_output),
         )
@@ -1226,7 +1220,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentKnowledgeBases")
         )
         input_: capo_bedrock_agent.types.list_agent_knowledge_bases_request.ListAgentKnowledgeBasesRequest = {
@@ -1282,7 +1276,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKnowledgeBases")
         )
         input_: capo_bedrock_agent.types.list_knowledge_bases_request.ListKnowledgeBasesRequest = {}
@@ -1347,7 +1341,7 @@ class AsyncKnowledgeBaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgentKnowledgeBase")
         )
         input_: capo_bedrock_agent.types.update_agent_knowledge_base_request.UpdateAgentKnowledgeBaseRequest = {
@@ -1435,10 +1429,8 @@ class AsyncKnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_knowledge_base_request
 
-            return (
-                capo_bedrock_agent.types.update_knowledge_base_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock_agent.types.update_knowledge_base_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -1446,11 +1438,11 @@ class AsyncKnowledgeBaseResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_knowledge_base_response
 
-            return capo_bedrock_agent.types.update_knowledge_base_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_knowledge_base_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateKnowledgeBase",

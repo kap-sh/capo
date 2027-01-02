@@ -25,14 +25,14 @@ class ListServiceJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceJobsRequest) -> dict:
+def _serialize_json(value: ListServiceJobsRequest) -> dict:
     out: dict = {}
     if "job_queue" in value:
         out["jobQueue"] = value["job_queue"]
     if "job_status" in value:
         import capo_batch.types.service_job_status
 
-        out["jobStatus"] = capo_batch.types.service_job_status.serialize_json(
+        out["jobStatus"] = capo_batch.types.service_job_status._serialize_json(
             value["job_status"]
         )
     if "max_results" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: ListServiceJobsRequest) -> dict:
     if "filters" in value:
         import capo_batch.types.list_jobs_filter_list
 
-        out["filters"] = capo_batch.types.list_jobs_filter_list.serialize_json(
+        out["filters"] = capo_batch.types.list_jobs_filter_list._serialize_json(
             value["filters"]
         )
     return out

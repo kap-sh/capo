@@ -11,19 +11,19 @@ DialRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialRequestList) -> list:
+def _serialize_json(value: DialRequestList) -> list:
     import capo_connectcampaigns.types.dial_request
 
     out: list = []
     for item in value:
-        out.append(capo_connectcampaigns.types.dial_request.serialize_json(item))
+        out.append(capo_connectcampaigns.types.dial_request._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: DialRequestList) -> list[Any]:
+def _redact_sensitive(value: DialRequestList) -> list[Any]:
     import capo_connectcampaigns.types.dial_request
 
     return [
-        capo_connectcampaigns.types.dial_request.redact_sensitive(item)
+        capo_connectcampaigns.types.dial_request._redact_sensitive(item)
         for item in value
     ]

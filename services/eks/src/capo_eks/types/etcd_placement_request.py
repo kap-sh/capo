@@ -14,12 +14,12 @@ class EtcdPlacementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EtcdPlacementRequest) -> dict:
+def _serialize_json(value: EtcdPlacementRequest) -> dict:
     out: dict = {}
     if "spread_level" in value:
         import capo_eks.types.spread_level
 
-        out["spreadLevel"] = capo_eks.types.spread_level.serialize_json(
+        out["spreadLevel"] = capo_eks.types.spread_level._serialize_json(
             value["spread_level"]
         )
     return out

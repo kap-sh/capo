@@ -54,7 +54,7 @@ class ActionConnector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionConnector:
+def _deserialize_json(data: dict) -> ActionConnector:
     out: ActionConnector = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ActionConnector:
     if data.get("Type") is not None:
         import capo_quicksight.types.action_connector_type
 
-        out["type"] = capo_quicksight.types.action_connector_type.deserialize_json(
+        out["type"] = capo_quicksight.types.action_connector_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -83,14 +83,16 @@ def deserialize_json(data: dict) -> ActionConnector:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -103,13 +105,13 @@ def deserialize_json(data: dict) -> ActionConnector:
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     if data.get("Error") is not None:
         import capo_quicksight.types.action_connector_error
 
-        out["error"] = capo_quicksight.types.action_connector_error.deserialize_json(
+        out["error"] = capo_quicksight.types.action_connector_error._deserialize_json(
             data["Error"]
         )
     if data.get("Description") is not None:
@@ -118,14 +120,14 @@ def deserialize_json(data: dict) -> ActionConnector:
         import capo_quicksight.types.read_auth_config
 
         out["authentication_config"] = (
-            capo_quicksight.types.read_auth_config.deserialize_json(
+            capo_quicksight.types.read_auth_config._deserialize_json(
                 data["AuthenticationConfig"]
             )
         )
     if data.get("EnabledActions") is not None:
         import capo_quicksight.types.action_id_list
 
-        out["enabled_actions"] = capo_quicksight.types.action_id_list.deserialize_json(
+        out["enabled_actions"] = capo_quicksight.types.action_id_list._deserialize_json(
             data["EnabledActions"]
         )
     if data.get("VpcConnectionArn") is not None:
@@ -133,7 +135,7 @@ def deserialize_json(data: dict) -> ActionConnector:
     return out
 
 
-def redact_sensitive(value: ActionConnector) -> dict[str, Any]:
+def _redact_sensitive(value: ActionConnector) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -143,7 +145,7 @@ def redact_sensitive(value: ActionConnector) -> dict[str, Any]:
         import capo_quicksight.types.read_auth_config
 
         out["authentication_config"] = (
-            capo_quicksight.types.read_auth_config.redact_sensitive(
+            capo_quicksight.types.read_auth_config._redact_sensitive(
                 value["authentication_config"]
             )
         )

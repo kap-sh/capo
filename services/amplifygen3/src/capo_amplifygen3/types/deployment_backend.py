@@ -22,7 +22,7 @@ class DeploymentBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentBackend:
+def _deserialize_json(data: dict) -> DeploymentBackend:
     out: DeploymentBackend = {}  # type: ignore[typeddict-item]
     if data.get("MigrationsDirectory") is not None:
         out["migrations_directory"] = data["MigrationsDirectory"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> DeploymentBackend:
     if data.get("Database") is not None:
         import capo_amplifygen3.types.database_config
 
-        out["database"] = capo_amplifygen3.types.database_config.deserialize_json(
+        out["database"] = capo_amplifygen3.types.database_config._deserialize_json(
             data["Database"]
         )
     return out

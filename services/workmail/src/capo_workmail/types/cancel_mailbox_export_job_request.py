@@ -20,7 +20,7 @@ class CancelMailboxExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMailboxExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelMailboxExportJobRequest) -> dict:
     out: dict = {}
     out["ClientToken"] = value["client_token"]
     out["JobId"] = value["job_id"]

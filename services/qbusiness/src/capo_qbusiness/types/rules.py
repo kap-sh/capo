@@ -9,21 +9,21 @@ Rules: TypeAlias = list["capo_qbusiness.types.rule.Rule"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rules) -> list:
+def _serialize_json(value: Rules) -> list:
     import capo_qbusiness.types.rule
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.rule.serialize_json(item))
+        out.append(capo_qbusiness.types.rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Rules:
+def _deserialize_json(data: list) -> Rules:
     import capo_qbusiness.types.rule
 
     out: Rules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.rule.deserialize_json(item))
+        out.append(capo_qbusiness.types.rule._deserialize_json(item))
     return out

@@ -9,9 +9,9 @@ FolderStructure: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FolderStructure) -> str:
+def _serialize_json(value: FolderStructure) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FolderStructure:
+def _deserialize_json(data: str) -> FolderStructure:
     return cast(FolderStructure, data)

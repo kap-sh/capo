@@ -12,5 +12,5 @@ HumanLoopStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> HumanLoopStatus:
+def _deserialize_json(data: str) -> HumanLoopStatus:
     return cast(HumanLoopStatus, data)

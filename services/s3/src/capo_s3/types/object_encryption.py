@@ -20,7 +20,7 @@ ObjectEncryption: TypeAlias = ObjectEncryptionSSEKMSMember | UnknownUnionMember
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectEncryption, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectEncryption, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "$unknown" in value:
         raise SerializationError(
@@ -29,17 +29,17 @@ def serialize_xml(value: ObjectEncryption, parent: Element, tag: str) -> None:
     elif "SSEKMS" in value:
         import capo_s3.types.ssekms_encryption
 
-        capo_s3.types.ssekms_encryption.serialize_xml(value["SSEKMS"], el, "SSE-KMS")
+        capo_s3.types.ssekms_encryption._serialize_xml(value["SSEKMS"], el, "SSE-KMS")
     else:
         raise SerializationError("ObjectEncryption: no variant present")
 
 
-def redact_sensitive(value: ObjectEncryption) -> dict[str, Any]:
+def _redact_sensitive(value: ObjectEncryption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "SSEKMS" in value:
         import capo_s3.types.ssekms_encryption
 
-        out["SSEKMS"] = capo_s3.types.ssekms_encryption.redact_sensitive(
+        out["SSEKMS"] = capo_s3.types.ssekms_encryption._redact_sensitive(
             value["SSEKMS"]
         )
     return out

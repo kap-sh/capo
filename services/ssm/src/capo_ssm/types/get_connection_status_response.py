@@ -17,14 +17,14 @@ class GetConnectionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetConnectionStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetConnectionStatusResponse:
     out: GetConnectionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         out["target"] = data["Target"]
     if data.get("Status") is not None:
         import capo_ssm.types.connection_status
 
-        out["status"] = capo_ssm.types.connection_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.connection_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

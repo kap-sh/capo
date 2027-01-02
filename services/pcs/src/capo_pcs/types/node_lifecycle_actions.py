@@ -19,12 +19,12 @@ class NodeLifecycleActions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleActions:
+def _deserialize_aws_json_1_0(data: dict) -> NodeLifecycleActions:
     out: NodeLifecycleActions = {}  # type: ignore[typeddict-item]
     if data.get("stages") is not None:
         import capo_pcs.types.node_lifecycle_stages
 
-        out["stages"] = capo_pcs.types.node_lifecycle_stages.deserialize_aws_json_1_0(
+        out["stages"] = capo_pcs.types.node_lifecycle_stages._deserialize_aws_json_1_0(
             data["stages"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleActions:
         import capo_pcs.types.script_caching_policy
 
         out["script_caching_policy"] = (
-            capo_pcs.types.script_caching_policy.deserialize_aws_json_1_0(
+            capo_pcs.types.script_caching_policy._deserialize_aws_json_1_0(
                 data["scriptCachingPolicy"]
             )
         )

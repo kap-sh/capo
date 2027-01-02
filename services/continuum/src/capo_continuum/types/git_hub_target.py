@@ -26,7 +26,7 @@ class GitHubTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GitHubTarget:
+def _deserialize_json(data: dict) -> GitHubTarget:
     out: GitHubTarget = {}  # type: ignore[typeddict-item]
     if data.get("owner") is not None:
         out["owner"] = data["owner"]

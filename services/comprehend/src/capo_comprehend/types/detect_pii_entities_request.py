@@ -17,24 +17,24 @@ class DetectPiiEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectPiiEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectPiiEntitiesRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectPiiEntitiesRequest) -> dict:
+def _serialize_cbor(value: DetectPiiEntitiesRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_cbor(
         value["language_code"]
     )
     return out

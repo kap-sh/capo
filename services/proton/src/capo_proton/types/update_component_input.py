@@ -40,7 +40,7 @@ class UpdateComponentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateComponentInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateComponentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["deploymentType"] = value["deployment_type"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: UpdateComponentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateComponentInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateComponentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

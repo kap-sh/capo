@@ -16,7 +16,7 @@ class ListCloudVmClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCloudVmClustersOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListCloudVmClustersOutput:
     out: ListCloudVmClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListCloudVmClustersOutput:
         import capo_odb.types.cloud_vm_cluster_list
 
         out["cloud_vm_clusters"] = (
-            capo_odb.types.cloud_vm_cluster_list.deserialize_aws_json_1_0(
+            capo_odb.types.cloud_vm_cluster_list._deserialize_aws_json_1_0(
                 data["cloudVmClusters"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListCloudVmClustersOutput:
     return out
 
 
-def redact_sensitive(value: ListCloudVmClustersOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListCloudVmClustersOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cloud_vm_clusters" in value:
         import capo_odb.types.cloud_vm_cluster_list
 
         out["cloud_vm_clusters"] = (
-            capo_odb.types.cloud_vm_cluster_list.redact_sensitive(
+            capo_odb.types.cloud_vm_cluster_list._redact_sensitive(
                 value["cloud_vm_clusters"]
             )
         )

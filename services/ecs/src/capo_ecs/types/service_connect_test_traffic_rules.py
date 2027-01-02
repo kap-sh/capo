@@ -16,25 +16,25 @@ class ServiceConnectTestTrafficRules(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectTestTrafficRules) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectTestTrafficRules) -> dict:
     out: dict = {}
     import capo_ecs.types.service_connect_test_traffic_header_rules
 
     out["header"] = (
-        capo_ecs.types.service_connect_test_traffic_header_rules.serialize_aws_json_1_1(
+        capo_ecs.types.service_connect_test_traffic_header_rules._serialize_aws_json_1_1(
             value["header"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficRules:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficRules:
     out: ServiceConnectTestTrafficRules = {}  # type: ignore[typeddict-item]
     if data.get("header") is not None:
         import capo_ecs.types.service_connect_test_traffic_header_rules
 
         out["header"] = (
-            capo_ecs.types.service_connect_test_traffic_header_rules.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_test_traffic_header_rules._deserialize_aws_json_1_1(
                 data["header"]
             )
         )

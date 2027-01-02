@@ -17,12 +17,12 @@ class DescribeStandardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeStandardsResponse:
+def _deserialize_json(data: dict) -> DescribeStandardsResponse:
     out: DescribeStandardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Standards") is not None:
         import capo_securityhub.types.standards
 
-        out["standards"] = capo_securityhub.types.standards.deserialize_json(
+        out["standards"] = capo_securityhub.types.standards._deserialize_json(
             data["Standards"]
         )
     if data.get("NextToken") is not None:

@@ -11,24 +11,24 @@ BatchPutProfileObjectRequestItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutProfileObjectRequestItemList) -> list:
+def _serialize_json(value: BatchPutProfileObjectRequestItemList) -> list:
     import capo_customer_profiles.types.batch_put_profile_object_request_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_customer_profiles.types.batch_put_profile_object_request_item.serialize_json(
+            capo_customer_profiles.types.batch_put_profile_object_request_item._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchPutProfileObjectRequestItemList) -> list[Any]:
+def _redact_sensitive(value: BatchPutProfileObjectRequestItemList) -> list[Any]:
     import capo_customer_profiles.types.batch_put_profile_object_request_item
 
     return [
-        capo_customer_profiles.types.batch_put_profile_object_request_item.redact_sensitive(
+        capo_customer_profiles.types.batch_put_profile_object_request_item._redact_sensitive(
             item
         )
         for item in value

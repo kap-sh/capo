@@ -21,12 +21,12 @@ class ListApplicationsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationsRequestFilters) -> dict:
+def _serialize_json(value: ListApplicationsRequestFilters) -> dict:
     out: dict = {}
     if "application_i_ds" in value:
         import capo_mgn.types.application_i_ds_filter
 
-        out["applicationIDs"] = capo_mgn.types.application_i_ds_filter.serialize_json(
+        out["applicationIDs"] = capo_mgn.types.application_i_ds_filter._serialize_json(
             value["application_i_ds"]
         )
     if "is_archived" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: ListApplicationsRequestFilters) -> dict:
     if "wave_i_ds" in value:
         import capo_mgn.types.wave_i_ds_filter
 
-        out["waveIDs"] = capo_mgn.types.wave_i_ds_filter.serialize_json(
+        out["waveIDs"] = capo_mgn.types.wave_i_ds_filter._serialize_json(
             value["wave_i_ds"]
         )
     return out

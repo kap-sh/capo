@@ -68,7 +68,7 @@ class RouteSetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSetDetails) -> dict:
+def _serialize_json(value: RouteSetDetails) -> dict:
     out: dict = {}
     if "carrier_gateway_id" in value:
         out["CarrierGatewayId"] = value["carrier_gateway_id"]
@@ -105,7 +105,7 @@ def serialize_json(value: RouteSetDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteSetDetails:
+def _deserialize_json(data: dict) -> RouteSetDetails:
     out: RouteSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("CarrierGatewayId") is not None:
         out["carrier_gateway_id"] = data["CarrierGatewayId"]

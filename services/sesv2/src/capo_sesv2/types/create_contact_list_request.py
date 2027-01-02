@@ -28,24 +28,24 @@ class CreateContactListRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactListRequest) -> dict:
+def _serialize_json(value: CreateContactListRequest) -> dict:
     out: dict = {}
     out["ContactListName"] = value["contact_list_name"]
     if "topics" in value:
         import capo_sesv2.types.topics
 
-        out["Topics"] = capo_sesv2.types.topics.serialize_json(value["topics"])
+        out["Topics"] = capo_sesv2.types.topics._serialize_json(value["topics"])
     if "description" in value:
         out["Description"] = value["description"]
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     if "attributes_schema" in value:
         import capo_sesv2.types.contact_attributes_schema
 
         out["AttributesSchema"] = (
-            capo_sesv2.types.contact_attributes_schema.serialize_json(
+            capo_sesv2.types.contact_attributes_schema._serialize_json(
                 value["attributes_schema"]
             )
         )

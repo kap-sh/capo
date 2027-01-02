@@ -12,9 +12,9 @@ ContactAttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeType) -> str:
+def _serialize_json(value: ContactAttributeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactAttributeType:
+def _deserialize_json(data: str) -> ContactAttributeType:
     return cast(ContactAttributeType, data)

@@ -37,7 +37,7 @@ class ResourceDataSyncS3Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncS3Destination) -> dict:
+def _serialize_aws_json_1_1(value: ResourceDataSyncS3Destination) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     if "prefix" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ResourceDataSyncS3Destination) -> dict:
     import capo_ssm.types.resource_data_sync_s3_format
 
     out["SyncFormat"] = (
-        capo_ssm.types.resource_data_sync_s3_format.serialize_aws_json_1_1(
+        capo_ssm.types.resource_data_sync_s3_format._serialize_aws_json_1_1(
             value["sync_format"]
         )
     )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_1(value: ResourceDataSyncS3Destination) -> dict:
         import capo_ssm.types.resource_data_sync_destination_data_sharing
 
         out["DestinationDataSharing"] = (
-            capo_ssm.types.resource_data_sync_destination_data_sharing.serialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_destination_data_sharing._serialize_aws_json_1_1(
                 value["destination_data_sharing"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncS3Destination:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncS3Destination:
     out: ResourceDataSyncS3Destination = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncS3Destination:
         import capo_ssm.types.resource_data_sync_s3_format
 
         out["sync_format"] = (
-            capo_ssm.types.resource_data_sync_s3_format.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_s3_format._deserialize_aws_json_1_1(
                 data["SyncFormat"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncS3Destination:
         import capo_ssm.types.resource_data_sync_destination_data_sharing
 
         out["destination_data_sharing"] = (
-            capo_ssm.types.resource_data_sync_destination_data_sharing.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_destination_data_sharing._deserialize_aws_json_1_1(
                 data["DestinationDataSharing"]
             )
         )

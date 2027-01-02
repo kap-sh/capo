@@ -43,7 +43,7 @@ class AuditMitigationActionExecutionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditMitigationActionExecutionMetadata:
+def _deserialize_json(data: dict) -> AuditMitigationActionExecutionMetadata:
     out: AuditMitigationActionExecutionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -57,18 +57,20 @@ def deserialize_json(data: dict) -> AuditMitigationActionExecutionMetadata:
         import capo_iot.types.audit_mitigation_actions_execution_status
 
         out["status"] = (
-            capo_iot.types.audit_mitigation_actions_execution_status.deserialize_json(
+            capo_iot.types.audit_mitigation_actions_execution_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("startTime") is not None:
         import capo_iot.types.timestamp
 
-        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
+        out["start_time"] = capo_iot.types.timestamp._deserialize_json(
+            data["startTime"]
+        )
     if data.get("endTime") is not None:
         import capo_iot.types.timestamp
 
-        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_iot.types.timestamp._deserialize_json(data["endTime"])
     if data.get("errorCode") is not None:
         out["error_code"] = data["errorCode"]
     if data.get("message") is not None:

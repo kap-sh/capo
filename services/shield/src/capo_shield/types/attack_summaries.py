@@ -9,24 +9,24 @@ AttackSummaries: TypeAlias = list["capo_shield.types.attack_summary.AttackSummar
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AttackSummaries:
+def _deserialize_aws_json_1_1(data: list) -> AttackSummaries:
     import capo_shield.types.attack_summary
 
     out: AttackSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.attack_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_shield.types.attack_summary._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AttackSummaries:
+def _deserialize_cbor(data: list) -> AttackSummaries:
     import capo_shield.types.attack_summary
 
     out: AttackSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.attack_summary.deserialize_cbor(item))
+        out.append(capo_shield.types.attack_summary._deserialize_cbor(item))
     return out

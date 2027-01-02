@@ -11,18 +11,18 @@ RenameKeyEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenameKeyEntries) -> list:
+def _serialize_aws_json_1_1(value: RenameKeyEntries) -> list:
     import capo_cloudwatch_logs.types.rename_key_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_logs.types.rename_key_entry.serialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.rename_key_entry._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RenameKeyEntries:
+def _deserialize_aws_json_1_1(data: list) -> RenameKeyEntries:
     import capo_cloudwatch_logs.types.rename_key_entry
 
     out: RenameKeyEntries = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> RenameKeyEntries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.rename_key_entry.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.rename_key_entry._deserialize_aws_json_1_1(item)
         )
     return out

@@ -19,13 +19,13 @@ class DocumentReviewCommentSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentReviewCommentSource) -> dict:
+def _serialize_aws_json_1_1(value: DocumentReviewCommentSource) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_ssm.types.document_review_comment_type
 
         out["Type"] = (
-            capo_ssm.types.document_review_comment_type.serialize_aws_json_1_1(
+            capo_ssm.types.document_review_comment_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: DocumentReviewCommentSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentReviewCommentSource:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentReviewCommentSource:
     out: DocumentReviewCommentSource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_ssm.types.document_review_comment_type
 
         out["type"] = (
-            capo_ssm.types.document_review_comment_type.deserialize_aws_json_1_1(
+            capo_ssm.types.document_review_comment_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

@@ -16,7 +16,7 @@ class DatasetLabelStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatasetLabelStats:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetLabelStats:
     out: DatasetLabelStats = {}  # type: ignore[typeddict-item]
     if data.get("EntryCount") is not None:
         out["entry_count"] = data["EntryCount"]

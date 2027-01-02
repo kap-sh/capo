@@ -22,6 +22,6 @@ class ListSupportPermitsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSupportPermitsInput) -> dict:
+def _serialize_json(value: ListSupportPermitsInput) -> dict:
     out: dict = {}
     return out

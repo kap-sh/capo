@@ -11,19 +11,19 @@ SendDataPointList: TypeAlias = list["capo_ses.types.send_data_point.SendDataPoin
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SendDataPointList:
+def _deserialize_query(el: Element) -> SendDataPointList:
     import capo_ses.types.send_data_point
 
     out: SendDataPointList = []
     for child in el.findall("member"):
-        out.append(capo_ses.types.send_data_point.deserialize_query(child))
+        out.append(capo_ses.types.send_data_point._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SendDataPointList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SendDataPointList:
     import capo_ses.types.send_data_point
 
     out: SendDataPointList = []
     for child in parent.findall(tag):
-        out.append(capo_ses.types.send_data_point.deserialize_query(child))
+        out.append(capo_ses.types.send_data_point._deserialize_query(child))
     return out

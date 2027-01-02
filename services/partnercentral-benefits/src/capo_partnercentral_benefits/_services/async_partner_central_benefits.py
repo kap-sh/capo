@@ -185,7 +185,7 @@ class AsyncPartnerCentralBenefitsClient:
         self.benefit_allocation = AsyncBenefitAllocation(self)
         self.benefit_application = AsyncBenefitApplication(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPartnerCentralBenefitsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -265,7 +265,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AmendBenefitApplication")
         )
         input_: capo_partnercentral_benefits.types.amend_benefit_application_input.AmendBenefitApplicationInput = {
@@ -325,7 +325,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateBenefitApplicationResource")
         )
         input_: capo_partnercentral_benefits.types.associate_benefit_application_resource_input.AssociateBenefitApplicationResourceInput = {
@@ -384,7 +384,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBenefitApplication")
         )
         input_: capo_partnercentral_benefits.types.cancel_benefit_application_input.CancelBenefitApplicationInput = {
@@ -476,11 +476,11 @@ class AsyncPartnerCentralBenefitsClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_benefits.types.create_benefit_application_input
 
-            return capo_partnercentral_benefits.types.create_benefit_application_input.redact_sensitive(
+            return capo_partnercentral_benefits.types.create_benefit_application_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBenefitApplication", redact_input=_redact_input),
         )
@@ -554,7 +554,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateBenefitApplicationResource")
         )
         input_: capo_partnercentral_benefits.types.disassociate_benefit_application_resource_input.DisassociateBenefitApplicationResourceInput = {
@@ -608,7 +608,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBenefit")
         )
         input_: capo_partnercentral_benefits.types.get_benefit_input.GetBenefitInput = {
@@ -661,7 +661,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBenefitAllocation")
         )
         input_: capo_partnercentral_benefits.types.get_benefit_allocation_input.GetBenefitAllocationInput = {
@@ -720,11 +720,11 @@ class AsyncPartnerCentralBenefitsClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_benefits.types.get_benefit_application_output
 
-            return capo_partnercentral_benefits.types.get_benefit_application_output.redact_sensitive(
+            return capo_partnercentral_benefits.types.get_benefit_application_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBenefitApplication", redact_output=_redact_output),
         )
@@ -796,7 +796,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBenefitAllocations")
         )
         input_: capo_partnercentral_benefits.types.list_benefit_allocations_input.ListBenefitAllocationsInput = {
@@ -926,7 +926,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBenefitApplications")
         )
         input_: capo_partnercentral_benefits.types.list_benefit_applications_input.ListBenefitApplicationsInput = {
@@ -1058,7 +1058,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBenefits")
         )
         input_: capo_partnercentral_benefits.types.list_benefits_input.ListBenefitsInput = {
@@ -1154,7 +1154,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_partnercentral_benefits.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1211,7 +1211,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RecallBenefitApplication")
         )
         input_: capo_partnercentral_benefits.types.recall_benefit_application_input.RecallBenefitApplicationInput = {
@@ -1268,7 +1268,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitBenefitApplication")
         )
         input_: capo_partnercentral_benefits.types.submit_benefit_application_input.SubmitBenefitApplicationInput = {
@@ -1323,7 +1323,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_partnercentral_benefits.types.tag_resource_request.TagResourceRequest = {
@@ -1378,7 +1378,7 @@ class AsyncPartnerCentralBenefitsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_partnercentral_benefits.types.untag_resource_request.UntagResourceRequest = {
@@ -1459,11 +1459,11 @@ class AsyncPartnerCentralBenefitsClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_benefits.types.update_benefit_application_input
 
-            return capo_partnercentral_benefits.types.update_benefit_application_input.redact_sensitive(
+            return capo_partnercentral_benefits.types.update_benefit_application_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBenefitApplication", redact_input=_redact_input),
         )

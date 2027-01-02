@@ -16,13 +16,13 @@ class TargetDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TargetDestination:
+def _deserialize_aws_json_1_0(data: dict) -> TargetDestination:
     out: TargetDestination = {}  # type: ignore[typeddict-item]
     if data.get("TimestreamDestination") is not None:
         import capo_timestream_query.types.timestream_destination
 
         out["timestream_destination"] = (
-            capo_timestream_query.types.timestream_destination.deserialize_aws_json_1_0(
+            capo_timestream_query.types.timestream_destination._deserialize_aws_json_1_0(
                 data["TimestreamDestination"]
             )
         )

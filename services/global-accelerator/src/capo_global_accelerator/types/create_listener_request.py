@@ -30,26 +30,26 @@ class CreateListenerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateListenerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateListenerRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     import capo_global_accelerator.types.port_ranges
 
     out["PortRanges"] = (
-        capo_global_accelerator.types.port_ranges.serialize_aws_json_1_1(
+        capo_global_accelerator.types.port_ranges._serialize_aws_json_1_1(
             value["port_ranges"]
         )
     )
     import capo_global_accelerator.types.protocol
 
-    out["Protocol"] = capo_global_accelerator.types.protocol.serialize_aws_json_1_1(
+    out["Protocol"] = capo_global_accelerator.types.protocol._serialize_aws_json_1_1(
         value["protocol"]
     )
     if "client_affinity" in value:
         import capo_global_accelerator.types.client_affinity
 
         out["ClientAffinity"] = (
-            capo_global_accelerator.types.client_affinity.serialize_aws_json_1_1(
+            capo_global_accelerator.types.client_affinity._serialize_aws_json_1_1(
                 value["client_affinity"]
             )
         )

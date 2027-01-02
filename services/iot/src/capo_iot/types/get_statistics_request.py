@@ -23,7 +23,7 @@ class GetStatisticsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStatisticsRequest) -> dict:
+def _serialize_json(value: GetStatisticsRequest) -> dict:
     out: dict = {}
     if "index_name" in value:
         out["indexName"] = value["index_name"]

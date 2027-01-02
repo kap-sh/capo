@@ -80,7 +80,7 @@ class ManagedDevice:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDevice")
         )
         input_: capo_snow_device_management.types.describe_device_input.DescribeDeviceInput = {
@@ -136,7 +136,7 @@ class ManagedDevice:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDevices")
         )
         input_: capo_snow_device_management.types.list_devices_input.ListDevicesInput = {}
@@ -191,7 +191,7 @@ class ManagedDevice:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDeviceEc2Instances")
         )
         input_: capo_snow_device_management.types.describe_device_ec2_input.DescribeDeviceEc2Input = {
@@ -251,7 +251,7 @@ class ManagedDevice:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeviceResources")
         )
         input_: capo_snow_device_management.types.list_device_resources_input.ListDeviceResourcesInput = {
@@ -314,7 +314,7 @@ class AsyncManagedDevice:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDevice")
         )
         input_: capo_snow_device_management.types.describe_device_input.DescribeDeviceInput = {
@@ -371,7 +371,7 @@ class AsyncManagedDevice:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDevices")
         )
         input_: capo_snow_device_management.types.list_devices_input.ListDevicesInput = {}
@@ -427,7 +427,7 @@ class AsyncManagedDevice:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDeviceEc2Instances")
         )
         input_: capo_snow_device_management.types.describe_device_ec2_input.DescribeDeviceEc2Input = {
@@ -488,7 +488,7 @@ class AsyncManagedDevice:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeviceResources")
         )
         input_: capo_snow_device_management.types.list_device_resources_input.ListDeviceResourcesInput = {

@@ -18,7 +18,7 @@ class ListGlobalResolversOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGlobalResolversOutput:
+def _deserialize_json(data: dict) -> ListGlobalResolversOutput:
     out: ListGlobalResolversOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListGlobalResolversOutput:
         import capo_route53globalresolver.types.global_resolvers
 
         out["global_resolvers"] = (
-            capo_route53globalresolver.types.global_resolvers.deserialize_json(
+            capo_route53globalresolver.types.global_resolvers._deserialize_json(
                 data["globalResolvers"]
             )
         )

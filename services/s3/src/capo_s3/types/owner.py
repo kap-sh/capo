@@ -19,7 +19,7 @@ class Owner(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Owner, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Owner, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "display_name" in value:
         SubElement(el, "DisplayName").text = str(value["display_name"])
@@ -27,7 +27,7 @@ def serialize_xml(value: Owner, parent: Element, tag: str) -> None:
         SubElement(el, "ID").text = str(value["id"])
 
 
-def deserialize_xml(el: Element) -> Owner:
+def _deserialize_xml(el: Element) -> Owner:
     out: Owner = {}  # type: ignore[typeddict-item]
     child_display_name = el.find("DisplayName")
     if child_display_name is not None:

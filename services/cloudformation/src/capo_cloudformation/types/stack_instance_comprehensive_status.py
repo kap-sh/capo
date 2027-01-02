@@ -18,14 +18,14 @@ class StackInstanceComprehensiveStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackInstanceComprehensiveStatus:
+def _deserialize_query(el: Element) -> StackInstanceComprehensiveStatus:
     out: StackInstanceComprehensiveStatus = {}  # type: ignore[typeddict-item]
     child_detailed_status = el.find("DetailedStatus")
     if child_detailed_status is not None:
         import capo_cloudformation.types.stack_instance_detailed_status
 
         out["detailed_status"] = (
-            capo_cloudformation.types.stack_instance_detailed_status.deserialize_query(
+            capo_cloudformation.types.stack_instance_detailed_status._deserialize_query(
                 child_detailed_status
             )
         )

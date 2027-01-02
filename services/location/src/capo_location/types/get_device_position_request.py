@@ -17,6 +17,6 @@ class GetDevicePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDevicePositionRequest) -> dict:
+def _serialize_json(value: GetDevicePositionRequest) -> dict:
     out: dict = {}
     return out

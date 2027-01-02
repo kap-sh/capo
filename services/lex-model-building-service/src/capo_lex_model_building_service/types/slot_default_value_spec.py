@@ -14,25 +14,25 @@ class SlotDefaultValueSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotDefaultValueSpec) -> dict:
+def _serialize_json(value: SlotDefaultValueSpec) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.slot_default_value_list
 
     out["defaultValueList"] = (
-        capo_lex_model_building_service.types.slot_default_value_list.serialize_json(
+        capo_lex_model_building_service.types.slot_default_value_list._serialize_json(
             value["default_value_list"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SlotDefaultValueSpec:
+def _deserialize_json(data: dict) -> SlotDefaultValueSpec:
     out: SlotDefaultValueSpec = {}  # type: ignore[typeddict-item]
     if data.get("defaultValueList") is not None:
         import capo_lex_model_building_service.types.slot_default_value_list
 
         out["default_value_list"] = (
-            capo_lex_model_building_service.types.slot_default_value_list.deserialize_json(
+            capo_lex_model_building_service.types.slot_default_value_list._deserialize_json(
                 data["defaultValueList"]
             )
         )

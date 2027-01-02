@@ -33,7 +33,7 @@ class AccessControlEntrySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessControlEntrySummary:
+def _deserialize_json(data: dict) -> AccessControlEntrySummary:
     out: AccessControlEntrySummary = {}  # type: ignore[typeddict-item]
     if data.get("GroupDisplayName") is not None:
         out["group_display_name"] = data["GroupDisplayName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AccessControlEntrySummary:
         import capo_pca_connector_ad.types.access_rights
 
         out["access_rights"] = (
-            capo_pca_connector_ad.types.access_rights.deserialize_json(
+            capo_pca_connector_ad.types.access_rights._deserialize_json(
                 data["AccessRights"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AccessControlEntrySummary:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AccessControlEntrySummary:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

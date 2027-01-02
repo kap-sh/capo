@@ -13,19 +13,19 @@ AutoScalingGroups: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AutoScalingGroups:
+def _deserialize_query(el: Element) -> AutoScalingGroups:
     import capo_auto_scaling.types.auto_scaling_group
 
     out: AutoScalingGroups = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.auto_scaling_group.deserialize_query(child))
+        out.append(capo_auto_scaling.types.auto_scaling_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AutoScalingGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> AutoScalingGroups:
     import capo_auto_scaling.types.auto_scaling_group
 
     out: AutoScalingGroups = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.auto_scaling_group.deserialize_query(child))
+        out.append(capo_auto_scaling.types.auto_scaling_group._deserialize_query(child))
     return out

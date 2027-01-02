@@ -11,12 +11,12 @@ ServiceReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceReferenceList:
+def _deserialize_json(data: list) -> ServiceReferenceList:
     import capo_resiliencehubv2.types.service_reference
 
     out: ServiceReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.service_reference.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.service_reference._deserialize_json(item))
     return out

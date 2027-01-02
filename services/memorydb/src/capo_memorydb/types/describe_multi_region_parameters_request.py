@@ -21,7 +21,7 @@ class DescribeMultiRegionParametersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMultiRegionParametersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMultiRegionParametersRequest) -> dict:
     out: dict = {}
     out["MultiRegionParameterGroupName"] = value["multi_region_parameter_group_name"]
     if "source" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: DescribeMultiRegionParametersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeMultiRegionParametersRequest) -> dict:
+def _serialize_cbor(value: DescribeMultiRegionParametersRequest) -> dict:
     out: dict = {}
     out["MultiRegionParameterGroupName"] = value["multi_region_parameter_group_name"]
     if "source" in value:

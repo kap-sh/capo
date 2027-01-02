@@ -19,14 +19,14 @@ class Alias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Alias:
+def _deserialize_json(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Names") is not None:
         import capo_xray.types.alias_names
 
-        out["names"] = capo_xray.types.alias_names.deserialize_json(data["Names"])
+        out["names"] = capo_xray.types.alias_names._deserialize_json(data["Names"])
     if data.get("Type") is not None:
         out["type"] = data["Type"]
     return out

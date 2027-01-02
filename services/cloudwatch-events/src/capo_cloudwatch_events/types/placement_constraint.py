@@ -21,13 +21,13 @@ class PlacementConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementConstraint) -> dict:
+def _serialize_aws_json_1_1(value: PlacementConstraint) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_cloudwatch_events.types.placement_constraint_type
 
         out["type"] = (
-            capo_cloudwatch_events.types.placement_constraint_type.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.placement_constraint_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: PlacementConstraint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlacementConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> PlacementConstraint:
     out: PlacementConstraint = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cloudwatch_events.types.placement_constraint_type
 
         out["type"] = (
-            capo_cloudwatch_events.types.placement_constraint_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.placement_constraint_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )

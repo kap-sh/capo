@@ -15,7 +15,7 @@ class IcebergPartitionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergPartitionField) -> dict:
+def _serialize_json(value: IcebergPartitionField) -> dict:
     out: dict = {}
     out["source-id"] = value["source_id"]
     out["transform"] = value["transform"]

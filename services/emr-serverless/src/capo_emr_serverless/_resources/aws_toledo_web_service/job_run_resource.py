@@ -134,11 +134,11 @@ class JobRunResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.start_job_run_request
 
-            return capo_emr_serverless.types.start_job_run_request.redact_sensitive(
+            return capo_emr_serverless.types.start_job_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartJobRun", redact_input=_redact_input),
         )
@@ -219,11 +219,11 @@ class JobRunResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_job_run_response
 
-            return capo_emr_serverless.types.get_job_run_response.redact_sensitive(
+            return capo_emr_serverless.types.get_job_run_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetJobRun", redact_output=_redact_output),
         )
@@ -280,7 +280,7 @@ class JobRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelJobRun")
         )
         input_: capo_emr_serverless.types.cancel_job_run_request.CancelJobRunRequest = {
@@ -345,7 +345,7 @@ class JobRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListJobRuns")
         )
         input_: capo_emr_serverless.types.list_job_runs_request.ListJobRunsRequest = {
@@ -412,7 +412,7 @@ class JobRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDashboardForJobRun")
         )
         input_: capo_emr_serverless.types.get_dashboard_for_job_run_request.GetDashboardForJobRunRequest = {
@@ -470,7 +470,7 @@ class JobRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListJobRunAttempts")
         )
         input_: capo_emr_serverless.types.list_job_run_attempts_request.ListJobRunAttemptsRequest = {
@@ -568,11 +568,11 @@ class AsyncJobRunResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.start_job_run_request
 
-            return capo_emr_serverless.types.start_job_run_request.redact_sensitive(
+            return capo_emr_serverless.types.start_job_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartJobRun", redact_input=_redact_input),
         )
@@ -654,11 +654,11 @@ class AsyncJobRunResource:
         ) -> dict[str, Any]:
             import capo_emr_serverless.types.get_job_run_response
 
-            return capo_emr_serverless.types.get_job_run_response.redact_sensitive(
+            return capo_emr_serverless.types.get_job_run_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetJobRun", redact_output=_redact_output),
         )
@@ -716,7 +716,7 @@ class AsyncJobRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelJobRun")
         )
         input_: capo_emr_serverless.types.cancel_job_run_request.CancelJobRunRequest = {
@@ -782,7 +782,7 @@ class AsyncJobRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListJobRuns")
         )
         input_: capo_emr_serverless.types.list_job_runs_request.ListJobRunsRequest = {
@@ -850,7 +850,7 @@ class AsyncJobRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDashboardForJobRun")
         )
         input_: capo_emr_serverless.types.get_dashboard_for_job_run_request.GetDashboardForJobRunRequest = {
@@ -909,7 +909,7 @@ class AsyncJobRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListJobRunAttempts")
         )
         input_: capo_emr_serverless.types.list_job_run_attempts_request.ListJobRunAttemptsRequest = {

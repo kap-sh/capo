@@ -16,13 +16,15 @@ class UpdateNetworkScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateNetworkScopeResponse:
+def _deserialize_json(data: dict) -> UpdateNetworkScopeResponse:
     out: UpdateNetworkScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScope") is not None:
         import capo_networkmanager.types.network_scope
 
-        out["network_scope"] = capo_networkmanager.types.network_scope.deserialize_json(
-            data["NetworkScope"]
+        out["network_scope"] = (
+            capo_networkmanager.types.network_scope._deserialize_json(
+                data["NetworkScope"]
+            )
         )
     else:
         raise DeserializationError("UpdateNetworkScopeResponse.network_scope required")

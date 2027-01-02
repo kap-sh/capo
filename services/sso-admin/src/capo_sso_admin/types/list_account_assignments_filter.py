@@ -14,7 +14,7 @@ class ListAccountAssignmentsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccountAssignmentsFilter) -> dict:
+def _serialize_aws_json_1_1(value: ListAccountAssignmentsFilter) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]

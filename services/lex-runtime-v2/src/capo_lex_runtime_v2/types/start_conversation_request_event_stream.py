@@ -66,7 +66,7 @@ StartConversationRequestEventStream: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _StartConversationRequestEventStream) -> bytes:
+def _serialize_event_json(value: _StartConversationRequestEventStream) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(
@@ -75,37 +75,37 @@ def serialize_event_json(value: _StartConversationRequestEventStream) -> bytes:
         case {"ConfigurationEvent": payload}:
             import capo_lex_runtime_v2.types.configuration_event
 
-            return capo_lex_runtime_v2.types.configuration_event.serialize_event_json(
+            return capo_lex_runtime_v2.types.configuration_event._serialize_event_json(
                 payload
             )
         case {"AudioInputEvent": payload}:
             import capo_lex_runtime_v2.types.audio_input_event
 
-            return capo_lex_runtime_v2.types.audio_input_event.serialize_event_json(
+            return capo_lex_runtime_v2.types.audio_input_event._serialize_event_json(
                 payload
             )
         case {"DTMFInputEvent": payload}:
             import capo_lex_runtime_v2.types.dtmf_input_event
 
-            return capo_lex_runtime_v2.types.dtmf_input_event.serialize_event_json(
+            return capo_lex_runtime_v2.types.dtmf_input_event._serialize_event_json(
                 payload
             )
         case {"TextInputEvent": payload}:
             import capo_lex_runtime_v2.types.text_input_event
 
-            return capo_lex_runtime_v2.types.text_input_event.serialize_event_json(
+            return capo_lex_runtime_v2.types.text_input_event._serialize_event_json(
                 payload
             )
         case {"PlaybackCompletionEvent": payload}:
             import capo_lex_runtime_v2.types.playback_completion_event
 
-            return capo_lex_runtime_v2.types.playback_completion_event.serialize_event_json(
+            return capo_lex_runtime_v2.types.playback_completion_event._serialize_event_json(
                 payload
             )
         case {"DisconnectionEvent": payload}:
             import capo_lex_runtime_v2.types.disconnection_event
 
-            return capo_lex_runtime_v2.types.disconnection_event.serialize_event_json(
+            return capo_lex_runtime_v2.types.disconnection_event._serialize_event_json(
                 payload
             )
         case _:

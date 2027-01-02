@@ -24,12 +24,12 @@ class ChatMessage(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChatMessage:
+def _deserialize_cbor(data: dict) -> ChatMessage:
     out: ChatMessage = {}  # type: ignore[typeddict-item]
     if data.get("author") is not None:
         import capo_assurance.types.chat_author
 
-        out["author"] = capo_assurance.types.chat_author.deserialize_cbor(
+        out["author"] = capo_assurance.types.chat_author._deserialize_cbor(
             data["author"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ChatMessage:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> ChatMessage:
     return out
 
 
-def redact_sensitive(value: ChatMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ChatMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

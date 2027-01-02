@@ -17,12 +17,12 @@ class ServiceResourceId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceResourceId:
+def _deserialize_json(data: dict) -> ServiceResourceId:
     out: ServiceResourceId = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_batch.types.service_resource_id_name
 
-        out["name"] = capo_batch.types.service_resource_id_name.deserialize_json(
+        out["name"] = capo_batch.types.service_resource_id_name._deserialize_json(
             data["name"]
         )
     if data.get("value") is not None:

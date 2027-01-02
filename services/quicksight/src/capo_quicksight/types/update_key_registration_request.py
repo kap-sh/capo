@@ -17,11 +17,11 @@ class UpdateKeyRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKeyRegistrationRequest) -> dict:
+def _serialize_json(value: UpdateKeyRegistrationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.key_registration
 
-    out["KeyRegistration"] = capo_quicksight.types.key_registration.serialize_json(
+    out["KeyRegistration"] = capo_quicksight.types.key_registration._serialize_json(
         value["key_registration"]
     )
     return out

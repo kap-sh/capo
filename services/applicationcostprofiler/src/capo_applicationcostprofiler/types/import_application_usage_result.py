@@ -14,7 +14,7 @@ class ImportApplicationUsageResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportApplicationUsageResult:
+def _deserialize_json(data: dict) -> ImportApplicationUsageResult:
     out: ImportApplicationUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:
         out["import_id"] = data["importId"]

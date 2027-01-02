@@ -17,7 +17,7 @@ class GetBillingAdjustmentRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBillingAdjustmentRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: GetBillingAdjustmentRequestInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: GetBillingAdjustmentRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetBillingAdjustmentRequestInput) -> dict:
+def _serialize_cbor(value: GetBillingAdjustmentRequestInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]

@@ -17,7 +17,7 @@ class CancelQuantumTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelQuantumTaskRequest) -> dict:
+def _serialize_json(value: CancelQuantumTaskRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     return out

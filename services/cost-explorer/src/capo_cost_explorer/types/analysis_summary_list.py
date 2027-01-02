@@ -11,7 +11,7 @@ AnalysisSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AnalysisSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> AnalysisSummaryList:
     import capo_cost_explorer.types.analysis_summary
 
     out: AnalysisSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AnalysisSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.analysis_summary.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.analysis_summary._deserialize_aws_json_1_1(item)
         )
     return out

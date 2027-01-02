@@ -24,19 +24,19 @@ class OrgSourceIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrgSourceIssue) -> dict:
+def _serialize_json(value: OrgSourceIssue) -> dict:
     out: dict = {}
     import capo_devops_agent.types.org_source_account_reason_code
 
     out["reasonCode"] = (
-        capo_devops_agent.types.org_source_account_reason_code.serialize_json(
+        capo_devops_agent.types.org_source_account_reason_code._serialize_json(
             value["reason_code"]
         )
     )
     out["accountCount"] = value["account_count"]
     import capo_devops_agent.types.account_id_list
 
-    out["accountIds"] = capo_devops_agent.types.account_id_list.serialize_json(
+    out["accountIds"] = capo_devops_agent.types.account_id_list._serialize_json(
         value["account_ids"]
     )
     if "message" in value:
@@ -44,13 +44,13 @@ def serialize_json(value: OrgSourceIssue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OrgSourceIssue:
+def _deserialize_json(data: dict) -> OrgSourceIssue:
     out: OrgSourceIssue = {}  # type: ignore[typeddict-item]
     if data.get("reasonCode") is not None:
         import capo_devops_agent.types.org_source_account_reason_code
 
         out["reason_code"] = (
-            capo_devops_agent.types.org_source_account_reason_code.deserialize_json(
+            capo_devops_agent.types.org_source_account_reason_code._deserialize_json(
                 data["reasonCode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> OrgSourceIssue:
     if data.get("accountIds") is not None:
         import capo_devops_agent.types.account_id_list
 
-        out["account_ids"] = capo_devops_agent.types.account_id_list.deserialize_json(
+        out["account_ids"] = capo_devops_agent.types.account_id_list._deserialize_json(
             data["accountIds"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> OrgSourceIssue:
     return out
 
 
-def redact_sensitive(value: OrgSourceIssue) -> dict[str, Any]:
+def _redact_sensitive(value: OrgSourceIssue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

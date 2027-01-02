@@ -26,7 +26,7 @@ class BackendConnectionErrors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendConnectionErrors) -> dict:
+def _serialize_json(value: BackendConnectionErrors) -> dict:
     out: dict = {}
     if "timeout_count" in value:
         out["TimeoutCount"] = value["timeout_count"]

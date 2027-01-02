@@ -25,13 +25,13 @@ class Isoline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Isoline:
+def _deserialize_json(data: dict) -> Isoline:
     out: Isoline = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:
         import capo_geo_routes.types.isoline_connection_list
 
         out["connections"] = (
-            capo_geo_routes.types.isoline_connection_list.deserialize_json(
+            capo_geo_routes.types.isoline_connection_list._deserialize_json(
                 data["Connections"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> Isoline:
         import capo_geo_routes.types.isoline_shape_geometry_list
 
         out["geometries"] = (
-            capo_geo_routes.types.isoline_shape_geometry_list.deserialize_json(
+            capo_geo_routes.types.isoline_shape_geometry_list._deserialize_json(
                 data["Geometries"]
             )
         )
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> Isoline:
     return out
 
 
-def redact_sensitive(value: Isoline) -> dict[str, Any]:
+def _redact_sensitive(value: Isoline) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connections" in value:
         import capo_geo_routes.types.isoline_connection_list
 
         out["connections"] = (
-            capo_geo_routes.types.isoline_connection_list.redact_sensitive(
+            capo_geo_routes.types.isoline_connection_list._redact_sensitive(
                 value["connections"]
             )
         )
@@ -74,7 +74,7 @@ def redact_sensitive(value: Isoline) -> dict[str, Any]:
         import capo_geo_routes.types.isoline_shape_geometry_list
 
         out["geometries"] = (
-            capo_geo_routes.types.isoline_shape_geometry_list.redact_sensitive(
+            capo_geo_routes.types.isoline_shape_geometry_list._redact_sensitive(
                 value["geometries"]
             )
         )

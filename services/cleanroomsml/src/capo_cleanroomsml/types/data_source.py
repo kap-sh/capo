@@ -16,23 +16,23 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSource) -> dict:
+def _serialize_json(value: DataSource) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.glue_data_source
 
-    out["glueDataSource"] = capo_cleanroomsml.types.glue_data_source.serialize_json(
+    out["glueDataSource"] = capo_cleanroomsml.types.glue_data_source._serialize_json(
         value["glue_data_source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataSource:
+def _deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("glueDataSource") is not None:
         import capo_cleanroomsml.types.glue_data_source
 
         out["glue_data_source"] = (
-            capo_cleanroomsml.types.glue_data_source.deserialize_json(
+            capo_cleanroomsml.types.glue_data_source._deserialize_json(
                 data["glueDataSource"]
             )
         )

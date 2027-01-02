@@ -44,11 +44,11 @@ class CreateWirelessDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWirelessDeviceRequest) -> dict:
+def _serialize_json(value: CreateWirelessDeviceRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.wireless_device_type
 
-    out["Type"] = capo_iot_wireless.types.wireless_device_type.serialize_json(
+    out["Type"] = capo_iot_wireless.types.wireless_device_type._serialize_json(
         value["type"]
     )
     if "name" in value:
@@ -61,18 +61,18 @@ def serialize_json(value: CreateWirelessDeviceRequest) -> dict:
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_device
 
-        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_device.serialize_json(
+        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_device._serialize_json(
             value["lo_ra_wan"]
         )
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     if "positioning" in value:
         import capo_iot_wireless.types.positioning_config_status
 
         out["Positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.serialize_json(
+            capo_iot_wireless.types.positioning_config_status._serialize_json(
                 value["positioning"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateWirelessDeviceRequest) -> dict:
         import capo_iot_wireless.types.sidewalk_create_wireless_device
 
         out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_create_wireless_device.serialize_json(
+            capo_iot_wireless.types.sidewalk_create_wireless_device._serialize_json(
                 value["sidewalk"]
             )
         )

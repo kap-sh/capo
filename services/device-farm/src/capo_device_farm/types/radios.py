@@ -20,7 +20,7 @@ class Radios(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Radios) -> dict:
+def _serialize_aws_json_1_1(value: Radios) -> dict:
     out: dict = {}
     if "wifi" in value:
         out["wifi"] = value["wifi"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: Radios) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Radios:
+def _deserialize_aws_json_1_1(data: dict) -> Radios:
     out: Radios = {}  # type: ignore[typeddict-item]
     if data.get("wifi") is not None:
         out["wifi"] = data["wifi"]

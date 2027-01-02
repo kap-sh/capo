@@ -23,7 +23,7 @@ class RegisterOidcConfigTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterOidcConfigTestRequest) -> dict:
+def _serialize_json(value: RegisterOidcConfigTestRequest) -> dict:
     out: dict = {}
     if "extra_auth_params" in value:
         out["extraAuthParams"] = value["extra_auth_params"]

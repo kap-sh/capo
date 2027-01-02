@@ -37,17 +37,17 @@ class Script(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Script) -> dict:
+def _serialize_json(value: Script) -> dict:
     out: dict = {}
     if "stages" in value:
         import capo_dlm.types.stages_list
 
-        out["Stages"] = capo_dlm.types.stages_list.serialize_json(value["stages"])
+        out["Stages"] = capo_dlm.types.stages_list._serialize_json(value["stages"])
     if "execution_handler_service" in value:
         import capo_dlm.types.execution_handler_service_values
 
         out["ExecutionHandlerService"] = (
-            capo_dlm.types.execution_handler_service_values.serialize_json(
+            capo_dlm.types.execution_handler_service_values._serialize_json(
                 value["execution_handler_service"]
             )
         )
@@ -64,17 +64,17 @@ def serialize_json(value: Script) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Script:
+def _deserialize_json(data: dict) -> Script:
     out: Script = {}  # type: ignore[typeddict-item]
     if data.get("Stages") is not None:
         import capo_dlm.types.stages_list
 
-        out["stages"] = capo_dlm.types.stages_list.deserialize_json(data["Stages"])
+        out["stages"] = capo_dlm.types.stages_list._deserialize_json(data["Stages"])
     if data.get("ExecutionHandlerService") is not None:
         import capo_dlm.types.execution_handler_service_values
 
         out["execution_handler_service"] = (
-            capo_dlm.types.execution_handler_service_values.deserialize_json(
+            capo_dlm.types.execution_handler_service_values._deserialize_json(
                 data["ExecutionHandlerService"]
             )
         )

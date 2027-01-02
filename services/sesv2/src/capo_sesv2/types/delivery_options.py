@@ -27,12 +27,12 @@ class DeliveryOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeliveryOptions) -> dict:
+def _serialize_json(value: DeliveryOptions) -> dict:
     out: dict = {}
     if "tls_policy" in value:
         import capo_sesv2.types.tls_policy
 
-        out["TlsPolicy"] = capo_sesv2.types.tls_policy.serialize_json(
+        out["TlsPolicy"] = capo_sesv2.types.tls_policy._serialize_json(
             value["tls_policy"]
         )
     if "sending_pool_name" in value:
@@ -43,19 +43,19 @@ def serialize_json(value: DeliveryOptions) -> dict:
         import capo_sesv2.types.shared_pool_delivery_mode
 
         out["SharedPoolDeliveryMode"] = (
-            capo_sesv2.types.shared_pool_delivery_mode.serialize_json(
+            capo_sesv2.types.shared_pool_delivery_mode._serialize_json(
                 value["shared_pool_delivery_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeliveryOptions:
+def _deserialize_json(data: dict) -> DeliveryOptions:
     out: DeliveryOptions = {}  # type: ignore[typeddict-item]
     if data.get("TlsPolicy") is not None:
         import capo_sesv2.types.tls_policy
 
-        out["tls_policy"] = capo_sesv2.types.tls_policy.deserialize_json(
+        out["tls_policy"] = capo_sesv2.types.tls_policy._deserialize_json(
             data["TlsPolicy"]
         )
     if data.get("SendingPoolName") is not None:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DeliveryOptions:
         import capo_sesv2.types.shared_pool_delivery_mode
 
         out["shared_pool_delivery_mode"] = (
-            capo_sesv2.types.shared_pool_delivery_mode.deserialize_json(
+            capo_sesv2.types.shared_pool_delivery_mode._deserialize_json(
                 data["SharedPoolDeliveryMode"]
             )
         )

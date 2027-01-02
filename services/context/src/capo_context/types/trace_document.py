@@ -7,5 +7,5 @@ TraceDocument: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceDocument) -> TraceDocument:
+def _serialize_cbor(value: TraceDocument) -> TraceDocument:
     return value

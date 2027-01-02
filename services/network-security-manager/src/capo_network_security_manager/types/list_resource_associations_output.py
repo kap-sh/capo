@@ -17,7 +17,7 @@ class ListResourceAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceAssociationsOutput:
+def _deserialize_json(data: dict) -> ListResourceAssociationsOutput:
     out: ListResourceAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListResourceAssociationsOutput:
         import capo_network_security_manager.types.resource_association_list
 
         out["resource_associations"] = (
-            capo_network_security_manager.types.resource_association_list.deserialize_json(
+            capo_network_security_manager.types.resource_association_list._deserialize_json(
                 data["resourceAssociations"]
             )
         )

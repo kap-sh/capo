@@ -19,14 +19,16 @@ class DescribeModelPackageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelPackageInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeModelPackageInput) -> dict:
     out: dict = {}
     if "model_package_name" in value:
         out["ModelPackageName"] = value["model_package_name"]
     if "included_data" in value:
         import capo_sagemaker.types.included_data
 
-        out["IncludedData"] = capo_sagemaker.types.included_data.serialize_aws_json_1_1(
-            value["included_data"]
+        out["IncludedData"] = (
+            capo_sagemaker.types.included_data._serialize_aws_json_1_1(
+                value["included_data"]
+            )
         )
     return out

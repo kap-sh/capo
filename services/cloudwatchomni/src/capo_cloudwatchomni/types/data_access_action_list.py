@@ -11,5 +11,5 @@ DataAccessActionList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataAccessActionList) -> list:
+def _serialize_cbor(value: DataAccessActionList) -> list:
     return list(value)

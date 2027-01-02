@@ -42,7 +42,7 @@ class UpdateDomainAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainAssociationRequest) -> dict:
+def _serialize_json(value: UpdateDomainAssociationRequest) -> dict:
     out: dict = {}
     if "enable_auto_sub_domain" in value:
         out["enableAutoSubDomain"] = value["enable_auto_sub_domain"]
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateDomainAssociationRequest) -> dict:
         import capo_amplify.types.sub_domain_settings
 
         out["subDomainSettings"] = (
-            capo_amplify.types.sub_domain_settings.serialize_json(
+            capo_amplify.types.sub_domain_settings._serialize_json(
                 value["sub_domain_settings"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdateDomainAssociationRequest) -> dict:
         import capo_amplify.types.auto_sub_domain_creation_patterns
 
         out["autoSubDomainCreationPatterns"] = (
-            capo_amplify.types.auto_sub_domain_creation_patterns.serialize_json(
+            capo_amplify.types.auto_sub_domain_creation_patterns._serialize_json(
                 value["auto_sub_domain_creation_patterns"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: UpdateDomainAssociationRequest) -> dict:
         import capo_amplify.types.certificate_settings
 
         out["certificateSettings"] = (
-            capo_amplify.types.certificate_settings.serialize_json(
+            capo_amplify.types.certificate_settings._serialize_json(
                 value["certificate_settings"]
             )
         )

@@ -11,9 +11,9 @@ DataCatalogType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataCatalogType) -> str:
+def _serialize_json(value: DataCatalogType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataCatalogType:
+def _deserialize_json(data: str) -> DataCatalogType:
     return cast(DataCatalogType, data)

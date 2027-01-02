@@ -105,14 +105,14 @@ class CreateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentInput) -> dict:
+def _serialize_json(value: CreateEnvironmentInput) -> dict:
     out: dict = {}
     out["ExecutionRoleArn"] = value["execution_role_arn"]
     out["SourceBucketArn"] = value["source_bucket_arn"]
     out["DagS3Path"] = value["dag_s3_path"]
     import capo_mwaa.types.network_configuration
 
-    out["NetworkConfiguration"] = capo_mwaa.types.network_configuration.serialize_json(
+    out["NetworkConfiguration"] = capo_mwaa.types.network_configuration._serialize_json(
         value["network_configuration"]
     )
     if "plugins_s3_path" in value:
@@ -131,7 +131,7 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
         import capo_mwaa.types.airflow_configuration_options
 
         out["AirflowConfigurationOptions"] = (
-            capo_mwaa.types.airflow_configuration_options.serialize_json(
+            capo_mwaa.types.airflow_configuration_options._serialize_json(
                 value["airflow_configuration_options"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
         import capo_mwaa.types.logging_configuration_input
 
         out["LoggingConfiguration"] = (
-            capo_mwaa.types.logging_configuration_input.serialize_json(
+            capo_mwaa.types.logging_configuration_input._serialize_json(
                 value["logging_configuration"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
     if "tags" in value:
         import capo_mwaa.types.tag_map
 
-        out["Tags"] = capo_mwaa.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_mwaa.types.tag_map._serialize_json(value["tags"])
     if "webserver_access_mode" in value:
         out["WebserverAccessMode"] = value["webserver_access_mode"]
     if "min_workers" in value:
@@ -173,18 +173,18 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
         import capo_mwaa.types.identity_center_configuration
 
         out["IdentityCenterConfiguration"] = (
-            capo_mwaa.types.identity_center_configuration.serialize_json(
+            capo_mwaa.types.identity_center_configuration._serialize_json(
                 value["identity_center_configuration"]
             )
         )
     if "teams" in value:
         import capo_mwaa.types.team_map
 
-        out["Teams"] = capo_mwaa.types.team_map.serialize_json(value["teams"])
+        out["Teams"] = capo_mwaa.types.team_map._serialize_json(value["teams"])
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "airflow_configuration_options" in value:
         out["airflow_configuration_options"] = "*** Sensitive Data Redacted ***"

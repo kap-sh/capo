@@ -50,7 +50,7 @@ class DescribeComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeComponentResponse:
+def _deserialize_json(data: dict) -> DescribeComponentResponse:
     out: DescribeComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DescribeComponentResponse:
     if data.get("creationTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["creation_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     if data.get("publisher") is not None:
@@ -71,19 +71,21 @@ def deserialize_json(data: dict) -> DescribeComponentResponse:
     if data.get("status") is not None:
         import capo_greengrassv2.types.cloud_component_status
 
-        out["status"] = capo_greengrassv2.types.cloud_component_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_greengrassv2.types.cloud_component_status._deserialize_json(
+                data["status"]
+            )
         )
     if data.get("platforms") is not None:
         import capo_greengrassv2.types.component_platform_list
 
         out["platforms"] = (
-            capo_greengrassv2.types.component_platform_list.deserialize_json(
+            capo_greengrassv2.types.component_platform_list._deserialize_json(
                 data["platforms"]
             )
         )
     if data.get("tags") is not None:
         import capo_greengrassv2.types.tag_map
 
-        out["tags"] = capo_greengrassv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_greengrassv2.types.tag_map._deserialize_json(data["tags"])
     return out

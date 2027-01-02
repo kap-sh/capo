@@ -19,14 +19,14 @@ class BatchPutAssetPropertyValueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutAssetPropertyValueRequest) -> dict:
+def _serialize_json(value: BatchPutAssetPropertyValueRequest) -> dict:
     out: dict = {}
     if "enable_partial_entry_processing" in value:
         out["enablePartialEntryProcessing"] = value["enable_partial_entry_processing"]
     import capo_iotsitewise.types.put_asset_property_value_entries
 
     out["entries"] = (
-        capo_iotsitewise.types.put_asset_property_value_entries.serialize_json(
+        capo_iotsitewise.types.put_asset_property_value_entries._serialize_json(
             value["entries"]
         )
     )

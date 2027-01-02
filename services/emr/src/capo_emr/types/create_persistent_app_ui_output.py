@@ -19,7 +19,7 @@ class CreatePersistentAppUIOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreatePersistentAppUIOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreatePersistentAppUIOutput:
     out: CreatePersistentAppUIOutput = {}  # type: ignore[typeddict-item]
     if data.get("PersistentAppUIId") is not None:
         out["persistent_app_ui_id"] = data["PersistentAppUIId"]

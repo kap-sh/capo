@@ -8,6 +8,6 @@ class UpdateRumMetricDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRumMetricDefinitionResponse:
+def _deserialize_json(data: dict) -> UpdateRumMetricDefinitionResponse:
     out: UpdateRumMetricDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -48,12 +48,12 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_object_versions_output.ListObjectVersionsOutput:
     out: capo_s3.types.list_object_versions_output.ListObjectVersionsOutput = (
-        capo_s3.types.list_object_versions_output.deserialize_xml(
+        capo_s3.types.list_object_versions_output._deserialize_xml(
             fromstring(response.read())
         )
     )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -63,12 +63,12 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_object_versions_output.ListObjectVersionsOutput:
     out: capo_s3.types.list_object_versions_output.ListObjectVersionsOutput = (
-        capo_s3.types.list_object_versions_output.deserialize_xml(
+        capo_s3.types.list_object_versions_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -147,7 +147,7 @@ def build_request(
         params.append(
             (
                 "encoding-type",
-                capo_s3.types.encoding_type.to_xml_text(input_["encoding_type"]),
+                capo_s3.types.encoding_type._to_xml_text(input_["encoding_type"]),
             )
         )
     if "key_marker" in input_:
@@ -162,12 +162,12 @@ def build_request(
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "optional_object_attributes" in input_:
         headers["x-amz-optional-object-attributes"] = ", ".join(
-            capo_s3.types.optional_object_attributes.to_xml_text(item)
+            capo_s3.types.optional_object_attributes._to_xml_text(item)
             for item in input_["optional_object_attributes"]
         )
     body: bytes | None = None

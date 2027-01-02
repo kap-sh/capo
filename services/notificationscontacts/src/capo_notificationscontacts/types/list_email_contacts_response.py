@@ -16,7 +16,7 @@ class ListEmailContactsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEmailContactsResponse:
+def _deserialize_json(data: dict) -> ListEmailContactsResponse:
     out: ListEmailContactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListEmailContactsResponse:
         import capo_notificationscontacts.types.email_contacts
 
         out["email_contacts"] = (
-            capo_notificationscontacts.types.email_contacts.deserialize_json(
+            capo_notificationscontacts.types.email_contacts._deserialize_json(
                 data["emailContacts"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListEmailContactsResponse:
     return out
 
 
-def redact_sensitive(value: ListEmailContactsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEmailContactsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_contacts" in value:
         import capo_notificationscontacts.types.email_contacts
 
         out["email_contacts"] = (
-            capo_notificationscontacts.types.email_contacts.redact_sensitive(
+            capo_notificationscontacts.types.email_contacts._redact_sensitive(
                 value["email_contacts"]
             )
         )

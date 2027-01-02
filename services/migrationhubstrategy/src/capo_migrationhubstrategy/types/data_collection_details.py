@@ -35,7 +35,7 @@ class DataCollectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataCollectionDetails:
+def _deserialize_json(data: dict) -> DataCollectionDetails:
     out: DataCollectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -50,14 +50,16 @@ def deserialize_json(data: dict) -> DataCollectionDetails:
     if data.get("startTime") is not None:
         import capo_migrationhubstrategy.types.time_stamp
 
-        out["start_time"] = capo_migrationhubstrategy.types.time_stamp.deserialize_json(
-            data["startTime"]
+        out["start_time"] = (
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
+                data["startTime"]
+            )
         )
     if data.get("completionTime") is not None:
         import capo_migrationhubstrategy.types.time_stamp
 
         out["completion_time"] = (
-            capo_migrationhubstrategy.types.time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
                 data["completionTime"]
             )
         )

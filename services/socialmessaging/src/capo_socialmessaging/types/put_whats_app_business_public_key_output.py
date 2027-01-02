@@ -8,6 +8,6 @@ class PutWhatsAppBusinessPublicKeyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutWhatsAppBusinessPublicKeyOutput:
+def _deserialize_json(data: dict) -> PutWhatsAppBusinessPublicKeyOutput:
     out: PutWhatsAppBusinessPublicKeyOutput = {}  # type: ignore[typeddict-item]
     return out

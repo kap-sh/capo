@@ -17,18 +17,18 @@ class SingleMasterChannelEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleMasterChannelEndpointConfiguration) -> dict:
+def _serialize_json(value: SingleMasterChannelEndpointConfiguration) -> dict:
     out: dict = {}
     if "protocols" in value:
         import capo_kinesis_video.types.list_of_protocols
 
-        out["Protocols"] = capo_kinesis_video.types.list_of_protocols.serialize_json(
+        out["Protocols"] = capo_kinesis_video.types.list_of_protocols._serialize_json(
             value["protocols"]
         )
     if "role" in value:
         import capo_kinesis_video.types.channel_role
 
-        out["Role"] = capo_kinesis_video.types.channel_role.serialize_json(
+        out["Role"] = capo_kinesis_video.types.channel_role._serialize_json(
             value["role"]
         )
     return out

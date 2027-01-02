@@ -19,9 +19,11 @@ class BatchGetSchemaInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSchemaInput) -> dict:
+def _serialize_json(value: BatchGetSchemaInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.table_alias_list
 
-    out["names"] = capo_cleanrooms.types.table_alias_list.serialize_json(value["names"])
+    out["names"] = capo_cleanrooms.types.table_alias_list._serialize_json(
+        value["names"]
+    )
     return out

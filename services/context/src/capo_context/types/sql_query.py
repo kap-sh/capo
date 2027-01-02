@@ -17,18 +17,18 @@ class SqlQuery(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlQuery) -> dict:
+def _serialize_cbor(value: SqlQuery) -> dict:
     out: dict = {}
     out["statement"] = value["statement"]
     import capo_context.types.sql_table_reference_list
 
-    out["tables"] = capo_context.types.sql_table_reference_list.serialize_cbor(
+    out["tables"] = capo_context.types.sql_table_reference_list._serialize_cbor(
         value["tables"]
     )
     return out
 
 
-def redact_sensitive(value: SqlQuery) -> dict[str, Any]:
+def _redact_sensitive(value: SqlQuery) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "statement" in value:
         out["statement"] = "*** Sensitive Data Redacted ***"

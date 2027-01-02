@@ -16,13 +16,13 @@ class CreateStorageVirtualMachinePeerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateStorageVirtualMachinePeerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateStorageVirtualMachinePeerResponse:
     out: CreateStorageVirtualMachinePeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachinePeer") is not None:
         import capo_fsx.types.storage_virtual_machine_peer
 
         out["storage_virtual_machine_peer"] = (
-            capo_fsx.types.storage_virtual_machine_peer.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer._deserialize_aws_json_1_1(
                 data["StorageVirtualMachinePeer"]
             )
         )

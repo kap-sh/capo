@@ -11,7 +11,7 @@ DeliveryChannelList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeliveryChannelList:
+def _deserialize_aws_json_1_1(data: list) -> DeliveryChannelList:
     import capo_config_service.types.delivery_channel
 
     out: DeliveryChannelList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DeliveryChannelList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.delivery_channel.deserialize_aws_json_1_1(item)
+            capo_config_service.types.delivery_channel._deserialize_aws_json_1_1(item)
         )
     return out

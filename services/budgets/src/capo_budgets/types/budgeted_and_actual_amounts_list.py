@@ -11,7 +11,7 @@ BudgetedAndActualAmountsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BudgetedAndActualAmountsList:
+def _deserialize_aws_json_1_1(data: list) -> BudgetedAndActualAmountsList:
     import capo_budgets.types.budgeted_and_actual_amounts
 
     out: BudgetedAndActualAmountsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BudgetedAndActualAmountsList:
         if item is None:
             continue
         out.append(
-            capo_budgets.types.budgeted_and_actual_amounts.deserialize_aws_json_1_1(
+            capo_budgets.types.budgeted_and_actual_amounts._deserialize_aws_json_1_1(
                 item
             )
         )

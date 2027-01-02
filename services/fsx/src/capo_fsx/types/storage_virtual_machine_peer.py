@@ -60,7 +60,7 @@ class StorageVirtualMachinePeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
+def _deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
     out: StorageVirtualMachinePeer = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
         import capo_fsx.types.storage_virtual_machine_peer_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.storage_virtual_machine_peer_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -82,14 +82,14 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("PeerSvmName") is not None:
         out["peer_svm_name"] = data["PeerSvmName"]
     if data.get("PeerSvmAlias") is not None:
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
         import capo_fsx.types.storage_virtual_machine_peer_applications
 
         out["applications"] = (
-            capo_fsx.types.storage_virtual_machine_peer_applications.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_applications._deserialize_aws_json_1_1(
                 data["Applications"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
         import capo_fsx.types.storage_virtual_machine_peer_state
 
         out["state"] = (
-            capo_fsx.types.storage_virtual_machine_peer_state.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )

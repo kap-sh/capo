@@ -28,14 +28,14 @@ class AdministrativeOverride(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AdministrativeOverride:
+def _deserialize_query(el: Element) -> AdministrativeOverride:
     out: AdministrativeOverride = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")
     if child_state is not None:
         import capo_elastic_load_balancing_v2.types.target_administrative_override_state_enum
 
         out["state"] = (
-            capo_elastic_load_balancing_v2.types.target_administrative_override_state_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_administrative_override_state_enum._deserialize_query(
                 child_state
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> AdministrativeOverride:
         import capo_elastic_load_balancing_v2.types.target_administrative_override_reason_enum
 
         out["reason"] = (
-            capo_elastic_load_balancing_v2.types.target_administrative_override_reason_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_administrative_override_reason_enum._deserialize_query(
                 child_reason
             )
         )

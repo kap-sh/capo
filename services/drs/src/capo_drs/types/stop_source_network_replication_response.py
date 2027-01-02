@@ -14,23 +14,23 @@ class StopSourceNetworkReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopSourceNetworkReplicationResponse:
+def _deserialize_json(data: dict) -> StopSourceNetworkReplicationResponse:
     out: StopSourceNetworkReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceNetwork") is not None:
         import capo_drs.types.source_network
 
-        out["source_network"] = capo_drs.types.source_network.deserialize_json(
+        out["source_network"] = capo_drs.types.source_network._deserialize_json(
             data["sourceNetwork"]
         )
     return out
 
 
-def redact_sensitive(value: StopSourceNetworkReplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StopSourceNetworkReplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_network" in value:
         import capo_drs.types.source_network
 
-        out["source_network"] = capo_drs.types.source_network.redact_sensitive(
+        out["source_network"] = capo_drs.types.source_network._redact_sensitive(
             value["source_network"]
         )
     return out

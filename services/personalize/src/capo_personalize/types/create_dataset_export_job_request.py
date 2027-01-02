@@ -31,7 +31,7 @@ class CreateDatasetExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetExportJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["datasetArn"] = value["dataset_arn"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: CreateDatasetExportJobRequest) -> dict:
         import capo_personalize.types.ingestion_mode
 
         out["ingestionMode"] = (
-            capo_personalize.types.ingestion_mode.serialize_aws_json_1_1(
+            capo_personalize.types.ingestion_mode._serialize_aws_json_1_1(
                 value["ingestion_mode"]
             )
         )
@@ -47,21 +47,21 @@ def serialize_aws_json_1_1(value: CreateDatasetExportJobRequest) -> dict:
     import capo_personalize.types.dataset_export_job_output
 
     out["jobOutput"] = (
-        capo_personalize.types.dataset_export_job_output.serialize_aws_json_1_1(
+        capo_personalize.types.dataset_export_job_output._serialize_aws_json_1_1(
             value["job_output"]
         )
     )
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDatasetExportJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetExportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

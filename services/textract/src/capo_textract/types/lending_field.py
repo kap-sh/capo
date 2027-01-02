@@ -21,7 +21,7 @@ class LendingField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LendingField:
+def _deserialize_aws_json_1_1(data: dict) -> LendingField:
     out: LendingField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingField:
         import capo_textract.types.lending_detection
 
         out["key_detection"] = (
-            capo_textract.types.lending_detection.deserialize_aws_json_1_1(
+            capo_textract.types.lending_detection._deserialize_aws_json_1_1(
                 data["KeyDetection"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingField:
         import capo_textract.types.lending_detection_list
 
         out["value_detections"] = (
-            capo_textract.types.lending_detection_list.deserialize_aws_json_1_1(
+            capo_textract.types.lending_detection_list._deserialize_aws_json_1_1(
                 data["ValueDetections"]
             )
         )
@@ -45,21 +45,21 @@ def deserialize_aws_json_1_1(data: dict) -> LendingField:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LendingField:
+def _deserialize_cbor(data: dict) -> LendingField:
     out: LendingField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
     if data.get("KeyDetection") is not None:
         import capo_textract.types.lending_detection
 
-        out["key_detection"] = capo_textract.types.lending_detection.deserialize_cbor(
+        out["key_detection"] = capo_textract.types.lending_detection._deserialize_cbor(
             data["KeyDetection"]
         )
     if data.get("ValueDetections") is not None:
         import capo_textract.types.lending_detection_list
 
         out["value_detections"] = (
-            capo_textract.types.lending_detection_list.deserialize_cbor(
+            capo_textract.types.lending_detection_list._deserialize_cbor(
                 data["ValueDetections"]
             )
         )

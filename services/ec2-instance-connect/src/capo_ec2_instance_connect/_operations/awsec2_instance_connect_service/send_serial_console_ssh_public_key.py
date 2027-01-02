@@ -43,51 +43,51 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AuthException":
-            raise capo_ec2_instance_connect.errors.auth_exception.AuthException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.auth_exception.AuthException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EC2InstanceNotFoundException":
-            raise capo_ec2_instance_connect.errors.ec2_instance_not_found_exception.EC2InstanceNotFoundException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.ec2_instance_not_found_exception.EC2InstanceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EC2InstanceStateInvalidException":
-            raise capo_ec2_instance_connect.errors.ec2_instance_state_invalid_exception.EC2InstanceStateInvalidException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.ec2_instance_state_invalid_exception.EC2InstanceStateInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EC2InstanceTypeInvalidException":
-            raise capo_ec2_instance_connect.errors.ec2_instance_type_invalid_exception.EC2InstanceTypeInvalidException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.ec2_instance_type_invalid_exception.EC2InstanceTypeInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EC2InstanceUnavailableException":
-            raise capo_ec2_instance_connect.errors.ec2_instance_unavailable_exception.EC2InstanceUnavailableException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.ec2_instance_unavailable_exception.EC2InstanceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgsException":
-            raise capo_ec2_instance_connect.errors.invalid_args_exception.InvalidArgsException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.invalid_args_exception.InvalidArgsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SerialConsoleAccessDisabledException":
-            raise capo_ec2_instance_connect.errors.serial_console_access_disabled_exception.SerialConsoleAccessDisabledException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.serial_console_access_disabled_exception.SerialConsoleAccessDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SerialConsoleSessionLimitExceededException":
-            raise capo_ec2_instance_connect.errors.serial_console_session_limit_exceeded_exception.SerialConsoleSessionLimitExceededException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.serial_console_session_limit_exceeded_exception.SerialConsoleSessionLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SerialConsoleSessionUnavailableException":
-            raise capo_ec2_instance_connect.errors.serial_console_session_unavailable_exception.SerialConsoleSessionUnavailableException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.serial_console_session_unavailable_exception.SerialConsoleSessionUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SerialConsoleSessionUnsupportedException":
-            raise capo_ec2_instance_connect.errors.serial_console_session_unsupported_exception.SerialConsoleSessionUnsupportedException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.serial_console_session_unsupported_exception.SerialConsoleSessionUnsupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_ec2_instance_connect.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_ec2_instance_connect.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_ec2_instance_connect.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.SendSerialConsoleSSHPublicKeyResponse:
-    out: capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.SendSerialConsoleSSHPublicKeyResponse = capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.deserialize_aws_json_1_1(
+    out: capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.SendSerialConsoleSSHPublicKeyResponse = capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -106,7 +106,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.SendSerialConsoleSSHPublicKeyResponse:
-    out: capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.SendSerialConsoleSSHPublicKeyResponse = capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.deserialize_aws_json_1_1(
+    out: capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response.SendSerialConsoleSSHPublicKeyResponse = capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -161,7 +161,7 @@ def build_request(
         "AWSEC2InstanceConnectService.SendSerialConsoleSSHPublicKey"
     )
     body: bytes | None = json.dumps(
-        capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_request.serialize_aws_json_1_1(
+        capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

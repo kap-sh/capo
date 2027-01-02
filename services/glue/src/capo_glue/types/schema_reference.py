@@ -24,12 +24,12 @@ class SchemaReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaReference) -> dict:
+def _serialize_aws_json_1_1(value: SchemaReference) -> dict:
     out: dict = {}
     if "schema_id" in value:
         import capo_glue.types.schema_id
 
-        out["SchemaId"] = capo_glue.types.schema_id.serialize_aws_json_1_1(
+        out["SchemaId"] = capo_glue.types.schema_id._serialize_aws_json_1_1(
             value["schema_id"]
         )
     if "schema_version_id" in value:
@@ -39,12 +39,12 @@ def serialize_aws_json_1_1(value: SchemaReference) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaReference:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaReference:
     out: SchemaReference = {}  # type: ignore[typeddict-item]
     if data.get("SchemaId") is not None:
         import capo_glue.types.schema_id
 
-        out["schema_id"] = capo_glue.types.schema_id.deserialize_aws_json_1_1(
+        out["schema_id"] = capo_glue.types.schema_id._deserialize_aws_json_1_1(
             data["SchemaId"]
         )
     if data.get("SchemaVersionId") is not None:

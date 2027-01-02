@@ -22,7 +22,7 @@ class RegexMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegexMatchSet:
+def _deserialize_aws_json_1_1(data: dict) -> RegexMatchSet:
     out: RegexMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("RegexMatchSetId") is not None:
         out["regex_match_set_id"] = data["RegexMatchSetId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegexMatchSet:
         import capo_waf_regional.types.regex_match_tuples
 
         out["regex_match_tuples"] = (
-            capo_waf_regional.types.regex_match_tuples.deserialize_aws_json_1_1(
+            capo_waf_regional.types.regex_match_tuples._deserialize_aws_json_1_1(
                 data["RegexMatchTuples"]
             )
         )

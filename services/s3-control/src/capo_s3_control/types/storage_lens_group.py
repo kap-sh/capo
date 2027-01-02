@@ -25,12 +25,12 @@ class StorageLensGroup(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StorageLensGroup, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StorageLensGroup, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     import capo_s3_control.types.storage_lens_group_filter
 
-    capo_s3_control.types.storage_lens_group_filter.serialize_xml(
+    capo_s3_control.types.storage_lens_group_filter._serialize_xml(
         value["filter"], el, "Filter"
     )
     if "storage_lens_group_arn" in value:
@@ -39,7 +39,7 @@ def serialize_xml(value: StorageLensGroup, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensGroup:
+def _deserialize_xml(el: Element) -> StorageLensGroup:
     out: StorageLensGroup = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -50,8 +50,10 @@ def deserialize_xml(el: Element) -> StorageLensGroup:
     if child_filter is not None:
         import capo_s3_control.types.storage_lens_group_filter
 
-        out["filter"] = capo_s3_control.types.storage_lens_group_filter.deserialize_xml(
-            child_filter
+        out["filter"] = (
+            capo_s3_control.types.storage_lens_group_filter._deserialize_xml(
+                child_filter
+            )
         )
     else:
         raise DeserializationError("StorageLensGroup.filter required")

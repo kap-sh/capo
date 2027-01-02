@@ -11,7 +11,7 @@ GuardrailChecksPromptAttackResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailChecksPromptAttackResultList:
+def _deserialize_json(data: list) -> GuardrailChecksPromptAttackResultList:
     import capo_bedrock_runtime.types.guardrail_checks_prompt_attack_result_entry
 
     out: GuardrailChecksPromptAttackResultList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailChecksPromptAttackResultList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_result_entry.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_result_entry._deserialize_json(
                 item
             )
         )

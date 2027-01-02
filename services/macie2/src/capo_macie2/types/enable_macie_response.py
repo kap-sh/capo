@@ -8,6 +8,6 @@ class EnableMacieResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnableMacieResponse:
+def _deserialize_json(data: dict) -> EnableMacieResponse:
     out: EnableMacieResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -19,12 +19,12 @@ class NumberAttributeBoostingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberAttributeBoostingConfiguration) -> dict:
+def _serialize_json(value: NumberAttributeBoostingConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.document_attribute_boosting_level
 
     out["boostingLevel"] = (
-        capo_qbusiness.types.document_attribute_boosting_level.serialize_json(
+        capo_qbusiness.types.document_attribute_boosting_level._serialize_json(
             value["boosting_level"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: NumberAttributeBoostingConfiguration) -> dict:
         import capo_qbusiness.types.number_attribute_boosting_type
 
         out["boostingType"] = (
-            capo_qbusiness.types.number_attribute_boosting_type.serialize_json(
+            capo_qbusiness.types.number_attribute_boosting_type._serialize_json(
                 value["boosting_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NumberAttributeBoostingConfiguration:
+def _deserialize_json(data: dict) -> NumberAttributeBoostingConfiguration:
     out: NumberAttributeBoostingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("boostingLevel") is not None:
         import capo_qbusiness.types.document_attribute_boosting_level
 
         out["boosting_level"] = (
-            capo_qbusiness.types.document_attribute_boosting_level.deserialize_json(
+            capo_qbusiness.types.document_attribute_boosting_level._deserialize_json(
                 data["boostingLevel"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> NumberAttributeBoostingConfiguration:
         import capo_qbusiness.types.number_attribute_boosting_type
 
         out["boosting_type"] = (
-            capo_qbusiness.types.number_attribute_boosting_type.deserialize_json(
+            capo_qbusiness.types.number_attribute_boosting_type._deserialize_json(
                 data["boostingType"]
             )
         )

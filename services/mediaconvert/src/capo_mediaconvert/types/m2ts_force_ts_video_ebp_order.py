@@ -10,9 +10,9 @@ M2tsForceTsVideoEbpOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsForceTsVideoEbpOrder) -> str:
+def _serialize_json(value: M2tsForceTsVideoEbpOrder) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsForceTsVideoEbpOrder:
+def _deserialize_json(data: str) -> M2tsForceTsVideoEbpOrder:
     return cast(M2tsForceTsVideoEbpOrder, data)

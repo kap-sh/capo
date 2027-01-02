@@ -20,13 +20,13 @@ class CreateApplicationAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationAssignmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationAssignmentRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     out["PrincipalId"] = value["principal_id"]
     import capo_sso_admin.types.principal_type
 
-    out["PrincipalType"] = capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
+    out["PrincipalType"] = capo_sso_admin.types.principal_type._serialize_aws_json_1_1(
         value["principal_type"]
     )
     return out

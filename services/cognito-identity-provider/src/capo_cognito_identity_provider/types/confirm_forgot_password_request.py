@@ -43,7 +43,7 @@ class ConfirmForgotPasswordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmForgotPasswordRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfirmForgotPasswordRequest) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     if "secret_hash" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ConfirmForgotPasswordRequest) -> dict:
         import capo_cognito_identity_provider.types.analytics_metadata_type
 
         out["AnalyticsMetadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.analytics_metadata_type._serialize_aws_json_1_1(
                 value["analytics_metadata"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ConfirmForgotPasswordRequest) -> dict:
         import capo_cognito_identity_provider.types.user_context_data_type
 
         out["UserContextData"] = (
-            capo_cognito_identity_provider.types.user_context_data_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_context_data_type._serialize_aws_json_1_1(
                 value["user_context_data"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_aws_json_1_1(value: ConfirmForgotPasswordRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConfirmForgotPasswordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ConfirmForgotPasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

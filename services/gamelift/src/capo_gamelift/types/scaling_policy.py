@@ -65,7 +65,7 @@ class ScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
     out: ScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.scaling_status_type
 
         out["status"] = (
-            capo_gamelift.types.scaling_status_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.scaling_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.scaling_adjustment_type
 
         out["scaling_adjustment_type"] = (
-            capo_gamelift.types.scaling_adjustment_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.scaling_adjustment_type._deserialize_aws_json_1_1(
                 data["ScalingAdjustmentType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.comparison_operator_type
 
         out["comparison_operator"] = (
-            capo_gamelift.types.comparison_operator_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.comparison_operator_type._deserialize_aws_json_1_1(
                 data["ComparisonOperator"]
             )
         )
@@ -106,20 +106,20 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
     if data.get("MetricName") is not None:
         import capo_gamelift.types.metric_name
 
-        out["metric_name"] = capo_gamelift.types.metric_name.deserialize_aws_json_1_1(
+        out["metric_name"] = capo_gamelift.types.metric_name._deserialize_aws_json_1_1(
             data["MetricName"]
         )
     if data.get("PolicyType") is not None:
         import capo_gamelift.types.policy_type
 
-        out["policy_type"] = capo_gamelift.types.policy_type.deserialize_aws_json_1_1(
+        out["policy_type"] = capo_gamelift.types.policy_type._deserialize_aws_json_1_1(
             data["PolicyType"]
         )
     if data.get("TargetConfiguration") is not None:
         import capo_gamelift.types.target_configuration
 
         out["target_configuration"] = (
-            capo_gamelift.types.target_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.target_configuration._deserialize_aws_json_1_1(
                 data["TargetConfiguration"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.location_update_status
 
         out["update_status"] = (
-            capo_gamelift.types.location_update_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_update_status._deserialize_aws_json_1_1(
                 data["UpdateStatus"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ScalingPolicy:
+def _deserialize_cbor(data: dict) -> ScalingPolicy:
     out: ScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -148,7 +148,7 @@ def deserialize_cbor(data: dict) -> ScalingPolicy:
     if data.get("Status") is not None:
         import capo_gamelift.types.scaling_status_type
 
-        out["status"] = capo_gamelift.types.scaling_status_type.deserialize_cbor(
+        out["status"] = capo_gamelift.types.scaling_status_type._deserialize_cbor(
             data["Status"]
         )
     if data.get("ScalingAdjustment") is not None:
@@ -157,7 +157,7 @@ def deserialize_cbor(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.scaling_adjustment_type
 
         out["scaling_adjustment_type"] = (
-            capo_gamelift.types.scaling_adjustment_type.deserialize_cbor(
+            capo_gamelift.types.scaling_adjustment_type._deserialize_cbor(
                 data["ScalingAdjustmentType"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_cbor(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.comparison_operator_type
 
         out["comparison_operator"] = (
-            capo_gamelift.types.comparison_operator_type.deserialize_cbor(
+            capo_gamelift.types.comparison_operator_type._deserialize_cbor(
                 data["ComparisonOperator"]
             )
         )
@@ -176,20 +176,20 @@ def deserialize_cbor(data: dict) -> ScalingPolicy:
     if data.get("MetricName") is not None:
         import capo_gamelift.types.metric_name
 
-        out["metric_name"] = capo_gamelift.types.metric_name.deserialize_cbor(
+        out["metric_name"] = capo_gamelift.types.metric_name._deserialize_cbor(
             data["MetricName"]
         )
     if data.get("PolicyType") is not None:
         import capo_gamelift.types.policy_type
 
-        out["policy_type"] = capo_gamelift.types.policy_type.deserialize_cbor(
+        out["policy_type"] = capo_gamelift.types.policy_type._deserialize_cbor(
             data["PolicyType"]
         )
     if data.get("TargetConfiguration") is not None:
         import capo_gamelift.types.target_configuration
 
         out["target_configuration"] = (
-            capo_gamelift.types.target_configuration.deserialize_cbor(
+            capo_gamelift.types.target_configuration._deserialize_cbor(
                 data["TargetConfiguration"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_cbor(data: dict) -> ScalingPolicy:
         import capo_gamelift.types.location_update_status
 
         out["update_status"] = (
-            capo_gamelift.types.location_update_status.deserialize_cbor(
+            capo_gamelift.types.location_update_status._deserialize_cbor(
                 data["UpdateStatus"]
             )
         )

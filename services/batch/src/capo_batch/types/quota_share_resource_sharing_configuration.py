@@ -19,13 +19,13 @@ class QuotaShareResourceSharingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaShareResourceSharingConfiguration) -> dict:
+def _serialize_json(value: QuotaShareResourceSharingConfiguration) -> dict:
     out: dict = {}
     if "strategy" in value:
         import capo_batch.types.quota_share_resource_sharing_strategy
 
         out["strategy"] = (
-            capo_batch.types.quota_share_resource_sharing_strategy.serialize_json(
+            capo_batch.types.quota_share_resource_sharing_strategy._serialize_json(
                 value["strategy"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: QuotaShareResourceSharingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QuotaShareResourceSharingConfiguration:
+def _deserialize_json(data: dict) -> QuotaShareResourceSharingConfiguration:
     out: QuotaShareResourceSharingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("strategy") is not None:
         import capo_batch.types.quota_share_resource_sharing_strategy
 
         out["strategy"] = (
-            capo_batch.types.quota_share_resource_sharing_strategy.deserialize_json(
+            capo_batch.types.quota_share_resource_sharing_strategy._deserialize_json(
                 data["strategy"]
             )
         )

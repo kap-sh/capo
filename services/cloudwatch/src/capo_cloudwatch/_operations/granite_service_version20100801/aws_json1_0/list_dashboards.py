@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceFault":
-            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.list_dashboards_output.ListDashboardsOutput:
     out: capo_cloudwatch.types.list_dashboards_output.ListDashboardsOutput = (
-        capo_cloudwatch.types.list_dashboards_output.deserialize_aws_json_1_0(
+        capo_cloudwatch.types.list_dashboards_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.list_dashboards_output.ListDashboardsOutput:
     out: capo_cloudwatch.types.list_dashboards_output.ListDashboardsOutput = (
-        capo_cloudwatch.types.list_dashboards_output.deserialize_aws_json_1_0(
+        capo_cloudwatch.types.list_dashboards_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.ListDashboards"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.list_dashboards_input.serialize_aws_json_1_0(input_),
+        capo_cloudwatch.types.list_dashboards_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

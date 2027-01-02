@@ -17,12 +17,12 @@ class UpdateDatasetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDatasetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDatasetGroupRequest) -> dict:
     out: dict = {}
     out["DatasetGroupArn"] = value["dataset_group_arn"]
     import capo_forecast.types.arn_list
 
-    out["DatasetArns"] = capo_forecast.types.arn_list.serialize_aws_json_1_1(
+    out["DatasetArns"] = capo_forecast.types.arn_list._serialize_aws_json_1_1(
         value["dataset_arns"]
     )
     return out

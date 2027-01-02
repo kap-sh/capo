@@ -16,7 +16,7 @@ class HITLayoutParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HITLayoutParameter) -> dict:
+def _serialize_aws_json_1_1(value: HITLayoutParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]

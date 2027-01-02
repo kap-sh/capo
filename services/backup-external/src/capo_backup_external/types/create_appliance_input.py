@@ -32,13 +32,13 @@ class CreateApplianceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplianceInput) -> dict:
+def _serialize_json(value: CreateApplianceInput) -> dict:
     out: dict = {}
     out["ApplianceName"] = value["appliance_name"]
     import capo_backup_external.types.appliance_environment_type
 
     out["EnvironmentType"] = (
-        capo_backup_external.types.appliance_environment_type.serialize_json(
+        capo_backup_external.types.appliance_environment_type._serialize_json(
             value["environment_type"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: CreateApplianceInput) -> dict:
     import capo_backup_external.types.appliance_network_configuration_for_create
 
     out["NetworkConfiguration"] = (
-        capo_backup_external.types.appliance_network_configuration_for_create.serialize_json(
+        capo_backup_external.types.appliance_network_configuration_for_create._serialize_json(
             value["network_configuration"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_json(value: CreateApplianceInput) -> dict:
     if "tags" in value:
         import capo_backup_external.types.aws_tag_map
 
-        out["Tags"] = capo_backup_external.types.aws_tag_map.serialize_json(
+        out["Tags"] = capo_backup_external.types.aws_tag_map._serialize_json(
             value["tags"]
         )
     return out

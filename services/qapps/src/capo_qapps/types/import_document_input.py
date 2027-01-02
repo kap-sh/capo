@@ -29,7 +29,7 @@ class ImportDocumentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportDocumentInput) -> dict:
+def _serialize_json(value: ImportDocumentInput) -> dict:
     out: dict = {}
     out["cardId"] = value["card_id"]
     out["appId"] = value["app_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: ImportDocumentInput) -> dict:
     out["fileName"] = value["file_name"]
     import capo_qapps.types.document_scope
 
-    out["scope"] = capo_qapps.types.document_scope.serialize_json(value["scope"])
+    out["scope"] = capo_qapps.types.document_scope._serialize_json(value["scope"])
     if "session_id" in value:
         out["sessionId"] = value["session_id"]
     return out

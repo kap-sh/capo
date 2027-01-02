@@ -16,14 +16,14 @@ class FileCacheLustreMetadataConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileCacheLustreMetadataConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FileCacheLustreMetadataConfiguration) -> dict:
     out: dict = {}
     if "storage_capacity" in value:
         out["StorageCapacity"] = value["storage_capacity"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FileCacheLustreMetadataConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FileCacheLustreMetadataConfiguration:
     out: FileCacheLustreMetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StorageCapacity") is not None:
         out["storage_capacity"] = data["StorageCapacity"]

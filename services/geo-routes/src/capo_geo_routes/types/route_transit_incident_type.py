@@ -18,5 +18,5 @@ RouteTransitIncidentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteTransitIncidentType:
+def _deserialize_json(data: str) -> RouteTransitIncidentType:
     return cast(RouteTransitIncidentType, data)

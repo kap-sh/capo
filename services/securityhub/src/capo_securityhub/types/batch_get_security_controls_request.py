@@ -14,12 +14,12 @@ class BatchGetSecurityControlsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSecurityControlsRequest) -> dict:
+def _serialize_json(value: BatchGetSecurityControlsRequest) -> dict:
     out: dict = {}
     if "security_control_ids" in value:
         import capo_securityhub.types.string_list
 
-        out["SecurityControlIds"] = capo_securityhub.types.string_list.serialize_json(
+        out["SecurityControlIds"] = capo_securityhub.types.string_list._serialize_json(
             value["security_control_ids"]
         )
     return out

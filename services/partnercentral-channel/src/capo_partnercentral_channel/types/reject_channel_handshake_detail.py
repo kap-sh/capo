@@ -24,7 +24,7 @@ class RejectChannelHandshakeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RejectChannelHandshakeDetail:
+def _deserialize_aws_json_1_0(data: dict) -> RejectChannelHandshakeDetail:
     out: RejectChannelHandshakeDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> RejectChannelHandshakeDetail:
         import capo_partnercentral_channel.types.handshake_status
 
         out["status"] = (
-            capo_partnercentral_channel.types.handshake_status.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.handshake_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

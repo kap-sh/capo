@@ -45,13 +45,13 @@ class RouteFerryLegDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteFerryLegDetails:
+def _deserialize_json(data: dict) -> RouteFerryLegDetails:
     out: RouteFerryLegDetails = {}  # type: ignore[typeddict-item]
     if data.get("AfterTravelSteps") is not None:
         import capo_geo_routes.types.route_ferry_after_travel_step_list
 
         out["after_travel_steps"] = (
-            capo_geo_routes.types.route_ferry_after_travel_step_list.deserialize_json(
+            capo_geo_routes.types.route_ferry_after_travel_step_list._deserialize_json(
                 data["AfterTravelSteps"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
     if data.get("Arrival") is not None:
         import capo_geo_routes.types.route_ferry_arrival
 
-        out["arrival"] = capo_geo_routes.types.route_ferry_arrival.deserialize_json(
+        out["arrival"] = capo_geo_routes.types.route_ferry_arrival._deserialize_json(
             data["Arrival"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
         import capo_geo_routes.types.route_ferry_before_travel_step_list
 
         out["before_travel_steps"] = (
-            capo_geo_routes.types.route_ferry_before_travel_step_list.deserialize_json(
+            capo_geo_routes.types.route_ferry_before_travel_step_list._deserialize_json(
                 data["BeforeTravelSteps"]
             )
         )
@@ -78,16 +78,20 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
     if data.get("Departure") is not None:
         import capo_geo_routes.types.route_ferry_departure
 
-        out["departure"] = capo_geo_routes.types.route_ferry_departure.deserialize_json(
-            data["Departure"]
+        out["departure"] = (
+            capo_geo_routes.types.route_ferry_departure._deserialize_json(
+                data["Departure"]
+            )
         )
     else:
         raise DeserializationError("RouteFerryLegDetails.departure required")
     if data.get("Notices") is not None:
         import capo_geo_routes.types.route_ferry_notice_list
 
-        out["notices"] = capo_geo_routes.types.route_ferry_notice_list.deserialize_json(
-            data["Notices"]
+        out["notices"] = (
+            capo_geo_routes.types.route_ferry_notice_list._deserialize_json(
+                data["Notices"]
+            )
         )
     else:
         out["notices"] = []
@@ -95,7 +99,7 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
         import capo_geo_routes.types.route_pass_through_waypoint_list
 
         out["pass_through_waypoints"] = (
-            capo_geo_routes.types.route_pass_through_waypoint_list.deserialize_json(
+            capo_geo_routes.types.route_pass_through_waypoint_list._deserialize_json(
                 data["PassThroughWaypoints"]
             )
         )
@@ -106,7 +110,7 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
     if data.get("Spans") is not None:
         import capo_geo_routes.types.route_ferry_span_list
 
-        out["spans"] = capo_geo_routes.types.route_ferry_span_list.deserialize_json(
+        out["spans"] = capo_geo_routes.types.route_ferry_span_list._deserialize_json(
             data["Spans"]
         )
     else:
@@ -114,14 +118,14 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
     if data.get("Summary") is not None:
         import capo_geo_routes.types.route_ferry_summary
 
-        out["summary"] = capo_geo_routes.types.route_ferry_summary.deserialize_json(
+        out["summary"] = capo_geo_routes.types.route_ferry_summary._deserialize_json(
             data["Summary"]
         )
     if data.get("TravelSteps") is not None:
         import capo_geo_routes.types.route_ferry_travel_step_list
 
         out["travel_steps"] = (
-            capo_geo_routes.types.route_ferry_travel_step_list.deserialize_json(
+            capo_geo_routes.types.route_ferry_travel_step_list._deserialize_json(
                 data["TravelSteps"]
             )
         )
@@ -130,41 +134,43 @@ def deserialize_json(data: dict) -> RouteFerryLegDetails:
     return out
 
 
-def redact_sensitive(value: RouteFerryLegDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteFerryLegDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "after_travel_steps" in value:
         import capo_geo_routes.types.route_ferry_after_travel_step_list
 
         out["after_travel_steps"] = (
-            capo_geo_routes.types.route_ferry_after_travel_step_list.redact_sensitive(
+            capo_geo_routes.types.route_ferry_after_travel_step_list._redact_sensitive(
                 value["after_travel_steps"]
             )
         )
     if "arrival" in value:
         import capo_geo_routes.types.route_ferry_arrival
 
-        out["arrival"] = capo_geo_routes.types.route_ferry_arrival.redact_sensitive(
+        out["arrival"] = capo_geo_routes.types.route_ferry_arrival._redact_sensitive(
             value["arrival"]
         )
     if "before_travel_steps" in value:
         import capo_geo_routes.types.route_ferry_before_travel_step_list
 
         out["before_travel_steps"] = (
-            capo_geo_routes.types.route_ferry_before_travel_step_list.redact_sensitive(
+            capo_geo_routes.types.route_ferry_before_travel_step_list._redact_sensitive(
                 value["before_travel_steps"]
             )
         )
     if "departure" in value:
         import capo_geo_routes.types.route_ferry_departure
 
-        out["departure"] = capo_geo_routes.types.route_ferry_departure.redact_sensitive(
-            value["departure"]
+        out["departure"] = (
+            capo_geo_routes.types.route_ferry_departure._redact_sensitive(
+                value["departure"]
+            )
         )
     if "pass_through_waypoints" in value:
         import capo_geo_routes.types.route_pass_through_waypoint_list
 
         out["pass_through_waypoints"] = (
-            capo_geo_routes.types.route_pass_through_waypoint_list.redact_sensitive(
+            capo_geo_routes.types.route_pass_through_waypoint_list._redact_sensitive(
                 value["pass_through_waypoints"]
             )
         )
@@ -173,20 +179,20 @@ def redact_sensitive(value: RouteFerryLegDetails) -> dict[str, Any]:
     if "spans" in value:
         import capo_geo_routes.types.route_ferry_span_list
 
-        out["spans"] = capo_geo_routes.types.route_ferry_span_list.redact_sensitive(
+        out["spans"] = capo_geo_routes.types.route_ferry_span_list._redact_sensitive(
             value["spans"]
         )
     if "summary" in value:
         import capo_geo_routes.types.route_ferry_summary
 
-        out["summary"] = capo_geo_routes.types.route_ferry_summary.redact_sensitive(
+        out["summary"] = capo_geo_routes.types.route_ferry_summary._redact_sensitive(
             value["summary"]
         )
     if "travel_steps" in value:
         import capo_geo_routes.types.route_ferry_travel_step_list
 
         out["travel_steps"] = (
-            capo_geo_routes.types.route_ferry_travel_step_list.redact_sensitive(
+            capo_geo_routes.types.route_ferry_travel_step_list._redact_sensitive(
                 value["travel_steps"]
             )
         )

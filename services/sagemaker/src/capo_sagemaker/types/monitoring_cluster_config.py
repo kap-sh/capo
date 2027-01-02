@@ -29,7 +29,7 @@ class MonitoringClusterConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringClusterConfig) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringClusterConfig) -> dict:
     out: dict = {}
     if "instance_count" in value:
         out["InstanceCount"] = value["instance_count"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: MonitoringClusterConfig) -> dict:
         import capo_sagemaker.types.processing_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.processing_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: MonitoringClusterConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringClusterConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringClusterConfig:
     out: MonitoringClusterConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceCount") is not None:
         out["instance_count"] = data["InstanceCount"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringClusterConfig:
         import capo_sagemaker.types.processing_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.processing_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )

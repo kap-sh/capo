@@ -16,7 +16,7 @@ class DeleteDataQualityJobDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataQualityJobDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataQualityJobDefinitionRequest) -> dict:
     out: dict = {}
     if "job_definition_name" in value:
         out["JobDefinitionName"] = value["job_definition_name"]

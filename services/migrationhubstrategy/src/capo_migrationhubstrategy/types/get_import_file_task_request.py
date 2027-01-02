@@ -14,6 +14,6 @@ class GetImportFileTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImportFileTaskRequest) -> dict:
+def _serialize_json(value: GetImportFileTaskRequest) -> dict:
     out: dict = {}
     return out

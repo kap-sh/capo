@@ -19,29 +19,29 @@ class RegistryScanningRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistryScanningRule) -> dict:
+def _serialize_aws_json_1_1(value: RegistryScanningRule) -> dict:
     out: dict = {}
     import capo_ecr.types.scan_frequency
 
-    out["scanFrequency"] = capo_ecr.types.scan_frequency.serialize_aws_json_1_1(
+    out["scanFrequency"] = capo_ecr.types.scan_frequency._serialize_aws_json_1_1(
         value["scan_frequency"]
     )
     import capo_ecr.types.scanning_repository_filter_list
 
     out["repositoryFilters"] = (
-        capo_ecr.types.scanning_repository_filter_list.serialize_aws_json_1_1(
+        capo_ecr.types.scanning_repository_filter_list._serialize_aws_json_1_1(
             value["repository_filters"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegistryScanningRule:
+def _deserialize_aws_json_1_1(data: dict) -> RegistryScanningRule:
     out: RegistryScanningRule = {}  # type: ignore[typeddict-item]
     if data.get("scanFrequency") is not None:
         import capo_ecr.types.scan_frequency
 
-        out["scan_frequency"] = capo_ecr.types.scan_frequency.deserialize_aws_json_1_1(
+        out["scan_frequency"] = capo_ecr.types.scan_frequency._deserialize_aws_json_1_1(
             data["scanFrequency"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegistryScanningRule:
         import capo_ecr.types.scanning_repository_filter_list
 
         out["repository_filters"] = (
-            capo_ecr.types.scanning_repository_filter_list.deserialize_aws_json_1_1(
+            capo_ecr.types.scanning_repository_filter_list._deserialize_aws_json_1_1(
                 data["repositoryFilters"]
             )
         )

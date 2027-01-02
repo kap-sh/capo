@@ -19,6 +19,6 @@ class DeleteIdMappingTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIdMappingTableInput) -> dict:
+def _serialize_json(value: DeleteIdMappingTableInput) -> dict:
     out: dict = {}
     return out

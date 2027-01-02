@@ -29,7 +29,7 @@ class DescribeApplicationProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationProviderResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationProviderResponse:
     out: DescribeApplicationProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationProviderArn") is not None:
         out["application_provider_arn"] = data["ApplicationProviderArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationProviderResponse:
         import capo_sso_admin.types.federation_protocol
 
         out["federation_protocol"] = (
-            capo_sso_admin.types.federation_protocol.deserialize_aws_json_1_1(
+            capo_sso_admin.types.federation_protocol._deserialize_aws_json_1_1(
                 data["FederationProtocol"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationProviderResponse:
         import capo_sso_admin.types.display_data
 
         out["display_data"] = (
-            capo_sso_admin.types.display_data.deserialize_aws_json_1_1(
+            capo_sso_admin.types.display_data._deserialize_aws_json_1_1(
                 data["DisplayData"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationProviderResponse:
         import capo_sso_admin.types.resource_server_config
 
         out["resource_server_config"] = (
-            capo_sso_admin.types.resource_server_config.deserialize_aws_json_1_1(
+            capo_sso_admin.types.resource_server_config._deserialize_aws_json_1_1(
                 data["ResourceServerConfig"]
             )
         )

@@ -17,6 +17,6 @@ class ListQAppSessionDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQAppSessionDataInput) -> dict:
+def _serialize_json(value: ListQAppSessionDataInput) -> dict:
     out: dict = {}
     return out

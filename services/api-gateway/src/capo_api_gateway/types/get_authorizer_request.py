@@ -16,6 +16,6 @@ class GetAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAuthorizerRequest) -> dict:
+def _serialize_json(value: GetAuthorizerRequest) -> dict:
     out: dict = {}
     return out

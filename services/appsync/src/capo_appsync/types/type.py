@@ -26,7 +26,7 @@ class Type(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Type:
+def _deserialize_json(data: dict) -> Type:
     out: Type = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Type:
     if data.get("format") is not None:
         import capo_appsync.types.type_definition_format
 
-        out["format"] = capo_appsync.types.type_definition_format.deserialize_json(
+        out["format"] = capo_appsync.types.type_definition_format._deserialize_json(
             data["format"]
         )
     return out

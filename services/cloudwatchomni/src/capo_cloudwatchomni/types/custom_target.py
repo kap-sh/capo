@@ -11,7 +11,7 @@ class CustomTarget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomTarget) -> dict:
+def _serialize_cbor(value: CustomTarget) -> dict:
     out: dict = {}
     if "version" in value:
         out["version"] = value["version"]
@@ -20,7 +20,7 @@ def serialize_cbor(value: CustomTarget) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomTarget:
+def _deserialize_cbor(data: dict) -> CustomTarget:
     out: CustomTarget = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]

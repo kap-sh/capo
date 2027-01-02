@@ -11,9 +11,9 @@ TargetVisualList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetVisualList) -> list:
+def _serialize_json(value: TargetVisualList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TargetVisualList:
+def _deserialize_json(data: list) -> TargetVisualList:
     return [item for item in data if item is not None]

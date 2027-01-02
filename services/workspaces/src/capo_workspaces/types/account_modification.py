@@ -37,13 +37,13 @@ class AccountModification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountModification:
+def _deserialize_aws_json_1_1(data: dict) -> AccountModification:
     out: AccountModification = {}  # type: ignore[typeddict-item]
     if data.get("ModificationState") is not None:
         import capo_workspaces.types.dedicated_tenancy_modification_state_enum
 
         out["modification_state"] = (
-            capo_workspaces.types.dedicated_tenancy_modification_state_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.dedicated_tenancy_modification_state_enum._deserialize_aws_json_1_1(
                 data["ModificationState"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountModification:
         import capo_workspaces.types.dedicated_tenancy_support_result_enum
 
         out["dedicated_tenancy_support"] = (
-            capo_workspaces.types.dedicated_tenancy_support_result_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.dedicated_tenancy_support_result_enum._deserialize_aws_json_1_1(
                 data["DedicatedTenancySupport"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountModification:
     if data.get("StartTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["start_time"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("ErrorCode") is not None:
@@ -73,13 +73,13 @@ def deserialize_aws_json_1_1(data: dict) -> AccountModification:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccountModification:
+def _deserialize_cbor(data: dict) -> AccountModification:
     out: AccountModification = {}  # type: ignore[typeddict-item]
     if data.get("ModificationState") is not None:
         import capo_workspaces.types.dedicated_tenancy_modification_state_enum
 
         out["modification_state"] = (
-            capo_workspaces.types.dedicated_tenancy_modification_state_enum.deserialize_cbor(
+            capo_workspaces.types.dedicated_tenancy_modification_state_enum._deserialize_cbor(
                 data["ModificationState"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> AccountModification:
         import capo_workspaces.types.dedicated_tenancy_support_result_enum
 
         out["dedicated_tenancy_support"] = (
-            capo_workspaces.types.dedicated_tenancy_support_result_enum.deserialize_cbor(
+            capo_workspaces.types.dedicated_tenancy_support_result_enum._deserialize_cbor(
                 data["DedicatedTenancySupport"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> AccountModification:
     if data.get("StartTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["start_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("ErrorCode") is not None:

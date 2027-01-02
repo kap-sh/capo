@@ -30,7 +30,7 @@ class RepresentativeFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepresentativeFinding:
+def _deserialize_json(data: dict) -> RepresentativeFinding:
     out: RepresentativeFinding = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RepresentativeFinding:
     if data.get("riskLevel") is not None:
         import capo_guardduty.types.risk_level
 
-        out["risk_level"] = capo_guardduty.types.risk_level.deserialize_json(
+        out["risk_level"] = capo_guardduty.types.risk_level._deserialize_json(
             data["riskLevel"]
         )
     if data.get("riskRationale") is not None:

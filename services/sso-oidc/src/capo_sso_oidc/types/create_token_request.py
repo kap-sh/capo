@@ -38,7 +38,7 @@ class CreateTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTokenRequest) -> dict:
+def _serialize_json(value: CreateTokenRequest) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["clientSecret"] = value["client_secret"]
@@ -52,7 +52,7 @@ def serialize_json(value: CreateTokenRequest) -> dict:
     if "scope" in value:
         import capo_sso_oidc.types.scopes
 
-        out["scope"] = capo_sso_oidc.types.scopes.serialize_json(value["scope"])
+        out["scope"] = capo_sso_oidc.types.scopes._serialize_json(value["scope"])
     if "redirect_uri" in value:
         out["redirectUri"] = value["redirect_uri"]
     if "code_verifier" in value:
@@ -60,7 +60,7 @@ def serialize_json(value: CreateTokenRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

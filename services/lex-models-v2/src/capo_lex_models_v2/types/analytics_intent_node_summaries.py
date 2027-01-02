@@ -11,7 +11,7 @@ AnalyticsIntentNodeSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsIntentNodeSummaries:
+def _deserialize_json(data: list) -> AnalyticsIntentNodeSummaries:
     import capo_lex_models_v2.types.analytics_intent_node_summary
 
     out: AnalyticsIntentNodeSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalyticsIntentNodeSummaries:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.analytics_intent_node_summary.deserialize_json(
+            capo_lex_models_v2.types.analytics_intent_node_summary._deserialize_json(
                 item
             )
         )

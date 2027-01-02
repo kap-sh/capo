@@ -20,9 +20,9 @@ class DeleteProjectMembershipInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProjectMembershipInput) -> dict:
+def _serialize_json(value: DeleteProjectMembershipInput) -> dict:
     out: dict = {}
     import capo_datazone.types.member
 
-    out["member"] = capo_datazone.types.member.serialize_json(value["member"])
+    out["member"] = capo_datazone.types.member._serialize_json(value["member"])
     return out

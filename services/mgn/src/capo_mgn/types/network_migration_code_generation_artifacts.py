@@ -11,7 +11,7 @@ NetworkMigrationCodeGenerationArtifacts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkMigrationCodeGenerationArtifacts:
+def _deserialize_json(data: list) -> NetworkMigrationCodeGenerationArtifacts:
     import capo_mgn.types.network_migration_code_generation_artifact
 
     out: NetworkMigrationCodeGenerationArtifacts = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NetworkMigrationCodeGenerationArtifacts:
         if item is None:
             continue
         out.append(
-            capo_mgn.types.network_migration_code_generation_artifact.deserialize_json(
+            capo_mgn.types.network_migration_code_generation_artifact._deserialize_json(
                 item
             )
         )

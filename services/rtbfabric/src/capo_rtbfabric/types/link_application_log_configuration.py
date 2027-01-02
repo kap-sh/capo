@@ -18,23 +18,25 @@ class LinkApplicationLogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkApplicationLogConfiguration) -> dict:
+def _serialize_json(value: LinkApplicationLogConfiguration) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.link_application_log_sampling
 
-    out["sampling"] = capo_rtbfabric.types.link_application_log_sampling.serialize_json(
-        value["sampling"]
+    out["sampling"] = (
+        capo_rtbfabric.types.link_application_log_sampling._serialize_json(
+            value["sampling"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LinkApplicationLogConfiguration:
+def _deserialize_json(data: dict) -> LinkApplicationLogConfiguration:
     out: LinkApplicationLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sampling") is not None:
         import capo_rtbfabric.types.link_application_log_sampling
 
         out["sampling"] = (
-            capo_rtbfabric.types.link_application_log_sampling.deserialize_json(
+            capo_rtbfabric.types.link_application_log_sampling._deserialize_json(
                 data["sampling"]
             )
         )

@@ -8,6 +8,6 @@ class ApproveAssignmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApproveAssignmentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ApproveAssignmentResponse:
     out: ApproveAssignmentResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -20,7 +20,7 @@ class DisassociateTrialComponentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateTrialComponentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateTrialComponentRequest) -> dict:
     out: dict = {}
     if "trial_component_name" in value:
         out["TrialComponentName"] = value["trial_component_name"]

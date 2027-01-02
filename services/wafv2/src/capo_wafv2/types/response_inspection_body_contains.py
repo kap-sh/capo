@@ -17,32 +17,32 @@ class ResponseInspectionBodyContains(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseInspectionBodyContains) -> dict:
+def _serialize_aws_json_1_1(value: ResponseInspectionBodyContains) -> dict:
     out: dict = {}
     import capo_wafv2.types.response_inspection_body_contains_success_strings
 
     out["SuccessStrings"] = (
-        capo_wafv2.types.response_inspection_body_contains_success_strings.serialize_aws_json_1_1(
+        capo_wafv2.types.response_inspection_body_contains_success_strings._serialize_aws_json_1_1(
             value["success_strings"]
         )
     )
     import capo_wafv2.types.response_inspection_body_contains_failure_strings
 
     out["FailureStrings"] = (
-        capo_wafv2.types.response_inspection_body_contains_failure_strings.serialize_aws_json_1_1(
+        capo_wafv2.types.response_inspection_body_contains_failure_strings._serialize_aws_json_1_1(
             value["failure_strings"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionBodyContains:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseInspectionBodyContains:
     out: ResponseInspectionBodyContains = {}  # type: ignore[typeddict-item]
     if data.get("SuccessStrings") is not None:
         import capo_wafv2.types.response_inspection_body_contains_success_strings
 
         out["success_strings"] = (
-            capo_wafv2.types.response_inspection_body_contains_success_strings.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_body_contains_success_strings._deserialize_aws_json_1_1(
                 data["SuccessStrings"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionBodyContains:
         import capo_wafv2.types.response_inspection_body_contains_failure_strings
 
         out["failure_strings"] = (
-            capo_wafv2.types.response_inspection_body_contains_failure_strings.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_body_contains_failure_strings._deserialize_aws_json_1_1(
                 data["FailureStrings"]
             )
         )

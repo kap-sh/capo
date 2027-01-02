@@ -68,7 +68,7 @@ class Stage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Stage:
+def _deserialize_json(data: dict) -> Stage:
     out: Stage = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_api_gateway.types.cache_cluster_size
 
         out["cache_cluster_size"] = (
-            capo_api_gateway.types.cache_cluster_size.deserialize_json(
+            capo_api_gateway.types.cache_cluster_size._deserialize_json(
                 data["cacheClusterSize"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_api_gateway.types.cache_cluster_status
 
         out["cache_cluster_status"] = (
-            capo_api_gateway.types.cache_cluster_status.deserialize_json(
+            capo_api_gateway.types.cache_cluster_status._deserialize_json(
                 data["cacheClusterStatus"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_api_gateway.types.map_of_method_settings
 
         out["method_settings"] = (
-            capo_api_gateway.types.map_of_method_settings.deserialize_json(
+            capo_api_gateway.types.map_of_method_settings._deserialize_json(
                 data["methodSettings"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["variables"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["variables"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_api_gateway.types.access_log_settings
 
         out["access_log_settings"] = (
-            capo_api_gateway.types.access_log_settings.deserialize_json(
+            capo_api_gateway.types.access_log_settings._deserialize_json(
                 data["accessLogSettings"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> Stage:
         import capo_api_gateway.types.canary_settings
 
         out["canary_settings"] = (
-            capo_api_gateway.types.canary_settings.deserialize_json(
+            capo_api_gateway.types.canary_settings._deserialize_json(
                 data["canarySettings"]
             )
         )
@@ -141,19 +141,19 @@ def deserialize_json(data: dict) -> Stage:
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     if data.get("createdDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["created_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["created_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["createdDate"]
         )
     if data.get("lastUpdatedDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["last_updated_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["last_updated_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["lastUpdatedDate"]
         )
     return out

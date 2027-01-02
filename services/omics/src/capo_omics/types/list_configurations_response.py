@@ -19,12 +19,12 @@ class ListConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListConfigurationsResponse:
     out: ListConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_omics.types.configuration_list
 
-        out["items"] = capo_omics.types.configuration_list.deserialize_json(
+        out["items"] = capo_omics.types.configuration_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

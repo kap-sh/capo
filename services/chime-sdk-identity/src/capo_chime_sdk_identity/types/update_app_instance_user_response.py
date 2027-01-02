@@ -16,7 +16,7 @@ class UpdateAppInstanceUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAppInstanceUserResponse:
+def _deserialize_json(data: dict) -> UpdateAppInstanceUserResponse:
     out: UpdateAppInstanceUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:
         out["app_instance_user_arn"] = data["AppInstanceUserArn"]

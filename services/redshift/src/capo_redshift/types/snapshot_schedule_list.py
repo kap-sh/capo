@@ -13,19 +13,19 @@ SnapshotScheduleList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SnapshotScheduleList:
+def _deserialize_query(el: Element) -> SnapshotScheduleList:
     import capo_redshift.types.snapshot_schedule
 
     out: SnapshotScheduleList = []
     for child in el.findall("SnapshotSchedule"):
-        out.append(capo_redshift.types.snapshot_schedule.deserialize_query(child))
+        out.append(capo_redshift.types.snapshot_schedule._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SnapshotScheduleList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SnapshotScheduleList:
     import capo_redshift.types.snapshot_schedule
 
     out: SnapshotScheduleList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.snapshot_schedule.deserialize_query(child))
+        out.append(capo_redshift.types.snapshot_schedule._deserialize_query(child))
     return out

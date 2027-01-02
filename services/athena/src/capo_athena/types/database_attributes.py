@@ -7,5 +7,5 @@ DatabaseAttributes: TypeAlias = Literal["NAME",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseAttributes) -> str:
+def _serialize_json(value: DatabaseAttributes) -> str:
     return value

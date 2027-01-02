@@ -14,7 +14,7 @@ class VerifyTrustResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VerifyTrustResult:
+def _deserialize_aws_json_1_1(data: dict) -> VerifyTrustResult:
     out: VerifyTrustResult = {}  # type: ignore[typeddict-item]
     if data.get("TrustId") is not None:
         out["trust_id"] = data["TrustId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> VerifyTrustResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VerifyTrustResult:
+def _deserialize_cbor(data: dict) -> VerifyTrustResult:
     out: VerifyTrustResult = {}  # type: ignore[typeddict-item]
     if data.get("TrustId") is not None:
         out["trust_id"] = data["TrustId"]

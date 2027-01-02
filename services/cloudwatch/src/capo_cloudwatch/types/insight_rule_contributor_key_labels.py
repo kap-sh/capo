@@ -13,19 +13,19 @@ InsightRuleContributorKeyLabels: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InsightRuleContributorKeyLabels:
+def _deserialize_aws_json_1_0(data: list) -> InsightRuleContributorKeyLabels:
     return [item for item in data if item is not None]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRuleContributorKeyLabels:
+def _deserialize_query(el: Element) -> InsightRuleContributorKeyLabels:
     out: InsightRuleContributorKeyLabels = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> InsightRuleContributorKeyLabels:
     out: InsightRuleContributorKeyLabels = []
@@ -35,5 +35,5 @@ def deserialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InsightRuleContributorKeyLabels:
+def _deserialize_cbor(data: list) -> InsightRuleContributorKeyLabels:
     return [item for item in data if item is not None]

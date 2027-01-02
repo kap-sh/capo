@@ -27,26 +27,26 @@ class CreateComponentVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComponentVersionRequest) -> dict:
+def _serialize_json(value: CreateComponentVersionRequest) -> dict:
     out: dict = {}
     if "inline_recipe" in value:
         import capo_greengrassv2.types.recipe_blob
 
-        out["inlineRecipe"] = capo_greengrassv2.types.recipe_blob.serialize_json(
+        out["inlineRecipe"] = capo_greengrassv2.types.recipe_blob._serialize_json(
             value["inline_recipe"]
         )
     if "lambda_function" in value:
         import capo_greengrassv2.types.lambda_function_recipe_source
 
         out["lambdaFunction"] = (
-            capo_greengrassv2.types.lambda_function_recipe_source.serialize_json(
+            capo_greengrassv2.types.lambda_function_recipe_source._serialize_json(
                 value["lambda_function"]
             )
         )
     if "tags" in value:
         import capo_greengrassv2.types.tag_map
 
-        out["tags"] = capo_greengrassv2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_greengrassv2.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

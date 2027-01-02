@@ -16,22 +16,22 @@ class UserSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserSettings) -> dict:
+def _serialize_json(value: UserSettings) -> dict:
     out: dict = {}
     import capo_chime.types.telephony_settings
 
-    out["Telephony"] = capo_chime.types.telephony_settings.serialize_json(
+    out["Telephony"] = capo_chime.types.telephony_settings._serialize_json(
         value["telephony"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UserSettings:
+def _deserialize_json(data: dict) -> UserSettings:
     out: UserSettings = {}  # type: ignore[typeddict-item]
     if data.get("Telephony") is not None:
         import capo_chime.types.telephony_settings
 
-        out["telephony"] = capo_chime.types.telephony_settings.deserialize_json(
+        out["telephony"] = capo_chime.types.telephony_settings._deserialize_json(
             data["Telephony"]
         )
     else:

@@ -14,14 +14,14 @@ class StatisticalThreshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticalThreshold) -> dict:
+def _serialize_json(value: StatisticalThreshold) -> dict:
     out: dict = {}
     if "statistic" in value:
         out["statistic"] = value["statistic"]
     return out
 
 
-def deserialize_json(data: dict) -> StatisticalThreshold:
+def _deserialize_json(data: dict) -> StatisticalThreshold:
     out: StatisticalThreshold = {}  # type: ignore[typeddict-item]
     if data.get("statistic") is not None:
         out["statistic"] = data["statistic"]

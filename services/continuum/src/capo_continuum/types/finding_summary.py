@@ -86,7 +86,7 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSummary:
+def _deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("status") is not None:
         import capo_continuum.types.finding_status
 
-        out["status"] = capo_continuum.types.finding_status.deserialize_json(
+        out["status"] = capo_continuum.types.finding_status._deserialize_json(
             data["status"]
         )
     else:
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> FindingSummary:
         import capo_continuum.types.finding_discard_reason
 
         out["discard_reason"] = (
-            capo_continuum.types.finding_discard_reason.deserialize_json(
+            capo_continuum.types.finding_discard_reason._deserialize_json(
                 data["discardReason"]
             )
         )
@@ -182,14 +182,14 @@ def deserialize_json(data: dict) -> FindingSummary:
         import capo_continuum.types.code_source_repository
 
         out["source_repository"] = (
-            capo_continuum.types.code_source_repository.deserialize_json(
+            capo_continuum.types.code_source_repository._deserialize_json(
                 data["sourceRepository"]
             )
         )
     if data.get("type") is not None:
         import capo_continuum.types.finding_type
 
-        out["type"] = capo_continuum.types.finding_type.deserialize_json(data["type"])
+        out["type"] = capo_continuum.types.finding_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("severity") is not None:
         import capo_continuum.types.finding_severity_id
 
-        out["severity"] = capo_continuum.types.finding_severity_id.deserialize_json(
+        out["severity"] = capo_continuum.types.finding_severity_id._deserialize_json(
             data["severity"]
         )
     else:
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> FindingSummary:
         import capo_continuum.types.not_pursued_reason
 
         out["not_pursued_reason"] = (
-            capo_continuum.types.not_pursued_reason.deserialize_json(
+            capo_continuum.types.not_pursued_reason._deserialize_json(
                 data["notPursuedReason"]
             )
         )

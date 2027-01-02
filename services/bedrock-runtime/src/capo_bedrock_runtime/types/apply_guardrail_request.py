@@ -30,17 +30,17 @@ class ApplyGuardrailRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplyGuardrailRequest) -> dict:
+def _serialize_json(value: ApplyGuardrailRequest) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.guardrail_content_source
 
-    out["source"] = capo_bedrock_runtime.types.guardrail_content_source.serialize_json(
+    out["source"] = capo_bedrock_runtime.types.guardrail_content_source._serialize_json(
         value["source"]
     )
     import capo_bedrock_runtime.types.guardrail_content_block_list
 
     out["content"] = (
-        capo_bedrock_runtime.types.guardrail_content_block_list.serialize_json(
+        capo_bedrock_runtime.types.guardrail_content_block_list._serialize_json(
             value["content"]
         )
     )
@@ -48,20 +48,20 @@ def serialize_json(value: ApplyGuardrailRequest) -> dict:
         import capo_bedrock_runtime.types.guardrail_output_scope
 
         out["outputScope"] = (
-            capo_bedrock_runtime.types.guardrail_output_scope.serialize_json(
+            capo_bedrock_runtime.types.guardrail_output_scope._serialize_json(
                 value["output_scope"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ApplyGuardrailRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ApplyGuardrailRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_runtime.types.guardrail_content_block_list
 
         out["content"] = (
-            capo_bedrock_runtime.types.guardrail_content_block_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_content_block_list._redact_sensitive(
                 value["content"]
             )
         )

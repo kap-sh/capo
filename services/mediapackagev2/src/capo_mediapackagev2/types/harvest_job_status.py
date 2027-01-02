@@ -12,9 +12,9 @@ HarvestJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestJobStatus) -> str:
+def _serialize_json(value: HarvestJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarvestJobStatus:
+def _deserialize_json(data: str) -> HarvestJobStatus:
     return cast(HarvestJobStatus, data)

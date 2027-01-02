@@ -17,7 +17,7 @@ class ScanConditionPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanConditionPair) -> dict:
+def _serialize_json(value: ScanConditionPair) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -26,7 +26,7 @@ def serialize_json(value: ScanConditionPair) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScanConditionPair:
+def _deserialize_json(data: dict) -> ScanConditionPair:
     out: ScanConditionPair = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

@@ -19,13 +19,13 @@ class GetResourceConfigHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourceConfigHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourceConfigHistoryResponse:
     out: GetResourceConfigHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationItems") is not None:
         import capo_config_service.types.configuration_item_list
 
         out["configuration_items"] = (
-            capo_config_service.types.configuration_item_list.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_item_list._deserialize_aws_json_1_1(
                 data["configurationItems"]
             )
         )

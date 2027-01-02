@@ -51,13 +51,13 @@ class SavingsPlanOfferingRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SavingsPlanOfferingRate:
+def _deserialize_json(data: dict) -> SavingsPlanOfferingRate:
     out: SavingsPlanOfferingRate = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlanOffering") is not None:
         import capo_savingsplans.types.parent_savings_plan_offering
 
         out["savings_plan_offering"] = (
-            capo_savingsplans.types.parent_savings_plan_offering.deserialize_json(
+            capo_savingsplans.types.parent_savings_plan_offering._deserialize_json(
                 data["savingsPlanOffering"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> SavingsPlanOfferingRate:
     if data.get("unit") is not None:
         import capo_savingsplans.types.savings_plan_rate_unit
 
-        out["unit"] = capo_savingsplans.types.savings_plan_rate_unit.deserialize_json(
+        out["unit"] = capo_savingsplans.types.savings_plan_rate_unit._deserialize_json(
             data["unit"]
         )
     if data.get("productType") is not None:
         import capo_savingsplans.types.savings_plan_product_type
 
         out["product_type"] = (
-            capo_savingsplans.types.savings_plan_product_type.deserialize_json(
+            capo_savingsplans.types.savings_plan_product_type._deserialize_json(
                 data["productType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> SavingsPlanOfferingRate:
         import capo_savingsplans.types.savings_plan_rate_service_code
 
         out["service_code"] = (
-            capo_savingsplans.types.savings_plan_rate_service_code.deserialize_json(
+            capo_savingsplans.types.savings_plan_rate_service_code._deserialize_json(
                 data["serviceCode"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> SavingsPlanOfferingRate:
         import capo_savingsplans.types.savings_plan_offering_rate_property_list
 
         out["properties"] = (
-            capo_savingsplans.types.savings_plan_offering_rate_property_list.deserialize_json(
+            capo_savingsplans.types.savings_plan_offering_rate_property_list._deserialize_json(
                 data["properties"]
             )
         )

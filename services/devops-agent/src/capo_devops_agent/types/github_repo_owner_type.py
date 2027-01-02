@@ -10,9 +10,9 @@ GithubRepoOwnerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GithubRepoOwnerType) -> str:
+def _serialize_json(value: GithubRepoOwnerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GithubRepoOwnerType:
+def _deserialize_json(data: str) -> GithubRepoOwnerType:
     return cast(GithubRepoOwnerType, data)

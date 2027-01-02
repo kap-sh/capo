@@ -9,9 +9,9 @@ AxisBinding: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisBinding) -> str:
+def _serialize_json(value: AxisBinding) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AxisBinding:
+def _deserialize_json(data: str) -> AxisBinding:
     return cast(AxisBinding, data)

@@ -14,19 +14,19 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_forecast.types.tags._deserialize_aws_json_1_1(data["Tags"])
     return out
 
 
-def redact_sensitive(value: ListTagsForResourceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListTagsForResourceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

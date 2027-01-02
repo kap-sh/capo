@@ -25,13 +25,13 @@ class ListAccountActivitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAccountActivitiesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAccountActivitiesRequest) -> dict:
     out: dict = {}
     if "filter_activity_statuses" in value:
         import capo_freetier.types.filter_activity_statuses
 
         out["filterActivityStatuses"] = (
-            capo_freetier.types.filter_activity_statuses.serialize_aws_json_1_0(
+            capo_freetier.types.filter_activity_statuses._serialize_aws_json_1_0(
                 value["filter_activity_statuses"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: ListAccountActivitiesRequest) -> dict:
     if "language_code" in value:
         import capo_freetier.types.language_code
 
-        out["languageCode"] = capo_freetier.types.language_code.serialize_aws_json_1_0(
+        out["languageCode"] = capo_freetier.types.language_code._serialize_aws_json_1_0(
             value["language_code"]
         )
     return out

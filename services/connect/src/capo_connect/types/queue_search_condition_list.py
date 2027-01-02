@@ -11,10 +11,10 @@ QueueSearchConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueSearchConditionList) -> list:
+def _serialize_json(value: QueueSearchConditionList) -> list:
     import capo_connect.types.queue_search_criteria
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.queue_search_criteria.serialize_json(item))
+        out.append(capo_connect.types.queue_search_criteria._serialize_json(item))
     return out

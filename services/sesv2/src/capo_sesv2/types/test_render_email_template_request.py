@@ -17,7 +17,7 @@ class TestRenderEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRenderEmailTemplateRequest) -> dict:
+def _serialize_json(value: TestRenderEmailTemplateRequest) -> dict:
     out: dict = {}
     out["TemplateData"] = value["template_data"]
     return out

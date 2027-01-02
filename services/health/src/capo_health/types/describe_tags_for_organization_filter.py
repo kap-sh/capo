@@ -16,13 +16,13 @@ class DescribeTagsForOrganizationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsForOrganizationFilter) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTagsForOrganizationFilter) -> dict:
     out: dict = {}
     if "tag_types" in value:
         import capo_health.types.organization_tag_type_filter
 
         out["tagTypes"] = (
-            capo_health.types.organization_tag_type_filter.serialize_aws_json_1_1(
+            capo_health.types.organization_tag_type_filter._serialize_aws_json_1_1(
                 value["tag_types"]
             )
         )
@@ -30,12 +30,14 @@ def serialize_aws_json_1_1(value: DescribeTagsForOrganizationFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagsForOrganizationFilter) -> dict:
+def _serialize_cbor(value: DescribeTagsForOrganizationFilter) -> dict:
     out: dict = {}
     if "tag_types" in value:
         import capo_health.types.organization_tag_type_filter
 
-        out["tagTypes"] = capo_health.types.organization_tag_type_filter.serialize_cbor(
-            value["tag_types"]
+        out["tagTypes"] = (
+            capo_health.types.organization_tag_type_filter._serialize_cbor(
+                value["tag_types"]
+            )
         )
     return out

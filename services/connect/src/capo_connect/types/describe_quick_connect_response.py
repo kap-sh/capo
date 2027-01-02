@@ -14,12 +14,12 @@ class DescribeQuickConnectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeQuickConnectResponse:
+def _deserialize_json(data: dict) -> DescribeQuickConnectResponse:
     out: DescribeQuickConnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuickConnect") is not None:
         import capo_connect.types.quick_connect
 
-        out["quick_connect"] = capo_connect.types.quick_connect.deserialize_json(
+        out["quick_connect"] = capo_connect.types.quick_connect._deserialize_json(
             data["QuickConnect"]
         )
     return out

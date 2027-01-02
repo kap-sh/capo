@@ -11,7 +11,7 @@ BatchDeletePolicyAssignmentErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeletePolicyAssignmentErrorList:
+def _deserialize_json(data: list) -> BatchDeletePolicyAssignmentErrorList:
     import capo_quicksight.types.batch_delete_policy_assignment_error
 
     out: BatchDeletePolicyAssignmentErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeletePolicyAssignmentErrorList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.batch_delete_policy_assignment_error.deserialize_json(
+            capo_quicksight.types.batch_delete_policy_assignment_error._deserialize_json(
                 item
             )
         )

@@ -18,13 +18,13 @@ class ListSourcesForS3TableIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSourcesForS3TableIntegrationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSourcesForS3TableIntegrationResponse:
     out: ListSourcesForS3TableIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:
         import capo_cloudwatch_logs.types.s3_table_integration_sources
 
         out["sources"] = (
-            capo_cloudwatch_logs.types.s3_table_integration_sources.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_table_integration_sources._deserialize_aws_json_1_1(
                 data["sources"]
             )
         )

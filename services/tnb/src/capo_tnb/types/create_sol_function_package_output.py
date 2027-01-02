@@ -29,7 +29,7 @@ class CreateSolFunctionPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
+def _deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
     out: CreateSolFunctionPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
     if data.get("onboardingState") is not None:
         import capo_tnb.types.onboarding_state
 
-        out["onboarding_state"] = capo_tnb.types.onboarding_state.deserialize_json(
+        out["onboarding_state"] = capo_tnb.types.onboarding_state._deserialize_json(
             data["onboardingState"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
     if data.get("operationalState") is not None:
         import capo_tnb.types.operational_state
 
-        out["operational_state"] = capo_tnb.types.operational_state.deserialize_json(
+        out["operational_state"] = capo_tnb.types.operational_state._deserialize_json(
             data["operationalState"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
     if data.get("usageState") is not None:
         import capo_tnb.types.usage_state
 
-        out["usage_state"] = capo_tnb.types.usage_state.deserialize_json(
+        out["usage_state"] = capo_tnb.types.usage_state._deserialize_json(
             data["usageState"]
         )
     else:
@@ -76,11 +76,11 @@ def deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSolFunctionPackageOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSolFunctionPackageOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

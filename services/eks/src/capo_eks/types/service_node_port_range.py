@@ -16,14 +16,14 @@ class ServiceNodePortRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNodePortRange) -> dict:
+def _serialize_json(value: ServiceNodePortRange) -> dict:
     out: dict = {}
     out["minPort"] = value.get("min_port", 0)
     out["maxPort"] = value.get("max_port", 0)
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNodePortRange:
+def _deserialize_json(data: dict) -> ServiceNodePortRange:
     out: ServiceNodePortRange = {}  # type: ignore[typeddict-item]
     if data.get("minPort") is not None:
         out["min_port"] = data["minPort"]

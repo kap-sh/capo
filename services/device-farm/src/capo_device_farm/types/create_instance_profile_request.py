@@ -27,7 +27,7 @@ class CreateInstanceProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstanceProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInstanceProfileRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: CreateInstanceProfileRequest) -> dict:
         import capo_device_farm.types.package_ids
 
         out["excludeAppPackagesFromCleanup"] = (
-            capo_device_farm.types.package_ids.serialize_aws_json_1_1(
+            capo_device_farm.types.package_ids._serialize_aws_json_1_1(
                 value["exclude_app_packages_from_cleanup"]
             )
         )

@@ -53,7 +53,7 @@ class GetDetectorVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionResult:
     out: GetDetectorVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:
         out["detector_id"] = data["detectorId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionResult:
         import capo_frauddetector.types.list_of_strings
 
         out["external_model_endpoints"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["externalModelEndpoints"]
             )
         )
@@ -73,21 +73,21 @@ def deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionResult:
         import capo_frauddetector.types.list_of_model_versions
 
         out["model_versions"] = (
-            capo_frauddetector.types.list_of_model_versions.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_model_versions._deserialize_aws_json_1_1(
                 data["modelVersions"]
             )
         )
     if data.get("rules") is not None:
         import capo_frauddetector.types.rule_list
 
-        out["rules"] = capo_frauddetector.types.rule_list.deserialize_aws_json_1_1(
+        out["rules"] = capo_frauddetector.types.rule_list._deserialize_aws_json_1_1(
             data["rules"]
         )
     if data.get("status") is not None:
         import capo_frauddetector.types.detector_version_status
 
         out["status"] = (
-            capo_frauddetector.types.detector_version_status.deserialize_aws_json_1_1(
+            capo_frauddetector.types.detector_version_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionResult:
         import capo_frauddetector.types.rule_execution_mode
 
         out["rule_execution_mode"] = (
-            capo_frauddetector.types.rule_execution_mode.deserialize_aws_json_1_1(
+            capo_frauddetector.types.rule_execution_mode._deserialize_aws_json_1_1(
                 data["ruleExecutionMode"]
             )
         )

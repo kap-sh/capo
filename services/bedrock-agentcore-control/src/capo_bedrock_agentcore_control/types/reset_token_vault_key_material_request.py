@@ -16,7 +16,7 @@ class ResetTokenVaultKeyMaterialRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetTokenVaultKeyMaterialRequest) -> dict:
+def _serialize_json(value: ResetTokenVaultKeyMaterialRequest) -> dict:
     out: dict = {}
     out["tokenVaultId"] = value["token_vault_id"]
     return out

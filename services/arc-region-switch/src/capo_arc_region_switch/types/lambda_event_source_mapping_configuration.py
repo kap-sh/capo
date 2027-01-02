@@ -24,20 +24,20 @@ class LambdaEventSourceMappingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaEventSourceMappingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: LambdaEventSourceMappingConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.event_source_mapping_action
 
     out["action"] = (
-        capo_arc_region_switch.types.event_source_mapping_action.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.event_source_mapping_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
     import capo_arc_region_switch.types.region_event_source_mapping_map
 
     out["regionEventSourceMappings"] = (
-        capo_arc_region_switch.types.region_event_source_mapping_map.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.region_event_source_mapping_map._serialize_aws_json_1_0(
             value["region_event_source_mappings"]
         )
     )
@@ -45,14 +45,14 @@ def serialize_aws_json_1_0(value: LambdaEventSourceMappingConfiguration) -> dict
         import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingConfiguration:
     out: LambdaEventSourceMappingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingConfiguratio
         import capo_arc_region_switch.types.event_source_mapping_action
 
         out["action"] = (
-            capo_arc_region_switch.types.event_source_mapping_action.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.event_source_mapping_action._deserialize_aws_json_1_0(
                 data["action"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingConfiguratio
         import capo_arc_region_switch.types.region_event_source_mapping_map
 
         out["region_event_source_mappings"] = (
-            capo_arc_region_switch.types.region_event_source_mapping_map.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_event_source_mapping_map._deserialize_aws_json_1_0(
                 data["regionEventSourceMappings"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingConfiguratio
         import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -95,20 +95,20 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingConfiguratio
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaEventSourceMappingConfiguration) -> dict:
+def _serialize_cbor(value: LambdaEventSourceMappingConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.event_source_mapping_action
 
     out["action"] = (
-        capo_arc_region_switch.types.event_source_mapping_action.serialize_cbor(
+        capo_arc_region_switch.types.event_source_mapping_action._serialize_cbor(
             value["action"]
         )
     )
     import capo_arc_region_switch.types.region_event_source_mapping_map
 
     out["regionEventSourceMappings"] = (
-        capo_arc_region_switch.types.region_event_source_mapping_map.serialize_cbor(
+        capo_arc_region_switch.types.region_event_source_mapping_map._serialize_cbor(
             value["region_event_source_mappings"]
         )
     )
@@ -116,14 +116,14 @@ def serialize_cbor(value: LambdaEventSourceMappingConfiguration) -> dict:
         import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful.serialize_cbor(
+            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful._serialize_cbor(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> LambdaEventSourceMappingConfiguration:
+def _deserialize_cbor(data: dict) -> LambdaEventSourceMappingConfiguration:
     out: LambdaEventSourceMappingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> LambdaEventSourceMappingConfiguration:
         import capo_arc_region_switch.types.event_source_mapping_action
 
         out["action"] = (
-            capo_arc_region_switch.types.event_source_mapping_action.deserialize_cbor(
+            capo_arc_region_switch.types.event_source_mapping_action._deserialize_cbor(
                 data["action"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_cbor(data: dict) -> LambdaEventSourceMappingConfiguration:
         import capo_arc_region_switch.types.region_event_source_mapping_map
 
         out["region_event_source_mappings"] = (
-            capo_arc_region_switch.types.region_event_source_mapping_map.deserialize_cbor(
+            capo_arc_region_switch.types.region_event_source_mapping_map._deserialize_cbor(
                 data["regionEventSourceMappings"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> LambdaEventSourceMappingConfiguration:
         import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )

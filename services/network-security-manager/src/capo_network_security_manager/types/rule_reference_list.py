@@ -11,12 +11,12 @@ RuleReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleReferenceList) -> list:
+def _serialize_json(value: RuleReferenceList) -> list:
     import capo_network_security_manager.types.rule_reference
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_security_manager.types.rule_reference.serialize_json(item)
+            capo_network_security_manager.types.rule_reference._serialize_json(item)
         )
     return out

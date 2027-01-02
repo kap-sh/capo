@@ -34,27 +34,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DependencyTimeoutException":
-            raise capo_kms.errors.dependency_timeout_exception.DependencyTimeoutException.from_aws_json_1_1(
+            raise capo_kms.errors.dependency_timeout_exception.DependencyTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_kms.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInternalException":
-            raise capo_kms.errors.kms_internal_exception.KMSInternalException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_internal_exception.KMSInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInvalidStateException":
-            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_kms.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_kms.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_kms.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_kms.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.delete_imported_key_material_response.DeleteImportedKeyMaterialResponse:
-    out: capo_kms.types.delete_imported_key_material_response.DeleteImportedKeyMaterialResponse = capo_kms.types.delete_imported_key_material_response.deserialize_aws_json_1_1(
+    out: capo_kms.types.delete_imported_key_material_response.DeleteImportedKeyMaterialResponse = capo_kms.types.delete_imported_key_material_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -73,7 +73,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.delete_imported_key_material_response.DeleteImportedKeyMaterialResponse:
-    out: capo_kms.types.delete_imported_key_material_response.DeleteImportedKeyMaterialResponse = capo_kms.types.delete_imported_key_material_response.deserialize_aws_json_1_1(
+    out: capo_kms.types.delete_imported_key_material_response.DeleteImportedKeyMaterialResponse = capo_kms.types.delete_imported_key_material_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "TrentService.DeleteImportedKeyMaterial"
     body: bytes | None = json.dumps(
-        capo_kms.types.delete_imported_key_material_request.serialize_aws_json_1_1(
+        capo_kms.types.delete_imported_key_material_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -8,6 +8,6 @@ class RemoveThingFromThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveThingFromThingGroupResponse:
+def _deserialize_json(data: dict) -> RemoveThingFromThingGroupResponse:
     out: RemoveThingFromThingGroupResponse = {}  # type: ignore[typeddict-item]
     return out

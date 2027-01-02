@@ -29,7 +29,7 @@ class ContentModerationDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContentModerationDetection:
+def _deserialize_aws_json_1_1(data: dict) -> ContentModerationDetection:
     out: ContentModerationDetection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContentModerationDetection:
         import capo_rekognition.types.moderation_label
 
         out["moderation_label"] = (
-            capo_rekognition.types.moderation_label.deserialize_aws_json_1_1(
+            capo_rekognition.types.moderation_label._deserialize_aws_json_1_1(
                 data["ModerationLabel"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContentModerationDetection:
         import capo_rekognition.types.content_types
 
         out["content_types"] = (
-            capo_rekognition.types.content_types.deserialize_aws_json_1_1(
+            capo_rekognition.types.content_types._deserialize_aws_json_1_1(
                 data["ContentTypes"]
             )
         )

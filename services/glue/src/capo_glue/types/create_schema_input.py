@@ -34,24 +34,24 @@ class CreateSchemaInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSchemaInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateSchemaInput) -> dict:
     out: dict = {}
     if "registry_id" in value:
         import capo_glue.types.registry_id
 
-        out["RegistryId"] = capo_glue.types.registry_id.serialize_aws_json_1_1(
+        out["RegistryId"] = capo_glue.types.registry_id._serialize_aws_json_1_1(
             value["registry_id"]
         )
     out["SchemaName"] = value["schema_name"]
     import capo_glue.types.data_format
 
-    out["DataFormat"] = capo_glue.types.data_format.serialize_aws_json_1_1(
+    out["DataFormat"] = capo_glue.types.data_format._serialize_aws_json_1_1(
         value["data_format"]
     )
     if "compatibility" in value:
         import capo_glue.types.compatibility
 
-        out["Compatibility"] = capo_glue.types.compatibility.serialize_aws_json_1_1(
+        out["Compatibility"] = capo_glue.types.compatibility._serialize_aws_json_1_1(
             value["compatibility"]
         )
     if "description" in value:
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: CreateSchemaInput) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "schema_definition" in value:
         out["SchemaDefinition"] = value["schema_definition"]
     return out

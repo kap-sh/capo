@@ -6,7 +6,7 @@ ConditionKeyMap: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConditionKeyMap:
+def _deserialize_json(data: dict) -> ConditionKeyMap:
     out: ConditionKeyMap = {}
     for key, value in data.items():
         if value is None:

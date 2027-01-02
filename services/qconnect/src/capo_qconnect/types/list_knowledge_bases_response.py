@@ -19,13 +19,13 @@ class ListKnowledgeBasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
+def _deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
     out: ListKnowledgeBasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseSummaries") is not None:
         import capo_qconnect.types.knowledge_base_list
 
         out["knowledge_base_summaries"] = (
-            capo_qconnect.types.knowledge_base_list.deserialize_json(
+            capo_qconnect.types.knowledge_base_list._deserialize_json(
                 data["knowledgeBaseSummaries"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
     return out
 
 
-def redact_sensitive(value: ListKnowledgeBasesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListKnowledgeBasesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_summaries" in value:
         import capo_qconnect.types.knowledge_base_list
 
         out["knowledge_base_summaries"] = (
-            capo_qconnect.types.knowledge_base_list.redact_sensitive(
+            capo_qconnect.types.knowledge_base_list._redact_sensitive(
                 value["knowledge_base_summaries"]
             )
         )

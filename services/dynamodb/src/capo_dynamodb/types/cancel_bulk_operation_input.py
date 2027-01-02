@@ -14,7 +14,7 @@ class CancelBulkOperationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelBulkOperationInput) -> dict:
+def _serialize_aws_json_1_0(value: CancelBulkOperationInput) -> dict:
     out: dict = {}
     out["BulkOperationArn"] = value["bulk_operation_arn"]
     return out

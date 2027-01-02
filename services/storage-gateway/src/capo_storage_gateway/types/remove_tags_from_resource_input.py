@@ -17,12 +17,12 @@ class RemoveTagsFromResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromResourceInput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     import capo_storage_gateway.types.tag_keys
 
-    out["TagKeys"] = capo_storage_gateway.types.tag_keys.serialize_aws_json_1_1(
+    out["TagKeys"] = capo_storage_gateway.types.tag_keys._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     return out

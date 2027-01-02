@@ -28,7 +28,7 @@ AlternateIdentifier: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlternateIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: AlternateIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AlternateIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AlternateIdentifier) -> dict:
         import capo_identitystore.types.external_id
 
         return {
-            "ExternalId": capo_identitystore.types.external_id.serialize_aws_json_1_1(
+            "ExternalId": capo_identitystore.types.external_id._serialize_aws_json_1_1(
                 value["ExternalId"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: AlternateIdentifier) -> dict:
         import capo_identitystore.types.unique_attribute
 
         return {
-            "UniqueAttribute": capo_identitystore.types.unique_attribute.serialize_aws_json_1_1(
+            "UniqueAttribute": capo_identitystore.types.unique_attribute._serialize_aws_json_1_1(
                 value["UniqueAttribute"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_aws_json_1_1(value: AlternateIdentifier) -> dict:
         raise SerializationError("AlternateIdentifier: no variant present")
 
 
-def redact_sensitive(value: AlternateIdentifier) -> dict[str, Any]:
+def _redact_sensitive(value: AlternateIdentifier) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ExternalId" in value:
         import capo_identitystore.types.external_id
 
-        out["ExternalId"] = capo_identitystore.types.external_id.redact_sensitive(
+        out["ExternalId"] = capo_identitystore.types.external_id._redact_sensitive(
             value["ExternalId"]
         )
     return out

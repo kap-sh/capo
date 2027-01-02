@@ -21,7 +21,7 @@ class GetIpamPrefixListResolverVersionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamPrefixListResolverVersionsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamPrefixListResolverVersionsResult:
     out: GetIpamPrefixListResolverVersionsResult = {}  # type: ignore[typeddict-item]
     child_ipam_prefix_list_resolver_versions = el.find(
         "ipamPrefixListResolverVersionSet"
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetIpamPrefixListResolverVersionsResul
         import capo_ec2.types.ipam_prefix_list_resolver_version_set
 
         out["ipam_prefix_list_resolver_versions"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_version_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_version_set._deserialize_ec2_query(
                 child_ipam_prefix_list_resolver_versions
             )
         )

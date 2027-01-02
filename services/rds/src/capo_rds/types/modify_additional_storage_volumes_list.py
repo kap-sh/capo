@@ -11,7 +11,7 @@ ModifyAdditionalStorageVolumesList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyAdditionalStorageVolumesList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.modify_additional_storage_volume
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.modify_additional_storage_volume.serialize_query(
+        capo_rds.types.modify_additional_storage_volume._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ModifyAdditionalStorageVolumesList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.modify_additional_storage_volume
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.modify_additional_storage_volume.serialize_query(
+        capo_rds.types.modify_additional_storage_volume._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

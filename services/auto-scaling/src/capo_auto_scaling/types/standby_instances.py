@@ -12,19 +12,19 @@ StandbyInstances: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: StandbyInstances) -> str:
+def _to_query_text(value: StandbyInstances) -> str:
     return value
 
 
-def from_query_text(text: str) -> StandbyInstances:
+def _from_query_text(text: str) -> StandbyInstances:
     return cast(StandbyInstances, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: StandbyInstances, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> StandbyInstances:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StandbyInstances:
+    return _from_query_text(el.text or "")

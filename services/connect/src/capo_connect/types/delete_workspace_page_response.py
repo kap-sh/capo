@@ -8,6 +8,6 @@ class DeleteWorkspacePageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkspacePageResponse:
+def _deserialize_json(data: dict) -> DeleteWorkspacePageResponse:
     out: DeleteWorkspacePageResponse = {}  # type: ignore[typeddict-item]
     return out

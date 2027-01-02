@@ -14,12 +14,12 @@ class SnapStart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapStart) -> dict:
+def _serialize_json(value: SnapStart) -> dict:
     out: dict = {}
     if "apply_on" in value:
         import capo_lambda.types.snap_start_apply_on
 
-        out["ApplyOn"] = capo_lambda.types.snap_start_apply_on.serialize_json(
+        out["ApplyOn"] = capo_lambda.types.snap_start_apply_on._serialize_json(
             value["apply_on"]
         )
     return out

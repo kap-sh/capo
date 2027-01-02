@@ -16,7 +16,7 @@ class EpisodicConsolidationOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EpisodicConsolidationOverride:
+def _deserialize_json(data: dict) -> EpisodicConsolidationOverride:
     out: EpisodicConsolidationOverride = {}  # type: ignore[typeddict-item]
     if data.get("appendToPrompt") is not None:
         out["append_to_prompt"] = data["appendToPrompt"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> EpisodicConsolidationOverride:
     return out
 
 
-def redact_sensitive(value: EpisodicConsolidationOverride) -> dict[str, Any]:
+def _redact_sensitive(value: EpisodicConsolidationOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "append_to_prompt" in value:
         out["append_to_prompt"] = "*** Sensitive Data Redacted ***"

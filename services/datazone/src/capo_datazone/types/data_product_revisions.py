@@ -11,12 +11,12 @@ DataProductRevisions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataProductRevisions:
+def _deserialize_json(data: list) -> DataProductRevisions:
     import capo_datazone.types.data_product_revision
 
     out: DataProductRevisions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.data_product_revision.deserialize_json(item))
+        out.append(capo_datazone.types.data_product_revision._deserialize_json(item))
     return out

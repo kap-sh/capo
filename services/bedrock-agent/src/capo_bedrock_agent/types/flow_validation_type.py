@@ -40,5 +40,5 @@ FlowValidationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowValidationType:
+def _deserialize_json(data: str) -> FlowValidationType:
     return cast(FlowValidationType, data)

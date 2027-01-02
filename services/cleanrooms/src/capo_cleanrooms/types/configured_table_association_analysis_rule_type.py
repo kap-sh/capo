@@ -10,9 +10,9 @@ ConfiguredTableAssociationAnalysisRuleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAssociationAnalysisRuleType) -> str:
+def _serialize_json(value: ConfiguredTableAssociationAnalysisRuleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfiguredTableAssociationAnalysisRuleType:
+def _deserialize_json(data: str) -> ConfiguredTableAssociationAnalysisRuleType:
     return cast(ConfiguredTableAssociationAnalysisRuleType, data)

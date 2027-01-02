@@ -20,7 +20,7 @@ class BatchDataCaptureConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDataCaptureConfig) -> dict:
+def _serialize_aws_json_1_1(value: BatchDataCaptureConfig) -> dict:
     out: dict = {}
     if "destination_s3_uri" in value:
         out["DestinationS3Uri"] = value["destination_s3_uri"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: BatchDataCaptureConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchDataCaptureConfig:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDataCaptureConfig:
     out: BatchDataCaptureConfig = {}  # type: ignore[typeddict-item]
     if data.get("DestinationS3Uri") is not None:
         out["destination_s3_uri"] = data["DestinationS3Uri"]

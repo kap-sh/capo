@@ -19,13 +19,13 @@ class VpcCidrBlockState(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcCidrBlockState:
+def _deserialize_ec2_query(el: Element) -> VpcCidrBlockState:
     out: VpcCidrBlockState = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.vpc_cidr_block_state_code
 
-        out["state"] = capo_ec2.types.vpc_cidr_block_state_code.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.vpc_cidr_block_state_code._deserialize_ec2_query(
             child_state
         )
     child_status_message = el.find("statusMessage")

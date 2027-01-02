@@ -27,13 +27,13 @@ class BatchIsAuthorizedWithTokenOutputItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem:
+def _deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem:
     out: BatchIsAuthorizedWithTokenOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("request") is not None:
         import capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item
 
         out["request"] = (
-            capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item._deserialize_aws_json_1_0(
                 data["request"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem
         import capo_verifiedpermissions.types.decision
 
         out["decision"] = (
-            capo_verifiedpermissions.types.decision.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.decision._deserialize_aws_json_1_0(
                 data["decision"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem
         import capo_verifiedpermissions.types.determining_policy_list
 
         out["determining_policies"] = (
-            capo_verifiedpermissions.types.determining_policy_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.determining_policy_list._deserialize_aws_json_1_0(
                 data["determiningPolicies"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem
         import capo_verifiedpermissions.types.evaluation_error_list
 
         out["errors"] = (
-            capo_verifiedpermissions.types.evaluation_error_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.evaluation_error_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -78,13 +78,13 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem
     return out
 
 
-def redact_sensitive(value: BatchIsAuthorizedWithTokenOutputItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchIsAuthorizedWithTokenOutputItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request" in value:
         import capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item
 
         out["request"] = (
-            capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item.redact_sensitive(
+            capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item._redact_sensitive(
                 value["request"]
             )
         )
@@ -92,7 +92,7 @@ def redact_sensitive(value: BatchIsAuthorizedWithTokenOutputItem) -> dict[str, A
         import capo_verifiedpermissions.types.evaluation_error_list
 
         out["errors"] = (
-            capo_verifiedpermissions.types.evaluation_error_list.redact_sensitive(
+            capo_verifiedpermissions.types.evaluation_error_list._redact_sensitive(
                 value["errors"]
             )
         )

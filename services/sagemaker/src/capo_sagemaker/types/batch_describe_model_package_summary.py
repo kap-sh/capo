@@ -51,7 +51,7 @@ class BatchDescribeModelPackageSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
     out: BatchDescribeModelPackageSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupName") is not None:
         out["model_package_group_name"] = data["ModelPackageGroupName"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
         import capo_sagemaker.types.inference_specification
 
         out["inference_specification"] = (
-            capo_sagemaker.types.inference_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_specification._deserialize_aws_json_1_1(
                 data["InferenceSpecification"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
         import capo_sagemaker.types.model_package_status
 
         out["model_package_status"] = (
-            capo_sagemaker.types.model_package_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_status._deserialize_aws_json_1_1(
                 data["ModelPackageStatus"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
         import capo_sagemaker.types.model_approval_status
 
         out["model_approval_status"] = (
-            capo_sagemaker.types.model_approval_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_approval_status._deserialize_aws_json_1_1(
                 data["ModelApprovalStatus"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageSummary:
         import capo_sagemaker.types.model_package_registration_type
 
         out["model_package_registration_type"] = (
-            capo_sagemaker.types.model_package_registration_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_registration_type._deserialize_aws_json_1_1(
                 data["ModelPackageRegistrationType"]
             )
         )

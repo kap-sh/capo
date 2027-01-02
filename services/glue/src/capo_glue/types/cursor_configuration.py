@@ -20,31 +20,33 @@ class CursorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CursorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CursorConfiguration) -> dict:
     out: dict = {}
     import capo_glue.types.extracted_parameter
 
-    out["NextPage"] = capo_glue.types.extracted_parameter.serialize_aws_json_1_1(
+    out["NextPage"] = capo_glue.types.extracted_parameter._serialize_aws_json_1_1(
         value["next_page"]
     )
     if "limit_parameter" in value:
         import capo_glue.types.extracted_parameter
 
         out["LimitParameter"] = (
-            capo_glue.types.extracted_parameter.serialize_aws_json_1_1(
+            capo_glue.types.extracted_parameter._serialize_aws_json_1_1(
                 value["limit_parameter"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CursorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CursorConfiguration:
     out: CursorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("NextPage") is not None:
         import capo_glue.types.extracted_parameter
 
-        out["next_page"] = capo_glue.types.extracted_parameter.deserialize_aws_json_1_1(
-            data["NextPage"]
+        out["next_page"] = (
+            capo_glue.types.extracted_parameter._deserialize_aws_json_1_1(
+                data["NextPage"]
+            )
         )
     else:
         raise DeserializationError("CursorConfiguration.next_page required")
@@ -52,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> CursorConfiguration:
         import capo_glue.types.extracted_parameter
 
         out["limit_parameter"] = (
-            capo_glue.types.extracted_parameter.deserialize_aws_json_1_1(
+            capo_glue.types.extracted_parameter._deserialize_aws_json_1_1(
                 data["LimitParameter"]
             )
         )

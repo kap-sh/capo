@@ -13,5 +13,5 @@ DatasetExportJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DatasetExportJobStatus:
+def _deserialize_json(data: str) -> DatasetExportJobStatus:
     return cast(DatasetExportJobStatus, data)

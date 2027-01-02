@@ -41,7 +41,7 @@ class UpdateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppRequest) -> dict:
+def _serialize_json(value: UpdateAppRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "description" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateAppRequest) -> dict:
         import capo_resiliencehub.types.app_assessment_schedule_type
 
         out["assessmentSchedule"] = (
-            capo_resiliencehub.types.app_assessment_schedule_type.serialize_json(
+            capo_resiliencehub.types.app_assessment_schedule_type._serialize_json(
                 value["assessment_schedule"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: UpdateAppRequest) -> dict:
         import capo_resiliencehub.types.permission_model
 
         out["permissionModel"] = (
-            capo_resiliencehub.types.permission_model.serialize_json(
+            capo_resiliencehub.types.permission_model._serialize_json(
                 value["permission_model"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateAppRequest) -> dict:
         import capo_resiliencehub.types.event_subscription_list
 
         out["eventSubscriptions"] = (
-            capo_resiliencehub.types.event_subscription_list.serialize_json(
+            capo_resiliencehub.types.event_subscription_list._serialize_json(
                 value["event_subscriptions"]
             )
         )

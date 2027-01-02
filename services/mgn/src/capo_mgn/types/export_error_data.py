@@ -14,7 +14,7 @@ class ExportErrorData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportErrorData:
+def _deserialize_json(data: dict) -> ExportErrorData:
     out: ExportErrorData = {}  # type: ignore[typeddict-item]
     if data.get("rawError") is not None:
         out["raw_error"] = data["rawError"]

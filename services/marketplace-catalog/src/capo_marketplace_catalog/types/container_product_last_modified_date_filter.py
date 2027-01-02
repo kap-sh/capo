@@ -16,13 +16,13 @@ class ContainerProductLastModifiedDateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerProductLastModifiedDateFilter) -> dict:
+def _serialize_json(value: ContainerProductLastModifiedDateFilter) -> dict:
     out: dict = {}
     if "date_range" in value:
         import capo_marketplace_catalog.types.container_product_last_modified_date_filter_date_range
 
         out["DateRange"] = (
-            capo_marketplace_catalog.types.container_product_last_modified_date_filter_date_range.serialize_json(
+            capo_marketplace_catalog.types.container_product_last_modified_date_filter_date_range._serialize_json(
                 value["date_range"]
             )
         )

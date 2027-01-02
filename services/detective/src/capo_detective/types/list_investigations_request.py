@@ -28,7 +28,7 @@ class ListInvestigationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvestigationsRequest) -> dict:
+def _serialize_json(value: ListInvestigationsRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     if "next_token" in value:
@@ -38,13 +38,13 @@ def serialize_json(value: ListInvestigationsRequest) -> dict:
     if "filter_criteria" in value:
         import capo_detective.types.filter_criteria
 
-        out["FilterCriteria"] = capo_detective.types.filter_criteria.serialize_json(
+        out["FilterCriteria"] = capo_detective.types.filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     if "sort_criteria" in value:
         import capo_detective.types.sort_criteria
 
-        out["SortCriteria"] = capo_detective.types.sort_criteria.serialize_json(
+        out["SortCriteria"] = capo_detective.types.sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     return out

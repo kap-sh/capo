@@ -23,7 +23,7 @@ class Baseline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Baseline:
+def _deserialize_json(data: dict) -> Baseline:
     out: Baseline = {}  # type: ignore[typeddict-item]
     if data.get("totalFindings") is not None:
         out["total_findings"] = data["totalFindings"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> Baseline:
         import capo_guardduty.types.finding_type_classifications
 
         out["baseline_findings"] = (
-            capo_guardduty.types.finding_type_classifications.deserialize_json(
+            capo_guardduty.types.finding_type_classifications._deserialize_json(
                 data["baselineFindings"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Baseline:
         import capo_guardduty.types.finding_type_classifications
 
         out["anomalous_findings"] = (
-            capo_guardduty.types.finding_type_classifications.deserialize_json(
+            capo_guardduty.types.finding_type_classifications._deserialize_json(
                 data["anomalousFindings"]
             )
         )

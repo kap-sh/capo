@@ -19,6 +19,6 @@ class ListRecoveryPointsByLegalHoldInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPointsByLegalHoldInput) -> dict:
+def _serialize_json(value: ListRecoveryPointsByLegalHoldInput) -> dict:
     out: dict = {}
     return out

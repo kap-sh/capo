@@ -14,6 +14,6 @@ class CreateDataRetentionBotChallengeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataRetentionBotChallengeRequest) -> dict:
+def _serialize_json(value: CreateDataRetentionBotChallengeRequest) -> dict:
     out: dict = {}
     return out

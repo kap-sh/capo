@@ -24,12 +24,12 @@ class UpdateTableMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTableMigrationRequest) -> dict:
+def _serialize_json(value: UpdateTableMigrationRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.migration_requested_state
 
     out["requestedState"] = (
-        capo_s3tables.types.migration_requested_state.serialize_json(
+        capo_s3tables.types.migration_requested_state._serialize_json(
             value["requested_state"]
         )
     )

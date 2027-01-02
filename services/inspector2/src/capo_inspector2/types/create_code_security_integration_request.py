@@ -25,32 +25,34 @@ class CreateCodeSecurityIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeSecurityIntegrationRequest) -> dict:
+def _serialize_json(value: CreateCodeSecurityIntegrationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_inspector2.types.integration_type
 
-    out["type"] = capo_inspector2.types.integration_type.serialize_json(value["type"])
+    out["type"] = capo_inspector2.types.integration_type._serialize_json(value["type"])
     if "details" in value:
         import capo_inspector2.types.create_integration_detail
 
-        out["details"] = capo_inspector2.types.create_integration_detail.serialize_json(
-            value["details"]
+        out["details"] = (
+            capo_inspector2.types.create_integration_detail._serialize_json(
+                value["details"]
+            )
         )
     if "tags" in value:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateCodeSecurityIntegrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCodeSecurityIntegrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_inspector2.types.create_integration_detail
 
         out["details"] = (
-            capo_inspector2.types.create_integration_detail.redact_sensitive(
+            capo_inspector2.types.create_integration_detail._redact_sensitive(
                 value["details"]
             )
         )

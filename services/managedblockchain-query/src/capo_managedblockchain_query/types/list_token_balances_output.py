@@ -19,13 +19,13 @@ class ListTokenBalancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTokenBalancesOutput:
+def _deserialize_json(data: dict) -> ListTokenBalancesOutput:
     out: ListTokenBalancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("tokenBalances") is not None:
         import capo_managedblockchain_query.types.token_balance_list
 
         out["token_balances"] = (
-            capo_managedblockchain_query.types.token_balance_list.deserialize_json(
+            capo_managedblockchain_query.types.token_balance_list._deserialize_json(
                 data["tokenBalances"]
             )
         )

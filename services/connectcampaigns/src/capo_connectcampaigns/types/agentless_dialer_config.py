@@ -15,7 +15,7 @@ class AgentlessDialerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentlessDialerConfig) -> dict:
+def _serialize_json(value: AgentlessDialerConfig) -> dict:
     out: dict = {}
     if "dialing_capacity" in value:
         out["dialingCapacity"] = (
@@ -30,7 +30,7 @@ def serialize_json(value: AgentlessDialerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentlessDialerConfig:
+def _deserialize_json(data: dict) -> AgentlessDialerConfig:
     out: AgentlessDialerConfig = {}  # type: ignore[typeddict-item]
     if data.get("dialingCapacity") is not None:
         out["dialing_capacity"] = float(data["dialingCapacity"])

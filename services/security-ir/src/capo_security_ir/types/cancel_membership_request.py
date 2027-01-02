@@ -14,6 +14,6 @@ class CancelMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelMembershipRequest) -> dict:
+def _serialize_json(value: CancelMembershipRequest) -> dict:
     out: dict = {}
     return out

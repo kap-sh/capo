@@ -11,18 +11,18 @@ PreParseTextTransformations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreParseTextTransformations) -> list:
+def _serialize_aws_json_1_1(value: PreParseTextTransformations) -> list:
     import capo_wafv2.types.pre_parse_text_transformation
 
     out: list = []
     for item in value:
         out.append(
-            capo_wafv2.types.pre_parse_text_transformation.serialize_aws_json_1_1(item)
+            capo_wafv2.types.pre_parse_text_transformation._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PreParseTextTransformations:
+def _deserialize_aws_json_1_1(data: list) -> PreParseTextTransformations:
     import capo_wafv2.types.pre_parse_text_transformation
 
     out: PreParseTextTransformations = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: list) -> PreParseTextTransformations:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.pre_parse_text_transformation.deserialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformation._deserialize_aws_json_1_1(
                 item
             )
         )

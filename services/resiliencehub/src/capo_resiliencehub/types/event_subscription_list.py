@@ -11,21 +11,21 @@ EventSubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSubscriptionList) -> list:
+def _serialize_json(value: EventSubscriptionList) -> list:
     import capo_resiliencehub.types.event_subscription
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehub.types.event_subscription.serialize_json(item))
+        out.append(capo_resiliencehub.types.event_subscription._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EventSubscriptionList:
+def _deserialize_json(data: list) -> EventSubscriptionList:
     import capo_resiliencehub.types.event_subscription
 
     out: EventSubscriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.event_subscription.deserialize_json(item))
+        out.append(capo_resiliencehub.types.event_subscription._deserialize_json(item))
     return out

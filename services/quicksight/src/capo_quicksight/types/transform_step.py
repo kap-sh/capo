@@ -58,33 +58,33 @@ class TransformStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformStep) -> dict:
+def _serialize_json(value: TransformStep) -> dict:
     out: dict = {}
     if "import_table_step" in value:
         import capo_quicksight.types.import_table_operation
 
         out["ImportTableStep"] = (
-            capo_quicksight.types.import_table_operation.serialize_json(
+            capo_quicksight.types.import_table_operation._serialize_json(
                 value["import_table_step"]
             )
         )
     if "project_step" in value:
         import capo_quicksight.types.project_operation
 
-        out["ProjectStep"] = capo_quicksight.types.project_operation.serialize_json(
+        out["ProjectStep"] = capo_quicksight.types.project_operation._serialize_json(
             value["project_step"]
         )
     if "filters_step" in value:
         import capo_quicksight.types.filters_operation
 
-        out["FiltersStep"] = capo_quicksight.types.filters_operation.serialize_json(
+        out["FiltersStep"] = capo_quicksight.types.filters_operation._serialize_json(
             value["filters_step"]
         )
     if "create_columns_step" in value:
         import capo_quicksight.types.create_columns_operation
 
         out["CreateColumnsStep"] = (
-            capo_quicksight.types.create_columns_operation.serialize_json(
+            capo_quicksight.types.create_columns_operation._serialize_json(
                 value["create_columns_step"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: TransformStep) -> dict:
         import capo_quicksight.types.rename_columns_operation
 
         out["RenameColumnsStep"] = (
-            capo_quicksight.types.rename_columns_operation.serialize_json(
+            capo_quicksight.types.rename_columns_operation._serialize_json(
                 value["rename_columns_step"]
             )
         )
@@ -100,70 +100,72 @@ def serialize_json(value: TransformStep) -> dict:
         import capo_quicksight.types.cast_column_types_operation
 
         out["CastColumnTypesStep"] = (
-            capo_quicksight.types.cast_column_types_operation.serialize_json(
+            capo_quicksight.types.cast_column_types_operation._serialize_json(
                 value["cast_column_types_step"]
             )
         )
     if "join_step" in value:
         import capo_quicksight.types.join_operation
 
-        out["JoinStep"] = capo_quicksight.types.join_operation.serialize_json(
+        out["JoinStep"] = capo_quicksight.types.join_operation._serialize_json(
             value["join_step"]
         )
     if "aggregate_step" in value:
         import capo_quicksight.types.aggregate_operation
 
-        out["AggregateStep"] = capo_quicksight.types.aggregate_operation.serialize_json(
-            value["aggregate_step"]
+        out["AggregateStep"] = (
+            capo_quicksight.types.aggregate_operation._serialize_json(
+                value["aggregate_step"]
+            )
         )
     if "pivot_step" in value:
         import capo_quicksight.types.pivot_operation
 
-        out["PivotStep"] = capo_quicksight.types.pivot_operation.serialize_json(
+        out["PivotStep"] = capo_quicksight.types.pivot_operation._serialize_json(
             value["pivot_step"]
         )
     if "unpivot_step" in value:
         import capo_quicksight.types.unpivot_operation
 
-        out["UnpivotStep"] = capo_quicksight.types.unpivot_operation.serialize_json(
+        out["UnpivotStep"] = capo_quicksight.types.unpivot_operation._serialize_json(
             value["unpivot_step"]
         )
     if "append_step" in value:
         import capo_quicksight.types.append_operation
 
-        out["AppendStep"] = capo_quicksight.types.append_operation.serialize_json(
+        out["AppendStep"] = capo_quicksight.types.append_operation._serialize_json(
             value["append_step"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TransformStep:
+def _deserialize_json(data: dict) -> TransformStep:
     out: TransformStep = {}  # type: ignore[typeddict-item]
     if data.get("ImportTableStep") is not None:
         import capo_quicksight.types.import_table_operation
 
         out["import_table_step"] = (
-            capo_quicksight.types.import_table_operation.deserialize_json(
+            capo_quicksight.types.import_table_operation._deserialize_json(
                 data["ImportTableStep"]
             )
         )
     if data.get("ProjectStep") is not None:
         import capo_quicksight.types.project_operation
 
-        out["project_step"] = capo_quicksight.types.project_operation.deserialize_json(
+        out["project_step"] = capo_quicksight.types.project_operation._deserialize_json(
             data["ProjectStep"]
         )
     if data.get("FiltersStep") is not None:
         import capo_quicksight.types.filters_operation
 
-        out["filters_step"] = capo_quicksight.types.filters_operation.deserialize_json(
+        out["filters_step"] = capo_quicksight.types.filters_operation._deserialize_json(
             data["FiltersStep"]
         )
     if data.get("CreateColumnsStep") is not None:
         import capo_quicksight.types.create_columns_operation
 
         out["create_columns_step"] = (
-            capo_quicksight.types.create_columns_operation.deserialize_json(
+            capo_quicksight.types.create_columns_operation._deserialize_json(
                 data["CreateColumnsStep"]
             )
         )
@@ -171,7 +173,7 @@ def deserialize_json(data: dict) -> TransformStep:
         import capo_quicksight.types.rename_columns_operation
 
         out["rename_columns_step"] = (
-            capo_quicksight.types.rename_columns_operation.deserialize_json(
+            capo_quicksight.types.rename_columns_operation._deserialize_json(
                 data["RenameColumnsStep"]
             )
         )
@@ -179,65 +181,65 @@ def deserialize_json(data: dict) -> TransformStep:
         import capo_quicksight.types.cast_column_types_operation
 
         out["cast_column_types_step"] = (
-            capo_quicksight.types.cast_column_types_operation.deserialize_json(
+            capo_quicksight.types.cast_column_types_operation._deserialize_json(
                 data["CastColumnTypesStep"]
             )
         )
     if data.get("JoinStep") is not None:
         import capo_quicksight.types.join_operation
 
-        out["join_step"] = capo_quicksight.types.join_operation.deserialize_json(
+        out["join_step"] = capo_quicksight.types.join_operation._deserialize_json(
             data["JoinStep"]
         )
     if data.get("AggregateStep") is not None:
         import capo_quicksight.types.aggregate_operation
 
         out["aggregate_step"] = (
-            capo_quicksight.types.aggregate_operation.deserialize_json(
+            capo_quicksight.types.aggregate_operation._deserialize_json(
                 data["AggregateStep"]
             )
         )
     if data.get("PivotStep") is not None:
         import capo_quicksight.types.pivot_operation
 
-        out["pivot_step"] = capo_quicksight.types.pivot_operation.deserialize_json(
+        out["pivot_step"] = capo_quicksight.types.pivot_operation._deserialize_json(
             data["PivotStep"]
         )
     if data.get("UnpivotStep") is not None:
         import capo_quicksight.types.unpivot_operation
 
-        out["unpivot_step"] = capo_quicksight.types.unpivot_operation.deserialize_json(
+        out["unpivot_step"] = capo_quicksight.types.unpivot_operation._deserialize_json(
             data["UnpivotStep"]
         )
     if data.get("AppendStep") is not None:
         import capo_quicksight.types.append_operation
 
-        out["append_step"] = capo_quicksight.types.append_operation.deserialize_json(
+        out["append_step"] = capo_quicksight.types.append_operation._deserialize_json(
             data["AppendStep"]
         )
     return out
 
 
-def redact_sensitive(value: TransformStep) -> dict[str, Any]:
+def _redact_sensitive(value: TransformStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters_step" in value:
         import capo_quicksight.types.filters_operation
 
-        out["filters_step"] = capo_quicksight.types.filters_operation.redact_sensitive(
+        out["filters_step"] = capo_quicksight.types.filters_operation._redact_sensitive(
             value["filters_step"]
         )
     if "create_columns_step" in value:
         import capo_quicksight.types.create_columns_operation
 
         out["create_columns_step"] = (
-            capo_quicksight.types.create_columns_operation.redact_sensitive(
+            capo_quicksight.types.create_columns_operation._redact_sensitive(
                 value["create_columns_step"]
             )
         )
     if "join_step" in value:
         import capo_quicksight.types.join_operation
 
-        out["join_step"] = capo_quicksight.types.join_operation.redact_sensitive(
+        out["join_step"] = capo_quicksight.types.join_operation._redact_sensitive(
             value["join_step"]
         )
     return out

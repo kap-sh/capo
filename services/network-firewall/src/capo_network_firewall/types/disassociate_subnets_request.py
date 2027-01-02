@@ -23,7 +23,7 @@ class DisassociateSubnetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateSubnetsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateSubnetsRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -33,14 +33,14 @@ def serialize_aws_json_1_0(value: DisassociateSubnetsRequest) -> dict:
         out["FirewallName"] = value["firewall_name"]
     import capo_network_firewall.types.az_subnets
 
-    out["SubnetIds"] = capo_network_firewall.types.az_subnets.serialize_aws_json_1_0(
+    out["SubnetIds"] = capo_network_firewall.types.az_subnets._serialize_aws_json_1_0(
         value["subnet_ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateSubnetsRequest) -> dict:
+def _serialize_cbor(value: DisassociateSubnetsRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: DisassociateSubnetsRequest) -> dict:
         out["FirewallName"] = value["firewall_name"]
     import capo_network_firewall.types.az_subnets
 
-    out["SubnetIds"] = capo_network_firewall.types.az_subnets.serialize_cbor(
+    out["SubnetIds"] = capo_network_firewall.types.az_subnets._serialize_cbor(
         value["subnet_ids"]
     )
     return out

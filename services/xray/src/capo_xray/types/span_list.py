@@ -9,12 +9,12 @@ SpanList: TypeAlias = list["capo_xray.types.span.Span"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpanList:
+def _deserialize_json(data: list) -> SpanList:
     import capo_xray.types.span
 
     out: SpanList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.span.deserialize_json(item))
+        out.append(capo_xray.types.span._deserialize_json(item))
     return out

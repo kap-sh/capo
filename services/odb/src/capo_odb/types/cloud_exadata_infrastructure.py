@@ -103,7 +103,7 @@ class CloudExadataInfrastructure(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CloudExadataInfrastructure:
+def _deserialize_aws_json_1_0(data: dict) -> CloudExadataInfrastructure:
     out: CloudExadataInfrastructure = {}  # type: ignore[typeddict-item]
     if data.get("cloudExadataInfrastructureId") is not None:
         out["cloud_exadata_infrastructure_id"] = data["cloudExadataInfrastructureId"]
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudExadataInfrastructure:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudExadataInfrastructure:
         import capo_odb.types.customer_contacts
 
         out["customer_contacts_to_send_to_oci"] = (
-            capo_odb.types.customer_contacts.deserialize_aws_json_1_0(
+            capo_odb.types.customer_contacts._deserialize_aws_json_1_0(
                 data["customerContactsToSendToOCI"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudExadataInfrastructure:
         import capo_odb.types.maintenance_window
 
         out["maintenance_window"] = (
-            capo_odb.types.maintenance_window.deserialize_aws_json_1_0(
+            capo_odb.types.maintenance_window._deserialize_aws_json_1_0(
                 data["maintenanceWindow"]
             )
         )
@@ -204,27 +204,27 @@ def deserialize_aws_json_1_0(data: dict) -> CloudExadataInfrastructure:
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("exascaleConfiguration") is not None:
         import capo_odb.types.exascale_configuration
 
         out["exascale_configuration"] = (
-            capo_odb.types.exascale_configuration.deserialize_aws_json_1_0(
+            capo_odb.types.exascale_configuration._deserialize_aws_json_1_0(
                 data["exascaleConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CloudExadataInfrastructure) -> dict[str, Any]:
+def _redact_sensitive(value: CloudExadataInfrastructure) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_contacts_to_send_to_oci" in value:
         import capo_odb.types.customer_contacts
 
         out["customer_contacts_to_send_to_oci"] = (
-            capo_odb.types.customer_contacts.redact_sensitive(
+            capo_odb.types.customer_contacts._redact_sensitive(
                 value["customer_contacts_to_send_to_oci"]
             )
         )

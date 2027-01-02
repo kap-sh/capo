@@ -25,7 +25,7 @@ class TemplateLinkedPolicyDefinitionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TemplateLinkedPolicyDefinitionDetail:
+def _deserialize_aws_json_1_0(data: dict) -> TemplateLinkedPolicyDefinitionDetail:
     out: TemplateLinkedPolicyDefinitionDetail = {}  # type: ignore[typeddict-item]
     if data.get("policyTemplateId") is not None:
         out["policy_template_id"] = data["policyTemplateId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> TemplateLinkedPolicyDefinitionDetail
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["principal"]
             )
         )
@@ -43,20 +43,20 @@ def deserialize_aws_json_1_0(data: dict) -> TemplateLinkedPolicyDefinitionDetail
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["resource"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TemplateLinkedPolicyDefinitionDetail) -> dict[str, Any]:
+def _redact_sensitive(value: TemplateLinkedPolicyDefinitionDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["principal"]
             )
         )
@@ -64,7 +64,7 @@ def redact_sensitive(value: TemplateLinkedPolicyDefinitionDetail) -> dict[str, A
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["resource"]
             )
         )

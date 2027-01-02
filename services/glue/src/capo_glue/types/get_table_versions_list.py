@@ -9,12 +9,12 @@ GetTableVersionsList: TypeAlias = list["capo_glue.types.table_version.TableVersi
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GetTableVersionsList:
+def _deserialize_aws_json_1_1(data: list) -> GetTableVersionsList:
     import capo_glue.types.table_version
 
     out: GetTableVersionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.table_version.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.table_version._deserialize_aws_json_1_1(item))
     return out

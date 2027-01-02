@@ -6,9 +6,9 @@ ClientCredentialsSource: TypeAlias = Literal["PLAIN_CREDENTIALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCredentialsSource) -> str:
+def _serialize_json(value: ClientCredentialsSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClientCredentialsSource:
+def _deserialize_json(data: str) -> ClientCredentialsSource:
     return cast(ClientCredentialsSource, data)

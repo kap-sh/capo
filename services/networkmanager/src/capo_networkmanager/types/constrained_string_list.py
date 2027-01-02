@@ -11,9 +11,9 @@ ConstrainedStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConstrainedStringList) -> list:
+def _serialize_json(value: ConstrainedStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ConstrainedStringList:
+def _deserialize_json(data: list) -> ConstrainedStringList:
     return [item for item in data if item is not None]

@@ -9,9 +9,9 @@ SecurityGroupList: TypeAlias = list["capo_iot.types.security_group_id.SecurityGr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupList) -> list:
+def _serialize_json(value: SecurityGroupList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SecurityGroupList:
+def _deserialize_json(data: list) -> SecurityGroupList:
     return [item for item in data if item is not None]

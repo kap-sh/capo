@@ -19,19 +19,19 @@ class SchemaChangeRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaChangeRequestDetails) -> dict:
+def _serialize_json(value: SchemaChangeRequestDetails) -> dict:
     out: dict = {}
     if "changes" in value:
         import capo_dataexchange.types.list_of_schema_change_details
 
         out["Changes"] = (
-            capo_dataexchange.types.list_of_schema_change_details.serialize_json(
+            capo_dataexchange.types.list_of_schema_change_details._serialize_json(
                 value["changes"]
             )
         )
     import capo_dataexchange.types.timestamp
 
-    out["SchemaChangeAt"] = capo_dataexchange.types.timestamp.serialize_json(
+    out["SchemaChangeAt"] = capo_dataexchange.types.timestamp._serialize_json(
         value["schema_change_at"]
     )
     return out

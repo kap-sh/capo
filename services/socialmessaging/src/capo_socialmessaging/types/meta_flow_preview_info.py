@@ -17,7 +17,7 @@ class MetaFlowPreviewInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetaFlowPreviewInfo:
+def _deserialize_json(data: dict) -> MetaFlowPreviewInfo:
     out: MetaFlowPreviewInfo = {}  # type: ignore[typeddict-item]
     if data.get("previewUrl") is not None:
         out["preview_url"] = data["previewUrl"]

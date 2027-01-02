@@ -14,13 +14,13 @@ class BatchDeleteFeaturedResultsSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFeaturedResultsSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteFeaturedResultsSetResponse:
     out: BatchDeleteFeaturedResultsSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_kendra.types.batch_delete_featured_results_set_errors
 
         out["errors"] = (
-            capo_kendra.types.batch_delete_featured_results_set_errors.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_delete_featured_results_set_errors._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )

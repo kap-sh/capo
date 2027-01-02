@@ -16,26 +16,26 @@ class DestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationSettings) -> dict:
+def _serialize_json(value: DestinationSettings) -> dict:
     out: dict = {}
     if "s3_settings" in value:
         import capo_mediaconvert.types.s3_destination_settings
 
         out["s3Settings"] = (
-            capo_mediaconvert.types.s3_destination_settings.serialize_json(
+            capo_mediaconvert.types.s3_destination_settings._serialize_json(
                 value["s3_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationSettings:
+def _deserialize_json(data: dict) -> DestinationSettings:
     out: DestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("s3Settings") is not None:
         import capo_mediaconvert.types.s3_destination_settings
 
         out["s3_settings"] = (
-            capo_mediaconvert.types.s3_destination_settings.deserialize_json(
+            capo_mediaconvert.types.s3_destination_settings._deserialize_json(
                 data["s3Settings"]
             )
         )

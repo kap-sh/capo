@@ -16,13 +16,13 @@ class ListAcmeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAcmeEndpointsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAcmeEndpointsResponse:
     out: ListAcmeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeEndpoints") is not None:
         import capo_acm.types.acme_endpoint_list
 
         out["acme_endpoints"] = (
-            capo_acm.types.acme_endpoint_list.deserialize_aws_json_1_1(
+            capo_acm.types.acme_endpoint_list._deserialize_aws_json_1_1(
                 data["AcmeEndpoints"]
             )
         )

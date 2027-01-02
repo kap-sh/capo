@@ -30,7 +30,7 @@ class DescribeCustomVocabularyMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCustomVocabularyMetadataResponse:
+def _deserialize_json(data: dict) -> DescribeCustomVocabularyMetadataResponse:
     out: DescribeCustomVocabularyMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -42,21 +42,23 @@ def deserialize_json(data: dict) -> DescribeCustomVocabularyMetadataResponse:
         import capo_lex_models_v2.types.custom_vocabulary_status
 
         out["custom_vocabulary_status"] = (
-            capo_lex_models_v2.types.custom_vocabulary_status.deserialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_status._deserialize_json(
                 data["customVocabularyStatus"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

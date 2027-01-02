@@ -16,7 +16,7 @@ class DeleteAcmeDomainValidationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAcmeDomainValidationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAcmeDomainValidationRequest) -> dict:
     out: dict = {}
     out["AcmeDomainValidationArn"] = value["acme_domain_validation_arn"]
     return out

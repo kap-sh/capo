@@ -11,5 +11,5 @@ HybridJobAdditionalAttributeNamesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HybridJobAdditionalAttributeNamesList) -> list:
+def _serialize_json(value: HybridJobAdditionalAttributeNamesList) -> list:
     return list(value)

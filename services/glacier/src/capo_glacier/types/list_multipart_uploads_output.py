@@ -17,12 +17,12 @@ class ListMultipartUploadsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMultipartUploadsOutput:
+def _deserialize_json(data: dict) -> ListMultipartUploadsOutput:
     out: ListMultipartUploadsOutput = {}  # type: ignore[typeddict-item]
     if data.get("UploadsList") is not None:
         import capo_glacier.types.uploads_list
 
-        out["uploads_list"] = capo_glacier.types.uploads_list.deserialize_json(
+        out["uploads_list"] = capo_glacier.types.uploads_list._deserialize_json(
             data["UploadsList"]
         )
     if data.get("Marker") is not None:

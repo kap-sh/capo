@@ -14,6 +14,6 @@ class DeleteTableBucketEncryptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTableBucketEncryptionRequest) -> dict:
+def _serialize_json(value: DeleteTableBucketEncryptionRequest) -> dict:
     out: dict = {}
     return out

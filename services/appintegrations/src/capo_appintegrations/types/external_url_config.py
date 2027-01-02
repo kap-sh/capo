@@ -19,21 +19,21 @@ class ExternalUrlConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalUrlConfig) -> dict:
+def _serialize_json(value: ExternalUrlConfig) -> dict:
     out: dict = {}
     out["AccessUrl"] = value["access_url"]
     if "approved_origins" in value:
         import capo_appintegrations.types.application_approved_origins
 
         out["ApprovedOrigins"] = (
-            capo_appintegrations.types.application_approved_origins.serialize_json(
+            capo_appintegrations.types.application_approved_origins._serialize_json(
                 value["approved_origins"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalUrlConfig:
+def _deserialize_json(data: dict) -> ExternalUrlConfig:
     out: ExternalUrlConfig = {}  # type: ignore[typeddict-item]
     if data.get("AccessUrl") is not None:
         out["access_url"] = data["AccessUrl"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ExternalUrlConfig:
         import capo_appintegrations.types.application_approved_origins
 
         out["approved_origins"] = (
-            capo_appintegrations.types.application_approved_origins.deserialize_json(
+            capo_appintegrations.types.application_approved_origins._deserialize_json(
                 data["ApprovedOrigins"]
             )
         )

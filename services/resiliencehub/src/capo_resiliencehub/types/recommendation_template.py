@@ -54,13 +54,13 @@ class RecommendationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationTemplate:
+def _deserialize_json(data: dict) -> RecommendationTemplate:
     out: RecommendationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("templatesLocation") is not None:
         import capo_resiliencehub.types.s3_location
 
         out["templates_location"] = (
-            capo_resiliencehub.types.s3_location.deserialize_json(
+            capo_resiliencehub.types.s3_location._deserialize_json(
                 data["templatesLocation"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> RecommendationTemplate:
         import capo_resiliencehub.types.recommendation_id_list
 
         out["recommendation_ids"] = (
-            capo_resiliencehub.types.recommendation_id_list.deserialize_json(
+            capo_resiliencehub.types.recommendation_id_list._deserialize_json(
                 data["recommendationIds"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> RecommendationTemplate:
         import capo_resiliencehub.types.render_recommendation_type_list
 
         out["recommendation_types"] = (
-            capo_resiliencehub.types.render_recommendation_type_list.deserialize_json(
+            capo_resiliencehub.types.render_recommendation_type_list._deserialize_json(
                 data["recommendationTypes"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RecommendationTemplate:
     if data.get("format") is not None:
         import capo_resiliencehub.types.template_format
 
-        out["format"] = capo_resiliencehub.types.template_format.deserialize_json(
+        out["format"] = capo_resiliencehub.types.template_format._deserialize_json(
             data["format"]
         )
     else:
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> RecommendationTemplate:
         import capo_resiliencehub.types.recommendation_template_status
 
         out["status"] = (
-            capo_resiliencehub.types.recommendation_template_status.deserialize_json(
+            capo_resiliencehub.types.recommendation_template_status._deserialize_json(
                 data["status"]
             )
         )
@@ -128,25 +128,25 @@ def deserialize_json(data: dict) -> RecommendationTemplate:
     if data.get("startTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["start_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["start_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["end_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["end_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["endTime"]
         )
     if data.get("tags") is not None:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._deserialize_json(data["tags"])
     if data.get("needsReplacements") is not None:
         out["needs_replacements"] = data["needsReplacements"]
     return out
 
 
-def redact_sensitive(value: RecommendationTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

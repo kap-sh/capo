@@ -33,27 +33,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidActionDeclarationException":
-            raise capo_codepipeline.errors.invalid_action_declaration_exception.InvalidActionDeclarationException.from_cbor(
+            raise capo_codepipeline.errors.invalid_action_declaration_exception.InvalidActionDeclarationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidBlockerDeclarationException":
-            raise capo_codepipeline.errors.invalid_blocker_declaration_exception.InvalidBlockerDeclarationException.from_cbor(
+            raise capo_codepipeline.errors.invalid_blocker_declaration_exception.InvalidBlockerDeclarationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidStageDeclarationException":
-            raise capo_codepipeline.errors.invalid_stage_declaration_exception.InvalidStageDeclarationException.from_cbor(
+            raise capo_codepipeline.errors.invalid_stage_declaration_exception.InvalidStageDeclarationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidStructureException":
-            raise capo_codepipeline.errors.invalid_structure_exception.InvalidStructureException.from_cbor(
+            raise capo_codepipeline.errors.invalid_structure_exception.InvalidStructureException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput:
     out: capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput = (
-        capo_codepipeline.types.update_pipeline_output.deserialize_cbor(
+        capo_codepipeline.types.update_pipeline_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput:
     out: capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput = (
-        capo_codepipeline.types.update_pipeline_output.deserialize_cbor(
+        capo_codepipeline.types.update_pipeline_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.update_pipeline_input.serialize_cbor(input_)
+        capo_codepipeline.types.update_pipeline_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

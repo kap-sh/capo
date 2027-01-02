@@ -50,7 +50,7 @@ class PaymentManagerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentManagerSummary:
+def _deserialize_json(data: dict) -> PaymentManagerSummary:
     out: PaymentManagerSummary = {}  # type: ignore[typeddict-item]
     if data.get("paymentManagerArn") is not None:
         out["payment_manager_arn"] = data["paymentManagerArn"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PaymentManagerSummary:
         import capo_bedrock_agentcore_control.types.payments_authorizer_type
 
         out["authorizer_type"] = (
-            capo_bedrock_agentcore_control.types.payments_authorizer_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.payments_authorizer_type._deserialize_json(
                 data["authorizerType"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> PaymentManagerSummary:
         import capo_bedrock_agentcore_control.types.payment_manager_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.payment_manager_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_manager_status._deserialize_json(
                 data["status"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> PaymentManagerSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> PaymentManagerSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

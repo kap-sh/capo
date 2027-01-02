@@ -11,20 +11,20 @@ StepAdjustments: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepAdjustments) -> list:
+def _serialize_aws_json_1_1(value: StepAdjustments) -> list:
     import capo_application_auto_scaling.types.step_adjustment
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_auto_scaling.types.step_adjustment.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.step_adjustment._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> StepAdjustments:
+def _deserialize_aws_json_1_1(data: list) -> StepAdjustments:
     import capo_application_auto_scaling.types.step_adjustment
 
     out: StepAdjustments = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> StepAdjustments:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.step_adjustment.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.step_adjustment._deserialize_aws_json_1_1(
                 item
             )
         )

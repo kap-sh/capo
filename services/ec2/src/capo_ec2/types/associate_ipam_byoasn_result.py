@@ -16,13 +16,13 @@ class AssociateIpamByoasnResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateIpamByoasnResult:
+def _deserialize_ec2_query(el: Element) -> AssociateIpamByoasnResult:
     out: AssociateIpamByoasnResult = {}  # type: ignore[typeddict-item]
     child_asn_association = el.find("asnAssociation")
     if child_asn_association is not None:
         import capo_ec2.types.asn_association
 
-        out["asn_association"] = capo_ec2.types.asn_association.deserialize_ec2_query(
+        out["asn_association"] = capo_ec2.types.asn_association._deserialize_ec2_query(
             child_asn_association
         )
     return out

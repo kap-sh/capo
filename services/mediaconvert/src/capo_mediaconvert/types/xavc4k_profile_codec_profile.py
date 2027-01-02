@@ -10,9 +10,9 @@ Xavc4kProfileCodecProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Xavc4kProfileCodecProfile) -> str:
+def _serialize_json(value: Xavc4kProfileCodecProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Xavc4kProfileCodecProfile:
+def _deserialize_json(data: str) -> Xavc4kProfileCodecProfile:
     return cast(Xavc4kProfileCodecProfile, data)

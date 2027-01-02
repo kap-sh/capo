@@ -9,12 +9,12 @@ SearchResultList: TypeAlias = list["capo_iotsitewise.types.search_result.SearchR
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchResultList:
+def _deserialize_json(data: list) -> SearchResultList:
     import capo_iotsitewise.types.search_result
 
     out: SearchResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.search_result.deserialize_json(item))
+        out.append(capo_iotsitewise.types.search_result._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ ReactiveAnomalies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReactiveAnomalies:
+def _deserialize_json(data: list) -> ReactiveAnomalies:
     import capo_devops_guru.types.reactive_anomaly_summary
 
     out: ReactiveAnomalies = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReactiveAnomalies:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.reactive_anomaly_summary.deserialize_json(item)
+            capo_devops_guru.types.reactive_anomaly_summary._deserialize_json(item)
         )
     return out

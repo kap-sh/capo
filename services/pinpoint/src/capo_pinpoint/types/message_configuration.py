@@ -42,128 +42,130 @@ class MessageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageConfiguration) -> dict:
+def _serialize_json(value: MessageConfiguration) -> dict:
     out: dict = {}
     if "adm_message" in value:
         import capo_pinpoint.types.message
 
-        out["ADMMessage"] = capo_pinpoint.types.message.serialize_json(
+        out["ADMMessage"] = capo_pinpoint.types.message._serialize_json(
             value["adm_message"]
         )
     if "apns_message" in value:
         import capo_pinpoint.types.message
 
-        out["APNSMessage"] = capo_pinpoint.types.message.serialize_json(
+        out["APNSMessage"] = capo_pinpoint.types.message._serialize_json(
             value["apns_message"]
         )
     if "baidu_message" in value:
         import capo_pinpoint.types.message
 
-        out["BaiduMessage"] = capo_pinpoint.types.message.serialize_json(
+        out["BaiduMessage"] = capo_pinpoint.types.message._serialize_json(
             value["baidu_message"]
         )
     if "custom_message" in value:
         import capo_pinpoint.types.campaign_custom_message
 
         out["CustomMessage"] = (
-            capo_pinpoint.types.campaign_custom_message.serialize_json(
+            capo_pinpoint.types.campaign_custom_message._serialize_json(
                 value["custom_message"]
             )
         )
     if "default_message" in value:
         import capo_pinpoint.types.message
 
-        out["DefaultMessage"] = capo_pinpoint.types.message.serialize_json(
+        out["DefaultMessage"] = capo_pinpoint.types.message._serialize_json(
             value["default_message"]
         )
     if "email_message" in value:
         import capo_pinpoint.types.campaign_email_message
 
-        out["EmailMessage"] = capo_pinpoint.types.campaign_email_message.serialize_json(
-            value["email_message"]
+        out["EmailMessage"] = (
+            capo_pinpoint.types.campaign_email_message._serialize_json(
+                value["email_message"]
+            )
         )
     if "gcm_message" in value:
         import capo_pinpoint.types.message
 
-        out["GCMMessage"] = capo_pinpoint.types.message.serialize_json(
+        out["GCMMessage"] = capo_pinpoint.types.message._serialize_json(
             value["gcm_message"]
         )
     if "sms_message" in value:
         import capo_pinpoint.types.campaign_sms_message
 
-        out["SMSMessage"] = capo_pinpoint.types.campaign_sms_message.serialize_json(
+        out["SMSMessage"] = capo_pinpoint.types.campaign_sms_message._serialize_json(
             value["sms_message"]
         )
     if "in_app_message" in value:
         import capo_pinpoint.types.campaign_in_app_message
 
         out["InAppMessage"] = (
-            capo_pinpoint.types.campaign_in_app_message.serialize_json(
+            capo_pinpoint.types.campaign_in_app_message._serialize_json(
                 value["in_app_message"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MessageConfiguration:
+def _deserialize_json(data: dict) -> MessageConfiguration:
     out: MessageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ADMMessage") is not None:
         import capo_pinpoint.types.message
 
-        out["adm_message"] = capo_pinpoint.types.message.deserialize_json(
+        out["adm_message"] = capo_pinpoint.types.message._deserialize_json(
             data["ADMMessage"]
         )
     if data.get("APNSMessage") is not None:
         import capo_pinpoint.types.message
 
-        out["apns_message"] = capo_pinpoint.types.message.deserialize_json(
+        out["apns_message"] = capo_pinpoint.types.message._deserialize_json(
             data["APNSMessage"]
         )
     if data.get("BaiduMessage") is not None:
         import capo_pinpoint.types.message
 
-        out["baidu_message"] = capo_pinpoint.types.message.deserialize_json(
+        out["baidu_message"] = capo_pinpoint.types.message._deserialize_json(
             data["BaiduMessage"]
         )
     if data.get("CustomMessage") is not None:
         import capo_pinpoint.types.campaign_custom_message
 
         out["custom_message"] = (
-            capo_pinpoint.types.campaign_custom_message.deserialize_json(
+            capo_pinpoint.types.campaign_custom_message._deserialize_json(
                 data["CustomMessage"]
             )
         )
     if data.get("DefaultMessage") is not None:
         import capo_pinpoint.types.message
 
-        out["default_message"] = capo_pinpoint.types.message.deserialize_json(
+        out["default_message"] = capo_pinpoint.types.message._deserialize_json(
             data["DefaultMessage"]
         )
     if data.get("EmailMessage") is not None:
         import capo_pinpoint.types.campaign_email_message
 
         out["email_message"] = (
-            capo_pinpoint.types.campaign_email_message.deserialize_json(
+            capo_pinpoint.types.campaign_email_message._deserialize_json(
                 data["EmailMessage"]
             )
         )
     if data.get("GCMMessage") is not None:
         import capo_pinpoint.types.message
 
-        out["gcm_message"] = capo_pinpoint.types.message.deserialize_json(
+        out["gcm_message"] = capo_pinpoint.types.message._deserialize_json(
             data["GCMMessage"]
         )
     if data.get("SMSMessage") is not None:
         import capo_pinpoint.types.campaign_sms_message
 
-        out["sms_message"] = capo_pinpoint.types.campaign_sms_message.deserialize_json(
+        out["sms_message"] = capo_pinpoint.types.campaign_sms_message._deserialize_json(
             data["SMSMessage"]
         )
     if data.get("InAppMessage") is not None:
         import capo_pinpoint.types.campaign_in_app_message
 
         out["in_app_message"] = (
-            capo_pinpoint.types.campaign_in_app_message.deserialize_json(
+            capo_pinpoint.types.campaign_in_app_message._deserialize_json(
                 data["InAppMessage"]
             )
         )

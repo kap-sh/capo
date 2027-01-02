@@ -14,14 +14,14 @@ class ExpressGatewayRepositoryCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressGatewayRepositoryCredentials) -> dict:
+def _serialize_aws_json_1_1(value: ExpressGatewayRepositoryCredentials) -> dict:
     out: dict = {}
     if "credentials_parameter" in value:
         out["credentialsParameter"] = value["credentials_parameter"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayRepositoryCredentials:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayRepositoryCredentials:
     out: ExpressGatewayRepositoryCredentials = {}  # type: ignore[typeddict-item]
     if data.get("credentialsParameter") is not None:
         out["credentials_parameter"] = data["credentialsParameter"]

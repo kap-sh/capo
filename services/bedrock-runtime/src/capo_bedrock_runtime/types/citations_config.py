@@ -9,13 +9,13 @@ class CitationsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationsConfig) -> dict:
+def _serialize_json(value: CitationsConfig) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> CitationsConfig:
+def _deserialize_json(data: dict) -> CitationsConfig:
     out: CitationsConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

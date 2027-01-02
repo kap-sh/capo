@@ -17,13 +17,13 @@ class ListResourcesInProtectionGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesInProtectionGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourcesInProtectionGroupResponse:
     out: ListResourcesInProtectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArns") is not None:
         import capo_shield.types.resource_arn_list
 
         out["resource_arns"] = (
-            capo_shield.types.resource_arn_list.deserialize_aws_json_1_1(
+            capo_shield.types.resource_arn_list._deserialize_aws_json_1_1(
                 data["ResourceArns"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourcesInProtectionGroupRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListResourcesInProtectionGroupResponse:
+def _deserialize_cbor(data: dict) -> ListResourcesInProtectionGroupResponse:
     out: ListResourcesInProtectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArns") is not None:
         import capo_shield.types.resource_arn_list
 
-        out["resource_arns"] = capo_shield.types.resource_arn_list.deserialize_cbor(
+        out["resource_arns"] = capo_shield.types.resource_arn_list._deserialize_cbor(
             data["ResourceArns"]
         )
     else:

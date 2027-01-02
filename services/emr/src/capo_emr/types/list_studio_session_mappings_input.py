@@ -20,14 +20,14 @@ class ListStudioSessionMappingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStudioSessionMappingsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListStudioSessionMappingsInput) -> dict:
     out: dict = {}
     if "studio_id" in value:
         out["StudioId"] = value["studio_id"]
     if "identity_type" in value:
         import capo_emr.types.identity_type
 
-        out["IdentityType"] = capo_emr.types.identity_type.serialize_aws_json_1_1(
+        out["IdentityType"] = capo_emr.types.identity_type._serialize_aws_json_1_1(
             value["identity_type"]
         )
     if "marker" in value:

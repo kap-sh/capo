@@ -19,13 +19,13 @@ class SearchPlaceIndexForPositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchPlaceIndexForPositionResponse:
+def _deserialize_json(data: dict) -> SearchPlaceIndexForPositionResponse:
     out: SearchPlaceIndexForPositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:
         import capo_location.types.search_place_index_for_position_summary
 
         out["summary"] = (
-            capo_location.types.search_place_index_for_position_summary.deserialize_json(
+            capo_location.types.search_place_index_for_position_summary._deserialize_json(
                 data["Summary"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForPositionResponse:
         import capo_location.types.search_for_position_result_list
 
         out["results"] = (
-            capo_location.types.search_for_position_result_list.deserialize_json(
+            capo_location.types.search_for_position_result_list._deserialize_json(
                 data["Results"]
             )
         )
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForPositionResponse:
     return out
 
 
-def redact_sensitive(value: SearchPlaceIndexForPositionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchPlaceIndexForPositionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "summary" in value:
         import capo_location.types.search_place_index_for_position_summary
 
         out["summary"] = (
-            capo_location.types.search_place_index_for_position_summary.redact_sensitive(
+            capo_location.types.search_place_index_for_position_summary._redact_sensitive(
                 value["summary"]
             )
         )
@@ -60,7 +60,7 @@ def redact_sensitive(value: SearchPlaceIndexForPositionResponse) -> dict[str, An
         import capo_location.types.search_for_position_result_list
 
         out["results"] = (
-            capo_location.types.search_for_position_result_list.redact_sensitive(
+            capo_location.types.search_for_position_result_list._redact_sensitive(
                 value["results"]
             )
         )

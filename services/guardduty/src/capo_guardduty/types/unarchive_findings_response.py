@@ -8,6 +8,6 @@ class UnarchiveFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnarchiveFindingsResponse:
+def _deserialize_json(data: dict) -> UnarchiveFindingsResponse:
     out: UnarchiveFindingsResponse = {}  # type: ignore[typeddict-item]
     return out

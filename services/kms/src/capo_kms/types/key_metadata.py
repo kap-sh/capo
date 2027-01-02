@@ -118,7 +118,7 @@ class KeyMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
     out: KeyMetadata = {}  # type: ignore[typeddict-item]
     if data.get("AWSAccountId") is not None:
         out["aws_account_id"] = data["AWSAccountId"]
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
     if data.get("CreationDate") is not None:
         import capo_kms.types.date_type
 
-        out["creation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("Enabled") is not None:
@@ -143,31 +143,31 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
     if data.get("KeyUsage") is not None:
         import capo_kms.types.key_usage_type
 
-        out["key_usage"] = capo_kms.types.key_usage_type.deserialize_aws_json_1_1(
+        out["key_usage"] = capo_kms.types.key_usage_type._deserialize_aws_json_1_1(
             data["KeyUsage"]
         )
     if data.get("KeyState") is not None:
         import capo_kms.types.key_state
 
-        out["key_state"] = capo_kms.types.key_state.deserialize_aws_json_1_1(
+        out["key_state"] = capo_kms.types.key_state._deserialize_aws_json_1_1(
             data["KeyState"]
         )
     if data.get("DeletionDate") is not None:
         import capo_kms.types.date_type
 
-        out["deletion_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["deletion_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["DeletionDate"]
         )
     if data.get("ValidTo") is not None:
         import capo_kms.types.date_type
 
-        out["valid_to"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["valid_to"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["ValidTo"]
         )
     if data.get("Origin") is not None:
         import capo_kms.types.origin_type
 
-        out["origin"] = capo_kms.types.origin_type.deserialize_aws_json_1_1(
+        out["origin"] = capo_kms.types.origin_type._deserialize_aws_json_1_1(
             data["Origin"]
         )
     if data.get("CustomKeyStoreId") is not None:
@@ -178,35 +178,35 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.expiration_model_type
 
         out["expiration_model"] = (
-            capo_kms.types.expiration_model_type.deserialize_aws_json_1_1(
+            capo_kms.types.expiration_model_type._deserialize_aws_json_1_1(
                 data["ExpirationModel"]
             )
         )
     if data.get("KeyManager") is not None:
         import capo_kms.types.key_manager_type
 
-        out["key_manager"] = capo_kms.types.key_manager_type.deserialize_aws_json_1_1(
+        out["key_manager"] = capo_kms.types.key_manager_type._deserialize_aws_json_1_1(
             data["KeyManager"]
         )
     if data.get("CustomerMasterKeySpec") is not None:
         import capo_kms.types.customer_master_key_spec
 
         out["customer_master_key_spec"] = (
-            capo_kms.types.customer_master_key_spec.deserialize_aws_json_1_1(
+            capo_kms.types.customer_master_key_spec._deserialize_aws_json_1_1(
                 data["CustomerMasterKeySpec"]
             )
         )
     if data.get("KeySpec") is not None:
         import capo_kms.types.key_spec
 
-        out["key_spec"] = capo_kms.types.key_spec.deserialize_aws_json_1_1(
+        out["key_spec"] = capo_kms.types.key_spec._deserialize_aws_json_1_1(
             data["KeySpec"]
         )
     if data.get("EncryptionAlgorithms") is not None:
         import capo_kms.types.encryption_algorithm_spec_list
 
         out["encryption_algorithms"] = (
-            capo_kms.types.encryption_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.encryption_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["EncryptionAlgorithms"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.signing_algorithm_spec_list
 
         out["signing_algorithms"] = (
-            capo_kms.types.signing_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.signing_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["SigningAlgorithms"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.key_agreement_algorithm_spec_list
 
         out["key_agreement_algorithms"] = (
-            capo_kms.types.key_agreement_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.key_agreement_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["KeyAgreementAlgorithms"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.encapsulation_algorithm_spec_list
 
         out["encapsulation_algorithms"] = (
-            capo_kms.types.encapsulation_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.encapsulation_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["EncapsulationAlgorithms"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.multi_region_configuration
 
         out["multi_region_configuration"] = (
-            capo_kms.types.multi_region_configuration.deserialize_aws_json_1_1(
+            capo_kms.types.multi_region_configuration._deserialize_aws_json_1_1(
                 data["MultiRegionConfiguration"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.mac_algorithm_spec_list
 
         out["mac_algorithms"] = (
-            capo_kms.types.mac_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.mac_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["MacAlgorithms"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyMetadata:
         import capo_kms.types.xks_key_configuration_type
 
         out["xks_key_configuration"] = (
-            capo_kms.types.xks_key_configuration_type.deserialize_aws_json_1_1(
+            capo_kms.types.xks_key_configuration_type._deserialize_aws_json_1_1(
                 data["XksKeyConfiguration"]
             )
         )

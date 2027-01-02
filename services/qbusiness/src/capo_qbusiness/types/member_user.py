@@ -17,11 +17,13 @@ class MemberUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberUser) -> dict:
+def _serialize_json(value: MemberUser) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     if "type" in value:
         import capo_qbusiness.types.membership_type
 
-        out["type"] = capo_qbusiness.types.membership_type.serialize_json(value["type"])
+        out["type"] = capo_qbusiness.types.membership_type._serialize_json(
+            value["type"]
+        )
     return out

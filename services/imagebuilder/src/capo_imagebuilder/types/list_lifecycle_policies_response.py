@@ -19,13 +19,13 @@ class ListLifecyclePoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLifecyclePoliciesResponse:
+def _deserialize_json(data: dict) -> ListLifecyclePoliciesResponse:
     out: ListLifecyclePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecyclePolicySummaryList") is not None:
         import capo_imagebuilder.types.lifecycle_policy_summary_list
 
         out["lifecycle_policy_summary_list"] = (
-            capo_imagebuilder.types.lifecycle_policy_summary_list.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_summary_list._deserialize_json(
                 data["lifecyclePolicySummaryList"]
             )
         )

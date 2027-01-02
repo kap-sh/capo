@@ -6,5 +6,5 @@ ProtectedJobAnalysisType: TypeAlias = Literal["DIRECT_ANALYSIS",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProtectedJobAnalysisType:
+def _deserialize_json(data: str) -> ProtectedJobAnalysisType:
     return cast(ProtectedJobAnalysisType, data)

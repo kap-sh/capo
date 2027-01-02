@@ -21,13 +21,13 @@ class BandMathConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BandMathConfigInput) -> dict:
+def _serialize_json(value: BandMathConfigInput) -> dict:
     out: dict = {}
     if "predefined_indices" in value:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["PredefinedIndices"] = (
-            capo_sagemaker_geospatial.types.string_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._serialize_json(
                 value["predefined_indices"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BandMathConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.custom_indices_input
 
         out["CustomIndices"] = (
-            capo_sagemaker_geospatial.types.custom_indices_input.serialize_json(
+            capo_sagemaker_geospatial.types.custom_indices_input._serialize_json(
                 value["custom_indices"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BandMathConfigInput:
+def _deserialize_json(data: dict) -> BandMathConfigInput:
     out: BandMathConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedIndices") is not None:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["predefined_indices"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._deserialize_json(
                 data["PredefinedIndices"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BandMathConfigInput:
         import capo_sagemaker_geospatial.types.custom_indices_input
 
         out["custom_indices"] = (
-            capo_sagemaker_geospatial.types.custom_indices_input.deserialize_json(
+            capo_sagemaker_geospatial.types.custom_indices_input._deserialize_json(
                 data["CustomIndices"]
             )
         )

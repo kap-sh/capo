@@ -24,7 +24,7 @@ class ListAssignmentsForHITRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssignmentsForHITRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssignmentsForHITRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     if "next_token" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ListAssignmentsForHITRequest) -> dict:
         import capo_mturk.types.assignment_status_list
 
         out["AssignmentStatuses"] = (
-            capo_mturk.types.assignment_status_list.serialize_aws_json_1_1(
+            capo_mturk.types.assignment_status_list._serialize_aws_json_1_1(
                 value["assignment_statuses"]
             )
         )

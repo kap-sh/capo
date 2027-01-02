@@ -21,7 +21,7 @@ class PutAgentUpgradeSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAgentUpgradeSettingsInput) -> dict:
+def _serialize_json(value: PutAgentUpgradeSettingsInput) -> dict:
     out: dict = {}
     out["EnableAutoUpgrade"] = value["enable_auto_upgrade"]
     if "start_hour_utc" in value:

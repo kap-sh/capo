@@ -15,7 +15,7 @@ class UpdateCampaignFlowAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignFlowAssociationRequest) -> dict:
+def _serialize_json(value: UpdateCampaignFlowAssociationRequest) -> dict:
     out: dict = {}
     out["connectCampaignFlowArn"] = value["connect_campaign_flow_arn"]
     return out

@@ -11,7 +11,7 @@ EventTypes: TypeAlias = list["capo_ses.types.event_type.EventType"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EventTypes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_ses.types.event_type
@@ -20,19 +20,19 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_ses.types.event_type.serialize_query(item, pairs, f"{prefix}.member.{n}")
+        capo_ses.types.event_type._serialize_query(item, pairs, f"{prefix}.member.{n}")
 
 
-def deserialize_query(el: Element) -> EventTypes:
+def _deserialize_query(el: Element) -> EventTypes:
     import capo_ses.types.event_type
 
     out: EventTypes = []
     for child in el.findall("member"):
-        out.append(capo_ses.types.event_type.deserialize_query(child))
+        out.append(capo_ses.types.event_type._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: EventTypes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_ses.types.event_type
@@ -41,13 +41,13 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_ses.types.event_type.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_ses.types.event_type._serialize_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EventTypes:
+def _deserialize_query_flat(parent: Element, tag: str) -> EventTypes:
     import capo_ses.types.event_type
 
     out: EventTypes = []
     for child in parent.findall(tag):
-        out.append(capo_ses.types.event_type.deserialize_query(child))
+        out.append(capo_ses.types.event_type._deserialize_query(child))
     return out

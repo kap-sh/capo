@@ -42,7 +42,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Instance:
+def _deserialize_aws_json_1_1(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
     if data.get("Status") is not None:
         import capo_emr.types.instance_status
 
-        out["status"] = capo_emr.types.instance_status.deserialize_aws_json_1_1(
+        out["status"] = capo_emr.types.instance_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("InstanceGroupId") is not None:
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
     if data.get("Market") is not None:
         import capo_emr.types.market_type
 
-        out["market"] = capo_emr.types.market_type.deserialize_aws_json_1_1(
+        out["market"] = capo_emr.types.market_type._deserialize_aws_json_1_1(
             data["Market"]
         )
     if data.get("InstanceType") is not None:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
     if data.get("EbsVolumes") is not None:
         import capo_emr.types.ebs_volume_list
 
-        out["ebs_volumes"] = capo_emr.types.ebs_volume_list.deserialize_aws_json_1_1(
+        out["ebs_volumes"] = capo_emr.types.ebs_volume_list._deserialize_aws_json_1_1(
             data["EbsVolumes"]
         )
     return out

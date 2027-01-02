@@ -14,13 +14,13 @@ class EntityTypesListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityTypesListItem) -> dict:
+def _serialize_aws_json_1_1(value: EntityTypesListItem) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityTypesListItem:
+def _deserialize_aws_json_1_1(data: dict) -> EntityTypesListItem:
     out: EntityTypesListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> EntityTypesListItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityTypesListItem) -> dict:
+def _serialize_cbor(value: EntityTypesListItem) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EntityTypesListItem:
+def _deserialize_cbor(data: dict) -> EntityTypesListItem:
     out: EntityTypesListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

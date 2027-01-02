@@ -19,13 +19,13 @@ class InitiatePointInTimeRecoveryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InitiatePointInTimeRecoveryRequest) -> dict:
+def _serialize_aws_json_1_1(value: InitiatePointInTimeRecoveryRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     import capo_cognito_identity_provider.types.date_type
 
     out["RestoreTimestamp"] = (
-        capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.date_type._serialize_aws_json_1_1(
             value["restore_timestamp"]
         )
     )

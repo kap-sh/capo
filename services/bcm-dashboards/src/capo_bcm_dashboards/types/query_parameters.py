@@ -48,7 +48,7 @@ QueryParameters: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryParameters) -> dict:
+def _serialize_aws_json_1_0(value: QueryParameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"QueryParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: QueryParameters) -> dict:
         import capo_bcm_dashboards.types.cost_and_usage_query
 
         return {
-            "costAndUsage": capo_bcm_dashboards.types.cost_and_usage_query.serialize_aws_json_1_0(
+            "costAndUsage": capo_bcm_dashboards.types.cost_and_usage_query._serialize_aws_json_1_0(
                 value["costAndUsage"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: QueryParameters) -> dict:
         import capo_bcm_dashboards.types.savings_plans_coverage_query
 
         return {
-            "savingsPlansCoverage": capo_bcm_dashboards.types.savings_plans_coverage_query.serialize_aws_json_1_0(
+            "savingsPlansCoverage": capo_bcm_dashboards.types.savings_plans_coverage_query._serialize_aws_json_1_0(
                 value["savingsPlansCoverage"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: QueryParameters) -> dict:
         import capo_bcm_dashboards.types.savings_plans_utilization_query
 
         return {
-            "savingsPlansUtilization": capo_bcm_dashboards.types.savings_plans_utilization_query.serialize_aws_json_1_0(
+            "savingsPlansUtilization": capo_bcm_dashboards.types.savings_plans_utilization_query._serialize_aws_json_1_0(
                 value["savingsPlansUtilization"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: QueryParameters) -> dict:
         import capo_bcm_dashboards.types.reservation_coverage_query
 
         return {
-            "reservationCoverage": capo_bcm_dashboards.types.reservation_coverage_query.serialize_aws_json_1_0(
+            "reservationCoverage": capo_bcm_dashboards.types.reservation_coverage_query._serialize_aws_json_1_0(
                 value["reservationCoverage"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: QueryParameters) -> dict:
         import capo_bcm_dashboards.types.reservation_utilization_query
 
         return {
-            "reservationUtilization": capo_bcm_dashboards.types.reservation_utilization_query.serialize_aws_json_1_0(
+            "reservationUtilization": capo_bcm_dashboards.types.reservation_utilization_query._serialize_aws_json_1_0(
                 value["reservationUtilization"]
             )
         }
@@ -97,12 +97,12 @@ def serialize_aws_json_1_0(value: QueryParameters) -> dict:
         raise SerializationError("QueryParameters: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> QueryParameters:
+def _deserialize_aws_json_1_0(data: dict) -> QueryParameters:
     if data.get("costAndUsage") is not None:
         import capo_bcm_dashboards.types.cost_and_usage_query
 
         return {
-            "costAndUsage": capo_bcm_dashboards.types.cost_and_usage_query.deserialize_aws_json_1_0(
+            "costAndUsage": capo_bcm_dashboards.types.cost_and_usage_query._deserialize_aws_json_1_0(
                 data["costAndUsage"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryParameters:
         import capo_bcm_dashboards.types.savings_plans_coverage_query
 
         return {
-            "savingsPlansCoverage": capo_bcm_dashboards.types.savings_plans_coverage_query.deserialize_aws_json_1_0(
+            "savingsPlansCoverage": capo_bcm_dashboards.types.savings_plans_coverage_query._deserialize_aws_json_1_0(
                 data["savingsPlansCoverage"]
             )
         }
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryParameters:
         import capo_bcm_dashboards.types.savings_plans_utilization_query
 
         return {
-            "savingsPlansUtilization": capo_bcm_dashboards.types.savings_plans_utilization_query.deserialize_aws_json_1_0(
+            "savingsPlansUtilization": capo_bcm_dashboards.types.savings_plans_utilization_query._deserialize_aws_json_1_0(
                 data["savingsPlansUtilization"]
             )
         }
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryParameters:
         import capo_bcm_dashboards.types.reservation_coverage_query
 
         return {
-            "reservationCoverage": capo_bcm_dashboards.types.reservation_coverage_query.deserialize_aws_json_1_0(
+            "reservationCoverage": capo_bcm_dashboards.types.reservation_coverage_query._deserialize_aws_json_1_0(
                 data["reservationCoverage"]
             )
         }
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryParameters:
         import capo_bcm_dashboards.types.reservation_utilization_query
 
         return {
-            "reservationUtilization": capo_bcm_dashboards.types.reservation_utilization_query.deserialize_aws_json_1_0(
+            "reservationUtilization": capo_bcm_dashboards.types.reservation_utilization_query._deserialize_aws_json_1_0(
                 data["reservationUtilization"]
             )
         }

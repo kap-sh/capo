@@ -11,24 +11,24 @@ ParameterGroupList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ParameterGroupList:
+def _deserialize_aws_json_1_1(data: list) -> ParameterGroupList:
     import capo_memorydb.types.parameter_group
 
     out: ParameterGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.parameter_group.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.parameter_group._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ParameterGroupList:
+def _deserialize_cbor(data: list) -> ParameterGroupList:
     import capo_memorydb.types.parameter_group
 
     out: ParameterGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.parameter_group.deserialize_cbor(item))
+        out.append(capo_memorydb.types.parameter_group._deserialize_cbor(item))
     return out

@@ -8,6 +8,6 @@ class ResourceProviderMetadataForVmwareVcenter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceProviderMetadataForVmwareVcenter:
+def _deserialize_json(data: dict) -> ResourceProviderMetadataForVmwareVcenter:
     out: ResourceProviderMetadataForVmwareVcenter = {}  # type: ignore[typeddict-item]
     return out

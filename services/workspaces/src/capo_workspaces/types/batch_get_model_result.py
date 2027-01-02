@@ -17,12 +17,12 @@ class BatchGetModelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetModelResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetModelResult:
     out: BatchGetModelResult = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
         import capo_workspaces.types.model_list
 
-        out["models"] = capo_workspaces.types.model_list.deserialize_aws_json_1_1(
+        out["models"] = capo_workspaces.types.model_list._deserialize_aws_json_1_1(
             data["Models"]
         )
     else:
@@ -30,8 +30,10 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetModelResult:
     if data.get("Errors") is not None:
         import capo_workspaces.types.model_error_list
 
-        out["errors"] = capo_workspaces.types.model_error_list.deserialize_aws_json_1_1(
-            data["Errors"]
+        out["errors"] = (
+            capo_workspaces.types.model_error_list._deserialize_aws_json_1_1(
+                data["Errors"]
+            )
         )
     else:
         out["errors"] = []
@@ -39,12 +41,12 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetModelResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetModelResult:
+def _deserialize_cbor(data: dict) -> BatchGetModelResult:
     out: BatchGetModelResult = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
         import capo_workspaces.types.model_list
 
-        out["models"] = capo_workspaces.types.model_list.deserialize_cbor(
+        out["models"] = capo_workspaces.types.model_list._deserialize_cbor(
             data["Models"]
         )
     else:
@@ -52,7 +54,7 @@ def deserialize_cbor(data: dict) -> BatchGetModelResult:
     if data.get("Errors") is not None:
         import capo_workspaces.types.model_error_list
 
-        out["errors"] = capo_workspaces.types.model_error_list.deserialize_cbor(
+        out["errors"] = capo_workspaces.types.model_error_list._deserialize_cbor(
             data["Errors"]
         )
     else:

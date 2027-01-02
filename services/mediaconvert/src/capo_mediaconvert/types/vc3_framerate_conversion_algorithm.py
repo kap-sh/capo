@@ -12,9 +12,9 @@ Vc3FramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3FramerateConversionAlgorithm) -> str:
+def _serialize_json(value: Vc3FramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3FramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> Vc3FramerateConversionAlgorithm:
     return cast(Vc3FramerateConversionAlgorithm, data)

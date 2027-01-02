@@ -31,19 +31,19 @@ class AmazonQInQuickSightConsoleConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonQInQuickSightConsoleConfigurations) -> dict:
+def _serialize_json(value: AmazonQInQuickSightConsoleConfigurations) -> dict:
     out: dict = {}
     if "data_qn_a" in value:
         import capo_quicksight.types.data_qn_a_configurations
 
-        out["DataQnA"] = capo_quicksight.types.data_qn_a_configurations.serialize_json(
+        out["DataQnA"] = capo_quicksight.types.data_qn_a_configurations._serialize_json(
             value["data_qn_a"]
         )
     if "generative_authoring" in value:
         import capo_quicksight.types.generative_authoring_configurations
 
         out["GenerativeAuthoring"] = (
-            capo_quicksight.types.generative_authoring_configurations.serialize_json(
+            capo_quicksight.types.generative_authoring_configurations._serialize_json(
                 value["generative_authoring"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: AmazonQInQuickSightConsoleConfigurations) -> dict:
         import capo_quicksight.types.executive_summary_configurations
 
         out["ExecutiveSummary"] = (
-            capo_quicksight.types.executive_summary_configurations.serialize_json(
+            capo_quicksight.types.executive_summary_configurations._serialize_json(
                 value["executive_summary"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: AmazonQInQuickSightConsoleConfigurations) -> dict:
         import capo_quicksight.types.data_stories_configurations
 
         out["DataStories"] = (
-            capo_quicksight.types.data_stories_configurations.serialize_json(
+            capo_quicksight.types.data_stories_configurations._serialize_json(
                 value["data_stories"]
             )
         )

@@ -14,7 +14,7 @@ class StartIncidentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartIncidentOutput:
+def _deserialize_json(data: dict) -> StartIncidentOutput:
     out: StartIncidentOutput = {}  # type: ignore[typeddict-item]
     if data.get("incidentRecordArn") is not None:
         out["incident_record_arn"] = data["incidentRecordArn"]

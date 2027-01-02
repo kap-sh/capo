@@ -20,7 +20,7 @@ class FlexCostAllocationOperationFailure(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationOperationFailure:
+def _deserialize_ec2_query(el: Element) -> FlexCostAllocationOperationFailure:
     out: FlexCostAllocationOperationFailure = {}  # type: ignore[typeddict-item]
     child_resource_id = el.find("resourceId")
     if child_resource_id is not None:

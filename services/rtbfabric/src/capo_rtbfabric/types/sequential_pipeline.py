@@ -14,22 +14,22 @@ class SequentialPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SequentialPipeline) -> dict:
+def _serialize_json(value: SequentialPipeline) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.flow_module_list
 
-    out["modules"] = capo_rtbfabric.types.flow_module_list.serialize_json(
+    out["modules"] = capo_rtbfabric.types.flow_module_list._serialize_json(
         value["modules"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SequentialPipeline:
+def _deserialize_json(data: dict) -> SequentialPipeline:
     out: SequentialPipeline = {}  # type: ignore[typeddict-item]
     if data.get("modules") is not None:
         import capo_rtbfabric.types.flow_module_list
 
-        out["modules"] = capo_rtbfabric.types.flow_module_list.deserialize_json(
+        out["modules"] = capo_rtbfabric.types.flow_module_list._deserialize_json(
             data["modules"]
         )
     else:

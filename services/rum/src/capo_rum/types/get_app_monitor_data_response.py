@@ -17,12 +17,12 @@ class GetAppMonitorDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppMonitorDataResponse:
+def _deserialize_json(data: dict) -> GetAppMonitorDataResponse:
     out: GetAppMonitorDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_rum.types.event_data_list
 
-        out["events"] = capo_rum.types.event_data_list.deserialize_json(data["Events"])
+        out["events"] = capo_rum.types.event_data_list._deserialize_json(data["Events"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

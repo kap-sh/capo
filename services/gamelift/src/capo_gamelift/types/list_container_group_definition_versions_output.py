@@ -21,13 +21,13 @@ class ListContainerGroupDefinitionVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListContainerGroupDefinitionVersionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListContainerGroupDefinitionVersionsOutput:
     out: ListContainerGroupDefinitionVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinitions") is not None:
         import capo_gamelift.types.container_group_definition_list
 
         out["container_group_definitions"] = (
-            capo_gamelift.types.container_group_definition_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_definition_list._deserialize_aws_json_1_1(
                 data["ContainerGroupDefinitions"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListContainerGroupDefinitionVersions
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListContainerGroupDefinitionVersionsOutput:
+def _deserialize_cbor(data: dict) -> ListContainerGroupDefinitionVersionsOutput:
     out: ListContainerGroupDefinitionVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinitions") is not None:
         import capo_gamelift.types.container_group_definition_list
 
         out["container_group_definitions"] = (
-            capo_gamelift.types.container_group_definition_list.deserialize_cbor(
+            capo_gamelift.types.container_group_definition_list._deserialize_cbor(
                 data["ContainerGroupDefinitions"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> ListContainerGroupDefinitionVersionsOutput:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListContainerGroupDefinitionVersionsOutput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -60,7 +60,7 @@ def redact_sensitive(
         import capo_gamelift.types.container_group_definition_list
 
         out["container_group_definitions"] = (
-            capo_gamelift.types.container_group_definition_list.redact_sensitive(
+            capo_gamelift.types.container_group_definition_list._redact_sensitive(
                 value["container_group_definitions"]
             )
         )

@@ -11,12 +11,12 @@ ContentClassifiers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContentClassifiers) -> list:
+def _serialize_aws_json_1_1(value: ContentClassifiers) -> list:
     import capo_rekognition.types.content_classifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_rekognition.types.content_classifier.serialize_aws_json_1_1(item)
+            capo_rekognition.types.content_classifier._serialize_aws_json_1_1(item)
         )
     return out

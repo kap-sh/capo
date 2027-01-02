@@ -27,20 +27,20 @@ class EksCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EksCluster:
+def _deserialize_json(data: dict) -> EksCluster:
     out: EksCluster = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("status") is not None:
         import capo_guardduty.types.cluster_status
 
-        out["status"] = capo_guardduty.types.cluster_status.deserialize_json(
+        out["status"] = capo_guardduty.types.cluster_status._deserialize_json(
             data["status"]
         )
     if data.get("vpcId") is not None:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> EksCluster:
         import capo_guardduty.types.ec2_instance_uids
 
         out["ec2_instance_uids"] = (
-            capo_guardduty.types.ec2_instance_uids.deserialize_json(
+            capo_guardduty.types.ec2_instance_uids._deserialize_json(
                 data["ec2InstanceUids"]
             )
         )

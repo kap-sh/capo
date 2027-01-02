@@ -20,7 +20,7 @@ class RemoteAccessEndpoints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemoteAccessEndpoints:
+def _deserialize_aws_json_1_1(data: dict) -> RemoteAccessEndpoints:
     out: RemoteAccessEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("remoteDriverEndpoint") is not None:
         out["remote_driver_endpoint"] = data["remoteDriverEndpoint"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessEndpoints:
     return out
 
 
-def redact_sensitive(value: RemoteAccessEndpoints) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteAccessEndpoints) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "remote_driver_endpoint" in value:
         out["remote_driver_endpoint"] = "*** Sensitive Data Redacted ***"

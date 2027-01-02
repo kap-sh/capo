@@ -14,12 +14,12 @@ class GetConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectorResponse:
+def _deserialize_json(data: dict) -> GetConnectorResponse:
     out: GetConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connector") is not None:
         import capo_pca_connector_ad.types.connector
 
-        out["connector"] = capo_pca_connector_ad.types.connector.deserialize_json(
+        out["connector"] = capo_pca_connector_ad.types.connector._deserialize_json(
             data["Connector"]
         )
     return out

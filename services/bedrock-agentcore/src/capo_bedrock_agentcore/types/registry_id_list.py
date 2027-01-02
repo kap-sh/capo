@@ -11,5 +11,5 @@ RegistryIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryIdList) -> list:
+def _serialize_json(value: RegistryIdList) -> list:
     return list(value)

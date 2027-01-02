@@ -9,5 +9,5 @@ InsightsMetricValues: TypeAlias = list["capo_cloudtrail.types.double.Double"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InsightsMetricValues:
+def _deserialize_aws_json_1_1(data: list) -> InsightsMetricValues:
     return [float(item) for item in data if item is not None]

@@ -8,11 +8,11 @@ class HoneycodeConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoneycodeConnectorProfileProperties) -> dict:
+def _serialize_json(value: HoneycodeConnectorProfileProperties) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> HoneycodeConnectorProfileProperties:
+def _deserialize_json(data: dict) -> HoneycodeConnectorProfileProperties:
     out: HoneycodeConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     return out

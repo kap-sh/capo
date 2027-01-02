@@ -9,9 +9,9 @@ UserList: TypeAlias = list["capo_storage_gateway.types.user_list_user.UserListUs
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserList) -> list:
+def _serialize_aws_json_1_1(value: UserList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> UserList:
+def _deserialize_aws_json_1_1(data: list) -> UserList:
     return [item for item in data if item is not None]

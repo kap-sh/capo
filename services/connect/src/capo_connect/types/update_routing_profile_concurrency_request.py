@@ -20,11 +20,11 @@ class UpdateRoutingProfileConcurrencyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoutingProfileConcurrencyRequest) -> dict:
+def _serialize_json(value: UpdateRoutingProfileConcurrencyRequest) -> dict:
     out: dict = {}
     import capo_connect.types.media_concurrencies
 
-    out["MediaConcurrencies"] = capo_connect.types.media_concurrencies.serialize_json(
+    out["MediaConcurrencies"] = capo_connect.types.media_concurrencies._serialize_json(
         value["media_concurrencies"]
     )
     return out

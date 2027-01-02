@@ -16,12 +16,12 @@ class BatchGetTargetDomainsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTargetDomainsInput) -> dict:
+def _serialize_json(value: BatchGetTargetDomainsInput) -> dict:
     out: dict = {}
     import capo_securityagent.types.target_domain_id_list
 
     out["targetDomainIds"] = (
-        capo_securityagent.types.target_domain_id_list.serialize_json(
+        capo_securityagent.types.target_domain_id_list._serialize_json(
             value["target_domain_ids"]
         )
     )

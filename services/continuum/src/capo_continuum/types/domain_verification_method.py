@@ -11,9 +11,9 @@ DomainVerificationMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainVerificationMethod) -> str:
+def _serialize_json(value: DomainVerificationMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DomainVerificationMethod:
+def _deserialize_json(data: str) -> DomainVerificationMethod:
     return cast(DomainVerificationMethod, data)

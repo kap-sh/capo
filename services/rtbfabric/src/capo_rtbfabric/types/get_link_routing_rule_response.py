@@ -43,7 +43,7 @@ class GetLinkRoutingRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
+def _deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     out: GetLinkRoutingRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     if data.get("conditions") is not None:
         import capo_rtbfabric.types.rule_condition
 
-        out["conditions"] = capo_rtbfabric.types.rule_condition.deserialize_json(
+        out["conditions"] = capo_rtbfabric.types.rule_condition._deserialize_json(
             data["conditions"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.rule_status
 
-        out["status"] = capo_rtbfabric.types.rule_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.rule_status._deserialize_json(
             data["status"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -102,11 +102,11 @@ def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     if data.get("tags") is not None:
         import capo_rtbfabric.types.tags_map
 
-        out["tags"] = capo_rtbfabric.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_rtbfabric.types.tags_map._deserialize_json(data["tags"])
     if data.get("errorDetails") is not None:
         import capo_rtbfabric.types.error_details
 
-        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+        out["error_details"] = capo_rtbfabric.types.error_details._deserialize_json(
             data["errorDetails"]
         )
     return out

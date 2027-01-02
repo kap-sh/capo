@@ -212,7 +212,7 @@ class AsyncGreengrassV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -281,7 +281,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateServiceRoleToAccount")
         )
         input_: capo_greengrassv2.types.associate_service_role_to_account_request.AssociateServiceRoleToAccountRequest = {
@@ -335,7 +335,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateClientDeviceWithCoreDevice"),
         )
@@ -392,7 +392,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateClientDeviceFromCoreDevice"),
         )
@@ -446,7 +446,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDeployment")
         )
         input_: capo_greengrassv2.types.cancel_deployment_request.CancelDeploymentRequest = {
@@ -510,7 +510,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComponentVersion")
         )
         input_: capo_greengrassv2.types.create_component_version_request.CreateComponentVersionRequest = {}
@@ -595,7 +595,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_greengrassv2.types.create_deployment_request.CreateDeploymentRequest = {
@@ -659,7 +659,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComponent")
         )
         input_: capo_greengrassv2.types.delete_component_request.DeleteComponentRequest = {
@@ -708,7 +708,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCoreDevice")
         )
         input_: capo_greengrassv2.types.delete_core_device_request.DeleteCoreDeviceRequest = {
@@ -757,7 +757,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_greengrassv2.types.delete_deployment_request.DeleteDeploymentRequest = {
@@ -809,7 +809,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComponent")
         )
         input_: capo_greengrassv2.types.describe_component_request.DescribeComponentRequest = {
@@ -849,7 +849,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateServiceRoleFromAccount")
         )
         input_: capo_greengrassv2.types.disassociate_service_role_from_account_request.DisassociateServiceRoleFromAccountRequest = {}
@@ -901,7 +901,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponent")
         )
         input_: capo_greengrassv2.types.get_component_request.GetComponentRequest = {
@@ -963,7 +963,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponentVersionArtifact")
         )
         input_: capo_greengrassv2.types.get_component_version_artifact_request.GetComponentVersionArtifactRequest = {
@@ -1015,7 +1015,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectivityInfo")
         )
         input_: capo_greengrassv2.types.get_connectivity_info_request.GetConnectivityInfoRequest = {
@@ -1065,7 +1065,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoreDevice")
         )
         input_: capo_greengrassv2.types.get_core_device_request.GetCoreDeviceRequest = {
@@ -1115,7 +1115,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_greengrassv2.types.get_deployment_request.GetDeploymentRequest = {
@@ -1155,7 +1155,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceRoleForAccount")
         )
         input_: capo_greengrassv2.types.get_service_role_for_account_request.GetServiceRoleForAccountRequest = {}
@@ -1211,7 +1211,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListClientDevicesAssociatedWithCoreDevice"),
         )
@@ -1304,7 +1304,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_greengrassv2.types.list_components_request.ListComponentsRequest = {}
@@ -1396,7 +1396,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponentVersions")
         )
         input_: capo_greengrassv2.types.list_component_versions_request.ListComponentVersionsRequest = {
@@ -1495,7 +1495,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoreDevices")
         )
         input_: capo_greengrassv2.types.list_core_devices_request.ListCoreDevicesRequest = {}
@@ -1606,7 +1606,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_greengrassv2.types.list_deployments_request.ListDeploymentsRequest = {}
@@ -1708,7 +1708,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEffectiveDeployments")
         )
         input_: capo_greengrassv2.types.list_effective_deployments_request.ListEffectiveDeploymentsRequest = {
@@ -1802,7 +1802,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstalledComponents")
         )
         input_: capo_greengrassv2.types.list_installed_components_request.ListInstalledComponentsRequest = {
@@ -1890,7 +1890,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_greengrassv2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1947,7 +1947,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResolveComponentCandidates")
         )
         input_: capo_greengrassv2.types.resolve_component_candidates_request.ResolveComponentCandidatesRequest = {}
@@ -1999,7 +1999,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_greengrassv2.types.tag_resource_request.TagResourceRequest = {
@@ -2050,7 +2050,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_greengrassv2.types.untag_resource_request.UntagResourceRequest = {
@@ -2100,7 +2100,7 @@ class AsyncGreengrassV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectivityInfo")
         )
         input_: capo_greengrassv2.types.update_connectivity_info_request.UpdateConnectivityInfoRequest = {

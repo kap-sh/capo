@@ -19,7 +19,7 @@ class ListMonitorEvaluationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMonitorEvaluationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMonitorEvaluationsResponse:
     out: ListMonitorEvaluationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListMonitorEvaluationsResponse:
         import capo_forecast.types.predictor_monitor_evaluations
 
         out["predictor_monitor_evaluations"] = (
-            capo_forecast.types.predictor_monitor_evaluations.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_monitor_evaluations._deserialize_aws_json_1_1(
                 data["PredictorMonitorEvaluations"]
             )
         )

@@ -11,14 +11,14 @@ FargateProfileLabel: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FargateProfileLabel) -> dict:
+def _serialize_json(input_to_serialize: FargateProfileLabel) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> FargateProfileLabel:
+def _deserialize_json(data: dict) -> FargateProfileLabel:
     out: FargateProfileLabel = {}
     for key, value in data.items():
         if value is None:

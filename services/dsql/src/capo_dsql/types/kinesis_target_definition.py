@@ -17,14 +17,14 @@ class KinesisTargetDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisTargetDefinition) -> dict:
+def _serialize_json(value: KinesisTargetDefinition) -> dict:
     out: dict = {}
     out["streamArn"] = value["stream_arn"]
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KinesisTargetDefinition:
+def _deserialize_json(data: dict) -> KinesisTargetDefinition:
     out: KinesisTargetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("streamArn") is not None:
         out["stream_arn"] = data["streamArn"]

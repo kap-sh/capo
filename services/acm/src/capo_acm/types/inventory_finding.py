@@ -41,7 +41,7 @@ class InventoryFinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
     out: InventoryFinding = {}  # type: ignore[typeddict-item]
     if data.get("FindingId") is not None:
         out["finding_id"] = data["FindingId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
     if data.get("RuleId") is not None:
         import capo_acm.types.finding_rule_id
 
-        out["rule_id"] = capo_acm.types.finding_rule_id.deserialize_aws_json_1_1(
+        out["rule_id"] = capo_acm.types.finding_rule_id._deserialize_aws_json_1_1(
             data["RuleId"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
     if data.get("Severity") is not None:
         import capo_acm.types.finding_severity
 
-        out["severity"] = capo_acm.types.finding_severity.deserialize_aws_json_1_1(
+        out["severity"] = capo_acm.types.finding_severity._deserialize_aws_json_1_1(
             data["Severity"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
     if data.get("Scope") is not None:
         import capo_acm.types.finding_scope
 
-        out["scope"] = capo_acm.types.finding_scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_acm.types.finding_scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
     if data.get("Reason") is not None:
         import capo_acm.types.finding_reason
 
-        out["reason"] = capo_acm.types.finding_reason.deserialize_aws_json_1_1(
+        out["reason"] = capo_acm.types.finding_reason._deserialize_aws_json_1_1(
             data["Reason"]
         )
     if data.get("Expected") is not None:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
         import capo_acm.types._prelude.timestamp
 
         out["evaluated_at"] = (
-            capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["EvaluatedAt"]
             )
         )

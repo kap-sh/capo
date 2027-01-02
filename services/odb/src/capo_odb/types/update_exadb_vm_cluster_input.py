@@ -43,14 +43,14 @@ class UpdateExadbVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateExadbVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateExadbVmClusterInput) -> dict:
     out: dict = {}
     out["exadbVmClusterId"] = value["exadb_vm_cluster_id"]
     if "data_collection_options" in value:
         import capo_odb.types.data_collection_options
 
         out["dataCollectionOptions"] = (
-            capo_odb.types.data_collection_options.serialize_aws_json_1_0(
+            capo_odb.types.data_collection_options._serialize_aws_json_1_0(
                 value["data_collection_options"]
             )
         )
@@ -63,13 +63,13 @@ def serialize_aws_json_1_0(value: UpdateExadbVmClusterInput) -> dict:
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "ssh_public_keys" in value:
         import capo_odb.types.string_list
 
-        out["sshPublicKeys"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+        out["sshPublicKeys"] = capo_odb.types.string_list._serialize_aws_json_1_0(
             value["ssh_public_keys"]
         )
     if "system_version" in value:
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: UpdateExadbVmClusterInput) -> dict:
     if "update_action" in value:
         import capo_odb.types.update_action
 
-        out["updateAction"] = capo_odb.types.update_action.serialize_aws_json_1_0(
+        out["updateAction"] = capo_odb.types.update_action._serialize_aws_json_1_0(
             value["update_action"]
         )
     if "vm_file_system_storage_total_size_in_g_bs" in value:

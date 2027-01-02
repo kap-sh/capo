@@ -25,7 +25,7 @@ class PutEventsConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventsConfigurationRequest) -> dict:
+def _serialize_json(value: PutEventsConfigurationRequest) -> dict:
     out: dict = {}
     if "outbound_events_https_endpoint" in value:
         out["OutboundEventsHTTPSEndpoint"] = value["outbound_events_https_endpoint"]
@@ -34,7 +34,7 @@ def serialize_json(value: PutEventsConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutEventsConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutEventsConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outbound_events_https_endpoint" in value:
         out["outbound_events_https_endpoint"] = "*** Sensitive Data Redacted ***"

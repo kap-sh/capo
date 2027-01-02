@@ -14,25 +14,25 @@ class TrainedModelExportOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelExportOutputConfiguration) -> dict:
+def _serialize_json(value: TrainedModelExportOutputConfiguration) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.trained_model_export_receiver_members
 
     out["members"] = (
-        capo_cleanroomsml.types.trained_model_export_receiver_members.serialize_json(
+        capo_cleanroomsml.types.trained_model_export_receiver_members._serialize_json(
             value["members"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TrainedModelExportOutputConfiguration:
+def _deserialize_json(data: dict) -> TrainedModelExportOutputConfiguration:
     out: TrainedModelExportOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("members") is not None:
         import capo_cleanroomsml.types.trained_model_export_receiver_members
 
         out["members"] = (
-            capo_cleanroomsml.types.trained_model_export_receiver_members.deserialize_json(
+            capo_cleanroomsml.types.trained_model_export_receiver_members._deserialize_json(
                 data["members"]
             )
         )

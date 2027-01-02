@@ -13,7 +13,7 @@ StatusDetailsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatusDetailsMap:
+def _deserialize_aws_json_1_1(data: dict) -> StatusDetailsMap:
     out: StatusDetailsMap = {}
     for key, value in data.items():
         import capo_sagemaker.types.scheduler_config_component
@@ -23,10 +23,10 @@ def deserialize_aws_json_1_1(data: dict) -> StatusDetailsMap:
         import capo_sagemaker.types.scheduler_resource_status
 
         out[
-            capo_sagemaker.types.scheduler_config_component.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scheduler_config_component._deserialize_aws_json_1_1(
                 key
             )
-        ] = capo_sagemaker.types.scheduler_resource_status.deserialize_aws_json_1_1(
+        ] = capo_sagemaker.types.scheduler_resource_status._deserialize_aws_json_1_1(
             value
         )
     return out

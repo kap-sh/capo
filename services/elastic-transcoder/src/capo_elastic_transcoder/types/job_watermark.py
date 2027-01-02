@@ -22,7 +22,7 @@ class JobWatermark(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobWatermark) -> dict:
+def _serialize_json(value: JobWatermark) -> dict:
     out: dict = {}
     if "preset_watermark_id" in value:
         out["PresetWatermarkId"] = value["preset_watermark_id"]
@@ -31,13 +31,13 @@ def serialize_json(value: JobWatermark) -> dict:
     if "encryption" in value:
         import capo_elastic_transcoder.types.encryption
 
-        out["Encryption"] = capo_elastic_transcoder.types.encryption.serialize_json(
+        out["Encryption"] = capo_elastic_transcoder.types.encryption._serialize_json(
             value["encryption"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobWatermark:
+def _deserialize_json(data: dict) -> JobWatermark:
     out: JobWatermark = {}  # type: ignore[typeddict-item]
     if data.get("PresetWatermarkId") is not None:
         out["preset_watermark_id"] = data["PresetWatermarkId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> JobWatermark:
     if data.get("Encryption") is not None:
         import capo_elastic_transcoder.types.encryption
 
-        out["encryption"] = capo_elastic_transcoder.types.encryption.deserialize_json(
+        out["encryption"] = capo_elastic_transcoder.types.encryption._deserialize_json(
             data["Encryption"]
         )
     return out

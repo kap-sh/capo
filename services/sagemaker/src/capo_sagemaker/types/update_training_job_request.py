@@ -36,7 +36,7 @@ class UpdateTrainingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrainingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTrainingJobRequest) -> dict:
     out: dict = {}
     if "training_job_name" in value:
         out["TrainingJobName"] = value["training_job_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.profiler_config_for_update
 
         out["ProfilerConfig"] = (
-            capo_sagemaker.types.profiler_config_for_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.profiler_config_for_update._serialize_aws_json_1_1(
                 value["profiler_config"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: UpdateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.profiler_rule_configurations
 
         out["ProfilerRuleConfigurations"] = (
-            capo_sagemaker.types.profiler_rule_configurations.serialize_aws_json_1_1(
+            capo_sagemaker.types.profiler_rule_configurations._serialize_aws_json_1_1(
                 value["profiler_rule_configurations"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.resource_config_for_update
 
         out["ResourceConfig"] = (
-            capo_sagemaker.types.resource_config_for_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_config_for_update._serialize_aws_json_1_1(
                 value["resource_config"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: UpdateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.remote_debug_config_for_update
 
         out["RemoteDebugConfig"] = (
-            capo_sagemaker.types.remote_debug_config_for_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.remote_debug_config_for_update._serialize_aws_json_1_1(
                 value["remote_debug_config"]
             )
         )

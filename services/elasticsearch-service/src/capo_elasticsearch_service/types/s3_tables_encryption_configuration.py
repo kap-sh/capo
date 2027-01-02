@@ -17,7 +17,7 @@ class S3TablesEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3TablesEncryptionConfiguration) -> dict:
+def _serialize_json(value: S3TablesEncryptionConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: S3TablesEncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3TablesEncryptionConfiguration:
+def _deserialize_json(data: dict) -> S3TablesEncryptionConfiguration:
     out: S3TablesEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

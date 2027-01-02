@@ -17,7 +17,7 @@ class RedriveExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RedriveExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: RedriveExecutionInput) -> dict:
     out: dict = {}
     out["executionArn"] = value["execution_arn"]
     if "client_token" in value:

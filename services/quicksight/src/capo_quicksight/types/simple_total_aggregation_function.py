@@ -13,9 +13,9 @@ SimpleTotalAggregationFunction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleTotalAggregationFunction) -> str:
+def _serialize_json(value: SimpleTotalAggregationFunction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SimpleTotalAggregationFunction:
+def _deserialize_json(data: str) -> SimpleTotalAggregationFunction:
     return cast(SimpleTotalAggregationFunction, data)

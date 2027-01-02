@@ -90,7 +90,7 @@ class LoadBalancerTlsCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
+def _deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
     out: LoadBalancerTlsCertificate = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -101,14 +101,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("loadBalancerName") is not None:
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
         import capo_lightsail.types.load_balancer_tls_certificate_status
 
         out["status"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
         import capo_lightsail.types.load_balancer_tls_certificate_domain_validation_record_list
 
         out["domain_validation_records"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_record_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_record_list._deserialize_aws_json_1_1(
                 data["domainValidationRecords"]
             )
         )
@@ -152,14 +152,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
         import capo_lightsail.types.load_balancer_tls_certificate_failure_reason
 
         out["failure_reason"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_failure_reason.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_failure_reason._deserialize_aws_json_1_1(
                 data["failureReason"]
             )
         )
     if data.get("issuedAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["issued_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["issued_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["issuedAt"]
         )
     if data.get("issuer") is not None:
@@ -169,20 +169,20 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
     if data.get("notAfter") is not None:
         import capo_lightsail.types.iso_date
 
-        out["not_after"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["not_after"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["notAfter"]
         )
     if data.get("notBefore") is not None:
         import capo_lightsail.types.iso_date
 
-        out["not_before"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["not_before"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["notBefore"]
         )
     if data.get("renewalSummary") is not None:
         import capo_lightsail.types.load_balancer_tls_certificate_renewal_summary
 
         out["renewal_summary"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_renewal_summary.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_renewal_summary._deserialize_aws_json_1_1(
                 data["renewalSummary"]
             )
         )
@@ -190,14 +190,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
         import capo_lightsail.types.load_balancer_tls_certificate_revocation_reason
 
         out["revocation_reason"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_revocation_reason.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_revocation_reason._deserialize_aws_json_1_1(
                 data["revocationReason"]
             )
         )
     if data.get("revokedAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["revoked_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["revoked_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["revokedAt"]
         )
     if data.get("serial") is not None:
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificate:
         import capo_lightsail.types.string_list
 
         out["subject_alternative_names"] = (
-            capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.string_list._deserialize_aws_json_1_1(
                 data["subjectAlternativeNames"]
             )
         )

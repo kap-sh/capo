@@ -17,7 +17,7 @@ class RegisterPatchBaselineForPatchGroupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterPatchBaselineForPatchGroupResult:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterPatchBaselineForPatchGroupResult:
     out: RegisterPatchBaselineForPatchGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:
         out["baseline_id"] = data["BaselineId"]

@@ -10,9 +10,9 @@ MdnResponse: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MdnResponse) -> str:
+def _serialize_aws_json_1_1(value: MdnResponse) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MdnResponse:
+def _deserialize_aws_json_1_1(data: str) -> MdnResponse:
     return cast(MdnResponse, data)

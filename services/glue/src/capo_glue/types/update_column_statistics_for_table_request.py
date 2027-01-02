@@ -24,7 +24,7 @@ class UpdateColumnStatisticsForTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateColumnStatisticsForTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateColumnStatisticsForTableRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateColumnStatisticsForTableRequest) -> dict
     import capo_glue.types.update_column_statistics_list
 
     out["ColumnStatisticsList"] = (
-        capo_glue.types.update_column_statistics_list.serialize_aws_json_1_1(
+        capo_glue.types.update_column_statistics_list._serialize_aws_json_1_1(
             value["column_statistics_list"]
         )
     )

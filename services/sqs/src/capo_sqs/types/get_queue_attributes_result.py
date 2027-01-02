@@ -14,12 +14,14 @@ class GetQueueAttributesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetQueueAttributesResult:
+def _deserialize_aws_json_1_0(data: dict) -> GetQueueAttributesResult:
     out: GetQueueAttributesResult = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_sqs.types.queue_attribute_map
 
-        out["attributes"] = capo_sqs.types.queue_attribute_map.deserialize_aws_json_1_0(
-            data["Attributes"]
+        out["attributes"] = (
+            capo_sqs.types.queue_attribute_map._deserialize_aws_json_1_0(
+                data["Attributes"]
+            )
         )
     return out

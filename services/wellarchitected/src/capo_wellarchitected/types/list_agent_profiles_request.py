@@ -17,6 +17,6 @@ class ListAgentProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentProfilesRequest) -> dict:
+def _serialize_json(value: ListAgentProfilesRequest) -> dict:
     out: dict = {}
     return out

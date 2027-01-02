@@ -29,7 +29,7 @@ class ReportOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportOverview:
+def _deserialize_json(data: dict) -> ReportOverview:
     out: ReportOverview = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:
         out["prefix"] = data["prefix"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ReportOverview:
         import capo_s3tables.types.finding_category_counts
 
         out["invalid_findings"] = (
-            capo_s3tables.types.finding_category_counts.deserialize_json(
+            capo_s3tables.types.finding_category_counts._deserialize_json(
                 data["invalidFindings"]
             )
         )

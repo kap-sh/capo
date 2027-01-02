@@ -17,12 +17,12 @@ class PersistentChat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersistentChat) -> dict:
+def _serialize_json(value: PersistentChat) -> dict:
     out: dict = {}
     if "rehydration_type" in value:
         import capo_connect.types.rehydration_type
 
-        out["RehydrationType"] = capo_connect.types.rehydration_type.serialize_json(
+        out["RehydrationType"] = capo_connect.types.rehydration_type._serialize_json(
             value["rehydration_type"]
         )
     if "source_contact_id" in value:

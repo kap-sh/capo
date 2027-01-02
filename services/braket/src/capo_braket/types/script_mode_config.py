@@ -19,7 +19,7 @@ class ScriptModeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScriptModeConfig) -> dict:
+def _serialize_json(value: ScriptModeConfig) -> dict:
     out: dict = {}
     out["entryPoint"] = value["entry_point"]
     out["s3Uri"] = value["s3_uri"]
@@ -28,7 +28,7 @@ def serialize_json(value: ScriptModeConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScriptModeConfig:
+def _deserialize_json(data: dict) -> ScriptModeConfig:
     out: ScriptModeConfig = {}  # type: ignore[typeddict-item]
     if data.get("entryPoint") is not None:
         out["entry_point"] = data["entryPoint"]

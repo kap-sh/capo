@@ -25,7 +25,7 @@ class CampaignEmailMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignEmailMessage) -> dict:
+def _serialize_json(value: CampaignEmailMessage) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]
@@ -34,7 +34,7 @@ def serialize_json(value: CampaignEmailMessage) -> dict:
     if "headers" in value:
         import capo_pinpoint.types.list_of_message_header
 
-        out["Headers"] = capo_pinpoint.types.list_of_message_header.serialize_json(
+        out["Headers"] = capo_pinpoint.types.list_of_message_header._serialize_json(
             value["headers"]
         )
     if "html_body" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: CampaignEmailMessage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CampaignEmailMessage:
+def _deserialize_json(data: dict) -> CampaignEmailMessage:
     out: CampaignEmailMessage = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         out["body"] = data["Body"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CampaignEmailMessage:
     if data.get("Headers") is not None:
         import capo_pinpoint.types.list_of_message_header
 
-        out["headers"] = capo_pinpoint.types.list_of_message_header.deserialize_json(
+        out["headers"] = capo_pinpoint.types.list_of_message_header._deserialize_json(
             data["Headers"]
         )
     if data.get("HtmlBody") is not None:

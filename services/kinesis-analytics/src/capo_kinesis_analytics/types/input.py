@@ -37,14 +37,14 @@ class Input(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Input) -> dict:
+def _serialize_aws_json_1_1(value: Input) -> dict:
     out: dict = {}
     out["NamePrefix"] = value["name_prefix"]
     if "input_processing_configuration" in value:
         import capo_kinesis_analytics.types.input_processing_configuration
 
         out["InputProcessingConfiguration"] = (
-            capo_kinesis_analytics.types.input_processing_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_processing_configuration._serialize_aws_json_1_1(
                 value["input_processing_configuration"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: Input) -> dict:
         import capo_kinesis_analytics.types.kinesis_streams_input
 
         out["KinesisStreamsInput"] = (
-            capo_kinesis_analytics.types.kinesis_streams_input.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_streams_input._serialize_aws_json_1_1(
                 value["kinesis_streams_input"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: Input) -> dict:
         import capo_kinesis_analytics.types.kinesis_firehose_input
 
         out["KinesisFirehoseInput"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_input.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_firehose_input._serialize_aws_json_1_1(
                 value["kinesis_firehose_input"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: Input) -> dict:
         import capo_kinesis_analytics.types.input_parallelism
 
         out["InputParallelism"] = (
-            capo_kinesis_analytics.types.input_parallelism.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_parallelism._serialize_aws_json_1_1(
                 value["input_parallelism"]
             )
         )
     import capo_kinesis_analytics.types.source_schema
 
     out["InputSchema"] = (
-        capo_kinesis_analytics.types.source_schema.serialize_aws_json_1_1(
+        capo_kinesis_analytics.types.source_schema._serialize_aws_json_1_1(
             value["input_schema"]
         )
     )

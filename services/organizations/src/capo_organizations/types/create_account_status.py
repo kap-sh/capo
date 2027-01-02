@@ -41,7 +41,7 @@ class CreateAccountStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
     out: CreateAccountStatus = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
         import capo_organizations.types.create_account_state
 
         out["state"] = (
-            capo_organizations.types.create_account_state.deserialize_aws_json_1_1(
+            capo_organizations.types.create_account_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
         import capo_organizations.types.timestamp
 
         out["requested_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["RequestedTimestamp"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
         import capo_organizations.types.timestamp
 
         out["completed_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["CompletedTimestamp"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
         import capo_organizations.types.create_account_failure_reason
 
         out["failure_reason"] = (
-            capo_organizations.types.create_account_failure_reason.deserialize_aws_json_1_1(
+            capo_organizations.types.create_account_failure_reason._deserialize_aws_json_1_1(
                 data["FailureReason"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAccountStatus) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAccountStatus) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_name" in value:
         out["account_name"] = "*** Sensitive Data Redacted ***"

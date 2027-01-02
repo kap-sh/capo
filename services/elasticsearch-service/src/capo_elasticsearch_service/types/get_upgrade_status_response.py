@@ -26,13 +26,13 @@ class GetUpgradeStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUpgradeStatusResponse:
+def _deserialize_json(data: dict) -> GetUpgradeStatusResponse:
     out: GetUpgradeStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeStep") is not None:
         import capo_elasticsearch_service.types.upgrade_step
 
         out["upgrade_step"] = (
-            capo_elasticsearch_service.types.upgrade_step.deserialize_json(
+            capo_elasticsearch_service.types.upgrade_step._deserialize_json(
                 data["UpgradeStep"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetUpgradeStatusResponse:
         import capo_elasticsearch_service.types.upgrade_status
 
         out["step_status"] = (
-            capo_elasticsearch_service.types.upgrade_status.deserialize_json(
+            capo_elasticsearch_service.types.upgrade_status._deserialize_json(
                 data["StepStatus"]
             )
         )

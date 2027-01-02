@@ -11,30 +11,30 @@ IncidentResponseTeam: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncidentResponseTeam) -> list:
+def _serialize_json(value: IncidentResponseTeam) -> list:
     import capo_security_ir.types.incident_responder
 
     out: list = []
     for item in value:
-        out.append(capo_security_ir.types.incident_responder.serialize_json(item))
+        out.append(capo_security_ir.types.incident_responder._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IncidentResponseTeam:
+def _deserialize_json(data: list) -> IncidentResponseTeam:
     import capo_security_ir.types.incident_responder
 
     out: IncidentResponseTeam = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_security_ir.types.incident_responder.deserialize_json(item))
+        out.append(capo_security_ir.types.incident_responder._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: IncidentResponseTeam) -> list[Any]:
+def _redact_sensitive(value: IncidentResponseTeam) -> list[Any]:
     import capo_security_ir.types.incident_responder
 
     return [
-        capo_security_ir.types.incident_responder.redact_sensitive(item)
+        capo_security_ir.types.incident_responder._redact_sensitive(item)
         for item in value
     ]

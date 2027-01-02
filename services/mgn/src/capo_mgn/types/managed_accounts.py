@@ -9,12 +9,12 @@ ManagedAccounts: TypeAlias = list["capo_mgn.types.managed_account.ManagedAccount
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedAccounts:
+def _deserialize_json(data: list) -> ManagedAccounts:
     import capo_mgn.types.managed_account
 
     out: ManagedAccounts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.managed_account.deserialize_json(item))
+        out.append(capo_mgn.types.managed_account._deserialize_json(item))
     return out

@@ -18,7 +18,7 @@ class CreateResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceRequest) -> dict:
+def _serialize_json(value: CreateResourceRequest) -> dict:
     out: dict = {}
     out["pathPart"] = value["path_part"]
     return out

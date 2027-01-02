@@ -21,13 +21,13 @@ class WaypointOptimizationTravelModeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationTravelModeOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationTravelModeOptions) -> dict:
     out: dict = {}
     if "pedestrian" in value:
         import capo_geo_routes.types.waypoint_optimization_pedestrian_options
 
         out["Pedestrian"] = (
-            capo_geo_routes.types.waypoint_optimization_pedestrian_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_pedestrian_options._serialize_json(
                 value["pedestrian"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: WaypointOptimizationTravelModeOptions) -> dict:
         import capo_geo_routes.types.waypoint_optimization_truck_options
 
         out["Truck"] = (
-            capo_geo_routes.types.waypoint_optimization_truck_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_truck_options._serialize_json(
                 value["truck"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationTravelModeOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationTravelModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pedestrian" in value:
         import capo_geo_routes.types.waypoint_optimization_pedestrian_options
 
         out["pedestrian"] = (
-            capo_geo_routes.types.waypoint_optimization_pedestrian_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_pedestrian_options._redact_sensitive(
                 value["pedestrian"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: WaypointOptimizationTravelModeOptions) -> dict[str, 
         import capo_geo_routes.types.waypoint_optimization_truck_options
 
         out["truck"] = (
-            capo_geo_routes.types.waypoint_optimization_truck_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_truck_options._redact_sensitive(
                 value["truck"]
             )
         )

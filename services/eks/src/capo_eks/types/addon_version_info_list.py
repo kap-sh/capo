@@ -11,12 +11,12 @@ AddonVersionInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AddonVersionInfoList:
+def _deserialize_json(data: list) -> AddonVersionInfoList:
     import capo_eks.types.addon_version_info
 
     out: AddonVersionInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.addon_version_info.deserialize_json(item))
+        out.append(capo_eks.types.addon_version_info._deserialize_json(item))
     return out

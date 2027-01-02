@@ -16,26 +16,26 @@ class UpdatedMcpServerAdditionalData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedMcpServerAdditionalData) -> dict:
+def _serialize_json(value: UpdatedMcpServerAdditionalData) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.updated_mcp_server_additional_data_fields
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.updated_mcp_server_additional_data_fields.serialize_json(
+            capo_agent_registry_control.types.updated_mcp_server_additional_data_fields._serialize_json(
                 value["optional_value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedMcpServerAdditionalData) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedMcpServerAdditionalData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         import capo_agent_registry_control.types.updated_mcp_server_additional_data_fields
 
         out["optional_value"] = (
-            capo_agent_registry_control.types.updated_mcp_server_additional_data_fields.redact_sensitive(
+            capo_agent_registry_control.types.updated_mcp_server_additional_data_fields._redact_sensitive(
                 value["optional_value"]
             )
         )

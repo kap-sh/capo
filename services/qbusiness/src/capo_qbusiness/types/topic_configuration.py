@@ -25,7 +25,7 @@ class TopicConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicConfiguration) -> dict:
+def _serialize_json(value: TopicConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -34,17 +34,17 @@ def serialize_json(value: TopicConfiguration) -> dict:
         import capo_qbusiness.types.example_chat_messages
 
         out["exampleChatMessages"] = (
-            capo_qbusiness.types.example_chat_messages.serialize_json(
+            capo_qbusiness.types.example_chat_messages._serialize_json(
                 value["example_chat_messages"]
             )
         )
     import capo_qbusiness.types.rules
 
-    out["rules"] = capo_qbusiness.types.rules.serialize_json(value["rules"])
+    out["rules"] = capo_qbusiness.types.rules._serialize_json(value["rules"])
     return out
 
 
-def deserialize_json(data: dict) -> TopicConfiguration:
+def _deserialize_json(data: dict) -> TopicConfiguration:
     out: TopicConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> TopicConfiguration:
         import capo_qbusiness.types.example_chat_messages
 
         out["example_chat_messages"] = (
-            capo_qbusiness.types.example_chat_messages.deserialize_json(
+            capo_qbusiness.types.example_chat_messages._deserialize_json(
                 data["exampleChatMessages"]
             )
         )
     if data.get("rules") is not None:
         import capo_qbusiness.types.rules
 
-        out["rules"] = capo_qbusiness.types.rules.deserialize_json(data["rules"])
+        out["rules"] = capo_qbusiness.types.rules._deserialize_json(data["rules"])
     else:
         out["rules"] = []
     return out

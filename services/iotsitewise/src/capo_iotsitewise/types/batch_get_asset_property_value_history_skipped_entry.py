@@ -22,7 +22,7 @@ class BatchGetAssetPropertyValueHistorySkippedEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAssetPropertyValueHistorySkippedEntry:
+def _deserialize_json(data: dict) -> BatchGetAssetPropertyValueHistorySkippedEntry:
     out: BatchGetAssetPropertyValueHistorySkippedEntry = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:
         out["entry_id"] = data["entryId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchGetAssetPropertyValueHistorySkippedEntr
         import capo_iotsitewise.types.batch_entry_completion_status
 
         out["completion_status"] = (
-            capo_iotsitewise.types.batch_entry_completion_status.deserialize_json(
+            capo_iotsitewise.types.batch_entry_completion_status._deserialize_json(
                 data["completionStatus"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> BatchGetAssetPropertyValueHistorySkippedEntr
         import capo_iotsitewise.types.batch_get_asset_property_value_history_error_info
 
         out["error_info"] = (
-            capo_iotsitewise.types.batch_get_asset_property_value_history_error_info.deserialize_json(
+            capo_iotsitewise.types.batch_get_asset_property_value_history_error_info._deserialize_json(
                 data["errorInfo"]
             )
         )

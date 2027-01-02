@@ -47,7 +47,7 @@ class GetReservedInstancesExchangeQuoteResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResult:
+def _deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResult:
     out: GetReservedInstancesExchangeQuoteResult = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")
     if child_currency_code is not None:
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResul
         import capo_ec2.types.date_time
 
         out["output_reserved_instances_will_expire_at"] = (
-            capo_ec2.types.date_time.deserialize_ec2_query(
+            capo_ec2.types.date_time._deserialize_ec2_query(
                 child_output_reserved_instances_will_expire_at
             )
         )
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResul
         import capo_ec2.types.reservation_value
 
         out["reserved_instance_value_rollup"] = (
-            capo_ec2.types.reservation_value.deserialize_ec2_query(
+            capo_ec2.types.reservation_value._deserialize_ec2_query(
                 child_reserved_instance_value_rollup
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResul
         import capo_ec2.types.reserved_instance_reservation_value_set
 
         out["reserved_instance_value_set"] = (
-            capo_ec2.types.reserved_instance_reservation_value_set.deserialize_ec2_query(
+            capo_ec2.types.reserved_instance_reservation_value_set._deserialize_ec2_query(
                 child_reserved_instance_value_set
             )
         )
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResul
         import capo_ec2.types.reservation_value
 
         out["target_configuration_value_rollup"] = (
-            capo_ec2.types.reservation_value.deserialize_ec2_query(
+            capo_ec2.types.reservation_value._deserialize_ec2_query(
                 child_target_configuration_value_rollup
             )
         )
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> GetReservedInstancesExchangeQuoteResul
         import capo_ec2.types.target_reservation_value_set
 
         out["target_configuration_value_set"] = (
-            capo_ec2.types.target_reservation_value_set.deserialize_ec2_query(
+            capo_ec2.types.target_reservation_value_set._deserialize_ec2_query(
                 child_target_configuration_value_set
             )
         )

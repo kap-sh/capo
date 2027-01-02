@@ -26,7 +26,7 @@ AwsAccount: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAccount) -> dict:
+def _serialize_json(value: AwsAccount) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AwsAccount: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: AwsAccount) -> dict:
         raise SerializationError("AwsAccount: no variant present")
 
 
-def deserialize_json(data: dict) -> AwsAccount:
+def _deserialize_json(data: dict) -> AwsAccount:
     if data.get("awsAccountId") is not None:
         return {"awsAccountId": data["awsAccountId"]}
     elif data.get("awsAccountIdPath") is not None:

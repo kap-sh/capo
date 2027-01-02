@@ -18,14 +18,14 @@ class ListSAMLProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListSAMLProvidersResponse:
+def _deserialize_query(el: Element) -> ListSAMLProvidersResponse:
     out: ListSAMLProvidersResponse = {}  # type: ignore[typeddict-item]
     child_saml_provider_list = el.find("SAMLProviderList")
     if child_saml_provider_list is not None:
         import capo_iam.types.saml_provider_list_type
 
         out["saml_provider_list"] = (
-            capo_iam.types.saml_provider_list_type.deserialize_query(
+            capo_iam.types.saml_provider_list_type._deserialize_query(
                 child_saml_provider_list
             )
         )

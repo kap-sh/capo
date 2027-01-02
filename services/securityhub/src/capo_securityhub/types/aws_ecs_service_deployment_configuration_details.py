@@ -21,13 +21,13 @@ class AwsEcsServiceDeploymentConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceDeploymentConfigurationDetails) -> dict:
+def _serialize_json(value: AwsEcsServiceDeploymentConfigurationDetails) -> dict:
     out: dict = {}
     if "deployment_circuit_breaker" in value:
         import capo_securityhub.types.aws_ecs_service_deployment_configuration_deployment_circuit_breaker_details
 
         out["DeploymentCircuitBreaker"] = (
-            capo_securityhub.types.aws_ecs_service_deployment_configuration_deployment_circuit_breaker_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_deployment_configuration_deployment_circuit_breaker_details._serialize_json(
                 value["deployment_circuit_breaker"]
             )
         )
@@ -38,13 +38,13 @@ def serialize_json(value: AwsEcsServiceDeploymentConfigurationDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServiceDeploymentConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsEcsServiceDeploymentConfigurationDetails:
     out: AwsEcsServiceDeploymentConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentCircuitBreaker") is not None:
         import capo_securityhub.types.aws_ecs_service_deployment_configuration_deployment_circuit_breaker_details
 
         out["deployment_circuit_breaker"] = (
-            capo_securityhub.types.aws_ecs_service_deployment_configuration_deployment_circuit_breaker_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_deployment_configuration_deployment_circuit_breaker_details._deserialize_json(
                 data["DeploymentCircuitBreaker"]
             )
         )

@@ -10,9 +10,9 @@ RequirementLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequirementLevel) -> str:
+def _serialize_json(value: RequirementLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RequirementLevel:
+def _deserialize_json(data: str) -> RequirementLevel:
     return cast(RequirementLevel, data)

@@ -22,17 +22,17 @@ class ProjectCache(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectCache) -> dict:
+def _serialize_aws_json_1_1(value: ProjectCache) -> dict:
     out: dict = {}
     import capo_codebuild.types.cache_type
 
-    out["type"] = capo_codebuild.types.cache_type.serialize_aws_json_1_1(value["type"])
+    out["type"] = capo_codebuild.types.cache_type._serialize_aws_json_1_1(value["type"])
     if "location" in value:
         out["location"] = value["location"]
     if "modes" in value:
         import capo_codebuild.types.project_cache_modes
 
-        out["modes"] = capo_codebuild.types.project_cache_modes.serialize_aws_json_1_1(
+        out["modes"] = capo_codebuild.types.project_cache_modes._serialize_aws_json_1_1(
             value["modes"]
         )
     if "cache_namespace" in value:
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: ProjectCache) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectCache:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectCache:
     out: ProjectCache = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.cache_type
 
-        out["type"] = capo_codebuild.types.cache_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.cache_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectCache:
         import capo_codebuild.types.project_cache_modes
 
         out["modes"] = (
-            capo_codebuild.types.project_cache_modes.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_cache_modes._deserialize_aws_json_1_1(
                 data["modes"]
             )
         )
@@ -68,17 +68,17 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectCache:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectCache) -> dict:
+def _serialize_cbor(value: ProjectCache) -> dict:
     out: dict = {}
     import capo_codebuild.types.cache_type
 
-    out["type"] = capo_codebuild.types.cache_type.serialize_cbor(value["type"])
+    out["type"] = capo_codebuild.types.cache_type._serialize_cbor(value["type"])
     if "location" in value:
         out["location"] = value["location"]
     if "modes" in value:
         import capo_codebuild.types.project_cache_modes
 
-        out["modes"] = capo_codebuild.types.project_cache_modes.serialize_cbor(
+        out["modes"] = capo_codebuild.types.project_cache_modes._serialize_cbor(
             value["modes"]
         )
     if "cache_namespace" in value:
@@ -86,12 +86,12 @@ def serialize_cbor(value: ProjectCache) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectCache:
+def _deserialize_cbor(data: dict) -> ProjectCache:
     out: ProjectCache = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.cache_type
 
-        out["type"] = capo_codebuild.types.cache_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.cache_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> ProjectCache:
     if data.get("modes") is not None:
         import capo_codebuild.types.project_cache_modes
 
-        out["modes"] = capo_codebuild.types.project_cache_modes.deserialize_cbor(
+        out["modes"] = capo_codebuild.types.project_cache_modes._deserialize_cbor(
             data["modes"]
         )
     if data.get("cacheNamespace") is not None:

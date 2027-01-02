@@ -32,18 +32,18 @@ class ListIngestionJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIngestionJobsRequest) -> dict:
+def _serialize_json(value: ListIngestionJobsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_bedrock_agent.types.ingestion_job_filters
 
-        out["filters"] = capo_bedrock_agent.types.ingestion_job_filters.serialize_json(
+        out["filters"] = capo_bedrock_agent.types.ingestion_job_filters._serialize_json(
             value["filters"]
         )
     if "sort_by" in value:
         import capo_bedrock_agent.types.ingestion_job_sort_by
 
-        out["sortBy"] = capo_bedrock_agent.types.ingestion_job_sort_by.serialize_json(
+        out["sortBy"] = capo_bedrock_agent.types.ingestion_job_sort_by._serialize_json(
             value["sort_by"]
         )
     if "max_results" in value:

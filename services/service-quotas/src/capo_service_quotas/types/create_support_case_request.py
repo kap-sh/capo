@@ -14,7 +14,7 @@ class CreateSupportCaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSupportCaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSupportCaseRequest) -> dict:
     out: dict = {}
     out["RequestId"] = value["request_id"]
     return out

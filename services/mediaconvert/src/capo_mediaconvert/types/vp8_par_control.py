@@ -10,9 +10,9 @@ Vp8ParControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vp8ParControl) -> str:
+def _serialize_json(value: Vp8ParControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vp8ParControl:
+def _deserialize_json(data: str) -> Vp8ParControl:
     return cast(Vp8ParControl, data)

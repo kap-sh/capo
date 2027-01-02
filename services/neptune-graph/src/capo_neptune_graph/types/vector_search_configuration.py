@@ -14,13 +14,13 @@ class VectorSearchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorSearchConfiguration) -> dict:
+def _serialize_json(value: VectorSearchConfiguration) -> dict:
     out: dict = {}
     out["dimension"] = value["dimension"]
     return out
 
 
-def deserialize_json(data: dict) -> VectorSearchConfiguration:
+def _deserialize_json(data: dict) -> VectorSearchConfiguration:
     out: VectorSearchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:
         out["dimension"] = data["dimension"]

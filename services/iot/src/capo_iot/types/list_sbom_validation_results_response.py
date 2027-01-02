@@ -19,13 +19,13 @@ class ListSbomValidationResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSbomValidationResultsResponse:
+def _deserialize_json(data: dict) -> ListSbomValidationResultsResponse:
     out: ListSbomValidationResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("validationResultSummaries") is not None:
         import capo_iot.types.sbom_validation_result_summary_list
 
         out["validation_result_summaries"] = (
-            capo_iot.types.sbom_validation_result_summary_list.deserialize_json(
+            capo_iot.types.sbom_validation_result_summary_list._deserialize_json(
                 data["validationResultSummaries"]
             )
         )

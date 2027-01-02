@@ -14,6 +14,6 @@ class DescribeSimulationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSimulationInput) -> dict:
+def _serialize_json(value: DescribeSimulationInput) -> dict:
     out: dict = {}
     return out

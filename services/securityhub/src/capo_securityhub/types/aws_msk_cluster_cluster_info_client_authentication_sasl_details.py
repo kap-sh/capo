@@ -21,7 +21,7 @@ class AwsMskClusterClusterInfoClientAuthenticationSaslDetails(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsMskClusterClusterInfoClientAuthenticationSaslDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_iam_details
 
         out["Iam"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_iam_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_iam_details._serialize_json(
                 value["iam"]
             )
         )
@@ -37,14 +37,14 @@ def serialize_json(
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_scram_details
 
         out["Scram"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_scram_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_scram_details._serialize_json(
                 value["scram"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsMskClusterClusterInfoClientAuthenticationSaslDetails:
     out: AwsMskClusterClusterInfoClientAuthenticationSaslDetails = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_iam_details
 
         out["iam"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_iam_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_iam_details._deserialize_json(
                 data["Iam"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_scram_details
 
         out["scram"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_scram_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_sasl_scram_details._deserialize_json(
                 data["Scram"]
             )
         )

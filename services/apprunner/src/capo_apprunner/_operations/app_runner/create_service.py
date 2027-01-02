@@ -39,15 +39,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceErrorException":
-            raise capo_apprunner.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_0(
+            raise capo_apprunner.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_apprunner.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_0(
+            raise capo_apprunner.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_apprunner.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_apprunner.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_apprunner.types.create_service_response.CreateServiceResponse:
     out: capo_apprunner.types.create_service_response.CreateServiceResponse = (
-        capo_apprunner.types.create_service_response.deserialize_aws_json_1_0(
+        capo_apprunner.types.create_service_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apprunner.types.create_service_response.CreateServiceResponse:
     out: capo_apprunner.types.create_service_response.CreateServiceResponse = (
-        capo_apprunner.types.create_service_response.deserialize_aws_json_1_0(
+        capo_apprunner.types.create_service_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AppRunner.CreateService"
     body: bytes | None = json.dumps(
-        capo_apprunner.types.create_service_request.serialize_aws_json_1_0(input_),
+        capo_apprunner.types.create_service_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

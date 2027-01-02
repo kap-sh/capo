@@ -14,7 +14,7 @@ class CustomLogSourceCrawlerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLogSourceCrawlerConfiguration) -> dict:
+def _serialize_json(value: CustomLogSourceCrawlerConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out

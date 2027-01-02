@@ -9,5 +9,5 @@ InvalidCrossAccountRoleErrorCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> InvalidCrossAccountRoleErrorCode:
+def _deserialize_aws_json_1_1(data: str) -> InvalidCrossAccountRoleErrorCode:
     return cast(InvalidCrossAccountRoleErrorCode, data)

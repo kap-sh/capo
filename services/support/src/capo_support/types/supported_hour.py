@@ -17,7 +17,7 @@ class SupportedHour(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SupportedHour:
+def _deserialize_aws_json_1_1(data: dict) -> SupportedHour:
     out: SupportedHour = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         out["start_time"] = data["startTime"]

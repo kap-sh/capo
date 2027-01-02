@@ -17,7 +17,7 @@ class DomainInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainInfo:
+def _deserialize_json(data: dict) -> DomainInfo:
     out: DomainInfo = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> DomainInfo:
         import capo_elasticsearch_service.types.engine_type
 
         out["engine_type"] = (
-            capo_elasticsearch_service.types.engine_type.deserialize_json(
+            capo_elasticsearch_service.types.engine_type._deserialize_json(
                 data["EngineType"]
             )
         )

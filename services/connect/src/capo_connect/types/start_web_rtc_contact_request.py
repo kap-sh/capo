@@ -44,12 +44,12 @@ class StartWebRTCContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartWebRTCContactRequest) -> dict:
+def _serialize_json(value: StartWebRTCContactRequest) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "client_token" in value:
@@ -60,13 +60,13 @@ def serialize_json(value: StartWebRTCContactRequest) -> dict:
         import capo_connect.types.allowed_capabilities
 
         out["AllowedCapabilities"] = (
-            capo_connect.types.allowed_capabilities.serialize_json(
+            capo_connect.types.allowed_capabilities._serialize_json(
                 value["allowed_capabilities"]
             )
         )
     import capo_connect.types.participant_details
 
-    out["ParticipantDetails"] = capo_connect.types.participant_details.serialize_json(
+    out["ParticipantDetails"] = capo_connect.types.participant_details._serialize_json(
         value["participant_details"]
     )
     if "related_contact_id" in value:
@@ -74,7 +74,7 @@ def serialize_json(value: StartWebRTCContactRequest) -> dict:
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     if "description" in value:
@@ -82,13 +82,15 @@ def serialize_json(value: StartWebRTCContactRequest) -> dict:
     if "segment_attributes" in value:
         import capo_connect.types.segment_attributes
 
-        out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
-            value["segment_attributes"]
+        out["SegmentAttributes"] = (
+            capo_connect.types.segment_attributes._serialize_json(
+                value["segment_attributes"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: StartWebRTCContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartWebRTCContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

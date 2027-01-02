@@ -15,7 +15,7 @@ class SelectObjectContentOutput(TypedDict, closed=True):
     """<p>The array of results.</p>"""
 
 
-def redact_sensitive(value: SelectObjectContentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SelectObjectContentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Streaming Data Redacted ***"

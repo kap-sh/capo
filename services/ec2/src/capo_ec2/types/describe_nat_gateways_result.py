@@ -19,13 +19,13 @@ class DescribeNatGatewaysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeNatGatewaysResult:
+def _deserialize_ec2_query(el: Element) -> DescribeNatGatewaysResult:
     out: DescribeNatGatewaysResult = {}  # type: ignore[typeddict-item]
     child_nat_gateways = el.find("natGatewaySet")
     if child_nat_gateways is not None:
         import capo_ec2.types.nat_gateway_list
 
-        out["nat_gateways"] = capo_ec2.types.nat_gateway_list.deserialize_ec2_query(
+        out["nat_gateways"] = capo_ec2.types.nat_gateway_list._deserialize_ec2_query(
             child_nat_gateways
         )
     child_next_token = el.find("nextToken")

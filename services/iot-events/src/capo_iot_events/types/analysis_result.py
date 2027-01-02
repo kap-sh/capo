@@ -27,14 +27,14 @@ class AnalysisResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisResult:
+def _deserialize_json(data: dict) -> AnalysisResult:
     out: AnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
     if data.get("level") is not None:
         import capo_iot_events.types.analysis_result_level
 
-        out["level"] = capo_iot_events.types.analysis_result_level.deserialize_json(
+        out["level"] = capo_iot_events.types.analysis_result_level._deserialize_json(
             data["level"]
         )
     if data.get("message") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AnalysisResult:
         import capo_iot_events.types.analysis_result_locations
 
         out["locations"] = (
-            capo_iot_events.types.analysis_result_locations.deserialize_json(
+            capo_iot_events.types.analysis_result_locations._deserialize_json(
                 data["locations"]
             )
         )

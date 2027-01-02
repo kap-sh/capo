@@ -20,14 +20,14 @@ class GetDistributionTenantByDomainResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetDistributionTenantByDomainResult:
+def _deserialize_xml(el: Element) -> GetDistributionTenantByDomainResult:
     out: GetDistributionTenantByDomainResult = {}  # type: ignore[typeddict-item]
     child_distribution_tenant = el.find("DistributionTenant")
     if child_distribution_tenant is not None:
         import capo_cloudfront.types.distribution_tenant
 
         out["distribution_tenant"] = (
-            capo_cloudfront.types.distribution_tenant.deserialize_xml(
+            capo_cloudfront.types.distribution_tenant._deserialize_xml(
                 child_distribution_tenant
             )
         )

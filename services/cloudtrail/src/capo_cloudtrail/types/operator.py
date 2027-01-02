@@ -9,9 +9,9 @@ Operator: TypeAlias = list["capo_cloudtrail.types.operator_value.OperatorValue"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Operator) -> list:
+def _serialize_aws_json_1_1(value: Operator) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> Operator:
+def _deserialize_aws_json_1_1(data: list) -> Operator:
     return [item for item in data if item is not None]

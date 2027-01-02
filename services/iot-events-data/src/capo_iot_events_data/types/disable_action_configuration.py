@@ -14,7 +14,7 @@ class DisableActionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableActionConfiguration:
+def _deserialize_json(data: dict) -> DisableActionConfiguration:
     out: DisableActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:
         out["note"] = data["note"]

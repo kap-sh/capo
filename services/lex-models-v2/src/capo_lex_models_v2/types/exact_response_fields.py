@@ -17,14 +17,14 @@ class ExactResponseFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExactResponseFields) -> dict:
+def _serialize_json(value: ExactResponseFields) -> dict:
     out: dict = {}
     out["questionField"] = value["question_field"]
     out["answerField"] = value["answer_field"]
     return out
 
 
-def deserialize_json(data: dict) -> ExactResponseFields:
+def _deserialize_json(data: dict) -> ExactResponseFields:
     out: ExactResponseFields = {}  # type: ignore[typeddict-item]
     if data.get("questionField") is not None:
         out["question_field"] = data["questionField"]

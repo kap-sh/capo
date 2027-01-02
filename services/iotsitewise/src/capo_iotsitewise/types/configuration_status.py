@@ -19,12 +19,12 @@ class ConfigurationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationStatus:
+def _deserialize_json(data: dict) -> ConfigurationStatus:
     out: ConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_iotsitewise.types.configuration_state
 
-        out["state"] = capo_iotsitewise.types.configuration_state.deserialize_json(
+        out["state"] = capo_iotsitewise.types.configuration_state._deserialize_json(
             data["state"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ConfigurationStatus:
         import capo_iotsitewise.types.configuration_error_details
 
         out["error"] = (
-            capo_iotsitewise.types.configuration_error_details.deserialize_json(
+            capo_iotsitewise.types.configuration_error_details._deserialize_json(
                 data["error"]
             )
         )

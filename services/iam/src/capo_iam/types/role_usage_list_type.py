@@ -11,19 +11,19 @@ RoleUsageListType: TypeAlias = list["capo_iam.types.role_usage_type.RoleUsageTyp
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RoleUsageListType:
+def _deserialize_query(el: Element) -> RoleUsageListType:
     import capo_iam.types.role_usage_type
 
     out: RoleUsageListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.role_usage_type.deserialize_query(child))
+        out.append(capo_iam.types.role_usage_type._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RoleUsageListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> RoleUsageListType:
     import capo_iam.types.role_usage_type
 
     out: RoleUsageListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.role_usage_type.deserialize_query(child))
+        out.append(capo_iam.types.role_usage_type._deserialize_query(child))
     return out

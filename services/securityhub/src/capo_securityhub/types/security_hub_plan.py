@@ -10,9 +10,9 @@ SecurityHubPlan: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityHubPlan) -> str:
+def _serialize_json(value: SecurityHubPlan) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SecurityHubPlan:
+def _deserialize_json(data: str) -> SecurityHubPlan:
     return cast(SecurityHubPlan, data)

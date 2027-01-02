@@ -17,7 +17,7 @@ class UpdateApplicationResourceLifecycleMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateApplicationResourceLifecycleMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -26,7 +26,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}ApplicationName", str(value["application_name"])))
     import capo_elastic_beanstalk.types.application_resource_lifecycle_config
 
-    capo_elastic_beanstalk.types.application_resource_lifecycle_config.serialize_query(
+    capo_elastic_beanstalk.types.application_resource_lifecycle_config._serialize_query(
         value["resource_lifecycle_config"],
         pairs,
         f"{key_prefix}ResourceLifecycleConfig",

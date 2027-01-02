@@ -21,7 +21,7 @@ class Function(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Function) -> dict:
+def _serialize_json(value: Function) -> dict:
     out: dict = {}
     if "function_arn" in value:
         out["FunctionArn"] = value["function_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: Function) -> dict:
         import capo_greengrass.types.function_configuration
 
         out["FunctionConfiguration"] = (
-            capo_greengrass.types.function_configuration.serialize_json(
+            capo_greengrass.types.function_configuration._serialize_json(
                 value["function_configuration"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: Function) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Function:
+def _deserialize_json(data: dict) -> Function:
     out: Function = {}  # type: ignore[typeddict-item]
     if data.get("FunctionArn") is not None:
         out["function_arn"] = data["FunctionArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_greengrass.types.function_configuration
 
         out["function_configuration"] = (
-            capo_greengrass.types.function_configuration.deserialize_json(
+            capo_greengrass.types.function_configuration._deserialize_json(
                 data["FunctionConfiguration"]
             )
         )

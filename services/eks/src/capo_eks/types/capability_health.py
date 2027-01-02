@@ -14,12 +14,12 @@ class CapabilityHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapabilityHealth:
+def _deserialize_json(data: dict) -> CapabilityHealth:
     out: CapabilityHealth = {}  # type: ignore[typeddict-item]
     if data.get("issues") is not None:
         import capo_eks.types.capability_issue_list
 
-        out["issues"] = capo_eks.types.capability_issue_list.deserialize_json(
+        out["issues"] = capo_eks.types.capability_issue_list._deserialize_json(
             data["issues"]
         )
     return out

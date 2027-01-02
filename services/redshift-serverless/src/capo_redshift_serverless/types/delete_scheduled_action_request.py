@@ -16,7 +16,7 @@ class DeleteScheduledActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteScheduledActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteScheduledActionRequest) -> dict:
     out: dict = {}
     out["scheduledActionName"] = value["scheduled_action_name"]
     return out

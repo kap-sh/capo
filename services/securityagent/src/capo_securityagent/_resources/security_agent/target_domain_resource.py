@@ -81,7 +81,7 @@ class TargetDomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTargetDomain")
         )
         input_: capo_securityagent.types.create_target_domain_input.CreateTargetDomainInput = {
@@ -132,7 +132,7 @@ class TargetDomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTargetDomain")
         )
         input_: capo_securityagent.types.update_target_domain_input.UpdateTargetDomainInput = {
@@ -179,7 +179,7 @@ class TargetDomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTargetDomain")
         )
         input_: capo_securityagent.types.delete_target_domain_input.DeleteTargetDomainInput = {
@@ -225,7 +225,7 @@ class TargetDomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTargetDomains")
         )
         input_: capo_securityagent.types.list_target_domains_input.ListTargetDomainsInput = {}
@@ -271,7 +271,7 @@ class TargetDomainResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetTargetDomains")
         )
         input_: capo_securityagent.types.batch_get_target_domains_input.BatchGetTargetDomainsInput = {
@@ -327,7 +327,7 @@ class AsyncTargetDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTargetDomain")
         )
         input_: capo_securityagent.types.create_target_domain_input.CreateTargetDomainInput = {
@@ -379,7 +379,7 @@ class AsyncTargetDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTargetDomain")
         )
         input_: capo_securityagent.types.update_target_domain_input.UpdateTargetDomainInput = {
@@ -427,7 +427,7 @@ class AsyncTargetDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTargetDomain")
         )
         input_: capo_securityagent.types.delete_target_domain_input.DeleteTargetDomainInput = {
@@ -474,7 +474,7 @@ class AsyncTargetDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTargetDomains")
         )
         input_: capo_securityagent.types.list_target_domains_input.ListTargetDomainsInput = {}
@@ -521,7 +521,7 @@ class AsyncTargetDomainResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetTargetDomains")
         )
         input_: capo_securityagent.types.batch_get_target_domains_input.BatchGetTargetDomainsInput = {

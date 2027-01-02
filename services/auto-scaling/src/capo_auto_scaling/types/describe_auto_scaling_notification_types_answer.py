@@ -18,14 +18,14 @@ class DescribeAutoScalingNotificationTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAutoScalingNotificationTypesAnswer:
+def _deserialize_query(el: Element) -> DescribeAutoScalingNotificationTypesAnswer:
     out: DescribeAutoScalingNotificationTypesAnswer = {}  # type: ignore[typeddict-item]
     child_auto_scaling_notification_types = el.find("AutoScalingNotificationTypes")
     if child_auto_scaling_notification_types is not None:
         import capo_auto_scaling.types.auto_scaling_notification_types
 
         out["auto_scaling_notification_types"] = (
-            capo_auto_scaling.types.auto_scaling_notification_types.deserialize_query(
+            capo_auto_scaling.types.auto_scaling_notification_types._deserialize_query(
                 child_auto_scaling_notification_types
             )
         )

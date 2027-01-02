@@ -44,7 +44,7 @@ class CreateLagRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLagRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLagRequest) -> dict:
     out: dict = {}
     out["numberOfConnections"] = value["number_of_connections"]
     out["location"] = value["location"]
@@ -55,14 +55,14 @@ def serialize_aws_json_1_1(value: CreateLagRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "child_connection_tags" in value:
         import capo_direct_connect.types.tag_list
 
         out["childConnectionTags"] = (
-            capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
                 value["child_connection_tags"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateLagRequest) -> dict:
         import capo_direct_connect.types.request_billing_mode
 
         out["billingMode"] = (
-            capo_direct_connect.types.request_billing_mode.serialize_aws_json_1_1(
+            capo_direct_connect.types.request_billing_mode._serialize_aws_json_1_1(
                 value["billing_mode"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateLagRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLagRequest) -> dict:
+def _serialize_cbor(value: CreateLagRequest) -> dict:
     out: dict = {}
     out["numberOfConnections"] = value["number_of_connections"]
     out["location"] = value["location"]
@@ -93,11 +93,11 @@ def serialize_cbor(value: CreateLagRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     if "child_connection_tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["childConnectionTags"] = capo_direct_connect.types.tag_list.serialize_cbor(
+        out["childConnectionTags"] = capo_direct_connect.types.tag_list._serialize_cbor(
             value["child_connection_tags"]
         )
     if "provider_name" in value:
@@ -108,7 +108,7 @@ def serialize_cbor(value: CreateLagRequest) -> dict:
         import capo_direct_connect.types.request_billing_mode
 
         out["billingMode"] = (
-            capo_direct_connect.types.request_billing_mode.serialize_cbor(
+            capo_direct_connect.types.request_billing_mode._serialize_cbor(
                 value["billing_mode"]
             )
         )

@@ -281,7 +281,7 @@ class NotificationsClient:
         self.organization_access = OrganizationAccess(self)
         self.organizational_unit = OrganizationalUnit(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[NotificationsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -353,7 +353,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListManagedNotificationChannelAssociations"),
         )
@@ -447,7 +447,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemberAccounts")
         )
         input_: capo_notifications.types.list_member_accounts_request.ListMemberAccountsRequest = {
@@ -542,7 +542,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_notifications.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -593,7 +593,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_notifications.types.tag_resource_request.TagResourceRequest = {
@@ -645,7 +645,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_notifications.types.untag_resource_request.UntagResourceRequest = {
@@ -700,7 +700,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateManagedNotificationChannelAssociation"),
         )
@@ -757,7 +757,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateChannel")
         )
         input_: capo_notifications.types.associate_channel_request.AssociateChannelRequest = {
@@ -809,7 +809,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateChannel")
         )
         input_: capo_notifications.types.disassociate_channel_request.DisassociateChannelRequest = {
@@ -863,7 +863,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_notifications.types.list_channels_request.ListChannelsRequest = {
@@ -952,7 +952,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventRule")
         )
         input_: capo_notifications.types.create_event_rule_request.CreateEventRuleRequest = {
@@ -1013,7 +1013,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventRule")
         )
         input_: capo_notifications.types.update_event_rule_request.UpdateEventRuleRequest = {
@@ -1066,7 +1066,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventRule")
         )
         input_: capo_notifications.types.get_event_rule_request.GetEventRuleRequest = {
@@ -1116,7 +1116,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventRule")
         )
         input_: capo_notifications.types.delete_event_rule_request.DeleteEventRuleRequest = {
@@ -1169,7 +1169,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventRules")
         )
         input_: capo_notifications.types.list_event_rules_request.ListEventRulesRequest = {
@@ -1252,7 +1252,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateManagedNotificationAccountContact"),
         )
@@ -1308,7 +1308,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateManagedNotificationAccountContact"),
         )
@@ -1365,7 +1365,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateManagedNotificationAdditionalChannel"),
         )
@@ -1420,7 +1420,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateManagedNotificationAdditionalChannel"),
         )
@@ -1473,7 +1473,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedNotificationChildEvent")
         )
         input_: capo_notifications.types.get_managed_notification_child_event_request.GetManagedNotificationChildEventRequest = {
@@ -1541,7 +1541,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedNotificationChildEvents")
         )
         input_: capo_notifications.types.list_managed_notification_child_events_request.ListManagedNotificationChildEventsRequest = {
@@ -1642,7 +1642,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedNotificationConfiguration")
         )
         input_: capo_notifications.types.get_managed_notification_configuration_request.GetManagedNotificationConfigurationRequest = {
@@ -1696,7 +1696,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedNotificationConfigurations")
         )
         input_: capo_notifications.types.list_managed_notification_configurations_request.ListManagedNotificationConfigurationsRequest = {}
@@ -1782,11 +1782,11 @@ class NotificationsClient:
         ) -> dict[str, Any]:
             import capo_notifications.types.get_managed_notification_event_response
 
-            return capo_notifications.types.get_managed_notification_event_response.redact_sensitive(
+            return capo_notifications.types.get_managed_notification_event_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetManagedNotificationEvent", redact_output=_redact_output
@@ -1859,7 +1859,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedNotificationEvents")
         )
         input_: capo_notifications.types.list_managed_notification_events_request.ListManagedNotificationEventsRequest = {}
@@ -1973,7 +1973,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotificationConfiguration")
         )
         input_: capo_notifications.types.create_notification_configuration_request.CreateNotificationConfigurationRequest = {
@@ -2040,7 +2040,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_notifications.types.update_notification_configuration_request.UpdateNotificationConfigurationRequest = {
@@ -2095,7 +2095,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNotificationConfiguration")
         )
         input_: capo_notifications.types.get_notification_configuration_request.GetNotificationConfigurationRequest = {
@@ -2145,7 +2145,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_notifications.types.delete_notification_configuration_request.DeleteNotificationConfigurationRequest = {
@@ -2207,7 +2207,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotificationConfigurations")
         )
         input_: capo_notifications.types.list_notification_configurations_request.ListNotificationConfigurationsRequest = {}
@@ -2302,7 +2302,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNotificationEvent")
         )
         input_: capo_notifications.types.get_notification_event_request.GetNotificationEventRequest = {
@@ -2372,7 +2372,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotificationEvents")
         )
         input_: capo_notifications.types.list_notification_events_request.ListNotificationEventsRequest = {}
@@ -2480,7 +2480,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterNotificationHub")
         )
         input_: capo_notifications.types.register_notification_hub_request.RegisterNotificationHubRequest = {
@@ -2530,7 +2530,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterNotificationHub")
         )
         input_: capo_notifications.types.deregister_notification_hub_request.DeregisterNotificationHubRequest = {
@@ -2580,7 +2580,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotificationHubs")
         )
         input_: capo_notifications.types.list_notification_hubs_request.ListNotificationHubsRequest = {}
@@ -2649,7 +2649,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableNotificationsAccessForOrganization"),
         )
@@ -2690,7 +2690,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNotificationsAccessForOrganization")
         )
         input_: capo_notifications.types.get_notifications_access_for_organization_request.GetNotificationsAccessForOrganizationRequest = {}
@@ -2733,7 +2733,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableNotificationsAccessForOrganization"),
         )
@@ -2785,7 +2785,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateOrganizationalUnit")
         )
         input_: capo_notifications.types.associate_organizational_unit_request.AssociateOrganizationalUnitRequest = {
@@ -2837,7 +2837,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateOrganizationalUnit")
         )
         input_: capo_notifications.types.disassociate_organizational_unit_request.DisassociateOrganizationalUnitRequest = {
@@ -2891,7 +2891,7 @@ class NotificationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationalUnits")
         )
         input_: capo_notifications.types.list_organizational_units_request.ListOrganizationalUnitsRequest = {

@@ -18,7 +18,7 @@ class AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails,
 ) -> dict:
     out: dict = {}
@@ -45,7 +45,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails:
     out: AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails = {}  # type: ignore[typeddict-item]

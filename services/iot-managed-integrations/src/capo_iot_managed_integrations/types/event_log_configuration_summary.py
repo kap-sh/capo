@@ -31,7 +31,7 @@ class EventLogConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventLogConfigurationSummary:
+def _deserialize_json(data: dict) -> EventLogConfigurationSummary:
     out: EventLogConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EventLogConfigurationSummary:
         import capo_iot_managed_integrations.types.log_level
 
         out["event_log_level"] = (
-            capo_iot_managed_integrations.types.log_level.deserialize_json(
+            capo_iot_managed_integrations.types.log_level._deserialize_json(
                 data["EventLogLevel"]
             )
         )

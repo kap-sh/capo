@@ -16,26 +16,26 @@ class AwsWafv2WebAclCaptchaConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2WebAclCaptchaConfigDetails) -> dict:
+def _serialize_json(value: AwsWafv2WebAclCaptchaConfigDetails) -> dict:
     out: dict = {}
     if "immunity_time_property" in value:
         import capo_securityhub.types.aws_wafv2_web_acl_captcha_config_immunity_time_property_details
 
         out["ImmunityTimeProperty"] = (
-            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_immunity_time_property_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_immunity_time_property_details._serialize_json(
                 value["immunity_time_property"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2WebAclCaptchaConfigDetails:
+def _deserialize_json(data: dict) -> AwsWafv2WebAclCaptchaConfigDetails:
     out: AwsWafv2WebAclCaptchaConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("ImmunityTimeProperty") is not None:
         import capo_securityhub.types.aws_wafv2_web_acl_captcha_config_immunity_time_property_details
 
         out["immunity_time_property"] = (
-            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_immunity_time_property_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_immunity_time_property_details._deserialize_json(
                 data["ImmunityTimeProperty"]
             )
         )

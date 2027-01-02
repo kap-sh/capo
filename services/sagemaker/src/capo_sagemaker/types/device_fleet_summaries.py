@@ -11,7 +11,7 @@ DeviceFleetSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeviceFleetSummaries:
+def _deserialize_aws_json_1_1(data: list) -> DeviceFleetSummaries:
     import capo_sagemaker.types.device_fleet_summary
 
     out: DeviceFleetSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DeviceFleetSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.device_fleet_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.device_fleet_summary._deserialize_aws_json_1_1(item)
         )
     return out

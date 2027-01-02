@@ -17,25 +17,25 @@ class S3SetObjectLegalHoldOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: S3SetObjectLegalHoldOperation, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.s3_object_lock_legal_hold
 
-    capo_s3_control.types.s3_object_lock_legal_hold.serialize_xml(
+    capo_s3_control.types.s3_object_lock_legal_hold._serialize_xml(
         value["legal_hold"], el, "LegalHold"
     )
 
 
-def deserialize_xml(el: Element) -> S3SetObjectLegalHoldOperation:
+def _deserialize_xml(el: Element) -> S3SetObjectLegalHoldOperation:
     out: S3SetObjectLegalHoldOperation = {}  # type: ignore[typeddict-item]
     child_legal_hold = el.find("LegalHold")
     if child_legal_hold is not None:
         import capo_s3_control.types.s3_object_lock_legal_hold
 
         out["legal_hold"] = (
-            capo_s3_control.types.s3_object_lock_legal_hold.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_legal_hold._deserialize_xml(
                 child_legal_hold
             )
         )

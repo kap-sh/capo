@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "JobNotFoundException":
-            raise capo_codepipeline.errors.job_not_found_exception.JobNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.job_not_found_exception.JobNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.get_job_details_output.GetJobDetailsOutput:
     out: capo_codepipeline.types.get_job_details_output.GetJobDetailsOutput = (
-        capo_codepipeline.types.get_job_details_output.deserialize_aws_json_1_1(
+        capo_codepipeline.types.get_job_details_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.get_job_details_output.GetJobDetailsOutput:
     out: capo_codepipeline.types.get_job_details_output.GetJobDetailsOutput = (
-        capo_codepipeline.types.get_job_details_output.deserialize_aws_json_1_1(
+        capo_codepipeline.types.get_job_details_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.GetJobDetails"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.get_job_details_input.serialize_aws_json_1_1(input_),
+        capo_codepipeline.types.get_job_details_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

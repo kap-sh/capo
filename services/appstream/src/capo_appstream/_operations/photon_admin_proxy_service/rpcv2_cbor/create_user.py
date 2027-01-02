@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidAccountStatusException":
-            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_cbor(
+            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_cbor(
+            raise capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -119,7 +119,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.create_user_request.serialize_cbor(input_)
+        capo_appstream.types.create_user_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -16,7 +16,7 @@ class DeleteResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteResourcePolicyRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

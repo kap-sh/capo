@@ -16,26 +16,26 @@ class OutputTextFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputTextFormat) -> dict:
+def _serialize_aws_json_1_1(value: OutputTextFormat) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_textract.types.output_text_format_types
 
         out["Types"] = (
-            capo_textract.types.output_text_format_types.serialize_aws_json_1_1(
+            capo_textract.types.output_text_format_types._serialize_aws_json_1_1(
                 value["types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputTextFormat:
+def _deserialize_aws_json_1_1(data: dict) -> OutputTextFormat:
     out: OutputTextFormat = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_textract.types.output_text_format_types
 
         out["types"] = (
-            capo_textract.types.output_text_format_types.deserialize_aws_json_1_1(
+            capo_textract.types.output_text_format_types._deserialize_aws_json_1_1(
                 data["Types"]
             )
         )
@@ -43,23 +43,23 @@ def deserialize_aws_json_1_1(data: dict) -> OutputTextFormat:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OutputTextFormat) -> dict:
+def _serialize_cbor(value: OutputTextFormat) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_textract.types.output_text_format_types
 
-        out["Types"] = capo_textract.types.output_text_format_types.serialize_cbor(
+        out["Types"] = capo_textract.types.output_text_format_types._serialize_cbor(
             value["types"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OutputTextFormat:
+def _deserialize_cbor(data: dict) -> OutputTextFormat:
     out: OutputTextFormat = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_textract.types.output_text_format_types
 
-        out["types"] = capo_textract.types.output_text_format_types.deserialize_cbor(
+        out["types"] = capo_textract.types.output_text_format_types._deserialize_cbor(
             data["Types"]
         )
     return out

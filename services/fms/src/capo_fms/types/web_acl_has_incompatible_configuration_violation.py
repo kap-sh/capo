@@ -17,7 +17,9 @@ class WebACLHasIncompatibleConfigurationViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WebACLHasIncompatibleConfigurationViolation:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> WebACLHasIncompatibleConfigurationViolation:
     out: WebACLHasIncompatibleConfigurationViolation = {}  # type: ignore[typeddict-item]
     if data.get("WebACLArn") is not None:
         out["web_acl_arn"] = data["WebACLArn"]
@@ -27,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACLHasIncompatibleConfigurationVi
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WebACLHasIncompatibleConfigurationViolation:
+def _deserialize_cbor(data: dict) -> WebACLHasIncompatibleConfigurationViolation:
     out: WebACLHasIncompatibleConfigurationViolation = {}  # type: ignore[typeddict-item]
     if data.get("WebACLArn") is not None:
         out["web_acl_arn"] = data["WebACLArn"]

@@ -27,6 +27,6 @@ class ListEntityOwnersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntityOwnersInput) -> dict:
+def _serialize_json(value: ListEntityOwnersInput) -> dict:
     out: dict = {}
     return out

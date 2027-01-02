@@ -58,7 +58,7 @@ class GetCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCommandResponse:
+def _deserialize_json(data: dict) -> GetCommandResponse:
     out: GetCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("commandId") is not None:
         out["command_id"] = data["commandId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetCommandResponse:
     if data.get("namespace") is not None:
         import capo_iot.types.command_namespace
 
-        out["namespace"] = capo_iot.types.command_namespace.deserialize_json(
+        out["namespace"] = capo_iot.types.command_namespace._deserialize_json(
             data["namespace"]
         )
     if data.get("displayName") is not None:
@@ -78,14 +78,14 @@ def deserialize_json(data: dict) -> GetCommandResponse:
         import capo_iot.types.command_parameter_list
 
         out["mandatory_parameters"] = (
-            capo_iot.types.command_parameter_list.deserialize_json(
+            capo_iot.types.command_parameter_list._deserialize_json(
                 data["mandatoryParameters"]
             )
         )
     if data.get("payload") is not None:
         import capo_iot.types.command_payload
 
-        out["payload"] = capo_iot.types.command_payload.deserialize_json(
+        out["payload"] = capo_iot.types.command_payload._deserialize_json(
             data["payload"]
         )
     if data.get("payloadTemplate") is not None:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetCommandResponse:
     if data.get("preprocessor") is not None:
         import capo_iot.types.command_preprocessor
 
-        out["preprocessor"] = capo_iot.types.command_preprocessor.deserialize_json(
+        out["preprocessor"] = capo_iot.types.command_preprocessor._deserialize_json(
             data["preprocessor"]
         )
     if data.get("roleArn") is not None:
@@ -101,11 +101,13 @@ def deserialize_json(data: dict) -> GetCommandResponse:
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("deprecated") is not None:

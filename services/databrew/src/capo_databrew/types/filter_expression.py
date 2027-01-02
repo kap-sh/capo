@@ -17,18 +17,18 @@ class FilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterExpression) -> dict:
+def _serialize_json(value: FilterExpression) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     import capo_databrew.types.values_map
 
-    out["ValuesMap"] = capo_databrew.types.values_map.serialize_json(
+    out["ValuesMap"] = capo_databrew.types.values_map._serialize_json(
         value["values_map"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FilterExpression:
+def _deserialize_json(data: dict) -> FilterExpression:
     out: FilterExpression = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> FilterExpression:
     if data.get("ValuesMap") is not None:
         import capo_databrew.types.values_map
 
-        out["values_map"] = capo_databrew.types.values_map.deserialize_json(
+        out["values_map"] = capo_databrew.types.values_map._deserialize_json(
             data["ValuesMap"]
         )
     else:

@@ -34,7 +34,7 @@ class UpdateAlertInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAlertInput) -> dict:
+def _serialize_cbor(value: UpdateAlertInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["alertId"] = value["alert_id"]
@@ -47,14 +47,14 @@ def serialize_cbor(value: UpdateAlertInput) -> dict:
     if "rule" in value:
         import capo_cloudwatchomni.types.rule
 
-        out["rule"] = capo_cloudwatchomni.types.rule.serialize_cbor(value["rule"])
+        out["rule"] = capo_cloudwatchomni.types.rule._serialize_cbor(value["rule"])
     if "notifications_enabled" in value:
         out["notificationsEnabled"] = value["notifications_enabled"]
     if "notification_rules" in value:
         import capo_cloudwatchomni.types.notification_rule_list
 
         out["notificationRules"] = (
-            capo_cloudwatchomni.types.notification_rule_list.serialize_cbor(
+            capo_cloudwatchomni.types.notification_rule_list._serialize_cbor(
                 value["notification_rules"]
             )
         )

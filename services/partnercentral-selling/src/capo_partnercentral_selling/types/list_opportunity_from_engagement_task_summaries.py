@@ -11,7 +11,7 @@ ListOpportunityFromEngagementTaskSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ListOpportunityFromEngagementTaskSummaries:
+def _deserialize_aws_json_1_0(data: list) -> ListOpportunityFromEngagementTaskSummaries:
     import capo_partnercentral_selling.types.list_opportunity_from_engagement_task_summary
 
     out: ListOpportunityFromEngagementTaskSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ListOpportunityFromEngagementTaskSum
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.list_opportunity_from_engagement_task_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.list_opportunity_from_engagement_task_summary._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -19,7 +19,7 @@ class UpdateEksAnywhereSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEksAnywhereSubscriptionRequest) -> dict:
+def _serialize_json(value: UpdateEksAnywhereSubscriptionRequest) -> dict:
     out: dict = {}
     out["autoRenew"] = value["auto_renew"]
     if "client_request_token" in value:

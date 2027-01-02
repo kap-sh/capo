@@ -21,7 +21,7 @@ class ServerDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerDefinition:
+def _deserialize_json(data: dict) -> ServerDefinition:
     out: ServerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]

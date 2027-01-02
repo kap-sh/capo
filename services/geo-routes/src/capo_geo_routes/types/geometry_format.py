@@ -9,9 +9,9 @@ GeometryFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeometryFormat) -> str:
+def _serialize_json(value: GeometryFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GeometryFormat:
+def _deserialize_json(data: str) -> GeometryFormat:
     return cast(GeometryFormat, data)

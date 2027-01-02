@@ -17,12 +17,12 @@ class ListNotificationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotificationsResponse:
+def _deserialize_json(data: dict) -> ListNotificationsResponse:
     out: ListNotificationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("notifications") is not None:
         import capo_auditmanager.types.notifications
 
-        out["notifications"] = capo_auditmanager.types.notifications.deserialize_json(
+        out["notifications"] = capo_auditmanager.types.notifications._deserialize_json(
             data["notifications"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListNotificationsResponse:
     return out
 
 
-def redact_sensitive(value: ListNotificationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListNotificationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "notifications" in value:
         import capo_auditmanager.types.notifications
 
-        out["notifications"] = capo_auditmanager.types.notifications.redact_sensitive(
+        out["notifications"] = capo_auditmanager.types.notifications._redact_sensitive(
             value["notifications"]
         )
     return out

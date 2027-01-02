@@ -24,7 +24,7 @@ class DescribeAccountAuditConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccountAuditConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeAccountAuditConfigurationResponse:
     out: DescribeAccountAuditConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DescribeAccountAuditConfigurationResponse:
         import capo_iot.types.audit_notification_target_configurations
 
         out["audit_notification_target_configurations"] = (
-            capo_iot.types.audit_notification_target_configurations.deserialize_json(
+            capo_iot.types.audit_notification_target_configurations._deserialize_json(
                 data["auditNotificationTargetConfigurations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DescribeAccountAuditConfigurationResponse:
         import capo_iot.types.audit_check_configurations
 
         out["audit_check_configurations"] = (
-            capo_iot.types.audit_check_configurations.deserialize_json(
+            capo_iot.types.audit_check_configurations._deserialize_json(
                 data["auditCheckConfigurations"]
             )
         )

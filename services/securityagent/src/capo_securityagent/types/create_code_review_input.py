@@ -44,34 +44,36 @@ class CreateCodeReviewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeReviewInput) -> dict:
+def _serialize_json(value: CreateCodeReviewInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["agentSpaceId"] = value["agent_space_id"]
     import capo_securityagent.types.assets
 
-    out["assets"] = capo_securityagent.types.assets.serialize_json(value["assets"])
+    out["assets"] = capo_securityagent.types.assets._serialize_json(value["assets"])
     if "service_role" in value:
         out["serviceRole"] = value["service_role"]
     if "log_config" in value:
         import capo_securityagent.types.cloud_watch_log
 
-        out["logConfig"] = capo_securityagent.types.cloud_watch_log.serialize_json(
+        out["logConfig"] = capo_securityagent.types.cloud_watch_log._serialize_json(
             value["log_config"]
         )
     if "code_remediation_strategy" in value:
         import capo_securityagent.types.code_remediation_strategy
 
         out["codeRemediationStrategy"] = (
-            capo_securityagent.types.code_remediation_strategy.serialize_json(
+            capo_securityagent.types.code_remediation_strategy._serialize_json(
                 value["code_remediation_strategy"]
             )
         )
     if "validation_mode" in value:
         import capo_securityagent.types.validation_mode
 
-        out["validationMode"] = capo_securityagent.types.validation_mode.serialize_json(
-            value["validation_mode"]
+        out["validationMode"] = (
+            capo_securityagent.types.validation_mode._serialize_json(
+                value["validation_mode"]
+            )
         )
     if "max_task_hours" in value:
         out["maxTaskHours"] = (
@@ -87,25 +89,25 @@ def serialize_json(value: CreateCodeReviewInput) -> dict:
         import capo_securityagent.types.report_destination
 
         out["reportDestination"] = (
-            capo_securityagent.types.report_destination.serialize_json(
+            capo_securityagent.types.report_destination._serialize_json(
                 value["report_destination"]
             )
         )
     if "report_filters" in value:
         import capo_securityagent.types.report_filters
 
-        out["reportFilters"] = capo_securityagent.types.report_filters.serialize_json(
+        out["reportFilters"] = capo_securityagent.types.report_filters._serialize_json(
             value["report_filters"]
         )
     return out
 
 
-def redact_sensitive(value: CreateCodeReviewInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCodeReviewInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assets" in value:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.redact_sensitive(
+        out["assets"] = capo_securityagent.types.assets._redact_sensitive(
             value["assets"]
         )
     return out

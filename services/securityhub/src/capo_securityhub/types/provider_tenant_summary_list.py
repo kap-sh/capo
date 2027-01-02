@@ -11,7 +11,7 @@ ProviderTenantSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProviderTenantSummaryList:
+def _deserialize_json(data: list) -> ProviderTenantSummaryList:
     import capo_securityhub.types.provider_tenant_summary
 
     out: ProviderTenantSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProviderTenantSummaryList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.provider_tenant_summary.deserialize_json(item)
+            capo_securityhub.types.provider_tenant_summary._deserialize_json(item)
         )
     return out

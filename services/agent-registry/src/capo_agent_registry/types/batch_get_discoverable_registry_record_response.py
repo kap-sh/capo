@@ -17,13 +17,13 @@ class BatchGetDiscoverableRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordResponse:
+def _deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordResponse:
     out: BatchGetDiscoverableRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryRecords") is not None:
         import capo_agent_registry.types.registry_record_summary_list
 
         out["registry_records"] = (
-            capo_agent_registry.types.registry_record_summary_list.deserialize_json(
+            capo_agent_registry.types.registry_record_summary_list._deserialize_json(
                 data["registryRecords"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordResponse:
         import capo_agent_registry.types.batch_get_discoverable_registry_record_error_list
 
         out["errors"] = (
-            capo_agent_registry.types.batch_get_discoverable_registry_record_error_list.deserialize_json(
+            capo_agent_registry.types.batch_get_discoverable_registry_record_error_list._deserialize_json(
                 data["errors"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchGetDiscoverableRegistryRecordResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -50,7 +50,7 @@ def redact_sensitive(
         import capo_agent_registry.types.registry_record_summary_list
 
         out["registry_records"] = (
-            capo_agent_registry.types.registry_record_summary_list.redact_sensitive(
+            capo_agent_registry.types.registry_record_summary_list._redact_sensitive(
                 value["registry_records"]
             )
         )

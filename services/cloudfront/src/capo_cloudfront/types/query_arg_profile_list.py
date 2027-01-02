@@ -13,37 +13,37 @@ QueryArgProfileList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: QueryArgProfileList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: QueryArgProfileList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_cloudfront.types.query_arg_profile
 
-        capo_cloudfront.types.query_arg_profile.serialize_xml(
+        capo_cloudfront.types.query_arg_profile._serialize_xml(
             item, el, "QueryArgProfile"
         )
 
 
-def deserialize_xml(el: Element) -> QueryArgProfileList:
+def _deserialize_xml(el: Element) -> QueryArgProfileList:
     import capo_cloudfront.types.query_arg_profile
 
     out: QueryArgProfileList = []
     for child in el.findall("QueryArgProfile"):
-        out.append(capo_cloudfront.types.query_arg_profile.deserialize_xml(child))
+        out.append(capo_cloudfront.types.query_arg_profile._deserialize_xml(child))
     return out
 
 
-def serialize_xml_flat(value: QueryArgProfileList, parent: Element, tag: str) -> None:
+def _serialize_xml_flat(value: QueryArgProfileList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_cloudfront.types.query_arg_profile
 
-        capo_cloudfront.types.query_arg_profile.serialize_xml(item, parent, tag)
+        capo_cloudfront.types.query_arg_profile._serialize_xml(item, parent, tag)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> QueryArgProfileList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> QueryArgProfileList:
     import capo_cloudfront.types.query_arg_profile
 
     out: QueryArgProfileList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.query_arg_profile.deserialize_xml(child))
+        out.append(capo_cloudfront.types.query_arg_profile._deserialize_xml(child))
     return out

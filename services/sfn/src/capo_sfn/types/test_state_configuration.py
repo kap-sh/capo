@@ -29,7 +29,7 @@ class TestStateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestStateConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TestStateConfiguration) -> dict:
     out: dict = {}
     if "retrier_retry_count" in value:
         out["retrierRetryCount"] = value["retrier_retry_count"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: TestStateConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: TestStateConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TestStateConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error_caused_by_state" in value:
         out["error_caused_by_state"] = "*** Sensitive Data Redacted ***"

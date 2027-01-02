@@ -38,7 +38,7 @@ class DescribeChangeSetHooksOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeChangeSetHooksOutput:
+def _deserialize_query(el: Element) -> DescribeChangeSetHooksOutput:
     out: DescribeChangeSetHooksOutput = {}  # type: ignore[typeddict-item]
     child_change_set_id = el.find("ChangeSetId")
     if child_change_set_id is not None:
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetHooksOutput:
     if child_hooks is not None:
         import capo_cloudformation.types.change_set_hooks
 
-        out["hooks"] = capo_cloudformation.types.change_set_hooks.deserialize_query(
+        out["hooks"] = capo_cloudformation.types.change_set_hooks._deserialize_query(
             child_hooks
         )
     child_status = el.find("Status")
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> DescribeChangeSetHooksOutput:
         import capo_cloudformation.types.change_set_hooks_status
 
         out["status"] = (
-            capo_cloudformation.types.change_set_hooks_status.deserialize_query(
+            capo_cloudformation.types.change_set_hooks_status._deserialize_query(
                 child_status
             )
         )

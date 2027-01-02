@@ -19,6 +19,6 @@ class GetTemplateGroupAccessControlEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemplateGroupAccessControlEntryRequest) -> dict:
+def _serialize_json(value: GetTemplateGroupAccessControlEntryRequest) -> dict:
     out: dict = {}
     return out

@@ -52,14 +52,14 @@ class Report(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Report:
+def _deserialize_aws_json_1_1(data: dict) -> Report:
     out: Report = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("type") is not None:
         import capo_codebuild.types.report_type
 
-        out["type"] = capo_codebuild.types.report_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.report_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("name") is not None:
@@ -72,27 +72,27 @@ def deserialize_aws_json_1_1(data: dict) -> Report:
         import capo_codebuild.types.report_status_type
 
         out["status"] = (
-            capo_codebuild.types.report_status_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_status_type._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("expired") is not None:
         import capo_codebuild.types.timestamp
 
-        out["expired"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["expired"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["expired"]
         )
     if data.get("exportConfig") is not None:
         import capo_codebuild.types.report_export_config
 
         out["export_config"] = (
-            capo_codebuild.types.report_export_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_export_config._deserialize_aws_json_1_1(
                 data["exportConfig"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> Report:
         import capo_codebuild.types.test_report_summary
 
         out["test_summary"] = (
-            capo_codebuild.types.test_report_summary.deserialize_aws_json_1_1(
+            capo_codebuild.types.test_report_summary._deserialize_aws_json_1_1(
                 data["testSummary"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> Report:
         import capo_codebuild.types.code_coverage_report_summary
 
         out["code_coverage_summary"] = (
-            capo_codebuild.types.code_coverage_report_summary.deserialize_aws_json_1_1(
+            capo_codebuild.types.code_coverage_report_summary._deserialize_aws_json_1_1(
                 data["codeCoverageSummary"]
             )
         )
@@ -118,14 +118,14 @@ def deserialize_aws_json_1_1(data: dict) -> Report:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Report:
+def _deserialize_cbor(data: dict) -> Report:
     out: Report = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("type") is not None:
         import capo_codebuild.types.report_type
 
-        out["type"] = capo_codebuild.types.report_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.report_type._deserialize_cbor(data["type"])
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("reportGroupArn") is not None:
@@ -135,26 +135,26 @@ def deserialize_cbor(data: dict) -> Report:
     if data.get("status") is not None:
         import capo_codebuild.types.report_status_type
 
-        out["status"] = capo_codebuild.types.report_status_type.deserialize_cbor(
+        out["status"] = capo_codebuild.types.report_status_type._deserialize_cbor(
             data["status"]
         )
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("expired") is not None:
         import capo_codebuild.types.timestamp
 
-        out["expired"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["expired"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["expired"]
         )
     if data.get("exportConfig") is not None:
         import capo_codebuild.types.report_export_config
 
         out["export_config"] = (
-            capo_codebuild.types.report_export_config.deserialize_cbor(
+            capo_codebuild.types.report_export_config._deserialize_cbor(
                 data["exportConfig"]
             )
         )
@@ -163,14 +163,16 @@ def deserialize_cbor(data: dict) -> Report:
     if data.get("testSummary") is not None:
         import capo_codebuild.types.test_report_summary
 
-        out["test_summary"] = capo_codebuild.types.test_report_summary.deserialize_cbor(
-            data["testSummary"]
+        out["test_summary"] = (
+            capo_codebuild.types.test_report_summary._deserialize_cbor(
+                data["testSummary"]
+            )
         )
     if data.get("codeCoverageSummary") is not None:
         import capo_codebuild.types.code_coverage_report_summary
 
         out["code_coverage_summary"] = (
-            capo_codebuild.types.code_coverage_report_summary.deserialize_cbor(
+            capo_codebuild.types.code_coverage_report_summary._deserialize_cbor(
                 data["codeCoverageSummary"]
             )
         )

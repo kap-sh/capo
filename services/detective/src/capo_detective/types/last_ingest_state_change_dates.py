@@ -13,7 +13,7 @@ LastIngestStateChangeDates: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LastIngestStateChangeDates:
+def _deserialize_json(data: dict) -> LastIngestStateChangeDates:
     out: LastIngestStateChangeDates = {}
     for key, value in data.items():
         import capo_detective.types.datasource_package_ingest_state
@@ -23,6 +23,6 @@ def deserialize_json(data: dict) -> LastIngestStateChangeDates:
         import capo_detective.types.timestamp_for_collection
 
         out[
-            capo_detective.types.datasource_package_ingest_state.deserialize_json(key)
-        ] = capo_detective.types.timestamp_for_collection.deserialize_json(value)
+            capo_detective.types.datasource_package_ingest_state._deserialize_json(key)
+        ] = capo_detective.types.timestamp_for_collection._deserialize_json(value)
     return out

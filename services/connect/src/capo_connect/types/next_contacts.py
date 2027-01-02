@@ -9,12 +9,12 @@ NextContacts: TypeAlias = list["capo_connect.types.next_contact_entry.NextContac
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NextContacts:
+def _deserialize_json(data: list) -> NextContacts:
     import capo_connect.types.next_contact_entry
 
     out: NextContacts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.next_contact_entry.deserialize_json(item))
+        out.append(capo_connect.types.next_contact_entry._deserialize_json(item))
     return out

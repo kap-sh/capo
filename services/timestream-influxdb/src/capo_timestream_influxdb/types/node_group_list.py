@@ -9,18 +9,18 @@ NodeGroupList: TypeAlias = list["capo_timestream_influxdb.types.node_group.NodeG
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NodeGroupList) -> list:
+def _serialize_aws_json_1_0(value: NodeGroupList) -> list:
     import capo_timestream_influxdb.types.node_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_influxdb.types.node_group.serialize_aws_json_1_0(item)
+            capo_timestream_influxdb.types.node_group._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> NodeGroupList:
+def _deserialize_aws_json_1_0(data: list) -> NodeGroupList:
     import capo_timestream_influxdb.types.node_group
 
     out: NodeGroupList = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_0(data: list) -> NodeGroupList:
         if item is None:
             continue
         out.append(
-            capo_timestream_influxdb.types.node_group.deserialize_aws_json_1_0(item)
+            capo_timestream_influxdb.types.node_group._deserialize_aws_json_1_0(item)
         )
     return out

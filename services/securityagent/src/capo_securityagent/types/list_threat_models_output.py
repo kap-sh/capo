@@ -19,13 +19,13 @@ class ListThreatModelsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListThreatModelsOutput:
+def _deserialize_json(data: dict) -> ListThreatModelsOutput:
     out: ListThreatModelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("threatModelSummaries") is not None:
         import capo_securityagent.types.threat_model_summary_list
 
         out["threat_model_summaries"] = (
-            capo_securityagent.types.threat_model_summary_list.deserialize_json(
+            capo_securityagent.types.threat_model_summary_list._deserialize_json(
                 data["threatModelSummaries"]
             )
         )

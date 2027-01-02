@@ -23,7 +23,7 @@ class Role(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Role) -> dict:
+def _serialize_aws_json_1_1(value: Role) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: Role) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Role:
+def _deserialize_aws_json_1_1(data: dict) -> Role:
     out: Role = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Role:
     return out
 
 
-def redact_sensitive(value: Role) -> dict[str, Any]:
+def _redact_sensitive(value: Role) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

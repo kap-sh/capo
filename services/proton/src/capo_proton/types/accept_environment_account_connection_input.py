@@ -14,7 +14,7 @@ class AcceptEnvironmentAccountConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptEnvironmentAccountConnectionInput) -> dict:
+def _serialize_aws_json_1_0(value: AcceptEnvironmentAccountConnectionInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

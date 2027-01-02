@@ -41,7 +41,7 @@ class ConfigurationRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationRequestDetails:
+def _deserialize_json(data: dict) -> ConfigurationRequestDetails:
     out: ConfigurationRequestDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentTeamSessionArn") is not None:
         out["current_team_session_arn"] = data["CurrentTeamSessionArn"]
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> ConfigurationRequestDetails:
     if data.get("StartedAt") is not None:
         import capo_account.types.iso_timestamp
 
-        out["started_at"] = capo_account.types.iso_timestamp.deserialize_json(
+        out["started_at"] = capo_account.types.iso_timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("CompletedAt") is not None:
         import capo_account.types.iso_timestamp
 
-        out["completed_at"] = capo_account.types.iso_timestamp.deserialize_json(
+        out["completed_at"] = capo_account.types.iso_timestamp._deserialize_json(
             data["CompletedAt"]
         )
     return out

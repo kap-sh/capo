@@ -48,7 +48,7 @@ class CreateMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMigrationWorkflowResponse:
+def _deserialize_json(data: dict) -> CreateMigrationWorkflowResponse:
     out: CreateMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CreateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types.step_input_parameters
 
         out["workflow_inputs"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.deserialize_json(
+            capo_migrationhuborchestrator.types.step_input_parameters._deserialize_json(
                 data["workflowInputs"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CreateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types.string_list
 
         out["step_targets"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["stepTargets"]
             )
         )
@@ -84,20 +84,20 @@ def deserialize_json(data: dict) -> CreateMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
     if data.get("tags") is not None:
         import capo_migrationhuborchestrator.types.string_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.deserialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.string_map._deserialize_json(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMigrationWorkflowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMigrationWorkflowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workflow_inputs" in value:
         out["workflow_inputs"] = "*** Sensitive Data Redacted ***"

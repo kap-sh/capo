@@ -11,20 +11,20 @@ FirewallPolicyStatelessCustomActionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallPolicyStatelessCustomActionsList) -> list:
+def _serialize_json(value: FirewallPolicyStatelessCustomActionsList) -> list:
     import capo_securityhub.types.firewall_policy_stateless_custom_actions_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.firewall_policy_stateless_custom_actions_details.serialize_json(
+            capo_securityhub.types.firewall_policy_stateless_custom_actions_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> FirewallPolicyStatelessCustomActionsList:
+def _deserialize_json(data: list) -> FirewallPolicyStatelessCustomActionsList:
     import capo_securityhub.types.firewall_policy_stateless_custom_actions_details
 
     out: FirewallPolicyStatelessCustomActionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> FirewallPolicyStatelessCustomActionsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.firewall_policy_stateless_custom_actions_details.deserialize_json(
+            capo_securityhub.types.firewall_policy_stateless_custom_actions_details._deserialize_json(
                 item
             )
         )

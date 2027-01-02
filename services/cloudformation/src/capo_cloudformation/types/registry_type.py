@@ -12,19 +12,19 @@ RegistryType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: RegistryType) -> str:
+def _to_query_text(value: RegistryType) -> str:
     return value
 
 
-def from_query_text(text: str) -> RegistryType:
+def _from_query_text(text: str) -> RegistryType:
     return cast(RegistryType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: RegistryType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> RegistryType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> RegistryType:
+    return _from_query_text(el.text or "")

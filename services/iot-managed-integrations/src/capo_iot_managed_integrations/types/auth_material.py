@@ -22,12 +22,12 @@ class AuthMaterial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthMaterial) -> dict:
+def _serialize_json(value: AuthMaterial) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.secrets_manager
 
     out["SecretsManager"] = (
-        capo_iot_managed_integrations.types.secrets_manager.serialize_json(
+        capo_iot_managed_integrations.types.secrets_manager._serialize_json(
             value["secrets_manager"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_json(value: AuthMaterial) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthMaterial:
+def _deserialize_json(data: dict) -> AuthMaterial:
     out: AuthMaterial = {}  # type: ignore[typeddict-item]
     if data.get("SecretsManager") is not None:
         import capo_iot_managed_integrations.types.secrets_manager
 
         out["secrets_manager"] = (
-            capo_iot_managed_integrations.types.secrets_manager.deserialize_json(
+            capo_iot_managed_integrations.types.secrets_manager._deserialize_json(
                 data["SecretsManager"]
             )
         )

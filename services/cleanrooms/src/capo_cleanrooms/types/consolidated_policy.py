@@ -19,12 +19,12 @@ ConsolidatedPolicy: TypeAlias = ConsolidatedPolicyV1Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsolidatedPolicy:
+def _deserialize_json(data: dict) -> ConsolidatedPolicy:
     if data.get("v1") is not None:
         import capo_cleanrooms.types.consolidated_policy_v1
 
         return {
-            "v1": capo_cleanrooms.types.consolidated_policy_v1.deserialize_json(
+            "v1": capo_cleanrooms.types.consolidated_policy_v1._deserialize_json(
                 data["v1"]
             )
         }

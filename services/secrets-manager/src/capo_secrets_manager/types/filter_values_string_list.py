@@ -11,5 +11,5 @@ FilterValuesStringList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterValuesStringList) -> list:
+def _serialize_aws_json_1_1(value: FilterValuesStringList) -> list:
     return list(value)

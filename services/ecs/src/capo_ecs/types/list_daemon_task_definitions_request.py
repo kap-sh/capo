@@ -34,7 +34,7 @@ class ListDaemonTaskDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDaemonTaskDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDaemonTaskDefinitionsRequest) -> dict:
     out: dict = {}
     if "family_prefix" in value:
         out["familyPrefix"] = value["family_prefix"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListDaemonTaskDefinitionsRequest) -> dict:
         import capo_ecs.types.daemon_task_definition_revision_filter
 
         out["revision"] = (
-            capo_ecs.types.daemon_task_definition_revision_filter.serialize_aws_json_1_1(
+            capo_ecs.types.daemon_task_definition_revision_filter._serialize_aws_json_1_1(
                 value["revision"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: ListDaemonTaskDefinitionsRequest) -> dict:
         import capo_ecs.types.daemon_task_definition_status_filter
 
         out["status"] = (
-            capo_ecs.types.daemon_task_definition_status_filter.serialize_aws_json_1_1(
+            capo_ecs.types.daemon_task_definition_status_filter._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     if "sort" in value:
         import capo_ecs.types.sort_order
 
-        out["sort"] = capo_ecs.types.sort_order.serialize_aws_json_1_1(value["sort"])
+        out["sort"] = capo_ecs.types.sort_order._serialize_aws_json_1_1(value["sort"])
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:

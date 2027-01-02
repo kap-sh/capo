@@ -27,7 +27,7 @@ class ValidationSourceAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationSourceAnalysis:
+def _deserialize_json(data: dict) -> ValidationSourceAnalysis:
     out: ValidationSourceAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         out["summary"] = data["summary"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ValidationSourceAnalysis:
     if data.get("inferredEffect") is not None:
         import capo_continuum.types.exploit_effect
 
-        out["inferred_effect"] = capo_continuum.types.exploit_effect.deserialize_json(
+        out["inferred_effect"] = capo_continuum.types.exploit_effect._deserialize_json(
             data["inferredEffect"]
         )
     if data.get("diagram") is not None:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ValidationSourceAnalysis:
         import capo_continuum.types.validation_source_references
 
         out["references"] = (
-            capo_continuum.types.validation_source_references.deserialize_json(
+            capo_continuum.types.validation_source_references._deserialize_json(
                 data["references"]
             )
         )

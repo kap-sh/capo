@@ -36,7 +36,7 @@ class GetDataSetDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataSetDetailsResponse:
+def _deserialize_json(data: dict) -> GetDataSetDetailsResponse:
     out: GetDataSetDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSetName") is not None:
         out["data_set_name"] = data["dataSetName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetDataSetDetailsResponse:
         import capo_m2.types.dataset_detail_org_attributes
 
         out["data_set_org"] = (
-            capo_m2.types.dataset_detail_org_attributes.deserialize_json(
+            capo_m2.types.dataset_detail_org_attributes._deserialize_json(
                 data["dataSetOrg"]
             )
         )
@@ -59,19 +59,19 @@ def deserialize_json(data: dict) -> GetDataSetDetailsResponse:
     if data.get("creationTime") is not None:
         import capo_m2.types.timestamp
 
-        out["creation_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_m2.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_m2.types.timestamp
 
-        out["last_updated_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_m2.types.timestamp._deserialize_json(
             data["lastUpdatedTime"]
         )
     if data.get("lastReferencedTime") is not None:
         import capo_m2.types.timestamp
 
-        out["last_referenced_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["last_referenced_time"] = capo_m2.types.timestamp._deserialize_json(
             data["lastReferencedTime"]
         )
     if data.get("fileSize") is not None:

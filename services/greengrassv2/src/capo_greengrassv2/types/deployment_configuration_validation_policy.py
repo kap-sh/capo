@@ -16,14 +16,14 @@ class DeploymentConfigurationValidationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentConfigurationValidationPolicy) -> dict:
+def _serialize_json(value: DeploymentConfigurationValidationPolicy) -> dict:
     out: dict = {}
     if "timeout_in_seconds" in value:
         out["timeoutInSeconds"] = value["timeout_in_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentConfigurationValidationPolicy:
+def _deserialize_json(data: dict) -> DeploymentConfigurationValidationPolicy:
     out: DeploymentConfigurationValidationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("timeoutInSeconds") is not None:
         out["timeout_in_seconds"] = data["timeoutInSeconds"]

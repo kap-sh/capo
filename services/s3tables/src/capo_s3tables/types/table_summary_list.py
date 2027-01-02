@@ -9,12 +9,12 @@ TableSummaryList: TypeAlias = list["capo_s3tables.types.table_summary.TableSumma
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TableSummaryList:
+def _deserialize_json(data: list) -> TableSummaryList:
     import capo_s3tables.types.table_summary
 
     out: TableSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_s3tables.types.table_summary.deserialize_json(item))
+        out.append(capo_s3tables.types.table_summary._deserialize_json(item))
     return out

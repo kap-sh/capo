@@ -39,7 +39,7 @@ class ListRuleGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.resource_managed_status
 
         out["Scope"] = (
-            capo_network_firewall.types.resource_managed_status.serialize_aws_json_1_0(
+            capo_network_firewall.types.resource_managed_status._serialize_aws_json_1_0(
                 value["scope"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.resource_managed_type
 
         out["ManagedType"] = (
-            capo_network_firewall.types.resource_managed_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.resource_managed_type._serialize_aws_json_1_0(
                 value["managed_type"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.subscription_status
 
         out["SubscriptionStatus"] = (
-            capo_network_firewall.types.subscription_status.serialize_aws_json_1_0(
+            capo_network_firewall.types.subscription_status._serialize_aws_json_1_0(
                 value["subscription_status"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.rule_group_type
 
         out["Type"] = (
-            capo_network_firewall.types.rule_group_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleGroupsRequest) -> dict:
+def _serialize_cbor(value: ListRuleGroupsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -91,7 +91,7 @@ def serialize_cbor(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.resource_managed_status
 
         out["Scope"] = (
-            capo_network_firewall.types.resource_managed_status.serialize_cbor(
+            capo_network_firewall.types.resource_managed_status._serialize_cbor(
                 value["scope"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.resource_managed_type
 
         out["ManagedType"] = (
-            capo_network_firewall.types.resource_managed_type.serialize_cbor(
+            capo_network_firewall.types.resource_managed_type._serialize_cbor(
                 value["managed_type"]
             )
         )
@@ -107,14 +107,14 @@ def serialize_cbor(value: ListRuleGroupsRequest) -> dict:
         import capo_network_firewall.types.subscription_status
 
         out["SubscriptionStatus"] = (
-            capo_network_firewall.types.subscription_status.serialize_cbor(
+            capo_network_firewall.types.subscription_status._serialize_cbor(
                 value["subscription_status"]
             )
         )
     if "type" in value:
         import capo_network_firewall.types.rule_group_type
 
-        out["Type"] = capo_network_firewall.types.rule_group_type.serialize_cbor(
+        out["Type"] = capo_network_firewall.types.rule_group_type._serialize_cbor(
             value["type"]
         )
     return out

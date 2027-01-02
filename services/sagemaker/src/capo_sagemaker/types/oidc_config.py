@@ -40,7 +40,7 @@ class OidcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OidcConfig) -> dict:
+def _serialize_aws_json_1_1(value: OidcConfig) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["ClientId"] = value["client_id"]
@@ -64,14 +64,14 @@ def serialize_aws_json_1_1(value: OidcConfig) -> dict:
         import capo_sagemaker.types.authentication_request_extra_params
 
         out["AuthenticationRequestExtraParams"] = (
-            capo_sagemaker.types.authentication_request_extra_params.serialize_aws_json_1_1(
+            capo_sagemaker.types.authentication_request_extra_params._serialize_aws_json_1_1(
                 value["authentication_request_extra_params"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OidcConfig) -> dict[str, Any]:
+def _redact_sensitive(value: OidcConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

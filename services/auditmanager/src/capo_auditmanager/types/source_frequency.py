@@ -10,9 +10,9 @@ SourceFrequency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFrequency) -> str:
+def _serialize_json(value: SourceFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SourceFrequency:
+def _deserialize_json(data: str) -> SourceFrequency:
     return cast(SourceFrequency, data)

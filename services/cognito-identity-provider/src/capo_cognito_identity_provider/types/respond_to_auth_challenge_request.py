@@ -44,13 +44,13 @@ class RespondToAuthChallengeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RespondToAuthChallengeRequest) -> dict:
+def _serialize_aws_json_1_1(value: RespondToAuthChallengeRequest) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     import capo_cognito_identity_provider.types.challenge_name_type
 
     out["ChallengeName"] = (
-        capo_cognito_identity_provider.types.challenge_name_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.challenge_name_type._serialize_aws_json_1_1(
             value["challenge_name"]
         )
     )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: RespondToAuthChallengeRequest) -> dict:
         import capo_cognito_identity_provider.types.challenge_responses_type
 
         out["ChallengeResponses"] = (
-            capo_cognito_identity_provider.types.challenge_responses_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_responses_type._serialize_aws_json_1_1(
                 value["challenge_responses"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: RespondToAuthChallengeRequest) -> dict:
         import capo_cognito_identity_provider.types.analytics_metadata_type
 
         out["AnalyticsMetadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.analytics_metadata_type._serialize_aws_json_1_1(
                 value["analytics_metadata"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: RespondToAuthChallengeRequest) -> dict:
         import capo_cognito_identity_provider.types.user_context_data_type
 
         out["UserContextData"] = (
-            capo_cognito_identity_provider.types.user_context_data_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_context_data_type._serialize_aws_json_1_1(
                 value["user_context_data"]
             )
         )
@@ -84,14 +84,14 @@ def serialize_aws_json_1_1(value: RespondToAuthChallengeRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RespondToAuthChallengeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RespondToAuthChallengeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

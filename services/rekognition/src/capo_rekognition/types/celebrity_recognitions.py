@@ -11,7 +11,7 @@ CelebrityRecognitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CelebrityRecognitions:
+def _deserialize_aws_json_1_1(data: list) -> CelebrityRecognitions:
     import capo_rekognition.types.celebrity_recognition
 
     out: CelebrityRecognitions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CelebrityRecognitions:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.celebrity_recognition.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.celebrity_recognition._deserialize_aws_json_1_1(item)
         )
     return out

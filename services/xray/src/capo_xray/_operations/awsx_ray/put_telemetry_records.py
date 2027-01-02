@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidRequestException":
-            raise capo_xray.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_xray.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ThrottledException":
-            raise capo_xray.errors.throttled_exception.ThrottledException.from_json(
+            raise capo_xray.errors.throttled_exception.ThrottledException._from_json(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_xray.types.put_telemetry_records_request.serialize_json(input_),
+        capo_xray.types.put_telemetry_records_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

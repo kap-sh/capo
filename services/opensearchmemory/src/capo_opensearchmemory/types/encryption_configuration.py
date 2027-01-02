@@ -9,14 +9,14 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]

@@ -32,13 +32,13 @@ class UpdateDataIntegrationFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataIntegrationFlowRequest) -> dict:
+def _serialize_json(value: UpdateDataIntegrationFlowRequest) -> dict:
     out: dict = {}
     if "sources" in value:
         import capo_supplychain.types.data_integration_flow_source_list
 
         out["sources"] = (
-            capo_supplychain.types.data_integration_flow_source_list.serialize_json(
+            capo_supplychain.types.data_integration_flow_source_list._serialize_json(
                 value["sources"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateDataIntegrationFlowRequest) -> dict:
         import capo_supplychain.types.data_integration_flow_transformation
 
         out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.serialize_json(
+            capo_supplychain.types.data_integration_flow_transformation._serialize_json(
                 value["transformation"]
             )
         )
@@ -54,20 +54,20 @@ def serialize_json(value: UpdateDataIntegrationFlowRequest) -> dict:
         import capo_supplychain.types.data_integration_flow_target
 
         out["target"] = (
-            capo_supplychain.types.data_integration_flow_target.serialize_json(
+            capo_supplychain.types.data_integration_flow_target._serialize_json(
                 value["target"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDataIntegrationFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataIntegrationFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transformation" in value:
         import capo_supplychain.types.data_integration_flow_transformation
 
         out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.redact_sensitive(
+            capo_supplychain.types.data_integration_flow_transformation._redact_sensitive(
                 value["transformation"]
             )
         )

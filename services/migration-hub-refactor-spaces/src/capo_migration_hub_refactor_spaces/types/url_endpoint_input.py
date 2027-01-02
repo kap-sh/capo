@@ -16,7 +16,7 @@ class UrlEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UrlEndpointInput) -> dict:
+def _serialize_json(value: UrlEndpointInput) -> dict:
     out: dict = {}
     out["Url"] = value["url"]
     if "health_url" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: UrlEndpointInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UrlEndpointInput:
+def _deserialize_json(data: dict) -> UrlEndpointInput:
     out: UrlEndpointInput = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

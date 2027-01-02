@@ -11,12 +11,12 @@ SubscribedAssets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscribedAssets:
+def _deserialize_json(data: list) -> SubscribedAssets:
     import capo_datazone.types.subscribed_asset
 
     out: SubscribedAssets = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.subscribed_asset.deserialize_json(item))
+        out.append(capo_datazone.types.subscribed_asset._deserialize_json(item))
     return out

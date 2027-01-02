@@ -29,7 +29,7 @@ class ParametricMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParametricMonitoringConfiguration) -> dict:
+def _serialize_json(value: ParametricMonitoringConfiguration) -> dict:
     out: dict = {}
     if "persistent_app_ui" in value:
         out["persistentAppUI"] = value["persistent_app_ui"]
@@ -37,7 +37,7 @@ def serialize_json(value: ParametricMonitoringConfiguration) -> dict:
         import capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration
 
         out["cloudWatchMonitoringConfiguration"] = (
-            capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration.serialize_json(
+            capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration._serialize_json(
                 value["cloud_watch_monitoring_configuration"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: ParametricMonitoringConfiguration) -> dict:
         import capo_emr_containers.types.parametric_s3_monitoring_configuration
 
         out["s3MonitoringConfiguration"] = (
-            capo_emr_containers.types.parametric_s3_monitoring_configuration.serialize_json(
+            capo_emr_containers.types.parametric_s3_monitoring_configuration._serialize_json(
                 value["s3_monitoring_configuration"]
             )
         )
     if "managed_logs" in value:
         import capo_emr_containers.types.managed_logs
 
-        out["managedLogs"] = capo_emr_containers.types.managed_logs.serialize_json(
+        out["managedLogs"] = capo_emr_containers.types.managed_logs._serialize_json(
             value["managed_logs"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParametricMonitoringConfiguration:
+def _deserialize_json(data: dict) -> ParametricMonitoringConfiguration:
     out: ParametricMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("persistentAppUI") is not None:
         out["persistent_app_ui"] = data["persistentAppUI"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ParametricMonitoringConfiguration:
         import capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration
 
         out["cloud_watch_monitoring_configuration"] = (
-            capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration.deserialize_json(
+            capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration._deserialize_json(
                 data["cloudWatchMonitoringConfiguration"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> ParametricMonitoringConfiguration:
         import capo_emr_containers.types.parametric_s3_monitoring_configuration
 
         out["s3_monitoring_configuration"] = (
-            capo_emr_containers.types.parametric_s3_monitoring_configuration.deserialize_json(
+            capo_emr_containers.types.parametric_s3_monitoring_configuration._deserialize_json(
                 data["s3MonitoringConfiguration"]
             )
         )
     if data.get("managedLogs") is not None:
         import capo_emr_containers.types.managed_logs
 
-        out["managed_logs"] = capo_emr_containers.types.managed_logs.deserialize_json(
+        out["managed_logs"] = capo_emr_containers.types.managed_logs._deserialize_json(
             data["managedLogs"]
         )
     return out

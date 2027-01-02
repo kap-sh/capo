@@ -18,7 +18,7 @@ class RegisterTransitGatewayMulticastGroupMembersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> RegisterTransitGatewayMulticastGroupMembersResult:
     out: RegisterTransitGatewayMulticastGroupMembersResult = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_multicast_registered_group_members
 
         out["registered_multicast_group_members"] = (
-            capo_ec2.types.transit_gateway_multicast_registered_group_members.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_registered_group_members._deserialize_ec2_query(
                 child_registered_multicast_group_members
             )
         )

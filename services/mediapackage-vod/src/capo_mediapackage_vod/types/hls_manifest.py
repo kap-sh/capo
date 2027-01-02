@@ -33,12 +33,12 @@ class HlsManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsManifest) -> dict:
+def _serialize_json(value: HlsManifest) -> dict:
     out: dict = {}
     if "ad_markers" in value:
         import capo_mediapackage_vod.types.ad_markers
 
-        out["adMarkers"] = capo_mediapackage_vod.types.ad_markers.serialize_json(
+        out["adMarkers"] = capo_mediapackage_vod.types.ad_markers._serialize_json(
             value["ad_markers"]
         )
     if "include_iframe_only_stream" in value:
@@ -55,19 +55,19 @@ def serialize_json(value: HlsManifest) -> dict:
         import capo_mediapackage_vod.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage_vod.types.stream_selection.serialize_json(
+            capo_mediapackage_vod.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsManifest:
+def _deserialize_json(data: dict) -> HlsManifest:
     out: HlsManifest = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:
         import capo_mediapackage_vod.types.ad_markers
 
-        out["ad_markers"] = capo_mediapackage_vod.types.ad_markers.deserialize_json(
+        out["ad_markers"] = capo_mediapackage_vod.types.ad_markers._deserialize_json(
             data["adMarkers"]
         )
     if data.get("includeIframeOnlyStream") is not None:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> HlsManifest:
         import capo_mediapackage_vod.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage_vod.types.stream_selection.deserialize_json(
+            capo_mediapackage_vod.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )

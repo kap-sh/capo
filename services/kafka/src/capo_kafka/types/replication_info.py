@@ -35,13 +35,13 @@ class ReplicationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationInfo) -> dict:
+def _serialize_json(value: ReplicationInfo) -> dict:
     out: dict = {}
     if "consumer_group_replication" in value:
         import capo_kafka.types.consumer_group_replication
 
         out["consumerGroupReplication"] = (
-            capo_kafka.types.consumer_group_replication.serialize_json(
+            capo_kafka.types.consumer_group_replication._serialize_json(
                 value["consumer_group_replication"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ReplicationInfo) -> dict:
         import capo_kafka.types.target_compression_type
 
         out["targetCompressionType"] = (
-            capo_kafka.types.target_compression_type.serialize_json(
+            capo_kafka.types.target_compression_type._serialize_json(
                 value["target_compression_type"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: ReplicationInfo) -> dict:
     if "topic_replication" in value:
         import capo_kafka.types.topic_replication
 
-        out["topicReplication"] = capo_kafka.types.topic_replication.serialize_json(
+        out["topicReplication"] = capo_kafka.types.topic_replication._serialize_json(
             value["topic_replication"]
         )
     return out

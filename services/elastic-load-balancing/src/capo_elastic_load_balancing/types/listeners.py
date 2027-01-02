@@ -9,7 +9,7 @@ Listeners: TypeAlias = list["capo_elastic_load_balancing.types.listener.Listener
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Listeners, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing.types.listener
@@ -18,12 +18,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing.types.listener.serialize_query(
+        capo_elastic_load_balancing.types.listener._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: Listeners, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing.types.listener
@@ -32,6 +32,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing.types.listener.serialize_query(
+        capo_elastic_load_balancing.types.listener._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

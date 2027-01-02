@@ -21,13 +21,13 @@ class ListFlowOperationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListFlowOperationsResponse:
     out: ListFlowOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperations") is not None:
         import capo_network_firewall.types.flow_operations
 
         out["flow_operations"] = (
-            capo_network_firewall.types.flow_operations.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_operations._deserialize_aws_json_1_0(
                 data["FlowOperations"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListFlowOperationsResponse:
+def _deserialize_cbor(data: dict) -> ListFlowOperationsResponse:
     out: ListFlowOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperations") is not None:
         import capo_network_firewall.types.flow_operations
 
         out["flow_operations"] = (
-            capo_network_firewall.types.flow_operations.deserialize_cbor(
+            capo_network_firewall.types.flow_operations._deserialize_cbor(
                 data["FlowOperations"]
             )
         )

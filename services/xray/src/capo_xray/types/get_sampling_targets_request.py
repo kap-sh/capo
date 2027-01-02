@@ -19,12 +19,12 @@ class GetSamplingTargetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSamplingTargetsRequest) -> dict:
+def _serialize_json(value: GetSamplingTargetsRequest) -> dict:
     out: dict = {}
     import capo_xray.types.sampling_statistics_document_list
 
     out["SamplingStatisticsDocuments"] = (
-        capo_xray.types.sampling_statistics_document_list.serialize_json(
+        capo_xray.types.sampling_statistics_document_list._serialize_json(
             value["sampling_statistics_documents"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: GetSamplingTargetsRequest) -> dict:
         import capo_xray.types.sampling_boost_statistics_document_list
 
         out["SamplingBoostStatisticsDocuments"] = (
-            capo_xray.types.sampling_boost_statistics_document_list.serialize_json(
+            capo_xray.types.sampling_boost_statistics_document_list._serialize_json(
                 value["sampling_boost_statistics_documents"]
             )
         )

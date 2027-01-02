@@ -26,7 +26,7 @@ class ContextAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextAttribute) -> dict:
+def _serialize_json(value: ContextAttribute) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -36,7 +36,7 @@ def serialize_json(value: ContextAttribute) -> dict:
         import capo_lakeformation.types.context_attribute_provider_type
 
         out["ProviderType"] = (
-            capo_lakeformation.types.context_attribute_provider_type.serialize_json(
+            capo_lakeformation.types.context_attribute_provider_type._serialize_json(
                 value["provider_type"]
             )
         )

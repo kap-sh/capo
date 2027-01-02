@@ -13,20 +13,20 @@ RegionSsmDocumentMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: RegionSsmDocumentMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: RegionSsmDocumentMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.ssm_document_config
 
         out[key] = (
-            capo_arc_region_switch.types.ssm_document_config.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_document_config._serialize_aws_json_1_0(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RegionSsmDocumentMap:
+def _deserialize_aws_json_1_0(data: dict) -> RegionSsmDocumentMap:
     out: RegionSsmDocumentMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegionSsmDocumentMap:
         import capo_arc_region_switch.types.ssm_document_config
 
         out[key] = (
-            capo_arc_region_switch.types.ssm_document_config.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_document_config._deserialize_aws_json_1_0(
                 value
             )
         )
@@ -42,25 +42,25 @@ def deserialize_aws_json_1_0(data: dict) -> RegionSsmDocumentMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RegionSsmDocumentMap) -> dict:
+def _serialize_cbor(input_to_serialize: RegionSsmDocumentMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.ssm_document_config
 
-        out[key] = capo_arc_region_switch.types.ssm_document_config.serialize_cbor(
+        out[key] = capo_arc_region_switch.types.ssm_document_config._serialize_cbor(
             value
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RegionSsmDocumentMap:
+def _deserialize_cbor(data: dict) -> RegionSsmDocumentMap:
     out: RegionSsmDocumentMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_arc_region_switch.types.ssm_document_config
 
-        out[key] = capo_arc_region_switch.types.ssm_document_config.deserialize_cbor(
+        out[key] = capo_arc_region_switch.types.ssm_document_config._deserialize_cbor(
             value
         )
     return out

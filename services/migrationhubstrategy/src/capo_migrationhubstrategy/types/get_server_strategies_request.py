@@ -14,6 +14,6 @@ class GetServerStrategiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServerStrategiesRequest) -> dict:
+def _serialize_json(value: GetServerStrategiesRequest) -> dict:
     out: dict = {}
     return out

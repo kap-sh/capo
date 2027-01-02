@@ -63,7 +63,7 @@ class AssessmentFrameworkShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentFrameworkShareRequest:
+def _deserialize_json(data: dict) -> AssessmentFrameworkShareRequest:
     out: AssessmentFrameworkShareRequest = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> AssessmentFrameworkShareRequest:
     if data.get("status") is not None:
         import capo_auditmanager.types.share_request_status
 
-        out["status"] = capo_auditmanager.types.share_request_status.deserialize_json(
+        out["status"] = capo_auditmanager.types.share_request_status._deserialize_json(
             data["status"]
         )
     if data.get("sourceAccount") is not None:
@@ -88,19 +88,19 @@ def deserialize_json(data: dict) -> AssessmentFrameworkShareRequest:
     if data.get("expirationTime") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["expiration_time"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["expiration_time"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["expirationTime"]
         )
     if data.get("creationTime") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["creation_time"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdated") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdated"]
         )
     if data.get("comment") is not None:
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> AssessmentFrameworkShareRequest:
     return out
 
 
-def redact_sensitive(value: AssessmentFrameworkShareRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssessmentFrameworkShareRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compliance_type" in value:
         out["compliance_type"] = "*** Sensitive Data Redacted ***"

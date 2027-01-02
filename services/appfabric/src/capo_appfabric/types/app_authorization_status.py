@@ -11,5 +11,5 @@ AppAuthorizationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AppAuthorizationStatus:
+def _deserialize_json(data: str) -> AppAuthorizationStatus:
     return cast(AppAuthorizationStatus, data)

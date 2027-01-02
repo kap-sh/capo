@@ -104,7 +104,7 @@ class DataSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSet:
+def _deserialize_json(data: dict) -> DataSet:
     out: DataSet = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -115,20 +115,20 @@ def deserialize_json(data: dict) -> DataSet:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("PhysicalTableMap") is not None:
         import capo_quicksight.types.physical_table_map
 
         out["physical_table_map"] = (
-            capo_quicksight.types.physical_table_map.deserialize_json(
+            capo_quicksight.types.physical_table_map._deserialize_json(
                 data["PhysicalTableMap"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.logical_table_map
 
         out["logical_table_map"] = (
-            capo_quicksight.types.logical_table_map.deserialize_json(
+            capo_quicksight.types.logical_table_map._deserialize_json(
                 data["LogicalTableMap"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.output_column_list
 
         out["output_columns"] = (
-            capo_quicksight.types.output_column_list.deserialize_json(
+            capo_quicksight.types.output_column_list._deserialize_json(
                 data["OutputColumns"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.data_set_import_mode
 
         out["import_mode"] = (
-            capo_quicksight.types.data_set_import_mode.deserialize_json(
+            capo_quicksight.types.data_set_import_mode._deserialize_json(
                 data["ImportMode"]
             )
         )
@@ -163,20 +163,22 @@ def deserialize_json(data: dict) -> DataSet:
     if data.get("ColumnGroups") is not None:
         import capo_quicksight.types.column_group_list
 
-        out["column_groups"] = capo_quicksight.types.column_group_list.deserialize_json(
-            data["ColumnGroups"]
+        out["column_groups"] = (
+            capo_quicksight.types.column_group_list._deserialize_json(
+                data["ColumnGroups"]
+            )
         )
     if data.get("FieldFolders") is not None:
         import capo_quicksight.types.field_folder_map
 
-        out["field_folders"] = capo_quicksight.types.field_folder_map.deserialize_json(
+        out["field_folders"] = capo_quicksight.types.field_folder_map._deserialize_json(
             data["FieldFolders"]
         )
     if data.get("RowLevelPermissionDataSet") is not None:
         import capo_quicksight.types.row_level_permission_data_set
 
         out["row_level_permission_data_set"] = (
-            capo_quicksight.types.row_level_permission_data_set.deserialize_json(
+            capo_quicksight.types.row_level_permission_data_set._deserialize_json(
                 data["RowLevelPermissionDataSet"]
             )
         )
@@ -184,7 +186,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["row_level_permission_tag_configuration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.deserialize_json(
+            capo_quicksight.types.row_level_permission_tag_configuration._deserialize_json(
                 data["RowLevelPermissionTagConfiguration"]
             )
         )
@@ -192,7 +194,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.column_level_permission_rule_list
 
         out["column_level_permission_rules"] = (
-            capo_quicksight.types.column_level_permission_rule_list.deserialize_json(
+            capo_quicksight.types.column_level_permission_rule_list._deserialize_json(
                 data["ColumnLevelPermissionRules"]
             )
         )
@@ -200,7 +202,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.data_set_usage_configuration
 
         out["data_set_usage_configuration"] = (
-            capo_quicksight.types.data_set_usage_configuration.deserialize_json(
+            capo_quicksight.types.data_set_usage_configuration._deserialize_json(
                 data["DataSetUsageConfiguration"]
             )
         )
@@ -208,7 +210,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.dataset_parameter_list
 
         out["dataset_parameters"] = (
-            capo_quicksight.types.dataset_parameter_list.deserialize_json(
+            capo_quicksight.types.dataset_parameter_list._deserialize_json(
                 data["DatasetParameters"]
             )
         )
@@ -216,21 +218,21 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.performance_configuration
 
         out["performance_configuration"] = (
-            capo_quicksight.types.performance_configuration.deserialize_json(
+            capo_quicksight.types.performance_configuration._deserialize_json(
                 data["PerformanceConfiguration"]
             )
         )
     if data.get("UseAs") is not None:
         import capo_quicksight.types.data_set_use_as
 
-        out["use_as"] = capo_quicksight.types.data_set_use_as.deserialize_json(
+        out["use_as"] = capo_quicksight.types.data_set_use_as._deserialize_json(
             data["UseAs"]
         )
     if data.get("DataPrepConfiguration") is not None:
         import capo_quicksight.types.data_prep_configuration
 
         out["data_prep_configuration"] = (
-            capo_quicksight.types.data_prep_configuration.deserialize_json(
+            capo_quicksight.types.data_prep_configuration._deserialize_json(
                 data["DataPrepConfiguration"]
             )
         )
@@ -238,7 +240,7 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.semantic_model_configuration
 
         out["semantic_model_configuration"] = (
-            capo_quicksight.types.semantic_model_configuration.deserialize_json(
+            capo_quicksight.types.semantic_model_configuration._deserialize_json(
                 data["SemanticModelConfiguration"]
             )
         )
@@ -246,20 +248,20 @@ def deserialize_json(data: dict) -> DataSet:
         import capo_quicksight.types.unmaterialized_calculated_column_list
 
         out["unmaterialized_calculated_columns"] = (
-            capo_quicksight.types.unmaterialized_calculated_column_list.deserialize_json(
+            capo_quicksight.types.unmaterialized_calculated_column_list._deserialize_json(
                 data["UnmaterializedCalculatedColumns"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSet) -> dict[str, Any]:
+def _redact_sensitive(value: DataSet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "physical_table_map" in value:
         import capo_quicksight.types.physical_table_map
 
         out["physical_table_map"] = (
-            capo_quicksight.types.physical_table_map.redact_sensitive(
+            capo_quicksight.types.physical_table_map._redact_sensitive(
                 value["physical_table_map"]
             )
         )
@@ -267,7 +269,7 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         import capo_quicksight.types.logical_table_map
 
         out["logical_table_map"] = (
-            capo_quicksight.types.logical_table_map.redact_sensitive(
+            capo_quicksight.types.logical_table_map._redact_sensitive(
                 value["logical_table_map"]
             )
         )
@@ -275,7 +277,7 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         import capo_quicksight.types.output_column_list
 
         out["output_columns"] = (
-            capo_quicksight.types.output_column_list.redact_sensitive(
+            capo_quicksight.types.output_column_list._redact_sensitive(
                 value["output_columns"]
             )
         )
@@ -283,7 +285,7 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["row_level_permission_tag_configuration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.redact_sensitive(
+            capo_quicksight.types.row_level_permission_tag_configuration._redact_sensitive(
                 value["row_level_permission_tag_configuration"]
             )
         )
@@ -291,7 +293,7 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         import capo_quicksight.types.data_prep_configuration
 
         out["data_prep_configuration"] = (
-            capo_quicksight.types.data_prep_configuration.redact_sensitive(
+            capo_quicksight.types.data_prep_configuration._redact_sensitive(
                 value["data_prep_configuration"]
             )
         )
@@ -299,7 +301,7 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         import capo_quicksight.types.semantic_model_configuration
 
         out["semantic_model_configuration"] = (
-            capo_quicksight.types.semantic_model_configuration.redact_sensitive(
+            capo_quicksight.types.semantic_model_configuration._redact_sensitive(
                 value["semantic_model_configuration"]
             )
         )
@@ -307,7 +309,7 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         import capo_quicksight.types.unmaterialized_calculated_column_list
 
         out["unmaterialized_calculated_columns"] = (
-            capo_quicksight.types.unmaterialized_calculated_column_list.redact_sensitive(
+            capo_quicksight.types.unmaterialized_calculated_column_list._redact_sensitive(
                 value["unmaterialized_calculated_columns"]
             )
         )

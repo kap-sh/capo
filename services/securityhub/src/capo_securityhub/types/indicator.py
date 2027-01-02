@@ -23,14 +23,14 @@ class Indicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Indicator) -> dict:
+def _serialize_json(value: Indicator) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
     if "values" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Values"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Values"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["values"]
         )
     if "title" in value:
@@ -40,14 +40,14 @@ def serialize_json(value: Indicator) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Indicator:
+def _deserialize_json(data: dict) -> Indicator:
     out: Indicator = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
     if data.get("Values") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["values"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["values"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Values"]
         )
     if data.get("Title") is not None:

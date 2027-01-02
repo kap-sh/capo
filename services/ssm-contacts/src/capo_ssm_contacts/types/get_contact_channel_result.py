@@ -34,7 +34,7 @@ class GetContactChannelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContactChannelResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetContactChannelResult:
     out: GetContactChannelResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:
         out["contact_arn"] = data["ContactArn"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactChannelResult:
     if data.get("Type") is not None:
         import capo_ssm_contacts.types.channel_type
 
-        out["type"] = capo_ssm_contacts.types.channel_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm_contacts.types.channel_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactChannelResult:
         import capo_ssm_contacts.types.contact_channel_address
 
         out["delivery_address"] = (
-            capo_ssm_contacts.types.contact_channel_address.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.contact_channel_address._deserialize_aws_json_1_1(
                 data["DeliveryAddress"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactChannelResult:
         import capo_ssm_contacts.types.activation_status
 
         out["activation_status"] = (
-            capo_ssm_contacts.types.activation_status.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.activation_status._deserialize_aws_json_1_1(
                 data["ActivationStatus"]
             )
         )

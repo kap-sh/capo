@@ -17,7 +17,7 @@ class CustomerProfilesIntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerProfilesIntegrationSummary:
+def _deserialize_json(data: dict) -> CustomerProfilesIntegrationSummary:
     out: CustomerProfilesIntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainArn") is not None:
         out["domain_arn"] = data["domainArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> CustomerProfilesIntegrationSummary:
         import capo_connectcampaignsv2.types.object_type_names_map
 
         out["object_type_names"] = (
-            capo_connectcampaignsv2.types.object_type_names_map.deserialize_json(
+            capo_connectcampaignsv2.types.object_type_names_map._deserialize_json(
                 data["objectTypeNames"]
             )
         )

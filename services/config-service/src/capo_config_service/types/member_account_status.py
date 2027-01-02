@@ -32,7 +32,7 @@ class MemberAccountStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MemberAccountStatus:
+def _deserialize_aws_json_1_1(data: dict) -> MemberAccountStatus:
     out: MemberAccountStatus = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> MemberAccountStatus:
         import capo_config_service.types.member_account_rule_status
 
         out["member_account_rule_status"] = (
-            capo_config_service.types.member_account_rule_status.deserialize_aws_json_1_1(
+            capo_config_service.types.member_account_rule_status._deserialize_aws_json_1_1(
                 data["MemberAccountRuleStatus"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> MemberAccountStatus:
         import capo_config_service.types.date
 
         out["last_update_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )

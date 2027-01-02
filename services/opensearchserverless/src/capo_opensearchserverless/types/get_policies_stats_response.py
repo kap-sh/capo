@@ -33,13 +33,13 @@ class GetPoliciesStatsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPoliciesStatsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPoliciesStatsResponse:
     out: GetPoliciesStatsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessPolicyStats") is not None:
         import capo_opensearchserverless.types.access_policy_stats
 
         out["access_policy_stats"] = (
-            capo_opensearchserverless.types.access_policy_stats.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.access_policy_stats._deserialize_aws_json_1_0(
                 data["AccessPolicyStats"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPoliciesStatsResponse:
         import capo_opensearchserverless.types.security_policy_stats
 
         out["security_policy_stats"] = (
-            capo_opensearchserverless.types.security_policy_stats.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_policy_stats._deserialize_aws_json_1_0(
                 data["SecurityPolicyStats"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPoliciesStatsResponse:
         import capo_opensearchserverless.types.security_config_stats
 
         out["security_config_stats"] = (
-            capo_opensearchserverless.types.security_config_stats.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_config_stats._deserialize_aws_json_1_0(
                 data["SecurityConfigStats"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPoliciesStatsResponse:
         import capo_opensearchserverless.types.lifecycle_policy_stats
 
         out["lifecycle_policy_stats"] = (
-            capo_opensearchserverless.types.lifecycle_policy_stats.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.lifecycle_policy_stats._deserialize_aws_json_1_0(
                 data["LifecyclePolicyStats"]
             )
         )

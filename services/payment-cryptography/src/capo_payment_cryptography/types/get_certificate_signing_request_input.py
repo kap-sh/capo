@@ -24,20 +24,20 @@ class GetCertificateSigningRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCertificateSigningRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: GetCertificateSigningRequestInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     import capo_payment_cryptography.types.signing_algorithm_type
 
     out["SigningAlgorithm"] = (
-        capo_payment_cryptography.types.signing_algorithm_type.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.signing_algorithm_type._serialize_aws_json_1_0(
             value["signing_algorithm"]
         )
     )
     import capo_payment_cryptography.types.certificate_subject_type
 
     out["CertificateSubject"] = (
-        capo_payment_cryptography.types.certificate_subject_type.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.certificate_subject_type._serialize_aws_json_1_0(
             value["certificate_subject"]
         )
     )

@@ -11,12 +11,12 @@ ReputationEntitiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReputationEntitiesList:
+def _deserialize_json(data: list) -> ReputationEntitiesList:
     import capo_sesv2.types.reputation_entity
 
     out: ReputationEntitiesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.reputation_entity.deserialize_json(item))
+        out.append(capo_sesv2.types.reputation_entity._deserialize_json(item))
     return out

@@ -11,9 +11,9 @@ AmiWatermarksList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiWatermarksList) -> list:
+def _serialize_json(value: AmiWatermarksList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AmiWatermarksList:
+def _deserialize_json(data: list) -> AmiWatermarksList:
     return [item for item in data if item is not None]

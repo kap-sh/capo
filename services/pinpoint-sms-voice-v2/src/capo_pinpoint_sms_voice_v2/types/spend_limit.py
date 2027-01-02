@@ -20,7 +20,7 @@ class SpendLimit(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SpendLimit:
+def _deserialize_aws_json_1_0(data: dict) -> SpendLimit:
     out: SpendLimit = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

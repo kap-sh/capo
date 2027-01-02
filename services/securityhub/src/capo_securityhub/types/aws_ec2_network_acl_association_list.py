@@ -11,18 +11,18 @@ AwsEc2NetworkAclAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkAclAssociationList) -> list:
+def _serialize_json(value: AwsEc2NetworkAclAssociationList) -> list:
     import capo_securityhub.types.aws_ec2_network_acl_association
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_network_acl_association.serialize_json(item)
+            capo_securityhub.types.aws_ec2_network_acl_association._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2NetworkAclAssociationList:
+def _deserialize_json(data: list) -> AwsEc2NetworkAclAssociationList:
     import capo_securityhub.types.aws_ec2_network_acl_association
 
     out: AwsEc2NetworkAclAssociationList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> AwsEc2NetworkAclAssociationList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_network_acl_association.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_acl_association._deserialize_json(
                 item
             )
         )

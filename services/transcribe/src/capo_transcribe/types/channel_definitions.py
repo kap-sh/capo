@@ -11,18 +11,18 @@ ChannelDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelDefinitions) -> list:
+def _serialize_aws_json_1_1(value: ChannelDefinitions) -> list:
     import capo_transcribe.types.channel_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_transcribe.types.channel_definition.serialize_aws_json_1_1(item)
+            capo_transcribe.types.channel_definition._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ChannelDefinitions:
+def _deserialize_aws_json_1_1(data: list) -> ChannelDefinitions:
     import capo_transcribe.types.channel_definition
 
     out: ChannelDefinitions = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_1(data: list) -> ChannelDefinitions:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.channel_definition.deserialize_aws_json_1_1(item)
+            capo_transcribe.types.channel_definition._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChannelDefinitions) -> list:
+def _serialize_cbor(value: ChannelDefinitions) -> list:
     import capo_transcribe.types.channel_definition
 
     out: list = []
     for item in value:
-        out.append(capo_transcribe.types.channel_definition.serialize_cbor(item))
+        out.append(capo_transcribe.types.channel_definition._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ChannelDefinitions:
+def _deserialize_cbor(data: list) -> ChannelDefinitions:
     import capo_transcribe.types.channel_definition
 
     out: ChannelDefinitions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.channel_definition.deserialize_cbor(item))
+        out.append(capo_transcribe.types.channel_definition._deserialize_cbor(item))
     return out

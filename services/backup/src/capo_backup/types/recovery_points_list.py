@@ -11,12 +11,12 @@ RecoveryPointsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecoveryPointsList:
+def _deserialize_json(data: list) -> RecoveryPointsList:
     import capo_backup.types.recovery_point_member
 
     out: RecoveryPointsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.recovery_point_member.deserialize_json(item))
+        out.append(capo_backup.types.recovery_point_member._deserialize_json(item))
     return out

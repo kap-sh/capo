@@ -14,12 +14,12 @@ class TimestampStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimestampStructure:
+def _deserialize_json(data: dict) -> TimestampStructure:
     out: TimestampStructure = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["value"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["value"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["value"]
         )
     else:

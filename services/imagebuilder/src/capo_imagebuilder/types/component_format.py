@@ -6,5 +6,5 @@ ComponentFormat: TypeAlias = Literal["SHELL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentFormat) -> str:
+def _serialize_json(value: ComponentFormat) -> str:
     return value

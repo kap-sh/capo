@@ -32,7 +32,7 @@ class CreateServiceNetworkResourceAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateServiceNetworkResourceAssociationResponse:
+def _deserialize_json(data: dict) -> CreateServiceNetworkResourceAssociationResponse:
     out: CreateServiceNetworkResourceAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

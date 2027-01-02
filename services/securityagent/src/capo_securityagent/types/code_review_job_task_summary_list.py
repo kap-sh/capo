@@ -11,7 +11,7 @@ CodeReviewJobTaskSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeReviewJobTaskSummaryList:
+def _deserialize_json(data: list) -> CodeReviewJobTaskSummaryList:
     import capo_securityagent.types.code_review_job_task_summary
 
     out: CodeReviewJobTaskSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> CodeReviewJobTaskSummaryList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.code_review_job_task_summary.deserialize_json(item)
+            capo_securityagent.types.code_review_job_task_summary._deserialize_json(
+                item
+            )
         )
     return out

@@ -31,7 +31,7 @@ class GetIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetIntegrationResponse:
     out: GetIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationName") is not None:
         out["integration_name"] = data["integrationName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResponse:
         import capo_cloudwatch_logs.types.integration_type
 
         out["integration_type"] = (
-            capo_cloudwatch_logs.types.integration_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_type._deserialize_aws_json_1_1(
                 data["integrationType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResponse:
         import capo_cloudwatch_logs.types.integration_status
 
         out["integration_status"] = (
-            capo_cloudwatch_logs.types.integration_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_status._deserialize_aws_json_1_1(
                 data["integrationStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResponse:
         import capo_cloudwatch_logs.types.integration_details
 
         out["integration_details"] = (
-            capo_cloudwatch_logs.types.integration_details.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_details._deserialize_aws_json_1_1(
                 data["integrationDetails"]
             )
         )

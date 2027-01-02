@@ -9,12 +9,12 @@ SubnetGroupList: TypeAlias = list["capo_dax.types.subnet_group.SubnetGroup"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubnetGroupList:
+def _deserialize_aws_json_1_1(data: list) -> SubnetGroupList:
     import capo_dax.types.subnet_group
 
     out: SubnetGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dax.types.subnet_group.deserialize_aws_json_1_1(item))
+        out.append(capo_dax.types.subnet_group._deserialize_aws_json_1_1(item))
     return out

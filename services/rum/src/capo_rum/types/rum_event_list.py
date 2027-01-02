@@ -9,10 +9,10 @@ RumEventList: TypeAlias = list["capo_rum.types.rum_event.RumEvent"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RumEventList) -> list:
+def _serialize_json(value: RumEventList) -> list:
     import capo_rum.types.rum_event
 
     out: list = []
     for item in value:
-        out.append(capo_rum.types.rum_event.serialize_json(item))
+        out.append(capo_rum.types.rum_event._serialize_json(item))
     return out

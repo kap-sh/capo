@@ -14,13 +14,13 @@ class CustomDecodingInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomDecodingInterface) -> dict:
+def _serialize_aws_json_1_0(value: CustomDecodingInterface) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomDecodingInterface:
+def _deserialize_aws_json_1_0(data: dict) -> CustomDecodingInterface:
     out: CustomDecodingInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

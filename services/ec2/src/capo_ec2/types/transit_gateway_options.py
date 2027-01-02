@@ -64,7 +64,7 @@ class TransitGatewayOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
     out: TransitGatewayOptions = {}  # type: ignore[typeddict-item]
     child_amazon_side_asn = el.find("amazonSideAsn")
     if child_amazon_side_asn is not None:
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.value_string_list
 
         out["transit_gateway_cidr_blocks"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_transit_gateway_cidr_blocks
             )
         )
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.auto_accept_shared_attachments_value
 
         out["auto_accept_shared_attachments"] = (
-            capo_ec2.types.auto_accept_shared_attachments_value.deserialize_ec2_query(
+            capo_ec2.types.auto_accept_shared_attachments_value._deserialize_ec2_query(
                 child_auto_accept_shared_attachments
             )
         )
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.default_route_table_association_value
 
         out["default_route_table_association"] = (
-            capo_ec2.types.default_route_table_association_value.deserialize_ec2_query(
+            capo_ec2.types.default_route_table_association_value._deserialize_ec2_query(
                 child_default_route_table_association
             )
         )
@@ -106,7 +106,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.default_route_table_propagation_value
 
         out["default_route_table_propagation"] = (
-            capo_ec2.types.default_route_table_propagation_value.deserialize_ec2_query(
+            capo_ec2.types.default_route_table_propagation_value._deserialize_ec2_query(
                 child_default_route_table_propagation
             )
         )
@@ -120,7 +120,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.vpn_ecmp_support_value
 
         out["vpn_ecmp_support"] = (
-            capo_ec2.types.vpn_ecmp_support_value.deserialize_ec2_query(
+            capo_ec2.types.vpn_ecmp_support_value._deserialize_ec2_query(
                 child_vpn_ecmp_support
             )
         )
@@ -128,7 +128,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
     if child_dns_support is not None:
         import capo_ec2.types.dns_support_value
 
-        out["dns_support"] = capo_ec2.types.dns_support_value.deserialize_ec2_query(
+        out["dns_support"] = capo_ec2.types.dns_support_value._deserialize_ec2_query(
             child_dns_support
         )
     child_security_group_referencing_support = el.find(
@@ -138,7 +138,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.security_group_referencing_support_value
 
         out["security_group_referencing_support"] = (
-            capo_ec2.types.security_group_referencing_support_value.deserialize_ec2_query(
+            capo_ec2.types.security_group_referencing_support_value._deserialize_ec2_query(
                 child_security_group_referencing_support
             )
         )
@@ -147,7 +147,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.multicast_support_value
 
         out["multicast_support"] = (
-            capo_ec2.types.multicast_support_value.deserialize_ec2_query(
+            capo_ec2.types.multicast_support_value._deserialize_ec2_query(
                 child_multicast_support
             )
         )
@@ -156,7 +156,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayOptions:
         import capo_ec2.types.encryption_support
 
         out["encryption_support"] = (
-            capo_ec2.types.encryption_support.deserialize_ec2_query(
+            capo_ec2.types.encryption_support._deserialize_ec2_query(
                 child_encryption_support
             )
         )

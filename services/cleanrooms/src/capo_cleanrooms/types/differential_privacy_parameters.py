@@ -14,13 +14,13 @@ class DifferentialPrivacyParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DifferentialPrivacyParameters:
+def _deserialize_json(data: dict) -> DifferentialPrivacyParameters:
     out: DifferentialPrivacyParameters = {}  # type: ignore[typeddict-item]
     if data.get("sensitivityParameters") is not None:
         import capo_cleanrooms.types.differential_privacy_sensitivity_parameters_list
 
         out["sensitivity_parameters"] = (
-            capo_cleanrooms.types.differential_privacy_sensitivity_parameters_list.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_sensitivity_parameters_list._deserialize_json(
                 data["sensitivityParameters"]
             )
         )

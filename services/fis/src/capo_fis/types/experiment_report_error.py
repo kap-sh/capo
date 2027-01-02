@@ -16,7 +16,7 @@ class ExperimentReportError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentReportError:
+def _deserialize_json(data: dict) -> ExperimentReportError:
     out: ExperimentReportError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

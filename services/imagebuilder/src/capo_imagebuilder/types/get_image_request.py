@@ -14,6 +14,6 @@ class GetImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImageRequest) -> dict:
+def _serialize_json(value: GetImageRequest) -> dict:
     out: dict = {}
     return out

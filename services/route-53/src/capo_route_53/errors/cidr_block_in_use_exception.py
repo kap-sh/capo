@@ -17,7 +17,7 @@ class CidrBlockInUseException_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CidrBlockInUseException_:
+def _deserialize_xml(el: Element) -> CidrBlockInUseException_:
     out: CidrBlockInUseException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class CidrBlockInUseException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "CidrBlockInUseException":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

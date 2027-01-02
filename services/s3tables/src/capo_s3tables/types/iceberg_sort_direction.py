@@ -9,5 +9,5 @@ IcebergSortDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergSortDirection) -> str:
+def _serialize_json(value: IcebergSortDirection) -> str:
     return value

@@ -9,21 +9,21 @@ RoutingTargetList: TypeAlias = list["capo_sagemaker.types.routing_target.Routing
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingTargetList) -> list:
+def _serialize_aws_json_1_1(value: RoutingTargetList) -> list:
     import capo_sagemaker.types.routing_target
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.routing_target.serialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.routing_target._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RoutingTargetList:
+def _deserialize_aws_json_1_1(data: list) -> RoutingTargetList:
     import capo_sagemaker.types.routing_target
 
     out: RoutingTargetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.routing_target.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.routing_target._deserialize_aws_json_1_1(item))
     return out

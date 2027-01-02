@@ -26,7 +26,7 @@ class ScannedResource(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScannedResource:
+def _deserialize_query(el: Element) -> ScannedResource:
     out: ScannedResource = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")
     if child_resource_type is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> ScannedResource:
         import capo_cloudformation.types.jazz_resource_identifier_properties
 
         out["resource_identifier"] = (
-            capo_cloudformation.types.jazz_resource_identifier_properties.deserialize_query(
+            capo_cloudformation.types.jazz_resource_identifier_properties._deserialize_query(
                 child_resource_identifier
             )
         )

@@ -21,13 +21,13 @@ class PutChannelExpirationSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutChannelExpirationSettingsRequest) -> dict:
+def _serialize_json(value: PutChannelExpirationSettingsRequest) -> dict:
     out: dict = {}
     if "expiration_settings" in value:
         import capo_chime_sdk_messaging.types.expiration_settings
 
         out["ExpirationSettings"] = (
-            capo_chime_sdk_messaging.types.expiration_settings.serialize_json(
+            capo_chime_sdk_messaging.types.expiration_settings._serialize_json(
                 value["expiration_settings"]
             )
         )

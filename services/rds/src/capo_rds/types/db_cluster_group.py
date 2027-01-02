@@ -77,7 +77,7 @@ class DBClusterGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroup:
+def _deserialize_query(el: Element) -> DBClusterGroup:
     out: DBClusterGroup = {}  # type: ignore[typeddict-item]
     child_db_cluster_group_identifier = el.find("DBClusterGroupIdentifier")
     if child_db_cluster_group_identifier is not None:
@@ -96,7 +96,7 @@ def deserialize_query(el: Element) -> DBClusterGroup:
     if child_status is not None:
         import capo_rds.types.db_cluster_group_status
 
-        out["status"] = capo_rds.types.db_cluster_group_status.deserialize_query(
+        out["status"] = capo_rds.types.db_cluster_group_status._deserialize_query(
             child_status
         )
     child_engine = el.find("Engine")
@@ -113,7 +113,7 @@ def deserialize_query(el: Element) -> DBClusterGroup:
         import capo_rds.types.db_cluster_group_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.db_cluster_group_pending_modified_values.deserialize_query(
+            capo_rds.types.db_cluster_group_pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -137,21 +137,21 @@ def deserialize_query(el: Element) -> DBClusterGroup:
     if child_earliest_restorable_time is not None:
         import capo_rds.types.t_stamp
 
-        out["earliest_restorable_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["earliest_restorable_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_earliest_restorable_time
         )
     child_latest_restorable_time = el.find("LatestRestorableTime")
     if child_latest_restorable_time is not None:
         import capo_rds.types.t_stamp
 
-        out["latest_restorable_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_db_cluster_group_create_time = el.find("DBClusterGroupCreateTime")
     if child_db_cluster_group_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["db_cluster_group_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["db_cluster_group_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_db_cluster_group_create_time
         )
     child_deletion_protection = el.find("DeletionProtection")
@@ -169,7 +169,7 @@ def deserialize_query(el: Element) -> DBClusterGroup:
         import capo_rds.types.routing_endpoint_configuration_info
 
         out["routing_endpoint_configuration_info"] = (
-            capo_rds.types.routing_endpoint_configuration_info.deserialize_query(
+            capo_rds.types.routing_endpoint_configuration_info._deserialize_query(
                 child_routing_endpoint_configuration_info
             )
         )
@@ -177,13 +177,13 @@ def deserialize_query(el: Element) -> DBClusterGroup:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_db_cluster_group_members = el.find("DBClusterGroupMembers")
     if child_db_cluster_group_members is not None:
         import capo_rds.types.db_cluster_group_member_list
 
         out["db_cluster_group_members"] = (
-            capo_rds.types.db_cluster_group_member_list.deserialize_query(
+            capo_rds.types.db_cluster_group_member_list._deserialize_query(
                 child_db_cluster_group_members
             )
         )

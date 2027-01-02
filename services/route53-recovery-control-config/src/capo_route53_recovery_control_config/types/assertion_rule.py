@@ -48,13 +48,13 @@ class AssertionRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssertionRule:
+def _deserialize_json(data: dict) -> AssertionRule:
     out: AssertionRule = {}  # type: ignore[typeddict-item]
     if data.get("AssertedControls") is not None:
         import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
 
         out["asserted_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09._deserialize_json(
                 data["AssertedControls"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AssertionRule:
         import capo_route53_recovery_control_config.types.rule_config
 
         out["rule_config"] = (
-            capo_route53_recovery_control_config.types.rule_config.deserialize_json(
+            capo_route53_recovery_control_config.types.rule_config._deserialize_json(
                 data["RuleConfig"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> AssertionRule:
         import capo_route53_recovery_control_config.types.status
 
         out["status"] = (
-            capo_route53_recovery_control_config.types.status.deserialize_json(
+            capo_route53_recovery_control_config.types.status._deserialize_json(
                 data["Status"]
             )
         )

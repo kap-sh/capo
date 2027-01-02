@@ -19,13 +19,13 @@ class BatchStopJobRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStopJobRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchStopJobRunRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     import capo_glue.types.batch_stop_job_run_job_run_id_list
 
     out["JobRunIds"] = (
-        capo_glue.types.batch_stop_job_run_job_run_id_list.serialize_aws_json_1_1(
+        capo_glue.types.batch_stop_job_run_job_run_id_list._serialize_aws_json_1_1(
             value["job_run_ids"]
         )
     )

@@ -19,21 +19,21 @@ class InputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: InputDataConfig) -> dict:
     out: dict = {}
     out["DatasetGroupArn"] = value["dataset_group_arn"]
     if "supplementary_features" in value:
         import capo_forecast.types.supplementary_features
 
         out["SupplementaryFeatures"] = (
-            capo_forecast.types.supplementary_features.serialize_aws_json_1_1(
+            capo_forecast.types.supplementary_features._serialize_aws_json_1_1(
                 value["supplementary_features"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
     out: InputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupArn") is not None:
         out["dataset_group_arn"] = data["DatasetGroupArn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
         import capo_forecast.types.supplementary_features
 
         out["supplementary_features"] = (
-            capo_forecast.types.supplementary_features.deserialize_aws_json_1_1(
+            capo_forecast.types.supplementary_features._deserialize_aws_json_1_1(
                 data["SupplementaryFeatures"]
             )
         )

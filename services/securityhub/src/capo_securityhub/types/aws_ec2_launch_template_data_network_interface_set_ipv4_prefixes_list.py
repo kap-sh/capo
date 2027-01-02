@@ -11,7 +11,7 @@ AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesList,
 ) -> list:
     import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_details
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesList:
     import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_details
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_details._deserialize_json(
                 item
             )
         )

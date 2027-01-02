@@ -9,21 +9,21 @@ ButtonsList: TypeAlias = list["capo_lex_models_v2.types.button.Button"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ButtonsList) -> list:
+def _serialize_json(value: ButtonsList) -> list:
     import capo_lex_models_v2.types.button
 
     out: list = []
     for item in value:
-        out.append(capo_lex_models_v2.types.button.serialize_json(item))
+        out.append(capo_lex_models_v2.types.button._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ButtonsList:
+def _deserialize_json(data: list) -> ButtonsList:
     import capo_lex_models_v2.types.button
 
     out: ButtonsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.button.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.button._deserialize_json(item))
     return out

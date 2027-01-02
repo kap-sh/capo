@@ -43,7 +43,7 @@ class Option(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Option:
+def _deserialize_query(el: Element) -> Option:
     out: Option = {}  # type: ignore[typeddict-item]
     child_option_name = el.find("OptionName")
     if child_option_name is not None:
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> Option:
         import capo_rds.types.option_setting_configuration_list
 
         out["option_settings"] = (
-            capo_rds.types.option_setting_configuration_list.deserialize_query(
+            capo_rds.types.option_setting_configuration_list._deserialize_query(
                 child_option_settings
             )
         )
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> Option:
         import capo_rds.types.db_security_group_membership_list
 
         out["db_security_group_memberships"] = (
-            capo_rds.types.db_security_group_membership_list.deserialize_query(
+            capo_rds.types.db_security_group_membership_list._deserialize_query(
                 child_db_security_group_memberships
             )
         )
@@ -86,20 +86,20 @@ def deserialize_query(el: Element) -> Option:
         import capo_rds.types.vpc_security_group_membership_list
 
         out["vpc_security_group_memberships"] = (
-            capo_rds.types.vpc_security_group_membership_list.deserialize_query(
+            capo_rds.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_group_memberships
             )
         )
     return out
 
 
-def redact_sensitive(value: Option) -> dict[str, Any]:
+def _redact_sensitive(value: Option) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "option_settings" in value:
         import capo_rds.types.option_setting_configuration_list
 
         out["option_settings"] = (
-            capo_rds.types.option_setting_configuration_list.redact_sensitive(
+            capo_rds.types.option_setting_configuration_list._redact_sensitive(
                 value["option_settings"]
             )
         )

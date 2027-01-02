@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_cloudwatch_events.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch_events.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_events.types.list_archives_response.ListArchivesResponse:
     out: capo_cloudwatch_events.types.list_archives_response.ListArchivesResponse = (
-        capo_cloudwatch_events.types.list_archives_response.deserialize_aws_json_1_1(
+        capo_cloudwatch_events.types.list_archives_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_events.types.list_archives_response.ListArchivesResponse:
     out: capo_cloudwatch_events.types.list_archives_response.ListArchivesResponse = (
-        capo_cloudwatch_events.types.list_archives_response.deserialize_aws_json_1_1(
+        capo_cloudwatch_events.types.list_archives_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -113,7 +113,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSEvents.ListArchives"
     body: bytes | None = json.dumps(
-        capo_cloudwatch_events.types.list_archives_request.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.list_archives_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

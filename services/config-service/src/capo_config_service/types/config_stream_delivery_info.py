@@ -22,13 +22,13 @@ class ConfigStreamDeliveryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigStreamDeliveryInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigStreamDeliveryInfo:
     out: ConfigStreamDeliveryInfo = {}  # type: ignore[typeddict-item]
     if data.get("lastStatus") is not None:
         import capo_config_service.types.delivery_status
 
         out["last_status"] = (
-            capo_config_service.types.delivery_status.deserialize_aws_json_1_1(
+            capo_config_service.types.delivery_status._deserialize_aws_json_1_1(
                 data["lastStatus"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigStreamDeliveryInfo:
         import capo_config_service.types.date
 
         out["last_status_change_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["lastStatusChangeTime"]
             )
         )

@@ -39,7 +39,7 @@ class BatchJobExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchJobExecutionSummary:
+def _deserialize_json(data: dict) -> BatchJobExecutionSummary:
     out: BatchJobExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> BatchJobExecutionSummary:
     if data.get("startTime") is not None:
         import capo_m2.types.timestamp
 
-        out["start_time"] = capo_m2.types.timestamp.deserialize_json(data["startTime"])
+        out["start_time"] = capo_m2.types.timestamp._deserialize_json(data["startTime"])
     else:
         import datetime
 
@@ -70,14 +70,14 @@ def deserialize_json(data: dict) -> BatchJobExecutionSummary:
     if data.get("endTime") is not None:
         import capo_m2.types.timestamp
 
-        out["end_time"] = capo_m2.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_m2.types.timestamp._deserialize_json(data["endTime"])
     if data.get("returnCode") is not None:
         out["return_code"] = data["returnCode"]
     if data.get("batchJobIdentifier") is not None:
         import capo_m2.types.batch_job_identifier
 
         out["batch_job_identifier"] = (
-            capo_m2.types.batch_job_identifier.deserialize_json(
+            capo_m2.types.batch_job_identifier._deserialize_json(
                 data["batchJobIdentifier"]
             )
         )

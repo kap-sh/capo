@@ -17,7 +17,7 @@ class AssociateNetworkScopePrincipalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateNetworkScopePrincipalRequest) -> dict:
+def _serialize_json(value: AssociateNetworkScopePrincipalRequest) -> dict:
     out: dict = {}
     out["Principal"] = value["principal"]
     return out

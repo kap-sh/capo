@@ -21,13 +21,13 @@ class BatchGetAggregateResourceConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAggregateResourceConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetAggregateResourceConfigResponse:
     out: BatchGetAggregateResourceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("BaseConfigurationItems") is not None:
         import capo_config_service.types.base_configuration_items
 
         out["base_configuration_items"] = (
-            capo_config_service.types.base_configuration_items.deserialize_aws_json_1_1(
+            capo_config_service.types.base_configuration_items._deserialize_aws_json_1_1(
                 data["BaseConfigurationItems"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAggregateResourceConfigRespo
         import capo_config_service.types.unprocessed_resource_identifier_list
 
         out["unprocessed_resource_identifiers"] = (
-            capo_config_service.types.unprocessed_resource_identifier_list.deserialize_aws_json_1_1(
+            capo_config_service.types.unprocessed_resource_identifier_list._deserialize_aws_json_1_1(
                 data["UnprocessedResourceIdentifiers"]
             )
         )

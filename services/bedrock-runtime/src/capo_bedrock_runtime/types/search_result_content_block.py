@@ -9,13 +9,13 @@ class SearchResultContentBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResultContentBlock) -> dict:
+def _serialize_json(value: SearchResultContentBlock) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> SearchResultContentBlock:
+def _deserialize_json(data: dict) -> SearchResultContentBlock:
     out: SearchResultContentBlock = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

@@ -22,6 +22,6 @@ class ListIdentityPropagationConfigsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityPropagationConfigsRequest) -> dict:
+def _serialize_json(value: ListIdentityPropagationConfigsRequest) -> dict:
     out: dict = {}
     return out

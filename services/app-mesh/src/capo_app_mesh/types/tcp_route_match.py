@@ -14,14 +14,14 @@ class TcpRouteMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TcpRouteMatch) -> dict:
+def _serialize_json(value: TcpRouteMatch) -> dict:
     out: dict = {}
     if "port" in value:
         out["port"] = value["port"]
     return out
 
 
-def deserialize_json(data: dict) -> TcpRouteMatch:
+def _deserialize_json(data: dict) -> TcpRouteMatch:
     out: TcpRouteMatch = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]

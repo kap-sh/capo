@@ -18,7 +18,7 @@ class LineageNodeReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageNodeReference:
+def _deserialize_json(data: dict) -> LineageNodeReference:
     out: LineageNodeReference = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> LineageNodeReference:
         import capo_datazone.types._prelude.timestamp
 
         out["event_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["eventTimestamp"]
             )
         )

@@ -12,7 +12,7 @@ class AnnotationLimitExceeded_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnnotationLimitExceeded_:
+def _deserialize_xml(el: Element) -> AnnotationLimitExceeded_:
     out: AnnotationLimitExceeded_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -40,7 +40,7 @@ class AnnotationLimitExceeded(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "AnnotationLimitExceeded":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

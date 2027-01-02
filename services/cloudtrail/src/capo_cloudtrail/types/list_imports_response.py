@@ -17,12 +17,12 @@ class ListImportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListImportsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListImportsResponse:
     out: ListImportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Imports") is not None:
         import capo_cloudtrail.types.imports_list
 
-        out["imports"] = capo_cloudtrail.types.imports_list.deserialize_aws_json_1_1(
+        out["imports"] = capo_cloudtrail.types.imports_list._deserialize_aws_json_1_1(
             data["Imports"]
         )
     if data.get("NextToken") is not None:

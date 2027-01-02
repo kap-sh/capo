@@ -36,7 +36,7 @@ class CreateCustomDataIdentifierRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomDataIdentifierRequest) -> dict:
+def _serialize_json(value: CreateCustomDataIdentifierRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -45,13 +45,13 @@ def serialize_json(value: CreateCustomDataIdentifierRequest) -> dict:
     if "ignore_words" in value:
         import capo_macie2.types.__list_of__string
 
-        out["ignoreWords"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["ignoreWords"] = capo_macie2.types.__list_of__string._serialize_json(
             value["ignore_words"]
         )
     if "keywords" in value:
         import capo_macie2.types.__list_of__string
 
-        out["keywords"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["keywords"] = capo_macie2.types.__list_of__string._serialize_json(
             value["keywords"]
         )
     if "maximum_match_distance" in value:
@@ -63,11 +63,11 @@ def serialize_json(value: CreateCustomDataIdentifierRequest) -> dict:
     if "severity_levels" in value:
         import capo_macie2.types.severity_level_list
 
-        out["severityLevels"] = capo_macie2.types.severity_level_list.serialize_json(
+        out["severityLevels"] = capo_macie2.types.severity_level_list._serialize_json(
             value["severity_levels"]
         )
     if "tags" in value:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_macie2.types.tag_map._serialize_json(value["tags"])
     return out

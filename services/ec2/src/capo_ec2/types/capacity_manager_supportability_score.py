@@ -24,7 +24,7 @@ class CapacityManagerSupportabilityScore(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityManagerSupportabilityScore:
+def _deserialize_ec2_query(el: Element) -> CapacityManagerSupportabilityScore:
     out: CapacityManagerSupportabilityScore = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerSupportabilityScore:
     if child_score is not None:
         import capo_ec2.types.supportability_score
 
-        out["score"] = capo_ec2.types.supportability_score.deserialize_ec2_query(
+        out["score"] = capo_ec2.types.supportability_score._deserialize_ec2_query(
             child_score
         )
     return out

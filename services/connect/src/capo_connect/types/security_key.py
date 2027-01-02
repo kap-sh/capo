@@ -20,7 +20,7 @@ class SecurityKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityKey:
+def _deserialize_json(data: dict) -> SecurityKey:
     out: SecurityKey = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> SecurityKey:
     if data.get("CreationTime") is not None:
         import capo_connect.types.timestamp
 
-        out["creation_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     return out

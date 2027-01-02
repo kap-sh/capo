@@ -24,13 +24,13 @@ class GetPropertyValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPropertyValueResponse:
+def _deserialize_json(data: dict) -> GetPropertyValueResponse:
     out: GetPropertyValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("propertyValues") is not None:
         import capo_iottwinmaker.types.property_latest_value_map
 
         out["property_values"] = (
-            capo_iottwinmaker.types.property_latest_value_map.deserialize_json(
+            capo_iottwinmaker.types.property_latest_value_map._deserialize_json(
                 data["propertyValues"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetPropertyValueResponse:
         import capo_iottwinmaker.types.tabular_property_values
 
         out["tabular_property_values"] = (
-            capo_iottwinmaker.types.tabular_property_values.deserialize_json(
+            capo_iottwinmaker.types.tabular_property_values._deserialize_json(
                 data["tabularPropertyValues"]
             )
         )

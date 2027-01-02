@@ -53,7 +53,7 @@ class SecondaryNetworkAclAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclAssociation:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetworkAclAssociation:
     out: SecondaryNetworkAclAssociation = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_association_id = el.find(
         "secondaryNetworkAclAssociationId"
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclAssociation:
         import capo_ec2.types.secondary_network_acl_association_state
 
         out["state"] = (
-            capo_ec2.types.secondary_network_acl_association_state.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_association_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -100,5 +100,5 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclAssociation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

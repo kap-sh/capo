@@ -23,7 +23,7 @@ class AuthenticationConfigurationPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationConfigurationPatch) -> dict:
+def _serialize_json(value: AuthenticationConfigurationPatch) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["secretArn"] = value["secret_arn"]
@@ -31,7 +31,7 @@ def serialize_json(value: AuthenticationConfigurationPatch) -> dict:
         import capo_datazone.types.basic_authentication_credentials
 
         out["basicAuthenticationCredentials"] = (
-            capo_datazone.types.basic_authentication_credentials.serialize_json(
+            capo_datazone.types.basic_authentication_credentials._serialize_json(
                 value["basic_authentication_credentials"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: AuthenticationConfigurationPatch) -> dict:
         import capo_datazone.types.o_auth2_properties_patch
 
         out["oAuth2Properties"] = (
-            capo_datazone.types.o_auth2_properties_patch.serialize_json(
+            capo_datazone.types.o_auth2_properties_patch._serialize_json(
                 value["o_auth2_properties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationConfigurationPatch) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationConfigurationPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_authentication_credentials" in value:
         out["basic_authentication_credentials"] = "*** Sensitive Data Redacted ***"

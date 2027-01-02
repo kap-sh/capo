@@ -32,14 +32,14 @@ class DescribeOptedOutNumbersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeOptedOutNumbersRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeOptedOutNumbersRequest) -> dict:
     out: dict = {}
     out["OptOutListName"] = value["opt_out_list_name"]
     if "opted_out_numbers" in value:
         import capo_pinpoint_sms_voice_v2.types.opted_out_number_list
 
         out["OptedOutNumbers"] = (
-            capo_pinpoint_sms_voice_v2.types.opted_out_number_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.opted_out_number_list._serialize_aws_json_1_0(
                 value["opted_out_numbers"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: DescribeOptedOutNumbersRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.opted_out_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.opted_out_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.opted_out_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

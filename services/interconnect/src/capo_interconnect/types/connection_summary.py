@@ -47,7 +47,7 @@ class ConnectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
         import capo_interconnect.types.attach_point
 
         out["attach_point"] = (
-            capo_interconnect.types.attach_point.deserialize_aws_json_1_0(
+            capo_interconnect.types.attach_point._deserialize_aws_json_1_0(
                 data["attachPoint"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_aws_json_1_0(
+        out["provider"] = capo_interconnect.types.provider._deserialize_aws_json_1_0(
             data["provider"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
         import capo_interconnect.types.connection_state
 
         out["state"] = (
-            capo_interconnect.types.connection_state.deserialize_aws_json_1_0(
+            capo_interconnect.types.connection_state._deserialize_aws_json_1_0(
                 data["state"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectionSummary:
+def _deserialize_cbor(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -140,7 +140,7 @@ def deserialize_cbor(data: dict) -> ConnectionSummary:
     if data.get("attachPoint") is not None:
         import capo_interconnect.types.attach_point
 
-        out["attach_point"] = capo_interconnect.types.attach_point.deserialize_cbor(
+        out["attach_point"] = capo_interconnect.types.attach_point._deserialize_cbor(
             data["attachPoint"]
         )
     else:
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> ConnectionSummary:
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_cbor(
+        out["provider"] = capo_interconnect.types.provider._deserialize_cbor(
             data["provider"]
         )
     else:
@@ -168,7 +168,7 @@ def deserialize_cbor(data: dict) -> ConnectionSummary:
     if data.get("state") is not None:
         import capo_interconnect.types.connection_state
 
-        out["state"] = capo_interconnect.types.connection_state.deserialize_cbor(
+        out["state"] = capo_interconnect.types.connection_state._deserialize_cbor(
             data["state"]
         )
     else:

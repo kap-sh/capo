@@ -10,5 +10,5 @@ DataIntegrationEventDatasetLoadStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataIntegrationEventDatasetLoadStatus:
+def _deserialize_json(data: str) -> DataIntegrationEventDatasetLoadStatus:
     return cast(DataIntegrationEventDatasetLoadStatus, data)

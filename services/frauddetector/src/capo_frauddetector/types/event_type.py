@@ -52,7 +52,7 @@ class EventType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventType:
+def _deserialize_aws_json_1_1(data: dict) -> EventType:
     out: EventType = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_frauddetector.types.list_of_strings
 
         out["event_variables"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["eventVariables"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_frauddetector.types.list_of_strings
 
         out["labels"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["labels"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_frauddetector.types.non_empty_list_of_strings
 
         out["entity_types"] = (
-            capo_frauddetector.types.non_empty_list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.non_empty_list_of_strings._deserialize_aws_json_1_1(
                 data["entityTypes"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_frauddetector.types.event_ingestion
 
         out["event_ingestion"] = (
-            capo_frauddetector.types.event_ingestion.deserialize_aws_json_1_1(
+            capo_frauddetector.types.event_ingestion._deserialize_aws_json_1_1(
                 data["eventIngestion"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_frauddetector.types.ingested_event_statistics
 
         out["ingested_event_statistics"] = (
-            capo_frauddetector.types.ingested_event_statistics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.ingested_event_statistics._deserialize_aws_json_1_1(
                 data["ingestedEventStatistics"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_frauddetector.types.event_orchestration
 
         out["event_orchestration"] = (
-            capo_frauddetector.types.event_orchestration.deserialize_aws_json_1_1(
+            capo_frauddetector.types.event_orchestration._deserialize_aws_json_1_1(
                 data["eventOrchestration"]
             )
         )

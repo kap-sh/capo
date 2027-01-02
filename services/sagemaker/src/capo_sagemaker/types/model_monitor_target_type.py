@@ -10,9 +10,9 @@ ModelMonitorTargetType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMonitorTargetType) -> str:
+def _serialize_aws_json_1_1(value: ModelMonitorTargetType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ModelMonitorTargetType:
+def _deserialize_aws_json_1_1(data: str) -> ModelMonitorTargetType:
     return cast(ModelMonitorTargetType, data)

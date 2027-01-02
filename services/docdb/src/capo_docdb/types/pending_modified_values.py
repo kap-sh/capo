@@ -49,7 +49,7 @@ class PendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingModifiedValues:
+def _deserialize_query(el: Element) -> PendingModifiedValues:
     out: PendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_db_instance_class = el.find("DBInstanceClass")
     if child_db_instance_class is not None:
@@ -97,7 +97,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_docdb.types.pending_cloudwatch_logs_exports
 
         out["pending_cloudwatch_logs_exports"] = (
-            capo_docdb.types.pending_cloudwatch_logs_exports.deserialize_query(
+            capo_docdb.types.pending_cloudwatch_logs_exports._deserialize_query(
                 child_pending_cloudwatch_logs_exports
             )
         )

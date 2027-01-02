@@ -14,14 +14,14 @@ class NamedEntityRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedEntityRef) -> dict:
+def _serialize_json(value: NamedEntityRef) -> dict:
     out: dict = {}
     if "named_entity_name" in value:
         out["NamedEntityName"] = value["named_entity_name"]
     return out
 
 
-def deserialize_json(data: dict) -> NamedEntityRef:
+def _deserialize_json(data: dict) -> NamedEntityRef:
     out: NamedEntityRef = {}  # type: ignore[typeddict-item]
     if data.get("NamedEntityName") is not None:
         out["named_entity_name"] = data["NamedEntityName"]

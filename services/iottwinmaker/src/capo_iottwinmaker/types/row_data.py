@@ -9,5 +9,5 @@ RowData: TypeAlias = list["capo_iottwinmaker.types.query_result_value.QueryResul
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RowData:
+def _deserialize_json(data: list) -> RowData:
     return [item for item in data if item is not None]

@@ -49,7 +49,7 @@ class CreateVpcRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVpcRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -81,13 +81,13 @@ def serialize_ec2_query(
     if "vpc_encryption_control" in value:
         import capo_ec2.types.vpc_encryption_control_configuration
 
-        capo_ec2.types.vpc_encryption_control_configuration.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_configuration._serialize_ec2_query(
             value["vpc_encryption_control"], pairs, f"{key_prefix}VpcEncryptionControl"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "dry_run" in value:
@@ -95,7 +95,7 @@ def serialize_ec2_query(
     if "instance_tenancy" in value:
         import capo_ec2.types.tenancy
 
-        capo_ec2.types.tenancy.serialize_ec2_query(
+        capo_ec2.types.tenancy._serialize_ec2_query(
             value["instance_tenancy"], pairs, f"{key_prefix}InstanceTenancy"
         )
     if "amazon_provided_ipv6_cidr_block" in value:

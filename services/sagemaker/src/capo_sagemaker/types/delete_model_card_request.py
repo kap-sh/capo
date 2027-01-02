@@ -14,7 +14,7 @@ class DeleteModelCardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelCardRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteModelCardRequest) -> dict:
     out: dict = {}
     if "model_card_name" in value:
         out["ModelCardName"] = value["model_card_name"]

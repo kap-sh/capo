@@ -17,12 +17,12 @@ class ListPolicyGrantsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPolicyGrantsOutput:
+def _deserialize_json(data: dict) -> ListPolicyGrantsOutput:
     out: ListPolicyGrantsOutput = {}  # type: ignore[typeddict-item]
     if data.get("grantList") is not None:
         import capo_datazone.types.policy_grant_list
 
-        out["grant_list"] = capo_datazone.types.policy_grant_list.deserialize_json(
+        out["grant_list"] = capo_datazone.types.policy_grant_list._deserialize_json(
             data["grantList"]
         )
     else:

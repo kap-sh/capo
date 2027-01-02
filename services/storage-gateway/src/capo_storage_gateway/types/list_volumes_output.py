@@ -19,7 +19,7 @@ class ListVolumesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVolumesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListVolumesOutput:
     out: ListVolumesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListVolumesOutput:
         import capo_storage_gateway.types.volume_infos
 
         out["volume_infos"] = (
-            capo_storage_gateway.types.volume_infos.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.volume_infos._deserialize_aws_json_1_1(
                 data["VolumeInfos"]
             )
         )

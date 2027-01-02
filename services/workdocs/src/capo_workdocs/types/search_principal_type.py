@@ -19,13 +19,13 @@ class SearchPrincipalType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPrincipalType) -> dict:
+def _serialize_json(value: SearchPrincipalType) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "roles" in value:
         import capo_workdocs.types.search_principal_role_list
 
-        out["Roles"] = capo_workdocs.types.search_principal_role_list.serialize_json(
+        out["Roles"] = capo_workdocs.types.search_principal_role_list._serialize_json(
             value["roles"]
         )
     return out

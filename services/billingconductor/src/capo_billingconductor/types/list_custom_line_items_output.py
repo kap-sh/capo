@@ -19,13 +19,13 @@ class ListCustomLineItemsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomLineItemsOutput:
+def _deserialize_json(data: dict) -> ListCustomLineItemsOutput:
     out: ListCustomLineItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CustomLineItems") is not None:
         import capo_billingconductor.types.custom_line_item_list
 
         out["custom_line_items"] = (
-            capo_billingconductor.types.custom_line_item_list.deserialize_json(
+            capo_billingconductor.types.custom_line_item_list._deserialize_json(
                 data["CustomLineItems"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListCustomLineItemsOutput:
     return out
 
 
-def redact_sensitive(value: ListCustomLineItemsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListCustomLineItemsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_line_items" in value:
         import capo_billingconductor.types.custom_line_item_list
 
         out["custom_line_items"] = (
-            capo_billingconductor.types.custom_line_item_list.redact_sensitive(
+            capo_billingconductor.types.custom_line_item_list._redact_sensitive(
                 value["custom_line_items"]
             )
         )

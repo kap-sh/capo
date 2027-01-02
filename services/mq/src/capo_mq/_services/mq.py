@@ -185,7 +185,7 @@ class mqClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[mqClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -318,7 +318,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBroker")
         )
         input_: capo_mq.types.create_broker_request.CreateBrokerRequest = {}
@@ -421,7 +421,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguration")
         )
         input_: capo_mq.types.create_configuration_request.CreateConfigurationRequest = {}
@@ -475,7 +475,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_mq.types.create_tags_request.CreateTagsRequest = {
@@ -532,7 +532,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_mq.types.create_user_request.CreateUserRequest = {
@@ -587,7 +587,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBroker")
         )
         input_: capo_mq.types.delete_broker_request.DeleteBrokerRequest = {
@@ -636,7 +636,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguration")
         )
         input_: capo_mq.types.delete_configuration_request.DeleteConfigurationRequest = {
@@ -682,7 +682,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_mq.types.delete_tags_request.DeleteTagsRequest = {
@@ -730,7 +730,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_mq.types.delete_user_request.DeleteUserRequest = {
@@ -779,7 +779,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBroker")
         )
         input_: capo_mq.types.describe_broker_request.DescribeBrokerRequest = {
@@ -830,7 +830,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBrokerEngineTypes")
         )
         input_: capo_mq.types.describe_broker_engine_types_request.DescribeBrokerEngineTypesRequest = {}
@@ -889,7 +889,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBrokerInstanceOptions")
         )
         input_: capo_mq.types.describe_broker_instance_options_request.DescribeBrokerInstanceOptionsRequest = {}
@@ -945,7 +945,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfiguration")
         )
         input_: capo_mq.types.describe_configuration_request.DescribeConfigurationRequest = {
@@ -995,7 +995,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationRevision")
         )
         input_: capo_mq.types.describe_configuration_revision_request.DescribeConfigurationRevisionRequest = {
@@ -1048,7 +1048,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSharedResources")
         )
         input_: capo_mq.types.describe_shared_resources_request.DescribeSharedResourcesRequest = {
@@ -1124,7 +1124,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUser")
         )
         input_: capo_mq.types.describe_user_request.DescribeUserRequest = {
@@ -1172,7 +1172,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBrokers")
         )
         input_: capo_mq.types.list_brokers_request.ListBrokersRequest = {}
@@ -1248,7 +1248,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationRevisions")
         )
         input_: capo_mq.types.list_configuration_revisions_request.ListConfigurationRevisionsRequest = {
@@ -1301,7 +1301,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_mq.types.list_configurations_request.ListConfigurationsRequest = {}
@@ -1347,7 +1347,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_mq.types.list_tags_request.ListTagsRequest = {
@@ -1395,7 +1395,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_mq.types.list_users_request.ListUsersRequest = {
@@ -1445,7 +1445,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Promote")
         )
         input_: capo_mq.types.promote_request.PromoteRequest = {"broker_id": broker_id}
@@ -1491,7 +1491,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootBroker")
         )
         input_: capo_mq.types.reboot_broker_request.RebootBrokerRequest = {
@@ -1578,7 +1578,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBroker")
         )
         input_: capo_mq.types.update_broker_request.UpdateBrokerRequest = {
@@ -1655,7 +1655,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguration")
         )
         input_: capo_mq.types.update_configuration_request.UpdateConfigurationRequest = {
@@ -1714,7 +1714,7 @@ class mqClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_mq.types.update_user_request.UpdateUserRequest = {

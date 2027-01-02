@@ -22,7 +22,7 @@ class DeleteConfigurationBundleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConfigurationBundleResponse:
+def _deserialize_json(data: dict) -> DeleteConfigurationBundleResponse:
     out: DeleteConfigurationBundleResponse = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DeleteConfigurationBundleResponse:
         import capo_bedrock_agentcore_control.types.configuration_bundle_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.configuration_bundle_status._deserialize_json(
                 data["status"]
             )
         )

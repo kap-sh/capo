@@ -55,38 +55,38 @@ class ProjectEnvironment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectEnvironment) -> dict:
+def _serialize_aws_json_1_1(value: ProjectEnvironment) -> dict:
     out: dict = {}
     import capo_codebuild.types.environment_type
 
-    out["type"] = capo_codebuild.types.environment_type.serialize_aws_json_1_1(
+    out["type"] = capo_codebuild.types.environment_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["image"] = value["image"]
     import capo_codebuild.types.compute_type
 
-    out["computeType"] = capo_codebuild.types.compute_type.serialize_aws_json_1_1(
+    out["computeType"] = capo_codebuild.types.compute_type._serialize_aws_json_1_1(
         value["compute_type"]
     )
     if "compute_configuration" in value:
         import capo_codebuild.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_codebuild.types.compute_configuration.serialize_aws_json_1_1(
+            capo_codebuild.types.compute_configuration._serialize_aws_json_1_1(
                 value["compute_configuration"]
             )
         )
     if "fleet" in value:
         import capo_codebuild.types.project_fleet
 
-        out["fleet"] = capo_codebuild.types.project_fleet.serialize_aws_json_1_1(
+        out["fleet"] = capo_codebuild.types.project_fleet._serialize_aws_json_1_1(
             value["fleet"]
         )
     if "environment_variables" in value:
         import capo_codebuild.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_codebuild.types.environment_variables.serialize_aws_json_1_1(
+            capo_codebuild.types.environment_variables._serialize_aws_json_1_1(
                 value["environment_variables"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: ProjectEnvironment) -> dict:
         import capo_codebuild.types.registry_credential
 
         out["registryCredential"] = (
-            capo_codebuild.types.registry_credential.serialize_aws_json_1_1(
+            capo_codebuild.types.registry_credential._serialize_aws_json_1_1(
                 value["registry_credential"]
             )
         )
@@ -106,31 +106,33 @@ def serialize_aws_json_1_1(value: ProjectEnvironment) -> dict:
         import capo_codebuild.types.image_pull_credentials_type
 
         out["imagePullCredentialsType"] = (
-            capo_codebuild.types.image_pull_credentials_type.serialize_aws_json_1_1(
+            capo_codebuild.types.image_pull_credentials_type._serialize_aws_json_1_1(
                 value["image_pull_credentials_type"]
             )
         )
     if "docker_server" in value:
         import capo_codebuild.types.docker_server
 
-        out["dockerServer"] = capo_codebuild.types.docker_server.serialize_aws_json_1_1(
-            value["docker_server"]
+        out["dockerServer"] = (
+            capo_codebuild.types.docker_server._serialize_aws_json_1_1(
+                value["docker_server"]
+            )
         )
     if "host_kernel" in value:
         import capo_codebuild.types.host_kernel
 
-        out["hostKernel"] = capo_codebuild.types.host_kernel.serialize_aws_json_1_1(
+        out["hostKernel"] = capo_codebuild.types.host_kernel._serialize_aws_json_1_1(
             value["host_kernel"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
     out: ProjectEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.environment_type
 
-        out["type"] = capo_codebuild.types.environment_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.environment_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -147,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.compute_type
 
         out["compute_type"] = (
-            capo_codebuild.types.compute_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.compute_type._deserialize_aws_json_1_1(
                 data["computeType"]
             )
         )
@@ -161,21 +163,21 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_codebuild.types.compute_configuration.deserialize_aws_json_1_1(
+            capo_codebuild.types.compute_configuration._deserialize_aws_json_1_1(
                 data["computeConfiguration"]
             )
         )
     if data.get("fleet") is not None:
         import capo_codebuild.types.project_fleet
 
-        out["fleet"] = capo_codebuild.types.project_fleet.deserialize_aws_json_1_1(
+        out["fleet"] = capo_codebuild.types.project_fleet._deserialize_aws_json_1_1(
             data["fleet"]
         )
     if data.get("environmentVariables") is not None:
         import capo_codebuild.types.environment_variables
 
         out["environment_variables"] = (
-            capo_codebuild.types.environment_variables.deserialize_aws_json_1_1(
+            capo_codebuild.types.environment_variables._deserialize_aws_json_1_1(
                 data["environmentVariables"]
             )
         )
@@ -187,7 +189,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.registry_credential
 
         out["registry_credential"] = (
-            capo_codebuild.types.registry_credential.deserialize_aws_json_1_1(
+            capo_codebuild.types.registry_credential._deserialize_aws_json_1_1(
                 data["registryCredential"]
             )
         )
@@ -195,7 +197,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.image_pull_credentials_type
 
         out["image_pull_credentials_type"] = (
-            capo_codebuild.types.image_pull_credentials_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.image_pull_credentials_type._deserialize_aws_json_1_1(
                 data["imagePullCredentialsType"]
             )
         )
@@ -203,48 +205,50 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.docker_server
 
         out["docker_server"] = (
-            capo_codebuild.types.docker_server.deserialize_aws_json_1_1(
+            capo_codebuild.types.docker_server._deserialize_aws_json_1_1(
                 data["dockerServer"]
             )
         )
     if data.get("hostKernel") is not None:
         import capo_codebuild.types.host_kernel
 
-        out["host_kernel"] = capo_codebuild.types.host_kernel.deserialize_aws_json_1_1(
+        out["host_kernel"] = capo_codebuild.types.host_kernel._deserialize_aws_json_1_1(
             data["hostKernel"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectEnvironment) -> dict:
+def _serialize_cbor(value: ProjectEnvironment) -> dict:
     out: dict = {}
     import capo_codebuild.types.environment_type
 
-    out["type"] = capo_codebuild.types.environment_type.serialize_cbor(value["type"])
+    out["type"] = capo_codebuild.types.environment_type._serialize_cbor(value["type"])
     out["image"] = value["image"]
     import capo_codebuild.types.compute_type
 
-    out["computeType"] = capo_codebuild.types.compute_type.serialize_cbor(
+    out["computeType"] = capo_codebuild.types.compute_type._serialize_cbor(
         value["compute_type"]
     )
     if "compute_configuration" in value:
         import capo_codebuild.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_codebuild.types.compute_configuration.serialize_cbor(
+            capo_codebuild.types.compute_configuration._serialize_cbor(
                 value["compute_configuration"]
             )
         )
     if "fleet" in value:
         import capo_codebuild.types.project_fleet
 
-        out["fleet"] = capo_codebuild.types.project_fleet.serialize_cbor(value["fleet"])
+        out["fleet"] = capo_codebuild.types.project_fleet._serialize_cbor(
+            value["fleet"]
+        )
     if "environment_variables" in value:
         import capo_codebuild.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_codebuild.types.environment_variables.serialize_cbor(
+            capo_codebuild.types.environment_variables._serialize_cbor(
                 value["environment_variables"]
             )
         )
@@ -256,7 +260,7 @@ def serialize_cbor(value: ProjectEnvironment) -> dict:
         import capo_codebuild.types.registry_credential
 
         out["registryCredential"] = (
-            capo_codebuild.types.registry_credential.serialize_cbor(
+            capo_codebuild.types.registry_credential._serialize_cbor(
                 value["registry_credential"]
             )
         )
@@ -264,31 +268,31 @@ def serialize_cbor(value: ProjectEnvironment) -> dict:
         import capo_codebuild.types.image_pull_credentials_type
 
         out["imagePullCredentialsType"] = (
-            capo_codebuild.types.image_pull_credentials_type.serialize_cbor(
+            capo_codebuild.types.image_pull_credentials_type._serialize_cbor(
                 value["image_pull_credentials_type"]
             )
         )
     if "docker_server" in value:
         import capo_codebuild.types.docker_server
 
-        out["dockerServer"] = capo_codebuild.types.docker_server.serialize_cbor(
+        out["dockerServer"] = capo_codebuild.types.docker_server._serialize_cbor(
             value["docker_server"]
         )
     if "host_kernel" in value:
         import capo_codebuild.types.host_kernel
 
-        out["hostKernel"] = capo_codebuild.types.host_kernel.serialize_cbor(
+        out["hostKernel"] = capo_codebuild.types.host_kernel._serialize_cbor(
             value["host_kernel"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectEnvironment:
+def _deserialize_cbor(data: dict) -> ProjectEnvironment:
     out: ProjectEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.environment_type
 
-        out["type"] = capo_codebuild.types.environment_type.deserialize_cbor(
+        out["type"] = capo_codebuild.types.environment_type._deserialize_cbor(
             data["type"]
         )
     else:
@@ -304,7 +308,7 @@ def deserialize_cbor(data: dict) -> ProjectEnvironment:
     if data.get("computeType") is not None:
         import capo_codebuild.types.compute_type
 
-        out["compute_type"] = capo_codebuild.types.compute_type.deserialize_cbor(
+        out["compute_type"] = capo_codebuild.types.compute_type._deserialize_cbor(
             data["computeType"]
         )
     else:
@@ -317,21 +321,21 @@ def deserialize_cbor(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_codebuild.types.compute_configuration.deserialize_cbor(
+            capo_codebuild.types.compute_configuration._deserialize_cbor(
                 data["computeConfiguration"]
             )
         )
     if data.get("fleet") is not None:
         import capo_codebuild.types.project_fleet
 
-        out["fleet"] = capo_codebuild.types.project_fleet.deserialize_cbor(
+        out["fleet"] = capo_codebuild.types.project_fleet._deserialize_cbor(
             data["fleet"]
         )
     if data.get("environmentVariables") is not None:
         import capo_codebuild.types.environment_variables
 
         out["environment_variables"] = (
-            capo_codebuild.types.environment_variables.deserialize_cbor(
+            capo_codebuild.types.environment_variables._deserialize_cbor(
                 data["environmentVariables"]
             )
         )
@@ -343,7 +347,7 @@ def deserialize_cbor(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.registry_credential
 
         out["registry_credential"] = (
-            capo_codebuild.types.registry_credential.deserialize_cbor(
+            capo_codebuild.types.registry_credential._deserialize_cbor(
                 data["registryCredential"]
             )
         )
@@ -351,20 +355,20 @@ def deserialize_cbor(data: dict) -> ProjectEnvironment:
         import capo_codebuild.types.image_pull_credentials_type
 
         out["image_pull_credentials_type"] = (
-            capo_codebuild.types.image_pull_credentials_type.deserialize_cbor(
+            capo_codebuild.types.image_pull_credentials_type._deserialize_cbor(
                 data["imagePullCredentialsType"]
             )
         )
     if data.get("dockerServer") is not None:
         import capo_codebuild.types.docker_server
 
-        out["docker_server"] = capo_codebuild.types.docker_server.deserialize_cbor(
+        out["docker_server"] = capo_codebuild.types.docker_server._deserialize_cbor(
             data["dockerServer"]
         )
     if data.get("hostKernel") is not None:
         import capo_codebuild.types.host_kernel
 
-        out["host_kernel"] = capo_codebuild.types.host_kernel.deserialize_cbor(
+        out["host_kernel"] = capo_codebuild.types.host_kernel._deserialize_cbor(
             data["hostKernel"]
         )
     return out

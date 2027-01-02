@@ -66,7 +66,7 @@ class DescribeComputeQuotaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
     out: DescribeComputeQuotaResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComputeQuotaArn") is not None:
         out["compute_quota_arn"] = data["ComputeQuotaArn"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
         import capo_sagemaker.types.scheduler_resource_status
 
         out["status"] = (
-            capo_sagemaker.types.scheduler_resource_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scheduler_resource_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
         import capo_sagemaker.types.compute_quota_config
 
         out["compute_quota_config"] = (
-            capo_sagemaker.types.compute_quota_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_config._deserialize_aws_json_1_1(
                 data["ComputeQuotaConfig"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
         import capo_sagemaker.types.compute_quota_target
 
         out["compute_quota_target"] = (
-            capo_sagemaker.types.compute_quota_target.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_target._deserialize_aws_json_1_1(
                 data["ComputeQuotaTarget"]
             )
         )
@@ -110,27 +110,27 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
         import capo_sagemaker.types.activation_state
 
         out["activation_state"] = (
-            capo_sagemaker.types.activation_state.deserialize_aws_json_1_1(
+            capo_sagemaker.types.activation_state._deserialize_aws_json_1_1(
                 data["ActivationState"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeComputeQuotaResponse:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )

@@ -27,7 +27,7 @@ class ModifyDBCapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBCapacityReservationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,12 +48,12 @@ def serialize_query(
     if "end_date_type" in value:
         import capo_rds.types.end_date_type
 
-        capo_rds.types.end_date_type.serialize_query(
+        capo_rds.types.end_date_type._serialize_query(
             value["end_date_type"], pairs, f"{key_prefix}EndDateType"
         )
     if "end_date" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )

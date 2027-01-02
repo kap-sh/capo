@@ -21,14 +21,14 @@ class DescribeListenerCertificatesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeListenerCertificatesOutput:
+def _deserialize_query(el: Element) -> DescribeListenerCertificatesOutput:
     out: DescribeListenerCertificatesOutput = {}  # type: ignore[typeddict-item]
     child_certificates = el.find("Certificates")
     if child_certificates is not None:
         import capo_elastic_load_balancing_v2.types.certificate_list
 
         out["certificates"] = (
-            capo_elastic_load_balancing_v2.types.certificate_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.certificate_list._deserialize_query(
                 child_certificates
             )
         )

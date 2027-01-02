@@ -18,7 +18,7 @@ class GetResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetResourcePolicyResult:
+def _deserialize_xml(el: Element) -> GetResourcePolicyResult:
     out: GetResourcePolicyResult = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
     if child_resource_arn is not None:

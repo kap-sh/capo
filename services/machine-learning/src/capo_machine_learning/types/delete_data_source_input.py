@@ -14,7 +14,7 @@ class DeleteDataSourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataSourceInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataSourceInput) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     return out

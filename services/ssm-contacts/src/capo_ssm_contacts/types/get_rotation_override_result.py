@@ -29,7 +29,7 @@ class GetRotationOverrideResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRotationOverrideResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRotationOverrideResult:
     out: GetRotationOverrideResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationOverrideId") is not None:
         out["rotation_override_id"] = data["RotationOverrideId"]
@@ -39,26 +39,28 @@ def deserialize_aws_json_1_1(data: dict) -> GetRotationOverrideResult:
         import capo_ssm_contacts.types.ssm_contacts_arn_list
 
         out["new_contact_ids"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.ssm_contacts_arn_list._deserialize_aws_json_1_1(
                 data["NewContactIds"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["end_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("CreateTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["create_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["CreateTime"]
+        out["create_time"] = (
+            capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
+                data["CreateTime"]
+            )
         )
     return out

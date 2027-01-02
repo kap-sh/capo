@@ -41,18 +41,18 @@ class CreateMLInputChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMLInputChannelRequest) -> dict:
+def _serialize_json(value: CreateMLInputChannelRequest) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
 
     out["configuredModelAlgorithmAssociations"] = (
-        capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.serialize_json(
+        capo_cleanroomsml.types.configured_model_algorithm_association_arn_list._serialize_json(
             value["configured_model_algorithm_associations"]
         )
     )
     import capo_cleanroomsml.types.input_channel
 
-    out["inputChannel"] = capo_cleanroomsml.types.input_channel.serialize_json(
+    out["inputChannel"] = capo_cleanroomsml.types.input_channel._serialize_json(
         value["input_channel"]
     )
     out["name"] = value["name"]
@@ -64,24 +64,24 @@ def serialize_json(value: CreateMLInputChannelRequest) -> dict:
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "payer_configuration" in value:
         import capo_cleanroomsml.types.payer_configuration
 
         out["payerConfiguration"] = (
-            capo_cleanroomsml.types.payer_configuration.serialize_json(
+            capo_cleanroomsml.types.payer_configuration._serialize_json(
                 value["payer_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateMLInputChannelRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMLInputChannelRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_channel" in value:
         import capo_cleanroomsml.types.input_channel
 
-        out["input_channel"] = capo_cleanroomsml.types.input_channel.redact_sensitive(
+        out["input_channel"] = capo_cleanroomsml.types.input_channel._redact_sensitive(
             value["input_channel"]
         )
     return out

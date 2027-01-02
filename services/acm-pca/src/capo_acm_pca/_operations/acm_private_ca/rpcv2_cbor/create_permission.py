@@ -33,31 +33,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidArnException":
-            raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException.from_cbor(
+            raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_acm_pca.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_acm_pca.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "InvalidStateException":
-            raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException.from_cbor(
+            raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "PermissionAlreadyExistsException":
-            raise capo_acm_pca.errors.permission_already_exists_exception.PermissionAlreadyExistsException.from_cbor(
+            raise capo_acm_pca.errors.permission_already_exists_exception.PermissionAlreadyExistsException._from_cbor(
                 data, message, response=response
             )
         case "RequestFailedException":
-            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException.from_cbor(
+            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_acm_pca.types.create_permission_request.serialize_cbor(input_)
+        capo_acm_pca.types.create_permission_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

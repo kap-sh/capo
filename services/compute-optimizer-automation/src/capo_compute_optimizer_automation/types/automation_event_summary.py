@@ -28,7 +28,7 @@ class AutomationEventSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
     out: AutomationEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
         import capo_compute_optimizer_automation.types.summary_dimensions
 
         out["dimensions"] = (
-            capo_compute_optimizer_automation.types.summary_dimensions.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.summary_dimensions._deserialize_aws_json_1_0(
                 data["dimensions"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
         import capo_compute_optimizer_automation.types.time_period
 
         out["time_period"] = (
-            capo_compute_optimizer_automation.types.time_period.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.time_period._deserialize_aws_json_1_0(
                 data["timePeriod"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
         import capo_compute_optimizer_automation.types.summary_totals
 
         out["total"] = (
-            capo_compute_optimizer_automation.types.summary_totals.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.summary_totals._deserialize_aws_json_1_0(
                 data["total"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutomationEventSummary:
+def _deserialize_cbor(data: dict) -> AutomationEventSummary:
     out: AutomationEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> AutomationEventSummary:
         import capo_compute_optimizer_automation.types.summary_dimensions
 
         out["dimensions"] = (
-            capo_compute_optimizer_automation.types.summary_dimensions.deserialize_cbor(
+            capo_compute_optimizer_automation.types.summary_dimensions._deserialize_cbor(
                 data["dimensions"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> AutomationEventSummary:
         import capo_compute_optimizer_automation.types.time_period
 
         out["time_period"] = (
-            capo_compute_optimizer_automation.types.time_period.deserialize_cbor(
+            capo_compute_optimizer_automation.types.time_period._deserialize_cbor(
                 data["timePeriod"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> AutomationEventSummary:
         import capo_compute_optimizer_automation.types.summary_totals
 
         out["total"] = (
-            capo_compute_optimizer_automation.types.summary_totals.deserialize_cbor(
+            capo_compute_optimizer_automation.types.summary_totals._deserialize_cbor(
                 data["total"]
             )
         )

@@ -14,12 +14,12 @@ class GetContentSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContentSummaryResponse:
+def _deserialize_json(data: dict) -> GetContentSummaryResponse:
     out: GetContentSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentSummary") is not None:
         import capo_qconnect.types.content_summary
 
-        out["content_summary"] = capo_qconnect.types.content_summary.deserialize_json(
+        out["content_summary"] = capo_qconnect.types.content_summary._deserialize_json(
             data["contentSummary"]
         )
     return out

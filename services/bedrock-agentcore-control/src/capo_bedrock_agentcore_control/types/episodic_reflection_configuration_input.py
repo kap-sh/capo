@@ -25,13 +25,13 @@ class EpisodicReflectionConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EpisodicReflectionConfigurationInput) -> dict:
+def _serialize_json(value: EpisodicReflectionConfigurationInput) -> dict:
     out: dict = {}
     if "namespaces" in value:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.serialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._serialize_json(
                 value["namespaces"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: EpisodicReflectionConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.namespaces_list
 
         out["namespaceTemplates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.serialize_json(
+            capo_bedrock_agentcore_control.types.namespaces_list._serialize_json(
                 value["namespace_templates"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: EpisodicReflectionConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memoryRecordSchema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.serialize_json(
+            capo_bedrock_agentcore_control.types.memory_record_schema._serialize_json(
                 value["memory_record_schema"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EpisodicReflectionConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: EpisodicReflectionConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_record_schema" in value:
         import capo_bedrock_agentcore_control.types.memory_record_schema
 
         out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.redact_sensitive(
+            capo_bedrock_agentcore_control.types.memory_record_schema._redact_sensitive(
                 value["memory_record_schema"]
             )
         )

@@ -14,7 +14,7 @@ class DeleteGraphRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGraphRequest) -> dict:
+def _serialize_json(value: DeleteGraphRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     return out

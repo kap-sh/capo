@@ -21,14 +21,14 @@ class TableRestoreStatusMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TableRestoreStatusMessage:
+def _deserialize_query(el: Element) -> TableRestoreStatusMessage:
     out: TableRestoreStatusMessage = {}  # type: ignore[typeddict-item]
     child_table_restore_status_details = el.find("TableRestoreStatusDetails")
     if child_table_restore_status_details is not None:
         import capo_redshift.types.table_restore_status_list
 
         out["table_restore_status_details"] = (
-            capo_redshift.types.table_restore_status_list.deserialize_query(
+            capo_redshift.types.table_restore_status_list._deserialize_query(
                 child_table_restore_status_details
             )
         )

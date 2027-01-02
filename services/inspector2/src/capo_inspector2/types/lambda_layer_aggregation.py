@@ -28,24 +28,24 @@ class LambdaLayerAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaLayerAggregation) -> dict:
+def _serialize_json(value: LambdaLayerAggregation) -> dict:
     out: dict = {}
     if "function_names" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["functionNames"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["functionNames"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["function_names"]
         )
     if "resource_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_ids"]
         )
     if "layer_arns" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["layerArns"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["layerArns"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["layer_arns"]
         )
     if "sort_order" in value:

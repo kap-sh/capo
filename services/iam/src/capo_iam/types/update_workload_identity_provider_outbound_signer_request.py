@@ -22,7 +22,7 @@ class UpdateWorkloadIdentityProviderOutboundSignerRequest(TypedDict, closed=True
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateWorkloadIdentityProviderOutboundSignerRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -36,7 +36,7 @@ def serialize_query(
     )
     import capo_iam.types.workload_identity_outbound_signer_configuration
 
-    capo_iam.types.workload_identity_outbound_signer_configuration.serialize_query(
+    capo_iam.types.workload_identity_outbound_signer_configuration._serialize_query(
         value["outbound_signer"], pairs, f"{key_prefix}OutboundSigner"
     )
     if "signing_delay_in_hours" in value:

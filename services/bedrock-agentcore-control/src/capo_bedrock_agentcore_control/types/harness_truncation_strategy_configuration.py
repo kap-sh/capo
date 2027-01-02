@@ -31,7 +31,7 @@ HarnessTruncationStrategyConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTruncationStrategyConfiguration) -> dict:
+def _serialize_json(value: HarnessTruncationStrategyConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessTruncationStrategyConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: HarnessTruncationStrategyConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_sliding_window_configuration
 
         return {
-            "slidingWindow": capo_bedrock_agentcore_control.types.harness_sliding_window_configuration.serialize_json(
+            "slidingWindow": capo_bedrock_agentcore_control.types.harness_sliding_window_configuration._serialize_json(
                 value["slidingWindow"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: HarnessTruncationStrategyConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_summarization_configuration
 
         return {
-            "summarization": capo_bedrock_agentcore_control.types.harness_summarization_configuration.serialize_json(
+            "summarization": capo_bedrock_agentcore_control.types.harness_summarization_configuration._serialize_json(
                 value["summarization"]
             )
         }
@@ -58,12 +58,12 @@ def serialize_json(value: HarnessTruncationStrategyConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> HarnessTruncationStrategyConfiguration:
+def _deserialize_json(data: dict) -> HarnessTruncationStrategyConfiguration:
     if data.get("slidingWindow") is not None:
         import capo_bedrock_agentcore_control.types.harness_sliding_window_configuration
 
         return {
-            "slidingWindow": capo_bedrock_agentcore_control.types.harness_sliding_window_configuration.deserialize_json(
+            "slidingWindow": capo_bedrock_agentcore_control.types.harness_sliding_window_configuration._deserialize_json(
                 data["slidingWindow"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> HarnessTruncationStrategyConfiguration:
         import capo_bedrock_agentcore_control.types.harness_summarization_configuration
 
         return {
-            "summarization": capo_bedrock_agentcore_control.types.harness_summarization_configuration.deserialize_json(
+            "summarization": capo_bedrock_agentcore_control.types.harness_summarization_configuration._deserialize_json(
                 data["summarization"]
             )
         }

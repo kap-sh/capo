@@ -20,7 +20,7 @@ class BitbucketDataCenterIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BitbucketDataCenterIntegrationInput) -> dict:
+def _serialize_json(value: BitbucketDataCenterIntegrationInput) -> dict:
     out: dict = {}
     out["targetUrl"] = value["target_url"]
     out["code"] = value["code"]

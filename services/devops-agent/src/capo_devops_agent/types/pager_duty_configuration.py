@@ -17,24 +17,24 @@ class PagerDutyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PagerDutyConfiguration) -> dict:
+def _serialize_json(value: PagerDutyConfiguration) -> dict:
     out: dict = {}
     import capo_devops_agent.types.pager_duty_services_list
 
-    out["services"] = capo_devops_agent.types.pager_duty_services_list.serialize_json(
+    out["services"] = capo_devops_agent.types.pager_duty_services_list._serialize_json(
         value["services"]
     )
     out["customerEmail"] = value["customer_email"]
     return out
 
 
-def deserialize_json(data: dict) -> PagerDutyConfiguration:
+def _deserialize_json(data: dict) -> PagerDutyConfiguration:
     out: PagerDutyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("services") is not None:
         import capo_devops_agent.types.pager_duty_services_list
 
         out["services"] = (
-            capo_devops_agent.types.pager_duty_services_list.deserialize_json(
+            capo_devops_agent.types.pager_duty_services_list._deserialize_json(
                 data["services"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PagerDutyConfiguration:
     return out
 
 
-def redact_sensitive(value: PagerDutyConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PagerDutyConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_email" in value:
         out["customer_email"] = "*** Sensitive Data Redacted ***"

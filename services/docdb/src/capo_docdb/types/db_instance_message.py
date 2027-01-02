@@ -19,7 +19,7 @@ class DBInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceMessage:
+def _deserialize_query(el: Element) -> DBInstanceMessage:
     out: DBInstanceMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> DBInstanceMessage:
     if child_db_instances is not None:
         import capo_docdb.types.db_instance_list
 
-        out["db_instances"] = capo_docdb.types.db_instance_list.deserialize_query(
+        out["db_instances"] = capo_docdb.types.db_instance_list._deserialize_query(
             child_db_instances
         )
     return out

@@ -18,7 +18,7 @@ class CapacityReservationTargetResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationTargetResponse:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationTargetResponse:
     out: CapacityReservationTargetResponse = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:

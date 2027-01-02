@@ -20,13 +20,13 @@ class ListDestinationEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDestinationEndpointsRequest) -> dict:
+def _serialize_json(value: ListDestinationEndpointsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_mediaconnect.types.destination_endpoint_filter_list
 
         out["filters"] = (
-            capo_mediaconnect.types.destination_endpoint_filter_list.serialize_json(
+            capo_mediaconnect.types.destination_endpoint_filter_list._serialize_json(
                 value["filters"]
             )
         )

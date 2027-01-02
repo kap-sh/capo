@@ -19,7 +19,7 @@ class PipeSourceSqsQueueParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeSourceSqsQueueParameters) -> dict:
+def _serialize_json(value: PipeSourceSqsQueueParameters) -> dict:
     out: dict = {}
     if "batch_size" in value:
         out["BatchSize"] = value["batch_size"]
@@ -30,7 +30,7 @@ def serialize_json(value: PipeSourceSqsQueueParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipeSourceSqsQueueParameters:
+def _deserialize_json(data: dict) -> PipeSourceSqsQueueParameters:
     out: PipeSourceSqsQueueParameters = {}  # type: ignore[typeddict-item]
     if data.get("BatchSize") is not None:
         out["batch_size"] = data["BatchSize"]

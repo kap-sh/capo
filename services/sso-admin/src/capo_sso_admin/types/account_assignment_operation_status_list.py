@@ -11,7 +11,7 @@ AccountAssignmentOperationStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccountAssignmentOperationStatusList:
+def _deserialize_aws_json_1_1(data: list) -> AccountAssignmentOperationStatusList:
     import capo_sso_admin.types.account_assignment_operation_status_metadata
 
     out: AccountAssignmentOperationStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AccountAssignmentOperationStatusList
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.account_assignment_operation_status_metadata.deserialize_aws_json_1_1(
+            capo_sso_admin.types.account_assignment_operation_status_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

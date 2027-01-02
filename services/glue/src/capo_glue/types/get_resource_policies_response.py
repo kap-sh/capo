@@ -19,13 +19,13 @@ class GetResourcePoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponse:
     out: GetResourcePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("GetResourcePoliciesResponseList") is not None:
         import capo_glue.types.get_resource_policies_response_list
 
         out["get_resource_policies_response_list"] = (
-            capo_glue.types.get_resource_policies_response_list.deserialize_aws_json_1_1(
+            capo_glue.types.get_resource_policies_response_list._deserialize_aws_json_1_1(
                 data["GetResourcePoliciesResponseList"]
             )
         )

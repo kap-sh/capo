@@ -8,11 +8,11 @@ class LoggingDisabled(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingDisabled) -> dict:
+def _serialize_json(value: LoggingDisabled) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> LoggingDisabled:
+def _deserialize_json(data: dict) -> LoggingDisabled:
     out: LoggingDisabled = {}  # type: ignore[typeddict-item]
     return out

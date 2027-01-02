@@ -29,13 +29,13 @@ class AllowedPrincipal(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AllowedPrincipal:
+def _deserialize_ec2_query(el: Element) -> AllowedPrincipal:
     out: AllowedPrincipal = {}  # type: ignore[typeddict-item]
     child_principal_type = el.find("principalType")
     if child_principal_type is not None:
         import capo_ec2.types.principal_type
 
-        out["principal_type"] = capo_ec2.types.principal_type.deserialize_ec2_query(
+        out["principal_type"] = capo_ec2.types.principal_type._deserialize_ec2_query(
             child_principal_type
         )
     child_principal = el.find("principal")
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> AllowedPrincipal:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_service_id = el.find("serviceId")
     if child_service_id is not None:
         out["service_id"] = str(child_service_id.text or "")
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> AllowedPrincipal:
     if child_permission_type is not None:
         import capo_ec2.types.permission_type
 
-        out["permission_type"] = capo_ec2.types.permission_type.deserialize_ec2_query(
+        out["permission_type"] = capo_ec2.types.permission_type._deserialize_ec2_query(
             child_permission_type
         )
     return out

@@ -30,12 +30,12 @@ class GetDomainMaintenanceStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainMaintenanceStatusResponse:
+def _deserialize_json(data: dict) -> GetDomainMaintenanceStatusResponse:
     out: GetDomainMaintenanceStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_opensearch.types.maintenance_status
 
-        out["status"] = capo_opensearch.types.maintenance_status.deserialize_json(
+        out["status"] = capo_opensearch.types.maintenance_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -45,19 +45,19 @@ def deserialize_json(data: dict) -> GetDomainMaintenanceStatusResponse:
     if data.get("Action") is not None:
         import capo_opensearch.types.maintenance_type
 
-        out["action"] = capo_opensearch.types.maintenance_type.deserialize_json(
+        out["action"] = capo_opensearch.types.maintenance_type._deserialize_json(
             data["Action"]
         )
     if data.get("CreatedAt") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["created_at"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["created_at"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["updated_at"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["updated_at"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

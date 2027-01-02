@@ -27,13 +27,13 @@ class GetReadinessCheckStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReadinessCheckStatusResponse:
+def _deserialize_json(data: dict) -> GetReadinessCheckStatusResponse:
     out: GetReadinessCheckStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_route53_recovery_readiness.types.__list_of_message
 
         out["messages"] = (
-            capo_route53_recovery_readiness.types.__list_of_message.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_message._deserialize_json(
                 data["messages"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetReadinessCheckStatusResponse:
         import capo_route53_recovery_readiness.types.readiness
 
         out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness._deserialize_json(
                 data["readiness"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetReadinessCheckStatusResponse:
         import capo_route53_recovery_readiness.types.__list_of_resource_result
 
         out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource_result.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_resource_result._deserialize_json(
                 data["resources"]
             )
         )

@@ -11,20 +11,20 @@ OrganizationConfigRuleTriggerTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationConfigRuleTriggerTypes) -> list:
+def _serialize_aws_json_1_1(value: OrganizationConfigRuleTriggerTypes) -> list:
     import capo_config_service.types.organization_config_rule_trigger_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_config_service.types.organization_config_rule_trigger_type.serialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule_trigger_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OrganizationConfigRuleTriggerTypes:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationConfigRuleTriggerTypes:
     import capo_config_service.types.organization_config_rule_trigger_type
 
     out: OrganizationConfigRuleTriggerTypes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationConfigRuleTriggerTypes:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.organization_config_rule_trigger_type.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule_trigger_type._deserialize_aws_json_1_1(
                 item
             )
         )

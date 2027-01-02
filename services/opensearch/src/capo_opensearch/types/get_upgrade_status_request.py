@@ -14,6 +14,6 @@ class GetUpgradeStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUpgradeStatusRequest) -> dict:
+def _serialize_json(value: GetUpgradeStatusRequest) -> dict:
     out: dict = {}
     return out

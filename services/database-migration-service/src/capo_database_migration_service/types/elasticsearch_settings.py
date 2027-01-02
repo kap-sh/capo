@@ -30,7 +30,7 @@ class ElasticsearchSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElasticsearchSettings) -> dict:
+def _serialize_aws_json_1_1(value: ElasticsearchSettings) -> dict:
     out: dict = {}
     out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
     out["EndpointUri"] = value["endpoint_uri"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ElasticsearchSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ElasticsearchSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ElasticsearchSettings:
     out: ElasticsearchSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAccessRoleArn") is not None:
         out["service_access_role_arn"] = data["ServiceAccessRoleArn"]

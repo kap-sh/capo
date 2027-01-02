@@ -10,9 +10,9 @@ InputFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputFormat) -> str:
+def _serialize_aws_json_1_0(value: InputFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> InputFormat:
+def _deserialize_aws_json_1_0(data: str) -> InputFormat:
     return cast(InputFormat, data)

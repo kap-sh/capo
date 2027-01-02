@@ -14,7 +14,7 @@ class GetPullRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPullRequestInput) -> dict:
+def _serialize_aws_json_1_1(value: GetPullRequestInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     return out

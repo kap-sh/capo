@@ -17,7 +17,7 @@ class GetBlueprintRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlueprintRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetBlueprintRunRequest) -> dict:
     out: dict = {}
     out["BlueprintName"] = value["blueprint_name"]
     out["RunId"] = value["run_id"]

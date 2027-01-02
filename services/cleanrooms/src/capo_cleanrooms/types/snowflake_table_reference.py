@@ -31,7 +31,7 @@ class SnowflakeTableReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakeTableReference) -> dict:
+def _serialize_json(value: SnowflakeTableReference) -> dict:
     out: dict = {}
     out["secretArn"] = value["secret_arn"]
     out["accountIdentifier"] = value["account_identifier"]
@@ -40,13 +40,13 @@ def serialize_json(value: SnowflakeTableReference) -> dict:
     out["schemaName"] = value["schema_name"]
     import capo_cleanrooms.types.snowflake_table_schema
 
-    out["tableSchema"] = capo_cleanrooms.types.snowflake_table_schema.serialize_json(
+    out["tableSchema"] = capo_cleanrooms.types.snowflake_table_schema._serialize_json(
         value["table_schema"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SnowflakeTableReference:
+def _deserialize_json(data: dict) -> SnowflakeTableReference:
     out: SnowflakeTableReference = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> SnowflakeTableReference:
         import capo_cleanrooms.types.snowflake_table_schema
 
         out["table_schema"] = (
-            capo_cleanrooms.types.snowflake_table_schema.deserialize_json(
+            capo_cleanrooms.types.snowflake_table_schema._deserialize_json(
                 data["tableSchema"]
             )
         )

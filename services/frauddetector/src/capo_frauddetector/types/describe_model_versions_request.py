@@ -30,7 +30,7 @@ class DescribeModelVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeModelVersionsRequest) -> dict:
     out: dict = {}
     if "model_id" in value:
         out["modelId"] = value["model_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DescribeModelVersionsRequest) -> dict:
         import capo_frauddetector.types.model_type_enum
 
         out["modelType"] = (
-            capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
+            capo_frauddetector.types.model_type_enum._serialize_aws_json_1_1(
                 value["model_type"]
             )
         )

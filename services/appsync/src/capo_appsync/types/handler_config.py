@@ -19,27 +19,27 @@ class HandlerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HandlerConfig) -> dict:
+def _serialize_json(value: HandlerConfig) -> dict:
     out: dict = {}
     import capo_appsync.types.handler_behavior
 
-    out["behavior"] = capo_appsync.types.handler_behavior.serialize_json(
+    out["behavior"] = capo_appsync.types.handler_behavior._serialize_json(
         value["behavior"]
     )
     import capo_appsync.types.integration
 
-    out["integration"] = capo_appsync.types.integration.serialize_json(
+    out["integration"] = capo_appsync.types.integration._serialize_json(
         value["integration"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> HandlerConfig:
+def _deserialize_json(data: dict) -> HandlerConfig:
     out: HandlerConfig = {}  # type: ignore[typeddict-item]
     if data.get("behavior") is not None:
         import capo_appsync.types.handler_behavior
 
-        out["behavior"] = capo_appsync.types.handler_behavior.deserialize_json(
+        out["behavior"] = capo_appsync.types.handler_behavior._deserialize_json(
             data["behavior"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> HandlerConfig:
     if data.get("integration") is not None:
         import capo_appsync.types.integration
 
-        out["integration"] = capo_appsync.types.integration.deserialize_json(
+        out["integration"] = capo_appsync.types.integration._deserialize_json(
             data["integration"]
         )
     else:

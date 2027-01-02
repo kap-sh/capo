@@ -19,7 +19,7 @@ class UpdateOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOperation) -> dict:
+def _serialize_json(value: UpdateOperation) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -28,7 +28,7 @@ def serialize_json(value: UpdateOperation) -> dict:
     if "properties" in value:
         import capo_mgn.types.construct_properties
 
-        out["properties"] = capo_mgn.types.construct_properties.serialize_json(
+        out["properties"] = capo_mgn.types.construct_properties._serialize_json(
             value["properties"]
         )
     return out

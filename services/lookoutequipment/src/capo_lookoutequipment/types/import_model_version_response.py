@@ -30,7 +30,7 @@ class ImportModelVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ImportModelVersionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ImportModelVersionResponse:
     out: ImportModelVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportModelVersionResponse:
         import capo_lookoutequipment.types.model_version_status
 
         out["status"] = (
-            capo_lookoutequipment.types.model_version_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_version_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

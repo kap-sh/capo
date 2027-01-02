@@ -19,32 +19,32 @@ class LiveConnectorSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorSourceConfiguration) -> dict:
+def _serialize_json(value: LiveConnectorSourceConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.live_connector_source_type
 
     out["SourceType"] = (
-        capo_chime_sdk_media_pipelines.types.live_connector_source_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.live_connector_source_type._serialize_json(
             value["source_type"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration
 
     out["ChimeSdkMeetingLiveConnectorConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration._serialize_json(
             value["chime_sdk_meeting_live_connector_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LiveConnectorSourceConfiguration:
+def _deserialize_json(data: dict) -> LiveConnectorSourceConfiguration:
     out: LiveConnectorSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         import capo_chime_sdk_media_pipelines.types.live_connector_source_type
 
         out["source_type"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_source_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.live_connector_source_type._deserialize_json(
                 data["SourceType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LiveConnectorSourceConfiguration:
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration
 
         out["chime_sdk_meeting_live_connector_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration._deserialize_json(
                 data["ChimeSdkMeetingLiveConnectorConfiguration"]
             )
         )
@@ -70,13 +70,13 @@ def deserialize_json(data: dict) -> LiveConnectorSourceConfiguration:
     return out
 
 
-def redact_sensitive(value: LiveConnectorSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LiveConnectorSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "chime_sdk_meeting_live_connector_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration
 
         out["chime_sdk_meeting_live_connector_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_live_connector_configuration._redact_sensitive(
                 value["chime_sdk_meeting_live_connector_configuration"]
             )
         )

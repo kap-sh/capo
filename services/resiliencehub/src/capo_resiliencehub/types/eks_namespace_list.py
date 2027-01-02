@@ -11,9 +11,9 @@ EksNamespaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksNamespaceList) -> list:
+def _serialize_json(value: EksNamespaceList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EksNamespaceList:
+def _deserialize_json(data: list) -> EksNamespaceList:
     return [item for item in data if item is not None]

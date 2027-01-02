@@ -19,13 +19,13 @@ class AssociationStateReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationStateReason:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationStateReason:
     out: AssociationStateReason = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_workspaces.types.association_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.association_error_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.association_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationStateReason:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociationStateReason:
+def _deserialize_cbor(data: dict) -> AssociationStateReason:
     out: AssociationStateReason = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_workspaces.types.association_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.association_error_code.deserialize_cbor(
+            capo_workspaces.types.association_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

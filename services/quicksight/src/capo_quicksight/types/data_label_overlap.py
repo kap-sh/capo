@@ -9,9 +9,9 @@ DataLabelOverlap: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLabelOverlap) -> str:
+def _serialize_json(value: DataLabelOverlap) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataLabelOverlap:
+def _deserialize_json(data: str) -> DataLabelOverlap:
     return cast(DataLabelOverlap, data)

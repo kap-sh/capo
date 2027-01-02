@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "TokenAlreadyExistsException":
-            raise capo_cloudformation.errors.token_already_exists_exception.TokenAlreadyExistsException.from_query(
+            raise capo_cloudformation.errors.token_already_exists_exception.TokenAlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("RollbackStackResult")
     out: capo_cloudformation.types.rollback_stack_output.RollbackStackOutput = (
-        capo_cloudformation.types.rollback_stack_output.deserialize_query(
+        capo_cloudformation.types.rollback_stack_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("RollbackStackResult")
     out: capo_cloudformation.types.rollback_stack_output.RollbackStackOutput = (
-        capo_cloudformation.types.rollback_stack_output.deserialize_query(
+        capo_cloudformation.types.rollback_stack_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RollbackStack"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.rollback_stack_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.rollback_stack_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

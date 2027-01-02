@@ -26,14 +26,14 @@ class PutApprovalResultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutApprovalResultInput) -> dict:
+def _serialize_aws_json_1_1(value: PutApprovalResultInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     out["actionName"] = value["action_name"]
     import capo_codepipeline.types.approval_result
 
-    out["result"] = capo_codepipeline.types.approval_result.serialize_aws_json_1_1(
+    out["result"] = capo_codepipeline.types.approval_result._serialize_aws_json_1_1(
         value["result"]
     )
     out["token"] = value["token"]
@@ -41,14 +41,14 @@ def serialize_aws_json_1_1(value: PutApprovalResultInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutApprovalResultInput) -> dict:
+def _serialize_cbor(value: PutApprovalResultInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     out["actionName"] = value["action_name"]
     import capo_codepipeline.types.approval_result
 
-    out["result"] = capo_codepipeline.types.approval_result.serialize_cbor(
+    out["result"] = capo_codepipeline.types.approval_result._serialize_cbor(
         value["result"]
     )
     out["token"] = value["token"]

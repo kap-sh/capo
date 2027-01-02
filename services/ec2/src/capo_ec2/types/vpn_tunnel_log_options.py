@@ -18,14 +18,14 @@ class VpnTunnelLogOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnTunnelLogOptions:
+def _deserialize_ec2_query(el: Element) -> VpnTunnelLogOptions:
     out: VpnTunnelLogOptions = {}  # type: ignore[typeddict-item]
     child_cloud_watch_log_options = el.find("cloudWatchLogOptions")
     if child_cloud_watch_log_options is not None:
         import capo_ec2.types.cloud_watch_log_options
 
         out["cloud_watch_log_options"] = (
-            capo_ec2.types.cloud_watch_log_options.deserialize_ec2_query(
+            capo_ec2.types.cloud_watch_log_options._deserialize_ec2_query(
                 child_cloud_watch_log_options
             )
         )

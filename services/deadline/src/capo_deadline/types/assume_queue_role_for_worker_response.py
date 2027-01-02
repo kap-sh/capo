@@ -14,12 +14,12 @@ class AssumeQueueRoleForWorkerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssumeQueueRoleForWorkerResponse:
+def _deserialize_json(data: dict) -> AssumeQueueRoleForWorkerResponse:
     out: AssumeQueueRoleForWorkerResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:
         import capo_deadline.types.aws_credentials
 
-        out["credentials"] = capo_deadline.types.aws_credentials.deserialize_json(
+        out["credentials"] = capo_deadline.types.aws_credentials._deserialize_json(
             data["credentials"]
         )
     return out

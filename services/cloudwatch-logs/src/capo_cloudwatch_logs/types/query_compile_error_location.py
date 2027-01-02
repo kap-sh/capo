@@ -20,7 +20,7 @@ class QueryCompileErrorLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryCompileErrorLocation:
+def _deserialize_aws_json_1_1(data: dict) -> QueryCompileErrorLocation:
     out: QueryCompileErrorLocation = {}  # type: ignore[typeddict-item]
     if data.get("startCharOffset") is not None:
         out["start_char_offset"] = data["startCharOffset"]

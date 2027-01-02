@@ -18,13 +18,13 @@ class SuggesterStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SuggesterStatus:
+def _deserialize_query(el: Element) -> SuggesterStatus:
     out: SuggesterStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")
     if child_options is not None:
         import capo_cloudsearch.types.suggester
 
-        out["options"] = capo_cloudsearch.types.suggester.deserialize_query(
+        out["options"] = capo_cloudsearch.types.suggester._deserialize_query(
             child_options
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> SuggesterStatus:
     if child_status is not None:
         import capo_cloudsearch.types.option_status
 
-        out["status"] = capo_cloudsearch.types.option_status.deserialize_query(
+        out["status"] = capo_cloudsearch.types.option_status._deserialize_query(
             child_status
         )
     else:

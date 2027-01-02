@@ -7,5 +7,5 @@ MfaType: TypeAlias = Literal["EMAIL_OTP",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MfaType:
+def _deserialize_json(data: str) -> MfaType:
     return cast(MfaType, data)

@@ -19,12 +19,12 @@ class InputChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputChannel) -> dict:
+def _serialize_json(value: InputChannel) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.input_channel_data_source
 
     out["dataSource"] = (
-        capo_cleanroomsml.types.input_channel_data_source.serialize_json(
+        capo_cleanroomsml.types.input_channel_data_source._serialize_json(
             value["data_source"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: InputChannel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputChannel:
+def _deserialize_json(data: dict) -> InputChannel:
     out: InputChannel = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         import capo_cleanroomsml.types.input_channel_data_source
 
         out["data_source"] = (
-            capo_cleanroomsml.types.input_channel_data_source.deserialize_json(
+            capo_cleanroomsml.types.input_channel_data_source._deserialize_json(
                 data["dataSource"]
             )
         )
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> InputChannel:
     return out
 
 
-def redact_sensitive(value: InputChannel) -> dict[str, Any]:
+def _redact_sensitive(value: InputChannel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_source" in value:
         import capo_cleanroomsml.types.input_channel_data_source
 
         out["data_source"] = (
-            capo_cleanroomsml.types.input_channel_data_source.redact_sensitive(
+            capo_cleanroomsml.types.input_channel_data_source._redact_sensitive(
                 value["data_source"]
             )
         )

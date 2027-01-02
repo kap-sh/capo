@@ -23,14 +23,14 @@ class DescribeProvisioningTemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeProvisioningTemplateVersionResponse:
+def _deserialize_json(data: dict) -> DescribeProvisioningTemplateVersionResponse:
     out: DescribeProvisioningTemplateVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:
         out["version_id"] = data["versionId"]
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("templateBody") is not None:

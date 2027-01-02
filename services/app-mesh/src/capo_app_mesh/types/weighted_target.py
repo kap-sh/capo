@@ -20,7 +20,7 @@ class WeightedTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightedTarget) -> dict:
+def _serialize_json(value: WeightedTarget) -> dict:
     out: dict = {}
     out["virtualNode"] = value["virtual_node"]
     out["weight"] = value.get("weight", 0)
@@ -29,7 +29,7 @@ def serialize_json(value: WeightedTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WeightedTarget:
+def _deserialize_json(data: dict) -> WeightedTarget:
     out: WeightedTarget = {}  # type: ignore[typeddict-item]
     if data.get("virtualNode") is not None:
         out["virtual_node"] = data["virtualNode"]

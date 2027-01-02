@@ -20,7 +20,7 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilter) -> dict:
+def _serialize_aws_json_1_1(value: TagFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -29,13 +29,13 @@ def serialize_aws_json_1_1(value: TagFilter) -> dict:
     if "type" in value:
         import capo_codedeploy.types.tag_filter_type
 
-        out["Type"] = capo_codedeploy.types.tag_filter_type.serialize_aws_json_1_1(
+        out["Type"] = capo_codedeploy.types.tag_filter_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagFilter:
+def _deserialize_aws_json_1_1(data: dict) -> TagFilter:
     out: TagFilter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -44,14 +44,14 @@ def deserialize_aws_json_1_1(data: dict) -> TagFilter:
     if data.get("Type") is not None:
         import capo_codedeploy.types.tag_filter_type
 
-        out["type"] = capo_codedeploy.types.tag_filter_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codedeploy.types.tag_filter_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagFilter) -> dict:
+def _serialize_cbor(value: TagFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -60,13 +60,13 @@ def serialize_cbor(value: TagFilter) -> dict:
     if "type" in value:
         import capo_codedeploy.types.tag_filter_type
 
-        out["Type"] = capo_codedeploy.types.tag_filter_type.serialize_cbor(
+        out["Type"] = capo_codedeploy.types.tag_filter_type._serialize_cbor(
             value["type"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TagFilter:
+def _deserialize_cbor(data: dict) -> TagFilter:
     out: TagFilter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> TagFilter:
     if data.get("Type") is not None:
         import capo_codedeploy.types.tag_filter_type
 
-        out["type"] = capo_codedeploy.types.tag_filter_type.deserialize_cbor(
+        out["type"] = capo_codedeploy.types.tag_filter_type._deserialize_cbor(
             data["Type"]
         )
     return out

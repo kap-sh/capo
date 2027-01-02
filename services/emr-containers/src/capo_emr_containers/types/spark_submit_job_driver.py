@@ -24,14 +24,14 @@ class SparkSubmitJobDriver(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkSubmitJobDriver) -> dict:
+def _serialize_json(value: SparkSubmitJobDriver) -> dict:
     out: dict = {}
     out["entryPoint"] = value["entry_point"]
     if "entry_point_arguments" in value:
         import capo_emr_containers.types.entry_point_arguments
 
         out["entryPointArguments"] = (
-            capo_emr_containers.types.entry_point_arguments.serialize_json(
+            capo_emr_containers.types.entry_point_arguments._serialize_json(
                 value["entry_point_arguments"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: SparkSubmitJobDriver) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SparkSubmitJobDriver:
+def _deserialize_json(data: dict) -> SparkSubmitJobDriver:
     out: SparkSubmitJobDriver = {}  # type: ignore[typeddict-item]
     if data.get("entryPoint") is not None:
         out["entry_point"] = data["entryPoint"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SparkSubmitJobDriver:
         import capo_emr_containers.types.entry_point_arguments
 
         out["entry_point_arguments"] = (
-            capo_emr_containers.types.entry_point_arguments.deserialize_json(
+            capo_emr_containers.types.entry_point_arguments._deserialize_json(
                 data["entryPointArguments"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SparkSubmitJobDriver:
     return out
 
 
-def redact_sensitive(value: SparkSubmitJobDriver) -> dict[str, Any]:
+def _redact_sensitive(value: SparkSubmitJobDriver) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entry_point" in value:
         out["entry_point"] = "*** Sensitive Data Redacted ***"
@@ -67,7 +67,7 @@ def redact_sensitive(value: SparkSubmitJobDriver) -> dict[str, Any]:
         import capo_emr_containers.types.entry_point_arguments
 
         out["entry_point_arguments"] = (
-            capo_emr_containers.types.entry_point_arguments.redact_sensitive(
+            capo_emr_containers.types.entry_point_arguments._redact_sensitive(
                 value["entry_point_arguments"]
             )
         )

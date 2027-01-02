@@ -30,7 +30,7 @@ class Template(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Template:
+def _deserialize_json(data: dict) -> Template:
     out: Template = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Template:
     if data.get("Version") is not None:
         import capo_quicksight.types.template_version
 
-        out["version"] = capo_quicksight.types.template_version.deserialize_json(
+        out["version"] = capo_quicksight.types.template_version._deserialize_json(
             data["Version"]
         )
     if data.get("TemplateId") is not None:
@@ -47,24 +47,24 @@ def deserialize_json(data: dict) -> Template:
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     return out
 
 
-def redact_sensitive(value: Template) -> dict[str, Any]:
+def _redact_sensitive(value: Template) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "version" in value:
         import capo_quicksight.types.template_version
 
-        out["version"] = capo_quicksight.types.template_version.redact_sensitive(
+        out["version"] = capo_quicksight.types.template_version._redact_sensitive(
             value["version"]
         )
     return out

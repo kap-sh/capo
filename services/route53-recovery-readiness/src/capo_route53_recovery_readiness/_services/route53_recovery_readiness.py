@@ -190,7 +190,7 @@ class Route53RecoveryReadinessClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[Route53RecoveryReadinessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -270,7 +270,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCell")
         )
         input_: capo_route53_recovery_readiness.types.create_cell_request.CreateCellRequest = {}
@@ -325,7 +325,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCrossAccountAuthorization")
         )
         input_: capo_route53_recovery_readiness.types.create_cross_account_authorization_request.CreateCrossAccountAuthorizationRequest = {}
@@ -381,7 +381,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReadinessCheck")
         )
         input_: capo_route53_recovery_readiness.types.create_readiness_check_request.CreateReadinessCheckRequest = {}
@@ -441,7 +441,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRecoveryGroup")
         )
         input_: capo_route53_recovery_readiness.types.create_recovery_group_request.CreateRecoveryGroupRequest = {}
@@ -506,7 +506,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceSet")
         )
         input_: capo_route53_recovery_readiness.types.create_resource_set_request.CreateResourceSetRequest = {}
@@ -559,7 +559,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCell")
         )
         input_: capo_route53_recovery_readiness.types.delete_cell_request.DeleteCellRequest = {
@@ -607,7 +607,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCrossAccountAuthorization")
         )
         input_: capo_route53_recovery_readiness.types.delete_cross_account_authorization_request.DeleteCrossAccountAuthorizationRequest = {
@@ -654,7 +654,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReadinessCheck")
         )
         input_: capo_route53_recovery_readiness.types.delete_readiness_check_request.DeleteReadinessCheckRequest = {
@@ -701,7 +701,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecoveryGroup")
         )
         input_: capo_route53_recovery_readiness.types.delete_recovery_group_request.DeleteRecoveryGroupRequest = {
@@ -748,7 +748,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceSet")
         )
         input_: capo_route53_recovery_readiness.types.delete_resource_set_request.DeleteResourceSetRequest = {
@@ -805,7 +805,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArchitectureRecommendations")
         )
         input_: capo_route53_recovery_readiness.types.get_architecture_recommendations_request.GetArchitectureRecommendationsRequest = {
@@ -858,7 +858,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCell")
         )
         input_: capo_route53_recovery_readiness.types.get_cell_request.GetCellRequest = {
@@ -915,7 +915,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCellReadinessSummary")
         )
         input_: capo_route53_recovery_readiness.types.get_cell_readiness_summary_request.GetCellReadinessSummaryRequest = {
@@ -996,7 +996,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadinessCheck")
         )
         input_: capo_route53_recovery_readiness.types.get_readiness_check_request.GetReadinessCheckRequest = {
@@ -1055,7 +1055,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadinessCheckResourceStatus")
         )
         input_: capo_route53_recovery_readiness.types.get_readiness_check_resource_status_request.GetReadinessCheckResourceStatusRequest = {
@@ -1147,7 +1147,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadinessCheckStatus")
         )
         input_: capo_route53_recovery_readiness.types.get_readiness_check_status_request.GetReadinessCheckStatusRequest = {
@@ -1230,7 +1230,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecoveryGroup")
         )
         input_: capo_route53_recovery_readiness.types.get_recovery_group_request.GetRecoveryGroupRequest = {
@@ -1287,7 +1287,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecoveryGroupReadinessSummary")
         )
         input_: capo_route53_recovery_readiness.types.get_recovery_group_readiness_summary_request.GetRecoveryGroupReadinessSummaryRequest = {
@@ -1368,7 +1368,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceSet")
         )
         input_: capo_route53_recovery_readiness.types.get_resource_set_request.GetResourceSetRequest = {
@@ -1422,7 +1422,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCells")
         )
         input_: capo_route53_recovery_readiness.types.list_cells_request.ListCellsRequest = {}
@@ -1504,7 +1504,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrossAccountAuthorizations")
         )
         input_: capo_route53_recovery_readiness.types.list_cross_account_authorizations_request.ListCrossAccountAuthorizationsRequest = {}
@@ -1586,7 +1586,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReadinessChecks")
         )
         input_: capo_route53_recovery_readiness.types.list_readiness_checks_request.ListReadinessChecksRequest = {}
@@ -1668,7 +1668,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecoveryGroups")
         )
         input_: capo_route53_recovery_readiness.types.list_recovery_groups_request.ListRecoveryGroupsRequest = {}
@@ -1750,7 +1750,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceSets")
         )
         input_: capo_route53_recovery_readiness.types.list_resource_sets_request.ListResourceSetsRequest = {}
@@ -1836,7 +1836,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_route53_recovery_readiness.types.list_rules_request.ListRulesRequest = {}
@@ -1917,7 +1917,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResources")
         )
         input_: capo_route53_recovery_readiness.types.list_tags_for_resources_request.ListTagsForResourcesRequest = {
@@ -1966,7 +1966,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_route53_recovery_readiness.types.tag_resource_request.TagResourceRequest = {
@@ -2017,7 +2017,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_route53_recovery_readiness.types.untag_resource_request.UntagResourceRequest = {
@@ -2074,7 +2074,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCell")
         )
         input_: capo_route53_recovery_readiness.types.update_cell_request.UpdateCellRequest = {
@@ -2129,7 +2129,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReadinessCheck")
         )
         input_: capo_route53_recovery_readiness.types.update_readiness_check_request.UpdateReadinessCheckRequest = {
@@ -2184,7 +2184,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecoveryGroup")
         )
         input_: capo_route53_recovery_readiness.types.update_recovery_group_request.UpdateRecoveryGroupRequest = {
@@ -2243,7 +2243,7 @@ class Route53RecoveryReadinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceSet")
         )
         input_: capo_route53_recovery_readiness.types.update_resource_set_request.UpdateResourceSetRequest = {

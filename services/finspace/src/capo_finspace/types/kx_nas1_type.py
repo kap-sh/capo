@@ -10,9 +10,9 @@ KxNAS1Type: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxNAS1Type) -> str:
+def _serialize_json(value: KxNAS1Type) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KxNAS1Type:
+def _deserialize_json(data: str) -> KxNAS1Type:
     return cast(KxNAS1Type, data)

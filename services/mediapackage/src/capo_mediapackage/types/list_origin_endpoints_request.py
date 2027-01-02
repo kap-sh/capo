@@ -19,6 +19,6 @@ class ListOriginEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOriginEndpointsRequest) -> dict:
+def _serialize_json(value: ListOriginEndpointsRequest) -> dict:
     out: dict = {}
     return out

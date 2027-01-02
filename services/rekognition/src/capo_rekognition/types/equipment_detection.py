@@ -27,13 +27,13 @@ class EquipmentDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EquipmentDetection:
+def _deserialize_aws_json_1_1(data: dict) -> EquipmentDetection:
     out: EquipmentDetection = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_rekognition.types.bounding_box
 
         out["bounding_box"] = (
-            capo_rekognition.types.bounding_box.deserialize_aws_json_1_1(
+            capo_rekognition.types.bounding_box._deserialize_aws_json_1_1(
                 data["BoundingBox"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> EquipmentDetection:
         import capo_rekognition.types.protective_equipment_type
 
         out["type"] = (
-            capo_rekognition.types.protective_equipment_type.deserialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> EquipmentDetection:
         import capo_rekognition.types.covers_body_part
 
         out["covers_body_part"] = (
-            capo_rekognition.types.covers_body_part.deserialize_aws_json_1_1(
+            capo_rekognition.types.covers_body_part._deserialize_aws_json_1_1(
                 data["CoversBodyPart"]
             )
         )

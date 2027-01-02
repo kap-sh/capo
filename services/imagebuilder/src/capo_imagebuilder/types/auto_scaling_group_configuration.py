@@ -19,7 +19,7 @@ class AutoScalingGroupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingGroupConfiguration) -> dict:
+def _serialize_json(value: AutoScalingGroupConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "capacity_wait_timeout_seconds" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: AutoScalingGroupConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoScalingGroupConfiguration:
+def _deserialize_json(data: dict) -> AutoScalingGroupConfiguration:
     out: AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

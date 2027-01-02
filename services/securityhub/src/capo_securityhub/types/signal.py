@@ -55,7 +55,7 @@ class Signal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Signal) -> dict:
+def _serialize_json(value: Signal) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
@@ -69,15 +69,17 @@ def serialize_json(value: Signal) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["ResourceIds"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["resource_ids"]
             )
         )
     if "signal_indicators" in value:
         import capo_securityhub.types.indicators_list
 
-        out["SignalIndicators"] = capo_securityhub.types.indicators_list.serialize_json(
-            value["signal_indicators"]
+        out["SignalIndicators"] = (
+            capo_securityhub.types.indicators_list._serialize_json(
+                value["signal_indicators"]
+            )
         )
     if "name" in value:
         out["Name"] = value["name"]
@@ -104,21 +106,21 @@ def serialize_json(value: Signal) -> dict:
     if "actor_ids" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["ActorIds"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["ActorIds"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["actor_ids"]
         )
     if "endpoint_ids" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["EndpointIds"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["endpoint_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Signal:
+def _deserialize_json(data: dict) -> Signal:
     out: Signal = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -132,7 +134,7 @@ def deserialize_json(data: dict) -> Signal:
         import capo_securityhub.types.non_empty_string_list
 
         out["resource_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["ResourceIds"]
             )
         )
@@ -140,7 +142,7 @@ def deserialize_json(data: dict) -> Signal:
         import capo_securityhub.types.indicators_list
 
         out["signal_indicators"] = (
-            capo_securityhub.types.indicators_list.deserialize_json(
+            capo_securityhub.types.indicators_list._deserialize_json(
                 data["SignalIndicators"]
             )
         )
@@ -162,7 +164,7 @@ def deserialize_json(data: dict) -> Signal:
         import capo_securityhub.types.non_empty_string_list
 
         out["actor_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["ActorIds"]
             )
         )
@@ -170,7 +172,7 @@ def deserialize_json(data: dict) -> Signal:
         import capo_securityhub.types.non_empty_string_list
 
         out["endpoint_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["EndpointIds"]
             )
         )

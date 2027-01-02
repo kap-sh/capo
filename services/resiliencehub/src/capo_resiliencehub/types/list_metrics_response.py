@@ -17,12 +17,12 @@ class ListMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMetricsResponse:
+def _deserialize_json(data: dict) -> ListMetricsResponse:
     out: ListMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("rows") is not None:
         import capo_resiliencehub.types.row_list
 
-        out["rows"] = capo_resiliencehub.types.row_list.deserialize_json(data["rows"])
+        out["rows"] = capo_resiliencehub.types.row_list._deserialize_json(data["rows"])
     else:
         out["rows"] = []
     if data.get("nextToken") is not None:

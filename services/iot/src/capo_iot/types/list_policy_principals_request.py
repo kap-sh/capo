@@ -23,6 +23,6 @@ class ListPolicyPrincipalsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPolicyPrincipalsRequest) -> dict:
+def _serialize_json(value: ListPolicyPrincipalsRequest) -> dict:
     out: dict = {}
     return out

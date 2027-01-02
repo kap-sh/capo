@@ -10,9 +10,9 @@ AccessControl: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessControl) -> str:
+def _serialize_cbor(value: AccessControl) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AccessControl:
+def _deserialize_cbor(data: str) -> AccessControl:
     return cast(AccessControl, data)

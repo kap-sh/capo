@@ -9,5 +9,5 @@ IpV4AddressList: TypeAlias = list["capo_inspector2.types.ip_v4_address.IpV4Addre
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IpV4AddressList:
+def _deserialize_json(data: list) -> IpV4AddressList:
     return [item for item in data if item is not None]

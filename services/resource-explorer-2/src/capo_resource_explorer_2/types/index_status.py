@@ -23,21 +23,21 @@ class IndexStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IndexStatus:
+def _deserialize_json(data: dict) -> IndexStatus:
     out: IndexStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
     if data.get("Index") is not None:
         import capo_resource_explorer_2.types.index
 
-        out["index"] = capo_resource_explorer_2.types.index.deserialize_json(
+        out["index"] = capo_resource_explorer_2.types.index._deserialize_json(
             data["Index"]
         )
     if data.get("ErrorDetails") is not None:
         import capo_resource_explorer_2.types.error_details
 
         out["error_details"] = (
-            capo_resource_explorer_2.types.error_details.deserialize_json(
+            capo_resource_explorer_2.types.error_details._deserialize_json(
                 data["ErrorDetails"]
             )
         )

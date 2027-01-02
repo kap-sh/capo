@@ -19,30 +19,30 @@ class ReplicationRuleOrOperator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationRuleOrOperator, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicationRuleOrOperator, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "prefixes" in value:
         import capo_s3.types.replication_prefix_list
 
-        capo_s3.types.replication_prefix_list.serialize_xml_flat(
+        capo_s3.types.replication_prefix_list._serialize_xml_flat(
             value["prefixes"], el, "Prefix"
         )
     if "tags" in value:
         import capo_s3.types.tag_set
 
-        capo_s3.types.tag_set.serialize_xml_flat(value["tags"], el, "Tag")
+        capo_s3.types.tag_set._serialize_xml_flat(value["tags"], el, "Tag")
 
 
-def deserialize_xml(el: Element) -> ReplicationRuleOrOperator:
+def _deserialize_xml(el: Element) -> ReplicationRuleOrOperator:
     out: ReplicationRuleOrOperator = {}  # type: ignore[typeddict-item]
     if el.find("Prefix") is not None:
         import capo_s3.types.replication_prefix_list
 
-        out["prefixes"] = capo_s3.types.replication_prefix_list.deserialize_xml_flat(
+        out["prefixes"] = capo_s3.types.replication_prefix_list._deserialize_xml_flat(
             el, "Prefix"
         )
     if el.find("Tag") is not None:
         import capo_s3.types.tag_set
 
-        out["tags"] = capo_s3.types.tag_set.deserialize_xml_flat(el, "Tag")
+        out["tags"] = capo_s3.types.tag_set._deserialize_xml_flat(el, "Tag")
     return out

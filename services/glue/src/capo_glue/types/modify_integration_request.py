@@ -29,7 +29,7 @@ class ModifyIntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyIntegrationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyIntegrationRequest) -> dict:
     out: dict = {}
     out["IntegrationIdentifier"] = value["integration_identifier"]
     if "description" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ModifyIntegrationRequest) -> dict:
         import capo_glue.types.integration_config
 
         out["IntegrationConfig"] = (
-            capo_glue.types.integration_config.serialize_aws_json_1_1(
+            capo_glue.types.integration_config._serialize_aws_json_1_1(
                 value["integration_config"]
             )
         )

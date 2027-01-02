@@ -49,14 +49,14 @@ class DescribeOriginEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
+def _deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     out: DescribeOriginEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("authorization") is not None:
         import capo_mediapackage.types.authorization
 
-        out["authorization"] = capo_mediapackage.types.authorization.deserialize_json(
+        out["authorization"] = capo_mediapackage.types.authorization._deserialize_json(
             data["authorization"]
         )
     if data.get("channelId") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     if data.get("cmafPackage") is not None:
         import capo_mediapackage.types.cmaf_package
 
-        out["cmaf_package"] = capo_mediapackage.types.cmaf_package.deserialize_json(
+        out["cmaf_package"] = capo_mediapackage.types.cmaf_package._deserialize_json(
             data["cmafPackage"]
         )
     if data.get("createdAt") is not None:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     if data.get("dashPackage") is not None:
         import capo_mediapackage.types.dash_package
 
-        out["dash_package"] = capo_mediapackage.types.dash_package.deserialize_json(
+        out["dash_package"] = capo_mediapackage.types.dash_package._deserialize_json(
             data["dashPackage"]
         )
     if data.get("description") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     if data.get("hlsPackage") is not None:
         import capo_mediapackage.types.hls_package
 
-        out["hls_package"] = capo_mediapackage.types.hls_package.deserialize_json(
+        out["hls_package"] = capo_mediapackage.types.hls_package._deserialize_json(
             data["hlsPackage"]
         )
     if data.get("id") is not None:
@@ -90,13 +90,13 @@ def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     if data.get("mssPackage") is not None:
         import capo_mediapackage.types.mss_package
 
-        out["mss_package"] = capo_mediapackage.types.mss_package.deserialize_json(
+        out["mss_package"] = capo_mediapackage.types.mss_package._deserialize_json(
             data["mssPackage"]
         )
     if data.get("origination") is not None:
         import capo_mediapackage.types.origination
 
-        out["origination"] = capo_mediapackage.types.origination.deserialize_json(
+        out["origination"] = capo_mediapackage.types.origination._deserialize_json(
             data["origination"]
         )
     if data.get("startoverWindowSeconds") is not None:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     if data.get("tags") is not None:
         import capo_mediapackage.types.tags
 
-        out["tags"] = capo_mediapackage.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackage.types.tags._deserialize_json(data["tags"])
     if data.get("timeDelaySeconds") is not None:
         out["time_delay_seconds"] = data["timeDelaySeconds"]
     if data.get("url") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> DescribeOriginEndpointResponse:
     if data.get("whitelist") is not None:
         import capo_mediapackage.types.__list_of__string
 
-        out["whitelist"] = capo_mediapackage.types.__list_of__string.deserialize_json(
+        out["whitelist"] = capo_mediapackage.types.__list_of__string._deserialize_json(
             data["whitelist"]
         )
     return out

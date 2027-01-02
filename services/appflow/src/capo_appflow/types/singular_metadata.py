@@ -8,6 +8,6 @@ class SingularMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SingularMetadata:
+def _deserialize_json(data: dict) -> SingularMetadata:
     out: SingularMetadata = {}  # type: ignore[typeddict-item]
     return out

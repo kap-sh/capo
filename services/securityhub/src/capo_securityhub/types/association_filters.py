@@ -26,21 +26,23 @@ class AssociationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationFilters) -> dict:
+def _serialize_json(value: AssociationFilters) -> dict:
     out: dict = {}
     if "configuration_policy_id" in value:
         out["ConfigurationPolicyId"] = value["configuration_policy_id"]
     if "association_type" in value:
         import capo_securityhub.types.association_type
 
-        out["AssociationType"] = capo_securityhub.types.association_type.serialize_json(
-            value["association_type"]
+        out["AssociationType"] = (
+            capo_securityhub.types.association_type._serialize_json(
+                value["association_type"]
+            )
         )
     if "association_status" in value:
         import capo_securityhub.types.configuration_policy_association_status
 
         out["AssociationStatus"] = (
-            capo_securityhub.types.configuration_policy_association_status.serialize_json(
+            capo_securityhub.types.configuration_policy_association_status._serialize_json(
                 value["association_status"]
             )
         )

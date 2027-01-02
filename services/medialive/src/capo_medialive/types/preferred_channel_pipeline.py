@@ -11,9 +11,9 @@ PreferredChannelPipeline: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferredChannelPipeline) -> str:
+def _serialize_json(value: PreferredChannelPipeline) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PreferredChannelPipeline:
+def _deserialize_json(data: str) -> PreferredChannelPipeline:
     return cast(PreferredChannelPipeline, data)

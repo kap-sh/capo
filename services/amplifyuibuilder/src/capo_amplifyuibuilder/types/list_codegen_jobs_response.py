@@ -18,13 +18,13 @@ class ListCodegenJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodegenJobsResponse:
+def _deserialize_json(data: dict) -> ListCodegenJobsResponse:
     out: ListCodegenJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_amplifyuibuilder.types.codegen_job_summary_list
 
         out["entities"] = (
-            capo_amplifyuibuilder.types.codegen_job_summary_list.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_job_summary_list._deserialize_json(
                 data["entities"]
             )
         )

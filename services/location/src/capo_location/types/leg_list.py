@@ -9,18 +9,18 @@ LegList: TypeAlias = list["capo_location.types.leg.Leg"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LegList:
+def _deserialize_json(data: list) -> LegList:
     import capo_location.types.leg
 
     out: LegList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_location.types.leg.deserialize_json(item))
+        out.append(capo_location.types.leg._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: LegList) -> list[Any]:
+def _redact_sensitive(value: LegList) -> list[Any]:
     import capo_location.types.leg
 
-    return [capo_location.types.leg.redact_sensitive(item) for item in value]
+    return [capo_location.types.leg._redact_sensitive(item) for item in value]

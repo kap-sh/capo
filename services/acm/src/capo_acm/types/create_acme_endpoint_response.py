@@ -14,7 +14,7 @@ class CreateAcmeEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAcmeEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAcmeEndpointResponse:
     out: CreateAcmeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeEndpointArn") is not None:
         out["acme_endpoint_arn"] = data["AcmeEndpointArn"]

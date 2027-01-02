@@ -14,7 +14,7 @@ class DeleteMLModelOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteMLModelOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteMLModelOutput:
     out: DeleteMLModelOutput = {}  # type: ignore[typeddict-item]
     if data.get("MLModelId") is not None:
         out["ml_model_id"] = data["MLModelId"]

@@ -22,7 +22,7 @@ class SouthKoreaAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SouthKoreaAdditionalInfo) -> dict:
+def _serialize_json(value: SouthKoreaAdditionalInfo) -> dict:
     out: dict = {}
     out["businessRepresentativeName"] = value["business_representative_name"]
     out["lineOfBusiness"] = value["line_of_business"]
@@ -30,7 +30,7 @@ def serialize_json(value: SouthKoreaAdditionalInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SouthKoreaAdditionalInfo:
+def _deserialize_json(data: dict) -> SouthKoreaAdditionalInfo:
     out: SouthKoreaAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("businessRepresentativeName") is not None:
         out["business_representative_name"] = data["businessRepresentativeName"]

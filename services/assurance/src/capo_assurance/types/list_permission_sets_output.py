@@ -19,13 +19,13 @@ class ListPermissionSetsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPermissionSetsOutput:
+def _deserialize_cbor(data: dict) -> ListPermissionSetsOutput:
     out: ListPermissionSetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("permissionSets") is not None:
         import capo_assurance.types.permission_set_summary_list
 
         out["permission_sets"] = (
-            capo_assurance.types.permission_set_summary_list.deserialize_cbor(
+            capo_assurance.types.permission_set_summary_list._deserialize_cbor(
                 data["permissionSets"]
             )
         )

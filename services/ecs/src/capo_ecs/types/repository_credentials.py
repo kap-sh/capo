@@ -14,13 +14,13 @@ class RepositoryCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryCredentials) -> dict:
+def _serialize_aws_json_1_1(value: RepositoryCredentials) -> dict:
     out: dict = {}
     out["credentialsParameter"] = value["credentials_parameter"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RepositoryCredentials:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryCredentials:
     out: RepositoryCredentials = {}  # type: ignore[typeddict-item]
     if data.get("credentialsParameter") is not None:
         out["credentials_parameter"] = data["credentialsParameter"]

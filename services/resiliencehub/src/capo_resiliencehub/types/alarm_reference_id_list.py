@@ -9,5 +9,5 @@ AlarmReferenceIdList: TypeAlias = list["capo_resiliencehub.types.string500.Strin
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AlarmReferenceIdList:
+def _deserialize_json(data: list) -> AlarmReferenceIdList:
     return [item for item in data if item is not None]

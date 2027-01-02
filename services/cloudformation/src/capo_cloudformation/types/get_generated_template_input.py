@@ -19,14 +19,14 @@ class GetGeneratedTemplateInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetGeneratedTemplateInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "format" in value:
         import capo_cloudformation.types.template_format
 
-        capo_cloudformation.types.template_format.serialize_query(
+        capo_cloudformation.types.template_format._serialize_query(
             value["format"], pairs, f"{key_prefix}Format"
         )
     if "generated_template_name" in value:

@@ -40,13 +40,13 @@ class SavingsPlansPurchaseAnalysisConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansPurchaseAnalysisConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SavingsPlansPurchaseAnalysisConfiguration) -> dict:
     out: dict = {}
     if "account_scope" in value:
         import capo_cost_explorer.types.account_scope
 
         out["AccountScope"] = (
-            capo_cost_explorer.types.account_scope.serialize_aws_json_1_1(
+            capo_cost_explorer.types.account_scope._serialize_aws_json_1_1(
                 value["account_scope"]
             )
         )
@@ -54,13 +54,15 @@ def serialize_aws_json_1_1(value: SavingsPlansPurchaseAnalysisConfiguration) -> 
         out["AccountId"] = value["account_id"]
     import capo_cost_explorer.types.analysis_type
 
-    out["AnalysisType"] = capo_cost_explorer.types.analysis_type.serialize_aws_json_1_1(
-        value["analysis_type"]
+    out["AnalysisType"] = (
+        capo_cost_explorer.types.analysis_type._serialize_aws_json_1_1(
+            value["analysis_type"]
+        )
     )
     import capo_cost_explorer.types.savings_plans_to_add
 
     out["SavingsPlansToAdd"] = (
-        capo_cost_explorer.types.savings_plans_to_add.serialize_aws_json_1_1(
+        capo_cost_explorer.types.savings_plans_to_add._serialize_aws_json_1_1(
             value["savings_plans_to_add"]
         )
     )
@@ -68,14 +70,14 @@ def serialize_aws_json_1_1(value: SavingsPlansPurchaseAnalysisConfiguration) -> 
         import capo_cost_explorer.types.savings_plans_to_exclude
 
         out["SavingsPlansToExclude"] = (
-            capo_cost_explorer.types.savings_plans_to_exclude.serialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_to_exclude._serialize_aws_json_1_1(
                 value["savings_plans_to_exclude"]
             )
         )
     import capo_cost_explorer.types.date_interval
 
     out["LookBackTimePeriod"] = (
-        capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+        capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
             value["look_back_time_period"]
         )
     )
@@ -84,13 +86,13 @@ def serialize_aws_json_1_1(value: SavingsPlansPurchaseAnalysisConfiguration) -> 
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisConfiguration:
     out: SavingsPlansPurchaseAnalysisConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AccountScope") is not None:
         import capo_cost_explorer.types.account_scope
 
         out["account_scope"] = (
-            capo_cost_explorer.types.account_scope.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.account_scope._deserialize_aws_json_1_1(
                 data["AccountScope"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisConfigur
         import capo_cost_explorer.types.analysis_type
 
         out["analysis_type"] = (
-            capo_cost_explorer.types.analysis_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.analysis_type._deserialize_aws_json_1_1(
                 data["AnalysisType"]
             )
         )
@@ -114,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisConfigur
         import capo_cost_explorer.types.savings_plans_to_add
 
         out["savings_plans_to_add"] = (
-            capo_cost_explorer.types.savings_plans_to_add.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_to_add._deserialize_aws_json_1_1(
                 data["SavingsPlansToAdd"]
             )
         )
@@ -124,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisConfigur
         import capo_cost_explorer.types.savings_plans_to_exclude
 
         out["savings_plans_to_exclude"] = (
-            capo_cost_explorer.types.savings_plans_to_exclude.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_to_exclude._deserialize_aws_json_1_1(
                 data["SavingsPlansToExclude"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisConfigur
         import capo_cost_explorer.types.date_interval
 
         out["look_back_time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.date_interval._deserialize_aws_json_1_1(
                 data["LookBackTimePeriod"]
             )
         )

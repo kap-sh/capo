@@ -18,7 +18,7 @@ class IngestionS3Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionS3Statistics:
+def _deserialize_json(data: dict) -> IngestionS3Statistics:
     out: IngestionS3Statistics = {}  # type: ignore[typeddict-item]
     if data.get("ObjectsDiscovered") is not None:
         out["objects_discovered"] = data["ObjectsDiscovered"]

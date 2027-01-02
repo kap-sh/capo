@@ -13,5 +13,5 @@ SearchFilterComparator: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFilterComparator) -> str:
+def _serialize_aws_json_1_1(value: SearchFilterComparator) -> str:
     return value

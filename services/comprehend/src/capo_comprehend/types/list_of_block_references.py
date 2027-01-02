@@ -11,24 +11,26 @@ ListOfBlockReferences: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfBlockReferences:
+def _deserialize_aws_json_1_1(data: list) -> ListOfBlockReferences:
     import capo_comprehend.types.block_reference
 
     out: ListOfBlockReferences = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.block_reference.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_comprehend.types.block_reference._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfBlockReferences:
+def _deserialize_cbor(data: list) -> ListOfBlockReferences:
     import capo_comprehend.types.block_reference
 
     out: ListOfBlockReferences = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.block_reference.deserialize_cbor(item))
+        out.append(capo_comprehend.types.block_reference._deserialize_cbor(item))
     return out

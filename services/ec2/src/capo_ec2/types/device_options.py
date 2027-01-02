@@ -18,7 +18,7 @@ class DeviceOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeviceOptions:
+def _deserialize_ec2_query(el: Element) -> DeviceOptions:
     out: DeviceOptions = {}  # type: ignore[typeddict-item]
     child_tenant_id = el.find("tenantId")
     if child_tenant_id is not None:

@@ -16,32 +16,34 @@ class BackupCreationTimeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupCreationTimeFilter) -> dict:
+def _serialize_json(value: BackupCreationTimeFilter) -> dict:
     out: dict = {}
     if "created_after" in value:
         import capo_backupsearch.types._prelude.timestamp
 
-        out["CreatedAfter"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-            value["created_after"]
+        out["CreatedAfter"] = (
+            capo_backupsearch.types._prelude.timestamp._serialize_json(
+                value["created_after"]
+            )
         )
     if "created_before" in value:
         import capo_backupsearch.types._prelude.timestamp
 
         out["CreatedBefore"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
+            capo_backupsearch.types._prelude.timestamp._serialize_json(
                 value["created_before"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BackupCreationTimeFilter:
+def _deserialize_json(data: dict) -> BackupCreationTimeFilter:
     out: BackupCreationTimeFilter = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAfter") is not None:
         import capo_backupsearch.types._prelude.timestamp
 
         out["created_after"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreatedAfter"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_json(data: dict) -> BackupCreationTimeFilter:
         import capo_backupsearch.types._prelude.timestamp
 
         out["created_before"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreatedBefore"]
             )
         )

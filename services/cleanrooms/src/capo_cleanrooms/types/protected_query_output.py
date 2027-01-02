@@ -34,12 +34,12 @@ ProtectedQueryOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedQueryOutput:
+def _deserialize_json(data: dict) -> ProtectedQueryOutput:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_query_s3_output
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output._deserialize_json(
                 data["s3"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ProtectedQueryOutput:
         import capo_cleanrooms.types.protected_query_member_output_list
 
         return {
-            "memberList": capo_cleanrooms.types.protected_query_member_output_list.deserialize_json(
+            "memberList": capo_cleanrooms.types.protected_query_member_output_list._deserialize_json(
                 data["memberList"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ProtectedQueryOutput:
         import capo_cleanrooms.types.protected_query_distribute_output
 
         return {
-            "distribute": capo_cleanrooms.types.protected_query_distribute_output.deserialize_json(
+            "distribute": capo_cleanrooms.types.protected_query_distribute_output._deserialize_json(
                 data["distribute"]
             )
         }

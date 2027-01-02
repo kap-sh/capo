@@ -53,7 +53,7 @@ class StartJobRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobRunRequest) -> dict:
+def _serialize_json(value: StartJobRunRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -65,28 +65,28 @@ def serialize_json(value: StartJobRunRequest) -> dict:
     if "job_driver" in value:
         import capo_emr_containers.types.job_driver
 
-        out["jobDriver"] = capo_emr_containers.types.job_driver.serialize_json(
+        out["jobDriver"] = capo_emr_containers.types.job_driver._serialize_json(
             value["job_driver"]
         )
     if "configuration_overrides" in value:
         import capo_emr_containers.types.configuration_overrides
 
         out["configurationOverrides"] = (
-            capo_emr_containers.types.configuration_overrides.serialize_json(
+            capo_emr_containers.types.configuration_overrides._serialize_json(
                 value["configuration_overrides"]
             )
         )
     if "tags" in value:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._serialize_json(value["tags"])
     if "job_template_id" in value:
         out["jobTemplateId"] = value["job_template_id"]
     if "job_template_parameters" in value:
         import capo_emr_containers.types.template_parameter_input_map
 
         out["jobTemplateParameters"] = (
-            capo_emr_containers.types.template_parameter_input_map.serialize_json(
+            capo_emr_containers.types.template_parameter_input_map._serialize_json(
                 value["job_template_parameters"]
             )
         )
@@ -94,26 +94,26 @@ def serialize_json(value: StartJobRunRequest) -> dict:
         import capo_emr_containers.types.retry_policy_configuration
 
         out["retryPolicyConfiguration"] = (
-            capo_emr_containers.types.retry_policy_configuration.serialize_json(
+            capo_emr_containers.types.retry_policy_configuration._serialize_json(
                 value["retry_policy_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartJobRunRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartJobRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_driver" in value:
         import capo_emr_containers.types.job_driver
 
-        out["job_driver"] = capo_emr_containers.types.job_driver.redact_sensitive(
+        out["job_driver"] = capo_emr_containers.types.job_driver._redact_sensitive(
             value["job_driver"]
         )
     if "configuration_overrides" in value:
         import capo_emr_containers.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.redact_sensitive(
+            capo_emr_containers.types.configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )

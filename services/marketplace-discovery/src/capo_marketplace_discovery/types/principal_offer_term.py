@@ -36,12 +36,12 @@ PrincipalOfferTerm: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrincipalOfferTerm:
+def _deserialize_json(data: dict) -> PrincipalOfferTerm:
     if data.get("discountPricingTerm") is not None:
         import capo_marketplace_discovery.types.discount_pricing_term
 
         return {
-            "discountPricingTerm": capo_marketplace_discovery.types.discount_pricing_term.deserialize_json(
+            "discountPricingTerm": capo_marketplace_discovery.types.discount_pricing_term._deserialize_json(
                 data["discountPricingTerm"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> PrincipalOfferTerm:
         import capo_marketplace_discovery.types.validity_term
 
         return {
-            "validityTerm": capo_marketplace_discovery.types.validity_term.deserialize_json(
+            "validityTerm": capo_marketplace_discovery.types.validity_term._deserialize_json(
                 data["validityTerm"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> PrincipalOfferTerm:
         import capo_marketplace_discovery.types.legal_term
 
         return {
-            "legalTerm": capo_marketplace_discovery.types.legal_term.deserialize_json(
+            "legalTerm": capo_marketplace_discovery.types.legal_term._deserialize_json(
                 data["legalTerm"]
             )
         }

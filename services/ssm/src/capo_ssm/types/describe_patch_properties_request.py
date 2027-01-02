@@ -26,22 +26,22 @@ class DescribePatchPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePatchPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePatchPropertiesRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.operating_system
 
-    out["OperatingSystem"] = capo_ssm.types.operating_system.serialize_aws_json_1_1(
+    out["OperatingSystem"] = capo_ssm.types.operating_system._serialize_aws_json_1_1(
         value["operating_system"]
     )
     import capo_ssm.types.patch_property
 
-    out["Property"] = capo_ssm.types.patch_property.serialize_aws_json_1_1(
+    out["Property"] = capo_ssm.types.patch_property._serialize_aws_json_1_1(
         value["property"]
     )
     if "patch_set" in value:
         import capo_ssm.types.patch_set
 
-        out["PatchSet"] = capo_ssm.types.patch_set.serialize_aws_json_1_1(
+        out["PatchSet"] = capo_ssm.types.patch_set._serialize_aws_json_1_1(
             value["patch_set"]
         )
     if "max_results" in value:

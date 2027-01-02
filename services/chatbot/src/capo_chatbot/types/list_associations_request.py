@@ -19,7 +19,7 @@ class ListAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociationsRequest) -> dict:
+def _serialize_json(value: ListAssociationsRequest) -> dict:
     out: dict = {}
     out["ChatConfiguration"] = value["chat_configuration"]
     if "max_results" in value:

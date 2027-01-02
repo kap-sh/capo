@@ -58,7 +58,7 @@ class TestCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestCase:
+def _deserialize_json(data: dict) -> TestCase:
     out: TestCase = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> TestCase:
     if data.get("EntryPoint") is not None:
         import capo_connect.types.test_case_entry_point
 
-        out["entry_point"] = capo_connect.types.test_case_entry_point.deserialize_json(
+        out["entry_point"] = capo_connect.types.test_case_entry_point._deserialize_json(
             data["EntryPoint"]
         )
     if data.get("InitializationData") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TestCase:
         import capo_connect.types.synthetic_customer_configuration
 
         out["synthetic_customer_configuration"] = (
-            capo_connect.types.synthetic_customer_configuration.deserialize_json(
+            capo_connect.types.synthetic_customer_configuration._deserialize_json(
                 data["SyntheticCustomerConfiguration"]
             )
         )
@@ -89,13 +89,13 @@ def deserialize_json(data: dict) -> TestCase:
     if data.get("Status") is not None:
         import capo_connect.types.test_case_status
 
-        out["status"] = capo_connect.types.test_case_status.deserialize_json(
+        out["status"] = capo_connect.types.test_case_status._deserialize_json(
             data["Status"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:
@@ -103,19 +103,19 @@ def deserialize_json(data: dict) -> TestCase:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("TestCaseSha256") is not None:
         out["test_case_sha256"] = data["TestCaseSha256"]
     return out
 
 
-def redact_sensitive(value: TestCase) -> dict[str, Any]:
+def _redact_sensitive(value: TestCase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "synthetic_customer_configuration" in value:
         import capo_connect.types.synthetic_customer_configuration
 
         out["synthetic_customer_configuration"] = (
-            capo_connect.types.synthetic_customer_configuration.redact_sensitive(
+            capo_connect.types.synthetic_customer_configuration._redact_sensitive(
                 value["synthetic_customer_configuration"]
             )
         )

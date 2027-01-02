@@ -25,18 +25,18 @@ class UpdateLinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkInput) -> dict:
+def _serialize_json(value: UpdateLinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     import capo_oam.types.resource_types_input
 
-    out["ResourceTypes"] = capo_oam.types.resource_types_input.serialize_json(
+    out["ResourceTypes"] = capo_oam.types.resource_types_input._serialize_json(
         value["resource_types"]
     )
     if "link_configuration" in value:
         import capo_oam.types.link_configuration
 
-        out["LinkConfiguration"] = capo_oam.types.link_configuration.serialize_json(
+        out["LinkConfiguration"] = capo_oam.types.link_configuration._serialize_json(
             value["link_configuration"]
         )
     if "include_tags" in value:

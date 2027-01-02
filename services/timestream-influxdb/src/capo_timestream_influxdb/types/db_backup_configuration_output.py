@@ -30,13 +30,13 @@ class DbBackupConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbBackupConfigurationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DbBackupConfigurationOutput:
     out: DbBackupConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_timestream_influxdb.types.automated_db_backup_type
 
         out["type"] = (
-            capo_timestream_influxdb.types.automated_db_backup_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.automated_db_backup_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )

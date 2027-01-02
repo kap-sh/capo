@@ -19,19 +19,19 @@ class PutVoiceConnectorStreamingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorStreamingConfigurationRequest) -> dict:
+def _serialize_json(value: PutVoiceConnectorStreamingConfigurationRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.streaming_configuration
 
     out["StreamingConfiguration"] = (
-        capo_chime_sdk_voice.types.streaming_configuration.serialize_json(
+        capo_chime_sdk_voice.types.streaming_configuration._serialize_json(
             value["streaming_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: PutVoiceConnectorStreamingConfigurationRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -39,7 +39,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.streaming_configuration
 
         out["streaming_configuration"] = (
-            capo_chime_sdk_voice.types.streaming_configuration.redact_sensitive(
+            capo_chime_sdk_voice.types.streaming_configuration._redact_sensitive(
                 value["streaming_configuration"]
             )
         )

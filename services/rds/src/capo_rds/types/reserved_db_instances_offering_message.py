@@ -21,7 +21,7 @@ class ReservedDBInstancesOfferingMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedDBInstancesOfferingMessage:
+def _deserialize_query(el: Element) -> ReservedDBInstancesOfferingMessage:
     out: ReservedDBInstancesOfferingMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ReservedDBInstancesOfferingMessage:
         import capo_rds.types.reserved_db_instances_offering_list
 
         out["reserved_db_instances_offerings"] = (
-            capo_rds.types.reserved_db_instances_offering_list.deserialize_query(
+            capo_rds.types.reserved_db_instances_offering_list._deserialize_query(
                 child_reserved_db_instances_offerings
             )
         )

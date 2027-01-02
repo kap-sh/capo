@@ -42,7 +42,7 @@ class UpdatePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
     out: UpdatePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:
         out["policy_store_id"] = data["policyStoreId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.policy_type
 
         out["policy_type"] = (
-            capo_verifiedpermissions.types.policy_type.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_type._deserialize_aws_json_1_0(
                 data["policyType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["principal"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["resource"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.action_identifier_list
 
         out["actions"] = (
-            capo_verifiedpermissions.types.action_identifier_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.action_identifier_list._deserialize_aws_json_1_0(
                 data["actions"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )
@@ -122,20 +122,20 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyOutput:
         import capo_verifiedpermissions.types.policy_effect
 
         out["effect"] = (
-            capo_verifiedpermissions.types.policy_effect.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_effect._deserialize_aws_json_1_0(
                 data["effect"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePolicyOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePolicyOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["principal"]
             )
         )
@@ -143,7 +143,7 @@ def redact_sensitive(value: UpdatePolicyOutput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["resource"]
             )
         )
@@ -151,7 +151,7 @@ def redact_sensitive(value: UpdatePolicyOutput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.action_identifier_list
 
         out["actions"] = (
-            capo_verifiedpermissions.types.action_identifier_list.redact_sensitive(
+            capo_verifiedpermissions.types.action_identifier_list._redact_sensitive(
                 value["actions"]
             )
         )

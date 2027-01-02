@@ -19,13 +19,13 @@ class ListEventStreamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventStreamsResponse:
+def _deserialize_json(data: dict) -> ListEventStreamsResponse:
     out: ListEventStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.event_stream_summary_list
 
         out["items"] = (
-            capo_customer_profiles.types.event_stream_summary_list.deserialize_json(
+            capo_customer_profiles.types.event_stream_summary_list._deserialize_json(
                 data["Items"]
             )
         )

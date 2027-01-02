@@ -22,13 +22,13 @@ class TaskTemplateSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateSearchCriteria) -> dict:
+def _serialize_json(value: TaskTemplateSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.task_template_search_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.task_template_search_condition_list.serialize_json(
+            capo_connect.types.task_template_search_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -36,14 +36,14 @@ def serialize_json(value: TaskTemplateSearchCriteria) -> dict:
         import capo_connect.types.task_template_search_condition_list
 
         out["AndConditions"] = (
-            capo_connect.types.task_template_search_condition_list.serialize_json(
+            capo_connect.types.task_template_search_condition_list._serialize_json(
                 value["and_conditions"]
             )
         )
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     return out

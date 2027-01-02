@@ -11,7 +11,7 @@ LogGroupFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LogGroupFieldList:
+def _deserialize_aws_json_1_1(data: list) -> LogGroupFieldList:
     import capo_cloudwatch_logs.types.log_group_field
 
     out: LogGroupFieldList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> LogGroupFieldList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.log_group_field.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.log_group_field._deserialize_aws_json_1_1(item)
         )
     return out

@@ -43,7 +43,7 @@ class CreateAnomalyDetectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnomalyDetectorRequest) -> dict:
+def _serialize_json(value: CreateAnomalyDetectorRequest) -> dict:
     out: dict = {}
     out["alias"] = value["alias"]
     if "evaluation_interval_in_seconds" in value:
@@ -52,19 +52,21 @@ def serialize_json(value: CreateAnomalyDetectorRequest) -> dict:
         import capo_amp.types.anomaly_detector_missing_data_action
 
         out["missingDataAction"] = (
-            capo_amp.types.anomaly_detector_missing_data_action.serialize_json(
+            capo_amp.types.anomaly_detector_missing_data_action._serialize_json(
                 value["missing_data_action"]
             )
         )
     import capo_amp.types.anomaly_detector_configuration
 
-    out["configuration"] = capo_amp.types.anomaly_detector_configuration.serialize_json(
-        value["configuration"]
+    out["configuration"] = (
+        capo_amp.types.anomaly_detector_configuration._serialize_json(
+            value["configuration"]
+        )
     )
     if "labels" in value:
         import capo_amp.types.prometheus_metric_label_map
 
-        out["labels"] = capo_amp.types.prometheus_metric_label_map.serialize_json(
+        out["labels"] = capo_amp.types.prometheus_metric_label_map._serialize_json(
             value["labels"]
         )
     if "client_token" in value:
@@ -72,5 +74,5 @@ def serialize_json(value: CreateAnomalyDetectorRequest) -> dict:
     if "tags" in value:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_amp.types.tag_map._serialize_json(value["tags"])
     return out

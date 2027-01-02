@@ -45,31 +45,31 @@ class BatchUpdateFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateFindingsRequest) -> dict:
+def _serialize_json(value: BatchUpdateFindingsRequest) -> dict:
     out: dict = {}
     if "finding_identifiers" in value:
         import capo_securityhub.types.aws_security_finding_identifier_list
 
         out["FindingIdentifiers"] = (
-            capo_securityhub.types.aws_security_finding_identifier_list.serialize_json(
+            capo_securityhub.types.aws_security_finding_identifier_list._serialize_json(
                 value["finding_identifiers"]
             )
         )
     if "note" in value:
         import capo_securityhub.types.note_update
 
-        out["Note"] = capo_securityhub.types.note_update.serialize_json(value["note"])
+        out["Note"] = capo_securityhub.types.note_update._serialize_json(value["note"])
     if "severity" in value:
         import capo_securityhub.types.severity_update
 
-        out["Severity"] = capo_securityhub.types.severity_update.serialize_json(
+        out["Severity"] = capo_securityhub.types.severity_update._serialize_json(
             value["severity"]
         )
     if "verification_state" in value:
         import capo_securityhub.types.verification_state
 
         out["VerificationState"] = (
-            capo_securityhub.types.verification_state.serialize_json(
+            capo_securityhub.types.verification_state._serialize_json(
                 value["verification_state"]
             )
         )
@@ -80,24 +80,24 @@ def serialize_json(value: BatchUpdateFindingsRequest) -> dict:
     if "types" in value:
         import capo_securityhub.types.type_list
 
-        out["Types"] = capo_securityhub.types.type_list.serialize_json(value["types"])
+        out["Types"] = capo_securityhub.types.type_list._serialize_json(value["types"])
     if "user_defined_fields" in value:
         import capo_securityhub.types.field_map
 
-        out["UserDefinedFields"] = capo_securityhub.types.field_map.serialize_json(
+        out["UserDefinedFields"] = capo_securityhub.types.field_map._serialize_json(
             value["user_defined_fields"]
         )
     if "workflow" in value:
         import capo_securityhub.types.workflow_update
 
-        out["Workflow"] = capo_securityhub.types.workflow_update.serialize_json(
+        out["Workflow"] = capo_securityhub.types.workflow_update._serialize_json(
             value["workflow"]
         )
     if "related_findings" in value:
         import capo_securityhub.types.related_finding_list
 
         out["RelatedFindings"] = (
-            capo_securityhub.types.related_finding_list.serialize_json(
+            capo_securityhub.types.related_finding_list._serialize_json(
                 value["related_findings"]
             )
         )

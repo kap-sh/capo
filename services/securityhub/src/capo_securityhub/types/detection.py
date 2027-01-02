@@ -14,23 +14,23 @@ class Detection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Detection) -> dict:
+def _serialize_json(value: Detection) -> dict:
     out: dict = {}
     if "sequence" in value:
         import capo_securityhub.types.sequence
 
-        out["Sequence"] = capo_securityhub.types.sequence.serialize_json(
+        out["Sequence"] = capo_securityhub.types.sequence._serialize_json(
             value["sequence"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Detection:
+def _deserialize_json(data: dict) -> Detection:
     out: Detection = {}  # type: ignore[typeddict-item]
     if data.get("Sequence") is not None:
         import capo_securityhub.types.sequence
 
-        out["sequence"] = capo_securityhub.types.sequence.deserialize_json(
+        out["sequence"] = capo_securityhub.types.sequence._deserialize_json(
             data["Sequence"]
         )
     return out

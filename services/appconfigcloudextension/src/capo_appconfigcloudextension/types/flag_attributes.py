@@ -13,7 +13,7 @@ FlagAttributes: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlagAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> FlagAttributes:
     out: FlagAttributes = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlagAttributes:
         import capo_appconfigcloudextension.types.flag_attribute_value
 
         out[key] = (
-            capo_appconfigcloudextension.types.flag_attribute_value.deserialize_aws_json_1_1(
+            capo_appconfigcloudextension.types.flag_attribute_value._deserialize_aws_json_1_1(
                 value
             )
         )

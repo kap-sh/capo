@@ -8,6 +8,6 @@ class PutTimeOffBalanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutTimeOffBalanceResponse:
+def _deserialize_json(data: dict) -> PutTimeOffBalanceResponse:
     out: PutTimeOffBalanceResponse = {}  # type: ignore[typeddict-item]
     return out

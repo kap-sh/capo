@@ -23,7 +23,7 @@ class SearchFacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchFacesRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     out["FaceId"] = value["face_id"]

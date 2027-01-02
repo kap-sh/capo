@@ -6,9 +6,9 @@ ConcatenationSourceType: TypeAlias = Literal["MediaCapturePipeline",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcatenationSourceType) -> str:
+def _serialize_json(value: ConcatenationSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConcatenationSourceType:
+def _deserialize_json(data: str) -> ConcatenationSourceType:
     return cast(ConcatenationSourceType, data)

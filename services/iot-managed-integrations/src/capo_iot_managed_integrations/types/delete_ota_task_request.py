@@ -14,6 +14,6 @@ class DeleteOtaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteOtaTaskRequest) -> dict:
+def _serialize_json(value: DeleteOtaTaskRequest) -> dict:
     out: dict = {}
     return out

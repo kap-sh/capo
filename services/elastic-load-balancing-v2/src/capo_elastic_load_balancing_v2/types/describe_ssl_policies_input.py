@@ -27,14 +27,14 @@ class DescribeSSLPoliciesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeSSLPoliciesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "names" in value:
         import capo_elastic_load_balancing_v2.types.ssl_policy_names
 
-        capo_elastic_load_balancing_v2.types.ssl_policy_names.serialize_query(
+        capo_elastic_load_balancing_v2.types.ssl_policy_names._serialize_query(
             value["names"], pairs, f"{key_prefix}Names"
         )
     if "marker" in value:
@@ -44,6 +44,6 @@ def serialize_query(
     if "load_balancer_type" in value:
         import capo_elastic_load_balancing_v2.types.load_balancer_type_enum
 
-        capo_elastic_load_balancing_v2.types.load_balancer_type_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.load_balancer_type_enum._serialize_query(
             value["load_balancer_type"], pairs, f"{key_prefix}LoadBalancerType"
         )

@@ -16,7 +16,7 @@ class RouteRentalAgency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteRentalAgency:
+def _deserialize_json(data: dict) -> RouteRentalAgency:
     out: RouteRentalAgency = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> RouteRentalAgency:
     return out
 
 
-def redact_sensitive(value: RouteRentalAgency) -> dict[str, Any]:
+def _redact_sensitive(value: RouteRentalAgency) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

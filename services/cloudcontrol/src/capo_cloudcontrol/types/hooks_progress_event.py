@@ -11,7 +11,7 @@ HooksProgressEvent: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> HooksProgressEvent:
+def _deserialize_aws_json_1_0(data: list) -> HooksProgressEvent:
     import capo_cloudcontrol.types.hook_progress_event
 
     out: HooksProgressEvent = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> HooksProgressEvent:
         if item is None:
             continue
         out.append(
-            capo_cloudcontrol.types.hook_progress_event.deserialize_aws_json_1_0(item)
+            capo_cloudcontrol.types.hook_progress_event._deserialize_aws_json_1_0(item)
         )
     return out

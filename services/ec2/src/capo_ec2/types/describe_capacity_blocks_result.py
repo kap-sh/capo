@@ -19,14 +19,14 @@ class DescribeCapacityBlocksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCapacityBlocksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeCapacityBlocksResult:
     out: DescribeCapacityBlocksResult = {}  # type: ignore[typeddict-item]
     child_capacity_blocks = el.find("capacityBlockSet")
     if child_capacity_blocks is not None:
         import capo_ec2.types.capacity_block_set
 
         out["capacity_blocks"] = (
-            capo_ec2.types.capacity_block_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_set._deserialize_ec2_query(
                 child_capacity_blocks
             )
         )

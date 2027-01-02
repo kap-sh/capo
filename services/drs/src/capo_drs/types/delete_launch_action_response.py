@@ -8,6 +8,6 @@ class DeleteLaunchActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLaunchActionResponse:
+def _deserialize_json(data: dict) -> DeleteLaunchActionResponse:
     out: DeleteLaunchActionResponse = {}  # type: ignore[typeddict-item]
     return out

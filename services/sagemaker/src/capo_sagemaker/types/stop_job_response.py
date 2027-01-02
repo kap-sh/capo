@@ -8,6 +8,6 @@ class StopJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopJobResponse:
     out: StopJobResponse = {}  # type: ignore[typeddict-item]
     return out

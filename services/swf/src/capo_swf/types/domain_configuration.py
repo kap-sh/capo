@@ -16,7 +16,7 @@ class DomainConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DomainConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DomainConfiguration:
     out: DomainConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workflowExecutionRetentionPeriodInDays") is not None:
         out["workflow_execution_retention_period_in_days"] = data[

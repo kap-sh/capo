@@ -8,6 +8,6 @@ class DisassociateIamRoleFromResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisassociateIamRoleFromResourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DisassociateIamRoleFromResourceOutput:
     out: DisassociateIamRoleFromResourceOutput = {}  # type: ignore[typeddict-item]
     return out

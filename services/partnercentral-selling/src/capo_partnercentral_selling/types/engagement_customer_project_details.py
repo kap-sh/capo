@@ -19,7 +19,7 @@ class EngagementCustomerProjectDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementCustomerProjectDetails) -> dict:
+def _serialize_aws_json_1_0(value: EngagementCustomerProjectDetails) -> dict:
     out: dict = {}
     out["Title"] = value["title"]
     out["BusinessProblem"] = value["business_problem"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: EngagementCustomerProjectDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EngagementCustomerProjectDetails:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementCustomerProjectDetails:
     out: EngagementCustomerProjectDetails = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementCustomerProjectDetails:
     return out
 
 
-def redact_sensitive(value: EngagementCustomerProjectDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementCustomerProjectDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "business_problem" in value:
         out["business_problem"] = "*** Sensitive Data Redacted ***"

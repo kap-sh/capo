@@ -24,7 +24,7 @@ class GcpDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GcpDetail:
+def _deserialize_json(data: dict) -> GcpDetail:
     out: GcpDetail = {}  # type: ignore[typeddict-item]
     if data.get("AWSConfigConnectorArn") is not None:
         out["aws_config_connector_arn"] = data["AWSConfigConnectorArn"]
@@ -32,14 +32,14 @@ def deserialize_json(data: dict) -> GcpDetail:
         import capo_securityhub.types.gcp_scope_configuration
 
         out["scope_configuration"] = (
-            capo_securityhub.types.gcp_scope_configuration.deserialize_json(
+            capo_securityhub.types.gcp_scope_configuration._deserialize_json(
                 data["ScopeConfiguration"]
             )
         )
     if data.get("GCPRegions") is not None:
         import capo_securityhub.types.gcp_region_list
 
-        out["gcp_regions"] = capo_securityhub.types.gcp_region_list.deserialize_json(
+        out["gcp_regions"] = capo_securityhub.types.gcp_region_list._deserialize_json(
             data["GCPRegions"]
         )
     return out

@@ -23,31 +23,31 @@ class PropertyValueEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValueEntry) -> dict:
+def _serialize_json(value: PropertyValueEntry) -> dict:
     out: dict = {}
     import capo_iottwinmaker.types.entity_property_reference
 
     out["entityPropertyReference"] = (
-        capo_iottwinmaker.types.entity_property_reference.serialize_json(
+        capo_iottwinmaker.types.entity_property_reference._serialize_json(
             value["entity_property_reference"]
         )
     )
     if "property_values" in value:
         import capo_iottwinmaker.types.property_values
 
-        out["propertyValues"] = capo_iottwinmaker.types.property_values.serialize_json(
+        out["propertyValues"] = capo_iottwinmaker.types.property_values._serialize_json(
             value["property_values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PropertyValueEntry:
+def _deserialize_json(data: dict) -> PropertyValueEntry:
     out: PropertyValueEntry = {}  # type: ignore[typeddict-item]
     if data.get("entityPropertyReference") is not None:
         import capo_iottwinmaker.types.entity_property_reference
 
         out["entity_property_reference"] = (
-            capo_iottwinmaker.types.entity_property_reference.deserialize_json(
+            capo_iottwinmaker.types.entity_property_reference._deserialize_json(
                 data["entityPropertyReference"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> PropertyValueEntry:
         import capo_iottwinmaker.types.property_values
 
         out["property_values"] = (
-            capo_iottwinmaker.types.property_values.deserialize_json(
+            capo_iottwinmaker.types.property_values._deserialize_json(
                 data["propertyValues"]
             )
         )

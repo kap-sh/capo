@@ -10,9 +10,9 @@ KafkaClusterSaslScramMechanism: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterSaslScramMechanism) -> str:
+def _serialize_json(value: KafkaClusterSaslScramMechanism) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KafkaClusterSaslScramMechanism:
+def _deserialize_json(data: str) -> KafkaClusterSaslScramMechanism:
     return cast(KafkaClusterSaslScramMechanism, data)

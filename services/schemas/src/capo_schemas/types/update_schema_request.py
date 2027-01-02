@@ -34,7 +34,7 @@ class UpdateSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSchemaRequest) -> dict:
+def _serialize_json(value: UpdateSchemaRequest) -> dict:
     out: dict = {}
     if "client_token_id" in value:
         out["ClientTokenId"] = value["client_token_id"]
@@ -45,5 +45,5 @@ def serialize_json(value: UpdateSchemaRequest) -> dict:
     if "type" in value:
         import capo_schemas.types.type
 
-        out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
+        out["Type"] = capo_schemas.types.type._serialize_json(value["type"])
     return out

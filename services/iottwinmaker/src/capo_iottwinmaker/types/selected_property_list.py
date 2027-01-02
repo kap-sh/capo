@@ -9,5 +9,5 @@ SelectedPropertyList: TypeAlias = list["capo_iottwinmaker.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedPropertyList) -> list:
+def _serialize_json(value: SelectedPropertyList) -> list:
     return list(value)

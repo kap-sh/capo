@@ -16,26 +16,26 @@ class AccountRecoverySettingType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountRecoverySettingType) -> dict:
+def _serialize_aws_json_1_1(value: AccountRecoverySettingType) -> dict:
     out: dict = {}
     if "recovery_mechanisms" in value:
         import capo_cognito_identity_provider.types.recovery_mechanisms_type
 
         out["RecoveryMechanisms"] = (
-            capo_cognito_identity_provider.types.recovery_mechanisms_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.recovery_mechanisms_type._serialize_aws_json_1_1(
                 value["recovery_mechanisms"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountRecoverySettingType:
+def _deserialize_aws_json_1_1(data: dict) -> AccountRecoverySettingType:
     out: AccountRecoverySettingType = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryMechanisms") is not None:
         import capo_cognito_identity_provider.types.recovery_mechanisms_type
 
         out["recovery_mechanisms"] = (
-            capo_cognito_identity_provider.types.recovery_mechanisms_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.recovery_mechanisms_type._deserialize_aws_json_1_1(
                 data["RecoveryMechanisms"]
             )
         )

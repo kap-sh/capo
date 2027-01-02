@@ -64,7 +64,7 @@ class InferenceRecommendationsJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
     out: InferenceRecommendationsJob = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:
         out["job_name"] = data["JobName"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
         import capo_sagemaker.types.recommendation_job_type
 
         out["job_type"] = (
-            capo_sagemaker.types.recommendation_job_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_type._deserialize_aws_json_1_1(
                 data["JobType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
         import capo_sagemaker.types.recommendation_job_status
 
         out["status"] = (
-            capo_sagemaker.types.recommendation_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
         import capo_sagemaker.types.timestamp
 
         out["completion_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompletionTime"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

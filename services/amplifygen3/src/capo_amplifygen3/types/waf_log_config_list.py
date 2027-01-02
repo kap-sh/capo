@@ -9,12 +9,12 @@ WafLogConfigList: TypeAlias = list["capo_amplifygen3.types.waf_log_config.WafLog
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WafLogConfigList:
+def _deserialize_json(data: list) -> WafLogConfigList:
     import capo_amplifygen3.types.waf_log_config
 
     out: WafLogConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.waf_log_config.deserialize_json(item))
+        out.append(capo_amplifygen3.types.waf_log_config._deserialize_json(item))
     return out

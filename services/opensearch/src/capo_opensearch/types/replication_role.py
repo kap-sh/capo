@@ -9,5 +9,5 @@ ReplicationRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReplicationRole:
+def _deserialize_json(data: str) -> ReplicationRole:
     return cast(ReplicationRole, data)

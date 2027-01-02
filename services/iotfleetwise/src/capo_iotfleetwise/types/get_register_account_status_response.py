@@ -34,7 +34,7 @@ class GetRegisterAccountStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
     out: GetRegisterAccountStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("customerAccountId") is not None:
         out["customer_account_id"] = data["customerAccountId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
         import capo_iotfleetwise.types.registration_status
 
         out["account_status"] = (
-            capo_iotfleetwise.types.registration_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.registration_status._deserialize_aws_json_1_0(
                 data["accountStatus"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
         import capo_iotfleetwise.types.timestream_registration_response
 
         out["timestream_registration_response"] = (
-            capo_iotfleetwise.types.timestream_registration_response.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestream_registration_response._deserialize_aws_json_1_0(
                 data["timestreamRegistrationResponse"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
         import capo_iotfleetwise.types.iam_registration_response
 
         out["iam_registration_response"] = (
-            capo_iotfleetwise.types.iam_registration_response.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.iam_registration_response._deserialize_aws_json_1_0(
                 data["iamRegistrationResponse"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["creation_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTime"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRegisterAccountStatusResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["last_modification_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModificationTime"]
             )
         )

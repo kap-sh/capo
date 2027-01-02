@@ -17,7 +17,7 @@ class UpdateMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorInput) -> dict:
+def _serialize_json(value: UpdateMonitorInput) -> dict:
     out: dict = {}
     out["aggregationPeriod"] = value["aggregation_period"]
     return out

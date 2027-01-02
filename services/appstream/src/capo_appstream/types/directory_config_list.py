@@ -11,32 +11,34 @@ DirectoryConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DirectoryConfigList:
+def _deserialize_aws_json_1_1(data: list) -> DirectoryConfigList:
     import capo_appstream.types.directory_config
 
     out: DirectoryConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.directory_config.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_appstream.types.directory_config._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DirectoryConfigList:
+def _deserialize_cbor(data: list) -> DirectoryConfigList:
     import capo_appstream.types.directory_config
 
     out: DirectoryConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.directory_config.deserialize_cbor(item))
+        out.append(capo_appstream.types.directory_config._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: DirectoryConfigList) -> list[Any]:
+def _redact_sensitive(value: DirectoryConfigList) -> list[Any]:
     import capo_appstream.types.directory_config
 
     return [
-        capo_appstream.types.directory_config.redact_sensitive(item) for item in value
+        capo_appstream.types.directory_config._redact_sensitive(item) for item in value
     ]

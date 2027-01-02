@@ -19,7 +19,7 @@ class AnalyticsWidgetSortOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetSortOrder) -> dict:
+def _serialize_json(value: AnalyticsWidgetSortOrder) -> dict:
     out: dict = {}
     if "metric_alias" in value:
         out["MetricAlias"] = value["metric_alias"]
@@ -27,14 +27,14 @@ def serialize_json(value: AnalyticsWidgetSortOrder) -> dict:
         import capo_connect.types.analytics_widget_sort_direction
 
         out["Direction"] = (
-            capo_connect.types.analytics_widget_sort_direction.serialize_json(
+            capo_connect.types.analytics_widget_sort_direction._serialize_json(
                 value["direction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsWidgetSortOrder:
+def _deserialize_json(data: dict) -> AnalyticsWidgetSortOrder:
     out: AnalyticsWidgetSortOrder = {}  # type: ignore[typeddict-item]
     if data.get("MetricAlias") is not None:
         out["metric_alias"] = data["MetricAlias"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetSortOrder:
         import capo_connect.types.analytics_widget_sort_direction
 
         out["direction"] = (
-            capo_connect.types.analytics_widget_sort_direction.deserialize_json(
+            capo_connect.types.analytics_widget_sort_direction._deserialize_json(
                 data["Direction"]
             )
         )

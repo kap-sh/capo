@@ -25,7 +25,7 @@ class GetConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetConnectionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: GetConnectionRequest) -> dict:
         import capo_glue.types.compute_environment
 
         out["ApplyOverrideForComputeEnvironment"] = (
-            capo_glue.types.compute_environment.serialize_aws_json_1_1(
+            capo_glue.types.compute_environment._serialize_aws_json_1_1(
                 value["apply_override_for_compute_environment"]
             )
         )

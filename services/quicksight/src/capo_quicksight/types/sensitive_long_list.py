@@ -11,13 +11,13 @@ SensitiveLongList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveLongList) -> list:
+def _serialize_json(value: SensitiveLongList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SensitiveLongList:
+def _deserialize_json(data: list) -> SensitiveLongList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: SensitiveLongList) -> list[Any]:
+def _redact_sensitive(value: SensitiveLongList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

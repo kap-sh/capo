@@ -11,7 +11,7 @@ NotebookInstanceSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NotebookInstanceSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> NotebookInstanceSummaryList:
     import capo_sagemaker.types.notebook_instance_summary
 
     out: NotebookInstanceSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> NotebookInstanceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.notebook_instance_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_summary._deserialize_aws_json_1_1(
                 item
             )
         )

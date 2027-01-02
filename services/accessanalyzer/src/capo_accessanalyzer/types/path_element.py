@@ -37,7 +37,7 @@ PathElement: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PathElement:
+def _deserialize_json(data: dict) -> PathElement:
     if data.get("index") is not None:
         return {"index": data["index"]}
     elif data.get("key") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> PathElement:
         import capo_accessanalyzer.types.substring
 
         return {
-            "substring": capo_accessanalyzer.types.substring.deserialize_json(
+            "substring": capo_accessanalyzer.types.substring._deserialize_json(
                 data["substring"]
             )
         }

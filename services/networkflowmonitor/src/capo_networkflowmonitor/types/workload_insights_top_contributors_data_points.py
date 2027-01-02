@@ -11,7 +11,7 @@ WorkloadInsightsTopContributorsDataPoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkloadInsightsTopContributorsDataPoints:
+def _deserialize_json(data: list) -> WorkloadInsightsTopContributorsDataPoints:
     import capo_networkflowmonitor.types.workload_insights_top_contributors_data_point
 
     out: WorkloadInsightsTopContributorsDataPoints = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WorkloadInsightsTopContributorsDataPoints:
         if item is None:
             continue
         out.append(
-            capo_networkflowmonitor.types.workload_insights_top_contributors_data_point.deserialize_json(
+            capo_networkflowmonitor.types.workload_insights_top_contributors_data_point._deserialize_json(
                 item
             )
         )

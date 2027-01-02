@@ -31,7 +31,7 @@ class PutPermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
     out: dict = {}
     if "event_bus_name" in value:
         out["EventBusName"] = value["event_bus_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
     if "condition" in value:
         import capo_eventbridge.types.condition
 
-        out["Condition"] = capo_eventbridge.types.condition.serialize_aws_json_1_1(
+        out["Condition"] = capo_eventbridge.types.condition._serialize_aws_json_1_1(
             value["condition"]
         )
     if "policy" in value:

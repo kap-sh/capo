@@ -11,12 +11,12 @@ FoundationModelSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FoundationModelSummaryList:
+def _deserialize_json(data: list) -> FoundationModelSummaryList:
     import capo_bedrock.types.foundation_model_summary
 
     out: FoundationModelSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.foundation_model_summary.deserialize_json(item))
+        out.append(capo_bedrock.types.foundation_model_summary._deserialize_json(item))
     return out

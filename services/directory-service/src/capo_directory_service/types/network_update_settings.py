@@ -19,13 +19,13 @@ class NetworkUpdateSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkUpdateSettings) -> dict:
+def _serialize_aws_json_1_1(value: NetworkUpdateSettings) -> dict:
     out: dict = {}
     if "network_type" in value:
         import capo_directory_service.types.network_type
 
         out["NetworkType"] = (
-            capo_directory_service.types.network_type.serialize_aws_json_1_1(
+            capo_directory_service.types.network_type._serialize_aws_json_1_1(
                 value["network_type"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: NetworkUpdateSettings) -> dict:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["CustomerDnsIpsV6"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_aws_json_1_1(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_aws_json_1_1(
                 value["customer_dns_ips_v6"]
             )
         )
@@ -41,19 +41,19 @@ def serialize_aws_json_1_1(value: NetworkUpdateSettings) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkUpdateSettings) -> dict:
+def _serialize_cbor(value: NetworkUpdateSettings) -> dict:
     out: dict = {}
     if "network_type" in value:
         import capo_directory_service.types.network_type
 
-        out["NetworkType"] = capo_directory_service.types.network_type.serialize_cbor(
+        out["NetworkType"] = capo_directory_service.types.network_type._serialize_cbor(
             value["network_type"]
         )
     if "customer_dns_ips_v6" in value:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["CustomerDnsIpsV6"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_cbor(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_cbor(
                 value["customer_dns_ips_v6"]
             )
         )

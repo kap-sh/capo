@@ -23,7 +23,7 @@ class GenerationResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerationResults:
+def _deserialize_json(data: dict) -> GenerationResults:
     out: GenerationResults = {}  # type: ignore[typeddict-item]
     if data.get("sessionsMatched") is not None:
         out["sessions_matched"] = data["sessionsMatched"]

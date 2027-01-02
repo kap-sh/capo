@@ -16,7 +16,7 @@ class DBClusterGroupMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupMember:
+def _deserialize_query(el: Element) -> DBClusterGroupMember:
     out: DBClusterGroupMember = {}  # type: ignore[typeddict-item]
     child_db_cluster_arn = el.find("DBClusterArn")
     if child_db_cluster_arn is not None:

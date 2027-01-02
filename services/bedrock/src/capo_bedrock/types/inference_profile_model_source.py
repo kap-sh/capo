@@ -21,7 +21,7 @@ InferenceProfileModelSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceProfileModelSource) -> dict:
+def _serialize_json(value: InferenceProfileModelSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InferenceProfileModelSource: cannot serialize unknown variant {value['$unknown']['name']!r}"

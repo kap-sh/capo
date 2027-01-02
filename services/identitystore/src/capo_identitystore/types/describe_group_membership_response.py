@@ -34,7 +34,7 @@ class DescribeGroupMembershipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGroupMembershipResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGroupMembershipResponse:
     out: DescribeGroupMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:
         out["identity_store_id"] = data["IdentityStoreId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGroupMembershipResponse:
     if data.get("MemberId") is not None:
         import capo_identitystore.types.member_id
 
-        out["member_id"] = capo_identitystore.types.member_id.deserialize_aws_json_1_1(
+        out["member_id"] = capo_identitystore.types.member_id._deserialize_aws_json_1_1(
             data["MemberId"]
         )
     else:
@@ -63,14 +63,18 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGroupMembershipResponse:
     if data.get("CreatedAt") is not None:
         import capo_identitystore.types.date_type
 
-        out["created_at"] = capo_identitystore.types.date_type.deserialize_aws_json_1_1(
-            data["CreatedAt"]
+        out["created_at"] = (
+            capo_identitystore.types.date_type._deserialize_aws_json_1_1(
+                data["CreatedAt"]
+            )
         )
     if data.get("UpdatedAt") is not None:
         import capo_identitystore.types.date_type
 
-        out["updated_at"] = capo_identitystore.types.date_type.deserialize_aws_json_1_1(
-            data["UpdatedAt"]
+        out["updated_at"] = (
+            capo_identitystore.types.date_type._deserialize_aws_json_1_1(
+                data["UpdatedAt"]
+            )
         )
     if data.get("CreatedBy") is not None:
         out["created_by"] = data["CreatedBy"]

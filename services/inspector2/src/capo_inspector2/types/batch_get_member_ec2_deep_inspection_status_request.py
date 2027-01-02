@@ -14,12 +14,12 @@ class BatchGetMemberEc2DeepInspectionStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMemberEc2DeepInspectionStatusRequest) -> dict:
+def _serialize_json(value: BatchGetMemberEc2DeepInspectionStatusRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_inspector2.types.account_id_set
 
-        out["accountIds"] = capo_inspector2.types.account_id_set.serialize_json(
+        out["accountIds"] = capo_inspector2.types.account_id_set._serialize_json(
             value["account_ids"]
         )
     return out

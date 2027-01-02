@@ -11,13 +11,13 @@ RefererPatternList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefererPatternList) -> list:
+def _serialize_json(value: RefererPatternList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RefererPatternList:
+def _deserialize_json(data: list) -> RefererPatternList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: RefererPatternList) -> list[Any]:
+def _redact_sensitive(value: RefererPatternList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

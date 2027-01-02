@@ -11,7 +11,7 @@ BatchGetDevicePositionErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetDevicePositionErrorList:
+def _deserialize_json(data: list) -> BatchGetDevicePositionErrorList:
     import capo_location.types.batch_get_device_position_error
 
     out: BatchGetDevicePositionErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchGetDevicePositionErrorList:
         if item is None:
             continue
         out.append(
-            capo_location.types.batch_get_device_position_error.deserialize_json(item)
+            capo_location.types.batch_get_device_position_error._deserialize_json(item)
         )
     return out

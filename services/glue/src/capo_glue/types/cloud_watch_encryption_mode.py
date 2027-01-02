@@ -9,9 +9,9 @@ CloudWatchEncryptionMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchEncryptionMode) -> str:
+def _serialize_aws_json_1_1(value: CloudWatchEncryptionMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CloudWatchEncryptionMode:
+def _deserialize_aws_json_1_1(data: str) -> CloudWatchEncryptionMode:
     return cast(CloudWatchEncryptionMode, data)

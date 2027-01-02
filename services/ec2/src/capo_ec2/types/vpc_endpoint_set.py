@@ -11,19 +11,19 @@ VpcEndpointSet: TypeAlias = list["capo_ec2.types.vpc_endpoint.VpcEndpoint"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEndpointSet:
+def _deserialize_ec2_query(el: Element) -> VpcEndpointSet:
     import capo_ec2.types.vpc_endpoint
 
     out: VpcEndpointSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.vpc_endpoint.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpc_endpoint._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VpcEndpointSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> VpcEndpointSet:
     import capo_ec2.types.vpc_endpoint
 
     out: VpcEndpointSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.vpc_endpoint.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpc_endpoint._deserialize_ec2_query(child))
     return out

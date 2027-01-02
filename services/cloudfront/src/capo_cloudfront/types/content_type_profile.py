@@ -21,23 +21,23 @@ class ContentTypeProfile(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ContentTypeProfile, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ContentTypeProfile, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.format
 
-    capo_cloudfront.types.format.serialize_xml(value["format"], el, "Format")
+    capo_cloudfront.types.format._serialize_xml(value["format"], el, "Format")
     if "profile_id" in value:
         SubElement(el, "ProfileId").text = str(value["profile_id"])
     SubElement(el, "ContentType").text = str(value["content_type"])
 
 
-def deserialize_xml(el: Element) -> ContentTypeProfile:
+def _deserialize_xml(el: Element) -> ContentTypeProfile:
     out: ContentTypeProfile = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")
     if child_format is not None:
         import capo_cloudfront.types.format
 
-        out["format"] = capo_cloudfront.types.format.deserialize_xml(child_format)
+        out["format"] = capo_cloudfront.types.format._deserialize_xml(child_format)
     else:
         import typing
 

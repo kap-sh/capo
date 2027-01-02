@@ -16,14 +16,14 @@ class AwsEc2SecurityGroupPrefixListId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2SecurityGroupPrefixListId) -> dict:
+def _serialize_json(value: AwsEc2SecurityGroupPrefixListId) -> dict:
     out: dict = {}
     if "prefix_list_id" in value:
         out["PrefixListId"] = value["prefix_list_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2SecurityGroupPrefixListId:
+def _deserialize_json(data: dict) -> AwsEc2SecurityGroupPrefixListId:
     out: AwsEc2SecurityGroupPrefixListId = {}  # type: ignore[typeddict-item]
     if data.get("PrefixListId") is not None:
         out["prefix_list_id"] = data["PrefixListId"]

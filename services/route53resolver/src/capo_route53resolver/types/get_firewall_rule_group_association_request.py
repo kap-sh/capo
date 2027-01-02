@@ -16,7 +16,7 @@ class GetFirewallRuleGroupAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFirewallRuleGroupAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFirewallRuleGroupAssociationRequest) -> dict:
     out: dict = {}
     out["FirewallRuleGroupAssociationId"] = value["firewall_rule_group_association_id"]
     return out

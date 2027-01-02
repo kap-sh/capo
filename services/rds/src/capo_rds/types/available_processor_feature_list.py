@@ -13,19 +13,19 @@ AvailableProcessorFeatureList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableProcessorFeatureList:
+def _deserialize_query(el: Element) -> AvailableProcessorFeatureList:
     import capo_rds.types.available_processor_feature
 
     out: AvailableProcessorFeatureList = []
     for child in el.findall("AvailableProcessorFeature"):
-        out.append(capo_rds.types.available_processor_feature.deserialize_query(child))
+        out.append(capo_rds.types.available_processor_feature._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AvailableProcessorFeatureList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AvailableProcessorFeatureList:
     import capo_rds.types.available_processor_feature
 
     out: AvailableProcessorFeatureList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.available_processor_feature.deserialize_query(child))
+        out.append(capo_rds.types.available_processor_feature._deserialize_query(child))
     return out

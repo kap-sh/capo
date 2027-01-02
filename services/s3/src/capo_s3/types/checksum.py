@@ -50,7 +50,7 @@ class Checksum(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Checksum:
+def _deserialize_xml(el: Element) -> Checksum:
     out: Checksum = {}  # type: ignore[typeddict-item]
     child_checksum_crc32 = el.find("ChecksumCRC32")
     if child_checksum_crc32 is not None:
@@ -86,7 +86,7 @@ def deserialize_xml(el: Element) -> Checksum:
     if child_checksum_type is not None:
         import capo_s3.types.checksum_type
 
-        out["checksum_type"] = capo_s3.types.checksum_type.deserialize_xml(
+        out["checksum_type"] = capo_s3.types.checksum_type._deserialize_xml(
             child_checksum_type
         )
     return out

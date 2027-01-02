@@ -29,7 +29,7 @@ class InsightImpactGraphService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightImpactGraphService:
+def _deserialize_json(data: dict) -> InsightImpactGraphService:
     out: InsightImpactGraphService = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:
         out["reference_id"] = data["ReferenceId"]
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> InsightImpactGraphService:
     if data.get("Names") is not None:
         import capo_xray.types.service_names
 
-        out["names"] = capo_xray.types.service_names.deserialize_json(data["Names"])
+        out["names"] = capo_xray.types.service_names._deserialize_json(data["Names"])
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
     if data.get("Edges") is not None:
         import capo_xray.types.insight_impact_graph_edge_list
 
-        out["edges"] = capo_xray.types.insight_impact_graph_edge_list.deserialize_json(
+        out["edges"] = capo_xray.types.insight_impact_graph_edge_list._deserialize_json(
             data["Edges"]
         )
     return out

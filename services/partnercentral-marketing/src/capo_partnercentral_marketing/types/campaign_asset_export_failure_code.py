@@ -13,5 +13,5 @@ CampaignAssetExportFailureCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CampaignAssetExportFailureCode:
+def _deserialize_cbor(data: str) -> CampaignAssetExportFailureCode:
     return cast(CampaignAssetExportFailureCode, data)

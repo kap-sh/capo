@@ -24,13 +24,13 @@ class S3JobDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3JobDefinition) -> dict:
+def _serialize_json(value: S3JobDefinition) -> dict:
     out: dict = {}
     if "bucket_criteria" in value:
         import capo_macie2.types.s3_bucket_criteria_for_job
 
         out["bucketCriteria"] = (
-            capo_macie2.types.s3_bucket_criteria_for_job.serialize_json(
+            capo_macie2.types.s3_bucket_criteria_for_job._serialize_json(
                 value["bucket_criteria"]
             )
         )
@@ -38,24 +38,24 @@ def serialize_json(value: S3JobDefinition) -> dict:
         import capo_macie2.types.__list_of_s3_bucket_definition_for_job
 
         out["bucketDefinitions"] = (
-            capo_macie2.types.__list_of_s3_bucket_definition_for_job.serialize_json(
+            capo_macie2.types.__list_of_s3_bucket_definition_for_job._serialize_json(
                 value["bucket_definitions"]
             )
         )
     if "scoping" in value:
         import capo_macie2.types.scoping
 
-        out["scoping"] = capo_macie2.types.scoping.serialize_json(value["scoping"])
+        out["scoping"] = capo_macie2.types.scoping._serialize_json(value["scoping"])
     return out
 
 
-def deserialize_json(data: dict) -> S3JobDefinition:
+def _deserialize_json(data: dict) -> S3JobDefinition:
     out: S3JobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("bucketCriteria") is not None:
         import capo_macie2.types.s3_bucket_criteria_for_job
 
         out["bucket_criteria"] = (
-            capo_macie2.types.s3_bucket_criteria_for_job.deserialize_json(
+            capo_macie2.types.s3_bucket_criteria_for_job._deserialize_json(
                 data["bucketCriteria"]
             )
         )
@@ -63,12 +63,12 @@ def deserialize_json(data: dict) -> S3JobDefinition:
         import capo_macie2.types.__list_of_s3_bucket_definition_for_job
 
         out["bucket_definitions"] = (
-            capo_macie2.types.__list_of_s3_bucket_definition_for_job.deserialize_json(
+            capo_macie2.types.__list_of_s3_bucket_definition_for_job._deserialize_json(
                 data["bucketDefinitions"]
             )
         )
     if data.get("scoping") is not None:
         import capo_macie2.types.scoping
 
-        out["scoping"] = capo_macie2.types.scoping.deserialize_json(data["scoping"])
+        out["scoping"] = capo_macie2.types.scoping._deserialize_json(data["scoping"])
     return out

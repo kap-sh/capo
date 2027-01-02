@@ -13,20 +13,20 @@ RouteServerRouteInstallationDetails: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerRouteInstallationDetails:
+def _deserialize_ec2_query(el: Element) -> RouteServerRouteInstallationDetails:
     import capo_ec2.types.route_server_route_installation_detail
 
     out: RouteServerRouteInstallationDetails = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.route_server_route_installation_detail.deserialize_ec2_query(
+            capo_ec2.types.route_server_route_installation_detail._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> RouteServerRouteInstallationDetails:
     import capo_ec2.types.route_server_route_installation_detail
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: RouteServerRouteInstallationDetails = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.route_server_route_installation_detail.deserialize_ec2_query(
+            capo_ec2.types.route_server_route_installation_detail._deserialize_ec2_query(
                 child
             )
         )

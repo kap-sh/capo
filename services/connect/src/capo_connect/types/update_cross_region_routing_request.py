@@ -17,7 +17,7 @@ class UpdateCrossRegionRoutingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCrossRegionRoutingRequest) -> dict:
+def _serialize_json(value: UpdateCrossRegionRoutingRequest) -> dict:
     out: dict = {}
     out["IsolatedAll"] = value["isolated_all"]
     return out

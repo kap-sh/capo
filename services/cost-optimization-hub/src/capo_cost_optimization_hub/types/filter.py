@@ -56,7 +56,7 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Filter) -> dict:
+def _serialize_aws_json_1_0(value: Filter) -> dict:
     out: dict = {}
     if "restart_needed" in value:
         out["restartNeeded"] = value["restart_needed"]
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.implementation_effort_list
 
         out["implementationEfforts"] = (
-            capo_cost_optimization_hub.types.implementation_effort_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.implementation_effort_list._serialize_aws_json_1_0(
                 value["implementation_efforts"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.account_id_list
 
         out["accountIds"] = (
-            capo_cost_optimization_hub.types.account_id_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.account_id_list._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.region_list
 
         out["regions"] = (
-            capo_cost_optimization_hub.types.region_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.region_list._serialize_aws_json_1_0(
                 value["regions"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.resource_type_list
 
         out["resourceTypes"] = (
-            capo_cost_optimization_hub.types.resource_type_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_type_list._serialize_aws_json_1_0(
                 value["resource_types"]
             )
         )
@@ -98,21 +98,21 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.action_type_list
 
         out["actionTypes"] = (
-            capo_cost_optimization_hub.types.action_type_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.action_type_list._serialize_aws_json_1_0(
                 value["action_types"]
             )
         )
     if "tags" in value:
         import capo_cost_optimization_hub.types.tag_list
 
-        out["tags"] = capo_cost_optimization_hub.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_cost_optimization_hub.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "resource_ids" in value:
         import capo_cost_optimization_hub.types.resource_id_list
 
         out["resourceIds"] = (
-            capo_cost_optimization_hub.types.resource_id_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_id_list._serialize_aws_json_1_0(
                 value["resource_ids"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.resource_arn_list
 
         out["resourceArns"] = (
-            capo_cost_optimization_hub.types.resource_arn_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_arn_list._serialize_aws_json_1_0(
                 value["resource_arns"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_cost_optimization_hub.types.recommendation_id_list
 
         out["recommendationIds"] = (
-            capo_cost_optimization_hub.types.recommendation_id_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.recommendation_id_list._serialize_aws_json_1_0(
                 value["recommendation_ids"]
             )
         )

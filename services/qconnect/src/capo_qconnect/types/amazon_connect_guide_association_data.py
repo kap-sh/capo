@@ -14,14 +14,14 @@ class AmazonConnectGuideAssociationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonConnectGuideAssociationData) -> dict:
+def _serialize_json(value: AmazonConnectGuideAssociationData) -> dict:
     out: dict = {}
     if "flow_id" in value:
         out["flowId"] = value["flow_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AmazonConnectGuideAssociationData:
+def _deserialize_json(data: dict) -> AmazonConnectGuideAssociationData:
     out: AmazonConnectGuideAssociationData = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:
         out["flow_id"] = data["flowId"]

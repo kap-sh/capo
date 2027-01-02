@@ -39,14 +39,14 @@ class CreateGlossaryTermInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGlossaryTermInput) -> dict:
+def _serialize_json(value: CreateGlossaryTermInput) -> dict:
     out: dict = {}
     out["glossaryIdentifier"] = value["glossary_identifier"]
     out["name"] = value["name"]
     if "status" in value:
         import capo_datazone.types.glossary_term_status
 
-        out["status"] = capo_datazone.types.glossary_term_status.serialize_json(
+        out["status"] = capo_datazone.types.glossary_term_status._serialize_json(
             value["status"]
         )
     if "short_description" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: CreateGlossaryTermInput) -> dict:
     if "term_relations" in value:
         import capo_datazone.types.term_relations
 
-        out["termRelations"] = capo_datazone.types.term_relations.serialize_json(
+        out["termRelations"] = capo_datazone.types.term_relations._serialize_json(
             value["term_relations"]
         )
     if "client_token" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: CreateGlossaryTermInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateGlossaryTermInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGlossaryTermInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

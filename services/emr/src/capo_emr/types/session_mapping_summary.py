@@ -30,7 +30,7 @@ class SessionMappingSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionMappingSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SessionMappingSummary:
     out: SessionMappingSummary = {}  # type: ignore[typeddict-item]
     if data.get("StudioId") is not None:
         out["studio_id"] = data["StudioId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionMappingSummary:
     if data.get("IdentityType") is not None:
         import capo_emr.types.identity_type
 
-        out["identity_type"] = capo_emr.types.identity_type.deserialize_aws_json_1_1(
+        out["identity_type"] = capo_emr.types.identity_type._deserialize_aws_json_1_1(
             data["IdentityType"]
         )
     if data.get("SessionPolicyArn") is not None:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionMappingSummary:
     if data.get("CreationTime") is not None:
         import capo_emr.types.date
 
-        out["creation_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

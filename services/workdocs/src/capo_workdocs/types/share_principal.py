@@ -20,13 +20,13 @@ class SharePrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePrincipal) -> dict:
+def _serialize_json(value: SharePrincipal) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_workdocs.types.principal_type
 
-    out["Type"] = capo_workdocs.types.principal_type.serialize_json(value["type"])
+    out["Type"] = capo_workdocs.types.principal_type._serialize_json(value["type"])
     import capo_workdocs.types.role_type
 
-    out["Role"] = capo_workdocs.types.role_type.serialize_json(value["role"])
+    out["Role"] = capo_workdocs.types.role_type._serialize_json(value["role"])
     return out

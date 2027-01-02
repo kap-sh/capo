@@ -26,7 +26,7 @@ class TokenUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenUsage:
+def _deserialize_json(data: dict) -> TokenUsage:
     out: TokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:
         out["input_tokens"] = data["inputTokens"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> TokenUsage:
         import capo_bedrock_runtime.types.cache_details_list
 
         out["cache_details"] = (
-            capo_bedrock_runtime.types.cache_details_list.deserialize_json(
+            capo_bedrock_runtime.types.cache_details_list._deserialize_json(
                 data["cacheDetails"]
             )
         )

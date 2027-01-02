@@ -9,12 +9,12 @@ CodeSnippet: TypeAlias = list["capo_codeguru_security.types.code_line.CodeLine"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeSnippet:
+def _deserialize_json(data: list) -> CodeSnippet:
     import capo_codeguru_security.types.code_line
 
     out: CodeSnippet = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguru_security.types.code_line.deserialize_json(item))
+        out.append(capo_codeguru_security.types.code_line._deserialize_json(item))
     return out

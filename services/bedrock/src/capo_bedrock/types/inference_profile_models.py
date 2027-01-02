@@ -11,12 +11,12 @@ InferenceProfileModels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InferenceProfileModels:
+def _deserialize_json(data: list) -> InferenceProfileModels:
     import capo_bedrock.types.inference_profile_model
 
     out: InferenceProfileModels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.inference_profile_model.deserialize_json(item))
+        out.append(capo_bedrock.types.inference_profile_model._deserialize_json(item))
     return out

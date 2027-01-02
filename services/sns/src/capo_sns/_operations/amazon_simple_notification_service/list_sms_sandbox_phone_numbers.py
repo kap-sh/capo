@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "InternalError":
-            raise capo_sns.errors.internal_error_exception.InternalErrorException.from_query(
+            raise capo_sns.errors.internal_error_exception.InternalErrorException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_sns.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_sns.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "Throttled":
-            raise capo_sns.errors.throttled_exception.ThrottledException.from_query(
+            raise capo_sns.errors.throttled_exception.ThrottledException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_sns.types.list_sms_sandbox_phone_numbers_result.ListSMSSandboxPhoneNumbersResult:
     root = fromstring(response.read())
     result = root.find("ListSMSSandboxPhoneNumbersResult")
-    out: capo_sns.types.list_sms_sandbox_phone_numbers_result.ListSMSSandboxPhoneNumbersResult = capo_sns.types.list_sms_sandbox_phone_numbers_result.deserialize_query(
+    out: capo_sns.types.list_sms_sandbox_phone_numbers_result.ListSMSSandboxPhoneNumbersResult = capo_sns.types.list_sms_sandbox_phone_numbers_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_sns.types.list_sms_sandbox_phone_numbers_result.ListSMSSandboxPhoneNumbersResult:
     root = fromstring(await response.aread())
     result = root.find("ListSMSSandboxPhoneNumbersResult")
-    out: capo_sns.types.list_sms_sandbox_phone_numbers_result.ListSMSSandboxPhoneNumbersResult = capo_sns.types.list_sms_sandbox_phone_numbers_result.deserialize_query(
+    out: capo_sns.types.list_sms_sandbox_phone_numbers_result.ListSMSSandboxPhoneNumbersResult = capo_sns.types.list_sms_sandbox_phone_numbers_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListSMSSandboxPhoneNumbers"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.list_sms_sandbox_phone_numbers_input.serialize_query(
+    capo_sns.types.list_sms_sandbox_phone_numbers_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

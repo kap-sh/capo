@@ -23,7 +23,7 @@ class PublicIpv4PoolRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PublicIpv4PoolRange:
+def _deserialize_ec2_query(el: Element) -> PublicIpv4PoolRange:
     out: PublicIpv4PoolRange = {}  # type: ignore[typeddict-item]
     child_first_address = el.find("firstAddress")
     if child_first_address is not None:

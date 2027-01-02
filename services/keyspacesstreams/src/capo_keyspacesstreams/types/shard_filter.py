@@ -17,13 +17,13 @@ class ShardFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ShardFilter) -> dict:
+def _serialize_aws_json_1_0(value: ShardFilter) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_keyspacesstreams.types.shard_filter_type
 
         out["type"] = (
-            capo_keyspacesstreams.types.shard_filter_type.serialize_aws_json_1_0(
+            capo_keyspacesstreams.types.shard_filter_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )

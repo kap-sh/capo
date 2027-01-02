@@ -21,7 +21,7 @@ class ImageTestsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageTestsConfiguration) -> dict:
+def _serialize_json(value: ImageTestsConfiguration) -> dict:
     out: dict = {}
     if "image_tests_enabled" in value:
         out["imageTestsEnabled"] = value["image_tests_enabled"]
@@ -30,7 +30,7 @@ def serialize_json(value: ImageTestsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImageTestsConfiguration:
+def _deserialize_json(data: dict) -> ImageTestsConfiguration:
     out: ImageTestsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageTestsEnabled") is not None:
         out["image_tests_enabled"] = data["imageTestsEnabled"]

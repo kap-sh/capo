@@ -20,11 +20,11 @@ class UpdatePlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePlanRequest) -> dict:
+def _serialize_json(value: UpdatePlanRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.plan_definition
 
-    out["definition"] = capo_appmonetization.types.plan_definition.serialize_json(
+    out["definition"] = capo_appmonetization.types.plan_definition._serialize_json(
         value["definition"]
     )
     return out

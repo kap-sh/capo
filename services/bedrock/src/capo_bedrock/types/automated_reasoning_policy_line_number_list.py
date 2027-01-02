@@ -6,5 +6,5 @@ AutomatedReasoningPolicyLineNumberList: TypeAlias = list["int"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyLineNumberList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyLineNumberList:
     return [item for item in data if item is not None]

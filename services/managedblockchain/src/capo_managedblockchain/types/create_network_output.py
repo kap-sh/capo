@@ -20,7 +20,7 @@ class CreateNetworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNetworkOutput:
+def _deserialize_json(data: dict) -> CreateNetworkOutput:
     out: CreateNetworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("NetworkId") is not None:
         out["network_id"] = data["NetworkId"]

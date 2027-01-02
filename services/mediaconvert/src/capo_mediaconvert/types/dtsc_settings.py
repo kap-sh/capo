@@ -21,7 +21,7 @@ class DtscSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DtscSettings) -> dict:
+def _serialize_json(value: DtscSettings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
@@ -30,7 +30,7 @@ def serialize_json(value: DtscSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DtscSettings:
+def _deserialize_json(data: dict) -> DtscSettings:
     out: DtscSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]

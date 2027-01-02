@@ -19,17 +19,19 @@ class DocumentAccessControlEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAccessControlEntry) -> dict:
+def _serialize_json(value: DocumentAccessControlEntry) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent.types.access_control_principal_type
 
-    out["type"] = capo_bedrock_agent.types.access_control_principal_type.serialize_json(
-        value["type"]
+    out["type"] = (
+        capo_bedrock_agent.types.access_control_principal_type._serialize_json(
+            value["type"]
+        )
     )
     import capo_bedrock_agent.types.access_control_access
 
-    out["access"] = capo_bedrock_agent.types.access_control_access.serialize_json(
+    out["access"] = capo_bedrock_agent.types.access_control_access._serialize_json(
         value["access"]
     )
     return out

@@ -14,9 +14,9 @@ RouteTableAssociationStateCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> RouteTableAssociationStateCode:
+def _from_ec2_query_text(text: str) -> RouteTableAssociationStateCode:
     return cast(RouteTableAssociationStateCode, text)
 
 
-def deserialize_ec2_query(el: Element) -> RouteTableAssociationStateCode:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> RouteTableAssociationStateCode:
+    return _from_ec2_query_text(el.text or "")

@@ -9,7 +9,7 @@ class FieldForReranking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldForReranking) -> dict:
+def _serialize_json(value: FieldForReranking) -> dict:
     out: dict = {}
     out["fieldName"] = value["field_name"]
     return out

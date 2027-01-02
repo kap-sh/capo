@@ -9,5 +9,5 @@ ReplicationTypes: TypeAlias = list["capo_mgn.types.replication_type.ReplicationT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationTypes) -> list:
+def _serialize_json(value: ReplicationTypes) -> list:
     return list(value)

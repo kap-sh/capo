@@ -8,6 +8,6 @@ class RemoveFacetFromObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveFacetFromObjectResponse:
+def _deserialize_json(data: dict) -> RemoveFacetFromObjectResponse:
     out: RemoveFacetFromObjectResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -26,7 +26,7 @@ class GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse:
     out: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse = {}  # type: ignore[typeddict-item]
@@ -42,14 +42,14 @@ def deserialize_json(
         import capo_bedrock.types.automated_reasoning_policy_build_result_assets
 
         out["build_workflow_assets"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_assets.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_result_assets._deserialize_json(
                 data["buildWorkflowAssets"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -57,7 +57,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_result_assets
 
         out["build_workflow_assets"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_assets.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_result_assets._redact_sensitive(
                 value["build_workflow_assets"]
             )
         )

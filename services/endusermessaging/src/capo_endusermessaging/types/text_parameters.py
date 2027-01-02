@@ -21,7 +21,7 @@ class TextParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextParameters) -> dict:
+def _serialize_json(value: TextParameters) -> dict:
     out: dict = {}
     if "inline_template_body" in value:
         out["inlineTemplateBody"] = value["inline_template_body"]
@@ -29,14 +29,14 @@ def serialize_json(value: TextParameters) -> dict:
         import capo_endusermessaging.types.destination_country_parameters
 
         out["destinationCountryParameters"] = (
-            capo_endusermessaging.types.destination_country_parameters.serialize_json(
+            capo_endusermessaging.types.destination_country_parameters._serialize_json(
                 value["destination_country_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextParameters:
+def _deserialize_json(data: dict) -> TextParameters:
     out: TextParameters = {}  # type: ignore[typeddict-item]
     if data.get("inlineTemplateBody") is not None:
         out["inline_template_body"] = data["inlineTemplateBody"]
@@ -44,14 +44,14 @@ def deserialize_json(data: dict) -> TextParameters:
         import capo_endusermessaging.types.destination_country_parameters
 
         out["destination_country_parameters"] = (
-            capo_endusermessaging.types.destination_country_parameters.deserialize_json(
+            capo_endusermessaging.types.destination_country_parameters._deserialize_json(
                 data["destinationCountryParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TextParameters) -> dict[str, Any]:
+def _redact_sensitive(value: TextParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_template_body" in value:
         out["inline_template_body"] = "*** Sensitive Data Redacted ***"
@@ -59,7 +59,7 @@ def redact_sensitive(value: TextParameters) -> dict[str, Any]:
         import capo_endusermessaging.types.destination_country_parameters
 
         out["destination_country_parameters"] = (
-            capo_endusermessaging.types.destination_country_parameters.redact_sensitive(
+            capo_endusermessaging.types.destination_country_parameters._redact_sensitive(
                 value["destination_country_parameters"]
             )
         )

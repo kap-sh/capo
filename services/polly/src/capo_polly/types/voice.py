@@ -59,22 +59,22 @@ class Voice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Voice:
+def _deserialize_json(data: dict) -> Voice:
     out: Voice = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("Gender") is not None:
         import capo_polly.types.gender
 
-        out["gender"] = capo_polly.types.gender.deserialize_json(data["Gender"])
+        out["gender"] = capo_polly.types.gender._deserialize_json(data["Gender"])
     if data.get("Id") is not None:
         import capo_polly.types.voice_id
 
-        out["id"] = capo_polly.types.voice_id.deserialize_json(data["Id"])
+        out["id"] = capo_polly.types.voice_id._deserialize_json(data["Id"])
     if data.get("LanguageCode") is not None:
         import capo_polly.types.language_code
 
-        out["language_code"] = capo_polly.types.language_code.deserialize_json(
+        out["language_code"] = capo_polly.types.language_code._deserialize_json(
             data["LanguageCode"]
         )
     if data.get("LanguageName") is not None:
@@ -84,32 +84,32 @@ def deserialize_json(data: dict) -> Voice:
     if data.get("Origin") is not None:
         import capo_polly.types.voice_origin
 
-        out["origin"] = capo_polly.types.voice_origin.deserialize_json(data["Origin"])
+        out["origin"] = capo_polly.types.voice_origin._deserialize_json(data["Origin"])
     if data.get("Status") is not None:
         import capo_polly.types.voice_status
 
-        out["status"] = capo_polly.types.voice_status.deserialize_json(data["Status"])
+        out["status"] = capo_polly.types.voice_status._deserialize_json(data["Status"])
     if data.get("StatusReason") is not None:
         out["status_reason"] = data["StatusReason"]
     if data.get("AdditionalLanguageCodes") is not None:
         import capo_polly.types.language_code_list
 
         out["additional_language_codes"] = (
-            capo_polly.types.language_code_list.deserialize_json(
+            capo_polly.types.language_code_list._deserialize_json(
                 data["AdditionalLanguageCodes"]
             )
         )
     if data.get("SupportedEngines") is not None:
         import capo_polly.types.engine_list
 
-        out["supported_engines"] = capo_polly.types.engine_list.deserialize_json(
+        out["supported_engines"] = capo_polly.types.engine_list._deserialize_json(
             data["SupportedEngines"]
         )
     if data.get("VoiceCreationData") is not None:
         import capo_polly.types.voice_creation_data
 
         out["voice_creation_data"] = (
-            capo_polly.types.voice_creation_data.deserialize_json(
+            capo_polly.types.voice_creation_data._deserialize_json(
                 data["VoiceCreationData"]
             )
         )
@@ -117,26 +117,26 @@ def deserialize_json(data: dict) -> Voice:
         import capo_polly.types.customer_managed_encryption
 
         out["customer_managed_encryption"] = (
-            capo_polly.types.customer_managed_encryption.deserialize_json(
+            capo_polly.types.customer_managed_encryption._deserialize_json(
                 data["CustomerManagedEncryption"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_polly.types.date_time
 
-        out["creation_time"] = capo_polly.types.date_time.deserialize_json(
+        out["creation_time"] = capo_polly.types.date_time._deserialize_json(
             data["CreationTime"]
         )
     return out
 
 
-def redact_sensitive(value: Voice) -> dict[str, Any]:
+def _redact_sensitive(value: Voice) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_creation_data" in value:
         import capo_polly.types.voice_creation_data
 
         out["voice_creation_data"] = (
-            capo_polly.types.voice_creation_data.redact_sensitive(
+            capo_polly.types.voice_creation_data._redact_sensitive(
                 value["voice_creation_data"]
             )
         )

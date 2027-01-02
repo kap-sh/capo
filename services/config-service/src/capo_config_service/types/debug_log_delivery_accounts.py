@@ -11,9 +11,9 @@ DebugLogDeliveryAccounts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DebugLogDeliveryAccounts) -> list:
+def _serialize_aws_json_1_1(value: DebugLogDeliveryAccounts) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> DebugLogDeliveryAccounts:
+def _deserialize_aws_json_1_1(data: list) -> DebugLogDeliveryAccounts:
     return [item for item in data if item is not None]

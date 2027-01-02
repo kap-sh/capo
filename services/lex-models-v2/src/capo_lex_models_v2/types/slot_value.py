@@ -16,14 +16,14 @@ class SlotValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotValue) -> dict:
+def _serialize_json(value: SlotValue) -> dict:
     out: dict = {}
     if "interpreted_value" in value:
         out["interpretedValue"] = value["interpreted_value"]
     return out
 
 
-def deserialize_json(data: dict) -> SlotValue:
+def _deserialize_json(data: dict) -> SlotValue:
     out: SlotValue = {}  # type: ignore[typeddict-item]
     if data.get("interpretedValue") is not None:
         out["interpreted_value"] = data["interpretedValue"]

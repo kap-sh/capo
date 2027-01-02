@@ -20,14 +20,14 @@ class FaultRootCauseEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FaultRootCauseEntity:
+def _deserialize_json(data: dict) -> FaultRootCauseEntity:
     out: FaultRootCauseEntity = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Exceptions") is not None:
         import capo_xray.types.root_cause_exceptions
 
-        out["exceptions"] = capo_xray.types.root_cause_exceptions.deserialize_json(
+        out["exceptions"] = capo_xray.types.root_cause_exceptions._deserialize_json(
             data["Exceptions"]
         )
     if data.get("Remote") is not None:

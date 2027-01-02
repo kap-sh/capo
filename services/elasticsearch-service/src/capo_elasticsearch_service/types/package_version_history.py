@@ -24,7 +24,7 @@ class PackageVersionHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageVersionHistory:
+def _deserialize_json(data: dict) -> PackageVersionHistory:
     out: PackageVersionHistory = {}  # type: ignore[typeddict-item]
     if data.get("PackageVersion") is not None:
         out["package_version"] = data["PackageVersion"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PackageVersionHistory:
         import capo_elasticsearch_service.types.created_at
 
         out["created_at"] = (
-            capo_elasticsearch_service.types.created_at.deserialize_json(
+            capo_elasticsearch_service.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )

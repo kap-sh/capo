@@ -19,7 +19,7 @@ class VcenterBasedRemoteInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VcenterBasedRemoteInfo:
+def _deserialize_json(data: dict) -> VcenterBasedRemoteInfo:
     out: VcenterBasedRemoteInfo = {}  # type: ignore[typeddict-item]
     if data.get("vcenterConfigurationTimeStamp") is not None:
         out["vcenter_configuration_time_stamp"] = data["vcenterConfigurationTimeStamp"]

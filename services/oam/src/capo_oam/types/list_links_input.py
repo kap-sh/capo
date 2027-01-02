@@ -19,7 +19,7 @@ class ListLinksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLinksInput) -> dict:
+def _serialize_json(value: ListLinksInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

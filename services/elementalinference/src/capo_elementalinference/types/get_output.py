@@ -27,7 +27,7 @@ class GetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOutput:
+def _deserialize_json(data: dict) -> GetOutput:
     out: GetOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetOutput:
         import capo_elementalinference.types.output_config
 
         out["output_config"] = (
-            capo_elementalinference.types.output_config.deserialize_json(
+            capo_elementalinference.types.output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetOutput:
     if data.get("status") is not None:
         import capo_elementalinference.types.output_status
 
-        out["status"] = capo_elementalinference.types.output_status.deserialize_json(
+        out["status"] = capo_elementalinference.types.output_status._deserialize_json(
             data["status"]
         )
     else:

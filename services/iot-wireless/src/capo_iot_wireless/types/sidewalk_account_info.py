@@ -19,7 +19,7 @@ class SidewalkAccountInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkAccountInfo) -> dict:
+def _serialize_json(value: SidewalkAccountInfo) -> dict:
     out: dict = {}
     if "amazon_id" in value:
         out["AmazonId"] = value["amazon_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: SidewalkAccountInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SidewalkAccountInfo:
+def _deserialize_json(data: dict) -> SidewalkAccountInfo:
     out: SidewalkAccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("AmazonId") is not None:
         out["amazon_id"] = data["AmazonId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SidewalkAccountInfo:
     return out
 
 
-def redact_sensitive(value: SidewalkAccountInfo) -> dict[str, Any]:
+def _redact_sensitive(value: SidewalkAccountInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_server_private_key" in value:
         out["app_server_private_key"] = "*** Sensitive Data Redacted ***"

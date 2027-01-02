@@ -16,14 +16,14 @@ class MSTeamsChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MSTeamsChannel) -> dict:
+def _serialize_json(value: MSTeamsChannel) -> dict:
     out: dict = {}
     out["channelName"] = value["channel_name"]
     out["channelId"] = value["channel_id"]
     return out
 
 
-def deserialize_json(data: dict) -> MSTeamsChannel:
+def _deserialize_json(data: dict) -> MSTeamsChannel:
     out: MSTeamsChannel = {}  # type: ignore[typeddict-item]
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]

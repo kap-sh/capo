@@ -9,7 +9,7 @@ ObjectLockRetainUntilDate: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ObjectLockRetainUntilDate) -> str:
+def _to_xml_text(value: ObjectLockRetainUntilDate) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -18,13 +18,13 @@ def to_xml_text(value: ObjectLockRetainUntilDate) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def from_xml_text(text: str) -> ObjectLockRetainUntilDate:
+def _from_xml_text(text: str) -> ObjectLockRetainUntilDate:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def serialize_xml(value: ObjectLockRetainUntilDate, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: ObjectLockRetainUntilDate, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ObjectLockRetainUntilDate:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ObjectLockRetainUntilDate:
+    return _from_xml_text(el.text or "")

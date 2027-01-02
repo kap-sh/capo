@@ -7,9 +7,9 @@ DeploymentStrategyOverride: TypeAlias = Literal["ClonedBlueGreen",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentStrategyOverride) -> str:
+def _serialize_json(value: DeploymentStrategyOverride) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeploymentStrategyOverride:
+def _deserialize_json(data: str) -> DeploymentStrategyOverride:
     return cast(DeploymentStrategyOverride, data)

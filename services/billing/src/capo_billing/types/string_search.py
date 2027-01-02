@@ -17,11 +17,11 @@ class StringSearch(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StringSearch) -> dict:
+def _serialize_aws_json_1_0(value: StringSearch) -> dict:
     out: dict = {}
     import capo_billing.types.search_option
 
-    out["searchOption"] = capo_billing.types.search_option.serialize_aws_json_1_0(
+    out["searchOption"] = capo_billing.types.search_option._serialize_aws_json_1_0(
         value["search_option"]
     )
     out["searchValue"] = value["search_value"]

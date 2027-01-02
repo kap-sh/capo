@@ -16,13 +16,13 @@ class ListEvaluatorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEvaluatorsResponse:
+def _deserialize_json(data: dict) -> ListEvaluatorsResponse:
     out: ListEvaluatorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluators") is not None:
         import capo_bedrock_agentcore_control.types.evaluator_summary_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore_control.types.evaluator_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_summary_list._deserialize_json(
                 data["evaluators"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListEvaluatorsResponse:
     return out
 
 
-def redact_sensitive(value: ListEvaluatorsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEvaluatorsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "evaluators" in value:
         import capo_bedrock_agentcore_control.types.evaluator_summary_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore_control.types.evaluator_summary_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.evaluator_summary_list._redact_sensitive(
                 value["evaluators"]
             )
         )

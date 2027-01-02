@@ -19,13 +19,13 @@ class ArchiveMessageThread(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ArchiveMessageThread:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveMessageThread:
     out: ArchiveMessageThread = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_mailmanager.types.archive_thread_status
 
         out["status"] = (
-            capo_mailmanager.types.archive_thread_status.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_thread_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveMessageThread:
         import capo_mailmanager.types.archive_thread_message_list
 
         out["messages"] = (
-            capo_mailmanager.types.archive_thread_message_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_thread_message_list._deserialize_aws_json_1_0(
                 data["Messages"]
             )
         )
@@ -49,12 +49,12 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveMessageThread:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ArchiveMessageThread:
+def _deserialize_cbor(data: dict) -> ArchiveMessageThread:
     out: ArchiveMessageThread = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_mailmanager.types.archive_thread_status
 
-        out["status"] = capo_mailmanager.types.archive_thread_status.deserialize_cbor(
+        out["status"] = capo_mailmanager.types.archive_thread_status._deserialize_cbor(
             data["Status"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> ArchiveMessageThread:
         import capo_mailmanager.types.archive_thread_message_list
 
         out["messages"] = (
-            capo_mailmanager.types.archive_thread_message_list.deserialize_cbor(
+            capo_mailmanager.types.archive_thread_message_list._deserialize_cbor(
                 data["Messages"]
             )
         )

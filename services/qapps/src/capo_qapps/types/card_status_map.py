@@ -12,12 +12,12 @@ CardStatusMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CardStatusMap:
+def _deserialize_json(data: dict) -> CardStatusMap:
     out: CardStatusMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_qapps.types.card_status
 
-        out[key] = capo_qapps.types.card_status.deserialize_json(value)
+        out[key] = capo_qapps.types.card_status._deserialize_json(value)
     return out

@@ -58,7 +58,7 @@ class ContactFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactFlow:
+def _deserialize_json(data: dict) -> ContactFlow:
     out: ContactFlow = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -69,19 +69,19 @@ def deserialize_json(data: dict) -> ContactFlow:
     if data.get("Type") is not None:
         import capo_connect.types.contact_flow_type
 
-        out["type"] = capo_connect.types.contact_flow_type.deserialize_json(
+        out["type"] = capo_connect.types.contact_flow_type._deserialize_json(
             data["Type"]
         )
     if data.get("State") is not None:
         import capo_connect.types.contact_flow_state
 
-        out["state"] = capo_connect.types.contact_flow_state.deserialize_json(
+        out["state"] = capo_connect.types.contact_flow_state._deserialize_json(
             data["State"]
         )
     if data.get("Status") is not None:
         import capo_connect.types.contact_flow_status
 
-        out["status"] = capo_connect.types.contact_flow_status.deserialize_json(
+        out["status"] = capo_connect.types.contact_flow_status._deserialize_json(
             data["Status"]
         )
     if data.get("Description") is not None:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ContactFlow:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("FlowContentSha256") is not None:
         out["flow_content_sha256"] = data["FlowContentSha256"]
     if data.get("Version") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> ContactFlow:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

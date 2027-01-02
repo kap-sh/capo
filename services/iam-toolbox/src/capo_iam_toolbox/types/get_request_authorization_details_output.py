@@ -22,13 +22,13 @@ class GetRequestAuthorizationDetailsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRequestAuthorizationDetailsOutput:
+def _deserialize_json(data: dict) -> GetRequestAuthorizationDetailsOutput:
     out: GetRequestAuthorizationDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("requestContext") is not None:
         import capo_iam_toolbox.types.authorization_context
 
         out["request_context"] = (
-            capo_iam_toolbox.types.authorization_context.deserialize_json(
+            capo_iam_toolbox.types.authorization_context._deserialize_json(
                 data["requestContext"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetRequestAuthorizationDetailsOutput:
     if data.get("evaluations") is not None:
         import capo_iam_toolbox.types.evaluations
 
-        out["evaluations"] = capo_iam_toolbox.types.evaluations.deserialize_json(
+        out["evaluations"] = capo_iam_toolbox.types.evaluations._deserialize_json(
             data["evaluations"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetRequestAuthorizationDetailsOutput:
     if data.get("policies") is not None:
         import capo_iam_toolbox.types.policy_info_list
 
-        out["policies"] = capo_iam_toolbox.types.policy_info_list.deserialize_json(
+        out["policies"] = capo_iam_toolbox.types.policy_info_list._deserialize_json(
             data["policies"]
         )
     else:

@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_b2bi.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_b2bi.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_b2bi.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_b2bi.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_b2bi.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_b2bi.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_b2bi.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_b2bi.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_b2bi.types.list_transformers_response.ListTransformersResponse:
     out: capo_b2bi.types.list_transformers_response.ListTransformersResponse = (
-        capo_b2bi.types.list_transformers_response.deserialize_aws_json_1_0(
+        capo_b2bi.types.list_transformers_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_b2bi.types.list_transformers_response.ListTransformersResponse:
     out: capo_b2bi.types.list_transformers_response.ListTransformersResponse = (
-        capo_b2bi.types.list_transformers_response.deserialize_aws_json_1_0(
+        capo_b2bi.types.list_transformers_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "B2BI.ListTransformers"
     body: bytes | None = json.dumps(
-        capo_b2bi.types.list_transformers_request.serialize_aws_json_1_0(input_),
+        capo_b2bi.types.list_transformers_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

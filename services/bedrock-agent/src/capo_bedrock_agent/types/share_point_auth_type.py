@@ -9,9 +9,9 @@ SharePointAuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePointAuthType) -> str:
+def _serialize_json(value: SharePointAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SharePointAuthType:
+def _deserialize_json(data: str) -> SharePointAuthType:
     return cast(SharePointAuthType, data)

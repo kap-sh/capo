@@ -22,6 +22,6 @@ class DisassociateUserFromPermissionGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateUserFromPermissionGroupRequest) -> dict:
+def _serialize_json(value: DisassociateUserFromPermissionGroupRequest) -> dict:
     out: dict = {}
     return out

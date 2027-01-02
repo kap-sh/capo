@@ -9,10 +9,10 @@ DirectoryIdList: TypeAlias = list["capo_workspaces.types.directory_id.DirectoryI
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryIdList) -> list:
+def _serialize_aws_json_1_1(value: DirectoryIdList) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryIdList) -> list:
+def _serialize_cbor(value: DirectoryIdList) -> list:
     return list(value)

@@ -17,16 +17,16 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_fsx.types.filter_name
 
-        out["Name"] = capo_fsx.types.filter_name.serialize_aws_json_1_1(value["name"])
+        out["Name"] = capo_fsx.types.filter_name._serialize_aws_json_1_1(value["name"])
     if "values" in value:
         import capo_fsx.types.filter_values
 
-        out["Values"] = capo_fsx.types.filter_values.serialize_aws_json_1_1(
+        out["Values"] = capo_fsx.types.filter_values._serialize_aws_json_1_1(
             value["values"]
         )
     return out

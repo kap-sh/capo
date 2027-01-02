@@ -16,7 +16,7 @@ class GetResourceEvaluationSummaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceEvaluationSummaryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResourceEvaluationSummaryRequest) -> dict:
     out: dict = {}
     out["ResourceEvaluationId"] = value["resource_evaluation_id"]
     return out

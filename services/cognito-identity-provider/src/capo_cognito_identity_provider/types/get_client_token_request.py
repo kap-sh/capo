@@ -27,7 +27,7 @@ class GetClientTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetClientTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetClientTokenRequest) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     out["Secret"] = value["secret"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: GetClientTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.scope_list_type
 
         out["Scopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.scope_list_type._serialize_aws_json_1_1(
                 value["scopes"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: GetClientTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetClientTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetClientTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

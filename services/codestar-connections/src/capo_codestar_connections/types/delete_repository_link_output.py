@@ -8,6 +8,6 @@ class DeleteRepositoryLinkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteRepositoryLinkOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteRepositoryLinkOutput:
     out: DeleteRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     return out

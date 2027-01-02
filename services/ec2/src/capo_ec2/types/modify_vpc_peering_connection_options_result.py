@@ -22,7 +22,7 @@ class ModifyVpcPeeringConnectionOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVpcPeeringConnectionOptionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVpcPeeringConnectionOptionsResult:
     out: ModifyVpcPeeringConnectionOptionsResult = {}  # type: ignore[typeddict-item]
     child_accepter_peering_connection_options = el.find(
         "accepterPeeringConnectionOptions"
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ModifyVpcPeeringConnectionOptionsResul
         import capo_ec2.types.peering_connection_options
 
         out["accepter_peering_connection_options"] = (
-            capo_ec2.types.peering_connection_options.deserialize_ec2_query(
+            capo_ec2.types.peering_connection_options._deserialize_ec2_query(
                 child_accepter_peering_connection_options
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> ModifyVpcPeeringConnectionOptionsResul
         import capo_ec2.types.peering_connection_options
 
         out["requester_peering_connection_options"] = (
-            capo_ec2.types.peering_connection_options.deserialize_ec2_query(
+            capo_ec2.types.peering_connection_options._deserialize_ec2_query(
                 child_requester_peering_connection_options
             )
         )

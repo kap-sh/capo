@@ -16,7 +16,7 @@ class ListMssManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMssManifestConfiguration:
+def _deserialize_json(data: dict) -> ListMssManifestConfiguration:
     out: ListMssManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]

@@ -17,7 +17,7 @@ class PiiOutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PiiOutputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PiiOutputDataConfig:
     out: PiiOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> PiiOutputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PiiOutputDataConfig:
+def _deserialize_cbor(data: dict) -> PiiOutputDataConfig:
     out: PiiOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

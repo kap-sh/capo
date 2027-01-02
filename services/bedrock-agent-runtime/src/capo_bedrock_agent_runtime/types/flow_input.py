@@ -27,22 +27,24 @@ class FlowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowInput) -> dict:
+def _serialize_json(value: FlowInput) -> dict:
     out: dict = {}
     out["nodeName"] = value["node_name"]
     if "node_output_name" in value:
         out["nodeOutputName"] = value["node_output_name"]
     import capo_bedrock_agent_runtime.types.flow_input_content
 
-    out["content"] = capo_bedrock_agent_runtime.types.flow_input_content.serialize_json(
-        value["content"]
+    out["content"] = (
+        capo_bedrock_agent_runtime.types.flow_input_content._serialize_json(
+            value["content"]
+        )
     )
     if "node_input_name" in value:
         out["nodeInputName"] = value["node_input_name"]
     return out
 
 
-def redact_sensitive(value: FlowInput) -> dict[str, Any]:
+def _redact_sensitive(value: FlowInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

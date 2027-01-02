@@ -16,7 +16,7 @@ class UpdateFeatureGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateFeatureGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateFeatureGroupResponse:
     out: UpdateFeatureGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupArn") is not None:
         out["feature_group_arn"] = data["FeatureGroupArn"]

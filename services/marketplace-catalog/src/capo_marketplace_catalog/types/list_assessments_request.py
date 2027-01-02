@@ -35,7 +35,7 @@ class ListAssessmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssessmentsRequest) -> dict:
+def _serialize_json(value: ListAssessmentsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "framework_id" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: ListAssessmentsRequest) -> dict:
         import capo_marketplace_catalog.types.assessment_target_filter
 
         out["AssessmentTargetFilter"] = (
-            capo_marketplace_catalog.types.assessment_target_filter.serialize_json(
+            capo_marketplace_catalog.types.assessment_target_filter._serialize_json(
                 value["assessment_target_filter"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: ListAssessmentsRequest) -> dict:
         import capo_marketplace_catalog.types.framework_filters
 
         out["FrameworkFilters"] = (
-            capo_marketplace_catalog.types.framework_filters.serialize_json(
+            capo_marketplace_catalog.types.framework_filters._serialize_json(
                 value["framework_filters"]
             )
         )

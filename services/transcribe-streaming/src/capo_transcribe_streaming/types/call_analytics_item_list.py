@@ -11,7 +11,7 @@ CallAnalyticsItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CallAnalyticsItemList:
+def _deserialize_json(data: list) -> CallAnalyticsItemList:
     import capo_transcribe_streaming.types.call_analytics_item
 
     out: CallAnalyticsItemList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CallAnalyticsItemList:
         if item is None:
             continue
         out.append(
-            capo_transcribe_streaming.types.call_analytics_item.deserialize_json(item)
+            capo_transcribe_streaming.types.call_analytics_item._deserialize_json(item)
         )
     return out

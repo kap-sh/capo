@@ -24,7 +24,7 @@ class GetOntologyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOntologyRequest) -> dict:
+def _serialize_cbor(value: GetOntologyRequest) -> dict:
     out: dict = {}
     out["ontologyId"] = value["ontology_id"]
     if "version" in value:
@@ -32,7 +32,7 @@ def serialize_cbor(value: GetOntologyRequest) -> dict:
     if "source_format" in value:
         import capo_context.types.ontology_source_format
 
-        out["sourceFormat"] = capo_context.types.ontology_source_format.serialize_cbor(
+        out["sourceFormat"] = capo_context.types.ontology_source_format._serialize_cbor(
             value["source_format"]
         )
     return out

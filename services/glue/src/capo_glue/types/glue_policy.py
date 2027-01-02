@@ -22,7 +22,7 @@ class GluePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GluePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> GluePolicy:
     out: GluePolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyInJson") is not None:
         out["policy_in_json"] = data["PolicyInJson"]
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_1(data: dict) -> GluePolicy:
     if data.get("CreateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["create_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("UpdateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["update_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["update_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["UpdateTime"]
         )
     return out

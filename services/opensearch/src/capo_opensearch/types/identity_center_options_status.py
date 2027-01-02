@@ -19,20 +19,22 @@ class IdentityCenterOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityCenterOptionsStatus:
+def _deserialize_json(data: dict) -> IdentityCenterOptionsStatus:
     out: IdentityCenterOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.identity_center_options
 
-        out["options"] = capo_opensearch.types.identity_center_options.deserialize_json(
-            data["Options"]
+        out["options"] = (
+            capo_opensearch.types.identity_center_options._deserialize_json(
+                data["Options"]
+            )
         )
     else:
         raise DeserializationError("IdentityCenterOptionsStatus.options required")
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

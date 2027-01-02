@@ -21,7 +21,7 @@ DeploymentConfigurationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentConfigurationDetail) -> dict:
+def _serialize_json(value: DeploymentConfigurationDetail) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DeploymentConfigurationDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: DeploymentConfigurationDetail) -> dict:
         import capo_marketplace_deployment.types.data_as_a_service_configuration_detail
 
         return {
-            "dataAsAService": capo_marketplace_deployment.types.data_as_a_service_configuration_detail.serialize_json(
+            "dataAsAService": capo_marketplace_deployment.types.data_as_a_service_configuration_detail._serialize_json(
                 value["dataAsAService"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: DeploymentConfigurationDetail) -> dict:
         raise SerializationError("DeploymentConfigurationDetail: no variant present")
 
 
-def deserialize_json(data: dict) -> DeploymentConfigurationDetail:
+def _deserialize_json(data: dict) -> DeploymentConfigurationDetail:
     if data.get("dataAsAService") is not None:
         import capo_marketplace_deployment.types.data_as_a_service_configuration_detail
 
         return {
-            "dataAsAService": capo_marketplace_deployment.types.data_as_a_service_configuration_detail.deserialize_json(
+            "dataAsAService": capo_marketplace_deployment.types.data_as_a_service_configuration_detail._deserialize_json(
                 data["dataAsAService"]
             )
         }

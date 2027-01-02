@@ -17,12 +17,12 @@ class Authentication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Authentication:
+def _deserialize_aws_json_1_1(data: dict) -> Authentication:
     out: Authentication = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_memorydb.types.authentication_type
 
-        out["type"] = capo_memorydb.types.authentication_type.deserialize_aws_json_1_1(
+        out["type"] = capo_memorydb.types.authentication_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("PasswordCount") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> Authentication:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Authentication:
+def _deserialize_cbor(data: dict) -> Authentication:
     out: Authentication = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_memorydb.types.authentication_type
 
-        out["type"] = capo_memorydb.types.authentication_type.deserialize_cbor(
+        out["type"] = capo_memorydb.types.authentication_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("PasswordCount") is not None:

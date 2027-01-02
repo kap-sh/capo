@@ -10,6 +10,6 @@ class UpdateReceiptRuleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateReceiptRuleResponse:
+def _deserialize_query(el: Element) -> UpdateReceiptRuleResponse:
     out: UpdateReceiptRuleResponse = {}  # type: ignore[typeddict-item]
     return out

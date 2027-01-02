@@ -55,7 +55,7 @@ class GetThingConnectivityDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetThingConnectivityDataResponse:
+def _deserialize_json(data: dict) -> GetThingConnectivityDataResponse:
     out: GetThingConnectivityDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingName") is not None:
         out["thing_name"] = data["thingName"]
@@ -64,12 +64,12 @@ def deserialize_json(data: dict) -> GetThingConnectivityDataResponse:
     if data.get("timestamp") is not None:
         import capo_iot.types.timestamp
 
-        out["timestamp"] = capo_iot.types.timestamp.deserialize_json(data["timestamp"])
+        out["timestamp"] = capo_iot.types.timestamp._deserialize_json(data["timestamp"])
     if data.get("disconnectReason") is not None:
         import capo_iot.types.disconnect_reason_value
 
         out["disconnect_reason"] = (
-            capo_iot.types.disconnect_reason_value.deserialize_json(
+            capo_iot.types.disconnect_reason_value._deserialize_json(
                 data["disconnectReason"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetThingConnectivityDataResponse:
     return out
 
 
-def redact_sensitive(value: GetThingConnectivityDataResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetThingConnectivityDataResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "thing_name" in value:
         out["thing_name"] = "*** Sensitive Data Redacted ***"

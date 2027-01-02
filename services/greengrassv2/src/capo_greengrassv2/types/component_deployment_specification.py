@@ -24,27 +24,27 @@ class ComponentDeploymentSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentDeploymentSpecification) -> dict:
+def _serialize_json(value: ComponentDeploymentSpecification) -> dict:
     out: dict = {}
     out["componentVersion"] = value["component_version"]
     if "configuration_update" in value:
         import capo_greengrassv2.types.component_configuration_update
 
         out["configurationUpdate"] = (
-            capo_greengrassv2.types.component_configuration_update.serialize_json(
+            capo_greengrassv2.types.component_configuration_update._serialize_json(
                 value["configuration_update"]
             )
         )
     if "run_with" in value:
         import capo_greengrassv2.types.component_run_with
 
-        out["runWith"] = capo_greengrassv2.types.component_run_with.serialize_json(
+        out["runWith"] = capo_greengrassv2.types.component_run_with._serialize_json(
             value["run_with"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentDeploymentSpecification:
+def _deserialize_json(data: dict) -> ComponentDeploymentSpecification:
     out: ComponentDeploymentSpecification = {}  # type: ignore[typeddict-item]
     if data.get("componentVersion") is not None:
         out["component_version"] = data["componentVersion"]
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> ComponentDeploymentSpecification:
         import capo_greengrassv2.types.component_configuration_update
 
         out["configuration_update"] = (
-            capo_greengrassv2.types.component_configuration_update.deserialize_json(
+            capo_greengrassv2.types.component_configuration_update._deserialize_json(
                 data["configurationUpdate"]
             )
         )
     if data.get("runWith") is not None:
         import capo_greengrassv2.types.component_run_with
 
-        out["run_with"] = capo_greengrassv2.types.component_run_with.deserialize_json(
+        out["run_with"] = capo_greengrassv2.types.component_run_with._deserialize_json(
             data["runWith"]
         )
     return out

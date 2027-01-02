@@ -27,13 +27,13 @@ class ReplicationDestinationStatusModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationDestinationStatusModel:
+def _deserialize_json(data: dict) -> ReplicationDestinationStatusModel:
     out: ReplicationDestinationStatusModel = {}  # type: ignore[typeddict-item]
     if data.get("replicationStatus") is not None:
         import capo_s3tables.types.replication_status
 
         out["replication_status"] = (
-            capo_s3tables.types.replication_status.deserialize_json(
+            capo_s3tables.types.replication_status._deserialize_json(
                 data["replicationStatus"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ReplicationDestinationStatusModel:
         import capo_s3tables.types.last_successful_replicated_update
 
         out["last_successful_replicated_update"] = (
-            capo_s3tables.types.last_successful_replicated_update.deserialize_json(
+            capo_s3tables.types.last_successful_replicated_update._deserialize_json(
                 data["lastSuccessfulReplicatedUpdate"]
             )
         )

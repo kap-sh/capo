@@ -68,7 +68,7 @@ class AIPromptData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIPromptData:
+def _deserialize_json(data: dict) -> AIPromptData:
     out: AIPromptData = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:
         out["assistant_id"] = data["assistantId"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> AIPromptData:
         import capo_qconnect.types.ai_prompt_template_configuration
 
         out["template_configuration"] = (
-            capo_qconnect.types.ai_prompt_template_configuration.deserialize_json(
+            capo_qconnect.types.ai_prompt_template_configuration._deserialize_json(
                 data["templateConfiguration"]
             )
         )
@@ -120,21 +120,21 @@ def deserialize_json(data: dict) -> AIPromptData:
         import capo_qconnect.types.ai_prompt_inference_configuration
 
         out["inference_configuration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.deserialize_json(
+            capo_qconnect.types.ai_prompt_inference_configuration._deserialize_json(
                 data["inferenceConfiguration"]
             )
         )
     if data.get("modifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
-        out["modified_time"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
+        out["modified_time"] = capo_qconnect.types._prelude.timestamp._deserialize_json(
             data["modifiedTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> AIPromptData:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("origin") is not None:
         out["origin"] = data["origin"]
     if data.get("status") is not None:
@@ -157,13 +157,13 @@ def deserialize_json(data: dict) -> AIPromptData:
     return out
 
 
-def redact_sensitive(value: AIPromptData) -> dict[str, Any]:
+def _redact_sensitive(value: AIPromptData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_configuration" in value:
         import capo_qconnect.types.ai_prompt_template_configuration
 
         out["template_configuration"] = (
-            capo_qconnect.types.ai_prompt_template_configuration.redact_sensitive(
+            capo_qconnect.types.ai_prompt_template_configuration._redact_sensitive(
                 value["template_configuration"]
             )
         )
@@ -171,7 +171,7 @@ def redact_sensitive(value: AIPromptData) -> dict[str, Any]:
         import capo_qconnect.types.ai_prompt_inference_configuration
 
         out["inference_configuration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.redact_sensitive(
+            capo_qconnect.types.ai_prompt_inference_configuration._redact_sensitive(
                 value["inference_configuration"]
             )
         )

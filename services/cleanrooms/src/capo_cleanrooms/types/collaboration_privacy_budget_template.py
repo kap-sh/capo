@@ -41,7 +41,7 @@ class CollaborationPrivacyBudgetTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
+def _deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
     out: CollaborationPrivacyBudgetTemplate = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
         import capo_cleanrooms.types.privacy_budget_type
 
         out["privacy_budget_type"] = (
-            capo_cleanrooms.types.privacy_budget_type.deserialize_json(
+            capo_cleanrooms.types.privacy_budget_type._deserialize_json(
                 data["privacyBudgetType"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
         import capo_cleanrooms.types.privacy_budget_template_auto_refresh
 
         out["auto_refresh"] = (
-            capo_cleanrooms.types.privacy_budget_template_auto_refresh.deserialize_json(
+            capo_cleanrooms.types.privacy_budget_template_auto_refresh._deserialize_json(
                 data["autoRefresh"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplate:
         import capo_cleanrooms.types.privacy_budget_template_parameters_output
 
         out["parameters"] = (
-            capo_cleanrooms.types.privacy_budget_template_parameters_output.deserialize_json(
+            capo_cleanrooms.types.privacy_budget_template_parameters_output._deserialize_json(
                 data["parameters"]
             )
         )

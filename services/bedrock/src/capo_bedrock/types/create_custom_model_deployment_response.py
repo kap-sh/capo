@@ -16,7 +16,7 @@ class CreateCustomModelDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCustomModelDeploymentResponse:
+def _deserialize_json(data: dict) -> CreateCustomModelDeploymentResponse:
     out: CreateCustomModelDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("customModelDeploymentArn") is not None:
         out["custom_model_deployment_arn"] = data["customModelDeploymentArn"]

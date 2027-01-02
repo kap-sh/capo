@@ -24,26 +24,26 @@ class InstanceEventWindowAssociationTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceEventWindowAssociationTarget:
+def _deserialize_ec2_query(el: Element) -> InstanceEventWindowAssociationTarget:
     out: InstanceEventWindowAssociationTarget = {}  # type: ignore[typeddict-item]
     child_instance_ids = el.find("instanceIdSet")
     if child_instance_ids is not None:
         import capo_ec2.types.instance_id_list
 
-        out["instance_ids"] = capo_ec2.types.instance_id_list.deserialize_ec2_query(
+        out["instance_ids"] = capo_ec2.types.instance_id_list._deserialize_ec2_query(
             child_instance_ids
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_dedicated_host_ids = el.find("dedicatedHostIdSet")
     if child_dedicated_host_ids is not None:
         import capo_ec2.types.dedicated_host_id_list
 
         out["dedicated_host_ids"] = (
-            capo_ec2.types.dedicated_host_id_list.deserialize_ec2_query(
+            capo_ec2.types.dedicated_host_id_list._deserialize_ec2_query(
                 child_dedicated_host_ids
             )
         )

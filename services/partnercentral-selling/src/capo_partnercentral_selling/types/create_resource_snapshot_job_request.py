@@ -38,7 +38,7 @@ class CreateResourceSnapshotJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateResourceSnapshotJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateResourceSnapshotJobRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: CreateResourceSnapshotJobRequest) -> dict:
     import capo_partnercentral_selling.types.resource_type
 
     out["ResourceType"] = (
-        capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.resource_type._serialize_aws_json_1_0(
             value["resource_type"]
         )
     )
@@ -57,7 +57,9 @@ def serialize_aws_json_1_0(value: CreateResourceSnapshotJobRequest) -> dict:
     if "tags" in value:
         import capo_partnercentral_selling.types.tag_list
 
-        out["Tags"] = capo_partnercentral_selling.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["Tags"] = (
+            capo_partnercentral_selling.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     return out

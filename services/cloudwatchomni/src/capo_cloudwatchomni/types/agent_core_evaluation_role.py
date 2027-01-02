@@ -14,7 +14,7 @@ class AgentCoreEvaluationRole(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgentCoreEvaluationRole:
+def _deserialize_cbor(data: dict) -> AgentCoreEvaluationRole:
     out: AgentCoreEvaluationRole = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

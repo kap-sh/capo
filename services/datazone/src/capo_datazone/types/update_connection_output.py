@@ -49,12 +49,12 @@ class UpdateConnectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConnectionOutput:
+def _deserialize_json(data: dict) -> UpdateConnectionOutput:
     out: UpdateConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:
         import capo_datazone.types.configurations
 
-        out["configurations"] = capo_datazone.types.configurations.deserialize_json(
+        out["configurations"] = capo_datazone.types.configurations._deserialize_json(
             data["configurations"]
         )
     if data.get("connectionId") is not None:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> UpdateConnectionOutput:
         import capo_datazone.types.physical_endpoints
 
         out["physical_endpoints"] = (
-            capo_datazone.types.physical_endpoints.deserialize_json(
+            capo_datazone.types.physical_endpoints._deserialize_json(
                 data["physicalEndpoints"]
             )
         )
@@ -93,14 +93,16 @@ def deserialize_json(data: dict) -> UpdateConnectionOutput:
         import capo_datazone.types.connection_properties_output
 
         out["props"] = (
-            capo_datazone.types.connection_properties_output.deserialize_json(
+            capo_datazone.types.connection_properties_output._deserialize_json(
                 data["props"]
             )
         )
     if data.get("type") is not None:
         import capo_datazone.types.connection_type
 
-        out["type"] = capo_datazone.types.connection_type.deserialize_json(data["type"])
+        out["type"] = capo_datazone.types.connection_type._deserialize_json(
+            data["type"]
+        )
     else:
         import typing
 
@@ -110,13 +112,13 @@ def deserialize_json(data: dict) -> UpdateConnectionOutput:
     if data.get("scope") is not None:
         import capo_datazone.types.connection_scope
 
-        out["scope"] = capo_datazone.types.connection_scope.deserialize_json(
+        out["scope"] = capo_datazone.types.connection_scope._deserialize_json(
             data["scope"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateConnectionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -124,7 +126,7 @@ def redact_sensitive(value: UpdateConnectionOutput) -> dict[str, Any]:
         import capo_datazone.types.physical_endpoints
 
         out["physical_endpoints"] = (
-            capo_datazone.types.physical_endpoints.redact_sensitive(
+            capo_datazone.types.physical_endpoints._redact_sensitive(
                 value["physical_endpoints"]
             )
         )
@@ -132,7 +134,7 @@ def redact_sensitive(value: UpdateConnectionOutput) -> dict[str, Any]:
         import capo_datazone.types.connection_properties_output
 
         out["props"] = (
-            capo_datazone.types.connection_properties_output.redact_sensitive(
+            capo_datazone.types.connection_properties_output._redact_sensitive(
                 value["props"]
             )
         )

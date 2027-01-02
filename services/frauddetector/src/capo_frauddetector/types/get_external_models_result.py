@@ -19,13 +19,13 @@ class GetExternalModelsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetExternalModelsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetExternalModelsResult:
     out: GetExternalModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("externalModels") is not None:
         import capo_frauddetector.types.external_model_list
 
         out["external_models"] = (
-            capo_frauddetector.types.external_model_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.external_model_list._deserialize_aws_json_1_1(
                 data["externalModels"]
             )
         )

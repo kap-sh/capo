@@ -26,16 +26,18 @@ MemberDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberDetails:
+def _deserialize_json(data: dict) -> MemberDetails:
     if data.get("user") is not None:
         import capo_datazone.types.user_details
 
-        return {"user": capo_datazone.types.user_details.deserialize_json(data["user"])}
+        return {
+            "user": capo_datazone.types.user_details._deserialize_json(data["user"])
+        }
     elif data.get("group") is not None:
         import capo_datazone.types.group_details
 
         return {
-            "group": capo_datazone.types.group_details.deserialize_json(data["group"])
+            "group": capo_datazone.types.group_details._deserialize_json(data["group"])
         }
     else:
         name = next(

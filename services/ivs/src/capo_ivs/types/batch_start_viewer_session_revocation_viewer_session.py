@@ -22,7 +22,7 @@ class BatchStartViewerSessionRevocationViewerSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchStartViewerSessionRevocationViewerSession) -> dict:
+def _serialize_json(value: BatchStartViewerSessionRevocationViewerSession) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     out["viewerId"] = value["viewer_id"]

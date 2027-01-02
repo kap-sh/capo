@@ -36,7 +36,7 @@ class ManagedRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedRuleSet:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedRuleSet:
     out: ManagedRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleSet:
         import capo_wafv2.types.published_versions
 
         out["published_versions"] = (
-            capo_wafv2.types.published_versions.deserialize_aws_json_1_1(
+            capo_wafv2.types.published_versions._deserialize_aws_json_1_1(
                 data["PublishedVersions"]
             )
         )

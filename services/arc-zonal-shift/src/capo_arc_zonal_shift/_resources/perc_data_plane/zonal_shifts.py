@@ -89,7 +89,7 @@ class ZonalShifts:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListZonalShifts")
         )
         input_: capo_arc_zonal_shift.types.list_zonal_shifts_request.ListZonalShiftsRequest = {}
@@ -149,7 +149,7 @@ class ZonalShifts:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartPracticeRun")
         )
         input_: capo_arc_zonal_shift.types.start_practice_run_request.StartPracticeRunRequest = {
@@ -205,7 +205,7 @@ class ZonalShifts:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartZonalShift")
         )
         input_: capo_arc_zonal_shift.types.start_zonal_shift_request.StartZonalShiftRequest = {
@@ -276,7 +276,7 @@ class AsyncZonalShifts:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListZonalShifts")
         )
         input_: capo_arc_zonal_shift.types.list_zonal_shifts_request.ListZonalShiftsRequest = {}
@@ -337,7 +337,7 @@ class AsyncZonalShifts:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartPracticeRun")
         )
         input_: capo_arc_zonal_shift.types.start_practice_run_request.StartPracticeRunRequest = {
@@ -396,7 +396,7 @@ class AsyncZonalShifts:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartZonalShift")
         )
         input_: capo_arc_zonal_shift.types.start_zonal_shift_request.StartZonalShiftRequest = {

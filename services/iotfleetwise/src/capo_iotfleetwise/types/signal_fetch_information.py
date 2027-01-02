@@ -25,13 +25,13 @@ class SignalFetchInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalFetchInformation) -> dict:
+def _serialize_aws_json_1_0(value: SignalFetchInformation) -> dict:
     out: dict = {}
     out["fullyQualifiedName"] = value["fully_qualified_name"]
     import capo_iotfleetwise.types.signal_fetch_config
 
     out["signalFetchConfig"] = (
-        capo_iotfleetwise.types.signal_fetch_config.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.signal_fetch_config._serialize_aws_json_1_0(
             value["signal_fetch_config"]
         )
     )
@@ -40,14 +40,14 @@ def serialize_aws_json_1_0(value: SignalFetchInformation) -> dict:
     import capo_iotfleetwise.types.event_expression_list
 
     out["actions"] = (
-        capo_iotfleetwise.types.event_expression_list.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.event_expression_list._serialize_aws_json_1_0(
             value["actions"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SignalFetchInformation:
+def _deserialize_aws_json_1_0(data: dict) -> SignalFetchInformation:
     out: SignalFetchInformation = {}  # type: ignore[typeddict-item]
     if data.get("fullyQualifiedName") is not None:
         out["fully_qualified_name"] = data["fullyQualifiedName"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> SignalFetchInformation:
         import capo_iotfleetwise.types.signal_fetch_config
 
         out["signal_fetch_config"] = (
-            capo_iotfleetwise.types.signal_fetch_config.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_fetch_config._deserialize_aws_json_1_0(
                 data["signalFetchConfig"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> SignalFetchInformation:
         import capo_iotfleetwise.types.event_expression_list
 
         out["actions"] = (
-            capo_iotfleetwise.types.event_expression_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.event_expression_list._deserialize_aws_json_1_0(
                 data["actions"]
             )
         )
@@ -78,20 +78,22 @@ def deserialize_aws_json_1_0(data: dict) -> SignalFetchInformation:
     return out
 
 
-def redact_sensitive(value: SignalFetchInformation) -> dict[str, Any]:
+def _redact_sensitive(value: SignalFetchInformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signal_fetch_config" in value:
         import capo_iotfleetwise.types.signal_fetch_config
 
         out["signal_fetch_config"] = (
-            capo_iotfleetwise.types.signal_fetch_config.redact_sensitive(
+            capo_iotfleetwise.types.signal_fetch_config._redact_sensitive(
                 value["signal_fetch_config"]
             )
         )
     if "actions" in value:
         import capo_iotfleetwise.types.event_expression_list
 
-        out["actions"] = capo_iotfleetwise.types.event_expression_list.redact_sensitive(
-            value["actions"]
+        out["actions"] = (
+            capo_iotfleetwise.types.event_expression_list._redact_sensitive(
+                value["actions"]
+            )
         )
     return out

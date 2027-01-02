@@ -26,18 +26,20 @@ class AnalysisTemplateArtifacts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisTemplateArtifacts) -> dict:
+def _serialize_json(value: AnalysisTemplateArtifacts) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_template_artifact
 
-    out["entryPoint"] = capo_cleanrooms.types.analysis_template_artifact.serialize_json(
-        value["entry_point"]
+    out["entryPoint"] = (
+        capo_cleanrooms.types.analysis_template_artifact._serialize_json(
+            value["entry_point"]
+        )
     )
     if "additional_artifacts" in value:
         import capo_cleanrooms.types.analysis_template_artifact_list
 
         out["additionalArtifacts"] = (
-            capo_cleanrooms.types.analysis_template_artifact_list.serialize_json(
+            capo_cleanrooms.types.analysis_template_artifact_list._serialize_json(
                 value["additional_artifacts"]
             )
         )
@@ -45,13 +47,13 @@ def serialize_json(value: AnalysisTemplateArtifacts) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisTemplateArtifacts:
+def _deserialize_json(data: dict) -> AnalysisTemplateArtifacts:
     out: AnalysisTemplateArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("entryPoint") is not None:
         import capo_cleanrooms.types.analysis_template_artifact
 
         out["entry_point"] = (
-            capo_cleanrooms.types.analysis_template_artifact.deserialize_json(
+            capo_cleanrooms.types.analysis_template_artifact._deserialize_json(
                 data["entryPoint"]
             )
         )
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> AnalysisTemplateArtifacts:
         import capo_cleanrooms.types.analysis_template_artifact_list
 
         out["additional_artifacts"] = (
-            capo_cleanrooms.types.analysis_template_artifact_list.deserialize_json(
+            capo_cleanrooms.types.analysis_template_artifact_list._deserialize_json(
                 data["additionalArtifacts"]
             )
         )

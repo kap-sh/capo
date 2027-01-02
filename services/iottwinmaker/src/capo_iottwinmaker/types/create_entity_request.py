@@ -41,7 +41,7 @@ class CreateEntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEntityRequest) -> dict:
+def _serialize_json(value: CreateEntityRequest) -> dict:
     out: dict = {}
     if "entity_id" in value:
         out["entityId"] = value["entity_id"]
@@ -52,7 +52,7 @@ def serialize_json(value: CreateEntityRequest) -> dict:
         import capo_iottwinmaker.types.components_map_request
 
         out["components"] = (
-            capo_iottwinmaker.types.components_map_request.serialize_json(
+            capo_iottwinmaker.types.components_map_request._serialize_json(
                 value["components"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: CreateEntityRequest) -> dict:
         import capo_iottwinmaker.types.composite_components_map_request
 
         out["compositeComponents"] = (
-            capo_iottwinmaker.types.composite_components_map_request.serialize_json(
+            capo_iottwinmaker.types.composite_components_map_request._serialize_json(
                 value["composite_components"]
             )
         )
@@ -69,5 +69,5 @@ def serialize_json(value: CreateEntityRequest) -> dict:
     if "tags" in value:
         import capo_iottwinmaker.types.tag_map
 
-        out["tags"] = capo_iottwinmaker.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iottwinmaker.types.tag_map._serialize_json(value["tags"])
     return out

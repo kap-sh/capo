@@ -24,7 +24,7 @@ class TraversedComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TraversedComponent:
+def _deserialize_json(data: dict) -> TraversedComponent:
     out: TraversedComponent = {}  # type: ignore[typeddict-item]
     if data.get("componentId") is not None:
         out["component_id"] = data["componentId"]

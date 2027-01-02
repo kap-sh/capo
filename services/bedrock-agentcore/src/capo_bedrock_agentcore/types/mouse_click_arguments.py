@@ -20,14 +20,14 @@ class MouseClickArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MouseClickArguments) -> dict:
+def _serialize_json(value: MouseClickArguments) -> dict:
     out: dict = {}
     out["x"] = value["x"]
     out["y"] = value["y"]
     if "button" in value:
         import capo_bedrock_agentcore.types.mouse_button
 
-        out["button"] = capo_bedrock_agentcore.types.mouse_button.serialize_json(
+        out["button"] = capo_bedrock_agentcore.types.mouse_button._serialize_json(
             value["button"]
         )
     if "click_count" in value:

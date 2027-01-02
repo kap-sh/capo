@@ -41,13 +41,13 @@ class CisScanResultsAggregatedByChecksFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanResultsAggregatedByChecksFilterCriteria) -> dict:
+def _serialize_json(value: CisScanResultsAggregatedByChecksFilterCriteria) -> dict:
     out: dict = {}
     if "account_id_filters" in value:
         import capo_inspector2.types.one_account_id_filter_list
 
         out["accountIdFilters"] = (
-            capo_inspector2.types.one_account_id_filter_list.serialize_json(
+            capo_inspector2.types.one_account_id_filter_list._serialize_json(
                 value["account_id_filters"]
             )
         )
@@ -55,21 +55,21 @@ def serialize_json(value: CisScanResultsAggregatedByChecksFilterCriteria) -> dic
         import capo_inspector2.types.check_id_filter_list
 
         out["checkIdFilters"] = (
-            capo_inspector2.types.check_id_filter_list.serialize_json(
+            capo_inspector2.types.check_id_filter_list._serialize_json(
                 value["check_id_filters"]
             )
         )
     if "title_filters" in value:
         import capo_inspector2.types.title_filter_list
 
-        out["titleFilters"] = capo_inspector2.types.title_filter_list.serialize_json(
+        out["titleFilters"] = capo_inspector2.types.title_filter_list._serialize_json(
             value["title_filters"]
         )
     if "platform_filters" in value:
         import capo_inspector2.types.platform_filter_list
 
         out["platformFilters"] = (
-            capo_inspector2.types.platform_filter_list.serialize_json(
+            capo_inspector2.types.platform_filter_list._serialize_json(
                 value["platform_filters"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: CisScanResultsAggregatedByChecksFilterCriteria) -> dic
         import capo_inspector2.types.cis_number_filter_list
 
         out["failedResourcesFilters"] = (
-            capo_inspector2.types.cis_number_filter_list.serialize_json(
+            capo_inspector2.types.cis_number_filter_list._serialize_json(
                 value["failed_resources_filters"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: CisScanResultsAggregatedByChecksFilterCriteria) -> dic
         import capo_inspector2.types.cis_security_level_filter_list
 
         out["securityLevelFilters"] = (
-            capo_inspector2.types.cis_security_level_filter_list.serialize_json(
+            capo_inspector2.types.cis_security_level_filter_list._serialize_json(
                 value["security_level_filters"]
             )
         )

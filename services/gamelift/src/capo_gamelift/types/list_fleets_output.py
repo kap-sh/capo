@@ -19,12 +19,12 @@ class ListFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFleetsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListFleetsOutput:
     out: ListFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetIds") is not None:
         import capo_gamelift.types.fleet_id_list
 
-        out["fleet_ids"] = capo_gamelift.types.fleet_id_list.deserialize_aws_json_1_1(
+        out["fleet_ids"] = capo_gamelift.types.fleet_id_list._deserialize_aws_json_1_1(
             data["FleetIds"]
         )
     if data.get("NextToken") is not None:
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListFleetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListFleetsOutput:
+def _deserialize_cbor(data: dict) -> ListFleetsOutput:
     out: ListFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetIds") is not None:
         import capo_gamelift.types.fleet_id_list
 
-        out["fleet_ids"] = capo_gamelift.types.fleet_id_list.deserialize_cbor(
+        out["fleet_ids"] = capo_gamelift.types.fleet_id_list._deserialize_cbor(
             data["FleetIds"]
         )
     if data.get("NextToken") is not None:

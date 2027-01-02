@@ -28,7 +28,7 @@ class ResourceSeverityBreakdown(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceSeverityBreakdown:
+def _deserialize_json(data: dict) -> ResourceSeverityBreakdown:
     out: ResourceSeverityBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("Other") is not None:
         out["other"] = data["Other"]

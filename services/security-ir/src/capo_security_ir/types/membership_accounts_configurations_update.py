@@ -22,7 +22,7 @@ class MembershipAccountsConfigurationsUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipAccountsConfigurationsUpdate) -> dict:
+def _serialize_json(value: MembershipAccountsConfigurationsUpdate) -> dict:
     out: dict = {}
     if "cover_entire_organization" in value:
         out["coverEntireOrganization"] = value["cover_entire_organization"]
@@ -30,7 +30,7 @@ def serialize_json(value: MembershipAccountsConfigurationsUpdate) -> dict:
         import capo_security_ir.types.organizational_units
 
         out["organizationalUnitsToAdd"] = (
-            capo_security_ir.types.organizational_units.serialize_json(
+            capo_security_ir.types.organizational_units._serialize_json(
                 value["organizational_units_to_add"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: MembershipAccountsConfigurationsUpdate) -> dict:
         import capo_security_ir.types.organizational_units
 
         out["organizationalUnitsToRemove"] = (
-            capo_security_ir.types.organizational_units.serialize_json(
+            capo_security_ir.types.organizational_units._serialize_json(
                 value["organizational_units_to_remove"]
             )
         )

@@ -14,7 +14,7 @@ class DisassociateMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateMembershipRequest) -> dict:
+def _serialize_json(value: DisassociateMembershipRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     return out

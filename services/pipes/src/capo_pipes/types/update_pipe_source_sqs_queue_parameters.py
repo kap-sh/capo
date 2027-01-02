@@ -19,7 +19,7 @@ class UpdatePipeSourceSqsQueueParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipeSourceSqsQueueParameters) -> dict:
+def _serialize_json(value: UpdatePipeSourceSqsQueueParameters) -> dict:
     out: dict = {}
     if "batch_size" in value:
         out["BatchSize"] = value["batch_size"]

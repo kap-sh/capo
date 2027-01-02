@@ -9,5 +9,5 @@ CostCategoryStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> CostCategoryStatus:
+def _deserialize_aws_json_1_1(data: str) -> CostCategoryStatus:
     return cast(CostCategoryStatus, data)

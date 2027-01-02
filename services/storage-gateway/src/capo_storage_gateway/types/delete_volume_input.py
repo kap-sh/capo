@@ -14,7 +14,7 @@ class DeleteVolumeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteVolumeInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteVolumeInput) -> dict:
     out: dict = {}
     out["VolumeARN"] = value["volume_arn"]
     return out

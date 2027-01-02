@@ -13,20 +13,20 @@ TransitGatewayMeteringPolicyEntryList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntryList:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntryList:
     import capo_ec2.types.transit_gateway_metering_policy_entry
 
     out: TransitGatewayMeteringPolicyEntryList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.transit_gateway_metering_policy_entry.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy_entry._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TransitGatewayMeteringPolicyEntryList:
     import capo_ec2.types.transit_gateway_metering_policy_entry
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: TransitGatewayMeteringPolicyEntryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.transit_gateway_metering_policy_entry.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy_entry._deserialize_ec2_query(
                 child
             )
         )

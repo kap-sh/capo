@@ -14,6 +14,6 @@ class GetMissionProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMissionProfileRequest) -> dict:
+def _serialize_json(value: GetMissionProfileRequest) -> dict:
     out: dict = {}
     return out

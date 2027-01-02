@@ -24,11 +24,11 @@ class SymmetricEncryptionAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SymmetricEncryptionAttributes) -> dict:
+def _serialize_json(value: SymmetricEncryptionAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.encryption_mode
 
-    out["Mode"] = capo_payment_cryptography_data.types.encryption_mode.serialize_json(
+    out["Mode"] = capo_payment_cryptography_data.types.encryption_mode._serialize_json(
         value["mode"]
     )
     if "initialization_vector" in value:
@@ -37,14 +37,14 @@ def serialize_json(value: SymmetricEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.padding_type
 
         out["PaddingType"] = (
-            capo_payment_cryptography_data.types.padding_type.serialize_json(
+            capo_payment_cryptography_data.types.padding_type._serialize_json(
                 value["padding_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SymmetricEncryptionAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: SymmetricEncryptionAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "initialization_vector" in value:
         out["initialization_vector"] = "*** Sensitive Data Redacted ***"

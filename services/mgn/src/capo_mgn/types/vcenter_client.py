@@ -34,7 +34,7 @@ class VcenterClient(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VcenterClient:
+def _deserialize_json(data: dict) -> VcenterClient:
     out: VcenterClient = {}  # type: ignore[typeddict-item]
     if data.get("vcenterClientID") is not None:
         out["vcenter_client_id"] = data["vcenterClientID"]
@@ -51,17 +51,17 @@ def deserialize_json(data: dict) -> VcenterClient:
     if data.get("sourceServerTags") is not None:
         import capo_mgn.types.tags_map
 
-        out["source_server_tags"] = capo_mgn.types.tags_map.deserialize_json(
+        out["source_server_tags"] = capo_mgn.types.tags_map._deserialize_json(
             data["sourceServerTags"]
         )
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: VcenterClient) -> dict[str, Any]:
+def _redact_sensitive(value: VcenterClient) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_server_tags" in value:
         out["source_server_tags"] = "*** Sensitive Data Redacted ***"

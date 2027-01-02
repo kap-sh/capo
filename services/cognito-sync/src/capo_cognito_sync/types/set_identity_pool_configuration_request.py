@@ -22,18 +22,18 @@ class SetIdentityPoolConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetIdentityPoolConfigurationRequest) -> dict:
+def _serialize_json(value: SetIdentityPoolConfigurationRequest) -> dict:
     out: dict = {}
     if "push_sync" in value:
         import capo_cognito_sync.types.push_sync
 
-        out["PushSync"] = capo_cognito_sync.types.push_sync.serialize_json(
+        out["PushSync"] = capo_cognito_sync.types.push_sync._serialize_json(
             value["push_sync"]
         )
     if "cognito_streams" in value:
         import capo_cognito_sync.types.cognito_streams
 
-        out["CognitoStreams"] = capo_cognito_sync.types.cognito_streams.serialize_json(
+        out["CognitoStreams"] = capo_cognito_sync.types.cognito_streams._serialize_json(
             value["cognito_streams"]
         )
     return out

@@ -24,7 +24,7 @@ class AwsEcsContainerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsContainerDetails) -> dict:
+def _serialize_json(value: AwsEcsContainerDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -33,15 +33,17 @@ def serialize_json(value: AwsEcsContainerDetails) -> dict:
     if "mount_points" in value:
         import capo_securityhub.types.aws_mount_point_list
 
-        out["MountPoints"] = capo_securityhub.types.aws_mount_point_list.serialize_json(
-            value["mount_points"]
+        out["MountPoints"] = (
+            capo_securityhub.types.aws_mount_point_list._serialize_json(
+                value["mount_points"]
+            )
         )
     if "privileged" in value:
         out["Privileged"] = value["privileged"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsContainerDetails:
+def _deserialize_json(data: dict) -> AwsEcsContainerDetails:
     out: AwsEcsContainerDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -51,7 +53,7 @@ def deserialize_json(data: dict) -> AwsEcsContainerDetails:
         import capo_securityhub.types.aws_mount_point_list
 
         out["mount_points"] = (
-            capo_securityhub.types.aws_mount_point_list.deserialize_json(
+            capo_securityhub.types.aws_mount_point_list._deserialize_json(
                 data["MountPoints"]
             )
         )

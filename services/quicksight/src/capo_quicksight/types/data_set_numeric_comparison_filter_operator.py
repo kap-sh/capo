@@ -13,9 +13,9 @@ DataSetNumericComparisonFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetNumericComparisonFilterOperator) -> str:
+def _serialize_json(value: DataSetNumericComparisonFilterOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSetNumericComparisonFilterOperator:
+def _deserialize_json(data: str) -> DataSetNumericComparisonFilterOperator:
     return cast(DataSetNumericComparisonFilterOperator, data)

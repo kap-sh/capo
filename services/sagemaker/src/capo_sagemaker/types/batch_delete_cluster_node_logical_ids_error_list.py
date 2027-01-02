@@ -11,7 +11,7 @@ BatchDeleteClusterNodeLogicalIdsErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchDeleteClusterNodeLogicalIdsErrorList:
+def _deserialize_aws_json_1_1(data: list) -> BatchDeleteClusterNodeLogicalIdsErrorList:
     import capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error
 
     out: BatchDeleteClusterNodeLogicalIdsErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchDeleteClusterNodeLogicalIdsErro
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error._deserialize_aws_json_1_1(
                 item
             )
         )

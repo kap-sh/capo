@@ -14,7 +14,7 @@ class DeleteExternalModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExternalModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteExternalModelRequest) -> dict:
     out: dict = {}
     out["modelEndpoint"] = value["model_endpoint"]
     return out

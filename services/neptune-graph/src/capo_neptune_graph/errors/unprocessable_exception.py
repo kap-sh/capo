@@ -19,7 +19,7 @@ class UnprocessableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessableException_:
+def _deserialize_json(data: dict) -> UnprocessableException_:
     out: UnprocessableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> UnprocessableException_:
         import capo_neptune_graph.types.unprocessable_exception_reason
 
         out["reason"] = (
-            capo_neptune_graph.types.unprocessable_exception_reason.deserialize_json(
+            capo_neptune_graph.types.unprocessable_exception_reason._deserialize_json(
                 data["reason"]
             )
         )
@@ -66,7 +66,7 @@ class UnprocessableException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UnprocessableException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

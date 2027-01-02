@@ -13,25 +13,25 @@ InitialCapacityConfigMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: InitialCapacityConfigMap) -> dict:
+def _serialize_json(input_to_serialize: InitialCapacityConfigMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_emr_serverless.types.initial_capacity_config
 
-        out[key] = capo_emr_serverless.types.initial_capacity_config.serialize_json(
+        out[key] = capo_emr_serverless.types.initial_capacity_config._serialize_json(
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> InitialCapacityConfigMap:
+def _deserialize_json(data: dict) -> InitialCapacityConfigMap:
     out: InitialCapacityConfigMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_emr_serverless.types.initial_capacity_config
 
-        out[key] = capo_emr_serverless.types.initial_capacity_config.deserialize_json(
+        out[key] = capo_emr_serverless.types.initial_capacity_config._deserialize_json(
             value
         )
     return out

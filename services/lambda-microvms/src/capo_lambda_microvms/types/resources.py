@@ -9,13 +9,13 @@ class Resources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resources) -> dict:
+def _serialize_json(value: Resources) -> dict:
     out: dict = {}
     out["minimumMemoryInMiB"] = value["minimum_memory_in_mi_b"]
     return out
 
 
-def deserialize_json(data: dict) -> Resources:
+def _deserialize_json(data: dict) -> Resources:
     out: Resources = {}  # type: ignore[typeddict-item]
     if data.get("minimumMemoryInMiB") is not None:
         out["minimum_memory_in_mi_b"] = data["minimumMemoryInMiB"]

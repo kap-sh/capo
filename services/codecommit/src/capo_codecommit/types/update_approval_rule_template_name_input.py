@@ -20,7 +20,7 @@ class UpdateApprovalRuleTemplateNameInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApprovalRuleTemplateNameInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApprovalRuleTemplateNameInput) -> dict:
     out: dict = {}
     out["oldApprovalRuleTemplateName"] = value["old_approval_rule_template_name"]
     out["newApprovalRuleTemplateName"] = value["new_approval_rule_template_name"]

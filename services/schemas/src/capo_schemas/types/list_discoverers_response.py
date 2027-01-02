@@ -19,13 +19,13 @@ class ListDiscoverersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDiscoverersResponse:
+def _deserialize_json(data: dict) -> ListDiscoverersResponse:
     out: ListDiscoverersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Discoverers") is not None:
         import capo_schemas.types.__list_of_discoverer_summary
 
         out["discoverers"] = (
-            capo_schemas.types.__list_of_discoverer_summary.deserialize_json(
+            capo_schemas.types.__list_of_discoverer_summary._deserialize_json(
                 data["Discoverers"]
             )
         )

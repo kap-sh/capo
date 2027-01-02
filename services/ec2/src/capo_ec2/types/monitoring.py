@@ -21,14 +21,14 @@ class Monitoring(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Monitoring:
+def _deserialize_ec2_query(el: Element) -> Monitoring:
     out: Monitoring = {}  # type: ignore[typeddict-item]
     child_metric_category_ids = el.find("metricCategoryIdSet")
     if child_metric_category_ids is not None:
         import capo_ec2.types.metric_category_id_list
 
         out["metric_category_ids"] = (
-            capo_ec2.types.metric_category_id_list.deserialize_ec2_query(
+            capo_ec2.types.metric_category_id_list._deserialize_ec2_query(
                 child_metric_category_ids
             )
         )
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> Monitoring:
     if child_state is not None:
         import capo_ec2.types.monitoring_state
 
-        out["state"] = capo_ec2.types.monitoring_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.monitoring_state._deserialize_ec2_query(
             child_state
         )
     return out

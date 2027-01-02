@@ -9,5 +9,5 @@ AcceptanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AcceptanceType:
+def _deserialize_json(data: str) -> AcceptanceType:
     return cast(AcceptanceType, data)

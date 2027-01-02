@@ -32,7 +32,7 @@ class UpdateCloneResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCloneResponse:
+def _deserialize_json(data: dict) -> UpdateCloneResponse:
     out: UpdateCloneResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> UpdateCloneResponse:
         import capo_elasticsearch_service.types.cutover_options
 
         out["cutover_options"] = (
-            capo_elasticsearch_service.types.cutover_options.deserialize_json(
+            capo_elasticsearch_service.types.cutover_options._deserialize_json(
                 data["CutoverOptions"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> UpdateCloneResponse:
         import capo_elasticsearch_service.types.traffic_split_options
 
         out["traffic_split_options"] = (
-            capo_elasticsearch_service.types.traffic_split_options.deserialize_json(
+            capo_elasticsearch_service.types.traffic_split_options._deserialize_json(
                 data["TrafficSplitOptions"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> UpdateCloneResponse:
         import capo_elasticsearch_service.types.retention_options
 
         out["retention_options"] = (
-            capo_elasticsearch_service.types.retention_options.deserialize_json(
+            capo_elasticsearch_service.types.retention_options._deserialize_json(
                 data["RetentionOptions"]
             )
         )

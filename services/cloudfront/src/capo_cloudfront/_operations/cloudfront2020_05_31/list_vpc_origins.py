@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.list_vpc_origins_result.ListVpcOriginsResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["vpc_origin_list"] = capo_cloudfront.types.vpc_origin_list.deserialize_xml(
+        out["vpc_origin_list"] = capo_cloudfront.types.vpc_origin_list._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.list_vpc_origins_result.ListVpcOriginsResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["vpc_origin_list"] = capo_cloudfront.types.vpc_origin_list.deserialize_xml(
+        out["vpc_origin_list"] = capo_cloudfront.types.vpc_origin_list._deserialize_xml(
             fromstring(payload)
         )
     return out

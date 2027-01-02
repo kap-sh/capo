@@ -32,6 +32,6 @@ class ListMemberAccountsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMemberAccountsRequest) -> dict:
+def _serialize_json(value: ListMemberAccountsRequest) -> dict:
     out: dict = {}
     return out

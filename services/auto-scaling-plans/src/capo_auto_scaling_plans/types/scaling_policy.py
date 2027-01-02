@@ -22,7 +22,7 @@ class ScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
     out: ScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:
         out["policy_name"] = data["PolicyName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_auto_scaling_plans.types.policy_type
 
         out["policy_type"] = (
-            capo_auto_scaling_plans.types.policy_type.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.policy_type._deserialize_aws_json_1_1(
                 data["PolicyType"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
         import capo_auto_scaling_plans.types.target_tracking_configuration
 
         out["target_tracking_configuration"] = (
-            capo_auto_scaling_plans.types.target_tracking_configuration.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.target_tracking_configuration._deserialize_aws_json_1_1(
                 data["TargetTrackingConfiguration"]
             )
         )

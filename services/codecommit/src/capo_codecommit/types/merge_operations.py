@@ -16,19 +16,21 @@ class MergeOperations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MergeOperations:
+def _deserialize_aws_json_1_1(data: dict) -> MergeOperations:
     out: MergeOperations = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_codecommit.types.change_type_enum
 
-        out["source"] = capo_codecommit.types.change_type_enum.deserialize_aws_json_1_1(
-            data["source"]
+        out["source"] = (
+            capo_codecommit.types.change_type_enum._deserialize_aws_json_1_1(
+                data["source"]
+            )
         )
     if data.get("destination") is not None:
         import capo_codecommit.types.change_type_enum
 
         out["destination"] = (
-            capo_codecommit.types.change_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.change_type_enum._deserialize_aws_json_1_1(
                 data["destination"]
             )
         )

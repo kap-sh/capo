@@ -27,14 +27,14 @@ class EnableBaselineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableBaselineInput) -> dict:
+def _serialize_json(value: EnableBaselineInput) -> dict:
     out: dict = {}
     out["baselineVersion"] = value["baseline_version"]
     if "parameters" in value:
         import capo_controltower.types.enabled_baseline_parameters
 
         out["parameters"] = (
-            capo_controltower.types.enabled_baseline_parameters.serialize_json(
+            capo_controltower.types.enabled_baseline_parameters._serialize_json(
                 value["parameters"]
             )
         )
@@ -43,5 +43,5 @@ def serialize_json(value: EnableBaselineInput) -> dict:
     if "tags" in value:
         import capo_controltower.types.tag_map
 
-        out["tags"] = capo_controltower.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_controltower.types.tag_map._serialize_json(value["tags"])
     return out

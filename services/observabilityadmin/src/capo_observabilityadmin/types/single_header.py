@@ -9,14 +9,14 @@ class SingleHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleHeader) -> dict:
+def _serialize_json(value: SingleHeader) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> SingleHeader:
+def _deserialize_json(data: dict) -> SingleHeader:
     out: SingleHeader = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

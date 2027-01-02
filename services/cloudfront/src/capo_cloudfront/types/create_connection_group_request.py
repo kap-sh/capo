@@ -28,7 +28,7 @@ class CreateConnectionGroupRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateConnectionGroupRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -40,7 +40,7 @@ def serialize_xml(
     if "tags" in value:
         import capo_cloudfront.types.tags
 
-        capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")
     if "anycast_ip_list_id" in value:
         SubElement(el, "AnycastIpListId").text = str(value["anycast_ip_list_id"])
     if "enabled" in value:
@@ -48,6 +48,6 @@ def serialize_xml(
     if "viewer_fallback" in value:
         import capo_cloudfront.types.viewer_fallback
 
-        capo_cloudfront.types.viewer_fallback.serialize_xml(
+        capo_cloudfront.types.viewer_fallback._serialize_xml(
             value["viewer_fallback"], el, "ViewerFallback"
         )

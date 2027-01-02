@@ -11,9 +11,9 @@ TestTemplateTestBoundary: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateTestBoundary) -> str:
+def _serialize_json(value: TestTemplateTestBoundary) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TestTemplateTestBoundary:
+def _deserialize_json(data: str) -> TestTemplateTestBoundary:
     return cast(TestTemplateTestBoundary, data)

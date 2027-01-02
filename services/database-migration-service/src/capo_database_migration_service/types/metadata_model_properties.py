@@ -25,7 +25,7 @@ MetadataModelProperties: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataModelProperties) -> dict:
+def _serialize_aws_json_1_1(value: MetadataModelProperties) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MetadataModelProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: MetadataModelProperties) -> dict:
         import capo_database_migration_service.types.statement_properties
 
         return {
-            "StatementProperties": capo_database_migration_service.types.statement_properties.serialize_aws_json_1_1(
+            "StatementProperties": capo_database_migration_service.types.statement_properties._serialize_aws_json_1_1(
                 value["StatementProperties"]
             )
         }

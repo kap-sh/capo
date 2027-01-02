@@ -20,7 +20,7 @@ class ListChatSessionsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListChatSessionsInput) -> dict:
+def _serialize_cbor(value: ListChatSessionsInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "max_results" in value:

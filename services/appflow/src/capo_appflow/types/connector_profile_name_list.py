@@ -11,5 +11,5 @@ ConnectorProfileNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProfileNameList) -> list:
+def _serialize_json(value: ConnectorProfileNameList) -> list:
     return list(value)

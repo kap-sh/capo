@@ -25,7 +25,7 @@ class GsmNmrObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GsmNmrObj) -> dict:
+def _serialize_json(value: GsmNmrObj) -> dict:
     out: dict = {}
     out["Bsic"] = value["bsic"]
     out["Bcch"] = value["bcch"]
@@ -34,7 +34,7 @@ def serialize_json(value: GsmNmrObj) -> dict:
     if "global_identity" in value:
         import capo_iot_wireless.types.global_identity
 
-        out["GlobalIdentity"] = capo_iot_wireless.types.global_identity.serialize_json(
+        out["GlobalIdentity"] = capo_iot_wireless.types.global_identity._serialize_json(
             value["global_identity"]
         )
     return out

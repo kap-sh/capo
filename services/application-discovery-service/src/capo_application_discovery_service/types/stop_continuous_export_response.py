@@ -20,13 +20,13 @@ class StopContinuousExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopContinuousExportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopContinuousExportResponse:
     out: StopContinuousExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_application_discovery_service.types.time_stamp
 
         out["start_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["startTime"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> StopContinuousExportResponse:
         import capo_application_discovery_service.types.time_stamp
 
         out["stop_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["stopTime"]
             )
         )

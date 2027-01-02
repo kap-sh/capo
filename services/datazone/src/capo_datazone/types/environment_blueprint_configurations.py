@@ -11,7 +11,7 @@ EnvironmentBlueprintConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentBlueprintConfigurations:
+def _deserialize_json(data: list) -> EnvironmentBlueprintConfigurations:
     import capo_datazone.types.environment_blueprint_configuration_item
 
     out: EnvironmentBlueprintConfigurations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EnvironmentBlueprintConfigurations:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.environment_blueprint_configuration_item.deserialize_json(
+            capo_datazone.types.environment_blueprint_configuration_item._deserialize_json(
                 item
             )
         )

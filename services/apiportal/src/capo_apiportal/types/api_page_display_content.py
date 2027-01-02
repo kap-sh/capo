@@ -28,7 +28,7 @@ ApiPageDisplayContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiPageDisplayContent) -> dict:
+def _serialize_json(value: ApiPageDisplayContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ApiPageDisplayContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,12 +36,12 @@ def serialize_json(value: ApiPageDisplayContent) -> dict:
     elif "none" in value:
         import capo_apiportal.types.none
 
-        return {"none": capo_apiportal.types.none.serialize_json(value["none"])}
+        return {"none": capo_apiportal.types.none._serialize_json(value["none"])}
     elif "overrides" in value:
         import capo_apiportal.types.display_content_overrides
 
         return {
-            "overrides": capo_apiportal.types.display_content_overrides.serialize_json(
+            "overrides": capo_apiportal.types.display_content_overrides._serialize_json(
                 value["overrides"]
             )
         }

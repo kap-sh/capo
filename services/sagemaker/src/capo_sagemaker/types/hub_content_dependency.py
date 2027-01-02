@@ -21,7 +21,7 @@ class HubContentDependency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HubContentDependency:
+def _deserialize_aws_json_1_1(data: dict) -> HubContentDependency:
     out: HubContentDependency = {}  # type: ignore[typeddict-item]
     if data.get("DependencyOriginPath") is not None:
         out["dependency_origin_path"] = data["DependencyOriginPath"]

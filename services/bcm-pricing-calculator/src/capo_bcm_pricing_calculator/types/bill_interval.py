@@ -16,13 +16,13 @@ class BillInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillInterval) -> dict:
+def _serialize_aws_json_1_0(value: BillInterval) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["start"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["start"]
             )
         )
@@ -30,20 +30,20 @@ def serialize_aws_json_1_0(value: BillInterval) -> dict:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["end"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["end"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BillInterval:
+def _deserialize_aws_json_1_0(data: dict) -> BillInterval:
     out: BillInterval = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["start"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["start"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillInterval:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["end"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["end"]
             )
         )

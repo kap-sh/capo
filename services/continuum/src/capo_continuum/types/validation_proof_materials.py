@@ -11,7 +11,7 @@ ValidationProofMaterials: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidationProofMaterials:
+def _deserialize_json(data: list) -> ValidationProofMaterials:
     import capo_continuum.types.validation_proof_material
 
     out: ValidationProofMaterials = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ValidationProofMaterials:
         if item is None:
             continue
         out.append(
-            capo_continuum.types.validation_proof_material.deserialize_json(item)
+            capo_continuum.types.validation_proof_material._deserialize_json(item)
         )
     return out

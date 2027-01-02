@@ -29,13 +29,13 @@ class SamplingStatisticsDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingStatisticsDocument) -> dict:
+def _serialize_json(value: SamplingStatisticsDocument) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     out["ClientID"] = value["client_id"]
     import capo_xray.types.timestamp
 
-    out["Timestamp"] = capo_xray.types.timestamp.serialize_json(value["timestamp"])
+    out["Timestamp"] = capo_xray.types.timestamp._serialize_json(value["timestamp"])
     out["RequestCount"] = value.get("request_count", 0)
     out["SampledCount"] = value.get("sampled_count", 0)
     out["BorrowCount"] = value.get("borrow_count", 0)

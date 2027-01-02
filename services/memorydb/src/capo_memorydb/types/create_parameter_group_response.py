@@ -14,13 +14,13 @@ class CreateParameterGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateParameterGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateParameterGroupResponse:
     out: CreateParameterGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParameterGroup") is not None:
         import capo_memorydb.types.parameter_group
 
         out["parameter_group"] = (
-            capo_memorydb.types.parameter_group.deserialize_aws_json_1_1(
+            capo_memorydb.types.parameter_group._deserialize_aws_json_1_1(
                 data["ParameterGroup"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> CreateParameterGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateParameterGroupResponse:
+def _deserialize_cbor(data: dict) -> CreateParameterGroupResponse:
     out: CreateParameterGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParameterGroup") is not None:
         import capo_memorydb.types.parameter_group
 
-        out["parameter_group"] = capo_memorydb.types.parameter_group.deserialize_cbor(
+        out["parameter_group"] = capo_memorydb.types.parameter_group._deserialize_cbor(
             data["ParameterGroup"]
         )
     return out

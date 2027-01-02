@@ -24,7 +24,7 @@ class GetBillingPreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBillingPreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetBillingPreferencesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_0(value: GetBillingPreferencesRequest) -> dict:
         out["maxResults"] = value["max_results"]
     import capo_billing.types.billing_features
 
-    out["features"] = capo_billing.types.billing_features.serialize_aws_json_1_0(
+    out["features"] = capo_billing.types.billing_features._serialize_aws_json_1_0(
         value["features"]
     )
     if "filters" in value:
         import capo_billing.types.billing_feature_filters
 
         out["filters"] = (
-            capo_billing.types.billing_feature_filters.serialize_aws_json_1_0(
+            capo_billing.types.billing_feature_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

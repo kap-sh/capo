@@ -21,14 +21,14 @@ class GetCachePolicyConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetCachePolicyConfigResult:
+def _deserialize_xml(el: Element) -> GetCachePolicyConfigResult:
     out: GetCachePolicyConfigResult = {}  # type: ignore[typeddict-item]
     child_cache_policy_config = el.find("CachePolicyConfig")
     if child_cache_policy_config is not None:
         import capo_cloudfront.types.cache_policy_config
 
         out["cache_policy_config"] = (
-            capo_cloudfront.types.cache_policy_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_config._deserialize_xml(
                 child_cache_policy_config
             )
         )

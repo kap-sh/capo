@@ -28,14 +28,14 @@ class ImageAncestryEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageAncestryEntry:
+def _deserialize_ec2_query(el: Element) -> ImageAncestryEntry:
     out: ImageAncestryEntry = {}  # type: ignore[typeddict-item]
     child_creation_date = el.find("creationDate")
     if child_creation_date is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_date
             )
         )

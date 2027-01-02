@@ -19,13 +19,13 @@ class ListCustomLineItemVersionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomLineItemVersionsOutput:
+def _deserialize_json(data: dict) -> ListCustomLineItemVersionsOutput:
     out: ListCustomLineItemVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CustomLineItemVersions") is not None:
         import capo_billingconductor.types.custom_line_item_version_list
 
         out["custom_line_item_versions"] = (
-            capo_billingconductor.types.custom_line_item_version_list.deserialize_json(
+            capo_billingconductor.types.custom_line_item_version_list._deserialize_json(
                 data["CustomLineItemVersions"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListCustomLineItemVersionsOutput:
     return out
 
 
-def redact_sensitive(value: ListCustomLineItemVersionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListCustomLineItemVersionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_line_item_versions" in value:
         import capo_billingconductor.types.custom_line_item_version_list
 
         out["custom_line_item_versions"] = (
-            capo_billingconductor.types.custom_line_item_version_list.redact_sensitive(
+            capo_billingconductor.types.custom_line_item_version_list._redact_sensitive(
                 value["custom_line_item_versions"]
             )
         )

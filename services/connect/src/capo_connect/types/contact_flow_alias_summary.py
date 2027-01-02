@@ -34,7 +34,7 @@ class ContactFlowAliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactFlowAliasSummary:
+def _deserialize_json(data: dict) -> ContactFlowAliasSummary:
     out: ContactFlowAliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ContactFlowAliasSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

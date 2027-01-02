@@ -35,7 +35,7 @@ class SystemSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SystemSummary:
+def _deserialize_json(data: dict) -> SystemSummary:
     out: SystemSummary = {}  # type: ignore[typeddict-item]
     if data.get("systemId") is not None:
         out["system_id"] = data["systemId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SystemSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SystemSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

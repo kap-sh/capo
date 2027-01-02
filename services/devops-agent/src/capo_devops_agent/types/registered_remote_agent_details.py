@@ -22,7 +22,7 @@ class RegisteredRemoteAgentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredRemoteAgentDetails:
+def _deserialize_json(data: dict) -> RegisteredRemoteAgentDetails:
     out: RegisteredRemoteAgentDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RegisteredRemoteAgentDetails:
         import capo_devops_agent.types.remote_agent_authorization_method
 
         out["authorization_method"] = (
-            capo_devops_agent.types.remote_agent_authorization_method.deserialize_json(
+            capo_devops_agent.types.remote_agent_authorization_method._deserialize_json(
                 data["authorizationMethod"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> RegisteredRemoteAgentDetails:
     return out
 
 
-def redact_sensitive(value: RegisteredRemoteAgentDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RegisteredRemoteAgentDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

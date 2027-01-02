@@ -40,7 +40,7 @@ class GetNetworkRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
+def _deserialize_json(data: dict) -> GetNetworkRoutesResponse:
     out: GetNetworkRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteTableArn") is not None:
         out["route_table_arn"] = data["RouteTableArn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
         import capo_networkmanager.types.core_network_segment_edge_identifier
 
         out["core_network_segment_edge"] = (
-            capo_networkmanager.types.core_network_segment_edge_identifier.deserialize_json(
+            capo_networkmanager.types.core_network_segment_edge_identifier._deserialize_json(
                 data["CoreNetworkSegmentEdge"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
         import capo_networkmanager.types.core_network_network_function_group_identifier
 
         out["core_network_network_function_group"] = (
-            capo_networkmanager.types.core_network_network_function_group_identifier.deserialize_json(
+            capo_networkmanager.types.core_network_network_function_group_identifier._deserialize_json(
                 data["CoreNetworkNetworkFunctionGroup"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
         import capo_networkmanager.types.route_table_type
 
         out["route_table_type"] = (
-            capo_networkmanager.types.route_table_type.deserialize_json(
+            capo_networkmanager.types.route_table_type._deserialize_json(
                 data["RouteTableType"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
         import capo_networkmanager.types.date_time
 
         out["route_table_timestamp"] = (
-            capo_networkmanager.types.date_time.deserialize_json(
+            capo_networkmanager.types.date_time._deserialize_json(
                 data["RouteTableTimestamp"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
         import capo_networkmanager.types.network_route_list
 
         out["network_routes"] = (
-            capo_networkmanager.types.network_route_list.deserialize_json(
+            capo_networkmanager.types.network_route_list._deserialize_json(
                 data["NetworkRoutes"]
             )
         )

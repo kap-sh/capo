@@ -36,12 +36,12 @@ TaskInputConfigurationSummary: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskInputConfigurationSummary:
+def _deserialize_cbor(data: dict) -> TaskInputConfigurationSummary:
     if data.get("importDataDictionary") is not None:
         import capo_context.types.import_data_dictionary_task_summary
 
         return {
-            "importDataDictionary": capo_context.types.import_data_dictionary_task_summary.deserialize_cbor(
+            "importDataDictionary": capo_context.types.import_data_dictionary_task_summary._deserialize_cbor(
                 data["importDataDictionary"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> TaskInputConfigurationSummary:
         import capo_context.types.import_verified_queries_task_summary
 
         return {
-            "importVerifiedQueries": capo_context.types.import_verified_queries_task_summary.deserialize_cbor(
+            "importVerifiedQueries": capo_context.types.import_verified_queries_task_summary._deserialize_cbor(
                 data["importVerifiedQueries"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> TaskInputConfigurationSummary:
         import capo_context.types.import_ontology_task_summary
 
         return {
-            "importOntology": capo_context.types.import_ontology_task_summary.deserialize_cbor(
+            "importOntology": capo_context.types.import_ontology_task_summary._deserialize_cbor(
                 data["importOntology"]
             )
         }
@@ -72,13 +72,13 @@ def deserialize_cbor(data: dict) -> TaskInputConfigurationSummary:
         )
 
 
-def redact_sensitive(value: TaskInputConfigurationSummary) -> dict[str, Any]:
+def _redact_sensitive(value: TaskInputConfigurationSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "importDataDictionary" in value:
         import capo_context.types.import_data_dictionary_task_summary
 
         out["importDataDictionary"] = (
-            capo_context.types.import_data_dictionary_task_summary.redact_sensitive(
+            capo_context.types.import_data_dictionary_task_summary._redact_sensitive(
                 value["importDataDictionary"]
             )
         )
@@ -86,7 +86,7 @@ def redact_sensitive(value: TaskInputConfigurationSummary) -> dict[str, Any]:
         import capo_context.types.import_verified_queries_task_summary
 
         out["importVerifiedQueries"] = (
-            capo_context.types.import_verified_queries_task_summary.redact_sensitive(
+            capo_context.types.import_verified_queries_task_summary._redact_sensitive(
                 value["importVerifiedQueries"]
             )
         )

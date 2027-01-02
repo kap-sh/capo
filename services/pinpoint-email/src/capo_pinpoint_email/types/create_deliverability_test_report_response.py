@@ -19,7 +19,7 @@ class CreateDeliverabilityTestReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDeliverabilityTestReportResponse:
+def _deserialize_json(data: dict) -> CreateDeliverabilityTestReportResponse:
     out: CreateDeliverabilityTestReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportId") is not None:
         out["report_id"] = data["ReportId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CreateDeliverabilityTestReportResponse:
         import capo_pinpoint_email.types.deliverability_test_status
 
         out["deliverability_test_status"] = (
-            capo_pinpoint_email.types.deliverability_test_status.deserialize_json(
+            capo_pinpoint_email.types.deliverability_test_status._deserialize_json(
                 data["DeliverabilityTestStatus"]
             )
         )

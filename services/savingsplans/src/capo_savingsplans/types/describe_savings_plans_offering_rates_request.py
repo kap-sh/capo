@@ -55,19 +55,19 @@ class DescribeSavingsPlansOfferingRatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
+def _serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
     out: dict = {}
     if "savings_plan_offering_ids" in value:
         import capo_savingsplans.types.uui_ds
 
-        out["savingsPlanOfferingIds"] = capo_savingsplans.types.uui_ds.serialize_json(
+        out["savingsPlanOfferingIds"] = capo_savingsplans.types.uui_ds._serialize_json(
             value["savings_plan_offering_ids"]
         )
     if "savings_plan_payment_options" in value:
         import capo_savingsplans.types.savings_plan_payment_option_list
 
         out["savingsPlanPaymentOptions"] = (
-            capo_savingsplans.types.savings_plan_payment_option_list.serialize_json(
+            capo_savingsplans.types.savings_plan_payment_option_list._serialize_json(
                 value["savings_plan_payment_options"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
         import capo_savingsplans.types.savings_plan_type_list
 
         out["savingsPlanTypes"] = (
-            capo_savingsplans.types.savings_plan_type_list.serialize_json(
+            capo_savingsplans.types.savings_plan_type_list._serialize_json(
                 value["savings_plan_types"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
         import capo_savingsplans.types.savings_plan_product_type_list
 
         out["products"] = (
-            capo_savingsplans.types.savings_plan_product_type_list.serialize_json(
+            capo_savingsplans.types.savings_plan_product_type_list._serialize_json(
                 value["products"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
         import capo_savingsplans.types.savings_plan_rate_service_code_list
 
         out["serviceCodes"] = (
-            capo_savingsplans.types.savings_plan_rate_service_code_list.serialize_json(
+            capo_savingsplans.types.savings_plan_rate_service_code_list._serialize_json(
                 value["service_codes"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
         import capo_savingsplans.types.savings_plan_rate_usage_type_list
 
         out["usageTypes"] = (
-            capo_savingsplans.types.savings_plan_rate_usage_type_list.serialize_json(
+            capo_savingsplans.types.savings_plan_rate_usage_type_list._serialize_json(
                 value["usage_types"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
         import capo_savingsplans.types.savings_plan_rate_operation_list
 
         out["operations"] = (
-            capo_savingsplans.types.savings_plan_rate_operation_list.serialize_json(
+            capo_savingsplans.types.savings_plan_rate_operation_list._serialize_json(
                 value["operations"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingRatesRequest) -> dict:
         import capo_savingsplans.types.savings_plan_offering_rate_filters_list
 
         out["filters"] = (
-            capo_savingsplans.types.savings_plan_offering_rate_filters_list.serialize_json(
+            capo_savingsplans.types.savings_plan_offering_rate_filters_list._serialize_json(
                 value["filters"]
             )
         )

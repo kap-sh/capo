@@ -9,12 +9,12 @@ LoginAttributes: TypeAlias = list["capo_guardduty.types.login_attribute.LoginAtt
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LoginAttributes:
+def _deserialize_json(data: list) -> LoginAttributes:
     import capo_guardduty.types.login_attribute
 
     out: LoginAttributes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.login_attribute.deserialize_json(item))
+        out.append(capo_guardduty.types.login_attribute._deserialize_json(item))
     return out

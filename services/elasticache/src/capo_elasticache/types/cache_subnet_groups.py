@@ -13,19 +13,19 @@ CacheSubnetGroups: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheSubnetGroups:
+def _deserialize_query(el: Element) -> CacheSubnetGroups:
     import capo_elasticache.types.cache_subnet_group
 
     out: CacheSubnetGroups = []
     for child in el.findall("CacheSubnetGroup"):
-        out.append(capo_elasticache.types.cache_subnet_group.deserialize_query(child))
+        out.append(capo_elasticache.types.cache_subnet_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CacheSubnetGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> CacheSubnetGroups:
     import capo_elasticache.types.cache_subnet_group
 
     out: CacheSubnetGroups = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.cache_subnet_group.deserialize_query(child))
+        out.append(capo_elasticache.types.cache_subnet_group._deserialize_query(child))
     return out

@@ -9,12 +9,12 @@ ApprovalList: TypeAlias = list["capo_codecommit.types.approval.Approval"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApprovalList:
+def _deserialize_aws_json_1_1(data: list) -> ApprovalList:
     import capo_codecommit.types.approval
 
     out: ApprovalList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecommit.types.approval.deserialize_aws_json_1_1(item))
+        out.append(capo_codecommit.types.approval._deserialize_aws_json_1_1(item))
     return out

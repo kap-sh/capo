@@ -9,9 +9,9 @@ SchemaRegistryEventRecordFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaRegistryEventRecordFormat) -> str:
+def _serialize_json(value: SchemaRegistryEventRecordFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SchemaRegistryEventRecordFormat:
+def _deserialize_json(data: str) -> SchemaRegistryEventRecordFormat:
     return cast(SchemaRegistryEventRecordFormat, data)

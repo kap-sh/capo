@@ -20,7 +20,7 @@ class BasicAuthConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BasicAuthConnectionMetadata) -> dict:
+def _serialize_json(value: BasicAuthConnectionMetadata) -> dict:
     out: dict = {}
     out["BaseEndpoint"] = value["base_endpoint"]
     out["Username"] = value["username"]
@@ -28,7 +28,7 @@ def serialize_json(value: BasicAuthConnectionMetadata) -> dict:
     return out
 
 
-def redact_sensitive(value: BasicAuthConnectionMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: BasicAuthConnectionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

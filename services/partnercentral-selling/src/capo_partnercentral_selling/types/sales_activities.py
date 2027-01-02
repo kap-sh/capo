@@ -11,20 +11,20 @@ SalesActivities: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SalesActivities) -> list:
+def _serialize_aws_json_1_0(value: SalesActivities) -> list:
     import capo_partnercentral_selling.types.sales_activity
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.sales_activity.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sales_activity._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> SalesActivities:
+def _deserialize_aws_json_1_0(data: list) -> SalesActivities:
     import capo_partnercentral_selling.types.sales_activity
 
     out: SalesActivities = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> SalesActivities:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.sales_activity.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sales_activity._deserialize_aws_json_1_0(
                 item
             )
         )

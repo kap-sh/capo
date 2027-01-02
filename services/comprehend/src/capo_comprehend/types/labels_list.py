@@ -9,18 +9,18 @@ LabelsList: TypeAlias = list["capo_comprehend.types.label_list_item.LabelListIte
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelsList) -> list:
+def _serialize_aws_json_1_1(value: LabelsList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> LabelsList:
+def _deserialize_aws_json_1_1(data: list) -> LabelsList:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LabelsList) -> list:
+def _serialize_cbor(value: LabelsList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> LabelsList:
+def _deserialize_cbor(data: list) -> LabelsList:
     return [item for item in data if item is not None]

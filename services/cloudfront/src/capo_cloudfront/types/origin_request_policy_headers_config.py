@@ -18,29 +18,29 @@ class OriginRequestPolicyHeadersConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: OriginRequestPolicyHeadersConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.origin_request_policy_header_behavior
 
-    capo_cloudfront.types.origin_request_policy_header_behavior.serialize_xml(
+    capo_cloudfront.types.origin_request_policy_header_behavior._serialize_xml(
         value["header_behavior"], el, "HeaderBehavior"
     )
     if "headers" in value:
         import capo_cloudfront.types.headers
 
-        capo_cloudfront.types.headers.serialize_xml(value["headers"], el, "Headers")
+        capo_cloudfront.types.headers._serialize_xml(value["headers"], el, "Headers")
 
 
-def deserialize_xml(el: Element) -> OriginRequestPolicyHeadersConfig:
+def _deserialize_xml(el: Element) -> OriginRequestPolicyHeadersConfig:
     out: OriginRequestPolicyHeadersConfig = {}  # type: ignore[typeddict-item]
     child_header_behavior = el.find("HeaderBehavior")
     if child_header_behavior is not None:
         import capo_cloudfront.types.origin_request_policy_header_behavior
 
         out["header_behavior"] = (
-            capo_cloudfront.types.origin_request_policy_header_behavior.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy_header_behavior._deserialize_xml(
                 child_header_behavior
             )
         )
@@ -55,5 +55,5 @@ def deserialize_xml(el: Element) -> OriginRequestPolicyHeadersConfig:
     if child_headers is not None:
         import capo_cloudfront.types.headers
 
-        out["headers"] = capo_cloudfront.types.headers.deserialize_xml(child_headers)
+        out["headers"] = capo_cloudfront.types.headers._deserialize_xml(child_headers)
     return out

@@ -12,20 +12,20 @@ ComponentBindingProperties: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComponentBindingProperties) -> dict:
+def _serialize_json(input_to_serialize: ComponentBindingProperties) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_amplifyuibuilder.types.component_binding_properties_value
 
         out[key] = (
-            capo_amplifyuibuilder.types.component_binding_properties_value.serialize_json(
+            capo_amplifyuibuilder.types.component_binding_properties_value._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentBindingProperties:
+def _deserialize_json(data: dict) -> ComponentBindingProperties:
     out: ComponentBindingProperties = {}
     for key, value in data.items():
         if value is None:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ComponentBindingProperties:
         import capo_amplifyuibuilder.types.component_binding_properties_value
 
         out[key] = (
-            capo_amplifyuibuilder.types.component_binding_properties_value.deserialize_json(
+            capo_amplifyuibuilder.types.component_binding_properties_value._deserialize_json(
                 value
             )
         )

@@ -17,12 +17,12 @@ class ListTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
     out: dict = {}
     import capo_cloudtrail.types.resource_id_list
 
     out["ResourceIdList"] = (
-        capo_cloudtrail.types.resource_id_list.serialize_aws_json_1_1(
+        capo_cloudtrail.types.resource_id_list._serialize_aws_json_1_1(
             value["resource_id_list"]
         )
     )

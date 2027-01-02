@@ -17,14 +17,14 @@ class ListAccountRolesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccountRolesResponse:
+def _deserialize_json(data: dict) -> ListAccountRolesResponse:
     out: ListAccountRolesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("roleList") is not None:
         import capo_sso.types.role_list_type
 
-        out["role_list"] = capo_sso.types.role_list_type.deserialize_json(
+        out["role_list"] = capo_sso.types.role_list_type._deserialize_json(
             data["roleList"]
         )
     return out

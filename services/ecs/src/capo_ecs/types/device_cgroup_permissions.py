@@ -11,16 +11,18 @@ DeviceCgroupPermissions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceCgroupPermissions) -> list:
+def _serialize_aws_json_1_1(value: DeviceCgroupPermissions) -> list:
     import capo_ecs.types.device_cgroup_permission
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.device_cgroup_permission.serialize_aws_json_1_1(item))
+        out.append(
+            capo_ecs.types.device_cgroup_permission._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DeviceCgroupPermissions:
+def _deserialize_aws_json_1_1(data: list) -> DeviceCgroupPermissions:
     import capo_ecs.types.device_cgroup_permission
 
     out: DeviceCgroupPermissions = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> DeviceCgroupPermissions:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.device_cgroup_permission.deserialize_aws_json_1_1(item)
+            capo_ecs.types.device_cgroup_permission._deserialize_aws_json_1_1(item)
         )
     return out

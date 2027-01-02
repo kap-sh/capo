@@ -36,7 +36,7 @@ class SelfUpgradeRequestDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SelfUpgradeRequestDetail:
+def _deserialize_json(data: dict) -> SelfUpgradeRequestDetail:
     out: SelfUpgradeRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeRequestId") is not None:
         out["upgrade_request_id"] = data["UpgradeRequestId"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> SelfUpgradeRequestDetail:
     if data.get("OriginalRole") is not None:
         import capo_quicksight.types.user_role
 
-        out["original_role"] = capo_quicksight.types.user_role.deserialize_json(
+        out["original_role"] = capo_quicksight.types.user_role._deserialize_json(
             data["OriginalRole"]
         )
     if data.get("RequestedRole") is not None:
         import capo_quicksight.types.user_role
 
-        out["requested_role"] = capo_quicksight.types.user_role.deserialize_json(
+        out["requested_role"] = capo_quicksight.types.user_role._deserialize_json(
             data["RequestedRole"]
         )
     if data.get("RequestNote") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> SelfUpgradeRequestDetail:
         import capo_quicksight.types.self_upgrade_request_status
 
         out["request_status"] = (
-            capo_quicksight.types.self_upgrade_request_status.deserialize_json(
+            capo_quicksight.types.self_upgrade_request_status._deserialize_json(
                 data["RequestStatus"]
             )
         )

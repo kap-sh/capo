@@ -29,13 +29,13 @@ class HeatMapSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeatMapSortConfiguration) -> dict:
+def _serialize_json(value: HeatMapSortConfiguration) -> dict:
     out: dict = {}
     if "heat_map_row_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["HeatMapRowSort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["heat_map_row_sort"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: HeatMapSortConfiguration) -> dict:
         import capo_quicksight.types.field_sort_options_list
 
         out["HeatMapColumnSort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["heat_map_column_sort"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: HeatMapSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["HeatMapRowItemsLimitConfiguration"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["heat_map_row_items_limit_configuration"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: HeatMapSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["HeatMapColumnItemsLimitConfiguration"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["heat_map_column_items_limit_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HeatMapSortConfiguration:
+def _deserialize_json(data: dict) -> HeatMapSortConfiguration:
     out: HeatMapSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("HeatMapRowSort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["heat_map_row_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["HeatMapRowSort"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> HeatMapSortConfiguration:
         import capo_quicksight.types.field_sort_options_list
 
         out["heat_map_column_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["HeatMapColumnSort"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> HeatMapSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["heat_map_row_items_limit_configuration"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["HeatMapRowItemsLimitConfiguration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> HeatMapSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["heat_map_column_items_limit_configuration"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["HeatMapColumnItemsLimitConfiguration"]
             )
         )

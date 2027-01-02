@@ -6,9 +6,9 @@ EirpUnits: TypeAlias = Literal["dBW",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EirpUnits) -> str:
+def _serialize_json(value: EirpUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EirpUnits:
+def _deserialize_json(data: str) -> EirpUnits:
     return cast(EirpUnits, data)

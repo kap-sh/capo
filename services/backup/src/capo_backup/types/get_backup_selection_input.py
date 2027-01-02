@@ -16,6 +16,6 @@ class GetBackupSelectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackupSelectionInput) -> dict:
+def _serialize_json(value: GetBackupSelectionInput) -> dict:
     out: dict = {}
     return out

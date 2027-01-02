@@ -26,7 +26,7 @@ class ReplicationConfigurationReplicatedDisk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationConfigurationReplicatedDisk) -> dict:
+def _serialize_json(value: ReplicationConfigurationReplicatedDisk) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["deviceName"] = value["device_name"]
@@ -39,7 +39,7 @@ def serialize_json(value: ReplicationConfigurationReplicatedDisk) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReplicationConfigurationReplicatedDisk:
+def _deserialize_json(data: dict) -> ReplicationConfigurationReplicatedDisk:
     out: ReplicationConfigurationReplicatedDisk = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]

@@ -19,7 +19,7 @@ class MaintenanceWindowAutomationParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowAutomationParameters) -> dict:
+def _serialize_aws_json_1_1(value: MaintenanceWindowAutomationParameters) -> dict:
     out: dict = {}
     if "document_version" in value:
         out["DocumentVersion"] = value["document_version"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: MaintenanceWindowAutomationParameters) -> dict
         import capo_ssm.types.automation_parameter_map
 
         out["Parameters"] = (
-            capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowAutomationParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowAutomationParameters:
     out: MaintenanceWindowAutomationParameters = {}  # type: ignore[typeddict-item]
     if data.get("DocumentVersion") is not None:
         out["document_version"] = data["DocumentVersion"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowAutomationParameter
         import capo_ssm.types.automation_parameter_map
 
         out["parameters"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )

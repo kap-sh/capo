@@ -14,7 +14,7 @@ class EntityRecognizerOutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerOutputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerOutputDataConfig:
     out: EntityRecognizerOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelStatsS3Prefix") is not None:
         out["flywheel_stats_s3_prefix"] = data["FlywheelStatsS3Prefix"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerOutputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityRecognizerOutputDataConfig:
+def _deserialize_cbor(data: dict) -> EntityRecognizerOutputDataConfig:
     out: EntityRecognizerOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelStatsS3Prefix") is not None:
         out["flywheel_stats_s3_prefix"] = data["FlywheelStatsS3Prefix"]

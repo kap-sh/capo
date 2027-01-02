@@ -19,32 +19,32 @@ class LiveConnectorSinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorSinkConfiguration) -> dict:
+def _serialize_json(value: LiveConnectorSinkConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.live_connector_sink_type
 
     out["SinkType"] = (
-        capo_chime_sdk_media_pipelines.types.live_connector_sink_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.live_connector_sink_type._serialize_json(
             value["sink_type"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration
 
     out["RTMPConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration._serialize_json(
             value["rtmp_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LiveConnectorSinkConfiguration:
+def _deserialize_json(data: dict) -> LiveConnectorSinkConfiguration:
     out: LiveConnectorSinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SinkType") is not None:
         import capo_chime_sdk_media_pipelines.types.live_connector_sink_type
 
         out["sink_type"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_sink_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.live_connector_sink_type._deserialize_json(
                 data["SinkType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LiveConnectorSinkConfiguration:
         import capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration
 
         out["rtmp_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration._deserialize_json(
                 data["RTMPConfiguration"]
             )
         )
@@ -70,13 +70,13 @@ def deserialize_json(data: dict) -> LiveConnectorSinkConfiguration:
     return out
 
 
-def redact_sensitive(value: LiveConnectorSinkConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LiveConnectorSinkConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rtmp_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration
 
         out["rtmp_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.live_connector_rtmp_configuration._redact_sensitive(
                 value["rtmp_configuration"]
             )
         )

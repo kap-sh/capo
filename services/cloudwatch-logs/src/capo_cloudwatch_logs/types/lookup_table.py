@@ -39,7 +39,7 @@ class LookupTable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LookupTable:
+def _deserialize_aws_json_1_1(data: dict) -> LookupTable:
     out: LookupTable = {}  # type: ignore[typeddict-item]
     if data.get("lookupTableArn") is not None:
         out["lookup_table_arn"] = data["lookupTableArn"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> LookupTable:
         import capo_cloudwatch_logs.types.table_fields
 
         out["table_fields"] = (
-            capo_cloudwatch_logs.types.table_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.table_fields._deserialize_aws_json_1_1(
                 data["tableFields"]
             )
         )

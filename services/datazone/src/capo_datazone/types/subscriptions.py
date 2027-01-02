@@ -11,21 +11,21 @@ Subscriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Subscriptions:
+def _deserialize_json(data: list) -> Subscriptions:
     import capo_datazone.types.subscription_summary
 
     out: Subscriptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.subscription_summary.deserialize_json(item))
+        out.append(capo_datazone.types.subscription_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Subscriptions) -> list[Any]:
+def _redact_sensitive(value: Subscriptions) -> list[Any]:
     import capo_datazone.types.subscription_summary
 
     return [
-        capo_datazone.types.subscription_summary.redact_sensitive(item)
+        capo_datazone.types.subscription_summary._redact_sensitive(item)
         for item in value
     ]

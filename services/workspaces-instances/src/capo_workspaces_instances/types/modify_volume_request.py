@@ -38,7 +38,7 @@ class ModifyVolumeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModifyVolumeRequest) -> dict:
+def _serialize_aws_json_1_0(value: ModifyVolumeRequest) -> dict:
     out: dict = {}
     out["VolumeId"] = value["volume_id"]
     if "size_in_gb" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: ModifyVolumeRequest) -> dict:
         import capo_workspaces_instances.types.volume_type_enum
 
         out["VolumeType"] = (
-            capo_workspaces_instances.types.volume_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.volume_type_enum._serialize_aws_json_1_0(
                 value["volume_type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ModifyVolumeRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyVolumeRequest) -> dict:
+def _serialize_cbor(value: ModifyVolumeRequest) -> dict:
     out: dict = {}
     out["VolumeId"] = value["volume_id"]
     if "size_in_gb" in value:
@@ -70,7 +70,7 @@ def serialize_cbor(value: ModifyVolumeRequest) -> dict:
         import capo_workspaces_instances.types.volume_type_enum
 
         out["VolumeType"] = (
-            capo_workspaces_instances.types.volume_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.volume_type_enum._serialize_cbor(
                 value["volume_type"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_cbor(value: ModifyVolumeRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ModifyVolumeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyVolumeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

@@ -21,9 +21,9 @@ PardotConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PardotConnectorOperator) -> str:
+def _serialize_json(value: PardotConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PardotConnectorOperator:
+def _deserialize_json(data: str) -> PardotConnectorOperator:
     return cast(PardotConnectorOperator, data)

@@ -9,7 +9,7 @@ class AcceptMarketplaceRegistrationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptMarketplaceRegistrationInput) -> dict:
+def _serialize_aws_json_1_0(value: AcceptMarketplaceRegistrationInput) -> dict:
     out: dict = {}
     out["marketplaceRegistrationToken"] = value["marketplace_registration_token"]
     return out

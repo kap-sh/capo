@@ -32,7 +32,7 @@ class ImportAssetsFromLakeFormationTagPolicyResponseDetails(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> ImportAssetsFromLakeFormationTagPolicyResponseDetails:
     out: ImportAssetsFromLakeFormationTagPolicyResponseDetails = {}  # type: ignore[typeddict-item]
@@ -44,7 +44,7 @@ def deserialize_json(
         import capo_dataexchange.types.database_lf_tag_policy_and_permissions
 
         out["database"] = (
-            capo_dataexchange.types.database_lf_tag_policy_and_permissions.deserialize_json(
+            capo_dataexchange.types.database_lf_tag_policy_and_permissions._deserialize_json(
                 data["Database"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_dataexchange.types.table_lf_tag_policy_and_permissions
 
         out["table"] = (
-            capo_dataexchange.types.table_lf_tag_policy_and_permissions.deserialize_json(
+            capo_dataexchange.types.table_lf_tag_policy_and_permissions._deserialize_json(
                 data["Table"]
             )
         )

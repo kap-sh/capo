@@ -27,7 +27,7 @@ class RouteMatrixOriginOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixOriginOptions) -> dict:
+def _serialize_json(value: RouteMatrixOriginOptions) -> dict:
     out: dict = {}
     out["AvoidActionsForDistance"] = value.get("avoid_actions_for_distance", 0)
     out["Heading"] = (
@@ -43,7 +43,7 @@ def serialize_json(value: RouteMatrixOriginOptions) -> dict:
         import capo_geo_routes.types.route_matrix_matching_options
 
         out["Matching"] = (
-            capo_geo_routes.types.route_matrix_matching_options.serialize_json(
+            capo_geo_routes.types.route_matrix_matching_options._serialize_json(
                 value["matching"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_json(value: RouteMatrixOriginOptions) -> dict:
         import capo_geo_routes.types.route_matrix_side_of_street_options
 
         out["SideOfStreet"] = (
-            capo_geo_routes.types.route_matrix_side_of_street_options.serialize_json(
+            capo_geo_routes.types.route_matrix_side_of_street_options._serialize_json(
                 value["side_of_street"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixOriginOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixOriginOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_actions_for_distance" in value:
         out["avoid_actions_for_distance"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: RouteMatrixOriginOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_matching_options
 
         out["matching"] = (
-            capo_geo_routes.types.route_matrix_matching_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_matching_options._redact_sensitive(
                 value["matching"]
             )
         )
@@ -76,7 +76,7 @@ def redact_sensitive(value: RouteMatrixOriginOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_side_of_street_options
 
         out["side_of_street"] = (
-            capo_geo_routes.types.route_matrix_side_of_street_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_side_of_street_options._redact_sensitive(
                 value["side_of_street"]
             )
         )

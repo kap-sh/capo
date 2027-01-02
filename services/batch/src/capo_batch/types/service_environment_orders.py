@@ -11,21 +11,21 @@ ServiceEnvironmentOrders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceEnvironmentOrders) -> list:
+def _serialize_json(value: ServiceEnvironmentOrders) -> list:
     import capo_batch.types.service_environment_order
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.service_environment_order.serialize_json(item))
+        out.append(capo_batch.types.service_environment_order._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ServiceEnvironmentOrders:
+def _deserialize_json(data: list) -> ServiceEnvironmentOrders:
     import capo_batch.types.service_environment_order
 
     out: ServiceEnvironmentOrders = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.service_environment_order.deserialize_json(item))
+        out.append(capo_batch.types.service_environment_order._deserialize_json(item))
     return out

@@ -80,12 +80,12 @@ class SourceUpload:
             import capo_amplifygen3.types.create_source_upload_response
 
             return (
-                capo_amplifygen3.types.create_source_upload_response.redact_sensitive(
+                capo_amplifygen3.types.create_source_upload_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSourceUpload", redact_output=_redact_output),
         )
@@ -140,11 +140,11 @@ class SourceUpload:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_source_upload_response
 
-            return capo_amplifygen3.types.get_source_upload_response.redact_sensitive(
+            return capo_amplifygen3.types.get_source_upload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSourceUpload", redact_output=_redact_output),
         )
@@ -192,7 +192,7 @@ class SourceUpload:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceUpload")
         )
         input_: capo_amplifygen3.types.delete_source_upload_request.DeleteSourceUploadRequest = {
@@ -244,7 +244,7 @@ class SourceUpload:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceUploads")
         )
         input_: capo_amplifygen3.types.list_source_uploads_request.ListSourceUploadsRequest = {}
@@ -306,12 +306,12 @@ class AsyncSourceUpload:
             import capo_amplifygen3.types.create_source_upload_response
 
             return (
-                capo_amplifygen3.types.create_source_upload_response.redact_sensitive(
+                capo_amplifygen3.types.create_source_upload_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSourceUpload", redact_output=_redact_output),
         )
@@ -367,11 +367,11 @@ class AsyncSourceUpload:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_source_upload_response
 
-            return capo_amplifygen3.types.get_source_upload_response.redact_sensitive(
+            return capo_amplifygen3.types.get_source_upload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSourceUpload", redact_output=_redact_output),
         )
@@ -420,7 +420,7 @@ class AsyncSourceUpload:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceUpload")
         )
         input_: capo_amplifygen3.types.delete_source_upload_request.DeleteSourceUploadRequest = {
@@ -473,7 +473,7 @@ class AsyncSourceUpload:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceUploads")
         )
         input_: capo_amplifygen3.types.list_source_uploads_request.ListSourceUploadsRequest = {}

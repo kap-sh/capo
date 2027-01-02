@@ -16,7 +16,7 @@ class SubscribeResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SubscribeResponse:
+def _deserialize_query(el: Element) -> SubscribeResponse:
     out: SubscribeResponse = {}  # type: ignore[typeddict-item]
     child_subscription_arn = el.find("SubscriptionArn")
     if child_subscription_arn is not None:

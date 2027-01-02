@@ -11,10 +11,10 @@ DeploymentTargetType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> DeploymentTargetType:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentTargetType:
     return cast(DeploymentTargetType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> DeploymentTargetType:
+def _deserialize_cbor(data: str) -> DeploymentTargetType:
     return cast(DeploymentTargetType, data)

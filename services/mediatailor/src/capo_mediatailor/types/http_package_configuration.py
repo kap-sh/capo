@@ -19,17 +19,17 @@ class HttpPackageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpPackageConfiguration) -> dict:
+def _serialize_json(value: HttpPackageConfiguration) -> dict:
     out: dict = {}
     out["Path"] = value["path"]
     out["SourceGroup"] = value["source_group"]
     import capo_mediatailor.types.type
 
-    out["Type"] = capo_mediatailor.types.type.serialize_json(value["type"])
+    out["Type"] = capo_mediatailor.types.type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> HttpPackageConfiguration:
+def _deserialize_json(data: dict) -> HttpPackageConfiguration:
     out: HttpPackageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         out["path"] = data["Path"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> HttpPackageConfiguration:
     if data.get("Type") is not None:
         import capo_mediatailor.types.type
 
-        out["type"] = capo_mediatailor.types.type.deserialize_json(data["Type"])
+        out["type"] = capo_mediatailor.types.type._deserialize_json(data["Type"])
     else:
         import typing
 

@@ -16,7 +16,7 @@ class InstanceIpv6Prefix(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceIpv6Prefix:
+def _deserialize_ec2_query(el: Element) -> InstanceIpv6Prefix:
     out: InstanceIpv6Prefix = {}  # type: ignore[typeddict-item]
     child_ipv6_prefix = el.find("ipv6Prefix")
     if child_ipv6_prefix is not None:

@@ -19,6 +19,6 @@ class ListClusterOperationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClusterOperationsRequest) -> dict:
+def _serialize_json(value: ListClusterOperationsRequest) -> dict:
     out: dict = {}
     return out

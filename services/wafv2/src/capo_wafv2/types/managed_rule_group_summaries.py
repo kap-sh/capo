@@ -11,7 +11,7 @@ ManagedRuleGroupSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupSummaries:
     import capo_wafv2.types.managed_rule_group_summary
 
     out: ManagedRuleGroupSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.managed_rule_group_summary.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.managed_rule_group_summary._deserialize_aws_json_1_1(item)
         )
     return out

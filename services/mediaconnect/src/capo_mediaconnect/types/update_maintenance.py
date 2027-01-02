@@ -20,12 +20,12 @@ class UpdateMaintenance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMaintenance) -> dict:
+def _serialize_json(value: UpdateMaintenance) -> dict:
     out: dict = {}
     if "maintenance_day" in value:
         import capo_mediaconnect.types.maintenance_day
 
-        out["maintenanceDay"] = capo_mediaconnect.types.maintenance_day.serialize_json(
+        out["maintenanceDay"] = capo_mediaconnect.types.maintenance_day._serialize_json(
             value["maintenance_day"]
         )
     if "maintenance_scheduled_date" in value:

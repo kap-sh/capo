@@ -41,7 +41,7 @@ class SubscriberSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SubscriberSummary:
+def _deserialize_cbor(data: dict) -> SubscriberSummary:
     out: SubscriberSummary = {}  # type: ignore[typeddict-item]
     if data.get("SubscriberArn") is not None:
         out["subscriber_arn"] = data["SubscriberArn"]
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> SubscriberSummary:
     if data.get("Type") is not None:
         import capo_eventbridgev2.types.ordering_type
 
-        out["type"] = capo_eventbridgev2.types.ordering_type.deserialize_cbor(
+        out["type"] = capo_eventbridgev2.types.ordering_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Revoked") is not None:
@@ -62,20 +62,22 @@ def deserialize_cbor(data: dict) -> SubscriberSummary:
     if data.get("State") is not None:
         import capo_eventbridgev2.types.subscriber_state
 
-        out["state"] = capo_eventbridgev2.types.subscriber_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.subscriber_state._deserialize_cbor(
             data["State"]
         )
     if data.get("CreationTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["creation_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["last_modified_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
-            data["LastModifiedTime"]
+        out["last_modified_time"] = (
+            capo_eventbridgev2.types.timestamp._deserialize_cbor(
+                data["LastModifiedTime"]
+            )
         )
     if data.get("SubscriberAccountId") is not None:
         out["subscriber_account_id"] = data["SubscriberAccountId"]

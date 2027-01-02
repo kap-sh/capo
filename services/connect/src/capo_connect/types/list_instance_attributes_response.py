@@ -17,12 +17,12 @@ class ListInstanceAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInstanceAttributesResponse:
+def _deserialize_json(data: dict) -> ListInstanceAttributesResponse:
     out: ListInstanceAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_connect.types.attributes_list
 
-        out["attributes"] = capo_connect.types.attributes_list.deserialize_json(
+        out["attributes"] = capo_connect.types.attributes_list._deserialize_json(
             data["Attributes"]
         )
     if data.get("NextToken") is not None:

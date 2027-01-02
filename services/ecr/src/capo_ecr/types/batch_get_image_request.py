@@ -23,21 +23,21 @@ class BatchGetImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetImageRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
     out["repositoryName"] = value["repository_name"]
     import capo_ecr.types.image_identifier_list
 
-    out["imageIds"] = capo_ecr.types.image_identifier_list.serialize_aws_json_1_1(
+    out["imageIds"] = capo_ecr.types.image_identifier_list._serialize_aws_json_1_1(
         value["image_ids"]
     )
     if "accepted_media_types" in value:
         import capo_ecr.types.media_type_list
 
         out["acceptedMediaTypes"] = (
-            capo_ecr.types.media_type_list.serialize_aws_json_1_1(
+            capo_ecr.types.media_type_list._serialize_aws_json_1_1(
                 value["accepted_media_types"]
             )
         )

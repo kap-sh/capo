@@ -23,12 +23,12 @@ class ListChildrenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListChildrenRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListChildrenRequest) -> dict:
     out: dict = {}
     out["ParentId"] = value["parent_id"]
     import capo_organizations.types.child_type
 
-    out["ChildType"] = capo_organizations.types.child_type.serialize_aws_json_1_1(
+    out["ChildType"] = capo_organizations.types.child_type._serialize_aws_json_1_1(
         value["child_type"]
     )
     if "next_token" in value:

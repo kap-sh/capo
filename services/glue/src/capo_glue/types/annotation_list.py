@@ -11,12 +11,12 @@ AnnotationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AnnotationList:
+def _deserialize_aws_json_1_1(data: list) -> AnnotationList:
     import capo_glue.types.statistic_annotation
 
     out: AnnotationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.statistic_annotation.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.statistic_annotation._deserialize_aws_json_1_1(item))
     return out

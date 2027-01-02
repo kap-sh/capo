@@ -21,14 +21,14 @@ class PrevalidationSignalsBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrevalidationSignalsBody:
+def _deserialize_json(data: dict) -> PrevalidationSignalsBody:
     out: PrevalidationSignalsBody = {}  # type: ignore[typeddict-item]
     if data.get("producedBy") is not None:
         out["produced_by"] = data["producedBy"]
     if data.get("signals") is not None:
         import capo_continuum.types.prevalidation_signals
 
-        out["signals"] = capo_continuum.types.prevalidation_signals.deserialize_json(
+        out["signals"] = capo_continuum.types.prevalidation_signals._deserialize_json(
             data["signals"]
         )
     return out

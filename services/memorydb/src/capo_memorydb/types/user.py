@@ -28,7 +28,7 @@ class User(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> User:
+def _deserialize_aws_json_1_1(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> User:
     if data.get("ACLNames") is not None:
         import capo_memorydb.types.acl_name_list
 
-        out["acl_names"] = capo_memorydb.types.acl_name_list.deserialize_aws_json_1_1(
+        out["acl_names"] = capo_memorydb.types.acl_name_list._deserialize_aws_json_1_1(
             data["ACLNames"]
         )
     if data.get("MinimumEngineVersion") is not None:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> User:
         import capo_memorydb.types.authentication
 
         out["authentication"] = (
-            capo_memorydb.types.authentication.deserialize_aws_json_1_1(
+            capo_memorydb.types.authentication._deserialize_aws_json_1_1(
                 data["Authentication"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> User:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> User:
+def _deserialize_cbor(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> User:
     if data.get("ACLNames") is not None:
         import capo_memorydb.types.acl_name_list
 
-        out["acl_names"] = capo_memorydb.types.acl_name_list.deserialize_cbor(
+        out["acl_names"] = capo_memorydb.types.acl_name_list._deserialize_cbor(
             data["ACLNames"]
         )
     if data.get("MinimumEngineVersion") is not None:
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> User:
     if data.get("Authentication") is not None:
         import capo_memorydb.types.authentication
 
-        out["authentication"] = capo_memorydb.types.authentication.deserialize_cbor(
+        out["authentication"] = capo_memorydb.types.authentication._deserialize_cbor(
             data["Authentication"]
         )
     if data.get("ARN") is not None:

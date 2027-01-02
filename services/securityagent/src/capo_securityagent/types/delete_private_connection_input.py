@@ -16,7 +16,7 @@ class DeletePrivateConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePrivateConnectionInput) -> dict:
+def _serialize_json(value: DeletePrivateConnectionInput) -> dict:
     out: dict = {}
     out["privateConnectionName"] = value["private_connection_name"]
     return out

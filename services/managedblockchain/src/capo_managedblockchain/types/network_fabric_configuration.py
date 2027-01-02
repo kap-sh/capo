@@ -14,11 +14,11 @@ class NetworkFabricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkFabricConfiguration) -> dict:
+def _serialize_json(value: NetworkFabricConfiguration) -> dict:
     out: dict = {}
     import capo_managedblockchain.types.edition
 
-    out["Edition"] = capo_managedblockchain.types.edition.serialize_json(
+    out["Edition"] = capo_managedblockchain.types.edition._serialize_json(
         value["edition"]
     )
     return out

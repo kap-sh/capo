@@ -11,9 +11,9 @@ ServiceNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNameList) -> list:
+def _serialize_json(value: ServiceNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ServiceNameList:
+def _deserialize_json(data: list) -> ServiceNameList:
     return [item for item in data if item is not None]

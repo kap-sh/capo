@@ -44,13 +44,13 @@ class ListAnomaliesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAnomaliesInput) -> dict:
+def _serialize_cbor(value: ListAnomaliesInput) -> dict:
     out: dict = {}
     if "time_range" in value:
         import capo_cloudwatchomni.types.intelligence_time_range
 
         out["timeRange"] = (
-            capo_cloudwatchomni.types.intelligence_time_range.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_time_range._serialize_cbor(
                 value["time_range"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_cbor(value: ListAnomaliesInput) -> dict:
         import capo_cloudwatchomni.types.intelligence_service_name_list
 
         out["services"] = (
-            capo_cloudwatchomni.types.intelligence_service_name_list.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_service_name_list._serialize_cbor(
                 value["services"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_cbor(value: ListAnomaliesInput) -> dict:
         import capo_cloudwatchomni.types.anomaly_signal_type_list
 
         out["signalTypes"] = (
-            capo_cloudwatchomni.types.anomaly_signal_type_list.serialize_cbor(
+            capo_cloudwatchomni.types.anomaly_signal_type_list._serialize_cbor(
                 value["signal_types"]
             )
         )
@@ -77,21 +77,21 @@ def serialize_cbor(value: ListAnomaliesInput) -> dict:
     if "severity" in value:
         import capo_cloudwatchomni.types.severity
 
-        out["severity"] = capo_cloudwatchomni.types.severity.serialize_cbor(
+        out["severity"] = capo_cloudwatchomni.types.severity._serialize_cbor(
             value["severity"]
         )
     if "source_account_id" in value:
         import capo_cloudwatchomni.types.source_account_id_list
 
         out["sourceAccountId"] = (
-            capo_cloudwatchomni.types.source_account_id_list.serialize_cbor(
+            capo_cloudwatchomni.types.source_account_id_list._serialize_cbor(
                 value["source_account_id"]
             )
         )
     if "anomaly_ids" in value:
         import capo_cloudwatchomni.types.anomaly_id_list
 
-        out["anomalyIds"] = capo_cloudwatchomni.types.anomaly_id_list.serialize_cbor(
+        out["anomalyIds"] = capo_cloudwatchomni.types.anomaly_id_list._serialize_cbor(
             value["anomaly_ids"]
         )
     return out

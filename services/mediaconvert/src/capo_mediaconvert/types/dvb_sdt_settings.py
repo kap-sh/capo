@@ -28,12 +28,12 @@ class DvbSdtSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSdtSettings) -> dict:
+def _serialize_json(value: DvbSdtSettings) -> dict:
     out: dict = {}
     if "output_sdt" in value:
         import capo_mediaconvert.types.output_sdt
 
-        out["outputSdt"] = capo_mediaconvert.types.output_sdt.serialize_json(
+        out["outputSdt"] = capo_mediaconvert.types.output_sdt._serialize_json(
             value["output_sdt"]
         )
     if "sdt_interval" in value:
@@ -45,12 +45,12 @@ def serialize_json(value: DvbSdtSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DvbSdtSettings:
+def _deserialize_json(data: dict) -> DvbSdtSettings:
     out: DvbSdtSettings = {}  # type: ignore[typeddict-item]
     if data.get("outputSdt") is not None:
         import capo_mediaconvert.types.output_sdt
 
-        out["output_sdt"] = capo_mediaconvert.types.output_sdt.deserialize_json(
+        out["output_sdt"] = capo_mediaconvert.types.output_sdt._deserialize_json(
             data["outputSdt"]
         )
     if data.get("sdtInterval") is not None:

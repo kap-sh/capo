@@ -16,26 +16,26 @@ class EvaluationFormLanguageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormLanguageConfiguration) -> dict:
+def _serialize_json(value: EvaluationFormLanguageConfiguration) -> dict:
     out: dict = {}
     if "form_language" in value:
         import capo_connect.types.evaluation_form_language_code
 
         out["FormLanguage"] = (
-            capo_connect.types.evaluation_form_language_code.serialize_json(
+            capo_connect.types.evaluation_form_language_code._serialize_json(
                 value["form_language"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormLanguageConfiguration:
+def _deserialize_json(data: dict) -> EvaluationFormLanguageConfiguration:
     out: EvaluationFormLanguageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FormLanguage") is not None:
         import capo_connect.types.evaluation_form_language_code
 
         out["form_language"] = (
-            capo_connect.types.evaluation_form_language_code.deserialize_json(
+            capo_connect.types.evaluation_form_language_code._deserialize_json(
                 data["FormLanguage"]
             )
         )

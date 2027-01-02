@@ -54,7 +54,7 @@ class UpdateOAuthClientApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOAuthClientApplicationRequest) -> dict:
+def _serialize_json(value: UpdateOAuthClientApplicationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "client_id" in value:
@@ -72,21 +72,21 @@ def serialize_json(value: UpdateOAuthClientApplicationRequest) -> dict:
     if "data_source_type" in value:
         import capo_quicksight.types.data_source_type
 
-        out["DataSourceType"] = capo_quicksight.types.data_source_type.serialize_json(
+        out["DataSourceType"] = capo_quicksight.types.data_source_type._serialize_json(
             value["data_source_type"]
         )
     if "identity_provider_vpc_connection_properties" in value:
         import capo_quicksight.types.vpc_connection_properties
 
         out["IdentityProviderVpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
+            capo_quicksight.types.vpc_connection_properties._serialize_json(
                 value["identity_provider_vpc_connection_properties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateOAuthClientApplicationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateOAuthClientApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

@@ -16,13 +16,13 @@ class GetExadbVmClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetExadbVmClusterOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetExadbVmClusterOutput:
     out: GetExadbVmClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("exadbVmCluster") is not None:
         import capo_odb.types.exadb_vm_cluster
 
         out["exadb_vm_cluster"] = (
-            capo_odb.types.exadb_vm_cluster.deserialize_aws_json_1_0(
+            capo_odb.types.exadb_vm_cluster._deserialize_aws_json_1_0(
                 data["exadbVmCluster"]
             )
         )

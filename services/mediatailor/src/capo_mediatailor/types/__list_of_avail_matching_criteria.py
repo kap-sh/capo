@@ -11,16 +11,16 @@ __listOfAvailMatchingCriteria: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAvailMatchingCriteria) -> list:
+def _serialize_json(value: __listOfAvailMatchingCriteria) -> list:
     import capo_mediatailor.types.avail_matching_criteria
 
     out: list = []
     for item in value:
-        out.append(capo_mediatailor.types.avail_matching_criteria.serialize_json(item))
+        out.append(capo_mediatailor.types.avail_matching_criteria._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfAvailMatchingCriteria:
+def _deserialize_json(data: list) -> __listOfAvailMatchingCriteria:
     import capo_mediatailor.types.avail_matching_criteria
 
     out: __listOfAvailMatchingCriteria = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> __listOfAvailMatchingCriteria:
         if item is None:
             continue
         out.append(
-            capo_mediatailor.types.avail_matching_criteria.deserialize_json(item)
+            capo_mediatailor.types.avail_matching_criteria._deserialize_json(item)
         )
     return out

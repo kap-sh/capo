@@ -19,18 +19,18 @@ class Stage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Stage) -> dict:
+def _serialize_aws_json_1_1(value: Stage) -> dict:
     out: dict = {}
     out["DurationInMinutes"] = value["duration_in_minutes"]
     import capo_ssm_contacts.types.targets_list
 
-    out["Targets"] = capo_ssm_contacts.types.targets_list.serialize_aws_json_1_1(
+    out["Targets"] = capo_ssm_contacts.types.targets_list._serialize_aws_json_1_1(
         value["targets"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Stage:
+def _deserialize_aws_json_1_1(data: dict) -> Stage:
     out: Stage = {}  # type: ignore[typeddict-item]
     if data.get("DurationInMinutes") is not None:
         out["duration_in_minutes"] = data["DurationInMinutes"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stage:
     if data.get("Targets") is not None:
         import capo_ssm_contacts.types.targets_list
 
-        out["targets"] = capo_ssm_contacts.types.targets_list.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm_contacts.types.targets_list._deserialize_aws_json_1_1(
             data["Targets"]
         )
     else:

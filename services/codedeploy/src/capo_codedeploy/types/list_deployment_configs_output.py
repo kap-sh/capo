@@ -19,13 +19,13 @@ class ListDeploymentConfigsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDeploymentConfigsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListDeploymentConfigsOutput:
     out: ListDeploymentConfigsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigsList") is not None:
         import capo_codedeploy.types.deployment_configs_list
 
         out["deployment_configs_list"] = (
-            capo_codedeploy.types.deployment_configs_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_configs_list._deserialize_aws_json_1_1(
                 data["deploymentConfigsList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeploymentConfigsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDeploymentConfigsOutput:
+def _deserialize_cbor(data: dict) -> ListDeploymentConfigsOutput:
     out: ListDeploymentConfigsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigsList") is not None:
         import capo_codedeploy.types.deployment_configs_list
 
         out["deployment_configs_list"] = (
-            capo_codedeploy.types.deployment_configs_list.deserialize_cbor(
+            capo_codedeploy.types.deployment_configs_list._deserialize_cbor(
                 data["deploymentConfigsList"]
             )
         )

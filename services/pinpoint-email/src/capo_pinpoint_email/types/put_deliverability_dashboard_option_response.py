@@ -8,6 +8,6 @@ class PutDeliverabilityDashboardOptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutDeliverabilityDashboardOptionResponse:
+def _deserialize_json(data: dict) -> PutDeliverabilityDashboardOptionResponse:
     out: PutDeliverabilityDashboardOptionResponse = {}  # type: ignore[typeddict-item]
     return out

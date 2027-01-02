@@ -11,7 +11,7 @@ ProgressUpdateStreamSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProgressUpdateStreamSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ProgressUpdateStreamSummaryList:
     import capo_migration_hub.types.progress_update_stream_summary
 
     out: ProgressUpdateStreamSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProgressUpdateStreamSummaryList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.progress_update_stream_summary.deserialize_aws_json_1_1(
+            capo_migration_hub.types.progress_update_stream_summary._deserialize_aws_json_1_1(
                 item
             )
         )

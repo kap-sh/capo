@@ -20,40 +20,40 @@ class JobRunAsUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobRunAsUser) -> dict:
+def _serialize_json(value: JobRunAsUser) -> dict:
     out: dict = {}
     if "posix" in value:
         import capo_deadline.types.posix_user
 
-        out["posix"] = capo_deadline.types.posix_user.serialize_json(value["posix"])
+        out["posix"] = capo_deadline.types.posix_user._serialize_json(value["posix"])
     if "windows" in value:
         import capo_deadline.types.windows_user
 
-        out["windows"] = capo_deadline.types.windows_user.serialize_json(
+        out["windows"] = capo_deadline.types.windows_user._serialize_json(
             value["windows"]
         )
     import capo_deadline.types.run_as
 
-    out["runAs"] = capo_deadline.types.run_as.serialize_json(value["run_as"])
+    out["runAs"] = capo_deadline.types.run_as._serialize_json(value["run_as"])
     return out
 
 
-def deserialize_json(data: dict) -> JobRunAsUser:
+def _deserialize_json(data: dict) -> JobRunAsUser:
     out: JobRunAsUser = {}  # type: ignore[typeddict-item]
     if data.get("posix") is not None:
         import capo_deadline.types.posix_user
 
-        out["posix"] = capo_deadline.types.posix_user.deserialize_json(data["posix"])
+        out["posix"] = capo_deadline.types.posix_user._deserialize_json(data["posix"])
     if data.get("windows") is not None:
         import capo_deadline.types.windows_user
 
-        out["windows"] = capo_deadline.types.windows_user.deserialize_json(
+        out["windows"] = capo_deadline.types.windows_user._deserialize_json(
             data["windows"]
         )
     if data.get("runAs") is not None:
         import capo_deadline.types.run_as
 
-        out["run_as"] = capo_deadline.types.run_as.deserialize_json(data["runAs"])
+        out["run_as"] = capo_deadline.types.run_as._deserialize_json(data["runAs"])
     else:
         import typing
 

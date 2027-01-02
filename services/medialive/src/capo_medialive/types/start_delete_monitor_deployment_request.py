@@ -14,6 +14,6 @@ class StartDeleteMonitorDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeleteMonitorDeploymentRequest) -> dict:
+def _serialize_json(value: StartDeleteMonitorDeploymentRequest) -> dict:
     out: dict = {}
     return out

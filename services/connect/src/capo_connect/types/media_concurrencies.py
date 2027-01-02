@@ -11,21 +11,21 @@ MediaConcurrencies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConcurrencies) -> list:
+def _serialize_json(value: MediaConcurrencies) -> list:
     import capo_connect.types.media_concurrency
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.media_concurrency.serialize_json(item))
+        out.append(capo_connect.types.media_concurrency._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MediaConcurrencies:
+def _deserialize_json(data: list) -> MediaConcurrencies:
     import capo_connect.types.media_concurrency
 
     out: MediaConcurrencies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.media_concurrency.deserialize_json(item))
+        out.append(capo_connect.types.media_concurrency._deserialize_json(item))
     return out

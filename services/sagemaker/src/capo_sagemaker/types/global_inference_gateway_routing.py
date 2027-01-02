@@ -16,26 +16,26 @@ class GlobalInferenceGatewayRouting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalInferenceGatewayRouting) -> dict:
+def _serialize_aws_json_1_1(value: GlobalInferenceGatewayRouting) -> dict:
     out: dict = {}
     if "weights" in value:
         import capo_sagemaker.types.global_inference_gateway_routing_weights
 
         out["Weights"] = (
-            capo_sagemaker.types.global_inference_gateway_routing_weights.serialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_routing_weights._serialize_aws_json_1_1(
                 value["weights"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayRouting:
+def _deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayRouting:
     out: GlobalInferenceGatewayRouting = {}  # type: ignore[typeddict-item]
     if data.get("Weights") is not None:
         import capo_sagemaker.types.global_inference_gateway_routing_weights
 
         out["weights"] = (
-            capo_sagemaker.types.global_inference_gateway_routing_weights.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_routing_weights._deserialize_aws_json_1_1(
                 data["Weights"]
             )
         )

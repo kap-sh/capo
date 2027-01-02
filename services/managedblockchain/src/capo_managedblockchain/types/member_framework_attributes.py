@@ -16,13 +16,13 @@ class MemberFrameworkAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberFrameworkAttributes:
+def _deserialize_json(data: dict) -> MemberFrameworkAttributes:
     out: MemberFrameworkAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Fabric") is not None:
         import capo_managedblockchain.types.member_fabric_attributes
 
         out["fabric"] = (
-            capo_managedblockchain.types.member_fabric_attributes.deserialize_json(
+            capo_managedblockchain.types.member_fabric_attributes._deserialize_json(
                 data["Fabric"]
             )
         )

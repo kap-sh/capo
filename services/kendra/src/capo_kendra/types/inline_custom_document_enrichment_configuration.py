@@ -24,13 +24,13 @@ class InlineCustomDocumentEnrichmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InlineCustomDocumentEnrichmentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InlineCustomDocumentEnrichmentConfiguration) -> dict:
     out: dict = {}
     if "condition" in value:
         import capo_kendra.types.document_attribute_condition
 
         out["Condition"] = (
-            capo_kendra.types.document_attribute_condition.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_condition._serialize_aws_json_1_1(
                 value["condition"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: InlineCustomDocumentEnrichmentConfiguration) -
         import capo_kendra.types.document_attribute_target
 
         out["Target"] = (
-            capo_kendra.types.document_attribute_target.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_target._serialize_aws_json_1_1(
                 value["target"]
             )
         )
@@ -46,13 +46,15 @@ def serialize_aws_json_1_1(value: InlineCustomDocumentEnrichmentConfiguration) -
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InlineCustomDocumentEnrichmentConfiguration:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> InlineCustomDocumentEnrichmentConfiguration:
     out: InlineCustomDocumentEnrichmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         import capo_kendra.types.document_attribute_condition
 
         out["condition"] = (
-            capo_kendra.types.document_attribute_condition.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_condition._deserialize_aws_json_1_1(
                 data["Condition"]
             )
         )
@@ -60,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> InlineCustomDocumentEnrichmentConfig
         import capo_kendra.types.document_attribute_target
 
         out["target"] = (
-            capo_kendra.types.document_attribute_target.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_target._deserialize_aws_json_1_1(
                 data["Target"]
             )
         )

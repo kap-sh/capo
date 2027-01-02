@@ -10,6 +10,6 @@ class DetachTrafficSourcesResultType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DetachTrafficSourcesResultType:
+def _deserialize_query(el: Element) -> DetachTrafficSourcesResultType:
     out: DetachTrafficSourcesResultType = {}  # type: ignore[typeddict-item]
     return out

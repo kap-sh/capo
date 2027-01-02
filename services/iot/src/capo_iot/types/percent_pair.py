@@ -17,7 +17,7 @@ class PercentPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PercentPair:
+def _deserialize_json(data: dict) -> PercentPair:
     out: PercentPair = {}  # type: ignore[typeddict-item]
     if data.get("percent") is not None:
         out["percent"] = float(data["percent"])

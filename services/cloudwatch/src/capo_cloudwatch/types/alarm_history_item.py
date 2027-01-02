@@ -43,7 +43,7 @@ class AlarmHistoryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
+def _deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
     out: AlarmHistoryItem = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:
         out["alarm_name"] = data["AlarmName"]
@@ -52,20 +52,20 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
     if data.get("AlarmType") is not None:
         import capo_cloudwatch.types.alarm_type
 
-        out["alarm_type"] = capo_cloudwatch.types.alarm_type.deserialize_aws_json_1_0(
+        out["alarm_type"] = capo_cloudwatch.types.alarm_type._deserialize_aws_json_1_0(
             data["AlarmType"]
         )
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["Timestamp"]
         )
     if data.get("HistoryItemType") is not None:
         import capo_cloudwatch.types.history_item_type
 
         out["history_item_type"] = (
-            capo_cloudwatch.types.history_item_type.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.history_item_type._deserialize_aws_json_1_0(
                 data["HistoryItemType"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
         import capo_cloudwatch.types.contributor_attributes
 
         out["alarm_contributor_attributes"] = (
-            capo_cloudwatch.types.contributor_attributes.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.contributor_attributes._deserialize_aws_json_1_0(
                 data["AlarmContributorAttributes"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AlarmHistoryItem:
+def _deserialize_query(el: Element) -> AlarmHistoryItem:
     out: AlarmHistoryItem = {}  # type: ignore[typeddict-item]
     child_alarm_name = el.find("AlarmName")
     if child_alarm_name is not None:
@@ -97,14 +97,14 @@ def deserialize_query(el: Element) -> AlarmHistoryItem:
     if child_alarm_type is not None:
         import capo_cloudwatch.types.alarm_type
 
-        out["alarm_type"] = capo_cloudwatch.types.alarm_type.deserialize_query(
+        out["alarm_type"] = capo_cloudwatch.types.alarm_type._deserialize_query(
             child_alarm_type
         )
     child_timestamp = el.find("Timestamp")
     if child_timestamp is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_timestamp
         )
     child_history_item_type = el.find("HistoryItemType")
@@ -112,7 +112,7 @@ def deserialize_query(el: Element) -> AlarmHistoryItem:
         import capo_cloudwatch.types.history_item_type
 
         out["history_item_type"] = (
-            capo_cloudwatch.types.history_item_type.deserialize_query(
+            capo_cloudwatch.types.history_item_type._deserialize_query(
                 child_history_item_type
             )
         )
@@ -127,7 +127,7 @@ def deserialize_query(el: Element) -> AlarmHistoryItem:
         import capo_cloudwatch.types.contributor_attributes
 
         out["alarm_contributor_attributes"] = (
-            capo_cloudwatch.types.contributor_attributes.deserialize_query(
+            capo_cloudwatch.types.contributor_attributes._deserialize_query(
                 child_alarm_contributor_attributes
             )
         )
@@ -135,7 +135,7 @@ def deserialize_query(el: Element) -> AlarmHistoryItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AlarmHistoryItem:
+def _deserialize_cbor(data: dict) -> AlarmHistoryItem:
     out: AlarmHistoryItem = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:
         out["alarm_name"] = data["AlarmName"]
@@ -144,20 +144,20 @@ def deserialize_cbor(data: dict) -> AlarmHistoryItem:
     if data.get("AlarmType") is not None:
         import capo_cloudwatch.types.alarm_type
 
-        out["alarm_type"] = capo_cloudwatch.types.alarm_type.deserialize_cbor(
+        out["alarm_type"] = capo_cloudwatch.types.alarm_type._deserialize_cbor(
             data["AlarmType"]
         )
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["Timestamp"]
         )
     if data.get("HistoryItemType") is not None:
         import capo_cloudwatch.types.history_item_type
 
         out["history_item_type"] = (
-            capo_cloudwatch.types.history_item_type.deserialize_cbor(
+            capo_cloudwatch.types.history_item_type._deserialize_cbor(
                 data["HistoryItemType"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_cbor(data: dict) -> AlarmHistoryItem:
         import capo_cloudwatch.types.contributor_attributes
 
         out["alarm_contributor_attributes"] = (
-            capo_cloudwatch.types.contributor_attributes.deserialize_cbor(
+            capo_cloudwatch.types.contributor_attributes._deserialize_cbor(
                 data["AlarmContributorAttributes"]
             )
         )

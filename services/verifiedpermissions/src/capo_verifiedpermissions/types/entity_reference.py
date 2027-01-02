@@ -27,7 +27,7 @@ EntityReference: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EntityReference) -> dict:
+def _serialize_aws_json_1_0(value: EntityReference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EntityReference: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: EntityReference) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         return {
-            "identifier": capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            "identifier": capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["identifier"]
             )
         }
@@ -46,13 +46,13 @@ def serialize_aws_json_1_0(value: EntityReference) -> dict:
         raise SerializationError("EntityReference: no variant present")
 
 
-def redact_sensitive(value: EntityReference) -> dict[str, Any]:
+def _redact_sensitive(value: EntityReference) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identifier" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["identifier"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["identifier"]
             )
         )

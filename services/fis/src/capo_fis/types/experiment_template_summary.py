@@ -31,7 +31,7 @@ class ExperimentTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateSummary:
+def _deserialize_json(data: dict) -> ExperimentTemplateSummary:
     out: ExperimentTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,17 +42,17 @@ def deserialize_json(data: dict) -> ExperimentTemplateSummary:
     if data.get("creationTime") is not None:
         import capo_fis.types.creation_time
 
-        out["creation_time"] = capo_fis.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_fis.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_fis.types.last_update_time
 
-        out["last_update_time"] = capo_fis.types.last_update_time.deserialize_json(
+        out["last_update_time"] = capo_fis.types.last_update_time._deserialize_json(
             data["lastUpdateTime"]
         )
     if data.get("tags") is not None:
         import capo_fis.types.tag_map
 
-        out["tags"] = capo_fis.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_fis.types.tag_map._deserialize_json(data["tags"])
     return out

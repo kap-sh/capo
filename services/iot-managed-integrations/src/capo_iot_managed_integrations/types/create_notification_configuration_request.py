@@ -27,11 +27,11 @@ class CreateNotificationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
+def _serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.event_type
 
-    out["EventType"] = capo_iot_managed_integrations.types.event_type.serialize_json(
+    out["EventType"] = capo_iot_managed_integrations.types.event_type._serialize_json(
         value["event_type"]
     )
     out["DestinationName"] = value["destination_name"]
@@ -40,13 +40,13 @@ def serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateNotificationConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNotificationConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

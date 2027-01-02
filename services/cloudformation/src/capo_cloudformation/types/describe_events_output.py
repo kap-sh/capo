@@ -21,14 +21,14 @@ class DescribeEventsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeEventsOutput:
+def _deserialize_query(el: Element) -> DescribeEventsOutput:
     out: DescribeEventsOutput = {}  # type: ignore[typeddict-item]
     child_operation_events = el.find("OperationEvents")
     if child_operation_events is not None:
         import capo_cloudformation.types.operation_events
 
         out["operation_events"] = (
-            capo_cloudformation.types.operation_events.deserialize_query(
+            capo_cloudformation.types.operation_events._deserialize_query(
                 child_operation_events
             )
         )

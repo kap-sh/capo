@@ -18,13 +18,13 @@ class ListVpcEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListVpcEndpointsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListVpcEndpointsResponse:
     out: ListVpcEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointSummaries") is not None:
         import capo_opensearchserverless.types.vpc_endpoint_summaries
 
         out["vpc_endpoint_summaries"] = (
-            capo_opensearchserverless.types.vpc_endpoint_summaries.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.vpc_endpoint_summaries._deserialize_aws_json_1_0(
                 data["vpcEndpointSummaries"]
             )
         )

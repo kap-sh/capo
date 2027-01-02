@@ -25,7 +25,7 @@ class CalculationComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationComponent) -> dict:
+def _serialize_json(value: CalculationComponent) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     if "metric_name" in value:
@@ -35,13 +35,13 @@ def serialize_json(value: CalculationComponent) -> dict:
     if "metric_filters" in value:
         import capo_connect.types.metric_filter_list
 
-        out["MetricFilters"] = capo_connect.types.metric_filter_list.serialize_json(
+        out["MetricFilters"] = capo_connect.types.metric_filter_list._serialize_json(
             value["metric_filters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CalculationComponent:
+def _deserialize_json(data: dict) -> CalculationComponent:
     out: CalculationComponent = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CalculationComponent:
     if data.get("MetricFilters") is not None:
         import capo_connect.types.metric_filter_list
 
-        out["metric_filters"] = capo_connect.types.metric_filter_list.deserialize_json(
+        out["metric_filters"] = capo_connect.types.metric_filter_list._deserialize_json(
             data["MetricFilters"]
         )
     return out

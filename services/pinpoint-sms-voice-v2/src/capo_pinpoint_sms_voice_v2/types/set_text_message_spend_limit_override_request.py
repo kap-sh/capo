@@ -14,7 +14,7 @@ class SetTextMessageSpendLimitOverrideRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetTextMessageSpendLimitOverrideRequest) -> dict:
+def _serialize_aws_json_1_0(value: SetTextMessageSpendLimitOverrideRequest) -> dict:
     out: dict = {}
     out["MonthlyLimit"] = value["monthly_limit"]
     return out

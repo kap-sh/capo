@@ -19,11 +19,11 @@ class KmsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsConfiguration) -> dict:
+def _serialize_json(value: KmsConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.key_type
 
-    out["keyType"] = capo_bedrock_agentcore_control.types.key_type.serialize_json(
+    out["keyType"] = capo_bedrock_agentcore_control.types.key_type._serialize_json(
         value["key_type"]
     )
     if "kms_key_arn" in value:
@@ -31,13 +31,13 @@ def serialize_json(value: KmsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KmsConfiguration:
+def _deserialize_json(data: dict) -> KmsConfiguration:
     out: KmsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("keyType") is not None:
         import capo_bedrock_agentcore_control.types.key_type
 
         out["key_type"] = (
-            capo_bedrock_agentcore_control.types.key_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.key_type._deserialize_json(
                 data["keyType"]
             )
         )

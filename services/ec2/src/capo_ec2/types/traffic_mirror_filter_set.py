@@ -13,19 +13,19 @@ TrafficMirrorFilterSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterSet:
+def _deserialize_ec2_query(el: Element) -> TrafficMirrorFilterSet:
     import capo_ec2.types.traffic_mirror_filter
 
     out: TrafficMirrorFilterSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.traffic_mirror_filter.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.traffic_mirror_filter._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> TrafficMirrorFilterSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> TrafficMirrorFilterSet:
     import capo_ec2.types.traffic_mirror_filter
 
     out: TrafficMirrorFilterSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.traffic_mirror_filter.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.traffic_mirror_filter._deserialize_ec2_query(child))
     return out

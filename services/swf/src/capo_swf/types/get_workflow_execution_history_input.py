@@ -26,12 +26,12 @@ class GetWorkflowExecutionHistoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetWorkflowExecutionHistoryInput) -> dict:
+def _serialize_aws_json_1_0(value: GetWorkflowExecutionHistoryInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     import capo_swf.types.workflow_execution
 
-    out["execution"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
+    out["execution"] = capo_swf.types.workflow_execution._serialize_aws_json_1_0(
         value["execution"]
     )
     if "next_page_token" in value:

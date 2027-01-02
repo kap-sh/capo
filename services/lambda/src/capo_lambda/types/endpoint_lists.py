@@ -9,9 +9,9 @@ EndpointLists: TypeAlias = list["capo_lambda.types.endpoint.Endpoint"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointLists) -> list:
+def _serialize_json(value: EndpointLists) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EndpointLists:
+def _deserialize_json(data: list) -> EndpointLists:
     return [item for item in data if item is not None]

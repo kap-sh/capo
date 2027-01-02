@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "IncompatibleVersion":
-            raise capo_route_53.errors.incompatible_version.IncompatibleVersion.from_xml(
+            raise capo_route_53.errors.incompatible_version.IncompatibleVersion._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_health_checks_response.ListHealthChecksResponse:
     out: capo_route_53.types.list_health_checks_response.ListHealthChecksResponse = (
-        capo_route_53.types.list_health_checks_response.deserialize_xml(
+        capo_route_53.types.list_health_checks_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -64,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_health_checks_response.ListHealthChecksResponse:
     out: capo_route_53.types.list_health_checks_response.ListHealthChecksResponse = (
-        capo_route_53.types.list_health_checks_response.deserialize_xml(
+        capo_route_53.types.list_health_checks_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )

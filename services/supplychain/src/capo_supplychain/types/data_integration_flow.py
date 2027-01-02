@@ -36,7 +36,7 @@ class DataIntegrationFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataIntegrationFlow:
+def _deserialize_json(data: dict) -> DataIntegrationFlow:
     out: DataIntegrationFlow = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlow:
         import capo_supplychain.types.data_integration_flow_source_list
 
         out["sources"] = (
-            capo_supplychain.types.data_integration_flow_source_list.deserialize_json(
+            capo_supplychain.types.data_integration_flow_source_list._deserialize_json(
                 data["sources"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlow:
         import capo_supplychain.types.data_integration_flow_transformation
 
         out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.deserialize_json(
+            capo_supplychain.types.data_integration_flow_transformation._deserialize_json(
                 data["transformation"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlow:
         import capo_supplychain.types.data_integration_flow_target
 
         out["target"] = (
-            capo_supplychain.types.data_integration_flow_target.deserialize_json(
+            capo_supplychain.types.data_integration_flow_target._deserialize_json(
                 data["target"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlow:
         import capo_supplychain.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlow:
         import capo_supplychain.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -107,13 +107,13 @@ def deserialize_json(data: dict) -> DataIntegrationFlow:
     return out
 
 
-def redact_sensitive(value: DataIntegrationFlow) -> dict[str, Any]:
+def _redact_sensitive(value: DataIntegrationFlow) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transformation" in value:
         import capo_supplychain.types.data_integration_flow_transformation
 
         out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.redact_sensitive(
+            capo_supplychain.types.data_integration_flow_transformation._redact_sensitive(
                 value["transformation"]
             )
         )

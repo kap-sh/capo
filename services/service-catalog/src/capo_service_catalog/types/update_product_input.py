@@ -56,7 +56,7 @@ class UpdateProductInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProductInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -78,20 +78,20 @@ def serialize_aws_json_1_1(value: UpdateProductInput) -> dict:
     if "add_tags" in value:
         import capo_service_catalog.types.add_tags
 
-        out["AddTags"] = capo_service_catalog.types.add_tags.serialize_aws_json_1_1(
+        out["AddTags"] = capo_service_catalog.types.add_tags._serialize_aws_json_1_1(
             value["add_tags"]
         )
     if "remove_tags" in value:
         import capo_service_catalog.types.tag_keys
 
-        out["RemoveTags"] = capo_service_catalog.types.tag_keys.serialize_aws_json_1_1(
+        out["RemoveTags"] = capo_service_catalog.types.tag_keys._serialize_aws_json_1_1(
             value["remove_tags"]
         )
     if "source_connection" in value:
         import capo_service_catalog.types.source_connection
 
         out["SourceConnection"] = (
-            capo_service_catalog.types.source_connection.serialize_aws_json_1_1(
+            capo_service_catalog.types.source_connection._serialize_aws_json_1_1(
                 value["source_connection"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: UpdateProductInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProductInput) -> dict:
+def _serialize_cbor(value: UpdateProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -121,20 +121,20 @@ def serialize_cbor(value: UpdateProductInput) -> dict:
     if "add_tags" in value:
         import capo_service_catalog.types.add_tags
 
-        out["AddTags"] = capo_service_catalog.types.add_tags.serialize_cbor(
+        out["AddTags"] = capo_service_catalog.types.add_tags._serialize_cbor(
             value["add_tags"]
         )
     if "remove_tags" in value:
         import capo_service_catalog.types.tag_keys
 
-        out["RemoveTags"] = capo_service_catalog.types.tag_keys.serialize_cbor(
+        out["RemoveTags"] = capo_service_catalog.types.tag_keys._serialize_cbor(
             value["remove_tags"]
         )
     if "source_connection" in value:
         import capo_service_catalog.types.source_connection
 
         out["SourceConnection"] = (
-            capo_service_catalog.types.source_connection.serialize_cbor(
+            capo_service_catalog.types.source_connection._serialize_cbor(
                 value["source_connection"]
             )
         )

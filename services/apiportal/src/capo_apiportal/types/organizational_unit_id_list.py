@@ -11,9 +11,9 @@ OrganizationalUnitIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalUnitIdList) -> list:
+def _serialize_json(value: OrganizationalUnitIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> OrganizationalUnitIdList:
+def _deserialize_json(data: list) -> OrganizationalUnitIdList:
     return [item for item in data if item is not None]

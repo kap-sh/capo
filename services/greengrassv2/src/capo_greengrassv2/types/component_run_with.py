@@ -21,7 +21,7 @@ class ComponentRunWith(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentRunWith) -> dict:
+def _serialize_json(value: ComponentRunWith) -> dict:
     out: dict = {}
     if "posix_user" in value:
         out["posixUser"] = value["posix_user"]
@@ -29,7 +29,7 @@ def serialize_json(value: ComponentRunWith) -> dict:
         import capo_greengrassv2.types.system_resource_limits
 
         out["systemResourceLimits"] = (
-            capo_greengrassv2.types.system_resource_limits.serialize_json(
+            capo_greengrassv2.types.system_resource_limits._serialize_json(
                 value["system_resource_limits"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: ComponentRunWith) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentRunWith:
+def _deserialize_json(data: dict) -> ComponentRunWith:
     out: ComponentRunWith = {}  # type: ignore[typeddict-item]
     if data.get("posixUser") is not None:
         out["posix_user"] = data["posixUser"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ComponentRunWith:
         import capo_greengrassv2.types.system_resource_limits
 
         out["system_resource_limits"] = (
-            capo_greengrassv2.types.system_resource_limits.deserialize_json(
+            capo_greengrassv2.types.system_resource_limits._deserialize_json(
                 data["systemResourceLimits"]
             )
         )

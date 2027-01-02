@@ -38,7 +38,7 @@ class CreateConfiguredModelAlgorithmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredModelAlgorithmRequest) -> dict:
+def _serialize_json(value: CreateConfiguredModelAlgorithmRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreateConfiguredModelAlgorithmRequest) -> dict:
         import capo_cleanroomsml.types.container_config
 
         out["trainingContainerConfig"] = (
-            capo_cleanroomsml.types.container_config.serialize_json(
+            capo_cleanroomsml.types.container_config._serialize_json(
                 value["training_container_config"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: CreateConfiguredModelAlgorithmRequest) -> dict:
         import capo_cleanroomsml.types.inference_container_config
 
         out["inferenceContainerConfig"] = (
-            capo_cleanroomsml.types.inference_container_config.serialize_json(
+            capo_cleanroomsml.types.inference_container_config._serialize_json(
                 value["inference_container_config"]
             )
         )
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out

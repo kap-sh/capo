@@ -11,12 +11,12 @@ RuntimeAliasList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuntimeAliasList:
+def _deserialize_json(data: list) -> RuntimeAliasList:
     import capo_lambda_core.types.runtime_alias_info
 
     out: RuntimeAliasList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda_core.types.runtime_alias_info.deserialize_json(item))
+        out.append(capo_lambda_core.types.runtime_alias_info._deserialize_json(item))
     return out

@@ -14,7 +14,7 @@ class IsVpcPeeredResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IsVpcPeeredResult:
+def _deserialize_aws_json_1_1(data: dict) -> IsVpcPeeredResult:
     out: IsVpcPeeredResult = {}  # type: ignore[typeddict-item]
     if data.get("isPeered") is not None:
         out["is_peered"] = data["isPeered"]

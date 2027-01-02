@@ -10,9 +10,9 @@ ConnectionAuthorizationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionAuthorizationType) -> str:
+def _serialize_aws_json_1_1(value: ConnectionAuthorizationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ConnectionAuthorizationType:
+def _deserialize_aws_json_1_1(data: str) -> ConnectionAuthorizationType:
     return cast(ConnectionAuthorizationType, data)

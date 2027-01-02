@@ -19,7 +19,7 @@ class CompositeComponentTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompositeComponentTypeResponse:
+def _deserialize_json(data: dict) -> CompositeComponentTypeResponse:
     out: CompositeComponentTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentTypeId") is not None:
         out["component_type_id"] = data["componentTypeId"]

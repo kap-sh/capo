@@ -16,30 +16,32 @@ class DriftCheckModelQuality(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DriftCheckModelQuality) -> dict:
+def _serialize_aws_json_1_1(value: DriftCheckModelQuality) -> dict:
     out: dict = {}
     if "statistics" in value:
         import capo_sagemaker.types.metrics_source
 
-        out["Statistics"] = capo_sagemaker.types.metrics_source.serialize_aws_json_1_1(
+        out["Statistics"] = capo_sagemaker.types.metrics_source._serialize_aws_json_1_1(
             value["statistics"]
         )
     if "constraints" in value:
         import capo_sagemaker.types.metrics_source
 
-        out["Constraints"] = capo_sagemaker.types.metrics_source.serialize_aws_json_1_1(
-            value["constraints"]
+        out["Constraints"] = (
+            capo_sagemaker.types.metrics_source._serialize_aws_json_1_1(
+                value["constraints"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DriftCheckModelQuality:
+def _deserialize_aws_json_1_1(data: dict) -> DriftCheckModelQuality:
     out: DriftCheckModelQuality = {}  # type: ignore[typeddict-item]
     if data.get("Statistics") is not None:
         import capo_sagemaker.types.metrics_source
 
         out["statistics"] = (
-            capo_sagemaker.types.metrics_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._deserialize_aws_json_1_1(
                 data["Statistics"]
             )
         )
@@ -47,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> DriftCheckModelQuality:
         import capo_sagemaker.types.metrics_source
 
         out["constraints"] = (
-            capo_sagemaker.types.metrics_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._deserialize_aws_json_1_1(
                 data["Constraints"]
             )
         )

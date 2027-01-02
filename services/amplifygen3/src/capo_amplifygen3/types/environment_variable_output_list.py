@@ -11,7 +11,7 @@ EnvironmentVariableOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentVariableOutputList:
+def _deserialize_json(data: list) -> EnvironmentVariableOutputList:
     import capo_amplifygen3.types.environment_variable_output
 
     out: EnvironmentVariableOutputList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> EnvironmentVariableOutputList:
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.environment_variable_output.deserialize_json(item)
+            capo_amplifygen3.types.environment_variable_output._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentVariableOutputList) -> list[Any]:
+def _redact_sensitive(value: EnvironmentVariableOutputList) -> list[Any]:
     import capo_amplifygen3.types.environment_variable_output
 
     return [
-        capo_amplifygen3.types.environment_variable_output.redact_sensitive(item)
+        capo_amplifygen3.types.environment_variable_output._redact_sensitive(item)
         for item in value
     ]

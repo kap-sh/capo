@@ -17,12 +17,12 @@ class HttpContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpContext) -> dict:
+def _serialize_json(value: HttpContext) -> dict:
     out: dict = {}
     if "headers" in value:
         import capo_iot.types.http_headers
 
-        out["headers"] = capo_iot.types.http_headers.serialize_json(value["headers"])
+        out["headers"] = capo_iot.types.http_headers._serialize_json(value["headers"])
     if "query_string" in value:
         out["queryString"] = value["query_string"]
     return out

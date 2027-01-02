@@ -35,7 +35,7 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EventDestination, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,13 +45,13 @@ def serialize_query(
     )
     import capo_ses.types.event_types
 
-    capo_ses.types.event_types.serialize_query(
+    capo_ses.types.event_types._serialize_query(
         value["matching_event_types"], pairs, f"{key_prefix}MatchingEventTypes"
     )
     if "kinesis_firehose_destination" in value:
         import capo_ses.types.kinesis_firehose_destination
 
-        capo_ses.types.kinesis_firehose_destination.serialize_query(
+        capo_ses.types.kinesis_firehose_destination._serialize_query(
             value["kinesis_firehose_destination"],
             pairs,
             f"{key_prefix}KinesisFirehoseDestination",
@@ -59,7 +59,7 @@ def serialize_query(
     if "cloud_watch_destination" in value:
         import capo_ses.types.cloud_watch_destination
 
-        capo_ses.types.cloud_watch_destination.serialize_query(
+        capo_ses.types.cloud_watch_destination._serialize_query(
             value["cloud_watch_destination"],
             pairs,
             f"{key_prefix}CloudWatchDestination",
@@ -67,12 +67,12 @@ def serialize_query(
     if "sns_destination" in value:
         import capo_ses.types.sns_destination
 
-        capo_ses.types.sns_destination.serialize_query(
+        capo_ses.types.sns_destination._serialize_query(
             value["sns_destination"], pairs, f"{key_prefix}SNSDestination"
         )
 
 
-def deserialize_query(el: Element) -> EventDestination:
+def _deserialize_query(el: Element) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -88,7 +88,7 @@ def deserialize_query(el: Element) -> EventDestination:
     if child_matching_event_types is not None:
         import capo_ses.types.event_types
 
-        out["matching_event_types"] = capo_ses.types.event_types.deserialize_query(
+        out["matching_event_types"] = capo_ses.types.event_types._deserialize_query(
             child_matching_event_types
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> EventDestination:
         import capo_ses.types.kinesis_firehose_destination
 
         out["kinesis_firehose_destination"] = (
-            capo_ses.types.kinesis_firehose_destination.deserialize_query(
+            capo_ses.types.kinesis_firehose_destination._deserialize_query(
                 child_kinesis_firehose_destination
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> EventDestination:
         import capo_ses.types.cloud_watch_destination
 
         out["cloud_watch_destination"] = (
-            capo_ses.types.cloud_watch_destination.deserialize_query(
+            capo_ses.types.cloud_watch_destination._deserialize_query(
                 child_cloud_watch_destination
             )
         )
@@ -115,7 +115,7 @@ def deserialize_query(el: Element) -> EventDestination:
     if child_sns_destination is not None:
         import capo_ses.types.sns_destination
 
-        out["sns_destination"] = capo_ses.types.sns_destination.deserialize_query(
+        out["sns_destination"] = capo_ses.types.sns_destination._deserialize_query(
             child_sns_destination
         )
     return out

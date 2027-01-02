@@ -19,13 +19,13 @@ class StartCodeSecurityScanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeSecurityScanRequest) -> dict:
+def _serialize_json(value: StartCodeSecurityScanRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_inspector2.types.code_security_resource
 
-    out["resource"] = capo_inspector2.types.code_security_resource.serialize_json(
+    out["resource"] = capo_inspector2.types.code_security_resource._serialize_json(
         value["resource"]
     )
     return out

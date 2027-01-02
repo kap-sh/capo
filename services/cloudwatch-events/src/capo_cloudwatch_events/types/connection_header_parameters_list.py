@@ -11,20 +11,20 @@ ConnectionHeaderParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionHeaderParametersList) -> list:
+def _serialize_aws_json_1_1(value: ConnectionHeaderParametersList) -> list:
     import capo_cloudwatch_events.types.connection_header_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_events.types.connection_header_parameter.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_header_parameter._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConnectionHeaderParametersList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectionHeaderParametersList:
     import capo_cloudwatch_events.types.connection_header_parameter
 
     out: ConnectionHeaderParametersList = []
@@ -32,17 +32,17 @@ def deserialize_aws_json_1_1(data: list) -> ConnectionHeaderParametersList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_events.types.connection_header_parameter.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_header_parameter._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectionHeaderParametersList) -> list[Any]:
+def _redact_sensitive(value: ConnectionHeaderParametersList) -> list[Any]:
     import capo_cloudwatch_events.types.connection_header_parameter
 
     return [
-        capo_cloudwatch_events.types.connection_header_parameter.redact_sensitive(item)
+        capo_cloudwatch_events.types.connection_header_parameter._redact_sensitive(item)
         for item in value
     ]

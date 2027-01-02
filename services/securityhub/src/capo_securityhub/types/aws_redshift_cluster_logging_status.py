@@ -31,7 +31,7 @@ class AwsRedshiftClusterLoggingStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterLoggingStatus) -> dict:
+def _serialize_json(value: AwsRedshiftClusterLoggingStatus) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["BucketName"] = value["bucket_name"]
@@ -48,7 +48,7 @@ def serialize_json(value: AwsRedshiftClusterLoggingStatus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterLoggingStatus:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterLoggingStatus:
     out: AwsRedshiftClusterLoggingStatus = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

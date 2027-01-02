@@ -22,12 +22,12 @@ class PopulateIdMappingTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulateIdMappingTableInput) -> dict:
+def _serialize_json(value: PopulateIdMappingTableInput) -> dict:
     out: dict = {}
     if "job_type" in value:
         import capo_cleanrooms.types.job_type
 
-        out["jobType"] = capo_cleanrooms.types.job_type.serialize_json(
+        out["jobType"] = capo_cleanrooms.types.job_type._serialize_json(
             value["job_type"]
         )
     return out

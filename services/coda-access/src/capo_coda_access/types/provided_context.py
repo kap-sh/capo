@@ -17,7 +17,7 @@ class ProvidedContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProvidedContext:
+def _deserialize_aws_json_1_0(data: dict) -> ProvidedContext:
     out: ProvidedContext = {}  # type: ignore[typeddict-item]
     if data.get("ProviderArn") is not None:
         out["provider_arn"] = data["ProviderArn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProvidedContext:
     return out
 
 
-def redact_sensitive(value: ProvidedContext) -> dict[str, Any]:
+def _redact_sensitive(value: ProvidedContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "context_assertion" in value:
         out["context_assertion"] = "*** Sensitive Data Redacted ***"

@@ -23,13 +23,13 @@ class EbsVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EbsVolumeConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EbsVolumeConfiguration:
     out: EbsVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storage") is not None:
         import capo_cost_optimization_hub.types.storage_configuration
 
         out["storage"] = (
-            capo_cost_optimization_hub.types.storage_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.storage_configuration._deserialize_aws_json_1_0(
                 data["storage"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> EbsVolumeConfiguration:
         import capo_cost_optimization_hub.types.block_storage_performance_configuration
 
         out["performance"] = (
-            capo_cost_optimization_hub.types.block_storage_performance_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.block_storage_performance_configuration._deserialize_aws_json_1_0(
                 data["performance"]
             )
         )

@@ -10,9 +10,9 @@ SloCalendarUnit: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloCalendarUnit) -> str:
+def _serialize_cbor(value: SloCalendarUnit) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SloCalendarUnit:
+def _deserialize_cbor(data: str) -> SloCalendarUnit:
     return cast(SloCalendarUnit, data)

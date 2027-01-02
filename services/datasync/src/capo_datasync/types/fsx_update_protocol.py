@@ -16,45 +16,47 @@ class FsxUpdateProtocol(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FsxUpdateProtocol) -> dict:
+def _serialize_aws_json_1_1(value: FsxUpdateProtocol) -> dict:
     out: dict = {}
     if "nfs" in value:
         import capo_datasync.types.fsx_protocol_nfs
 
-        out["NFS"] = capo_datasync.types.fsx_protocol_nfs.serialize_aws_json_1_1(
+        out["NFS"] = capo_datasync.types.fsx_protocol_nfs._serialize_aws_json_1_1(
             value["nfs"]
         )
     if "smb" in value:
         import capo_datasync.types.fsx_update_protocol_smb
 
-        out["SMB"] = capo_datasync.types.fsx_update_protocol_smb.serialize_aws_json_1_1(
-            value["smb"]
+        out["SMB"] = (
+            capo_datasync.types.fsx_update_protocol_smb._serialize_aws_json_1_1(
+                value["smb"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FsxUpdateProtocol) -> dict:
+def _serialize_cbor(value: FsxUpdateProtocol) -> dict:
     out: dict = {}
     if "nfs" in value:
         import capo_datasync.types.fsx_protocol_nfs
 
-        out["NFS"] = capo_datasync.types.fsx_protocol_nfs.serialize_cbor(value["nfs"])
+        out["NFS"] = capo_datasync.types.fsx_protocol_nfs._serialize_cbor(value["nfs"])
     if "smb" in value:
         import capo_datasync.types.fsx_update_protocol_smb
 
-        out["SMB"] = capo_datasync.types.fsx_update_protocol_smb.serialize_cbor(
+        out["SMB"] = capo_datasync.types.fsx_update_protocol_smb._serialize_cbor(
             value["smb"]
         )
     return out
 
 
-def redact_sensitive(value: FsxUpdateProtocol) -> dict[str, Any]:
+def _redact_sensitive(value: FsxUpdateProtocol) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "smb" in value:
         import capo_datasync.types.fsx_update_protocol_smb
 
-        out["smb"] = capo_datasync.types.fsx_update_protocol_smb.redact_sensitive(
+        out["smb"] = capo_datasync.types.fsx_update_protocol_smb._redact_sensitive(
             value["smb"]
         )
     return out

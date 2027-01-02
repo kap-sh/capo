@@ -11,7 +11,7 @@ AutomationEvents: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutomationEvents:
+def _deserialize_aws_json_1_0(data: list) -> AutomationEvents:
     import capo_compute_optimizer_automation.types.automation_event
 
     out: AutomationEvents = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AutomationEvents:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.automation_event.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.automation_event._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AutomationEvents:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AutomationEvents:
+def _deserialize_cbor(data: list) -> AutomationEvents:
     import capo_compute_optimizer_automation.types.automation_event
 
     out: AutomationEvents = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AutomationEvents:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.automation_event.deserialize_cbor(
+            capo_compute_optimizer_automation.types.automation_event._deserialize_cbor(
                 item
             )
         )

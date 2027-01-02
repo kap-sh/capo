@@ -10,9 +10,9 @@ H264UnregisteredSeiTimecode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264UnregisteredSeiTimecode) -> str:
+def _serialize_json(value: H264UnregisteredSeiTimecode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264UnregisteredSeiTimecode:
+def _deserialize_json(data: str) -> H264UnregisteredSeiTimecode:
     return cast(H264UnregisteredSeiTimecode, data)

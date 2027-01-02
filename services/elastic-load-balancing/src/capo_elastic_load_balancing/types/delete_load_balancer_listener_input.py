@@ -19,13 +19,13 @@ class DeleteLoadBalancerListenerInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteLoadBalancerListenerInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.ports
 
-    capo_elastic_load_balancing.types.ports.serialize_query(
+    capo_elastic_load_balancing.types.ports._serialize_query(
         value["load_balancer_ports"], pairs, f"{key_prefix}LoadBalancerPorts"
     )

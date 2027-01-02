@@ -16,13 +16,13 @@ class ApiIntegrationProtocol(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiIntegrationProtocol:
+def _deserialize_json(data: dict) -> ApiIntegrationProtocol:
     out: ApiIntegrationProtocol = {}  # type: ignore[typeddict-item]
     if data.get("integrationProtocolType") is not None:
         import capo_marketplace_discovery.types.api_integration_protocol_type
 
         out["integration_protocol_type"] = (
-            capo_marketplace_discovery.types.api_integration_protocol_type.deserialize_json(
+            capo_marketplace_discovery.types.api_integration_protocol_type._deserialize_json(
                 data["integrationProtocolType"]
             )
         )

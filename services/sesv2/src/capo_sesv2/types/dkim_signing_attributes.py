@@ -27,7 +27,7 @@ class DkimSigningAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DkimSigningAttributes) -> dict:
+def _serialize_json(value: DkimSigningAttributes) -> dict:
     out: dict = {}
     if "domain_signing_selector" in value:
         out["DomainSigningSelector"] = value["domain_signing_selector"]
@@ -37,7 +37,7 @@ def serialize_json(value: DkimSigningAttributes) -> dict:
         import capo_sesv2.types.dkim_signing_key_length
 
         out["NextSigningKeyLength"] = (
-            capo_sesv2.types.dkim_signing_key_length.serialize_json(
+            capo_sesv2.types.dkim_signing_key_length._serialize_json(
                 value["next_signing_key_length"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_json(value: DkimSigningAttributes) -> dict:
         import capo_sesv2.types.dkim_signing_attributes_origin
 
         out["DomainSigningAttributesOrigin"] = (
-            capo_sesv2.types.dkim_signing_attributes_origin.serialize_json(
+            capo_sesv2.types.dkim_signing_attributes_origin._serialize_json(
                 value["domain_signing_attributes_origin"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DkimSigningAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: DkimSigningAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "domain_signing_private_key" in value:
         out["domain_signing_private_key"] = "*** Sensitive Data Redacted ***"

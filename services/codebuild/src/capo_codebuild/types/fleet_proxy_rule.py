@@ -20,37 +20,37 @@ class FleetProxyRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetProxyRule) -> dict:
+def _serialize_aws_json_1_1(value: FleetProxyRule) -> dict:
     out: dict = {}
     import capo_codebuild.types.fleet_proxy_rule_type
 
-    out["type"] = capo_codebuild.types.fleet_proxy_rule_type.serialize_aws_json_1_1(
+    out["type"] = capo_codebuild.types.fleet_proxy_rule_type._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_codebuild.types.fleet_proxy_rule_effect_type
 
     out["effect"] = (
-        capo_codebuild.types.fleet_proxy_rule_effect_type.serialize_aws_json_1_1(
+        capo_codebuild.types.fleet_proxy_rule_effect_type._serialize_aws_json_1_1(
             value["effect"]
         )
     )
     import capo_codebuild.types.fleet_proxy_rule_entities
 
     out["entities"] = (
-        capo_codebuild.types.fleet_proxy_rule_entities.serialize_aws_json_1_1(
+        capo_codebuild.types.fleet_proxy_rule_entities._serialize_aws_json_1_1(
             value["entities"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FleetProxyRule:
+def _deserialize_aws_json_1_1(data: dict) -> FleetProxyRule:
     out: FleetProxyRule = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.fleet_proxy_rule_type
 
         out["type"] = (
-            capo_codebuild.types.fleet_proxy_rule_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleet_proxy_rule_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetProxyRule:
         import capo_codebuild.types.fleet_proxy_rule_effect_type
 
         out["effect"] = (
-            capo_codebuild.types.fleet_proxy_rule_effect_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleet_proxy_rule_effect_type._deserialize_aws_json_1_1(
                 data["effect"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetProxyRule:
         import capo_codebuild.types.fleet_proxy_rule_entities
 
         out["entities"] = (
-            capo_codebuild.types.fleet_proxy_rule_entities.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleet_proxy_rule_entities._deserialize_aws_json_1_1(
                 data["entities"]
             )
         )
@@ -89,32 +89,32 @@ def deserialize_aws_json_1_1(data: dict) -> FleetProxyRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetProxyRule) -> dict:
+def _serialize_cbor(value: FleetProxyRule) -> dict:
     out: dict = {}
     import capo_codebuild.types.fleet_proxy_rule_type
 
-    out["type"] = capo_codebuild.types.fleet_proxy_rule_type.serialize_cbor(
+    out["type"] = capo_codebuild.types.fleet_proxy_rule_type._serialize_cbor(
         value["type"]
     )
     import capo_codebuild.types.fleet_proxy_rule_effect_type
 
-    out["effect"] = capo_codebuild.types.fleet_proxy_rule_effect_type.serialize_cbor(
+    out["effect"] = capo_codebuild.types.fleet_proxy_rule_effect_type._serialize_cbor(
         value["effect"]
     )
     import capo_codebuild.types.fleet_proxy_rule_entities
 
-    out["entities"] = capo_codebuild.types.fleet_proxy_rule_entities.serialize_cbor(
+    out["entities"] = capo_codebuild.types.fleet_proxy_rule_entities._serialize_cbor(
         value["entities"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> FleetProxyRule:
+def _deserialize_cbor(data: dict) -> FleetProxyRule:
     out: FleetProxyRule = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.fleet_proxy_rule_type
 
-        out["type"] = capo_codebuild.types.fleet_proxy_rule_type.deserialize_cbor(
+        out["type"] = capo_codebuild.types.fleet_proxy_rule_type._deserialize_cbor(
             data["type"]
         )
     else:
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> FleetProxyRule:
         import capo_codebuild.types.fleet_proxy_rule_effect_type
 
         out["effect"] = (
-            capo_codebuild.types.fleet_proxy_rule_effect_type.deserialize_cbor(
+            capo_codebuild.types.fleet_proxy_rule_effect_type._deserialize_cbor(
                 data["effect"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_cbor(data: dict) -> FleetProxyRule:
         import capo_codebuild.types.fleet_proxy_rule_entities
 
         out["entities"] = (
-            capo_codebuild.types.fleet_proxy_rule_entities.deserialize_cbor(
+            capo_codebuild.types.fleet_proxy_rule_entities._deserialize_cbor(
                 data["entities"]
             )
         )

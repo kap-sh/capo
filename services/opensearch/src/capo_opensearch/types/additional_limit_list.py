@@ -11,12 +11,12 @@ AdditionalLimitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdditionalLimitList:
+def _deserialize_json(data: list) -> AdditionalLimitList:
     import capo_opensearch.types.additional_limit
 
     out: AdditionalLimitList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.additional_limit.deserialize_json(item))
+        out.append(capo_opensearch.types.additional_limit._deserialize_json(item))
     return out

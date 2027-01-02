@@ -16,26 +16,26 @@ class AwsWafv2CustomRequestHandlingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2CustomRequestHandlingDetails) -> dict:
+def _serialize_json(value: AwsWafv2CustomRequestHandlingDetails) -> dict:
     out: dict = {}
     if "insert_headers" in value:
         import capo_securityhub.types.aws_wafv2_insert_headers_list
 
         out["InsertHeaders"] = (
-            capo_securityhub.types.aws_wafv2_insert_headers_list.serialize_json(
+            capo_securityhub.types.aws_wafv2_insert_headers_list._serialize_json(
                 value["insert_headers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2CustomRequestHandlingDetails:
+def _deserialize_json(data: dict) -> AwsWafv2CustomRequestHandlingDetails:
     out: AwsWafv2CustomRequestHandlingDetails = {}  # type: ignore[typeddict-item]
     if data.get("InsertHeaders") is not None:
         import capo_securityhub.types.aws_wafv2_insert_headers_list
 
         out["insert_headers"] = (
-            capo_securityhub.types.aws_wafv2_insert_headers_list.deserialize_json(
+            capo_securityhub.types.aws_wafv2_insert_headers_list._deserialize_json(
                 data["InsertHeaders"]
             )
         )

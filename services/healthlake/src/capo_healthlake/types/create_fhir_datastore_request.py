@@ -60,14 +60,14 @@ class CreateFHIRDatastoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
     out: dict = {}
     if "datastore_name" in value:
         out["DatastoreName"] = value["datastore_name"]
     import capo_healthlake.types.fhir_version
 
     out["DatastoreTypeVersion"] = (
-        capo_healthlake.types.fhir_version.serialize_aws_json_1_0(
+        capo_healthlake.types.fhir_version._serialize_aws_json_1_0(
             value["datastore_type_version"]
         )
     )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.sse_configuration
 
         out["SseConfiguration"] = (
-            capo_healthlake.types.sse_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.sse_configuration._serialize_aws_json_1_0(
                 value["sse_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.preload_data_config
 
         out["PreloadDataConfig"] = (
-            capo_healthlake.types.preload_data_config.serialize_aws_json_1_0(
+            capo_healthlake.types.preload_data_config._serialize_aws_json_1_0(
                 value["preload_data_config"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
     if "tags" in value:
         import capo_healthlake.types.tag_list
 
-        out["Tags"] = capo_healthlake.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_healthlake.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "identity_provider_configuration" in value:
         import capo_healthlake.types.identity_provider_configuration
 
         out["IdentityProviderConfiguration"] = (
-            capo_healthlake.types.identity_provider_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.identity_provider_configuration._serialize_aws_json_1_0(
                 value["identity_provider_configuration"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.analytics_configuration
 
         out["AnalyticsConfiguration"] = (
-            capo_healthlake.types.analytics_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.analytics_configuration._serialize_aws_json_1_0(
                 value["analytics_configuration"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.nlp_configuration
 
         out["NlpConfiguration"] = (
-            capo_healthlake.types.nlp_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.nlp_configuration._serialize_aws_json_1_0(
                 value["nlp_configuration"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.profile_configuration
 
         out["ProfileConfiguration"] = (
-            capo_healthlake.types.profile_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.profile_configuration._serialize_aws_json_1_0(
                 value["profile_configuration"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_0(value: CreateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.backup_configuration
 
         out["BackupConfiguration"] = (
-            capo_healthlake.types.backup_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.backup_configuration._serialize_aws_json_1_0(
                 value["backup_configuration"]
             )
         )

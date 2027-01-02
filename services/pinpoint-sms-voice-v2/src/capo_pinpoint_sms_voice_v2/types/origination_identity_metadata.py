@@ -28,7 +28,7 @@ class OriginationIdentityMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OriginationIdentityMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> OriginationIdentityMetadata:
     out: OriginationIdentityMetadata = {}  # type: ignore[typeddict-item]
     if data.get("OriginationIdentityArn") is not None:
         out["origination_identity_arn"] = data["OriginationIdentityArn"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> OriginationIdentityMetadata:
         import capo_pinpoint_sms_voice_v2.types.number_capability_list
 
         out["number_capabilities"] = (
-            capo_pinpoint_sms_voice_v2.types.number_capability_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.number_capability_list._deserialize_aws_json_1_0(
                 data["NumberCapabilities"]
             )
         )

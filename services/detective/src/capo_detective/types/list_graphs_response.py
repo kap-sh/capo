@@ -17,12 +17,12 @@ class ListGraphsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGraphsResponse:
+def _deserialize_json(data: dict) -> ListGraphsResponse:
     out: ListGraphsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GraphList") is not None:
         import capo_detective.types.graph_list
 
-        out["graph_list"] = capo_detective.types.graph_list.deserialize_json(
+        out["graph_list"] = capo_detective.types.graph_list._deserialize_json(
             data["GraphList"]
         )
     if data.get("NextToken") is not None:

@@ -9,9 +9,9 @@ ParameterSelectableValueList: TypeAlias = list["capo_quicksight.types.string.Str
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterSelectableValueList) -> list:
+def _serialize_json(value: ParameterSelectableValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ParameterSelectableValueList:
+def _deserialize_json(data: list) -> ParameterSelectableValueList:
     return [item for item in data if item is not None]

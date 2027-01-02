@@ -50,12 +50,12 @@ class WorkspaceProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceProperties) -> dict:
+def _serialize_aws_json_1_1(value: WorkspaceProperties) -> dict:
     out: dict = {}
     if "running_mode" in value:
         import capo_workspaces.types.running_mode
 
-        out["RunningMode"] = capo_workspaces.types.running_mode.serialize_aws_json_1_1(
+        out["RunningMode"] = capo_workspaces.types.running_mode._serialize_aws_json_1_1(
             value["running_mode"]
         )
     if "running_mode_auto_stop_timeout_in_minutes" in value:
@@ -69,20 +69,20 @@ def serialize_aws_json_1_1(value: WorkspaceProperties) -> dict:
     if "compute_type_name" in value:
         import capo_workspaces.types.compute
 
-        out["ComputeTypeName"] = capo_workspaces.types.compute.serialize_aws_json_1_1(
+        out["ComputeTypeName"] = capo_workspaces.types.compute._serialize_aws_json_1_1(
             value["compute_type_name"]
         )
     if "protocols" in value:
         import capo_workspaces.types.protocol_list
 
-        out["Protocols"] = capo_workspaces.types.protocol_list.serialize_aws_json_1_1(
+        out["Protocols"] = capo_workspaces.types.protocol_list._serialize_aws_json_1_1(
             value["protocols"]
         )
     if "operating_system_name" in value:
         import capo_workspaces.types.operating_system_name
 
         out["OperatingSystemName"] = (
-            capo_workspaces.types.operating_system_name.serialize_aws_json_1_1(
+            capo_workspaces.types.operating_system_name._serialize_aws_json_1_1(
                 value["operating_system_name"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: WorkspaceProperties) -> dict:
         import capo_workspaces.types.global_accelerator_for_work_space
 
         out["GlobalAccelerator"] = (
-            capo_workspaces.types.global_accelerator_for_work_space.serialize_aws_json_1_1(
+            capo_workspaces.types.global_accelerator_for_work_space._serialize_aws_json_1_1(
                 value["global_accelerator"]
             )
         )
@@ -99,13 +99,13 @@ def serialize_aws_json_1_1(value: WorkspaceProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceProperties:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceProperties:
     out: WorkspaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("RunningMode") is not None:
         import capo_workspaces.types.running_mode
 
         out["running_mode"] = (
-            capo_workspaces.types.running_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.running_mode._deserialize_aws_json_1_1(
                 data["RunningMode"]
             )
         )
@@ -121,21 +121,23 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceProperties:
         import capo_workspaces.types.compute
 
         out["compute_type_name"] = (
-            capo_workspaces.types.compute.deserialize_aws_json_1_1(
+            capo_workspaces.types.compute._deserialize_aws_json_1_1(
                 data["ComputeTypeName"]
             )
         )
     if data.get("Protocols") is not None:
         import capo_workspaces.types.protocol_list
 
-        out["protocols"] = capo_workspaces.types.protocol_list.deserialize_aws_json_1_1(
-            data["Protocols"]
+        out["protocols"] = (
+            capo_workspaces.types.protocol_list._deserialize_aws_json_1_1(
+                data["Protocols"]
+            )
         )
     if data.get("OperatingSystemName") is not None:
         import capo_workspaces.types.operating_system_name
 
         out["operating_system_name"] = (
-            capo_workspaces.types.operating_system_name.deserialize_aws_json_1_1(
+            capo_workspaces.types.operating_system_name._deserialize_aws_json_1_1(
                 data["OperatingSystemName"]
             )
         )
@@ -143,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceProperties:
         import capo_workspaces.types.global_accelerator_for_work_space
 
         out["global_accelerator"] = (
-            capo_workspaces.types.global_accelerator_for_work_space.deserialize_aws_json_1_1(
+            capo_workspaces.types.global_accelerator_for_work_space._deserialize_aws_json_1_1(
                 data["GlobalAccelerator"]
             )
         )
@@ -153,12 +155,12 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceProperties) -> dict:
+def _serialize_cbor(value: WorkspaceProperties) -> dict:
     out: dict = {}
     if "running_mode" in value:
         import capo_workspaces.types.running_mode
 
-        out["RunningMode"] = capo_workspaces.types.running_mode.serialize_cbor(
+        out["RunningMode"] = capo_workspaces.types.running_mode._serialize_cbor(
             value["running_mode"]
         )
     if "running_mode_auto_stop_timeout_in_minutes" in value:
@@ -172,20 +174,20 @@ def serialize_cbor(value: WorkspaceProperties) -> dict:
     if "compute_type_name" in value:
         import capo_workspaces.types.compute
 
-        out["ComputeTypeName"] = capo_workspaces.types.compute.serialize_cbor(
+        out["ComputeTypeName"] = capo_workspaces.types.compute._serialize_cbor(
             value["compute_type_name"]
         )
     if "protocols" in value:
         import capo_workspaces.types.protocol_list
 
-        out["Protocols"] = capo_workspaces.types.protocol_list.serialize_cbor(
+        out["Protocols"] = capo_workspaces.types.protocol_list._serialize_cbor(
             value["protocols"]
         )
     if "operating_system_name" in value:
         import capo_workspaces.types.operating_system_name
 
         out["OperatingSystemName"] = (
-            capo_workspaces.types.operating_system_name.serialize_cbor(
+            capo_workspaces.types.operating_system_name._serialize_cbor(
                 value["operating_system_name"]
             )
         )
@@ -193,7 +195,7 @@ def serialize_cbor(value: WorkspaceProperties) -> dict:
         import capo_workspaces.types.global_accelerator_for_work_space
 
         out["GlobalAccelerator"] = (
-            capo_workspaces.types.global_accelerator_for_work_space.serialize_cbor(
+            capo_workspaces.types.global_accelerator_for_work_space._serialize_cbor(
                 value["global_accelerator"]
             )
         )
@@ -202,12 +204,12 @@ def serialize_cbor(value: WorkspaceProperties) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> WorkspaceProperties:
+def _deserialize_cbor(data: dict) -> WorkspaceProperties:
     out: WorkspaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("RunningMode") is not None:
         import capo_workspaces.types.running_mode
 
-        out["running_mode"] = capo_workspaces.types.running_mode.deserialize_cbor(
+        out["running_mode"] = capo_workspaces.types.running_mode._deserialize_cbor(
             data["RunningMode"]
         )
     if data.get("RunningModeAutoStopTimeoutInMinutes") is not None:
@@ -221,20 +223,20 @@ def deserialize_cbor(data: dict) -> WorkspaceProperties:
     if data.get("ComputeTypeName") is not None:
         import capo_workspaces.types.compute
 
-        out["compute_type_name"] = capo_workspaces.types.compute.deserialize_cbor(
+        out["compute_type_name"] = capo_workspaces.types.compute._deserialize_cbor(
             data["ComputeTypeName"]
         )
     if data.get("Protocols") is not None:
         import capo_workspaces.types.protocol_list
 
-        out["protocols"] = capo_workspaces.types.protocol_list.deserialize_cbor(
+        out["protocols"] = capo_workspaces.types.protocol_list._deserialize_cbor(
             data["Protocols"]
         )
     if data.get("OperatingSystemName") is not None:
         import capo_workspaces.types.operating_system_name
 
         out["operating_system_name"] = (
-            capo_workspaces.types.operating_system_name.deserialize_cbor(
+            capo_workspaces.types.operating_system_name._deserialize_cbor(
                 data["OperatingSystemName"]
             )
         )
@@ -242,7 +244,7 @@ def deserialize_cbor(data: dict) -> WorkspaceProperties:
         import capo_workspaces.types.global_accelerator_for_work_space
 
         out["global_accelerator"] = (
-            capo_workspaces.types.global_accelerator_for_work_space.deserialize_cbor(
+            capo_workspaces.types.global_accelerator_for_work_space._deserialize_cbor(
                 data["GlobalAccelerator"]
             )
         )

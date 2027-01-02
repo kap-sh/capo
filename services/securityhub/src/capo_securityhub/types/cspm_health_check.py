@@ -25,13 +25,13 @@ class CspmHealthCheck(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CspmHealthCheck:
+def _deserialize_json(data: dict) -> CspmHealthCheck:
     out: CspmHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorStatus") is not None:
         import capo_securityhub.types.cspm_connector_status
 
         out["connector_status"] = (
-            capo_securityhub.types.cspm_connector_status.deserialize_json(
+            capo_securityhub.types.cspm_connector_status._deserialize_json(
                 data["ConnectorStatus"]
             )
         )
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> CspmHealthCheck:
     if data.get("LastCheckedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["last_checked_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["last_checked_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["LastCheckedAt"]
         )
     if data.get("Issues") is not None:
         import capo_securityhub.types.health_issue_list
 
-        out["issues"] = capo_securityhub.types.health_issue_list.deserialize_json(
+        out["issues"] = capo_securityhub.types.health_issue_list._deserialize_json(
             data["Issues"]
         )
     return out

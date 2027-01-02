@@ -11,7 +11,7 @@ DaemonDeploymentRevisionDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DaemonDeploymentRevisionDetailList:
+def _deserialize_aws_json_1_1(data: list) -> DaemonDeploymentRevisionDetailList:
     import capo_ecs.types.daemon_deployment_revision_detail
 
     out: DaemonDeploymentRevisionDetailList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DaemonDeploymentRevisionDetailList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.daemon_deployment_revision_detail.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_revision_detail._deserialize_aws_json_1_1(
                 item
             )
         )

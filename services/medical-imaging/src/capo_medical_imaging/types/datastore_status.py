@@ -12,9 +12,9 @@ DatastoreStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatastoreStatus) -> str:
+def _serialize_json(value: DatastoreStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatastoreStatus:
+def _deserialize_json(data: str) -> DatastoreStatus:
     return cast(DatastoreStatus, data)

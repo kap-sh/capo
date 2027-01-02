@@ -230,7 +230,7 @@ class BillingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BillingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -314,11 +314,11 @@ class BillingClient:
         ) -> dict[str, Any]:
             import capo_billing.types.associate_contract_request
 
-            return capo_billing.types.associate_contract_request.redact_sensitive(
+            return capo_billing.types.associate_contract_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateContract", redact_input=_redact_input),
         )
@@ -379,7 +379,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSourceViews")
         )
         input_: capo_billing.types.associate_source_views_request.AssociateSourceViewsRequest = {
@@ -439,7 +439,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelContractualInvestmentAttestation")
         )
         input_: capo_billing.types.cancel_contractual_investment_attestation_request.CancelContractualInvestmentAttestationRequest = {
@@ -519,11 +519,11 @@ class BillingClient:
         ) -> dict[str, Any]:
             import capo_billing.types.create_billing_view_request
 
-            return capo_billing.types.create_billing_view_request.redact_sensitive(
+            return capo_billing.types.create_billing_view_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBillingView", redact_input=_redact_input),
         )
@@ -620,11 +620,11 @@ class BillingClient:
         ) -> dict[str, Any]:
             import capo_billing.types.create_contractual_investment_attestation_request
 
-            return capo_billing.types.create_contractual_investment_attestation_request.redact_sensitive(
+            return capo_billing.types.create_contractual_investment_attestation_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateContractualInvestmentAttestation", redact_input=_redact_input
@@ -695,7 +695,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBillingView")
         )
         input_: capo_billing.types.delete_billing_view_request.DeleteBillingViewRequest = {
@@ -753,7 +753,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateContract")
         )
         input_: capo_billing.types.disassociate_contract_request.DisassociateContractRequest = {
@@ -811,7 +811,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSourceViews")
         )
         input_: capo_billing.types.disassociate_source_views_request.DisassociateSourceViewsRequest = {
@@ -868,7 +868,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillingPreferences")
         )
         input_: capo_billing.types.get_billing_preferences_request.GetBillingPreferencesRequest = {
@@ -933,9 +933,11 @@ class BillingClient:
         ) -> dict[str, Any]:
             import capo_billing.types.get_billing_view_response
 
-            return capo_billing.types.get_billing_view_response.redact_sensitive(output)
+            return capo_billing.types.get_billing_view_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBillingView", redact_output=_redact_output),
         )
@@ -996,12 +998,12 @@ class BillingClient:
             import capo_billing.types.get_contract_information_response
 
             return (
-                capo_billing.types.get_contract_information_response.redact_sensitive(
+                capo_billing.types.get_contract_information_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetContractInformation", redact_output=_redact_output),
         )
@@ -1060,7 +1062,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCreditAllocationHistory")
         )
         input_: capo_billing.types.get_credit_allocation_history_request.GetCreditAllocationHistoryRequest = {
@@ -1152,7 +1154,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCredits")
         )
         input_: capo_billing.types.get_credits_request.GetCreditsRequest = {
@@ -1206,7 +1208,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnterpriseSupportChargeSummary")
         )
         input_: capo_billing.types.get_enterprise_support_charge_summary_request.GetEnterpriseSupportChargeSummaryRequest = {
@@ -1255,7 +1257,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnterpriseSupportContractDetails")
         )
         input_: capo_billing.types.get_enterprise_support_contract_details_request.GetEnterpriseSupportContractDetailsRequest = {
@@ -1309,7 +1311,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_billing.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1392,11 +1394,11 @@ class BillingClient:
         ) -> dict[str, Any]:
             import capo_billing.types.list_billing_views_response
 
-            return capo_billing.types.list_billing_views_response.redact_sensitive(
+            return capo_billing.types.list_billing_views_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBillingViews", redact_output=_redact_output),
         )
@@ -1523,7 +1525,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillingViewSegments")
         )
         input_: capo_billing.types.list_billing_view_segments_request.ListBillingViewSegmentsRequest = {}
@@ -1614,7 +1616,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessSupportAccountCharges")
         )
         input_: capo_billing.types.list_business_support_account_charges_request.ListBusinessSupportAccountChargesRequest = {
@@ -1707,7 +1709,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBusinessSupportSubscriptionHistory")
         )
         input_: capo_billing.types.list_business_support_subscription_history_request.ListBusinessSupportSubscriptionHistoryRequest = {}
@@ -1804,7 +1806,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContracts")
         )
         input_: capo_billing.types.list_contracts_request.ListContractsRequest = {}
@@ -1890,7 +1892,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContractualInvestmentAttestations")
         )
         input_: capo_billing.types.list_contractual_investment_attestations_request.ListContractualInvestmentAttestationsRequest = {
@@ -1984,7 +1986,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContractualInvestments")
         )
         input_: capo_billing.types.list_contractual_investments_request.ListContractualInvestmentsRequest = {
@@ -2073,7 +2075,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContractualInvestmentSummaries")
         )
         input_: capo_billing.types.list_contractual_investment_summaries_request.ListContractualInvestmentSummariesRequest = {
@@ -2156,7 +2158,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnterpriseSupportLinkedAccountCharges"),
         )
@@ -2249,7 +2251,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceViewsForBillingView")
         )
         input_: capo_billing.types.list_source_views_for_billing_view_request.ListSourceViewsForBillingViewRequest = {
@@ -2335,7 +2337,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_billing.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2383,7 +2385,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RedeemCredits")
         )
         input_: capo_billing.types.redeem_credits_request.RedeemCreditsRequest = {
@@ -2440,7 +2442,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SplitCredit")
         )
         input_: capo_billing.types.split_credit_request.SplitCreditRequest = {
@@ -2503,7 +2505,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_billing.types.tag_resource_request.TagResourceRequest = {
@@ -2561,7 +2563,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TransferCredit")
         )
         input_: capo_billing.types.transfer_credit_request.TransferCreditRequest = {
@@ -2623,7 +2625,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_billing.types.untag_resource_request.UntagResourceRequest = {
@@ -2674,7 +2676,7 @@ class BillingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBillingPreferences")
         )
         input_: capo_billing.types.update_billing_preferences_request.UpdateBillingPreferencesRequest = {
@@ -2747,11 +2749,11 @@ class BillingClient:
         ) -> dict[str, Any]:
             import capo_billing.types.update_billing_view_request
 
-            return capo_billing.types.update_billing_view_request.redact_sensitive(
+            return capo_billing.types.update_billing_view_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBillingView", redact_input=_redact_input),
         )

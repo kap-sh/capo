@@ -31,7 +31,7 @@ class CreateSiteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSiteInput) -> dict:
+def _serialize_json(value: CreateSiteInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -41,31 +41,31 @@ def serialize_json(value: CreateSiteInput) -> dict:
     if "tags" in value:
         import capo_outposts.types.tag_map
 
-        out["Tags"] = capo_outposts.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_outposts.types.tag_map._serialize_json(value["tags"])
     if "operating_address" in value:
         import capo_outposts.types.address
 
-        out["OperatingAddress"] = capo_outposts.types.address.serialize_json(
+        out["OperatingAddress"] = capo_outposts.types.address._serialize_json(
             value["operating_address"]
         )
     if "shipping_address" in value:
         import capo_outposts.types.address
 
-        out["ShippingAddress"] = capo_outposts.types.address.serialize_json(
+        out["ShippingAddress"] = capo_outposts.types.address._serialize_json(
             value["shipping_address"]
         )
     if "rack_physical_properties" in value:
         import capo_outposts.types.rack_physical_properties
 
         out["RackPhysicalProperties"] = (
-            capo_outposts.types.rack_physical_properties.serialize_json(
+            capo_outposts.types.rack_physical_properties._serialize_json(
                 value["rack_physical_properties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSiteInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSiteInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operating_address" in value:
         out["operating_address"] = "*** Sensitive Data Redacted ***"

@@ -13,9 +13,9 @@ Mpeg2CodecLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2CodecLevel) -> str:
+def _serialize_json(value: Mpeg2CodecLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2CodecLevel:
+def _deserialize_json(data: str) -> Mpeg2CodecLevel:
     return cast(Mpeg2CodecLevel, data)

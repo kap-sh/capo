@@ -19,13 +19,13 @@ class ListApiDestinationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApiDestinationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListApiDestinationsResponse:
     out: ListApiDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApiDestinations") is not None:
         import capo_cloudwatch_events.types.api_destination_response_list
 
         out["api_destinations"] = (
-            capo_cloudwatch_events.types.api_destination_response_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.api_destination_response_list._deserialize_aws_json_1_1(
                 data["ApiDestinations"]
             )
         )

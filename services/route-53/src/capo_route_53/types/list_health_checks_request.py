@@ -18,5 +18,5 @@ class ListHealthChecksRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListHealthChecksRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ListHealthChecksRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)

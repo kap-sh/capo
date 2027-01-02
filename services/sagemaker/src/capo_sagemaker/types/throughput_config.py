@@ -23,13 +23,13 @@ class ThroughputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThroughputConfig) -> dict:
+def _serialize_aws_json_1_1(value: ThroughputConfig) -> dict:
     out: dict = {}
     if "throughput_mode" in value:
         import capo_sagemaker.types.throughput_mode
 
         out["ThroughputMode"] = (
-            capo_sagemaker.types.throughput_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.throughput_mode._serialize_aws_json_1_1(
                 value["throughput_mode"]
             )
         )

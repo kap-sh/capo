@@ -16,13 +16,13 @@ class PutSystemTablesConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutSystemTablesConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutSystemTablesConfigurationOutput:
     out: PutSystemTablesConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:
         import capo_emr.types.system_tables_configuration_summary_list
 
         out["configurations"] = (
-            capo_emr.types.system_tables_configuration_summary_list.deserialize_aws_json_1_1(
+            capo_emr.types.system_tables_configuration_summary_list._deserialize_aws_json_1_1(
                 data["Configurations"]
             )
         )

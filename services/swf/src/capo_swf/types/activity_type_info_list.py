@@ -11,12 +11,12 @@ ActivityTypeInfoList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ActivityTypeInfoList:
+def _deserialize_aws_json_1_0(data: list) -> ActivityTypeInfoList:
     import capo_swf.types.activity_type_info
 
     out: ActivityTypeInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_swf.types.activity_type_info.deserialize_aws_json_1_0(item))
+        out.append(capo_swf.types.activity_type_info._deserialize_aws_json_1_0(item))
     return out

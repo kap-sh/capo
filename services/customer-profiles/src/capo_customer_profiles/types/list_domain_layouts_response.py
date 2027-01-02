@@ -17,12 +17,12 @@ class ListDomainLayoutsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainLayoutsResponse:
+def _deserialize_json(data: dict) -> ListDomainLayoutsResponse:
     out: ListDomainLayoutsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.layout_list
 
-        out["items"] = capo_customer_profiles.types.layout_list.deserialize_json(
+        out["items"] = capo_customer_profiles.types.layout_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListDomainLayoutsResponse:
     return out
 
 
-def redact_sensitive(value: ListDomainLayoutsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDomainLayoutsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_customer_profiles.types.layout_list
 
-        out["items"] = capo_customer_profiles.types.layout_list.redact_sensitive(
+        out["items"] = capo_customer_profiles.types.layout_list._redact_sensitive(
             value["items"]
         )
     return out

@@ -9,21 +9,21 @@ IcebergTargetList: TypeAlias = list["capo_glue.types.iceberg_target.IcebergTarge
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergTargetList) -> list:
+def _serialize_aws_json_1_1(value: IcebergTargetList) -> list:
     import capo_glue.types.iceberg_target
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.iceberg_target.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.iceberg_target._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> IcebergTargetList:
+def _deserialize_aws_json_1_1(data: list) -> IcebergTargetList:
     import capo_glue.types.iceberg_target
 
     out: IcebergTargetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.iceberg_target.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.iceberg_target._deserialize_aws_json_1_1(item))
     return out

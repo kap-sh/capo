@@ -14,14 +14,14 @@ class DescribeRescoreExecutionPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRescoreExecutionPlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRescoreExecutionPlanRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRescoreExecutionPlanRequest) -> dict:
+def _serialize_cbor(value: DescribeRescoreExecutionPlanRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out

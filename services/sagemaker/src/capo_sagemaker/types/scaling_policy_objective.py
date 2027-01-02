@@ -16,7 +16,7 @@ class ScalingPolicyObjective(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingPolicyObjective) -> dict:
+def _serialize_aws_json_1_1(value: ScalingPolicyObjective) -> dict:
     out: dict = {}
     if "min_invocations_per_minute" in value:
         out["MinInvocationsPerMinute"] = value["min_invocations_per_minute"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ScalingPolicyObjective) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScalingPolicyObjective:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPolicyObjective:
     out: ScalingPolicyObjective = {}  # type: ignore[typeddict-item]
     if data.get("MinInvocationsPerMinute") is not None:
         out["min_invocations_per_minute"] = data["MinInvocationsPerMinute"]

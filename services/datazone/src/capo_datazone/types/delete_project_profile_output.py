@@ -8,6 +8,6 @@ class DeleteProjectProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteProjectProfileOutput:
+def _deserialize_json(data: dict) -> DeleteProjectProfileOutput:
     out: DeleteProjectProfileOutput = {}  # type: ignore[typeddict-item]
     return out

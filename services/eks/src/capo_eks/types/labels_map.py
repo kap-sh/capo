@@ -12,14 +12,14 @@ labelsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: labelsMap) -> dict:
+def _serialize_json(input_to_serialize: labelsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> labelsMap:
+def _deserialize_json(data: dict) -> labelsMap:
     out: labelsMap = {}
     for key, value in data.items():
         if value is None:

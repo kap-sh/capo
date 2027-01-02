@@ -23,25 +23,25 @@ class Check(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Check:
+def _deserialize_aws_json_1_0(data: dict) -> Check:
     out: Check = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_evs.types.check_type
 
-        out["type"] = capo_evs.types.check_type.deserialize_aws_json_1_0(data["type"])
+        out["type"] = capo_evs.types.check_type._deserialize_aws_json_1_0(data["type"])
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("result") is not None:
         import capo_evs.types.check_result
 
-        out["result"] = capo_evs.types.check_result.deserialize_aws_json_1_0(
+        out["result"] = capo_evs.types.check_result._deserialize_aws_json_1_0(
             data["result"]
         )
     if data.get("impairedSince") is not None:
         import capo_evs.types._prelude.timestamp
 
         out["impaired_since"] = (
-            capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["impairedSince"]
             )
         )

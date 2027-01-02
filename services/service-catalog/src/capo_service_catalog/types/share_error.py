@@ -20,13 +20,13 @@ class ShareError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShareError:
+def _deserialize_aws_json_1_1(data: dict) -> ShareError:
     out: ShareError = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_service_catalog.types.namespaces
 
         out["accounts"] = (
-            capo_service_catalog.types.namespaces.deserialize_aws_json_1_1(
+            capo_service_catalog.types.namespaces._deserialize_aws_json_1_1(
                 data["Accounts"]
             )
         )
@@ -38,12 +38,12 @@ def deserialize_aws_json_1_1(data: dict) -> ShareError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ShareError:
+def _deserialize_cbor(data: dict) -> ShareError:
     out: ShareError = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_service_catalog.types.namespaces
 
-        out["accounts"] = capo_service_catalog.types.namespaces.deserialize_cbor(
+        out["accounts"] = capo_service_catalog.types.namespaces._deserialize_cbor(
             data["Accounts"]
         )
     if data.get("Message") is not None:

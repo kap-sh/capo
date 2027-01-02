@@ -13,7 +13,7 @@ LaunchTemplateInstanceSecondaryInterfaceSpecificationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateInstanceSecondaryInterfaceSpecificationList:
     import capo_ec2.types.launch_template_instance_secondary_interface_specification
@@ -21,14 +21,14 @@ def deserialize_ec2_query(
     out: LaunchTemplateInstanceSecondaryInterfaceSpecificationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.launch_template_instance_secondary_interface_specification.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_secondary_interface_specification._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> LaunchTemplateInstanceSecondaryInterfaceSpecificationList:
     import capo_ec2.types.launch_template_instance_secondary_interface_specification
@@ -36,7 +36,7 @@ def deserialize_ec2_query_flat(
     out: LaunchTemplateInstanceSecondaryInterfaceSpecificationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.launch_template_instance_secondary_interface_specification.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_secondary_interface_specification._deserialize_ec2_query(
                 child
             )
         )

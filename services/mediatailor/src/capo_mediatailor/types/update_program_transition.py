@@ -16,7 +16,7 @@ class UpdateProgramTransition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProgramTransition) -> dict:
+def _serialize_json(value: UpdateProgramTransition) -> dict:
     out: dict = {}
     if "scheduled_start_time_millis" in value:
         out["ScheduledStartTimeMillis"] = value["scheduled_start_time_millis"]

@@ -35,14 +35,14 @@ class AvailabilityZoneInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AvailabilityZoneInfo:
+def _deserialize_json(data: dict) -> AvailabilityZoneInfo:
     out: AvailabilityZoneInfo = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZoneName") is not None:
         out["availability_zone_name"] = data["AvailabilityZoneName"]
     if data.get("ZoneStatus") is not None:
         import capo_opensearch.types.zone_status
 
-        out["zone_status"] = capo_opensearch.types.zone_status.deserialize_json(
+        out["zone_status"] = capo_opensearch.types.zone_status._deserialize_json(
             data["ZoneStatus"]
         )
     if data.get("ConfiguredDataNodeCount") is not None:

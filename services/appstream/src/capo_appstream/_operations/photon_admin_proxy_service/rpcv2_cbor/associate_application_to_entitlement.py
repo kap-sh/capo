@@ -30,19 +30,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "EntitlementNotFoundException":
-            raise capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException.from_cbor(
+            raise capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.associate_application_to_entitlement_request.serialize_cbor(
+        capo_appstream.types.associate_application_to_entitlement_request._serialize_cbor(
             input_
         )
     )

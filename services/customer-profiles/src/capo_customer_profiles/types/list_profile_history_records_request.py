@@ -32,7 +32,7 @@ class ListProfileHistoryRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileHistoryRecordsRequest) -> dict:
+def _serialize_json(value: ListProfileHistoryRecordsRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     if "object_type_name" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: ListProfileHistoryRecordsRequest) -> dict:
     if "action_type" in value:
         import capo_customer_profiles.types.action_type
 
-        out["ActionType"] = capo_customer_profiles.types.action_type.serialize_json(
+        out["ActionType"] = capo_customer_profiles.types.action_type._serialize_json(
             value["action_type"]
         )
     if "performed_by" in value:

@@ -17,11 +17,13 @@ class UpdateEventLogConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventLogConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateEventLogConfigurationRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.log_level
 
-    out["EventLogLevel"] = capo_iot_managed_integrations.types.log_level.serialize_json(
-        value["event_log_level"]
+    out["EventLogLevel"] = (
+        capo_iot_managed_integrations.types.log_level._serialize_json(
+            value["event_log_level"]
+        )
     )
     return out

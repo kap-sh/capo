@@ -16,26 +16,26 @@ class DescribeChannelModeratorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeChannelModeratorResponse:
+def _deserialize_json(data: dict) -> DescribeChannelModeratorResponse:
     out: DescribeChannelModeratorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelModerator") is not None:
         import capo_chime_sdk_messaging.types.channel_moderator
 
         out["channel_moderator"] = (
-            capo_chime_sdk_messaging.types.channel_moderator.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_moderator._deserialize_json(
                 data["ChannelModerator"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeChannelModeratorResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeChannelModeratorResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_moderator" in value:
         import capo_chime_sdk_messaging.types.channel_moderator
 
         out["channel_moderator"] = (
-            capo_chime_sdk_messaging.types.channel_moderator.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_moderator._redact_sensitive(
                 value["channel_moderator"]
             )
         )

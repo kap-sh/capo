@@ -9,24 +9,24 @@ ShardDetails: TypeAlias = list["capo_memorydb.types.shard_detail.ShardDetail"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ShardDetails:
+def _deserialize_aws_json_1_1(data: list) -> ShardDetails:
     import capo_memorydb.types.shard_detail
 
     out: ShardDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.shard_detail.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.shard_detail._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ShardDetails:
+def _deserialize_cbor(data: list) -> ShardDetails:
     import capo_memorydb.types.shard_detail
 
     out: ShardDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.shard_detail.deserialize_cbor(item))
+        out.append(capo_memorydb.types.shard_detail._deserialize_cbor(item))
     return out

@@ -24,13 +24,13 @@ class ListTranscriptionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTranscriptionJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTranscriptionJobsResponse:
     out: ListTranscriptionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_transcribe.types.transcription_job_status
 
         out["status"] = (
-            capo_transcribe.types.transcription_job_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcription_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListTranscriptionJobsResponse:
         import capo_transcribe.types.transcription_job_summaries
 
         out["transcription_job_summaries"] = (
-            capo_transcribe.types.transcription_job_summaries.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcription_job_summaries._deserialize_aws_json_1_1(
                 data["TranscriptionJobSummaries"]
             )
         )
@@ -48,13 +48,15 @@ def deserialize_aws_json_1_1(data: dict) -> ListTranscriptionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTranscriptionJobsResponse:
+def _deserialize_cbor(data: dict) -> ListTranscriptionJobsResponse:
     out: ListTranscriptionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_transcribe.types.transcription_job_status
 
-        out["status"] = capo_transcribe.types.transcription_job_status.deserialize_cbor(
-            data["Status"]
+        out["status"] = (
+            capo_transcribe.types.transcription_job_status._deserialize_cbor(
+                data["Status"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -62,7 +64,7 @@ def deserialize_cbor(data: dict) -> ListTranscriptionJobsResponse:
         import capo_transcribe.types.transcription_job_summaries
 
         out["transcription_job_summaries"] = (
-            capo_transcribe.types.transcription_job_summaries.deserialize_cbor(
+            capo_transcribe.types.transcription_job_summaries._deserialize_cbor(
                 data["TranscriptionJobSummaries"]
             )
         )

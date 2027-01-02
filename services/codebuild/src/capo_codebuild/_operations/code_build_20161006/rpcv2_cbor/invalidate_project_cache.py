@@ -28,11 +28,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInputException":
-            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codebuild.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_codebuild.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codebuild.types.invalidate_project_cache_input.serialize_cbor(input_)
+        capo_codebuild.types.invalidate_project_cache_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -25,7 +25,7 @@ class TextFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TextFieldType:
+def _deserialize_cbor(data: dict) -> TextFieldType:
     out: TextFieldType = {}  # type: ignore[typeddict-item]
     if data.get("MinLength") is not None:
         out["min_length"] = data["MinLength"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> TextFieldType:
     return out
 
 
-def redact_sensitive(value: TextFieldType) -> dict[str, Any]:
+def _redact_sensitive(value: TextFieldType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "placeholder" in value:
         out["placeholder"] = "*** Sensitive Data Redacted ***"

@@ -14,12 +14,12 @@ class UpdateComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateComponentResponse:
+def _deserialize_json(data: dict) -> UpdateComponentResponse:
     out: UpdateComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("entity") is not None:
         import capo_amplifyuibuilder.types.component
 
-        out["entity"] = capo_amplifyuibuilder.types.component.deserialize_json(
+        out["entity"] = capo_amplifyuibuilder.types.component._deserialize_json(
             data["entity"]
         )
     return out

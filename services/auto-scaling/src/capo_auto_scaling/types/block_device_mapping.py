@@ -28,7 +28,7 @@ class BlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BlockDeviceMapping, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,7 +39,7 @@ def serialize_query(
     if "ebs" in value:
         import capo_auto_scaling.types.ebs
 
-        capo_auto_scaling.types.ebs.serialize_query(
+        capo_auto_scaling.types.ebs._serialize_query(
             value["ebs"], pairs, f"{key_prefix}Ebs"
         )
     if "no_device" in value:
@@ -48,7 +48,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> BlockDeviceMapping:
+def _deserialize_query(el: Element) -> BlockDeviceMapping:
     out: BlockDeviceMapping = {}  # type: ignore[typeddict-item]
     child_virtual_name = el.find("VirtualName")
     if child_virtual_name is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> BlockDeviceMapping:
     if child_ebs is not None:
         import capo_auto_scaling.types.ebs
 
-        out["ebs"] = capo_auto_scaling.types.ebs.deserialize_query(child_ebs)
+        out["ebs"] = capo_auto_scaling.types.ebs._deserialize_query(child_ebs)
     child_no_device = el.find("NoDevice")
     if child_no_device is not None:
         out["no_device"] = (child_no_device.text or "").lower() == "true"

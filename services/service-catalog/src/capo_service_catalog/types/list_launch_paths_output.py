@@ -19,13 +19,13 @@ class ListLaunchPathsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLaunchPathsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListLaunchPathsOutput:
     out: ListLaunchPathsOutput = {}  # type: ignore[typeddict-item]
     if data.get("LaunchPathSummaries") is not None:
         import capo_service_catalog.types.launch_path_summaries
 
         out["launch_path_summaries"] = (
-            capo_service_catalog.types.launch_path_summaries.deserialize_aws_json_1_1(
+            capo_service_catalog.types.launch_path_summaries._deserialize_aws_json_1_1(
                 data["LaunchPathSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListLaunchPathsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListLaunchPathsOutput:
+def _deserialize_cbor(data: dict) -> ListLaunchPathsOutput:
     out: ListLaunchPathsOutput = {}  # type: ignore[typeddict-item]
     if data.get("LaunchPathSummaries") is not None:
         import capo_service_catalog.types.launch_path_summaries
 
         out["launch_path_summaries"] = (
-            capo_service_catalog.types.launch_path_summaries.deserialize_cbor(
+            capo_service_catalog.types.launch_path_summaries._deserialize_cbor(
                 data["LaunchPathSummaries"]
             )
         )

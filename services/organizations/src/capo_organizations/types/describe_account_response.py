@@ -14,23 +14,23 @@ class DescribeAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAccountResponse:
     out: DescribeAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         import capo_organizations.types.account
 
-        out["account"] = capo_organizations.types.account.deserialize_aws_json_1_1(
+        out["account"] = capo_organizations.types.account._deserialize_aws_json_1_1(
             data["Account"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_organizations.types.account
 
-        out["account"] = capo_organizations.types.account.redact_sensitive(
+        out["account"] = capo_organizations.types.account._redact_sensitive(
             value["account"]
         )
     return out

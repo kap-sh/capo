@@ -34,7 +34,7 @@ class DeviceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeviceType:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceType:
     out: DeviceType = {}  # type: ignore[typeddict-item]
     if data.get("DeviceKey") is not None:
         out["device_key"] = data["DeviceKey"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceType:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["device_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._deserialize_aws_json_1_1(
                 data["DeviceAttributes"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceType:
         import capo_cognito_identity_provider.types.date_type
 
         out["device_create_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["DeviceCreateDate"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceType:
         import capo_cognito_identity_provider.types.date_type
 
         out["device_last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["DeviceLastModifiedDate"]
             )
         )
@@ -66,20 +66,20 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceType:
         import capo_cognito_identity_provider.types.date_type
 
         out["device_last_authenticated_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["DeviceLastAuthenticatedDate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DeviceType) -> dict[str, Any]:
+def _redact_sensitive(value: DeviceType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_attributes" in value:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["device_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["device_attributes"]
             )
         )

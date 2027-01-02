@@ -22,13 +22,13 @@ class OriginRequestPolicySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> OriginRequestPolicySummary:
+def _deserialize_xml(el: Element) -> OriginRequestPolicySummary:
     out: OriginRequestPolicySummary = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_cloudfront.types.origin_request_policy_type
 
-        out["type"] = capo_cloudfront.types.origin_request_policy_type.deserialize_xml(
+        out["type"] = capo_cloudfront.types.origin_request_policy_type._deserialize_xml(
             child_type
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_xml(el: Element) -> OriginRequestPolicySummary:
         import capo_cloudfront.types.origin_request_policy
 
         out["origin_request_policy"] = (
-            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy._deserialize_xml(
                 child_origin_request_policy
             )
         )

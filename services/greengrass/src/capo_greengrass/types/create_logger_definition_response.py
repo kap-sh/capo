@@ -26,7 +26,7 @@ class CreateLoggerDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLoggerDefinitionResponse:
+def _deserialize_json(data: dict) -> CreateLoggerDefinitionResponse:
     out: CreateLoggerDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

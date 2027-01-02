@@ -9,12 +9,12 @@ PoolInfos: TypeAlias = list["capo_storage_gateway.types.pool_info.PoolInfo"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PoolInfos:
+def _deserialize_aws_json_1_1(data: list) -> PoolInfos:
     import capo_storage_gateway.types.pool_info
 
     out: PoolInfos = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_storage_gateway.types.pool_info.deserialize_aws_json_1_1(item))
+        out.append(capo_storage_gateway.types.pool_info._deserialize_aws_json_1_1(item))
     return out

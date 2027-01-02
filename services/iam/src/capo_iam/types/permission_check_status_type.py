@@ -12,9 +12,9 @@ permissionCheckStatusType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> permissionCheckStatusType:
+def _from_query_text(text: str) -> permissionCheckStatusType:
     return cast(permissionCheckStatusType, text)
 
 
-def deserialize_query(el: Element) -> permissionCheckStatusType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> permissionCheckStatusType:
+    return _from_query_text(el.text or "")

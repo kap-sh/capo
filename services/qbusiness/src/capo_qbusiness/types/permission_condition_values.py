@@ -11,5 +11,5 @@ PermissionConditionValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionConditionValues) -> list:
+def _serialize_json(value: PermissionConditionValues) -> list:
     return list(value)

@@ -12,9 +12,9 @@ Av1FramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1FramerateConversionAlgorithm) -> str:
+def _serialize_json(value: Av1FramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1FramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> Av1FramerateConversionAlgorithm:
     return cast(Av1FramerateConversionAlgorithm, data)

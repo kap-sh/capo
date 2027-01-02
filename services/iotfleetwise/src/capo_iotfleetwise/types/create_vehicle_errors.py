@@ -11,7 +11,7 @@ createVehicleErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> createVehicleErrors:
+def _deserialize_aws_json_1_0(data: list) -> createVehicleErrors:
     import capo_iotfleetwise.types.create_vehicle_error
 
     out: createVehicleErrors = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> createVehicleErrors:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.create_vehicle_error.deserialize_aws_json_1_0(item)
+            capo_iotfleetwise.types.create_vehicle_error._deserialize_aws_json_1_0(item)
         )
     return out

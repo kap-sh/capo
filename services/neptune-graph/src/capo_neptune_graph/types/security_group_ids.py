@@ -11,5 +11,5 @@ SecurityGroupIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupIds) -> list:
+def _serialize_json(value: SecurityGroupIds) -> list:
     return list(value)

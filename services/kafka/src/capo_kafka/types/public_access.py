@@ -14,14 +14,14 @@ class PublicAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicAccess) -> dict:
+def _serialize_json(value: PublicAccess) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> PublicAccess:
+def _deserialize_json(data: dict) -> PublicAccess:
     out: PublicAccess = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

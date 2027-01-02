@@ -34,18 +34,18 @@ class KnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.knowledge_base_type
 
-    out["type"] = capo_bedrock_agent.types.knowledge_base_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.knowledge_base_type._serialize_json(
         value["type"]
     )
     if "vector_knowledge_base_configuration" in value:
         import capo_bedrock_agent.types.vector_knowledge_base_configuration
 
         out["vectorKnowledgeBaseConfiguration"] = (
-            capo_bedrock_agent.types.vector_knowledge_base_configuration.serialize_json(
+            capo_bedrock_agent.types.vector_knowledge_base_configuration._serialize_json(
                 value["vector_knowledge_base_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: KnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.managed_knowledge_base_configuration
 
         out["managedKnowledgeBaseConfiguration"] = (
-            capo_bedrock_agent.types.managed_knowledge_base_configuration.serialize_json(
+            capo_bedrock_agent.types.managed_knowledge_base_configuration._serialize_json(
                 value["managed_knowledge_base_configuration"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: KnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.kendra_knowledge_base_configuration
 
         out["kendraKnowledgeBaseConfiguration"] = (
-            capo_bedrock_agent.types.kendra_knowledge_base_configuration.serialize_json(
+            capo_bedrock_agent.types.kendra_knowledge_base_configuration._serialize_json(
                 value["kendra_knowledge_base_configuration"]
             )
         )
@@ -69,19 +69,19 @@ def serialize_json(value: KnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.sql_knowledge_base_configuration
 
         out["sqlKnowledgeBaseConfiguration"] = (
-            capo_bedrock_agent.types.sql_knowledge_base_configuration.serialize_json(
+            capo_bedrock_agent.types.sql_knowledge_base_configuration._serialize_json(
                 value["sql_knowledge_base_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
+def _deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
     out: KnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.knowledge_base_type
 
-        out["type"] = capo_bedrock_agent.types.knowledge_base_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.knowledge_base_type._deserialize_json(
             data["type"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.vector_knowledge_base_configuration
 
         out["vector_knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.vector_knowledge_base_configuration.deserialize_json(
+            capo_bedrock_agent.types.vector_knowledge_base_configuration._deserialize_json(
                 data["vectorKnowledgeBaseConfiguration"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.managed_knowledge_base_configuration
 
         out["managed_knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.managed_knowledge_base_configuration.deserialize_json(
+            capo_bedrock_agent.types.managed_knowledge_base_configuration._deserialize_json(
                 data["managedKnowledgeBaseConfiguration"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.kendra_knowledge_base_configuration
 
         out["kendra_knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.kendra_knowledge_base_configuration.deserialize_json(
+            capo_bedrock_agent.types.kendra_knowledge_base_configuration._deserialize_json(
                 data["kendraKnowledgeBaseConfiguration"]
             )
         )
@@ -118,20 +118,20 @@ def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.sql_knowledge_base_configuration
 
         out["sql_knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.sql_knowledge_base_configuration.deserialize_json(
+            capo_bedrock_agent.types.sql_knowledge_base_configuration._deserialize_json(
                 data["sqlKnowledgeBaseConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_knowledge_base_configuration" in value:
         import capo_bedrock_agent.types.sql_knowledge_base_configuration
 
         out["sql_knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.sql_knowledge_base_configuration.redact_sensitive(
+            capo_bedrock_agent.types.sql_knowledge_base_configuration._redact_sensitive(
                 value["sql_knowledge_base_configuration"]
             )
         )

@@ -27,14 +27,14 @@ class SAMLOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SAMLOptionsOutput:
+def _deserialize_json(data: dict) -> SAMLOptionsOutput:
     out: SAMLOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
     if data.get("Idp") is not None:
         import capo_opensearch.types.saml_idp
 
-        out["idp"] = capo_opensearch.types.saml_idp.deserialize_json(data["Idp"])
+        out["idp"] = capo_opensearch.types.saml_idp._deserialize_json(data["Idp"])
     if data.get("SubjectKey") is not None:
         out["subject_key"] = data["SubjectKey"]
     if data.get("RolesKey") is not None:

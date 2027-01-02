@@ -27,6 +27,6 @@ class GetComponentVersionArtifactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentVersionArtifactRequest) -> dict:
+def _serialize_json(value: GetComponentVersionArtifactRequest) -> dict:
     out: dict = {}
     return out

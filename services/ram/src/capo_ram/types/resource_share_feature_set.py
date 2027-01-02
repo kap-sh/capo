@@ -10,5 +10,5 @@ ResourceShareFeatureSet: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceShareFeatureSet:
+def _deserialize_json(data: str) -> ResourceShareFeatureSet:
     return cast(ResourceShareFeatureSet, data)

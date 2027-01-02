@@ -21,7 +21,7 @@ class InstanceSnapshotInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceSnapshotInfo:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceSnapshotInfo:
     out: InstanceSnapshotInfo = {}  # type: ignore[typeddict-item]
     if data.get("fromBundleId") is not None:
         out["from_bundle_id"] = data["fromBundleId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceSnapshotInfo:
         import capo_lightsail.types.disk_info_list
 
         out["from_disk_info"] = (
-            capo_lightsail.types.disk_info_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.disk_info_list._deserialize_aws_json_1_1(
                 data["fromDiskInfo"]
             )
         )

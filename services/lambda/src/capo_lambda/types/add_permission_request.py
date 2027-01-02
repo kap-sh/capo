@@ -55,7 +55,7 @@ class AddPermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddPermissionRequest) -> dict:
+def _serialize_json(value: AddPermissionRequest) -> dict:
     out: dict = {}
     out["StatementId"] = value["statement_id"]
     out["Action"] = value["action"]
@@ -66,7 +66,7 @@ def serialize_json(value: AddPermissionRequest) -> dict:
         import capo_lambda.types.function_url_auth_type
 
         out["FunctionUrlAuthType"] = (
-            capo_lambda.types.function_url_auth_type.serialize_json(
+            capo_lambda.types.function_url_auth_type._serialize_json(
                 value["function_url_auth_type"]
             )
         )

@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_lambda_core.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_lambda_core.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_lambda_core.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_lambda_core.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_lambda_core.errors.service_exception.ServiceException.from_json(
+            raise capo_lambda_core.errors.service_exception.ServiceException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_lambda_core.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_lambda_core.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_lambda_core.types.update_runtime_alias_response.UpdateRuntimeAliasResponse:
-    out: capo_lambda_core.types.update_runtime_alias_response.UpdateRuntimeAliasResponse = capo_lambda_core.types.update_runtime_alias_response.deserialize_json(
+    out: capo_lambda_core.types.update_runtime_alias_response.UpdateRuntimeAliasResponse = capo_lambda_core.types.update_runtime_alias_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda_core.types.update_runtime_alias_response.UpdateRuntimeAliasResponse:
-    out: capo_lambda_core.types.update_runtime_alias_response.UpdateRuntimeAliasResponse = capo_lambda_core.types.update_runtime_alias_response.deserialize_json(
+    out: capo_lambda_core.types.update_runtime_alias_response.UpdateRuntimeAliasResponse = capo_lambda_core.types.update_runtime_alias_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_lambda_core.types.update_runtime_alias_request.serialize_json(input_),
+        capo_lambda_core.types.update_runtime_alias_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -29,7 +29,7 @@ class RelationalDatabaseParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseParameter) -> dict:
+def _serialize_aws_json_1_1(value: RelationalDatabaseParameter) -> dict:
     out: dict = {}
     if "allowed_values" in value:
         out["allowedValues"] = value["allowed_values"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: RelationalDatabaseParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseParameter:
+def _deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseParameter:
     out: RelationalDatabaseParameter = {}  # type: ignore[typeddict-item]
     if data.get("allowedValues") is not None:
         out["allowed_values"] = data["allowedValues"]

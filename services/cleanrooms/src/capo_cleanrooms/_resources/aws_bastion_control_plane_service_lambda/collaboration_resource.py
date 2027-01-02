@@ -203,7 +203,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCollaboration")
         )
         input_: capo_cleanrooms.types.create_collaboration_input.CreateCollaborationInput = {
@@ -277,7 +277,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaboration")
         )
         input_: capo_cleanrooms.types.get_collaboration_input.GetCollaborationInput = {
@@ -337,7 +337,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCollaboration")
         )
         input_: capo_cleanrooms.types.update_collaboration_input.UpdateCollaborationInput = {
@@ -391,7 +391,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCollaboration")
         )
         input_: capo_cleanrooms.types.delete_collaboration_input.DeleteCollaborationInput = {
@@ -447,7 +447,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborations")
         )
         input_: capo_cleanrooms.types.list_collaborations_input.ListCollaborationsInput = {}
@@ -507,11 +507,11 @@ class CollaborationResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.batch_get_collaboration_analysis_template_output
 
-            return capo_cleanrooms.types.batch_get_collaboration_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.batch_get_collaboration_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetCollaborationAnalysisTemplate", redact_output=_redact_output
@@ -566,7 +566,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetSchema")
         )
         input_: capo_cleanrooms.types.batch_get_schema_input.BatchGetSchemaInput = {
@@ -618,7 +618,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetSchemaAnalysisRule")
         )
         input_: capo_cleanrooms.types.batch_get_schema_analysis_rule_input.BatchGetSchemaAnalysisRuleInput = {
@@ -672,7 +672,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.create_collaboration_change_request_input.CreateCollaborationChangeRequestInput = {
@@ -725,7 +725,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMember")
         )
         input_: capo_cleanrooms.types.delete_member_input.DeleteMemberInput = {
@@ -782,11 +782,11 @@ class CollaborationResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_collaboration_analysis_template_output
 
-            return capo_cleanrooms.types.get_collaboration_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.get_collaboration_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCollaborationAnalysisTemplate", redact_output=_redact_output
@@ -841,7 +841,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.get_collaboration_change_request_input.GetCollaborationChangeRequestInput = {
@@ -893,7 +893,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCollaborationConfiguredAudienceModelAssociation"),
         )
@@ -946,7 +946,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.get_collaboration_id_namespace_association_input.GetCollaborationIdNamespaceAssociationInput = {
@@ -998,7 +998,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationPrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.get_collaboration_privacy_budget_template_input.GetCollaborationPrivacyBudgetTemplateInput = {
@@ -1050,7 +1050,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSchema")
         )
         input_: capo_cleanrooms.types.get_schema_input.GetSchemaInput = {
@@ -1104,7 +1104,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSchemaAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_schema_analysis_rule_input.GetSchemaAnalysisRuleInput = {
@@ -1161,7 +1161,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborationAnalysisTemplates")
         )
         input_: capo_cleanrooms.types.list_collaboration_analysis_templates_input.ListCollaborationAnalysisTemplatesInput = {
@@ -1224,7 +1224,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborationChangeRequests")
         )
         input_: capo_cleanrooms.types.list_collaboration_change_requests_input.ListCollaborationChangeRequestsInput = {
@@ -1285,7 +1285,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationConfiguredAudienceModelAssociations"),
         )
@@ -1345,7 +1345,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationIdNamespaceAssociations"),
         )
@@ -1411,7 +1411,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborationPrivacyBudgets")
         )
         input_: capo_cleanrooms.types.list_collaboration_privacy_budgets_input.ListCollaborationPrivacyBudgetsInput = {
@@ -1473,7 +1473,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationPrivacyBudgetTemplates"),
         )
@@ -1533,7 +1533,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_cleanrooms.types.list_members_input.ListMembersInput = {
@@ -1594,7 +1594,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_cleanrooms.types.list_schemas_input.ListSchemasInput = {
@@ -1654,7 +1654,7 @@ class CollaborationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.update_collaboration_change_request_input.UpdateCollaborationChangeRequestInput = {
@@ -1755,7 +1755,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCollaboration")
         )
         input_: capo_cleanrooms.types.create_collaboration_input.CreateCollaborationInput = {
@@ -1830,7 +1830,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaboration")
         )
         input_: capo_cleanrooms.types.get_collaboration_input.GetCollaborationInput = {
@@ -1891,7 +1891,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCollaboration")
         )
         input_: capo_cleanrooms.types.update_collaboration_input.UpdateCollaborationInput = {
@@ -1946,7 +1946,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCollaboration")
         )
         input_: capo_cleanrooms.types.delete_collaboration_input.DeleteCollaborationInput = {
@@ -2003,7 +2003,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborations")
         )
         input_: capo_cleanrooms.types.list_collaborations_input.ListCollaborationsInput = {}
@@ -2064,11 +2064,11 @@ class AsyncCollaborationResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.batch_get_collaboration_analysis_template_output
 
-            return capo_cleanrooms.types.batch_get_collaboration_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.batch_get_collaboration_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetCollaborationAnalysisTemplate", redact_output=_redact_output
@@ -2124,7 +2124,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetSchema")
         )
         input_: capo_cleanrooms.types.batch_get_schema_input.BatchGetSchemaInput = {
@@ -2177,7 +2177,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetSchemaAnalysisRule")
         )
         input_: capo_cleanrooms.types.batch_get_schema_analysis_rule_input.BatchGetSchemaAnalysisRuleInput = {
@@ -2232,7 +2232,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.create_collaboration_change_request_input.CreateCollaborationChangeRequestInput = {
@@ -2286,7 +2286,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMember")
         )
         input_: capo_cleanrooms.types.delete_member_input.DeleteMemberInput = {
@@ -2344,11 +2344,11 @@ class AsyncCollaborationResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_collaboration_analysis_template_output
 
-            return capo_cleanrooms.types.get_collaboration_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.get_collaboration_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCollaborationAnalysisTemplate", redact_output=_redact_output
@@ -2404,7 +2404,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.get_collaboration_change_request_input.GetCollaborationChangeRequestInput = {
@@ -2457,7 +2457,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCollaborationConfiguredAudienceModelAssociation"),
         )
@@ -2511,7 +2511,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.get_collaboration_id_namespace_association_input.GetCollaborationIdNamespaceAssociationInput = {
@@ -2564,7 +2564,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationPrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.get_collaboration_privacy_budget_template_input.GetCollaborationPrivacyBudgetTemplateInput = {
@@ -2617,7 +2617,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSchema")
         )
         input_: capo_cleanrooms.types.get_schema_input.GetSchemaInput = {
@@ -2672,7 +2672,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSchemaAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_schema_analysis_rule_input.GetSchemaAnalysisRuleInput = {
@@ -2730,7 +2730,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborationAnalysisTemplates")
         )
         input_: capo_cleanrooms.types.list_collaboration_analysis_templates_input.ListCollaborationAnalysisTemplatesInput = {
@@ -2794,7 +2794,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborationChangeRequests")
         )
         input_: capo_cleanrooms.types.list_collaboration_change_requests_input.ListCollaborationChangeRequestsInput = {
@@ -2856,7 +2856,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationConfiguredAudienceModelAssociations"),
         )
@@ -2917,7 +2917,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationIdNamespaceAssociations"),
         )
@@ -2984,7 +2984,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollaborationPrivacyBudgets")
         )
         input_: capo_cleanrooms.types.list_collaboration_privacy_budgets_input.ListCollaborationPrivacyBudgetsInput = {
@@ -3047,7 +3047,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationPrivacyBudgetTemplates"),
         )
@@ -3108,7 +3108,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_cleanrooms.types.list_members_input.ListMembersInput = {
@@ -3170,7 +3170,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_cleanrooms.types.list_schemas_input.ListSchemasInput = {
@@ -3231,7 +3231,7 @@ class AsyncCollaborationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.update_collaboration_change_request_input.UpdateCollaborationChangeRequestInput = {

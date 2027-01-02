@@ -20,11 +20,11 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceInput) -> dict:
     out: dict = {}
     import capo_kinesis.types.tag_map
 
-    out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
+    out["Tags"] = capo_kinesis.types.tag_map._serialize_aws_json_1_1(value["tags"])
     out["ResourceARN"] = value["resource_arn"]
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]

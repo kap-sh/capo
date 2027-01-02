@@ -11,21 +11,23 @@ ServiceJobEvaluateOnExitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobEvaluateOnExitList) -> list:
+def _serialize_json(value: ServiceJobEvaluateOnExitList) -> list:
     import capo_batch.types.service_job_evaluate_on_exit
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.service_job_evaluate_on_exit.serialize_json(item))
+        out.append(capo_batch.types.service_job_evaluate_on_exit._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ServiceJobEvaluateOnExitList:
+def _deserialize_json(data: list) -> ServiceJobEvaluateOnExitList:
     import capo_batch.types.service_job_evaluate_on_exit
 
     out: ServiceJobEvaluateOnExitList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.service_job_evaluate_on_exit.deserialize_json(item))
+        out.append(
+            capo_batch.types.service_job_evaluate_on_exit._deserialize_json(item)
+        )
     return out

@@ -33,14 +33,14 @@ class DescribeCapacityReservationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeCapacityReservationOutput:
+def _deserialize_query(el: Element) -> DescribeCapacityReservationOutput:
     out: DescribeCapacityReservationOutput = {}  # type: ignore[typeddict-item]
     child_last_modified_time = el.find("LastModifiedTime")
     if child_last_modified_time is not None:
         import capo_elastic_load_balancing_v2.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_elastic_load_balancing_v2.types.last_modified_time.deserialize_query(
+            capo_elastic_load_balancing_v2.types.last_modified_time._deserialize_query(
                 child_last_modified_time
             )
         )
@@ -54,7 +54,7 @@ def deserialize_query(el: Element) -> DescribeCapacityReservationOutput:
         import capo_elastic_load_balancing_v2.types.minimum_load_balancer_capacity
 
         out["minimum_load_balancer_capacity"] = (
-            capo_elastic_load_balancing_v2.types.minimum_load_balancer_capacity.deserialize_query(
+            capo_elastic_load_balancing_v2.types.minimum_load_balancer_capacity._deserialize_query(
                 child_minimum_load_balancer_capacity
             )
         )
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> DescribeCapacityReservationOutput:
         import capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_states
 
         out["capacity_reservation_state"] = (
-            capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_states.deserialize_query(
+            capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_states._deserialize_query(
                 child_capacity_reservation_state
             )
         )

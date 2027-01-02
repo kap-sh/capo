@@ -21,14 +21,14 @@ class ListPlatformBranchesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPlatformBranchesResult:
+def _deserialize_query(el: Element) -> ListPlatformBranchesResult:
     out: ListPlatformBranchesResult = {}  # type: ignore[typeddict-item]
     child_platform_branch_summary_list = el.find("PlatformBranchSummaryList")
     if child_platform_branch_summary_list is not None:
         import capo_elastic_beanstalk.types.platform_branch_summary_list
 
         out["platform_branch_summary_list"] = (
-            capo_elastic_beanstalk.types.platform_branch_summary_list.deserialize_query(
+            capo_elastic_beanstalk.types.platform_branch_summary_list._deserialize_query(
                 child_platform_branch_summary_list
             )
         )

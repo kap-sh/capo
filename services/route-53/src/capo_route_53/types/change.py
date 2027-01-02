@@ -20,25 +20,25 @@ class Change(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Change, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Change, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.change_action
 
-    capo_route_53.types.change_action.serialize_xml(value["action"], el, "Action")
+    capo_route_53.types.change_action._serialize_xml(value["action"], el, "Action")
     import capo_route_53.types.resource_record_set
 
-    capo_route_53.types.resource_record_set.serialize_xml(
+    capo_route_53.types.resource_record_set._serialize_xml(
         value["resource_record_set"], el, "ResourceRecordSet"
     )
 
 
-def deserialize_xml(el: Element) -> Change:
+def _deserialize_xml(el: Element) -> Change:
     out: Change = {}  # type: ignore[typeddict-item]
     child_action = el.find("Action")
     if child_action is not None:
         import capo_route_53.types.change_action
 
-        out["action"] = capo_route_53.types.change_action.deserialize_xml(child_action)
+        out["action"] = capo_route_53.types.change_action._deserialize_xml(child_action)
     else:
         import typing
 
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> Change:
         import capo_route_53.types.resource_record_set
 
         out["resource_record_set"] = (
-            capo_route_53.types.resource_record_set.deserialize_xml(
+            capo_route_53.types.resource_record_set._deserialize_xml(
                 child_resource_record_set
             )
         )

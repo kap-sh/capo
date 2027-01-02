@@ -23,13 +23,13 @@ class Smpte2110ReceiverGroupSdpSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Smpte2110ReceiverGroupSdpSettings) -> dict:
+def _serialize_json(value: Smpte2110ReceiverGroupSdpSettings) -> dict:
     out: dict = {}
     if "ancillary_sdps" in value:
         import capo_medialive.types.__list_of_input_sdp_location
 
         out["ancillarySdps"] = (
-            capo_medialive.types.__list_of_input_sdp_location.serialize_json(
+            capo_medialive.types.__list_of_input_sdp_location._serialize_json(
                 value["ancillary_sdps"]
             )
         )
@@ -37,26 +37,26 @@ def serialize_json(value: Smpte2110ReceiverGroupSdpSettings) -> dict:
         import capo_medialive.types.__list_of_input_sdp_location
 
         out["audioSdps"] = (
-            capo_medialive.types.__list_of_input_sdp_location.serialize_json(
+            capo_medialive.types.__list_of_input_sdp_location._serialize_json(
                 value["audio_sdps"]
             )
         )
     if "video_sdp" in value:
         import capo_medialive.types.input_sdp_location
 
-        out["videoSdp"] = capo_medialive.types.input_sdp_location.serialize_json(
+        out["videoSdp"] = capo_medialive.types.input_sdp_location._serialize_json(
             value["video_sdp"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Smpte2110ReceiverGroupSdpSettings:
+def _deserialize_json(data: dict) -> Smpte2110ReceiverGroupSdpSettings:
     out: Smpte2110ReceiverGroupSdpSettings = {}  # type: ignore[typeddict-item]
     if data.get("ancillarySdps") is not None:
         import capo_medialive.types.__list_of_input_sdp_location
 
         out["ancillary_sdps"] = (
-            capo_medialive.types.__list_of_input_sdp_location.deserialize_json(
+            capo_medialive.types.__list_of_input_sdp_location._deserialize_json(
                 data["ancillarySdps"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> Smpte2110ReceiverGroupSdpSettings:
         import capo_medialive.types.__list_of_input_sdp_location
 
         out["audio_sdps"] = (
-            capo_medialive.types.__list_of_input_sdp_location.deserialize_json(
+            capo_medialive.types.__list_of_input_sdp_location._deserialize_json(
                 data["audioSdps"]
             )
         )
     if data.get("videoSdp") is not None:
         import capo_medialive.types.input_sdp_location
 
-        out["video_sdp"] = capo_medialive.types.input_sdp_location.deserialize_json(
+        out["video_sdp"] = capo_medialive.types.input_sdp_location._deserialize_json(
             data["videoSdp"]
         )
     return out

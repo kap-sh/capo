@@ -20,7 +20,7 @@ class IpAddressRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddressRequest) -> dict:
+def _serialize_aws_json_1_1(value: IpAddressRequest) -> dict:
     out: dict = {}
     out["SubnetId"] = value["subnet_id"]
     if "ip" in value:

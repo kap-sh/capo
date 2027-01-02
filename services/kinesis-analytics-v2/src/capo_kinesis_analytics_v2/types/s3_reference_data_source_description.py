@@ -20,7 +20,7 @@ class S3ReferenceDataSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3ReferenceDataSourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> S3ReferenceDataSourceDescription:
     out: S3ReferenceDataSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:
         out["bucket_arn"] = data["BucketARN"]

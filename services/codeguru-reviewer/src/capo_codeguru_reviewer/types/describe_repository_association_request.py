@@ -14,6 +14,6 @@ class DescribeRepositoryAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRepositoryAssociationRequest) -> dict:
+def _serialize_json(value: DescribeRepositoryAssociationRequest) -> dict:
     out: dict = {}
     return out

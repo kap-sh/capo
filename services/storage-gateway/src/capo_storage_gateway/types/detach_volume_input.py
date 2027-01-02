@@ -17,7 +17,7 @@ class DetachVolumeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetachVolumeInput) -> dict:
+def _serialize_aws_json_1_1(value: DetachVolumeInput) -> dict:
     out: dict = {}
     out["VolumeARN"] = value["volume_arn"]
     if "force_detach" in value:

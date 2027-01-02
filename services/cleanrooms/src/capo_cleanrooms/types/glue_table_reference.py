@@ -20,12 +20,12 @@ class GlueTableReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueTableReference) -> dict:
+def _serialize_json(value: GlueTableReference) -> dict:
     out: dict = {}
     if "region" in value:
         import capo_cleanrooms.types.commercial_region
 
-        out["region"] = capo_cleanrooms.types.commercial_region.serialize_json(
+        out["region"] = capo_cleanrooms.types.commercial_region._serialize_json(
             value["region"]
         )
     out["tableName"] = value["table_name"]
@@ -33,12 +33,12 @@ def serialize_json(value: GlueTableReference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GlueTableReference:
+def _deserialize_json(data: dict) -> GlueTableReference:
     out: GlueTableReference = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         import capo_cleanrooms.types.commercial_region
 
-        out["region"] = capo_cleanrooms.types.commercial_region.deserialize_json(
+        out["region"] = capo_cleanrooms.types.commercial_region._deserialize_json(
             data["region"]
         )
     if data.get("tableName") is not None:

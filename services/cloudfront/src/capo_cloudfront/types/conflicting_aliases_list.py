@@ -24,7 +24,7 @@ class ConflictingAliasesList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConflictingAliasesList:
+def _deserialize_xml(el: Element) -> ConflictingAliasesList:
     out: ConflictingAliasesList = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> ConflictingAliasesList:
     if child_items is not None:
         import capo_cloudfront.types.conflicting_aliases
 
-        out["items"] = capo_cloudfront.types.conflicting_aliases.deserialize_xml(
+        out["items"] = capo_cloudfront.types.conflicting_aliases._deserialize_xml(
             child_items
         )
     return out

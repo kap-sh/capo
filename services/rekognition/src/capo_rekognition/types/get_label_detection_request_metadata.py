@@ -21,13 +21,13 @@ class GetLabelDetectionRequestMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLabelDetectionRequestMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> GetLabelDetectionRequestMetadata:
     out: GetLabelDetectionRequestMetadata = {}  # type: ignore[typeddict-item]
     if data.get("SortBy") is not None:
         import capo_rekognition.types.label_detection_sort_by
 
         out["sort_by"] = (
-            capo_rekognition.types.label_detection_sort_by.deserialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_sort_by._deserialize_aws_json_1_1(
                 data["SortBy"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLabelDetectionRequestMetadata:
         import capo_rekognition.types.label_detection_aggregate_by
 
         out["aggregate_by"] = (
-            capo_rekognition.types.label_detection_aggregate_by.deserialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_aggregate_by._deserialize_aws_json_1_1(
                 data["AggregateBy"]
             )
         )

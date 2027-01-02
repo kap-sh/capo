@@ -14,5 +14,5 @@ IngestionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IngestionState:
+def _deserialize_json(data: str) -> IngestionState:
     return cast(IngestionState, data)

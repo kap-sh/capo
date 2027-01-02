@@ -27,7 +27,7 @@ class ListFraudsterRegistrationJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFraudsterRegistrationJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFraudsterRegistrationJobsRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     if "job_status" in value:

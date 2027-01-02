@@ -24,7 +24,7 @@ class AvailableNumberSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AvailableNumberSummary:
+def _deserialize_json(data: dict) -> AvailableNumberSummary:
     out: AvailableNumberSummary = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:
         out["phone_number"] = data["PhoneNumber"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AvailableNumberSummary:
         import capo_connect.types.phone_number_country_code
 
         out["phone_number_country_code"] = (
-            capo_connect.types.phone_number_country_code.deserialize_json(
+            capo_connect.types.phone_number_country_code._deserialize_json(
                 data["PhoneNumberCountryCode"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AvailableNumberSummary:
         import capo_connect.types.phone_number_type
 
         out["phone_number_type"] = (
-            capo_connect.types.phone_number_type.deserialize_json(
+            capo_connect.types.phone_number_type._deserialize_json(
                 data["PhoneNumberType"]
             )
         )

@@ -38,7 +38,7 @@ class TransitGatewayMulticastDomain(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomain:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomain:
     out: TransitGatewayMulticastDomain = {}  # type: ignore[typeddict-item]
     child_transit_gateway_multicast_domain_id = el.find(
         "transitGatewayMulticastDomainId"
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomain:
         import capo_ec2.types.transit_gateway_multicast_domain_options
 
         out["options"] = (
-            capo_ec2.types.transit_gateway_multicast_domain_options.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain_options._deserialize_ec2_query(
                 child_options
             )
         )
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomain:
         import capo_ec2.types.transit_gateway_multicast_domain_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_multicast_domain_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -82,12 +82,12 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomain:
     if child_creation_time is not None:
         import capo_ec2.types.date_time
 
-        out["creation_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["creation_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_creation_time
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

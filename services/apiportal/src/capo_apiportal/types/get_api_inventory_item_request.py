@@ -24,6 +24,6 @@ class GetApiInventoryItemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApiInventoryItemRequest) -> dict:
+def _serialize_json(value: GetApiInventoryItemRequest) -> dict:
     out: dict = {}
     return out

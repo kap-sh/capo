@@ -6,9 +6,9 @@ LayoutOption: TypeAlias = Literal["GridView",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutOption) -> str:
+def _serialize_json(value: LayoutOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LayoutOption:
+def _deserialize_json(data: str) -> LayoutOption:
     return cast(LayoutOption, data)

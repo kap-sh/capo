@@ -16,6 +16,6 @@ class GetVaultNotificationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVaultNotificationsInput) -> dict:
+def _serialize_json(value: GetVaultNotificationsInput) -> dict:
     out: dict = {}
     return out

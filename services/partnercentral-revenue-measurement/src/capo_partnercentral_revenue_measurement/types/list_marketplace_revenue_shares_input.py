@@ -52,12 +52,12 @@ class ListMarketplaceRevenueSharesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
+def _serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -65,7 +65,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list
 
         out["Identifiers"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list._serialize_cbor(
                 value["identifiers"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.marketplace_product_id_list
 
         out["ProductIds"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_product_id_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_product_id_list._serialize_cbor(
                 value["product_ids"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.product_code_list
 
         out["ProductCodes"] = (
-            capo_partnercentral_revenue_measurement.types.product_code_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.product_code_list._serialize_cbor(
                 value["product_codes"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by
 
         out["SortBy"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by._serialize_cbor(
                 value["sort_by"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.sort_order
 
         out["SortOrder"] = (
-            capo_partnercentral_revenue_measurement.types.sort_order.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.sort_order._serialize_cbor(
                 value["sort_order"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["CreatedAfter"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._serialize_cbor(
                 value["created_after"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["CreatedBefore"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._serialize_cbor(
                 value["created_before"]
             )
         )

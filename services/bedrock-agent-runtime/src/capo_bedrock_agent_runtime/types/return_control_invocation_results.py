@@ -11,20 +11,20 @@ ReturnControlInvocationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReturnControlInvocationResults) -> list:
+def _serialize_json(value: ReturnControlInvocationResults) -> list:
     import capo_bedrock_agent_runtime.types.invocation_result_member
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.invocation_result_member.serialize_json(
+            capo_bedrock_agent_runtime.types.invocation_result_member._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ReturnControlInvocationResults:
+def _deserialize_json(data: list) -> ReturnControlInvocationResults:
     import capo_bedrock_agent_runtime.types.invocation_result_member
 
     out: ReturnControlInvocationResults = []
@@ -32,17 +32,19 @@ def deserialize_json(data: list) -> ReturnControlInvocationResults:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.invocation_result_member.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_result_member._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ReturnControlInvocationResults) -> list[Any]:
+def _redact_sensitive(value: ReturnControlInvocationResults) -> list[Any]:
     import capo_bedrock_agent_runtime.types.invocation_result_member
 
     return [
-        capo_bedrock_agent_runtime.types.invocation_result_member.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.invocation_result_member._redact_sensitive(
+            item
+        )
         for item in value
     ]

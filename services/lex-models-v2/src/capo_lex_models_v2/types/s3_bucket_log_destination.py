@@ -20,7 +20,7 @@ class S3BucketLogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketLogDestination) -> dict:
+def _serialize_json(value: S3BucketLogDestination) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: S3BucketLogDestination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketLogDestination:
+def _deserialize_json(data: dict) -> S3BucketLogDestination:
     out: S3BucketLogDestination = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]

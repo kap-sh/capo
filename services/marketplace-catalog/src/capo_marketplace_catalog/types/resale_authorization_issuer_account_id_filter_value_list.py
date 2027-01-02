@@ -11,5 +11,5 @@ ResaleAuthorizationIssuerAccountIdFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResaleAuthorizationIssuerAccountIdFilterValueList) -> list:
+def _serialize_json(value: ResaleAuthorizationIssuerAccountIdFilterValueList) -> list:
     return list(value)

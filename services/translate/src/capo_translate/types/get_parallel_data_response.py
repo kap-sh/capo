@@ -29,13 +29,13 @@ class GetParallelDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
     out: GetParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataProperties") is not None:
         import capo_translate.types.parallel_data_properties
 
         out["parallel_data_properties"] = (
-            capo_translate.types.parallel_data_properties.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_properties._deserialize_aws_json_1_1(
                 data["ParallelDataProperties"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
         import capo_translate.types.parallel_data_data_location
 
         out["data_location"] = (
-            capo_translate.types.parallel_data_data_location.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_data_location._deserialize_aws_json_1_1(
                 data["DataLocation"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
         import capo_translate.types.parallel_data_data_location
 
         out["auxiliary_data_location"] = (
-            capo_translate.types.parallel_data_data_location.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_data_location._deserialize_aws_json_1_1(
                 data["AuxiliaryDataLocation"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
         import capo_translate.types.parallel_data_data_location
 
         out["latest_update_attempt_auxiliary_data_location"] = (
-            capo_translate.types.parallel_data_data_location.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_data_location._deserialize_aws_json_1_1(
                 data["LatestUpdateAttemptAuxiliaryDataLocation"]
             )
         )
@@ -67,13 +67,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetParallelDataResponse:
+def _deserialize_cbor(data: dict) -> GetParallelDataResponse:
     out: GetParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataProperties") is not None:
         import capo_translate.types.parallel_data_properties
 
         out["parallel_data_properties"] = (
-            capo_translate.types.parallel_data_properties.deserialize_cbor(
+            capo_translate.types.parallel_data_properties._deserialize_cbor(
                 data["ParallelDataProperties"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> GetParallelDataResponse:
         import capo_translate.types.parallel_data_data_location
 
         out["data_location"] = (
-            capo_translate.types.parallel_data_data_location.deserialize_cbor(
+            capo_translate.types.parallel_data_data_location._deserialize_cbor(
                 data["DataLocation"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> GetParallelDataResponse:
         import capo_translate.types.parallel_data_data_location
 
         out["auxiliary_data_location"] = (
-            capo_translate.types.parallel_data_data_location.deserialize_cbor(
+            capo_translate.types.parallel_data_data_location._deserialize_cbor(
                 data["AuxiliaryDataLocation"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> GetParallelDataResponse:
         import capo_translate.types.parallel_data_data_location
 
         out["latest_update_attempt_auxiliary_data_location"] = (
-            capo_translate.types.parallel_data_data_location.deserialize_cbor(
+            capo_translate.types.parallel_data_data_location._deserialize_cbor(
                 data["LatestUpdateAttemptAuxiliaryDataLocation"]
             )
         )

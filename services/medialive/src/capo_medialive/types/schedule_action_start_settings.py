@@ -26,13 +26,13 @@ class ScheduleActionStartSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionStartSettings) -> dict:
+def _serialize_json(value: ScheduleActionStartSettings) -> dict:
     out: dict = {}
     if "fixed_mode_schedule_action_start_settings" in value:
         import capo_medialive.types.fixed_mode_schedule_action_start_settings
 
         out["fixedModeScheduleActionStartSettings"] = (
-            capo_medialive.types.fixed_mode_schedule_action_start_settings.serialize_json(
+            capo_medialive.types.fixed_mode_schedule_action_start_settings._serialize_json(
                 value["fixed_mode_schedule_action_start_settings"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ScheduleActionStartSettings) -> dict:
         import capo_medialive.types.follow_mode_schedule_action_start_settings
 
         out["followModeScheduleActionStartSettings"] = (
-            capo_medialive.types.follow_mode_schedule_action_start_settings.serialize_json(
+            capo_medialive.types.follow_mode_schedule_action_start_settings._serialize_json(
                 value["follow_mode_schedule_action_start_settings"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ScheduleActionStartSettings) -> dict:
         import capo_medialive.types.immediate_mode_schedule_action_start_settings
 
         out["immediateModeScheduleActionStartSettings"] = (
-            capo_medialive.types.immediate_mode_schedule_action_start_settings.serialize_json(
+            capo_medialive.types.immediate_mode_schedule_action_start_settings._serialize_json(
                 value["immediate_mode_schedule_action_start_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleActionStartSettings:
+def _deserialize_json(data: dict) -> ScheduleActionStartSettings:
     out: ScheduleActionStartSettings = {}  # type: ignore[typeddict-item]
     if data.get("fixedModeScheduleActionStartSettings") is not None:
         import capo_medialive.types.fixed_mode_schedule_action_start_settings
 
         out["fixed_mode_schedule_action_start_settings"] = (
-            capo_medialive.types.fixed_mode_schedule_action_start_settings.deserialize_json(
+            capo_medialive.types.fixed_mode_schedule_action_start_settings._deserialize_json(
                 data["fixedModeScheduleActionStartSettings"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ScheduleActionStartSettings:
         import capo_medialive.types.follow_mode_schedule_action_start_settings
 
         out["follow_mode_schedule_action_start_settings"] = (
-            capo_medialive.types.follow_mode_schedule_action_start_settings.deserialize_json(
+            capo_medialive.types.follow_mode_schedule_action_start_settings._deserialize_json(
                 data["followModeScheduleActionStartSettings"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ScheduleActionStartSettings:
         import capo_medialive.types.immediate_mode_schedule_action_start_settings
 
         out["immediate_mode_schedule_action_start_settings"] = (
-            capo_medialive.types.immediate_mode_schedule_action_start_settings.deserialize_json(
+            capo_medialive.types.immediate_mode_schedule_action_start_settings._deserialize_json(
                 data["immediateModeScheduleActionStartSettings"]
             )
         )

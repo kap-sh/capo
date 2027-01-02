@@ -9,21 +9,21 @@ __listOfVpcConfig: TypeAlias = list["capo_kafka.types.vpc_config.VpcConfig"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfVpcConfig) -> list:
+def _serialize_json(value: __listOfVpcConfig) -> list:
     import capo_kafka.types.vpc_config
 
     out: list = []
     for item in value:
-        out.append(capo_kafka.types.vpc_config.serialize_json(item))
+        out.append(capo_kafka.types.vpc_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfVpcConfig:
+def _deserialize_json(data: list) -> __listOfVpcConfig:
     import capo_kafka.types.vpc_config
 
     out: __listOfVpcConfig = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.vpc_config.deserialize_json(item))
+        out.append(capo_kafka.types.vpc_config._deserialize_json(item))
     return out

@@ -107,7 +107,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.create_configured_table_association_input.CreateConfiguredTableAssociationInput = {
@@ -165,7 +165,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.get_configured_table_association_input.GetConfiguredTableAssociationInput = {
@@ -224,7 +224,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.update_configured_table_association_input.UpdateConfiguredTableAssociationInput = {
@@ -281,7 +281,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.delete_configured_table_association_input.DeleteConfiguredTableAssociationInput = {
@@ -337,7 +337,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfiguredTableAssociations")
         )
         input_: capo_cleanrooms.types.list_configured_table_associations_input.ListConfiguredTableAssociationsInput = {
@@ -397,7 +397,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredTableAssociationAnalysisRule"),
         )
@@ -455,7 +455,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredTableAssociationAnalysisRule"),
         )
@@ -511,7 +511,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConfiguredTableAssociationAnalysisRule"),
         )
@@ -570,7 +570,7 @@ class ConfiguredTableAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConfiguredTableAssociationAnalysisRule"),
         )
@@ -643,7 +643,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.create_configured_table_association_input.CreateConfiguredTableAssociationInput = {
@@ -702,7 +702,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.get_configured_table_association_input.GetConfiguredTableAssociationInput = {
@@ -762,7 +762,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.update_configured_table_association_input.UpdateConfiguredTableAssociationInput = {
@@ -820,7 +820,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.delete_configured_table_association_input.DeleteConfiguredTableAssociationInput = {
@@ -877,7 +877,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfiguredTableAssociations")
         )
         input_: capo_cleanrooms.types.list_configured_table_associations_input.ListConfiguredTableAssociationsInput = {
@@ -938,7 +938,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredTableAssociationAnalysisRule"),
         )
@@ -997,7 +997,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredTableAssociationAnalysisRule"),
         )
@@ -1054,7 +1054,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConfiguredTableAssociationAnalysisRule"),
         )
@@ -1114,7 +1114,7 @@ class AsyncConfiguredTableAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConfiguredTableAssociationAnalysisRule"),
         )

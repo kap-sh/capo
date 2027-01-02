@@ -16,13 +16,13 @@ class AcceptSharedDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcceptSharedDirectoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> AcceptSharedDirectoryResult:
     out: AcceptSharedDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectory") is not None:
         import capo_directory_service.types.shared_directory
 
         out["shared_directory"] = (
-            capo_directory_service.types.shared_directory.deserialize_aws_json_1_1(
+            capo_directory_service.types.shared_directory._deserialize_aws_json_1_1(
                 data["SharedDirectory"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> AcceptSharedDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AcceptSharedDirectoryResult:
+def _deserialize_cbor(data: dict) -> AcceptSharedDirectoryResult:
     out: AcceptSharedDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectory") is not None:
         import capo_directory_service.types.shared_directory
 
         out["shared_directory"] = (
-            capo_directory_service.types.shared_directory.deserialize_cbor(
+            capo_directory_service.types.shared_directory._deserialize_cbor(
                 data["SharedDirectory"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AcceptSharedDirectoryResult) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptSharedDirectoryResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "shared_directory" in value:
         import capo_directory_service.types.shared_directory
 
         out["shared_directory"] = (
-            capo_directory_service.types.shared_directory.redact_sensitive(
+            capo_directory_service.types.shared_directory._redact_sensitive(
                 value["shared_directory"]
             )
         )

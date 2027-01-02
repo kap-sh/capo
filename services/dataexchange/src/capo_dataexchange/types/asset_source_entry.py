@@ -16,14 +16,14 @@ class AssetSourceEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetSourceEntry) -> dict:
+def _serialize_json(value: AssetSourceEntry) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     out["Key"] = value["key"]
     return out
 
 
-def deserialize_json(data: dict) -> AssetSourceEntry:
+def _deserialize_json(data: dict) -> AssetSourceEntry:
     out: AssetSourceEntry = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

@@ -11,7 +11,7 @@ AutomatedReasoningCheckTranslationOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningCheckTranslationOptionList:
+def _deserialize_json(data: list) -> AutomatedReasoningCheckTranslationOptionList:
     import capo_bedrock.types.automated_reasoning_check_translation_option
 
     out: AutomatedReasoningCheckTranslationOptionList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AutomatedReasoningCheckTranslationOptionList
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_check_translation_option.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_translation_option._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningCheckTranslationOptionList) -> list[Any]:
+def _redact_sensitive(value: AutomatedReasoningCheckTranslationOptionList) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_check_translation_option
 
     return [
-        capo_bedrock.types.automated_reasoning_check_translation_option.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_check_translation_option._redact_sensitive(
             item
         )
         for item in value

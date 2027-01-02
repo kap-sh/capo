@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_iot.errors.internal_exception.InternalException.from_json(
+            raise capo_iot.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -94,7 +94,7 @@ def build_request(
         params.append(
             (
                 "targetType",
-                capo_iot.types.log_target_type.serialize_json(input_["target_type"]),
+                capo_iot.types.log_target_type._serialize_json(input_["target_type"]),
             )
         )
     if "target_name" in input_:

@@ -26,6 +26,6 @@ class ListAIPromptVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAIPromptVersionsRequest) -> dict:
+def _serialize_json(value: ListAIPromptVersionsRequest) -> dict:
     out: dict = {}
     return out

@@ -9,9 +9,9 @@ ServiceJobRetryAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobRetryAction) -> str:
+def _serialize_json(value: ServiceJobRetryAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceJobRetryAction:
+def _deserialize_json(data: str) -> ServiceJobRetryAction:
     return cast(ServiceJobRetryAction, data)

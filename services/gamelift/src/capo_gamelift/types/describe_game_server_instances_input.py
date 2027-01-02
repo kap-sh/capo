@@ -29,7 +29,7 @@ class DescribeGameServerInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGameServerInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeGameServerInstancesInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DescribeGameServerInstancesInput) -> dict:
         import capo_gamelift.types.game_server_instance_ids
 
         out["InstanceIds"] = (
-            capo_gamelift.types.game_server_instance_ids.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_instance_ids._serialize_aws_json_1_1(
                 value["instance_ids"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: DescribeGameServerInstancesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeGameServerInstancesInput) -> dict:
+def _serialize_cbor(value: DescribeGameServerInstancesInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -57,7 +57,7 @@ def serialize_cbor(value: DescribeGameServerInstancesInput) -> dict:
         import capo_gamelift.types.game_server_instance_ids
 
         out["InstanceIds"] = (
-            capo_gamelift.types.game_server_instance_ids.serialize_cbor(
+            capo_gamelift.types.game_server_instance_ids._serialize_cbor(
                 value["instance_ids"]
             )
         )

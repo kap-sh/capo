@@ -341,7 +341,7 @@ class BedrockAgentRuntimeClient:
         self.session_resource = SessionResource(self)
         self.tagging_resource = TaggingResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -449,7 +449,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.agentic_retrieve_stream_request
 
-            return capo_bedrock_agent_runtime.types.agentic_retrieve_stream_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.agentic_retrieve_stream_request._redact_sensitive(
                 input_
             )
 
@@ -458,11 +458,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response
 
-            return capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.agentic_retrieve_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AgenticRetrieveStream",
@@ -545,11 +545,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.check_ingested_document_acl_request
 
-            return capo_bedrock_agent_runtime.types.check_ingested_document_acl_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.check_ingested_document_acl_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CheckIngestedDocumentAcl", redact_input=_redact_input),
         )
@@ -606,7 +606,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExecutionFlowSnapshot")
         )
         input_: capo_bedrock_agent_runtime.types.get_execution_flow_snapshot_request.GetExecutionFlowSnapshotRequest = {
@@ -661,7 +661,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowExecution")
         )
         input_: capo_bedrock_agent_runtime.types.get_flow_execution_request.GetFlowExecutionRequest = {
@@ -731,11 +731,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.list_flow_execution_events_response
 
-            return capo_bedrock_agent_runtime.types.list_flow_execution_events_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.list_flow_execution_events_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListFlowExecutionEvents", redact_output=_redact_output),
         )
@@ -838,7 +838,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlowExecutions")
         )
         input_: capo_bedrock_agent_runtime.types.list_flow_executions_request.ListFlowExecutionsRequest = {
@@ -946,11 +946,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.start_flow_execution_request
 
-            return capo_bedrock_agent_runtime.types.start_flow_execution_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.start_flow_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartFlowExecution", redact_input=_redact_input),
         )
@@ -1013,7 +1013,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopFlowExecution")
         )
         input_: capo_bedrock_agent_runtime.types.stop_flow_execution_request.StopFlowExecutionRequest = {
@@ -1090,7 +1090,7 @@ class BedrockAgentRuntimeClient:
             import capo_bedrock_agent_runtime.types.invoke_flow_request
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_flow_request.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_flow_request._redact_sensitive(
                     input_
                 )
             )
@@ -1101,12 +1101,12 @@ class BedrockAgentRuntimeClient:
             import capo_bedrock_agent_runtime.types.invoke_flow_response
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_flow_response.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_flow_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeFlow", redact_input=_redact_input, redact_output=_redact_output
@@ -1181,7 +1181,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.generate_query_request
 
-            return capo_bedrock_agent_runtime.types.generate_query_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.generate_query_request._redact_sensitive(
                 input_
             )
 
@@ -1190,11 +1190,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.generate_query_response
 
-            return capo_bedrock_agent_runtime.types.generate_query_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.generate_query_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateQuery",
@@ -1268,7 +1268,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.get_document_content_request
 
-            return capo_bedrock_agent_runtime.types.get_document_content_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.get_document_content_request._redact_sensitive(
                 input_
             )
 
@@ -1277,11 +1277,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.get_document_content_response
 
-            return capo_bedrock_agent_runtime.types.get_document_content_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.get_document_content_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDocumentContent",
@@ -1352,11 +1352,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.get_ingested_document_acl_response
 
-            return capo_bedrock_agent_runtime.types.get_ingested_document_acl_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.get_ingested_document_acl_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIngestedDocumentAcl", redact_output=_redact_output),
         )
@@ -1457,7 +1457,7 @@ class BedrockAgentRuntimeClient:
             import capo_bedrock_agent_runtime.types.invoke_agent_request
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_agent_request.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_agent_request._redact_sensitive(
                     input_
                 )
             )
@@ -1467,13 +1467,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.invoke_agent_response
 
-            return (
-                capo_bedrock_agent_runtime.types.invoke_agent_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_agent_runtime.types.invoke_agent_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeAgent", redact_input=_redact_input, redact_output=_redact_output
@@ -1632,7 +1630,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.invoke_inline_agent_request
 
-            return capo_bedrock_agent_runtime.types.invoke_inline_agent_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.invoke_inline_agent_request._redact_sensitive(
                 input_
             )
 
@@ -1641,11 +1639,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.invoke_inline_agent_response
 
-            return capo_bedrock_agent_runtime.types.invoke_inline_agent_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.invoke_inline_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeInlineAgent",
@@ -1755,7 +1753,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentMemory")
         )
         input_: capo_bedrock_agent_runtime.types.delete_agent_memory_request.DeleteAgentMemoryRequest = {
@@ -1827,7 +1825,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentMemory")
         )
         input_: capo_bedrock_agent_runtime.types.get_agent_memory_request.GetAgentMemoryRequest = {
@@ -1927,7 +1925,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.optimize_prompt_request
 
-            return capo_bedrock_agent_runtime.types.optimize_prompt_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.optimize_prompt_request._redact_sensitive(
                 input_
             )
 
@@ -1936,11 +1934,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.optimize_prompt_response
 
-            return capo_bedrock_agent_runtime.types.optimize_prompt_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.optimize_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "OptimizePrompt",
@@ -2014,7 +2012,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.rerank_request
 
-            return capo_bedrock_agent_runtime.types.rerank_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.rerank_request._redact_sensitive(
                 input_
             )
 
@@ -2023,11 +2021,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.rerank_response
 
-            return capo_bedrock_agent_runtime.types.rerank_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.rerank_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Rerank", redact_input=_redact_input, redact_output=_redact_output
@@ -2136,7 +2134,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_request
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_request._redact_sensitive(
                 input_
             )
 
@@ -2145,11 +2143,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_response
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RetrieveAndGenerate",
@@ -2240,7 +2238,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_stream_request
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_stream_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_stream_request._redact_sensitive(
                 input_
             )
 
@@ -2249,11 +2247,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_stream_response
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_stream_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RetrieveAndGenerateStream",
@@ -2346,7 +2344,7 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_request
 
-            return capo_bedrock_agent_runtime.types.retrieve_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_request._redact_sensitive(
                 input_
             )
 
@@ -2355,11 +2353,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_response
 
-            return capo_bedrock_agent_runtime.types.retrieve_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Retrieve", redact_input=_redact_input, redact_output=_redact_output
@@ -2469,7 +2467,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_bedrock_agent_runtime.types.create_session_request.CreateSessionRequest = {}
@@ -2522,7 +2520,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_bedrock_agent_runtime.types.get_session_request.GetSessionRequest = {
@@ -2578,7 +2576,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSession")
         )
         input_: capo_bedrock_agent_runtime.types.update_session_request.UpdateSessionRequest = {
@@ -2632,7 +2630,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_bedrock_agent_runtime.types.delete_session_request.DeleteSessionRequest = {
@@ -2686,7 +2684,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_bedrock_agent_runtime.types.list_sessions_request.ListSessionsRequest = {}
@@ -2764,7 +2762,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EndSession")
         )
         input_: capo_bedrock_agent_runtime.types.end_session_request.EndSessionRequest = {
@@ -2821,7 +2819,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvocation")
         )
         input_: capo_bedrock_agent_runtime.types.create_invocation_request.CreateInvocationRequest = {
@@ -2882,7 +2880,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvocations")
         )
         input_: capo_bedrock_agent_runtime.types.list_invocations_request.ListInvocationsRequest = {
@@ -2980,11 +2978,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.put_invocation_step_request
 
-            return capo_bedrock_agent_runtime.types.put_invocation_step_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.put_invocation_step_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutInvocationStep", redact_input=_redact_input),
         )
@@ -3048,11 +3046,11 @@ class BedrockAgentRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.get_invocation_step_response
 
-            return capo_bedrock_agent_runtime.types.get_invocation_step_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.get_invocation_step_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInvocationStep", redact_output=_redact_output),
         )
@@ -3116,7 +3114,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvocationSteps")
         )
         input_: capo_bedrock_agent_runtime.types.list_invocation_steps_request.ListInvocationStepsRequest = {
@@ -3203,7 +3201,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bedrock_agent_runtime.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3255,7 +3253,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bedrock_agent_runtime.types.tag_resource_request.TagResourceRequest = {
@@ -3309,7 +3307,7 @@ class BedrockAgentRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bedrock_agent_runtime.types.untag_resource_request.UntagResourceRequest = {

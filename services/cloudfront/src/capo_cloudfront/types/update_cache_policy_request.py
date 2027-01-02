@@ -21,10 +21,10 @@ class UpdateCachePolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateCachePolicyRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: UpdateCachePolicyRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.cache_policy_config
 
-    capo_cloudfront.types.cache_policy_config.serialize_xml(
+    capo_cloudfront.types.cache_policy_config._serialize_xml(
         value["cache_policy_config"], el, "CachePolicyConfig"
     )

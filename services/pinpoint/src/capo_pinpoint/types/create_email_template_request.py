@@ -18,13 +18,13 @@ class CreateEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailTemplateRequest) -> dict:
+def _serialize_json(value: CreateEmailTemplateRequest) -> dict:
     out: dict = {}
     if "email_template_request" in value:
         import capo_pinpoint.types.email_template_request
 
         out["EmailTemplateRequest"] = (
-            capo_pinpoint.types.email_template_request.serialize_json(
+            capo_pinpoint.types.email_template_request._serialize_json(
                 value["email_template_request"]
             )
         )

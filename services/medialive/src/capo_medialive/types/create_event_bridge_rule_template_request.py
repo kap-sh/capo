@@ -41,7 +41,7 @@ class CreateEventBridgeRuleTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventBridgeRuleTemplateRequest) -> dict:
+def _serialize_json(value: CreateEventBridgeRuleTemplateRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -49,7 +49,7 @@ def serialize_json(value: CreateEventBridgeRuleTemplateRequest) -> dict:
         import capo_medialive.types.__list_of_event_bridge_rule_template_target
 
         out["eventTargets"] = (
-            capo_medialive.types.__list_of_event_bridge_rule_template_target.serialize_json(
+            capo_medialive.types.__list_of_event_bridge_rule_template_target._serialize_json(
                 value["event_targets"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: CreateEventBridgeRuleTemplateRequest) -> dict:
         import capo_medialive.types.event_bridge_rule_template_event_type
 
         out["eventType"] = (
-            capo_medialive.types.event_bridge_rule_template_event_type.serialize_json(
+            capo_medialive.types.event_bridge_rule_template_event_type._serialize_json(
                 value["event_type"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: CreateEventBridgeRuleTemplateRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tag_map
 
-        out["tags"] = capo_medialive.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tag_map._serialize_json(value["tags"])
     if "request_id" in value:
         out["requestId"] = value["request_id"]
     return out

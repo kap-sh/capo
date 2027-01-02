@@ -34,7 +34,7 @@ class DICOMImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DICOMImportJobSummary:
+def _deserialize_json(data: dict) -> DICOMImportJobSummary:
     out: DICOMImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DICOMImportJobSummary:
     if data.get("jobStatus") is not None:
         import capo_medical_imaging.types.job_status
 
-        out["job_status"] = capo_medical_imaging.types.job_status.deserialize_json(
+        out["job_status"] = capo_medical_imaging.types.job_status._deserialize_json(
             data["jobStatus"]
         )
     else:
@@ -65,13 +65,13 @@ def deserialize_json(data: dict) -> DICOMImportJobSummary:
     if data.get("endedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["ended_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["ended_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["endedAt"]
         )
     if data.get("submittedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["submitted_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["submitted_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["submittedAt"]
         )
     if data.get("message") is not None:

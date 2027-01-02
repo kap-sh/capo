@@ -19,13 +19,13 @@ class ListInputDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInputDevicesResponse:
+def _deserialize_json(data: dict) -> ListInputDevicesResponse:
     out: ListInputDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputDevices") is not None:
         import capo_medialive.types.__list_of_input_device_summary
 
         out["input_devices"] = (
-            capo_medialive.types.__list_of_input_device_summary.deserialize_json(
+            capo_medialive.types.__list_of_input_device_summary._deserialize_json(
                 data["inputDevices"]
             )
         )

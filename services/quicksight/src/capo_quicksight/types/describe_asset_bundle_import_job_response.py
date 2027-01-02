@@ -80,13 +80,13 @@ class DescribeAssetBundleImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
+def _deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
     out: DescribeAssetBundleImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.asset_bundle_import_job_status
 
         out["job_status"] = (
-            capo_quicksight.types.asset_bundle_import_job_status.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_error_list
 
         out["errors"] = (
-            capo_quicksight.types.asset_bundle_import_job_error_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_error_list
 
         out["rollback_errors"] = (
-            capo_quicksight.types.asset_bundle_import_job_error_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_error_list._deserialize_json(
                 data["RollbackErrors"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("AssetBundleImportJobId") is not None:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_source_description
 
         out["asset_bundle_import_source"] = (
-            capo_quicksight.types.asset_bundle_import_source_description.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_source_description._deserialize_json(
                 data["AssetBundleImportSource"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_override_parameters
 
         out["override_parameters"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_parameters.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_parameters._deserialize_json(
                 data["OverrideParameters"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_failure_action
 
         out["failure_action"] = (
-            capo_quicksight.types.asset_bundle_import_failure_action.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_failure_action._deserialize_json(
                 data["FailureAction"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_override_permissions
 
         out["override_permissions"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_permissions._deserialize_json(
                 data["OverridePermissions"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_override_tags
 
         out["override_tags"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_tags.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_tags._deserialize_json(
                 data["OverrideTags"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_override_validation_strategy
 
         out["override_validation_strategy"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_validation_strategy.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_override_validation_strategy._deserialize_json(
                 data["OverrideValidationStrategy"]
             )
         )
@@ -172,20 +172,20 @@ def deserialize_json(data: dict) -> DescribeAssetBundleImportJobResponse:
         import capo_quicksight.types.asset_bundle_import_job_warning_list
 
         out["warnings"] = (
-            capo_quicksight.types.asset_bundle_import_job_warning_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_warning_list._deserialize_json(
                 data["Warnings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeAssetBundleImportJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAssetBundleImportJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asset_bundle_import_source" in value:
         import capo_quicksight.types.asset_bundle_import_source_description
 
         out["asset_bundle_import_source"] = (
-            capo_quicksight.types.asset_bundle_import_source_description.redact_sensitive(
+            capo_quicksight.types.asset_bundle_import_source_description._redact_sensitive(
                 value["asset_bundle_import_source"]
             )
         )
@@ -193,7 +193,7 @@ def redact_sensitive(value: DescribeAssetBundleImportJobResponse) -> dict[str, A
         import capo_quicksight.types.asset_bundle_import_job_override_parameters
 
         out["override_parameters"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_parameters.redact_sensitive(
+            capo_quicksight.types.asset_bundle_import_job_override_parameters._redact_sensitive(
                 value["override_parameters"]
             )
         )

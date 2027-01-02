@@ -9,7 +9,7 @@ ByoipCidrs: TypeAlias = list["capo_global_accelerator.types.byoip_cidr.ByoipCidr
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ByoipCidrs:
+def _deserialize_aws_json_1_1(data: list) -> ByoipCidrs:
     import capo_global_accelerator.types.byoip_cidr
 
     out: ByoipCidrs = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ByoipCidrs:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.byoip_cidr.deserialize_aws_json_1_1(item)
+            capo_global_accelerator.types.byoip_cidr._deserialize_aws_json_1_1(item)
         )
     return out

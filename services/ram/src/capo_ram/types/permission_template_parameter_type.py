@@ -9,9 +9,9 @@ PermissionTemplateParameterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTemplateParameterType) -> str:
+def _serialize_json(value: PermissionTemplateParameterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PermissionTemplateParameterType:
+def _deserialize_json(data: str) -> PermissionTemplateParameterType:
     return cast(PermissionTemplateParameterType, data)

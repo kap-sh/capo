@@ -39,14 +39,14 @@ class AutonomousVirtualMachineSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousVirtualMachineSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousVirtualMachineSummary:
     out: AutonomousVirtualMachineSummary = {}  # type: ignore[typeddict-item]
     if data.get("autonomousVirtualMachineId") is not None:
         out["autonomous_virtual_machine_id"] = data["autonomousVirtualMachineId"]
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:

@@ -11,14 +11,14 @@ ImageProviderList: TypeAlias = list["capo_ec2.types.image_provider.ImageProvider
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageProviderList:
+def _deserialize_ec2_query(el: Element) -> ImageProviderList:
     out: ImageProviderList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageProviderList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageProviderList:
     out: ImageProviderList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -19,13 +19,13 @@ class ListReservationOfferingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListReservationOfferingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListReservationOfferingsResponse:
     out: ListReservationOfferingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("reservationOfferingsList") is not None:
         import capo_redshift_serverless.types.reservation_offerings_list
 
         out["reservation_offerings_list"] = (
-            capo_redshift_serverless.types.reservation_offerings_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.reservation_offerings_list._deserialize_aws_json_1_1(
                 data["reservationOfferingsList"]
             )
         )

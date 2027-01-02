@@ -8,6 +8,6 @@ class DescribeGlobalSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGlobalSettingsInput) -> dict:
+def _serialize_json(value: DescribeGlobalSettingsInput) -> dict:
     out: dict = {}
     return out

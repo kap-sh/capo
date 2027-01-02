@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CFNRegistryException":
-            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException.from_query(
+            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListTypeVersionsResult")
     out: capo_cloudformation.types.list_type_versions_output.ListTypeVersionsOutput = (
-        capo_cloudformation.types.list_type_versions_output.deserialize_query(
+        capo_cloudformation.types.list_type_versions_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -63,7 +63,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListTypeVersionsResult")
     out: capo_cloudformation.types.list_type_versions_output.ListTypeVersionsOutput = (
-        capo_cloudformation.types.list_type_versions_output.deserialize_query(
+        capo_cloudformation.types.list_type_versions_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListTypeVersions"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.list_type_versions_input.serialize_query(
+    capo_cloudformation.types.list_type_versions_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

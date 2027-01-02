@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidArgumentException":
-            raise capo_firehose.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_firehose.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKMSResourceException":
-            raise capo_firehose.errors.invalid_kms_resource_exception.InvalidKMSResourceException.from_aws_json_1_1(
+            raise capo_firehose.errors.invalid_kms_resource_exception.InvalidKMSResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidSourceException":
-            raise capo_firehose.errors.invalid_source_exception.InvalidSourceException.from_aws_json_1_1(
+            raise capo_firehose.errors.invalid_source_exception.InvalidSourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_firehose.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_firehose.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_firehose.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_1(
+            raise capo_firehose.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_firehose.types.put_record_batch_output.PutRecordBatchOutput:
     out: capo_firehose.types.put_record_batch_output.PutRecordBatchOutput = (
-        capo_firehose.types.put_record_batch_output.deserialize_aws_json_1_1(
+        capo_firehose.types.put_record_batch_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_firehose.types.put_record_batch_output.PutRecordBatchOutput:
     out: capo_firehose.types.put_record_batch_output.PutRecordBatchOutput = (
-        capo_firehose.types.put_record_batch_output.deserialize_aws_json_1_1(
+        capo_firehose.types.put_record_batch_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Firehose_20150804.PutRecordBatch"
     body: bytes | None = json.dumps(
-        capo_firehose.types.put_record_batch_input.serialize_aws_json_1_1(input_),
+        capo_firehose.types.put_record_batch_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

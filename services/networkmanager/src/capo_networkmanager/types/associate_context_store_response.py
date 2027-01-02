@@ -16,13 +16,13 @@ class AssociateContextStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateContextStoreResponse:
+def _deserialize_json(data: dict) -> AssociateContextStoreResponse:
     out: AssociateContextStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextStoreAssociation") is not None:
         import capo_networkmanager.types.context_store_association
 
         out["context_store_association"] = (
-            capo_networkmanager.types.context_store_association.deserialize_json(
+            capo_networkmanager.types.context_store_association._deserialize_json(
                 data["ContextStoreAssociation"]
             )
         )

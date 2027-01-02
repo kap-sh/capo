@@ -19,13 +19,13 @@ class GetFindingsStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsStatisticsResponse:
+def _deserialize_json(data: dict) -> GetFindingsStatisticsResponse:
     out: GetFindingsStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingStatistics") is not None:
         import capo_guardduty.types.finding_statistics
 
         out["finding_statistics"] = (
-            capo_guardduty.types.finding_statistics.deserialize_json(
+            capo_guardduty.types.finding_statistics._deserialize_json(
                 data["findingStatistics"]
             )
         )

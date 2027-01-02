@@ -44,7 +44,7 @@ class ApprovalPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApprovalPolicy:
+def _deserialize_json(data: dict) -> ApprovalPolicy:
     out: ApprovalPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ApprovalPolicy:
     if data.get("Actions") is not None:
         import capo_quicksight.types.governed_action_list
 
-        out["actions"] = capo_quicksight.types.governed_action_list.deserialize_json(
+        out["actions"] = capo_quicksight.types.governed_action_list._deserialize_json(
             data["Actions"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ApprovalPolicy:
     if data.get("AssetTypes") is not None:
         import capo_quicksight.types.asset_type_list
 
-        out["asset_types"] = capo_quicksight.types.asset_type_list.deserialize_json(
+        out["asset_types"] = capo_quicksight.types.asset_type_list._deserialize_json(
             data["AssetTypes"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ApprovalPolicy:
     if data.get("ApplicableTo") is not None:
         import capo_quicksight.types.applicable_to
 
-        out["applicable_to"] = capo_quicksight.types.applicable_to.deserialize_json(
+        out["applicable_to"] = capo_quicksight.types.applicable_to._deserialize_json(
             data["ApplicableTo"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> ApprovalPolicy:
         import capo_quicksight.types.approval_group_list
 
         out["approval_groups"] = (
-            capo_quicksight.types.approval_group_list.deserialize_json(
+            capo_quicksight.types.approval_group_list._deserialize_json(
                 data["ApprovalGroups"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ApprovalPolicy:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ApprovalPolicy:
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["updated_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

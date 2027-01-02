@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_ecr_public.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PublisherReportNotFoundException":
-            raise capo_ecr_public.errors.publisher_report_not_found_exception.PublisherReportNotFoundException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.publisher_report_not_found_exception.PublisherReportNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr_public.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedCommandException":
-            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse:
-    out: capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse = capo_ecr_public.types.get_download_url_for_publisher_report_response.deserialize_aws_json_1_1(
+    out: capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse = capo_ecr_public.types.get_download_url_for_publisher_report_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse:
-    out: capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse = capo_ecr_public.types.get_download_url_for_publisher_report_response.deserialize_aws_json_1_1(
+    out: capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse = capo_ecr_public.types.get_download_url_for_publisher_report_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SpencerFrontendService.GetDownloadUrlForPublisherReport"
     body: bytes | None = json.dumps(
-        capo_ecr_public.types.get_download_url_for_publisher_report_request.serialize_aws_json_1_1(
+        capo_ecr_public.types.get_download_url_for_publisher_report_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

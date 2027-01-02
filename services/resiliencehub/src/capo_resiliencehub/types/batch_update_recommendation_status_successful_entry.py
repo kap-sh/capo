@@ -35,7 +35,7 @@ class BatchUpdateRecommendationStatusSuccessfulEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusSuccessfulEntry:
+def _deserialize_json(data: dict) -> BatchUpdateRecommendationStatusSuccessfulEntry:
     out: BatchUpdateRecommendationStatusSuccessfulEntry = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:
         out["entry_id"] = data["entryId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusSuccessfulEnt
         import capo_resiliencehub.types.update_recommendation_status_item
 
         out["item"] = (
-            capo_resiliencehub.types.update_recommendation_status_item.deserialize_json(
+            capo_resiliencehub.types.update_recommendation_status_item._deserialize_json(
                 data["item"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusSuccessfulEnt
         import capo_resiliencehub.types.exclude_recommendation_reason
 
         out["exclude_reason"] = (
-            capo_resiliencehub.types.exclude_recommendation_reason.deserialize_json(
+            capo_resiliencehub.types.exclude_recommendation_reason._deserialize_json(
                 data["excludeReason"]
             )
         )

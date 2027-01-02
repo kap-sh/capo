@@ -40,7 +40,7 @@ class OrderableReplicationInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrderableReplicationInstance:
+def _deserialize_aws_json_1_1(data: dict) -> OrderableReplicationInstance:
     out: OrderableReplicationInstance = {}  # type: ignore[typeddict-item]
     if data.get("EngineVersion") is not None:
         out["engine_version"] = data["EngineVersion"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrderableReplicationInstance:
         import capo_database_migration_service.types.availability_zones_list
 
         out["availability_zones"] = (
-            capo_database_migration_service.types.availability_zones_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.availability_zones_list._deserialize_aws_json_1_1(
                 data["AvailabilityZones"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrderableReplicationInstance:
         import capo_database_migration_service.types.release_status_values
 
         out["release_status"] = (
-            capo_database_migration_service.types.release_status_values.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.release_status_values._deserialize_aws_json_1_1(
                 data["ReleaseStatus"]
             )
         )

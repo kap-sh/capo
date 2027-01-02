@@ -11,7 +11,7 @@ ReservedNodesOfferingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReservedNodesOfferingList:
+def _deserialize_aws_json_1_1(data: list) -> ReservedNodesOfferingList:
     import capo_memorydb.types.reserved_nodes_offering
 
     out: ReservedNodesOfferingList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ReservedNodesOfferingList:
         if item is None:
             continue
         out.append(
-            capo_memorydb.types.reserved_nodes_offering.deserialize_aws_json_1_1(item)
+            capo_memorydb.types.reserved_nodes_offering._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReservedNodesOfferingList:
+def _deserialize_cbor(data: list) -> ReservedNodesOfferingList:
     import capo_memorydb.types.reserved_nodes_offering
 
     out: ReservedNodesOfferingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.reserved_nodes_offering.deserialize_cbor(item))
+        out.append(capo_memorydb.types.reserved_nodes_offering._deserialize_cbor(item))
     return out

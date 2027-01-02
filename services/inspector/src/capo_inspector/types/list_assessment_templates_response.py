@@ -19,13 +19,13 @@ class ListAssessmentTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssessmentTemplatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssessmentTemplatesResponse:
     out: ListAssessmentTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentTemplateArns") is not None:
         import capo_inspector.types.list_returned_arn_list
 
         out["assessment_template_arns"] = (
-            capo_inspector.types.list_returned_arn_list.deserialize_aws_json_1_1(
+            capo_inspector.types.list_returned_arn_list._deserialize_aws_json_1_1(
                 data["assessmentTemplateArns"]
             )
         )

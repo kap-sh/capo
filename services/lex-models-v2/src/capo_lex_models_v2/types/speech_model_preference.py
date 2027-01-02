@@ -11,9 +11,9 @@ SpeechModelPreference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeechModelPreference) -> str:
+def _serialize_json(value: SpeechModelPreference) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SpeechModelPreference:
+def _deserialize_json(data: str) -> SpeechModelPreference:
     return cast(SpeechModelPreference, data)

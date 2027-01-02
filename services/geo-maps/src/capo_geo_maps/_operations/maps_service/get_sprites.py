@@ -118,18 +118,18 @@ def build_request(
     url = url.replace("{FileName}", quote(input_["file_name"], safe=""))
     url = url.replace(
         "{Style}",
-        quote(capo_geo_maps.types.map_style.serialize_json(input_["style"]), safe=""),
+        quote(capo_geo_maps.types.map_style._serialize_json(input_["style"]), safe=""),
     )
     url = url.replace(
         "{ColorScheme}",
         quote(
-            capo_geo_maps.types.color_scheme.serialize_json(input_["color_scheme"]),
+            capo_geo_maps.types.color_scheme._serialize_json(input_["color_scheme"]),
             safe="",
         ),
     )
     url = url.replace(
         "{Variant}",
-        quote(capo_geo_maps.types.variant.serialize_json(input_["variant"]), safe=""),
+        quote(capo_geo_maps.types.variant._serialize_json(input_["variant"]), safe=""),
     )
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

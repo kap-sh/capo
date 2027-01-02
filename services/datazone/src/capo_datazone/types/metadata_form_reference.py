@@ -17,14 +17,14 @@ class MetadataFormReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataFormReference) -> dict:
+def _serialize_json(value: MetadataFormReference) -> dict:
     out: dict = {}
     out["typeIdentifier"] = value["type_identifier"]
     out["typeRevision"] = value["type_revision"]
     return out
 
 
-def deserialize_json(data: dict) -> MetadataFormReference:
+def _deserialize_json(data: dict) -> MetadataFormReference:
     out: MetadataFormReference = {}  # type: ignore[typeddict-item]
     if data.get("typeIdentifier") is not None:
         out["type_identifier"] = data["typeIdentifier"]

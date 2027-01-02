@@ -25,13 +25,13 @@ class DescribeSourceServersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSourceServersRequest) -> dict:
+def _serialize_json(value: DescribeSourceServersRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_mgn.types.describe_source_servers_request_filters
 
         out["filters"] = (
-            capo_mgn.types.describe_source_servers_request_filters.serialize_json(
+            capo_mgn.types.describe_source_servers_request_filters._serialize_json(
                 value["filters"]
             )
         )

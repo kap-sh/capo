@@ -9,9 +9,9 @@ ApiAccess: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiAccess) -> str:
+def _serialize_json(value: ApiAccess) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApiAccess:
+def _deserialize_json(data: str) -> ApiAccess:
     return cast(ApiAccess, data)

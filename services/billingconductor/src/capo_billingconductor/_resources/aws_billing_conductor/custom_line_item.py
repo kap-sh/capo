@@ -135,11 +135,11 @@ class CustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.create_custom_line_item_input
 
-            return capo_billingconductor.types.create_custom_line_item_input.redact_sensitive(
+            return capo_billingconductor.types.create_custom_line_item_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCustomLineItem", redact_input=_redact_input),
         )
@@ -226,7 +226,7 @@ class CustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_custom_line_item_input
 
-            return capo_billingconductor.types.update_custom_line_item_input.redact_sensitive(
+            return capo_billingconductor.types.update_custom_line_item_input._redact_sensitive(
                 input_
             )
 
@@ -235,11 +235,11 @@ class CustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_custom_line_item_output
 
-            return capo_billingconductor.types.update_custom_line_item_output.redact_sensitive(
+            return capo_billingconductor.types.update_custom_line_item_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCustomLineItem",
@@ -304,7 +304,7 @@ class CustomLineItem:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomLineItem")
         )
         input_: capo_billingconductor.types.delete_custom_line_item_input.DeleteCustomLineItemInput = {
@@ -372,7 +372,7 @@ class CustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_items_input
 
-            return capo_billingconductor.types.list_custom_line_items_input.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_items_input._redact_sensitive(
                 input_
             )
 
@@ -381,11 +381,11 @@ class CustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_items_output
 
-            return capo_billingconductor.types.list_custom_line_items_output.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_items_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCustomLineItems",
@@ -452,7 +452,7 @@ class CustomLineItem:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateResourcesToCustomLineItem"),
         )
@@ -511,7 +511,7 @@ class CustomLineItem:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateResourcesFromCustomLineItem"),
         )
@@ -578,11 +578,11 @@ class CustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_item_versions_output
 
-            return capo_billingconductor.types.list_custom_line_item_versions_output.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_item_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCustomLineItemVersions", redact_output=_redact_output
@@ -654,7 +654,7 @@ class CustomLineItem:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListResourcesAssociatedToCustomLineItem"),
         )
@@ -750,11 +750,11 @@ class AsyncCustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.create_custom_line_item_input
 
-            return capo_billingconductor.types.create_custom_line_item_input.redact_sensitive(
+            return capo_billingconductor.types.create_custom_line_item_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCustomLineItem", redact_input=_redact_input),
         )
@@ -842,7 +842,7 @@ class AsyncCustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_custom_line_item_input
 
-            return capo_billingconductor.types.update_custom_line_item_input.redact_sensitive(
+            return capo_billingconductor.types.update_custom_line_item_input._redact_sensitive(
                 input_
             )
 
@@ -851,11 +851,11 @@ class AsyncCustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_custom_line_item_output
 
-            return capo_billingconductor.types.update_custom_line_item_output.redact_sensitive(
+            return capo_billingconductor.types.update_custom_line_item_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCustomLineItem",
@@ -921,7 +921,7 @@ class AsyncCustomLineItem:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomLineItem")
         )
         input_: capo_billingconductor.types.delete_custom_line_item_input.DeleteCustomLineItemInput = {
@@ -990,7 +990,7 @@ class AsyncCustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_items_input
 
-            return capo_billingconductor.types.list_custom_line_items_input.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_items_input._redact_sensitive(
                 input_
             )
 
@@ -999,11 +999,11 @@ class AsyncCustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_items_output
 
-            return capo_billingconductor.types.list_custom_line_items_output.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_items_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCustomLineItems",
@@ -1071,7 +1071,7 @@ class AsyncCustomLineItem:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateResourcesToCustomLineItem"),
         )
@@ -1131,7 +1131,7 @@ class AsyncCustomLineItem:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateResourcesFromCustomLineItem"),
         )
@@ -1199,11 +1199,11 @@ class AsyncCustomLineItem:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_custom_line_item_versions_output
 
-            return capo_billingconductor.types.list_custom_line_item_versions_output.redact_sensitive(
+            return capo_billingconductor.types.list_custom_line_item_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCustomLineItemVersions", redact_output=_redact_output
@@ -1276,7 +1276,7 @@ class AsyncCustomLineItem:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListResourcesAssociatedToCustomLineItem"),
         )

@@ -9,9 +9,9 @@ AggregatorRegionList: TypeAlias = list["capo_config_service.types.string.String"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatorRegionList) -> list:
+def _serialize_aws_json_1_1(value: AggregatorRegionList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AggregatorRegionList:
+def _deserialize_aws_json_1_1(data: list) -> AggregatorRegionList:
     return [item for item in data if item is not None]

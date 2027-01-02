@@ -11,7 +11,7 @@ WorkflowStepGroupsSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowStepGroupsSummaryList:
+def _deserialize_json(data: list) -> WorkflowStepGroupsSummaryList:
     import capo_migrationhuborchestrator.types.workflow_step_group_summary
 
     out: WorkflowStepGroupsSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WorkflowStepGroupsSummaryList:
         if item is None:
             continue
         out.append(
-            capo_migrationhuborchestrator.types.workflow_step_group_summary.deserialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_group_summary._deserialize_json(
                 item
             )
         )

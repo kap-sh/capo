@@ -27,7 +27,7 @@ class ListCustomLineItemVersionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemVersionsInput) -> dict:
+def _serialize_json(value: ListCustomLineItemVersionsInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "max_results" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: ListCustomLineItemVersionsInput) -> dict:
         import capo_billingconductor.types.list_custom_line_item_versions_filter
 
         out["Filters"] = (
-            capo_billingconductor.types.list_custom_line_item_versions_filter.serialize_json(
+            capo_billingconductor.types.list_custom_line_item_versions_filter._serialize_json(
                 value["filters"]
             )
         )

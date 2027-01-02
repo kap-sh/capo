@@ -17,7 +17,7 @@ class DeleteAutoSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAutoSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAutoSnapshotRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     out["date"] = value["date"]

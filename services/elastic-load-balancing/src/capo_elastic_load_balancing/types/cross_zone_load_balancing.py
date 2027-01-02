@@ -16,7 +16,7 @@ class CrossZoneLoadBalancing(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CrossZoneLoadBalancing, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -25,7 +25,7 @@ def serialize_query(
     )
 
 
-def deserialize_query(el: Element) -> CrossZoneLoadBalancing:
+def _deserialize_query(el: Element) -> CrossZoneLoadBalancing:
     out: CrossZoneLoadBalancing = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

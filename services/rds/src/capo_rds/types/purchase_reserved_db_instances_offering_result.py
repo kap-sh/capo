@@ -17,14 +17,14 @@ class PurchaseReservedDBInstancesOfferingResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PurchaseReservedDBInstancesOfferingResult:
+def _deserialize_query(el: Element) -> PurchaseReservedDBInstancesOfferingResult:
     out: PurchaseReservedDBInstancesOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_db_instance = el.find("ReservedDBInstance")
     if child_reserved_db_instance is not None:
         import capo_rds.types.reserved_db_instance
 
         out["reserved_db_instance"] = (
-            capo_rds.types.reserved_db_instance.deserialize_query(
+            capo_rds.types.reserved_db_instance._deserialize_query(
                 child_reserved_db_instance
             )
         )

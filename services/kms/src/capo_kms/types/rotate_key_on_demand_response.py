@@ -14,7 +14,7 @@ class RotateKeyOnDemandResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RotateKeyOnDemandResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RotateKeyOnDemandResponse:
     out: RotateKeyOnDemandResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]

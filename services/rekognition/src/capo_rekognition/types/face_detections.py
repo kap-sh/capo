@@ -9,12 +9,14 @@ FaceDetections: TypeAlias = list["capo_rekognition.types.face_detection.FaceDete
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FaceDetections:
+def _deserialize_aws_json_1_1(data: list) -> FaceDetections:
     import capo_rekognition.types.face_detection
 
     out: FaceDetections = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.face_detection.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_rekognition.types.face_detection._deserialize_aws_json_1_1(item)
+        )
     return out

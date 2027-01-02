@@ -11,7 +11,7 @@ class BasicAuthenticationCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BasicAuthenticationCredentials) -> dict:
+def _serialize_json(value: BasicAuthenticationCredentials) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["userName"] = value["user_name"]

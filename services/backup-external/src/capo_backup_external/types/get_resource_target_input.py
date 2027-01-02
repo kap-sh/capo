@@ -14,6 +14,6 @@ class GetResourceTargetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceTargetInput) -> dict:
+def _serialize_json(value: GetResourceTargetInput) -> dict:
     out: dict = {}
     return out

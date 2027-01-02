@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_panorama.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_panorama.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_panorama.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_panorama.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_panorama.errors.validation_exception.ValidationException.from_json(
+            raise capo_panorama.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_panorama.types.tag_resource_request.serialize_json(input_), allow_nan=False
+        capo_panorama.types.tag_resource_request._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

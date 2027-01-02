@@ -9,21 +9,21 @@ PITPolicy: TypeAlias = list["capo_drs.types.pit_policy_rule.PITPolicyRule"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PITPolicy) -> list:
+def _serialize_json(value: PITPolicy) -> list:
     import capo_drs.types.pit_policy_rule
 
     out: list = []
     for item in value:
-        out.append(capo_drs.types.pit_policy_rule.serialize_json(item))
+        out.append(capo_drs.types.pit_policy_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PITPolicy:
+def _deserialize_json(data: list) -> PITPolicy:
     import capo_drs.types.pit_policy_rule
 
     out: PITPolicy = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.pit_policy_rule.deserialize_json(item))
+        out.append(capo_drs.types.pit_policy_rule._deserialize_json(item))
     return out

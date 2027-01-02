@@ -20,11 +20,11 @@ class ComponentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentInfo) -> dict:
+def _serialize_json(value: ComponentInfo) -> dict:
     out: dict = {}
     import capo_ssm_sap.types.component_type
 
-    out["ComponentType"] = capo_ssm_sap.types.component_type.serialize_json(
+    out["ComponentType"] = capo_ssm_sap.types.component_type._serialize_json(
         value["component_type"]
     )
     out["Sid"] = value["sid"]

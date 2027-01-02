@@ -9,9 +9,9 @@ VoiceConnectorIntegrationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnectorIntegrationType) -> str:
+def _serialize_json(value: VoiceConnectorIntegrationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VoiceConnectorIntegrationType:
+def _deserialize_json(data: str) -> VoiceConnectorIntegrationType:
     return cast(VoiceConnectorIntegrationType, data)

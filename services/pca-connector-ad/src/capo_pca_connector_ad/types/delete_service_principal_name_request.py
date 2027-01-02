@@ -17,6 +17,6 @@ class DeleteServicePrincipalNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServicePrincipalNameRequest) -> dict:
+def _serialize_json(value: DeleteServicePrincipalNameRequest) -> dict:
     out: dict = {}
     return out

@@ -26,7 +26,7 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectRequest) -> dict:
+def _serialize_json(value: CreateProjectRequest) -> dict:
     out: dict = {}
     out["portalId"] = value["portal_id"]
     out["projectName"] = value["project_name"]
@@ -37,5 +37,5 @@ def serialize_json(value: CreateProjectRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     return out

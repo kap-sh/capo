@@ -24,7 +24,7 @@ class SessionSharingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSharingConfiguration) -> dict:
+def _serialize_json(value: SessionSharingConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     if "accept_responses" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: SessionSharingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SessionSharingConfiguration:
+def _deserialize_json(data: dict) -> SessionSharingConfiguration:
     out: SessionSharingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

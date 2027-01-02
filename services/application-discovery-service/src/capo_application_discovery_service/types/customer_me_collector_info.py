@@ -28,7 +28,7 @@ class CustomerMeCollectorInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomerMeCollectorInfo:
+def _deserialize_aws_json_1_1(data: dict) -> CustomerMeCollectorInfo:
     out: CustomerMeCollectorInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeMeCollectors") is not None:
         out["active_me_collectors"] = data["activeMeCollectors"]

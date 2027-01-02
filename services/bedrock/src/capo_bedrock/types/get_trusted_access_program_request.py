@@ -19,6 +19,6 @@ class GetTrustedAccessProgramRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrustedAccessProgramRequest) -> dict:
+def _serialize_json(value: GetTrustedAccessProgramRequest) -> dict:
     out: dict = {}
     return out

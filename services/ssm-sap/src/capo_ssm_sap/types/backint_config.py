@@ -16,11 +16,11 @@ class BackintConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackintConfig) -> dict:
+def _serialize_json(value: BackintConfig) -> dict:
     out: dict = {}
     import capo_ssm_sap.types.backint_mode
 
-    out["BackintMode"] = capo_ssm_sap.types.backint_mode.serialize_json(
+    out["BackintMode"] = capo_ssm_sap.types.backint_mode._serialize_json(
         value["backint_mode"]
     )
     out["EnsureNoBackupInProcess"] = value["ensure_no_backup_in_process"]

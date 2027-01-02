@@ -17,7 +17,7 @@ class ListCollaborationTrainedModelExportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCollaborationTrainedModelExportJobsResponse:
+def _deserialize_json(data: dict) -> ListCollaborationTrainedModelExportJobsResponse:
     out: ListCollaborationTrainedModelExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListCollaborationTrainedModelExportJobsRespo
         import capo_cleanroomsml.types.collaboration_trained_model_export_job_list
 
         out["collaboration_trained_model_export_jobs"] = (
-            capo_cleanroomsml.types.collaboration_trained_model_export_job_list.deserialize_json(
+            capo_cleanroomsml.types.collaboration_trained_model_export_job_list._deserialize_json(
                 data["collaborationTrainedModelExportJobs"]
             )
         )

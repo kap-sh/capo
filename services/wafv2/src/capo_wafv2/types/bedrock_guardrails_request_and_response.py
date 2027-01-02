@@ -14,13 +14,13 @@ class BedrockGuardrailsRequestAndResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BedrockGuardrailsRequestAndResponse) -> dict:
+def _serialize_aws_json_1_1(value: BedrockGuardrailsRequestAndResponse) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BedrockGuardrailsRequestAndResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BedrockGuardrailsRequestAndResponse:
     out: BedrockGuardrailsRequestAndResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

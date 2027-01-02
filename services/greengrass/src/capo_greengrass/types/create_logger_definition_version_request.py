@@ -19,12 +19,12 @@ class CreateLoggerDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLoggerDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateLoggerDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "loggers" in value:
         import capo_greengrass.types.__list_of_logger
 
-        out["Loggers"] = capo_greengrass.types.__list_of_logger.serialize_json(
+        out["Loggers"] = capo_greengrass.types.__list_of_logger._serialize_json(
             value["loggers"]
         )
     return out

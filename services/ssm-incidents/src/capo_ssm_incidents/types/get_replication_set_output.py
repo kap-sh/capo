@@ -16,13 +16,13 @@ class GetReplicationSetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReplicationSetOutput:
+def _deserialize_json(data: dict) -> GetReplicationSetOutput:
     out: GetReplicationSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("replicationSet") is not None:
         import capo_ssm_incidents.types.replication_set
 
         out["replication_set"] = (
-            capo_ssm_incidents.types.replication_set.deserialize_json(
+            capo_ssm_incidents.types.replication_set._deserialize_json(
                 data["replicationSet"]
             )
         )

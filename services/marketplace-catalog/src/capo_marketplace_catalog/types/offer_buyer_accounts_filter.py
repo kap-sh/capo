@@ -16,7 +16,7 @@ class OfferBuyerAccountsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferBuyerAccountsFilter) -> dict:
+def _serialize_json(value: OfferBuyerAccountsFilter) -> dict:
     out: dict = {}
     if "wild_card_value" in value:
         out["WildCardValue"] = value["wild_card_value"]

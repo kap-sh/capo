@@ -58,7 +58,7 @@ class GetAccessPointResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccessPointResult:
+def _deserialize_xml(el: Element) -> GetAccessPointResult:
     out: GetAccessPointResult = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -70,7 +70,7 @@ def deserialize_xml(el: Element) -> GetAccessPointResult:
     if child_network_origin is not None:
         import capo_s3_control.types.network_origin
 
-        out["network_origin"] = capo_s3_control.types.network_origin.deserialize_xml(
+        out["network_origin"] = capo_s3_control.types.network_origin._deserialize_xml(
             child_network_origin
         )
     child_vpc_configuration = el.find("VpcConfiguration")
@@ -78,7 +78,7 @@ def deserialize_xml(el: Element) -> GetAccessPointResult:
         import capo_s3_control.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_s3_control.types.vpc_configuration.deserialize_xml(
+            capo_s3_control.types.vpc_configuration._deserialize_xml(
                 child_vpc_configuration
             )
         )
@@ -87,7 +87,7 @@ def deserialize_xml(el: Element) -> GetAccessPointResult:
         import capo_s3_control.types.public_access_block_configuration
 
         out["public_access_block_configuration"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 child_public_access_block_configuration
             )
         )
@@ -95,7 +95,7 @@ def deserialize_xml(el: Element) -> GetAccessPointResult:
     if child_creation_date is not None:
         import capo_s3_control.types.creation_date
 
-        out["creation_date"] = capo_s3_control.types.creation_date.deserialize_xml(
+        out["creation_date"] = capo_s3_control.types.creation_date._deserialize_xml(
             child_creation_date
         )
     child_alias = el.find("Alias")
@@ -108,7 +108,7 @@ def deserialize_xml(el: Element) -> GetAccessPointResult:
     if child_endpoints is not None:
         import capo_s3_control.types.endpoints
 
-        out["endpoints"] = capo_s3_control.types.endpoints.deserialize_xml(
+        out["endpoints"] = capo_s3_control.types.endpoints._deserialize_xml(
             child_endpoints
         )
     child_bucket_account_id = el.find("BucketAccountId")

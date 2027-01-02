@@ -23,9 +23,9 @@ DataIntegrationEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationEventType) -> str:
+def _serialize_json(value: DataIntegrationEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataIntegrationEventType:
+def _deserialize_json(data: str) -> DataIntegrationEventType:
     return cast(DataIntegrationEventType, data)

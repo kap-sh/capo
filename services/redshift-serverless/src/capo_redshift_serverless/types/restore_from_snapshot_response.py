@@ -17,7 +17,7 @@ class RestoreFromSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RestoreFromSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RestoreFromSnapshotResponse:
     out: RestoreFromSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("snapshotName") is not None:
         out["snapshot_name"] = data["snapshotName"]
@@ -27,19 +27,19 @@ def deserialize_aws_json_1_1(data: dict) -> RestoreFromSnapshotResponse:
         import capo_redshift_serverless.types.namespace
 
         out["namespace"] = (
-            capo_redshift_serverless.types.namespace.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.namespace._deserialize_aws_json_1_1(
                 data["namespace"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RestoreFromSnapshotResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreFromSnapshotResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "namespace" in value:
         import capo_redshift_serverless.types.namespace
 
-        out["namespace"] = capo_redshift_serverless.types.namespace.redact_sensitive(
+        out["namespace"] = capo_redshift_serverless.types.namespace._redact_sensitive(
             value["namespace"]
         )
     return out

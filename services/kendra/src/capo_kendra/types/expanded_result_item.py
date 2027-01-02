@@ -32,7 +32,7 @@ class ExpandedResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpandedResultItem:
+def _deserialize_aws_json_1_1(data: dict) -> ExpandedResultItem:
     out: ExpandedResultItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpandedResultItem:
         import capo_kendra.types.text_with_highlights
 
         out["document_title"] = (
-            capo_kendra.types.text_with_highlights.deserialize_aws_json_1_1(
+            capo_kendra.types.text_with_highlights._deserialize_aws_json_1_1(
                 data["DocumentTitle"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpandedResultItem:
         import capo_kendra.types.text_with_highlights
 
         out["document_excerpt"] = (
-            capo_kendra.types.text_with_highlights.deserialize_aws_json_1_1(
+            capo_kendra.types.text_with_highlights._deserialize_aws_json_1_1(
                 data["DocumentExcerpt"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpandedResultItem:
         import capo_kendra.types.document_attribute_list
 
         out["document_attributes"] = (
-            capo_kendra.types.document_attribute_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_list._deserialize_aws_json_1_1(
                 data["DocumentAttributes"]
             )
         )

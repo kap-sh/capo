@@ -11,7 +11,7 @@ AnalyticsDataAssociationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsDataAssociationResults:
+def _deserialize_json(data: list) -> AnalyticsDataAssociationResults:
     import capo_connect.types.analytics_data_association_result
 
     out: AnalyticsDataAssociationResults = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnalyticsDataAssociationResults:
         if item is None:
             continue
         out.append(
-            capo_connect.types.analytics_data_association_result.deserialize_json(item)
+            capo_connect.types.analytics_data_association_result._deserialize_json(item)
         )
     return out

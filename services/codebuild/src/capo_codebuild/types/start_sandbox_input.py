@@ -19,7 +19,7 @@ class StartSandboxInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSandboxInput) -> dict:
+def _serialize_aws_json_1_1(value: StartSandboxInput) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["projectName"] = value["project_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: StartSandboxInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartSandboxInput) -> dict:
+def _serialize_cbor(value: StartSandboxInput) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["projectName"] = value["project_name"]
@@ -38,7 +38,7 @@ def serialize_cbor(value: StartSandboxInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartSandboxInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartSandboxInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "idempotency_token" in value:
         out["idempotency_token"] = "*** Sensitive Data Redacted ***"

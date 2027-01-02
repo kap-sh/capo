@@ -15,7 +15,7 @@ class StartLiveTailResponse(TypedDict, closed=True):
     """<p>An object that includes the stream returned by your request. It can include both log events and exceptions.</p>"""
 
 
-def redact_sensitive(value: StartLiveTailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartLiveTailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_stream" in value:
         out["response_stream"] = "*** Streaming Data Redacted ***"

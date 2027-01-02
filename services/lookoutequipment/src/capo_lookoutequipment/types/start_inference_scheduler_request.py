@@ -14,7 +14,7 @@ class StartInferenceSchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartInferenceSchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartInferenceSchedulerRequest) -> dict:
     out: dict = {}
     out["InferenceSchedulerName"] = value["inference_scheduler_name"]
     return out

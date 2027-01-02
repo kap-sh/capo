@@ -14,14 +14,14 @@ class AwsEventsEndpointReplicationConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEventsEndpointReplicationConfigDetails) -> dict:
+def _serialize_json(value: AwsEventsEndpointReplicationConfigDetails) -> dict:
     out: dict = {}
     if "state" in value:
         out["State"] = value["state"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEventsEndpointReplicationConfigDetails:
+def _deserialize_json(data: dict) -> AwsEventsEndpointReplicationConfigDetails:
     out: AwsEventsEndpointReplicationConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         out["state"] = data["State"]

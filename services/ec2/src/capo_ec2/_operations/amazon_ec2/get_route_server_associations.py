@@ -40,7 +40,7 @@ def handle_response(
 ) -> (
     capo_ec2.types.get_route_server_associations_result.GetRouteServerAssociationsResult
 ):
-    out: capo_ec2.types.get_route_server_associations_result.GetRouteServerAssociationsResult = capo_ec2.types.get_route_server_associations_result.deserialize_ec2_query(
+    out: capo_ec2.types.get_route_server_associations_result.GetRouteServerAssociationsResult = capo_ec2.types.get_route_server_associations_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> (
     capo_ec2.types.get_route_server_associations_result.GetRouteServerAssociationsResult
 ):
-    out: capo_ec2.types.get_route_server_associations_result.GetRouteServerAssociationsResult = capo_ec2.types.get_route_server_associations_result.deserialize_ec2_query(
+    out: capo_ec2.types.get_route_server_associations_result.GetRouteServerAssociationsResult = capo_ec2.types.get_route_server_associations_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetRouteServerAssociations"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.get_route_server_associations_request.serialize_ec2_query(
+    capo_ec2.types.get_route_server_associations_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

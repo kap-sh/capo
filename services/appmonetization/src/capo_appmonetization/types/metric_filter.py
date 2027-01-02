@@ -20,23 +20,23 @@ class MetricFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilter) -> dict:
+def _serialize_json(value: MetricFilter) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     import capo_appmonetization.types.filter_operator
 
-    out["operator"] = capo_appmonetization.types.filter_operator.serialize_json(
+    out["operator"] = capo_appmonetization.types.filter_operator._serialize_json(
         value["operator"]
     )
     import capo_appmonetization.types.filter_value_list
 
-    out["values"] = capo_appmonetization.types.filter_value_list.serialize_json(
+    out["values"] = capo_appmonetization.types.filter_value_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetricFilter:
+def _deserialize_json(data: dict) -> MetricFilter:
     out: MetricFilter = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> MetricFilter:
     if data.get("operator") is not None:
         import capo_appmonetization.types.filter_operator
 
-        out["operator"] = capo_appmonetization.types.filter_operator.deserialize_json(
+        out["operator"] = capo_appmonetization.types.filter_operator._deserialize_json(
             data["operator"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> MetricFilter:
     if data.get("values") is not None:
         import capo_appmonetization.types.filter_value_list
 
-        out["values"] = capo_appmonetization.types.filter_value_list.deserialize_json(
+        out["values"] = capo_appmonetization.types.filter_value_list._deserialize_json(
             data["values"]
         )
     else:

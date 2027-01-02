@@ -16,6 +16,6 @@ class DeletePracticeRunConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePracticeRunConfigurationRequest) -> dict:
+def _serialize_json(value: DeletePracticeRunConfigurationRequest) -> dict:
     out: dict = {}
     return out

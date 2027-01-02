@@ -34,7 +34,7 @@ class SrtOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtOutputSettings) -> dict:
+def _serialize_json(value: SrtOutputSettings) -> dict:
     out: dict = {}
     if "buffer_msec" in value:
         out["bufferMsec"] = value["buffer_msec"]
@@ -42,28 +42,30 @@ def serialize_json(value: SrtOutputSettings) -> dict:
         import capo_medialive.types.udp_container_settings
 
         out["containerSettings"] = (
-            capo_medialive.types.udp_container_settings.serialize_json(
+            capo_medialive.types.udp_container_settings._serialize_json(
                 value["container_settings"]
             )
         )
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "encryption_type" in value:
         import capo_medialive.types.srt_encryption_type
 
-        out["encryptionType"] = capo_medialive.types.srt_encryption_type.serialize_json(
-            value["encryption_type"]
+        out["encryptionType"] = (
+            capo_medialive.types.srt_encryption_type._serialize_json(
+                value["encryption_type"]
+            )
         )
     if "latency" in value:
         out["latency"] = value["latency"]
     return out
 
 
-def deserialize_json(data: dict) -> SrtOutputSettings:
+def _deserialize_json(data: dict) -> SrtOutputSettings:
     out: SrtOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("bufferMsec") is not None:
         out["buffer_msec"] = data["bufferMsec"]
@@ -71,21 +73,21 @@ def deserialize_json(data: dict) -> SrtOutputSettings:
         import capo_medialive.types.udp_container_settings
 
         out["container_settings"] = (
-            capo_medialive.types.udp_container_settings.deserialize_json(
+            capo_medialive.types.udp_container_settings._deserialize_json(
                 data["containerSettings"]
             )
         )
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("encryptionType") is not None:
         import capo_medialive.types.srt_encryption_type
 
         out["encryption_type"] = (
-            capo_medialive.types.srt_encryption_type.deserialize_json(
+            capo_medialive.types.srt_encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )

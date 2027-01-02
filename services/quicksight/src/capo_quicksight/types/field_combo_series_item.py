@@ -19,21 +19,21 @@ class FieldComboSeriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldComboSeriesItem) -> dict:
+def _serialize_json(value: FieldComboSeriesItem) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "settings" in value:
         import capo_quicksight.types.combo_chart_series_settings
 
         out["Settings"] = (
-            capo_quicksight.types.combo_chart_series_settings.serialize_json(
+            capo_quicksight.types.combo_chart_series_settings._serialize_json(
                 value["settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldComboSeriesItem:
+def _deserialize_json(data: dict) -> FieldComboSeriesItem:
     out: FieldComboSeriesItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> FieldComboSeriesItem:
         import capo_quicksight.types.combo_chart_series_settings
 
         out["settings"] = (
-            capo_quicksight.types.combo_chart_series_settings.deserialize_json(
+            capo_quicksight.types.combo_chart_series_settings._deserialize_json(
                 data["Settings"]
             )
         )

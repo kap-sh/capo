@@ -11,9 +11,9 @@ GroupByFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByFieldList) -> list:
+def _serialize_json(value: GroupByFieldList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GroupByFieldList:
+def _deserialize_json(data: list) -> GroupByFieldList:
     return [item for item in data if item is not None]

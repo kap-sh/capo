@@ -11,12 +11,12 @@ SessionSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SessionSummaryList:
+def _deserialize_cbor(data: list) -> SessionSummaryList:
     import capo_cloudwatchomni.types.session_summary
 
     out: SessionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.session_summary.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.session_summary._deserialize_cbor(item))
     return out

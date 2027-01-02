@@ -14,7 +14,7 @@ class DescribeDaemonRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDaemonRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDaemonRequest) -> dict:
     out: dict = {}
     out["daemonArn"] = value["daemon_arn"]
     return out

@@ -31,14 +31,14 @@ class ListSnapshotOperationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSnapshotOperationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSnapshotOperationsRequest) -> dict:
     out: dict = {}
     out["SnapshotName"] = value["snapshot_name"]
     if "snapshot_operation" in value:
         import capo_kinesis_analytics_v2.types.snapshot_operation
 
         out["SnapshotOperation"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation._serialize_aws_json_1_1(
                 value["snapshot_operation"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ListSnapshotOperationsRequest) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_operation_status
 
         out["SnapshotOperationStatus"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_status.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_status._serialize_aws_json_1_1(
                 value["snapshot_operation_status"]
             )
         )

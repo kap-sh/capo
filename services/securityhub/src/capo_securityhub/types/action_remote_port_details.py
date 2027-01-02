@@ -17,7 +17,7 @@ class ActionRemotePortDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionRemotePortDetails) -> dict:
+def _serialize_json(value: ActionRemotePortDetails) -> dict:
     out: dict = {}
     if "port" in value:
         out["Port"] = value["port"]
@@ -26,7 +26,7 @@ def serialize_json(value: ActionRemotePortDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActionRemotePortDetails:
+def _deserialize_json(data: dict) -> ActionRemotePortDetails:
     out: ActionRemotePortDetails = {}  # type: ignore[typeddict-item]
     if data.get("Port") is not None:
         out["port"] = data["Port"]

@@ -21,13 +21,13 @@ class WarningDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WarningDetail:
+def _deserialize_query(el: Element) -> WarningDetail:
     out: WarningDetail = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_cloudformation.types.warning_type
 
-        out["type"] = capo_cloudformation.types.warning_type.deserialize_query(
+        out["type"] = capo_cloudformation.types.warning_type._deserialize_query(
             child_type
         )
     child_properties = el.find("Properties")
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> WarningDetail:
         import capo_cloudformation.types.warning_properties
 
         out["properties"] = (
-            capo_cloudformation.types.warning_properties.deserialize_query(
+            capo_cloudformation.types.warning_properties._deserialize_query(
                 child_properties
             )
         )

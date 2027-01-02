@@ -14,13 +14,13 @@ class RegionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionConfiguration) -> dict:
+def _serialize_json(value: RegionConfiguration) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     return out
 
 
-def deserialize_json(data: dict) -> RegionConfiguration:
+def _deserialize_json(data: dict) -> RegionConfiguration:
     out: RegionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

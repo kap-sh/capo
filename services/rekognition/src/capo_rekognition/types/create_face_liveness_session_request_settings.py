@@ -26,13 +26,13 @@ class CreateFaceLivenessSessionRequestSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequestSettings) -> dict:
+def _serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequestSettings) -> dict:
     out: dict = {}
     if "output_config" in value:
         import capo_rekognition.types.liveness_output_config
 
         out["OutputConfig"] = (
-            capo_rekognition.types.liveness_output_config.serialize_aws_json_1_1(
+            capo_rekognition.types.liveness_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequestSettings) -> d
         import capo_rekognition.types.challenge_preferences
 
         out["ChallengePreferences"] = (
-            capo_rekognition.types.challenge_preferences.serialize_aws_json_1_1(
+            capo_rekognition.types.challenge_preferences._serialize_aws_json_1_1(
                 value["challenge_preferences"]
             )
         )

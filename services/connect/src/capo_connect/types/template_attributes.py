@@ -19,12 +19,12 @@ class TemplateAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateAttributes) -> dict:
+def _serialize_json(value: TemplateAttributes) -> dict:
     out: dict = {}
     if "custom_attributes" in value:
         import capo_connect.types.attributes
 
-        out["CustomAttributes"] = capo_connect.types.attributes.serialize_json(
+        out["CustomAttributes"] = capo_connect.types.attributes._serialize_json(
             value["custom_attributes"]
         )
     if "customer_profile_attributes" in value:

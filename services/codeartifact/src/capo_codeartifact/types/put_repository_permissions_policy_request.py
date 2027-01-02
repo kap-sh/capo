@@ -28,7 +28,7 @@ class PutRepositoryPermissionsPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRepositoryPermissionsPolicyRequest) -> dict:
+def _serialize_json(value: PutRepositoryPermissionsPolicyRequest) -> dict:
     out: dict = {}
     if "policy_revision" in value:
         out["policyRevision"] = value["policy_revision"]

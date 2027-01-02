@@ -21,7 +21,7 @@ class ToolUseResultData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolUseResultData) -> dict:
+def _serialize_json(value: ToolUseResultData) -> dict:
     out: dict = {}
     out["toolUseId"] = value["tool_use_id"]
     out["toolName"] = value["tool_name"]
@@ -31,7 +31,7 @@ def serialize_json(value: ToolUseResultData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ToolUseResultData:
+def _deserialize_json(data: dict) -> ToolUseResultData:
     out: ToolUseResultData = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:
         out["tool_use_id"] = data["toolUseId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ToolUseResultData:
     return out
 
 
-def redact_sensitive(value: ToolUseResultData) -> dict[str, Any]:
+def _redact_sensitive(value: ToolUseResultData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tool_result" in value:
         out["tool_result"] = "*** Sensitive Data Redacted ***"

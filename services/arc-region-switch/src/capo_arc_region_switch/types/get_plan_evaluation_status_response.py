@@ -34,7 +34,7 @@ class GetPlanEvaluationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
     out: GetPlanEvaluationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:
         out["plan_arn"] = data["planArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["last_evaluation_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastEvaluationTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
         import capo_arc_region_switch.types.evaluation_status
 
         out["evaluation_state"] = (
-            capo_arc_region_switch.types.evaluation_status.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.evaluation_status._deserialize_aws_json_1_0(
                 data["evaluationState"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
         import capo_arc_region_switch.types.plan_warnings
 
         out["warnings"] = (
-            capo_arc_region_switch.types.plan_warnings.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.plan_warnings._deserialize_aws_json_1_0(
                 data["warnings"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPlanEvaluationStatusResponse:
+def _deserialize_cbor(data: dict) -> GetPlanEvaluationStatusResponse:
     out: GetPlanEvaluationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:
         out["plan_arn"] = data["planArn"]
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> GetPlanEvaluationStatusResponse:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["last_evaluation_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["lastEvaluationTime"]
             )
         )
@@ -96,14 +96,14 @@ def deserialize_cbor(data: dict) -> GetPlanEvaluationStatusResponse:
         import capo_arc_region_switch.types.evaluation_status
 
         out["evaluation_state"] = (
-            capo_arc_region_switch.types.evaluation_status.deserialize_cbor(
+            capo_arc_region_switch.types.evaluation_status._deserialize_cbor(
                 data["evaluationState"]
             )
         )
     if data.get("warnings") is not None:
         import capo_arc_region_switch.types.plan_warnings
 
-        out["warnings"] = capo_arc_region_switch.types.plan_warnings.deserialize_cbor(
+        out["warnings"] = capo_arc_region_switch.types.plan_warnings._deserialize_cbor(
             data["warnings"]
         )
     if data.get("nextToken") is not None:

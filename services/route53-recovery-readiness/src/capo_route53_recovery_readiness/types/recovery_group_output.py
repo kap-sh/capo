@@ -29,13 +29,13 @@ class RecoveryGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryGroupOutput:
+def _deserialize_json(data: dict) -> RecoveryGroupOutput:
     out: RecoveryGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("cells") is not None:
         import capo_route53_recovery_readiness.types.__list_of__string
 
         out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of__string._deserialize_json(
                 data["cells"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RecoveryGroupOutput:
     if data.get("tags") is not None:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._deserialize_json(
             data["tags"]
         )
     return out

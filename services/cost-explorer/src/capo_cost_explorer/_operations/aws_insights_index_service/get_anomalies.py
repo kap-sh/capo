@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_cost_explorer.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.get_anomalies_response.GetAnomaliesResponse:
     out: capo_cost_explorer.types.get_anomalies_response.GetAnomaliesResponse = (
-        capo_cost_explorer.types.get_anomalies_response.deserialize_aws_json_1_1(
+        capo_cost_explorer.types.get_anomalies_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.get_anomalies_response.GetAnomaliesResponse:
     out: capo_cost_explorer.types.get_anomalies_response.GetAnomaliesResponse = (
-        capo_cost_explorer.types.get_anomalies_response.deserialize_aws_json_1_1(
+        capo_cost_explorer.types.get_anomalies_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -112,7 +112,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSInsightsIndexService.GetAnomalies"
     body: bytes | None = json.dumps(
-        capo_cost_explorer.types.get_anomalies_request.serialize_aws_json_1_1(input_),
+        capo_cost_explorer.types.get_anomalies_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

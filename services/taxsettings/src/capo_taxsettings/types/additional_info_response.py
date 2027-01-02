@@ -171,13 +171,13 @@ class AdditionalInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalInfoResponse:
+def _deserialize_json(data: dict) -> AdditionalInfoResponse:
     out: AdditionalInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("malaysiaAdditionalInfo") is not None:
         import capo_taxsettings.types.malaysia_additional_info
 
         out["malaysia_additional_info"] = (
-            capo_taxsettings.types.malaysia_additional_info.deserialize_json(
+            capo_taxsettings.types.malaysia_additional_info._deserialize_json(
                 data["malaysiaAdditionalInfo"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.israel_additional_info
 
         out["israel_additional_info"] = (
-            capo_taxsettings.types.israel_additional_info.deserialize_json(
+            capo_taxsettings.types.israel_additional_info._deserialize_json(
                 data["israelAdditionalInfo"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.estonia_additional_info
 
         out["estonia_additional_info"] = (
-            capo_taxsettings.types.estonia_additional_info.deserialize_json(
+            capo_taxsettings.types.estonia_additional_info._deserialize_json(
                 data["estoniaAdditionalInfo"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.canada_additional_info
 
         out["canada_additional_info"] = (
-            capo_taxsettings.types.canada_additional_info.deserialize_json(
+            capo_taxsettings.types.canada_additional_info._deserialize_json(
                 data["canadaAdditionalInfo"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.brazil_additional_info
 
         out["brazil_additional_info"] = (
-            capo_taxsettings.types.brazil_additional_info.deserialize_json(
+            capo_taxsettings.types.brazil_additional_info._deserialize_json(
                 data["brazilAdditionalInfo"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.spain_additional_info
 
         out["spain_additional_info"] = (
-            capo_taxsettings.types.spain_additional_info.deserialize_json(
+            capo_taxsettings.types.spain_additional_info._deserialize_json(
                 data["spainAdditionalInfo"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.kenya_additional_info
 
         out["kenya_additional_info"] = (
-            capo_taxsettings.types.kenya_additional_info.deserialize_json(
+            capo_taxsettings.types.kenya_additional_info._deserialize_json(
                 data["kenyaAdditionalInfo"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.south_korea_additional_info
 
         out["south_korea_additional_info"] = (
-            capo_taxsettings.types.south_korea_additional_info.deserialize_json(
+            capo_taxsettings.types.south_korea_additional_info._deserialize_json(
                 data["southKoreaAdditionalInfo"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.turkey_additional_info
 
         out["turkey_additional_info"] = (
-            capo_taxsettings.types.turkey_additional_info.deserialize_json(
+            capo_taxsettings.types.turkey_additional_info._deserialize_json(
                 data["turkeyAdditionalInfo"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.georgia_additional_info
 
         out["georgia_additional_info"] = (
-            capo_taxsettings.types.georgia_additional_info.deserialize_json(
+            capo_taxsettings.types.georgia_additional_info._deserialize_json(
                 data["georgiaAdditionalInfo"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.italy_additional_info
 
         out["italy_additional_info"] = (
-            capo_taxsettings.types.italy_additional_info.deserialize_json(
+            capo_taxsettings.types.italy_additional_info._deserialize_json(
                 data["italyAdditionalInfo"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.romania_additional_info
 
         out["romania_additional_info"] = (
-            capo_taxsettings.types.romania_additional_info.deserialize_json(
+            capo_taxsettings.types.romania_additional_info._deserialize_json(
                 data["romaniaAdditionalInfo"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.ukraine_additional_info
 
         out["ukraine_additional_info"] = (
-            capo_taxsettings.types.ukraine_additional_info.deserialize_json(
+            capo_taxsettings.types.ukraine_additional_info._deserialize_json(
                 data["ukraineAdditionalInfo"]
             )
         )
@@ -281,7 +281,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.poland_additional_info
 
         out["poland_additional_info"] = (
-            capo_taxsettings.types.poland_additional_info.deserialize_json(
+            capo_taxsettings.types.poland_additional_info._deserialize_json(
                 data["polandAdditionalInfo"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.saudi_arabia_additional_info
 
         out["saudi_arabia_additional_info"] = (
-            capo_taxsettings.types.saudi_arabia_additional_info.deserialize_json(
+            capo_taxsettings.types.saudi_arabia_additional_info._deserialize_json(
                 data["saudiArabiaAdditionalInfo"]
             )
         )
@@ -297,7 +297,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.india_additional_info
 
         out["india_additional_info"] = (
-            capo_taxsettings.types.india_additional_info.deserialize_json(
+            capo_taxsettings.types.india_additional_info._deserialize_json(
                 data["indiaAdditionalInfo"]
             )
         )
@@ -305,7 +305,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.indonesia_additional_info
 
         out["indonesia_additional_info"] = (
-            capo_taxsettings.types.indonesia_additional_info.deserialize_json(
+            capo_taxsettings.types.indonesia_additional_info._deserialize_json(
                 data["indonesiaAdditionalInfo"]
             )
         )
@@ -313,7 +313,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.vietnam_additional_info
 
         out["vietnam_additional_info"] = (
-            capo_taxsettings.types.vietnam_additional_info.deserialize_json(
+            capo_taxsettings.types.vietnam_additional_info._deserialize_json(
                 data["vietnamAdditionalInfo"]
             )
         )
@@ -321,7 +321,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.egypt_additional_info
 
         out["egypt_additional_info"] = (
-            capo_taxsettings.types.egypt_additional_info.deserialize_json(
+            capo_taxsettings.types.egypt_additional_info._deserialize_json(
                 data["egyptAdditionalInfo"]
             )
         )
@@ -329,7 +329,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.greece_additional_info
 
         out["greece_additional_info"] = (
-            capo_taxsettings.types.greece_additional_info.deserialize_json(
+            capo_taxsettings.types.greece_additional_info._deserialize_json(
                 data["greeceAdditionalInfo"]
             )
         )
@@ -337,7 +337,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.uzbekistan_additional_info
 
         out["uzbekistan_additional_info"] = (
-            capo_taxsettings.types.uzbekistan_additional_info.deserialize_json(
+            capo_taxsettings.types.uzbekistan_additional_info._deserialize_json(
                 data["uzbekistanAdditionalInfo"]
             )
         )
@@ -345,7 +345,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.philippines_additional_info
 
         out["philippines_additional_info"] = (
-            capo_taxsettings.types.philippines_additional_info.deserialize_json(
+            capo_taxsettings.types.philippines_additional_info._deserialize_json(
                 data["philippinesAdditionalInfo"]
             )
         )
@@ -353,7 +353,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.belgium_additional_info
 
         out["belgium_additional_info"] = (
-            capo_taxsettings.types.belgium_additional_info.deserialize_json(
+            capo_taxsettings.types.belgium_additional_info._deserialize_json(
                 data["belgiumAdditionalInfo"]
             )
         )
@@ -361,7 +361,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.chile_additional_info
 
         out["chile_additional_info"] = (
-            capo_taxsettings.types.chile_additional_info.deserialize_json(
+            capo_taxsettings.types.chile_additional_info._deserialize_json(
                 data["chileAdditionalInfo"]
             )
         )
@@ -369,7 +369,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.france_additional_info
 
         out["france_additional_info"] = (
-            capo_taxsettings.types.france_additional_info.deserialize_json(
+            capo_taxsettings.types.france_additional_info._deserialize_json(
                 data["franceAdditionalInfo"]
             )
         )
@@ -377,7 +377,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.monaco_additional_info
 
         out["monaco_additional_info"] = (
-            capo_taxsettings.types.monaco_additional_info.deserialize_json(
+            capo_taxsettings.types.monaco_additional_info._deserialize_json(
                 data["monacoAdditionalInfo"]
             )
         )
@@ -385,7 +385,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.germany_additional_info
 
         out["germany_additional_info"] = (
-            capo_taxsettings.types.germany_additional_info.deserialize_json(
+            capo_taxsettings.types.germany_additional_info._deserialize_json(
                 data["germanyAdditionalInfo"]
             )
         )
@@ -393,7 +393,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.mexico_additional_info
 
         out["mexico_additional_info"] = (
-            capo_taxsettings.types.mexico_additional_info.deserialize_json(
+            capo_taxsettings.types.mexico_additional_info._deserialize_json(
                 data["mexicoAdditionalInfo"]
             )
         )
@@ -401,7 +401,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.colombia_additional_info
 
         out["colombia_additional_info"] = (
-            capo_taxsettings.types.colombia_additional_info.deserialize_json(
+            capo_taxsettings.types.colombia_additional_info._deserialize_json(
                 data["colombiaAdditionalInfo"]
             )
         )
@@ -409,7 +409,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.united_arab_emirates_additional_info
 
         out["united_arab_emirates_additional_info"] = (
-            capo_taxsettings.types.united_arab_emirates_additional_info.deserialize_json(
+            capo_taxsettings.types.united_arab_emirates_additional_info._deserialize_json(
                 data["unitedArabEmiratesAdditionalInfo"]
             )
         )
@@ -417,7 +417,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.norway_additional_info
 
         out["norway_additional_info"] = (
-            capo_taxsettings.types.norway_additional_info.deserialize_json(
+            capo_taxsettings.types.norway_additional_info._deserialize_json(
                 data["norwayAdditionalInfo"]
             )
         )
@@ -425,7 +425,7 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         import capo_taxsettings.types.new_zealand_additional_info
 
         out["new_zealand_additional_info"] = (
-            capo_taxsettings.types.new_zealand_additional_info.deserialize_json(
+            capo_taxsettings.types.new_zealand_additional_info._deserialize_json(
                 data["newZealandAdditionalInfo"]
             )
         )

@@ -18,14 +18,14 @@ class MonitorInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MonitorInstancesResult:
+def _deserialize_ec2_query(el: Element) -> MonitorInstancesResult:
     out: MonitorInstancesResult = {}  # type: ignore[typeddict-item]
     child_instance_monitorings = el.find("instancesSet")
     if child_instance_monitorings is not None:
         import capo_ec2.types.instance_monitoring_list
 
         out["instance_monitorings"] = (
-            capo_ec2.types.instance_monitoring_list.deserialize_ec2_query(
+            capo_ec2.types.instance_monitoring_list._deserialize_ec2_query(
                 child_instance_monitorings
             )
         )

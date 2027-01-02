@@ -46,15 +46,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCidrCollectionException":
-            raise capo_route_53.errors.no_such_cidr_collection_exception.NoSuchCidrCollectionException.from_xml(
+            raise capo_route_53.errors.no_such_cidr_collection_exception.NoSuchCidrCollectionException._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCidrLocationException":
-            raise capo_route_53.errors.no_such_cidr_location_exception.NoSuchCidrLocationException.from_xml(
+            raise capo_route_53.errors.no_such_cidr_location_exception.NoSuchCidrLocationException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_cidr_blocks_response.ListCidrBlocksResponse:
     out: capo_route_53.types.list_cidr_blocks_response.ListCidrBlocksResponse = (
-        capo_route_53.types.list_cidr_blocks_response.deserialize_xml(
+        capo_route_53.types.list_cidr_blocks_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_cidr_blocks_response.ListCidrBlocksResponse:
     out: capo_route_53.types.list_cidr_blocks_response.ListCidrBlocksResponse = (
-        capo_route_53.types.list_cidr_blocks_response.deserialize_xml(
+        capo_route_53.types.list_cidr_blocks_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )

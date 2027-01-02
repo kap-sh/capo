@@ -17,7 +17,7 @@ class DeleteResourcePolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourcePolicyInput) -> dict:
+def _serialize_json(value: DeleteResourcePolicyInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["policyId"] = value["policy_id"]

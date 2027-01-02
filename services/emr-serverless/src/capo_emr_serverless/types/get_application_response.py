@@ -16,12 +16,12 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("application") is not None:
         import capo_emr_serverless.types.application
 
-        out["application"] = capo_emr_serverless.types.application.deserialize_json(
+        out["application"] = capo_emr_serverless.types.application._deserialize_json(
             data["application"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     return out
 
 
-def redact_sensitive(value: GetApplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetApplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application" in value:
         import capo_emr_serverless.types.application
 
-        out["application"] = capo_emr_serverless.types.application.redact_sensitive(
+        out["application"] = capo_emr_serverless.types.application._redact_sensitive(
             value["application"]
         )
     return out

@@ -11,7 +11,7 @@ ClientSecretDescriptorListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClientSecretDescriptorListType:
+def _deserialize_aws_json_1_1(data: list) -> ClientSecretDescriptorListType:
     import capo_cognito_identity_provider.types.client_secret_descriptor_type
 
     out: ClientSecretDescriptorListType = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ClientSecretDescriptorListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.client_secret_descriptor_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_secret_descriptor_type._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ClientSecretDescriptorListType) -> list[Any]:
+def _redact_sensitive(value: ClientSecretDescriptorListType) -> list[Any]:
     import capo_cognito_identity_provider.types.client_secret_descriptor_type
 
     return [
-        capo_cognito_identity_provider.types.client_secret_descriptor_type.redact_sensitive(
+        capo_cognito_identity_provider.types.client_secret_descriptor_type._redact_sensitive(
             item
         )
         for item in value

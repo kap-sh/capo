@@ -9,12 +9,12 @@ QualificationList: TypeAlias = list["capo_mturk.types.qualification.Qualificatio
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QualificationList:
+def _deserialize_aws_json_1_1(data: list) -> QualificationList:
     import capo_mturk.types.qualification
 
     out: QualificationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mturk.types.qualification.deserialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.qualification._deserialize_aws_json_1_1(item))
     return out

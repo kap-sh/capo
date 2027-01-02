@@ -14,14 +14,14 @@ class BedrockKnowledgeStoreExactResponseFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockKnowledgeStoreExactResponseFields) -> dict:
+def _serialize_json(value: BedrockKnowledgeStoreExactResponseFields) -> dict:
     out: dict = {}
     if "answer_field" in value:
         out["answerField"] = value["answer_field"]
     return out
 
 
-def deserialize_json(data: dict) -> BedrockKnowledgeStoreExactResponseFields:
+def _deserialize_json(data: dict) -> BedrockKnowledgeStoreExactResponseFields:
     out: BedrockKnowledgeStoreExactResponseFields = {}  # type: ignore[typeddict-item]
     if data.get("answerField") is not None:
         out["answer_field"] = data["answerField"]

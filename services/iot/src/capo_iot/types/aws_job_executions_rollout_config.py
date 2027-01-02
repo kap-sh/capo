@@ -21,7 +21,7 @@ class AwsJobExecutionsRolloutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsJobExecutionsRolloutConfig) -> dict:
+def _serialize_json(value: AwsJobExecutionsRolloutConfig) -> dict:
     out: dict = {}
     if "maximum_per_minute" in value:
         out["maximumPerMinute"] = value["maximum_per_minute"]
@@ -29,14 +29,14 @@ def serialize_json(value: AwsJobExecutionsRolloutConfig) -> dict:
         import capo_iot.types.aws_job_exponential_rollout_rate
 
         out["exponentialRate"] = (
-            capo_iot.types.aws_job_exponential_rollout_rate.serialize_json(
+            capo_iot.types.aws_job_exponential_rollout_rate._serialize_json(
                 value["exponential_rate"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsJobExecutionsRolloutConfig:
+def _deserialize_json(data: dict) -> AwsJobExecutionsRolloutConfig:
     out: AwsJobExecutionsRolloutConfig = {}  # type: ignore[typeddict-item]
     if data.get("maximumPerMinute") is not None:
         out["maximum_per_minute"] = data["maximumPerMinute"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AwsJobExecutionsRolloutConfig:
         import capo_iot.types.aws_job_exponential_rollout_rate
 
         out["exponential_rate"] = (
-            capo_iot.types.aws_job_exponential_rollout_rate.deserialize_json(
+            capo_iot.types.aws_job_exponential_rollout_rate._deserialize_json(
                 data["exponentialRate"]
             )
         )

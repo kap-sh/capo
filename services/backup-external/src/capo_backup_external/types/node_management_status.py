@@ -14,5 +14,5 @@ NodeManagementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NodeManagementStatus:
+def _deserialize_json(data: str) -> NodeManagementStatus:
     return cast(NodeManagementStatus, data)

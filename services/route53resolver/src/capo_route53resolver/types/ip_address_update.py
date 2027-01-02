@@ -23,7 +23,7 @@ class IpAddressUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddressUpdate) -> dict:
+def _serialize_aws_json_1_1(value: IpAddressUpdate) -> dict:
     out: dict = {}
     if "ip_id" in value:
         out["IpId"] = value["ip_id"]

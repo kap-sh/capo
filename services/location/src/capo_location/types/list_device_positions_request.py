@@ -24,7 +24,7 @@ class ListDevicePositionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevicePositionsRequest) -> dict:
+def _serialize_json(value: ListDevicePositionsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -34,20 +34,20 @@ def serialize_json(value: ListDevicePositionsRequest) -> dict:
         import capo_location.types.tracking_filter_geometry
 
         out["FilterGeometry"] = (
-            capo_location.types.tracking_filter_geometry.serialize_json(
+            capo_location.types.tracking_filter_geometry._serialize_json(
                 value["filter_geometry"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListDevicePositionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListDevicePositionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_geometry" in value:
         import capo_location.types.tracking_filter_geometry
 
         out["filter_geometry"] = (
-            capo_location.types.tracking_filter_geometry.redact_sensitive(
+            capo_location.types.tracking_filter_geometry._redact_sensitive(
                 value["filter_geometry"]
             )
         )

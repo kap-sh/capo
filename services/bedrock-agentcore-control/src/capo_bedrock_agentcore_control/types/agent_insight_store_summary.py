@@ -34,7 +34,7 @@ class AgentInsightStoreSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentInsightStoreSummary:
+def _deserialize_json(data: dict) -> AgentInsightStoreSummary:
     out: AgentInsightStoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentInsightStoreArn") is not None:
         out["agent_insight_store_arn"] = data["agentInsightStoreArn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AgentInsightStoreSummary:
         import capo_bedrock_agentcore_control.types.agent_insight_store_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_status._deserialize_json(
                 data["status"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AgentInsightStoreSummary:
         import capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status
 
         out["enablement_status"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status._deserialize_json(
                 data["enablementStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AgentInsightStoreSummary:
         import capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AgentInsightStoreSummary:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AgentInsightStoreSummary:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

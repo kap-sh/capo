@@ -14,9 +14,9 @@ H264CodecProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264CodecProfile) -> str:
+def _serialize_json(value: H264CodecProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264CodecProfile:
+def _deserialize_json(data: str) -> H264CodecProfile:
     return cast(H264CodecProfile, data)

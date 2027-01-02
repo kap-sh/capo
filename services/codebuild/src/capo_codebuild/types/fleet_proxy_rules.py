@@ -11,42 +11,44 @@ FleetProxyRules: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetProxyRules) -> list:
+def _serialize_aws_json_1_1(value: FleetProxyRules) -> list:
     import capo_codebuild.types.fleet_proxy_rule
 
     out: list = []
     for item in value:
-        out.append(capo_codebuild.types.fleet_proxy_rule.serialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.fleet_proxy_rule._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> FleetProxyRules:
+def _deserialize_aws_json_1_1(data: list) -> FleetProxyRules:
     import capo_codebuild.types.fleet_proxy_rule
 
     out: FleetProxyRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.fleet_proxy_rule.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_codebuild.types.fleet_proxy_rule._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetProxyRules) -> list:
+def _serialize_cbor(value: FleetProxyRules) -> list:
     import capo_codebuild.types.fleet_proxy_rule
 
     out: list = []
     for item in value:
-        out.append(capo_codebuild.types.fleet_proxy_rule.serialize_cbor(item))
+        out.append(capo_codebuild.types.fleet_proxy_rule._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> FleetProxyRules:
+def _deserialize_cbor(data: list) -> FleetProxyRules:
     import capo_codebuild.types.fleet_proxy_rule
 
     out: FleetProxyRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.fleet_proxy_rule.deserialize_cbor(item))
+        out.append(capo_codebuild.types.fleet_proxy_rule._deserialize_cbor(item))
     return out

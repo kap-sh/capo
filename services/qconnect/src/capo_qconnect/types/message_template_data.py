@@ -76,7 +76,7 @@ class MessageTemplateData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageTemplateData:
+def _deserialize_json(data: dict) -> MessageTemplateData:
     out: MessageTemplateData = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateArn") is not None:
         out["message_template_arn"] = data["messageTemplateArn"]
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> MessageTemplateData:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.deserialize_json(
+            capo_qconnect.types.message_template_content_provider._deserialize_json(
                 data["content"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> MessageTemplateData:
         import capo_qconnect.types.message_template_source_configuration_summary
 
         out["source_configuration_summary"] = (
-            capo_qconnect.types.message_template_source_configuration_summary.deserialize_json(
+            capo_qconnect.types.message_template_source_configuration_summary._deserialize_json(
                 data["sourceConfigurationSummary"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> MessageTemplateData:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.deserialize_json(
+            capo_qconnect.types.grouping_configuration._deserialize_json(
                 data["groupingConfiguration"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> MessageTemplateData:
         import capo_qconnect.types.message_template_attributes
 
         out["default_attributes"] = (
-            capo_qconnect.types.message_template_attributes.deserialize_json(
+            capo_qconnect.types.message_template_attributes._deserialize_json(
                 data["defaultAttributes"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> MessageTemplateData:
         import capo_qconnect.types.message_template_attribute_type_list
 
         out["attribute_types"] = (
-            capo_qconnect.types.message_template_attribute_type_list.deserialize_json(
+            capo_qconnect.types.message_template_attribute_type_list._deserialize_json(
                 data["attributeTypes"]
             )
         )
@@ -183,11 +183,11 @@ def deserialize_json(data: dict) -> MessageTemplateData:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: MessageTemplateData) -> dict[str, Any]:
+def _redact_sensitive(value: MessageTemplateData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel" in value:
         out["channel"] = "*** Sensitive Data Redacted ***"
@@ -195,7 +195,7 @@ def redact_sensitive(value: MessageTemplateData) -> dict[str, Any]:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_content_provider._redact_sensitive(
                 value["content"]
             )
         )
@@ -203,7 +203,7 @@ def redact_sensitive(value: MessageTemplateData) -> dict[str, Any]:
         import capo_qconnect.types.message_template_source_configuration_summary
 
         out["source_configuration_summary"] = (
-            capo_qconnect.types.message_template_source_configuration_summary.redact_sensitive(
+            capo_qconnect.types.message_template_source_configuration_summary._redact_sensitive(
                 value["source_configuration_summary"]
             )
         )
@@ -211,7 +211,7 @@ def redact_sensitive(value: MessageTemplateData) -> dict[str, Any]:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.redact_sensitive(
+            capo_qconnect.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )
@@ -219,7 +219,7 @@ def redact_sensitive(value: MessageTemplateData) -> dict[str, Any]:
         import capo_qconnect.types.message_template_attributes
 
         out["default_attributes"] = (
-            capo_qconnect.types.message_template_attributes.redact_sensitive(
+            capo_qconnect.types.message_template_attributes._redact_sensitive(
                 value["default_attributes"]
             )
         )

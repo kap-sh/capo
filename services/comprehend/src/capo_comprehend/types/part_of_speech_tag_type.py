@@ -25,10 +25,10 @@ PartOfSpeechTagType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> PartOfSpeechTagType:
+def _deserialize_aws_json_1_1(data: str) -> PartOfSpeechTagType:
     return cast(PartOfSpeechTagType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> PartOfSpeechTagType:
+def _deserialize_cbor(data: str) -> PartOfSpeechTagType:
     return cast(PartOfSpeechTagType, data)

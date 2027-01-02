@@ -16,7 +16,7 @@ class SavedObjectIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavedObjectIdentifier) -> dict:
+def _serialize_json(value: SavedObjectIdentifier) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["id"] = value["id"]

@@ -34,7 +34,7 @@ class ConfigurableUpfrontPricingTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTerm:
+def _deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTerm:
     out: ConfigurableUpfrontPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTerm:
         import capo_marketplace_agreement.types.configurable_upfront_rate_card_list
 
         out["rate_cards"] = (
-            capo_marketplace_agreement.types.configurable_upfront_rate_card_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.configurable_upfront_rate_card_list._deserialize_aws_json_1_0(
                 data["rateCards"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTerm:
         import capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration
 
         out["configuration"] = (
-            capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTerm:
+def _deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTerm:
     out: ConfigurableUpfrontPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTerm:
         import capo_marketplace_agreement.types.configurable_upfront_rate_card_list
 
         out["rate_cards"] = (
-            capo_marketplace_agreement.types.configurable_upfront_rate_card_list.deserialize_cbor(
+            capo_marketplace_agreement.types.configurable_upfront_rate_card_list._deserialize_cbor(
                 data["rateCards"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTerm:
         import capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration
 
         out["configuration"] = (
-            capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration.deserialize_cbor(
+            capo_marketplace_agreement.types.configurable_upfront_pricing_term_configuration._deserialize_cbor(
                 data["configuration"]
             )
         )

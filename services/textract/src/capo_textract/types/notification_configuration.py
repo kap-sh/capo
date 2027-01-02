@@ -16,12 +16,12 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: NotificationConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.event_bridge_configuration
 
     out["EventBridgeConfiguration"] = (
-        capo_textract.types.event_bridge_configuration.serialize_aws_json_1_1(
+        capo_textract.types.event_bridge_configuration._serialize_aws_json_1_1(
             value["event_bridge_configuration"]
         )
     )
@@ -29,12 +29,12 @@ def serialize_aws_json_1_1(value: NotificationConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NotificationConfiguration) -> dict:
+def _serialize_cbor(value: NotificationConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.event_bridge_configuration
 
     out["EventBridgeConfiguration"] = (
-        capo_textract.types.event_bridge_configuration.serialize_cbor(
+        capo_textract.types.event_bridge_configuration._serialize_cbor(
             value["event_bridge_configuration"]
         )
     )

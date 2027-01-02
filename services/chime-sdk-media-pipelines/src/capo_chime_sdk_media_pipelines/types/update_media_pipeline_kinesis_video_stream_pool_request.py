@@ -19,13 +19,13 @@ class UpdateMediaPipelineKinesisVideoStreamPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMediaPipelineKinesisVideoStreamPoolRequest) -> dict:
+def _serialize_json(value: UpdateMediaPipelineKinesisVideoStreamPoolRequest) -> dict:
     out: dict = {}
     if "stream_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update
 
         out["StreamConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update.serialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update._serialize_json(
                 value["stream_configuration"]
             )
         )

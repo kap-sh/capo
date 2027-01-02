@@ -11,7 +11,7 @@ AccessProfileSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AccessProfileSummaryList:
+def _deserialize_cbor(data: list) -> AccessProfileSummaryList:
     import capo_cloudwatchomni.types.access_profile_summary
 
     out: AccessProfileSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> AccessProfileSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.access_profile_summary.deserialize_cbor(item)
+            capo_cloudwatchomni.types.access_profile_summary._deserialize_cbor(item)
         )
     return out

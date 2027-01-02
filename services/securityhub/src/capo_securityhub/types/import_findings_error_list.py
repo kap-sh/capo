@@ -11,12 +11,12 @@ ImportFindingsErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImportFindingsErrorList:
+def _deserialize_json(data: list) -> ImportFindingsErrorList:
     import capo_securityhub.types.import_findings_error
 
     out: ImportFindingsErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.import_findings_error.deserialize_json(item))
+        out.append(capo_securityhub.types.import_findings_error._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ __listOfAutomatedDiscoveryAccountUpdateError: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAutomatedDiscoveryAccountUpdateError:
+def _deserialize_json(data: list) -> __listOfAutomatedDiscoveryAccountUpdateError:
     import capo_macie2.types.automated_discovery_account_update_error
 
     out: __listOfAutomatedDiscoveryAccountUpdateError = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfAutomatedDiscoveryAccountUpdateError
         if item is None:
             continue
         out.append(
-            capo_macie2.types.automated_discovery_account_update_error.deserialize_json(
+            capo_macie2.types.automated_discovery_account_update_error._deserialize_json(
                 item
             )
         )

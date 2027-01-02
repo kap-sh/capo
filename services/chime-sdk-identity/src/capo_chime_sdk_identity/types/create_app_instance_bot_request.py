@@ -31,7 +31,7 @@ class CreateAppInstanceBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppInstanceBotRequest) -> dict:
+def _serialize_json(value: CreateAppInstanceBotRequest) -> dict:
     out: dict = {}
     out["AppInstanceArn"] = value["app_instance_arn"]
     if "name" in value:
@@ -42,18 +42,18 @@ def serialize_json(value: CreateAppInstanceBotRequest) -> dict:
     if "tags" in value:
         import capo_chime_sdk_identity.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_identity.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_identity.types.tag_list._serialize_json(
             value["tags"]
         )
     import capo_chime_sdk_identity.types.configuration
 
-    out["Configuration"] = capo_chime_sdk_identity.types.configuration.serialize_json(
+    out["Configuration"] = capo_chime_sdk_identity.types.configuration._serialize_json(
         value["configuration"]
     )
     return out
 
 
-def redact_sensitive(value: CreateAppInstanceBotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppInstanceBotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -62,7 +62,7 @@ def redact_sensitive(value: CreateAppInstanceBotRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_chime_sdk_identity.types.tag_list
 
-        out["tags"] = capo_chime_sdk_identity.types.tag_list.redact_sensitive(
+        out["tags"] = capo_chime_sdk_identity.types.tag_list._redact_sensitive(
             value["tags"]
         )
     return out

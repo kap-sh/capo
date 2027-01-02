@@ -31,7 +31,7 @@ class GetAbuseReportStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAbuseReportStatusResponse:
+def _deserialize_json(data: dict) -> GetAbuseReportStatusResponse:
     out: GetAbuseReportStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetAbuseReportStatusResponse:
         import capo_abuse_signal.types.report_submission_status
 
         out["status"] = (
-            capo_abuse_signal.types.report_submission_status.deserialize_json(
+            capo_abuse_signal.types.report_submission_status._deserialize_json(
                 data["status"]
             )
         )
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> GetAbuseReportStatusResponse:
     if data.get("reasonCode") is not None:
         import capo_abuse_signal.types.reason_code
 
-        out["reason_code"] = capo_abuse_signal.types.reason_code.deserialize_json(
+        out["reason_code"] = capo_abuse_signal.types.reason_code._deserialize_json(
             data["reasonCode"]
         )
     if data.get("submittedAt") is not None:
         import capo_abuse_signal.types._prelude.timestamp
 
         out["submitted_at"] = (
-            capo_abuse_signal.types._prelude.timestamp.deserialize_json(
+            capo_abuse_signal.types._prelude.timestamp._deserialize_json(
                 data["submittedAt"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetAbuseReportStatusResponse:
         import capo_abuse_signal.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_abuse_signal.types._prelude.timestamp.deserialize_json(
+            capo_abuse_signal.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

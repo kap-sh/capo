@@ -16,7 +16,7 @@ class DeleteModelPackageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelPackageInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteModelPackageInput) -> dict:
     out: dict = {}
     if "model_package_name" in value:
         out["ModelPackageName"] = value["model_package_name"]

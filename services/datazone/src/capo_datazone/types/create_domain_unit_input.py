@@ -28,7 +28,7 @@ class CreateDomainUnitInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainUnitInput) -> dict:
+def _serialize_json(value: CreateDomainUnitInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["parentDomainUnitIdentifier"] = value["parent_domain_unit_identifier"]
@@ -39,7 +39,7 @@ def serialize_json(value: CreateDomainUnitInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDomainUnitInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDomainUnitInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

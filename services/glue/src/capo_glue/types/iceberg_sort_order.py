@@ -17,20 +17,20 @@ class IcebergSortOrder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergSortOrder) -> dict:
+def _serialize_aws_json_1_1(value: IcebergSortOrder) -> dict:
     out: dict = {}
     out["OrderId"] = value.get("order_id", 0)
     import capo_glue.types.iceberg_sort_order_field_list
 
     out["Fields"] = (
-        capo_glue.types.iceberg_sort_order_field_list.serialize_aws_json_1_1(
+        capo_glue.types.iceberg_sort_order_field_list._serialize_aws_json_1_1(
             value["fields"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergSortOrder:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergSortOrder:
     out: IcebergSortOrder = {}  # type: ignore[typeddict-item]
     if data.get("OrderId") is not None:
         out["order_id"] = data["OrderId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergSortOrder:
         import capo_glue.types.iceberg_sort_order_field_list
 
         out["fields"] = (
-            capo_glue.types.iceberg_sort_order_field_list.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_sort_order_field_list._deserialize_aws_json_1_1(
                 data["Fields"]
             )
         )

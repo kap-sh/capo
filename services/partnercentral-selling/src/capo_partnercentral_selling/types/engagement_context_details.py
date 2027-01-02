@@ -24,14 +24,14 @@ class EngagementContextDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementContextDetails) -> dict:
+def _serialize_aws_json_1_0(value: EngagementContextDetails) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     import capo_partnercentral_selling.types.engagement_context_type
 
     out["Type"] = (
-        capo_partnercentral_selling.types.engagement_context_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_context_type._serialize_aws_json_1_0(
             value["type"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_0(value: EngagementContextDetails) -> dict:
         import capo_partnercentral_selling.types.engagement_context_payload
 
         out["Payload"] = (
-            capo_partnercentral_selling.types.engagement_context_payload.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_payload._serialize_aws_json_1_0(
                 value["payload"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EngagementContextDetails:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementContextDetails:
     out: EngagementContextDetails = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementContextDetails:
         import capo_partnercentral_selling.types.engagement_context_type
 
         out["type"] = (
-            capo_partnercentral_selling.types.engagement_context_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -69,20 +69,20 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementContextDetails:
         import capo_partnercentral_selling.types.engagement_context_payload
 
         out["payload"] = (
-            capo_partnercentral_selling.types.engagement_context_payload.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_payload._deserialize_aws_json_1_0(
                 data["Payload"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EngagementContextDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementContextDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_partnercentral_selling.types.engagement_context_payload
 
         out["payload"] = (
-            capo_partnercentral_selling.types.engagement_context_payload.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_context_payload._redact_sensitive(
                 value["payload"]
             )
         )

@@ -26,7 +26,7 @@ class TuningJobCompletionCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TuningJobCompletionCriteria) -> dict:
+def _serialize_aws_json_1_1(value: TuningJobCompletionCriteria) -> dict:
     out: dict = {}
     if "target_objective_metric_value" in value:
         out["TargetObjectiveMetricValue"] = (
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: TuningJobCompletionCriteria) -> dict:
         import capo_sagemaker.types.best_objective_not_improving
 
         out["BestObjectiveNotImproving"] = (
-            capo_sagemaker.types.best_objective_not_improving.serialize_aws_json_1_1(
+            capo_sagemaker.types.best_objective_not_improving._serialize_aws_json_1_1(
                 value["best_objective_not_improving"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: TuningJobCompletionCriteria) -> dict:
         import capo_sagemaker.types.convergence_detected
 
         out["ConvergenceDetected"] = (
-            capo_sagemaker.types.convergence_detected.serialize_aws_json_1_1(
+            capo_sagemaker.types.convergence_detected._serialize_aws_json_1_1(
                 value["convergence_detected"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TuningJobCompletionCriteria:
+def _deserialize_aws_json_1_1(data: dict) -> TuningJobCompletionCriteria:
     out: TuningJobCompletionCriteria = {}  # type: ignore[typeddict-item]
     if data.get("TargetObjectiveMetricValue") is not None:
         out["target_objective_metric_value"] = float(data["TargetObjectiveMetricValue"])
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> TuningJobCompletionCriteria:
         import capo_sagemaker.types.best_objective_not_improving
 
         out["best_objective_not_improving"] = (
-            capo_sagemaker.types.best_objective_not_improving.deserialize_aws_json_1_1(
+            capo_sagemaker.types.best_objective_not_improving._deserialize_aws_json_1_1(
                 data["BestObjectiveNotImproving"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> TuningJobCompletionCriteria:
         import capo_sagemaker.types.convergence_detected
 
         out["convergence_detected"] = (
-            capo_sagemaker.types.convergence_detected.deserialize_aws_json_1_1(
+            capo_sagemaker.types.convergence_detected._deserialize_aws_json_1_1(
                 data["ConvergenceDetected"]
             )
         )

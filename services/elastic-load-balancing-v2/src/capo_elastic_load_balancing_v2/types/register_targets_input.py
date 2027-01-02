@@ -21,7 +21,7 @@ class RegisterTargetsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RegisterTargetsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,6 +30,6 @@ def serialize_query(
     if "targets" in value:
         import capo_elastic_load_balancing_v2.types.target_descriptions
 
-        capo_elastic_load_balancing_v2.types.target_descriptions.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_descriptions._serialize_query(
             value["targets"], pairs, f"{key_prefix}Targets"
         )

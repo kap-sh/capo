@@ -19,7 +19,7 @@ class HyperParameterTuningJobCompletionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobCompletionDetails:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobCompletionDetails:
     out: HyperParameterTuningJobCompletionDetails = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfTrainingJobsObjectiveNotImproving") is not None:
         out["number_of_training_jobs_objective_not_improving"] = data[
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobCompletionDet
         import capo_sagemaker.types.timestamp
 
         out["convergence_detected_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ConvergenceDetectedTime"]
             )
         )

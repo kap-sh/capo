@@ -11,12 +11,12 @@ ProxyVersionSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProxyVersionSummaryList:
+def _deserialize_cbor(data: list) -> ProxyVersionSummaryList:
     import capo_elb_proxy.types.proxy_version_summary
 
     out: ProxyVersionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elb_proxy.types.proxy_version_summary.deserialize_cbor(item))
+        out.append(capo_elb_proxy.types.proxy_version_summary._deserialize_cbor(item))
     return out

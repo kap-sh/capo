@@ -40,7 +40,7 @@ class LabelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LabelSummary:
+def _deserialize_aws_json_1_0(data: dict) -> LabelSummary:
     out: LabelSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelGroupName") is not None:
         out["label_group_name"] = data["LabelGroupName"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> LabelSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> LabelSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> LabelSummary:
         import capo_lookoutequipment.types.label_rating
 
         out["rating"] = (
-            capo_lookoutequipment.types.label_rating.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.label_rating._deserialize_aws_json_1_0(
                 data["Rating"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> LabelSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["created_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )

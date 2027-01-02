@@ -23,6 +23,6 @@ class ListKxVolumesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKxVolumesRequest) -> dict:
+def _serialize_json(value: ListKxVolumesRequest) -> dict:
     out: dict = {}
     return out

@@ -9,5 +9,5 @@ ConnectorModeList: TypeAlias = list["capo_appflow.types.connector_mode.Connector
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorModeList:
+def _deserialize_json(data: list) -> ConnectorModeList:
     return [item for item in data if item is not None]

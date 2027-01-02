@@ -20,7 +20,7 @@ class ListComponentOutputsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListComponentOutputsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListComponentOutputsInput) -> dict:
     out: dict = {}
     out["componentName"] = value["component_name"]
     if "next_token" in value:

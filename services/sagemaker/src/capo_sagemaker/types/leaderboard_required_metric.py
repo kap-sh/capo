@@ -21,7 +21,7 @@ class LeaderboardRequiredMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardRequiredMetric) -> dict:
+def _serialize_aws_json_1_1(value: LeaderboardRequiredMetric) -> dict:
     out: dict = {}
     if "criterion_name" in value:
         out["CriterionName"] = value["criterion_name"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: LeaderboardRequiredMetric) -> dict:
         import capo_sagemaker.types.leaderboard_metric_name_list
 
         out["MetricNames"] = (
-            capo_sagemaker.types.leaderboard_metric_name_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_metric_name_list._serialize_aws_json_1_1(
                 value["metric_names"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardRequiredMetric:
+def _deserialize_aws_json_1_1(data: dict) -> LeaderboardRequiredMetric:
     out: LeaderboardRequiredMetric = {}  # type: ignore[typeddict-item]
     if data.get("CriterionName") is not None:
         out["criterion_name"] = data["CriterionName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardRequiredMetric:
         import capo_sagemaker.types.leaderboard_metric_name_list
 
         out["metric_names"] = (
-            capo_sagemaker.types.leaderboard_metric_name_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_metric_name_list._deserialize_aws_json_1_1(
                 data["MetricNames"]
             )
         )

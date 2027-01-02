@@ -95,11 +95,13 @@ class UserOperations:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.batch_describe_users_response
 
-            return capo_kiro_admin.types.batch_describe_users_response.redact_sensitive(
-                output
+            return (
+                capo_kiro_admin.types.batch_describe_users_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchDescribeUsers", redact_output=_redact_output),
         )
@@ -178,9 +180,9 @@ class UserOperations:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.list_users_response
 
-            return capo_kiro_admin.types.list_users_response.redact_sensitive(output)
+            return capo_kiro_admin.types.list_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListUsers", redact_output=_redact_output),
         )
@@ -267,11 +269,13 @@ class AsyncUserOperations:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.batch_describe_users_response
 
-            return capo_kiro_admin.types.batch_describe_users_response.redact_sensitive(
-                output
+            return (
+                capo_kiro_admin.types.batch_describe_users_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchDescribeUsers", redact_output=_redact_output),
         )
@@ -352,9 +356,9 @@ class AsyncUserOperations:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.list_users_response
 
-            return capo_kiro_admin.types.list_users_response.redact_sensitive(output)
+            return capo_kiro_admin.types.list_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListUsers", redact_output=_redact_output),
         )

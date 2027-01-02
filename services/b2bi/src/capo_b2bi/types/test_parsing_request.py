@@ -23,26 +23,26 @@ class TestParsingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestParsingRequest) -> dict:
+def _serialize_aws_json_1_0(value: TestParsingRequest) -> dict:
     out: dict = {}
     import capo_b2bi.types.s3_location
 
-    out["inputFile"] = capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+    out["inputFile"] = capo_b2bi.types.s3_location._serialize_aws_json_1_0(
         value["input_file"]
     )
     import capo_b2bi.types.file_format
 
-    out["fileFormat"] = capo_b2bi.types.file_format.serialize_aws_json_1_0(
+    out["fileFormat"] = capo_b2bi.types.file_format._serialize_aws_json_1_0(
         value["file_format"]
     )
     import capo_b2bi.types.edi_type
 
-    out["ediType"] = capo_b2bi.types.edi_type.serialize_aws_json_1_0(value["edi_type"])
+    out["ediType"] = capo_b2bi.types.edi_type._serialize_aws_json_1_0(value["edi_type"])
     if "advanced_options" in value:
         import capo_b2bi.types.advanced_options
 
         out["advancedOptions"] = (
-            capo_b2bi.types.advanced_options.serialize_aws_json_1_0(
+            capo_b2bi.types.advanced_options._serialize_aws_json_1_0(
                 value["advanced_options"]
             )
         )

@@ -32,13 +32,13 @@ class DescribeVerifiedDestinationNumbersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeVerifiedDestinationNumbersRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeVerifiedDestinationNumbersRequest) -> dict:
     out: dict = {}
     if "verified_destination_number_ids" in value:
         import capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list
 
         out["VerifiedDestinationNumberIds"] = (
-            capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list._serialize_aws_json_1_0(
                 value["verified_destination_number_ids"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: DescribeVerifiedDestinationNumbersRequest) -> 
         import capo_pinpoint_sms_voice_v2.types.destination_phone_number_list
 
         out["DestinationPhoneNumbers"] = (
-            capo_pinpoint_sms_voice_v2.types.destination_phone_number_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.destination_phone_number_list._serialize_aws_json_1_0(
                 value["destination_phone_numbers"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: DescribeVerifiedDestinationNumbersRequest) -> 
         import capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

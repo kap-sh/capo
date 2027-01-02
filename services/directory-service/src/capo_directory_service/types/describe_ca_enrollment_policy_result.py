@@ -34,7 +34,7 @@ class DescribeCAEnrollmentPolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
     out: DescribeCAEnrollmentPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
         import capo_directory_service.types.ca_enrollment_policy_status
 
         out["ca_enrollment_policy_status"] = (
-            capo_directory_service.types.ca_enrollment_policy_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.ca_enrollment_policy_status._deserialize_aws_json_1_1(
                 data["CaEnrollmentPolicyStatus"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCAEnrollmentPolicyResult:
+def _deserialize_cbor(data: dict) -> DescribeCAEnrollmentPolicyResult:
     out: DescribeCAEnrollmentPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> DescribeCAEnrollmentPolicyResult:
         import capo_directory_service.types.ca_enrollment_policy_status
 
         out["ca_enrollment_policy_status"] = (
-            capo_directory_service.types.ca_enrollment_policy_status.deserialize_cbor(
+            capo_directory_service.types.ca_enrollment_policy_status._deserialize_cbor(
                 data["CaEnrollmentPolicyStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> DescribeCAEnrollmentPolicyResult:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )

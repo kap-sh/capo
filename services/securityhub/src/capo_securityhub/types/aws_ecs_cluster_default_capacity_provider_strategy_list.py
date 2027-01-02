@@ -11,20 +11,20 @@ AwsEcsClusterDefaultCapacityProviderStrategyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsClusterDefaultCapacityProviderStrategyList) -> list:
+def _serialize_json(value: AwsEcsClusterDefaultCapacityProviderStrategyList) -> list:
     import capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_details.serialize_json(
+            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsClusterDefaultCapacityProviderStrategyList:
+def _deserialize_json(data: list) -> AwsEcsClusterDefaultCapacityProviderStrategyList:
     import capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_details
 
     out: AwsEcsClusterDefaultCapacityProviderStrategyList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEcsClusterDefaultCapacityProviderStrategy
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_details._deserialize_json(
                 item
             )
         )

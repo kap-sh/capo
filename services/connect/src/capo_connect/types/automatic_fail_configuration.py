@@ -14,14 +14,14 @@ class AutomaticFailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomaticFailConfiguration) -> dict:
+def _serialize_json(value: AutomaticFailConfiguration) -> dict:
     out: dict = {}
     if "target_section" in value:
         out["TargetSection"] = value["target_section"]
     return out
 
 
-def deserialize_json(data: dict) -> AutomaticFailConfiguration:
+def _deserialize_json(data: dict) -> AutomaticFailConfiguration:
     out: AutomaticFailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetSection") is not None:
         out["target_section"] = data["TargetSection"]

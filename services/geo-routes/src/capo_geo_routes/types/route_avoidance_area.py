@@ -21,33 +21,33 @@ RouteAvoidanceArea = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAvoidanceArea) -> dict:
+def _serialize_json(value: RouteAvoidanceArea) -> dict:
     out: dict = {}
     if "except" in value:
         import capo_geo_routes.types.route_avoidance_area_geometry_list
 
         out["Except"] = (
-            capo_geo_routes.types.route_avoidance_area_geometry_list.serialize_json(
+            capo_geo_routes.types.route_avoidance_area_geometry_list._serialize_json(
                 value["except"]
             )
         )
     import capo_geo_routes.types.route_avoidance_area_geometry
 
     out["Geometry"] = (
-        capo_geo_routes.types.route_avoidance_area_geometry.serialize_json(
+        capo_geo_routes.types.route_avoidance_area_geometry._serialize_json(
             value["geometry"]
         )
     )
     return out
 
 
-def redact_sensitive(value: RouteAvoidanceArea) -> dict[str, Any]:
+def _redact_sensitive(value: RouteAvoidanceArea) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "except" in value:
         import capo_geo_routes.types.route_avoidance_area_geometry_list
 
         out["except"] = (
-            capo_geo_routes.types.route_avoidance_area_geometry_list.redact_sensitive(
+            capo_geo_routes.types.route_avoidance_area_geometry_list._redact_sensitive(
                 value["except"]
             )
         )
@@ -55,7 +55,7 @@ def redact_sensitive(value: RouteAvoidanceArea) -> dict[str, Any]:
         import capo_geo_routes.types.route_avoidance_area_geometry
 
         out["geometry"] = (
-            capo_geo_routes.types.route_avoidance_area_geometry.redact_sensitive(
+            capo_geo_routes.types.route_avoidance_area_geometry._redact_sensitive(
                 value["geometry"]
             )
         )

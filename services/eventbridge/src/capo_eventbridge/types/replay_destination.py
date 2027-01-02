@@ -19,21 +19,21 @@ class ReplayDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplayDestination) -> dict:
+def _serialize_aws_json_1_1(value: ReplayDestination) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "filter_arns" in value:
         import capo_eventbridge.types.replay_destination_filters
 
         out["FilterArns"] = (
-            capo_eventbridge.types.replay_destination_filters.serialize_aws_json_1_1(
+            capo_eventbridge.types.replay_destination_filters._serialize_aws_json_1_1(
                 value["filter_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReplayDestination:
+def _deserialize_aws_json_1_1(data: dict) -> ReplayDestination:
     out: ReplayDestination = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplayDestination:
         import capo_eventbridge.types.replay_destination_filters
 
         out["filter_arns"] = (
-            capo_eventbridge.types.replay_destination_filters.deserialize_aws_json_1_1(
+            capo_eventbridge.types.replay_destination_filters._deserialize_aws_json_1_1(
                 data["FilterArns"]
             )
         )

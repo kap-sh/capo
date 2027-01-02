@@ -14,7 +14,7 @@ class DescribeGlobalTableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeGlobalTableInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeGlobalTableInput) -> dict:
     out: dict = {}
     out["GlobalTableName"] = value["global_table_name"]
     return out

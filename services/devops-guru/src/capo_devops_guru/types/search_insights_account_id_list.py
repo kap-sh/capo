@@ -11,5 +11,5 @@ SearchInsightsAccountIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInsightsAccountIdList) -> list:
+def _serialize_json(value: SearchInsightsAccountIdList) -> list:
     return list(value)

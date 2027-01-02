@@ -14,23 +14,25 @@ class TenancyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TenancyConfig) -> dict:
+def _serialize_json(value: TenancyConfig) -> dict:
     out: dict = {}
     import capo_lambda.types.tenant_isolation_mode
 
-    out["TenantIsolationMode"] = capo_lambda.types.tenant_isolation_mode.serialize_json(
-        value["tenant_isolation_mode"]
+    out["TenantIsolationMode"] = (
+        capo_lambda.types.tenant_isolation_mode._serialize_json(
+            value["tenant_isolation_mode"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TenancyConfig:
+def _deserialize_json(data: dict) -> TenancyConfig:
     out: TenancyConfig = {}  # type: ignore[typeddict-item]
     if data.get("TenantIsolationMode") is not None:
         import capo_lambda.types.tenant_isolation_mode
 
         out["tenant_isolation_mode"] = (
-            capo_lambda.types.tenant_isolation_mode.deserialize_json(
+            capo_lambda.types.tenant_isolation_mode._deserialize_json(
                 data["TenantIsolationMode"]
             )
         )

@@ -16,14 +16,14 @@ class AIBenchmarkInferenceComponent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkInferenceComponent) -> dict:
+def _serialize_aws_json_1_1(value: AIBenchmarkInferenceComponent) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkInferenceComponent:
+def _deserialize_aws_json_1_1(data: dict) -> AIBenchmarkInferenceComponent:
     out: AIBenchmarkInferenceComponent = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

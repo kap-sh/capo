@@ -16,13 +16,13 @@ class DescribeDirectoryDataAccessResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryDataAccessResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryDataAccessResult:
     out: DescribeDirectoryDataAccessResult = {}  # type: ignore[typeddict-item]
     if data.get("DataAccessStatus") is not None:
         import capo_directory_service.types.data_access_status
 
         out["data_access_status"] = (
-            capo_directory_service.types.data_access_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.data_access_status._deserialize_aws_json_1_1(
                 data["DataAccessStatus"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryDataAccessResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDirectoryDataAccessResult:
+def _deserialize_cbor(data: dict) -> DescribeDirectoryDataAccessResult:
     out: DescribeDirectoryDataAccessResult = {}  # type: ignore[typeddict-item]
     if data.get("DataAccessStatus") is not None:
         import capo_directory_service.types.data_access_status
 
         out["data_access_status"] = (
-            capo_directory_service.types.data_access_status.deserialize_cbor(
+            capo_directory_service.types.data_access_status._deserialize_cbor(
                 data["DataAccessStatus"]
             )
         )

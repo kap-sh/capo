@@ -9,5 +9,5 @@ GlossaryTermIdList: TypeAlias = list["capo_glue.types.glossary_term_id.GlossaryT
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlossaryTermIdList) -> list:
+def _serialize_aws_json_1_1(value: GlossaryTermIdList) -> list:
     return list(value)

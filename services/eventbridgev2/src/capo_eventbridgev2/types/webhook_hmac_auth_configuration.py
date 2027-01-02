@@ -63,16 +63,16 @@ class WebhookHmacAuthConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookHmacAuthConfiguration) -> dict:
+def _serialize_cbor(value: WebhookHmacAuthConfiguration) -> dict:
     out: dict = {}
     import capo_eventbridgev2.types.webhook_hmac_algorithm
 
-    out["Algorithm"] = capo_eventbridgev2.types.webhook_hmac_algorithm.serialize_cbor(
+    out["Algorithm"] = capo_eventbridgev2.types.webhook_hmac_algorithm._serialize_cbor(
         value["algorithm"]
     )
     import capo_eventbridgev2.types.webhook_hmac_encoding
 
-    out["Encoding"] = capo_eventbridgev2.types.webhook_hmac_encoding.serialize_cbor(
+    out["Encoding"] = capo_eventbridgev2.types.webhook_hmac_encoding._serialize_cbor(
         value["encoding"]
     )
     out["SignatureHttpHeader"] = value["signature_http_header"]
@@ -91,7 +91,7 @@ def serialize_cbor(value: WebhookHmacAuthConfiguration) -> dict:
     import capo_eventbridgev2.types.webhook_signed_message_composition
 
     out["SignedMessageComposition"] = (
-        capo_eventbridgev2.types.webhook_signed_message_composition.serialize_cbor(
+        capo_eventbridgev2.types.webhook_signed_message_composition._serialize_cbor(
             value["signed_message_composition"]
         )
     )
@@ -101,20 +101,20 @@ def serialize_cbor(value: WebhookHmacAuthConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_secret_encoding
 
         out["SecretEncoding"] = (
-            capo_eventbridgev2.types.webhook_secret_encoding.serialize_cbor(
+            capo_eventbridgev2.types.webhook_secret_encoding._serialize_cbor(
                 value["secret_encoding"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookHmacAuthConfiguration:
+def _deserialize_cbor(data: dict) -> WebhookHmacAuthConfiguration:
     out: WebhookHmacAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Algorithm") is not None:
         import capo_eventbridgev2.types.webhook_hmac_algorithm
 
         out["algorithm"] = (
-            capo_eventbridgev2.types.webhook_hmac_algorithm.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_hmac_algorithm._deserialize_cbor(
                 data["Algorithm"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_cbor(data: dict) -> WebhookHmacAuthConfiguration:
         import capo_eventbridgev2.types.webhook_hmac_encoding
 
         out["encoding"] = (
-            capo_eventbridgev2.types.webhook_hmac_encoding.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_hmac_encoding._deserialize_cbor(
                 data["Encoding"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> WebhookHmacAuthConfiguration:
         import capo_eventbridgev2.types.webhook_signed_message_composition
 
         out["signed_message_composition"] = (
-            capo_eventbridgev2.types.webhook_signed_message_composition.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_signed_message_composition._deserialize_cbor(
                 data["SignedMessageComposition"]
             )
         )
@@ -175,14 +175,14 @@ def deserialize_cbor(data: dict) -> WebhookHmacAuthConfiguration:
         import capo_eventbridgev2.types.webhook_secret_encoding
 
         out["secret_encoding"] = (
-            capo_eventbridgev2.types.webhook_secret_encoding.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_secret_encoding._deserialize_cbor(
                 data["SecretEncoding"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WebhookHmacAuthConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookHmacAuthConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_value" in value:
         out["secret_value"] = "*** Sensitive Data Redacted ***"

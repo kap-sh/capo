@@ -19,33 +19,33 @@ class TargetGrant(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TargetGrant, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TargetGrant, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "grantee" in value:
         import capo_s3.types.grantee
 
-        capo_s3.types.grantee.serialize_xml(value["grantee"], el, "Grantee")
+        capo_s3.types.grantee._serialize_xml(value["grantee"], el, "Grantee")
         el[-1].set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
     if "permission" in value:
         import capo_s3.types.bucket_logs_permission
 
-        capo_s3.types.bucket_logs_permission.serialize_xml(
+        capo_s3.types.bucket_logs_permission._serialize_xml(
             value["permission"], el, "Permission"
         )
 
 
-def deserialize_xml(el: Element) -> TargetGrant:
+def _deserialize_xml(el: Element) -> TargetGrant:
     out: TargetGrant = {}  # type: ignore[typeddict-item]
     child_grantee = el.find("Grantee")
     if child_grantee is not None:
         import capo_s3.types.grantee
 
-        out["grantee"] = capo_s3.types.grantee.deserialize_xml(child_grantee)
+        out["grantee"] = capo_s3.types.grantee._deserialize_xml(child_grantee)
     child_permission = el.find("Permission")
     if child_permission is not None:
         import capo_s3.types.bucket_logs_permission
 
-        out["permission"] = capo_s3.types.bucket_logs_permission.deserialize_xml(
+        out["permission"] = capo_s3.types.bucket_logs_permission._deserialize_xml(
             child_permission
         )
     return out

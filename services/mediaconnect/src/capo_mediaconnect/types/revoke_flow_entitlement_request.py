@@ -16,6 +16,6 @@ class RevokeFlowEntitlementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeFlowEntitlementRequest) -> dict:
+def _serialize_json(value: RevokeFlowEntitlementRequest) -> dict:
     out: dict = {}
     return out

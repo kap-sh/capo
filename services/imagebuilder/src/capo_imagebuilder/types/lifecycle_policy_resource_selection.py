@@ -19,37 +19,39 @@ class LifecyclePolicyResourceSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyResourceSelection) -> dict:
+def _serialize_json(value: LifecyclePolicyResourceSelection) -> dict:
     out: dict = {}
     if "recipes" in value:
         import capo_imagebuilder.types.lifecycle_policy_resource_selection_recipes
 
         out["recipes"] = (
-            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipes.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipes._serialize_json(
                 value["recipes"]
             )
         )
     if "tag_map" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tagMap"] = capo_imagebuilder.types.tag_map.serialize_json(value["tag_map"])
+        out["tagMap"] = capo_imagebuilder.types.tag_map._serialize_json(
+            value["tag_map"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyResourceSelection:
+def _deserialize_json(data: dict) -> LifecyclePolicyResourceSelection:
     out: LifecyclePolicyResourceSelection = {}  # type: ignore[typeddict-item]
     if data.get("recipes") is not None:
         import capo_imagebuilder.types.lifecycle_policy_resource_selection_recipes
 
         out["recipes"] = (
-            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipes.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipes._deserialize_json(
                 data["recipes"]
             )
         )
     if data.get("tagMap") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tag_map"] = capo_imagebuilder.types.tag_map.deserialize_json(
+        out["tag_map"] = capo_imagebuilder.types.tag_map._deserialize_json(
             data["tagMap"]
         )
     return out

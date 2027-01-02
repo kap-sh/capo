@@ -27,7 +27,7 @@ class UpdateSystemTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSystemTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSystemTableRequest) -> dict:
     out: dict = {}
     out["SystemTableType"] = value["system_table_type"]
     out["Action"] = value["action"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateSystemTableRequest) -> dict:
         import capo_glue.types.system_table_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_glue.types.system_table_encryption_configuration.serialize_aws_json_1_1(
+            capo_glue.types.system_table_encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateSystemTableRequest) -> dict:
         import capo_glue.types.system_tables_configuration_map
 
         out["AdditionalConfiguration"] = (
-            capo_glue.types.system_tables_configuration_map.serialize_aws_json_1_1(
+            capo_glue.types.system_tables_configuration_map._serialize_aws_json_1_1(
                 value["additional_configuration"]
             )
         )

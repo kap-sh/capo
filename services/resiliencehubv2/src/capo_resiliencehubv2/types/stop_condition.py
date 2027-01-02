@@ -16,24 +16,24 @@ class StopCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCondition) -> dict:
+def _serialize_json(value: StopCondition) -> dict:
     out: dict = {}
     import capo_resiliencehubv2.types.stop_condition_source
 
-    out["source"] = capo_resiliencehubv2.types.stop_condition_source.serialize_json(
+    out["source"] = capo_resiliencehubv2.types.stop_condition_source._serialize_json(
         value["source"]
     )
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> StopCondition:
+def _deserialize_json(data: dict) -> StopCondition:
     out: StopCondition = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_resiliencehubv2.types.stop_condition_source
 
         out["source"] = (
-            capo_resiliencehubv2.types.stop_condition_source.deserialize_json(
+            capo_resiliencehubv2.types.stop_condition_source._deserialize_json(
                 data["source"]
             )
         )

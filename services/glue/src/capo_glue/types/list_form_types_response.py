@@ -17,12 +17,12 @@ class ListFormTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFormTypesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFormTypesResponse:
     out: ListFormTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_glue.types.form_type_item_list
 
-        out["items"] = capo_glue.types.form_type_item_list.deserialize_aws_json_1_1(
+        out["items"] = capo_glue.types.form_type_item_list._deserialize_aws_json_1_1(
             data["Items"]
         )
     else:

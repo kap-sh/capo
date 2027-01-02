@@ -21,7 +21,7 @@ class KubernetesPermissionCheckedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesPermissionCheckedDetails:
+def _deserialize_json(data: dict) -> KubernetesPermissionCheckedDetails:
     out: KubernetesPermissionCheckedDetails = {}  # type: ignore[typeddict-item]
     if data.get("verb") is not None:
         out["verb"] = data["verb"]

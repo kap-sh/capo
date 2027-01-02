@@ -13,7 +13,7 @@ RunResourceDigests: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunResourceDigests:
+def _deserialize_json(data: dict) -> RunResourceDigests:
     out: RunResourceDigests = {}
     for key, value in data.items():
         if value is None:

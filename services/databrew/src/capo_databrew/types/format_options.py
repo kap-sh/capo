@@ -20,35 +20,37 @@ class FormatOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormatOptions) -> dict:
+def _serialize_json(value: FormatOptions) -> dict:
     out: dict = {}
     if "json" in value:
         import capo_databrew.types.json_options
 
-        out["Json"] = capo_databrew.types.json_options.serialize_json(value["json"])
+        out["Json"] = capo_databrew.types.json_options._serialize_json(value["json"])
     if "excel" in value:
         import capo_databrew.types.excel_options
 
-        out["Excel"] = capo_databrew.types.excel_options.serialize_json(value["excel"])
+        out["Excel"] = capo_databrew.types.excel_options._serialize_json(value["excel"])
     if "csv" in value:
         import capo_databrew.types.csv_options
 
-        out["Csv"] = capo_databrew.types.csv_options.serialize_json(value["csv"])
+        out["Csv"] = capo_databrew.types.csv_options._serialize_json(value["csv"])
     return out
 
 
-def deserialize_json(data: dict) -> FormatOptions:
+def _deserialize_json(data: dict) -> FormatOptions:
     out: FormatOptions = {}  # type: ignore[typeddict-item]
     if data.get("Json") is not None:
         import capo_databrew.types.json_options
 
-        out["json"] = capo_databrew.types.json_options.deserialize_json(data["Json"])
+        out["json"] = capo_databrew.types.json_options._deserialize_json(data["Json"])
     if data.get("Excel") is not None:
         import capo_databrew.types.excel_options
 
-        out["excel"] = capo_databrew.types.excel_options.deserialize_json(data["Excel"])
+        out["excel"] = capo_databrew.types.excel_options._deserialize_json(
+            data["Excel"]
+        )
     if data.get("Csv") is not None:
         import capo_databrew.types.csv_options
 
-        out["csv"] = capo_databrew.types.csv_options.deserialize_json(data["Csv"])
+        out["csv"] = capo_databrew.types.csv_options._deserialize_json(data["Csv"])
     return out

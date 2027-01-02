@@ -19,14 +19,14 @@ class ExpenseDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpenseDetection:
+def _deserialize_aws_json_1_1(data: dict) -> ExpenseDetection:
     out: ExpenseDetection = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     if data.get("Geometry") is not None:
         import capo_textract.types.geometry
 
-        out["geometry"] = capo_textract.types.geometry.deserialize_aws_json_1_1(
+        out["geometry"] = capo_textract.types.geometry._deserialize_aws_json_1_1(
             data["Geometry"]
         )
     if data.get("Confidence") is not None:
@@ -35,14 +35,14 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseDetection:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpenseDetection:
+def _deserialize_cbor(data: dict) -> ExpenseDetection:
     out: ExpenseDetection = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     if data.get("Geometry") is not None:
         import capo_textract.types.geometry
 
-        out["geometry"] = capo_textract.types.geometry.deserialize_cbor(
+        out["geometry"] = capo_textract.types.geometry._deserialize_cbor(
             data["Geometry"]
         )
     if data.get("Confidence") is not None:

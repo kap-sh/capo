@@ -14,7 +14,7 @@ class GetTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTagsRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out

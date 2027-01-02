@@ -10,9 +10,9 @@ DropFrameTimecode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DropFrameTimecode) -> str:
+def _serialize_json(value: DropFrameTimecode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DropFrameTimecode:
+def _deserialize_json(data: str) -> DropFrameTimecode:
     return cast(DropFrameTimecode, data)

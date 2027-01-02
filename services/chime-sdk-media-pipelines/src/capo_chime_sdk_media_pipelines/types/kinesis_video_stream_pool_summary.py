@@ -24,7 +24,7 @@ class KinesisVideoStreamPoolSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KinesisVideoStreamPoolSummary:
+def _deserialize_json(data: dict) -> KinesisVideoStreamPoolSummary:
     out: KinesisVideoStreamPoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("PoolName") is not None:
         out["pool_name"] = data["PoolName"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> KinesisVideoStreamPoolSummary:
     return out
 
 
-def redact_sensitive(value: KinesisVideoStreamPoolSummary) -> dict[str, Any]:
+def _redact_sensitive(value: KinesisVideoStreamPoolSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pool_arn" in value:
         out["pool_arn"] = "*** Sensitive Data Redacted ***"

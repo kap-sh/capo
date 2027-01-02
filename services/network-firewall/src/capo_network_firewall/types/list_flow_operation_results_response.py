@@ -61,7 +61,7 @@ class ListFlowOperationResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
     out: ListFlowOperationResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
         import capo_network_firewall.types.flow_operation_status
 
         out["flow_operation_status"] = (
-            capo_network_firewall.types.flow_operation_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_operation_status._deserialize_aws_json_1_0(
                 data["FlowOperationStatus"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
         import capo_network_firewall.types.flow_request_timestamp
 
         out["flow_request_timestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_request_timestamp._deserialize_aws_json_1_0(
                 data["FlowRequestTimestamp"]
             )
         )
     if data.get("Flows") is not None:
         import capo_network_firewall.types.flows
 
-        out["flows"] = capo_network_firewall.types.flows.deserialize_aws_json_1_0(
+        out["flows"] = capo_network_firewall.types.flows._deserialize_aws_json_1_0(
             data["Flows"]
         )
     if data.get("NextToken") is not None:
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListFlowOperationResultsResponse:
+def _deserialize_cbor(data: dict) -> ListFlowOperationResultsResponse:
     out: ListFlowOperationResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -123,7 +123,7 @@ def deserialize_cbor(data: dict) -> ListFlowOperationResultsResponse:
         import capo_network_firewall.types.flow_operation_status
 
         out["flow_operation_status"] = (
-            capo_network_firewall.types.flow_operation_status.deserialize_cbor(
+            capo_network_firewall.types.flow_operation_status._deserialize_cbor(
                 data["FlowOperationStatus"]
             )
         )
@@ -133,14 +133,16 @@ def deserialize_cbor(data: dict) -> ListFlowOperationResultsResponse:
         import capo_network_firewall.types.flow_request_timestamp
 
         out["flow_request_timestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.deserialize_cbor(
+            capo_network_firewall.types.flow_request_timestamp._deserialize_cbor(
                 data["FlowRequestTimestamp"]
             )
         )
     if data.get("Flows") is not None:
         import capo_network_firewall.types.flows
 
-        out["flows"] = capo_network_firewall.types.flows.deserialize_cbor(data["Flows"])
+        out["flows"] = capo_network_firewall.types.flows._deserialize_cbor(
+            data["Flows"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

@@ -36,7 +36,7 @@ class SybaseSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SybaseSettings) -> dict:
+def _serialize_aws_json_1_1(value: SybaseSettings) -> dict:
     out: dict = {}
     if "database_name" in value:
         out["DatabaseName"] = value["database_name"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: SybaseSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SybaseSettings:
+def _deserialize_aws_json_1_1(data: dict) -> SybaseSettings:
     out: SybaseSettings = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> SybaseSettings:
     return out
 
 
-def redact_sensitive(value: SybaseSettings) -> dict[str, Any]:
+def _redact_sensitive(value: SybaseSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class IamInstanceProfileSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IamInstanceProfileSpecification) -> dict:
+def _serialize_aws_json_1_0(value: IamInstanceProfileSpecification) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: IamInstanceProfileSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IamInstanceProfileSpecification) -> dict:
+def _serialize_cbor(value: IamInstanceProfileSpecification) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]

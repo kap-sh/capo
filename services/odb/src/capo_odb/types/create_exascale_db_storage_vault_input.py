@@ -41,7 +41,7 @@ class CreateExascaleDbStorageVaultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateExascaleDbStorageVaultInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateExascaleDbStorageVaultInput) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     out["highCapacityDatabaseStorageTotalSizeInGBs"] = value[
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: CreateExascaleDbStorageVaultInput) -> dict:
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "time_zone" in value:

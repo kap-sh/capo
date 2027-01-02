@@ -16,13 +16,13 @@ class ListApiKeyCredentialProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApiKeyCredentialProvidersResponse:
+def _deserialize_json(data: dict) -> ListApiKeyCredentialProvidersResponse:
     out: ListApiKeyCredentialProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviders") is not None:
         import capo_bedrock_agentcore_control.types.api_key_credential_providers
 
         out["credential_providers"] = (
-            capo_bedrock_agentcore_control.types.api_key_credential_providers.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_key_credential_providers._deserialize_json(
                 data["credentialProviders"]
             )
         )

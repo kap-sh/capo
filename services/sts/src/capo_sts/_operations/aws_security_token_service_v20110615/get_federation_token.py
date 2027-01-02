@@ -41,15 +41,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "MalformedPolicyDocument":
-            raise capo_sts.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_query(
+            raise capo_sts.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_query(
                 error_el, message, response=response
             )
         case "PackedPolicyTooLarge":
-            raise capo_sts.errors.packed_policy_too_large_exception.PackedPolicyTooLargeException.from_query(
+            raise capo_sts.errors.packed_policy_too_large_exception.PackedPolicyTooLargeException._from_query(
                 error_el, message, response=response
             )
         case "RegionDisabledException":
-            raise capo_sts.errors.region_disabled_exception.RegionDisabledException.from_query(
+            raise capo_sts.errors.region_disabled_exception.RegionDisabledException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetFederationTokenResult")
     out: capo_sts.types.get_federation_token_response.GetFederationTokenResponse = (
-        capo_sts.types.get_federation_token_response.deserialize_query(
+        capo_sts.types.get_federation_token_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetFederationTokenResult")
     out: capo_sts.types.get_federation_token_response.GetFederationTokenResponse = (
-        capo_sts.types.get_federation_token_response.deserialize_query(
+        capo_sts.types.get_federation_token_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -137,7 +137,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetFederationToken"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.get_federation_token_request.serialize_query(input_, pairs, "")
+    capo_sts.types.get_federation_token_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -18,7 +18,7 @@ class ClusterParameterGroupNameMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterParameterGroupNameMessage:
+def _deserialize_query(el: Element) -> ClusterParameterGroupNameMessage:
     out: ClusterParameterGroupNameMessage = {}  # type: ignore[typeddict-item]
     child_parameter_group_name = el.find("ParameterGroupName")
     if child_parameter_group_name is not None:

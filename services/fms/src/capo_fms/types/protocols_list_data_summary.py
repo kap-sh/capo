@@ -23,7 +23,7 @@ class ProtocolsListDataSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProtocolsListDataSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProtocolsListDataSummary:
     out: ProtocolsListDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("ListArn") is not None:
         out["list_arn"] = data["ListArn"]
@@ -34,14 +34,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProtocolsListDataSummary:
     if data.get("ProtocolsList") is not None:
         import capo_fms.types.protocols_list
 
-        out["protocols_list"] = capo_fms.types.protocols_list.deserialize_aws_json_1_1(
+        out["protocols_list"] = capo_fms.types.protocols_list._deserialize_aws_json_1_1(
             data["ProtocolsList"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProtocolsListDataSummary:
+def _deserialize_cbor(data: dict) -> ProtocolsListDataSummary:
     out: ProtocolsListDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("ListArn") is not None:
         out["list_arn"] = data["ListArn"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> ProtocolsListDataSummary:
     if data.get("ProtocolsList") is not None:
         import capo_fms.types.protocols_list
 
-        out["protocols_list"] = capo_fms.types.protocols_list.deserialize_cbor(
+        out["protocols_list"] = capo_fms.types.protocols_list._deserialize_cbor(
             data["ProtocolsList"]
         )
     return out

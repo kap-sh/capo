@@ -70,12 +70,12 @@ AutomatedReasoningPolicyMutation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
     if data.get("addType") is not None:
         import capo_bedrock.types.automated_reasoning_policy_add_type_mutation
 
         return {
-            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_mutation.deserialize_json(
+            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_mutation._deserialize_json(
                 data["addType"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_update_type_mutation
 
         return {
-            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_mutation.deserialize_json(
+            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_mutation._deserialize_json(
                 data["updateType"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_delete_type_mutation
 
         return {
-            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_mutation.deserialize_json(
+            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_mutation._deserialize_json(
                 data["deleteType"]
             )
         }
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_add_variable_mutation
 
         return {
-            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_mutation.deserialize_json(
+            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_mutation._deserialize_json(
                 data["addVariable"]
             )
         }
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_update_variable_mutation
 
         return {
-            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_mutation.deserialize_json(
+            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_mutation._deserialize_json(
                 data["updateVariable"]
             )
         }
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation
 
         return {
-            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation.deserialize_json(
+            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation._deserialize_json(
                 data["deleteVariable"]
             )
         }
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_add_rule_mutation
 
         return {
-            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_mutation.deserialize_json(
+            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_mutation._deserialize_json(
                 data["addRule"]
             )
         }
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_update_rule_mutation
 
         return {
-            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_mutation.deserialize_json(
+            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_mutation._deserialize_json(
                 data["updateRule"]
             )
         }
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         import capo_bedrock.types.automated_reasoning_policy_delete_rule_mutation
 
         return {
-            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_mutation.deserialize_json(
+            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_mutation._deserialize_json(
                 data["deleteRule"]
             )
         }
@@ -154,13 +154,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
         )
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "addType" in value:
         import capo_bedrock.types.automated_reasoning_policy_add_type_mutation
 
         out["addType"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_type_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_type_mutation._redact_sensitive(
                 value["addType"]
             )
         )
@@ -168,7 +168,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_update_type_mutation
 
         out["updateType"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_type_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_type_mutation._redact_sensitive(
                 value["updateType"]
             )
         )
@@ -176,7 +176,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_delete_type_mutation
 
         out["deleteType"] = (
-            capo_bedrock.types.automated_reasoning_policy_delete_type_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_delete_type_mutation._redact_sensitive(
                 value["deleteType"]
             )
         )
@@ -184,7 +184,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_add_variable_mutation
 
         out["addVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_variable_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_variable_mutation._redact_sensitive(
                 value["addVariable"]
             )
         )
@@ -192,7 +192,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_update_variable_mutation
 
         out["updateVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_variable_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_variable_mutation._redact_sensitive(
                 value["updateVariable"]
             )
         )
@@ -200,7 +200,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation
 
         out["deleteVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation._redact_sensitive(
                 value["deleteVariable"]
             )
         )
@@ -208,7 +208,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_add_rule_mutation
 
         out["addRule"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_rule_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_rule_mutation._redact_sensitive(
                 value["addRule"]
             )
         )
@@ -216,7 +216,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyMutation) -> dict[str, Any]:
         import capo_bedrock.types.automated_reasoning_policy_update_rule_mutation
 
         out["updateRule"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_rule_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_rule_mutation._redact_sensitive(
                 value["updateRule"]
             )
         )

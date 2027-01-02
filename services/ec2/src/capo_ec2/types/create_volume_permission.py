@@ -19,7 +19,7 @@ class CreateVolumePermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVolumePermission, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,12 +28,12 @@ def serialize_ec2_query(
     if "group" in value:
         import capo_ec2.types.permission_group
 
-        capo_ec2.types.permission_group.serialize_ec2_query(
+        capo_ec2.types.permission_group._serialize_ec2_query(
             value["group"], pairs, f"{key_prefix}Group"
         )
 
 
-def deserialize_ec2_query(el: Element) -> CreateVolumePermission:
+def _deserialize_ec2_query(el: Element) -> CreateVolumePermission:
     out: CreateVolumePermission = {}  # type: ignore[typeddict-item]
     child_user_id = el.find("userId")
     if child_user_id is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> CreateVolumePermission:
     if child_group is not None:
         import capo_ec2.types.permission_group
 
-        out["group"] = capo_ec2.types.permission_group.deserialize_ec2_query(
+        out["group"] = capo_ec2.types.permission_group._deserialize_ec2_query(
             child_group
         )
     return out

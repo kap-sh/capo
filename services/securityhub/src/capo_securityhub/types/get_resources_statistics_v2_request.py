@@ -27,26 +27,26 @@ class GetResourcesStatisticsV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcesStatisticsV2Request) -> dict:
+def _serialize_json(value: GetResourcesStatisticsV2Request) -> dict:
     out: dict = {}
     if "group_by_rules" in value:
         import capo_securityhub.types.resource_group_by_rules
 
         out["GroupByRules"] = (
-            capo_securityhub.types.resource_group_by_rules.serialize_json(
+            capo_securityhub.types.resource_group_by_rules._serialize_json(
                 value["group_by_rules"]
             )
         )
     if "scopes" in value:
         import capo_securityhub.types.resource_scopes
 
-        out["Scopes"] = capo_securityhub.types.resource_scopes.serialize_json(
+        out["Scopes"] = capo_securityhub.types.resource_scopes._serialize_json(
             value["scopes"]
         )
     if "sort_order" in value:
         import capo_securityhub.types.sort_order
 
-        out["SortOrder"] = capo_securityhub.types.sort_order.serialize_json(
+        out["SortOrder"] = capo_securityhub.types.sort_order._serialize_json(
             value["sort_order"]
         )
     if "max_statistic_results" in value:

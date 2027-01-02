@@ -48,13 +48,13 @@ class AddressComponentPhonemes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddressComponentPhonemes:
+def _deserialize_json(data: dict) -> AddressComponentPhonemes:
     out: AddressComponentPhonemes = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["country"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["Country"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["region"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["Region"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["sub_region"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["SubRegion"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["locality"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["Locality"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["district"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["District"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["sub_district"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["SubDistrict"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["block"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["Block"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["sub_block"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["SubBlock"]
             )
         )
@@ -118,20 +118,20 @@ def deserialize_json(data: dict) -> AddressComponentPhonemes:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["street"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["Street"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
+def _redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["country"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["country"]
             )
         )
@@ -139,7 +139,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["region"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["region"]
             )
         )
@@ -147,7 +147,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["sub_region"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["sub_region"]
             )
         )
@@ -155,7 +155,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["locality"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["locality"]
             )
         )
@@ -163,7 +163,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["district"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["district"]
             )
         )
@@ -171,7 +171,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["sub_district"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["sub_district"]
             )
         )
@@ -179,7 +179,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["block"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["block"]
             )
         )
@@ -187,7 +187,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["sub_block"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["sub_block"]
             )
         )
@@ -195,7 +195,7 @@ def redact_sensitive(value: AddressComponentPhonemes) -> dict[str, Any]:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["street"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["street"]
             )
         )

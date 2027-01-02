@@ -18,7 +18,7 @@ class SSMSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SSMSession:
+def _deserialize_aws_json_1_1(data: dict) -> SSMSession:
     out: SSMSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> SSMSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SSMSession:
+def _deserialize_cbor(data: dict) -> SSMSession:
     out: SSMSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]

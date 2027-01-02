@@ -21,7 +21,7 @@ class DBSecurityGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSecurityGroupMessage:
+def _deserialize_query(el: Element) -> DBSecurityGroupMessage:
     out: DBSecurityGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -30,7 +30,9 @@ def deserialize_query(el: Element) -> DBSecurityGroupMessage:
     if child_db_security_groups is not None:
         import capo_rds.types.db_security_groups
 
-        out["db_security_groups"] = capo_rds.types.db_security_groups.deserialize_query(
-            child_db_security_groups
+        out["db_security_groups"] = (
+            capo_rds.types.db_security_groups._deserialize_query(
+                child_db_security_groups
+            )
         )
     return out

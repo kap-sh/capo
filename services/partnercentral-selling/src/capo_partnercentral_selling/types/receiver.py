@@ -19,7 +19,7 @@ Receiver: TypeAlias = ReceiverAccountMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Receiver) -> dict:
+def _serialize_aws_json_1_0(value: Receiver) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Receiver: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: Receiver) -> dict:
         import capo_partnercentral_selling.types.account_receiver
 
         return {
-            "Account": capo_partnercentral_selling.types.account_receiver.serialize_aws_json_1_0(
+            "Account": capo_partnercentral_selling.types.account_receiver._serialize_aws_json_1_0(
                 value["Account"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: Receiver) -> dict:
         raise SerializationError("Receiver: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> Receiver:
+def _deserialize_aws_json_1_0(data: dict) -> Receiver:
     if data.get("Account") is not None:
         import capo_partnercentral_selling.types.account_receiver
 
         return {
-            "Account": capo_partnercentral_selling.types.account_receiver.deserialize_aws_json_1_0(
+            "Account": capo_partnercentral_selling.types.account_receiver._deserialize_aws_json_1_0(
                 data["Account"]
             )
         }
@@ -54,13 +54,13 @@ def deserialize_aws_json_1_0(data: dict) -> Receiver:
         raise DeserializationError("Receiver: no recognized variant key")
 
 
-def redact_sensitive(value: Receiver) -> dict[str, Any]:
+def _redact_sensitive(value: Receiver) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Account" in value:
         import capo_partnercentral_selling.types.account_receiver
 
         out["Account"] = (
-            capo_partnercentral_selling.types.account_receiver.redact_sensitive(
+            capo_partnercentral_selling.types.account_receiver._redact_sensitive(
                 value["Account"]
             )
         )

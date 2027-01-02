@@ -16,13 +16,13 @@ class PositionSolverConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PositionSolverConfigurations) -> dict:
+def _serialize_json(value: PositionSolverConfigurations) -> dict:
     out: dict = {}
     if "semtech_gnss" in value:
         import capo_iot_wireless.types.semtech_gnss_configuration
 
         out["SemtechGnss"] = (
-            capo_iot_wireless.types.semtech_gnss_configuration.serialize_json(
+            capo_iot_wireless.types.semtech_gnss_configuration._serialize_json(
                 value["semtech_gnss"]
             )
         )

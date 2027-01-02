@@ -29,7 +29,7 @@ class Impact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Impact:
+def _deserialize_aws_json_1_1(data: dict) -> Impact:
     out: Impact = {}  # type: ignore[typeddict-item]
     if data.get("MaxImpact") is not None:
         out["max_impact"] = float(data["MaxImpact"])

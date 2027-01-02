@@ -18,13 +18,13 @@ class UpdateIngestionDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIngestionDestinationResponse:
+def _deserialize_json(data: dict) -> UpdateIngestionDestinationResponse:
     out: UpdateIngestionDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionDestination") is not None:
         import capo_appfabric.types.ingestion_destination
 
         out["ingestion_destination"] = (
-            capo_appfabric.types.ingestion_destination.deserialize_json(
+            capo_appfabric.types.ingestion_destination._deserialize_json(
                 data["ingestionDestination"]
             )
         )

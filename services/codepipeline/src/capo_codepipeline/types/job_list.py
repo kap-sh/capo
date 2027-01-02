@@ -9,30 +9,30 @@ JobList: TypeAlias = list["capo_codepipeline.types.job.Job"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> JobList:
+def _deserialize_aws_json_1_1(data: list) -> JobList:
     import capo_codepipeline.types.job
 
     out: JobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.job.deserialize_aws_json_1_1(item))
+        out.append(capo_codepipeline.types.job._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> JobList:
+def _deserialize_cbor(data: list) -> JobList:
     import capo_codepipeline.types.job
 
     out: JobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.job.deserialize_cbor(item))
+        out.append(capo_codepipeline.types.job._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: JobList) -> list[Any]:
+def _redact_sensitive(value: JobList) -> list[Any]:
     import capo_codepipeline.types.job
 
-    return [capo_codepipeline.types.job.redact_sensitive(item) for item in value]
+    return [capo_codepipeline.types.job._redact_sensitive(item) for item in value]

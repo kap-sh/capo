@@ -17,12 +17,12 @@ class UpdateCentralizationRuleForOrganizationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCentralizationRuleForOrganizationInput) -> dict:
+def _serialize_json(value: UpdateCentralizationRuleForOrganizationInput) -> dict:
     out: dict = {}
     out["RuleIdentifier"] = value["rule_identifier"]
     import capo_observabilityadmin.types.centralization_rule
 
-    out["Rule"] = capo_observabilityadmin.types.centralization_rule.serialize_json(
+    out["Rule"] = capo_observabilityadmin.types.centralization_rule._serialize_json(
         value["rule"]
     )
     return out

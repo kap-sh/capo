@@ -31,7 +31,7 @@ class CollectionGroupCapacityLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CollectionGroupCapacityLimits) -> dict:
+def _serialize_aws_json_1_0(value: CollectionGroupCapacityLimits) -> dict:
     out: dict = {}
     if "max_indexing_capacity_in_ocu" in value:
         out["maxIndexingCapacityInOCU"] = (
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: CollectionGroupCapacityLimits) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CollectionGroupCapacityLimits:
+def _deserialize_aws_json_1_0(data: dict) -> CollectionGroupCapacityLimits:
     out: CollectionGroupCapacityLimits = {}  # type: ignore[typeddict-item]
     if data.get("maxIndexingCapacityInOCU") is not None:
         out["max_indexing_capacity_in_ocu"] = float(data["maxIndexingCapacityInOCU"])

@@ -29,7 +29,7 @@ class ServiceNetworkEndpointAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceNetworkEndpointAssociation:
+def _deserialize_json(data: dict) -> ServiceNetworkEndpointAssociation:
     out: ServiceNetworkEndpointAssociation = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["vpcEndpointId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ServiceNetworkEndpointAssociation:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     return out

@@ -19,7 +19,7 @@ class ListenerProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListenerProperty) -> dict:
+def _serialize_aws_json_1_0(value: ListenerProperty) -> dict:
     out: dict = {}
     if "port" in value:
         out["Port"] = value["port"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_0(value: ListenerProperty) -> dict:
         import capo_network_firewall.types.listener_property_type
 
         out["Type"] = (
-            capo_network_firewall.types.listener_property_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.listener_property_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListenerProperty:
+def _deserialize_aws_json_1_0(data: dict) -> ListenerProperty:
     out: ListenerProperty = {}  # type: ignore[typeddict-item]
     if data.get("Port") is not None:
         out["port"] = data["Port"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListenerProperty:
         import capo_network_firewall.types.listener_property_type
 
         out["type"] = (
-            capo_network_firewall.types.listener_property_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.listener_property_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -50,20 +50,22 @@ def deserialize_aws_json_1_0(data: dict) -> ListenerProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListenerProperty) -> dict:
+def _serialize_cbor(value: ListenerProperty) -> dict:
     out: dict = {}
     if "port" in value:
         out["Port"] = value["port"]
     if "type" in value:
         import capo_network_firewall.types.listener_property_type
 
-        out["Type"] = capo_network_firewall.types.listener_property_type.serialize_cbor(
-            value["type"]
+        out["Type"] = (
+            capo_network_firewall.types.listener_property_type._serialize_cbor(
+                value["type"]
+            )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ListenerProperty:
+def _deserialize_cbor(data: dict) -> ListenerProperty:
     out: ListenerProperty = {}  # type: ignore[typeddict-item]
     if data.get("Port") is not None:
         out["port"] = data["Port"]
@@ -71,7 +73,7 @@ def deserialize_cbor(data: dict) -> ListenerProperty:
         import capo_network_firewall.types.listener_property_type
 
         out["type"] = (
-            capo_network_firewall.types.listener_property_type.deserialize_cbor(
+            capo_network_firewall.types.listener_property_type._deserialize_cbor(
                 data["Type"]
             )
         )

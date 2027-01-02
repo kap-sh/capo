@@ -14,10 +14,10 @@ class GetMasterAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMasterAccountResponse:
+def _deserialize_json(data: dict) -> GetMasterAccountResponse:
     out: GetMasterAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("master") is not None:
         import capo_macie2.types.invitation
 
-        out["master"] = capo_macie2.types.invitation.deserialize_json(data["master"])
+        out["master"] = capo_macie2.types.invitation._deserialize_json(data["master"])
     return out

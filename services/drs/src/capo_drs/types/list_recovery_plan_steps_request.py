@@ -20,7 +20,7 @@ class ListRecoveryPlanStepsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPlanStepsRequest) -> dict:
+def _serialize_json(value: ListRecoveryPlanStepsRequest) -> dict:
     out: dict = {}
     out["recoveryPlanArn"] = value["recovery_plan_arn"]
     if "max_results" in value:

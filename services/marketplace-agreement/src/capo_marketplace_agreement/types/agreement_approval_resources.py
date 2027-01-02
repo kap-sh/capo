@@ -11,7 +11,7 @@ AgreementApprovalResources: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AgreementApprovalResources:
+def _deserialize_aws_json_1_0(data: list) -> AgreementApprovalResources:
     import capo_marketplace_agreement.types.agreement_approval_resource
 
     out: AgreementApprovalResources = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementApprovalResources:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_resource.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_resource._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementApprovalResources:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgreementApprovalResources:
+def _deserialize_cbor(data: list) -> AgreementApprovalResources:
     import capo_marketplace_agreement.types.agreement_approval_resource
 
     out: AgreementApprovalResources = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AgreementApprovalResources:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_resource.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_resource._deserialize_cbor(
                 item
             )
         )

@@ -19,13 +19,13 @@ class ListAlarmRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAlarmRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListAlarmRecommendationsResponse:
     out: ListAlarmRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("alarmRecommendations") is not None:
         import capo_resiliencehub.types.alarm_recommendation_list
 
         out["alarm_recommendations"] = (
-            capo_resiliencehub.types.alarm_recommendation_list.deserialize_json(
+            capo_resiliencehub.types.alarm_recommendation_list._deserialize_json(
                 data["alarmRecommendations"]
             )
         )

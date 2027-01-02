@@ -11,12 +11,12 @@ AppBundleSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppBundleSummaryList:
+def _deserialize_json(data: list) -> AppBundleSummaryList:
     import capo_appfabric.types.app_bundle_summary
 
     out: AppBundleSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appfabric.types.app_bundle_summary.deserialize_json(item))
+        out.append(capo_appfabric.types.app_bundle_summary._deserialize_json(item))
     return out

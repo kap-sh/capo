@@ -11,12 +11,12 @@ __listOfUsageByAccount: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfUsageByAccount:
+def _deserialize_json(data: list) -> __listOfUsageByAccount:
     import capo_macie2.types.usage_by_account
 
     out: __listOfUsageByAccount = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.usage_by_account.deserialize_json(item))
+        out.append(capo_macie2.types.usage_by_account._deserialize_json(item))
     return out

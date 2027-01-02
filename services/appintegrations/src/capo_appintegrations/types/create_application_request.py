@@ -72,7 +72,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Namespace"] = value["namespace"]
@@ -81,7 +81,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     import capo_appintegrations.types.application_source_config
 
     out["ApplicationSourceConfig"] = (
-        capo_appintegrations.types.application_source_config.serialize_json(
+        capo_appintegrations.types.application_source_config._serialize_json(
             value["application_source_config"]
         )
     )
@@ -89,7 +89,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_appintegrations.types.subscription_list
 
         out["Subscriptions"] = (
-            capo_appintegrations.types.subscription_list.serialize_json(
+            capo_appintegrations.types.subscription_list._serialize_json(
                 value["subscriptions"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_appintegrations.types.publication_list
 
         out["Publications"] = (
-            capo_appintegrations.types.publication_list.serialize_json(
+            capo_appintegrations.types.publication_list._serialize_json(
                 value["publications"]
             )
         )
@@ -106,11 +106,11 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_appintegrations.types.tag_map
 
-        out["Tags"] = capo_appintegrations.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appintegrations.types.tag_map._serialize_json(value["tags"])
     if "permissions" in value:
         import capo_appintegrations.types.permission_list
 
-        out["Permissions"] = capo_appintegrations.types.permission_list.serialize_json(
+        out["Permissions"] = capo_appintegrations.types.permission_list._serialize_json(
             value["permissions"]
         )
     if "is_service" in value:
@@ -121,28 +121,28 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_appintegrations.types.application_config
 
         out["ApplicationConfig"] = (
-            capo_appintegrations.types.application_config.serialize_json(
+            capo_appintegrations.types.application_config._serialize_json(
                 value["application_config"]
             )
         )
     if "iframe_config" in value:
         import capo_appintegrations.types.iframe_config
 
-        out["IframeConfig"] = capo_appintegrations.types.iframe_config.serialize_json(
+        out["IframeConfig"] = capo_appintegrations.types.iframe_config._serialize_json(
             value["iframe_config"]
         )
     if "application_type" in value:
         import capo_appintegrations.types.application_type
 
         out["ApplicationType"] = (
-            capo_appintegrations.types.application_type.serialize_json(
+            capo_appintegrations.types.application_type._serialize_json(
                 value["application_type"]
             )
         )
     if "auth_config" in value:
         import capo_appintegrations.types.auth_config
 
-        out["AuthConfig"] = capo_appintegrations.types.auth_config.serialize_json(
+        out["AuthConfig"] = capo_appintegrations.types.auth_config._serialize_json(
             value["auth_config"]
         )
     return out

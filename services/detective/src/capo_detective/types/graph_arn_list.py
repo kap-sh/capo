@@ -9,5 +9,5 @@ GraphArnList: TypeAlias = list["capo_detective.types.graph_arn.GraphArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphArnList) -> list:
+def _serialize_json(value: GraphArnList) -> list:
     return list(value)

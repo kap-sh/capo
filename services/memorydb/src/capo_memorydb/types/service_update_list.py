@@ -9,24 +9,24 @@ ServiceUpdateList: TypeAlias = list["capo_memorydb.types.service_update.ServiceU
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceUpdateList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceUpdateList:
     import capo_memorydb.types.service_update
 
     out: ServiceUpdateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.service_update.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.service_update._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ServiceUpdateList:
+def _deserialize_cbor(data: list) -> ServiceUpdateList:
     import capo_memorydb.types.service_update
 
     out: ServiceUpdateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.service_update.deserialize_cbor(item))
+        out.append(capo_memorydb.types.service_update._deserialize_cbor(item))
     return out

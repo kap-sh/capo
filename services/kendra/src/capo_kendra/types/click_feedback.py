@@ -17,12 +17,12 @@ class ClickFeedback(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClickFeedback) -> dict:
+def _serialize_aws_json_1_1(value: ClickFeedback) -> dict:
     out: dict = {}
     out["ResultId"] = value["result_id"]
     import capo_kendra.types.timestamp
 
-    out["ClickTime"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
+    out["ClickTime"] = capo_kendra.types.timestamp._serialize_aws_json_1_1(
         value["click_time"]
     )
     return out

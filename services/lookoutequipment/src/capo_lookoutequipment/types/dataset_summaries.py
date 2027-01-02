@@ -11,7 +11,7 @@ DatasetSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DatasetSummaries:
+def _deserialize_aws_json_1_0(data: list) -> DatasetSummaries:
     import capo_lookoutequipment.types.dataset_summary
 
     out: DatasetSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> DatasetSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.dataset_summary.deserialize_aws_json_1_0(item)
+            capo_lookoutequipment.types.dataset_summary._deserialize_aws_json_1_0(item)
         )
     return out

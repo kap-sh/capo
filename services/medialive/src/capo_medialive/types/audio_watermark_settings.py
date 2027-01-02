@@ -16,26 +16,26 @@ class AudioWatermarkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioWatermarkSettings) -> dict:
+def _serialize_json(value: AudioWatermarkSettings) -> dict:
     out: dict = {}
     if "nielsen_watermarks_settings" in value:
         import capo_medialive.types.nielsen_watermarks_settings
 
         out["nielsenWatermarksSettings"] = (
-            capo_medialive.types.nielsen_watermarks_settings.serialize_json(
+            capo_medialive.types.nielsen_watermarks_settings._serialize_json(
                 value["nielsen_watermarks_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioWatermarkSettings:
+def _deserialize_json(data: dict) -> AudioWatermarkSettings:
     out: AudioWatermarkSettings = {}  # type: ignore[typeddict-item]
     if data.get("nielsenWatermarksSettings") is not None:
         import capo_medialive.types.nielsen_watermarks_settings
 
         out["nielsen_watermarks_settings"] = (
-            capo_medialive.types.nielsen_watermarks_settings.deserialize_json(
+            capo_medialive.types.nielsen_watermarks_settings._deserialize_json(
                 data["nielsenWatermarksSettings"]
             )
         )

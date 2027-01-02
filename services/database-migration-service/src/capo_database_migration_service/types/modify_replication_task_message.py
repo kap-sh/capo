@@ -42,7 +42,7 @@ class ModifyReplicationTaskMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyReplicationTaskMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyReplicationTaskMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskArn"] = value["replication_task_arn"]
     if "replication_task_identifier" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationTaskMessage) -> dict:
         import capo_database_migration_service.types.migration_type_value
 
         out["MigrationType"] = (
-            capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
                 value["migration_type"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationTaskMessage) -> dict:
         import capo_database_migration_service.types.t_stamp
 
         out["CdcStartTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._serialize_aws_json_1_1(
                 value["cdc_start_time"]
             )
         )

@@ -10,6 +10,6 @@ class CreateResourceRecordSetProtectionsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateResourceRecordSetProtectionsResponse:
+def _deserialize_xml(el: Element) -> CreateResourceRecordSetProtectionsResponse:
     out: CreateResourceRecordSetProtectionsResponse = {}  # type: ignore[typeddict-item]
     return out

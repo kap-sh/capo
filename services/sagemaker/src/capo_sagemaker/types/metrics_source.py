@@ -20,7 +20,7 @@ class MetricsSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricsSource) -> dict:
+def _serialize_aws_json_1_1(value: MetricsSource) -> dict:
     out: dict = {}
     if "content_type" in value:
         out["ContentType"] = value["content_type"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: MetricsSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricsSource:
+def _deserialize_aws_json_1_1(data: dict) -> MetricsSource:
     out: MetricsSource = {}  # type: ignore[typeddict-item]
     if data.get("ContentType") is not None:
         out["content_type"] = data["ContentType"]

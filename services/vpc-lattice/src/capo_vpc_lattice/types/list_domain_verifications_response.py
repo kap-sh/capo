@@ -17,13 +17,15 @@ class ListDomainVerificationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainVerificationsResponse:
+def _deserialize_json(data: dict) -> ListDomainVerificationsResponse:
     out: ListDomainVerificationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_vpc_lattice.types.domain_verification_list
 
-        out["items"] = capo_vpc_lattice.types.domain_verification_list.deserialize_json(
-            data["items"]
+        out["items"] = (
+            capo_vpc_lattice.types.domain_verification_list._deserialize_json(
+                data["items"]
+            )
         )
     else:
         out["items"] = []

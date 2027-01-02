@@ -14,7 +14,7 @@ class DeleteQuotaShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQuotaShareRequest) -> dict:
+def _serialize_json(value: DeleteQuotaShareRequest) -> dict:
     out: dict = {}
     if "quota_share_arn" in value:
         out["quotaShareArn"] = value["quota_share_arn"]

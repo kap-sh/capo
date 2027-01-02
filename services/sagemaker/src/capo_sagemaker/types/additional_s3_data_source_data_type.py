@@ -9,9 +9,9 @@ AdditionalS3DataSourceDataType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalS3DataSourceDataType) -> str:
+def _serialize_aws_json_1_1(value: AdditionalS3DataSourceDataType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AdditionalS3DataSourceDataType:
+def _deserialize_aws_json_1_1(data: str) -> AdditionalS3DataSourceDataType:
     return cast(AdditionalS3DataSourceDataType, data)

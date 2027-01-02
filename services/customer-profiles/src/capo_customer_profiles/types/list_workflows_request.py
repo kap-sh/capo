@@ -33,30 +33,32 @@ class ListWorkflowsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowsRequest) -> dict:
+def _serialize_json(value: ListWorkflowsRequest) -> dict:
     out: dict = {}
     if "workflow_type" in value:
         import capo_customer_profiles.types.workflow_type
 
-        out["WorkflowType"] = capo_customer_profiles.types.workflow_type.serialize_json(
-            value["workflow_type"]
+        out["WorkflowType"] = (
+            capo_customer_profiles.types.workflow_type._serialize_json(
+                value["workflow_type"]
+            )
         )
     if "status" in value:
         import capo_customer_profiles.types.status
 
-        out["Status"] = capo_customer_profiles.types.status.serialize_json(
+        out["Status"] = capo_customer_profiles.types.status._serialize_json(
             value["status"]
         )
     if "query_start_date" in value:
         import capo_customer_profiles.types.timestamp
 
-        out["QueryStartDate"] = capo_customer_profiles.types.timestamp.serialize_json(
+        out["QueryStartDate"] = capo_customer_profiles.types.timestamp._serialize_json(
             value["query_start_date"]
         )
     if "query_end_date" in value:
         import capo_customer_profiles.types.timestamp
 
-        out["QueryEndDate"] = capo_customer_profiles.types.timestamp.serialize_json(
+        out["QueryEndDate"] = capo_customer_profiles.types.timestamp._serialize_json(
             value["query_end_date"]
         )
     return out

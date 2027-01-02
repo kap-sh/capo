@@ -23,11 +23,11 @@ class SearchAppsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAppsRequest) -> dict:
+def _serialize_json(value: SearchAppsRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.search_apps_filter_list
 
-    out["Filters"] = capo_quicksight.types.search_apps_filter_list.serialize_json(
+    out["Filters"] = capo_quicksight.types.search_apps_filter_list._serialize_json(
         value["filters"]
     )
     if "max_results" in value:

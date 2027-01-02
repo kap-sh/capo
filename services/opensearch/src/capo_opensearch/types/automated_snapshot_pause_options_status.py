@@ -19,13 +19,13 @@ class AutomatedSnapshotPauseOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedSnapshotPauseOptionsStatus:
+def _deserialize_json(data: dict) -> AutomatedSnapshotPauseOptionsStatus:
     out: AutomatedSnapshotPauseOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.automated_snapshot_pause_options
 
         out["options"] = (
-            capo_opensearch.types.automated_snapshot_pause_options.deserialize_json(
+            capo_opensearch.types.automated_snapshot_pause_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AutomatedSnapshotPauseOptionsStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

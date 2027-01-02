@@ -18,7 +18,7 @@ class UnsupportedAvailabilityZone_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnsupportedAvailabilityZone_:
+def _deserialize_json(data: dict) -> UnsupportedAvailabilityZone_:
     out: UnsupportedAvailabilityZone_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
@@ -52,7 +52,7 @@ class UnsupportedAvailabilityZone(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UnsupportedAvailabilityZone":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

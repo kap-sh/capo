@@ -42,27 +42,27 @@ class SlotCaptureSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotCaptureSetting) -> dict:
+def _serialize_json(value: SlotCaptureSetting) -> dict:
     out: dict = {}
     if "capture_response" in value:
         import capo_lex_models_v2.types.response_specification
 
         out["captureResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["capture_response"]
             )
         )
     if "capture_next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["captureNextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["captureNextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["capture_next_step"]
         )
     if "capture_conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["captureConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["capture_conditional"]
             )
         )
@@ -70,21 +70,21 @@ def serialize_json(value: SlotCaptureSetting) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["failureResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["failure_response"]
             )
         )
     if "failure_next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["failureNextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["failureNextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["failure_next_step"]
         )
     if "failure_conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["failureConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["failure_conditional"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: SlotCaptureSetting) -> dict:
         import capo_lex_models_v2.types.dialog_code_hook_invocation_setting
 
         out["codeHook"] = (
-            capo_lex_models_v2.types.dialog_code_hook_invocation_setting.serialize_json(
+            capo_lex_models_v2.types.dialog_code_hook_invocation_setting._serialize_json(
                 value["code_hook"]
             )
         )
@@ -100,20 +100,20 @@ def serialize_json(value: SlotCaptureSetting) -> dict:
         import capo_lex_models_v2.types.elicitation_code_hook_invocation_setting
 
         out["elicitationCodeHook"] = (
-            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting.serialize_json(
+            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting._serialize_json(
                 value["elicitation_code_hook"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlotCaptureSetting:
+def _deserialize_json(data: dict) -> SlotCaptureSetting:
     out: SlotCaptureSetting = {}  # type: ignore[typeddict-item]
     if data.get("captureResponse") is not None:
         import capo_lex_models_v2.types.response_specification
 
         out["capture_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["captureResponse"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.dialog_state
 
         out["capture_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["captureNextStep"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.conditional_specification
 
         out["capture_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["captureConditional"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.response_specification
 
         out["failure_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["failureResponse"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.dialog_state
 
         out["failure_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["failureNextStep"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.conditional_specification
 
         out["failure_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["failureConditional"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.dialog_code_hook_invocation_setting
 
         out["code_hook"] = (
-            capo_lex_models_v2.types.dialog_code_hook_invocation_setting.deserialize_json(
+            capo_lex_models_v2.types.dialog_code_hook_invocation_setting._deserialize_json(
                 data["codeHook"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> SlotCaptureSetting:
         import capo_lex_models_v2.types.elicitation_code_hook_invocation_setting
 
         out["elicitation_code_hook"] = (
-            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting.deserialize_json(
+            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting._deserialize_json(
                 data["elicitationCodeHook"]
             )
         )

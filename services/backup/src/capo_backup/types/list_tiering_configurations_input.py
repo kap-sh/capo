@@ -17,6 +17,6 @@ class ListTieringConfigurationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTieringConfigurationsInput) -> dict:
+def _serialize_json(value: ListTieringConfigurationsInput) -> dict:
     out: dict = {}
     return out

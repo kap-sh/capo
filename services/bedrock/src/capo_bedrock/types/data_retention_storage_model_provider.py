@@ -10,9 +10,9 @@ DataRetentionStorageModelProvider: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionStorageModelProvider) -> str:
+def _serialize_json(value: DataRetentionStorageModelProvider) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataRetentionStorageModelProvider:
+def _deserialize_json(data: str) -> DataRetentionStorageModelProvider:
     return cast(DataRetentionStorageModelProvider, data)

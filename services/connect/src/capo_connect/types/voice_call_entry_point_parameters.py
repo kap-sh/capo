@@ -24,7 +24,7 @@ class VoiceCallEntryPointParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceCallEntryPointParameters) -> dict:
+def _serialize_json(value: VoiceCallEntryPointParameters) -> dict:
     out: dict = {}
     if "source_phone_number" in value:
         out["SourcePhoneNumber"] = value["source_phone_number"]
@@ -36,14 +36,14 @@ def serialize_json(value: VoiceCallEntryPointParameters) -> dict:
         import capo_connect.types.transcription_language_code_list
 
         out["TranscriptionLanguageCodes"] = (
-            capo_connect.types.transcription_language_code_list.serialize_json(
+            capo_connect.types.transcription_language_code_list._serialize_json(
                 value["transcription_language_codes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VoiceCallEntryPointParameters:
+def _deserialize_json(data: dict) -> VoiceCallEntryPointParameters:
     out: VoiceCallEntryPointParameters = {}  # type: ignore[typeddict-item]
     if data.get("SourcePhoneNumber") is not None:
         out["source_phone_number"] = data["SourcePhoneNumber"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> VoiceCallEntryPointParameters:
         import capo_connect.types.transcription_language_code_list
 
         out["transcription_language_codes"] = (
-            capo_connect.types.transcription_language_code_list.deserialize_json(
+            capo_connect.types.transcription_language_code_list._deserialize_json(
                 data["TranscriptionLanguageCodes"]
             )
         )

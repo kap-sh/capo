@@ -35,11 +35,11 @@ class CreateSessionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateSessionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateSessionRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def redact_sensitive(value: CreateSessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"

@@ -34,7 +34,7 @@ class GetIpamPolicyAllocationRulesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetIpamPolicyAllocationRulesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -47,7 +47,7 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "locale" in value:
@@ -55,7 +55,7 @@ def serialize_ec2_query(
     if "resource_type" in value:
         import capo_ec2.types.ipam_policy_resource_type
 
-        capo_ec2.types.ipam_policy_resource_type.serialize_ec2_query(
+        capo_ec2.types.ipam_policy_resource_type._serialize_ec2_query(
             value["resource_type"], pairs, f"{key_prefix}ResourceType"
         )
     if "max_results" in value:

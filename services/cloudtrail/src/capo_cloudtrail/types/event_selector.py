@@ -25,13 +25,13 @@ class EventSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventSelector) -> dict:
+def _serialize_aws_json_1_1(value: EventSelector) -> dict:
     out: dict = {}
     if "read_write_type" in value:
         import capo_cloudtrail.types.read_write_type
 
         out["ReadWriteType"] = (
-            capo_cloudtrail.types.read_write_type.serialize_aws_json_1_1(
+            capo_cloudtrail.types.read_write_type._serialize_aws_json_1_1(
                 value["read_write_type"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: EventSelector) -> dict:
         import capo_cloudtrail.types.data_resources
 
         out["DataResources"] = (
-            capo_cloudtrail.types.data_resources.serialize_aws_json_1_1(
+            capo_cloudtrail.types.data_resources._serialize_aws_json_1_1(
                 value["data_resources"]
             )
         )
@@ -49,20 +49,20 @@ def serialize_aws_json_1_1(value: EventSelector) -> dict:
         import capo_cloudtrail.types.exclude_management_event_sources
 
         out["ExcludeManagementEventSources"] = (
-            capo_cloudtrail.types.exclude_management_event_sources.serialize_aws_json_1_1(
+            capo_cloudtrail.types.exclude_management_event_sources._serialize_aws_json_1_1(
                 value["exclude_management_event_sources"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EventSelector:
+def _deserialize_aws_json_1_1(data: dict) -> EventSelector:
     out: EventSelector = {}  # type: ignore[typeddict-item]
     if data.get("ReadWriteType") is not None:
         import capo_cloudtrail.types.read_write_type
 
         out["read_write_type"] = (
-            capo_cloudtrail.types.read_write_type.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.read_write_type._deserialize_aws_json_1_1(
                 data["ReadWriteType"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSelector:
         import capo_cloudtrail.types.data_resources
 
         out["data_resources"] = (
-            capo_cloudtrail.types.data_resources.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.data_resources._deserialize_aws_json_1_1(
                 data["DataResources"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSelector:
         import capo_cloudtrail.types.exclude_management_event_sources
 
         out["exclude_management_event_sources"] = (
-            capo_cloudtrail.types.exclude_management_event_sources.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.exclude_management_event_sources._deserialize_aws_json_1_1(
                 data["ExcludeManagementEventSources"]
             )
         )

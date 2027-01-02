@@ -34,11 +34,11 @@ class ListPrincipalsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrincipalsRequest) -> dict:
+def _serialize_json(value: ListPrincipalsRequest) -> dict:
     out: dict = {}
     import capo_ram.types.resource_owner
 
-    out["resourceOwner"] = capo_ram.types.resource_owner.serialize_json(
+    out["resourceOwner"] = capo_ram.types.resource_owner._serialize_json(
         value["resource_owner"]
     )
     if "resource_arn" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: ListPrincipalsRequest) -> dict:
     if "principals" in value:
         import capo_ram.types.principal_arn_or_id_list
 
-        out["principals"] = capo_ram.types.principal_arn_or_id_list.serialize_json(
+        out["principals"] = capo_ram.types.principal_arn_or_id_list._serialize_json(
             value["principals"]
         )
     if "resource_type" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: ListPrincipalsRequest) -> dict:
         import capo_ram.types.resource_share_arn_list
 
         out["resourceShareArns"] = (
-            capo_ram.types.resource_share_arn_list.serialize_json(
+            capo_ram.types.resource_share_arn_list._serialize_json(
                 value["resource_share_arns"]
             )
         )

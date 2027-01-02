@@ -20,7 +20,7 @@ class Ec2EbsVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2EbsVolume) -> dict:
+def _serialize_json(value: Ec2EbsVolume) -> dict:
     out: dict = {}
     out["sizeGiB"] = value.get("size_gi_b", 250)
     out["iops"] = value.get("iops", 3000)
@@ -28,7 +28,7 @@ def serialize_json(value: Ec2EbsVolume) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Ec2EbsVolume:
+def _deserialize_json(data: dict) -> Ec2EbsVolume:
     out: Ec2EbsVolume = {}  # type: ignore[typeddict-item]
     if data.get("sizeGiB") is not None:
         out["size_gi_b"] = data["sizeGiB"]

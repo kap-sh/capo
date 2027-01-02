@@ -21,7 +21,7 @@ class S3Identifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Identifier) -> dict:
+def _serialize_json(value: S3Identifier) -> dict:
     out: dict = {}
     if "s3_bucket_name" in value:
         out["s3BucketName"] = value["s3_bucket_name"]

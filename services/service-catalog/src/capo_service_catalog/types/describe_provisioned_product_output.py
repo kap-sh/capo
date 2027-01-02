@@ -21,13 +21,13 @@ class DescribeProvisionedProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductOutput:
     out: DescribeProvisionedProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductDetail") is not None:
         import capo_service_catalog.types.provisioned_product_detail
 
         out["provisioned_product_detail"] = (
-            capo_service_catalog.types.provisioned_product_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_detail._deserialize_aws_json_1_1(
                 data["ProvisionedProductDetail"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductOutput:
         import capo_service_catalog.types.cloud_watch_dashboards
 
         out["cloud_watch_dashboards"] = (
-            capo_service_catalog.types.cloud_watch_dashboards.deserialize_aws_json_1_1(
+            capo_service_catalog.types.cloud_watch_dashboards._deserialize_aws_json_1_1(
                 data["CloudWatchDashboards"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProvisionedProductOutput:
+def _deserialize_cbor(data: dict) -> DescribeProvisionedProductOutput:
     out: DescribeProvisionedProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductDetail") is not None:
         import capo_service_catalog.types.provisioned_product_detail
 
         out["provisioned_product_detail"] = (
-            capo_service_catalog.types.provisioned_product_detail.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_detail._deserialize_cbor(
                 data["ProvisionedProductDetail"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisionedProductOutput:
         import capo_service_catalog.types.cloud_watch_dashboards
 
         out["cloud_watch_dashboards"] = (
-            capo_service_catalog.types.cloud_watch_dashboards.deserialize_cbor(
+            capo_service_catalog.types.cloud_watch_dashboards._deserialize_cbor(
                 data["CloudWatchDashboards"]
             )
         )

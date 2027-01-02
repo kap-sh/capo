@@ -13,7 +13,7 @@ ReasonContextMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReasonContextMap:
+def _deserialize_json(data: dict) -> ReasonContextMap:
     out: ReasonContextMap = {}
     for key, value in data.items():
         if value is None:

@@ -16,26 +16,26 @@ class ReferenceSets(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReferenceSets) -> dict:
+def _serialize_aws_json_1_0(value: ReferenceSets) -> dict:
     out: dict = {}
     if "ip_set_references" in value:
         import capo_network_firewall.types.ip_set_reference_map
 
         out["IPSetReferences"] = (
-            capo_network_firewall.types.ip_set_reference_map.serialize_aws_json_1_0(
+            capo_network_firewall.types.ip_set_reference_map._serialize_aws_json_1_0(
                 value["ip_set_references"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ReferenceSets:
+def _deserialize_aws_json_1_0(data: dict) -> ReferenceSets:
     out: ReferenceSets = {}  # type: ignore[typeddict-item]
     if data.get("IPSetReferences") is not None:
         import capo_network_firewall.types.ip_set_reference_map
 
         out["ip_set_references"] = (
-            capo_network_firewall.types.ip_set_reference_map.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ip_set_reference_map._deserialize_aws_json_1_0(
                 data["IPSetReferences"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> ReferenceSets:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReferenceSets) -> dict:
+def _serialize_cbor(value: ReferenceSets) -> dict:
     out: dict = {}
     if "ip_set_references" in value:
         import capo_network_firewall.types.ip_set_reference_map
 
         out["IPSetReferences"] = (
-            capo_network_firewall.types.ip_set_reference_map.serialize_cbor(
+            capo_network_firewall.types.ip_set_reference_map._serialize_cbor(
                 value["ip_set_references"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ReferenceSets:
+def _deserialize_cbor(data: dict) -> ReferenceSets:
     out: ReferenceSets = {}  # type: ignore[typeddict-item]
     if data.get("IPSetReferences") is not None:
         import capo_network_firewall.types.ip_set_reference_map
 
         out["ip_set_references"] = (
-            capo_network_firewall.types.ip_set_reference_map.deserialize_cbor(
+            capo_network_firewall.types.ip_set_reference_map._deserialize_cbor(
                 data["IPSetReferences"]
             )
         )

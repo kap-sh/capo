@@ -29,7 +29,7 @@ class AssociateResourceSharePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceSharePermissionRequest) -> dict:
+def _serialize_json(value: AssociateResourceSharePermissionRequest) -> dict:
     out: dict = {}
     out["resourceShareArn"] = value["resource_share_arn"]
     out["permissionArn"] = value["permission_arn"]
@@ -37,7 +37,7 @@ def serialize_json(value: AssociateResourceSharePermissionRequest) -> dict:
         import capo_ram.types.permission_template_parameter_input_list
 
         out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_input_list.serialize_json(
+            capo_ram.types.permission_template_parameter_input_list._serialize_json(
                 value["permission_template_parameters"]
             )
         )

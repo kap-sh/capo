@@ -85,7 +85,7 @@ class SearchResultExportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartSearchResultExportJob")
         )
         input_: capo_backupsearch.types.start_search_result_export_job_input.StartSearchResultExportJobInput = {
@@ -141,7 +141,7 @@ class SearchResultExportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSearchResultExportJob")
         )
         input_: capo_backupsearch.types.get_search_result_export_job_input.GetSearchResultExportJobInput = {
@@ -201,7 +201,7 @@ class SearchResultExportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSearchResultExportJobs")
         )
         input_: capo_backupsearch.types.list_search_result_export_jobs_input.ListSearchResultExportJobsInput = {}
@@ -272,7 +272,7 @@ class AsyncSearchResultExportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartSearchResultExportJob")
         )
         input_: capo_backupsearch.types.start_search_result_export_job_input.StartSearchResultExportJobInput = {
@@ -329,7 +329,7 @@ class AsyncSearchResultExportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSearchResultExportJob")
         )
         input_: capo_backupsearch.types.get_search_result_export_job_input.GetSearchResultExportJobInput = {
@@ -390,7 +390,7 @@ class AsyncSearchResultExportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSearchResultExportJobs")
         )
         input_: capo_backupsearch.types.list_search_result_export_jobs_input.ListSearchResultExportJobsInput = {}

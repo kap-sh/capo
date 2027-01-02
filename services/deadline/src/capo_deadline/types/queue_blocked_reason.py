@@ -9,5 +9,5 @@ QueueBlockedReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QueueBlockedReason:
+def _deserialize_json(data: str) -> QueueBlockedReason:
     return cast(QueueBlockedReason, data)

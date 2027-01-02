@@ -11,18 +11,18 @@ ModelLatencyThresholds: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelLatencyThresholds) -> list:
+def _serialize_aws_json_1_1(value: ModelLatencyThresholds) -> list:
     import capo_sagemaker.types.model_latency_threshold
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.model_latency_threshold.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.model_latency_threshold._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ModelLatencyThresholds:
+def _deserialize_aws_json_1_1(data: list) -> ModelLatencyThresholds:
     import capo_sagemaker.types.model_latency_threshold
 
     out: ModelLatencyThresholds = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ModelLatencyThresholds:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_latency_threshold.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.model_latency_threshold._deserialize_aws_json_1_1(item)
         )
     return out

@@ -31,7 +31,7 @@ class RcsCreateCalendarEventAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsCreateCalendarEventAction) -> dict:
+def _serialize_aws_json_1_0(value: RcsCreateCalendarEventAction) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     out["PostbackData"] = value["postback_data"]
@@ -39,14 +39,14 @@ def serialize_aws_json_1_0(value: RcsCreateCalendarEventAction) -> dict:
     import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
     out["StartTime"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types._prelude.timestamp._serialize_aws_json_1_0(
             value["start_time"]
         )
     )
     import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
     out["EndTime"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types._prelude.timestamp._serialize_aws_json_1_0(
             value["end_time"]
         )
     )

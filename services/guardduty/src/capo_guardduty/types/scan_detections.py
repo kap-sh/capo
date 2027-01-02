@@ -31,13 +31,13 @@ class ScanDetections(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanDetections:
+def _deserialize_json(data: dict) -> ScanDetections:
     out: ScanDetections = {}  # type: ignore[typeddict-item]
     if data.get("scannedItemCount") is not None:
         import capo_guardduty.types.scanned_item_count
 
         out["scanned_item_count"] = (
-            capo_guardduty.types.scanned_item_count.deserialize_json(
+            capo_guardduty.types.scanned_item_count._deserialize_json(
                 data["scannedItemCount"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ScanDetections:
         import capo_guardduty.types.threats_detected_item_count
 
         out["threats_detected_item_count"] = (
-            capo_guardduty.types.threats_detected_item_count.deserialize_json(
+            capo_guardduty.types.threats_detected_item_count._deserialize_json(
                 data["threatsDetectedItemCount"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ScanDetections:
         import capo_guardduty.types.highest_severity_threat_details
 
         out["highest_severity_threat_details"] = (
-            capo_guardduty.types.highest_severity_threat_details.deserialize_json(
+            capo_guardduty.types.highest_severity_threat_details._deserialize_json(
                 data["highestSeverityThreatDetails"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ScanDetections:
         import capo_guardduty.types.threat_detected_by_name
 
         out["threat_detected_by_name"] = (
-            capo_guardduty.types.threat_detected_by_name.deserialize_json(
+            capo_guardduty.types.threat_detected_by_name._deserialize_json(
                 data["threatDetectedByName"]
             )
         )

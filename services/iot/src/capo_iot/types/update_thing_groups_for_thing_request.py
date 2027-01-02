@@ -26,20 +26,20 @@ class UpdateThingGroupsForThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThingGroupsForThingRequest) -> dict:
+def _serialize_json(value: UpdateThingGroupsForThingRequest) -> dict:
     out: dict = {}
     if "thing_name" in value:
         out["thingName"] = value["thing_name"]
     if "thing_groups_to_add" in value:
         import capo_iot.types.thing_group_list
 
-        out["thingGroupsToAdd"] = capo_iot.types.thing_group_list.serialize_json(
+        out["thingGroupsToAdd"] = capo_iot.types.thing_group_list._serialize_json(
             value["thing_groups_to_add"]
         )
     if "thing_groups_to_remove" in value:
         import capo_iot.types.thing_group_list
 
-        out["thingGroupsToRemove"] = capo_iot.types.thing_group_list.serialize_json(
+        out["thingGroupsToRemove"] = capo_iot.types.thing_group_list._serialize_json(
             value["thing_groups_to_remove"]
         )
     if "override_dynamic_groups" in value:

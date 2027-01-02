@@ -9,5 +9,5 @@ ProfileArns: TypeAlias = list["capo_wellarchitected.types.profile_arn.ProfileArn
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileArns) -> list:
+def _serialize_json(value: ProfileArns) -> list:
     return list(value)

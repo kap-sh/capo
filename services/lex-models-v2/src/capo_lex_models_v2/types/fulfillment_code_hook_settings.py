@@ -27,14 +27,14 @@ class FulfillmentCodeHookSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentCodeHookSettings) -> dict:
+def _serialize_json(value: FulfillmentCodeHookSettings) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "post_fulfillment_status_specification" in value:
         import capo_lex_models_v2.types.post_fulfillment_status_specification
 
         out["postFulfillmentStatusSpecification"] = (
-            capo_lex_models_v2.types.post_fulfillment_status_specification.serialize_json(
+            capo_lex_models_v2.types.post_fulfillment_status_specification._serialize_json(
                 value["post_fulfillment_status_specification"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: FulfillmentCodeHookSettings) -> dict:
         import capo_lex_models_v2.types.fulfillment_updates_specification
 
         out["fulfillmentUpdatesSpecification"] = (
-            capo_lex_models_v2.types.fulfillment_updates_specification.serialize_json(
+            capo_lex_models_v2.types.fulfillment_updates_specification._serialize_json(
                 value["fulfillment_updates_specification"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: FulfillmentCodeHookSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FulfillmentCodeHookSettings:
+def _deserialize_json(data: dict) -> FulfillmentCodeHookSettings:
     out: FulfillmentCodeHookSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> FulfillmentCodeHookSettings:
         import capo_lex_models_v2.types.post_fulfillment_status_specification
 
         out["post_fulfillment_status_specification"] = (
-            capo_lex_models_v2.types.post_fulfillment_status_specification.deserialize_json(
+            capo_lex_models_v2.types.post_fulfillment_status_specification._deserialize_json(
                 data["postFulfillmentStatusSpecification"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> FulfillmentCodeHookSettings:
         import capo_lex_models_v2.types.fulfillment_updates_specification
 
         out["fulfillment_updates_specification"] = (
-            capo_lex_models_v2.types.fulfillment_updates_specification.deserialize_json(
+            capo_lex_models_v2.types.fulfillment_updates_specification._deserialize_json(
                 data["fulfillmentUpdatesSpecification"]
             )
         )

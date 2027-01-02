@@ -28,14 +28,14 @@ class LoadForecast(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadForecast:
+def _deserialize_query(el: Element) -> LoadForecast:
     out: LoadForecast = {}  # type: ignore[typeddict-item]
     child_timestamps = el.find("Timestamps")
     if child_timestamps is not None:
         import capo_auto_scaling.types.predictive_scaling_forecast_timestamps
 
         out["timestamps"] = (
-            capo_auto_scaling.types.predictive_scaling_forecast_timestamps.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_forecast_timestamps._deserialize_query(
                 child_timestamps
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> LoadForecast:
         import capo_auto_scaling.types.predictive_scaling_forecast_values
 
         out["values"] = (
-            capo_auto_scaling.types.predictive_scaling_forecast_values.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_forecast_values._deserialize_query(
                 child_values
             )
         )
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> LoadForecast:
         import capo_auto_scaling.types.predictive_scaling_metric_specification
 
         out["metric_specification"] = (
-            capo_auto_scaling.types.predictive_scaling_metric_specification.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_metric_specification._deserialize_query(
                 child_metric_specification
             )
         )

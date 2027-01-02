@@ -18,7 +18,7 @@ class InvestmentMultiplier(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvestmentMultiplier:
+def _deserialize_aws_json_1_0(data: dict) -> InvestmentMultiplier:
     out: InvestmentMultiplier = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentMultiplier:
         import capo_billing.types.multiplier_type
 
         out["multiplier_type"] = (
-            capo_billing.types.multiplier_type.deserialize_aws_json_1_0(
+            capo_billing.types.multiplier_type._deserialize_aws_json_1_0(
                 data["multiplierType"]
             )
         )

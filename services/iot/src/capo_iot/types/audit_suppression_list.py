@@ -11,12 +11,12 @@ AuditSuppressionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditSuppressionList:
+def _deserialize_json(data: list) -> AuditSuppressionList:
     import capo_iot.types.audit_suppression
 
     out: AuditSuppressionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.audit_suppression.deserialize_json(item))
+        out.append(capo_iot.types.audit_suppression._deserialize_json(item))
     return out

@@ -21,14 +21,14 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Credentials:
+def _deserialize_json(data: dict) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:
         out["access_token"] = data["AccessToken"]
     if data.get("AccessTokenExpiration") is not None:
         import capo_connect.types.timestamp
 
-        out["access_token_expiration"] = capo_connect.types.timestamp.deserialize_json(
+        out["access_token_expiration"] = capo_connect.types.timestamp._deserialize_json(
             data["AccessTokenExpiration"]
         )
     if data.get("RefreshToken") is not None:
@@ -36,7 +36,9 @@ def deserialize_json(data: dict) -> Credentials:
     if data.get("RefreshTokenExpiration") is not None:
         import capo_connect.types.timestamp
 
-        out["refresh_token_expiration"] = capo_connect.types.timestamp.deserialize_json(
-            data["RefreshTokenExpiration"]
+        out["refresh_token_expiration"] = (
+            capo_connect.types.timestamp._deserialize_json(
+                data["RefreshTokenExpiration"]
+            )
         )
     return out

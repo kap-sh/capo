@@ -9,12 +9,12 @@ SigningJobs: TypeAlias = list["capo_signer.types.signing_job.SigningJob"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SigningJobs:
+def _deserialize_json(data: list) -> SigningJobs:
     import capo_signer.types.signing_job
 
     out: SigningJobs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_signer.types.signing_job.deserialize_json(item))
+        out.append(capo_signer.types.signing_job._deserialize_json(item))
     return out

@@ -16,7 +16,7 @@ class ReplaceNetworkAclAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReplaceNetworkAclAssociationResult:
+def _deserialize_ec2_query(el: Element) -> ReplaceNetworkAclAssociationResult:
     out: ReplaceNetworkAclAssociationResult = {}  # type: ignore[typeddict-item]
     child_new_association_id = el.find("newAssociationId")
     if child_new_association_id is not None:

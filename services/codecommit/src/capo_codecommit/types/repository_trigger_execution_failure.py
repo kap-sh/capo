@@ -21,7 +21,7 @@ class RepositoryTriggerExecutionFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RepositoryTriggerExecutionFailure:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryTriggerExecutionFailure:
     out: RepositoryTriggerExecutionFailure = {}  # type: ignore[typeddict-item]
     if data.get("trigger") is not None:
         out["trigger"] = data["trigger"]

@@ -19,13 +19,13 @@ class ListLicenseAssetRulesetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLicenseAssetRulesetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLicenseAssetRulesetsResponse:
     out: ListLicenseAssetRulesetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseAssetRulesets") is not None:
         import capo_license_manager.types.license_asset_ruleset_list
 
         out["license_asset_rulesets"] = (
-            capo_license_manager.types.license_asset_ruleset_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_ruleset_list._deserialize_aws_json_1_1(
                 data["LicenseAssetRulesets"]
             )
         )

@@ -25,12 +25,12 @@ class CreateGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGatewayRequest) -> dict:
+def _serialize_json(value: CreateGatewayRequest) -> dict:
     out: dict = {}
     out["gatewayName"] = value["gateway_name"]
     import capo_iotsitewise.types.gateway_platform
 
-    out["gatewayPlatform"] = capo_iotsitewise.types.gateway_platform.serialize_json(
+    out["gatewayPlatform"] = capo_iotsitewise.types.gateway_platform._serialize_json(
         value["gateway_platform"]
     )
     if "gateway_version" in value:
@@ -38,5 +38,5 @@ def serialize_json(value: CreateGatewayRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     return out

@@ -28,16 +28,16 @@ class Reference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Reference) -> dict:
+def _serialize_json(value: Reference) -> dict:
     out: dict = {}
     out["Value"] = value.get("value", "")
     import capo_connect.types.reference_type
 
-    out["Type"] = capo_connect.types.reference_type.serialize_json(value["type"])
+    out["Type"] = capo_connect.types.reference_type._serialize_json(value["type"])
     if "status" in value:
         import capo_connect.types.reference_status
 
-        out["Status"] = capo_connect.types.reference_status.serialize_json(
+        out["Status"] = capo_connect.types.reference_status._serialize_json(
             value["status"]
         )
     if "arn" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: Reference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Reference:
+def _deserialize_json(data: dict) -> Reference:
     out: Reference = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Reference:
     if data.get("Type") is not None:
         import capo_connect.types.reference_type
 
-        out["type"] = capo_connect.types.reference_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.reference_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Reference:
     if data.get("Status") is not None:
         import capo_connect.types.reference_status
 
-        out["status"] = capo_connect.types.reference_status.deserialize_json(
+        out["status"] = capo_connect.types.reference_status._deserialize_json(
             data["Status"]
         )
     if data.get("Arn") is not None:

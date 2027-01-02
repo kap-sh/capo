@@ -27,14 +27,14 @@ class NetworkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkSettings) -> dict:
+def _serialize_json(value: NetworkSettings) -> dict:
     out: dict = {}
     if "enable_client_metrics" in value:
         out["enableClientMetrics"] = value["enable_client_metrics"]
     if "read_receipt_config" in value:
         import capo_wickr.types.read_receipt_config
 
-        out["readReceiptConfig"] = capo_wickr.types.read_receipt_config.serialize_json(
+        out["readReceiptConfig"] = capo_wickr.types.read_receipt_config._serialize_json(
             value["read_receipt_config"]
         )
     if "data_retention" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: NetworkSettings) -> dict:
     if "consent_popup" in value:
         import capo_wickr.types.consent_popup_config
 
-        out["consentPopup"] = capo_wickr.types.consent_popup_config.serialize_json(
+        out["consentPopup"] = capo_wickr.types.consent_popup_config._serialize_json(
             value["consent_popup"]
         )
     return out

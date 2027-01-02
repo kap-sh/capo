@@ -16,13 +16,13 @@ class AppWebConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppWebConfigRequest) -> dict:
+def _serialize_json(value: AppWebConfigRequest) -> dict:
     out: dict = {}
     if "build_config" in value:
         import capo_amplifygen3.types.app_build_config_request
 
         out["BuildConfig"] = (
-            capo_amplifygen3.types.app_build_config_request.serialize_json(
+            capo_amplifygen3.types.app_build_config_request._serialize_json(
                 value["build_config"]
             )
         )

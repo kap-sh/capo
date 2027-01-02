@@ -34,7 +34,7 @@ class AbWatermarkingCustomProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbWatermarkingCustomProfile) -> dict:
+def _serialize_json(value: AbWatermarkingCustomProfile) -> dict:
     out: dict = {}
     if "embedding_frequency" in value:
         out["embeddingFrequency"] = (
@@ -70,7 +70,7 @@ def serialize_json(value: AbWatermarkingCustomProfile) -> dict:
         import capo_medialive.types.ab_watermarking_frequency_mode
 
         out["frequencyMode"] = (
-            capo_medialive.types.ab_watermarking_frequency_mode.serialize_json(
+            capo_medialive.types.ab_watermarking_frequency_mode._serialize_json(
                 value["frequency_mode"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: AbWatermarkingCustomProfile) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AbWatermarkingCustomProfile:
+def _deserialize_json(data: dict) -> AbWatermarkingCustomProfile:
     out: AbWatermarkingCustomProfile = {}  # type: ignore[typeddict-item]
     if data.get("embeddingFrequency") is not None:
         out["embedding_frequency"] = float(data["embeddingFrequency"])
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AbWatermarkingCustomProfile:
         import capo_medialive.types.ab_watermarking_frequency_mode
 
         out["frequency_mode"] = (
-            capo_medialive.types.ab_watermarking_frequency_mode.deserialize_json(
+            capo_medialive.types.ab_watermarking_frequency_mode._deserialize_json(
                 data["frequencyMode"]
             )
         )

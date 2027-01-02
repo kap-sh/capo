@@ -29,13 +29,13 @@ class AwsWafRegionalWebAclRulesListDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafRegionalWebAclRulesListDetails) -> dict:
+def _serialize_json(value: AwsWafRegionalWebAclRulesListDetails) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_securityhub.types.aws_waf_regional_web_acl_rules_list_action_details
 
         out["Action"] = (
-            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_action_details.serialize_json(
+            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_action_details._serialize_json(
                 value["action"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: AwsWafRegionalWebAclRulesListDetails) -> dict:
         import capo_securityhub.types.aws_waf_regional_web_acl_rules_list_override_action_details
 
         out["OverrideAction"] = (
-            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_override_action_details.serialize_json(
+            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_override_action_details._serialize_json(
                 value["override_action"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_json(value: AwsWafRegionalWebAclRulesListDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafRegionalWebAclRulesListDetails:
+def _deserialize_json(data: dict) -> AwsWafRegionalWebAclRulesListDetails:
     out: AwsWafRegionalWebAclRulesListDetails = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_securityhub.types.aws_waf_regional_web_acl_rules_list_action_details
 
         out["action"] = (
-            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_action_details.deserialize_json(
+            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_action_details._deserialize_json(
                 data["Action"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AwsWafRegionalWebAclRulesListDetails:
         import capo_securityhub.types.aws_waf_regional_web_acl_rules_list_override_action_details
 
         out["override_action"] = (
-            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_override_action_details.deserialize_json(
+            capo_securityhub.types.aws_waf_regional_web_acl_rules_list_override_action_details._deserialize_json(
                 data["OverrideAction"]
             )
         )

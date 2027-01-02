@@ -16,7 +16,7 @@ class ListEndpointsByPlatformApplicationInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListEndpointsByPlatformApplicationInput,
     pairs: list[tuple[str, str]],
     prefix: str,

@@ -37,7 +37,7 @@ class IngestionJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionJobSummary:
+def _deserialize_json(data: dict) -> IngestionJobSummary:
     out: IngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("IngestionJobId") is not None:
         out["ingestion_job_id"] = data["IngestionJobId"]
@@ -50,19 +50,19 @@ def deserialize_json(data: dict) -> IngestionJobSummary:
     if data.get("Status") is not None:
         import capo_opensearch.types.ingestion_job_status
 
-        out["status"] = capo_opensearch.types.ingestion_job_status.deserialize_json(
+        out["status"] = capo_opensearch.types.ingestion_job_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["created_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["created_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["updated_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

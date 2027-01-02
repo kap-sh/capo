@@ -19,13 +19,13 @@ class ListSubscribersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubscribersResponse:
+def _deserialize_json(data: dict) -> ListSubscribersResponse:
     out: ListSubscribersResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscribers") is not None:
         import capo_securitylake.types.subscriber_resource_list
 
         out["subscribers"] = (
-            capo_securitylake.types.subscriber_resource_list.deserialize_json(
+            capo_securitylake.types.subscriber_resource_list._deserialize_json(
                 data["subscribers"]
             )
         )

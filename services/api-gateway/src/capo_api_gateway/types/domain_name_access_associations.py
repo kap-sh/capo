@@ -19,13 +19,13 @@ class DomainNameAccessAssociations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainNameAccessAssociations:
+def _deserialize_json(data: dict) -> DomainNameAccessAssociations:
     out: DomainNameAccessAssociations = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_domain_name_access_association
 
         out["items"] = (
-            capo_api_gateway.types.list_of_domain_name_access_association.deserialize_json(
+            capo_api_gateway.types.list_of_domain_name_access_association._deserialize_json(
                 data["item"]
             )
         )

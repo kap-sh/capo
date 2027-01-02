@@ -20,12 +20,12 @@ class UpdateReplicationSetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReplicationSetInput) -> dict:
+def _serialize_json(value: UpdateReplicationSetInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_ssm_incidents.types.update_action_list
 
-    out["actions"] = capo_ssm_incidents.types.update_action_list.serialize_json(
+    out["actions"] = capo_ssm_incidents.types.update_action_list._serialize_json(
         value["actions"]
     )
     if "client_token" in value:

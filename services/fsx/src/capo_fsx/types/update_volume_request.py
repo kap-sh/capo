@@ -31,7 +31,7 @@ class UpdateVolumeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateVolumeRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateVolumeRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: UpdateVolumeRequest) -> dict:
         import capo_fsx.types.update_ontap_volume_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.update_ontap_volume_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_ontap_volume_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateVolumeRequest) -> dict:
         import capo_fsx.types.update_open_zfs_volume_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.update_open_zfs_volume_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_open_zfs_volume_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )

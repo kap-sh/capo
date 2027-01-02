@@ -14,9 +14,9 @@ MultiviewLayoutType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiviewLayoutType) -> str:
+def _serialize_json(value: MultiviewLayoutType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MultiviewLayoutType:
+def _deserialize_json(data: str) -> MultiviewLayoutType:
     return cast(MultiviewLayoutType, data)

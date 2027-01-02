@@ -91,12 +91,12 @@ class JobUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobUpdate) -> dict:
+def _serialize_aws_json_1_1(value: JobUpdate) -> dict:
     out: dict = {}
     if "job_mode" in value:
         import capo_glue.types.job_mode
 
-        out["JobMode"] = capo_glue.types.job_mode.serialize_aws_json_1_1(
+        out["JobMode"] = capo_glue.types.job_mode._serialize_aws_json_1_1(
             value["job_mode"]
         )
     if "job_run_queuing_enabled" in value:
@@ -111,34 +111,34 @@ def serialize_aws_json_1_1(value: JobUpdate) -> dict:
         import capo_glue.types.execution_property
 
         out["ExecutionProperty"] = (
-            capo_glue.types.execution_property.serialize_aws_json_1_1(
+            capo_glue.types.execution_property._serialize_aws_json_1_1(
                 value["execution_property"]
             )
         )
     if "command" in value:
         import capo_glue.types.job_command
 
-        out["Command"] = capo_glue.types.job_command.serialize_aws_json_1_1(
+        out["Command"] = capo_glue.types.job_command._serialize_aws_json_1_1(
             value["command"]
         )
     if "default_arguments" in value:
         import capo_glue.types.generic_map
 
-        out["DefaultArguments"] = capo_glue.types.generic_map.serialize_aws_json_1_1(
+        out["DefaultArguments"] = capo_glue.types.generic_map._serialize_aws_json_1_1(
             value["default_arguments"]
         )
     if "non_overridable_arguments" in value:
         import capo_glue.types.generic_map
 
         out["NonOverridableArguments"] = (
-            capo_glue.types.generic_map.serialize_aws_json_1_1(
+            capo_glue.types.generic_map._serialize_aws_json_1_1(
                 value["non_overridable_arguments"]
             )
         )
     if "connections" in value:
         import capo_glue.types.connections_list
 
-        out["Connections"] = capo_glue.types.connections_list.serialize_aws_json_1_1(
+        out["Connections"] = capo_glue.types.connections_list._serialize_aws_json_1_1(
             value["connections"]
         )
     out["MaxRetries"] = value.get("max_retries", 0)
@@ -158,7 +158,7 @@ def serialize_aws_json_1_1(value: JobUpdate) -> dict:
     if "worker_type" in value:
         import capo_glue.types.worker_type
 
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
+        out["WorkerType"] = capo_glue.types.worker_type._serialize_aws_json_1_1(
             value["worker_type"]
         )
     if "number_of_workers" in value:
@@ -169,7 +169,7 @@ def serialize_aws_json_1_1(value: JobUpdate) -> dict:
         import capo_glue.types.notification_property
 
         out["NotificationProperty"] = (
-            capo_glue.types.notification_property.serialize_aws_json_1_1(
+            capo_glue.types.notification_property._serialize_aws_json_1_1(
                 value["notification_property"]
             )
         )
@@ -179,21 +179,21 @@ def serialize_aws_json_1_1(value: JobUpdate) -> dict:
         import capo_glue.types.code_gen_configuration_nodes
 
         out["CodeGenConfigurationNodes"] = (
-            capo_glue.types.code_gen_configuration_nodes.serialize_aws_json_1_1(
+            capo_glue.types.code_gen_configuration_nodes._serialize_aws_json_1_1(
                 value["code_gen_configuration_nodes"]
             )
         )
     if "execution_class" in value:
         import capo_glue.types.execution_class
 
-        out["ExecutionClass"] = capo_glue.types.execution_class.serialize_aws_json_1_1(
+        out["ExecutionClass"] = capo_glue.types.execution_class._serialize_aws_json_1_1(
             value["execution_class"]
         )
     if "source_control_details" in value:
         import capo_glue.types.source_control_details
 
         out["SourceControlDetails"] = (
-            capo_glue.types.source_control_details.serialize_aws_json_1_1(
+            capo_glue.types.source_control_details._serialize_aws_json_1_1(
                 value["source_control_details"]
             )
         )
@@ -202,7 +202,7 @@ def serialize_aws_json_1_1(value: JobUpdate) -> dict:
     return out
 
 
-def redact_sensitive(value: JobUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: JobUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_gen_configuration_nodes" in value:
         out["code_gen_configuration_nodes"] = "*** Sensitive Data Redacted ***"

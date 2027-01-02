@@ -16,7 +16,7 @@ class ResourceQuota(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceQuota:
+def _deserialize_query(el: Element) -> ResourceQuota:
     out: ResourceQuota = {}  # type: ignore[typeddict-item]
     child_maximum = el.find("Maximum")
     if child_maximum is not None:

@@ -19,7 +19,7 @@ class LambdaResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaResource) -> dict:
+def _serialize_aws_json_1_1(value: LambdaResource) -> dict:
     out: dict = {}
     if "lambda_arn" in value:
         out["LambdaArn"] = value["lambda_arn"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: LambdaResource) -> dict:
         import capo_snowball.types.event_trigger_definition_list
 
         out["EventTriggers"] = (
-            capo_snowball.types.event_trigger_definition_list.serialize_aws_json_1_1(
+            capo_snowball.types.event_trigger_definition_list._serialize_aws_json_1_1(
                 value["event_triggers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LambdaResource:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaResource:
     out: LambdaResource = {}  # type: ignore[typeddict-item]
     if data.get("LambdaArn") is not None:
         out["lambda_arn"] = data["LambdaArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaResource:
         import capo_snowball.types.event_trigger_definition_list
 
         out["event_triggers"] = (
-            capo_snowball.types.event_trigger_definition_list.deserialize_aws_json_1_1(
+            capo_snowball.types.event_trigger_definition_list._deserialize_aws_json_1_1(
                 data["EventTriggers"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaResource) -> dict:
+def _serialize_cbor(value: LambdaResource) -> dict:
     out: dict = {}
     if "lambda_arn" in value:
         out["LambdaArn"] = value["lambda_arn"]
@@ -58,14 +58,14 @@ def serialize_cbor(value: LambdaResource) -> dict:
         import capo_snowball.types.event_trigger_definition_list
 
         out["EventTriggers"] = (
-            capo_snowball.types.event_trigger_definition_list.serialize_cbor(
+            capo_snowball.types.event_trigger_definition_list._serialize_cbor(
                 value["event_triggers"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> LambdaResource:
+def _deserialize_cbor(data: dict) -> LambdaResource:
     out: LambdaResource = {}  # type: ignore[typeddict-item]
     if data.get("LambdaArn") is not None:
         out["lambda_arn"] = data["LambdaArn"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> LambdaResource:
         import capo_snowball.types.event_trigger_definition_list
 
         out["event_triggers"] = (
-            capo_snowball.types.event_trigger_definition_list.deserialize_cbor(
+            capo_snowball.types.event_trigger_definition_list._deserialize_cbor(
                 data["EventTriggers"]
             )
         )

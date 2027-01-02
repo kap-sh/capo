@@ -33,7 +33,7 @@ class DescribeRouteCalculatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRouteCalculatorResponse:
+def _deserialize_json(data: dict) -> DescribeRouteCalculatorResponse:
     out: DescribeRouteCalculatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("CalculatorName") is not None:
         out["calculator_name"] = data["CalculatorName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> DescribeRouteCalculatorResponse:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DescribeRouteCalculatorResponse:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -80,11 +80,11 @@ def deserialize_json(data: dict) -> DescribeRouteCalculatorResponse:
     if data.get("Tags") is not None:
         import capo_location.types.tag_map
 
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_location.types.tag_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: DescribeRouteCalculatorResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeRouteCalculatorResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

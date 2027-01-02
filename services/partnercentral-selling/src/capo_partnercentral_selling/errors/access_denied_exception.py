@@ -21,7 +21,7 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
+def _deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
         import capo_partnercentral_selling.types.access_denied_exception_error_code
 
         out["reason"] = (
-            capo_partnercentral_selling.types.access_denied_exception_error_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.access_denied_exception_error_code._deserialize_aws_json_1_0(
                 data["Reason"]
             )
         )
@@ -59,7 +59,7 @@ class AccessDeniedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDeniedException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

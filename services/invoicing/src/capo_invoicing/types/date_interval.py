@@ -16,16 +16,16 @@ class DateInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DateInterval) -> dict:
+def _serialize_aws_json_1_0(value: DateInterval) -> dict:
     out: dict = {}
     import capo_invoicing.types._prelude.timestamp
 
-    out["StartDate"] = capo_invoicing.types._prelude.timestamp.serialize_aws_json_1_0(
+    out["StartDate"] = capo_invoicing.types._prelude.timestamp._serialize_aws_json_1_0(
         value["start_date"]
     )
     import capo_invoicing.types._prelude.timestamp
 
-    out["EndDate"] = capo_invoicing.types._prelude.timestamp.serialize_aws_json_1_0(
+    out["EndDate"] = capo_invoicing.types._prelude.timestamp._serialize_aws_json_1_0(
         value["end_date"]
     )
     return out

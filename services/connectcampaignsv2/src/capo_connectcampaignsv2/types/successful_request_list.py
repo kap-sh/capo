@@ -11,7 +11,7 @@ SuccessfulRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuccessfulRequestList:
+def _deserialize_json(data: list) -> SuccessfulRequestList:
     import capo_connectcampaignsv2.types.successful_request
 
     out: SuccessfulRequestList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SuccessfulRequestList:
         if item is None:
             continue
         out.append(
-            capo_connectcampaignsv2.types.successful_request.deserialize_json(item)
+            capo_connectcampaignsv2.types.successful_request._deserialize_json(item)
         )
     return out

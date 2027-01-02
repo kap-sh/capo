@@ -13,23 +13,23 @@ class VideoSelectorColorSpaceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelectorColorSpaceSettings) -> dict:
+def _serialize_json(value: VideoSelectorColorSpaceSettings) -> dict:
     out: dict = {}
     if "hdr10_settings" in value:
         import capo_medialive.types.hdr10_settings
 
-        out["hdr10Settings"] = capo_medialive.types.hdr10_settings.serialize_json(
+        out["hdr10Settings"] = capo_medialive.types.hdr10_settings._serialize_json(
             value["hdr10_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoSelectorColorSpaceSettings:
+def _deserialize_json(data: dict) -> VideoSelectorColorSpaceSettings:
     out: VideoSelectorColorSpaceSettings = {}  # type: ignore[typeddict-item]
     if data.get("hdr10Settings") is not None:
         import capo_medialive.types.hdr10_settings
 
-        out["hdr10_settings"] = capo_medialive.types.hdr10_settings.deserialize_json(
+        out["hdr10_settings"] = capo_medialive.types.hdr10_settings._deserialize_json(
             data["hdr10Settings"]
         )
     return out

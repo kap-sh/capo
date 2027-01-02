@@ -29,13 +29,13 @@ class Interpretation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Interpretation:
+def _deserialize_json(data: dict) -> Interpretation:
     out: Interpretation = {}  # type: ignore[typeddict-item]
     if data.get("nluConfidence") is not None:
         import capo_lex_runtime_v2.types.confidence_score
 
         out["nlu_confidence"] = (
-            capo_lex_runtime_v2.types.confidence_score.deserialize_json(
+            capo_lex_runtime_v2.types.confidence_score._deserialize_json(
                 data["nluConfidence"]
             )
         )
@@ -43,21 +43,21 @@ def deserialize_json(data: dict) -> Interpretation:
         import capo_lex_runtime_v2.types.sentiment_response
 
         out["sentiment_response"] = (
-            capo_lex_runtime_v2.types.sentiment_response.deserialize_json(
+            capo_lex_runtime_v2.types.sentiment_response._deserialize_json(
                 data["sentimentResponse"]
             )
         )
     if data.get("intent") is not None:
         import capo_lex_runtime_v2.types.intent
 
-        out["intent"] = capo_lex_runtime_v2.types.intent.deserialize_json(
+        out["intent"] = capo_lex_runtime_v2.types.intent._deserialize_json(
             data["intent"]
         )
     if data.get("interpretationSource") is not None:
         import capo_lex_runtime_v2.types.interpretation_source
 
         out["interpretation_source"] = (
-            capo_lex_runtime_v2.types.interpretation_source.deserialize_json(
+            capo_lex_runtime_v2.types.interpretation_source._deserialize_json(
                 data["interpretationSource"]
             )
         )

@@ -14,6 +14,6 @@ class DeleteFunctionDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFunctionDefinitionRequest) -> dict:
+def _serialize_json(value: DeleteFunctionDefinitionRequest) -> dict:
     out: dict = {}
     return out

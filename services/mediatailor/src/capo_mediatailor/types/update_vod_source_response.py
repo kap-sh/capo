@@ -35,21 +35,23 @@ class UpdateVodSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateVodSourceResponse:
+def _deserialize_json(data: dict) -> UpdateVodSourceResponse:
     out: UpdateVodSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("CreationTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["creation_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
+                data["CreationTime"]
+            )
         )
     if data.get("HttpPackageConfigurations") is not None:
         import capo_mediatailor.types.http_package_configurations
 
         out["http_package_configurations"] = (
-            capo_mediatailor.types.http_package_configurations.deserialize_json(
+            capo_mediatailor.types.http_package_configurations._deserialize_json(
                 data["HttpPackageConfigurations"]
             )
         )
@@ -57,7 +59,7 @@ def deserialize_json(data: dict) -> UpdateVodSourceResponse:
         import capo_mediatailor.types.__timestamp_unix
 
         out["last_modified_time"] = (
-            capo_mediatailor.types.__timestamp_unix.deserialize_json(
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
                 data["LastModifiedTime"]
             )
         )
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> UpdateVodSourceResponse:
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     if data.get("VodSourceName") is not None:

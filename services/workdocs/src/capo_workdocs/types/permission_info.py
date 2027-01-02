@@ -17,16 +17,16 @@ class PermissionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PermissionInfo:
+def _deserialize_json(data: dict) -> PermissionInfo:
     out: PermissionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Role") is not None:
         import capo_workdocs.types.role_type
 
-        out["role"] = capo_workdocs.types.role_type.deserialize_json(data["Role"])
+        out["role"] = capo_workdocs.types.role_type._deserialize_json(data["Role"])
     if data.get("Type") is not None:
         import capo_workdocs.types.role_permission_type
 
-        out["type"] = capo_workdocs.types.role_permission_type.deserialize_json(
+        out["type"] = capo_workdocs.types.role_permission_type._deserialize_json(
             data["Type"]
         )
     return out

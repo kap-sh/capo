@@ -14,7 +14,7 @@ class DeleteAdConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAdConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteAdConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

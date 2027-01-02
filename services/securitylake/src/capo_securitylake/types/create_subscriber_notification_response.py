@@ -14,7 +14,7 @@ class CreateSubscriberNotificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSubscriberNotificationResponse:
+def _deserialize_json(data: dict) -> CreateSubscriberNotificationResponse:
     out: CreateSubscriberNotificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriberEndpoint") is not None:
         out["subscriber_endpoint"] = data["subscriberEndpoint"]

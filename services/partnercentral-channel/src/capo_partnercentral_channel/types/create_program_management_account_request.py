@@ -36,12 +36,12 @@ class CreateProgramManagementAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateProgramManagementAccountRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateProgramManagementAccountRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     import capo_partnercentral_channel.types.program
 
-    out["program"] = capo_partnercentral_channel.types.program.serialize_aws_json_1_0(
+    out["program"] = capo_partnercentral_channel.types.program._serialize_aws_json_1_0(
         value["program"]
     )
     out["displayName"] = value["display_name"]
@@ -51,14 +51,16 @@ def serialize_aws_json_1_0(value: CreateProgramManagementAccountRequest) -> dict
     if "tags" in value:
         import capo_partnercentral_channel.types.tag_list
 
-        out["tags"] = capo_partnercentral_channel.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["tags"] = (
+            capo_partnercentral_channel.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     if "type" in value:
         import capo_partnercentral_channel.types.program_management_account_type
 
         out["type"] = (
-            capo_partnercentral_channel.types.program_management_account_type.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )

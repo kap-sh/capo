@@ -9,7 +9,7 @@ class EventBridgeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeConfiguration) -> dict:
+def _serialize_json(value: EventBridgeConfiguration) -> dict:
     out: dict = {}
     out["eventBridgeEnabled"] = value["event_bridge_enabled"]
     return out

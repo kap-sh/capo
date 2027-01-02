@@ -17,13 +17,13 @@ class ListMemberAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMemberAccountsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMemberAccountsResponse:
     out: ListMemberAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MemberAccounts") is not None:
         import capo_fms.types.member_accounts
 
         out["member_accounts"] = (
-            capo_fms.types.member_accounts.deserialize_aws_json_1_1(
+            capo_fms.types.member_accounts._deserialize_aws_json_1_1(
                 data["MemberAccounts"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListMemberAccountsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListMemberAccountsResponse:
+def _deserialize_cbor(data: dict) -> ListMemberAccountsResponse:
     out: ListMemberAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MemberAccounts") is not None:
         import capo_fms.types.member_accounts
 
-        out["member_accounts"] = capo_fms.types.member_accounts.deserialize_cbor(
+        out["member_accounts"] = capo_fms.types.member_accounts._deserialize_cbor(
             data["MemberAccounts"]
         )
     if data.get("NextToken") is not None:

@@ -23,13 +23,13 @@ class GuardrailContextualGroundingFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailContextualGroundingFilter:
+def _deserialize_json(data: dict) -> GuardrailContextualGroundingFilter:
     out: GuardrailContextualGroundingFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock.types.guardrail_contextual_grounding_filter_type
 
         out["type"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_filter_type.deserialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_filter_type._deserialize_json(
                 data["type"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GuardrailContextualGroundingFilter:
         import capo_bedrock.types.guardrail_contextual_grounding_action
 
         out["action"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_action.deserialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_action._deserialize_json(
                 data["action"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GuardrailContextualGroundingFilter:
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingFilter) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContextualGroundingFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action" in value:
         out["action"] = "*** Sensitive Data Redacted ***"

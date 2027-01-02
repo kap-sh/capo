@@ -11,21 +11,21 @@ SortAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortAttributeList) -> list:
+def _serialize_json(value: SortAttributeList) -> list:
     import capo_customer_profiles.types.sort_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.sort_attribute.serialize_json(item))
+        out.append(capo_customer_profiles.types.sort_attribute._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SortAttributeList:
+def _deserialize_json(data: list) -> SortAttributeList:
     import capo_customer_profiles.types.sort_attribute
 
     out: SortAttributeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.sort_attribute.deserialize_json(item))
+        out.append(capo_customer_profiles.types.sort_attribute._deserialize_json(item))
     return out

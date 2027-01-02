@@ -77,7 +77,7 @@ class DocumentClassifierProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
     out: DocumentClassifierProperties = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierArn") is not None:
         out["document_classifier_arn"] = data["DocumentClassifierArn"]
@@ -85,14 +85,14 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.language_code
 
         out["language_code"] = (
-            capo_comprehend.types.language_code.deserialize_aws_json_1_1(
+            capo_comprehend.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.model_status
 
-        out["status"] = capo_comprehend.types.model_status.deserialize_aws_json_1_1(
+        out["status"] = capo_comprehend.types.model_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Message") is not None:
@@ -100,20 +100,20 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
     if data.get("SubmitTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["submit_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["submit_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["SubmitTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("TrainingStartTime") is not None:
         import capo_comprehend.types.timestamp
 
         out["training_start_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["TrainingStartTime"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.timestamp
 
         out["training_end_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["TrainingEndTime"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.document_classifier_input_data_config
 
         out["input_data_config"] = (
-            capo_comprehend.types.document_classifier_input_data_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.document_classifier_output_data_config
 
         out["output_data_config"] = (
-            capo_comprehend.types.document_classifier_output_data_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_output_data_config._deserialize_aws_json_1_1(
                 data["OutputDataConfig"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.classifier_metadata
 
         out["classifier_metadata"] = (
-            capo_comprehend.types.classifier_metadata.deserialize_aws_json_1_1(
+            capo_comprehend.types.classifier_metadata._deserialize_aws_json_1_1(
                 data["ClassifierMetadata"]
             )
         )
@@ -156,14 +156,14 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("Mode") is not None:
         import capo_comprehend.types.document_classifier_mode
 
         out["mode"] = (
-            capo_comprehend.types.document_classifier_mode.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )
@@ -179,20 +179,20 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DocumentClassifierProperties:
+def _deserialize_cbor(data: dict) -> DocumentClassifierProperties:
     out: DocumentClassifierProperties = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierArn") is not None:
         out["document_classifier_arn"] = data["DocumentClassifierArn"]
     if data.get("LanguageCode") is not None:
         import capo_comprehend.types.language_code
 
-        out["language_code"] = capo_comprehend.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_comprehend.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.model_status
 
-        out["status"] = capo_comprehend.types.model_status.deserialize_cbor(
+        out["status"] = capo_comprehend.types.model_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("Message") is not None:
@@ -200,32 +200,32 @@ def deserialize_cbor(data: dict) -> DocumentClassifierProperties:
     if data.get("SubmitTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["submit_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["submit_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["SubmitTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("TrainingStartTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["training_start_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["training_start_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["TrainingStartTime"]
         )
     if data.get("TrainingEndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["training_end_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["training_end_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["TrainingEndTime"]
         )
     if data.get("InputDataConfig") is not None:
         import capo_comprehend.types.document_classifier_input_data_config
 
         out["input_data_config"] = (
-            capo_comprehend.types.document_classifier_input_data_config.deserialize_cbor(
+            capo_comprehend.types.document_classifier_input_data_config._deserialize_cbor(
                 data["InputDataConfig"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.document_classifier_output_data_config
 
         out["output_data_config"] = (
-            capo_comprehend.types.document_classifier_output_data_config.deserialize_cbor(
+            capo_comprehend.types.document_classifier_output_data_config._deserialize_cbor(
                 data["OutputDataConfig"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierProperties:
         import capo_comprehend.types.classifier_metadata
 
         out["classifier_metadata"] = (
-            capo_comprehend.types.classifier_metadata.deserialize_cbor(
+            capo_comprehend.types.classifier_metadata._deserialize_cbor(
                 data["ClassifierMetadata"]
             )
         )
@@ -252,13 +252,13 @@ def deserialize_cbor(data: dict) -> DocumentClassifierProperties:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     if data.get("Mode") is not None:
         import capo_comprehend.types.document_classifier_mode
 
-        out["mode"] = capo_comprehend.types.document_classifier_mode.deserialize_cbor(
+        out["mode"] = capo_comprehend.types.document_classifier_mode._deserialize_cbor(
             data["Mode"]
         )
     if data.get("ModelKmsKeyId") is not None:
@@ -272,7 +272,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierProperties:
     return out
 
 
-def redact_sensitive(value: DocumentClassifierProperties) -> dict[str, Any]:
+def _redact_sensitive(value: DocumentClassifierProperties) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "classifier_metadata" in value:
         out["classifier_metadata"] = "*** Sensitive Data Redacted ***"

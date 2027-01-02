@@ -20,11 +20,13 @@ class CreateThemeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThemeRequest) -> dict:
+def _serialize_json(value: CreateThemeRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.create_theme_data
 
-    out["themeToCreate"] = capo_amplifyuibuilder.types.create_theme_data.serialize_json(
-        value["theme_to_create"]
+    out["themeToCreate"] = (
+        capo_amplifyuibuilder.types.create_theme_data._serialize_json(
+            value["theme_to_create"]
+        )
     )
     return out

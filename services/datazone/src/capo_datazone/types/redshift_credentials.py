@@ -27,7 +27,7 @@ RedshiftCredentials: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftCredentials) -> dict:
+def _serialize_json(value: RedshiftCredentials) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RedshiftCredentials: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: RedshiftCredentials) -> dict:
         import capo_datazone.types.username_password
 
         return {
-            "usernamePassword": capo_datazone.types.username_password.serialize_json(
+            "usernamePassword": capo_datazone.types.username_password._serialize_json(
                 value["usernamePassword"]
             )
         }
@@ -46,14 +46,14 @@ def serialize_json(value: RedshiftCredentials) -> dict:
         raise SerializationError("RedshiftCredentials: no variant present")
 
 
-def deserialize_json(data: dict) -> RedshiftCredentials:
+def _deserialize_json(data: dict) -> RedshiftCredentials:
     if data.get("secretArn") is not None:
         return {"secretArn": data["secretArn"]}
     elif data.get("usernamePassword") is not None:
         import capo_datazone.types.username_password
 
         return {
-            "usernamePassword": capo_datazone.types.username_password.deserialize_json(
+            "usernamePassword": capo_datazone.types.username_password._deserialize_json(
                 data["usernamePassword"]
             )
         }

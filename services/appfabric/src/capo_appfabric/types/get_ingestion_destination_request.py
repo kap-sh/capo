@@ -18,6 +18,6 @@ class GetIngestionDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIngestionDestinationRequest) -> dict:
+def _serialize_json(value: GetIngestionDestinationRequest) -> dict:
     out: dict = {}
     return out

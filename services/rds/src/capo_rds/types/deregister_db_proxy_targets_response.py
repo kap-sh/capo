@@ -10,6 +10,6 @@ class DeregisterDBProxyTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeregisterDBProxyTargetsResponse:
+def _deserialize_query(el: Element) -> DeregisterDBProxyTargetsResponse:
     out: DeregisterDBProxyTargetsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -14,14 +14,14 @@ class KafkaClusterMTLSAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterMTLSAuthentication) -> dict:
+def _serialize_json(value: KafkaClusterMTLSAuthentication) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterMTLSAuthentication:
+def _deserialize_json(data: dict) -> KafkaClusterMTLSAuthentication:
     out: KafkaClusterMTLSAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

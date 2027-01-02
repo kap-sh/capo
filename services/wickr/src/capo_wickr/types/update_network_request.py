@@ -22,7 +22,7 @@ class UpdateNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkRequest) -> dict:
+def _serialize_json(value: UpdateNetworkRequest) -> dict:
     out: dict = {}
     out["networkName"] = value["network_name"]
     if "encryption_key_arn" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateNetworkRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateNetworkRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

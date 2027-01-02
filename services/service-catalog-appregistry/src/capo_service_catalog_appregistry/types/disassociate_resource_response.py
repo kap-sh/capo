@@ -19,7 +19,7 @@ class DisassociateResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateResourceResponse:
+def _deserialize_json(data: dict) -> DisassociateResourceResponse:
     out: DisassociateResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]

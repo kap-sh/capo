@@ -11,19 +11,19 @@ UserGroupList: TypeAlias = list["capo_elasticache.types.user_group.UserGroup"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserGroupList:
+def _deserialize_query(el: Element) -> UserGroupList:
     import capo_elasticache.types.user_group
 
     out: UserGroupList = []
     for child in el.findall("member"):
-        out.append(capo_elasticache.types.user_group.deserialize_query(child))
+        out.append(capo_elasticache.types.user_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> UserGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> UserGroupList:
     import capo_elasticache.types.user_group
 
     out: UserGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.user_group.deserialize_query(child))
+        out.append(capo_elasticache.types.user_group._deserialize_query(child))
     return out

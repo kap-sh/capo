@@ -37,21 +37,21 @@ class CreateMigrationProjectMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMigrationProjectMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateMigrationProjectMessage) -> dict:
     out: dict = {}
     if "migration_project_name" in value:
         out["MigrationProjectName"] = value["migration_project_name"]
     import capo_database_migration_service.types.data_provider_descriptor_definition_list
 
     out["SourceDataProviderDescriptors"] = (
-        capo_database_migration_service.types.data_provider_descriptor_definition_list.serialize_aws_json_1_1(
+        capo_database_migration_service.types.data_provider_descriptor_definition_list._serialize_aws_json_1_1(
             value["source_data_provider_descriptors"]
         )
     )
     import capo_database_migration_service.types.data_provider_descriptor_definition_list
 
     out["TargetDataProviderDescriptors"] = (
-        capo_database_migration_service.types.data_provider_descriptor_definition_list.serialize_aws_json_1_1(
+        capo_database_migration_service.types.data_provider_descriptor_definition_list._serialize_aws_json_1_1(
             value["target_data_provider_descriptors"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateMigrationProjectMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateMigrationProjectMessage) -> dict:
         import capo_database_migration_service.types.sc_application_attributes
 
         out["SchemaConversionApplicationAttributes"] = (
-            capo_database_migration_service.types.sc_application_attributes.serialize_aws_json_1_1(
+            capo_database_migration_service.types.sc_application_attributes._serialize_aws_json_1_1(
                 value["schema_conversion_application_attributes"]
             )
         )

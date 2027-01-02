@@ -23,22 +23,22 @@ class RedactionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactionConfiguration) -> dict:
+def _serialize_json(value: RedactionConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.behavior
 
-    out["Behavior"] = capo_connect.types.behavior.serialize_json(value["behavior"])
+    out["Behavior"] = capo_connect.types.behavior._serialize_json(value["behavior"])
     import capo_connect.types.policy
 
-    out["Policy"] = capo_connect.types.policy.serialize_json(value["policy"])
+    out["Policy"] = capo_connect.types.policy._serialize_json(value["policy"])
     if "entities" in value:
         import capo_connect.types.entities
 
-        out["Entities"] = capo_connect.types.entities.serialize_json(value["entities"])
+        out["Entities"] = capo_connect.types.entities._serialize_json(value["entities"])
     if "mask_mode" in value:
         import capo_connect.types.mask_mode
 
-        out["MaskMode"] = capo_connect.types.mask_mode.serialize_json(
+        out["MaskMode"] = capo_connect.types.mask_mode._serialize_json(
             value["mask_mode"]
         )
     return out

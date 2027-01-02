@@ -26,7 +26,7 @@ class ClusterDbRevision(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterDbRevision:
+def _deserialize_query(el: Element) -> ClusterDbRevision:
     out: ClusterDbRevision = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> ClusterDbRevision:
         import capo_redshift.types.t_stamp
 
         out["database_revision_release_date"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_database_revision_release_date
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> ClusterDbRevision:
         import capo_redshift.types.revision_targets_list
 
         out["revision_targets"] = (
-            capo_redshift.types.revision_targets_list.deserialize_query(
+            capo_redshift.types.revision_targets_list._deserialize_query(
                 child_revision_targets
             )
         )

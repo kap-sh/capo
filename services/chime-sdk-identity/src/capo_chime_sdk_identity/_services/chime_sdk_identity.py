@@ -191,7 +191,7 @@ class ChimeSDKIdentityClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ChimeSDKIdentityClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -278,11 +278,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.create_app_instance_request
 
-            return capo_chime_sdk_identity.types.create_app_instance_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.create_app_instance_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAppInstance", redact_input=_redact_input),
         )
@@ -349,11 +349,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.create_app_instance_admin_response
 
-            return capo_chime_sdk_identity.types.create_app_instance_admin_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.create_app_instance_admin_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAppInstanceAdmin", redact_output=_redact_output),
         )
@@ -426,11 +426,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.create_app_instance_bot_request
 
-            return capo_chime_sdk_identity.types.create_app_instance_bot_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.create_app_instance_bot_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAppInstanceBot", redact_input=_redact_input),
         )
@@ -514,11 +514,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.create_app_instance_user_request
 
-            return capo_chime_sdk_identity.types.create_app_instance_user_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.create_app_instance_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAppInstanceUser", redact_input=_redact_input),
         )
@@ -579,7 +579,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppInstance")
         )
         input_: capo_chime_sdk_identity.types.delete_app_instance_request.DeleteAppInstanceRequest = {
@@ -631,7 +631,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppInstanceAdmin")
         )
         input_: capo_chime_sdk_identity.types.delete_app_instance_admin_request.DeleteAppInstanceAdminRequest = {
@@ -682,7 +682,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppInstanceBot")
         )
         input_: capo_chime_sdk_identity.types.delete_app_instance_bot_request.DeleteAppInstanceBotRequest = {
@@ -732,7 +732,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppInstanceUser")
         )
         input_: capo_chime_sdk_identity.types.delete_app_instance_user_request.DeleteAppInstanceUserRequest = {
@@ -782,7 +782,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterAppInstanceUserEndpoint")
         )
         input_: capo_chime_sdk_identity.types.deregister_app_instance_user_endpoint_request.DeregisterAppInstanceUserEndpointRequest = {
@@ -838,11 +838,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.describe_app_instance_response
 
-            return capo_chime_sdk_identity.types.describe_app_instance_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.describe_app_instance_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAppInstance", redact_output=_redact_output),
         )
@@ -900,11 +900,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.describe_app_instance_admin_response
 
-            return capo_chime_sdk_identity.types.describe_app_instance_admin_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.describe_app_instance_admin_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAppInstanceAdmin", redact_output=_redact_output),
         )
@@ -962,11 +962,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.describe_app_instance_bot_response
 
-            return capo_chime_sdk_identity.types.describe_app_instance_bot_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.describe_app_instance_bot_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAppInstanceBot", redact_output=_redact_output),
         )
@@ -1022,11 +1022,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.describe_app_instance_user_response
 
-            return capo_chime_sdk_identity.types.describe_app_instance_user_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.describe_app_instance_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAppInstanceUser", redact_output=_redact_output),
         )
@@ -1084,11 +1084,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.describe_app_instance_user_endpoint_response
 
-            return capo_chime_sdk_identity.types.describe_app_instance_user_endpoint_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.describe_app_instance_user_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeAppInstanceUserEndpoint", redact_output=_redact_output
@@ -1142,7 +1142,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppInstanceRetentionSettings")
         )
         input_: capo_chime_sdk_identity.types.get_app_instance_retention_settings_request.GetAppInstanceRetentionSettingsRequest = {
@@ -1206,7 +1206,7 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_admins_request
 
-            return capo_chime_sdk_identity.types.list_app_instance_admins_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_admins_request._redact_sensitive(
                 input_
             )
 
@@ -1215,11 +1215,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_admins_response
 
-            return capo_chime_sdk_identity.types.list_app_instance_admins_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_admins_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAppInstanceAdmins",
@@ -1318,7 +1318,7 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_bots_request
 
-            return capo_chime_sdk_identity.types.list_app_instance_bots_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_bots_request._redact_sensitive(
                 input_
             )
 
@@ -1327,11 +1327,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_bots_response
 
-            return capo_chime_sdk_identity.types.list_app_instance_bots_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_bots_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAppInstanceBots",
@@ -1427,7 +1427,7 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instances_request
 
-            return capo_chime_sdk_identity.types.list_app_instances_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instances_request._redact_sensitive(
                 input_
             )
 
@@ -1436,11 +1436,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instances_response
 
-            return capo_chime_sdk_identity.types.list_app_instances_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instances_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAppInstances",
@@ -1534,7 +1534,7 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_user_endpoints_request
 
-            return capo_chime_sdk_identity.types.list_app_instance_user_endpoints_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_user_endpoints_request._redact_sensitive(
                 input_
             )
 
@@ -1543,11 +1543,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_user_endpoints_response
 
-            return capo_chime_sdk_identity.types.list_app_instance_user_endpoints_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_user_endpoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAppInstanceUserEndpoints",
@@ -1645,7 +1645,7 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_users_request
 
-            return capo_chime_sdk_identity.types.list_app_instance_users_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_users_request._redact_sensitive(
                 input_
             )
 
@@ -1654,11 +1654,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_app_instance_users_response
 
-            return capo_chime_sdk_identity.types.list_app_instance_users_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_app_instance_users_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAppInstanceUsers",
@@ -1748,11 +1748,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.list_tags_for_resource_response
 
-            return capo_chime_sdk_identity.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_chime_sdk_identity.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1805,7 +1805,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAppInstanceRetentionSettings")
         )
         input_: capo_chime_sdk_identity.types.put_app_instance_retention_settings_request.PutAppInstanceRetentionSettingsRequest = {
@@ -1861,7 +1861,7 @@ class ChimeSDKIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAppInstanceUserExpirationSettings")
         )
         input_: capo_chime_sdk_identity.types.put_app_instance_user_expiration_settings_request.PutAppInstanceUserExpirationSettingsRequest = {
@@ -1938,11 +1938,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.register_app_instance_user_endpoint_request
 
-            return capo_chime_sdk_identity.types.register_app_instance_user_endpoint_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.register_app_instance_user_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterAppInstanceUserEndpoint", redact_input=_redact_input
@@ -2011,11 +2011,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.tag_resource_request
 
-            return capo_chime_sdk_identity.types.tag_resource_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -2073,12 +2073,12 @@ class ChimeSDKIdentityClient:
             import capo_chime_sdk_identity.types.untag_resource_request
 
             return (
-                capo_chime_sdk_identity.types.untag_resource_request.redact_sensitive(
+                capo_chime_sdk_identity.types.untag_resource_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -2140,11 +2140,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.update_app_instance_request
 
-            return capo_chime_sdk_identity.types.update_app_instance_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.update_app_instance_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAppInstance", redact_input=_redact_input),
         )
@@ -2212,11 +2212,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.update_app_instance_bot_request
 
-            return capo_chime_sdk_identity.types.update_app_instance_bot_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.update_app_instance_bot_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAppInstanceBot", redact_input=_redact_input),
         )
@@ -2282,11 +2282,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.update_app_instance_user_request
 
-            return capo_chime_sdk_identity.types.update_app_instance_user_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.update_app_instance_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAppInstanceUser", redact_input=_redact_input),
         )
@@ -2355,11 +2355,11 @@ class ChimeSDKIdentityClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_identity.types.update_app_instance_user_endpoint_request
 
-            return capo_chime_sdk_identity.types.update_app_instance_user_endpoint_request.redact_sensitive(
+            return capo_chime_sdk_identity.types.update_app_instance_user_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAppInstanceUserEndpoint", redact_input=_redact_input

@@ -6,5 +6,5 @@ FlowTemplateFilterName: TypeAlias = Literal["DEVICE_MODEL_ID",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowTemplateFilterName) -> str:
+def _serialize_aws_json_1_1(value: FlowTemplateFilterName) -> str:
     return value

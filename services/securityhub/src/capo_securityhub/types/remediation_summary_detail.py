@@ -27,7 +27,7 @@ class RemediationSummaryDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationSummaryDetail:
+def _deserialize_json(data: dict) -> RemediationSummaryDetail:
     out: RemediationSummaryDetail = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         out["action"] = data["Action"]
@@ -39,14 +39,14 @@ def deserialize_json(data: dict) -> RemediationSummaryDetail:
         import capo_securityhub.types.remediation_string_list
 
         out["post_remediation_steps"] = (
-            capo_securityhub.types.remediation_string_list.deserialize_json(
+            capo_securityhub.types.remediation_string_list._deserialize_json(
                 data["PostRemediationSteps"]
             )
         )
     if data.get("KbArticles") is not None:
         import capo_securityhub.types.kb_article_list
 
-        out["kb_articles"] = capo_securityhub.types.kb_article_list.deserialize_json(
+        out["kb_articles"] = capo_securityhub.types.kb_article_list._deserialize_json(
             data["KbArticles"]
         )
     return out

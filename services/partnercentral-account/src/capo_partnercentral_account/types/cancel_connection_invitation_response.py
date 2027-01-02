@@ -57,7 +57,7 @@ class CancelConnectionInvitationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
     out: CancelConnectionInvitationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
         import capo_partnercentral_account.types.connection_type
 
         out["connection_type"] = (
-            capo_partnercentral_account.types.connection_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_type._deserialize_aws_json_1_0(
                 data["ConnectionType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
         import capo_partnercentral_account.types.date_time
 
         out["expires_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["ExpiresAt"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
         import capo_partnercentral_account.types.participant_type
 
         out["participant_type"] = (
-            capo_partnercentral_account.types.participant_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant_type._deserialize_aws_json_1_0(
                 data["ParticipantType"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
         import capo_partnercentral_account.types.invitation_status
 
         out["status"] = (
-            capo_partnercentral_account.types.invitation_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.invitation_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelConnectionInvitationResponse:
     return out
 
 
-def redact_sensitive(value: CancelConnectionInvitationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CancelConnectionInvitationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inviter_name" in value:
         out["inviter_name"] = "*** Sensitive Data Redacted ***"

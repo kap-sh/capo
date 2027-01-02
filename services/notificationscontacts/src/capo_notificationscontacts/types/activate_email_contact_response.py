@@ -8,6 +8,6 @@ class ActivateEmailContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActivateEmailContactResponse:
+def _deserialize_json(data: dict) -> ActivateEmailContactResponse:
     out: ActivateEmailContactResponse = {}  # type: ignore[typeddict-item]
     return out

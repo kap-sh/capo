@@ -17,17 +17,17 @@ class SizeConstraintSetUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SizeConstraintSetUpdate) -> dict:
+def _serialize_aws_json_1_1(value: SizeConstraintSetUpdate) -> dict:
     out: dict = {}
     import capo_waf_regional.types.change_action
 
-    out["Action"] = capo_waf_regional.types.change_action.serialize_aws_json_1_1(
+    out["Action"] = capo_waf_regional.types.change_action._serialize_aws_json_1_1(
         value["action"]
     )
     import capo_waf_regional.types.size_constraint
 
     out["SizeConstraint"] = (
-        capo_waf_regional.types.size_constraint.serialize_aws_json_1_1(
+        capo_waf_regional.types.size_constraint._serialize_aws_json_1_1(
             value["size_constraint"]
         )
     )

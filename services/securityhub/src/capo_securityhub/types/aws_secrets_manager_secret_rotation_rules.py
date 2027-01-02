@@ -14,14 +14,14 @@ class AwsSecretsManagerSecretRotationRules(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSecretsManagerSecretRotationRules) -> dict:
+def _serialize_json(value: AwsSecretsManagerSecretRotationRules) -> dict:
     out: dict = {}
     if "automatically_after_days" in value:
         out["AutomaticallyAfterDays"] = value["automatically_after_days"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsSecretsManagerSecretRotationRules:
+def _deserialize_json(data: dict) -> AwsSecretsManagerSecretRotationRules:
     out: AwsSecretsManagerSecretRotationRules = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticallyAfterDays") is not None:
         out["automatically_after_days"] = data["AutomaticallyAfterDays"]

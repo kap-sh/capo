@@ -92,11 +92,11 @@ class PublisherResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_publisher_response
 
-            return capo_agent_registry_control.types.create_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.create_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePublisher", redact_output=_redact_output),
         )
@@ -154,9 +154,9 @@ class PublisherResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.publisher
 
-            return capo_agent_registry_control.types.publisher.redact_sensitive(output)
+            return capo_agent_registry_control.types.publisher._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPublisher", redact_output=_redact_output),
         )
@@ -205,7 +205,7 @@ class PublisherResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePublisher")
         )
         input_: capo_agent_registry_control.types.delete_publisher_request.DeletePublisherRequest = {
@@ -259,7 +259,7 @@ class PublisherResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPublishers")
         )
         input_: capo_agent_registry_control.types.list_publishers_request.ListPublishersRequest = {}
@@ -315,11 +315,11 @@ class PublisherResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.validate_publisher_response
 
-            return capo_agent_registry_control.types.validate_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.validate_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ValidatePublisher", redact_output=_redact_output),
         )
@@ -387,11 +387,11 @@ class AsyncPublisherResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_publisher_response
 
-            return capo_agent_registry_control.types.create_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.create_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePublisher", redact_output=_redact_output),
         )
@@ -452,9 +452,9 @@ class AsyncPublisherResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.publisher
 
-            return capo_agent_registry_control.types.publisher.redact_sensitive(output)
+            return capo_agent_registry_control.types.publisher._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPublisher", redact_output=_redact_output),
         )
@@ -504,7 +504,7 @@ class AsyncPublisherResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePublisher")
         )
         input_: capo_agent_registry_control.types.delete_publisher_request.DeletePublisherRequest = {
@@ -559,7 +559,7 @@ class AsyncPublisherResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPublishers")
         )
         input_: capo_agent_registry_control.types.list_publishers_request.ListPublishersRequest = {}
@@ -616,11 +616,11 @@ class AsyncPublisherResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.validate_publisher_response
 
-            return capo_agent_registry_control.types.validate_publisher_response.redact_sensitive(
+            return capo_agent_registry_control.types.validate_publisher_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ValidatePublisher", redact_output=_redact_output),
         )

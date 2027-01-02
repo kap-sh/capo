@@ -17,11 +17,11 @@ class GetParametersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetParametersRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetParametersRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.parameter_name_list
 
-    out["Names"] = capo_ssm.types.parameter_name_list.serialize_aws_json_1_1(
+    out["Names"] = capo_ssm.types.parameter_name_list._serialize_aws_json_1_1(
         value["names"]
     )
     if "with_decryption" in value:

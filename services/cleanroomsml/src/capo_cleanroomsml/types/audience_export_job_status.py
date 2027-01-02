@@ -11,5 +11,5 @@ AudienceExportJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AudienceExportJobStatus:
+def _deserialize_json(data: str) -> AudienceExportJobStatus:
     return cast(AudienceExportJobStatus, data)

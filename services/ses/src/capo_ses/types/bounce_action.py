@@ -28,7 +28,7 @@ class BounceAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BounceAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,7 +41,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}Sender", str(value["sender"])))
 
 
-def deserialize_query(el: Element) -> BounceAction:
+def _deserialize_query(el: Element) -> BounceAction:
     out: BounceAction = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicArn")
     if child_topic_arn is not None:

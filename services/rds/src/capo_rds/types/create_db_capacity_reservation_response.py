@@ -18,14 +18,14 @@ class CreateDBCapacityReservationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateDBCapacityReservationResponse:
+def _deserialize_query(el: Element) -> CreateDBCapacityReservationResponse:
     out: CreateDBCapacityReservationResponse = {}  # type: ignore[typeddict-item]
     child_db_capacity_reservation = el.find("DBCapacityReservation")
     if child_db_capacity_reservation is not None:
         import capo_rds.types.db_capacity_reservation
 
         out["db_capacity_reservation"] = (
-            capo_rds.types.db_capacity_reservation.deserialize_query(
+            capo_rds.types.db_capacity_reservation._deserialize_query(
                 child_db_capacity_reservation
             )
         )

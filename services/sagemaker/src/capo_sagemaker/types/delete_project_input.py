@@ -16,7 +16,7 @@ class DeleteProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteProjectInput) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["ProjectName"] = value["project_name"]

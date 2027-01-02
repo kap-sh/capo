@@ -19,7 +19,7 @@ class AssociateClientDeviceWithCoreDeviceErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateClientDeviceWithCoreDeviceErrorEntry:
+def _deserialize_json(data: dict) -> AssociateClientDeviceWithCoreDeviceErrorEntry:
     out: AssociateClientDeviceWithCoreDeviceErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("thingName") is not None:
         out["thing_name"] = data["thingName"]

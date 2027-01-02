@@ -25,14 +25,14 @@ class UpdateConnectionPreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateConnectionPreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateConnectionPreferencesRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Revision"] = value["revision"]
     import capo_partnercentral_account.types.access_type
 
     out["AccessType"] = (
-        capo_partnercentral_account.types.access_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.access_type._serialize_aws_json_1_0(
             value["access_type"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: UpdateConnectionPreferencesRequest) -> dict:
         import capo_partnercentral_account.types.participant_identifier_list
 
         out["ExcludedParticipantIdentifiers"] = (
-            capo_partnercentral_account.types.participant_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant_identifier_list._serialize_aws_json_1_0(
                 value["excluded_participant_identifiers"]
             )
         )

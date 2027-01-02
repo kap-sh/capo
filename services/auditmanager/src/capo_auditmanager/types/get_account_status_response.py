@@ -14,12 +14,12 @@ class GetAccountStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountStatusResponse:
+def _deserialize_json(data: dict) -> GetAccountStatusResponse:
     out: GetAccountStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_auditmanager.types.account_status
 
-        out["status"] = capo_auditmanager.types.account_status.deserialize_json(
+        out["status"] = capo_auditmanager.types.account_status._deserialize_json(
             data["status"]
         )
     return out

@@ -159,16 +159,18 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_request
 
-            return capo_bedrock_runtime.types.converse_request.redact_sensitive(input_)
+            return capo_bedrock_runtime.types.converse_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_bedrock_runtime.types.converse_response.ConverseResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_response
 
-            return capo_bedrock_runtime.types.converse_response.redact_sensitive(output)
+            return capo_bedrock_runtime.types.converse_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "Converse", redact_input=_redact_input, redact_output=_redact_output
@@ -307,7 +309,7 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_stream_request
 
-            return capo_bedrock_runtime.types.converse_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.converse_stream_request._redact_sensitive(
                 input_
             )
 
@@ -316,11 +318,13 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_stream_response
 
-            return capo_bedrock_runtime.types.converse_stream_response.redact_sensitive(
-                output
+            return (
+                capo_bedrock_runtime.types.converse_stream_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ConverseStream",
@@ -446,7 +450,7 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_request
 
-            return capo_bedrock_runtime.types.invoke_model_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_request._redact_sensitive(
                 input_
             )
 
@@ -455,11 +459,11 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_response
 
-            return capo_bedrock_runtime.types.invoke_model_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModel", redact_input=_redact_input, redact_output=_redact_output
@@ -546,7 +550,7 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request
 
-            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request._redact_sensitive(
                 input_
             )
 
@@ -555,11 +559,11 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response
 
-            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModelWithBidirectionalStream",
@@ -661,7 +665,7 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_response_stream_request
 
-            return capo_bedrock_runtime.types.invoke_model_with_response_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_response_stream_request._redact_sensitive(
                 input_
             )
 
@@ -670,11 +674,11 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_response_stream_response
 
-            return capo_bedrock_runtime.types.invoke_model_with_response_stream_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_response_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModelWithResponseStream",
@@ -813,16 +817,18 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_request
 
-            return capo_bedrock_runtime.types.converse_request.redact_sensitive(input_)
+            return capo_bedrock_runtime.types.converse_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_bedrock_runtime.types.converse_response.ConverseResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_response
 
-            return capo_bedrock_runtime.types.converse_response.redact_sensitive(output)
+            return capo_bedrock_runtime.types.converse_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "Converse", redact_input=_redact_input, redact_output=_redact_output
@@ -962,7 +968,7 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_stream_request
 
-            return capo_bedrock_runtime.types.converse_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.converse_stream_request._redact_sensitive(
                 input_
             )
 
@@ -971,11 +977,13 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_stream_response
 
-            return capo_bedrock_runtime.types.converse_stream_response.redact_sensitive(
-                output
+            return (
+                capo_bedrock_runtime.types.converse_stream_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ConverseStream",
@@ -1102,7 +1110,7 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_request
 
-            return capo_bedrock_runtime.types.invoke_model_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_request._redact_sensitive(
                 input_
             )
 
@@ -1111,11 +1119,11 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_response
 
-            return capo_bedrock_runtime.types.invoke_model_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModel", redact_input=_redact_input, redact_output=_redact_output
@@ -1203,7 +1211,7 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request
 
-            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request._redact_sensitive(
                 input_
             )
 
@@ -1212,11 +1220,11 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response
 
-            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModelWithBidirectionalStream",
@@ -1319,7 +1327,7 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_response_stream_request
 
-            return capo_bedrock_runtime.types.invoke_model_with_response_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_response_stream_request._redact_sensitive(
                 input_
             )
 
@@ -1328,11 +1336,11 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_response_stream_response
 
-            return capo_bedrock_runtime.types.invoke_model_with_response_stream_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_response_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModelWithResponseStream",

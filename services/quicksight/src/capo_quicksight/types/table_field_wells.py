@@ -21,13 +21,13 @@ class TableFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldWells) -> dict:
+def _serialize_json(value: TableFieldWells) -> dict:
     out: dict = {}
     if "table_aggregated_field_wells" in value:
         import capo_quicksight.types.table_aggregated_field_wells
 
         out["TableAggregatedFieldWells"] = (
-            capo_quicksight.types.table_aggregated_field_wells.serialize_json(
+            capo_quicksight.types.table_aggregated_field_wells._serialize_json(
                 value["table_aggregated_field_wells"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TableFieldWells) -> dict:
         import capo_quicksight.types.table_unaggregated_field_wells
 
         out["TableUnaggregatedFieldWells"] = (
-            capo_quicksight.types.table_unaggregated_field_wells.serialize_json(
+            capo_quicksight.types.table_unaggregated_field_wells._serialize_json(
                 value["table_unaggregated_field_wells"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldWells:
+def _deserialize_json(data: dict) -> TableFieldWells:
     out: TableFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("TableAggregatedFieldWells") is not None:
         import capo_quicksight.types.table_aggregated_field_wells
 
         out["table_aggregated_field_wells"] = (
-            capo_quicksight.types.table_aggregated_field_wells.deserialize_json(
+            capo_quicksight.types.table_aggregated_field_wells._deserialize_json(
                 data["TableAggregatedFieldWells"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> TableFieldWells:
         import capo_quicksight.types.table_unaggregated_field_wells
 
         out["table_unaggregated_field_wells"] = (
-            capo_quicksight.types.table_unaggregated_field_wells.deserialize_json(
+            capo_quicksight.types.table_unaggregated_field_wells._deserialize_json(
                 data["TableUnaggregatedFieldWells"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TableFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: TableFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "table_aggregated_field_wells" in value:
         import capo_quicksight.types.table_aggregated_field_wells
 
         out["table_aggregated_field_wells"] = (
-            capo_quicksight.types.table_aggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.table_aggregated_field_wells._redact_sensitive(
                 value["table_aggregated_field_wells"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: TableFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.table_unaggregated_field_wells
 
         out["table_unaggregated_field_wells"] = (
-            capo_quicksight.types.table_unaggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.table_unaggregated_field_wells._redact_sensitive(
                 value["table_unaggregated_field_wells"]
             )
         )

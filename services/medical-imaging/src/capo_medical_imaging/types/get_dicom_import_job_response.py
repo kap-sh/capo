@@ -16,13 +16,13 @@ class GetDICOMImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDICOMImportJobResponse:
+def _deserialize_json(data: dict) -> GetDICOMImportJobResponse:
     out: GetDICOMImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobProperties") is not None:
         import capo_medical_imaging.types.dicom_import_job_properties
 
         out["job_properties"] = (
-            capo_medical_imaging.types.dicom_import_job_properties.deserialize_json(
+            capo_medical_imaging.types.dicom_import_job_properties._deserialize_json(
                 data["jobProperties"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> GetDICOMImportJobResponse:
     return out
 
 
-def redact_sensitive(value: GetDICOMImportJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDICOMImportJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_properties" in value:
         import capo_medical_imaging.types.dicom_import_job_properties
 
         out["job_properties"] = (
-            capo_medical_imaging.types.dicom_import_job_properties.redact_sensitive(
+            capo_medical_imaging.types.dicom_import_job_properties._redact_sensitive(
                 value["job_properties"]
             )
         )

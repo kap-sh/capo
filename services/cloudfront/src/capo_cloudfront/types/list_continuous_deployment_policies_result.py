@@ -18,14 +18,14 @@ class ListContinuousDeploymentPoliciesResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListContinuousDeploymentPoliciesResult:
+def _deserialize_xml(el: Element) -> ListContinuousDeploymentPoliciesResult:
     out: ListContinuousDeploymentPoliciesResult = {}  # type: ignore[typeddict-item]
     child_continuous_deployment_policy_list = el.find("ContinuousDeploymentPolicyList")
     if child_continuous_deployment_policy_list is not None:
         import capo_cloudfront.types.continuous_deployment_policy_list
 
         out["continuous_deployment_policy_list"] = (
-            capo_cloudfront.types.continuous_deployment_policy_list.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy_list._deserialize_xml(
                 child_continuous_deployment_policy_list
             )
         )

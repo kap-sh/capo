@@ -23,7 +23,7 @@ class CreateKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateKeyResponse:
+def _deserialize_json(data: dict) -> CreateKeyResponse:
     out: CreateKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CreateKeyResponse:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CreateKeyResponse:
     return out
 
 
-def redact_sensitive(value: CreateKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"

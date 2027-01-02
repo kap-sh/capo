@@ -30,7 +30,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Event:
+def _deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
         import capo_frauddetector.types.event_attribute_map
 
         out["event_variables"] = (
-            capo_frauddetector.types.event_attribute_map.deserialize_aws_json_1_1(
+            capo_frauddetector.types.event_attribute_map._deserialize_aws_json_1_1(
                 data["eventVariables"]
             )
         )
@@ -54,27 +54,27 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
         import capo_frauddetector.types.list_of_entities
 
         out["entities"] = (
-            capo_frauddetector.types.list_of_entities.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_entities._deserialize_aws_json_1_1(
                 data["entities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Event) -> dict[str, Any]:
+def _redact_sensitive(value: Event) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_variables" in value:
         import capo_frauddetector.types.event_attribute_map
 
         out["event_variables"] = (
-            capo_frauddetector.types.event_attribute_map.redact_sensitive(
+            capo_frauddetector.types.event_attribute_map._redact_sensitive(
                 value["event_variables"]
             )
         )
     if "entities" in value:
         import capo_frauddetector.types.list_of_entities
 
-        out["entities"] = capo_frauddetector.types.list_of_entities.redact_sensitive(
+        out["entities"] = capo_frauddetector.types.list_of_entities._redact_sensitive(
             value["entities"]
         )
     return out

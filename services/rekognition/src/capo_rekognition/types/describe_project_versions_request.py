@@ -27,14 +27,14 @@ class DescribeProjectVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProjectVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeProjectVersionsRequest) -> dict:
     out: dict = {}
     out["ProjectArn"] = value["project_arn"]
     if "version_names" in value:
         import capo_rekognition.types.version_names
 
         out["VersionNames"] = (
-            capo_rekognition.types.version_names.serialize_aws_json_1_1(
+            capo_rekognition.types.version_names._serialize_aws_json_1_1(
                 value["version_names"]
             )
         )

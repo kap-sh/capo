@@ -9,7 +9,7 @@ AllowedFields: TypeAlias = list["capo_cloudwatch_logs.types.record_field.RecordF
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AllowedFields:
+def _deserialize_aws_json_1_1(data: list) -> AllowedFields:
     import capo_cloudwatch_logs.types.record_field
 
     out: AllowedFields = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> AllowedFields:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.record_field.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.record_field._deserialize_aws_json_1_1(item)
         )
     return out

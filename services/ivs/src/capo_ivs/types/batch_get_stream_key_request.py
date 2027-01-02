@@ -14,9 +14,9 @@ class BatchGetStreamKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetStreamKeyRequest) -> dict:
+def _serialize_json(value: BatchGetStreamKeyRequest) -> dict:
     out: dict = {}
     import capo_ivs.types.stream_key_arn_list
 
-    out["arns"] = capo_ivs.types.stream_key_arn_list.serialize_json(value["arns"])
+    out["arns"] = capo_ivs.types.stream_key_arn_list._serialize_json(value["arns"])
     return out

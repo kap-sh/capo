@@ -11,14 +11,14 @@ class GreaterThanOrEqualToExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GreaterThanOrEqualToExpression) -> dict:
+def _serialize_json(value: GreaterThanOrEqualToExpression) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> GreaterThanOrEqualToExpression:
+def _deserialize_json(data: dict) -> GreaterThanOrEqualToExpression:
     out: GreaterThanOrEqualToExpression = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]

@@ -20,18 +20,18 @@ class KxDatabaseCacheConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDatabaseCacheConfiguration) -> dict:
+def _serialize_json(value: KxDatabaseCacheConfiguration) -> dict:
     out: dict = {}
     out["cacheType"] = value["cache_type"]
     import capo_finspace.types.db_paths
 
-    out["dbPaths"] = capo_finspace.types.db_paths.serialize_json(value["db_paths"])
+    out["dbPaths"] = capo_finspace.types.db_paths._serialize_json(value["db_paths"])
     if "dataview_name" in value:
         out["dataviewName"] = value["dataview_name"]
     return out
 
 
-def deserialize_json(data: dict) -> KxDatabaseCacheConfiguration:
+def _deserialize_json(data: dict) -> KxDatabaseCacheConfiguration:
     out: KxDatabaseCacheConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("cacheType") is not None:
         out["cache_type"] = data["cacheType"]
@@ -40,7 +40,9 @@ def deserialize_json(data: dict) -> KxDatabaseCacheConfiguration:
     if data.get("dbPaths") is not None:
         import capo_finspace.types.db_paths
 
-        out["db_paths"] = capo_finspace.types.db_paths.deserialize_json(data["dbPaths"])
+        out["db_paths"] = capo_finspace.types.db_paths._deserialize_json(
+            data["dbPaths"]
+        )
     else:
         out["db_paths"] = []
     if data.get("dataviewName") is not None:

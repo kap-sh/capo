@@ -36,12 +36,12 @@ class CreateRecommenderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommenderRequest) -> dict:
+def _serialize_json(value: CreateRecommenderRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.recommender_recipe_name
 
     out["RecommenderRecipeName"] = (
-        capo_customer_profiles.types.recommender_recipe_name.serialize_json(
+        capo_customer_profiles.types.recommender_recipe_name._serialize_json(
             value["recommender_recipe_name"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: CreateRecommenderRequest) -> dict:
         import capo_customer_profiles.types.recommender_config
 
         out["RecommenderConfig"] = (
-            capo_customer_profiles.types.recommender_config.serialize_json(
+            capo_customer_profiles.types.recommender_config._serialize_json(
                 value["recommender_config"]
             )
         )
@@ -60,11 +60,13 @@ def serialize_json(value: CreateRecommenderRequest) -> dict:
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateRecommenderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRecommenderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

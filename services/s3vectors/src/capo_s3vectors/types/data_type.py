@@ -6,9 +6,9 @@ DataType: TypeAlias = Literal["float32",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataType) -> str:
+def _serialize_json(value: DataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataType:
+def _deserialize_json(data: str) -> DataType:
     return cast(DataType, data)

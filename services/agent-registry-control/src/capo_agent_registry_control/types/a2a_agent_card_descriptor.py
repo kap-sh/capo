@@ -26,7 +26,7 @@ class A2aAgentCardDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: A2aAgentCardDescriptor) -> dict:
+def _serialize_json(value: A2aAgentCardDescriptor) -> dict:
     out: dict = {}
     if "data" in value:
         out["data"] = value["data"]
@@ -36,14 +36,14 @@ def serialize_json(value: A2aAgentCardDescriptor) -> dict:
         import capo_agent_registry_control.types.descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.descriptor_source.serialize_json(
+            capo_agent_registry_control.types.descriptor_source._serialize_json(
                 value["source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> A2aAgentCardDescriptor:
+def _deserialize_json(data: dict) -> A2aAgentCardDescriptor:
     out: A2aAgentCardDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> A2aAgentCardDescriptor:
         import capo_agent_registry_control.types.descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.descriptor_source.deserialize_json(
+            capo_agent_registry_control.types.descriptor_source._deserialize_json(
                 data["source"]
             )
         )
     return out
 
 
-def redact_sensitive(value: A2aAgentCardDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: A2aAgentCardDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: A2aAgentCardDescriptor) -> dict[str, Any]:
         import capo_agent_registry_control.types.descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.descriptor_source.redact_sensitive(
+            capo_agent_registry_control.types.descriptor_source._redact_sensitive(
                 value["source"]
             )
         )

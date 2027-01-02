@@ -11,7 +11,7 @@ PrincipalOfferTermsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrincipalOfferTermsList:
+def _deserialize_json(data: list) -> PrincipalOfferTermsList:
     import capo_marketplace_discovery.types.principal_offer_term
 
     out: PrincipalOfferTermsList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> PrincipalOfferTermsList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.principal_offer_term.deserialize_json(item)
+            capo_marketplace_discovery.types.principal_offer_term._deserialize_json(
+                item
+            )
         )
     return out

@@ -11,10 +11,10 @@ UpdateLinkPermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkPermissionList) -> list:
+def _serialize_json(value: UpdateLinkPermissionList) -> list:
     import capo_quicksight.types.resource_permission
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.resource_permission.serialize_json(item))
+        out.append(capo_quicksight.types.resource_permission._serialize_json(item))
     return out

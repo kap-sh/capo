@@ -56,7 +56,7 @@ class Outpost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Outpost:
+def _deserialize_json(data: dict) -> Outpost:
     out: Outpost = {}  # type: ignore[typeddict-item]
     if data.get("OutpostId") is not None:
         out["outpost_id"] = data["OutpostId"]
@@ -79,28 +79,28 @@ def deserialize_json(data: dict) -> Outpost:
     if data.get("Tags") is not None:
         import capo_outposts.types.tag_map
 
-        out["tags"] = capo_outposts.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_outposts.types.tag_map._deserialize_json(data["Tags"])
     if data.get("SiteArn") is not None:
         out["site_arn"] = data["SiteArn"]
     if data.get("SupportedHardwareType") is not None:
         import capo_outposts.types.supported_hardware_type
 
         out["supported_hardware_type"] = (
-            capo_outposts.types.supported_hardware_type.deserialize_json(
+            capo_outposts.types.supported_hardware_type._deserialize_json(
                 data["SupportedHardwareType"]
             )
         )
     if data.get("Generation") is not None:
         import capo_outposts.types.outpost_generation
 
-        out["generation"] = capo_outposts.types.outpost_generation.deserialize_json(
+        out["generation"] = capo_outposts.types.outpost_generation._deserialize_json(
             data["Generation"]
         )
     if data.get("RackScalingType") is not None:
         import capo_outposts.types.rack_scaling_type
 
         out["rack_scaling_type"] = (
-            capo_outposts.types.rack_scaling_type.deserialize_json(
+            capo_outposts.types.rack_scaling_type._deserialize_json(
                 data["RackScalingType"]
             )
         )

@@ -21,19 +21,21 @@ class WebSearchFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebSearchFilters) -> dict:
+def _serialize_json(value: WebSearchFilters) -> dict:
     out: dict = {}
     if "domain_filter" in value:
         import capo_bedrock_agentcore.types.domain_filter
 
-        out["domainFilter"] = capo_bedrock_agentcore.types.domain_filter.serialize_json(
-            value["domain_filter"]
+        out["domainFilter"] = (
+            capo_bedrock_agentcore.types.domain_filter._serialize_json(
+                value["domain_filter"]
+            )
         )
     if "published_date_filter" in value:
         import capo_bedrock_agentcore.types.published_date_filter
 
         out["publishedDateFilter"] = (
-            capo_bedrock_agentcore.types.published_date_filter.serialize_json(
+            capo_bedrock_agentcore.types.published_date_filter._serialize_json(
                 value["published_date_filter"]
             )
         )

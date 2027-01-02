@@ -11,5 +11,5 @@ RecordIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecordIdentifierList:
+def _deserialize_json(data: list) -> RecordIdentifierList:
     return [item for item in data if item is not None]

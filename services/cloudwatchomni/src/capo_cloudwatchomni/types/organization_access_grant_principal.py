@@ -24,12 +24,12 @@ class OrganizationAccessGrantPrincipal(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationAccessGrantPrincipal) -> dict:
+def _serialize_cbor(value: OrganizationAccessGrantPrincipal) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.organization_grant_principal_type
 
     out["principalType"] = (
-        capo_cloudwatchomni.types.organization_grant_principal_type.serialize_cbor(
+        capo_cloudwatchomni.types.organization_grant_principal_type._serialize_cbor(
             value["principal_type"]
         )
     )
@@ -39,20 +39,20 @@ def serialize_cbor(value: OrganizationAccessGrantPrincipal) -> dict:
         import capo_cloudwatchomni.types.access_grant_principal_attribute_list
 
         out["principalAttributes"] = (
-            capo_cloudwatchomni.types.access_grant_principal_attribute_list.serialize_cbor(
+            capo_cloudwatchomni.types.access_grant_principal_attribute_list._serialize_cbor(
                 value["principal_attributes"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OrganizationAccessGrantPrincipal:
+def _deserialize_cbor(data: dict) -> OrganizationAccessGrantPrincipal:
     out: OrganizationAccessGrantPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("principalType") is not None:
         import capo_cloudwatchomni.types.organization_grant_principal_type
 
         out["principal_type"] = (
-            capo_cloudwatchomni.types.organization_grant_principal_type.deserialize_cbor(
+            capo_cloudwatchomni.types.organization_grant_principal_type._deserialize_cbor(
                 data["principalType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> OrganizationAccessGrantPrincipal:
         import capo_cloudwatchomni.types.access_grant_principal_attribute_list
 
         out["principal_attributes"] = (
-            capo_cloudwatchomni.types.access_grant_principal_attribute_list.deserialize_cbor(
+            capo_cloudwatchomni.types.access_grant_principal_attribute_list._deserialize_cbor(
                 data["principalAttributes"]
             )
         )

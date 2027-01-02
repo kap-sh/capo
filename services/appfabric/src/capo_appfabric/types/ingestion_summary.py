@@ -23,7 +23,7 @@ class IngestionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionSummary:
+def _deserialize_json(data: dict) -> IngestionSummary:
     out: IngestionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> IngestionSummary:
     if data.get("state") is not None:
         import capo_appfabric.types.ingestion_state
 
-        out["state"] = capo_appfabric.types.ingestion_state.deserialize_json(
+        out["state"] = capo_appfabric.types.ingestion_state._deserialize_json(
             data["state"]
         )
     else:

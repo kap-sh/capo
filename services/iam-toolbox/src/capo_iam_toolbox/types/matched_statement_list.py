@@ -11,12 +11,12 @@ MatchedStatementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MatchedStatementList:
+def _deserialize_json(data: list) -> MatchedStatementList:
     import capo_iam_toolbox.types.matched_statement
 
     out: MatchedStatementList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iam_toolbox.types.matched_statement.deserialize_json(item))
+        out.append(capo_iam_toolbox.types.matched_statement._deserialize_json(item))
     return out

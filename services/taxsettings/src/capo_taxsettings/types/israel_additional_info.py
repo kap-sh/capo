@@ -17,28 +17,30 @@ class IsraelAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsraelAdditionalInfo) -> dict:
+def _serialize_json(value: IsraelAdditionalInfo) -> dict:
     out: dict = {}
     import capo_taxsettings.types.israel_dealer_type
 
-    out["dealerType"] = capo_taxsettings.types.israel_dealer_type.serialize_json(
+    out["dealerType"] = capo_taxsettings.types.israel_dealer_type._serialize_json(
         value["dealer_type"]
     )
     import capo_taxsettings.types.israel_customer_type
 
-    out["customerType"] = capo_taxsettings.types.israel_customer_type.serialize_json(
+    out["customerType"] = capo_taxsettings.types.israel_customer_type._serialize_json(
         value["customer_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> IsraelAdditionalInfo:
+def _deserialize_json(data: dict) -> IsraelAdditionalInfo:
     out: IsraelAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("dealerType") is not None:
         import capo_taxsettings.types.israel_dealer_type
 
-        out["dealer_type"] = capo_taxsettings.types.israel_dealer_type.deserialize_json(
-            data["dealerType"]
+        out["dealer_type"] = (
+            capo_taxsettings.types.israel_dealer_type._deserialize_json(
+                data["dealerType"]
+            )
         )
     else:
         import typing
@@ -50,7 +52,7 @@ def deserialize_json(data: dict) -> IsraelAdditionalInfo:
         import capo_taxsettings.types.israel_customer_type
 
         out["customer_type"] = (
-            capo_taxsettings.types.israel_customer_type.deserialize_json(
+            capo_taxsettings.types.israel_customer_type._deserialize_json(
                 data["customerType"]
             )
         )

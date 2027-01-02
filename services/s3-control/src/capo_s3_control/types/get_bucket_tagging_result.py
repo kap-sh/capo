@@ -16,13 +16,15 @@ class GetBucketTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketTaggingResult:
+def _deserialize_xml(el: Element) -> GetBucketTaggingResult:
     out: GetBucketTaggingResult = {}  # type: ignore[typeddict-item]
     child_tag_set = el.find("TagSet")
     if child_tag_set is not None:
         import capo_s3_control.types.s3_tag_set
 
-        out["tag_set"] = capo_s3_control.types.s3_tag_set.deserialize_xml(child_tag_set)
+        out["tag_set"] = capo_s3_control.types.s3_tag_set._deserialize_xml(
+            child_tag_set
+        )
     else:
         out["tag_set"] = []
     return out

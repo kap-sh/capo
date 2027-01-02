@@ -16,28 +16,28 @@ class TCPFlagField(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TCPFlagField) -> dict:
+def _serialize_aws_json_1_0(value: TCPFlagField) -> dict:
     out: dict = {}
     import capo_network_firewall.types.flags
 
-    out["Flags"] = capo_network_firewall.types.flags.serialize_aws_json_1_0(
+    out["Flags"] = capo_network_firewall.types.flags._serialize_aws_json_1_0(
         value["flags"]
     )
     if "masks" in value:
         import capo_network_firewall.types.flags
 
-        out["Masks"] = capo_network_firewall.types.flags.serialize_aws_json_1_0(
+        out["Masks"] = capo_network_firewall.types.flags._serialize_aws_json_1_0(
             value["masks"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TCPFlagField:
+def _deserialize_aws_json_1_0(data: dict) -> TCPFlagField:
     out: TCPFlagField = {}  # type: ignore[typeddict-item]
     if data.get("Flags") is not None:
         import capo_network_firewall.types.flags
 
-        out["flags"] = capo_network_firewall.types.flags.deserialize_aws_json_1_0(
+        out["flags"] = capo_network_firewall.types.flags._deserialize_aws_json_1_0(
             data["Flags"]
         )
     else:
@@ -45,35 +45,39 @@ def deserialize_aws_json_1_0(data: dict) -> TCPFlagField:
     if data.get("Masks") is not None:
         import capo_network_firewall.types.flags
 
-        out["masks"] = capo_network_firewall.types.flags.deserialize_aws_json_1_0(
+        out["masks"] = capo_network_firewall.types.flags._deserialize_aws_json_1_0(
             data["Masks"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TCPFlagField) -> dict:
+def _serialize_cbor(value: TCPFlagField) -> dict:
     out: dict = {}
     import capo_network_firewall.types.flags
 
-    out["Flags"] = capo_network_firewall.types.flags.serialize_cbor(value["flags"])
+    out["Flags"] = capo_network_firewall.types.flags._serialize_cbor(value["flags"])
     if "masks" in value:
         import capo_network_firewall.types.flags
 
-        out["Masks"] = capo_network_firewall.types.flags.serialize_cbor(value["masks"])
+        out["Masks"] = capo_network_firewall.types.flags._serialize_cbor(value["masks"])
     return out
 
 
-def deserialize_cbor(data: dict) -> TCPFlagField:
+def _deserialize_cbor(data: dict) -> TCPFlagField:
     out: TCPFlagField = {}  # type: ignore[typeddict-item]
     if data.get("Flags") is not None:
         import capo_network_firewall.types.flags
 
-        out["flags"] = capo_network_firewall.types.flags.deserialize_cbor(data["Flags"])
+        out["flags"] = capo_network_firewall.types.flags._deserialize_cbor(
+            data["Flags"]
+        )
     else:
         out["flags"] = []
     if data.get("Masks") is not None:
         import capo_network_firewall.types.flags
 
-        out["masks"] = capo_network_firewall.types.flags.deserialize_cbor(data["Masks"])
+        out["masks"] = capo_network_firewall.types.flags._deserialize_cbor(
+            data["Masks"]
+        )
     return out

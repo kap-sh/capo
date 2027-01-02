@@ -60,7 +60,7 @@ class ResetGraphOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetGraphOutput:
+def _deserialize_json(data: dict) -> ResetGraphOutput:
     out: ResetGraphOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ResetGraphOutput:
     if data.get("status") is not None:
         import capo_neptune_graph.types.graph_status
 
-        out["status"] = capo_neptune_graph.types.graph_status.deserialize_json(
+        out["status"] = capo_neptune_graph.types.graph_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ResetGraphOutput:
         import capo_neptune_graph.types._prelude.timestamp
 
         out["create_time"] = (
-            capo_neptune_graph.types._prelude.timestamp.deserialize_json(
+            capo_neptune_graph.types._prelude.timestamp._deserialize_json(
                 data["createTime"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ResetGraphOutput:
         import capo_neptune_graph.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_neptune_graph.types.compute_configuration.deserialize_json(
+            capo_neptune_graph.types.compute_configuration._deserialize_json(
                 data["computeConfiguration"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ResetGraphOutput:
         import capo_neptune_graph.types.vector_search_configuration
 
         out["vector_search_configuration"] = (
-            capo_neptune_graph.types.vector_search_configuration.deserialize_json(
+            capo_neptune_graph.types.vector_search_configuration._deserialize_json(
                 data["vectorSearchConfiguration"]
             )
         )

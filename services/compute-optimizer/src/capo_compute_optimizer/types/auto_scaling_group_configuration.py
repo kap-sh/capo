@@ -43,7 +43,7 @@ class AutoScalingGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
     out: AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("desiredCapacity") is not None:
         out["desired_capacity"] = data["desiredCapacity"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
         import capo_compute_optimizer.types.allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_compute_optimizer.types.allocation_strategy.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.allocation_strategy._deserialize_aws_json_1_0(
                 data["allocationStrategy"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
     if data.get("type") is not None:
         import capo_compute_optimizer.types.asg_type
 
-        out["type"] = capo_compute_optimizer.types.asg_type.deserialize_aws_json_1_0(
+        out["type"] = capo_compute_optimizer.types.asg_type._deserialize_aws_json_1_0(
             data["type"]
         )
     if data.get("mixedInstanceTypes") is not None:
         import capo_compute_optimizer.types.mixed_instance_types
 
         out["mixed_instance_types"] = (
-            capo_compute_optimizer.types.mixed_instance_types.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.mixed_instance_types._deserialize_aws_json_1_0(
                 data["mixedInstanceTypes"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutoScalingGroupConfiguration:
+def _deserialize_cbor(data: dict) -> AutoScalingGroupConfiguration:
     out: AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("desiredCapacity") is not None:
         out["desired_capacity"] = data["desiredCapacity"]
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupConfiguration:
         import capo_compute_optimizer.types.allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_compute_optimizer.types.allocation_strategy.deserialize_cbor(
+            capo_compute_optimizer.types.allocation_strategy._deserialize_cbor(
                 data["allocationStrategy"]
             )
         )
@@ -120,14 +120,14 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupConfiguration:
     if data.get("type") is not None:
         import capo_compute_optimizer.types.asg_type
 
-        out["type"] = capo_compute_optimizer.types.asg_type.deserialize_cbor(
+        out["type"] = capo_compute_optimizer.types.asg_type._deserialize_cbor(
             data["type"]
         )
     if data.get("mixedInstanceTypes") is not None:
         import capo_compute_optimizer.types.mixed_instance_types
 
         out["mixed_instance_types"] = (
-            capo_compute_optimizer.types.mixed_instance_types.deserialize_cbor(
+            capo_compute_optimizer.types.mixed_instance_types._deserialize_cbor(
                 data["mixedInstanceTypes"]
             )
         )

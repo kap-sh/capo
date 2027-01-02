@@ -11,12 +11,12 @@ HierarchyGroupSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HierarchyGroupSummaryList:
+def _deserialize_json(data: list) -> HierarchyGroupSummaryList:
     import capo_connect.types.hierarchy_group_summary
 
     out: HierarchyGroupSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.hierarchy_group_summary.deserialize_json(item))
+        out.append(capo_connect.types.hierarchy_group_summary._deserialize_json(item))
     return out

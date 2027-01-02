@@ -22,7 +22,7 @@ class InvalidSignalDecoder(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvalidSignalDecoder:
+def _deserialize_aws_json_1_0(data: dict) -> InvalidSignalDecoder:
     out: InvalidSignalDecoder = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvalidSignalDecoder:
         import capo_iotfleetwise.types.signal_decoder_failure_reason
 
         out["reason"] = (
-            capo_iotfleetwise.types.signal_decoder_failure_reason.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_decoder_failure_reason._deserialize_aws_json_1_0(
                 data["reason"]
             )
         )

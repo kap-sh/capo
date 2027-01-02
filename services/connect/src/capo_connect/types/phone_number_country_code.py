@@ -244,9 +244,9 @@ PhoneNumberCountryCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberCountryCode) -> str:
+def _serialize_json(value: PhoneNumberCountryCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PhoneNumberCountryCode:
+def _deserialize_json(data: str) -> PhoneNumberCountryCode:
     return cast(PhoneNumberCountryCode, data)

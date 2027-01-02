@@ -29,7 +29,7 @@ class ListRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecordsRequest) -> dict:
+def _serialize_json(value: ListRecordsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

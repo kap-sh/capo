@@ -14,10 +14,10 @@ class CreateHITWithHITTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateHITWithHITTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateHITWithHITTypeResponse:
     out: CreateHITWithHITTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("HIT") is not None:
         import capo_mturk.types.hit
 
-        out["hit"] = capo_mturk.types.hit.deserialize_aws_json_1_1(data["HIT"])
+        out["hit"] = capo_mturk.types.hit._deserialize_aws_json_1_1(data["HIT"])
     return out

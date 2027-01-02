@@ -14,7 +14,7 @@ class ScanEc2InstanceWithFindings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanEc2InstanceWithFindings) -> dict:
+def _serialize_json(value: ScanEc2InstanceWithFindings) -> dict:
     out: dict = {}
     if "ebs_volumes" in value:
         out["ebsVolumes"] = value["ebs_volumes"]

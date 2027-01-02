@@ -25,13 +25,15 @@ class ListDataQualityRuleRecommendationRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityRuleRecommendationRunsRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: ListDataQualityRuleRecommendationRunsRequest,
+) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_glue.types.data_quality_rule_recommendation_run_filter
 
         out["Filter"] = (
-            capo_glue.types.data_quality_rule_recommendation_run_filter.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_recommendation_run_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,5 +44,5 @@ def serialize_aws_json_1_1(value: ListDataQualityRuleRecommendationRunsRequest) 
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

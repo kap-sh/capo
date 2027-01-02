@@ -19,14 +19,14 @@ class TaxDocumentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxDocumentMetadata) -> dict:
+def _serialize_json(value: TaxDocumentMetadata) -> dict:
     out: dict = {}
     out["taxDocumentAccessToken"] = value["tax_document_access_token"]
     out["taxDocumentName"] = value["tax_document_name"]
     return out
 
 
-def deserialize_json(data: dict) -> TaxDocumentMetadata:
+def _deserialize_json(data: dict) -> TaxDocumentMetadata:
     out: TaxDocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("taxDocumentAccessToken") is not None:
         out["tax_document_access_token"] = data["taxDocumentAccessToken"]

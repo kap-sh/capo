@@ -37,7 +37,7 @@ class DelegationCapability(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
+def _deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
     out: DelegationCapability = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityArn") is not None:
         out["capability_arn"] = data["CapabilityArn"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
     if data.get("GrantType") is not None:
         import capo_coda.types.grant_type
 
-        out["grant_type"] = capo_coda.types.grant_type.deserialize_aws_json_1_0(
+        out["grant_type"] = capo_coda.types.grant_type._deserialize_aws_json_1_0(
             data["GrantType"]
         )
     if data.get("RoleName") is not None:
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
         import capo_coda.types.parameter_value_list
 
         out["parameters"] = (
-            capo_coda.types.parameter_value_list.deserialize_aws_json_1_0(
+            capo_coda.types.parameter_value_list._deserialize_aws_json_1_0(
                 data["Parameters"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
         import capo_coda.types.managed_policy_arn_list
 
         out["managed_policy_arns"] = (
-            capo_coda.types.managed_policy_arn_list.deserialize_aws_json_1_0(
+            capo_coda.types.managed_policy_arn_list._deserialize_aws_json_1_0(
                 data["ManagedPolicyArns"]
             )
         )
@@ -76,12 +76,12 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
     return out
 
 
-def redact_sensitive(value: DelegationCapability) -> dict[str, Any]:
+def _redact_sensitive(value: DelegationCapability) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_coda.types.parameter_value_list
 
-        out["parameters"] = capo_coda.types.parameter_value_list.redact_sensitive(
+        out["parameters"] = capo_coda.types.parameter_value_list._redact_sensitive(
             value["parameters"]
         )
     return out

@@ -47,7 +47,7 @@ class ListProgramManagementAccountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     if "max_results" in value:
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         import capo_partnercentral_channel.types.program_management_account_display_name_list
 
         out["displayNames"] = (
-            capo_partnercentral_channel.types.program_management_account_display_name_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_display_name_list._serialize_aws_json_1_0(
                 value["display_names"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         import capo_partnercentral_channel.types.program_list
 
         out["programs"] = (
-            capo_partnercentral_channel.types.program_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_list._serialize_aws_json_1_0(
                 value["programs"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         import capo_partnercentral_channel.types.account_id_list
 
         out["accountIds"] = (
-            capo_partnercentral_channel.types.account_id_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.account_id_list._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         import capo_partnercentral_channel.types.program_management_account_status_list
 
         out["statuses"] = (
-            capo_partnercentral_channel.types.program_management_account_status_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_status_list._serialize_aws_json_1_0(
                 value["statuses"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         import capo_partnercentral_channel.types.list_program_management_accounts_sort_base
 
         out["sort"] = (
-            capo_partnercentral_channel.types.list_program_management_accounts_sort_base.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.list_program_management_accounts_sort_base._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         import capo_partnercentral_channel.types.program_management_account_type
 
         out["type"] = (
-            capo_partnercentral_channel.types.program_management_account_type.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )

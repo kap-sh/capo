@@ -26,7 +26,7 @@ Source: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Source) -> dict:
+def _serialize_json(value: Source) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Source: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: Source) -> dict:
         import capo_amp.types.eks_configuration
 
         return {
-            "eksConfiguration": capo_amp.types.eks_configuration.serialize_json(
+            "eksConfiguration": capo_amp.types.eks_configuration._serialize_json(
                 value["eksConfiguration"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: Source) -> dict:
         import capo_amp.types.vpc_configuration
 
         return {
-            "vpcConfiguration": capo_amp.types.vpc_configuration.serialize_json(
+            "vpcConfiguration": capo_amp.types.vpc_configuration._serialize_json(
                 value["vpcConfiguration"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: Source) -> dict:
         raise SerializationError("Source: no variant present")
 
 
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     if data.get("eksConfiguration") is not None:
         import capo_amp.types.eks_configuration
 
         return {
-            "eksConfiguration": capo_amp.types.eks_configuration.deserialize_json(
+            "eksConfiguration": capo_amp.types.eks_configuration._deserialize_json(
                 data["eksConfiguration"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Source:
         import capo_amp.types.vpc_configuration
 
         return {
-            "vpcConfiguration": capo_amp.types.vpc_configuration.deserialize_json(
+            "vpcConfiguration": capo_amp.types.vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         }

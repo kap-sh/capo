@@ -19,12 +19,12 @@ class AssociateSigninDelegateGroupsWithAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSigninDelegateGroupsWithAccountRequest) -> dict:
+def _serialize_json(value: AssociateSigninDelegateGroupsWithAccountRequest) -> dict:
     out: dict = {}
     import capo_chime.types.signin_delegate_group_list
 
     out["SigninDelegateGroups"] = (
-        capo_chime.types.signin_delegate_group_list.serialize_json(
+        capo_chime.types.signin_delegate_group_list._serialize_json(
             value["signin_delegate_groups"]
         )
     )

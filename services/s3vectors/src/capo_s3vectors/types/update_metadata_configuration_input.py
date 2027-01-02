@@ -32,7 +32,7 @@ class UpdateMetadataConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMetadataConfigurationInput) -> dict:
+def _serialize_json(value: UpdateMetadataConfigurationInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -43,14 +43,14 @@ def serialize_json(value: UpdateMetadataConfigurationInput) -> dict:
     if "add" in value:
         import capo_s3vectors.types.metadata_configuration_add
 
-        out["add"] = capo_s3vectors.types.metadata_configuration_add.serialize_json(
+        out["add"] = capo_s3vectors.types.metadata_configuration_add._serialize_json(
             value["add"]
         )
     if "delete" in value:
         import capo_s3vectors.types.metadata_configuration_delete
 
         out["delete"] = (
-            capo_s3vectors.types.metadata_configuration_delete.serialize_json(
+            capo_s3vectors.types.metadata_configuration_delete._serialize_json(
                 value["delete"]
             )
         )

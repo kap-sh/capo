@@ -19,7 +19,7 @@ class AIWorkloadInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIWorkloadInputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: AIWorkloadInputDataConfig) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["ChannelName"] = value["channel_name"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: AIWorkloadInputDataConfig) -> dict:
         import capo_sagemaker.types.ai_workload_data_source
 
         out["DataSource"] = (
-            capo_sagemaker.types.ai_workload_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_data_source._serialize_aws_json_1_1(
                 value["data_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIWorkloadInputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AIWorkloadInputDataConfig:
     out: AIWorkloadInputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIWorkloadInputDataConfig:
         import capo_sagemaker.types.ai_workload_data_source
 
         out["data_source"] = (
-            capo_sagemaker.types.ai_workload_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_data_source._deserialize_aws_json_1_1(
                 data["DataSource"]
             )
         )

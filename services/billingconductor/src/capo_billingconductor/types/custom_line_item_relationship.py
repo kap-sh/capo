@@ -9,9 +9,9 @@ CustomLineItemRelationship: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemRelationship) -> str:
+def _serialize_json(value: CustomLineItemRelationship) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomLineItemRelationship:
+def _deserialize_json(data: str) -> CustomLineItemRelationship:
     return cast(CustomLineItemRelationship, data)

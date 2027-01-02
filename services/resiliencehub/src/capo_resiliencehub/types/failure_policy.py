@@ -16,14 +16,14 @@ class FailurePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailurePolicy) -> dict:
+def _serialize_json(value: FailurePolicy) -> dict:
     out: dict = {}
     out["rtoInSecs"] = value.get("rto_in_secs", 0)
     out["rpoInSecs"] = value.get("rpo_in_secs", 0)
     return out
 
 
-def deserialize_json(data: dict) -> FailurePolicy:
+def _deserialize_json(data: dict) -> FailurePolicy:
     out: FailurePolicy = {}  # type: ignore[typeddict-item]
     if data.get("rtoInSecs") is not None:
         out["rto_in_secs"] = data["rtoInSecs"]

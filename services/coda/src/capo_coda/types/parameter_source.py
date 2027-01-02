@@ -7,9 +7,9 @@ ParameterSource: TypeAlias = Literal["SERVICE_PROVIDER",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParameterSource) -> str:
+def _serialize_aws_json_1_0(value: ParameterSource) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ParameterSource:
+def _deserialize_aws_json_1_0(data: str) -> ParameterSource:
     return cast(ParameterSource, data)

@@ -21,6 +21,6 @@ class ListAccessTokensInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessTokensInput) -> dict:
+def _serialize_json(value: ListAccessTokensInput) -> dict:
     out: dict = {}
     return out

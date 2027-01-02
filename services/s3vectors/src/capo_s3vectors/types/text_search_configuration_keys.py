@@ -11,12 +11,12 @@ TextSearchConfigurationKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextSearchConfigurationKeys) -> list:
+def _serialize_json(value: TextSearchConfigurationKeys) -> list:
     import capo_s3vectors.types.text_search_configuration_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_s3vectors.types.text_search_configuration_key.serialize_json(item)
+            capo_s3vectors.types.text_search_configuration_key._serialize_json(item)
         )
     return out

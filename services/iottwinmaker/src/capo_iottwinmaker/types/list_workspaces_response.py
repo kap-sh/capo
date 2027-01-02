@@ -19,13 +19,13 @@ class ListWorkspacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkspacesResponse:
+def _deserialize_json(data: dict) -> ListWorkspacesResponse:
     out: ListWorkspacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceSummaries") is not None:
         import capo_iottwinmaker.types.workspace_summaries
 
         out["workspace_summaries"] = (
-            capo_iottwinmaker.types.workspace_summaries.deserialize_json(
+            capo_iottwinmaker.types.workspace_summaries._deserialize_json(
                 data["workspaceSummaries"]
             )
         )

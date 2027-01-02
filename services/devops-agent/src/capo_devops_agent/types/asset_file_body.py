@@ -26,7 +26,7 @@ AssetFileBody: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetFileBody) -> dict:
+def _serialize_json(value: AssetFileBody) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssetFileBody: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: AssetFileBody) -> dict:
         import capo_devops_agent.types.asset_file_bytes
 
         return {
-            "bytes": capo_devops_agent.types.asset_file_bytes.serialize_json(
+            "bytes": capo_devops_agent.types.asset_file_bytes._serialize_json(
                 value["bytes"]
             )
         }
@@ -45,12 +45,12 @@ def serialize_json(value: AssetFileBody) -> dict:
         raise SerializationError("AssetFileBody: no variant present")
 
 
-def deserialize_json(data: dict) -> AssetFileBody:
+def _deserialize_json(data: dict) -> AssetFileBody:
     if data.get("bytes") is not None:
         import capo_devops_agent.types.asset_file_bytes
 
         return {
-            "bytes": capo_devops_agent.types.asset_file_bytes.deserialize_json(
+            "bytes": capo_devops_agent.types.asset_file_bytes._deserialize_json(
                 data["bytes"]
             )
         }

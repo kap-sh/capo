@@ -11,7 +11,7 @@ WhatsAppCallPermissionActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WhatsAppCallPermissionActionList:
+def _deserialize_json(data: list) -> WhatsAppCallPermissionActionList:
     import capo_socialmessaging.types.whats_app_call_permission_action
 
     out: WhatsAppCallPermissionActionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WhatsAppCallPermissionActionList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.whats_app_call_permission_action.deserialize_json(
+            capo_socialmessaging.types.whats_app_call_permission_action._deserialize_json(
                 item
             )
         )

@@ -11,9 +11,9 @@ AutoScalingIpsState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> AutoScalingIpsState:
+def _from_ec2_query_text(text: str) -> AutoScalingIpsState:
     return cast(AutoScalingIpsState, text)
 
 
-def deserialize_ec2_query(el: Element) -> AutoScalingIpsState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> AutoScalingIpsState:
+    return _from_ec2_query_text(el.text or "")

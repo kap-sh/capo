@@ -9,5 +9,5 @@ ScheduleActionErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScheduleActionErrorCode:
+def _deserialize_json(data: str) -> ScheduleActionErrorCode:
     return cast(ScheduleActionErrorCode, data)

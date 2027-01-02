@@ -79,7 +79,7 @@ class UpdateGatewayTargetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
+def _deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
     out: UpdateGatewayTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.target_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.target_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_status._deserialize_json(
                 data["status"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.status_reasons
 
         out["status_reasons"] = (
-            capo_bedrock_agentcore_control.types.status_reasons.deserialize_json(
+            capo_bedrock_agentcore_control.types.status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.target_configuration
 
         out["target_configuration"] = (
-            capo_bedrock_agentcore_control.types.target_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_configuration._deserialize_json(
                 data["targetConfiguration"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.credential_provider_configurations
 
         out["credential_provider_configurations"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider_configurations._deserialize_json(
                 data["credentialProviderConfigurations"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_synchronized_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastSynchronizedAt"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.metadata_configuration
 
         out["metadata_configuration"] = (
-            capo_bedrock_agentcore_control.types.metadata_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.metadata_configuration._deserialize_json(
                 data["metadataConfiguration"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.private_endpoint
 
         out["private_endpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint._deserialize_json(
                 data["privateEndpoint"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.private_endpoint_managed_resources
 
         out["private_endpoint_managed_resources"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint_managed_resources.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint_managed_resources._deserialize_json(
                 data["privateEndpointManagedResources"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.authorization_data
 
         out["authorization_data"] = (
-            capo_bedrock_agentcore_control.types.authorization_data.deserialize_json(
+            capo_bedrock_agentcore_control.types.authorization_data._deserialize_json(
                 data["authorizationData"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.target_protocol_type
 
         out["protocol_type"] = (
-            capo_bedrock_agentcore_control.types.target_protocol_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_protocol_type._deserialize_json(
                 data["protocolType"]
             )
         )
@@ -213,14 +213,14 @@ def deserialize_json(data: dict) -> UpdateGatewayTargetResponse:
         import capo_bedrock_agentcore_control.types.certificate_configuration_list
 
         out["certificate_configurations"] = (
-            capo_bedrock_agentcore_control.types.certificate_configuration_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.certificate_configuration_list._deserialize_json(
                 data["certificateConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateGatewayTargetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGatewayTargetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -230,7 +230,7 @@ def redact_sensitive(value: UpdateGatewayTargetResponse) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.target_configuration
 
         out["target_configuration"] = (
-            capo_bedrock_agentcore_control.types.target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.target_configuration._redact_sensitive(
                 value["target_configuration"]
             )
         )
@@ -238,7 +238,7 @@ def redact_sensitive(value: UpdateGatewayTargetResponse) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.credential_provider_configurations
 
         out["credential_provider_configurations"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_configurations.redact_sensitive(
+            capo_bedrock_agentcore_control.types.credential_provider_configurations._redact_sensitive(
                 value["credential_provider_configurations"]
             )
         )

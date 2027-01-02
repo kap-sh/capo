@@ -40,27 +40,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EntityNotExistsException":
-            raise capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException.from_json(
+            raise capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException._from_json(
                 data, message, response=response
             )
         case "FailedDependencyException":
-            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException.from_json(
+            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "ProhibitedStateException":
-            raise capo_workdocs.errors.prohibited_state_exception.ProhibitedStateException.from_json(
+            raise capo_workdocs.errors.prohibited_state_exception.ProhibitedStateException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedResourceAccessException":
-            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException.from_json(
+            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException._from_json(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
 ) -> (
     capo_workdocs.types.describe_folder_contents_response.DescribeFolderContentsResponse
 ):
-    out: capo_workdocs.types.describe_folder_contents_response.DescribeFolderContentsResponse = capo_workdocs.types.describe_folder_contents_response.deserialize_json(
+    out: capo_workdocs.types.describe_folder_contents_response.DescribeFolderContentsResponse = capo_workdocs.types.describe_folder_contents_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> (
     capo_workdocs.types.describe_folder_contents_response.DescribeFolderContentsResponse
 ):
-    out: capo_workdocs.types.describe_folder_contents_response.DescribeFolderContentsResponse = capo_workdocs.types.describe_folder_contents_response.deserialize_json(
+    out: capo_workdocs.types.describe_folder_contents_response.DescribeFolderContentsResponse = capo_workdocs.types.describe_folder_contents_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -140,12 +140,12 @@ def build_request(
         params.append(
             (
                 "sort",
-                capo_workdocs.types.resource_sort_type.serialize_json(input_["sort"]),
+                capo_workdocs.types.resource_sort_type._serialize_json(input_["sort"]),
             )
         )
     if "order" in input_:
         params.append(
-            ("order", capo_workdocs.types.order_type.serialize_json(input_["order"]))
+            ("order", capo_workdocs.types.order_type._serialize_json(input_["order"]))
         )
     if "limit" in input_:
         params.append(("limit", str(input_["limit"])))
@@ -155,7 +155,7 @@ def build_request(
         params.append(
             (
                 "type",
-                capo_workdocs.types.folder_content_type.serialize_json(input_["type"]),
+                capo_workdocs.types.folder_content_type._serialize_json(input_["type"]),
             )
         )
     if "include" in input_:

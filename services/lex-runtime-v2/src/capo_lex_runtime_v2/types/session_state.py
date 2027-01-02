@@ -33,30 +33,32 @@ class SessionState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionState) -> dict:
+def _serialize_json(value: SessionState) -> dict:
     out: dict = {}
     if "dialog_action" in value:
         import capo_lex_runtime_v2.types.dialog_action
 
-        out["dialogAction"] = capo_lex_runtime_v2.types.dialog_action.serialize_json(
+        out["dialogAction"] = capo_lex_runtime_v2.types.dialog_action._serialize_json(
             value["dialog_action"]
         )
     if "intent" in value:
         import capo_lex_runtime_v2.types.intent
 
-        out["intent"] = capo_lex_runtime_v2.types.intent.serialize_json(value["intent"])
+        out["intent"] = capo_lex_runtime_v2.types.intent._serialize_json(
+            value["intent"]
+        )
     if "active_contexts" in value:
         import capo_lex_runtime_v2.types.active_contexts_list
 
         out["activeContexts"] = (
-            capo_lex_runtime_v2.types.active_contexts_list.serialize_json(
+            capo_lex_runtime_v2.types.active_contexts_list._serialize_json(
                 value["active_contexts"]
             )
         )
     if "session_attributes" in value:
         import capo_lex_runtime_v2.types.string_map
 
-        out["sessionAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
+        out["sessionAttributes"] = capo_lex_runtime_v2.types.string_map._serialize_json(
             value["session_attributes"]
         )
     if "originating_request_id" in value:
@@ -64,31 +66,33 @@ def serialize_json(value: SessionState) -> dict:
     if "runtime_hints" in value:
         import capo_lex_runtime_v2.types.runtime_hints
 
-        out["runtimeHints"] = capo_lex_runtime_v2.types.runtime_hints.serialize_json(
+        out["runtimeHints"] = capo_lex_runtime_v2.types.runtime_hints._serialize_json(
             value["runtime_hints"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SessionState:
+def _deserialize_json(data: dict) -> SessionState:
     out: SessionState = {}  # type: ignore[typeddict-item]
     if data.get("dialogAction") is not None:
         import capo_lex_runtime_v2.types.dialog_action
 
-        out["dialog_action"] = capo_lex_runtime_v2.types.dialog_action.deserialize_json(
-            data["dialogAction"]
+        out["dialog_action"] = (
+            capo_lex_runtime_v2.types.dialog_action._deserialize_json(
+                data["dialogAction"]
+            )
         )
     if data.get("intent") is not None:
         import capo_lex_runtime_v2.types.intent
 
-        out["intent"] = capo_lex_runtime_v2.types.intent.deserialize_json(
+        out["intent"] = capo_lex_runtime_v2.types.intent._deserialize_json(
             data["intent"]
         )
     if data.get("activeContexts") is not None:
         import capo_lex_runtime_v2.types.active_contexts_list
 
         out["active_contexts"] = (
-            capo_lex_runtime_v2.types.active_contexts_list.deserialize_json(
+            capo_lex_runtime_v2.types.active_contexts_list._deserialize_json(
                 data["activeContexts"]
             )
         )
@@ -96,7 +100,7 @@ def deserialize_json(data: dict) -> SessionState:
         import capo_lex_runtime_v2.types.string_map
 
         out["session_attributes"] = (
-            capo_lex_runtime_v2.types.string_map.deserialize_json(
+            capo_lex_runtime_v2.types.string_map._deserialize_json(
                 data["sessionAttributes"]
             )
         )
@@ -105,19 +109,21 @@ def deserialize_json(data: dict) -> SessionState:
     if data.get("runtimeHints") is not None:
         import capo_lex_runtime_v2.types.runtime_hints
 
-        out["runtime_hints"] = capo_lex_runtime_v2.types.runtime_hints.deserialize_json(
-            data["runtimeHints"]
+        out["runtime_hints"] = (
+            capo_lex_runtime_v2.types.runtime_hints._deserialize_json(
+                data["runtimeHints"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: SessionState) -> dict[str, Any]:
+def _redact_sensitive(value: SessionState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "active_contexts" in value:
         import capo_lex_runtime_v2.types.active_contexts_list
 
         out["active_contexts"] = (
-            capo_lex_runtime_v2.types.active_contexts_list.redact_sensitive(
+            capo_lex_runtime_v2.types.active_contexts_list._redact_sensitive(
                 value["active_contexts"]
             )
         )

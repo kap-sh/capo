@@ -22,17 +22,19 @@ class BatchImportEvidenceToAssessmentControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchImportEvidenceToAssessmentControlRequest) -> dict:
+def _serialize_json(value: BatchImportEvidenceToAssessmentControlRequest) -> dict:
     out: dict = {}
     import capo_auditmanager.types.manual_evidence_list
 
-    out["manualEvidence"] = capo_auditmanager.types.manual_evidence_list.serialize_json(
-        value["manual_evidence"]
+    out["manualEvidence"] = (
+        capo_auditmanager.types.manual_evidence_list._serialize_json(
+            value["manual_evidence"]
+        )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchImportEvidenceToAssessmentControlRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -40,7 +42,7 @@ def redact_sensitive(
         import capo_auditmanager.types.manual_evidence_list
 
         out["manual_evidence"] = (
-            capo_auditmanager.types.manual_evidence_list.redact_sensitive(
+            capo_auditmanager.types.manual_evidence_list._redact_sensitive(
                 value["manual_evidence"]
             )
         )

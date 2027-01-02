@@ -55,7 +55,7 @@ class StartJobRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobRunRequest) -> dict:
+def _serialize_json(value: StartJobRunRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["executionRoleArn"] = value["execution_role_arn"]
@@ -63,28 +63,28 @@ def serialize_json(value: StartJobRunRequest) -> dict:
         import capo_emr_serverless.types.job_run_execution_iam_policy
 
         out["executionIamPolicy"] = (
-            capo_emr_serverless.types.job_run_execution_iam_policy.serialize_json(
+            capo_emr_serverless.types.job_run_execution_iam_policy._serialize_json(
                 value["execution_iam_policy"]
             )
         )
     if "job_driver" in value:
         import capo_emr_serverless.types.job_driver
 
-        out["jobDriver"] = capo_emr_serverless.types.job_driver.serialize_json(
+        out["jobDriver"] = capo_emr_serverless.types.job_driver._serialize_json(
             value["job_driver"]
         )
     if "configuration_overrides" in value:
         import capo_emr_serverless.types.configuration_overrides
 
         out["configurationOverrides"] = (
-            capo_emr_serverless.types.configuration_overrides.serialize_json(
+            capo_emr_serverless.types.configuration_overrides._serialize_json(
                 value["configuration_overrides"]
             )
         )
     if "tags" in value:
         import capo_emr_serverless.types.tag_map
 
-        out["tags"] = capo_emr_serverless.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_emr_serverless.types.tag_map._serialize_json(value["tags"])
     if "execution_timeout_minutes" in value:
         out["executionTimeoutMinutes"] = value["execution_timeout_minutes"]
     if "name" in value:
@@ -94,31 +94,31 @@ def serialize_json(value: StartJobRunRequest) -> dict:
     if "retry_policy" in value:
         import capo_emr_serverless.types.retry_policy
 
-        out["retryPolicy"] = capo_emr_serverless.types.retry_policy.serialize_json(
+        out["retryPolicy"] = capo_emr_serverless.types.retry_policy._serialize_json(
             value["retry_policy"]
         )
     if "flex_execution" in value:
         import capo_emr_serverless.types.flex_execution
 
-        out["flexExecution"] = capo_emr_serverless.types.flex_execution.serialize_json(
+        out["flexExecution"] = capo_emr_serverless.types.flex_execution._serialize_json(
             value["flex_execution"]
         )
     return out
 
 
-def redact_sensitive(value: StartJobRunRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartJobRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_driver" in value:
         import capo_emr_serverless.types.job_driver
 
-        out["job_driver"] = capo_emr_serverless.types.job_driver.redact_sensitive(
+        out["job_driver"] = capo_emr_serverless.types.job_driver._redact_sensitive(
             value["job_driver"]
         )
     if "configuration_overrides" in value:
         import capo_emr_serverless.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_serverless.types.configuration_overrides.redact_sensitive(
+            capo_emr_serverless.types.configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )

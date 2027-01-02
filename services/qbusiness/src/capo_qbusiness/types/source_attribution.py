@@ -35,7 +35,7 @@ class SourceAttribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceAttribution:
+def _deserialize_json(data: dict) -> SourceAttribution:
     out: SourceAttribution = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> SourceAttribution:
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("textMessageSegments") is not None:
         import capo_qbusiness.types.text_segment_list
 
         out["text_message_segments"] = (
-            capo_qbusiness.types.text_segment_list.deserialize_json(
+            capo_qbusiness.types.text_segment_list._deserialize_json(
                 data["textMessageSegments"]
             )
         )

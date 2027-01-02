@@ -64,20 +64,20 @@ class UpdateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSourceRequest) -> dict:
+def _serialize_json(value: UpdateDataSourceRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_appsync.types.data_source_type
 
-    out["type"] = capo_appsync.types.data_source_type.serialize_json(value["type"])
+    out["type"] = capo_appsync.types.data_source_type._serialize_json(value["type"])
     if "service_role_arn" in value:
         out["serviceRoleArn"] = value["service_role_arn"]
     if "dynamodb_config" in value:
         import capo_appsync.types.dynamodb_data_source_config
 
         out["dynamodbConfig"] = (
-            capo_appsync.types.dynamodb_data_source_config.serialize_json(
+            capo_appsync.types.dynamodb_data_source_config._serialize_json(
                 value["dynamodb_config"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_appsync.types.lambda_data_source_config
 
         out["lambdaConfig"] = (
-            capo_appsync.types.lambda_data_source_config.serialize_json(
+            capo_appsync.types.lambda_data_source_config._serialize_json(
                 value["lambda_config"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_appsync.types.elasticsearch_data_source_config
 
         out["elasticsearchConfig"] = (
-            capo_appsync.types.elasticsearch_data_source_config.serialize_json(
+            capo_appsync.types.elasticsearch_data_source_config._serialize_json(
                 value["elasticsearch_config"]
             )
         )
@@ -101,21 +101,21 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_appsync.types.open_search_service_data_source_config
 
         out["openSearchServiceConfig"] = (
-            capo_appsync.types.open_search_service_data_source_config.serialize_json(
+            capo_appsync.types.open_search_service_data_source_config._serialize_json(
                 value["open_search_service_config"]
             )
         )
     if "http_config" in value:
         import capo_appsync.types.http_data_source_config
 
-        out["httpConfig"] = capo_appsync.types.http_data_source_config.serialize_json(
+        out["httpConfig"] = capo_appsync.types.http_data_source_config._serialize_json(
             value["http_config"]
         )
     if "relational_database_config" in value:
         import capo_appsync.types.relational_database_data_source_config
 
         out["relationalDatabaseConfig"] = (
-            capo_appsync.types.relational_database_data_source_config.serialize_json(
+            capo_appsync.types.relational_database_data_source_config._serialize_json(
                 value["relational_database_config"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_appsync.types.event_bridge_data_source_config
 
         out["eventBridgeConfig"] = (
-            capo_appsync.types.event_bridge_data_source_config.serialize_json(
+            capo_appsync.types.event_bridge_data_source_config._serialize_json(
                 value["event_bridge_config"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_appsync.types.data_source_level_metrics_config
 
         out["metricsConfig"] = (
-            capo_appsync.types.data_source_level_metrics_config.serialize_json(
+            capo_appsync.types.data_source_level_metrics_config._serialize_json(
                 value["metrics_config"]
             )
         )

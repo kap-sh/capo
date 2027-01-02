@@ -39,7 +39,7 @@ class ResiliencyGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResiliencyGroupSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ResiliencyGroupSummary:
     out: ResiliencyGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyGroupId") is not None:
         out["resiliency_group_id"] = data["resiliencyGroupId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResiliencyGroupSummary:
         import capo_direct_connect.types.resiliency_group_type
 
         out["resiliency_group_type"] = (
-            capo_direct_connect.types.resiliency_group_type.deserialize_aws_json_1_1(
+            capo_direct_connect.types.resiliency_group_type._deserialize_aws_json_1_1(
                 data["resiliencyGroupType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResiliencyGroupSummary:
         import capo_direct_connect.types.resiliency_group_state
 
         out["state"] = (
-            capo_direct_connect.types.resiliency_group_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.resiliency_group_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResiliencyGroupSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResiliencyGroupSummary:
+def _deserialize_cbor(data: dict) -> ResiliencyGroupSummary:
     out: ResiliencyGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyGroupId") is not None:
         out["resiliency_group_id"] = data["resiliencyGroupId"]
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> ResiliencyGroupSummary:
         import capo_direct_connect.types.resiliency_group_type
 
         out["resiliency_group_type"] = (
-            capo_direct_connect.types.resiliency_group_type.deserialize_cbor(
+            capo_direct_connect.types.resiliency_group_type._deserialize_cbor(
                 data["resiliencyGroupType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> ResiliencyGroupSummary:
         import capo_direct_connect.types.resiliency_group_state
 
         out["state"] = (
-            capo_direct_connect.types.resiliency_group_state.deserialize_cbor(
+            capo_direct_connect.types.resiliency_group_state._deserialize_cbor(
                 data["state"]
             )
         )

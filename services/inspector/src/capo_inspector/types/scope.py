@@ -17,12 +17,12 @@ class Scope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Scope:
+def _deserialize_aws_json_1_1(data: dict) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_inspector.types.scope_type
 
-        out["key"] = capo_inspector.types.scope_type.deserialize_aws_json_1_1(
+        out["key"] = capo_inspector.types.scope_type._deserialize_aws_json_1_1(
             data["key"]
         )
     if data.get("value") is not None:

@@ -14,7 +14,7 @@ class CancelComponentDeploymentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelComponentDeploymentInput) -> dict:
+def _serialize_aws_json_1_0(value: CancelComponentDeploymentInput) -> dict:
     out: dict = {}
     out["componentName"] = value["component_name"]
     return out

@@ -20,6 +20,6 @@ class ListRecommenderSchemasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommenderSchemasRequest) -> dict:
+def _serialize_json(value: ListRecommenderSchemasRequest) -> dict:
     out: dict = {}
     return out

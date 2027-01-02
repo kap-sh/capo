@@ -19,7 +19,7 @@ class ListSolNetworkInstancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolNetworkInstancesOutput:
+def _deserialize_json(data: dict) -> ListSolNetworkInstancesOutput:
     out: ListSolNetworkInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListSolNetworkInstancesOutput:
         import capo_tnb.types.list_sol_network_instance_resources
 
         out["network_instances"] = (
-            capo_tnb.types.list_sol_network_instance_resources.deserialize_json(
+            capo_tnb.types.list_sol_network_instance_resources._deserialize_json(
                 data["networkInstances"]
             )
         )

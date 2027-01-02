@@ -11,5 +11,5 @@ ConflictExceptionReason: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ConflictExceptionReason:
+def _deserialize_cbor(data: str) -> ConflictExceptionReason:
     return cast(ConflictExceptionReason, data)

@@ -27,14 +27,14 @@ class GetComplianceDetailsByConfigRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceDetailsByConfigRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetComplianceDetailsByConfigRuleRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     if "compliance_types" in value:
         import capo_config_service.types.compliance_types
 
         out["ComplianceTypes"] = (
-            capo_config_service.types.compliance_types.serialize_aws_json_1_1(
+            capo_config_service.types.compliance_types._serialize_aws_json_1_1(
                 value["compliance_types"]
             )
         )

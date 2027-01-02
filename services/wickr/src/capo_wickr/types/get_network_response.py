@@ -35,7 +35,7 @@ class GetNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkResponse:
+def _deserialize_json(data: dict) -> GetNetworkResponse:
     out: GetNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("networkId") is not None:
         out["network_id"] = data["networkId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetNetworkResponse:
     if data.get("accessLevel") is not None:
         import capo_wickr.types.access_level
 
-        out["access_level"] = capo_wickr.types.access_level.deserialize_json(
+        out["access_level"] = capo_wickr.types.access_level._deserialize_json(
             data["accessLevel"]
         )
     else:
@@ -76,5 +76,5 @@ def deserialize_json(data: dict) -> GetNetworkResponse:
     if data.get("tags") is not None:
         import capo_wickr.types.network_tags
 
-        out["tags"] = capo_wickr.types.network_tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wickr.types.network_tags._deserialize_json(data["tags"])
     return out

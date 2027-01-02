@@ -16,13 +16,13 @@ class CreatePlacementGroupResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreatePlacementGroupResult:
+def _deserialize_ec2_query(el: Element) -> CreatePlacementGroupResult:
     out: CreatePlacementGroupResult = {}  # type: ignore[typeddict-item]
     child_placement_group = el.find("placementGroup")
     if child_placement_group is not None:
         import capo_ec2.types.placement_group
 
-        out["placement_group"] = capo_ec2.types.placement_group.deserialize_ec2_query(
+        out["placement_group"] = capo_ec2.types.placement_group._deserialize_ec2_query(
             child_placement_group
         )
     return out

@@ -29,20 +29,20 @@ class GroupingStatusesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupingStatusesItem:
+def _deserialize_json(data: dict) -> GroupingStatusesItem:
     out: GroupingStatusesItem = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
     if data.get("Action") is not None:
         import capo_resource_groups.types.grouping_type
 
-        out["action"] = capo_resource_groups.types.grouping_type.deserialize_json(
+        out["action"] = capo_resource_groups.types.grouping_type._deserialize_json(
             data["Action"]
         )
     if data.get("Status") is not None:
         import capo_resource_groups.types.grouping_status
 
-        out["status"] = capo_resource_groups.types.grouping_status.deserialize_json(
+        out["status"] = capo_resource_groups.types.grouping_status._deserialize_json(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GroupingStatusesItem:
     if data.get("UpdatedAt") is not None:
         import capo_resource_groups.types.timestamp
 
-        out["updated_at"] = capo_resource_groups.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_resource_groups.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

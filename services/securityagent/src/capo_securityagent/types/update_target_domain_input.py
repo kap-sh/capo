@@ -19,13 +19,13 @@ class UpdateTargetDomainInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTargetDomainInput) -> dict:
+def _serialize_json(value: UpdateTargetDomainInput) -> dict:
     out: dict = {}
     out["targetDomainId"] = value["target_domain_id"]
     import capo_securityagent.types.domain_verification_method
 
     out["verificationMethod"] = (
-        capo_securityagent.types.domain_verification_method.serialize_json(
+        capo_securityagent.types.domain_verification_method._serialize_json(
             value["verification_method"]
         )
     )

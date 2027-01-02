@@ -36,12 +36,12 @@ class SendNotificationActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendNotificationActionDefinition) -> dict:
+def _serialize_json(value: SendNotificationActionDefinition) -> dict:
     out: dict = {}
     import capo_connect.types.notification_delivery_type
 
     out["DeliveryMethod"] = (
-        capo_connect.types.notification_delivery_type.serialize_json(
+        capo_connect.types.notification_delivery_type._serialize_json(
             value["delivery_method"]
         )
     )
@@ -50,32 +50,32 @@ def serialize_json(value: SendNotificationActionDefinition) -> dict:
     out["Content"] = value["content"]
     import capo_connect.types.notification_content_type
 
-    out["ContentType"] = capo_connect.types.notification_content_type.serialize_json(
+    out["ContentType"] = capo_connect.types.notification_content_type._serialize_json(
         value["content_type"]
     )
     import capo_connect.types.notification_recipient_type
 
-    out["Recipient"] = capo_connect.types.notification_recipient_type.serialize_json(
+    out["Recipient"] = capo_connect.types.notification_recipient_type._serialize_json(
         value["recipient"]
     )
     if "exclusion" in value:
         import capo_connect.types.notification_recipient_type
 
         out["Exclusion"] = (
-            capo_connect.types.notification_recipient_type.serialize_json(
+            capo_connect.types.notification_recipient_type._serialize_json(
                 value["exclusion"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SendNotificationActionDefinition:
+def _deserialize_json(data: dict) -> SendNotificationActionDefinition:
     out: SendNotificationActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryMethod") is not None:
         import capo_connect.types.notification_delivery_type
 
         out["delivery_method"] = (
-            capo_connect.types.notification_delivery_type.deserialize_json(
+            capo_connect.types.notification_delivery_type._deserialize_json(
                 data["DeliveryMethod"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> SendNotificationActionDefinition:
         import capo_connect.types.notification_content_type
 
         out["content_type"] = (
-            capo_connect.types.notification_content_type.deserialize_json(
+            capo_connect.types.notification_content_type._deserialize_json(
                 data["ContentType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> SendNotificationActionDefinition:
         import capo_connect.types.notification_recipient_type
 
         out["recipient"] = (
-            capo_connect.types.notification_recipient_type.deserialize_json(
+            capo_connect.types.notification_recipient_type._deserialize_json(
                 data["Recipient"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> SendNotificationActionDefinition:
         import capo_connect.types.notification_recipient_type
 
         out["exclusion"] = (
-            capo_connect.types.notification_recipient_type.deserialize_json(
+            capo_connect.types.notification_recipient_type._deserialize_json(
                 data["Exclusion"]
             )
         )

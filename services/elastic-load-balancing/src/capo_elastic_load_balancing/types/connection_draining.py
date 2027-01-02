@@ -21,7 +21,7 @@ class ConnectionDraining(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConnectionDraining, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Timeout", str(value["timeout"])))
 
 
-def deserialize_query(el: Element) -> ConnectionDraining:
+def _deserialize_query(el: Element) -> ConnectionDraining:
     out: ConnectionDraining = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

@@ -8,6 +8,6 @@ class AssociateManagedNotificationAccountContactResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateManagedNotificationAccountContactResponse:
+def _deserialize_json(data: dict) -> AssociateManagedNotificationAccountContactResponse:
     out: AssociateManagedNotificationAccountContactResponse = {}  # type: ignore[typeddict-item]
     return out

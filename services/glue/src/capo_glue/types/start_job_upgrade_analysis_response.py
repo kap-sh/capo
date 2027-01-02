@@ -17,7 +17,7 @@ class StartJobUpgradeAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartJobUpgradeAnalysisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartJobUpgradeAnalysisResponse:
     out: StartJobUpgradeAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("analysisId") is not None:
         out["analysis_id"] = data["analysisId"]

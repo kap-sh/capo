@@ -15,6 +15,6 @@ class PutObjectAclOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutObjectAclOutput:
+def _deserialize_xml(el: Element) -> PutObjectAclOutput:
     out: PutObjectAclOutput = {}  # type: ignore[typeddict-item]
     return out

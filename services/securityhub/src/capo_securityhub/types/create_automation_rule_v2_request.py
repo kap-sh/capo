@@ -38,14 +38,14 @@ class CreateAutomationRuleV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAutomationRuleV2Request) -> dict:
+def _serialize_json(value: CreateAutomationRuleV2Request) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
     if "rule_status" in value:
         import capo_securityhub.types.rule_status_v2
 
-        out["RuleStatus"] = capo_securityhub.types.rule_status_v2.serialize_json(
+        out["RuleStatus"] = capo_securityhub.types.rule_status_v2._serialize_json(
             value["rule_status"]
         )
     if "description" in value:
@@ -63,21 +63,21 @@ def serialize_json(value: CreateAutomationRuleV2Request) -> dict:
     if "criteria" in value:
         import capo_securityhub.types.criteria
 
-        out["Criteria"] = capo_securityhub.types.criteria.serialize_json(
+        out["Criteria"] = capo_securityhub.types.criteria._serialize_json(
             value["criteria"]
         )
     if "actions" in value:
         import capo_securityhub.types.automation_rules_action_list_v2
 
         out["Actions"] = (
-            capo_securityhub.types.automation_rules_action_list_v2.serialize_json(
+            capo_securityhub.types.automation_rules_action_list_v2._serialize_json(
                 value["actions"]
             )
         )
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

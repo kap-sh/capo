@@ -41,7 +41,7 @@ class GetSigningPlatformResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSigningPlatformResponse:
+def _deserialize_json(data: dict) -> GetSigningPlatformResponse:
     out: GetSigningPlatformResponse = {}  # type: ignore[typeddict-item]
     if data.get("platformId") is not None:
         out["platform_id"] = data["platformId"]
@@ -54,12 +54,12 @@ def deserialize_json(data: dict) -> GetSigningPlatformResponse:
     if data.get("category") is not None:
         import capo_signer.types.category
 
-        out["category"] = capo_signer.types.category.deserialize_json(data["category"])
+        out["category"] = capo_signer.types.category._deserialize_json(data["category"])
     if data.get("signingConfiguration") is not None:
         import capo_signer.types.signing_configuration
 
         out["signing_configuration"] = (
-            capo_signer.types.signing_configuration.deserialize_json(
+            capo_signer.types.signing_configuration._deserialize_json(
                 data["signingConfiguration"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetSigningPlatformResponse:
         import capo_signer.types.signing_image_format
 
         out["signing_image_format"] = (
-            capo_signer.types.signing_image_format.deserialize_json(
+            capo_signer.types.signing_image_format._deserialize_json(
                 data["signingImageFormat"]
             )
         )

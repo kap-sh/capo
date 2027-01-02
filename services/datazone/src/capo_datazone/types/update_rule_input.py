@@ -31,7 +31,7 @@ class UpdateRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuleInput) -> dict:
+def _serialize_json(value: UpdateRuleInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -40,17 +40,17 @@ def serialize_json(value: UpdateRuleInput) -> dict:
     if "scope" in value:
         import capo_datazone.types.rule_scope
 
-        out["scope"] = capo_datazone.types.rule_scope.serialize_json(value["scope"])
+        out["scope"] = capo_datazone.types.rule_scope._serialize_json(value["scope"])
     if "detail" in value:
         import capo_datazone.types.rule_detail
 
-        out["detail"] = capo_datazone.types.rule_detail.serialize_json(value["detail"])
+        out["detail"] = capo_datazone.types.rule_detail._serialize_json(value["detail"])
     if "include_child_domain_units" in value:
         out["includeChildDomainUnits"] = value["include_child_domain_units"]
     return out
 
 
-def redact_sensitive(value: UpdateRuleInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

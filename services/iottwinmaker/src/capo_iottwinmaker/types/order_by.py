@@ -17,7 +17,7 @@ class OrderBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrderBy) -> dict:
+def _serialize_json(value: OrderBy) -> dict:
     out: dict = {}
     if "order" in value:
         out["order"] = value["order"]

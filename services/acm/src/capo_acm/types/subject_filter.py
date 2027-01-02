@@ -19,7 +19,7 @@ SubjectFilter: TypeAlias = SubjectFilterCommonNameMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubjectFilter) -> dict:
+def _serialize_aws_json_1_1(value: SubjectFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SubjectFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: SubjectFilter) -> dict:
         import capo_acm.types.common_name_filter
 
         return {
-            "CommonName": capo_acm.types.common_name_filter.serialize_aws_json_1_1(
+            "CommonName": capo_acm.types.common_name_filter._serialize_aws_json_1_1(
                 value["CommonName"]
             )
         }

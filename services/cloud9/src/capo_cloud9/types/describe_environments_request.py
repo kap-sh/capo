@@ -16,12 +16,12 @@ class DescribeEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEnvironmentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEnvironmentsRequest) -> dict:
     out: dict = {}
     import capo_cloud9.types.bounded_environment_id_list
 
     out["environmentIds"] = (
-        capo_cloud9.types.bounded_environment_id_list.serialize_aws_json_1_1(
+        capo_cloud9.types.bounded_environment_id_list._serialize_aws_json_1_1(
             value["environment_ids"]
         )
     )

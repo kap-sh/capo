@@ -34,7 +34,7 @@ TaskInputConfiguration: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskInputConfiguration) -> dict:
+def _serialize_cbor(value: TaskInputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TaskInputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_cbor(value: TaskInputConfiguration) -> dict:
         import capo_context.types.import_data_dictionary_task_configuration
 
         return {
-            "importDataDictionary": capo_context.types.import_data_dictionary_task_configuration.serialize_cbor(
+            "importDataDictionary": capo_context.types.import_data_dictionary_task_configuration._serialize_cbor(
                 value["importDataDictionary"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_cbor(value: TaskInputConfiguration) -> dict:
         import capo_context.types.import_verified_queries_task_configuration
 
         return {
-            "importVerifiedQueries": capo_context.types.import_verified_queries_task_configuration.serialize_cbor(
+            "importVerifiedQueries": capo_context.types.import_verified_queries_task_configuration._serialize_cbor(
                 value["importVerifiedQueries"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_cbor(value: TaskInputConfiguration) -> dict:
         import capo_context.types.import_ontology_task_configuration
 
         return {
-            "importOntology": capo_context.types.import_ontology_task_configuration.serialize_cbor(
+            "importOntology": capo_context.types.import_ontology_task_configuration._serialize_cbor(
                 value["importOntology"]
             )
         }
@@ -67,13 +67,13 @@ def serialize_cbor(value: TaskInputConfiguration) -> dict:
         raise SerializationError("TaskInputConfiguration: no variant present")
 
 
-def redact_sensitive(value: TaskInputConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TaskInputConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "importDataDictionary" in value:
         import capo_context.types.import_data_dictionary_task_configuration
 
         out["importDataDictionary"] = (
-            capo_context.types.import_data_dictionary_task_configuration.redact_sensitive(
+            capo_context.types.import_data_dictionary_task_configuration._redact_sensitive(
                 value["importDataDictionary"]
             )
         )
@@ -81,7 +81,7 @@ def redact_sensitive(value: TaskInputConfiguration) -> dict[str, Any]:
         import capo_context.types.import_verified_queries_task_configuration
 
         out["importVerifiedQueries"] = (
-            capo_context.types.import_verified_queries_task_configuration.redact_sensitive(
+            capo_context.types.import_verified_queries_task_configuration._redact_sensitive(
                 value["importVerifiedQueries"]
             )
         )

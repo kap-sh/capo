@@ -48,7 +48,7 @@ class GetUploadJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUploadJobResponse:
+def _deserialize_json(data: dict) -> GetUploadJobResponse:
     out: GetUploadJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -57,33 +57,35 @@ def deserialize_json(data: dict) -> GetUploadJobResponse:
     if data.get("Status") is not None:
         import capo_customer_profiles.types.upload_job_status
 
-        out["status"] = capo_customer_profiles.types.upload_job_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_customer_profiles.types.upload_job_status._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("StatusReason") is not None:
         import capo_customer_profiles.types.status_reason
 
         out["status_reason"] = (
-            capo_customer_profiles.types.status_reason.deserialize_json(
+            capo_customer_profiles.types.status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("CompletedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["completed_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["completed_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CompletedAt"]
         )
     if data.get("Fields") is not None:
         import capo_customer_profiles.types.field_map
 
-        out["fields"] = capo_customer_profiles.types.field_map.deserialize_json(
+        out["fields"] = capo_customer_profiles.types.field_map._deserialize_json(
             data["Fields"]
         )
     if data.get("UniqueKey") is not None:
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> GetUploadJobResponse:
         import capo_customer_profiles.types.results_summary
 
         out["results_summary"] = (
-            capo_customer_profiles.types.results_summary.deserialize_json(
+            capo_customer_profiles.types.results_summary._deserialize_json(
                 data["ResultsSummary"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> GetUploadJobResponse:
     return out
 
 
-def redact_sensitive(value: GetUploadJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetUploadJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fields" in value:
         out["fields"] = "*** Sensitive Data Redacted ***"

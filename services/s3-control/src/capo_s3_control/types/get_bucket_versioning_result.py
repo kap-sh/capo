@@ -21,20 +21,20 @@ class GetBucketVersioningResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketVersioningResult:
+def _deserialize_xml(el: Element) -> GetBucketVersioningResult:
     out: GetBucketVersioningResult = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3_control.types.bucket_versioning_status
 
-        out["status"] = capo_s3_control.types.bucket_versioning_status.deserialize_xml(
+        out["status"] = capo_s3_control.types.bucket_versioning_status._deserialize_xml(
             child_status
         )
     child_mfa_delete = el.find("MfaDelete")
     if child_mfa_delete is not None:
         import capo_s3_control.types.mfa_delete_status
 
-        out["mfa_delete"] = capo_s3_control.types.mfa_delete_status.deserialize_xml(
+        out["mfa_delete"] = capo_s3_control.types.mfa_delete_status._deserialize_xml(
             child_mfa_delete
         )
     return out

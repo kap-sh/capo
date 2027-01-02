@@ -29,7 +29,7 @@ class ExecuteProvisionedProductServiceActionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteProvisionedProductServiceActionInput) -> dict:
+def _serialize_aws_json_1_1(value: ExecuteProvisionedProductServiceActionInput) -> dict:
     out: dict = {}
     out["ProvisionedProductId"] = value["provisioned_product_id"]
     out["ServiceActionId"] = value["service_action_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ExecuteProvisionedProductServiceActionInput) -
         import capo_service_catalog.types.execution_parameter_map
 
         out["Parameters"] = (
-            capo_service_catalog.types.execution_parameter_map.serialize_aws_json_1_1(
+            capo_service_catalog.types.execution_parameter_map._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: ExecuteProvisionedProductServiceActionInput) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecuteProvisionedProductServiceActionInput) -> dict:
+def _serialize_cbor(value: ExecuteProvisionedProductServiceActionInput) -> dict:
     out: dict = {}
     out["ProvisionedProductId"] = value["provisioned_product_id"]
     out["ServiceActionId"] = value["service_action_id"]
@@ -59,7 +59,7 @@ def serialize_cbor(value: ExecuteProvisionedProductServiceActionInput) -> dict:
         import capo_service_catalog.types.execution_parameter_map
 
         out["Parameters"] = (
-            capo_service_catalog.types.execution_parameter_map.serialize_cbor(
+            capo_service_catalog.types.execution_parameter_map._serialize_cbor(
                 value["parameters"]
             )
         )

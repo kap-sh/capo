@@ -16,13 +16,13 @@ class UpdateDirectConnectGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDirectConnectGatewayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDirectConnectGatewayResponse:
     out: UpdateDirectConnectGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGateway") is not None:
         import capo_direct_connect.types.direct_connect_gateway
 
         out["direct_connect_gateway"] = (
-            capo_direct_connect.types.direct_connect_gateway.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway._deserialize_aws_json_1_1(
                 data["directConnectGateway"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDirectConnectGatewayResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateDirectConnectGatewayResponse:
+def _deserialize_cbor(data: dict) -> UpdateDirectConnectGatewayResponse:
     out: UpdateDirectConnectGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGateway") is not None:
         import capo_direct_connect.types.direct_connect_gateway
 
         out["direct_connect_gateway"] = (
-            capo_direct_connect.types.direct_connect_gateway.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway._deserialize_cbor(
                 data["directConnectGateway"]
             )
         )

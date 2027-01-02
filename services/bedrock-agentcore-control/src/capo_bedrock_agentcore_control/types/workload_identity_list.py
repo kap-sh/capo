@@ -11,7 +11,7 @@ WorkloadIdentityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkloadIdentityList:
+def _deserialize_json(data: list) -> WorkloadIdentityList:
     import capo_bedrock_agentcore_control.types.workload_identity_type
 
     out: WorkloadIdentityList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WorkloadIdentityList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.workload_identity_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_type._deserialize_json(
                 item
             )
         )

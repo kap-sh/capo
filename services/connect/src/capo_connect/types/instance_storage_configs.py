@@ -11,12 +11,12 @@ InstanceStorageConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstanceStorageConfigs:
+def _deserialize_json(data: list) -> InstanceStorageConfigs:
     import capo_connect.types.instance_storage_config
 
     out: InstanceStorageConfigs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.instance_storage_config.deserialize_json(item))
+        out.append(capo_connect.types.instance_storage_config._deserialize_json(item))
     return out

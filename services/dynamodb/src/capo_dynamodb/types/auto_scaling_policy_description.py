@@ -21,7 +21,7 @@ class AutoScalingPolicyDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingPolicyDescription:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingPolicyDescription:
     out: AutoScalingPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:
         out["policy_name"] = data["PolicyName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingPolicyDescription:
         import capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_description
 
         out["target_tracking_scaling_policy_configuration"] = (
-            capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_description._deserialize_aws_json_1_0(
                 data["TargetTrackingScalingPolicyConfiguration"]
             )
         )

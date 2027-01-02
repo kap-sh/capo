@@ -9,7 +9,7 @@ class TokenBasedTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenBasedTrigger:
+def _deserialize_json(data: dict) -> TokenBasedTrigger:
     out: TokenBasedTrigger = {}  # type: ignore[typeddict-item]
     if data.get("tokenCount") is not None:
         out["token_count"] = data["tokenCount"]

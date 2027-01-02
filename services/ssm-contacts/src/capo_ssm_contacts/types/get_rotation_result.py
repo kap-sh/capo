@@ -33,7 +33,7 @@ class GetRotationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRotationResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRotationResult:
     out: GetRotationResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationArn") is not None:
         out["rotation_arn"] = data["RotationArn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRotationResult:
         import capo_ssm_contacts.types.rotation_contacts_arn_list
 
         out["contact_ids"] = (
-            capo_ssm_contacts.types.rotation_contacts_arn_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.rotation_contacts_arn_list._deserialize_aws_json_1_1(
                 data["ContactIds"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRotationResult:
     if data.get("StartTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRotationResult:
         import capo_ssm_contacts.types.recurrence_settings
 
         out["recurrence"] = (
-            capo_ssm_contacts.types.recurrence_settings.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.recurrence_settings._deserialize_aws_json_1_1(
                 data["Recurrence"]
             )
         )

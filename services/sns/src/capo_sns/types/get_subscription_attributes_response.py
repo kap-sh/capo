@@ -18,14 +18,14 @@ class GetSubscriptionAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSubscriptionAttributesResponse:
+def _deserialize_query(el: Element) -> GetSubscriptionAttributesResponse:
     out: GetSubscriptionAttributesResponse = {}  # type: ignore[typeddict-item]
     child_attributes = el.find("Attributes")
     if child_attributes is not None:
         import capo_sns.types.subscription_attributes_map
 
         out["attributes"] = (
-            capo_sns.types.subscription_attributes_map.deserialize_query(
+            capo_sns.types.subscription_attributes_map._deserialize_query(
                 child_attributes
             )
         )

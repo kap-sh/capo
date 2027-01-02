@@ -23,14 +23,14 @@ class HealthCheckPathResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HealthCheckPathResponseObject:
+def _deserialize_ec2_query(el: Element) -> HealthCheckPathResponseObject:
     out: HealthCheckPathResponseObject = {}  # type: ignore[typeddict-item]
     child_source = el.find("source")
     if child_source is not None:
         import capo_ec2.types.health_check_path_source_response_object
 
         out["source"] = (
-            capo_ec2.types.health_check_path_source_response_object.deserialize_ec2_query(
+            capo_ec2.types.health_check_path_source_response_object._deserialize_ec2_query(
                 child_source
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> HealthCheckPathResponseObject:
         import capo_ec2.types.health_check_path_destination_response_list
 
         out["destinations"] = (
-            capo_ec2.types.health_check_path_destination_response_list.deserialize_ec2_query(
+            capo_ec2.types.health_check_path_destination_response_list._deserialize_ec2_query(
                 child_destinations
             )
         )

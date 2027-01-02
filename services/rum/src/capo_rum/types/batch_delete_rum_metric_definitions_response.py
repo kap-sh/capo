@@ -19,13 +19,13 @@ class BatchDeleteRumMetricDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsResponse:
+def _deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsResponse:
     out: BatchDeleteRumMetricDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_rum.types.batch_delete_rum_metric_definitions_errors
 
         out["errors"] = (
-            capo_rum.types.batch_delete_rum_metric_definitions_errors.deserialize_json(
+            capo_rum.types.batch_delete_rum_metric_definitions_errors._deserialize_json(
                 data["Errors"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsResponse:
         import capo_rum.types.metric_definition_ids
 
         out["metric_definition_ids"] = (
-            capo_rum.types.metric_definition_ids.deserialize_json(
+            capo_rum.types.metric_definition_ids._deserialize_json(
                 data["MetricDefinitionIds"]
             )
         )

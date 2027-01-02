@@ -19,7 +19,7 @@ class DescribeTermsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTermsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTermsRequest) -> dict:
     out: dict = {}
     out["TermsId"] = value["terms_id"]
     out["UserPoolId"] = value["user_pool_id"]

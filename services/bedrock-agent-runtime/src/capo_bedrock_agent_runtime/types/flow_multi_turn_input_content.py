@@ -18,7 +18,7 @@ FlowMultiTurnInputContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowMultiTurnInputContent:
+def _deserialize_json(data: dict) -> FlowMultiTurnInputContent:
     if data.get("document") is not None:
         return {"document": data["document"]}
     else:

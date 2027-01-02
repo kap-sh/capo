@@ -18,7 +18,7 @@ class BatchPutScheduledUpdateGroupActionAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchPutScheduledUpdateGroupActionAnswer:
+def _deserialize_query(el: Element) -> BatchPutScheduledUpdateGroupActionAnswer:
     out: BatchPutScheduledUpdateGroupActionAnswer = {}  # type: ignore[typeddict-item]
     child_failed_scheduled_update_group_actions = el.find(
         "FailedScheduledUpdateGroupActions"
@@ -27,7 +27,7 @@ def deserialize_query(el: Element) -> BatchPutScheduledUpdateGroupActionAnswer:
         import capo_auto_scaling.types.failed_scheduled_update_group_action_requests
 
         out["failed_scheduled_update_group_actions"] = (
-            capo_auto_scaling.types.failed_scheduled_update_group_action_requests.deserialize_query(
+            capo_auto_scaling.types.failed_scheduled_update_group_action_requests._deserialize_query(
                 child_failed_scheduled_update_group_actions
             )
         )

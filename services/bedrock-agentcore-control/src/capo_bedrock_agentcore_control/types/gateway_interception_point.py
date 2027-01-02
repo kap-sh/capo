@@ -9,9 +9,9 @@ GatewayInterceptionPoint: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayInterceptionPoint) -> str:
+def _serialize_json(value: GatewayInterceptionPoint) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GatewayInterceptionPoint:
+def _deserialize_json(data: str) -> GatewayInterceptionPoint:
     return cast(GatewayInterceptionPoint, data)

@@ -41,7 +41,7 @@ class UpdateLifecyclePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
+def _serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
     out: dict = {}
     out["lifecyclePolicyArn"] = value["lifecycle_policy_arn"]
     if "description" in value:
@@ -49,28 +49,28 @@ def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
     if "status" in value:
         import capo_imagebuilder.types.lifecycle_policy_status
 
-        out["status"] = capo_imagebuilder.types.lifecycle_policy_status.serialize_json(
+        out["status"] = capo_imagebuilder.types.lifecycle_policy_status._serialize_json(
             value["status"]
         )
     out["executionRole"] = value["execution_role"]
     import capo_imagebuilder.types.lifecycle_policy_resource_type
 
     out["resourceType"] = (
-        capo_imagebuilder.types.lifecycle_policy_resource_type.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_imagebuilder.types.lifecycle_policy_details
 
     out["policyDetails"] = (
-        capo_imagebuilder.types.lifecycle_policy_details.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_details._serialize_json(
             value["policy_details"]
         )
     )
     import capo_imagebuilder.types.lifecycle_policy_resource_selection
 
     out["resourceSelection"] = (
-        capo_imagebuilder.types.lifecycle_policy_resource_selection.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_resource_selection._serialize_json(
             value["resource_selection"]
         )
     )

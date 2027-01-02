@@ -16,6 +16,6 @@ class GetAgentRecommendationPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentRecommendationPolicyRequest) -> dict:
+def _serialize_json(value: GetAgentRecommendationPolicyRequest) -> dict:
     out: dict = {}
     return out

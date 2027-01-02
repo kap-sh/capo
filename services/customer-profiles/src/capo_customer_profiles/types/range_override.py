@@ -20,17 +20,17 @@ class RangeOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RangeOverride) -> dict:
+def _serialize_json(value: RangeOverride) -> dict:
     out: dict = {}
     out["Start"] = value.get("start", 366)
     out["End"] = value.get("end", 0)
     import capo_customer_profiles.types.range_unit
 
-    out["Unit"] = capo_customer_profiles.types.range_unit.serialize_json(value["unit"])
+    out["Unit"] = capo_customer_profiles.types.range_unit._serialize_json(value["unit"])
     return out
 
 
-def deserialize_json(data: dict) -> RangeOverride:
+def _deserialize_json(data: dict) -> RangeOverride:
     out: RangeOverride = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         out["start"] = data["Start"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RangeOverride:
     if data.get("Unit") is not None:
         import capo_customer_profiles.types.range_unit
 
-        out["unit"] = capo_customer_profiles.types.range_unit.deserialize_json(
+        out["unit"] = capo_customer_profiles.types.range_unit._deserialize_json(
             data["Unit"]
         )
     else:

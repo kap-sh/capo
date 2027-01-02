@@ -23,13 +23,13 @@ class StartDataIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartDataIngestionJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartDataIngestionJobRequest) -> dict:
     out: dict = {}
     out["DatasetName"] = value["dataset_name"]
     import capo_lookoutequipment.types.ingestion_input_configuration
 
     out["IngestionInputConfiguration"] = (
-        capo_lookoutequipment.types.ingestion_input_configuration.serialize_aws_json_1_0(
+        capo_lookoutequipment.types.ingestion_input_configuration._serialize_aws_json_1_0(
             value["ingestion_input_configuration"]
         )
     )

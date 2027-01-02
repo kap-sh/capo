@@ -11,21 +11,21 @@ IdentityProviderList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityProviderList) -> list:
+def _serialize_cbor(value: IdentityProviderList) -> list:
     import capo_cloudwatchomni.types.identity_provider
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.identity_provider.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.identity_provider._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> IdentityProviderList:
+def _deserialize_cbor(data: list) -> IdentityProviderList:
     import capo_cloudwatchomni.types.identity_provider
 
     out: IdentityProviderList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.identity_provider.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.identity_provider._deserialize_cbor(item))
     return out

@@ -11,7 +11,7 @@ SecurityGroupIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityGroupIdentifierList:
+def _deserialize_json(data: list) -> SecurityGroupIdentifierList:
     import capo_snow_device_management.types.security_group_identifier
 
     out: SecurityGroupIdentifierList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SecurityGroupIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_snow_device_management.types.security_group_identifier.deserialize_json(
+            capo_snow_device_management.types.security_group_identifier._deserialize_json(
                 item
             )
         )

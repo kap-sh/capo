@@ -54,7 +54,7 @@ class NewPublicVirtualInterfaceAllocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NewPublicVirtualInterfaceAllocation) -> dict:
+def _serialize_aws_json_1_1(value: NewPublicVirtualInterfaceAllocation) -> dict:
     out: dict = {}
     out["virtualInterfaceName"] = value["virtual_interface_name"]
     out["vlan"] = value.get("vlan", 0)
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: NewPublicVirtualInterfaceAllocation) -> dict:
         import capo_direct_connect.types.address_family
 
         out["addressFamily"] = (
-            capo_direct_connect.types.address_family.serialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._serialize_aws_json_1_1(
                 value["address_family"]
             )
         )
@@ -79,14 +79,14 @@ def serialize_aws_json_1_1(value: NewPublicVirtualInterfaceAllocation) -> dict:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["routeFilterPrefixes"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_aws_json_1_1(
                 value["route_filter_prefixes"]
             )
         )
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "rate_limit" in value:
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: NewPublicVirtualInterfaceAllocation) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NewPublicVirtualInterfaceAllocation) -> dict:
+def _serialize_cbor(value: NewPublicVirtualInterfaceAllocation) -> dict:
     out: dict = {}
     out["virtualInterfaceName"] = value["virtual_interface_name"]
     out["vlan"] = value.get("vlan", 0)
@@ -111,21 +111,21 @@ def serialize_cbor(value: NewPublicVirtualInterfaceAllocation) -> dict:
     if "address_family" in value:
         import capo_direct_connect.types.address_family
 
-        out["addressFamily"] = capo_direct_connect.types.address_family.serialize_cbor(
+        out["addressFamily"] = capo_direct_connect.types.address_family._serialize_cbor(
             value["address_family"]
         )
     if "route_filter_prefixes" in value:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["routeFilterPrefixes"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_cbor(
                 value["route_filter_prefixes"]
             )
         )
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     if "rate_limit" in value:
         out["rateLimit"] = value["rate_limit"]
     return out

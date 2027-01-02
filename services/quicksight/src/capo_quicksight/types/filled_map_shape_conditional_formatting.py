@@ -19,19 +19,19 @@ class FilledMapShapeConditionalFormatting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilledMapShapeConditionalFormatting) -> dict:
+def _serialize_json(value: FilledMapShapeConditionalFormatting) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "format" in value:
         import capo_quicksight.types.shape_conditional_format
 
-        out["Format"] = capo_quicksight.types.shape_conditional_format.serialize_json(
+        out["Format"] = capo_quicksight.types.shape_conditional_format._serialize_json(
             value["format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilledMapShapeConditionalFormatting:
+def _deserialize_json(data: dict) -> FilledMapShapeConditionalFormatting:
     out: FilledMapShapeConditionalFormatting = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -40,18 +40,22 @@ def deserialize_json(data: dict) -> FilledMapShapeConditionalFormatting:
     if data.get("Format") is not None:
         import capo_quicksight.types.shape_conditional_format
 
-        out["format"] = capo_quicksight.types.shape_conditional_format.deserialize_json(
-            data["Format"]
+        out["format"] = (
+            capo_quicksight.types.shape_conditional_format._deserialize_json(
+                data["Format"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: FilledMapShapeConditionalFormatting) -> dict[str, Any]:
+def _redact_sensitive(value: FilledMapShapeConditionalFormatting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "format" in value:
         import capo_quicksight.types.shape_conditional_format
 
-        out["format"] = capo_quicksight.types.shape_conditional_format.redact_sensitive(
-            value["format"]
+        out["format"] = (
+            capo_quicksight.types.shape_conditional_format._redact_sensitive(
+                value["format"]
+            )
         )
     return out

@@ -10,9 +10,9 @@ AfterContactWorkMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AfterContactWorkMode) -> str:
+def _serialize_json(value: AfterContactWorkMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AfterContactWorkMode:
+def _deserialize_json(data: str) -> AfterContactWorkMode:
     return cast(AfterContactWorkMode, data)

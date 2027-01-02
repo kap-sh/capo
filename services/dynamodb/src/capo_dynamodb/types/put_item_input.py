@@ -59,13 +59,13 @@ class PutItemInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutItemInput) -> dict:
+def _serialize_aws_json_1_0(value: PutItemInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     import capo_dynamodb.types.put_item_input_attribute_map
 
     out["Item"] = (
-        capo_dynamodb.types.put_item_input_attribute_map.serialize_aws_json_1_0(
+        capo_dynamodb.types.put_item_input_attribute_map._serialize_aws_json_1_0(
             value["item"]
         )
     )
@@ -73,21 +73,21 @@ def serialize_aws_json_1_0(value: PutItemInput) -> dict:
         import capo_dynamodb.types.expected_attribute_map
 
         out["Expected"] = (
-            capo_dynamodb.types.expected_attribute_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expected_attribute_map._serialize_aws_json_1_0(
                 value["expected"]
             )
         )
     if "return_values" in value:
         import capo_dynamodb.types.return_value
 
-        out["ReturnValues"] = capo_dynamodb.types.return_value.serialize_aws_json_1_0(
+        out["ReturnValues"] = capo_dynamodb.types.return_value._serialize_aws_json_1_0(
             value["return_values"]
         )
     if "return_consumed_capacity" in value:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: PutItemInput) -> dict:
         import capo_dynamodb.types.return_item_collection_metrics
 
         out["ReturnItemCollectionMetrics"] = (
-            capo_dynamodb.types.return_item_collection_metrics.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_item_collection_metrics._serialize_aws_json_1_0(
                 value["return_item_collection_metrics"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_0(value: PutItemInput) -> dict:
         import capo_dynamodb.types.conditional_operator
 
         out["ConditionalOperator"] = (
-            capo_dynamodb.types.conditional_operator.serialize_aws_json_1_0(
+            capo_dynamodb.types.conditional_operator._serialize_aws_json_1_0(
                 value["conditional_operator"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_0(value: PutItemInput) -> dict:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["ExpressionAttributeNames"] = (
-            capo_dynamodb.types.expression_attribute_name_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._serialize_aws_json_1_0(
                 value["expression_attribute_names"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_0(value: PutItemInput) -> dict:
         import capo_dynamodb.types.expression_attribute_value_map
 
         out["ExpressionAttributeValues"] = (
-            capo_dynamodb.types.expression_attribute_value_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_value_map._serialize_aws_json_1_0(
                 value["expression_attribute_values"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_0(value: PutItemInput) -> dict:
         import capo_dynamodb.types.return_values_on_condition_check_failure
 
         out["ReturnValuesOnConditionCheckFailure"] = (
-            capo_dynamodb.types.return_values_on_condition_check_failure.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_values_on_condition_check_failure._serialize_aws_json_1_0(
                 value["return_values_on_condition_check_failure"]
             )
         )

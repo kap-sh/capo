@@ -22,7 +22,7 @@ class TrafficSourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TrafficSourceIdentifier, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Type", str(value["type"])))
 
 
-def deserialize_query(el: Element) -> TrafficSourceIdentifier:
+def _deserialize_query(el: Element) -> TrafficSourceIdentifier:
     out: TrafficSourceIdentifier = {}  # type: ignore[typeddict-item]
     child_identifier = el.find("Identifier")
     if child_identifier is not None:

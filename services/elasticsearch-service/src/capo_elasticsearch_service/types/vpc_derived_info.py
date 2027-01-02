@@ -25,7 +25,7 @@ class VPCDerivedInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VPCDerivedInfo:
+def _deserialize_json(data: dict) -> VPCDerivedInfo:
     out: VPCDerivedInfo = {}  # type: ignore[typeddict-item]
     if data.get("VPCId") is not None:
         out["vpc_id"] = data["VPCId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> VPCDerivedInfo:
         import capo_elasticsearch_service.types.string_list
 
         out["subnet_ids"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
+            capo_elasticsearch_service.types.string_list._deserialize_json(
                 data["SubnetIds"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> VPCDerivedInfo:
         import capo_elasticsearch_service.types.string_list
 
         out["availability_zones"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
+            capo_elasticsearch_service.types.string_list._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> VPCDerivedInfo:
         import capo_elasticsearch_service.types.string_list
 
         out["security_group_ids"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
+            capo_elasticsearch_service.types.string_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )

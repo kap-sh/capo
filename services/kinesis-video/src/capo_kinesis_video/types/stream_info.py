@@ -40,7 +40,7 @@ class StreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamInfo:
+def _deserialize_json(data: dict) -> StreamInfo:
     out: StreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("DeviceName") is not None:
         out["device_name"] = data["DeviceName"]
@@ -57,11 +57,13 @@ def deserialize_json(data: dict) -> StreamInfo:
     if data.get("Status") is not None:
         import capo_kinesis_video.types.status
 
-        out["status"] = capo_kinesis_video.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_kinesis_video.types.status._deserialize_json(
+            data["Status"]
+        )
     if data.get("CreationTime") is not None:
         import capo_kinesis_video.types.timestamp
 
-        out["creation_time"] = capo_kinesis_video.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_kinesis_video.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("DataRetentionInHours") is not None:

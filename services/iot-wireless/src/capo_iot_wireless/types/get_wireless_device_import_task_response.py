@@ -58,7 +58,7 @@ class GetWirelessDeviceImportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWirelessDeviceImportTaskResponse:
+def _deserialize_json(data: dict) -> GetWirelessDeviceImportTaskResponse:
     out: GetWirelessDeviceImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetWirelessDeviceImportTaskResponse:
         import capo_iot_wireless.types.positioning_config_status
 
         out["positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.deserialize_json(
+            capo_iot_wireless.types.positioning_config_status._deserialize_json(
                 data["Positioning"]
             )
         )
@@ -78,20 +78,20 @@ def deserialize_json(data: dict) -> GetWirelessDeviceImportTaskResponse:
         import capo_iot_wireless.types.sidewalk_get_start_import_info
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_get_start_import_info.deserialize_json(
+            capo_iot_wireless.types.sidewalk_get_start_import_info._deserialize_json(
                 data["Sidewalk"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_iot_wireless.types.creation_time
 
-        out["creation_time"] = capo_iot_wireless.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_iot_wireless.types.creation_time._deserialize_json(
             data["CreationTime"]
         )
     if data.get("Status") is not None:
         import capo_iot_wireless.types.import_task_status
 
-        out["status"] = capo_iot_wireless.types.import_task_status.deserialize_json(
+        out["status"] = capo_iot_wireless.types.import_task_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusReason") is not None:

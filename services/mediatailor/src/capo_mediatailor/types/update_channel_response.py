@@ -49,7 +49,7 @@ class UpdateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateChannelResponse:
+def _deserialize_json(data: dict) -> UpdateChannelResponse:
     out: UpdateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -58,33 +58,35 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
     if data.get("ChannelState") is not None:
         import capo_mediatailor.types.channel_state
 
-        out["channel_state"] = capo_mediatailor.types.channel_state.deserialize_json(
+        out["channel_state"] = capo_mediatailor.types.channel_state._deserialize_json(
             data["ChannelState"]
         )
     if data.get("CreationTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["creation_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
+                data["CreationTime"]
+            )
         )
     if data.get("FillerSlate") is not None:
         import capo_mediatailor.types.slate_source
 
-        out["filler_slate"] = capo_mediatailor.types.slate_source.deserialize_json(
+        out["filler_slate"] = capo_mediatailor.types.slate_source._deserialize_json(
             data["FillerSlate"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
         out["last_modified_time"] = (
-            capo_mediatailor.types.__timestamp_unix.deserialize_json(
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
                 data["LastModifiedTime"]
             )
         )
     if data.get("Outputs") is not None:
         import capo_mediatailor.types.response_outputs
 
-        out["outputs"] = capo_mediatailor.types.response_outputs.deserialize_json(
+        out["outputs"] = capo_mediatailor.types.response_outputs._deserialize_json(
             data["Outputs"]
         )
     if data.get("PlaybackMode") is not None:
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     if data.get("Tier") is not None:
@@ -101,14 +103,14 @@ def deserialize_json(data: dict) -> UpdateChannelResponse:
         import capo_mediatailor.types.time_shift_configuration
 
         out["time_shift_configuration"] = (
-            capo_mediatailor.types.time_shift_configuration.deserialize_json(
+            capo_mediatailor.types.time_shift_configuration._deserialize_json(
                 data["TimeShiftConfiguration"]
             )
         )
     if data.get("Audiences") is not None:
         import capo_mediatailor.types.audiences
 
-        out["audiences"] = capo_mediatailor.types.audiences.deserialize_json(
+        out["audiences"] = capo_mediatailor.types.audiences._deserialize_json(
             data["Audiences"]
         )
     return out

@@ -10,9 +10,9 @@ H265Profile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265Profile) -> str:
+def _serialize_json(value: H265Profile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265Profile:
+def _deserialize_json(data: str) -> H265Profile:
     return cast(H265Profile, data)

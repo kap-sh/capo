@@ -17,25 +17,29 @@ class AIAgentVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIAgentVersionSummary:
+def _deserialize_json(data: dict) -> AIAgentVersionSummary:
     out: AIAgentVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("aiAgentSummary") is not None:
         import capo_qconnect.types.ai_agent_summary
 
-        out["ai_agent_summary"] = capo_qconnect.types.ai_agent_summary.deserialize_json(
-            data["aiAgentSummary"]
+        out["ai_agent_summary"] = (
+            capo_qconnect.types.ai_agent_summary._deserialize_json(
+                data["aiAgentSummary"]
+            )
         )
     if data.get("versionNumber") is not None:
         out["version_number"] = data["versionNumber"]
     return out
 
 
-def redact_sensitive(value: AIAgentVersionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AIAgentVersionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_agent_summary" in value:
         import capo_qconnect.types.ai_agent_summary
 
-        out["ai_agent_summary"] = capo_qconnect.types.ai_agent_summary.redact_sensitive(
-            value["ai_agent_summary"]
+        out["ai_agent_summary"] = (
+            capo_qconnect.types.ai_agent_summary._redact_sensitive(
+                value["ai_agent_summary"]
+            )
         )
     return out

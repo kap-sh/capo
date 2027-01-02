@@ -20,12 +20,12 @@ class ListGrantsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGrantsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGrantsResponse:
     out: ListGrantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Grants") is not None:
         import capo_kms.types.grant_list
 
-        out["grants"] = capo_kms.types.grant_list.deserialize_aws_json_1_1(
+        out["grants"] = capo_kms.types.grant_list._deserialize_aws_json_1_1(
             data["Grants"]
         )
     if data.get("NextMarker") is not None:

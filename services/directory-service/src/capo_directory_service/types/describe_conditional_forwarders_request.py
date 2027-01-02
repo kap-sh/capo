@@ -19,14 +19,14 @@ class DescribeConditionalForwardersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConditionalForwardersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConditionalForwardersRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "remote_domain_names" in value:
         import capo_directory_service.types.remote_domain_names
 
         out["RemoteDomainNames"] = (
-            capo_directory_service.types.remote_domain_names.serialize_aws_json_1_1(
+            capo_directory_service.types.remote_domain_names._serialize_aws_json_1_1(
                 value["remote_domain_names"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: DescribeConditionalForwardersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConditionalForwardersRequest) -> dict:
+def _serialize_cbor(value: DescribeConditionalForwardersRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "remote_domain_names" in value:
         import capo_directory_service.types.remote_domain_names
 
         out["RemoteDomainNames"] = (
-            capo_directory_service.types.remote_domain_names.serialize_cbor(
+            capo_directory_service.types.remote_domain_names._serialize_cbor(
                 value["remote_domain_names"]
             )
         )

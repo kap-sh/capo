@@ -21,7 +21,7 @@ class ExecuteBudgetActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExecuteBudgetActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ExecuteBudgetActionResponse:
     out: ExecuteBudgetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecuteBudgetActionResponse:
         import capo_budgets.types.execution_type
 
         out["execution_type"] = (
-            capo_budgets.types.execution_type.deserialize_aws_json_1_1(
+            capo_budgets.types.execution_type._deserialize_aws_json_1_1(
                 data["ExecutionType"]
             )
         )

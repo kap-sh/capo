@@ -28,7 +28,7 @@ ListenerTlsValidationContextTrust: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListenerTlsValidationContextTrust) -> dict:
+def _serialize_json(value: ListenerTlsValidationContextTrust) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ListenerTlsValidationContextTrust: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: ListenerTlsValidationContextTrust) -> dict:
         import capo_app_mesh.types.tls_validation_context_file_trust
 
         return {
-            "file": capo_app_mesh.types.tls_validation_context_file_trust.serialize_json(
+            "file": capo_app_mesh.types.tls_validation_context_file_trust._serialize_json(
                 value["file"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: ListenerTlsValidationContextTrust) -> dict:
         import capo_app_mesh.types.tls_validation_context_sds_trust
 
         return {
-            "sds": capo_app_mesh.types.tls_validation_context_sds_trust.serialize_json(
+            "sds": capo_app_mesh.types.tls_validation_context_sds_trust._serialize_json(
                 value["sds"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ListenerTlsValidationContextTrust) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> ListenerTlsValidationContextTrust:
+def _deserialize_json(data: dict) -> ListenerTlsValidationContextTrust:
     if data.get("file") is not None:
         import capo_app_mesh.types.tls_validation_context_file_trust
 
         return {
-            "file": capo_app_mesh.types.tls_validation_context_file_trust.deserialize_json(
+            "file": capo_app_mesh.types.tls_validation_context_file_trust._deserialize_json(
                 data["file"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ListenerTlsValidationContextTrust:
         import capo_app_mesh.types.tls_validation_context_sds_trust
 
         return {
-            "sds": capo_app_mesh.types.tls_validation_context_sds_trust.deserialize_json(
+            "sds": capo_app_mesh.types.tls_validation_context_sds_trust._deserialize_json(
                 data["sds"]
             )
         }

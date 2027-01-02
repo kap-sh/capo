@@ -29,13 +29,13 @@ class ComponentStatusData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentStatusData) -> dict:
+def _serialize_json(value: ComponentStatusData) -> dict:
     out: dict = {}
     out["componentType"] = value["component_type"]
     out["capabilityArn"] = value["capability_arn"]
     import capo_groundstation.types.agent_status
 
-    out["status"] = capo_groundstation.types.agent_status.serialize_json(
+    out["status"] = capo_groundstation.types.agent_status._serialize_json(
         value["status"]
     )
     if "bytes_sent" in value:

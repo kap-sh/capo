@@ -20,7 +20,7 @@ class SourceCodeRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceCodeRepository:
+def _deserialize_json(data: dict) -> SourceCodeRepository:
     out: SourceCodeRepository = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:
         out["repository"] = data["repository"]

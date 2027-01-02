@@ -17,6 +17,6 @@ class DeleteWorkloadInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkloadInput) -> dict:
+def _serialize_json(value: DeleteWorkloadInput) -> dict:
     out: dict = {}
     return out

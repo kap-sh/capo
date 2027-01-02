@@ -10,9 +10,9 @@ ProresScanTypeConversionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresScanTypeConversionMode) -> str:
+def _serialize_json(value: ProresScanTypeConversionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProresScanTypeConversionMode:
+def _deserialize_json(data: str) -> ProresScanTypeConversionMode:
     return cast(ProresScanTypeConversionMode, data)

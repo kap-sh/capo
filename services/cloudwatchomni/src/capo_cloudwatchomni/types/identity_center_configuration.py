@@ -21,7 +21,7 @@ class IdentityCenterConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityCenterConfiguration) -> dict:
+def _serialize_cbor(value: IdentityCenterConfiguration) -> dict:
     out: dict = {}
     if "identity_center_instance_arn" in value:
         out["identityCenterInstanceArn"] = value["identity_center_instance_arn"]
@@ -29,14 +29,14 @@ def serialize_cbor(value: IdentityCenterConfiguration) -> dict:
         import capo_cloudwatchomni.types.identity_center_cross_region_configuration
 
         out["crossRegionConfiguration"] = (
-            capo_cloudwatchomni.types.identity_center_cross_region_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.identity_center_cross_region_configuration._serialize_cbor(
                 value["cross_region_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> IdentityCenterConfiguration:
+def _deserialize_cbor(data: dict) -> IdentityCenterConfiguration:
     out: IdentityCenterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identityCenterInstanceArn") is not None:
         out["identity_center_instance_arn"] = data["identityCenterInstanceArn"]
@@ -44,7 +44,7 @@ def deserialize_cbor(data: dict) -> IdentityCenterConfiguration:
         import capo_cloudwatchomni.types.identity_center_cross_region_configuration
 
         out["cross_region_configuration"] = (
-            capo_cloudwatchomni.types.identity_center_cross_region_configuration.deserialize_cbor(
+            capo_cloudwatchomni.types.identity_center_cross_region_configuration._deserialize_cbor(
                 data["crossRegionConfiguration"]
             )
         )

@@ -9,18 +9,18 @@ NetworkType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkType) -> str:
+def _serialize_aws_json_1_1(value: NetworkType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NetworkType:
+def _deserialize_aws_json_1_1(data: str) -> NetworkType:
     return cast(NetworkType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkType) -> str:
+def _serialize_cbor(value: NetworkType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> NetworkType:
+def _deserialize_cbor(data: str) -> NetworkType:
     return cast(NetworkType, data)

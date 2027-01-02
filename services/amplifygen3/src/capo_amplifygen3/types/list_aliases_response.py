@@ -17,12 +17,12 @@ class ListAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAliasesResponse:
+def _deserialize_json(data: dict) -> ListAliasesResponse:
     out: ListAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:
         import capo_amplifygen3.types.alias_summary_list
 
-        out["aliases"] = capo_amplifygen3.types.alias_summary_list.deserialize_json(
+        out["aliases"] = capo_amplifygen3.types.alias_summary_list._deserialize_json(
             data["Aliases"]
         )
     else:

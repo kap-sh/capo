@@ -9,12 +9,12 @@ FlowList: TypeAlias = list["capo_appflow.types.flow_definition.FlowDefinition"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowList:
+def _deserialize_json(data: list) -> FlowList:
     import capo_appflow.types.flow_definition
 
     out: FlowList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.flow_definition.deserialize_json(item))
+        out.append(capo_appflow.types.flow_definition._deserialize_json(item))
     return out

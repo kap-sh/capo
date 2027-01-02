@@ -253,7 +253,7 @@ class WickrClient:
         # resources
         self.network_resource = NetworkResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[WickrClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -343,16 +343,16 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.batch_create_user_request
 
-            return capo_wickr.types.batch_create_user_request.redact_sensitive(input_)
+            return capo_wickr.types.batch_create_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wickr.types.batch_create_user_response.BatchCreateUserResponse",
         ) -> dict[str, Any]:
             import capo_wickr.types.batch_create_user_response
 
-            return capo_wickr.types.batch_create_user_response.redact_sensitive(output)
+            return capo_wickr.types.batch_create_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchCreateUser",
@@ -429,9 +429,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.batch_delete_user_request
 
-            return capo_wickr.types.batch_delete_user_request.redact_sensitive(input_)
+            return capo_wickr.types.batch_delete_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeleteUser", redact_input=_redact_input),
         )
@@ -506,11 +506,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.batch_lookup_user_uname_request
 
-            return capo_wickr.types.batch_lookup_user_uname_request.redact_sensitive(
+            return capo_wickr.types.batch_lookup_user_uname_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchLookupUserUname", redact_input=_redact_input),
         )
@@ -586,9 +586,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.batch_reinvite_user_request
 
-            return capo_wickr.types.batch_reinvite_user_request.redact_sensitive(input_)
+            return capo_wickr.types.batch_reinvite_user_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchReinviteUser", redact_input=_redact_input),
         )
@@ -667,12 +669,12 @@ class WickrClient:
             import capo_wickr.types.batch_reset_devices_for_user_request
 
             return (
-                capo_wickr.types.batch_reset_devices_for_user_request.redact_sensitive(
+                capo_wickr.types.batch_reset_devices_for_user_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchResetDevicesForUser", redact_input=_redact_input),
         )
@@ -748,11 +750,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.batch_toggle_user_suspend_status_request
 
-            return capo_wickr.types.batch_toggle_user_suspend_status_request.redact_sensitive(
+            return capo_wickr.types.batch_toggle_user_suspend_status_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchToggleUserSuspendStatus", redact_input=_redact_input
@@ -835,9 +837,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.create_bot_request
 
-            return capo_wickr.types.create_bot_request.redact_sensitive(input_)
+            return capo_wickr.types.create_bot_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBot", redact_input=_redact_input)
         )
         input_: capo_wickr.types.create_bot_request.CreateBotRequest = {
@@ -901,7 +903,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataRetentionBot")
         )
         input_: capo_wickr.types.create_data_retention_bot_request.CreateDataRetentionBotRequest = {
@@ -962,11 +964,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.create_data_retention_bot_challenge_response
 
-            return capo_wickr.types.create_data_retention_bot_challenge_response.redact_sensitive(
+            return capo_wickr.types.create_data_retention_bot_challenge_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataRetentionBotChallenge", redact_output=_redact_output
@@ -1039,11 +1041,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.create_security_group_request
 
-            return capo_wickr.types.create_security_group_request.redact_sensitive(
+            return capo_wickr.types.create_security_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSecurityGroup", redact_input=_redact_input),
         )
@@ -1110,7 +1112,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBot")
         )
         input_: capo_wickr.types.delete_bot_request.DeleteBotRequest = {
@@ -1167,7 +1169,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataRetentionBot")
         )
         input_: capo_wickr.types.delete_data_retention_bot_request.DeleteDataRetentionBotRequest = {
@@ -1228,7 +1230,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityGroup")
         )
         input_: capo_wickr.types.delete_security_group_request.DeleteSecurityGroupRequest = {
@@ -1288,7 +1290,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBot")
         )
         input_: capo_wickr.types.get_bot_request.GetBotRequest = {
@@ -1348,7 +1350,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBotsCount")
         )
         input_: capo_wickr.types.get_bots_count_request.GetBotsCountRequest = {
@@ -1407,7 +1409,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataRetentionBot")
         )
         input_: capo_wickr.types.get_data_retention_bot_request.GetDataRetentionBotRequest = {
@@ -1466,7 +1468,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGuestUserHistoryCount")
         )
         input_: capo_wickr.types.get_guest_user_history_count_request.GetGuestUserHistoryCountRequest = {
@@ -1528,7 +1530,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkSettings")
         )
         input_: capo_wickr.types.get_network_settings_request.GetNetworkSettingsRequest = {
@@ -1610,16 +1612,16 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.get_oidc_info_request
 
-            return capo_wickr.types.get_oidc_info_request.redact_sensitive(input_)
+            return capo_wickr.types.get_oidc_info_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wickr.types.get_oidc_info_response.GetOidcInfoResponse",
         ) -> dict[str, Any]:
             import capo_wickr.types.get_oidc_info_response
 
-            return capo_wickr.types.get_oidc_info_response.redact_sensitive(output)
+            return capo_wickr.types.get_oidc_info_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOidcInfo", redact_input=_redact_input, redact_output=_redact_output
@@ -1702,9 +1704,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.get_opentdf_config_response
 
-            return capo_wickr.types.get_opentdf_config_response.redact_sensitive(output)
+            return capo_wickr.types.get_opentdf_config_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOpentdfConfig", redact_output=_redact_output),
         )
@@ -1766,7 +1770,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityGroup")
         )
         input_: capo_wickr.types.get_security_group_request.GetSecurityGroupRequest = {
@@ -1823,7 +1827,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServerlessDataRetentionResources")
         )
         input_: capo_wickr.types.get_serverless_data_retention_resources_request.GetServerlessDataRetentionResourcesRequest = {
@@ -1897,9 +1901,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.get_user_response
 
-            return capo_wickr.types.get_user_response.redact_sensitive(output)
+            return capo_wickr.types.get_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUser", redact_output=_redact_output)
         )
         input_: capo_wickr.types.get_user_request.GetUserRequest = {
@@ -1963,7 +1967,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsersCount")
         )
         input_: capo_wickr.types.get_users_count_request.GetUsersCountRequest = {
@@ -2039,7 +2043,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBlockedGuestUsers")
         )
         input_: capo_wickr.types.list_blocked_guest_users_request.ListBlockedGuestUsersRequest = {
@@ -2160,7 +2164,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBots")
         )
         input_: capo_wickr.types.list_bots_request.ListBotsRequest = {
@@ -2288,7 +2292,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevicesForUser")
         )
         input_: capo_wickr.types.list_devices_for_user_request.ListDevicesForUserRequest = {
@@ -2407,7 +2411,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGuestUsers")
         )
         input_: capo_wickr.types.list_guest_users_request.ListGuestUsersRequest = {
@@ -2524,7 +2528,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityGroups")
         )
         input_: capo_wickr.types.list_security_groups_request.ListSecurityGroupsRequest = {
@@ -2635,11 +2639,13 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.list_security_group_users_response
 
-            return capo_wickr.types.list_security_group_users_response.redact_sensitive(
-                output
+            return (
+                capo_wickr.types.list_security_group_users_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSecurityGroupUsers", redact_output=_redact_output),
         )
@@ -2732,7 +2738,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_wickr.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2821,16 +2827,16 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.list_users_request
 
-            return capo_wickr.types.list_users_request.redact_sensitive(input_)
+            return capo_wickr.types.list_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wickr.types.list_users_response.ListUsersResponse",
         ) -> dict[str, Any]:
             import capo_wickr.types.list_users_response
 
-            return capo_wickr.types.list_users_response.redact_sensitive(output)
+            return capo_wickr.types.list_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -2957,7 +2963,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutServerlessDataRetentionResources")
         )
         input_: capo_wickr.types.put_serverless_data_retention_resources_request.PutServerlessDataRetentionResourcesRequest = {
@@ -3048,7 +3054,7 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.register_oidc_config_request
 
-            return capo_wickr.types.register_oidc_config_request.redact_sensitive(
+            return capo_wickr.types.register_oidc_config_request._redact_sensitive(
                 input_
             )
 
@@ -3057,11 +3063,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.register_oidc_config_response
 
-            return capo_wickr.types.register_oidc_config_response.redact_sensitive(
+            return capo_wickr.types.register_oidc_config_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterOidcConfig",
@@ -3151,7 +3157,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterOidcConfigTest")
         )
         input_: capo_wickr.types.register_oidc_config_test_request.RegisterOidcConfigTestRequest = {
@@ -3240,7 +3246,7 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.register_opentdf_config_request
 
-            return capo_wickr.types.register_opentdf_config_request.redact_sensitive(
+            return capo_wickr.types.register_opentdf_config_request._redact_sensitive(
                 input_
             )
 
@@ -3249,11 +3255,11 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.register_opentdf_config_response
 
-            return capo_wickr.types.register_opentdf_config_response.redact_sensitive(
+            return capo_wickr.types.register_opentdf_config_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterOpentdfConfig",
@@ -3320,7 +3326,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterServerlessDataRetentionPortfolio"),
         )
@@ -3377,7 +3383,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartServerlessDataRetentionBotDevice")
         )
         input_: capo_wickr.types.start_serverless_data_retention_bot_device_request.StartServerlessDataRetentionBotDeviceRequest = {
@@ -3438,7 +3444,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDataRetentionBotDevice")
         )
         input_: capo_wickr.types.stop_data_retention_bot_device_request.StopDataRetentionBotDeviceRequest = {
@@ -3490,7 +3496,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_wickr.types.tag_resource_request.TagResourceRequest = {
@@ -3542,7 +3548,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_wickr.types.untag_resource_request.UntagResourceRequest = {
@@ -3617,9 +3623,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.update_bot_request
 
-            return capo_wickr.types.update_bot_request.redact_sensitive(input_)
+            return capo_wickr.types.update_bot_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBot", redact_input=_redact_input)
         )
         input_: capo_wickr.types.update_bot_request.UpdateBotRequest = {
@@ -3692,7 +3698,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataRetention")
         )
         input_: capo_wickr.types.update_data_retention_request.UpdateDataRetentionRequest = {
@@ -3759,7 +3765,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGuestUser")
         )
         input_: capo_wickr.types.update_guest_user_request.UpdateGuestUserRequest = {
@@ -3834,7 +3840,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetworkSettings")
         )
         input_: capo_wickr.types.update_network_settings_request.UpdateNetworkSettingsRequest = {
@@ -3902,7 +3908,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityGroup")
         )
         input_: capo_wickr.types.update_security_group_request.UpdateSecurityGroupRequest = {
@@ -3983,16 +3989,16 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.update_user_request
 
-            return capo_wickr.types.update_user_request.redact_sensitive(input_)
+            return capo_wickr.types.update_user_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wickr.types.update_user_response.UpdateUserResponse",
         ) -> dict[str, Any]:
             import capo_wickr.types.update_user_response
 
-            return capo_wickr.types.update_user_response.redact_sensitive(output)
+            return capo_wickr.types.update_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateUser", redact_input=_redact_input, redact_output=_redact_output
@@ -4077,9 +4083,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.create_network_request
 
-            return capo_wickr.types.create_network_request.redact_sensitive(input_)
+            return capo_wickr.types.create_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateNetwork", redact_input=_redact_input),
         )
@@ -4149,7 +4155,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetwork")
         )
         input_: capo_wickr.types.get_network_request.GetNetworkRequest = {
@@ -4224,9 +4230,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.update_network_request
 
-            return capo_wickr.types.update_network_request.redact_sensitive(input_)
+            return capo_wickr.types.update_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateNetwork", redact_input=_redact_input),
         )
@@ -4299,9 +4305,9 @@ class WickrClient:
         ) -> dict[str, Any]:
             import capo_wickr.types.delete_network_request
 
-            return capo_wickr.types.delete_network_request.redact_sensitive(input_)
+            return capo_wickr.types.delete_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteNetwork", redact_input=_redact_input),
         )
@@ -4371,7 +4377,7 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworks")
         )
         input_: capo_wickr.types.list_networks_request.ListNetworksRequest = {}

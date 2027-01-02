@@ -9,10 +9,10 @@ ProviderList: TypeAlias = list["capo_direct_connect.types.provider_name.Provider
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProviderList:
+def _deserialize_aws_json_1_1(data: list) -> ProviderList:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProviderList:
+def _deserialize_cbor(data: list) -> ProviderList:
     return [item for item in data if item is not None]

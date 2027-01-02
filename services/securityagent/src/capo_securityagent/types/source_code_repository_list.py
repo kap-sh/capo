@@ -11,16 +11,18 @@ SourceCodeRepositoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCodeRepositoryList) -> list:
+def _serialize_json(value: SourceCodeRepositoryList) -> list:
     import capo_securityagent.types.source_code_repository
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.source_code_repository.serialize_json(item))
+        out.append(
+            capo_securityagent.types.source_code_repository._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> SourceCodeRepositoryList:
+def _deserialize_json(data: list) -> SourceCodeRepositoryList:
     import capo_securityagent.types.source_code_repository
 
     out: SourceCodeRepositoryList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> SourceCodeRepositoryList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.source_code_repository.deserialize_json(item)
+            capo_securityagent.types.source_code_repository._deserialize_json(item)
         )
     return out

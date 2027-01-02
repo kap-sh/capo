@@ -10,9 +10,9 @@ ScoreDirection: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScoreDirection) -> str:
+def _serialize_cbor(value: ScoreDirection) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ScoreDirection:
+def _deserialize_cbor(data: str) -> ScoreDirection:
     return cast(ScoreDirection, data)

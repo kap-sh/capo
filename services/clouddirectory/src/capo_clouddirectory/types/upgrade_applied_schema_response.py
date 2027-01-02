@@ -16,7 +16,7 @@ class UpgradeAppliedSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpgradeAppliedSchemaResponse:
+def _deserialize_json(data: dict) -> UpgradeAppliedSchemaResponse:
     out: UpgradeAppliedSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradedSchemaArn") is not None:
         out["upgraded_schema_arn"] = data["UpgradedSchemaArn"]

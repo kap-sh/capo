@@ -18,7 +18,7 @@ class AwsEc2VpnConnectionRoutesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpnConnectionRoutesDetails) -> dict:
+def _serialize_json(value: AwsEc2VpnConnectionRoutesDetails) -> dict:
     out: dict = {}
     if "destination_cidr_block" in value:
         out["DestinationCidrBlock"] = value["destination_cidr_block"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsEc2VpnConnectionRoutesDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpnConnectionRoutesDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpnConnectionRoutesDetails:
     out: AwsEc2VpnConnectionRoutesDetails = {}  # type: ignore[typeddict-item]
     if data.get("DestinationCidrBlock") is not None:
         out["destination_cidr_block"] = data["DestinationCidrBlock"]

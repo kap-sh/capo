@@ -26,7 +26,7 @@ class ProductionVariantManagedInstanceScalingScaleInPolicy(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ProductionVariantManagedInstanceScalingScaleInPolicy,
 ) -> dict:
     out: dict = {}
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.managed_instance_scaling_scale_in_strategy
 
         out["Strategy"] = (
-            capo_sagemaker.types.managed_instance_scaling_scale_in_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.managed_instance_scaling_scale_in_strategy._serialize_aws_json_1_1(
                 value["strategy"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ProductionVariantManagedInstanceScalingScaleInPolicy:
     out: ProductionVariantManagedInstanceScalingScaleInPolicy = {}  # type: ignore[typeddict-item]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.managed_instance_scaling_scale_in_strategy
 
         out["strategy"] = (
-            capo_sagemaker.types.managed_instance_scaling_scale_in_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.managed_instance_scaling_scale_in_strategy._deserialize_aws_json_1_1(
                 data["Strategy"]
             )
         )

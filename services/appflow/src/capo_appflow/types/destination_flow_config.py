@@ -27,11 +27,11 @@ class DestinationFlowConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationFlowConfig) -> dict:
+def _serialize_json(value: DestinationFlowConfig) -> dict:
     out: dict = {}
     import capo_appflow.types.connector_type
 
-    out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
+    out["connectorType"] = capo_appflow.types.connector_type._serialize_json(
         value["connector_type"]
     )
     if "api_version" in value:
@@ -41,19 +41,19 @@ def serialize_json(value: DestinationFlowConfig) -> dict:
     import capo_appflow.types.destination_connector_properties
 
     out["destinationConnectorProperties"] = (
-        capo_appflow.types.destination_connector_properties.serialize_json(
+        capo_appflow.types.destination_connector_properties._serialize_json(
             value["destination_connector_properties"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationFlowConfig:
+def _deserialize_json(data: dict) -> DestinationFlowConfig:
     out: DestinationFlowConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectorType") is not None:
         import capo_appflow.types.connector_type
 
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
+        out["connector_type"] = capo_appflow.types.connector_type._deserialize_json(
             data["connectorType"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DestinationFlowConfig:
         import capo_appflow.types.destination_connector_properties
 
         out["destination_connector_properties"] = (
-            capo_appflow.types.destination_connector_properties.deserialize_json(
+            capo_appflow.types.destination_connector_properties._deserialize_json(
                 data["destinationConnectorProperties"]
             )
         )

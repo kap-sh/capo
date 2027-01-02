@@ -11,20 +11,20 @@ AwsEc2SecurityGroupIpPermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2SecurityGroupIpPermissionList) -> list:
+def _serialize_json(value: AwsEc2SecurityGroupIpPermissionList) -> list:
     import capo_securityhub.types.aws_ec2_security_group_ip_permission
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_security_group_ip_permission.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_permission._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2SecurityGroupIpPermissionList:
+def _deserialize_json(data: list) -> AwsEc2SecurityGroupIpPermissionList:
     import capo_securityhub.types.aws_ec2_security_group_ip_permission
 
     out: AwsEc2SecurityGroupIpPermissionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEc2SecurityGroupIpPermissionList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_security_group_ip_permission.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_permission._deserialize_json(
                 item
             )
         )

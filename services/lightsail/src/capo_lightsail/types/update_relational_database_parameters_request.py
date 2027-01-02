@@ -17,13 +17,13 @@ class UpdateRelationalDatabaseParametersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRelationalDatabaseParametersRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRelationalDatabaseParametersRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     import capo_lightsail.types.relational_database_parameter_list
 
     out["parameters"] = (
-        capo_lightsail.types.relational_database_parameter_list.serialize_aws_json_1_1(
+        capo_lightsail.types.relational_database_parameter_list._serialize_aws_json_1_1(
             value["parameters"]
         )
     )

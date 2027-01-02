@@ -21,32 +21,32 @@ class EncryptionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionInfo) -> dict:
+def _serialize_json(value: EncryptionInfo) -> dict:
     out: dict = {}
     if "encryption_at_rest" in value:
         import capo_kafka.types.encryption_at_rest
 
-        out["encryptionAtRest"] = capo_kafka.types.encryption_at_rest.serialize_json(
+        out["encryptionAtRest"] = capo_kafka.types.encryption_at_rest._serialize_json(
             value["encryption_at_rest"]
         )
     if "encryption_in_transit" in value:
         import capo_kafka.types.encryption_in_transit
 
         out["encryptionInTransit"] = (
-            capo_kafka.types.encryption_in_transit.serialize_json(
+            capo_kafka.types.encryption_in_transit._serialize_json(
                 value["encryption_in_transit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionInfo:
+def _deserialize_json(data: dict) -> EncryptionInfo:
     out: EncryptionInfo = {}  # type: ignore[typeddict-item]
     if data.get("encryptionAtRest") is not None:
         import capo_kafka.types.encryption_at_rest
 
         out["encryption_at_rest"] = (
-            capo_kafka.types.encryption_at_rest.deserialize_json(
+            capo_kafka.types.encryption_at_rest._deserialize_json(
                 data["encryptionAtRest"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> EncryptionInfo:
         import capo_kafka.types.encryption_in_transit
 
         out["encryption_in_transit"] = (
-            capo_kafka.types.encryption_in_transit.deserialize_json(
+            capo_kafka.types.encryption_in_transit._deserialize_json(
                 data["encryptionInTransit"]
             )
         )

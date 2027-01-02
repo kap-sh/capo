@@ -19,20 +19,20 @@ class ScopeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScopeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ScopeConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "domain" in value:
         out["domain"] = value["domain"]
     import capo_codebuild.types.webhook_scope_type
 
-    out["scope"] = capo_codebuild.types.webhook_scope_type.serialize_aws_json_1_1(
+    out["scope"] = capo_codebuild.types.webhook_scope_type._serialize_aws_json_1_1(
         value["scope"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
     out: ScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,8 +43,10 @@ def deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
     if data.get("scope") is not None:
         import capo_codebuild.types.webhook_scope_type
 
-        out["scope"] = capo_codebuild.types.webhook_scope_type.deserialize_aws_json_1_1(
-            data["scope"]
+        out["scope"] = (
+            capo_codebuild.types.webhook_scope_type._deserialize_aws_json_1_1(
+                data["scope"]
+            )
         )
     else:
         import typing
@@ -56,20 +58,20 @@ def deserialize_aws_json_1_1(data: dict) -> ScopeConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScopeConfiguration) -> dict:
+def _serialize_cbor(value: ScopeConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "domain" in value:
         out["domain"] = value["domain"]
     import capo_codebuild.types.webhook_scope_type
 
-    out["scope"] = capo_codebuild.types.webhook_scope_type.serialize_cbor(
+    out["scope"] = capo_codebuild.types.webhook_scope_type._serialize_cbor(
         value["scope"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ScopeConfiguration:
+def _deserialize_cbor(data: dict) -> ScopeConfiguration:
     out: ScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -80,7 +82,7 @@ def deserialize_cbor(data: dict) -> ScopeConfiguration:
     if data.get("scope") is not None:
         import capo_codebuild.types.webhook_scope_type
 
-        out["scope"] = capo_codebuild.types.webhook_scope_type.deserialize_cbor(
+        out["scope"] = capo_codebuild.types.webhook_scope_type._deserialize_cbor(
             data["scope"]
         )
     else:

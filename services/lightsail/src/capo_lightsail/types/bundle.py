@@ -48,7 +48,7 @@ class Bundle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Bundle:
+def _deserialize_aws_json_1_1(data: dict) -> Bundle:
     out: Bundle = {}  # type: ignore[typeddict-item]
     if data.get("price") is not None:
         out["price"] = float(data["price"])
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bundle:
         import capo_lightsail.types.instance_platform_list
 
         out["supported_platforms"] = (
-            capo_lightsail.types.instance_platform_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_platform_list._deserialize_aws_json_1_1(
                 data["supportedPlatforms"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bundle:
         import capo_lightsail.types.app_category_list
 
         out["supported_app_categories"] = (
-            capo_lightsail.types.app_category_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.app_category_list._deserialize_aws_json_1_1(
                 data["supportedAppCategories"]
             )
         )

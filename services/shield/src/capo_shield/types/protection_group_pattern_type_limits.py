@@ -16,13 +16,13 @@ class ProtectionGroupPatternTypeLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProtectionGroupPatternTypeLimits:
+def _deserialize_aws_json_1_1(data: dict) -> ProtectionGroupPatternTypeLimits:
     out: ProtectionGroupPatternTypeLimits = {}  # type: ignore[typeddict-item]
     if data.get("ArbitraryPatternLimits") is not None:
         import capo_shield.types.protection_group_arbitrary_pattern_limits
 
         out["arbitrary_pattern_limits"] = (
-            capo_shield.types.protection_group_arbitrary_pattern_limits.deserialize_aws_json_1_1(
+            capo_shield.types.protection_group_arbitrary_pattern_limits._deserialize_aws_json_1_1(
                 data["ArbitraryPatternLimits"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroupPatternTypeLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProtectionGroupPatternTypeLimits:
+def _deserialize_cbor(data: dict) -> ProtectionGroupPatternTypeLimits:
     out: ProtectionGroupPatternTypeLimits = {}  # type: ignore[typeddict-item]
     if data.get("ArbitraryPatternLimits") is not None:
         import capo_shield.types.protection_group_arbitrary_pattern_limits
 
         out["arbitrary_pattern_limits"] = (
-            capo_shield.types.protection_group_arbitrary_pattern_limits.deserialize_cbor(
+            capo_shield.types.protection_group_arbitrary_pattern_limits._deserialize_cbor(
                 data["ArbitraryPatternLimits"]
             )
         )

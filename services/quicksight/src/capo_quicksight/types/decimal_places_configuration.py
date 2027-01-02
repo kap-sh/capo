@@ -14,13 +14,13 @@ class DecimalPlacesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecimalPlacesConfiguration) -> dict:
+def _serialize_json(value: DecimalPlacesConfiguration) -> dict:
     out: dict = {}
     out["DecimalPlaces"] = value["decimal_places"]
     return out
 
 
-def deserialize_json(data: dict) -> DecimalPlacesConfiguration:
+def _deserialize_json(data: dict) -> DecimalPlacesConfiguration:
     out: DecimalPlacesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DecimalPlaces") is not None:
         out["decimal_places"] = data["DecimalPlaces"]

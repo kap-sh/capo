@@ -30,7 +30,7 @@ class ModelCardVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelCardVersionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ModelCardVersionSummary:
     out: ModelCardVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardName") is not None:
         out["model_card_name"] = data["ModelCardName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelCardVersionSummary:
         import capo_sagemaker.types.model_card_status
 
         out["model_card_status"] = (
-            capo_sagemaker.types.model_card_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_status._deserialize_aws_json_1_1(
                 data["ModelCardStatus"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> ModelCardVersionSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

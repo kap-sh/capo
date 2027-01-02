@@ -18,7 +18,7 @@ class QueryStringKeyValuePair(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: QueryStringKeyValuePair, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_query(el: Element) -> QueryStringKeyValuePair:
+def _deserialize_query(el: Element) -> QueryStringKeyValuePair:
     out: QueryStringKeyValuePair = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

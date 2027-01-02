@@ -30,7 +30,7 @@ class InquirySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InquirySummary:
+def _deserialize_json(data: dict) -> InquirySummary:
     out: InquirySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> InquirySummary:
     if data.get("status") is not None:
         import capo_artifact.types.inquiry_status
 
-        out["status"] = capo_artifact.types.inquiry_status.deserialize_json(
+        out["status"] = capo_artifact.types.inquiry_status._deserialize_json(
             data["status"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> InquirySummary:
         import capo_artifact.types.inquiry_status_message
 
         out["status_message"] = (
-            capo_artifact.types.inquiry_status_message.deserialize_json(
+            capo_artifact.types.inquiry_status_message._deserialize_json(
                 data["statusMessage"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> InquirySummary:
     if data.get("inputSource") is not None:
         import capo_artifact.types.input_source
 
-        out["input_source"] = capo_artifact.types.input_source.deserialize_json(
+        out["input_source"] = capo_artifact.types.input_source._deserialize_json(
             data["inputSource"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> InquirySummary:
     if data.get("createdAt") is not None:
         import capo_artifact.types.timestamp_attribute
 
-        out["created_at"] = capo_artifact.types.timestamp_attribute.deserialize_json(
+        out["created_at"] = capo_artifact.types.timestamp_attribute._deserialize_json(
             data["createdAt"]
         )
     else:

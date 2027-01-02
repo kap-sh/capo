@@ -20,19 +20,19 @@ class ContactFlowSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowSearchFilter) -> dict:
+def _serialize_json(value: ContactFlowSearchFilter) -> dict:
     out: dict = {}
     if "tag_filter" in value:
         import capo_connect.types.control_plane_tag_filter
 
-        out["TagFilter"] = capo_connect.types.control_plane_tag_filter.serialize_json(
+        out["TagFilter"] = capo_connect.types.control_plane_tag_filter._serialize_json(
             value["tag_filter"]
         )
     if "flow_attribute_filter" in value:
         import capo_connect.types.contact_flow_attribute_filter
 
         out["FlowAttributeFilter"] = (
-            capo_connect.types.contact_flow_attribute_filter.serialize_json(
+            capo_connect.types.contact_flow_attribute_filter._serialize_json(
                 value["flow_attribute_filter"]
             )
         )

@@ -25,7 +25,7 @@ class CancelPipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelPipelineExecutionRequest) -> dict:
+def _serialize_json(value: CancelPipelineExecutionRequest) -> dict:
     out: dict = {}
     if "reason" in value:
         out["reason"] = value["reason"]

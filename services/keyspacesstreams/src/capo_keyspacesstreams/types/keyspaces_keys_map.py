@@ -11,7 +11,7 @@ KeyspacesKeysMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeyspacesKeysMap:
+def _deserialize_aws_json_1_0(data: dict) -> KeyspacesKeysMap:
     out: KeyspacesKeysMap = {}
     for key, value in data.items():
         if value is None:
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesKeysMap:
         import capo_keyspacesstreams.types.keyspaces_cell_value
 
         out[key] = (
-            capo_keyspacesstreams.types.keyspaces_cell_value.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_cell_value._deserialize_aws_json_1_0(
                 value
             )
         )

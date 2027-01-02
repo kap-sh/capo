@@ -27,16 +27,16 @@ class CreateBrandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBrandRequest) -> dict:
+def _serialize_json(value: CreateBrandRequest) -> dict:
     out: dict = {}
     if "brand_definition" in value:
         import capo_quicksight.types.brand_definition
 
-        out["BrandDefinition"] = capo_quicksight.types.brand_definition.serialize_json(
+        out["BrandDefinition"] = capo_quicksight.types.brand_definition._serialize_json(
             value["brand_definition"]
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

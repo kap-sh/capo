@@ -32,25 +32,29 @@ class RealtimeContactAnalysisSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
+def _deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
     out: RealtimeContactAnalysisSegment = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:
         import capo_connect_contact_lens.types.transcript
 
-        out["transcript"] = capo_connect_contact_lens.types.transcript.deserialize_json(
-            data["Transcript"]
+        out["transcript"] = (
+            capo_connect_contact_lens.types.transcript._deserialize_json(
+                data["Transcript"]
+            )
         )
     if data.get("Categories") is not None:
         import capo_connect_contact_lens.types.categories
 
-        out["categories"] = capo_connect_contact_lens.types.categories.deserialize_json(
-            data["Categories"]
+        out["categories"] = (
+            capo_connect_contact_lens.types.categories._deserialize_json(
+                data["Categories"]
+            )
         )
     if data.get("PostContactSummary") is not None:
         import capo_connect_contact_lens.types.post_contact_summary
 
         out["post_contact_summary"] = (
-            capo_connect_contact_lens.types.post_contact_summary.deserialize_json(
+            capo_connect_contact_lens.types.post_contact_summary._deserialize_json(
                 data["PostContactSummary"]
             )
         )
@@ -58,7 +62,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect_contact_lens.types.extracted_information
 
         out["extracted_information"] = (
-            capo_connect_contact_lens.types.extracted_information.deserialize_json(
+            capo_connect_contact_lens.types.extracted_information._deserialize_json(
                 data["ExtractedInformation"]
             )
         )
@@ -66,7 +70,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect_contact_lens.types.automated_interaction_summary
 
         out["automated_interaction_summary"] = (
-            capo_connect_contact_lens.types.automated_interaction_summary.deserialize_json(
+            capo_connect_contact_lens.types.automated_interaction_summary._deserialize_json(
                 data["AutomatedInteractionSummary"]
             )
         )

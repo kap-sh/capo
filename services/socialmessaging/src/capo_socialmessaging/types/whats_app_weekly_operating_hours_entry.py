@@ -21,33 +21,33 @@ class WhatsAppWeeklyOperatingHoursEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppWeeklyOperatingHoursEntry) -> dict:
+def _serialize_json(value: WhatsAppWeeklyOperatingHoursEntry) -> dict:
     out: dict = {}
     import capo_socialmessaging.types.whats_app_day_of_week
 
-    out["dayOfWeek"] = capo_socialmessaging.types.whats_app_day_of_week.serialize_json(
+    out["dayOfWeek"] = capo_socialmessaging.types.whats_app_day_of_week._serialize_json(
         value["day_of_week"]
     )
     import capo_socialmessaging.types.whats_app_time_of_day
 
-    out["openTime"] = capo_socialmessaging.types.whats_app_time_of_day.serialize_json(
+    out["openTime"] = capo_socialmessaging.types.whats_app_time_of_day._serialize_json(
         value["open_time"]
     )
     import capo_socialmessaging.types.whats_app_time_of_day
 
-    out["closeTime"] = capo_socialmessaging.types.whats_app_time_of_day.serialize_json(
+    out["closeTime"] = capo_socialmessaging.types.whats_app_time_of_day._serialize_json(
         value["close_time"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppWeeklyOperatingHoursEntry:
+def _deserialize_json(data: dict) -> WhatsAppWeeklyOperatingHoursEntry:
     out: WhatsAppWeeklyOperatingHoursEntry = {}  # type: ignore[typeddict-item]
     if data.get("dayOfWeek") is not None:
         import capo_socialmessaging.types.whats_app_day_of_week
 
         out["day_of_week"] = (
-            capo_socialmessaging.types.whats_app_day_of_week.deserialize_json(
+            capo_socialmessaging.types.whats_app_day_of_week._deserialize_json(
                 data["dayOfWeek"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> WhatsAppWeeklyOperatingHoursEntry:
         import capo_socialmessaging.types.whats_app_time_of_day
 
         out["open_time"] = (
-            capo_socialmessaging.types.whats_app_time_of_day.deserialize_json(
+            capo_socialmessaging.types.whats_app_time_of_day._deserialize_json(
                 data["openTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> WhatsAppWeeklyOperatingHoursEntry:
         import capo_socialmessaging.types.whats_app_time_of_day
 
         out["close_time"] = (
-            capo_socialmessaging.types.whats_app_time_of_day.deserialize_json(
+            capo_socialmessaging.types.whats_app_time_of_day._deserialize_json(
                 data["closeTime"]
             )
         )

@@ -19,12 +19,12 @@ class BatchGetAccountStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAccountStatusResponse:
+def _deserialize_json(data: dict) -> BatchGetAccountStatusResponse:
     out: BatchGetAccountStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:
         import capo_inspector2.types.account_state_list
 
-        out["accounts"] = capo_inspector2.types.account_state_list.deserialize_json(
+        out["accounts"] = capo_inspector2.types.account_state_list._deserialize_json(
             data["accounts"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetAccountStatusResponse:
         import capo_inspector2.types.failed_account_list
 
         out["failed_accounts"] = (
-            capo_inspector2.types.failed_account_list.deserialize_json(
+            capo_inspector2.types.failed_account_list._deserialize_json(
                 data["failedAccounts"]
             )
         )

@@ -42,7 +42,7 @@ ItemValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemValue) -> dict:
+def _serialize_json(value: ItemValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ItemValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: ItemValue) -> dict:
         import capo_ssm_incidents.types.pager_duty_incident_detail
 
         return {
-            "pagerDutyIncidentDetail": capo_ssm_incidents.types.pager_duty_incident_detail.serialize_json(
+            "pagerDutyIncidentDetail": capo_ssm_incidents.types.pager_duty_incident_detail._serialize_json(
                 value["pagerDutyIncidentDetail"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: ItemValue) -> dict:
         raise SerializationError("ItemValue: no variant present")
 
 
-def deserialize_json(data: dict) -> ItemValue:
+def _deserialize_json(data: dict) -> ItemValue:
     if data.get("arn") is not None:
         return {"arn": data["arn"]}
     elif data.get("url") is not None:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ItemValue:
         import capo_ssm_incidents.types.pager_duty_incident_detail
 
         return {
-            "pagerDutyIncidentDetail": capo_ssm_incidents.types.pager_duty_incident_detail.deserialize_json(
+            "pagerDutyIncidentDetail": capo_ssm_incidents.types.pager_duty_incident_detail._deserialize_json(
                 data["pagerDutyIncidentDetail"]
             )
         }

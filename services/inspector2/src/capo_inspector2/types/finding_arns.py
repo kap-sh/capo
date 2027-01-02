@@ -9,5 +9,5 @@ FindingArns: TypeAlias = list["capo_inspector2.types.finding_arn.FindingArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingArns) -> list:
+def _serialize_json(value: FindingArns) -> list:
     return list(value)

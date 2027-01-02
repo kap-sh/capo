@@ -17,14 +17,14 @@ class CreateHsmConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateHsmConfigurationResult:
+def _deserialize_query(el: Element) -> CreateHsmConfigurationResult:
     out: CreateHsmConfigurationResult = {}  # type: ignore[typeddict-item]
     child_hsm_configuration = el.find("HsmConfiguration")
     if child_hsm_configuration is not None:
         import capo_redshift.types.hsm_configuration
 
         out["hsm_configuration"] = (
-            capo_redshift.types.hsm_configuration.deserialize_query(
+            capo_redshift.types.hsm_configuration._deserialize_query(
                 child_hsm_configuration
             )
         )

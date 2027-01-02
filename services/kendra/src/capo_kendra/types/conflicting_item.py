@@ -19,7 +19,7 @@ class ConflictingItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConflictingItem:
+def _deserialize_aws_json_1_1(data: dict) -> ConflictingItem:
     out: ConflictingItem = {}  # type: ignore[typeddict-item]
     if data.get("QueryText") is not None:
         out["query_text"] = data["QueryText"]

@@ -62,7 +62,7 @@ class VpcEndpointConnection(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
+def _deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
     out: VpcEndpointConnection = {}  # type: ignore[typeddict-item]
     child_service_id = el.find("serviceId")
     if child_service_id is not None:
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
     if child_vpc_endpoint_state is not None:
         import capo_ec2.types.state
 
-        out["vpc_endpoint_state"] = capo_ec2.types.state.deserialize_ec2_query(
+        out["vpc_endpoint_state"] = capo_ec2.types.state._deserialize_ec2_query(
             child_vpc_endpoint_state
         )
     child_creation_timestamp = el.find("creationTimestamp")
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_timestamp
             )
         )
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
     if child_dns_entries is not None:
         import capo_ec2.types.dns_entry_set
 
-        out["dns_entries"] = capo_ec2.types.dns_entry_set.deserialize_ec2_query(
+        out["dns_entries"] = capo_ec2.types.dns_entry_set._deserialize_ec2_query(
             child_dns_entries
         )
     child_network_load_balancer_arns = el.find("networkLoadBalancerArnSet")
@@ -101,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
         import capo_ec2.types.value_string_list
 
         out["network_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_network_load_balancer_arns
             )
         )
@@ -110,7 +110,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
         import capo_ec2.types.value_string_list
 
         out["gateway_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_gateway_load_balancer_arns
             )
         )
@@ -118,7 +118,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
     if child_ip_address_type is not None:
         import capo_ec2.types.ip_address_type
 
-        out["ip_address_type"] = capo_ec2.types.ip_address_type.deserialize_ec2_query(
+        out["ip_address_type"] = capo_ec2.types.ip_address_type._deserialize_ec2_query(
             child_ip_address_type
         )
     child_vpc_endpoint_connection_id = el.find("vpcEndpointConnectionId")
@@ -130,7 +130,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_endpoint_region = el.find("vpcEndpointRegion")
     if child_vpc_endpoint_region is not None:
         out["vpc_endpoint_region"] = str(child_vpc_endpoint_region.text or "")
@@ -139,7 +139,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointConnection:
         import capo_ec2.types.payer_responsibility_set
 
         out["payer_responsibilities"] = (
-            capo_ec2.types.payer_responsibility_set.deserialize_ec2_query(
+            capo_ec2.types.payer_responsibility_set._deserialize_ec2_query(
                 child_payer_responsibilities
             )
         )

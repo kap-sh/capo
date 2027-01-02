@@ -17,13 +17,13 @@ class StartClusterHealthCheckRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartClusterHealthCheckRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartClusterHealthCheckRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     import capo_sagemaker.types.deep_health_check_configurations
 
     out["DeepHealthCheckConfigurations"] = (
-        capo_sagemaker.types.deep_health_check_configurations.serialize_aws_json_1_1(
+        capo_sagemaker.types.deep_health_check_configurations._serialize_aws_json_1_1(
             value["deep_health_check_configurations"]
         )
     )

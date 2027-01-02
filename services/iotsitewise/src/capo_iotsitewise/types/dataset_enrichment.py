@@ -16,12 +16,14 @@ class DatasetEnrichment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetEnrichment:
+def _deserialize_json(data: dict) -> DatasetEnrichment:
     out: DatasetEnrichment = {}  # type: ignore[typeddict-item]
     if data.get("video") is not None:
         import capo_iotsitewise.types.dataset_enrichment_entry
 
-        out["video"] = capo_iotsitewise.types.dataset_enrichment_entry.deserialize_json(
-            data["video"]
+        out["video"] = (
+            capo_iotsitewise.types.dataset_enrichment_entry._deserialize_json(
+                data["video"]
+            )
         )
     return out

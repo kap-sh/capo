@@ -19,6 +19,6 @@ class DescribeOAuthClientApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOAuthClientApplicationRequest) -> dict:
+def _serialize_json(value: DescribeOAuthClientApplicationRequest) -> dict:
     out: dict = {}
     return out

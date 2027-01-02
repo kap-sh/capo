@@ -10,9 +10,9 @@ DataTransferApiType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTransferApiType) -> str:
+def _serialize_json(value: DataTransferApiType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataTransferApiType:
+def _deserialize_json(data: str) -> DataTransferApiType:
     return cast(DataTransferApiType, data)

@@ -10,5 +10,5 @@ PlaybackInterruptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PlaybackInterruptionReason:
+def _deserialize_json(data: str) -> PlaybackInterruptionReason:
     return cast(PlaybackInterruptionReason, data)

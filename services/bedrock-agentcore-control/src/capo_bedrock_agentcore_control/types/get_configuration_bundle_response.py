@@ -47,7 +47,7 @@ class GetConfigurationBundleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
+def _deserialize_json(data: dict) -> GetConfigurationBundleResponse:
     out: GetConfigurationBundleResponse = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
         import capo_bedrock_agentcore_control.types.component_configuration_map
 
         out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.component_configuration_map._deserialize_json(
                 data["components"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
         import capo_bedrock_agentcore_control.types.version_lineage_metadata
 
         out["lineage_metadata"] = (
-            capo_bedrock_agentcore_control.types.version_lineage_metadata.deserialize_json(
+            capo_bedrock_agentcore_control.types.version_lineage_metadata._deserialize_json(
                 data["lineageMetadata"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
     return out
 
 
-def redact_sensitive(value: GetConfigurationBundleResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetConfigurationBundleResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -122,7 +122,7 @@ def redact_sensitive(value: GetConfigurationBundleResponse) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.component_configuration_map
 
         out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.redact_sensitive(
+            capo_bedrock_agentcore_control.types.component_configuration_map._redact_sensitive(
                 value["components"]
             )
         )

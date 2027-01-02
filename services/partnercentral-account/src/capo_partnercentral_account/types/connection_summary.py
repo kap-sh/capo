@@ -31,7 +31,7 @@ class ConnectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
         import capo_partnercentral_account.types.connection_type_summary_map
 
         out["connection_types"] = (
-            capo_partnercentral_account.types.connection_type_summary_map.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_type_summary_map._deserialize_aws_json_1_0(
                 data["ConnectionTypes"]
             )
         )

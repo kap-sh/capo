@@ -20,7 +20,7 @@ class RerankResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RerankResult:
+def _deserialize_json(data: dict) -> RerankResult:
     out: RerankResult = {}  # type: ignore[typeddict-item]
     if data.get("index") is not None:
         out["index"] = data["index"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> RerankResult:
         import capo_bedrock_agent_runtime.types.rerank_document
 
         out["document"] = (
-            capo_bedrock_agent_runtime.types.rerank_document.deserialize_json(
+            capo_bedrock_agent_runtime.types.rerank_document._deserialize_json(
                 data["document"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RerankResult) -> dict[str, Any]:
+def _redact_sensitive(value: RerankResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         out["document"] = "*** Sensitive Data Redacted ***"

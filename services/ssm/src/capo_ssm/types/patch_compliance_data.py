@@ -32,7 +32,7 @@ class PatchComplianceData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PatchComplianceData:
+def _deserialize_aws_json_1_1(data: dict) -> PatchComplianceData:
     out: PatchComplianceData = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> PatchComplianceData:
         import capo_ssm.types.patch_compliance_data_state
 
         out["state"] = (
-            capo_ssm.types.patch_compliance_data_state.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_data_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> PatchComplianceData:
     if data.get("InstalledTime") is not None:
         import capo_ssm.types.date_time
 
-        out["installed_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["installed_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["InstalledTime"]
         )
     else:

@@ -21,32 +21,32 @@ class AlarmCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmCapabilities) -> dict:
+def _serialize_json(value: AlarmCapabilities) -> dict:
     out: dict = {}
     if "initialization_configuration" in value:
         import capo_iot_events.types.initialization_configuration
 
         out["initializationConfiguration"] = (
-            capo_iot_events.types.initialization_configuration.serialize_json(
+            capo_iot_events.types.initialization_configuration._serialize_json(
                 value["initialization_configuration"]
             )
         )
     if "acknowledge_flow" in value:
         import capo_iot_events.types.acknowledge_flow
 
-        out["acknowledgeFlow"] = capo_iot_events.types.acknowledge_flow.serialize_json(
+        out["acknowledgeFlow"] = capo_iot_events.types.acknowledge_flow._serialize_json(
             value["acknowledge_flow"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AlarmCapabilities:
+def _deserialize_json(data: dict) -> AlarmCapabilities:
     out: AlarmCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("initializationConfiguration") is not None:
         import capo_iot_events.types.initialization_configuration
 
         out["initialization_configuration"] = (
-            capo_iot_events.types.initialization_configuration.deserialize_json(
+            capo_iot_events.types.initialization_configuration._deserialize_json(
                 data["initializationConfiguration"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AlarmCapabilities:
         import capo_iot_events.types.acknowledge_flow
 
         out["acknowledge_flow"] = (
-            capo_iot_events.types.acknowledge_flow.deserialize_json(
+            capo_iot_events.types.acknowledge_flow._deserialize_json(
                 data["acknowledgeFlow"]
             )
         )

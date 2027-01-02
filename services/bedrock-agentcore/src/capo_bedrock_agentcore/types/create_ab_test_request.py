@@ -46,7 +46,7 @@ class CreateABTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateABTestRequest) -> dict:
+def _serialize_json(value: CreateABTestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -54,21 +54,21 @@ def serialize_json(value: CreateABTestRequest) -> dict:
     out["gatewayArn"] = value["gateway_arn"]
     import capo_bedrock_agentcore.types.variant_list
 
-    out["variants"] = capo_bedrock_agentcore.types.variant_list.serialize_json(
+    out["variants"] = capo_bedrock_agentcore.types.variant_list._serialize_json(
         value["variants"]
     )
     if "gateway_filter" in value:
         import capo_bedrock_agentcore.types.gateway_filter
 
         out["gatewayFilter"] = (
-            capo_bedrock_agentcore.types.gateway_filter.serialize_json(
+            capo_bedrock_agentcore.types.gateway_filter._serialize_json(
                 value["gateway_filter"]
             )
         )
     import capo_bedrock_agentcore.types.ab_test_evaluation_config
 
     out["evaluationConfig"] = (
-        capo_bedrock_agentcore.types.ab_test_evaluation_config.serialize_json(
+        capo_bedrock_agentcore.types.ab_test_evaluation_config._serialize_json(
             value["evaluation_config"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateABTestRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore.types.tags_map._serialize_json(
             value["tags"]
         )
     return out

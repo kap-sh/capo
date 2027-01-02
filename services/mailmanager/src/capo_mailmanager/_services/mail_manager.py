@@ -337,7 +337,7 @@ class MailManagerClient:
         self.rule_set_resource = RuleSetResource(self)
         self.traffic_policy_resource = TrafficPolicyResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MailManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -434,11 +434,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.create_address_list_import_job_response
 
-            return capo_mailmanager.types.create_address_list_import_job_response.redact_sensitive(
+            return capo_mailmanager.types.create_address_list_import_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAddressListImportJob", redact_output=_redact_output
@@ -513,11 +513,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.deregister_member_from_address_list_request
 
-            return capo_mailmanager.types.deregister_member_from_address_list_request.redact_sensitive(
+            return capo_mailmanager.types.deregister_member_from_address_list_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeregisterMemberFromAddressList", redact_input=_redact_input
@@ -585,11 +585,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_address_list_import_job_response
 
-            return capo_mailmanager.types.get_address_list_import_job_response.redact_sensitive(
+            return capo_mailmanager.types.get_address_list_import_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAddressListImportJob", redact_output=_redact_output),
         )
@@ -648,7 +648,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArchiveExport")
         )
         input_: capo_mailmanager.types.get_archive_export_request.GetArchiveExportRequest = {
@@ -713,11 +713,13 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_archive_message_response
 
-            return capo_mailmanager.types.get_archive_message_response.redact_sensitive(
-                output
+            return (
+                capo_mailmanager.types.get_archive_message_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetArchiveMessage", redact_output=_redact_output),
         )
@@ -776,7 +778,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArchiveMessageContent")
         )
         input_: capo_mailmanager.types.get_archive_message_content_request.GetArchiveMessageContentRequest = {
@@ -834,7 +836,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArchiveSearch")
         )
         input_: capo_mailmanager.types.get_archive_search_request.GetArchiveSearchRequest = {
@@ -898,11 +900,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_archive_search_results_response
 
-            return capo_mailmanager.types.get_archive_search_results_response.redact_sensitive(
+            return capo_mailmanager.types.get_archive_search_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetArchiveSearchResults", redact_output=_redact_output),
         )
@@ -969,7 +971,7 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_member_of_address_list_request
 
-            return capo_mailmanager.types.get_member_of_address_list_request.redact_sensitive(
+            return capo_mailmanager.types.get_member_of_address_list_request._redact_sensitive(
                 input_
             )
 
@@ -978,11 +980,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_member_of_address_list_response
 
-            return capo_mailmanager.types.get_member_of_address_list_response.redact_sensitive(
+            return capo_mailmanager.types.get_member_of_address_list_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMemberOfAddressList",
@@ -1058,11 +1060,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.list_address_list_import_jobs_response
 
-            return capo_mailmanager.types.list_address_list_import_jobs_response.redact_sensitive(
+            return capo_mailmanager.types.list_address_list_import_jobs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAddressListImportJobs", redact_output=_redact_output),
         )
@@ -1158,7 +1160,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArchiveExports")
         )
         input_: capo_mailmanager.types.list_archive_exports_request.ListArchiveExportsRequest = {
@@ -1253,7 +1255,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArchiveSearches")
         )
         input_: capo_mailmanager.types.list_archive_searches_request.ListArchiveSearchesRequest = {
@@ -1357,7 +1359,7 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.list_members_of_address_list_request
 
-            return capo_mailmanager.types.list_members_of_address_list_request.redact_sensitive(
+            return capo_mailmanager.types.list_members_of_address_list_request._redact_sensitive(
                 input_
             )
 
@@ -1366,11 +1368,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.list_members_of_address_list_response
 
-            return capo_mailmanager.types.list_members_of_address_list_response.redact_sensitive(
+            return capo_mailmanager.types.list_members_of_address_list_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListMembersOfAddressList",
@@ -1468,7 +1470,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mailmanager.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1536,11 +1538,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.register_member_to_address_list_request
 
-            return capo_mailmanager.types.register_member_to_address_list_request.redact_sensitive(
+            return capo_mailmanager.types.register_member_to_address_list_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterMemberToAddressList", redact_input=_redact_input),
         )
@@ -1603,7 +1605,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAddressListImportJob")
         )
         input_: capo_mailmanager.types.start_address_list_import_job_request.StartAddressListImportJobRequest = {
@@ -1679,7 +1681,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartArchiveExport")
         )
         input_: capo_mailmanager.types.start_archive_export_request.StartArchiveExportRequest = {
@@ -1759,7 +1761,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartArchiveSearch")
         )
         input_: capo_mailmanager.types.start_archive_search_request.StartArchiveSearchRequest = {
@@ -1824,7 +1826,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAddressListImportJob")
         )
         input_: capo_mailmanager.types.stop_address_list_import_job_request.StopAddressListImportJobRequest = {
@@ -1884,7 +1886,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopArchiveExport")
         )
         input_: capo_mailmanager.types.stop_archive_export_request.StopArchiveExportRequest = {
@@ -1944,7 +1946,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopArchiveSearch")
         )
         input_: capo_mailmanager.types.stop_archive_search_request.StopArchiveSearchRequest = {
@@ -2005,7 +2007,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mailmanager.types.tag_resource_request.TagResourceRequest = {
@@ -2066,7 +2068,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mailmanager.types.untag_resource_request.UntagResourceRequest = {
@@ -2132,7 +2134,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAddonInstance")
         )
         input_: capo_mailmanager.types.create_addon_instance_request.CreateAddonInstanceRequest = {
@@ -2194,7 +2196,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAddonInstance")
         )
         input_: capo_mailmanager.types.get_addon_instance_request.GetAddonInstanceRequest = {
@@ -2251,7 +2253,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAddonInstance")
         )
         input_: capo_mailmanager.types.delete_addon_instance_request.DeleteAddonInstanceRequest = {
@@ -2311,7 +2313,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAddonInstances")
         )
         input_: capo_mailmanager.types.list_addon_instances_request.ListAddonInstancesRequest = {}
@@ -2402,7 +2404,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAddonSubscription")
         )
         input_: capo_mailmanager.types.create_addon_subscription_request.CreateAddonSubscriptionRequest = {
@@ -2464,7 +2466,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAddonSubscription")
         )
         input_: capo_mailmanager.types.get_addon_subscription_request.GetAddonSubscriptionRequest = {
@@ -2521,7 +2523,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAddonSubscription")
         )
         input_: capo_mailmanager.types.delete_addon_subscription_request.DeleteAddonSubscriptionRequest = {
@@ -2581,7 +2583,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAddonSubscriptions")
         )
         input_: capo_mailmanager.types.list_addon_subscriptions_request.ListAddonSubscriptionsRequest = {}
@@ -2675,7 +2677,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAddressList")
         )
         input_: capo_mailmanager.types.create_address_list_request.CreateAddressListRequest = {
@@ -2739,7 +2741,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAddressList")
         )
         input_: capo_mailmanager.types.get_address_list_request.GetAddressListRequest = {
@@ -2800,7 +2802,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAddressList")
         )
         input_: capo_mailmanager.types.delete_address_list_request.DeleteAddressListRequest = {
@@ -2862,7 +2864,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAddressLists")
         )
         input_: capo_mailmanager.types.list_address_lists_request.ListAddressListsRequest = {}
@@ -2960,7 +2962,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateArchive")
         )
         input_: capo_mailmanager.types.create_archive_request.CreateArchiveRequest = {
@@ -3028,7 +3030,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArchive")
         )
         input_: capo_mailmanager.types.get_archive_request.GetArchiveRequest = {
@@ -3097,7 +3099,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateArchive")
         )
         input_: capo_mailmanager.types.update_archive_request.UpdateArchiveRequest = {
@@ -3160,7 +3162,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArchive")
         )
         input_: capo_mailmanager.types.delete_archive_request.DeleteArchiveRequest = {
@@ -3222,7 +3224,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArchives")
         )
         input_: capo_mailmanager.types.list_archives_request.ListArchivesRequest = {}
@@ -3344,11 +3346,13 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.create_ingress_point_request
 
-            return capo_mailmanager.types.create_ingress_point_request.redact_sensitive(
-                input_
+            return (
+                capo_mailmanager.types.create_ingress_point_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIngressPoint", redact_input=_redact_input),
         )
@@ -3437,11 +3441,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_ingress_point_response
 
-            return capo_mailmanager.types.get_ingress_point_response.redact_sensitive(
+            return capo_mailmanager.types.get_ingress_point_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIngressPoint", redact_output=_redact_output),
         )
@@ -3541,11 +3545,13 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.update_ingress_point_request
 
-            return capo_mailmanager.types.update_ingress_point_request.redact_sensitive(
-                input_
+            return (
+                capo_mailmanager.types.update_ingress_point_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIngressPoint", redact_input=_redact_input),
         )
@@ -3621,7 +3627,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngressPoint")
         )
         input_: capo_mailmanager.types.delete_ingress_point_request.DeleteIngressPointRequest = {
@@ -3694,7 +3700,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngressPoints")
         )
         input_: capo_mailmanager.types.list_ingress_points_request.ListIngressPointsRequest = {}
@@ -3790,7 +3796,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRelay")
         )
         input_: capo_mailmanager.types.create_relay_request.CreateRelayRequest = {
@@ -3855,7 +3861,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelay")
         )
         input_: capo_mailmanager.types.get_relay_request.GetRelayRequest = {
@@ -3927,7 +3933,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRelay")
         )
         input_: capo_mailmanager.types.update_relay_request.UpdateRelayRequest = {
@@ -3993,7 +3999,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRelay")
         )
         input_: capo_mailmanager.types.delete_relay_request.DeleteRelayRequest = {
@@ -4053,7 +4059,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRelays")
         )
         input_: capo_mailmanager.types.list_relays_request.ListRelaysRequest = {}
@@ -4150,11 +4156,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.create_rule_set_request
 
-            return capo_mailmanager.types.create_rule_set_request.redact_sensitive(
+            return capo_mailmanager.types.create_rule_set_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRuleSet", redact_input=_redact_input),
         )
@@ -4223,9 +4229,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.get_rule_set_response
 
-            return capo_mailmanager.types.get_rule_set_response.redact_sensitive(output)
+            return capo_mailmanager.types.get_rule_set_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRuleSet", redact_output=_redact_output),
         )
@@ -4295,11 +4303,11 @@ class MailManagerClient:
         ) -> dict[str, Any]:
             import capo_mailmanager.types.update_rule_set_request
 
-            return capo_mailmanager.types.update_rule_set_request.redact_sensitive(
+            return capo_mailmanager.types.update_rule_set_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRuleSet", redact_input=_redact_input),
         )
@@ -4361,7 +4369,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleSet")
         )
         input_: capo_mailmanager.types.delete_rule_set_request.DeleteRuleSetRequest = {
@@ -4423,7 +4431,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleSets")
         )
         input_: capo_mailmanager.types.list_rule_sets_request.ListRuleSetsRequest = {}
@@ -4530,7 +4538,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrafficPolicy")
         )
         input_: capo_mailmanager.types.create_traffic_policy_request.CreateTrafficPolicyRequest = {
@@ -4601,7 +4609,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrafficPolicy")
         )
         input_: capo_mailmanager.types.get_traffic_policy_request.GetTrafficPolicyRequest = {
@@ -4686,7 +4694,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrafficPolicy")
         )
         input_: capo_mailmanager.types.update_traffic_policy_request.UpdateTrafficPolicyRequest = {
@@ -4757,7 +4765,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrafficPolicy")
         )
         input_: capo_mailmanager.types.delete_traffic_policy_request.DeleteTrafficPolicyRequest = {
@@ -4828,7 +4836,7 @@ class MailManagerClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrafficPolicies")
         )
         input_: capo_mailmanager.types.list_traffic_policies_request.ListTrafficPoliciesRequest = {}

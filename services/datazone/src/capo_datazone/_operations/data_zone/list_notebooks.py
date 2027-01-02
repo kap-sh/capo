@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_datazone.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_datazone.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_datazone.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_datazone.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_datazone.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_datazone.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_datazone.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_datazone.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_datazone.errors.validation_exception.ValidationException.from_json(
+            raise capo_datazone.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_datazone.types.list_notebooks_output.ListNotebooksOutput:
     out: capo_datazone.types.list_notebooks_output.ListNotebooksOutput = (
-        capo_datazone.types.list_notebooks_output.deserialize_json(
+        capo_datazone.types.list_notebooks_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datazone.types.list_notebooks_output.ListNotebooksOutput:
     out: capo_datazone.types.list_notebooks_output.ListNotebooksOutput = (
-        capo_datazone.types.list_notebooks_output.deserialize_json(
+        capo_datazone.types.list_notebooks_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -137,23 +137,23 @@ def build_request(
         params.append(
             (
                 "sortOrder",
-                capo_datazone.types.sort_order.serialize_json(input_["sort_order"]),
+                capo_datazone.types.sort_order._serialize_json(input_["sort_order"]),
             )
         )
     if "sort_by" in input_:
         params.append(
-            ("sortBy", capo_datazone.types.sort_key.serialize_json(input_["sort_by"]))
+            ("sortBy", capo_datazone.types.sort_key._serialize_json(input_["sort_by"]))
         )
     if "status" in input_:
         params.append(
             (
                 "status",
-                capo_datazone.types.notebook_status.serialize_json(input_["status"]),
+                capo_datazone.types.notebook_status._serialize_json(input_["status"]),
             )
         )
     if "type" in input_:
         params.append(
-            ("type", capo_datazone.types.notebook_type.serialize_json(input_["type"]))
+            ("type", capo_datazone.types.notebook_type._serialize_json(input_["type"]))
         )
     if "next_token" in input_:
         params.append(("nextToken", input_["next_token"]))

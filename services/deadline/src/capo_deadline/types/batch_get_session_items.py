@@ -11,12 +11,12 @@ BatchGetSessionItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetSessionItems:
+def _deserialize_json(data: list) -> BatchGetSessionItems:
     import capo_deadline.types.batch_get_session_item
 
     out: BatchGetSessionItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.batch_get_session_item.deserialize_json(item))
+        out.append(capo_deadline.types.batch_get_session_item._deserialize_json(item))
     return out

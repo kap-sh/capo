@@ -32,7 +32,7 @@ class KnowledgeBaseRetrieveAndGenerateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRetrieveAndGenerateConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseRetrieveAndGenerateConfiguration) -> dict:
     out: dict = {}
     out["knowledgeBaseId"] = value["knowledge_base_id"]
     out["modelArn"] = value["model_arn"]
@@ -40,7 +40,7 @@ def serialize_json(value: KnowledgeBaseRetrieveAndGenerateConfiguration) -> dict
         import capo_bedrock.types.knowledge_base_retrieval_configuration
 
         out["retrievalConfiguration"] = (
-            capo_bedrock.types.knowledge_base_retrieval_configuration.serialize_json(
+            capo_bedrock.types.knowledge_base_retrieval_configuration._serialize_json(
                 value["retrieval_configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: KnowledgeBaseRetrieveAndGenerateConfiguration) -> dict
         import capo_bedrock.types.generation_configuration
 
         out["generationConfiguration"] = (
-            capo_bedrock.types.generation_configuration.serialize_json(
+            capo_bedrock.types.generation_configuration._serialize_json(
                 value["generation_configuration"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: KnowledgeBaseRetrieveAndGenerateConfiguration) -> dict
         import capo_bedrock.types.orchestration_configuration
 
         out["orchestrationConfiguration"] = (
-            capo_bedrock.types.orchestration_configuration.serialize_json(
+            capo_bedrock.types.orchestration_configuration._serialize_json(
                 value["orchestration_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseRetrieveAndGenerateConfiguration:
+def _deserialize_json(data: dict) -> KnowledgeBaseRetrieveAndGenerateConfiguration:
     out: KnowledgeBaseRetrieveAndGenerateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrieveAndGenerateConfiguratio
         import capo_bedrock.types.knowledge_base_retrieval_configuration
 
         out["retrieval_configuration"] = (
-            capo_bedrock.types.knowledge_base_retrieval_configuration.deserialize_json(
+            capo_bedrock.types.knowledge_base_retrieval_configuration._deserialize_json(
                 data["retrievalConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrieveAndGenerateConfiguratio
         import capo_bedrock.types.generation_configuration
 
         out["generation_configuration"] = (
-            capo_bedrock.types.generation_configuration.deserialize_json(
+            capo_bedrock.types.generation_configuration._deserialize_json(
                 data["generationConfiguration"]
             )
         )
@@ -93,14 +93,14 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrieveAndGenerateConfiguratio
         import capo_bedrock.types.orchestration_configuration
 
         out["orchestration_configuration"] = (
-            capo_bedrock.types.orchestration_configuration.deserialize_json(
+            capo_bedrock.types.orchestration_configuration._deserialize_json(
                 data["orchestrationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: KnowledgeBaseRetrieveAndGenerateConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -108,7 +108,7 @@ def redact_sensitive(
         import capo_bedrock.types.knowledge_base_retrieval_configuration
 
         out["retrieval_configuration"] = (
-            capo_bedrock.types.knowledge_base_retrieval_configuration.redact_sensitive(
+            capo_bedrock.types.knowledge_base_retrieval_configuration._redact_sensitive(
                 value["retrieval_configuration"]
             )
         )
@@ -116,7 +116,7 @@ def redact_sensitive(
         import capo_bedrock.types.generation_configuration
 
         out["generation_configuration"] = (
-            capo_bedrock.types.generation_configuration.redact_sensitive(
+            capo_bedrock.types.generation_configuration._redact_sensitive(
                 value["generation_configuration"]
             )
         )

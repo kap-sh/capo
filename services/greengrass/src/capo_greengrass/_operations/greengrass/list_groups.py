@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.list_groups_response.ListGroupsResponse:
     out: capo_greengrass.types.list_groups_response.ListGroupsResponse = (
-        capo_greengrass.types.list_groups_response.deserialize_json(
+        capo_greengrass.types.list_groups_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.list_groups_response.ListGroupsResponse:
     out: capo_greengrass.types.list_groups_response.ListGroupsResponse = (
-        capo_greengrass.types.list_groups_response.deserialize_json(
+        capo_greengrass.types.list_groups_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

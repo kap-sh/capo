@@ -9,5 +9,5 @@ PostalCodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PostalCodeType:
+def _deserialize_json(data: str) -> PostalCodeType:
     return cast(PostalCodeType, data)

@@ -10,5 +10,5 @@ ImageFormat: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ImageFormat:
+def _deserialize_cbor(data: str) -> ImageFormat:
     return cast(ImageFormat, data)

@@ -56,7 +56,7 @@ class CreateSlotTypeVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
+def _deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
     out: CreateSlotTypeVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
         import capo_lex_model_building_service.types.enumeration_values
 
         out["enumeration_values"] = (
-            capo_lex_model_building_service.types.enumeration_values.deserialize_json(
+            capo_lex_model_building_service.types.enumeration_values._deserialize_json(
                 data["enumerationValues"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["last_updated_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
         import capo_lex_model_building_service.types.slot_value_selection_strategy
 
         out["value_selection_strategy"] = (
-            capo_lex_model_building_service.types.slot_value_selection_strategy.deserialize_json(
+            capo_lex_model_building_service.types.slot_value_selection_strategy._deserialize_json(
                 data["valueSelectionStrategy"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
         import capo_lex_model_building_service.types.slot_type_configurations
 
         out["slot_type_configurations"] = (
-            capo_lex_model_building_service.types.slot_type_configurations.deserialize_json(
+            capo_lex_model_building_service.types.slot_type_configurations._deserialize_json(
                 data["slotTypeConfigurations"]
             )
         )

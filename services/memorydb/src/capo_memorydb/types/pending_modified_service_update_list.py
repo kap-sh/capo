@@ -11,7 +11,7 @@ PendingModifiedServiceUpdateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PendingModifiedServiceUpdateList:
+def _deserialize_aws_json_1_1(data: list) -> PendingModifiedServiceUpdateList:
     import capo_memorydb.types.pending_modified_service_update
 
     out: PendingModifiedServiceUpdateList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PendingModifiedServiceUpdateList:
         if item is None:
             continue
         out.append(
-            capo_memorydb.types.pending_modified_service_update.deserialize_aws_json_1_1(
+            capo_memorydb.types.pending_modified_service_update._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> PendingModifiedServiceUpdateList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PendingModifiedServiceUpdateList:
+def _deserialize_cbor(data: list) -> PendingModifiedServiceUpdateList:
     import capo_memorydb.types.pending_modified_service_update
 
     out: PendingModifiedServiceUpdateList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> PendingModifiedServiceUpdateList:
         if item is None:
             continue
         out.append(
-            capo_memorydb.types.pending_modified_service_update.deserialize_cbor(item)
+            capo_memorydb.types.pending_modified_service_update._deserialize_cbor(item)
         )
     return out

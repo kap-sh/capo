@@ -53,7 +53,7 @@ class GetSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
     out: GetSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
         import capo_opensearchmemory.types.space_status
 
         out["status"] = (
-            capo_opensearchmemory.types.space_status.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.space_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
         import capo_opensearchmemory.types.timestamp
 
         out["created_at"] = (
-            capo_opensearchmemory.types.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
         import capo_opensearchmemory.types.memory_strategy_list
 
         out["memory_strategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_strategy_list._deserialize_aws_json_1_0(
                 data["memoryStrategies"]
             )
         )
@@ -113,20 +113,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
         import capo_opensearchmemory.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_opensearchmemory.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["encryptionConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetSpaceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSpaceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.memory_strategy_list
 
         out["memory_strategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.redact_sensitive(
+            capo_opensearchmemory.types.memory_strategy_list._redact_sensitive(
                 value["memory_strategies"]
             )
         )

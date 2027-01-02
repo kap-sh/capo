@@ -32,7 +32,7 @@ class BatchUpdateTaskError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateTaskError:
+def _deserialize_json(data: dict) -> BatchUpdateTaskError:
     out: BatchUpdateTaskError = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -57,8 +57,10 @@ def deserialize_json(data: dict) -> BatchUpdateTaskError:
     if data.get("code") is not None:
         import capo_deadline.types.batch_update_task_error_code
 
-        out["code"] = capo_deadline.types.batch_update_task_error_code.deserialize_json(
-            data["code"]
+        out["code"] = (
+            capo_deadline.types.batch_update_task_error_code._deserialize_json(
+                data["code"]
+            )
         )
     else:
         import typing

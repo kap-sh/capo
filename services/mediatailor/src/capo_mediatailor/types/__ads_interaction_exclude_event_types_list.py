@@ -11,20 +11,20 @@ __adsInteractionExcludeEventTypesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __adsInteractionExcludeEventTypesList) -> list:
+def _serialize_json(value: __adsInteractionExcludeEventTypesList) -> list:
     import capo_mediatailor.types.ads_interaction_exclude_event_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediatailor.types.ads_interaction_exclude_event_type.serialize_json(
+            capo_mediatailor.types.ads_interaction_exclude_event_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __adsInteractionExcludeEventTypesList:
+def _deserialize_json(data: list) -> __adsInteractionExcludeEventTypesList:
     import capo_mediatailor.types.ads_interaction_exclude_event_type
 
     out: __adsInteractionExcludeEventTypesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __adsInteractionExcludeEventTypesList:
         if item is None:
             continue
         out.append(
-            capo_mediatailor.types.ads_interaction_exclude_event_type.deserialize_json(
+            capo_mediatailor.types.ads_interaction_exclude_event_type._deserialize_json(
                 item
             )
         )

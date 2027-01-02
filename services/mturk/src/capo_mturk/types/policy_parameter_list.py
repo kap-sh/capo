@@ -11,21 +11,21 @@ PolicyParameterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyParameterList) -> list:
+def _serialize_aws_json_1_1(value: PolicyParameterList) -> list:
     import capo_mturk.types.policy_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_mturk.types.policy_parameter.serialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.policy_parameter._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PolicyParameterList:
+def _deserialize_aws_json_1_1(data: list) -> PolicyParameterList:
     import capo_mturk.types.policy_parameter
 
     out: PolicyParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mturk.types.policy_parameter.deserialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.policy_parameter._deserialize_aws_json_1_1(item))
     return out

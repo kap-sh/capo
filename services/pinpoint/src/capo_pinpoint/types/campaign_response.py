@@ -81,13 +81,13 @@ class CampaignResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CampaignResponse:
+def _deserialize_json(data: dict) -> CampaignResponse:
     out: CampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdditionalTreatments") is not None:
         import capo_pinpoint.types.list_of_treatment_resource
 
         out["additional_treatments"] = (
-            capo_pinpoint.types.list_of_treatment_resource.deserialize_json(
+            capo_pinpoint.types.list_of_treatment_resource._deserialize_json(
                 data["AdditionalTreatments"]
             )
         )
@@ -101,14 +101,14 @@ def deserialize_json(data: dict) -> CampaignResponse:
         import capo_pinpoint.types.custom_delivery_configuration
 
         out["custom_delivery_configuration"] = (
-            capo_pinpoint.types.custom_delivery_configuration.deserialize_json(
+            capo_pinpoint.types.custom_delivery_configuration._deserialize_json(
                 data["CustomDeliveryConfiguration"]
             )
         )
     if data.get("DefaultState") is not None:
         import capo_pinpoint.types.campaign_state
 
-        out["default_state"] = capo_pinpoint.types.campaign_state.deserialize_json(
+        out["default_state"] = capo_pinpoint.types.campaign_state._deserialize_json(
             data["DefaultState"]
         )
     if data.get("Description") is not None:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> CampaignResponse:
     if data.get("Hook") is not None:
         import capo_pinpoint.types.campaign_hook
 
-        out["hook"] = capo_pinpoint.types.campaign_hook.deserialize_json(data["Hook"])
+        out["hook"] = capo_pinpoint.types.campaign_hook._deserialize_json(data["Hook"])
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("IsPaused") is not None:
@@ -128,14 +128,14 @@ def deserialize_json(data: dict) -> CampaignResponse:
     if data.get("Limits") is not None:
         import capo_pinpoint.types.campaign_limits
 
-        out["limits"] = capo_pinpoint.types.campaign_limits.deserialize_json(
+        out["limits"] = capo_pinpoint.types.campaign_limits._deserialize_json(
             data["Limits"]
         )
     if data.get("MessageConfiguration") is not None:
         import capo_pinpoint.types.message_configuration
 
         out["message_configuration"] = (
-            capo_pinpoint.types.message_configuration.deserialize_json(
+            capo_pinpoint.types.message_configuration._deserialize_json(
                 data["MessageConfiguration"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> CampaignResponse:
     if data.get("Schedule") is not None:
         import capo_pinpoint.types.schedule
 
-        out["schedule"] = capo_pinpoint.types.schedule.deserialize_json(
+        out["schedule"] = capo_pinpoint.types.schedule._deserialize_json(
             data["Schedule"]
         )
     if data.get("SegmentId") is not None:
@@ -154,18 +154,18 @@ def deserialize_json(data: dict) -> CampaignResponse:
     if data.get("State") is not None:
         import capo_pinpoint.types.campaign_state
 
-        out["state"] = capo_pinpoint.types.campaign_state.deserialize_json(
+        out["state"] = capo_pinpoint.types.campaign_state._deserialize_json(
             data["State"]
         )
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     if data.get("TemplateConfiguration") is not None:
         import capo_pinpoint.types.template_configuration
 
         out["template_configuration"] = (
-            capo_pinpoint.types.template_configuration.deserialize_json(
+            capo_pinpoint.types.template_configuration._deserialize_json(
                 data["TemplateConfiguration"]
             )
         )

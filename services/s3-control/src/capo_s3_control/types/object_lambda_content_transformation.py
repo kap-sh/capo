@@ -22,7 +22,7 @@ ObjectLambdaContentTransformation: TypeAlias = (
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ObjectLambdaContentTransformation, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -33,7 +33,7 @@ def serialize_xml(
     elif "AwsLambda" in value:
         import capo_s3_control.types.aws_lambda_transformation
 
-        capo_s3_control.types.aws_lambda_transformation.serialize_xml(
+        capo_s3_control.types.aws_lambda_transformation._serialize_xml(
             value["AwsLambda"], el, "AwsLambda"
         )
     else:
@@ -42,13 +42,13 @@ def serialize_xml(
         )
 
 
-def deserialize_xml(el: Element) -> ObjectLambdaContentTransformation:
+def _deserialize_xml(el: Element) -> ObjectLambdaContentTransformation:
     for child in el:
         if child.tag == "AwsLambda":
             import capo_s3_control.types.aws_lambda_transformation
 
             return {
-                "AwsLambda": capo_s3_control.types.aws_lambda_transformation.deserialize_xml(
+                "AwsLambda": capo_s3_control.types.aws_lambda_transformation._deserialize_xml(
                     child
                 )
             }

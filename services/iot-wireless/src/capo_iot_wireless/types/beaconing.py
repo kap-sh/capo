@@ -21,7 +21,7 @@ class Beaconing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Beaconing) -> dict:
+def _serialize_json(value: Beaconing) -> dict:
     out: dict = {}
     if "data_rate" in value:
         out["DataRate"] = value["data_rate"]
@@ -29,14 +29,14 @@ def serialize_json(value: Beaconing) -> dict:
         import capo_iot_wireless.types.beaconing_frequencies
 
         out["Frequencies"] = (
-            capo_iot_wireless.types.beaconing_frequencies.serialize_json(
+            capo_iot_wireless.types.beaconing_frequencies._serialize_json(
                 value["frequencies"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Beaconing:
+def _deserialize_json(data: dict) -> Beaconing:
     out: Beaconing = {}  # type: ignore[typeddict-item]
     if data.get("DataRate") is not None:
         out["data_rate"] = data["DataRate"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> Beaconing:
         import capo_iot_wireless.types.beaconing_frequencies
 
         out["frequencies"] = (
-            capo_iot_wireless.types.beaconing_frequencies.deserialize_json(
+            capo_iot_wireless.types.beaconing_frequencies._deserialize_json(
                 data["Frequencies"]
             )
         )

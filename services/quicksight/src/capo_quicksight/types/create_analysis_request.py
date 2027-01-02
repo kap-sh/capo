@@ -54,20 +54,20 @@ class CreateAnalysisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalysisRequest) -> dict:
+def _serialize_json(value: CreateAnalysisRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["Parameters"] = capo_quicksight.types.parameters.serialize_json(
+        out["Parameters"] = capo_quicksight.types.parameters._serialize_json(
             value["parameters"]
         )
     if "permissions" in value:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateAnalysisRequest) -> dict:
         import capo_quicksight.types.analysis_source_entity
 
         out["SourceEntity"] = (
-            capo_quicksight.types.analysis_source_entity.serialize_json(
+            capo_quicksight.types.analysis_source_entity._serialize_json(
                 value["source_entity"]
             )
         )
@@ -84,42 +84,42 @@ def serialize_json(value: CreateAnalysisRequest) -> dict:
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     if "definition" in value:
         import capo_quicksight.types.analysis_definition
 
-        out["Definition"] = capo_quicksight.types.analysis_definition.serialize_json(
+        out["Definition"] = capo_quicksight.types.analysis_definition._serialize_json(
             value["definition"]
         )
     if "validation_strategy" in value:
         import capo_quicksight.types.validation_strategy
 
         out["ValidationStrategy"] = (
-            capo_quicksight.types.validation_strategy.serialize_json(
+            capo_quicksight.types.validation_strategy._serialize_json(
                 value["validation_strategy"]
             )
         )
     if "folder_arns" in value:
         import capo_quicksight.types.folder_arn_list
 
-        out["FolderArns"] = capo_quicksight.types.folder_arn_list.serialize_json(
+        out["FolderArns"] = capo_quicksight.types.folder_arn_list._serialize_json(
             value["folder_arns"]
         )
     return out
 
 
-def redact_sensitive(value: CreateAnalysisRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAnalysisRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_quicksight.types.parameters
 
-        out["parameters"] = capo_quicksight.types.parameters.redact_sensitive(
+        out["parameters"] = capo_quicksight.types.parameters._redact_sensitive(
             value["parameters"]
         )
     if "definition" in value:
         import capo_quicksight.types.analysis_definition
 
-        out["definition"] = capo_quicksight.types.analysis_definition.redact_sensitive(
+        out["definition"] = capo_quicksight.types.analysis_definition._redact_sensitive(
             value["definition"]
         )
     return out

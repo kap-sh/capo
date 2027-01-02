@@ -30,14 +30,14 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDatasetRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     out["DatasetName"] = value["dataset_name"]
     if "dataset_schema" in value:
         import capo_lookoutequipment.types.dataset_schema
 
         out["DatasetSchema"] = (
-            capo_lookoutequipment.types.dataset_schema.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.dataset_schema._serialize_aws_json_1_0(
                 value["dataset_schema"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: CreateDatasetRequest) -> dict:
     if "tags" in value:
         import capo_lookoutequipment.types.tag_list
 
-        out["Tags"] = capo_lookoutequipment.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_lookoutequipment.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

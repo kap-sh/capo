@@ -11,21 +11,21 @@ BooleanConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanConditionList) -> list:
+def _serialize_json(value: BooleanConditionList) -> list:
     import capo_connectcases.types.boolean_condition
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.boolean_condition.serialize_json(item))
+        out.append(capo_connectcases.types.boolean_condition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> BooleanConditionList:
+def _deserialize_json(data: list) -> BooleanConditionList:
     import capo_connectcases.types.boolean_condition
 
     out: BooleanConditionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.boolean_condition.deserialize_json(item))
+        out.append(capo_connectcases.types.boolean_condition._deserialize_json(item))
     return out

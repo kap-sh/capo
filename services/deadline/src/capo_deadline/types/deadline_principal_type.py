@@ -9,9 +9,9 @@ DeadlinePrincipalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeadlinePrincipalType) -> str:
+def _serialize_json(value: DeadlinePrincipalType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeadlinePrincipalType:
+def _deserialize_json(data: str) -> DeadlinePrincipalType:
     return cast(DeadlinePrincipalType, data)

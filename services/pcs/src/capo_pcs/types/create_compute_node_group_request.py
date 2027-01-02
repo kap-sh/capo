@@ -80,7 +80,7 @@ class CreateComputeNodeGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
     out: dict = {}
     if "ami_id" in value:
         out["amiId"] = value["ami_id"]
@@ -88,7 +88,7 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.security_group_id_list
 
         out["securityGroupIds"] = (
-            capo_pcs.types.security_group_id_list.serialize_aws_json_1_0(
+            capo_pcs.types.security_group_id_list._serialize_aws_json_1_0(
                 value["security_group_ids"]
             )
         )
@@ -98,20 +98,20 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
     out["computeNodeGroupName"] = value["compute_node_group_name"]
     import capo_pcs.types.string_list
 
-    out["subnetIds"] = capo_pcs.types.string_list.serialize_aws_json_1_0(
+    out["subnetIds"] = capo_pcs.types.string_list._serialize_aws_json_1_0(
         value["subnet_ids"]
     )
     if "purchase_option" in value:
         import capo_pcs.types.purchase_option
 
-        out["purchaseOption"] = capo_pcs.types.purchase_option.serialize_aws_json_1_0(
+        out["purchaseOption"] = capo_pcs.types.purchase_option._serialize_aws_json_1_0(
             value["purchase_option"]
         )
     if "launch_template_mode" in value:
         import capo_pcs.types.launch_template_mode
 
         out["launchTemplateMode"] = (
-            capo_pcs.types.launch_template_mode.serialize_aws_json_1_0(
+            capo_pcs.types.launch_template_mode._serialize_aws_json_1_0(
                 value["launch_template_mode"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.custom_launch_template
 
         out["customLaunchTemplate"] = (
-            capo_pcs.types.custom_launch_template.serialize_aws_json_1_0(
+            capo_pcs.types.custom_launch_template._serialize_aws_json_1_0(
                 value["custom_launch_template"]
             )
         )
@@ -127,26 +127,26 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
     import capo_pcs.types.scaling_configuration_request
 
     out["scalingConfiguration"] = (
-        capo_pcs.types.scaling_configuration_request.serialize_aws_json_1_0(
+        capo_pcs.types.scaling_configuration_request._serialize_aws_json_1_0(
             value["scaling_configuration"]
         )
     )
     import capo_pcs.types.instance_list
 
-    out["instanceConfigs"] = capo_pcs.types.instance_list.serialize_aws_json_1_0(
+    out["instanceConfigs"] = capo_pcs.types.instance_list._serialize_aws_json_1_0(
         value["instance_configs"]
     )
     if "spot_options" in value:
         import capo_pcs.types.spot_options
 
-        out["spotOptions"] = capo_pcs.types.spot_options.serialize_aws_json_1_0(
+        out["spotOptions"] = capo_pcs.types.spot_options._serialize_aws_json_1_0(
             value["spot_options"]
         )
     if "slurm_configuration" in value:
         import capo_pcs.types.compute_node_group_slurm_configuration_request
 
         out["slurmConfiguration"] = (
-            capo_pcs.types.compute_node_group_slurm_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_slurm_configuration_request._serialize_aws_json_1_0(
                 value["slurm_configuration"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.node_lifecycle_actions_request
 
         out["nodeLifecycleActions"] = (
-            capo_pcs.types.node_lifecycle_actions_request.serialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_actions_request._serialize_aws_json_1_0(
                 value["node_lifecycle_actions"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.instance_health_checks_request
 
         out["instanceHealthChecks"] = (
-            capo_pcs.types.instance_health_checks_request.serialize_aws_json_1_0(
+            capo_pcs.types.instance_health_checks_request._serialize_aws_json_1_0(
                 value["instance_health_checks"]
             )
         )
@@ -171,7 +171,7 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
     if "tags" in value:
         import capo_pcs.types.request_tag_map
 
-        out["tags"] = capo_pcs.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_pcs.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

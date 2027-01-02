@@ -9,5 +9,5 @@ ActionsList: TypeAlias = list["capo_accessanalyzer.types.action.Action"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionsList) -> list:
+def _serialize_json(value: ActionsList) -> list:
     return list(value)

@@ -19,7 +19,7 @@ class SnoozeActionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnoozeActionConfiguration:
+def _deserialize_json(data: dict) -> SnoozeActionConfiguration:
     out: SnoozeActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("snoozeDuration") is not None:
         out["snooze_duration"] = data["snoozeDuration"]

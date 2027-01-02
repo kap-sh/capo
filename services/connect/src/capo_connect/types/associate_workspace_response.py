@@ -21,13 +21,13 @@ class AssociateWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateWorkspaceResponse:
+def _deserialize_json(data: dict) -> AssociateWorkspaceResponse:
     out: AssociateWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulList") is not None:
         import capo_connect.types.successful_batch_association_summary_list
 
         out["successful_list"] = (
-            capo_connect.types.successful_batch_association_summary_list.deserialize_json(
+            capo_connect.types.successful_batch_association_summary_list._deserialize_json(
                 data["SuccessfulList"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AssociateWorkspaceResponse:
         import capo_connect.types.failed_batch_association_summary_list
 
         out["failed_list"] = (
-            capo_connect.types.failed_batch_association_summary_list.deserialize_json(
+            capo_connect.types.failed_batch_association_summary_list._deserialize_json(
                 data["FailedList"]
             )
         )

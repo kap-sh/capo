@@ -9,18 +9,18 @@ AutoUpdate: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoUpdate) -> str:
+def _serialize_aws_json_1_1(value: AutoUpdate) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AutoUpdate:
+def _deserialize_aws_json_1_1(data: str) -> AutoUpdate:
     return cast(AutoUpdate, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoUpdate) -> str:
+def _serialize_cbor(value: AutoUpdate) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AutoUpdate:
+def _deserialize_cbor(data: str) -> AutoUpdate:
     return cast(AutoUpdate, data)

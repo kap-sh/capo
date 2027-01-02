@@ -12,9 +12,9 @@ DifferenceType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DifferenceType:
+def _from_query_text(text: str) -> DifferenceType:
     return cast(DifferenceType, text)
 
 
-def deserialize_query(el: Element) -> DifferenceType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DifferenceType:
+    return _from_query_text(el.text or "")

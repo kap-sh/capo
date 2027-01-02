@@ -22,19 +22,19 @@ class CancelDomainConfigChangeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelDomainConfigChangeResponse:
+def _deserialize_json(data: dict) -> CancelDomainConfigChangeResponse:
     out: CancelDomainConfigChangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("CancelledChangeIds") is not None:
         import capo_opensearch.types.guid_list
 
-        out["cancelled_change_ids"] = capo_opensearch.types.guid_list.deserialize_json(
+        out["cancelled_change_ids"] = capo_opensearch.types.guid_list._deserialize_json(
             data["CancelledChangeIds"]
         )
     if data.get("CancelledChangeProperties") is not None:
         import capo_opensearch.types.cancelled_change_property_list
 
         out["cancelled_change_properties"] = (
-            capo_opensearch.types.cancelled_change_property_list.deserialize_json(
+            capo_opensearch.types.cancelled_change_property_list._deserialize_json(
                 data["CancelledChangeProperties"]
             )
         )

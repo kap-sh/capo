@@ -16,14 +16,14 @@ class PineconeFieldMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PineconeFieldMapping) -> dict:
+def _serialize_json(value: PineconeFieldMapping) -> dict:
     out: dict = {}
     out["textField"] = value["text_field"]
     out["metadataField"] = value["metadata_field"]
     return out
 
 
-def deserialize_json(data: dict) -> PineconeFieldMapping:
+def _deserialize_json(data: dict) -> PineconeFieldMapping:
     out: PineconeFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("textField") is not None:
         out["text_field"] = data["textField"]

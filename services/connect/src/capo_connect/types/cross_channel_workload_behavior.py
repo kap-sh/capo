@@ -16,26 +16,26 @@ class CrossChannelWorkloadBehavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossChannelWorkloadBehavior) -> dict:
+def _serialize_json(value: CrossChannelWorkloadBehavior) -> dict:
     out: dict = {}
     if "channel_workload_behavior_type" in value:
         import capo_connect.types.channel_workload_behavior_type
 
         out["ChannelWorkloadBehaviorType"] = (
-            capo_connect.types.channel_workload_behavior_type.serialize_json(
+            capo_connect.types.channel_workload_behavior_type._serialize_json(
                 value["channel_workload_behavior_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossChannelWorkloadBehavior:
+def _deserialize_json(data: dict) -> CrossChannelWorkloadBehavior:
     out: CrossChannelWorkloadBehavior = {}  # type: ignore[typeddict-item]
     if data.get("ChannelWorkloadBehaviorType") is not None:
         import capo_connect.types.channel_workload_behavior_type
 
         out["channel_workload_behavior_type"] = (
-            capo_connect.types.channel_workload_behavior_type.deserialize_json(
+            capo_connect.types.channel_workload_behavior_type._deserialize_json(
                 data["ChannelWorkloadBehaviorType"]
             )
         )

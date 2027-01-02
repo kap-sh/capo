@@ -10,5 +10,5 @@ AssessmentOutcomePeriod: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentOutcomePeriod) -> str:
+def _serialize_cbor(value: AssessmentOutcomePeriod) -> str:
     return value

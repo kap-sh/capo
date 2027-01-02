@@ -35,7 +35,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Event) -> dict:
+def _serialize_json(value: Event) -> dict:
     out: dict = {}
     if "app_package_name" in value:
         out["AppPackageName"] = value["app_package_name"]
@@ -46,7 +46,7 @@ def serialize_json(value: Event) -> dict:
     if "attributes" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Attributes"] = capo_pinpoint.types.map_of__string.serialize_json(
+        out["Attributes"] = capo_pinpoint.types.map_of__string._serialize_json(
             value["attributes"]
         )
     if "client_sdk_version" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: Event) -> dict:
     if "metrics" in value:
         import capo_pinpoint.types.map_of__double
 
-        out["Metrics"] = capo_pinpoint.types.map_of__double.serialize_json(
+        out["Metrics"] = capo_pinpoint.types.map_of__double._serialize_json(
             value["metrics"]
         )
     if "sdk_name" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: Event) -> dict:
     if "session" in value:
         import capo_pinpoint.types.session
 
-        out["Session"] = capo_pinpoint.types.session.serialize_json(value["session"])
+        out["Session"] = capo_pinpoint.types.session._serialize_json(value["session"])
     if "timestamp" in value:
         out["Timestamp"] = value["timestamp"]
     return out

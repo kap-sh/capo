@@ -11,7 +11,7 @@ LicenseAssetGroupList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LicenseAssetGroupList:
+def _deserialize_aws_json_1_1(data: list) -> LicenseAssetGroupList:
     import capo_license_manager.types.license_asset_group
 
     out: LicenseAssetGroupList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LicenseAssetGroupList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.license_asset_group.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group._deserialize_aws_json_1_1(
                 item
             )
         )

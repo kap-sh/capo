@@ -16,14 +16,14 @@ class AssessmentCost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentCost:
+def _deserialize_json(data: dict) -> AssessmentCost:
     out: AssessmentCost = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = float(data["amount"])
     if data.get("currency") is not None:
         import capo_resiliencehubv2.types.cost_currency
 
-        out["currency"] = capo_resiliencehubv2.types.cost_currency.deserialize_json(
+        out["currency"] = capo_resiliencehubv2.types.cost_currency._deserialize_json(
             data["currency"]
         )
     return out

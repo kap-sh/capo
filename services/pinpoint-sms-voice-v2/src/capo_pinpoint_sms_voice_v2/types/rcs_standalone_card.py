@@ -18,7 +18,7 @@ class RcsStandaloneCard(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsStandaloneCard) -> dict:
+def _serialize_aws_json_1_0(value: RcsStandaloneCard) -> dict:
     out: dict = {}
     out["CardOrientation"] = value["card_orientation"]
     if "thumbnail_image_alignment" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: RcsStandaloneCard) -> dict:
     import capo_pinpoint_sms_voice_v2.types.rcs_card_content
 
     out["CardContent"] = (
-        capo_pinpoint_sms_voice_v2.types.rcs_card_content.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.rcs_card_content._serialize_aws_json_1_0(
             value["card_content"]
         )
     )

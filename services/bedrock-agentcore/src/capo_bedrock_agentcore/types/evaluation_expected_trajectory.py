@@ -16,13 +16,13 @@ class EvaluationExpectedTrajectory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationExpectedTrajectory) -> dict:
+def _serialize_json(value: EvaluationExpectedTrajectory) -> dict:
     out: dict = {}
     if "tool_names" in value:
         import capo_bedrock_agentcore.types.evaluation_tool_names
 
         out["toolNames"] = (
-            capo_bedrock_agentcore.types.evaluation_tool_names.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_tool_names._serialize_json(
                 value["tool_names"]
             )
         )

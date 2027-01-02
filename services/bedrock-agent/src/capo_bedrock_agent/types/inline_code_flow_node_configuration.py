@@ -17,18 +17,18 @@ class InlineCodeFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineCodeFlowNodeConfiguration) -> dict:
+def _serialize_json(value: InlineCodeFlowNodeConfiguration) -> dict:
     out: dict = {}
     out["code"] = value.get("code", "")
     import capo_bedrock_agent.types.supported_languages
 
-    out["language"] = capo_bedrock_agent.types.supported_languages.serialize_json(
+    out["language"] = capo_bedrock_agent.types.supported_languages._serialize_json(
         value.get("language", "Python_3")
     )
     return out
 
 
-def deserialize_json(data: dict) -> InlineCodeFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> InlineCodeFlowNodeConfiguration:
     out: InlineCodeFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]
@@ -37,15 +37,17 @@ def deserialize_json(data: dict) -> InlineCodeFlowNodeConfiguration:
     if data.get("language") is not None:
         import capo_bedrock_agent.types.supported_languages
 
-        out["language"] = capo_bedrock_agent.types.supported_languages.deserialize_json(
-            data["language"]
+        out["language"] = (
+            capo_bedrock_agent.types.supported_languages._deserialize_json(
+                data["language"]
+            )
         )
     else:
         out["language"] = "Python_3"
     return out
 
 
-def redact_sensitive(value: InlineCodeFlowNodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: InlineCodeFlowNodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

@@ -16,7 +16,7 @@ class AccessControlList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessControlList:
+def _deserialize_json(data: dict) -> AccessControlList:
     out: AccessControlList = {}  # type: ignore[typeddict-item]
     if data.get("allowsPublicReadAccess") is not None:
         out["allows_public_read_access"] = data["allowsPublicReadAccess"]

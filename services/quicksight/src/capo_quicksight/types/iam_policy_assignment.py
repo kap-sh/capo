@@ -33,7 +33,7 @@ class IAMPolicyAssignment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IAMPolicyAssignment:
+def _deserialize_json(data: dict) -> IAMPolicyAssignment:
     out: IAMPolicyAssignment = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> IAMPolicyAssignment:
     if data.get("Identities") is not None:
         import capo_quicksight.types.identity_map
 
-        out["identities"] = capo_quicksight.types.identity_map.deserialize_json(
+        out["identities"] = capo_quicksight.types.identity_map._deserialize_json(
             data["Identities"]
         )
     if data.get("AssignmentStatus") is not None:
         import capo_quicksight.types.assignment_status
 
         out["assignment_status"] = (
-            capo_quicksight.types.assignment_status.deserialize_json(
+            capo_quicksight.types.assignment_status._deserialize_json(
                 data["AssignmentStatus"]
             )
         )

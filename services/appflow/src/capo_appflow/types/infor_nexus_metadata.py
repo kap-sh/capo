@@ -8,6 +8,6 @@ class InforNexusMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InforNexusMetadata:
+def _deserialize_json(data: dict) -> InforNexusMetadata:
     out: InforNexusMetadata = {}  # type: ignore[typeddict-item]
     return out

@@ -32,7 +32,7 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "default_job_timeout_minutes" in value:
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
     if "vpc_config" in value:
         import capo_device_farm.types.vpc_config
 
-        out["vpcConfig"] = capo_device_farm.types.vpc_config.serialize_aws_json_1_1(
+        out["vpcConfig"] = capo_device_farm.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "environment_variables" in value:
         import capo_device_farm.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_device_farm.types.environment_variables.serialize_aws_json_1_1(
+            capo_device_farm.types.environment_variables._serialize_aws_json_1_1(
                 value["environment_variables"]
             )
         )

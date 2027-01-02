@@ -11,7 +11,7 @@ InventoryDeletionSummaryItems: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryDeletionSummaryItems:
+def _deserialize_aws_json_1_1(data: list) -> InventoryDeletionSummaryItems:
     import capo_ssm.types.inventory_deletion_summary_item
 
     out: InventoryDeletionSummaryItems = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> InventoryDeletionSummaryItems:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.inventory_deletion_summary_item.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_summary_item._deserialize_aws_json_1_1(
                 item
             )
         )

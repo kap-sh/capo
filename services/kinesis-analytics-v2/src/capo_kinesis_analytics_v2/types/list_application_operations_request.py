@@ -25,7 +25,7 @@ class ListApplicationOperationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationOperationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationOperationsRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "limit" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListApplicationOperationsRequest) -> dict:
         import capo_kinesis_analytics_v2.types.operation_status
 
         out["OperationStatus"] = (
-            capo_kinesis_analytics_v2.types.operation_status.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.operation_status._serialize_aws_json_1_1(
                 value["operation_status"]
             )
         )

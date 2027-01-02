@@ -19,7 +19,7 @@ class S3MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3MonitoringConfiguration) -> dict:
+def _serialize_json(value: S3MonitoringConfiguration) -> dict:
     out: dict = {}
     if "log_uri" in value:
         out["logUri"] = value["log_uri"]
@@ -28,7 +28,7 @@ def serialize_json(value: S3MonitoringConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3MonitoringConfiguration:
+def _deserialize_json(data: dict) -> S3MonitoringConfiguration:
     out: S3MonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logUri") is not None:
         out["log_uri"] = data["logUri"]

@@ -34,14 +34,14 @@ class UpdateStreamProcessorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStreamProcessorRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStreamProcessorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "settings_for_update" in value:
         import capo_rekognition.types.stream_processor_settings_for_update
 
         out["SettingsForUpdate"] = (
-            capo_rekognition.types.stream_processor_settings_for_update.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_settings_for_update._serialize_aws_json_1_1(
                 value["settings_for_update"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateStreamProcessorRequest) -> dict:
         import capo_rekognition.types.regions_of_interest
 
         out["RegionsOfInterestForUpdate"] = (
-            capo_rekognition.types.regions_of_interest.serialize_aws_json_1_1(
+            capo_rekognition.types.regions_of_interest._serialize_aws_json_1_1(
                 value["regions_of_interest_for_update"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateStreamProcessorRequest) -> dict:
         import capo_rekognition.types.stream_processor_data_sharing_preference
 
         out["DataSharingPreferenceForUpdate"] = (
-            capo_rekognition.types.stream_processor_data_sharing_preference.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_data_sharing_preference._serialize_aws_json_1_1(
                 value["data_sharing_preference_for_update"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateStreamProcessorRequest) -> dict:
         import capo_rekognition.types.stream_processor_parameters_to_delete
 
         out["ParametersToDelete"] = (
-            capo_rekognition.types.stream_processor_parameters_to_delete.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_parameters_to_delete._serialize_aws_json_1_1(
                 value["parameters_to_delete"]
             )
         )

@@ -9,5 +9,5 @@ ActiveRegionList: TypeAlias = list["capo_connect.types.region_name.RegionName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveRegionList) -> list:
+def _serialize_json(value: ActiveRegionList) -> list:
     return list(value)

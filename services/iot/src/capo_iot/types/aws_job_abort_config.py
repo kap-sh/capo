@@ -16,12 +16,12 @@ class AwsJobAbortConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsJobAbortConfig) -> dict:
+def _serialize_json(value: AwsJobAbortConfig) -> dict:
     out: dict = {}
     import capo_iot.types.aws_job_abort_criteria_list
 
     out["abortCriteriaList"] = (
-        capo_iot.types.aws_job_abort_criteria_list.serialize_json(
+        capo_iot.types.aws_job_abort_criteria_list._serialize_json(
             value["abort_criteria_list"]
         )
     )

@@ -28,7 +28,7 @@ class CreatePortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePortalResponse:
+def _deserialize_json(data: dict) -> CreatePortalResponse:
     out: CreatePortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalId") is not None:
         out["portal_id"] = data["portalId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreatePortalResponse:
     if data.get("portalStatus") is not None:
         import capo_iotsitewise.types.portal_status
 
-        out["portal_status"] = capo_iotsitewise.types.portal_status.deserialize_json(
+        out["portal_status"] = capo_iotsitewise.types.portal_status._deserialize_json(
             data["portalStatus"]
         )
     else:

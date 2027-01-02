@@ -157,7 +157,7 @@ class MarketplaceDeploymentClient:
         self.deployment_configuration = DeploymentConfiguration(self)
         self.deployment_parameter = DeploymentParameter(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -256,7 +256,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentConfigurationJob")
         )
         input_: capo_marketplace_deployment.types.get_deployment_configuration_job_request.GetDeploymentConfigurationJobRequest = {
@@ -333,7 +333,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentConfigurationJobs")
         )
         input_: capo_marketplace_deployment.types.list_deployment_configuration_jobs_request.ListDeploymentConfigurationJobsRequest = {
@@ -426,7 +426,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_marketplace_deployment.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -502,7 +502,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDeploymentConfigurationJob")
         )
         input_: capo_marketplace_deployment.types.start_deployment_configuration_job_request.StartDeploymentConfigurationJobRequest = {
@@ -568,7 +568,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_marketplace_deployment.types.tag_resource_request.TagResourceRequest = {
@@ -628,7 +628,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_marketplace_deployment.types.untag_resource_request.UntagResourceRequest = {
@@ -696,7 +696,7 @@ class MarketplaceDeploymentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentConfiguration")
         )
         input_: capo_marketplace_deployment.types.get_deployment_configuration_request.GetDeploymentConfigurationRequest = {
@@ -778,11 +778,11 @@ class MarketplaceDeploymentClient:
         ) -> dict[str, Any]:
             import capo_marketplace_deployment.types.put_deployment_parameter_request
 
-            return capo_marketplace_deployment.types.put_deployment_parameter_request.redact_sensitive(
+            return capo_marketplace_deployment.types.put_deployment_parameter_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutDeploymentParameter", redact_input=_redact_input),
         )

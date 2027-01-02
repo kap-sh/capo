@@ -25,6 +25,6 @@ class GetSessionEmbedUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionEmbedUrlRequest) -> dict:
+def _serialize_json(value: GetSessionEmbedUrlRequest) -> dict:
     out: dict = {}
     return out

@@ -17,7 +17,7 @@ class RawString(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RawString) -> dict:
+def _serialize_aws_json_1_1(value: RawString) -> dict:
     out: dict = {}
     if "content" in value:
         out["content"] = value["content"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: RawString) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RawString:
+def _deserialize_aws_json_1_1(data: dict) -> RawString:
     out: RawString = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> RawString:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RawString) -> dict:
+def _serialize_cbor(value: RawString) -> dict:
     out: dict = {}
     if "content" in value:
         out["content"] = value["content"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: RawString) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RawString:
+def _deserialize_cbor(data: dict) -> RawString:
     out: RawString = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]

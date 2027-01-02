@@ -19,14 +19,14 @@ class CreateFindingAggregatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFindingAggregatorRequest) -> dict:
+def _serialize_json(value: CreateFindingAggregatorRequest) -> dict:
     out: dict = {}
     if "region_linking_mode" in value:
         out["RegionLinkingMode"] = value["region_linking_mode"]
     if "regions" in value:
         import capo_securityhub.types.string_list
 
-        out["Regions"] = capo_securityhub.types.string_list.serialize_json(
+        out["Regions"] = capo_securityhub.types.string_list._serialize_json(
             value["regions"]
         )
     return out

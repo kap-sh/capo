@@ -37,13 +37,13 @@ class ProspectingResultAws(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProspectingResultAws) -> dict:
+def _serialize_aws_json_1_0(value: ProspectingResultAws) -> dict:
     out: dict = {}
     if "customer" in value:
         import capo_partnercentral_selling.types.prospecting_result_customer
 
         out["Customer"] = (
-            capo_partnercentral_selling.types.prospecting_result_customer.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_result_customer._serialize_aws_json_1_0(
                 value["customer"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ProspectingResultAws) -> dict:
         import capo_partnercentral_selling.types.prospecting_insights
 
         out["Insights"] = (
-            capo_partnercentral_selling.types.prospecting_insights.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_insights._serialize_aws_json_1_0(
                 value["insights"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ProspectingResultAws) -> dict:
         import capo_partnercentral_selling.types.date_time
 
         out["StartTime"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["start_time"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: ProspectingResultAws) -> dict:
         import capo_partnercentral_selling.types.date_time
 
         out["EndTime"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["end_time"]
             )
         )
@@ -80,13 +80,13 @@ def serialize_aws_json_1_0(value: ProspectingResultAws) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProspectingResultAws:
+def _deserialize_aws_json_1_0(data: dict) -> ProspectingResultAws:
     out: ProspectingResultAws = {}  # type: ignore[typeddict-item]
     if data.get("Customer") is not None:
         import capo_partnercentral_selling.types.prospecting_result_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.prospecting_result_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_result_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultAws:
         import capo_partnercentral_selling.types.prospecting_insights
 
         out["insights"] = (
-            capo_partnercentral_selling.types.prospecting_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_insights._deserialize_aws_json_1_0(
                 data["Insights"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultAws:
         import capo_partnercentral_selling.types.date_time
 
         out["start_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultAws:
         import capo_partnercentral_selling.types.date_time
 
         out["end_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )
@@ -123,13 +123,13 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultAws:
     return out
 
 
-def redact_sensitive(value: ProspectingResultAws) -> dict[str, Any]:
+def _redact_sensitive(value: ProspectingResultAws) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.prospecting_result_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.prospecting_result_customer.redact_sensitive(
+            capo_partnercentral_selling.types.prospecting_result_customer._redact_sensitive(
                 value["customer"]
             )
         )

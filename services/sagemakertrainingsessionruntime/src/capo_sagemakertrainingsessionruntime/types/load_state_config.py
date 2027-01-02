@@ -11,7 +11,7 @@ class LoadStateConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoadStateConfig) -> dict:
+def _serialize_json(value: LoadStateConfig) -> dict:
     out: dict = {}
     out["modelPackageArn"] = value["model_package_arn"]
     out["loadOptimizer"] = value["load_optimizer"]

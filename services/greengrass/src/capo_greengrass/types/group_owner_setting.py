@@ -17,7 +17,7 @@ class GroupOwnerSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupOwnerSetting) -> dict:
+def _serialize_json(value: GroupOwnerSetting) -> dict:
     out: dict = {}
     if "auto_add_group_owner" in value:
         out["AutoAddGroupOwner"] = value["auto_add_group_owner"]
@@ -26,7 +26,7 @@ def serialize_json(value: GroupOwnerSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GroupOwnerSetting:
+def _deserialize_json(data: dict) -> GroupOwnerSetting:
     out: GroupOwnerSetting = {}  # type: ignore[typeddict-item]
     if data.get("AutoAddGroupOwner") is not None:
         out["auto_add_group_owner"] = data["AutoAddGroupOwner"]

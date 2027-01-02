@@ -23,14 +23,14 @@ class ListAccessPointsForObjectLambdaResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListAccessPointsForObjectLambdaResult:
+def _deserialize_xml(el: Element) -> ListAccessPointsForObjectLambdaResult:
     out: ListAccessPointsForObjectLambdaResult = {}  # type: ignore[typeddict-item]
     child_object_lambda_access_point_list = el.find("ObjectLambdaAccessPointList")
     if child_object_lambda_access_point_list is not None:
         import capo_s3_control.types.object_lambda_access_point_list
 
         out["object_lambda_access_point_list"] = (
-            capo_s3_control.types.object_lambda_access_point_list.deserialize_xml(
+            capo_s3_control.types.object_lambda_access_point_list._deserialize_xml(
                 child_object_lambda_access_point_list
             )
         )

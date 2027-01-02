@@ -47,19 +47,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchDistribution":
-            raise capo_cloudfront.errors.no_such_distribution.NoSuchDistribution.from_xml(
+            raise capo_cloudfront.errors.no_such_distribution.NoSuchDistribution._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchMonitoringSubscription":
-            raise capo_cloudfront.errors.no_such_monitoring_subscription.NoSuchMonitoringSubscription.from_xml(
+            raise capo_cloudfront.errors.no_such_monitoring_subscription.NoSuchMonitoringSubscription._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
     out: capo_cloudfront.types.get_monitoring_subscription_result.GetMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["monitoring_subscription"] = (
-            capo_cloudfront.types.monitoring_subscription.deserialize_xml(
+            capo_cloudfront.types.monitoring_subscription._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -87,7 +87,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_monitoring_subscription_result.GetMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["monitoring_subscription"] = (
-            capo_cloudfront.types.monitoring_subscription.deserialize_xml(
+            capo_cloudfront.types.monitoring_subscription._deserialize_xml(
                 fromstring(payload)
             )
         )

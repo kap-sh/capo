@@ -14,23 +14,23 @@ class InputFormatOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputFormatOptions) -> dict:
+def _serialize_aws_json_1_0(value: InputFormatOptions) -> dict:
     out: dict = {}
     if "csv" in value:
         import capo_dynamodb.types.csv_options
 
-        out["Csv"] = capo_dynamodb.types.csv_options.serialize_aws_json_1_0(
+        out["Csv"] = capo_dynamodb.types.csv_options._serialize_aws_json_1_0(
             value["csv"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InputFormatOptions:
+def _deserialize_aws_json_1_0(data: dict) -> InputFormatOptions:
     out: InputFormatOptions = {}  # type: ignore[typeddict-item]
     if data.get("Csv") is not None:
         import capo_dynamodb.types.csv_options
 
-        out["csv"] = capo_dynamodb.types.csv_options.deserialize_aws_json_1_0(
+        out["csv"] = capo_dynamodb.types.csv_options._deserialize_aws_json_1_0(
             data["Csv"]
         )
     return out

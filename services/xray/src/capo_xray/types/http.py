@@ -23,7 +23,7 @@ class Http(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Http:
+def _deserialize_json(data: dict) -> Http:
     out: Http = {}  # type: ignore[typeddict-item]
     if data.get("HttpURL") is not None:
         out["http_url"] = data["HttpURL"]

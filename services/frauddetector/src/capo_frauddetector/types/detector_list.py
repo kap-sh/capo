@@ -9,12 +9,12 @@ DetectorList: TypeAlias = list["capo_frauddetector.types.detector.Detector"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DetectorList:
+def _deserialize_aws_json_1_1(data: list) -> DetectorList:
     import capo_frauddetector.types.detector
 
     out: DetectorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_frauddetector.types.detector.deserialize_aws_json_1_1(item))
+        out.append(capo_frauddetector.types.detector._deserialize_aws_json_1_1(item))
     return out

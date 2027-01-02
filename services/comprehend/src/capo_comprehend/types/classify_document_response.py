@@ -33,25 +33,27 @@ class ClassifyDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClassifyDocumentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ClassifyDocumentResponse:
     out: ClassifyDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Classes") is not None:
         import capo_comprehend.types.list_of_classes
 
-        out["classes"] = capo_comprehend.types.list_of_classes.deserialize_aws_json_1_1(
-            data["Classes"]
+        out["classes"] = (
+            capo_comprehend.types.list_of_classes._deserialize_aws_json_1_1(
+                data["Classes"]
+            )
         )
     if data.get("Labels") is not None:
         import capo_comprehend.types.list_of_labels
 
-        out["labels"] = capo_comprehend.types.list_of_labels.deserialize_aws_json_1_1(
+        out["labels"] = capo_comprehend.types.list_of_labels._deserialize_aws_json_1_1(
             data["Labels"]
         )
     if data.get("DocumentMetadata") is not None:
         import capo_comprehend.types.document_metadata
 
         out["document_metadata"] = (
-            capo_comprehend.types.document_metadata.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_metadata._deserialize_aws_json_1_1(
                 data["DocumentMetadata"]
             )
         )
@@ -59,21 +61,21 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifyDocumentResponse:
         import capo_comprehend.types.list_of_document_type
 
         out["document_type"] = (
-            capo_comprehend.types.list_of_document_type.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_document_type._deserialize_aws_json_1_1(
                 data["DocumentType"]
             )
         )
     if data.get("Errors") is not None:
         import capo_comprehend.types.list_of_errors
 
-        out["errors"] = capo_comprehend.types.list_of_errors.deserialize_aws_json_1_1(
+        out["errors"] = capo_comprehend.types.list_of_errors._deserialize_aws_json_1_1(
             data["Errors"]
         )
     if data.get("Warnings") is not None:
         import capo_comprehend.types.list_of_warnings
 
         out["warnings"] = (
-            capo_comprehend.types.list_of_warnings.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_warnings._deserialize_aws_json_1_1(
                 data["Warnings"]
             )
         )
@@ -81,25 +83,25 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifyDocumentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClassifyDocumentResponse:
+def _deserialize_cbor(data: dict) -> ClassifyDocumentResponse:
     out: ClassifyDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Classes") is not None:
         import capo_comprehend.types.list_of_classes
 
-        out["classes"] = capo_comprehend.types.list_of_classes.deserialize_cbor(
+        out["classes"] = capo_comprehend.types.list_of_classes._deserialize_cbor(
             data["Classes"]
         )
     if data.get("Labels") is not None:
         import capo_comprehend.types.list_of_labels
 
-        out["labels"] = capo_comprehend.types.list_of_labels.deserialize_cbor(
+        out["labels"] = capo_comprehend.types.list_of_labels._deserialize_cbor(
             data["Labels"]
         )
     if data.get("DocumentMetadata") is not None:
         import capo_comprehend.types.document_metadata
 
         out["document_metadata"] = (
-            capo_comprehend.types.document_metadata.deserialize_cbor(
+            capo_comprehend.types.document_metadata._deserialize_cbor(
                 data["DocumentMetadata"]
             )
         )
@@ -107,20 +109,20 @@ def deserialize_cbor(data: dict) -> ClassifyDocumentResponse:
         import capo_comprehend.types.list_of_document_type
 
         out["document_type"] = (
-            capo_comprehend.types.list_of_document_type.deserialize_cbor(
+            capo_comprehend.types.list_of_document_type._deserialize_cbor(
                 data["DocumentType"]
             )
         )
     if data.get("Errors") is not None:
         import capo_comprehend.types.list_of_errors
 
-        out["errors"] = capo_comprehend.types.list_of_errors.deserialize_cbor(
+        out["errors"] = capo_comprehend.types.list_of_errors._deserialize_cbor(
             data["Errors"]
         )
     if data.get("Warnings") is not None:
         import capo_comprehend.types.list_of_warnings
 
-        out["warnings"] = capo_comprehend.types.list_of_warnings.deserialize_cbor(
+        out["warnings"] = capo_comprehend.types.list_of_warnings._deserialize_cbor(
             data["Warnings"]
         )
     return out

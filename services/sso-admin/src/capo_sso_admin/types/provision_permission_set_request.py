@@ -23,7 +23,7 @@ class ProvisionPermissionSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionPermissionSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: ProvisionPermissionSetRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["PermissionSetArn"] = value["permission_set_arn"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ProvisionPermissionSetRequest) -> dict:
     import capo_sso_admin.types.provision_target_type
 
     out["TargetType"] = (
-        capo_sso_admin.types.provision_target_type.serialize_aws_json_1_1(
+        capo_sso_admin.types.provision_target_type._serialize_aws_json_1_1(
             value["target_type"]
         )
     )

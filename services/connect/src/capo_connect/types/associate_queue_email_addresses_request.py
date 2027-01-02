@@ -25,12 +25,12 @@ class AssociateQueueEmailAddressesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateQueueEmailAddressesRequest) -> dict:
+def _serialize_json(value: AssociateQueueEmailAddressesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.email_address_config_list
 
     out["EmailAddressesConfig"] = (
-        capo_connect.types.email_address_config_list.serialize_json(
+        capo_connect.types.email_address_config_list._serialize_json(
             value["email_addresses_config"]
         )
     )

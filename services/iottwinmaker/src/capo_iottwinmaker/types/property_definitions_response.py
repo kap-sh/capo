@@ -13,7 +13,7 @@ PropertyDefinitionsResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyDefinitionsResponse:
+def _deserialize_json(data: dict) -> PropertyDefinitionsResponse:
     out: PropertyDefinitionsResponse = {}
     for key, value in data.items():
         if value is None:
@@ -21,6 +21,8 @@ def deserialize_json(data: dict) -> PropertyDefinitionsResponse:
         import capo_iottwinmaker.types.property_definition_response
 
         out[key] = (
-            capo_iottwinmaker.types.property_definition_response.deserialize_json(value)
+            capo_iottwinmaker.types.property_definition_response._deserialize_json(
+                value
+            )
         )
     return out

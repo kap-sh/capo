@@ -11,21 +11,21 @@ InviteActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InviteActionList) -> list:
+def _serialize_json(value: InviteActionList) -> list:
     import capo_managedblockchain.types.invite_action
 
     out: list = []
     for item in value:
-        out.append(capo_managedblockchain.types.invite_action.serialize_json(item))
+        out.append(capo_managedblockchain.types.invite_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> InviteActionList:
+def _deserialize_json(data: list) -> InviteActionList:
     import capo_managedblockchain.types.invite_action
 
     out: InviteActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_managedblockchain.types.invite_action.deserialize_json(item))
+        out.append(capo_managedblockchain.types.invite_action._deserialize_json(item))
     return out

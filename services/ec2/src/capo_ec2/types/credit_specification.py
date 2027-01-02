@@ -16,7 +16,7 @@ class CreditSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreditSpecification:
+def _deserialize_ec2_query(el: Element) -> CreditSpecification:
     out: CreditSpecification = {}  # type: ignore[typeddict-item]
     child_cpu_credits = el.find("cpuCredits")
     if child_cpu_credits is not None:

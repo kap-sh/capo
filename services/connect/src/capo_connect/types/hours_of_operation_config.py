@@ -25,30 +25,32 @@ class HoursOfOperationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationConfig) -> dict:
+def _serialize_json(value: HoursOfOperationConfig) -> dict:
     out: dict = {}
     import capo_connect.types.hours_of_operation_days
 
-    out["Day"] = capo_connect.types.hours_of_operation_days.serialize_json(value["day"])
+    out["Day"] = capo_connect.types.hours_of_operation_days._serialize_json(
+        value["day"]
+    )
     import capo_connect.types.hours_of_operation_time_slice
 
-    out["StartTime"] = capo_connect.types.hours_of_operation_time_slice.serialize_json(
+    out["StartTime"] = capo_connect.types.hours_of_operation_time_slice._serialize_json(
         value["start_time"]
     )
     import capo_connect.types.hours_of_operation_time_slice
 
-    out["EndTime"] = capo_connect.types.hours_of_operation_time_slice.serialize_json(
+    out["EndTime"] = capo_connect.types.hours_of_operation_time_slice._serialize_json(
         value["end_time"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> HoursOfOperationConfig:
+def _deserialize_json(data: dict) -> HoursOfOperationConfig:
     out: HoursOfOperationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Day") is not None:
         import capo_connect.types.hours_of_operation_days
 
-        out["day"] = capo_connect.types.hours_of_operation_days.deserialize_json(
+        out["day"] = capo_connect.types.hours_of_operation_days._deserialize_json(
             data["Day"]
         )
     else:
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> HoursOfOperationConfig:
         import capo_connect.types.hours_of_operation_time_slice
 
         out["start_time"] = (
-            capo_connect.types.hours_of_operation_time_slice.deserialize_json(
+            capo_connect.types.hours_of_operation_time_slice._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> HoursOfOperationConfig:
         import capo_connect.types.hours_of_operation_time_slice
 
         out["end_time"] = (
-            capo_connect.types.hours_of_operation_time_slice.deserialize_json(
+            capo_connect.types.hours_of_operation_time_slice._deserialize_json(
                 data["EndTime"]
             )
         )

@@ -11,7 +11,7 @@ class CoverageNumberFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageNumberFilter) -> dict:
+def _serialize_json(value: CoverageNumberFilter) -> dict:
     out: dict = {}
     if "upper_inclusive" in value:
         out["upperInclusive"] = value["upper_inclusive"]

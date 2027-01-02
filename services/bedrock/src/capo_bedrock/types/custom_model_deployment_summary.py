@@ -37,7 +37,7 @@ class CustomModelDeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomModelDeploymentSummary:
+def _deserialize_json(data: dict) -> CustomModelDeploymentSummary:
     out: CustomModelDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("customModelDeploymentArn") is not None:
         out["custom_model_deployment_arn"] = data["customModelDeploymentArn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CustomModelDeploymentSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CustomModelDeploymentSummary:
         import capo_bedrock.types.custom_model_deployment_status
 
         out["status"] = (
-            capo_bedrock.types.custom_model_deployment_status.deserialize_json(
+            capo_bedrock.types.custom_model_deployment_status._deserialize_json(
                 data["status"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CustomModelDeploymentSummary:
     if data.get("lastUpdatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("failureMessage") is not None:

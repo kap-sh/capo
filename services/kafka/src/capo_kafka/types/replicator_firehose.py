@@ -17,7 +17,7 @@ class ReplicatorFirehose(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicatorFirehose) -> dict:
+def _serialize_json(value: ReplicatorFirehose) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: ReplicatorFirehose) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReplicatorFirehose:
+def _deserialize_json(data: dict) -> ReplicatorFirehose:
     out: ReplicatorFirehose = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

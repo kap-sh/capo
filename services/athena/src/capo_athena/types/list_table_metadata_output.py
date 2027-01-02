@@ -19,13 +19,13 @@ class ListTableMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTableMetadataOutput:
+def _deserialize_json(data: dict) -> ListTableMetadataOutput:
     out: ListTableMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableMetadataList") is not None:
         import capo_athena.types.table_metadata_list
 
         out["table_metadata_list"] = (
-            capo_athena.types.table_metadata_list.deserialize_json(
+            capo_athena.types.table_metadata_list._deserialize_json(
                 data["TableMetadataList"]
             )
         )

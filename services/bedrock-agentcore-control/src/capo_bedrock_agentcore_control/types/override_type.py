@@ -12,5 +12,5 @@ OverrideType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OverrideType:
+def _deserialize_json(data: str) -> OverrideType:
     return cast(OverrideType, data)

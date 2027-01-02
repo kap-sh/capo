@@ -11,7 +11,7 @@ CustomVerificationEmailTemplatesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomVerificationEmailTemplatesList:
+def _deserialize_json(data: list) -> CustomVerificationEmailTemplatesList:
     import capo_sesv2.types.custom_verification_email_template_metadata
 
     out: CustomVerificationEmailTemplatesList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CustomVerificationEmailTemplatesList:
         if item is None:
             continue
         out.append(
-            capo_sesv2.types.custom_verification_email_template_metadata.deserialize_json(
+            capo_sesv2.types.custom_verification_email_template_metadata._deserialize_json(
                 item
             )
         )

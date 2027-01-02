@@ -17,11 +17,13 @@ class BatchGetWorkflowsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetWorkflowsRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetWorkflowsRequest) -> dict:
     out: dict = {}
     import capo_glue.types.workflow_names
 
-    out["Names"] = capo_glue.types.workflow_names.serialize_aws_json_1_1(value["names"])
+    out["Names"] = capo_glue.types.workflow_names._serialize_aws_json_1_1(
+        value["names"]
+    )
     if "include_graph" in value:
         out["IncludeGraph"] = value["include_graph"]
     return out

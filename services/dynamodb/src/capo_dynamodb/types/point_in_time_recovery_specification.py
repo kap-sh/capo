@@ -19,7 +19,7 @@ class PointInTimeRecoverySpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PointInTimeRecoverySpecification) -> dict:
+def _serialize_aws_json_1_0(value: PointInTimeRecoverySpecification) -> dict:
     out: dict = {}
     out["PointInTimeRecoveryEnabled"] = value["point_in_time_recovery_enabled"]
     if "recovery_period_in_days" in value:

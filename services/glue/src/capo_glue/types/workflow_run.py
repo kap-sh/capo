@@ -48,7 +48,7 @@ class WorkflowRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkflowRun:
+def _deserialize_aws_json_1_1(data: dict) -> WorkflowRun:
     out: WorkflowRun = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -60,26 +60,26 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowRun:
         import capo_glue.types.workflow_run_properties
 
         out["workflow_run_properties"] = (
-            capo_glue.types.workflow_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.workflow_run_properties._deserialize_aws_json_1_1(
                 data["WorkflowRunProperties"]
             )
         )
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["started_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["completed_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("Status") is not None:
         import capo_glue.types.workflow_run_status
 
-        out["status"] = capo_glue.types.workflow_run_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.workflow_run_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -88,21 +88,21 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowRun:
         import capo_glue.types.workflow_run_statistics
 
         out["statistics"] = (
-            capo_glue.types.workflow_run_statistics.deserialize_aws_json_1_1(
+            capo_glue.types.workflow_run_statistics._deserialize_aws_json_1_1(
                 data["Statistics"]
             )
         )
     if data.get("Graph") is not None:
         import capo_glue.types.workflow_graph
 
-        out["graph"] = capo_glue.types.workflow_graph.deserialize_aws_json_1_1(
+        out["graph"] = capo_glue.types.workflow_graph._deserialize_aws_json_1_1(
             data["Graph"]
         )
     if data.get("StartingEventBatchCondition") is not None:
         import capo_glue.types.starting_event_batch_condition
 
         out["starting_event_batch_condition"] = (
-            capo_glue.types.starting_event_batch_condition.deserialize_aws_json_1_1(
+            capo_glue.types.starting_event_batch_condition._deserialize_aws_json_1_1(
                 data["StartingEventBatchCondition"]
             )
         )

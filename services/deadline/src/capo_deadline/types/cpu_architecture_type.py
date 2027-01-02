@@ -9,9 +9,9 @@ CpuArchitectureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CpuArchitectureType) -> str:
+def _serialize_json(value: CpuArchitectureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CpuArchitectureType:
+def _deserialize_json(data: str) -> CpuArchitectureType:
     return cast(CpuArchitectureType, data)

@@ -14,25 +14,25 @@ class DescribeEnvironmentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentsResult:
     out: DescribeEnvironmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:
         import capo_cloud9.types.environment_list
 
         out["environments"] = (
-            capo_cloud9.types.environment_list.deserialize_aws_json_1_1(
+            capo_cloud9.types.environment_list._deserialize_aws_json_1_1(
                 data["environments"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeEnvironmentsResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeEnvironmentsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environments" in value:
         import capo_cloud9.types.environment_list
 
-        out["environments"] = capo_cloud9.types.environment_list.redact_sensitive(
+        out["environments"] = capo_cloud9.types.environment_list._redact_sensitive(
             value["environments"]
         )
     return out

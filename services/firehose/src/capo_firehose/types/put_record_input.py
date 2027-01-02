@@ -17,10 +17,10 @@ class PutRecordInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordInput) -> dict:
+def _serialize_aws_json_1_1(value: PutRecordInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     import capo_firehose.types.record
 
-    out["Record"] = capo_firehose.types.record.serialize_aws_json_1_1(value["record"])
+    out["Record"] = capo_firehose.types.record._serialize_aws_json_1_1(value["record"])
     return out

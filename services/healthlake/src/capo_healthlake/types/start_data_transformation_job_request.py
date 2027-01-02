@@ -35,19 +35,19 @@ class StartDataTransformationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartDataTransformationJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartDataTransformationJobRequest) -> dict:
     out: dict = {}
     import capo_healthlake.types.transformation_input_data_config
 
     out["InputDataConfig"] = (
-        capo_healthlake.types.transformation_input_data_config.serialize_aws_json_1_0(
+        capo_healthlake.types.transformation_input_data_config._serialize_aws_json_1_0(
             value["input_data_config"]
         )
     )
     import capo_healthlake.types.transformation_output_data_config
 
     out["OutputDataConfig"] = (
-        capo_healthlake.types.transformation_output_data_config.serialize_aws_json_1_0(
+        capo_healthlake.types.transformation_output_data_config._serialize_aws_json_1_0(
             value["output_data_config"]
         )
     )

@@ -13,21 +13,21 @@ __mapOfCaptionSelector: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: __mapOfCaptionSelector) -> dict:
+def _serialize_json(input_to_serialize: __mapOfCaptionSelector) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_mediaconvert.types.caption_selector
 
-        out[key] = capo_mediaconvert.types.caption_selector.serialize_json(value)
+        out[key] = capo_mediaconvert.types.caption_selector._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> __mapOfCaptionSelector:
+def _deserialize_json(data: dict) -> __mapOfCaptionSelector:
     out: __mapOfCaptionSelector = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_mediaconvert.types.caption_selector
 
-        out[key] = capo_mediaconvert.types.caption_selector.deserialize_json(value)
+        out[key] = capo_mediaconvert.types.caption_selector._deserialize_json(value)
     return out

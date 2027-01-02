@@ -9,9 +9,9 @@ CrawlerNameList: TypeAlias = list["capo_glue.types.name_string.NameString"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrawlerNameList) -> list:
+def _serialize_aws_json_1_1(value: CrawlerNameList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> CrawlerNameList:
+def _deserialize_aws_json_1_1(data: list) -> CrawlerNameList:
     return [item for item in data if item is not None]

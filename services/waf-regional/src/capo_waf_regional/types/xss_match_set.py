@@ -20,7 +20,7 @@ class XssMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> XssMatchSet:
+def _deserialize_aws_json_1_1(data: dict) -> XssMatchSet:
     out: XssMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("XssMatchSetId") is not None:
         out["xss_match_set_id"] = data["XssMatchSetId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> XssMatchSet:
         import capo_waf_regional.types.xss_match_tuples
 
         out["xss_match_tuples"] = (
-            capo_waf_regional.types.xss_match_tuples.deserialize_aws_json_1_1(
+            capo_waf_regional.types.xss_match_tuples._deserialize_aws_json_1_1(
                 data["XssMatchTuples"]
             )
         )

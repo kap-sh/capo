@@ -11,7 +11,7 @@ AuthEventsType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AuthEventsType:
+def _deserialize_aws_json_1_1(data: list) -> AuthEventsType:
     import capo_cognito_identity_provider.types.auth_event_type
 
     out: AuthEventsType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AuthEventsType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.auth_event_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.auth_event_type._deserialize_aws_json_1_1(
                 item
             )
         )

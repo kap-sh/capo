@@ -28,7 +28,7 @@ EvaluationModelConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationModelConfig) -> dict:
+def _serialize_json(value: EvaluationModelConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationModelConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: EvaluationModelConfig) -> dict:
         import capo_bedrock.types.evaluation_bedrock_model
 
         return {
-            "bedrockModel": capo_bedrock.types.evaluation_bedrock_model.serialize_json(
+            "bedrockModel": capo_bedrock.types.evaluation_bedrock_model._serialize_json(
                 value["bedrockModel"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: EvaluationModelConfig) -> dict:
         import capo_bedrock.types.evaluation_precomputed_inference_source
 
         return {
-            "precomputedInferenceSource": capo_bedrock.types.evaluation_precomputed_inference_source.serialize_json(
+            "precomputedInferenceSource": capo_bedrock.types.evaluation_precomputed_inference_source._serialize_json(
                 value["precomputedInferenceSource"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: EvaluationModelConfig) -> dict:
         raise SerializationError("EvaluationModelConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluationModelConfig:
+def _deserialize_json(data: dict) -> EvaluationModelConfig:
     if data.get("bedrockModel") is not None:
         import capo_bedrock.types.evaluation_bedrock_model
 
         return {
-            "bedrockModel": capo_bedrock.types.evaluation_bedrock_model.deserialize_json(
+            "bedrockModel": capo_bedrock.types.evaluation_bedrock_model._deserialize_json(
                 data["bedrockModel"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EvaluationModelConfig:
         import capo_bedrock.types.evaluation_precomputed_inference_source
 
         return {
-            "precomputedInferenceSource": capo_bedrock.types.evaluation_precomputed_inference_source.deserialize_json(
+            "precomputedInferenceSource": capo_bedrock.types.evaluation_precomputed_inference_source._deserialize_json(
                 data["precomputedInferenceSource"]
             )
         }
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> EvaluationModelConfig:
         raise DeserializationError("EvaluationModelConfig: no recognized variant key")
 
 
-def redact_sensitive(value: EvaluationModelConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationModelConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bedrockModel" in value:
         import capo_bedrock.types.evaluation_bedrock_model
 
         out["bedrockModel"] = (
-            capo_bedrock.types.evaluation_bedrock_model.redact_sensitive(
+            capo_bedrock.types.evaluation_bedrock_model._redact_sensitive(
                 value["bedrockModel"]
             )
         )

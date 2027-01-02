@@ -9,18 +9,18 @@ ZeroCapacityStrategy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ZeroCapacityStrategy) -> str:
+def _serialize_aws_json_1_1(value: ZeroCapacityStrategy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ZeroCapacityStrategy:
+def _deserialize_aws_json_1_1(data: str) -> ZeroCapacityStrategy:
     return cast(ZeroCapacityStrategy, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ZeroCapacityStrategy) -> str:
+def _serialize_cbor(value: ZeroCapacityStrategy) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ZeroCapacityStrategy:
+def _deserialize_cbor(data: str) -> ZeroCapacityStrategy:
     return cast(ZeroCapacityStrategy, data)

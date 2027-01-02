@@ -20,13 +20,13 @@ class GetPricingPlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPricingPlanResponse:
+def _deserialize_json(data: dict) -> GetPricingPlanResponse:
     out: GetPricingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("currentPricingPlan") is not None:
         import capo_iottwinmaker.types.pricing_plan
 
         out["current_pricing_plan"] = (
-            capo_iottwinmaker.types.pricing_plan.deserialize_json(
+            capo_iottwinmaker.types.pricing_plan._deserialize_json(
                 data["currentPricingPlan"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetPricingPlanResponse:
         import capo_iottwinmaker.types.pricing_plan
 
         out["pending_pricing_plan"] = (
-            capo_iottwinmaker.types.pricing_plan.deserialize_json(
+            capo_iottwinmaker.types.pricing_plan._deserialize_json(
                 data["pendingPricingPlan"]
             )
         )

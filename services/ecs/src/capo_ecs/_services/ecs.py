@@ -460,7 +460,7 @@ class ECSClient:
         self.task_resource = TaskResource(self)
         self.task_set_resource = TaskSetResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ECSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -548,7 +548,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ContinueServiceDeployment")
         )
         input_: capo_ecs.types.continue_service_deployment_request.ContinueServiceDeploymentRequest = {
@@ -611,7 +611,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountSetting")
         )
         input_: capo_ecs.types.delete_account_setting_request.DeleteAccountSettingRequest = {
@@ -672,11 +672,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.deregister_task_definition_response
 
-            return capo_ecs.types.deregister_task_definition_response.redact_sensitive(
+            return capo_ecs.types.deregister_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeregisterTaskDefinition", redact_output=_redact_output),
         )
@@ -740,11 +740,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_task_definition_response
 
-            return capo_ecs.types.describe_task_definition_response.redact_sensitive(
+            return capo_ecs.types.describe_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTaskDefinition", redact_output=_redact_output),
         )
@@ -797,7 +797,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DiscoverPollEndpoint")
         )
         input_: capo_ecs.types.discover_poll_endpoint_request.DiscoverPollEndpointRequest = {}
@@ -867,7 +867,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountSettings")
         )
         input_: capo_ecs.types.list_account_settings_request.ListAccountSettingsRequest = {}
@@ -960,7 +960,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServicesByNamespace")
         )
         input_: capo_ecs.types.list_services_by_namespace_request.ListServicesByNamespaceRequest = {
@@ -1043,7 +1043,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ecs.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1109,7 +1109,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTaskDefinitionFamilies")
         )
         input_: capo_ecs.types.list_task_definition_families_request.ListTaskDefinitionFamiliesRequest = {}
@@ -1205,7 +1205,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSetting")
         )
         input_: capo_ecs.types.put_account_setting_request.PutAccountSettingRequest = {
@@ -1264,7 +1264,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSettingDefault")
         )
         input_: capo_ecs.types.put_account_setting_default_request.PutAccountSettingDefaultRequest = {
@@ -1324,7 +1324,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ecs.types.tag_resource_request.TagResourceRequest = {
@@ -1383,7 +1383,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ecs.types.untag_resource_request.UntagResourceRequest = {
@@ -1454,7 +1454,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityProvider")
         )
         input_: capo_ecs.types.create_capacity_provider_request.CreateCapacityProviderRequest = {
@@ -1528,7 +1528,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCapacityProvider")
         )
         input_: capo_ecs.types.update_capacity_provider_request.UpdateCapacityProviderRequest = {
@@ -1593,7 +1593,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_ecs.types.delete_capacity_provider_request.DeleteCapacityProviderRequest = {
@@ -1665,7 +1665,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityProviders")
         )
         input_: capo_ecs.types.describe_capacity_providers_request.DescribeCapacityProvidersRequest = {}
@@ -1743,7 +1743,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_ecs.types.update_cluster_request.UpdateClusterRequest = {
@@ -1809,7 +1809,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_ecs.types.delete_cluster_request.DeleteClusterRequest = {
@@ -1878,7 +1878,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutClusterCapacityProviders")
         )
         input_: capo_ecs.types.put_cluster_capacity_providers_request.PutClusterCapacityProvidersRequest = {
@@ -1940,7 +1940,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterSettings")
         )
         input_: capo_ecs.types.update_cluster_settings_request.UpdateClusterSettingsRequest = {
@@ -2014,7 +2014,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_ecs.types.create_cluster_request.CreateClusterRequest = {}
@@ -2087,7 +2087,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterContainerInstance")
         )
         input_: capo_ecs.types.deregister_container_instance_request.DeregisterContainerInstanceRequest = {
@@ -2147,7 +2147,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusters")
         )
         input_: capo_ecs.types.describe_clusters_request.DescribeClustersRequest = {}
@@ -2218,9 +2218,9 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.execute_command_response
 
-            return capo_ecs.types.execute_command_response.redact_sensitive(output)
+            return capo_ecs.types.execute_command_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExecuteCommand", redact_output=_redact_output),
         )
@@ -2292,7 +2292,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttributes")
         )
         input_: capo_ecs.types.list_attributes_request.ListAttributesRequest = {
@@ -2388,7 +2388,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_ecs.types.list_clusters_request.ListClustersRequest = {}
@@ -2477,7 +2477,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContainerInstances")
         )
         input_: capo_ecs.types.list_container_instances_request.ListContainerInstancesRequest = {}
@@ -2566,7 +2566,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitAttachmentStateChanges")
         )
         input_: capo_ecs.types.submit_attachment_state_changes_request.SubmitAttachmentStateChangesRequest = {
@@ -2633,7 +2633,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitContainerStateChange")
         )
         input_: capo_ecs.types.submit_container_state_change_request.SubmitContainerStateChangeRequest = {}
@@ -2722,7 +2722,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitTaskStateChange")
         )
         input_: capo_ecs.types.submit_task_state_change_request.SubmitTaskStateChangeRequest = {}
@@ -2798,7 +2798,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttributes")
         )
         input_: capo_ecs.types.delete_attributes_request.DeleteAttributesRequest = {
@@ -2861,7 +2861,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContainerInstances")
         )
         input_: capo_ecs.types.describe_container_instances_request.DescribeContainerInstancesRequest = {
@@ -2941,7 +2941,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_ecs.types.list_tasks_request.ListTasksRequest = {}
@@ -3056,7 +3056,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAttributes")
         )
         input_: capo_ecs.types.put_attributes_request.PutAttributesRequest = {
@@ -3127,7 +3127,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterContainerInstance")
         )
         input_: capo_ecs.types.register_container_instance_request.RegisterContainerInstanceRequest = {}
@@ -3205,7 +3205,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContainerAgent")
         )
         input_: capo_ecs.types.update_container_agent_request.UpdateContainerAgentRequest = {
@@ -3266,7 +3266,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContainerInstancesState")
         )
         input_: capo_ecs.types.update_container_instances_state_request.UpdateContainerInstancesStateRequest = {
@@ -3325,7 +3325,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDaemonDeployments")
         )
         input_: capo_ecs.types.describe_daemon_deployments_request.DescribeDaemonDeploymentsRequest = {
@@ -3547,7 +3547,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDaemon")
         )
         input_: capo_ecs.types.create_daemon_request.CreateDaemonRequest = {
@@ -3623,7 +3623,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDaemon")
         )
         input_: capo_ecs.types.delete_daemon_request.DeleteDaemonRequest = {
@@ -3680,7 +3680,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDaemon")
         )
         input_: capo_ecs.types.describe_daemon_request.DescribeDaemonRequest = {
@@ -3802,7 +3802,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDaemonDeployments")
         )
         input_: capo_ecs.types.list_daemon_deployments_request.ListDaemonDeploymentsRequest = {
@@ -3874,7 +3874,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDaemons")
         )
         input_: capo_ecs.types.list_daemons_request.ListDaemonsRequest = {}
@@ -3957,7 +3957,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDaemon")
         )
         input_: capo_ecs.types.update_daemon_request.UpdateDaemonRequest = {
@@ -4025,7 +4025,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDaemonRevisions")
         )
         input_: capo_ecs.types.describe_daemon_revisions_request.DescribeDaemonRevisionsRequest = {
@@ -4079,7 +4079,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDaemonTaskDefinition")
         )
         input_: capo_ecs.types.delete_daemon_task_definition_request.DeleteDaemonTaskDefinitionRequest = {
@@ -4138,11 +4138,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_daemon_task_definition_response
 
-            return capo_ecs.types.describe_daemon_task_definition_response.redact_sensitive(
+            return capo_ecs.types.describe_daemon_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDaemonTaskDefinition", redact_output=_redact_output
@@ -4331,7 +4331,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDaemonTaskDefinitions")
         )
         input_: capo_ecs.types.list_daemon_task_definitions_request.ListDaemonTaskDefinitionsRequest = {}
@@ -4421,13 +4421,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_daemon_task_definition_request
 
-            return (
-                capo_ecs.types.register_daemon_task_definition_request.redact_sensitive(
-                    input_
-                )
+            return capo_ecs.types.register_daemon_task_definition_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterDaemonTaskDefinition", redact_input=_redact_input
@@ -4506,7 +4504,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateGatewayWithCluster")
         )
         input_: capo_ecs.types.associate_gateway_with_cluster_request.AssociateGatewayWithClusterRequest = {
@@ -4578,7 +4576,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_ecs.types.create_gateway_request.CreateGatewayRequest = {
@@ -4645,7 +4643,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_ecs.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -4701,7 +4699,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGateway")
         )
         input_: capo_ecs.types.describe_gateway_request.DescribeGatewayRequest = {
@@ -4761,7 +4759,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGatewayResources")
         )
         input_: capo_ecs.types.describe_gateway_resources_request.DescribeGatewayResourcesRequest = {
@@ -4825,7 +4823,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateGatewayFromCluster")
         )
         input_: capo_ecs.types.disassociate_gateway_from_cluster_request.DisassociateGatewayFromClusterRequest = {
@@ -4891,7 +4889,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGatewayClusterAssociations")
         )
         input_: capo_ecs.types.list_gateway_cluster_associations_request.ListGatewayClusterAssociationsRequest = {}
@@ -4990,7 +4988,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_ecs.types.list_gateways_request.ListGatewaysRequest = {}
@@ -5092,7 +5090,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGateway")
         )
         input_: capo_ecs.types.update_gateway_request.UpdateGatewayRequest = {
@@ -5156,7 +5154,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGatewayRoute")
         )
         input_: capo_ecs.types.describe_gateway_route_request.DescribeGatewayRouteRequest = {
@@ -5226,7 +5224,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGatewayRoutes")
         )
         input_: capo_ecs.types.list_gateway_routes_request.ListGatewayRoutesRequest = {}
@@ -5333,7 +5331,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceDeployments")
         )
         input_: capo_ecs.types.describe_service_deployments_request.DescribeServiceDeploymentsRequest = {
@@ -5396,7 +5394,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServicePrimaryTaskSet")
         )
         input_: capo_ecs.types.update_service_primary_task_set_request.UpdateServicePrimaryTaskSetRequest = {
@@ -5490,7 +5488,7 @@ class ECSClient:
             import capo_ecs.types.create_express_gateway_service_request
 
             return (
-                capo_ecs.types.create_express_gateway_service_request.redact_sensitive(
+                capo_ecs.types.create_express_gateway_service_request._redact_sensitive(
                     input_
                 )
             )
@@ -5500,13 +5498,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.create_express_gateway_service_response
 
-            return (
-                capo_ecs.types.create_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.create_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateExpressGatewayService",
@@ -5692,7 +5688,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_ecs.types.create_service_request.CreateServiceRequest = {
@@ -5805,13 +5801,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.delete_express_gateway_service_response
 
-            return (
-                capo_ecs.types.delete_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.delete_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteExpressGatewayService", redact_output=_redact_output
@@ -5874,7 +5868,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_ecs.types.delete_service_request.DeleteServiceRequest = {
@@ -5938,11 +5932,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_express_gateway_service_response
 
-            return capo_ecs.types.describe_express_gateway_service_response.redact_sensitive(
+            return capo_ecs.types.describe_express_gateway_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeExpressGatewayService", redact_output=_redact_output
@@ -6010,7 +6004,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServices")
         )
         input_: capo_ecs.types.describe_services_request.DescribeServicesRequest = {
@@ -6230,7 +6224,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceDeployments")
         )
         input_: capo_ecs.types.list_service_deployments_request.ListServiceDeploymentsRequest = {
@@ -6309,7 +6303,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_ecs.types.list_services_request.ListServicesRequest = {}
@@ -6416,7 +6410,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopServiceDeployment")
         )
         input_: capo_ecs.types.stop_service_deployment_request.StopServiceDeploymentRequest = {
@@ -6504,7 +6498,7 @@ class ECSClient:
             import capo_ecs.types.update_express_gateway_service_request
 
             return (
-                capo_ecs.types.update_express_gateway_service_request.redact_sensitive(
+                capo_ecs.types.update_express_gateway_service_request._redact_sensitive(
                     input_
                 )
             )
@@ -6514,13 +6508,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.update_express_gateway_service_response
 
-            return (
-                capo_ecs.types.update_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.update_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateExpressGatewayService",
@@ -6695,7 +6687,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_ecs.types.update_service_request.UpdateServiceRequest = {
@@ -6804,7 +6796,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceRevisions")
         )
         input_: capo_ecs.types.describe_service_revisions_request.DescribeServiceRevisionsRequest = {
@@ -6865,11 +6857,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.delete_task_definitions_response
 
-            return capo_ecs.types.delete_task_definitions_response.redact_sensitive(
+            return capo_ecs.types.delete_task_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTaskDefinitions", redact_output=_redact_output),
         )
@@ -6938,7 +6930,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTaskDefinitions")
         )
         input_: capo_ecs.types.list_task_definitions_request.ListTaskDefinitionsRequest = {}
@@ -7088,7 +7080,7 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_task_definition_request
 
-            return capo_ecs.types.register_task_definition_request.redact_sensitive(
+            return capo_ecs.types.register_task_definition_request._redact_sensitive(
                 input_
             )
 
@@ -7097,11 +7089,11 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_task_definition_response
 
-            return capo_ecs.types.register_task_definition_response.redact_sensitive(
+            return capo_ecs.types.register_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterTaskDefinition",
@@ -7205,9 +7197,9 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_tasks_response
 
-            return capo_ecs.types.describe_tasks_response.redact_sensitive(output)
+            return capo_ecs.types.describe_tasks_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTasks", redact_output=_redact_output),
         )
@@ -7397,7 +7389,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTaskProtection")
         )
         input_: capo_ecs.types.get_task_protection_request.GetTaskProtectionRequest = {
@@ -7508,16 +7500,16 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.run_task_request
 
-            return capo_ecs.types.run_task_request.redact_sensitive(input_)
+            return capo_ecs.types.run_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ecs.types.run_task_response.RunTaskResponse",
         ) -> dict[str, Any]:
             import capo_ecs.types.run_task_response
 
-            return capo_ecs.types.run_task_response.redact_sensitive(output)
+            return capo_ecs.types.run_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RunTask", redact_input=_redact_input, redact_output=_redact_output
@@ -7645,16 +7637,16 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.start_task_request
 
-            return capo_ecs.types.start_task_request.redact_sensitive(input_)
+            return capo_ecs.types.start_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ecs.types.start_task_response.StartTaskResponse",
         ) -> dict[str, Any]:
             import capo_ecs.types.start_task_response
 
-            return capo_ecs.types.start_task_response.redact_sensitive(output)
+            return capo_ecs.types.start_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTask", redact_input=_redact_input, redact_output=_redact_output
@@ -7742,9 +7734,9 @@ class ECSClient:
         ) -> dict[str, Any]:
             import capo_ecs.types.stop_task_response
 
-            return capo_ecs.types.stop_task_response.redact_sensitive(output)
+            return capo_ecs.types.stop_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTask", redact_output=_redact_output)
         )
         input_: capo_ecs.types.stop_task_request.StopTaskRequest = {"task": task}
@@ -7819,7 +7811,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTaskProtection")
         )
         input_: capo_ecs.types.update_task_protection_request.UpdateTaskProtectionRequest = {
@@ -7889,7 +7881,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTaskSet")
         )
         input_: capo_ecs.types.update_task_set_request.UpdateTaskSetRequest = {
@@ -7958,7 +7950,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTaskSet")
         )
         input_: capo_ecs.types.delete_task_set_request.DeleteTaskSetRequest = {
@@ -8054,7 +8046,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTaskSet")
         )
         input_: capo_ecs.types.create_task_set_request.CreateTaskSetRequest = {
@@ -8140,7 +8132,7 @@ class ECSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTaskSets")
         )
         input_: capo_ecs.types.describe_task_sets_request.DescribeTaskSetsRequest = {

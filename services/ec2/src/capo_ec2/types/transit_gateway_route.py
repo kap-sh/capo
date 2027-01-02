@@ -41,7 +41,7 @@ class TransitGatewayRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayRoute:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayRoute:
     out: TransitGatewayRoute = {}  # type: ignore[typeddict-item]
     child_destination_cidr_block = el.find("destinationCidrBlock")
     if child_destination_cidr_block is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayRoute:
         import capo_ec2.types.transit_gateway_route_attachment_list
 
         out["transit_gateway_attachments"] = (
-            capo_ec2.types.transit_gateway_route_attachment_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_route_attachment_list._deserialize_ec2_query(
                 child_transit_gateway_attachments
             )
         )
@@ -69,14 +69,16 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayRoute:
     if child_type is not None:
         import capo_ec2.types.transit_gateway_route_type
 
-        out["type"] = capo_ec2.types.transit_gateway_route_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.transit_gateway_route_type._deserialize_ec2_query(
             child_type
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.transit_gateway_route_state
 
-        out["state"] = capo_ec2.types.transit_gateway_route_state.deserialize_ec2_query(
-            child_state
+        out["state"] = (
+            capo_ec2.types.transit_gateway_route_state._deserialize_ec2_query(
+                child_state
+            )
         )
     return out

@@ -21,17 +21,17 @@ class VersioningConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: VersioningConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: VersioningConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "mfa_delete" in value:
         import capo_s3_control.types.mfa_delete
 
-        capo_s3_control.types.mfa_delete.serialize_xml(
+        capo_s3_control.types.mfa_delete._serialize_xml(
             value["mfa_delete"], el, "MfaDelete"
         )
     if "status" in value:
         import capo_s3_control.types.bucket_versioning_status
 
-        capo_s3_control.types.bucket_versioning_status.serialize_xml(
+        capo_s3_control.types.bucket_versioning_status._serialize_xml(
             value["status"], el, "Status"
         )

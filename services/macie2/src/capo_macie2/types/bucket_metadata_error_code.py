@@ -10,5 +10,5 @@ BucketMetadataErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BucketMetadataErrorCode:
+def _deserialize_json(data: str) -> BucketMetadataErrorCode:
     return cast(BucketMetadataErrorCode, data)

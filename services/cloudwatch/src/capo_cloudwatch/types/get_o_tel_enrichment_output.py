@@ -35,13 +35,13 @@ class GetOTelEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
     out: GetOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_cloudwatch.types.o_tel_enrichment_status
 
         out["status"] = (
-            capo_cloudwatch.types.o_tel_enrichment_status.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["include_filters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._deserialize_aws_json_1_0(
                 data["IncludeFilters"]
             )
         )
@@ -57,20 +57,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["exclude_filters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._deserialize_aws_json_1_0(
                 data["ExcludeFilters"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     if data.get("EnableTagEnrichment") is not None:
@@ -79,21 +79,23 @@ def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
+def _deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
     out: GetOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudwatch.types.o_tel_enrichment_status
 
-        out["status"] = capo_cloudwatch.types.o_tel_enrichment_status.deserialize_query(
-            child_status
+        out["status"] = (
+            capo_cloudwatch.types.o_tel_enrichment_status._deserialize_query(
+                child_status
+            )
         )
     child_include_filters = el.find("IncludeFilters")
     if child_include_filters is not None:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["include_filters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.deserialize_query(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._deserialize_query(
                 child_include_filters
             )
         )
@@ -102,7 +104,7 @@ def deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["exclude_filters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.deserialize_query(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._deserialize_query(
                 child_exclude_filters
             )
         )
@@ -110,14 +112,14 @@ def deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
     if child_created_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_created_at
         )
     child_updated_at = el.find("UpdatedAt")
     if child_updated_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_updated_at
         )
     child_enable_tag_enrichment = el.find("EnableTagEnrichment")
@@ -129,19 +131,19 @@ def deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetOTelEnrichmentOutput:
+def _deserialize_cbor(data: dict) -> GetOTelEnrichmentOutput:
     out: GetOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_cloudwatch.types.o_tel_enrichment_status
 
-        out["status"] = capo_cloudwatch.types.o_tel_enrichment_status.deserialize_cbor(
+        out["status"] = capo_cloudwatch.types.o_tel_enrichment_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("IncludeFilters") is not None:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["include_filters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.deserialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._deserialize_cbor(
                 data["IncludeFilters"]
             )
         )
@@ -149,20 +151,20 @@ def deserialize_cbor(data: dict) -> GetOTelEnrichmentOutput:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["exclude_filters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.deserialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._deserialize_cbor(
                 data["ExcludeFilters"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["created_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     if data.get("EnableTagEnrichment") is not None:

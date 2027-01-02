@@ -54,7 +54,7 @@ class Association(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Association:
+def _deserialize_aws_json_1_1(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -69,19 +69,19 @@ def deserialize_aws_json_1_1(data: dict) -> Association:
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("LastExecutionDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_execution_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_execution_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastExecutionDate"]
         )
     if data.get("Overview") is not None:
         import capo_ssm.types.association_overview
 
-        out["overview"] = capo_ssm.types.association_overview.deserialize_aws_json_1_1(
+        out["overview"] = capo_ssm.types.association_overview._deserialize_aws_json_1_1(
             data["Overview"]
         )
     if data.get("ScheduleExpression") is not None:
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> Association:
     if data.get("TargetMaps") is not None:
         import capo_ssm.types.target_maps
 
-        out["target_maps"] = capo_ssm.types.target_maps.deserialize_aws_json_1_1(
+        out["target_maps"] = capo_ssm.types.target_maps._deserialize_aws_json_1_1(
             data["TargetMaps"]
         )
     return out

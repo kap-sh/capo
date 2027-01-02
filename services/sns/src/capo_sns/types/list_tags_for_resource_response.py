@@ -16,11 +16,11 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListTagsForResourceResponse:
+def _deserialize_query(el: Element) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_sns.types.tag_list
 
-        out["tags"] = capo_sns.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_sns.types.tag_list._deserialize_query(child_tags)
     return out

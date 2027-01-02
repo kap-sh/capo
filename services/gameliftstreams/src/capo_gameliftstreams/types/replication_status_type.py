@@ -9,5 +9,5 @@ ReplicationStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReplicationStatusType:
+def _deserialize_json(data: str) -> ReplicationStatusType:
     return cast(ReplicationStatusType, data)

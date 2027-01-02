@@ -8,6 +8,6 @@ class DeletePublicKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePublicKeyResponse:
+def _deserialize_json(data: dict) -> DeletePublicKeyResponse:
     out: DeletePublicKeyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -13,18 +13,18 @@ TableConfigurations: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: TableConfigurations) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: TableConfigurations) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bcm_data_exports.types.table_properties
 
-        out[key] = capo_bcm_data_exports.types.table_properties.serialize_aws_json_1_1(
+        out[key] = capo_bcm_data_exports.types.table_properties._serialize_aws_json_1_1(
             value
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TableConfigurations:
+def _deserialize_aws_json_1_1(data: dict) -> TableConfigurations:
     out: TableConfigurations = {}
     for key, value in data.items():
         if value is None:
@@ -32,6 +32,8 @@ def deserialize_aws_json_1_1(data: dict) -> TableConfigurations:
         import capo_bcm_data_exports.types.table_properties
 
         out[key] = (
-            capo_bcm_data_exports.types.table_properties.deserialize_aws_json_1_1(value)
+            capo_bcm_data_exports.types.table_properties._deserialize_aws_json_1_1(
+                value
+            )
         )
     return out

@@ -22,7 +22,7 @@ class WriteRecordsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WriteRecordsRequest) -> dict:
+def _serialize_aws_json_1_0(value: WriteRecordsRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: WriteRecordsRequest) -> dict:
         import capo_timestream_write.types.record
 
         out["CommonAttributes"] = (
-            capo_timestream_write.types.record.serialize_aws_json_1_0(
+            capo_timestream_write.types.record._serialize_aws_json_1_0(
                 value["common_attributes"]
             )
         )
     import capo_timestream_write.types.records
 
-    out["Records"] = capo_timestream_write.types.records.serialize_aws_json_1_0(
+    out["Records"] = capo_timestream_write.types.records._serialize_aws_json_1_0(
         value["records"]
     )
     return out

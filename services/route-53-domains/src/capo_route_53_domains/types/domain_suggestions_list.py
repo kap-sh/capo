@@ -11,7 +11,7 @@ DomainSuggestionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DomainSuggestionsList:
+def _deserialize_aws_json_1_1(data: list) -> DomainSuggestionsList:
     import capo_route_53_domains.types.domain_suggestion
 
     out: DomainSuggestionsList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> DomainSuggestionsList:
         if item is None:
             continue
         out.append(
-            capo_route_53_domains.types.domain_suggestion.deserialize_aws_json_1_1(item)
+            capo_route_53_domains.types.domain_suggestion._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DomainSuggestionsList:
+def _deserialize_cbor(data: list) -> DomainSuggestionsList:
     import capo_route_53_domains.types.domain_suggestion
 
     out: DomainSuggestionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_route_53_domains.types.domain_suggestion.deserialize_cbor(item))
+        out.append(
+            capo_route_53_domains.types.domain_suggestion._deserialize_cbor(item)
+        )
     return out

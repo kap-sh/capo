@@ -23,7 +23,7 @@ class UpdateMonitorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorRequest) -> dict:
+def _serialize_json(value: UpdateMonitorRequest) -> dict:
     out: dict = {}
     if "subdomain" in value:
         out["subdomain"] = value["subdomain"]

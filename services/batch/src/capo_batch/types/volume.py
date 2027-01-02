@@ -27,19 +27,19 @@ class Volume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Volume) -> dict:
+def _serialize_json(value: Volume) -> dict:
     out: dict = {}
     if "host" in value:
         import capo_batch.types.host
 
-        out["host"] = capo_batch.types.host.serialize_json(value["host"])
+        out["host"] = capo_batch.types.host._serialize_json(value["host"])
     if "name" in value:
         out["name"] = value["name"]
     if "efs_volume_configuration" in value:
         import capo_batch.types.efs_volume_configuration
 
         out["efsVolumeConfiguration"] = (
-            capo_batch.types.efs_volume_configuration.serialize_json(
+            capo_batch.types.efs_volume_configuration._serialize_json(
                 value["efs_volume_configuration"]
             )
         )
@@ -47,26 +47,26 @@ def serialize_json(value: Volume) -> dict:
         import capo_batch.types.s3_files_volume_configuration
 
         out["s3filesVolumeConfiguration"] = (
-            capo_batch.types.s3_files_volume_configuration.serialize_json(
+            capo_batch.types.s3_files_volume_configuration._serialize_json(
                 value["s3files_volume_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Volume:
+def _deserialize_json(data: dict) -> Volume:
     out: Volume = {}  # type: ignore[typeddict-item]
     if data.get("host") is not None:
         import capo_batch.types.host
 
-        out["host"] = capo_batch.types.host.deserialize_json(data["host"])
+        out["host"] = capo_batch.types.host._deserialize_json(data["host"])
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("efsVolumeConfiguration") is not None:
         import capo_batch.types.efs_volume_configuration
 
         out["efs_volume_configuration"] = (
-            capo_batch.types.efs_volume_configuration.deserialize_json(
+            capo_batch.types.efs_volume_configuration._deserialize_json(
                 data["efsVolumeConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Volume:
         import capo_batch.types.s3_files_volume_configuration
 
         out["s3files_volume_configuration"] = (
-            capo_batch.types.s3_files_volume_configuration.deserialize_json(
+            capo_batch.types.s3_files_volume_configuration._deserialize_json(
                 data["s3filesVolumeConfiguration"]
             )
         )

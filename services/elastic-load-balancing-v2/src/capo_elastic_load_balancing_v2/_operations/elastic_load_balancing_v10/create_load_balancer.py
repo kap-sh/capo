@@ -59,55 +59,55 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AllocationIdNotFound":
-            raise capo_elastic_load_balancing_v2.errors.allocation_id_not_found_exception.AllocationIdNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.allocation_id_not_found_exception.AllocationIdNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "AvailabilityZoneNotSupported":
-            raise capo_elastic_load_balancing_v2.errors.availability_zone_not_supported_exception.AvailabilityZoneNotSupportedException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.availability_zone_not_supported_exception.AvailabilityZoneNotSupportedException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateLoadBalancerName":
-            raise capo_elastic_load_balancing_v2.errors.duplicate_load_balancer_name_exception.DuplicateLoadBalancerNameException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.duplicate_load_balancer_name_exception.DuplicateLoadBalancerNameException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateTagKeys":
-            raise capo_elastic_load_balancing_v2.errors.duplicate_tag_keys_exception.DuplicateTagKeysException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.duplicate_tag_keys_exception.DuplicateTagKeysException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "InvalidScheme":
-            raise capo_elastic_load_balancing_v2.errors.invalid_scheme_exception.InvalidSchemeException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_scheme_exception.InvalidSchemeException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSecurityGroup":
-            raise capo_elastic_load_balancing_v2.errors.invalid_security_group_exception.InvalidSecurityGroupException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_security_group_exception.InvalidSecurityGroupException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_elastic_load_balancing_v2.errors.invalid_subnet_exception.InvalidSubnetException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_subnet_exception.InvalidSubnetException._from_query(
                 error_el, message, response=response
             )
         case "OperationNotPermitted":
-            raise capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception.OperationNotPermittedException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception.OperationNotPermittedException._from_query(
                 error_el, message, response=response
             )
         case "ResourceInUse":
-            raise capo_elastic_load_balancing_v2.errors.resource_in_use_exception.ResourceInUseException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.resource_in_use_exception.ResourceInUseException._from_query(
                 error_el, message, response=response
             )
         case "SubnetNotFound":
-            raise capo_elastic_load_balancing_v2.errors.subnet_not_found_exception.SubnetNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.subnet_not_found_exception.SubnetNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TooManyLoadBalancers":
-            raise capo_elastic_load_balancing_v2.errors.too_many_load_balancers_exception.TooManyLoadBalancersException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_load_balancers_exception.TooManyLoadBalancersException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTags":
-            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -119,7 +119,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.create_load_balancer_output.CreateLoadBalancerOutput:
     root = fromstring(response.read())
     result = root.find("CreateLoadBalancerResult")
-    out: capo_elastic_load_balancing_v2.types.create_load_balancer_output.CreateLoadBalancerOutput = capo_elastic_load_balancing_v2.types.create_load_balancer_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.create_load_balancer_output.CreateLoadBalancerOutput = capo_elastic_load_balancing_v2.types.create_load_balancer_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -130,7 +130,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.create_load_balancer_output.CreateLoadBalancerOutput:
     root = fromstring(await response.aread())
     result = root.find("CreateLoadBalancerResult")
-    out: capo_elastic_load_balancing_v2.types.create_load_balancer_output.CreateLoadBalancerOutput = capo_elastic_load_balancing_v2.types.create_load_balancer_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.create_load_balancer_output.CreateLoadBalancerOutput = capo_elastic_load_balancing_v2.types.create_load_balancer_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -184,7 +184,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateLoadBalancer"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.create_load_balancer_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.create_load_balancer_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

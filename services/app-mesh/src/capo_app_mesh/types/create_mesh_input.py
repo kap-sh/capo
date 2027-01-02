@@ -22,17 +22,17 @@ class CreateMeshInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMeshInput) -> dict:
+def _serialize_json(value: CreateMeshInput) -> dict:
     out: dict = {}
     out["meshName"] = value["mesh_name"]
     if "spec" in value:
         import capo_app_mesh.types.mesh_spec
 
-        out["spec"] = capo_app_mesh.types.mesh_spec.serialize_json(value["spec"])
+        out["spec"] = capo_app_mesh.types.mesh_spec._serialize_json(value["spec"])
     if "tags" in value:
         import capo_app_mesh.types.tag_list
 
-        out["tags"] = capo_app_mesh.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_app_mesh.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

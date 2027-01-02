@@ -8,6 +8,6 @@ class UnspecifiedFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnspecifiedFlowValidationDetails:
+def _deserialize_json(data: dict) -> UnspecifiedFlowValidationDetails:
     out: UnspecifiedFlowValidationDetails = {}  # type: ignore[typeddict-item]
     return out

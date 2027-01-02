@@ -14,14 +14,14 @@ class AwsEc2LaunchTemplateDataMonitoringDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataMonitoringDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataMonitoringDetails) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataMonitoringDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataMonitoringDetails:
     out: AwsEc2LaunchTemplateDataMonitoringDetails = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

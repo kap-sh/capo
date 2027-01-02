@@ -20,7 +20,7 @@ class ComputePlatform(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputePlatform) -> dict:
+def _serialize_json(value: ComputePlatform) -> dict:
     out: dict = {}
     if "vendor" in value:
         out["vendor"] = value["vendor"]

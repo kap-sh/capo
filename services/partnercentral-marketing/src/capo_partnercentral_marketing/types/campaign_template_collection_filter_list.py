@@ -11,13 +11,13 @@ CampaignTemplateCollectionFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignTemplateCollectionFilterList) -> list:
+def _serialize_cbor(value: CampaignTemplateCollectionFilterList) -> list:
     import capo_partnercentral_marketing.types.campaign_template_collection
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_marketing.types.campaign_template_collection.serialize_cbor(
+            capo_partnercentral_marketing.types.campaign_template_collection._serialize_cbor(
                 item
             )
         )

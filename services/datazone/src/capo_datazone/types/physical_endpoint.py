@@ -35,12 +35,12 @@ class PhysicalEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhysicalEndpoint:
+def _deserialize_json(data: dict) -> PhysicalEndpoint:
     out: PhysicalEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("awsLocation") is not None:
         import capo_datazone.types.aws_location
 
-        out["aws_location"] = capo_datazone.types.aws_location.deserialize_json(
+        out["aws_location"] = capo_datazone.types.aws_location._deserialize_json(
             data["awsLocation"]
         )
     if data.get("glueConnectionName") is not None:
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> PhysicalEndpoint:
         import capo_datazone.types.glue_connection_names
 
         out["glue_connection_names"] = (
-            capo_datazone.types.glue_connection_names.deserialize_json(
+            capo_datazone.types.glue_connection_names._deserialize_json(
                 data["glueConnectionNames"]
             )
         )
     if data.get("glueConnection") is not None:
         import capo_datazone.types.glue_connection
 
-        out["glue_connection"] = capo_datazone.types.glue_connection.deserialize_json(
+        out["glue_connection"] = capo_datazone.types.glue_connection._deserialize_json(
             data["glueConnection"]
         )
     if data.get("enableTrustedIdentityPropagation") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PhysicalEndpoint:
     if data.get("protocol") is not None:
         import capo_datazone.types.protocol
 
-        out["protocol"] = capo_datazone.types.protocol.deserialize_json(
+        out["protocol"] = capo_datazone.types.protocol._deserialize_json(
             data["protocol"]
         )
     if data.get("stage") is not None:
@@ -78,12 +78,12 @@ def deserialize_json(data: dict) -> PhysicalEndpoint:
     return out
 
 
-def redact_sensitive(value: PhysicalEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: PhysicalEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glue_connection" in value:
         import capo_datazone.types.glue_connection
 
-        out["glue_connection"] = capo_datazone.types.glue_connection.redact_sensitive(
+        out["glue_connection"] = capo_datazone.types.glue_connection._redact_sensitive(
             value["glue_connection"]
         )
     return out

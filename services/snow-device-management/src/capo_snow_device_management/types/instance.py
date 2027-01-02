@@ -46,7 +46,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Instance:
+def _deserialize_json(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("imageId") is not None:
         out["image_id"] = data["imageId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_snow_device_management.types.instance_state
 
         out["state"] = (
-            capo_snow_device_management.types.instance_state.deserialize_json(
+            capo_snow_device_management.types.instance_state._deserialize_json(
                 data["state"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_snow_device_management.types.instance_block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_snow_device_management.types.instance_block_device_mapping_list.deserialize_json(
+            capo_snow_device_management.types.instance_block_device_mapping_list._deserialize_json(
                 data["blockDeviceMappings"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_snow_device_management.types.security_group_identifier_list
 
         out["security_groups"] = (
-            capo_snow_device_management.types.security_group_identifier_list.deserialize_json(
+            capo_snow_device_management.types.security_group_identifier_list._deserialize_json(
                 data["securityGroups"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_snow_device_management.types.cpu_options
 
         out["cpu_options"] = (
-            capo_snow_device_management.types.cpu_options.deserialize_json(
+            capo_snow_device_management.types.cpu_options._deserialize_json(
                 data["cpuOptions"]
             )
         )

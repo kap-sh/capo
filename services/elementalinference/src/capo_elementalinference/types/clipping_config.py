@@ -21,7 +21,7 @@ class ClippingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClippingConfig) -> dict:
+def _serialize_json(value: ClippingConfig) -> dict:
     out: dict = {}
     if "callback_metadata" in value:
         out["callbackMetadata"] = value["callback_metadata"]
@@ -29,14 +29,14 @@ def serialize_json(value: ClippingConfig) -> dict:
         import capo_elementalinference.types.data_source_configuration
 
         out["dataSourceConfiguration"] = (
-            capo_elementalinference.types.data_source_configuration.serialize_json(
+            capo_elementalinference.types.data_source_configuration._serialize_json(
                 value["data_source_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClippingConfig:
+def _deserialize_json(data: dict) -> ClippingConfig:
     out: ClippingConfig = {}  # type: ignore[typeddict-item]
     if data.get("callbackMetadata") is not None:
         out["callback_metadata"] = data["callbackMetadata"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ClippingConfig:
         import capo_elementalinference.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_elementalinference.types.data_source_configuration.deserialize_json(
+            capo_elementalinference.types.data_source_configuration._deserialize_json(
                 data["dataSourceConfiguration"]
             )
         )

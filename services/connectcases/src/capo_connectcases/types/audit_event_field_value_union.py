@@ -42,7 +42,7 @@ AuditEventFieldValueUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditEventFieldValueUnion:
+def _deserialize_json(data: dict) -> AuditEventFieldValueUnion:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("doubleValue") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AuditEventFieldValueUnion:
         import capo_connectcases.types.empty_field_value
 
         return {
-            "emptyValue": capo_connectcases.types.empty_field_value.deserialize_json(
+            "emptyValue": capo_connectcases.types.empty_field_value._deserialize_json(
                 data["emptyValue"]
             )
         }

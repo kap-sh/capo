@@ -49,7 +49,7 @@ class StreamSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamSessionSummary:
+def _deserialize_json(data: dict) -> StreamSessionSummary:
     out: StreamSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> StreamSessionSummary:
         import capo_gameliftstreams.types.stream_session_status
 
         out["status"] = (
-            capo_gameliftstreams.types.stream_session_status.deserialize_json(
+            capo_gameliftstreams.types.stream_session_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -67,21 +67,21 @@ def deserialize_json(data: dict) -> StreamSessionSummary:
         import capo_gameliftstreams.types.stream_session_status_reason
 
         out["status_reason"] = (
-            capo_gameliftstreams.types.stream_session_status_reason.deserialize_json(
+            capo_gameliftstreams.types.stream_session_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
     if data.get("Protocol") is not None:
         import capo_gameliftstreams.types.protocol
 
-        out["protocol"] = capo_gameliftstreams.types.protocol.deserialize_json(
+        out["protocol"] = capo_gameliftstreams.types.protocol._deserialize_json(
             data["Protocol"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> StreamSessionSummary:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> StreamSessionSummary:
         import capo_gameliftstreams.types.export_files_metadata
 
         out["export_files_metadata"] = (
-            capo_gameliftstreams.types.export_files_metadata.deserialize_json(
+            capo_gameliftstreams.types.export_files_metadata._deserialize_json(
                 data["ExportFilesMetadata"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> StreamSessionSummary:
     return out
 
 
-def redact_sensitive(value: StreamSessionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: StreamSessionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "role_arn" in value:
         out["role_arn"] = "*** Sensitive Data Redacted ***"

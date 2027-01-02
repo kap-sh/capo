@@ -48,7 +48,7 @@ class KnowledgeBaseFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
     out: dict = {}
     out["knowledgeBaseId"] = value.get("knowledge_base_id", "")
     if "model_id" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrailConfiguration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.serialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._serialize_json(
                 value["guardrail_configuration"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.knowledge_base_prompt_template
 
         out["promptTemplate"] = (
-            capo_bedrock_agent.types.knowledge_base_prompt_template.serialize_json(
+            capo_bedrock_agent.types.knowledge_base_prompt_template._serialize_json(
                 value["prompt_template"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inferenceConfiguration"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.serialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._serialize_json(
                 value["inference_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.vector_search_reranking_configuration
 
         out["rerankingConfiguration"] = (
-            capo_bedrock_agent.types.vector_search_reranking_configuration.serialize_json(
+            capo_bedrock_agent.types.vector_search_reranking_configuration._serialize_json(
                 value["reranking_configuration"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_json(value: KnowledgeBaseFlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.knowledge_base_orchestration_configuration
 
         out["orchestrationConfiguration"] = (
-            capo_bedrock_agent.types.knowledge_base_orchestration_configuration.serialize_json(
+            capo_bedrock_agent.types.knowledge_base_orchestration_configuration._serialize_json(
                 value["orchestration_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
     out: KnowledgeBaseFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrail_configuration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.deserialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._deserialize_json(
                 data["guardrailConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
         import capo_bedrock_agent.types.knowledge_base_prompt_template
 
         out["prompt_template"] = (
-            capo_bedrock_agent.types.knowledge_base_prompt_template.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_prompt_template._deserialize_json(
                 data["promptTemplate"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inference_configuration"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._deserialize_json(
                 data["inferenceConfiguration"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
         import capo_bedrock_agent.types.vector_search_reranking_configuration
 
         out["reranking_configuration"] = (
-            capo_bedrock_agent.types.vector_search_reranking_configuration.deserialize_json(
+            capo_bedrock_agent.types.vector_search_reranking_configuration._deserialize_json(
                 data["rerankingConfiguration"]
             )
         )
@@ -144,20 +144,20 @@ def deserialize_json(data: dict) -> KnowledgeBaseFlowNodeConfiguration:
         import capo_bedrock_agent.types.knowledge_base_orchestration_configuration
 
         out["orchestration_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_orchestration_configuration.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_orchestration_configuration._deserialize_json(
                 data["orchestrationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseFlowNodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseFlowNodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt_template" in value:
         import capo_bedrock_agent.types.knowledge_base_prompt_template
 
         out["prompt_template"] = (
-            capo_bedrock_agent.types.knowledge_base_prompt_template.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_prompt_template._redact_sensitive(
                 value["prompt_template"]
             )
         )
@@ -165,7 +165,7 @@ def redact_sensitive(value: KnowledgeBaseFlowNodeConfiguration) -> dict[str, Any
         import capo_bedrock_agent.types.vector_search_reranking_configuration
 
         out["reranking_configuration"] = (
-            capo_bedrock_agent.types.vector_search_reranking_configuration.redact_sensitive(
+            capo_bedrock_agent.types.vector_search_reranking_configuration._redact_sensitive(
                 value["reranking_configuration"]
             )
         )
@@ -173,7 +173,7 @@ def redact_sensitive(value: KnowledgeBaseFlowNodeConfiguration) -> dict[str, Any
         import capo_bedrock_agent.types.knowledge_base_orchestration_configuration
 
         out["orchestration_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_orchestration_configuration.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_orchestration_configuration._redact_sensitive(
                 value["orchestration_configuration"]
             )
         )

@@ -22,20 +22,20 @@ class CreateKeyspaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateKeyspaceRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateKeyspaceRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     if "tags" in value:
         import capo_keyspaces.types.tag_list
 
-        out["tags"] = capo_keyspaces.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_keyspaces.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "replication_specification" in value:
         import capo_keyspaces.types.replication_specification
 
         out["replicationSpecification"] = (
-            capo_keyspaces.types.replication_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.replication_specification._serialize_aws_json_1_0(
                 value["replication_specification"]
             )
         )
@@ -43,18 +43,18 @@ def serialize_aws_json_1_0(value: CreateKeyspaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateKeyspaceRequest) -> dict:
+def _serialize_cbor(value: CreateKeyspaceRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     if "tags" in value:
         import capo_keyspaces.types.tag_list
 
-        out["tags"] = capo_keyspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_keyspaces.types.tag_list._serialize_cbor(value["tags"])
     if "replication_specification" in value:
         import capo_keyspaces.types.replication_specification
 
         out["replicationSpecification"] = (
-            capo_keyspaces.types.replication_specification.serialize_cbor(
+            capo_keyspaces.types.replication_specification._serialize_cbor(
                 value["replication_specification"]
             )
         )

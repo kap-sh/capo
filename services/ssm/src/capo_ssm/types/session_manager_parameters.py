@@ -13,13 +13,13 @@ SessionManagerParameters: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: SessionManagerParameters) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: SessionManagerParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_ssm.types.session_manager_parameter_value_list
 
         out[key] = (
-            capo_ssm.types.session_manager_parameter_value_list.serialize_aws_json_1_1(
+            capo_ssm.types.session_manager_parameter_value_list._serialize_aws_json_1_1(
                 value
             )
         )

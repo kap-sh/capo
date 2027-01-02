@@ -27,16 +27,16 @@ class CriterionAdditionalProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CriterionAdditionalProperties) -> dict:
+def _serialize_json(value: CriterionAdditionalProperties) -> dict:
     out: dict = {}
     if "eq" in value:
         import capo_macie2.types.__list_of__string
 
-        out["eq"] = capo_macie2.types.__list_of__string.serialize_json(value["eq"])
+        out["eq"] = capo_macie2.types.__list_of__string._serialize_json(value["eq"])
     if "eq_exact_match" in value:
         import capo_macie2.types.__list_of__string
 
-        out["eqExactMatch"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["eqExactMatch"] = capo_macie2.types.__list_of__string._serialize_json(
             value["eq_exact_match"]
         )
     if "gt" in value:
@@ -50,20 +50,20 @@ def serialize_json(value: CriterionAdditionalProperties) -> dict:
     if "neq" in value:
         import capo_macie2.types.__list_of__string
 
-        out["neq"] = capo_macie2.types.__list_of__string.serialize_json(value["neq"])
+        out["neq"] = capo_macie2.types.__list_of__string._serialize_json(value["neq"])
     return out
 
 
-def deserialize_json(data: dict) -> CriterionAdditionalProperties:
+def _deserialize_json(data: dict) -> CriterionAdditionalProperties:
     out: CriterionAdditionalProperties = {}  # type: ignore[typeddict-item]
     if data.get("eq") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["eq"] = capo_macie2.types.__list_of__string.deserialize_json(data["eq"])
+        out["eq"] = capo_macie2.types.__list_of__string._deserialize_json(data["eq"])
     if data.get("eqExactMatch") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["eq_exact_match"] = capo_macie2.types.__list_of__string.deserialize_json(
+        out["eq_exact_match"] = capo_macie2.types.__list_of__string._deserialize_json(
             data["eqExactMatch"]
         )
     if data.get("gt") is not None:
@@ -77,5 +77,5 @@ def deserialize_json(data: dict) -> CriterionAdditionalProperties:
     if data.get("neq") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["neq"] = capo_macie2.types.__list_of__string.deserialize_json(data["neq"])
+        out["neq"] = capo_macie2.types.__list_of__string._deserialize_json(data["neq"])
     return out

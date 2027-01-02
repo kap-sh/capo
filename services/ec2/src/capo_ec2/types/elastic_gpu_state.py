@@ -8,9 +8,9 @@ ElasticGpuState: TypeAlias = Literal["ATTACHED",]
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> ElasticGpuState:
+def _from_ec2_query_text(text: str) -> ElasticGpuState:
     return cast(ElasticGpuState, text)
 
 
-def deserialize_ec2_query(el: Element) -> ElasticGpuState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> ElasticGpuState:
+    return _from_ec2_query_text(el.text or "")

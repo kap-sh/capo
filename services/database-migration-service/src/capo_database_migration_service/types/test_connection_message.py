@@ -16,7 +16,7 @@ class TestConnectionMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestConnectionMessage) -> dict:
+def _serialize_aws_json_1_1(value: TestConnectionMessage) -> dict:
     out: dict = {}
     out["ReplicationInstanceArn"] = value["replication_instance_arn"]
     out["EndpointArn"] = value["endpoint_arn"]

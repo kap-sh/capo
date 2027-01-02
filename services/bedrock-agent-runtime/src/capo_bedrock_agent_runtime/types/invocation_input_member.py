@@ -30,12 +30,12 @@ InvocationInputMember: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationInputMember:
+def _deserialize_json(data: dict) -> InvocationInputMember:
     if data.get("apiInvocationInput") is not None:
         import capo_bedrock_agent_runtime.types.api_invocation_input
 
         return {
-            "apiInvocationInput": capo_bedrock_agent_runtime.types.api_invocation_input.deserialize_json(
+            "apiInvocationInput": capo_bedrock_agent_runtime.types.api_invocation_input._deserialize_json(
                 data["apiInvocationInput"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> InvocationInputMember:
         import capo_bedrock_agent_runtime.types.function_invocation_input
 
         return {
-            "functionInvocationInput": capo_bedrock_agent_runtime.types.function_invocation_input.deserialize_json(
+            "functionInvocationInput": capo_bedrock_agent_runtime.types.function_invocation_input._deserialize_json(
                 data["functionInvocationInput"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> InvocationInputMember:
         raise DeserializationError("InvocationInputMember: no recognized variant key")
 
 
-def redact_sensitive(value: InvocationInputMember) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationInputMember) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "apiInvocationInput" in value:
         import capo_bedrock_agent_runtime.types.api_invocation_input
 
         out["apiInvocationInput"] = (
-            capo_bedrock_agent_runtime.types.api_invocation_input.redact_sensitive(
+            capo_bedrock_agent_runtime.types.api_invocation_input._redact_sensitive(
                 value["apiInvocationInput"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: InvocationInputMember) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.function_invocation_input
 
         out["functionInvocationInput"] = (
-            capo_bedrock_agent_runtime.types.function_invocation_input.redact_sensitive(
+            capo_bedrock_agent_runtime.types.function_invocation_input._redact_sensitive(
                 value["functionInvocationInput"]
             )
         )

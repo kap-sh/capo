@@ -20,36 +20,38 @@ class MetricQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricQuery) -> dict:
+def _serialize_aws_json_1_1(value: MetricQuery) -> dict:
     out: dict = {}
     out["Metric"] = value["metric"]
     if "group_by" in value:
         import capo_pi.types.dimension_group
 
-        out["GroupBy"] = capo_pi.types.dimension_group.serialize_aws_json_1_1(
+        out["GroupBy"] = capo_pi.types.dimension_group._serialize_aws_json_1_1(
             value["group_by"]
         )
     if "filter" in value:
         import capo_pi.types.metric_query_filter_map
 
-        out["Filter"] = capo_pi.types.metric_query_filter_map.serialize_aws_json_1_1(
+        out["Filter"] = capo_pi.types.metric_query_filter_map._serialize_aws_json_1_1(
             value["filter"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricQuery) -> dict:
+def _serialize_cbor(value: MetricQuery) -> dict:
     out: dict = {}
     out["Metric"] = value["metric"]
     if "group_by" in value:
         import capo_pi.types.dimension_group
 
-        out["GroupBy"] = capo_pi.types.dimension_group.serialize_cbor(value["group_by"])
+        out["GroupBy"] = capo_pi.types.dimension_group._serialize_cbor(
+            value["group_by"]
+        )
     if "filter" in value:
         import capo_pi.types.metric_query_filter_map
 
-        out["Filter"] = capo_pi.types.metric_query_filter_map.serialize_cbor(
+        out["Filter"] = capo_pi.types.metric_query_filter_map._serialize_cbor(
             value["filter"]
         )
     return out

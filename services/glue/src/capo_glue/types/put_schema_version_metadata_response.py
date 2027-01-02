@@ -44,7 +44,7 @@ class PutSchemaVersionMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutSchemaVersionMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutSchemaVersionMetadataResponse:
     out: PutSchemaVersionMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

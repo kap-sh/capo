@@ -17,12 +17,12 @@ class EntityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EntityConfiguration) -> dict:
     out: dict = {}
     out["EntityId"] = value["entity_id"]
     import capo_kendra.types.entity_type
 
-    out["EntityType"] = capo_kendra.types.entity_type.serialize_aws_json_1_1(
+    out["EntityType"] = capo_kendra.types.entity_type._serialize_aws_json_1_1(
         value["entity_type"]
     )
     return out

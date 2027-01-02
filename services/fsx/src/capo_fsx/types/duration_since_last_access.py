@@ -17,23 +17,23 @@ class DurationSinceLastAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DurationSinceLastAccess) -> dict:
+def _serialize_aws_json_1_1(value: DurationSinceLastAccess) -> dict:
     out: dict = {}
     if "unit" in value:
         import capo_fsx.types.unit
 
-        out["Unit"] = capo_fsx.types.unit.serialize_aws_json_1_1(value["unit"])
+        out["Unit"] = capo_fsx.types.unit._serialize_aws_json_1_1(value["unit"])
     if "value" in value:
         out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DurationSinceLastAccess:
+def _deserialize_aws_json_1_1(data: dict) -> DurationSinceLastAccess:
     out: DurationSinceLastAccess = {}  # type: ignore[typeddict-item]
     if data.get("Unit") is not None:
         import capo_fsx.types.unit
 
-        out["unit"] = capo_fsx.types.unit.deserialize_aws_json_1_1(data["Unit"])
+        out["unit"] = capo_fsx.types.unit._deserialize_aws_json_1_1(data["Unit"])
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     return out

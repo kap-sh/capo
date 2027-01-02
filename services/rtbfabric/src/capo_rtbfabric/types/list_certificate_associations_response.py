@@ -16,13 +16,13 @@ class ListCertificateAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCertificateAssociationsResponse:
+def _deserialize_json(data: dict) -> ListCertificateAssociationsResponse:
     out: ListCertificateAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateAssociations") is not None:
         import capo_rtbfabric.types.certificate_association_summary_list
 
         out["certificate_associations"] = (
-            capo_rtbfabric.types.certificate_association_summary_list.deserialize_json(
+            capo_rtbfabric.types.certificate_association_summary_list._deserialize_json(
                 data["certificateAssociations"]
             )
         )

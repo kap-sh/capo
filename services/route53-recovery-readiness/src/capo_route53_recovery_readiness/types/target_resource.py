@@ -21,13 +21,13 @@ class TargetResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetResource) -> dict:
+def _serialize_json(value: TargetResource) -> dict:
     out: dict = {}
     if "nlb_resource" in value:
         import capo_route53_recovery_readiness.types.nlb_resource
 
         out["nLBResource"] = (
-            capo_route53_recovery_readiness.types.nlb_resource.serialize_json(
+            capo_route53_recovery_readiness.types.nlb_resource._serialize_json(
                 value["nlb_resource"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TargetResource) -> dict:
         import capo_route53_recovery_readiness.types.r53_resource_record
 
         out["r53Resource"] = (
-            capo_route53_recovery_readiness.types.r53_resource_record.serialize_json(
+            capo_route53_recovery_readiness.types.r53_resource_record._serialize_json(
                 value["r53_resource"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TargetResource:
+def _deserialize_json(data: dict) -> TargetResource:
     out: TargetResource = {}  # type: ignore[typeddict-item]
     if data.get("nLBResource") is not None:
         import capo_route53_recovery_readiness.types.nlb_resource
 
         out["nlb_resource"] = (
-            capo_route53_recovery_readiness.types.nlb_resource.deserialize_json(
+            capo_route53_recovery_readiness.types.nlb_resource._deserialize_json(
                 data["nLBResource"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TargetResource:
         import capo_route53_recovery_readiness.types.r53_resource_record
 
         out["r53_resource"] = (
-            capo_route53_recovery_readiness.types.r53_resource_record.deserialize_json(
+            capo_route53_recovery_readiness.types.r53_resource_record._deserialize_json(
                 data["r53Resource"]
             )
         )

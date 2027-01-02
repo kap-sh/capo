@@ -17,13 +17,13 @@ class ListAttacksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAttacksResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAttacksResponse:
     out: ListAttacksResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttackSummaries") is not None:
         import capo_shield.types.attack_summaries
 
         out["attack_summaries"] = (
-            capo_shield.types.attack_summaries.deserialize_aws_json_1_1(
+            capo_shield.types.attack_summaries._deserialize_aws_json_1_1(
                 data["AttackSummaries"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAttacksResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAttacksResponse:
+def _deserialize_cbor(data: dict) -> ListAttacksResponse:
     out: ListAttacksResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttackSummaries") is not None:
         import capo_shield.types.attack_summaries
 
-        out["attack_summaries"] = capo_shield.types.attack_summaries.deserialize_cbor(
+        out["attack_summaries"] = capo_shield.types.attack_summaries._deserialize_cbor(
             data["AttackSummaries"]
         )
     if data.get("NextToken") is not None:

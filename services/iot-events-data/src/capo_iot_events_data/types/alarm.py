@@ -35,7 +35,7 @@ class Alarm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Alarm:
+def _deserialize_json(data: dict) -> Alarm:
     out: Alarm = {}  # type: ignore[typeddict-item]
     if data.get("alarmModelName") is not None:
         out["alarm_model_name"] = data["alarmModelName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Alarm:
     if data.get("alarmState") is not None:
         import capo_iot_events_data.types.alarm_state
 
-        out["alarm_state"] = capo_iot_events_data.types.alarm_state.deserialize_json(
+        out["alarm_state"] = capo_iot_events_data.types.alarm_state._deserialize_json(
             data["alarmState"]
         )
     if data.get("severity") is not None:
@@ -54,13 +54,15 @@ def deserialize_json(data: dict) -> Alarm:
     if data.get("creationTime") is not None:
         import capo_iot_events_data.types.timestamp
 
-        out["creation_time"] = capo_iot_events_data.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_iot_events_data.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_iot_events_data.types.timestamp
 
-        out["last_update_time"] = capo_iot_events_data.types.timestamp.deserialize_json(
-            data["lastUpdateTime"]
+        out["last_update_time"] = (
+            capo_iot_events_data.types.timestamp._deserialize_json(
+                data["lastUpdateTime"]
+            )
         )
     return out

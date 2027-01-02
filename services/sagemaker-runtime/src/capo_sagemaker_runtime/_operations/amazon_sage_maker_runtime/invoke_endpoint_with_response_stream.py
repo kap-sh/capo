@@ -46,27 +46,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailure":
-            raise capo_sagemaker_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "InternalStreamFailure":
-            raise capo_sagemaker_runtime.errors.internal_stream_failure.InternalStreamFailure.from_json(
+            raise capo_sagemaker_runtime.errors.internal_stream_failure.InternalStreamFailure._from_json(
                 data, message, response=response
             )
         case "ModelError":
-            raise capo_sagemaker_runtime.errors.model_error.ModelError.from_json(
+            raise capo_sagemaker_runtime.errors.model_error.ModelError._from_json(
                 data, message, response=response
             )
         case "ModelStreamError":
-            raise capo_sagemaker_runtime.errors.model_stream_error.ModelStreamError.from_json(
+            raise capo_sagemaker_runtime.errors.model_stream_error.ModelStreamError._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailable":
-            raise capo_sagemaker_runtime.errors.service_unavailable.ServiceUnavailable.from_json(
+            raise capo_sagemaker_runtime.errors.service_unavailable.ServiceUnavailable._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_sagemaker_runtime.errors.validation_error.ValidationError.from_json(
+            raise capo_sagemaker_runtime.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_output.InvokeEndpointWithResponseStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_sagemaker_runtime.types.response_stream.deserialize_event_json,
+        capo_sagemaker_runtime.types.response_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -103,7 +103,7 @@ async def async_handle_response(
 ) -> capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_output.InvokeEndpointWithResponseStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_sagemaker_runtime.types.response_stream.deserialize_event_json,
+        capo_sagemaker_runtime.types.response_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())

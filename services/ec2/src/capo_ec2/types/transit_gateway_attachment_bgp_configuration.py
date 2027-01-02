@@ -26,7 +26,7 @@ class TransitGatewayAttachmentBgpConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentBgpConfiguration:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentBgpConfiguration:
     out: TransitGatewayAttachmentBgpConfiguration = {}  # type: ignore[typeddict-item]
     child_transit_gateway_asn = el.find("transitGatewayAsn")
     if child_transit_gateway_asn is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentBgpConfigurati
     if child_bgp_status is not None:
         import capo_ec2.types.bgp_status
 
-        out["bgp_status"] = capo_ec2.types.bgp_status.deserialize_ec2_query(
+        out["bgp_status"] = capo_ec2.types.bgp_status._deserialize_ec2_query(
             child_bgp_status
         )
     return out

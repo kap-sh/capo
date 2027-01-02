@@ -32,7 +32,7 @@ class BrokerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrokerSummary:
+def _deserialize_json(data: dict) -> BrokerSummary:
     out: BrokerSummary = {}  # type: ignore[typeddict-item]
     if data.get("brokerArn") is not None:
         out["broker_arn"] = data["brokerArn"]
@@ -43,25 +43,25 @@ def deserialize_json(data: dict) -> BrokerSummary:
     if data.get("brokerState") is not None:
         import capo_mq.types.broker_state
 
-        out["broker_state"] = capo_mq.types.broker_state.deserialize_json(
+        out["broker_state"] = capo_mq.types.broker_state._deserialize_json(
             data["brokerState"]
         )
     if data.get("created") is not None:
         import capo_mq.types.__timestamp_iso8601
 
-        out["created"] = capo_mq.types.__timestamp_iso8601.deserialize_json(
+        out["created"] = capo_mq.types.__timestamp_iso8601._deserialize_json(
             data["created"]
         )
     if data.get("deploymentMode") is not None:
         import capo_mq.types.deployment_mode
 
-        out["deployment_mode"] = capo_mq.types.deployment_mode.deserialize_json(
+        out["deployment_mode"] = capo_mq.types.deployment_mode._deserialize_json(
             data["deploymentMode"]
         )
     if data.get("engineType") is not None:
         import capo_mq.types.engine_type
 
-        out["engine_type"] = capo_mq.types.engine_type.deserialize_json(
+        out["engine_type"] = capo_mq.types.engine_type._deserialize_json(
             data["engineType"]
         )
     if data.get("hostInstanceType") is not None:

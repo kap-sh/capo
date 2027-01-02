@@ -27,7 +27,7 @@ class UpdateEventBusRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEventBusRequest) -> dict:
+def _serialize_cbor(value: UpdateEventBusRequest) -> dict:
     out: dict = {}
     out["EventBusArn"] = value["event_bus_arn"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_cbor(value: UpdateEventBusRequest) -> dict:
         import capo_eventbridgev2.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_eventbridgev2.types.encryption_configuration.serialize_cbor(
+            capo_eventbridgev2.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_cbor(value: UpdateEventBusRequest) -> dict:
         import capo_eventbridgev2.types.storage_configuration
 
         out["StorageConfiguration"] = (
-            capo_eventbridgev2.types.storage_configuration.serialize_cbor(
+            capo_eventbridgev2.types.storage_configuration._serialize_cbor(
                 value["storage_configuration"]
             )
         )

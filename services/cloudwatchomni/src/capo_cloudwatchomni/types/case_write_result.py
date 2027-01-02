@@ -22,7 +22,7 @@ class CaseWriteResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CaseWriteResult:
+def _deserialize_cbor(data: dict) -> CaseWriteResult:
     out: CaseWriteResult = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:
         out["case_id"] = data["caseId"]
@@ -31,7 +31,7 @@ def deserialize_cbor(data: dict) -> CaseWriteResult:
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.case_status
 
-        out["status"] = capo_cloudwatchomni.types.case_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.case_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_cbor(data: dict) -> CaseWriteResult:
         import capo_cloudwatchomni.types.case_status_reason
 
         out["status_reason"] = (
-            capo_cloudwatchomni.types.case_status_reason.deserialize_cbor(
+            capo_cloudwatchomni.types.case_status_reason._deserialize_cbor(
                 data["statusReason"]
             )
         )

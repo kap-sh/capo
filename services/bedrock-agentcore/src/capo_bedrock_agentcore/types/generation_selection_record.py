@@ -28,12 +28,12 @@ GenerationSelectionRecord: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerationSelectionRecord:
+def _deserialize_json(data: dict) -> GenerationSelectionRecord:
     if data.get("filters") is not None:
         import capo_bedrock_agentcore.types.generation_filters
 
         return {
-            "filters": capo_bedrock_agentcore.types.generation_filters.deserialize_json(
+            "filters": capo_bedrock_agentcore.types.generation_filters._deserialize_json(
                 data["filters"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GenerationSelectionRecord:
         import capo_bedrock_agentcore.types.generation_identifier_counts
 
         return {
-            "identifiers": capo_bedrock_agentcore.types.generation_identifier_counts.deserialize_json(
+            "identifiers": capo_bedrock_agentcore.types.generation_identifier_counts._deserialize_json(
                 data["identifiers"]
             )
         }

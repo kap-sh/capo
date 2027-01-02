@@ -29,7 +29,7 @@ class ImportCertificateMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCertificateMessage) -> dict:
+def _serialize_aws_json_1_1(value: ImportCertificateMessage) -> dict:
     out: dict = {}
     out["CertificateIdentifier"] = value["certificate_identifier"]
     if "certificate_pem" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ImportCertificateMessage) -> dict:
         import capo_database_migration_service.types.certificate_wallet
 
         out["CertificateWallet"] = (
-            capo_database_migration_service.types.certificate_wallet.serialize_aws_json_1_1(
+            capo_database_migration_service.types.certificate_wallet._serialize_aws_json_1_1(
                 value["certificate_wallet"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ImportCertificateMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ImportCertificateMessage) -> dict:
     return out
 
 
-def redact_sensitive(value: ImportCertificateMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ImportCertificateMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate_pem" in value:
         out["certificate_pem"] = "*** Sensitive Data Redacted ***"

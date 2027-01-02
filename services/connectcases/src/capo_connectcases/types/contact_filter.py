@@ -17,12 +17,12 @@ class ContactFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFilter) -> dict:
+def _serialize_json(value: ContactFilter) -> dict:
     out: dict = {}
     if "channel" in value:
         import capo_connectcases.types.channel_list
 
-        out["channel"] = capo_connectcases.types.channel_list.serialize_json(
+        out["channel"] = capo_connectcases.types.channel_list._serialize_json(
             value["channel"]
         )
     if "contact_arn" in value:

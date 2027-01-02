@@ -16,39 +16,39 @@ class TreeMapFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreeMapFieldWells) -> dict:
+def _serialize_json(value: TreeMapFieldWells) -> dict:
     out: dict = {}
     if "tree_map_aggregated_field_wells" in value:
         import capo_quicksight.types.tree_map_aggregated_field_wells
 
         out["TreeMapAggregatedFieldWells"] = (
-            capo_quicksight.types.tree_map_aggregated_field_wells.serialize_json(
+            capo_quicksight.types.tree_map_aggregated_field_wells._serialize_json(
                 value["tree_map_aggregated_field_wells"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TreeMapFieldWells:
+def _deserialize_json(data: dict) -> TreeMapFieldWells:
     out: TreeMapFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("TreeMapAggregatedFieldWells") is not None:
         import capo_quicksight.types.tree_map_aggregated_field_wells
 
         out["tree_map_aggregated_field_wells"] = (
-            capo_quicksight.types.tree_map_aggregated_field_wells.deserialize_json(
+            capo_quicksight.types.tree_map_aggregated_field_wells._deserialize_json(
                 data["TreeMapAggregatedFieldWells"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TreeMapFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: TreeMapFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tree_map_aggregated_field_wells" in value:
         import capo_quicksight.types.tree_map_aggregated_field_wells
 
         out["tree_map_aggregated_field_wells"] = (
-            capo_quicksight.types.tree_map_aggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.tree_map_aggregated_field_wells._redact_sensitive(
                 value["tree_map_aggregated_field_wells"]
             )
         )

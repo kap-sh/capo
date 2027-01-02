@@ -20,30 +20,32 @@ class ContributionAnalysisTimeRanges(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContributionAnalysisTimeRanges) -> dict:
+def _serialize_json(value: ContributionAnalysisTimeRanges) -> dict:
     out: dict = {}
     if "start_range" in value:
         import capo_quicksight.types.topic_ir_filter_option
 
-        out["StartRange"] = capo_quicksight.types.topic_ir_filter_option.serialize_json(
-            value["start_range"]
+        out["StartRange"] = (
+            capo_quicksight.types.topic_ir_filter_option._serialize_json(
+                value["start_range"]
+            )
         )
     if "end_range" in value:
         import capo_quicksight.types.topic_ir_filter_option
 
-        out["EndRange"] = capo_quicksight.types.topic_ir_filter_option.serialize_json(
+        out["EndRange"] = capo_quicksight.types.topic_ir_filter_option._serialize_json(
             value["end_range"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContributionAnalysisTimeRanges:
+def _deserialize_json(data: dict) -> ContributionAnalysisTimeRanges:
     out: ContributionAnalysisTimeRanges = {}  # type: ignore[typeddict-item]
     if data.get("StartRange") is not None:
         import capo_quicksight.types.topic_ir_filter_option
 
         out["start_range"] = (
-            capo_quicksight.types.topic_ir_filter_option.deserialize_json(
+            capo_quicksight.types.topic_ir_filter_option._deserialize_json(
                 data["StartRange"]
             )
         )
@@ -51,7 +53,7 @@ def deserialize_json(data: dict) -> ContributionAnalysisTimeRanges:
         import capo_quicksight.types.topic_ir_filter_option
 
         out["end_range"] = (
-            capo_quicksight.types.topic_ir_filter_option.deserialize_json(
+            capo_quicksight.types.topic_ir_filter_option._deserialize_json(
                 data["EndRange"]
             )
         )

@@ -11,21 +11,23 @@ FilterDimensionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterDimensionList) -> list:
+def _serialize_json(value: FilterDimensionList) -> list:
     import capo_customer_profiles.types.filter_dimension
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.filter_dimension.serialize_json(item))
+        out.append(capo_customer_profiles.types.filter_dimension._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FilterDimensionList:
+def _deserialize_json(data: list) -> FilterDimensionList:
     import capo_customer_profiles.types.filter_dimension
 
     out: FilterDimensionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.filter_dimension.deserialize_json(item))
+        out.append(
+            capo_customer_profiles.types.filter_dimension._deserialize_json(item)
+        )
     return out

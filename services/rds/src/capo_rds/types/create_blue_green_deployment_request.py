@@ -68,7 +68,7 @@ class CreateBlueGreenDeploymentRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateBlueGreenDeploymentRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -102,7 +102,7 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "target_db_instance_class" in value:
@@ -142,7 +142,7 @@ def serialize_query(
     if "target_resource_configurations" in value:
         import capo_rds.types.target_resource_configuration_list
 
-        capo_rds.types.target_resource_configuration_list.serialize_query(
+        capo_rds.types.target_resource_configuration_list._serialize_query(
             value["target_resource_configurations"],
             pairs,
             f"{key_prefix}TargetResourceConfigurations",

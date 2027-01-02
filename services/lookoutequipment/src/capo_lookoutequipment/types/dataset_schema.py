@@ -16,7 +16,7 @@ class DatasetSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatasetSchema) -> dict:
+def _serialize_aws_json_1_0(value: DatasetSchema) -> dict:
     out: dict = {}
     if "inline_data_schema" in value:
         out["InlineDataSchema"] = value["inline_data_schema"]

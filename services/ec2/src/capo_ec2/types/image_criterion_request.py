@@ -46,20 +46,20 @@ class ImageCriterionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImageCriterionRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "image_providers" in value:
         import capo_ec2.types.image_provider_request_list
 
-        capo_ec2.types.image_provider_request_list.serialize_ec2_query(
+        capo_ec2.types.image_provider_request_list._serialize_ec2_query(
             value["image_providers"], pairs, f"{key_prefix}ImageProvider"
         )
     if "marketplace_product_codes" in value:
         import capo_ec2.types.marketplace_product_code_request_list
 
-        capo_ec2.types.marketplace_product_code_request_list.serialize_ec2_query(
+        capo_ec2.types.marketplace_product_code_request_list._serialize_ec2_query(
             value["marketplace_product_codes"],
             pairs,
             f"{key_prefix}MarketplaceProductCode",
@@ -67,13 +67,13 @@ def serialize_ec2_query(
     if "image_names" in value:
         import capo_ec2.types.image_name_criteria_request_list
 
-        capo_ec2.types.image_name_criteria_request_list.serialize_ec2_query(
+        capo_ec2.types.image_name_criteria_request_list._serialize_ec2_query(
             value["image_names"], pairs, f"{key_prefix}ImageName"
         )
     if "deprecation_time_condition" in value:
         import capo_ec2.types.deprecation_time_condition_request
 
-        capo_ec2.types.deprecation_time_condition_request.serialize_ec2_query(
+        capo_ec2.types.deprecation_time_condition_request._serialize_ec2_query(
             value["deprecation_time_condition"],
             pairs,
             f"{key_prefix}DeprecationTimeCondition",
@@ -81,7 +81,7 @@ def serialize_ec2_query(
     if "creation_date_condition" in value:
         import capo_ec2.types.creation_date_condition_request
 
-        capo_ec2.types.creation_date_condition_request.serialize_ec2_query(
+        capo_ec2.types.creation_date_condition_request._serialize_ec2_query(
             value["creation_date_condition"],
             pairs,
             f"{key_prefix}CreationDateCondition",
@@ -89,12 +89,12 @@ def serialize_ec2_query(
     if "image_watermarks" in value:
         import capo_ec2.types.image_watermark_filter_request_list
 
-        capo_ec2.types.image_watermark_filter_request_list.serialize_ec2_query(
+        capo_ec2.types.image_watermark_filter_request_list._serialize_ec2_query(
             value["image_watermarks"], pairs, f"{key_prefix}ImageWatermark"
         )
     if "scan_result_condition" in value:
         import capo_ec2.types.scan_result_condition_request
 
-        capo_ec2.types.scan_result_condition_request.serialize_ec2_query(
+        capo_ec2.types.scan_result_condition_request._serialize_ec2_query(
             value["scan_result_condition"], pairs, f"{key_prefix}ScanResultCondition"
         )

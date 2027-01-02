@@ -11,12 +11,12 @@ QuoteSpecificationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuoteSpecificationList:
+def _deserialize_json(data: list) -> QuoteSpecificationList:
     import capo_outposts.types.quote_specification
 
     out: QuoteSpecificationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.quote_specification.deserialize_json(item))
+        out.append(capo_outposts.types.quote_specification._deserialize_json(item))
     return out

@@ -15,7 +15,7 @@ class SampleWithResponseStreamResponse(TypedDict, closed=True):
     """The streaming response body, delivered as a series of PayloadPart events."""
 
 
-def redact_sensitive(value: SampleWithResponseStreamResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SampleWithResponseStreamResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

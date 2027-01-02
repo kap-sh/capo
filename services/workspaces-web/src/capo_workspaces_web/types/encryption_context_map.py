@@ -12,14 +12,14 @@ EncryptionContextMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EncryptionContextMap) -> dict:
+def _serialize_json(input_to_serialize: EncryptionContextMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionContextMap:
+def _deserialize_json(data: dict) -> EncryptionContextMap:
     out: EncryptionContextMap = {}
     for key, value in data.items():
         if value is None:

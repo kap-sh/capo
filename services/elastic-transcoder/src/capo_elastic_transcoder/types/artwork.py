@@ -35,7 +35,7 @@ class Artwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Artwork) -> dict:
+def _serialize_json(value: Artwork) -> dict:
     out: dict = {}
     if "input_key" in value:
         out["InputKey"] = value["input_key"]
@@ -52,13 +52,13 @@ def serialize_json(value: Artwork) -> dict:
     if "encryption" in value:
         import capo_elastic_transcoder.types.encryption
 
-        out["Encryption"] = capo_elastic_transcoder.types.encryption.serialize_json(
+        out["Encryption"] = capo_elastic_transcoder.types.encryption._serialize_json(
             value["encryption"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Artwork:
+def _deserialize_json(data: dict) -> Artwork:
     out: Artwork = {}  # type: ignore[typeddict-item]
     if data.get("InputKey") is not None:
         out["input_key"] = data["InputKey"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Artwork:
     if data.get("Encryption") is not None:
         import capo_elastic_transcoder.types.encryption
 
-        out["encryption"] = capo_elastic_transcoder.types.encryption.deserialize_json(
+        out["encryption"] = capo_elastic_transcoder.types.encryption._deserialize_json(
             data["Encryption"]
         )
     return out

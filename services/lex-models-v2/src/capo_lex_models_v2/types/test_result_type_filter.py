@@ -12,5 +12,5 @@ TestResultTypeFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestResultTypeFilter) -> str:
+def _serialize_json(value: TestResultTypeFilter) -> str:
     return value

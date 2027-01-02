@@ -11,7 +11,7 @@ EntityRecognizerSummariesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntityRecognizerSummariesList:
+def _deserialize_aws_json_1_1(data: list) -> EntityRecognizerSummariesList:
     import capo_comprehend.types.entity_recognizer_summary
 
     out: EntityRecognizerSummariesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerSummariesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_recognizer_summary.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerSummariesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EntityRecognizerSummariesList:
+def _deserialize_cbor(data: list) -> EntityRecognizerSummariesList:
     import capo_comprehend.types.entity_recognizer_summary
 
     out: EntityRecognizerSummariesList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> EntityRecognizerSummariesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_recognizer_summary.deserialize_cbor(item)
+            capo_comprehend.types.entity_recognizer_summary._deserialize_cbor(item)
         )
     return out

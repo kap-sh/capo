@@ -39,7 +39,7 @@ class InvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationInput:
+def _deserialize_json(data: dict) -> InvocationInput:
     out: InvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:
         out["trace_id"] = data["traceId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> InvocationInput:
         import capo_bedrock_agent_runtime.types.invocation_type
 
         out["invocation_type"] = (
-            capo_bedrock_agent_runtime.types.invocation_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_type._deserialize_json(
                 data["invocationType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> InvocationInput:
         import capo_bedrock_agent_runtime.types.action_group_invocation_input
 
         out["action_group_invocation_input"] = (
-            capo_bedrock_agent_runtime.types.action_group_invocation_input.deserialize_json(
+            capo_bedrock_agent_runtime.types.action_group_invocation_input._deserialize_json(
                 data["actionGroupInvocationInput"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> InvocationInput:
         import capo_bedrock_agent_runtime.types.knowledge_base_lookup_input
 
         out["knowledge_base_lookup_input"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_lookup_input.deserialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_lookup_input._deserialize_json(
                 data["knowledgeBaseLookupInput"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> InvocationInput:
         import capo_bedrock_agent_runtime.types.code_interpreter_invocation_input
 
         out["code_interpreter_invocation_input"] = (
-            capo_bedrock_agent_runtime.types.code_interpreter_invocation_input.deserialize_json(
+            capo_bedrock_agent_runtime.types.code_interpreter_invocation_input._deserialize_json(
                 data["codeInterpreterInvocationInput"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> InvocationInput:
         import capo_bedrock_agent_runtime.types.agent_collaborator_invocation_input
 
         out["agent_collaborator_invocation_input"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_invocation_input.deserialize_json(
+            capo_bedrock_agent_runtime.types.agent_collaborator_invocation_input._deserialize_json(
                 data["agentCollaboratorInvocationInput"]
             )
         )

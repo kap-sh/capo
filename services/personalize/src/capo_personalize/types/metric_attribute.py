@@ -20,7 +20,7 @@ class MetricAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricAttribute) -> dict:
+def _serialize_aws_json_1_1(value: MetricAttribute) -> dict:
     out: dict = {}
     out["eventType"] = value["event_type"]
     out["metricName"] = value["metric_name"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: MetricAttribute) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> MetricAttribute:
     out: MetricAttribute = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:
         out["event_type"] = data["eventType"]

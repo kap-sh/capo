@@ -21,7 +21,7 @@ class DescribeIpamInternetRegistryAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeIpamInternetRegistryAssociationsResult:
     out: DescribeIpamInternetRegistryAssociationsResult = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.ipam_internet_registry_association_set
 
         out["ipam_internet_registry_associations"] = (
-            capo_ec2.types.ipam_internet_registry_association_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_internet_registry_association_set._deserialize_ec2_query(
                 child_ipam_internet_registry_associations
             )
         )

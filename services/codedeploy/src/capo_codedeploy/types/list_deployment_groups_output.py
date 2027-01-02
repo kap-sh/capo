@@ -24,7 +24,7 @@ class ListDeploymentGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDeploymentGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListDeploymentGroupsOutput:
     out: ListDeploymentGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeploymentGroupsOutput:
         import capo_codedeploy.types.deployment_groups_list
 
         out["deployment_groups"] = (
-            capo_codedeploy.types.deployment_groups_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_groups_list._deserialize_aws_json_1_1(
                 data["deploymentGroups"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeploymentGroupsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDeploymentGroupsOutput:
+def _deserialize_cbor(data: dict) -> ListDeploymentGroupsOutput:
     out: ListDeploymentGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> ListDeploymentGroupsOutput:
         import capo_codedeploy.types.deployment_groups_list
 
         out["deployment_groups"] = (
-            capo_codedeploy.types.deployment_groups_list.deserialize_cbor(
+            capo_codedeploy.types.deployment_groups_list._deserialize_cbor(
                 data["deploymentGroups"]
             )
         )

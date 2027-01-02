@@ -23,7 +23,7 @@ class ContextProviderKeyDefinition(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ContextProviderKeyDefinition, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}TargetKey", str(value["target_key"])))
 
 
-def deserialize_query(el: Element) -> ContextProviderKeyDefinition:
+def _deserialize_query(el: Element) -> ContextProviderKeyDefinition:
     out: ContextProviderKeyDefinition = {}  # type: ignore[typeddict-item]
     child_source_key = el.find("SourceKey")
     if child_source_key is not None:

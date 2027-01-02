@@ -17,7 +17,7 @@ class AccountReceiver(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountReceiver) -> dict:
+def _serialize_aws_json_1_0(value: AccountReceiver) -> dict:
     out: dict = {}
     if "alias" in value:
         out["Alias"] = value["alias"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: AccountReceiver) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AccountReceiver:
+def _deserialize_aws_json_1_0(data: dict) -> AccountReceiver:
     out: AccountReceiver = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountReceiver:
     return out
 
 
-def redact_sensitive(value: AccountReceiver) -> dict[str, Any]:
+def _redact_sensitive(value: AccountReceiver) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alias" in value:
         out["alias"] = "*** Sensitive Data Redacted ***"

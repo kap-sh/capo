@@ -13,7 +13,7 @@ class ThreatAnchorShape(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatAnchorShape) -> dict:
+def _serialize_json(value: ThreatAnchorShape) -> dict:
     out: dict = {}
     if "kind" in value:
         out["kind"] = value["kind"]
@@ -24,7 +24,7 @@ def serialize_json(value: ThreatAnchorShape) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ThreatAnchorShape:
+def _deserialize_json(data: dict) -> ThreatAnchorShape:
     out: ThreatAnchorShape = {}  # type: ignore[typeddict-item]
     if data.get("kind") is not None:
         out["kind"] = data["kind"]

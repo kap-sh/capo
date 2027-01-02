@@ -9,5 +9,5 @@ FieldValue: TypeAlias = list["capo_cloudsearch_domain.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FieldValue:
+def _deserialize_json(data: list) -> FieldValue:
     return [item for item in data if item is not None]

@@ -24,7 +24,7 @@ class ModifyVerifiedAccessGroupPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVerifiedAccessGroupPolicyResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVerifiedAccessGroupPolicyResult:
     out: ModifyVerifiedAccessGroupPolicyResult = {}  # type: ignore[typeddict-item]
     child_policy_enabled = el.find("policyEnabled")
     if child_policy_enabled is not None:
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> ModifyVerifiedAccessGroupPolicyResult:
         import capo_ec2.types.verified_access_sse_specification_response
 
         out["sse_specification"] = (
-            capo_ec2.types.verified_access_sse_specification_response.deserialize_ec2_query(
+            capo_ec2.types.verified_access_sse_specification_response._deserialize_ec2_query(
                 child_sse_specification
             )
         )

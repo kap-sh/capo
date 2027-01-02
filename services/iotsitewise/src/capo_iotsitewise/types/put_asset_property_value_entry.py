@@ -27,7 +27,7 @@ class PutAssetPropertyValueEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAssetPropertyValueEntry) -> dict:
+def _serialize_json(value: PutAssetPropertyValueEntry) -> dict:
     out: dict = {}
     out["entryId"] = value["entry_id"]
     if "asset_id" in value:
@@ -38,7 +38,9 @@ def serialize_json(value: PutAssetPropertyValueEntry) -> dict:
         out["propertyAlias"] = value["property_alias"]
     import capo_iotsitewise.types.asset_property_values
 
-    out["propertyValues"] = capo_iotsitewise.types.asset_property_values.serialize_json(
-        value["property_values"]
+    out["propertyValues"] = (
+        capo_iotsitewise.types.asset_property_values._serialize_json(
+            value["property_values"]
+        )
     )
     return out

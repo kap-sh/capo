@@ -20,7 +20,7 @@ class SchedulerStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchedulerStatus:
+def _deserialize_json(data: dict) -> SchedulerStatus:
     out: SchedulerStatus = {}  # type: ignore[typeddict-item]
     if data.get("currentInQueueJobRuns") is not None:
         out["current_in_queue_job_runs"] = data["currentInQueueJobRuns"]

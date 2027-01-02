@@ -43,7 +43,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.ListAvailableSolutionStacksResultMessage:
     root = fromstring(response.read())
     result = root.find("ListAvailableSolutionStacksResult")
-    out: capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.ListAvailableSolutionStacksResultMessage = capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.ListAvailableSolutionStacksResultMessage = capo_elastic_beanstalk.types.list_available_solution_stacks_result_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.ListAvailableSolutionStacksResultMessage:
     root = fromstring(await response.aread())
     result = root.find("ListAvailableSolutionStacksResult")
-    out: capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.ListAvailableSolutionStacksResultMessage = capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.list_available_solution_stacks_result_message.ListAvailableSolutionStacksResultMessage = capo_elastic_beanstalk.types.list_available_solution_stacks_result_message._deserialize_query(
         result if result is not None else root
     )
     return out

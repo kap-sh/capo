@@ -11,12 +11,12 @@ UnfilteredPartitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UnfilteredPartitionList:
+def _deserialize_aws_json_1_1(data: list) -> UnfilteredPartitionList:
     import capo_glue.types.unfiltered_partition
 
     out: UnfilteredPartitionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.unfiltered_partition.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.unfiltered_partition._deserialize_aws_json_1_1(item))
     return out

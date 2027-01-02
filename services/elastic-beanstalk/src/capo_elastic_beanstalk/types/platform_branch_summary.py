@@ -34,7 +34,7 @@ class PlatformBranchSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformBranchSummary:
+def _deserialize_query(el: Element) -> PlatformBranchSummary:
     out: PlatformBranchSummary = {}  # type: ignore[typeddict-item]
     child_platform_name = el.find("PlatformName")
     if child_platform_name is not None:
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> PlatformBranchSummary:
         import capo_elastic_beanstalk.types.supported_tier_list
 
         out["supported_tier_list"] = (
-            capo_elastic_beanstalk.types.supported_tier_list.deserialize_query(
+            capo_elastic_beanstalk.types.supported_tier_list._deserialize_query(
                 child_supported_tier_list
             )
         )

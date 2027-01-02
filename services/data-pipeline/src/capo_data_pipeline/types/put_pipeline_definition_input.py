@@ -27,13 +27,13 @@ class PutPipelineDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPipelineDefinitionInput) -> dict:
+def _serialize_aws_json_1_1(value: PutPipelineDefinitionInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     import capo_data_pipeline.types.pipeline_object_list
 
     out["pipelineObjects"] = (
-        capo_data_pipeline.types.pipeline_object_list.serialize_aws_json_1_1(
+        capo_data_pipeline.types.pipeline_object_list._serialize_aws_json_1_1(
             value["pipeline_objects"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: PutPipelineDefinitionInput) -> dict:
         import capo_data_pipeline.types.parameter_object_list
 
         out["parameterObjects"] = (
-            capo_data_pipeline.types.parameter_object_list.serialize_aws_json_1_1(
+            capo_data_pipeline.types.parameter_object_list._serialize_aws_json_1_1(
                 value["parameter_objects"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: PutPipelineDefinitionInput) -> dict:
         import capo_data_pipeline.types.parameter_value_list
 
         out["parameterValues"] = (
-            capo_data_pipeline.types.parameter_value_list.serialize_aws_json_1_1(
+            capo_data_pipeline.types.parameter_value_list._serialize_aws_json_1_1(
                 value["parameter_values"]
             )
         )

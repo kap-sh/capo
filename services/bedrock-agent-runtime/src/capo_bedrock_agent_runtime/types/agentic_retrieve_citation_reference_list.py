@@ -11,7 +11,7 @@ AgenticRetrieveCitationReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgenticRetrieveCitationReferenceList:
+def _deserialize_json(data: list) -> AgenticRetrieveCitationReferenceList:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference
 
     out: AgenticRetrieveCitationReferenceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgenticRetrieveCitationReferenceList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference._deserialize_json(
                 item
             )
         )

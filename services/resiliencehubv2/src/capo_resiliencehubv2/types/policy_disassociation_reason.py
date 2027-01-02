@@ -10,5 +10,5 @@ PolicyDisassociationReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PolicyDisassociationReason:
+def _deserialize_json(data: str) -> PolicyDisassociationReason:
     return cast(PolicyDisassociationReason, data)

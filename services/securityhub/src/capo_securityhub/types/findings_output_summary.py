@@ -16,12 +16,12 @@ class FindingsOutputSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingsOutputSummary:
+def _deserialize_json(data: dict) -> FindingsOutputSummary:
     out: FindingsOutputSummary = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         import capo_securityhub.types.findings_export_format
 
-        out["format"] = capo_securityhub.types.findings_export_format.deserialize_json(
+        out["format"] = capo_securityhub.types.findings_export_format._deserialize_json(
             data["Format"]
         )
     return out

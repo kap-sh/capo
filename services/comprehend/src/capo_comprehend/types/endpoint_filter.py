@@ -24,21 +24,21 @@ class EndpointFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointFilter) -> dict:
+def _serialize_aws_json_1_1(value: EndpointFilter) -> dict:
     out: dict = {}
     if "model_arn" in value:
         out["ModelArn"] = value["model_arn"]
     if "status" in value:
         import capo_comprehend.types.endpoint_status
 
-        out["Status"] = capo_comprehend.types.endpoint_status.serialize_aws_json_1_1(
+        out["Status"] = capo_comprehend.types.endpoint_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "creation_time_before" in value:
         import capo_comprehend.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: EndpointFilter) -> dict:
         import capo_comprehend.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -54,26 +54,26 @@ def serialize_aws_json_1_1(value: EndpointFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EndpointFilter) -> dict:
+def _serialize_cbor(value: EndpointFilter) -> dict:
     out: dict = {}
     if "model_arn" in value:
         out["ModelArn"] = value["model_arn"]
     if "status" in value:
         import capo_comprehend.types.endpoint_status
 
-        out["Status"] = capo_comprehend.types.endpoint_status.serialize_cbor(
+        out["Status"] = capo_comprehend.types.endpoint_status._serialize_cbor(
             value["status"]
         )
     if "creation_time_before" in value:
         import capo_comprehend.types.timestamp
 
-        out["CreationTimeBefore"] = capo_comprehend.types.timestamp.serialize_cbor(
+        out["CreationTimeBefore"] = capo_comprehend.types.timestamp._serialize_cbor(
             value["creation_time_before"]
         )
     if "creation_time_after" in value:
         import capo_comprehend.types.timestamp
 
-        out["CreationTimeAfter"] = capo_comprehend.types.timestamp.serialize_cbor(
+        out["CreationTimeAfter"] = capo_comprehend.types.timestamp._serialize_cbor(
             value["creation_time_after"]
         )
     return out

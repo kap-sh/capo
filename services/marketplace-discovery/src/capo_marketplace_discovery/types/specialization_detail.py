@@ -28,12 +28,12 @@ SpecializationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpecializationDetail:
+def _deserialize_json(data: dict) -> SpecializationDetail:
     if data.get("specialization") is not None:
         import capo_marketplace_discovery.types.specialization
 
         return {
-            "specialization": capo_marketplace_discovery.types.specialization.deserialize_json(
+            "specialization": capo_marketplace_discovery.types.specialization._deserialize_json(
                 data["specialization"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SpecializationDetail:
         import capo_marketplace_discovery.types.specialization_category
 
         return {
-            "specializationCategory": capo_marketplace_discovery.types.specialization_category.deserialize_json(
+            "specializationCategory": capo_marketplace_discovery.types.specialization_category._deserialize_json(
                 data["specializationCategory"]
             )
         }

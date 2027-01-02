@@ -35,17 +35,17 @@ class CreateBacklogTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBacklogTaskRequest) -> dict:
+def _serialize_json(value: CreateBacklogTaskRequest) -> dict:
     out: dict = {}
     if "reference" in value:
         import capo_devops_agent.types.reference_input
 
-        out["reference"] = capo_devops_agent.types.reference_input.serialize_json(
+        out["reference"] = capo_devops_agent.types.reference_input._serialize_json(
             value["reference"]
         )
     import capo_devops_agent.types.task_type
 
-    out["taskType"] = capo_devops_agent.types.task_type.serialize_json(
+    out["taskType"] = capo_devops_agent.types.task_type._serialize_json(
         value["task_type"]
     )
     out["title"] = value["title"]
@@ -53,7 +53,9 @@ def serialize_json(value: CreateBacklogTaskRequest) -> dict:
         out["description"] = value["description"]
     import capo_devops_agent.types.priority
 
-    out["priority"] = capo_devops_agent.types.priority.serialize_json(value["priority"])
+    out["priority"] = capo_devops_agent.types.priority._serialize_json(
+        value["priority"]
+    )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

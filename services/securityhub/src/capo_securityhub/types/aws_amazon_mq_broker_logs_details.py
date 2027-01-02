@@ -30,7 +30,7 @@ class AwsAmazonMqBrokerLogsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerLogsDetails) -> dict:
+def _serialize_json(value: AwsAmazonMqBrokerLogsDetails) -> dict:
     out: dict = {}
     if "audit" in value:
         out["Audit"] = value["audit"]
@@ -44,14 +44,14 @@ def serialize_json(value: AwsAmazonMqBrokerLogsDetails) -> dict:
         import capo_securityhub.types.aws_amazon_mq_broker_logs_pending_details
 
         out["Pending"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_logs_pending_details.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_logs_pending_details._serialize_json(
                 value["pending"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsAmazonMqBrokerLogsDetails:
+def _deserialize_json(data: dict) -> AwsAmazonMqBrokerLogsDetails:
     out: AwsAmazonMqBrokerLogsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Audit") is not None:
         out["audit"] = data["Audit"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerLogsDetails:
         import capo_securityhub.types.aws_amazon_mq_broker_logs_pending_details
 
         out["pending"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_logs_pending_details.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_logs_pending_details._deserialize_json(
                 data["Pending"]
             )
         )

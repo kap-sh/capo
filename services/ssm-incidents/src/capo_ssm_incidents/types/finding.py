@@ -23,7 +23,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("details") is not None:
         import capo_ssm_incidents.types.finding_details
 
-        out["details"] = capo_ssm_incidents.types.finding_details.deserialize_json(
+        out["details"] = capo_ssm_incidents.types.finding_details._deserialize_json(
             data["details"]
         )
     return out

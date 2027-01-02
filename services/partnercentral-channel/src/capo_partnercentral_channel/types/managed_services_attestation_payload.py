@@ -40,7 +40,7 @@ class ManagedServicesAttestationPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedServicesAttestationPayload) -> dict:
+def _serialize_aws_json_1_0(value: ManagedServicesAttestationPayload) -> dict:
     out: dict = {}
     out["legalEntityName"] = value["legal_entity_name"]
     out["relationshipIdentifier"] = value["relationship_identifier"]
@@ -51,26 +51,28 @@ def serialize_aws_json_1_0(value: ManagedServicesAttestationPayload) -> dict:
         import capo_partnercentral_channel.types.member_account_id_list
 
         out["memberAccountIds"] = (
-            capo_partnercentral_channel.types.member_account_id_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.member_account_id_list._serialize_aws_json_1_0(
                 value["member_account_ids"]
             )
         )
     import capo_partnercentral_channel.types.date_time
 
-    out["endDate"] = capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-        value["end_date"]
+    out["endDate"] = (
+        capo_partnercentral_channel.types.date_time._serialize_aws_json_1_0(
+            value["end_date"]
+        )
     )
     import capo_partnercentral_channel.types.managed_services_supported_service_list
 
     out["supportedServices"] = (
-        capo_partnercentral_channel.types.managed_services_supported_service_list.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.managed_services_supported_service_list._serialize_aws_json_1_0(
             value["supported_services"]
         )
     )
     import capo_partnercentral_channel.types.address
 
     out["legalEntityAddress"] = (
-        capo_partnercentral_channel.types.address.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.address._serialize_aws_json_1_0(
             value["legal_entity_address"]
         )
     )
@@ -79,7 +81,7 @@ def serialize_aws_json_1_0(value: ManagedServicesAttestationPayload) -> dict:
     return out
 
 
-def redact_sensitive(value: ManagedServicesAttestationPayload) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedServicesAttestationPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_entity_name" in value:
         out["legal_entity_name"] = "*** Sensitive Data Redacted ***"

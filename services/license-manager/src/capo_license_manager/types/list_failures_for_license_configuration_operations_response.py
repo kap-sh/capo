@@ -19,7 +19,7 @@ class ListFailuresForLicenseConfigurationOperationsResponse(TypedDict, closed=Tr
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListFailuresForLicenseConfigurationOperationsResponse:
     out: ListFailuresForLicenseConfigurationOperationsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_license_manager.types.license_operation_failure_list
 
         out["license_operation_failure_list"] = (
-            capo_license_manager.types.license_operation_failure_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_operation_failure_list._deserialize_aws_json_1_1(
                 data["LicenseOperationFailureList"]
             )
         )

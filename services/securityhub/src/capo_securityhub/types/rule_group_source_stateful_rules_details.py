@@ -24,7 +24,7 @@ class RuleGroupSourceStatefulRulesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatefulRulesDetails) -> dict:
+def _serialize_json(value: RuleGroupSourceStatefulRulesDetails) -> dict:
     out: dict = {}
     if "action" in value:
         out["Action"] = value["action"]
@@ -32,7 +32,7 @@ def serialize_json(value: RuleGroupSourceStatefulRulesDetails) -> dict:
         import capo_securityhub.types.rule_group_source_stateful_rules_header_details
 
         out["Header"] = (
-            capo_securityhub.types.rule_group_source_stateful_rules_header_details.serialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_header_details._serialize_json(
                 value["header"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: RuleGroupSourceStatefulRulesDetails) -> dict:
         import capo_securityhub.types.rule_group_source_stateful_rules_options_list
 
         out["RuleOptions"] = (
-            capo_securityhub.types.rule_group_source_stateful_rules_options_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_options_list._serialize_json(
                 value["rule_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesDetails:
+def _deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesDetails:
     out: RuleGroupSourceStatefulRulesDetails = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         out["action"] = data["Action"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesDetails:
         import capo_securityhub.types.rule_group_source_stateful_rules_header_details
 
         out["header"] = (
-            capo_securityhub.types.rule_group_source_stateful_rules_header_details.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_header_details._deserialize_json(
                 data["Header"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesDetails:
         import capo_securityhub.types.rule_group_source_stateful_rules_options_list
 
         out["rule_options"] = (
-            capo_securityhub.types.rule_group_source_stateful_rules_options_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_options_list._deserialize_json(
                 data["RuleOptions"]
             )
         )

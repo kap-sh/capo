@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemNotFound":
-            raise capo_efs.errors.file_system_not_found.FileSystemNotFound.from_json(
+            raise capo_efs.errors.file_system_not_found.FileSystemNotFound._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "PolicyNotFound":
-            raise capo_efs.errors.policy_not_found.PolicyNotFound.from_json(
+            raise capo_efs.errors.policy_not_found.PolicyNotFound._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.file_system_policy_description.FileSystemPolicyDescription:
     out: capo_efs.types.file_system_policy_description.FileSystemPolicyDescription = (
-        capo_efs.types.file_system_policy_description.deserialize_json(
+        capo_efs.types.file_system_policy_description._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.file_system_policy_description.FileSystemPolicyDescription:
     out: capo_efs.types.file_system_policy_description.FileSystemPolicyDescription = (
-        capo_efs.types.file_system_policy_description.deserialize_json(
+        capo_efs.types.file_system_policy_description._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

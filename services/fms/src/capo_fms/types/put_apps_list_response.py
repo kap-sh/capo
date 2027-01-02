@@ -17,12 +17,12 @@ class PutAppsListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutAppsListResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutAppsListResponse:
     out: PutAppsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppsList") is not None:
         import capo_fms.types.apps_list_data
 
-        out["apps_list"] = capo_fms.types.apps_list_data.deserialize_aws_json_1_1(
+        out["apps_list"] = capo_fms.types.apps_list_data._deserialize_aws_json_1_1(
             data["AppsList"]
         )
     if data.get("AppsListArn") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> PutAppsListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutAppsListResponse:
+def _deserialize_cbor(data: dict) -> PutAppsListResponse:
     out: PutAppsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppsList") is not None:
         import capo_fms.types.apps_list_data
 
-        out["apps_list"] = capo_fms.types.apps_list_data.deserialize_cbor(
+        out["apps_list"] = capo_fms.types.apps_list_data._deserialize_cbor(
             data["AppsList"]
         )
     if data.get("AppsListArn") is not None:

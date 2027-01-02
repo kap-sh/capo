@@ -25,24 +25,24 @@ class CreateSiteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSiteRequest) -> dict:
+def _serialize_json(value: CreateSiteRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     if "location" in value:
         import capo_networkmanager.types.location
 
-        out["Location"] = capo_networkmanager.types.location.serialize_json(
+        out["Location"] = capo_networkmanager.types.location._serialize_json(
             value["location"]
         )
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSiteRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSiteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "location" in value:
         out["location"] = "*** Sensitive Data Redacted ***"

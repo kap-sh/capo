@@ -14,9 +14,9 @@ LogDeliveryConfigurationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> LogDeliveryConfigurationStatus:
+def _from_query_text(text: str) -> LogDeliveryConfigurationStatus:
     return cast(LogDeliveryConfigurationStatus, text)
 
 
-def deserialize_query(el: Element) -> LogDeliveryConfigurationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> LogDeliveryConfigurationStatus:
+    return _from_query_text(el.text or "")

@@ -21,13 +21,13 @@ class MemberDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MemberDefinition) -> dict:
+def _serialize_aws_json_1_1(value: MemberDefinition) -> dict:
     out: dict = {}
     if "cognito_member_definition" in value:
         import capo_sagemaker.types.cognito_member_definition
 
         out["CognitoMemberDefinition"] = (
-            capo_sagemaker.types.cognito_member_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.cognito_member_definition._serialize_aws_json_1_1(
                 value["cognito_member_definition"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: MemberDefinition) -> dict:
         import capo_sagemaker.types.oidc_member_definition
 
         out["OidcMemberDefinition"] = (
-            capo_sagemaker.types.oidc_member_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.oidc_member_definition._serialize_aws_json_1_1(
                 value["oidc_member_definition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MemberDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> MemberDefinition:
     out: MemberDefinition = {}  # type: ignore[typeddict-item]
     if data.get("CognitoMemberDefinition") is not None:
         import capo_sagemaker.types.cognito_member_definition
 
         out["cognito_member_definition"] = (
-            capo_sagemaker.types.cognito_member_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cognito_member_definition._deserialize_aws_json_1_1(
                 data["CognitoMemberDefinition"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> MemberDefinition:
         import capo_sagemaker.types.oidc_member_definition
 
         out["oidc_member_definition"] = (
-            capo_sagemaker.types.oidc_member_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.oidc_member_definition._deserialize_aws_json_1_1(
                 data["OidcMemberDefinition"]
             )
         )

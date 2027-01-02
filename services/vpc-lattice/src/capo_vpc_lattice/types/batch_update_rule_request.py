@@ -20,11 +20,11 @@ class BatchUpdateRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateRuleRequest) -> dict:
+def _serialize_json(value: BatchUpdateRuleRequest) -> dict:
     out: dict = {}
     import capo_vpc_lattice.types.rule_update_list
 
-    out["rules"] = capo_vpc_lattice.types.rule_update_list.serialize_json(
+    out["rules"] = capo_vpc_lattice.types.rule_update_list._serialize_json(
         value["rules"]
     )
     return out

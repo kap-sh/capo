@@ -16,13 +16,13 @@ class CreateTransitVirtualInterfaceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateTransitVirtualInterfaceResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateTransitVirtualInterfaceResult:
     out: CreateTransitVirtualInterfaceResult = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterface") is not None:
         import capo_direct_connect.types.virtual_interface
 
         out["virtual_interface"] = (
-            capo_direct_connect.types.virtual_interface.deserialize_aws_json_1_1(
+            capo_direct_connect.types.virtual_interface._deserialize_aws_json_1_1(
                 data["virtualInterface"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateTransitVirtualInterfaceResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateTransitVirtualInterfaceResult:
+def _deserialize_cbor(data: dict) -> CreateTransitVirtualInterfaceResult:
     out: CreateTransitVirtualInterfaceResult = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterface") is not None:
         import capo_direct_connect.types.virtual_interface
 
         out["virtual_interface"] = (
-            capo_direct_connect.types.virtual_interface.deserialize_cbor(
+            capo_direct_connect.types.virtual_interface._deserialize_cbor(
                 data["virtualInterface"]
             )
         )

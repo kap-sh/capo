@@ -20,7 +20,7 @@ class BatchDeleteAgentError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteAgentError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteAgentError:
     out: BatchDeleteAgentError = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteAgentError:
         import capo_application_discovery_service.types.delete_agent_error_code
 
         out["error_code"] = (
-            capo_application_discovery_service.types.delete_agent_error_code.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.delete_agent_error_code._deserialize_aws_json_1_1(
                 data["errorCode"]
             )
         )

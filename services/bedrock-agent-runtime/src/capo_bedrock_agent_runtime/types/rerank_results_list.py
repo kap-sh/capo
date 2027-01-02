@@ -11,7 +11,7 @@ RerankResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RerankResultsList:
+def _deserialize_json(data: list) -> RerankResultsList:
     import capo_bedrock_agent_runtime.types.rerank_result
 
     out: RerankResultsList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RerankResultsList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.rerank_result.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.rerank_result._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RerankResultsList) -> list[Any]:
+def _redact_sensitive(value: RerankResultsList) -> list[Any]:
     import capo_bedrock_agent_runtime.types.rerank_result
 
     return [
-        capo_bedrock_agent_runtime.types.rerank_result.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.rerank_result._redact_sensitive(item)
         for item in value
     ]

@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_redshift_serverless.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_redshift_serverless.types.list_managed_workgroups_response.ListManagedWorkgroupsResponse:
-    out: capo_redshift_serverless.types.list_managed_workgroups_response.ListManagedWorkgroupsResponse = capo_redshift_serverless.types.list_managed_workgroups_response.deserialize_aws_json_1_1(
+    out: capo_redshift_serverless.types.list_managed_workgroups_response.ListManagedWorkgroupsResponse = capo_redshift_serverless.types.list_managed_workgroups_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_redshift_serverless.types.list_managed_workgroups_response.ListManagedWorkgroupsResponse:
-    out: capo_redshift_serverless.types.list_managed_workgroups_response.ListManagedWorkgroupsResponse = capo_redshift_serverless.types.list_managed_workgroups_response.deserialize_aws_json_1_1(
+    out: capo_redshift_serverless.types.list_managed_workgroups_response.ListManagedWorkgroupsResponse = capo_redshift_serverless.types.list_managed_workgroups_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "RedshiftServerless.ListManagedWorkgroups"
     body: bytes | None = json.dumps(
-        capo_redshift_serverless.types.list_managed_workgroups_request.serialize_aws_json_1_1(
+        capo_redshift_serverless.types.list_managed_workgroups_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

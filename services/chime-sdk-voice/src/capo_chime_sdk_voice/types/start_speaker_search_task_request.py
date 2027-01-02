@@ -29,7 +29,7 @@ class StartSpeakerSearchTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
+def _serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
     out: dict = {}
     out["TransactionId"] = value["transaction_id"]
     out["VoiceProfileDomainId"] = value["voice_profile_domain_id"]
@@ -38,7 +38,7 @@ def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
     if "call_leg" in value:
         import capo_chime_sdk_voice.types.call_leg_type
 
-        out["CallLeg"] = capo_chime_sdk_voice.types.call_leg_type.serialize_json(
+        out["CallLeg"] = capo_chime_sdk_voice.types.call_leg_type._serialize_json(
             value["call_leg"]
         )
     return out

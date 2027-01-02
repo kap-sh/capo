@@ -16,14 +16,14 @@ class RouteMatrixAutoCircle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixAutoCircle) -> dict:
+def _serialize_json(value: RouteMatrixAutoCircle) -> dict:
     out: dict = {}
     out["Margin"] = value.get("margin", 0)
     out["MaxRadius"] = value.get("max_radius", 0)
     return out
 
 
-def deserialize_json(data: dict) -> RouteMatrixAutoCircle:
+def _deserialize_json(data: dict) -> RouteMatrixAutoCircle:
     out: RouteMatrixAutoCircle = {}  # type: ignore[typeddict-item]
     if data.get("Margin") is not None:
         out["margin"] = data["Margin"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> RouteMatrixAutoCircle:
     return out
 
 
-def redact_sensitive(value: RouteMatrixAutoCircle) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixAutoCircle) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "margin" in value:
         out["margin"] = "*** Sensitive Data Redacted ***"

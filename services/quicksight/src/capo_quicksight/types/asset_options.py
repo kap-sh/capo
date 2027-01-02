@@ -35,21 +35,21 @@ class AssetOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetOptions) -> dict:
+def _serialize_json(value: AssetOptions) -> dict:
     out: dict = {}
     if "timezone" in value:
         out["Timezone"] = value["timezone"]
     if "week_start" in value:
         import capo_quicksight.types.day_of_the_week
 
-        out["WeekStart"] = capo_quicksight.types.day_of_the_week.serialize_json(
+        out["WeekStart"] = capo_quicksight.types.day_of_the_week._serialize_json(
             value["week_start"]
         )
     if "q_business_insights_status" in value:
         import capo_quicksight.types.q_business_insights_status
 
         out["QBusinessInsightsStatus"] = (
-            capo_quicksight.types.q_business_insights_status.serialize_json(
+            capo_quicksight.types.q_business_insights_status._serialize_json(
                 value["q_business_insights_status"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: AssetOptions) -> dict:
         import capo_quicksight.types.data_set_arns_list
 
         out["ExcludedDataSetArns"] = (
-            capo_quicksight.types.data_set_arns_list.serialize_json(
+            capo_quicksight.types.data_set_arns_list._serialize_json(
                 value["excluded_data_set_arns"]
             )
         )
@@ -65,34 +65,34 @@ def serialize_json(value: AssetOptions) -> dict:
         import capo_quicksight.types.visual_custom_action_defaults
 
         out["CustomActionDefaults"] = (
-            capo_quicksight.types.visual_custom_action_defaults.serialize_json(
+            capo_quicksight.types.visual_custom_action_defaults._serialize_json(
                 value["custom_action_defaults"]
             )
         )
     if "visual_messages" in value:
         import capo_quicksight.types.visual_messages
 
-        out["VisualMessages"] = capo_quicksight.types.visual_messages.serialize_json(
+        out["VisualMessages"] = capo_quicksight.types.visual_messages._serialize_json(
             value["visual_messages"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetOptions:
+def _deserialize_json(data: dict) -> AssetOptions:
     out: AssetOptions = {}  # type: ignore[typeddict-item]
     if data.get("Timezone") is not None:
         out["timezone"] = data["Timezone"]
     if data.get("WeekStart") is not None:
         import capo_quicksight.types.day_of_the_week
 
-        out["week_start"] = capo_quicksight.types.day_of_the_week.deserialize_json(
+        out["week_start"] = capo_quicksight.types.day_of_the_week._deserialize_json(
             data["WeekStart"]
         )
     if data.get("QBusinessInsightsStatus") is not None:
         import capo_quicksight.types.q_business_insights_status
 
         out["q_business_insights_status"] = (
-            capo_quicksight.types.q_business_insights_status.deserialize_json(
+            capo_quicksight.types.q_business_insights_status._deserialize_json(
                 data["QBusinessInsightsStatus"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> AssetOptions:
         import capo_quicksight.types.data_set_arns_list
 
         out["excluded_data_set_arns"] = (
-            capo_quicksight.types.data_set_arns_list.deserialize_json(
+            capo_quicksight.types.data_set_arns_list._deserialize_json(
                 data["ExcludedDataSetArns"]
             )
         )
@@ -108,14 +108,16 @@ def deserialize_json(data: dict) -> AssetOptions:
         import capo_quicksight.types.visual_custom_action_defaults
 
         out["custom_action_defaults"] = (
-            capo_quicksight.types.visual_custom_action_defaults.deserialize_json(
+            capo_quicksight.types.visual_custom_action_defaults._deserialize_json(
                 data["CustomActionDefaults"]
             )
         )
     if data.get("VisualMessages") is not None:
         import capo_quicksight.types.visual_messages
 
-        out["visual_messages"] = capo_quicksight.types.visual_messages.deserialize_json(
-            data["VisualMessages"]
+        out["visual_messages"] = (
+            capo_quicksight.types.visual_messages._deserialize_json(
+                data["VisualMessages"]
+            )
         )
     return out

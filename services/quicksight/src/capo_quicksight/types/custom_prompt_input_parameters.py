@@ -28,7 +28,7 @@ class CustomPromptInputParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPromptInputParameters) -> dict:
+def _serialize_json(value: CustomPromptInputParameters) -> dict:
     out: dict = {}
     if "response_length" in value:
         out["ResponseLength"] = value["response_length"]
@@ -43,7 +43,7 @@ def serialize_json(value: CustomPromptInputParameters) -> dict:
     return out
 
 
-def redact_sensitive(value: CustomPromptInputParameters) -> dict[str, Any]:
+def _redact_sensitive(value: CustomPromptInputParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_length" in value:
         out["response_length"] = "*** Sensitive Data Redacted ***"

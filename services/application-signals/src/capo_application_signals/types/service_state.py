@@ -24,20 +24,20 @@ class ServiceState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceState:
+def _deserialize_json(data: dict) -> ServiceState:
     out: ServiceState = {}  # type: ignore[typeddict-item]
     if data.get("AttributeFilters") is not None:
         import capo_application_signals.types.attribute_filters
 
         out["attribute_filters"] = (
-            capo_application_signals.types.attribute_filters.deserialize_json(
+            capo_application_signals.types.attribute_filters._deserialize_json(
                 data["AttributeFilters"]
             )
         )
     if data.get("Service") is not None:
         import capo_application_signals.types.attributes
 
-        out["service"] = capo_application_signals.types.attributes.deserialize_json(
+        out["service"] = capo_application_signals.types.attributes._deserialize_json(
             data["Service"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ServiceState:
         import capo_application_signals.types.latest_change_events
 
         out["latest_change_events"] = (
-            capo_application_signals.types.latest_change_events.deserialize_json(
+            capo_application_signals.types.latest_change_events._deserialize_json(
                 data["LatestChangeEvents"]
             )
         )

@@ -29,7 +29,7 @@ class MatterCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCluster) -> dict:
+def _serialize_json(value: MatterCluster) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -39,7 +39,7 @@ def serialize_json(value: MatterCluster) -> dict:
         import capo_iot_managed_integrations.types.matter_commands
 
         out["commands"] = (
-            capo_iot_managed_integrations.types.matter_commands.serialize_json(
+            capo_iot_managed_integrations.types.matter_commands._serialize_json(
                 value["commands"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_json(value: MatterCluster) -> dict:
         import capo_iot_managed_integrations.types.matter_events
 
         out["events"] = (
-            capo_iot_managed_integrations.types.matter_events.serialize_json(
+            capo_iot_managed_integrations.types.matter_events._serialize_json(
                 value["events"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MatterCluster) -> dict[str, Any]:
+def _redact_sensitive(value: MatterCluster) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         out["attributes"] = "*** Sensitive Data Redacted ***"
@@ -62,7 +62,7 @@ def redact_sensitive(value: MatterCluster) -> dict[str, Any]:
         import capo_iot_managed_integrations.types.matter_commands
 
         out["commands"] = (
-            capo_iot_managed_integrations.types.matter_commands.redact_sensitive(
+            capo_iot_managed_integrations.types.matter_commands._redact_sensitive(
                 value["commands"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: MatterCluster) -> dict[str, Any]:
         import capo_iot_managed_integrations.types.matter_events
 
         out["events"] = (
-            capo_iot_managed_integrations.types.matter_events.redact_sensitive(
+            capo_iot_managed_integrations.types.matter_events._redact_sensitive(
                 value["events"]
             )
         )

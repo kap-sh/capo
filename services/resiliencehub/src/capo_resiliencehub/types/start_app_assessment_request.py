@@ -26,7 +26,7 @@ class StartAppAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAppAssessmentRequest) -> dict:
+def _serialize_json(value: StartAppAssessmentRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     out["appVersion"] = value["app_version"]
@@ -36,11 +36,11 @@ def serialize_json(value: StartAppAssessmentRequest) -> dict:
     if "tags" in value:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartAppAssessmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartAppAssessmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

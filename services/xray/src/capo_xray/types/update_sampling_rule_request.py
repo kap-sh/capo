@@ -14,11 +14,11 @@ class UpdateSamplingRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSamplingRuleRequest) -> dict:
+def _serialize_json(value: UpdateSamplingRuleRequest) -> dict:
     out: dict = {}
     import capo_xray.types.sampling_rule_update
 
-    out["SamplingRuleUpdate"] = capo_xray.types.sampling_rule_update.serialize_json(
+    out["SamplingRuleUpdate"] = capo_xray.types.sampling_rule_update._serialize_json(
         value["sampling_rule_update"]
     )
     return out

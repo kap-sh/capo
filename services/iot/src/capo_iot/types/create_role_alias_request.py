@@ -25,7 +25,7 @@ class CreateRoleAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRoleAliasRequest) -> dict:
+def _serialize_json(value: CreateRoleAliasRequest) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "credential_duration_seconds" in value:
@@ -33,5 +33,5 @@ def serialize_json(value: CreateRoleAliasRequest) -> dict:
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

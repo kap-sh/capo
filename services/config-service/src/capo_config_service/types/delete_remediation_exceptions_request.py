@@ -17,13 +17,13 @@ class DeleteRemediationExceptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRemediationExceptionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRemediationExceptionsRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     import capo_config_service.types.remediation_exception_resource_keys
 
     out["ResourceKeys"] = (
-        capo_config_service.types.remediation_exception_resource_keys.serialize_aws_json_1_1(
+        capo_config_service.types.remediation_exception_resource_keys._serialize_aws_json_1_1(
             value["resource_keys"]
         )
     )

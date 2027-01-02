@@ -8,17 +8,17 @@ OutputSchemaVersion: TypeAlias = Literal["V_1",]
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: OutputSchemaVersion) -> str:
+def _to_xml_text(value: OutputSchemaVersion) -> str:
     return value
 
 
-def from_xml_text(text: str) -> OutputSchemaVersion:
+def _from_xml_text(text: str) -> OutputSchemaVersion:
     return cast(OutputSchemaVersion, text)
 
 
-def serialize_xml(value: OutputSchemaVersion, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: OutputSchemaVersion, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> OutputSchemaVersion:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> OutputSchemaVersion:
+    return _from_xml_text(el.text or "")

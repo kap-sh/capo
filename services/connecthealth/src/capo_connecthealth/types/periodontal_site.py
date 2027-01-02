@@ -28,12 +28,12 @@ class PeriodontalSite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PeriodontalSite:
+def _deserialize_json(data: dict) -> PeriodontalSite:
     out: PeriodontalSite = {}  # type: ignore[typeddict-item]
     if data.get("site") is not None:
         import capo_connecthealth.types.periodontal_site_name
 
-        out["site"] = capo_connecthealth.types.periodontal_site_name.deserialize_json(
+        out["site"] = capo_connecthealth.types.periodontal_site_name._deserialize_json(
             data["site"]
         )
     else:

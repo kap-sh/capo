@@ -21,14 +21,14 @@ class GetGeneratedTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetGeneratedTemplateOutput:
+def _deserialize_query(el: Element) -> GetGeneratedTemplateOutput:
     out: GetGeneratedTemplateOutput = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudformation.types.generated_template_status
 
         out["status"] = (
-            capo_cloudformation.types.generated_template_status.deserialize_query(
+            capo_cloudformation.types.generated_template_status._deserialize_query(
                 child_status
             )
         )

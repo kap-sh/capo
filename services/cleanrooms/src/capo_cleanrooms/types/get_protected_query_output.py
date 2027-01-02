@@ -16,25 +16,29 @@ class GetProtectedQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProtectedQueryOutput:
+def _deserialize_json(data: dict) -> GetProtectedQueryOutput:
     out: GetProtectedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("protectedQuery") is not None:
         import capo_cleanrooms.types.protected_query
 
-        out["protected_query"] = capo_cleanrooms.types.protected_query.deserialize_json(
-            data["protectedQuery"]
+        out["protected_query"] = (
+            capo_cleanrooms.types.protected_query._deserialize_json(
+                data["protectedQuery"]
+            )
         )
     else:
         raise DeserializationError("GetProtectedQueryOutput.protected_query required")
     return out
 
 
-def redact_sensitive(value: GetProtectedQueryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetProtectedQueryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "protected_query" in value:
         import capo_cleanrooms.types.protected_query
 
-        out["protected_query"] = capo_cleanrooms.types.protected_query.redact_sensitive(
-            value["protected_query"]
+        out["protected_query"] = (
+            capo_cleanrooms.types.protected_query._redact_sensitive(
+                value["protected_query"]
+            )
         )
     return out

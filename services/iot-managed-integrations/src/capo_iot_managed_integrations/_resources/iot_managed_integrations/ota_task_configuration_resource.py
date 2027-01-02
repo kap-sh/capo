@@ -98,11 +98,11 @@ class OtaTaskConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_ota_task_configuration_request
 
-            return capo_iot_managed_integrations.types.create_ota_task_configuration_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_ota_task_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateOtaTaskConfiguration", redact_input=_redact_input),
         )
@@ -157,7 +157,7 @@ class OtaTaskConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOtaTaskConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_ota_task_configuration_request.DeleteOtaTaskConfigurationRequest = {
@@ -211,11 +211,11 @@ class OtaTaskConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_ota_task_configuration_response
 
-            return capo_iot_managed_integrations.types.get_ota_task_configuration_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_ota_task_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetOtaTaskConfiguration", redact_output=_redact_output),
         )
@@ -275,11 +275,11 @@ class OtaTaskConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_ota_task_configurations_response
 
-            return capo_iot_managed_integrations.types.list_ota_task_configurations_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_ota_task_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListOtaTaskConfigurations", redact_output=_redact_output),
         )
@@ -356,11 +356,11 @@ class AsyncOtaTaskConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_ota_task_configuration_request
 
-            return capo_iot_managed_integrations.types.create_ota_task_configuration_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_ota_task_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateOtaTaskConfiguration", redact_input=_redact_input),
         )
@@ -416,7 +416,7 @@ class AsyncOtaTaskConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOtaTaskConfiguration")
         )
         input_: capo_iot_managed_integrations.types.delete_ota_task_configuration_request.DeleteOtaTaskConfigurationRequest = {
@@ -471,11 +471,11 @@ class AsyncOtaTaskConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_ota_task_configuration_response
 
-            return capo_iot_managed_integrations.types.get_ota_task_configuration_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_ota_task_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetOtaTaskConfiguration", redact_output=_redact_output),
         )
@@ -536,11 +536,11 @@ class AsyncOtaTaskConfigurationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_ota_task_configurations_response
 
-            return capo_iot_managed_integrations.types.list_ota_task_configurations_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_ota_task_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListOtaTaskConfigurations", redact_output=_redact_output),
         )

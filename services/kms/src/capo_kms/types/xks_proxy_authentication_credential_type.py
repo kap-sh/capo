@@ -17,14 +17,14 @@ class XksProxyAuthenticationCredentialType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XksProxyAuthenticationCredentialType) -> dict:
+def _serialize_aws_json_1_1(value: XksProxyAuthenticationCredentialType) -> dict:
     out: dict = {}
     out["AccessKeyId"] = value["access_key_id"]
     out["RawSecretAccessKey"] = value["raw_secret_access_key"]
     return out
 
 
-def redact_sensitive(value: XksProxyAuthenticationCredentialType) -> dict[str, Any]:
+def _redact_sensitive(value: XksProxyAuthenticationCredentialType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_key_id" in value:
         out["access_key_id"] = "*** Sensitive Data Redacted ***"

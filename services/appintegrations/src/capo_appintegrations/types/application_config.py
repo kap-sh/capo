@@ -16,26 +16,26 @@ class ApplicationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationConfig) -> dict:
+def _serialize_json(value: ApplicationConfig) -> dict:
     out: dict = {}
     if "contact_handling" in value:
         import capo_appintegrations.types.contact_handling
 
         out["ContactHandling"] = (
-            capo_appintegrations.types.contact_handling.serialize_json(
+            capo_appintegrations.types.contact_handling._serialize_json(
                 value["contact_handling"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationConfig:
+def _deserialize_json(data: dict) -> ApplicationConfig:
     out: ApplicationConfig = {}  # type: ignore[typeddict-item]
     if data.get("ContactHandling") is not None:
         import capo_appintegrations.types.contact_handling
 
         out["contact_handling"] = (
-            capo_appintegrations.types.contact_handling.deserialize_json(
+            capo_appintegrations.types.contact_handling._deserialize_json(
                 data["ContactHandling"]
             )
         )

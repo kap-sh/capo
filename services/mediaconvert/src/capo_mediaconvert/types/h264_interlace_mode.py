@@ -13,9 +13,9 @@ H264InterlaceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264InterlaceMode) -> str:
+def _serialize_json(value: H264InterlaceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264InterlaceMode:
+def _deserialize_json(data: str) -> H264InterlaceMode:
     return cast(H264InterlaceMode, data)

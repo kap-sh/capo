@@ -11,5 +11,5 @@ RegionOptStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionOptStatusList) -> list:
+def _serialize_json(value: RegionOptStatusList) -> list:
     return list(value)

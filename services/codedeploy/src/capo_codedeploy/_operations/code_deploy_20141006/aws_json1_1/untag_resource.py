@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ArnNotSupportedException":
-            raise capo_codedeploy.errors.arn_not_supported_exception.ArnNotSupportedException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.arn_not_supported_exception.ArnNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentConfigDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_config_does_not_exist_exception.DeploymentConfigDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_config_does_not_exist_exception.DeploymentConfigDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentGroupDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_codedeploy.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagsToAddException":
-            raise capo_codedeploy.errors.invalid_tags_to_add_exception.InvalidTagsToAddException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_tags_to_add_exception.InvalidTagsToAddException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceArnRequiredException":
-            raise capo_codedeploy.errors.resource_arn_required_exception.ResourceArnRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.resource_arn_required_exception.ResourceArnRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagRequiredException":
-            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.UntagResource"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.untag_resource_input.serialize_aws_json_1_1(input_),
+        capo_codedeploy.types.untag_resource_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

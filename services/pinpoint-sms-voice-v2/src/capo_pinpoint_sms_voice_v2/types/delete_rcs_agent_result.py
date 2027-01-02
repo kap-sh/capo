@@ -48,7 +48,7 @@ class DeleteRcsAgentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteRcsAgentResult:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteRcsAgentResult:
     out: DeleteRcsAgentResult = {}  # type: ignore[typeddict-item]
     if data.get("RcsAgentArn") is not None:
         out["rcs_agent_arn"] = data["RcsAgentArn"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteRcsAgentResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteRcsAgentResult:
         import capo_pinpoint_sms_voice_v2.types.rcs_event_type_list
 
         out["two_way_rcs_events_enabled"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list._deserialize_aws_json_1_0(
                 data["TwoWayRcsEventsEnabled"]
             )
         )

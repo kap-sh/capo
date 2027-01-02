@@ -31,7 +31,7 @@ class AutoScaling(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScaling) -> dict:
+def _serialize_json(value: AutoScaling) -> dict:
     out: dict = {}
     out["maxWorkerCount"] = value.get("max_worker_count", 0)
     out["mcuCount"] = value.get("mcu_count", 0)
@@ -39,14 +39,16 @@ def serialize_json(value: AutoScaling) -> dict:
     if "scale_in_policy" in value:
         import capo_kafkaconnect.types.scale_in_policy
 
-        out["scaleInPolicy"] = capo_kafkaconnect.types.scale_in_policy.serialize_json(
+        out["scaleInPolicy"] = capo_kafkaconnect.types.scale_in_policy._serialize_json(
             value["scale_in_policy"]
         )
     if "scale_out_policy" in value:
         import capo_kafkaconnect.types.scale_out_policy
 
-        out["scaleOutPolicy"] = capo_kafkaconnect.types.scale_out_policy.serialize_json(
-            value["scale_out_policy"]
+        out["scaleOutPolicy"] = (
+            capo_kafkaconnect.types.scale_out_policy._serialize_json(
+                value["scale_out_policy"]
+            )
         )
     out["maxAutoscalingTaskCount"] = value.get("max_autoscaling_task_count", 0)
     return out

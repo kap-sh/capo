@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_glue.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_glue.errors.operation_not_supported_exception.OperationNotSupportedException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_not_supported_exception.OperationNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNumberLimitExceededException":
-            raise capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException.from_aws_json_1_1(
+            raise capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_glue.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_glue.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -132,7 +132,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.UpdateSystemTable"
     body: bytes | None = json.dumps(
-        capo_glue.types.update_system_table_request.serialize_aws_json_1_1(input_),
+        capo_glue.types.update_system_table_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

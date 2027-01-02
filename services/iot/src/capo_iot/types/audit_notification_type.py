@@ -6,9 +6,9 @@ AuditNotificationType: TypeAlias = Literal["SNS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditNotificationType) -> str:
+def _serialize_json(value: AuditNotificationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuditNotificationType:
+def _deserialize_json(data: str) -> AuditNotificationType:
     return cast(AuditNotificationType, data)

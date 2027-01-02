@@ -11,5 +11,5 @@ AwsAccountIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AwsAccountIdList:
+def _deserialize_json(data: list) -> AwsAccountIdList:
     return [item for item in data if item is not None]

@@ -37,13 +37,13 @@ class WriteTreatmentResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteTreatmentResource) -> dict:
+def _serialize_json(value: WriteTreatmentResource) -> dict:
     out: dict = {}
     if "custom_delivery_configuration" in value:
         import capo_pinpoint.types.custom_delivery_configuration
 
         out["CustomDeliveryConfiguration"] = (
-            capo_pinpoint.types.custom_delivery_configuration.serialize_json(
+            capo_pinpoint.types.custom_delivery_configuration._serialize_json(
                 value["custom_delivery_configuration"]
             )
         )
@@ -51,21 +51,23 @@ def serialize_json(value: WriteTreatmentResource) -> dict:
         import capo_pinpoint.types.message_configuration
 
         out["MessageConfiguration"] = (
-            capo_pinpoint.types.message_configuration.serialize_json(
+            capo_pinpoint.types.message_configuration._serialize_json(
                 value["message_configuration"]
             )
         )
     if "schedule" in value:
         import capo_pinpoint.types.schedule
 
-        out["Schedule"] = capo_pinpoint.types.schedule.serialize_json(value["schedule"])
+        out["Schedule"] = capo_pinpoint.types.schedule._serialize_json(
+            value["schedule"]
+        )
     if "size_percent" in value:
         out["SizePercent"] = value["size_percent"]
     if "template_configuration" in value:
         import capo_pinpoint.types.template_configuration
 
         out["TemplateConfiguration"] = (
-            capo_pinpoint.types.template_configuration.serialize_json(
+            capo_pinpoint.types.template_configuration._serialize_json(
                 value["template_configuration"]
             )
         )

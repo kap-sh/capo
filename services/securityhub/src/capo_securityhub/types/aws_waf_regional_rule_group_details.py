@@ -23,7 +23,7 @@ class AwsWafRegionalRuleGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafRegionalRuleGroupDetails) -> dict:
+def _serialize_json(value: AwsWafRegionalRuleGroupDetails) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
@@ -35,14 +35,14 @@ def serialize_json(value: AwsWafRegionalRuleGroupDetails) -> dict:
         import capo_securityhub.types.aws_waf_regional_rule_group_rules_list
 
         out["Rules"] = (
-            capo_securityhub.types.aws_waf_regional_rule_group_rules_list.serialize_json(
+            capo_securityhub.types.aws_waf_regional_rule_group_rules_list._serialize_json(
                 value["rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafRegionalRuleGroupDetails:
+def _deserialize_json(data: dict) -> AwsWafRegionalRuleGroupDetails:
     out: AwsWafRegionalRuleGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AwsWafRegionalRuleGroupDetails:
         import capo_securityhub.types.aws_waf_regional_rule_group_rules_list
 
         out["rules"] = (
-            capo_securityhub.types.aws_waf_regional_rule_group_rules_list.deserialize_json(
+            capo_securityhub.types.aws_waf_regional_rule_group_rules_list._deserialize_json(
                 data["Rules"]
             )
         )

@@ -13,9 +13,9 @@ OrganizationGrantPrincipalType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationGrantPrincipalType) -> str:
+def _serialize_cbor(value: OrganizationGrantPrincipalType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> OrganizationGrantPrincipalType:
+def _deserialize_cbor(data: str) -> OrganizationGrantPrincipalType:
     return cast(OrganizationGrantPrincipalType, data)

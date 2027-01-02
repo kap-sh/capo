@@ -28,7 +28,7 @@ class LatestVersionReferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LatestVersionReferences:
+def _deserialize_json(data: dict) -> LatestVersionReferences:
     out: LatestVersionReferences = {}  # type: ignore[typeddict-item]
     if data.get("latestVersionArn") is not None:
         out["latest_version_arn"] = data["latestVersionArn"]

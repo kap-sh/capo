@@ -46,7 +46,7 @@ class UpdateJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "role_arn" in value:
@@ -54,20 +54,20 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
     if "notification" in value:
         import capo_snowball.types.notification
 
-        out["Notification"] = capo_snowball.types.notification.serialize_aws_json_1_1(
+        out["Notification"] = capo_snowball.types.notification._serialize_aws_json_1_1(
             value["notification"]
         )
     if "resources" in value:
         import capo_snowball.types.job_resource
 
-        out["Resources"] = capo_snowball.types.job_resource.serialize_aws_json_1_1(
+        out["Resources"] = capo_snowball.types.job_resource._serialize_aws_json_1_1(
             value["resources"]
         )
     if "on_device_service_configuration" in value:
         import capo_snowball.types.on_device_service_configuration
 
         out["OnDeviceServiceConfiguration"] = (
-            capo_snowball.types.on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.on_device_service_configuration._serialize_aws_json_1_1(
                 value["on_device_service_configuration"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
         import capo_snowball.types.shipping_option
 
         out["ShippingOption"] = (
-            capo_snowball.types.shipping_option.serialize_aws_json_1_1(
+            capo_snowball.types.shipping_option._serialize_aws_json_1_1(
                 value["shipping_option"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
         import capo_snowball.types.snowball_capacity
 
         out["SnowballCapacityPreference"] = (
-            capo_snowball.types.snowball_capacity.serialize_aws_json_1_1(
+            capo_snowball.types.snowball_capacity._serialize_aws_json_1_1(
                 value["snowball_capacity_preference"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
         import capo_snowball.types.pickup_details
 
         out["PickupDetails"] = (
-            capo_snowball.types.pickup_details.serialize_aws_json_1_1(
+            capo_snowball.types.pickup_details._serialize_aws_json_1_1(
                 value["pickup_details"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateJobRequest) -> dict:
+def _serialize_cbor(value: UpdateJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "role_arn" in value:
@@ -113,20 +113,20 @@ def serialize_cbor(value: UpdateJobRequest) -> dict:
     if "notification" in value:
         import capo_snowball.types.notification
 
-        out["Notification"] = capo_snowball.types.notification.serialize_cbor(
+        out["Notification"] = capo_snowball.types.notification._serialize_cbor(
             value["notification"]
         )
     if "resources" in value:
         import capo_snowball.types.job_resource
 
-        out["Resources"] = capo_snowball.types.job_resource.serialize_cbor(
+        out["Resources"] = capo_snowball.types.job_resource._serialize_cbor(
             value["resources"]
         )
     if "on_device_service_configuration" in value:
         import capo_snowball.types.on_device_service_configuration
 
         out["OnDeviceServiceConfiguration"] = (
-            capo_snowball.types.on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.on_device_service_configuration._serialize_cbor(
                 value["on_device_service_configuration"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_cbor(value: UpdateJobRequest) -> dict:
     if "shipping_option" in value:
         import capo_snowball.types.shipping_option
 
-        out["ShippingOption"] = capo_snowball.types.shipping_option.serialize_cbor(
+        out["ShippingOption"] = capo_snowball.types.shipping_option._serialize_cbor(
             value["shipping_option"]
         )
     if "description" in value:
@@ -144,7 +144,7 @@ def serialize_cbor(value: UpdateJobRequest) -> dict:
         import capo_snowball.types.snowball_capacity
 
         out["SnowballCapacityPreference"] = (
-            capo_snowball.types.snowball_capacity.serialize_cbor(
+            capo_snowball.types.snowball_capacity._serialize_cbor(
                 value["snowball_capacity_preference"]
             )
         )
@@ -153,18 +153,18 @@ def serialize_cbor(value: UpdateJobRequest) -> dict:
     if "pickup_details" in value:
         import capo_snowball.types.pickup_details
 
-        out["PickupDetails"] = capo_snowball.types.pickup_details.serialize_cbor(
+        out["PickupDetails"] = capo_snowball.types.pickup_details._serialize_cbor(
             value["pickup_details"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pickup_details" in value:
         import capo_snowball.types.pickup_details
 
-        out["pickup_details"] = capo_snowball.types.pickup_details.redact_sensitive(
+        out["pickup_details"] = capo_snowball.types.pickup_details._redact_sensitive(
             value["pickup_details"]
         )
     return out

@@ -8,6 +8,6 @@ class AssociateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateChannelResponse:
+def _deserialize_json(data: dict) -> AssociateChannelResponse:
     out: AssociateChannelResponse = {}  # type: ignore[typeddict-item]
     return out

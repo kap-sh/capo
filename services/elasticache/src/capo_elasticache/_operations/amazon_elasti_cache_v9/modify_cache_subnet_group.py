@@ -40,23 +40,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheSubnetGroupNotFoundFault":
-            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSubnetQuotaExceededFault":
-            raise capo_elasticache.errors.cache_subnet_quota_exceeded_fault.CacheSubnetQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_quota_exceeded_fault.CacheSubnetQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_elasticache.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_elasticache.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "SubnetInUse":
-            raise capo_elasticache.errors.subnet_in_use.SubnetInUse.from_query(
+            raise capo_elasticache.errors.subnet_in_use.SubnetInUse._from_query(
                 error_el, message, response=response
             )
         case "SubnetNotAllowedFault":
-            raise capo_elasticache.errors.subnet_not_allowed_fault.SubnetNotAllowedFault.from_query(
+            raise capo_elasticache.errors.subnet_not_allowed_fault.SubnetNotAllowedFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("ModifyCacheSubnetGroupResult")
-    out: capo_elasticache.types.modify_cache_subnet_group_result.ModifyCacheSubnetGroupResult = capo_elasticache.types.modify_cache_subnet_group_result.deserialize_query(
+    out: capo_elasticache.types.modify_cache_subnet_group_result.ModifyCacheSubnetGroupResult = capo_elasticache.types.modify_cache_subnet_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("ModifyCacheSubnetGroupResult")
-    out: capo_elasticache.types.modify_cache_subnet_group_result.ModifyCacheSubnetGroupResult = capo_elasticache.types.modify_cache_subnet_group_result.deserialize_query(
+    out: capo_elasticache.types.modify_cache_subnet_group_result.ModifyCacheSubnetGroupResult = capo_elasticache.types.modify_cache_subnet_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -135,7 +135,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyCacheSubnetGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.modify_cache_subnet_group_message.serialize_query(
+    capo_elasticache.types.modify_cache_subnet_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

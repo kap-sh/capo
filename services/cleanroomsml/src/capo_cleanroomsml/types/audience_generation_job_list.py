@@ -11,7 +11,7 @@ AudienceGenerationJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AudienceGenerationJobList:
+def _deserialize_json(data: list) -> AudienceGenerationJobList:
     import capo_cleanroomsml.types.audience_generation_job_summary
 
     out: AudienceGenerationJobList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AudienceGenerationJobList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.audience_generation_job_summary.deserialize_json(
+            capo_cleanroomsml.types.audience_generation_job_summary._deserialize_json(
                 item
             )
         )

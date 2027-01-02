@@ -42,7 +42,7 @@ class LoRaWANServiceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANServiceProfile) -> dict:
+def _serialize_json(value: LoRaWANServiceProfile) -> dict:
     out: dict = {}
     out["AddGwMetadata"] = value.get("add_gw_metadata", False)
     if "dr_min" in value:

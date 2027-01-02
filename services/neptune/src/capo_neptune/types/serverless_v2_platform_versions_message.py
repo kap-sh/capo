@@ -21,7 +21,7 @@ class ServerlessV2PlatformVersionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessV2PlatformVersionsMessage:
+def _deserialize_query(el: Element) -> ServerlessV2PlatformVersionsMessage:
     out: ServerlessV2PlatformVersionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ServerlessV2PlatformVersionsMessage:
         import capo_neptune.types.serverless_v2_platform_version_list
 
         out["serverless_v2_platform_versions"] = (
-            capo_neptune.types.serverless_v2_platform_version_list.deserialize_query(
+            capo_neptune.types.serverless_v2_platform_version_list._deserialize_query(
                 child_serverless_v2_platform_versions
             )
         )

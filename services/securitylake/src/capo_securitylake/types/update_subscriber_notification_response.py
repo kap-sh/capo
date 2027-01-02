@@ -14,7 +14,7 @@ class UpdateSubscriberNotificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSubscriberNotificationResponse:
+def _deserialize_json(data: dict) -> UpdateSubscriberNotificationResponse:
     out: UpdateSubscriberNotificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriberEndpoint") is not None:
         out["subscriber_endpoint"] = data["subscriberEndpoint"]

@@ -45,7 +45,7 @@ class DistributionTenant(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionTenant:
+def _deserialize_xml(el: Element) -> DistributionTenant:
     out: DistributionTenant = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -63,26 +63,26 @@ def deserialize_xml(el: Element) -> DistributionTenant:
     if child_domains is not None:
         import capo_cloudfront.types.domain_result_list
 
-        out["domains"] = capo_cloudfront.types.domain_result_list.deserialize_xml(
+        out["domains"] = capo_cloudfront.types.domain_result_list._deserialize_xml(
             child_domains
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_cloudfront.types.tags
 
-        out["tags"] = capo_cloudfront.types.tags.deserialize_xml(child_tags)
+        out["tags"] = capo_cloudfront.types.tags._deserialize_xml(child_tags)
     child_customizations = el.find("Customizations")
     if child_customizations is not None:
         import capo_cloudfront.types.customizations
 
-        out["customizations"] = capo_cloudfront.types.customizations.deserialize_xml(
+        out["customizations"] = capo_cloudfront.types.customizations._deserialize_xml(
             child_customizations
         )
     child_parameters = el.find("Parameters")
     if child_parameters is not None:
         import capo_cloudfront.types.parameters
 
-        out["parameters"] = capo_cloudfront.types.parameters.deserialize_xml(
+        out["parameters"] = capo_cloudfront.types.parameters._deserialize_xml(
             child_parameters
         )
     child_connection_group_id = el.find("ConnectionGroupId")
@@ -92,14 +92,14 @@ def deserialize_xml(el: Element) -> DistributionTenant:
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     child_last_modified_time = el.find("LastModifiedTime")
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     child_enabled = el.find("Enabled")

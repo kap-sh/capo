@@ -18,28 +18,30 @@ class DateTimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DateTimeRange) -> dict:
+def _serialize_aws_json_1_0(value: DateTimeRange) -> dict:
     out: dict = {}
     import capo_bcm_dashboards.types.date_time_value
 
-    out["startTime"] = capo_bcm_dashboards.types.date_time_value.serialize_aws_json_1_0(
-        value["start_time"]
+    out["startTime"] = (
+        capo_bcm_dashboards.types.date_time_value._serialize_aws_json_1_0(
+            value["start_time"]
+        )
     )
     import capo_bcm_dashboards.types.date_time_value
 
-    out["endTime"] = capo_bcm_dashboards.types.date_time_value.serialize_aws_json_1_0(
+    out["endTime"] = capo_bcm_dashboards.types.date_time_value._serialize_aws_json_1_0(
         value["end_time"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DateTimeRange:
+def _deserialize_aws_json_1_0(data: dict) -> DateTimeRange:
     out: DateTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_bcm_dashboards.types.date_time_value
 
         out["start_time"] = (
-            capo_bcm_dashboards.types.date_time_value.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.date_time_value._deserialize_aws_json_1_0(
                 data["startTime"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> DateTimeRange:
         import capo_bcm_dashboards.types.date_time_value
 
         out["end_time"] = (
-            capo_bcm_dashboards.types.date_time_value.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.date_time_value._deserialize_aws_json_1_0(
                 data["endTime"]
             )
         )

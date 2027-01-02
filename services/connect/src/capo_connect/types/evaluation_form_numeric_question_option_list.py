@@ -11,20 +11,20 @@ EvaluationFormNumericQuestionOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormNumericQuestionOptionList) -> list:
+def _serialize_json(value: EvaluationFormNumericQuestionOptionList) -> list:
     import capo_connect.types.evaluation_form_numeric_question_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.evaluation_form_numeric_question_option.serialize_json(
+            capo_connect.types.evaluation_form_numeric_question_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationFormNumericQuestionOptionList:
+def _deserialize_json(data: list) -> EvaluationFormNumericQuestionOptionList:
     import capo_connect.types.evaluation_form_numeric_question_option
 
     out: EvaluationFormNumericQuestionOptionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EvaluationFormNumericQuestionOptionList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_numeric_question_option.deserialize_json(
+            capo_connect.types.evaluation_form_numeric_question_option._deserialize_json(
                 item
             )
         )

@@ -14,13 +14,13 @@ class StartAgreementApprovalsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartAgreementApprovalsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> StartAgreementApprovalsOutput:
     out: StartAgreementApprovalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalSummaries") is not None:
         import capo_marketplace_agreement.types.agreement_approval_summaries
 
         out["approval_summaries"] = (
-            capo_marketplace_agreement.types.agreement_approval_summaries.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_summaries._deserialize_aws_json_1_0(
                 data["approvalSummaries"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> StartAgreementApprovalsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartAgreementApprovalsOutput:
+def _deserialize_cbor(data: dict) -> StartAgreementApprovalsOutput:
     out: StartAgreementApprovalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalSummaries") is not None:
         import capo_marketplace_agreement.types.agreement_approval_summaries
 
         out["approval_summaries"] = (
-            capo_marketplace_agreement.types.agreement_approval_summaries.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_summaries._deserialize_cbor(
                 data["approvalSummaries"]
             )
         )

@@ -343,7 +343,7 @@ class AsyncCleanRoomsMLClient:
         self.trained_model_inference_job = AsyncTrainedModelInferenceJob(self)
         self.training_dataset = AsyncTrainingDataset(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -417,7 +417,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationConfiguredModelAlgorithmAssociations"),
         )
@@ -502,7 +502,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollaborationMLInputChannels")
         )
         input_: capo_cleanroomsml.types.list_collaboration_ml_input_channels_request.ListCollaborationMLInputChannelsRequest = {
@@ -588,7 +588,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationTrainedModelExportJobs"),
         )
@@ -690,7 +690,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationTrainedModelInferenceJobs"),
         )
@@ -787,7 +787,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollaborationTrainedModels")
         )
         input_: capo_cleanroomsml.types.list_collaboration_trained_models_request.ListCollaborationTrainedModelsRequest = {
@@ -863,7 +863,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cleanroomsml.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -913,7 +913,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cleanroomsml.types.tag_resource_request.TagResourceRequest = {
@@ -964,7 +964,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cleanroomsml.types.untag_resource_request.UntagResourceRequest = {
@@ -1021,7 +1021,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAudienceExportJob")
         )
         input_: capo_cleanroomsml.types.start_audience_export_job_request.StartAudienceExportJobRequest = {
@@ -1079,7 +1079,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAudienceExportJobs")
         )
         input_: capo_cleanroomsml.types.list_audience_export_jobs_request.ListAudienceExportJobsRequest = {}
@@ -1179,11 +1179,11 @@ class AsyncCleanRoomsMLClient:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.start_audience_generation_job_request
 
-            return capo_cleanroomsml.types.start_audience_generation_job_request.redact_sensitive(
+            return capo_cleanroomsml.types.start_audience_generation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartAudienceGenerationJob", redact_input=_redact_input),
         )
@@ -1248,11 +1248,11 @@ class AsyncCleanRoomsMLClient:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.get_audience_generation_job_response
 
-            return capo_cleanroomsml.types.get_audience_generation_job_response.redact_sensitive(
+            return capo_cleanroomsml.types.get_audience_generation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAudienceGenerationJob", redact_output=_redact_output),
         )
@@ -1301,7 +1301,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAudienceGenerationJob")
         )
         input_: capo_cleanroomsml.types.delete_audience_generation_job_request.DeleteAudienceGenerationJobRequest = {
@@ -1357,7 +1357,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAudienceGenerationJobs")
         )
         input_: capo_cleanroomsml.types.list_audience_generation_jobs_request.ListAudienceGenerationJobsRequest = {}
@@ -1456,7 +1456,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAudienceModel")
         )
         input_: capo_cleanroomsml.types.create_audience_model_request.CreateAudienceModelRequest = {
@@ -1516,7 +1516,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAudienceModel")
         )
         input_: capo_cleanroomsml.types.get_audience_model_request.GetAudienceModelRequest = {
@@ -1564,7 +1564,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAudienceModel")
         )
         input_: capo_cleanroomsml.types.delete_audience_model_request.DeleteAudienceModelRequest = {
@@ -1614,7 +1614,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAudienceModels")
         )
         input_: capo_cleanroomsml.types.list_audience_models_request.ListAudienceModelsRequest = {}
@@ -1713,7 +1713,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguredAudienceModel")
         )
         input_: capo_cleanroomsml.types.create_configured_audience_model_request.CreateConfiguredAudienceModelRequest = {
@@ -1777,7 +1777,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredAudienceModel")
         )
         input_: capo_cleanroomsml.types.get_configured_audience_model_request.GetConfiguredAudienceModelRequest = {
@@ -1851,7 +1851,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredAudienceModel")
         )
         input_: capo_cleanroomsml.types.update_configured_audience_model_request.UpdateConfiguredAudienceModelRequest = {
@@ -1911,7 +1911,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredAudienceModel")
         )
         input_: capo_cleanroomsml.types.delete_configured_audience_model_request.DeleteConfiguredAudienceModelRequest = {
@@ -1961,7 +1961,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfiguredAudienceModels")
         )
         input_: capo_cleanroomsml.types.list_configured_audience_models_request.ListConfiguredAudienceModelsRequest = {}
@@ -2042,7 +2042,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfiguredAudienceModelPolicy")
         )
         input_: capo_cleanroomsml.types.put_configured_audience_model_policy_request.PutConfiguredAudienceModelPolicyRequest = {
@@ -2096,7 +2096,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredAudienceModelPolicy")
         )
         input_: capo_cleanroomsml.types.get_configured_audience_model_policy_request.GetConfiguredAudienceModelPolicyRequest = {
@@ -2143,7 +2143,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredAudienceModelPolicy")
         )
         input_: capo_cleanroomsml.types.delete_configured_audience_model_policy_request.DeleteConfiguredAudienceModelPolicyRequest = {
@@ -2211,7 +2211,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguredModelAlgorithm")
         )
         input_: capo_cleanroomsml.types.create_configured_model_algorithm_request.CreateConfiguredModelAlgorithmRequest = {
@@ -2271,7 +2271,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredModelAlgorithm")
         )
         input_: capo_cleanroomsml.types.get_configured_model_algorithm_request.GetConfiguredModelAlgorithmRequest = {
@@ -2319,7 +2319,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredModelAlgorithm")
         )
         input_: capo_cleanroomsml.types.delete_configured_model_algorithm_request.DeleteConfiguredModelAlgorithmRequest = {
@@ -2369,7 +2369,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfiguredModelAlgorithms")
         )
         input_: capo_cleanroomsml.types.list_configured_model_algorithms_request.ListConfiguredModelAlgorithmsRequest = {}
@@ -2458,7 +2458,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredModelAlgorithmAssociation"),
         )
@@ -2518,7 +2518,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredModelAlgorithmAssociation")
         )
         input_: capo_cleanroomsml.types.get_configured_model_algorithm_association_request.GetConfiguredModelAlgorithmAssociationRequest = {
@@ -2569,7 +2569,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredModelAlgorithmAssociation"),
         )
@@ -2623,7 +2623,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListConfiguredModelAlgorithmAssociations"),
         )
@@ -2705,7 +2705,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCollaborationConfiguredModelAlgorithmAssociation"),
         )
@@ -2755,7 +2755,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMLConfiguration")
         )
         input_: capo_cleanroomsml.types.put_ml_configuration_request.PutMLConfigurationRequest = {
@@ -2805,7 +2805,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLConfiguration")
         )
         input_: capo_cleanroomsml.types.get_ml_configuration_request.GetMLConfigurationRequest = {
@@ -2852,7 +2852,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMLConfiguration")
         )
         input_: capo_cleanroomsml.types.delete_ml_configuration_request.DeleteMLConfigurationRequest = {
@@ -2928,11 +2928,11 @@ class AsyncCleanRoomsMLClient:
         ) -> dict[str, Any]:
             import capo_cleanroomsml.types.create_ml_input_channel_request
 
-            return capo_cleanroomsml.types.create_ml_input_channel_request.redact_sensitive(
+            return capo_cleanroomsml.types.create_ml_input_channel_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMLInputChannel", redact_input=_redact_input),
         )
@@ -3002,12 +3002,12 @@ class AsyncCleanRoomsMLClient:
             import capo_cleanroomsml.types.get_ml_input_channel_response
 
             return (
-                capo_cleanroomsml.types.get_ml_input_channel_response.redact_sensitive(
+                capo_cleanroomsml.types.get_ml_input_channel_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMLInputChannel", redact_output=_redact_output),
         )
@@ -3059,7 +3059,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMLInputChannelData")
         )
         input_: capo_cleanroomsml.types.delete_ml_input_channel_data_request.DeleteMLInputChannelDataRequest = {
@@ -3112,7 +3112,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMLInputChannels")
         )
         input_: capo_cleanroomsml.types.list_ml_input_channels_request.ListMLInputChannelsRequest = {
@@ -3191,7 +3191,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollaborationMLInputChannel")
         )
         input_: capo_cleanroomsml.types.get_collaboration_ml_input_channel_request.GetCollaborationMLInputChannelRequest = {
@@ -3282,7 +3282,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrainedModel")
         )
         input_: capo_cleanroomsml.types.create_trained_model_request.CreateTrainedModelRequest = {
@@ -3361,7 +3361,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrainedModel")
         )
         input_: capo_cleanroomsml.types.get_trained_model_request.GetTrainedModelRequest = {
@@ -3416,7 +3416,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrainedModelOutput")
         )
         input_: capo_cleanroomsml.types.delete_trained_model_output_request.DeleteTrainedModelOutputRequest = {
@@ -3473,7 +3473,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainedModels")
         )
         input_: capo_cleanroomsml.types.list_trained_models_request.ListTrainedModelsRequest = {
@@ -3553,7 +3553,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTrainedModel")
         )
         input_: capo_cleanroomsml.types.cancel_trained_model_request.CancelTrainedModelRequest = {
@@ -3609,7 +3609,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollaborationTrainedModel")
         )
         input_: capo_cleanroomsml.types.get_collaboration_trained_model_request.GetCollaborationTrainedModelRequest = {
@@ -3671,7 +3671,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainedModelVersions")
         )
         input_: capo_cleanroomsml.types.list_trained_model_versions_request.ListTrainedModelVersionsRequest = {
@@ -3770,7 +3770,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTrainedModelExportJob")
         )
         input_: capo_cleanroomsml.types.start_trained_model_export_job_request.StartTrainedModelExportJobRequest = {
@@ -3868,7 +3868,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTrainedModelInferenceJob")
         )
         input_: capo_cleanroomsml.types.start_trained_model_inference_job_request.StartTrainedModelInferenceJobRequest = {
@@ -3946,7 +3946,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrainedModelInferenceJob")
         )
         input_: capo_cleanroomsml.types.get_trained_model_inference_job_request.GetTrainedModelInferenceJobRequest = {
@@ -4007,7 +4007,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainedModelInferenceJobs")
         )
         input_: capo_cleanroomsml.types.list_trained_model_inference_jobs_request.ListTrainedModelInferenceJobsRequest = {
@@ -4099,7 +4099,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTrainedModelInferenceJob")
         )
         input_: capo_cleanroomsml.types.cancel_trained_model_inference_job_request.CancelTrainedModelInferenceJobRequest = {
@@ -4159,7 +4159,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrainingDataset")
         )
         input_: capo_cleanroomsml.types.create_training_dataset_request.CreateTrainingDatasetRequest = {
@@ -4214,7 +4214,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrainingDataset")
         )
         input_: capo_cleanroomsml.types.get_training_dataset_request.GetTrainingDatasetRequest = {
@@ -4262,7 +4262,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrainingDataset")
         )
         input_: capo_cleanroomsml.types.delete_training_dataset_request.DeleteTrainingDatasetRequest = {
@@ -4312,7 +4312,7 @@ class AsyncCleanRoomsMLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainingDatasets")
         )
         input_: capo_cleanroomsml.types.list_training_datasets_request.ListTrainingDatasetsRequest = {}

@@ -12,9 +12,9 @@ ConfigurationDeploymentStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ConfigurationDeploymentStatus:
+def _from_query_text(text: str) -> ConfigurationDeploymentStatus:
     return cast(ConfigurationDeploymentStatus, text)
 
 
-def deserialize_query(el: Element) -> ConfigurationDeploymentStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ConfigurationDeploymentStatus:
+    return _from_query_text(el.text or "")

@@ -17,7 +17,7 @@ class SnowflakeRoleConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowflakeRoleConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SnowflakeRoleConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: SnowflakeRoleConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeRoleConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SnowflakeRoleConfiguration:
     out: SnowflakeRoleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeRoleConfiguration:
     return out
 
 
-def redact_sensitive(value: SnowflakeRoleConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakeRoleConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "snowflake_role" in value:
         out["snowflake_role"] = "*** Sensitive Data Redacted ***"

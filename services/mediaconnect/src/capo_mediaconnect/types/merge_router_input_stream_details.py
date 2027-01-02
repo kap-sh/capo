@@ -18,13 +18,13 @@ class MergeRouterInputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MergeRouterInputStreamDetails:
+def _deserialize_json(data: dict) -> MergeRouterInputStreamDetails:
     out: MergeRouterInputStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIndexZeroStreamDetails") is not None:
         import capo_mediaconnect.types.merge_router_input_indexed_stream_details
 
         out["source_index_zero_stream_details"] = (
-            capo_mediaconnect.types.merge_router_input_indexed_stream_details.deserialize_json(
+            capo_mediaconnect.types.merge_router_input_indexed_stream_details._deserialize_json(
                 data["sourceIndexZeroStreamDetails"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> MergeRouterInputStreamDetails:
         import capo_mediaconnect.types.merge_router_input_indexed_stream_details
 
         out["source_index_one_stream_details"] = (
-            capo_mediaconnect.types.merge_router_input_indexed_stream_details.deserialize_json(
+            capo_mediaconnect.types.merge_router_input_indexed_stream_details._deserialize_json(
                 data["sourceIndexOneStreamDetails"]
             )
         )

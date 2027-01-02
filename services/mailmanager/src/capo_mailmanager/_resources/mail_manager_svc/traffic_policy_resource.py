@@ -110,7 +110,7 @@ class TrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTrafficPolicy")
         )
         input_: capo_mailmanager.types.create_traffic_policy_request.CreateTrafficPolicyRequest = {
@@ -181,7 +181,7 @@ class TrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrafficPolicy")
         )
         input_: capo_mailmanager.types.get_traffic_policy_request.GetTrafficPolicyRequest = {
@@ -266,7 +266,7 @@ class TrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTrafficPolicy")
         )
         input_: capo_mailmanager.types.update_traffic_policy_request.UpdateTrafficPolicyRequest = {
@@ -337,7 +337,7 @@ class TrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrafficPolicy")
         )
         input_: capo_mailmanager.types.delete_traffic_policy_request.DeleteTrafficPolicyRequest = {
@@ -408,7 +408,7 @@ class TrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrafficPolicies")
         )
         input_: capo_mailmanager.types.list_traffic_policies_request.ListTrafficPoliciesRequest = {}
@@ -494,7 +494,7 @@ class AsyncTrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTrafficPolicy")
         )
         input_: capo_mailmanager.types.create_traffic_policy_request.CreateTrafficPolicyRequest = {
@@ -567,7 +567,7 @@ class AsyncTrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrafficPolicy")
         )
         input_: capo_mailmanager.types.get_traffic_policy_request.GetTrafficPolicyRequest = {
@@ -654,7 +654,7 @@ class AsyncTrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTrafficPolicy")
         )
         input_: capo_mailmanager.types.update_traffic_policy_request.UpdateTrafficPolicyRequest = {
@@ -727,7 +727,7 @@ class AsyncTrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrafficPolicy")
         )
         input_: capo_mailmanager.types.delete_traffic_policy_request.DeleteTrafficPolicyRequest = {
@@ -800,7 +800,7 @@ class AsyncTrafficPolicyResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrafficPolicies")
         )
         input_: capo_mailmanager.types.list_traffic_policies_request.ListTrafficPoliciesRequest = {}

@@ -11,10 +11,10 @@ RepositoriesInput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoriesInput) -> list:
+def _serialize_json(value: RepositoriesInput) -> list:
     import capo_codecatalyst.types.repository_input
 
     out: list = []
     for item in value:
-        out.append(capo_codecatalyst.types.repository_input.serialize_json(item))
+        out.append(capo_codecatalyst.types.repository_input._serialize_json(item))
     return out

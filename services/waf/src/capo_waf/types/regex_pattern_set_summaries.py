@@ -11,7 +11,7 @@ RegexPatternSetSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RegexPatternSetSummaries:
+def _deserialize_aws_json_1_1(data: list) -> RegexPatternSetSummaries:
     import capo_waf.types.regex_pattern_set_summary
 
     out: RegexPatternSetSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> RegexPatternSetSummaries:
         if item is None:
             continue
         out.append(
-            capo_waf.types.regex_pattern_set_summary.deserialize_aws_json_1_1(item)
+            capo_waf.types.regex_pattern_set_summary._deserialize_aws_json_1_1(item)
         )
     return out

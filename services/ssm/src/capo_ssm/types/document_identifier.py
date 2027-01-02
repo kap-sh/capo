@@ -65,14 +65,14 @@ class DocumentIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
     out: DocumentIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["created_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("DisplayName") is not None:
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
         import capo_ssm.types.platform_type_list
 
         out["platform_types"] = (
-            capo_ssm.types.platform_type_list.deserialize_aws_json_1_1(
+            capo_ssm.types.platform_type_list._deserialize_aws_json_1_1(
                 data["PlatformTypes"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
     if data.get("DocumentType") is not None:
         import capo_ssm.types.document_type
 
-        out["document_type"] = capo_ssm.types.document_type.deserialize_aws_json_1_1(
+        out["document_type"] = capo_ssm.types.document_type._deserialize_aws_json_1_1(
             data["DocumentType"]
         )
     if data.get("SchemaVersion") is not None:
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
         import capo_ssm.types.document_format
 
         out["document_format"] = (
-            capo_ssm.types.document_format.deserialize_aws_json_1_1(
+            capo_ssm.types.document_format._deserialize_aws_json_1_1(
                 data["DocumentFormat"]
             )
         )
@@ -112,19 +112,19 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
     if data.get("Tags") is not None:
         import capo_ssm.types.tag_list
 
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_ssm.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     if data.get("Requires") is not None:
         import capo_ssm.types.document_requires_list
 
         out["requires"] = (
-            capo_ssm.types.document_requires_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_requires_list._deserialize_aws_json_1_1(
                 data["Requires"]
             )
         )
     if data.get("ReviewStatus") is not None:
         import capo_ssm.types.review_status
 
-        out["review_status"] = capo_ssm.types.review_status.deserialize_aws_json_1_1(
+        out["review_status"] = capo_ssm.types.review_status._deserialize_aws_json_1_1(
             data["ReviewStatus"]
         )
     if data.get("Author") is not None:
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
         import capo_ssm.types.cloud_provider_list
 
         out["cloud_providers"] = (
-            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_provider_list._deserialize_aws_json_1_1(
                 data["CloudProviders"]
             )
         )

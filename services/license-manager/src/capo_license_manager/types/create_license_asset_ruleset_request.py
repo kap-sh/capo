@@ -28,7 +28,7 @@ class CreateLicenseAssetRulesetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseAssetRulesetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLicenseAssetRulesetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: CreateLicenseAssetRulesetRequest) -> dict:
     import capo_license_manager.types.license_asset_rule_list
 
     out["Rules"] = (
-        capo_license_manager.types.license_asset_rule_list.serialize_aws_json_1_1(
+        capo_license_manager.types.license_asset_rule_list._serialize_aws_json_1_1(
             value["rules"]
         )
     )
     if "tags" in value:
         import capo_license_manager.types.tag_list
 
-        out["Tags"] = capo_license_manager.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_license_manager.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     out["ClientToken"] = value["client_token"]

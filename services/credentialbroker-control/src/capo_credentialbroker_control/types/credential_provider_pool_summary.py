@@ -29,7 +29,7 @@ class CredentialProviderPoolSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CredentialProviderPoolSummary:
+def _deserialize_json(data: dict) -> CredentialProviderPoolSummary:
     out: CredentialProviderPoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderPoolArn") is not None:
         out["credential_provider_pool_arn"] = data["credentialProviderPoolArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CredentialProviderPoolSummary:
     if data.get("status") is not None:
         import capo_credentialbroker_control.types.status
 
-        out["status"] = capo_credentialbroker_control.types.status.deserialize_json(
+        out["status"] = capo_credentialbroker_control.types.status._deserialize_json(
             data["status"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> CredentialProviderPoolSummary:
         import capo_credentialbroker_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CredentialProviderPoolSummary:
         import capo_credentialbroker_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

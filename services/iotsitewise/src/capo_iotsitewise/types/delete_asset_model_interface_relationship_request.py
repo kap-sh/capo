@@ -19,6 +19,6 @@ class DeleteAssetModelInterfaceRelationshipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssetModelInterfaceRelationshipRequest) -> dict:
+def _serialize_json(value: DeleteAssetModelInterfaceRelationshipRequest) -> dict:
     out: dict = {}
     return out

@@ -55,7 +55,7 @@ class PipelineExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
     out: PipelineExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.pipeline_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.pipeline_execution_status.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
     if data.get("startTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["start_time"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_codepipeline.types.timestamp
 
         out["last_update_time"] = (
-            capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+            capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
                 data["lastUpdateTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.source_revision_list
 
         out["source_revisions"] = (
-            capo_codepipeline.types.source_revision_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.source_revision_list._deserialize_aws_json_1_1(
                 data["sourceRevisions"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.execution_trigger
 
         out["trigger"] = (
-            capo_codepipeline.types.execution_trigger.deserialize_aws_json_1_1(
+            capo_codepipeline.types.execution_trigger._deserialize_aws_json_1_1(
                 data["trigger"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.stop_execution_trigger
 
         out["stop_trigger"] = (
-            capo_codepipeline.types.stop_execution_trigger.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stop_execution_trigger._deserialize_aws_json_1_1(
                 data["stopTrigger"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.execution_mode
 
         out["execution_mode"] = (
-            capo_codepipeline.types.execution_mode.deserialize_aws_json_1_1(
+            capo_codepipeline.types.execution_mode._deserialize_aws_json_1_1(
                 data["executionMode"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.execution_type
 
         out["execution_type"] = (
-            capo_codepipeline.types.execution_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.execution_type._deserialize_aws_json_1_1(
                 data["executionType"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.pipeline_rollback_metadata
 
         out["rollback_metadata"] = (
-            capo_codepipeline.types.pipeline_rollback_metadata.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_rollback_metadata._deserialize_aws_json_1_1(
                 data["rollbackMetadata"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PipelineExecutionSummary:
+def _deserialize_cbor(data: dict) -> PipelineExecutionSummary:
     out: PipelineExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> PipelineExecutionSummary:
         import capo_codepipeline.types.pipeline_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.pipeline_execution_status.deserialize_cbor(
+            capo_codepipeline.types.pipeline_execution_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -152,54 +152,58 @@ def deserialize_cbor(data: dict) -> PipelineExecutionSummary:
     if data.get("startTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["start_time"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["last_update_time"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["last_update_time"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["lastUpdateTime"]
         )
     if data.get("sourceRevisions") is not None:
         import capo_codepipeline.types.source_revision_list
 
         out["source_revisions"] = (
-            capo_codepipeline.types.source_revision_list.deserialize_cbor(
+            capo_codepipeline.types.source_revision_list._deserialize_cbor(
                 data["sourceRevisions"]
             )
         )
     if data.get("trigger") is not None:
         import capo_codepipeline.types.execution_trigger
 
-        out["trigger"] = capo_codepipeline.types.execution_trigger.deserialize_cbor(
+        out["trigger"] = capo_codepipeline.types.execution_trigger._deserialize_cbor(
             data["trigger"]
         )
     if data.get("stopTrigger") is not None:
         import capo_codepipeline.types.stop_execution_trigger
 
         out["stop_trigger"] = (
-            capo_codepipeline.types.stop_execution_trigger.deserialize_cbor(
+            capo_codepipeline.types.stop_execution_trigger._deserialize_cbor(
                 data["stopTrigger"]
             )
         )
     if data.get("executionMode") is not None:
         import capo_codepipeline.types.execution_mode
 
-        out["execution_mode"] = capo_codepipeline.types.execution_mode.deserialize_cbor(
-            data["executionMode"]
+        out["execution_mode"] = (
+            capo_codepipeline.types.execution_mode._deserialize_cbor(
+                data["executionMode"]
+            )
         )
     if data.get("executionType") is not None:
         import capo_codepipeline.types.execution_type
 
-        out["execution_type"] = capo_codepipeline.types.execution_type.deserialize_cbor(
-            data["executionType"]
+        out["execution_type"] = (
+            capo_codepipeline.types.execution_type._deserialize_cbor(
+                data["executionType"]
+            )
         )
     if data.get("rollbackMetadata") is not None:
         import capo_codepipeline.types.pipeline_rollback_metadata
 
         out["rollback_metadata"] = (
-            capo_codepipeline.types.pipeline_rollback_metadata.deserialize_cbor(
+            capo_codepipeline.types.pipeline_rollback_metadata._deserialize_cbor(
                 data["rollbackMetadata"]
             )
         )

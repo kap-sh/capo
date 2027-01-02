@@ -16,13 +16,13 @@ class DescribeCapacityReservationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCapacityReservationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCapacityReservationResponse:
     out: DescribeCapacityReservationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservation") is not None:
         import capo_sagemaker.types.capacity_reservation_detail
 
         out["capacity_reservation"] = (
-            capo_sagemaker.types.capacity_reservation_detail.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_detail._deserialize_aws_json_1_1(
                 data["CapacityReservation"]
             )
         )

@@ -47,35 +47,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_qbusiness.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_qbusiness.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_qbusiness.errors.conflict_exception.ConflictException.from_json(
+            raise capo_qbusiness.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ExternalResourceException":
-            raise capo_qbusiness.errors.external_resource_exception.ExternalResourceException.from_json(
+            raise capo_qbusiness.errors.external_resource_exception.ExternalResourceException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_qbusiness.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_qbusiness.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "LicenseNotFoundException":
-            raise capo_qbusiness.errors.license_not_found_exception.LicenseNotFoundException.from_json(
+            raise capo_qbusiness.errors.license_not_found_exception.LicenseNotFoundException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_qbusiness.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_qbusiness.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_qbusiness.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_qbusiness.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_qbusiness.errors.validation_exception.ValidationException.from_json(
+            raise capo_qbusiness.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -87,7 +87,7 @@ def handle_response(
 ) -> capo_qbusiness.types.chat_output.ChatOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_qbusiness.types.chat_output_stream.deserialize_event_json,
+        capo_qbusiness.types.chat_output_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -104,7 +104,7 @@ async def async_handle_response(
 ) -> capo_qbusiness.types.chat_output.ChatOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_qbusiness.types.chat_output_stream.deserialize_event_json,
+        capo_qbusiness.types.chat_output_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -173,7 +173,7 @@ def build_request(
 
     body = capo_qbusiness._iter.map_sync_iterator(
         input_["input_stream"],
-        capo_qbusiness.types.chat_input_stream.serialize_event_json,
+        capo_qbusiness.types.chat_input_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -230,7 +230,7 @@ def async_build_request(
 
     body = capo_qbusiness._iter.map_async_iterator(
         input_["input_stream"],
-        capo_qbusiness.types.chat_input_stream.serialize_event_json,
+        capo_qbusiness.types.chat_input_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

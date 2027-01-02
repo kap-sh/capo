@@ -16,14 +16,14 @@ class ConnectionFunctionAssociation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ConnectionFunctionAssociation, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Id").text = str(value["id"])
 
 
-def deserialize_xml(el: Element) -> ConnectionFunctionAssociation:
+def _deserialize_xml(el: Element) -> ConnectionFunctionAssociation:
     out: ConnectionFunctionAssociation = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

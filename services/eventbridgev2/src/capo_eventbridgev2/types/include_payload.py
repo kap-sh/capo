@@ -9,9 +9,9 @@ IncludePayload: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IncludePayload) -> str:
+def _serialize_cbor(value: IncludePayload) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> IncludePayload:
+def _deserialize_cbor(data: str) -> IncludePayload:
     return cast(IncludePayload, data)

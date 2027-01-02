@@ -21,13 +21,13 @@ class LabelingJobInputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobInputConfig) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobInputConfig) -> dict:
     out: dict = {}
     if "data_source" in value:
         import capo_sagemaker.types.labeling_job_data_source
 
         out["DataSource"] = (
-            capo_sagemaker.types.labeling_job_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_data_source._serialize_aws_json_1_1(
                 value["data_source"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: LabelingJobInputConfig) -> dict:
         import capo_sagemaker.types.labeling_job_data_attributes
 
         out["DataAttributes"] = (
-            capo_sagemaker.types.labeling_job_data_attributes.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_data_attributes._serialize_aws_json_1_1(
                 value["data_attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobInputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobInputConfig:
     out: LabelingJobInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("DataSource") is not None:
         import capo_sagemaker.types.labeling_job_data_source
 
         out["data_source"] = (
-            capo_sagemaker.types.labeling_job_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_data_source._deserialize_aws_json_1_1(
                 data["DataSource"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobInputConfig:
         import capo_sagemaker.types.labeling_job_data_attributes
 
         out["data_attributes"] = (
-            capo_sagemaker.types.labeling_job_data_attributes.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_data_attributes._deserialize_aws_json_1_1(
                 data["DataAttributes"]
             )
         )

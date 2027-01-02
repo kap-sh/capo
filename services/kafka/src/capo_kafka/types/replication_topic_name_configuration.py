@@ -16,26 +16,26 @@ class ReplicationTopicNameConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationTopicNameConfiguration) -> dict:
+def _serialize_json(value: ReplicationTopicNameConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_kafka.types.replication_topic_name_configuration_type
 
         out["type"] = (
-            capo_kafka.types.replication_topic_name_configuration_type.serialize_json(
+            capo_kafka.types.replication_topic_name_configuration_type._serialize_json(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReplicationTopicNameConfiguration:
+def _deserialize_json(data: dict) -> ReplicationTopicNameConfiguration:
     out: ReplicationTopicNameConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_kafka.types.replication_topic_name_configuration_type
 
         out["type"] = (
-            capo_kafka.types.replication_topic_name_configuration_type.deserialize_json(
+            capo_kafka.types.replication_topic_name_configuration_type._deserialize_json(
                 data["type"]
             )
         )

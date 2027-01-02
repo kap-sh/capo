@@ -21,7 +21,7 @@ class PropertyNotification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyNotification:
+def _deserialize_json(data: dict) -> PropertyNotification:
     out: PropertyNotification = {}  # type: ignore[typeddict-item]
     if data.get("topic") is not None:
         out["topic"] = data["topic"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> PropertyNotification:
         import capo_iotsitewise.types.property_notification_state
 
         out["state"] = (
-            capo_iotsitewise.types.property_notification_state.deserialize_json(
+            capo_iotsitewise.types.property_notification_state._deserialize_json(
                 data["state"]
             )
         )

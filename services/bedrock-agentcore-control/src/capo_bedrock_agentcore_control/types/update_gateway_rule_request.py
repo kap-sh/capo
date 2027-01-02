@@ -37,7 +37,7 @@ class UpdateGatewayRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayRuleRequest) -> dict:
+def _serialize_json(value: UpdateGatewayRuleRequest) -> dict:
     out: dict = {}
     if "priority" in value:
         out["priority"] = value["priority"]
@@ -45,14 +45,14 @@ def serialize_json(value: UpdateGatewayRuleRequest) -> dict:
         import capo_bedrock_agentcore_control.types.conditions
 
         out["conditions"] = (
-            capo_bedrock_agentcore_control.types.conditions.serialize_json(
+            capo_bedrock_agentcore_control.types.conditions._serialize_json(
                 value["conditions"]
             )
         )
     if "actions" in value:
         import capo_bedrock_agentcore_control.types.actions
 
-        out["actions"] = capo_bedrock_agentcore_control.types.actions.serialize_json(
+        out["actions"] = capo_bedrock_agentcore_control.types.actions._serialize_json(
             value["actions"]
         )
     if "description" in value:
@@ -60,12 +60,12 @@ def serialize_json(value: UpdateGatewayRuleRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateGatewayRuleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGatewayRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_bedrock_agentcore_control.types.actions
 
-        out["actions"] = capo_bedrock_agentcore_control.types.actions.redact_sensitive(
+        out["actions"] = capo_bedrock_agentcore_control.types.actions._redact_sensitive(
             value["actions"]
         )
     return out

@@ -38,23 +38,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_machine_learning.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_machine_learning.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_machine_learning.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PredictorNotMountedException":
-            raise capo_machine_learning.errors.predictor_not_mounted_exception.PredictorNotMountedException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.predictor_not_mounted_exception.PredictorNotMountedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_machine_learning.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_machine_learning.types.predict_output.PredictOutput:
     out: capo_machine_learning.types.predict_output.PredictOutput = (
-        capo_machine_learning.types.predict_output.deserialize_aws_json_1_1(
+        capo_machine_learning.types.predict_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_machine_learning.types.predict_output.PredictOutput:
     out: capo_machine_learning.types.predict_output.PredictOutput = (
-        capo_machine_learning.types.predict_output.deserialize_aws_json_1_1(
+        capo_machine_learning.types.predict_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonML_20141212.Predict"
     body: bytes | None = json.dumps(
-        capo_machine_learning.types.predict_input.serialize_aws_json_1_1(input_),
+        capo_machine_learning.types.predict_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

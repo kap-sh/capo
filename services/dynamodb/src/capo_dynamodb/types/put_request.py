@@ -14,25 +14,25 @@ class PutRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutRequest) -> dict:
     out: dict = {}
     import capo_dynamodb.types.put_item_input_attribute_map
 
     out["Item"] = (
-        capo_dynamodb.types.put_item_input_attribute_map.serialize_aws_json_1_0(
+        capo_dynamodb.types.put_item_input_attribute_map._serialize_aws_json_1_0(
             value["item"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutRequest:
+def _deserialize_aws_json_1_0(data: dict) -> PutRequest:
     out: PutRequest = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_dynamodb.types.put_item_input_attribute_map
 
         out["item"] = (
-            capo_dynamodb.types.put_item_input_attribute_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.put_item_input_attribute_map._deserialize_aws_json_1_0(
                 data["Item"]
             )
         )

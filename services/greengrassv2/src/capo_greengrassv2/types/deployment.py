@@ -43,7 +43,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Deployment:
+def _deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> Deployment:
     if data.get("creationTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["creation_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     if data.get("deploymentStatus") is not None:
         import capo_greengrassv2.types.deployment_status
 
         out["deployment_status"] = (
-            capo_greengrassv2.types.deployment_status.deserialize_json(
+            capo_greengrassv2.types.deployment_status._deserialize_json(
                 data["deploymentStatus"]
             )
         )

@@ -15,9 +15,9 @@ VirtualEdgeNetworkRouteServerPeerState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> VirtualEdgeNetworkRouteServerPeerState:
+def _from_ec2_query_text(text: str) -> VirtualEdgeNetworkRouteServerPeerState:
     return cast(VirtualEdgeNetworkRouteServerPeerState, text)
 
 
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeerState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeerState:
+    return _from_ec2_query_text(el.text or "")

@@ -21,7 +21,7 @@ class CheckNoNewAccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckNoNewAccessRequest) -> dict:
+def _serialize_json(value: CheckNoNewAccessRequest) -> dict:
     out: dict = {}
     out["newPolicyDocument"] = value["new_policy_document"]
     out["existingPolicyDocument"] = value["existing_policy_document"]
@@ -29,7 +29,7 @@ def serialize_json(value: CheckNoNewAccessRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CheckNoNewAccessRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CheckNoNewAccessRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "new_policy_document" in value:
         out["new_policy_document"] = "*** Sensitive Data Redacted ***"

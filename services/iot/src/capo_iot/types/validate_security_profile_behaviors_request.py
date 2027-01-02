@@ -14,9 +14,9 @@ class ValidateSecurityProfileBehaviorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateSecurityProfileBehaviorsRequest) -> dict:
+def _serialize_json(value: ValidateSecurityProfileBehaviorsRequest) -> dict:
     out: dict = {}
     import capo_iot.types.behaviors
 
-    out["behaviors"] = capo_iot.types.behaviors.serialize_json(value["behaviors"])
+    out["behaviors"] = capo_iot.types.behaviors._serialize_json(value["behaviors"])
     return out

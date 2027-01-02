@@ -19,7 +19,7 @@ class DeleteTrustRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTrustRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTrustRequest) -> dict:
     out: dict = {}
     out["TrustId"] = value["trust_id"]
     if "delete_associated_conditional_forwarder" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DeleteTrustRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteTrustRequest) -> dict:
+def _serialize_cbor(value: DeleteTrustRequest) -> dict:
     out: dict = {}
     out["TrustId"] = value["trust_id"]
     if "delete_associated_conditional_forwarder" in value:

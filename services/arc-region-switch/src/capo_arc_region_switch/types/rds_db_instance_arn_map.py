@@ -13,14 +13,14 @@ RdsDbInstanceArnMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: RdsDbInstanceArnMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: RdsDbInstanceArnMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RdsDbInstanceArnMap:
+def _deserialize_aws_json_1_0(data: dict) -> RdsDbInstanceArnMap:
     out: RdsDbInstanceArnMap = {}
     for key, value in data.items():
         if value is None:
@@ -30,14 +30,14 @@ def deserialize_aws_json_1_0(data: dict) -> RdsDbInstanceArnMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RdsDbInstanceArnMap) -> dict:
+def _serialize_cbor(input_to_serialize: RdsDbInstanceArnMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_cbor(data: dict) -> RdsDbInstanceArnMap:
+def _deserialize_cbor(data: dict) -> RdsDbInstanceArnMap:
     out: RdsDbInstanceArnMap = {}
     for key, value in data.items():
         if value is None:

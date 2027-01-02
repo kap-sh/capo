@@ -14,6 +14,6 @@ class DeleteMediaInsightsPipelineConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMediaInsightsPipelineConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteMediaInsightsPipelineConfigurationRequest) -> dict:
     out: dict = {}
     return out

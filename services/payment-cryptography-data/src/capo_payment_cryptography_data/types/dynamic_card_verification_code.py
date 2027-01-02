@@ -25,7 +25,7 @@ class DynamicCardVerificationCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicCardVerificationCode) -> dict:
+def _serialize_json(value: DynamicCardVerificationCode) -> dict:
     out: dict = {}
     out["UnpredictableNumber"] = value["unpredictable_number"]
     out["PanSequenceNumber"] = value["pan_sequence_number"]
@@ -34,7 +34,7 @@ def serialize_json(value: DynamicCardVerificationCode) -> dict:
     return out
 
 
-def redact_sensitive(value: DynamicCardVerificationCode) -> dict[str, Any]:
+def _redact_sensitive(value: DynamicCardVerificationCode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "track_data" in value:
         out["track_data"] = "*** Sensitive Data Redacted ***"

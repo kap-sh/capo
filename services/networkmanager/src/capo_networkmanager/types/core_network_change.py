@@ -35,18 +35,18 @@ class CoreNetworkChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkChange:
+def _deserialize_json(data: dict) -> CoreNetworkChange:
     out: CoreNetworkChange = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_networkmanager.types.change_type
 
-        out["type"] = capo_networkmanager.types.change_type.deserialize_json(
+        out["type"] = capo_networkmanager.types.change_type._deserialize_json(
             data["Type"]
         )
     if data.get("Action") is not None:
         import capo_networkmanager.types.change_action
 
-        out["action"] = capo_networkmanager.types.change_action.deserialize_json(
+        out["action"] = capo_networkmanager.types.change_action._deserialize_json(
             data["Action"]
         )
     if data.get("Identifier") is not None:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CoreNetworkChange:
         import capo_networkmanager.types.core_network_change_values
 
         out["previous_values"] = (
-            capo_networkmanager.types.core_network_change_values.deserialize_json(
+            capo_networkmanager.types.core_network_change_values._deserialize_json(
                 data["PreviousValues"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CoreNetworkChange:
         import capo_networkmanager.types.core_network_change_values
 
         out["new_values"] = (
-            capo_networkmanager.types.core_network_change_values.deserialize_json(
+            capo_networkmanager.types.core_network_change_values._deserialize_json(
                 data["NewValues"]
             )
         )

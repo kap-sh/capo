@@ -132,7 +132,7 @@ class NamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.create_namespace_request
 
-            return capo_redshift_serverless.types.create_namespace_request.redact_sensitive(
+            return capo_redshift_serverless.types.create_namespace_request._redact_sensitive(
                 input_
             )
 
@@ -141,11 +141,11 @@ class NamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.create_namespace_response
 
-            return capo_redshift_serverless.types.create_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.create_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNamespace",
@@ -229,12 +229,12 @@ class NamespaceResource:
             import capo_redshift_serverless.types.get_namespace_response
 
             return (
-                capo_redshift_serverless.types.get_namespace_response.redact_sensitive(
+                capo_redshift_serverless.types.get_namespace_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNamespace", redact_output=_redact_output),
         )
@@ -338,7 +338,7 @@ class NamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.update_namespace_request
 
-            return capo_redshift_serverless.types.update_namespace_request.redact_sensitive(
+            return capo_redshift_serverless.types.update_namespace_request._redact_sensitive(
                 input_
             )
 
@@ -347,11 +347,11 @@ class NamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.update_namespace_response
 
-            return capo_redshift_serverless.types.update_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.update_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNamespace",
@@ -443,11 +443,11 @@ class NamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.delete_namespace_response
 
-            return capo_redshift_serverless.types.delete_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.delete_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteNamespace", redact_output=_redact_output),
         )
@@ -507,11 +507,11 @@ class NamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.list_namespaces_response
 
-            return capo_redshift_serverless.types.list_namespaces_response.redact_sensitive(
+            return capo_redshift_serverless.types.list_namespaces_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNamespaces", redact_output=_redact_output),
         )
@@ -579,7 +579,7 @@ class NamespaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLakehouseConfiguration")
         )
         input_: capo_redshift_serverless.types.update_lakehouse_configuration_request.UpdateLakehouseConfigurationRequest = {
@@ -686,7 +686,7 @@ class AsyncNamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.create_namespace_request
 
-            return capo_redshift_serverless.types.create_namespace_request.redact_sensitive(
+            return capo_redshift_serverless.types.create_namespace_request._redact_sensitive(
                 input_
             )
 
@@ -695,11 +695,11 @@ class AsyncNamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.create_namespace_response
 
-            return capo_redshift_serverless.types.create_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.create_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNamespace",
@@ -784,12 +784,12 @@ class AsyncNamespaceResource:
             import capo_redshift_serverless.types.get_namespace_response
 
             return (
-                capo_redshift_serverless.types.get_namespace_response.redact_sensitive(
+                capo_redshift_serverless.types.get_namespace_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNamespace", redact_output=_redact_output),
         )
@@ -894,7 +894,7 @@ class AsyncNamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.update_namespace_request
 
-            return capo_redshift_serverless.types.update_namespace_request.redact_sensitive(
+            return capo_redshift_serverless.types.update_namespace_request._redact_sensitive(
                 input_
             )
 
@@ -903,11 +903,11 @@ class AsyncNamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.update_namespace_response
 
-            return capo_redshift_serverless.types.update_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.update_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNamespace",
@@ -1000,11 +1000,11 @@ class AsyncNamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.delete_namespace_response
 
-            return capo_redshift_serverless.types.delete_namespace_response.redact_sensitive(
+            return capo_redshift_serverless.types.delete_namespace_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteNamespace", redact_output=_redact_output),
         )
@@ -1065,11 +1065,11 @@ class AsyncNamespaceResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.list_namespaces_response
 
-            return capo_redshift_serverless.types.list_namespaces_response.redact_sensitive(
+            return capo_redshift_serverless.types.list_namespaces_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNamespaces", redact_output=_redact_output),
         )
@@ -1138,7 +1138,7 @@ class AsyncNamespaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLakehouseConfiguration")
         )
         input_: capo_redshift_serverless.types.update_lakehouse_configuration_request.UpdateLakehouseConfigurationRequest = {

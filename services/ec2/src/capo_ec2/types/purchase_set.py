@@ -11,19 +11,19 @@ PurchaseSet: TypeAlias = list["capo_ec2.types.purchase.Purchase"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PurchaseSet:
+def _deserialize_ec2_query(el: Element) -> PurchaseSet:
     import capo_ec2.types.purchase
 
     out: PurchaseSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.purchase.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.purchase._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PurchaseSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PurchaseSet:
     import capo_ec2.types.purchase
 
     out: PurchaseSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.purchase.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.purchase._deserialize_ec2_query(child))
     return out

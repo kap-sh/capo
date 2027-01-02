@@ -43,7 +43,7 @@ class CreateCampaignRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCampaignRequest) -> dict:
+def _serialize_json(value: CreateCampaignRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["connectInstanceId"] = value["connect_instance_id"]
@@ -51,7 +51,7 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
         import capo_connectcampaignsv2.types.channel_subtype_config
 
         out["channelSubtypeConfig"] = (
-            capo_connectcampaignsv2.types.channel_subtype_config.serialize_json(
+            capo_connectcampaignsv2.types.channel_subtype_config._serialize_json(
                 value["channel_subtype_config"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
     if "source" in value:
         import capo_connectcampaignsv2.types.source
 
-        out["source"] = capo_connectcampaignsv2.types.source.serialize_json(
+        out["source"] = capo_connectcampaignsv2.types.source._serialize_json(
             value["source"]
         )
     if "connect_campaign_flow_arn" in value:
@@ -68,14 +68,14 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
     if "schedule" in value:
         import capo_connectcampaignsv2.types.schedule
 
-        out["schedule"] = capo_connectcampaignsv2.types.schedule.serialize_json(
+        out["schedule"] = capo_connectcampaignsv2.types.schedule._serialize_json(
             value["schedule"]
         )
     if "entry_limits_config" in value:
         import capo_connectcampaignsv2.types.entry_limits_config
 
         out["entryLimitsConfig"] = (
-            capo_connectcampaignsv2.types.entry_limits_config.serialize_json(
+            capo_connectcampaignsv2.types.entry_limits_config._serialize_json(
                 value["entry_limits_config"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
         import capo_connectcampaignsv2.types.communication_time_config
 
         out["communicationTimeConfig"] = (
-            capo_connectcampaignsv2.types.communication_time_config.serialize_json(
+            capo_connectcampaignsv2.types.communication_time_config._serialize_json(
                 value["communication_time_config"]
             )
         )
@@ -91,26 +91,26 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
         import capo_connectcampaignsv2.types.communication_limits_config
 
         out["communicationLimitsOverride"] = (
-            capo_connectcampaignsv2.types.communication_limits_config.serialize_json(
+            capo_connectcampaignsv2.types.communication_limits_config._serialize_json(
                 value["communication_limits_override"]
             )
         )
     if "tags" in value:
         import capo_connectcampaignsv2.types.tag_map
 
-        out["tags"] = capo_connectcampaignsv2.types.tag_map.serialize_json(
+        out["tags"] = capo_connectcampaignsv2.types.tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_subtype_config" in value:
         import capo_connectcampaignsv2.types.channel_subtype_config
 
         out["channel_subtype_config"] = (
-            capo_connectcampaignsv2.types.channel_subtype_config.redact_sensitive(
+            capo_connectcampaignsv2.types.channel_subtype_config._redact_sensitive(
                 value["channel_subtype_config"]
             )
         )

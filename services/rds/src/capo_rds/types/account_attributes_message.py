@@ -16,13 +16,13 @@ class AccountAttributesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountAttributesMessage:
+def _deserialize_query(el: Element) -> AccountAttributesMessage:
     out: AccountAttributesMessage = {}  # type: ignore[typeddict-item]
     child_account_quotas = el.find("AccountQuotas")
     if child_account_quotas is not None:
         import capo_rds.types.account_quota_list
 
-        out["account_quotas"] = capo_rds.types.account_quota_list.deserialize_query(
+        out["account_quotas"] = capo_rds.types.account_quota_list._deserialize_query(
             child_account_quotas
         )
     return out

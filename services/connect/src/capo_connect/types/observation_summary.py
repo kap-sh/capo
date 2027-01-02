@@ -18,7 +18,7 @@ class ObservationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ObservationSummary:
+def _deserialize_json(data: dict) -> ObservationSummary:
     out: ObservationSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalObservations") is not None:
         out["total_observations"] = data["TotalObservations"]

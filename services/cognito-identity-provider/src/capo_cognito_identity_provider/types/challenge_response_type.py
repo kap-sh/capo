@@ -21,13 +21,13 @@ class ChallengeResponseType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChallengeResponseType:
+def _deserialize_aws_json_1_1(data: dict) -> ChallengeResponseType:
     out: ChallengeResponseType = {}  # type: ignore[typeddict-item]
     if data.get("ChallengeName") is not None:
         import capo_cognito_identity_provider.types.challenge_name
 
         out["challenge_name"] = (
-            capo_cognito_identity_provider.types.challenge_name.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_name._deserialize_aws_json_1_1(
                 data["ChallengeName"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChallengeResponseType:
         import capo_cognito_identity_provider.types.challenge_response
 
         out["challenge_response"] = (
-            capo_cognito_identity_provider.types.challenge_response.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_response._deserialize_aws_json_1_1(
                 data["ChallengeResponse"]
             )
         )

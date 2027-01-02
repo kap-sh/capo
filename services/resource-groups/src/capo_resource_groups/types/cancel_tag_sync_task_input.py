@@ -14,7 +14,7 @@ class CancelTagSyncTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelTagSyncTaskInput) -> dict:
+def _serialize_json(value: CancelTagSyncTaskInput) -> dict:
     out: dict = {}
     out["TaskArn"] = value["task_arn"]
     return out

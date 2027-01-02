@@ -18,13 +18,13 @@ class GrantFlowEntitlementsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GrantFlowEntitlementsResponse:
+def _deserialize_json(data: dict) -> GrantFlowEntitlementsResponse:
     out: GrantFlowEntitlementsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlements") is not None:
         import capo_mediaconnect.types.__list_of_entitlement
 
         out["entitlements"] = (
-            capo_mediaconnect.types.__list_of_entitlement.deserialize_json(
+            capo_mediaconnect.types.__list_of_entitlement._deserialize_json(
                 data["entitlements"]
             )
         )

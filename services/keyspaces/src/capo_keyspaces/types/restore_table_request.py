@@ -52,7 +52,7 @@ class RestoreTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
+def _serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
     out: dict = {}
     out["sourceKeyspaceName"] = value["source_keyspace_name"]
     out["sourceTableName"] = value["source_table_name"]
@@ -61,14 +61,16 @@ def serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
     if "restore_timestamp" in value:
         import capo_keyspaces.types.timestamp
 
-        out["restoreTimestamp"] = capo_keyspaces.types.timestamp.serialize_aws_json_1_0(
-            value["restore_timestamp"]
+        out["restoreTimestamp"] = (
+            capo_keyspaces.types.timestamp._serialize_aws_json_1_0(
+                value["restore_timestamp"]
+            )
         )
     if "capacity_specification_override" in value:
         import capo_keyspaces.types.capacity_specification
 
         out["capacitySpecificationOverride"] = (
-            capo_keyspaces.types.capacity_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.capacity_specification._serialize_aws_json_1_0(
                 value["capacity_specification_override"]
             )
         )
@@ -76,7 +78,7 @@ def serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
         import capo_keyspaces.types.encryption_specification
 
         out["encryptionSpecificationOverride"] = (
-            capo_keyspaces.types.encryption_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.encryption_specification._serialize_aws_json_1_0(
                 value["encryption_specification_override"]
             )
         )
@@ -84,21 +86,21 @@ def serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
         import capo_keyspaces.types.point_in_time_recovery
 
         out["pointInTimeRecoveryOverride"] = (
-            capo_keyspaces.types.point_in_time_recovery.serialize_aws_json_1_0(
+            capo_keyspaces.types.point_in_time_recovery._serialize_aws_json_1_0(
                 value["point_in_time_recovery_override"]
             )
         )
     if "tags_override" in value:
         import capo_keyspaces.types.tag_list
 
-        out["tagsOverride"] = capo_keyspaces.types.tag_list.serialize_aws_json_1_0(
+        out["tagsOverride"] = capo_keyspaces.types.tag_list._serialize_aws_json_1_0(
             value["tags_override"]
         )
     if "auto_scaling_specification" in value:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_specification._serialize_aws_json_1_0(
                 value["auto_scaling_specification"]
             )
         )
@@ -106,7 +108,7 @@ def serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
         import capo_keyspaces.types.replica_specification_list
 
         out["replicaSpecifications"] = (
-            capo_keyspaces.types.replica_specification_list.serialize_aws_json_1_0(
+            capo_keyspaces.types.replica_specification_list._serialize_aws_json_1_0(
                 value["replica_specifications"]
             )
         )
@@ -114,7 +116,7 @@ def serialize_aws_json_1_0(value: RestoreTableRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RestoreTableRequest) -> dict:
+def _serialize_cbor(value: RestoreTableRequest) -> dict:
     out: dict = {}
     out["sourceKeyspaceName"] = value["source_keyspace_name"]
     out["sourceTableName"] = value["source_table_name"]
@@ -123,14 +125,14 @@ def serialize_cbor(value: RestoreTableRequest) -> dict:
     if "restore_timestamp" in value:
         import capo_keyspaces.types.timestamp
 
-        out["restoreTimestamp"] = capo_keyspaces.types.timestamp.serialize_cbor(
+        out["restoreTimestamp"] = capo_keyspaces.types.timestamp._serialize_cbor(
             value["restore_timestamp"]
         )
     if "capacity_specification_override" in value:
         import capo_keyspaces.types.capacity_specification
 
         out["capacitySpecificationOverride"] = (
-            capo_keyspaces.types.capacity_specification.serialize_cbor(
+            capo_keyspaces.types.capacity_specification._serialize_cbor(
                 value["capacity_specification_override"]
             )
         )
@@ -138,7 +140,7 @@ def serialize_cbor(value: RestoreTableRequest) -> dict:
         import capo_keyspaces.types.encryption_specification
 
         out["encryptionSpecificationOverride"] = (
-            capo_keyspaces.types.encryption_specification.serialize_cbor(
+            capo_keyspaces.types.encryption_specification._serialize_cbor(
                 value["encryption_specification_override"]
             )
         )
@@ -146,21 +148,21 @@ def serialize_cbor(value: RestoreTableRequest) -> dict:
         import capo_keyspaces.types.point_in_time_recovery
 
         out["pointInTimeRecoveryOverride"] = (
-            capo_keyspaces.types.point_in_time_recovery.serialize_cbor(
+            capo_keyspaces.types.point_in_time_recovery._serialize_cbor(
                 value["point_in_time_recovery_override"]
             )
         )
     if "tags_override" in value:
         import capo_keyspaces.types.tag_list
 
-        out["tagsOverride"] = capo_keyspaces.types.tag_list.serialize_cbor(
+        out["tagsOverride"] = capo_keyspaces.types.tag_list._serialize_cbor(
             value["tags_override"]
         )
     if "auto_scaling_specification" in value:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_cbor(
+            capo_keyspaces.types.auto_scaling_specification._serialize_cbor(
                 value["auto_scaling_specification"]
             )
         )
@@ -168,7 +170,7 @@ def serialize_cbor(value: RestoreTableRequest) -> dict:
         import capo_keyspaces.types.replica_specification_list
 
         out["replicaSpecifications"] = (
-            capo_keyspaces.types.replica_specification_list.serialize_cbor(
+            capo_keyspaces.types.replica_specification_list._serialize_cbor(
                 value["replica_specifications"]
             )
         )

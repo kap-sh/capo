@@ -20,33 +20,33 @@ class GenerateAs2805KekValidationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateAs2805KekValidationInput) -> dict:
+def _serialize_json(value: GenerateAs2805KekValidationInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     import capo_payment_cryptography_data.types.as2805_kek_validation_type
 
     out["KekValidationType"] = (
-        capo_payment_cryptography_data.types.as2805_kek_validation_type.serialize_json(
+        capo_payment_cryptography_data.types.as2805_kek_validation_type._serialize_json(
             value["kek_validation_type"]
         )
     )
     import capo_payment_cryptography_data.types.random_key_send_variant_mask
 
     out["RandomKeySendVariantMask"] = (
-        capo_payment_cryptography_data.types.random_key_send_variant_mask.serialize_json(
+        capo_payment_cryptography_data.types.random_key_send_variant_mask._serialize_json(
             value["random_key_send_variant_mask"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GenerateAs2805KekValidationInput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateAs2805KekValidationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kek_validation_type" in value:
         import capo_payment_cryptography_data.types.as2805_kek_validation_type
 
         out["kek_validation_type"] = (
-            capo_payment_cryptography_data.types.as2805_kek_validation_type.redact_sensitive(
+            capo_payment_cryptography_data.types.as2805_kek_validation_type._redact_sensitive(
                 value["kek_validation_type"]
             )
         )

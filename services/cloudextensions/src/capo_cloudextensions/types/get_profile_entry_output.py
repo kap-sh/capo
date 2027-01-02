@@ -75,7 +75,7 @@ class GetProfileEntryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileEntryOutput:
+def _deserialize_json(data: dict) -> GetProfileEntryOutput:
     out: GetProfileEntryOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetProfileEntryOutput:
         import capo_cloudextensions.types.version_policy
 
         out["version_policy"] = (
-            capo_cloudextensions.types.version_policy.deserialize_json(
+            capo_cloudextensions.types.version_policy._deserialize_json(
                 data["versionPolicy"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> GetProfileEntryOutput:
     if data.get("createdAt") is not None:
         import capo_cloudextensions.types.iso_timestamp
 
-        out["created_at"] = capo_cloudextensions.types.iso_timestamp.deserialize_json(
+        out["created_at"] = capo_cloudextensions.types.iso_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> GetProfileEntryOutput:
     if data.get("updatedAt") is not None:
         import capo_cloudextensions.types.iso_timestamp
 
-        out["updated_at"] = capo_cloudextensions.types.iso_timestamp.deserialize_json(
+        out["updated_at"] = capo_cloudextensions.types.iso_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> GetProfileEntryOutput:
         import capo_cloudextensions.types.approved_capabilities
 
         out["approved_capabilities"] = (
-            capo_cloudextensions.types.approved_capabilities.deserialize_json(
+            capo_cloudextensions.types.approved_capabilities._deserialize_json(
                 data["approvedCapabilities"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> GetProfileEntryOutput:
         import capo_cloudextensions.types.extension_defaults
 
         out["inherited"] = (
-            capo_cloudextensions.types.extension_defaults.deserialize_json(
+            capo_cloudextensions.types.extension_defaults._deserialize_json(
                 data["inherited"]
             )
         )
@@ -163,14 +163,14 @@ def deserialize_json(data: dict) -> GetProfileEntryOutput:
         import capo_cloudextensions.types.interface_options_map
 
         out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.deserialize_json(
+            capo_cloudextensions.types.interface_options_map._deserialize_json(
                 data["interfaces"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetProfileEntryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileEntryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "effective_settings" in value:
         out["effective_settings"] = "*** Sensitive Data Redacted ***"
@@ -178,7 +178,7 @@ def redact_sensitive(value: GetProfileEntryOutput) -> dict[str, Any]:
         import capo_cloudextensions.types.extension_defaults
 
         out["inherited"] = (
-            capo_cloudextensions.types.extension_defaults.redact_sensitive(
+            capo_cloudextensions.types.extension_defaults._redact_sensitive(
                 value["inherited"]
             )
         )
@@ -186,7 +186,7 @@ def redact_sensitive(value: GetProfileEntryOutput) -> dict[str, Any]:
         import capo_cloudextensions.types.interface_options_map
 
         out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.redact_sensitive(
+            capo_cloudextensions.types.interface_options_map._redact_sensitive(
                 value["interfaces"]
             )
         )

@@ -29,47 +29,47 @@ class InviteOrganizationToTransferResponsibilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: InviteOrganizationToTransferResponsibilityRequest,
 ) -> dict:
     out: dict = {}
     import capo_organizations.types.responsibility_transfer_type
 
     out["Type"] = (
-        capo_organizations.types.responsibility_transfer_type.serialize_aws_json_1_1(
+        capo_organizations.types.responsibility_transfer_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
     import capo_organizations.types.handshake_party
 
-    out["Target"] = capo_organizations.types.handshake_party.serialize_aws_json_1_1(
+    out["Target"] = capo_organizations.types.handshake_party._serialize_aws_json_1_1(
         value["target"]
     )
     if "notes" in value:
         out["Notes"] = value["notes"]
     import capo_organizations.types.timestamp
 
-    out["StartTimestamp"] = capo_organizations.types.timestamp.serialize_aws_json_1_1(
+    out["StartTimestamp"] = capo_organizations.types.timestamp._serialize_aws_json_1_1(
         value["start_timestamp"]
     )
     out["SourceName"] = value["source_name"]
     if "tags" in value:
         import capo_organizations.types.tags
 
-        out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_organizations.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InviteOrganizationToTransferResponsibilityRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target" in value:
         import capo_organizations.types.handshake_party
 
-        out["target"] = capo_organizations.types.handshake_party.redact_sensitive(
+        out["target"] = capo_organizations.types.handshake_party._redact_sensitive(
             value["target"]
         )
     if "notes" in value:

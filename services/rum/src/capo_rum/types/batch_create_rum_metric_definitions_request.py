@@ -25,14 +25,16 @@ class BatchCreateRumMetricDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRumMetricDefinitionsRequest) -> dict:
+def _serialize_json(value: BatchCreateRumMetricDefinitionsRequest) -> dict:
     out: dict = {}
     out["Destination"] = value["destination"]
     if "destination_arn" in value:
         out["DestinationArn"] = value["destination_arn"]
     import capo_rum.types.metric_definitions_request
 
-    out["MetricDefinitions"] = capo_rum.types.metric_definitions_request.serialize_json(
-        value["metric_definitions"]
+    out["MetricDefinitions"] = (
+        capo_rum.types.metric_definitions_request._serialize_json(
+            value["metric_definitions"]
+        )
     )
     return out

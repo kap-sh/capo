@@ -19,7 +19,7 @@ class SourceCampaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCampaign) -> dict:
+def _serialize_json(value: SourceCampaign) -> dict:
     out: dict = {}
     if "campaign_id" in value:
         out["CampaignId"] = value["campaign_id"]

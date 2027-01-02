@@ -11,9 +11,9 @@ ScheduledActionState: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ScheduledActionState:
+def _from_query_text(text: str) -> ScheduledActionState:
     return cast(ScheduledActionState, text)
 
 
-def deserialize_query(el: Element) -> ScheduledActionState:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ScheduledActionState:
+    return _from_query_text(el.text or "")

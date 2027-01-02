@@ -33,7 +33,7 @@ class SendMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendMessageRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     out["MessageBody"] = value["message_body"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: SendMessageRequest) -> dict:
         import capo_sqs.types.message_body_attribute_map
 
         out["MessageAttributes"] = (
-            capo_sqs.types.message_body_attribute_map.serialize_aws_json_1_0(
+            capo_sqs.types.message_body_attribute_map._serialize_aws_json_1_0(
                 value["message_attributes"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: SendMessageRequest) -> dict:
         import capo_sqs.types.message_body_system_attribute_map
 
         out["MessageSystemAttributes"] = (
-            capo_sqs.types.message_body_system_attribute_map.serialize_aws_json_1_0(
+            capo_sqs.types.message_body_system_attribute_map._serialize_aws_json_1_0(
                 value["message_system_attributes"]
             )
         )

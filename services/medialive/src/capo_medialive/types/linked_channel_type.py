@@ -10,9 +10,9 @@ LinkedChannelType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedChannelType) -> str:
+def _serialize_json(value: LinkedChannelType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LinkedChannelType:
+def _deserialize_json(data: str) -> LinkedChannelType:
     return cast(LinkedChannelType, data)

@@ -14,12 +14,12 @@ class DescribeInstanceTypeLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInstanceTypeLimitsResponse:
+def _deserialize_json(data: dict) -> DescribeInstanceTypeLimitsResponse:
     out: DescribeInstanceTypeLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LimitsByRole") is not None:
         import capo_opensearch.types.limits_by_role
 
-        out["limits_by_role"] = capo_opensearch.types.limits_by_role.deserialize_json(
+        out["limits_by_role"] = capo_opensearch.types.limits_by_role._deserialize_json(
             data["LimitsByRole"]
         )
     return out

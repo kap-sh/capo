@@ -16,6 +16,6 @@ class GetFailureModeFindingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFailureModeFindingRequest) -> dict:
+def _serialize_json(value: GetFailureModeFindingRequest) -> dict:
     out: dict = {}
     return out

@@ -10,5 +10,5 @@ AttachedFileInvalidRequestExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AttachedFileInvalidRequestExceptionReason:
+def _deserialize_json(data: str) -> AttachedFileInvalidRequestExceptionReason:
     return cast(AttachedFileInvalidRequestExceptionReason, data)

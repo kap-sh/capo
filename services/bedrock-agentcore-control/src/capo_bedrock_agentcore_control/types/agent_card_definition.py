@@ -21,7 +21,7 @@ class AgentCardDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCardDefinition) -> dict:
+def _serialize_json(value: AgentCardDefinition) -> dict:
     out: dict = {}
     if "schema_version" in value:
         out["schemaVersion"] = value["schema_version"]
@@ -30,7 +30,7 @@ def serialize_json(value: AgentCardDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentCardDefinition:
+def _deserialize_json(data: dict) -> AgentCardDefinition:
     out: AgentCardDefinition = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]

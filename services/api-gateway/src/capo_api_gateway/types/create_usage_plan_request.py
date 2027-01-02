@@ -30,7 +30,7 @@ class CreateUsagePlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUsagePlanRequest) -> dict:
+def _serialize_json(value: CreateUsagePlanRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -38,25 +38,25 @@ def serialize_json(value: CreateUsagePlanRequest) -> dict:
     if "api_stages" in value:
         import capo_api_gateway.types.list_of_api_stage
 
-        out["apiStages"] = capo_api_gateway.types.list_of_api_stage.serialize_json(
+        out["apiStages"] = capo_api_gateway.types.list_of_api_stage._serialize_json(
             value["api_stages"]
         )
     if "throttle" in value:
         import capo_api_gateway.types.throttle_settings
 
-        out["throttle"] = capo_api_gateway.types.throttle_settings.serialize_json(
+        out["throttle"] = capo_api_gateway.types.throttle_settings._serialize_json(
             value["throttle"]
         )
     if "quota" in value:
         import capo_api_gateway.types.quota_settings
 
-        out["quota"] = capo_api_gateway.types.quota_settings.serialize_json(
+        out["quota"] = capo_api_gateway.types.quota_settings._serialize_json(
             value["quota"]
         )
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     return out

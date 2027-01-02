@@ -16,7 +16,7 @@ class ServiceRevisionVpcLatticeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceRevisionVpcLatticeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceRevisionVpcLatticeConfiguration:
     out: ServiceRevisionVpcLatticeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetGroupArn") is not None:
         out["target_group_arn"] = data["targetGroupArn"]

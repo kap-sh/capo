@@ -19,12 +19,12 @@ class TeletextSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeletextSourceSettings) -> dict:
+def _serialize_json(value: TeletextSourceSettings) -> dict:
     out: dict = {}
     if "output_rectangle" in value:
         import capo_medialive.types.caption_rectangle
 
-        out["outputRectangle"] = capo_medialive.types.caption_rectangle.serialize_json(
+        out["outputRectangle"] = capo_medialive.types.caption_rectangle._serialize_json(
             value["output_rectangle"]
         )
     if "page_number" in value:
@@ -32,13 +32,13 @@ def serialize_json(value: TeletextSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TeletextSourceSettings:
+def _deserialize_json(data: dict) -> TeletextSourceSettings:
     out: TeletextSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("outputRectangle") is not None:
         import capo_medialive.types.caption_rectangle
 
         out["output_rectangle"] = (
-            capo_medialive.types.caption_rectangle.deserialize_json(
+            capo_medialive.types.caption_rectangle._deserialize_json(
                 data["outputRectangle"]
             )
         )

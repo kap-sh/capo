@@ -11,12 +11,12 @@ RegionMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RegionMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> RegionMetadataList:
     import capo_sso_admin.types.region_metadata
 
     out: RegionMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sso_admin.types.region_metadata.deserialize_aws_json_1_1(item))
+        out.append(capo_sso_admin.types.region_metadata._deserialize_aws_json_1_1(item))
     return out

@@ -16,13 +16,13 @@ class SamlProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamlProviderConfiguration) -> dict:
+def _serialize_json(value: SamlProviderConfiguration) -> dict:
     out: dict = {}
     out["authenticationUrl"] = value["authentication_url"]
     return out
 
 
-def deserialize_json(data: dict) -> SamlProviderConfiguration:
+def _deserialize_json(data: dict) -> SamlProviderConfiguration:
     out: SamlProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("authenticationUrl") is not None:
         out["authentication_url"] = data["authenticationUrl"]

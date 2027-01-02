@@ -22,24 +22,24 @@ class InsightsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsFilter) -> dict:
+def _serialize_json(value: InsightsFilter) -> dict:
     out: dict = {}
     if "categories" in value:
         import capo_eks.types.category_list
 
-        out["categories"] = capo_eks.types.category_list.serialize_json(
+        out["categories"] = capo_eks.types.category_list._serialize_json(
             value["categories"]
         )
     if "kubernetes_versions" in value:
         import capo_eks.types.string_list
 
-        out["kubernetesVersions"] = capo_eks.types.string_list.serialize_json(
+        out["kubernetesVersions"] = capo_eks.types.string_list._serialize_json(
             value["kubernetes_versions"]
         )
     if "statuses" in value:
         import capo_eks.types.insight_status_value_list
 
-        out["statuses"] = capo_eks.types.insight_status_value_list.serialize_json(
+        out["statuses"] = capo_eks.types.insight_status_value_list._serialize_json(
             value["statuses"]
         )
     return out

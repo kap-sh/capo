@@ -11,7 +11,7 @@ BatchGetSchemaAnalysisRuleErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetSchemaAnalysisRuleErrorList:
+def _deserialize_json(data: list) -> BatchGetSchemaAnalysisRuleErrorList:
     import capo_cleanrooms.types.batch_get_schema_analysis_rule_error
 
     out: BatchGetSchemaAnalysisRuleErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetSchemaAnalysisRuleErrorList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.batch_get_schema_analysis_rule_error.deserialize_json(
+            capo_cleanrooms.types.batch_get_schema_analysis_rule_error._deserialize_json(
                 item
             )
         )

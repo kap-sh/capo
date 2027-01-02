@@ -23,13 +23,13 @@ class BatchDeleteUniqueIdOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteUniqueIdOutput:
+def _deserialize_json(data: dict) -> BatchDeleteUniqueIdOutput:
     out: BatchDeleteUniqueIdOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_entityresolution.types.delete_unique_id_status
 
         out["status"] = (
-            capo_entityresolution.types.delete_unique_id_status.deserialize_json(
+            capo_entityresolution.types.delete_unique_id_status._deserialize_json(
                 data["status"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> BatchDeleteUniqueIdOutput:
         import capo_entityresolution.types.delete_unique_id_errors_list
 
         out["errors"] = (
-            capo_entityresolution.types.delete_unique_id_errors_list.deserialize_json(
+            capo_entityresolution.types.delete_unique_id_errors_list._deserialize_json(
                 data["errors"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> BatchDeleteUniqueIdOutput:
         import capo_entityresolution.types.deleted_unique_id_list
 
         out["deleted"] = (
-            capo_entityresolution.types.deleted_unique_id_list.deserialize_json(
+            capo_entityresolution.types.deleted_unique_id_list._deserialize_json(
                 data["deleted"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> BatchDeleteUniqueIdOutput:
         import capo_entityresolution.types.disconnected_unique_ids_list
 
         out["disconnected_unique_ids"] = (
-            capo_entityresolution.types.disconnected_unique_ids_list.deserialize_json(
+            capo_entityresolution.types.disconnected_unique_ids_list._deserialize_json(
                 data["disconnectedUniqueIds"]
             )
         )

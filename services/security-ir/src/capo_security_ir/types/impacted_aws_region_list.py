@@ -11,21 +11,21 @@ ImpactedAwsRegionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImpactedAwsRegionList) -> list:
+def _serialize_json(value: ImpactedAwsRegionList) -> list:
     import capo_security_ir.types.impacted_aws_region
 
     out: list = []
     for item in value:
-        out.append(capo_security_ir.types.impacted_aws_region.serialize_json(item))
+        out.append(capo_security_ir.types.impacted_aws_region._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ImpactedAwsRegionList:
+def _deserialize_json(data: list) -> ImpactedAwsRegionList:
     import capo_security_ir.types.impacted_aws_region
 
     out: ImpactedAwsRegionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_security_ir.types.impacted_aws_region.deserialize_json(item))
+        out.append(capo_security_ir.types.impacted_aws_region._deserialize_json(item))
     return out

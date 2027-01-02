@@ -19,13 +19,13 @@ class DescribeEventAggregatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventAggregatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventAggregatesResponse:
     out: DescribeEventAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventAggregates") is not None:
         import capo_health.types.event_aggregate_list
 
         out["event_aggregates"] = (
-            capo_health.types.event_aggregate_list.deserialize_aws_json_1_1(
+            capo_health.types.event_aggregate_list._deserialize_aws_json_1_1(
                 data["eventAggregates"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventAggregatesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventAggregatesResponse:
+def _deserialize_cbor(data: dict) -> DescribeEventAggregatesResponse:
     out: DescribeEventAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventAggregates") is not None:
         import capo_health.types.event_aggregate_list
 
         out["event_aggregates"] = (
-            capo_health.types.event_aggregate_list.deserialize_cbor(
+            capo_health.types.event_aggregate_list._deserialize_cbor(
                 data["eventAggregates"]
             )
         )

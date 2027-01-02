@@ -33,13 +33,13 @@ class BackendAPIResourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendAPIResourceConfig) -> dict:
+def _serialize_json(value: BackendAPIResourceConfig) -> dict:
     out: dict = {}
     if "additional_auth_types" in value:
         import capo_amplifybackend.types.list_of_backend_api_auth_type
 
         out["additionalAuthTypes"] = (
-            capo_amplifybackend.types.list_of_backend_api_auth_type.serialize_json(
+            capo_amplifybackend.types.list_of_backend_api_auth_type._serialize_json(
                 value["additional_auth_types"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: BackendAPIResourceConfig) -> dict:
         import capo_amplifybackend.types.backend_api_conflict_resolution
 
         out["conflictResolution"] = (
-            capo_amplifybackend.types.backend_api_conflict_resolution.serialize_json(
+            capo_amplifybackend.types.backend_api_conflict_resolution._serialize_json(
                 value["conflict_resolution"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: BackendAPIResourceConfig) -> dict:
         import capo_amplifybackend.types.backend_api_auth_type
 
         out["defaultAuthType"] = (
-            capo_amplifybackend.types.backend_api_auth_type.serialize_json(
+            capo_amplifybackend.types.backend_api_auth_type._serialize_json(
                 value["default_auth_type"]
             )
         )
@@ -68,13 +68,13 @@ def serialize_json(value: BackendAPIResourceConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BackendAPIResourceConfig:
+def _deserialize_json(data: dict) -> BackendAPIResourceConfig:
     out: BackendAPIResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("additionalAuthTypes") is not None:
         import capo_amplifybackend.types.list_of_backend_api_auth_type
 
         out["additional_auth_types"] = (
-            capo_amplifybackend.types.list_of_backend_api_auth_type.deserialize_json(
+            capo_amplifybackend.types.list_of_backend_api_auth_type._deserialize_json(
                 data["additionalAuthTypes"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> BackendAPIResourceConfig:
         import capo_amplifybackend.types.backend_api_conflict_resolution
 
         out["conflict_resolution"] = (
-            capo_amplifybackend.types.backend_api_conflict_resolution.deserialize_json(
+            capo_amplifybackend.types.backend_api_conflict_resolution._deserialize_json(
                 data["conflictResolution"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> BackendAPIResourceConfig:
         import capo_amplifybackend.types.backend_api_auth_type
 
         out["default_auth_type"] = (
-            capo_amplifybackend.types.backend_api_auth_type.deserialize_json(
+            capo_amplifybackend.types.backend_api_auth_type._deserialize_json(
                 data["defaultAuthType"]
             )
         )

@@ -36,7 +36,7 @@ QueryInputData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryInputData) -> dict:
+def _serialize_json(value: QueryInputData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"QueryInputData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: QueryInputData) -> dict:
         import capo_qconnect.types.query_text_input_data
 
         return {
-            "queryTextInputData": capo_qconnect.types.query_text_input_data.serialize_json(
+            "queryTextInputData": capo_qconnect.types.query_text_input_data._serialize_json(
                 value["queryTextInputData"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: QueryInputData) -> dict:
         import capo_qconnect.types.intent_input_data
 
         return {
-            "intentInputData": capo_qconnect.types.intent_input_data.serialize_json(
+            "intentInputData": capo_qconnect.types.intent_input_data._serialize_json(
                 value["intentInputData"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: QueryInputData) -> dict:
         import capo_qconnect.types.case_summarization_input_data
 
         return {
-            "caseSummarizationInputData": capo_qconnect.types.case_summarization_input_data.serialize_json(
+            "caseSummarizationInputData": capo_qconnect.types.case_summarization_input_data._serialize_json(
                 value["caseSummarizationInputData"]
             )
         }
@@ -69,13 +69,13 @@ def serialize_json(value: QueryInputData) -> dict:
         raise SerializationError("QueryInputData: no variant present")
 
 
-def redact_sensitive(value: QueryInputData) -> dict[str, Any]:
+def _redact_sensitive(value: QueryInputData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "queryTextInputData" in value:
         import capo_qconnect.types.query_text_input_data
 
         out["queryTextInputData"] = (
-            capo_qconnect.types.query_text_input_data.redact_sensitive(
+            capo_qconnect.types.query_text_input_data._redact_sensitive(
                 value["queryTextInputData"]
             )
         )

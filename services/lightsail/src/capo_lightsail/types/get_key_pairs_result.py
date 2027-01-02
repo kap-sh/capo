@@ -17,12 +17,12 @@ class GetKeyPairsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetKeyPairsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetKeyPairsResult:
     out: GetKeyPairsResult = {}  # type: ignore[typeddict-item]
     if data.get("keyPairs") is not None:
         import capo_lightsail.types.key_pair_list
 
-        out["key_pairs"] = capo_lightsail.types.key_pair_list.deserialize_aws_json_1_1(
+        out["key_pairs"] = capo_lightsail.types.key_pair_list._deserialize_aws_json_1_1(
             data["keyPairs"]
         )
     if data.get("nextPageToken") is not None:

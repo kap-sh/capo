@@ -34,7 +34,7 @@ KmsKey: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsKey) -> dict:
+def _serialize_json(value: KmsKey) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"KmsKey: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: KmsKey) -> dict:
         raise SerializationError("KmsKey: no variant present")
 
 
-def deserialize_json(data: dict) -> KmsKey:
+def _deserialize_json(data: dict) -> KmsKey:
     if data.get("kmsKeyArn") is not None:
         return {"kmsKeyArn": data["kmsKeyArn"]}
     elif data.get("kmsAliasArn") is not None:

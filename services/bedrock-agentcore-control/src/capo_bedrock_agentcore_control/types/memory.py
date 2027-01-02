@@ -67,7 +67,7 @@ class Memory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Memory:
+def _deserialize_json(data: dict) -> Memory:
     out: Memory = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types.memory_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.memory_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_status._deserialize_json(
                 data["status"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types.memory_strategy_list
 
         out["strategies"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_strategy_list._deserialize_json(
                 data["strategies"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types.indexed_keys_list
 
         out["indexed_keys"] = (
-            capo_bedrock_agentcore_control.types.indexed_keys_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.indexed_keys_list._deserialize_json(
                 data["indexedKeys"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types.namespace_keys_list
 
         out["namespace_keys"] = (
-            capo_bedrock_agentcore_control.types.namespace_keys_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.namespace_keys_list._deserialize_json(
                 data["namespaceKeys"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> Memory:
         import capo_bedrock_agentcore_control.types.stream_delivery_resources
 
         out["stream_delivery_resources"] = (
-            capo_bedrock_agentcore_control.types.stream_delivery_resources.deserialize_json(
+            capo_bedrock_agentcore_control.types.stream_delivery_resources._deserialize_json(
                 data["streamDeliveryResources"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> Memory:
     return out
 
 
-def redact_sensitive(value: Memory) -> dict[str, Any]:
+def _redact_sensitive(value: Memory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -176,7 +176,7 @@ def redact_sensitive(value: Memory) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.memory_strategy_list
 
         out["strategies"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.memory_strategy_list._redact_sensitive(
                 value["strategies"]
             )
         )

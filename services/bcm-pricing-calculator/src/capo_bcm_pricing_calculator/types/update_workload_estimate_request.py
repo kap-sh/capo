@@ -23,7 +23,7 @@ class UpdateWorkloadEstimateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateWorkloadEstimateRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateWorkloadEstimateRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "name" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: UpdateWorkloadEstimateRequest) -> dict:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["expiresAt"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["expires_at"]
             )
         )

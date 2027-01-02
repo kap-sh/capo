@@ -12,5 +12,5 @@ RecommenderFilterStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommenderFilterStatus:
+def _deserialize_json(data: str) -> RecommenderFilterStatus:
     return cast(RecommenderFilterStatus, data)

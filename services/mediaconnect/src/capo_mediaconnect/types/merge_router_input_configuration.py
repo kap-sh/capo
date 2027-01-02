@@ -21,13 +21,13 @@ class MergeRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeRouterInputConfiguration) -> dict:
+def _serialize_json(value: MergeRouterInputConfiguration) -> dict:
     out: dict = {}
     out["networkInterfaceArn"] = value["network_interface_arn"]
     import capo_mediaconnect.types.merge_router_input_protocol_configuration_list
 
     out["protocolConfigurations"] = (
-        capo_mediaconnect.types.merge_router_input_protocol_configuration_list.serialize_json(
+        capo_mediaconnect.types.merge_router_input_protocol_configuration_list._serialize_json(
             value["protocol_configurations"]
         )
     )
@@ -35,7 +35,7 @@ def serialize_json(value: MergeRouterInputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MergeRouterInputConfiguration:
+def _deserialize_json(data: dict) -> MergeRouterInputConfiguration:
     out: MergeRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceArn") is not None:
         out["network_interface_arn"] = data["networkInterfaceArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> MergeRouterInputConfiguration:
         import capo_mediaconnect.types.merge_router_input_protocol_configuration_list
 
         out["protocol_configurations"] = (
-            capo_mediaconnect.types.merge_router_input_protocol_configuration_list.deserialize_json(
+            capo_mediaconnect.types.merge_router_input_protocol_configuration_list._deserialize_json(
                 data["protocolConfigurations"]
             )
         )

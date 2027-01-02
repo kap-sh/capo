@@ -16,13 +16,13 @@ class CreateDataLakeOrganizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataLakeOrganizationConfigurationRequest) -> dict:
+def _serialize_json(value: CreateDataLakeOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     if "auto_enable_new_account" in value:
         import capo_securitylake.types.data_lake_auto_enable_new_account_configuration_list
 
         out["autoEnableNewAccount"] = (
-            capo_securitylake.types.data_lake_auto_enable_new_account_configuration_list.serialize_json(
+            capo_securitylake.types.data_lake_auto_enable_new_account_configuration_list._serialize_json(
                 value["auto_enable_new_account"]
             )
         )

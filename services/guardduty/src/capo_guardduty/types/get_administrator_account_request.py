@@ -14,6 +14,6 @@ class GetAdministratorAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAdministratorAccountRequest) -> dict:
+def _serialize_json(value: GetAdministratorAccountRequest) -> dict:
     out: dict = {}
     return out

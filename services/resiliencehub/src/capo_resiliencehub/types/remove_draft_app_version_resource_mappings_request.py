@@ -40,20 +40,22 @@ class RemoveDraftAppVersionResourceMappingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveDraftAppVersionResourceMappingsRequest) -> dict:
+def _serialize_json(value: RemoveDraftAppVersionResourceMappingsRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "resource_names" in value:
         import capo_resiliencehub.types.entity_name_list
 
-        out["resourceNames"] = capo_resiliencehub.types.entity_name_list.serialize_json(
-            value["resource_names"]
+        out["resourceNames"] = (
+            capo_resiliencehub.types.entity_name_list._serialize_json(
+                value["resource_names"]
+            )
         )
     if "logical_stack_names" in value:
         import capo_resiliencehub.types.string255_list
 
         out["logicalStackNames"] = (
-            capo_resiliencehub.types.string255_list.serialize_json(
+            capo_resiliencehub.types.string255_list._serialize_json(
                 value["logical_stack_names"]
             )
         )
@@ -61,7 +63,7 @@ def serialize_json(value: RemoveDraftAppVersionResourceMappingsRequest) -> dict:
         import capo_resiliencehub.types.entity_name_list
 
         out["appRegistryAppNames"] = (
-            capo_resiliencehub.types.entity_name_list.serialize_json(
+            capo_resiliencehub.types.entity_name_list._serialize_json(
                 value["app_registry_app_names"]
             )
         )
@@ -69,7 +71,7 @@ def serialize_json(value: RemoveDraftAppVersionResourceMappingsRequest) -> dict:
         import capo_resiliencehub.types.entity_name_list
 
         out["resourceGroupNames"] = (
-            capo_resiliencehub.types.entity_name_list.serialize_json(
+            capo_resiliencehub.types.entity_name_list._serialize_json(
                 value["resource_group_names"]
             )
         )
@@ -77,14 +79,14 @@ def serialize_json(value: RemoveDraftAppVersionResourceMappingsRequest) -> dict:
         import capo_resiliencehub.types.string255_list
 
         out["terraformSourceNames"] = (
-            capo_resiliencehub.types.string255_list.serialize_json(
+            capo_resiliencehub.types.string255_list._serialize_json(
                 value["terraform_source_names"]
             )
         )
     if "eks_source_names" in value:
         import capo_resiliencehub.types.string255_list
 
-        out["eksSourceNames"] = capo_resiliencehub.types.string255_list.serialize_json(
+        out["eksSourceNames"] = capo_resiliencehub.types.string255_list._serialize_json(
             value["eks_source_names"]
         )
     return out

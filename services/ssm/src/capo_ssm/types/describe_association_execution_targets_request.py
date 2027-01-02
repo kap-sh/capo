@@ -28,7 +28,7 @@ class DescribeAssociationExecutionTargetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAssociationExecutionTargetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAssociationExecutionTargetsRequest) -> dict:
     out: dict = {}
     out["AssociationId"] = value["association_id"]
     out["ExecutionId"] = value["execution_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: DescribeAssociationExecutionTargetsRequest) ->
         import capo_ssm.types.association_execution_targets_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.association_execution_targets_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.association_execution_targets_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

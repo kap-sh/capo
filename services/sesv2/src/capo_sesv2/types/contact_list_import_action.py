@@ -9,9 +9,9 @@ ContactListImportAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactListImportAction) -> str:
+def _serialize_json(value: ContactListImportAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactListImportAction:
+def _deserialize_json(data: str) -> ContactListImportAction:
     return cast(ContactListImportAction, data)

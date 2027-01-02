@@ -21,5 +21,5 @@ ManagedPolicyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedPolicyType) -> str:
+def _serialize_json(value: ManagedPolicyType) -> str:
     return value

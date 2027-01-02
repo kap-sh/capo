@@ -6,9 +6,9 @@ JobStateTimeLimitActionsState: TypeAlias = Literal["RUNNABLE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStateTimeLimitActionsState) -> str:
+def _serialize_json(value: JobStateTimeLimitActionsState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobStateTimeLimitActionsState:
+def _deserialize_json(data: str) -> JobStateTimeLimitActionsState:
     return cast(JobStateTimeLimitActionsState, data)

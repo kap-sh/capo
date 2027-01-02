@@ -13,9 +13,9 @@ IpSetFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpSetFormat) -> str:
+def _serialize_json(value: IpSetFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IpSetFormat:
+def _deserialize_json(data: str) -> IpSetFormat:
     return cast(IpSetFormat, data)

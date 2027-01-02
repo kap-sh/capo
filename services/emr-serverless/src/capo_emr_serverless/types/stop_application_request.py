@@ -14,6 +14,6 @@ class StopApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopApplicationRequest) -> dict:
+def _serialize_json(value: StopApplicationRequest) -> dict:
     out: dict = {}
     return out

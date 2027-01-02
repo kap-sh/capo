@@ -17,7 +17,7 @@ class GraphQLRenderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphQLRenderConfig) -> dict:
+def _serialize_json(value: GraphQLRenderConfig) -> dict:
     out: dict = {}
     out["typesFilePath"] = value["types_file_path"]
     out["queriesFilePath"] = value["queries_file_path"]
@@ -27,7 +27,7 @@ def serialize_json(value: GraphQLRenderConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GraphQLRenderConfig:
+def _deserialize_json(data: dict) -> GraphQLRenderConfig:
     out: GraphQLRenderConfig = {}  # type: ignore[typeddict-item]
     if data.get("typesFilePath") is not None:
         out["types_file_path"] = data["typesFilePath"]

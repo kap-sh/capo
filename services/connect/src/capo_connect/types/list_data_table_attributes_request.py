@@ -26,12 +26,12 @@ class ListDataTableAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataTableAttributesRequest) -> dict:
+def _serialize_json(value: ListDataTableAttributesRequest) -> dict:
     out: dict = {}
     if "attribute_ids" in value:
         import capo_connect.types.attribute_ids
 
-        out["AttributeIds"] = capo_connect.types.attribute_ids.serialize_json(
+        out["AttributeIds"] = capo_connect.types.attribute_ids._serialize_json(
             value["attribute_ids"]
         )
     return out

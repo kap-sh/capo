@@ -33,7 +33,7 @@ class AssociateFirewallRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateFirewallRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateFirewallRuleGroupRequest) -> dict:
     out: dict = {}
     out["CreatorRequestId"] = value["creator_request_id"]
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: AssociateFirewallRuleGroupRequest) -> dict:
         import capo_route53resolver.types.mutation_protection_status
 
         out["MutationProtection"] = (
-            capo_route53resolver.types.mutation_protection_status.serialize_aws_json_1_1(
+            capo_route53resolver.types.mutation_protection_status._serialize_aws_json_1_1(
                 value["mutation_protection"]
             )
         )
     if "tags" in value:
         import capo_route53resolver.types.tag_list
 
-        out["Tags"] = capo_route53resolver.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_route53resolver.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -28,7 +28,7 @@ RelatedItemsUpdate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemsUpdate) -> dict:
+def _serialize_json(value: RelatedItemsUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelatedItemsUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: RelatedItemsUpdate) -> dict:
         import capo_ssm_incidents.types.related_item
 
         return {
-            "itemToAdd": capo_ssm_incidents.types.related_item.serialize_json(
+            "itemToAdd": capo_ssm_incidents.types.related_item._serialize_json(
                 value["itemToAdd"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: RelatedItemsUpdate) -> dict:
         import capo_ssm_incidents.types.item_identifier
 
         return {
-            "itemToRemove": capo_ssm_incidents.types.item_identifier.serialize_json(
+            "itemToRemove": capo_ssm_incidents.types.item_identifier._serialize_json(
                 value["itemToRemove"]
             )
         }

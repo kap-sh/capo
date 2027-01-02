@@ -14,6 +14,6 @@ class GetRetainedMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRetainedMessageRequest) -> dict:
+def _serialize_json(value: GetRetainedMessageRequest) -> dict:
     out: dict = {}
     return out

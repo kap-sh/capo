@@ -19,7 +19,7 @@ class ManagedRuleState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ManagedRuleState:
+def _deserialize_aws_json_1_0(data: dict) -> ManagedRuleState:
     out: ManagedRuleState = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedRuleState:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedRuleState:
+def _deserialize_query(el: Element) -> ManagedRuleState:
     out: ManagedRuleState = {}  # type: ignore[typeddict-item]
     child_rule_name = el.find("RuleName")
     if child_rule_name is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> ManagedRuleState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ManagedRuleState:
+def _deserialize_cbor(data: dict) -> ManagedRuleState:
     out: ManagedRuleState = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]

@@ -76,7 +76,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.DisableAlarmActions"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.disable_alarm_actions_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.disable_alarm_actions_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

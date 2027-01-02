@@ -19,7 +19,7 @@ class QueryTemporalRangeMax(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QueryTemporalRangeMax:
+def _deserialize_aws_json_1_0(data: dict) -> QueryTemporalRangeMax:
     out: QueryTemporalRangeMax = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

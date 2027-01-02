@@ -11,7 +11,7 @@ BatchGetPolicyErrorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchGetPolicyErrorList:
+def _deserialize_aws_json_1_0(data: list) -> BatchGetPolicyErrorList:
     import capo_verifiedpermissions.types.batch_get_policy_error_item
 
     out: BatchGetPolicyErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchGetPolicyErrorList:
         if item is None:
             continue
         out.append(
-            capo_verifiedpermissions.types.batch_get_policy_error_item.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.batch_get_policy_error_item._deserialize_aws_json_1_0(
                 item
             )
         )

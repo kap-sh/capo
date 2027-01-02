@@ -17,14 +17,14 @@ class TimeBasedLinear(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeBasedLinear) -> dict:
+def _serialize_aws_json_1_1(value: TimeBasedLinear) -> dict:
     out: dict = {}
     out["linearPercentage"] = value.get("linear_percentage", 0)
     out["linearInterval"] = value.get("linear_interval", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeBasedLinear:
+def _deserialize_aws_json_1_1(data: dict) -> TimeBasedLinear:
     out: TimeBasedLinear = {}  # type: ignore[typeddict-item]
     if data.get("linearPercentage") is not None:
         out["linear_percentage"] = data["linearPercentage"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> TimeBasedLinear:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TimeBasedLinear) -> dict:
+def _serialize_cbor(value: TimeBasedLinear) -> dict:
     out: dict = {}
     out["linearPercentage"] = value.get("linear_percentage", 0)
     out["linearInterval"] = value.get("linear_interval", 0)
     return out
 
 
-def deserialize_cbor(data: dict) -> TimeBasedLinear:
+def _deserialize_cbor(data: dict) -> TimeBasedLinear:
     out: TimeBasedLinear = {}  # type: ignore[typeddict-item]
     if data.get("linearPercentage") is not None:
         out["linear_percentage"] = data["linearPercentage"]

@@ -9,13 +9,13 @@ class VideoSegmentationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSegmentationConfiguration) -> dict:
+def _serialize_json(value: VideoSegmentationConfiguration) -> dict:
     out: dict = {}
     out["fixedLengthDuration"] = value["fixed_length_duration"]
     return out
 
 
-def deserialize_json(data: dict) -> VideoSegmentationConfiguration:
+def _deserialize_json(data: dict) -> VideoSegmentationConfiguration:
     out: VideoSegmentationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fixedLengthDuration") is not None:
         out["fixed_length_duration"] = data["fixedLengthDuration"]

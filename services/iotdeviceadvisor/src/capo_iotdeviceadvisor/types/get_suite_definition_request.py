@@ -19,6 +19,6 @@ class GetSuiteDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSuiteDefinitionRequest) -> dict:
+def _serialize_json(value: GetSuiteDefinitionRequest) -> dict:
     out: dict = {}
     return out

@@ -57,7 +57,7 @@ class PutEnvironmentBlueprintConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationOutput:
+def _deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationOutput:
     out: PutEnvironmentBlueprintConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationOutput:
         import capo_datazone.types.enabled_region_list
 
         out["enabled_regions"] = (
-            capo_datazone.types.enabled_region_list.deserialize_json(
+            capo_datazone.types.enabled_region_list._deserialize_json(
                 data["enabledRegions"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationOutput:
         import capo_datazone.types.regional_parameter_map
 
         out["regional_parameters"] = (
-            capo_datazone.types.regional_parameter_map.deserialize_json(
+            capo_datazone.types.regional_parameter_map._deserialize_json(
                 data["regionalParameters"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationOutput:
         import capo_datazone.types.resource_configurations
 
         out["resource_configurations"] = (
-            capo_datazone.types.resource_configurations.deserialize_json(
+            capo_datazone.types.resource_configurations._deserialize_json(
                 data["resourceConfigurations"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationOutput:
         import capo_datazone.types.provisioning_configuration_list
 
         out["provisioning_configurations"] = (
-            capo_datazone.types.provisioning_configuration_list.deserialize_json(
+            capo_datazone.types.provisioning_configuration_list._deserialize_json(
                 data["provisioningConfigurations"]
             )
         )

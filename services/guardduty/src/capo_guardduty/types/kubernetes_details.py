@@ -21,13 +21,13 @@ class KubernetesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesDetails:
+def _deserialize_json(data: dict) -> KubernetesDetails:
     out: KubernetesDetails = {}  # type: ignore[typeddict-item]
     if data.get("kubernetesUserDetails") is not None:
         import capo_guardduty.types.kubernetes_user_details
 
         out["kubernetes_user_details"] = (
-            capo_guardduty.types.kubernetes_user_details.deserialize_json(
+            capo_guardduty.types.kubernetes_user_details._deserialize_json(
                 data["kubernetesUserDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> KubernetesDetails:
         import capo_guardduty.types.kubernetes_workload_details
 
         out["kubernetes_workload_details"] = (
-            capo_guardduty.types.kubernetes_workload_details.deserialize_json(
+            capo_guardduty.types.kubernetes_workload_details._deserialize_json(
                 data["kubernetesWorkloadDetails"]
             )
         )

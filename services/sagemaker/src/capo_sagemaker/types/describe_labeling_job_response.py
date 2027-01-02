@@ -86,13 +86,13 @@ class DescribeLabelingJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
     out: DescribeLabelingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobStatus") is not None:
         import capo_sagemaker.types.labeling_job_status
 
         out["labeling_job_status"] = (
-            capo_sagemaker.types.labeling_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_status._deserialize_aws_json_1_1(
                 data["LabelingJobStatus"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
         import capo_sagemaker.types.label_counters
 
         out["label_counters"] = (
-            capo_sagemaker.types.label_counters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.label_counters._deserialize_aws_json_1_1(
                 data["LabelCounters"]
             )
         )
@@ -109,14 +109,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
         import capo_sagemaker.types.labeling_job_input_config
 
         out["input_config"] = (
-            capo_sagemaker.types.labeling_job_input_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_input_config._deserialize_aws_json_1_1(
                 data["InputConfig"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
         import capo_sagemaker.types.labeling_job_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.labeling_job_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
         import capo_sagemaker.types.labeling_job_stopping_conditions
 
         out["stopping_conditions"] = (
-            capo_sagemaker.types.labeling_job_stopping_conditions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_stopping_conditions._deserialize_aws_json_1_1(
                 data["StoppingConditions"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
         import capo_sagemaker.types.labeling_job_algorithms_config
 
         out["labeling_job_algorithms_config"] = (
-            capo_sagemaker.types.labeling_job_algorithms_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_algorithms_config._deserialize_aws_json_1_1(
                 data["LabelingJobAlgorithmsConfig"]
             )
         )
@@ -168,21 +168,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobResponse:
         import capo_sagemaker.types.human_task_config
 
         out["human_task_config"] = (
-            capo_sagemaker.types.human_task_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_task_config._deserialize_aws_json_1_1(
                 data["HumanTaskConfig"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("LabelingJobOutput") is not None:
         import capo_sagemaker.types.labeling_job_output
 
         out["labeling_job_output"] = (
-            capo_sagemaker.types.labeling_job_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_output._deserialize_aws_json_1_1(
                 data["LabelingJobOutput"]
             )
         )

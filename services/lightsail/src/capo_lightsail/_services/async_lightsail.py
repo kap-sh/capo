@@ -536,7 +536,7 @@ class AsyncLightsailClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -611,7 +611,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateStaticIp")
         )
         input_: capo_lightsail.types.allocate_static_ip_request.AllocateStaticIpRequest = {
@@ -664,7 +664,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachCertificateToDistribution")
         )
         input_: capo_lightsail.types.attach_certificate_to_distribution_request.AttachCertificateToDistributionRequest = {
@@ -724,7 +724,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachDisk")
         )
         input_: capo_lightsail.types.attach_disk_request.AttachDiskRequest = {
@@ -783,7 +783,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachInstancesToLoadBalancer")
         )
         input_: capo_lightsail.types.attach_instances_to_load_balancer_request.AttachInstancesToLoadBalancerRequest = {
@@ -839,7 +839,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachLoadBalancerTlsCertificate")
         )
         input_: capo_lightsail.types.attach_load_balancer_tls_certificate_request.AttachLoadBalancerTlsCertificateRequest = {
@@ -895,7 +895,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachStaticIp")
         )
         input_: capo_lightsail.types.attach_static_ip_request.AttachStaticIpRequest = {
@@ -948,7 +948,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckSubdomainAvailability")
         )
         input_: capo_lightsail.types.check_subdomain_availability_request.CheckSubdomainAvailabilityRequest = {
@@ -1005,7 +1005,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CloseInstancePublicPorts")
         )
         input_: capo_lightsail.types.close_instance_public_ports_request.CloseInstancePublicPortsRequest = {
@@ -1073,7 +1073,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopySnapshot")
         )
         input_: capo_lightsail.types.copy_snapshot_request.CopySnapshotRequest = {
@@ -1142,7 +1142,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBucket")
         )
         input_: capo_lightsail.types.create_bucket_request.CreateBucketRequest = {
@@ -1204,12 +1204,12 @@ class AsyncLightsailClient:
             import capo_lightsail.types.create_bucket_access_key_result
 
             return (
-                capo_lightsail.types.create_bucket_access_key_result.redact_sensitive(
+                capo_lightsail.types.create_bucket_access_key_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBucketAccessKey", redact_output=_redact_output),
         )
@@ -1269,7 +1269,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCertificate")
         )
         input_: capo_lightsail.types.create_certificate_request.CreateCertificateRequest = {
@@ -1327,7 +1327,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudFormationStack")
         )
         input_: capo_lightsail.types.create_cloud_formation_stack_request.CreateCloudFormationStackRequest = {
@@ -1383,7 +1383,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactMethod")
         )
         input_: capo_lightsail.types.create_contact_method_request.CreateContactMethodRequest = {
@@ -1455,7 +1455,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContainerService")
         )
         input_: capo_lightsail.types.create_container_service_request.CreateContainerServiceRequest = {
@@ -1522,7 +1522,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContainerServiceDeployment")
         )
         input_: capo_lightsail.types.create_container_service_deployment_request.CreateContainerServiceDeploymentRequest = {
@@ -1576,11 +1576,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.create_container_service_registry_login_result
 
-            return capo_lightsail.types.create_container_service_registry_login_result.redact_sensitive(
+            return capo_lightsail.types.create_container_service_registry_login_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateContainerServiceRegistryLogin", redact_output=_redact_output
@@ -1644,7 +1644,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDisk")
         )
         input_: capo_lightsail.types.create_disk_request.CreateDiskRequest = {
@@ -1725,7 +1725,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDiskFromSnapshot")
         )
         input_: capo_lightsail.types.create_disk_from_snapshot_request.CreateDiskFromSnapshotRequest = {
@@ -1802,7 +1802,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDiskSnapshot")
         )
         input_: capo_lightsail.types.create_disk_snapshot_request.CreateDiskSnapshotRequest = {
@@ -1903,7 +1903,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDistribution")
         )
         input_: capo_lightsail.types.create_distribution_request.CreateDistributionRequest = {
@@ -1987,7 +1987,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_lightsail.types.create_domain_request.CreateDomainRequest = {
@@ -2044,7 +2044,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainEntry")
         )
         input_: capo_lightsail.types.create_domain_entry_request.CreateDomainEntryRequest = {
@@ -2101,11 +2101,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.create_gui_session_access_details_result
 
-            return capo_lightsail.types.create_gui_session_access_details_result.redact_sensitive(
+            return capo_lightsail.types.create_gui_session_access_details_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGUISessionAccessDetails", redact_output=_redact_output
@@ -2187,7 +2187,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstances")
         )
         input_: capo_lightsail.types.create_instances_request.CreateInstancesRequest = {
@@ -2291,7 +2291,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstancesFromSnapshot")
         )
         input_: capo_lightsail.types.create_instances_from_snapshot_request.CreateInstancesFromSnapshotRequest = {
@@ -2372,7 +2372,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstanceSnapshot")
         )
         input_: capo_lightsail.types.create_instance_snapshot_request.CreateInstanceSnapshotRequest = {
@@ -2435,9 +2435,9 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.create_key_pair_result
 
-            return capo_lightsail.types.create_key_pair_result.redact_sensitive(output)
+            return capo_lightsail.types.create_key_pair_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateKeyPair", redact_output=_redact_output),
         )
@@ -2517,7 +2517,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoadBalancer")
         )
         input_: capo_lightsail.types.create_load_balancer_request.CreateLoadBalancerRequest = {
@@ -2595,7 +2595,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoadBalancerTlsCertificate")
         )
         input_: capo_lightsail.types.create_load_balancer_tls_certificate_request.CreateLoadBalancerTlsCertificateRequest = {
@@ -2683,11 +2683,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.create_relational_database_request
 
-            return capo_lightsail.types.create_relational_database_request.redact_sensitive(
+            return capo_lightsail.types.create_relational_database_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRelationalDatabase", redact_input=_redact_input),
         )
@@ -2781,7 +2781,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRelationalDatabaseFromSnapshot")
         )
         input_: capo_lightsail.types.create_relational_database_from_snapshot_request.CreateRelationalDatabaseFromSnapshotRequest = {
@@ -2856,7 +2856,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRelationalDatabaseSnapshot")
         )
         input_: capo_lightsail.types.create_relational_database_snapshot_request.CreateRelationalDatabaseSnapshotRequest = {
@@ -2912,7 +2912,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubdomain")
         )
         input_: capo_lightsail.types.create_subdomain_request.CreateSubdomainRequest = {
@@ -2966,7 +2966,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlarm")
         )
         input_: capo_lightsail.types.delete_alarm_request.DeleteAlarmRequest = {
@@ -3020,7 +3020,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutoSnapshot")
         )
         input_: capo_lightsail.types.delete_auto_snapshot_request.DeleteAutoSnapshotRequest = {
@@ -3074,7 +3074,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucket")
         )
         input_: capo_lightsail.types.delete_bucket_request.DeleteBucketRequest = {
@@ -3129,7 +3129,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketAccessKey")
         )
         input_: capo_lightsail.types.delete_bucket_access_key_request.DeleteBucketAccessKeyRequest = {
@@ -3181,7 +3181,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificate")
         )
         input_: capo_lightsail.types.delete_certificate_request.DeleteCertificateRequest = {
@@ -3233,7 +3233,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactMethod")
         )
         input_: capo_lightsail.types.delete_contact_method_request.DeleteContactMethodRequest = {
@@ -3288,7 +3288,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContainerImage")
         )
         input_: capo_lightsail.types.delete_container_image_request.DeleteContainerImageRequest = {
@@ -3340,7 +3340,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContainerService")
         )
         input_: capo_lightsail.types.delete_container_service_request.DeleteContainerServiceRequest = {
@@ -3395,7 +3395,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDisk")
         )
         input_: capo_lightsail.types.delete_disk_request.DeleteDiskRequest = {
@@ -3450,7 +3450,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDiskSnapshot")
         )
         input_: capo_lightsail.types.delete_disk_snapshot_request.DeleteDiskSnapshotRequest = {
@@ -3503,7 +3503,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDistribution")
         )
         input_: capo_lightsail.types.delete_distribution_request.DeleteDistributionRequest = {}
@@ -3556,7 +3556,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_lightsail.types.delete_domain_request.DeleteDomainRequest = {
@@ -3611,7 +3611,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainEntry")
         )
         input_: capo_lightsail.types.delete_domain_entry_request.DeleteDomainEntryRequest = {
@@ -3667,7 +3667,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstance")
         )
         input_: capo_lightsail.types.delete_instance_request.DeleteInstanceRequest = {
@@ -3722,7 +3722,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceSnapshot")
         )
         input_: capo_lightsail.types.delete_instance_snapshot_request.DeleteInstanceSnapshotRequest = {
@@ -3777,7 +3777,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKeyPair")
         )
         input_: capo_lightsail.types.delete_key_pair_request.DeleteKeyPairRequest = {
@@ -3832,7 +3832,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKnownHostKeys")
         )
         input_: capo_lightsail.types.delete_known_host_keys_request.DeleteKnownHostKeysRequest = {
@@ -3885,7 +3885,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoadBalancer")
         )
         input_: capo_lightsail.types.delete_load_balancer_request.DeleteLoadBalancerRequest = {
@@ -3942,7 +3942,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoadBalancerTlsCertificate")
         )
         input_: capo_lightsail.types.delete_load_balancer_tls_certificate_request.DeleteLoadBalancerTlsCertificateRequest = {
@@ -4004,7 +4004,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRelationalDatabase")
         )
         input_: capo_lightsail.types.delete_relational_database_request.DeleteRelationalDatabaseRequest = {
@@ -4063,7 +4063,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRelationalDatabaseSnapshot")
         )
         input_: capo_lightsail.types.delete_relational_database_snapshot_request.DeleteRelationalDatabaseSnapshotRequest = {
@@ -4114,7 +4114,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubdomain")
         )
         input_: capo_lightsail.types.delete_subdomain_request.DeleteSubdomainRequest = {
@@ -4165,7 +4165,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachCertificateFromDistribution")
         )
         input_: capo_lightsail.types.detach_certificate_from_distribution_request.DetachCertificateFromDistributionRequest = {
@@ -4218,7 +4218,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachDisk")
         )
         input_: capo_lightsail.types.detach_disk_request.DetachDiskRequest = {
@@ -4273,7 +4273,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachInstancesFromLoadBalancer")
         )
         input_: capo_lightsail.types.detach_instances_from_load_balancer_request.DetachInstancesFromLoadBalancerRequest = {
@@ -4327,7 +4327,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachStaticIp")
         )
         input_: capo_lightsail.types.detach_static_ip_request.DetachStaticIpRequest = {
@@ -4381,7 +4381,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAddOn")
         )
         input_: capo_lightsail.types.disable_add_on_request.DisableAddOnRequest = {
@@ -4435,12 +4435,12 @@ class AsyncLightsailClient:
             import capo_lightsail.types.download_default_key_pair_result
 
             return (
-                capo_lightsail.types.download_default_key_pair_result.redact_sensitive(
+                capo_lightsail.types.download_default_key_pair_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DownloadDefaultKeyPair", redact_output=_redact_output),
         )
@@ -4493,7 +4493,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAddOn")
         )
         input_: capo_lightsail.types.enable_add_on_request.EnableAddOnRequest = {
@@ -4547,7 +4547,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportSnapshot")
         )
         input_: capo_lightsail.types.export_snapshot_request.ExportSnapshotRequest = {
@@ -4600,7 +4600,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetActiveNames")
         )
         input_: capo_lightsail.types.get_active_names_request.GetActiveNamesRequest = {}
@@ -4658,7 +4658,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAlarms")
         )
         input_: capo_lightsail.types.get_alarms_request.GetAlarmsRequest = {}
@@ -4714,7 +4714,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutoSnapshots")
         )
         input_: capo_lightsail.types.get_auto_snapshots_request.GetAutoSnapshotsRequest = {
@@ -4771,7 +4771,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlueprints")
         )
         input_: capo_lightsail.types.get_blueprints_request.GetBlueprintsRequest = {}
@@ -4831,11 +4831,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.get_bucket_access_keys_result
 
-            return capo_lightsail.types.get_bucket_access_keys_result.redact_sensitive(
+            return capo_lightsail.types.get_bucket_access_keys_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBucketAccessKeys", redact_output=_redact_output),
         )
@@ -4886,7 +4886,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketBundles")
         )
         input_: capo_lightsail.types.get_bucket_bundles_request.GetBucketBundlesRequest = {}
@@ -4949,7 +4949,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketMetricData")
         )
         input_: capo_lightsail.types.get_bucket_metric_data_request.GetBucketMetricDataRequest = {
@@ -5014,7 +5014,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBuckets")
         )
         input_: capo_lightsail.types.get_buckets_request.GetBucketsRequest = {}
@@ -5077,7 +5077,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBundles")
         )
         input_: capo_lightsail.types.get_bundles_request.GetBundlesRequest = {}
@@ -5144,7 +5144,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificates")
         )
         input_: capo_lightsail.types.get_certificates_request.GetCertificatesRequest = {}
@@ -5203,7 +5203,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudFormationStackRecords")
         )
         input_: capo_lightsail.types.get_cloud_formation_stack_records_request.GetCloudFormationStackRecordsRequest = {}
@@ -5257,7 +5257,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContactMethods")
         )
         input_: capo_lightsail.types.get_contact_methods_request.GetContactMethodsRequest = {}
@@ -5300,7 +5300,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerAPIMetadata")
         )
         input_: capo_lightsail.types.get_container_api_metadata_request.GetContainerAPIMetadataRequest = {}
@@ -5349,7 +5349,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerImages")
         )
         input_: capo_lightsail.types.get_container_images_request.GetContainerImagesRequest = {
@@ -5410,7 +5410,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerLog")
         )
         input_: capo_lightsail.types.get_container_log_request.GetContainerLogRequest = {
@@ -5470,7 +5470,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerServiceDeployments")
         )
         input_: capo_lightsail.types.get_container_service_deployments_request.GetContainerServiceDeploymentsRequest = {
@@ -5531,7 +5531,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerServiceMetricData")
         )
         input_: capo_lightsail.types.get_container_service_metric_data_request.GetContainerServiceMetricDataRequest = {
@@ -5581,7 +5581,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerServicePowers")
         )
         input_: capo_lightsail.types.get_container_service_powers_request.GetContainerServicePowersRequest = {}
@@ -5632,7 +5632,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerServices")
         )
         input_: capo_lightsail.types.get_container_services_request.GetContainerServicesRequest = {}
@@ -5687,7 +5687,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCostEstimate")
         )
         input_: capo_lightsail.types.get_cost_estimate_request.GetCostEstimateRequest = {
@@ -5742,7 +5742,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDisk")
         )
         input_: capo_lightsail.types.get_disk_request.GetDiskRequest = {
@@ -5795,7 +5795,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDisks")
         )
         input_: capo_lightsail.types.get_disks_request.GetDisksRequest = {}
@@ -5848,7 +5848,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDiskSnapshot")
         )
         input_: capo_lightsail.types.get_disk_snapshot_request.GetDiskSnapshotRequest = {
@@ -5901,7 +5901,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDiskSnapshots")
         )
         input_: capo_lightsail.types.get_disk_snapshots_request.GetDiskSnapshotsRequest = {}
@@ -5946,7 +5946,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributionBundles")
         )
         input_: capo_lightsail.types.get_distribution_bundles_request.GetDistributionBundlesRequest = {}
@@ -5997,7 +5997,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributionLatestCacheReset")
         )
         input_: capo_lightsail.types.get_distribution_latest_cache_reset_request.GetDistributionLatestCacheResetRequest = {}
@@ -6060,7 +6060,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributionMetricData")
         )
         input_: capo_lightsail.types.get_distribution_metric_data_request.GetDistributionMetricDataRequest = {
@@ -6121,7 +6121,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributions")
         )
         input_: capo_lightsail.types.get_distributions_request.GetDistributionsRequest = {}
@@ -6176,7 +6176,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_lightsail.types.get_domain_request.GetDomainRequest = {
@@ -6229,7 +6229,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomains")
         )
         input_: capo_lightsail.types.get_domains_request.GetDomainsRequest = {}
@@ -6282,7 +6282,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExportSnapshotRecords")
         )
         input_: capo_lightsail.types.get_export_snapshot_records_request.GetExportSnapshotRecordsRequest = {}
@@ -6337,7 +6337,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstance")
         )
         input_: capo_lightsail.types.get_instance_request.GetInstanceRequest = {
@@ -6401,11 +6401,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.get_instance_access_details_result
 
-            return capo_lightsail.types.get_instance_access_details_result.redact_sensitive(
+            return capo_lightsail.types.get_instance_access_details_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInstanceAccessDetails", redact_output=_redact_output),
         )
@@ -6473,7 +6473,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceMetricData")
         )
         input_: capo_lightsail.types.get_instance_metric_data_request.GetInstanceMetricDataRequest = {
@@ -6532,7 +6532,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstancePortStates")
         )
         input_: capo_lightsail.types.get_instance_port_states_request.GetInstancePortStatesRequest = {
@@ -6587,7 +6587,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstances")
         )
         input_: capo_lightsail.types.get_instances_request.GetInstancesRequest = {}
@@ -6642,7 +6642,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceSnapshot")
         )
         input_: capo_lightsail.types.get_instance_snapshot_request.GetInstanceSnapshotRequest = {
@@ -6697,7 +6697,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceSnapshots")
         )
         input_: capo_lightsail.types.get_instance_snapshots_request.GetInstanceSnapshotsRequest = {}
@@ -6750,7 +6750,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceState")
         )
         input_: capo_lightsail.types.get_instance_state_request.GetInstanceStateRequest = {
@@ -6803,7 +6803,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyPair")
         )
         input_: capo_lightsail.types.get_key_pair_request.GetKeyPairRequest = {
@@ -6860,7 +6860,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyPairs")
         )
         input_: capo_lightsail.types.get_key_pairs_request.GetKeyPairsRequest = {}
@@ -6915,7 +6915,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoadBalancer")
         )
         input_: capo_lightsail.types.get_load_balancer_request.GetLoadBalancerRequest = {
@@ -6980,7 +6980,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoadBalancerMetricData")
         )
         input_: capo_lightsail.types.get_load_balancer_metric_data_request.GetLoadBalancerMetricDataRequest = {
@@ -7039,7 +7039,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoadBalancers")
         )
         input_: capo_lightsail.types.get_load_balancers_request.GetLoadBalancersRequest = {}
@@ -7092,7 +7092,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoadBalancerTlsCertificates")
         )
         input_: capo_lightsail.types.get_load_balancer_tls_certificates_request.GetLoadBalancerTlsCertificatesRequest = {
@@ -7143,7 +7143,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoadBalancerTlsPolicies")
         )
         input_: capo_lightsail.types.get_load_balancer_tls_policies_request.GetLoadBalancerTlsPoliciesRequest = {}
@@ -7196,7 +7196,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperation")
         )
         input_: capo_lightsail.types.get_operation_request.GetOperationRequest = {
@@ -7249,7 +7249,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperations")
         )
         input_: capo_lightsail.types.get_operations_request.GetOperationsRequest = {}
@@ -7304,7 +7304,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperationsForResource")
         )
         input_: capo_lightsail.types.get_operations_for_resource_request.GetOperationsForResourceRequest = {
@@ -7350,7 +7350,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_lightsail.types.get_profile_request.GetProfileRequest = {}
@@ -7407,7 +7407,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegions")
         )
         input_: capo_lightsail.types.get_regions_request.GetRegionsRequest = {}
@@ -7469,11 +7469,13 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.get_relational_database_result
 
-            return capo_lightsail.types.get_relational_database_result.redact_sensitive(
-                output
+            return (
+                capo_lightsail.types.get_relational_database_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRelationalDatabase", redact_output=_redact_output),
         )
@@ -7527,7 +7529,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseBlueprints")
         )
         input_: capo_lightsail.types.get_relational_database_blueprints_request.GetRelationalDatabaseBlueprintsRequest = {}
@@ -7582,7 +7584,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseBundles")
         )
         input_: capo_lightsail.types.get_relational_database_bundles_request.GetRelationalDatabaseBundlesRequest = {}
@@ -7641,7 +7643,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseEvents")
         )
         input_: capo_lightsail.types.get_relational_database_events_request.GetRelationalDatabaseEventsRequest = {
@@ -7708,7 +7710,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseLogEvents")
         )
         input_: capo_lightsail.types.get_relational_database_log_events_request.GetRelationalDatabaseLogEventsRequest = {
@@ -7770,7 +7772,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseLogStreams")
         )
         input_: capo_lightsail.types.get_relational_database_log_streams_request.GetRelationalDatabaseLogStreamsRequest = {
@@ -7832,11 +7834,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.get_relational_database_master_user_password_result
 
-            return capo_lightsail.types.get_relational_database_master_user_password_result.redact_sensitive(
+            return capo_lightsail.types.get_relational_database_master_user_password_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRelationalDatabaseMasterUserPassword", redact_output=_redact_output
@@ -7906,7 +7908,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseMetricData")
         )
         input_: capo_lightsail.types.get_relational_database_metric_data_request.GetRelationalDatabaseMetricDataRequest = {
@@ -7967,7 +7969,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseParameters")
         )
         input_: capo_lightsail.types.get_relational_database_parameters_request.GetRelationalDatabaseParametersRequest = {
@@ -8028,12 +8030,12 @@ class AsyncLightsailClient:
             import capo_lightsail.types.get_relational_databases_result
 
             return (
-                capo_lightsail.types.get_relational_databases_result.redact_sensitive(
+                capo_lightsail.types.get_relational_databases_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRelationalDatabases", redact_output=_redact_output),
         )
@@ -8087,7 +8089,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseSnapshot")
         )
         input_: capo_lightsail.types.get_relational_database_snapshot_request.GetRelationalDatabaseSnapshotRequest = {
@@ -8140,7 +8142,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRelationalDatabaseSnapshots")
         )
         input_: capo_lightsail.types.get_relational_database_snapshots_request.GetRelationalDatabaseSnapshotsRequest = {}
@@ -8195,7 +8197,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSetupHistory")
         )
         input_: capo_lightsail.types.get_setup_history_request.GetSetupHistoryRequest = {
@@ -8250,7 +8252,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStaticIp")
         )
         input_: capo_lightsail.types.get_static_ip_request.GetStaticIpRequest = {
@@ -8303,7 +8305,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStaticIps")
         )
         input_: capo_lightsail.types.get_static_ips_request.GetStaticIpsRequest = {}
@@ -8355,7 +8357,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubdomains")
         )
         input_: capo_lightsail.types.get_subdomains_request.GetSubdomainsRequest = {}
@@ -8412,7 +8414,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportKeyPair")
         )
         input_: capo_lightsail.types.import_key_pair_request.ImportKeyPairRequest = {
@@ -8460,7 +8462,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IsVpcPeered")
         )
         input_: capo_lightsail.types.is_vpc_peered_request.IsVpcPeeredRequest = {}
@@ -8513,7 +8515,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("OpenInstancePublicPorts")
         )
         input_: capo_lightsail.types.open_instance_public_ports_request.OpenInstancePublicPortsRequest = {
@@ -8561,7 +8563,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PeerVpc")
         )
         input_: capo_lightsail.types.peer_vpc_request.PeerVpcRequest = {}
@@ -8639,7 +8641,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAlarm")
         )
         input_: capo_lightsail.types.put_alarm_request.PutAlarmRequest = {
@@ -8711,7 +8713,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInstancePublicPorts")
         )
         input_: capo_lightsail.types.put_instance_public_ports_request.PutInstancePublicPortsRequest = {
@@ -8765,7 +8767,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootInstance")
         )
         input_: capo_lightsail.types.reboot_instance_request.RebootInstanceRequest = {
@@ -8818,7 +8820,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootRelationalDatabase")
         )
         input_: capo_lightsail.types.reboot_relational_database_request.RebootRelationalDatabaseRequest = {
@@ -8873,7 +8875,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterContainerImage")
         )
         input_: capo_lightsail.types.register_container_image_request.RegisterContainerImageRequest = {
@@ -8928,7 +8930,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleaseStaticIp")
         )
         input_: capo_lightsail.types.release_static_ip_request.ReleaseStaticIpRequest = {
@@ -8981,7 +8983,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetDistributionCache")
         )
         input_: capo_lightsail.types.reset_distribution_cache_request.ResetDistributionCacheRequest = {}
@@ -9033,7 +9035,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendContactMethodVerification")
         )
         input_: capo_lightsail.types.send_contact_method_verification_request.SendContactMethodVerificationRequest = {
@@ -9092,7 +9094,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIpAddressType")
         )
         input_: capo_lightsail.types.set_ip_address_type_request.SetIpAddressTypeRequest = {
@@ -9151,7 +9153,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetResourceAccessForBucket")
         )
         input_: capo_lightsail.types.set_resource_access_for_bucket_request.SetResourceAccessForBucketRequest = {
@@ -9215,11 +9217,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.setup_instance_https_request
 
-            return capo_lightsail.types.setup_instance_https_request.redact_sensitive(
+            return capo_lightsail.types.setup_instance_https_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetupInstanceHttps", redact_input=_redact_input),
         )
@@ -9274,7 +9276,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartGUISession")
         )
         input_: capo_lightsail.types.start_gui_session_request.StartGUISessionRequest = {
@@ -9331,7 +9333,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInstance")
         )
         input_: capo_lightsail.types.start_instance_request.StartInstanceRequest = {
@@ -9386,7 +9388,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRelationalDatabase")
         )
         input_: capo_lightsail.types.start_relational_database_request.StartRelationalDatabaseRequest = {
@@ -9437,7 +9439,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopGUISession")
         )
         input_: capo_lightsail.types.stop_gui_session_request.StopGUISessionRequest = {
@@ -9492,7 +9494,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopInstance")
         )
         input_: capo_lightsail.types.stop_instance_request.StopInstanceRequest = {
@@ -9551,7 +9553,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRelationalDatabase")
         )
         input_: capo_lightsail.types.stop_relational_database_request.StopRelationalDatabaseRequest = {
@@ -9612,7 +9614,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lightsail.types.tag_resource_request.TagResourceRequest = {
@@ -9669,7 +9671,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestAlarm")
         )
         input_: capo_lightsail.types.test_alarm_request.TestAlarmRequest = {
@@ -9717,7 +9719,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnpeerVpc")
         )
         input_: capo_lightsail.types.unpeer_vpc_request.UnpeerVpcRequest = {}
@@ -9772,7 +9774,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lightsail.types.untag_resource_request.UntagResourceRequest = {
@@ -9844,7 +9846,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBucket")
         )
         input_: capo_lightsail.types.update_bucket_request.UpdateBucketRequest = {
@@ -9907,7 +9909,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBucketBundle")
         )
         input_: capo_lightsail.types.update_bucket_bundle_request.UpdateBucketBundleRequest = {
@@ -9977,7 +9979,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContainerService")
         )
         input_: capo_lightsail.types.update_container_service_request.UpdateContainerServiceRequest = {
@@ -10080,7 +10082,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDistribution")
         )
         input_: capo_lightsail.types.update_distribution_request.UpdateDistributionRequest = {
@@ -10163,7 +10165,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDistributionBundle")
         )
         input_: capo_lightsail.types.update_distribution_bundle_request.UpdateDistributionBundleRequest = {}
@@ -10220,7 +10222,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainEntry")
         )
         input_: capo_lightsail.types.update_domain_entry_request.UpdateDomainEntryRequest = {
@@ -10288,7 +10290,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInstanceMetadataOptions")
         )
         input_: capo_lightsail.types.update_instance_metadata_options_request.UpdateInstanceMetadataOptionsRequest = {
@@ -10353,7 +10355,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLoadBalancerAttribute")
         )
         input_: capo_lightsail.types.update_load_balancer_attribute_request.UpdateLoadBalancerAttributeRequest = {
@@ -10447,11 +10449,11 @@ class AsyncLightsailClient:
         ) -> dict[str, Any]:
             import capo_lightsail.types.update_relational_database_request
 
-            return capo_lightsail.types.update_relational_database_request.redact_sensitive(
+            return capo_lightsail.types.update_relational_database_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRelationalDatabase", redact_input=_redact_input),
         )
@@ -10529,7 +10531,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRelationalDatabaseParameters")
         )
         input_: capo_lightsail.types.update_relational_database_parameters_request.UpdateRelationalDatabaseParametersRequest = {
@@ -10585,7 +10587,7 @@ class AsyncLightsailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubdomainAssociation")
         )
         input_: capo_lightsail.types.update_subdomain_association_request.UpdateSubdomainAssociationRequest = {

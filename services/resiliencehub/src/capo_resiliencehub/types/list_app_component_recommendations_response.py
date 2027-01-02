@@ -17,13 +17,13 @@ class ListAppComponentRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppComponentRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListAppComponentRecommendationsResponse:
     out: ListAppComponentRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentRecommendations") is not None:
         import capo_resiliencehub.types.component_recommendation_list
 
         out["component_recommendations"] = (
-            capo_resiliencehub.types.component_recommendation_list.deserialize_json(
+            capo_resiliencehub.types.component_recommendation_list._deserialize_json(
                 data["componentRecommendations"]
             )
         )

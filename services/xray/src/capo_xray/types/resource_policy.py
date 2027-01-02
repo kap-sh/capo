@@ -25,7 +25,7 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourcePolicy:
+def _deserialize_json(data: dict) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:
         out["policy_name"] = data["PolicyName"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ResourcePolicy:
     if data.get("LastUpdatedTime") is not None:
         import capo_xray.types.timestamp
 
-        out["last_updated_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_xray.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     return out

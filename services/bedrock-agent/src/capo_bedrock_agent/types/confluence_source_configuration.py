@@ -23,24 +23,24 @@ class ConfluenceSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceSourceConfiguration) -> dict:
+def _serialize_json(value: ConfluenceSourceConfiguration) -> dict:
     out: dict = {}
     out["hostUrl"] = value["host_url"]
     import capo_bedrock_agent.types.confluence_host_type
 
-    out["hostType"] = capo_bedrock_agent.types.confluence_host_type.serialize_json(
+    out["hostType"] = capo_bedrock_agent.types.confluence_host_type._serialize_json(
         value["host_type"]
     )
     import capo_bedrock_agent.types.confluence_auth_type
 
-    out["authType"] = capo_bedrock_agent.types.confluence_auth_type.serialize_json(
+    out["authType"] = capo_bedrock_agent.types.confluence_auth_type._serialize_json(
         value["auth_type"]
     )
     out["credentialsSecretArn"] = value["credentials_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ConfluenceSourceConfiguration:
+def _deserialize_json(data: dict) -> ConfluenceSourceConfiguration:
     out: ConfluenceSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("hostUrl") is not None:
         out["host_url"] = data["hostUrl"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ConfluenceSourceConfiguration:
         import capo_bedrock_agent.types.confluence_host_type
 
         out["host_type"] = (
-            capo_bedrock_agent.types.confluence_host_type.deserialize_json(
+            capo_bedrock_agent.types.confluence_host_type._deserialize_json(
                 data["hostType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ConfluenceSourceConfiguration:
         import capo_bedrock_agent.types.confluence_auth_type
 
         out["auth_type"] = (
-            capo_bedrock_agent.types.confluence_auth_type.deserialize_json(
+            capo_bedrock_agent.types.confluence_auth_type._deserialize_json(
                 data["authType"]
             )
         )

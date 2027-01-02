@@ -14,7 +14,7 @@ class UpdateHubResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateHubResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateHubResponse:
     out: UpdateHubResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubArn") is not None:
         out["hub_arn"] = data["HubArn"]

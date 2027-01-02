@@ -22,7 +22,7 @@ class Hits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Hits:
+def _deserialize_json(data: dict) -> Hits:
     out: Hits = {}  # type: ignore[typeddict-item]
     if data.get("found") is not None:
         out["found"] = data["found"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Hits:
     if data.get("hit") is not None:
         import capo_cloudsearch_domain.types.hit_list
 
-        out["hit"] = capo_cloudsearch_domain.types.hit_list.deserialize_json(
+        out["hit"] = capo_cloudsearch_domain.types.hit_list._deserialize_json(
             data["hit"]
         )
     return out

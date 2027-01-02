@@ -20,7 +20,7 @@ class RouteTaxiAfterTravelStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTaxiAfterTravelStep:
+def _deserialize_json(data: dict) -> RouteTaxiAfterTravelStep:
     out: RouteTaxiAfterTravelStep = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:
         out["duration"] = data["Duration"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> RouteTaxiAfterTravelStep:
         import capo_geo_routes.types.route_taxi_after_travel_step_type
 
         out["type"] = (
-            capo_geo_routes.types.route_taxi_after_travel_step_type.deserialize_json(
+            capo_geo_routes.types.route_taxi_after_travel_step_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RouteTaxiAfterTravelStep:
     return out
 
 
-def redact_sensitive(value: RouteTaxiAfterTravelStep) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTaxiAfterTravelStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "duration" in value:
         out["duration"] = "*** Sensitive Data Redacted ***"

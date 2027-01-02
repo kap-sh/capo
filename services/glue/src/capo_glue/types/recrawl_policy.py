@@ -14,26 +14,26 @@ class RecrawlPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecrawlPolicy) -> dict:
+def _serialize_aws_json_1_1(value: RecrawlPolicy) -> dict:
     out: dict = {}
     if "recrawl_behavior" in value:
         import capo_glue.types.recrawl_behavior
 
         out["RecrawlBehavior"] = (
-            capo_glue.types.recrawl_behavior.serialize_aws_json_1_1(
+            capo_glue.types.recrawl_behavior._serialize_aws_json_1_1(
                 value["recrawl_behavior"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecrawlPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> RecrawlPolicy:
     out: RecrawlPolicy = {}  # type: ignore[typeddict-item]
     if data.get("RecrawlBehavior") is not None:
         import capo_glue.types.recrawl_behavior
 
         out["recrawl_behavior"] = (
-            capo_glue.types.recrawl_behavior.deserialize_aws_json_1_1(
+            capo_glue.types.recrawl_behavior._deserialize_aws_json_1_1(
                 data["RecrawlBehavior"]
             )
         )

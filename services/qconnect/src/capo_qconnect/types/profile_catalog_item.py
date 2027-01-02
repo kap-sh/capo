@@ -65,7 +65,7 @@ class ProfileCatalogItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileCatalogItem) -> dict:
+def _serialize_json(value: ProfileCatalogItem) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -95,14 +95,14 @@ def serialize_json(value: ProfileCatalogItem) -> dict:
         import capo_qconnect.types.profile_catalog_item_attributes
 
         out["attributes"] = (
-            capo_qconnect.types.profile_catalog_item_attributes.serialize_json(
+            capo_qconnect.types.profile_catalog_item_attributes._serialize_json(
                 value["attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProfileCatalogItem:
+def _deserialize_json(data: dict) -> ProfileCatalogItem:
     out: ProfileCatalogItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -132,14 +132,14 @@ def deserialize_json(data: dict) -> ProfileCatalogItem:
         import capo_qconnect.types.profile_catalog_item_attributes
 
         out["attributes"] = (
-            capo_qconnect.types.profile_catalog_item_attributes.deserialize_json(
+            capo_qconnect.types.profile_catalog_item_attributes._deserialize_json(
                 data["attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ProfileCatalogItem) -> dict[str, Any]:
+def _redact_sensitive(value: ProfileCatalogItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:
         out["id"] = "*** Sensitive Data Redacted ***"
@@ -169,7 +169,7 @@ def redact_sensitive(value: ProfileCatalogItem) -> dict[str, Any]:
         import capo_qconnect.types.profile_catalog_item_attributes
 
         out["attributes"] = (
-            capo_qconnect.types.profile_catalog_item_attributes.redact_sensitive(
+            capo_qconnect.types.profile_catalog_item_attributes._redact_sensitive(
                 value["attributes"]
             )
         )

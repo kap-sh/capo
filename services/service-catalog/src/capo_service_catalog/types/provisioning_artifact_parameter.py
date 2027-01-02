@@ -33,7 +33,7 @@ class ProvisioningArtifactParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactParameter:
     out: ProvisioningArtifactParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterKey") is not None:
         out["parameter_key"] = data["ParameterKey"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactParameter:
         import capo_service_catalog.types.parameter_constraints
 
         out["parameter_constraints"] = (
-            capo_service_catalog.types.parameter_constraints.deserialize_aws_json_1_1(
+            capo_service_catalog.types.parameter_constraints._deserialize_aws_json_1_1(
                 data["ParameterConstraints"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactParameter:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisioningArtifactParameter:
+def _deserialize_cbor(data: dict) -> ProvisioningArtifactParameter:
     out: ProvisioningArtifactParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterKey") is not None:
         out["parameter_key"] = data["ParameterKey"]
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactParameter:
         import capo_service_catalog.types.parameter_constraints
 
         out["parameter_constraints"] = (
-            capo_service_catalog.types.parameter_constraints.deserialize_cbor(
+            capo_service_catalog.types.parameter_constraints._deserialize_cbor(
                 data["ParameterConstraints"]
             )
         )

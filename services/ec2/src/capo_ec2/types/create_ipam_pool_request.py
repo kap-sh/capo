@@ -70,7 +70,7 @@ class CreateIpamPoolRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateIpamPoolRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -89,7 +89,7 @@ def serialize_ec2_query(
     if "address_family" in value:
         import capo_ec2.types.address_family
 
-        capo_ec2.types.address_family.serialize_ec2_query(
+        capo_ec2.types.address_family._serialize_ec2_query(
             value["address_family"], pairs, f"{key_prefix}AddressFamily"
         )
     if "auto_import" in value:
@@ -127,7 +127,7 @@ def serialize_ec2_query(
     if "allocation_resource_tags" in value:
         import capo_ec2.types.request_ipam_resource_tag_list
 
-        capo_ec2.types.request_ipam_resource_tag_list.serialize_ec2_query(
+        capo_ec2.types.request_ipam_resource_tag_list._serialize_ec2_query(
             value["allocation_resource_tags"],
             pairs,
             f"{key_prefix}AllocationResourceTag",
@@ -135,7 +135,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "client_token" in value:
@@ -143,18 +143,18 @@ def serialize_ec2_query(
     if "aws_service" in value:
         import capo_ec2.types.ipam_pool_aws_service
 
-        capo_ec2.types.ipam_pool_aws_service.serialize_ec2_query(
+        capo_ec2.types.ipam_pool_aws_service._serialize_ec2_query(
             value["aws_service"], pairs, f"{key_prefix}AwsService"
         )
     if "public_ip_source" in value:
         import capo_ec2.types.ipam_pool_public_ip_source
 
-        capo_ec2.types.ipam_pool_public_ip_source.serialize_ec2_query(
+        capo_ec2.types.ipam_pool_public_ip_source._serialize_ec2_query(
             value["public_ip_source"], pairs, f"{key_prefix}PublicIpSource"
         )
     if "source_resource" in value:
         import capo_ec2.types.ipam_pool_source_resource_request
 
-        capo_ec2.types.ipam_pool_source_resource_request.serialize_ec2_query(
+        capo_ec2.types.ipam_pool_source_resource_request._serialize_ec2_query(
             value["source_resource"], pairs, f"{key_prefix}SourceResource"
         )

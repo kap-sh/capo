@@ -106,11 +106,11 @@ class CustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.create_customer_account_request
 
-            return capo_partnercentral_selling.types.create_customer_account_request.redact_sensitive(
+            return capo_partnercentral_selling.types.create_customer_account_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCustomerAccount", redact_input=_redact_input),
         )
@@ -175,11 +175,11 @@ class CustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_customer_account_response
 
-            return capo_partnercentral_selling.types.get_customer_account_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_customer_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCustomerAccount", redact_output=_redact_output),
         )
@@ -246,11 +246,11 @@ class CustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.update_customer_account_request
 
-            return capo_partnercentral_selling.types.update_customer_account_request.redact_sensitive(
+            return capo_partnercentral_selling.types.update_customer_account_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCustomerAccount", redact_input=_redact_input),
         )
@@ -306,7 +306,7 @@ class CustomerAccount:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomerAccount")
         )
         input_: capo_partnercentral_selling.types.delete_customer_account_request.DeleteCustomerAccountRequest = {
@@ -372,11 +372,11 @@ class CustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.search_customer_accounts_response
 
-            return capo_partnercentral_selling.types.search_customer_accounts_response.redact_sensitive(
+            return capo_partnercentral_selling.types.search_customer_accounts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("SearchCustomerAccounts", redact_output=_redact_output),
         )
@@ -441,7 +441,7 @@ class CustomerAccount:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCustomerAccountStatistics")
         )
         input_: capo_partnercentral_selling.types.get_customer_account_statistics_request.GetCustomerAccountStatisticsRequest = {
@@ -522,11 +522,11 @@ class AsyncCustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.create_customer_account_request
 
-            return capo_partnercentral_selling.types.create_customer_account_request.redact_sensitive(
+            return capo_partnercentral_selling.types.create_customer_account_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCustomerAccount", redact_input=_redact_input),
         )
@@ -592,11 +592,11 @@ class AsyncCustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_customer_account_response
 
-            return capo_partnercentral_selling.types.get_customer_account_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_customer_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCustomerAccount", redact_output=_redact_output),
         )
@@ -664,11 +664,11 @@ class AsyncCustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.update_customer_account_request
 
-            return capo_partnercentral_selling.types.update_customer_account_request.redact_sensitive(
+            return capo_partnercentral_selling.types.update_customer_account_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCustomerAccount", redact_input=_redact_input),
         )
@@ -725,7 +725,7 @@ class AsyncCustomerAccount:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomerAccount")
         )
         input_: capo_partnercentral_selling.types.delete_customer_account_request.DeleteCustomerAccountRequest = {
@@ -792,11 +792,11 @@ class AsyncCustomerAccount:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.search_customer_accounts_response
 
-            return capo_partnercentral_selling.types.search_customer_accounts_response.redact_sensitive(
+            return capo_partnercentral_selling.types.search_customer_accounts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("SearchCustomerAccounts", redact_output=_redact_output),
         )
@@ -862,7 +862,7 @@ class AsyncCustomerAccount:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCustomerAccountStatistics")
         )
         input_: capo_partnercentral_selling.types.get_customer_account_statistics_request.GetCustomerAccountStatisticsRequest = {

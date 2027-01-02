@@ -63,7 +63,7 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationSummary:
+def _deserialize_json(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
     if data.get("type") is not None:
         import capo_trustedadvisor.types.recommendation_type
 
-        out["type"] = capo_trustedadvisor.types.recommendation_type.deserialize_json(
+        out["type"] = capo_trustedadvisor.types.recommendation_type._deserialize_json(
             data["type"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_status
 
         out["status"] = (
-            capo_trustedadvisor.types.recommendation_status.deserialize_json(
+            capo_trustedadvisor.types.recommendation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_lifecycle_stage
 
         out["lifecycle_stage"] = (
-            capo_trustedadvisor.types.recommendation_lifecycle_stage.deserialize_json(
+            capo_trustedadvisor.types.recommendation_lifecycle_stage._deserialize_json(
                 data["lifecycleStage"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_pillar_list
 
         out["pillars"] = (
-            capo_trustedadvisor.types.recommendation_pillar_list.deserialize_json(
+            capo_trustedadvisor.types.recommendation_pillar_list._deserialize_json(
                 data["pillars"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_source
 
         out["source"] = (
-            capo_trustedadvisor.types.recommendation_source.deserialize_json(
+            capo_trustedadvisor.types.recommendation_source._deserialize_json(
                 data["source"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_aws_service_list
 
         out["aws_services"] = (
-            capo_trustedadvisor.types.recommendation_aws_service_list.deserialize_json(
+            capo_trustedadvisor.types.recommendation_aws_service_list._deserialize_json(
                 data["awsServices"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_resources_aggregates
 
         out["resources_aggregates"] = (
-            capo_trustedadvisor.types.recommendation_resources_aggregates.deserialize_json(
+            capo_trustedadvisor.types.recommendation_resources_aggregates._deserialize_json(
                 data["resourcesAggregates"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_trustedadvisor.types.recommendation_pillar_specific_aggregates
 
         out["pillar_specific_aggregates"] = (
-            capo_trustedadvisor.types.recommendation_pillar_specific_aggregates.deserialize_json(
+            capo_trustedadvisor.types.recommendation_pillar_specific_aggregates._deserialize_json(
                 data["pillarSpecificAggregates"]
             )
         )
@@ -180,7 +180,9 @@ def deserialize_json(data: dict) -> RecommendationSummary:
     if data.get("statusReason") is not None:
         import capo_trustedadvisor.types.status_reason
 
-        out["status_reason"] = capo_trustedadvisor.types.status_reason.deserialize_json(
-            data["statusReason"]
+        out["status_reason"] = (
+            capo_trustedadvisor.types.status_reason._deserialize_json(
+                data["statusReason"]
+            )
         )
     return out

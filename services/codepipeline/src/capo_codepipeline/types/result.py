@@ -11,18 +11,18 @@ Result: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Result) -> str:
+def _serialize_aws_json_1_1(value: Result) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Result:
+def _deserialize_aws_json_1_1(data: str) -> Result:
     return cast(Result, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Result) -> str:
+def _serialize_cbor(value: Result) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Result:
+def _deserialize_cbor(data: str) -> Result:
     return cast(Result, data)

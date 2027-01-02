@@ -33,7 +33,7 @@ class Plan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Plan:
+def _deserialize_json(data: dict) -> Plan:
     out: Plan = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -46,27 +46,29 @@ def deserialize_json(data: dict) -> Plan:
     if data.get("definition") is not None:
         import capo_appmonetization.types.plan_definition
 
-        out["definition"] = capo_appmonetization.types.plan_definition.deserialize_json(
-            data["definition"]
+        out["definition"] = (
+            capo_appmonetization.types.plan_definition._deserialize_json(
+                data["definition"]
+            )
         )
     else:
         raise DeserializationError("Plan.definition required")
     if data.get("stage") is not None:
         import capo_appmonetization.types.plan_stage
 
-        out["stage"] = capo_appmonetization.types.plan_stage.deserialize_json(
+        out["stage"] = capo_appmonetization.types.plan_stage._deserialize_json(
             data["stage"]
         )
     if data.get("createdAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["created_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["created_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["updated_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("arn") is not None:

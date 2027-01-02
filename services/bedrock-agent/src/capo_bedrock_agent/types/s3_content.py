@@ -14,11 +14,11 @@ class S3Content(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Content) -> dict:
+def _serialize_json(value: S3Content) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.s3_location
 
-    out["s3Location"] = capo_bedrock_agent.types.s3_location.serialize_json(
+    out["s3Location"] = capo_bedrock_agent.types.s3_location._serialize_json(
         value["s3_location"]
     )
     return out

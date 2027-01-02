@@ -23,30 +23,30 @@ class ScanResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanResult:
+def _deserialize_json(data: dict) -> ScanResult:
     out: ScanResult = {}  # type: ignore[typeddict-item]
     if data.get("MalwareScanner") is not None:
         import capo_backup.types.malware_scanner
 
-        out["malware_scanner"] = capo_backup.types.malware_scanner.deserialize_json(
+        out["malware_scanner"] = capo_backup.types.malware_scanner._deserialize_json(
             data["MalwareScanner"]
         )
     if data.get("ScanJobState") is not None:
         import capo_backup.types.scan_job_state
 
-        out["scan_job_state"] = capo_backup.types.scan_job_state.deserialize_json(
+        out["scan_job_state"] = capo_backup.types.scan_job_state._deserialize_json(
             data["ScanJobState"]
         )
     if data.get("LastScanTimestamp") is not None:
         import capo_backup.types.timestamp
 
-        out["last_scan_timestamp"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_scan_timestamp"] = capo_backup.types.timestamp._deserialize_json(
             data["LastScanTimestamp"]
         )
     if data.get("Findings") is not None:
         import capo_backup.types.scan_findings
 
-        out["findings"] = capo_backup.types.scan_findings.deserialize_json(
+        out["findings"] = capo_backup.types.scan_findings._deserialize_json(
             data["Findings"]
         )
     return out

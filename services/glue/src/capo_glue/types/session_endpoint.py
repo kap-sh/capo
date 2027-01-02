@@ -20,7 +20,7 @@ class SessionEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> SessionEndpoint:
     out: SessionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionEndpoint:
         import capo_glue.types.timestamp_value
 
         out["auth_token_expiration_time"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["AuthTokenExpirationTime"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionEndpoint:
     return out
 
 
-def redact_sensitive(value: SessionEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: SessionEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_token" in value:
         out["auth_token"] = "*** Sensitive Data Redacted ***"

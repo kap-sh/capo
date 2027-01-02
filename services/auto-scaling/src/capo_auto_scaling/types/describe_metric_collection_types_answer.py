@@ -23,14 +23,14 @@ class DescribeMetricCollectionTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeMetricCollectionTypesAnswer:
+def _deserialize_query(el: Element) -> DescribeMetricCollectionTypesAnswer:
     out: DescribeMetricCollectionTypesAnswer = {}  # type: ignore[typeddict-item]
     child_metrics = el.find("Metrics")
     if child_metrics is not None:
         import capo_auto_scaling.types.metric_collection_types
 
         out["metrics"] = (
-            capo_auto_scaling.types.metric_collection_types.deserialize_query(
+            capo_auto_scaling.types.metric_collection_types._deserialize_query(
                 child_metrics
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> DescribeMetricCollectionTypesAnswer:
         import capo_auto_scaling.types.metric_granularity_types
 
         out["granularities"] = (
-            capo_auto_scaling.types.metric_granularity_types.deserialize_query(
+            capo_auto_scaling.types.metric_granularity_types._deserialize_query(
                 child_granularities
             )
         )

@@ -22,7 +22,7 @@ class ReservationPurchaseRecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationSummary:
     out: ReservationPurchaseRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalEstimatedMonthlySavingsAmount") is not None:
         out["total_estimated_monthly_savings_amount"] = data[

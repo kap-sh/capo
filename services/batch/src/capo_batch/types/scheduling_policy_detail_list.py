@@ -11,12 +11,12 @@ SchedulingPolicyDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SchedulingPolicyDetailList:
+def _deserialize_json(data: list) -> SchedulingPolicyDetailList:
     import capo_batch.types.scheduling_policy_detail
 
     out: SchedulingPolicyDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.scheduling_policy_detail.deserialize_json(item))
+        out.append(capo_batch.types.scheduling_policy_detail._deserialize_json(item))
     return out

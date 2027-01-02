@@ -14,7 +14,7 @@ class RevokedSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RevokedSession:
+def _deserialize_json(data: dict) -> RevokedSession:
     out: RevokedSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:
         out["session_arn"] = data["sessionArn"]

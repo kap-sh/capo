@@ -40,7 +40,7 @@ class FargateProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FargateProfile:
+def _deserialize_json(data: dict) -> FargateProfile:
     out: FargateProfile = {}  # type: ignore[typeddict-item]
     if data.get("fargateProfileName") is not None:
         out["fargate_profile_name"] = data["fargateProfileName"]
@@ -51,33 +51,35 @@ def deserialize_json(data: dict) -> FargateProfile:
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("podExecutionRoleArn") is not None:
         out["pod_execution_role_arn"] = data["podExecutionRoleArn"]
     if data.get("subnets") is not None:
         import capo_eks.types.string_list
 
-        out["subnets"] = capo_eks.types.string_list.deserialize_json(data["subnets"])
+        out["subnets"] = capo_eks.types.string_list._deserialize_json(data["subnets"])
     if data.get("selectors") is not None:
         import capo_eks.types.fargate_profile_selectors
 
-        out["selectors"] = capo_eks.types.fargate_profile_selectors.deserialize_json(
+        out["selectors"] = capo_eks.types.fargate_profile_selectors._deserialize_json(
             data["selectors"]
         )
     if data.get("status") is not None:
         import capo_eks.types.fargate_profile_status
 
-        out["status"] = capo_eks.types.fargate_profile_status.deserialize_json(
+        out["status"] = capo_eks.types.fargate_profile_status._deserialize_json(
             data["status"]
         )
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("health") is not None:
         import capo_eks.types.fargate_profile_health
 
-        out["health"] = capo_eks.types.fargate_profile_health.deserialize_json(
+        out["health"] = capo_eks.types.fargate_profile_health._deserialize_json(
             data["health"]
         )
     return out

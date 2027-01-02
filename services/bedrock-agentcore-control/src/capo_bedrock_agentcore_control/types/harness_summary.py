@@ -33,7 +33,7 @@ class HarnessSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessSummary:
+def _deserialize_json(data: dict) -> HarnessSummary:
     out: HarnessSummary = {}  # type: ignore[typeddict-item]
     if data.get("harnessId") is not None:
         out["harness_id"] = data["harnessId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> HarnessSummary:
         import capo_bedrock_agentcore_control.types.harness_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.harness_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_status._deserialize_json(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> HarnessSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> HarnessSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -20,13 +20,13 @@ class GeneratedReport(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GeneratedReport:
+def _deserialize_aws_json_1_0(data: dict) -> GeneratedReport:
     out: GeneratedReport = {}  # type: ignore[typeddict-item]
     if data.get("reportGenerationTime") is not None:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["report_generation_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["reportGenerationTime"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> GeneratedReport:
         import capo_arc_region_switch.types.report_output
 
         out["report_output"] = (
-            capo_arc_region_switch.types.report_output.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.report_output._deserialize_aws_json_1_0(
                 data["reportOutput"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_aws_json_1_0(data: dict) -> GeneratedReport:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GeneratedReport:
+def _deserialize_cbor(data: dict) -> GeneratedReport:
     out: GeneratedReport = {}  # type: ignore[typeddict-item]
     if data.get("reportGenerationTime") is not None:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["report_generation_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["reportGenerationTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> GeneratedReport:
         import capo_arc_region_switch.types.report_output
 
         out["report_output"] = (
-            capo_arc_region_switch.types.report_output.deserialize_cbor(
+            capo_arc_region_switch.types.report_output._deserialize_cbor(
                 data["reportOutput"]
             )
         )

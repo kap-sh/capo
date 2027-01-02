@@ -11,7 +11,7 @@ LongTermPricingEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LongTermPricingEntryList:
+def _deserialize_aws_json_1_1(data: list) -> LongTermPricingEntryList:
     import capo_snowball.types.long_term_pricing_list_entry
 
     out: LongTermPricingEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LongTermPricingEntryList:
         if item is None:
             continue
         out.append(
-            capo_snowball.types.long_term_pricing_list_entry.deserialize_aws_json_1_1(
+            capo_snowball.types.long_term_pricing_list_entry._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> LongTermPricingEntryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LongTermPricingEntryList:
+def _deserialize_cbor(data: list) -> LongTermPricingEntryList:
     import capo_snowball.types.long_term_pricing_list_entry
 
     out: LongTermPricingEntryList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> LongTermPricingEntryList:
         if item is None:
             continue
         out.append(
-            capo_snowball.types.long_term_pricing_list_entry.deserialize_cbor(item)
+            capo_snowball.types.long_term_pricing_list_entry._deserialize_cbor(item)
         )
     return out

@@ -9,9 +9,9 @@ PipBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipBehavior) -> str:
+def _serialize_json(value: PipBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PipBehavior:
+def _deserialize_json(data: str) -> PipBehavior:
     return cast(PipBehavior, data)

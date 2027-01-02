@@ -13,9 +13,9 @@ Mpeg2IntraDcPrecision: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2IntraDcPrecision) -> str:
+def _serialize_json(value: Mpeg2IntraDcPrecision) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2IntraDcPrecision:
+def _deserialize_json(data: str) -> Mpeg2IntraDcPrecision:
     return cast(Mpeg2IntraDcPrecision, data)

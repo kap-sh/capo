@@ -7,7 +7,7 @@ Timestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Timestamp) -> str:
+def _serialize_json(value: Timestamp) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -16,5 +16,5 @@ def serialize_json(value: Timestamp) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def deserialize_json(data: str) -> Timestamp:
+def _deserialize_json(data: str) -> Timestamp:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

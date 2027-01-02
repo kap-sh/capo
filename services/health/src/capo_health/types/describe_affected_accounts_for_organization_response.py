@@ -27,7 +27,7 @@ class DescribeAffectedAccountsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeAffectedAccountsForOrganizationResponse:
     out: DescribeAffectedAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(
         import capo_health.types.affected_accounts_list
 
         out["affected_accounts"] = (
-            capo_health.types.affected_accounts_list.deserialize_aws_json_1_1(
+            capo_health.types.affected_accounts_list._deserialize_aws_json_1_1(
                 data["affectedAccounts"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(
         import capo_health.types.affected_account_entity_list
 
         out["affected_account_entities"] = (
-            capo_health.types.affected_account_entity_list.deserialize_aws_json_1_1(
+            capo_health.types.affected_account_entity_list._deserialize_aws_json_1_1(
                 data["affectedAccountEntities"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(
         import capo_health.types.event_scope_code
 
         out["event_scope_code"] = (
-            capo_health.types.event_scope_code.deserialize_aws_json_1_1(
+            capo_health.types.event_scope_code._deserialize_aws_json_1_1(
                 data["eventScopeCode"]
             )
         )
@@ -61,13 +61,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAffectedAccountsForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> DescribeAffectedAccountsForOrganizationResponse:
     out: DescribeAffectedAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("affectedAccounts") is not None:
         import capo_health.types.affected_accounts_list
 
         out["affected_accounts"] = (
-            capo_health.types.affected_accounts_list.deserialize_cbor(
+            capo_health.types.affected_accounts_list._deserialize_cbor(
                 data["affectedAccounts"]
             )
         )
@@ -75,14 +75,14 @@ def deserialize_cbor(data: dict) -> DescribeAffectedAccountsForOrganizationRespo
         import capo_health.types.affected_account_entity_list
 
         out["affected_account_entities"] = (
-            capo_health.types.affected_account_entity_list.deserialize_cbor(
+            capo_health.types.affected_account_entity_list._deserialize_cbor(
                 data["affectedAccountEntities"]
             )
         )
     if data.get("eventScopeCode") is not None:
         import capo_health.types.event_scope_code
 
-        out["event_scope_code"] = capo_health.types.event_scope_code.deserialize_cbor(
+        out["event_scope_code"] = capo_health.types.event_scope_code._deserialize_cbor(
             data["eventScopeCode"]
         )
     if data.get("nextToken") is not None:

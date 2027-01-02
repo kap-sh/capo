@@ -16,11 +16,11 @@ class Corridor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Corridor) -> dict:
+def _serialize_json(value: Corridor) -> dict:
     out: dict = {}
     import capo_geo_routes.types.line_string
 
-    out["LineString"] = capo_geo_routes.types.line_string.serialize_json(
+    out["LineString"] = capo_geo_routes.types.line_string._serialize_json(
         value["line_string"]
     )
     out["Radius"] = value["radius"]

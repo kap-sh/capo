@@ -11,7 +11,7 @@ listOfVariableImpactExplanations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> listOfVariableImpactExplanations:
+def _deserialize_aws_json_1_1(data: list) -> listOfVariableImpactExplanations:
     import capo_frauddetector.types.variable_impact_explanation
 
     out: listOfVariableImpactExplanations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> listOfVariableImpactExplanations:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.variable_impact_explanation.deserialize_aws_json_1_1(
+            capo_frauddetector.types.variable_impact_explanation._deserialize_aws_json_1_1(
                 item
             )
         )

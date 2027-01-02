@@ -11,7 +11,7 @@ ScheduledActionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ScheduledActionsList:
+def _deserialize_aws_json_1_1(data: list) -> ScheduledActionsList:
     import capo_redshift_serverless.types.scheduled_action_association
 
     out: ScheduledActionsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ScheduledActionsList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.scheduled_action_association.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.scheduled_action_association._deserialize_aws_json_1_1(
                 item
             )
         )

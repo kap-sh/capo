@@ -16,7 +16,7 @@ class PercentileAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PercentileAggregation) -> dict:
+def _serialize_json(value: PercentileAggregation) -> dict:
     out: dict = {}
     if "percentile_value" in value:
         out["PercentileValue"] = (
@@ -31,7 +31,7 @@ def serialize_json(value: PercentileAggregation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PercentileAggregation:
+def _deserialize_json(data: dict) -> PercentileAggregation:
     out: PercentileAggregation = {}  # type: ignore[typeddict-item]
     if data.get("PercentileValue") is not None:
         out["percentile_value"] = float(data["PercentileValue"])

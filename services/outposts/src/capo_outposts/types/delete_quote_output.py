@@ -8,6 +8,6 @@ class DeleteQuoteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteQuoteOutput:
+def _deserialize_json(data: dict) -> DeleteQuoteOutput:
     out: DeleteQuoteOutput = {}  # type: ignore[typeddict-item]
     return out

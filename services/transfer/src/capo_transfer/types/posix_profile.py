@@ -19,7 +19,7 @@ class PosixProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PosixProfile) -> dict:
+def _serialize_aws_json_1_1(value: PosixProfile) -> dict:
     out: dict = {}
     out["Uid"] = value["uid"]
     out["Gid"] = value["gid"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: PosixProfile) -> dict:
         import capo_transfer.types.secondary_gids
 
         out["SecondaryGids"] = (
-            capo_transfer.types.secondary_gids.serialize_aws_json_1_1(
+            capo_transfer.types.secondary_gids._serialize_aws_json_1_1(
                 value["secondary_gids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PosixProfile:
+def _deserialize_aws_json_1_1(data: dict) -> PosixProfile:
     out: PosixProfile = {}  # type: ignore[typeddict-item]
     if data.get("Uid") is not None:
         out["uid"] = data["Uid"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> PosixProfile:
         import capo_transfer.types.secondary_gids
 
         out["secondary_gids"] = (
-            capo_transfer.types.secondary_gids.deserialize_aws_json_1_1(
+            capo_transfer.types.secondary_gids._deserialize_aws_json_1_1(
                 data["SecondaryGids"]
             )
         )

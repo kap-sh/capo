@@ -31,7 +31,7 @@ class RegistryListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegistryListItem:
+def _deserialize_aws_json_1_1(data: dict) -> RegistryListItem:
     out: RegistryListItem = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:
         out["registry_name"] = data["RegistryName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegistryListItem:
     if data.get("Status") is not None:
         import capo_glue.types.registry_status
 
-        out["status"] = capo_glue.types.registry_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.registry_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreatedTime") is not None:

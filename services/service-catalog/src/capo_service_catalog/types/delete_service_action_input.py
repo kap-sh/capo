@@ -24,7 +24,7 @@ class DeleteServiceActionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteServiceActionInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteServiceActionInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "accept_language" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DeleteServiceActionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteServiceActionInput) -> dict:
+def _serialize_cbor(value: DeleteServiceActionInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "accept_language" in value:

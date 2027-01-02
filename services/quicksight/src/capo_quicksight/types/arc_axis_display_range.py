@@ -16,7 +16,7 @@ class ArcAxisDisplayRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArcAxisDisplayRange) -> dict:
+def _serialize_json(value: ArcAxisDisplayRange) -> dict:
     out: dict = {}
     if "min" in value:
         out["Min"] = (
@@ -41,7 +41,7 @@ def serialize_json(value: ArcAxisDisplayRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ArcAxisDisplayRange:
+def _deserialize_json(data: dict) -> ArcAxisDisplayRange:
     out: ArcAxisDisplayRange = {}  # type: ignore[typeddict-item]
     if data.get("Min") is not None:
         out["min"] = float(data["Min"])

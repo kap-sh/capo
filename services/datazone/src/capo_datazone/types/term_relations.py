@@ -16,31 +16,31 @@ class TermRelations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TermRelations) -> dict:
+def _serialize_json(value: TermRelations) -> dict:
     out: dict = {}
     if "is_a" in value:
         import capo_datazone.types.glossary_terms
 
-        out["isA"] = capo_datazone.types.glossary_terms.serialize_json(value["is_a"])
+        out["isA"] = capo_datazone.types.glossary_terms._serialize_json(value["is_a"])
     if "classifies" in value:
         import capo_datazone.types.glossary_terms
 
-        out["classifies"] = capo_datazone.types.glossary_terms.serialize_json(
+        out["classifies"] = capo_datazone.types.glossary_terms._serialize_json(
             value["classifies"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TermRelations:
+def _deserialize_json(data: dict) -> TermRelations:
     out: TermRelations = {}  # type: ignore[typeddict-item]
     if data.get("isA") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["is_a"] = capo_datazone.types.glossary_terms.deserialize_json(data["isA"])
+        out["is_a"] = capo_datazone.types.glossary_terms._deserialize_json(data["isA"])
     if data.get("classifies") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["classifies"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["classifies"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["classifies"]
         )
     return out

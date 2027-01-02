@@ -11,7 +11,7 @@ RepositorySyncDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
+def _deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
     import capo_codeconnections.types.repository_sync_definition
 
     out: RepositorySyncDefinitionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.repository_sync_definition.deserialize_aws_json_1_0(
+            capo_codeconnections.types.repository_sync_definition._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RepositorySyncDefinitionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RepositorySyncDefinitionList:
+def _deserialize_cbor(data: list) -> RepositorySyncDefinitionList:
     import capo_codeconnections.types.repository_sync_definition
 
     out: RepositorySyncDefinitionList = []
@@ -35,6 +35,8 @@ def deserialize_cbor(data: list) -> RepositorySyncDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.repository_sync_definition.deserialize_cbor(item)
+            capo_codeconnections.types.repository_sync_definition._deserialize_cbor(
+                item
+            )
         )
     return out

@@ -9,12 +9,12 @@ GroupSummaryList: TypeAlias = list["capo_qbusiness.types.group_summary.GroupSumm
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupSummaryList:
+def _deserialize_json(data: list) -> GroupSummaryList:
     import capo_qbusiness.types.group_summary
 
     out: GroupSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.group_summary.deserialize_json(item))
+        out.append(capo_qbusiness.types.group_summary._deserialize_json(item))
     return out

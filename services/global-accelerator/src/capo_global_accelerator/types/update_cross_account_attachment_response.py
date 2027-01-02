@@ -16,13 +16,13 @@ class UpdateCrossAccountAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateCrossAccountAttachmentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateCrossAccountAttachmentResponse:
     out: UpdateCrossAccountAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("CrossAccountAttachment") is not None:
         import capo_global_accelerator.types.attachment
 
         out["cross_account_attachment"] = (
-            capo_global_accelerator.types.attachment.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.attachment._deserialize_aws_json_1_1(
                 data["CrossAccountAttachment"]
             )
         )

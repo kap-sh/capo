@@ -53,7 +53,7 @@ class DomainNameConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNameConfiguration) -> dict:
+def _serialize_json(value: DomainNameConfiguration) -> dict:
     out: dict = {}
     if "api_gateway_domain_name" in value:
         out["apiGatewayDomainName"] = value["api_gateway_domain_name"]
@@ -65,7 +65,7 @@ def serialize_json(value: DomainNameConfiguration) -> dict:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["certificateUploadDate"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._serialize_json(
                 value["certificate_upload_date"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: DomainNameConfiguration) -> dict:
         import capo_apigatewayv2.types.domain_name_status
 
         out["domainNameStatus"] = (
-            capo_apigatewayv2.types.domain_name_status.serialize_json(
+            capo_apigatewayv2.types.domain_name_status._serialize_json(
                 value["domain_name_status"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: DomainNameConfiguration) -> dict:
     if "endpoint_type" in value:
         import capo_apigatewayv2.types.endpoint_type
 
-        out["endpointType"] = capo_apigatewayv2.types.endpoint_type.serialize_json(
+        out["endpointType"] = capo_apigatewayv2.types.endpoint_type._serialize_json(
             value["endpoint_type"]
         )
     if "hosted_zone_id" in value:
@@ -90,13 +90,13 @@ def serialize_json(value: DomainNameConfiguration) -> dict:
     if "ip_address_type" in value:
         import capo_apigatewayv2.types.ip_address_type
 
-        out["ipAddressType"] = capo_apigatewayv2.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_apigatewayv2.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "security_policy" in value:
         import capo_apigatewayv2.types.security_policy
 
-        out["securityPolicy"] = capo_apigatewayv2.types.security_policy.serialize_json(
+        out["securityPolicy"] = capo_apigatewayv2.types.security_policy._serialize_json(
             value["security_policy"]
         )
     if "ownership_verification_certificate_arn" in value:
@@ -106,7 +106,7 @@ def serialize_json(value: DomainNameConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DomainNameConfiguration:
+def _deserialize_json(data: dict) -> DomainNameConfiguration:
     out: DomainNameConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("apiGatewayDomainName") is not None:
         out["api_gateway_domain_name"] = data["apiGatewayDomainName"]
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> DomainNameConfiguration:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["certificate_upload_date"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["certificateUploadDate"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> DomainNameConfiguration:
         import capo_apigatewayv2.types.domain_name_status
 
         out["domain_name_status"] = (
-            capo_apigatewayv2.types.domain_name_status.deserialize_json(
+            capo_apigatewayv2.types.domain_name_status._deserialize_json(
                 data["domainNameStatus"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> DomainNameConfiguration:
     if data.get("endpointType") is not None:
         import capo_apigatewayv2.types.endpoint_type
 
-        out["endpoint_type"] = capo_apigatewayv2.types.endpoint_type.deserialize_json(
+        out["endpoint_type"] = capo_apigatewayv2.types.endpoint_type._deserialize_json(
             data["endpointType"]
         )
     if data.get("hostedZoneId") is not None:
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> DomainNameConfiguration:
         import capo_apigatewayv2.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_apigatewayv2.types.ip_address_type.deserialize_json(
+            capo_apigatewayv2.types.ip_address_type._deserialize_json(
                 data["ipAddressType"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> DomainNameConfiguration:
         import capo_apigatewayv2.types.security_policy
 
         out["security_policy"] = (
-            capo_apigatewayv2.types.security_policy.deserialize_json(
+            capo_apigatewayv2.types.security_policy._deserialize_json(
                 data["securityPolicy"]
             )
         )

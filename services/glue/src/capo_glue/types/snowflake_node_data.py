@@ -72,14 +72,14 @@ class SnowflakeNodeData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowflakeNodeData) -> dict:
+def _serialize_aws_json_1_1(value: SnowflakeNodeData) -> dict:
     out: dict = {}
     if "source_type" in value:
         out["SourceType"] = value["source_type"]
     if "connection" in value:
         import capo_glue.types.option
 
-        out["Connection"] = capo_glue.types.option.serialize_aws_json_1_1(
+        out["Connection"] = capo_glue.types.option._serialize_aws_json_1_1(
             value["connection"]
         )
     if "schema" in value:
@@ -93,14 +93,14 @@ def serialize_aws_json_1_1(value: SnowflakeNodeData) -> dict:
     if "iam_role" in value:
         import capo_glue.types.option
 
-        out["IamRole"] = capo_glue.types.option.serialize_aws_json_1_1(
+        out["IamRole"] = capo_glue.types.option._serialize_aws_json_1_1(
             value["iam_role"]
         )
     if "additional_options" in value:
         import capo_glue.types.additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.additional_options.serialize_aws_json_1_1(
+            capo_glue.types.additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
@@ -126,27 +126,27 @@ def serialize_aws_json_1_1(value: SnowflakeNodeData) -> dict:
     if "selected_columns" in value:
         import capo_glue.types.option_list
 
-        out["SelectedColumns"] = capo_glue.types.option_list.serialize_aws_json_1_1(
+        out["SelectedColumns"] = capo_glue.types.option_list._serialize_aws_json_1_1(
             value["selected_columns"]
         )
     out["AutoPushdown"] = value.get("auto_pushdown", False)
     if "table_schema" in value:
         import capo_glue.types.option_list
 
-        out["TableSchema"] = capo_glue.types.option_list.serialize_aws_json_1_1(
+        out["TableSchema"] = capo_glue.types.option_list._serialize_aws_json_1_1(
             value["table_schema"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeNodeData:
+def _deserialize_aws_json_1_1(data: dict) -> SnowflakeNodeData:
     out: SnowflakeNodeData = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         out["source_type"] = data["SourceType"]
     if data.get("Connection") is not None:
         import capo_glue.types.option
 
-        out["connection"] = capo_glue.types.option.deserialize_aws_json_1_1(
+        out["connection"] = capo_glue.types.option._deserialize_aws_json_1_1(
             data["Connection"]
         )
     if data.get("Schema") is not None:
@@ -160,14 +160,14 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeNodeData:
     if data.get("IamRole") is not None:
         import capo_glue.types.option
 
-        out["iam_role"] = capo_glue.types.option.deserialize_aws_json_1_1(
+        out["iam_role"] = capo_glue.types.option._deserialize_aws_json_1_1(
             data["IamRole"]
         )
     if data.get("AdditionalOptions") is not None:
         import capo_glue.types.additional_options
 
         out["additional_options"] = (
-            capo_glue.types.additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeNodeData:
     if data.get("SelectedColumns") is not None:
         import capo_glue.types.option_list
 
-        out["selected_columns"] = capo_glue.types.option_list.deserialize_aws_json_1_1(
+        out["selected_columns"] = capo_glue.types.option_list._deserialize_aws_json_1_1(
             data["SelectedColumns"]
         )
     if data.get("AutoPushdown") is not None:
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeNodeData:
     if data.get("TableSchema") is not None:
         import capo_glue.types.option_list
 
-        out["table_schema"] = capo_glue.types.option_list.deserialize_aws_json_1_1(
+        out["table_schema"] = capo_glue.types.option_list._deserialize_aws_json_1_1(
             data["TableSchema"]
         )
     return out

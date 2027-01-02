@@ -9,5 +9,5 @@ JobRunStateSet: TypeAlias = list["capo_emr_serverless.types.job_run_state.JobRun
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobRunStateSet) -> list:
+def _serialize_json(value: JobRunStateSet) -> list:
     return list(value)

@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidSubnet":
-            raise capo_memorydb.errors.invalid_subnet.InvalidSubnet.from_cbor(
+            raise capo_memorydb.errors.invalid_subnet.InvalidSubnet._from_cbor(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "SubnetGroupAlreadyExistsFault":
-            raise capo_memorydb.errors.subnet_group_already_exists_fault.SubnetGroupAlreadyExistsFault.from_cbor(
+            raise capo_memorydb.errors.subnet_group_already_exists_fault.SubnetGroupAlreadyExistsFault._from_cbor(
                 data, message, response=response
             )
         case "SubnetGroupQuotaExceededFault":
-            raise capo_memorydb.errors.subnet_group_quota_exceeded_fault.SubnetGroupQuotaExceededFault.from_cbor(
+            raise capo_memorydb.errors.subnet_group_quota_exceeded_fault.SubnetGroupQuotaExceededFault._from_cbor(
                 data, message, response=response
             )
         case "SubnetNotAllowedFault":
-            raise capo_memorydb.errors.subnet_not_allowed_fault.SubnetNotAllowedFault.from_cbor(
+            raise capo_memorydb.errors.subnet_not_allowed_fault.SubnetNotAllowedFault._from_cbor(
                 data, message, response=response
             )
         case "SubnetQuotaExceededFault":
-            raise capo_memorydb.errors.subnet_quota_exceeded_fault.SubnetQuotaExceededFault.from_cbor(
+            raise capo_memorydb.errors.subnet_quota_exceeded_fault.SubnetQuotaExceededFault._from_cbor(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_cbor(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_subnet_group_response.CreateSubnetGroupResponse:
     out: capo_memorydb.types.create_subnet_group_response.CreateSubnetGroupResponse = (
-        capo_memorydb.types.create_subnet_group_response.deserialize_cbor(
+        capo_memorydb.types.create_subnet_group_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_subnet_group_response.CreateSubnetGroupResponse:
     out: capo_memorydb.types.create_subnet_group_response.CreateSubnetGroupResponse = (
-        capo_memorydb.types.create_subnet_group_response.deserialize_cbor(
+        capo_memorydb.types.create_subnet_group_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -137,7 +137,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.create_subnet_group_request.serialize_cbor(input_)
+        capo_memorydb.types.create_subnet_group_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

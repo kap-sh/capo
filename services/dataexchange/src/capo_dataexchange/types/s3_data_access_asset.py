@@ -28,7 +28,7 @@ class S3DataAccessAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3DataAccessAsset:
+def _deserialize_json(data: dict) -> S3DataAccessAsset:
     out: S3DataAccessAsset = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> S3DataAccessAsset:
     if data.get("KeyPrefixes") is not None:
         import capo_dataexchange.types.list_of__string
 
-        out["key_prefixes"] = capo_dataexchange.types.list_of__string.deserialize_json(
+        out["key_prefixes"] = capo_dataexchange.types.list_of__string._deserialize_json(
             data["KeyPrefixes"]
         )
     if data.get("Keys") is not None:
         import capo_dataexchange.types.list_of__string
 
-        out["keys"] = capo_dataexchange.types.list_of__string.deserialize_json(
+        out["keys"] = capo_dataexchange.types.list_of__string._deserialize_json(
             data["Keys"]
         )
     if data.get("S3AccessPointAlias") is not None:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> S3DataAccessAsset:
         import capo_dataexchange.types.list_of_kms_keys_to_grant
 
         out["kms_keys_to_grant"] = (
-            capo_dataexchange.types.list_of_kms_keys_to_grant.deserialize_json(
+            capo_dataexchange.types.list_of_kms_keys_to_grant._deserialize_json(
                 data["KmsKeysToGrant"]
             )
         )

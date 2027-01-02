@@ -17,12 +17,12 @@ class DeprecateWorkflowTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeprecateWorkflowTypeInput) -> dict:
+def _serialize_aws_json_1_0(value: DeprecateWorkflowTypeInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     import capo_swf.types.workflow_type
 
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
+    out["workflowType"] = capo_swf.types.workflow_type._serialize_aws_json_1_0(
         value["workflow_type"]
     )
     return out

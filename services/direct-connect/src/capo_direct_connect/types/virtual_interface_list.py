@@ -11,7 +11,7 @@ VirtualInterfaceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VirtualInterfaceList:
+def _deserialize_aws_json_1_1(data: list) -> VirtualInterfaceList:
     import capo_direct_connect.types.virtual_interface
 
     out: VirtualInterfaceList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> VirtualInterfaceList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.virtual_interface.deserialize_aws_json_1_1(item)
+            capo_direct_connect.types.virtual_interface._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> VirtualInterfaceList:
+def _deserialize_cbor(data: list) -> VirtualInterfaceList:
     import capo_direct_connect.types.virtual_interface
 
     out: VirtualInterfaceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.virtual_interface.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.virtual_interface._deserialize_cbor(item))
     return out

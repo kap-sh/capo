@@ -25,7 +25,7 @@ class UpdateRecoveryPointIndexSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRecoveryPointIndexSettingsOutput:
+def _deserialize_json(data: dict) -> UpdateRecoveryPointIndexSettingsOutput:
     out: UpdateRecoveryPointIndexSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:
         out["backup_vault_name"] = data["BackupVaultName"]
@@ -34,11 +34,11 @@ def deserialize_json(data: dict) -> UpdateRecoveryPointIndexSettingsOutput:
     if data.get("IndexStatus") is not None:
         import capo_backup.types.index_status
 
-        out["index_status"] = capo_backup.types.index_status.deserialize_json(
+        out["index_status"] = capo_backup.types.index_status._deserialize_json(
             data["IndexStatus"]
         )
     if data.get("Index") is not None:
         import capo_backup.types.index
 
-        out["index"] = capo_backup.types.index.deserialize_json(data["Index"])
+        out["index"] = capo_backup.types.index._deserialize_json(data["Index"])
     return out

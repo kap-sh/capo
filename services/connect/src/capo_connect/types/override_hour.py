@@ -24,18 +24,18 @@ class OverrideHour(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OverrideHour:
+def _deserialize_json(data: dict) -> OverrideHour:
     out: OverrideHour = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         import capo_connect.types.override_time_slice
 
-        out["start"] = capo_connect.types.override_time_slice.deserialize_json(
+        out["start"] = capo_connect.types.override_time_slice._deserialize_json(
             data["Start"]
         )
     if data.get("End") is not None:
         import capo_connect.types.override_time_slice
 
-        out["end"] = capo_connect.types.override_time_slice.deserialize_json(
+        out["end"] = capo_connect.types.override_time_slice._deserialize_json(
             data["End"]
         )
     if data.get("OverrideName") is not None:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> OverrideHour:
         import capo_connect.types.operational_status
 
         out["operational_status"] = (
-            capo_connect.types.operational_status.deserialize_json(
+            capo_connect.types.operational_status._deserialize_json(
                 data["OperationalStatus"]
             )
         )

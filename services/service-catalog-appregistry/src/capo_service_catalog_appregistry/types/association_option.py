@@ -9,9 +9,9 @@ AssociationOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationOption) -> str:
+def _serialize_json(value: AssociationOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssociationOption:
+def _deserialize_json(data: str) -> AssociationOption:
     return cast(AssociationOption, data)

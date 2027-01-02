@@ -55,13 +55,13 @@ class InvokeAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeAgentRequest) -> dict:
+def _serialize_json(value: InvokeAgentRequest) -> dict:
     out: dict = {}
     if "session_state" in value:
         import capo_bedrock_agent_runtime.types.session_state
 
         out["sessionState"] = (
-            capo_bedrock_agent_runtime.types.session_state.serialize_json(
+            capo_bedrock_agent_runtime.types.session_state._serialize_json(
                 value["session_state"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: InvokeAgentRequest) -> dict:
         import capo_bedrock_agent_runtime.types.bedrock_model_configurations
 
         out["bedrockModelConfigurations"] = (
-            capo_bedrock_agent_runtime.types.bedrock_model_configurations.serialize_json(
+            capo_bedrock_agent_runtime.types.bedrock_model_configurations._serialize_json(
                 value["bedrock_model_configurations"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: InvokeAgentRequest) -> dict:
         import capo_bedrock_agent_runtime.types.streaming_configurations
 
         out["streamingConfigurations"] = (
-            capo_bedrock_agent_runtime.types.streaming_configurations.serialize_json(
+            capo_bedrock_agent_runtime.types.streaming_configurations._serialize_json(
                 value["streaming_configurations"]
             )
         )
@@ -93,20 +93,20 @@ def serialize_json(value: InvokeAgentRequest) -> dict:
         import capo_bedrock_agent_runtime.types.prompt_creation_configurations
 
         out["promptCreationConfigurations"] = (
-            capo_bedrock_agent_runtime.types.prompt_creation_configurations.serialize_json(
+            capo_bedrock_agent_runtime.types.prompt_creation_configurations._serialize_json(
                 value["prompt_creation_configurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InvokeAgentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_state" in value:
         import capo_bedrock_agent_runtime.types.session_state
 
         out["session_state"] = (
-            capo_bedrock_agent_runtime.types.session_state.redact_sensitive(
+            capo_bedrock_agent_runtime.types.session_state._redact_sensitive(
                 value["session_state"]
             )
         )

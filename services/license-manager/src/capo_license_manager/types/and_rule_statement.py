@@ -21,13 +21,13 @@ class AndRuleStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AndRuleStatement) -> dict:
+def _serialize_aws_json_1_1(value: AndRuleStatement) -> dict:
     out: dict = {}
     if "matching_rule_statements" in value:
         import capo_license_manager.types.matching_rule_statement_list
 
         out["MatchingRuleStatements"] = (
-            capo_license_manager.types.matching_rule_statement_list.serialize_aws_json_1_1(
+            capo_license_manager.types.matching_rule_statement_list._serialize_aws_json_1_1(
                 value["matching_rule_statements"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: AndRuleStatement) -> dict:
         import capo_license_manager.types.script_rule_statement_list
 
         out["ScriptRuleStatements"] = (
-            capo_license_manager.types.script_rule_statement_list.serialize_aws_json_1_1(
+            capo_license_manager.types.script_rule_statement_list._serialize_aws_json_1_1(
                 value["script_rule_statements"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AndRuleStatement:
+def _deserialize_aws_json_1_1(data: dict) -> AndRuleStatement:
     out: AndRuleStatement = {}  # type: ignore[typeddict-item]
     if data.get("MatchingRuleStatements") is not None:
         import capo_license_manager.types.matching_rule_statement_list
 
         out["matching_rule_statements"] = (
-            capo_license_manager.types.matching_rule_statement_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.matching_rule_statement_list._deserialize_aws_json_1_1(
                 data["MatchingRuleStatements"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AndRuleStatement:
         import capo_license_manager.types.script_rule_statement_list
 
         out["script_rule_statements"] = (
-            capo_license_manager.types.script_rule_statement_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.script_rule_statement_list._deserialize_aws_json_1_1(
                 data["ScriptRuleStatements"]
             )
         )

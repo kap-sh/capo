@@ -24,7 +24,7 @@ class DicomMetadataMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DicomMetadataMapping) -> dict:
+def _serialize_json(value: DicomMetadataMapping) -> dict:
     out: dict = {}
     out["studyInstanceUID"] = value["study_instance_uid"]
     if "series_instance_uid" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: DicomMetadataMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DicomMetadataMapping:
+def _deserialize_json(data: dict) -> DicomMetadataMapping:
     out: DicomMetadataMapping = {}  # type: ignore[typeddict-item]
     if data.get("studyInstanceUID") is not None:
         out["study_instance_uid"] = data["studyInstanceUID"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DicomMetadataMapping:
     return out
 
 
-def redact_sensitive(value: DicomMetadataMapping) -> dict[str, Any]:
+def _redact_sensitive(value: DicomMetadataMapping) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "study_instance_uid" in value:
         out["study_instance_uid"] = "*** Sensitive Data Redacted ***"

@@ -21,14 +21,14 @@ class EndpointAuthorizationList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EndpointAuthorizationList:
+def _deserialize_query(el: Element) -> EndpointAuthorizationList:
     out: EndpointAuthorizationList = {}  # type: ignore[typeddict-item]
     child_endpoint_authorization_list = el.find("EndpointAuthorizationList")
     if child_endpoint_authorization_list is not None:
         import capo_redshift.types.endpoint_authorizations
 
         out["endpoint_authorization_list"] = (
-            capo_redshift.types.endpoint_authorizations.deserialize_query(
+            capo_redshift.types.endpoint_authorizations._deserialize_query(
                 child_endpoint_authorization_list
             )
         )

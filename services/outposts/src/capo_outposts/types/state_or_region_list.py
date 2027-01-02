@@ -9,5 +9,5 @@ StateOrRegionList: TypeAlias = list["capo_outposts.types.state_or_region.StateOr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StateOrRegionList) -> list:
+def _serialize_json(value: StateOrRegionList) -> list:
     return list(value)

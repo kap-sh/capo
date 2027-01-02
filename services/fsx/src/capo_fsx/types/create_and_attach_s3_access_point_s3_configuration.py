@@ -19,13 +19,13 @@ class CreateAndAttachS3AccessPointS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointS3Configuration) -> dict:
+def _serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointS3Configuration) -> dict:
     out: dict = {}
     if "vpc_configuration" in value:
         import capo_fsx.types.s3_access_point_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_fsx.types.s3_access_point_vpc_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )

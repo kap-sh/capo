@@ -111,11 +111,11 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.register_service_input
 
-            return capo_devops_agent.types.register_service_input.redact_sensitive(
+            return capo_devops_agent.types.register_service_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RegisterService", redact_input=_redact_input),
         )
@@ -191,9 +191,9 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_service_output
 
-            return capo_devops_agent.types.get_service_output.redact_sensitive(output)
+            return capo_devops_agent.types.get_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -247,7 +247,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterService")
         )
         input_: capo_devops_agent.types.deregister_service_input.DeregisterServiceInput = {
@@ -309,9 +309,11 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_services_output
 
-            return capo_devops_agent.types.list_services_output.redact_sensitive(output)
+            return capo_devops_agent.types.list_services_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )
@@ -401,11 +403,11 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.register_service_input
 
-            return capo_devops_agent.types.register_service_input.redact_sensitive(
+            return capo_devops_agent.types.register_service_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RegisterService", redact_input=_redact_input),
         )
@@ -482,9 +484,9 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_service_output
 
-            return capo_devops_agent.types.get_service_output.redact_sensitive(output)
+            return capo_devops_agent.types.get_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -539,7 +541,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterService")
         )
         input_: capo_devops_agent.types.deregister_service_input.DeregisterServiceInput = {
@@ -602,9 +604,11 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_services_output
 
-            return capo_devops_agent.types.list_services_output.redact_sensitive(output)
+            return capo_devops_agent.types.list_services_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )

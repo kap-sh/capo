@@ -13,14 +13,14 @@ AuditMitigationActionsTaskStatistics: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditMitigationActionsTaskStatistics:
+def _deserialize_json(data: dict) -> AuditMitigationActionsTaskStatistics:
     out: AuditMitigationActionsTaskStatistics = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iot.types.task_statistics_for_audit_check
 
-        out[key] = capo_iot.types.task_statistics_for_audit_check.deserialize_json(
+        out[key] = capo_iot.types.task_statistics_for_audit_check._deserialize_json(
             value
         )
     return out

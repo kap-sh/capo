@@ -308,7 +308,7 @@ class DirectConnectClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DirectConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -398,7 +398,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptDirectConnectGatewayAssociationProposal"),
         )
@@ -468,7 +468,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateConnectionOnInterconnect")
         )
         input_: capo_direct_connect.types.allocate_connection_on_interconnect_request.AllocateConnectionOnInterconnectRequest = {
@@ -539,7 +539,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateHostedConnection")
         )
         input_: capo_direct_connect.types.allocate_hosted_connection_request.AllocateHostedConnectionRequest = {
@@ -609,7 +609,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocatePrivateVirtualInterface")
         )
         input_: capo_direct_connect.types.allocate_private_virtual_interface_request.AllocatePrivateVirtualInterfaceRequest = {
@@ -675,7 +675,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocatePublicVirtualInterface")
         )
         input_: capo_direct_connect.types.allocate_public_virtual_interface_request.AllocatePublicVirtualInterfaceRequest = {
@@ -741,7 +741,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateTransitVirtualInterface")
         )
         input_: capo_direct_connect.types.allocate_transit_virtual_interface_request.AllocateTransitVirtualInterfaceRequest = {
@@ -807,7 +807,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateConnectionsToResiliencyGroup")
         )
         input_: capo_direct_connect.types.associate_connections_to_resiliency_group_request.AssociateConnectionsToResiliencyGroupRequest = {
@@ -868,7 +868,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateConnectionWithLag")
         )
         input_: capo_direct_connect.types.associate_connection_with_lag_request.AssociateConnectionWithLagRequest = {
@@ -926,7 +926,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateHostedConnection")
         )
         input_: capo_direct_connect.types.associate_hosted_connection_request.AssociateHostedConnectionRequest = {
@@ -990,7 +990,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMacSecKey")
         )
         input_: capo_direct_connect.types.associate_mac_sec_key_request.AssociateMacSecKeyRequest = {
@@ -1055,7 +1055,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateVirtualInterface")
         )
         input_: capo_direct_connect.types.associate_virtual_interface_request.AssociateVirtualInterfaceRequest = {
@@ -1113,7 +1113,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmConnection")
         )
         input_: capo_direct_connect.types.confirm_connection_request.ConfirmConnectionRequest = {
@@ -1172,7 +1172,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmCustomerAgreement")
         )
         input_: capo_direct_connect.types.confirm_customer_agreement_request.ConfirmCustomerAgreementRequest = {}
@@ -1237,7 +1237,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmPrivateVirtualInterface")
         )
         input_: capo_direct_connect.types.confirm_private_virtual_interface_request.ConfirmPrivateVirtualInterfaceRequest = {
@@ -1298,7 +1298,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmPublicVirtualInterface")
         )
         input_: capo_direct_connect.types.confirm_public_virtual_interface_request.ConfirmPublicVirtualInterfaceRequest = {
@@ -1357,7 +1357,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmTransitVirtualInterface")
         )
         input_: capo_direct_connect.types.confirm_transit_virtual_interface_request.ConfirmTransitVirtualInterfaceRequest = {
@@ -1421,7 +1421,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBGPPeer")
         )
         input_: capo_direct_connect.types.create_bgp_peer_request.CreateBGPPeerRequest = {}
@@ -1500,7 +1500,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnection")
         )
         input_: capo_direct_connect.types.create_connection_request.CreateConnectionRequest = {
@@ -1573,7 +1573,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDirectConnectGateway")
         )
         input_: capo_direct_connect.types.create_direct_connect_gateway_request.CreateDirectConnectGatewayRequest = {
@@ -1646,7 +1646,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDirectConnectGatewayAssociation")
         )
         input_: capo_direct_connect.types.create_direct_connect_gateway_association_request.CreateDirectConnectGatewayAssociationRequest = {
@@ -1723,7 +1723,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDirectConnectGatewayAssociationProposal"),
         )
@@ -1807,7 +1807,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInterconnect")
         )
         input_: capo_direct_connect.types.create_interconnect_request.CreateInterconnectRequest = {
@@ -1902,7 +1902,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLag")
         )
         input_: capo_direct_connect.types.create_lag_request.CreateLagRequest = {
@@ -1979,7 +1979,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrivateVirtualInterface")
         )
         input_: capo_direct_connect.types.create_private_virtual_interface_request.CreatePrivateVirtualInterfaceRequest = {
@@ -2042,7 +2042,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePublicVirtualInterface")
         )
         input_: capo_direct_connect.types.create_public_virtual_interface_request.CreatePublicVirtualInterfaceRequest = {
@@ -2111,7 +2111,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResiliencyGroup")
         )
         input_: capo_direct_connect.types.create_resiliency_group_request.CreateResiliencyGroupRequest = {
@@ -2178,7 +2178,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitVirtualInterface")
         )
         input_: capo_direct_connect.types.create_transit_virtual_interface_request.CreateTransitVirtualInterfaceRequest = {
@@ -2248,7 +2248,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBGPPeer")
         )
         input_: capo_direct_connect.types.delete_bgp_peer_request.DeleteBGPPeerRequest = {}
@@ -2311,7 +2311,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_direct_connect.types.delete_connection_request.DeleteConnectionRequest = {
@@ -2368,7 +2368,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDirectConnectGateway")
         )
         input_: capo_direct_connect.types.delete_direct_connect_gateway_request.DeleteDirectConnectGatewayRequest = {
@@ -2435,7 +2435,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDirectConnectGatewayAssociation")
         )
         input_: capo_direct_connect.types.delete_direct_connect_gateway_association_request.DeleteDirectConnectGatewayAssociationRequest = {}
@@ -2496,7 +2496,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDirectConnectGatewayAssociationProposal"),
         )
@@ -2554,7 +2554,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInterconnect")
         )
         input_: capo_direct_connect.types.delete_interconnect_request.DeleteInterconnectRequest = {
@@ -2609,7 +2609,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLag")
         )
         input_: capo_direct_connect.types.delete_lag_request.DeleteLagRequest = {
@@ -2666,7 +2666,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResiliencyGroup")
         )
         input_: capo_direct_connect.types.delete_resiliency_group_request.DeleteResiliencyGroupRequest = {
@@ -2723,7 +2723,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualInterface")
         )
         input_: capo_direct_connect.types.delete_virtual_interface_request.DeleteVirtualInterfaceRequest = {
@@ -2788,7 +2788,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectionLoa")
         )
         input_: capo_direct_connect.types.describe_connection_loa_request.DescribeConnectionLoaRequest = {
@@ -2857,7 +2857,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnections")
         )
         input_: capo_direct_connect.types.describe_connections_request.DescribeConnectionsRequest = {}
@@ -2916,7 +2916,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectionsOnInterconnect")
         )
         input_: capo_direct_connect.types.describe_connections_on_interconnect_request.DescribeConnectionsOnInterconnectRequest = {
@@ -2967,7 +2967,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomerMetadata")
         )
 
@@ -3039,7 +3039,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDirectConnectGatewayAssociationProposals"),
         )
@@ -3127,7 +3127,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDirectConnectGatewayAssociations"),
         )
@@ -3209,7 +3209,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDirectConnectGatewayAttachments"),
         )
@@ -3283,7 +3283,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDirectConnectGateways")
         )
         input_: capo_direct_connect.types.describe_direct_connect_gateways_request.DescribeDirectConnectGatewaysRequest = {}
@@ -3350,7 +3350,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHostedConnections")
         )
         input_: capo_direct_connect.types.describe_hosted_connections_request.DescribeHostedConnectionsRequest = {
@@ -3419,7 +3419,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInterconnectLoa")
         )
         input_: capo_direct_connect.types.describe_interconnect_loa_request.DescribeInterconnectLoaRequest = {
@@ -3488,7 +3488,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInterconnects")
         )
         input_: capo_direct_connect.types.describe_interconnects_request.DescribeInterconnectsRequest = {}
@@ -3555,7 +3555,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLags")
         )
         input_: capo_direct_connect.types.describe_lags_request.DescribeLagsRequest = {}
@@ -3622,7 +3622,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoa")
         )
         input_: capo_direct_connect.types.describe_loa_request.DescribeLoaRequest = {
@@ -3675,7 +3675,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocations")
         )
 
@@ -3733,7 +3733,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRouterConfiguration")
         )
         input_: capo_direct_connect.types.describe_router_configuration_request.DescribeRouterConfigurationRequest = {
@@ -3792,7 +3792,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_direct_connect.types.describe_tags_request.DescribeTagsRequest = {
@@ -3843,7 +3843,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualGateways")
         )
 
@@ -3911,7 +3911,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualInterfaces")
         )
         input_: capo_direct_connect.types.describe_virtual_interfaces_request.DescribeVirtualInterfacesRequest = {}
@@ -3974,7 +3974,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateConnectionFromLag")
         )
         input_: capo_direct_connect.types.disassociate_connection_from_lag_request.DisassociateConnectionFromLagRequest = {
@@ -4038,7 +4038,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateConnectionsFromResiliencyGroup"),
         )
@@ -4101,7 +4101,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMacSecKey")
         )
         input_: capo_direct_connect.types.disassociate_mac_sec_key_request.DisassociateMacSecKeyRequest = {
@@ -4161,7 +4161,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResiliencyGroup")
         )
         input_: capo_direct_connect.types.get_resiliency_group_request.GetResiliencyGroupRequest = {
@@ -4226,7 +4226,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResiliencyGroupAssociations")
         )
         input_: capo_direct_connect.types.list_resiliency_group_associations_request.ListResiliencyGroupAssociationsRequest = {
@@ -4293,7 +4293,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResiliencyGroups")
         )
         input_: capo_direct_connect.types.list_resiliency_groups_request.ListResiliencyGroupsRequest = {}
@@ -4366,7 +4366,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualInterfaceRoutes")
         )
         input_: capo_direct_connect.types.list_virtual_interface_routes_request.ListVirtualInterfaceRoutesRequest = {}
@@ -4449,7 +4449,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualInterfaceTestHistory")
         )
         input_: capo_direct_connect.types.list_virtual_interface_test_history_request.ListVirtualInterfaceTestHistoryRequest = {}
@@ -4524,7 +4524,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBgpFailoverTest")
         )
         input_: capo_direct_connect.types.start_bgp_failover_test_request.StartBgpFailoverTestRequest = {
@@ -4585,7 +4585,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBgpFailoverTest")
         )
         input_: capo_direct_connect.types.stop_bgp_failover_test_request.StopBgpFailoverTestRequest = {
@@ -4646,7 +4646,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_direct_connect.types.tag_resource_request.TagResourceRequest = {
@@ -4706,7 +4706,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_direct_connect.types.untag_resource_request.UntagResourceRequest = {
@@ -4770,7 +4770,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnection")
         )
         input_: capo_direct_connect.types.update_connection_request.UpdateConnectionRequest = {
@@ -4833,7 +4833,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectionsBillingMode")
         )
         input_: capo_direct_connect.types.update_connections_billing_mode_request.UpdateConnectionsBillingModeRequest = {
@@ -4893,7 +4893,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDirectConnectGateway")
         )
         input_: capo_direct_connect.types.update_direct_connect_gateway_request.UpdateDirectConnectGatewayRequest = {
@@ -4961,7 +4961,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDirectConnectGatewayAssociation")
         )
         input_: capo_direct_connect.types.update_direct_connect_gateway_association_request.UpdateDirectConnectGatewayAssociationRequest = {}
@@ -5032,7 +5032,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLag")
         )
         input_: capo_direct_connect.types.update_lag_request.UpdateLagRequest = {
@@ -5101,7 +5101,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResiliencyGroup")
         )
         input_: capo_direct_connect.types.update_resiliency_group_request.UpdateResiliencyGroupRequest = {
@@ -5181,7 +5181,7 @@ class DirectConnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVirtualInterfaceAttributes")
         )
         input_: capo_direct_connect.types.update_virtual_interface_attributes_request.UpdateVirtualInterfaceAttributesRequest = {

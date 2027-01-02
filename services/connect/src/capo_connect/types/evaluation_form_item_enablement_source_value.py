@@ -35,12 +35,12 @@ class EvaluationFormItemEnablementSourceValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementSourceValue) -> dict:
+def _serialize_json(value: EvaluationFormItemEnablementSourceValue) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_item_enablement_source_value_type
 
     out["Type"] = (
-        capo_connect.types.evaluation_form_item_enablement_source_value_type.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_source_value_type._serialize_json(
             value["type"]
         )
     )
@@ -63,19 +63,19 @@ def serialize_json(value: EvaluationFormItemEnablementSourceValue) -> dict:
     if "date_time_value" in value:
         import capo_connect.types.timestamp
 
-        out["DateTimeValue"] = capo_connect.types.timestamp.serialize_json(
+        out["DateTimeValue"] = capo_connect.types.timestamp._serialize_json(
             value["date_time_value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormItemEnablementSourceValue:
+def _deserialize_json(data: dict) -> EvaluationFormItemEnablementSourceValue:
     out: EvaluationFormItemEnablementSourceValue = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_connect.types.evaluation_form_item_enablement_source_value_type
 
         out["type"] = (
-            capo_connect.types.evaluation_form_item_enablement_source_value_type.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_source_value_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementSourceValue:
     if data.get("DateTimeValue") is not None:
         import capo_connect.types.timestamp
 
-        out["date_time_value"] = capo_connect.types.timestamp.deserialize_json(
+        out["date_time_value"] = capo_connect.types.timestamp._deserialize_json(
             data["DateTimeValue"]
         )
     return out

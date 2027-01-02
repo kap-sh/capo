@@ -19,7 +19,7 @@ class FilterParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterParameter) -> dict:
+def _serialize_json(value: FilterParameter) -> dict:
     out: dict = {}
     if "field" in value:
         out["Field"] = value["field"]
@@ -28,7 +28,7 @@ def serialize_json(value: FilterParameter) -> dict:
     if "values" in value:
         import capo_internetmonitor.types.filter_list
 
-        out["Values"] = capo_internetmonitor.types.filter_list.serialize_json(
+        out["Values"] = capo_internetmonitor.types.filter_list._serialize_json(
             value["values"]
         )
     return out

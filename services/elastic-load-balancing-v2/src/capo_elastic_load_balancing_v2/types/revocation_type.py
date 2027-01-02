@@ -8,19 +8,19 @@ RevocationType: TypeAlias = Literal["CRL",]
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: RevocationType) -> str:
+def _to_query_text(value: RevocationType) -> str:
     return value
 
 
-def from_query_text(text: str) -> RevocationType:
+def _from_query_text(text: str) -> RevocationType:
     return cast(RevocationType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: RevocationType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> RevocationType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> RevocationType:
+    return _from_query_text(el.text or "")

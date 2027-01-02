@@ -9,7 +9,7 @@ class SendWhatsAppMessageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendWhatsAppMessageOutput:
+def _deserialize_json(data: dict) -> SendWhatsAppMessageOutput:
     out: SendWhatsAppMessageOutput = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:
         out["message_id"] = data["messageId"]

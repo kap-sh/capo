@@ -10,9 +10,9 @@ ButtonAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ButtonAction) -> str:
+def _serialize_json(value: ButtonAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ButtonAction:
+def _deserialize_json(data: str) -> ButtonAction:
     return cast(ButtonAction, data)

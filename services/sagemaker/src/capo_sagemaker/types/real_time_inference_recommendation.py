@@ -22,7 +22,7 @@ class RealTimeInferenceRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceRecommendation:
+def _deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceRecommendation:
     out: RealTimeInferenceRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceRecommendation:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceRecommendation:
         import capo_sagemaker.types.environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )

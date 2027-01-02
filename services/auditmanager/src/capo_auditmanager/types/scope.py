@@ -17,35 +17,35 @@ class Scope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scope) -> dict:
+def _serialize_json(value: Scope) -> dict:
     out: dict = {}
     if "aws_accounts" in value:
         import capo_auditmanager.types.aws_accounts
 
-        out["awsAccounts"] = capo_auditmanager.types.aws_accounts.serialize_json(
+        out["awsAccounts"] = capo_auditmanager.types.aws_accounts._serialize_json(
             value["aws_accounts"]
         )
     if "aws_services" in value:
         import capo_auditmanager.types.aws_services
 
-        out["awsServices"] = capo_auditmanager.types.aws_services.serialize_json(
+        out["awsServices"] = capo_auditmanager.types.aws_services._serialize_json(
             value["aws_services"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scope:
+def _deserialize_json(data: dict) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     if data.get("awsAccounts") is not None:
         import capo_auditmanager.types.aws_accounts
 
-        out["aws_accounts"] = capo_auditmanager.types.aws_accounts.deserialize_json(
+        out["aws_accounts"] = capo_auditmanager.types.aws_accounts._deserialize_json(
             data["awsAccounts"]
         )
     if data.get("awsServices") is not None:
         import capo_auditmanager.types.aws_services
 
-        out["aws_services"] = capo_auditmanager.types.aws_services.deserialize_json(
+        out["aws_services"] = capo_auditmanager.types.aws_services._deserialize_json(
             data["awsServices"]
         )
     return out

@@ -14,10 +14,10 @@ class ImplicitDeny(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImplicitDeny:
+def _deserialize_json(data: dict) -> ImplicitDeny:
     out: ImplicitDeny = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:
         import capo_iot.types.policies
 
-        out["policies"] = capo_iot.types.policies.deserialize_json(data["policies"])
+        out["policies"] = capo_iot.types.policies._deserialize_json(data["policies"])
     return out

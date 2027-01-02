@@ -19,14 +19,14 @@ class StartDashboardRefreshRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDashboardRefreshRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartDashboardRefreshRequest) -> dict:
     out: dict = {}
     out["DashboardId"] = value["dashboard_id"]
     if "query_parameter_values" in value:
         import capo_cloudtrail.types.query_parameter_values
 
         out["QueryParameterValues"] = (
-            capo_cloudtrail.types.query_parameter_values.serialize_aws_json_1_1(
+            capo_cloudtrail.types.query_parameter_values._serialize_aws_json_1_1(
                 value["query_parameter_values"]
             )
         )

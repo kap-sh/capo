@@ -10,9 +10,9 @@ MpdC2paManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdC2paManifest) -> str:
+def _serialize_json(value: MpdC2paManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdC2paManifest:
+def _deserialize_json(data: str) -> MpdC2paManifest:
     return cast(MpdC2paManifest, data)

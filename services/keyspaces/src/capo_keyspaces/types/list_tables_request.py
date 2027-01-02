@@ -20,7 +20,7 @@ class ListTablesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTablesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListTablesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: ListTablesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTablesRequest) -> dict:
+def _serialize_cbor(value: ListTablesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

@@ -50,7 +50,7 @@ class Bridge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Bridge:
+def _deserialize_json(data: dict) -> Bridge:
     out: Bridge = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:
         out["bridge_arn"] = data["bridgeArn"]
@@ -58,21 +58,21 @@ def deserialize_json(data: dict) -> Bridge:
         import capo_mediaconnect.types.__list_of_message_detail
 
         out["bridge_messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.deserialize_json(
+            capo_mediaconnect.types.__list_of_message_detail._deserialize_json(
                 data["bridgeMessages"]
             )
         )
     if data.get("bridgeState") is not None:
         import capo_mediaconnect.types.bridge_state
 
-        out["bridge_state"] = capo_mediaconnect.types.bridge_state.deserialize_json(
+        out["bridge_state"] = capo_mediaconnect.types.bridge_state._deserialize_json(
             data["bridgeState"]
         )
     if data.get("egressGatewayBridge") is not None:
         import capo_mediaconnect.types.egress_gateway_bridge
 
         out["egress_gateway_bridge"] = (
-            capo_mediaconnect.types.egress_gateway_bridge.deserialize_json(
+            capo_mediaconnect.types.egress_gateway_bridge._deserialize_json(
                 data["egressGatewayBridge"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> Bridge:
         import capo_mediaconnect.types.ingress_gateway_bridge
 
         out["ingress_gateway_bridge"] = (
-            capo_mediaconnect.types.ingress_gateway_bridge.deserialize_json(
+            capo_mediaconnect.types.ingress_gateway_bridge._deserialize_json(
                 data["ingressGatewayBridge"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> Bridge:
         import capo_mediaconnect.types.__list_of_bridge_output
 
         out["outputs"] = (
-            capo_mediaconnect.types.__list_of_bridge_output.deserialize_json(
+            capo_mediaconnect.types.__list_of_bridge_output._deserialize_json(
                 data["outputs"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> Bridge:
         import capo_mediaconnect.types.failover_config
 
         out["source_failover_config"] = (
-            capo_mediaconnect.types.failover_config.deserialize_json(
+            capo_mediaconnect.types.failover_config._deserialize_json(
                 data["sourceFailoverConfig"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> Bridge:
         import capo_mediaconnect.types.__list_of_bridge_source
 
         out["sources"] = (
-            capo_mediaconnect.types.__list_of_bridge_source.deserialize_json(
+            capo_mediaconnect.types.__list_of_bridge_source._deserialize_json(
                 data["sources"]
             )
         )

@@ -17,7 +17,7 @@ class GetIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntegrationRequest) -> dict:
+def _serialize_json(value: GetIntegrationRequest) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     return out

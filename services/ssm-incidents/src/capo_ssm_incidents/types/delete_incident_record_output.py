@@ -8,6 +8,6 @@ class DeleteIncidentRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIncidentRecordOutput:
+def _deserialize_json(data: dict) -> DeleteIncidentRecordOutput:
     out: DeleteIncidentRecordOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -23,7 +23,7 @@ class DataCellsFilterResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataCellsFilterResource) -> dict:
+def _serialize_json(value: DataCellsFilterResource) -> dict:
     out: dict = {}
     if "table_catalog_id" in value:
         out["TableCatalogId"] = value["table_catalog_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: DataCellsFilterResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataCellsFilterResource:
+def _deserialize_json(data: dict) -> DataCellsFilterResource:
     out: DataCellsFilterResource = {}  # type: ignore[typeddict-item]
     if data.get("TableCatalogId") is not None:
         out["table_catalog_id"] = data["TableCatalogId"]

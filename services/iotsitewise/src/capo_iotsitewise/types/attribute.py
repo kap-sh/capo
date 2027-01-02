@@ -14,14 +14,14 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attribute) -> dict:
+def _serialize_json(value: Attribute) -> dict:
     out: dict = {}
     if "default_value" in value:
         out["defaultValue"] = value["default_value"]
     return out
 
 
-def deserialize_json(data: dict) -> Attribute:
+def _deserialize_json(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:
         out["default_value"] = data["defaultValue"]

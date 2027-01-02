@@ -14,7 +14,7 @@ class DeleteResolverQueryLogConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResolverQueryLogConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResolverQueryLogConfigRequest) -> dict:
     out: dict = {}
     out["ResolverQueryLogConfigId"] = value["resolver_query_log_config_id"]
     return out

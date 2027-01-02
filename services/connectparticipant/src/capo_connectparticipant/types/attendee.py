@@ -17,7 +17,7 @@ class Attendee(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Attendee:
+def _deserialize_json(data: dict) -> Attendee:
     out: Attendee = {}  # type: ignore[typeddict-item]
     if data.get("AttendeeId") is not None:
         out["attendee_id"] = data["AttendeeId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> Attendee:
     return out
 
 
-def redact_sensitive(value: Attendee) -> dict[str, Any]:
+def _redact_sensitive(value: Attendee) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "join_token" in value:
         out["join_token"] = "*** Sensitive Data Redacted ***"

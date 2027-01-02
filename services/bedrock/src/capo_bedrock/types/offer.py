@@ -22,7 +22,7 @@ class Offer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Offer:
+def _deserialize_json(data: dict) -> Offer:
     out: Offer = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
         out["offer_id"] = data["offerId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> Offer:
     if data.get("termDetails") is not None:
         import capo_bedrock.types.term_details
 
-        out["term_details"] = capo_bedrock.types.term_details.deserialize_json(
+        out["term_details"] = capo_bedrock.types.term_details._deserialize_json(
             data["termDetails"]
         )
     else:

@@ -51,7 +51,7 @@ class ReportGenerator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
+def _deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
     out: ReportGenerator = {}  # type: ignore[typeddict-item]
     if data.get("ReportGeneratorName") is not None:
         out["report_generator_name"] = data["ReportGeneratorName"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
         import capo_license_manager.types.report_type_list
 
         out["report_type"] = (
-            capo_license_manager.types.report_type_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.report_type_list._deserialize_aws_json_1_1(
                 data["ReportType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
         import capo_license_manager.types.report_context
 
         out["report_context"] = (
-            capo_license_manager.types.report_context.deserialize_aws_json_1_1(
+            capo_license_manager.types.report_context._deserialize_aws_json_1_1(
                 data["ReportContext"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
         import capo_license_manager.types.report_frequency
 
         out["report_frequency"] = (
-            capo_license_manager.types.report_frequency.deserialize_aws_json_1_1(
+            capo_license_manager.types.report_frequency._deserialize_aws_json_1_1(
                 data["ReportFrequency"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
         import capo_license_manager.types.s3_location
 
         out["s3_location"] = (
-            capo_license_manager.types.s3_location.deserialize_aws_json_1_1(
+            capo_license_manager.types.s3_location._deserialize_aws_json_1_1(
                 data["S3Location"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGenerator:
     if data.get("Tags") is not None:
         import capo_license_manager.types.tag_list
 
-        out["tags"] = capo_license_manager.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_license_manager.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

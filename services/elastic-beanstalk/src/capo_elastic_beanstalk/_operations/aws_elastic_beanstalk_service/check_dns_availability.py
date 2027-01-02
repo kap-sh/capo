@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage:
     root = fromstring(response.read())
     result = root.find("CheckDNSAvailabilityResult")
-    out: capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage = capo_elastic_beanstalk.types.check_dns_availability_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage = capo_elastic_beanstalk.types.check_dns_availability_result_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage:
     root = fromstring(await response.aread())
     result = root.find("CheckDNSAvailabilityResult")
-    out: capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage = capo_elastic_beanstalk.types.check_dns_availability_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage = capo_elastic_beanstalk.types.check_dns_availability_result_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CheckDNSAvailability"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.check_dns_availability_message.serialize_query(
+    capo_elastic_beanstalk.types.check_dns_availability_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -11,21 +11,21 @@ DimensionMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionMappings) -> list:
+def _serialize_json(value: DimensionMappings) -> list:
     import capo_pipes.types.dimension_mapping
 
     out: list = []
     for item in value:
-        out.append(capo_pipes.types.dimension_mapping.serialize_json(item))
+        out.append(capo_pipes.types.dimension_mapping._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DimensionMappings:
+def _deserialize_json(data: list) -> DimensionMappings:
     import capo_pipes.types.dimension_mapping
 
     out: DimensionMappings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pipes.types.dimension_mapping.deserialize_json(item))
+        out.append(capo_pipes.types.dimension_mapping._deserialize_json(item))
     return out

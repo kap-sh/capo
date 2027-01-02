@@ -10,9 +10,9 @@ H265MvTemporalPredictor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265MvTemporalPredictor) -> str:
+def _serialize_json(value: H265MvTemporalPredictor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265MvTemporalPredictor:
+def _deserialize_json(data: str) -> H265MvTemporalPredictor:
     return cast(H265MvTemporalPredictor, data)

@@ -36,7 +36,7 @@ class QPluginCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QPluginCard:
+def _deserialize_json(data: dict) -> QPluginCard:
     out: QPluginCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> QPluginCard:
     if data.get("dependencies") is not None:
         import capo_qapps.types.dependency_list
 
-        out["dependencies"] = capo_qapps.types.dependency_list.deserialize_json(
+        out["dependencies"] = capo_qapps.types.dependency_list._deserialize_json(
             data["dependencies"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> QPluginCard:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> QPluginCard:
     if data.get("pluginType") is not None:
         import capo_qapps.types.plugin_type
 
-        out["plugin_type"] = capo_qapps.types.plugin_type.deserialize_json(
+        out["plugin_type"] = capo_qapps.types.plugin_type._deserialize_json(
             data["pluginType"]
         )
     else:

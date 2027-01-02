@@ -145,13 +145,11 @@ class UserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_user_settings_request
 
-            return (
-                capo_workspaces_web.types.create_user_settings_request.redact_sensitive(
-                    input_
-                )
+            return capo_workspaces_web.types.create_user_settings_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateUserSettings", redact_input=_redact_input),
         )
@@ -238,12 +236,12 @@ class UserSettingsResource:
             import capo_workspaces_web.types.get_user_settings_response
 
             return (
-                capo_workspaces_web.types.get_user_settings_response.redact_sensitive(
+                capo_workspaces_web.types.get_user_settings_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetUserSettings", redact_output=_redact_output),
         )
@@ -350,10 +348,8 @@ class UserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_user_settings_request
 
-            return (
-                capo_workspaces_web.types.update_user_settings_request.redact_sensitive(
-                    input_
-                )
+            return capo_workspaces_web.types.update_user_settings_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -361,11 +357,11 @@ class UserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_user_settings_response
 
-            return capo_workspaces_web.types.update_user_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.update_user_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateUserSettings",
@@ -450,7 +446,7 @@ class UserSettingsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUserSettings")
         )
         input_: capo_workspaces_web.types.delete_user_settings_request.DeleteUserSettingsRequest = {
@@ -512,12 +508,12 @@ class UserSettingsResource:
             import capo_workspaces_web.types.list_user_settings_response
 
             return (
-                capo_workspaces_web.types.list_user_settings_response.redact_sensitive(
+                capo_workspaces_web.types.list_user_settings_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListUserSettings", redact_output=_redact_output),
         )
@@ -632,13 +628,11 @@ class AsyncUserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_user_settings_request
 
-            return (
-                capo_workspaces_web.types.create_user_settings_request.redact_sensitive(
-                    input_
-                )
+            return capo_workspaces_web.types.create_user_settings_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateUserSettings", redact_input=_redact_input),
         )
@@ -726,12 +720,12 @@ class AsyncUserSettingsResource:
             import capo_workspaces_web.types.get_user_settings_response
 
             return (
-                capo_workspaces_web.types.get_user_settings_response.redact_sensitive(
+                capo_workspaces_web.types.get_user_settings_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetUserSettings", redact_output=_redact_output),
         )
@@ -839,10 +833,8 @@ class AsyncUserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_user_settings_request
 
-            return (
-                capo_workspaces_web.types.update_user_settings_request.redact_sensitive(
-                    input_
-                )
+            return capo_workspaces_web.types.update_user_settings_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -850,11 +842,11 @@ class AsyncUserSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_user_settings_response
 
-            return capo_workspaces_web.types.update_user_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.update_user_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateUserSettings",
@@ -940,7 +932,7 @@ class AsyncUserSettingsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUserSettings")
         )
         input_: capo_workspaces_web.types.delete_user_settings_request.DeleteUserSettingsRequest = {
@@ -1003,12 +995,12 @@ class AsyncUserSettingsResource:
             import capo_workspaces_web.types.list_user_settings_response
 
             return (
-                capo_workspaces_web.types.list_user_settings_response.redact_sensitive(
+                capo_workspaces_web.types.list_user_settings_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListUserSettings", redact_output=_redact_output),
         )

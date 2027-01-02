@@ -25,17 +25,17 @@ class LogSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSettingsRequest) -> dict:
+def _serialize_json(value: LogSettingsRequest) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.log_type
 
-    out["logType"] = capo_lex_model_building_service.types.log_type.serialize_json(
+    out["logType"] = capo_lex_model_building_service.types.log_type._serialize_json(
         value["log_type"]
     )
     import capo_lex_model_building_service.types.destination
 
     out["destination"] = (
-        capo_lex_model_building_service.types.destination.serialize_json(
+        capo_lex_model_building_service.types.destination._serialize_json(
             value["destination"]
         )
     )

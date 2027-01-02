@@ -31,7 +31,7 @@ class FlowOperationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
     out: FlowOperationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperationId") is not None:
         out["flow_operation_id"] = data["FlowOperationId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
         import capo_network_firewall.types.flow_operation_type
 
         out["flow_operation_type"] = (
-            capo_network_firewall.types.flow_operation_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_operation_type._deserialize_aws_json_1_0(
                 data["FlowOperationType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
         import capo_network_firewall.types.flow_request_timestamp
 
         out["flow_request_timestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_request_timestamp._deserialize_aws_json_1_0(
                 data["FlowRequestTimestamp"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
         import capo_network_firewall.types.flow_operation_status
 
         out["flow_operation_status"] = (
-            capo_network_firewall.types.flow_operation_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_operation_status._deserialize_aws_json_1_0(
                 data["FlowOperationStatus"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FlowOperationMetadata:
+def _deserialize_cbor(data: dict) -> FlowOperationMetadata:
     out: FlowOperationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperationId") is not None:
         out["flow_operation_id"] = data["FlowOperationId"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> FlowOperationMetadata:
         import capo_network_firewall.types.flow_operation_type
 
         out["flow_operation_type"] = (
-            capo_network_firewall.types.flow_operation_type.deserialize_cbor(
+            capo_network_firewall.types.flow_operation_type._deserialize_cbor(
                 data["FlowOperationType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> FlowOperationMetadata:
         import capo_network_firewall.types.flow_request_timestamp
 
         out["flow_request_timestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.deserialize_cbor(
+            capo_network_firewall.types.flow_request_timestamp._deserialize_cbor(
                 data["FlowRequestTimestamp"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> FlowOperationMetadata:
         import capo_network_firewall.types.flow_operation_status
 
         out["flow_operation_status"] = (
-            capo_network_firewall.types.flow_operation_status.deserialize_cbor(
+            capo_network_firewall.types.flow_operation_status._deserialize_cbor(
                 data["FlowOperationStatus"]
             )
         )

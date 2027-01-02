@@ -35,7 +35,7 @@ class ModifyReplicationGroupShardConfigurationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyReplicationGroupShardConfigurationMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -57,7 +57,7 @@ def serialize_query(
     if "resharding_configuration" in value:
         import capo_elasticache.types.resharding_configuration_list
 
-        capo_elasticache.types.resharding_configuration_list.serialize_query(
+        capo_elasticache.types.resharding_configuration_list._serialize_query(
             value["resharding_configuration"],
             pairs,
             f"{key_prefix}ReshardingConfiguration",
@@ -65,12 +65,12 @@ def serialize_query(
     if "node_groups_to_remove" in value:
         import capo_elasticache.types.node_groups_to_remove_list
 
-        capo_elasticache.types.node_groups_to_remove_list.serialize_query(
+        capo_elasticache.types.node_groups_to_remove_list._serialize_query(
             value["node_groups_to_remove"], pairs, f"{key_prefix}NodeGroupsToRemove"
         )
     if "node_groups_to_retain" in value:
         import capo_elasticache.types.node_groups_to_retain_list
 
-        capo_elasticache.types.node_groups_to_retain_list.serialize_query(
+        capo_elasticache.types.node_groups_to_retain_list._serialize_query(
             value["node_groups_to_retain"], pairs, f"{key_prefix}NodeGroupsToRetain"
         )

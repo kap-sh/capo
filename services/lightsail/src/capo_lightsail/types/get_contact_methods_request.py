@@ -16,13 +16,13 @@ class GetContactMethodsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactMethodsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetContactMethodsRequest) -> dict:
     out: dict = {}
     if "protocols" in value:
         import capo_lightsail.types.contact_protocols_list
 
         out["protocols"] = (
-            capo_lightsail.types.contact_protocols_list.serialize_aws_json_1_1(
+            capo_lightsail.types.contact_protocols_list._serialize_aws_json_1_1(
                 value["protocols"]
             )
         )

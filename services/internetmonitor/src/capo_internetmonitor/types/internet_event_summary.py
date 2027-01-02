@@ -34,7 +34,7 @@ class InternetEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InternetEventSummary:
+def _deserialize_json(data: dict) -> InternetEventSummary:
     out: InternetEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> InternetEventSummary:
         import capo_internetmonitor.types.client_location
 
         out["client_location"] = (
-            capo_internetmonitor.types.client_location.deserialize_json(
+            capo_internetmonitor.types.client_location._deserialize_json(
                 data["ClientLocation"]
             )
         )

@@ -22,7 +22,7 @@ class ListConfigurationPolicyAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationPolicyAssociationsRequest) -> dict:
+def _serialize_json(value: ListConfigurationPolicyAssociationsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -31,7 +31,7 @@ def serialize_json(value: ListConfigurationPolicyAssociationsRequest) -> dict:
     if "filters" in value:
         import capo_securityhub.types.association_filters
 
-        out["Filters"] = capo_securityhub.types.association_filters.serialize_json(
+        out["Filters"] = capo_securityhub.types.association_filters._serialize_json(
             value["filters"]
         )
     return out

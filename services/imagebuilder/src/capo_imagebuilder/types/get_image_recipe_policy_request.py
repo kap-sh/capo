@@ -14,6 +14,6 @@ class GetImageRecipePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImageRecipePolicyRequest) -> dict:
+def _serialize_json(value: GetImageRecipePolicyRequest) -> dict:
     out: dict = {}
     return out

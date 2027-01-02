@@ -17,14 +17,14 @@ class OptOutSpeakerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OptOutSpeakerRequest) -> dict:
+def _serialize_aws_json_1_0(value: OptOutSpeakerRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["SpeakerId"] = value["speaker_id"]
     return out
 
 
-def redact_sensitive(value: OptOutSpeakerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: OptOutSpeakerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "speaker_id" in value:
         out["speaker_id"] = "*** Sensitive Data Redacted ***"

@@ -26,13 +26,13 @@ class UpdatePackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageRequest) -> dict:
+def _serialize_json(value: UpdatePackageRequest) -> dict:
     out: dict = {}
     out["PackageID"] = value["package_id"]
     import capo_elasticsearch_service.types.package_source
 
     out["PackageSource"] = (
-        capo_elasticsearch_service.types.package_source.serialize_json(
+        capo_elasticsearch_service.types.package_source._serialize_json(
             value["package_source"]
         )
     )

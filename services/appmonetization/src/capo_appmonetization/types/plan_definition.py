@@ -36,26 +36,28 @@ class PlanDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanDefinition) -> dict:
+def _serialize_json(value: PlanDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_appmonetization.types.billing_cycle
 
-    out["billingCycle"] = capo_appmonetization.types.billing_cycle.serialize_json(
+    out["billingCycle"] = capo_appmonetization.types.billing_cycle._serialize_json(
         value["billing_cycle"]
     )
     import capo_appmonetization.types.price
 
-    out["subscriptionPrice"] = capo_appmonetization.types.price.serialize_json(
+    out["subscriptionPrice"] = capo_appmonetization.types.price._serialize_json(
         value["subscription_price"]
     )
     if "included_quotas" in value:
         import capo_appmonetization.types.app_quota_map
 
-        out["includedQuotas"] = capo_appmonetization.types.app_quota_map.serialize_json(
-            value["included_quotas"]
+        out["includedQuotas"] = (
+            capo_appmonetization.types.app_quota_map._serialize_json(
+                value["included_quotas"]
+            )
         )
     if "tax_code" in value:
         out["taxCode"] = value["tax_code"]
@@ -63,14 +65,14 @@ def serialize_json(value: PlanDefinition) -> dict:
         import capo_appmonetization.types.payment_failure_policy
 
         out["paymentFailurePolicy"] = (
-            capo_appmonetization.types.payment_failure_policy.serialize_json(
+            capo_appmonetization.types.payment_failure_policy._serialize_json(
                 value["payment_failure_policy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PlanDefinition:
+def _deserialize_json(data: dict) -> PlanDefinition:
     out: PlanDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -82,7 +84,7 @@ def deserialize_json(data: dict) -> PlanDefinition:
         import capo_appmonetization.types.billing_cycle
 
         out["billing_cycle"] = (
-            capo_appmonetization.types.billing_cycle.deserialize_json(
+            capo_appmonetization.types.billing_cycle._deserialize_json(
                 data["billingCycle"]
             )
         )
@@ -95,7 +97,7 @@ def deserialize_json(data: dict) -> PlanDefinition:
     if data.get("subscriptionPrice") is not None:
         import capo_appmonetization.types.price
 
-        out["subscription_price"] = capo_appmonetization.types.price.deserialize_json(
+        out["subscription_price"] = capo_appmonetization.types.price._deserialize_json(
             data["subscriptionPrice"]
         )
     else:
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> PlanDefinition:
         import capo_appmonetization.types.app_quota_map
 
         out["included_quotas"] = (
-            capo_appmonetization.types.app_quota_map.deserialize_json(
+            capo_appmonetization.types.app_quota_map._deserialize_json(
                 data["includedQuotas"]
             )
         )
@@ -114,7 +116,7 @@ def deserialize_json(data: dict) -> PlanDefinition:
         import capo_appmonetization.types.payment_failure_policy
 
         out["payment_failure_policy"] = (
-            capo_appmonetization.types.payment_failure_policy.deserialize_json(
+            capo_appmonetization.types.payment_failure_policy._deserialize_json(
                 data["paymentFailurePolicy"]
             )
         )

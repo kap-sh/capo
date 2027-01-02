@@ -16,7 +16,7 @@ class GetTrustStoreCaCertificatesBundleOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTrustStoreCaCertificatesBundleOutput:
+def _deserialize_query(el: Element) -> GetTrustStoreCaCertificatesBundleOutput:
     out: GetTrustStoreCaCertificatesBundleOutput = {}  # type: ignore[typeddict-item]
     child_location = el.find("Location")
     if child_location is not None:

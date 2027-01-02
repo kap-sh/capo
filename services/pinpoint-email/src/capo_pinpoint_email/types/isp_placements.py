@@ -9,12 +9,12 @@ IspPlacements: TypeAlias = list["capo_pinpoint_email.types.isp_placement.IspPlac
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IspPlacements:
+def _deserialize_json(data: list) -> IspPlacements:
     import capo_pinpoint_email.types.isp_placement
 
     out: IspPlacements = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint_email.types.isp_placement.deserialize_json(item))
+        out.append(capo_pinpoint_email.types.isp_placement._deserialize_json(item))
     return out

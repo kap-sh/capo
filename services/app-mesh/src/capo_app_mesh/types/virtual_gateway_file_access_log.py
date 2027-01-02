@@ -17,19 +17,19 @@ class VirtualGatewayFileAccessLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayFileAccessLog) -> dict:
+def _serialize_json(value: VirtualGatewayFileAccessLog) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "format" in value:
         import capo_app_mesh.types.logging_format
 
-        out["format"] = capo_app_mesh.types.logging_format.serialize_json(
+        out["format"] = capo_app_mesh.types.logging_format._serialize_json(
             value["format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayFileAccessLog:
+def _deserialize_json(data: dict) -> VirtualGatewayFileAccessLog:
     out: VirtualGatewayFileAccessLog = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> VirtualGatewayFileAccessLog:
     if data.get("format") is not None:
         import capo_app_mesh.types.logging_format
 
-        out["format"] = capo_app_mesh.types.logging_format.deserialize_json(
+        out["format"] = capo_app_mesh.types.logging_format._deserialize_json(
             data["format"]
         )
     return out

@@ -17,18 +17,18 @@ class EncryptionKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionKey) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionKey) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_codepipeline.types.encryption_key_type
 
-    out["type"] = capo_codepipeline.types.encryption_key_type.serialize_aws_json_1_1(
+    out["type"] = capo_codepipeline.types.encryption_key_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
     out: EncryptionKey = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
         import capo_codepipeline.types.encryption_key_type
 
         out["type"] = (
-            capo_codepipeline.types.encryption_key_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.encryption_key_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -52,18 +52,18 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionKey) -> dict:
+def _serialize_cbor(value: EncryptionKey) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_codepipeline.types.encryption_key_type
 
-    out["type"] = capo_codepipeline.types.encryption_key_type.serialize_cbor(
+    out["type"] = capo_codepipeline.types.encryption_key_type._serialize_cbor(
         value["type"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionKey:
+def _deserialize_cbor(data: dict) -> EncryptionKey:
     out: EncryptionKey = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> EncryptionKey:
     if data.get("type") is not None:
         import capo_codepipeline.types.encryption_key_type
 
-        out["type"] = capo_codepipeline.types.encryption_key_type.deserialize_cbor(
+        out["type"] = capo_codepipeline.types.encryption_key_type._deserialize_cbor(
             data["type"]
         )
     else:

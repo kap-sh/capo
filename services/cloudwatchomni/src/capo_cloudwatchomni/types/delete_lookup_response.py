@@ -8,6 +8,6 @@ class DeleteLookupResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteLookupResponse:
+def _deserialize_cbor(data: dict) -> DeleteLookupResponse:
     out: DeleteLookupResponse = {}  # type: ignore[typeddict-item]
     return out

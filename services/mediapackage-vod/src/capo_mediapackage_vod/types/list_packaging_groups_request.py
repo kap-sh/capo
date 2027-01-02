@@ -17,6 +17,6 @@ class ListPackagingGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackagingGroupsRequest) -> dict:
+def _serialize_json(value: ListPackagingGroupsRequest) -> dict:
     out: dict = {}
     return out

@@ -20,18 +20,18 @@ class ApiKeys(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiKeys:
+def _deserialize_json(data: dict) -> ApiKeys:
     out: ApiKeys = {}  # type: ignore[typeddict-item]
     if data.get("warnings") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["warnings"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["warnings"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["warnings"]
         )
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_api_key
 
-        out["items"] = capo_api_gateway.types.list_of_api_key.deserialize_json(
+        out["items"] = capo_api_gateway.types.list_of_api_key._deserialize_json(
             data["item"]
         )
     if data.get("position") is not None:

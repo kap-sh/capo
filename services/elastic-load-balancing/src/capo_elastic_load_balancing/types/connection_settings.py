@@ -16,14 +16,14 @@ class ConnectionSettings(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConnectionSettings, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}IdleTimeout", str(value["idle_timeout"])))
 
 
-def deserialize_query(el: Element) -> ConnectionSettings:
+def _deserialize_query(el: Element) -> ConnectionSettings:
     out: ConnectionSettings = {}  # type: ignore[typeddict-item]
     child_idle_timeout = el.find("IdleTimeout")
     if child_idle_timeout is not None:

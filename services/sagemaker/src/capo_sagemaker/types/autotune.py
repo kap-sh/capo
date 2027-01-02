@@ -14,23 +14,23 @@ class Autotune(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Autotune) -> dict:
+def _serialize_aws_json_1_1(value: Autotune) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_sagemaker.types.autotune_mode
 
-        out["Mode"] = capo_sagemaker.types.autotune_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_sagemaker.types.autotune_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Autotune:
+def _deserialize_aws_json_1_1(data: dict) -> Autotune:
     out: Autotune = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_sagemaker.types.autotune_mode
 
-        out["mode"] = capo_sagemaker.types.autotune_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_sagemaker.types.autotune_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     return out

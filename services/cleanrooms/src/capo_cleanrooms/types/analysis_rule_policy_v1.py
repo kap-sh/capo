@@ -42,12 +42,12 @@ AnalysisRulePolicyV1: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisRulePolicyV1:
+def _deserialize_json(data: dict) -> AnalysisRulePolicyV1:
     if data.get("list") is not None:
         import capo_cleanrooms.types.analysis_rule_list
 
         return {
-            "list": capo_cleanrooms.types.analysis_rule_list.deserialize_json(
+            "list": capo_cleanrooms.types.analysis_rule_list._deserialize_json(
                 data["list"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AnalysisRulePolicyV1:
         import capo_cleanrooms.types.analysis_rule_aggregation
 
         return {
-            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation.deserialize_json(
+            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation._deserialize_json(
                 data["aggregation"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AnalysisRulePolicyV1:
         import capo_cleanrooms.types.analysis_rule_custom
 
         return {
-            "custom": capo_cleanrooms.types.analysis_rule_custom.deserialize_json(
+            "custom": capo_cleanrooms.types.analysis_rule_custom._deserialize_json(
                 data["custom"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AnalysisRulePolicyV1:
         import capo_cleanrooms.types.analysis_rule_id_mapping_table
 
         return {
-            "idMappingTable": capo_cleanrooms.types.analysis_rule_id_mapping_table.deserialize_json(
+            "idMappingTable": capo_cleanrooms.types.analysis_rule_id_mapping_table._deserialize_json(
                 data["idMappingTable"]
             )
         }

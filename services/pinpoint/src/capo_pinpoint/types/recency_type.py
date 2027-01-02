@@ -9,9 +9,9 @@ RecencyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecencyType) -> str:
+def _serialize_json(value: RecencyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecencyType:
+def _deserialize_json(data: str) -> RecencyType:
     return cast(RecencyType, data)

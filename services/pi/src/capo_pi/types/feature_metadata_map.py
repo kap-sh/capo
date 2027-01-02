@@ -12,24 +12,24 @@ FeatureMetadataMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeatureMetadataMap:
+def _deserialize_aws_json_1_1(data: dict) -> FeatureMetadataMap:
     out: FeatureMetadataMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pi.types.feature_metadata
 
-        out[key] = capo_pi.types.feature_metadata.deserialize_aws_json_1_1(value)
+        out[key] = capo_pi.types.feature_metadata._deserialize_aws_json_1_1(value)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FeatureMetadataMap:
+def _deserialize_cbor(data: dict) -> FeatureMetadataMap:
     out: FeatureMetadataMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pi.types.feature_metadata
 
-        out[key] = capo_pi.types.feature_metadata.deserialize_cbor(value)
+        out[key] = capo_pi.types.feature_metadata._deserialize_cbor(value)
     return out

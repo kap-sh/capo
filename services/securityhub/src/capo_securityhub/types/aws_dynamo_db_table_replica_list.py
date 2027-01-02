@@ -11,18 +11,18 @@ AwsDynamoDbTableReplicaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableReplicaList) -> list:
+def _serialize_json(value: AwsDynamoDbTableReplicaList) -> list:
     import capo_securityhub.types.aws_dynamo_db_table_replica
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_replica.serialize_json(item)
+            capo_securityhub.types.aws_dynamo_db_table_replica._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsDynamoDbTableReplicaList:
+def _deserialize_json(data: list) -> AwsDynamoDbTableReplicaList:
     import capo_securityhub.types.aws_dynamo_db_table_replica
 
     out: AwsDynamoDbTableReplicaList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsDynamoDbTableReplicaList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_replica.deserialize_json(item)
+            capo_securityhub.types.aws_dynamo_db_table_replica._deserialize_json(item)
         )
     return out

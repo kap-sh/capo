@@ -13,21 +13,21 @@ MetadataMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: MetadataMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: MetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_ssm.types.metadata_value
 
-        out[key] = capo_ssm.types.metadata_value.serialize_aws_json_1_1(value)
+        out[key] = capo_ssm.types.metadata_value._serialize_aws_json_1_1(value)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetadataMap:
+def _deserialize_aws_json_1_1(data: dict) -> MetadataMap:
     out: MetadataMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_ssm.types.metadata_value
 
-        out[key] = capo_ssm.types.metadata_value.deserialize_aws_json_1_1(value)
+        out[key] = capo_ssm.types.metadata_value._deserialize_aws_json_1_1(value)
     return out

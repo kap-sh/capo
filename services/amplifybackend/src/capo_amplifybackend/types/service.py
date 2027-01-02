@@ -6,9 +6,9 @@ Service: TypeAlias = Literal["COGNITO",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Service) -> str:
+def _serialize_json(value: Service) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Service:
+def _deserialize_json(data: str) -> Service:
     return cast(Service, data)

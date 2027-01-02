@@ -24,7 +24,7 @@ class OverallTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OverallTestResultItem:
+def _deserialize_json(data: dict) -> OverallTestResultItem:
     out: OverallTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("multiTurnConversation") is not None:
         out["multi_turn_conversation"] = data["multiTurnConversation"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> OverallTestResultItem:
         import capo_lex_models_v2.types.test_result_match_status_count_map
 
         out["speech_transcription_result_counts"] = (
-            capo_lex_models_v2.types.test_result_match_status_count_map.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status_count_map._deserialize_json(
                 data["speechTranscriptionResultCounts"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> OverallTestResultItem:
         import capo_lex_models_v2.types.test_result_match_status_count_map
 
         out["end_to_end_result_counts"] = (
-            capo_lex_models_v2.types.test_result_match_status_count_map.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status_count_map._deserialize_json(
                 data["endToEndResultCounts"]
             )
         )

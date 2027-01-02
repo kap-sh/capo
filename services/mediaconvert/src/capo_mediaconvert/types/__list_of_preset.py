@@ -9,12 +9,12 @@ __listOfPreset: TypeAlias = list["capo_mediaconvert.types.preset.Preset"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPreset:
+def _deserialize_json(data: list) -> __listOfPreset:
     import capo_mediaconvert.types.preset
 
     out: __listOfPreset = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.preset.deserialize_json(item))
+        out.append(capo_mediaconvert.types.preset._deserialize_json(item))
     return out

@@ -14,13 +14,13 @@ class KendraIndexConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KendraIndexConfiguration) -> dict:
+def _serialize_json(value: KendraIndexConfiguration) -> dict:
     out: dict = {}
     out["indexId"] = value["index_id"]
     return out
 
 
-def deserialize_json(data: dict) -> KendraIndexConfiguration:
+def _deserialize_json(data: dict) -> KendraIndexConfiguration:
     out: KendraIndexConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("indexId") is not None:
         out["index_id"] = data["indexId"]

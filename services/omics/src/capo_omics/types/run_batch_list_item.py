@@ -38,7 +38,7 @@ class RunBatchListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunBatchListItem:
+def _deserialize_json(data: dict) -> RunBatchListItem:
     out: RunBatchListItem = {}  # type: ignore[typeddict-item]
     if data.get("runSettingId") is not None:
         out["run_setting_id"] = data["runSettingId"]

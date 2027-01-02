@@ -24,24 +24,24 @@ class SheetVisualScopingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetVisualScopingConfiguration) -> dict:
+def _serialize_json(value: SheetVisualScopingConfiguration) -> dict:
     out: dict = {}
     out["SheetId"] = value["sheet_id"]
     import capo_quicksight.types.filter_visual_scope
 
-    out["Scope"] = capo_quicksight.types.filter_visual_scope.serialize_json(
+    out["Scope"] = capo_quicksight.types.filter_visual_scope._serialize_json(
         value["scope"]
     )
     if "visual_ids" in value:
         import capo_quicksight.types.filtered_visuals_list
 
-        out["VisualIds"] = capo_quicksight.types.filtered_visuals_list.serialize_json(
+        out["VisualIds"] = capo_quicksight.types.filtered_visuals_list._serialize_json(
             value["visual_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SheetVisualScopingConfiguration:
+def _deserialize_json(data: dict) -> SheetVisualScopingConfiguration:
     out: SheetVisualScopingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:
         out["sheet_id"] = data["SheetId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SheetVisualScopingConfiguration:
     if data.get("Scope") is not None:
         import capo_quicksight.types.filter_visual_scope
 
-        out["scope"] = capo_quicksight.types.filter_visual_scope.deserialize_json(
+        out["scope"] = capo_quicksight.types.filter_visual_scope._deserialize_json(
             data["Scope"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SheetVisualScopingConfiguration:
         import capo_quicksight.types.filtered_visuals_list
 
         out["visual_ids"] = (
-            capo_quicksight.types.filtered_visuals_list.deserialize_json(
+            capo_quicksight.types.filtered_visuals_list._deserialize_json(
                 data["VisualIds"]
             )
         )

@@ -17,13 +17,13 @@ class ListResourceGroupingRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceGroupingRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListResourceGroupingRecommendationsResponse:
     out: ListResourceGroupingRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("groupingRecommendations") is not None:
         import capo_resiliencehub.types.grouping_recommendation_list
 
         out["grouping_recommendations"] = (
-            capo_resiliencehub.types.grouping_recommendation_list.deserialize_json(
+            capo_resiliencehub.types.grouping_recommendation_list._deserialize_json(
                 data["groupingRecommendations"]
             )
         )

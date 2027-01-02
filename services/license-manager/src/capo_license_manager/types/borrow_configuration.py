@@ -17,14 +17,14 @@ class BorrowConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BorrowConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BorrowConfiguration) -> dict:
     out: dict = {}
     out["AllowEarlyCheckIn"] = value["allow_early_check_in"]
     out["MaxTimeToLiveInMinutes"] = value["max_time_to_live_in_minutes"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BorrowConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BorrowConfiguration:
     out: BorrowConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowEarlyCheckIn") is not None:
         out["allow_early_check_in"] = data["AllowEarlyCheckIn"]

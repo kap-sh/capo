@@ -34,7 +34,7 @@ class VPCEConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VPCEConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> VPCEConfiguration:
     out: VPCEConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

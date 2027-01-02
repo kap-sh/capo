@@ -19,7 +19,7 @@ class ClustersMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClustersMessage:
+def _deserialize_query(el: Element) -> ClustersMessage:
     out: ClustersMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,18 +28,18 @@ def deserialize_query(el: Element) -> ClustersMessage:
     if child_clusters is not None:
         import capo_redshift.types.cluster_list
 
-        out["clusters"] = capo_redshift.types.cluster_list.deserialize_query(
+        out["clusters"] = capo_redshift.types.cluster_list._deserialize_query(
             child_clusters
         )
     return out
 
 
-def redact_sensitive(value: ClustersMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ClustersMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "clusters" in value:
         import capo_redshift.types.cluster_list
 
-        out["clusters"] = capo_redshift.types.cluster_list.redact_sensitive(
+        out["clusters"] = capo_redshift.types.cluster_list._redact_sensitive(
             value["clusters"]
         )
     return out

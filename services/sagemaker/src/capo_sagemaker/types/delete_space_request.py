@@ -17,7 +17,7 @@ class DeleteSpaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSpaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSpaceRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]

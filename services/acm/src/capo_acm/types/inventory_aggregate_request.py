@@ -58,7 +58,7 @@ InventoryAggregateRequest: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
+def _serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InventoryAggregateRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
         import capo_acm.types.inventory_expiry_window_options
 
         return {
-            "ExpiryWindow": capo_acm.types.inventory_expiry_window_options.serialize_aws_json_1_1(
+            "ExpiryWindow": capo_acm.types.inventory_expiry_window_options._serialize_aws_json_1_1(
                 value["ExpiryWindow"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
         import capo_acm.types.inventory_issuance_type_options
 
         return {
-            "IssuanceType": capo_acm.types.inventory_issuance_type_options.serialize_aws_json_1_1(
+            "IssuanceType": capo_acm.types.inventory_issuance_type_options._serialize_aws_json_1_1(
                 value["IssuanceType"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
         import capo_acm.types.inventory_region_options
 
         return {
-            "Region": capo_acm.types.inventory_region_options.serialize_aws_json_1_1(
+            "Region": capo_acm.types.inventory_region_options._serialize_aws_json_1_1(
                 value["Region"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
         import capo_acm.types.inventory_in_use_options
 
         return {
-            "InUse": capo_acm.types.inventory_in_use_options.serialize_aws_json_1_1(
+            "InUse": capo_acm.types.inventory_in_use_options._serialize_aws_json_1_1(
                 value["InUse"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
         import capo_acm.types.inventory_key_algorithm_options
 
         return {
-            "KeyAlgorithm": capo_acm.types.inventory_key_algorithm_options.serialize_aws_json_1_1(
+            "KeyAlgorithm": capo_acm.types.inventory_key_algorithm_options._serialize_aws_json_1_1(
                 value["KeyAlgorithm"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: InventoryAggregateRequest) -> dict:
         import capo_acm.types.inventory_highest_finding_severity_options
 
         return {
-            "HighestFindingSeverity": capo_acm.types.inventory_highest_finding_severity_options.serialize_aws_json_1_1(
+            "HighestFindingSeverity": capo_acm.types.inventory_highest_finding_severity_options._serialize_aws_json_1_1(
                 value["HighestFindingSeverity"]
             )
         }

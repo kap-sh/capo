@@ -45,7 +45,7 @@ class DescribedUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedUser:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedUser:
     out: DescribedUser = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedUser:
         import capo_transfer.types.home_directory_mappings
 
         out["home_directory_mappings"] = (
-            capo_transfer.types.home_directory_mappings.deserialize_aws_json_1_1(
+            capo_transfer.types.home_directory_mappings._deserialize_aws_json_1_1(
                 data["HomeDirectoryMappings"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedUser:
         import capo_transfer.types.home_directory_type
 
         out["home_directory_type"] = (
-            capo_transfer.types.home_directory_type.deserialize_aws_json_1_1(
+            capo_transfer.types.home_directory_type._deserialize_aws_json_1_1(
                 data["HomeDirectoryType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedUser:
         import capo_transfer.types.posix_profile
 
         out["posix_profile"] = (
-            capo_transfer.types.posix_profile.deserialize_aws_json_1_1(
+            capo_transfer.types.posix_profile._deserialize_aws_json_1_1(
                 data["PosixProfile"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedUser:
         import capo_transfer.types.ssh_public_keys
 
         out["ssh_public_keys"] = (
-            capo_transfer.types.ssh_public_keys.deserialize_aws_json_1_1(
+            capo_transfer.types.ssh_public_keys._deserialize_aws_json_1_1(
                 data["SshPublicKeys"]
             )
         )
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
     return out

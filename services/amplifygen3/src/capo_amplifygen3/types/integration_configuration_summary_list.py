@@ -11,7 +11,7 @@ IntegrationConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntegrationConfigurationSummaryList:
+def _deserialize_json(data: list) -> IntegrationConfigurationSummaryList:
     import capo_amplifygen3.types.integration_configuration_summary
 
     out: IntegrationConfigurationSummaryList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> IntegrationConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.integration_configuration_summary.deserialize_json(
+            capo_amplifygen3.types.integration_configuration_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: IntegrationConfigurationSummaryList) -> list[Any]:
+def _redact_sensitive(value: IntegrationConfigurationSummaryList) -> list[Any]:
     import capo_amplifygen3.types.integration_configuration_summary
 
     return [
-        capo_amplifygen3.types.integration_configuration_summary.redact_sensitive(item)
+        capo_amplifygen3.types.integration_configuration_summary._redact_sensitive(item)
         for item in value
     ]

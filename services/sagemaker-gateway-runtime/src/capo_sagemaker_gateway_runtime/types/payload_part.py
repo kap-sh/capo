@@ -18,12 +18,12 @@ class PayloadPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PayloadPart:
+def _deserialize_json(data: dict) -> PayloadPart:
     out: PayloadPart = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_json(message: Message) -> PayloadPart:
+def _deserialize_event_json(message: Message) -> PayloadPart:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: PayloadPart = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_event_json(message: Message) -> PayloadPart:
     return out
 
 
-def redact_sensitive(value: PayloadPart) -> dict[str, Any]:
+def _redact_sensitive(value: PayloadPart) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bytes" in value:
         out["bytes"] = "*** Sensitive Data Redacted ***"

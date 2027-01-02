@@ -17,12 +17,12 @@ class ListProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListProfilesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListProfilesResponse:
     out: ListProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("profiles") is not None:
         import capo_b2bi.types.profile_list
 
-        out["profiles"] = capo_b2bi.types.profile_list.deserialize_aws_json_1_0(
+        out["profiles"] = capo_b2bi.types.profile_list._deserialize_aws_json_1_0(
             data["profiles"]
         )
     else:

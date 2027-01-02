@@ -20,7 +20,7 @@ class PersonMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PersonMatch:
+def _deserialize_aws_json_1_1(data: dict) -> PersonMatch:
     out: PersonMatch = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> PersonMatch:
     if data.get("Person") is not None:
         import capo_rekognition.types.person_detail
 
-        out["person"] = capo_rekognition.types.person_detail.deserialize_aws_json_1_1(
+        out["person"] = capo_rekognition.types.person_detail._deserialize_aws_json_1_1(
             data["Person"]
         )
     if data.get("FaceMatches") is not None:
         import capo_rekognition.types.face_match_list
 
         out["face_matches"] = (
-            capo_rekognition.types.face_match_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_match_list._deserialize_aws_json_1_1(
                 data["FaceMatches"]
             )
         )

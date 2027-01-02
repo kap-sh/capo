@@ -17,12 +17,12 @@ class SearchProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchProfilesResponse:
+def _deserialize_json(data: dict) -> SearchProfilesResponse:
     out: SearchProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.profile_list
 
-        out["items"] = capo_customer_profiles.types.profile_list.deserialize_json(
+        out["items"] = capo_customer_profiles.types.profile_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> SearchProfilesResponse:
     return out
 
 
-def redact_sensitive(value: SearchProfilesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchProfilesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_customer_profiles.types.profile_list
 
-        out["items"] = capo_customer_profiles.types.profile_list.redact_sensitive(
+        out["items"] = capo_customer_profiles.types.profile_list._redact_sensitive(
             value["items"]
         )
     return out

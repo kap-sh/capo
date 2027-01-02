@@ -9,20 +9,20 @@ ObservationList: TypeAlias = list["capo_cloudwatchomni.types.observation.Observa
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ObservationList:
+def _deserialize_cbor(data: list) -> ObservationList:
     import capo_cloudwatchomni.types.observation
 
     out: ObservationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.observation.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.observation._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ObservationList) -> list[Any]:
+def _redact_sensitive(value: ObservationList) -> list[Any]:
     import capo_cloudwatchomni.types.observation
 
     return [
-        capo_cloudwatchomni.types.observation.redact_sensitive(item) for item in value
+        capo_cloudwatchomni.types.observation._redact_sensitive(item) for item in value
     ]

@@ -23,12 +23,12 @@ class RestoreTestingPlanForCreate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreTestingPlanForCreate) -> dict:
+def _serialize_json(value: RestoreTestingPlanForCreate) -> dict:
     out: dict = {}
     import capo_backup.types.restore_testing_recovery_point_selection
 
     out["RecoveryPointSelection"] = (
-        capo_backup.types.restore_testing_recovery_point_selection.serialize_json(
+        capo_backup.types.restore_testing_recovery_point_selection._serialize_json(
             value["recovery_point_selection"]
         )
     )

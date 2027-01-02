@@ -173,7 +173,7 @@ class DirectoryServiceDataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DirectoryServiceDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -264,7 +264,7 @@ class DirectoryServiceDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddGroupMember")
         )
         input_: capo_directory_service_data.types.add_group_member_request.AddGroupMemberRequest = {
@@ -350,13 +350,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.create_group_request
 
-            return (
-                capo_directory_service_data.types.create_group_request.redact_sensitive(
-                    input_
-                )
+            return capo_directory_service_data.types.create_group_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateGroup", redact_input=_redact_input),
         )
@@ -449,12 +447,12 @@ class DirectoryServiceDataClient:
             import capo_directory_service_data.types.create_user_request
 
             return (
-                capo_directory_service_data.types.create_user_request.redact_sensitive(
+                capo_directory_service_data.types.create_user_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_directory_service_data.types.create_user_request.CreateUserRequest = {
@@ -529,7 +527,7 @@ class DirectoryServiceDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_directory_service_data.types.delete_group_request.DeleteGroupRequest = {
@@ -596,7 +594,7 @@ class DirectoryServiceDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_directory_service_data.types.delete_user_request.DeleteUserRequest = {
@@ -669,11 +667,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.describe_group_result
 
-            return capo_directory_service_data.types.describe_group_result.redact_sensitive(
+            return capo_directory_service_data.types.describe_group_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeGroup", redact_output=_redact_output),
         )
@@ -748,13 +746,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.describe_user_result
 
-            return (
-                capo_directory_service_data.types.describe_user_result.redact_sensitive(
-                    output
-                )
+            return capo_directory_service_data.types.describe_user_result._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeUser", redact_output=_redact_output),
         )
@@ -823,7 +819,7 @@ class DirectoryServiceDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableUser")
         )
         input_: capo_directory_service_data.types.disable_user_request.DisableUserRequest = {
@@ -902,7 +898,7 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.list_group_members_request
 
-            return capo_directory_service_data.types.list_group_members_request.redact_sensitive(
+            return capo_directory_service_data.types.list_group_members_request._redact_sensitive(
                 input_
             )
 
@@ -911,11 +907,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.list_group_members_result
 
-            return capo_directory_service_data.types.list_group_members_result.redact_sensitive(
+            return capo_directory_service_data.types.list_group_members_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListGroupMembers",
@@ -1034,7 +1030,7 @@ class DirectoryServiceDataClient:
             import capo_directory_service_data.types.list_groups_request
 
             return (
-                capo_directory_service_data.types.list_groups_request.redact_sensitive(
+                capo_directory_service_data.types.list_groups_request._redact_sensitive(
                     input_
                 )
             )
@@ -1045,12 +1041,12 @@ class DirectoryServiceDataClient:
             import capo_directory_service_data.types.list_groups_result
 
             return (
-                capo_directory_service_data.types.list_groups_result.redact_sensitive(
+                capo_directory_service_data.types.list_groups_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListGroups", redact_input=_redact_input, redact_output=_redact_output
@@ -1164,7 +1160,7 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.list_groups_for_member_request
 
-            return capo_directory_service_data.types.list_groups_for_member_request.redact_sensitive(
+            return capo_directory_service_data.types.list_groups_for_member_request._redact_sensitive(
                 input_
             )
 
@@ -1173,11 +1169,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.list_groups_for_member_result
 
-            return capo_directory_service_data.types.list_groups_for_member_result.redact_sensitive(
+            return capo_directory_service_data.types.list_groups_for_member_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListGroupsForMember",
@@ -1296,7 +1292,7 @@ class DirectoryServiceDataClient:
             import capo_directory_service_data.types.list_users_request
 
             return (
-                capo_directory_service_data.types.list_users_request.redact_sensitive(
+                capo_directory_service_data.types.list_users_request._redact_sensitive(
                     input_
                 )
             )
@@ -1306,11 +1302,13 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.list_users_result
 
-            return capo_directory_service_data.types.list_users_result.redact_sensitive(
-                output
+            return (
+                capo_directory_service_data.types.list_users_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -1416,7 +1414,7 @@ class DirectoryServiceDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveGroupMember")
         )
         input_: capo_directory_service_data.types.remove_group_member_request.RemoveGroupMemberRequest = {
@@ -1497,7 +1495,7 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.search_groups_request
 
-            return capo_directory_service_data.types.search_groups_request.redact_sensitive(
+            return capo_directory_service_data.types.search_groups_request._redact_sensitive(
                 input_
             )
 
@@ -1506,13 +1504,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.search_groups_result
 
-            return (
-                capo_directory_service_data.types.search_groups_result.redact_sensitive(
-                    output
-                )
+            return capo_directory_service_data.types.search_groups_result._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchGroups", redact_input=_redact_input, redact_output=_redact_output
@@ -1631,10 +1627,8 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.search_users_request
 
-            return (
-                capo_directory_service_data.types.search_users_request.redact_sensitive(
-                    input_
-                )
+            return capo_directory_service_data.types.search_users_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -1643,12 +1637,12 @@ class DirectoryServiceDataClient:
             import capo_directory_service_data.types.search_users_result
 
             return (
-                capo_directory_service_data.types.search_users_result.redact_sensitive(
+                capo_directory_service_data.types.search_users_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -1777,13 +1771,11 @@ class DirectoryServiceDataClient:
         ) -> dict[str, Any]:
             import capo_directory_service_data.types.update_group_request
 
-            return (
-                capo_directory_service_data.types.update_group_request.redact_sensitive(
-                    input_
-                )
+            return capo_directory_service_data.types.update_group_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateGroup", redact_input=_redact_input),
         )
@@ -1883,12 +1875,12 @@ class DirectoryServiceDataClient:
             import capo_directory_service_data.types.update_user_request
 
             return (
-                capo_directory_service_data.types.update_user_request.redact_sensitive(
+                capo_directory_service_data.types.update_user_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser", redact_input=_redact_input)
         )
         input_: capo_directory_service_data.types.update_user_request.UpdateUserRequest = {

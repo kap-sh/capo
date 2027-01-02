@@ -18,12 +18,12 @@ class ListLinkRoutingRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLinkRoutingRulesResponse:
+def _deserialize_json(data: dict) -> ListLinkRoutingRulesResponse:
     out: ListLinkRoutingRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_rtbfabric.types.link_routing_rule_list
 
-        out["rules"] = capo_rtbfabric.types.link_routing_rule_list.deserialize_json(
+        out["rules"] = capo_rtbfabric.types.link_routing_rule_list._deserialize_json(
             data["rules"]
         )
     if data.get("nextToken") is not None:

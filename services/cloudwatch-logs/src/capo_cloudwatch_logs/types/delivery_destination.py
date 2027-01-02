@@ -37,7 +37,7 @@ class DeliveryDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
+def _deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
     out: DeliveryDestination = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
         import capo_cloudwatch_logs.types.delivery_destination_type
 
         out["delivery_destination_type"] = (
-            capo_cloudwatch_logs.types.delivery_destination_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_type._deserialize_aws_json_1_1(
                 data["deliveryDestinationType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
         import capo_cloudwatch_logs.types.output_format
 
         out["output_format"] = (
-            capo_cloudwatch_logs.types.output_format.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.output_format._deserialize_aws_json_1_1(
                 data["outputFormat"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
         import capo_cloudwatch_logs.types.delivery_destination_configuration
 
         out["delivery_destination_configuration"] = (
-            capo_cloudwatch_logs.types.delivery_destination_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_configuration._deserialize_aws_json_1_1(
                 data["deliveryDestinationConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
     if data.get("tags") is not None:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

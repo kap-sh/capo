@@ -128,7 +128,7 @@ class InferenceResource:
             import capo_bedrock_agent_runtime.types.invoke_agent_request
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_agent_request.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_agent_request._redact_sensitive(
                     input_
                 )
             )
@@ -138,13 +138,11 @@ class InferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.invoke_agent_response
 
-            return (
-                capo_bedrock_agent_runtime.types.invoke_agent_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_agent_runtime.types.invoke_agent_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeAgent", redact_input=_redact_input, redact_output=_redact_output
@@ -273,7 +271,7 @@ class AsyncInferenceResource:
             import capo_bedrock_agent_runtime.types.invoke_agent_request
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_agent_request.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_agent_request._redact_sensitive(
                     input_
                 )
             )
@@ -283,13 +281,11 @@ class AsyncInferenceResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.invoke_agent_response
 
-            return (
-                capo_bedrock_agent_runtime.types.invoke_agent_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_agent_runtime.types.invoke_agent_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeAgent", redact_input=_redact_input, redact_output=_redact_output

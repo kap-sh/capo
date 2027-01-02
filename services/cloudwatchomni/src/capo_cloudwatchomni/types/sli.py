@@ -24,7 +24,7 @@ Sli: TypeAlias = SliEventsMember | SliPeriodsMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Sli) -> dict:
+def _serialize_cbor(value: Sli) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Sli: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_cbor(value: Sli) -> dict:
         import capo_cloudwatchomni.types.sli_events
 
         return {
-            "events": capo_cloudwatchomni.types.sli_events.serialize_cbor(
+            "events": capo_cloudwatchomni.types.sli_events._serialize_cbor(
                 value["events"]
             )
         }
@@ -41,7 +41,7 @@ def serialize_cbor(value: Sli) -> dict:
         import capo_cloudwatchomni.types.sli_periods
 
         return {
-            "periods": capo_cloudwatchomni.types.sli_periods.serialize_cbor(
+            "periods": capo_cloudwatchomni.types.sli_periods._serialize_cbor(
                 value["periods"]
             )
         }
@@ -49,12 +49,12 @@ def serialize_cbor(value: Sli) -> dict:
         raise SerializationError("Sli: no variant present")
 
 
-def deserialize_cbor(data: dict) -> Sli:
+def _deserialize_cbor(data: dict) -> Sli:
     if data.get("events") is not None:
         import capo_cloudwatchomni.types.sli_events
 
         return {
-            "events": capo_cloudwatchomni.types.sli_events.deserialize_cbor(
+            "events": capo_cloudwatchomni.types.sli_events._deserialize_cbor(
                 data["events"]
             )
         }
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> Sli:
         import capo_cloudwatchomni.types.sli_periods
 
         return {
-            "periods": capo_cloudwatchomni.types.sli_periods.deserialize_cbor(
+            "periods": capo_cloudwatchomni.types.sli_periods._deserialize_cbor(
                 data["periods"]
             )
         }

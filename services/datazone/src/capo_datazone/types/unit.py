@@ -8,11 +8,11 @@ class Unit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Unit) -> dict:
+def _serialize_json(value: Unit) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Unit:
+def _deserialize_json(data: dict) -> Unit:
     out: Unit = {}  # type: ignore[typeddict-item]
     return out

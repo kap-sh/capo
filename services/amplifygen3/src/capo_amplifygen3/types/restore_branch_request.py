@@ -18,12 +18,12 @@ class RestoreBranchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreBranchRequest) -> dict:
+def _serialize_json(value: RestoreBranchRequest) -> dict:
     out: dict = {}
     out["BranchArn"] = value["branch_arn"]
     import capo_amplifygen3.types._prelude.timestamp
 
-    out["RestoreToTime"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
+    out["RestoreToTime"] = capo_amplifygen3.types._prelude.timestamp._serialize_json(
         value["restore_to_time"]
     )
     return out

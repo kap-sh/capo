@@ -14,9 +14,9 @@ Eac3AtmosDynamicRangeCompressionRf: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosDynamicRangeCompressionRf) -> str:
+def _serialize_json(value: Eac3AtmosDynamicRangeCompressionRf) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3AtmosDynamicRangeCompressionRf:
+def _deserialize_json(data: str) -> Eac3AtmosDynamicRangeCompressionRf:
     return cast(Eac3AtmosDynamicRangeCompressionRf, data)

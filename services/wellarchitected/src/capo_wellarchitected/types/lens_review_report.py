@@ -18,7 +18,7 @@ class LensReviewReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LensReviewReport:
+def _deserialize_json(data: dict) -> LensReviewReport:
     out: LensReviewReport = {}  # type: ignore[typeddict-item]
     if data.get("LensAlias") is not None:
         out["lens_alias"] = data["LensAlias"]

@@ -13,7 +13,7 @@ class UpdateSMBSecurityStrategyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSMBSecurityStrategyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSMBSecurityStrategyOutput:
     out: UpdateSMBSecurityStrategyOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]

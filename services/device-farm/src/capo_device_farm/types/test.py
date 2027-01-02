@@ -42,7 +42,7 @@ class Test(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Test:
+def _deserialize_aws_json_1_1(data: dict) -> Test:
     out: Test = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,20 +51,20 @@ def deserialize_aws_json_1_1(data: dict) -> Test:
     if data.get("type") is not None:
         import capo_device_farm.types.test_type
 
-        out["type"] = capo_device_farm.types.test_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.test_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("status") is not None:
         import capo_device_farm.types.execution_status
 
         out["status"] = (
-            capo_device_farm.types.execution_status.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -72,26 +72,26 @@ def deserialize_aws_json_1_1(data: dict) -> Test:
         import capo_device_farm.types.execution_result
 
         out["result"] = (
-            capo_device_farm.types.execution_result.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_result._deserialize_aws_json_1_1(
                 data["result"]
             )
         )
     if data.get("started") is not None:
         import capo_device_farm.types.date_time
 
-        out["started"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["started"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["started"]
         )
     if data.get("stopped") is not None:
         import capo_device_farm.types.date_time
 
-        out["stopped"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["stopped"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["stopped"]
         )
     if data.get("counters") is not None:
         import capo_device_farm.types.counters
 
-        out["counters"] = capo_device_farm.types.counters.deserialize_aws_json_1_1(
+        out["counters"] = capo_device_farm.types.counters._deserialize_aws_json_1_1(
             data["counters"]
         )
     if data.get("message") is not None:
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> Test:
         import capo_device_farm.types.device_minutes
 
         out["device_minutes"] = (
-            capo_device_farm.types.device_minutes.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_minutes._deserialize_aws_json_1_1(
                 data["deviceMinutes"]
             )
         )

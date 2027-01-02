@@ -41,7 +41,7 @@ class VerificationMessageTemplateType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerificationMessageTemplateType) -> dict:
+def _serialize_aws_json_1_1(value: VerificationMessageTemplateType) -> dict:
     out: dict = {}
     if "sms_message" in value:
         out["SmsMessage"] = value["sms_message"]
@@ -57,14 +57,14 @@ def serialize_aws_json_1_1(value: VerificationMessageTemplateType) -> dict:
         import capo_cognito_identity_provider.types.default_email_option_type
 
         out["DefaultEmailOption"] = (
-            capo_cognito_identity_provider.types.default_email_option_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.default_email_option_type._serialize_aws_json_1_1(
                 value["default_email_option"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VerificationMessageTemplateType:
+def _deserialize_aws_json_1_1(data: dict) -> VerificationMessageTemplateType:
     out: VerificationMessageTemplateType = {}  # type: ignore[typeddict-item]
     if data.get("SmsMessage") is not None:
         out["sms_message"] = data["SmsMessage"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> VerificationMessageTemplateType:
         import capo_cognito_identity_provider.types.default_email_option_type
 
         out["default_email_option"] = (
-            capo_cognito_identity_provider.types.default_email_option_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.default_email_option_type._deserialize_aws_json_1_1(
                 data["DefaultEmailOption"]
             )
         )

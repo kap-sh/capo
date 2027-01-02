@@ -21,7 +21,7 @@ class GetRouterInputThumbnailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRouterInputThumbnailResponse:
+def _deserialize_json(data: dict) -> GetRouterInputThumbnailResponse:
     out: GetRouterInputThumbnailResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetRouterInputThumbnailResponse:
         import capo_mediaconnect.types.router_input_thumbnail_details
 
         out["thumbnail_details"] = (
-            capo_mediaconnect.types.router_input_thumbnail_details.deserialize_json(
+            capo_mediaconnect.types.router_input_thumbnail_details._deserialize_json(
                 data["thumbnailDetails"]
             )
         )

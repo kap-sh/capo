@@ -14,14 +14,14 @@ class AwsJobPresignedUrlConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsJobPresignedUrlConfig) -> dict:
+def _serialize_json(value: AwsJobPresignedUrlConfig) -> dict:
     out: dict = {}
     if "expires_in_sec" in value:
         out["expiresInSec"] = value["expires_in_sec"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsJobPresignedUrlConfig:
+def _deserialize_json(data: dict) -> AwsJobPresignedUrlConfig:
     out: AwsJobPresignedUrlConfig = {}  # type: ignore[typeddict-item]
     if data.get("expiresInSec") is not None:
         out["expires_in_sec"] = data["expiresInSec"]

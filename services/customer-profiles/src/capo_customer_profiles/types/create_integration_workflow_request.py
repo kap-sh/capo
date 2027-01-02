@@ -31,17 +31,17 @@ class CreateIntegrationWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationWorkflowRequest) -> dict:
+def _serialize_json(value: CreateIntegrationWorkflowRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.workflow_type
 
-    out["WorkflowType"] = capo_customer_profiles.types.workflow_type.serialize_json(
+    out["WorkflowType"] = capo_customer_profiles.types.workflow_type._serialize_json(
         value["workflow_type"]
     )
     import capo_customer_profiles.types.integration_config
 
     out["IntegrationConfig"] = (
-        capo_customer_profiles.types.integration_config.serialize_json(
+        capo_customer_profiles.types.integration_config._serialize_json(
             value["integration_config"]
         )
     )
@@ -50,17 +50,19 @@ def serialize_json(value: CreateIntegrationWorkflowRequest) -> dict:
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateIntegrationWorkflowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntegrationWorkflowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "integration_config" in value:
         import capo_customer_profiles.types.integration_config
 
         out["integration_config"] = (
-            capo_customer_profiles.types.integration_config.redact_sensitive(
+            capo_customer_profiles.types.integration_config._redact_sensitive(
                 value["integration_config"]
             )
         )

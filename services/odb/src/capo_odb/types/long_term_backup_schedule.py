@@ -22,14 +22,14 @@ class LongTermBackupSchedule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LongTermBackupSchedule) -> dict:
+def _serialize_aws_json_1_0(value: LongTermBackupSchedule) -> dict:
     out: dict = {}
     if "is_disabled" in value:
         out["isDisabled"] = value["is_disabled"]
     if "repeat_cadence" in value:
         import capo_odb.types.repeat_cadence
 
-        out["repeatCadence"] = capo_odb.types.repeat_cadence.serialize_aws_json_1_0(
+        out["repeatCadence"] = capo_odb.types.repeat_cadence._serialize_aws_json_1_0(
             value["repeat_cadence"]
         )
     if "retention_period_in_days" in value:
@@ -43,14 +43,14 @@ def serialize_aws_json_1_0(value: LongTermBackupSchedule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LongTermBackupSchedule:
+def _deserialize_aws_json_1_0(data: dict) -> LongTermBackupSchedule:
     out: LongTermBackupSchedule = {}  # type: ignore[typeddict-item]
     if data.get("isDisabled") is not None:
         out["is_disabled"] = data["isDisabled"]
     if data.get("repeatCadence") is not None:
         import capo_odb.types.repeat_cadence
 
-        out["repeat_cadence"] = capo_odb.types.repeat_cadence.deserialize_aws_json_1_0(
+        out["repeat_cadence"] = capo_odb.types.repeat_cadence._deserialize_aws_json_1_0(
             data["repeatCadence"]
         )
     if data.get("retentionPeriodInDays") is not None:

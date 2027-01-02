@@ -30,12 +30,12 @@ IdentityDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdentityDetails:
+def _deserialize_aws_json_1_0(data: dict) -> IdentityDetails:
     if data.get("ssoIdentityDetails") is not None:
         import capo_kiro_admin.types.sso_identity_details
 
         return {
-            "ssoIdentityDetails": capo_kiro_admin.types.sso_identity_details.deserialize_aws_json_1_0(
+            "ssoIdentityDetails": capo_kiro_admin.types.sso_identity_details._deserialize_aws_json_1_0(
                 data["ssoIdentityDetails"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdentityDetails:
         import capo_kiro_admin.types.external_identity_details
 
         return {
-            "externalIdentityDetails": capo_kiro_admin.types.external_identity_details.deserialize_aws_json_1_0(
+            "externalIdentityDetails": capo_kiro_admin.types.external_identity_details._deserialize_aws_json_1_0(
                 data["externalIdentityDetails"]
             )
         }
@@ -57,12 +57,12 @@ def deserialize_aws_json_1_0(data: dict) -> IdentityDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdentityDetails:
+def _deserialize_cbor(data: dict) -> IdentityDetails:
     if data.get("ssoIdentityDetails") is not None:
         import capo_kiro_admin.types.sso_identity_details
 
         return {
-            "ssoIdentityDetails": capo_kiro_admin.types.sso_identity_details.deserialize_cbor(
+            "ssoIdentityDetails": capo_kiro_admin.types.sso_identity_details._deserialize_cbor(
                 data["ssoIdentityDetails"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> IdentityDetails:
         import capo_kiro_admin.types.external_identity_details
 
         return {
-            "externalIdentityDetails": capo_kiro_admin.types.external_identity_details.deserialize_cbor(
+            "externalIdentityDetails": capo_kiro_admin.types.external_identity_details._deserialize_cbor(
                 data["externalIdentityDetails"]
             )
         }
@@ -83,13 +83,13 @@ def deserialize_cbor(data: dict) -> IdentityDetails:
         raise DeserializationError("IdentityDetails: no recognized variant key")
 
 
-def redact_sensitive(value: IdentityDetails) -> dict[str, Any]:
+def _redact_sensitive(value: IdentityDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "externalIdentityDetails" in value:
         import capo_kiro_admin.types.external_identity_details
 
         out["externalIdentityDetails"] = (
-            capo_kiro_admin.types.external_identity_details.redact_sensitive(
+            capo_kiro_admin.types.external_identity_details._redact_sensitive(
                 value["externalIdentityDetails"]
             )
         )

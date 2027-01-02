@@ -17,7 +17,7 @@ class DeleteApplianceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteApplianceOutput:
+def _deserialize_json(data: dict) -> DeleteApplianceOutput:
     out: DeleteApplianceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DeleteApplianceOutput:
         import capo_backup_external.types.appliance_management_status
 
         out["appliance_management_status"] = (
-            capo_backup_external.types.appliance_management_status.deserialize_json(
+            capo_backup_external.types.appliance_management_status._deserialize_json(
                 data["ApplianceManagementStatus"]
             )
         )

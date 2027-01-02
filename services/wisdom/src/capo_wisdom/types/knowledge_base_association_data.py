@@ -17,7 +17,7 @@ class KnowledgeBaseAssociationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseAssociationData:
+def _deserialize_json(data: dict) -> KnowledgeBaseAssociationData:
     out: KnowledgeBaseAssociationData = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]

@@ -8,6 +8,6 @@ class RejectInputDeviceTransferResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RejectInputDeviceTransferResponse:
+def _deserialize_json(data: dict) -> RejectInputDeviceTransferResponse:
     out: RejectInputDeviceTransferResponse = {}  # type: ignore[typeddict-item]
     return out

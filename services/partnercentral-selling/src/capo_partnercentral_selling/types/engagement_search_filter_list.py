@@ -11,24 +11,24 @@ EngagementSearchFilterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSearchFilterList) -> list:
+def _serialize_aws_json_1_0(value: EngagementSearchFilterList) -> list:
     import capo_partnercentral_selling.types.engagement_search_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.engagement_search_filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_filter._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EngagementSearchFilterList) -> list[Any]:
+def _redact_sensitive(value: EngagementSearchFilterList) -> list[Any]:
     import capo_partnercentral_selling.types.engagement_search_filter
 
     return [
-        capo_partnercentral_selling.types.engagement_search_filter.redact_sensitive(
+        capo_partnercentral_selling.types.engagement_search_filter._redact_sensitive(
             item
         )
         for item in value

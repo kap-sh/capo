@@ -194,7 +194,7 @@ class AsyncSageMakerGeospatialClient:
         self.raster_data_collection = AsyncRasterDataCollection(self)
         self.vector_enrichment_job = AsyncVectorEnrichmentJob(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -266,7 +266,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_sagemaker_geospatial.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -318,7 +318,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_sagemaker_geospatial.types.tag_resource_request.TagResourceRequest = {
@@ -373,7 +373,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_sagemaker_geospatial.types.untag_resource_request.UntagResourceRequest = {
@@ -443,7 +443,7 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.start_earth_observation_job_input
 
-            return capo_sagemaker_geospatial.types.start_earth_observation_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.start_earth_observation_job_input._redact_sensitive(
                 input_
             )
 
@@ -452,11 +452,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.start_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.start_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.start_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartEarthObservationJob",
@@ -526,11 +526,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.get_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.get_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.get_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEarthObservationJob", redact_output=_redact_output),
         )
@@ -582,7 +582,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.delete_earth_observation_job_input.DeleteEarthObservationJobInput = {
@@ -651,7 +651,7 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_earth_observation_job_input
 
-            return capo_sagemaker_geospatial.types.list_earth_observation_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_earth_observation_job_input._redact_sensitive(
                 input_
             )
 
@@ -660,11 +660,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_earth_observation_job_output
 
-            return capo_sagemaker_geospatial.types.list_earth_observation_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_earth_observation_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEarthObservationJobs",
@@ -771,7 +771,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.export_earth_observation_job_input.ExportEarthObservationJobInput = {
@@ -862,11 +862,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.get_tile_output
 
-            return capo_sagemaker_geospatial.types.get_tile_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.get_tile_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTile", redact_output=_redact_output)
         )
         input_: capo_sagemaker_geospatial.types.get_tile_input.GetTileInput = {
@@ -936,7 +936,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEarthObservationJob")
         )
         input_: capo_sagemaker_geospatial.types.stop_earth_observation_job_input.StopEarthObservationJobInput = {
@@ -986,7 +986,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRasterDataCollection")
         )
         input_: capo_sagemaker_geospatial.types.get_raster_data_collection_input.GetRasterDataCollectionInput = {
@@ -1045,7 +1045,7 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_raster_data_collections_input
 
-            return capo_sagemaker_geospatial.types.list_raster_data_collections_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_raster_data_collections_input._redact_sensitive(
                 input_
             )
 
@@ -1054,11 +1054,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_raster_data_collections_output
 
-            return capo_sagemaker_geospatial.types.list_raster_data_collections_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_raster_data_collections_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListRasterDataCollections",
@@ -1150,7 +1150,7 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.search_raster_data_collection_input
 
-            return capo_sagemaker_geospatial.types.search_raster_data_collection_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.search_raster_data_collection_input._redact_sensitive(
                 input_
             )
 
@@ -1159,11 +1159,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.search_raster_data_collection_output
 
-            return capo_sagemaker_geospatial.types.search_raster_data_collection_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.search_raster_data_collection_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchRasterDataCollection",
@@ -1259,7 +1259,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.start_vector_enrichment_job_input.StartVectorEnrichmentJobInput = {
@@ -1319,7 +1319,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.get_vector_enrichment_job_input.GetVectorEnrichmentJobInput = {
@@ -1370,7 +1370,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.delete_vector_enrichment_job_input.DeleteVectorEnrichmentJobInput = {
@@ -1437,7 +1437,7 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_vector_enrichment_job_input
 
-            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_input._redact_sensitive(
                 input_
             )
 
@@ -1446,11 +1446,11 @@ class AsyncSageMakerGeospatialClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_vector_enrichment_job_output
 
-            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListVectorEnrichmentJobs",
@@ -1553,7 +1553,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.export_vector_enrichment_job_input.ExportVectorEnrichmentJobInput = {
@@ -1609,7 +1609,7 @@ class AsyncSageMakerGeospatialClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.stop_vector_enrichment_job_input.StopVectorEnrichmentJobInput = {

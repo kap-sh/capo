@@ -11,7 +11,7 @@ UtilizationsByTime: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UtilizationsByTime:
+def _deserialize_aws_json_1_1(data: list) -> UtilizationsByTime:
     import capo_cost_explorer.types.utilization_by_time
 
     out: UtilizationsByTime = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> UtilizationsByTime:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.utilization_by_time.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.utilization_by_time._deserialize_aws_json_1_1(item)
         )
     return out

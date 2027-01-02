@@ -16,14 +16,14 @@ class ResponseHeadersPolicyRemoveHeader(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyRemoveHeader, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Header").text = str(value["header"])
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyRemoveHeader:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyRemoveHeader:
     out: ResponseHeadersPolicyRemoveHeader = {}  # type: ignore[typeddict-item]
     child_header = el.find("Header")
     if child_header is not None:

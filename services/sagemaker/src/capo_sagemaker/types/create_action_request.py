@@ -42,14 +42,14 @@ class CreateActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateActionRequest) -> dict:
     out: dict = {}
     if "action_name" in value:
         out["ActionName"] = value["action_name"]
     if "source" in value:
         import capo_sagemaker.types.action_source
 
-        out["Source"] = capo_sagemaker.types.action_source.serialize_aws_json_1_1(
+        out["Source"] = capo_sagemaker.types.action_source._serialize_aws_json_1_1(
             value["source"]
         )
     if "action_type" in value:
@@ -59,14 +59,14 @@ def serialize_aws_json_1_1(value: CreateActionRequest) -> dict:
     if "status" in value:
         import capo_sagemaker.types.action_status
 
-        out["Status"] = capo_sagemaker.types.action_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sagemaker.types.action_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "properties" in value:
         import capo_sagemaker.types.lineage_entity_parameters
 
         out["Properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.lineage_entity_parameters._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -74,14 +74,14 @@ def serialize_aws_json_1_1(value: CreateActionRequest) -> dict:
         import capo_sagemaker.types.metadata_properties
 
         out["MetadataProperties"] = (
-            capo_sagemaker.types.metadata_properties.serialize_aws_json_1_1(
+            capo_sagemaker.types.metadata_properties._serialize_aws_json_1_1(
                 value["metadata_properties"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

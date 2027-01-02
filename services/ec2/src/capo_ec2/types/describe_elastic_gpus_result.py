@@ -22,13 +22,13 @@ class DescribeElasticGpusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeElasticGpusResult:
+def _deserialize_ec2_query(el: Element) -> DescribeElasticGpusResult:
     out: DescribeElasticGpusResult = {}  # type: ignore[typeddict-item]
     child_elastic_gpu_set = el.find("elasticGpuSet")
     if child_elastic_gpu_set is not None:
         import capo_ec2.types.elastic_gpu_set
 
-        out["elastic_gpu_set"] = capo_ec2.types.elastic_gpu_set.deserialize_ec2_query(
+        out["elastic_gpu_set"] = capo_ec2.types.elastic_gpu_set._deserialize_ec2_query(
             child_elastic_gpu_set
         )
     child_max_results = el.find("maxResults")

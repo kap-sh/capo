@@ -16,6 +16,6 @@ class ListAppMonitorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppMonitorsRequest) -> dict:
+def _serialize_json(value: ListAppMonitorsRequest) -> dict:
     out: dict = {}
     return out

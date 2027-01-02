@@ -11,7 +11,7 @@ GuardrailAutomatedReasoningInputTextReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailAutomatedReasoningInputTextReferenceList:
+def _deserialize_json(data: list) -> GuardrailAutomatedReasoningInputTextReferenceList:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference
 
     out: GuardrailAutomatedReasoningInputTextReferenceList = []
@@ -19,20 +19,20 @@ def deserialize_json(data: list) -> GuardrailAutomatedReasoningInputTextReferenc
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GuardrailAutomatedReasoningInputTextReferenceList,
 ) -> list[Any]:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference
 
     return [
-        capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference.redact_sensitive(
+        capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference._redact_sensitive(
             item
         )
         for item in value

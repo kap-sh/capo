@@ -36,7 +36,7 @@ class DescribeAgentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAgentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAgentResponse:
     out: DescribeAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentArn") is not None:
         out["agent_arn"] = data["AgentArn"]
@@ -45,26 +45,28 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAgentResponse:
     if data.get("Status") is not None:
         import capo_datasync.types.agent_status
 
-        out["status"] = capo_datasync.types.agent_status.deserialize_aws_json_1_1(
+        out["status"] = capo_datasync.types.agent_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("LastConnectionTime") is not None:
         import capo_datasync.types.time
 
-        out["last_connection_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
-            data["LastConnectionTime"]
+        out["last_connection_time"] = (
+            capo_datasync.types.time._deserialize_aws_json_1_1(
+                data["LastConnectionTime"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("EndpointType") is not None:
         import capo_datasync.types.endpoint_type
 
         out["endpoint_type"] = (
-            capo_datasync.types.endpoint_type.deserialize_aws_json_1_1(
+            capo_datasync.types.endpoint_type._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )
@@ -72,21 +74,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAgentResponse:
         import capo_datasync.types.private_link_config
 
         out["private_link_config"] = (
-            capo_datasync.types.private_link_config.deserialize_aws_json_1_1(
+            capo_datasync.types.private_link_config._deserialize_aws_json_1_1(
                 data["PrivateLinkConfig"]
             )
         )
     if data.get("Platform") is not None:
         import capo_datasync.types.platform
 
-        out["platform"] = capo_datasync.types.platform.deserialize_aws_json_1_1(
+        out["platform"] = capo_datasync.types.platform._deserialize_aws_json_1_1(
             data["Platform"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAgentResponse:
+def _deserialize_cbor(data: dict) -> DescribeAgentResponse:
     out: DescribeAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentArn") is not None:
         out["agent_arn"] = data["AgentArn"]
@@ -95,39 +97,39 @@ def deserialize_cbor(data: dict) -> DescribeAgentResponse:
     if data.get("Status") is not None:
         import capo_datasync.types.agent_status
 
-        out["status"] = capo_datasync.types.agent_status.deserialize_cbor(
+        out["status"] = capo_datasync.types.agent_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("LastConnectionTime") is not None:
         import capo_datasync.types.time
 
-        out["last_connection_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["last_connection_time"] = capo_datasync.types.time._deserialize_cbor(
             data["LastConnectionTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("EndpointType") is not None:
         import capo_datasync.types.endpoint_type
 
-        out["endpoint_type"] = capo_datasync.types.endpoint_type.deserialize_cbor(
+        out["endpoint_type"] = capo_datasync.types.endpoint_type._deserialize_cbor(
             data["EndpointType"]
         )
     if data.get("PrivateLinkConfig") is not None:
         import capo_datasync.types.private_link_config
 
         out["private_link_config"] = (
-            capo_datasync.types.private_link_config.deserialize_cbor(
+            capo_datasync.types.private_link_config._deserialize_cbor(
                 data["PrivateLinkConfig"]
             )
         )
     if data.get("Platform") is not None:
         import capo_datasync.types.platform
 
-        out["platform"] = capo_datasync.types.platform.deserialize_cbor(
+        out["platform"] = capo_datasync.types.platform._deserialize_cbor(
             data["Platform"]
         )
     return out

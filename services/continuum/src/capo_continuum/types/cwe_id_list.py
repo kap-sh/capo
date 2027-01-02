@@ -9,5 +9,5 @@ CweIdList: TypeAlias = list["capo_continuum.types.cwe_id.CweId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CweIdList:
+def _deserialize_json(data: list) -> CweIdList:
     return [item for item in data if item is not None]

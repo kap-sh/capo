@@ -12,5 +12,5 @@ MessageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageType) -> str:
+def _serialize_json(value: MessageType) -> str:
     return value

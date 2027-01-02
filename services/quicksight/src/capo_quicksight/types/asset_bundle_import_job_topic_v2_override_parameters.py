@@ -20,7 +20,7 @@ class AssetBundleImportJobTopicV2OverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobTopicV2OverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobTopicV2OverrideParameters) -> dict:
     out: dict = {}
     out["TopicId"] = value["topic_id"]
     if "name" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: AssetBundleImportJobTopicV2OverrideParameters) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobTopicV2OverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobTopicV2OverrideParameters:
     out: AssetBundleImportJobTopicV2OverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]

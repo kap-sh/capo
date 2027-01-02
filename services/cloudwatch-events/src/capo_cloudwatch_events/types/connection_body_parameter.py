@@ -20,7 +20,7 @@ class ConnectionBodyParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionBodyParameter) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionBodyParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ConnectionBodyParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionBodyParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionBodyParameter:
     out: ConnectionBodyParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionBodyParameter:
     return out
 
 
-def redact_sensitive(value: ConnectionBodyParameter) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionBodyParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

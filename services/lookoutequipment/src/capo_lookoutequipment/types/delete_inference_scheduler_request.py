@@ -14,7 +14,7 @@ class DeleteInferenceSchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteInferenceSchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteInferenceSchedulerRequest) -> dict:
     out: dict = {}
     out["InferenceSchedulerName"] = value["inference_scheduler_name"]
     return out

@@ -9,21 +9,21 @@ EventSelectors: TypeAlias = list["capo_cloudtrail.types.event_selector.EventSele
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventSelectors) -> list:
+def _serialize_aws_json_1_1(value: EventSelectors) -> list:
     import capo_cloudtrail.types.event_selector
 
     out: list = []
     for item in value:
-        out.append(capo_cloudtrail.types.event_selector.serialize_aws_json_1_1(item))
+        out.append(capo_cloudtrail.types.event_selector._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EventSelectors:
+def _deserialize_aws_json_1_1(data: list) -> EventSelectors:
     import capo_cloudtrail.types.event_selector
 
     out: EventSelectors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudtrail.types.event_selector.deserialize_aws_json_1_1(item))
+        out.append(capo_cloudtrail.types.event_selector._deserialize_aws_json_1_1(item))
     return out

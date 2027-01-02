@@ -18,7 +18,7 @@ class DeleteVpcEndpointConnectionNotificationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DeleteVpcEndpointConnectionNotificationsResult:
     out: DeleteVpcEndpointConnectionNotificationsResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.unsuccessful_item_set
 
         out["unsuccessful"] = (
-            capo_ec2.types.unsuccessful_item_set.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_item_set._deserialize_ec2_query(
                 child_unsuccessful
             )
         )

@@ -17,7 +17,7 @@ class DeleteArtifactInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteArtifactInput) -> dict:
+def _serialize_json(value: DeleteArtifactInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["artifactId"] = value["artifact_id"]

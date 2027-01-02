@@ -16,7 +16,7 @@ class GetConnectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorInput) -> dict:
+def _serialize_json(value: GetConnectorInput) -> dict:
     out: dict = {}
     out["ConnectorIdentifier"] = value["connector_identifier"]
     return out

@@ -209,7 +209,7 @@ class BackupGatewayClient:
         self.hypervisor_resource = HypervisorResource(self)
         self.virtual_machine_resource = VirtualMachineResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -293,7 +293,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_backup_gateway.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -354,7 +354,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_backup_gateway.types.tag_resource_input.TagResourceInput = {
@@ -416,7 +416,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_backup_gateway.types.untag_resource_input.UntagResourceInput = {
@@ -481,7 +481,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_backup_gateway.types.create_gateway_input.CreateGatewayInput = {
@@ -544,7 +544,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGateway")
         )
         input_: capo_backup_gateway.types.get_gateway_input.GetGatewayInput = {
@@ -606,7 +606,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewayInformation")
         )
         input_: capo_backup_gateway.types.update_gateway_information_input.UpdateGatewayInformationInput = {
@@ -667,7 +667,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_backup_gateway.types.delete_gateway_input.DeleteGatewayInput = {
@@ -729,7 +729,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_backup_gateway.types.list_gateways_input.ListGatewaysInput = {}
@@ -816,7 +816,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateGatewayToServer")
         )
         input_: capo_backup_gateway.types.associate_gateway_to_server_input.AssociateGatewayToServerInput = {
@@ -877,7 +877,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateGatewayFromServer")
         )
         input_: capo_backup_gateway.types.disassociate_gateway_from_server_input.DisassociateGatewayFromServerInput = {
@@ -947,7 +947,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMaintenanceStartTime")
         )
         input_: capo_backup_gateway.types.put_maintenance_start_time_input.PutMaintenanceStartTimeInput = {
@@ -1024,11 +1024,11 @@ class BackupGatewayClient:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.test_hypervisor_configuration_input
 
-            return capo_backup_gateway.types.test_hypervisor_configuration_input.redact_sensitive(
+            return capo_backup_gateway.types.test_hypervisor_configuration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TestHypervisorConfiguration", redact_input=_redact_input),
         )
@@ -1093,7 +1093,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewaySoftwareNow")
         )
         input_: capo_backup_gateway.types.update_gateway_software_now_input.UpdateGatewaySoftwareNowInput = {
@@ -1154,7 +1154,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBandwidthRateLimitSchedule")
         )
         input_: capo_backup_gateway.types.put_bandwidth_rate_limit_schedule_input.PutBandwidthRateLimitScheduleInput = {
@@ -1214,7 +1214,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBandwidthRateLimitSchedule")
         )
         input_: capo_backup_gateway.types.get_bandwidth_rate_limit_schedule_input.GetBandwidthRateLimitScheduleInput = {
@@ -1289,11 +1289,11 @@ class BackupGatewayClient:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.import_hypervisor_configuration_input
 
-            return capo_backup_gateway.types.import_hypervisor_configuration_input.redact_sensitive(
+            return capo_backup_gateway.types.import_hypervisor_configuration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportHypervisorConfiguration", redact_input=_redact_input
@@ -1364,7 +1364,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHypervisor")
         )
         input_: capo_backup_gateway.types.get_hypervisor_input.GetHypervisorInput = {
@@ -1442,11 +1442,11 @@ class BackupGatewayClient:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.update_hypervisor_input
 
-            return capo_backup_gateway.types.update_hypervisor_input.redact_sensitive(
+            return capo_backup_gateway.types.update_hypervisor_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateHypervisor", redact_input=_redact_input),
         )
@@ -1518,7 +1518,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHypervisor")
         )
         input_: capo_backup_gateway.types.delete_hypervisor_input.DeleteHypervisorInput = {
@@ -1580,7 +1580,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHypervisors")
         )
         input_: capo_backup_gateway.types.list_hypervisors_input.ListHypervisorsInput = {}
@@ -1666,7 +1666,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartVirtualMachinesMetadataSync")
         )
         input_: capo_backup_gateway.types.start_virtual_machines_metadata_sync_input.StartVirtualMachinesMetadataSyncInput = {
@@ -1731,7 +1731,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutHypervisorPropertyMappings")
         )
         input_: capo_backup_gateway.types.put_hypervisor_property_mappings_input.PutHypervisorPropertyMappingsInput = {
@@ -1792,7 +1792,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHypervisorPropertyMappings")
         )
         input_: capo_backup_gateway.types.get_hypervisor_property_mappings_input.GetHypervisorPropertyMappingsInput = {
@@ -1851,7 +1851,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVirtualMachine")
         )
         input_: capo_backup_gateway.types.get_virtual_machine_input.GetVirtualMachineInput = {
@@ -1917,7 +1917,7 @@ class BackupGatewayClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualMachines")
         )
         input_: capo_backup_gateway.types.list_virtual_machines_input.ListVirtualMachinesInput = {}

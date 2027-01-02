@@ -12,9 +12,9 @@ Vp8FramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vp8FramerateConversionAlgorithm) -> str:
+def _serialize_json(value: Vp8FramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vp8FramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> Vp8FramerateConversionAlgorithm:
     return cast(Vp8FramerateConversionAlgorithm, data)

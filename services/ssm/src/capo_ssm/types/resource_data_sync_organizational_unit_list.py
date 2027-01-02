@@ -11,20 +11,20 @@ ResourceDataSyncOrganizationalUnitList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncOrganizationalUnitList) -> list:
+def _serialize_aws_json_1_1(value: ResourceDataSyncOrganizationalUnitList) -> list:
     import capo_ssm.types.resource_data_sync_organizational_unit
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm.types.resource_data_sync_organizational_unit.serialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_organizational_unit._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ResourceDataSyncOrganizationalUnitList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceDataSyncOrganizationalUnitList:
     import capo_ssm.types.resource_data_sync_organizational_unit
 
     out: ResourceDataSyncOrganizationalUnitList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ResourceDataSyncOrganizationalUnitLi
         if item is None:
             continue
         out.append(
-            capo_ssm.types.resource_data_sync_organizational_unit.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_organizational_unit._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -9,5 +9,5 @@ RotationPreviewMemberList: TypeAlias = list["capo_ssm_contacts.types.member.Memb
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotationPreviewMemberList) -> list:
+def _serialize_aws_json_1_1(value: RotationPreviewMemberList) -> list:
     return list(value)

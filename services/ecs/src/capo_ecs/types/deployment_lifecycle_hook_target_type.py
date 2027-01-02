@@ -9,9 +9,9 @@ DeploymentLifecycleHookTargetType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentLifecycleHookTargetType) -> str:
+def _serialize_aws_json_1_1(value: DeploymentLifecycleHookTargetType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentLifecycleHookTargetType:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentLifecycleHookTargetType:
     return cast(DeploymentLifecycleHookTargetType, data)

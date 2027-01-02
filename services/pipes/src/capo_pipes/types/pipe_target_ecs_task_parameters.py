@@ -62,7 +62,7 @@ class PipeTargetEcsTaskParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetEcsTaskParameters) -> dict:
+def _serialize_json(value: PipeTargetEcsTaskParameters) -> dict:
     out: dict = {}
     out["TaskDefinitionArn"] = value["task_definition_arn"]
     if "task_count" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: PipeTargetEcsTaskParameters) -> dict:
         import capo_pipes.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_pipes.types.network_configuration.serialize_json(
+            capo_pipes.types.network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: PipeTargetEcsTaskParameters) -> dict:
         import capo_pipes.types.capacity_provider_strategy
 
         out["CapacityProviderStrategy"] = (
-            capo_pipes.types.capacity_provider_strategy.serialize_json(
+            capo_pipes.types.capacity_provider_strategy._serialize_json(
                 value["capacity_provider_strategy"]
             )
         )
@@ -95,15 +95,17 @@ def serialize_json(value: PipeTargetEcsTaskParameters) -> dict:
         import capo_pipes.types.placement_constraints
 
         out["PlacementConstraints"] = (
-            capo_pipes.types.placement_constraints.serialize_json(
+            capo_pipes.types.placement_constraints._serialize_json(
                 value["placement_constraints"]
             )
         )
     if "placement_strategy" in value:
         import capo_pipes.types.placement_strategies
 
-        out["PlacementStrategy"] = capo_pipes.types.placement_strategies.serialize_json(
-            value["placement_strategy"]
+        out["PlacementStrategy"] = (
+            capo_pipes.types.placement_strategies._serialize_json(
+                value["placement_strategy"]
+            )
         )
     if "propagate_tags" in value:
         out["PropagateTags"] = value["propagate_tags"]
@@ -112,17 +114,17 @@ def serialize_json(value: PipeTargetEcsTaskParameters) -> dict:
     if "overrides" in value:
         import capo_pipes.types.ecs_task_override
 
-        out["Overrides"] = capo_pipes.types.ecs_task_override.serialize_json(
+        out["Overrides"] = capo_pipes.types.ecs_task_override._serialize_json(
             value["overrides"]
         )
     if "tags" in value:
         import capo_pipes.types.tag_list
 
-        out["Tags"] = capo_pipes.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_pipes.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
+def _deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
     out: PipeTargetEcsTaskParameters = {}  # type: ignore[typeddict-item]
     if data.get("TaskDefinitionArn") is not None:
         out["task_definition_arn"] = data["TaskDefinitionArn"]
@@ -136,7 +138,7 @@ def deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
         import capo_pipes.types.network_configuration
 
         out["network_configuration"] = (
-            capo_pipes.types.network_configuration.deserialize_json(
+            capo_pipes.types.network_configuration._deserialize_json(
                 data["NetworkConfiguration"]
             )
         )
@@ -148,7 +150,7 @@ def deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
         import capo_pipes.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_pipes.types.capacity_provider_strategy.deserialize_json(
+            capo_pipes.types.capacity_provider_strategy._deserialize_json(
                 data["CapacityProviderStrategy"]
             )
         )
@@ -164,7 +166,7 @@ def deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
         import capo_pipes.types.placement_constraints
 
         out["placement_constraints"] = (
-            capo_pipes.types.placement_constraints.deserialize_json(
+            capo_pipes.types.placement_constraints._deserialize_json(
                 data["PlacementConstraints"]
             )
         )
@@ -172,7 +174,7 @@ def deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
         import capo_pipes.types.placement_strategies
 
         out["placement_strategy"] = (
-            capo_pipes.types.placement_strategies.deserialize_json(
+            capo_pipes.types.placement_strategies._deserialize_json(
                 data["PlacementStrategy"]
             )
         )
@@ -183,23 +185,23 @@ def deserialize_json(data: dict) -> PipeTargetEcsTaskParameters:
     if data.get("Overrides") is not None:
         import capo_pipes.types.ecs_task_override
 
-        out["overrides"] = capo_pipes.types.ecs_task_override.deserialize_json(
+        out["overrides"] = capo_pipes.types.ecs_task_override._deserialize_json(
             data["Overrides"]
         )
     if data.get("Tags") is not None:
         import capo_pipes.types.tag_list
 
-        out["tags"] = capo_pipes.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_pipes.types.tag_list._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: PipeTargetEcsTaskParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetEcsTaskParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "network_configuration" in value:
         import capo_pipes.types.network_configuration
 
         out["network_configuration"] = (
-            capo_pipes.types.network_configuration.redact_sensitive(
+            capo_pipes.types.network_configuration._redact_sensitive(
                 value["network_configuration"]
             )
         )
@@ -207,7 +209,7 @@ def redact_sensitive(value: PipeTargetEcsTaskParameters) -> dict[str, Any]:
         import capo_pipes.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_pipes.types.capacity_provider_strategy.redact_sensitive(
+            capo_pipes.types.capacity_provider_strategy._redact_sensitive(
                 value["capacity_provider_strategy"]
             )
         )
@@ -215,7 +217,7 @@ def redact_sensitive(value: PipeTargetEcsTaskParameters) -> dict[str, Any]:
         import capo_pipes.types.placement_constraints
 
         out["placement_constraints"] = (
-            capo_pipes.types.placement_constraints.redact_sensitive(
+            capo_pipes.types.placement_constraints._redact_sensitive(
                 value["placement_constraints"]
             )
         )
@@ -223,7 +225,7 @@ def redact_sensitive(value: PipeTargetEcsTaskParameters) -> dict[str, Any]:
         import capo_pipes.types.placement_strategies
 
         out["placement_strategy"] = (
-            capo_pipes.types.placement_strategies.redact_sensitive(
+            capo_pipes.types.placement_strategies._redact_sensitive(
                 value["placement_strategy"]
             )
         )
@@ -232,5 +234,5 @@ def redact_sensitive(value: PipeTargetEcsTaskParameters) -> dict[str, Any]:
     if "tags" in value:
         import capo_pipes.types.tag_list
 
-        out["tags"] = capo_pipes.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_pipes.types.tag_list._redact_sensitive(value["tags"])
     return out

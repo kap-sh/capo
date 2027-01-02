@@ -11,18 +11,18 @@ ChannelSpecifications: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelSpecifications) -> list:
+def _serialize_aws_json_1_1(value: ChannelSpecifications) -> list:
     import capo_sagemaker.types.channel_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.channel_specification.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.channel_specification._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ChannelSpecifications:
+def _deserialize_aws_json_1_1(data: list) -> ChannelSpecifications:
     import capo_sagemaker.types.channel_specification
 
     out: ChannelSpecifications = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ChannelSpecifications:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.channel_specification.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.channel_specification._deserialize_aws_json_1_1(item)
         )
     return out

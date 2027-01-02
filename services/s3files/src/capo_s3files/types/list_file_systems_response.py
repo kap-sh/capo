@@ -16,14 +16,14 @@ class ListFileSystemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFileSystemsResponse:
+def _deserialize_json(data: dict) -> ListFileSystemsResponse:
     out: ListFileSystemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("fileSystems") is not None:
         import capo_s3files.types.file_systems
 
-        out["file_systems"] = capo_s3files.types.file_systems.deserialize_json(
+        out["file_systems"] = capo_s3files.types.file_systems._deserialize_json(
             data["fileSystems"]
         )
     else:

@@ -21,13 +21,13 @@ class GenerationIdentifiers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationIdentifiers) -> dict:
+def _serialize_json(value: GenerationIdentifiers) -> dict:
     out: dict = {}
     if "session_ids" in value:
         import capo_bedrock_agentcore.types.generation_session_id_list
 
         out["sessionIds"] = (
-            capo_bedrock_agentcore.types.generation_session_id_list.serialize_json(
+            capo_bedrock_agentcore.types.generation_session_id_list._serialize_json(
                 value["session_ids"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: GenerationIdentifiers) -> dict:
         import capo_bedrock_agentcore.types.generation_trace_id_list
 
         out["traceIds"] = (
-            capo_bedrock_agentcore.types.generation_trace_id_list.serialize_json(
+            capo_bedrock_agentcore.types.generation_trace_id_list._serialize_json(
                 value["trace_ids"]
             )
         )

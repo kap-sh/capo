@@ -14,9 +14,9 @@ AnalyticsSessionMetricName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsSessionMetricName) -> str:
+def _serialize_json(value: AnalyticsSessionMetricName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsSessionMetricName:
+def _deserialize_json(data: str) -> AnalyticsSessionMetricName:
     return cast(AnalyticsSessionMetricName, data)

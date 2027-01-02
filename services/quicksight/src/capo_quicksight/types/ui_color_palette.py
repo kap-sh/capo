@@ -44,7 +44,7 @@ class UIColorPalette(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UIColorPalette) -> dict:
+def _serialize_json(value: UIColorPalette) -> dict:
     out: dict = {}
     if "primary_foreground" in value:
         out["PrimaryForeground"] = value["primary_foreground"]
@@ -81,7 +81,7 @@ def serialize_json(value: UIColorPalette) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UIColorPalette:
+def _deserialize_json(data: dict) -> UIColorPalette:
     out: UIColorPalette = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryForeground") is not None:
         out["primary_foreground"] = data["PrimaryForeground"]

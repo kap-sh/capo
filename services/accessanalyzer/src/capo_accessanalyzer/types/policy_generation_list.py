@@ -11,12 +11,12 @@ PolicyGenerationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyGenerationList:
+def _deserialize_json(data: list) -> PolicyGenerationList:
     import capo_accessanalyzer.types.policy_generation
 
     out: PolicyGenerationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_accessanalyzer.types.policy_generation.deserialize_json(item))
+        out.append(capo_accessanalyzer.types.policy_generation._deserialize_json(item))
     return out

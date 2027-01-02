@@ -10,9 +10,9 @@ AbWatermarkerIdLength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbWatermarkerIdLength) -> str:
+def _serialize_json(value: AbWatermarkerIdLength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AbWatermarkerIdLength:
+def _deserialize_json(data: str) -> AbWatermarkerIdLength:
     return cast(AbWatermarkerIdLength, data)

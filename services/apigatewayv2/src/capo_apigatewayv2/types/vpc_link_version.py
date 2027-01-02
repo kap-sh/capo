@@ -7,5 +7,5 @@ VpcLinkVersion: TypeAlias = Literal["V2",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VpcLinkVersion:
+def _deserialize_json(data: str) -> VpcLinkVersion:
     return cast(VpcLinkVersion, data)

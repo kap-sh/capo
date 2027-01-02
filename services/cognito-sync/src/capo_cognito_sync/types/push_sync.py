@@ -19,13 +19,13 @@ class PushSync(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushSync) -> dict:
+def _serialize_json(value: PushSync) -> dict:
     out: dict = {}
     if "application_arns" in value:
         import capo_cognito_sync.types.application_arn_list
 
         out["ApplicationArns"] = (
-            capo_cognito_sync.types.application_arn_list.serialize_json(
+            capo_cognito_sync.types.application_arn_list._serialize_json(
                 value["application_arns"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: PushSync) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PushSync:
+def _deserialize_json(data: dict) -> PushSync:
     out: PushSync = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArns") is not None:
         import capo_cognito_sync.types.application_arn_list
 
         out["application_arns"] = (
-            capo_cognito_sync.types.application_arn_list.deserialize_json(
+            capo_cognito_sync.types.application_arn_list._deserialize_json(
                 data["ApplicationArns"]
             )
         )

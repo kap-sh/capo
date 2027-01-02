@@ -20,7 +20,7 @@ class IdMappingWorkflowInputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingWorkflowInputSource) -> dict:
+def _serialize_json(value: IdMappingWorkflowInputSource) -> dict:
     out: dict = {}
     out["inputSourceARN"] = value["input_source_arn"]
     if "schema_name" in value:
@@ -28,13 +28,13 @@ def serialize_json(value: IdMappingWorkflowInputSource) -> dict:
     if "type" in value:
         import capo_entityresolution.types.id_namespace_type
 
-        out["type"] = capo_entityresolution.types.id_namespace_type.serialize_json(
+        out["type"] = capo_entityresolution.types.id_namespace_type._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingWorkflowInputSource:
+def _deserialize_json(data: dict) -> IdMappingWorkflowInputSource:
     out: IdMappingWorkflowInputSource = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceARN") is not None:
         out["input_source_arn"] = data["inputSourceARN"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> IdMappingWorkflowInputSource:
     if data.get("type") is not None:
         import capo_entityresolution.types.id_namespace_type
 
-        out["type"] = capo_entityresolution.types.id_namespace_type.deserialize_json(
+        out["type"] = capo_entityresolution.types.id_namespace_type._deserialize_json(
             data["type"]
         )
     return out

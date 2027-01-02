@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DeploymentDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentIdRequiredException":
-            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentIdException":
-            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_deployment_output.GetDeploymentOutput:
     out: capo_codedeploy.types.get_deployment_output.GetDeploymentOutput = (
-        capo_codedeploy.types.get_deployment_output.deserialize_cbor(
+        capo_codedeploy.types.get_deployment_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_deployment_output.GetDeploymentOutput:
     out: capo_codedeploy.types.get_deployment_output.GetDeploymentOutput = (
-        capo_codedeploy.types.get_deployment_output.deserialize_cbor(
+        capo_codedeploy.types.get_deployment_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.get_deployment_input.serialize_cbor(input_)
+        capo_codedeploy.types.get_deployment_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

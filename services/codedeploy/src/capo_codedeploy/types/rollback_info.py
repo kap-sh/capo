@@ -23,7 +23,7 @@ class RollbackInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RollbackInfo:
+def _deserialize_aws_json_1_1(data: dict) -> RollbackInfo:
     out: RollbackInfo = {}  # type: ignore[typeddict-item]
     if data.get("rollbackDeploymentId") is not None:
         out["rollback_deployment_id"] = data["rollbackDeploymentId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> RollbackInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RollbackInfo:
+def _deserialize_cbor(data: dict) -> RollbackInfo:
     out: RollbackInfo = {}  # type: ignore[typeddict-item]
     if data.get("rollbackDeploymentId") is not None:
         out["rollback_deployment_id"] = data["rollbackDeploymentId"]

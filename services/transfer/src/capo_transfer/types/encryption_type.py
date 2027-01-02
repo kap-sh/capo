@@ -6,9 +6,9 @@ EncryptionType: TypeAlias = Literal["PGP",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionType) -> str:
+def _serialize_aws_json_1_1(value: EncryptionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EncryptionType:
+def _deserialize_aws_json_1_1(data: str) -> EncryptionType:
     return cast(EncryptionType, data)

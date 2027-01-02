@@ -6,5 +6,5 @@ AmazonMachineImageEbsVolumeTypeList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AmazonMachineImageEbsVolumeTypeList:
+def _deserialize_json(data: list) -> AmazonMachineImageEbsVolumeTypeList:
     return [item for item in data if item is not None]

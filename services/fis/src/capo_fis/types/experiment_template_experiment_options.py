@@ -19,19 +19,19 @@ class ExperimentTemplateExperimentOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateExperimentOptions:
+def _deserialize_json(data: dict) -> ExperimentTemplateExperimentOptions:
     out: ExperimentTemplateExperimentOptions = {}  # type: ignore[typeddict-item]
     if data.get("accountTargeting") is not None:
         import capo_fis.types.account_targeting
 
-        out["account_targeting"] = capo_fis.types.account_targeting.deserialize_json(
+        out["account_targeting"] = capo_fis.types.account_targeting._deserialize_json(
             data["accountTargeting"]
         )
     if data.get("emptyTargetResolutionMode") is not None:
         import capo_fis.types.empty_target_resolution_mode
 
         out["empty_target_resolution_mode"] = (
-            capo_fis.types.empty_target_resolution_mode.deserialize_json(
+            capo_fis.types.empty_target_resolution_mode._deserialize_json(
                 data["emptyTargetResolutionMode"]
             )
         )

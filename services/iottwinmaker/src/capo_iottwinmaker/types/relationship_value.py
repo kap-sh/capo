@@ -17,7 +17,7 @@ class RelationshipValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationshipValue) -> dict:
+def _serialize_json(value: RelationshipValue) -> dict:
     out: dict = {}
     if "target_entity_id" in value:
         out["targetEntityId"] = value["target_entity_id"]
@@ -26,7 +26,7 @@ def serialize_json(value: RelationshipValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RelationshipValue:
+def _deserialize_json(data: dict) -> RelationshipValue:
     out: RelationshipValue = {}  # type: ignore[typeddict-item]
     if data.get("targetEntityId") is not None:
         out["target_entity_id"] = data["targetEntityId"]

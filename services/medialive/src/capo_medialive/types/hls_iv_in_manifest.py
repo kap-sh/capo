@@ -10,9 +10,9 @@ HlsIvInManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsIvInManifest) -> str:
+def _serialize_json(value: HlsIvInManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsIvInManifest:
+def _deserialize_json(data: str) -> HlsIvInManifest:
     return cast(HlsIvInManifest, data)

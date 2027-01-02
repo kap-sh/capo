@@ -16,7 +16,7 @@ class AvailabilityZone(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailabilityZone) -> dict:
+def _serialize_json(value: AvailabilityZone) -> dict:
     out: dict = {}
     if "zone_name" in value:
         out["ZoneName"] = value["zone_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AvailabilityZone) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AvailabilityZone:
+def _deserialize_json(data: dict) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     if data.get("ZoneName") is not None:
         out["zone_name"] = data["ZoneName"]

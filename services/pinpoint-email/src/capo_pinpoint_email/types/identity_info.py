@@ -20,13 +20,15 @@ class IdentityInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityInfo:
+def _deserialize_json(data: dict) -> IdentityInfo:
     out: IdentityInfo = {}  # type: ignore[typeddict-item]
     if data.get("IdentityType") is not None:
         import capo_pinpoint_email.types.identity_type
 
-        out["identity_type"] = capo_pinpoint_email.types.identity_type.deserialize_json(
-            data["IdentityType"]
+        out["identity_type"] = (
+            capo_pinpoint_email.types.identity_type._deserialize_json(
+                data["IdentityType"]
+            )
         )
     if data.get("IdentityName") is not None:
         out["identity_name"] = data["IdentityName"]

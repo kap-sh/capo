@@ -21,7 +21,7 @@ class StartDataSourceIntrospectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDataSourceIntrospectionResponse:
+def _deserialize_json(data: dict) -> StartDataSourceIntrospectionResponse:
     out: StartDataSourceIntrospectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("introspectionId") is not None:
         out["introspection_id"] = data["introspectionId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StartDataSourceIntrospectionResponse:
         import capo_appsync.types.data_source_introspection_status
 
         out["introspection_status"] = (
-            capo_appsync.types.data_source_introspection_status.deserialize_json(
+            capo_appsync.types.data_source_introspection_status._deserialize_json(
                 data["introspectionStatus"]
             )
         )

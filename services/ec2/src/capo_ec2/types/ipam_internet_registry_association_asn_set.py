@@ -13,20 +13,20 @@ IpamInternetRegistryAssociationAsnSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociationAsnSet:
+def _deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociationAsnSet:
     import capo_ec2.types.ipam_internet_registry_association_asn
 
     out: IpamInternetRegistryAssociationAsnSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipam_internet_registry_association_asn.deserialize_ec2_query(
+            capo_ec2.types.ipam_internet_registry_association_asn._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> IpamInternetRegistryAssociationAsnSet:
     import capo_ec2.types.ipam_internet_registry_association_asn
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: IpamInternetRegistryAssociationAsnSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipam_internet_registry_association_asn.deserialize_ec2_query(
+            capo_ec2.types.ipam_internet_registry_association_asn._deserialize_ec2_query(
                 child
             )
         )

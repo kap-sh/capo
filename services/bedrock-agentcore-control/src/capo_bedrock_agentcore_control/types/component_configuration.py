@@ -9,13 +9,13 @@ class ComponentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentConfiguration) -> dict:
+def _serialize_json(value: ComponentConfiguration) -> dict:
     out: dict = {}
     out["configuration"] = value["configuration"]
     return out
 
 
-def deserialize_json(data: dict) -> ComponentConfiguration:
+def _deserialize_json(data: dict) -> ComponentConfiguration:
     out: ComponentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         out["configuration"] = data["configuration"]

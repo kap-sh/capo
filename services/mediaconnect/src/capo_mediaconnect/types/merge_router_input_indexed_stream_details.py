@@ -11,7 +11,7 @@ class MergeRouterInputIndexedStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MergeRouterInputIndexedStreamDetails:
+def _deserialize_json(data: dict) -> MergeRouterInputIndexedStreamDetails:
     out: MergeRouterInputIndexedStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIndex") is not None:
         out["source_index"] = data["sourceIndex"]

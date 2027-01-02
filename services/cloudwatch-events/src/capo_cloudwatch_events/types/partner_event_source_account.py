@@ -24,7 +24,7 @@ class PartnerEventSourceAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PartnerEventSourceAccount:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerEventSourceAccount:
     out: PartnerEventSourceAccount = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         out["account"] = data["Account"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerEventSourceAccount:
         import capo_cloudwatch_events.types.timestamp
 
         out["creation_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerEventSourceAccount:
         import capo_cloudwatch_events.types.timestamp
 
         out["expiration_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationTime"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerEventSourceAccount:
         import capo_cloudwatch_events.types.event_source_state
 
         out["state"] = (
-            capo_cloudwatch_events.types.event_source_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.event_source_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )

@@ -9,5 +9,5 @@ WaypointOptimizationServiceTimeTreatment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationServiceTimeTreatment) -> str:
+def _serialize_json(value: WaypointOptimizationServiceTimeTreatment) -> str:
     return value

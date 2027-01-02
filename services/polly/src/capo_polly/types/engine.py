@@ -11,9 +11,9 @@ Engine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Engine) -> str:
+def _serialize_json(value: Engine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Engine:
+def _deserialize_json(data: str) -> Engine:
     return cast(Engine, data)

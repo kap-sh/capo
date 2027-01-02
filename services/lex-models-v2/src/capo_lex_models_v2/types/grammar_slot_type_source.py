@@ -20,7 +20,7 @@ class GrammarSlotTypeSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrammarSlotTypeSource) -> dict:
+def _serialize_json(value: GrammarSlotTypeSource) -> dict:
     out: dict = {}
     out["s3BucketName"] = value["s3_bucket_name"]
     out["s3ObjectKey"] = value["s3_object_key"]
@@ -29,7 +29,7 @@ def serialize_json(value: GrammarSlotTypeSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GrammarSlotTypeSource:
+def _deserialize_json(data: dict) -> GrammarSlotTypeSource:
     out: GrammarSlotTypeSource = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]

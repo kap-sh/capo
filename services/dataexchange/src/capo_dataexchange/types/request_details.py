@@ -56,13 +56,13 @@ class RequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestDetails) -> dict:
+def _serialize_json(value: RequestDetails) -> dict:
     out: dict = {}
     if "export_asset_to_signed_url" in value:
         import capo_dataexchange.types.export_asset_to_signed_url_request_details
 
         out["ExportAssetToSignedUrl"] = (
-            capo_dataexchange.types.export_asset_to_signed_url_request_details.serialize_json(
+            capo_dataexchange.types.export_asset_to_signed_url_request_details._serialize_json(
                 value["export_asset_to_signed_url"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.export_assets_to_s3_request_details
 
         out["ExportAssetsToS3"] = (
-            capo_dataexchange.types.export_assets_to_s3_request_details.serialize_json(
+            capo_dataexchange.types.export_assets_to_s3_request_details._serialize_json(
                 value["export_assets_to_s3"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.export_revisions_to_s3_request_details
 
         out["ExportRevisionsToS3"] = (
-            capo_dataexchange.types.export_revisions_to_s3_request_details.serialize_json(
+            capo_dataexchange.types.export_revisions_to_s3_request_details._serialize_json(
                 value["export_revisions_to_s3"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.import_asset_from_signed_url_request_details
 
         out["ImportAssetFromSignedUrl"] = (
-            capo_dataexchange.types.import_asset_from_signed_url_request_details.serialize_json(
+            capo_dataexchange.types.import_asset_from_signed_url_request_details._serialize_json(
                 value["import_asset_from_signed_url"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.import_assets_from_s3_request_details
 
         out["ImportAssetsFromS3"] = (
-            capo_dataexchange.types.import_assets_from_s3_request_details.serialize_json(
+            capo_dataexchange.types.import_assets_from_s3_request_details._serialize_json(
                 value["import_assets_from_s3"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.import_assets_from_redshift_data_shares_request_details
 
         out["ImportAssetsFromRedshiftDataShares"] = (
-            capo_dataexchange.types.import_assets_from_redshift_data_shares_request_details.serialize_json(
+            capo_dataexchange.types.import_assets_from_redshift_data_shares_request_details._serialize_json(
                 value["import_assets_from_redshift_data_shares"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.import_asset_from_api_gateway_api_request_details
 
         out["ImportAssetFromApiGatewayApi"] = (
-            capo_dataexchange.types.import_asset_from_api_gateway_api_request_details.serialize_json(
+            capo_dataexchange.types.import_asset_from_api_gateway_api_request_details._serialize_json(
                 value["import_asset_from_api_gateway_api"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.create_s3_data_access_from_s3_bucket_request_details
 
         out["CreateS3DataAccessFromS3Bucket"] = (
-            capo_dataexchange.types.create_s3_data_access_from_s3_bucket_request_details.serialize_json(
+            capo_dataexchange.types.create_s3_data_access_from_s3_bucket_request_details._serialize_json(
                 value["create_s3_data_access_from_s3_bucket"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_json(value: RequestDetails) -> dict:
         import capo_dataexchange.types.import_assets_from_lake_formation_tag_policy_request_details
 
         out["ImportAssetsFromLakeFormationTagPolicy"] = (
-            capo_dataexchange.types.import_assets_from_lake_formation_tag_policy_request_details.serialize_json(
+            capo_dataexchange.types.import_assets_from_lake_formation_tag_policy_request_details._serialize_json(
                 value["import_assets_from_lake_formation_tag_policy"]
             )
         )

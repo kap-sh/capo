@@ -11,20 +11,20 @@ ConcatenationSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcatenationSourceList) -> list:
+def _serialize_json(value: ConcatenationSourceList) -> list:
     import capo_chime_sdk_media_pipelines.types.concatenation_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_media_pipelines.types.concatenation_source.serialize_json(
+            capo_chime_sdk_media_pipelines.types.concatenation_source._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ConcatenationSourceList:
+def _deserialize_json(data: list) -> ConcatenationSourceList:
     import capo_chime_sdk_media_pipelines.types.concatenation_source
 
     out: ConcatenationSourceList = []
@@ -32,17 +32,19 @@ def deserialize_json(data: list) -> ConcatenationSourceList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.concatenation_source.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.concatenation_source._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ConcatenationSourceList) -> list[Any]:
+def _redact_sensitive(value: ConcatenationSourceList) -> list[Any]:
     import capo_chime_sdk_media_pipelines.types.concatenation_source
 
     return [
-        capo_chime_sdk_media_pipelines.types.concatenation_source.redact_sensitive(item)
+        capo_chime_sdk_media_pipelines.types.concatenation_source._redact_sensitive(
+            item
+        )
         for item in value
     ]

@@ -54,7 +54,7 @@ class ClientVpnConnection(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnConnection:
+def _deserialize_ec2_query(el: Element) -> ClientVpnConnection:
     out: ClientVpnConnection = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")
     if child_client_vpn_endpoint_id is not None:
@@ -99,7 +99,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnConnection:
         import capo_ec2.types.client_vpn_connection_status
 
         out["status"] = (
-            capo_ec2.types.client_vpn_connection_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_connection_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -111,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnConnection:
         import capo_ec2.types.value_string_list
 
         out["posture_compliance_statuses"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_posture_compliance_statuses
             )
         )

@@ -15,13 +15,13 @@ class GetConfigurationSetEventDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationSetEventDestinationsResponse:
+def _deserialize_json(data: dict) -> GetConfigurationSetEventDestinationsResponse:
     out: GetConfigurationSetEventDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventDestinations") is not None:
         import capo_pinpoint_sms_voice.types.event_destinations
 
         out["event_destinations"] = (
-            capo_pinpoint_sms_voice.types.event_destinations.deserialize_json(
+            capo_pinpoint_sms_voice.types.event_destinations._deserialize_json(
                 data["EventDestinations"]
             )
         )

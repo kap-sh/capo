@@ -21,13 +21,13 @@ class FirewallManagerStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallManagerStatement:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallManagerStatement:
     out: FirewallManagerStatement = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRuleGroupStatement") is not None:
         import capo_wafv2.types.managed_rule_group_statement
 
         out["managed_rule_group_statement"] = (
-            capo_wafv2.types.managed_rule_group_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_group_statement._deserialize_aws_json_1_1(
                 data["ManagedRuleGroupStatement"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallManagerStatement:
         import capo_wafv2.types.rule_group_reference_statement
 
         out["rule_group_reference_statement"] = (
-            capo_wafv2.types.rule_group_reference_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.rule_group_reference_statement._deserialize_aws_json_1_1(
                 data["RuleGroupReferenceStatement"]
             )
         )

@@ -24,7 +24,7 @@ class ComposeEnvironmentsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ComposeEnvironmentsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,6 +35,6 @@ def serialize_query(
     if "version_labels" in value:
         import capo_elastic_beanstalk.types.version_labels
 
-        capo_elastic_beanstalk.types.version_labels.serialize_query(
+        capo_elastic_beanstalk.types.version_labels._serialize_query(
             value["version_labels"], pairs, f"{key_prefix}VersionLabels"
         )

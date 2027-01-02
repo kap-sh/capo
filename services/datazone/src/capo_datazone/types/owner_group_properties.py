@@ -14,7 +14,7 @@ class OwnerGroupProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OwnerGroupProperties) -> dict:
+def _serialize_json(value: OwnerGroupProperties) -> dict:
     out: dict = {}
     out["groupIdentifier"] = value["group_identifier"]
     return out

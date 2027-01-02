@@ -19,12 +19,12 @@ class Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Location:
+def _deserialize_json(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         import capo_accessanalyzer.types.path_element_list
 
-        out["path"] = capo_accessanalyzer.types.path_element_list.deserialize_json(
+        out["path"] = capo_accessanalyzer.types.path_element_list._deserialize_json(
             data["path"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> Location:
     if data.get("span") is not None:
         import capo_accessanalyzer.types.span
 
-        out["span"] = capo_accessanalyzer.types.span.deserialize_json(data["span"])
+        out["span"] = capo_accessanalyzer.types.span._deserialize_json(data["span"])
     else:
         raise DeserializationError("Location.span required")
     return out

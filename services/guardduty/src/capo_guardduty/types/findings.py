@@ -9,18 +9,18 @@ Findings: TypeAlias = list["capo_guardduty.types.finding.Finding"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Findings:
+def _deserialize_json(data: list) -> Findings:
     import capo_guardduty.types.finding
 
     out: Findings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.finding.deserialize_json(item))
+        out.append(capo_guardduty.types.finding._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Findings) -> list[Any]:
+def _redact_sensitive(value: Findings) -> list[Any]:
     import capo_guardduty.types.finding
 
-    return [capo_guardduty.types.finding.redact_sensitive(item) for item in value]
+    return [capo_guardduty.types.finding._redact_sensitive(item) for item in value]

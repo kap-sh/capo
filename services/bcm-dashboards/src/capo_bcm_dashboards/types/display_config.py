@@ -28,7 +28,7 @@ DisplayConfig: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisplayConfig) -> dict:
+def _serialize_aws_json_1_0(value: DisplayConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DisplayConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: DisplayConfig) -> dict:
         import capo_bcm_dashboards.types.graph_display_config_map
 
         return {
-            "graph": capo_bcm_dashboards.types.graph_display_config_map.serialize_aws_json_1_0(
+            "graph": capo_bcm_dashboards.types.graph_display_config_map._serialize_aws_json_1_0(
                 value["graph"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: DisplayConfig) -> dict:
         import capo_bcm_dashboards.types.table_display_config_struct
 
         return {
-            "table": capo_bcm_dashboards.types.table_display_config_struct.serialize_aws_json_1_0(
+            "table": capo_bcm_dashboards.types.table_display_config_struct._serialize_aws_json_1_0(
                 value["table"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_aws_json_1_0(value: DisplayConfig) -> dict:
         raise SerializationError("DisplayConfig: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> DisplayConfig:
+def _deserialize_aws_json_1_0(data: dict) -> DisplayConfig:
     if data.get("graph") is not None:
         import capo_bcm_dashboards.types.graph_display_config_map
 
         return {
-            "graph": capo_bcm_dashboards.types.graph_display_config_map.deserialize_aws_json_1_0(
+            "graph": capo_bcm_dashboards.types.graph_display_config_map._deserialize_aws_json_1_0(
                 data["graph"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> DisplayConfig:
         import capo_bcm_dashboards.types.table_display_config_struct
 
         return {
-            "table": capo_bcm_dashboards.types.table_display_config_struct.deserialize_aws_json_1_0(
+            "table": capo_bcm_dashboards.types.table_display_config_struct._deserialize_aws_json_1_0(
                 data["table"]
             )
         }

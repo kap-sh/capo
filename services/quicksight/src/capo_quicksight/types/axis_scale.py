@@ -19,38 +19,38 @@ class AxisScale(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisScale) -> dict:
+def _serialize_json(value: AxisScale) -> dict:
     out: dict = {}
     if "linear" in value:
         import capo_quicksight.types.axis_linear_scale
 
-        out["Linear"] = capo_quicksight.types.axis_linear_scale.serialize_json(
+        out["Linear"] = capo_quicksight.types.axis_linear_scale._serialize_json(
             value["linear"]
         )
     if "logarithmic" in value:
         import capo_quicksight.types.axis_logarithmic_scale
 
         out["Logarithmic"] = (
-            capo_quicksight.types.axis_logarithmic_scale.serialize_json(
+            capo_quicksight.types.axis_logarithmic_scale._serialize_json(
                 value["logarithmic"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AxisScale:
+def _deserialize_json(data: dict) -> AxisScale:
     out: AxisScale = {}  # type: ignore[typeddict-item]
     if data.get("Linear") is not None:
         import capo_quicksight.types.axis_linear_scale
 
-        out["linear"] = capo_quicksight.types.axis_linear_scale.deserialize_json(
+        out["linear"] = capo_quicksight.types.axis_linear_scale._deserialize_json(
             data["Linear"]
         )
     if data.get("Logarithmic") is not None:
         import capo_quicksight.types.axis_logarithmic_scale
 
         out["logarithmic"] = (
-            capo_quicksight.types.axis_logarithmic_scale.deserialize_json(
+            capo_quicksight.types.axis_logarithmic_scale._deserialize_json(
                 data["Logarithmic"]
             )
         )

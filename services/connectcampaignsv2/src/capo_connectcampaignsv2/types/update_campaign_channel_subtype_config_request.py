@@ -17,19 +17,19 @@ class UpdateCampaignChannelSubtypeConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignChannelSubtypeConfigRequest) -> dict:
+def _serialize_json(value: UpdateCampaignChannelSubtypeConfigRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.channel_subtype_config
 
     out["channelSubtypeConfig"] = (
-        capo_connectcampaignsv2.types.channel_subtype_config.serialize_json(
+        capo_connectcampaignsv2.types.channel_subtype_config._serialize_json(
             value["channel_subtype_config"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateCampaignChannelSubtypeConfigRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_connectcampaignsv2.types.channel_subtype_config
 
         out["channel_subtype_config"] = (
-            capo_connectcampaignsv2.types.channel_subtype_config.redact_sensitive(
+            capo_connectcampaignsv2.types.channel_subtype_config._redact_sensitive(
                 value["channel_subtype_config"]
             )
         )

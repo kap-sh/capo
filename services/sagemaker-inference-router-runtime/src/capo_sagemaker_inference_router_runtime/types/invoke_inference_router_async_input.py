@@ -36,12 +36,12 @@ class InvokeInferenceRouterAsyncInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeInferenceRouterAsyncInput) -> dict:
+def _serialize_json(value: InvokeInferenceRouterAsyncInput) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: InvokeInferenceRouterAsyncInput) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeInferenceRouterAsyncInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_attributes" in value:
         out["custom_attributes"] = "*** Sensitive Data Redacted ***"

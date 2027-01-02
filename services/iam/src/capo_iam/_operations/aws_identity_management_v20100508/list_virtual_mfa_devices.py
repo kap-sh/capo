@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_iam.types.list_virtual_mfa_devices_response.ListVirtualMFADevicesResponse:
     root = fromstring(response.read())
     result = root.find("ListVirtualMFADevicesResult")
-    out: capo_iam.types.list_virtual_mfa_devices_response.ListVirtualMFADevicesResponse = capo_iam.types.list_virtual_mfa_devices_response.deserialize_query(
+    out: capo_iam.types.list_virtual_mfa_devices_response.ListVirtualMFADevicesResponse = capo_iam.types.list_virtual_mfa_devices_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_iam.types.list_virtual_mfa_devices_response.ListVirtualMFADevicesResponse:
     root = fromstring(await response.aread())
     result = root.find("ListVirtualMFADevicesResult")
-    out: capo_iam.types.list_virtual_mfa_devices_response.ListVirtualMFADevicesResponse = capo_iam.types.list_virtual_mfa_devices_response.deserialize_query(
+    out: capo_iam.types.list_virtual_mfa_devices_response.ListVirtualMFADevicesResponse = capo_iam.types.list_virtual_mfa_devices_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListVirtualMFADevices"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.list_virtual_mfa_devices_request.serialize_query(input_, pairs, "")
+    capo_iam.types.list_virtual_mfa_devices_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

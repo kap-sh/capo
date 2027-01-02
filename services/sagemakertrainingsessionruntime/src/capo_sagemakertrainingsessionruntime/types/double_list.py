@@ -6,5 +6,5 @@ DoubleList: TypeAlias = list["float"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DoubleList:
+def _deserialize_json(data: list) -> DoubleList:
     return [float(item) for item in data if item is not None]

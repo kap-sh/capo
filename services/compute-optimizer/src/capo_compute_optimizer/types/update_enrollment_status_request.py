@@ -19,11 +19,11 @@ class UpdateEnrollmentStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnrollmentStatusRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEnrollmentStatusRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.status
 
-    out["status"] = capo_compute_optimizer.types.status.serialize_aws_json_1_0(
+    out["status"] = capo_compute_optimizer.types.status._serialize_aws_json_1_0(
         value["status"]
     )
     if "include_member_accounts" in value:
@@ -32,11 +32,11 @@ def serialize_aws_json_1_0(value: UpdateEnrollmentStatusRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEnrollmentStatusRequest) -> dict:
+def _serialize_cbor(value: UpdateEnrollmentStatusRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.status
 
-    out["status"] = capo_compute_optimizer.types.status.serialize_cbor(value["status"])
+    out["status"] = capo_compute_optimizer.types.status._serialize_cbor(value["status"])
     if "include_member_accounts" in value:
         out["includeMemberAccounts"] = value["include_member_accounts"]
     return out

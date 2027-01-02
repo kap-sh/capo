@@ -9,9 +9,9 @@ NamedShadowNamesFilter: TypeAlias = list["capo_iot.types.shadow_name.ShadowName"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedShadowNamesFilter) -> list:
+def _serialize_json(value: NamedShadowNamesFilter) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NamedShadowNamesFilter:
+def _deserialize_json(data: list) -> NamedShadowNamesFilter:
     return [item for item in data if item is not None]

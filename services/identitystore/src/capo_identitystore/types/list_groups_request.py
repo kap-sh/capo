@@ -23,7 +23,7 @@ class ListGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListGroupsRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     if "max_results" in value:
@@ -33,18 +33,18 @@ def serialize_aws_json_1_1(value: ListGroupsRequest) -> dict:
     if "filters" in value:
         import capo_identitystore.types.filters
 
-        out["Filters"] = capo_identitystore.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_identitystore.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out
 
 
-def redact_sensitive(value: ListGroupsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListGroupsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_identitystore.types.filters
 
-        out["filters"] = capo_identitystore.types.filters.redact_sensitive(
+        out["filters"] = capo_identitystore.types.filters._redact_sensitive(
             value["filters"]
         )
     return out

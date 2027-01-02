@@ -16,22 +16,22 @@ class ReplicaModifications(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicaModifications, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicaModifications, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.replica_modifications_status
 
-    capo_s3.types.replica_modifications_status.serialize_xml(
+    capo_s3.types.replica_modifications_status._serialize_xml(
         value["status"], el, "Status"
     )
 
 
-def deserialize_xml(el: Element) -> ReplicaModifications:
+def _deserialize_xml(el: Element) -> ReplicaModifications:
     out: ReplicaModifications = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3.types.replica_modifications_status
 
-        out["status"] = capo_s3.types.replica_modifications_status.deserialize_xml(
+        out["status"] = capo_s3.types.replica_modifications_status._deserialize_xml(
             child_status
         )
     else:

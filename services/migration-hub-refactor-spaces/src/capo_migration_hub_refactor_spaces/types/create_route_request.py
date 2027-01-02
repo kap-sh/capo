@@ -45,7 +45,7 @@ class CreateRouteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouteRequest) -> dict:
+def _serialize_json(value: CreateRouteRequest) -> dict:
     out: dict = {}
     out["ServiceIdentifier"] = value["service_identifier"]
     out["RouteType"] = value["route_type"]
@@ -53,7 +53,7 @@ def serialize_json(value: CreateRouteRequest) -> dict:
         import capo_migration_hub_refactor_spaces.types.default_route_input
 
         out["DefaultRoute"] = (
-            capo_migration_hub_refactor_spaces.types.default_route_input.serialize_json(
+            capo_migration_hub_refactor_spaces.types.default_route_input._serialize_json(
                 value["default_route"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_json(value: CreateRouteRequest) -> dict:
         import capo_migration_hub_refactor_spaces.types.uri_path_route_input
 
         out["UriPathRoute"] = (
-            capo_migration_hub_refactor_spaces.types.uri_path_route_input.serialize_json(
+            capo_migration_hub_refactor_spaces.types.uri_path_route_input._serialize_json(
                 value["uri_path_route"]
             )
         )
     if "tags" in value:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map.serialize_json(
+        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map._serialize_json(
             value["tags"]
         )
     if "client_token" in value:
@@ -76,7 +76,7 @@ def serialize_json(value: CreateRouteRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRouteRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRouteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

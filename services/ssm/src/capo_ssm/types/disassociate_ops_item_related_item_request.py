@@ -17,7 +17,7 @@ class DisassociateOpsItemRelatedItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateOpsItemRelatedItemRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateOpsItemRelatedItemRequest) -> dict:
     out: dict = {}
     out["OpsItemId"] = value["ops_item_id"]
     out["AssociationId"] = value["association_id"]

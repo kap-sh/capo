@@ -39,7 +39,7 @@ class GetResponsePlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResponsePlanOutput:
+def _deserialize_json(data: dict) -> GetResponsePlanOutput:
     out: GetResponsePlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetResponsePlanOutput:
         import capo_ssm_incidents.types.incident_template
 
         out["incident_template"] = (
-            capo_ssm_incidents.types.incident_template.deserialize_json(
+            capo_ssm_incidents.types.incident_template._deserialize_json(
                 data["incidentTemplate"]
             )
         )
@@ -64,25 +64,25 @@ def deserialize_json(data: dict) -> GetResponsePlanOutput:
     if data.get("chatChannel") is not None:
         import capo_ssm_incidents.types.chat_channel
 
-        out["chat_channel"] = capo_ssm_incidents.types.chat_channel.deserialize_json(
+        out["chat_channel"] = capo_ssm_incidents.types.chat_channel._deserialize_json(
             data["chatChannel"]
         )
     if data.get("engagements") is not None:
         import capo_ssm_incidents.types.engagement_set
 
-        out["engagements"] = capo_ssm_incidents.types.engagement_set.deserialize_json(
+        out["engagements"] = capo_ssm_incidents.types.engagement_set._deserialize_json(
             data["engagements"]
         )
     if data.get("actions") is not None:
         import capo_ssm_incidents.types.actions_list
 
-        out["actions"] = capo_ssm_incidents.types.actions_list.deserialize_json(
+        out["actions"] = capo_ssm_incidents.types.actions_list._deserialize_json(
             data["actions"]
         )
     if data.get("integrations") is not None:
         import capo_ssm_incidents.types.integrations
 
-        out["integrations"] = capo_ssm_incidents.types.integrations.deserialize_json(
+        out["integrations"] = capo_ssm_incidents.types.integrations._deserialize_json(
             data["integrations"]
         )
     return out

@@ -25,7 +25,7 @@ class RouteSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSettings) -> dict:
+def _serialize_json(value: RouteSettings) -> dict:
     out: dict = {}
     if "data_trace_enabled" in value:
         out["dataTraceEnabled"] = value["data_trace_enabled"]
@@ -34,7 +34,7 @@ def serialize_json(value: RouteSettings) -> dict:
     if "logging_level" in value:
         import capo_apigatewayv2.types.logging_level
 
-        out["loggingLevel"] = capo_apigatewayv2.types.logging_level.serialize_json(
+        out["loggingLevel"] = capo_apigatewayv2.types.logging_level._serialize_json(
             value["logging_level"]
         )
     if "throttling_burst_limit" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: RouteSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteSettings:
+def _deserialize_json(data: dict) -> RouteSettings:
     out: RouteSettings = {}  # type: ignore[typeddict-item]
     if data.get("dataTraceEnabled") is not None:
         out["data_trace_enabled"] = data["dataTraceEnabled"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> RouteSettings:
     if data.get("loggingLevel") is not None:
         import capo_apigatewayv2.types.logging_level
 
-        out["logging_level"] = capo_apigatewayv2.types.logging_level.deserialize_json(
+        out["logging_level"] = capo_apigatewayv2.types.logging_level._deserialize_json(
             data["loggingLevel"]
         )
     if data.get("throttlingBurstLimit") is not None:

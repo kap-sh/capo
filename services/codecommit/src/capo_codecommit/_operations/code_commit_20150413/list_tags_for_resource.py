@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidRepositoryNameException":
-            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceArnException":
-            raise capo_codecommit.errors.invalid_resource_arn_exception.InvalidResourceArnException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_resource_arn_exception.InvalidResourceArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryDoesNotExistException":
-            raise capo_codecommit.errors.repository_does_not_exist_exception.RepositoryDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.repository_does_not_exist_exception.RepositoryDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceArnRequiredException":
-            raise capo_codecommit.errors.resource_arn_required_exception.ResourceArnRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.resource_arn_required_exception.ResourceArnRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.list_tags_for_resource_output.ListTagsForResourceOutput:
-    out: capo_codecommit.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_codecommit.types.list_tags_for_resource_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_codecommit.types.list_tags_for_resource_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.list_tags_for_resource_output.ListTagsForResourceOutput:
-    out: capo_codecommit.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_codecommit.types.list_tags_for_resource_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_codecommit.types.list_tags_for_resource_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.ListTagsForResource"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.list_tags_for_resource_input.serialize_aws_json_1_1(
+        capo_codecommit.types.list_tags_for_resource_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

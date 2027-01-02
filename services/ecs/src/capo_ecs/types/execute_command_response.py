@@ -26,7 +26,7 @@ class ExecuteCommandResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ExecuteCommandResponse:
     out: ExecuteCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandResponse:
     if data.get("session") is not None:
         import capo_ecs.types.session
 
-        out["session"] = capo_ecs.types.session.deserialize_aws_json_1_1(
+        out["session"] = capo_ecs.types.session._deserialize_aws_json_1_1(
             data["session"]
         )
     if data.get("taskArn") is not None:
@@ -49,10 +49,10 @@ def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandResponse:
     return out
 
 
-def redact_sensitive(value: ExecuteCommandResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteCommandResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         import capo_ecs.types.session
 
-        out["session"] = capo_ecs.types.session.redact_sensitive(value["session"])
+        out["session"] = capo_ecs.types.session._redact_sensitive(value["session"])
     return out

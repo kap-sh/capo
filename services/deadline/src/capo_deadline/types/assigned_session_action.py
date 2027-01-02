@@ -17,7 +17,7 @@ class AssignedSessionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssignedSessionAction:
+def _deserialize_json(data: dict) -> AssignedSessionAction:
     out: AssignedSessionAction = {}  # type: ignore[typeddict-item]
     if data.get("sessionActionId") is not None:
         out["session_action_id"] = data["sessionActionId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AssignedSessionAction:
         import capo_deadline.types.assigned_session_action_definition
 
         out["definition"] = (
-            capo_deadline.types.assigned_session_action_definition.deserialize_json(
+            capo_deadline.types.assigned_session_action_definition._deserialize_json(
                 data["definition"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> AssignedSessionAction:
     return out
 
 
-def redact_sensitive(value: AssignedSessionAction) -> dict[str, Any]:
+def _redact_sensitive(value: AssignedSessionAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_deadline.types.assigned_session_action_definition
 
         out["definition"] = (
-            capo_deadline.types.assigned_session_action_definition.redact_sensitive(
+            capo_deadline.types.assigned_session_action_definition._redact_sensitive(
                 value["definition"]
             )
         )

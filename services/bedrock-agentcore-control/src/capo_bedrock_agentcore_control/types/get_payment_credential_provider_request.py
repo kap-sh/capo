@@ -14,7 +14,7 @@ class GetPaymentCredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPaymentCredentialProviderRequest) -> dict:
+def _serialize_json(value: GetPaymentCredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

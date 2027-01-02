@@ -50,7 +50,7 @@ class StartQueryExecutionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryExecutionInput) -> dict:
+def _serialize_json(value: StartQueryExecutionInput) -> dict:
     out: dict = {}
     out["QueryString"] = value["query_string"]
     if "client_request_token" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.query_execution_context
 
         out["QueryExecutionContext"] = (
-            capo_athena.types.query_execution_context.serialize_json(
+            capo_athena.types.query_execution_context._serialize_json(
                 value["query_execution_context"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.result_configuration
 
         out["ResultConfiguration"] = (
-            capo_athena.types.result_configuration.serialize_json(
+            capo_athena.types.result_configuration._serialize_json(
                 value["result_configuration"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.execution_parameters
 
         out["ExecutionParameters"] = (
-            capo_athena.types.execution_parameters.serialize_json(
+            capo_athena.types.execution_parameters._serialize_json(
                 value["execution_parameters"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.result_reuse_configuration
 
         out["ResultReuseConfiguration"] = (
-            capo_athena.types.result_reuse_configuration.serialize_json(
+            capo_athena.types.result_reuse_configuration._serialize_json(
                 value["result_reuse_configuration"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.engine_configuration
 
         out["EngineConfiguration"] = (
-            capo_athena.types.engine_configuration.serialize_json(
+            capo_athena.types.engine_configuration._serialize_json(
                 value["engine_configuration"]
             )
         )

@@ -11,21 +11,21 @@ SuggestResultItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuggestResultItemList:
+def _deserialize_json(data: list) -> SuggestResultItemList:
     import capo_geo_places.types.suggest_result_item
 
     out: SuggestResultItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.suggest_result_item.deserialize_json(item))
+        out.append(capo_geo_places.types.suggest_result_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SuggestResultItemList) -> list[Any]:
+def _redact_sensitive(value: SuggestResultItemList) -> list[Any]:
     import capo_geo_places.types.suggest_result_item
 
     return [
-        capo_geo_places.types.suggest_result_item.redact_sensitive(item)
+        capo_geo_places.types.suggest_result_item._redact_sensitive(item)
         for item in value
     ]

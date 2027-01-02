@@ -6,5 +6,5 @@ LayerLastUpdateStatusReasonCode: TypeAlias = Literal["InternalError",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LayerLastUpdateStatusReasonCode:
+def _deserialize_json(data: str) -> LayerLastUpdateStatusReasonCode:
     return cast(LayerLastUpdateStatusReasonCode, data)

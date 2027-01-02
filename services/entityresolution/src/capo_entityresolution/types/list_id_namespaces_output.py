@@ -19,13 +19,13 @@ class ListIdNamespacesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdNamespacesOutput:
+def _deserialize_json(data: dict) -> ListIdNamespacesOutput:
     out: ListIdNamespacesOutput = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceSummaries") is not None:
         import capo_entityresolution.types.id_namespace_list
 
         out["id_namespace_summaries"] = (
-            capo_entityresolution.types.id_namespace_list.deserialize_json(
+            capo_entityresolution.types.id_namespace_list._deserialize_json(
                 data["idNamespaceSummaries"]
             )
         )

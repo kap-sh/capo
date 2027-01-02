@@ -11,12 +11,12 @@ DataCellsFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataCellsFilterList:
+def _deserialize_json(data: list) -> DataCellsFilterList:
     import capo_lakeformation.types.data_cells_filter
 
     out: DataCellsFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.data_cells_filter.deserialize_json(item))
+        out.append(capo_lakeformation.types.data_cells_filter._deserialize_json(item))
     return out

@@ -17,7 +17,7 @@ class OutPutS3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutPutS3Location:
+def _deserialize_json(data: dict) -> OutPutS3Location:
     out: OutPutS3Location = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

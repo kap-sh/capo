@@ -18,7 +18,7 @@ class InstanceReusePolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InstanceReusePolicy, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> InstanceReusePolicy:
+def _deserialize_query(el: Element) -> InstanceReusePolicy:
     out: InstanceReusePolicy = {}  # type: ignore[typeddict-item]
     child_reuse_on_scale_in = el.find("ReuseOnScaleIn")
     if child_reuse_on_scale_in is not None:

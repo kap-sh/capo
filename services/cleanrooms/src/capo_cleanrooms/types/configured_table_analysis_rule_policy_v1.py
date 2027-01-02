@@ -36,7 +36,7 @@ ConfiguredTableAnalysisRulePolicyV1: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAnalysisRulePolicyV1) -> dict:
+def _serialize_json(value: ConfiguredTableAnalysisRulePolicyV1) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConfiguredTableAnalysisRulePolicyV1: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: ConfiguredTableAnalysisRulePolicyV1) -> dict:
         import capo_cleanrooms.types.analysis_rule_list
 
         return {
-            "list": capo_cleanrooms.types.analysis_rule_list.serialize_json(
+            "list": capo_cleanrooms.types.analysis_rule_list._serialize_json(
                 value["list"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: ConfiguredTableAnalysisRulePolicyV1) -> dict:
         import capo_cleanrooms.types.analysis_rule_aggregation
 
         return {
-            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation.serialize_json(
+            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation._serialize_json(
                 value["aggregation"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: ConfiguredTableAnalysisRulePolicyV1) -> dict:
         import capo_cleanrooms.types.analysis_rule_custom
 
         return {
-            "custom": capo_cleanrooms.types.analysis_rule_custom.serialize_json(
+            "custom": capo_cleanrooms.types.analysis_rule_custom._serialize_json(
                 value["custom"]
             )
         }
@@ -71,12 +71,12 @@ def serialize_json(value: ConfiguredTableAnalysisRulePolicyV1) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> ConfiguredTableAnalysisRulePolicyV1:
+def _deserialize_json(data: dict) -> ConfiguredTableAnalysisRulePolicyV1:
     if data.get("list") is not None:
         import capo_cleanrooms.types.analysis_rule_list
 
         return {
-            "list": capo_cleanrooms.types.analysis_rule_list.deserialize_json(
+            "list": capo_cleanrooms.types.analysis_rule_list._deserialize_json(
                 data["list"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAnalysisRulePolicyV1:
         import capo_cleanrooms.types.analysis_rule_aggregation
 
         return {
-            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation.deserialize_json(
+            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation._deserialize_json(
                 data["aggregation"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAnalysisRulePolicyV1:
         import capo_cleanrooms.types.analysis_rule_custom
 
         return {
-            "custom": capo_cleanrooms.types.analysis_rule_custom.deserialize_json(
+            "custom": capo_cleanrooms.types.analysis_rule_custom._deserialize_json(
                 data["custom"]
             )
         }

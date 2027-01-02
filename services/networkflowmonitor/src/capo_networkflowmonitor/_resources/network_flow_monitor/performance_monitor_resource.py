@@ -108,7 +108,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.create_performance_monitor_input.CreatePerformanceMonitorInput = {
@@ -165,7 +165,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.get_performance_monitor_input.GetPerformanceMonitorInput = {
@@ -228,7 +228,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.update_performance_monitor_input.UpdatePerformanceMonitorInput = {
@@ -285,7 +285,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.delete_performance_monitor_input.DeletePerformanceMonitorInput = {
@@ -345,7 +345,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPerformanceMonitors")
         )
         input_: capo_networkflowmonitor.types.list_performance_monitors_input.ListPerformanceMonitorsInput = {}
@@ -409,7 +409,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQueryResultsPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.get_query_results_performance_monitor_input.GetQueryResultsPerformanceMonitorInput = {
@@ -466,7 +466,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQueryStatusPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.get_query_status_performance_monitor_input.GetQueryStatusPerformanceMonitorInput = {
@@ -529,7 +529,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartQueryPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.start_query_performance_monitor_input.StartQueryPerformanceMonitorInput = {
@@ -588,7 +588,7 @@ class PerformanceMonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopQueryPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.stop_query_performance_monitor_input.StopQueryPerformanceMonitorInput = {
@@ -655,7 +655,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.create_performance_monitor_input.CreatePerformanceMonitorInput = {
@@ -713,7 +713,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.get_performance_monitor_input.GetPerformanceMonitorInput = {
@@ -777,7 +777,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.update_performance_monitor_input.UpdatePerformanceMonitorInput = {
@@ -835,7 +835,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.delete_performance_monitor_input.DeletePerformanceMonitorInput = {
@@ -896,7 +896,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPerformanceMonitors")
         )
         input_: capo_networkflowmonitor.types.list_performance_monitors_input.ListPerformanceMonitorsInput = {}
@@ -961,7 +961,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQueryResultsPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.get_query_results_performance_monitor_input.GetQueryResultsPerformanceMonitorInput = {
@@ -1019,7 +1019,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQueryStatusPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.get_query_status_performance_monitor_input.GetQueryStatusPerformanceMonitorInput = {
@@ -1083,7 +1083,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartQueryPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.start_query_performance_monitor_input.StartQueryPerformanceMonitorInput = {
@@ -1143,7 +1143,7 @@ class AsyncPerformanceMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopQueryPerformanceMonitor")
         )
         input_: capo_networkflowmonitor.types.stop_query_performance_monitor_input.StopQueryPerformanceMonitorInput = {

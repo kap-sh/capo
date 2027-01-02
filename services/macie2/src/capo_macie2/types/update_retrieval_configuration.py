@@ -19,12 +19,12 @@ class UpdateRetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRetrievalConfiguration) -> dict:
+def _serialize_json(value: UpdateRetrievalConfiguration) -> dict:
     out: dict = {}
     if "retrieval_mode" in value:
         import capo_macie2.types.retrieval_mode
 
-        out["retrievalMode"] = capo_macie2.types.retrieval_mode.serialize_json(
+        out["retrievalMode"] = capo_macie2.types.retrieval_mode._serialize_json(
             value["retrieval_mode"]
         )
     if "role_name" in value:

@@ -18,27 +18,27 @@ class EnrichmentTrimSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentTrimSettings) -> dict:
+def _serialize_json(value: EnrichmentTrimSettings) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.time_in_nanos
 
-    out["startTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["startTime"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["start_time"]
     )
     import capo_iotsitewise.types.time_in_nanos
 
-    out["endTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["endTime"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["end_time"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> EnrichmentTrimSettings:
+def _deserialize_json(data: dict) -> EnrichmentTrimSettings:
     out: EnrichmentTrimSettings = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_time"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTime"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> EnrichmentTrimSettings:
     if data.get("endTime") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["end_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["end_time"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["endTime"]
         )
     else:

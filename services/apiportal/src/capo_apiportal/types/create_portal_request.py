@@ -34,30 +34,30 @@ class CreatePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePortalRequest) -> dict:
+def _serialize_json(value: CreatePortalRequest) -> dict:
     out: dict = {}
     import capo_apiportal.types.portal_content
 
-    out["portalContent"] = capo_apiportal.types.portal_content.serialize_json(
+    out["portalContent"] = capo_apiportal.types.portal_content._serialize_json(
         value["portal_content"]
     )
     import capo_apiportal.types.endpoint_configuration_request
 
     out["endpointConfiguration"] = (
-        capo_apiportal.types.endpoint_configuration_request.serialize_json(
+        capo_apiportal.types.endpoint_configuration_request._serialize_json(
             value["endpoint_configuration"]
         )
     )
     import capo_apiportal.types.authorization
 
-    out["authorization"] = capo_apiportal.types.authorization.serialize_json(
+    out["authorization"] = capo_apiportal.types.authorization._serialize_json(
         value["authorization"]
     )
     if "included_product_arns" in value:
         import capo_apiportal.types.included_product_arns
 
         out["includedProductArns"] = (
-            capo_apiportal.types.included_product_arns.serialize_json(
+            capo_apiportal.types.included_product_arns._serialize_json(
                 value["included_product_arns"]
             )
         )
@@ -68,5 +68,5 @@ def serialize_json(value: CreatePortalRequest) -> dict:
     if "tags" in value:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apiportal.types.tags._serialize_json(value["tags"])
     return out

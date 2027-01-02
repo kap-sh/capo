@@ -45,7 +45,7 @@ class DBClusterSnapshotDataGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshotDataGroup:
+def _deserialize_query(el: Element) -> DBClusterSnapshotDataGroup:
     out: DBClusterSnapshotDataGroup = {}  # type: ignore[typeddict-item]
     child_db_cluster_snapshot_identifier = el.find("DBClusterSnapshotIdentifier")
     if child_db_cluster_snapshot_identifier is not None:
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshotDataGroup:
         import capo_rds.types.t_stamp
 
         out["db_cluster_snapshot_create_time"] = (
-            capo_rds.types.t_stamp.deserialize_query(
+            capo_rds.types.t_stamp._deserialize_query(
                 child_db_cluster_snapshot_create_time
             )
         )
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshotDataGroup:
         import capo_rds.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
+            capo_rds.types.encryption_context_map._deserialize_query(
                 child_additional_encryption_context
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshotDataGroup:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )

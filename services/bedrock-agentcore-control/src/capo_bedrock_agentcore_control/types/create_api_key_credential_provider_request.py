@@ -32,7 +32,7 @@ class CreateApiKeyCredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApiKeyCredentialProviderRequest) -> dict:
+def _serialize_json(value: CreateApiKeyCredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "api_key" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: CreateApiKeyCredentialProviderRequest) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["apiKeySecretConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["api_key_secret_config"]
             )
         )
@@ -49,20 +49,20 @@ def serialize_json(value: CreateApiKeyCredentialProviderRequest) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["apiKeySecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["api_key_secret_source"]
             )
         )
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateApiKeyCredentialProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateApiKeyCredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

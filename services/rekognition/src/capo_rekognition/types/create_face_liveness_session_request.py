@@ -24,7 +24,7 @@ class CreateFaceLivenessSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequest) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequest) -> dict:
         import capo_rekognition.types.create_face_liveness_session_request_settings
 
         out["Settings"] = (
-            capo_rekognition.types.create_face_liveness_session_request_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.create_face_liveness_session_request_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )

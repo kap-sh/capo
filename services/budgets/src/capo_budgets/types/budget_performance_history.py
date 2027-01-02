@@ -37,32 +37,32 @@ class BudgetPerformanceHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BudgetPerformanceHistory:
+def _deserialize_aws_json_1_1(data: dict) -> BudgetPerformanceHistory:
     out: BudgetPerformanceHistory = {}  # type: ignore[typeddict-item]
     if data.get("BudgetName") is not None:
         out["budget_name"] = data["BudgetName"]
     if data.get("BudgetType") is not None:
         import capo_budgets.types.budget_type
 
-        out["budget_type"] = capo_budgets.types.budget_type.deserialize_aws_json_1_1(
+        out["budget_type"] = capo_budgets.types.budget_type._deserialize_aws_json_1_1(
             data["BudgetType"]
         )
     if data.get("CostFilters") is not None:
         import capo_budgets.types.cost_filters
 
-        out["cost_filters"] = capo_budgets.types.cost_filters.deserialize_aws_json_1_1(
+        out["cost_filters"] = capo_budgets.types.cost_filters._deserialize_aws_json_1_1(
             data["CostFilters"]
         )
     if data.get("CostTypes") is not None:
         import capo_budgets.types.cost_types
 
-        out["cost_types"] = capo_budgets.types.cost_types.deserialize_aws_json_1_1(
+        out["cost_types"] = capo_budgets.types.cost_types._deserialize_aws_json_1_1(
             data["CostTypes"]
         )
     if data.get("TimeUnit") is not None:
         import capo_budgets.types.time_unit
 
-        out["time_unit"] = capo_budgets.types.time_unit.deserialize_aws_json_1_1(
+        out["time_unit"] = capo_budgets.types.time_unit._deserialize_aws_json_1_1(
             data["TimeUnit"]
         )
     if data.get("BillingViewArn") is not None:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> BudgetPerformanceHistory:
         import capo_budgets.types.budgeted_and_actual_amounts_list
 
         out["budgeted_and_actual_amounts_list"] = (
-            capo_budgets.types.budgeted_and_actual_amounts_list.deserialize_aws_json_1_1(
+            capo_budgets.types.budgeted_and_actual_amounts_list._deserialize_aws_json_1_1(
                 data["BudgetedAndActualAmountsList"]
             )
         )
@@ -79,25 +79,25 @@ def deserialize_aws_json_1_1(data: dict) -> BudgetPerformanceHistory:
         import capo_budgets.types.expression
 
         out["filter_expression"] = (
-            capo_budgets.types.expression.deserialize_aws_json_1_1(
+            capo_budgets.types.expression._deserialize_aws_json_1_1(
                 data["FilterExpression"]
             )
         )
     if data.get("Metrics") is not None:
         import capo_budgets.types.metrics
 
-        out["metrics"] = capo_budgets.types.metrics.deserialize_aws_json_1_1(
+        out["metrics"] = capo_budgets.types.metrics._deserialize_aws_json_1_1(
             data["Metrics"]
         )
     return out
 
 
-def redact_sensitive(value: BudgetPerformanceHistory) -> dict[str, Any]:
+def _redact_sensitive(value: BudgetPerformanceHistory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_expression" in value:
         import capo_budgets.types.expression
 
-        out["filter_expression"] = capo_budgets.types.expression.redact_sensitive(
+        out["filter_expression"] = capo_budgets.types.expression._redact_sensitive(
             value["filter_expression"]
         )
     return out

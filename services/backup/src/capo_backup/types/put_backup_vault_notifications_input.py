@@ -25,19 +25,19 @@ class PutBackupVaultNotificationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutBackupVaultNotificationsInput) -> dict:
+def _serialize_json(value: PutBackupVaultNotificationsInput) -> dict:
     out: dict = {}
     out["SNSTopicArn"] = value["sns_topic_arn"]
     import capo_backup.types.backup_vault_events
 
-    out["BackupVaultEvents"] = capo_backup.types.backup_vault_events.serialize_json(
+    out["BackupVaultEvents"] = capo_backup.types.backup_vault_events._serialize_json(
         value["backup_vault_events"]
     )
     if "reports_in_s3" in value:
         import capo_backup.types.reports_in_s3_configuration
 
         out["ReportsInS3"] = (
-            capo_backup.types.reports_in_s3_configuration.serialize_json(
+            capo_backup.types.reports_in_s3_configuration._serialize_json(
                 value["reports_in_s3"]
             )
         )

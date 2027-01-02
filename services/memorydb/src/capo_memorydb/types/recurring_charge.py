@@ -17,7 +17,7 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecurringCharge:
+def _deserialize_aws_json_1_1(data: dict) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     if data.get("RecurringChargeAmount") is not None:
         out["recurring_charge_amount"] = float(data["RecurringChargeAmount"])
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecurringCharge:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecurringCharge:
+def _deserialize_cbor(data: dict) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     if data.get("RecurringChargeAmount") is not None:
         out["recurring_charge_amount"] = float(data["RecurringChargeAmount"])

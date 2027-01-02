@@ -9,5 +9,5 @@ MetricNames: TypeAlias = list["capo_iot.types.metric_name.MetricName"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricNames:
+def _deserialize_json(data: list) -> MetricNames:
     return [item for item in data if item is not None]

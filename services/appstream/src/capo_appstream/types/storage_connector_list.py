@@ -11,16 +11,16 @@ StorageConnectorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageConnectorList) -> list:
+def _serialize_aws_json_1_1(value: StorageConnectorList) -> list:
     import capo_appstream.types.storage_connector
 
     out: list = []
     for item in value:
-        out.append(capo_appstream.types.storage_connector.serialize_aws_json_1_1(item))
+        out.append(capo_appstream.types.storage_connector._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> StorageConnectorList:
+def _deserialize_aws_json_1_1(data: list) -> StorageConnectorList:
     import capo_appstream.types.storage_connector
 
     out: StorageConnectorList = []
@@ -28,27 +28,27 @@ def deserialize_aws_json_1_1(data: list) -> StorageConnectorList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.storage_connector.deserialize_aws_json_1_1(item)
+            capo_appstream.types.storage_connector._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StorageConnectorList) -> list:
+def _serialize_cbor(value: StorageConnectorList) -> list:
     import capo_appstream.types.storage_connector
 
     out: list = []
     for item in value:
-        out.append(capo_appstream.types.storage_connector.serialize_cbor(item))
+        out.append(capo_appstream.types.storage_connector._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> StorageConnectorList:
+def _deserialize_cbor(data: list) -> StorageConnectorList:
     import capo_appstream.types.storage_connector
 
     out: StorageConnectorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.storage_connector.deserialize_cbor(item))
+        out.append(capo_appstream.types.storage_connector._deserialize_cbor(item))
     return out

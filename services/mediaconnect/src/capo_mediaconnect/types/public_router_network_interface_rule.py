@@ -9,13 +9,13 @@ class PublicRouterNetworkInterfaceRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicRouterNetworkInterfaceRule) -> dict:
+def _serialize_json(value: PublicRouterNetworkInterfaceRule) -> dict:
     out: dict = {}
     out["cidr"] = value["cidr"]
     return out
 
 
-def deserialize_json(data: dict) -> PublicRouterNetworkInterfaceRule:
+def _deserialize_json(data: dict) -> PublicRouterNetworkInterfaceRule:
     out: PublicRouterNetworkInterfaceRule = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]

@@ -34,67 +34,67 @@ class ArtifactsConcatenationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactsConcatenationConfiguration) -> dict:
+def _serialize_json(value: ArtifactsConcatenationConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.audio_concatenation_configuration
 
     out["Audio"] = (
-        capo_chime_sdk_media_pipelines.types.audio_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.audio_concatenation_configuration._serialize_json(
             value["audio"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.video_concatenation_configuration
 
     out["Video"] = (
-        capo_chime_sdk_media_pipelines.types.video_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.video_concatenation_configuration._serialize_json(
             value["video"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.content_concatenation_configuration
 
     out["Content"] = (
-        capo_chime_sdk_media_pipelines.types.content_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.content_concatenation_configuration._serialize_json(
             value["content"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.data_channel_concatenation_configuration
 
     out["DataChannel"] = (
-        capo_chime_sdk_media_pipelines.types.data_channel_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.data_channel_concatenation_configuration._serialize_json(
             value["data_channel"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.transcription_messages_concatenation_configuration
 
     out["TranscriptionMessages"] = (
-        capo_chime_sdk_media_pipelines.types.transcription_messages_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.transcription_messages_concatenation_configuration._serialize_json(
             value["transcription_messages"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.meeting_events_concatenation_configuration
 
     out["MeetingEvents"] = (
-        capo_chime_sdk_media_pipelines.types.meeting_events_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.meeting_events_concatenation_configuration._serialize_json(
             value["meeting_events"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.composited_video_concatenation_configuration
 
     out["CompositedVideo"] = (
-        capo_chime_sdk_media_pipelines.types.composited_video_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.composited_video_concatenation_configuration._serialize_json(
             value["composited_video"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
+def _deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
     out: ArtifactsConcatenationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:
         import capo_chime_sdk_media_pipelines.types.audio_concatenation_configuration
 
         out["audio"] = (
-            capo_chime_sdk_media_pipelines.types.audio_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.audio_concatenation_configuration._deserialize_json(
                 data["Audio"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
         import capo_chime_sdk_media_pipelines.types.video_concatenation_configuration
 
         out["video"] = (
-            capo_chime_sdk_media_pipelines.types.video_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.video_concatenation_configuration._deserialize_json(
                 data["Video"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
         import capo_chime_sdk_media_pipelines.types.content_concatenation_configuration
 
         out["content"] = (
-            capo_chime_sdk_media_pipelines.types.content_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.content_concatenation_configuration._deserialize_json(
                 data["Content"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
         import capo_chime_sdk_media_pipelines.types.data_channel_concatenation_configuration
 
         out["data_channel"] = (
-            capo_chime_sdk_media_pipelines.types.data_channel_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.data_channel_concatenation_configuration._deserialize_json(
                 data["DataChannel"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
         import capo_chime_sdk_media_pipelines.types.transcription_messages_concatenation_configuration
 
         out["transcription_messages"] = (
-            capo_chime_sdk_media_pipelines.types.transcription_messages_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.transcription_messages_concatenation_configuration._deserialize_json(
                 data["TranscriptionMessages"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
         import capo_chime_sdk_media_pipelines.types.meeting_events_concatenation_configuration
 
         out["meeting_events"] = (
-            capo_chime_sdk_media_pipelines.types.meeting_events_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.meeting_events_concatenation_configuration._deserialize_json(
                 data["MeetingEvents"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> ArtifactsConcatenationConfiguration:
         import capo_chime_sdk_media_pipelines.types.composited_video_concatenation_configuration
 
         out["composited_video"] = (
-            capo_chime_sdk_media_pipelines.types.composited_video_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.composited_video_concatenation_configuration._deserialize_json(
                 data["CompositedVideo"]
             )
         )

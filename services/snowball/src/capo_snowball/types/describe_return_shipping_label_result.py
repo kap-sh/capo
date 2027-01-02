@@ -20,21 +20,23 @@ class DescribeReturnShippingLabelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReturnShippingLabelResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReturnShippingLabelResult:
     out: DescribeReturnShippingLabelResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_snowball.types.shipping_label_status
 
         out["status"] = (
-            capo_snowball.types.shipping_label_status.deserialize_aws_json_1_1(
+            capo_snowball.types.shipping_label_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("ExpirationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["expiration_date"] = capo_snowball.types.timestamp.deserialize_aws_json_1_1(
-            data["ExpirationDate"]
+        out["expiration_date"] = (
+            capo_snowball.types.timestamp._deserialize_aws_json_1_1(
+                data["ExpirationDate"]
+            )
         )
     if data.get("ReturnShippingLabelURI") is not None:
         out["return_shipping_label_uri"] = data["ReturnShippingLabelURI"]
@@ -42,18 +44,18 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReturnShippingLabelResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeReturnShippingLabelResult:
+def _deserialize_cbor(data: dict) -> DescribeReturnShippingLabelResult:
     out: DescribeReturnShippingLabelResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_snowball.types.shipping_label_status
 
-        out["status"] = capo_snowball.types.shipping_label_status.deserialize_cbor(
+        out["status"] = capo_snowball.types.shipping_label_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("ExpirationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["expiration_date"] = capo_snowball.types.timestamp.deserialize_cbor(
+        out["expiration_date"] = capo_snowball.types.timestamp._deserialize_cbor(
             data["ExpirationDate"]
         )
     if data.get("ReturnShippingLabelURI") is not None:

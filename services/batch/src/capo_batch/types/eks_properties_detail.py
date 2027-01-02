@@ -16,13 +16,13 @@ class EksPropertiesDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EksPropertiesDetail:
+def _deserialize_json(data: dict) -> EksPropertiesDetail:
     out: EksPropertiesDetail = {}  # type: ignore[typeddict-item]
     if data.get("podProperties") is not None:
         import capo_batch.types.eks_pod_properties_detail
 
         out["pod_properties"] = (
-            capo_batch.types.eks_pod_properties_detail.deserialize_json(
+            capo_batch.types.eks_pod_properties_detail._deserialize_json(
                 data["podProperties"]
             )
         )

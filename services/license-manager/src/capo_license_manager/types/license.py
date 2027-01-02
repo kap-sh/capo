@@ -56,7 +56,7 @@ class License(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> License:
+def _deserialize_aws_json_1_1(data: dict) -> License:
     out: License = {}  # type: ignore[typeddict-item]
     if data.get("LicenseArn") is not None:
         out["license_arn"] = data["LicenseArn"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> License:
         import capo_license_manager.types.issuer_details
 
         out["issuer"] = (
-            capo_license_manager.types.issuer_details.deserialize_aws_json_1_1(
+            capo_license_manager.types.issuer_details._deserialize_aws_json_1_1(
                 data["Issuer"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> License:
         import capo_license_manager.types.license_status
 
         out["status"] = (
-            capo_license_manager.types.license_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> License:
         import capo_license_manager.types.datetime_range
 
         out["validity"] = (
-            capo_license_manager.types.datetime_range.deserialize_aws_json_1_1(
+            capo_license_manager.types.datetime_range._deserialize_aws_json_1_1(
                 data["Validity"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> License:
         import capo_license_manager.types.entitlement_list
 
         out["entitlements"] = (
-            capo_license_manager.types.entitlement_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_list._deserialize_aws_json_1_1(
                 data["Entitlements"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> License:
         import capo_license_manager.types.consumption_configuration
 
         out["consumption_configuration"] = (
-            capo_license_manager.types.consumption_configuration.deserialize_aws_json_1_1(
+            capo_license_manager.types.consumption_configuration._deserialize_aws_json_1_1(
                 data["ConsumptionConfiguration"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> License:
         import capo_license_manager.types.metadata_list
 
         out["license_metadata"] = (
-            capo_license_manager.types.metadata_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.metadata_list._deserialize_aws_json_1_1(
                 data["LicenseMetadata"]
             )
         )

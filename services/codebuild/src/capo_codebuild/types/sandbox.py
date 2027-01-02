@@ -69,7 +69,7 @@ class Sandbox(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Sandbox:
+def _deserialize_aws_json_1_1(data: dict) -> Sandbox:
     out: Sandbox = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -80,19 +80,19 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
     if data.get("requestTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["request_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["request_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["requestTime"]
         )
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("status") is not None:
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
     if data.get("source") is not None:
         import capo_codebuild.types.project_source
 
-        out["source"] = capo_codebuild.types.project_source.deserialize_aws_json_1_1(
+        out["source"] = capo_codebuild.types.project_source._deserialize_aws_json_1_1(
             data["source"]
         )
     if data.get("sourceVersion") is not None:
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
         import capo_codebuild.types.project_sources
 
         out["secondary_sources"] = (
-            capo_codebuild.types.project_sources.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_sources._deserialize_aws_json_1_1(
                 data["secondarySources"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondary_source_versions"] = (
-            capo_codebuild.types.project_secondary_source_versions.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_secondary_source_versions._deserialize_aws_json_1_1(
                 data["secondarySourceVersions"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
         import capo_codebuild.types.project_environment
 
         out["environment"] = (
-            capo_codebuild.types.project_environment.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_environment._deserialize_aws_json_1_1(
                 data["environment"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
         import capo_codebuild.types.project_file_system_locations
 
         out["file_system_locations"] = (
-            capo_codebuild.types.project_file_system_locations.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_file_system_locations._deserialize_aws_json_1_1(
                 data["fileSystemLocations"]
             )
         )
@@ -144,13 +144,13 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("logConfig") is not None:
         import capo_codebuild.types.logs_config
 
-        out["log_config"] = capo_codebuild.types.logs_config.deserialize_aws_json_1_1(
+        out["log_config"] = capo_codebuild.types.logs_config._deserialize_aws_json_1_1(
             data["logConfig"]
         )
     if data.get("encryptionKey") is not None:
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
         import capo_codebuild.types.sandbox_session
 
         out["current_session"] = (
-            capo_codebuild.types.sandbox_session.deserialize_aws_json_1_1(
+            capo_codebuild.types.sandbox_session._deserialize_aws_json_1_1(
                 data["currentSession"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> Sandbox:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Sandbox:
+def _deserialize_cbor(data: dict) -> Sandbox:
     out: Sandbox = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -180,19 +180,19 @@ def deserialize_cbor(data: dict) -> Sandbox:
     if data.get("requestTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["request_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["request_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["requestTime"]
         )
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("status") is not None:
@@ -200,7 +200,7 @@ def deserialize_cbor(data: dict) -> Sandbox:
     if data.get("source") is not None:
         import capo_codebuild.types.project_source
 
-        out["source"] = capo_codebuild.types.project_source.deserialize_cbor(
+        out["source"] = capo_codebuild.types.project_source._deserialize_cbor(
             data["source"]
         )
     if data.get("sourceVersion") is not None:
@@ -209,7 +209,7 @@ def deserialize_cbor(data: dict) -> Sandbox:
         import capo_codebuild.types.project_sources
 
         out["secondary_sources"] = (
-            capo_codebuild.types.project_sources.deserialize_cbor(
+            capo_codebuild.types.project_sources._deserialize_cbor(
                 data["secondarySources"]
             )
         )
@@ -217,21 +217,21 @@ def deserialize_cbor(data: dict) -> Sandbox:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondary_source_versions"] = (
-            capo_codebuild.types.project_secondary_source_versions.deserialize_cbor(
+            capo_codebuild.types.project_secondary_source_versions._deserialize_cbor(
                 data["secondarySourceVersions"]
             )
         )
     if data.get("environment") is not None:
         import capo_codebuild.types.project_environment
 
-        out["environment"] = capo_codebuild.types.project_environment.deserialize_cbor(
+        out["environment"] = capo_codebuild.types.project_environment._deserialize_cbor(
             data["environment"]
         )
     if data.get("fileSystemLocations") is not None:
         import capo_codebuild.types.project_file_system_locations
 
         out["file_system_locations"] = (
-            capo_codebuild.types.project_file_system_locations.deserialize_cbor(
+            capo_codebuild.types.project_file_system_locations._deserialize_cbor(
                 data["fileSystemLocations"]
             )
         )
@@ -242,13 +242,13 @@ def deserialize_cbor(data: dict) -> Sandbox:
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_cbor(
             data["vpcConfig"]
         )
     if data.get("logConfig") is not None:
         import capo_codebuild.types.logs_config
 
-        out["log_config"] = capo_codebuild.types.logs_config.deserialize_cbor(
+        out["log_config"] = capo_codebuild.types.logs_config._deserialize_cbor(
             data["logConfig"]
         )
     if data.get("encryptionKey") is not None:
@@ -258,7 +258,7 @@ def deserialize_cbor(data: dict) -> Sandbox:
     if data.get("currentSession") is not None:
         import capo_codebuild.types.sandbox_session
 
-        out["current_session"] = capo_codebuild.types.sandbox_session.deserialize_cbor(
+        out["current_session"] = capo_codebuild.types.sandbox_session._deserialize_cbor(
             data["currentSession"]
         )
     return out

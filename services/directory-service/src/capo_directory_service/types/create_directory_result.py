@@ -14,7 +14,7 @@ class CreateDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDirectoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDirectoryResult:
     out: CreateDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateDirectoryResult:
+def _deserialize_cbor(data: dict) -> CreateDirectoryResult:
     out: CreateDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]

@@ -14,19 +14,19 @@ class CreateQuoteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateQuoteOutput:
+def _deserialize_json(data: dict) -> CreateQuoteOutput:
     out: CreateQuoteOutput = {}  # type: ignore[typeddict-item]
     if data.get("Quote") is not None:
         import capo_outposts.types.quote
 
-        out["quote"] = capo_outposts.types.quote.deserialize_json(data["Quote"])
+        out["quote"] = capo_outposts.types.quote._deserialize_json(data["Quote"])
     return out
 
 
-def redact_sensitive(value: CreateQuoteOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateQuoteOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "quote" in value:
         import capo_outposts.types.quote
 
-        out["quote"] = capo_outposts.types.quote.redact_sensitive(value["quote"])
+        out["quote"] = capo_outposts.types.quote._redact_sensitive(value["quote"])
     return out

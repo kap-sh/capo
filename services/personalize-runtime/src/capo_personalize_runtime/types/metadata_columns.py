@@ -13,12 +13,12 @@ MetadataColumns: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MetadataColumns) -> dict:
+def _serialize_json(input_to_serialize: MetadataColumns) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_personalize_runtime.types.column_names_list
 
-        out[key] = capo_personalize_runtime.types.column_names_list.serialize_json(
+        out[key] = capo_personalize_runtime.types.column_names_list._serialize_json(
             value
         )
     return out

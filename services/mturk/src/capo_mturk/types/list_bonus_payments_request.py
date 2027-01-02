@@ -21,7 +21,7 @@ class ListBonusPaymentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBonusPaymentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListBonusPaymentsRequest) -> dict:
     out: dict = {}
     if "hit_id" in value:
         out["HITId"] = value["hit_id"]

@@ -23,7 +23,7 @@ class CreateSignalCatalogRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateSignalCatalogRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateSignalCatalogRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -31,13 +31,13 @@ def serialize_aws_json_1_0(value: CreateSignalCatalogRequest) -> dict:
     if "nodes" in value:
         import capo_iotfleetwise.types.nodes
 
-        out["nodes"] = capo_iotfleetwise.types.nodes.serialize_aws_json_1_0(
+        out["nodes"] = capo_iotfleetwise.types.nodes._serialize_aws_json_1_0(
             value["nodes"]
         )
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

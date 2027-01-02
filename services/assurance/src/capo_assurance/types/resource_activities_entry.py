@@ -34,12 +34,12 @@ ResourceActivitiesEntry: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceActivitiesEntry:
+def _deserialize_cbor(data: dict) -> ResourceActivitiesEntry:
     if data.get("actionDetail") is not None:
         import capo_assurance.types.action_call_detail
 
         return {
-            "actionDetail": capo_assurance.types.action_call_detail.deserialize_cbor(
+            "actionDetail": capo_assurance.types.action_call_detail._deserialize_cbor(
                 data["actionDetail"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> ResourceActivitiesEntry:
         import capo_assurance.types.resource_call_detail
 
         return {
-            "resourceDetail": capo_assurance.types.resource_call_detail.deserialize_cbor(
+            "resourceDetail": capo_assurance.types.resource_call_detail._deserialize_cbor(
                 data["resourceDetail"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> ResourceActivitiesEntry:
         import capo_assurance.types.session_detail
 
         return {
-            "sessionDetail": capo_assurance.types.session_detail.deserialize_cbor(
+            "sessionDetail": capo_assurance.types.session_detail._deserialize_cbor(
                 data["sessionDetail"]
             )
         }

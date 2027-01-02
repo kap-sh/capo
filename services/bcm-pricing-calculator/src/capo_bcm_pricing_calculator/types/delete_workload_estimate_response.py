@@ -8,6 +8,6 @@ class DeleteWorkloadEstimateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteWorkloadEstimateResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteWorkloadEstimateResponse:
     out: DeleteWorkloadEstimateResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,20 +11,20 @@ AwsElbLoadBalancerListenerDescriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerListenerDescriptions) -> list:
+def _serialize_json(value: AwsElbLoadBalancerListenerDescriptions) -> list:
     import capo_securityhub.types.aws_elb_load_balancer_listener_description
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_elb_load_balancer_listener_description.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_listener_description._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsElbLoadBalancerListenerDescriptions:
+def _deserialize_json(data: list) -> AwsElbLoadBalancerListenerDescriptions:
     import capo_securityhub.types.aws_elb_load_balancer_listener_description
 
     out: AwsElbLoadBalancerListenerDescriptions = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsElbLoadBalancerListenerDescriptions:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_elb_load_balancer_listener_description.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_listener_description._deserialize_json(
                 item
             )
         )

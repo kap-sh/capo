@@ -46,7 +46,7 @@ TaskParameterValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskParameterValue:
+def _deserialize_json(data: dict) -> TaskParameterValue:
     if data.get("int") is not None:
         return {"int": data["int"]}
     elif data.get("float") is not None:

@@ -27,7 +27,7 @@ class SubjectNameFlagsV3(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectNameFlagsV3) -> dict:
+def _serialize_json(value: SubjectNameFlagsV3) -> dict:
     out: dict = {}
     if "san_require_domain_dns" in value:
         out["SanRequireDomainDns"] = value["san_require_domain_dns"]
@@ -52,7 +52,7 @@ def serialize_json(value: SubjectNameFlagsV3) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SubjectNameFlagsV3:
+def _deserialize_json(data: dict) -> SubjectNameFlagsV3:
     out: SubjectNameFlagsV3 = {}  # type: ignore[typeddict-item]
     if data.get("SanRequireDomainDns") is not None:
         out["san_require_domain_dns"] = data["SanRequireDomainDns"]

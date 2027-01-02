@@ -17,7 +17,7 @@ class MeasuredConversion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeasuredConversion) -> dict:
+def _serialize_json(value: MeasuredConversion) -> dict:
     out: dict = {}
     out["payingUsers"] = value["paying_users"]
     out["users"] = value["users"]

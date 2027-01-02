@@ -23,7 +23,7 @@ class TransformOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformOutput) -> dict:
+def _serialize_aws_json_1_1(value: TransformOutput) -> dict:
     out: dict = {}
     if "s3_output_path" in value:
         out["S3OutputPath"] = value["s3_output_path"]
@@ -32,15 +32,17 @@ def serialize_aws_json_1_1(value: TransformOutput) -> dict:
     if "assemble_with" in value:
         import capo_sagemaker.types.assembly_type
 
-        out["AssembleWith"] = capo_sagemaker.types.assembly_type.serialize_aws_json_1_1(
-            value["assemble_with"]
+        out["AssembleWith"] = (
+            capo_sagemaker.types.assembly_type._serialize_aws_json_1_1(
+                value["assemble_with"]
+            )
         )
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransformOutput:
+def _deserialize_aws_json_1_1(data: dict) -> TransformOutput:
     out: TransformOutput = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputPath") is not None:
         out["s3_output_path"] = data["S3OutputPath"]
@@ -50,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformOutput:
         import capo_sagemaker.types.assembly_type
 
         out["assemble_with"] = (
-            capo_sagemaker.types.assembly_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.assembly_type._deserialize_aws_json_1_1(
                 data["AssembleWith"]
             )
         )

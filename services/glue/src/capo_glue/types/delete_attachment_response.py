@@ -25,7 +25,7 @@ class DeleteAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteAttachmentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteAttachmentResponse:
     out: DeleteAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:
         out["asset_id"] = data["AssetId"]

@@ -32,7 +32,7 @@ class MobileDeviceAccessOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessOverride:
+def _deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessOverride:
     out: MobileDeviceAccessOverride = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessOverride:
         import capo_workmail.types.mobile_device_access_rule_effect
 
         out["effect"] = (
-            capo_workmail.types.mobile_device_access_rule_effect.deserialize_aws_json_1_1(
+            capo_workmail.types.mobile_device_access_rule_effect._deserialize_aws_json_1_1(
                 data["Effect"]
             )
         )
@@ -51,13 +51,13 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessOverride:
     if data.get("DateCreated") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_created"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_created"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateCreated"]
         )
     if data.get("DateModified") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_modified"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_modified"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateModified"]
         )
     return out

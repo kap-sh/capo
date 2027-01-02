@@ -18,7 +18,7 @@ TimeWindow = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeWindow) -> dict:
+def _serialize_json(value: TimeWindow) -> dict:
     out: dict = {}
     if "from" in value:
         import capo_wellarchitected._protocol.serialize
@@ -33,7 +33,7 @@ def serialize_json(value: TimeWindow) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimeWindow:
+def _deserialize_json(data: dict) -> TimeWindow:
     out: TimeWindow = {}  # type: ignore[typeddict-item]
     if data.get("from") is not None:
         import datetime

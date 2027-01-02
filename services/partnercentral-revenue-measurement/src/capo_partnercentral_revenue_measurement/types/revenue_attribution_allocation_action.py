@@ -9,9 +9,9 @@ RevenueAttributionAllocationAction: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueAttributionAllocationAction) -> str:
+def _serialize_cbor(value: RevenueAttributionAllocationAction) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RevenueAttributionAllocationAction:
+def _deserialize_cbor(data: str) -> RevenueAttributionAllocationAction:
     return cast(RevenueAttributionAllocationAction, data)

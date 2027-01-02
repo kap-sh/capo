@@ -26,7 +26,7 @@ class DiscardRegistrationVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DiscardRegistrationVersionResult:
+def _deserialize_aws_json_1_0(data: dict) -> DiscardRegistrationVersionResult:
     out: DiscardRegistrationVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:
         out["registration_arn"] = data["RegistrationArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> DiscardRegistrationVersionResult:
         import capo_pinpoint_sms_voice_v2.types.registration_version_status_history
 
         out["registration_version_status_history"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_version_status_history.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_version_status_history._deserialize_aws_json_1_0(
                 data["RegistrationVersionStatusHistory"]
             )
         )

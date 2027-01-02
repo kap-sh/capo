@@ -28,13 +28,13 @@ class TextGenerationJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextGenerationJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: TextGenerationJobConfig) -> dict:
     out: dict = {}
     if "completion_criteria" in value:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._serialize_aws_json_1_1(
                 value["completion_criteria"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: TextGenerationJobConfig) -> dict:
         import capo_sagemaker.types.text_generation_hyper_parameters
 
         out["TextGenerationHyperParameters"] = (
-            capo_sagemaker.types.text_generation_hyper_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.text_generation_hyper_parameters._serialize_aws_json_1_1(
                 value["text_generation_hyper_parameters"]
             )
         )
@@ -52,20 +52,20 @@ def serialize_aws_json_1_1(value: TextGenerationJobConfig) -> dict:
         import capo_sagemaker.types.model_access_config
 
         out["ModelAccessConfig"] = (
-            capo_sagemaker.types.model_access_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_access_config._serialize_aws_json_1_1(
                 value["model_access_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TextGenerationJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TextGenerationJobConfig:
     out: TextGenerationJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("CompletionCriteria") is not None:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextGenerationJobConfig:
         import capo_sagemaker.types.text_generation_hyper_parameters
 
         out["text_generation_hyper_parameters"] = (
-            capo_sagemaker.types.text_generation_hyper_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.text_generation_hyper_parameters._deserialize_aws_json_1_1(
                 data["TextGenerationHyperParameters"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextGenerationJobConfig:
         import capo_sagemaker.types.model_access_config
 
         out["model_access_config"] = (
-            capo_sagemaker.types.model_access_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_access_config._deserialize_aws_json_1_1(
                 data["ModelAccessConfig"]
             )
         )

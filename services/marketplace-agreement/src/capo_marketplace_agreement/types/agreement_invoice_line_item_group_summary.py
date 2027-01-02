@@ -39,7 +39,7 @@ class AgreementInvoiceLineItemGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary:
     out: AgreementInvoiceLineItemGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
         import capo_marketplace_agreement.types.pricing_currency_amount
 
         out["pricing_currency_amount"] = (
-            capo_marketplace_agreement.types.pricing_currency_amount.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.pricing_currency_amount._deserialize_aws_json_1_0(
                 data["pricingCurrencyAmount"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
         import capo_marketplace_agreement.types.invoice_billing_period
 
         out["invoice_billing_period"] = (
-            capo_marketplace_agreement.types.invoice_billing_period.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.invoice_billing_period._deserialize_aws_json_1_0(
                 data["invoiceBillingPeriod"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
         import capo_marketplace_agreement.types.timestamp
 
         out["issued_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["issuedTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
         import capo_marketplace_agreement.types.invoice_type
 
         out["invoice_type"] = (
-            capo_marketplace_agreement.types.invoice_type.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.invoice_type._deserialize_aws_json_1_0(
                 data["invoiceType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
         import capo_marketplace_agreement.types.invoicing_entity
 
         out["invoicing_entity"] = (
-            capo_marketplace_agreement.types.invoicing_entity.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.invoicing_entity._deserialize_aws_json_1_0(
                 data["invoicingEntity"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
+def _deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
     out: AgreementInvoiceLineItemGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
         import capo_marketplace_agreement.types.pricing_currency_amount
 
         out["pricing_currency_amount"] = (
-            capo_marketplace_agreement.types.pricing_currency_amount.deserialize_cbor(
+            capo_marketplace_agreement.types.pricing_currency_amount._deserialize_cbor(
                 data["pricingCurrencyAmount"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
         import capo_marketplace_agreement.types.invoice_billing_period
 
         out["invoice_billing_period"] = (
-            capo_marketplace_agreement.types.invoice_billing_period.deserialize_cbor(
+            capo_marketplace_agreement.types.invoice_billing_period._deserialize_cbor(
                 data["invoiceBillingPeriod"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["issued_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["issuedTime"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
         import capo_marketplace_agreement.types.invoice_type
 
         out["invoice_type"] = (
-            capo_marketplace_agreement.types.invoice_type.deserialize_cbor(
+            capo_marketplace_agreement.types.invoice_type._deserialize_cbor(
                 data["invoiceType"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
         import capo_marketplace_agreement.types.invoicing_entity
 
         out["invoicing_entity"] = (
-            capo_marketplace_agreement.types.invoicing_entity.deserialize_cbor(
+            capo_marketplace_agreement.types.invoicing_entity._deserialize_cbor(
                 data["invoicingEntity"]
             )
         )

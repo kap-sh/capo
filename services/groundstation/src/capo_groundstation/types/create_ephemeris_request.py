@@ -37,7 +37,7 @@ class CreateEphemerisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEphemerisRequest) -> dict:
+def _serialize_json(value: CreateEphemerisRequest) -> dict:
     out: dict = {}
     if "satellite_id" in value:
         out["satelliteId"] = value["satellite_id"]
@@ -49,7 +49,7 @@ def serialize_json(value: CreateEphemerisRequest) -> dict:
         import capo_groundstation.types._prelude.timestamp
 
         out["expirationTime"] = (
-            capo_groundstation.types._prelude.timestamp.serialize_json(
+            capo_groundstation.types._prelude.timestamp._serialize_json(
                 value["expiration_time"]
             )
         )
@@ -59,11 +59,11 @@ def serialize_json(value: CreateEphemerisRequest) -> dict:
     if "ephemeris" in value:
         import capo_groundstation.types.ephemeris_data
 
-        out["ephemeris"] = capo_groundstation.types.ephemeris_data.serialize_json(
+        out["ephemeris"] = capo_groundstation.types.ephemeris_data._serialize_json(
             value["ephemeris"]
         )
     if "tags" in value:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._serialize_json(value["tags"])
     return out

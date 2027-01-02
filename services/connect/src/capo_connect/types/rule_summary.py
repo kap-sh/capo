@@ -39,7 +39,7 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleSummary:
+def _deserialize_json(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RuleSummary:
         import capo_connect.types.event_source_name
 
         out["event_source_name"] = (
-            capo_connect.types.event_source_name.deserialize_json(
+            capo_connect.types.event_source_name._deserialize_json(
                 data["EventSourceName"]
             )
         )
@@ -70,8 +70,10 @@ def deserialize_json(data: dict) -> RuleSummary:
     if data.get("PublishStatus") is not None:
         import capo_connect.types.rule_publish_status
 
-        out["publish_status"] = capo_connect.types.rule_publish_status.deserialize_json(
-            data["PublishStatus"]
+        out["publish_status"] = (
+            capo_connect.types.rule_publish_status._deserialize_json(
+                data["PublishStatus"]
+            )
         )
     else:
         import typing
@@ -83,14 +85,14 @@ def deserialize_json(data: dict) -> RuleSummary:
         import capo_connect.types.rule_capability_tiers
 
         out["rule_capability_tiers"] = (
-            capo_connect.types.rule_capability_tiers.deserialize_json(
+            capo_connect.types.rule_capability_tiers._deserialize_json(
                 data["RuleCapabilityTiers"]
             )
         )
     if data.get("ActionSummaries") is not None:
         import capo_connect.types.action_summaries
 
-        out["action_summaries"] = capo_connect.types.action_summaries.deserialize_json(
+        out["action_summaries"] = capo_connect.types.action_summaries._deserialize_json(
             data["ActionSummaries"]
         )
     else:
@@ -98,7 +100,7 @@ def deserialize_json(data: dict) -> RuleSummary:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -110,7 +112,7 @@ def deserialize_json(data: dict) -> RuleSummary:
     if data.get("LastUpdatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_updated_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     else:

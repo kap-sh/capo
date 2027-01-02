@@ -16,7 +16,7 @@ class GetGameSessionLogUrlOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetGameSessionLogUrlOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetGameSessionLogUrlOutput:
     out: GetGameSessionLogUrlOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreSignedUrl") is not None:
         out["pre_signed_url"] = data["PreSignedUrl"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetGameSessionLogUrlOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetGameSessionLogUrlOutput:
+def _deserialize_cbor(data: dict) -> GetGameSessionLogUrlOutput:
     out: GetGameSessionLogUrlOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreSignedUrl") is not None:
         out["pre_signed_url"] = data["PreSignedUrl"]

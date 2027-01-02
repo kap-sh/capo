@@ -17,7 +17,7 @@ class AwsS3BucketBucketVersioningConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketBucketVersioningConfiguration) -> dict:
+def _serialize_json(value: AwsS3BucketBucketVersioningConfiguration) -> dict:
     out: dict = {}
     if "is_mfa_delete_enabled" in value:
         out["IsMfaDeleteEnabled"] = value["is_mfa_delete_enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsS3BucketBucketVersioningConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketBucketVersioningConfiguration:
+def _deserialize_json(data: dict) -> AwsS3BucketBucketVersioningConfiguration:
     out: AwsS3BucketBucketVersioningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IsMfaDeleteEnabled") is not None:
         out["is_mfa_delete_enabled"] = data["IsMfaDeleteEnabled"]

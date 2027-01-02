@@ -40,7 +40,7 @@ class ImportTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportTask:
+def _deserialize_json(data: dict) -> ImportTask:
     out: ImportTask = {}  # type: ignore[typeddict-item]
     if data.get("importID") is not None:
         out["import_id"] = data["importID"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ImportTask:
     if data.get("s3BucketSource") is not None:
         import capo_mgn.types.s3_bucket_source
 
-        out["s3_bucket_source"] = capo_mgn.types.s3_bucket_source.deserialize_json(
+        out["s3_bucket_source"] = capo_mgn.types.s3_bucket_source._deserialize_json(
             data["s3BucketSource"]
         )
     if data.get("creationDateTime") is not None:
@@ -63,17 +63,17 @@ def deserialize_json(data: dict) -> ImportTask:
     if data.get("summary") is not None:
         import capo_mgn.types.import_task_summary
 
-        out["summary"] = capo_mgn.types.import_task_summary.deserialize_json(
+        out["summary"] = capo_mgn.types.import_task_summary._deserialize_json(
             data["summary"]
         )
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: ImportTask) -> dict[str, Any]:
+def _redact_sensitive(value: ImportTask) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

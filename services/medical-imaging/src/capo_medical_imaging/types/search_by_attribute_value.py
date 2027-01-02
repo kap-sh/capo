@@ -76,7 +76,7 @@ SearchByAttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchByAttributeValue) -> dict:
+def _serialize_json(value: SearchByAttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SearchByAttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -95,7 +95,7 @@ def serialize_json(value: SearchByAttributeValue) -> dict:
         import capo_medical_imaging.types.date
 
         return {
-            "createdAt": capo_medical_imaging.types.date.serialize_json(
+            "createdAt": capo_medical_imaging.types.date._serialize_json(
                 value["createdAt"]
             )
         }
@@ -103,7 +103,7 @@ def serialize_json(value: SearchByAttributeValue) -> dict:
         import capo_medical_imaging.types.date
 
         return {
-            "updatedAt": capo_medical_imaging.types.date.serialize_json(
+            "updatedAt": capo_medical_imaging.types.date._serialize_json(
                 value["updatedAt"]
             )
         }
@@ -111,7 +111,7 @@ def serialize_json(value: SearchByAttributeValue) -> dict:
         import capo_medical_imaging.types.dicom_study_date_and_time
 
         return {
-            "DICOMStudyDateAndTime": capo_medical_imaging.types.dicom_study_date_and_time.serialize_json(
+            "DICOMStudyDateAndTime": capo_medical_imaging.types.dicom_study_date_and_time._serialize_json(
                 value["DICOMStudyDateAndTime"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_json(value: SearchByAttributeValue) -> dict:
         raise SerializationError("SearchByAttributeValue: no variant present")
 
 
-def redact_sensitive(value: SearchByAttributeValue) -> dict[str, Any]:
+def _redact_sensitive(value: SearchByAttributeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "DICOMPatientId" in value:
         out["DICOMPatientId"] = "*** Sensitive Data Redacted ***"
@@ -137,7 +137,7 @@ def redact_sensitive(value: SearchByAttributeValue) -> dict[str, Any]:
         import capo_medical_imaging.types.dicom_study_date_and_time
 
         out["DICOMStudyDateAndTime"] = (
-            capo_medical_imaging.types.dicom_study_date_and_time.redact_sensitive(
+            capo_medical_imaging.types.dicom_study_date_and_time._redact_sensitive(
                 value["DICOMStudyDateAndTime"]
             )
         )

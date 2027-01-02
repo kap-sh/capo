@@ -12,5 +12,5 @@ AgentPlatform: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentPlatform) -> str:
+def _serialize_json(value: AgentPlatform) -> str:
     return value

@@ -24,12 +24,12 @@ class FileSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSource) -> dict:
+def _serialize_json(value: FileSource) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.file_source_type
 
     out["sourceType"] = (
-        capo_bedrock_agent_runtime.types.file_source_type.serialize_json(
+        capo_bedrock_agent_runtime.types.file_source_type._serialize_json(
             value["source_type"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: FileSource) -> dict:
         import capo_bedrock_agent_runtime.types.s3_object_file
 
         out["s3Location"] = (
-            capo_bedrock_agent_runtime.types.s3_object_file.serialize_json(
+            capo_bedrock_agent_runtime.types.s3_object_file._serialize_json(
                 value["s3_location"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: FileSource) -> dict:
         import capo_bedrock_agent_runtime.types.byte_content_file
 
         out["byteContent"] = (
-            capo_bedrock_agent_runtime.types.byte_content_file.serialize_json(
+            capo_bedrock_agent_runtime.types.byte_content_file._serialize_json(
                 value["byte_content"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FileSource) -> dict[str, Any]:
+def _redact_sensitive(value: FileSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:
         import capo_bedrock_agent_runtime.types.byte_content_file
 
         out["byte_content"] = (
-            capo_bedrock_agent_runtime.types.byte_content_file.redact_sensitive(
+            capo_bedrock_agent_runtime.types.byte_content_file._redact_sensitive(
                 value["byte_content"]
             )
         )

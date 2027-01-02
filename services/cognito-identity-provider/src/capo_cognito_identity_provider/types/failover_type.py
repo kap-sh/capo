@@ -21,14 +21,14 @@ class FailoverType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailoverType) -> dict:
+def _serialize_aws_json_1_1(value: FailoverType) -> dict:
     out: dict = {}
     out["SecondaryRegion"] = value["secondary_region"]
     out["PrimaryRoute53HealthCheckId"] = value["primary_route53_health_check_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FailoverType:
+def _deserialize_aws_json_1_1(data: dict) -> FailoverType:
     out: FailoverType = {}  # type: ignore[typeddict-item]
     if data.get("SecondaryRegion") is not None:
         out["secondary_region"] = data["SecondaryRegion"]

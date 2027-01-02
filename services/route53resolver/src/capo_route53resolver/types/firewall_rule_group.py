@@ -53,7 +53,7 @@ class FirewallRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroup:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroup:
     out: FirewallRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroup:
         import capo_route53resolver.types.firewall_rule_group_status
 
         out["status"] = (
-            capo_route53resolver.types.firewall_rule_group_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_group_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroup:
         import capo_route53resolver.types.share_status
 
         out["share_status"] = (
-            capo_route53resolver.types.share_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.share_status._deserialize_aws_json_1_1(
                 data["ShareStatus"]
             )
         )

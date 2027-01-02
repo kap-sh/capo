@@ -17,13 +17,13 @@ class HarnessMessageStopEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessMessageStopEvent:
+def _deserialize_json(data: dict) -> HarnessMessageStopEvent:
     out: HarnessMessageStopEvent = {}  # type: ignore[typeddict-item]
     if data.get("stopReason") is not None:
         import capo_bedrock_agentcore.types.harness_stop_reason
 
         out["stop_reason"] = (
-            capo_bedrock_agentcore.types.harness_stop_reason.deserialize_json(
+            capo_bedrock_agentcore.types.harness_stop_reason._deserialize_json(
                 data["stopReason"]
             )
         )
@@ -36,10 +36,10 @@ def deserialize_json(data: dict) -> HarnessMessageStopEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> HarnessMessageStopEvent:
+def _deserialize_event_json(message: Message) -> HarnessMessageStopEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: HarnessMessageStopEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -11,13 +11,13 @@ SqlRunConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlRunConfigurations) -> list:
+def _serialize_aws_json_1_1(value: SqlRunConfigurations) -> list:
     import capo_kinesis_analytics_v2.types.sql_run_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis_analytics_v2.types.sql_run_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.sql_run_configuration._serialize_aws_json_1_1(
                 item
             )
         )

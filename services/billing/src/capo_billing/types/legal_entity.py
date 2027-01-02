@@ -14,7 +14,7 @@ class LegalEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LegalEntity:
+def _deserialize_aws_json_1_0(data: dict) -> LegalEntity:
     out: LegalEntity = {}  # type: ignore[typeddict-item]
     if data.get("legalEntityName") is not None:
         out["legal_entity_name"] = data["legalEntityName"]
@@ -23,7 +23,7 @@ def deserialize_aws_json_1_0(data: dict) -> LegalEntity:
     return out
 
 
-def redact_sensitive(value: LegalEntity) -> dict[str, Any]:
+def _redact_sensitive(value: LegalEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_entity_name" in value:
         out["legal_entity_name"] = "*** Sensitive Data Redacted ***"

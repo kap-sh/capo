@@ -19,7 +19,7 @@ class MetadataKeyValuePair(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataKeyValuePair) -> dict:
+def _serialize_aws_json_1_1(value: MetadataKeyValuePair) -> dict:
     out: dict = {}
     if "metadata_key" in value:
         out["MetadataKey"] = value["metadata_key"]

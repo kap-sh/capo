@@ -20,14 +20,14 @@ class CreateRoleAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRoleAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRoleAssociationRequest) -> dict:
     out: dict = {}
     out["targetArn"] = value["target_arn"]
     out["roleType"] = value["role_type"]
     import capo_redshift_serverless.types.principal_input
 
     out["principal"] = (
-        capo_redshift_serverless.types.principal_input.serialize_aws_json_1_1(
+        capo_redshift_serverless.types.principal_input._serialize_aws_json_1_1(
             value["principal"]
         )
     )

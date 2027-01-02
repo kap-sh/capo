@@ -36,7 +36,7 @@ class SecurityGroupSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupSettingsRequest) -> dict:
+def _serialize_json(value: SecurityGroupSettingsRequest) -> dict:
     out: dict = {}
     if "lockout_threshold" in value:
         out["lockoutThreshold"] = value["lockout_threshold"]
@@ -44,7 +44,7 @@ def serialize_json(value: SecurityGroupSettingsRequest) -> dict:
         import capo_wickr.types.permitted_networks_list
 
         out["permittedNetworks"] = (
-            capo_wickr.types.permitted_networks_list.serialize_json(
+            capo_wickr.types.permitted_networks_list._serialize_json(
                 value["permitted_networks"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: SecurityGroupSettingsRequest) -> dict:
         import capo_wickr.types.wickr_aws_networks_list
 
         out["permittedWickrAwsNetworks"] = (
-            capo_wickr.types.wickr_aws_networks_list.serialize_json(
+            capo_wickr.types.wickr_aws_networks_list._serialize_json(
                 value["permitted_wickr_aws_networks"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: SecurityGroupSettingsRequest) -> dict:
         import capo_wickr.types.permitted_wickr_enterprise_networks_list
 
         out["permittedWickrEnterpriseNetworks"] = (
-            capo_wickr.types.permitted_wickr_enterprise_networks_list.serialize_json(
+            capo_wickr.types.permitted_wickr_enterprise_networks_list._serialize_json(
                 value["permitted_wickr_enterprise_networks"]
             )
         )

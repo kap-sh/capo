@@ -21,11 +21,11 @@ class GetApplianceSizingRecommendationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplianceSizingRecommendationInput) -> dict:
+def _serialize_json(value: GetApplianceSizingRecommendationInput) -> dict:
     out: dict = {}
     import capo_backup_external.types.sizing_workload_list
 
-    out["Workloads"] = capo_backup_external.types.sizing_workload_list.serialize_json(
+    out["Workloads"] = capo_backup_external.types.sizing_workload_list._serialize_json(
         value["workloads"]
     )
     out["ProjectionYears"] = value["projection_years"]
@@ -33,7 +33,7 @@ def serialize_json(value: GetApplianceSizingRecommendationInput) -> dict:
         out["NodeFaultTolerance"] = value["node_fault_tolerance"]
     import capo_backup_external.types.sizing_node_type
 
-    out["NodeType"] = capo_backup_external.types.sizing_node_type.serialize_json(
+    out["NodeType"] = capo_backup_external.types.sizing_node_type._serialize_json(
         value["node_type"]
     )
     return out

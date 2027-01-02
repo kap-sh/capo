@@ -31,21 +31,21 @@ class CustomContentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomContentConfiguration) -> dict:
+def _serialize_json(value: CustomContentConfiguration) -> dict:
     out: dict = {}
     if "content_url" in value:
         out["ContentUrl"] = value["content_url"]
     if "content_type" in value:
         import capo_quicksight.types.custom_content_type
 
-        out["ContentType"] = capo_quicksight.types.custom_content_type.serialize_json(
+        out["ContentType"] = capo_quicksight.types.custom_content_type._serialize_json(
             value["content_type"]
         )
     if "image_scaling" in value:
         import capo_quicksight.types.custom_content_image_scaling_configuration
 
         out["ImageScaling"] = (
-            capo_quicksight.types.custom_content_image_scaling_configuration.serialize_json(
+            capo_quicksight.types.custom_content_image_scaling_configuration._serialize_json(
                 value["image_scaling"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_json(value: CustomContentConfiguration) -> dict:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomContentConfiguration:
+def _deserialize_json(data: dict) -> CustomContentConfiguration:
     out: CustomContentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContentUrl") is not None:
         out["content_url"] = data["ContentUrl"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> CustomContentConfiguration:
         import capo_quicksight.types.custom_content_type
 
         out["content_type"] = (
-            capo_quicksight.types.custom_content_type.deserialize_json(
+            capo_quicksight.types.custom_content_type._deserialize_json(
                 data["ContentType"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> CustomContentConfiguration:
         import capo_quicksight.types.custom_content_image_scaling_configuration
 
         out["image_scaling"] = (
-            capo_quicksight.types.custom_content_image_scaling_configuration.deserialize_json(
+            capo_quicksight.types.custom_content_image_scaling_configuration._deserialize_json(
                 data["ImageScaling"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> CustomContentConfiguration:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )

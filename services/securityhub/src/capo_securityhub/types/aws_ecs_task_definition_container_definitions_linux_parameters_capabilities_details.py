@@ -18,39 +18,39 @@ class AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails,
 ) -> dict:
     out: dict = {}
     if "add" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Add"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Add"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["add"]
         )
     if "drop" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Drop"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Drop"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["drop"]
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails = {}  # type: ignore[typeddict-item]
     if data.get("Add") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["add"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["add"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Add"]
         )
     if data.get("Drop") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["drop"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["drop"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Drop"]
         )
     return out

@@ -21,7 +21,7 @@ class PutConfigurationSetTrackingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetTrackingOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetTrackingOptionsRequest) -> dict:
     out: dict = {}
     if "custom_redirect_domain" in value:
         out["CustomRedirectDomain"] = value["custom_redirect_domain"]

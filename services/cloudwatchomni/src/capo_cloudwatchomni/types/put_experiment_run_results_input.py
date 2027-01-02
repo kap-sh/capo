@@ -28,7 +28,7 @@ class PutExperimentRunResultsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutExperimentRunResultsInput) -> dict:
+def _serialize_cbor(value: PutExperimentRunResultsInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     out["runId"] = value["run_id"]
@@ -37,32 +37,32 @@ def serialize_cbor(value: PutExperimentRunResultsInput) -> dict:
     if "run" in value:
         import capo_cloudwatchomni.types.reported_run_info
 
-        out["run"] = capo_cloudwatchomni.types.reported_run_info.serialize_cbor(
+        out["run"] = capo_cloudwatchomni.types.reported_run_info._serialize_cbor(
             value["run"]
         )
     import capo_cloudwatchomni.types.experiment_case_result_list
 
     out["results"] = (
-        capo_cloudwatchomni.types.experiment_case_result_list.serialize_cbor(
+        capo_cloudwatchomni.types.experiment_case_result_list._serialize_cbor(
             value["results"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutExperimentRunResultsInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutExperimentRunResultsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "run" in value:
         import capo_cloudwatchomni.types.reported_run_info
 
-        out["run"] = capo_cloudwatchomni.types.reported_run_info.redact_sensitive(
+        out["run"] = capo_cloudwatchomni.types.reported_run_info._redact_sensitive(
             value["run"]
         )
     if "results" in value:
         import capo_cloudwatchomni.types.experiment_case_result_list
 
         out["results"] = (
-            capo_cloudwatchomni.types.experiment_case_result_list.redact_sensitive(
+            capo_cloudwatchomni.types.experiment_case_result_list._redact_sensitive(
                 value["results"]
             )
         )

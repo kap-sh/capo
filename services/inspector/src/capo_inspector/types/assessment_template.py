@@ -40,7 +40,7 @@ class AssessmentTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentTemplate:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentTemplate:
     out: AssessmentTemplate = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentTemplate:
         import capo_inspector.types.assessment_template_rules_package_arn_list
 
         out["rules_package_arns"] = (
-            capo_inspector.types.assessment_template_rules_package_arn_list.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_template_rules_package_arn_list._deserialize_aws_json_1_1(
                 data["rulesPackageArns"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentTemplate:
         import capo_inspector.types.user_attribute_list
 
         out["user_attributes_for_findings"] = (
-            capo_inspector.types.user_attribute_list.deserialize_aws_json_1_1(
+            capo_inspector.types.user_attribute_list._deserialize_aws_json_1_1(
                 data["userAttributesForFindings"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentTemplate:
     if data.get("createdAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["created_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     else:

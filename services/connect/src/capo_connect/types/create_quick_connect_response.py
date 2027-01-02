@@ -17,7 +17,7 @@ class CreateQuickConnectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateQuickConnectResponse:
+def _deserialize_json(data: dict) -> CreateQuickConnectResponse:
     out: CreateQuickConnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuickConnectARN") is not None:
         out["quick_connect_arn"] = data["QuickConnectARN"]

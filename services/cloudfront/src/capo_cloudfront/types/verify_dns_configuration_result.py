@@ -18,14 +18,14 @@ class VerifyDnsConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> VerifyDnsConfigurationResult:
+def _deserialize_xml(el: Element) -> VerifyDnsConfigurationResult:
     out: VerifyDnsConfigurationResult = {}  # type: ignore[typeddict-item]
     child_dns_configuration_list = el.find("DnsConfigurationList")
     if child_dns_configuration_list is not None:
         import capo_cloudfront.types.dns_configuration_list
 
         out["dns_configuration_list"] = (
-            capo_cloudfront.types.dns_configuration_list.deserialize_xml(
+            capo_cloudfront.types.dns_configuration_list._deserialize_xml(
                 child_dns_configuration_list
             )
         )

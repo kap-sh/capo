@@ -14,6 +14,6 @@ class GetSystemTableConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSystemTableConfigurationInput) -> dict:
+def _serialize_json(value: GetSystemTableConfigurationInput) -> dict:
     out: dict = {}
     return out

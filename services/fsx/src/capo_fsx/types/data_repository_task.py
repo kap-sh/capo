@@ -67,7 +67,7 @@ class DataRepositoryTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
+def _deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
     out: DataRepositoryTask = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -75,32 +75,34 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
         import capo_fsx.types.data_repository_task_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.data_repository_task_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
     if data.get("Type") is not None:
         import capo_fsx.types.data_repository_task_type
 
-        out["type"] = capo_fsx.types.data_repository_task_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_fsx.types.data_repository_task_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("StartTime") is not None:
         import capo_fsx.types.start_time
 
-        out["start_time"] = capo_fsx.types.start_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_fsx.types.start_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_fsx.types.end_time
 
-        out["end_time"] = capo_fsx.types.end_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_fsx.types.end_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("ResourceARN") is not None:
@@ -108,14 +110,14 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("FileSystemId") is not None:
         out["file_system_id"] = data["FileSystemId"]
     if data.get("Paths") is not None:
         import capo_fsx.types.data_repository_task_paths
 
         out["paths"] = (
-            capo_fsx.types.data_repository_task_paths.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task_paths._deserialize_aws_json_1_1(
                 data["Paths"]
             )
         )
@@ -123,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
         import capo_fsx.types.data_repository_task_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.data_repository_task_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
@@ -131,14 +133,14 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
         import capo_fsx.types.data_repository_task_status
 
         out["status"] = (
-            capo_fsx.types.data_repository_task_status.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("Report") is not None:
         import capo_fsx.types.completion_report
 
-        out["report"] = capo_fsx.types.completion_report.deserialize_aws_json_1_1(
+        out["report"] = capo_fsx.types.completion_report._deserialize_aws_json_1_1(
             data["Report"]
         )
     if data.get("CapacityToRelease") is not None:
@@ -149,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTask:
         import capo_fsx.types.release_configuration
 
         out["release_configuration"] = (
-            capo_fsx.types.release_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.release_configuration._deserialize_aws_json_1_1(
                 data["ReleaseConfiguration"]
             )
         )

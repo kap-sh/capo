@@ -32,7 +32,7 @@ class SnapmirrorTransferState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapmirrorTransferState:
+def _deserialize_aws_json_1_1(data: dict) -> SnapmirrorTransferState:
     out: SnapmirrorTransferState = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         out["state"] = data["State"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorTransferState:
     if data.get("EndTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["end_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     return out

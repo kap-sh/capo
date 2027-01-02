@@ -11,5 +11,5 @@ CampaignAssetIdList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CampaignAssetIdList:
+def _deserialize_cbor(data: list) -> CampaignAssetIdList:
     return [item for item in data if item is not None]

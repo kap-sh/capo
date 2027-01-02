@@ -23,13 +23,13 @@ class PolicyInformationProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyInformationProviderConfiguration:
+def _deserialize_json(data: dict) -> PolicyInformationProviderConfiguration:
     out: PolicyInformationProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("credentialProvider") is not None:
         import capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider
 
         out["credential_provider"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider._deserialize_json(
                 data["credentialProvider"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderConfiguration:
         import capo_bedrock_agentcore_control.types.policy_information_provider_settings
 
         out["settings"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_settings.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_settings._deserialize_json(
                 data["settings"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderConfiguration:
         import capo_bedrock_agentcore_control.types.policy_information_provider_capabilities
 
         out["provider_capabilities"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_capabilities.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_capabilities._deserialize_json(
                 data["providerCapabilities"]
             )
         )

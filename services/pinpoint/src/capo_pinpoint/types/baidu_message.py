@@ -47,18 +47,18 @@ class BaiduMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaiduMessage) -> dict:
+def _serialize_json(value: BaiduMessage) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_pinpoint.types.action
 
-        out["Action"] = capo_pinpoint.types.action.serialize_json(value["action"])
+        out["Action"] = capo_pinpoint.types.action._serialize_json(value["action"])
     if "body" in value:
         out["Body"] = value["body"]
     if "data" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Data"] = capo_pinpoint.types.map_of__string.serialize_json(value["data"])
+        out["Data"] = capo_pinpoint.types.map_of__string._serialize_json(value["data"])
     if "icon_reference" in value:
         out["IconReference"] = value["icon_reference"]
     if "image_icon_url" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: BaiduMessage) -> dict:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

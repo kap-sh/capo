@@ -29,7 +29,7 @@ AllowedPort: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedPort) -> dict:
+def _serialize_json(value: AllowedPort) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AllowedPort: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: AllowedPort) -> dict:
         import capo_bedrock_agentcore_control.types.port_range
 
         return {
-            "portRange": capo_bedrock_agentcore_control.types.port_range.serialize_json(
+            "portRange": capo_bedrock_agentcore_control.types.port_range._serialize_json(
                 value["portRange"]
             )
         }
@@ -48,14 +48,14 @@ def serialize_json(value: AllowedPort) -> dict:
         raise SerializationError("AllowedPort: no variant present")
 
 
-def deserialize_json(data: dict) -> AllowedPort:
+def _deserialize_json(data: dict) -> AllowedPort:
     if data.get("port") is not None:
         return {"port": data["port"]}
     elif data.get("portRange") is not None:
         import capo_bedrock_agentcore_control.types.port_range
 
         return {
-            "portRange": capo_bedrock_agentcore_control.types.port_range.deserialize_json(
+            "portRange": capo_bedrock_agentcore_control.types.port_range._deserialize_json(
                 data["portRange"]
             )
         }

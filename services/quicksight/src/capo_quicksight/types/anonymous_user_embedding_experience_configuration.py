@@ -31,13 +31,13 @@ class AnonymousUserEmbeddingExperienceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnonymousUserEmbeddingExperienceConfiguration) -> dict:
+def _serialize_json(value: AnonymousUserEmbeddingExperienceConfiguration) -> dict:
     out: dict = {}
     if "dashboard" in value:
         import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration
 
         out["Dashboard"] = (
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration.serialize_json(
+            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration._serialize_json(
                 value["dashboard"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AnonymousUserEmbeddingExperienceConfiguration) -> dict
         import capo_quicksight.types.anonymous_user_dashboard_visual_embedding_configuration
 
         out["DashboardVisual"] = (
-            capo_quicksight.types.anonymous_user_dashboard_visual_embedding_configuration.serialize_json(
+            capo_quicksight.types.anonymous_user_dashboard_visual_embedding_configuration._serialize_json(
                 value["dashboard_visual"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AnonymousUserEmbeddingExperienceConfiguration) -> dict
         import capo_quicksight.types.anonymous_user_q_search_bar_embedding_configuration
 
         out["QSearchBar"] = (
-            capo_quicksight.types.anonymous_user_q_search_bar_embedding_configuration.serialize_json(
+            capo_quicksight.types.anonymous_user_q_search_bar_embedding_configuration._serialize_json(
                 value["q_search_bar"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: AnonymousUserEmbeddingExperienceConfiguration) -> dict
         import capo_quicksight.types.anonymous_user_generative_qn_a_embedding_configuration
 
         out["GenerativeQnA"] = (
-            capo_quicksight.types.anonymous_user_generative_qn_a_embedding_configuration.serialize_json(
+            capo_quicksight.types.anonymous_user_generative_qn_a_embedding_configuration._serialize_json(
                 value["generative_qn_a"]
             )
         )

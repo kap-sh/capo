@@ -16,7 +16,7 @@ class StopExecutionTrigger(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopExecutionTrigger:
+def _deserialize_aws_json_1_1(data: dict) -> StopExecutionTrigger:
     out: StopExecutionTrigger = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> StopExecutionTrigger:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopExecutionTrigger:
+def _deserialize_cbor(data: dict) -> StopExecutionTrigger:
     out: StopExecutionTrigger = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]

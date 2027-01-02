@@ -22,7 +22,7 @@ class LastDeploymentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LastDeploymentInfo:
+def _deserialize_aws_json_1_1(data: dict) -> LastDeploymentInfo:
     out: LastDeploymentInfo = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -30,46 +30,46 @@ def deserialize_aws_json_1_1(data: dict) -> LastDeploymentInfo:
         import capo_codedeploy.types.deployment_status
 
         out["status"] = (
-            capo_codedeploy.types.deployment_status.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("endTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["end_time"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codedeploy.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("createTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["create_time"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_codedeploy.types.timestamp._deserialize_aws_json_1_1(
             data["createTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LastDeploymentInfo:
+def _deserialize_cbor(data: dict) -> LastDeploymentInfo:
     out: LastDeploymentInfo = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
     if data.get("status") is not None:
         import capo_codedeploy.types.deployment_status
 
-        out["status"] = capo_codedeploy.types.deployment_status.deserialize_cbor(
+        out["status"] = capo_codedeploy.types.deployment_status._deserialize_cbor(
             data["status"]
         )
     if data.get("endTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["end_time"] = capo_codedeploy.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codedeploy.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("createTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["create_time"] = capo_codedeploy.types.timestamp.deserialize_cbor(
+        out["create_time"] = capo_codedeploy.types.timestamp._deserialize_cbor(
             data["createTime"]
         )
     return out

@@ -21,7 +21,7 @@ class CreateSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSecurityProfileResponse:
+def _deserialize_json(data: dict) -> CreateSecurityProfileResponse:
     out: CreateSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileName") is not None:
         out["security_profile_name"] = data["securityProfileName"]

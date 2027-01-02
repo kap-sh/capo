@@ -9,21 +9,21 @@ RuleFilterList: TypeAlias = list["capo_apiportal.types.rule_filter.RuleFilter"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleFilterList) -> list:
+def _serialize_json(value: RuleFilterList) -> list:
     import capo_apiportal.types.rule_filter
 
     out: list = []
     for item in value:
-        out.append(capo_apiportal.types.rule_filter.serialize_json(item))
+        out.append(capo_apiportal.types.rule_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RuleFilterList:
+def _deserialize_json(data: list) -> RuleFilterList:
     import capo_apiportal.types.rule_filter
 
     out: RuleFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.rule_filter.deserialize_json(item))
+        out.append(capo_apiportal.types.rule_filter._deserialize_json(item))
     return out

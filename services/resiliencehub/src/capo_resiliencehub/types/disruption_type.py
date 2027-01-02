@@ -11,9 +11,9 @@ DisruptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisruptionType) -> str:
+def _serialize_json(value: DisruptionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DisruptionType:
+def _deserialize_json(data: str) -> DisruptionType:
     return cast(DisruptionType, data)

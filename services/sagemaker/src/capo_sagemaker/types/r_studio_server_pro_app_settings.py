@@ -21,13 +21,13 @@ class RStudioServerProAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RStudioServerProAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: RStudioServerProAppSettings) -> dict:
     out: dict = {}
     if "access_status" in value:
         import capo_sagemaker.types.r_studio_server_pro_access_status
 
         out["AccessStatus"] = (
-            capo_sagemaker.types.r_studio_server_pro_access_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_access_status._serialize_aws_json_1_1(
                 value["access_status"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: RStudioServerProAppSettings) -> dict:
         import capo_sagemaker.types.r_studio_server_pro_user_group
 
         out["UserGroup"] = (
-            capo_sagemaker.types.r_studio_server_pro_user_group.serialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_user_group._serialize_aws_json_1_1(
                 value["user_group"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RStudioServerProAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RStudioServerProAppSettings:
     out: RStudioServerProAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("AccessStatus") is not None:
         import capo_sagemaker.types.r_studio_server_pro_access_status
 
         out["access_status"] = (
-            capo_sagemaker.types.r_studio_server_pro_access_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_access_status._deserialize_aws_json_1_1(
                 data["AccessStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> RStudioServerProAppSettings:
         import capo_sagemaker.types.r_studio_server_pro_user_group
 
         out["user_group"] = (
-            capo_sagemaker.types.r_studio_server_pro_user_group.deserialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_user_group._deserialize_aws_json_1_1(
                 data["UserGroup"]
             )
         )

@@ -12,9 +12,9 @@ ReportStateType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ReportStateType:
+def _from_query_text(text: str) -> ReportStateType:
     return cast(ReportStateType, text)
 
 
-def deserialize_query(el: Element) -> ReportStateType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ReportStateType:
+    return _from_query_text(el.text or "")

@@ -11,21 +11,21 @@ ModuleConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModuleConfigurationList) -> list:
+def _serialize_json(value: ModuleConfigurationList) -> list:
     import capo_rtbfabric.types.module_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_rtbfabric.types.module_configuration.serialize_json(item))
+        out.append(capo_rtbfabric.types.module_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ModuleConfigurationList:
+def _deserialize_json(data: list) -> ModuleConfigurationList:
     import capo_rtbfabric.types.module_configuration
 
     out: ModuleConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rtbfabric.types.module_configuration.deserialize_json(item))
+        out.append(capo_rtbfabric.types.module_configuration._deserialize_json(item))
     return out

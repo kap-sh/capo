@@ -22,7 +22,7 @@ Code: TypeAlias = CodeS3Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Code) -> dict:
+def _serialize_json(value: Code) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Code: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -31,7 +31,7 @@ def serialize_json(value: Code) -> dict:
         import capo_bedrock_agentcore_control.types.s3_location
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_location.serialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_location._serialize_json(
                 value["s3"]
             )
         }
@@ -39,12 +39,12 @@ def serialize_json(value: Code) -> dict:
         raise SerializationError("Code: no variant present")
 
 
-def deserialize_json(data: dict) -> Code:
+def _deserialize_json(data: dict) -> Code:
     if data.get("s3") is not None:
         import capo_bedrock_agentcore_control.types.s3_location
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_location.deserialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_location._deserialize_json(
                 data["s3"]
             )
         }

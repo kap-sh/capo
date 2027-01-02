@@ -30,7 +30,7 @@ class UpgradeTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpgradeTarget:
+def _deserialize_query(el: Element) -> UpgradeTarget:
     out: UpgradeTarget = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:

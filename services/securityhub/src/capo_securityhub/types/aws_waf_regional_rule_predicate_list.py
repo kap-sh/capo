@@ -11,20 +11,20 @@ AwsWafRegionalRulePredicateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafRegionalRulePredicateList) -> list:
+def _serialize_json(value: AwsWafRegionalRulePredicateList) -> list:
     import capo_securityhub.types.aws_waf_regional_rule_predicate_list_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_waf_regional_rule_predicate_list_details.serialize_json(
+            capo_securityhub.types.aws_waf_regional_rule_predicate_list_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsWafRegionalRulePredicateList:
+def _deserialize_json(data: list) -> AwsWafRegionalRulePredicateList:
     import capo_securityhub.types.aws_waf_regional_rule_predicate_list_details
 
     out: AwsWafRegionalRulePredicateList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsWafRegionalRulePredicateList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_waf_regional_rule_predicate_list_details.deserialize_json(
+            capo_securityhub.types.aws_waf_regional_rule_predicate_list_details._deserialize_json(
                 item
             )
         )

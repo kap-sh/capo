@@ -19,7 +19,7 @@ class ResourcePoolSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourcePoolSummary) -> dict:
+def _serialize_aws_json_1_0(value: ResourcePoolSummary) -> dict:
     out: dict = {}
     if "is_disabled" in value:
         out["isDisabled"] = value["is_disabled"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ResourcePoolSummary) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ResourcePoolSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ResourcePoolSummary:
     out: ResourcePoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("isDisabled") is not None:
         out["is_disabled"] = data["isDisabled"]

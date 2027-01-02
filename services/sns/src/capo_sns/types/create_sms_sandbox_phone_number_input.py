@@ -17,7 +17,7 @@ class CreateSMSSandboxPhoneNumberInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateSMSSandboxPhoneNumberInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -25,12 +25,12 @@ def serialize_query(
     if "language_code" in value:
         import capo_sns.types.language_code_string
 
-        capo_sns.types.language_code_string.serialize_query(
+        capo_sns.types.language_code_string._serialize_query(
             value["language_code"], pairs, f"{key_prefix}LanguageCode"
         )
 
 
-def redact_sensitive(value: CreateSMSSandboxPhoneNumberInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSMSSandboxPhoneNumberInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

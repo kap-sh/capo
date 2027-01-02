@@ -10,9 +10,9 @@ MigrationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationStatus) -> str:
+def _serialize_json(value: MigrationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MigrationStatus:
+def _deserialize_json(data: str) -> MigrationStatus:
     return cast(MigrationStatus, data)

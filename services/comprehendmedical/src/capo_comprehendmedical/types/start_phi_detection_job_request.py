@@ -36,19 +36,19 @@ class StartPHIDetectionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartPHIDetectionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartPHIDetectionJobRequest) -> dict:
     out: dict = {}
     import capo_comprehendmedical.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehendmedical.types.input_data_config.serialize_aws_json_1_1(
+        capo_comprehendmedical.types.input_data_config._serialize_aws_json_1_1(
             value["input_data_config"]
         )
     )
     import capo_comprehendmedical.types.output_data_config
 
     out["OutputDataConfig"] = (
-        capo_comprehendmedical.types.output_data_config.serialize_aws_json_1_1(
+        capo_comprehendmedical.types.output_data_config._serialize_aws_json_1_1(
             value["output_data_config"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: StartPHIDetectionJobRequest) -> dict:
     import capo_comprehendmedical.types.language_code
 
     out["LanguageCode"] = (
-        capo_comprehendmedical.types.language_code.serialize_aws_json_1_1(
+        capo_comprehendmedical.types.language_code._serialize_aws_json_1_1(
             value["language_code"]
         )
     )
@@ -70,19 +70,19 @@ def serialize_aws_json_1_1(value: StartPHIDetectionJobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPHIDetectionJobRequest) -> dict:
+def _serialize_cbor(value: StartPHIDetectionJobRequest) -> dict:
     out: dict = {}
     import capo_comprehendmedical.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehendmedical.types.input_data_config.serialize_cbor(
+        capo_comprehendmedical.types.input_data_config._serialize_cbor(
             value["input_data_config"]
         )
     )
     import capo_comprehendmedical.types.output_data_config
 
     out["OutputDataConfig"] = (
-        capo_comprehendmedical.types.output_data_config.serialize_cbor(
+        capo_comprehendmedical.types.output_data_config._serialize_cbor(
             value["output_data_config"]
         )
     )
@@ -95,7 +95,7 @@ def serialize_cbor(value: StartPHIDetectionJobRequest) -> dict:
         out["KMSKey"] = value["kms_key"]
     import capo_comprehendmedical.types.language_code
 
-    out["LanguageCode"] = capo_comprehendmedical.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehendmedical.types.language_code._serialize_cbor(
         value["language_code"]
     )
     return out

@@ -9,9 +9,9 @@ OutputCompressionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputCompressionType) -> str:
+def _serialize_aws_json_1_1(value: OutputCompressionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OutputCompressionType:
+def _deserialize_aws_json_1_1(data: str) -> OutputCompressionType:
     return cast(OutputCompressionType, data)

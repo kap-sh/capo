@@ -19,21 +19,21 @@ class GetMetricStatisticsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetMetricStatisticsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetMetricStatisticsOutput:
     out: GetMetricStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
     if data.get("Datapoints") is not None:
         import capo_cloudwatch.types.datapoints
 
-        out["datapoints"] = capo_cloudwatch.types.datapoints.deserialize_aws_json_1_0(
+        out["datapoints"] = capo_cloudwatch.types.datapoints._deserialize_aws_json_1_0(
             data["Datapoints"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetMetricStatisticsOutput:
+def _deserialize_query(el: Element) -> GetMetricStatisticsOutput:
     out: GetMetricStatisticsOutput = {}  # type: ignore[typeddict-item]
     child_label = el.find("Label")
     if child_label is not None:
@@ -42,21 +42,21 @@ def deserialize_query(el: Element) -> GetMetricStatisticsOutput:
     if child_datapoints is not None:
         import capo_cloudwatch.types.datapoints
 
-        out["datapoints"] = capo_cloudwatch.types.datapoints.deserialize_query(
+        out["datapoints"] = capo_cloudwatch.types.datapoints._deserialize_query(
             child_datapoints
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMetricStatisticsOutput:
+def _deserialize_cbor(data: dict) -> GetMetricStatisticsOutput:
     out: GetMetricStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
     if data.get("Datapoints") is not None:
         import capo_cloudwatch.types.datapoints
 
-        out["datapoints"] = capo_cloudwatch.types.datapoints.deserialize_cbor(
+        out["datapoints"] = capo_cloudwatch.types.datapoints._deserialize_cbor(
             data["Datapoints"]
         )
     return out

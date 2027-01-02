@@ -68,7 +68,7 @@ class ConfigurationOptionDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationOptionDescription:
+def _deserialize_query(el: Element) -> ConfigurationOptionDescription:
     out: ConfigurationOptionDescription = {}  # type: ignore[typeddict-item]
     child_namespace = el.find("Namespace")
     if child_namespace is not None:
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> ConfigurationOptionDescription:
         import capo_elastic_beanstalk.types.configuration_option_value_type
 
         out["value_type"] = (
-            capo_elastic_beanstalk.types.configuration_option_value_type.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_option_value_type._deserialize_query(
                 child_value_type
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> ConfigurationOptionDescription:
         import capo_elastic_beanstalk.types.configuration_option_possible_values
 
         out["value_options"] = (
-            capo_elastic_beanstalk.types.configuration_option_possible_values.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_option_possible_values._deserialize_query(
                 child_value_options
             )
         )
@@ -117,7 +117,7 @@ def deserialize_query(el: Element) -> ConfigurationOptionDescription:
         import capo_elastic_beanstalk.types.option_restriction_regex
 
         out["regex"] = (
-            capo_elastic_beanstalk.types.option_restriction_regex.deserialize_query(
+            capo_elastic_beanstalk.types.option_restriction_regex._deserialize_query(
                 child_regex
             )
         )

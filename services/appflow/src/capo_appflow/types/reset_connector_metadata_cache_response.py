@@ -8,6 +8,6 @@ class ResetConnectorMetadataCacheResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetConnectorMetadataCacheResponse:
+def _deserialize_json(data: dict) -> ResetConnectorMetadataCacheResponse:
     out: ResetConnectorMetadataCacheResponse = {}  # type: ignore[typeddict-item]
     return out

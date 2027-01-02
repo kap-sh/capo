@@ -11,21 +11,21 @@ ClientCertificateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCertificateList) -> list:
+def _serialize_json(value: ClientCertificateList) -> list:
     import capo_securityagent.types.client_certificate
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.client_certificate.serialize_json(item))
+        out.append(capo_securityagent.types.client_certificate._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ClientCertificateList:
+def _deserialize_json(data: list) -> ClientCertificateList:
     import capo_securityagent.types.client_certificate
 
     out: ClientCertificateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.client_certificate.deserialize_json(item))
+        out.append(capo_securityagent.types.client_certificate._deserialize_json(item))
     return out

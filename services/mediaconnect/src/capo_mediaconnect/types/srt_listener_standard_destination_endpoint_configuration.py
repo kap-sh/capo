@@ -23,7 +23,7 @@ class SrtListenerStandardDestinationEndpointConfiguration(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtListenerStandardDestinationEndpointConfiguration) -> dict:
+def _serialize_json(value: SrtListenerStandardDestinationEndpointConfiguration) -> dict:
     out: dict = {}
     out["destinationAddress"] = value["destination_address"]
     out["destinationIngestPort"] = value["destination_ingest_port"]
@@ -34,14 +34,16 @@ def serialize_json(value: SrtListenerStandardDestinationEndpointConfiguration) -
         import capo_mediaconnect.types.endpoint_encryption_secret_configuration
 
         out["encryptionPassphrase"] = (
-            capo_mediaconnect.types.endpoint_encryption_secret_configuration.serialize_json(
+            capo_mediaconnect.types.endpoint_encryption_secret_configuration._serialize_json(
                 value["encryption_passphrase"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SrtListenerStandardDestinationEndpointConfiguration:
+def _deserialize_json(
+    data: dict,
+) -> SrtListenerStandardDestinationEndpointConfiguration:
     out: SrtListenerStandardDestinationEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationAddress") is not None:
         out["destination_address"] = data["destinationAddress"]
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> SrtListenerStandardDestinationEndpointConfig
         import capo_mediaconnect.types.endpoint_encryption_secret_configuration
 
         out["encryption_passphrase"] = (
-            capo_mediaconnect.types.endpoint_encryption_secret_configuration.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_secret_configuration._deserialize_json(
                 data["encryptionPassphrase"]
             )
         )

@@ -17,12 +17,12 @@ class ListHsmsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHsmsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHsmsResponse:
     out: ListHsmsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HsmList") is not None:
         import capo_cloudhsm.types.hsm_list
 
-        out["hsm_list"] = capo_cloudhsm.types.hsm_list.deserialize_aws_json_1_1(
+        out["hsm_list"] = capo_cloudhsm.types.hsm_list._deserialize_aws_json_1_1(
             data["HsmList"]
         )
     if data.get("NextToken") is not None:

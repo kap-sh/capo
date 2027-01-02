@@ -24,13 +24,13 @@ class InstanceHealthStatusDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceHealthStatusDetail:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceHealthStatusDetail:
     out: InstanceHealthStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_lightsail.types.instance_health_status_detail_name
 
         out["name"] = (
-            capo_lightsail.types.instance_health_status_detail_name.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_status_detail_name._deserialize_aws_json_1_1(
                 data["name"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceHealthStatusDetail:
         import capo_lightsail.types.instance_health_status_detail_value
 
         out["status"] = (
-            capo_lightsail.types.instance_health_status_detail_value.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_status_detail_value._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("impairedSince") is not None:
         import capo_lightsail.types.iso_date
 
-        out["impaired_since"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["impaired_since"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["impairedSince"]
         )
     return out

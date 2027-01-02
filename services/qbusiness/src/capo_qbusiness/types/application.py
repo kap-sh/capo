@@ -33,7 +33,7 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Application:
+def _deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -42,32 +42,32 @@ def deserialize_json(data: dict) -> Application:
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("status") is not None:
         import capo_qbusiness.types.application_status
 
-        out["status"] = capo_qbusiness.types.application_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.application_status._deserialize_json(
             data["status"]
         )
     if data.get("identityType") is not None:
         import capo_qbusiness.types.identity_type
 
-        out["identity_type"] = capo_qbusiness.types.identity_type.deserialize_json(
+        out["identity_type"] = capo_qbusiness.types.identity_type._deserialize_json(
             data["identityType"]
         )
     if data.get("quickSightConfiguration") is not None:
         import capo_qbusiness.types.quick_sight_configuration
 
         out["quick_sight_configuration"] = (
-            capo_qbusiness.types.quick_sight_configuration.deserialize_json(
+            capo_qbusiness.types.quick_sight_configuration._deserialize_json(
                 data["quickSightConfiguration"]
             )
         )

@@ -18,14 +18,14 @@ class ReferenceDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReferenceDetails:
+def _deserialize_query(el: Element) -> ReferenceDetails:
     out: ReferenceDetails = {}  # type: ignore[typeddict-item]
     child_scalar_reference_details = el.find("ScalarReferenceDetails")
     if child_scalar_reference_details is not None:
         import capo_rds.types.scalar_reference_details
 
         out["scalar_reference_details"] = (
-            capo_rds.types.scalar_reference_details.deserialize_query(
+            capo_rds.types.scalar_reference_details._deserialize_query(
                 child_scalar_reference_details
             )
         )

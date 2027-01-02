@@ -19,30 +19,30 @@ class SqlKnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqlKnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: SqlKnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.query_engine_type
 
-    out["type"] = capo_bedrock_agent.types.query_engine_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.query_engine_type._serialize_json(
         value["type"]
     )
     if "redshift_configuration" in value:
         import capo_bedrock_agent.types.redshift_configuration
 
         out["redshiftConfiguration"] = (
-            capo_bedrock_agent.types.redshift_configuration.serialize_json(
+            capo_bedrock_agent.types.redshift_configuration._serialize_json(
                 value["redshift_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SqlKnowledgeBaseConfiguration:
+def _deserialize_json(data: dict) -> SqlKnowledgeBaseConfiguration:
     out: SqlKnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.query_engine_type
 
-        out["type"] = capo_bedrock_agent.types.query_engine_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.query_engine_type._deserialize_json(
             data["type"]
         )
     else:
@@ -55,20 +55,20 @@ def deserialize_json(data: dict) -> SqlKnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.redshift_configuration
 
         out["redshift_configuration"] = (
-            capo_bedrock_agent.types.redshift_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_configuration._deserialize_json(
                 data["redshiftConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SqlKnowledgeBaseConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SqlKnowledgeBaseConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "redshift_configuration" in value:
         import capo_bedrock_agent.types.redshift_configuration
 
         out["redshift_configuration"] = (
-            capo_bedrock_agent.types.redshift_configuration.redact_sensitive(
+            capo_bedrock_agent.types.redshift_configuration._redact_sensitive(
                 value["redshift_configuration"]
             )
         )

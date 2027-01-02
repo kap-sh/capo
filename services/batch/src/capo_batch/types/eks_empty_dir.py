@@ -17,7 +17,7 @@ class EksEmptyDir(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksEmptyDir) -> dict:
+def _serialize_json(value: EksEmptyDir) -> dict:
     out: dict = {}
     if "medium" in value:
         out["medium"] = value["medium"]
@@ -26,7 +26,7 @@ def serialize_json(value: EksEmptyDir) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksEmptyDir:
+def _deserialize_json(data: dict) -> EksEmptyDir:
     out: EksEmptyDir = {}  # type: ignore[typeddict-item]
     if data.get("medium") is not None:
         out["medium"] = data["medium"]

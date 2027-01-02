@@ -53,7 +53,7 @@ class ListClusterEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClusterEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListClusterEventsRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]
@@ -64,32 +64,32 @@ def serialize_aws_json_1_1(value: ListClusterEventsRequest) -> dict:
     if "event_time_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["EventTimeAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["EventTimeAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["event_time_after"]
         )
     if "event_time_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["EventTimeBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["EventTimeBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["event_time_before"]
         )
     if "sort_by" in value:
         import capo_sagemaker.types.event_sort_by
 
-        out["SortBy"] = capo_sagemaker.types.event_sort_by.serialize_aws_json_1_1(
+        out["SortBy"] = capo_sagemaker.types.event_sort_by._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "resource_type" in value:
         import capo_sagemaker.types.cluster_event_resource_type
 
         out["ResourceType"] = (
-            capo_sagemaker.types.cluster_event_resource_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_event_resource_type._serialize_aws_json_1_1(
                 value["resource_type"]
             )
         )

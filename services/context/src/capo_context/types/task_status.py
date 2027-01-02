@@ -14,9 +14,9 @@ TaskStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskStatus) -> str:
+def _serialize_cbor(value: TaskStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> TaskStatus:
+def _deserialize_cbor(data: str) -> TaskStatus:
     return cast(TaskStatus, data)

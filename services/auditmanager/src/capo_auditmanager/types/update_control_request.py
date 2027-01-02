@@ -42,7 +42,7 @@ class UpdateControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateControlRequest) -> dict:
+def _serialize_json(value: UpdateControlRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -56,14 +56,14 @@ def serialize_json(value: UpdateControlRequest) -> dict:
     import capo_auditmanager.types.control_mapping_sources
 
     out["controlMappingSources"] = (
-        capo_auditmanager.types.control_mapping_sources.serialize_json(
+        capo_auditmanager.types.control_mapping_sources._serialize_json(
             value["control_mapping_sources"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateControlRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateControlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -77,7 +77,7 @@ def redact_sensitive(value: UpdateControlRequest) -> dict[str, Any]:
         import capo_auditmanager.types.control_mapping_sources
 
         out["control_mapping_sources"] = (
-            capo_auditmanager.types.control_mapping_sources.redact_sensitive(
+            capo_auditmanager.types.control_mapping_sources._redact_sensitive(
                 value["control_mapping_sources"]
             )
         )

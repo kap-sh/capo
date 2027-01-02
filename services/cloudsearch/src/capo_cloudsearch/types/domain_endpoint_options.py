@@ -21,7 +21,7 @@ class DomainEndpointOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DomainEndpointOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,12 +32,12 @@ def serialize_query(
     if "tls_security_policy" in value:
         import capo_cloudsearch.types.tls_security_policy
 
-        capo_cloudsearch.types.tls_security_policy.serialize_query(
+        capo_cloudsearch.types.tls_security_policy._serialize_query(
             value["tls_security_policy"], pairs, f"{key_prefix}TLSSecurityPolicy"
         )
 
 
-def deserialize_query(el: Element) -> DomainEndpointOptions:
+def _deserialize_query(el: Element) -> DomainEndpointOptions:
     out: DomainEndpointOptions = {}  # type: ignore[typeddict-item]
     child_enforce_https = el.find("EnforceHTTPS")
     if child_enforce_https is not None:
@@ -47,7 +47,7 @@ def deserialize_query(el: Element) -> DomainEndpointOptions:
         import capo_cloudsearch.types.tls_security_policy
 
         out["tls_security_policy"] = (
-            capo_cloudsearch.types.tls_security_policy.deserialize_query(
+            capo_cloudsearch.types.tls_security_policy._deserialize_query(
                 child_tls_security_policy
             )
         )

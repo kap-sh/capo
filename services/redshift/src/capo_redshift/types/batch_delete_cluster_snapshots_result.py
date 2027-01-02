@@ -23,14 +23,14 @@ class BatchDeleteClusterSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchDeleteClusterSnapshotsResult:
+def _deserialize_query(el: Element) -> BatchDeleteClusterSnapshotsResult:
     out: BatchDeleteClusterSnapshotsResult = {}  # type: ignore[typeddict-item]
     child_resources = el.find("Resources")
     if child_resources is not None:
         import capo_redshift.types.snapshot_identifier_list
 
         out["resources"] = (
-            capo_redshift.types.snapshot_identifier_list.deserialize_query(
+            capo_redshift.types.snapshot_identifier_list._deserialize_query(
                 child_resources
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> BatchDeleteClusterSnapshotsResult:
         import capo_redshift.types.batch_snapshot_operation_error_list
 
         out["errors"] = (
-            capo_redshift.types.batch_snapshot_operation_error_list.deserialize_query(
+            capo_redshift.types.batch_snapshot_operation_error_list._deserialize_query(
                 child_errors
             )
         )

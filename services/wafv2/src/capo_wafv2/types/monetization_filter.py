@@ -19,13 +19,13 @@ class MonetizationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonetizationFilter) -> dict:
+def _serialize_aws_json_1_1(value: MonetizationFilter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.monetization_filter_value_list
 
     out["Values"] = (
-        capo_wafv2.types.monetization_filter_value_list.serialize_aws_json_1_1(
+        capo_wafv2.types.monetization_filter_value_list._serialize_aws_json_1_1(
             value["values"]
         )
     )

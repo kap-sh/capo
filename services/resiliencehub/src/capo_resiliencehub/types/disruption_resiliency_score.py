@@ -13,14 +13,14 @@ DisruptionResiliencyScore: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisruptionResiliencyScore:
+def _deserialize_json(data: dict) -> DisruptionResiliencyScore:
     out: DisruptionResiliencyScore = {}
     for key, value in data.items():
         import capo_resiliencehub.types.disruption_type
 
         if value is None:
             continue
-        out[capo_resiliencehub.types.disruption_type.deserialize_json(key)] = float(
+        out[capo_resiliencehub.types.disruption_type._deserialize_json(key)] = float(
             value
         )
     return out

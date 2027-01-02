@@ -25,13 +25,13 @@ class GetResourceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceProfileResponse:
+def _deserialize_json(data: dict) -> GetResourceProfileResponse:
     out: GetResourceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileUpdatedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
         out["profile_updated_at"] = (
-            capo_macie2.types.__timestamp_iso8601.deserialize_json(
+            capo_macie2.types.__timestamp_iso8601._deserialize_json(
                 data["profileUpdatedAt"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetResourceProfileResponse:
     if data.get("statistics") is not None:
         import capo_macie2.types.resource_statistics
 
-        out["statistics"] = capo_macie2.types.resource_statistics.deserialize_json(
+        out["statistics"] = capo_macie2.types.resource_statistics._deserialize_json(
             data["statistics"]
         )
     return out

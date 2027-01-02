@@ -16,13 +16,13 @@ class DeleteLicenseAssetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteLicenseAssetGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteLicenseAssetGroupResponse:
     out: DeleteLicenseAssetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_license_manager.types.license_asset_group_status
 
         out["status"] = (
-            capo_license_manager.types.license_asset_group_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

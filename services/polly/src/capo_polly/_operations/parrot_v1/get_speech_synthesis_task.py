@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidTaskIdException":
-            raise capo_polly.errors.invalid_task_id_exception.InvalidTaskIdException.from_json(
+            raise capo_polly.errors.invalid_task_id_exception.InvalidTaskIdException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_polly.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "SynthesisTaskNotFoundException":
-            raise capo_polly.errors.synthesis_task_not_found_exception.SynthesisTaskNotFoundException.from_json(
+            raise capo_polly.errors.synthesis_task_not_found_exception.SynthesisTaskNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput:
-    out: capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput = capo_polly.types.get_speech_synthesis_task_output.deserialize_json(
+    out: capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput = capo_polly.types.get_speech_synthesis_task_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput:
-    out: capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput = capo_polly.types.get_speech_synthesis_task_output.deserialize_json(
+    out: capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput = capo_polly.types.get_speech_synthesis_task_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

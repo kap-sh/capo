@@ -26,50 +26,50 @@ class WorkspaceThemeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceThemeConfig) -> dict:
+def _serialize_json(value: WorkspaceThemeConfig) -> dict:
     out: dict = {}
     if "palette" in value:
         import capo_connect.types.workspace_theme_palette
 
-        out["Palette"] = capo_connect.types.workspace_theme_palette.serialize_json(
+        out["Palette"] = capo_connect.types.workspace_theme_palette._serialize_json(
             value["palette"]
         )
     if "images" in value:
         import capo_connect.types.workspace_theme_images
 
-        out["Images"] = capo_connect.types.workspace_theme_images.serialize_json(
+        out["Images"] = capo_connect.types.workspace_theme_images._serialize_json(
             value["images"]
         )
     if "typography" in value:
         import capo_connect.types.workspace_theme_typography
 
         out["Typography"] = (
-            capo_connect.types.workspace_theme_typography.serialize_json(
+            capo_connect.types.workspace_theme_typography._serialize_json(
                 value["typography"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkspaceThemeConfig:
+def _deserialize_json(data: dict) -> WorkspaceThemeConfig:
     out: WorkspaceThemeConfig = {}  # type: ignore[typeddict-item]
     if data.get("Palette") is not None:
         import capo_connect.types.workspace_theme_palette
 
-        out["palette"] = capo_connect.types.workspace_theme_palette.deserialize_json(
+        out["palette"] = capo_connect.types.workspace_theme_palette._deserialize_json(
             data["Palette"]
         )
     if data.get("Images") is not None:
         import capo_connect.types.workspace_theme_images
 
-        out["images"] = capo_connect.types.workspace_theme_images.deserialize_json(
+        out["images"] = capo_connect.types.workspace_theme_images._deserialize_json(
             data["Images"]
         )
     if data.get("Typography") is not None:
         import capo_connect.types.workspace_theme_typography
 
         out["typography"] = (
-            capo_connect.types.workspace_theme_typography.deserialize_json(
+            capo_connect.types.workspace_theme_typography._deserialize_json(
                 data["Typography"]
             )
         )

@@ -6,9 +6,9 @@ ContextEnrichmentType: TypeAlias = Literal["BEDROCK_FOUNDATION_MODEL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextEnrichmentType) -> str:
+def _serialize_json(value: ContextEnrichmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContextEnrichmentType:
+def _deserialize_json(data: str) -> ContextEnrichmentType:
     return cast(ContextEnrichmentType, data)

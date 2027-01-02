@@ -56,7 +56,7 @@ class CreateTransitGatewayMeteringPolicyEntryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateTransitGatewayMeteringPolicyEntryRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -83,7 +83,7 @@ def serialize_ec2_query(
     if "source_transit_gateway_attachment_type" in value:
         import capo_ec2.types.transit_gateway_attachment_resource_type
 
-        capo_ec2.types.transit_gateway_attachment_resource_type.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_attachment_resource_type._serialize_ec2_query(
             value["source_transit_gateway_attachment_type"],
             pairs,
             f"{key_prefix}SourceTransitGatewayAttachmentType",
@@ -102,7 +102,7 @@ def serialize_ec2_query(
     if "destination_transit_gateway_attachment_type" in value:
         import capo_ec2.types.transit_gateway_attachment_resource_type
 
-        capo_ec2.types.transit_gateway_attachment_resource_type.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_attachment_resource_type._serialize_ec2_query(
             value["destination_transit_gateway_attachment_type"],
             pairs,
             f"{key_prefix}DestinationTransitGatewayAttachmentType",
@@ -120,7 +120,7 @@ def serialize_ec2_query(
     if "metered_account" in value:
         import capo_ec2.types.transit_gateway_metering_payer_type
 
-        capo_ec2.types.transit_gateway_metering_payer_type.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_metering_payer_type._serialize_ec2_query(
             value["metered_account"], pairs, f"{key_prefix}MeteredAccount"
         )
     if "dry_run" in value:

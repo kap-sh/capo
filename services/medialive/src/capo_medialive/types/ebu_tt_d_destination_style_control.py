@@ -10,9 +10,9 @@ EbuTtDDestinationStyleControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbuTtDDestinationStyleControl) -> str:
+def _serialize_json(value: EbuTtDDestinationStyleControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EbuTtDDestinationStyleControl:
+def _deserialize_json(data: str) -> EbuTtDDestinationStyleControl:
     return cast(EbuTtDDestinationStyleControl, data)

@@ -9,21 +9,21 @@ Backends: TypeAlias = list["capo_app_mesh.types.backend.Backend"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Backends) -> list:
+def _serialize_json(value: Backends) -> list:
     import capo_app_mesh.types.backend
 
     out: list = []
     for item in value:
-        out.append(capo_app_mesh.types.backend.serialize_json(item))
+        out.append(capo_app_mesh.types.backend._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Backends:
+def _deserialize_json(data: list) -> Backends:
     import capo_app_mesh.types.backend
 
     out: Backends = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_app_mesh.types.backend.deserialize_json(item))
+        out.append(capo_app_mesh.types.backend._deserialize_json(item))
     return out

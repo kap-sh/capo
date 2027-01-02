@@ -20,44 +20,44 @@ class RuleVariables(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleVariables) -> dict:
+def _serialize_aws_json_1_0(value: RuleVariables) -> dict:
     out: dict = {}
     if "ip_sets" in value:
         import capo_network_firewall.types.ip_sets
 
-        out["IPSets"] = capo_network_firewall.types.ip_sets.serialize_aws_json_1_0(
+        out["IPSets"] = capo_network_firewall.types.ip_sets._serialize_aws_json_1_0(
             value["ip_sets"]
         )
     if "port_sets" in value:
         import capo_network_firewall.types.port_sets
 
-        out["PortSets"] = capo_network_firewall.types.port_sets.serialize_aws_json_1_0(
+        out["PortSets"] = capo_network_firewall.types.port_sets._serialize_aws_json_1_0(
             value["port_sets"]
         )
     if "context_sets" in value:
         import capo_network_firewall.types.context_sets
 
         out["ContextSets"] = (
-            capo_network_firewall.types.context_sets.serialize_aws_json_1_0(
+            capo_network_firewall.types.context_sets._serialize_aws_json_1_0(
                 value["context_sets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleVariables:
+def _deserialize_aws_json_1_0(data: dict) -> RuleVariables:
     out: RuleVariables = {}  # type: ignore[typeddict-item]
     if data.get("IPSets") is not None:
         import capo_network_firewall.types.ip_sets
 
-        out["ip_sets"] = capo_network_firewall.types.ip_sets.deserialize_aws_json_1_0(
+        out["ip_sets"] = capo_network_firewall.types.ip_sets._deserialize_aws_json_1_0(
             data["IPSets"]
         )
     if data.get("PortSets") is not None:
         import capo_network_firewall.types.port_sets
 
         out["port_sets"] = (
-            capo_network_firewall.types.port_sets.deserialize_aws_json_1_0(
+            capo_network_firewall.types.port_sets._deserialize_aws_json_1_0(
                 data["PortSets"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleVariables:
         import capo_network_firewall.types.context_sets
 
         out["context_sets"] = (
-            capo_network_firewall.types.context_sets.deserialize_aws_json_1_0(
+            capo_network_firewall.types.context_sets._deserialize_aws_json_1_0(
                 data["ContextSets"]
             )
         )
@@ -73,47 +73,49 @@ def deserialize_aws_json_1_0(data: dict) -> RuleVariables:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleVariables) -> dict:
+def _serialize_cbor(value: RuleVariables) -> dict:
     out: dict = {}
     if "ip_sets" in value:
         import capo_network_firewall.types.ip_sets
 
-        out["IPSets"] = capo_network_firewall.types.ip_sets.serialize_cbor(
+        out["IPSets"] = capo_network_firewall.types.ip_sets._serialize_cbor(
             value["ip_sets"]
         )
     if "port_sets" in value:
         import capo_network_firewall.types.port_sets
 
-        out["PortSets"] = capo_network_firewall.types.port_sets.serialize_cbor(
+        out["PortSets"] = capo_network_firewall.types.port_sets._serialize_cbor(
             value["port_sets"]
         )
     if "context_sets" in value:
         import capo_network_firewall.types.context_sets
 
-        out["ContextSets"] = capo_network_firewall.types.context_sets.serialize_cbor(
+        out["ContextSets"] = capo_network_firewall.types.context_sets._serialize_cbor(
             value["context_sets"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleVariables:
+def _deserialize_cbor(data: dict) -> RuleVariables:
     out: RuleVariables = {}  # type: ignore[typeddict-item]
     if data.get("IPSets") is not None:
         import capo_network_firewall.types.ip_sets
 
-        out["ip_sets"] = capo_network_firewall.types.ip_sets.deserialize_cbor(
+        out["ip_sets"] = capo_network_firewall.types.ip_sets._deserialize_cbor(
             data["IPSets"]
         )
     if data.get("PortSets") is not None:
         import capo_network_firewall.types.port_sets
 
-        out["port_sets"] = capo_network_firewall.types.port_sets.deserialize_cbor(
+        out["port_sets"] = capo_network_firewall.types.port_sets._deserialize_cbor(
             data["PortSets"]
         )
     if data.get("ContextSets") is not None:
         import capo_network_firewall.types.context_sets
 
-        out["context_sets"] = capo_network_firewall.types.context_sets.deserialize_cbor(
-            data["ContextSets"]
+        out["context_sets"] = (
+            capo_network_firewall.types.context_sets._deserialize_cbor(
+                data["ContextSets"]
+            )
         )
     return out

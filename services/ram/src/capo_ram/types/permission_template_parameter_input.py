@@ -19,7 +19,7 @@ class PermissionTemplateParameterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTemplateParameterInput) -> dict:
+def _serialize_json(value: PermissionTemplateParameterInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_json(value: PermissionTemplateParameterInput) -> dict:
         import capo_ram.types.permission_template_parameter_value_list
 
         out["values"] = (
-            capo_ram.types.permission_template_parameter_value_list.serialize_json(
+            capo_ram.types.permission_template_parameter_value_list._serialize_json(
                 value["values"]
             )
         )

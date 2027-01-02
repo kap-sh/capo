@@ -16,13 +16,13 @@ class ReservedCapacityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservedCapacityDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ReservedCapacityDetails:
     out: ReservedCapacityDetails = {}  # type: ignore[typeddict-item]
     if data.get("DynamoDBCapacityDetails") is not None:
         import capo_cost_explorer.types.dynamo_db_capacity_details
 
         out["dynamo_db_capacity_details"] = (
-            capo_cost_explorer.types.dynamo_db_capacity_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.dynamo_db_capacity_details._deserialize_aws_json_1_1(
                 data["DynamoDBCapacityDetails"]
             )
         )

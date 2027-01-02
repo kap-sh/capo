@@ -20,7 +20,7 @@ class ListAgreementsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgreementsInput) -> dict:
+def _serialize_json(value: ListAgreementsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -29,7 +29,7 @@ def serialize_json(value: ListAgreementsInput) -> dict:
     if "filters" in value:
         import capo_endusermessaging.types.filter_list
 
-        out["filters"] = capo_endusermessaging.types.filter_list.serialize_json(
+        out["filters"] = capo_endusermessaging.types.filter_list._serialize_json(
             value["filters"]
         )
     return out

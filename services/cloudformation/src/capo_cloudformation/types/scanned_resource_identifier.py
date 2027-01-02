@@ -19,7 +19,7 @@ class ScannedResourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScannedResourceIdentifier, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,6 +28,6 @@ def serialize_query(
     if "resource_identifier" in value:
         import capo_cloudformation.types.jazz_resource_identifier_properties
 
-        capo_cloudformation.types.jazz_resource_identifier_properties.serialize_query(
+        capo_cloudformation.types.jazz_resource_identifier_properties._serialize_query(
             value["resource_identifier"], pairs, f"{key_prefix}ResourceIdentifier"
         )

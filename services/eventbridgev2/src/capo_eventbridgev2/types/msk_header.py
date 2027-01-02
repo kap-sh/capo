@@ -16,7 +16,7 @@ class MskHeader(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MskHeader) -> dict:
+def _serialize_cbor(value: MskHeader) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "value" in value:
@@ -24,7 +24,7 @@ def serialize_cbor(value: MskHeader) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> MskHeader:
+def _deserialize_cbor(data: dict) -> MskHeader:
     out: MskHeader = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

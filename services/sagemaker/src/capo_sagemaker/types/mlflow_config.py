@@ -22,7 +22,7 @@ class MlflowConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MlflowConfig) -> dict:
+def _serialize_aws_json_1_1(value: MlflowConfig) -> dict:
     out: dict = {}
     out["MlflowResourceArn"] = value["mlflow_resource_arn"]
     if "mlflow_experiment_name" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: MlflowConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MlflowConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MlflowConfig:
     out: MlflowConfig = {}  # type: ignore[typeddict-item]
     if data.get("MlflowResourceArn") is not None:
         out["mlflow_resource_arn"] = data["MlflowResourceArn"]

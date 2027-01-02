@@ -11,7 +11,7 @@ InvalidNetworkInterfaces: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InvalidNetworkInterfaces:
+def _deserialize_aws_json_1_0(data: list) -> InvalidNetworkInterfaces:
     import capo_iotfleetwise.types.invalid_network_interface
 
     out: InvalidNetworkInterfaces = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> InvalidNetworkInterfaces:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.invalid_network_interface.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.invalid_network_interface._deserialize_aws_json_1_0(
                 item
             )
         )

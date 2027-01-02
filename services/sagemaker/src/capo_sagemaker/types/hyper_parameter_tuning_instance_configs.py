@@ -11,20 +11,20 @@ HyperParameterTuningInstanceConfigs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningInstanceConfigs) -> list:
+def _serialize_aws_json_1_1(value: HyperParameterTuningInstanceConfigs) -> list:
     import capo_sagemaker.types.hyper_parameter_tuning_instance_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.hyper_parameter_tuning_instance_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_instance_config._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HyperParameterTuningInstanceConfigs:
+def _deserialize_aws_json_1_1(data: list) -> HyperParameterTuningInstanceConfigs:
     import capo_sagemaker.types.hyper_parameter_tuning_instance_config
 
     out: HyperParameterTuningInstanceConfigs = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> HyperParameterTuningInstanceConfigs:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.hyper_parameter_tuning_instance_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_instance_config._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -29,7 +29,7 @@ class StopBotRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopBotRecommendationResponse:
+def _deserialize_json(data: dict) -> StopBotRecommendationResponse:
     out: StopBotRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> StopBotRecommendationResponse:
         import capo_lex_models_v2.types.bot_recommendation_status
 
         out["bot_recommendation_status"] = (
-            capo_lex_models_v2.types.bot_recommendation_status.deserialize_json(
+            capo_lex_models_v2.types.bot_recommendation_status._deserialize_json(
                 data["botRecommendationStatus"]
             )
         )

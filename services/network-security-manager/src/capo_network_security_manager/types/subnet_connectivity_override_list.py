@@ -11,20 +11,20 @@ SubnetConnectivityOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetConnectivityOverrideList) -> list:
+def _serialize_json(value: SubnetConnectivityOverrideList) -> list:
     import capo_network_security_manager.types.subnet_connectivity_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_security_manager.types.subnet_connectivity_override.serialize_json(
+            capo_network_security_manager.types.subnet_connectivity_override._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> SubnetConnectivityOverrideList:
+def _deserialize_json(data: list) -> SubnetConnectivityOverrideList:
     import capo_network_security_manager.types.subnet_connectivity_override
 
     out: SubnetConnectivityOverrideList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> SubnetConnectivityOverrideList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.subnet_connectivity_override.deserialize_json(
+            capo_network_security_manager.types.subnet_connectivity_override._deserialize_json(
                 item
             )
         )

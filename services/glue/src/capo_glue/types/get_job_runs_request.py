@@ -22,7 +22,7 @@ class GetJobRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobRunsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetJobRunsRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     if "next_token" in value:

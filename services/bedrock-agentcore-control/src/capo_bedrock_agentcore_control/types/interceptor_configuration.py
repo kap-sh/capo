@@ -27,7 +27,7 @@ InterceptorConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterceptorConfiguration) -> dict:
+def _serialize_json(value: InterceptorConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InterceptorConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: InterceptorConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.lambda_interceptor_configuration
 
         return {
-            "lambda": capo_bedrock_agentcore_control.types.lambda_interceptor_configuration.serialize_json(
+            "lambda": capo_bedrock_agentcore_control.types.lambda_interceptor_configuration._serialize_json(
                 value["lambda"]
             )
         }
@@ -44,12 +44,12 @@ def serialize_json(value: InterceptorConfiguration) -> dict:
         raise SerializationError("InterceptorConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> InterceptorConfiguration:
+def _deserialize_json(data: dict) -> InterceptorConfiguration:
     if data.get("lambda") is not None:
         import capo_bedrock_agentcore_control.types.lambda_interceptor_configuration
 
         return {
-            "lambda": capo_bedrock_agentcore_control.types.lambda_interceptor_configuration.deserialize_json(
+            "lambda": capo_bedrock_agentcore_control.types.lambda_interceptor_configuration._deserialize_json(
                 data["lambda"]
             )
         }

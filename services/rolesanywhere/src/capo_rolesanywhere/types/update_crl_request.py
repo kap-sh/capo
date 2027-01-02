@@ -22,14 +22,14 @@ class UpdateCrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCrlRequest) -> dict:
+def _serialize_json(value: UpdateCrlRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "crl_data" in value:
         import capo_rolesanywhere.types._prelude.blob
 
-        out["crlData"] = capo_rolesanywhere.types._prelude.blob.serialize_json(
+        out["crlData"] = capo_rolesanywhere.types._prelude.blob._serialize_json(
             value["crl_data"]
         )
     if "alias_name" in value:

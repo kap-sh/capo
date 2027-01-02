@@ -11,9 +11,9 @@ RelatedRequirementsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedRequirementsList) -> list:
+def _serialize_json(value: RelatedRequirementsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RelatedRequirementsList:
+def _deserialize_json(data: list) -> RelatedRequirementsList:
     return [item for item in data if item is not None]

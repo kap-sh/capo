@@ -16,13 +16,13 @@ class DocumentMetadataResponseInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentMetadataResponseInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentMetadataResponseInfo:
     out: DocumentMetadataResponseInfo = {}  # type: ignore[typeddict-item]
     if data.get("ReviewerResponse") is not None:
         import capo_ssm.types.document_reviewer_response_list
 
         out["reviewer_response"] = (
-            capo_ssm.types.document_reviewer_response_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_reviewer_response_list._deserialize_aws_json_1_1(
                 data["ReviewerResponse"]
             )
         )

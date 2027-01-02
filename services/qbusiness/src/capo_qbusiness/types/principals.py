@@ -9,10 +9,10 @@ Principals: TypeAlias = list["capo_qbusiness.types.principal.Principal"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Principals) -> list:
+def _serialize_json(value: Principals) -> list:
     import capo_qbusiness.types.principal
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.principal.serialize_json(item))
+        out.append(capo_qbusiness.types.principal._serialize_json(item))
     return out

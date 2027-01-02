@@ -31,21 +31,21 @@ class ManifestProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManifestProperties) -> dict:
+def _serialize_json(value: ManifestProperties) -> dict:
     out: dict = {}
     if "file_system_location_name" in value:
         out["fileSystemLocationName"] = value["file_system_location_name"]
     out["rootPath"] = value["root_path"]
     import capo_deadline.types.path_format
 
-    out["rootPathFormat"] = capo_deadline.types.path_format.serialize_json(
+    out["rootPathFormat"] = capo_deadline.types.path_format._serialize_json(
         value["root_path_format"]
     )
     if "output_relative_directories" in value:
         import capo_deadline.types.output_relative_directories_list
 
         out["outputRelativeDirectories"] = (
-            capo_deadline.types.output_relative_directories_list.serialize_json(
+            capo_deadline.types.output_relative_directories_list._serialize_json(
                 value["output_relative_directories"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: ManifestProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManifestProperties:
+def _deserialize_json(data: dict) -> ManifestProperties:
     out: ManifestProperties = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemLocationName") is not None:
         out["file_system_location_name"] = data["fileSystemLocationName"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ManifestProperties:
     if data.get("rootPathFormat") is not None:
         import capo_deadline.types.path_format
 
-        out["root_path_format"] = capo_deadline.types.path_format.deserialize_json(
+        out["root_path_format"] = capo_deadline.types.path_format._deserialize_json(
             data["rootPathFormat"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ManifestProperties:
         import capo_deadline.types.output_relative_directories_list
 
         out["output_relative_directories"] = (
-            capo_deadline.types.output_relative_directories_list.deserialize_json(
+            capo_deadline.types.output_relative_directories_list._deserialize_json(
                 data["outputRelativeDirectories"]
             )
         )

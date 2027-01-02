@@ -15,7 +15,7 @@ class SloBurnRateCondition(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloBurnRateCondition) -> dict:
+def _serialize_cbor(value: SloBurnRateCondition) -> dict:
     out: dict = {}
     out["windowMinutes"] = value["window_minutes"]
     if "short_window_minutes" in value:
@@ -27,7 +27,7 @@ def serialize_cbor(value: SloBurnRateCondition) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SloBurnRateCondition:
+def _deserialize_cbor(data: dict) -> SloBurnRateCondition:
     out: SloBurnRateCondition = {}  # type: ignore[typeddict-item]
     if data.get("windowMinutes") is not None:
         out["window_minutes"] = data["windowMinutes"]

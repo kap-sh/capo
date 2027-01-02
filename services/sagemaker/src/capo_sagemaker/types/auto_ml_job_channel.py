@@ -29,13 +29,13 @@ class AutoMLJobChannel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobChannel) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLJobChannel) -> dict:
     out: dict = {}
     if "channel_type" in value:
         import capo_sagemaker.types.auto_ml_channel_type
 
         out["ChannelType"] = (
-            capo_sagemaker.types.auto_ml_channel_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_channel_type._serialize_aws_json_1_1(
                 value["channel_type"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: AutoMLJobChannel) -> dict:
         import capo_sagemaker.types.compression_type
 
         out["CompressionType"] = (
-            capo_sagemaker.types.compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.compression_type._serialize_aws_json_1_1(
                 value["compression_type"]
             )
         )
@@ -53,20 +53,20 @@ def serialize_aws_json_1_1(value: AutoMLJobChannel) -> dict:
         import capo_sagemaker.types.auto_ml_data_source
 
         out["DataSource"] = (
-            capo_sagemaker.types.auto_ml_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_data_source._serialize_aws_json_1_1(
                 value["data_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLJobChannel:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLJobChannel:
     out: AutoMLJobChannel = {}  # type: ignore[typeddict-item]
     if data.get("ChannelType") is not None:
         import capo_sagemaker.types.auto_ml_channel_type
 
         out["channel_type"] = (
-            capo_sagemaker.types.auto_ml_channel_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_channel_type._deserialize_aws_json_1_1(
                 data["ChannelType"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobChannel:
         import capo_sagemaker.types.compression_type
 
         out["compression_type"] = (
-            capo_sagemaker.types.compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobChannel:
         import capo_sagemaker.types.auto_ml_data_source
 
         out["data_source"] = (
-            capo_sagemaker.types.auto_ml_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_data_source._deserialize_aws_json_1_1(
                 data["DataSource"]
             )
         )

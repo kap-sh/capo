@@ -38,7 +38,7 @@ class Reservation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Reservation:
+def _deserialize_aws_json_1_1(data: dict) -> Reservation:
     out: Reservation = {}  # type: ignore[typeddict-item]
     if data.get("reservationId") is not None:
         out["reservation_id"] = data["reservationId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Reservation:
         import capo_redshift_serverless.types.reservation_offering
 
         out["offering"] = (
-            capo_redshift_serverless.types.reservation_offering.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.reservation_offering._deserialize_aws_json_1_1(
                 data["offering"]
             )
         )

@@ -16,26 +16,26 @@ class StopDataMigrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopDataMigrationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopDataMigrationResponse:
     out: StopDataMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataMigration") is not None:
         import capo_database_migration_service.types.data_migration
 
         out["data_migration"] = (
-            capo_database_migration_service.types.data_migration.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_migration._deserialize_aws_json_1_1(
                 data["DataMigration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StopDataMigrationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StopDataMigrationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_migration" in value:
         import capo_database_migration_service.types.data_migration
 
         out["data_migration"] = (
-            capo_database_migration_service.types.data_migration.redact_sensitive(
+            capo_database_migration_service.types.data_migration._redact_sensitive(
                 value["data_migration"]
             )
         )

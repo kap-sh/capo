@@ -11,7 +11,7 @@ CampaignAssetActivationOutcomes: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CampaignAssetActivationOutcomes:
+def _deserialize_cbor(data: list) -> CampaignAssetActivationOutcomes:
     import capo_partnercentral_marketing.types.campaign_asset_activation_outcome
 
     out: CampaignAssetActivationOutcomes = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> CampaignAssetActivationOutcomes:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.campaign_asset_activation_outcome.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_activation_outcome._deserialize_cbor(
                 item
             )
         )

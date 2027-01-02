@@ -19,13 +19,13 @@ class Trail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Trail) -> dict:
+def _serialize_json(value: Trail) -> dict:
     out: dict = {}
     out["cloudTrailArn"] = value["cloud_trail_arn"]
     if "regions" in value:
         import capo_accessanalyzer.types.region_list
 
-        out["regions"] = capo_accessanalyzer.types.region_list.serialize_json(
+        out["regions"] = capo_accessanalyzer.types.region_list._serialize_json(
             value["regions"]
         )
     if "all_regions" in value:

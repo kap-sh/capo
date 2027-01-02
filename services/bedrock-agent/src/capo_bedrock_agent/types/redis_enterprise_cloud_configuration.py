@@ -25,7 +25,7 @@ class RedisEnterpriseCloudConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedisEnterpriseCloudConfiguration) -> dict:
+def _serialize_json(value: RedisEnterpriseCloudConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     out["vectorIndexName"] = value["vector_index_name"]
@@ -33,14 +33,14 @@ def serialize_json(value: RedisEnterpriseCloudConfiguration) -> dict:
     import capo_bedrock_agent.types.redis_enterprise_cloud_field_mapping
 
     out["fieldMapping"] = (
-        capo_bedrock_agent.types.redis_enterprise_cloud_field_mapping.serialize_json(
+        capo_bedrock_agent.types.redis_enterprise_cloud_field_mapping._serialize_json(
             value["field_mapping"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RedisEnterpriseCloudConfiguration:
+def _deserialize_json(data: dict) -> RedisEnterpriseCloudConfiguration:
     out: RedisEnterpriseCloudConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> RedisEnterpriseCloudConfiguration:
         import capo_bedrock_agent.types.redis_enterprise_cloud_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.redis_enterprise_cloud_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.redis_enterprise_cloud_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )

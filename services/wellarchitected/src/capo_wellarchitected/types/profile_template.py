@@ -25,7 +25,7 @@ class ProfileTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileTemplate:
+def _deserialize_json(data: dict) -> ProfileTemplate:
     out: ProfileTemplate = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ProfileTemplate:
         import capo_wellarchitected.types.template_questions
 
         out["template_questions"] = (
-            capo_wellarchitected.types.template_questions.deserialize_json(
+            capo_wellarchitected.types.template_questions._deserialize_json(
                 data["TemplateQuestions"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ProfileTemplate:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ProfileTemplate:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

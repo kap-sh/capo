@@ -29,18 +29,18 @@ class Range(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Range) -> dict:
+def _serialize_json(value: Range) -> dict:
     out: dict = {}
     out["Value"] = value.get("value", 0)
     import capo_customer_profiles.types.unit
 
-    out["Unit"] = capo_customer_profiles.types.unit.serialize_json(
+    out["Unit"] = capo_customer_profiles.types.unit._serialize_json(
         value.get("unit", "DAYS")
     )
     if "value_range" in value:
         import capo_customer_profiles.types.value_range
 
-        out["ValueRange"] = capo_customer_profiles.types.value_range.serialize_json(
+        out["ValueRange"] = capo_customer_profiles.types.value_range._serialize_json(
             value["value_range"]
         )
     if "timestamp_source" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: Range) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Range:
+def _deserialize_json(data: dict) -> Range:
     out: Range = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> Range:
     if data.get("Unit") is not None:
         import capo_customer_profiles.types.unit
 
-        out["unit"] = capo_customer_profiles.types.unit.deserialize_json(data["Unit"])
+        out["unit"] = capo_customer_profiles.types.unit._deserialize_json(data["Unit"])
     else:
         out["unit"] = "DAYS"
     if data.get("ValueRange") is not None:
         import capo_customer_profiles.types.value_range
 
-        out["value_range"] = capo_customer_profiles.types.value_range.deserialize_json(
+        out["value_range"] = capo_customer_profiles.types.value_range._deserialize_json(
             data["ValueRange"]
         )
     if data.get("TimestampSource") is not None:

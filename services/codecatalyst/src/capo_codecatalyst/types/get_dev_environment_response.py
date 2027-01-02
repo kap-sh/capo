@@ -53,7 +53,7 @@ class GetDevEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDevEnvironmentResponse:
+def _deserialize_json(data: dict) -> GetDevEnvironmentResponse:
     out: GetDevEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:
         out["space_name"] = data["spaceName"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetDevEnvironmentResponse:
         import capo_codecatalyst.types.dev_environment_repository_summaries
 
         out["repositories"] = (
-            capo_codecatalyst.types.dev_environment_repository_summaries.deserialize_json(
+            capo_codecatalyst.types.dev_environment_repository_summaries._deserialize_json(
                 data["repositories"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetDevEnvironmentResponse:
     if data.get("ides") is not None:
         import capo_codecatalyst.types.ides
 
-        out["ides"] = capo_codecatalyst.types.ides.deserialize_json(data["ides"])
+        out["ides"] = capo_codecatalyst.types.ides._deserialize_json(data["ides"])
     if data.get("instanceType") is not None:
         out["instance_type"] = data["instanceType"]
     else:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GetDevEnvironmentResponse:
         import capo_codecatalyst.types.persistent_storage
 
         out["persistent_storage"] = (
-            capo_codecatalyst.types.persistent_storage.deserialize_json(
+            capo_codecatalyst.types.persistent_storage._deserialize_json(
                 data["persistentStorage"]
             )
         )

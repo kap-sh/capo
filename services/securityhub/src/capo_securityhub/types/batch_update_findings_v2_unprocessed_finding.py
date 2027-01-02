@@ -26,13 +26,13 @@ class BatchUpdateFindingsV2UnprocessedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateFindingsV2UnprocessedFinding:
+def _deserialize_json(data: dict) -> BatchUpdateFindingsV2UnprocessedFinding:
     out: BatchUpdateFindingsV2UnprocessedFinding = {}  # type: ignore[typeddict-item]
     if data.get("FindingIdentifier") is not None:
         import capo_securityhub.types.ocsf_finding_identifier
 
         out["finding_identifier"] = (
-            capo_securityhub.types.ocsf_finding_identifier.deserialize_json(
+            capo_securityhub.types.ocsf_finding_identifier._deserialize_json(
                 data["FindingIdentifier"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> BatchUpdateFindingsV2UnprocessedFinding:
         import capo_securityhub.types.batch_update_findings_v2_unprocessed_finding_error_code
 
         out["error_code"] = (
-            capo_securityhub.types.batch_update_findings_v2_unprocessed_finding_error_code.deserialize_json(
+            capo_securityhub.types.batch_update_findings_v2_unprocessed_finding_error_code._deserialize_json(
                 data["ErrorCode"]
             )
         )

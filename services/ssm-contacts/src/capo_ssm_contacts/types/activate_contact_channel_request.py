@@ -17,7 +17,7 @@ class ActivateContactChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActivateContactChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: ActivateContactChannelRequest) -> dict:
     out: dict = {}
     out["ContactChannelId"] = value["contact_channel_id"]
     out["ActivationCode"] = value["activation_code"]

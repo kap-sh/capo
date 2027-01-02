@@ -9,5 +9,5 @@ TagKeyList: TypeAlias = list["capo_partnercentral_marketing.types.tag_key.TagKey
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagKeyList) -> list:
+def _serialize_cbor(value: TagKeyList) -> list:
     return list(value)

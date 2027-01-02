@@ -20,7 +20,7 @@ class IncrementalTrainingDataChannelOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IncrementalTrainingDataChannelOutput:
+def _deserialize_json(data: dict) -> IncrementalTrainingDataChannelOutput:
     out: IncrementalTrainingDataChannelOutput = {}  # type: ignore[typeddict-item]
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]

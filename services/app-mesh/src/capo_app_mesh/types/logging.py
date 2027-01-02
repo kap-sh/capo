@@ -14,23 +14,23 @@ class Logging(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Logging) -> dict:
+def _serialize_json(value: Logging) -> dict:
     out: dict = {}
     if "access_log" in value:
         import capo_app_mesh.types.access_log
 
-        out["accessLog"] = capo_app_mesh.types.access_log.serialize_json(
+        out["accessLog"] = capo_app_mesh.types.access_log._serialize_json(
             value["access_log"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Logging:
+def _deserialize_json(data: dict) -> Logging:
     out: Logging = {}  # type: ignore[typeddict-item]
     if data.get("accessLog") is not None:
         import capo_app_mesh.types.access_log
 
-        out["access_log"] = capo_app_mesh.types.access_log.deserialize_json(
+        out["access_log"] = capo_app_mesh.types.access_log._deserialize_json(
             data["accessLog"]
         )
     return out

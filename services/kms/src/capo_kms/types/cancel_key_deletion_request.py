@@ -14,7 +14,7 @@ class CancelKeyDeletionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelKeyDeletionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelKeyDeletionRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     return out

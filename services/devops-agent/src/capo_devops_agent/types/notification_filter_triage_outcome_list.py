@@ -11,20 +11,20 @@ NotificationFilterTriageOutcomeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationFilterTriageOutcomeList) -> list:
+def _serialize_json(value: NotificationFilterTriageOutcomeList) -> list:
     import capo_devops_agent.types.notification_filter_triage_outcome
 
     out: list = []
     for item in value:
         out.append(
-            capo_devops_agent.types.notification_filter_triage_outcome.serialize_json(
+            capo_devops_agent.types.notification_filter_triage_outcome._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> NotificationFilterTriageOutcomeList:
+def _deserialize_json(data: list) -> NotificationFilterTriageOutcomeList:
     import capo_devops_agent.types.notification_filter_triage_outcome
 
     out: NotificationFilterTriageOutcomeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> NotificationFilterTriageOutcomeList:
         if item is None:
             continue
         out.append(
-            capo_devops_agent.types.notification_filter_triage_outcome.deserialize_json(
+            capo_devops_agent.types.notification_filter_triage_outcome._deserialize_json(
                 item
             )
         )

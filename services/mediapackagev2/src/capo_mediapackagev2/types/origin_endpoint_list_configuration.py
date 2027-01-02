@@ -67,7 +67,7 @@ class OriginEndpointListConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
+def _deserialize_json(data: dict) -> OriginEndpointListConfiguration:
     out: OriginEndpointListConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types.container_type
 
         out["container_type"] = (
-            capo_mediapackagev2.types.container_type.deserialize_json(
+            capo_mediapackagev2.types.container_type._deserialize_json(
                 data["ContainerType"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["modified_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["ModifiedAt"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types.list_hls_manifests
 
         out["hls_manifests"] = (
-            capo_mediapackagev2.types.list_hls_manifests.deserialize_json(
+            capo_mediapackagev2.types.list_hls_manifests._deserialize_json(
                 data["HlsManifests"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types.list_low_latency_hls_manifests
 
         out["low_latency_hls_manifests"] = (
-            capo_mediapackagev2.types.list_low_latency_hls_manifests.deserialize_json(
+            capo_mediapackagev2.types.list_low_latency_hls_manifests._deserialize_json(
                 data["LowLatencyHlsManifests"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types.list_dash_manifests
 
         out["dash_manifests"] = (
-            capo_mediapackagev2.types.list_dash_manifests.deserialize_json(
+            capo_mediapackagev2.types.list_dash_manifests._deserialize_json(
                 data["DashManifests"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types.list_mss_manifests
 
         out["mss_manifests"] = (
-            capo_mediapackagev2.types.list_mss_manifests.deserialize_json(
+            capo_mediapackagev2.types.list_mss_manifests._deserialize_json(
                 data["MssManifests"]
             )
         )
@@ -153,21 +153,23 @@ def deserialize_json(data: dict) -> OriginEndpointListConfiguration:
         import capo_mediapackagev2.types.force_endpoint_error_configuration
 
         out["force_endpoint_error_configuration"] = (
-            capo_mediapackagev2.types.force_endpoint_error_configuration.deserialize_json(
+            capo_mediapackagev2.types.force_endpoint_error_configuration._deserialize_json(
                 data["ForceEndpointErrorConfiguration"]
             )
         )
     if data.get("UriSeparator") is not None:
         import capo_mediapackagev2.types.uri_separator
 
-        out["uri_separator"] = capo_mediapackagev2.types.uri_separator.deserialize_json(
-            data["UriSeparator"]
+        out["uri_separator"] = (
+            capo_mediapackagev2.types.uri_separator._deserialize_json(
+                data["UriSeparator"]
+            )
         )
     if data.get("StreamNameOutputMode") is not None:
         import capo_mediapackagev2.types.stream_name_output_mode
 
         out["stream_name_output_mode"] = (
-            capo_mediapackagev2.types.stream_name_output_mode.deserialize_json(
+            capo_mediapackagev2.types.stream_name_output_mode._deserialize_json(
                 data["StreamNameOutputMode"]
             )
         )

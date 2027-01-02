@@ -34,13 +34,13 @@ class StrategyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StrategyConfiguration:
+def _deserialize_json(data: dict) -> StrategyConfiguration:
     out: StrategyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore_control.types.override_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.override_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.override_type._deserialize_json(
                 data["type"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> StrategyConfiguration:
         import capo_bedrock_agentcore_control.types.extraction_configuration
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.extraction_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.extraction_configuration._deserialize_json(
                 data["extraction"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StrategyConfiguration:
         import capo_bedrock_agentcore_control.types.consolidation_configuration
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.consolidation_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.consolidation_configuration._deserialize_json(
                 data["consolidation"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> StrategyConfiguration:
         import capo_bedrock_agentcore_control.types.reflection_configuration
 
         out["reflection"] = (
-            capo_bedrock_agentcore_control.types.reflection_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.reflection_configuration._deserialize_json(
                 data["reflection"]
             )
         )
@@ -72,20 +72,20 @@ def deserialize_json(data: dict) -> StrategyConfiguration:
         import capo_bedrock_agentcore_control.types.self_managed_configuration
 
         out["self_managed_configuration"] = (
-            capo_bedrock_agentcore_control.types.self_managed_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.self_managed_configuration._deserialize_json(
                 data["selfManagedConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StrategyConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: StrategyConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.extraction_configuration
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.extraction_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.extraction_configuration._redact_sensitive(
                 value["extraction"]
             )
         )
@@ -93,7 +93,7 @@ def redact_sensitive(value: StrategyConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.consolidation_configuration
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.consolidation_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.consolidation_configuration._redact_sensitive(
                 value["consolidation"]
             )
         )
@@ -101,7 +101,7 @@ def redact_sensitive(value: StrategyConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.reflection_configuration
 
         out["reflection"] = (
-            capo_bedrock_agentcore_control.types.reflection_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.reflection_configuration._redact_sensitive(
                 value["reflection"]
             )
         )

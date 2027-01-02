@@ -14,12 +14,12 @@ class DeleteClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteClusterResponse:
     out: DeleteClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:
         import capo_ecs.types.cluster
 
-        out["cluster"] = capo_ecs.types.cluster.deserialize_aws_json_1_1(
+        out["cluster"] = capo_ecs.types.cluster._deserialize_aws_json_1_1(
             data["cluster"]
         )
     return out

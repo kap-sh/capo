@@ -24,14 +24,14 @@ class ListAttachedGroupPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListAttachedGroupPoliciesResponse:
+def _deserialize_query(el: Element) -> ListAttachedGroupPoliciesResponse:
     out: ListAttachedGroupPoliciesResponse = {}  # type: ignore[typeddict-item]
     child_attached_policies = el.find("AttachedPolicies")
     if child_attached_policies is not None:
         import capo_iam.types.attached_policies_list_type
 
         out["attached_policies"] = (
-            capo_iam.types.attached_policies_list_type.deserialize_query(
+            capo_iam.types.attached_policies_list_type._deserialize_query(
                 child_attached_policies
             )
         )

@@ -13,19 +13,19 @@ DBCapacityReservationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBCapacityReservationList:
+def _deserialize_query(el: Element) -> DBCapacityReservationList:
     import capo_rds.types.db_capacity_reservation
 
     out: DBCapacityReservationList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.db_capacity_reservation.deserialize_query(child))
+        out.append(capo_rds.types.db_capacity_reservation._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBCapacityReservationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBCapacityReservationList:
     import capo_rds.types.db_capacity_reservation
 
     out: DBCapacityReservationList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_capacity_reservation.deserialize_query(child))
+        out.append(capo_rds.types.db_capacity_reservation._deserialize_query(child))
     return out

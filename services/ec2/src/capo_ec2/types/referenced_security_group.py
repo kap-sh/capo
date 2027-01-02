@@ -24,7 +24,7 @@ class ReferencedSecurityGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReferencedSecurityGroup:
+def _deserialize_ec2_query(el: Element) -> ReferencedSecurityGroup:
     out: ReferencedSecurityGroup = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:

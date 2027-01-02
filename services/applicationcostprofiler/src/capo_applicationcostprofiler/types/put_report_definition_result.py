@@ -14,7 +14,7 @@ class PutReportDefinitionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutReportDefinitionResult:
+def _deserialize_json(data: dict) -> PutReportDefinitionResult:
     out: PutReportDefinitionResult = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]

@@ -11,12 +11,12 @@ GlossaryTermItemList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GlossaryTermItemList:
+def _deserialize_aws_json_1_1(data: list) -> GlossaryTermItemList:
     import capo_glue.types.glossary_term_item
 
     out: GlossaryTermItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.glossary_term_item.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.glossary_term_item._deserialize_aws_json_1_1(item))
     return out

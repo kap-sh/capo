@@ -24,12 +24,12 @@ class CodeLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeLocation) -> dict:
+def _serialize_json(value: CodeLocation) -> dict:
     out: dict = {}
     import capo_application_signals.types.programming_language
 
     out["Language"] = (
-        capo_application_signals.types.programming_language.serialize_json(
+        capo_application_signals.types.programming_language._serialize_json(
             value["language"]
         )
     )
@@ -45,13 +45,13 @@ def serialize_json(value: CodeLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeLocation:
+def _deserialize_json(data: dict) -> CodeLocation:
     out: CodeLocation = {}  # type: ignore[typeddict-item]
     if data.get("Language") is not None:
         import capo_application_signals.types.programming_language
 
         out["language"] = (
-            capo_application_signals.types.programming_language.deserialize_json(
+            capo_application_signals.types.programming_language._deserialize_json(
                 data["Language"]
             )
         )

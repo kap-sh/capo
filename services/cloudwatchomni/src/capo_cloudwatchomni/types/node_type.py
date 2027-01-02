@@ -11,9 +11,9 @@ NodeType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NodeType) -> str:
+def _serialize_cbor(value: NodeType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> NodeType:
+def _deserialize_cbor(data: str) -> NodeType:
     return cast(NodeType, data)

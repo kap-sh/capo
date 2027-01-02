@@ -17,7 +17,7 @@ class GetProtocolsListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProtocolsListRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetProtocolsListRequest) -> dict:
     out: dict = {}
     out["ListId"] = value["list_id"]
     if "default_list" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: GetProtocolsListRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProtocolsListRequest) -> dict:
+def _serialize_cbor(value: GetProtocolsListRequest) -> dict:
     out: dict = {}
     out["ListId"] = value["list_id"]
     if "default_list" in value:

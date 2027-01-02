@@ -10,9 +10,9 @@ OpportunityOrigin: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunityOrigin) -> str:
+def _serialize_aws_json_1_0(value: OpportunityOrigin) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> OpportunityOrigin:
+def _deserialize_aws_json_1_0(data: str) -> OpportunityOrigin:
     return cast(OpportunityOrigin, data)

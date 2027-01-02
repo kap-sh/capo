@@ -19,7 +19,7 @@ class ServiceAccountCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceAccountCredentials) -> dict:
+def _serialize_aws_json_1_1(value: ServiceAccountCredentials) -> dict:
     out: dict = {}
     if "account_name" in value:
         out["AccountName"] = value["account_name"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ServiceAccountCredentials) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceAccountCredentials:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceAccountCredentials:
     out: ServiceAccountCredentials = {}  # type: ignore[typeddict-item]
     if data.get("AccountName") is not None:
         out["account_name"] = data["AccountName"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceAccountCredentials:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceAccountCredentials) -> dict:
+def _serialize_cbor(value: ServiceAccountCredentials) -> dict:
     out: dict = {}
     if "account_name" in value:
         out["AccountName"] = value["account_name"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: ServiceAccountCredentials) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ServiceAccountCredentials:
+def _deserialize_cbor(data: dict) -> ServiceAccountCredentials:
     out: ServiceAccountCredentials = {}  # type: ignore[typeddict-item]
     if data.get("AccountName") is not None:
         out["account_name"] = data["AccountName"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> ServiceAccountCredentials:
     return out
 
 
-def redact_sensitive(value: ServiceAccountCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceAccountCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_name" in value:
         out["account_name"] = "*** Sensitive Data Redacted ***"

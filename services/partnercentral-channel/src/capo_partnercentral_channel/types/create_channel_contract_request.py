@@ -30,12 +30,12 @@ class CreateChannelContractRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateChannelContractRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateChannelContractRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_channel.types.channel_contract_type
 
     out["contractType"] = (
-        capo_partnercentral_channel.types.channel_contract_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.channel_contract_type._serialize_aws_json_1_0(
             value["contract_type"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: CreateChannelContractRequest) -> dict:
     import capo_partnercentral_channel.types.channel_contract_payload
 
     out["payload"] = (
-        capo_partnercentral_channel.types.channel_contract_payload.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.channel_contract_payload._serialize_aws_json_1_0(
             value["payload"]
         )
     )
@@ -52,19 +52,21 @@ def serialize_aws_json_1_0(value: CreateChannelContractRequest) -> dict:
     if "tags" in value:
         import capo_partnercentral_channel.types.tag_list
 
-        out["tags"] = capo_partnercentral_channel.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["tags"] = (
+            capo_partnercentral_channel.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CreateChannelContractRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChannelContractRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_partnercentral_channel.types.channel_contract_payload
 
         out["payload"] = (
-            capo_partnercentral_channel.types.channel_contract_payload.redact_sensitive(
+            capo_partnercentral_channel.types.channel_contract_payload._redact_sensitive(
                 value["payload"]
             )
         )

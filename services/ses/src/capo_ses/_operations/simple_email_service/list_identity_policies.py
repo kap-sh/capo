@@ -41,7 +41,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListIdentityPoliciesResult")
     out: capo_ses.types.list_identity_policies_response.ListIdentityPoliciesResponse = (
-        capo_ses.types.list_identity_policies_response.deserialize_query(
+        capo_ses.types.list_identity_policies_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListIdentityPoliciesResult")
     out: capo_ses.types.list_identity_policies_response.ListIdentityPoliciesResponse = (
-        capo_ses.types.list_identity_policies_response.deserialize_query(
+        capo_ses.types.list_identity_policies_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListIdentityPolicies"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.list_identity_policies_request.serialize_query(input_, pairs, "")
+    capo_ses.types.list_identity_policies_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

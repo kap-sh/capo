@@ -14,23 +14,23 @@ class OutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputSettings) -> dict:
+def _serialize_json(value: OutputSettings) -> dict:
     out: dict = {}
     if "hls_settings" in value:
         import capo_mediaconvert.types.hls_settings
 
-        out["hlsSettings"] = capo_mediaconvert.types.hls_settings.serialize_json(
+        out["hlsSettings"] = capo_mediaconvert.types.hls_settings._serialize_json(
             value["hls_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputSettings:
+def _deserialize_json(data: dict) -> OutputSettings:
     out: OutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("hlsSettings") is not None:
         import capo_mediaconvert.types.hls_settings
 
-        out["hls_settings"] = capo_mediaconvert.types.hls_settings.deserialize_json(
+        out["hls_settings"] = capo_mediaconvert.types.hls_settings._deserialize_json(
             data["hlsSettings"]
         )
     return out

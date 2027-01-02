@@ -41,7 +41,7 @@ class BatchGetAssetPropertyAggregatesEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyAggregatesEntry) -> dict:
+def _serialize_json(value: BatchGetAssetPropertyAggregatesEntry) -> dict:
     out: dict = {}
     out["entryId"] = value["entry_id"]
     if "asset_id" in value:
@@ -52,28 +52,28 @@ def serialize_json(value: BatchGetAssetPropertyAggregatesEntry) -> dict:
         out["propertyAlias"] = value["property_alias"]
     import capo_iotsitewise.types.aggregate_types
 
-    out["aggregateTypes"] = capo_iotsitewise.types.aggregate_types.serialize_json(
+    out["aggregateTypes"] = capo_iotsitewise.types.aggregate_types._serialize_json(
         value["aggregate_types"]
     )
     out["resolution"] = value["resolution"]
     import capo_iotsitewise.types.timestamp
 
-    out["startDate"] = capo_iotsitewise.types.timestamp.serialize_json(
+    out["startDate"] = capo_iotsitewise.types.timestamp._serialize_json(
         value["start_date"]
     )
     import capo_iotsitewise.types.timestamp
 
-    out["endDate"] = capo_iotsitewise.types.timestamp.serialize_json(value["end_date"])
+    out["endDate"] = capo_iotsitewise.types.timestamp._serialize_json(value["end_date"])
     if "qualities" in value:
         import capo_iotsitewise.types.qualities
 
-        out["qualities"] = capo_iotsitewise.types.qualities.serialize_json(
+        out["qualities"] = capo_iotsitewise.types.qualities._serialize_json(
             value["qualities"]
         )
     if "time_ordering" in value:
         import capo_iotsitewise.types.time_ordering
 
-        out["timeOrdering"] = capo_iotsitewise.types.time_ordering.serialize_json(
+        out["timeOrdering"] = capo_iotsitewise.types.time_ordering._serialize_json(
             value["time_ordering"]
         )
     return out

@@ -23,7 +23,7 @@ class ModifyDBSnapshotAttributeMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBSnapshotAttributeMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,12 +36,12 @@ def serialize_query(
     if "values_to_add" in value:
         import capo_rds.types.attribute_value_list
 
-        capo_rds.types.attribute_value_list.serialize_query(
+        capo_rds.types.attribute_value_list._serialize_query(
             value["values_to_add"], pairs, f"{key_prefix}ValuesToAdd"
         )
     if "values_to_remove" in value:
         import capo_rds.types.attribute_value_list
 
-        capo_rds.types.attribute_value_list.serialize_query(
+        capo_rds.types.attribute_value_list._serialize_query(
             value["values_to_remove"], pairs, f"{key_prefix}ValuesToRemove"
         )

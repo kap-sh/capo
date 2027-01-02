@@ -11,7 +11,7 @@ PillarReviewSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PillarReviewSummaries:
+def _deserialize_json(data: list) -> PillarReviewSummaries:
     import capo_wellarchitected.types.pillar_review_summary
 
     out: PillarReviewSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PillarReviewSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.pillar_review_summary.deserialize_json(item)
+            capo_wellarchitected.types.pillar_review_summary._deserialize_json(item)
         )
     return out

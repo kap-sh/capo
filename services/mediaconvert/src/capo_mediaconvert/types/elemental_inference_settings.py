@@ -16,26 +16,26 @@ class ElementalInferenceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElementalInferenceSettings) -> dict:
+def _serialize_json(value: ElementalInferenceSettings) -> dict:
     out: dict = {}
     if "feed_configuration_source" in value:
         import capo_mediaconvert.types.elemental_inference_feed_configuration_source
 
         out["feedConfigurationSource"] = (
-            capo_mediaconvert.types.elemental_inference_feed_configuration_source.serialize_json(
+            capo_mediaconvert.types.elemental_inference_feed_configuration_source._serialize_json(
                 value["feed_configuration_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ElementalInferenceSettings:
+def _deserialize_json(data: dict) -> ElementalInferenceSettings:
     out: ElementalInferenceSettings = {}  # type: ignore[typeddict-item]
     if data.get("feedConfigurationSource") is not None:
         import capo_mediaconvert.types.elemental_inference_feed_configuration_source
 
         out["feed_configuration_source"] = (
-            capo_mediaconvert.types.elemental_inference_feed_configuration_source.deserialize_json(
+            capo_mediaconvert.types.elemental_inference_feed_configuration_source._deserialize_json(
                 data["feedConfigurationSource"]
             )
         )

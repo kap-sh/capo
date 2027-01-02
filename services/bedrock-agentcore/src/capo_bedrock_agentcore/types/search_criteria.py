@@ -26,7 +26,7 @@ class SearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchCriteria) -> dict:
+def _serialize_json(value: SearchCriteria) -> dict:
     out: dict = {}
     out["searchQuery"] = value["search_query"]
     if "memory_strategy_id" in value:
@@ -36,14 +36,14 @@ def serialize_json(value: SearchCriteria) -> dict:
         import capo_bedrock_agentcore.types.memory_metadata_filter_list
 
         out["metadataFilters"] = (
-            capo_bedrock_agentcore.types.memory_metadata_filter_list.serialize_json(
+            capo_bedrock_agentcore.types.memory_metadata_filter_list._serialize_json(
                 value["metadata_filters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchCriteria) -> dict[str, Any]:
+def _redact_sensitive(value: SearchCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_query" in value:
         out["search_query"] = "*** Sensitive Data Redacted ***"

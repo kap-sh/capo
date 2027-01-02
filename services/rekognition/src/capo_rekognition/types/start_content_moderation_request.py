@@ -30,11 +30,11 @@ class StartContentModerationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartContentModerationRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartContentModerationRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.video
 
-    out["Video"] = capo_rekognition.types.video.serialize_aws_json_1_1(value["video"])
+    out["Video"] = capo_rekognition.types.video._serialize_aws_json_1_1(value["video"])
     if "min_confidence" in value:
         out["MinConfidence"] = (
             "NaN"
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: StartContentModerationRequest) -> dict:
         import capo_rekognition.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_rekognition.types.notification_channel.serialize_aws_json_1_1(
+            capo_rekognition.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )

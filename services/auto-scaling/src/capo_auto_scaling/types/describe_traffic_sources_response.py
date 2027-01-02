@@ -21,14 +21,14 @@ class DescribeTrafficSourcesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTrafficSourcesResponse:
+def _deserialize_query(el: Element) -> DescribeTrafficSourcesResponse:
     out: DescribeTrafficSourcesResponse = {}  # type: ignore[typeddict-item]
     child_traffic_sources = el.find("TrafficSources")
     if child_traffic_sources is not None:
         import capo_auto_scaling.types.traffic_source_states
 
         out["traffic_sources"] = (
-            capo_auto_scaling.types.traffic_source_states.deserialize_query(
+            capo_auto_scaling.types.traffic_source_states._deserialize_query(
                 child_traffic_sources
             )
         )

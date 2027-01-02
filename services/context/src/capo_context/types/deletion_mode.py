@@ -10,5 +10,5 @@ DeletionMode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeletionMode) -> str:
+def _serialize_cbor(value: DeletionMode) -> str:
     return value

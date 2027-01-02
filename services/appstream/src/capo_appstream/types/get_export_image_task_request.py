@@ -14,7 +14,7 @@ class GetExportImageTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExportImageTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetExportImageTaskRequest) -> dict:
     out: dict = {}
     if "task_id" in value:
         out["TaskId"] = value["task_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: GetExportImageTaskRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetExportImageTaskRequest) -> dict:
+def _serialize_cbor(value: GetExportImageTaskRequest) -> dict:
     out: dict = {}
     if "task_id" in value:
         out["TaskId"] = value["task_id"]

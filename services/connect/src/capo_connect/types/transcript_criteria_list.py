@@ -11,18 +11,18 @@ TranscriptCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptCriteriaList) -> list:
+def _serialize_json(value: TranscriptCriteriaList) -> list:
     import capo_connect.types.transcript_criteria
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.transcript_criteria.serialize_json(item))
+        out.append(capo_connect.types.transcript_criteria._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: TranscriptCriteriaList) -> list[Any]:
+def _redact_sensitive(value: TranscriptCriteriaList) -> list[Any]:
     import capo_connect.types.transcript_criteria
 
     return [
-        capo_connect.types.transcript_criteria.redact_sensitive(item) for item in value
+        capo_connect.types.transcript_criteria._redact_sensitive(item) for item in value
     ]

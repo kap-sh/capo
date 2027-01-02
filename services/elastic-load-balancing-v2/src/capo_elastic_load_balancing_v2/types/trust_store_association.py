@@ -18,7 +18,7 @@ class TrustStoreAssociation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrustStoreAssociation:
+def _deserialize_query(el: Element) -> TrustStoreAssociation:
     out: TrustStoreAssociation = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
     if child_resource_arn is not None:

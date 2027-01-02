@@ -11,9 +11,9 @@ AgentSpaceIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpaceIdList) -> list:
+def _serialize_json(value: AgentSpaceIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AgentSpaceIdList:
+def _deserialize_json(data: list) -> AgentSpaceIdList:
     return [item for item in data if item is not None]

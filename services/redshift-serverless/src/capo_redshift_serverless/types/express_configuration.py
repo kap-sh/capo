@@ -35,7 +35,7 @@ class ExpressConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpressConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressConfiguration:
     out: ExpressConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workgroupArn") is not None:
         out["workgroup_arn"] = data["workgroupArn"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressConfiguration:
         import capo_redshift_serverless.types.config_parameter_list
 
         out["config_parameters"] = (
-            capo_redshift_serverless.types.config_parameter_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.config_parameter_list._deserialize_aws_json_1_1(
                 data["configParameters"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressConfiguration:
         import capo_redshift_serverless.types.endpoint
 
         out["endpoint"] = (
-            capo_redshift_serverless.types.endpoint.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.endpoint._deserialize_aws_json_1_1(
                 data["endpoint"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressConfiguration:
         import capo_redshift_serverless.types.logging_configuration_status
 
         out["logging_configuration"] = (
-            capo_redshift_serverless.types.logging_configuration_status.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.logging_configuration_status._deserialize_aws_json_1_1(
                 data["loggingConfiguration"]
             )
         )

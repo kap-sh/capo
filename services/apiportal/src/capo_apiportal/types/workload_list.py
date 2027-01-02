@@ -9,12 +9,12 @@ WorkloadList: TypeAlias = list["capo_apiportal.types.workload.Workload"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkloadList:
+def _deserialize_json(data: list) -> WorkloadList:
     import capo_apiportal.types.workload
 
     out: WorkloadList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.workload.deserialize_json(item))
+        out.append(capo_apiportal.types.workload._deserialize_json(item))
     return out

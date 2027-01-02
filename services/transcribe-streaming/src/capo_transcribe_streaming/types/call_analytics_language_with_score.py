@@ -19,13 +19,13 @@ class CallAnalyticsLanguageWithScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CallAnalyticsLanguageWithScore:
+def _deserialize_json(data: dict) -> CallAnalyticsLanguageWithScore:
     out: CallAnalyticsLanguageWithScore = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe_streaming.types.call_analytics_language_code
 
         out["language_code"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )

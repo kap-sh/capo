@@ -11,18 +11,18 @@ AnalyticsFilterSearchCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsFilterSearchCriteriaList) -> list:
+def _serialize_json(value: AnalyticsFilterSearchCriteriaList) -> list:
     import capo_connect.types.analytics_filter_search_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.analytics_filter_search_criteria.serialize_json(item)
+            capo_connect.types.analytics_filter_search_criteria._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AnalyticsFilterSearchCriteriaList:
+def _deserialize_json(data: list) -> AnalyticsFilterSearchCriteriaList:
     import capo_connect.types.analytics_filter_search_criteria
 
     out: AnalyticsFilterSearchCriteriaList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AnalyticsFilterSearchCriteriaList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.analytics_filter_search_criteria.deserialize_json(item)
+            capo_connect.types.analytics_filter_search_criteria._deserialize_json(item)
         )
     return out

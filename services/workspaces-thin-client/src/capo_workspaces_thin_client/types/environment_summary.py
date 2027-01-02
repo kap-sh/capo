@@ -68,7 +68,7 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentSummary:
+def _deserialize_json(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_workspaces_thin_client.types.desktop_type
 
         out["desktop_type"] = (
-            capo_workspaces_thin_client.types.desktop_type.deserialize_json(
+            capo_workspaces_thin_client.types.desktop_type._deserialize_json(
                 data["desktopType"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_workspaces_thin_client.types.software_set_update_schedule
 
         out["software_set_update_schedule"] = (
-            capo_workspaces_thin_client.types.software_set_update_schedule.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_update_schedule._deserialize_json(
                 data["softwareSetUpdateSchedule"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_workspaces_thin_client.types.maintenance_window
 
         out["maintenance_window"] = (
-            capo_workspaces_thin_client.types.maintenance_window.deserialize_json(
+            capo_workspaces_thin_client.types.maintenance_window._deserialize_json(
                 data["maintenanceWindow"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_workspaces_thin_client.types.software_set_update_mode
 
         out["software_set_update_mode"] = (
-            capo_workspaces_thin_client.types.software_set_update_mode.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_update_mode._deserialize_json(
                 data["softwareSetUpdateMode"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_workspaces_thin_client.types.timestamp
 
         out["created_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_workspaces_thin_client.types.timestamp
 
         out["updated_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
     return out
 
 
-def redact_sensitive(value: EnvironmentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

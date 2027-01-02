@@ -54,12 +54,12 @@ class UpdateFunctionCodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
+def _serialize_json(value: UpdateFunctionCodeRequest) -> dict:
     out: dict = {}
     if "zip_file" in value:
         import capo_lambda.types.blob
 
-        out["ZipFile"] = capo_lambda.types.blob.serialize_json(value["zip_file"])
+        out["ZipFile"] = capo_lambda.types.blob._serialize_json(value["zip_file"])
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
     if "s3_key" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
         import capo_lambda.types.s3_object_storage_mode
 
         out["S3ObjectStorageMode"] = (
-            capo_lambda.types.s3_object_storage_mode.serialize_json(
+            capo_lambda.types.s3_object_storage_mode._serialize_json(
                 value["s3_object_storage_mode"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
     if "architectures" in value:
         import capo_lambda.types.architectures_list
 
-        out["Architectures"] = capo_lambda.types.architectures_list.serialize_json(
+        out["Architectures"] = capo_lambda.types.architectures_list._serialize_json(
             value["architectures"]
         )
     if "publish" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
         import capo_lambda.types.function_version_latest_published
 
         out["PublishTo"] = (
-            capo_lambda.types.function_version_latest_published.serialize_json(
+            capo_lambda.types.function_version_latest_published._serialize_json(
                 value["publish_to"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateFunctionCodeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFunctionCodeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_file" in value:
         out["zip_file"] = "*** Sensitive Data Redacted ***"

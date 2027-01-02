@@ -34,12 +34,12 @@ class EmvCommonAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmvCommonAttributes) -> dict:
+def _serialize_json(value: EmvCommonAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
@@ -49,28 +49,28 @@ def serialize_json(value: EmvCommonAttributes) -> dict:
     import capo_payment_cryptography_data.types.emv_encryption_mode
 
     out["Mode"] = (
-        capo_payment_cryptography_data.types.emv_encryption_mode.serialize_json(
+        capo_payment_cryptography_data.types.emv_encryption_mode._serialize_json(
             value["mode"]
         )
     )
     import capo_payment_cryptography_data.types.pin_block_padding_type
 
     out["PinBlockPaddingType"] = (
-        capo_payment_cryptography_data.types.pin_block_padding_type.serialize_json(
+        capo_payment_cryptography_data.types.pin_block_padding_type._serialize_json(
             value["pin_block_padding_type"]
         )
     )
     import capo_payment_cryptography_data.types.pin_block_length_position
 
     out["PinBlockLengthPosition"] = (
-        capo_payment_cryptography_data.types.pin_block_length_position.serialize_json(
+        capo_payment_cryptography_data.types.pin_block_length_position._serialize_json(
             value["pin_block_length_position"]
         )
     )
     return out
 
 
-def redact_sensitive(value: EmvCommonAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: EmvCommonAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"

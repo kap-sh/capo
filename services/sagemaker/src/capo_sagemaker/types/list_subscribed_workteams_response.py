@@ -19,13 +19,13 @@ class ListSubscribedWorkteamsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSubscribedWorkteamsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSubscribedWorkteamsResponse:
     out: ListSubscribedWorkteamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscribedWorkteams") is not None:
         import capo_sagemaker.types.subscribed_workteams
 
         out["subscribed_workteams"] = (
-            capo_sagemaker.types.subscribed_workteams.deserialize_aws_json_1_1(
+            capo_sagemaker.types.subscribed_workteams._deserialize_aws_json_1_1(
                 data["SubscribedWorkteams"]
             )
         )

@@ -9,21 +9,21 @@ FieldOptionsList: TypeAlias = list["capo_connectcases.types.field_option.FieldOp
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldOptionsList) -> list:
+def _serialize_json(value: FieldOptionsList) -> list:
     import capo_connectcases.types.field_option
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.field_option.serialize_json(item))
+        out.append(capo_connectcases.types.field_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FieldOptionsList:
+def _deserialize_json(data: list) -> FieldOptionsList:
     import capo_connectcases.types.field_option
 
     out: FieldOptionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.field_option.deserialize_json(item))
+        out.append(capo_connectcases.types.field_option._deserialize_json(item))
     return out

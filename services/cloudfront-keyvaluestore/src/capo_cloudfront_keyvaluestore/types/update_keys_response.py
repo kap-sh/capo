@@ -18,7 +18,7 @@ class UpdateKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateKeysResponse:
+def _deserialize_json(data: dict) -> UpdateKeysResponse:
     out: UpdateKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("ItemCount") is not None:
         out["item_count"] = data["ItemCount"]

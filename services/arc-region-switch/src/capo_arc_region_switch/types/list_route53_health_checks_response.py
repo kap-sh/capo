@@ -19,13 +19,13 @@ class ListRoute53HealthChecksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRoute53HealthChecksResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRoute53HealthChecksResponse:
     out: ListRoute53HealthChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("healthChecks") is not None:
         import capo_arc_region_switch.types.route53_health_check_list
 
         out["health_checks"] = (
-            capo_arc_region_switch.types.route53_health_check_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.route53_health_check_list._deserialize_aws_json_1_0(
                 data["healthChecks"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListRoute53HealthChecksResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRoute53HealthChecksResponse:
+def _deserialize_cbor(data: dict) -> ListRoute53HealthChecksResponse:
     out: ListRoute53HealthChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("healthChecks") is not None:
         import capo_arc_region_switch.types.route53_health_check_list
 
         out["health_checks"] = (
-            capo_arc_region_switch.types.route53_health_check_list.deserialize_cbor(
+            capo_arc_region_switch.types.route53_health_check_list._deserialize_cbor(
                 data["healthChecks"]
             )
         )

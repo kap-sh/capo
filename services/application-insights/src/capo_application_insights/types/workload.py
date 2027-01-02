@@ -35,7 +35,7 @@ class Workload(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Workload:
+def _deserialize_aws_json_1_1(data: dict) -> Workload:
     out: Workload = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workload:
     if data.get("Tier") is not None:
         import capo_application_insights.types.tier
 
-        out["tier"] = capo_application_insights.types.tier.deserialize_aws_json_1_1(
+        out["tier"] = capo_application_insights.types.tier._deserialize_aws_json_1_1(
             data["Tier"]
         )
     if data.get("WorkloadRemarks") is not None:
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workload:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Workload:
+def _deserialize_cbor(data: dict) -> Workload:
     out: Workload = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> Workload:
     if data.get("Tier") is not None:
         import capo_application_insights.types.tier
 
-        out["tier"] = capo_application_insights.types.tier.deserialize_cbor(
+        out["tier"] = capo_application_insights.types.tier._deserialize_cbor(
             data["Tier"]
         )
     if data.get("WorkloadRemarks") is not None:

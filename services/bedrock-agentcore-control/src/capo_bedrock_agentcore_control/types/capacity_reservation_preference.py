@@ -10,9 +10,9 @@ CapacityReservationPreference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityReservationPreference) -> str:
+def _serialize_json(value: CapacityReservationPreference) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CapacityReservationPreference:
+def _deserialize_json(data: str) -> CapacityReservationPreference:
     return cast(CapacityReservationPreference, data)

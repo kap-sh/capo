@@ -11,5 +11,5 @@ AttachedClusterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachedClusterList:
+def _deserialize_json(data: list) -> AttachedClusterList:
     return [item for item in data if item is not None]

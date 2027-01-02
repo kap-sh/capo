@@ -60,7 +60,7 @@ class GetConfiguredAudienceModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
+def _deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
     out: GetConfiguredAudienceModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
         import capo_cleanroomsml.types.configured_audience_model_output_config
 
         out["output_config"] = (
-            capo_cleanroomsml.types.configured_audience_model_output_config.deserialize_json(
+            capo_cleanroomsml.types.configured_audience_model_output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
         import capo_cleanroomsml.types.configured_audience_model_status
 
         out["status"] = (
-            capo_cleanroomsml.types.configured_audience_model_status.deserialize_json(
+            capo_cleanroomsml.types.configured_audience_model_status._deserialize_json(
                 data["status"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
         import capo_cleanroomsml.types.metrics_list
 
         out["shared_audience_metrics"] = (
-            capo_cleanroomsml.types.metrics_list.deserialize_json(
+            capo_cleanroomsml.types.metrics_list._deserialize_json(
                 data["sharedAudienceMetrics"]
             )
         )
@@ -143,19 +143,19 @@ def deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
         import capo_cleanroomsml.types.audience_size_config
 
         out["audience_size_config"] = (
-            capo_cleanroomsml.types.audience_size_config.deserialize_json(
+            capo_cleanroomsml.types.audience_size_config._deserialize_json(
                 data["audienceSizeConfig"]
             )
         )
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("childResourceTagOnCreatePolicy") is not None:
         import capo_cleanroomsml.types.tag_on_create_policy
 
         out["child_resource_tag_on_create_policy"] = (
-            capo_cleanroomsml.types.tag_on_create_policy.deserialize_json(
+            capo_cleanroomsml.types.tag_on_create_policy._deserialize_json(
                 data["childResourceTagOnCreatePolicy"]
             )
         )

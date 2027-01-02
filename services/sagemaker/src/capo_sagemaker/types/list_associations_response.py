@@ -19,13 +19,13 @@ class ListAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssociationsResponse:
     out: ListAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociationSummaries") is not None:
         import capo_sagemaker.types.association_summaries
 
         out["association_summaries"] = (
-            capo_sagemaker.types.association_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.association_summaries._deserialize_aws_json_1_1(
                 data["AssociationSummaries"]
             )
         )

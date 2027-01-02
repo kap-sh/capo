@@ -16,12 +16,12 @@ class StartAppAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAppAssessmentResponse:
+def _deserialize_json(data: dict) -> StartAppAssessmentResponse:
     out: StartAppAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessment") is not None:
         import capo_resiliencehub.types.app_assessment
 
-        out["assessment"] = capo_resiliencehub.types.app_assessment.deserialize_json(
+        out["assessment"] = capo_resiliencehub.types.app_assessment._deserialize_json(
             data["assessment"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> StartAppAssessmentResponse:
     return out
 
 
-def redact_sensitive(value: StartAppAssessmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartAppAssessmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessment" in value:
         import capo_resiliencehub.types.app_assessment
 
-        out["assessment"] = capo_resiliencehub.types.app_assessment.redact_sensitive(
+        out["assessment"] = capo_resiliencehub.types.app_assessment._redact_sensitive(
             value["assessment"]
         )
     return out

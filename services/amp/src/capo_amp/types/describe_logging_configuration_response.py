@@ -18,13 +18,13 @@ class DescribeLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeLoggingConfigurationResponse:
     out: DescribeLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("loggingConfiguration") is not None:
         import capo_amp.types.logging_configuration_metadata
 
         out["logging_configuration"] = (
-            capo_amp.types.logging_configuration_metadata.deserialize_json(
+            capo_amp.types.logging_configuration_metadata._deserialize_json(
                 data["loggingConfiguration"]
             )
         )

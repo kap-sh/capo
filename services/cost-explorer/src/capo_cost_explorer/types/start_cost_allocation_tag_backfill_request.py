@@ -14,7 +14,7 @@ class StartCostAllocationTagBackfillRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCostAllocationTagBackfillRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartCostAllocationTagBackfillRequest) -> dict:
     out: dict = {}
     out["BackfillFrom"] = value["backfill_from"]
     return out

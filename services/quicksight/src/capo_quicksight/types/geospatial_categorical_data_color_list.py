@@ -11,18 +11,20 @@ GeospatialCategoricalDataColorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialCategoricalDataColorList) -> list:
+def _serialize_json(value: GeospatialCategoricalDataColorList) -> list:
     import capo_quicksight.types.geospatial_categorical_data_color
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.geospatial_categorical_data_color.serialize_json(item)
+            capo_quicksight.types.geospatial_categorical_data_color._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> GeospatialCategoricalDataColorList:
+def _deserialize_json(data: list) -> GeospatialCategoricalDataColorList:
     import capo_quicksight.types.geospatial_categorical_data_color
 
     out: GeospatialCategoricalDataColorList = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> GeospatialCategoricalDataColorList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.geospatial_categorical_data_color.deserialize_json(
+            capo_quicksight.types.geospatial_categorical_data_color._deserialize_json(
                 item
             )
         )

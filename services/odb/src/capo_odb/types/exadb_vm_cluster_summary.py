@@ -131,7 +131,7 @@ class ExadbVmClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
     out: ExadbVmClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("exadbVmClusterId") is not None:
         out["exadb_vm_cluster_id"] = data["exadbVmClusterId"]
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
         import capo_odb.types.data_collection_options
 
         out["data_collection_options"] = (
-            capo_odb.types.data_collection_options.deserialize_aws_json_1_0(
+            capo_odb.types.data_collection_options._deserialize_aws_json_1_0(
                 data["dataCollectionOptions"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
         import capo_odb.types.grid_image_type
 
         out["grid_image_type"] = (
-            capo_odb.types.grid_image_type.deserialize_aws_json_1_0(
+            capo_odb.types.grid_image_type._deserialize_aws_json_1_0(
                 data["gridImageType"]
             )
         )
@@ -182,14 +182,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
     if data.get("iamRoles") is not None:
         import capo_odb.types.iam_role_list
 
-        out["iam_roles"] = capo_odb.types.iam_role_list.deserialize_aws_json_1_0(
+        out["iam_roles"] = capo_odb.types.iam_role_list._deserialize_aws_json_1_0(
             data["iamRoles"]
         )
     if data.get("iormConfigCache") is not None:
         import capo_odb.types.exadata_iorm_config
 
         out["iorm_config_cache"] = (
-            capo_odb.types.exadata_iorm_config.deserialize_aws_json_1_0(
+            capo_odb.types.exadata_iorm_config._deserialize_aws_json_1_0(
                 data["iormConfigCache"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
     if data.get("licenseModel") is not None:
         import capo_odb.types.license_model
 
-        out["license_model"] = capo_odb.types.license_model.deserialize_aws_json_1_0(
+        out["license_model"] = capo_odb.types.license_model._deserialize_aws_json_1_0(
             data["licenseModel"]
         )
     if data.get("listenerPort") is not None:
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
     if data.get("scanIpIds") is not None:
         import capo_odb.types.string_list
 
-        out["scan_ip_ids"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["scan_ip_ids"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["scanIpIds"]
         )
     if data.get("scanListenerPortTcp") is not None:
@@ -239,7 +239,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
         import capo_odb.types.shape_attribute
 
         out["shape_attribute"] = (
-            capo_odb.types.shape_attribute.deserialize_aws_json_1_0(
+            capo_odb.types.shape_attribute._deserialize_aws_json_1_0(
                 data["shapeAttribute"]
             )
         )
@@ -247,20 +247,20 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
         import capo_odb.types.exadb_vm_cluster_storage_details
 
         out["snapshot_file_system_storage"] = (
-            capo_odb.types.exadb_vm_cluster_storage_details.deserialize_aws_json_1_0(
+            capo_odb.types.exadb_vm_cluster_storage_details._deserialize_aws_json_1_0(
                 data["snapshotFileSystemStorage"]
             )
         )
     if data.get("sshPublicKeys") is not None:
         import capo_odb.types.string_list
 
-        out["ssh_public_keys"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["ssh_public_keys"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["sshPublicKeys"]
         )
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -275,21 +275,21 @@ def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterSummary:
         import capo_odb.types.exadb_vm_cluster_storage_details
 
         out["total_file_system_storage"] = (
-            capo_odb.types.exadb_vm_cluster_storage_details.deserialize_aws_json_1_0(
+            capo_odb.types.exadb_vm_cluster_storage_details._deserialize_aws_json_1_0(
                 data["totalFileSystemStorage"]
             )
         )
     if data.get("vipIds") is not None:
         import capo_odb.types.string_list
 
-        out["vip_ids"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["vip_ids"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["vipIds"]
         )
     if data.get("vmFileSystemStorage") is not None:
         import capo_odb.types.exadb_vm_cluster_storage_details
 
         out["vm_file_system_storage"] = (
-            capo_odb.types.exadb_vm_cluster_storage_details.deserialize_aws_json_1_0(
+            capo_odb.types.exadb_vm_cluster_storage_details._deserialize_aws_json_1_0(
                 data["vmFileSystemStorage"]
             )
         )

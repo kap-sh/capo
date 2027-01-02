@@ -19,25 +19,25 @@ class CopySourceImageSetInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopySourceImageSetInformation) -> dict:
+def _serialize_json(value: CopySourceImageSetInformation) -> dict:
     out: dict = {}
     out["latestVersionId"] = value["latest_version_id"]
     if "dicom_copies" in value:
         import capo_medical_imaging.types.metadata_copies
 
-        out["DICOMCopies"] = capo_medical_imaging.types.metadata_copies.serialize_json(
+        out["DICOMCopies"] = capo_medical_imaging.types.metadata_copies._serialize_json(
             value["dicom_copies"]
         )
     return out
 
 
-def redact_sensitive(value: CopySourceImageSetInformation) -> dict[str, Any]:
+def _redact_sensitive(value: CopySourceImageSetInformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicom_copies" in value:
         import capo_medical_imaging.types.metadata_copies
 
         out["dicom_copies"] = (
-            capo_medical_imaging.types.metadata_copies.redact_sensitive(
+            capo_medical_imaging.types.metadata_copies._redact_sensitive(
                 value["dicom_copies"]
             )
         )

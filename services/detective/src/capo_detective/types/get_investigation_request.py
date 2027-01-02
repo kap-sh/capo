@@ -17,7 +17,7 @@ class GetInvestigationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvestigationRequest) -> dict:
+def _serialize_json(value: GetInvestigationRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     out["InvestigationId"] = value["investigation_id"]

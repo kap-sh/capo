@@ -19,18 +19,18 @@ class SendDurableExecutionCallbackSuccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDurableExecutionCallbackSuccessRequest) -> dict:
+def _serialize_json(value: SendDurableExecutionCallbackSuccessRequest) -> dict:
     out: dict = {}
     if "result" in value:
         import capo_lambda.types.binary_operation_payload
 
-        out["Result"] = capo_lambda.types.binary_operation_payload.serialize_json(
+        out["Result"] = capo_lambda.types.binary_operation_payload._serialize_json(
             value["result"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SendDurableExecutionCallbackSuccessRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

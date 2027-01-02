@@ -21,13 +21,15 @@ class UnusedPermissionsRecommendedStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedPermissionsRecommendedStep:
+def _deserialize_json(data: dict) -> UnusedPermissionsRecommendedStep:
     out: UnusedPermissionsRecommendedStep = {}  # type: ignore[typeddict-item]
     if data.get("policyUpdatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["policy_updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
-            data["policyUpdatedAt"]
+        out["policy_updated_at"] = (
+            capo_accessanalyzer.types.timestamp._deserialize_json(
+                data["policyUpdatedAt"]
+            )
         )
     if data.get("recommendedAction") is not None:
         out["recommended_action"] = data["recommendedAction"]

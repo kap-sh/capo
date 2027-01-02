@@ -9,14 +9,14 @@ class ThrottleConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThrottleConfig) -> dict:
+def _serialize_json(value: ThrottleConfig) -> dict:
     out: dict = {}
     if "rate_limit" in value:
         out["rateLimit"] = value["rate_limit"]
     return out
 
 
-def deserialize_json(data: dict) -> ThrottleConfig:
+def _deserialize_json(data: dict) -> ThrottleConfig:
     out: ThrottleConfig = {}  # type: ignore[typeddict-item]
     if data.get("rateLimit") is not None:
         out["rate_limit"] = data["rateLimit"]

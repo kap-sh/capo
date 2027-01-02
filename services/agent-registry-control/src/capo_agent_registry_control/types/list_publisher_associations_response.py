@@ -17,13 +17,13 @@ class ListPublisherAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPublisherAssociationsResponse:
+def _deserialize_json(data: dict) -> ListPublisherAssociationsResponse:
     out: ListPublisherAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_agent_registry_control.types.publisher_association_list
 
         out["items"] = (
-            capo_agent_registry_control.types.publisher_association_list.deserialize_json(
+            capo_agent_registry_control.types.publisher_association_list._deserialize_json(
                 data["items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPublisherAssociationsResponse:
     return out
 
 
-def redact_sensitive(value: ListPublisherAssociationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPublisherAssociationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_agent_registry_control.types.publisher_association_list
 
         out["items"] = (
-            capo_agent_registry_control.types.publisher_association_list.redact_sensitive(
+            capo_agent_registry_control.types.publisher_association_list._redact_sensitive(
                 value["items"]
             )
         )

@@ -18,13 +18,13 @@ class ListShareInvitationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListShareInvitationsOutput:
+def _deserialize_json(data: dict) -> ListShareInvitationsOutput:
     out: ListShareInvitationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShareInvitationSummaries") is not None:
         import capo_wellarchitected.types.share_invitation_summaries
 
         out["share_invitation_summaries"] = (
-            capo_wellarchitected.types.share_invitation_summaries.deserialize_json(
+            capo_wellarchitected.types.share_invitation_summaries._deserialize_json(
                 data["ShareInvitationSummaries"]
             )
         )

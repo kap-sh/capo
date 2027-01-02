@@ -11,5 +11,5 @@ HarnessAwsSkillPaths: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAwsSkillPaths) -> list:
+def _serialize_json(value: HarnessAwsSkillPaths) -> list:
     return list(value)

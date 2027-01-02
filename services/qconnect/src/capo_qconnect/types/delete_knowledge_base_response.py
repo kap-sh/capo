@@ -8,6 +8,6 @@ class DeleteKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteKnowledgeBaseResponse:
+def _deserialize_json(data: dict) -> DeleteKnowledgeBaseResponse:
     out: DeleteKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     return out

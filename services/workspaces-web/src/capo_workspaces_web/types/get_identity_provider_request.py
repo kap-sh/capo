@@ -14,6 +14,6 @@ class GetIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdentityProviderRequest) -> dict:
+def _serialize_json(value: GetIdentityProviderRequest) -> dict:
     out: dict = {}
     return out

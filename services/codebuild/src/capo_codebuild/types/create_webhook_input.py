@@ -36,7 +36,7 @@ class CreateWebhookInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "branch_filter" in value:
@@ -44,14 +44,16 @@ def serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
     if "filter_groups" in value:
         import capo_codebuild.types.filter_groups
 
-        out["filterGroups"] = capo_codebuild.types.filter_groups.serialize_aws_json_1_1(
-            value["filter_groups"]
+        out["filterGroups"] = (
+            capo_codebuild.types.filter_groups._serialize_aws_json_1_1(
+                value["filter_groups"]
+            )
         )
     if "build_type" in value:
         import capo_codebuild.types.webhook_build_type
 
         out["buildType"] = (
-            capo_codebuild.types.webhook_build_type.serialize_aws_json_1_1(
+            capo_codebuild.types.webhook_build_type._serialize_aws_json_1_1(
                 value["build_type"]
             )
         )
@@ -61,7 +63,7 @@ def serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
         import capo_codebuild.types.scope_configuration
 
         out["scopeConfiguration"] = (
-            capo_codebuild.types.scope_configuration.serialize_aws_json_1_1(
+            capo_codebuild.types.scope_configuration._serialize_aws_json_1_1(
                 value["scope_configuration"]
             )
         )
@@ -69,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
         import capo_codebuild.types.pull_request_build_policy
 
         out["pullRequestBuildPolicy"] = (
-            capo_codebuild.types.pull_request_build_policy.serialize_aws_json_1_1(
+            capo_codebuild.types.pull_request_build_policy._serialize_aws_json_1_1(
                 value["pull_request_build_policy"]
             )
         )
@@ -77,7 +79,7 @@ def serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWebhookInput) -> dict:
+def _serialize_cbor(value: CreateWebhookInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "branch_filter" in value:
@@ -85,13 +87,13 @@ def serialize_cbor(value: CreateWebhookInput) -> dict:
     if "filter_groups" in value:
         import capo_codebuild.types.filter_groups
 
-        out["filterGroups"] = capo_codebuild.types.filter_groups.serialize_cbor(
+        out["filterGroups"] = capo_codebuild.types.filter_groups._serialize_cbor(
             value["filter_groups"]
         )
     if "build_type" in value:
         import capo_codebuild.types.webhook_build_type
 
-        out["buildType"] = capo_codebuild.types.webhook_build_type.serialize_cbor(
+        out["buildType"] = capo_codebuild.types.webhook_build_type._serialize_cbor(
             value["build_type"]
         )
     if "manual_creation" in value:
@@ -100,7 +102,7 @@ def serialize_cbor(value: CreateWebhookInput) -> dict:
         import capo_codebuild.types.scope_configuration
 
         out["scopeConfiguration"] = (
-            capo_codebuild.types.scope_configuration.serialize_cbor(
+            capo_codebuild.types.scope_configuration._serialize_cbor(
                 value["scope_configuration"]
             )
         )
@@ -108,7 +110,7 @@ def serialize_cbor(value: CreateWebhookInput) -> dict:
         import capo_codebuild.types.pull_request_build_policy
 
         out["pullRequestBuildPolicy"] = (
-            capo_codebuild.types.pull_request_build_policy.serialize_cbor(
+            capo_codebuild.types.pull_request_build_policy._serialize_cbor(
                 value["pull_request_build_policy"]
             )
         )

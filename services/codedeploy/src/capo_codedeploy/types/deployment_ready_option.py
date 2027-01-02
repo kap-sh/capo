@@ -19,13 +19,13 @@ class DeploymentReadyOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentReadyOption) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentReadyOption) -> dict:
     out: dict = {}
     if "action_on_timeout" in value:
         import capo_codedeploy.types.deployment_ready_action
 
         out["actionOnTimeout"] = (
-            capo_codedeploy.types.deployment_ready_action.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_ready_action._serialize_aws_json_1_1(
                 value["action_on_timeout"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: DeploymentReadyOption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentReadyOption:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentReadyOption:
     out: DeploymentReadyOption = {}  # type: ignore[typeddict-item]
     if data.get("actionOnTimeout") is not None:
         import capo_codedeploy.types.deployment_ready_action
 
         out["action_on_timeout"] = (
-            capo_codedeploy.types.deployment_ready_action.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_ready_action._deserialize_aws_json_1_1(
                 data["actionOnTimeout"]
             )
         )
@@ -51,13 +51,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentReadyOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentReadyOption) -> dict:
+def _serialize_cbor(value: DeploymentReadyOption) -> dict:
     out: dict = {}
     if "action_on_timeout" in value:
         import capo_codedeploy.types.deployment_ready_action
 
         out["actionOnTimeout"] = (
-            capo_codedeploy.types.deployment_ready_action.serialize_cbor(
+            capo_codedeploy.types.deployment_ready_action._serialize_cbor(
                 value["action_on_timeout"]
             )
         )
@@ -65,13 +65,13 @@ def serialize_cbor(value: DeploymentReadyOption) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> DeploymentReadyOption:
+def _deserialize_cbor(data: dict) -> DeploymentReadyOption:
     out: DeploymentReadyOption = {}  # type: ignore[typeddict-item]
     if data.get("actionOnTimeout") is not None:
         import capo_codedeploy.types.deployment_ready_action
 
         out["action_on_timeout"] = (
-            capo_codedeploy.types.deployment_ready_action.deserialize_cbor(
+            capo_codedeploy.types.deployment_ready_action._deserialize_cbor(
                 data["actionOnTimeout"]
             )
         )

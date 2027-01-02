@@ -9,18 +9,18 @@ ChatMessageList: TypeAlias = list["capo_assurance.types.chat_message.ChatMessage
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ChatMessageList:
+def _deserialize_cbor(data: list) -> ChatMessageList:
     import capo_assurance.types.chat_message
 
     out: ChatMessageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.chat_message.deserialize_cbor(item))
+        out.append(capo_assurance.types.chat_message._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ChatMessageList) -> list[Any]:
+def _redact_sensitive(value: ChatMessageList) -> list[Any]:
     import capo_assurance.types.chat_message
 
-    return [capo_assurance.types.chat_message.redact_sensitive(item) for item in value]
+    return [capo_assurance.types.chat_message._redact_sensitive(item) for item in value]

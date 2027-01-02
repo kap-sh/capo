@@ -27,7 +27,7 @@ class FirewallSubnetIsOutOfScopeViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallSubnetIsOutOfScopeViolation:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallSubnetIsOutOfScopeViolation:
     out: FirewallSubnetIsOutOfScopeViolation = {}  # type: ignore[typeddict-item]
     if data.get("FirewallSubnetId") is not None:
         out["firewall_subnet_id"] = data["FirewallSubnetId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallSubnetIsOutOfScopeViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallSubnetIsOutOfScopeViolation:
+def _deserialize_cbor(data: dict) -> FirewallSubnetIsOutOfScopeViolation:
     out: FirewallSubnetIsOutOfScopeViolation = {}  # type: ignore[typeddict-item]
     if data.get("FirewallSubnetId") is not None:
         out["firewall_subnet_id"] = data["FirewallSubnetId"]

@@ -31,36 +31,36 @@ class RevokePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokePermissionsRequest) -> dict:
+def _serialize_json(value: RevokePermissionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.data_lake_principal
 
-    out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
+    out["Principal"] = capo_lakeformation.types.data_lake_principal._serialize_json(
         value["principal"]
     )
     import capo_lakeformation.types.resource
 
-    out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+    out["Resource"] = capo_lakeformation.types.resource._serialize_json(
         value["resource"]
     )
     import capo_lakeformation.types.permission_list
 
-    out["Permissions"] = capo_lakeformation.types.permission_list.serialize_json(
+    out["Permissions"] = capo_lakeformation.types.permission_list._serialize_json(
         value["permissions"]
     )
     if "condition" in value:
         import capo_lakeformation.types.condition
 
-        out["Condition"] = capo_lakeformation.types.condition.serialize_json(
+        out["Condition"] = capo_lakeformation.types.condition._serialize_json(
             value["condition"]
         )
     if "permissions_with_grant_option" in value:
         import capo_lakeformation.types.permission_list
 
         out["PermissionsWithGrantOption"] = (
-            capo_lakeformation.types.permission_list.serialize_json(
+            capo_lakeformation.types.permission_list._serialize_json(
                 value["permissions_with_grant_option"]
             )
         )

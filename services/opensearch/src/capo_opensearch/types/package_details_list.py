@@ -11,12 +11,12 @@ PackageDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageDetailsList:
+def _deserialize_json(data: list) -> PackageDetailsList:
     import capo_opensearch.types.package_details
 
     out: PackageDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.package_details.deserialize_json(item))
+        out.append(capo_opensearch.types.package_details._deserialize_json(item))
     return out

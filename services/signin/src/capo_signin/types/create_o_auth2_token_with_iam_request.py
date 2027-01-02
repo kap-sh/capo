@@ -19,7 +19,7 @@ class CreateOAuth2TokenWithIAMRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenWithIAMRequest) -> dict:
+def _serialize_json(value: CreateOAuth2TokenWithIAMRequest) -> dict:
     out: dict = {}
     out["grant_type"] = value["grant_type"]
     out["resource"] = value["resource"]

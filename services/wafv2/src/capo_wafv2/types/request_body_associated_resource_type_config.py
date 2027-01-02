@@ -16,25 +16,25 @@ class RequestBodyAssociatedResourceTypeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestBodyAssociatedResourceTypeConfig) -> dict:
+def _serialize_aws_json_1_1(value: RequestBodyAssociatedResourceTypeConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.size_inspection_limit
 
     out["DefaultSizeInspectionLimit"] = (
-        capo_wafv2.types.size_inspection_limit.serialize_aws_json_1_1(
+        capo_wafv2.types.size_inspection_limit._serialize_aws_json_1_1(
             value["default_size_inspection_limit"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RequestBodyAssociatedResourceTypeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RequestBodyAssociatedResourceTypeConfig:
     out: RequestBodyAssociatedResourceTypeConfig = {}  # type: ignore[typeddict-item]
     if data.get("DefaultSizeInspectionLimit") is not None:
         import capo_wafv2.types.size_inspection_limit
 
         out["default_size_inspection_limit"] = (
-            capo_wafv2.types.size_inspection_limit.deserialize_aws_json_1_1(
+            capo_wafv2.types.size_inspection_limit._deserialize_aws_json_1_1(
                 data["DefaultSizeInspectionLimit"]
             )
         )

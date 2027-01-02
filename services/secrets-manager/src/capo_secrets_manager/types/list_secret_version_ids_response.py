@@ -25,13 +25,13 @@ class ListSecretVersionIdsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSecretVersionIdsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSecretVersionIdsResponse:
     out: ListSecretVersionIdsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Versions") is not None:
         import capo_secrets_manager.types.secret_versions_list_type
 
         out["versions"] = (
-            capo_secrets_manager.types.secret_versions_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_versions_list_type._deserialize_aws_json_1_1(
                 data["Versions"]
             )
         )

@@ -19,12 +19,12 @@ class TelemetryManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryManifest) -> dict:
+def _serialize_json(value: TelemetryManifest) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.telemetry_manifest_source
 
     out["Source"] = (
-        capo_observabilityadmin.types.telemetry_manifest_source.serialize_json(
+        capo_observabilityadmin.types.telemetry_manifest_source._serialize_json(
             value["source"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: TelemetryManifest) -> dict:
         import capo_observabilityadmin.types.telemetry_manifest_infrastructure
 
         out["Infrastructure"] = (
-            capo_observabilityadmin.types.telemetry_manifest_infrastructure.serialize_json(
+            capo_observabilityadmin.types.telemetry_manifest_infrastructure._serialize_json(
                 value["infrastructure"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TelemetryManifest:
+def _deserialize_json(data: dict) -> TelemetryManifest:
     out: TelemetryManifest = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_observabilityadmin.types.telemetry_manifest_source
 
         out["source"] = (
-            capo_observabilityadmin.types.telemetry_manifest_source.deserialize_json(
+            capo_observabilityadmin.types.telemetry_manifest_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TelemetryManifest:
         import capo_observabilityadmin.types.telemetry_manifest_infrastructure
 
         out["infrastructure"] = (
-            capo_observabilityadmin.types.telemetry_manifest_infrastructure.deserialize_json(
+            capo_observabilityadmin.types.telemetry_manifest_infrastructure._deserialize_json(
                 data["Infrastructure"]
             )
         )

@@ -16,13 +16,13 @@ class DescribeTextTranslationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTextTranslationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTextTranslationJobResponse:
     out: DescribeTextTranslationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TextTranslationJobProperties") is not None:
         import capo_translate.types.text_translation_job_properties
 
         out["text_translation_job_properties"] = (
-            capo_translate.types.text_translation_job_properties.deserialize_aws_json_1_1(
+            capo_translate.types.text_translation_job_properties._deserialize_aws_json_1_1(
                 data["TextTranslationJobProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTextTranslationJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTextTranslationJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeTextTranslationJobResponse:
     out: DescribeTextTranslationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TextTranslationJobProperties") is not None:
         import capo_translate.types.text_translation_job_properties
 
         out["text_translation_job_properties"] = (
-            capo_translate.types.text_translation_job_properties.deserialize_cbor(
+            capo_translate.types.text_translation_job_properties._deserialize_cbor(
                 data["TextTranslationJobProperties"]
             )
         )

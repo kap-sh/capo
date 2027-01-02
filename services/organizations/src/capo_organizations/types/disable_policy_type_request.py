@@ -17,12 +17,12 @@ class DisablePolicyTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisablePolicyTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisablePolicyTypeRequest) -> dict:
     out: dict = {}
     out["RootId"] = value["root_id"]
     import capo_organizations.types.policy_type
 
-    out["PolicyType"] = capo_organizations.types.policy_type.serialize_aws_json_1_1(
+    out["PolicyType"] = capo_organizations.types.policy_type._serialize_aws_json_1_1(
         value["policy_type"]
     )
     return out

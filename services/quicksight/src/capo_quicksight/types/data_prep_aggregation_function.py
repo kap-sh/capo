@@ -21,13 +21,13 @@ class DataPrepAggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPrepAggregationFunction) -> dict:
+def _serialize_json(value: DataPrepAggregationFunction) -> dict:
     out: dict = {}
     if "simple_aggregation" in value:
         import capo_quicksight.types.data_prep_simple_aggregation_function
 
         out["SimpleAggregation"] = (
-            capo_quicksight.types.data_prep_simple_aggregation_function.serialize_json(
+            capo_quicksight.types.data_prep_simple_aggregation_function._serialize_json(
                 value["simple_aggregation"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DataPrepAggregationFunction) -> dict:
         import capo_quicksight.types.data_prep_list_aggregation_function
 
         out["ListAggregation"] = (
-            capo_quicksight.types.data_prep_list_aggregation_function.serialize_json(
+            capo_quicksight.types.data_prep_list_aggregation_function._serialize_json(
                 value["list_aggregation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataPrepAggregationFunction:
+def _deserialize_json(data: dict) -> DataPrepAggregationFunction:
     out: DataPrepAggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("SimpleAggregation") is not None:
         import capo_quicksight.types.data_prep_simple_aggregation_function
 
         out["simple_aggregation"] = (
-            capo_quicksight.types.data_prep_simple_aggregation_function.deserialize_json(
+            capo_quicksight.types.data_prep_simple_aggregation_function._deserialize_json(
                 data["SimpleAggregation"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DataPrepAggregationFunction:
         import capo_quicksight.types.data_prep_list_aggregation_function
 
         out["list_aggregation"] = (
-            capo_quicksight.types.data_prep_list_aggregation_function.deserialize_json(
+            capo_quicksight.types.data_prep_list_aggregation_function._deserialize_json(
                 data["ListAggregation"]
             )
         )

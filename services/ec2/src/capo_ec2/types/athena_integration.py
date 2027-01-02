@@ -28,7 +28,7 @@ class AthenaIntegration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AthenaIntegration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -42,7 +42,7 @@ def serialize_ec2_query(
     if "partition_load_frequency" in value:
         import capo_ec2.types.partition_load_frequency
 
-        capo_ec2.types.partition_load_frequency.serialize_ec2_query(
+        capo_ec2.types.partition_load_frequency._serialize_ec2_query(
             value["partition_load_frequency"],
             pairs,
             f"{key_prefix}PartitionLoadFrequency",
@@ -50,12 +50,12 @@ def serialize_ec2_query(
     if "partition_start_date" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["partition_start_date"], pairs, f"{key_prefix}PartitionStartDate"
         )
     if "partition_end_date" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["partition_end_date"], pairs, f"{key_prefix}PartitionEndDate"
         )

@@ -16,26 +16,26 @@ class AudioDolbyEDecode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioDolbyEDecode) -> dict:
+def _serialize_json(value: AudioDolbyEDecode) -> dict:
     out: dict = {}
     if "program_selection" in value:
         import capo_medialive.types.dolby_e_program_selection
 
         out["programSelection"] = (
-            capo_medialive.types.dolby_e_program_selection.serialize_json(
+            capo_medialive.types.dolby_e_program_selection._serialize_json(
                 value["program_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioDolbyEDecode:
+def _deserialize_json(data: dict) -> AudioDolbyEDecode:
     out: AudioDolbyEDecode = {}  # type: ignore[typeddict-item]
     if data.get("programSelection") is not None:
         import capo_medialive.types.dolby_e_program_selection
 
         out["program_selection"] = (
-            capo_medialive.types.dolby_e_program_selection.deserialize_json(
+            capo_medialive.types.dolby_e_program_selection._deserialize_json(
                 data["programSelection"]
             )
         )

@@ -112,9 +112,11 @@ class ConnectorResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.create_connector_request
 
-            return capo_transfer.types.create_connector_request.redact_sensitive(input_)
+            return capo_transfer.types.create_connector_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConnector", redact_input=_redact_input),
         )
@@ -184,11 +186,11 @@ class ConnectorResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_connector_response
 
-            return capo_transfer.types.describe_connector_response.redact_sensitive(
+            return capo_transfer.types.describe_connector_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeConnector", redact_output=_redact_output),
         )
@@ -270,9 +272,11 @@ class ConnectorResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_connector_request
 
-            return capo_transfer.types.update_connector_request.redact_sensitive(input_)
+            return capo_transfer.types.update_connector_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConnector", redact_input=_redact_input),
         )
@@ -335,7 +339,7 @@ class ConnectorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_transfer.types.delete_connector_request.DeleteConnectorRequest = {
@@ -386,7 +390,7 @@ class ConnectorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_transfer.types.list_connectors_request.ListConnectorsRequest = {}
@@ -475,9 +479,11 @@ class AsyncConnectorResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.create_connector_request
 
-            return capo_transfer.types.create_connector_request.redact_sensitive(input_)
+            return capo_transfer.types.create_connector_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConnector", redact_input=_redact_input),
         )
@@ -548,11 +554,11 @@ class AsyncConnectorResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_connector_response
 
-            return capo_transfer.types.describe_connector_response.redact_sensitive(
+            return capo_transfer.types.describe_connector_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeConnector", redact_output=_redact_output),
         )
@@ -635,9 +641,11 @@ class AsyncConnectorResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_connector_request
 
-            return capo_transfer.types.update_connector_request.redact_sensitive(input_)
+            return capo_transfer.types.update_connector_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConnector", redact_input=_redact_input),
         )
@@ -701,7 +709,7 @@ class AsyncConnectorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_transfer.types.delete_connector_request.DeleteConnectorRequest = {
@@ -753,7 +761,7 @@ class AsyncConnectorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_transfer.types.list_connectors_request.ListConnectorsRequest = {}

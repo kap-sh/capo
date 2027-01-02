@@ -52,7 +52,7 @@ ProviderResourceCapabilities: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderResourceCapabilities) -> dict:
+def _serialize_json(value: ProviderResourceCapabilities) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderResourceCapabilities: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         import capo_securityagent.types.git_hub_resource_capabilities
 
         return {
-            "github": capo_securityagent.types.git_hub_resource_capabilities.serialize_json(
+            "github": capo_securityagent.types.git_hub_resource_capabilities._serialize_json(
                 value["github"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         import capo_securityagent.types.git_lab_resource_capabilities
 
         return {
-            "gitlab": capo_securityagent.types.git_lab_resource_capabilities.serialize_json(
+            "gitlab": capo_securityagent.types.git_lab_resource_capabilities._serialize_json(
                 value["gitlab"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         import capo_securityagent.types.bitbucket_resource_capabilities
 
         return {
-            "bitbucket": capo_securityagent.types.bitbucket_resource_capabilities.serialize_json(
+            "bitbucket": capo_securityagent.types.bitbucket_resource_capabilities._serialize_json(
                 value["bitbucket"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         import capo_securityagent.types.confluence_resource_capabilities
 
         return {
-            "confluence": capo_securityagent.types.confluence_resource_capabilities.serialize_json(
+            "confluence": capo_securityagent.types.confluence_resource_capabilities._serialize_json(
                 value["confluence"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         import capo_securityagent.types.azure_dev_ops_resource_capabilities
 
         return {
-            "azureDevOps": capo_securityagent.types.azure_dev_ops_resource_capabilities.serialize_json(
+            "azureDevOps": capo_securityagent.types.azure_dev_ops_resource_capabilities._serialize_json(
                 value["azureDevOps"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         import capo_securityagent.types.jira_resource_capabilities
 
         return {
-            "jira": capo_securityagent.types.jira_resource_capabilities.serialize_json(
+            "jira": capo_securityagent.types.jira_resource_capabilities._serialize_json(
                 value["jira"]
             )
         }
@@ -109,12 +109,12 @@ def serialize_json(value: ProviderResourceCapabilities) -> dict:
         raise SerializationError("ProviderResourceCapabilities: no variant present")
 
 
-def deserialize_json(data: dict) -> ProviderResourceCapabilities:
+def _deserialize_json(data: dict) -> ProviderResourceCapabilities:
     if data.get("github") is not None:
         import capo_securityagent.types.git_hub_resource_capabilities
 
         return {
-            "github": capo_securityagent.types.git_hub_resource_capabilities.deserialize_json(
+            "github": capo_securityagent.types.git_hub_resource_capabilities._deserialize_json(
                 data["github"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ProviderResourceCapabilities:
         import capo_securityagent.types.git_lab_resource_capabilities
 
         return {
-            "gitlab": capo_securityagent.types.git_lab_resource_capabilities.deserialize_json(
+            "gitlab": capo_securityagent.types.git_lab_resource_capabilities._deserialize_json(
                 data["gitlab"]
             )
         }
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> ProviderResourceCapabilities:
         import capo_securityagent.types.bitbucket_resource_capabilities
 
         return {
-            "bitbucket": capo_securityagent.types.bitbucket_resource_capabilities.deserialize_json(
+            "bitbucket": capo_securityagent.types.bitbucket_resource_capabilities._deserialize_json(
                 data["bitbucket"]
             )
         }
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ProviderResourceCapabilities:
         import capo_securityagent.types.confluence_resource_capabilities
 
         return {
-            "confluence": capo_securityagent.types.confluence_resource_capabilities.deserialize_json(
+            "confluence": capo_securityagent.types.confluence_resource_capabilities._deserialize_json(
                 data["confluence"]
             )
         }
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> ProviderResourceCapabilities:
         import capo_securityagent.types.azure_dev_ops_resource_capabilities
 
         return {
-            "azureDevOps": capo_securityagent.types.azure_dev_ops_resource_capabilities.deserialize_json(
+            "azureDevOps": capo_securityagent.types.azure_dev_ops_resource_capabilities._deserialize_json(
                 data["azureDevOps"]
             )
         }
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> ProviderResourceCapabilities:
         import capo_securityagent.types.jira_resource_capabilities
 
         return {
-            "jira": capo_securityagent.types.jira_resource_capabilities.deserialize_json(
+            "jira": capo_securityagent.types.jira_resource_capabilities._deserialize_json(
                 data["jira"]
             )
         }

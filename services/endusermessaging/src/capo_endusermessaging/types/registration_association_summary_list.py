@@ -11,7 +11,7 @@ RegistrationAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegistrationAssociationSummaryList:
+def _deserialize_json(data: list) -> RegistrationAssociationSummaryList:
     import capo_endusermessaging.types.registration_association_summary
 
     out: RegistrationAssociationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RegistrationAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_endusermessaging.types.registration_association_summary.deserialize_json(
+            capo_endusermessaging.types.registration_association_summary._deserialize_json(
                 item
             )
         )

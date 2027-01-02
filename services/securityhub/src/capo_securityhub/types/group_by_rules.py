@@ -9,10 +9,10 @@ GroupByRules: TypeAlias = list["capo_securityhub.types.group_by_rule.GroupByRule
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByRules) -> list:
+def _serialize_json(value: GroupByRules) -> list:
     import capo_securityhub.types.group_by_rule
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.group_by_rule.serialize_json(item))
+        out.append(capo_securityhub.types.group_by_rule._serialize_json(item))
     return out

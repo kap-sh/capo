@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterEndpointNotFoundFault":
-            raise capo_neptune.errors.db_cluster_endpoint_not_found_fault.DBClusterEndpointNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_endpoint_not_found_fault.DBClusterEndpointNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterEndpointStateFault":
-            raise capo_neptune.errors.invalid_db_cluster_endpoint_state_fault.InvalidDBClusterEndpointStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_cluster_endpoint_state_fault.InvalidDBClusterEndpointStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_neptune.types.delete_db_cluster_endpoint_output.DeleteDBClusterEndpointOutput:
     root = fromstring(response.read())
     result = root.find("DeleteDBClusterEndpointResult")
-    out: capo_neptune.types.delete_db_cluster_endpoint_output.DeleteDBClusterEndpointOutput = capo_neptune.types.delete_db_cluster_endpoint_output.deserialize_query(
+    out: capo_neptune.types.delete_db_cluster_endpoint_output.DeleteDBClusterEndpointOutput = capo_neptune.types.delete_db_cluster_endpoint_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.delete_db_cluster_endpoint_output.DeleteDBClusterEndpointOutput:
     root = fromstring(await response.aread())
     result = root.find("DeleteDBClusterEndpointResult")
-    out: capo_neptune.types.delete_db_cluster_endpoint_output.DeleteDBClusterEndpointOutput = capo_neptune.types.delete_db_cluster_endpoint_output.deserialize_query(
+    out: capo_neptune.types.delete_db_cluster_endpoint_output.DeleteDBClusterEndpointOutput = capo_neptune.types.delete_db_cluster_endpoint_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteDBClusterEndpoint"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.delete_db_cluster_endpoint_message.serialize_query(
+    capo_neptune.types.delete_db_cluster_endpoint_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

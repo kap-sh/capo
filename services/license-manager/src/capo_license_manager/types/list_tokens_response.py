@@ -17,12 +17,12 @@ class ListTokensResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTokensResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTokensResponse:
     out: ListTokensResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tokens") is not None:
         import capo_license_manager.types.token_list
 
-        out["tokens"] = capo_license_manager.types.token_list.deserialize_aws_json_1_1(
+        out["tokens"] = capo_license_manager.types.token_list._deserialize_aws_json_1_1(
             data["Tokens"]
         )
     if data.get("NextToken") is not None:

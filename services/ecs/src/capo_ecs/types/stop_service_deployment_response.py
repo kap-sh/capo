@@ -14,7 +14,7 @@ class StopServiceDeploymentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopServiceDeploymentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopServiceDeploymentResponse:
     out: StopServiceDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceDeploymentArn") is not None:
         out["service_deployment_arn"] = data["serviceDeploymentArn"]

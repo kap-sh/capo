@@ -17,18 +17,18 @@ class StatisticOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticOverride) -> dict:
+def _serialize_json(value: StatisticOverride) -> dict:
     out: dict = {}
     out["Statistic"] = value["statistic"]
     import capo_databrew.types.parameter_map
 
-    out["Parameters"] = capo_databrew.types.parameter_map.serialize_json(
+    out["Parameters"] = capo_databrew.types.parameter_map._serialize_json(
         value["parameters"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> StatisticOverride:
+def _deserialize_json(data: dict) -> StatisticOverride:
     out: StatisticOverride = {}  # type: ignore[typeddict-item]
     if data.get("Statistic") is not None:
         out["statistic"] = data["Statistic"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> StatisticOverride:
     if data.get("Parameters") is not None:
         import capo_databrew.types.parameter_map
 
-        out["parameters"] = capo_databrew.types.parameter_map.deserialize_json(
+        out["parameters"] = capo_databrew.types.parameter_map._deserialize_json(
             data["Parameters"]
         )
     else:

@@ -19,7 +19,7 @@ CreateRouteResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateRouteResult:
+def _deserialize_ec2_query(el: Element) -> CreateRouteResult:
     out: CreateRouteResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

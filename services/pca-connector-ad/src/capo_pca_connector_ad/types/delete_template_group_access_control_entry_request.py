@@ -19,6 +19,6 @@ class DeleteTemplateGroupAccessControlEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTemplateGroupAccessControlEntryRequest) -> dict:
+def _serialize_json(value: DeleteTemplateGroupAccessControlEntryRequest) -> dict:
     out: dict = {}
     return out

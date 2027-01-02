@@ -9,7 +9,7 @@ DataSources: TypeAlias = list["capo_machine_learning.types.data_source.DataSourc
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataSources:
+def _deserialize_aws_json_1_1(data: list) -> DataSources:
     import capo_machine_learning.types.data_source
 
     out: DataSources = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> DataSources:
         if item is None:
             continue
         out.append(
-            capo_machine_learning.types.data_source.deserialize_aws_json_1_1(item)
+            capo_machine_learning.types.data_source._deserialize_aws_json_1_1(item)
         )
     return out

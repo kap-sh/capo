@@ -17,7 +17,7 @@ class SpeechFoundationModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeechFoundationModel) -> dict:
+def _serialize_json(value: SpeechFoundationModel) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "voice_id" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: SpeechFoundationModel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SpeechFoundationModel:
+def _deserialize_json(data: dict) -> SpeechFoundationModel:
     out: SpeechFoundationModel = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]

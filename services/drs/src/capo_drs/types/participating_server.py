@@ -27,7 +27,7 @@ class ParticipatingServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipatingServer:
+def _deserialize_json(data: dict) -> ParticipatingServer:
     out: ParticipatingServer = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ParticipatingServer:
         import capo_drs.types.launch_actions_status
 
         out["launch_actions_status"] = (
-            capo_drs.types.launch_actions_status.deserialize_json(
+            capo_drs.types.launch_actions_status._deserialize_json(
                 data["launchActionsStatus"]
             )
         )

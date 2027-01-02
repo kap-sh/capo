@@ -17,7 +17,7 @@ class GetDataSourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataSourceInput) -> dict:
+def _serialize_aws_json_1_1(value: GetDataSourceInput) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     if "verbose" in value:

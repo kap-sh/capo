@@ -10,9 +10,9 @@ Av1TemporalAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1TemporalAdaptiveQuantization) -> str:
+def _serialize_json(value: Av1TemporalAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1TemporalAdaptiveQuantization:
+def _deserialize_json(data: str) -> Av1TemporalAdaptiveQuantization:
     return cast(Av1TemporalAdaptiveQuantization, data)

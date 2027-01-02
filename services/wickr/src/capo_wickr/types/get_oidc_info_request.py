@@ -32,12 +32,12 @@ class GetOidcInfoRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOidcInfoRequest) -> dict:
+def _serialize_json(value: GetOidcInfoRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetOidcInfoRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetOidcInfoRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

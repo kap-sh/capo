@@ -25,7 +25,7 @@ class MetricDataQueryDefinitionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MetricDataQueryDefinitionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> MetricDataQueryDefinitionSummary:
     out: MetricDataQueryDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,20 +34,20 @@ def deserialize_aws_json_1_0(data: dict) -> MetricDataQueryDefinitionSummary:
     if data.get("Type") is not None:
         import capo_cloudwatch.types.query_type
 
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_aws_json_1_0(
+        out["type"] = capo_cloudwatch.types.query_type._deserialize_aws_json_1_0(
             data["Type"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricDataQueryDefinitionSummary:
+def _deserialize_query(el: Element) -> MetricDataQueryDefinitionSummary:
     out: MetricDataQueryDefinitionSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -59,19 +59,19 @@ def deserialize_query(el: Element) -> MetricDataQueryDefinitionSummary:
     if child_type is not None:
         import capo_cloudwatch.types.query_type
 
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_query(child_type)
+        out["type"] = capo_cloudwatch.types.query_type._deserialize_query(child_type)
     child_updated_at = el.find("UpdatedAt")
     if child_updated_at is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_updated_at
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricDataQueryDefinitionSummary:
+def _deserialize_cbor(data: dict) -> MetricDataQueryDefinitionSummary:
     out: MetricDataQueryDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -80,11 +80,11 @@ def deserialize_cbor(data: dict) -> MetricDataQueryDefinitionSummary:
     if data.get("Type") is not None:
         import capo_cloudwatch.types.query_type
 
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_cloudwatch.types.query_type._deserialize_cbor(data["Type"])
     if data.get("UpdatedAt") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     return out

@@ -17,7 +17,7 @@ class CreateChangesetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChangesetResponse:
+def _deserialize_json(data: dict) -> CreateChangesetResponse:
     out: CreateChangesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]

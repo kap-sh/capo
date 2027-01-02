@@ -11,18 +11,18 @@ MonitorRemoteResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorRemoteResources) -> list:
+def _serialize_json(value: MonitorRemoteResources) -> list:
     import capo_networkflowmonitor.types.monitor_remote_resource
 
     out: list = []
     for item in value:
         out.append(
-            capo_networkflowmonitor.types.monitor_remote_resource.serialize_json(item)
+            capo_networkflowmonitor.types.monitor_remote_resource._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MonitorRemoteResources:
+def _deserialize_json(data: list) -> MonitorRemoteResources:
     import capo_networkflowmonitor.types.monitor_remote_resource
 
     out: MonitorRemoteResources = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> MonitorRemoteResources:
         if item is None:
             continue
         out.append(
-            capo_networkflowmonitor.types.monitor_remote_resource.deserialize_json(item)
+            capo_networkflowmonitor.types.monitor_remote_resource._deserialize_json(
+                item
+            )
         )
     return out

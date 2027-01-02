@@ -19,13 +19,13 @@ class TranscriptConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptConfiguration) -> dict:
+def _serialize_json(value: TranscriptConfiguration) -> dict:
     out: dict = {}
     if "speaker_labeling" in value:
         import capo_bedrock_data_automation.types.speaker_labeling_configuration
 
         out["speakerLabeling"] = (
-            capo_bedrock_data_automation.types.speaker_labeling_configuration.serialize_json(
+            capo_bedrock_data_automation.types.speaker_labeling_configuration._serialize_json(
                 value["speaker_labeling"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: TranscriptConfiguration) -> dict:
         import capo_bedrock_data_automation.types.channel_labeling_configuration
 
         out["channelLabeling"] = (
-            capo_bedrock_data_automation.types.channel_labeling_configuration.serialize_json(
+            capo_bedrock_data_automation.types.channel_labeling_configuration._serialize_json(
                 value["channel_labeling"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TranscriptConfiguration:
+def _deserialize_json(data: dict) -> TranscriptConfiguration:
     out: TranscriptConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("speakerLabeling") is not None:
         import capo_bedrock_data_automation.types.speaker_labeling_configuration
 
         out["speaker_labeling"] = (
-            capo_bedrock_data_automation.types.speaker_labeling_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.speaker_labeling_configuration._deserialize_json(
                 data["speakerLabeling"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> TranscriptConfiguration:
         import capo_bedrock_data_automation.types.channel_labeling_configuration
 
         out["channel_labeling"] = (
-            capo_bedrock_data_automation.types.channel_labeling_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.channel_labeling_configuration._deserialize_json(
                 data["channelLabeling"]
             )
         )

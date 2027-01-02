@@ -43,7 +43,7 @@ class CreateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataSourceRequest) -> dict:
+def _serialize_json(value: CreateDataSourceRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -53,7 +53,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
     import capo_bedrock_agent.types.data_source_configuration
 
     out["dataSourceConfiguration"] = (
-        capo_bedrock_agent.types.data_source_configuration.serialize_json(
+        capo_bedrock_agent.types.data_source_configuration._serialize_json(
             value["data_source_configuration"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_bedrock_agent.types.data_deletion_policy
 
         out["dataDeletionPolicy"] = (
-            capo_bedrock_agent.types.data_deletion_policy.serialize_json(
+            capo_bedrock_agent.types.data_deletion_policy._serialize_json(
                 value["data_deletion_policy"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_bedrock_agent.types.server_side_encryption_configuration
 
         out["serverSideEncryptionConfiguration"] = (
-            capo_bedrock_agent.types.server_side_encryption_configuration.serialize_json(
+            capo_bedrock_agent.types.server_side_encryption_configuration._serialize_json(
                 value["server_side_encryption_configuration"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_bedrock_agent.types.vector_ingestion_configuration
 
         out["vectorIngestionConfiguration"] = (
-            capo_bedrock_agent.types.vector_ingestion_configuration.serialize_json(
+            capo_bedrock_agent.types.vector_ingestion_configuration._serialize_json(
                 value["vector_ingestion_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateDataSourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_source_configuration" in value:
         import capo_bedrock_agent.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_bedrock_agent.types.data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.data_source_configuration._redact_sensitive(
                 value["data_source_configuration"]
             )
         )

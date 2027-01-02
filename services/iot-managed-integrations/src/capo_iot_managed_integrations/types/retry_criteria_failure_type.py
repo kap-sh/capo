@@ -10,9 +10,9 @@ RetryCriteriaFailureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryCriteriaFailureType) -> str:
+def _serialize_json(value: RetryCriteriaFailureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RetryCriteriaFailureType:
+def _deserialize_json(data: str) -> RetryCriteriaFailureType:
     return cast(RetryCriteriaFailureType, data)

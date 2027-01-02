@@ -14,14 +14,14 @@ class VpcConnectivityIam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConnectivityIam) -> dict:
+def _serialize_json(value: VpcConnectivityIam) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> VpcConnectivityIam:
+def _deserialize_json(data: dict) -> VpcConnectivityIam:
     out: VpcConnectivityIam = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

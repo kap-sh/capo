@@ -48,7 +48,7 @@ class KinesisVideoStreamPoolConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KinesisVideoStreamPoolConfiguration:
+def _deserialize_json(data: dict) -> KinesisVideoStreamPoolConfiguration:
     out: KinesisVideoStreamPoolConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PoolArn") is not None:
         out["pool_arn"] = data["PoolArn"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> KinesisVideoStreamPoolConfiguration:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_status
 
         out["pool_status"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_status._deserialize_json(
                 data["PoolStatus"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> KinesisVideoStreamPoolConfiguration:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration
 
         out["stream_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration._deserialize_json(
                 data["StreamConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> KinesisVideoStreamPoolConfiguration:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> KinesisVideoStreamPoolConfiguration:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KinesisVideoStreamPoolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KinesisVideoStreamPoolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pool_arn" in value:
         out["pool_arn"] = "*** Sensitive Data Redacted ***"

@@ -35,7 +35,7 @@ class RemoteSourceActionInvocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoteSourceActionInvocation:
+def _deserialize_json(data: dict) -> RemoteSourceActionInvocation:
     out: RemoteSourceActionInvocation = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerArn") is not None:
         out["source_server_arn"] = data["sourceServerArn"]
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> RemoteSourceActionInvocation:
     if data.get("startedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["started_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["ended_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["endedAt"]
         )
     return out

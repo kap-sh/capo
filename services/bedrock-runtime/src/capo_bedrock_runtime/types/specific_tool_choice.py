@@ -14,7 +14,7 @@ class SpecificToolChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecificToolChoice) -> dict:
+def _serialize_json(value: SpecificToolChoice) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

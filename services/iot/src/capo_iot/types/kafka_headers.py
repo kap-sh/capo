@@ -9,21 +9,21 @@ KafkaHeaders: TypeAlias = list["capo_iot.types.kafka_action_header.KafkaActionHe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaHeaders) -> list:
+def _serialize_json(value: KafkaHeaders) -> list:
     import capo_iot.types.kafka_action_header
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.kafka_action_header.serialize_json(item))
+        out.append(capo_iot.types.kafka_action_header._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> KafkaHeaders:
+def _deserialize_json(data: list) -> KafkaHeaders:
     import capo_iot.types.kafka_action_header
 
     out: KafkaHeaders = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.kafka_action_header.deserialize_json(item))
+        out.append(capo_iot.types.kafka_action_header._deserialize_json(item))
     return out

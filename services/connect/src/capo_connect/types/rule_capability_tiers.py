@@ -11,12 +11,12 @@ RuleCapabilityTiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuleCapabilityTiers:
+def _deserialize_json(data: list) -> RuleCapabilityTiers:
     import capo_connect.types.rule_capability_tier
 
     out: RuleCapabilityTiers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.rule_capability_tier.deserialize_json(item))
+        out.append(capo_connect.types.rule_capability_tier._deserialize_json(item))
     return out

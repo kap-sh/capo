@@ -29,7 +29,7 @@ class CreateApplianceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApplianceOutput:
+def _deserialize_json(data: dict) -> CreateApplianceOutput:
     out: CreateApplianceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> CreateApplianceOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CreateApplianceOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["activation_token_expires_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["ActivationTokenExpiresAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CreateApplianceOutput:
     return out
 
 
-def redact_sensitive(value: CreateApplianceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateApplianceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         out["image"] = "*** Sensitive Data Redacted ***"

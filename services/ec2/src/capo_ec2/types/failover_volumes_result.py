@@ -18,14 +18,14 @@ class FailoverVolumesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FailoverVolumesResult:
+def _deserialize_ec2_query(el: Element) -> FailoverVolumesResult:
     out: FailoverVolumesResult = {}  # type: ignore[typeddict-item]
     child_volume_failovers = el.find("volumeFailoverSet")
     if child_volume_failovers is not None:
         import capo_ec2.types.volume_failover_info_list
 
         out["volume_failovers"] = (
-            capo_ec2.types.volume_failover_info_list.deserialize_ec2_query(
+            capo_ec2.types.volume_failover_info_list._deserialize_ec2_query(
                 child_volume_failovers
             )
         )

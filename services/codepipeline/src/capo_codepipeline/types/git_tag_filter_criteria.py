@@ -20,13 +20,13 @@ class GitTagFilterCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitTagFilterCriteria) -> dict:
+def _serialize_aws_json_1_1(value: GitTagFilterCriteria) -> dict:
     out: dict = {}
     if "includes" in value:
         import capo_codepipeline.types.git_tag_pattern_list
 
         out["includes"] = (
-            capo_codepipeline.types.git_tag_pattern_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_tag_pattern_list._serialize_aws_json_1_1(
                 value["includes"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: GitTagFilterCriteria) -> dict:
         import capo_codepipeline.types.git_tag_pattern_list
 
         out["excludes"] = (
-            capo_codepipeline.types.git_tag_pattern_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_tag_pattern_list._serialize_aws_json_1_1(
                 value["excludes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitTagFilterCriteria:
+def _deserialize_aws_json_1_1(data: dict) -> GitTagFilterCriteria:
     out: GitTagFilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("includes") is not None:
         import capo_codepipeline.types.git_tag_pattern_list
 
         out["includes"] = (
-            capo_codepipeline.types.git_tag_pattern_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_tag_pattern_list._deserialize_aws_json_1_1(
                 data["includes"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitTagFilterCriteria:
         import capo_codepipeline.types.git_tag_pattern_list
 
         out["excludes"] = (
-            capo_codepipeline.types.git_tag_pattern_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_tag_pattern_list._deserialize_aws_json_1_1(
                 data["excludes"]
             )
         )
@@ -63,35 +63,39 @@ def deserialize_aws_json_1_1(data: dict) -> GitTagFilterCriteria:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitTagFilterCriteria) -> dict:
+def _serialize_cbor(value: GitTagFilterCriteria) -> dict:
     out: dict = {}
     if "includes" in value:
         import capo_codepipeline.types.git_tag_pattern_list
 
-        out["includes"] = capo_codepipeline.types.git_tag_pattern_list.serialize_cbor(
+        out["includes"] = capo_codepipeline.types.git_tag_pattern_list._serialize_cbor(
             value["includes"]
         )
     if "excludes" in value:
         import capo_codepipeline.types.git_tag_pattern_list
 
-        out["excludes"] = capo_codepipeline.types.git_tag_pattern_list.serialize_cbor(
+        out["excludes"] = capo_codepipeline.types.git_tag_pattern_list._serialize_cbor(
             value["excludes"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GitTagFilterCriteria:
+def _deserialize_cbor(data: dict) -> GitTagFilterCriteria:
     out: GitTagFilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("includes") is not None:
         import capo_codepipeline.types.git_tag_pattern_list
 
-        out["includes"] = capo_codepipeline.types.git_tag_pattern_list.deserialize_cbor(
-            data["includes"]
+        out["includes"] = (
+            capo_codepipeline.types.git_tag_pattern_list._deserialize_cbor(
+                data["includes"]
+            )
         )
     if data.get("excludes") is not None:
         import capo_codepipeline.types.git_tag_pattern_list
 
-        out["excludes"] = capo_codepipeline.types.git_tag_pattern_list.deserialize_cbor(
-            data["excludes"]
+        out["excludes"] = (
+            capo_codepipeline.types.git_tag_pattern_list._deserialize_cbor(
+                data["excludes"]
+            )
         )
     return out

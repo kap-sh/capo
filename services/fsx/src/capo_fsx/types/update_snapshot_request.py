@@ -26,7 +26,7 @@ class UpdateSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSnapshotRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateSnapshotRequest) -> dict:
         import capo_fsx.types.update_ontap_snapshot_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.update_ontap_snapshot_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_ontap_snapshot_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )

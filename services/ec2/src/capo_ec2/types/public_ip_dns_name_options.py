@@ -22,7 +22,7 @@ class PublicIpDnsNameOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PublicIpDnsNameOptions:
+def _deserialize_ec2_query(el: Element) -> PublicIpDnsNameOptions:
     out: PublicIpDnsNameOptions = {}  # type: ignore[typeddict-item]
     child_dns_hostname_type = el.find("dnsHostnameType")
     if child_dns_hostname_type is not None:

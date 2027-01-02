@@ -11,7 +11,7 @@ KxDataviewActiveVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KxDataviewActiveVersionList:
+def _deserialize_json(data: list) -> KxDataviewActiveVersionList:
     import capo_finspace.types.kx_dataview_active_version
 
     out: KxDataviewActiveVersionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> KxDataviewActiveVersionList:
         if item is None:
             continue
         out.append(
-            capo_finspace.types.kx_dataview_active_version.deserialize_json(item)
+            capo_finspace.types.kx_dataview_active_version._deserialize_json(item)
         )
     return out

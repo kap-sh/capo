@@ -21,13 +21,13 @@ class GetSavingsPlansUtilizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationResponse:
     out: GetSavingsPlansUtilizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansUtilizationsByTime") is not None:
         import capo_cost_explorer.types.savings_plans_utilizations_by_time
 
         out["savings_plans_utilizations_by_time"] = (
-            capo_cost_explorer.types.savings_plans_utilizations_by_time.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilizations_by_time._deserialize_aws_json_1_1(
                 data["SavingsPlansUtilizationsByTime"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationResponse:
         import capo_cost_explorer.types.savings_plans_utilization_aggregates
 
         out["total"] = (
-            capo_cost_explorer.types.savings_plans_utilization_aggregates.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilization_aggregates._deserialize_aws_json_1_1(
                 data["Total"]
             )
         )

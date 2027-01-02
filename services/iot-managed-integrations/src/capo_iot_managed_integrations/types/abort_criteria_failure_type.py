@@ -11,9 +11,9 @@ AbortCriteriaFailureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortCriteriaFailureType) -> str:
+def _serialize_json(value: AbortCriteriaFailureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AbortCriteriaFailureType:
+def _deserialize_json(data: str) -> AbortCriteriaFailureType:
     return cast(AbortCriteriaFailureType, data)

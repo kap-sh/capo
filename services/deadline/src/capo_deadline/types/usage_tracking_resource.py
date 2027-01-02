@@ -21,7 +21,7 @@ UsageTrackingResource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageTrackingResource) -> dict:
+def _serialize_json(value: UsageTrackingResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UsageTrackingResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: UsageTrackingResource) -> dict:
         raise SerializationError("UsageTrackingResource: no variant present")
 
 
-def deserialize_json(data: dict) -> UsageTrackingResource:
+def _deserialize_json(data: dict) -> UsageTrackingResource:
     if data.get("queueId") is not None:
         return {"queueId": data["queueId"]}
     else:

@@ -18,7 +18,7 @@ class DeleteWorkloadIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteWorkloadIdentityProviderResponse:
+def _deserialize_query(el: Element) -> DeleteWorkloadIdentityProviderResponse:
     out: DeleteWorkloadIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     child_deletion_task_id = el.find("DeletionTaskId")
     if child_deletion_task_id is not None:

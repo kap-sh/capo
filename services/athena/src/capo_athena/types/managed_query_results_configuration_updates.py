@@ -23,7 +23,7 @@ class ManagedQueryResultsConfigurationUpdates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedQueryResultsConfigurationUpdates) -> dict:
+def _serialize_json(value: ManagedQueryResultsConfigurationUpdates) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -31,7 +31,7 @@ def serialize_json(value: ManagedQueryResultsConfigurationUpdates) -> dict:
         import capo_athena.types.managed_query_results_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.managed_query_results_encryption_configuration.serialize_json(
+            capo_athena.types.managed_query_results_encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )

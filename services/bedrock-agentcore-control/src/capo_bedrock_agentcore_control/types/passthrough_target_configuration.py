@@ -39,13 +39,13 @@ class PassthroughTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PassthroughTargetConfiguration) -> dict:
+def _serialize_json(value: PassthroughTargetConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     import capo_bedrock_agentcore_control.types.passthrough_protocol_type
 
     out["protocolType"] = (
-        capo_bedrock_agentcore_control.types.passthrough_protocol_type.serialize_json(
+        capo_bedrock_agentcore_control.types.passthrough_protocol_type._serialize_json(
             value["protocol_type"]
         )
     )
@@ -53,7 +53,7 @@ def serialize_json(value: PassthroughTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.http_api_schema_configuration
 
         out["schema"] = (
-            capo_bedrock_agentcore_control.types.http_api_schema_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.http_api_schema_configuration._serialize_json(
                 value["schema"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: PassthroughTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.stickiness_configuration
 
         out["stickinessConfiguration"] = (
-            capo_bedrock_agentcore_control.types.stickiness_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.stickiness_configuration._serialize_json(
                 value["stickiness_configuration"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: PassthroughTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.static_query_parameters
 
         out["staticQueryParameters"] = (
-            capo_bedrock_agentcore_control.types.static_query_parameters.serialize_json(
+            capo_bedrock_agentcore_control.types.static_query_parameters._serialize_json(
                 value["static_query_parameters"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_json(value: PassthroughTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.static_query_parameter_conflict_resolution
 
         out["staticQueryParameterConflictResolution"] = (
-            capo_bedrock_agentcore_control.types.static_query_parameter_conflict_resolution.serialize_json(
+            capo_bedrock_agentcore_control.types.static_query_parameter_conflict_resolution._serialize_json(
                 value["static_query_parameter_conflict_resolution"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PassthroughTargetConfiguration:
+def _deserialize_json(data: dict) -> PassthroughTargetConfiguration:
     out: PassthroughTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> PassthroughTargetConfiguration:
         import capo_bedrock_agentcore_control.types.passthrough_protocol_type
 
         out["protocol_type"] = (
-            capo_bedrock_agentcore_control.types.passthrough_protocol_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.passthrough_protocol_type._deserialize_json(
                 data["protocolType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> PassthroughTargetConfiguration:
         import capo_bedrock_agentcore_control.types.http_api_schema_configuration
 
         out["schema"] = (
-            capo_bedrock_agentcore_control.types.http_api_schema_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.http_api_schema_configuration._deserialize_json(
                 data["schema"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> PassthroughTargetConfiguration:
         import capo_bedrock_agentcore_control.types.stickiness_configuration
 
         out["stickiness_configuration"] = (
-            capo_bedrock_agentcore_control.types.stickiness_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.stickiness_configuration._deserialize_json(
                 data["stickinessConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> PassthroughTargetConfiguration:
         import capo_bedrock_agentcore_control.types.static_query_parameters
 
         out["static_query_parameters"] = (
-            capo_bedrock_agentcore_control.types.static_query_parameters.deserialize_json(
+            capo_bedrock_agentcore_control.types.static_query_parameters._deserialize_json(
                 data["staticQueryParameters"]
             )
         )
@@ -133,20 +133,20 @@ def deserialize_json(data: dict) -> PassthroughTargetConfiguration:
         import capo_bedrock_agentcore_control.types.static_query_parameter_conflict_resolution
 
         out["static_query_parameter_conflict_resolution"] = (
-            capo_bedrock_agentcore_control.types.static_query_parameter_conflict_resolution.deserialize_json(
+            capo_bedrock_agentcore_control.types.static_query_parameter_conflict_resolution._deserialize_json(
                 data["staticQueryParameterConflictResolution"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PassthroughTargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PassthroughTargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schema" in value:
         import capo_bedrock_agentcore_control.types.http_api_schema_configuration
 
         out["schema"] = (
-            capo_bedrock_agentcore_control.types.http_api_schema_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.http_api_schema_configuration._redact_sensitive(
                 value["schema"]
             )
         )
@@ -154,7 +154,7 @@ def redact_sensitive(value: PassthroughTargetConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.static_query_parameters
 
         out["static_query_parameters"] = (
-            capo_bedrock_agentcore_control.types.static_query_parameters.redact_sensitive(
+            capo_bedrock_agentcore_control.types.static_query_parameters._redact_sensitive(
                 value["static_query_parameters"]
             )
         )

@@ -14,12 +14,12 @@ class ConformancePackComplianceScoresFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackComplianceScoresFilters) -> dict:
+def _serialize_aws_json_1_1(value: ConformancePackComplianceScoresFilters) -> dict:
     out: dict = {}
     import capo_config_service.types.conformance_pack_name_filter
 
     out["ConformancePackNames"] = (
-        capo_config_service.types.conformance_pack_name_filter.serialize_aws_json_1_1(
+        capo_config_service.types.conformance_pack_name_filter._serialize_aws_json_1_1(
             value["conformance_pack_names"]
         )
     )

@@ -17,6 +17,6 @@ class CancelCapacityTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelCapacityTaskInput) -> dict:
+def _serialize_json(value: CancelCapacityTaskInput) -> dict:
     out: dict = {}
     return out

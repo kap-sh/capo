@@ -16,13 +16,13 @@ class DescribeRuntimeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRuntimeConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRuntimeConfigurationOutput:
     out: DescribeRuntimeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeConfiguration") is not None:
         import capo_gamelift.types.runtime_configuration
 
         out["runtime_configuration"] = (
-            capo_gamelift.types.runtime_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.runtime_configuration._deserialize_aws_json_1_1(
                 data["RuntimeConfiguration"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRuntimeConfigurationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRuntimeConfigurationOutput:
+def _deserialize_cbor(data: dict) -> DescribeRuntimeConfigurationOutput:
     out: DescribeRuntimeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeConfiguration") is not None:
         import capo_gamelift.types.runtime_configuration
 
         out["runtime_configuration"] = (
-            capo_gamelift.types.runtime_configuration.deserialize_cbor(
+            capo_gamelift.types.runtime_configuration._deserialize_cbor(
                 data["RuntimeConfiguration"]
             )
         )

@@ -40,12 +40,12 @@ RouterOutputStreamDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterOutputStreamDetails:
+def _deserialize_json(data: dict) -> RouterOutputStreamDetails:
     if data.get("standard") is not None:
         import capo_mediaconnect.types.standard_router_output_stream_details
 
         return {
-            "Standard": capo_mediaconnect.types.standard_router_output_stream_details.deserialize_json(
+            "Standard": capo_mediaconnect.types.standard_router_output_stream_details._deserialize_json(
                 data["standard"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RouterOutputStreamDetails:
         import capo_mediaconnect.types.media_connect_flow_router_output_stream_details
 
         return {
-            "MediaConnectFlow": capo_mediaconnect.types.media_connect_flow_router_output_stream_details.deserialize_json(
+            "MediaConnectFlow": capo_mediaconnect.types.media_connect_flow_router_output_stream_details._deserialize_json(
                 data["mediaConnectFlow"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> RouterOutputStreamDetails:
         import capo_mediaconnect.types.media_live_input_router_output_stream_details
 
         return {
-            "MediaLiveInput": capo_mediaconnect.types.media_live_input_router_output_stream_details.deserialize_json(
+            "MediaLiveInput": capo_mediaconnect.types.media_live_input_router_output_stream_details._deserialize_json(
                 data["mediaLiveInput"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RouterOutputStreamDetails:
         import capo_mediaconnect.types.source_endpoint_router_output_stream_details
 
         return {
-            "SourceEndpoint": capo_mediaconnect.types.source_endpoint_router_output_stream_details.deserialize_json(
+            "SourceEndpoint": capo_mediaconnect.types.source_endpoint_router_output_stream_details._deserialize_json(
                 data["sourceEndpoint"]
             )
         }

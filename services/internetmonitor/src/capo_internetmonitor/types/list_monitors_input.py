@@ -20,6 +20,6 @@ class ListMonitorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMonitorsInput) -> dict:
+def _serialize_json(value: ListMonitorsInput) -> dict:
     out: dict = {}
     return out

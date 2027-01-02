@@ -40,7 +40,7 @@ class DescribePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePackageResponse:
+def _deserialize_json(data: dict) -> DescribePackageResponse:
     out: DescribePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageId") is not None:
         out["package_id"] = data["PackageId"]
@@ -57,8 +57,10 @@ def deserialize_json(data: dict) -> DescribePackageResponse:
     if data.get("StorageLocation") is not None:
         import capo_panorama.types.storage_location
 
-        out["storage_location"] = capo_panorama.types.storage_location.deserialize_json(
-            data["StorageLocation"]
+        out["storage_location"] = (
+            capo_panorama.types.storage_location._deserialize_json(
+                data["StorageLocation"]
+            )
         )
     else:
         raise DeserializationError("DescribePackageResponse.storage_location required")
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> DescribePackageResponse:
         import capo_panorama.types.principal_arns_list
 
         out["read_access_principal_arns"] = (
-            capo_panorama.types.principal_arns_list.deserialize_json(
+            capo_panorama.types.principal_arns_list._deserialize_json(
                 data["ReadAccessPrincipalArns"]
             )
         )
@@ -74,14 +76,14 @@ def deserialize_json(data: dict) -> DescribePackageResponse:
         import capo_panorama.types.principal_arns_list
 
         out["write_access_principal_arns"] = (
-            capo_panorama.types.principal_arns_list.deserialize_json(
+            capo_panorama.types.principal_arns_list._deserialize_json(
                 data["WriteAccessPrincipalArns"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["created_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["created_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> DescribePackageResponse:
     if data.get("Tags") is not None:
         import capo_panorama.types.tag_map
 
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_panorama.types.tag_map._deserialize_json(data["Tags"])
     else:
         out["tags"] = {}
     return out

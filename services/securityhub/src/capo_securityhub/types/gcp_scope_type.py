@@ -10,9 +10,9 @@ GcpScopeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpScopeType) -> str:
+def _serialize_json(value: GcpScopeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GcpScopeType:
+def _deserialize_json(data: str) -> GcpScopeType:
     return cast(GcpScopeType, data)

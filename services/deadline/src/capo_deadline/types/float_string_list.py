@@ -9,9 +9,9 @@ FloatStringList: TypeAlias = list["capo_deadline.types.float_string.FloatString"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FloatStringList) -> list:
+def _serialize_json(value: FloatStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FloatStringList:
+def _deserialize_json(data: list) -> FloatStringList:
     return [item for item in data if item is not None]

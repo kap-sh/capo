@@ -6,9 +6,9 @@ Scope: TypeAlias = Literal["ALL",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Scope) -> str:
+def _serialize_aws_json_1_1(value: Scope) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Scope:
+def _deserialize_aws_json_1_1(data: str) -> Scope:
     return cast(Scope, data)

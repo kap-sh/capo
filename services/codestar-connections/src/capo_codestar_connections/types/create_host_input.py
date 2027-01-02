@@ -28,13 +28,13 @@ class CreateHostInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateHostInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateHostInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_codestar_connections.types.provider_type
 
     out["ProviderType"] = (
-        capo_codestar_connections.types.provider_type.serialize_aws_json_1_0(
+        capo_codestar_connections.types.provider_type._serialize_aws_json_1_0(
             value["provider_type"]
         )
     )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_0(value: CreateHostInput) -> dict:
         import capo_codestar_connections.types.vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_codestar_connections.types.vpc_configuration.serialize_aws_json_1_0(
+            capo_codestar_connections.types.vpc_configuration._serialize_aws_json_1_0(
                 value["vpc_configuration"]
             )
         )
     if "tags" in value:
         import capo_codestar_connections.types.tag_list
 
-        out["Tags"] = capo_codestar_connections.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_codestar_connections.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

@@ -23,63 +23,63 @@ class FormCTA(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormCTA) -> dict:
+def _serialize_json(value: FormCTA) -> dict:
     out: dict = {}
     if "position" in value:
         import capo_amplifyuibuilder.types.form_buttons_position
 
         out["position"] = (
-            capo_amplifyuibuilder.types.form_buttons_position.serialize_json(
+            capo_amplifyuibuilder.types.form_buttons_position._serialize_json(
                 value["position"]
             )
         )
     if "clear" in value:
         import capo_amplifyuibuilder.types.form_button
 
-        out["clear"] = capo_amplifyuibuilder.types.form_button.serialize_json(
+        out["clear"] = capo_amplifyuibuilder.types.form_button._serialize_json(
             value["clear"]
         )
     if "cancel" in value:
         import capo_amplifyuibuilder.types.form_button
 
-        out["cancel"] = capo_amplifyuibuilder.types.form_button.serialize_json(
+        out["cancel"] = capo_amplifyuibuilder.types.form_button._serialize_json(
             value["cancel"]
         )
     if "submit" in value:
         import capo_amplifyuibuilder.types.form_button
 
-        out["submit"] = capo_amplifyuibuilder.types.form_button.serialize_json(
+        out["submit"] = capo_amplifyuibuilder.types.form_button._serialize_json(
             value["submit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FormCTA:
+def _deserialize_json(data: dict) -> FormCTA:
     out: FormCTA = {}  # type: ignore[typeddict-item]
     if data.get("position") is not None:
         import capo_amplifyuibuilder.types.form_buttons_position
 
         out["position"] = (
-            capo_amplifyuibuilder.types.form_buttons_position.deserialize_json(
+            capo_amplifyuibuilder.types.form_buttons_position._deserialize_json(
                 data["position"]
             )
         )
     if data.get("clear") is not None:
         import capo_amplifyuibuilder.types.form_button
 
-        out["clear"] = capo_amplifyuibuilder.types.form_button.deserialize_json(
+        out["clear"] = capo_amplifyuibuilder.types.form_button._deserialize_json(
             data["clear"]
         )
     if data.get("cancel") is not None:
         import capo_amplifyuibuilder.types.form_button
 
-        out["cancel"] = capo_amplifyuibuilder.types.form_button.deserialize_json(
+        out["cancel"] = capo_amplifyuibuilder.types.form_button._deserialize_json(
             data["cancel"]
         )
     if data.get("submit") is not None:
         import capo_amplifyuibuilder.types.form_button
 
-        out["submit"] = capo_amplifyuibuilder.types.form_button.deserialize_json(
+        out["submit"] = capo_amplifyuibuilder.types.form_button._deserialize_json(
             data["submit"]
         )
     return out

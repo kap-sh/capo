@@ -16,16 +16,16 @@ class UsageFeatureResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageFeatureResult:
+def _deserialize_json(data: dict) -> UsageFeatureResult:
     out: UsageFeatureResult = {}  # type: ignore[typeddict-item]
     if data.get("feature") is not None:
         import capo_guardduty.types.usage_feature
 
-        out["feature"] = capo_guardduty.types.usage_feature.deserialize_json(
+        out["feature"] = capo_guardduty.types.usage_feature._deserialize_json(
             data["feature"]
         )
     if data.get("total") is not None:
         import capo_guardduty.types.total
 
-        out["total"] = capo_guardduty.types.total.deserialize_json(data["total"])
+        out["total"] = capo_guardduty.types.total._deserialize_json(data["total"])
     return out

@@ -9,5 +9,5 @@ InsightsMetricDataType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InsightsMetricDataType) -> str:
+def _serialize_aws_json_1_1(value: InsightsMetricDataType) -> str:
     return value

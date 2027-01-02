@@ -23,15 +23,15 @@ class BatchResetDevicesForUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchResetDevicesForUserRequest) -> dict:
+def _serialize_json(value: BatchResetDevicesForUserRequest) -> dict:
     out: dict = {}
     import capo_wickr.types.app_ids
 
-    out["appIds"] = capo_wickr.types.app_ids.serialize_json(value["app_ids"])
+    out["appIds"] = capo_wickr.types.app_ids._serialize_json(value["app_ids"])
     return out
 
 
-def redact_sensitive(value: BatchResetDevicesForUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchResetDevicesForUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

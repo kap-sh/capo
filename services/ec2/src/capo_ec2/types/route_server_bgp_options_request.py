@@ -19,7 +19,7 @@ class RouteServerBgpOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: RouteServerBgpOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_ec2_query(
     if "peer_liveness_detection" in value:
         import capo_ec2.types.route_server_peer_liveness_mode
 
-        capo_ec2.types.route_server_peer_liveness_mode.serialize_ec2_query(
+        capo_ec2.types.route_server_peer_liveness_mode._serialize_ec2_query(
             value["peer_liveness_detection"],
             pairs,
             f"{key_prefix}PeerLivenessDetection",

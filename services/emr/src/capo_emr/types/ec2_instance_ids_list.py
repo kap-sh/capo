@@ -9,9 +9,9 @@ EC2InstanceIdsList: TypeAlias = list["capo_emr.types.instance_id.InstanceId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2InstanceIdsList) -> list:
+def _serialize_aws_json_1_1(value: EC2InstanceIdsList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> EC2InstanceIdsList:
+def _deserialize_aws_json_1_1(data: list) -> EC2InstanceIdsList:
     return [item for item in data if item is not None]

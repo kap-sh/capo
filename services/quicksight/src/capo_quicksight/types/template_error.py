@@ -20,12 +20,12 @@ class TemplateError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateError:
+def _deserialize_json(data: dict) -> TemplateError:
     out: TemplateError = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_quicksight.types.template_error_type
 
-        out["type"] = capo_quicksight.types.template_error_type.deserialize_json(
+        out["type"] = capo_quicksight.types.template_error_type._deserialize_json(
             data["Type"]
         )
     if data.get("Message") is not None:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> TemplateError:
     if data.get("ViolatedEntities") is not None:
         import capo_quicksight.types.entity_list
 
-        out["violated_entities"] = capo_quicksight.types.entity_list.deserialize_json(
+        out["violated_entities"] = capo_quicksight.types.entity_list._deserialize_json(
             data["ViolatedEntities"]
         )
     return out

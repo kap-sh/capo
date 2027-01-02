@@ -16,6 +16,6 @@ class GetResourceDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceDefinitionVersionRequest) -> dict:
+def _serialize_json(value: GetResourceDefinitionVersionRequest) -> dict:
     out: dict = {}
     return out

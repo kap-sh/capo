@@ -24,14 +24,14 @@ class VpcConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfigurationUpdate) -> dict:
     out: dict = {}
     out["VpcConfigurationId"] = value["vpc_configuration_id"]
     if "subnet_id_updates" in value:
         import capo_kinesis_analytics_v2.types.subnet_ids
 
         out["SubnetIdUpdates"] = (
-            capo_kinesis_analytics_v2.types.subnet_ids.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.subnet_ids._serialize_aws_json_1_1(
                 value["subnet_id_updates"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: VpcConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.security_group_ids
 
         out["SecurityGroupIdUpdates"] = (
-            capo_kinesis_analytics_v2.types.security_group_ids.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_id_updates"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteChannelPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteChannelPolicyResponse:
+def _deserialize_json(data: dict) -> DeleteChannelPolicyResponse:
     out: DeleteChannelPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

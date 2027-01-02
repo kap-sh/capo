@@ -10,10 +10,12 @@ class S3ReplicateObjectOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3ReplicateObjectOperation, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: S3ReplicateObjectOperation, parent: Element, tag: str
+) -> None:
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> S3ReplicateObjectOperation:
+def _deserialize_xml(el: Element) -> S3ReplicateObjectOperation:
     out: S3ReplicateObjectOperation = {}  # type: ignore[typeddict-item]
     return out

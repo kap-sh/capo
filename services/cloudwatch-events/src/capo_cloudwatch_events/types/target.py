@@ -81,7 +81,7 @@ class Target(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Target) -> dict:
+def _serialize_aws_json_1_1(value: Target) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["Arn"] = value["arn"]
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.input_transformer
 
         out["InputTransformer"] = (
-            capo_cloudwatch_events.types.input_transformer.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.input_transformer._serialize_aws_json_1_1(
                 value["input_transformer"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.kinesis_parameters
 
         out["KinesisParameters"] = (
-            capo_cloudwatch_events.types.kinesis_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.kinesis_parameters._serialize_aws_json_1_1(
                 value["kinesis_parameters"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.run_command_parameters
 
         out["RunCommandParameters"] = (
-            capo_cloudwatch_events.types.run_command_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.run_command_parameters._serialize_aws_json_1_1(
                 value["run_command_parameters"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.ecs_parameters
 
         out["EcsParameters"] = (
-            capo_cloudwatch_events.types.ecs_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.ecs_parameters._serialize_aws_json_1_1(
                 value["ecs_parameters"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.batch_parameters
 
         out["BatchParameters"] = (
-            capo_cloudwatch_events.types.batch_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.batch_parameters._serialize_aws_json_1_1(
                 value["batch_parameters"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.sqs_parameters
 
         out["SqsParameters"] = (
-            capo_cloudwatch_events.types.sqs_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.sqs_parameters._serialize_aws_json_1_1(
                 value["sqs_parameters"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.http_parameters
 
         out["HttpParameters"] = (
-            capo_cloudwatch_events.types.http_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.http_parameters._serialize_aws_json_1_1(
                 value["http_parameters"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.redshift_data_parameters
 
         out["RedshiftDataParameters"] = (
-            capo_cloudwatch_events.types.redshift_data_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.redshift_data_parameters._serialize_aws_json_1_1(
                 value["redshift_data_parameters"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.sage_maker_pipeline_parameters
 
         out["SageMakerPipelineParameters"] = (
-            capo_cloudwatch_events.types.sage_maker_pipeline_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.sage_maker_pipeline_parameters._serialize_aws_json_1_1(
                 value["sage_maker_pipeline_parameters"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.dead_letter_config
 
         out["DeadLetterConfig"] = (
-            capo_cloudwatch_events.types.dead_letter_config.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.dead_letter_config._serialize_aws_json_1_1(
                 value["dead_letter_config"]
             )
         )
@@ -175,14 +175,14 @@ def serialize_aws_json_1_1(value: Target) -> dict:
         import capo_cloudwatch_events.types.retry_policy
 
         out["RetryPolicy"] = (
-            capo_cloudwatch_events.types.retry_policy.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.retry_policy._serialize_aws_json_1_1(
                 value["retry_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Target:
+def _deserialize_aws_json_1_1(data: dict) -> Target:
     out: Target = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.input_transformer
 
         out["input_transformer"] = (
-            capo_cloudwatch_events.types.input_transformer.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.input_transformer._deserialize_aws_json_1_1(
                 data["InputTransformer"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.kinesis_parameters
 
         out["kinesis_parameters"] = (
-            capo_cloudwatch_events.types.kinesis_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.kinesis_parameters._deserialize_aws_json_1_1(
                 data["KinesisParameters"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.run_command_parameters
 
         out["run_command_parameters"] = (
-            capo_cloudwatch_events.types.run_command_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.run_command_parameters._deserialize_aws_json_1_1(
                 data["RunCommandParameters"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.ecs_parameters
 
         out["ecs_parameters"] = (
-            capo_cloudwatch_events.types.ecs_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.ecs_parameters._deserialize_aws_json_1_1(
                 data["EcsParameters"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.batch_parameters
 
         out["batch_parameters"] = (
-            capo_cloudwatch_events.types.batch_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.batch_parameters._deserialize_aws_json_1_1(
                 data["BatchParameters"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.sqs_parameters
 
         out["sqs_parameters"] = (
-            capo_cloudwatch_events.types.sqs_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.sqs_parameters._deserialize_aws_json_1_1(
                 data["SqsParameters"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.http_parameters
 
         out["http_parameters"] = (
-            capo_cloudwatch_events.types.http_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.http_parameters._deserialize_aws_json_1_1(
                 data["HttpParameters"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.redshift_data_parameters
 
         out["redshift_data_parameters"] = (
-            capo_cloudwatch_events.types.redshift_data_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.redshift_data_parameters._deserialize_aws_json_1_1(
                 data["RedshiftDataParameters"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.sage_maker_pipeline_parameters
 
         out["sage_maker_pipeline_parameters"] = (
-            capo_cloudwatch_events.types.sage_maker_pipeline_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.sage_maker_pipeline_parameters._deserialize_aws_json_1_1(
                 data["SageMakerPipelineParameters"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_cloudwatch_events.types.dead_letter_config.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.dead_letter_config._deserialize_aws_json_1_1(
                 data["DeadLetterConfig"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_aws_json_1_1(data: dict) -> Target:
         import capo_cloudwatch_events.types.retry_policy
 
         out["retry_policy"] = (
-            capo_cloudwatch_events.types.retry_policy.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.retry_policy._deserialize_aws_json_1_1(
                 data["RetryPolicy"]
             )
         )

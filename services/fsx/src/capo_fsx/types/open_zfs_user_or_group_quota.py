@@ -21,12 +21,12 @@ class OpenZFSUserOrGroupQuota(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSUserOrGroupQuota) -> dict:
+def _serialize_aws_json_1_1(value: OpenZFSUserOrGroupQuota) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_fsx.types.open_zfs_quota_type
 
-        out["Type"] = capo_fsx.types.open_zfs_quota_type.serialize_aws_json_1_1(
+        out["Type"] = capo_fsx.types.open_zfs_quota_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "id" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: OpenZFSUserOrGroupQuota) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OpenZFSUserOrGroupQuota:
+def _deserialize_aws_json_1_1(data: dict) -> OpenZFSUserOrGroupQuota:
     out: OpenZFSUserOrGroupQuota = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_fsx.types.open_zfs_quota_type
 
-        out["type"] = capo_fsx.types.open_zfs_quota_type.deserialize_aws_json_1_1(
+        out["type"] = capo_fsx.types.open_zfs_quota_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Id") is not None:

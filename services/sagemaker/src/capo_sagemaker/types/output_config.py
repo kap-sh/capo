@@ -28,21 +28,23 @@ class OutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: OutputConfig) -> dict:
     out: dict = {}
     if "s3_output_location" in value:
         out["S3OutputLocation"] = value["s3_output_location"]
     if "target_device" in value:
         import capo_sagemaker.types.target_device
 
-        out["TargetDevice"] = capo_sagemaker.types.target_device.serialize_aws_json_1_1(
-            value["target_device"]
+        out["TargetDevice"] = (
+            capo_sagemaker.types.target_device._serialize_aws_json_1_1(
+                value["target_device"]
+            )
         )
     if "target_platform" in value:
         import capo_sagemaker.types.target_platform
 
         out["TargetPlatform"] = (
-            capo_sagemaker.types.target_platform.serialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform._serialize_aws_json_1_1(
                 value["target_platform"]
             )
         )
@@ -53,7 +55,7 @@ def serialize_aws_json_1_1(value: OutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OutputConfig:
     out: OutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputLocation") is not None:
         out["s3_output_location"] = data["S3OutputLocation"]
@@ -61,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputConfig:
         import capo_sagemaker.types.target_device
 
         out["target_device"] = (
-            capo_sagemaker.types.target_device.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_device._deserialize_aws_json_1_1(
                 data["TargetDevice"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputConfig:
         import capo_sagemaker.types.target_platform
 
         out["target_platform"] = (
-            capo_sagemaker.types.target_platform.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform._deserialize_aws_json_1_1(
                 data["TargetPlatform"]
             )
         )

@@ -37,7 +37,7 @@ class PolicyExceptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyExceptionSummary:
+def _deserialize_json(data: dict) -> PolicyExceptionSummary:
     out: PolicyExceptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> PolicyExceptionSummary:
     if data.get("ruleIds") is not None:
         import capo_continuum.types.rule_id_list
 
-        out["rule_ids"] = capo_continuum.types.rule_id_list.deserialize_json(
+        out["rule_ids"] = capo_continuum.types.rule_id_list._deserialize_json(
             data["ruleIds"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PolicyExceptionSummary:
     if data.get("status") is not None:
         import capo_continuum.types.exception_status
 
-        out["status"] = capo_continuum.types.exception_status.deserialize_json(
+        out["status"] = capo_continuum.types.exception_status._deserialize_json(
             data["status"]
         )
     else:

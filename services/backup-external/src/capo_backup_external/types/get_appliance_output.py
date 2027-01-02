@@ -62,7 +62,7 @@ class GetApplianceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplianceOutput:
+def _deserialize_json(data: dict) -> GetApplianceOutput:
     out: GetApplianceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types.appliance_environment_type
 
         out["environment_type"] = (
-            capo_backup_external.types.appliance_environment_type.deserialize_json(
+            capo_backup_external.types.appliance_environment_type._deserialize_json(
                 data["EnvironmentType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types.appliance_network_configuration_for_get_appliance
 
         out["network_configuration"] = (
-            capo_backup_external.types.appliance_network_configuration_for_get_appliance.deserialize_json(
+            capo_backup_external.types.appliance_network_configuration_for_get_appliance._deserialize_json(
                 data["NetworkConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types.appliance_management_status
 
         out["appliance_management_status"] = (
-            capo_backup_external.types.appliance_management_status.deserialize_json(
+            capo_backup_external.types.appliance_management_status._deserialize_json(
                 data["ApplianceManagementStatus"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types.appliance_operation_mode
 
         out["appliance_operation_mode"] = (
-            capo_backup_external.types.appliance_operation_mode.deserialize_json(
+            capo_backup_external.types.appliance_operation_mode._deserialize_json(
                 data["ApplianceOperationMode"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types.appliance_health_status
 
         out["health_status"] = (
-            capo_backup_external.types.appliance_health_status.deserialize_json(
+            capo_backup_external.types.appliance_health_status._deserialize_json(
                 data["HealthStatus"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types.notification_list
 
         out["notifications"] = (
-            capo_backup_external.types.notification_list.deserialize_json(
+            capo_backup_external.types.notification_list._deserialize_json(
                 data["Notifications"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["deleted_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["DeletedAt"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["patched_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["PatchedAt"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> GetApplianceOutput:
     if data.get("Tags") is not None:
         import capo_backup_external.types.aws_tag_map
 
-        out["tags"] = capo_backup_external.types.aws_tag_map.deserialize_json(
+        out["tags"] = capo_backup_external.types.aws_tag_map._deserialize_json(
             data["Tags"]
         )
     return out

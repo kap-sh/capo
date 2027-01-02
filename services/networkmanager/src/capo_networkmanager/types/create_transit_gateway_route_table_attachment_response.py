@@ -16,13 +16,13 @@ class CreateTransitGatewayRouteTableAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTransitGatewayRouteTableAttachmentResponse:
+def _deserialize_json(data: dict) -> CreateTransitGatewayRouteTableAttachmentResponse:
     out: CreateTransitGatewayRouteTableAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayRouteTableAttachment") is not None:
         import capo_networkmanager.types.transit_gateway_route_table_attachment
 
         out["transit_gateway_route_table_attachment"] = (
-            capo_networkmanager.types.transit_gateway_route_table_attachment.deserialize_json(
+            capo_networkmanager.types.transit_gateway_route_table_attachment._deserialize_json(
                 data["TransitGatewayRouteTableAttachment"]
             )
         )

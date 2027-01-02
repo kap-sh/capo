@@ -20,7 +20,7 @@ class EntitlementMetricStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntitlementMetricStatus:
+def _deserialize_json(data: dict) -> EntitlementMetricStatus:
     out: EntitlementMetricStatus = {}  # type: ignore[typeddict-item]
     if data.get("metricId") is not None:
         out["metric_id"] = data["metricId"]

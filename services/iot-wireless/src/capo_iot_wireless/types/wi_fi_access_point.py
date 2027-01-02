@@ -17,7 +17,7 @@ class WiFiAccessPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WiFiAccessPoint) -> dict:
+def _serialize_json(value: WiFiAccessPoint) -> dict:
     out: dict = {}
     out["MacAddress"] = value["mac_address"]
     out["Rss"] = value["rss"]

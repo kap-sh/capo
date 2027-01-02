@@ -202,7 +202,7 @@ class Observation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Observation:
+def _deserialize_aws_json_1_1(data: dict) -> Observation:
     out: Observation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> Observation:
         import capo_application_insights.types.start_time
 
         out["start_time"] = (
-            capo_application_insights.types.start_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.start_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_aws_json_1_1(data: dict) -> Observation:
         import capo_application_insights.types.end_time
 
         out["end_time"] = (
-            capo_application_insights.types.end_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.end_time._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_aws_json_1_1(data: dict) -> Observation:
         import capo_application_insights.types.line_time
 
         out["line_time"] = (
-            capo_application_insights.types.line_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.line_time._deserialize_aws_json_1_1(
                 data["LineTime"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_1(data: dict) -> Observation:
         import capo_application_insights.types.log_filter
 
         out["log_filter"] = (
-            capo_application_insights.types.log_filter.deserialize_aws_json_1_1(
+            capo_application_insights.types.log_filter._deserialize_aws_json_1_1(
                 data["LogFilter"]
             )
         )
@@ -260,7 +260,7 @@ def deserialize_aws_json_1_1(data: dict) -> Observation:
         import capo_application_insights.types.cloud_watch_event_source
 
         out["cloud_watch_event_source"] = (
-            capo_application_insights.types.cloud_watch_event_source.deserialize_aws_json_1_1(
+            capo_application_insights.types.cloud_watch_event_source._deserialize_aws_json_1_1(
                 data["CloudWatchEventSource"]
             )
         )
@@ -328,20 +328,22 @@ def deserialize_aws_json_1_1(data: dict) -> Observation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Observation:
+def _deserialize_cbor(data: dict) -> Observation:
     out: Observation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("StartTime") is not None:
         import capo_application_insights.types.start_time
 
-        out["start_time"] = capo_application_insights.types.start_time.deserialize_cbor(
-            data["StartTime"]
+        out["start_time"] = (
+            capo_application_insights.types.start_time._deserialize_cbor(
+                data["StartTime"]
+            )
         )
     if data.get("EndTime") is not None:
         import capo_application_insights.types.end_time
 
-        out["end_time"] = capo_application_insights.types.end_time.deserialize_cbor(
+        out["end_time"] = capo_application_insights.types.end_time._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("SourceType") is not None:
@@ -353,7 +355,7 @@ def deserialize_cbor(data: dict) -> Observation:
     if data.get("LineTime") is not None:
         import capo_application_insights.types.line_time
 
-        out["line_time"] = capo_application_insights.types.line_time.deserialize_cbor(
+        out["line_time"] = capo_application_insights.types.line_time._deserialize_cbor(
             data["LineTime"]
         )
     if data.get("LogText") is not None:
@@ -361,8 +363,10 @@ def deserialize_cbor(data: dict) -> Observation:
     if data.get("LogFilter") is not None:
         import capo_application_insights.types.log_filter
 
-        out["log_filter"] = capo_application_insights.types.log_filter.deserialize_cbor(
-            data["LogFilter"]
+        out["log_filter"] = (
+            capo_application_insights.types.log_filter._deserialize_cbor(
+                data["LogFilter"]
+            )
         )
     if data.get("MetricNamespace") is not None:
         out["metric_namespace"] = data["MetricNamespace"]
@@ -378,7 +382,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_application_insights.types.cloud_watch_event_source
 
         out["cloud_watch_event_source"] = (
-            capo_application_insights.types.cloud_watch_event_source.deserialize_cbor(
+            capo_application_insights.types.cloud_watch_event_source._deserialize_cbor(
                 data["CloudWatchEventSource"]
             )
         )

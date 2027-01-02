@@ -16,12 +16,12 @@ class MonitorRemoteResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorRemoteResource) -> dict:
+def _serialize_json(value: MonitorRemoteResource) -> dict:
     out: dict = {}
     import capo_networkflowmonitor.types.monitor_remote_resource_type
 
     out["type"] = (
-        capo_networkflowmonitor.types.monitor_remote_resource_type.serialize_json(
+        capo_networkflowmonitor.types.monitor_remote_resource_type._serialize_json(
             value["type"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_json(value: MonitorRemoteResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MonitorRemoteResource:
+def _deserialize_json(data: dict) -> MonitorRemoteResource:
     out: MonitorRemoteResource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_networkflowmonitor.types.monitor_remote_resource_type
 
         out["type"] = (
-            capo_networkflowmonitor.types.monitor_remote_resource_type.deserialize_json(
+            capo_networkflowmonitor.types.monitor_remote_resource_type._deserialize_json(
                 data["type"]
             )
         )

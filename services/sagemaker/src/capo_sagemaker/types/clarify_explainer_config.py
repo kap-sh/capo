@@ -26,7 +26,7 @@ class ClarifyExplainerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyExplainerConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClarifyExplainerConfig) -> dict:
     out: dict = {}
     if "enable_explanations" in value:
         out["EnableExplanations"] = value["enable_explanations"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ClarifyExplainerConfig) -> dict:
         import capo_sagemaker.types.clarify_inference_config
 
         out["InferenceConfig"] = (
-            capo_sagemaker.types.clarify_inference_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_inference_config._serialize_aws_json_1_1(
                 value["inference_config"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: ClarifyExplainerConfig) -> dict:
         import capo_sagemaker.types.clarify_shap_config
 
         out["ShapConfig"] = (
-            capo_sagemaker.types.clarify_shap_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_shap_config._serialize_aws_json_1_1(
                 value["shap_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClarifyExplainerConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClarifyExplainerConfig:
     out: ClarifyExplainerConfig = {}  # type: ignore[typeddict-item]
     if data.get("EnableExplanations") is not None:
         out["enable_explanations"] = data["EnableExplanations"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyExplainerConfig:
         import capo_sagemaker.types.clarify_inference_config
 
         out["inference_config"] = (
-            capo_sagemaker.types.clarify_inference_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_inference_config._deserialize_aws_json_1_1(
                 data["InferenceConfig"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyExplainerConfig:
         import capo_sagemaker.types.clarify_shap_config
 
         out["shap_config"] = (
-            capo_sagemaker.types.clarify_shap_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_shap_config._deserialize_aws_json_1_1(
                 data["ShapConfig"]
             )
         )

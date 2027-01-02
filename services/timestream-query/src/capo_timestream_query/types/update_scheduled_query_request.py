@@ -19,13 +19,13 @@ class UpdateScheduledQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateScheduledQueryRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateScheduledQueryRequest) -> dict:
     out: dict = {}
     out["ScheduledQueryArn"] = value["scheduled_query_arn"]
     import capo_timestream_query.types.scheduled_query_state
 
     out["State"] = (
-        capo_timestream_query.types.scheduled_query_state.serialize_aws_json_1_0(
+        capo_timestream_query.types.scheduled_query_state._serialize_aws_json_1_0(
             value["state"]
         )
     )

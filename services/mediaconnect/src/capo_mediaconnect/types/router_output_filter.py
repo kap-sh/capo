@@ -51,7 +51,7 @@ RouterOutputFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputFilter) -> dict:
+def _serialize_json(value: RouterOutputFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouterOutputFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -60,7 +60,7 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "regionNames": capo_mediaconnect.types.string_list.serialize_json(
+            "regionNames": capo_mediaconnect.types.string_list._serialize_json(
                 value["RegionNames"]
             )
         }
@@ -68,7 +68,7 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         import capo_mediaconnect.types.router_network_interface_arn_list
 
         return {
-            "networkInterfaceArns": capo_mediaconnect.types.router_network_interface_arn_list.serialize_json(
+            "networkInterfaceArns": capo_mediaconnect.types.router_network_interface_arn_list._serialize_json(
                 value["NetworkInterfaceArns"]
             )
         }
@@ -76,7 +76,7 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         import capo_mediaconnect.types.routing_scope_list
 
         return {
-            "routingScopes": capo_mediaconnect.types.routing_scope_list.serialize_json(
+            "routingScopes": capo_mediaconnect.types.routing_scope_list._serialize_json(
                 value["RoutingScopes"]
             )
         }
@@ -84,7 +84,7 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         import capo_mediaconnect.types.router_output_type_list
 
         return {
-            "outputTypes": capo_mediaconnect.types.router_output_type_list.serialize_json(
+            "outputTypes": capo_mediaconnect.types.router_output_type_list._serialize_json(
                 value["OutputTypes"]
             )
         }
@@ -92,7 +92,7 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         import capo_mediaconnect.types.router_input_arn_list
 
         return {
-            "routedInputArns": capo_mediaconnect.types.router_input_arn_list.serialize_json(
+            "routedInputArns": capo_mediaconnect.types.router_input_arn_list._serialize_json(
                 value["RoutedInputArns"]
             )
         }
@@ -100,7 +100,7 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "nameContains": capo_mediaconnect.types.string_list.serialize_json(
+            "nameContains": capo_mediaconnect.types.string_list._serialize_json(
                 value["NameContains"]
             )
         }

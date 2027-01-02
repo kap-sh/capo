@@ -19,13 +19,13 @@ class ListBotsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBotsResponse:
+def _deserialize_json(data: dict) -> ListBotsResponse:
     out: ListBotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botSummaries") is not None:
         import capo_lex_models_v2.types.bot_summary_list
 
         out["bot_summaries"] = (
-            capo_lex_models_v2.types.bot_summary_list.deserialize_json(
+            capo_lex_models_v2.types.bot_summary_list._deserialize_json(
                 data["botSummaries"]
             )
         )

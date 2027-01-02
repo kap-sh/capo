@@ -6,9 +6,9 @@ IncrementalRunType: TypeAlias = Literal["IMMEDIATE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalRunType) -> str:
+def _serialize_json(value: IncrementalRunType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IncrementalRunType:
+def _deserialize_json(data: str) -> IncrementalRunType:
     return cast(IncrementalRunType, data)

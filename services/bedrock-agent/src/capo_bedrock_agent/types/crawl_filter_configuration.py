@@ -19,12 +19,12 @@ class CrawlFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrawlFilterConfiguration) -> dict:
+def _serialize_json(value: CrawlFilterConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.crawl_filter_configuration_type
 
     out["type"] = (
-        capo_bedrock_agent.types.crawl_filter_configuration_type.serialize_json(
+        capo_bedrock_agent.types.crawl_filter_configuration_type._serialize_json(
             value["type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: CrawlFilterConfiguration) -> dict:
         import capo_bedrock_agent.types.pattern_object_filter_configuration
 
         out["patternObjectFilter"] = (
-            capo_bedrock_agent.types.pattern_object_filter_configuration.serialize_json(
+            capo_bedrock_agent.types.pattern_object_filter_configuration._serialize_json(
                 value["pattern_object_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrawlFilterConfiguration:
+def _deserialize_json(data: dict) -> CrawlFilterConfiguration:
     out: CrawlFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.crawl_filter_configuration_type
 
         out["type"] = (
-            capo_bedrock_agent.types.crawl_filter_configuration_type.deserialize_json(
+            capo_bedrock_agent.types.crawl_filter_configuration_type._deserialize_json(
                 data["type"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> CrawlFilterConfiguration:
         import capo_bedrock_agent.types.pattern_object_filter_configuration
 
         out["pattern_object_filter"] = (
-            capo_bedrock_agent.types.pattern_object_filter_configuration.deserialize_json(
+            capo_bedrock_agent.types.pattern_object_filter_configuration._deserialize_json(
                 data["patternObjectFilter"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CrawlFilterConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CrawlFilterConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pattern_object_filter" in value:
         import capo_bedrock_agent.types.pattern_object_filter_configuration
 
         out["pattern_object_filter"] = (
-            capo_bedrock_agent.types.pattern_object_filter_configuration.redact_sensitive(
+            capo_bedrock_agent.types.pattern_object_filter_configuration._redact_sensitive(
                 value["pattern_object_filter"]
             )
         )

@@ -11,7 +11,7 @@ BatchUpdateBillScenarioCommitmentModificationErrorCode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: str,
 ) -> BatchUpdateBillScenarioCommitmentModificationErrorCode:
     return cast(BatchUpdateBillScenarioCommitmentModificationErrorCode, data)

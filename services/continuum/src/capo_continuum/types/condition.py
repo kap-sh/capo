@@ -20,29 +20,29 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     import capo_continuum.types.signal
 
-    out["signal"] = capo_continuum.types.signal.serialize_json(value["signal"])
+    out["signal"] = capo_continuum.types.signal._serialize_json(value["signal"])
     import capo_continuum.types.operator
 
-    out["operator"] = capo_continuum.types.operator.serialize_json(value["operator"])
+    out["operator"] = capo_continuum.types.operator._serialize_json(value["operator"])
     if "value" in value:
         import capo_continuum.types.condition_value
 
-        out["value"] = capo_continuum.types.condition_value.serialize_json(
+        out["value"] = capo_continuum.types.condition_value._serialize_json(
             value["value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("signal") is not None:
         import capo_continuum.types.signal
 
-        out["signal"] = capo_continuum.types.signal.deserialize_json(data["signal"])
+        out["signal"] = capo_continuum.types.signal._deserialize_json(data["signal"])
     else:
         import typing
 
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Condition:
     if data.get("operator") is not None:
         import capo_continuum.types.operator
 
-        out["operator"] = capo_continuum.types.operator.deserialize_json(
+        out["operator"] = capo_continuum.types.operator._deserialize_json(
             data["operator"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Condition:
     if data.get("value") is not None:
         import capo_continuum.types.condition_value
 
-        out["value"] = capo_continuum.types.condition_value.deserialize_json(
+        out["value"] = capo_continuum.types.condition_value._deserialize_json(
             data["value"]
         )
     return out

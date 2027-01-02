@@ -42,7 +42,7 @@ class DescribeQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeQueryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeQueryResponse:
     out: DescribeQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeQueryResponse:
         import capo_cloudtrail.types.query_status
 
         out["query_status"] = (
-            capo_cloudtrail.types.query_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.query_status._deserialize_aws_json_1_1(
                 data["QueryStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeQueryResponse:
         import capo_cloudtrail.types.query_statistics_for_describe_query
 
         out["query_statistics"] = (
-            capo_cloudtrail.types.query_statistics_for_describe_query.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.query_statistics_for_describe_query._deserialize_aws_json_1_1(
                 data["QueryStatistics"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeQueryResponse:
         import capo_cloudtrail.types.delivery_status
 
         out["delivery_status"] = (
-            capo_cloudtrail.types.delivery_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.delivery_status._deserialize_aws_json_1_1(
                 data["DeliveryStatus"]
             )
         )

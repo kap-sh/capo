@@ -11,12 +11,12 @@ ManagedApiList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedApiList:
+def _deserialize_json(data: list) -> ManagedApiList:
     import capo_apiportal.types.managed_api_summary
 
     out: ManagedApiList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.managed_api_summary.deserialize_json(item))
+        out.append(capo_apiportal.types.managed_api_summary._deserialize_json(item))
     return out

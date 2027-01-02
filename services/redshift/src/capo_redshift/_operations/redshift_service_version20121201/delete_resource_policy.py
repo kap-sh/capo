@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceNotFoundFault":
-            raise capo_redshift.errors.resource_not_found_fault.ResourceNotFoundFault.from_query(
+            raise capo_redshift.errors.resource_not_found_fault.ResourceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteResourcePolicy"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_resource_policy_message.serialize_query(
+    capo_redshift.types.delete_resource_policy_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

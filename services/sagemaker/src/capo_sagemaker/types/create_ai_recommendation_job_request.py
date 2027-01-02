@@ -60,7 +60,7 @@ class CreateAIRecommendationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
     out: dict = {}
     if "ai_recommendation_job_name" in value:
         out["AIRecommendationJobName"] = value["ai_recommendation_job_name"]
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
         import capo_sagemaker.types.ai_model_source
 
         out["ModelSource"] = (
-            capo_sagemaker.types.ai_model_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_model_source._serialize_aws_json_1_1(
                 value["model_source"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
         import capo_sagemaker.types.ai_recommendation_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.ai_recommendation_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
         import capo_sagemaker.types.ai_recommendation_performance_target
 
         out["PerformanceTarget"] = (
-            capo_sagemaker.types.ai_recommendation_performance_target.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_performance_target._serialize_aws_json_1_1(
                 value["performance_target"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
         import capo_sagemaker.types.ai_recommendation_inference_specification
 
         out["InferenceSpecification"] = (
-            capo_sagemaker.types.ai_recommendation_inference_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_inference_specification._serialize_aws_json_1_1(
                 value["inference_specification"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
         import capo_sagemaker.types.ai_recommendation_compute_spec
 
         out["ComputeSpec"] = (
-            capo_sagemaker.types.ai_recommendation_compute_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_compute_spec._serialize_aws_json_1_1(
                 value["compute_spec"]
             )
         )
@@ -114,14 +114,14 @@ def serialize_aws_json_1_1(value: CreateAIRecommendationJobRequest) -> dict:
         import capo_sagemaker.types.ai_adapter_source
 
         out["AdapterSource"] = (
-            capo_sagemaker.types.ai_adapter_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_adapter_source._serialize_aws_json_1_1(
                 value["adapter_source"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

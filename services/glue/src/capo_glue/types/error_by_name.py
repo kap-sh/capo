@@ -12,12 +12,12 @@ ErrorByName: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorByName:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorByName:
     out: ErrorByName = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_glue.types.error_detail
 
-        out[key] = capo_glue.types.error_detail.deserialize_aws_json_1_1(value)
+        out[key] = capo_glue.types.error_detail._deserialize_aws_json_1_1(value)
     return out

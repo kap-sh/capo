@@ -11,12 +11,12 @@ QuantumTaskSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuantumTaskSummaryList:
+def _deserialize_json(data: list) -> QuantumTaskSummaryList:
     import capo_braket.types.quantum_task_summary
 
     out: QuantumTaskSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_braket.types.quantum_task_summary.deserialize_json(item))
+        out.append(capo_braket.types.quantum_task_summary._deserialize_json(item))
     return out

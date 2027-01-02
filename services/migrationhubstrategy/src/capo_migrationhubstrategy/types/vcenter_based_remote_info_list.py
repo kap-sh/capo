@@ -11,7 +11,7 @@ VcenterBasedRemoteInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VcenterBasedRemoteInfoList:
+def _deserialize_json(data: list) -> VcenterBasedRemoteInfoList:
     import capo_migrationhubstrategy.types.vcenter_based_remote_info
 
     out: VcenterBasedRemoteInfoList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> VcenterBasedRemoteInfoList:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.vcenter_based_remote_info.deserialize_json(
+            capo_migrationhubstrategy.types.vcenter_based_remote_info._deserialize_json(
                 item
             )
         )

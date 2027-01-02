@@ -21,7 +21,7 @@ class PerformanceInsightsReferenceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceInsightsReferenceData:
+def _deserialize_json(data: dict) -> PerformanceInsightsReferenceData:
     out: PerformanceInsightsReferenceData = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsReferenceData:
         import capo_devops_guru.types.performance_insights_reference_comparison_values
 
         out["comparison_values"] = (
-            capo_devops_guru.types.performance_insights_reference_comparison_values.deserialize_json(
+            capo_devops_guru.types.performance_insights_reference_comparison_values._deserialize_json(
                 data["ComparisonValues"]
             )
         )

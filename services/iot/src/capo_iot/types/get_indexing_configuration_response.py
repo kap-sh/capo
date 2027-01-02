@@ -21,13 +21,13 @@ class GetIndexingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIndexingConfigurationResponse:
+def _deserialize_json(data: dict) -> GetIndexingConfigurationResponse:
     out: GetIndexingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingIndexingConfiguration") is not None:
         import capo_iot.types.thing_indexing_configuration
 
         out["thing_indexing_configuration"] = (
-            capo_iot.types.thing_indexing_configuration.deserialize_json(
+            capo_iot.types.thing_indexing_configuration._deserialize_json(
                 data["thingIndexingConfiguration"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetIndexingConfigurationResponse:
         import capo_iot.types.thing_group_indexing_configuration
 
         out["thing_group_indexing_configuration"] = (
-            capo_iot.types.thing_group_indexing_configuration.deserialize_json(
+            capo_iot.types.thing_group_indexing_configuration._deserialize_json(
                 data["thingGroupIndexingConfiguration"]
             )
         )

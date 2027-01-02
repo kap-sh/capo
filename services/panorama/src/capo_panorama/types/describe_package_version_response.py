@@ -47,7 +47,7 @@ class DescribePackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePackageVersionResponse:
+def _deserialize_json(data: dict) -> DescribePackageVersionResponse:
     out: DescribePackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("OwnerAccount") is not None:
         out["owner_account"] = data["OwnerAccount"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DescribePackageVersionResponse:
     if data.get("RegisteredTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["registered_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["registered_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["RegisteredTime"]
         )
     return out

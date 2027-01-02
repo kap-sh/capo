@@ -16,26 +16,26 @@ class EventSourceMappingLoggingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourceMappingLoggingConfig) -> dict:
+def _serialize_json(value: EventSourceMappingLoggingConfig) -> dict:
     out: dict = {}
     if "system_log_level" in value:
         import capo_lambda.types.event_source_mapping_system_log_level
 
         out["SystemLogLevel"] = (
-            capo_lambda.types.event_source_mapping_system_log_level.serialize_json(
+            capo_lambda.types.event_source_mapping_system_log_level._serialize_json(
                 value["system_log_level"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventSourceMappingLoggingConfig:
+def _deserialize_json(data: dict) -> EventSourceMappingLoggingConfig:
     out: EventSourceMappingLoggingConfig = {}  # type: ignore[typeddict-item]
     if data.get("SystemLogLevel") is not None:
         import capo_lambda.types.event_source_mapping_system_log_level
 
         out["system_log_level"] = (
-            capo_lambda.types.event_source_mapping_system_log_level.deserialize_json(
+            capo_lambda.types.event_source_mapping_system_log_level._deserialize_json(
                 data["SystemLogLevel"]
             )
         )

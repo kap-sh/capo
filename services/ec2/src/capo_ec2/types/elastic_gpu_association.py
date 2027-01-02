@@ -23,7 +23,7 @@ class ElasticGpuAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticGpuAssociation:
+def _deserialize_ec2_query(el: Element) -> ElasticGpuAssociation:
     out: ElasticGpuAssociation = {}  # type: ignore[typeddict-item]
     child_elastic_gpu_id = el.find("elasticGpuId")
     if child_elastic_gpu_id is not None:

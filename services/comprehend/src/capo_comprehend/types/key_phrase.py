@@ -22,7 +22,7 @@ class KeyPhrase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KeyPhrase:
+def _deserialize_aws_json_1_1(data: dict) -> KeyPhrase:
     out: KeyPhrase = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyPhrase:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> KeyPhrase:
+def _deserialize_cbor(data: dict) -> KeyPhrase:
     out: KeyPhrase = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])

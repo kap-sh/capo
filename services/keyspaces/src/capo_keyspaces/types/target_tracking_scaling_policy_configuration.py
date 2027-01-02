@@ -22,7 +22,7 @@ class TargetTrackingScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TargetTrackingScalingPolicyConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TargetTrackingScalingPolicyConfiguration) -> dict:
     out: dict = {}
     out["disableScaleIn"] = value.get("disable_scale_in", False)
     out["scaleInCooldown"] = value.get("scale_in_cooldown", 0)
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: TargetTrackingScalingPolicyConfiguration) -> d
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TargetTrackingScalingPolicyConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> TargetTrackingScalingPolicyConfiguration:
     out: TargetTrackingScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("disableScaleIn") is not None:
         out["disable_scale_in"] = data["disableScaleIn"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> TargetTrackingScalingPolicyConfigura
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetTrackingScalingPolicyConfiguration) -> dict:
+def _serialize_cbor(value: TargetTrackingScalingPolicyConfiguration) -> dict:
     out: dict = {}
     out["disableScaleIn"] = value.get("disable_scale_in", False)
     out["scaleInCooldown"] = value.get("scale_in_cooldown", 0)
@@ -70,7 +70,7 @@ def serialize_cbor(value: TargetTrackingScalingPolicyConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> TargetTrackingScalingPolicyConfiguration:
+def _deserialize_cbor(data: dict) -> TargetTrackingScalingPolicyConfiguration:
     out: TargetTrackingScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("disableScaleIn") is not None:
         out["disable_scale_in"] = data["disableScaleIn"]

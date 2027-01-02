@@ -11,14 +11,14 @@ class KubernetesResourceType(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KubernetesResourceType) -> dict:
+def _serialize_aws_json_1_0(value: KubernetesResourceType) -> dict:
     out: dict = {}
     out["apiVersion"] = value["api_version"]
     out["kind"] = value["kind"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KubernetesResourceType:
+def _deserialize_aws_json_1_0(data: dict) -> KubernetesResourceType:
     out: KubernetesResourceType = {}  # type: ignore[typeddict-item]
     if data.get("apiVersion") is not None:
         out["api_version"] = data["apiVersion"]
@@ -32,14 +32,14 @@ def deserialize_aws_json_1_0(data: dict) -> KubernetesResourceType:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KubernetesResourceType) -> dict:
+def _serialize_cbor(value: KubernetesResourceType) -> dict:
     out: dict = {}
     out["apiVersion"] = value["api_version"]
     out["kind"] = value["kind"]
     return out
 
 
-def deserialize_cbor(data: dict) -> KubernetesResourceType:
+def _deserialize_cbor(data: dict) -> KubernetesResourceType:
     out: KubernetesResourceType = {}  # type: ignore[typeddict-item]
     if data.get("apiVersion") is not None:
         out["api_version"] = data["apiVersion"]

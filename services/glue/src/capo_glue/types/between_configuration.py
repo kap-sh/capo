@@ -13,7 +13,7 @@ class BetweenConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BetweenConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BetweenConfiguration) -> dict:
     out: dict = {}
     if "low_bound_key" in value:
         out["LowBoundKey"] = value["low_bound_key"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: BetweenConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BetweenConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BetweenConfiguration:
     out: BetweenConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LowBoundKey") is not None:
         out["low_bound_key"] = data["LowBoundKey"]

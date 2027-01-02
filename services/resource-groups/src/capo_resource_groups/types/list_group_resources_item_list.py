@@ -11,7 +11,7 @@ ListGroupResourcesItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListGroupResourcesItemList:
+def _deserialize_json(data: list) -> ListGroupResourcesItemList:
     import capo_resource_groups.types.list_group_resources_item
 
     out: ListGroupResourcesItemList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListGroupResourcesItemList:
         if item is None:
             continue
         out.append(
-            capo_resource_groups.types.list_group_resources_item.deserialize_json(item)
+            capo_resource_groups.types.list_group_resources_item._deserialize_json(item)
         )
     return out

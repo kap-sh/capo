@@ -17,7 +17,7 @@ class ListClustersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClustersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListClustersRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

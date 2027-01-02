@@ -13,7 +13,7 @@ OperationTargetsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OperationTargetsMap:
+def _deserialize_aws_json_1_1(data: dict) -> OperationTargetsMap:
     out: OperationTargetsMap = {}
     for key, value in data.items():
         import capo_servicediscovery.types.operation_target_type
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationTargetsMap:
         if value is None:
             continue
         out[
-            capo_servicediscovery.types.operation_target_type.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.operation_target_type._deserialize_aws_json_1_1(
                 key
             )
         ] = value
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> OperationTargetsMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OperationTargetsMap:
+def _deserialize_cbor(data: dict) -> OperationTargetsMap:
     out: OperationTargetsMap = {}
     for key, value in data.items():
         import capo_servicediscovery.types.operation_target_type
 
         if value is None:
             continue
-        out[capo_servicediscovery.types.operation_target_type.deserialize_cbor(key)] = (
-            value
-        )
+        out[
+            capo_servicediscovery.types.operation_target_type._deserialize_cbor(key)
+        ] = value
     return out

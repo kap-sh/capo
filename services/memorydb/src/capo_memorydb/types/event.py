@@ -22,14 +22,14 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Event:
+def _deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:
         out["source_name"] = data["SourceName"]
     if data.get("SourceType") is not None:
         import capo_memorydb.types.source_type
 
-        out["source_type"] = capo_memorydb.types.source_type.deserialize_aws_json_1_1(
+        out["source_type"] = capo_memorydb.types.source_type._deserialize_aws_json_1_1(
             data["SourceType"]
         )
     if data.get("Message") is not None:
@@ -37,19 +37,21 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
     if data.get("Date") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["date"] = capo_memorydb.types.t_stamp.deserialize_aws_json_1_1(data["Date"])
+        out["date"] = capo_memorydb.types.t_stamp._deserialize_aws_json_1_1(
+            data["Date"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Event:
+def _deserialize_cbor(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:
         out["source_name"] = data["SourceName"]
     if data.get("SourceType") is not None:
         import capo_memorydb.types.source_type
 
-        out["source_type"] = capo_memorydb.types.source_type.deserialize_cbor(
+        out["source_type"] = capo_memorydb.types.source_type._deserialize_cbor(
             data["SourceType"]
         )
     if data.get("Message") is not None:
@@ -57,5 +59,5 @@ def deserialize_cbor(data: dict) -> Event:
     if data.get("Date") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["date"] = capo_memorydb.types.t_stamp.deserialize_cbor(data["Date"])
+        out["date"] = capo_memorydb.types.t_stamp._deserialize_cbor(data["Date"])
     return out

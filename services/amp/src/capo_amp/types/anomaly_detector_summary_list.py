@@ -11,12 +11,12 @@ AnomalyDetectorSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnomalyDetectorSummaryList:
+def _deserialize_json(data: list) -> AnomalyDetectorSummaryList:
     import capo_amp.types.anomaly_detector_summary
 
     out: AnomalyDetectorSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amp.types.anomaly_detector_summary.deserialize_json(item))
+        out.append(capo_amp.types.anomaly_detector_summary._deserialize_json(item))
     return out

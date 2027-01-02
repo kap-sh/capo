@@ -24,13 +24,13 @@ class ColombiaAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ColombiaAdditionalInfo:
+def _deserialize_json(data: dict) -> ColombiaAdditionalInfo:
     out: ColombiaAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("responsibilityCodes") is not None:
         import capo_taxsettings.types.colombia_responsabilidades_list
 
         out["responsibility_codes"] = (
-            capo_taxsettings.types.colombia_responsabilidades_list.deserialize_json(
+            capo_taxsettings.types.colombia_responsabilidades_list._deserialize_json(
                 data["responsibilityCodes"]
             )
         )

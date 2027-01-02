@@ -17,27 +17,27 @@ class Detection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Detection:
+def _deserialize_json(data: dict) -> Detection:
     out: Detection = {}  # type: ignore[typeddict-item]
     if data.get("anomaly") is not None:
         import capo_guardduty.types.anomaly
 
-        out["anomaly"] = capo_guardduty.types.anomaly.deserialize_json(data["anomaly"])
+        out["anomaly"] = capo_guardduty.types.anomaly._deserialize_json(data["anomaly"])
     if data.get("sequence") is not None:
         import capo_guardduty.types.sequence
 
-        out["sequence"] = capo_guardduty.types.sequence.deserialize_json(
+        out["sequence"] = capo_guardduty.types.sequence._deserialize_json(
             data["sequence"]
         )
     return out
 
 
-def redact_sensitive(value: Detection) -> dict[str, Any]:
+def _redact_sensitive(value: Detection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sequence" in value:
         import capo_guardduty.types.sequence
 
-        out["sequence"] = capo_guardduty.types.sequence.redact_sensitive(
+        out["sequence"] = capo_guardduty.types.sequence._redact_sensitive(
             value["sequence"]
         )
     return out

@@ -9,7 +9,7 @@ class AlertStateData(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AlertStateData:
+def _deserialize_cbor(data: dict) -> AlertStateData:
     out: AlertStateData = {}  # type: ignore[typeddict-item]
     if data.get("thresholdBreached") is not None:
         out["threshold_breached"] = float(data["thresholdBreached"])

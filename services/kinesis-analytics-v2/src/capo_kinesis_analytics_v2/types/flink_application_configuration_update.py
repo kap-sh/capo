@@ -26,13 +26,13 @@ class FlinkApplicationConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlinkApplicationConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: FlinkApplicationConfigurationUpdate) -> dict:
     out: dict = {}
     if "checkpoint_configuration_update" in value:
         import capo_kinesis_analytics_v2.types.checkpoint_configuration_update
 
         out["CheckpointConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.checkpoint_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.checkpoint_configuration_update._serialize_aws_json_1_1(
                 value["checkpoint_configuration_update"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: FlinkApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.monitoring_configuration_update
 
         out["MonitoringConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.monitoring_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.monitoring_configuration_update._serialize_aws_json_1_1(
                 value["monitoring_configuration_update"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: FlinkApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.parallelism_configuration_update
 
         out["ParallelismConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.parallelism_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.parallelism_configuration_update._serialize_aws_json_1_1(
                 value["parallelism_configuration_update"]
             )
         )

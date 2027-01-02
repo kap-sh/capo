@@ -11,7 +11,7 @@ InstanceHealthCheckResultList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceHealthCheckResultList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceHealthCheckResultList:
     import capo_ecs.types.instance_health_check_result
 
     out: InstanceHealthCheckResultList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstanceHealthCheckResultList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.instance_health_check_result.deserialize_aws_json_1_1(item)
+            capo_ecs.types.instance_health_check_result._deserialize_aws_json_1_1(item)
         )
     return out

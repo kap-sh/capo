@@ -16,7 +16,7 @@ class OutputBand(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputBand:
+def _deserialize_json(data: dict) -> OutputBand:
     out: OutputBand = {}  # type: ignore[typeddict-item]
     if data.get("BandName") is not None:
         out["band_name"] = data["BandName"]

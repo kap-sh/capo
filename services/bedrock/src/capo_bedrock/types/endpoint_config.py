@@ -19,7 +19,7 @@ EndpointConfig: TypeAlias = EndpointConfigSageMakerMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointConfig) -> dict:
+def _serialize_json(value: EndpointConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EndpointConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: EndpointConfig) -> dict:
         import capo_bedrock.types.sage_maker_endpoint
 
         return {
-            "sageMaker": capo_bedrock.types.sage_maker_endpoint.serialize_json(
+            "sageMaker": capo_bedrock.types.sage_maker_endpoint._serialize_json(
                 value["sageMaker"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: EndpointConfig) -> dict:
         raise SerializationError("EndpointConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EndpointConfig:
+def _deserialize_json(data: dict) -> EndpointConfig:
     if data.get("sageMaker") is not None:
         import capo_bedrock.types.sage_maker_endpoint
 
         return {
-            "sageMaker": capo_bedrock.types.sage_maker_endpoint.deserialize_json(
+            "sageMaker": capo_bedrock.types.sage_maker_endpoint._deserialize_json(
                 data["sageMaker"]
             )
         }

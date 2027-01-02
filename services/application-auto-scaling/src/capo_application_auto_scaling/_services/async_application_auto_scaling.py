@@ -168,7 +168,7 @@ class AsyncApplicationAutoScalingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncApplicationAutoScalingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -251,7 +251,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScalingPolicy")
         )
         input_: capo_application_auto_scaling.types.delete_scaling_policy_request.DeleteScalingPolicyRequest = {
@@ -315,7 +315,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduledAction")
         )
         input_: capo_application_auto_scaling.types.delete_scheduled_action_request.DeleteScheduledActionRequest = {
@@ -377,7 +377,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterScalableTarget")
         )
         input_: capo_application_auto_scaling.types.deregister_scalable_target_request.DeregisterScalableTargetRequest = {
@@ -450,7 +450,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalableTargets")
         )
         input_: capo_application_auto_scaling.types.describe_scalable_targets_request.DescribeScalableTargetsRequest = {
@@ -569,7 +569,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingActivities")
         )
         input_: capo_application_auto_scaling.types.describe_scaling_activities_request.DescribeScalingActivitiesRequest = {
@@ -695,7 +695,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingPolicies")
         )
         input_: capo_application_auto_scaling.types.describe_scaling_policies_request.DescribeScalingPoliciesRequest = {
@@ -820,7 +820,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScheduledActions")
         )
         input_: capo_application_auto_scaling.types.describe_scheduled_actions_request.DescribeScheduledActionsRequest = {
@@ -927,7 +927,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPredictiveScalingForecast")
         )
         input_: capo_application_auto_scaling.types.get_predictive_scaling_forecast_request.GetPredictiveScalingForecastRequest = {
@@ -984,7 +984,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_application_auto_scaling.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1063,7 +1063,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutScalingPolicy")
         )
         input_: capo_application_auto_scaling.types.put_scaling_policy_request.PutScalingPolicyRequest = {
@@ -1162,7 +1162,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutScheduledAction")
         )
         input_: capo_application_auto_scaling.types.put_scheduled_action_request.PutScheduledActionRequest = {
@@ -1252,7 +1252,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterScalableTarget")
         )
         input_: capo_application_auto_scaling.types.register_scalable_target_request.RegisterScalableTargetRequest = {
@@ -1322,7 +1322,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_application_auto_scaling.types.tag_resource_request.TagResourceRequest = {
@@ -1378,7 +1378,7 @@ class AsyncApplicationAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_application_auto_scaling.types.untag_resource_request.UntagResourceRequest = {

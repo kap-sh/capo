@@ -14,22 +14,22 @@ class UpdateThemeForStackResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateThemeForStackResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateThemeForStackResult:
     out: UpdateThemeForStackResult = {}  # type: ignore[typeddict-item]
     if data.get("Theme") is not None:
         import capo_appstream.types.theme
 
-        out["theme"] = capo_appstream.types.theme.deserialize_aws_json_1_1(
+        out["theme"] = capo_appstream.types.theme._deserialize_aws_json_1_1(
             data["Theme"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateThemeForStackResult:
+def _deserialize_cbor(data: dict) -> UpdateThemeForStackResult:
     out: UpdateThemeForStackResult = {}  # type: ignore[typeddict-item]
     if data.get("Theme") is not None:
         import capo_appstream.types.theme
 
-        out["theme"] = capo_appstream.types.theme.deserialize_cbor(data["Theme"])
+        out["theme"] = capo_appstream.types.theme._deserialize_cbor(data["Theme"])
     return out

@@ -26,28 +26,30 @@ class CellTowers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CellTowers) -> dict:
+def _serialize_json(value: CellTowers) -> dict:
     out: dict = {}
     if "gsm" in value:
         import capo_iot_wireless.types.gsm_list
 
-        out["Gsm"] = capo_iot_wireless.types.gsm_list.serialize_json(value["gsm"])
+        out["Gsm"] = capo_iot_wireless.types.gsm_list._serialize_json(value["gsm"])
     if "wcdma" in value:
         import capo_iot_wireless.types.wcdma_list
 
-        out["Wcdma"] = capo_iot_wireless.types.wcdma_list.serialize_json(value["wcdma"])
+        out["Wcdma"] = capo_iot_wireless.types.wcdma_list._serialize_json(
+            value["wcdma"]
+        )
     if "tdscdma" in value:
         import capo_iot_wireless.types.tdscdma_list
 
-        out["Tdscdma"] = capo_iot_wireless.types.tdscdma_list.serialize_json(
+        out["Tdscdma"] = capo_iot_wireless.types.tdscdma_list._serialize_json(
             value["tdscdma"]
         )
     if "lte" in value:
         import capo_iot_wireless.types.lte_list
 
-        out["Lte"] = capo_iot_wireless.types.lte_list.serialize_json(value["lte"])
+        out["Lte"] = capo_iot_wireless.types.lte_list._serialize_json(value["lte"])
     if "cdma" in value:
         import capo_iot_wireless.types.cdma_list
 
-        out["Cdma"] = capo_iot_wireless.types.cdma_list.serialize_json(value["cdma"])
+        out["Cdma"] = capo_iot_wireless.types.cdma_list._serialize_json(value["cdma"])
     return out

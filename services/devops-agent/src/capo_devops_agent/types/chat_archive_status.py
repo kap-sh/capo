@@ -9,9 +9,9 @@ ChatArchiveStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatArchiveStatus) -> str:
+def _serialize_json(value: ChatArchiveStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChatArchiveStatus:
+def _deserialize_json(data: str) -> ChatArchiveStatus:
     return cast(ChatArchiveStatus, data)

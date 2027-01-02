@@ -19,14 +19,14 @@ class ActiveDirectoryConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActiveDirectoryConfig) -> dict:
+def _serialize_aws_json_1_1(value: ActiveDirectoryConfig) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["ServiceAccountSecretArn"] = value["service_account_secret_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryConfig:
     out: ActiveDirectoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActiveDirectoryConfig) -> dict:
+def _serialize_cbor(value: ActiveDirectoryConfig) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["ServiceAccountSecretArn"] = value["service_account_secret_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ActiveDirectoryConfig:
+def _deserialize_cbor(data: dict) -> ActiveDirectoryConfig:
     out: ActiveDirectoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]

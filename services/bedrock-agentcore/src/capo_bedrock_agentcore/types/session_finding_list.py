@@ -11,21 +11,21 @@ SessionFindingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SessionFindingList:
+def _deserialize_json(data: list) -> SessionFindingList:
     import capo_bedrock_agentcore.types.session_finding
 
     out: SessionFindingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agentcore.types.session_finding.deserialize_json(item))
+        out.append(capo_bedrock_agentcore.types.session_finding._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SessionFindingList) -> list[Any]:
+def _redact_sensitive(value: SessionFindingList) -> list[Any]:
     import capo_bedrock_agentcore.types.session_finding
 
     return [
-        capo_bedrock_agentcore.types.session_finding.redact_sensitive(item)
+        capo_bedrock_agentcore.types.session_finding._redact_sensitive(item)
         for item in value
     ]

@@ -16,13 +16,13 @@ class UpdateTestGridProjectResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateTestGridProjectResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateTestGridProjectResult:
     out: UpdateTestGridProjectResult = {}  # type: ignore[typeddict-item]
     if data.get("testGridProject") is not None:
         import capo_device_farm.types.test_grid_project
 
         out["test_grid_project"] = (
-            capo_device_farm.types.test_grid_project.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_project._deserialize_aws_json_1_1(
                 data["testGridProject"]
             )
         )

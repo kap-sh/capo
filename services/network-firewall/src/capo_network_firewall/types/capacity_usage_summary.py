@@ -14,13 +14,13 @@ class CapacityUsageSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapacityUsageSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CapacityUsageSummary:
     out: CapacityUsageSummary = {}  # type: ignore[typeddict-item]
     if data.get("CIDRs") is not None:
         import capo_network_firewall.types.cidr_summary
 
         out["cid_rs"] = (
-            capo_network_firewall.types.cidr_summary.deserialize_aws_json_1_0(
+            capo_network_firewall.types.cidr_summary._deserialize_aws_json_1_0(
                 data["CIDRs"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_0(data: dict) -> CapacityUsageSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CapacityUsageSummary:
+def _deserialize_cbor(data: dict) -> CapacityUsageSummary:
     out: CapacityUsageSummary = {}  # type: ignore[typeddict-item]
     if data.get("CIDRs") is not None:
         import capo_network_firewall.types.cidr_summary
 
-        out["cid_rs"] = capo_network_firewall.types.cidr_summary.deserialize_cbor(
+        out["cid_rs"] = capo_network_firewall.types.cidr_summary._deserialize_cbor(
             data["CIDRs"]
         )
     return out

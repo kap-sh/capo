@@ -6,5 +6,5 @@ ActionCompletionStrategy: TypeAlias = Literal["AUTO_COMPLETION_UPON_APPROVAL",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ActionCompletionStrategy:
+def _deserialize_json(data: str) -> ActionCompletionStrategy:
     return cast(ActionCompletionStrategy, data)

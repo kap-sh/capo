@@ -39,31 +39,31 @@ class CreateVPCConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVPCConnectionRequest) -> dict:
+def _serialize_json(value: CreateVPCConnectionRequest) -> dict:
     out: dict = {}
     out["VPCConnectionId"] = value["vpc_connection_id"]
     out["Name"] = value["name"]
     import capo_quicksight.types.subnet_id_list
 
-    out["SubnetIds"] = capo_quicksight.types.subnet_id_list.serialize_json(
+    out["SubnetIds"] = capo_quicksight.types.subnet_id_list._serialize_json(
         value["subnet_ids"]
     )
     import capo_quicksight.types.security_group_id_list
 
     out["SecurityGroupIds"] = (
-        capo_quicksight.types.security_group_id_list.serialize_json(
+        capo_quicksight.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
     if "dns_resolvers" in value:
         import capo_quicksight.types.dns_resolver_list
 
-        out["DnsResolvers"] = capo_quicksight.types.dns_resolver_list.serialize_json(
+        out["DnsResolvers"] = capo_quicksight.types.dns_resolver_list._serialize_json(
             value["dns_resolvers"]
         )
     out["RoleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

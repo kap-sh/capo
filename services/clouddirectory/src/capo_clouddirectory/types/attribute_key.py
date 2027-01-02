@@ -20,7 +20,7 @@ class AttributeKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeKey) -> dict:
+def _serialize_json(value: AttributeKey) -> dict:
     out: dict = {}
     out["SchemaArn"] = value["schema_arn"]
     out["FacetName"] = value["facet_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: AttributeKey) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AttributeKey:
+def _deserialize_json(data: dict) -> AttributeKey:
     out: AttributeKey = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

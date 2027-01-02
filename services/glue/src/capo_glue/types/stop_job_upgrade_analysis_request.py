@@ -17,7 +17,7 @@ class StopJobUpgradeAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopJobUpgradeAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopJobUpgradeAnalysisRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["analysisId"] = value["analysis_id"]

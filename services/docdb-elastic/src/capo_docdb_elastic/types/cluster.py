@@ -49,7 +49,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cluster:
+def _deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_docdb_elastic.types.string_list
 
         out["vpc_security_group_ids"] = (
-            capo_docdb_elastic.types.string_list.deserialize_json(
+            capo_docdb_elastic.types.string_list._deserialize_json(
                 data["vpcSecurityGroupIds"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("subnetIds") is not None:
         import capo_docdb_elastic.types.string_list
 
-        out["subnet_ids"] = capo_docdb_elastic.types.string_list.deserialize_json(
+        out["subnet_ids"] = capo_docdb_elastic.types.string_list._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("shards") is not None:
         import capo_docdb_elastic.types.shard_list
 
-        out["shards"] = capo_docdb_elastic.types.shard_list.deserialize_json(
+        out["shards"] = capo_docdb_elastic.types.shard_list._deserialize_json(
             data["shards"]
         )
     if data.get("backupRetentionPeriod") is not None:

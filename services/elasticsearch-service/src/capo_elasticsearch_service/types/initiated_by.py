@@ -9,5 +9,5 @@ InitiatedBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InitiatedBy:
+def _deserialize_json(data: str) -> InitiatedBy:
     return cast(InitiatedBy, data)

@@ -16,11 +16,11 @@ class BatchGetTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTaskRequest) -> dict:
+def _serialize_json(value: BatchGetTaskRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.batch_get_task_identifiers
 
-    out["identifiers"] = capo_deadline.types.batch_get_task_identifiers.serialize_json(
+    out["identifiers"] = capo_deadline.types.batch_get_task_identifiers._serialize_json(
         value["identifiers"]
     )
     return out

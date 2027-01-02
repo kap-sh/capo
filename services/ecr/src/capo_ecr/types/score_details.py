@@ -14,12 +14,12 @@ class ScoreDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScoreDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ScoreDetails:
     out: ScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("cvss") is not None:
         import capo_ecr.types.cvss_score_details
 
-        out["cvss"] = capo_ecr.types.cvss_score_details.deserialize_aws_json_1_1(
+        out["cvss"] = capo_ecr.types.cvss_score_details._deserialize_aws_json_1_1(
             data["cvss"]
         )
     return out

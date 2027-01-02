@@ -33,7 +33,7 @@ class DirectJDBCSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectJDBCSource) -> dict:
+def _serialize_aws_json_1_1(value: DirectJDBCSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -41,21 +41,23 @@ def serialize_aws_json_1_1(value: DirectJDBCSource) -> dict:
     out["ConnectionName"] = value["connection_name"]
     import capo_glue.types.jdbc_connection_type
 
-    out["ConnectionType"] = capo_glue.types.jdbc_connection_type.serialize_aws_json_1_1(
-        value["connection_type"]
+    out["ConnectionType"] = (
+        capo_glue.types.jdbc_connection_type._serialize_aws_json_1_1(
+            value["connection_type"]
+        )
     )
     if "redshift_tmp_dir" in value:
         out["RedshiftTmpDir"] = value["redshift_tmp_dir"]
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DirectJDBCSource:
+def _deserialize_aws_json_1_1(data: dict) -> DirectJDBCSource:
     out: DirectJDBCSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -77,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectJDBCSource:
         import capo_glue.types.jdbc_connection_type
 
         out["connection_type"] = (
-            capo_glue.types.jdbc_connection_type.deserialize_aws_json_1_1(
+            capo_glue.types.jdbc_connection_type._deserialize_aws_json_1_1(
                 data["ConnectionType"]
             )
         )
@@ -92,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectJDBCSource:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

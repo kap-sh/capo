@@ -22,7 +22,7 @@ class DataSourceSyncJobMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJobMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJobMetrics:
     out: DataSourceSyncJobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("DocumentsAdded") is not None:
         out["documents_added"] = data["DocumentsAdded"]

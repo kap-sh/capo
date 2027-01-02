@@ -52,12 +52,12 @@ class RecordingInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecordingInfo:
+def _deserialize_json(data: dict) -> RecordingInfo:
     out: RecordingInfo = {}  # type: ignore[typeddict-item]
     if data.get("StorageType") is not None:
         import capo_connect.types.storage_type
 
-        out["storage_type"] = capo_connect.types.storage_type.deserialize_json(
+        out["storage_type"] = capo_connect.types.storage_type._deserialize_json(
             data["StorageType"]
         )
     if data.get("Location") is not None:
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> RecordingInfo:
         import capo_connect.types.media_stream_type
 
         out["media_stream_type"] = (
-            capo_connect.types.media_stream_type.deserialize_json(
+            capo_connect.types.media_stream_type._deserialize_json(
                 data["MediaStreamType"]
             )
         )
     if data.get("ParticipantType") is not None:
         import capo_connect.types.participant_type
 
-        out["participant_type"] = capo_connect.types.participant_type.deserialize_json(
+        out["participant_type"] = capo_connect.types.participant_type._deserialize_json(
             data["ParticipantType"]
         )
     if data.get("FragmentStartNumber") is not None:
@@ -83,19 +83,19 @@ def deserialize_json(data: dict) -> RecordingInfo:
     if data.get("StartTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["start_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["start_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["StartTimestamp"]
         )
     if data.get("StopTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["stop_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["stop_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["StopTimestamp"]
         )
     if data.get("Status") is not None:
         import capo_connect.types.recording_status
 
-        out["status"] = capo_connect.types.recording_status.deserialize_json(
+        out["status"] = capo_connect.types.recording_status._deserialize_json(
             data["Status"]
         )
     if data.get("DeletionReason") is not None:

@@ -22,7 +22,7 @@ class GlobalClusterMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalClusterMember:
+def _deserialize_query(el: Element) -> GlobalClusterMember:
     out: GlobalClusterMember = {}  # type: ignore[typeddict-item]
     child_db_cluster_arn = el.find("DBClusterArn")
     if child_db_cluster_arn is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> GlobalClusterMember:
     if child_readers is not None:
         import capo_neptune.types.readers_arn_list
 
-        out["readers"] = capo_neptune.types.readers_arn_list.deserialize_query(
+        out["readers"] = capo_neptune.types.readers_arn_list._deserialize_query(
             child_readers
         )
     child_is_writer = el.find("IsWriter")

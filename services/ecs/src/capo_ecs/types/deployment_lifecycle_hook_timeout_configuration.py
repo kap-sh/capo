@@ -21,7 +21,7 @@ class DeploymentLifecycleHookTimeoutConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentLifecycleHookTimeoutConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentLifecycleHookTimeoutConfiguration) -> dict:
     out: dict = {}
     if "timeout_in_minutes" in value:
         out["timeoutInMinutes"] = value["timeout_in_minutes"]
@@ -29,14 +29,16 @@ def serialize_aws_json_1_1(value: DeploymentLifecycleHookTimeoutConfiguration) -
         import capo_ecs.types.deployment_lifecycle_hook_action
 
         out["action"] = (
-            capo_ecs.types.deployment_lifecycle_hook_action.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_action._serialize_aws_json_1_1(
                 value["action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookTimeoutConfiguration:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DeploymentLifecycleHookTimeoutConfiguration:
     out: DeploymentLifecycleHookTimeoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutInMinutes") is not None:
         out["timeout_in_minutes"] = data["timeoutInMinutes"]
@@ -44,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookTimeoutConfig
         import capo_ecs.types.deployment_lifecycle_hook_action
 
         out["action"] = (
-            capo_ecs.types.deployment_lifecycle_hook_action.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_action._deserialize_aws_json_1_1(
                 data["action"]
             )
         )

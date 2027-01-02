@@ -13,19 +13,23 @@ TransitGatewayNatRuleList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayNatRuleList:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayNatRuleList:
     import capo_ec2.types.transit_gateway_nat_rule
 
     out: TransitGatewayNatRuleList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.transit_gateway_nat_rule.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.transit_gateway_nat_rule._deserialize_ec2_query(child)
+        )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> TransitGatewayNatRuleList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> TransitGatewayNatRuleList:
     import capo_ec2.types.transit_gateway_nat_rule
 
     out: TransitGatewayNatRuleList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.transit_gateway_nat_rule.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.transit_gateway_nat_rule._deserialize_ec2_query(child)
+        )
     return out

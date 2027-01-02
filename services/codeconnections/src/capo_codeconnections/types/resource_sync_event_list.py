@@ -11,7 +11,7 @@ ResourceSyncEventList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
+def _deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
     import capo_codeconnections.types.resource_sync_event
 
     out: ResourceSyncEventList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.resource_sync_event.deserialize_aws_json_1_0(
+            capo_codeconnections.types.resource_sync_event._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourceSyncEventList:
+def _deserialize_cbor(data: list) -> ResourceSyncEventList:
     import capo_codeconnections.types.resource_sync_event
 
     out: ResourceSyncEventList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ResourceSyncEventList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.resource_sync_event.deserialize_cbor(item)
+            capo_codeconnections.types.resource_sync_event._deserialize_cbor(item)
         )
     return out

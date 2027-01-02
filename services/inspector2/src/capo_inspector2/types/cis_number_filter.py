@@ -11,7 +11,7 @@ class CisNumberFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisNumberFilter) -> dict:
+def _serialize_json(value: CisNumberFilter) -> dict:
     out: dict = {}
     if "upper_inclusive" in value:
         out["upperInclusive"] = value["upper_inclusive"]

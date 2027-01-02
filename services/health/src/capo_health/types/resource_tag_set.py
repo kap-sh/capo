@@ -13,7 +13,7 @@ ResourceTagSet: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceTagSet:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceTagSet:
     out: ResourceTagSet = {}
     for key, value in data.items():
         if value is None:
@@ -23,7 +23,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTagSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceTagSet:
+def _deserialize_cbor(data: dict) -> ResourceTagSet:
     out: ResourceTagSet = {}
     for key, value in data.items():
         if value is None:

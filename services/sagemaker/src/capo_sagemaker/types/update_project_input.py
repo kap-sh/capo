@@ -34,7 +34,7 @@ class UpdateProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProjectInput) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["ProjectName"] = value["project_name"]
@@ -44,21 +44,21 @@ def serialize_aws_json_1_1(value: UpdateProjectInput) -> dict:
         import capo_sagemaker.types.service_catalog_provisioning_update_details
 
         out["ServiceCatalogProvisioningUpdateDetails"] = (
-            capo_sagemaker.types.service_catalog_provisioning_update_details.serialize_aws_json_1_1(
+            capo_sagemaker.types.service_catalog_provisioning_update_details._serialize_aws_json_1_1(
                 value["service_catalog_provisioning_update_details"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "template_providers_to_update" in value:
         import capo_sagemaker.types.update_template_provider_list
 
         out["TemplateProvidersToUpdate"] = (
-            capo_sagemaker.types.update_template_provider_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.update_template_provider_list._serialize_aws_json_1_1(
                 value["template_providers_to_update"]
             )
         )

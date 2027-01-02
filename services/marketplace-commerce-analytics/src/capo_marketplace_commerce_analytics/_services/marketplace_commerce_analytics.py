@@ -127,7 +127,7 @@ class MarketplaceCommerceAnalyticsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MarketplaceCommerceAnalyticsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -210,7 +210,7 @@ class MarketplaceCommerceAnalyticsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateDataSet")
         )
         input_: capo_marketplace_commerce_analytics.types.generate_data_set_request.GenerateDataSetRequest = {
@@ -279,7 +279,7 @@ class MarketplaceCommerceAnalyticsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSupportDataExport")
         )
         input_: capo_marketplace_commerce_analytics.types.start_support_data_export_request.StartSupportDataExportRequest = {

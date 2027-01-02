@@ -16,26 +16,26 @@ class SageMakerPipelineParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SageMakerPipelineParameters) -> dict:
+def _serialize_aws_json_1_1(value: SageMakerPipelineParameters) -> dict:
     out: dict = {}
     if "pipeline_parameter_list" in value:
         import capo_cloudwatch_events.types.sage_maker_pipeline_parameter_list
 
         out["PipelineParameterList"] = (
-            capo_cloudwatch_events.types.sage_maker_pipeline_parameter_list.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.sage_maker_pipeline_parameter_list._serialize_aws_json_1_1(
                 value["pipeline_parameter_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SageMakerPipelineParameters:
+def _deserialize_aws_json_1_1(data: dict) -> SageMakerPipelineParameters:
     out: SageMakerPipelineParameters = {}  # type: ignore[typeddict-item]
     if data.get("PipelineParameterList") is not None:
         import capo_cloudwatch_events.types.sage_maker_pipeline_parameter_list
 
         out["pipeline_parameter_list"] = (
-            capo_cloudwatch_events.types.sage_maker_pipeline_parameter_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.sage_maker_pipeline_parameter_list._deserialize_aws_json_1_1(
                 data["PipelineParameterList"]
             )
         )

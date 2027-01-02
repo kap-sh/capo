@@ -11,20 +11,20 @@ AIRecommendationConstraintList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationConstraintList) -> list:
+def _serialize_aws_json_1_1(value: AIRecommendationConstraintList) -> list:
     import capo_sagemaker.types.ai_recommendation_constraint
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.ai_recommendation_constraint.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_constraint._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AIRecommendationConstraintList:
+def _deserialize_aws_json_1_1(data: list) -> AIRecommendationConstraintList:
     import capo_sagemaker.types.ai_recommendation_constraint
 
     out: AIRecommendationConstraintList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AIRecommendationConstraintList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_constraint.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_constraint._deserialize_aws_json_1_1(
                 item
             )
         )

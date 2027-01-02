@@ -16,14 +16,14 @@ class ScalingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScalingConfig) -> dict:
+def _serialize_json(value: ScalingConfig) -> dict:
     out: dict = {}
     if "maximum_concurrency" in value:
         out["MaximumConcurrency"] = value["maximum_concurrency"]
     return out
 
 
-def deserialize_json(data: dict) -> ScalingConfig:
+def _deserialize_json(data: dict) -> ScalingConfig:
     out: ScalingConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaximumConcurrency") is not None:
         out["maximum_concurrency"] = data["MaximumConcurrency"]

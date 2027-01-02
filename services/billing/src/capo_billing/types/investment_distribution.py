@@ -19,18 +19,18 @@ class InvestmentDistribution(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvestmentDistribution) -> dict:
+def _serialize_aws_json_1_0(value: InvestmentDistribution) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     import capo_billing.types.amount
 
-    out["investmentAmount"] = capo_billing.types.amount.serialize_aws_json_1_0(
+    out["investmentAmount"] = capo_billing.types.amount._serialize_aws_json_1_0(
         value["investment_amount"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InvestmentDistribution:
+def _deserialize_aws_json_1_0(data: dict) -> InvestmentDistribution:
     out: InvestmentDistribution = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentDistribution:
     if data.get("investmentAmount") is not None:
         import capo_billing.types.amount
 
-        out["investment_amount"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["investment_amount"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["investmentAmount"]
         )
     else:

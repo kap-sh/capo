@@ -54,7 +54,7 @@ class DescribeAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetResponse:
+def _deserialize_json(data: dict) -> DescribeAssetResponse:
     out: DescribeAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> DescribeAssetResponse:
         import capo_iotsitewise.types.asset_properties
 
         out["asset_properties"] = (
-            capo_iotsitewise.types.asset_properties.deserialize_json(
+            capo_iotsitewise.types.asset_properties._deserialize_json(
                 data["assetProperties"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DescribeAssetResponse:
         import capo_iotsitewise.types.asset_hierarchies
 
         out["asset_hierarchies"] = (
-            capo_iotsitewise.types.asset_hierarchies.deserialize_json(
+            capo_iotsitewise.types.asset_hierarchies._deserialize_json(
                 data["assetHierarchies"]
             )
         )
@@ -98,14 +98,14 @@ def deserialize_json(data: dict) -> DescribeAssetResponse:
         import capo_iotsitewise.types.asset_composite_models
 
         out["asset_composite_models"] = (
-            capo_iotsitewise.types.asset_composite_models.deserialize_json(
+            capo_iotsitewise.types.asset_composite_models._deserialize_json(
                 data["assetCompositeModels"]
             )
         )
     if data.get("assetCreationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["asset_creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["asset_creation_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["assetCreationDate"]
         )
     else:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> DescribeAssetResponse:
         import capo_iotsitewise.types.timestamp
 
         out["asset_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["assetLastUpdateDate"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> DescribeAssetResponse:
     if data.get("assetStatus") is not None:
         import capo_iotsitewise.types.asset_status
 
-        out["asset_status"] = capo_iotsitewise.types.asset_status.deserialize_json(
+        out["asset_status"] = capo_iotsitewise.types.asset_status._deserialize_json(
             data["assetStatus"]
         )
     else:
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> DescribeAssetResponse:
         import capo_iotsitewise.types.asset_composite_model_summaries
 
         out["asset_composite_model_summaries"] = (
-            capo_iotsitewise.types.asset_composite_model_summaries.deserialize_json(
+            capo_iotsitewise.types.asset_composite_model_summaries._deserialize_json(
                 data["assetCompositeModelSummaries"]
             )
         )

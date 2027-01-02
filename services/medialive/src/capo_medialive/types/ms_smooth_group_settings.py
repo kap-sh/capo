@@ -87,7 +87,7 @@ class MsSmoothGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothGroupSettings) -> dict:
+def _serialize_json(value: MsSmoothGroupSettings) -> dict:
     out: dict = {}
     if "acquisition_point_id" in value:
         out["acquisitionPointId"] = value["acquisition_point_id"]
@@ -95,7 +95,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_audio_only_timecode_control
 
         out["audioOnlyTimecodeControl"] = (
-            capo_medialive.types.smooth_group_audio_only_timecode_control.serialize_json(
+            capo_medialive.types.smooth_group_audio_only_timecode_control._serialize_json(
                 value["audio_only_timecode_control"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_certificate_mode
 
         out["certificateMode"] = (
-            capo_medialive.types.smooth_group_certificate_mode.serialize_json(
+            capo_medialive.types.smooth_group_certificate_mode._serialize_json(
                 value["certificate_mode"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "event_id" in value:
@@ -121,7 +121,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_event_id_mode
 
         out["eventIdMode"] = (
-            capo_medialive.types.smooth_group_event_id_mode.serialize_json(
+            capo_medialive.types.smooth_group_event_id_mode._serialize_json(
                 value["event_id_mode"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_event_stop_behavior
 
         out["eventStopBehavior"] = (
-            capo_medialive.types.smooth_group_event_stop_behavior.serialize_json(
+            capo_medialive.types.smooth_group_event_stop_behavior._serialize_json(
                 value["event_stop_behavior"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.input_loss_action_for_ms_smooth_out
 
         out["inputLossAction"] = (
-            capo_medialive.types.input_loss_action_for_ms_smooth_out.serialize_json(
+            capo_medialive.types.input_loss_action_for_ms_smooth_out._serialize_json(
                 value["input_loss_action"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_segmentation_mode
 
         out["segmentationMode"] = (
-            capo_medialive.types.smooth_group_segmentation_mode.serialize_json(
+            capo_medialive.types.smooth_group_segmentation_mode._serialize_json(
                 value["segmentation_mode"]
             )
         )
@@ -163,7 +163,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_sparse_track_type
 
         out["sparseTrackType"] = (
-            capo_medialive.types.smooth_group_sparse_track_type.serialize_json(
+            capo_medialive.types.smooth_group_sparse_track_type._serialize_json(
                 value["sparse_track_type"]
             )
         )
@@ -171,7 +171,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_stream_manifest_behavior
 
         out["streamManifestBehavior"] = (
-            capo_medialive.types.smooth_group_stream_manifest_behavior.serialize_json(
+            capo_medialive.types.smooth_group_stream_manifest_behavior._serialize_json(
                 value["stream_manifest_behavior"]
             )
         )
@@ -181,14 +181,14 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_medialive.types.smooth_group_timestamp_offset_mode
 
         out["timestampOffsetMode"] = (
-            capo_medialive.types.smooth_group_timestamp_offset_mode.serialize_json(
+            capo_medialive.types.smooth_group_timestamp_offset_mode._serialize_json(
                 value["timestamp_offset_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MsSmoothGroupSettings:
+def _deserialize_json(data: dict) -> MsSmoothGroupSettings:
     out: MsSmoothGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("acquisitionPointId") is not None:
         out["acquisition_point_id"] = data["acquisitionPointId"]
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_audio_only_timecode_control
 
         out["audio_only_timecode_control"] = (
-            capo_medialive.types.smooth_group_audio_only_timecode_control.deserialize_json(
+            capo_medialive.types.smooth_group_audio_only_timecode_control._deserialize_json(
                 data["audioOnlyTimecodeControl"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_certificate_mode
 
         out["certificate_mode"] = (
-            capo_medialive.types.smooth_group_certificate_mode.deserialize_json(
+            capo_medialive.types.smooth_group_certificate_mode._deserialize_json(
                 data["certificateMode"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("eventId") is not None:
@@ -222,7 +222,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_event_id_mode
 
         out["event_id_mode"] = (
-            capo_medialive.types.smooth_group_event_id_mode.deserialize_json(
+            capo_medialive.types.smooth_group_event_id_mode._deserialize_json(
                 data["eventIdMode"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_event_stop_behavior
 
         out["event_stop_behavior"] = (
-            capo_medialive.types.smooth_group_event_stop_behavior.deserialize_json(
+            capo_medialive.types.smooth_group_event_stop_behavior._deserialize_json(
                 data["eventStopBehavior"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.input_loss_action_for_ms_smooth_out
 
         out["input_loss_action"] = (
-            capo_medialive.types.input_loss_action_for_ms_smooth_out.deserialize_json(
+            capo_medialive.types.input_loss_action_for_ms_smooth_out._deserialize_json(
                 data["inputLossAction"]
             )
         )
@@ -254,7 +254,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_segmentation_mode
 
         out["segmentation_mode"] = (
-            capo_medialive.types.smooth_group_segmentation_mode.deserialize_json(
+            capo_medialive.types.smooth_group_segmentation_mode._deserialize_json(
                 data["segmentationMode"]
             )
         )
@@ -264,7 +264,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_sparse_track_type
 
         out["sparse_track_type"] = (
-            capo_medialive.types.smooth_group_sparse_track_type.deserialize_json(
+            capo_medialive.types.smooth_group_sparse_track_type._deserialize_json(
                 data["sparseTrackType"]
             )
         )
@@ -272,7 +272,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_stream_manifest_behavior
 
         out["stream_manifest_behavior"] = (
-            capo_medialive.types.smooth_group_stream_manifest_behavior.deserialize_json(
+            capo_medialive.types.smooth_group_stream_manifest_behavior._deserialize_json(
                 data["streamManifestBehavior"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_medialive.types.smooth_group_timestamp_offset_mode
 
         out["timestamp_offset_mode"] = (
-            capo_medialive.types.smooth_group_timestamp_offset_mode.deserialize_json(
+            capo_medialive.types.smooth_group_timestamp_offset_mode._deserialize_json(
                 data["timestampOffsetMode"]
             )
         )

@@ -19,13 +19,13 @@ class ListDiscoveredResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResponse:
     out: ListDiscoveredResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceIdentifiers") is not None:
         import capo_config_service.types.resource_identifier_list
 
         out["resource_identifiers"] = (
-            capo_config_service.types.resource_identifier_list.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_identifier_list._deserialize_aws_json_1_1(
                 data["resourceIdentifiers"]
             )
         )

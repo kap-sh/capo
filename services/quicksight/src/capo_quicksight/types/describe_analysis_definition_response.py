@@ -39,7 +39,7 @@ class DescribeAnalysisDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAnalysisDefinitionResponse:
+def _deserialize_json(data: dict) -> DescribeAnalysisDefinitionResponse:
     out: DescribeAnalysisDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisId") is not None:
         out["analysis_id"] = data["AnalysisId"]
@@ -48,21 +48,23 @@ def deserialize_json(data: dict) -> DescribeAnalysisDefinitionResponse:
     if data.get("Errors") is not None:
         import capo_quicksight.types.analysis_error_list
 
-        out["errors"] = capo_quicksight.types.analysis_error_list.deserialize_json(
+        out["errors"] = capo_quicksight.types.analysis_error_list._deserialize_json(
             data["Errors"]
         )
     if data.get("ResourceStatus") is not None:
         import capo_quicksight.types.resource_status
 
-        out["resource_status"] = capo_quicksight.types.resource_status.deserialize_json(
-            data["ResourceStatus"]
+        out["resource_status"] = (
+            capo_quicksight.types.resource_status._deserialize_json(
+                data["ResourceStatus"]
+            )
         )
     if data.get("ThemeArn") is not None:
         out["theme_arn"] = data["ThemeArn"]
     if data.get("Definition") is not None:
         import capo_quicksight.types.analysis_definition
 
-        out["definition"] = capo_quicksight.types.analysis_definition.deserialize_json(
+        out["definition"] = capo_quicksight.types.analysis_definition._deserialize_json(
             data["Definition"]
         )
     if data.get("RequestId") is not None:
@@ -70,12 +72,12 @@ def deserialize_json(data: dict) -> DescribeAnalysisDefinitionResponse:
     return out
 
 
-def redact_sensitive(value: DescribeAnalysisDefinitionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAnalysisDefinitionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_quicksight.types.analysis_definition
 
-        out["definition"] = capo_quicksight.types.analysis_definition.redact_sensitive(
+        out["definition"] = capo_quicksight.types.analysis_definition._redact_sensitive(
             value["definition"]
         )
     return out

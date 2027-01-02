@@ -29,19 +29,19 @@ class Ec2AsgCapacityIncreaseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.asg_list
 
-    out["asgs"] = capo_arc_region_switch.types.asg_list.serialize_aws_json_1_0(
+    out["asgs"] = capo_arc_region_switch.types.asg_list._serialize_aws_json_1_0(
         value["asgs"]
     )
     if "ungraceful" in value:
         import capo_arc_region_switch.types.ec2_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ec2_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.ec2_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
     import capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach
 
     out["capacityMonitoringApproach"] = (
-        capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach._serialize_aws_json_1_0(
             value.get("capacity_monitoring_approach", "sampledMaxInLast24Hours")
         )
     )
@@ -57,14 +57,14 @@ def serialize_aws_json_1_0(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
         import capo_arc_region_switch.types.wait_elb_target_group_healthy
 
         out["waitELBTargetGroupHealthy"] = (
-            capo_arc_region_switch.types.wait_elb_target_group_healthy.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.wait_elb_target_group_healthy._serialize_aws_json_1_0(
                 value["wait_elb_target_group_healthy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
     out: Ec2AsgCapacityIncreaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
     if data.get("asgs") is not None:
         import capo_arc_region_switch.types.asg_list
 
-        out["asgs"] = capo_arc_region_switch.types.asg_list.deserialize_aws_json_1_0(
+        out["asgs"] = capo_arc_region_switch.types.asg_list._deserialize_aws_json_1_0(
             data["asgs"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
         import capo_arc_region_switch.types.ec2_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ec2_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ec2_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
         import capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach
 
         out["capacity_monitoring_approach"] = (
-            capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach._deserialize_aws_json_1_0(
                 data["capacityMonitoringApproach"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
         import capo_arc_region_switch.types.wait_elb_target_group_healthy
 
         out["wait_elb_target_group_healthy"] = (
-            capo_arc_region_switch.types.wait_elb_target_group_healthy.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.wait_elb_target_group_healthy._deserialize_aws_json_1_0(
                 data["waitELBTargetGroupHealthy"]
             )
         )
@@ -112,23 +112,23 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
+def _serialize_cbor(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.asg_list
 
-    out["asgs"] = capo_arc_region_switch.types.asg_list.serialize_cbor(value["asgs"])
+    out["asgs"] = capo_arc_region_switch.types.asg_list._serialize_cbor(value["asgs"])
     if "ungraceful" in value:
         import capo_arc_region_switch.types.ec2_ungraceful
 
-        out["ungraceful"] = capo_arc_region_switch.types.ec2_ungraceful.serialize_cbor(
+        out["ungraceful"] = capo_arc_region_switch.types.ec2_ungraceful._serialize_cbor(
             value["ungraceful"]
         )
     out["targetPercent"] = value.get("target_percent", 100)
     import capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach
 
     out["capacityMonitoringApproach"] = (
-        capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach.serialize_cbor(
+        capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach._serialize_cbor(
             value.get("capacity_monitoring_approach", "sampledMaxInLast24Hours")
         )
     )
@@ -136,14 +136,14 @@ def serialize_cbor(value: Ec2AsgCapacityIncreaseConfiguration) -> dict:
         import capo_arc_region_switch.types.wait_elb_target_group_healthy
 
         out["waitELBTargetGroupHealthy"] = (
-            capo_arc_region_switch.types.wait_elb_target_group_healthy.serialize_cbor(
+            capo_arc_region_switch.types.wait_elb_target_group_healthy._serialize_cbor(
                 value["wait_elb_target_group_healthy"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
+def _deserialize_cbor(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
     out: Ec2AsgCapacityIncreaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
     if data.get("asgs") is not None:
         import capo_arc_region_switch.types.asg_list
 
-        out["asgs"] = capo_arc_region_switch.types.asg_list.deserialize_cbor(
+        out["asgs"] = capo_arc_region_switch.types.asg_list._deserialize_cbor(
             data["asgs"]
         )
     else:
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
         import capo_arc_region_switch.types.ec2_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ec2_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.ec2_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_cbor(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
         import capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach
 
         out["capacity_monitoring_approach"] = (
-            capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach.deserialize_cbor(
+            capo_arc_region_switch.types.ec2_asg_capacity_monitoring_approach._deserialize_cbor(
                 data["capacityMonitoringApproach"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_cbor(data: dict) -> Ec2AsgCapacityIncreaseConfiguration:
         import capo_arc_region_switch.types.wait_elb_target_group_healthy
 
         out["wait_elb_target_group_healthy"] = (
-            capo_arc_region_switch.types.wait_elb_target_group_healthy.deserialize_cbor(
+            capo_arc_region_switch.types.wait_elb_target_group_healthy._deserialize_cbor(
                 data["waitELBTargetGroupHealthy"]
             )
         )

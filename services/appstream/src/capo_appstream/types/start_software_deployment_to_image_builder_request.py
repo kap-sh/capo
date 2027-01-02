@@ -17,7 +17,9 @@ class StartSoftwareDeploymentToImageBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSoftwareDeploymentToImageBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: StartSoftwareDeploymentToImageBuilderRequest,
+) -> dict:
     out: dict = {}
     if "image_builder_name" in value:
         out["ImageBuilderName"] = value["image_builder_name"]
@@ -27,7 +29,7 @@ def serialize_aws_json_1_1(value: StartSoftwareDeploymentToImageBuilderRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartSoftwareDeploymentToImageBuilderRequest) -> dict:
+def _serialize_cbor(value: StartSoftwareDeploymentToImageBuilderRequest) -> dict:
     out: dict = {}
     if "image_builder_name" in value:
         out["ImageBuilderName"] = value["image_builder_name"]

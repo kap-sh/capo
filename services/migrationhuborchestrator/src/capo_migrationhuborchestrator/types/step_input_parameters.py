@@ -13,23 +13,23 @@ StepInputParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: StepInputParameters) -> dict:
+def _serialize_json(input_to_serialize: StepInputParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_migrationhuborchestrator.types.step_input
 
-        out[key] = capo_migrationhuborchestrator.types.step_input.serialize_json(value)
+        out[key] = capo_migrationhuborchestrator.types.step_input._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> StepInputParameters:
+def _deserialize_json(data: dict) -> StepInputParameters:
     out: StepInputParameters = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_migrationhuborchestrator.types.step_input
 
-        out[key] = capo_migrationhuborchestrator.types.step_input.deserialize_json(
+        out[key] = capo_migrationhuborchestrator.types.step_input._deserialize_json(
             value
         )
     return out

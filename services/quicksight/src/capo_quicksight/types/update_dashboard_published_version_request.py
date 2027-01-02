@@ -22,6 +22,6 @@ class UpdateDashboardPublishedVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardPublishedVersionRequest) -> dict:
+def _serialize_json(value: UpdateDashboardPublishedVersionRequest) -> dict:
     out: dict = {}
     return out

@@ -52,7 +52,7 @@ class CreateWorkloadIdentityTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateWorkloadIdentityTemplateRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -65,7 +65,7 @@ def serialize_query(
     if "resource_scope" in value:
         import capo_iam.types.workload_identity_resource_scope_type
 
-        capo_iam.types.workload_identity_resource_scope_type.serialize_query(
+        capo_iam.types.workload_identity_resource_scope_type._serialize_query(
             value["resource_scope"], pairs, f"{key_prefix}ResourceScope"
         )
     if "workload_identity_provider_arn" in value:
@@ -86,12 +86,12 @@ def serialize_query(
     if "tags" in value:
         import capo_iam.types.tag_list_type
 
-        capo_iam.types.tag_list_type.serialize_query(
+        capo_iam.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "template_definition" in value:
         import capo_iam.types.workload_identity_template_definition_type
 
-        capo_iam.types.workload_identity_template_definition_type.serialize_query(
+        capo_iam.types.workload_identity_template_definition_type._serialize_query(
             value["template_definition"], pairs, f"{key_prefix}TemplateDefinition"
         )

@@ -23,13 +23,13 @@ class SyntheticDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SyntheticDataConfiguration:
+def _deserialize_json(data: dict) -> SyntheticDataConfiguration:
     out: SyntheticDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("syntheticDataParameters") is not None:
         import capo_cleanroomsml.types.ml_synthetic_data_parameters
 
         out["synthetic_data_parameters"] = (
-            capo_cleanroomsml.types.ml_synthetic_data_parameters.deserialize_json(
+            capo_cleanroomsml.types.ml_synthetic_data_parameters._deserialize_json(
                 data["syntheticDataParameters"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SyntheticDataConfiguration:
         import capo_cleanroomsml.types.synthetic_data_evaluation_scores
 
         out["synthetic_data_evaluation_scores"] = (
-            capo_cleanroomsml.types.synthetic_data_evaluation_scores.deserialize_json(
+            capo_cleanroomsml.types.synthetic_data_evaluation_scores._deserialize_json(
                 data["syntheticDataEvaluationScores"]
             )
         )

@@ -29,13 +29,13 @@ class QueueSnapshotUtilizationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueueSnapshotUtilizationDetail:
+def _deserialize_json(data: dict) -> QueueSnapshotUtilizationDetail:
     out: QueueSnapshotUtilizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("totalCapacityUsage") is not None:
         import capo_batch.types.queue_snapshot_capacity_usage_list
 
         out["total_capacity_usage"] = (
-            capo_batch.types.queue_snapshot_capacity_usage_list.deserialize_json(
+            capo_batch.types.queue_snapshot_capacity_usage_list._deserialize_json(
                 data["totalCapacityUsage"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> QueueSnapshotUtilizationDetail:
         import capo_batch.types.fairshare_utilization_detail
 
         out["fairshare_utilization"] = (
-            capo_batch.types.fairshare_utilization_detail.deserialize_json(
+            capo_batch.types.fairshare_utilization_detail._deserialize_json(
                 data["fairshareUtilization"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> QueueSnapshotUtilizationDetail:
         import capo_batch.types.quota_share_utilization_detail
 
         out["quota_share_utilization"] = (
-            capo_batch.types.quota_share_utilization_detail.deserialize_json(
+            capo_batch.types.quota_share_utilization_detail._deserialize_json(
                 data["quotaShareUtilization"]
             )
         )

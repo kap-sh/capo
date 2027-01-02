@@ -16,7 +16,7 @@ class AssistantCapabilityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantCapabilityConfiguration:
+def _deserialize_json(data: dict) -> AssistantCapabilityConfiguration:
     out: AssistantCapabilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

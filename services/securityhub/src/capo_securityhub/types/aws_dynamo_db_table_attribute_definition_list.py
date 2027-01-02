@@ -11,20 +11,20 @@ AwsDynamoDbTableAttributeDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableAttributeDefinitionList) -> list:
+def _serialize_json(value: AwsDynamoDbTableAttributeDefinitionList) -> list:
     import capo_securityhub.types.aws_dynamo_db_table_attribute_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_attribute_definition.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_attribute_definition._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsDynamoDbTableAttributeDefinitionList:
+def _deserialize_json(data: list) -> AwsDynamoDbTableAttributeDefinitionList:
     import capo_securityhub.types.aws_dynamo_db_table_attribute_definition
 
     out: AwsDynamoDbTableAttributeDefinitionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsDynamoDbTableAttributeDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_attribute_definition.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_attribute_definition._deserialize_json(
                 item
             )
         )

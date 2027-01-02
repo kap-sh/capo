@@ -24,13 +24,13 @@ class CodeSecurityScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSecurityScanConfiguration) -> dict:
+def _serialize_json(value: CodeSecurityScanConfiguration) -> dict:
     out: dict = {}
     if "periodic_scan_configuration" in value:
         import capo_inspector2.types.periodic_scan_configuration
 
         out["periodicScanConfiguration"] = (
-            capo_inspector2.types.periodic_scan_configuration.serialize_json(
+            capo_inspector2.types.periodic_scan_configuration._serialize_json(
                 value["periodic_scan_configuration"]
             )
         )
@@ -38,25 +38,27 @@ def serialize_json(value: CodeSecurityScanConfiguration) -> dict:
         import capo_inspector2.types.continuous_integration_scan_configuration
 
         out["continuousIntegrationScanConfiguration"] = (
-            capo_inspector2.types.continuous_integration_scan_configuration.serialize_json(
+            capo_inspector2.types.continuous_integration_scan_configuration._serialize_json(
                 value["continuous_integration_scan_configuration"]
             )
         )
     import capo_inspector2.types.rule_set_categories
 
-    out["ruleSetCategories"] = capo_inspector2.types.rule_set_categories.serialize_json(
-        value["rule_set_categories"]
+    out["ruleSetCategories"] = (
+        capo_inspector2.types.rule_set_categories._serialize_json(
+            value["rule_set_categories"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodeSecurityScanConfiguration:
+def _deserialize_json(data: dict) -> CodeSecurityScanConfiguration:
     out: CodeSecurityScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("periodicScanConfiguration") is not None:
         import capo_inspector2.types.periodic_scan_configuration
 
         out["periodic_scan_configuration"] = (
-            capo_inspector2.types.periodic_scan_configuration.deserialize_json(
+            capo_inspector2.types.periodic_scan_configuration._deserialize_json(
                 data["periodicScanConfiguration"]
             )
         )
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> CodeSecurityScanConfiguration:
         import capo_inspector2.types.continuous_integration_scan_configuration
 
         out["continuous_integration_scan_configuration"] = (
-            capo_inspector2.types.continuous_integration_scan_configuration.deserialize_json(
+            capo_inspector2.types.continuous_integration_scan_configuration._deserialize_json(
                 data["continuousIntegrationScanConfiguration"]
             )
         )
@@ -72,7 +74,7 @@ def deserialize_json(data: dict) -> CodeSecurityScanConfiguration:
         import capo_inspector2.types.rule_set_categories
 
         out["rule_set_categories"] = (
-            capo_inspector2.types.rule_set_categories.deserialize_json(
+            capo_inspector2.types.rule_set_categories._deserialize_json(
                 data["ruleSetCategories"]
             )
         )

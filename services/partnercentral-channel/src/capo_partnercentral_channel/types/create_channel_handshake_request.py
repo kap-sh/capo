@@ -33,12 +33,12 @@ class CreateChannelHandshakeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateChannelHandshakeRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateChannelHandshakeRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_channel.types.handshake_type
 
     out["handshakeType"] = (
-        capo_partnercentral_channel.types.handshake_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.handshake_type._serialize_aws_json_1_0(
             value["handshake_type"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: CreateChannelHandshakeRequest) -> dict:
         import capo_partnercentral_channel.types.channel_handshake_payload
 
         out["payload"] = (
-            capo_partnercentral_channel.types.channel_handshake_payload.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_handshake_payload._serialize_aws_json_1_0(
                 value["payload"]
             )
         )
@@ -57,7 +57,9 @@ def serialize_aws_json_1_0(value: CreateChannelHandshakeRequest) -> dict:
     if "tags" in value:
         import capo_partnercentral_channel.types.tag_list
 
-        out["tags"] = capo_partnercentral_channel.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["tags"] = (
+            capo_partnercentral_channel.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     return out

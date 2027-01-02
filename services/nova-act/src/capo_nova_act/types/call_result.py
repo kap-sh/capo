@@ -17,24 +17,24 @@ class CallResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallResult) -> dict:
+def _serialize_json(value: CallResult) -> dict:
     out: dict = {}
     if "call_id" in value:
         out["callId"] = value["call_id"]
     import capo_nova_act.types.call_result_contents
 
-    out["content"] = capo_nova_act.types.call_result_contents.serialize_json(
+    out["content"] = capo_nova_act.types.call_result_contents._serialize_json(
         value["content"]
     )
     return out
 
 
-def redact_sensitive(value: CallResult) -> dict[str, Any]:
+def _redact_sensitive(value: CallResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_nova_act.types.call_result_contents
 
-        out["content"] = capo_nova_act.types.call_result_contents.redact_sensitive(
+        out["content"] = capo_nova_act.types.call_result_contents._redact_sensitive(
             value["content"]
         )
     return out

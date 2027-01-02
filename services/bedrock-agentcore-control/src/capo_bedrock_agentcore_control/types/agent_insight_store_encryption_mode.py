@@ -10,9 +10,9 @@ AgentInsightStoreEncryptionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentInsightStoreEncryptionMode) -> str:
+def _serialize_json(value: AgentInsightStoreEncryptionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentInsightStoreEncryptionMode:
+def _deserialize_json(data: str) -> AgentInsightStoreEncryptionMode:
     return cast(AgentInsightStoreEncryptionMode, data)

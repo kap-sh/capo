@@ -20,7 +20,7 @@ class RecoveryInstanceDisk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstanceDisk:
+def _deserialize_json(data: dict) -> RecoveryInstanceDisk:
     out: RecoveryInstanceDisk = {}  # type: ignore[typeddict-item]
     if data.get("internalDeviceName") is not None:
         out["internal_device_name"] = data["internalDeviceName"]

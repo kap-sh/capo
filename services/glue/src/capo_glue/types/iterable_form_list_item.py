@@ -25,7 +25,7 @@ class IterableFormListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IterableFormListItem:
+def _deserialize_aws_json_1_1(data: dict) -> IterableFormListItem:
     out: IterableFormListItem = {}  # type: ignore[typeddict-item]
     if data.get("ItemId") is not None:
         out["item_id"] = data["ItemId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> IterableFormListItem:
         import capo_glue.types.glossary_term_id_output_list
 
         out["glossary_terms"] = (
-            capo_glue.types.glossary_term_id_output_list.deserialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list._deserialize_aws_json_1_1(
                 data["GlossaryTerms"]
             )
         )

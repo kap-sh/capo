@@ -25,7 +25,7 @@ class CreateTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTaskResponse:
+def _deserialize_json(data: dict) -> CreateTaskResponse:
     out: CreateTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskName") is not None:
         out["task_name"] = data["taskName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CreateTaskResponse:
     if data.get("status") is not None:
         import capo_iotsitewise.types.resource_status
 
-        out["status"] = capo_iotsitewise.types.resource_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.resource_status._deserialize_json(
             data["status"]
         )
     else:

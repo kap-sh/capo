@@ -61,7 +61,7 @@ class CreateEndpointGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEndpointGroupRequest) -> dict:
     out: dict = {}
     out["ListenerArn"] = value["listener_arn"]
     out["EndpointGroupRegion"] = value["endpoint_group_region"]
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: CreateEndpointGroupRequest) -> dict:
         import capo_global_accelerator.types.endpoint_configurations
 
         out["EndpointConfigurations"] = (
-            capo_global_accelerator.types.endpoint_configurations.serialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_configurations._serialize_aws_json_1_1(
                 value["endpoint_configurations"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: CreateEndpointGroupRequest) -> dict:
         import capo_global_accelerator.types.health_check_protocol
 
         out["HealthCheckProtocol"] = (
-            capo_global_accelerator.types.health_check_protocol.serialize_aws_json_1_1(
+            capo_global_accelerator.types.health_check_protocol._serialize_aws_json_1_1(
                 value["health_check_protocol"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: CreateEndpointGroupRequest) -> dict:
         import capo_global_accelerator.types.port_overrides
 
         out["PortOverrides"] = (
-            capo_global_accelerator.types.port_overrides.serialize_aws_json_1_1(
+            capo_global_accelerator.types.port_overrides._serialize_aws_json_1_1(
                 value["port_overrides"]
             )
         )

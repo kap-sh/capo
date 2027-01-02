@@ -16,22 +16,22 @@ class ToolRemovalBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolRemovalBlock) -> dict:
+def _serialize_json(value: ToolRemovalBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.tool_reference
 
-    out["tool"] = capo_bedrock_runtime.types.tool_reference.serialize_json(
+    out["tool"] = capo_bedrock_runtime.types.tool_reference._serialize_json(
         value["tool"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ToolRemovalBlock:
+def _deserialize_json(data: dict) -> ToolRemovalBlock:
     out: ToolRemovalBlock = {}  # type: ignore[typeddict-item]
     if data.get("tool") is not None:
         import capo_bedrock_runtime.types.tool_reference
 
-        out["tool"] = capo_bedrock_runtime.types.tool_reference.deserialize_json(
+        out["tool"] = capo_bedrock_runtime.types.tool_reference._deserialize_json(
             data["tool"]
         )
     else:

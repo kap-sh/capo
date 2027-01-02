@@ -68,7 +68,7 @@ class ConnectionPreferences:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConnectionPreferences")
         )
         input_: capo_partnercentral_account.types.get_connection_preferences_request.GetConnectionPreferencesRequest = {
@@ -125,7 +125,7 @@ class ConnectionPreferences:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConnectionPreferences")
         )
         input_: capo_partnercentral_account.types.update_connection_preferences_request.UpdateConnectionPreferencesRequest = {
@@ -185,7 +185,7 @@ class AsyncConnectionPreferences:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConnectionPreferences")
         )
         input_: capo_partnercentral_account.types.get_connection_preferences_request.GetConnectionPreferencesRequest = {
@@ -243,7 +243,7 @@ class AsyncConnectionPreferences:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateConnectionPreferences")
         )
         input_: capo_partnercentral_account.types.update_connection_preferences_request.UpdateConnectionPreferencesRequest = {

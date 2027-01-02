@@ -16,7 +16,7 @@ class EntitlementAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitlementAttribute) -> dict:
+def _serialize_aws_json_1_1(value: EntitlementAttribute) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EntitlementAttribute) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntitlementAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> EntitlementAttribute:
     out: EntitlementAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntitlementAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntitlementAttribute) -> dict:
+def _serialize_cbor(value: EntitlementAttribute) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: EntitlementAttribute) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EntitlementAttribute:
+def _deserialize_cbor(data: dict) -> EntitlementAttribute:
     out: EntitlementAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

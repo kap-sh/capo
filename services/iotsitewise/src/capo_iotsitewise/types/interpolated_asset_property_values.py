@@ -11,7 +11,7 @@ InterpolatedAssetPropertyValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InterpolatedAssetPropertyValues:
+def _deserialize_json(data: list) -> InterpolatedAssetPropertyValues:
     import capo_iotsitewise.types.interpolated_asset_property_value
 
     out: InterpolatedAssetPropertyValues = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InterpolatedAssetPropertyValues:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.interpolated_asset_property_value.deserialize_json(
+            capo_iotsitewise.types.interpolated_asset_property_value._deserialize_json(
                 item
             )
         )

@@ -11,19 +11,19 @@ StageList: TypeAlias = list["capo_cloudformation.types.template_stage.TemplateSt
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StageList:
+def _deserialize_query(el: Element) -> StageList:
     import capo_cloudformation.types.template_stage
 
     out: StageList = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.template_stage.deserialize_query(child))
+        out.append(capo_cloudformation.types.template_stage._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> StageList:
+def _deserialize_query_flat(parent: Element, tag: str) -> StageList:
     import capo_cloudformation.types.template_stage
 
     out: StageList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.template_stage.deserialize_query(child))
+        out.append(capo_cloudformation.types.template_stage._deserialize_query(child))
     return out

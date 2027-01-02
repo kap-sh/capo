@@ -9,9 +9,9 @@ TaskTemplateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateStatus) -> str:
+def _serialize_json(value: TaskTemplateStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TaskTemplateStatus:
+def _deserialize_json(data: str) -> TaskTemplateStatus:
     return cast(TaskTemplateStatus, data)

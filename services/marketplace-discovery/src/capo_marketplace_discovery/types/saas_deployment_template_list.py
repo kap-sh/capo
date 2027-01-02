@@ -11,7 +11,7 @@ SaasDeploymentTemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SaasDeploymentTemplateList:
+def _deserialize_json(data: list) -> SaasDeploymentTemplateList:
     import capo_marketplace_discovery.types.saas_deployment_template
 
     out: SaasDeploymentTemplateList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SaasDeploymentTemplateList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.saas_deployment_template.deserialize_json(
+            capo_marketplace_discovery.types.saas_deployment_template._deserialize_json(
                 item
             )
         )

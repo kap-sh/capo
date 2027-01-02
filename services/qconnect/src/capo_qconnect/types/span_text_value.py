@@ -22,7 +22,7 @@ class SpanTextValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanTextValue:
+def _deserialize_json(data: dict) -> SpanTextValue:
     out: SpanTextValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -31,28 +31,28 @@ def deserialize_json(data: dict) -> SpanTextValue:
     if data.get("citations") is not None:
         import capo_qconnect.types.span_citation_list
 
-        out["citations"] = capo_qconnect.types.span_citation_list.deserialize_json(
+        out["citations"] = capo_qconnect.types.span_citation_list._deserialize_json(
             data["citations"]
         )
     if data.get("aiGuardrailAssessment") is not None:
         import capo_qconnect.types.ai_guardrail_assessment
 
         out["ai_guardrail_assessment"] = (
-            capo_qconnect.types.ai_guardrail_assessment.deserialize_json(
+            capo_qconnect.types.ai_guardrail_assessment._deserialize_json(
                 data["aiGuardrailAssessment"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SpanTextValue) -> dict[str, Any]:
+def _redact_sensitive(value: SpanTextValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"
     if "citations" in value:
         import capo_qconnect.types.span_citation_list
 
-        out["citations"] = capo_qconnect.types.span_citation_list.redact_sensitive(
+        out["citations"] = capo_qconnect.types.span_citation_list._redact_sensitive(
             value["citations"]
         )
     return out

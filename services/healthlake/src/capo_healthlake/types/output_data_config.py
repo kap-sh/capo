@@ -19,7 +19,7 @@ OutputDataConfig: TypeAlias = OutputDataConfigS3ConfigurationMember | UnknownUni
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutputDataConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
         import capo_healthlake.types.s3_configuration
 
         return {
-            "S3Configuration": capo_healthlake.types.s3_configuration.serialize_aws_json_1_0(
+            "S3Configuration": capo_healthlake.types.s3_configuration._serialize_aws_json_1_0(
                 value["S3Configuration"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: OutputDataConfig) -> dict:
         raise SerializationError("OutputDataConfig: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> OutputDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> OutputDataConfig:
     if data.get("S3Configuration") is not None:
         import capo_healthlake.types.s3_configuration
 
         return {
-            "S3Configuration": capo_healthlake.types.s3_configuration.deserialize_aws_json_1_0(
+            "S3Configuration": capo_healthlake.types.s3_configuration._deserialize_aws_json_1_0(
                 data["S3Configuration"]
             )
         }

@@ -51,47 +51,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_bedrock_runtime.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_bedrock_runtime.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ModelErrorException":
-            raise capo_bedrock_runtime.errors.model_error_exception.ModelErrorException.from_json(
+            raise capo_bedrock_runtime.errors.model_error_exception.ModelErrorException._from_json(
                 data, message, response=response
             )
         case "ModelNotReadyException":
-            raise capo_bedrock_runtime.errors.model_not_ready_exception.ModelNotReadyException.from_json(
+            raise capo_bedrock_runtime.errors.model_not_ready_exception.ModelNotReadyException._from_json(
                 data, message, response=response
             )
         case "ModelStreamErrorException":
-            raise capo_bedrock_runtime.errors.model_stream_error_exception.ModelStreamErrorException.from_json(
+            raise capo_bedrock_runtime.errors.model_stream_error_exception.ModelStreamErrorException._from_json(
                 data, message, response=response
             )
         case "ModelTimeoutException":
-            raise capo_bedrock_runtime.errors.model_timeout_exception.ModelTimeoutException.from_json(
+            raise capo_bedrock_runtime.errors.model_timeout_exception.ModelTimeoutException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_bedrock_runtime.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_bedrock_runtime.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_bedrock_runtime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_bedrock_runtime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_bedrock_runtime.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_bedrock_runtime.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_bedrock_runtime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_bedrock_runtime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_bedrock_runtime.errors.validation_exception.ValidationException.from_json(
+            raise capo_bedrock_runtime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -103,7 +103,7 @@ def handle_response(
 ) -> capo_bedrock_runtime.types.invoke_model_with_response_stream_response.InvokeModelWithResponseStreamResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_bedrock_runtime.types.response_stream.deserialize_event_json,
+        capo_bedrock_runtime.types.response_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -116,13 +116,13 @@ def handle_response(
         out["content_type"] = ""
     if "X-Amzn-Bedrock-PerformanceConfig-Latency" in response.headers:
         out["performance_config_latency"] = (
-            capo_bedrock_runtime.types.performance_config_latency.deserialize_json(
+            capo_bedrock_runtime.types.performance_config_latency._deserialize_json(
                 response.headers["X-Amzn-Bedrock-PerformanceConfig-Latency"]
             )
         )
     if "X-Amzn-Bedrock-Service-Tier" in response.headers:
         out["service_tier"] = (
-            capo_bedrock_runtime.types.service_tier_type.deserialize_json(
+            capo_bedrock_runtime.types.service_tier_type._deserialize_json(
                 response.headers["X-Amzn-Bedrock-Service-Tier"]
             )
         )
@@ -134,7 +134,7 @@ async def async_handle_response(
 ) -> capo_bedrock_runtime.types.invoke_model_with_response_stream_response.InvokeModelWithResponseStreamResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_bedrock_runtime.types.response_stream.deserialize_event_json,
+        capo_bedrock_runtime.types.response_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -149,13 +149,13 @@ async def async_handle_response(
         out["content_type"] = ""
     if "X-Amzn-Bedrock-PerformanceConfig-Latency" in response.headers:
         out["performance_config_latency"] = (
-            capo_bedrock_runtime.types.performance_config_latency.deserialize_json(
+            capo_bedrock_runtime.types.performance_config_latency._deserialize_json(
                 response.headers["X-Amzn-Bedrock-PerformanceConfig-Latency"]
             )
         )
     if "X-Amzn-Bedrock-Service-Tier" in response.headers:
         out["service_tier"] = (
-            capo_bedrock_runtime.types.service_tier_type.deserialize_json(
+            capo_bedrock_runtime.types.service_tier_type._deserialize_json(
                 response.headers["X-Amzn-Bedrock-Service-Tier"]
             )
         )
@@ -220,7 +220,7 @@ def build_request(
         headers["X-Amzn-Bedrock-Accept"] = input_["accept"]
     if "trace" in input_:
         headers["X-Amzn-Bedrock-Trace"] = (
-            capo_bedrock_runtime.types.trace.serialize_json(input_["trace"])
+            capo_bedrock_runtime.types.trace._serialize_json(input_["trace"])
         )
     if "guardrail_identifier" in input_:
         headers["X-Amzn-Bedrock-GuardrailIdentifier"] = input_["guardrail_identifier"]
@@ -228,13 +228,13 @@ def build_request(
         headers["X-Amzn-Bedrock-GuardrailVersion"] = input_["guardrail_version"]
     if "performance_config_latency" in input_:
         headers["X-Amzn-Bedrock-PerformanceConfig-Latency"] = (
-            capo_bedrock_runtime.types.performance_config_latency.serialize_json(
+            capo_bedrock_runtime.types.performance_config_latency._serialize_json(
                 input_["performance_config_latency"]
             )
         )
     if "service_tier" in input_:
         headers["X-Amzn-Bedrock-Service-Tier"] = (
-            capo_bedrock_runtime.types.service_tier_type.serialize_json(
+            capo_bedrock_runtime.types.service_tier_type._serialize_json(
                 input_["service_tier"]
             )
         )

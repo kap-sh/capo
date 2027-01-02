@@ -19,7 +19,7 @@ PrincipalInput: TypeAlias = PrincipalInputIamMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrincipalInput) -> dict:
+def _serialize_aws_json_1_1(value: PrincipalInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrincipalInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: PrincipalInput) -> dict:
         import capo_redshift_serverless.types.iam_principal_input
 
         return {
-            "iam": capo_redshift_serverless.types.iam_principal_input.serialize_aws_json_1_1(
+            "iam": capo_redshift_serverless.types.iam_principal_input._serialize_aws_json_1_1(
                 value["iam"]
             )
         }

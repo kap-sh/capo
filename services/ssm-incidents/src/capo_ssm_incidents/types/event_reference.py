@@ -28,7 +28,7 @@ EventReference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventReference) -> dict:
+def _serialize_json(value: EventReference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EventReference: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: EventReference) -> dict:
         raise SerializationError("EventReference: no variant present")
 
 
-def deserialize_json(data: dict) -> EventReference:
+def _deserialize_json(data: dict) -> EventReference:
     if data.get("resource") is not None:
         return {"resource": data["resource"]}
     elif data.get("relatedItemId") is not None:

@@ -16,7 +16,7 @@ class PutInvestigationGroupPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutInvestigationGroupPolicyResponse:
+def _deserialize_json(data: dict) -> PutInvestigationGroupPolicyResponse:
     out: PutInvestigationGroupPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("investigationGroupArn") is not None:
         out["investigation_group_arn"] = data["investigationGroupArn"]

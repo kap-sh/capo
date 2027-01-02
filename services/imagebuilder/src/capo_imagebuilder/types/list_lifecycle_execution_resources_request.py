@@ -29,7 +29,7 @@ class ListLifecycleExecutionResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLifecycleExecutionResourcesRequest) -> dict:
+def _serialize_json(value: ListLifecycleExecutionResourcesRequest) -> dict:
     out: dict = {}
     out["lifecycleExecutionId"] = value["lifecycle_execution_id"]
     if "parent_resource_id" in value:

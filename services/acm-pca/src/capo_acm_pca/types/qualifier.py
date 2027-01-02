@@ -14,14 +14,14 @@ class Qualifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Qualifier) -> dict:
+def _serialize_aws_json_1_1(value: Qualifier) -> dict:
     out: dict = {}
     out["CpsUri"] = value["cps_uri"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Qualifier) -> dict:
+def _serialize_cbor(value: Qualifier) -> dict:
     out: dict = {}
     out["CpsUri"] = value["cps_uri"]
     return out

@@ -30,7 +30,7 @@ class Topic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Topic) -> dict:
+def _serialize_json(value: Topic) -> dict:
     out: dict = {}
     out["TopicName"] = value["topic_name"]
     out["DisplayName"] = value["display_name"]
@@ -39,20 +39,20 @@ def serialize_json(value: Topic) -> dict:
     import capo_sesv2.types.subscription_status
 
     out["DefaultSubscriptionStatus"] = (
-        capo_sesv2.types.subscription_status.serialize_json(
+        capo_sesv2.types.subscription_status._serialize_json(
             value["default_subscription_status"]
         )
     )
     if "subscription_management" in value:
         import capo_sesv2.types.feature_status
 
-        out["SubscriptionManagement"] = capo_sesv2.types.feature_status.serialize_json(
+        out["SubscriptionManagement"] = capo_sesv2.types.feature_status._serialize_json(
             value["subscription_management"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Topic:
+def _deserialize_json(data: dict) -> Topic:
     out: Topic = {}  # type: ignore[typeddict-item]
     if data.get("TopicName") is not None:
         out["topic_name"] = data["TopicName"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Topic:
         import capo_sesv2.types.subscription_status
 
         out["default_subscription_status"] = (
-            capo_sesv2.types.subscription_status.deserialize_json(
+            capo_sesv2.types.subscription_status._deserialize_json(
                 data["DefaultSubscriptionStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Topic:
         import capo_sesv2.types.feature_status
 
         out["subscription_management"] = (
-            capo_sesv2.types.feature_status.deserialize_json(
+            capo_sesv2.types.feature_status._deserialize_json(
                 data["SubscriptionManagement"]
             )
         )

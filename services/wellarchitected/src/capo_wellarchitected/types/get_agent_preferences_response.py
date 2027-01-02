@@ -14,13 +14,13 @@ class GetAgentPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentPreferencesResponse:
+def _deserialize_json(data: dict) -> GetAgentPreferencesResponse:
     out: GetAgentPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("preferences") is not None:
         import capo_wellarchitected.types.preference_entries
 
         out["preferences"] = (
-            capo_wellarchitected.types.preference_entries.deserialize_json(
+            capo_wellarchitected.types.preference_entries._deserialize_json(
                 data["preferences"]
             )
         )

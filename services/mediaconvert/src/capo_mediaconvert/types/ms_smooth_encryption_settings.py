@@ -16,26 +16,26 @@ class MsSmoothEncryptionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothEncryptionSettings) -> dict:
+def _serialize_json(value: MsSmoothEncryptionSettings) -> dict:
     out: dict = {}
     if "speke_key_provider" in value:
         import capo_mediaconvert.types.speke_key_provider
 
         out["spekeKeyProvider"] = (
-            capo_mediaconvert.types.speke_key_provider.serialize_json(
+            capo_mediaconvert.types.speke_key_provider._serialize_json(
                 value["speke_key_provider"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MsSmoothEncryptionSettings:
+def _deserialize_json(data: dict) -> MsSmoothEncryptionSettings:
     out: MsSmoothEncryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("spekeKeyProvider") is not None:
         import capo_mediaconvert.types.speke_key_provider
 
         out["speke_key_provider"] = (
-            capo_mediaconvert.types.speke_key_provider.deserialize_json(
+            capo_mediaconvert.types.speke_key_provider._deserialize_json(
                 data["spekeKeyProvider"]
             )
         )

@@ -19,13 +19,13 @@ class ListGatewayTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGatewayTargetsResponse:
+def _deserialize_json(data: dict) -> ListGatewayTargetsResponse:
     out: ListGatewayTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bedrock_agentcore_control.types.target_summaries
 
         out["items"] = (
-            capo_bedrock_agentcore_control.types.target_summaries.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_summaries._deserialize_json(
                 data["items"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListGatewayTargetsResponse:
     return out
 
 
-def redact_sensitive(value: ListGatewayTargetsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListGatewayTargetsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_bedrock_agentcore_control.types.target_summaries
 
         out["items"] = (
-            capo_bedrock_agentcore_control.types.target_summaries.redact_sensitive(
+            capo_bedrock_agentcore_control.types.target_summaries._redact_sensitive(
                 value["items"]
             )
         )

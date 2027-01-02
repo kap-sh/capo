@@ -13,7 +13,7 @@ MetricDataQueryDefinitionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricDataQueryDefinitionSummaries:
+def _deserialize_aws_json_1_0(data: list) -> MetricDataQueryDefinitionSummaries:
     import capo_cloudwatch.types.metric_data_query_definition_summary
 
     out: MetricDataQueryDefinitionSummaries = []
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> MetricDataQueryDefinitionSummaries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_query_definition_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -29,20 +29,20 @@ def deserialize_aws_json_1_0(data: list) -> MetricDataQueryDefinitionSummaries:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricDataQueryDefinitionSummaries:
+def _deserialize_query(el: Element) -> MetricDataQueryDefinitionSummaries:
     import capo_cloudwatch.types.metric_data_query_definition_summary
 
     out: MetricDataQueryDefinitionSummaries = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_query(
+            capo_cloudwatch.types.metric_data_query_definition_summary._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> MetricDataQueryDefinitionSummaries:
     import capo_cloudwatch.types.metric_data_query_definition_summary
@@ -50,7 +50,7 @@ def deserialize_query_flat(
     out: MetricDataQueryDefinitionSummaries = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_query(
+            capo_cloudwatch.types.metric_data_query_definition_summary._deserialize_query(
                 child
             )
         )
@@ -58,7 +58,7 @@ def deserialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricDataQueryDefinitionSummaries:
+def _deserialize_cbor(data: list) -> MetricDataQueryDefinitionSummaries:
     import capo_cloudwatch.types.metric_data_query_definition_summary
 
     out: MetricDataQueryDefinitionSummaries = []
@@ -66,7 +66,7 @@ def deserialize_cbor(data: list) -> MetricDataQueryDefinitionSummaries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_cbor(
+            capo_cloudwatch.types.metric_data_query_definition_summary._deserialize_cbor(
                 item
             )
         )

@@ -18,13 +18,13 @@ class RegisterAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterAccountRequest) -> dict:
+def _serialize_aws_json_1_0(value: RegisterAccountRequest) -> dict:
     out: dict = {}
     if "timestream_resources" in value:
         import capo_iotfleetwise.types.timestream_resources
 
         out["timestreamResources"] = (
-            capo_iotfleetwise.types.timestream_resources.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestream_resources._serialize_aws_json_1_0(
                 value["timestream_resources"]
             )
         )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: RegisterAccountRequest) -> dict:
         import capo_iotfleetwise.types.iam_resources
 
         out["iamResources"] = (
-            capo_iotfleetwise.types.iam_resources.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.iam_resources._serialize_aws_json_1_0(
                 value["iam_resources"]
             )
         )

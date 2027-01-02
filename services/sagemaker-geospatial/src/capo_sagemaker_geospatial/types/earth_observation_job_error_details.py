@@ -18,7 +18,7 @@ class EarthObservationJobErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EarthObservationJobErrorDetails:
+def _deserialize_json(data: dict) -> EarthObservationJobErrorDetails:
     out: EarthObservationJobErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

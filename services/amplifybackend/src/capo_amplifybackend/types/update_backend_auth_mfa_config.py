@@ -17,18 +17,18 @@ class UpdateBackendAuthMFAConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthMFAConfig) -> dict:
+def _serialize_json(value: UpdateBackendAuthMFAConfig) -> dict:
     out: dict = {}
     if "mfa_mode" in value:
         import capo_amplifybackend.types.mfa_mode
 
-        out["MFAMode"] = capo_amplifybackend.types.mfa_mode.serialize_json(
+        out["MFAMode"] = capo_amplifybackend.types.mfa_mode._serialize_json(
             value["mfa_mode"]
         )
     if "settings" in value:
         import capo_amplifybackend.types.settings
 
-        out["settings"] = capo_amplifybackend.types.settings.serialize_json(
+        out["settings"] = capo_amplifybackend.types.settings._serialize_json(
             value["settings"]
         )
     return out

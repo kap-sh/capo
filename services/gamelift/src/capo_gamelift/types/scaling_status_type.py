@@ -14,18 +14,18 @@ ScalingStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingStatusType) -> str:
+def _serialize_aws_json_1_1(value: ScalingStatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ScalingStatusType:
+def _deserialize_aws_json_1_1(data: str) -> ScalingStatusType:
     return cast(ScalingStatusType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScalingStatusType) -> str:
+def _serialize_cbor(value: ScalingStatusType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ScalingStatusType:
+def _deserialize_cbor(data: str) -> ScalingStatusType:
     return cast(ScalingStatusType, data)

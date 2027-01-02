@@ -30,10 +30,10 @@ class PutBucketCorsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutBucketCorsRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutBucketCorsRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.cors_configuration
 
-    capo_s3.types.cors_configuration.serialize_xml(
+    capo_s3.types.cors_configuration._serialize_xml(
         value["cors_configuration"], el, "CORSConfiguration"
     )

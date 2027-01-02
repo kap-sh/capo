@@ -35,7 +35,7 @@ class GetIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
+def _deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
     out: GetIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
         import capo_amplifygen3.types.identity_provider_config
 
         out["identity_provider_config"] = (
-            capo_amplifygen3.types.identity_provider_config.deserialize_json(
+            capo_amplifygen3.types.identity_provider_config._deserialize_json(
                 data["IdentityProviderConfig"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
         import capo_amplifygen3.types.identity_provider_status
 
         out["status"] = (
-            capo_amplifygen3.types.identity_provider_status.deserialize_json(
+            capo_amplifygen3.types.identity_provider_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

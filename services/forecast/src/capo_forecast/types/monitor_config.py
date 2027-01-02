@@ -14,7 +14,7 @@ class MonitorConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitorConfig) -> dict:
+def _serialize_aws_json_1_1(value: MonitorConfig) -> dict:
     out: dict = {}
     out["MonitorName"] = value["monitor_name"]
     return out

@@ -19,13 +19,13 @@ class SendDataToMulticastGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDataToMulticastGroupRequest) -> dict:
+def _serialize_json(value: SendDataToMulticastGroupRequest) -> dict:
     out: dict = {}
     out["PayloadData"] = value["payload_data"]
     import capo_iot_wireless.types.multicast_wireless_metadata
 
     out["WirelessMetadata"] = (
-        capo_iot_wireless.types.multicast_wireless_metadata.serialize_json(
+        capo_iot_wireless.types.multicast_wireless_metadata._serialize_json(
             value["wireless_metadata"]
         )
     )

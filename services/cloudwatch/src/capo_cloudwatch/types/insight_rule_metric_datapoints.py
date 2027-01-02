@@ -13,7 +13,7 @@ InsightRuleMetricDatapoints: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InsightRuleMetricDatapoints:
+def _deserialize_aws_json_1_0(data: list) -> InsightRuleMetricDatapoints:
     import capo_cloudwatch.types.insight_rule_metric_datapoint
 
     out: InsightRuleMetricDatapoints = []
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> InsightRuleMetricDatapoints:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.insight_rule_metric_datapoint.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_metric_datapoint._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -29,30 +29,34 @@ def deserialize_aws_json_1_0(data: list) -> InsightRuleMetricDatapoints:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRuleMetricDatapoints:
+def _deserialize_query(el: Element) -> InsightRuleMetricDatapoints:
     import capo_cloudwatch.types.insight_rule_metric_datapoint
 
     out: InsightRuleMetricDatapoints = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.insight_rule_metric_datapoint.deserialize_query(child)
+            capo_cloudwatch.types.insight_rule_metric_datapoint._deserialize_query(
+                child
+            )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> InsightRuleMetricDatapoints:
+def _deserialize_query_flat(parent: Element, tag: str) -> InsightRuleMetricDatapoints:
     import capo_cloudwatch.types.insight_rule_metric_datapoint
 
     out: InsightRuleMetricDatapoints = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.insight_rule_metric_datapoint.deserialize_query(child)
+            capo_cloudwatch.types.insight_rule_metric_datapoint._deserialize_query(
+                child
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InsightRuleMetricDatapoints:
+def _deserialize_cbor(data: list) -> InsightRuleMetricDatapoints:
     import capo_cloudwatch.types.insight_rule_metric_datapoint
 
     out: InsightRuleMetricDatapoints = []
@@ -60,6 +64,6 @@ def deserialize_cbor(data: list) -> InsightRuleMetricDatapoints:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.insight_rule_metric_datapoint.deserialize_cbor(item)
+            capo_cloudwatch.types.insight_rule_metric_datapoint._deserialize_cbor(item)
         )
     return out

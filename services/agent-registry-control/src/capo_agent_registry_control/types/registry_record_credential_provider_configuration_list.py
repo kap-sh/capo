@@ -11,20 +11,20 @@ RegistryRecordCredentialProviderConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordCredentialProviderConfigurationList) -> list:
+def _serialize_json(value: RegistryRecordCredentialProviderConfigurationList) -> list:
     import capo_agent_registry_control.types.registry_record_credential_provider_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_agent_registry_control.types.registry_record_credential_provider_configuration.serialize_json(
+            capo_agent_registry_control.types.registry_record_credential_provider_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> RegistryRecordCredentialProviderConfigurationList:
+def _deserialize_json(data: list) -> RegistryRecordCredentialProviderConfigurationList:
     import capo_agent_registry_control.types.registry_record_credential_provider_configuration
 
     out: RegistryRecordCredentialProviderConfigurationList = []
@@ -32,20 +32,20 @@ def deserialize_json(data: list) -> RegistryRecordCredentialProviderConfiguratio
         if item is None:
             continue
         out.append(
-            capo_agent_registry_control.types.registry_record_credential_provider_configuration.deserialize_json(
+            capo_agent_registry_control.types.registry_record_credential_provider_configuration._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: RegistryRecordCredentialProviderConfigurationList,
 ) -> list[Any]:
     import capo_agent_registry_control.types.registry_record_credential_provider_configuration
 
     return [
-        capo_agent_registry_control.types.registry_record_credential_provider_configuration.redact_sensitive(
+        capo_agent_registry_control.types.registry_record_credential_provider_configuration._redact_sensitive(
             item
         )
         for item in value

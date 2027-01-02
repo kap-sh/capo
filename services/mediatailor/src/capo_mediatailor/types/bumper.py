@@ -16,7 +16,7 @@ class Bumper(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Bumper) -> dict:
+def _serialize_json(value: Bumper) -> dict:
     out: dict = {}
     if "end_url" in value:
         out["EndUrl"] = value["end_url"]
@@ -25,7 +25,7 @@ def serialize_json(value: Bumper) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Bumper:
+def _deserialize_json(data: dict) -> Bumper:
     out: Bumper = {}  # type: ignore[typeddict-item]
     if data.get("EndUrl") is not None:
         out["end_url"] = data["EndUrl"]

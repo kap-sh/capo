@@ -11,10 +11,12 @@ LinkAttributeUpdateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkAttributeUpdateList) -> list:
+def _serialize_json(value: LinkAttributeUpdateList) -> list:
     import capo_clouddirectory.types.link_attribute_update
 
     out: list = []
     for item in value:
-        out.append(capo_clouddirectory.types.link_attribute_update.serialize_json(item))
+        out.append(
+            capo_clouddirectory.types.link_attribute_update._serialize_json(item)
+        )
     return out

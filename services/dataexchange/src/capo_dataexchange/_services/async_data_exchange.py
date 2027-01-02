@@ -219,7 +219,7 @@ class AsyncDataExchangeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -292,7 +292,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptDataGrant")
         )
         input_: capo_dataexchange.types.accept_data_grant_request.AcceptDataGrantRequest = {
@@ -340,7 +340,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_dataexchange.types.cancel_job_request.CancelJobRequest = {
@@ -403,7 +403,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataGrant")
         )
         input_: capo_dataexchange.types.create_data_grant_request.CreateDataGrantRequest = {
@@ -468,7 +468,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSet")
         )
         input_: capo_dataexchange.types.create_data_set_request.CreateDataSetRequest = {
@@ -528,7 +528,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventAction")
         )
         input_: capo_dataexchange.types.create_event_action_request.CreateEventActionRequest = {
@@ -588,7 +588,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_dataexchange.types.create_job_request.CreateJobRequest = {
@@ -647,7 +647,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRevision")
         )
         input_: capo_dataexchange.types.create_revision_request.CreateRevisionRequest = {
@@ -704,7 +704,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_dataexchange.types.delete_asset_request.DeleteAssetRequest = {
@@ -754,7 +754,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataGrant")
         )
         input_: capo_dataexchange.types.delete_data_grant_request.DeleteDataGrantRequest = {
@@ -803,7 +803,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSet")
         )
         input_: capo_dataexchange.types.delete_data_set_request.DeleteDataSetRequest = {
@@ -850,7 +850,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventAction")
         )
         input_: capo_dataexchange.types.delete_event_action_request.DeleteEventActionRequest = {
@@ -901,7 +901,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRevision")
         )
         input_: capo_dataexchange.types.delete_revision_request.DeleteRevisionRequest = {
@@ -955,7 +955,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAsset")
         )
         input_: capo_dataexchange.types.get_asset_request.GetAssetRequest = {
@@ -1007,7 +1007,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataGrant")
         )
         input_: capo_dataexchange.types.get_data_grant_request.GetDataGrantRequest = {
@@ -1056,7 +1056,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSet")
         )
         input_: capo_dataexchange.types.get_data_set_request.GetDataSetRequest = {
@@ -1105,7 +1105,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventAction")
         )
         input_: capo_dataexchange.types.get_event_action_request.GetEventActionRequest = {
@@ -1154,7 +1154,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_dataexchange.types.get_job_request.GetJobRequest = {
@@ -1204,7 +1204,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReceivedDataGrant")
         )
         input_: capo_dataexchange.types.get_received_data_grant_request.GetReceivedDataGrantRequest = {
@@ -1255,7 +1255,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevision")
         )
         input_: capo_dataexchange.types.get_revision_request.GetRevisionRequest = {
@@ -1308,7 +1308,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataGrants")
         )
         input_: capo_dataexchange.types.list_data_grants_request.ListDataGrantsRequest = {}
@@ -1385,7 +1385,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSetRevisions")
         )
         input_: capo_dataexchange.types.list_data_set_revisions_request.ListDataSetRevisionsRequest = {
@@ -1466,7 +1466,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSets")
         )
         input_: capo_dataexchange.types.list_data_sets_request.ListDataSetsRequest = {}
@@ -1547,7 +1547,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventActions")
         )
         input_: capo_dataexchange.types.list_event_actions_request.ListEventActionsRequest = {}
@@ -1630,7 +1630,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_dataexchange.types.list_jobs_request.ListJobsRequest = {}
@@ -1718,7 +1718,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedDataGrants")
         )
         input_: capo_dataexchange.types.list_received_data_grants_request.ListReceivedDataGrantsRequest = {}
@@ -1803,7 +1803,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRevisionAssets")
         )
         input_: capo_dataexchange.types.list_revision_assets_request.ListRevisionAssetsRequest = {
@@ -1879,7 +1879,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_dataexchange.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1934,7 +1934,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeRevision")
         )
         input_: capo_dataexchange.types.revoke_revision_request.RevokeRevisionRequest = {
@@ -2004,7 +2004,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendApiAsset")
         )
         input_: capo_dataexchange.types.send_api_asset_request.SendApiAssetRequest = {
@@ -2083,7 +2083,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDataSetNotification")
         )
         input_: capo_dataexchange.types.send_data_set_notification_request.SendDataSetNotificationRequest = {
@@ -2144,7 +2144,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJob")
         )
         input_: capo_dataexchange.types.start_job_request.StartJobRequest = {
@@ -2189,7 +2189,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_dataexchange.types.tag_resource_request.TagResourceRequest = {
@@ -2235,7 +2235,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_dataexchange.types.untag_resource_request.UntagResourceRequest = {
@@ -2293,7 +2293,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAsset")
         )
         input_: capo_dataexchange.types.update_asset_request.UpdateAssetRequest = {
@@ -2350,7 +2350,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSet")
         )
         input_: capo_dataexchange.types.update_data_set_request.UpdateDataSetRequest = {
@@ -2408,7 +2408,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventAction")
         )
         input_: capo_dataexchange.types.update_event_action_request.UpdateEventActionRequest = {
@@ -2469,7 +2469,7 @@ class AsyncDataExchangeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRevision")
         )
         input_: capo_dataexchange.types.update_revision_request.UpdateRevisionRequest = {

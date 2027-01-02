@@ -10,18 +10,18 @@ class TagResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TagResourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> TagResourceOutput:
     out: TagResourceOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagResourceOutput:
+def _deserialize_query(el: Element) -> TagResourceOutput:
     out: TagResourceOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TagResourceOutput:
+def _deserialize_cbor(data: dict) -> TagResourceOutput:
     out: TagResourceOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ LogDeliveryConfigurationRequestList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LogDeliveryConfigurationRequestList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -22,12 +22,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elasticache.types.log_delivery_configuration_request.serialize_query(
+        capo_elasticache.types.log_delivery_configuration_request._serialize_query(
             item, pairs, f"{prefix}.LogDeliveryConfigurationRequest.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: LogDeliveryConfigurationRequestList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -38,6 +38,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elasticache.types.log_delivery_configuration_request.serialize_query(
+        capo_elasticache.types.log_delivery_configuration_request._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

@@ -19,21 +19,21 @@ class IPSetReferenceStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPSetReferenceStatement) -> dict:
+def _serialize_aws_json_1_1(value: IPSetReferenceStatement) -> dict:
     out: dict = {}
     out["ARN"] = value["arn"]
     if "ip_set_forwarded_ip_config" in value:
         import capo_wafv2.types.ip_set_forwarded_ip_config
 
         out["IPSetForwardedIPConfig"] = (
-            capo_wafv2.types.ip_set_forwarded_ip_config.serialize_aws_json_1_1(
+            capo_wafv2.types.ip_set_forwarded_ip_config._serialize_aws_json_1_1(
                 value["ip_set_forwarded_ip_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IPSetReferenceStatement:
+def _deserialize_aws_json_1_1(data: dict) -> IPSetReferenceStatement:
     out: IPSetReferenceStatement = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> IPSetReferenceStatement:
         import capo_wafv2.types.ip_set_forwarded_ip_config
 
         out["ip_set_forwarded_ip_config"] = (
-            capo_wafv2.types.ip_set_forwarded_ip_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.ip_set_forwarded_ip_config._deserialize_aws_json_1_1(
                 data["IPSetForwardedIPConfig"]
             )
         )

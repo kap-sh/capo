@@ -9,18 +9,18 @@ SourceNetworksList: TypeAlias = list["capo_drs.types.source_network.SourceNetwor
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SourceNetworksList:
+def _deserialize_json(data: list) -> SourceNetworksList:
     import capo_drs.types.source_network
 
     out: SourceNetworksList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.source_network.deserialize_json(item))
+        out.append(capo_drs.types.source_network._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SourceNetworksList) -> list[Any]:
+def _redact_sensitive(value: SourceNetworksList) -> list[Any]:
     import capo_drs.types.source_network
 
-    return [capo_drs.types.source_network.redact_sensitive(item) for item in value]
+    return [capo_drs.types.source_network._redact_sensitive(item) for item in value]

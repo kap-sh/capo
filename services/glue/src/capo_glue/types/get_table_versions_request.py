@@ -29,7 +29,7 @@ class GetTableVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTableVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTableVersionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: GetTableVersionsRequest) -> dict:
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     return out

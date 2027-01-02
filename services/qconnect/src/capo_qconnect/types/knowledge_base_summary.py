@@ -59,7 +59,7 @@ class KnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseSummary:
+def _deserialize_json(data: dict) -> KnowledgeBaseSummary:
     out: KnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_qconnect.types.source_configuration
 
         out["source_configuration"] = (
-            capo_qconnect.types.source_configuration.deserialize_json(
+            capo_qconnect.types.source_configuration._deserialize_json(
                 data["sourceConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_qconnect.types.vector_ingestion_configuration
 
         out["vector_ingestion_configuration"] = (
-            capo_qconnect.types.vector_ingestion_configuration.deserialize_json(
+            capo_qconnect.types.vector_ingestion_configuration._deserialize_json(
                 data["vectorIngestionConfiguration"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_qconnect.types.rendering_configuration
 
         out["rendering_configuration"] = (
-            capo_qconnect.types.rendering_configuration.deserialize_json(
+            capo_qconnect.types.rendering_configuration._deserialize_json(
                 data["renderingConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_qconnect.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_qconnect.types.server_side_encryption_configuration.deserialize_json(
+            capo_qconnect.types.server_side_encryption_configuration._deserialize_json(
                 data["serverSideEncryptionConfiguration"]
             )
         )
@@ -118,12 +118,12 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("lastModifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -132,13 +132,13 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseSummary) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:
         import capo_qconnect.types.source_configuration
 
         out["source_configuration"] = (
-            capo_qconnect.types.source_configuration.redact_sensitive(
+            capo_qconnect.types.source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

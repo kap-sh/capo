@@ -23,7 +23,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("status") is not None:
         import capo_entityresolution.types.job_status
 
-        out["status"] = capo_entityresolution.types.job_status.deserialize_json(
+        out["status"] = capo_entityresolution.types.job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["startTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["endTime"]
             )
         )

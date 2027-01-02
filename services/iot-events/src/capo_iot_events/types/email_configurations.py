@@ -11,21 +11,21 @@ EmailConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailConfigurations) -> list:
+def _serialize_json(value: EmailConfigurations) -> list:
     import capo_iot_events.types.email_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_iot_events.types.email_configuration.serialize_json(item))
+        out.append(capo_iot_events.types.email_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EmailConfigurations:
+def _deserialize_json(data: list) -> EmailConfigurations:
     import capo_iot_events.types.email_configuration
 
     out: EmailConfigurations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_events.types.email_configuration.deserialize_json(item))
+        out.append(capo_iot_events.types.email_configuration._deserialize_json(item))
     return out

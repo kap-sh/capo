@@ -21,13 +21,13 @@ class UpdatePackageGroupOriginConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePackageGroupOriginConfigurationResult:
+def _deserialize_json(data: dict) -> UpdatePackageGroupOriginConfigurationResult:
     out: UpdatePackageGroupOriginConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroup") is not None:
         import capo_codeartifact.types.package_group_description
 
         out["package_group"] = (
-            capo_codeartifact.types.package_group_description.deserialize_json(
+            capo_codeartifact.types.package_group_description._deserialize_json(
                 data["packageGroup"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> UpdatePackageGroupOriginConfigurationResult:
         import capo_codeartifact.types.package_group_allowed_repository_updates
 
         out["allowed_repository_updates"] = (
-            capo_codeartifact.types.package_group_allowed_repository_updates.deserialize_json(
+            capo_codeartifact.types.package_group_allowed_repository_updates._deserialize_json(
                 data["allowedRepositoryUpdates"]
             )
         )

@@ -19,7 +19,7 @@ class PutFunctionConcurrencyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFunctionConcurrencyRequest) -> dict:
+def _serialize_json(value: PutFunctionConcurrencyRequest) -> dict:
     out: dict = {}
     out["ReservedConcurrentExecutions"] = value["reserved_concurrent_executions"]
     return out

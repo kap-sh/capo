@@ -27,20 +27,20 @@ class GenerateDataKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyResponse:
     out: GenerateDataKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("CiphertextBlob") is not None:
         import capo_kms.types.ciphertext_type
 
         out["ciphertext_blob"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["CiphertextBlob"]
             )
         )
     if data.get("Plaintext") is not None:
         import capo_kms.types.plaintext_type
 
-        out["plaintext"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
+        out["plaintext"] = capo_kms.types.plaintext_type._deserialize_aws_json_1_1(
             data["Plaintext"]
         )
     if data.get("KeyId") is not None:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyResponse:
         import capo_kms.types.ciphertext_type
 
         out["ciphertext_for_recipient"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["CiphertextForRecipient"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyResponse:
     return out
 
 
-def redact_sensitive(value: GenerateDataKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateDataKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plaintext" in value:
         out["plaintext"] = "*** Sensitive Data Redacted ***"

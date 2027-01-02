@@ -21,7 +21,7 @@ RetrieverConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieverConfiguration) -> dict:
+def _serialize_json(value: RetrieverConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RetrieverConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: RetrieverConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.knowledge_base_retriever_configuration
 
         return {
-            "knowledgeBase": capo_bedrock_agent_runtime.types.knowledge_base_retriever_configuration.serialize_json(
+            "knowledgeBase": capo_bedrock_agent_runtime.types.knowledge_base_retriever_configuration._serialize_json(
                 value["knowledgeBase"]
             )
         }
@@ -38,13 +38,13 @@ def serialize_json(value: RetrieverConfiguration) -> dict:
         raise SerializationError("RetrieverConfiguration: no variant present")
 
 
-def redact_sensitive(value: RetrieverConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieverConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledgeBase" in value:
         import capo_bedrock_agent_runtime.types.knowledge_base_retriever_configuration
 
         out["knowledgeBase"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retriever_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.knowledge_base_retriever_configuration._redact_sensitive(
                 value["knowledgeBase"]
             )
         )

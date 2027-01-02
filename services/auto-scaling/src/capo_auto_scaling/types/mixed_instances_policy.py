@@ -23,32 +23,32 @@ class MixedInstancesPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MixedInstancesPolicy, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_template" in value:
         import capo_auto_scaling.types.launch_template
 
-        capo_auto_scaling.types.launch_template.serialize_query(
+        capo_auto_scaling.types.launch_template._serialize_query(
             value["launch_template"], pairs, f"{key_prefix}LaunchTemplate"
         )
     if "instances_distribution" in value:
         import capo_auto_scaling.types.instances_distribution
 
-        capo_auto_scaling.types.instances_distribution.serialize_query(
+        capo_auto_scaling.types.instances_distribution._serialize_query(
             value["instances_distribution"], pairs, f"{key_prefix}InstancesDistribution"
         )
 
 
-def deserialize_query(el: Element) -> MixedInstancesPolicy:
+def _deserialize_query(el: Element) -> MixedInstancesPolicy:
     out: MixedInstancesPolicy = {}  # type: ignore[typeddict-item]
     child_launch_template = el.find("LaunchTemplate")
     if child_launch_template is not None:
         import capo_auto_scaling.types.launch_template
 
         out["launch_template"] = (
-            capo_auto_scaling.types.launch_template.deserialize_query(
+            capo_auto_scaling.types.launch_template._deserialize_query(
                 child_launch_template
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> MixedInstancesPolicy:
         import capo_auto_scaling.types.instances_distribution
 
         out["instances_distribution"] = (
-            capo_auto_scaling.types.instances_distribution.deserialize_query(
+            capo_auto_scaling.types.instances_distribution._deserialize_query(
                 child_instances_distribution
             )
         )

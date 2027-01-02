@@ -13,7 +13,7 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InternalServerException_:
+def _deserialize_json(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -45,10 +45,10 @@ class InternalServerException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalServerException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "x-amzn-ErrorType" in response.headers:
             out["error_type"] = response.headers["x-amzn-ErrorType"]
         return cls(out, message, response=response)

@@ -31,12 +31,12 @@ class UploadSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploadSettings) -> dict:
+def _serialize_json(value: UploadSettings) -> dict:
     out: dict = {}
     if "format" in value:
         import capo_quicksight.types.file_format
 
-        out["Format"] = capo_quicksight.types.file_format.serialize_json(
+        out["Format"] = capo_quicksight.types.file_format._serialize_json(
             value["format"]
         )
     if "start_from_row" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: UploadSettings) -> dict:
     if "text_qualifier" in value:
         import capo_quicksight.types.text_qualifier
 
-        out["TextQualifier"] = capo_quicksight.types.text_qualifier.serialize_json(
+        out["TextQualifier"] = capo_quicksight.types.text_qualifier._serialize_json(
             value["text_qualifier"]
         )
     if "delimiter" in value:
@@ -56,12 +56,12 @@ def serialize_json(value: UploadSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UploadSettings:
+def _deserialize_json(data: dict) -> UploadSettings:
     out: UploadSettings = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         import capo_quicksight.types.file_format
 
-        out["format"] = capo_quicksight.types.file_format.deserialize_json(
+        out["format"] = capo_quicksight.types.file_format._deserialize_json(
             data["Format"]
         )
     if data.get("StartFromRow") is not None:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> UploadSettings:
     if data.get("TextQualifier") is not None:
         import capo_quicksight.types.text_qualifier
 
-        out["text_qualifier"] = capo_quicksight.types.text_qualifier.deserialize_json(
+        out["text_qualifier"] = capo_quicksight.types.text_qualifier._deserialize_json(
             data["TextQualifier"]
         )
     if data.get("Delimiter") is not None:

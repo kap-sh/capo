@@ -11,20 +11,20 @@ ContainerAttributePredicates: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContainerAttributePredicates) -> list:
+def _serialize_aws_json_1_0(value: ContainerAttributePredicates) -> list:
     import capo_network_firewall.types.container_attribute_predicate
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.container_attribute_predicate.serialize_aws_json_1_0(
+            capo_network_firewall.types.container_attribute_predicate._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ContainerAttributePredicates:
+def _deserialize_aws_json_1_0(data: list) -> ContainerAttributePredicates:
     import capo_network_firewall.types.container_attribute_predicate
 
     out: ContainerAttributePredicates = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ContainerAttributePredicates:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.container_attribute_predicate.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_attribute_predicate._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> ContainerAttributePredicates:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerAttributePredicates) -> list:
+def _serialize_cbor(value: ContainerAttributePredicates) -> list:
     import capo_network_firewall.types.container_attribute_predicate
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.container_attribute_predicate.serialize_cbor(
+            capo_network_firewall.types.container_attribute_predicate._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ContainerAttributePredicates:
+def _deserialize_cbor(data: list) -> ContainerAttributePredicates:
     import capo_network_firewall.types.container_attribute_predicate
 
     out: ContainerAttributePredicates = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> ContainerAttributePredicates:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.container_attribute_predicate.deserialize_cbor(
+            capo_network_firewall.types.container_attribute_predicate._deserialize_cbor(
                 item
             )
         )

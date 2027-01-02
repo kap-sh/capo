@@ -38,13 +38,13 @@ class DescribeAnomalyDetectorsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAnomalyDetectorsInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeAnomalyDetectorsInput) -> dict:
     out: dict = {}
     if "anomaly_detector_ids" in value:
         import capo_cloudwatch.types.anomaly_detector_ids
 
         out["AnomalyDetectorIds"] = (
-            capo_cloudwatch.types.anomaly_detector_ids.serialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_ids._serialize_aws_json_1_0(
                 value["anomaly_detector_ids"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_aws_json_1_0(value: DescribeAnomalyDetectorsInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "anomaly_detector_types" in value:
         import capo_cloudwatch.types.anomaly_detector_types
 
         out["AnomalyDetectorTypes"] = (
-            capo_cloudwatch.types.anomaly_detector_types.serialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_types._serialize_aws_json_1_0(
                 value["anomaly_detector_types"]
             )
         )
@@ -74,14 +74,14 @@ def serialize_aws_json_1_0(value: DescribeAnomalyDetectorsInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAnomalyDetectorsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "anomaly_detector_ids" in value:
         import capo_cloudwatch.types.anomaly_detector_ids
 
-        capo_cloudwatch.types.anomaly_detector_ids.serialize_query(
+        capo_cloudwatch.types.anomaly_detector_ids._serialize_query(
             value["anomaly_detector_ids"], pairs, f"{key_prefix}AnomalyDetectorIds"
         )
     if "next_token" in value:
@@ -95,25 +95,25 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "anomaly_detector_types" in value:
         import capo_cloudwatch.types.anomaly_detector_types
 
-        capo_cloudwatch.types.anomaly_detector_types.serialize_query(
+        capo_cloudwatch.types.anomaly_detector_types._serialize_query(
             value["anomaly_detector_types"], pairs, f"{key_prefix}AnomalyDetectorTypes"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAnomalyDetectorsInput) -> dict:
+def _serialize_cbor(value: DescribeAnomalyDetectorsInput) -> dict:
     out: dict = {}
     if "anomaly_detector_ids" in value:
         import capo_cloudwatch.types.anomaly_detector_ids
 
         out["AnomalyDetectorIds"] = (
-            capo_cloudwatch.types.anomaly_detector_ids.serialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_ids._serialize_cbor(
                 value["anomaly_detector_ids"]
             )
         )
@@ -128,14 +128,14 @@ def serialize_cbor(value: DescribeAnomalyDetectorsInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "anomaly_detector_types" in value:
         import capo_cloudwatch.types.anomaly_detector_types
 
         out["AnomalyDetectorTypes"] = (
-            capo_cloudwatch.types.anomaly_detector_types.serialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_types._serialize_cbor(
                 value["anomaly_detector_types"]
             )
         )

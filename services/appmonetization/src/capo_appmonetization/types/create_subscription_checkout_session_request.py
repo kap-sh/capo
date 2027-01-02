@@ -36,7 +36,7 @@ class CreateSubscriptionCheckoutSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionCheckoutSessionRequest) -> dict:
+def _serialize_json(value: CreateSubscriptionCheckoutSessionRequest) -> dict:
     out: dict = {}
     if "plan_id" in value:
         out["planId"] = value["plan_id"]

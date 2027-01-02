@@ -22,10 +22,10 @@ class PutStorageLensConfigurationTaggingRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutStorageLensConfigurationTaggingRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.storage_lens_tags
 
-    capo_s3_control.types.storage_lens_tags.serialize_xml(value["tags"], el, "Tags")
+    capo_s3_control.types.storage_lens_tags._serialize_xml(value["tags"], el, "Tags")

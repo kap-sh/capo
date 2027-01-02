@@ -10,5 +10,5 @@ ThreatActor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ThreatActor:
+def _deserialize_json(data: str) -> ThreatActor:
     return cast(ThreatActor, data)

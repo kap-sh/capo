@@ -31,13 +31,13 @@ class VectorIngestionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorIngestionConfiguration) -> dict:
+def _serialize_json(value: VectorIngestionConfiguration) -> dict:
     out: dict = {}
     if "chunking_configuration" in value:
         import capo_bedrock_agent.types.chunking_configuration
 
         out["chunkingConfiguration"] = (
-            capo_bedrock_agent.types.chunking_configuration.serialize_json(
+            capo_bedrock_agent.types.chunking_configuration._serialize_json(
                 value["chunking_configuration"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: VectorIngestionConfiguration) -> dict:
         import capo_bedrock_agent.types.custom_transformation_configuration
 
         out["customTransformationConfiguration"] = (
-            capo_bedrock_agent.types.custom_transformation_configuration.serialize_json(
+            capo_bedrock_agent.types.custom_transformation_configuration._serialize_json(
                 value["custom_transformation_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: VectorIngestionConfiguration) -> dict:
         import capo_bedrock_agent.types.parsing_configuration
 
         out["parsingConfiguration"] = (
-            capo_bedrock_agent.types.parsing_configuration.serialize_json(
+            capo_bedrock_agent.types.parsing_configuration._serialize_json(
                 value["parsing_configuration"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: VectorIngestionConfiguration) -> dict:
         import capo_bedrock_agent.types.context_enrichment_configuration
 
         out["contextEnrichmentConfiguration"] = (
-            capo_bedrock_agent.types.context_enrichment_configuration.serialize_json(
+            capo_bedrock_agent.types.context_enrichment_configuration._serialize_json(
                 value["context_enrichment_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorIngestionConfiguration:
+def _deserialize_json(data: dict) -> VectorIngestionConfiguration:
     out: VectorIngestionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("chunkingConfiguration") is not None:
         import capo_bedrock_agent.types.chunking_configuration
 
         out["chunking_configuration"] = (
-            capo_bedrock_agent.types.chunking_configuration.deserialize_json(
+            capo_bedrock_agent.types.chunking_configuration._deserialize_json(
                 data["chunkingConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> VectorIngestionConfiguration:
         import capo_bedrock_agent.types.custom_transformation_configuration
 
         out["custom_transformation_configuration"] = (
-            capo_bedrock_agent.types.custom_transformation_configuration.deserialize_json(
+            capo_bedrock_agent.types.custom_transformation_configuration._deserialize_json(
                 data["customTransformationConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> VectorIngestionConfiguration:
         import capo_bedrock_agent.types.parsing_configuration
 
         out["parsing_configuration"] = (
-            capo_bedrock_agent.types.parsing_configuration.deserialize_json(
+            capo_bedrock_agent.types.parsing_configuration._deserialize_json(
                 data["parsingConfiguration"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> VectorIngestionConfiguration:
         import capo_bedrock_agent.types.context_enrichment_configuration
 
         out["context_enrichment_configuration"] = (
-            capo_bedrock_agent.types.context_enrichment_configuration.deserialize_json(
+            capo_bedrock_agent.types.context_enrichment_configuration._deserialize_json(
                 data["contextEnrichmentConfiguration"]
             )
         )

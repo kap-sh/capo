@@ -21,13 +21,13 @@ class ListDataIntegrationEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataIntegrationEventsResponse:
+def _deserialize_json(data: dict) -> ListDataIntegrationEventsResponse:
     out: ListDataIntegrationEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_supplychain.types.data_integration_event_list
 
         out["events"] = (
-            capo_supplychain.types.data_integration_event_list.deserialize_json(
+            capo_supplychain.types.data_integration_event_list._deserialize_json(
                 data["events"]
             )
         )

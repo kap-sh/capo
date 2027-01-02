@@ -27,7 +27,7 @@ class MediaPackageV2DestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageV2DestinationSettings) -> dict:
+def _serialize_json(value: MediaPackageV2DestinationSettings) -> dict:
     out: dict = {}
     if "audio_group_id" in value:
         out["audioGroupId"] = value["audio_group_id"]
@@ -36,25 +36,27 @@ def serialize_json(value: MediaPackageV2DestinationSettings) -> dict:
     if "hls_auto_select" in value:
         import capo_medialive.types.hls_auto_select
 
-        out["hlsAutoSelect"] = capo_medialive.types.hls_auto_select.serialize_json(
+        out["hlsAutoSelect"] = capo_medialive.types.hls_auto_select._serialize_json(
             value["hls_auto_select"]
         )
     if "hls_default" in value:
         import capo_medialive.types.hls_default
 
-        out["hlsDefault"] = capo_medialive.types.hls_default.serialize_json(
+        out["hlsDefault"] = capo_medialive.types.hls_default._serialize_json(
             value["hls_default"]
         )
     if "output_usage" in value:
         import capo_medialive.types.__list_of_output_usage
 
-        out["outputUsage"] = capo_medialive.types.__list_of_output_usage.serialize_json(
-            value["output_usage"]
+        out["outputUsage"] = (
+            capo_medialive.types.__list_of_output_usage._serialize_json(
+                value["output_usage"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageV2DestinationSettings:
+def _deserialize_json(data: dict) -> MediaPackageV2DestinationSettings:
     out: MediaPackageV2DestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioGroupId") is not None:
         out["audio_group_id"] = data["audioGroupId"]
@@ -63,20 +65,20 @@ def deserialize_json(data: dict) -> MediaPackageV2DestinationSettings:
     if data.get("hlsAutoSelect") is not None:
         import capo_medialive.types.hls_auto_select
 
-        out["hls_auto_select"] = capo_medialive.types.hls_auto_select.deserialize_json(
+        out["hls_auto_select"] = capo_medialive.types.hls_auto_select._deserialize_json(
             data["hlsAutoSelect"]
         )
     if data.get("hlsDefault") is not None:
         import capo_medialive.types.hls_default
 
-        out["hls_default"] = capo_medialive.types.hls_default.deserialize_json(
+        out["hls_default"] = capo_medialive.types.hls_default._deserialize_json(
             data["hlsDefault"]
         )
     if data.get("outputUsage") is not None:
         import capo_medialive.types.__list_of_output_usage
 
         out["output_usage"] = (
-            capo_medialive.types.__list_of_output_usage.deserialize_json(
+            capo_medialive.types.__list_of_output_usage._deserialize_json(
                 data["outputUsage"]
             )
         )

@@ -11,5 +11,5 @@ AgentOwnershipFilterAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentOwnershipFilterAttribute) -> str:
+def _serialize_json(value: AgentOwnershipFilterAttribute) -> str:
     return value

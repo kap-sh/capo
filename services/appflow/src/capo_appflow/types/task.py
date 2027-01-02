@@ -32,39 +32,41 @@ class Task(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Task) -> dict:
+def _serialize_json(value: Task) -> dict:
     out: dict = {}
     import capo_appflow.types.source_fields
 
-    out["sourceFields"] = capo_appflow.types.source_fields.serialize_json(
+    out["sourceFields"] = capo_appflow.types.source_fields._serialize_json(
         value["source_fields"]
     )
     if "connector_operator" in value:
         import capo_appflow.types.connector_operator
 
-        out["connectorOperator"] = capo_appflow.types.connector_operator.serialize_json(
-            value["connector_operator"]
+        out["connectorOperator"] = (
+            capo_appflow.types.connector_operator._serialize_json(
+                value["connector_operator"]
+            )
         )
     if "destination_field" in value:
         out["destinationField"] = value["destination_field"]
     import capo_appflow.types.task_type
 
-    out["taskType"] = capo_appflow.types.task_type.serialize_json(value["task_type"])
+    out["taskType"] = capo_appflow.types.task_type._serialize_json(value["task_type"])
     if "task_properties" in value:
         import capo_appflow.types.task_properties_map
 
-        out["taskProperties"] = capo_appflow.types.task_properties_map.serialize_json(
+        out["taskProperties"] = capo_appflow.types.task_properties_map._serialize_json(
             value["task_properties"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Task:
+def _deserialize_json(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("sourceFields") is not None:
         import capo_appflow.types.source_fields
 
-        out["source_fields"] = capo_appflow.types.source_fields.deserialize_json(
+        out["source_fields"] = capo_appflow.types.source_fields._deserialize_json(
             data["sourceFields"]
         )
     else:
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> Task:
         import capo_appflow.types.connector_operator
 
         out["connector_operator"] = (
-            capo_appflow.types.connector_operator.deserialize_json(
+            capo_appflow.types.connector_operator._deserialize_json(
                 data["connectorOperator"]
             )
         )
@@ -82,7 +84,7 @@ def deserialize_json(data: dict) -> Task:
     if data.get("taskType") is not None:
         import capo_appflow.types.task_type
 
-        out["task_type"] = capo_appflow.types.task_type.deserialize_json(
+        out["task_type"] = capo_appflow.types.task_type._deserialize_json(
             data["taskType"]
         )
     else:
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> Task:
         import capo_appflow.types.task_properties_map
 
         out["task_properties"] = (
-            capo_appflow.types.task_properties_map.deserialize_json(
+            capo_appflow.types.task_properties_map._deserialize_json(
                 data["taskProperties"]
             )
         )

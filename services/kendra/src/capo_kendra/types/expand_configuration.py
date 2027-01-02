@@ -16,7 +16,7 @@ class ExpandConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpandConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExpandConfiguration) -> dict:
     out: dict = {}
     if "max_result_items_to_expand" in value:
         out["MaxResultItemsToExpand"] = value["max_result_items_to_expand"]

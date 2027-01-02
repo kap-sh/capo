@@ -23,7 +23,7 @@ class Severity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Severity) -> dict:
+def _serialize_json(value: Severity) -> dict:
     out: dict = {}
     if "product" in value:
         out["Product"] = (
@@ -38,7 +38,7 @@ def serialize_json(value: Severity) -> dict:
     if "label" in value:
         import capo_securityhub.types.severity_label
 
-        out["Label"] = capo_securityhub.types.severity_label.serialize_json(
+        out["Label"] = capo_securityhub.types.severity_label._serialize_json(
             value["label"]
         )
     if "normalized" in value:
@@ -48,14 +48,14 @@ def serialize_json(value: Severity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Severity:
+def _deserialize_json(data: dict) -> Severity:
     out: Severity = {}  # type: ignore[typeddict-item]
     if data.get("Product") is not None:
         out["product"] = float(data["Product"])
     if data.get("Label") is not None:
         import capo_securityhub.types.severity_label
 
-        out["label"] = capo_securityhub.types.severity_label.deserialize_json(
+        out["label"] = capo_securityhub.types.severity_label._deserialize_json(
             data["Label"]
         )
     if data.get("Normalized") is not None:

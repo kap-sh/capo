@@ -19,7 +19,7 @@ class RetentionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetentionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RetentionConfiguration:
     out: RetentionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

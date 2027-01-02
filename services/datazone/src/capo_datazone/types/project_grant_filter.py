@@ -23,7 +23,7 @@ ProjectGrantFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectGrantFilter) -> dict:
+def _serialize_json(value: ProjectGrantFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProjectGrantFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ProjectGrantFilter) -> dict:
         import capo_datazone.types.domain_unit_filter_for_project
 
         return {
-            "domainUnitFilter": capo_datazone.types.domain_unit_filter_for_project.serialize_json(
+            "domainUnitFilter": capo_datazone.types.domain_unit_filter_for_project._serialize_json(
                 value["domainUnitFilter"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ProjectGrantFilter) -> dict:
         raise SerializationError("ProjectGrantFilter: no variant present")
 
 
-def deserialize_json(data: dict) -> ProjectGrantFilter:
+def _deserialize_json(data: dict) -> ProjectGrantFilter:
     if data.get("domainUnitFilter") is not None:
         import capo_datazone.types.domain_unit_filter_for_project
 
         return {
-            "domainUnitFilter": capo_datazone.types.domain_unit_filter_for_project.deserialize_json(
+            "domainUnitFilter": capo_datazone.types.domain_unit_filter_for_project._deserialize_json(
                 data["domainUnitFilter"]
             )
         }

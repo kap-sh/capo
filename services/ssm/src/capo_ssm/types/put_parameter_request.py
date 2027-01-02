@@ -46,7 +46,7 @@ class PutParameterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutParameterRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutParameterRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: PutParameterRequest) -> dict:
     if "type" in value:
         import capo_ssm.types.parameter_type
 
-        out["Type"] = capo_ssm.types.parameter_type.serialize_aws_json_1_1(
+        out["Type"] = capo_ssm.types.parameter_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "key_id" in value:
@@ -67,11 +67,11 @@ def serialize_aws_json_1_1(value: PutParameterRequest) -> dict:
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "tier" in value:
         import capo_ssm.types.parameter_tier
 
-        out["Tier"] = capo_ssm.types.parameter_tier.serialize_aws_json_1_1(
+        out["Tier"] = capo_ssm.types.parameter_tier._serialize_aws_json_1_1(
             value["tier"]
         )
     if "policies" in value:
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: PutParameterRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutParameterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutParameterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

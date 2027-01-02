@@ -14,25 +14,25 @@ class RecommendationEvaluationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationEvaluationConfig) -> dict:
+def _serialize_json(value: RecommendationEvaluationConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.recommendation_evaluator_list
 
     out["evaluators"] = (
-        capo_bedrock_agentcore.types.recommendation_evaluator_list.serialize_json(
+        capo_bedrock_agentcore.types.recommendation_evaluator_list._serialize_json(
             value["evaluators"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RecommendationEvaluationConfig:
+def _deserialize_json(data: dict) -> RecommendationEvaluationConfig:
     out: RecommendationEvaluationConfig = {}  # type: ignore[typeddict-item]
     if data.get("evaluators") is not None:
         import capo_bedrock_agentcore.types.recommendation_evaluator_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore.types.recommendation_evaluator_list.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_evaluator_list._deserialize_json(
                 data["evaluators"]
             )
         )

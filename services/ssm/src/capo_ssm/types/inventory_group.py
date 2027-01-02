@@ -17,12 +17,12 @@ class InventoryGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryGroup) -> dict:
+def _serialize_aws_json_1_1(value: InventoryGroup) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_ssm.types.inventory_filter_list
 
-    out["Filters"] = capo_ssm.types.inventory_filter_list.serialize_aws_json_1_1(
+    out["Filters"] = capo_ssm.types.inventory_filter_list._serialize_aws_json_1_1(
         value["filters"]
     )
     return out

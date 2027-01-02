@@ -20,11 +20,11 @@ class ArtifactStore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactStore) -> dict:
+def _serialize_aws_json_1_1(value: ArtifactStore) -> dict:
     out: dict = {}
     import capo_codepipeline.types.artifact_store_type
 
-    out["type"] = capo_codepipeline.types.artifact_store_type.serialize_aws_json_1_1(
+    out["type"] = capo_codepipeline.types.artifact_store_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["location"] = value["location"]
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: ArtifactStore) -> dict:
         import capo_codepipeline.types.encryption_key
 
         out["encryptionKey"] = (
-            capo_codepipeline.types.encryption_key.serialize_aws_json_1_1(
+            capo_codepipeline.types.encryption_key._serialize_aws_json_1_1(
                 value["encryption_key"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ArtifactStore:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactStore:
     out: ArtifactStore = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codepipeline.types.artifact_store_type
 
         out["type"] = (
-            capo_codepipeline.types.artifact_store_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_store_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactStore:
         import capo_codepipeline.types.encryption_key
 
         out["encryption_key"] = (
-            capo_codepipeline.types.encryption_key.deserialize_aws_json_1_1(
+            capo_codepipeline.types.encryption_key._deserialize_aws_json_1_1(
                 data["encryptionKey"]
             )
         )
@@ -71,29 +71,29 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactStore:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArtifactStore) -> dict:
+def _serialize_cbor(value: ArtifactStore) -> dict:
     out: dict = {}
     import capo_codepipeline.types.artifact_store_type
 
-    out["type"] = capo_codepipeline.types.artifact_store_type.serialize_cbor(
+    out["type"] = capo_codepipeline.types.artifact_store_type._serialize_cbor(
         value["type"]
     )
     out["location"] = value["location"]
     if "encryption_key" in value:
         import capo_codepipeline.types.encryption_key
 
-        out["encryptionKey"] = capo_codepipeline.types.encryption_key.serialize_cbor(
+        out["encryptionKey"] = capo_codepipeline.types.encryption_key._serialize_cbor(
             value["encryption_key"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ArtifactStore:
+def _deserialize_cbor(data: dict) -> ArtifactStore:
     out: ArtifactStore = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codepipeline.types.artifact_store_type
 
-        out["type"] = capo_codepipeline.types.artifact_store_type.deserialize_cbor(
+        out["type"] = capo_codepipeline.types.artifact_store_type._deserialize_cbor(
             data["type"]
         )
     else:
@@ -109,7 +109,9 @@ def deserialize_cbor(data: dict) -> ArtifactStore:
     if data.get("encryptionKey") is not None:
         import capo_codepipeline.types.encryption_key
 
-        out["encryption_key"] = capo_codepipeline.types.encryption_key.deserialize_cbor(
-            data["encryptionKey"]
+        out["encryption_key"] = (
+            capo_codepipeline.types.encryption_key._deserialize_cbor(
+                data["encryptionKey"]
+            )
         )
     return out

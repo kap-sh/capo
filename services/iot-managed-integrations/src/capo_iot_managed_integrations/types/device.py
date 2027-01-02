@@ -34,7 +34,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Device) -> dict:
+def _serialize_json(value: Device) -> dict:
     out: dict = {}
     out["ConnectorDeviceId"] = value["connector_device_id"]
     if "connector_device_name" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: Device) -> dict:
     import capo_iot_managed_integrations.types.matter_capability_report
 
     out["CapabilityReport"] = (
-        capo_iot_managed_integrations.types.matter_capability_report.serialize_json(
+        capo_iot_managed_integrations.types.matter_capability_report._serialize_json(
             value["capability_report"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: Device) -> dict:
         import capo_iot_managed_integrations.types.capability_schemas
 
         out["CapabilitySchemas"] = (
-            capo_iot_managed_integrations.types.capability_schemas.serialize_json(
+            capo_iot_managed_integrations.types.capability_schemas._serialize_json(
                 value["capability_schemas"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: Device) -> dict:
     return out
 
 
-def redact_sensitive(value: Device) -> dict[str, Any]:
+def _redact_sensitive(value: Device) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_device_id" in value:
         out["connector_device_id"] = "*** Sensitive Data Redacted ***"

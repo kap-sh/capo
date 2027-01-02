@@ -21,13 +21,13 @@ class ScatterPlotFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScatterPlotFieldWells) -> dict:
+def _serialize_json(value: ScatterPlotFieldWells) -> dict:
     out: dict = {}
     if "scatter_plot_categorically_aggregated_field_wells" in value:
         import capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells
 
         out["ScatterPlotCategoricallyAggregatedFieldWells"] = (
-            capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells.serialize_json(
+            capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells._serialize_json(
                 value["scatter_plot_categorically_aggregated_field_wells"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ScatterPlotFieldWells) -> dict:
         import capo_quicksight.types.scatter_plot_unaggregated_field_wells
 
         out["ScatterPlotUnaggregatedFieldWells"] = (
-            capo_quicksight.types.scatter_plot_unaggregated_field_wells.serialize_json(
+            capo_quicksight.types.scatter_plot_unaggregated_field_wells._serialize_json(
                 value["scatter_plot_unaggregated_field_wells"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScatterPlotFieldWells:
+def _deserialize_json(data: dict) -> ScatterPlotFieldWells:
     out: ScatterPlotFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("ScatterPlotCategoricallyAggregatedFieldWells") is not None:
         import capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells
 
         out["scatter_plot_categorically_aggregated_field_wells"] = (
-            capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells.deserialize_json(
+            capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells._deserialize_json(
                 data["ScatterPlotCategoricallyAggregatedFieldWells"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ScatterPlotFieldWells:
         import capo_quicksight.types.scatter_plot_unaggregated_field_wells
 
         out["scatter_plot_unaggregated_field_wells"] = (
-            capo_quicksight.types.scatter_plot_unaggregated_field_wells.deserialize_json(
+            capo_quicksight.types.scatter_plot_unaggregated_field_wells._deserialize_json(
                 data["ScatterPlotUnaggregatedFieldWells"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ScatterPlotFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: ScatterPlotFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scatter_plot_categorically_aggregated_field_wells" in value:
         import capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells
 
         out["scatter_plot_categorically_aggregated_field_wells"] = (
-            capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.scatter_plot_categorically_aggregated_field_wells._redact_sensitive(
                 value["scatter_plot_categorically_aggregated_field_wells"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: ScatterPlotFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.scatter_plot_unaggregated_field_wells
 
         out["scatter_plot_unaggregated_field_wells"] = (
-            capo_quicksight.types.scatter_plot_unaggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.scatter_plot_unaggregated_field_wells._redact_sensitive(
                 value["scatter_plot_unaggregated_field_wells"]
             )
         )

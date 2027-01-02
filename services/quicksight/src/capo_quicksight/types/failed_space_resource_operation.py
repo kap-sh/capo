@@ -21,13 +21,13 @@ class FailedSpaceResourceOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedSpaceResourceOperation:
+def _deserialize_json(data: dict) -> FailedSpaceResourceOperation:
     out: FailedSpaceResourceOperation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_quicksight.types.space_quick_sight_resource_type
 
         out["resource_type"] = (
-            capo_quicksight.types.space_quick_sight_resource_type.deserialize_json(
+            capo_quicksight.types.space_quick_sight_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> FailedSpaceResourceOperation:
         import capo_quicksight.types.space_quick_sight_resource_details
 
         out["resource_details"] = (
-            capo_quicksight.types.space_quick_sight_resource_details.deserialize_json(
+            capo_quicksight.types.space_quick_sight_resource_details._deserialize_json(
                 data["ResourceDetails"]
             )
         )

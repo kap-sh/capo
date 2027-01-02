@@ -21,7 +21,7 @@ class ListRoleAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRoleAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRoleAssociationsResponse:
     out: ListRoleAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListRoleAssociationsResponse:
         import capo_redshift_serverless.types.role_association_list
 
         out["role_associations"] = (
-            capo_redshift_serverless.types.role_association_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.role_association_list._deserialize_aws_json_1_1(
                 data["roleAssociations"]
             )
         )

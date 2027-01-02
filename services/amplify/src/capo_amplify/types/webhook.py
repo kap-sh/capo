@@ -35,7 +35,7 @@ class Webhook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Webhook:
+def _deserialize_json(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("webhookArn") is not None:
         out["webhook_arn"] = data["webhookArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> Webhook:
     if data.get("createTime") is not None:
         import capo_amplify.types.create_time
 
-        out["create_time"] = capo_amplify.types.create_time.deserialize_json(
+        out["create_time"] = capo_amplify.types.create_time._deserialize_json(
             data["createTime"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Webhook:
     if data.get("updateTime") is not None:
         import capo_amplify.types.update_time
 
-        out["update_time"] = capo_amplify.types.update_time.deserialize_json(
+        out["update_time"] = capo_amplify.types.update_time._deserialize_json(
             data["updateTime"]
         )
     else:

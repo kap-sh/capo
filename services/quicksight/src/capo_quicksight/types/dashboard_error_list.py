@@ -11,12 +11,12 @@ DashboardErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DashboardErrorList:
+def _deserialize_json(data: list) -> DashboardErrorList:
     import capo_quicksight.types.dashboard_error
 
     out: DashboardErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.dashboard_error.deserialize_json(item))
+        out.append(capo_quicksight.types.dashboard_error._deserialize_json(item))
     return out

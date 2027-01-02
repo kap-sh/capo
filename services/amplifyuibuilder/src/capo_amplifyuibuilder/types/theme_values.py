@@ -16,27 +16,27 @@ class ThemeValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThemeValues) -> dict:
+def _serialize_json(value: ThemeValues) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
     if "value" in value:
         import capo_amplifyuibuilder.types.theme_value
 
-        out["value"] = capo_amplifyuibuilder.types.theme_value.serialize_json(
+        out["value"] = capo_amplifyuibuilder.types.theme_value._serialize_json(
             value["value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThemeValues:
+def _deserialize_json(data: dict) -> ThemeValues:
     out: ThemeValues = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
     if data.get("value") is not None:
         import capo_amplifyuibuilder.types.theme_value
 
-        out["value"] = capo_amplifyuibuilder.types.theme_value.deserialize_json(
+        out["value"] = capo_amplifyuibuilder.types.theme_value._deserialize_json(
             data["value"]
         )
     return out

@@ -31,7 +31,7 @@ class ManagedCertificateDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ManagedCertificateDetails:
+def _deserialize_xml(el: Element) -> ManagedCertificateDetails:
     out: ManagedCertificateDetails = {}  # type: ignore[typeddict-item]
     child_certificate_arn = el.find("CertificateArn")
     if child_certificate_arn is not None:
@@ -41,7 +41,7 @@ def deserialize_xml(el: Element) -> ManagedCertificateDetails:
         import capo_cloudfront.types.managed_certificate_status
 
         out["certificate_status"] = (
-            capo_cloudfront.types.managed_certificate_status.deserialize_xml(
+            capo_cloudfront.types.managed_certificate_status._deserialize_xml(
                 child_certificate_status
             )
         )
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> ManagedCertificateDetails:
         import capo_cloudfront.types.validation_token_host
 
         out["validation_token_host"] = (
-            capo_cloudfront.types.validation_token_host.deserialize_xml(
+            capo_cloudfront.types.validation_token_host._deserialize_xml(
                 child_validation_token_host
             )
         )
@@ -59,7 +59,7 @@ def deserialize_xml(el: Element) -> ManagedCertificateDetails:
         import capo_cloudfront.types.validation_token_detail_list
 
         out["validation_token_details"] = (
-            capo_cloudfront.types.validation_token_detail_list.deserialize_xml(
+            capo_cloudfront.types.validation_token_detail_list._deserialize_xml(
                 child_validation_token_details
             )
         )

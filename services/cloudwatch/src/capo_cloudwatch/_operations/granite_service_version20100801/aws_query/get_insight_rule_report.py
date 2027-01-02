@@ -41,15 +41,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterValue":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "MissingParameter":
-            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException.from_query(
+            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_cloudwatch.types.get_insight_rule_report_output.GetInsightRuleReportOutput:
     root = fromstring(response.read())
     result = root.find("GetInsightRuleReportResult")
-    out: capo_cloudwatch.types.get_insight_rule_report_output.GetInsightRuleReportOutput = capo_cloudwatch.types.get_insight_rule_report_output.deserialize_query(
+    out: capo_cloudwatch.types.get_insight_rule_report_output.GetInsightRuleReportOutput = capo_cloudwatch.types.get_insight_rule_report_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch.types.get_insight_rule_report_output.GetInsightRuleReportOutput:
     root = fromstring(await response.aread())
     result = root.find("GetInsightRuleReportResult")
-    out: capo_cloudwatch.types.get_insight_rule_report_output.GetInsightRuleReportOutput = capo_cloudwatch.types.get_insight_rule_report_output.deserialize_query(
+    out: capo_cloudwatch.types.get_insight_rule_report_output.GetInsightRuleReportOutput = capo_cloudwatch.types.get_insight_rule_report_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetInsightRuleReport"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.get_insight_rule_report_input.serialize_query(
+    capo_cloudwatch.types.get_insight_rule_report_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

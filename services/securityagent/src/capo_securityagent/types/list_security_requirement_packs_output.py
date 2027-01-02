@@ -17,13 +17,13 @@ class ListSecurityRequirementPacksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSecurityRequirementPacksOutput:
+def _deserialize_json(data: dict) -> ListSecurityRequirementPacksOutput:
     out: ListSecurityRequirementPacksOutput = {}  # type: ignore[typeddict-item]
     if data.get("securityRequirementPackSummaries") is not None:
         import capo_securityagent.types.security_requirement_pack_summary_list
 
         out["security_requirement_pack_summaries"] = (
-            capo_securityagent.types.security_requirement_pack_summary_list.deserialize_json(
+            capo_securityagent.types.security_requirement_pack_summary_list._deserialize_json(
                 data["securityRequirementPackSummaries"]
             )
         )

@@ -13,20 +13,20 @@ NodeGroupMemberUpdateStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeGroupMemberUpdateStatusList:
+def _deserialize_query(el: Element) -> NodeGroupMemberUpdateStatusList:
     import capo_elasticache.types.node_group_member_update_status
 
     out: NodeGroupMemberUpdateStatusList = []
     for child in el.findall("NodeGroupMemberUpdateStatus"):
         out.append(
-            capo_elasticache.types.node_group_member_update_status.deserialize_query(
+            capo_elasticache.types.node_group_member_update_status._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> NodeGroupMemberUpdateStatusList:
     import capo_elasticache.types.node_group_member_update_status
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: NodeGroupMemberUpdateStatusList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.node_group_member_update_status.deserialize_query(
+            capo_elasticache.types.node_group_member_update_status._deserialize_query(
                 child
             )
         )

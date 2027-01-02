@@ -29,14 +29,14 @@ class FulfillmentUpdatesSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentUpdatesSpecification) -> dict:
+def _serialize_json(value: FulfillmentUpdatesSpecification) -> dict:
     out: dict = {}
     out["active"] = value["active"]
     if "start_response" in value:
         import capo_lex_models_v2.types.fulfillment_start_response_specification
 
         out["startResponse"] = (
-            capo_lex_models_v2.types.fulfillment_start_response_specification.serialize_json(
+            capo_lex_models_v2.types.fulfillment_start_response_specification._serialize_json(
                 value["start_response"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: FulfillmentUpdatesSpecification) -> dict:
         import capo_lex_models_v2.types.fulfillment_update_response_specification
 
         out["updateResponse"] = (
-            capo_lex_models_v2.types.fulfillment_update_response_specification.serialize_json(
+            capo_lex_models_v2.types.fulfillment_update_response_specification._serialize_json(
                 value["update_response"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: FulfillmentUpdatesSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FulfillmentUpdatesSpecification:
+def _deserialize_json(data: dict) -> FulfillmentUpdatesSpecification:
     out: FulfillmentUpdatesSpecification = {}  # type: ignore[typeddict-item]
     if data.get("active") is not None:
         out["active"] = data["active"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> FulfillmentUpdatesSpecification:
         import capo_lex_models_v2.types.fulfillment_start_response_specification
 
         out["start_response"] = (
-            capo_lex_models_v2.types.fulfillment_start_response_specification.deserialize_json(
+            capo_lex_models_v2.types.fulfillment_start_response_specification._deserialize_json(
                 data["startResponse"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> FulfillmentUpdatesSpecification:
         import capo_lex_models_v2.types.fulfillment_update_response_specification
 
         out["update_response"] = (
-            capo_lex_models_v2.types.fulfillment_update_response_specification.deserialize_json(
+            capo_lex_models_v2.types.fulfillment_update_response_specification._deserialize_json(
                 data["updateResponse"]
             )
         )

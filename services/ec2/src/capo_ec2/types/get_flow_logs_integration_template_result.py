@@ -16,7 +16,7 @@ class GetFlowLogsIntegrationTemplateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetFlowLogsIntegrationTemplateResult:
+def _deserialize_ec2_query(el: Element) -> GetFlowLogsIntegrationTemplateResult:
     out: GetFlowLogsIntegrationTemplateResult = {}  # type: ignore[typeddict-item]
     child_result = el.find("result")
     if child_result is not None:

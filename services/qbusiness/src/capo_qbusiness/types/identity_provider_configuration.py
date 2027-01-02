@@ -32,7 +32,7 @@ IdentityProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderConfiguration) -> dict:
+def _serialize_json(value: IdentityProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: IdentityProviderConfiguration) -> dict:
         import capo_qbusiness.types.saml_provider_configuration
 
         return {
-            "samlConfiguration": capo_qbusiness.types.saml_provider_configuration.serialize_json(
+            "samlConfiguration": capo_qbusiness.types.saml_provider_configuration._serialize_json(
                 value["samlConfiguration"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: IdentityProviderConfiguration) -> dict:
         import capo_qbusiness.types.open_id_connect_provider_configuration
 
         return {
-            "openIDConnectConfiguration": capo_qbusiness.types.open_id_connect_provider_configuration.serialize_json(
+            "openIDConnectConfiguration": capo_qbusiness.types.open_id_connect_provider_configuration._serialize_json(
                 value["openIDConnectConfiguration"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: IdentityProviderConfiguration) -> dict:
         raise SerializationError("IdentityProviderConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> IdentityProviderConfiguration:
+def _deserialize_json(data: dict) -> IdentityProviderConfiguration:
     if data.get("samlConfiguration") is not None:
         import capo_qbusiness.types.saml_provider_configuration
 
         return {
-            "samlConfiguration": capo_qbusiness.types.saml_provider_configuration.deserialize_json(
+            "samlConfiguration": capo_qbusiness.types.saml_provider_configuration._deserialize_json(
                 data["samlConfiguration"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> IdentityProviderConfiguration:
         import capo_qbusiness.types.open_id_connect_provider_configuration
 
         return {
-            "openIDConnectConfiguration": capo_qbusiness.types.open_id_connect_provider_configuration.deserialize_json(
+            "openIDConnectConfiguration": capo_qbusiness.types.open_id_connect_provider_configuration._deserialize_json(
                 data["openIDConnectConfiguration"]
             )
         }

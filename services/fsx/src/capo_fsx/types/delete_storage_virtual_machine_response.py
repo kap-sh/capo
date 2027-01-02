@@ -21,7 +21,7 @@ class DeleteStorageVirtualMachineResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachineResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachineResponse:
     out: DeleteStorageVirtualMachineResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachineId") is not None:
         out["storage_virtual_machine_id"] = data["StorageVirtualMachineId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachineResponse:
         import capo_fsx.types.storage_virtual_machine_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.storage_virtual_machine_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

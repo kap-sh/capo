@@ -274,7 +274,7 @@ class ObservabilityAdminClient:
         # resources
         self.telemetry_pipeline_resource = TelemetryPipelineResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -352,7 +352,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCentralizationRuleForOrganization"),
         )
@@ -424,12 +424,12 @@ class ObservabilityAdminClient:
             import capo_observabilityadmin.types.create_connector_input
 
             return (
-                capo_observabilityadmin.types.create_connector_input.redact_sensitive(
+                capo_observabilityadmin.types.create_connector_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnector", redact_input=_redact_input),
         )
@@ -489,7 +489,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.create_dataset_integration_input.CreateDatasetIntegrationInput = {
@@ -547,7 +547,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateS3TableIntegration")
         )
         input_: capo_observabilityadmin.types.create_s3_table_integration_input.CreateS3TableIntegrationInput = {
@@ -606,7 +606,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTelemetryRule")
         )
         input_: capo_observabilityadmin.types.create_telemetry_rule_input.CreateTelemetryRuleInput = {
@@ -665,7 +665,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.create_telemetry_rule_for_organization_input.CreateTelemetryRuleForOrganizationInput = {
@@ -715,7 +715,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteCentralizationRuleForOrganization"),
         )
@@ -766,7 +766,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_observabilityadmin.types.delete_connector_input.DeleteConnectorInput = {
@@ -813,7 +813,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.delete_dataset_integration_input.DeleteDatasetIntegrationInput = {
@@ -861,7 +861,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteS3TableIntegration")
         )
         input_: capo_observabilityadmin.types.delete_s3_table_integration_input.DeleteS3TableIntegrationInput = {
@@ -908,7 +908,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTelemetryRule")
         )
         input_: capo_observabilityadmin.types.delete_telemetry_rule_input.DeleteTelemetryRuleInput = {
@@ -955,7 +955,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.delete_telemetry_rule_for_organization_input.DeleteTelemetryRuleForOrganizationInput = {
@@ -1004,7 +1004,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCentralizationRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.get_centralization_rule_for_organization_input.GetCentralizationRuleForOrganizationInput = {
@@ -1053,7 +1053,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_observabilityadmin.types.get_connector_input.GetConnectorInput = {
@@ -1102,7 +1102,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectorTelemetryManifest")
         )
         input_: capo_observabilityadmin.types.get_connector_telemetry_manifest_input.GetConnectorTelemetryManifestInput = {
@@ -1155,7 +1155,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectorTelemetrySetup")
         )
         input_: capo_observabilityadmin.types.get_connector_telemetry_setup_input.GetConnectorTelemetrySetupInput = {
@@ -1206,7 +1206,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.get_dataset_integration_input.GetDatasetIntegrationInput = {
@@ -1255,7 +1255,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetS3TableIntegration")
         )
         input_: capo_observabilityadmin.types.get_s3_table_integration_input.GetS3TableIntegrationInput = {
@@ -1297,7 +1297,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryEnrichmentStatus")
         )
 
@@ -1335,7 +1335,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryEvaluationStatus")
         )
 
@@ -1374,7 +1374,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTelemetryEvaluationStatusForOrganization"),
         )
@@ -1423,7 +1423,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryRule")
         )
         input_: capo_observabilityadmin.types.get_telemetry_rule_input.GetTelemetryRuleInput = {
@@ -1472,7 +1472,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.get_telemetry_rule_for_organization_input.GetTelemetryRuleForOrganizationInput = {
@@ -1521,7 +1521,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThirdPartyTelemetryEnrichment")
         )
         input_: capo_observabilityadmin.types.get_third_party_telemetry_enrichment_input.GetThirdPartyTelemetryEnrichmentInput = {
@@ -1579,7 +1579,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCentralizationRulesForOrganization")
         )
         input_: capo_observabilityadmin.types.list_centralization_rules_for_organization_input.ListCentralizationRulesForOrganizationInput = {}
@@ -1674,8 +1674,10 @@ class ObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.list_connectors_input
 
-            return capo_observabilityadmin.types.list_connectors_input.redact_sensitive(
-                input_
+            return (
+                capo_observabilityadmin.types.list_connectors_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -1684,12 +1686,12 @@ class ObservabilityAdminClient:
             import capo_observabilityadmin.types.list_connectors_output
 
             return (
-                capo_observabilityadmin.types.list_connectors_output.redact_sensitive(
+                capo_observabilityadmin.types.list_connectors_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListConnectors",
@@ -1776,7 +1778,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetIntegrations")
         )
         input_: capo_observabilityadmin.types.list_dataset_integrations_input.ListDatasetIntegrationsInput = {}
@@ -1868,7 +1870,7 @@ class ObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.list_resources_by_connector_input
 
-            return capo_observabilityadmin.types.list_resources_by_connector_input.redact_sensitive(
+            return capo_observabilityadmin.types.list_resources_by_connector_input._redact_sensitive(
                 input_
             )
 
@@ -1877,11 +1879,11 @@ class ObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.list_resources_by_connector_output
 
-            return capo_observabilityadmin.types.list_resources_by_connector_output.redact_sensitive(
+            return capo_observabilityadmin.types.list_resources_by_connector_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListResourcesByConnector",
@@ -1961,7 +1963,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTelemetry")
         )
         input_: capo_observabilityadmin.types.list_resource_telemetry_input.ListResourceTelemetryInput = {}
@@ -2087,7 +2089,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTelemetryForOrganization")
         )
         input_: capo_observabilityadmin.types.list_resource_telemetry_for_organization_input.ListResourceTelemetryForOrganizationInput = {}
@@ -2199,7 +2201,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListS3TableIntegrations")
         )
         input_: capo_observabilityadmin.types.list_s3_table_integrations_input.ListS3TableIntegrationsInput = {}
@@ -2278,7 +2280,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_observabilityadmin.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -2334,7 +2336,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryRules")
         )
         input_: capo_observabilityadmin.types.list_telemetry_rules_input.ListTelemetryRulesInput = {}
@@ -2430,7 +2432,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryRulesForOrganization")
         )
         input_: capo_observabilityadmin.types.list_telemetry_rules_for_organization_input.ListTelemetryRulesForOrganizationInput = {}
@@ -2536,7 +2538,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThirdPartyTelemetryEnrichments")
         )
         input_: capo_observabilityadmin.types.list_third_party_telemetry_enrichments_input.ListThirdPartyTelemetryEnrichmentsInput = {}
@@ -2639,11 +2641,11 @@ class ObservabilityAdminClient:
         ) -> dict[str, Any]:
             import capo_observabilityadmin.types.put_connector_telemetry_manifest_input
 
-            return capo_observabilityadmin.types.put_connector_telemetry_manifest_input.redact_sensitive(
+            return capo_observabilityadmin.types.put_connector_telemetry_manifest_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutConnectorTelemetryManifest", redact_input=_redact_input
@@ -2693,7 +2695,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryEnrichment")
         )
 
@@ -2740,7 +2742,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryEvaluation")
         )
         input_: capo_observabilityadmin.types.start_telemetry_evaluation_input.StartTelemetryEvaluationInput = {}
@@ -2792,7 +2794,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartTelemetryEvaluationForOrganization"),
         )
@@ -2851,7 +2853,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartThirdPartyTelemetryEnrichment")
         )
         input_: capo_observabilityadmin.types.start_third_party_telemetry_enrichment_input.StartThirdPartyTelemetryEnrichmentInput = {
@@ -2896,7 +2898,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryEnrichment")
         )
 
@@ -2931,7 +2933,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryEvaluation")
         )
 
@@ -2966,7 +2968,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryEvaluationForOrganization")
         )
 
@@ -3013,7 +3015,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopThirdPartyTelemetryEnrichment")
         )
         input_: capo_observabilityadmin.types.stop_third_party_telemetry_enrichment_input.StopThirdPartyTelemetryEnrichmentInput = {
@@ -3063,7 +3065,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_observabilityadmin.types.tag_resource_input.TagResourceInput = {
@@ -3118,7 +3120,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.test_telemetry_pipeline_input.TestTelemetryPipelineInput = {
@@ -3170,7 +3172,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_observabilityadmin.types.untag_resource_input.UntagResourceInput = {
@@ -3223,7 +3225,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCentralizationRuleForOrganization"),
         )
@@ -3276,7 +3278,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDatasetIntegration")
         )
         input_: capo_observabilityadmin.types.update_dataset_integration_input.UpdateDatasetIntegrationInput = {
@@ -3330,7 +3332,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTelemetryRule")
         )
         input_: capo_observabilityadmin.types.update_telemetry_rule_input.UpdateTelemetryRuleInput = {
@@ -3383,7 +3385,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTelemetryRuleForOrganization")
         )
         input_: capo_observabilityadmin.types.update_telemetry_rule_for_organization_input.UpdateTelemetryRuleForOrganizationInput = {
@@ -3432,7 +3434,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateTelemetryPipelineConfiguration")
         )
         input_: capo_observabilityadmin.types.validate_telemetry_pipeline_configuration_input.ValidateTelemetryPipelineConfigurationInput = {
@@ -3488,7 +3490,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.create_telemetry_pipeline_input.CreateTelemetryPipelineInput = {
@@ -3540,7 +3542,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.get_telemetry_pipeline_input.GetTelemetryPipelineInput = {
@@ -3591,7 +3593,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.update_telemetry_pipeline_input.UpdateTelemetryPipelineInput = {
@@ -3642,7 +3644,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTelemetryPipeline")
         )
         input_: capo_observabilityadmin.types.delete_telemetry_pipeline_input.DeleteTelemetryPipelineInput = {
@@ -3696,7 +3698,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryPipelines")
         )
         input_: capo_observabilityadmin.types.list_telemetry_pipelines_input.ListTelemetryPipelinesInput = {}
@@ -3774,7 +3776,7 @@ class ObservabilityAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryPipelineRefresh")
         )
         input_: capo_observabilityadmin.types.start_telemetry_pipeline_refresh_input.StartTelemetryPipelineRefreshInput = {

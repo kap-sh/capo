@@ -9,24 +9,24 @@ DataList: TypeAlias = list["capo_pi.types.data.Data"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataList:
+def _deserialize_aws_json_1_1(data: list) -> DataList:
     import capo_pi.types.data
 
     out: DataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.data.deserialize_aws_json_1_1(item))
+        out.append(capo_pi.types.data._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DataList:
+def _deserialize_cbor(data: list) -> DataList:
     import capo_pi.types.data
 
     out: DataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.data.deserialize_cbor(item))
+        out.append(capo_pi.types.data._deserialize_cbor(item))
     return out

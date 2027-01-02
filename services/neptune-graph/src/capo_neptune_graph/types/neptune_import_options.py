@@ -15,7 +15,7 @@ class NeptuneImportOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NeptuneImportOptions) -> dict:
+def _serialize_json(value: NeptuneImportOptions) -> dict:
     out: dict = {}
     out["s3ExportPath"] = value["s3_export_path"]
     out["s3ExportKmsKeyId"] = value["s3_export_kms_key_id"]
@@ -26,7 +26,7 @@ def serialize_json(value: NeptuneImportOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NeptuneImportOptions:
+def _deserialize_json(data: dict) -> NeptuneImportOptions:
     out: NeptuneImportOptions = {}  # type: ignore[typeddict-item]
     if data.get("s3ExportPath") is not None:
         out["s3_export_path"] = data["s3ExportPath"]

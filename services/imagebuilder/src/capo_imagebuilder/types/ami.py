@@ -25,7 +25,7 @@ class Ami(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ami:
+def _deserialize_json(data: dict) -> Ami:
     out: Ami = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> Ami:
     if data.get("state") is not None:
         import capo_imagebuilder.types.image_state
 
-        out["state"] = capo_imagebuilder.types.image_state.deserialize_json(
+        out["state"] = capo_imagebuilder.types.image_state._deserialize_json(
             data["state"]
         )
     if data.get("accountId") is not None:

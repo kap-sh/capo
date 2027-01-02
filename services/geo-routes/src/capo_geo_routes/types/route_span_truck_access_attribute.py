@@ -10,5 +10,5 @@ RouteSpanTruckAccessAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteSpanTruckAccessAttribute:
+def _deserialize_json(data: str) -> RouteSpanTruckAccessAttribute:
     return cast(RouteSpanTruckAccessAttribute, data)

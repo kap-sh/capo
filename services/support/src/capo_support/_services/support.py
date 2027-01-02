@@ -191,7 +191,7 @@ class SupportClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SupportClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -273,7 +273,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddAttachmentsToSet")
         )
         input_: capo_support.types.add_attachments_to_set_request.AddAttachmentsToSetRequest = {
@@ -342,7 +342,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddCommunicationToCase")
         )
         input_: capo_support.types.add_communication_to_case_request.AddCommunicationToCaseRequest = {
@@ -405,7 +405,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteAttachmentUpload")
         )
         input_: capo_support.types.complete_attachment_upload_request.CompleteAttachmentUploadRequest = {
@@ -483,7 +483,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCase")
         )
         input_: capo_support.types.create_case_request.CreateCaseRequest = {
@@ -554,7 +554,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAttachment")
         )
         input_: capo_support.types.describe_attachment_request.DescribeAttachmentRequest = {
@@ -607,7 +607,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAttachmentUploadStatus")
         )
         input_: capo_support.types.describe_attachment_upload_status_request.DescribeAttachmentUploadStatusRequest = {
@@ -680,7 +680,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCases")
         )
         input_: capo_support.types.describe_cases_request.DescribeCasesRequest = {}
@@ -801,7 +801,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCommunications")
         )
         input_: capo_support.types.describe_communications_request.DescribeCommunicationsRequest = {
@@ -900,7 +900,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCreateCaseOptions")
         )
         input_: capo_support.types.describe_create_case_options_request.DescribeCreateCaseOptionsRequest = {
@@ -959,7 +959,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServices")
         )
         input_: capo_support.types.describe_services_request.DescribeServicesRequest = {}
@@ -1013,7 +1013,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSeverityLevels")
         )
         input_: capo_support.types.describe_severity_levels_request.DescribeSeverityLevelsRequest = {}
@@ -1070,7 +1070,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSupportedLanguages")
         )
         input_: capo_support.types.describe_supported_languages_request.DescribeSupportedLanguagesRequest = {
@@ -1120,7 +1120,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTrustedAdvisorCheckRefreshStatuses"),
         )
@@ -1169,7 +1169,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustedAdvisorCheckResult")
         )
         input_: capo_support.types.describe_trusted_advisor_check_result_request.DescribeTrustedAdvisorCheckResultRequest = {
@@ -1217,7 +1217,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustedAdvisorChecks")
         )
         input_: capo_support.types.describe_trusted_advisor_checks_request.DescribeTrustedAdvisorChecksRequest = {
@@ -1263,7 +1263,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustedAdvisorCheckSummaries")
         )
         input_: capo_support.types.describe_trusted_advisor_check_summaries_request.DescribeTrustedAdvisorCheckSummariesRequest = {
@@ -1314,7 +1314,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAttachmentDownloadLink")
         )
         input_: capo_support.types.get_attachment_download_link_request.GetAttachmentDownloadLinkRequest = {
@@ -1373,7 +1373,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAttachmentUploadLinks")
         )
         input_: capo_support.types.get_attachment_upload_links_request.GetAttachmentUploadLinksRequest = {
@@ -1426,7 +1426,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RefreshTrustedAdvisorCheck")
         )
         input_: capo_support.types.refresh_trusted_advisor_check_request.RefreshTrustedAdvisorCheckRequest = {
@@ -1477,7 +1477,7 @@ class SupportClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResolveCase")
         )
         input_: capo_support.types.resolve_case_request.ResolveCaseRequest = {}

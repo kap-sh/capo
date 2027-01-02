@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HsmConfigurationNotFoundFault":
-            raise capo_redshift.errors.hsm_configuration_not_found_fault.HsmConfigurationNotFoundFault.from_query(
+            raise capo_redshift.errors.hsm_configuration_not_found_fault.HsmConfigurationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidHsmConfigurationStateFault":
-            raise capo_redshift.errors.invalid_hsm_configuration_state_fault.InvalidHsmConfigurationStateFault.from_query(
+            raise capo_redshift.errors.invalid_hsm_configuration_state_fault.InvalidHsmConfigurationStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteHsmConfiguration"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_hsm_configuration_message.serialize_query(
+    capo_redshift.types.delete_hsm_configuration_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

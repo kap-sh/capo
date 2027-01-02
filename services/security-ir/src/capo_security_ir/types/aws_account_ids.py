@@ -9,5 +9,5 @@ AWSAccountIds: TypeAlias = list["capo_security_ir.types.aws_account_id.AWSAccoun
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSAccountIds) -> list:
+def _serialize_json(value: AWSAccountIds) -> list:
     return list(value)

@@ -39,12 +39,12 @@ class ListFinancialRecordsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFinancialRecordsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFinancialRecordsRequest) -> dict:
     out: dict = {}
     import capo_payments.types.financial_record_type_list
 
     out["types"] = (
-        capo_payments.types.financial_record_type_list.serialize_aws_json_1_0(
+        capo_payments.types.financial_record_type_list._serialize_aws_json_1_0(
             value["types"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: ListFinancialRecordsRequest) -> dict:
         import capo_payments.types.settlement_status_list
 
         out["settlementStatuses"] = (
-            capo_payments.types.settlement_status_list.serialize_aws_json_1_0(
+            capo_payments.types.settlement_status_list._serialize_aws_json_1_0(
                 value["settlement_statuses"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ListFinancialRecordsRequest) -> dict:
         import capo_payments.types._prelude.timestamp
 
         out["issuedAfter"] = (
-            capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["issued_after"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: ListFinancialRecordsRequest) -> dict:
         import capo_payments.types._prelude.timestamp
 
         out["issuedBefore"] = (
-            capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["issued_before"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_aws_json_1_0(value: ListFinancialRecordsRequest) -> dict:
         import capo_payments.types.financial_record_sort_field
 
         out["sortBy"] = (
-            capo_payments.types.financial_record_sort_field.serialize_aws_json_1_0(
+            capo_payments.types.financial_record_sort_field._serialize_aws_json_1_0(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_payments.types.sort_order
 
-        out["sortOrder"] = capo_payments.types.sort_order.serialize_aws_json_1_0(
+        out["sortOrder"] = capo_payments.types.sort_order._serialize_aws_json_1_0(
             value["sort_order"]
         )
     if "next_token" in value:

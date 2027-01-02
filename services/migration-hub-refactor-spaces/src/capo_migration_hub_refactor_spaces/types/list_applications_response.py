@@ -21,13 +21,13 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationsResponse:
+def _deserialize_json(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationSummaryList") is not None:
         import capo_migration_hub_refactor_spaces.types.application_summaries
 
         out["application_summary_list"] = (
-            capo_migration_hub_refactor_spaces.types.application_summaries.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.application_summaries._deserialize_json(
                 data["ApplicationSummaryList"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListApplicationsResponse:
     return out
 
 
-def redact_sensitive(value: ListApplicationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListApplicationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application_summary_list" in value:
         import capo_migration_hub_refactor_spaces.types.application_summaries
 
         out["application_summary_list"] = (
-            capo_migration_hub_refactor_spaces.types.application_summaries.redact_sensitive(
+            capo_migration_hub_refactor_spaces.types.application_summaries._redact_sensitive(
                 value["application_summary_list"]
             )
         )

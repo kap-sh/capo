@@ -14,13 +14,13 @@ class NotificationDestinationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationDestinationConfig) -> dict:
+def _serialize_json(value: NotificationDestinationConfig) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     return out
 
 
-def deserialize_json(data: dict) -> NotificationDestinationConfig:
+def _deserialize_json(data: dict) -> NotificationDestinationConfig:
     out: NotificationDestinationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Uri") is not None:
         out["uri"] = data["Uri"]

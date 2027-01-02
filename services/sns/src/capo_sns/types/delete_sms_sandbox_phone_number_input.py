@@ -14,14 +14,14 @@ class DeleteSMSSandboxPhoneNumberInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteSMSSandboxPhoneNumberInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}PhoneNumber", str(value["phone_number"])))
 
 
-def redact_sensitive(value: DeleteSMSSandboxPhoneNumberInput) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteSMSSandboxPhoneNumberInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

@@ -25,7 +25,7 @@ class CreateAcmeDomainValidationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAcmeDomainValidationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAcmeDomainValidationRequest) -> dict:
     out: dict = {}
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
@@ -34,12 +34,12 @@ def serialize_aws_json_1_1(value: CreateAcmeDomainValidationRequest) -> dict:
     import capo_acm.types.prevalidation_options
 
     out["PrevalidationOptions"] = (
-        capo_acm.types.prevalidation_options.serialize_aws_json_1_1(
+        capo_acm.types.prevalidation_options._serialize_aws_json_1_1(
             value["prevalidation_options"]
         )
     )
     if "tags" in value:
         import capo_acm.types.tag_list
 
-        out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

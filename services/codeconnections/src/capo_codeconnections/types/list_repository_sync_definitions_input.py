@@ -19,13 +19,13 @@ class ListRepositorySyncDefinitionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRepositorySyncDefinitionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListRepositorySyncDefinitionsInput) -> dict:
     out: dict = {}
     out["RepositoryLinkId"] = value["repository_link_id"]
     import capo_codeconnections.types.sync_configuration_type
 
     out["SyncType"] = (
-        capo_codeconnections.types.sync_configuration_type.serialize_aws_json_1_0(
+        capo_codeconnections.types.sync_configuration_type._serialize_aws_json_1_0(
             value["sync_type"]
         )
     )
@@ -33,12 +33,14 @@ def serialize_aws_json_1_0(value: ListRepositorySyncDefinitionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRepositorySyncDefinitionsInput) -> dict:
+def _serialize_cbor(value: ListRepositorySyncDefinitionsInput) -> dict:
     out: dict = {}
     out["RepositoryLinkId"] = value["repository_link_id"]
     import capo_codeconnections.types.sync_configuration_type
 
-    out["SyncType"] = capo_codeconnections.types.sync_configuration_type.serialize_cbor(
-        value["sync_type"]
+    out["SyncType"] = (
+        capo_codeconnections.types.sync_configuration_type._serialize_cbor(
+            value["sync_type"]
+        )
     )
     return out

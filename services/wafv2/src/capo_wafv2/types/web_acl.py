@@ -96,7 +96,7 @@ class WebACL(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WebACL:
+def _deserialize_aws_json_1_1(data: dict) -> WebACL:
     out: WebACL = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.default_action
 
         out["default_action"] = (
-            capo_wafv2.types.default_action.deserialize_aws_json_1_1(
+            capo_wafv2.types.default_action._deserialize_aws_json_1_1(
                 data["DefaultAction"]
             )
         )
@@ -125,12 +125,12 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
     if data.get("Rules") is not None:
         import capo_wafv2.types.rules
 
-        out["rules"] = capo_wafv2.types.rules.deserialize_aws_json_1_1(data["Rules"])
+        out["rules"] = capo_wafv2.types.rules._deserialize_aws_json_1_1(data["Rules"])
     if data.get("VisibilityConfig") is not None:
         import capo_wafv2.types.visibility_config
 
         out["visibility_config"] = (
-            capo_wafv2.types.visibility_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.visibility_config._deserialize_aws_json_1_1(
                 data["VisibilityConfig"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.data_protection_config
 
         out["data_protection_config"] = (
-            capo_wafv2.types.data_protection_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.data_protection_config._deserialize_aws_json_1_1(
                 data["DataProtectionConfig"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.firewall_manager_rule_groups
 
         out["pre_process_firewall_manager_rule_groups"] = (
-            capo_wafv2.types.firewall_manager_rule_groups.deserialize_aws_json_1_1(
+            capo_wafv2.types.firewall_manager_rule_groups._deserialize_aws_json_1_1(
                 data["PreProcessFirewallManagerRuleGroups"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.firewall_manager_rule_groups
 
         out["post_process_firewall_manager_rule_groups"] = (
-            capo_wafv2.types.firewall_manager_rule_groups.deserialize_aws_json_1_1(
+            capo_wafv2.types.firewall_manager_rule_groups._deserialize_aws_json_1_1(
                 data["PostProcessFirewallManagerRuleGroups"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.custom_response_bodies
 
         out["custom_response_bodies"] = (
-            capo_wafv2.types.custom_response_bodies.deserialize_aws_json_1_1(
+            capo_wafv2.types.custom_response_bodies._deserialize_aws_json_1_1(
                 data["CustomResponseBodies"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.captcha_config
 
         out["captcha_config"] = (
-            capo_wafv2.types.captcha_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.captcha_config._deserialize_aws_json_1_1(
                 data["CaptchaConfig"]
             )
         )
@@ -190,21 +190,21 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.challenge_config
 
         out["challenge_config"] = (
-            capo_wafv2.types.challenge_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.challenge_config._deserialize_aws_json_1_1(
                 data["ChallengeConfig"]
             )
         )
     if data.get("TokenDomains") is not None:
         import capo_wafv2.types.token_domains
 
-        out["token_domains"] = capo_wafv2.types.token_domains.deserialize_aws_json_1_1(
+        out["token_domains"] = capo_wafv2.types.token_domains._deserialize_aws_json_1_1(
             data["TokenDomains"]
         )
     if data.get("AssociationConfig") is not None:
         import capo_wafv2.types.association_config
 
         out["association_config"] = (
-            capo_wafv2.types.association_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.association_config._deserialize_aws_json_1_1(
                 data["AssociationConfig"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.on_source_d_do_s_protection_config
 
         out["on_source_d_do_s_protection_config"] = (
-            capo_wafv2.types.on_source_d_do_s_protection_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.on_source_d_do_s_protection_config._deserialize_aws_json_1_1(
                 data["OnSourceDDoSProtectionConfig"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.application_config
 
         out["application_config"] = (
-            capo_wafv2.types.application_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.application_config._deserialize_aws_json_1_1(
                 data["ApplicationConfig"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.monetization_config
 
         out["monetization_config"] = (
-            capo_wafv2.types.monetization_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.monetization_config._deserialize_aws_json_1_1(
                 data["MonetizationConfig"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACL:
         import capo_wafv2.types.analytics_config
 
         out["analytics_config"] = (
-            capo_wafv2.types.analytics_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.analytics_config._deserialize_aws_json_1_1(
                 data["AnalyticsConfig"]
             )
         )

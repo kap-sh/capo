@@ -11,13 +11,13 @@ StreamProcessorParametersToDelete: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorParametersToDelete) -> list:
+def _serialize_aws_json_1_1(value: StreamProcessorParametersToDelete) -> list:
     import capo_rekognition.types.stream_processor_parameter_to_delete
 
     out: list = []
     for item in value:
         out.append(
-            capo_rekognition.types.stream_processor_parameter_to_delete.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_parameter_to_delete._serialize_aws_json_1_1(
                 item
             )
         )

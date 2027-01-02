@@ -18,14 +18,14 @@ class ConfigureHealthCheckOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigureHealthCheckOutput:
+def _deserialize_query(el: Element) -> ConfigureHealthCheckOutput:
     out: ConfigureHealthCheckOutput = {}  # type: ignore[typeddict-item]
     child_health_check = el.find("HealthCheck")
     if child_health_check is not None:
         import capo_elastic_load_balancing.types.health_check
 
         out["health_check"] = (
-            capo_elastic_load_balancing.types.health_check.deserialize_query(
+            capo_elastic_load_balancing.types.health_check._deserialize_query(
                 child_health_check
             )
         )

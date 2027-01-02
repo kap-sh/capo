@@ -28,12 +28,12 @@ class UpdateLinkRoutingRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkRoutingRuleRequest) -> dict:
+def _serialize_json(value: UpdateLinkRoutingRuleRequest) -> dict:
     out: dict = {}
     out["priority"] = value["priority"]
     import capo_rtbfabric.types.rule_condition
 
-    out["conditions"] = capo_rtbfabric.types.rule_condition.serialize_json(
+    out["conditions"] = capo_rtbfabric.types.rule_condition._serialize_json(
         value["conditions"]
     )
     if "client_token" in value:

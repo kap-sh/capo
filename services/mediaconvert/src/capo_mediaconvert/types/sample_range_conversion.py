@@ -11,9 +11,9 @@ SampleRangeConversion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleRangeConversion) -> str:
+def _serialize_json(value: SampleRangeConversion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SampleRangeConversion:
+def _deserialize_json(data: str) -> SampleRangeConversion:
     return cast(SampleRangeConversion, data)

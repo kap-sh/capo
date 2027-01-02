@@ -11,7 +11,7 @@ AssetBundleExportJobVPCConnectionPropertyToOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AssetBundleExportJobVPCConnectionPropertyToOverrideList,
 ) -> list:
     import capo_quicksight.types.asset_bundle_export_job_vpc_connection_property_to_override
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.asset_bundle_export_job_vpc_connection_property_to_override.serialize_json(
+            capo_quicksight.types.asset_bundle_export_job_vpc_connection_property_to_override._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AssetBundleExportJobVPCConnectionPropertyToOverrideList:
     import capo_quicksight.types.asset_bundle_export_job_vpc_connection_property_to_override
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_export_job_vpc_connection_property_to_override.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_vpc_connection_property_to_override._deserialize_json(
                 item
             )
         )

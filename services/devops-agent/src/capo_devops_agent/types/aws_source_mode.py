@@ -9,9 +9,9 @@ AwsSourceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSourceMode) -> str:
+def _serialize_json(value: AwsSourceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AwsSourceMode:
+def _deserialize_json(data: str) -> AwsSourceMode:
     return cast(AwsSourceMode, data)

@@ -11,7 +11,7 @@ ApplicationsInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationsInfoList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationsInfoList:
     import capo_codedeploy.types.application_info
 
     out: ApplicationsInfoList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationsInfoList:
         if item is None:
             continue
         out.append(
-            capo_codedeploy.types.application_info.deserialize_aws_json_1_1(item)
+            capo_codedeploy.types.application_info._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ApplicationsInfoList:
+def _deserialize_cbor(data: list) -> ApplicationsInfoList:
     import capo_codedeploy.types.application_info
 
     out: ApplicationsInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codedeploy.types.application_info.deserialize_cbor(item))
+        out.append(capo_codedeploy.types.application_info._deserialize_cbor(item))
     return out

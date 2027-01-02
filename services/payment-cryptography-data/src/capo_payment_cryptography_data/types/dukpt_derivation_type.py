@@ -12,5 +12,5 @@ DukptDerivationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DukptDerivationType) -> str:
+def _serialize_json(value: DukptDerivationType) -> str:
     return value

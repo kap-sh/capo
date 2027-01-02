@@ -16,13 +16,13 @@ class IntegrateServices(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IntegrateServices, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "athena_integrations" in value:
         import capo_ec2.types.athena_integrations_set
 
-        capo_ec2.types.athena_integrations_set.serialize_ec2_query(
+        capo_ec2.types.athena_integrations_set._serialize_ec2_query(
             value["athena_integrations"], pairs, f"{key_prefix}AthenaIntegration"
         )

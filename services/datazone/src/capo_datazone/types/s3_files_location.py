@@ -17,18 +17,18 @@ class S3FilesLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3FilesLocation) -> dict:
+def _serialize_json(value: S3FilesLocation) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     import capo_datazone.types.s3_file_list
 
-    out["fileList"] = capo_datazone.types.s3_file_list.serialize_json(
+    out["fileList"] = capo_datazone.types.s3_file_list._serialize_json(
         value["file_list"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> S3FilesLocation:
+def _deserialize_json(data: dict) -> S3FilesLocation:
     out: S3FilesLocation = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> S3FilesLocation:
     if data.get("fileList") is not None:
         import capo_datazone.types.s3_file_list
 
-        out["file_list"] = capo_datazone.types.s3_file_list.deserialize_json(
+        out["file_list"] = capo_datazone.types.s3_file_list._deserialize_json(
             data["fileList"]
         )
     else:
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> S3FilesLocation:
     return out
 
 
-def redact_sensitive(value: S3FilesLocation) -> dict[str, Any]:
+def _redact_sensitive(value: S3FilesLocation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bucket" in value:
         out["bucket"] = "*** Sensitive Data Redacted ***"
     if "file_list" in value:
         import capo_datazone.types.s3_file_list
 
-        out["file_list"] = capo_datazone.types.s3_file_list.redact_sensitive(
+        out["file_list"] = capo_datazone.types.s3_file_list._redact_sensitive(
             value["file_list"]
         )
     return out

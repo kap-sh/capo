@@ -46,14 +46,14 @@ class StandardsControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardsControl:
+def _deserialize_json(data: dict) -> StandardsControl:
     out: StandardsControl = {}  # type: ignore[typeddict-item]
     if data.get("StandardsControlArn") is not None:
         out["standards_control_arn"] = data["StandardsControlArn"]
     if data.get("ControlStatus") is not None:
         import capo_securityhub.types.control_status
 
-        out["control_status"] = capo_securityhub.types.control_status.deserialize_json(
+        out["control_status"] = capo_securityhub.types.control_status._deserialize_json(
             data["ControlStatus"]
         )
     if data.get("DisabledReason") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> StandardsControl:
         import capo_securityhub.types.timestamp
 
         out["control_status_updated_at"] = (
-            capo_securityhub.types.timestamp.deserialize_json(
+            capo_securityhub.types.timestamp._deserialize_json(
                 data["ControlStatusUpdatedAt"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> StandardsControl:
         import capo_securityhub.types.severity_rating
 
         out["severity_rating"] = (
-            capo_securityhub.types.severity_rating.deserialize_json(
+            capo_securityhub.types.severity_rating._deserialize_json(
                 data["SeverityRating"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> StandardsControl:
         import capo_securityhub.types.related_requirements_list
 
         out["related_requirements"] = (
-            capo_securityhub.types.related_requirements_list.deserialize_json(
+            capo_securityhub.types.related_requirements_list._deserialize_json(
                 data["RelatedRequirements"]
             )
         )

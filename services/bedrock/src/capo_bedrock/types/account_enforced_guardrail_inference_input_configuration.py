@@ -29,7 +29,7 @@ class AccountEnforcedGuardrailInferenceInputConfiguration(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountEnforcedGuardrailInferenceInputConfiguration) -> dict:
+def _serialize_json(value: AccountEnforcedGuardrailInferenceInputConfiguration) -> dict:
     out: dict = {}
     out["guardrailIdentifier"] = value["guardrail_identifier"]
     out["guardrailVersion"] = value["guardrail_version"]
@@ -37,14 +37,14 @@ def serialize_json(value: AccountEnforcedGuardrailInferenceInputConfiguration) -
         import capo_bedrock.types.selective_content_guarding
 
         out["selectiveContentGuarding"] = (
-            capo_bedrock.types.selective_content_guarding.serialize_json(
+            capo_bedrock.types.selective_content_guarding._serialize_json(
                 value["selective_content_guarding"]
             )
         )
     if "model_enforcement" in value:
         import capo_bedrock.types.model_enforcement
 
-        out["modelEnforcement"] = capo_bedrock.types.model_enforcement.serialize_json(
+        out["modelEnforcement"] = capo_bedrock.types.model_enforcement._serialize_json(
             value["model_enforcement"]
         )
     return out

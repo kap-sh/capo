@@ -13,19 +13,19 @@ ContextAttributeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ContextAttributeList:
+def _deserialize_query(el: Element) -> ContextAttributeList:
     import capo_rds.types.context_attribute
 
     out: ContextAttributeList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.context_attribute.deserialize_query(child))
+        out.append(capo_rds.types.context_attribute._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ContextAttributeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ContextAttributeList:
     import capo_rds.types.context_attribute
 
     out: ContextAttributeList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.context_attribute.deserialize_query(child))
+        out.append(capo_rds.types.context_attribute._deserialize_query(child))
     return out

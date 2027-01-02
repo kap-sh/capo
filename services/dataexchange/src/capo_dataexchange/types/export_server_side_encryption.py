@@ -19,7 +19,7 @@ class ExportServerSideEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportServerSideEncryption) -> dict:
+def _serialize_json(value: ExportServerSideEncryption) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
@@ -27,7 +27,7 @@ def serialize_json(value: ExportServerSideEncryption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExportServerSideEncryption:
+def _deserialize_json(data: dict) -> ExportServerSideEncryption:
     out: ExportServerSideEncryption = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]

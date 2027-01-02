@@ -11,21 +11,21 @@ BackupAccessPoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BackupAccessPoints:
+def _deserialize_json(data: list) -> BackupAccessPoints:
     import capo_backup.types.list_access_points_member
 
     out: BackupAccessPoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.list_access_points_member.deserialize_json(item))
+        out.append(capo_backup.types.list_access_points_member._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: BackupAccessPoints) -> list[Any]:
+def _redact_sensitive(value: BackupAccessPoints) -> list[Any]:
     import capo_backup.types.list_access_points_member
 
     return [
-        capo_backup.types.list_access_points_member.redact_sensitive(item)
+        capo_backup.types.list_access_points_member._redact_sensitive(item)
         for item in value
     ]

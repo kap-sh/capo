@@ -27,13 +27,13 @@ class ChimeSdkMeetingLiveConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChimeSdkMeetingLiveConnectorConfiguration) -> dict:
+def _serialize_json(value: ChimeSdkMeetingLiveConnectorConfiguration) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     import capo_chime_sdk_media_pipelines.types.live_connector_mux_type
 
     out["MuxType"] = (
-        capo_chime_sdk_media_pipelines.types.live_connector_mux_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.live_connector_mux_type._serialize_json(
             value["mux_type"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_json(value: ChimeSdkMeetingLiveConnectorConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration
 
         out["CompositedVideo"] = (
-            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration._serialize_json(
                 value["composited_video"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: ChimeSdkMeetingLiveConnectorConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.source_configuration
 
         out["SourceConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.source_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChimeSdkMeetingLiveConnectorConfiguration:
+def _deserialize_json(data: dict) -> ChimeSdkMeetingLiveConnectorConfiguration:
     out: ChimeSdkMeetingLiveConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ChimeSdkMeetingLiveConnectorConfiguration:
         import capo_chime_sdk_media_pipelines.types.live_connector_mux_type
 
         out["mux_type"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_mux_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.live_connector_mux_type._deserialize_json(
                 data["MuxType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ChimeSdkMeetingLiveConnectorConfiguration:
         import capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration
 
         out["composited_video"] = (
-            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.composited_video_artifacts_configuration._deserialize_json(
                 data["CompositedVideo"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> ChimeSdkMeetingLiveConnectorConfiguration:
         import capo_chime_sdk_media_pipelines.types.source_configuration
 
         out["source_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.source_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.source_configuration._deserialize_json(
                 data["SourceConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ChimeSdkMeetingLiveConnectorConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -106,7 +106,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.source_configuration
 
         out["source_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.source_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

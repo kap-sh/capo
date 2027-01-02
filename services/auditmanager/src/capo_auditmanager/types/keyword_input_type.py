@@ -10,9 +10,9 @@ KeywordInputType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeywordInputType) -> str:
+def _serialize_json(value: KeywordInputType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KeywordInputType:
+def _deserialize_json(data: str) -> KeywordInputType:
     return cast(KeywordInputType, data)

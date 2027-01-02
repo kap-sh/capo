@@ -47,7 +47,7 @@ class ResourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceInfo:
+def _deserialize_json(data: dict) -> ResourceInfo:
     out: ResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ResourceInfo:
         import capo_lakeformation.types.last_modified_timestamp
 
         out["last_modified"] = (
-            capo_lakeformation.types.last_modified_timestamp.deserialize_json(
+            capo_lakeformation.types.last_modified_timestamp._deserialize_json(
                 data["LastModified"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ResourceInfo:
         import capo_lakeformation.types.verification_status
 
         out["verification_status"] = (
-            capo_lakeformation.types.verification_status.deserialize_json(
+            capo_lakeformation.types.verification_status._deserialize_json(
                 data["VerificationStatus"]
             )
         )

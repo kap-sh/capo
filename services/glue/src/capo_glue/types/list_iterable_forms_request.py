@@ -23,7 +23,7 @@ class ListIterableFormsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIterableFormsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListIterableFormsRequest) -> dict:
     out: dict = {}
     out["AssetIdentifier"] = value["asset_identifier"]
     out["IterableFormName"] = value["iterable_form_name"]

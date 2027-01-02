@@ -17,7 +17,7 @@ class MetricResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricResult:
+def _deserialize_aws_json_1_1(data: dict) -> MetricResult:
     out: MetricResult = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]

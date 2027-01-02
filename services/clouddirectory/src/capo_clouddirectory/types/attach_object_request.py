@@ -22,16 +22,16 @@ class AttachObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachObjectRequest) -> dict:
+def _serialize_json(value: AttachObjectRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["ParentReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["ParentReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["parent_reference"]
     )
     import capo_clouddirectory.types.object_reference
 
-    out["ChildReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["ChildReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["child_reference"]
     )
     out["LinkName"] = value["link_name"]

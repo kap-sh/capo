@@ -69,7 +69,7 @@ class AutomationEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
+def _deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
     out: AutomationEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.event_type
 
         out["event_type"] = (
-            capo_compute_optimizer_automation.types.event_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.event_type._deserialize_aws_json_1_0(
                 data["eventType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.event_status
 
         out["event_status"] = (
-            capo_compute_optimizer_automation.types.event_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.event_status._deserialize_aws_json_1_0(
                 data["eventStatus"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer_automation.types.resource_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdTimestamp"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["completed_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["completedTimestamp"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutomationEvent:
+def _deserialize_cbor(data: dict) -> AutomationEvent:
     out: AutomationEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.event_type
 
         out["event_type"] = (
-            capo_compute_optimizer_automation.types.event_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.event_type._deserialize_cbor(
                 data["eventType"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.event_status
 
         out["event_status"] = (
-            capo_compute_optimizer_automation.types.event_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.event_status._deserialize_cbor(
                 data["eventStatus"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_cbor(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer_automation.types.resource_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.resource_type._deserialize_cbor(
                 data["resourceType"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_cbor(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_cbor(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_cbor(
                 data["createdTimestamp"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_cbor(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["completed_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_cbor(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_cbor(
                 data["completedTimestamp"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_cbor(data: dict) -> AutomationEvent:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_cbor(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )

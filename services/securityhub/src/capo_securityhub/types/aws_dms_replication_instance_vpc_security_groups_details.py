@@ -16,14 +16,14 @@ class AwsDmsReplicationInstanceVpcSecurityGroupsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDmsReplicationInstanceVpcSecurityGroupsDetails) -> dict:
+def _serialize_json(value: AwsDmsReplicationInstanceVpcSecurityGroupsDetails) -> dict:
     out: dict = {}
     if "vpc_security_group_id" in value:
         out["VpcSecurityGroupId"] = value["vpc_security_group_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsDmsReplicationInstanceVpcSecurityGroupsDetails:
+def _deserialize_json(data: dict) -> AwsDmsReplicationInstanceVpcSecurityGroupsDetails:
     out: AwsDmsReplicationInstanceVpcSecurityGroupsDetails = {}  # type: ignore[typeddict-item]
     if data.get("VpcSecurityGroupId") is not None:
         out["vpc_security_group_id"] = data["VpcSecurityGroupId"]

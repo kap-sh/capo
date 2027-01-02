@@ -36,14 +36,14 @@ class StartPlanExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartPlanExecutionRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartPlanExecutionRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["targetRegion"] = value["target_region"]
     import capo_arc_region_switch.types.execution_action
 
     out["action"] = (
-        capo_arc_region_switch.types.execution_action.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.execution_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: StartPlanExecutionRequest) -> dict:
         import capo_arc_region_switch.types.execution_mode
 
         out["mode"] = (
-            capo_arc_region_switch.types.execution_mode.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_mode._serialize_aws_json_1_0(
                 value["mode"]
             )
         )
@@ -67,19 +67,19 @@ def serialize_aws_json_1_0(value: StartPlanExecutionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPlanExecutionRequest) -> dict:
+def _serialize_cbor(value: StartPlanExecutionRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["targetRegion"] = value["target_region"]
     import capo_arc_region_switch.types.execution_action
 
-    out["action"] = capo_arc_region_switch.types.execution_action.serialize_cbor(
+    out["action"] = capo_arc_region_switch.types.execution_action._serialize_cbor(
         value["action"]
     )
     if "mode" in value:
         import capo_arc_region_switch.types.execution_mode
 
-        out["mode"] = capo_arc_region_switch.types.execution_mode.serialize_cbor(
+        out["mode"] = capo_arc_region_switch.types.execution_mode._serialize_cbor(
             value["mode"]
         )
     if "comment" in value:

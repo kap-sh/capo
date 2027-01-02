@@ -17,7 +17,9 @@ class OpenIdConnectIdentityTokenConfigurationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectIdentityTokenConfigurationItem:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> OpenIdConnectIdentityTokenConfigurationItem:
     out: OpenIdConnectIdentityTokenConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("principalIdClaim") is not None:
         out["principal_id_claim"] = data["principalIdClaim"]
@@ -27,14 +29,14 @@ def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectIdentityTokenConfigurat
         import capo_verifiedpermissions.types.client_ids
 
         out["client_ids"] = (
-            capo_verifiedpermissions.types.client_ids.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.client_ids._deserialize_aws_json_1_0(
                 data["clientIds"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: OpenIdConnectIdentityTokenConfigurationItem,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -43,7 +45,7 @@ def redact_sensitive(
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
-        out["client_ids"] = capo_verifiedpermissions.types.client_ids.redact_sensitive(
+        out["client_ids"] = capo_verifiedpermissions.types.client_ids._redact_sensitive(
             value["client_ids"]
         )
     return out

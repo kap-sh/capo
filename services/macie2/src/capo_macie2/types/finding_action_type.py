@@ -7,5 +7,5 @@ FindingActionType: TypeAlias = Literal["AWS_API_CALL",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FindingActionType:
+def _deserialize_json(data: str) -> FindingActionType:
     return cast(FindingActionType, data)

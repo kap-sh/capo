@@ -31,42 +31,42 @@ class ActivatedRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActivatedRule) -> dict:
+def _serialize_aws_json_1_1(value: ActivatedRule) -> dict:
     out: dict = {}
     out["Priority"] = value["priority"]
     out["RuleId"] = value["rule_id"]
     if "action" in value:
         import capo_waf_regional.types.waf_action
 
-        out["Action"] = capo_waf_regional.types.waf_action.serialize_aws_json_1_1(
+        out["Action"] = capo_waf_regional.types.waf_action._serialize_aws_json_1_1(
             value["action"]
         )
     if "override_action" in value:
         import capo_waf_regional.types.waf_override_action
 
         out["OverrideAction"] = (
-            capo_waf_regional.types.waf_override_action.serialize_aws_json_1_1(
+            capo_waf_regional.types.waf_override_action._serialize_aws_json_1_1(
                 value["override_action"]
             )
         )
     if "type" in value:
         import capo_waf_regional.types.waf_rule_type
 
-        out["Type"] = capo_waf_regional.types.waf_rule_type.serialize_aws_json_1_1(
+        out["Type"] = capo_waf_regional.types.waf_rule_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "excluded_rules" in value:
         import capo_waf_regional.types.excluded_rules
 
         out["ExcludedRules"] = (
-            capo_waf_regional.types.excluded_rules.serialize_aws_json_1_1(
+            capo_waf_regional.types.excluded_rules._serialize_aws_json_1_1(
                 value["excluded_rules"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActivatedRule:
+def _deserialize_aws_json_1_1(data: dict) -> ActivatedRule:
     out: ActivatedRule = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]
@@ -79,28 +79,28 @@ def deserialize_aws_json_1_1(data: dict) -> ActivatedRule:
     if data.get("Action") is not None:
         import capo_waf_regional.types.waf_action
 
-        out["action"] = capo_waf_regional.types.waf_action.deserialize_aws_json_1_1(
+        out["action"] = capo_waf_regional.types.waf_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("OverrideAction") is not None:
         import capo_waf_regional.types.waf_override_action
 
         out["override_action"] = (
-            capo_waf_regional.types.waf_override_action.deserialize_aws_json_1_1(
+            capo_waf_regional.types.waf_override_action._deserialize_aws_json_1_1(
                 data["OverrideAction"]
             )
         )
     if data.get("Type") is not None:
         import capo_waf_regional.types.waf_rule_type
 
-        out["type"] = capo_waf_regional.types.waf_rule_type.deserialize_aws_json_1_1(
+        out["type"] = capo_waf_regional.types.waf_rule_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("ExcludedRules") is not None:
         import capo_waf_regional.types.excluded_rules
 
         out["excluded_rules"] = (
-            capo_waf_regional.types.excluded_rules.deserialize_aws_json_1_1(
+            capo_waf_regional.types.excluded_rules._deserialize_aws_json_1_1(
                 data["ExcludedRules"]
             )
         )

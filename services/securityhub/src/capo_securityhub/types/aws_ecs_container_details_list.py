@@ -11,18 +11,18 @@ AwsEcsContainerDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsContainerDetailsList) -> list:
+def _serialize_json(value: AwsEcsContainerDetailsList) -> list:
     import capo_securityhub.types.aws_ecs_container_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_container_details.serialize_json(item)
+            capo_securityhub.types.aws_ecs_container_details._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsContainerDetailsList:
+def _deserialize_json(data: list) -> AwsEcsContainerDetailsList:
     import capo_securityhub.types.aws_ecs_container_details
 
     out: AwsEcsContainerDetailsList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsEcsContainerDetailsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_container_details.deserialize_json(item)
+            capo_securityhub.types.aws_ecs_container_details._deserialize_json(item)
         )
     return out

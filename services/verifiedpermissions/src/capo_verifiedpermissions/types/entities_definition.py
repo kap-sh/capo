@@ -28,7 +28,7 @@ EntitiesDefinition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EntitiesDefinition) -> dict:
+def _serialize_aws_json_1_0(value: EntitiesDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EntitiesDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: EntitiesDefinition) -> dict:
         import capo_verifiedpermissions.types.entity_list
 
         return {
-            "entityList": capo_verifiedpermissions.types.entity_list.serialize_aws_json_1_0(
+            "entityList": capo_verifiedpermissions.types.entity_list._serialize_aws_json_1_0(
                 value["entityList"]
             )
         }
@@ -47,13 +47,15 @@ def serialize_aws_json_1_0(value: EntitiesDefinition) -> dict:
         raise SerializationError("EntitiesDefinition: no variant present")
 
 
-def redact_sensitive(value: EntitiesDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: EntitiesDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entityList" in value:
         import capo_verifiedpermissions.types.entity_list
 
-        out["entityList"] = capo_verifiedpermissions.types.entity_list.redact_sensitive(
-            value["entityList"]
+        out["entityList"] = (
+            capo_verifiedpermissions.types.entity_list._redact_sensitive(
+                value["entityList"]
+            )
         )
     if "cedarJson" in value:
         out["cedarJson"] = "*** Sensitive Data Redacted ***"

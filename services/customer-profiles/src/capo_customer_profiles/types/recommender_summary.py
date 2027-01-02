@@ -51,7 +51,7 @@ class RecommenderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommenderSummary:
+def _deserialize_json(data: dict) -> RecommenderSummary:
     out: RecommenderSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderName") is not None:
         out["recommender_name"] = data["RecommenderName"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> RecommenderSummary:
         import capo_customer_profiles.types.recommender_recipe_name
 
         out["recipe_name"] = (
-            capo_customer_profiles.types.recommender_recipe_name.deserialize_json(
+            capo_customer_profiles.types.recommender_recipe_name._deserialize_json(
                 data["RecipeName"]
             )
         )
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> RecommenderSummary:
         import capo_customer_profiles.types.recommender_config
 
         out["recommender_config"] = (
-            capo_customer_profiles.types.recommender_config.deserialize_json(
+            capo_customer_profiles.types.recommender_config._deserialize_json(
                 data["RecommenderConfig"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Description") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> RecommenderSummary:
         import capo_customer_profiles.types.recommender_status
 
         out["status"] = (
-            capo_customer_profiles.types.recommender_status.deserialize_json(
+            capo_customer_profiles.types.recommender_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -93,14 +93,14 @@ def deserialize_json(data: dict) -> RecommenderSummary:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     if data.get("FailureReason") is not None:
@@ -109,14 +109,14 @@ def deserialize_json(data: dict) -> RecommenderSummary:
         import capo_customer_profiles.types.recommender_update
 
         out["latest_recommender_update"] = (
-            capo_customer_profiles.types.recommender_update.deserialize_json(
+            capo_customer_profiles.types.recommender_update._deserialize_json(
                 data["LatestRecommenderUpdate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RecommenderSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RecommenderSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

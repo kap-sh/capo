@@ -11,5 +11,5 @@ CustomerSegment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerSegment) -> str:
+def _serialize_json(value: CustomerSegment) -> str:
     return value

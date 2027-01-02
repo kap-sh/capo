@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_acm.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_acm.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_acm.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_acm.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_acm.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_acm.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_acm.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_acm.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_acm.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_acm.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_acm.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_acm.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_acm.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_acm.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_acm.types.revoke_certificate_response.RevokeCertificateResponse:
     out: capo_acm.types.revoke_certificate_response.RevokeCertificateResponse = (
-        capo_acm.types.revoke_certificate_response.deserialize_aws_json_1_1(
+        capo_acm.types.revoke_certificate_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_acm.types.revoke_certificate_response.RevokeCertificateResponse:
     out: capo_acm.types.revoke_certificate_response.RevokeCertificateResponse = (
-        capo_acm.types.revoke_certificate_response.deserialize_aws_json_1_1(
+        capo_acm.types.revoke_certificate_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -135,7 +135,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CertificateManager.RevokeCertificate"
     body: bytes | None = json.dumps(
-        capo_acm.types.revoke_certificate_request.serialize_aws_json_1_1(input_),
+        capo_acm.types.revoke_certificate_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

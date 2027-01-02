@@ -17,14 +17,14 @@ class PostRollConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostRollConfiguration) -> dict:
+def _serialize_json(value: PostRollConfiguration) -> dict:
     out: dict = {}
     out["durationSeconds"] = value["duration_seconds"]
     out["enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> PostRollConfiguration:
+def _deserialize_json(data: dict) -> PostRollConfiguration:
     out: PostRollConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("durationSeconds") is not None:
         out["duration_seconds"] = data["durationSeconds"]

@@ -23,7 +23,7 @@ class FleetLaunchTemplateSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetLaunchTemplateSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,7 +39,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Version", str(value["version"])))
 
 
-def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateSpecification:
+def _deserialize_ec2_query(el: Element) -> FleetLaunchTemplateSpecification:
     out: FleetLaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("launchTemplateId")
     if child_launch_template_id is not None:

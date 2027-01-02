@@ -11,18 +11,18 @@ OptimizationConfigs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationConfigs) -> list:
+def _serialize_aws_json_1_1(value: OptimizationConfigs) -> list:
     import capo_sagemaker.types.optimization_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.optimization_config.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.optimization_config._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OptimizationConfigs:
+def _deserialize_aws_json_1_1(data: list) -> OptimizationConfigs:
     import capo_sagemaker.types.optimization_config
 
     out: OptimizationConfigs = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> OptimizationConfigs:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.optimization_config.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.optimization_config._deserialize_aws_json_1_1(item)
         )
     return out

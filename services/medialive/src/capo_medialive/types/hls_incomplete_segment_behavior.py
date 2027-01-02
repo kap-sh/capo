@@ -10,9 +10,9 @@ HlsIncompleteSegmentBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsIncompleteSegmentBehavior) -> str:
+def _serialize_json(value: HlsIncompleteSegmentBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsIncompleteSegmentBehavior:
+def _deserialize_json(data: str) -> HlsIncompleteSegmentBehavior:
     return cast(HlsIncompleteSegmentBehavior, data)

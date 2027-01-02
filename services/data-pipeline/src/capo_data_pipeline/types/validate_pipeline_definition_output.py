@@ -24,13 +24,13 @@ class ValidatePipelineDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidatePipelineDefinitionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ValidatePipelineDefinitionOutput:
     out: ValidatePipelineDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("validationErrors") is not None:
         import capo_data_pipeline.types.validation_errors
 
         out["validation_errors"] = (
-            capo_data_pipeline.types.validation_errors.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.validation_errors._deserialize_aws_json_1_1(
                 data["validationErrors"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidatePipelineDefinitionOutput:
         import capo_data_pipeline.types.validation_warnings
 
         out["validation_warnings"] = (
-            capo_data_pipeline.types.validation_warnings.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.validation_warnings._deserialize_aws_json_1_1(
                 data["validationWarnings"]
             )
         )

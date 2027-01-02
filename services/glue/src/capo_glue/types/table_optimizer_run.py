@@ -49,13 +49,13 @@ class TableOptimizerRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
+def _deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
     out: TableOptimizerRun = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:
         import capo_glue.types.table_optimizer_event_type
 
         out["event_type"] = (
-            capo_glue.types.table_optimizer_event_type.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_event_type._deserialize_aws_json_1_1(
                 data["eventType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
         import capo_glue.types.table_optimizer_run_timestamp
 
         out["start_timestamp"] = (
-            capo_glue.types.table_optimizer_run_timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_run_timestamp._deserialize_aws_json_1_1(
                 data["startTimestamp"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
         import capo_glue.types.table_optimizer_run_timestamp
 
         out["end_timestamp"] = (
-            capo_glue.types.table_optimizer_run_timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_run_timestamp._deserialize_aws_json_1_1(
                 data["endTimestamp"]
             )
         )
     if data.get("metrics") is not None:
         import capo_glue.types.run_metrics
 
-        out["metrics"] = capo_glue.types.run_metrics.deserialize_aws_json_1_1(
+        out["metrics"] = capo_glue.types.run_metrics._deserialize_aws_json_1_1(
             data["metrics"]
         )
     if data.get("error") is not None:
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
         import capo_glue.types.compaction_metrics
 
         out["compaction_metrics"] = (
-            capo_glue.types.compaction_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.compaction_metrics._deserialize_aws_json_1_1(
                 data["compactionMetrics"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
         import capo_glue.types.compaction_strategy
 
         out["compaction_strategy"] = (
-            capo_glue.types.compaction_strategy.deserialize_aws_json_1_1(
+            capo_glue.types.compaction_strategy._deserialize_aws_json_1_1(
                 data["compactionStrategy"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
         import capo_glue.types.retention_metrics
 
         out["retention_metrics"] = (
-            capo_glue.types.retention_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.retention_metrics._deserialize_aws_json_1_1(
                 data["retentionMetrics"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerRun:
         import capo_glue.types.orphan_file_deletion_metrics
 
         out["orphan_file_deletion_metrics"] = (
-            capo_glue.types.orphan_file_deletion_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.orphan_file_deletion_metrics._deserialize_aws_json_1_1(
                 data["orphanFileDeletionMetrics"]
             )
         )

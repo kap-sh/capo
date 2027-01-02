@@ -54,13 +54,13 @@ class EngagementSearchFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
+def _serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
     out: dict = {}
     if "and_all_filters" in value:
         import capo_partnercentral_selling.types.engagement_search_filter_list
 
         out["AndAllFilters"] = (
-            capo_partnercentral_selling.types.engagement_search_filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_filter_list._serialize_aws_json_1_0(
                 value["and_all_filters"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_filter_list
 
         out["OrAllFilters"] = (
-            capo_partnercentral_selling.types.engagement_search_filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_filter_list._serialize_aws_json_1_0(
                 value["or_all_filters"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_filter
 
         out["NotFilter"] = (
-            capo_partnercentral_selling.types.engagement_search_filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_filter._serialize_aws_json_1_0(
                 value["not_filter"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["EqualsTo"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["equals_to"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["ContainsAny"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["contains_any"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["ContainsAll"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["contains_all"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["GreaterThan"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["greater_than"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["GreaterThanOrEquals"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["greater_than_or_equals"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["LessThan"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["less_than"]
             )
         )
@@ -132,20 +132,20 @@ def serialize_aws_json_1_0(value: EngagementSearchFilter) -> dict:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["LessThanOrEquals"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_search_predicate._serialize_aws_json_1_0(
                 value["less_than_or_equals"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "and_all_filters" in value:
         import capo_partnercentral_selling.types.engagement_search_filter_list
 
         out["and_all_filters"] = (
-            capo_partnercentral_selling.types.engagement_search_filter_list.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_filter_list._redact_sensitive(
                 value["and_all_filters"]
             )
         )
@@ -153,7 +153,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_filter_list
 
         out["or_all_filters"] = (
-            capo_partnercentral_selling.types.engagement_search_filter_list.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_filter_list._redact_sensitive(
                 value["or_all_filters"]
             )
         )
@@ -161,7 +161,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_filter
 
         out["not_filter"] = (
-            capo_partnercentral_selling.types.engagement_search_filter.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_filter._redact_sensitive(
                 value["not_filter"]
             )
         )
@@ -169,7 +169,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["equals_to"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["equals_to"]
             )
         )
@@ -177,7 +177,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["contains_any"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["contains_any"]
             )
         )
@@ -185,7 +185,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["contains_all"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["contains_all"]
             )
         )
@@ -193,7 +193,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["greater_than"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["greater_than"]
             )
         )
@@ -201,7 +201,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["greater_than_or_equals"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["greater_than_or_equals"]
             )
         )
@@ -209,7 +209,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["less_than"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["less_than"]
             )
         )
@@ -217,7 +217,7 @@ def redact_sensitive(value: EngagementSearchFilter) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_predicate
 
         out["less_than_or_equals"] = (
-            capo_partnercentral_selling.types.engagement_search_predicate.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_predicate._redact_sensitive(
                 value["less_than_or_equals"]
             )
         )

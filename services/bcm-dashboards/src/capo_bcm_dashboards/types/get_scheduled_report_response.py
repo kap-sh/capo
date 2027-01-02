@@ -16,13 +16,13 @@ class GetScheduledReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetScheduledReportResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetScheduledReportResponse:
     out: GetScheduledReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledReport") is not None:
         import capo_bcm_dashboards.types.scheduled_report
 
         out["scheduled_report"] = (
-            capo_bcm_dashboards.types.scheduled_report.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.scheduled_report._deserialize_aws_json_1_0(
                 data["scheduledReport"]
             )
         )

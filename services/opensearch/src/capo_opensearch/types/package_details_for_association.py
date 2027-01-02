@@ -24,14 +24,14 @@ class PackageDetailsForAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageDetailsForAssociation) -> dict:
+def _serialize_json(value: PackageDetailsForAssociation) -> dict:
     out: dict = {}
     out["PackageID"] = value["package_id"]
     if "prerequisite_package_id_list" in value:
         import capo_opensearch.types.package_id_list
 
         out["PrerequisitePackageIDList"] = (
-            capo_opensearch.types.package_id_list.serialize_json(
+            capo_opensearch.types.package_id_list._serialize_json(
                 value["prerequisite_package_id_list"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: PackageDetailsForAssociation) -> dict:
         import capo_opensearch.types.package_association_configuration
 
         out["AssociationConfiguration"] = (
-            capo_opensearch.types.package_association_configuration.serialize_json(
+            capo_opensearch.types.package_association_configuration._serialize_json(
                 value["association_configuration"]
             )
         )

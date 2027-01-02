@@ -11,7 +11,7 @@ TestTemplateVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestTemplateVersionSummaryList:
+def _deserialize_json(data: list) -> TestTemplateVersionSummaryList:
     import capo_resiliencehubv2.types.test_template_version_summary
 
     out: TestTemplateVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TestTemplateVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.test_template_version_summary.deserialize_json(
+            capo_resiliencehubv2.types.test_template_version_summary._deserialize_json(
                 item
             )
         )

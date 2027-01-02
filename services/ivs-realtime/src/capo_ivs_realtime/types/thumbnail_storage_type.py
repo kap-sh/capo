@@ -9,9 +9,9 @@ ThumbnailStorageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailStorageType) -> str:
+def _serialize_json(value: ThumbnailStorageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThumbnailStorageType:
+def _deserialize_json(data: str) -> ThumbnailStorageType:
     return cast(ThumbnailStorageType, data)

@@ -24,7 +24,7 @@ class ListDatasetLabelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDatasetLabelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDatasetLabelsRequest) -> dict:
     out: dict = {}
     out["DatasetArn"] = value["dataset_arn"]
     if "next_token" in value:

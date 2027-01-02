@@ -17,7 +17,7 @@ class StopTestRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopTestRunRequest) -> dict:
+def _serialize_json(value: StopTestRunRequest) -> dict:
     out: dict = {}
     out["testRunId"] = value["test_run_id"]
     out["serviceArn"] = value["service_arn"]

@@ -14,7 +14,7 @@ class S3SnapshotAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3SnapshotAsset:
+def _deserialize_json(data: dict) -> S3SnapshotAsset:
     out: S3SnapshotAsset = {}  # type: ignore[typeddict-item]
     if data.get("Size") is not None:
         out["size"] = float(data["Size"])

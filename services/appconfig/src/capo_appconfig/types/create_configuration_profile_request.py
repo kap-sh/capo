@@ -42,7 +42,7 @@ class CreateConfigurationProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationProfileRequest) -> dict:
+def _serialize_json(value: CreateConfigurationProfileRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -53,13 +53,13 @@ def serialize_json(value: CreateConfigurationProfileRequest) -> dict:
     if "validators" in value:
         import capo_appconfig.types.validator_list
 
-        out["Validators"] = capo_appconfig.types.validator_list.serialize_json(
+        out["Validators"] = capo_appconfig.types.validator_list._serialize_json(
             value["validators"]
         )
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     if "type" in value:
         out["Type"] = value["type"]
     if "kms_key_identifier" in value:
@@ -67,12 +67,12 @@ def serialize_json(value: CreateConfigurationProfileRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateConfigurationProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConfigurationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validators" in value:
         import capo_appconfig.types.validator_list
 
-        out["validators"] = capo_appconfig.types.validator_list.redact_sensitive(
+        out["validators"] = capo_appconfig.types.validator_list._redact_sensitive(
             value["validators"]
         )
     return out

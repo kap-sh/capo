@@ -11,12 +11,14 @@ EnrichmentJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnrichmentJobSummaries:
+def _deserialize_json(data: list) -> EnrichmentJobSummaries:
     import capo_iotsitewise.types.enrichment_job_summary
 
     out: EnrichmentJobSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.enrichment_job_summary.deserialize_json(item))
+        out.append(
+            capo_iotsitewise.types.enrichment_job_summary._deserialize_json(item)
+        )
     return out

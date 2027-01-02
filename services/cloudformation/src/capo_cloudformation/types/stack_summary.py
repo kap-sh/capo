@@ -60,7 +60,7 @@ class StackSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSummary:
+def _deserialize_query(el: Element) -> StackSummary:
     out: StackSummary = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> StackSummary:
         import capo_cloudformation.types.creation_time
 
         out["creation_time"] = (
-            capo_cloudformation.types.creation_time.deserialize_query(
+            capo_cloudformation.types.creation_time._deserialize_query(
                 child_creation_time
             )
         )
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> StackSummary:
         import capo_cloudformation.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_cloudformation.types.last_updated_time.deserialize_query(
+            capo_cloudformation.types.last_updated_time._deserialize_query(
                 child_last_updated_time
             )
         )
@@ -94,7 +94,7 @@ def deserialize_query(el: Element) -> StackSummary:
         import capo_cloudformation.types.deletion_time
 
         out["deletion_time"] = (
-            capo_cloudformation.types.deletion_time.deserialize_query(
+            capo_cloudformation.types.deletion_time._deserialize_query(
                 child_deletion_time
             )
         )
@@ -102,7 +102,7 @@ def deserialize_query(el: Element) -> StackSummary:
     if child_stack_status is not None:
         import capo_cloudformation.types.stack_status
 
-        out["stack_status"] = capo_cloudformation.types.stack_status.deserialize_query(
+        out["stack_status"] = capo_cloudformation.types.stack_status._deserialize_query(
             child_stack_status
         )
     child_stack_status_reason = el.find("StackStatusReason")
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> StackSummary:
         import capo_cloudformation.types.stack_drift_information_summary
 
         out["drift_information"] = (
-            capo_cloudformation.types.stack_drift_information_summary.deserialize_query(
+            capo_cloudformation.types.stack_drift_information_summary._deserialize_query(
                 child_drift_information
             )
         )
@@ -128,7 +128,7 @@ def deserialize_query(el: Element) -> StackSummary:
         import capo_cloudformation.types.last_operations
 
         out["last_operations"] = (
-            capo_cloudformation.types.last_operations.deserialize_query(
+            capo_cloudformation.types.last_operations._deserialize_query(
                 child_last_operations
             )
         )

@@ -25,7 +25,7 @@ class NodeInterfaceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeInterfaceMapping) -> dict:
+def _serialize_json(value: NodeInterfaceMapping) -> dict:
     out: dict = {}
     if "logical_interface_name" in value:
         out["logicalInterfaceName"] = value["logical_interface_name"]
@@ -33,7 +33,7 @@ def serialize_json(value: NodeInterfaceMapping) -> dict:
         import capo_medialive.types.network_interface_mode
 
         out["networkInterfaceMode"] = (
-            capo_medialive.types.network_interface_mode.serialize_json(
+            capo_medialive.types.network_interface_mode._serialize_json(
                 value["network_interface_mode"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_json(value: NodeInterfaceMapping) -> dict:
         import capo_medialive.types.__list_of__string
 
         out["physicalInterfaceIpAddresses"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["physical_interface_ip_addresses"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeInterfaceMapping:
+def _deserialize_json(data: dict) -> NodeInterfaceMapping:
     out: NodeInterfaceMapping = {}  # type: ignore[typeddict-item]
     if data.get("logicalInterfaceName") is not None:
         out["logical_interface_name"] = data["logicalInterfaceName"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> NodeInterfaceMapping:
         import capo_medialive.types.network_interface_mode
 
         out["network_interface_mode"] = (
-            capo_medialive.types.network_interface_mode.deserialize_json(
+            capo_medialive.types.network_interface_mode._deserialize_json(
                 data["networkInterfaceMode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> NodeInterfaceMapping:
         import capo_medialive.types.__list_of__string
 
         out["physical_interface_ip_addresses"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["physicalInterfaceIpAddresses"]
             )
         )

@@ -25,26 +25,26 @@ class CreateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorRequest) -> dict:
+def _serialize_json(value: CreateConnectorRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["ssmInstanceID"] = value["ssm_instance_id"]
     if "tags" in value:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_mgn.types.tags_map._serialize_json(value["tags"])
     if "ssm_command_config" in value:
         import capo_mgn.types.connector_ssm_command_config
 
         out["ssmCommandConfig"] = (
-            capo_mgn.types.connector_ssm_command_config.serialize_json(
+            capo_mgn.types.connector_ssm_command_config._serialize_json(
                 value["ssm_command_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateConnectorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

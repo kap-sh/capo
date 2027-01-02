@@ -11,9 +11,9 @@ ManifestServicePublishOptInEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManifestServicePublishOptInEventType) -> str:
+def _serialize_json(value: ManifestServicePublishOptInEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ManifestServicePublishOptInEventType:
+def _deserialize_json(data: str) -> ManifestServicePublishOptInEventType:
     return cast(ManifestServicePublishOptInEventType, data)

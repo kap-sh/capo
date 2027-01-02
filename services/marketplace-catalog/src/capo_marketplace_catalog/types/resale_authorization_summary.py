@@ -80,7 +80,7 @@ class ResaleAuthorizationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResaleAuthorizationSummary:
+def _deserialize_json(data: dict) -> ResaleAuthorizationSummary:
     out: ResaleAuthorizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ResaleAuthorizationSummary:
         import capo_marketplace_catalog.types.resale_authorization_status_string
 
         out["status"] = (
-            capo_marketplace_catalog.types.resale_authorization_status_string.deserialize_json(
+            capo_marketplace_catalog.types.resale_authorization_status_string._deserialize_json(
                 data["Status"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ResaleAuthorizationSummary:
         import capo_marketplace_catalog.types.resale_authorization_reseller_role_string
 
         out["reseller_role"] = (
-            capo_marketplace_catalog.types.resale_authorization_reseller_role_string.deserialize_json(
+            capo_marketplace_catalog.types.resale_authorization_reseller_role_string._deserialize_json(
                 data["ResellerRole"]
             )
         )

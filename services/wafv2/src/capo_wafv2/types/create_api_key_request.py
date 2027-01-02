@@ -17,14 +17,16 @@ class CreateAPIKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAPIKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAPIKeyRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     import capo_wafv2.types.api_key_token_domains
 
-    out["TokenDomains"] = capo_wafv2.types.api_key_token_domains.serialize_aws_json_1_1(
-        value["token_domains"]
+    out["TokenDomains"] = (
+        capo_wafv2.types.api_key_token_domains._serialize_aws_json_1_1(
+            value["token_domains"]
+        )
     )
     return out

@@ -40,7 +40,7 @@ class ListCandidatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCandidatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCandidatesRequest) -> dict:
     out: dict = {}
     if "leaderboard_arn" in value:
         out["LeaderboardArn"] = value["leaderboard_arn"]
@@ -48,21 +48,23 @@ def serialize_aws_json_1_1(value: ListCandidatesRequest) -> dict:
         import capo_sagemaker.types.leaderboard_candidate_filters
 
         out["Filters"] = (
-            capo_sagemaker.types.leaderboard_candidate_filters.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
     if "sort_by" in value:
         import capo_sagemaker.types.leaderboard_sort_by
 
-        out["SortBy"] = capo_sagemaker.types.leaderboard_sort_by.serialize_aws_json_1_1(
-            value["sort_by"]
+        out["SortBy"] = (
+            capo_sagemaker.types.leaderboard_sort_by._serialize_aws_json_1_1(
+                value["sort_by"]
+            )
         )
     if "sort_metric" in value:
         import capo_sagemaker.types.leaderboard_sort_metric
 
         out["SortMetric"] = (
-            capo_sagemaker.types.leaderboard_sort_metric.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_sort_metric._serialize_aws_json_1_1(
                 value["sort_metric"]
             )
         )
@@ -70,7 +72,7 @@ def serialize_aws_json_1_1(value: ListCandidatesRequest) -> dict:
         import capo_sagemaker.types.leaderboard_sort_order
 
         out["SortOrder"] = (
-            capo_sagemaker.types.leaderboard_sort_order.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

@@ -17,12 +17,12 @@ class DocumentRelevanceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentRelevanceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DocumentRelevanceConfiguration) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_kendra.types.relevance
 
-    out["Relevance"] = capo_kendra.types.relevance.serialize_aws_json_1_1(
+    out["Relevance"] = capo_kendra.types.relevance._serialize_aws_json_1_1(
         value["relevance"]
     )
     return out

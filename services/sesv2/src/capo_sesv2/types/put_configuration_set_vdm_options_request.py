@@ -19,12 +19,12 @@ class PutConfigurationSetVdmOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetVdmOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetVdmOptionsRequest) -> dict:
     out: dict = {}
     if "vdm_options" in value:
         import capo_sesv2.types.vdm_options
 
-        out["VdmOptions"] = capo_sesv2.types.vdm_options.serialize_json(
+        out["VdmOptions"] = capo_sesv2.types.vdm_options._serialize_json(
             value["vdm_options"]
         )
     return out

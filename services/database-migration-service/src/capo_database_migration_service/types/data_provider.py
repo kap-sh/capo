@@ -39,7 +39,7 @@ class DataProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataProvider:
+def _deserialize_aws_json_1_1(data: dict) -> DataProvider:
     out: DataProvider = {}  # type: ignore[typeddict-item]
     if data.get("DataProviderName") is not None:
         out["data_provider_name"] = data["DataProviderName"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProvider:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["data_provider_creation_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["DataProviderCreationTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProvider:
         import capo_database_migration_service.types.data_provider_settings
 
         out["settings"] = (
-            capo_database_migration_service.types.data_provider_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_provider_settings._deserialize_aws_json_1_1(
                 data["Settings"]
             )
         )

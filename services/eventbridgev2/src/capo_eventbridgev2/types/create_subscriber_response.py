@@ -43,7 +43,7 @@ class CreateSubscriberResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateSubscriberResponse:
+def _deserialize_cbor(data: dict) -> CreateSubscriberResponse:
     out: CreateSubscriberResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriberArn") is not None:
         out["subscriber_arn"] = data["SubscriberArn"]
@@ -54,14 +54,14 @@ def deserialize_cbor(data: dict) -> CreateSubscriberResponse:
     if data.get("Type") is not None:
         import capo_eventbridgev2.types.ordering_type
 
-        out["type"] = capo_eventbridgev2.types.ordering_type.deserialize_cbor(
+        out["type"] = capo_eventbridgev2.types.ordering_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("StartingPosition") is not None:
         import capo_eventbridgev2.types.starting_position
 
         out["starting_position"] = (
-            capo_eventbridgev2.types.starting_position.deserialize_cbor(
+            capo_eventbridgev2.types.starting_position._deserialize_cbor(
                 data["StartingPosition"]
             )
         )
@@ -69,27 +69,27 @@ def deserialize_cbor(data: dict) -> CreateSubscriberResponse:
         import capo_eventbridgev2.types.point_in_time_configuration
 
         out["point_in_time_configuration"] = (
-            capo_eventbridgev2.types.point_in_time_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.point_in_time_configuration._deserialize_cbor(
                 data["PointInTimeConfiguration"]
             )
         )
     if data.get("State") is not None:
         import capo_eventbridgev2.types.subscriber_state
 
-        out["state"] = capo_eventbridgev2.types.subscriber_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.subscriber_state._deserialize_cbor(
             data["State"]
         )
     if data.get("CreationTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["creation_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("SubscriberDetails") is not None:
         import capo_eventbridgev2.types.subscriber_details
 
         out["subscriber_details"] = (
-            capo_eventbridgev2.types.subscriber_details.deserialize_cbor(
+            capo_eventbridgev2.types.subscriber_details._deserialize_cbor(
                 data["SubscriberDetails"]
             )
         )

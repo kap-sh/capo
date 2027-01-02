@@ -11,7 +11,7 @@ UpdateDeadLetterQueueRecordsVisibilityResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> UpdateDeadLetterQueueRecordsVisibilityResultEntryList:
     import capo_kinesis.types.update_dead_letter_queue_records_visibility_result_entry
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.update_dead_letter_queue_records_visibility_result_entry.deserialize_aws_json_1_1(
+            capo_kinesis.types.update_dead_letter_queue_records_visibility_result_entry._deserialize_aws_json_1_1(
                 item
             )
         )

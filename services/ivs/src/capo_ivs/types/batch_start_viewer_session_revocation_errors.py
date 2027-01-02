@@ -11,7 +11,7 @@ BatchStartViewerSessionRevocationErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchStartViewerSessionRevocationErrors:
+def _deserialize_json(data: list) -> BatchStartViewerSessionRevocationErrors:
     import capo_ivs.types.batch_start_viewer_session_revocation_error
 
     out: BatchStartViewerSessionRevocationErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchStartViewerSessionRevocationErrors:
         if item is None:
             continue
         out.append(
-            capo_ivs.types.batch_start_viewer_session_revocation_error.deserialize_json(
+            capo_ivs.types.batch_start_viewer_session_revocation_error._deserialize_json(
                 item
             )
         )

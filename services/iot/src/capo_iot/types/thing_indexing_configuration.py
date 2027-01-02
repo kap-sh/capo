@@ -37,18 +37,18 @@ class ThingIndexingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingIndexingConfiguration) -> dict:
+def _serialize_json(value: ThingIndexingConfiguration) -> dict:
     out: dict = {}
     import capo_iot.types.thing_indexing_mode
 
-    out["thingIndexingMode"] = capo_iot.types.thing_indexing_mode.serialize_json(
+    out["thingIndexingMode"] = capo_iot.types.thing_indexing_mode._serialize_json(
         value["thing_indexing_mode"]
     )
     if "thing_connectivity_indexing_mode" in value:
         import capo_iot.types.thing_connectivity_indexing_mode
 
         out["thingConnectivityIndexingMode"] = (
-            capo_iot.types.thing_connectivity_indexing_mode.serialize_json(
+            capo_iot.types.thing_connectivity_indexing_mode._serialize_json(
                 value["thing_connectivity_indexing_mode"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: ThingIndexingConfiguration) -> dict:
         import capo_iot.types.device_defender_indexing_mode
 
         out["deviceDefenderIndexingMode"] = (
-            capo_iot.types.device_defender_indexing_mode.serialize_json(
+            capo_iot.types.device_defender_indexing_mode._serialize_json(
                 value["device_defender_indexing_mode"]
             )
         )
@@ -64,36 +64,36 @@ def serialize_json(value: ThingIndexingConfiguration) -> dict:
         import capo_iot.types.named_shadow_indexing_mode
 
         out["namedShadowIndexingMode"] = (
-            capo_iot.types.named_shadow_indexing_mode.serialize_json(
+            capo_iot.types.named_shadow_indexing_mode._serialize_json(
                 value["named_shadow_indexing_mode"]
             )
         )
     if "managed_fields" in value:
         import capo_iot.types.fields
 
-        out["managedFields"] = capo_iot.types.fields.serialize_json(
+        out["managedFields"] = capo_iot.types.fields._serialize_json(
             value["managed_fields"]
         )
     if "custom_fields" in value:
         import capo_iot.types.fields
 
-        out["customFields"] = capo_iot.types.fields.serialize_json(
+        out["customFields"] = capo_iot.types.fields._serialize_json(
             value["custom_fields"]
         )
     if "filter" in value:
         import capo_iot.types.indexing_filter
 
-        out["filter"] = capo_iot.types.indexing_filter.serialize_json(value["filter"])
+        out["filter"] = capo_iot.types.indexing_filter._serialize_json(value["filter"])
     return out
 
 
-def deserialize_json(data: dict) -> ThingIndexingConfiguration:
+def _deserialize_json(data: dict) -> ThingIndexingConfiguration:
     out: ThingIndexingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("thingIndexingMode") is not None:
         import capo_iot.types.thing_indexing_mode
 
         out["thing_indexing_mode"] = (
-            capo_iot.types.thing_indexing_mode.deserialize_json(
+            capo_iot.types.thing_indexing_mode._deserialize_json(
                 data["thingIndexingMode"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ThingIndexingConfiguration:
         import capo_iot.types.thing_connectivity_indexing_mode
 
         out["thing_connectivity_indexing_mode"] = (
-            capo_iot.types.thing_connectivity_indexing_mode.deserialize_json(
+            capo_iot.types.thing_connectivity_indexing_mode._deserialize_json(
                 data["thingConnectivityIndexingMode"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> ThingIndexingConfiguration:
         import capo_iot.types.device_defender_indexing_mode
 
         out["device_defender_indexing_mode"] = (
-            capo_iot.types.device_defender_indexing_mode.deserialize_json(
+            capo_iot.types.device_defender_indexing_mode._deserialize_json(
                 data["deviceDefenderIndexingMode"]
             )
         )
@@ -123,24 +123,24 @@ def deserialize_json(data: dict) -> ThingIndexingConfiguration:
         import capo_iot.types.named_shadow_indexing_mode
 
         out["named_shadow_indexing_mode"] = (
-            capo_iot.types.named_shadow_indexing_mode.deserialize_json(
+            capo_iot.types.named_shadow_indexing_mode._deserialize_json(
                 data["namedShadowIndexingMode"]
             )
         )
     if data.get("managedFields") is not None:
         import capo_iot.types.fields
 
-        out["managed_fields"] = capo_iot.types.fields.deserialize_json(
+        out["managed_fields"] = capo_iot.types.fields._deserialize_json(
             data["managedFields"]
         )
     if data.get("customFields") is not None:
         import capo_iot.types.fields
 
-        out["custom_fields"] = capo_iot.types.fields.deserialize_json(
+        out["custom_fields"] = capo_iot.types.fields._deserialize_json(
             data["customFields"]
         )
     if data.get("filter") is not None:
         import capo_iot.types.indexing_filter
 
-        out["filter"] = capo_iot.types.indexing_filter.deserialize_json(data["filter"])
+        out["filter"] = capo_iot.types.indexing_filter._deserialize_json(data["filter"])
     return out

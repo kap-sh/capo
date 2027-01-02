@@ -19,7 +19,7 @@ class SearchAvailablePhoneNumbersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchAvailablePhoneNumbersResponse:
+def _deserialize_json(data: dict) -> SearchAvailablePhoneNumbersResponse:
     out: SearchAvailablePhoneNumbersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SearchAvailablePhoneNumbersResponse:
         import capo_connect.types.available_numbers_list
 
         out["available_numbers_list"] = (
-            capo_connect.types.available_numbers_list.deserialize_json(
+            capo_connect.types.available_numbers_list._deserialize_json(
                 data["AvailableNumbersList"]
             )
         )

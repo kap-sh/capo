@@ -16,13 +16,13 @@ class DeleteCoreNetworkPolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCoreNetworkPolicyVersionResponse:
+def _deserialize_json(data: dict) -> DeleteCoreNetworkPolicyVersionResponse:
     out: DeleteCoreNetworkPolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkPolicy") is not None:
         import capo_networkmanager.types.core_network_policy
 
         out["core_network_policy"] = (
-            capo_networkmanager.types.core_network_policy.deserialize_json(
+            capo_networkmanager.types.core_network_policy._deserialize_json(
                 data["CoreNetworkPolicy"]
             )
         )

@@ -10,5 +10,5 @@ ViolationEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ViolationEventType:
+def _deserialize_json(data: str) -> ViolationEventType:
     return cast(ViolationEventType, data)

@@ -26,7 +26,7 @@ class Artifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Artifact:
+def _deserialize_aws_json_1_1(data: dict) -> Artifact:
     out: Artifact = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Artifact:
     if data.get("type") is not None:
         import capo_device_farm.types.artifact_type
 
-        out["type"] = capo_device_farm.types.artifact_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.artifact_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("extension") is not None:

@@ -19,7 +19,7 @@ class ServerStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerStatusSummary:
+def _deserialize_json(data: dict) -> ServerStatusSummary:
     out: ServerStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("runTimeAssessmentStatus") is not None:
         out["run_time_assessment_status"] = data["runTimeAssessmentStatus"]

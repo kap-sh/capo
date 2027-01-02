@@ -11,12 +11,12 @@ ExecutionContextList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExecutionContextList:
+def _deserialize_json(data: list) -> ExecutionContextList:
     import capo_securityagent.types.execution_context
 
     out: ExecutionContextList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.execution_context.deserialize_json(item))
+        out.append(capo_securityagent.types.execution_context._deserialize_json(item))
     return out

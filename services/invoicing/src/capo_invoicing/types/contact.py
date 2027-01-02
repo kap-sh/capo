@@ -17,7 +17,7 @@ class Contact(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Contact) -> dict:
+def _serialize_aws_json_1_0(value: Contact) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: Contact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Contact:
+def _deserialize_aws_json_1_0(data: dict) -> Contact:
     out: Contact = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -21,13 +21,13 @@ class SnapshotPropertyDifference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifference:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifference:
     out: SnapshotPropertyDifference = {}  # type: ignore[typeddict-item]
     if data.get("PropertyName") is not None:
         import capo_workspaces.types.snapshot_property_name
 
         out["property_name"] = (
-            capo_workspaces.types.snapshot_property_name.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_property_name._deserialize_aws_json_1_1(
                 data["PropertyName"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifference:
         import capo_workspaces.types.snapshot_property_difference_details
 
         out["details"] = (
-            capo_workspaces.types.snapshot_property_difference_details.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_property_difference_details._deserialize_aws_json_1_1(
                 data["Details"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifference:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SnapshotPropertyDifference:
+def _deserialize_cbor(data: dict) -> SnapshotPropertyDifference:
     out: SnapshotPropertyDifference = {}  # type: ignore[typeddict-item]
     if data.get("PropertyName") is not None:
         import capo_workspaces.types.snapshot_property_name
 
         out["property_name"] = (
-            capo_workspaces.types.snapshot_property_name.deserialize_cbor(
+            capo_workspaces.types.snapshot_property_name._deserialize_cbor(
                 data["PropertyName"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> SnapshotPropertyDifference:
         import capo_workspaces.types.snapshot_property_difference_details
 
         out["details"] = (
-            capo_workspaces.types.snapshot_property_difference_details.deserialize_cbor(
+            capo_workspaces.types.snapshot_property_difference_details._deserialize_cbor(
                 data["Details"]
             )
         )

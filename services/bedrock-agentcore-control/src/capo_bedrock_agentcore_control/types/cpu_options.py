@@ -16,26 +16,26 @@ class CpuOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CpuOptions) -> dict:
+def _serialize_json(value: CpuOptions) -> dict:
     out: dict = {}
     if "nested_virtualization" in value:
         import capo_bedrock_agentcore_control.types.nested_virtualization
 
         out["nestedVirtualization"] = (
-            capo_bedrock_agentcore_control.types.nested_virtualization.serialize_json(
+            capo_bedrock_agentcore_control.types.nested_virtualization._serialize_json(
                 value["nested_virtualization"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CpuOptions:
+def _deserialize_json(data: dict) -> CpuOptions:
     out: CpuOptions = {}  # type: ignore[typeddict-item]
     if data.get("nestedVirtualization") is not None:
         import capo_bedrock_agentcore_control.types.nested_virtualization
 
         out["nested_virtualization"] = (
-            capo_bedrock_agentcore_control.types.nested_virtualization.deserialize_json(
+            capo_bedrock_agentcore_control.types.nested_virtualization._deserialize_json(
                 data["nestedVirtualization"]
             )
         )

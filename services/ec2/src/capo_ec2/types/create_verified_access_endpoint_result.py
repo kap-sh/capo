@@ -18,14 +18,14 @@ class CreateVerifiedAccessEndpointResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateVerifiedAccessEndpointResult:
+def _deserialize_ec2_query(el: Element) -> CreateVerifiedAccessEndpointResult:
     out: CreateVerifiedAccessEndpointResult = {}  # type: ignore[typeddict-item]
     child_verified_access_endpoint = el.find("verifiedAccessEndpoint")
     if child_verified_access_endpoint is not None:
         import capo_ec2.types.verified_access_endpoint
 
         out["verified_access_endpoint"] = (
-            capo_ec2.types.verified_access_endpoint.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint._deserialize_ec2_query(
                 child_verified_access_endpoint
             )
         )

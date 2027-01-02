@@ -20,13 +20,13 @@ class UpdateGeoMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGeoMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGeoMatchSetRequest) -> dict:
     out: dict = {}
     out["GeoMatchSetId"] = value["geo_match_set_id"]
     out["ChangeToken"] = value["change_token"]
     import capo_waf.types.geo_match_set_updates
 
-    out["Updates"] = capo_waf.types.geo_match_set_updates.serialize_aws_json_1_1(
+    out["Updates"] = capo_waf.types.geo_match_set_updates._serialize_aws_json_1_1(
         value["updates"]
     )
     return out

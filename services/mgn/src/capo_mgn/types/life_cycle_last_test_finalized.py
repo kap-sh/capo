@@ -16,7 +16,7 @@ class LifeCycleLastTestFinalized(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifeCycleLastTestFinalized:
+def _deserialize_json(data: dict) -> LifeCycleLastTestFinalized:
     out: LifeCycleLastTestFinalized = {}  # type: ignore[typeddict-item]
     if data.get("apiCallDateTime") is not None:
         out["api_call_date_time"] = data["apiCallDateTime"]

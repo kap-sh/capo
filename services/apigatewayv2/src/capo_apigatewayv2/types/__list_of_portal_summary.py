@@ -11,12 +11,12 @@ __listOfPortalSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPortalSummary:
+def _deserialize_json(data: list) -> __listOfPortalSummary:
     import capo_apigatewayv2.types.portal_summary
 
     out: __listOfPortalSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.portal_summary.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.portal_summary._deserialize_json(item))
     return out

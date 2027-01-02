@@ -14,6 +14,6 @@ class DescribeBackupPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBackupPolicyRequest) -> dict:
+def _serialize_json(value: DescribeBackupPolicyRequest) -> dict:
     out: dict = {}
     return out

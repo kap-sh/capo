@@ -22,6 +22,6 @@ class DeleteLensInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLensInput) -> dict:
+def _serialize_json(value: DeleteLensInput) -> dict:
     out: dict = {}
     return out

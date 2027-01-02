@@ -11,12 +11,12 @@ PreparedStatementDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PreparedStatementDetailsList:
+def _deserialize_json(data: list) -> PreparedStatementDetailsList:
     import capo_athena.types.prepared_statement
 
     out: PreparedStatementDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.prepared_statement.deserialize_json(item))
+        out.append(capo_athena.types.prepared_statement._deserialize_json(item))
     return out

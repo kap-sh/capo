@@ -21,13 +21,13 @@ class CreateStandbyWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateStandbyWorkspacesResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateStandbyWorkspacesResult:
     out: CreateStandbyWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedStandbyRequests") is not None:
         import capo_workspaces.types.failed_create_standby_workspaces_request_list
 
         out["failed_standby_requests"] = (
-            capo_workspaces.types.failed_create_standby_workspaces_request_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.failed_create_standby_workspaces_request_list._deserialize_aws_json_1_1(
                 data["FailedStandbyRequests"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateStandbyWorkspacesResult:
         import capo_workspaces.types.pending_create_standby_workspaces_request_list
 
         out["pending_standby_requests"] = (
-            capo_workspaces.types.pending_create_standby_workspaces_request_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.pending_create_standby_workspaces_request_list._deserialize_aws_json_1_1(
                 data["PendingStandbyRequests"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateStandbyWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateStandbyWorkspacesResult:
+def _deserialize_cbor(data: dict) -> CreateStandbyWorkspacesResult:
     out: CreateStandbyWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedStandbyRequests") is not None:
         import capo_workspaces.types.failed_create_standby_workspaces_request_list
 
         out["failed_standby_requests"] = (
-            capo_workspaces.types.failed_create_standby_workspaces_request_list.deserialize_cbor(
+            capo_workspaces.types.failed_create_standby_workspaces_request_list._deserialize_cbor(
                 data["FailedStandbyRequests"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> CreateStandbyWorkspacesResult:
         import capo_workspaces.types.pending_create_standby_workspaces_request_list
 
         out["pending_standby_requests"] = (
-            capo_workspaces.types.pending_create_standby_workspaces_request_list.deserialize_cbor(
+            capo_workspaces.types.pending_create_standby_workspaces_request_list._deserialize_cbor(
                 data["PendingStandbyRequests"]
             )
         )

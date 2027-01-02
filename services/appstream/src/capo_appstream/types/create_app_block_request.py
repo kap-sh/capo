@@ -38,7 +38,7 @@ class CreateAppBlockRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
         import capo_appstream.types.s3_location
 
         out["SourceS3Location"] = (
-            capo_appstream.types.s3_location.serialize_aws_json_1_1(
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
                 value["source_s3_location"]
             )
         )
@@ -58,19 +58,19 @@ def serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
         import capo_appstream.types.script_details
 
         out["SetupScriptDetails"] = (
-            capo_appstream.types.script_details.serialize_aws_json_1_1(
+            capo_appstream.types.script_details._serialize_aws_json_1_1(
                 value["setup_script_details"]
             )
         )
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     if "post_setup_script_details" in value:
         import capo_appstream.types.script_details
 
         out["PostSetupScriptDetails"] = (
-            capo_appstream.types.script_details.serialize_aws_json_1_1(
+            capo_appstream.types.script_details._serialize_aws_json_1_1(
                 value["post_setup_script_details"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
         import capo_appstream.types.packaging_type
 
         out["PackagingType"] = (
-            capo_appstream.types.packaging_type.serialize_aws_json_1_1(
+            capo_appstream.types.packaging_type._serialize_aws_json_1_1(
                 value["packaging_type"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAppBlockRequest) -> dict:
+def _serialize_cbor(value: CreateAppBlockRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -97,31 +97,31 @@ def serialize_cbor(value: CreateAppBlockRequest) -> dict:
     if "source_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["SourceS3Location"] = capo_appstream.types.s3_location.serialize_cbor(
+        out["SourceS3Location"] = capo_appstream.types.s3_location._serialize_cbor(
             value["source_s3_location"]
         )
     if "setup_script_details" in value:
         import capo_appstream.types.script_details
 
-        out["SetupScriptDetails"] = capo_appstream.types.script_details.serialize_cbor(
+        out["SetupScriptDetails"] = capo_appstream.types.script_details._serialize_cbor(
             value["setup_script_details"]
         )
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     if "post_setup_script_details" in value:
         import capo_appstream.types.script_details
 
         out["PostSetupScriptDetails"] = (
-            capo_appstream.types.script_details.serialize_cbor(
+            capo_appstream.types.script_details._serialize_cbor(
                 value["post_setup_script_details"]
             )
         )
     if "packaging_type" in value:
         import capo_appstream.types.packaging_type
 
-        out["PackagingType"] = capo_appstream.types.packaging_type.serialize_cbor(
+        out["PackagingType"] = capo_appstream.types.packaging_type._serialize_cbor(
             value["packaging_type"]
         )
     return out

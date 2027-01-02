@@ -21,13 +21,13 @@ class DatabaseLogConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseLogConfigRequest) -> dict:
+def _serialize_json(value: DatabaseLogConfigRequest) -> dict:
     out: dict = {}
     if "cloud_watch_logs_config" in value:
         import capo_amplifygen3.types.database_cloud_watch_logs_delivery_config_request
 
         out["CloudWatchLogsConfig"] = (
-            capo_amplifygen3.types.database_cloud_watch_logs_delivery_config_request.serialize_json(
+            capo_amplifygen3.types.database_cloud_watch_logs_delivery_config_request._serialize_json(
                 value["cloud_watch_logs_config"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: DatabaseLogConfigRequest) -> dict:
         import capo_amplifygen3.types.database_s3_delivery_config_request
 
         out["S3Config"] = (
-            capo_amplifygen3.types.database_s3_delivery_config_request.serialize_json(
+            capo_amplifygen3.types.database_s3_delivery_config_request._serialize_json(
                 value["s3_config"]
             )
         )

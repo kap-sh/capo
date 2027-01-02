@@ -13,19 +13,19 @@ AvailabilityZoneList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailabilityZoneList:
+def _deserialize_query(el: Element) -> AvailabilityZoneList:
     import capo_neptune.types.availability_zone
 
     out: AvailabilityZoneList = []
     for child in el.findall("AvailabilityZone"):
-        out.append(capo_neptune.types.availability_zone.deserialize_query(child))
+        out.append(capo_neptune.types.availability_zone._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AvailabilityZoneList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AvailabilityZoneList:
     import capo_neptune.types.availability_zone
 
     out: AvailabilityZoneList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.availability_zone.deserialize_query(child))
+        out.append(capo_neptune.types.availability_zone._deserialize_query(child))
     return out

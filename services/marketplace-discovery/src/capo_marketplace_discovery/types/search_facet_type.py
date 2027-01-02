@@ -21,9 +21,9 @@ SearchFacetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFacetType) -> str:
+def _serialize_json(value: SearchFacetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SearchFacetType:
+def _deserialize_json(data: str) -> SearchFacetType:
     return cast(SearchFacetType, data)

@@ -44,39 +44,39 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyNotFoundFault":
-            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyTargetAlreadyRegisteredFault":
-            raise capo_rds.errors.db_proxy_target_already_registered_fault.DBProxyTargetAlreadyRegisteredFault.from_query(
+            raise capo_rds.errors.db_proxy_target_already_registered_fault.DBProxyTargetAlreadyRegisteredFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyTargetGroupNotFoundFault":
-            raise capo_rds.errors.db_proxy_target_group_not_found_fault.DBProxyTargetGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_target_group_not_found_fault.DBProxyTargetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientAvailableIPsInSubnetFault":
-            raise capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault.from_query(
+            raise capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBProxyStateFault":
-            raise capo_rds.errors.invalid_db_proxy_state_fault.InvalidDBProxyStateFault.from_query(
+            raise capo_rds.errors.invalid_db_proxy_state_fault.InvalidDBProxyStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -88,7 +88,7 @@ def handle_response(
 ) -> capo_rds.types.register_db_proxy_targets_response.RegisterDBProxyTargetsResponse:
     root = fromstring(response.read())
     result = root.find("RegisterDBProxyTargetsResult")
-    out: capo_rds.types.register_db_proxy_targets_response.RegisterDBProxyTargetsResponse = capo_rds.types.register_db_proxy_targets_response.deserialize_query(
+    out: capo_rds.types.register_db_proxy_targets_response.RegisterDBProxyTargetsResponse = capo_rds.types.register_db_proxy_targets_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -99,7 +99,7 @@ async def async_handle_response(
 ) -> capo_rds.types.register_db_proxy_targets_response.RegisterDBProxyTargetsResponse:
     root = fromstring(await response.aread())
     result = root.find("RegisterDBProxyTargetsResult")
-    out: capo_rds.types.register_db_proxy_targets_response.RegisterDBProxyTargetsResponse = capo_rds.types.register_db_proxy_targets_response.deserialize_query(
+    out: capo_rds.types.register_db_proxy_targets_response.RegisterDBProxyTargetsResponse = capo_rds.types.register_db_proxy_targets_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -151,7 +151,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RegisterDBProxyTargets"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.register_db_proxy_targets_request.serialize_query(input_, pairs, "")
+    capo_rds.types.register_db_proxy_targets_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

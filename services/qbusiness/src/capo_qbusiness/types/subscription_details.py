@@ -14,12 +14,12 @@ class SubscriptionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscriptionDetails:
+def _deserialize_json(data: dict) -> SubscriptionDetails:
     out: SubscriptionDetails = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_qbusiness.types.subscription_type
 
-        out["type"] = capo_qbusiness.types.subscription_type.deserialize_json(
+        out["type"] = capo_qbusiness.types.subscription_type._deserialize_json(
             data["type"]
         )
     return out

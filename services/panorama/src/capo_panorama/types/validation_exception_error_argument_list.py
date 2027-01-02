@@ -11,7 +11,7 @@ ValidationExceptionErrorArgumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidationExceptionErrorArgumentList:
+def _deserialize_json(data: list) -> ValidationExceptionErrorArgumentList:
     import capo_panorama.types.validation_exception_error_argument
 
     out: ValidationExceptionErrorArgumentList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ValidationExceptionErrorArgumentList:
         if item is None:
             continue
         out.append(
-            capo_panorama.types.validation_exception_error_argument.deserialize_json(
+            capo_panorama.types.validation_exception_error_argument._deserialize_json(
                 item
             )
         )

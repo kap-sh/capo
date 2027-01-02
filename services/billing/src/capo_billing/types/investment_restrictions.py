@@ -11,7 +11,7 @@ InvestmentRestrictions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InvestmentRestrictions:
+def _deserialize_aws_json_1_0(data: list) -> InvestmentRestrictions:
     import capo_billing.types.investment_restriction
 
     out: InvestmentRestrictions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> InvestmentRestrictions:
         if item is None:
             continue
         out.append(
-            capo_billing.types.investment_restriction.deserialize_aws_json_1_0(item)
+            capo_billing.types.investment_restriction._deserialize_aws_json_1_0(item)
         )
     return out

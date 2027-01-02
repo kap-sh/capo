@@ -19,13 +19,13 @@ class ListEndpointConfigsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEndpointConfigsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListEndpointConfigsOutput:
     out: ListEndpointConfigsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EndpointConfigs") is not None:
         import capo_sagemaker.types.endpoint_config_summary_list
 
         out["endpoint_configs"] = (
-            capo_sagemaker.types.endpoint_config_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_config_summary_list._deserialize_aws_json_1_1(
                 data["EndpointConfigs"]
             )
         )

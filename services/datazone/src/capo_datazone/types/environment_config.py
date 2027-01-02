@@ -16,27 +16,27 @@ class EnvironmentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentConfig) -> dict:
+def _serialize_json(value: EnvironmentConfig) -> dict:
     out: dict = {}
     if "image_version" in value:
         out["imageVersion"] = value["image_version"]
     if "package_config" in value:
         import capo_datazone.types.package_config
 
-        out["packageConfig"] = capo_datazone.types.package_config.serialize_json(
+        out["packageConfig"] = capo_datazone.types.package_config._serialize_json(
             value["package_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentConfig:
+def _deserialize_json(data: dict) -> EnvironmentConfig:
     out: EnvironmentConfig = {}  # type: ignore[typeddict-item]
     if data.get("imageVersion") is not None:
         out["image_version"] = data["imageVersion"]
     if data.get("packageConfig") is not None:
         import capo_datazone.types.package_config
 
-        out["package_config"] = capo_datazone.types.package_config.deserialize_json(
+        out["package_config"] = capo_datazone.types.package_config._deserialize_json(
             data["packageConfig"]
         )
     return out

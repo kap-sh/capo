@@ -25,26 +25,26 @@ class LoggingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfig) -> dict:
+def _serialize_json(value: LoggingConfig) -> dict:
     out: dict = {}
     if "log_format" in value:
         import capo_lambda.types.log_format
 
-        out["LogFormat"] = capo_lambda.types.log_format.serialize_json(
+        out["LogFormat"] = capo_lambda.types.log_format._serialize_json(
             value["log_format"]
         )
     if "application_log_level" in value:
         import capo_lambda.types.application_log_level
 
         out["ApplicationLogLevel"] = (
-            capo_lambda.types.application_log_level.serialize_json(
+            capo_lambda.types.application_log_level._serialize_json(
                 value["application_log_level"]
             )
         )
     if "system_log_level" in value:
         import capo_lambda.types.system_log_level
 
-        out["SystemLogLevel"] = capo_lambda.types.system_log_level.serialize_json(
+        out["SystemLogLevel"] = capo_lambda.types.system_log_level._serialize_json(
             value["system_log_level"]
         )
     if "log_group" in value:
@@ -52,26 +52,26 @@ def serialize_json(value: LoggingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoggingConfig:
+def _deserialize_json(data: dict) -> LoggingConfig:
     out: LoggingConfig = {}  # type: ignore[typeddict-item]
     if data.get("LogFormat") is not None:
         import capo_lambda.types.log_format
 
-        out["log_format"] = capo_lambda.types.log_format.deserialize_json(
+        out["log_format"] = capo_lambda.types.log_format._deserialize_json(
             data["LogFormat"]
         )
     if data.get("ApplicationLogLevel") is not None:
         import capo_lambda.types.application_log_level
 
         out["application_log_level"] = (
-            capo_lambda.types.application_log_level.deserialize_json(
+            capo_lambda.types.application_log_level._deserialize_json(
                 data["ApplicationLogLevel"]
             )
         )
     if data.get("SystemLogLevel") is not None:
         import capo_lambda.types.system_log_level
 
-        out["system_log_level"] = capo_lambda.types.system_log_level.deserialize_json(
+        out["system_log_level"] = capo_lambda.types.system_log_level._deserialize_json(
             data["SystemLogLevel"]
         )
     if data.get("LogGroup") is not None:

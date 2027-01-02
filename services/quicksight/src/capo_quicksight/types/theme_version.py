@@ -41,7 +41,7 @@ class ThemeVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThemeVersion:
+def _deserialize_json(data: dict) -> ThemeVersion:
     out: ThemeVersion = {}  # type: ignore[typeddict-item]
     if data.get("VersionNumber") is not None:
         out["version_number"] = data["VersionNumber"]
@@ -54,27 +54,27 @@ def deserialize_json(data: dict) -> ThemeVersion:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("Configuration") is not None:
         import capo_quicksight.types.theme_configuration
 
         out["configuration"] = (
-            capo_quicksight.types.theme_configuration.deserialize_json(
+            capo_quicksight.types.theme_configuration._deserialize_json(
                 data["Configuration"]
             )
         )
     if data.get("Errors") is not None:
         import capo_quicksight.types.theme_error_list
 
-        out["errors"] = capo_quicksight.types.theme_error_list.deserialize_json(
+        out["errors"] = capo_quicksight.types.theme_error_list._deserialize_json(
             data["Errors"]
         )
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     return out

@@ -19,7 +19,7 @@ class GetComputeNodeGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetComputeNodeGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetComputeNodeGroupRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     out["computeNodeGroupIdentifier"] = value["compute_node_group_identifier"]

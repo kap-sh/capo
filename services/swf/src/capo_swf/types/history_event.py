@@ -290,12 +290,12 @@ class HistoryEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
+def _deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
     out: HistoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventTimestamp") is not None:
         import capo_swf.types.timestamp
 
-        out["event_timestamp"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
+        out["event_timestamp"] = capo_swf.types.timestamp._deserialize_aws_json_1_0(
             data["eventTimestamp"]
         )
     else:
@@ -307,7 +307,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
     if data.get("eventType") is not None:
         import capo_swf.types.event_type
 
-        out["event_type"] = capo_swf.types.event_type.deserialize_aws_json_1_0(
+        out["event_type"] = capo_swf.types.event_type._deserialize_aws_json_1_0(
             data["eventType"]
         )
     else:
@@ -322,7 +322,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_started_event_attributes
 
         out["workflow_execution_started_event_attributes"] = (
-            capo_swf.types.workflow_execution_started_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_started_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionStartedEventAttributes"]
             )
         )
@@ -330,7 +330,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_completed_event_attributes
 
         out["workflow_execution_completed_event_attributes"] = (
-            capo_swf.types.workflow_execution_completed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_completed_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionCompletedEventAttributes"]
             )
         )
@@ -338,7 +338,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.complete_workflow_execution_failed_event_attributes
 
         out["complete_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.complete_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.complete_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["completeWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -346,7 +346,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_failed_event_attributes
 
         out["workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionFailedEventAttributes"]
             )
         )
@@ -354,7 +354,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.fail_workflow_execution_failed_event_attributes
 
         out["fail_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.fail_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.fail_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["failWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -362,7 +362,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_timed_out_event_attributes
 
         out["workflow_execution_timed_out_event_attributes"] = (
-            capo_swf.types.workflow_execution_timed_out_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_timed_out_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionTimedOutEventAttributes"]
             )
         )
@@ -370,7 +370,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_canceled_event_attributes
 
         out["workflow_execution_canceled_event_attributes"] = (
-            capo_swf.types.workflow_execution_canceled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_canceled_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionCanceledEventAttributes"]
             )
         )
@@ -378,7 +378,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.cancel_workflow_execution_failed_event_attributes
 
         out["cancel_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.cancel_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.cancel_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["cancelWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -386,7 +386,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_continued_as_new_event_attributes
 
         out["workflow_execution_continued_as_new_event_attributes"] = (
-            capo_swf.types.workflow_execution_continued_as_new_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_continued_as_new_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionContinuedAsNewEventAttributes"]
             )
         )
@@ -394,7 +394,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.continue_as_new_workflow_execution_failed_event_attributes
 
         out["continue_as_new_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.continue_as_new_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.continue_as_new_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["continueAsNewWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -402,7 +402,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_terminated_event_attributes
 
         out["workflow_execution_terminated_event_attributes"] = (
-            capo_swf.types.workflow_execution_terminated_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_terminated_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionTerminatedEventAttributes"]
             )
         )
@@ -410,7 +410,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_cancel_requested_event_attributes
 
         out["workflow_execution_cancel_requested_event_attributes"] = (
-            capo_swf.types.workflow_execution_cancel_requested_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_cancel_requested_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionCancelRequestedEventAttributes"]
             )
         )
@@ -418,7 +418,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.decision_task_scheduled_event_attributes
 
         out["decision_task_scheduled_event_attributes"] = (
-            capo_swf.types.decision_task_scheduled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.decision_task_scheduled_event_attributes._deserialize_aws_json_1_0(
                 data["decisionTaskScheduledEventAttributes"]
             )
         )
@@ -426,7 +426,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.decision_task_started_event_attributes
 
         out["decision_task_started_event_attributes"] = (
-            capo_swf.types.decision_task_started_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.decision_task_started_event_attributes._deserialize_aws_json_1_0(
                 data["decisionTaskStartedEventAttributes"]
             )
         )
@@ -434,7 +434,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.decision_task_completed_event_attributes
 
         out["decision_task_completed_event_attributes"] = (
-            capo_swf.types.decision_task_completed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.decision_task_completed_event_attributes._deserialize_aws_json_1_0(
                 data["decisionTaskCompletedEventAttributes"]
             )
         )
@@ -442,7 +442,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.decision_task_timed_out_event_attributes
 
         out["decision_task_timed_out_event_attributes"] = (
-            capo_swf.types.decision_task_timed_out_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.decision_task_timed_out_event_attributes._deserialize_aws_json_1_0(
                 data["decisionTaskTimedOutEventAttributes"]
             )
         )
@@ -450,7 +450,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_scheduled_event_attributes
 
         out["activity_task_scheduled_event_attributes"] = (
-            capo_swf.types.activity_task_scheduled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_scheduled_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskScheduledEventAttributes"]
             )
         )
@@ -458,7 +458,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_started_event_attributes
 
         out["activity_task_started_event_attributes"] = (
-            capo_swf.types.activity_task_started_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_started_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskStartedEventAttributes"]
             )
         )
@@ -466,7 +466,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_completed_event_attributes
 
         out["activity_task_completed_event_attributes"] = (
-            capo_swf.types.activity_task_completed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_completed_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskCompletedEventAttributes"]
             )
         )
@@ -474,7 +474,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_failed_event_attributes
 
         out["activity_task_failed_event_attributes"] = (
-            capo_swf.types.activity_task_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_failed_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskFailedEventAttributes"]
             )
         )
@@ -482,7 +482,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_timed_out_event_attributes
 
         out["activity_task_timed_out_event_attributes"] = (
-            capo_swf.types.activity_task_timed_out_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_timed_out_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskTimedOutEventAttributes"]
             )
         )
@@ -490,7 +490,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_canceled_event_attributes
 
         out["activity_task_canceled_event_attributes"] = (
-            capo_swf.types.activity_task_canceled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_canceled_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskCanceledEventAttributes"]
             )
         )
@@ -498,7 +498,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.activity_task_cancel_requested_event_attributes
 
         out["activity_task_cancel_requested_event_attributes"] = (
-            capo_swf.types.activity_task_cancel_requested_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.activity_task_cancel_requested_event_attributes._deserialize_aws_json_1_0(
                 data["activityTaskCancelRequestedEventAttributes"]
             )
         )
@@ -506,7 +506,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.workflow_execution_signaled_event_attributes
 
         out["workflow_execution_signaled_event_attributes"] = (
-            capo_swf.types.workflow_execution_signaled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_signaled_event_attributes._deserialize_aws_json_1_0(
                 data["workflowExecutionSignaledEventAttributes"]
             )
         )
@@ -514,7 +514,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.marker_recorded_event_attributes
 
         out["marker_recorded_event_attributes"] = (
-            capo_swf.types.marker_recorded_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.marker_recorded_event_attributes._deserialize_aws_json_1_0(
                 data["markerRecordedEventAttributes"]
             )
         )
@@ -522,7 +522,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.record_marker_failed_event_attributes
 
         out["record_marker_failed_event_attributes"] = (
-            capo_swf.types.record_marker_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.record_marker_failed_event_attributes._deserialize_aws_json_1_0(
                 data["recordMarkerFailedEventAttributes"]
             )
         )
@@ -530,7 +530,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.timer_started_event_attributes
 
         out["timer_started_event_attributes"] = (
-            capo_swf.types.timer_started_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.timer_started_event_attributes._deserialize_aws_json_1_0(
                 data["timerStartedEventAttributes"]
             )
         )
@@ -538,7 +538,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.timer_fired_event_attributes
 
         out["timer_fired_event_attributes"] = (
-            capo_swf.types.timer_fired_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.timer_fired_event_attributes._deserialize_aws_json_1_0(
                 data["timerFiredEventAttributes"]
             )
         )
@@ -546,7 +546,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.timer_canceled_event_attributes
 
         out["timer_canceled_event_attributes"] = (
-            capo_swf.types.timer_canceled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.timer_canceled_event_attributes._deserialize_aws_json_1_0(
                 data["timerCanceledEventAttributes"]
             )
         )
@@ -554,7 +554,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.start_child_workflow_execution_initiated_event_attributes
 
         out["start_child_workflow_execution_initiated_event_attributes"] = (
-            capo_swf.types.start_child_workflow_execution_initiated_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.start_child_workflow_execution_initiated_event_attributes._deserialize_aws_json_1_0(
                 data["startChildWorkflowExecutionInitiatedEventAttributes"]
             )
         )
@@ -562,7 +562,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.child_workflow_execution_started_event_attributes
 
         out["child_workflow_execution_started_event_attributes"] = (
-            capo_swf.types.child_workflow_execution_started_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.child_workflow_execution_started_event_attributes._deserialize_aws_json_1_0(
                 data["childWorkflowExecutionStartedEventAttributes"]
             )
         )
@@ -570,7 +570,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.child_workflow_execution_completed_event_attributes
 
         out["child_workflow_execution_completed_event_attributes"] = (
-            capo_swf.types.child_workflow_execution_completed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.child_workflow_execution_completed_event_attributes._deserialize_aws_json_1_0(
                 data["childWorkflowExecutionCompletedEventAttributes"]
             )
         )
@@ -578,7 +578,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.child_workflow_execution_failed_event_attributes
 
         out["child_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.child_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.child_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["childWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -586,7 +586,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.child_workflow_execution_timed_out_event_attributes
 
         out["child_workflow_execution_timed_out_event_attributes"] = (
-            capo_swf.types.child_workflow_execution_timed_out_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.child_workflow_execution_timed_out_event_attributes._deserialize_aws_json_1_0(
                 data["childWorkflowExecutionTimedOutEventAttributes"]
             )
         )
@@ -594,7 +594,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.child_workflow_execution_canceled_event_attributes
 
         out["child_workflow_execution_canceled_event_attributes"] = (
-            capo_swf.types.child_workflow_execution_canceled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.child_workflow_execution_canceled_event_attributes._deserialize_aws_json_1_0(
                 data["childWorkflowExecutionCanceledEventAttributes"]
             )
         )
@@ -602,7 +602,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.child_workflow_execution_terminated_event_attributes
 
         out["child_workflow_execution_terminated_event_attributes"] = (
-            capo_swf.types.child_workflow_execution_terminated_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.child_workflow_execution_terminated_event_attributes._deserialize_aws_json_1_0(
                 data["childWorkflowExecutionTerminatedEventAttributes"]
             )
         )
@@ -610,7 +610,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.signal_external_workflow_execution_initiated_event_attributes
 
         out["signal_external_workflow_execution_initiated_event_attributes"] = (
-            capo_swf.types.signal_external_workflow_execution_initiated_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.signal_external_workflow_execution_initiated_event_attributes._deserialize_aws_json_1_0(
                 data["signalExternalWorkflowExecutionInitiatedEventAttributes"]
             )
         )
@@ -618,7 +618,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.external_workflow_execution_signaled_event_attributes
 
         out["external_workflow_execution_signaled_event_attributes"] = (
-            capo_swf.types.external_workflow_execution_signaled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.external_workflow_execution_signaled_event_attributes._deserialize_aws_json_1_0(
                 data["externalWorkflowExecutionSignaledEventAttributes"]
             )
         )
@@ -626,7 +626,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.signal_external_workflow_execution_failed_event_attributes
 
         out["signal_external_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.signal_external_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.signal_external_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["signalExternalWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -634,7 +634,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.external_workflow_execution_cancel_requested_event_attributes
 
         out["external_workflow_execution_cancel_requested_event_attributes"] = (
-            capo_swf.types.external_workflow_execution_cancel_requested_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.external_workflow_execution_cancel_requested_event_attributes._deserialize_aws_json_1_0(
                 data["externalWorkflowExecutionCancelRequestedEventAttributes"]
             )
         )
@@ -645,7 +645,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.request_cancel_external_workflow_execution_initiated_event_attributes
 
         out["request_cancel_external_workflow_execution_initiated_event_attributes"] = (
-            capo_swf.types.request_cancel_external_workflow_execution_initiated_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.request_cancel_external_workflow_execution_initiated_event_attributes._deserialize_aws_json_1_0(
                 data["requestCancelExternalWorkflowExecutionInitiatedEventAttributes"]
             )
         )
@@ -656,7 +656,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.request_cancel_external_workflow_execution_failed_event_attributes
 
         out["request_cancel_external_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.request_cancel_external_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.request_cancel_external_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["requestCancelExternalWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -664,7 +664,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.schedule_activity_task_failed_event_attributes
 
         out["schedule_activity_task_failed_event_attributes"] = (
-            capo_swf.types.schedule_activity_task_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.schedule_activity_task_failed_event_attributes._deserialize_aws_json_1_0(
                 data["scheduleActivityTaskFailedEventAttributes"]
             )
         )
@@ -672,7 +672,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.request_cancel_activity_task_failed_event_attributes
 
         out["request_cancel_activity_task_failed_event_attributes"] = (
-            capo_swf.types.request_cancel_activity_task_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.request_cancel_activity_task_failed_event_attributes._deserialize_aws_json_1_0(
                 data["requestCancelActivityTaskFailedEventAttributes"]
             )
         )
@@ -680,7 +680,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.start_timer_failed_event_attributes
 
         out["start_timer_failed_event_attributes"] = (
-            capo_swf.types.start_timer_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.start_timer_failed_event_attributes._deserialize_aws_json_1_0(
                 data["startTimerFailedEventAttributes"]
             )
         )
@@ -688,7 +688,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.cancel_timer_failed_event_attributes
 
         out["cancel_timer_failed_event_attributes"] = (
-            capo_swf.types.cancel_timer_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.cancel_timer_failed_event_attributes._deserialize_aws_json_1_0(
                 data["cancelTimerFailedEventAttributes"]
             )
         )
@@ -696,7 +696,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.start_child_workflow_execution_failed_event_attributes
 
         out["start_child_workflow_execution_failed_event_attributes"] = (
-            capo_swf.types.start_child_workflow_execution_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.start_child_workflow_execution_failed_event_attributes._deserialize_aws_json_1_0(
                 data["startChildWorkflowExecutionFailedEventAttributes"]
             )
         )
@@ -704,7 +704,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.lambda_function_scheduled_event_attributes
 
         out["lambda_function_scheduled_event_attributes"] = (
-            capo_swf.types.lambda_function_scheduled_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.lambda_function_scheduled_event_attributes._deserialize_aws_json_1_0(
                 data["lambdaFunctionScheduledEventAttributes"]
             )
         )
@@ -712,7 +712,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.lambda_function_started_event_attributes
 
         out["lambda_function_started_event_attributes"] = (
-            capo_swf.types.lambda_function_started_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.lambda_function_started_event_attributes._deserialize_aws_json_1_0(
                 data["lambdaFunctionStartedEventAttributes"]
             )
         )
@@ -720,7 +720,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.lambda_function_completed_event_attributes
 
         out["lambda_function_completed_event_attributes"] = (
-            capo_swf.types.lambda_function_completed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.lambda_function_completed_event_attributes._deserialize_aws_json_1_0(
                 data["lambdaFunctionCompletedEventAttributes"]
             )
         )
@@ -728,7 +728,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.lambda_function_failed_event_attributes
 
         out["lambda_function_failed_event_attributes"] = (
-            capo_swf.types.lambda_function_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.lambda_function_failed_event_attributes._deserialize_aws_json_1_0(
                 data["lambdaFunctionFailedEventAttributes"]
             )
         )
@@ -736,7 +736,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.lambda_function_timed_out_event_attributes
 
         out["lambda_function_timed_out_event_attributes"] = (
-            capo_swf.types.lambda_function_timed_out_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.lambda_function_timed_out_event_attributes._deserialize_aws_json_1_0(
                 data["lambdaFunctionTimedOutEventAttributes"]
             )
         )
@@ -744,7 +744,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.schedule_lambda_function_failed_event_attributes
 
         out["schedule_lambda_function_failed_event_attributes"] = (
-            capo_swf.types.schedule_lambda_function_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.schedule_lambda_function_failed_event_attributes._deserialize_aws_json_1_0(
                 data["scheduleLambdaFunctionFailedEventAttributes"]
             )
         )
@@ -752,7 +752,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoryEvent:
         import capo_swf.types.start_lambda_function_failed_event_attributes
 
         out["start_lambda_function_failed_event_attributes"] = (
-            capo_swf.types.start_lambda_function_failed_event_attributes.deserialize_aws_json_1_0(
+            capo_swf.types.start_lambda_function_failed_event_attributes._deserialize_aws_json_1_0(
                 data["startLambdaFunctionFailedEventAttributes"]
             )
         )

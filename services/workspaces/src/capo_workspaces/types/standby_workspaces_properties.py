@@ -22,7 +22,7 @@ class StandbyWorkspacesProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspacesProperties:
+def _deserialize_aws_json_1_1(data: dict) -> StandbyWorkspacesProperties:
     out: StandbyWorkspacesProperties = {}  # type: ignore[typeddict-item]
     if data.get("StandbyWorkspaceId") is not None:
         out["standby_workspace_id"] = data["StandbyWorkspaceId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspacesProperties:
         import capo_workspaces.types.data_replication
 
         out["data_replication"] = (
-            capo_workspaces.types.data_replication.deserialize_aws_json_1_1(
+            capo_workspaces.types.data_replication._deserialize_aws_json_1_1(
                 data["DataReplication"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspacesProperties:
         import capo_workspaces.types.timestamp
 
         out["recovery_snapshot_time"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["RecoverySnapshotTime"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> StandbyWorkspacesProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StandbyWorkspacesProperties:
+def _deserialize_cbor(data: dict) -> StandbyWorkspacesProperties:
     out: StandbyWorkspacesProperties = {}  # type: ignore[typeddict-item]
     if data.get("StandbyWorkspaceId") is not None:
         out["standby_workspace_id"] = data["StandbyWorkspaceId"]
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> StandbyWorkspacesProperties:
         import capo_workspaces.types.data_replication
 
         out["data_replication"] = (
-            capo_workspaces.types.data_replication.deserialize_cbor(
+            capo_workspaces.types.data_replication._deserialize_cbor(
                 data["DataReplication"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> StandbyWorkspacesProperties:
         import capo_workspaces.types.timestamp
 
         out["recovery_snapshot_time"] = (
-            capo_workspaces.types.timestamp.deserialize_cbor(
+            capo_workspaces.types.timestamp._deserialize_cbor(
                 data["RecoverySnapshotTime"]
             )
         )

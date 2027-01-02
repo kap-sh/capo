@@ -24,7 +24,7 @@ class DescribedIdentityCenterConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedIdentityCenterConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedIdentityCenterConfig:
     out: DescribedIdentityCenterConfig = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]

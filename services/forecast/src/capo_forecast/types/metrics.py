@@ -24,7 +24,7 @@ class Metrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Metrics:
+def _deserialize_aws_json_1_1(data: dict) -> Metrics:
     out: Metrics = {}  # type: ignore[typeddict-item]
     if data.get("RMSE") is not None:
         out["rmse"] = float(data["RMSE"])
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> Metrics:
         import capo_forecast.types.weighted_quantile_losses
 
         out["weighted_quantile_losses"] = (
-            capo_forecast.types.weighted_quantile_losses.deserialize_aws_json_1_1(
+            capo_forecast.types.weighted_quantile_losses._deserialize_aws_json_1_1(
                 data["WeightedQuantileLosses"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> Metrics:
         import capo_forecast.types.error_metrics
 
         out["error_metrics"] = (
-            capo_forecast.types.error_metrics.deserialize_aws_json_1_1(
+            capo_forecast.types.error_metrics._deserialize_aws_json_1_1(
                 data["ErrorMetrics"]
             )
         )

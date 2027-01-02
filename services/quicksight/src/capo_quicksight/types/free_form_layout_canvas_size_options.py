@@ -16,26 +16,26 @@ class FreeFormLayoutCanvasSizeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeFormLayoutCanvasSizeOptions) -> dict:
+def _serialize_json(value: FreeFormLayoutCanvasSizeOptions) -> dict:
     out: dict = {}
     if "screen_canvas_size_options" in value:
         import capo_quicksight.types.free_form_layout_screen_canvas_size_options
 
         out["ScreenCanvasSizeOptions"] = (
-            capo_quicksight.types.free_form_layout_screen_canvas_size_options.serialize_json(
+            capo_quicksight.types.free_form_layout_screen_canvas_size_options._serialize_json(
                 value["screen_canvas_size_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FreeFormLayoutCanvasSizeOptions:
+def _deserialize_json(data: dict) -> FreeFormLayoutCanvasSizeOptions:
     out: FreeFormLayoutCanvasSizeOptions = {}  # type: ignore[typeddict-item]
     if data.get("ScreenCanvasSizeOptions") is not None:
         import capo_quicksight.types.free_form_layout_screen_canvas_size_options
 
         out["screen_canvas_size_options"] = (
-            capo_quicksight.types.free_form_layout_screen_canvas_size_options.deserialize_json(
+            capo_quicksight.types.free_form_layout_screen_canvas_size_options._deserialize_json(
                 data["ScreenCanvasSizeOptions"]
             )
         )

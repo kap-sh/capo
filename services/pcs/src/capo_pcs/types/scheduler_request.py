@@ -16,10 +16,10 @@ class SchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: SchedulerRequest) -> dict:
     out: dict = {}
     import capo_pcs.types.scheduler_type
 
-    out["type"] = capo_pcs.types.scheduler_type.serialize_aws_json_1_0(value["type"])
+    out["type"] = capo_pcs.types.scheduler_type._serialize_aws_json_1_0(value["type"])
     out["version"] = value["version"]
     return out

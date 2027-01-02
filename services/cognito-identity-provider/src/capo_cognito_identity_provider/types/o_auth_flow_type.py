@@ -10,9 +10,9 @@ OAuthFlowType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OAuthFlowType) -> str:
+def _serialize_aws_json_1_1(value: OAuthFlowType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OAuthFlowType:
+def _deserialize_aws_json_1_1(data: str) -> OAuthFlowType:
     return cast(OAuthFlowType, data)

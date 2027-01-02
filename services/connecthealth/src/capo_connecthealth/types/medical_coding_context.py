@@ -36,16 +36,16 @@ class MedicalCodingContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodingContext) -> dict:
+def _serialize_json(value: MedicalCodingContext) -> dict:
     out: dict = {}
     if "sex" in value:
         import capo_connecthealth.types.sex
 
-        out["sex"] = capo_connecthealth.types.sex.serialize_json(value["sex"])
+        out["sex"] = capo_connecthealth.types.sex._serialize_json(value["sex"])
     if "status" in value:
         import capo_connecthealth.types.patient_status
 
-        out["status"] = capo_connecthealth.types.patient_status.serialize_json(
+        out["status"] = capo_connecthealth.types.patient_status._serialize_json(
             value["status"]
         )
     if "date_of_birth" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: MedicalCodingContext) -> dict:
     if "encounter_type" in value:
         import capo_connecthealth.types.encounter_type
 
-        out["encounterType"] = capo_connecthealth.types.encounter_type.serialize_json(
+        out["encounterType"] = capo_connecthealth.types.encounter_type._serialize_json(
             value["encounter_type"]
         )
     if "encounter_reason" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: MedicalCodingContext) -> dict:
     return out
 
 
-def redact_sensitive(value: MedicalCodingContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalCodingContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sex" in value:
         out["sex"] = "*** Sensitive Data Redacted ***"

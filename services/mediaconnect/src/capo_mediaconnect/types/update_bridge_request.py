@@ -29,13 +29,13 @@ class UpdateBridgeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBridgeRequest) -> dict:
+def _serialize_json(value: UpdateBridgeRequest) -> dict:
     out: dict = {}
     if "egress_gateway_bridge" in value:
         import capo_mediaconnect.types.update_egress_gateway_bridge_request
 
         out["egressGatewayBridge"] = (
-            capo_mediaconnect.types.update_egress_gateway_bridge_request.serialize_json(
+            capo_mediaconnect.types.update_egress_gateway_bridge_request._serialize_json(
                 value["egress_gateway_bridge"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateBridgeRequest) -> dict:
         import capo_mediaconnect.types.update_ingress_gateway_bridge_request
 
         out["ingressGatewayBridge"] = (
-            capo_mediaconnect.types.update_ingress_gateway_bridge_request.serialize_json(
+            capo_mediaconnect.types.update_ingress_gateway_bridge_request._serialize_json(
                 value["ingress_gateway_bridge"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateBridgeRequest) -> dict:
         import capo_mediaconnect.types.update_failover_config
 
         out["sourceFailoverConfig"] = (
-            capo_mediaconnect.types.update_failover_config.serialize_json(
+            capo_mediaconnect.types.update_failover_config._serialize_json(
                 value["source_failover_config"]
             )
         )

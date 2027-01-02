@@ -11,9 +11,9 @@ StreamViewType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StreamViewType) -> str:
+def _serialize_aws_json_1_0(value: StreamViewType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> StreamViewType:
+def _deserialize_aws_json_1_0(data: str) -> StreamViewType:
     return cast(StreamViewType, data)

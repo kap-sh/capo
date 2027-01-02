@@ -20,20 +20,20 @@ class RemoveIpRoutesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveIpRoutesRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveIpRoutesRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "cidr_ips" in value:
         import capo_directory_service.types.cidr_ips
 
-        out["CidrIps"] = capo_directory_service.types.cidr_ips.serialize_aws_json_1_1(
+        out["CidrIps"] = capo_directory_service.types.cidr_ips._serialize_aws_json_1_1(
             value["cidr_ips"]
         )
     if "cidr_ipv6s" in value:
         import capo_directory_service.types.cidr_ipv6s
 
         out["CidrIpv6s"] = (
-            capo_directory_service.types.cidr_ipv6s.serialize_aws_json_1_1(
+            capo_directory_service.types.cidr_ipv6s._serialize_aws_json_1_1(
                 value["cidr_ipv6s"]
             )
         )
@@ -41,19 +41,19 @@ def serialize_aws_json_1_1(value: RemoveIpRoutesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RemoveIpRoutesRequest) -> dict:
+def _serialize_cbor(value: RemoveIpRoutesRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "cidr_ips" in value:
         import capo_directory_service.types.cidr_ips
 
-        out["CidrIps"] = capo_directory_service.types.cidr_ips.serialize_cbor(
+        out["CidrIps"] = capo_directory_service.types.cidr_ips._serialize_cbor(
             value["cidr_ips"]
         )
     if "cidr_ipv6s" in value:
         import capo_directory_service.types.cidr_ipv6s
 
-        out["CidrIpv6s"] = capo_directory_service.types.cidr_ipv6s.serialize_cbor(
+        out["CidrIpv6s"] = capo_directory_service.types.cidr_ipv6s._serialize_cbor(
             value["cidr_ipv6s"]
         )
     return out

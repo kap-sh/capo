@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ChannelInsufficientPermission":
-            raise capo_cloudtrail_data.errors.channel_insufficient_permission.ChannelInsufficientPermission.from_json(
+            raise capo_cloudtrail_data.errors.channel_insufficient_permission.ChannelInsufficientPermission._from_json(
                 data, message, response=response
             )
         case "ChannelNotFound":
-            raise capo_cloudtrail_data.errors.channel_not_found.ChannelNotFound.from_json(
+            raise capo_cloudtrail_data.errors.channel_not_found.ChannelNotFound._from_json(
                 data, message, response=response
             )
         case "ChannelUnsupportedSchema":
-            raise capo_cloudtrail_data.errors.channel_unsupported_schema.ChannelUnsupportedSchema.from_json(
+            raise capo_cloudtrail_data.errors.channel_unsupported_schema.ChannelUnsupportedSchema._from_json(
                 data, message, response=response
             )
         case "DuplicatedAuditEventId":
-            raise capo_cloudtrail_data.errors.duplicated_audit_event_id.DuplicatedAuditEventId.from_json(
+            raise capo_cloudtrail_data.errors.duplicated_audit_event_id.DuplicatedAuditEventId._from_json(
                 data, message, response=response
             )
         case "InvalidChannelARN":
-            raise capo_cloudtrail_data.errors.invalid_channel_arn.InvalidChannelARN.from_json(
+            raise capo_cloudtrail_data.errors.invalid_channel_arn.InvalidChannelARN._from_json(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail_data.errors.unsupported_operation_exception.UnsupportedOperationException.from_json(
+            raise capo_cloudtrail_data.errors.unsupported_operation_exception.UnsupportedOperationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail_data.types.put_audit_events_response.PutAuditEventsResponse:
     out: capo_cloudtrail_data.types.put_audit_events_response.PutAuditEventsResponse = (
-        capo_cloudtrail_data.types.put_audit_events_response.deserialize_json(
+        capo_cloudtrail_data.types.put_audit_events_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail_data.types.put_audit_events_response.PutAuditEventsResponse:
     out: capo_cloudtrail_data.types.put_audit_events_response.PutAuditEventsResponse = (
-        capo_cloudtrail_data.types.put_audit_events_response.deserialize_json(
+        capo_cloudtrail_data.types.put_audit_events_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
         params.append(("externalId", input_["external_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_cloudtrail_data.types.put_audit_events_request.serialize_json(input_),
+        capo_cloudtrail_data.types.put_audit_events_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

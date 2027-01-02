@@ -14,13 +14,13 @@ class GetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetGroupResponse:
     out: GetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         import capo_cognito_identity_provider.types.group_type
 
         out["group"] = (
-            capo_cognito_identity_provider.types.group_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.group_type._deserialize_aws_json_1_1(
                 data["Group"]
             )
         )

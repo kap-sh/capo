@@ -33,7 +33,7 @@ class CommandSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommandSummary:
+def _deserialize_json(data: dict) -> CommandSummary:
     out: CommandSummary = {}  # type: ignore[typeddict-item]
     if data.get("commandArn") is not None:
         out["command_arn"] = data["commandArn"]
@@ -46,11 +46,13 @@ def deserialize_json(data: dict) -> CommandSummary:
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("pendingDeletion") is not None:

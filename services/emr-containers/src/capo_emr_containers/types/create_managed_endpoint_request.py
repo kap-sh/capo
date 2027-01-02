@@ -45,7 +45,7 @@ class CreateManagedEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateManagedEndpointRequest) -> dict:
+def _serialize_json(value: CreateManagedEndpointRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["type"] = value["type"]
@@ -57,7 +57,7 @@ def serialize_json(value: CreateManagedEndpointRequest) -> dict:
         import capo_emr_containers.types.configuration_overrides
 
         out["configurationOverrides"] = (
-            capo_emr_containers.types.configuration_overrides.serialize_json(
+            capo_emr_containers.types.configuration_overrides._serialize_json(
                 value["configuration_overrides"]
             )
         )
@@ -65,19 +65,19 @@ def serialize_json(value: CreateManagedEndpointRequest) -> dict:
     if "tags" in value:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._serialize_json(value["tags"])
     if "session_idle_timeout_in_minutes" in value:
         out["sessionIdleTimeoutInMinutes"] = value["session_idle_timeout_in_minutes"]
     return out
 
 
-def redact_sensitive(value: CreateManagedEndpointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateManagedEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_containers.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.redact_sensitive(
+            capo_emr_containers.types.configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )

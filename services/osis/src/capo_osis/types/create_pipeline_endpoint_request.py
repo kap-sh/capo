@@ -19,12 +19,12 @@ class CreatePipelineEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipelineEndpointRequest) -> dict:
+def _serialize_json(value: CreatePipelineEndpointRequest) -> dict:
     out: dict = {}
     out["PipelineArn"] = value["pipeline_arn"]
     import capo_osis.types.pipeline_endpoint_vpc_options
 
-    out["VpcOptions"] = capo_osis.types.pipeline_endpoint_vpc_options.serialize_json(
+    out["VpcOptions"] = capo_osis.types.pipeline_endpoint_vpc_options._serialize_json(
         value["vpc_options"]
     )
     return out

@@ -46,7 +46,7 @@ class DescribeTestSetDiscrepancyReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
+def _deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
     out: DescribeTestSetDiscrepancyReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetDiscrepancyReportId") is not None:
         out["test_set_discrepancy_report_id"] = data["testSetDiscrepancyReportId"]
@@ -55,14 +55,16 @@ def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("target") is not None:
         import capo_lex_models_v2.types.test_set_discrepancy_report_resource_target
 
         out["target"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.deserialize_json(
+            capo_lex_models_v2.types.test_set_discrepancy_report_resource_target._deserialize_json(
                 data["target"]
             )
         )
@@ -70,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
         import capo_lex_models_v2.types.test_set_discrepancy_report_status
 
         out["test_set_discrepancy_report_status"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_status.deserialize_json(
+            capo_lex_models_v2.types.test_set_discrepancy_report_status._deserialize_json(
                 data["testSetDiscrepancyReportStatus"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_data_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDataTime"]
             )
         )
@@ -86,7 +88,7 @@ def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
         import capo_lex_models_v2.types.test_set_discrepancy_errors
 
         out["test_set_discrepancy_top_errors"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_errors.deserialize_json(
+            capo_lex_models_v2.types.test_set_discrepancy_errors._deserialize_json(
                 data["testSetDiscrepancyTopErrors"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
         import capo_lex_models_v2.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_lex_models_v2.types.failure_reasons.deserialize_json(
+            capo_lex_models_v2.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )

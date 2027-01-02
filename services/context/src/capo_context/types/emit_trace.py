@@ -9,5 +9,5 @@ EmitTrace: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EmitTrace) -> str:
+def _serialize_cbor(value: EmitTrace) -> str:
     return value

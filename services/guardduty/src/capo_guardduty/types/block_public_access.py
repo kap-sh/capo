@@ -20,7 +20,7 @@ class BlockPublicAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BlockPublicAccess:
+def _deserialize_json(data: dict) -> BlockPublicAccess:
     out: BlockPublicAccess = {}  # type: ignore[typeddict-item]
     if data.get("ignorePublicAcls") is not None:
         out["ignore_public_acls"] = data["ignorePublicAcls"]

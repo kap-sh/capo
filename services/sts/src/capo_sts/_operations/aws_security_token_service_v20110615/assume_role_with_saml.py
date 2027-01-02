@@ -42,27 +42,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ExpiredTokenException":
-            raise capo_sts.errors.expired_token_exception.ExpiredTokenException.from_query(
+            raise capo_sts.errors.expired_token_exception.ExpiredTokenException._from_query(
                 error_el, message, response=response
             )
         case "IDPRejectedClaim":
-            raise capo_sts.errors.idp_rejected_claim_exception.IDPRejectedClaimException.from_query(
+            raise capo_sts.errors.idp_rejected_claim_exception.IDPRejectedClaimException._from_query(
                 error_el, message, response=response
             )
         case "InvalidIdentityToken":
-            raise capo_sts.errors.invalid_identity_token_exception.InvalidIdentityTokenException.from_query(
+            raise capo_sts.errors.invalid_identity_token_exception.InvalidIdentityTokenException._from_query(
                 error_el, message, response=response
             )
         case "MalformedPolicyDocument":
-            raise capo_sts.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_query(
+            raise capo_sts.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_query(
                 error_el, message, response=response
             )
         case "PackedPolicyTooLarge":
-            raise capo_sts.errors.packed_policy_too_large_exception.PackedPolicyTooLargeException.from_query(
+            raise capo_sts.errors.packed_policy_too_large_exception.PackedPolicyTooLargeException._from_query(
                 error_el, message, response=response
             )
         case "RegionDisabledException":
-            raise capo_sts.errors.region_disabled_exception.RegionDisabledException.from_query(
+            raise capo_sts.errors.region_disabled_exception.RegionDisabledException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("AssumeRoleWithSAMLResult")
     out: capo_sts.types.assume_role_with_saml_response.AssumeRoleWithSAMLResponse = (
-        capo_sts.types.assume_role_with_saml_response.deserialize_query(
+        capo_sts.types.assume_role_with_saml_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -88,7 +88,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("AssumeRoleWithSAMLResult")
     out: capo_sts.types.assume_role_with_saml_response.AssumeRoleWithSAMLResponse = (
-        capo_sts.types.assume_role_with_saml_response.deserialize_query(
+        capo_sts.types.assume_role_with_saml_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AssumeRoleWithSAML"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.assume_role_with_saml_request.serialize_query(input_, pairs, "")
+    capo_sts.types.assume_role_with_saml_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     normalized_url = zapros.URL(url)

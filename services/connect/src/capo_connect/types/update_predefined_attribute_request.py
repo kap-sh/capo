@@ -32,19 +32,19 @@ class UpdatePredefinedAttributeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePredefinedAttributeRequest) -> dict:
+def _serialize_json(value: UpdatePredefinedAttributeRequest) -> dict:
     out: dict = {}
     if "values" in value:
         import capo_connect.types.predefined_attribute_values
 
-        out["Values"] = capo_connect.types.predefined_attribute_values.serialize_json(
+        out["Values"] = capo_connect.types.predefined_attribute_values._serialize_json(
             value["values"]
         )
     if "purposes" in value:
         import capo_connect.types.predefined_attribute_purpose_name_list
 
         out["Purposes"] = (
-            capo_connect.types.predefined_attribute_purpose_name_list.serialize_json(
+            capo_connect.types.predefined_attribute_purpose_name_list._serialize_json(
                 value["purposes"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: UpdatePredefinedAttributeRequest) -> dict:
         import capo_connect.types.input_predefined_attribute_configuration
 
         out["AttributeConfiguration"] = (
-            capo_connect.types.input_predefined_attribute_configuration.serialize_json(
+            capo_connect.types.input_predefined_attribute_configuration._serialize_json(
                 value["attribute_configuration"]
             )
         )

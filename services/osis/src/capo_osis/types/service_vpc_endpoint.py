@@ -19,13 +19,13 @@ class ServiceVpcEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceVpcEndpoint:
+def _deserialize_json(data: dict) -> ServiceVpcEndpoint:
     out: ServiceVpcEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         import capo_osis.types.vpc_endpoint_service_name
 
         out["service_name"] = (
-            capo_osis.types.vpc_endpoint_service_name.deserialize_json(
+            capo_osis.types.vpc_endpoint_service_name._deserialize_json(
                 data["ServiceName"]
             )
         )

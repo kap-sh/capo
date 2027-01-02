@@ -17,7 +17,7 @@ class CanaryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CanaryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CanaryConfiguration) -> dict:
     out: dict = {}
     if "canary_percent" in value:
         out["canaryPercent"] = (
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CanaryConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CanaryConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CanaryConfiguration:
     out: CanaryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("canaryPercent") is not None:
         out["canary_percent"] = float(data["canaryPercent"])

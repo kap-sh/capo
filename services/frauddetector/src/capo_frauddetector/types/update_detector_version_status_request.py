@@ -22,14 +22,14 @@ class UpdateDetectorVersionStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDetectorVersionStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDetectorVersionStatusRequest) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     out["detectorVersionId"] = value["detector_version_id"]
     import capo_frauddetector.types.detector_version_status
 
     out["status"] = (
-        capo_frauddetector.types.detector_version_status.serialize_aws_json_1_1(
+        capo_frauddetector.types.detector_version_status._serialize_aws_json_1_1(
             value["status"]
         )
     )

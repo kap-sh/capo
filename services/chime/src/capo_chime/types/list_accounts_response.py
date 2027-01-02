@@ -17,12 +17,12 @@ class ListAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccountsResponse:
+def _deserialize_json(data: dict) -> ListAccountsResponse:
     out: ListAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_chime.types.account_list
 
-        out["accounts"] = capo_chime.types.account_list.deserialize_json(
+        out["accounts"] = capo_chime.types.account_list._deserialize_json(
             data["Accounts"]
         )
     if data.get("NextToken") is not None:

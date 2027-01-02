@@ -17,14 +17,14 @@ class SourceReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceReference) -> dict:
+def _serialize_json(value: SourceReference) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> SourceReference:
+def _deserialize_json(data: dict) -> SourceReference:
     out: SourceReference = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

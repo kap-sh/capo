@@ -65,7 +65,7 @@ class OntapFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
     out: OntapFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticBackupRetentionDays") is not None:
         out["automatic_backup_retention_days"] = data["AutomaticBackupRetentionDays"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
         import capo_fsx.types.ontap_deployment_type
 
         out["deployment_type"] = (
-            capo_fsx.types.ontap_deployment_type.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_deployment_type._deserialize_aws_json_1_1(
                 data["DeploymentType"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
         import capo_fsx.types.file_system_endpoints
 
         out["endpoints"] = (
-            capo_fsx.types.file_system_endpoints.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_endpoints._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
         import capo_fsx.types.disk_iops_configuration
 
         out["disk_iops_configuration"] = (
-            capo_fsx.types.disk_iops_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._deserialize_aws_json_1_1(
                 data["DiskIopsConfiguration"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
         import capo_fsx.types.route_table_ids
 
         out["route_table_ids"] = (
-            capo_fsx.types.route_table_ids.deserialize_aws_json_1_1(
+            capo_fsx.types.route_table_ids._deserialize_aws_json_1_1(
                 data["RouteTableIds"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
     return out
 
 
-def redact_sensitive(value: OntapFileSystemConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: OntapFileSystemConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fsx_admin_password" in value:
         out["fsx_admin_password"] = "*** Sensitive Data Redacted ***"

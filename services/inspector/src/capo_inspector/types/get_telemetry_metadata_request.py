@@ -14,7 +14,7 @@ class GetTelemetryMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTelemetryMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTelemetryMetadataRequest) -> dict:
     out: dict = {}
     out["assessmentRunArn"] = value["assessment_run_arn"]
     return out

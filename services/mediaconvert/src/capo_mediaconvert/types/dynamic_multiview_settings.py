@@ -26,7 +26,7 @@ class DynamicMultiviewSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicMultiviewSettings) -> dict:
+def _serialize_json(value: DynamicMultiviewSettings) -> dict:
     out: dict = {}
     if "border_width" in value:
         out["borderWidth"] = value["border_width"]
@@ -34,20 +34,20 @@ def serialize_json(value: DynamicMultiviewSettings) -> dict:
         import capo_mediaconvert.types.dynamic_multiview_settings_enabled
 
         out["enabled"] = (
-            capo_mediaconvert.types.dynamic_multiview_settings_enabled.serialize_json(
+            capo_mediaconvert.types.dynamic_multiview_settings_enabled._serialize_json(
                 value["enabled"]
             )
         )
     if "regions" in value:
         import capo_mediaconvert.types.__list_of_rectangle
 
-        out["regions"] = capo_mediaconvert.types.__list_of_rectangle.serialize_json(
+        out["regions"] = capo_mediaconvert.types.__list_of_rectangle._serialize_json(
             value["regions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DynamicMultiviewSettings:
+def _deserialize_json(data: dict) -> DynamicMultiviewSettings:
     out: DynamicMultiviewSettings = {}  # type: ignore[typeddict-item]
     if data.get("borderWidth") is not None:
         out["border_width"] = data["borderWidth"]
@@ -55,14 +55,14 @@ def deserialize_json(data: dict) -> DynamicMultiviewSettings:
         import capo_mediaconvert.types.dynamic_multiview_settings_enabled
 
         out["enabled"] = (
-            capo_mediaconvert.types.dynamic_multiview_settings_enabled.deserialize_json(
+            capo_mediaconvert.types.dynamic_multiview_settings_enabled._deserialize_json(
                 data["enabled"]
             )
         )
     if data.get("regions") is not None:
         import capo_mediaconvert.types.__list_of_rectangle
 
-        out["regions"] = capo_mediaconvert.types.__list_of_rectangle.deserialize_json(
+        out["regions"] = capo_mediaconvert.types.__list_of_rectangle._deserialize_json(
             data["regions"]
         )
     return out

@@ -17,7 +17,7 @@ class ListScopeSnapshotsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScopeSnapshotsOutput:
+def _deserialize_json(data: dict) -> ListScopeSnapshotsOutput:
     out: ListScopeSnapshotsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListScopeSnapshotsOutput:
         import capo_network_security_manager.types.scope_summary_list
 
         out["snapshots"] = (
-            capo_network_security_manager.types.scope_summary_list.deserialize_json(
+            capo_network_security_manager.types.scope_summary_list._deserialize_json(
                 data["snapshots"]
             )
         )

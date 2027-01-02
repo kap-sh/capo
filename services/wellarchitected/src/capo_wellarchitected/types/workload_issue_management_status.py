@@ -10,9 +10,9 @@ WorkloadIssueManagementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadIssueManagementStatus) -> str:
+def _serialize_json(value: WorkloadIssueManagementStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WorkloadIssueManagementStatus:
+def _deserialize_json(data: str) -> WorkloadIssueManagementStatus:
     return cast(WorkloadIssueManagementStatus, data)

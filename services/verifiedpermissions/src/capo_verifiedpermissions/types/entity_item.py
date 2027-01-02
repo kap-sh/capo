@@ -27,12 +27,12 @@ class EntityItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EntityItem) -> dict:
+def _serialize_aws_json_1_0(value: EntityItem) -> dict:
     out: dict = {}
     import capo_verifiedpermissions.types.entity_identifier
 
     out["identifier"] = (
-        capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
             value["identifier"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: EntityItem) -> dict:
         import capo_verifiedpermissions.types.entity_attributes
 
         out["attributes"] = (
-            capo_verifiedpermissions.types.entity_attributes.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_attributes._serialize_aws_json_1_0(
                 value["attributes"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: EntityItem) -> dict:
         import capo_verifiedpermissions.types.parent_list
 
         out["parents"] = (
-            capo_verifiedpermissions.types.parent_list.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.parent_list._serialize_aws_json_1_0(
                 value["parents"]
             )
         )
@@ -56,20 +56,20 @@ def serialize_aws_json_1_0(value: EntityItem) -> dict:
         import capo_verifiedpermissions.types.entity_cedar_tags
 
         out["tags"] = (
-            capo_verifiedpermissions.types.entity_cedar_tags.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_cedar_tags._serialize_aws_json_1_0(
                 value["tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EntityItem) -> dict[str, Any]:
+def _redact_sensitive(value: EntityItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identifier" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["identifier"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["identifier"]
             )
         )
@@ -77,20 +77,22 @@ def redact_sensitive(value: EntityItem) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_attributes
 
         out["attributes"] = (
-            capo_verifiedpermissions.types.entity_attributes.redact_sensitive(
+            capo_verifiedpermissions.types.entity_attributes._redact_sensitive(
                 value["attributes"]
             )
         )
     if "parents" in value:
         import capo_verifiedpermissions.types.parent_list
 
-        out["parents"] = capo_verifiedpermissions.types.parent_list.redact_sensitive(
+        out["parents"] = capo_verifiedpermissions.types.parent_list._redact_sensitive(
             value["parents"]
         )
     if "tags" in value:
         import capo_verifiedpermissions.types.entity_cedar_tags
 
-        out["tags"] = capo_verifiedpermissions.types.entity_cedar_tags.redact_sensitive(
-            value["tags"]
+        out["tags"] = (
+            capo_verifiedpermissions.types.entity_cedar_tags._redact_sensitive(
+                value["tags"]
+            )
         )
     return out

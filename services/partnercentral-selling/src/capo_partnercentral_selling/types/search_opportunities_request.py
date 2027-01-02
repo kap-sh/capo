@@ -34,7 +34,7 @@ class SearchOpportunitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchOpportunitiesRequest) -> dict:
+def _serialize_aws_json_1_0(value: SearchOpportunitiesRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: SearchOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.opportunity_search_filter
 
         out["Filter"] = (
-            capo_partnercentral_selling.types.opportunity_search_filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_aws_json_1_0(value: SearchOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.opportunity_search_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.opportunity_search_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchOpportunitiesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchOpportunitiesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "keyword" in value:
         out["keyword"] = "*** Sensitive Data Redacted ***"
@@ -70,7 +70,7 @@ def redact_sensitive(value: SearchOpportunitiesRequest) -> dict[str, Any]:
         import capo_partnercentral_selling.types.opportunity_search_filter
 
         out["filter"] = (
-            capo_partnercentral_selling.types.opportunity_search_filter.redact_sensitive(
+            capo_partnercentral_selling.types.opportunity_search_filter._redact_sensitive(
                 value["filter"]
             )
         )

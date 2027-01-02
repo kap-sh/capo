@@ -9,9 +9,9 @@ EncryptionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionAlgorithm) -> str:
+def _serialize_json(value: EncryptionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncryptionAlgorithm:
+def _deserialize_json(data: str) -> EncryptionAlgorithm:
     return cast(EncryptionAlgorithm, data)

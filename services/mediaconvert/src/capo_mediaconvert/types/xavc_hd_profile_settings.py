@@ -56,13 +56,13 @@ class XavcHdProfileSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcHdProfileSettings) -> dict:
+def _serialize_json(value: XavcHdProfileSettings) -> dict:
     out: dict = {}
     if "bitrate_class" in value:
         import capo_mediaconvert.types.xavc_hd_profile_bitrate_class
 
         out["bitrateClass"] = (
-            capo_mediaconvert.types.xavc_hd_profile_bitrate_class.serialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_bitrate_class._serialize_json(
                 value["bitrate_class"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: XavcHdProfileSettings) -> dict:
         import capo_mediaconvert.types.xavc_flicker_adaptive_quantization
 
         out["flickerAdaptiveQuantization"] = (
-            capo_mediaconvert.types.xavc_flicker_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.xavc_flicker_adaptive_quantization._serialize_json(
                 value["flicker_adaptive_quantization"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: XavcHdProfileSettings) -> dict:
         import capo_mediaconvert.types.xavc_gop_b_reference
 
         out["gopBReference"] = (
-            capo_mediaconvert.types.xavc_gop_b_reference.serialize_json(
+            capo_mediaconvert.types.xavc_gop_b_reference._serialize_json(
                 value["gop_b_reference"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: XavcHdProfileSettings) -> dict:
         import capo_mediaconvert.types.xavc_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.xavc_interlace_mode.serialize_json(
+            capo_mediaconvert.types.xavc_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: XavcHdProfileSettings) -> dict:
         import capo_mediaconvert.types.xavc_hd_profile_quality_tuning_level
 
         out["qualityTuningLevel"] = (
-            capo_mediaconvert.types.xavc_hd_profile_quality_tuning_level.serialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_quality_tuning_level._serialize_json(
                 value["quality_tuning_level"]
             )
         )
@@ -108,20 +108,20 @@ def serialize_json(value: XavcHdProfileSettings) -> dict:
         import capo_mediaconvert.types.xavc_hd_profile_telecine
 
         out["telecine"] = (
-            capo_mediaconvert.types.xavc_hd_profile_telecine.serialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_telecine._serialize_json(
                 value["telecine"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> XavcHdProfileSettings:
+def _deserialize_json(data: dict) -> XavcHdProfileSettings:
     out: XavcHdProfileSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitrateClass") is not None:
         import capo_mediaconvert.types.xavc_hd_profile_bitrate_class
 
         out["bitrate_class"] = (
-            capo_mediaconvert.types.xavc_hd_profile_bitrate_class.deserialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_bitrate_class._deserialize_json(
                 data["bitrateClass"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> XavcHdProfileSettings:
         import capo_mediaconvert.types.xavc_flicker_adaptive_quantization
 
         out["flicker_adaptive_quantization"] = (
-            capo_mediaconvert.types.xavc_flicker_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.xavc_flicker_adaptive_quantization._deserialize_json(
                 data["flickerAdaptiveQuantization"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> XavcHdProfileSettings:
         import capo_mediaconvert.types.xavc_gop_b_reference
 
         out["gop_b_reference"] = (
-            capo_mediaconvert.types.xavc_gop_b_reference.deserialize_json(
+            capo_mediaconvert.types.xavc_gop_b_reference._deserialize_json(
                 data["gopBReference"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> XavcHdProfileSettings:
         import capo_mediaconvert.types.xavc_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.xavc_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.xavc_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> XavcHdProfileSettings:
         import capo_mediaconvert.types.xavc_hd_profile_quality_tuning_level
 
         out["quality_tuning_level"] = (
-            capo_mediaconvert.types.xavc_hd_profile_quality_tuning_level.deserialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_quality_tuning_level._deserialize_json(
                 data["qualityTuningLevel"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> XavcHdProfileSettings:
         import capo_mediaconvert.types.xavc_hd_profile_telecine
 
         out["telecine"] = (
-            capo_mediaconvert.types.xavc_hd_profile_telecine.deserialize_json(
+            capo_mediaconvert.types.xavc_hd_profile_telecine._deserialize_json(
                 data["telecine"]
             )
         )

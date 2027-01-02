@@ -11,7 +11,7 @@ FleetAdvisorLsaAnalysisResponseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FleetAdvisorLsaAnalysisResponseList:
+def _deserialize_aws_json_1_1(data: list) -> FleetAdvisorLsaAnalysisResponseList:
     import capo_database_migration_service.types.fleet_advisor_lsa_analysis_response
 
     out: FleetAdvisorLsaAnalysisResponseList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FleetAdvisorLsaAnalysisResponseList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.fleet_advisor_lsa_analysis_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.fleet_advisor_lsa_analysis_response._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -18,13 +18,13 @@ class QueryArgProfile(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: QueryArgProfile, parent: Element, tag: str) -> None:
+def _serialize_xml(value: QueryArgProfile, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "QueryArg").text = str(value["query_arg"])
     SubElement(el, "ProfileId").text = str(value["profile_id"])
 
 
-def deserialize_xml(el: Element) -> QueryArgProfile:
+def _deserialize_xml(el: Element) -> QueryArgProfile:
     out: QueryArgProfile = {}  # type: ignore[typeddict-item]
     child_query_arg = el.find("QueryArg")
     if child_query_arg is not None:

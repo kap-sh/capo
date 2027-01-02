@@ -253,7 +253,7 @@ class CustomerProfileAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerProfileAttributes) -> dict:
+def _serialize_json(value: CustomerProfileAttributes) -> dict:
     out: dict = {}
     if "profile_id" in value:
         out["profileId"] = value["profile_id"]
@@ -372,14 +372,14 @@ def serialize_json(value: CustomerProfileAttributes) -> dict:
     if "custom" in value:
         import capo_qconnect.types.custom_attributes
 
-        out["custom"] = capo_qconnect.types.custom_attributes.serialize_json(
+        out["custom"] = capo_qconnect.types.custom_attributes._serialize_json(
             value["custom"]
         )
     if "recommendations" in value:
         import capo_qconnect.types.profile_recommendations
 
         out["recommendations"] = (
-            capo_qconnect.types.profile_recommendations.serialize_json(
+            capo_qconnect.types.profile_recommendations._serialize_json(
                 value["recommendations"]
             )
         )
@@ -387,14 +387,14 @@ def serialize_json(value: CustomerProfileAttributes) -> dict:
         import capo_qconnect.types.calculated_attributes
 
         out["calculatedAttributes"] = (
-            capo_qconnect.types.calculated_attributes.serialize_json(
+            capo_qconnect.types.calculated_attributes._serialize_json(
                 value["calculated_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomerProfileAttributes:
+def _deserialize_json(data: dict) -> CustomerProfileAttributes:
     out: CustomerProfileAttributes = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -513,14 +513,14 @@ def deserialize_json(data: dict) -> CustomerProfileAttributes:
     if data.get("custom") is not None:
         import capo_qconnect.types.custom_attributes
 
-        out["custom"] = capo_qconnect.types.custom_attributes.deserialize_json(
+        out["custom"] = capo_qconnect.types.custom_attributes._deserialize_json(
             data["custom"]
         )
     if data.get("recommendations") is not None:
         import capo_qconnect.types.profile_recommendations
 
         out["recommendations"] = (
-            capo_qconnect.types.profile_recommendations.deserialize_json(
+            capo_qconnect.types.profile_recommendations._deserialize_json(
                 data["recommendations"]
             )
         )
@@ -528,14 +528,14 @@ def deserialize_json(data: dict) -> CustomerProfileAttributes:
         import capo_qconnect.types.calculated_attributes
 
         out["calculated_attributes"] = (
-            capo_qconnect.types.calculated_attributes.deserialize_json(
+            capo_qconnect.types.calculated_attributes._deserialize_json(
                 data["calculatedAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomerProfileAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerProfileAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile_id" in value:
         out["profile_id"] = "*** Sensitive Data Redacted ***"
@@ -657,7 +657,7 @@ def redact_sensitive(value: CustomerProfileAttributes) -> dict[str, Any]:
         import capo_qconnect.types.profile_recommendations
 
         out["recommendations"] = (
-            capo_qconnect.types.profile_recommendations.redact_sensitive(
+            capo_qconnect.types.profile_recommendations._redact_sensitive(
                 value["recommendations"]
             )
         )

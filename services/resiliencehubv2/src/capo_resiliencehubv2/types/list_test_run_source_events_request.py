@@ -24,6 +24,6 @@ class ListTestRunSourceEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTestRunSourceEventsRequest) -> dict:
+def _serialize_json(value: ListTestRunSourceEventsRequest) -> dict:
     out: dict = {}
     return out

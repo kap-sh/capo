@@ -8,12 +8,12 @@ class AssociateIpGroupsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateIpGroupsResult:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateIpGroupsResult:
     out: AssociateIpGroupsResult = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateIpGroupsResult:
+def _deserialize_cbor(data: dict) -> AssociateIpGroupsResult:
     out: AssociateIpGroupsResult = {}  # type: ignore[typeddict-item]
     return out

@@ -14,12 +14,12 @@ class NetworkArtifactMeta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkArtifactMeta:
+def _deserialize_json(data: dict) -> NetworkArtifactMeta:
     out: NetworkArtifactMeta = {}  # type: ignore[typeddict-item]
     if data.get("overrides") is not None:
         import capo_tnb.types.override_list
 
-        out["overrides"] = capo_tnb.types.override_list.deserialize_json(
+        out["overrides"] = capo_tnb.types.override_list._deserialize_json(
             data["overrides"]
         )
     return out

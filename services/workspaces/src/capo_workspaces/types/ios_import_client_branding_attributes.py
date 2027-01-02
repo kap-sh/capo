@@ -31,24 +31,24 @@ class IosImportClientBrandingAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IosImportClientBrandingAttributes) -> dict:
+def _serialize_aws_json_1_1(value: IosImportClientBrandingAttributes) -> dict:
     out: dict = {}
     if "logo" in value:
         import capo_workspaces.types.ios_logo
 
-        out["Logo"] = capo_workspaces.types.ios_logo.serialize_aws_json_1_1(
+        out["Logo"] = capo_workspaces.types.ios_logo._serialize_aws_json_1_1(
             value["logo"]
         )
     if "logo2x" in value:
         import capo_workspaces.types.ios2_x_logo
 
-        out["Logo2x"] = capo_workspaces.types.ios2_x_logo.serialize_aws_json_1_1(
+        out["Logo2x"] = capo_workspaces.types.ios2_x_logo._serialize_aws_json_1_1(
             value["logo2x"]
         )
     if "logo3x" in value:
         import capo_workspaces.types.ios3_x_logo
 
-        out["Logo3x"] = capo_workspaces.types.ios3_x_logo.serialize_aws_json_1_1(
+        out["Logo3x"] = capo_workspaces.types.ios3_x_logo._serialize_aws_json_1_1(
             value["logo3x"]
         )
     if "support_email" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: IosImportClientBrandingAttributes) -> dict:
         import capo_workspaces.types.login_message
 
         out["LoginMessage"] = (
-            capo_workspaces.types.login_message.serialize_aws_json_1_1(
+            capo_workspaces.types.login_message._serialize_aws_json_1_1(
                 value["login_message"]
             )
         )
@@ -69,22 +69,22 @@ def serialize_aws_json_1_1(value: IosImportClientBrandingAttributes) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IosImportClientBrandingAttributes) -> dict:
+def _serialize_cbor(value: IosImportClientBrandingAttributes) -> dict:
     out: dict = {}
     if "logo" in value:
         import capo_workspaces.types.ios_logo
 
-        out["Logo"] = capo_workspaces.types.ios_logo.serialize_cbor(value["logo"])
+        out["Logo"] = capo_workspaces.types.ios_logo._serialize_cbor(value["logo"])
     if "logo2x" in value:
         import capo_workspaces.types.ios2_x_logo
 
-        out["Logo2x"] = capo_workspaces.types.ios2_x_logo.serialize_cbor(
+        out["Logo2x"] = capo_workspaces.types.ios2_x_logo._serialize_cbor(
             value["logo2x"]
         )
     if "logo3x" in value:
         import capo_workspaces.types.ios3_x_logo
 
-        out["Logo3x"] = capo_workspaces.types.ios3_x_logo.serialize_cbor(
+        out["Logo3x"] = capo_workspaces.types.ios3_x_logo._serialize_cbor(
             value["logo3x"]
         )
     if "support_email" in value:
@@ -96,7 +96,7 @@ def serialize_cbor(value: IosImportClientBrandingAttributes) -> dict:
     if "login_message" in value:
         import capo_workspaces.types.login_message
 
-        out["LoginMessage"] = capo_workspaces.types.login_message.serialize_cbor(
+        out["LoginMessage"] = capo_workspaces.types.login_message._serialize_cbor(
             value["login_message"]
         )
     return out

@@ -37,27 +37,27 @@ class ExperimentTemplateTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateTarget:
+def _deserialize_json(data: dict) -> ExperimentTemplateTarget:
     out: ExperimentTemplateTarget = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
     if data.get("resourceArns") is not None:
         import capo_fis.types.resource_arn_list
 
-        out["resource_arns"] = capo_fis.types.resource_arn_list.deserialize_json(
+        out["resource_arns"] = capo_fis.types.resource_arn_list._deserialize_json(
             data["resourceArns"]
         )
     if data.get("resourceTags") is not None:
         import capo_fis.types.tag_map
 
-        out["resource_tags"] = capo_fis.types.tag_map.deserialize_json(
+        out["resource_tags"] = capo_fis.types.tag_map._deserialize_json(
             data["resourceTags"]
         )
     if data.get("filters") is not None:
         import capo_fis.types.experiment_template_target_filter_list
 
         out["filters"] = (
-            capo_fis.types.experiment_template_target_filter_list.deserialize_json(
+            capo_fis.types.experiment_template_target_filter_list._deserialize_json(
                 data["filters"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ExperimentTemplateTarget:
         import capo_fis.types.experiment_template_target_parameter_map
 
         out["parameters"] = (
-            capo_fis.types.experiment_template_target_parameter_map.deserialize_json(
+            capo_fis.types.experiment_template_target_parameter_map._deserialize_json(
                 data["parameters"]
             )
         )

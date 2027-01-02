@@ -19,21 +19,21 @@ class ConditionalFormattingIconSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalFormattingIconSet) -> dict:
+def _serialize_json(value: ConditionalFormattingIconSet) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     if "icon_set_type" in value:
         import capo_quicksight.types.conditional_formatting_icon_set_type
 
         out["IconSetType"] = (
-            capo_quicksight.types.conditional_formatting_icon_set_type.serialize_json(
+            capo_quicksight.types.conditional_formatting_icon_set_type._serialize_json(
                 value["icon_set_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConditionalFormattingIconSet:
+def _deserialize_json(data: dict) -> ConditionalFormattingIconSet:
     out: ConditionalFormattingIconSet = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> ConditionalFormattingIconSet:
         import capo_quicksight.types.conditional_formatting_icon_set_type
 
         out["icon_set_type"] = (
-            capo_quicksight.types.conditional_formatting_icon_set_type.deserialize_json(
+            capo_quicksight.types.conditional_formatting_icon_set_type._deserialize_json(
                 data["IconSetType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConditionalFormattingIconSet) -> dict[str, Any]:
+def _redact_sensitive(value: ConditionalFormattingIconSet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

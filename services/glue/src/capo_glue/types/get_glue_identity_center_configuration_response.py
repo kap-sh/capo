@@ -29,7 +29,7 @@ class GetGlueIdentityCenterConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetGlueIdentityCenterConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetGlueIdentityCenterConfigurationResponse:
     out: GetGlueIdentityCenterConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetGlueIdentityCenterConfigurationRe
         import capo_glue.types.orchestration_string_list
 
         out["scopes"] = (
-            capo_glue.types.orchestration_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.orchestration_string_list._deserialize_aws_json_1_1(
                 data["Scopes"]
             )
         )

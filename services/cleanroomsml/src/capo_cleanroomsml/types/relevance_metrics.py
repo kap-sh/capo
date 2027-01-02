@@ -11,12 +11,12 @@ RelevanceMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RelevanceMetrics:
+def _deserialize_json(data: list) -> RelevanceMetrics:
     import capo_cleanroomsml.types.relevance_metric
 
     out: RelevanceMetrics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanroomsml.types.relevance_metric.deserialize_json(item))
+        out.append(capo_cleanroomsml.types.relevance_metric._deserialize_json(item))
     return out

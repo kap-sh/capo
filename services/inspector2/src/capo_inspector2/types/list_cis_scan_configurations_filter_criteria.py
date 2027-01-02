@@ -26,13 +26,13 @@ class ListCisScanConfigurationsFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCisScanConfigurationsFilterCriteria) -> dict:
+def _serialize_json(value: ListCisScanConfigurationsFilterCriteria) -> dict:
     out: dict = {}
     if "scan_name_filters" in value:
         import capo_inspector2.types.cis_scan_name_filter_list
 
         out["scanNameFilters"] = (
-            capo_inspector2.types.cis_scan_name_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_name_filter_list._serialize_json(
                 value["scan_name_filters"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ListCisScanConfigurationsFilterCriteria) -> dict:
         import capo_inspector2.types.resource_tag_filter_list
 
         out["targetResourceTagFilters"] = (
-            capo_inspector2.types.resource_tag_filter_list.serialize_json(
+            capo_inspector2.types.resource_tag_filter_list._serialize_json(
                 value["target_resource_tag_filters"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ListCisScanConfigurationsFilterCriteria) -> dict:
         import capo_inspector2.types.cis_scan_configuration_arn_filter_list
 
         out["scanConfigurationArnFilters"] = (
-            capo_inspector2.types.cis_scan_configuration_arn_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_configuration_arn_filter_list._serialize_json(
                 value["scan_configuration_arn_filters"]
             )
         )

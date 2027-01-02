@@ -46,17 +46,17 @@ class CreateBulkImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBulkImportJobRequest) -> dict:
+def _serialize_json(value: CreateBulkImportJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["jobRoleArn"] = value["job_role_arn"]
     import capo_iotsitewise.types.files
 
-    out["files"] = capo_iotsitewise.types.files.serialize_json(value["files"])
+    out["files"] = capo_iotsitewise.types.files._serialize_json(value["files"])
     import capo_iotsitewise.types.error_report_location
 
     out["errorReportLocation"] = (
-        capo_iotsitewise.types.error_report_location.serialize_json(
+        capo_iotsitewise.types.error_report_location._serialize_json(
             value["error_report_location"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_json(value: CreateBulkImportJobRequest) -> dict:
         import capo_iotsitewise.types.job_configuration
 
         out["jobConfiguration"] = (
-            capo_iotsitewise.types.job_configuration.serialize_json(
+            capo_iotsitewise.types.job_configuration._serialize_json(
                 value["job_configuration"]
             )
         )

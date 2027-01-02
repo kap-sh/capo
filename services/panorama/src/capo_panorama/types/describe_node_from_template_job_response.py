@@ -53,7 +53,7 @@ class DescribeNodeFromTemplateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
+def _deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
     out: DescribeNodeFromTemplateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.created_time
 
-        out["created_time"] = capo_panorama.types.created_time.deserialize_json(
+        out["created_time"] = capo_panorama.types.created_time._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
         import capo_panorama.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_panorama.types.last_updated_time.deserialize_json(
+            capo_panorama.types.last_updated_time._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
         import capo_panorama.types.template_parameters_map
 
         out["template_parameters"] = (
-            capo_panorama.types.template_parameters_map.deserialize_json(
+            capo_panorama.types.template_parameters_map._deserialize_json(
                 data["TemplateParameters"]
             )
         )
@@ -124,19 +124,19 @@ def deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
     if data.get("JobTags") is not None:
         import capo_panorama.types.job_tags_list
 
-        out["job_tags"] = capo_panorama.types.job_tags_list.deserialize_json(
+        out["job_tags"] = capo_panorama.types.job_tags_list._deserialize_json(
             data["JobTags"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeNodeFromTemplateJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeNodeFromTemplateJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_parameters" in value:
         import capo_panorama.types.template_parameters_map
 
         out["template_parameters"] = (
-            capo_panorama.types.template_parameters_map.redact_sensitive(
+            capo_panorama.types.template_parameters_map._redact_sensitive(
                 value["template_parameters"]
             )
         )

@@ -22,6 +22,6 @@ class ListFunctionsByCodeSigningConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFunctionsByCodeSigningConfigRequest) -> dict:
+def _serialize_json(value: ListFunctionsByCodeSigningConfigRequest) -> dict:
     out: dict = {}
     return out

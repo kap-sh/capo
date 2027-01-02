@@ -17,18 +17,18 @@ class FeatureDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FeatureDetail:
+def _deserialize_json(data: dict) -> FeatureDetail:
     out: FeatureDetail = {}  # type: ignore[typeddict-item]
     if data.get("FeatureStatus") is not None:
         import capo_securityhub.types.feature_status
 
-        out["feature_status"] = capo_securityhub.types.feature_status.deserialize_json(
+        out["feature_status"] = capo_securityhub.types.feature_status._deserialize_json(
             data["FeatureStatus"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

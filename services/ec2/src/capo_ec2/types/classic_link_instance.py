@@ -24,13 +24,13 @@ class ClassicLinkInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClassicLinkInstance:
+def _deserialize_ec2_query(el: Element) -> ClassicLinkInstance:
     out: ClassicLinkInstance = {}  # type: ignore[typeddict-item]
     child_groups = el.find("groupSet")
     if child_groups is not None:
         import capo_ec2.types.group_identifier_list
 
-        out["groups"] = capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_list._deserialize_ec2_query(
             child_groups
         )
     child_instance_id = el.find("instanceId")
@@ -40,7 +40,7 @@ def deserialize_ec2_query(el: Element) -> ClassicLinkInstance:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")

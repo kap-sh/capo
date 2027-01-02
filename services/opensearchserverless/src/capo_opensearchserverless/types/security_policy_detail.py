@@ -35,7 +35,7 @@ class SecurityPolicyDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SecurityPolicyDetail:
+def _deserialize_aws_json_1_0(data: dict) -> SecurityPolicyDetail:
     out: SecurityPolicyDetail = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

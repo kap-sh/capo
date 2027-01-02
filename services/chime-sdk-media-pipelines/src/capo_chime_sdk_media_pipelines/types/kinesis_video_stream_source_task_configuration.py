@@ -22,7 +22,7 @@ class KinesisVideoStreamSourceTaskConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamSourceTaskConfiguration) -> dict:
+def _serialize_json(value: KinesisVideoStreamSourceTaskConfiguration) -> dict:
     out: dict = {}
     out["StreamArn"] = value["stream_arn"]
     out["ChannelId"] = value.get("channel_id", 0)

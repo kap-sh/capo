@@ -14,14 +14,14 @@ class DeleteUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteUserRequest) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteUserRequest) -> dict:
+def _serialize_cbor(value: DeleteUserRequest) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     return out

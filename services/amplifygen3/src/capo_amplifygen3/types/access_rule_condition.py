@@ -20,20 +20,20 @@ class AccessRuleCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessRuleCondition) -> dict:
+def _serialize_json(value: AccessRuleCondition) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "operator" in value:
         import capo_amplifygen3.types.access_rule_operator
 
-        out["Operator"] = capo_amplifygen3.types.access_rule_operator.serialize_json(
+        out["Operator"] = capo_amplifygen3.types.access_rule_operator._serialize_json(
             value["operator"]
         )
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> AccessRuleCondition:
+def _deserialize_json(data: dict) -> AccessRuleCondition:
     out: AccessRuleCondition = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AccessRuleCondition:
     if data.get("Operator") is not None:
         import capo_amplifygen3.types.access_rule_operator
 
-        out["operator"] = capo_amplifygen3.types.access_rule_operator.deserialize_json(
+        out["operator"] = capo_amplifygen3.types.access_rule_operator._deserialize_json(
             data["Operator"]
         )
     if data.get("Value") is not None:

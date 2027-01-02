@@ -23,6 +23,6 @@ class ListQueueMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueueMembersRequest) -> dict:
+def _serialize_json(value: ListQueueMembersRequest) -> dict:
     out: dict = {}
     return out

@@ -16,7 +16,7 @@ class SecurityContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityContext:
+def _deserialize_json(data: dict) -> SecurityContext:
     out: SecurityContext = {}  # type: ignore[typeddict-item]
     if data.get("privileged") is not None:
         out["privileged"] = data["privileged"]

@@ -38,7 +38,7 @@ class DescribeMapResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMapResponse:
+def _deserialize_json(data: dict) -> DescribeMapResponse:
     out: DescribeMapResponse = {}  # type: ignore[typeddict-item]
     if data.get("MapName") is not None:
         out["map_name"] = data["MapName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> DescribeMapResponse:
     if data.get("Configuration") is not None:
         import capo_location.types.map_configuration
 
-        out["configuration"] = capo_location.types.map_configuration.deserialize_json(
+        out["configuration"] = capo_location.types.map_configuration._deserialize_json(
             data["Configuration"]
         )
     else:
@@ -69,11 +69,11 @@ def deserialize_json(data: dict) -> DescribeMapResponse:
     if data.get("Tags") is not None:
         import capo_location.types.tag_map
 
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_location.types.tag_map._deserialize_json(data["Tags"])
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DescribeMapResponse:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -97,12 +97,12 @@ def deserialize_json(data: dict) -> DescribeMapResponse:
     return out
 
 
-def redact_sensitive(value: DescribeMapResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeMapResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_location.types.map_configuration
 
-        out["configuration"] = capo_location.types.map_configuration.redact_sensitive(
+        out["configuration"] = capo_location.types.map_configuration._redact_sensitive(
             value["configuration"]
         )
     if "create_time" in value:

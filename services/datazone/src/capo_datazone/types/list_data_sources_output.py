@@ -17,12 +17,12 @@ class ListDataSourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSourcesOutput:
+def _deserialize_json(data: dict) -> ListDataSourcesOutput:
     out: ListDataSourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.data_source_summaries
 
-        out["items"] = capo_datazone.types.data_source_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.data_source_summaries._deserialize_json(
             data["items"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListDataSourcesOutput:
     return out
 
 
-def redact_sensitive(value: ListDataSourcesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataSourcesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.data_source_summaries
 
-        out["items"] = capo_datazone.types.data_source_summaries.redact_sensitive(
+        out["items"] = capo_datazone.types.data_source_summaries._redact_sensitive(
             value["items"]
         )
     return out

@@ -7,10 +7,10 @@ StartTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: float) -> StartTime:
+def _deserialize_aws_json_1_0(data: float) -> StartTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: StartTime) -> StartTime:
+def _deserialize_cbor(data: StartTime) -> StartTime:
     return data

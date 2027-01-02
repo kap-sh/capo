@@ -16,6 +16,6 @@ class RejectDomainNameAccessAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectDomainNameAccessAssociationRequest) -> dict:
+def _serialize_json(value: RejectDomainNameAccessAssociationRequest) -> dict:
     out: dict = {}
     return out

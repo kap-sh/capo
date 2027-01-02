@@ -16,6 +16,6 @@ class GetCoreDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCoreDeviceRequest) -> dict:
+def _serialize_json(value: GetCoreDeviceRequest) -> dict:
     out: dict = {}
     return out

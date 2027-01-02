@@ -9,12 +9,12 @@ AttributesList: TypeAlias = list["capo_billingconductor.types.attribute.Attribut
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttributesList:
+def _deserialize_json(data: list) -> AttributesList:
     import capo_billingconductor.types.attribute
 
     out: AttributesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_billingconductor.types.attribute.deserialize_json(item))
+        out.append(capo_billingconductor.types.attribute._deserialize_json(item))
     return out

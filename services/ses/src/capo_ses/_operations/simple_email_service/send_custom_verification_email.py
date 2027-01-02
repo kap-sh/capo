@@ -38,23 +38,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConfigurationSetDoesNotExist":
-            raise capo_ses.errors.configuration_set_does_not_exist_exception.ConfigurationSetDoesNotExistException.from_query(
+            raise capo_ses.errors.configuration_set_does_not_exist_exception.ConfigurationSetDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "CustomVerificationEmailTemplateDoesNotExist":
-            raise capo_ses.errors.custom_verification_email_template_does_not_exist_exception.CustomVerificationEmailTemplateDoesNotExistException.from_query(
+            raise capo_ses.errors.custom_verification_email_template_does_not_exist_exception.CustomVerificationEmailTemplateDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "FromEmailAddressNotVerified":
-            raise capo_ses.errors.from_email_address_not_verified_exception.FromEmailAddressNotVerifiedException.from_query(
+            raise capo_ses.errors.from_email_address_not_verified_exception.FromEmailAddressNotVerifiedException._from_query(
                 error_el, message, response=response
             )
         case "MessageRejected":
-            raise capo_ses.errors.message_rejected.MessageRejected.from_query(
+            raise capo_ses.errors.message_rejected.MessageRejected._from_query(
                 error_el, message, response=response
             )
         case "ProductionAccessNotGranted":
-            raise capo_ses.errors.production_access_not_granted_exception.ProductionAccessNotGrantedException.from_query(
+            raise capo_ses.errors.production_access_not_granted_exception.ProductionAccessNotGrantedException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_ses.types.send_custom_verification_email_response.SendCustomVerificationEmailResponse:
     root = fromstring(response.read())
     result = root.find("SendCustomVerificationEmailResult")
-    out: capo_ses.types.send_custom_verification_email_response.SendCustomVerificationEmailResponse = capo_ses.types.send_custom_verification_email_response.deserialize_query(
+    out: capo_ses.types.send_custom_verification_email_response.SendCustomVerificationEmailResponse = capo_ses.types.send_custom_verification_email_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_ses.types.send_custom_verification_email_response.SendCustomVerificationEmailResponse:
     root = fromstring(await response.aread())
     result = root.find("SendCustomVerificationEmailResult")
-    out: capo_ses.types.send_custom_verification_email_response.SendCustomVerificationEmailResponse = capo_ses.types.send_custom_verification_email_response.deserialize_query(
+    out: capo_ses.types.send_custom_verification_email_response.SendCustomVerificationEmailResponse = capo_ses.types.send_custom_verification_email_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -129,7 +129,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SendCustomVerificationEmail"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.send_custom_verification_email_request.serialize_query(
+    capo_ses.types.send_custom_verification_email_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

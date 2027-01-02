@@ -72,14 +72,14 @@ class UpdateNFSFileShareInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNFSFileShareInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateNFSFileShareInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     if "encryption_type" in value:
         import capo_storage_gateway.types.encryption_type
 
         out["EncryptionType"] = (
-            capo_storage_gateway.types.encryption_type.serialize_aws_json_1_1(
+            capo_storage_gateway.types.encryption_type._serialize_aws_json_1_1(
                 value["encryption_type"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: UpdateNFSFileShareInput) -> dict:
         import capo_storage_gateway.types.nfs_file_share_defaults
 
         out["NFSFileShareDefaults"] = (
-            capo_storage_gateway.types.nfs_file_share_defaults.serialize_aws_json_1_1(
+            capo_storage_gateway.types.nfs_file_share_defaults._serialize_aws_json_1_1(
                 value["nfs_file_share_defaults"]
             )
         )
@@ -100,14 +100,16 @@ def serialize_aws_json_1_1(value: UpdateNFSFileShareInput) -> dict:
     if "object_acl" in value:
         import capo_storage_gateway.types.object_acl
 
-        out["ObjectACL"] = capo_storage_gateway.types.object_acl.serialize_aws_json_1_1(
-            value["object_acl"]
+        out["ObjectACL"] = (
+            capo_storage_gateway.types.object_acl._serialize_aws_json_1_1(
+                value["object_acl"]
+            )
         )
     if "client_list" in value:
         import capo_storage_gateway.types.file_share_client_list
 
         out["ClientList"] = (
-            capo_storage_gateway.types.file_share_client_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.file_share_client_list._serialize_aws_json_1_1(
                 value["client_list"]
             )
         )
@@ -125,7 +127,7 @@ def serialize_aws_json_1_1(value: UpdateNFSFileShareInput) -> dict:
         import capo_storage_gateway.types.cache_attributes
 
         out["CacheAttributes"] = (
-            capo_storage_gateway.types.cache_attributes.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._serialize_aws_json_1_1(
                 value["cache_attributes"]
             )
         )

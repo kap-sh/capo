@@ -46,7 +46,7 @@ class SchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SchemaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaResponse:
     out: SchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeLineCount") is not None:
         out["code_line_count"] = data["CodeLineCount"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaResponse:
         import capo_database_migration_service.types.server_short_info_response
 
         out["server"] = (
-            capo_database_migration_service.types.server_short_info_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.server_short_info_response._deserialize_aws_json_1_1(
                 data["Server"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaResponse:
         import capo_database_migration_service.types.database_short_info_response
 
         out["database_instance"] = (
-            capo_database_migration_service.types.database_short_info_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.database_short_info_response._deserialize_aws_json_1_1(
                 data["DatabaseInstance"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaResponse:
         import capo_database_migration_service.types.schema_short_info_response
 
         out["original_schema"] = (
-            capo_database_migration_service.types.schema_short_info_response.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.schema_short_info_response._deserialize_aws_json_1_1(
                 data["OriginalSchema"]
             )
         )

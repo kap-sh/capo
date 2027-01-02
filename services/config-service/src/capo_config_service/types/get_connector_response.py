@@ -16,13 +16,15 @@ class GetConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetConnectorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetConnectorResponse:
     out: GetConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connector") is not None:
         import capo_config_service.types.connector
 
-        out["connector"] = capo_config_service.types.connector.deserialize_aws_json_1_1(
-            data["Connector"]
+        out["connector"] = (
+            capo_config_service.types.connector._deserialize_aws_json_1_1(
+                data["Connector"]
+            )
         )
     else:
         raise DeserializationError("GetConnectorResponse.connector required")

@@ -11,7 +11,7 @@ TemplateSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TemplateSummaryList:
+def _deserialize_json(data: list) -> TemplateSummaryList:
     import capo_network_security_manager.types.template_summary
 
     out: TemplateSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TemplateSummaryList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.template_summary.deserialize_json(item)
+            capo_network_security_manager.types.template_summary._deserialize_json(item)
         )
     return out

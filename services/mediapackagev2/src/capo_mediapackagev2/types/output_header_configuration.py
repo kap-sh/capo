@@ -9,14 +9,14 @@ class OutputHeaderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputHeaderConfiguration) -> dict:
+def _serialize_json(value: OutputHeaderConfiguration) -> dict:
     out: dict = {}
     if "publish_mqcs" in value:
         out["PublishMQCS"] = value["publish_mqcs"]
     return out
 
 
-def deserialize_json(data: dict) -> OutputHeaderConfiguration:
+def _deserialize_json(data: dict) -> OutputHeaderConfiguration:
     out: OutputHeaderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PublishMQCS") is not None:
         out["publish_mqcs"] = data["PublishMQCS"]

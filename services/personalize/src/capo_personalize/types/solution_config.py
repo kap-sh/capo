@@ -50,21 +50,21 @@ class SolutionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
+def _serialize_aws_json_1_1(value: SolutionConfig) -> dict:
     out: dict = {}
     if "event_value_threshold" in value:
         out["eventValueThreshold"] = value["event_value_threshold"]
     if "hpo_config" in value:
         import capo_personalize.types.hpo_config
 
-        out["hpoConfig"] = capo_personalize.types.hpo_config.serialize_aws_json_1_1(
+        out["hpoConfig"] = capo_personalize.types.hpo_config._serialize_aws_json_1_1(
             value["hpo_config"]
         )
     if "algorithm_hyper_parameters" in value:
         import capo_personalize.types.hyper_parameters
 
         out["algorithmHyperParameters"] = (
-            capo_personalize.types.hyper_parameters.serialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._serialize_aws_json_1_1(
                 value["algorithm_hyper_parameters"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
         import capo_personalize.types.feature_transformation_parameters
 
         out["featureTransformationParameters"] = (
-            capo_personalize.types.feature_transformation_parameters.serialize_aws_json_1_1(
+            capo_personalize.types.feature_transformation_parameters._serialize_aws_json_1_1(
                 value["feature_transformation_parameters"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
         import capo_personalize.types.auto_ml_config
 
         out["autoMLConfig"] = (
-            capo_personalize.types.auto_ml_config.serialize_aws_json_1_1(
+            capo_personalize.types.auto_ml_config._serialize_aws_json_1_1(
                 value["auto_ml_config"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
         import capo_personalize.types.events_config
 
         out["eventsConfig"] = (
-            capo_personalize.types.events_config.serialize_aws_json_1_1(
+            capo_personalize.types.events_config._serialize_aws_json_1_1(
                 value["events_config"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
         import capo_personalize.types.optimization_objective
 
         out["optimizationObjective"] = (
-            capo_personalize.types.optimization_objective.serialize_aws_json_1_1(
+            capo_personalize.types.optimization_objective._serialize_aws_json_1_1(
                 value["optimization_objective"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
         import capo_personalize.types.training_data_config
 
         out["trainingDataConfig"] = (
-            capo_personalize.types.training_data_config.serialize_aws_json_1_1(
+            capo_personalize.types.training_data_config._serialize_aws_json_1_1(
                 value["training_data_config"]
             )
         )
@@ -112,28 +112,28 @@ def serialize_aws_json_1_1(value: SolutionConfig) -> dict:
         import capo_personalize.types.auto_training_config
 
         out["autoTrainingConfig"] = (
-            capo_personalize.types.auto_training_config.serialize_aws_json_1_1(
+            capo_personalize.types.auto_training_config._serialize_aws_json_1_1(
                 value["auto_training_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
     out: SolutionConfig = {}  # type: ignore[typeddict-item]
     if data.get("eventValueThreshold") is not None:
         out["event_value_threshold"] = data["eventValueThreshold"]
     if data.get("hpoConfig") is not None:
         import capo_personalize.types.hpo_config
 
-        out["hpo_config"] = capo_personalize.types.hpo_config.deserialize_aws_json_1_1(
+        out["hpo_config"] = capo_personalize.types.hpo_config._deserialize_aws_json_1_1(
             data["hpoConfig"]
         )
     if data.get("algorithmHyperParameters") is not None:
         import capo_personalize.types.hyper_parameters
 
         out["algorithm_hyper_parameters"] = (
-            capo_personalize.types.hyper_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._deserialize_aws_json_1_1(
                 data["algorithmHyperParameters"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
         import capo_personalize.types.feature_transformation_parameters
 
         out["feature_transformation_parameters"] = (
-            capo_personalize.types.feature_transformation_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.feature_transformation_parameters._deserialize_aws_json_1_1(
                 data["featureTransformationParameters"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
         import capo_personalize.types.auto_ml_config
 
         out["auto_ml_config"] = (
-            capo_personalize.types.auto_ml_config.deserialize_aws_json_1_1(
+            capo_personalize.types.auto_ml_config._deserialize_aws_json_1_1(
                 data["autoMLConfig"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
         import capo_personalize.types.events_config
 
         out["events_config"] = (
-            capo_personalize.types.events_config.deserialize_aws_json_1_1(
+            capo_personalize.types.events_config._deserialize_aws_json_1_1(
                 data["eventsConfig"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
         import capo_personalize.types.optimization_objective
 
         out["optimization_objective"] = (
-            capo_personalize.types.optimization_objective.deserialize_aws_json_1_1(
+            capo_personalize.types.optimization_objective._deserialize_aws_json_1_1(
                 data["optimizationObjective"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
         import capo_personalize.types.training_data_config
 
         out["training_data_config"] = (
-            capo_personalize.types.training_data_config.deserialize_aws_json_1_1(
+            capo_personalize.types.training_data_config._deserialize_aws_json_1_1(
                 data["trainingDataConfig"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionConfig:
         import capo_personalize.types.auto_training_config
 
         out["auto_training_config"] = (
-            capo_personalize.types.auto_training_config.deserialize_aws_json_1_1(
+            capo_personalize.types.auto_training_config._deserialize_aws_json_1_1(
                 data["autoTrainingConfig"]
             )
         )

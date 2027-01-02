@@ -51,7 +51,7 @@ class LifecyclePolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifecyclePolicySummary:
+def _deserialize_json(data: dict) -> LifecyclePolicySummary:
     out: LifecyclePolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
         import capo_imagebuilder.types.lifecycle_policy_status
 
         out["status"] = (
-            capo_imagebuilder.types.lifecycle_policy_status.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_status._deserialize_json(
                 data["status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
         import capo_imagebuilder.types.lifecycle_policy_resource_type
 
         out["resource_type"] = (
-            capo_imagebuilder.types.lifecycle_policy_resource_type.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["date_created"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["dateCreated"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["date_updated"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["dateUpdated"]
             )
         )
@@ -97,12 +97,12 @@ def deserialize_json(data: dict) -> LifecyclePolicySummary:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["date_last_run"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["dateLastRun"]
             )
         )
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     return out

@@ -17,7 +17,7 @@ class CreateBotReplicaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotReplicaRequest) -> dict:
+def _serialize_json(value: CreateBotReplicaRequest) -> dict:
     out: dict = {}
     out["replicaRegion"] = value["replica_region"]
     return out

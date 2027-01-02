@@ -29,7 +29,7 @@ class UpdateSolutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSolutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSolutionRequest) -> dict:
     out: dict = {}
     out["solutionArn"] = value["solution_arn"]
     if "perform_auto_training" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateSolutionRequest) -> dict:
         import capo_personalize.types.solution_update_config
 
         out["solutionUpdateConfig"] = (
-            capo_personalize.types.solution_update_config.serialize_aws_json_1_1(
+            capo_personalize.types.solution_update_config._serialize_aws_json_1_1(
                 value["solution_update_config"]
             )
         )

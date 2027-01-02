@@ -16,7 +16,7 @@ class TimeoutConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeoutConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TimeoutConfiguration) -> dict:
     out: dict = {}
     if "idle_timeout_seconds" in value:
         out["idleTimeoutSeconds"] = value["idle_timeout_seconds"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: TimeoutConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeoutConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TimeoutConfiguration:
     out: TimeoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("idleTimeoutSeconds") is not None:
         out["idle_timeout_seconds"] = data["idleTimeoutSeconds"]

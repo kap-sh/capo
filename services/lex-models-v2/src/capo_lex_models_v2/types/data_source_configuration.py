@@ -26,13 +26,13 @@ class DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfiguration) -> dict:
+def _serialize_json(value: DataSourceConfiguration) -> dict:
     out: dict = {}
     if "opensearch_configuration" in value:
         import capo_lex_models_v2.types.opensearch_configuration
 
         out["opensearchConfiguration"] = (
-            capo_lex_models_v2.types.opensearch_configuration.serialize_json(
+            capo_lex_models_v2.types.opensearch_configuration._serialize_json(
                 value["opensearch_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_lex_models_v2.types.qn_a_kendra_configuration
 
         out["kendraConfiguration"] = (
-            capo_lex_models_v2.types.qn_a_kendra_configuration.serialize_json(
+            capo_lex_models_v2.types.qn_a_kendra_configuration._serialize_json(
                 value["kendra_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_lex_models_v2.types.bedrock_knowledge_store_configuration
 
         out["bedrockKnowledgeStoreConfiguration"] = (
-            capo_lex_models_v2.types.bedrock_knowledge_store_configuration.serialize_json(
+            capo_lex_models_v2.types.bedrock_knowledge_store_configuration._serialize_json(
                 value["bedrock_knowledge_store_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSourceConfiguration:
+def _deserialize_json(data: dict) -> DataSourceConfiguration:
     out: DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("opensearchConfiguration") is not None:
         import capo_lex_models_v2.types.opensearch_configuration
 
         out["opensearch_configuration"] = (
-            capo_lex_models_v2.types.opensearch_configuration.deserialize_json(
+            capo_lex_models_v2.types.opensearch_configuration._deserialize_json(
                 data["opensearchConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_lex_models_v2.types.qn_a_kendra_configuration
 
         out["kendra_configuration"] = (
-            capo_lex_models_v2.types.qn_a_kendra_configuration.deserialize_json(
+            capo_lex_models_v2.types.qn_a_kendra_configuration._deserialize_json(
                 data["kendraConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_lex_models_v2.types.bedrock_knowledge_store_configuration
 
         out["bedrock_knowledge_store_configuration"] = (
-            capo_lex_models_v2.types.bedrock_knowledge_store_configuration.deserialize_json(
+            capo_lex_models_v2.types.bedrock_knowledge_store_configuration._deserialize_json(
                 data["bedrockKnowledgeStoreConfiguration"]
             )
         )

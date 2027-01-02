@@ -11,7 +11,7 @@ ServiceJobRecentPreemptedAttemptList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceJobRecentPreemptedAttemptList:
+def _deserialize_json(data: list) -> ServiceJobRecentPreemptedAttemptList:
     import capo_batch.types.service_job_preempted_attempt
 
     out: ServiceJobRecentPreemptedAttemptList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServiceJobRecentPreemptedAttemptList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.service_job_preempted_attempt.deserialize_json(item)
+            capo_batch.types.service_job_preempted_attempt._deserialize_json(item)
         )
     return out

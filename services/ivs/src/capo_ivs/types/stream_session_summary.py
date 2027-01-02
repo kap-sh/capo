@@ -22,18 +22,18 @@ class StreamSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamSessionSummary:
+def _deserialize_json(data: dict) -> StreamSessionSummary:
     out: StreamSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:
         out["stream_id"] = data["streamId"]
     if data.get("startTime") is not None:
         import capo_ivs.types.time
 
-        out["start_time"] = capo_ivs.types.time.deserialize_json(data["startTime"])
+        out["start_time"] = capo_ivs.types.time._deserialize_json(data["startTime"])
     if data.get("endTime") is not None:
         import capo_ivs.types.time
 
-        out["end_time"] = capo_ivs.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs.types.time._deserialize_json(data["endTime"])
     if data.get("hasErrorEvent") is not None:
         out["has_error_event"] = data["hasErrorEvent"]
     else:

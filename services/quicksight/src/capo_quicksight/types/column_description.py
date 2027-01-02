@@ -16,21 +16,21 @@ class ColumnDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnDescription) -> dict:
+def _serialize_json(value: ColumnDescription) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> ColumnDescription:
+def _deserialize_json(data: dict) -> ColumnDescription:
     out: ColumnDescription = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     return out
 
 
-def redact_sensitive(value: ColumnDescription) -> dict[str, Any]:
+def _redact_sensitive(value: ColumnDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

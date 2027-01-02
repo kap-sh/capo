@@ -13,19 +13,19 @@ EvaluationResultsListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EvaluationResultsListType:
+def _deserialize_query(el: Element) -> EvaluationResultsListType:
     import capo_iam.types.evaluation_result
 
     out: EvaluationResultsListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.evaluation_result.deserialize_query(child))
+        out.append(capo_iam.types.evaluation_result._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EvaluationResultsListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> EvaluationResultsListType:
     import capo_iam.types.evaluation_result
 
     out: EvaluationResultsListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.evaluation_result.deserialize_query(child))
+        out.append(capo_iam.types.evaluation_result._deserialize_query(child))
     return out

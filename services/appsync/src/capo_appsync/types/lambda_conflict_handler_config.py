@@ -14,14 +14,14 @@ class LambdaConflictHandlerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaConflictHandlerConfig) -> dict:
+def _serialize_json(value: LambdaConflictHandlerConfig) -> dict:
     out: dict = {}
     if "lambda_conflict_handler_arn" in value:
         out["lambdaConflictHandlerArn"] = value["lambda_conflict_handler_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LambdaConflictHandlerConfig:
+def _deserialize_json(data: dict) -> LambdaConflictHandlerConfig:
     out: LambdaConflictHandlerConfig = {}  # type: ignore[typeddict-item]
     if data.get("lambdaConflictHandlerArn") is not None:
         out["lambda_conflict_handler_arn"] = data["lambdaConflictHandlerArn"]

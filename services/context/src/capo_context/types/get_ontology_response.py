@@ -65,7 +65,7 @@ class GetOntologyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetOntologyResponse:
+def _deserialize_cbor(data: dict) -> GetOntologyResponse:
     out: GetOntologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -80,13 +80,13 @@ def deserialize_cbor(data: dict) -> GetOntologyResponse:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("publishedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["published_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["published_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["publishedAt"]
         )
     if data.get("name") is not None:
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> GetOntologyResponse:
     if data.get("status") is not None:
         import capo_context.types.ontology_status
 
-        out["status"] = capo_context.types.ontology_status.deserialize_cbor(
+        out["status"] = capo_context.types.ontology_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -114,7 +114,7 @@ def deserialize_cbor(data: dict) -> GetOntologyResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> GetOntologyResponse:
         import capo_context.types.ontology_source_format
 
         out["source_format"] = (
-            capo_context.types.ontology_source_format.deserialize_cbor(
+            capo_context.types.ontology_source_format._deserialize_cbor(
                 data["sourceFormat"]
             )
         )
@@ -139,14 +139,14 @@ def deserialize_cbor(data: dict) -> GetOntologyResponse:
         import capo_context.types.ontology_validation_issues
 
         out["validation_issues"] = (
-            capo_context.types.ontology_validation_issues.deserialize_cbor(
+            capo_context.types.ontology_validation_issues._deserialize_cbor(
                 data["validationIssues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetOntologyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOntologyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:
         out["template"] = "*** Sensitive Data Redacted ***"
@@ -156,7 +156,7 @@ def redact_sensitive(value: GetOntologyResponse) -> dict[str, Any]:
         import capo_context.types.ontology_validation_issues
 
         out["validation_issues"] = (
-            capo_context.types.ontology_validation_issues.redact_sensitive(
+            capo_context.types.ontology_validation_issues._redact_sensitive(
                 value["validation_issues"]
             )
         )

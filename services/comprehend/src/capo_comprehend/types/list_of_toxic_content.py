@@ -9,24 +9,24 @@ ListOfToxicContent: TypeAlias = list["capo_comprehend.types.toxic_content.ToxicC
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfToxicContent:
+def _deserialize_aws_json_1_1(data: list) -> ListOfToxicContent:
     import capo_comprehend.types.toxic_content
 
     out: ListOfToxicContent = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.toxic_content.deserialize_aws_json_1_1(item))
+        out.append(capo_comprehend.types.toxic_content._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfToxicContent:
+def _deserialize_cbor(data: list) -> ListOfToxicContent:
     import capo_comprehend.types.toxic_content
 
     out: ListOfToxicContent = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.toxic_content.deserialize_cbor(item))
+        out.append(capo_comprehend.types.toxic_content._deserialize_cbor(item))
     return out

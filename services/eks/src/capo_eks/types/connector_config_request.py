@@ -17,12 +17,12 @@ class ConnectorConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorConfigRequest) -> dict:
+def _serialize_json(value: ConnectorConfigRequest) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     import capo_eks.types.connector_config_provider
 
-    out["provider"] = capo_eks.types.connector_config_provider.serialize_json(
+    out["provider"] = capo_eks.types.connector_config_provider._serialize_json(
         value["provider"]
     )
     return out

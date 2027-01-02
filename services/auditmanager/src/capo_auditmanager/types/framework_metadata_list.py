@@ -11,7 +11,7 @@ FrameworkMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FrameworkMetadataList:
+def _deserialize_json(data: list) -> FrameworkMetadataList:
     import capo_auditmanager.types.assessment_framework_metadata
 
     out: FrameworkMetadataList = []
@@ -19,15 +19,17 @@ def deserialize_json(data: list) -> FrameworkMetadataList:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.assessment_framework_metadata.deserialize_json(item)
+            capo_auditmanager.types.assessment_framework_metadata._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: FrameworkMetadataList) -> list[Any]:
+def _redact_sensitive(value: FrameworkMetadataList) -> list[Any]:
     import capo_auditmanager.types.assessment_framework_metadata
 
     return [
-        capo_auditmanager.types.assessment_framework_metadata.redact_sensitive(item)
+        capo_auditmanager.types.assessment_framework_metadata._redact_sensitive(item)
         for item in value
     ]

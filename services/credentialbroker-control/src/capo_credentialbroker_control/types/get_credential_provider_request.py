@@ -17,7 +17,7 @@ class GetCredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCredentialProviderRequest) -> dict:
+def _serialize_json(value: GetCredentialProviderRequest) -> dict:
     out: dict = {}
     out["credentialProviderPoolIdentifier"] = value[
         "credential_provider_pool_identifier"

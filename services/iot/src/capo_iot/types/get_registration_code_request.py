@@ -8,6 +8,6 @@ class GetRegistrationCodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRegistrationCodeRequest) -> dict:
+def _serialize_json(value: GetRegistrationCodeRequest) -> dict:
     out: dict = {}
     return out

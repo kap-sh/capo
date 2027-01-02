@@ -24,7 +24,7 @@ class ActorSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorSession) -> dict:
+def _serialize_json(value: ActorSession) -> dict:
     out: dict = {}
     if "uid" in value:
         out["Uid"] = value["uid"]
@@ -32,7 +32,7 @@ def serialize_json(value: ActorSession) -> dict:
         import capo_securityhub.types.actor_session_mfa_status
 
         out["MfaStatus"] = (
-            capo_securityhub.types.actor_session_mfa_status.serialize_json(
+            capo_securityhub.types.actor_session_mfa_status._serialize_json(
                 value["mfa_status"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: ActorSession) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActorSession:
+def _deserialize_json(data: dict) -> ActorSession:
     out: ActorSession = {}  # type: ignore[typeddict-item]
     if data.get("Uid") is not None:
         out["uid"] = data["Uid"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ActorSession:
         import capo_securityhub.types.actor_session_mfa_status
 
         out["mfa_status"] = (
-            capo_securityhub.types.actor_session_mfa_status.deserialize_json(
+            capo_securityhub.types.actor_session_mfa_status._deserialize_json(
                 data["MfaStatus"]
             )
         )

@@ -11,9 +11,9 @@ ResponseInspectionJsonSuccessValues: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseInspectionJsonSuccessValues) -> list:
+def _serialize_aws_json_1_1(value: ResponseInspectionJsonSuccessValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ResponseInspectionJsonSuccessValues:
+def _deserialize_aws_json_1_1(data: list) -> ResponseInspectionJsonSuccessValues:
     return [item for item in data if item is not None]

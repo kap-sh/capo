@@ -14,13 +14,13 @@ class AliasRouting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasRouting) -> dict:
+def _serialize_json(value: AliasRouting) -> dict:
     out: dict = {}
     out["AliasArn"] = value["alias_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AliasRouting:
+def _deserialize_json(data: dict) -> AliasRouting:
     out: AliasRouting = {}  # type: ignore[typeddict-item]
     if data.get("AliasArn") is not None:
         out["alias_arn"] = data["AliasArn"]

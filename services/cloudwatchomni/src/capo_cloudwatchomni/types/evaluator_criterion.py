@@ -17,18 +17,18 @@ class EvaluatorCriterion(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluatorCriterion) -> dict:
+def _serialize_cbor(value: EvaluatorCriterion) -> dict:
     out: dict = {}
     out["evaluatorId"] = value["evaluator_id"]
     import capo_cloudwatchomni.types.rule_threshold
 
-    out["threshold"] = capo_cloudwatchomni.types.rule_threshold.serialize_cbor(
+    out["threshold"] = capo_cloudwatchomni.types.rule_threshold._serialize_cbor(
         value["threshold"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> EvaluatorCriterion:
+def _deserialize_cbor(data: dict) -> EvaluatorCriterion:
     out: EvaluatorCriterion = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> EvaluatorCriterion:
     if data.get("threshold") is not None:
         import capo_cloudwatchomni.types.rule_threshold
 
-        out["threshold"] = capo_cloudwatchomni.types.rule_threshold.deserialize_cbor(
+        out["threshold"] = capo_cloudwatchomni.types.rule_threshold._deserialize_cbor(
             data["threshold"]
         )
     else:
@@ -45,12 +45,12 @@ def deserialize_cbor(data: dict) -> EvaluatorCriterion:
     return out
 
 
-def redact_sensitive(value: EvaluatorCriterion) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluatorCriterion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "threshold" in value:
         import capo_cloudwatchomni.types.rule_threshold
 
-        out["threshold"] = capo_cloudwatchomni.types.rule_threshold.redact_sensitive(
+        out["threshold"] = capo_cloudwatchomni.types.rule_threshold._redact_sensitive(
             value["threshold"]
         )
     return out

@@ -16,6 +16,8 @@ class GetSipMediaApplicationAlexaSkillConfigurationRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSipMediaApplicationAlexaSkillConfigurationRequest) -> dict:
+def _serialize_json(
+    value: GetSipMediaApplicationAlexaSkillConfigurationRequest,
+) -> dict:
     out: dict = {}
     return out

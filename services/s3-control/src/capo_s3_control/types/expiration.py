@@ -9,9 +9,9 @@ Expiration: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> Expiration:
+def _from_xml_text(text: str) -> Expiration:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_xml(el: Element) -> Expiration:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> Expiration:
+    return _from_xml_text(el.text or "")

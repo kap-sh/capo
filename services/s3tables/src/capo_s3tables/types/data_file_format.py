@@ -6,5 +6,5 @@ DataFileFormat: TypeAlias = Literal["parquet",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataFileFormat) -> str:
+def _serialize_json(value: DataFileFormat) -> str:
     return value

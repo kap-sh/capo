@@ -11,9 +11,9 @@ HlsFinalSegmentFill: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsFinalSegmentFill) -> str:
+def _serialize_json(value: HlsFinalSegmentFill) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsFinalSegmentFill:
+def _deserialize_json(data: str) -> HlsFinalSegmentFill:
     return cast(HlsFinalSegmentFill, data)

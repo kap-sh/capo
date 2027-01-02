@@ -17,14 +17,14 @@ class WindowStartTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WindowStartTime) -> dict:
+def _serialize_json(value: WindowStartTime) -> dict:
     out: dict = {}
     out["Hours"] = value.get("hours", 0)
     out["Minutes"] = value.get("minutes", 0)
     return out
 
 
-def deserialize_json(data: dict) -> WindowStartTime:
+def _deserialize_json(data: dict) -> WindowStartTime:
     out: WindowStartTime = {}  # type: ignore[typeddict-item]
     if data.get("Hours") is not None:
         out["hours"] = data["Hours"]

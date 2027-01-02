@@ -13,12 +13,12 @@ TaskPropertiesMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TaskPropertiesMap) -> dict:
+def _serialize_json(input_to_serialize: TaskPropertiesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_customer_profiles.types.operator_properties_keys
 
         out[
-            capo_customer_profiles.types.operator_properties_keys.serialize_json(key)
+            capo_customer_profiles.types.operator_properties_keys._serialize_json(key)
         ] = value
     return out

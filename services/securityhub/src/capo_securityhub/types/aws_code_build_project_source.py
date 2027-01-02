@@ -22,7 +22,7 @@ class AwsCodeBuildProjectSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectSource) -> dict:
+def _serialize_json(value: AwsCodeBuildProjectSource) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
@@ -35,7 +35,7 @@ def serialize_json(value: AwsCodeBuildProjectSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCodeBuildProjectSource:
+def _deserialize_json(data: dict) -> AwsCodeBuildProjectSource:
     out: AwsCodeBuildProjectSource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

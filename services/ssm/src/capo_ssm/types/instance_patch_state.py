@@ -100,7 +100,7 @@ class InstancePatchState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
+def _deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
     out: InstancePatchState = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -151,8 +151,10 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
     if data.get("OperationStartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["operation_start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
-            data["OperationStartTime"]
+        out["operation_start_time"] = (
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
+                data["OperationStartTime"]
+            )
         )
     else:
         import datetime
@@ -163,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
     if data.get("OperationEndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["operation_end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["operation_end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["OperationEndTime"]
         )
     else:
@@ -175,8 +177,10 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
     if data.get("Operation") is not None:
         import capo_ssm.types.patch_operation_type
 
-        out["operation"] = capo_ssm.types.patch_operation_type.deserialize_aws_json_1_1(
-            data["Operation"]
+        out["operation"] = (
+            capo_ssm.types.patch_operation_type._deserialize_aws_json_1_1(
+                data["Operation"]
+            )
         )
     else:
         import typing
@@ -188,14 +192,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
         import capo_ssm.types.date_time
 
         out["last_no_reboot_install_operation_time"] = (
-            capo_ssm.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
                 data["LastNoRebootInstallOperationTime"]
             )
         )
     if data.get("RebootOption") is not None:
         import capo_ssm.types.reboot_option
 
-        out["reboot_option"] = capo_ssm.types.reboot_option.deserialize_aws_json_1_1(
+        out["reboot_option"] = capo_ssm.types.reboot_option._deserialize_aws_json_1_1(
             data["RebootOption"]
         )
     if data.get("CriticalNonCompliantCount") is not None:
@@ -207,7 +211,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
     return out
 
 
-def redact_sensitive(value: InstancePatchState) -> dict[str, Any]:
+def _redact_sensitive(value: InstancePatchState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner_information" in value:
         out["owner_information"] = "*** Sensitive Data Redacted ***"

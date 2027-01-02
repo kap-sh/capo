@@ -11,12 +11,12 @@ BatchGetControlErrorList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BatchGetControlErrorList:
+def _deserialize_cbor(data: list) -> BatchGetControlErrorList:
     import capo_assurance.types.batch_get_control_error
 
     out: BatchGetControlErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.batch_get_control_error.deserialize_cbor(item))
+        out.append(capo_assurance.types.batch_get_control_error._deserialize_cbor(item))
     return out

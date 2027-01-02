@@ -17,7 +17,7 @@ class AgenticRetrieveMemorySessionBinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemorySessionBinding) -> dict:
+def _serialize_json(value: AgenticRetrieveMemorySessionBinding) -> dict:
     out: dict = {}
     out["actorId"] = value["actor_id"]
     out["sessionId"] = value["session_id"]

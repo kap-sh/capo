@@ -26,20 +26,22 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Node:
+def _deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("CaptureTime") is not None:
         import capo_ssm.types.node_capture_time
 
-        out["capture_time"] = capo_ssm.types.node_capture_time.deserialize_aws_json_1_1(
-            data["CaptureTime"]
+        out["capture_time"] = (
+            capo_ssm.types.node_capture_time._deserialize_aws_json_1_1(
+                data["CaptureTime"]
+            )
         )
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Owner") is not None:
         import capo_ssm.types.node_owner_info
 
-        out["owner"] = capo_ssm.types.node_owner_info.deserialize_aws_json_1_1(
+        out["owner"] = capo_ssm.types.node_owner_info._deserialize_aws_json_1_1(
             data["Owner"]
         )
     if data.get("Region") is not None:
@@ -47,16 +49,18 @@ def deserialize_aws_json_1_1(data: dict) -> Node:
     if data.get("NodeType") is not None:
         import capo_ssm.types.node_type
 
-        out["node_type"] = capo_ssm.types.node_type.deserialize_aws_json_1_1(
+        out["node_type"] = capo_ssm.types.node_type._deserialize_aws_json_1_1(
             data["NodeType"]
         )
     return out
 
 
-def redact_sensitive(value: Node) -> dict[str, Any]:
+def _redact_sensitive(value: Node) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "node_type" in value:
         import capo_ssm.types.node_type
 
-        out["node_type"] = capo_ssm.types.node_type.redact_sensitive(value["node_type"])
+        out["node_type"] = capo_ssm.types.node_type._redact_sensitive(
+            value["node_type"]
+        )
     return out

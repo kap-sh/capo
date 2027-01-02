@@ -9,9 +9,9 @@ ConflictDetectionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictDetectionType) -> str:
+def _serialize_json(value: ConflictDetectionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConflictDetectionType:
+def _deserialize_json(data: str) -> ConflictDetectionType:
     return cast(ConflictDetectionType, data)

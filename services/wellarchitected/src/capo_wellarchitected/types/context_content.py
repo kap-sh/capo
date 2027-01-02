@@ -64,27 +64,27 @@ class ContextContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextContent) -> dict:
+def _serialize_json(value: ContextContent) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_wellarchitected.types.context_account_id_list
 
         out["accountIds"] = (
-            capo_wellarchitected.types.context_account_id_list.serialize_json(
+            capo_wellarchitected.types.context_account_id_list._serialize_json(
                 value["account_ids"]
             )
         )
     if "regions" in value:
         import capo_wellarchitected.types.context_region_list
 
-        out["regions"] = capo_wellarchitected.types.context_region_list.serialize_json(
+        out["regions"] = capo_wellarchitected.types.context_region_list._serialize_json(
             value["regions"]
         )
     if "aws_services" in value:
         import capo_wellarchitected.types.context_aws_service_list
 
         out["awsServices"] = (
-            capo_wellarchitected.types.context_aws_service_list.serialize_json(
+            capo_wellarchitected.types.context_aws_service_list._serialize_json(
                 value["aws_services"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: ContextContent) -> dict:
         import capo_wellarchitected.types.context_resource_type_list
 
         out["resourceTypes"] = (
-            capo_wellarchitected.types.context_resource_type_list.serialize_json(
+            capo_wellarchitected.types.context_resource_type_list._serialize_json(
                 value["resource_types"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: ContextContent) -> dict:
         import capo_wellarchitected.types.context_resource_tag_list
 
         out["resourceTags"] = (
-            capo_wellarchitected.types.context_resource_tag_list.serialize_json(
+            capo_wellarchitected.types.context_resource_tag_list._serialize_json(
                 value["resource_tags"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: ContextContent) -> dict:
         import capo_wellarchitected.types.context_organizational_unit_id_list
 
         out["organizationalUnitIds"] = (
-            capo_wellarchitected.types.context_organizational_unit_id_list.serialize_json(
+            capo_wellarchitected.types.context_organizational_unit_id_list._serialize_json(
                 value["organizational_unit_ids"]
             )
         )
@@ -120,14 +120,14 @@ def serialize_json(value: ContextContent) -> dict:
         import capo_wellarchitected.types.application_type
 
         out["applicationType"] = (
-            capo_wellarchitected.types.application_type.serialize_json(
+            capo_wellarchitected.types.application_type._serialize_json(
                 value["application_type"]
             )
         )
     if "criticality" in value:
         import capo_wellarchitected.types.criticality
 
-        out["criticality"] = capo_wellarchitected.types.criticality.serialize_json(
+        out["criticality"] = capo_wellarchitected.types.criticality._serialize_json(
             value["criticality"]
         )
     if "architecture_overview" in value:
@@ -137,13 +137,13 @@ def serialize_json(value: ContextContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContextContent:
+def _deserialize_json(data: dict) -> ContextContent:
     out: ContextContent = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_wellarchitected.types.context_account_id_list
 
         out["account_ids"] = (
-            capo_wellarchitected.types.context_account_id_list.deserialize_json(
+            capo_wellarchitected.types.context_account_id_list._deserialize_json(
                 data["accountIds"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> ContextContent:
         import capo_wellarchitected.types.context_region_list
 
         out["regions"] = (
-            capo_wellarchitected.types.context_region_list.deserialize_json(
+            capo_wellarchitected.types.context_region_list._deserialize_json(
                 data["regions"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> ContextContent:
         import capo_wellarchitected.types.context_aws_service_list
 
         out["aws_services"] = (
-            capo_wellarchitected.types.context_aws_service_list.deserialize_json(
+            capo_wellarchitected.types.context_aws_service_list._deserialize_json(
                 data["awsServices"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> ContextContent:
         import capo_wellarchitected.types.context_resource_type_list
 
         out["resource_types"] = (
-            capo_wellarchitected.types.context_resource_type_list.deserialize_json(
+            capo_wellarchitected.types.context_resource_type_list._deserialize_json(
                 data["resourceTypes"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> ContextContent:
         import capo_wellarchitected.types.context_resource_tag_list
 
         out["resource_tags"] = (
-            capo_wellarchitected.types.context_resource_tag_list.deserialize_json(
+            capo_wellarchitected.types.context_resource_tag_list._deserialize_json(
                 data["resourceTags"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> ContextContent:
         import capo_wellarchitected.types.context_organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_wellarchitected.types.context_organizational_unit_id_list.deserialize_json(
+            capo_wellarchitected.types.context_organizational_unit_id_list._deserialize_json(
                 data["organizationalUnitIds"]
             )
         )
@@ -195,14 +195,14 @@ def deserialize_json(data: dict) -> ContextContent:
         import capo_wellarchitected.types.application_type
 
         out["application_type"] = (
-            capo_wellarchitected.types.application_type.deserialize_json(
+            capo_wellarchitected.types.application_type._deserialize_json(
                 data["applicationType"]
             )
         )
     if data.get("criticality") is not None:
         import capo_wellarchitected.types.criticality
 
-        out["criticality"] = capo_wellarchitected.types.criticality.deserialize_json(
+        out["criticality"] = capo_wellarchitected.types.criticality._deserialize_json(
             data["criticality"]
         )
     if data.get("architectureOverview") is not None:
@@ -212,7 +212,7 @@ def deserialize_json(data: dict) -> ContextContent:
     return out
 
 
-def redact_sensitive(value: ContextContent) -> dict[str, Any]:
+def _redact_sensitive(value: ContextContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application_overview" in value:
         out["application_overview"] = "*** Sensitive Data Redacted ***"

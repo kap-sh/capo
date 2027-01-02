@@ -11,9 +11,9 @@ PrivateKeyAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateKeyAlgorithm) -> str:
+def _serialize_json(value: PrivateKeyAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrivateKeyAlgorithm:
+def _deserialize_json(data: str) -> PrivateKeyAlgorithm:
     return cast(PrivateKeyAlgorithm, data)

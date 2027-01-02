@@ -67,7 +67,7 @@ class ServiceSyncBlockerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceSyncBlockerSummary")
         )
         input_: capo_proton.types.get_service_sync_blocker_summary_input.GetServiceSyncBlockerSummaryInput = {
@@ -121,7 +121,7 @@ class ServiceSyncBlockerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceSyncBlocker")
         )
         input_: capo_proton.types.update_service_sync_blocker_input.UpdateServiceSyncBlockerInput = {
@@ -181,7 +181,7 @@ class AsyncServiceSyncBlockerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceSyncBlockerSummary")
         )
         input_: capo_proton.types.get_service_sync_blocker_summary_input.GetServiceSyncBlockerSummaryInput = {
@@ -236,7 +236,7 @@ class AsyncServiceSyncBlockerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceSyncBlocker")
         )
         input_: capo_proton.types.update_service_sync_blocker_input.UpdateServiceSyncBlockerInput = {

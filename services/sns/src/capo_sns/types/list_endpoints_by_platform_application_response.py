@@ -19,13 +19,13 @@ class ListEndpointsByPlatformApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListEndpointsByPlatformApplicationResponse:
+def _deserialize_query(el: Element) -> ListEndpointsByPlatformApplicationResponse:
     out: ListEndpointsByPlatformApplicationResponse = {}  # type: ignore[typeddict-item]
     child_endpoints = el.find("Endpoints")
     if child_endpoints is not None:
         import capo_sns.types.list_of_endpoints
 
-        out["endpoints"] = capo_sns.types.list_of_endpoints.deserialize_query(
+        out["endpoints"] = capo_sns.types.list_of_endpoints._deserialize_query(
             child_endpoints
         )
     child_next_token = el.find("NextToken")

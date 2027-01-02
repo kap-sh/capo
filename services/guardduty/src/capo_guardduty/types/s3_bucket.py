@@ -44,14 +44,14 @@ class S3Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Bucket:
+def _deserialize_json(data: dict) -> S3Bucket:
     out: S3Bucket = {}  # type: ignore[typeddict-item]
     if data.get("ownerId") is not None:
         out["owner_id"] = data["ownerId"]
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("encryptionType") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> S3Bucket:
         import capo_guardduty.types.public_access_status
 
         out["public_read_access"] = (
-            capo_guardduty.types.public_access_status.deserialize_json(
+            capo_guardduty.types.public_access_status._deserialize_json(
                 data["publicReadAccess"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> S3Bucket:
         import capo_guardduty.types.public_access_status
 
         out["public_write_access"] = (
-            capo_guardduty.types.public_access_status.deserialize_json(
+            capo_guardduty.types.public_access_status._deserialize_json(
                 data["publicWriteAccess"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> S3Bucket:
         import capo_guardduty.types.public_access_configuration
 
         out["account_public_access"] = (
-            capo_guardduty.types.public_access_configuration.deserialize_json(
+            capo_guardduty.types.public_access_configuration._deserialize_json(
                 data["accountPublicAccess"]
             )
         )
@@ -88,14 +88,14 @@ def deserialize_json(data: dict) -> S3Bucket:
         import capo_guardduty.types.public_access_configuration
 
         out["bucket_public_access"] = (
-            capo_guardduty.types.public_access_configuration.deserialize_json(
+            capo_guardduty.types.public_access_configuration._deserialize_json(
                 data["bucketPublicAccess"]
             )
         )
     if data.get("s3ObjectUids") is not None:
         import capo_guardduty.types.s3_object_uids
 
-        out["s3_object_uids"] = capo_guardduty.types.s3_object_uids.deserialize_json(
+        out["s3_object_uids"] = capo_guardduty.types.s3_object_uids._deserialize_json(
             data["s3ObjectUids"]
         )
     return out

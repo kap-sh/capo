@@ -21,13 +21,13 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Entity) -> dict:
+def _serialize_aws_json_1_0(value: Entity) -> dict:
     out: dict = {}
     if "key_attributes" in value:
         import capo_cloudwatch.types.entity_key_attributes_map
 
         out["KeyAttributes"] = (
-            capo_cloudwatch.types.entity_key_attributes_map.serialize_aws_json_1_0(
+            capo_cloudwatch.types.entity_key_attributes_map._serialize_aws_json_1_0(
                 value["key_attributes"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: Entity) -> dict:
         import capo_cloudwatch.types.entity_attributes_map
 
         out["Attributes"] = (
-            capo_cloudwatch.types.entity_attributes_map.serialize_aws_json_1_0(
+            capo_cloudwatch.types.entity_attributes_map._serialize_aws_json_1_0(
                 value["attributes"]
             )
         )
@@ -43,37 +43,37 @@ def serialize_aws_json_1_0(value: Entity) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Entity, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Entity, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "key_attributes" in value:
         import capo_cloudwatch.types.entity_key_attributes_map
 
-        capo_cloudwatch.types.entity_key_attributes_map.serialize_query(
+        capo_cloudwatch.types.entity_key_attributes_map._serialize_query(
             value["key_attributes"], pairs, f"{key_prefix}KeyAttributes"
         )
     if "attributes" in value:
         import capo_cloudwatch.types.entity_attributes_map
 
-        capo_cloudwatch.types.entity_attributes_map.serialize_query(
+        capo_cloudwatch.types.entity_attributes_map._serialize_query(
             value["attributes"], pairs, f"{key_prefix}Attributes"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Entity) -> dict:
+def _serialize_cbor(value: Entity) -> dict:
     out: dict = {}
     if "key_attributes" in value:
         import capo_cloudwatch.types.entity_key_attributes_map
 
         out["KeyAttributes"] = (
-            capo_cloudwatch.types.entity_key_attributes_map.serialize_cbor(
+            capo_cloudwatch.types.entity_key_attributes_map._serialize_cbor(
                 value["key_attributes"]
             )
         )
     if "attributes" in value:
         import capo_cloudwatch.types.entity_attributes_map
 
-        out["Attributes"] = capo_cloudwatch.types.entity_attributes_map.serialize_cbor(
+        out["Attributes"] = capo_cloudwatch.types.entity_attributes_map._serialize_cbor(
             value["attributes"]
         )
     return out

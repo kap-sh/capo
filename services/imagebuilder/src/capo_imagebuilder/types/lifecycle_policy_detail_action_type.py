@@ -10,9 +10,9 @@ LifecyclePolicyDetailActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailActionType) -> str:
+def _serialize_json(value: LifecyclePolicyDetailActionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LifecyclePolicyDetailActionType:
+def _deserialize_json(data: str) -> LifecyclePolicyDetailActionType:
     return cast(LifecyclePolicyDetailActionType, data)

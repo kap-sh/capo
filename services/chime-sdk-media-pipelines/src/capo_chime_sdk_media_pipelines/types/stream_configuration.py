@@ -24,7 +24,7 @@ class StreamConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamConfiguration) -> dict:
+def _serialize_json(value: StreamConfiguration) -> dict:
     out: dict = {}
     out["StreamArn"] = value["stream_arn"]
     if "fragment_number" in value:
@@ -32,14 +32,14 @@ def serialize_json(value: StreamConfiguration) -> dict:
     import capo_chime_sdk_media_pipelines.types.stream_channel_definition
 
     out["StreamChannelDefinition"] = (
-        capo_chime_sdk_media_pipelines.types.stream_channel_definition.serialize_json(
+        capo_chime_sdk_media_pipelines.types.stream_channel_definition._serialize_json(
             value["stream_channel_definition"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> StreamConfiguration:
+def _deserialize_json(data: dict) -> StreamConfiguration:
     out: StreamConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> StreamConfiguration:
         import capo_chime_sdk_media_pipelines.types.stream_channel_definition
 
         out["stream_channel_definition"] = (
-            capo_chime_sdk_media_pipelines.types.stream_channel_definition.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.stream_channel_definition._deserialize_json(
                 data["StreamChannelDefinition"]
             )
         )

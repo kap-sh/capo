@@ -17,7 +17,7 @@ class CreateBackupAccessPointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBackupAccessPointResponse:
+def _deserialize_json(data: dict) -> CreateBackupAccessPointResponse:
     out: CreateBackupAccessPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessPointArn") is not None:
         out["access_point_arn"] = data["AccessPointArn"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> CreateBackupAccessPointResponse:
     if data.get("Status") is not None:
         import capo_backup.types.access_point_status
 
-        out["status"] = capo_backup.types.access_point_status.deserialize_json(
+        out["status"] = capo_backup.types.access_point_status._deserialize_json(
             data["Status"]
         )
     else:

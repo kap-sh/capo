@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceError":
-            raise capo_data_pipeline.errors.internal_service_error.InternalServiceError.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.internal_service_error.InternalServiceError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_data_pipeline.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineDeletedException":
-            raise capo_data_pipeline.errors.pipeline_deleted_exception.PipelineDeletedException.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.pipeline_deleted_exception.PipelineDeletedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_data_pipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DataPipeline.RemoveTags"
     body: bytes | None = json.dumps(
-        capo_data_pipeline.types.remove_tags_input.serialize_aws_json_1_1(input_),
+        capo_data_pipeline.types.remove_tags_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

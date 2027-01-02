@@ -16,14 +16,14 @@ class UpdatedDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedDescription) -> dict:
+def _serialize_json(value: UpdatedDescription) -> dict:
     out: dict = {}
     if "optional_value" in value:
         out["optionalValue"] = value["optional_value"]
     return out
 
 
-def redact_sensitive(value: UpdatedDescription) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         out["optional_value"] = "*** Sensitive Data Redacted ***"

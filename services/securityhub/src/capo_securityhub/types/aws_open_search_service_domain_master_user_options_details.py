@@ -24,7 +24,7 @@ class AwsOpenSearchServiceDomainMasterUserOptionsDetails(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsOpenSearchServiceDomainMasterUserOptionsDetails) -> dict:
+def _serialize_json(value: AwsOpenSearchServiceDomainMasterUserOptionsDetails) -> dict:
     out: dict = {}
     if "master_user_arn" in value:
         out["MasterUserArn"] = value["master_user_arn"]
@@ -35,7 +35,7 @@ def serialize_json(value: AwsOpenSearchServiceDomainMasterUserOptionsDetails) ->
     return out
 
 
-def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainMasterUserOptionsDetails:
+def _deserialize_json(data: dict) -> AwsOpenSearchServiceDomainMasterUserOptionsDetails:
     out: AwsOpenSearchServiceDomainMasterUserOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("MasterUserArn") is not None:
         out["master_user_arn"] = data["MasterUserArn"]

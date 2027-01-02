@@ -44,7 +44,7 @@ class DescribeEnvironmentHealthResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
+def _deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
     out: DescribeEnvironmentHealthResult = {}  # type: ignore[typeddict-item]
     child_environment_name = el.find("EnvironmentName")
     if child_environment_name is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
         import capo_elastic_beanstalk.types.environment_health
 
         out["status"] = (
-            capo_elastic_beanstalk.types.environment_health.deserialize_query(
+            capo_elastic_beanstalk.types.environment_health._deserialize_query(
                 child_status
             )
         )
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
     if child_causes is not None:
         import capo_elastic_beanstalk.types.causes
 
-        out["causes"] = capo_elastic_beanstalk.types.causes.deserialize_query(
+        out["causes"] = capo_elastic_beanstalk.types.causes._deserialize_query(
             child_causes
         )
     child_application_metrics = el.find("ApplicationMetrics")
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
         import capo_elastic_beanstalk.types.application_metrics
 
         out["application_metrics"] = (
-            capo_elastic_beanstalk.types.application_metrics.deserialize_query(
+            capo_elastic_beanstalk.types.application_metrics._deserialize_query(
                 child_application_metrics
             )
         )
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
         import capo_elastic_beanstalk.types.instance_health_summary
 
         out["instances_health"] = (
-            capo_elastic_beanstalk.types.instance_health_summary.deserialize_query(
+            capo_elastic_beanstalk.types.instance_health_summary._deserialize_query(
                 child_instances_health
             )
         )
@@ -94,7 +94,7 @@ def deserialize_query(el: Element) -> DescribeEnvironmentHealthResult:
         import capo_elastic_beanstalk.types.refreshed_at
 
         out["refreshed_at"] = (
-            capo_elastic_beanstalk.types.refreshed_at.deserialize_query(
+            capo_elastic_beanstalk.types.refreshed_at._deserialize_query(
                 child_refreshed_at
             )
         )

@@ -43,7 +43,7 @@ class DescribePageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePageResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePageResult:
     out: DescribePageResult = {}  # type: ignore[typeddict-item]
     if data.get("PageArn") is not None:
         out["page_arn"] = data["PageArn"]
@@ -78,20 +78,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePageResult:
     if data.get("SentTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["sent_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["sent_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["SentTime"]
         )
     if data.get("ReadTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["read_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["read_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["ReadTime"]
         )
     if data.get("DeliveryTime") is not None:
         import capo_ssm_contacts.types.date_time
 
         out["delivery_time"] = (
-            capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
                 data["DeliveryTime"]
             )
         )

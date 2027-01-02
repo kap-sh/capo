@@ -48,7 +48,7 @@ class Pipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Pipeline:
+def _deserialize_json(data: dict) -> Pipeline:
     out: Pipeline = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Pipeline:
         import capo_elastic_transcoder.types.notifications
 
         out["notifications"] = (
-            capo_elastic_transcoder.types.notifications.deserialize_json(
+            capo_elastic_transcoder.types.notifications._deserialize_json(
                 data["Notifications"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> Pipeline:
         import capo_elastic_transcoder.types.pipeline_output_config
 
         out["content_config"] = (
-            capo_elastic_transcoder.types.pipeline_output_config.deserialize_json(
+            capo_elastic_transcoder.types.pipeline_output_config._deserialize_json(
                 data["ContentConfig"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Pipeline:
         import capo_elastic_transcoder.types.pipeline_output_config
 
         out["thumbnail_config"] = (
-            capo_elastic_transcoder.types.pipeline_output_config.deserialize_json(
+            capo_elastic_transcoder.types.pipeline_output_config._deserialize_json(
                 data["ThumbnailConfig"]
             )
         )

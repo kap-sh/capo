@@ -11,9 +11,9 @@ WriteBufferSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteBufferSize) -> str:
+def _serialize_json(value: WriteBufferSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WriteBufferSize:
+def _deserialize_json(data: str) -> WriteBufferSize:
     return cast(WriteBufferSize, data)

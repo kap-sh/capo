@@ -39,43 +39,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CloudTrailARNInvalidException":
-            raise capo_cloudtrail.errors.cloud_trail_arn_invalid_exception.CloudTrailARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.cloud_trail_arn_invalid_exception.CloudTrailARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InsightNotEnabledException":
-            raise capo_cloudtrail.errors.insight_not_enabled_exception.InsightNotEnabledException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.insight_not_enabled_exception.InsightNotEnabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_cloudtrail.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTrailNameException":
-            raise capo_cloudtrail.errors.invalid_trail_name_exception.InvalidTrailNameException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_trail_name_exception.InvalidTrailNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoManagementAccountSLRExistsException":
-            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_cloudtrail.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TrailNotFoundException":
-            raise capo_cloudtrail.errors.trail_not_found_exception.TrailNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.trail_not_found_exception.TrailNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.get_insight_selectors_response.GetInsightSelectorsResponse:
-    out: capo_cloudtrail.types.get_insight_selectors_response.GetInsightSelectorsResponse = capo_cloudtrail.types.get_insight_selectors_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.get_insight_selectors_response.GetInsightSelectorsResponse = capo_cloudtrail.types.get_insight_selectors_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -94,7 +94,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.get_insight_selectors_response.GetInsightSelectorsResponse:
-    out: capo_cloudtrail.types.get_insight_selectors_response.GetInsightSelectorsResponse = capo_cloudtrail.types.get_insight_selectors_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.get_insight_selectors_response.GetInsightSelectorsResponse = capo_cloudtrail.types.get_insight_selectors_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -145,7 +145,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.GetInsightSelectors"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.get_insight_selectors_request.serialize_aws_json_1_1(
+        capo_cloudtrail.types.get_insight_selectors_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

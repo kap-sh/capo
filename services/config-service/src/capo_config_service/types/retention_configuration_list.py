@@ -11,7 +11,7 @@ RetentionConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RetentionConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> RetentionConfigurationList:
     import capo_config_service.types.retention_configuration
 
     out: RetentionConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RetentionConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.retention_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.retention_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

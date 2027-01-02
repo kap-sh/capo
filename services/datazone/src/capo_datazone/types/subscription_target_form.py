@@ -16,14 +16,14 @@ class SubscriptionTargetForm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionTargetForm) -> dict:
+def _serialize_json(value: SubscriptionTargetForm) -> dict:
     out: dict = {}
     out["formName"] = value["form_name"]
     out["content"] = value["content"]
     return out
 
 
-def deserialize_json(data: dict) -> SubscriptionTargetForm:
+def _deserialize_json(data: dict) -> SubscriptionTargetForm:
     out: SubscriptionTargetForm = {}  # type: ignore[typeddict-item]
     if data.get("formName") is not None:
         out["form_name"] = data["formName"]

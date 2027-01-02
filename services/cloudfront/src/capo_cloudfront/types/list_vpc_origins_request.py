@@ -19,5 +19,5 @@ class ListVpcOriginsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListVpcOriginsRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ListVpcOriginsRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)

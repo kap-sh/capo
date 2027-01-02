@@ -54,7 +54,7 @@ class ResourceSharePermissionDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceSharePermissionDetail:
+def _deserialize_json(data: dict) -> ResourceSharePermissionDetail:
     out: ResourceSharePermissionDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -72,20 +72,20 @@ def deserialize_json(data: dict) -> ResourceSharePermissionDetail:
         import capo_ram.types.permission_template_parameter_declaration_list
 
         out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_declaration_list.deserialize_json(
+            capo_ram.types.permission_template_parameter_declaration_list._deserialize_json(
                 data["permissionTemplateParameters"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_ram.types.date_time
 
-        out["creation_time"] = capo_ram.types.date_time.deserialize_json(
+        out["creation_time"] = capo_ram.types.date_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_ram.types.date_time
 
-        out["last_updated_time"] = capo_ram.types.date_time.deserialize_json(
+        out["last_updated_time"] = capo_ram.types.date_time._deserialize_json(
             data["lastUpdatedTime"]
         )
     if data.get("isResourceTypeDefault") is not None:
@@ -93,29 +93,29 @@ def deserialize_json(data: dict) -> ResourceSharePermissionDetail:
     if data.get("permissionType") is not None:
         import capo_ram.types.permission_type
 
-        out["permission_type"] = capo_ram.types.permission_type.deserialize_json(
+        out["permission_type"] = capo_ram.types.permission_type._deserialize_json(
             data["permissionType"]
         )
     if data.get("featureSet") is not None:
         import capo_ram.types.permission_feature_set
 
-        out["feature_set"] = capo_ram.types.permission_feature_set.deserialize_json(
+        out["feature_set"] = capo_ram.types.permission_feature_set._deserialize_json(
             data["featureSet"]
         )
     if data.get("status") is not None:
         import capo_ram.types.permission_status
 
-        out["status"] = capo_ram.types.permission_status.deserialize_json(
+        out["status"] = capo_ram.types.permission_status._deserialize_json(
             data["status"]
         )
     if data.get("tags") is not None:
         import capo_ram.types.tag_list
 
-        out["tags"] = capo_ram.types.tag_list.deserialize_json(data["tags"])
+        out["tags"] = capo_ram.types.tag_list._deserialize_json(data["tags"])
     if data.get("resourceOwner") is not None:
         import capo_ram.types.resource_owner
 
-        out["resource_owner"] = capo_ram.types.resource_owner.deserialize_json(
+        out["resource_owner"] = capo_ram.types.resource_owner._deserialize_json(
             data["resourceOwner"]
         )
     return out

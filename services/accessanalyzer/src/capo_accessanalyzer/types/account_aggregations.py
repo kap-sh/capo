@@ -11,7 +11,7 @@ AccountAggregations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountAggregations:
+def _deserialize_json(data: list) -> AccountAggregations:
     import capo_accessanalyzer.types.finding_aggregation_account_details
 
     out: AccountAggregations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AccountAggregations:
         if item is None:
             continue
         out.append(
-            capo_accessanalyzer.types.finding_aggregation_account_details.deserialize_json(
+            capo_accessanalyzer.types.finding_aggregation_account_details._deserialize_json(
                 item
             )
         )

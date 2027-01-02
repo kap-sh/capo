@@ -28,7 +28,7 @@ class ListTopicReviewedAnswersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTopicReviewedAnswersResponse:
+def _deserialize_json(data: dict) -> ListTopicReviewedAnswersResponse:
     out: ListTopicReviewedAnswersResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ListTopicReviewedAnswersResponse:
     if data.get("Answers") is not None:
         import capo_quicksight.types.topic_reviewed_answers
 
-        out["answers"] = capo_quicksight.types.topic_reviewed_answers.deserialize_json(
+        out["answers"] = capo_quicksight.types.topic_reviewed_answers._deserialize_json(
             data["Answers"]
         )
     if data.get("RequestId") is not None:
@@ -45,12 +45,12 @@ def deserialize_json(data: dict) -> ListTopicReviewedAnswersResponse:
     return out
 
 
-def redact_sensitive(value: ListTopicReviewedAnswersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListTopicReviewedAnswersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "answers" in value:
         import capo_quicksight.types.topic_reviewed_answers
 
-        out["answers"] = capo_quicksight.types.topic_reviewed_answers.redact_sensitive(
+        out["answers"] = capo_quicksight.types.topic_reviewed_answers._redact_sensitive(
             value["answers"]
         )
     return out

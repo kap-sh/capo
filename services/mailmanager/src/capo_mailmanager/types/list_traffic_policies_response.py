@@ -19,13 +19,13 @@ class ListTrafficPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTrafficPoliciesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTrafficPoliciesResponse:
     out: ListTrafficPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicies") is not None:
         import capo_mailmanager.types.traffic_policy_list
 
         out["traffic_policies"] = (
-            capo_mailmanager.types.traffic_policy_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.traffic_policy_list._deserialize_aws_json_1_0(
                 data["TrafficPolicies"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListTrafficPoliciesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTrafficPoliciesResponse:
+def _deserialize_cbor(data: dict) -> ListTrafficPoliciesResponse:
     out: ListTrafficPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicies") is not None:
         import capo_mailmanager.types.traffic_policy_list
 
         out["traffic_policies"] = (
-            capo_mailmanager.types.traffic_policy_list.deserialize_cbor(
+            capo_mailmanager.types.traffic_policy_list._deserialize_cbor(
                 data["TrafficPolicies"]
             )
         )

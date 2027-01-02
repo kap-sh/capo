@@ -210,7 +210,7 @@ class fisClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[fisClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -306,7 +306,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExperimentTemplate")
         )
         input_: capo_fis.types.create_experiment_template_request.CreateExperimentTemplateRequest = {
@@ -380,7 +380,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTargetAccountConfiguration")
         )
         input_: capo_fis.types.create_target_account_configuration_request.CreateTargetAccountConfigurationRequest = {
@@ -433,7 +433,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExperimentTemplate")
         )
         input_: capo_fis.types.delete_experiment_template_request.DeleteExperimentTemplateRequest = {
@@ -481,7 +481,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTargetAccountConfiguration")
         )
         input_: capo_fis.types.delete_target_account_configuration_request.DeleteTargetAccountConfigurationRequest = {
@@ -526,7 +526,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAction")
         )
         input_: capo_fis.types.get_action_request.GetActionRequest = {"id": id}
@@ -570,7 +570,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExperiment")
         )
         input_: capo_fis.types.get_experiment_request.GetExperimentRequest = {"id": id}
@@ -616,7 +616,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetExperimentTargetAccountConfiguration"),
         )
@@ -666,7 +666,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExperimentTemplate")
         )
         input_: capo_fis.types.get_experiment_template_request.GetExperimentTemplateRequest = {
@@ -711,7 +711,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSafetyLever")
         )
         input_: capo_fis.types.get_safety_lever_request.GetSafetyLeverRequest = {
@@ -759,7 +759,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTargetAccountConfiguration")
         )
         input_: capo_fis.types.get_target_account_configuration_request.GetTargetAccountConfigurationRequest = {
@@ -808,7 +808,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTargetResourceType")
         )
         input_: capo_fis.types.get_target_resource_type_request.GetTargetResourceTypeRequest = {
@@ -857,7 +857,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActions")
         )
         input_: capo_fis.types.list_actions_request.ListActionsRequest = {}
@@ -937,7 +937,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperimentResolvedTargets")
         )
         input_: capo_fis.types.list_experiment_resolved_targets_request.ListExperimentResolvedTargetsRequest = {
@@ -1024,7 +1024,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperiments")
         )
         input_: capo_fis.types.list_experiments_request.ListExperimentsRequest = {}
@@ -1104,7 +1104,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListExperimentTargetAccountConfigurations"),
         )
@@ -1156,7 +1156,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperimentTemplates")
         )
         input_: capo_fis.types.list_experiment_templates_request.ListExperimentTemplatesRequest = {}
@@ -1228,7 +1228,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_fis.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1280,7 +1280,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetAccountConfigurations")
         )
         input_: capo_fis.types.list_target_account_configurations_request.ListTargetAccountConfigurationsRequest = {
@@ -1359,7 +1359,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetResourceTypes")
         )
         input_: capo_fis.types.list_target_resource_types_request.ListTargetResourceTypesRequest = {}
@@ -1441,7 +1441,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExperiment")
         )
         input_: capo_fis.types.start_experiment_request.StartExperimentRequest = {
@@ -1494,7 +1494,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopExperiment")
         )
         input_: capo_fis.types.stop_experiment_request.StopExperimentRequest = {
@@ -1540,7 +1540,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_fis.types.tag_resource_request.TagResourceRequest = {
@@ -1587,7 +1587,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_fis.types.untag_resource_request.UntagResourceRequest = {
@@ -1666,7 +1666,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExperimentTemplate")
         )
         input_: capo_fis.types.update_experiment_template_request.UpdateExperimentTemplateRequest = {
@@ -1731,7 +1731,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSafetyLeverState")
         )
         input_: capo_fis.types.update_safety_lever_state_request.UpdateSafetyLeverStateRequest = {
@@ -1786,7 +1786,7 @@ class fisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTargetAccountConfiguration")
         )
         input_: capo_fis.types.update_target_account_configuration_request.UpdateTargetAccountConfigurationRequest = {

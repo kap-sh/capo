@@ -22,12 +22,12 @@ class UpdateMicrovmImageVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMicrovmImageVersionRequest) -> dict:
+def _serialize_json(value: UpdateMicrovmImageVersionRequest) -> dict:
     out: dict = {}
     import capo_lambda_microvms.types.microvm_image_version_status
 
     out["status"] = (
-        capo_lambda_microvms.types.microvm_image_version_status.serialize_json(
+        capo_lambda_microvms.types.microvm_image_version_status._serialize_json(
             value["status"]
         )
     )

@@ -18,13 +18,13 @@ class DescribeAutoScalingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAutoScalingConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAutoScalingConfigurationResponse:
     out: DescribeAutoScalingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoScalingConfiguration") is not None:
         import capo_apprunner.types.auto_scaling_configuration
 
         out["auto_scaling_configuration"] = (
-            capo_apprunner.types.auto_scaling_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.auto_scaling_configuration._deserialize_aws_json_1_0(
                 data["AutoScalingConfiguration"]
             )
         )

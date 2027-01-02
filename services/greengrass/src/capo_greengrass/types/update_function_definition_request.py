@@ -16,7 +16,7 @@ class UpdateFunctionDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateFunctionDefinitionRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

@@ -20,12 +20,12 @@ class DescribeVPCConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeVPCConnectionResponse:
+def _deserialize_json(data: dict) -> DescribeVPCConnectionResponse:
     out: DescribeVPCConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("VPCConnection") is not None:
         import capo_quicksight.types.vpc_connection
 
-        out["vpc_connection"] = capo_quicksight.types.vpc_connection.deserialize_json(
+        out["vpc_connection"] = capo_quicksight.types.vpc_connection._deserialize_json(
             data["VPCConnection"]
         )
     if data.get("RequestId") is not None:

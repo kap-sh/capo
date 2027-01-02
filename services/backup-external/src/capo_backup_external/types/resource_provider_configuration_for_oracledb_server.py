@@ -13,13 +13,13 @@ class ResourceProviderConfigurationForOracledbServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderConfigurationForOracledbServer) -> dict:
+def _serialize_json(value: ResourceProviderConfigurationForOracledbServer) -> dict:
     out: dict = {}
     out["Endpoint"] = value["endpoint"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceProviderConfigurationForOracledbServer:
+def _deserialize_json(data: dict) -> ResourceProviderConfigurationForOracledbServer:
     out: ResourceProviderConfigurationForOracledbServer = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

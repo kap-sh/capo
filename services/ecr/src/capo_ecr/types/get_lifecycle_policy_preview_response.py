@@ -40,7 +40,7 @@ class GetLifecyclePolicyPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewResponse:
     out: GetLifecyclePolicyPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewResponse:
         import capo_ecr.types.lifecycle_policy_preview_status
 
         out["status"] = (
-            capo_ecr.types.lifecycle_policy_preview_status.deserialize_aws_json_1_1(
+            capo_ecr.types.lifecycle_policy_preview_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewResponse:
         import capo_ecr.types.lifecycle_policy_preview_result_list
 
         out["preview_results"] = (
-            capo_ecr.types.lifecycle_policy_preview_result_list.deserialize_aws_json_1_1(
+            capo_ecr.types.lifecycle_policy_preview_result_list._deserialize_aws_json_1_1(
                 data["previewResults"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewResponse:
         import capo_ecr.types.lifecycle_policy_preview_summary
 
         out["summary"] = (
-            capo_ecr.types.lifecycle_policy_preview_summary.deserialize_aws_json_1_1(
+            capo_ecr.types.lifecycle_policy_preview_summary._deserialize_aws_json_1_1(
                 data["summary"]
             )
         )

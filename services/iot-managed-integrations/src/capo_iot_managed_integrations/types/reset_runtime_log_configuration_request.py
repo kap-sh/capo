@@ -16,6 +16,6 @@ class ResetRuntimeLogConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetRuntimeLogConfigurationRequest) -> dict:
+def _serialize_json(value: ResetRuntimeLogConfigurationRequest) -> dict:
     out: dict = {}
     return out

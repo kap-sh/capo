@@ -21,24 +21,24 @@ class EvaluationFormMetricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormMetricConfiguration) -> dict:
+def _serialize_json(value: EvaluationFormMetricConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_metric_type
 
-    out["MetricType"] = capo_connect.types.evaluation_form_metric_type.serialize_json(
+    out["MetricType"] = capo_connect.types.evaluation_form_metric_type._serialize_json(
         value["metric_type"]
     )
     out["MetricName"] = value["metric_name"]
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormMetricConfiguration:
+def _deserialize_json(data: dict) -> EvaluationFormMetricConfiguration:
     out: EvaluationFormMetricConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MetricType") is not None:
         import capo_connect.types.evaluation_form_metric_type
 
         out["metric_type"] = (
-            capo_connect.types.evaluation_form_metric_type.deserialize_json(
+            capo_connect.types.evaluation_form_metric_type._deserialize_json(
                 data["MetricType"]
             )
         )

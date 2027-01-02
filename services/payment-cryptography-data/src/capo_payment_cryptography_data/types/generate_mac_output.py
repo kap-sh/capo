@@ -27,7 +27,7 @@ class GenerateMacOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateMacOutput:
+def _deserialize_json(data: dict) -> GenerateMacOutput:
     out: GenerateMacOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GenerateMacOutput:
     return out
 
 
-def redact_sensitive(value: GenerateMacOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateMacOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mac" in value:
         out["mac"] = "*** Sensitive Data Redacted ***"

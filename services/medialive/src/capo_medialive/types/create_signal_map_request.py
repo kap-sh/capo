@@ -40,13 +40,13 @@ class CreateSignalMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSignalMapRequest) -> dict:
+def _serialize_json(value: CreateSignalMapRequest) -> dict:
     out: dict = {}
     if "cloud_watch_alarm_template_group_identifiers" in value:
         import capo_medialive.types.__list_of__string_pattern_s
 
         out["cloudWatchAlarmTemplateGroupIdentifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.serialize_json(
+            capo_medialive.types.__list_of__string_pattern_s._serialize_json(
                 value["cloud_watch_alarm_template_group_identifiers"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: CreateSignalMapRequest) -> dict:
         import capo_medialive.types.__list_of__string_pattern_s
 
         out["eventBridgeRuleTemplateGroupIdentifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.serialize_json(
+            capo_medialive.types.__list_of__string_pattern_s._serialize_json(
                 value["event_bridge_rule_template_group_identifiers"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: CreateSignalMapRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tag_map
 
-        out["tags"] = capo_medialive.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tag_map._serialize_json(value["tags"])
     if "request_id" in value:
         out["requestId"] = value["request_id"]
     return out

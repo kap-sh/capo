@@ -82,7 +82,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SwapEnvironmentCNAMEs"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.swap_environment_cnam_es_message.serialize_query(
+    capo_elastic_beanstalk.types.swap_environment_cnam_es_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

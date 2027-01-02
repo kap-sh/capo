@@ -17,7 +17,7 @@ class CreateIntegrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIntegrationWorkflowResponse:
+def _deserialize_json(data: dict) -> CreateIntegrationWorkflowResponse:
     out: CreateIntegrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowId") is not None:
         out["workflow_id"] = data["WorkflowId"]

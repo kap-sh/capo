@@ -11,7 +11,7 @@ CreditAllocationHistoryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CreditAllocationHistoryList:
+def _deserialize_aws_json_1_0(data: list) -> CreditAllocationHistoryList:
     import capo_billing.types.credit_allocation_history_entry
 
     out: CreditAllocationHistoryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CreditAllocationHistoryList:
         if item is None:
             continue
         out.append(
-            capo_billing.types.credit_allocation_history_entry.deserialize_aws_json_1_0(
+            capo_billing.types.credit_allocation_history_entry._deserialize_aws_json_1_0(
                 item
             )
         )

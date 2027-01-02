@@ -11,7 +11,7 @@ DestinationListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DestinationListDefinition:
+def _deserialize_json(data: list) -> DestinationListDefinition:
     import capo_iot_managed_integrations.types.destination_summary
 
     out: DestinationListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DestinationListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.destination_summary.deserialize_json(
+            capo_iot_managed_integrations.types.destination_summary._deserialize_json(
                 item
             )
         )

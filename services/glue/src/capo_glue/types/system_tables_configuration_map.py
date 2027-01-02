@@ -13,14 +13,14 @@ SystemTablesConfigurationMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: SystemTablesConfigurationMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: SystemTablesConfigurationMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SystemTablesConfigurationMap:
+def _deserialize_aws_json_1_1(data: dict) -> SystemTablesConfigurationMap:
     out: SystemTablesConfigurationMap = {}
     for key, value in data.items():
         if value is None:

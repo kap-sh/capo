@@ -13,7 +13,7 @@ ProcessorFeatureList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ProcessorFeatureList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.processor_feature
@@ -22,21 +22,21 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.processor_feature.serialize_query(
+        capo_rds.types.processor_feature._serialize_query(
             item, pairs, f"{prefix}.ProcessorFeature.{n}"
         )
 
 
-def deserialize_query(el: Element) -> ProcessorFeatureList:
+def _deserialize_query(el: Element) -> ProcessorFeatureList:
     import capo_rds.types.processor_feature
 
     out: ProcessorFeatureList = []
     for child in el.findall("ProcessorFeature"):
-        out.append(capo_rds.types.processor_feature.deserialize_query(child))
+        out.append(capo_rds.types.processor_feature._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ProcessorFeatureList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.processor_feature
@@ -45,13 +45,13 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.processor_feature.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_rds.types.processor_feature._serialize_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ProcessorFeatureList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ProcessorFeatureList:
     import capo_rds.types.processor_feature
 
     out: ProcessorFeatureList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.processor_feature.deserialize_query(child))
+        out.append(capo_rds.types.processor_feature._deserialize_query(child))
     return out

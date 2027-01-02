@@ -9,9 +9,9 @@ SpreadLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpreadLevel) -> str:
+def _serialize_json(value: SpreadLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SpreadLevel:
+def _deserialize_json(data: str) -> SpreadLevel:
     return cast(SpreadLevel, data)

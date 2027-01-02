@@ -19,13 +19,13 @@ class ListDevEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDevEndpointsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDevEndpointsResponse:
     out: ListDevEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DevEndpointNames") is not None:
         import capo_glue.types.dev_endpoint_name_list
 
         out["dev_endpoint_names"] = (
-            capo_glue.types.dev_endpoint_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.dev_endpoint_name_list._deserialize_aws_json_1_1(
                 data["DevEndpointNames"]
             )
         )

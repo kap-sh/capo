@@ -27,7 +27,7 @@ class TestGridProject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestGridProject:
+def _deserialize_aws_json_1_1(data: dict) -> TestGridProject:
     out: TestGridProject = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_1(data: dict) -> TestGridProject:
         import capo_device_farm.types.test_grid_vpc_config
 
         out["vpc_config"] = (
-            capo_device_farm.types.test_grid_vpc_config.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_vpc_config._deserialize_aws_json_1_1(
                 data["vpcConfig"]
             )
         )
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     return out

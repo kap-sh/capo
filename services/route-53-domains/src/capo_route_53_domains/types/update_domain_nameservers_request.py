@@ -20,7 +20,7 @@ class UpdateDomainNameserversRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDomainNameserversRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDomainNameserversRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "fi_auth_key" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: UpdateDomainNameserversRequest) -> dict:
     import capo_route_53_domains.types.nameserver_list
 
     out["Nameservers"] = (
-        capo_route_53_domains.types.nameserver_list.serialize_aws_json_1_1(
+        capo_route_53_domains.types.nameserver_list._serialize_aws_json_1_1(
             value["nameservers"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_aws_json_1_1(value: UpdateDomainNameserversRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDomainNameserversRequest) -> dict:
+def _serialize_cbor(value: UpdateDomainNameserversRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "fi_auth_key" in value:
         out["FIAuthKey"] = value["fi_auth_key"]
     import capo_route_53_domains.types.nameserver_list
 
-    out["Nameservers"] = capo_route_53_domains.types.nameserver_list.serialize_cbor(
+    out["Nameservers"] = capo_route_53_domains.types.nameserver_list._serialize_cbor(
         value["nameservers"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateDomainNameserversRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDomainNameserversRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fi_auth_key" in value:
         out["fi_auth_key"] = "*** Sensitive Data Redacted ***"

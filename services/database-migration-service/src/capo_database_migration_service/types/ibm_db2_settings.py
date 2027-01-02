@@ -63,7 +63,7 @@ class IBMDb2Settings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IBMDb2Settings) -> dict:
+def _serialize_aws_json_1_1(value: IBMDb2Settings) -> dict:
     out: dict = {}
     if "database_name" in value:
         out["DatabaseName"] = value["database_name"]
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: IBMDb2Settings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IBMDb2Settings:
+def _deserialize_aws_json_1_1(data: dict) -> IBMDb2Settings:
     out: IBMDb2Settings = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> IBMDb2Settings:
     return out
 
 
-def redact_sensitive(value: IBMDb2Settings) -> dict[str, Any]:
+def _redact_sensitive(value: IBMDb2Settings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

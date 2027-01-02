@@ -10,9 +10,9 @@ Mpeg2DynamicSubGop: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2DynamicSubGop) -> str:
+def _serialize_json(value: Mpeg2DynamicSubGop) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2DynamicSubGop:
+def _deserialize_json(data: str) -> Mpeg2DynamicSubGop:
     return cast(Mpeg2DynamicSubGop, data)

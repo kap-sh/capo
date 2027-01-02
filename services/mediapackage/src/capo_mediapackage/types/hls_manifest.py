@@ -42,12 +42,12 @@ class HlsManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HlsManifest:
+def _deserialize_json(data: dict) -> HlsManifest:
     out: HlsManifest = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:
         import capo_mediapackage.types.ad_markers
 
-        out["ad_markers"] = capo_mediapackage.types.ad_markers.deserialize_json(
+        out["ad_markers"] = capo_mediapackage.types.ad_markers._deserialize_json(
             data["adMarkers"]
         )
     if data.get("id") is not None:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> HlsManifest:
     if data.get("playlistType") is not None:
         import capo_mediapackage.types.playlist_type
 
-        out["playlist_type"] = capo_mediapackage.types.playlist_type.deserialize_json(
+        out["playlist_type"] = capo_mediapackage.types.playlist_type._deserialize_json(
             data["playlistType"]
         )
     if data.get("playlistWindowSeconds") is not None:
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> HlsManifest:
     if data.get("adTriggers") is not None:
         import capo_mediapackage.types.ad_triggers
 
-        out["ad_triggers"] = capo_mediapackage.types.ad_triggers.deserialize_json(
+        out["ad_triggers"] = capo_mediapackage.types.ad_triggers._deserialize_json(
             data["adTriggers"]
         )
     if data.get("adsOnDeliveryRestrictions") is not None:
         import capo_mediapackage.types.ads_on_delivery_restrictions
 
         out["ads_on_delivery_restrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.deserialize_json(
+            capo_mediapackage.types.ads_on_delivery_restrictions._deserialize_json(
                 data["adsOnDeliveryRestrictions"]
             )
         )

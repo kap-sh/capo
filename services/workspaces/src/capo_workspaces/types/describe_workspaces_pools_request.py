@@ -25,13 +25,13 @@ class DescribeWorkspacesPoolsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspacesPoolsRequest) -> dict:
     out: dict = {}
     if "pool_ids" in value:
         import capo_workspaces.types.workspaces_pool_ids
 
         out["PoolIds"] = (
-            capo_workspaces.types.workspaces_pool_ids.serialize_aws_json_1_1(
+            capo_workspaces.types.workspaces_pool_ids._serialize_aws_json_1_1(
                 value["pool_ids"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsRequest) -> dict:
         import capo_workspaces.types.describe_workspaces_pools_filters
 
         out["Filters"] = (
-            capo_workspaces.types.describe_workspaces_pools_filters.serialize_aws_json_1_1(
+            capo_workspaces.types.describe_workspaces_pools_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -51,19 +51,19 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesPoolsRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspacesPoolsRequest) -> dict:
     out: dict = {}
     if "pool_ids" in value:
         import capo_workspaces.types.workspaces_pool_ids
 
-        out["PoolIds"] = capo_workspaces.types.workspaces_pool_ids.serialize_cbor(
+        out["PoolIds"] = capo_workspaces.types.workspaces_pool_ids._serialize_cbor(
             value["pool_ids"]
         )
     if "filters" in value:
         import capo_workspaces.types.describe_workspaces_pools_filters
 
         out["Filters"] = (
-            capo_workspaces.types.describe_workspaces_pools_filters.serialize_cbor(
+            capo_workspaces.types.describe_workspaces_pools_filters._serialize_cbor(
                 value["filters"]
             )
         )

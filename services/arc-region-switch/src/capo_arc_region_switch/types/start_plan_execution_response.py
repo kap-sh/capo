@@ -23,7 +23,7 @@ class StartPlanExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartPlanExecutionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartPlanExecutionResponse:
     out: StartPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartPlanExecutionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartPlanExecutionResponse:
+def _deserialize_cbor(data: dict) -> StartPlanExecutionResponse:
     out: StartPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]

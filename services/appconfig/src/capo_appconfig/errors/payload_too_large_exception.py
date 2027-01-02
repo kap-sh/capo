@@ -21,14 +21,14 @@ class PayloadTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PayloadTooLargeException_:
+def _deserialize_json(data: dict) -> PayloadTooLargeException_:
     out: PayloadTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("Measure") is not None:
         import capo_appconfig.types.bytes_measure
 
-        out["measure"] = capo_appconfig.types.bytes_measure.deserialize_json(
+        out["measure"] = capo_appconfig.types.bytes_measure._deserialize_json(
             data["Measure"]
         )
     if data.get("Limit") is not None:
@@ -65,7 +65,7 @@ class PayloadTooLargeException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "PayloadTooLargeException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

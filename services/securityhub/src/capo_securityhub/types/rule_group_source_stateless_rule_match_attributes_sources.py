@@ -16,14 +16,14 @@ class RuleGroupSourceStatelessRuleMatchAttributesSources(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributesSources) -> dict:
+def _serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributesSources) -> dict:
     out: dict = {}
     if "address_definition" in value:
         out["AddressDefinition"] = value["address_definition"]
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributesSources:
+def _deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributesSources:
     out: RuleGroupSourceStatelessRuleMatchAttributesSources = {}  # type: ignore[typeddict-item]
     if data.get("AddressDefinition") is not None:
         out["address_definition"] = data["AddressDefinition"]

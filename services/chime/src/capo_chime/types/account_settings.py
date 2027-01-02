@@ -16,7 +16,7 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountSettings) -> dict:
+def _serialize_json(value: AccountSettings) -> dict:
     out: dict = {}
     if "disable_remote_control" in value:
         out["DisableRemoteControl"] = value["disable_remote_control"]
@@ -25,7 +25,7 @@ def serialize_json(value: AccountSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AccountSettings:
+def _deserialize_json(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("DisableRemoteControl") is not None:
         out["disable_remote_control"] = data["DisableRemoteControl"]

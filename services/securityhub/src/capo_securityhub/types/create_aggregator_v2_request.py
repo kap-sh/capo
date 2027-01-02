@@ -25,20 +25,20 @@ class CreateAggregatorV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAggregatorV2Request) -> dict:
+def _serialize_json(value: CreateAggregatorV2Request) -> dict:
     out: dict = {}
     if "region_linking_mode" in value:
         out["RegionLinkingMode"] = value["region_linking_mode"]
     if "linked_regions" in value:
         import capo_securityhub.types.string_list
 
-        out["LinkedRegions"] = capo_securityhub.types.string_list.serialize_json(
+        out["LinkedRegions"] = capo_securityhub.types.string_list._serialize_json(
             value["linked_regions"]
         )
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

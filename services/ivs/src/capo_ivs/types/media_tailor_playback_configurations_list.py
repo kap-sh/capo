@@ -11,18 +11,18 @@ MediaTailorPlaybackConfigurationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaTailorPlaybackConfigurationsList) -> list:
+def _serialize_json(value: MediaTailorPlaybackConfigurationsList) -> list:
     import capo_ivs.types.media_tailor_playback_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_ivs.types.media_tailor_playback_configuration.serialize_json(item)
+            capo_ivs.types.media_tailor_playback_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MediaTailorPlaybackConfigurationsList:
+def _deserialize_json(data: list) -> MediaTailorPlaybackConfigurationsList:
     import capo_ivs.types.media_tailor_playback_configuration
 
     out: MediaTailorPlaybackConfigurationsList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> MediaTailorPlaybackConfigurationsList:
         if item is None:
             continue
         out.append(
-            capo_ivs.types.media_tailor_playback_configuration.deserialize_json(item)
+            capo_ivs.types.media_tailor_playback_configuration._deserialize_json(item)
         )
     return out

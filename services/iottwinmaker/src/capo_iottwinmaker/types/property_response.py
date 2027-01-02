@@ -24,20 +24,20 @@ class PropertyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyResponse:
+def _deserialize_json(data: dict) -> PropertyResponse:
     out: PropertyResponse = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         import capo_iottwinmaker.types.property_definition_response
 
         out["definition"] = (
-            capo_iottwinmaker.types.property_definition_response.deserialize_json(
+            capo_iottwinmaker.types.property_definition_response._deserialize_json(
                 data["definition"]
             )
         )
     if data.get("value") is not None:
         import capo_iottwinmaker.types.data_value
 
-        out["value"] = capo_iottwinmaker.types.data_value.deserialize_json(
+        out["value"] = capo_iottwinmaker.types.data_value._deserialize_json(
             data["value"]
         )
     if data.get("areAllPropertyValuesReturned") is not None:

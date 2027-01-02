@@ -20,17 +20,17 @@ class UpdateInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInstruction) -> dict:
+def _serialize_json(value: UpdateInstruction) -> dict:
     out: dict = {}
     out["action"] = value["action"]
     out["role"] = value["role"]
     import capo_grafana.types.user_list
 
-    out["users"] = capo_grafana.types.user_list.serialize_json(value["users"])
+    out["users"] = capo_grafana.types.user_list._serialize_json(value["users"])
     return out
 
 
-def deserialize_json(data: dict) -> UpdateInstruction:
+def _deserialize_json(data: dict) -> UpdateInstruction:
     out: UpdateInstruction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> UpdateInstruction:
     if data.get("users") is not None:
         import capo_grafana.types.user_list
 
-        out["users"] = capo_grafana.types.user_list.deserialize_json(data["users"])
+        out["users"] = capo_grafana.types.user_list._deserialize_json(data["users"])
     else:
         out["users"] = []
     return out

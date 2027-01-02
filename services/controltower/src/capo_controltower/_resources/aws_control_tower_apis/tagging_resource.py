@@ -70,7 +70,7 @@ class TaggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_controltower.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -119,7 +119,7 @@ class TaggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_controltower.types.tag_resource_input.TagResourceInput = {
@@ -169,7 +169,7 @@ class TaggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_controltower.types.untag_resource_input.UntagResourceInput = {
@@ -223,7 +223,7 @@ class AsyncTaggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_controltower.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -273,7 +273,7 @@ class AsyncTaggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_controltower.types.tag_resource_input.TagResourceInput = {
@@ -324,7 +324,7 @@ class AsyncTaggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_controltower.types.untag_resource_input.UntagResourceInput = {

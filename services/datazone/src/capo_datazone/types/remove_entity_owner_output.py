@@ -8,6 +8,6 @@ class RemoveEntityOwnerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveEntityOwnerOutput:
+def _deserialize_json(data: dict) -> RemoveEntityOwnerOutput:
     out: RemoveEntityOwnerOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -21,13 +21,13 @@ class SubscriptionLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubscriptionLimits:
+def _deserialize_aws_json_1_1(data: dict) -> SubscriptionLimits:
     out: SubscriptionLimits = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionLimits") is not None:
         import capo_shield.types.protection_limits
 
         out["protection_limits"] = (
-            capo_shield.types.protection_limits.deserialize_aws_json_1_1(
+            capo_shield.types.protection_limits._deserialize_aws_json_1_1(
                 data["ProtectionLimits"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionLimits:
         import capo_shield.types.protection_group_limits
 
         out["protection_group_limits"] = (
-            capo_shield.types.protection_group_limits.deserialize_aws_json_1_1(
+            capo_shield.types.protection_group_limits._deserialize_aws_json_1_1(
                 data["ProtectionGroupLimits"]
             )
         )
@@ -49,13 +49,15 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SubscriptionLimits:
+def _deserialize_cbor(data: dict) -> SubscriptionLimits:
     out: SubscriptionLimits = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionLimits") is not None:
         import capo_shield.types.protection_limits
 
-        out["protection_limits"] = capo_shield.types.protection_limits.deserialize_cbor(
-            data["ProtectionLimits"]
+        out["protection_limits"] = (
+            capo_shield.types.protection_limits._deserialize_cbor(
+                data["ProtectionLimits"]
+            )
         )
     else:
         raise DeserializationError("SubscriptionLimits.protection_limits required")
@@ -63,7 +65,7 @@ def deserialize_cbor(data: dict) -> SubscriptionLimits:
         import capo_shield.types.protection_group_limits
 
         out["protection_group_limits"] = (
-            capo_shield.types.protection_group_limits.deserialize_cbor(
+            capo_shield.types.protection_group_limits._deserialize_cbor(
                 data["ProtectionGroupLimits"]
             )
         )

@@ -11,21 +11,21 @@ SensitiveDataResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataResultList) -> list:
+def _serialize_json(value: SensitiveDataResultList) -> list:
     import capo_securityhub.types.sensitive_data_result
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.sensitive_data_result.serialize_json(item))
+        out.append(capo_securityhub.types.sensitive_data_result._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SensitiveDataResultList:
+def _deserialize_json(data: list) -> SensitiveDataResultList:
     import capo_securityhub.types.sensitive_data_result
 
     out: SensitiveDataResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.sensitive_data_result.deserialize_json(item))
+        out.append(capo_securityhub.types.sensitive_data_result._deserialize_json(item))
     return out

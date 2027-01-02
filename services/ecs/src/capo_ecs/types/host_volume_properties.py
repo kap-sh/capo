@@ -14,14 +14,14 @@ class HostVolumeProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HostVolumeProperties) -> dict:
+def _serialize_aws_json_1_1(value: HostVolumeProperties) -> dict:
     out: dict = {}
     if "source_path" in value:
         out["sourcePath"] = value["source_path"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HostVolumeProperties:
+def _deserialize_aws_json_1_1(data: dict) -> HostVolumeProperties:
     out: HostVolumeProperties = {}  # type: ignore[typeddict-item]
     if data.get("sourcePath") is not None:
         out["source_path"] = data["sourcePath"]

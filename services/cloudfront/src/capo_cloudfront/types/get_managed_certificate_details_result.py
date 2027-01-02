@@ -18,14 +18,14 @@ class GetManagedCertificateDetailsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetManagedCertificateDetailsResult:
+def _deserialize_xml(el: Element) -> GetManagedCertificateDetailsResult:
     out: GetManagedCertificateDetailsResult = {}  # type: ignore[typeddict-item]
     child_managed_certificate_details = el.find("ManagedCertificateDetails")
     if child_managed_certificate_details is not None:
         import capo_cloudfront.types.managed_certificate_details
 
         out["managed_certificate_details"] = (
-            capo_cloudfront.types.managed_certificate_details.deserialize_xml(
+            capo_cloudfront.types.managed_certificate_details._deserialize_xml(
                 child_managed_certificate_details
             )
         )

@@ -23,7 +23,7 @@ class EffectivePolicyValidationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EffectivePolicyValidationError:
+def _deserialize_aws_json_1_1(data: dict) -> EffectivePolicyValidationError:
     out: EffectivePolicyValidationError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> EffectivePolicyValidationError:
         import capo_organizations.types.policy_ids
 
         out["contributing_policies"] = (
-            capo_organizations.types.policy_ids.deserialize_aws_json_1_1(
+            capo_organizations.types.policy_ids._deserialize_aws_json_1_1(
                 data["ContributingPolicies"]
             )
         )

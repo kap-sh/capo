@@ -9,9 +9,9 @@ WirelessDeviceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessDeviceType) -> str:
+def _serialize_json(value: WirelessDeviceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WirelessDeviceType:
+def _deserialize_json(data: str) -> WirelessDeviceType:
     return cast(WirelessDeviceType, data)

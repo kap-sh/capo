@@ -35,7 +35,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobArn") is not None:
         out["job_arn"] = data["JobArn"]
@@ -45,42 +45,42 @@ def deserialize_aws_json_1_1(data: dict) -> JobSummary:
         import capo_sagemaker.types.job_category
 
         out["job_category"] = (
-            capo_sagemaker.types.job_category.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_category._deserialize_aws_json_1_1(
                 data["JobCategory"]
             )
         )
     if data.get("JobStatus") is not None:
         import capo_sagemaker.types.job_status
 
-        out["job_status"] = capo_sagemaker.types.job_status.deserialize_aws_json_1_1(
+        out["job_status"] = capo_sagemaker.types.job_status._deserialize_aws_json_1_1(
             data["JobStatus"]
         )
     if data.get("JobSecondaryStatus") is not None:
         import capo_sagemaker.types.job_secondary_status
 
         out["job_secondary_status"] = (
-            capo_sagemaker.types.job_secondary_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_secondary_status._deserialize_aws_json_1_1(
                 data["JobSecondaryStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     return out

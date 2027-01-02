@@ -23,7 +23,7 @@ class WafApiSecurityEventDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WafApiSecurityEventDetail:
+def _deserialize_json(data: dict) -> WafApiSecurityEventDetail:
     out: WafApiSecurityEventDetail = {}  # type: ignore[typeddict-item]
     if data.get("label") is not None:
         out["label"] = data["label"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> WafApiSecurityEventDetail:
     if data.get("confidence") is not None:
         import capo_apiportal.types.confidence
 
-        out["confidence"] = capo_apiportal.types.confidence.deserialize_json(
+        out["confidence"] = capo_apiportal.types.confidence._deserialize_json(
             data["confidence"]
         )
     if data.get("webAclArn") is not None:

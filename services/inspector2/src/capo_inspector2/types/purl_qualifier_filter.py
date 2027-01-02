@@ -20,7 +20,7 @@ class PurlQualifierFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurlQualifierFilter) -> dict:
+def _serialize_json(value: PurlQualifierFilter) -> dict:
     out: dict = {}
     out["comparison"] = value["comparison"]
     out["key"] = value["key"]
@@ -29,7 +29,7 @@ def serialize_json(value: PurlQualifierFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PurlQualifierFilter:
+def _deserialize_json(data: dict) -> PurlQualifierFilter:
     out: PurlQualifierFilter = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         out["comparison"] = data["comparison"]

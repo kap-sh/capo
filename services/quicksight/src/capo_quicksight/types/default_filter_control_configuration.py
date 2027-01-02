@@ -24,13 +24,13 @@ class DefaultFilterControlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultFilterControlConfiguration) -> dict:
+def _serialize_json(value: DefaultFilterControlConfiguration) -> dict:
     out: dict = {}
     out["Title"] = value.get("title", "")
     import capo_quicksight.types.default_filter_control_options
 
     out["ControlOptions"] = (
-        capo_quicksight.types.default_filter_control_options.serialize_json(
+        capo_quicksight.types.default_filter_control_options._serialize_json(
             value["control_options"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_json(value: DefaultFilterControlConfiguration) -> dict:
         import capo_quicksight.types.control_title_format_text
 
         out["ControlTitleFormatText"] = (
-            capo_quicksight.types.control_title_format_text.serialize_json(
+            capo_quicksight.types.control_title_format_text._serialize_json(
                 value["control_title_format_text"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultFilterControlConfiguration:
+def _deserialize_json(data: dict) -> DefaultFilterControlConfiguration:
     out: DefaultFilterControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlConfiguration:
         import capo_quicksight.types.default_filter_control_options
 
         out["control_options"] = (
-            capo_quicksight.types.default_filter_control_options.deserialize_json(
+            capo_quicksight.types.default_filter_control_options._deserialize_json(
                 data["ControlOptions"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlConfiguration:
         import capo_quicksight.types.control_title_format_text
 
         out["control_title_format_text"] = (
-            capo_quicksight.types.control_title_format_text.deserialize_json(
+            capo_quicksight.types.control_title_format_text._deserialize_json(
                 data["ControlTitleFormatText"]
             )
         )

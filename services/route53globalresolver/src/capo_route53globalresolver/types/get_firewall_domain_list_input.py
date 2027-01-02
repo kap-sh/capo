@@ -14,6 +14,6 @@ class GetFirewallDomainListInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFirewallDomainListInput) -> dict:
+def _serialize_json(value: GetFirewallDomainListInput) -> dict:
     out: dict = {}
     return out

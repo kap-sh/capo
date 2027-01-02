@@ -11,20 +11,20 @@ ToxicityDetection: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ToxicityDetection) -> list:
+def _serialize_aws_json_1_1(value: ToxicityDetection) -> list:
     import capo_transcribe.types.toxicity_detection_settings
 
     out: list = []
     for item in value:
         out.append(
-            capo_transcribe.types.toxicity_detection_settings.serialize_aws_json_1_1(
+            capo_transcribe.types.toxicity_detection_settings._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ToxicityDetection:
+def _deserialize_aws_json_1_1(data: list) -> ToxicityDetection:
     import capo_transcribe.types.toxicity_detection_settings
 
     out: ToxicityDetection = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ToxicityDetection:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.toxicity_detection_settings.deserialize_aws_json_1_1(
+            capo_transcribe.types.toxicity_detection_settings._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> ToxicityDetection:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ToxicityDetection) -> list:
+def _serialize_cbor(value: ToxicityDetection) -> list:
     import capo_transcribe.types.toxicity_detection_settings
 
     out: list = []
     for item in value:
         out.append(
-            capo_transcribe.types.toxicity_detection_settings.serialize_cbor(item)
+            capo_transcribe.types.toxicity_detection_settings._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ToxicityDetection:
+def _deserialize_cbor(data: list) -> ToxicityDetection:
     import capo_transcribe.types.toxicity_detection_settings
 
     out: ToxicityDetection = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> ToxicityDetection:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.toxicity_detection_settings.deserialize_cbor(item)
+            capo_transcribe.types.toxicity_detection_settings._deserialize_cbor(item)
         )
     return out

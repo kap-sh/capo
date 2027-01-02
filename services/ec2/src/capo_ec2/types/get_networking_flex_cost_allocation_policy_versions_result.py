@@ -18,7 +18,7 @@ class GetNetworkingFlexCostAllocationPolicyVersionsResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetNetworkingFlexCostAllocationPolicyVersionsResult:
     out: GetNetworkingFlexCostAllocationPolicyVersionsResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.flex_cost_allocation_policy_version_set
 
         out["fca_policy_versions"] = (
-            capo_ec2.types.flex_cost_allocation_policy_version_set.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_policy_version_set._deserialize_ec2_query(
                 child_fca_policy_versions
             )
         )

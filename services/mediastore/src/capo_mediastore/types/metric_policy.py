@@ -21,12 +21,12 @@ class MetricPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricPolicy) -> dict:
+def _serialize_aws_json_1_1(value: MetricPolicy) -> dict:
     out: dict = {}
     import capo_mediastore.types.container_level_metrics
 
     out["ContainerLevelMetrics"] = (
-        capo_mediastore.types.container_level_metrics.serialize_aws_json_1_1(
+        capo_mediastore.types.container_level_metrics._serialize_aws_json_1_1(
             value["container_level_metrics"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: MetricPolicy) -> dict:
         import capo_mediastore.types.metric_policy_rules
 
         out["MetricPolicyRules"] = (
-            capo_mediastore.types.metric_policy_rules.serialize_aws_json_1_1(
+            capo_mediastore.types.metric_policy_rules._serialize_aws_json_1_1(
                 value["metric_policy_rules"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> MetricPolicy:
     out: MetricPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ContainerLevelMetrics") is not None:
         import capo_mediastore.types.container_level_metrics
 
         out["container_level_metrics"] = (
-            capo_mediastore.types.container_level_metrics.deserialize_aws_json_1_1(
+            capo_mediastore.types.container_level_metrics._deserialize_aws_json_1_1(
                 data["ContainerLevelMetrics"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricPolicy:
         import capo_mediastore.types.metric_policy_rules
 
         out["metric_policy_rules"] = (
-            capo_mediastore.types.metric_policy_rules.deserialize_aws_json_1_1(
+            capo_mediastore.types.metric_policy_rules._deserialize_aws_json_1_1(
                 data["MetricPolicyRules"]
             )
         )

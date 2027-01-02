@@ -32,7 +32,7 @@ RedshiftStorage: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftStorage) -> dict:
+def _serialize_json(value: RedshiftStorage) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RedshiftStorage: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: RedshiftStorage) -> dict:
         import capo_datazone.types.redshift_cluster_storage
 
         return {
-            "redshiftClusterSource": capo_datazone.types.redshift_cluster_storage.serialize_json(
+            "redshiftClusterSource": capo_datazone.types.redshift_cluster_storage._serialize_json(
                 value["redshiftClusterSource"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: RedshiftStorage) -> dict:
         import capo_datazone.types.redshift_serverless_storage
 
         return {
-            "redshiftServerlessSource": capo_datazone.types.redshift_serverless_storage.serialize_json(
+            "redshiftServerlessSource": capo_datazone.types.redshift_serverless_storage._serialize_json(
                 value["redshiftServerlessSource"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: RedshiftStorage) -> dict:
         raise SerializationError("RedshiftStorage: no variant present")
 
 
-def deserialize_json(data: dict) -> RedshiftStorage:
+def _deserialize_json(data: dict) -> RedshiftStorage:
     if data.get("redshiftClusterSource") is not None:
         import capo_datazone.types.redshift_cluster_storage
 
         return {
-            "redshiftClusterSource": capo_datazone.types.redshift_cluster_storage.deserialize_json(
+            "redshiftClusterSource": capo_datazone.types.redshift_cluster_storage._deserialize_json(
                 data["redshiftClusterSource"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> RedshiftStorage:
         import capo_datazone.types.redshift_serverless_storage
 
         return {
-            "redshiftServerlessSource": capo_datazone.types.redshift_serverless_storage.deserialize_json(
+            "redshiftServerlessSource": capo_datazone.types.redshift_serverless_storage._deserialize_json(
                 data["redshiftServerlessSource"]
             )
         }

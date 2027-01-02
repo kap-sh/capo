@@ -10,9 +10,9 @@ EventBridgeDeliveryMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeDeliveryMode) -> str:
+def _serialize_json(value: EventBridgeDeliveryMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventBridgeDeliveryMode:
+def _deserialize_json(data: str) -> EventBridgeDeliveryMode:
     return cast(EventBridgeDeliveryMode, data)

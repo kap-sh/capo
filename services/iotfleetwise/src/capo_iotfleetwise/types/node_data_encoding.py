@@ -9,9 +9,9 @@ NodeDataEncoding: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NodeDataEncoding) -> str:
+def _serialize_aws_json_1_0(value: NodeDataEncoding) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> NodeDataEncoding:
+def _deserialize_aws_json_1_0(data: str) -> NodeDataEncoding:
     return cast(NodeDataEncoding, data)

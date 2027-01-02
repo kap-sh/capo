@@ -19,7 +19,7 @@ class ContactDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactDetails:
+def _deserialize_json(data: dict) -> ContactDetails:
     out: ContactDetails = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
@@ -28,13 +28,13 @@ def deserialize_json(data: dict) -> ContactDetails:
     if data.get("Categories") is not None:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.deserialize_json(
+        out["categories"] = capo_geo_places.types.category_list._deserialize_json(
             data["Categories"]
         )
     return out
 
 
-def redact_sensitive(value: ContactDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ContactDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:
         out["label"] = "*** Sensitive Data Redacted ***"
@@ -43,7 +43,7 @@ def redact_sensitive(value: ContactDetails) -> dict[str, Any]:
     if "categories" in value:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.redact_sensitive(
+        out["categories"] = capo_geo_places.types.category_list._redact_sensitive(
             value["categories"]
         )
     return out

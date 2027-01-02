@@ -62,7 +62,7 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceId") is not None:
         out["data_source_id"] = data["DataSourceId"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.epoch_time
 
         out["created_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.epoch_time
 
         out["last_updated_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["LastUpdatedAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.entity_status
 
         out["status"] = (
-            capo_machine_learning.types.entity_status.deserialize_aws_json_1_1(
+            capo_machine_learning.types.entity_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.redshift_metadata
 
         out["redshift_metadata"] = (
-            capo_machine_learning.types.redshift_metadata.deserialize_aws_json_1_1(
+            capo_machine_learning.types.redshift_metadata._deserialize_aws_json_1_1(
                 data["RedshiftMetadata"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.rds_metadata
 
         out["rds_metadata"] = (
-            capo_machine_learning.types.rds_metadata.deserialize_aws_json_1_1(
+            capo_machine_learning.types.rds_metadata._deserialize_aws_json_1_1(
                 data["RDSMetadata"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.epoch_time
 
         out["finished_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["FinishedAt"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_machine_learning.types.epoch_time
 
         out["started_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["StartedAt"]
             )
         )

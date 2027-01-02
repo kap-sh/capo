@@ -17,7 +17,7 @@ class UpdateAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateAliasInput) -> dict:
     out: dict = {}
     out["AliasName"] = value["alias_name"]
     if "key_arn" in value:

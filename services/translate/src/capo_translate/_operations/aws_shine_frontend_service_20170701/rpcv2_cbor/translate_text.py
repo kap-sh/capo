@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DetectedLanguageLowConfidenceException":
-            raise capo_translate.errors.detected_language_low_confidence_exception.DetectedLanguageLowConfidenceException.from_cbor(
+            raise capo_translate.errors.detected_language_low_confidence_exception.DetectedLanguageLowConfidenceException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_translate.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_translate.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_translate.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_translate.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_translate.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_translate.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_translate.errors.service_unavailable_exception.ServiceUnavailableException.from_cbor(
+            raise capo_translate.errors.service_unavailable_exception.ServiceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case "TextSizeLimitExceededException":
-            raise capo_translate.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException.from_cbor(
+            raise capo_translate.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedLanguagePairException":
-            raise capo_translate.errors.unsupported_language_pair_exception.UnsupportedLanguagePairException.from_cbor(
+            raise capo_translate.errors.unsupported_language_pair_exception.UnsupportedLanguagePairException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.translate_text_response.TranslateTextResponse:
     out: capo_translate.types.translate_text_response.TranslateTextResponse = (
-        capo_translate.types.translate_text_response.deserialize_cbor(
+        capo_translate.types.translate_text_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -87,7 +87,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.translate_text_response.TranslateTextResponse:
     out: capo_translate.types.translate_text_response.TranslateTextResponse = (
-        capo_translate.types.translate_text_response.deserialize_cbor(
+        capo_translate.types.translate_text_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -143,7 +143,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_translate.types.translate_text_request.serialize_cbor(input_)
+        capo_translate.types.translate_text_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

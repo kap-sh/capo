@@ -9,21 +9,21 @@ InsightsTypes: TypeAlias = list["capo_device_farm.types.insights_type.InsightsTy
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InsightsTypes) -> list:
+def _serialize_aws_json_1_1(value: InsightsTypes) -> list:
     import capo_device_farm.types.insights_type
 
     out: list = []
     for item in value:
-        out.append(capo_device_farm.types.insights_type.serialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.insights_type._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InsightsTypes:
+def _deserialize_aws_json_1_1(data: list) -> InsightsTypes:
     import capo_device_farm.types.insights_type
 
     out: InsightsTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.insights_type.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.insights_type._deserialize_aws_json_1_1(item))
     return out

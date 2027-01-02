@@ -11,21 +11,21 @@ ReadOnlyTaskTemplateFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadOnlyTaskTemplateFields) -> list:
+def _serialize_json(value: ReadOnlyTaskTemplateFields) -> list:
     import capo_connect.types.read_only_field_info
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.read_only_field_info.serialize_json(item))
+        out.append(capo_connect.types.read_only_field_info._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ReadOnlyTaskTemplateFields:
+def _deserialize_json(data: list) -> ReadOnlyTaskTemplateFields:
     import capo_connect.types.read_only_field_info
 
     out: ReadOnlyTaskTemplateFields = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.read_only_field_info.deserialize_json(item))
+        out.append(capo_connect.types.read_only_field_info._deserialize_json(item))
     return out

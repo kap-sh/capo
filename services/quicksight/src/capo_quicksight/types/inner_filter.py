@@ -16,26 +16,26 @@ class InnerFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InnerFilter) -> dict:
+def _serialize_json(value: InnerFilter) -> dict:
     out: dict = {}
     if "category_inner_filter" in value:
         import capo_quicksight.types.category_inner_filter
 
         out["CategoryInnerFilter"] = (
-            capo_quicksight.types.category_inner_filter.serialize_json(
+            capo_quicksight.types.category_inner_filter._serialize_json(
                 value["category_inner_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InnerFilter:
+def _deserialize_json(data: dict) -> InnerFilter:
     out: InnerFilter = {}  # type: ignore[typeddict-item]
     if data.get("CategoryInnerFilter") is not None:
         import capo_quicksight.types.category_inner_filter
 
         out["category_inner_filter"] = (
-            capo_quicksight.types.category_inner_filter.deserialize_json(
+            capo_quicksight.types.category_inner_filter._deserialize_json(
                 data["CategoryInnerFilter"]
             )
         )

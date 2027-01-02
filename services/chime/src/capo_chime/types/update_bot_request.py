@@ -19,7 +19,7 @@ class UpdateBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBotRequest) -> dict:
+def _serialize_json(value: UpdateBotRequest) -> dict:
     out: dict = {}
     if "disabled" in value:
         out["Disabled"] = value["disabled"]

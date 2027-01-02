@@ -11,7 +11,7 @@ ExternalModelList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExternalModelList:
+def _deserialize_aws_json_1_1(data: list) -> ExternalModelList:
     import capo_frauddetector.types.external_model
 
     out: ExternalModelList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ExternalModelList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.external_model.deserialize_aws_json_1_1(item)
+            capo_frauddetector.types.external_model._deserialize_aws_json_1_1(item)
         )
     return out

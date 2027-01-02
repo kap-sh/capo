@@ -26,7 +26,7 @@ ScheduleSpec: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleSpec) -> dict:
+def _serialize_json(value: ScheduleSpec) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ScheduleSpec: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,13 +35,13 @@ def serialize_json(value: ScheduleSpec) -> dict:
         import capo_devops_agent.types.cron_schedule
 
         return {
-            "cron": capo_devops_agent.types.cron_schedule.serialize_json(value["cron"])
+            "cron": capo_devops_agent.types.cron_schedule._serialize_json(value["cron"])
         }
     elif "timeRange" in value:
         import capo_devops_agent.types.time_range_schedule
 
         return {
-            "timeRange": capo_devops_agent.types.time_range_schedule.serialize_json(
+            "timeRange": capo_devops_agent.types.time_range_schedule._serialize_json(
                 value["timeRange"]
             )
         }
@@ -49,18 +49,20 @@ def serialize_json(value: ScheduleSpec) -> dict:
         raise SerializationError("ScheduleSpec: no variant present")
 
 
-def deserialize_json(data: dict) -> ScheduleSpec:
+def _deserialize_json(data: dict) -> ScheduleSpec:
     if data.get("cron") is not None:
         import capo_devops_agent.types.cron_schedule
 
         return {
-            "cron": capo_devops_agent.types.cron_schedule.deserialize_json(data["cron"])
+            "cron": capo_devops_agent.types.cron_schedule._deserialize_json(
+                data["cron"]
+            )
         }
     elif data.get("timeRange") is not None:
         import capo_devops_agent.types.time_range_schedule
 
         return {
-            "timeRange": capo_devops_agent.types.time_range_schedule.deserialize_json(
+            "timeRange": capo_devops_agent.types.time_range_schedule._deserialize_json(
                 data["timeRange"]
             )
         }

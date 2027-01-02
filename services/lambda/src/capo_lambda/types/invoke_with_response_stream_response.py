@@ -24,7 +24,7 @@ class InvokeWithResponseStreamResponse(TypedDict, closed=True):
     """<p>The type of data the stream is returning.</p>"""
 
 
-def redact_sensitive(value: InvokeWithResponseStreamResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeWithResponseStreamResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_stream" in value:
         out["event_stream"] = "*** Streaming Data Redacted ***"

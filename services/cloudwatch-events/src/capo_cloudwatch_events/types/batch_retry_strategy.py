@@ -14,13 +14,13 @@ class BatchRetryStrategy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchRetryStrategy) -> dict:
+def _serialize_aws_json_1_1(value: BatchRetryStrategy) -> dict:
     out: dict = {}
     out["Attempts"] = value.get("attempts", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchRetryStrategy:
+def _deserialize_aws_json_1_1(data: dict) -> BatchRetryStrategy:
     out: BatchRetryStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Attempts") is not None:
         out["attempts"] = data["Attempts"]

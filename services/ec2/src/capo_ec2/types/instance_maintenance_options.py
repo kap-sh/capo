@@ -23,14 +23,14 @@ class InstanceMaintenanceOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceMaintenanceOptions:
+def _deserialize_ec2_query(el: Element) -> InstanceMaintenanceOptions:
     out: InstanceMaintenanceOptions = {}  # type: ignore[typeddict-item]
     child_auto_recovery = el.find("autoRecovery")
     if child_auto_recovery is not None:
         import capo_ec2.types.instance_auto_recovery_state
 
         out["auto_recovery"] = (
-            capo_ec2.types.instance_auto_recovery_state.deserialize_ec2_query(
+            capo_ec2.types.instance_auto_recovery_state._deserialize_ec2_query(
                 child_auto_recovery
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMaintenanceOptions:
         import capo_ec2.types.instance_reboot_migration_state
 
         out["reboot_migration"] = (
-            capo_ec2.types.instance_reboot_migration_state.deserialize_ec2_query(
+            capo_ec2.types.instance_reboot_migration_state._deserialize_ec2_query(
                 child_reboot_migration
             )
         )

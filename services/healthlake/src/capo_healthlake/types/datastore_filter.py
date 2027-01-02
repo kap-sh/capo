@@ -28,7 +28,7 @@ class DatastoreFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatastoreFilter) -> dict:
+def _serialize_aws_json_1_0(value: DatastoreFilter) -> dict:
     out: dict = {}
     if "datastore_name" in value:
         out["DatastoreName"] = value["datastore_name"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: DatastoreFilter) -> dict:
         import capo_healthlake.types.datastore_status
 
         out["DatastoreStatus"] = (
-            capo_healthlake.types.datastore_status.serialize_aws_json_1_0(
+            capo_healthlake.types.datastore_status._serialize_aws_json_1_0(
                 value["datastore_status"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: DatastoreFilter) -> dict:
         import capo_healthlake.types.health_lake_timestamp
 
         out["CreatedBefore"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._serialize_aws_json_1_0(
                 value["created_before"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: DatastoreFilter) -> dict:
         import capo_healthlake.types.health_lake_timestamp
 
         out["CreatedAfter"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._serialize_aws_json_1_0(
                 value["created_after"]
             )
         )

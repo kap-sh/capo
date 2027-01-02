@@ -17,14 +17,14 @@ class AwsIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIdentity) -> dict:
+def _serialize_json(value: AwsIdentity) -> dict:
     out: dict = {}
     out["principal"] = value["principal"]
     out["externalId"] = value["external_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsIdentity:
+def _deserialize_json(data: dict) -> AwsIdentity:
     out: AwsIdentity = {}  # type: ignore[typeddict-item]
     if data.get("principal") is not None:
         out["principal"] = data["principal"]

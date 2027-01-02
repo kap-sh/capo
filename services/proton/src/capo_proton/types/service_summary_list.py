@@ -9,18 +9,18 @@ ServiceSummaryList: TypeAlias = list["capo_proton.types.service_summary.ServiceS
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ServiceSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ServiceSummaryList:
     import capo_proton.types.service_summary
 
     out: ServiceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_proton.types.service_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_proton.types.service_summary._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: ServiceSummaryList) -> list[Any]:
+def _redact_sensitive(value: ServiceSummaryList) -> list[Any]:
     import capo_proton.types.service_summary
 
-    return [capo_proton.types.service_summary.redact_sensitive(item) for item in value]
+    return [capo_proton.types.service_summary._redact_sensitive(item) for item in value]

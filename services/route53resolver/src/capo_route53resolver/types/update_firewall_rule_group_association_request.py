@@ -27,7 +27,7 @@ class UpdateFirewallRuleGroupAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFirewallRuleGroupAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFirewallRuleGroupAssociationRequest) -> dict:
     out: dict = {}
     out["FirewallRuleGroupAssociationId"] = value["firewall_rule_group_association_id"]
     if "priority" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateFirewallRuleGroupAssociationRequest) -> 
         import capo_route53resolver.types.mutation_protection_status
 
         out["MutationProtection"] = (
-            capo_route53resolver.types.mutation_protection_status.serialize_aws_json_1_1(
+            capo_route53resolver.types.mutation_protection_status._serialize_aws_json_1_1(
                 value["mutation_protection"]
             )
         )

@@ -11,21 +11,21 @@ ListCommentsItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListCommentsItems:
+def _deserialize_json(data: list) -> ListCommentsItems:
     import capo_security_ir.types.list_comments_item
 
     out: ListCommentsItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_security_ir.types.list_comments_item.deserialize_json(item))
+        out.append(capo_security_ir.types.list_comments_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ListCommentsItems) -> list[Any]:
+def _redact_sensitive(value: ListCommentsItems) -> list[Any]:
     import capo_security_ir.types.list_comments_item
 
     return [
-        capo_security_ir.types.list_comments_item.redact_sensitive(item)
+        capo_security_ir.types.list_comments_item._redact_sensitive(item)
         for item in value
     ]

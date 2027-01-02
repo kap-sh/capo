@@ -19,31 +19,31 @@ class RegionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionStatus:
+def _deserialize_json(data: dict) -> RegionStatus:
     out: RegionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
     if data.get("Index") is not None:
         import capo_resource_explorer_2.types.index_status
 
-        out["index"] = capo_resource_explorer_2.types.index_status.deserialize_json(
+        out["index"] = capo_resource_explorer_2.types.index_status._deserialize_json(
             data["Index"]
         )
     if data.get("View") is not None:
         import capo_resource_explorer_2.types.view_status
 
-        out["view"] = capo_resource_explorer_2.types.view_status.deserialize_json(
+        out["view"] = capo_resource_explorer_2.types.view_status._deserialize_json(
             data["View"]
         )
     return out
 
 
-def redact_sensitive(value: RegionStatus) -> dict[str, Any]:
+def _redact_sensitive(value: RegionStatus) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "view" in value:
         import capo_resource_explorer_2.types.view_status
 
-        out["view"] = capo_resource_explorer_2.types.view_status.redact_sensitive(
+        out["view"] = capo_resource_explorer_2.types.view_status._redact_sensitive(
             value["view"]
         )
     return out

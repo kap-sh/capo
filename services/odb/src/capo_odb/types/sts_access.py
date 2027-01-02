@@ -21,18 +21,20 @@ class StsAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StsAccess:
+def _deserialize_aws_json_1_0(data: dict) -> StsAccess:
     out: StsAccess = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_odb.types.managed_resource_status
 
-        out["status"] = capo_odb.types.managed_resource_status.deserialize_aws_json_1_0(
-            data["status"]
+        out["status"] = (
+            capo_odb.types.managed_resource_status._deserialize_aws_json_1_0(
+                data["status"]
+            )
         )
     if data.get("ipv4Addresses") is not None:
         import capo_odb.types.string_list
 
-        out["ipv4_addresses"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["ipv4_addresses"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["ipv4Addresses"]
         )
     if data.get("domainName") is not None:

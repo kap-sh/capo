@@ -11,7 +11,7 @@ OrganizationConfigRuleDetailedStatus: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationConfigRuleDetailedStatus:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationConfigRuleDetailedStatus:
     import capo_config_service.types.member_account_status
 
     out: OrganizationConfigRuleDetailedStatus = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationConfigRuleDetailedStatus
         if item is None:
             continue
         out.append(
-            capo_config_service.types.member_account_status.deserialize_aws_json_1_1(
+            capo_config_service.types.member_account_status._deserialize_aws_json_1_1(
                 item
             )
         )

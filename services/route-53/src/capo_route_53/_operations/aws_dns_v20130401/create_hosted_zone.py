@@ -58,39 +58,39 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConflictingDomainExists":
-            raise capo_route_53.errors.conflicting_domain_exists.ConflictingDomainExists.from_xml(
+            raise capo_route_53.errors.conflicting_domain_exists.ConflictingDomainExists._from_xml(
                 error_el, message, response=response
             )
         case "DelegationSetNotAvailable":
-            raise capo_route_53.errors.delegation_set_not_available.DelegationSetNotAvailable.from_xml(
+            raise capo_route_53.errors.delegation_set_not_available.DelegationSetNotAvailable._from_xml(
                 error_el, message, response=response
             )
         case "DelegationSetNotReusable":
-            raise capo_route_53.errors.delegation_set_not_reusable.DelegationSetNotReusable.from_xml(
+            raise capo_route_53.errors.delegation_set_not_reusable.DelegationSetNotReusable._from_xml(
                 error_el, message, response=response
             )
         case "HostedZoneAlreadyExists":
-            raise capo_route_53.errors.hosted_zone_already_exists.HostedZoneAlreadyExists.from_xml(
+            raise capo_route_53.errors.hosted_zone_already_exists.HostedZoneAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "InvalidDomainName":
-            raise capo_route_53.errors.invalid_domain_name.InvalidDomainName.from_xml(
+            raise capo_route_53.errors.invalid_domain_name.InvalidDomainName._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidVPCId":
-            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId.from_xml(
+            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchDelegationSet":
-            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet.from_xml(
+            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet._from_xml(
                 error_el, message, response=response
             )
         case "TooManyHostedZones":
-            raise capo_route_53.errors.too_many_hosted_zones.TooManyHostedZones.from_xml(
+            raise capo_route_53.errors.too_many_hosted_zones.TooManyHostedZones._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_hosted_zone_response.CreateHostedZoneResponse:
     out: capo_route_53.types.create_hosted_zone_response.CreateHostedZoneResponse = (
-        capo_route_53.types.create_hosted_zone_response.deserialize_xml(
+        capo_route_53.types.create_hosted_zone_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -116,7 +116,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_hosted_zone_response.CreateHostedZoneResponse:
     out: capo_route_53.types.create_hosted_zone_response.CreateHostedZoneResponse = (
-        capo_route_53.types.create_hosted_zone_response.deserialize_xml(
+        capo_route_53.types.create_hosted_zone_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -182,11 +182,11 @@ def build_request(
     if "name" in input_:
         SubElement(root, "Name").text = input_["name"]
     if "vpc" in input_:
-        capo_route_53.types.vpc.serialize_xml(input_["vpc"], root, "VPC")
+        capo_route_53.types.vpc._serialize_xml(input_["vpc"], root, "VPC")
     if "caller_reference" in input_:
         SubElement(root, "CallerReference").text = input_["caller_reference"]
     if "hosted_zone_config" in input_:
-        capo_route_53.types.hosted_zone_config.serialize_xml(
+        capo_route_53.types.hosted_zone_config._serialize_xml(
             input_["hosted_zone_config"], root, "HostedZoneConfig"
         )
     if "delegation_set_id" in input_:
@@ -196,7 +196,7 @@ def build_request(
             "true" if input_["enable_public_dns_fallback"] else "false"
         )
     if "change_guardrails" in input_:
-        capo_route_53.types.change_guardrails.serialize_xml(
+        capo_route_53.types.change_guardrails._serialize_xml(
             input_["change_guardrails"], root, "ChangeGuardrails"
         )
     body: bytes | None = tostring(root)

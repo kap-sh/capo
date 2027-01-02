@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.list_functions_result.ListFunctionsResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["function_list"] = capo_cloudfront.types.function_list.deserialize_xml(
+        out["function_list"] = capo_cloudfront.types.function_list._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.list_functions_result.ListFunctionsResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["function_list"] = capo_cloudfront.types.function_list.deserialize_xml(
+        out["function_list"] = capo_cloudfront.types.function_list._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -124,7 +124,10 @@ def build_request(
         params.append(("MaxItems", str(input_["max_items"])))
     if "stage" in input_:
         params.append(
-            ("Stage", capo_cloudfront.types.function_stage.to_xml_text(input_["stage"]))
+            (
+                "Stage",
+                capo_cloudfront.types.function_stage._to_xml_text(input_["stage"]),
+            )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = None

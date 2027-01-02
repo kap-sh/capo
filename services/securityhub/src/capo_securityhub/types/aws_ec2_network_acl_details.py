@@ -33,7 +33,7 @@ class AwsEc2NetworkAclDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkAclDetails) -> dict:
+def _serialize_json(value: AwsEc2NetworkAclDetails) -> dict:
     out: dict = {}
     if "is_default" in value:
         out["IsDefault"] = value["is_default"]
@@ -47,7 +47,7 @@ def serialize_json(value: AwsEc2NetworkAclDetails) -> dict:
         import capo_securityhub.types.aws_ec2_network_acl_association_list
 
         out["Associations"] = (
-            capo_securityhub.types.aws_ec2_network_acl_association_list.serialize_json(
+            capo_securityhub.types.aws_ec2_network_acl_association_list._serialize_json(
                 value["associations"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_json(value: AwsEc2NetworkAclDetails) -> dict:
         import capo_securityhub.types.aws_ec2_network_acl_entry_list
 
         out["Entries"] = (
-            capo_securityhub.types.aws_ec2_network_acl_entry_list.serialize_json(
+            capo_securityhub.types.aws_ec2_network_acl_entry_list._serialize_json(
                 value["entries"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkAclDetails:
+def _deserialize_json(data: dict) -> AwsEc2NetworkAclDetails:
     out: AwsEc2NetworkAclDetails = {}  # type: ignore[typeddict-item]
     if data.get("IsDefault") is not None:
         out["is_default"] = data["IsDefault"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkAclDetails:
         import capo_securityhub.types.aws_ec2_network_acl_association_list
 
         out["associations"] = (
-            capo_securityhub.types.aws_ec2_network_acl_association_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_acl_association_list._deserialize_json(
                 data["Associations"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkAclDetails:
         import capo_securityhub.types.aws_ec2_network_acl_entry_list
 
         out["entries"] = (
-            capo_securityhub.types.aws_ec2_network_acl_entry_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_acl_entry_list._deserialize_json(
                 data["Entries"]
             )
         )

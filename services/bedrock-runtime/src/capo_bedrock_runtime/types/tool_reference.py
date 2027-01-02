@@ -13,7 +13,7 @@ class ToolReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolReference) -> dict:
+def _serialize_json(value: ToolReference) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
@@ -24,7 +24,7 @@ def serialize_json(value: ToolReference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ToolReference:
+def _deserialize_json(data: dict) -> ToolReference:
     out: ToolReference = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

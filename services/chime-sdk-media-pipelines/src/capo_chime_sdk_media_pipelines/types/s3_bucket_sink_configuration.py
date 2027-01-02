@@ -14,13 +14,13 @@ class S3BucketSinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketSinkConfiguration) -> dict:
+def _serialize_json(value: S3BucketSinkConfiguration) -> dict:
     out: dict = {}
     out["Destination"] = value["destination"]
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketSinkConfiguration:
+def _deserialize_json(data: dict) -> S3BucketSinkConfiguration:
     out: S3BucketSinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> S3BucketSinkConfiguration:
     return out
 
 
-def redact_sensitive(value: S3BucketSinkConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: S3BucketSinkConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination" in value:
         out["destination"] = "*** Sensitive Data Redacted ***"

@@ -27,7 +27,7 @@ class DescribeNotificationConfigurationsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeNotificationConfigurationsType,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -36,7 +36,7 @@ def serialize_query(
     if "auto_scaling_group_names" in value:
         import capo_auto_scaling.types.auto_scaling_group_names
 
-        capo_auto_scaling.types.auto_scaling_group_names.serialize_query(
+        capo_auto_scaling.types.auto_scaling_group_names._serialize_query(
             value["auto_scaling_group_names"],
             pairs,
             f"{key_prefix}AutoScalingGroupNames",

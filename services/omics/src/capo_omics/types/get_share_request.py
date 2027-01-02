@@ -9,6 +9,6 @@ class GetShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetShareRequest) -> dict:
+def _serialize_json(value: GetShareRequest) -> dict:
     out: dict = {}
     return out

@@ -11,7 +11,7 @@ QualificationRequestList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QualificationRequestList:
+def _deserialize_aws_json_1_1(data: list) -> QualificationRequestList:
     import capo_mturk.types.qualification_request
 
     out: QualificationRequestList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> QualificationRequestList:
         if item is None:
             continue
         out.append(
-            capo_mturk.types.qualification_request.deserialize_aws_json_1_1(item)
+            capo_mturk.types.qualification_request._deserialize_aws_json_1_1(item)
         )
     return out

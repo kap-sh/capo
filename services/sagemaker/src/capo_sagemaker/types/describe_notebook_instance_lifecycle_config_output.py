@@ -38,7 +38,7 @@ class DescribeNotebookInstanceLifecycleConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeNotebookInstanceLifecycleConfigOutput:
     out: DescribeNotebookInstanceLifecycleConfigOutput = {}  # type: ignore[typeddict-item]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.notebook_instance_lifecycle_config_list
 
         out["on_create"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_lifecycle_config_list._deserialize_aws_json_1_1(
                 data["OnCreate"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.notebook_instance_lifecycle_config_list
 
         out["on_start"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_lifecycle_config_list._deserialize_aws_json_1_1(
                 data["OnStart"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )

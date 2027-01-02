@@ -16,14 +16,14 @@ class RoutingTargetAsyncInferenceClientConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceClientConfig) -> dict:
+def _serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceClientConfig) -> dict:
     out: dict = {}
     if "max_time_in_backlog_seconds" in value:
         out["MaxTimeInBacklogSeconds"] = value["max_time_in_backlog_seconds"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceClientConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceClientConfig:
     out: RoutingTargetAsyncInferenceClientConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaxTimeInBacklogSeconds") is not None:
         out["max_time_in_backlog_seconds"] = data["MaxTimeInBacklogSeconds"]

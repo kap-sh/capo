@@ -17,7 +17,7 @@ class ContextFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContextFilters) -> dict:
+def _serialize_aws_json_1_0(value: ContextFilters) -> dict:
     out: dict = {}
     if "region" in value:
         out["Region"] = value["region"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: ContextFilters) -> dict:
         import capo_network_firewall.types.resource_type
 
         out["ResourceType"] = (
-            capo_network_firewall.types.resource_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.resource_type._serialize_aws_json_1_0(
                 value["resource_type"]
             )
         )
@@ -33,14 +33,14 @@ def serialize_aws_json_1_0(value: ContextFilters) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContextFilters) -> dict:
+def _serialize_cbor(value: ContextFilters) -> dict:
     out: dict = {}
     if "region" in value:
         out["Region"] = value["region"]
     if "resource_type" in value:
         import capo_network_firewall.types.resource_type
 
-        out["ResourceType"] = capo_network_firewall.types.resource_type.serialize_cbor(
+        out["ResourceType"] = capo_network_firewall.types.resource_type._serialize_cbor(
             value["resource_type"]
         )
     return out

@@ -56,7 +56,7 @@ class NetworkMigrationInsight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationInsight:
+def _deserialize_json(data: dict) -> NetworkMigrationInsight:
     out: NetworkMigrationInsight = {}  # type: ignore[typeddict-item]
     if data.get("networkMigrationDefinitionID") is not None:
         out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> NetworkMigrationInsight:
     if data.get("insightMessage") is not None:
         import capo_mgn.types.insight_message
 
-        out["insight_message"] = capo_mgn.types.insight_message.deserialize_json(
+        out["insight_message"] = capo_mgn.types.insight_message._deserialize_json(
             data["insightMessage"]
         )
     if data.get("createdAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["created_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     return out

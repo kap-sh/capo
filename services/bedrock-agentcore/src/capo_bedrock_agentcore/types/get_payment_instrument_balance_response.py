@@ -21,7 +21,7 @@ class GetPaymentInstrumentBalanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPaymentInstrumentBalanceResponse:
+def _deserialize_json(data: dict) -> GetPaymentInstrumentBalanceResponse:
     out: GetPaymentInstrumentBalanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentInstrumentId") is not None:
         out["payment_instrument_id"] = data["paymentInstrumentId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetPaymentInstrumentBalanceResponse:
         import capo_bedrock_agentcore.types.token_balance
 
         out["token_balance"] = (
-            capo_bedrock_agentcore.types.token_balance.deserialize_json(
+            capo_bedrock_agentcore.types.token_balance._deserialize_json(
                 data["tokenBalance"]
             )
         )

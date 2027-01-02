@@ -29,7 +29,7 @@ class MedicalTranscriptionSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalTranscriptionSetting) -> dict:
+def _serialize_aws_json_1_1(value: MedicalTranscriptionSetting) -> dict:
     out: dict = {}
     if "show_speaker_labels" in value:
         out["ShowSpeakerLabels"] = value["show_speaker_labels"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: MedicalTranscriptionSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionSetting:
+def _deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionSetting:
     out: MedicalTranscriptionSetting = {}  # type: ignore[typeddict-item]
     if data.get("ShowSpeakerLabels") is not None:
         out["show_speaker_labels"] = data["ShowSpeakerLabels"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionSetting:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalTranscriptionSetting) -> dict:
+def _serialize_cbor(value: MedicalTranscriptionSetting) -> dict:
     out: dict = {}
     if "show_speaker_labels" in value:
         out["ShowSpeakerLabels"] = value["show_speaker_labels"]
@@ -81,7 +81,7 @@ def serialize_cbor(value: MedicalTranscriptionSetting) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> MedicalTranscriptionSetting:
+def _deserialize_cbor(data: dict) -> MedicalTranscriptionSetting:
     out: MedicalTranscriptionSetting = {}  # type: ignore[typeddict-item]
     if data.get("ShowSpeakerLabels") is not None:
         out["show_speaker_labels"] = data["ShowSpeakerLabels"]

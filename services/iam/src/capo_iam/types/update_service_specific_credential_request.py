@@ -22,7 +22,7 @@ class UpdateServiceSpecificCredentialRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateServiceSpecificCredentialRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -38,6 +38,6 @@ def serialize_query(
     )
     import capo_iam.types.status_type
 
-    capo_iam.types.status_type.serialize_query(
+    capo_iam.types.status_type._serialize_query(
         value["status"], pairs, f"{key_prefix}Status"
     )

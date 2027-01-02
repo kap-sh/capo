@@ -29,18 +29,18 @@ class UpdateIPSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIPSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIPSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     out["Id"] = value["id"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_wafv2.types.ip_addresses
 
-    out["Addresses"] = capo_wafv2.types.ip_addresses.serialize_aws_json_1_1(
+    out["Addresses"] = capo_wafv2.types.ip_addresses._serialize_aws_json_1_1(
         value["addresses"]
     )
     out["LockToken"] = value["lock_token"]

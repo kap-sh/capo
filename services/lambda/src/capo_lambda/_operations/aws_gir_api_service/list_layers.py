@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_lambda.errors.service_exception.ServiceException.from_json(
+            raise capo_lambda.errors.service_exception.ServiceException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_lambda.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_lambda.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.list_layers_response.ListLayersResponse:
     out: capo_lambda.types.list_layers_response.ListLayersResponse = (
-        capo_lambda.types.list_layers_response.deserialize_json(
+        capo_lambda.types.list_layers_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.list_layers_response.ListLayersResponse:
     out: capo_lambda.types.list_layers_response.ListLayersResponse = (
-        capo_lambda.types.list_layers_response.deserialize_json(
+        capo_lambda.types.list_layers_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -122,7 +122,7 @@ def build_request(
         params.append(
             (
                 "CompatibleArchitecture",
-                capo_lambda.types.architecture.serialize_json(
+                capo_lambda.types.architecture._serialize_json(
                     input_["compatible_architecture"]
                 ),
             )
@@ -131,7 +131,7 @@ def build_request(
         params.append(
             (
                 "CompatibleRuntime",
-                capo_lambda.types.runtime.serialize_json(input_["compatible_runtime"]),
+                capo_lambda.types.runtime._serialize_json(input_["compatible_runtime"]),
             )
         )
     if "marker" in input_:
@@ -141,7 +141,7 @@ def build_request(
     if "states" in input_:
         for item in input_["states"]:
             params.append(
-                ("States", capo_lambda.types.layer_state_filter.serialize_json(item))
+                ("States", capo_lambda.types.layer_state_filter._serialize_json(item))
             )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = None

@@ -21,7 +21,7 @@ class PublicDnsNamespaceChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublicDnsNamespaceChange) -> dict:
+def _serialize_aws_json_1_1(value: PublicDnsNamespaceChange) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: PublicDnsNamespaceChange) -> dict:
         import capo_servicediscovery.types.public_dns_namespace_properties_change
 
         out["Properties"] = (
-            capo_servicediscovery.types.public_dns_namespace_properties_change.serialize_aws_json_1_1(
+            capo_servicediscovery.types.public_dns_namespace_properties_change._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: PublicDnsNamespaceChange) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PublicDnsNamespaceChange) -> dict:
+def _serialize_cbor(value: PublicDnsNamespaceChange) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: PublicDnsNamespaceChange) -> dict:
         import capo_servicediscovery.types.public_dns_namespace_properties_change
 
         out["Properties"] = (
-            capo_servicediscovery.types.public_dns_namespace_properties_change.serialize_cbor(
+            capo_servicediscovery.types.public_dns_namespace_properties_change._serialize_cbor(
                 value["properties"]
             )
         )

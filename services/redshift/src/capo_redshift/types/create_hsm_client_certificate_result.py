@@ -17,14 +17,14 @@ class CreateHsmClientCertificateResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateHsmClientCertificateResult:
+def _deserialize_query(el: Element) -> CreateHsmClientCertificateResult:
     out: CreateHsmClientCertificateResult = {}  # type: ignore[typeddict-item]
     child_hsm_client_certificate = el.find("HsmClientCertificate")
     if child_hsm_client_certificate is not None:
         import capo_redshift.types.hsm_client_certificate
 
         out["hsm_client_certificate"] = (
-            capo_redshift.types.hsm_client_certificate.deserialize_query(
+            capo_redshift.types.hsm_client_certificate._deserialize_query(
                 child_hsm_client_certificate
             )
         )

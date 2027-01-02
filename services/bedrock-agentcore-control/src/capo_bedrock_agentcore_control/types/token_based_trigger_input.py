@@ -9,7 +9,7 @@ class TokenBasedTriggerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenBasedTriggerInput) -> dict:
+def _serialize_json(value: TokenBasedTriggerInput) -> dict:
     out: dict = {}
     out["tokenCount"] = value.get("token_count", 5000)
     return out

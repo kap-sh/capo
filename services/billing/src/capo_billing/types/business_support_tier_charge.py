@@ -24,7 +24,7 @@ class BusinessSupportTierCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessSupportTierCharge:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessSupportTierCharge:
     out: BusinessSupportTierCharge = {}  # type: ignore[typeddict-item]
     if data.get("tierDescription") is not None:
         out["tier_description"] = data["tierDescription"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportTierCharge:
         import capo_billing.types._prelude.timestamp
 
         out["charge_period_start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["chargePeriodStartDate"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportTierCharge:
         import capo_billing.types._prelude.timestamp
 
         out["charge_period_end_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["chargePeriodEndDate"]
             )
         )

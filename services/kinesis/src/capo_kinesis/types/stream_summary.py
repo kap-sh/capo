@@ -27,7 +27,7 @@ class StreamSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StreamSummary:
+def _deserialize_aws_json_1_1(data: dict) -> StreamSummary:
     out: StreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:
         out["stream_name"] = data["StreamName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamSummary:
         import capo_kinesis.types.stream_status
 
         out["stream_status"] = (
-            capo_kinesis.types.stream_status.deserialize_aws_json_1_1(
+            capo_kinesis.types.stream_status._deserialize_aws_json_1_1(
                 data["StreamStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamSummary:
         import capo_kinesis.types.stream_mode_details
 
         out["stream_mode_details"] = (
-            capo_kinesis.types.stream_mode_details.deserialize_aws_json_1_1(
+            capo_kinesis.types.stream_mode_details._deserialize_aws_json_1_1(
                 data["StreamModeDetails"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamSummary:
         import capo_kinesis.types.timestamp
 
         out["stream_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["StreamCreationTimestamp"]
             )
         )

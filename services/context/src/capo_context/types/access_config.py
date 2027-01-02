@@ -19,7 +19,7 @@ AccessConfig: TypeAlias = AccessConfigIamRoleMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessConfig) -> dict:
+def _serialize_cbor(value: AccessConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AccessConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_cbor(value: AccessConfig) -> dict:
         import capo_context.types.iam_role_access
 
         return {
-            "iamRole": capo_context.types.iam_role_access.serialize_cbor(
+            "iamRole": capo_context.types.iam_role_access._serialize_cbor(
                 value["iamRole"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_cbor(value: AccessConfig) -> dict:
         raise SerializationError("AccessConfig: no variant present")
 
 
-def deserialize_cbor(data: dict) -> AccessConfig:
+def _deserialize_cbor(data: dict) -> AccessConfig:
     if data.get("iamRole") is not None:
         import capo_context.types.iam_role_access
 
         return {
-            "iamRole": capo_context.types.iam_role_access.deserialize_cbor(
+            "iamRole": capo_context.types.iam_role_access._deserialize_cbor(
                 data["iamRole"]
             )
         }

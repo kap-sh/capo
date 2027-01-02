@@ -20,7 +20,7 @@ class Topic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Topic:
+def _deserialize_json(data: dict) -> Topic:
     out: Topic = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:
         out["subject"] = data["subject"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> Topic:
     if data.get("resource") is not None:
         import capo_datazone.types.notification_resource
 
-        out["resource"] = capo_datazone.types.notification_resource.deserialize_json(
+        out["resource"] = capo_datazone.types.notification_resource._deserialize_json(
             data["resource"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Topic:
     if data.get("role") is not None:
         import capo_datazone.types.notification_role
 
-        out["role"] = capo_datazone.types.notification_role.deserialize_json(
+        out["role"] = capo_datazone.types.notification_role._deserialize_json(
             data["role"]
         )
     else:

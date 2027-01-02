@@ -20,7 +20,7 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Configuration:
+def _deserialize_json(data: dict) -> S3Configuration:
     out: S3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         out["s3_bucket"] = data["s3Bucket"]

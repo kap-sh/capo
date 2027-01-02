@@ -16,13 +16,13 @@ class UpdateDeploymentGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDeploymentGroupOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDeploymentGroupOutput:
     out: UpdateDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("hooksNotCleanedUp") is not None:
         import capo_codedeploy.types.auto_scaling_group_list
 
         out["hooks_not_cleaned_up"] = (
-            capo_codedeploy.types.auto_scaling_group_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.auto_scaling_group_list._deserialize_aws_json_1_1(
                 data["hooksNotCleanedUp"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDeploymentGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateDeploymentGroupOutput:
+def _deserialize_cbor(data: dict) -> UpdateDeploymentGroupOutput:
     out: UpdateDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("hooksNotCleanedUp") is not None:
         import capo_codedeploy.types.auto_scaling_group_list
 
         out["hooks_not_cleaned_up"] = (
-            capo_codedeploy.types.auto_scaling_group_list.deserialize_cbor(
+            capo_codedeploy.types.auto_scaling_group_list._deserialize_cbor(
                 data["hooksNotCleanedUp"]
             )
         )

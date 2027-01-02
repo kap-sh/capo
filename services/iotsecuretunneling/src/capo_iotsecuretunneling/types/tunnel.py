@@ -50,7 +50,7 @@ class Tunnel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Tunnel:
+def _deserialize_aws_json_1_1(data: dict) -> Tunnel:
     out: Tunnel = {}  # type: ignore[typeddict-item]
     if data.get("tunnelId") is not None:
         out["tunnel_id"] = data["tunnelId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tunnel:
         import capo_iotsecuretunneling.types.tunnel_status
 
         out["status"] = (
-            capo_iotsecuretunneling.types.tunnel_status.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.tunnel_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tunnel:
         import capo_iotsecuretunneling.types.connection_state
 
         out["source_connection_state"] = (
-            capo_iotsecuretunneling.types.connection_state.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.connection_state._deserialize_aws_json_1_1(
                 data["sourceConnectionState"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tunnel:
         import capo_iotsecuretunneling.types.connection_state
 
         out["destination_connection_state"] = (
-            capo_iotsecuretunneling.types.connection_state.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.connection_state._deserialize_aws_json_1_1(
                 data["destinationConnectionState"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tunnel:
         import capo_iotsecuretunneling.types.destination_config
 
         out["destination_config"] = (
-            capo_iotsecuretunneling.types.destination_config.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.destination_config._deserialize_aws_json_1_1(
                 data["destinationConfig"]
             )
         )
@@ -94,21 +94,21 @@ def deserialize_aws_json_1_1(data: dict) -> Tunnel:
         import capo_iotsecuretunneling.types.timeout_config
 
         out["timeout_config"] = (
-            capo_iotsecuretunneling.types.timeout_config.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.timeout_config._deserialize_aws_json_1_1(
                 data["timeoutConfig"]
             )
         )
     if data.get("tags") is not None:
         import capo_iotsecuretunneling.types.tag_list
 
-        out["tags"] = capo_iotsecuretunneling.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_iotsecuretunneling.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("createdAt") is not None:
         import capo_iotsecuretunneling.types.date_type
 
         out["created_at"] = (
-            capo_iotsecuretunneling.types.date_type.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.date_type._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tunnel:
         import capo_iotsecuretunneling.types.date_type
 
         out["last_updated_at"] = (
-            capo_iotsecuretunneling.types.date_type.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.date_type._deserialize_aws_json_1_1(
                 data["lastUpdatedAt"]
             )
         )

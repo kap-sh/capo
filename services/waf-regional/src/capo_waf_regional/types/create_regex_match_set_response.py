@@ -19,13 +19,13 @@ class CreateRegexMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateRegexMatchSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateRegexMatchSetResponse:
     out: CreateRegexMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegexMatchSet") is not None:
         import capo_waf_regional.types.regex_match_set
 
         out["regex_match_set"] = (
-            capo_waf_regional.types.regex_match_set.deserialize_aws_json_1_1(
+            capo_waf_regional.types.regex_match_set._deserialize_aws_json_1_1(
                 data["RegexMatchSet"]
             )
         )

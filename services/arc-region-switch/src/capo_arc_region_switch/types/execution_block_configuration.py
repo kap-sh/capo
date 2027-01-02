@@ -150,7 +150,7 @@ ExecutionBlockConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExecutionBlockConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -159,7 +159,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.custom_action_lambda_configuration
 
         return {
-            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration.serialize_aws_json_1_0(
+            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration._serialize_aws_json_1_0(
                 value["customActionLambdaConfig"]
             )
         }
@@ -167,7 +167,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration
 
         return {
-            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration.serialize_aws_json_1_0(
+            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration._serialize_aws_json_1_0(
                 value["ec2AsgCapacityIncreaseConfig"]
             )
         }
@@ -175,7 +175,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.execution_approval_configuration
 
         return {
-            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration.serialize_aws_json_1_0(
+            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration._serialize_aws_json_1_0(
                 value["executionApprovalConfig"]
             )
         }
@@ -183,7 +183,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.arc_routing_control_configuration
 
         return {
-            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration.serialize_aws_json_1_0(
+            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration._serialize_aws_json_1_0(
                 value["arcRoutingControlConfig"]
             )
         }
@@ -191,7 +191,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.global_aurora_configuration
 
         return {
-            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration.serialize_aws_json_1_0(
+            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration._serialize_aws_json_1_0(
                 value["globalAuroraConfig"]
             )
         }
@@ -199,7 +199,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.parallel_execution_block_configuration
 
         return {
-            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration.serialize_aws_json_1_0(
+            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration._serialize_aws_json_1_0(
                 value["parallelConfig"]
             )
         }
@@ -207,7 +207,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.region_switch_plan_configuration
 
         return {
-            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration.serialize_aws_json_1_0(
+            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration._serialize_aws_json_1_0(
                 value["regionSwitchPlanConfig"]
             )
         }
@@ -215,7 +215,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.ecs_capacity_increase_configuration
 
         return {
-            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration.serialize_aws_json_1_0(
+            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration._serialize_aws_json_1_0(
                 value["ecsCapacityIncreaseConfig"]
             )
         }
@@ -223,7 +223,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.eks_resource_scaling_configuration
 
         return {
-            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration.serialize_aws_json_1_0(
+            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration._serialize_aws_json_1_0(
                 value["eksResourceScalingConfig"]
             )
         }
@@ -231,7 +231,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.route53_health_check_configuration
 
         return {
-            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration.serialize_aws_json_1_0(
+            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration._serialize_aws_json_1_0(
                 value["route53HealthCheckConfig"]
             )
         }
@@ -239,7 +239,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.document_db_configuration
 
         return {
-            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration.serialize_aws_json_1_0(
+            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration._serialize_aws_json_1_0(
                 value["documentDbConfig"]
             )
         }
@@ -247,7 +247,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.rds_promote_read_replica_configuration
 
         return {
-            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration.serialize_aws_json_1_0(
+            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration._serialize_aws_json_1_0(
                 value["rdsPromoteReadReplicaConfig"]
             )
         }
@@ -255,7 +255,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.rds_create_cross_region_replica_configuration
 
         return {
-            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration.serialize_aws_json_1_0(
+            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration._serialize_aws_json_1_0(
                 value["rdsCreateCrossRegionReadReplicaConfig"]
             )
         }
@@ -263,7 +263,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.lambda_event_source_mapping_configuration
 
         return {
-            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration.serialize_aws_json_1_0(
+            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration._serialize_aws_json_1_0(
                 value["lambdaEventSourceMappingConfig"]
             )
         }
@@ -271,7 +271,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.aurora_serverless_scaling_configuration
 
         return {
-            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration.serialize_aws_json_1_0(
+            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration._serialize_aws_json_1_0(
                 value["auroraServerlessScalingConfig"]
             )
         }
@@ -279,7 +279,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.aurora_provisioned_scaling_configuration
 
         return {
-            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration.serialize_aws_json_1_0(
+            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration._serialize_aws_json_1_0(
                 value["auroraProvisionedScalingConfig"]
             )
         }
@@ -287,7 +287,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.neptune_global_database_configuration
 
         return {
-            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration.serialize_aws_json_1_0(
+            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration._serialize_aws_json_1_0(
                 value["neptuneGlobalDatabaseConfig"]
             )
         }
@@ -295,7 +295,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.rds_switchover_read_replica_configuration
 
         return {
-            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration.serialize_aws_json_1_0(
+            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration._serialize_aws_json_1_0(
                 value["rdsSwitchoverReadReplicaConfig"]
             )
         }
@@ -303,7 +303,7 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.ssm_send_command_configuration
 
         return {
-            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration.serialize_aws_json_1_0(
+            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration._serialize_aws_json_1_0(
                 value["ssmSendCommandConfig"]
             )
         }
@@ -311,12 +311,12 @@ def serialize_aws_json_1_0(value: ExecutionBlockConfiguration) -> dict:
         raise SerializationError("ExecutionBlockConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
     if data.get("customActionLambdaConfig") is not None:
         import capo_arc_region_switch.types.custom_action_lambda_configuration
 
         return {
-            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration.deserialize_aws_json_1_0(
+            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration._deserialize_aws_json_1_0(
                 data["customActionLambdaConfig"]
             )
         }
@@ -324,7 +324,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration
 
         return {
-            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration.deserialize_aws_json_1_0(
+            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration._deserialize_aws_json_1_0(
                 data["ec2AsgCapacityIncreaseConfig"]
             )
         }
@@ -332,7 +332,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.execution_approval_configuration
 
         return {
-            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration.deserialize_aws_json_1_0(
+            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration._deserialize_aws_json_1_0(
                 data["executionApprovalConfig"]
             )
         }
@@ -340,7 +340,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.arc_routing_control_configuration
 
         return {
-            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration.deserialize_aws_json_1_0(
+            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration._deserialize_aws_json_1_0(
                 data["arcRoutingControlConfig"]
             )
         }
@@ -348,7 +348,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.global_aurora_configuration
 
         return {
-            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration.deserialize_aws_json_1_0(
+            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration._deserialize_aws_json_1_0(
                 data["globalAuroraConfig"]
             )
         }
@@ -356,7 +356,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.parallel_execution_block_configuration
 
         return {
-            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration.deserialize_aws_json_1_0(
+            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration._deserialize_aws_json_1_0(
                 data["parallelConfig"]
             )
         }
@@ -364,7 +364,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.region_switch_plan_configuration
 
         return {
-            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration.deserialize_aws_json_1_0(
+            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration._deserialize_aws_json_1_0(
                 data["regionSwitchPlanConfig"]
             )
         }
@@ -372,7 +372,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.ecs_capacity_increase_configuration
 
         return {
-            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration.deserialize_aws_json_1_0(
+            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration._deserialize_aws_json_1_0(
                 data["ecsCapacityIncreaseConfig"]
             )
         }
@@ -380,7 +380,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.eks_resource_scaling_configuration
 
         return {
-            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration.deserialize_aws_json_1_0(
+            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration._deserialize_aws_json_1_0(
                 data["eksResourceScalingConfig"]
             )
         }
@@ -388,7 +388,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.route53_health_check_configuration
 
         return {
-            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration.deserialize_aws_json_1_0(
+            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration._deserialize_aws_json_1_0(
                 data["route53HealthCheckConfig"]
             )
         }
@@ -396,7 +396,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.document_db_configuration
 
         return {
-            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration.deserialize_aws_json_1_0(
+            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration._deserialize_aws_json_1_0(
                 data["documentDbConfig"]
             )
         }
@@ -404,7 +404,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.rds_promote_read_replica_configuration
 
         return {
-            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration.deserialize_aws_json_1_0(
+            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration._deserialize_aws_json_1_0(
                 data["rdsPromoteReadReplicaConfig"]
             )
         }
@@ -412,7 +412,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.rds_create_cross_region_replica_configuration
 
         return {
-            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration.deserialize_aws_json_1_0(
+            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration._deserialize_aws_json_1_0(
                 data["rdsCreateCrossRegionReadReplicaConfig"]
             )
         }
@@ -420,7 +420,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.lambda_event_source_mapping_configuration
 
         return {
-            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration.deserialize_aws_json_1_0(
+            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration._deserialize_aws_json_1_0(
                 data["lambdaEventSourceMappingConfig"]
             )
         }
@@ -428,7 +428,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.aurora_serverless_scaling_configuration
 
         return {
-            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration.deserialize_aws_json_1_0(
+            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration._deserialize_aws_json_1_0(
                 data["auroraServerlessScalingConfig"]
             )
         }
@@ -436,7 +436,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.aurora_provisioned_scaling_configuration
 
         return {
-            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration.deserialize_aws_json_1_0(
+            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration._deserialize_aws_json_1_0(
                 data["auroraProvisionedScalingConfig"]
             )
         }
@@ -444,7 +444,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.neptune_global_database_configuration
 
         return {
-            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration.deserialize_aws_json_1_0(
+            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration._deserialize_aws_json_1_0(
                 data["neptuneGlobalDatabaseConfig"]
             )
         }
@@ -452,7 +452,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.rds_switchover_read_replica_configuration
 
         return {
-            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration.deserialize_aws_json_1_0(
+            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration._deserialize_aws_json_1_0(
                 data["rdsSwitchoverReadReplicaConfig"]
             )
         }
@@ -460,7 +460,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.ssm_send_command_configuration
 
         return {
-            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration.deserialize_aws_json_1_0(
+            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration._deserialize_aws_json_1_0(
                 data["ssmSendCommandConfig"]
             )
         }
@@ -476,7 +476,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionBlockConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
+def _serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExecutionBlockConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -485,7 +485,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.custom_action_lambda_configuration
 
         return {
-            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration.serialize_cbor(
+            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration._serialize_cbor(
                 value["customActionLambdaConfig"]
             )
         }
@@ -493,7 +493,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration
 
         return {
-            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration.serialize_cbor(
+            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration._serialize_cbor(
                 value["ec2AsgCapacityIncreaseConfig"]
             )
         }
@@ -501,7 +501,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.execution_approval_configuration
 
         return {
-            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration.serialize_cbor(
+            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration._serialize_cbor(
                 value["executionApprovalConfig"]
             )
         }
@@ -509,7 +509,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.arc_routing_control_configuration
 
         return {
-            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration.serialize_cbor(
+            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration._serialize_cbor(
                 value["arcRoutingControlConfig"]
             )
         }
@@ -517,7 +517,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.global_aurora_configuration
 
         return {
-            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration.serialize_cbor(
+            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration._serialize_cbor(
                 value["globalAuroraConfig"]
             )
         }
@@ -525,7 +525,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.parallel_execution_block_configuration
 
         return {
-            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration.serialize_cbor(
+            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration._serialize_cbor(
                 value["parallelConfig"]
             )
         }
@@ -533,7 +533,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.region_switch_plan_configuration
 
         return {
-            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration.serialize_cbor(
+            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration._serialize_cbor(
                 value["regionSwitchPlanConfig"]
             )
         }
@@ -541,7 +541,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.ecs_capacity_increase_configuration
 
         return {
-            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration.serialize_cbor(
+            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration._serialize_cbor(
                 value["ecsCapacityIncreaseConfig"]
             )
         }
@@ -549,7 +549,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.eks_resource_scaling_configuration
 
         return {
-            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration.serialize_cbor(
+            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration._serialize_cbor(
                 value["eksResourceScalingConfig"]
             )
         }
@@ -557,7 +557,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.route53_health_check_configuration
 
         return {
-            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration.serialize_cbor(
+            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration._serialize_cbor(
                 value["route53HealthCheckConfig"]
             )
         }
@@ -565,7 +565,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.document_db_configuration
 
         return {
-            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration.serialize_cbor(
+            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration._serialize_cbor(
                 value["documentDbConfig"]
             )
         }
@@ -573,7 +573,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.rds_promote_read_replica_configuration
 
         return {
-            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration.serialize_cbor(
+            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration._serialize_cbor(
                 value["rdsPromoteReadReplicaConfig"]
             )
         }
@@ -581,7 +581,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.rds_create_cross_region_replica_configuration
 
         return {
-            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration.serialize_cbor(
+            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration._serialize_cbor(
                 value["rdsCreateCrossRegionReadReplicaConfig"]
             )
         }
@@ -589,7 +589,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.lambda_event_source_mapping_configuration
 
         return {
-            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration.serialize_cbor(
+            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration._serialize_cbor(
                 value["lambdaEventSourceMappingConfig"]
             )
         }
@@ -597,7 +597,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.aurora_serverless_scaling_configuration
 
         return {
-            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration.serialize_cbor(
+            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration._serialize_cbor(
                 value["auroraServerlessScalingConfig"]
             )
         }
@@ -605,7 +605,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.aurora_provisioned_scaling_configuration
 
         return {
-            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration.serialize_cbor(
+            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration._serialize_cbor(
                 value["auroraProvisionedScalingConfig"]
             )
         }
@@ -613,7 +613,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.neptune_global_database_configuration
 
         return {
-            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration.serialize_cbor(
+            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration._serialize_cbor(
                 value["neptuneGlobalDatabaseConfig"]
             )
         }
@@ -621,7 +621,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.rds_switchover_read_replica_configuration
 
         return {
-            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration.serialize_cbor(
+            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration._serialize_cbor(
                 value["rdsSwitchoverReadReplicaConfig"]
             )
         }
@@ -629,7 +629,7 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         import capo_arc_region_switch.types.ssm_send_command_configuration
 
         return {
-            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration.serialize_cbor(
+            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration._serialize_cbor(
                 value["ssmSendCommandConfig"]
             )
         }
@@ -637,12 +637,12 @@ def serialize_cbor(value: ExecutionBlockConfiguration) -> dict:
         raise SerializationError("ExecutionBlockConfiguration: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
+def _deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
     if data.get("customActionLambdaConfig") is not None:
         import capo_arc_region_switch.types.custom_action_lambda_configuration
 
         return {
-            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration.deserialize_cbor(
+            "customActionLambdaConfig": capo_arc_region_switch.types.custom_action_lambda_configuration._deserialize_cbor(
                 data["customActionLambdaConfig"]
             )
         }
@@ -650,7 +650,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration
 
         return {
-            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration.deserialize_cbor(
+            "ec2AsgCapacityIncreaseConfig": capo_arc_region_switch.types.ec2_asg_capacity_increase_configuration._deserialize_cbor(
                 data["ec2AsgCapacityIncreaseConfig"]
             )
         }
@@ -658,7 +658,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.execution_approval_configuration
 
         return {
-            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration.deserialize_cbor(
+            "executionApprovalConfig": capo_arc_region_switch.types.execution_approval_configuration._deserialize_cbor(
                 data["executionApprovalConfig"]
             )
         }
@@ -666,7 +666,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.arc_routing_control_configuration
 
         return {
-            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration.deserialize_cbor(
+            "arcRoutingControlConfig": capo_arc_region_switch.types.arc_routing_control_configuration._deserialize_cbor(
                 data["arcRoutingControlConfig"]
             )
         }
@@ -674,7 +674,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.global_aurora_configuration
 
         return {
-            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration.deserialize_cbor(
+            "globalAuroraConfig": capo_arc_region_switch.types.global_aurora_configuration._deserialize_cbor(
                 data["globalAuroraConfig"]
             )
         }
@@ -682,7 +682,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.parallel_execution_block_configuration
 
         return {
-            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration.deserialize_cbor(
+            "parallelConfig": capo_arc_region_switch.types.parallel_execution_block_configuration._deserialize_cbor(
                 data["parallelConfig"]
             )
         }
@@ -690,7 +690,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.region_switch_plan_configuration
 
         return {
-            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration.deserialize_cbor(
+            "regionSwitchPlanConfig": capo_arc_region_switch.types.region_switch_plan_configuration._deserialize_cbor(
                 data["regionSwitchPlanConfig"]
             )
         }
@@ -698,7 +698,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.ecs_capacity_increase_configuration
 
         return {
-            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration.deserialize_cbor(
+            "ecsCapacityIncreaseConfig": capo_arc_region_switch.types.ecs_capacity_increase_configuration._deserialize_cbor(
                 data["ecsCapacityIncreaseConfig"]
             )
         }
@@ -706,7 +706,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.eks_resource_scaling_configuration
 
         return {
-            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration.deserialize_cbor(
+            "eksResourceScalingConfig": capo_arc_region_switch.types.eks_resource_scaling_configuration._deserialize_cbor(
                 data["eksResourceScalingConfig"]
             )
         }
@@ -714,7 +714,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.route53_health_check_configuration
 
         return {
-            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration.deserialize_cbor(
+            "route53HealthCheckConfig": capo_arc_region_switch.types.route53_health_check_configuration._deserialize_cbor(
                 data["route53HealthCheckConfig"]
             )
         }
@@ -722,7 +722,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.document_db_configuration
 
         return {
-            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration.deserialize_cbor(
+            "documentDbConfig": capo_arc_region_switch.types.document_db_configuration._deserialize_cbor(
                 data["documentDbConfig"]
             )
         }
@@ -730,7 +730,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.rds_promote_read_replica_configuration
 
         return {
-            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration.deserialize_cbor(
+            "rdsPromoteReadReplicaConfig": capo_arc_region_switch.types.rds_promote_read_replica_configuration._deserialize_cbor(
                 data["rdsPromoteReadReplicaConfig"]
             )
         }
@@ -738,7 +738,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.rds_create_cross_region_replica_configuration
 
         return {
-            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration.deserialize_cbor(
+            "rdsCreateCrossRegionReadReplicaConfig": capo_arc_region_switch.types.rds_create_cross_region_replica_configuration._deserialize_cbor(
                 data["rdsCreateCrossRegionReadReplicaConfig"]
             )
         }
@@ -746,7 +746,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.lambda_event_source_mapping_configuration
 
         return {
-            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration.deserialize_cbor(
+            "lambdaEventSourceMappingConfig": capo_arc_region_switch.types.lambda_event_source_mapping_configuration._deserialize_cbor(
                 data["lambdaEventSourceMappingConfig"]
             )
         }
@@ -754,7 +754,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.aurora_serverless_scaling_configuration
 
         return {
-            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration.deserialize_cbor(
+            "auroraServerlessScalingConfig": capo_arc_region_switch.types.aurora_serverless_scaling_configuration._deserialize_cbor(
                 data["auroraServerlessScalingConfig"]
             )
         }
@@ -762,7 +762,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.aurora_provisioned_scaling_configuration
 
         return {
-            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration.deserialize_cbor(
+            "auroraProvisionedScalingConfig": capo_arc_region_switch.types.aurora_provisioned_scaling_configuration._deserialize_cbor(
                 data["auroraProvisionedScalingConfig"]
             )
         }
@@ -770,7 +770,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.neptune_global_database_configuration
 
         return {
-            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration.deserialize_cbor(
+            "neptuneGlobalDatabaseConfig": capo_arc_region_switch.types.neptune_global_database_configuration._deserialize_cbor(
                 data["neptuneGlobalDatabaseConfig"]
             )
         }
@@ -778,7 +778,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.rds_switchover_read_replica_configuration
 
         return {
-            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration.deserialize_cbor(
+            "rdsSwitchoverReadReplicaConfig": capo_arc_region_switch.types.rds_switchover_read_replica_configuration._deserialize_cbor(
                 data["rdsSwitchoverReadReplicaConfig"]
             )
         }
@@ -786,7 +786,7 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         import capo_arc_region_switch.types.ssm_send_command_configuration
 
         return {
-            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration.deserialize_cbor(
+            "ssmSendCommandConfig": capo_arc_region_switch.types.ssm_send_command_configuration._deserialize_cbor(
                 data["ssmSendCommandConfig"]
             )
         }
@@ -801,13 +801,13 @@ def deserialize_cbor(data: dict) -> ExecutionBlockConfiguration:
         )
 
 
-def redact_sensitive(value: ExecutionBlockConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionBlockConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customActionLambdaConfig" in value:
         import capo_arc_region_switch.types.custom_action_lambda_configuration
 
         out["customActionLambdaConfig"] = (
-            capo_arc_region_switch.types.custom_action_lambda_configuration.redact_sensitive(
+            capo_arc_region_switch.types.custom_action_lambda_configuration._redact_sensitive(
                 value["customActionLambdaConfig"]
             )
         )
@@ -815,7 +815,7 @@ def redact_sensitive(value: ExecutionBlockConfiguration) -> dict[str, Any]:
         import capo_arc_region_switch.types.parallel_execution_block_configuration
 
         out["parallelConfig"] = (
-            capo_arc_region_switch.types.parallel_execution_block_configuration.redact_sensitive(
+            capo_arc_region_switch.types.parallel_execution_block_configuration._redact_sensitive(
                 value["parallelConfig"]
             )
         )

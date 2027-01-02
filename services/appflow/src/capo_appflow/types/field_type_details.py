@@ -32,7 +32,7 @@ class FieldTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldTypeDetails:
+def _deserialize_json(data: dict) -> FieldTypeDetails:
     out: FieldTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("fieldType") is not None:
         out["field_type"] = data["fieldType"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> FieldTypeDetails:
         import capo_appflow.types.filter_operator_list
 
         out["filter_operators"] = (
-            capo_appflow.types.filter_operator_list.deserialize_json(
+            capo_appflow.types.filter_operator_list._deserialize_json(
                 data["filterOperators"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> FieldTypeDetails:
         import capo_appflow.types.supported_value_list
 
         out["supported_values"] = (
-            capo_appflow.types.supported_value_list.deserialize_json(
+            capo_appflow.types.supported_value_list._deserialize_json(
                 data["supportedValues"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> FieldTypeDetails:
     if data.get("fieldValueRange") is not None:
         import capo_appflow.types.range
 
-        out["field_value_range"] = capo_appflow.types.range.deserialize_json(
+        out["field_value_range"] = capo_appflow.types.range._deserialize_json(
             data["fieldValueRange"]
         )
     if data.get("fieldLengthRange") is not None:
         import capo_appflow.types.range
 
-        out["field_length_range"] = capo_appflow.types.range.deserialize_json(
+        out["field_length_range"] = capo_appflow.types.range._deserialize_json(
             data["fieldLengthRange"]
         )
     return out

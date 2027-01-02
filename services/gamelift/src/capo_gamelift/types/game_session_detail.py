@@ -19,19 +19,21 @@ class GameSessionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameSessionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> GameSessionDetail:
     out: GameSessionDetail = {}  # type: ignore[typeddict-item]
     if data.get("GameSession") is not None:
         import capo_gamelift.types.game_session
 
-        out["game_session"] = capo_gamelift.types.game_session.deserialize_aws_json_1_1(
-            data["GameSession"]
+        out["game_session"] = (
+            capo_gamelift.types.game_session._deserialize_aws_json_1_1(
+                data["GameSession"]
+            )
         )
     if data.get("ProtectionPolicy") is not None:
         import capo_gamelift.types.protection_policy
 
         out["protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._deserialize_aws_json_1_1(
                 data["ProtectionPolicy"]
             )
         )
@@ -39,31 +41,31 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameSessionDetail:
+def _deserialize_cbor(data: dict) -> GameSessionDetail:
     out: GameSessionDetail = {}  # type: ignore[typeddict-item]
     if data.get("GameSession") is not None:
         import capo_gamelift.types.game_session
 
-        out["game_session"] = capo_gamelift.types.game_session.deserialize_cbor(
+        out["game_session"] = capo_gamelift.types.game_session._deserialize_cbor(
             data["GameSession"]
         )
     if data.get("ProtectionPolicy") is not None:
         import capo_gamelift.types.protection_policy
 
         out["protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_cbor(
+            capo_gamelift.types.protection_policy._deserialize_cbor(
                 data["ProtectionPolicy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GameSessionDetail) -> dict[str, Any]:
+def _redact_sensitive(value: GameSessionDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_session" in value:
         import capo_gamelift.types.game_session
 
-        out["game_session"] = capo_gamelift.types.game_session.redact_sensitive(
+        out["game_session"] = capo_gamelift.types.game_session._redact_sensitive(
             value["game_session"]
         )
     return out

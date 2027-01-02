@@ -8,6 +8,6 @@ class MediaConnectFlowRouterInputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaConnectFlowRouterInputStreamDetails:
+def _deserialize_json(data: dict) -> MediaConnectFlowRouterInputStreamDetails:
     out: MediaConnectFlowRouterInputStreamDetails = {}  # type: ignore[typeddict-item]
     return out

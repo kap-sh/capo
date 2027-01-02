@@ -19,13 +19,13 @@ class ScanProvisionedProductsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScanProvisionedProductsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ScanProvisionedProductsOutput:
     out: ScanProvisionedProductsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProducts") is not None:
         import capo_service_catalog.types.provisioned_product_details
 
         out["provisioned_products"] = (
-            capo_service_catalog.types.provisioned_product_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_details._deserialize_aws_json_1_1(
                 data["ProvisionedProducts"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ScanProvisionedProductsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ScanProvisionedProductsOutput:
+def _deserialize_cbor(data: dict) -> ScanProvisionedProductsOutput:
     out: ScanProvisionedProductsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProducts") is not None:
         import capo_service_catalog.types.provisioned_product_details
 
         out["provisioned_products"] = (
-            capo_service_catalog.types.provisioned_product_details.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_details._deserialize_cbor(
                 data["ProvisionedProducts"]
             )
         )

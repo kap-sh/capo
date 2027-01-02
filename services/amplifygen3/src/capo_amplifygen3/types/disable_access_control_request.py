@@ -17,6 +17,6 @@ class DisableAccessControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableAccessControlRequest) -> dict:
+def _serialize_json(value: DisableAccessControlRequest) -> dict:
     out: dict = {}
     return out

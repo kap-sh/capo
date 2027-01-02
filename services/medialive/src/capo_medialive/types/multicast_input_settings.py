@@ -14,14 +14,14 @@ class MulticastInputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastInputSettings) -> dict:
+def _serialize_json(value: MulticastInputSettings) -> dict:
     out: dict = {}
     if "source_ip_address" in value:
         out["sourceIpAddress"] = value["source_ip_address"]
     return out
 
 
-def deserialize_json(data: dict) -> MulticastInputSettings:
+def _deserialize_json(data: dict) -> MulticastInputSettings:
     out: MulticastInputSettings = {}  # type: ignore[typeddict-item]
     if data.get("sourceIpAddress") is not None:
         out["source_ip_address"] = data["sourceIpAddress"]

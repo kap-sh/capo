@@ -17,19 +17,19 @@ class UpdateBucketResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateBucketResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateBucketResult:
     out: UpdateBucketResult = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         import capo_lightsail.types.bucket
 
-        out["bucket"] = capo_lightsail.types.bucket.deserialize_aws_json_1_1(
+        out["bucket"] = capo_lightsail.types.bucket._deserialize_aws_json_1_1(
             data["bucket"]
         )
     if data.get("operations") is not None:
         import capo_lightsail.types.operation_list
 
         out["operations"] = (
-            capo_lightsail.types.operation_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.operation_list._deserialize_aws_json_1_1(
                 data["operations"]
             )
         )

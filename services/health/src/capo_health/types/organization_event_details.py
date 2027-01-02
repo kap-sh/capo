@@ -23,19 +23,19 @@ class OrganizationEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationEventDetails:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationEventDetails:
     out: OrganizationEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]
     if data.get("event") is not None:
         import capo_health.types.event
 
-        out["event"] = capo_health.types.event.deserialize_aws_json_1_1(data["event"])
+        out["event"] = capo_health.types.event._deserialize_aws_json_1_1(data["event"])
     if data.get("eventDescription") is not None:
         import capo_health.types.event_description
 
         out["event_description"] = (
-            capo_health.types.event_description.deserialize_aws_json_1_1(
+            capo_health.types.event_description._deserialize_aws_json_1_1(
                 data["eventDescription"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEventDetails:
         import capo_health.types.event_metadata
 
         out["event_metadata"] = (
-            capo_health.types.event_metadata.deserialize_aws_json_1_1(
+            capo_health.types.event_metadata._deserialize_aws_json_1_1(
                 data["eventMetadata"]
             )
         )
@@ -51,24 +51,26 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEventDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationEventDetails:
+def _deserialize_cbor(data: dict) -> OrganizationEventDetails:
     out: OrganizationEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]
     if data.get("event") is not None:
         import capo_health.types.event
 
-        out["event"] = capo_health.types.event.deserialize_cbor(data["event"])
+        out["event"] = capo_health.types.event._deserialize_cbor(data["event"])
     if data.get("eventDescription") is not None:
         import capo_health.types.event_description
 
-        out["event_description"] = capo_health.types.event_description.deserialize_cbor(
-            data["eventDescription"]
+        out["event_description"] = (
+            capo_health.types.event_description._deserialize_cbor(
+                data["eventDescription"]
+            )
         )
     if data.get("eventMetadata") is not None:
         import capo_health.types.event_metadata
 
-        out["event_metadata"] = capo_health.types.event_metadata.deserialize_cbor(
+        out["event_metadata"] = capo_health.types.event_metadata._deserialize_cbor(
             data["eventMetadata"]
         )
     return out

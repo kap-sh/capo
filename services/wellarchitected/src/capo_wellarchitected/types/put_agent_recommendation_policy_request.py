@@ -19,7 +19,7 @@ class PutAgentRecommendationPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAgentRecommendationPolicyRequest) -> dict:
+def _serialize_json(value: PutAgentRecommendationPolicyRequest) -> dict:
     out: dict = {}
     out["policy"] = value["policy"]
     return out

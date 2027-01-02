@@ -21,39 +21,39 @@ class NotificationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationPolicy) -> dict:
+def _serialize_json(value: NotificationPolicy) -> dict:
     out: dict = {}
     if "delivery" in value:
         import capo_devops_agent.types.notification_delivery_status
 
         out["delivery"] = (
-            capo_devops_agent.types.notification_delivery_status.serialize_json(
+            capo_devops_agent.types.notification_delivery_status._serialize_json(
                 value["delivery"]
             )
         )
     if "filter" in value:
         import capo_devops_agent.types.notification_filter
 
-        out["filter"] = capo_devops_agent.types.notification_filter.serialize_json(
+        out["filter"] = capo_devops_agent.types.notification_filter._serialize_json(
             value["filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationPolicy:
+def _deserialize_json(data: dict) -> NotificationPolicy:
     out: NotificationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("delivery") is not None:
         import capo_devops_agent.types.notification_delivery_status
 
         out["delivery"] = (
-            capo_devops_agent.types.notification_delivery_status.deserialize_json(
+            capo_devops_agent.types.notification_delivery_status._deserialize_json(
                 data["delivery"]
             )
         )
     if data.get("filter") is not None:
         import capo_devops_agent.types.notification_filter
 
-        out["filter"] = capo_devops_agent.types.notification_filter.deserialize_json(
+        out["filter"] = capo_devops_agent.types.notification_filter._deserialize_json(
             data["filter"]
         )
     return out

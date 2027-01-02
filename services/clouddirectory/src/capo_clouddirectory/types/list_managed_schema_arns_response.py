@@ -17,12 +17,12 @@ class ListManagedSchemaArnsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedSchemaArnsResponse:
+def _deserialize_json(data: dict) -> ListManagedSchemaArnsResponse:
     out: ListManagedSchemaArnsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArns") is not None:
         import capo_clouddirectory.types.arns
 
-        out["schema_arns"] = capo_clouddirectory.types.arns.deserialize_json(
+        out["schema_arns"] = capo_clouddirectory.types.arns._deserialize_json(
             data["SchemaArns"]
         )
     if data.get("NextToken") is not None:

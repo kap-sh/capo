@@ -30,12 +30,12 @@ ReportOutput: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReportOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ReportOutput:
     if data.get("s3ReportOutput") is not None:
         import capo_arc_region_switch.types.s3_report_output
 
         return {
-            "s3ReportOutput": capo_arc_region_switch.types.s3_report_output.deserialize_aws_json_1_0(
+            "s3ReportOutput": capo_arc_region_switch.types.s3_report_output._deserialize_aws_json_1_0(
                 data["s3ReportOutput"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReportOutput:
         import capo_arc_region_switch.types.failed_report_output
 
         return {
-            "failedReportOutput": capo_arc_region_switch.types.failed_report_output.deserialize_aws_json_1_0(
+            "failedReportOutput": capo_arc_region_switch.types.failed_report_output._deserialize_aws_json_1_0(
                 data["failedReportOutput"]
             )
         }
@@ -57,12 +57,12 @@ def deserialize_aws_json_1_0(data: dict) -> ReportOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReportOutput:
+def _deserialize_cbor(data: dict) -> ReportOutput:
     if data.get("s3ReportOutput") is not None:
         import capo_arc_region_switch.types.s3_report_output
 
         return {
-            "s3ReportOutput": capo_arc_region_switch.types.s3_report_output.deserialize_cbor(
+            "s3ReportOutput": capo_arc_region_switch.types.s3_report_output._deserialize_cbor(
                 data["s3ReportOutput"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> ReportOutput:
         import capo_arc_region_switch.types.failed_report_output
 
         return {
-            "failedReportOutput": capo_arc_region_switch.types.failed_report_output.deserialize_cbor(
+            "failedReportOutput": capo_arc_region_switch.types.failed_report_output._deserialize_cbor(
                 data["failedReportOutput"]
             )
         }

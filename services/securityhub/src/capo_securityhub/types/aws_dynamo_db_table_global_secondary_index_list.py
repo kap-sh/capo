@@ -11,20 +11,20 @@ AwsDynamoDbTableGlobalSecondaryIndexList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndexList) -> list:
+def _serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndexList) -> list:
     import capo_securityhub.types.aws_dynamo_db_table_global_secondary_index
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsDynamoDbTableGlobalSecondaryIndexList:
+def _deserialize_json(data: list) -> AwsDynamoDbTableGlobalSecondaryIndexList:
     import capo_securityhub.types.aws_dynamo_db_table_global_secondary_index
 
     out: AwsDynamoDbTableGlobalSecondaryIndexList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsDynamoDbTableGlobalSecondaryIndexList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index._deserialize_json(
                 item
             )
         )

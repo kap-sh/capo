@@ -9,7 +9,7 @@ Campaigns: TypeAlias = list["capo_personalize.types.campaign_summary.CampaignSum
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Campaigns:
+def _deserialize_aws_json_1_1(data: list) -> Campaigns:
     import capo_personalize.types.campaign_summary
 
     out: Campaigns = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Campaigns:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.campaign_summary.deserialize_aws_json_1_1(item)
+            capo_personalize.types.campaign_summary._deserialize_aws_json_1_1(item)
         )
     return out

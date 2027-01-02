@@ -23,7 +23,7 @@ class ListCredentialProviderPoolsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCredentialProviderPoolsRequest) -> dict:
+def _serialize_json(value: ListCredentialProviderPoolsRequest) -> dict:
     out: dict = {}
     if "name_contains" in value:
         out["nameContains"] = value["name_contains"]

@@ -11,12 +11,12 @@ SelfGrantStatusDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SelfGrantStatusDetails:
+def _deserialize_json(data: list) -> SelfGrantStatusDetails:
     import capo_datazone.types.self_grant_status_detail
 
     out: SelfGrantStatusDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.self_grant_status_detail.deserialize_json(item))
+        out.append(capo_datazone.types.self_grant_status_detail._deserialize_json(item))
     return out

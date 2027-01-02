@@ -28,7 +28,7 @@ class LeadInvitationInteraction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadInvitationInteraction) -> dict:
+def _serialize_aws_json_1_0(value: LeadInvitationInteraction) -> dict:
     out: dict = {}
     out["SourceType"] = value.get("source_type", "")
     out["SourceId"] = value.get("source_id", "")
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: LeadInvitationInteraction) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadInvitationInteraction:
+def _deserialize_aws_json_1_0(data: dict) -> LeadInvitationInteraction:
     out: LeadInvitationInteraction = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         out["source_type"] = data["SourceType"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadInvitationInteraction:
     return out
 
 
-def redact_sensitive(value: LeadInvitationInteraction) -> dict[str, Any]:
+def _redact_sensitive(value: LeadInvitationInteraction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contact_business_title" in value:
         out["contact_business_title"] = "*** Sensitive Data Redacted ***"

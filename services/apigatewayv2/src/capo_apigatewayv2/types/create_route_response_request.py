@@ -34,21 +34,21 @@ class CreateRouteResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouteResponseRequest) -> dict:
+def _serialize_json(value: CreateRouteResponseRequest) -> dict:
     out: dict = {}
     if "model_selection_expression" in value:
         out["modelSelectionExpression"] = value["model_selection_expression"]
     if "response_models" in value:
         import capo_apigatewayv2.types.route_models
 
-        out["responseModels"] = capo_apigatewayv2.types.route_models.serialize_json(
+        out["responseModels"] = capo_apigatewayv2.types.route_models._serialize_json(
             value["response_models"]
         )
     if "response_parameters" in value:
         import capo_apigatewayv2.types.route_parameters
 
         out["responseParameters"] = (
-            capo_apigatewayv2.types.route_parameters.serialize_json(
+            capo_apigatewayv2.types.route_parameters._serialize_json(
                 value["response_parameters"]
             )
         )

@@ -19,7 +19,7 @@ class EnableAwsOrganizationsFeatureRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: EnableAwsOrganizationsFeatureRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -28,7 +28,7 @@ def serialize_ec2_query(
     if "feature" in value:
         import capo_ec2.types.aws_organizations_feature
 
-        capo_ec2.types.aws_organizations_feature.serialize_ec2_query(
+        capo_ec2.types.aws_organizations_feature._serialize_ec2_query(
             value["feature"], pairs, f"{key_prefix}Feature"
         )
     if "dry_run" in value:

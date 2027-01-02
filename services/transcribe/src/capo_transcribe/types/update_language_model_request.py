@@ -24,7 +24,7 @@ class UpdateLanguageModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLanguageModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLanguageModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     if "data_access_role_arn" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateLanguageModelRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: UpdateLanguageModelRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLanguageModelRequest) -> dict:
+def _serialize_cbor(value: UpdateLanguageModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     if "data_access_role_arn" in value:
@@ -50,7 +50,7 @@ def serialize_cbor(value: UpdateLanguageModelRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_cbor(
+            capo_transcribe.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

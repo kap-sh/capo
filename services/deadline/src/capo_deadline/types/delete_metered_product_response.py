@@ -8,6 +8,6 @@ class DeleteMeteredProductResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMeteredProductResponse:
+def _deserialize_json(data: dict) -> DeleteMeteredProductResponse:
     out: DeleteMeteredProductResponse = {}  # type: ignore[typeddict-item]
     return out

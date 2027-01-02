@@ -104,7 +104,7 @@ class ClusterInstanceGroupSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
     out: dict = {}
     if "instance_count" in value:
         out["InstanceCount"] = value["instance_count"]
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.cluster_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_instance_requirements
 
         out["InstanceRequirements"] = (
-            capo_sagemaker.types.cluster_instance_requirements.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_requirements._serialize_aws_json_1_1(
                 value["instance_requirements"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_life_cycle_config
 
         out["LifeCycleConfig"] = (
-            capo_sagemaker.types.cluster_life_cycle_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_life_cycle_config._serialize_aws_json_1_1(
                 value["life_cycle_config"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_instance_storage_configs
 
         out["InstanceStorageConfigs"] = (
-            capo_sagemaker.types.cluster_instance_storage_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_storage_configs._serialize_aws_json_1_1(
                 value["instance_storage_configs"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.on_start_deep_health_checks
 
         out["OnStartDeepHealthChecks"] = (
-            capo_sagemaker.types.on_start_deep_health_checks.serialize_aws_json_1_1(
+            capo_sagemaker.types.on_start_deep_health_checks._serialize_aws_json_1_1(
                 value["on_start_deep_health_checks"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.vpc_config
 
         out["OverrideVpcConfig"] = (
-            capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
                 value["override_vpc_config"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.scheduled_update_config
 
         out["ScheduledUpdateConfig"] = (
-            capo_sagemaker.types.scheduled_update_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.scheduled_update_config._serialize_aws_json_1_1(
                 value["scheduled_update_config"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_auto_patch_config
 
         out["AutoPatchConfig"] = (
-            capo_sagemaker.types.cluster_auto_patch_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_patch_config._serialize_aws_json_1_1(
                 value["auto_patch_config"]
             )
         )
@@ -190,7 +190,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_kubernetes_config
 
         out["KubernetesConfig"] = (
-            capo_sagemaker.types.cluster_kubernetes_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_config._serialize_aws_json_1_1(
                 value["kubernetes_config"]
             )
         )
@@ -198,7 +198,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_slurm_config
 
         out["SlurmConfig"] = (
-            capo_sagemaker.types.cluster_slurm_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_slurm_config._serialize_aws_json_1_1(
                 value["slurm_config"]
             )
         )
@@ -206,7 +206,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_capacity_requirements
 
         out["CapacityRequirements"] = (
-            capo_sagemaker.types.cluster_capacity_requirements.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_capacity_requirements._serialize_aws_json_1_1(
                 value["capacity_requirements"]
             )
         )
@@ -214,7 +214,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceGroupSpecification) -> dict:
         import capo_sagemaker.types.cluster_network_interface
 
         out["NetworkInterface"] = (
-            capo_sagemaker.types.cluster_network_interface.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_network_interface._serialize_aws_json_1_1(
                 value["network_interface"]
             )
         )

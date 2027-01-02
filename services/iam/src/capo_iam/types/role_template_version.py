@@ -106,7 +106,7 @@ class RoleTemplateVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RoleTemplateVersion:
+def _deserialize_query(el: Element) -> RoleTemplateVersion:
     out: RoleTemplateVersion = {}  # type: ignore[typeddict-item]
     child_template_arn = el.find("TemplateArn")
     if child_template_arn is not None:
@@ -130,7 +130,7 @@ def deserialize_query(el: Element) -> RoleTemplateVersion:
     if child_managed_by_type is not None:
         import capo_iam.types.managed_by_type_type
 
-        out["managed_by_type"] = capo_iam.types.managed_by_type_type.deserialize_query(
+        out["managed_by_type"] = capo_iam.types.managed_by_type_type._deserialize_query(
             child_managed_by_type
         )
     child_managed_by_value = el.find("ManagedByValue")
@@ -165,7 +165,7 @@ def deserialize_query(el: Element) -> RoleTemplateVersion:
         import capo_iam.types.inline_policy_template_list_type
 
         out["inline_policy_templates"] = (
-            capo_iam.types.inline_policy_template_list_type.deserialize_query(
+            capo_iam.types.inline_policy_template_list_type._deserialize_query(
                 child_inline_policy_templates
             )
         )
@@ -174,7 +174,7 @@ def deserialize_query(el: Element) -> RoleTemplateVersion:
         import capo_iam.types.managed_policy_arn_list_type
 
         out["managed_policy_arns"] = (
-            capo_iam.types.managed_policy_arn_list_type.deserialize_query(
+            capo_iam.types.managed_policy_arn_list_type._deserialize_query(
                 child_managed_policy_arns
             )
         )
@@ -186,7 +186,7 @@ def deserialize_query(el: Element) -> RoleTemplateVersion:
         import capo_iam.types.parameters_definition_list_type
 
         out["parameters_definition"] = (
-            capo_iam.types.parameters_definition_list_type.deserialize_query(
+            capo_iam.types.parameters_definition_list_type._deserialize_query(
                 child_parameters_definition
             )
         )
@@ -195,7 +195,7 @@ def deserialize_query(el: Element) -> RoleTemplateVersion:
         import capo_iam.types.tag_template_list_type
 
         out["role_tags_template"] = (
-            capo_iam.types.tag_template_list_type.deserialize_query(
+            capo_iam.types.tag_template_list_type._deserialize_query(
                 child_role_tags_template
             )
         )
@@ -211,14 +211,14 @@ def deserialize_query(el: Element) -> RoleTemplateVersion:
     if child_create_timestamp is not None:
         import capo_iam.types.date_type
 
-        out["create_timestamp"] = capo_iam.types.date_type.deserialize_query(
+        out["create_timestamp"] = capo_iam.types.date_type._deserialize_query(
             child_create_timestamp
         )
     child_update_timestamp = el.find("UpdateTimestamp")
     if child_update_timestamp is not None:
         import capo_iam.types.date_type
 
-        out["update_timestamp"] = capo_iam.types.date_type.deserialize_query(
+        out["update_timestamp"] = capo_iam.types.date_type._deserialize_query(
             child_update_timestamp
         )
     return out

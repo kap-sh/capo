@@ -55,7 +55,7 @@ class NotebookInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
     out: NotebookInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceName") is not None:
         out["notebook_instance_name"] = data["NotebookInstanceName"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
         import capo_sagemaker.types.notebook_instance_status
 
         out["notebook_instance_status"] = (
-            capo_sagemaker.types.notebook_instance_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_status._deserialize_aws_json_1_1(
                 data["NotebookInstanceStatus"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
         import capo_sagemaker.types.instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
         import capo_sagemaker.types.additional_code_repository_names_or_urls
 
         out["additional_code_repositories"] = (
-            capo_sagemaker.types.additional_code_repository_names_or_urls.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_code_repository_names_or_urls._deserialize_aws_json_1_1(
                 data["AdditionalCodeRepositories"]
             )
         )

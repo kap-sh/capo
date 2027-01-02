@@ -6,9 +6,9 @@ MetricNamespace: TypeAlias = Literal["VDM",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricNamespace) -> str:
+def _serialize_json(value: MetricNamespace) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetricNamespace:
+def _deserialize_json(data: str) -> MetricNamespace:
     return cast(MetricNamespace, data)

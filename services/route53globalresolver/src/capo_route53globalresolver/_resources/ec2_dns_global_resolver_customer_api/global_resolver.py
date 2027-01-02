@@ -109,7 +109,7 @@ class GlobalResolver:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGlobalResolver")
         )
         input_: capo_route53globalresolver.types.create_global_resolver_input.CreateGlobalResolverInput = {
@@ -172,7 +172,7 @@ class GlobalResolver:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGlobalResolver")
         )
         input_: capo_route53globalresolver.types.get_global_resolver_input.GetGlobalResolverInput = {
@@ -245,7 +245,7 @@ class GlobalResolver:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGlobalResolver")
         )
         input_: capo_route53globalresolver.types.update_global_resolver_input.UpdateGlobalResolverInput = {
@@ -307,7 +307,7 @@ class GlobalResolver:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGlobalResolver")
         )
         input_: capo_route53globalresolver.types.delete_global_resolver_input.DeleteGlobalResolverInput = {
@@ -357,7 +357,7 @@ class GlobalResolver:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGlobalResolvers")
         )
         input_: capo_route53globalresolver.types.list_global_resolvers_input.ListGlobalResolversInput = {}
@@ -439,7 +439,7 @@ class AsyncGlobalResolver:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGlobalResolver")
         )
         input_: capo_route53globalresolver.types.create_global_resolver_input.CreateGlobalResolverInput = {
@@ -503,7 +503,7 @@ class AsyncGlobalResolver:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGlobalResolver")
         )
         input_: capo_route53globalresolver.types.get_global_resolver_input.GetGlobalResolverInput = {
@@ -577,7 +577,7 @@ class AsyncGlobalResolver:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGlobalResolver")
         )
         input_: capo_route53globalresolver.types.update_global_resolver_input.UpdateGlobalResolverInput = {
@@ -640,7 +640,7 @@ class AsyncGlobalResolver:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGlobalResolver")
         )
         input_: capo_route53globalresolver.types.delete_global_resolver_input.DeleteGlobalResolverInput = {
@@ -691,7 +691,7 @@ class AsyncGlobalResolver:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGlobalResolvers")
         )
         input_: capo_route53globalresolver.types.list_global_resolvers_input.ListGlobalResolversInput = {}

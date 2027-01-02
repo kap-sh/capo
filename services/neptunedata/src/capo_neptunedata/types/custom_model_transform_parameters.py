@@ -11,7 +11,7 @@ class CustomModelTransformParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelTransformParameters) -> dict:
+def _serialize_json(value: CustomModelTransformParameters) -> dict:
     out: dict = {}
     out["sourceS3DirectoryPath"] = value["source_s3_directory_path"]
     if "transform_entry_point_script" in value:

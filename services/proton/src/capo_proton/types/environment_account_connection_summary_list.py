@@ -11,7 +11,7 @@ EnvironmentAccountConnectionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EnvironmentAccountConnectionSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EnvironmentAccountConnectionSummaryList:
     import capo_proton.types.environment_account_connection_summary
 
     out: EnvironmentAccountConnectionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> EnvironmentAccountConnectionSummaryL
         if item is None:
             continue
         out.append(
-            capo_proton.types.environment_account_connection_summary.deserialize_aws_json_1_0(
+            capo_proton.types.environment_account_connection_summary._deserialize_aws_json_1_0(
                 item
             )
         )

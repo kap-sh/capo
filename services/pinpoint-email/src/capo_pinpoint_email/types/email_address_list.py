@@ -11,5 +11,5 @@ EmailAddressList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressList) -> list:
+def _serialize_json(value: EmailAddressList) -> list:
     return list(value)

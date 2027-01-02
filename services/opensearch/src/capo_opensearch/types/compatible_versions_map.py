@@ -17,14 +17,14 @@ class CompatibleVersionsMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompatibleVersionsMap:
+def _deserialize_json(data: dict) -> CompatibleVersionsMap:
     out: CompatibleVersionsMap = {}  # type: ignore[typeddict-item]
     if data.get("SourceVersion") is not None:
         out["source_version"] = data["SourceVersion"]
     if data.get("TargetVersions") is not None:
         import capo_opensearch.types.version_list
 
-        out["target_versions"] = capo_opensearch.types.version_list.deserialize_json(
+        out["target_versions"] = capo_opensearch.types.version_list._deserialize_json(
             data["TargetVersions"]
         )
     return out

@@ -41,7 +41,7 @@ class GetInvoiceUnitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetInvoiceUnitResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetInvoiceUnitResponse:
     out: GetInvoiceUnitResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceUnitArn") is not None:
         out["invoice_unit_arn"] = data["InvoiceUnitArn"]
@@ -56,14 +56,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetInvoiceUnitResponse:
     if data.get("Rule") is not None:
         import capo_invoicing.types.invoice_unit_rule
 
-        out["rule"] = capo_invoicing.types.invoice_unit_rule.deserialize_aws_json_1_0(
+        out["rule"] = capo_invoicing.types.invoice_unit_rule._deserialize_aws_json_1_0(
             data["Rule"]
         )
     if data.get("LastModified") is not None:
         import capo_invoicing.types.last_modified_timestamp
 
         out["last_modified"] = (
-            capo_invoicing.types.last_modified_timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types.last_modified_timestamp._deserialize_aws_json_1_0(
                 data["LastModified"]
             )
         )

@@ -43,7 +43,7 @@ class CreateSupportPermitOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSupportPermitOutput:
+def _deserialize_json(data: dict) -> CreateSupportPermitOutput:
     out: CreateSupportPermitOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> CreateSupportPermitOutput:
     if data.get("permit") is not None:
         import capo_supportauthz.types.permit
 
-        out["permit"] = capo_supportauthz.types.permit.deserialize_json(data["permit"])
+        out["permit"] = capo_supportauthz.types.permit._deserialize_json(data["permit"])
     else:
         raise DeserializationError("CreateSupportPermitOutput.permit required")
     if data.get("status") is not None:
         import capo_supportauthz.types.support_permit_status
 
-        out["status"] = capo_supportauthz.types.support_permit_status.deserialize_json(
+        out["status"] = capo_supportauthz.types.support_permit_status._deserialize_json(
             data["status"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> CreateSupportPermitOutput:
         import capo_supportauthz.types.signing_key_info
 
         out["signing_key_info"] = (
-            capo_supportauthz.types.signing_key_info.deserialize_json(
+            capo_supportauthz.types.signing_key_info._deserialize_json(
                 data["signingKeyInfo"]
             )
         )
@@ -86,8 +86,10 @@ def deserialize_json(data: dict) -> CreateSupportPermitOutput:
     if data.get("createdAt") is not None:
         import capo_supportauthz.types._prelude.timestamp
 
-        out["created_at"] = capo_supportauthz.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_supportauthz.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -98,5 +100,5 @@ def deserialize_json(data: dict) -> CreateSupportPermitOutput:
     if data.get("tags") is not None:
         import capo_supportauthz.types.tags
 
-        out["tags"] = capo_supportauthz.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_supportauthz.types.tags._deserialize_json(data["tags"])
     return out

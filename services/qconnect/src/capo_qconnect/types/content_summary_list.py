@@ -11,12 +11,12 @@ ContentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContentSummaryList:
+def _deserialize_json(data: list) -> ContentSummaryList:
     import capo_qconnect.types.content_summary
 
     out: ContentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.content_summary.deserialize_json(item))
+        out.append(capo_qconnect.types.content_summary._deserialize_json(item))
     return out

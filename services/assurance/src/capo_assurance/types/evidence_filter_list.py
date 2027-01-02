@@ -11,10 +11,10 @@ EvidenceFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceFilterList) -> list:
+def _serialize_cbor(value: EvidenceFilterList) -> list:
     import capo_assurance.types.evidence_filter
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.evidence_filter.serialize_cbor(item))
+        out.append(capo_assurance.types.evidence_filter._serialize_cbor(item))
     return out

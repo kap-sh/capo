@@ -6,9 +6,9 @@ UnlockDelayUnit: TypeAlias = Literal["DAYS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnlockDelayUnit) -> str:
+def _serialize_json(value: UnlockDelayUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UnlockDelayUnit:
+def _deserialize_json(data: str) -> UnlockDelayUnit:
     return cast(UnlockDelayUnit, data)

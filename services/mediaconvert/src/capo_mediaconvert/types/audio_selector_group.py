@@ -16,26 +16,26 @@ class AudioSelectorGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSelectorGroup) -> dict:
+def _serialize_json(value: AudioSelectorGroup) -> dict:
     out: dict = {}
     if "audio_selector_names" in value:
         import capo_mediaconvert.types.__list_of__string_min1
 
         out["audioSelectorNames"] = (
-            capo_mediaconvert.types.__list_of__string_min1.serialize_json(
+            capo_mediaconvert.types.__list_of__string_min1._serialize_json(
                 value["audio_selector_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioSelectorGroup:
+def _deserialize_json(data: dict) -> AudioSelectorGroup:
     out: AudioSelectorGroup = {}  # type: ignore[typeddict-item]
     if data.get("audioSelectorNames") is not None:
         import capo_mediaconvert.types.__list_of__string_min1
 
         out["audio_selector_names"] = (
-            capo_mediaconvert.types.__list_of__string_min1.deserialize_json(
+            capo_mediaconvert.types.__list_of__string_min1._deserialize_json(
                 data["audioSelectorNames"]
             )
         )

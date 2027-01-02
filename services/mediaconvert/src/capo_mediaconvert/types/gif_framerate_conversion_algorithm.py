@@ -10,9 +10,9 @@ GifFramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GifFramerateConversionAlgorithm) -> str:
+def _serialize_json(value: GifFramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GifFramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> GifFramerateConversionAlgorithm:
     return cast(GifFramerateConversionAlgorithm, data)

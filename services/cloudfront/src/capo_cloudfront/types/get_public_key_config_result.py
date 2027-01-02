@@ -21,14 +21,14 @@ class GetPublicKeyConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetPublicKeyConfigResult:
+def _deserialize_xml(el: Element) -> GetPublicKeyConfigResult:
     out: GetPublicKeyConfigResult = {}  # type: ignore[typeddict-item]
     child_public_key_config = el.find("PublicKeyConfig")
     if child_public_key_config is not None:
         import capo_cloudfront.types.public_key_config
 
         out["public_key_config"] = (
-            capo_cloudfront.types.public_key_config.deserialize_xml(
+            capo_cloudfront.types.public_key_config._deserialize_xml(
                 child_public_key_config
             )
         )

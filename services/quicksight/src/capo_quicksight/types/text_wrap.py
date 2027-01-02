@@ -9,9 +9,9 @@ TextWrap: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextWrap) -> str:
+def _serialize_json(value: TextWrap) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TextWrap:
+def _deserialize_json(data: str) -> TextWrap:
     return cast(TextWrap, data)

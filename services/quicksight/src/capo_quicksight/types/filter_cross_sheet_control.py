@@ -25,7 +25,7 @@ class FilterCrossSheetControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCrossSheetControl) -> dict:
+def _serialize_json(value: FilterCrossSheetControl) -> dict:
     out: dict = {}
     out["FilterControlId"] = value["filter_control_id"]
     out["SourceFilterId"] = value["source_filter_id"]
@@ -33,14 +33,14 @@ def serialize_json(value: FilterCrossSheetControl) -> dict:
         import capo_quicksight.types.cascading_control_configuration
 
         out["CascadingControlConfiguration"] = (
-            capo_quicksight.types.cascading_control_configuration.serialize_json(
+            capo_quicksight.types.cascading_control_configuration._serialize_json(
                 value["cascading_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterCrossSheetControl:
+def _deserialize_json(data: dict) -> FilterCrossSheetControl:
     out: FilterCrossSheetControl = {}  # type: ignore[typeddict-item]
     if data.get("FilterControlId") is not None:
         out["filter_control_id"] = data["FilterControlId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> FilterCrossSheetControl:
         import capo_quicksight.types.cascading_control_configuration
 
         out["cascading_control_configuration"] = (
-            capo_quicksight.types.cascading_control_configuration.deserialize_json(
+            capo_quicksight.types.cascading_control_configuration._deserialize_json(
                 data["CascadingControlConfiguration"]
             )
         )

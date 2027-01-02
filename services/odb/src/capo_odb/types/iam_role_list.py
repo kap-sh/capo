@@ -9,12 +9,12 @@ IamRoleList: TypeAlias = list["capo_odb.types.iam_role.IamRole"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> IamRoleList:
+def _deserialize_aws_json_1_0(data: list) -> IamRoleList:
     import capo_odb.types.iam_role
 
     out: IamRoleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_odb.types.iam_role.deserialize_aws_json_1_0(item))
+        out.append(capo_odb.types.iam_role._deserialize_aws_json_1_0(item))
     return out

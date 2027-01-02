@@ -16,7 +16,7 @@ class PropertyNameQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PropertyNameQuery) -> dict:
+def _serialize_aws_json_1_1(value: PropertyNameQuery) -> dict:
     out: dict = {}
     if "property_name_hint" in value:
         out["PropertyNameHint"] = value["property_name_hint"]

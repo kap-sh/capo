@@ -9,9 +9,9 @@ ValueList: TypeAlias = list["capo_customer_profiles.types.string1_to255.string1T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueList) -> list:
+def _serialize_json(value: ValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ValueList:
+def _deserialize_json(data: list) -> ValueList:
     return [item for item in data if item is not None]

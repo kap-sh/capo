@@ -51,7 +51,7 @@ class SignUpRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SignUpRequest) -> dict:
+def _serialize_aws_json_1_1(value: SignUpRequest) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     if "secret_hash" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: SignUpRequest) -> dict:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["UserAttributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._serialize_aws_json_1_1(
                 value["user_attributes"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: SignUpRequest) -> dict:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["ValidationData"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._serialize_aws_json_1_1(
                 value["validation_data"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: SignUpRequest) -> dict:
         import capo_cognito_identity_provider.types.analytics_metadata_type
 
         out["AnalyticsMetadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.analytics_metadata_type._serialize_aws_json_1_1(
                 value["analytics_metadata"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: SignUpRequest) -> dict:
         import capo_cognito_identity_provider.types.user_context_data_type
 
         out["UserContextData"] = (
-            capo_cognito_identity_provider.types.user_context_data_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_context_data_type._serialize_aws_json_1_1(
                 value["user_context_data"]
             )
         )
@@ -95,14 +95,14 @@ def serialize_aws_json_1_1(value: SignUpRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SignUpRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SignUpRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"
@@ -116,7 +116,7 @@ def redact_sensitive(value: SignUpRequest) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["user_attributes"]
             )
         )
@@ -124,7 +124,7 @@ def redact_sensitive(value: SignUpRequest) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["validation_data"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["validation_data"]
             )
         )

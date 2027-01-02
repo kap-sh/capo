@@ -9,7 +9,7 @@ class FlowTraceCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTraceCondition:
+def _deserialize_json(data: dict) -> FlowTraceCondition:
     out: FlowTraceCondition = {}  # type: ignore[typeddict-item]
     if data.get("conditionName") is not None:
         out["condition_name"] = data["conditionName"]

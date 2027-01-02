@@ -20,13 +20,13 @@ class ResumeWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResumeWorkflowRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResumeWorkflowRunRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["RunId"] = value["run_id"]
     import capo_glue.types.node_id_list
 
-    out["NodeIds"] = capo_glue.types.node_id_list.serialize_aws_json_1_1(
+    out["NodeIds"] = capo_glue.types.node_id_list._serialize_aws_json_1_1(
         value["node_ids"]
     )
     return out

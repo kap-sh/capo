@@ -153,7 +153,7 @@ class ResponseLaunchTemplateData(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
+def _deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
     out: ResponseLaunchTemplateData = {}  # type: ignore[typeddict-item]
     child_kernel_id = el.find("kernelId")
     if child_kernel_id is not None:
@@ -166,7 +166,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_iam_instance_profile_specification
 
         out["iam_instance_profile"] = (
-            capo_ec2.types.launch_template_iam_instance_profile_specification.deserialize_ec2_query(
+            capo_ec2.types.launch_template_iam_instance_profile_specification._deserialize_ec2_query(
                 child_iam_instance_profile
             )
         )
@@ -175,7 +175,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.launch_template_block_device_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_block_device_mapping_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )
@@ -184,7 +184,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_instance_network_interface_specification_list
 
         out["network_interfaces"] = (
-            capo_ec2.types.launch_template_instance_network_interface_specification_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_network_interface_specification_list._deserialize_ec2_query(
                 child_network_interfaces
             )
         )
@@ -195,7 +195,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_key_name = el.find("keyName")
@@ -206,7 +206,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_templates_monitoring
 
         out["monitoring"] = (
-            capo_ec2.types.launch_templates_monitoring.deserialize_ec2_query(
+            capo_ec2.types.launch_templates_monitoring._deserialize_ec2_query(
                 child_monitoring
             )
         )
@@ -215,7 +215,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_placement
 
         out["placement"] = (
-            capo_ec2.types.launch_template_placement.deserialize_ec2_query(
+            capo_ec2.types.launch_template_placement._deserialize_ec2_query(
                 child_placement
             )
         )
@@ -234,7 +234,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.shutdown_behavior
 
         out["instance_initiated_shutdown_behavior"] = (
-            capo_ec2.types.shutdown_behavior.deserialize_ec2_query(
+            capo_ec2.types.shutdown_behavior._deserialize_ec2_query(
                 child_instance_initiated_shutdown_behavior
             )
         )
@@ -246,7 +246,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_tag_specification_list
 
         out["tag_specifications"] = (
-            capo_ec2.types.launch_template_tag_specification_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_tag_specification_list._deserialize_ec2_query(
                 child_tag_specifications
             )
         )
@@ -255,7 +255,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.elastic_gpu_specification_response_list
 
         out["elastic_gpu_specifications"] = (
-            capo_ec2.types.elastic_gpu_specification_response_list.deserialize_ec2_query(
+            capo_ec2.types.elastic_gpu_specification_response_list._deserialize_ec2_query(
                 child_elastic_gpu_specifications
             )
         )
@@ -264,7 +264,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_elastic_inference_accelerator_response_list
 
         out["elastic_inference_accelerators"] = (
-            capo_ec2.types.launch_template_elastic_inference_accelerator_response_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_elastic_inference_accelerator_response_list._deserialize_ec2_query(
                 child_elastic_inference_accelerators
             )
         )
@@ -273,7 +273,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.value_string_list
 
         out["security_group_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_security_group_ids
             )
         )
@@ -281,15 +281,17 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
     if child_security_groups is not None:
         import capo_ec2.types.value_string_list
 
-        out["security_groups"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
-            child_security_groups
+        out["security_groups"] = (
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
+                child_security_groups
+            )
         )
     child_instance_market_options = el.find("instanceMarketOptions")
     if child_instance_market_options is not None:
         import capo_ec2.types.launch_template_instance_market_options
 
         out["instance_market_options"] = (
-            capo_ec2.types.launch_template_instance_market_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_market_options._deserialize_ec2_query(
                 child_instance_market_options
             )
         )
@@ -298,7 +300,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.credit_specification
 
         out["credit_specification"] = (
-            capo_ec2.types.credit_specification.deserialize_ec2_query(
+            capo_ec2.types.credit_specification._deserialize_ec2_query(
                 child_credit_specification
             )
         )
@@ -307,7 +309,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_cpu_options
 
         out["cpu_options"] = (
-            capo_ec2.types.launch_template_cpu_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_cpu_options._deserialize_ec2_query(
                 child_cpu_options
             )
         )
@@ -318,7 +320,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_capacity_reservation_specification_response
 
         out["capacity_reservation_specification"] = (
-            capo_ec2.types.launch_template_capacity_reservation_specification_response.deserialize_ec2_query(
+            capo_ec2.types.launch_template_capacity_reservation_specification_response._deserialize_ec2_query(
                 child_capacity_reservation_specification
             )
         )
@@ -327,7 +329,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_license_list
 
         out["license_specifications"] = (
-            capo_ec2.types.launch_template_license_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_license_list._deserialize_ec2_query(
                 child_license_specifications
             )
         )
@@ -336,7 +338,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_hibernation_options
 
         out["hibernation_options"] = (
-            capo_ec2.types.launch_template_hibernation_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_hibernation_options._deserialize_ec2_query(
                 child_hibernation_options
             )
         )
@@ -345,7 +347,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_instance_metadata_options
 
         out["metadata_options"] = (
-            capo_ec2.types.launch_template_instance_metadata_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_metadata_options._deserialize_ec2_query(
                 child_metadata_options
             )
         )
@@ -354,7 +356,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_enclave_options
 
         out["enclave_options"] = (
-            capo_ec2.types.launch_template_enclave_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_enclave_options._deserialize_ec2_query(
                 child_enclave_options
             )
         )
@@ -363,7 +365,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements.deserialize_ec2_query(
+            capo_ec2.types.instance_requirements._deserialize_ec2_query(
                 child_instance_requirements
             )
         )
@@ -372,7 +374,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_private_dns_name_options
 
         out["private_dns_name_options"] = (
-            capo_ec2.types.launch_template_private_dns_name_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_private_dns_name_options._deserialize_ec2_query(
                 child_private_dns_name_options
             )
         )
@@ -381,7 +383,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_instance_maintenance_options
 
         out["maintenance_options"] = (
-            capo_ec2.types.launch_template_instance_maintenance_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_maintenance_options._deserialize_ec2_query(
                 child_maintenance_options
             )
         )
@@ -392,7 +394,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_network_performance_options = el.find("networkPerformanceOptions")
@@ -400,7 +402,7 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_network_performance_options
 
         out["network_performance_options"] = (
-            capo_ec2.types.launch_template_network_performance_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_network_performance_options._deserialize_ec2_query(
                 child_network_performance_options
             )
         )
@@ -409,14 +411,14 @@ def deserialize_ec2_query(el: Element) -> ResponseLaunchTemplateData:
         import capo_ec2.types.launch_template_instance_secondary_interface_specification_list
 
         out["secondary_interfaces"] = (
-            capo_ec2.types.launch_template_instance_secondary_interface_specification_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_instance_secondary_interface_specification_list._deserialize_ec2_query(
                 child_secondary_interfaces
             )
         )
     return out
 
 
-def redact_sensitive(value: ResponseLaunchTemplateData) -> dict[str, Any]:
+def _redact_sensitive(value: ResponseLaunchTemplateData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_data" in value:
         out["user_data"] = "*** Sensitive Data Redacted ***"

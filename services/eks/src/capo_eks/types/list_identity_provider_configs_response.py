@@ -19,13 +19,13 @@ class ListIdentityProviderConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdentityProviderConfigsResponse:
+def _deserialize_json(data: dict) -> ListIdentityProviderConfigsResponse:
     out: ListIdentityProviderConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderConfigs") is not None:
         import capo_eks.types.identity_provider_configs
 
         out["identity_provider_configs"] = (
-            capo_eks.types.identity_provider_configs.deserialize_json(
+            capo_eks.types.identity_provider_configs._deserialize_json(
                 data["identityProviderConfigs"]
             )
         )

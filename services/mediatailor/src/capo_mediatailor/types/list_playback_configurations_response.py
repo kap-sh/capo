@@ -19,13 +19,13 @@ class ListPlaybackConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPlaybackConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListPlaybackConfigurationsResponse:
     out: ListPlaybackConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediatailor.types.__list_of_playback_configuration
 
         out["items"] = (
-            capo_mediatailor.types.__list_of_playback_configuration.deserialize_json(
+            capo_mediatailor.types.__list_of_playback_configuration._deserialize_json(
                 data["Items"]
             )
         )

@@ -31,13 +31,13 @@ class CreateDynamicThingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDynamicThingGroupRequest) -> dict:
+def _serialize_json(value: CreateDynamicThingGroupRequest) -> dict:
     out: dict = {}
     if "thing_group_properties" in value:
         import capo_iot.types.thing_group_properties
 
         out["thingGroupProperties"] = (
-            capo_iot.types.thing_group_properties.serialize_json(
+            capo_iot.types.thing_group_properties._serialize_json(
                 value["thing_group_properties"]
             )
         )
@@ -49,5 +49,5 @@ def serialize_json(value: CreateDynamicThingGroupRequest) -> dict:
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

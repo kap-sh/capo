@@ -124,14 +124,14 @@ class DBCluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBCluster:
+def _deserialize_query(el: Element) -> DBCluster:
     out: DBCluster = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("AvailabilityZones")
     if child_availability_zones is not None:
         import capo_docdb.types.availability_zones
 
         out["availability_zones"] = (
-            capo_docdb.types.availability_zones.deserialize_query(
+            capo_docdb.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -159,7 +159,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_earliest_restorable_time is not None:
         import capo_docdb.types.t_stamp
 
-        out["earliest_restorable_time"] = capo_docdb.types.t_stamp.deserialize_query(
+        out["earliest_restorable_time"] = capo_docdb.types.t_stamp._deserialize_query(
             child_earliest_restorable_time
         )
     child_endpoint = el.find("Endpoint")
@@ -181,7 +181,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_latest_restorable_time is not None:
         import capo_docdb.types.t_stamp
 
-        out["latest_restorable_time"] = capo_docdb.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_docdb.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_port = el.find("Port")
@@ -208,7 +208,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.read_replica_identifier_list
 
         out["read_replica_identifiers"] = (
-            capo_docdb.types.read_replica_identifier_list.deserialize_query(
+            capo_docdb.types.read_replica_identifier_list._deserialize_query(
                 child_read_replica_identifiers
             )
         )
@@ -217,7 +217,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.db_cluster_member_list
 
         out["db_cluster_members"] = (
-            capo_docdb.types.db_cluster_member_list.deserialize_query(
+            capo_docdb.types.db_cluster_member_list._deserialize_query(
                 child_db_cluster_members
             )
         )
@@ -226,7 +226,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_docdb.types.vpc_security_group_membership_list.deserialize_query(
+            capo_docdb.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -251,7 +251,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_associated_roles is not None:
         import capo_docdb.types.db_cluster_roles
 
-        out["associated_roles"] = capo_docdb.types.db_cluster_roles.deserialize_query(
+        out["associated_roles"] = capo_docdb.types.db_cluster_roles._deserialize_query(
             child_associated_roles
         )
     child_clone_group_id = el.find("CloneGroupId")
@@ -261,7 +261,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_cluster_create_time is not None:
         import capo_docdb.types.t_stamp
 
-        out["cluster_create_time"] = capo_docdb.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_docdb.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_enabled_cloudwatch_logs_exports = el.find("EnabledCloudwatchLogsExports")
@@ -269,7 +269,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.log_type_list
 
         out["enabled_cloudwatch_logs_exports"] = (
-            capo_docdb.types.log_type_list.deserialize_query(
+            capo_docdb.types.log_type_list._deserialize_query(
                 child_enabled_cloudwatch_logs_exports
             )
         )
@@ -285,7 +285,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.t_stamp
 
         out["io_optimized_next_allowed_modification_time"] = (
-            capo_docdb.types.t_stamp.deserialize_query(
+            capo_docdb.types.t_stamp._deserialize_query(
                 child_io_optimized_next_allowed_modification_time
             )
         )
@@ -299,7 +299,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.serverless_v2_scaling_configuration_info
 
         out["serverless_v2_scaling_configuration"] = (
-            capo_docdb.types.serverless_v2_scaling_configuration_info.deserialize_query(
+            capo_docdb.types.serverless_v2_scaling_configuration_info._deserialize_query(
                 child_serverless_v2_scaling_configuration
             )
         )
@@ -313,7 +313,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_docdb.types.cluster_master_user_secret
 
         out["master_user_secret"] = (
-            capo_docdb.types.cluster_master_user_secret.deserialize_query(
+            capo_docdb.types.cluster_master_user_secret._deserialize_query(
                 child_master_user_secret
             )
         )

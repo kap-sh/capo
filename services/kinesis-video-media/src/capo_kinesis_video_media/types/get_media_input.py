@@ -20,7 +20,7 @@ class GetMediaInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMediaInput) -> dict:
+def _serialize_json(value: GetMediaInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -28,7 +28,9 @@ def serialize_json(value: GetMediaInput) -> dict:
         out["StreamARN"] = value["stream_arn"]
     import capo_kinesis_video_media.types.start_selector
 
-    out["StartSelector"] = capo_kinesis_video_media.types.start_selector.serialize_json(
-        value["start_selector"]
+    out["StartSelector"] = (
+        capo_kinesis_video_media.types.start_selector._serialize_json(
+            value["start_selector"]
+        )
     )
     return out

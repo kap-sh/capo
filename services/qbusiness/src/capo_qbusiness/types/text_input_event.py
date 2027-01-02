@@ -17,18 +17,18 @@ class TextInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextInputEvent) -> dict:
+def _serialize_json(value: TextInputEvent) -> dict:
     out: dict = {}
     out["userMessage"] = value["user_message"]
     return out
 
 
-def serialize_event_json(value: TextInputEvent) -> bytes:
+def _serialize_event_json(value: TextInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "textEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

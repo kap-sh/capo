@@ -21,9 +21,9 @@ SingularConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingularConnectorOperator) -> str:
+def _serialize_json(value: SingularConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SingularConnectorOperator:
+def _deserialize_json(data: str) -> SingularConnectorOperator:
     return cast(SingularConnectorOperator, data)

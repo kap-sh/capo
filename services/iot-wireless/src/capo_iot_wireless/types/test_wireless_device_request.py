@@ -14,6 +14,6 @@ class TestWirelessDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestWirelessDeviceRequest) -> dict:
+def _serialize_json(value: TestWirelessDeviceRequest) -> dict:
     out: dict = {}
     return out

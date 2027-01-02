@@ -11,21 +11,21 @@ AttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeList) -> list:
+def _serialize_json(value: AttributeList) -> list:
     import capo_customer_profiles.types.attribute_item
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.attribute_item.serialize_json(item))
+        out.append(capo_customer_profiles.types.attribute_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AttributeList:
+def _deserialize_json(data: list) -> AttributeList:
     import capo_customer_profiles.types.attribute_item
 
     out: AttributeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.attribute_item.deserialize_json(item))
+        out.append(capo_customer_profiles.types.attribute_item._deserialize_json(item))
     return out

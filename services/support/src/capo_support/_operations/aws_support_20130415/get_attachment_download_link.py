@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AttachmentIdNotFound":
-            raise capo_support.errors.attachment_id_not_found.AttachmentIdNotFound.from_aws_json_1_1(
+            raise capo_support.errors.attachment_id_not_found.AttachmentIdNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DryRunOperationException":
-            raise capo_support.errors.dry_run_operation_exception.DryRunOperationException.from_aws_json_1_1(
+            raise capo_support.errors.dry_run_operation_exception.DryRunOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_support.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_support.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_support.types.get_attachment_download_link_response.GetAttachmentDownloadLinkResponse:
-    out: capo_support.types.get_attachment_download_link_response.GetAttachmentDownloadLinkResponse = capo_support.types.get_attachment_download_link_response.deserialize_aws_json_1_1(
+    out: capo_support.types.get_attachment_download_link_response.GetAttachmentDownloadLinkResponse = capo_support.types.get_attachment_download_link_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_support.types.get_attachment_download_link_response.GetAttachmentDownloadLinkResponse:
-    out: capo_support.types.get_attachment_download_link_response.GetAttachmentDownloadLinkResponse = capo_support.types.get_attachment_download_link_response.deserialize_aws_json_1_1(
+    out: capo_support.types.get_attachment_download_link_response.GetAttachmentDownloadLinkResponse = capo_support.types.get_attachment_download_link_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSSupport_20130415.GetAttachmentDownloadLink"
     body: bytes | None = json.dumps(
-        capo_support.types.get_attachment_download_link_request.serialize_aws_json_1_1(
+        capo_support.types.get_attachment_download_link_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

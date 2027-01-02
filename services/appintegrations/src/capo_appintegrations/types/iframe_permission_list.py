@@ -11,9 +11,9 @@ IframePermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IframePermissionList) -> list:
+def _serialize_json(value: IframePermissionList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IframePermissionList:
+def _deserialize_json(data: list) -> IframePermissionList:
     return [item for item in data if item is not None]

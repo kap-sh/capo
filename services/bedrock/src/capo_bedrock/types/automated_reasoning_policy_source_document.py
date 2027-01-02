@@ -28,13 +28,13 @@ class AutomatedReasoningPolicySourceDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicySourceDocument:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicySourceDocument:
     out: AutomatedReasoningPolicySourceDocument = {}  # type: ignore[typeddict-item]
     if data.get("document") is not None:
         import capo_bedrock.types.automated_reasoning_policy_build_document_blob
 
         out["document"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_document_blob.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_document_blob._deserialize_json(
                 data["document"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicySourceDocument:
         import capo_bedrock.types.automated_reasoning_policy_build_document_content_type
 
         out["document_content_type"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_document_content_type.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_document_content_type._deserialize_json(
                 data["documentContentType"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicySourceDocument:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicySourceDocument) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicySourceDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         out["document"] = "*** Sensitive Data Redacted ***"

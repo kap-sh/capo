@@ -22,7 +22,7 @@ class ListStageSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStageSessionsRequest) -> dict:
+def _serialize_json(value: ListStageSessionsRequest) -> dict:
     out: dict = {}
     out["stageArn"] = value["stage_arn"]
     if "next_token" in value:

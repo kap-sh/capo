@@ -59,18 +59,20 @@ class RegisterJobDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterJobDefinitionRequest) -> dict:
+def _serialize_json(value: RegisterJobDefinitionRequest) -> dict:
     out: dict = {}
     if "job_definition_name" in value:
         out["jobDefinitionName"] = value["job_definition_name"]
     if "type" in value:
         import capo_batch.types.job_definition_type
 
-        out["type"] = capo_batch.types.job_definition_type.serialize_json(value["type"])
+        out["type"] = capo_batch.types.job_definition_type._serialize_json(
+            value["type"]
+        )
     if "parameters" in value:
         import capo_batch.types.parameters_map
 
-        out["parameters"] = capo_batch.types.parameters_map.serialize_json(
+        out["parameters"] = capo_batch.types.parameters_map._serialize_json(
             value["parameters"]
         )
     if "scheduling_priority" in value:
@@ -79,20 +81,20 @@ def serialize_json(value: RegisterJobDefinitionRequest) -> dict:
         import capo_batch.types.container_properties
 
         out["containerProperties"] = (
-            capo_batch.types.container_properties.serialize_json(
+            capo_batch.types.container_properties._serialize_json(
                 value["container_properties"]
             )
         )
     if "node_properties" in value:
         import capo_batch.types.node_properties
 
-        out["nodeProperties"] = capo_batch.types.node_properties.serialize_json(
+        out["nodeProperties"] = capo_batch.types.node_properties._serialize_json(
             value["node_properties"]
         )
     if "retry_strategy" in value:
         import capo_batch.types.retry_strategy
 
-        out["retryStrategy"] = capo_batch.types.retry_strategy.serialize_json(
+        out["retryStrategy"] = capo_batch.types.retry_strategy._serialize_json(
             value["retry_strategy"]
         )
     if "propagate_tags" in value:
@@ -100,36 +102,36 @@ def serialize_json(value: RegisterJobDefinitionRequest) -> dict:
     if "timeout" in value:
         import capo_batch.types.job_timeout
 
-        out["timeout"] = capo_batch.types.job_timeout.serialize_json(value["timeout"])
+        out["timeout"] = capo_batch.types.job_timeout._serialize_json(value["timeout"])
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     if "platform_capabilities" in value:
         import capo_batch.types.platform_capability_list
 
         out["platformCapabilities"] = (
-            capo_batch.types.platform_capability_list.serialize_json(
+            capo_batch.types.platform_capability_list._serialize_json(
                 value["platform_capabilities"]
             )
         )
     if "eks_properties" in value:
         import capo_batch.types.eks_properties
 
-        out["eksProperties"] = capo_batch.types.eks_properties.serialize_json(
+        out["eksProperties"] = capo_batch.types.eks_properties._serialize_json(
             value["eks_properties"]
         )
     if "ecs_properties" in value:
         import capo_batch.types.ecs_properties
 
-        out["ecsProperties"] = capo_batch.types.ecs_properties.serialize_json(
+        out["ecsProperties"] = capo_batch.types.ecs_properties._serialize_json(
             value["ecs_properties"]
         )
     if "consumable_resource_properties" in value:
         import capo_batch.types.consumable_resource_properties
 
         out["consumableResourceProperties"] = (
-            capo_batch.types.consumable_resource_properties.serialize_json(
+            capo_batch.types.consumable_resource_properties._serialize_json(
                 value["consumable_resource_properties"]
             )
         )

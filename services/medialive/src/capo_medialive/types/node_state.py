@@ -20,5 +20,5 @@ NodeState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NodeState:
+def _deserialize_json(data: str) -> NodeState:
     return cast(NodeState, data)

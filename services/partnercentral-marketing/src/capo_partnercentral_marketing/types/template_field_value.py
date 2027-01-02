@@ -45,7 +45,7 @@ TemplateFieldValue: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TemplateFieldValue) -> dict:
+def _serialize_cbor(value: TemplateFieldValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TemplateFieldValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -60,7 +60,7 @@ def serialize_cbor(value: TemplateFieldValue) -> dict:
         import capo_partnercentral_marketing.types.campaign_asset_image_source
 
         return {
-            "CampaignAssetImage": capo_partnercentral_marketing.types.campaign_asset_image_source.serialize_cbor(
+            "CampaignAssetImage": capo_partnercentral_marketing.types.campaign_asset_image_source._serialize_cbor(
                 value["CampaignAssetImage"]
             )
         }
@@ -68,7 +68,7 @@ def serialize_cbor(value: TemplateFieldValue) -> dict:
         raise SerializationError("TemplateFieldValue: no variant present")
 
 
-def deserialize_cbor(data: dict) -> TemplateFieldValue:
+def _deserialize_cbor(data: dict) -> TemplateFieldValue:
     if data.get("Text") is not None:
         return {"Text": data["Text"]}
     elif data.get("ImageReference") is not None:
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> TemplateFieldValue:
         import capo_partnercentral_marketing.types.campaign_asset_image_source
 
         return {
-            "CampaignAssetImage": capo_partnercentral_marketing.types.campaign_asset_image_source.deserialize_cbor(
+            "CampaignAssetImage": capo_partnercentral_marketing.types.campaign_asset_image_source._deserialize_cbor(
                 data["CampaignAssetImage"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> TemplateFieldValue:
         raise DeserializationError("TemplateFieldValue: no recognized variant key")
 
 
-def redact_sensitive(value: TemplateFieldValue) -> dict[str, Any]:
+def _redact_sensitive(value: TemplateFieldValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Text" in value:
         out["Text"] = "*** Sensitive Data Redacted ***"

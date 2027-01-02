@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AutomationDefinitionNotApprovedException":
-            raise capo_ssm.errors.automation_definition_not_approved_exception.AutomationDefinitionNotApprovedException.from_aws_json_1_1(
+            raise capo_ssm.errors.automation_definition_not_approved_exception.AutomationDefinitionNotApprovedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AutomationDefinitionNotFoundException":
-            raise capo_ssm.errors.automation_definition_not_found_exception.AutomationDefinitionNotFoundException.from_aws_json_1_1(
+            raise capo_ssm.errors.automation_definition_not_found_exception.AutomationDefinitionNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AutomationDefinitionVersionNotFoundException":
-            raise capo_ssm.errors.automation_definition_version_not_found_exception.AutomationDefinitionVersionNotFoundException.from_aws_json_1_1(
+            raise capo_ssm.errors.automation_definition_version_not_found_exception.AutomationDefinitionVersionNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AutomationExecutionLimitExceededException":
-            raise capo_ssm.errors.automation_execution_limit_exceeded_exception.AutomationExecutionLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.automation_execution_limit_exceeded_exception.AutomationExecutionLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IdempotentParameterMismatch":
-            raise capo_ssm.errors.idempotent_parameter_mismatch.IdempotentParameterMismatch.from_aws_json_1_1(
+            raise capo_ssm.errors.idempotent_parameter_mismatch.IdempotentParameterMismatch._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidAutomationExecutionParametersException":
-            raise capo_ssm.errors.invalid_automation_execution_parameters_exception.InvalidAutomationExecutionParametersException.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_automation_execution_parameters_exception.InvalidAutomationExecutionParametersException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoLongerSupportedException":
-            raise capo_ssm.errors.no_longer_supported_exception.NoLongerSupportedException.from_aws_json_1_1(
+            raise capo_ssm.errors.no_longer_supported_exception.NoLongerSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.start_change_request_execution_result.StartChangeRequestExecutionResult:
-    out: capo_ssm.types.start_change_request_execution_result.StartChangeRequestExecutionResult = capo_ssm.types.start_change_request_execution_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.start_change_request_execution_result.StartChangeRequestExecutionResult = capo_ssm.types.start_change_request_execution_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -87,7 +87,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.start_change_request_execution_result.StartChangeRequestExecutionResult:
-    out: capo_ssm.types.start_change_request_execution_result.StartChangeRequestExecutionResult = capo_ssm.types.start_change_request_execution_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.start_change_request_execution_result.StartChangeRequestExecutionResult = capo_ssm.types.start_change_request_execution_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -138,7 +138,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.StartChangeRequestExecution"
     body: bytes | None = json.dumps(
-        capo_ssm.types.start_change_request_execution_request.serialize_aws_json_1_1(
+        capo_ssm.types.start_change_request_execution_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

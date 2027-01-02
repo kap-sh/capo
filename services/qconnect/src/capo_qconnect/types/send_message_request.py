@@ -52,27 +52,29 @@ class SendMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageRequest) -> dict:
+def _serialize_json(value: SendMessageRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     import capo_qconnect.types.message_input
 
-    out["message"] = capo_qconnect.types.message_input.serialize_json(value["message"])
+    out["message"] = capo_qconnect.types.message_input._serialize_json(value["message"])
     if "ai_agent_id" in value:
         out["aiAgentId"] = value["ai_agent_id"]
     if "conversation_context" in value:
         import capo_qconnect.types.conversation_context
 
         out["conversationContext"] = (
-            capo_qconnect.types.conversation_context.serialize_json(
+            capo_qconnect.types.conversation_context._serialize_json(
                 value["conversation_context"]
             )
         )
     if "configuration" in value:
         import capo_qconnect.types.message_configuration
 
-        out["configuration"] = capo_qconnect.types.message_configuration.serialize_json(
-            value["configuration"]
+        out["configuration"] = (
+            capo_qconnect.types.message_configuration._serialize_json(
+                value["configuration"]
+            )
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -81,7 +83,7 @@ def serialize_json(value: SendMessageRequest) -> dict:
     if "metadata" in value:
         import capo_qconnect.types.message_metadata
 
-        out["metadata"] = capo_qconnect.types.message_metadata.serialize_json(
+        out["metadata"] = capo_qconnect.types.message_metadata._serialize_json(
             value["metadata"]
         )
     if "origin_request_id" in value:
@@ -89,19 +91,19 @@ def serialize_json(value: SendMessageRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SendMessageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendMessageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         import capo_qconnect.types.message_input
 
-        out["message"] = capo_qconnect.types.message_input.redact_sensitive(
+        out["message"] = capo_qconnect.types.message_input._redact_sensitive(
             value["message"]
         )
     if "conversation_context" in value:
         import capo_qconnect.types.conversation_context
 
         out["conversation_context"] = (
-            capo_qconnect.types.conversation_context.redact_sensitive(
+            capo_qconnect.types.conversation_context._redact_sensitive(
                 value["conversation_context"]
             )
         )

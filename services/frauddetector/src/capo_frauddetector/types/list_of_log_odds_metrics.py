@@ -11,7 +11,7 @@ ListOfLogOddsMetrics: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfLogOddsMetrics:
+def _deserialize_aws_json_1_1(data: list) -> ListOfLogOddsMetrics:
     import capo_frauddetector.types.log_odds_metric
 
     out: ListOfLogOddsMetrics = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ListOfLogOddsMetrics:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.log_odds_metric.deserialize_aws_json_1_1(item)
+            capo_frauddetector.types.log_odds_metric._deserialize_aws_json_1_1(item)
         )
     return out

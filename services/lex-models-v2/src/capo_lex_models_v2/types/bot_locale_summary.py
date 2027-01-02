@@ -32,7 +32,7 @@ class BotLocaleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotLocaleSummary:
+def _deserialize_json(data: dict) -> BotLocaleSummary:
     out: BotLocaleSummary = {}  # type: ignore[typeddict-item]
     if data.get("localeId") is not None:
         out["locale_id"] = data["localeId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> BotLocaleSummary:
         import capo_lex_models_v2.types.bot_locale_status
 
         out["bot_locale_status"] = (
-            capo_lex_models_v2.types.bot_locale_status.deserialize_json(
+            capo_lex_models_v2.types.bot_locale_status._deserialize_json(
                 data["botLocaleStatus"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> BotLocaleSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> BotLocaleSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["last_build_submitted_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastBuildSubmittedDateTime"]
             )
         )

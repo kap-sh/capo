@@ -19,7 +19,7 @@ class GetEnvironmentTemplateVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnvironmentTemplateVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: GetEnvironmentTemplateVersionInput) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     out["majorVersion"] = value["major_version"]

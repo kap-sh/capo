@@ -25,20 +25,20 @@ class HlsOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsOutputSettings) -> dict:
+def _serialize_json(value: HlsOutputSettings) -> dict:
     out: dict = {}
     if "h265_packaging_type" in value:
         import capo_medialive.types.hls_h265_packaging_type
 
         out["h265PackagingType"] = (
-            capo_medialive.types.hls_h265_packaging_type.serialize_json(
+            capo_medialive.types.hls_h265_packaging_type._serialize_json(
                 value["h265_packaging_type"]
             )
         )
     if "hls_settings" in value:
         import capo_medialive.types.hls_settings
 
-        out["hlsSettings"] = capo_medialive.types.hls_settings.serialize_json(
+        out["hlsSettings"] = capo_medialive.types.hls_settings._serialize_json(
             value["hls_settings"]
         )
     if "name_modifier" in value:
@@ -48,20 +48,20 @@ def serialize_json(value: HlsOutputSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsOutputSettings:
+def _deserialize_json(data: dict) -> HlsOutputSettings:
     out: HlsOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("h265PackagingType") is not None:
         import capo_medialive.types.hls_h265_packaging_type
 
         out["h265_packaging_type"] = (
-            capo_medialive.types.hls_h265_packaging_type.deserialize_json(
+            capo_medialive.types.hls_h265_packaging_type._deserialize_json(
                 data["h265PackagingType"]
             )
         )
     if data.get("hlsSettings") is not None:
         import capo_medialive.types.hls_settings
 
-        out["hls_settings"] = capo_medialive.types.hls_settings.deserialize_json(
+        out["hls_settings"] = capo_medialive.types.hls_settings._deserialize_json(
             data["hlsSettings"]
         )
     if data.get("nameModifier") is not None:

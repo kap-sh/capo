@@ -96,7 +96,7 @@ class ConfiguredAudienceModelAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredAudienceModelAssociation"),
         )
@@ -155,7 +155,7 @@ class ConfiguredAudienceModelAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredAudienceModelAssociation")
         )
         input_: capo_cleanrooms.types.get_configured_audience_model_association_input.GetConfiguredAudienceModelAssociationInput = {
@@ -215,7 +215,7 @@ class ConfiguredAudienceModelAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConfiguredAudienceModelAssociation"),
         )
@@ -272,7 +272,7 @@ class ConfiguredAudienceModelAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredAudienceModelAssociation"),
         )
@@ -329,7 +329,7 @@ class ConfiguredAudienceModelAssociationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListConfiguredAudienceModelAssociations"),
         )
@@ -403,7 +403,7 @@ class AsyncConfiguredAudienceModelAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredAudienceModelAssociation"),
         )
@@ -463,7 +463,7 @@ class AsyncConfiguredAudienceModelAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredAudienceModelAssociation")
         )
         input_: capo_cleanrooms.types.get_configured_audience_model_association_input.GetConfiguredAudienceModelAssociationInput = {
@@ -524,7 +524,7 @@ class AsyncConfiguredAudienceModelAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConfiguredAudienceModelAssociation"),
         )
@@ -582,7 +582,7 @@ class AsyncConfiguredAudienceModelAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredAudienceModelAssociation"),
         )
@@ -640,7 +640,7 @@ class AsyncConfiguredAudienceModelAssociationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListConfiguredAudienceModelAssociations"),
         )

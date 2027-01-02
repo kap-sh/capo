@@ -19,13 +19,13 @@ class GetRelationalDatabaseEventsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseEventsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseEventsResult:
     out: GetRelationalDatabaseEventsResult = {}  # type: ignore[typeddict-item]
     if data.get("relationalDatabaseEvents") is not None:
         import capo_lightsail.types.relational_database_event_list
 
         out["relational_database_events"] = (
-            capo_lightsail.types.relational_database_event_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_event_list._deserialize_aws_json_1_1(
                 data["relationalDatabaseEvents"]
             )
         )

@@ -10,9 +10,9 @@ UserPoolTierType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolTierType) -> str:
+def _serialize_aws_json_1_1(value: UserPoolTierType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UserPoolTierType:
+def _deserialize_aws_json_1_1(data: str) -> UserPoolTierType:
     return cast(UserPoolTierType, data)

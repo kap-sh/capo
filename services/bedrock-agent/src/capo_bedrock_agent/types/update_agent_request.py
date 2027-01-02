@@ -71,7 +71,7 @@ class UpdateAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentRequest) -> dict:
+def _serialize_json(value: UpdateAgentRequest) -> dict:
     out: dict = {}
     out["agentName"] = value["agent_name"]
     if "instruction" in value:
@@ -84,7 +84,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_bedrock_agent.types.orchestration_type
 
         out["orchestrationType"] = (
-            capo_bedrock_agent.types.orchestration_type.serialize_json(
+            capo_bedrock_agent.types.orchestration_type._serialize_json(
                 value["orchestration_type"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_bedrock_agent.types.custom_orchestration
 
         out["customOrchestration"] = (
-            capo_bedrock_agent.types.custom_orchestration.serialize_json(
+            capo_bedrock_agent.types.custom_orchestration._serialize_json(
                 value["custom_orchestration"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_bedrock_agent.types.prompt_override_configuration
 
         out["promptOverrideConfiguration"] = (
-            capo_bedrock_agent.types.prompt_override_configuration.serialize_json(
+            capo_bedrock_agent.types.prompt_override_configuration._serialize_json(
                 value["prompt_override_configuration"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrailConfiguration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.serialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._serialize_json(
                 value["guardrail_configuration"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_bedrock_agent.types.memory_configuration
 
         out["memoryConfiguration"] = (
-            capo_bedrock_agent.types.memory_configuration.serialize_json(
+            capo_bedrock_agent.types.memory_configuration._serialize_json(
                 value["memory_configuration"]
             )
         )
@@ -129,14 +129,14 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_bedrock_agent.types.agent_collaboration
 
         out["agentCollaboration"] = (
-            capo_bedrock_agent.types.agent_collaboration.serialize_json(
+            capo_bedrock_agent.types.agent_collaboration._serialize_json(
                 value["agent_collaboration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAgentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instruction" in value:
         out["instruction"] = "*** Sensitive Data Redacted ***"

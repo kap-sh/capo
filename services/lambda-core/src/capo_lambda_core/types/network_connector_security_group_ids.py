@@ -11,9 +11,9 @@ NetworkConnectorSecurityGroupIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorSecurityGroupIds) -> list:
+def _serialize_json(value: NetworkConnectorSecurityGroupIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NetworkConnectorSecurityGroupIds:
+def _deserialize_json(data: list) -> NetworkConnectorSecurityGroupIds:
     return [item for item in data if item is not None]

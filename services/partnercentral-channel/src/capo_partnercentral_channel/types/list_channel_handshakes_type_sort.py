@@ -40,7 +40,7 @@ ListChannelHandshakesTypeSort: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListChannelHandshakesTypeSort) -> dict:
+def _serialize_aws_json_1_0(value: ListChannelHandshakesTypeSort) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ListChannelHandshakesTypeSort: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeSort) -> dict:
         import capo_partnercentral_channel.types.start_service_period_type_sort
 
         return {
-            "startServicePeriodTypeSort": capo_partnercentral_channel.types.start_service_period_type_sort.serialize_aws_json_1_0(
+            "startServicePeriodTypeSort": capo_partnercentral_channel.types.start_service_period_type_sort._serialize_aws_json_1_0(
                 value["startServicePeriodTypeSort"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeSort) -> dict:
         import capo_partnercentral_channel.types.revoke_service_period_type_sort
 
         return {
-            "revokeServicePeriodTypeSort": capo_partnercentral_channel.types.revoke_service_period_type_sort.serialize_aws_json_1_0(
+            "revokeServicePeriodTypeSort": capo_partnercentral_channel.types.revoke_service_period_type_sort._serialize_aws_json_1_0(
                 value["revokeServicePeriodTypeSort"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeSort) -> dict:
         import capo_partnercentral_channel.types.program_management_account_type_sort
 
         return {
-            "programManagementAccountTypeSort": capo_partnercentral_channel.types.program_management_account_type_sort.serialize_aws_json_1_0(
+            "programManagementAccountTypeSort": capo_partnercentral_channel.types.program_management_account_type_sort._serialize_aws_json_1_0(
                 value["programManagementAccountTypeSort"]
             )
         }

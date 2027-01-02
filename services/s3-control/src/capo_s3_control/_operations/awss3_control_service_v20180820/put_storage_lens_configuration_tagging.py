@@ -112,7 +112,7 @@ def build_request(
 
     root = Element("PutStorageLensConfigurationTaggingRequest")
     if "tags" in input_:
-        capo_s3_control.types.storage_lens_tags.serialize_xml(
+        capo_s3_control.types.storage_lens_tags._serialize_xml(
             input_["tags"], root, "Tags"
         )
     body: bytes | None = tostring(root)

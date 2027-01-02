@@ -20,7 +20,7 @@ class AssetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetSummary:
+def _deserialize_json(data: dict) -> AssetSummary:
     out: AssetSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> AssetSummary:
     if data.get("hashes") is not None:
         import capo_codeartifact.types.asset_hashes
 
-        out["hashes"] = capo_codeartifact.types.asset_hashes.deserialize_json(
+        out["hashes"] = capo_codeartifact.types.asset_hashes._deserialize_json(
             data["hashes"]
         )
     return out

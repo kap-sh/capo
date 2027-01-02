@@ -11,18 +11,18 @@ DimensionMappings: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionMappings) -> list:
+def _serialize_aws_json_1_0(value: DimensionMappings) -> list:
     import capo_timestream_write.types.dimension_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_write.types.dimension_mapping.serialize_aws_json_1_0(item)
+            capo_timestream_write.types.dimension_mapping._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> DimensionMappings:
+def _deserialize_aws_json_1_0(data: list) -> DimensionMappings:
     import capo_timestream_write.types.dimension_mapping
 
     out: DimensionMappings = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_0(data: list) -> DimensionMappings:
         if item is None:
             continue
         out.append(
-            capo_timestream_write.types.dimension_mapping.deserialize_aws_json_1_0(item)
+            capo_timestream_write.types.dimension_mapping._deserialize_aws_json_1_0(
+                item
+            )
         )
     return out

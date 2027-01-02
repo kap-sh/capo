@@ -16,13 +16,13 @@ class GetComplianceSummaryByResourceTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryByResourceTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryByResourceTypeResponse:
     out: GetComplianceSummaryByResourceTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceSummariesByResourceType") is not None:
         import capo_config_service.types.compliance_summaries_by_resource_type
 
         out["compliance_summaries_by_resource_type"] = (
-            capo_config_service.types.compliance_summaries_by_resource_type.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_summaries_by_resource_type._deserialize_aws_json_1_1(
                 data["ComplianceSummariesByResourceType"]
             )
         )

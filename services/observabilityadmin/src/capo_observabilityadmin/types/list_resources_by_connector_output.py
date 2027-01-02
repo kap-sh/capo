@@ -21,13 +21,13 @@ class ListResourcesByConnectorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourcesByConnectorOutput:
+def _deserialize_json(data: dict) -> ListResourcesByConnectorOutput:
     out: ListResourcesByConnectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_observabilityadmin.types.connector_query_results
 
         out["results"] = (
-            capo_observabilityadmin.types.connector_query_results.deserialize_json(
+            capo_observabilityadmin.types.connector_query_results._deserialize_json(
                 data["Results"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListResourcesByConnectorOutput:
     return out
 
 
-def redact_sensitive(value: ListResourcesByConnectorOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourcesByConnectorOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

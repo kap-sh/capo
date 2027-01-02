@@ -22,7 +22,7 @@ class UpdateRelatedItemsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRelatedItemsInput) -> dict:
+def _serialize_json(value: UpdateRelatedItemsInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateRelatedItemsInput) -> dict:
     import capo_ssm_incidents.types.related_items_update
 
     out["relatedItemsUpdate"] = (
-        capo_ssm_incidents.types.related_items_update.serialize_json(
+        capo_ssm_incidents.types.related_items_update._serialize_json(
             value["related_items_update"]
         )
     )

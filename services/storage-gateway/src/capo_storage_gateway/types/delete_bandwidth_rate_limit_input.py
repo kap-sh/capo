@@ -16,7 +16,7 @@ class DeleteBandwidthRateLimitInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBandwidthRateLimitInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBandwidthRateLimitInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["BandwidthType"] = value["bandwidth_type"]

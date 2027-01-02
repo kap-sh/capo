@@ -19,13 +19,13 @@ class ListCommandExecutionsForSandboxOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCommandExecutionsForSandboxOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListCommandExecutionsForSandboxOutput:
     out: ListCommandExecutionsForSandboxOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecutions") is not None:
         import capo_codebuild.types.command_executions
 
         out["command_executions"] = (
-            capo_codebuild.types.command_executions.deserialize_aws_json_1_1(
+            capo_codebuild.types.command_executions._deserialize_aws_json_1_1(
                 data["commandExecutions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListCommandExecutionsForSandboxOutpu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCommandExecutionsForSandboxOutput:
+def _deserialize_cbor(data: dict) -> ListCommandExecutionsForSandboxOutput:
     out: ListCommandExecutionsForSandboxOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecutions") is not None:
         import capo_codebuild.types.command_executions
 
         out["command_executions"] = (
-            capo_codebuild.types.command_executions.deserialize_cbor(
+            capo_codebuild.types.command_executions._deserialize_cbor(
                 data["commandExecutions"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> ListCommandExecutionsForSandboxOutput:
     return out
 
 
-def redact_sensitive(value: ListCommandExecutionsForSandboxOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListCommandExecutionsForSandboxOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "command_executions" in value:
         import capo_codebuild.types.command_executions
 
         out["command_executions"] = (
-            capo_codebuild.types.command_executions.redact_sensitive(
+            capo_codebuild.types.command_executions._redact_sensitive(
                 value["command_executions"]
             )
         )

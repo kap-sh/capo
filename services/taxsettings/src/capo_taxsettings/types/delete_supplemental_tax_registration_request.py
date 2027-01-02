@@ -14,7 +14,7 @@ class DeleteSupplementalTaxRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSupplementalTaxRegistrationRequest) -> dict:
+def _serialize_json(value: DeleteSupplementalTaxRegistrationRequest) -> dict:
     out: dict = {}
     out["authorityId"] = value["authority_id"]
     return out

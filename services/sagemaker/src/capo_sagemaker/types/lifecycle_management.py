@@ -9,9 +9,9 @@ LifecycleManagement: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecycleManagement) -> str:
+def _serialize_aws_json_1_1(value: LifecycleManagement) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LifecycleManagement:
+def _deserialize_aws_json_1_1(data: str) -> LifecycleManagement:
     return cast(LifecycleManagement, data)

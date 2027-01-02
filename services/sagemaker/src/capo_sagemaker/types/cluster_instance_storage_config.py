@@ -40,7 +40,7 @@ ClusterInstanceStorageConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstanceStorageConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterInstanceStorageConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ClusterInstanceStorageConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceStorageConfig) -> dict:
         import capo_sagemaker.types.cluster_ebs_volume_config
 
         return {
-            "EbsVolumeConfig": capo_sagemaker.types.cluster_ebs_volume_config.serialize_aws_json_1_1(
+            "EbsVolumeConfig": capo_sagemaker.types.cluster_ebs_volume_config._serialize_aws_json_1_1(
                 value["EbsVolumeConfig"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceStorageConfig) -> dict:
         import capo_sagemaker.types.cluster_fsx_lustre_config
 
         return {
-            "FsxLustreConfig": capo_sagemaker.types.cluster_fsx_lustre_config.serialize_aws_json_1_1(
+            "FsxLustreConfig": capo_sagemaker.types.cluster_fsx_lustre_config._serialize_aws_json_1_1(
                 value["FsxLustreConfig"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ClusterInstanceStorageConfig) -> dict:
         import capo_sagemaker.types.cluster_fsx_open_zfs_config
 
         return {
-            "FsxOpenZfsConfig": capo_sagemaker.types.cluster_fsx_open_zfs_config.serialize_aws_json_1_1(
+            "FsxOpenZfsConfig": capo_sagemaker.types.cluster_fsx_open_zfs_config._serialize_aws_json_1_1(
                 value["FsxOpenZfsConfig"]
             )
         }
@@ -73,12 +73,12 @@ def serialize_aws_json_1_1(value: ClusterInstanceStorageConfig) -> dict:
         raise SerializationError("ClusterInstanceStorageConfig: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceStorageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterInstanceStorageConfig:
     if data.get("EbsVolumeConfig") is not None:
         import capo_sagemaker.types.cluster_ebs_volume_config
 
         return {
-            "EbsVolumeConfig": capo_sagemaker.types.cluster_ebs_volume_config.deserialize_aws_json_1_1(
+            "EbsVolumeConfig": capo_sagemaker.types.cluster_ebs_volume_config._deserialize_aws_json_1_1(
                 data["EbsVolumeConfig"]
             )
         }
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceStorageConfig:
         import capo_sagemaker.types.cluster_fsx_lustre_config
 
         return {
-            "FsxLustreConfig": capo_sagemaker.types.cluster_fsx_lustre_config.deserialize_aws_json_1_1(
+            "FsxLustreConfig": capo_sagemaker.types.cluster_fsx_lustre_config._deserialize_aws_json_1_1(
                 data["FsxLustreConfig"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceStorageConfig:
         import capo_sagemaker.types.cluster_fsx_open_zfs_config
 
         return {
-            "FsxOpenZfsConfig": capo_sagemaker.types.cluster_fsx_open_zfs_config.deserialize_aws_json_1_1(
+            "FsxOpenZfsConfig": capo_sagemaker.types.cluster_fsx_open_zfs_config._deserialize_aws_json_1_1(
                 data["FsxOpenZfsConfig"]
             )
         }

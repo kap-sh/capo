@@ -11,5 +11,5 @@ ReevaluateConfigRuleNames: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReevaluateConfigRuleNames) -> list:
+def _serialize_aws_json_1_1(value: ReevaluateConfigRuleNames) -> list:
     return list(value)

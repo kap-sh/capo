@@ -16,7 +16,7 @@ class ListResourceProvidersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceProvidersOutput:
+def _deserialize_json(data: dict) -> ListResourceProvidersOutput:
     out: ListResourceProvidersOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListResourceProvidersOutput:
         import capo_backup_external.types.resource_provider_list
 
         out["items"] = (
-            capo_backup_external.types.resource_provider_list.deserialize_json(
+            capo_backup_external.types.resource_provider_list._deserialize_json(
                 data["Items"]
             )
         )

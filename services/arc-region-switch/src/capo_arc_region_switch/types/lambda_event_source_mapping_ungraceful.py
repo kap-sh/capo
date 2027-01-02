@@ -14,25 +14,25 @@ class LambdaEventSourceMappingUngraceful(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaEventSourceMappingUngraceful) -> dict:
+def _serialize_aws_json_1_0(value: LambdaEventSourceMappingUngraceful) -> dict:
     out: dict = {}
     import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior
 
     out["behavior"] = (
-        capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior._serialize_aws_json_1_0(
             value.get("behavior", "skip")
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingUngraceful:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingUngraceful:
     out: LambdaEventSourceMappingUngraceful = {}  # type: ignore[typeddict-item]
     if data.get("behavior") is not None:
         import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior._deserialize_aws_json_1_0(
                 data["behavior"]
             )
         )
@@ -42,25 +42,25 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaEventSourceMappingUngraceful:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaEventSourceMappingUngraceful) -> dict:
+def _serialize_cbor(value: LambdaEventSourceMappingUngraceful) -> dict:
     out: dict = {}
     import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior
 
     out["behavior"] = (
-        capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior.serialize_cbor(
+        capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior._serialize_cbor(
             value.get("behavior", "skip")
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> LambdaEventSourceMappingUngraceful:
+def _deserialize_cbor(data: dict) -> LambdaEventSourceMappingUngraceful:
     out: LambdaEventSourceMappingUngraceful = {}  # type: ignore[typeddict-item]
     if data.get("behavior") is not None:
         import capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior.deserialize_cbor(
+            capo_arc_region_switch.types.lambda_event_source_mapping_ungraceful_behavior._deserialize_cbor(
                 data["behavior"]
             )
         )

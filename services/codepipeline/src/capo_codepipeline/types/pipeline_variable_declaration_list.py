@@ -11,20 +11,20 @@ PipelineVariableDeclarationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineVariableDeclarationList) -> list:
+def _serialize_aws_json_1_1(value: PipelineVariableDeclarationList) -> list:
     import capo_codepipeline.types.pipeline_variable_declaration
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.pipeline_variable_declaration.serialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_variable_declaration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PipelineVariableDeclarationList:
+def _deserialize_aws_json_1_1(data: list) -> PipelineVariableDeclarationList:
     import capo_codepipeline.types.pipeline_variable_declaration
 
     out: PipelineVariableDeclarationList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> PipelineVariableDeclarationList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.pipeline_variable_declaration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_variable_declaration._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> PipelineVariableDeclarationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineVariableDeclarationList) -> list:
+def _serialize_cbor(value: PipelineVariableDeclarationList) -> list:
     import capo_codepipeline.types.pipeline_variable_declaration
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.pipeline_variable_declaration.serialize_cbor(item)
+            capo_codepipeline.types.pipeline_variable_declaration._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> PipelineVariableDeclarationList:
+def _deserialize_cbor(data: list) -> PipelineVariableDeclarationList:
     import capo_codepipeline.types.pipeline_variable_declaration
 
     out: PipelineVariableDeclarationList = []
@@ -59,6 +59,8 @@ def deserialize_cbor(data: list) -> PipelineVariableDeclarationList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.pipeline_variable_declaration.deserialize_cbor(item)
+            capo_codepipeline.types.pipeline_variable_declaration._deserialize_cbor(
+                item
+            )
         )
     return out

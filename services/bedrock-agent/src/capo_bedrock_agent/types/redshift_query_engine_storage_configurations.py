@@ -11,20 +11,20 @@ RedshiftQueryEngineStorageConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftQueryEngineStorageConfigurations) -> list:
+def _serialize_json(value: RedshiftQueryEngineStorageConfigurations) -> list:
     import capo_bedrock_agent.types.redshift_query_engine_storage_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent.types.redshift_query_engine_storage_configuration.serialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_storage_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> RedshiftQueryEngineStorageConfigurations:
+def _deserialize_json(data: list) -> RedshiftQueryEngineStorageConfigurations:
     import capo_bedrock_agent.types.redshift_query_engine_storage_configuration
 
     out: RedshiftQueryEngineStorageConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> RedshiftQueryEngineStorageConfigurations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.redshift_query_engine_storage_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_storage_configuration._deserialize_json(
                 item
             )
         )

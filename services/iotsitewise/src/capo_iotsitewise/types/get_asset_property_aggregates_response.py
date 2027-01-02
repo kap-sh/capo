@@ -17,13 +17,13 @@ class GetAssetPropertyAggregatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssetPropertyAggregatesResponse:
+def _deserialize_json(data: dict) -> GetAssetPropertyAggregatesResponse:
     out: GetAssetPropertyAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("aggregatedValues") is not None:
         import capo_iotsitewise.types.aggregated_values
 
         out["aggregated_values"] = (
-            capo_iotsitewise.types.aggregated_values.deserialize_json(
+            capo_iotsitewise.types.aggregated_values._deserialize_json(
                 data["aggregatedValues"]
             )
         )

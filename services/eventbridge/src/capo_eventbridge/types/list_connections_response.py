@@ -19,13 +19,13 @@ class ListConnectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListConnectionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListConnectionsResponse:
     out: ListConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:
         import capo_eventbridge.types.connection_response_list
 
         out["connections"] = (
-            capo_eventbridge.types.connection_response_list.deserialize_aws_json_1_1(
+            capo_eventbridge.types.connection_response_list._deserialize_aws_json_1_1(
                 data["Connections"]
             )
         )

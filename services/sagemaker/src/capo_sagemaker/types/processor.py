@@ -9,9 +9,9 @@ Processor: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Processor) -> str:
+def _serialize_aws_json_1_1(value: Processor) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Processor:
+def _deserialize_aws_json_1_1(data: str) -> Processor:
     return cast(Processor, data)

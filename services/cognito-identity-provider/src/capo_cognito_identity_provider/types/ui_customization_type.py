@@ -43,7 +43,7 @@ class UICustomizationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UICustomizationType:
+def _deserialize_aws_json_1_1(data: dict) -> UICustomizationType:
     out: UICustomizationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> UICustomizationType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_aws_json_1_1(data: dict) -> UICustomizationType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UICustomizationType) -> dict[str, Any]:
+def _redact_sensitive(value: UICustomizationType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

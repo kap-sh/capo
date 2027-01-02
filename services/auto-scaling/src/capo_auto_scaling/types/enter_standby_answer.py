@@ -16,13 +16,13 @@ class EnterStandbyAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnterStandbyAnswer:
+def _deserialize_query(el: Element) -> EnterStandbyAnswer:
     out: EnterStandbyAnswer = {}  # type: ignore[typeddict-item]
     child_activities = el.find("Activities")
     if child_activities is not None:
         import capo_auto_scaling.types.activities
 
-        out["activities"] = capo_auto_scaling.types.activities.deserialize_query(
+        out["activities"] = capo_auto_scaling.types.activities._deserialize_query(
             child_activities
         )
     return out

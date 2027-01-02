@@ -20,6 +20,6 @@ class DescribeRecoveryPointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecoveryPointInput) -> dict:
+def _serialize_json(value: DescribeRecoveryPointInput) -> dict:
     out: dict = {}
     return out

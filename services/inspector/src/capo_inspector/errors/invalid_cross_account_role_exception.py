@@ -23,7 +23,7 @@ class InvalidCrossAccountRoleException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidCrossAccountRoleException_:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidCrossAccountRoleException_:
     out: InvalidCrossAccountRoleException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidCrossAccountRoleException_:
         import capo_inspector.types.invalid_cross_account_role_error_code
 
         out["error_code"] = (
-            capo_inspector.types.invalid_cross_account_role_error_code.deserialize_aws_json_1_1(
+            capo_inspector.types.invalid_cross_account_role_error_code._deserialize_aws_json_1_1(
                 data["errorCode"]
             )
         )
@@ -74,7 +74,7 @@ class InvalidCrossAccountRoleException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidCrossAccountRoleException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

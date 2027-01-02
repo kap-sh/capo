@@ -17,18 +17,18 @@ class ScpActionDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScpActionDefinition) -> dict:
+def _serialize_aws_json_1_1(value: ScpActionDefinition) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     import capo_budgets.types.target_ids
 
-    out["TargetIds"] = capo_budgets.types.target_ids.serialize_aws_json_1_1(
+    out["TargetIds"] = capo_budgets.types.target_ids._serialize_aws_json_1_1(
         value["target_ids"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScpActionDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ScpActionDefinition:
     out: ScpActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScpActionDefinition:
     if data.get("TargetIds") is not None:
         import capo_budgets.types.target_ids
 
-        out["target_ids"] = capo_budgets.types.target_ids.deserialize_aws_json_1_1(
+        out["target_ids"] = capo_budgets.types.target_ids._deserialize_aws_json_1_1(
             data["TargetIds"]
         )
     else:

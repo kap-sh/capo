@@ -10,9 +10,9 @@ Mp4CslgAtom: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp4CslgAtom) -> str:
+def _serialize_json(value: Mp4CslgAtom) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mp4CslgAtom:
+def _deserialize_json(data: str) -> Mp4CslgAtom:
     return cast(Mp4CslgAtom, data)

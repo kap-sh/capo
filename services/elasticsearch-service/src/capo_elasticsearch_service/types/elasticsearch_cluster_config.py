@@ -59,13 +59,13 @@ class ElasticsearchClusterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticsearchClusterConfig) -> dict:
+def _serialize_json(value: ElasticsearchClusterConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_elasticsearch_service.types.es_partition_instance_type
 
         out["InstanceType"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.serialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._serialize_json(
                 value["instance_type"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: ElasticsearchClusterConfig) -> dict:
         import capo_elasticsearch_service.types.zone_awareness_config
 
         out["ZoneAwarenessConfig"] = (
-            capo_elasticsearch_service.types.zone_awareness_config.serialize_json(
+            capo_elasticsearch_service.types.zone_awareness_config._serialize_json(
                 value["zone_awareness_config"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: ElasticsearchClusterConfig) -> dict:
         import capo_elasticsearch_service.types.es_partition_instance_type
 
         out["DedicatedMasterType"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.serialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._serialize_json(
                 value["dedicated_master_type"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: ElasticsearchClusterConfig) -> dict:
         import capo_elasticsearch_service.types.es_warm_partition_instance_type
 
         out["WarmType"] = (
-            capo_elasticsearch_service.types.es_warm_partition_instance_type.serialize_json(
+            capo_elasticsearch_service.types.es_warm_partition_instance_type._serialize_json(
                 value["warm_type"]
             )
         )
@@ -109,20 +109,20 @@ def serialize_json(value: ElasticsearchClusterConfig) -> dict:
         import capo_elasticsearch_service.types.cold_storage_options
 
         out["ColdStorageOptions"] = (
-            capo_elasticsearch_service.types.cold_storage_options.serialize_json(
+            capo_elasticsearch_service.types.cold_storage_options._serialize_json(
                 value["cold_storage_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ElasticsearchClusterConfig:
+def _deserialize_json(data: dict) -> ElasticsearchClusterConfig:
     out: ElasticsearchClusterConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_elasticsearch_service.types.es_partition_instance_type
 
         out["instance_type"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.deserialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._deserialize_json(
                 data["InstanceType"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> ElasticsearchClusterConfig:
         import capo_elasticsearch_service.types.zone_awareness_config
 
         out["zone_awareness_config"] = (
-            capo_elasticsearch_service.types.zone_awareness_config.deserialize_json(
+            capo_elasticsearch_service.types.zone_awareness_config._deserialize_json(
                 data["ZoneAwarenessConfig"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> ElasticsearchClusterConfig:
         import capo_elasticsearch_service.types.es_partition_instance_type
 
         out["dedicated_master_type"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.deserialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._deserialize_json(
                 data["DedicatedMasterType"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> ElasticsearchClusterConfig:
         import capo_elasticsearch_service.types.es_warm_partition_instance_type
 
         out["warm_type"] = (
-            capo_elasticsearch_service.types.es_warm_partition_instance_type.deserialize_json(
+            capo_elasticsearch_service.types.es_warm_partition_instance_type._deserialize_json(
                 data["WarmType"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> ElasticsearchClusterConfig:
         import capo_elasticsearch_service.types.cold_storage_options
 
         out["cold_storage_options"] = (
-            capo_elasticsearch_service.types.cold_storage_options.deserialize_json(
+            capo_elasticsearch_service.types.cold_storage_options._deserialize_json(
                 data["ColdStorageOptions"]
             )
         )

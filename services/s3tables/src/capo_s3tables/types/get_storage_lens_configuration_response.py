@@ -18,13 +18,13 @@ class GetStorageLensConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStorageLensConfigurationResponse:
+def _deserialize_json(data: dict) -> GetStorageLensConfigurationResponse:
     out: GetStorageLensConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageLensConfiguration") is not None:
         import capo_s3tables.types.storage_lens_configuration
 
         out["storage_lens_configuration"] = (
-            capo_s3tables.types.storage_lens_configuration.deserialize_json(
+            capo_s3tables.types.storage_lens_configuration._deserialize_json(
                 data["storageLensConfiguration"]
             )
         )

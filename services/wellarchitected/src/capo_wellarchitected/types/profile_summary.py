@@ -35,7 +35,7 @@ class ProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileSummary:
+def _deserialize_json(data: dict) -> ProfileSummary:
     out: ProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProfileArn") is not None:
         out["profile_arn"] = data["ProfileArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ProfileSummary:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ProfileSummary:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

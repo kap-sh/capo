@@ -24,6 +24,6 @@ class DescribeSlotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSlotRequest) -> dict:
+def _serialize_json(value: DescribeSlotRequest) -> dict:
     out: dict = {}
     return out

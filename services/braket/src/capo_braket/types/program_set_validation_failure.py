@@ -20,7 +20,7 @@ class ProgramSetValidationFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProgramSetValidationFailure:
+def _deserialize_json(data: dict) -> ProgramSetValidationFailure:
     out: ProgramSetValidationFailure = {}  # type: ignore[typeddict-item]
     if data.get("programIndex") is not None:
         out["program_index"] = data["programIndex"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ProgramSetValidationFailure:
         import capo_braket.types.program_validation_failures_list
 
         out["errors"] = (
-            capo_braket.types.program_validation_failures_list.deserialize_json(
+            capo_braket.types.program_validation_failures_list._deserialize_json(
                 data["errors"]
             )
         )

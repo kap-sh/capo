@@ -11,7 +11,7 @@ ModelMonitorConfigSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelMonitorConfigSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ModelMonitorConfigSummaryList:
     import capo_sagemaker.types.model_monitor_config_summary
 
     out: ModelMonitorConfigSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ModelMonitorConfigSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_monitor_config_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_config_summary._deserialize_aws_json_1_1(
                 item
             )
         )

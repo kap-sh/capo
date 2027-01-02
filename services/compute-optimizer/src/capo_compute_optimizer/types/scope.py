@@ -17,12 +17,12 @@ class Scope(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Scope) -> dict:
+def _serialize_aws_json_1_0(value: Scope) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.scope_name
 
-        out["name"] = capo_compute_optimizer.types.scope_name.serialize_aws_json_1_0(
+        out["name"] = capo_compute_optimizer.types.scope_name._serialize_aws_json_1_0(
             value["name"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_0(value: Scope) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Scope:
+def _deserialize_aws_json_1_0(data: dict) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.scope_name
 
-        out["name"] = capo_compute_optimizer.types.scope_name.deserialize_aws_json_1_0(
+        out["name"] = capo_compute_optimizer.types.scope_name._deserialize_aws_json_1_0(
             data["name"]
         )
     if data.get("value") is not None:
@@ -44,12 +44,12 @@ def deserialize_aws_json_1_0(data: dict) -> Scope:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Scope) -> dict:
+def _serialize_cbor(value: Scope) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.scope_name
 
-        out["name"] = capo_compute_optimizer.types.scope_name.serialize_cbor(
+        out["name"] = capo_compute_optimizer.types.scope_name._serialize_cbor(
             value["name"]
         )
     if "value" in value:
@@ -57,12 +57,12 @@ def serialize_cbor(value: Scope) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Scope:
+def _deserialize_cbor(data: dict) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.scope_name
 
-        out["name"] = capo_compute_optimizer.types.scope_name.deserialize_cbor(
+        out["name"] = capo_compute_optimizer.types.scope_name._deserialize_cbor(
             data["name"]
         )
     if data.get("value") is not None:

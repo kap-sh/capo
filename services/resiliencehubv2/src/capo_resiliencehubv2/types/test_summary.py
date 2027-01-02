@@ -33,7 +33,7 @@ class TestSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestSummary:
+def _deserialize_json(data: dict) -> TestSummary:
     out: TestSummary = {}  # type: ignore[typeddict-item]
     if data.get("testId") is not None:
         out["test_id"] = data["testId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> TestSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )

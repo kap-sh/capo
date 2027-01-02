@@ -59,7 +59,7 @@ class ServiceLevelObjectiveBudgetReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
+def _deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
     out: ServiceLevelObjectiveBudgetReport = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
         import capo_application_signals.types.evaluation_type
 
         out["evaluation_type"] = (
-            capo_application_signals.types.evaluation_type.deserialize_json(
+            capo_application_signals.types.evaluation_type._deserialize_json(
                 data["EvaluationType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
         import capo_application_signals.types.service_level_objective_budget_status
 
         out["budget_status"] = (
-            capo_application_signals.types.service_level_objective_budget_status.deserialize_json(
+            capo_application_signals.types.service_level_objective_budget_status._deserialize_json(
                 data["BudgetStatus"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
         import capo_application_signals.types.service_level_indicator
 
         out["sli"] = (
-            capo_application_signals.types.service_level_indicator.deserialize_json(
+            capo_application_signals.types.service_level_indicator._deserialize_json(
                 data["Sli"]
             )
         )
@@ -114,12 +114,14 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
         import capo_application_signals.types.request_based_service_level_indicator
 
         out["request_based_sli"] = (
-            capo_application_signals.types.request_based_service_level_indicator.deserialize_json(
+            capo_application_signals.types.request_based_service_level_indicator._deserialize_json(
                 data["RequestBasedSli"]
             )
         )
     if data.get("Goal") is not None:
         import capo_application_signals.types.goal
 
-        out["goal"] = capo_application_signals.types.goal.deserialize_json(data["Goal"])
+        out["goal"] = capo_application_signals.types.goal._deserialize_json(
+            data["Goal"]
+        )
     return out

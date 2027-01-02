@@ -24,7 +24,7 @@ class AwsDynamoDbTableSseDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableSseDescription) -> dict:
+def _serialize_json(value: AwsDynamoDbTableSseDescription) -> dict:
     out: dict = {}
     if "inaccessible_encryption_date_time" in value:
         out["InaccessibleEncryptionDateTime"] = value[
@@ -39,7 +39,7 @@ def serialize_json(value: AwsDynamoDbTableSseDescription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableSseDescription:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableSseDescription:
     out: AwsDynamoDbTableSseDescription = {}  # type: ignore[typeddict-item]
     if data.get("InaccessibleEncryptionDateTime") is not None:
         out["inaccessible_encryption_date_time"] = data[

@@ -38,7 +38,7 @@ class RedshiftParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftParameters) -> dict:
+def _serialize_json(value: RedshiftParameters) -> dict:
     out: dict = {}
     if "host" in value:
         out["Host"] = value["host"]
@@ -52,7 +52,7 @@ def serialize_json(value: RedshiftParameters) -> dict:
         import capo_quicksight.types.redshift_iam_parameters
 
         out["IAMParameters"] = (
-            capo_quicksight.types.redshift_iam_parameters.serialize_json(
+            capo_quicksight.types.redshift_iam_parameters._serialize_json(
                 value["iam_parameters"]
             )
         )
@@ -60,14 +60,14 @@ def serialize_json(value: RedshiftParameters) -> dict:
         import capo_quicksight.types.identity_center_configuration
 
         out["IdentityCenterConfiguration"] = (
-            capo_quicksight.types.identity_center_configuration.serialize_json(
+            capo_quicksight.types.identity_center_configuration._serialize_json(
                 value["identity_center_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftParameters:
+def _deserialize_json(data: dict) -> RedshiftParameters:
     out: RedshiftParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> RedshiftParameters:
         import capo_quicksight.types.redshift_iam_parameters
 
         out["iam_parameters"] = (
-            capo_quicksight.types.redshift_iam_parameters.deserialize_json(
+            capo_quicksight.types.redshift_iam_parameters._deserialize_json(
                 data["IAMParameters"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> RedshiftParameters:
         import capo_quicksight.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_quicksight.types.identity_center_configuration.deserialize_json(
+            capo_quicksight.types.identity_center_configuration._deserialize_json(
                 data["IdentityCenterConfiguration"]
             )
         )

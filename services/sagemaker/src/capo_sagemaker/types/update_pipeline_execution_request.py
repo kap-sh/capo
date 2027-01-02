@@ -31,7 +31,7 @@ class UpdatePipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePipelineExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePipelineExecutionRequest) -> dict:
     out: dict = {}
     if "pipeline_execution_arn" in value:
         out["PipelineExecutionArn"] = value["pipeline_execution_arn"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdatePipelineExecutionRequest) -> dict:
         import capo_sagemaker.types.parallelism_configuration
 
         out["ParallelismConfiguration"] = (
-            capo_sagemaker.types.parallelism_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.parallelism_configuration._serialize_aws_json_1_1(
                 value["parallelism_configuration"]
             )
         )

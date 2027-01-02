@@ -39,7 +39,7 @@ class ModifyUserMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyUserMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,7 +54,7 @@ def serialize_query(
     if "passwords" in value:
         import capo_elasticache.types.password_list_input
 
-        capo_elasticache.types.password_list_input.serialize_query(
+        capo_elasticache.types.password_list_input._serialize_query(
             value["passwords"], pairs, f"{key_prefix}Passwords"
         )
     if "no_password_required" in value:
@@ -67,7 +67,7 @@ def serialize_query(
     if "authentication_mode" in value:
         import capo_elasticache.types.authentication_mode
 
-        capo_elasticache.types.authentication_mode.serialize_query(
+        capo_elasticache.types.authentication_mode._serialize_query(
             value["authentication_mode"], pairs, f"{key_prefix}AuthenticationMode"
         )
     if "engine" in value:

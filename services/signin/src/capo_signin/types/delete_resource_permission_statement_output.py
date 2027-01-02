@@ -8,6 +8,6 @@ class DeleteResourcePermissionStatementOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteResourcePermissionStatementOutput:
+def _deserialize_json(data: dict) -> DeleteResourcePermissionStatementOutput:
     out: DeleteResourcePermissionStatementOutput = {}  # type: ignore[typeddict-item]
     return out

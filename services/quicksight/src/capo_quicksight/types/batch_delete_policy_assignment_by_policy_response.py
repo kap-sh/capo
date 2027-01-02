@@ -20,7 +20,7 @@ class BatchDeletePolicyAssignmentByPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeletePolicyAssignmentByPolicyResponse:
+def _deserialize_json(data: dict) -> BatchDeletePolicyAssignmentByPolicyResponse:
     out: BatchDeletePolicyAssignmentByPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchDeletePolicyAssignmentByPolicyResponse:
         import capo_quicksight.types.batch_delete_policy_assignment_success_list
 
         out["success"] = (
-            capo_quicksight.types.batch_delete_policy_assignment_success_list.deserialize_json(
+            capo_quicksight.types.batch_delete_policy_assignment_success_list._deserialize_json(
                 data["Success"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchDeletePolicyAssignmentByPolicyResponse:
         import capo_quicksight.types.batch_delete_policy_assignment_error_list
 
         out["errors"] = (
-            capo_quicksight.types.batch_delete_policy_assignment_error_list.deserialize_json(
+            capo_quicksight.types.batch_delete_policy_assignment_error_list._deserialize_json(
                 data["Errors"]
             )
         )

@@ -16,7 +16,7 @@ class DeleteTrialComponentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteTrialComponentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteTrialComponentResponse:
     out: DeleteTrialComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialComponentArn") is not None:
         out["trial_component_arn"] = data["TrialComponentArn"]

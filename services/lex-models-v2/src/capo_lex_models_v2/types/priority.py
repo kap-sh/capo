@@ -11,5 +11,5 @@ Priority: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Priority:
+def _deserialize_json(data: str) -> Priority:
     return cast(Priority, data)

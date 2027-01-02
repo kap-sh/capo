@@ -11,7 +11,7 @@ WorkflowStepsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowStepsList:
+def _deserialize_json(data: list) -> WorkflowStepsList:
     import capo_customer_profiles.types.workflow_step_item
 
     out: WorkflowStepsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> WorkflowStepsList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.workflow_step_item.deserialize_json(item)
+            capo_customer_profiles.types.workflow_step_item._deserialize_json(item)
         )
     return out

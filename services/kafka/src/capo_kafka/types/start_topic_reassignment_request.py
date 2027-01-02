@@ -31,7 +31,7 @@ class StartTopicReassignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTopicReassignmentRequest) -> dict:
+def _serialize_json(value: StartTopicReassignmentRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -41,7 +41,7 @@ def serialize_json(value: StartTopicReassignmentRequest) -> dict:
         import capo_kafka.types.__list_of__string_min1_max256
 
         out["topicsToExclude"] = (
-            capo_kafka.types.__list_of__string_min1_max256.serialize_json(
+            capo_kafka.types.__list_of__string_min1_max256._serialize_json(
                 value["topics_to_exclude"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: StartTopicReassignmentRequest) -> dict:
         import capo_kafka.types.__list_of__string_min1_max256
 
         out["topicsToInclude"] = (
-            capo_kafka.types.__list_of__string_min1_max256.serialize_json(
+            capo_kafka.types.__list_of__string_min1_max256._serialize_json(
                 value["topics_to_include"]
             )
         )

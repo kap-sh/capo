@@ -13,7 +13,7 @@ class AlertEvaluation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertEvaluation) -> dict:
+def _serialize_cbor(value: AlertEvaluation) -> dict:
     out: dict = {}
     out["intervalSeconds"] = value["interval_seconds"]
     if "pending_duration_seconds" in value:
@@ -23,7 +23,7 @@ def serialize_cbor(value: AlertEvaluation) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AlertEvaluation:
+def _deserialize_cbor(data: dict) -> AlertEvaluation:
     out: AlertEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("intervalSeconds") is not None:
         out["interval_seconds"] = data["intervalSeconds"]

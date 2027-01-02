@@ -19,19 +19,19 @@ class TerminateServiceJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TerminateServiceJobsResponse:
+def _deserialize_json(data: dict) -> TerminateServiceJobsResponse:
     out: TerminateServiceJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successful") is not None:
         import capo_batch.types.string_list
 
-        out["successful"] = capo_batch.types.string_list.deserialize_json(
+        out["successful"] = capo_batch.types.string_list._deserialize_json(
             data["successful"]
         )
     if data.get("errors") is not None:
         import capo_batch.types.terminate_service_jobs_error_detail_list
 
         out["errors"] = (
-            capo_batch.types.terminate_service_jobs_error_detail_list.deserialize_json(
+            capo_batch.types.terminate_service_jobs_error_detail_list._deserialize_json(
                 data["errors"]
             )
         )

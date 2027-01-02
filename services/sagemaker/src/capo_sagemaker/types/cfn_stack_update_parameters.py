@@ -11,12 +11,14 @@ CfnStackUpdateParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CfnStackUpdateParameters) -> list:
+def _serialize_aws_json_1_1(value: CfnStackUpdateParameters) -> list:
     import capo_sagemaker.types.cfn_stack_update_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.cfn_stack_update_parameter.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.cfn_stack_update_parameter._serialize_aws_json_1_1(
+                item
+            )
         )
     return out

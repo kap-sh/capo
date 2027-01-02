@@ -15,13 +15,13 @@ class GetImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImportJobResponse:
+def _deserialize_json(data: dict) -> GetImportJobResponse:
     out: GetImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobResponse") is not None:
         import capo_pinpoint.types.import_job_response
 
         out["import_job_response"] = (
-            capo_pinpoint.types.import_job_response.deserialize_json(
+            capo_pinpoint.types.import_job_response._deserialize_json(
                 data["ImportJobResponse"]
             )
         )

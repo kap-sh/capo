@@ -22,7 +22,7 @@ class OutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: OutputDataConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: OutputDataConfig) -> dict:
         import capo_sagemaker.types.output_compression_type
 
         out["CompressionType"] = (
-            capo_sagemaker.types.output_compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.output_compression_type._serialize_aws_json_1_1(
                 value["compression_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OutputDataConfig:
     out: OutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputDataConfig:
         import capo_sagemaker.types.output_compression_type
 
         out["compression_type"] = (
-            capo_sagemaker.types.output_compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.output_compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )

@@ -9,9 +9,9 @@ ReportContentType: TypeAlias = bytes
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ReportContentType:
+def _from_query_text(text: str) -> ReportContentType:
     return base64.b64decode(text)
 
 
-def deserialize_query(el: Element) -> ReportContentType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ReportContentType:
+    return _from_query_text(el.text or "")

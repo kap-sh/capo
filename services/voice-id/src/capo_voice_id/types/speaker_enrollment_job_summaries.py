@@ -11,7 +11,7 @@ SpeakerEnrollmentJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SpeakerEnrollmentJobSummaries:
+def _deserialize_aws_json_1_0(data: list) -> SpeakerEnrollmentJobSummaries:
     import capo_voice_id.types.speaker_enrollment_job_summary
 
     out: SpeakerEnrollmentJobSummaries = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> SpeakerEnrollmentJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_voice_id.types.speaker_enrollment_job_summary.deserialize_aws_json_1_0(
+            capo_voice_id.types.speaker_enrollment_job_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SpeakerEnrollmentJobSummaries) -> list[Any]:
+def _redact_sensitive(value: SpeakerEnrollmentJobSummaries) -> list[Any]:
     import capo_voice_id.types.speaker_enrollment_job_summary
 
     return [
-        capo_voice_id.types.speaker_enrollment_job_summary.redact_sensitive(item)
+        capo_voice_id.types.speaker_enrollment_job_summary._redact_sensitive(item)
         for item in value
     ]

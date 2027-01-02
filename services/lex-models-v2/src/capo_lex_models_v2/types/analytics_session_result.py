@@ -26,19 +26,19 @@ class AnalyticsSessionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsSessionResult:
+def _deserialize_json(data: dict) -> AnalyticsSessionResult:
     out: AnalyticsSessionResult = {}  # type: ignore[typeddict-item]
     if data.get("binKeys") is not None:
         import capo_lex_models_v2.types.analytics_bin_keys
 
-        out["bin_keys"] = capo_lex_models_v2.types.analytics_bin_keys.deserialize_json(
+        out["bin_keys"] = capo_lex_models_v2.types.analytics_bin_keys._deserialize_json(
             data["binKeys"]
         )
     if data.get("groupByKeys") is not None:
         import capo_lex_models_v2.types.analytics_session_group_by_keys
 
         out["group_by_keys"] = (
-            capo_lex_models_v2.types.analytics_session_group_by_keys.deserialize_json(
+            capo_lex_models_v2.types.analytics_session_group_by_keys._deserialize_json(
                 data["groupByKeys"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AnalyticsSessionResult:
         import capo_lex_models_v2.types.analytics_session_metric_results
 
         out["metrics_results"] = (
-            capo_lex_models_v2.types.analytics_session_metric_results.deserialize_json(
+            capo_lex_models_v2.types.analytics_session_metric_results._deserialize_json(
                 data["metricsResults"]
             )
         )

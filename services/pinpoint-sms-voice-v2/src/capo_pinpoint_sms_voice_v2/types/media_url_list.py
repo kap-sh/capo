@@ -11,5 +11,5 @@ MediaUrlList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MediaUrlList) -> list:
+def _serialize_aws_json_1_0(value: MediaUrlList) -> list:
     return list(value)

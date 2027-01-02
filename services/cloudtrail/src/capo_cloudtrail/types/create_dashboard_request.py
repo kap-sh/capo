@@ -29,21 +29,21 @@ class CreateDashboardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDashboardRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDashboardRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "refresh_schedule" in value:
         import capo_cloudtrail.types.refresh_schedule
 
         out["RefreshSchedule"] = (
-            capo_cloudtrail.types.refresh_schedule.serialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule._serialize_aws_json_1_1(
                 value["refresh_schedule"]
             )
         )
     if "tags_list" in value:
         import capo_cloudtrail.types.tags_list
 
-        out["TagsList"] = capo_cloudtrail.types.tags_list.serialize_aws_json_1_1(
+        out["TagsList"] = capo_cloudtrail.types.tags_list._serialize_aws_json_1_1(
             value["tags_list"]
         )
     if "termination_protection_enabled" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateDashboardRequest) -> dict:
         import capo_cloudtrail.types.request_widget_list
 
         out["Widgets"] = (
-            capo_cloudtrail.types.request_widget_list.serialize_aws_json_1_1(
+            capo_cloudtrail.types.request_widget_list._serialize_aws_json_1_1(
                 value["widgets"]
             )
         )

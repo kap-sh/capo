@@ -23,7 +23,7 @@ class ImageReplicationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageReplicationStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ImageReplicationStatus:
     out: ImageReplicationStatus = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageReplicationStatus:
     if data.get("status") is not None:
         import capo_ecr.types.replication_status
 
-        out["status"] = capo_ecr.types.replication_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecr.types.replication_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("failureCode") is not None:

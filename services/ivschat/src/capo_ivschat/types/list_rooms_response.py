@@ -17,12 +17,12 @@ class ListRoomsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRoomsResponse:
+def _deserialize_json(data: dict) -> ListRoomsResponse:
     out: ListRoomsResponse = {}  # type: ignore[typeddict-item]
     if data.get("rooms") is not None:
         import capo_ivschat.types.room_list
 
-        out["rooms"] = capo_ivschat.types.room_list.deserialize_json(data["rooms"])
+        out["rooms"] = capo_ivschat.types.room_list._deserialize_json(data["rooms"])
     else:
         out["rooms"] = []
     if data.get("nextToken") is not None:

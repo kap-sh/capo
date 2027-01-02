@@ -9,5 +9,5 @@ ImpactDetails: TypeAlias = list["capo_wellarchitected.types.impact_detail.Impact
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImpactDetails:
+def _deserialize_json(data: list) -> ImpactDetails:
     return [item for item in data if item is not None]

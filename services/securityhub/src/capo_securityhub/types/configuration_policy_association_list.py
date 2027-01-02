@@ -11,7 +11,7 @@ ConfigurationPolicyAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationPolicyAssociationList:
+def _deserialize_json(data: list) -> ConfigurationPolicyAssociationList:
     import capo_securityhub.types.configuration_policy_association_summary
 
     out: ConfigurationPolicyAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfigurationPolicyAssociationList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.configuration_policy_association_summary.deserialize_json(
+            capo_securityhub.types.configuration_policy_association_summary._deserialize_json(
                 item
             )
         )

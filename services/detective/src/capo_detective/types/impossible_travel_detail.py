@@ -26,7 +26,7 @@ class ImpossibleTravelDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImpossibleTravelDetail:
+def _deserialize_json(data: dict) -> ImpossibleTravelDetail:
     out: ImpossibleTravelDetail = {}  # type: ignore[typeddict-item]
     if data.get("StartingIpAddress") is not None:
         out["starting_ip_address"] = data["StartingIpAddress"]

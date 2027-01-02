@@ -17,7 +17,7 @@ class GetDownloadUrlForLayerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDownloadUrlForLayerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDownloadUrlForLayerResponse:
     out: GetDownloadUrlForLayerResponse = {}  # type: ignore[typeddict-item]
     if data.get("downloadUrl") is not None:
         out["download_url"] = data["downloadUrl"]

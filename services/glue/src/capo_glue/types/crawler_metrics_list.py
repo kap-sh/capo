@@ -9,12 +9,12 @@ CrawlerMetricsList: TypeAlias = list["capo_glue.types.crawler_metrics.CrawlerMet
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CrawlerMetricsList:
+def _deserialize_aws_json_1_1(data: list) -> CrawlerMetricsList:
     import capo_glue.types.crawler_metrics
 
     out: CrawlerMetricsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.crawler_metrics.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.crawler_metrics._deserialize_aws_json_1_1(item))
     return out

@@ -13,14 +13,14 @@ SecondaryIndexesBulkBytesMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SecondaryIndexesBulkBytesMap:
+def _deserialize_aws_json_1_0(data: dict) -> SecondaryIndexesBulkBytesMap:
     out: SecondaryIndexesBulkBytesMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_dynamodb.types.bulk_operation_bytes
 
-        out[key] = capo_dynamodb.types.bulk_operation_bytes.deserialize_aws_json_1_0(
+        out[key] = capo_dynamodb.types.bulk_operation_bytes._deserialize_aws_json_1_0(
             value
         )
     return out

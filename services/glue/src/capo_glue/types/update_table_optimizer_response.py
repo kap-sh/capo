@@ -8,6 +8,6 @@ class UpdateTableOptimizerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateTableOptimizerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateTableOptimizerResponse:
     out: UpdateTableOptimizerResponse = {}  # type: ignore[typeddict-item]
     return out

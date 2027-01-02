@@ -35,7 +35,7 @@ class InAppMessageContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppMessageContent) -> dict:
+def _serialize_json(value: InAppMessageContent) -> dict:
     out: dict = {}
     if "background_color" in value:
         out["BackgroundColor"] = value["background_color"]
@@ -43,7 +43,7 @@ def serialize_json(value: InAppMessageContent) -> dict:
         import capo_pinpoint.types.in_app_message_body_config
 
         out["BodyConfig"] = (
-            capo_pinpoint.types.in_app_message_body_config.serialize_json(
+            capo_pinpoint.types.in_app_message_body_config._serialize_json(
                 value["body_config"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: InAppMessageContent) -> dict:
         import capo_pinpoint.types.in_app_message_header_config
 
         out["HeaderConfig"] = (
-            capo_pinpoint.types.in_app_message_header_config.serialize_json(
+            capo_pinpoint.types.in_app_message_header_config._serialize_json(
                 value["header_config"]
             )
         )
@@ -60,19 +60,19 @@ def serialize_json(value: InAppMessageContent) -> dict:
     if "primary_btn" in value:
         import capo_pinpoint.types.in_app_message_button
 
-        out["PrimaryBtn"] = capo_pinpoint.types.in_app_message_button.serialize_json(
+        out["PrimaryBtn"] = capo_pinpoint.types.in_app_message_button._serialize_json(
             value["primary_btn"]
         )
     if "secondary_btn" in value:
         import capo_pinpoint.types.in_app_message_button
 
-        out["SecondaryBtn"] = capo_pinpoint.types.in_app_message_button.serialize_json(
+        out["SecondaryBtn"] = capo_pinpoint.types.in_app_message_button._serialize_json(
             value["secondary_btn"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InAppMessageContent:
+def _deserialize_json(data: dict) -> InAppMessageContent:
     out: InAppMessageContent = {}  # type: ignore[typeddict-item]
     if data.get("BackgroundColor") is not None:
         out["background_color"] = data["BackgroundColor"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> InAppMessageContent:
         import capo_pinpoint.types.in_app_message_body_config
 
         out["body_config"] = (
-            capo_pinpoint.types.in_app_message_body_config.deserialize_json(
+            capo_pinpoint.types.in_app_message_body_config._deserialize_json(
                 data["BodyConfig"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> InAppMessageContent:
         import capo_pinpoint.types.in_app_message_header_config
 
         out["header_config"] = (
-            capo_pinpoint.types.in_app_message_header_config.deserialize_json(
+            capo_pinpoint.types.in_app_message_header_config._deserialize_json(
                 data["HeaderConfig"]
             )
         )
@@ -97,14 +97,16 @@ def deserialize_json(data: dict) -> InAppMessageContent:
     if data.get("PrimaryBtn") is not None:
         import capo_pinpoint.types.in_app_message_button
 
-        out["primary_btn"] = capo_pinpoint.types.in_app_message_button.deserialize_json(
-            data["PrimaryBtn"]
+        out["primary_btn"] = (
+            capo_pinpoint.types.in_app_message_button._deserialize_json(
+                data["PrimaryBtn"]
+            )
         )
     if data.get("SecondaryBtn") is not None:
         import capo_pinpoint.types.in_app_message_button
 
         out["secondary_btn"] = (
-            capo_pinpoint.types.in_app_message_button.deserialize_json(
+            capo_pinpoint.types.in_app_message_button._deserialize_json(
                 data["SecondaryBtn"]
             )
         )

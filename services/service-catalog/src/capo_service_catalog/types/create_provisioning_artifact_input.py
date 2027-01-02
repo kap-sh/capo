@@ -25,7 +25,7 @@ class CreateProvisioningArtifactInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProvisioningArtifactInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateProvisioningArtifactInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: CreateProvisioningArtifactInput) -> dict:
     import capo_service_catalog.types.provisioning_artifact_properties
 
     out["Parameters"] = (
-        capo_service_catalog.types.provisioning_artifact_properties.serialize_aws_json_1_1(
+        capo_service_catalog.types.provisioning_artifact_properties._serialize_aws_json_1_1(
             value["parameters"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CreateProvisioningArtifactInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProvisioningArtifactInput) -> dict:
+def _serialize_cbor(value: CreateProvisioningArtifactInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: CreateProvisioningArtifactInput) -> dict:
     import capo_service_catalog.types.provisioning_artifact_properties
 
     out["Parameters"] = (
-        capo_service_catalog.types.provisioning_artifact_properties.serialize_cbor(
+        capo_service_catalog.types.provisioning_artifact_properties._serialize_cbor(
             value["parameters"]
         )
     )

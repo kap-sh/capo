@@ -17,7 +17,7 @@ class LogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogEvent:
+def _deserialize_aws_json_1_1(data: dict) -> LogEvent:
     out: LogEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         out["timestamp"] = data["timestamp"]

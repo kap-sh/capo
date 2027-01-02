@@ -18,7 +18,7 @@ class StandardsControlAssociationId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsControlAssociationId) -> dict:
+def _serialize_json(value: StandardsControlAssociationId) -> dict:
     out: dict = {}
     if "security_control_id" in value:
         out["SecurityControlId"] = value["security_control_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: StandardsControlAssociationId) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StandardsControlAssociationId:
+def _deserialize_json(data: dict) -> StandardsControlAssociationId:
     out: StandardsControlAssociationId = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:
         out["security_control_id"] = data["SecurityControlId"]

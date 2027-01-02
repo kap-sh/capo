@@ -11,12 +11,12 @@ ApiInventoryItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiInventoryItemList:
+def _deserialize_json(data: list) -> ApiInventoryItemList:
     import capo_apiportal.types.api_inventory_item
 
     out: ApiInventoryItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.api_inventory_item.deserialize_json(item))
+        out.append(capo_apiportal.types.api_inventory_item._deserialize_json(item))
     return out

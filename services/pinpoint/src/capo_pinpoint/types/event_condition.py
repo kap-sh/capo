@@ -17,12 +17,12 @@ class EventCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventCondition) -> dict:
+def _serialize_json(value: EventCondition) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_pinpoint.types.event_dimensions
 
-        out["Dimensions"] = capo_pinpoint.types.event_dimensions.serialize_json(
+        out["Dimensions"] = capo_pinpoint.types.event_dimensions._serialize_json(
             value["dimensions"]
         )
     if "message_activity" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: EventCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EventCondition:
+def _deserialize_json(data: dict) -> EventCondition:
     out: EventCondition = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pinpoint.types.event_dimensions
 
-        out["dimensions"] = capo_pinpoint.types.event_dimensions.deserialize_json(
+        out["dimensions"] = capo_pinpoint.types.event_dimensions._deserialize_json(
             data["Dimensions"]
         )
     if data.get("MessageActivity") is not None:

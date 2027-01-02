@@ -9,24 +9,24 @@ NetworkTypeList: TypeAlias = list["capo_memorydb.types.network_type.NetworkType"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NetworkTypeList:
+def _deserialize_aws_json_1_1(data: list) -> NetworkTypeList:
     import capo_memorydb.types.network_type
 
     out: NetworkTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.network_type.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.network_type._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> NetworkTypeList:
+def _deserialize_cbor(data: list) -> NetworkTypeList:
     import capo_memorydb.types.network_type
 
     out: NetworkTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.network_type.deserialize_cbor(item))
+        out.append(capo_memorydb.types.network_type._deserialize_cbor(item))
     return out

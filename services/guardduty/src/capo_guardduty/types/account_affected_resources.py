@@ -11,7 +11,7 @@ AccountAffectedResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountAffectedResources:
+def _deserialize_json(data: list) -> AccountAffectedResources:
     import capo_guardduty.types.account_affected_resource
 
     out: AccountAffectedResources = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AccountAffectedResources:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.account_affected_resource.deserialize_json(item)
+            capo_guardduty.types.account_affected_resource._deserialize_json(item)
         )
     return out

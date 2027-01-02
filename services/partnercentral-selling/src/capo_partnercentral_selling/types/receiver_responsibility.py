@@ -17,9 +17,9 @@ ReceiverResponsibility: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReceiverResponsibility) -> str:
+def _serialize_aws_json_1_0(value: ReceiverResponsibility) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ReceiverResponsibility:
+def _deserialize_aws_json_1_0(data: str) -> ReceiverResponsibility:
     return cast(ReceiverResponsibility, data)

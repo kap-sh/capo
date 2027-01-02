@@ -16,13 +16,13 @@ class GetAccountSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountSettingsOutput:
+def _deserialize_json(data: dict) -> GetAccountSettingsOutput:
     out: GetAccountSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccountSettings") is not None:
         import capo_resource_groups.types.account_settings
 
         out["account_settings"] = (
-            capo_resource_groups.types.account_settings.deserialize_json(
+            capo_resource_groups.types.account_settings._deserialize_json(
                 data["AccountSettings"]
             )
         )

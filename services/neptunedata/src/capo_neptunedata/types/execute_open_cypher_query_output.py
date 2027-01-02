@@ -9,7 +9,7 @@ class ExecuteOpenCypherQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteOpenCypherQueryOutput:
+def _deserialize_json(data: dict) -> ExecuteOpenCypherQueryOutput:
     out: ExecuteOpenCypherQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         out["results"] = data["results"]

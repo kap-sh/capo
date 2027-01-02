@@ -31,7 +31,7 @@ class CreateAccessControlConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAccessControlConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAccessControlConfigurationRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["Name"] = value["name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: CreateAccessControlConfigurationRequest) -> di
         import capo_kendra.types.principal_list
 
         out["AccessControlList"] = (
-            capo_kendra.types.principal_list.serialize_aws_json_1_1(
+            capo_kendra.types.principal_list._serialize_aws_json_1_1(
                 value["access_control_list"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CreateAccessControlConfigurationRequest) -> di
         import capo_kendra.types.hierarchical_principal_list
 
         out["HierarchicalAccessControlList"] = (
-            capo_kendra.types.hierarchical_principal_list.serialize_aws_json_1_1(
+            capo_kendra.types.hierarchical_principal_list._serialize_aws_json_1_1(
                 value["hierarchical_access_control_list"]
             )
         )

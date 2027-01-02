@@ -14,12 +14,12 @@ class GetInvoicePDFResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetInvoicePDFResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetInvoicePDFResponse:
     out: GetInvoicePDFResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvoicePDF") is not None:
         import capo_invoicing.types.invoice_pdf
 
-        out["invoice_pdf"] = capo_invoicing.types.invoice_pdf.deserialize_aws_json_1_0(
+        out["invoice_pdf"] = capo_invoicing.types.invoice_pdf._deserialize_aws_json_1_0(
             data["InvoicePDF"]
         )
     return out

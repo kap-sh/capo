@@ -44,7 +44,7 @@ class CoreNetworkChangeEventValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkChangeEventValues:
+def _deserialize_json(data: dict) -> CoreNetworkChangeEventValues:
     out: CoreNetworkChangeEventValues = {}  # type: ignore[typeddict-item]
     if data.get("EdgeLocation") is not None:
         out["edge_location"] = data["EdgeLocation"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeEventValues:
         import capo_networkmanager.types.routing_policy_direction
 
         out["routing_policy_direction"] = (
-            capo_networkmanager.types.routing_policy_direction.deserialize_json(
+            capo_networkmanager.types.routing_policy_direction._deserialize_json(
                 data["RoutingPolicyDirection"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeEventValues:
         import capo_networkmanager.types.routing_policy_association_details_list
 
         out["routing_policy_association_details"] = (
-            capo_networkmanager.types.routing_policy_association_details_list.deserialize_json(
+            capo_networkmanager.types.routing_policy_association_details_list._deserialize_json(
                 data["RoutingPolicyAssociationDetails"]
             )
         )

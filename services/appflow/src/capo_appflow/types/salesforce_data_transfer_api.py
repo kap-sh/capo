@@ -10,9 +10,9 @@ SalesforceDataTransferApi: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceDataTransferApi) -> str:
+def _serialize_json(value: SalesforceDataTransferApi) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SalesforceDataTransferApi:
+def _deserialize_json(data: str) -> SalesforceDataTransferApi:
     return cast(SalesforceDataTransferApi, data)

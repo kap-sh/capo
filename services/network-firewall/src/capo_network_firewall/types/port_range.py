@@ -16,14 +16,14 @@ class PortRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PortRange) -> dict:
+def _serialize_aws_json_1_0(value: PortRange) -> dict:
     out: dict = {}
     out["FromPort"] = value.get("from_port", 0)
     out["ToPort"] = value.get("to_port", 0)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PortRange:
+def _deserialize_aws_json_1_0(data: dict) -> PortRange:
     out: PortRange = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> PortRange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PortRange) -> dict:
+def _serialize_cbor(value: PortRange) -> dict:
     out: dict = {}
     out["FromPort"] = value.get("from_port", 0)
     out["ToPort"] = value.get("to_port", 0)
     return out
 
 
-def deserialize_cbor(data: dict) -> PortRange:
+def _deserialize_cbor(data: dict) -> PortRange:
     out: PortRange = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]

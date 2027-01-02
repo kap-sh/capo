@@ -41,12 +41,12 @@ class CreateProgramRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProgramRequest) -> dict:
+def _serialize_json(value: CreateProgramRequest) -> dict:
     out: dict = {}
     if "ad_breaks" in value:
         import capo_mediatailor.types.__list_of_ad_break
 
-        out["AdBreaks"] = capo_mediatailor.types.__list_of_ad_break.serialize_json(
+        out["AdBreaks"] = capo_mediatailor.types.__list_of_ad_break._serialize_json(
             value["ad_breaks"]
         )
     if "live_source_name" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: CreateProgramRequest) -> dict:
     import capo_mediatailor.types.schedule_configuration
 
     out["ScheduleConfiguration"] = (
-        capo_mediatailor.types.schedule_configuration.serialize_json(
+        capo_mediatailor.types.schedule_configuration._serialize_json(
             value["schedule_configuration"]
         )
     )
@@ -65,20 +65,20 @@ def serialize_json(value: CreateProgramRequest) -> dict:
         import capo_mediatailor.types.__list_of_audience_media
 
         out["AudienceMedia"] = (
-            capo_mediatailor.types.__list_of_audience_media.serialize_json(
+            capo_mediatailor.types.__list_of_audience_media._serialize_json(
                 value["audience_media"]
             )
         )
     if "scte35_markers" in value:
         import capo_mediatailor.types.scte35_markers
 
-        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
+        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers._serialize_json(
             value["scte35_markers"]
         )
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

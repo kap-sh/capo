@@ -6,9 +6,9 @@ ServiceName: TypeAlias = Literal["S3",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceName) -> str:
+def _serialize_json(value: ServiceName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceName:
+def _deserialize_json(data: str) -> ServiceName:
     return cast(ServiceName, data)

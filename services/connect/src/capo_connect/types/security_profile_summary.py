@@ -29,7 +29,7 @@ class SecurityProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityProfileSummary:
+def _deserialize_json(data: dict) -> SecurityProfileSummary:
     out: SecurityProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SecurityProfileSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> SecurityProfileSummary:
     if data.get("Type") is not None:
         import capo_connect.types.security_profile_type
 
-        out["type"] = capo_connect.types.security_profile_type.deserialize_json(
+        out["type"] = capo_connect.types.security_profile_type._deserialize_json(
             data["Type"]
         )
     return out

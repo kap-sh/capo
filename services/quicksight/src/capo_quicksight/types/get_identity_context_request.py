@@ -27,11 +27,11 @@ class GetIdentityContextRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdentityContextRequest) -> dict:
+def _serialize_json(value: GetIdentityContextRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.user_identifier
 
-    out["UserIdentifier"] = capo_quicksight.types.user_identifier.serialize_json(
+    out["UserIdentifier"] = capo_quicksight.types.user_identifier._serialize_json(
         value["user_identifier"]
     )
     if "namespace" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: GetIdentityContextRequest) -> dict:
         import capo_quicksight.types._prelude.timestamp
 
         out["SessionExpiresAt"] = (
-            capo_quicksight.types._prelude.timestamp.serialize_json(
+            capo_quicksight.types._prelude.timestamp._serialize_json(
                 value["session_expires_at"]
             )
         )
@@ -49,12 +49,14 @@ def serialize_json(value: GetIdentityContextRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: GetIdentityContextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetIdentityContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_identifier" in value:
         import capo_quicksight.types.user_identifier
 
-        out["user_identifier"] = capo_quicksight.types.user_identifier.redact_sensitive(
-            value["user_identifier"]
+        out["user_identifier"] = (
+            capo_quicksight.types.user_identifier._redact_sensitive(
+                value["user_identifier"]
+            )
         )
     return out

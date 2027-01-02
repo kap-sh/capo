@@ -18,13 +18,13 @@ class GetProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileResponse:
+def _deserialize_json(data: dict) -> GetProfileResponse:
     out: GetProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profile") is not None:
         import capo_codeguruprofiler.types.aggregated_profile
 
         out["profile"] = (
-            capo_codeguruprofiler.types.aggregated_profile.deserialize_json(
+            capo_codeguruprofiler.types.aggregated_profile._deserialize_json(
                 data["profile"]
             )
         )

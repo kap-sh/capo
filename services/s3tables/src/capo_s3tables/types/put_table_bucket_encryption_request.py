@@ -19,12 +19,12 @@ class PutTableBucketEncryptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTableBucketEncryptionRequest) -> dict:
+def _serialize_json(value: PutTableBucketEncryptionRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.encryption_configuration
 
     out["encryptionConfiguration"] = (
-        capo_s3tables.types.encryption_configuration.serialize_json(
+        capo_s3tables.types.encryption_configuration._serialize_json(
             value["encryption_configuration"]
         )
     )

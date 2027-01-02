@@ -15,11 +15,13 @@ class ModifyClusterSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyClusterSnapshotResult:
+def _deserialize_query(el: Element) -> ModifyClusterSnapshotResult:
     out: ModifyClusterSnapshotResult = {}  # type: ignore[typeddict-item]
     child_snapshot = el.find("Snapshot")
     if child_snapshot is not None:
         import capo_redshift.types.snapshot
 
-        out["snapshot"] = capo_redshift.types.snapshot.deserialize_query(child_snapshot)
+        out["snapshot"] = capo_redshift.types.snapshot._deserialize_query(
+            child_snapshot
+        )
     return out

@@ -16,7 +16,7 @@ class GenerateOrganizationsAccessReportResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GenerateOrganizationsAccessReportResponse:
+def _deserialize_query(el: Element) -> GenerateOrganizationsAccessReportResponse:
     out: GenerateOrganizationsAccessReportResponse = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")
     if child_job_id is not None:

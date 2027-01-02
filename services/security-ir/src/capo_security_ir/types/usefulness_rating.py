@@ -9,9 +9,9 @@ UsefulnessRating: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsefulnessRating) -> str:
+def _serialize_json(value: UsefulnessRating) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UsefulnessRating:
+def _deserialize_json(data: str) -> UsefulnessRating:
     return cast(UsefulnessRating, data)

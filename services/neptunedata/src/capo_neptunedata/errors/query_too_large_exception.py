@@ -16,7 +16,7 @@ class QueryTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryTooLargeException_:
+def _deserialize_json(data: dict) -> QueryTooLargeException_:
     out: QueryTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("detailedMessage") is not None:
         out["detailed_message"] = data["detailedMessage"]
@@ -56,7 +56,7 @@ class QueryTooLargeException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "QueryTooLargeException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

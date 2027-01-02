@@ -19,31 +19,31 @@ class LogRedactionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogRedactionConfiguration) -> dict:
+def _serialize_json(value: LogRedactionConfiguration) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.entity_type_list
 
-    out["entitiesToRedact"] = capo_cleanroomsml.types.entity_type_list.serialize_json(
+    out["entitiesToRedact"] = capo_cleanroomsml.types.entity_type_list._serialize_json(
         value["entities_to_redact"]
     )
     if "custom_entity_config" in value:
         import capo_cleanroomsml.types.custom_entity_config
 
         out["customEntityConfig"] = (
-            capo_cleanroomsml.types.custom_entity_config.serialize_json(
+            capo_cleanroomsml.types.custom_entity_config._serialize_json(
                 value["custom_entity_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogRedactionConfiguration:
+def _deserialize_json(data: dict) -> LogRedactionConfiguration:
     out: LogRedactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("entitiesToRedact") is not None:
         import capo_cleanroomsml.types.entity_type_list
 
         out["entities_to_redact"] = (
-            capo_cleanroomsml.types.entity_type_list.deserialize_json(
+            capo_cleanroomsml.types.entity_type_list._deserialize_json(
                 data["entitiesToRedact"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> LogRedactionConfiguration:
         import capo_cleanroomsml.types.custom_entity_config
 
         out["custom_entity_config"] = (
-            capo_cleanroomsml.types.custom_entity_config.deserialize_json(
+            capo_cleanroomsml.types.custom_entity_config._deserialize_json(
                 data["customEntityConfig"]
             )
         )

@@ -11,7 +11,7 @@ VpcConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VpcConfigurationSummaryList:
+def _deserialize_json(data: list) -> VpcConfigurationSummaryList:
     import capo_bedrock_agent.types.vpc_configuration_summary
 
     out: VpcConfigurationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> VpcConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.vpc_configuration_summary.deserialize_json(item)
+            capo_bedrock_agent.types.vpc_configuration_summary._deserialize_json(item)
         )
     return out

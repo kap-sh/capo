@@ -17,28 +17,28 @@ class PutPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPolicyRequest) -> dict:
     out: dict = {}
     import capo_fms.types.policy
 
-    out["Policy"] = capo_fms.types.policy.serialize_aws_json_1_1(value["policy"])
+    out["Policy"] = capo_fms.types.policy._serialize_aws_json_1_1(value["policy"])
     if "tag_list" in value:
         import capo_fms.types.tag_list
 
-        out["TagList"] = capo_fms.types.tag_list.serialize_aws_json_1_1(
+        out["TagList"] = capo_fms.types.tag_list._serialize_aws_json_1_1(
             value["tag_list"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutPolicyRequest) -> dict:
+def _serialize_cbor(value: PutPolicyRequest) -> dict:
     out: dict = {}
     import capo_fms.types.policy
 
-    out["Policy"] = capo_fms.types.policy.serialize_cbor(value["policy"])
+    out["Policy"] = capo_fms.types.policy._serialize_cbor(value["policy"])
     if "tag_list" in value:
         import capo_fms.types.tag_list
 
-        out["TagList"] = capo_fms.types.tag_list.serialize_cbor(value["tag_list"])
+        out["TagList"] = capo_fms.types.tag_list._serialize_cbor(value["tag_list"])
     return out

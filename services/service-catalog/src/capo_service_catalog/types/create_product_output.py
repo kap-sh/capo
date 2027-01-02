@@ -24,13 +24,13 @@ class CreateProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateProductOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateProductOutput:
     out: CreateProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:
         import capo_service_catalog.types.product_view_detail
 
         out["product_view_detail"] = (
-            capo_service_catalog.types.product_view_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_detail._deserialize_aws_json_1_1(
                 data["ProductViewDetail"]
             )
         )
@@ -38,27 +38,27 @@ def deserialize_aws_json_1_1(data: dict) -> CreateProductOutput:
         import capo_service_catalog.types.provisioning_artifact_detail
 
         out["provisioning_artifact_detail"] = (
-            capo_service_catalog.types.provisioning_artifact_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_detail._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactDetail"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_service_catalog.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateProductOutput:
+def _deserialize_cbor(data: dict) -> CreateProductOutput:
     out: CreateProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:
         import capo_service_catalog.types.product_view_detail
 
         out["product_view_detail"] = (
-            capo_service_catalog.types.product_view_detail.deserialize_cbor(
+            capo_service_catalog.types.product_view_detail._deserialize_cbor(
                 data["ProductViewDetail"]
             )
         )
@@ -66,12 +66,12 @@ def deserialize_cbor(data: dict) -> CreateProductOutput:
         import capo_service_catalog.types.provisioning_artifact_detail
 
         out["provisioning_artifact_detail"] = (
-            capo_service_catalog.types.provisioning_artifact_detail.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_detail._deserialize_cbor(
                 data["ProvisioningArtifactDetail"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_service_catalog.types.tags._deserialize_cbor(data["Tags"])
     return out

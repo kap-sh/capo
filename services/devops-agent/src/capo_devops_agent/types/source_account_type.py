@@ -7,9 +7,9 @@ SourceAccountType: TypeAlias = Literal["source",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAccountType) -> str:
+def _serialize_json(value: SourceAccountType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SourceAccountType:
+def _deserialize_json(data: str) -> SourceAccountType:
     return cast(SourceAccountType, data)

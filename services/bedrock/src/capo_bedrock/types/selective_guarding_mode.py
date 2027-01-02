@@ -9,9 +9,9 @@ SelectiveGuardingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectiveGuardingMode) -> str:
+def _serialize_json(value: SelectiveGuardingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SelectiveGuardingMode:
+def _deserialize_json(data: str) -> SelectiveGuardingMode:
     return cast(SelectiveGuardingMode, data)

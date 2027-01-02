@@ -13,5 +13,5 @@ ProxyUpdatePropagationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ProxyUpdatePropagationStatus:
+def _deserialize_cbor(data: str) -> ProxyUpdatePropagationStatus:
     return cast(ProxyUpdatePropagationStatus, data)

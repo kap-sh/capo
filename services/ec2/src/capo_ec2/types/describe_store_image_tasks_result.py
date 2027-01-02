@@ -21,14 +21,14 @@ class DescribeStoreImageTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeStoreImageTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeStoreImageTasksResult:
     out: DescribeStoreImageTasksResult = {}  # type: ignore[typeddict-item]
     child_store_image_task_results = el.find("storeImageTaskResultSet")
     if child_store_image_task_results is not None:
         import capo_ec2.types.store_image_task_result_set
 
         out["store_image_task_results"] = (
-            capo_ec2.types.store_image_task_result_set.deserialize_ec2_query(
+            capo_ec2.types.store_image_task_result_set._deserialize_ec2_query(
                 child_store_image_task_results
             )
         )

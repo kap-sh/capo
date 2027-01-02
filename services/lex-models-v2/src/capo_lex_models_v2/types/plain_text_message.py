@@ -14,13 +14,13 @@ class PlainTextMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlainTextMessage) -> dict:
+def _serialize_json(value: PlainTextMessage) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> PlainTextMessage:
+def _deserialize_json(data: dict) -> PlainTextMessage:
     out: PlainTextMessage = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

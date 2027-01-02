@@ -10,9 +10,9 @@ ScenarioType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScenarioType) -> str:
+def _serialize_json(value: ScenarioType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScenarioType:
+def _deserialize_json(data: str) -> ScenarioType:
     return cast(ScenarioType, data)

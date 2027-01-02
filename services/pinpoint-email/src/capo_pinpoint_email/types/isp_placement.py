@@ -19,7 +19,7 @@ class IspPlacement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IspPlacement:
+def _deserialize_json(data: dict) -> IspPlacement:
     out: IspPlacement = {}  # type: ignore[typeddict-item]
     if data.get("IspName") is not None:
         out["isp_name"] = data["IspName"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> IspPlacement:
         import capo_pinpoint_email.types.placement_statistics
 
         out["placement_statistics"] = (
-            capo_pinpoint_email.types.placement_statistics.deserialize_json(
+            capo_pinpoint_email.types.placement_statistics._deserialize_json(
                 data["PlacementStatistics"]
             )
         )

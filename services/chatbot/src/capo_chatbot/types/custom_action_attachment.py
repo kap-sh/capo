@@ -31,7 +31,7 @@ class CustomActionAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionAttachment) -> dict:
+def _serialize_json(value: CustomActionAttachment) -> dict:
     out: dict = {}
     if "notification_type" in value:
         out["NotificationType"] = value["notification_type"]
@@ -41,7 +41,7 @@ def serialize_json(value: CustomActionAttachment) -> dict:
         import capo_chatbot.types.custom_action_attachment_criteria_list
 
         out["Criteria"] = (
-            capo_chatbot.types.custom_action_attachment_criteria_list.serialize_json(
+            capo_chatbot.types.custom_action_attachment_criteria_list._serialize_json(
                 value["criteria"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: CustomActionAttachment) -> dict:
         import capo_chatbot.types.custom_action_attachment_variables
 
         out["Variables"] = (
-            capo_chatbot.types.custom_action_attachment_variables.serialize_json(
+            capo_chatbot.types.custom_action_attachment_variables._serialize_json(
                 value["variables"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionAttachment:
+def _deserialize_json(data: dict) -> CustomActionAttachment:
     out: CustomActionAttachment = {}  # type: ignore[typeddict-item]
     if data.get("NotificationType") is not None:
         out["notification_type"] = data["NotificationType"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CustomActionAttachment:
         import capo_chatbot.types.custom_action_attachment_criteria_list
 
         out["criteria"] = (
-            capo_chatbot.types.custom_action_attachment_criteria_list.deserialize_json(
+            capo_chatbot.types.custom_action_attachment_criteria_list._deserialize_json(
                 data["Criteria"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CustomActionAttachment:
         import capo_chatbot.types.custom_action_attachment_variables
 
         out["variables"] = (
-            capo_chatbot.types.custom_action_attachment_variables.deserialize_json(
+            capo_chatbot.types.custom_action_attachment_variables._deserialize_json(
                 data["Variables"]
             )
         )

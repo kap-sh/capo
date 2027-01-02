@@ -16,13 +16,13 @@ class StopProductSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopProductSubscriptionResponse:
+def _deserialize_json(data: dict) -> StopProductSubscriptionResponse:
     out: StopProductSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProductUserSummary") is not None:
         import capo_license_manager_user_subscriptions.types.product_user_summary
 
         out["product_user_summary"] = (
-            capo_license_manager_user_subscriptions.types.product_user_summary.deserialize_json(
+            capo_license_manager_user_subscriptions.types.product_user_summary._deserialize_json(
                 data["ProductUserSummary"]
             )
         )

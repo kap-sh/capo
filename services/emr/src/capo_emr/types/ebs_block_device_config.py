@@ -19,13 +19,13 @@ class EbsBlockDeviceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EbsBlockDeviceConfig) -> dict:
+def _serialize_aws_json_1_1(value: EbsBlockDeviceConfig) -> dict:
     out: dict = {}
     if "volume_specification" in value:
         import capo_emr.types.volume_specification
 
         out["VolumeSpecification"] = (
-            capo_emr.types.volume_specification.serialize_aws_json_1_1(
+            capo_emr.types.volume_specification._serialize_aws_json_1_1(
                 value["volume_specification"]
             )
         )

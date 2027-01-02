@@ -73,25 +73,25 @@ class MultiplexM2tsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexM2tsSettings) -> dict:
+def _serialize_json(value: MultiplexM2tsSettings) -> dict:
     out: dict = {}
     if "absent_input_audio_behavior" in value:
         import capo_medialive.types.m2ts_absent_input_audio_behavior
 
         out["absentInputAudioBehavior"] = (
-            capo_medialive.types.m2ts_absent_input_audio_behavior.serialize_json(
+            capo_medialive.types.m2ts_absent_input_audio_behavior._serialize_json(
                 value["absent_input_audio_behavior"]
             )
         )
     if "arib" in value:
         import capo_medialive.types.m2ts_arib
 
-        out["arib"] = capo_medialive.types.m2ts_arib.serialize_json(value["arib"])
+        out["arib"] = capo_medialive.types.m2ts_arib._serialize_json(value["arib"])
     if "audio_buffer_model" in value:
         import capo_medialive.types.m2ts_audio_buffer_model
 
         out["audioBufferModel"] = (
-            capo_medialive.types.m2ts_audio_buffer_model.serialize_json(
+            capo_medialive.types.m2ts_audio_buffer_model._serialize_json(
                 value["audio_buffer_model"]
             )
         )
@@ -101,44 +101,44 @@ def serialize_json(value: MultiplexM2tsSettings) -> dict:
         import capo_medialive.types.m2ts_audio_stream_type
 
         out["audioStreamType"] = (
-            capo_medialive.types.m2ts_audio_stream_type.serialize_json(
+            capo_medialive.types.m2ts_audio_stream_type._serialize_json(
                 value["audio_stream_type"]
             )
         )
     if "cc_descriptor" in value:
         import capo_medialive.types.m2ts_cc_descriptor
 
-        out["ccDescriptor"] = capo_medialive.types.m2ts_cc_descriptor.serialize_json(
+        out["ccDescriptor"] = capo_medialive.types.m2ts_cc_descriptor._serialize_json(
             value["cc_descriptor"]
         )
     if "ebif" in value:
         import capo_medialive.types.m2ts_ebif_control
 
-        out["ebif"] = capo_medialive.types.m2ts_ebif_control.serialize_json(
+        out["ebif"] = capo_medialive.types.m2ts_ebif_control._serialize_json(
             value["ebif"]
         )
     if "es_rate_in_pes" in value:
         import capo_medialive.types.m2ts_es_rate_in_pes
 
-        out["esRateInPes"] = capo_medialive.types.m2ts_es_rate_in_pes.serialize_json(
+        out["esRateInPes"] = capo_medialive.types.m2ts_es_rate_in_pes._serialize_json(
             value["es_rate_in_pes"]
         )
     if "klv" in value:
         import capo_medialive.types.m2ts_klv
 
-        out["klv"] = capo_medialive.types.m2ts_klv.serialize_json(value["klv"])
+        out["klv"] = capo_medialive.types.m2ts_klv._serialize_json(value["klv"])
     if "nielsen_id3_behavior" in value:
         import capo_medialive.types.m2ts_nielsen_id3_behavior
 
         out["nielsenId3Behavior"] = (
-            capo_medialive.types.m2ts_nielsen_id3_behavior.serialize_json(
+            capo_medialive.types.m2ts_nielsen_id3_behavior._serialize_json(
                 value["nielsen_id3_behavior"]
             )
         )
     if "pcr_control" in value:
         import capo_medialive.types.m2ts_pcr_control
 
-        out["pcrControl"] = capo_medialive.types.m2ts_pcr_control.serialize_json(
+        out["pcrControl"] = capo_medialive.types.m2ts_pcr_control._serialize_json(
             value["pcr_control"]
         )
     if "pcr_period" in value:
@@ -146,7 +146,7 @@ def serialize_json(value: MultiplexM2tsSettings) -> dict:
     if "scte35_control" in value:
         import capo_medialive.types.m2ts_scte35_control
 
-        out["scte35Control"] = capo_medialive.types.m2ts_scte35_control.serialize_json(
+        out["scte35Control"] = capo_medialive.types.m2ts_scte35_control._serialize_json(
             value["scte35_control"]
         )
     if "scte35_preroll_pullup_milliseconds" in value:
@@ -163,25 +163,25 @@ def serialize_json(value: MultiplexM2tsSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexM2tsSettings:
+def _deserialize_json(data: dict) -> MultiplexM2tsSettings:
     out: MultiplexM2tsSettings = {}  # type: ignore[typeddict-item]
     if data.get("absentInputAudioBehavior") is not None:
         import capo_medialive.types.m2ts_absent_input_audio_behavior
 
         out["absent_input_audio_behavior"] = (
-            capo_medialive.types.m2ts_absent_input_audio_behavior.deserialize_json(
+            capo_medialive.types.m2ts_absent_input_audio_behavior._deserialize_json(
                 data["absentInputAudioBehavior"]
             )
         )
     if data.get("arib") is not None:
         import capo_medialive.types.m2ts_arib
 
-        out["arib"] = capo_medialive.types.m2ts_arib.deserialize_json(data["arib"])
+        out["arib"] = capo_medialive.types.m2ts_arib._deserialize_json(data["arib"])
     if data.get("audioBufferModel") is not None:
         import capo_medialive.types.m2ts_audio_buffer_model
 
         out["audio_buffer_model"] = (
-            capo_medialive.types.m2ts_audio_buffer_model.deserialize_json(
+            capo_medialive.types.m2ts_audio_buffer_model._deserialize_json(
                 data["audioBufferModel"]
             )
         )
@@ -191,46 +191,48 @@ def deserialize_json(data: dict) -> MultiplexM2tsSettings:
         import capo_medialive.types.m2ts_audio_stream_type
 
         out["audio_stream_type"] = (
-            capo_medialive.types.m2ts_audio_stream_type.deserialize_json(
+            capo_medialive.types.m2ts_audio_stream_type._deserialize_json(
                 data["audioStreamType"]
             )
         )
     if data.get("ccDescriptor") is not None:
         import capo_medialive.types.m2ts_cc_descriptor
 
-        out["cc_descriptor"] = capo_medialive.types.m2ts_cc_descriptor.deserialize_json(
-            data["ccDescriptor"]
+        out["cc_descriptor"] = (
+            capo_medialive.types.m2ts_cc_descriptor._deserialize_json(
+                data["ccDescriptor"]
+            )
         )
     if data.get("ebif") is not None:
         import capo_medialive.types.m2ts_ebif_control
 
-        out["ebif"] = capo_medialive.types.m2ts_ebif_control.deserialize_json(
+        out["ebif"] = capo_medialive.types.m2ts_ebif_control._deserialize_json(
             data["ebif"]
         )
     if data.get("esRateInPes") is not None:
         import capo_medialive.types.m2ts_es_rate_in_pes
 
         out["es_rate_in_pes"] = (
-            capo_medialive.types.m2ts_es_rate_in_pes.deserialize_json(
+            capo_medialive.types.m2ts_es_rate_in_pes._deserialize_json(
                 data["esRateInPes"]
             )
         )
     if data.get("klv") is not None:
         import capo_medialive.types.m2ts_klv
 
-        out["klv"] = capo_medialive.types.m2ts_klv.deserialize_json(data["klv"])
+        out["klv"] = capo_medialive.types.m2ts_klv._deserialize_json(data["klv"])
     if data.get("nielsenId3Behavior") is not None:
         import capo_medialive.types.m2ts_nielsen_id3_behavior
 
         out["nielsen_id3_behavior"] = (
-            capo_medialive.types.m2ts_nielsen_id3_behavior.deserialize_json(
+            capo_medialive.types.m2ts_nielsen_id3_behavior._deserialize_json(
                 data["nielsenId3Behavior"]
             )
         )
     if data.get("pcrControl") is not None:
         import capo_medialive.types.m2ts_pcr_control
 
-        out["pcr_control"] = capo_medialive.types.m2ts_pcr_control.deserialize_json(
+        out["pcr_control"] = capo_medialive.types.m2ts_pcr_control._deserialize_json(
             data["pcrControl"]
         )
     if data.get("pcrPeriod") is not None:
@@ -239,7 +241,7 @@ def deserialize_json(data: dict) -> MultiplexM2tsSettings:
         import capo_medialive.types.m2ts_scte35_control
 
         out["scte35_control"] = (
-            capo_medialive.types.m2ts_scte35_control.deserialize_json(
+            capo_medialive.types.m2ts_scte35_control._deserialize_json(
                 data["scte35Control"]
             )
         )

@@ -41,7 +41,7 @@ class CreateModelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateModelInput) -> dict:
     out: dict = {}
     if "model_name" in value:
         out["ModelName"] = value["model_name"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CreateModelInput) -> dict:
         import capo_sagemaker.types.container_definition
 
         out["PrimaryContainer"] = (
-            capo_sagemaker.types.container_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_definition._serialize_aws_json_1_1(
                 value["primary_container"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CreateModelInput) -> dict:
         import capo_sagemaker.types.container_definition_list
 
         out["Containers"] = (
-            capo_sagemaker.types.container_definition_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_definition_list._serialize_aws_json_1_1(
                 value["containers"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateModelInput) -> dict:
         import capo_sagemaker.types.inference_execution_config
 
         out["InferenceExecutionConfig"] = (
-            capo_sagemaker.types.inference_execution_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_execution_config._serialize_aws_json_1_1(
                 value["inference_execution_config"]
             )
         )
@@ -74,13 +74,13 @@ def serialize_aws_json_1_1(value: CreateModelInput) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "enable_network_isolation" in value:

@@ -17,7 +17,7 @@ class AssociatedClientDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedClientDevice:
+def _deserialize_json(data: dict) -> AssociatedClientDevice:
     out: AssociatedClientDevice = {}  # type: ignore[typeddict-item]
     if data.get("thingName") is not None:
         out["thing_name"] = data["thingName"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> AssociatedClientDevice:
         import capo_greengrassv2.types.timestamp
 
         out["association_timestamp"] = (
-            capo_greengrassv2.types.timestamp.deserialize_json(
+            capo_greengrassv2.types.timestamp._deserialize_json(
                 data["associationTimestamp"]
             )
         )

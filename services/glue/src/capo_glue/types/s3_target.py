@@ -28,14 +28,14 @@ class S3Target(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Target) -> dict:
+def _serialize_aws_json_1_1(value: S3Target) -> dict:
     out: dict = {}
     if "path" in value:
         out["Path"] = value["path"]
     if "exclusions" in value:
         import capo_glue.types.path_list
 
-        out["Exclusions"] = capo_glue.types.path_list.serialize_aws_json_1_1(
+        out["Exclusions"] = capo_glue.types.path_list._serialize_aws_json_1_1(
             value["exclusions"]
         )
     if "connection_name" in value:
@@ -49,14 +49,14 @@ def serialize_aws_json_1_1(value: S3Target) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Target:
+def _deserialize_aws_json_1_1(data: dict) -> S3Target:
     out: S3Target = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         out["path"] = data["Path"]
     if data.get("Exclusions") is not None:
         import capo_glue.types.path_list
 
-        out["exclusions"] = capo_glue.types.path_list.deserialize_aws_json_1_1(
+        out["exclusions"] = capo_glue.types.path_list._deserialize_aws_json_1_1(
             data["Exclusions"]
         )
     if data.get("ConnectionName") is not None:

@@ -21,7 +21,7 @@ class CatalogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CatalogConfiguration) -> dict:
     out: dict = {}
     if "catalog_arn" in value:
         out["CatalogARN"] = value["catalog_arn"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: CatalogConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CatalogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CatalogConfiguration:
     out: CatalogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CatalogARN") is not None:
         out["catalog_arn"] = data["CatalogARN"]

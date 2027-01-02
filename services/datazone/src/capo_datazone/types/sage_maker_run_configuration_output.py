@@ -18,7 +18,7 @@ class SageMakerRunConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SageMakerRunConfigurationOutput:
+def _deserialize_json(data: dict) -> SageMakerRunConfigurationOutput:
     out: SageMakerRunConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SageMakerRunConfigurationOutput:
     if data.get("trackingAssets") is not None:
         import capo_datazone.types.tracking_assets
 
-        out["tracking_assets"] = capo_datazone.types.tracking_assets.deserialize_json(
+        out["tracking_assets"] = capo_datazone.types.tracking_assets._deserialize_json(
             data["trackingAssets"]
         )
     else:

@@ -16,13 +16,13 @@ class RestoreTableFromSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RestoreTableFromSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RestoreTableFromSnapshotResponse:
     out: RestoreTableFromSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableRestoreStatus") is not None:
         import capo_redshift_serverless.types.table_restore_status
 
         out["table_restore_status"] = (
-            capo_redshift_serverless.types.table_restore_status.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.table_restore_status._deserialize_aws_json_1_1(
                 data["tableRestoreStatus"]
             )
         )

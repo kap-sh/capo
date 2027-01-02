@@ -15,26 +15,26 @@ class DocumentOutputTextFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentOutputTextFormat) -> dict:
+def _serialize_json(value: DocumentOutputTextFormat) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_bedrock_data_automation.types.document_output_text_format_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.document_output_text_format_types.serialize_json(
+            capo_bedrock_data_automation.types.document_output_text_format_types._serialize_json(
                 value["types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentOutputTextFormat:
+def _deserialize_json(data: dict) -> DocumentOutputTextFormat:
     out: DocumentOutputTextFormat = {}  # type: ignore[typeddict-item]
     if data.get("types") is not None:
         import capo_bedrock_data_automation.types.document_output_text_format_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.document_output_text_format_types.deserialize_json(
+            capo_bedrock_data_automation.types.document_output_text_format_types._deserialize_json(
                 data["types"]
             )
         )

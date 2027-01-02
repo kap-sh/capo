@@ -27,6 +27,6 @@ class ListConnectPeersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectPeersRequest) -> dict:
+def _serialize_json(value: ListConnectPeersRequest) -> dict:
     out: dict = {}
     return out

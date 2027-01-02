@@ -9,5 +9,5 @@ ComponentVisibilityScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentVisibilityScope) -> str:
+def _serialize_json(value: ComponentVisibilityScope) -> str:
     return value

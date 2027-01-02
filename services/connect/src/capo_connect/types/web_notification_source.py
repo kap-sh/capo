@@ -14,11 +14,11 @@ class WebNotificationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebNotificationSource) -> dict:
+def _serialize_json(value: WebNotificationSource) -> dict:
     out: dict = {}
     import capo_connect.types.source_campaign
 
-    out["SourceCampaign"] = capo_connect.types.source_campaign.serialize_json(
+    out["SourceCampaign"] = capo_connect.types.source_campaign._serialize_json(
         value["source_campaign"]
     )
     return out

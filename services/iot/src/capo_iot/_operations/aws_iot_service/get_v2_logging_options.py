@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_iot.errors.internal_exception.InternalException.from_json(
+            raise capo_iot.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "NotConfiguredException":
-            raise capo_iot.errors.not_configured_exception.NotConfiguredException.from_json(
+            raise capo_iot.errors.not_configured_exception.NotConfiguredException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.get_v2_logging_options_response.GetV2LoggingOptionsResponse:
     out: capo_iot.types.get_v2_logging_options_response.GetV2LoggingOptionsResponse = (
-        capo_iot.types.get_v2_logging_options_response.deserialize_json(
+        capo_iot.types.get_v2_logging_options_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -63,7 +63,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.get_v2_logging_options_response.GetV2LoggingOptionsResponse:
     out: capo_iot.types.get_v2_logging_options_response.GetV2LoggingOptionsResponse = (
-        capo_iot.types.get_v2_logging_options_response.deserialize_json(
+        capo_iot.types.get_v2_logging_options_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

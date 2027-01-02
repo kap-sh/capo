@@ -65,7 +65,7 @@ class ParallelDataProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
+def _deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
     out: ParallelDataProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
         import capo_translate.types.parallel_data_status
 
         out["status"] = (
-            capo_translate.types.parallel_data_status.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
         import capo_translate.types.language_code_string_list
 
         out["target_language_codes"] = (
-            capo_translate.types.language_code_string_list.deserialize_aws_json_1_1(
+            capo_translate.types.language_code_string_list._deserialize_aws_json_1_1(
                 data["TargetLanguageCodes"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
         import capo_translate.types.parallel_data_config
 
         out["parallel_data_config"] = (
-            capo_translate.types.parallel_data_config.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_config._deserialize_aws_json_1_1(
                 data["ParallelDataConfig"]
             )
         )
@@ -113,21 +113,21 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
         import capo_translate.types.encryption_key
 
         out["encryption_key"] = (
-            capo_translate.types.encryption_key.deserialize_aws_json_1_1(
+            capo_translate.types.encryption_key._deserialize_aws_json_1_1(
                 data["EncryptionKey"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_translate.types.timestamp
 
-        out["created_at"] = capo_translate.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_translate.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_translate.types.timestamp
 
         out["last_updated_at"] = (
-            capo_translate.types.timestamp.deserialize_aws_json_1_1(
+            capo_translate.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedAt"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
         import capo_translate.types.parallel_data_status
 
         out["latest_update_attempt_status"] = (
-            capo_translate.types.parallel_data_status.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_status._deserialize_aws_json_1_1(
                 data["LatestUpdateAttemptStatus"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
         import capo_translate.types.timestamp
 
         out["latest_update_attempt_at"] = (
-            capo_translate.types.timestamp.deserialize_aws_json_1_1(
+            capo_translate.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestUpdateAttemptAt"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ParallelDataProperties:
+def _deserialize_cbor(data: dict) -> ParallelDataProperties:
     out: ParallelDataProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -162,7 +162,7 @@ def deserialize_cbor(data: dict) -> ParallelDataProperties:
     if data.get("Status") is not None:
         import capo_translate.types.parallel_data_status
 
-        out["status"] = capo_translate.types.parallel_data_status.deserialize_cbor(
+        out["status"] = capo_translate.types.parallel_data_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("SourceLanguageCode") is not None:
@@ -171,7 +171,7 @@ def deserialize_cbor(data: dict) -> ParallelDataProperties:
         import capo_translate.types.language_code_string_list
 
         out["target_language_codes"] = (
-            capo_translate.types.language_code_string_list.deserialize_cbor(
+            capo_translate.types.language_code_string_list._deserialize_cbor(
                 data["TargetLanguageCodes"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_cbor(data: dict) -> ParallelDataProperties:
         import capo_translate.types.parallel_data_config
 
         out["parallel_data_config"] = (
-            capo_translate.types.parallel_data_config.deserialize_cbor(
+            capo_translate.types.parallel_data_config._deserialize_cbor(
                 data["ParallelDataConfig"]
             )
         )
@@ -196,26 +196,26 @@ def deserialize_cbor(data: dict) -> ParallelDataProperties:
     if data.get("EncryptionKey") is not None:
         import capo_translate.types.encryption_key
 
-        out["encryption_key"] = capo_translate.types.encryption_key.deserialize_cbor(
+        out["encryption_key"] = capo_translate.types.encryption_key._deserialize_cbor(
             data["EncryptionKey"]
         )
     if data.get("CreatedAt") is not None:
         import capo_translate.types.timestamp
 
-        out["created_at"] = capo_translate.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_translate.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_translate.types.timestamp
 
-        out["last_updated_at"] = capo_translate.types.timestamp.deserialize_cbor(
+        out["last_updated_at"] = capo_translate.types.timestamp._deserialize_cbor(
             data["LastUpdatedAt"]
         )
     if data.get("LatestUpdateAttemptStatus") is not None:
         import capo_translate.types.parallel_data_status
 
         out["latest_update_attempt_status"] = (
-            capo_translate.types.parallel_data_status.deserialize_cbor(
+            capo_translate.types.parallel_data_status._deserialize_cbor(
                 data["LatestUpdateAttemptStatus"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_cbor(data: dict) -> ParallelDataProperties:
         import capo_translate.types.timestamp
 
         out["latest_update_attempt_at"] = (
-            capo_translate.types.timestamp.deserialize_cbor(
+            capo_translate.types.timestamp._deserialize_cbor(
                 data["LatestUpdateAttemptAt"]
             )
         )

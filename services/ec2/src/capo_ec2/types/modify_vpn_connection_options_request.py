@@ -31,7 +31,7 @@ class ModifyVpnConnectionOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpnConnectionOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -62,7 +62,7 @@ def serialize_ec2_query(
     if "tunnel_bandwidth" in value:
         import capo_ec2.types.vpn_tunnel_bandwidth
 
-        capo_ec2.types.vpn_tunnel_bandwidth.serialize_ec2_query(
+        capo_ec2.types.vpn_tunnel_bandwidth._serialize_ec2_query(
             value["tunnel_bandwidth"], pairs, f"{key_prefix}TunnelBandwidth"
         )
     if "dry_run" in value:

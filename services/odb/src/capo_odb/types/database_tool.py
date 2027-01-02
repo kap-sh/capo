@@ -15,7 +15,7 @@ class DatabaseTool(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatabaseTool) -> dict:
+def _serialize_aws_json_1_0(value: DatabaseTool) -> dict:
     out: dict = {}
     if "is_enabled" in value:
         out["isEnabled"] = value["is_enabled"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: DatabaseTool) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DatabaseTool:
+def _deserialize_aws_json_1_0(data: dict) -> DatabaseTool:
     out: DatabaseTool = {}  # type: ignore[typeddict-item]
     if data.get("isEnabled") is not None:
         out["is_enabled"] = data["isEnabled"]

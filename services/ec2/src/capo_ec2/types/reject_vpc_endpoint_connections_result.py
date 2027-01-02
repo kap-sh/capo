@@ -18,14 +18,14 @@ class RejectVpcEndpointConnectionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RejectVpcEndpointConnectionsResult:
+def _deserialize_ec2_query(el: Element) -> RejectVpcEndpointConnectionsResult:
     out: RejectVpcEndpointConnectionsResult = {}  # type: ignore[typeddict-item]
     child_unsuccessful = el.find("unsuccessful")
     if child_unsuccessful is not None:
         import capo_ec2.types.unsuccessful_item_set
 
         out["unsuccessful"] = (
-            capo_ec2.types.unsuccessful_item_set.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_item_set._deserialize_ec2_query(
                 child_unsuccessful
             )
         )

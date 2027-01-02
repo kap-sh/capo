@@ -30,21 +30,21 @@ class ResourceDataSyncSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncSource) -> dict:
+def _serialize_aws_json_1_1(value: ResourceDataSyncSource) -> dict:
     out: dict = {}
     out["SourceType"] = value["source_type"]
     if "aws_organizations_source" in value:
         import capo_ssm.types.resource_data_sync_aws_organizations_source
 
         out["AwsOrganizationsSource"] = (
-            capo_ssm.types.resource_data_sync_aws_organizations_source.serialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_aws_organizations_source._serialize_aws_json_1_1(
                 value["aws_organizations_source"]
             )
         )
     import capo_ssm.types.resource_data_sync_source_region_list
 
     out["SourceRegions"] = (
-        capo_ssm.types.resource_data_sync_source_region_list.serialize_aws_json_1_1(
+        capo_ssm.types.resource_data_sync_source_region_list._serialize_aws_json_1_1(
             value["source_regions"]
         )
     )

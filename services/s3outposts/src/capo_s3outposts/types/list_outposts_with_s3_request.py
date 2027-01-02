@@ -17,6 +17,6 @@ class ListOutpostsWithS3Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOutpostsWithS3Request) -> dict:
+def _serialize_json(value: ListOutpostsWithS3Request) -> dict:
     out: dict = {}
     return out

@@ -17,5 +17,5 @@ ViolationCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ViolationCode:
+def _deserialize_json(data: str) -> ViolationCode:
     return cast(ViolationCode, data)

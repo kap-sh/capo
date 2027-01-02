@@ -21,7 +21,7 @@ class ScheduleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleConfiguration) -> dict:
+def _serialize_json(value: ScheduleConfiguration) -> dict:
     out: dict = {}
     if "first_execution_from" in value:
         out["FirstExecutionFrom"] = value["first_execution_from"]
@@ -31,7 +31,7 @@ def serialize_json(value: ScheduleConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleConfiguration:
+def _deserialize_json(data: dict) -> ScheduleConfiguration:
     out: ScheduleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FirstExecutionFrom") is not None:
         out["first_execution_from"] = data["FirstExecutionFrom"]

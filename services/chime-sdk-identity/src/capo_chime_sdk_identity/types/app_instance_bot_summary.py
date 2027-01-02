@@ -22,7 +22,7 @@ class AppInstanceBotSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstanceBotSummary:
+def _deserialize_json(data: dict) -> AppInstanceBotSummary:
     out: AppInstanceBotSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceBotArn") is not None:
         out["app_instance_bot_arn"] = data["AppInstanceBotArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> AppInstanceBotSummary:
     return out
 
 
-def redact_sensitive(value: AppInstanceBotSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AppInstanceBotSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

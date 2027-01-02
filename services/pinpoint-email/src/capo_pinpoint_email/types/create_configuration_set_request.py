@@ -39,14 +39,14 @@ class CreateConfigurationSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationSetRequest) -> dict:
+def _serialize_json(value: CreateConfigurationSetRequest) -> dict:
     out: dict = {}
     out["ConfigurationSetName"] = value["configuration_set_name"]
     if "tracking_options" in value:
         import capo_pinpoint_email.types.tracking_options
 
         out["TrackingOptions"] = (
-            capo_pinpoint_email.types.tracking_options.serialize_json(
+            capo_pinpoint_email.types.tracking_options._serialize_json(
                 value["tracking_options"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: CreateConfigurationSetRequest) -> dict:
         import capo_pinpoint_email.types.delivery_options
 
         out["DeliveryOptions"] = (
-            capo_pinpoint_email.types.delivery_options.serialize_json(
+            capo_pinpoint_email.types.delivery_options._serialize_json(
                 value["delivery_options"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: CreateConfigurationSetRequest) -> dict:
         import capo_pinpoint_email.types.reputation_options
 
         out["ReputationOptions"] = (
-            capo_pinpoint_email.types.reputation_options.serialize_json(
+            capo_pinpoint_email.types.reputation_options._serialize_json(
                 value["reputation_options"]
             )
         )
@@ -70,12 +70,12 @@ def serialize_json(value: CreateConfigurationSetRequest) -> dict:
         import capo_pinpoint_email.types.sending_options
 
         out["SendingOptions"] = (
-            capo_pinpoint_email.types.sending_options.serialize_json(
+            capo_pinpoint_email.types.sending_options._serialize_json(
                 value["sending_options"]
             )
         )
     if "tags" in value:
         import capo_pinpoint_email.types.tag_list
 
-        out["Tags"] = capo_pinpoint_email.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_pinpoint_email.types.tag_list._serialize_json(value["tags"])
     return out

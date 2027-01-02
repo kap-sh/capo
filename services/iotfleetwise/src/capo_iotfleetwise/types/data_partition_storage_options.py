@@ -24,12 +24,12 @@ class DataPartitionStorageOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataPartitionStorageOptions) -> dict:
+def _serialize_aws_json_1_0(value: DataPartitionStorageOptions) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.storage_maximum_size
 
     out["maximumSize"] = (
-        capo_iotfleetwise.types.storage_maximum_size.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.storage_maximum_size._serialize_aws_json_1_0(
             value["maximum_size"]
         )
     )
@@ -37,20 +37,20 @@ def serialize_aws_json_1_0(value: DataPartitionStorageOptions) -> dict:
     import capo_iotfleetwise.types.storage_minimum_time_to_live
 
     out["minimumTimeToLive"] = (
-        capo_iotfleetwise.types.storage_minimum_time_to_live.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.storage_minimum_time_to_live._serialize_aws_json_1_0(
             value["minimum_time_to_live"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataPartitionStorageOptions:
+def _deserialize_aws_json_1_0(data: dict) -> DataPartitionStorageOptions:
     out: DataPartitionStorageOptions = {}  # type: ignore[typeddict-item]
     if data.get("maximumSize") is not None:
         import capo_iotfleetwise.types.storage_maximum_size
 
         out["maximum_size"] = (
-            capo_iotfleetwise.types.storage_maximum_size.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.storage_maximum_size._deserialize_aws_json_1_0(
                 data["maximumSize"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataPartitionStorageOptions:
         import capo_iotfleetwise.types.storage_minimum_time_to_live
 
         out["minimum_time_to_live"] = (
-            capo_iotfleetwise.types.storage_minimum_time_to_live.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.storage_minimum_time_to_live._deserialize_aws_json_1_0(
                 data["minimumTimeToLive"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataPartitionStorageOptions:
     return out
 
 
-def redact_sensitive(value: DataPartitionStorageOptions) -> dict[str, Any]:
+def _redact_sensitive(value: DataPartitionStorageOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "storage_location" in value:
         out["storage_location"] = "*** Sensitive Data Redacted ***"

@@ -21,13 +21,13 @@ class DiskEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiskEncryptionConfiguration) -> dict:
+def _serialize_json(value: DiskEncryptionConfiguration) -> dict:
     out: dict = {}
     if "encryption_context" in value:
         import capo_emr_serverless.types.encryption_context
 
         out["encryptionContext"] = (
-            capo_emr_serverless.types.encryption_context.serialize_json(
+            capo_emr_serverless.types.encryption_context._serialize_json(
                 value["encryption_context"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: DiskEncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DiskEncryptionConfiguration:
+def _deserialize_json(data: dict) -> DiskEncryptionConfiguration:
     out: DiskEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("encryptionContext") is not None:
         import capo_emr_serverless.types.encryption_context
 
         out["encryption_context"] = (
-            capo_emr_serverless.types.encryption_context.deserialize_json(
+            capo_emr_serverless.types.encryption_context._deserialize_json(
                 data["encryptionContext"]
             )
         )

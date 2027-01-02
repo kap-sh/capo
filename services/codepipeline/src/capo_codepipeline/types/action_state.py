@@ -29,7 +29,7 @@ class ActionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionState:
+def _deserialize_aws_json_1_1(data: dict) -> ActionState:
     out: ActionState = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionState:
         import capo_codepipeline.types.action_revision
 
         out["current_revision"] = (
-            capo_codepipeline.types.action_revision.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_revision._deserialize_aws_json_1_1(
                 data["currentRevision"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionState:
         import capo_codepipeline.types.action_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.action_execution.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution._deserialize_aws_json_1_1(
                 data["latestExecution"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionState:
+def _deserialize_cbor(data: dict) -> ActionState:
     out: ActionState = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> ActionState:
         import capo_codepipeline.types.action_revision
 
         out["current_revision"] = (
-            capo_codepipeline.types.action_revision.deserialize_cbor(
+            capo_codepipeline.types.action_revision._deserialize_cbor(
                 data["currentRevision"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> ActionState:
         import capo_codepipeline.types.action_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.action_execution.deserialize_cbor(
+            capo_codepipeline.types.action_execution._deserialize_cbor(
                 data["latestExecution"]
             )
         )

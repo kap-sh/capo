@@ -22,7 +22,7 @@ class InvokeAgentResponse(TypedDict, closed=True):
     """<p>The unique identifier of the agent memory.</p>"""
 
 
-def redact_sensitive(value: InvokeAgentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAgentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "completion" in value:
         out["completion"] = "*** Streaming Data Redacted ***"

@@ -45,7 +45,7 @@ class LocalizedBrandingStrings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalizedBrandingStrings) -> dict:
+def _serialize_json(value: LocalizedBrandingStrings) -> dict:
     out: dict = {}
     out["browserTabTitle"] = value["browser_tab_title"]
     out["welcomeText"] = value["welcome_text"]
@@ -64,7 +64,7 @@ def serialize_json(value: LocalizedBrandingStrings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LocalizedBrandingStrings:
+def _deserialize_json(data: dict) -> LocalizedBrandingStrings:
     out: LocalizedBrandingStrings = {}  # type: ignore[typeddict-item]
     if data.get("browserTabTitle") is not None:
         out["browser_tab_title"] = data["browserTabTitle"]

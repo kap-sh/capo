@@ -120,7 +120,7 @@ class CacheCluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheCluster:
+def _deserialize_query(el: Element) -> CacheCluster:
     out: CacheCluster = {}  # type: ignore[typeddict-item]
     child_cache_cluster_id = el.find("CacheClusterId")
     if child_cache_cluster_id is not None:
@@ -130,7 +130,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.endpoint
 
         out["configuration_endpoint"] = (
-            capo_elasticache.types.endpoint.deserialize_query(
+            capo_elasticache.types.endpoint._deserialize_query(
                 child_configuration_endpoint
             )
         )
@@ -167,7 +167,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.t_stamp
 
         out["cache_cluster_create_time"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_cache_cluster_create_time
             )
         )
@@ -181,7 +181,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_elasticache.types.pending_modified_values.deserialize_query(
+            capo_elasticache.types.pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -190,7 +190,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.notification_configuration
 
         out["notification_configuration"] = (
-            capo_elasticache.types.notification_configuration.deserialize_query(
+            capo_elasticache.types.notification_configuration._deserialize_query(
                 child_notification_configuration
             )
         )
@@ -199,7 +199,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.cache_security_group_membership_list
 
         out["cache_security_groups"] = (
-            capo_elasticache.types.cache_security_group_membership_list.deserialize_query(
+            capo_elasticache.types.cache_security_group_membership_list._deserialize_query(
                 child_cache_security_groups
             )
         )
@@ -208,7 +208,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.cache_parameter_group_status
 
         out["cache_parameter_group"] = (
-            capo_elasticache.types.cache_parameter_group_status.deserialize_query(
+            capo_elasticache.types.cache_parameter_group_status._deserialize_query(
                 child_cache_parameter_group
             )
         )
@@ -219,7 +219,7 @@ def deserialize_query(el: Element) -> CacheCluster:
     if child_cache_nodes is not None:
         import capo_elasticache.types.cache_node_list
 
-        out["cache_nodes"] = capo_elasticache.types.cache_node_list.deserialize_query(
+        out["cache_nodes"] = capo_elasticache.types.cache_node_list._deserialize_query(
             child_cache_nodes
         )
     child_auto_minor_version_upgrade = el.find("AutoMinorVersionUpgrade")
@@ -232,7 +232,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.security_group_membership_list
 
         out["security_groups"] = (
-            capo_elasticache.types.security_group_membership_list.deserialize_query(
+            capo_elasticache.types.security_group_membership_list._deserialize_query(
                 child_security_groups
             )
         )
@@ -255,7 +255,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.t_stamp
 
         out["auth_token_last_modified_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_auth_token_last_modified_date
             )
         )
@@ -284,7 +284,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.log_delivery_configuration_list
 
         out["log_delivery_configurations"] = (
-            capo_elasticache.types.log_delivery_configuration_list.deserialize_query(
+            capo_elasticache.types.log_delivery_configuration_list._deserialize_query(
                 child_log_delivery_configurations
             )
         )
@@ -292,14 +292,14 @@ def deserialize_query(el: Element) -> CacheCluster:
     if child_network_type is not None:
         import capo_elasticache.types.network_type
 
-        out["network_type"] = capo_elasticache.types.network_type.deserialize_query(
+        out["network_type"] = capo_elasticache.types.network_type._deserialize_query(
             child_network_type
         )
     child_ip_discovery = el.find("IpDiscovery")
     if child_ip_discovery is not None:
         import capo_elasticache.types.ip_discovery
 
-        out["ip_discovery"] = capo_elasticache.types.ip_discovery.deserialize_query(
+        out["ip_discovery"] = capo_elasticache.types.ip_discovery._deserialize_query(
             child_ip_discovery
         )
     child_transit_encryption_mode = el.find("TransitEncryptionMode")
@@ -307,7 +307,7 @@ def deserialize_query(el: Element) -> CacheCluster:
         import capo_elasticache.types.transit_encryption_mode
 
         out["transit_encryption_mode"] = (
-            capo_elasticache.types.transit_encryption_mode.deserialize_query(
+            capo_elasticache.types.transit_encryption_mode._deserialize_query(
                 child_transit_encryption_mode
             )
         )

@@ -531,7 +531,7 @@ class OmicsClient:
         self.variant_store = VariantStore(self)
         self.workflow_resource = WorkflowResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[OmicsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -606,7 +606,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteS3AccessPolicy")
         )
         input_: capo_omics.types.delete_s3_access_policy_request.DeleteS3AccessPolicyRequest = {
@@ -658,7 +658,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetS3AccessPolicy")
         )
         input_: capo_omics.types.get_s3_access_policy_request.GetS3AccessPolicyRequest = {
@@ -711,7 +711,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutS3AccessPolicy")
         )
         input_: capo_omics.types.put_s3_access_policy_request.PutS3AccessPolicyRequest = {
@@ -780,7 +780,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAnnotationImportJob")
         )
         input_: capo_omics.types.start_annotation_import_request.StartAnnotationImportRequest = {
@@ -839,7 +839,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnnotationImportJob")
         )
         input_: capo_omics.types.get_annotation_import_request.GetAnnotationImportRequest = {
@@ -952,7 +952,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelAnnotationImportJob")
         )
         input_: capo_omics.types.cancel_annotation_import_request.CancelAnnotationImportRequest = {
@@ -1009,7 +1009,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnnotationImportJobs")
         )
         input_: capo_omics.types.list_annotation_import_jobs_request.ListAnnotationImportJobsRequest = {}
@@ -1110,7 +1110,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnnotationStore")
         )
         input_: capo_omics.types.create_annotation_store_request.CreateAnnotationStoreRequest = {
@@ -1170,7 +1170,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnnotationStore")
         )
         input_: capo_omics.types.get_annotation_store_request.GetAnnotationStoreRequest = {
@@ -1332,7 +1332,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnnotationStore")
         )
         input_: capo_omics.types.update_annotation_store_request.UpdateAnnotationStoreRequest = {
@@ -1386,7 +1386,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnnotationStore")
         )
         input_: capo_omics.types.delete_annotation_store_request.DeleteAnnotationStoreRequest = {
@@ -1447,7 +1447,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnnotationStores")
         )
         input_: capo_omics.types.list_annotation_stores_request.ListAnnotationStoresRequest = {}
@@ -1542,7 +1542,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnnotationStoreVersion")
         )
         input_: capo_omics.types.create_annotation_store_version_request.CreateAnnotationStoreVersionRequest = {
@@ -1600,7 +1600,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnnotationStoreVersion")
         )
         input_: capo_omics.types.get_annotation_store_version_request.GetAnnotationStoreVersionRequest = {
@@ -1777,7 +1777,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnnotationStoreVersion")
         )
         input_: capo_omics.types.update_annotation_store_version_request.UpdateAnnotationStoreVersionRequest = {
@@ -1837,7 +1837,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnnotationStoreVersions")
         )
         input_: capo_omics.types.list_annotation_store_versions_request.ListAnnotationStoreVersionsRequest = {
@@ -1925,7 +1925,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnnotationStoreVersions")
         )
         input_: capo_omics.types.delete_annotation_store_versions_request.DeleteAnnotationStoreVersionsRequest = {
@@ -1992,7 +1992,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguration")
         )
         input_: capo_omics.types.create_configuration_request.CreateConfigurationRequest = {
@@ -2050,7 +2050,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
         input_: capo_omics.types.get_configuration_request.GetConfigurationRequest = {
@@ -2100,7 +2100,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguration")
         )
         input_: capo_omics.types.delete_configuration_request.DeleteConfigurationRequest = {
@@ -2156,7 +2156,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_omics.types.list_configurations_request.ListConfigurationsRequest = {}
@@ -2244,7 +2244,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReferenceStore")
         )
         input_: capo_omics.types.create_reference_store_request.CreateReferenceStoreRequest = {
@@ -2302,7 +2302,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReferenceStore")
         )
         input_: capo_omics.types.get_reference_store_request.GetReferenceStoreRequest = {
@@ -2355,7 +2355,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReferenceStore")
         )
         input_: capo_omics.types.delete_reference_store_request.DeleteReferenceStoreRequest = {
@@ -2410,7 +2410,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReferenceStores")
         )
         input_: capo_omics.types.list_reference_stores_request.ListReferenceStoresRequest = {}
@@ -2492,7 +2492,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReferenceImportJob")
         )
         input_: capo_omics.types.get_reference_import_job_request.GetReferenceImportJobRequest = {
@@ -2637,7 +2637,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReferenceImportJobs")
         )
         input_: capo_omics.types.list_reference_import_jobs_request.ListReferenceImportJobsRequest = {
@@ -2728,7 +2728,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReferenceImportJob")
         )
         input_: capo_omics.types.start_reference_import_job_request.StartReferenceImportJobRequest = {
@@ -2786,7 +2786,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReferenceMetadata")
         )
         input_: capo_omics.types.get_reference_metadata_request.GetReferenceMetadataRequest = {
@@ -2840,7 +2840,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReference")
         )
         input_: capo_omics.types.delete_reference_request.DeleteReferenceRequest = {
@@ -2897,7 +2897,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReferences")
         )
         input_: capo_omics.types.list_references_request.ListReferencesRequest = {
@@ -2994,9 +2994,9 @@ class OmicsClient:
         ) -> dict[str, Any]:
             import capo_omics.types.get_reference_response
 
-            return capo_omics.types.get_reference_response.redact_sensitive(output)
+            return capo_omics.types.get_reference_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetReference", redact_output=_redact_output),
         )
@@ -3065,7 +3065,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRunBatch")
         )
         input_: capo_omics.types.start_run_batch_request.StartRunBatchRequest = {
@@ -3117,7 +3117,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBatch")
         )
         input_: capo_omics.types.get_batch_request.GetBatchRequest = {
@@ -3167,7 +3167,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBatch")
         )
         input_: capo_omics.types.delete_batch_request.DeleteBatchRequest = {
@@ -3222,7 +3222,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatch")
         )
         input_: capo_omics.types.list_batch_request.ListBatchRequest = {}
@@ -3310,7 +3310,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelRunBatch")
         )
         input_: capo_omics.types.cancel_run_batch_request.CancelRunBatchRequest = {
@@ -3362,7 +3362,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRunBatch")
         )
         input_: capo_omics.types.delete_run_batch_request.DeleteRunBatchRequest = {
@@ -3426,7 +3426,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRunsInBatch")
         )
         input_: capo_omics.types.list_runs_in_batch_request.ListRunsInBatchRequest = {
@@ -3540,7 +3540,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRunCache")
         )
         input_: capo_omics.types.create_run_cache_request.CreateRunCacheRequest = {
@@ -3603,7 +3603,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRunCache")
         )
         input_: capo_omics.types.get_run_cache_request.GetRunCacheRequest = {"id": id}
@@ -3661,7 +3661,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRunCache")
         )
         input_: capo_omics.types.update_run_cache_request.UpdateRunCacheRequest = {
@@ -3717,7 +3717,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRunCache")
         )
         input_: capo_omics.types.delete_run_cache_request.DeleteRunCacheRequest = {
@@ -3771,7 +3771,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRunCaches")
         )
         input_: capo_omics.types.list_run_caches_request.ListRunCachesRequest = {}
@@ -3861,7 +3861,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRunGroup")
         )
         input_: capo_omics.types.create_run_group_request.CreateRunGroupRequest = {
@@ -3925,7 +3925,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRunGroup")
         )
         input_: capo_omics.types.get_run_group_request.GetRunGroupRequest = {"id": id}
@@ -3983,7 +3983,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRunGroup")
         )
         input_: capo_omics.types.update_run_group_request.UpdateRunGroupRequest = {
@@ -4043,7 +4043,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRunGroup")
         )
         input_: capo_omics.types.delete_run_group_request.DeleteRunGroupRequest = {
@@ -4101,7 +4101,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRunGroups")
         )
         input_: capo_omics.types.list_run_groups_request.ListRunGroupsRequest = {}
@@ -4253,7 +4253,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRun")
         )
         input_: capo_omics.types.start_run_request.StartRunRequest = {
@@ -4358,9 +4358,9 @@ class OmicsClient:
         ) -> dict[str, Any]:
             import capo_omics.types.get_run_response
 
-            return capo_omics.types.get_run_response.redact_sensitive(output)
+            return capo_omics.types.get_run_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRun", redact_output=_redact_output)
         )
         input_: capo_omics.types.get_run_request.GetRunRequest = {"id": id}
@@ -4545,7 +4545,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRun")
         )
         input_: capo_omics.types.delete_run_request.DeleteRunRequest = {"id": id}
@@ -4601,7 +4601,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuns")
         )
         input_: capo_omics.types.list_runs_request.ListRunsRequest = {}
@@ -4689,7 +4689,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelRun")
         )
         input_: capo_omics.types.cancel_run_request.CancelRunRequest = {"id": id}
@@ -4741,7 +4741,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRunTask")
         )
         input_: capo_omics.types.get_run_task_request.GetRunTaskRequest = {
@@ -4940,7 +4940,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRunTasks")
         )
         input_: capo_omics.types.list_run_tasks_request.ListRunTasksRequest = {"id": id}
@@ -5048,7 +5048,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSequenceStore")
         )
         input_: capo_omics.types.create_sequence_store_request.CreateSequenceStoreRequest = {
@@ -5115,7 +5115,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSequenceStore")
         )
         input_: capo_omics.types.get_sequence_store_request.GetSequenceStoreRequest = {
@@ -5186,7 +5186,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSequenceStore")
         )
         input_: capo_omics.types.update_sequence_store_request.UpdateSequenceStoreRequest = {
@@ -5250,7 +5250,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSequenceStore")
         )
         input_: capo_omics.types.delete_sequence_store_request.DeleteSequenceStoreRequest = {
@@ -5305,7 +5305,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSequenceStores")
         )
         input_: capo_omics.types.list_sequence_stores_request.ListSequenceStoresRequest = {}
@@ -5389,7 +5389,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AbortMultipartReadSetUpload")
         )
         input_: capo_omics.types.abort_multipart_read_set_upload_request.AbortMultipartReadSetUploadRequest = {
@@ -5446,7 +5446,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteMultipartReadSetUpload")
         )
         input_: capo_omics.types.complete_multipart_read_set_upload_request.CompleteMultipartReadSetUploadRequest = {
@@ -5522,7 +5522,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMultipartReadSetUpload")
         )
         input_: capo_omics.types.create_multipart_read_set_upload_request.CreateMultipartReadSetUploadRequest = {
@@ -5588,7 +5588,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadSetActivationJob")
         )
         input_: capo_omics.types.get_read_set_activation_job_request.GetReadSetActivationJobRequest = {
@@ -5729,7 +5729,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadSetExportJob")
         )
         input_: capo_omics.types.get_read_set_export_job_request.GetReadSetExportJobRequest = {
@@ -5870,7 +5870,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadSetImportJob")
         )
         input_: capo_omics.types.get_read_set_import_job_request.GetReadSetImportJobRequest = {
@@ -6013,7 +6013,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultipartReadSetUploads")
         )
         input_: capo_omics.types.list_multipart_read_set_uploads_request.ListMultipartReadSetUploadsRequest = {
@@ -6099,7 +6099,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReadSetActivationJobs")
         )
         input_: capo_omics.types.list_read_set_activation_jobs_request.ListReadSetActivationJobsRequest = {
@@ -6191,7 +6191,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReadSetExportJobs")
         )
         input_: capo_omics.types.list_read_set_export_jobs_request.ListReadSetExportJobsRequest = {
@@ -6283,7 +6283,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReadSetImportJobs")
         )
         input_: capo_omics.types.list_read_set_import_jobs_request.ListReadSetImportJobsRequest = {
@@ -6381,7 +6381,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReadSetUploadParts")
         )
         input_: capo_omics.types.list_read_set_upload_parts_request.ListReadSetUploadPartsRequest = {
@@ -6476,7 +6476,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReadSetActivationJob")
         )
         input_: capo_omics.types.start_read_set_activation_job_request.StartReadSetActivationJobRequest = {
@@ -6538,7 +6538,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReadSetExportJob")
         )
         input_: capo_omics.types.start_read_set_export_job_request.StartReadSetExportJobRequest = {
@@ -6600,7 +6600,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReadSetImportJob")
         )
         input_: capo_omics.types.start_read_set_import_job_request.StartReadSetImportJobRequest = {
@@ -6669,11 +6669,11 @@ class OmicsClient:
         ) -> dict[str, Any]:
             import capo_omics.types.upload_read_set_part_request
 
-            return capo_omics.types.upload_read_set_part_request.redact_sensitive(
+            return capo_omics.types.upload_read_set_part_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UploadReadSetPart", redact_input=_redact_input),
         )
@@ -6731,7 +6731,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReadSetMetadata")
         )
         input_: capo_omics.types.get_read_set_metadata_request.GetReadSetMetadataRequest = {
@@ -6788,7 +6788,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReadSets")
         )
         input_: capo_omics.types.list_read_sets_request.ListReadSetsRequest = {
@@ -6884,9 +6884,9 @@ class OmicsClient:
         ) -> dict[str, Any]:
             import capo_omics.types.get_read_set_response
 
-            return capo_omics.types.get_read_set_response.redact_sensitive(output)
+            return capo_omics.types.get_read_set_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetReadSet", redact_output=_redact_output),
         )
@@ -6945,7 +6945,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteReadSet")
         )
         input_: capo_omics.types.batch_delete_read_set_request.BatchDeleteReadSetRequest = {
@@ -7001,7 +7001,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateShare")
         )
         input_: capo_omics.types.create_share_request.CreateShareRequest = {
@@ -7048,7 +7048,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetShare")
         )
         input_: capo_omics.types.get_share_request.GetShareRequest = {
@@ -7096,7 +7096,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptShare")
         )
         input_: capo_omics.types.accept_share_request.AcceptShareRequest = {
@@ -7144,7 +7144,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteShare")
         )
         input_: capo_omics.types.delete_share_request.DeleteShareRequest = {
@@ -7201,7 +7201,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListShares")
         )
         input_: capo_omics.types.list_shares_request.ListSharesRequest = {
@@ -7285,7 +7285,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_omics.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -7339,7 +7339,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_omics.types.tag_resource_request.TagResourceRequest = {
@@ -7394,7 +7394,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_omics.types.untag_resource_request.UntagResourceRequest = {
@@ -7457,7 +7457,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartVariantImportJob")
         )
         input_: capo_omics.types.start_variant_import_request.StartVariantImportRequest = {
@@ -7512,7 +7512,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVariantImportJob")
         )
         input_: capo_omics.types.get_variant_import_request.GetVariantImportRequest = {
@@ -7625,7 +7625,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelVariantImportJob")
         )
         input_: capo_omics.types.cancel_variant_import_request.CancelVariantImportRequest = {
@@ -7682,7 +7682,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVariantImportJobs")
         )
         input_: capo_omics.types.list_variant_import_jobs_request.ListVariantImportJobsRequest = {}
@@ -7775,7 +7775,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVariantStore")
         )
         input_: capo_omics.types.create_variant_store_request.CreateVariantStoreRequest = {
@@ -7829,7 +7829,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVariantStore")
         )
         input_: capo_omics.types.get_variant_store_request.GetVariantStoreRequest = {
@@ -7991,7 +7991,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVariantStore")
         )
         input_: capo_omics.types.update_variant_store_request.UpdateVariantStoreRequest = {
@@ -8045,7 +8045,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVariantStore")
         )
         input_: capo_omics.types.delete_variant_store_request.DeleteVariantStoreRequest = {
@@ -8104,7 +8104,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVariantStores")
         )
         input_: capo_omics.types.list_variant_stores_request.ListVariantStoresRequest = {}
@@ -8248,7 +8248,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_omics.types.create_workflow_request.CreateWorkflowRequest = {
@@ -8348,7 +8348,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_omics.types.get_workflow_request.GetWorkflowRequest = {"id": id}
@@ -8490,7 +8490,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkflow")
         )
         input_: capo_omics.types.update_workflow_request.UpdateWorkflowRequest = {
@@ -8550,7 +8550,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_omics.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -8610,7 +8610,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_omics.types.list_workflows_request.ListWorkflowsRequest = {}
@@ -8756,7 +8756,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflowVersion")
         )
         input_: capo_omics.types.create_workflow_version_request.CreateWorkflowVersionRequest = {
@@ -8858,7 +8858,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowVersion")
         )
         input_: capo_omics.types.get_workflow_version_request.GetWorkflowVersionRequest = {
@@ -9006,7 +9006,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkflowVersion")
         )
         input_: capo_omics.types.update_workflow_version_request.UpdateWorkflowVersionRequest = {
@@ -9067,7 +9067,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowVersion")
         )
         input_: capo_omics.types.delete_workflow_version_request.DeleteWorkflowVersionRequest = {
@@ -9134,7 +9134,7 @@ class OmicsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowVersions")
         )
         input_: capo_omics.types.list_workflow_versions_request.ListWorkflowVersionsRequest = {

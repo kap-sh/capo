@@ -11,12 +11,12 @@ RuntimeVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuntimeVersionList:
+def _deserialize_json(data: list) -> RuntimeVersionList:
     import capo_lambda_core.types.runtime_version_info
 
     out: RuntimeVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda_core.types.runtime_version_info.deserialize_json(item))
+        out.append(capo_lambda_core.types.runtime_version_info._deserialize_json(item))
     return out

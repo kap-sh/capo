@@ -18,14 +18,16 @@ class GetAssociatedEnclaveCertificateIamRolesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetAssociatedEnclaveCertificateIamRolesResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> GetAssociatedEnclaveCertificateIamRolesResult:
     out: GetAssociatedEnclaveCertificateIamRolesResult = {}  # type: ignore[typeddict-item]
     child_associated_roles = el.find("associatedRoleSet")
     if child_associated_roles is not None:
         import capo_ec2.types.associated_roles_list
 
         out["associated_roles"] = (
-            capo_ec2.types.associated_roles_list.deserialize_ec2_query(
+            capo_ec2.types.associated_roles_list._deserialize_ec2_query(
                 child_associated_roles
             )
         )

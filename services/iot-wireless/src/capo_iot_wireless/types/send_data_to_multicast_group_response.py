@@ -15,7 +15,7 @@ class SendDataToMulticastGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendDataToMulticastGroupResponse:
+def _deserialize_json(data: dict) -> SendDataToMulticastGroupResponse:
     out: SendDataToMulticastGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]

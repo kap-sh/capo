@@ -11,7 +11,7 @@ NFSFileShareInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NFSFileShareInfoList:
+def _deserialize_aws_json_1_1(data: list) -> NFSFileShareInfoList:
     import capo_storage_gateway.types.nfs_file_share_info
 
     out: NFSFileShareInfoList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> NFSFileShareInfoList:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.nfs_file_share_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.nfs_file_share_info._deserialize_aws_json_1_1(
                 item
             )
         )

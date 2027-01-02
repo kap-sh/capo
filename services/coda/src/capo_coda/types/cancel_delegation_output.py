@@ -16,12 +16,12 @@ class CancelDelegationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelDelegationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CancelDelegationOutput:
     out: CancelDelegationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Delegation") is not None:
         import capo_coda.types.delegation_detail
 
-        out["delegation"] = capo_coda.types.delegation_detail.deserialize_aws_json_1_0(
+        out["delegation"] = capo_coda.types.delegation_detail._deserialize_aws_json_1_0(
             data["Delegation"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_aws_json_1_0(data: dict) -> CancelDelegationOutput:
     return out
 
 
-def redact_sensitive(value: CancelDelegationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CancelDelegationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegation" in value:
         import capo_coda.types.delegation_detail
 
-        out["delegation"] = capo_coda.types.delegation_detail.redact_sensitive(
+        out["delegation"] = capo_coda.types.delegation_detail._redact_sensitive(
             value["delegation"]
         )
     return out

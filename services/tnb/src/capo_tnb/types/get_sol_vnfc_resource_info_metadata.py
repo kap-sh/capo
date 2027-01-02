@@ -13,7 +13,7 @@ class GetSolVnfcResourceInfoMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolVnfcResourceInfoMetadata:
+def _deserialize_json(data: dict) -> GetSolVnfcResourceInfoMetadata:
     out: GetSolVnfcResourceInfoMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nodeGroup") is not None:
         out["node_group"] = data["nodeGroup"]

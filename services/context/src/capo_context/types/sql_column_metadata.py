@@ -29,7 +29,7 @@ class SqlColumnMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SqlColumnMetadata:
+def _deserialize_cbor(data: dict) -> SqlColumnMetadata:
     out: SqlColumnMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> SqlColumnMetadata:
     if data.get("type") is not None:
         import capo_context.types.sql_type
 
-        out["type"] = capo_context.types.sql_type.deserialize_cbor(data["type"])
+        out["type"] = capo_context.types.sql_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> SqlColumnMetadata:
     return out
 
 
-def redact_sensitive(value: SqlColumnMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: SqlColumnMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

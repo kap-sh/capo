@@ -9,12 +9,12 @@ ArchiveResponseList: TypeAlias = list["capo_eventbridge.types.archive.Archive"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ArchiveResponseList:
+def _deserialize_aws_json_1_1(data: list) -> ArchiveResponseList:
     import capo_eventbridge.types.archive
 
     out: ArchiveResponseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eventbridge.types.archive.deserialize_aws_json_1_1(item))
+        out.append(capo_eventbridge.types.archive._deserialize_aws_json_1_1(item))
     return out

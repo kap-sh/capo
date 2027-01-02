@@ -182,7 +182,7 @@ class Contact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Contact:
+def _deserialize_json(data: dict) -> Contact:
     out: Contact = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> Contact:
         import capo_connect.types.contact_initiation_method
 
         out["initiation_method"] = (
-            capo_connect.types.contact_initiation_method.deserialize_json(
+            capo_connect.types.contact_initiation_method._deserialize_json(
                 data["InitiationMethod"]
             )
         )
@@ -209,53 +209,53 @@ def deserialize_json(data: dict) -> Contact:
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     if data.get("QueueInfo") is not None:
         import capo_connect.types.queue_info
 
-        out["queue_info"] = capo_connect.types.queue_info.deserialize_json(
+        out["queue_info"] = capo_connect.types.queue_info._deserialize_json(
             data["QueueInfo"]
         )
     if data.get("AgentInfo") is not None:
         import capo_connect.types.agent_info
 
-        out["agent_info"] = capo_connect.types.agent_info.deserialize_json(
+        out["agent_info"] = capo_connect.types.agent_info._deserialize_json(
             data["AgentInfo"]
         )
     if data.get("InitiationTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["initiation_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["initiation_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["InitiationTimestamp"]
         )
     if data.get("DisconnectTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["disconnect_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["disconnect_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["DisconnectTimestamp"]
         )
     if data.get("LastUpdateTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["last_update_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_update_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["LastUpdateTimestamp"]
         )
     if data.get("LastPausedTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["last_paused_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_paused_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["LastPausedTimestamp"]
         )
     if data.get("LastResumedTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["last_resumed_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_resumed_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["LastResumedTimestamp"]
         )
     if data.get("RingStartTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["ring_start_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["ring_start_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["RingStartTimestamp"]
         )
     if data.get("TotalPauseCount") is not None:
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> Contact:
     if data.get("ScheduledTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["scheduled_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["scheduled_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["ScheduledTimestamp"]
         )
     if data.get("RelatedContactId") is not None:
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> Contact:
     if data.get("WisdomInfo") is not None:
         import capo_connect.types.wisdom_info
 
-        out["wisdom_info"] = capo_connect.types.wisdom_info.deserialize_json(
+        out["wisdom_info"] = capo_connect.types.wisdom_info._deserialize_json(
             data["WisdomInfo"]
         )
     if data.get("CustomerId") is not None:
@@ -281,13 +281,13 @@ def deserialize_json(data: dict) -> Contact:
     if data.get("CustomerEndpoint") is not None:
         import capo_connect.types.endpoint_info
 
-        out["customer_endpoint"] = capo_connect.types.endpoint_info.deserialize_json(
+        out["customer_endpoint"] = capo_connect.types.endpoint_info._deserialize_json(
             data["CustomerEndpoint"]
         )
     if data.get("SystemEndpoint") is not None:
         import capo_connect.types.endpoint_info
 
-        out["system_endpoint"] = capo_connect.types.endpoint_info.deserialize_json(
+        out["system_endpoint"] = capo_connect.types.endpoint_info._deserialize_json(
             data["SystemEndpoint"]
         )
     if data.get("QueueTimeAdjustmentSeconds") is not None:
@@ -297,34 +297,38 @@ def deserialize_json(data: dict) -> Contact:
     if data.get("Tags") is not None:
         import capo_connect.types.contact_tag_map
 
-        out["tags"] = capo_connect.types.contact_tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.contact_tag_map._deserialize_json(data["Tags"])
     if data.get("ConnectedToSystemTimestamp") is not None:
         import capo_connect.types.timestamp
 
         out["connected_to_system_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["ConnectedToSystemTimestamp"]
             )
         )
     if data.get("RoutingCriteria") is not None:
         import capo_connect.types.routing_criteria
 
-        out["routing_criteria"] = capo_connect.types.routing_criteria.deserialize_json(
+        out["routing_criteria"] = capo_connect.types.routing_criteria._deserialize_json(
             data["RoutingCriteria"]
         )
     if data.get("Customer") is not None:
         import capo_connect.types.customer
 
-        out["customer"] = capo_connect.types.customer.deserialize_json(data["Customer"])
+        out["customer"] = capo_connect.types.customer._deserialize_json(
+            data["Customer"]
+        )
     if data.get("Campaign") is not None:
         import capo_connect.types.campaign
 
-        out["campaign"] = capo_connect.types.campaign.deserialize_json(data["Campaign"])
+        out["campaign"] = capo_connect.types.campaign._deserialize_json(
+            data["Campaign"]
+        )
     if data.get("AnsweringMachineDetectionStatus") is not None:
         import capo_connect.types.answering_machine_detection_status
 
         out["answering_machine_detection_status"] = (
-            capo_connect.types.answering_machine_detection_status.deserialize_json(
+            capo_connect.types.answering_machine_detection_status._deserialize_json(
                 data["AnsweringMachineDetectionStatus"]
             )
         )
@@ -332,27 +336,27 @@ def deserialize_json(data: dict) -> Contact:
         import capo_connect.types.customer_voice_activity
 
         out["customer_voice_activity"] = (
-            capo_connect.types.customer_voice_activity.deserialize_json(
+            capo_connect.types.customer_voice_activity._deserialize_json(
                 data["CustomerVoiceActivity"]
             )
         )
     if data.get("QualityMetrics") is not None:
         import capo_connect.types.quality_metrics
 
-        out["quality_metrics"] = capo_connect.types.quality_metrics.deserialize_json(
+        out["quality_metrics"] = capo_connect.types.quality_metrics._deserialize_json(
             data["QualityMetrics"]
         )
     if data.get("ChatMetrics") is not None:
         import capo_connect.types.chat_metrics
 
-        out["chat_metrics"] = capo_connect.types.chat_metrics.deserialize_json(
+        out["chat_metrics"] = capo_connect.types.chat_metrics._deserialize_json(
             data["ChatMetrics"]
         )
     if data.get("DisconnectDetails") is not None:
         import capo_connect.types.disconnect_details
 
         out["disconnect_details"] = (
-            capo_connect.types.disconnect_details.deserialize_json(
+            capo_connect.types.disconnect_details._deserialize_json(
                 data["DisconnectDetails"]
             )
         )
@@ -360,7 +364,7 @@ def deserialize_json(data: dict) -> Contact:
         import capo_connect.types.additional_email_recipients
 
         out["additional_email_recipients"] = (
-            capo_connect.types.additional_email_recipients.deserialize_json(
+            capo_connect.types.additional_email_recipients._deserialize_json(
                 data["AdditionalEmailRecipients"]
             )
         )
@@ -368,14 +372,14 @@ def deserialize_json(data: dict) -> Contact:
         import capo_connect.types.segment_attributes
 
         out["segment_attributes"] = (
-            capo_connect.types.segment_attributes.deserialize_json(
+            capo_connect.types.segment_attributes._deserialize_json(
                 data["SegmentAttributes"]
             )
         )
     if data.get("Recordings") is not None:
         import capo_connect.types.recordings
 
-        out["recordings"] = capo_connect.types.recordings.deserialize_json(
+        out["recordings"] = capo_connect.types.recordings._deserialize_json(
             data["Recordings"]
         )
     if data.get("DisconnectReason") is not None:
@@ -384,7 +388,7 @@ def deserialize_json(data: dict) -> Contact:
         import capo_connect.types.contact_evaluations
 
         out["contact_evaluations"] = (
-            capo_connect.types.contact_evaluations.deserialize_json(
+            capo_connect.types.contact_evaluations._deserialize_json(
                 data["ContactEvaluations"]
             )
         )
@@ -392,72 +396,72 @@ def deserialize_json(data: dict) -> Contact:
         import capo_connect.types.task_template_info_v2
 
         out["task_template_info"] = (
-            capo_connect.types.task_template_info_v2.deserialize_json(
+            capo_connect.types.task_template_info_v2._deserialize_json(
                 data["TaskTemplateInfo"]
             )
         )
     if data.get("Cases") is not None:
         import capo_connect.types.case_entries
 
-        out["cases"] = capo_connect.types.case_entries.deserialize_json(data["Cases"])
+        out["cases"] = capo_connect.types.case_entries._deserialize_json(data["Cases"])
     if data.get("ContactDetails") is not None:
         import capo_connect.types.contact_details
 
-        out["contact_details"] = capo_connect.types.contact_details.deserialize_json(
+        out["contact_details"] = capo_connect.types.contact_details._deserialize_json(
             data["ContactDetails"]
         )
     if data.get("OutboundStrategy") is not None:
         import capo_connect.types.outbound_strategy
 
         out["outbound_strategy"] = (
-            capo_connect.types.outbound_strategy.deserialize_json(
+            capo_connect.types.outbound_strategy._deserialize_json(
                 data["OutboundStrategy"]
             )
         )
     if data.get("Attributes") is not None:
         import capo_connect.types.attributes
 
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
+        out["attributes"] = capo_connect.types.attributes._deserialize_json(
             data["Attributes"]
         )
     if data.get("NextContacts") is not None:
         import capo_connect.types.next_contacts
 
-        out["next_contacts"] = capo_connect.types.next_contacts.deserialize_json(
+        out["next_contacts"] = capo_connect.types.next_contacts._deserialize_json(
             data["NextContacts"]
         )
     if data.get("GlobalResiliencyMetadata") is not None:
         import capo_connect.types.global_resiliency_metadata
 
         out["global_resiliency_metadata"] = (
-            capo_connect.types.global_resiliency_metadata.deserialize_json(
+            capo_connect.types.global_resiliency_metadata._deserialize_json(
                 data["GlobalResiliencyMetadata"]
             )
         )
     if data.get("ContactLens") is not None:
         import capo_connect.types.contact_lens
 
-        out["contact_lens"] = capo_connect.types.contact_lens.deserialize_json(
+        out["contact_lens"] = capo_connect.types.contact_lens._deserialize_json(
             data["ContactLens"]
         )
     if data.get("VoicemailInfo") is not None:
         import capo_connect.types.voicemail_info
 
-        out["voicemail_info"] = capo_connect.types.voicemail_info.deserialize_json(
+        out["voicemail_info"] = capo_connect.types.voicemail_info._deserialize_json(
             data["VoicemailInfo"]
         )
     if data.get("AgentContactHandlingConfig") is not None:
         import capo_connect.types.agent_contact_handling_config
 
         out["agent_contact_handling_config"] = (
-            capo_connect.types.agent_contact_handling_config.deserialize_json(
+            capo_connect.types.agent_contact_handling_config._deserialize_json(
                 data["AgentContactHandlingConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Contact) -> dict[str, Any]:
+def _redact_sensitive(value: Contact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

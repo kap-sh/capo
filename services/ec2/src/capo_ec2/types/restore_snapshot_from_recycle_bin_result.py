@@ -41,7 +41,7 @@ class RestoreSnapshotFromRecycleBinResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RestoreSnapshotFromRecycleBinResult:
+def _deserialize_ec2_query(el: Element) -> RestoreSnapshotFromRecycleBinResult:
     out: RestoreSnapshotFromRecycleBinResult = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:
@@ -65,14 +65,14 @@ def deserialize_ec2_query(el: Element) -> RestoreSnapshotFromRecycleBinResult:
     if child_start_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_time
         )
     child_state = el.find("status")
     if child_state is not None:
         import capo_ec2.types.snapshot_state
 
-        out["state"] = capo_ec2.types.snapshot_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.snapshot_state._deserialize_ec2_query(child_state)
     child_volume_id = el.find("volumeId")
     if child_volume_id is not None:
         out["volume_id"] = str(child_volume_id.text or "")
@@ -83,5 +83,5 @@ def deserialize_ec2_query(el: Element) -> RestoreSnapshotFromRecycleBinResult:
     if child_sse_type is not None:
         import capo_ec2.types.sse_type
 
-        out["sse_type"] = capo_ec2.types.sse_type.deserialize_ec2_query(child_sse_type)
+        out["sse_type"] = capo_ec2.types.sse_type._deserialize_ec2_query(child_sse_type)
     return out

@@ -35,7 +35,7 @@ class DescribedWorkflow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedWorkflow:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedWorkflow:
     out: DescribedWorkflow = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -46,14 +46,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWorkflow:
     if data.get("Steps") is not None:
         import capo_transfer.types.workflow_steps
 
-        out["steps"] = capo_transfer.types.workflow_steps.deserialize_aws_json_1_1(
+        out["steps"] = capo_transfer.types.workflow_steps._deserialize_aws_json_1_1(
             data["Steps"]
         )
     if data.get("OnExceptionSteps") is not None:
         import capo_transfer.types.workflow_steps
 
         out["on_exception_steps"] = (
-            capo_transfer.types.workflow_steps.deserialize_aws_json_1_1(
+            capo_transfer.types.workflow_steps._deserialize_aws_json_1_1(
                 data["OnExceptionSteps"]
             )
         )
@@ -62,12 +62,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWorkflow:
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("StructuredLogDestinations") is not None:
         import capo_transfer.types.structured_log_destinations
 
         out["structured_log_destinations"] = (
-            capo_transfer.types.structured_log_destinations.deserialize_aws_json_1_1(
+            capo_transfer.types.structured_log_destinations._deserialize_aws_json_1_1(
                 data["StructuredLogDestinations"]
             )
         )

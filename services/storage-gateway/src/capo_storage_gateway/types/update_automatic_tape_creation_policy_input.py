@@ -16,12 +16,12 @@ class UpdateAutomaticTapeCreationPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAutomaticTapeCreationPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAutomaticTapeCreationPolicyInput) -> dict:
     out: dict = {}
     import capo_storage_gateway.types.automatic_tape_creation_rules
 
     out["AutomaticTapeCreationRules"] = (
-        capo_storage_gateway.types.automatic_tape_creation_rules.serialize_aws_json_1_1(
+        capo_storage_gateway.types.automatic_tape_creation_rules._serialize_aws_json_1_1(
             value["automatic_tape_creation_rules"]
         )
     )

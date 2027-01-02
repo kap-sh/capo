@@ -17,7 +17,7 @@ class RejectAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RejectAssignmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: RejectAssignmentRequest) -> dict:
     out: dict = {}
     out["AssignmentId"] = value["assignment_id"]
     out["RequesterFeedback"] = value["requester_feedback"]

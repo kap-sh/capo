@@ -12,9 +12,9 @@ PositionalConstraint: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PositionalConstraint) -> str:
+def _serialize_aws_json_1_1(value: PositionalConstraint) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PositionalConstraint:
+def _deserialize_aws_json_1_1(data: str) -> PositionalConstraint:
     return cast(PositionalConstraint, data)

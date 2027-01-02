@@ -17,12 +17,12 @@ class StorageMaximumSize(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StorageMaximumSize) -> dict:
+def _serialize_aws_json_1_0(value: StorageMaximumSize) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.storage_maximum_size_unit
 
     out["unit"] = (
-        capo_iotfleetwise.types.storage_maximum_size_unit.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.storage_maximum_size_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: StorageMaximumSize) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StorageMaximumSize:
+def _deserialize_aws_json_1_0(data: dict) -> StorageMaximumSize:
     out: StorageMaximumSize = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_iotfleetwise.types.storage_maximum_size_unit
 
         out["unit"] = (
-            capo_iotfleetwise.types.storage_maximum_size_unit.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.storage_maximum_size_unit._deserialize_aws_json_1_0(
                 data["unit"]
             )
         )

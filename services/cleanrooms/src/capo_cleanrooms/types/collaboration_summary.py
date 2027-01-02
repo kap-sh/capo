@@ -45,7 +45,7 @@ class CollaborationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationSummary:
+def _deserialize_json(data: dict) -> CollaborationSummary:
     out: CollaborationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> CollaborationSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CollaborationSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> CollaborationSummary:
         import capo_cleanrooms.types.analytics_engine
 
         out["analytics_engine"] = (
-            capo_cleanrooms.types.analytics_engine.deserialize_json(
+            capo_cleanrooms.types.analytics_engine._deserialize_json(
                 data["analyticsEngine"]
             )
         )

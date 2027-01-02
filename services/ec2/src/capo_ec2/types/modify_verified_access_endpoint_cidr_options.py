@@ -16,7 +16,7 @@ class ModifyVerifiedAccessEndpointCidrOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVerifiedAccessEndpointCidrOptions,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -25,6 +25,6 @@ def serialize_ec2_query(
     if "port_ranges" in value:
         import capo_ec2.types.modify_verified_access_endpoint_port_range_list
 
-        capo_ec2.types.modify_verified_access_endpoint_port_range_list.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_endpoint_port_range_list._serialize_ec2_query(
             value["port_ranges"], pairs, f"{key_prefix}PortRange"
         )

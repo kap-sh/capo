@@ -29,7 +29,7 @@ class CapabilityAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityAction) -> dict:
+def _serialize_json(value: CapabilityAction) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "ref" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: CapabilityAction) -> dict:
     return out
 
 
-def redact_sensitive(value: CapabilityAction) -> dict[str, Any]:
+def _redact_sensitive(value: CapabilityAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

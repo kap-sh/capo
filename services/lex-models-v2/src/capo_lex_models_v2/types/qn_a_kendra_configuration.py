@@ -24,7 +24,7 @@ class QnAKendraConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QnAKendraConfiguration) -> dict:
+def _serialize_json(value: QnAKendraConfiguration) -> dict:
     out: dict = {}
     out["kendraIndex"] = value["kendra_index"]
     out["queryFilterStringEnabled"] = value.get("query_filter_string_enabled", False)
@@ -34,7 +34,7 @@ def serialize_json(value: QnAKendraConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QnAKendraConfiguration:
+def _deserialize_json(data: dict) -> QnAKendraConfiguration:
     out: QnAKendraConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kendraIndex") is not None:
         out["kendra_index"] = data["kendraIndex"]

@@ -18,6 +18,6 @@ class GetOutpostBillingInformationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutpostBillingInformationInput) -> dict:
+def _serialize_json(value: GetOutpostBillingInformationInput) -> dict:
     out: dict = {}
     return out

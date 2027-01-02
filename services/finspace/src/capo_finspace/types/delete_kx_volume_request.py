@@ -22,6 +22,6 @@ class DeleteKxVolumeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKxVolumeRequest) -> dict:
+def _serialize_json(value: DeleteKxVolumeRequest) -> dict:
     out: dict = {}
     return out

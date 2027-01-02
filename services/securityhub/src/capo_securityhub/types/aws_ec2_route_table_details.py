@@ -33,13 +33,13 @@ class AwsEc2RouteTableDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2RouteTableDetails) -> dict:
+def _serialize_json(value: AwsEc2RouteTableDetails) -> dict:
     out: dict = {}
     if "association_set" in value:
         import capo_securityhub.types.association_set_list
 
         out["AssociationSet"] = (
-            capo_securityhub.types.association_set_list.serialize_json(
+            capo_securityhub.types.association_set_list._serialize_json(
                 value["association_set"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: AwsEc2RouteTableDetails) -> dict:
         import capo_securityhub.types.propagating_vgw_set_list
 
         out["PropagatingVgwSet"] = (
-            capo_securityhub.types.propagating_vgw_set_list.serialize_json(
+            capo_securityhub.types.propagating_vgw_set_list._serialize_json(
                 value["propagating_vgw_set"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: AwsEc2RouteTableDetails) -> dict:
     if "route_set" in value:
         import capo_securityhub.types.route_set_list
 
-        out["RouteSet"] = capo_securityhub.types.route_set_list.serialize_json(
+        out["RouteSet"] = capo_securityhub.types.route_set_list._serialize_json(
             value["route_set"]
         )
     if "vpc_id" in value:
@@ -66,13 +66,13 @@ def serialize_json(value: AwsEc2RouteTableDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2RouteTableDetails:
+def _deserialize_json(data: dict) -> AwsEc2RouteTableDetails:
     out: AwsEc2RouteTableDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssociationSet") is not None:
         import capo_securityhub.types.association_set_list
 
         out["association_set"] = (
-            capo_securityhub.types.association_set_list.deserialize_json(
+            capo_securityhub.types.association_set_list._deserialize_json(
                 data["AssociationSet"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AwsEc2RouteTableDetails:
         import capo_securityhub.types.propagating_vgw_set_list
 
         out["propagating_vgw_set"] = (
-            capo_securityhub.types.propagating_vgw_set_list.deserialize_json(
+            capo_securityhub.types.propagating_vgw_set_list._deserialize_json(
                 data["PropagatingVgwSet"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AwsEc2RouteTableDetails:
     if data.get("RouteSet") is not None:
         import capo_securityhub.types.route_set_list
 
-        out["route_set"] = capo_securityhub.types.route_set_list.deserialize_json(
+        out["route_set"] = capo_securityhub.types.route_set_list._deserialize_json(
             data["RouteSet"]
         )
     if data.get("VpcId") is not None:

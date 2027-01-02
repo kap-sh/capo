@@ -93,7 +93,7 @@ class RelationalDatabase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
+def _deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
     out: RelationalDatabase = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -104,14 +104,14 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -119,14 +119,14 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("relationalDatabaseBlueprintId") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
         import capo_lightsail.types.relational_database_hardware
 
         out["hardware"] = (
-            capo_lightsail.types.relational_database_hardware.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_hardware._deserialize_aws_json_1_1(
                 data["hardware"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
         import capo_lightsail.types.pending_modified_relational_database_values
 
         out["pending_modified_values"] = (
-            capo_lightsail.types.pending_modified_relational_database_values.deserialize_aws_json_1_1(
+            capo_lightsail.types.pending_modified_relational_database_values._deserialize_aws_json_1_1(
                 data["pendingModifiedValues"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
         import capo_lightsail.types.iso_date
 
         out["latest_restorable_time"] = (
-            capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+            capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
                 data["latestRestorableTime"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
         import capo_lightsail.types.relational_database_endpoint
 
         out["master_endpoint"] = (
-            capo_lightsail.types.relational_database_endpoint.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_endpoint._deserialize_aws_json_1_1(
                 data["masterEndpoint"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
         import capo_lightsail.types.pending_maintenance_action_list
 
         out["pending_maintenance_actions"] = (
-            capo_lightsail.types.pending_maintenance_action_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.pending_maintenance_action_list._deserialize_aws_json_1_1(
                 data["pendingMaintenanceActions"]
             )
         )
@@ -200,13 +200,13 @@ def deserialize_aws_json_1_1(data: dict) -> RelationalDatabase:
     return out
 
 
-def redact_sensitive(value: RelationalDatabase) -> dict[str, Any]:
+def _redact_sensitive(value: RelationalDatabase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pending_modified_values" in value:
         import capo_lightsail.types.pending_modified_relational_database_values
 
         out["pending_modified_values"] = (
-            capo_lightsail.types.pending_modified_relational_database_values.redact_sensitive(
+            capo_lightsail.types.pending_modified_relational_database_values._redact_sensitive(
                 value["pending_modified_values"]
             )
         )

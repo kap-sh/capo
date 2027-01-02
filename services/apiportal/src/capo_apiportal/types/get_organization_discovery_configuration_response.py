@@ -18,13 +18,13 @@ class GetOrganizationDiscoveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOrganizationDiscoveryConfigurationResponse:
+def _deserialize_json(data: dict) -> GetOrganizationDiscoveryConfigurationResponse:
     out: GetOrganizationDiscoveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("discoveryConfiguration") is not None:
         import capo_apiportal.types.organization_discovery_configuration_data
 
         out["discovery_configuration"] = (
-            capo_apiportal.types.organization_discovery_configuration_data.deserialize_json(
+            capo_apiportal.types.organization_discovery_configuration_data._deserialize_json(
                 data["discoveryConfiguration"]
             )
         )
@@ -35,5 +35,5 @@ def deserialize_json(data: dict) -> GetOrganizationDiscoveryConfigurationRespons
     if data.get("tags") is not None:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apiportal.types.tags._deserialize_json(data["tags"])
     return out

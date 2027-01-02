@@ -9,18 +9,18 @@ PathEdgesList: TypeAlias = list["capo_context.types.path_edge.PathEdge"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PathEdgesList:
+def _deserialize_cbor(data: list) -> PathEdgesList:
     import capo_context.types.path_edge
 
     out: PathEdgesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.path_edge.deserialize_cbor(item))
+        out.append(capo_context.types.path_edge._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: PathEdgesList) -> list[Any]:
+def _redact_sensitive(value: PathEdgesList) -> list[Any]:
     import capo_context.types.path_edge
 
-    return [capo_context.types.path_edge.redact_sensitive(item) for item in value]
+    return [capo_context.types.path_edge._redact_sensitive(item) for item in value]

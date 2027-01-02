@@ -21,13 +21,13 @@ class AttributeSuggestionsUpdateConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeSuggestionsUpdateConfig) -> dict:
+def _serialize_aws_json_1_1(value: AttributeSuggestionsUpdateConfig) -> dict:
     out: dict = {}
     if "suggestable_config_list" in value:
         import capo_kendra.types.suggestable_config_list
 
         out["SuggestableConfigList"] = (
-            capo_kendra.types.suggestable_config_list.serialize_aws_json_1_1(
+            capo_kendra.types.suggestable_config_list._serialize_aws_json_1_1(
                 value["suggestable_config_list"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: AttributeSuggestionsUpdateConfig) -> dict:
         import capo_kendra.types.attribute_suggestions_mode
 
         out["AttributeSuggestionsMode"] = (
-            capo_kendra.types.attribute_suggestions_mode.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_suggestions_mode._serialize_aws_json_1_1(
                 value["attribute_suggestions_mode"]
             )
         )

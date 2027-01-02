@@ -19,6 +19,6 @@ class DeleteContactFlowModuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteContactFlowModuleRequest) -> dict:
+def _serialize_json(value: DeleteContactFlowModuleRequest) -> dict:
     out: dict = {}
     return out

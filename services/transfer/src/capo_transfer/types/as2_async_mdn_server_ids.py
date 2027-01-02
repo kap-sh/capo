@@ -9,9 +9,9 @@ As2AsyncMdnServerIds: TypeAlias = list["capo_transfer.types.server_id.ServerId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: As2AsyncMdnServerIds) -> list:
+def _serialize_aws_json_1_1(value: As2AsyncMdnServerIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> As2AsyncMdnServerIds:
+def _deserialize_aws_json_1_1(data: list) -> As2AsyncMdnServerIds:
     return [item for item in data if item is not None]

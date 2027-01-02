@@ -21,7 +21,7 @@ class AdsPersonalizationConcurrency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdsPersonalizationConcurrency) -> dict:
+def _serialize_json(value: AdsPersonalizationConcurrency) -> dict:
     out: dict = {}
     if "max_concurrent_ads_requests" in value:
         out["MaxConcurrentAdsRequests"] = value["max_concurrent_ads_requests"]
@@ -30,7 +30,7 @@ def serialize_json(value: AdsPersonalizationConcurrency) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AdsPersonalizationConcurrency:
+def _deserialize_json(data: dict) -> AdsPersonalizationConcurrency:
     out: AdsPersonalizationConcurrency = {}  # type: ignore[typeddict-item]
     if data.get("MaxConcurrentAdsRequests") is not None:
         out["max_concurrent_ads_requests"] = data["MaxConcurrentAdsRequests"]

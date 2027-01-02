@@ -9,12 +9,12 @@ Resolvers: TypeAlias = list["capo_appsync.types.resolver.Resolver"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Resolvers:
+def _deserialize_json(data: list) -> Resolvers:
     import capo_appsync.types.resolver
 
     out: Resolvers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appsync.types.resolver.deserialize_json(item))
+        out.append(capo_appsync.types.resolver._deserialize_json(item))
     return out

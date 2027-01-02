@@ -11,20 +11,20 @@ AzureEventHubConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureEventHubConfigurationList) -> list:
+def _serialize_json(value: AzureEventHubConfigurationList) -> list:
     import capo_observabilityadmin.types.azure_event_hub_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.azure_event_hub_configuration.serialize_json(
+            capo_observabilityadmin.types.azure_event_hub_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AzureEventHubConfigurationList:
+def _deserialize_json(data: list) -> AzureEventHubConfigurationList:
     import capo_observabilityadmin.types.azure_event_hub_configuration
 
     out: AzureEventHubConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AzureEventHubConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_event_hub_configuration.deserialize_json(
+            capo_observabilityadmin.types.azure_event_hub_configuration._deserialize_json(
                 item
             )
         )

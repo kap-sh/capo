@@ -16,7 +16,7 @@ class SpendSummaryForecastResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpendSummaryForecastResult:
+def _deserialize_cbor(data: dict) -> SpendSummaryForecastResult:
     out: SpendSummaryForecastResult = {}  # type: ignore[typeddict-item]
     if data.get("currentMonth") is not None:
         out["current_month"] = data["currentMonth"]

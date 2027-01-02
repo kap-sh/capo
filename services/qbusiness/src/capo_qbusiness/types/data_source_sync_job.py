@@ -35,41 +35,43 @@ class DataSourceSyncJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceSyncJob:
+def _deserialize_json(data: dict) -> DataSourceSyncJob:
     out: DataSourceSyncJob = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
     if data.get("startTime") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["start_time"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["start_time"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["end_time"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["end_time"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("status") is not None:
         import capo_qbusiness.types.data_source_sync_job_status
 
         out["status"] = (
-            capo_qbusiness.types.data_source_sync_job_status.deserialize_json(
+            capo_qbusiness.types.data_source_sync_job_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     if data.get("dataSourceErrorCode") is not None:
         out["data_source_error_code"] = data["dataSourceErrorCode"]
     if data.get("metrics") is not None:
         import capo_qbusiness.types.data_source_sync_job_metrics
 
         out["metrics"] = (
-            capo_qbusiness.types.data_source_sync_job_metrics.deserialize_json(
+            capo_qbusiness.types.data_source_sync_job_metrics._deserialize_json(
                 data["metrics"]
             )
         )

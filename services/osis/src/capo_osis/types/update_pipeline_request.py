@@ -40,7 +40,7 @@ class UpdatePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipelineRequest) -> dict:
+def _serialize_json(value: UpdatePipelineRequest) -> dict:
     out: dict = {}
     if "min_units" in value:
         out["MinUnits"] = value["min_units"]
@@ -52,21 +52,21 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         import capo_osis.types.log_publishing_options
 
         out["LogPublishingOptions"] = (
-            capo_osis.types.log_publishing_options.serialize_json(
+            capo_osis.types.log_publishing_options._serialize_json(
                 value["log_publishing_options"]
             )
         )
     if "buffer_options" in value:
         import capo_osis.types.buffer_options
 
-        out["BufferOptions"] = capo_osis.types.buffer_options.serialize_json(
+        out["BufferOptions"] = capo_osis.types.buffer_options._serialize_json(
             value["buffer_options"]
         )
     if "encryption_at_rest_options" in value:
         import capo_osis.types.encryption_at_rest_options
 
         out["EncryptionAtRestOptions"] = (
-            capo_osis.types.encryption_at_rest_options.serialize_json(
+            capo_osis.types.encryption_at_rest_options._serialize_json(
                 value["encryption_at_rest_options"]
             )
         )

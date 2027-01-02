@@ -14,12 +14,12 @@ class PutFunctionScalingConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutFunctionScalingConfigResponse:
+def _deserialize_json(data: dict) -> PutFunctionScalingConfigResponse:
     out: PutFunctionScalingConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionState") is not None:
         import capo_lambda.types.state
 
-        out["function_state"] = capo_lambda.types.state.deserialize_json(
+        out["function_state"] = capo_lambda.types.state._deserialize_json(
             data["FunctionState"]
         )
     return out

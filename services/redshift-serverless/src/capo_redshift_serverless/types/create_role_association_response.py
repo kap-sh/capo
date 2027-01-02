@@ -24,7 +24,7 @@ class CreateRoleAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateRoleAssociationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateRoleAssociationResponse:
     out: CreateRoleAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateRoleAssociationResponse:
         import capo_redshift_serverless.types.principal_output
 
         out["principal"] = (
-            capo_redshift_serverless.types.principal_output.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.principal_output._deserialize_aws_json_1_1(
                 data["principal"]
             )
         )

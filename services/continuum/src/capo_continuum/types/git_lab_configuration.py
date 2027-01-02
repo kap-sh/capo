@@ -23,12 +23,12 @@ class GitLabConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabConfiguration) -> dict:
+def _serialize_json(value: GitLabConfiguration) -> dict:
     out: dict = {}
     out["instanceUrl"] = value["instance_url"]
     import capo_continuum.types.git_lab_target_type
 
-    out["targetType"] = capo_continuum.types.git_lab_target_type.serialize_json(
+    out["targetType"] = capo_continuum.types.git_lab_target_type._serialize_json(
         value["target_type"]
     )
     out["targetPath"] = value["target_path"]
@@ -36,7 +36,7 @@ def serialize_json(value: GitLabConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: GitLabConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GitLabConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

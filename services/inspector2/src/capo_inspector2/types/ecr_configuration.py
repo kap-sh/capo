@@ -24,7 +24,7 @@ class EcrConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcrConfiguration) -> dict:
+def _serialize_json(value: EcrConfiguration) -> dict:
     out: dict = {}
     out["rescanDuration"] = value["rescan_duration"]
     if "pull_date_rescan_duration" in value:

@@ -14,7 +14,7 @@ class DeleteRLSPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRLSPolicyRequest) -> dict:
+def _serialize_json(value: DeleteRLSPolicyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

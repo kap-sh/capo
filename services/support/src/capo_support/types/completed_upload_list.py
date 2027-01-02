@@ -11,10 +11,10 @@ CompletedUploadList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompletedUploadList) -> list:
+def _serialize_aws_json_1_1(value: CompletedUploadList) -> list:
     import capo_support.types.completed_upload
 
     out: list = []
     for item in value:
-        out.append(capo_support.types.completed_upload.serialize_aws_json_1_1(item))
+        out.append(capo_support.types.completed_upload._serialize_aws_json_1_1(item))
     return out

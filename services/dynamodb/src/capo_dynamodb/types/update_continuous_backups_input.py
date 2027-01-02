@@ -17,13 +17,13 @@ class UpdateContinuousBackupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateContinuousBackupsInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateContinuousBackupsInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     import capo_dynamodb.types.point_in_time_recovery_specification
 
     out["PointInTimeRecoverySpecification"] = (
-        capo_dynamodb.types.point_in_time_recovery_specification.serialize_aws_json_1_0(
+        capo_dynamodb.types.point_in_time_recovery_specification._serialize_aws_json_1_0(
             value["point_in_time_recovery_specification"]
         )
     )

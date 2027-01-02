@@ -11,13 +11,13 @@ __listOf__stringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: __listOf__stringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12,
 ) -> list:
     return list(value)
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> __listOf__stringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12:
     return [item for item in data if item is not None]

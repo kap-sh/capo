@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidDBClusterStateFault":
-            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_docdb.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFoundFault":
-            raise capo_docdb.errors.resource_not_found_fault.ResourceNotFoundFault.from_query(
+            raise capo_docdb.errors.resource_not_found_fault.ResourceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_docdb.types.apply_pending_maintenance_action_result.ApplyPendingMaintenanceActionResult:
     root = fromstring(response.read())
     result = root.find("ApplyPendingMaintenanceActionResult")
-    out: capo_docdb.types.apply_pending_maintenance_action_result.ApplyPendingMaintenanceActionResult = capo_docdb.types.apply_pending_maintenance_action_result.deserialize_query(
+    out: capo_docdb.types.apply_pending_maintenance_action_result.ApplyPendingMaintenanceActionResult = capo_docdb.types.apply_pending_maintenance_action_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_docdb.types.apply_pending_maintenance_action_result.ApplyPendingMaintenanceActionResult:
     root = fromstring(await response.aread())
     result = root.find("ApplyPendingMaintenanceActionResult")
-    out: capo_docdb.types.apply_pending_maintenance_action_result.ApplyPendingMaintenanceActionResult = capo_docdb.types.apply_pending_maintenance_action_result.deserialize_query(
+    out: capo_docdb.types.apply_pending_maintenance_action_result.ApplyPendingMaintenanceActionResult = capo_docdb.types.apply_pending_maintenance_action_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ApplyPendingMaintenanceAction"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.apply_pending_maintenance_action_message.serialize_query(
+    capo_docdb.types.apply_pending_maintenance_action_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -19,7 +19,7 @@ class WebhookStaticTokenAuthConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookStaticTokenAuthConfiguration) -> dict:
+def _serialize_cbor(value: WebhookStaticTokenAuthConfiguration) -> dict:
     out: dict = {}
     out["TokenHttpHeader"] = value["token_http_header"]
     if "secret_value" in value:
@@ -27,7 +27,7 @@ def serialize_cbor(value: WebhookStaticTokenAuthConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookStaticTokenAuthConfiguration:
+def _deserialize_cbor(data: dict) -> WebhookStaticTokenAuthConfiguration:
     out: WebhookStaticTokenAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TokenHttpHeader") is not None:
         out["token_http_header"] = data["TokenHttpHeader"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> WebhookStaticTokenAuthConfiguration:
     return out
 
 
-def redact_sensitive(value: WebhookStaticTokenAuthConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookStaticTokenAuthConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_value" in value:
         out["secret_value"] = "*** Sensitive Data Redacted ***"

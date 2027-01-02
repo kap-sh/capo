@@ -19,13 +19,13 @@ class ListApplicationAssignmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationAssignmentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListApplicationAssignmentsResponse:
     out: ListApplicationAssignmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationAssignments") is not None:
         import capo_sso_admin.types.application_assignments_list
 
         out["application_assignments"] = (
-            capo_sso_admin.types.application_assignments_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.application_assignments_list._deserialize_aws_json_1_1(
                 data["ApplicationAssignments"]
             )
         )

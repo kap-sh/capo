@@ -24,7 +24,7 @@ class DnsRuleGroupLimitExceededViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupLimitExceededViolation:
+def _deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupLimitExceededViolation:
     out: DnsRuleGroupLimitExceededViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupLimitExceededViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DnsRuleGroupLimitExceededViolation:
+def _deserialize_cbor(data: dict) -> DnsRuleGroupLimitExceededViolation:
     out: DnsRuleGroupLimitExceededViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]

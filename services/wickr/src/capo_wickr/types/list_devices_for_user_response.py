@@ -17,14 +17,14 @@ class ListDevicesForUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevicesForUserResponse:
+def _deserialize_json(data: dict) -> ListDevicesForUserResponse:
     out: ListDevicesForUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("devices") is not None:
         import capo_wickr.types.devices
 
-        out["devices"] = capo_wickr.types.devices.deserialize_json(data["devices"])
+        out["devices"] = capo_wickr.types.devices._deserialize_json(data["devices"])
     else:
         out["devices"] = []
     return out

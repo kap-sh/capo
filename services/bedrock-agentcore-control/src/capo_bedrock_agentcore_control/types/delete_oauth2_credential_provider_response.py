@@ -8,6 +8,6 @@ class DeleteOauth2CredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOauth2CredentialProviderResponse:
+def _deserialize_json(data: dict) -> DeleteOauth2CredentialProviderResponse:
     out: DeleteOauth2CredentialProviderResponse = {}  # type: ignore[typeddict-item]
     return out

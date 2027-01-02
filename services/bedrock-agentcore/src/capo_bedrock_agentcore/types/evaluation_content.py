@@ -16,7 +16,7 @@ EvaluationContent: TypeAlias = EvaluationContentTextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationContent) -> dict:
+def _serialize_json(value: EvaluationContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationContent: cannot serialize unknown variant {value['$unknown']['name']!r}"

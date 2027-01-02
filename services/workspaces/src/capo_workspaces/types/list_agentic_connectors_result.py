@@ -17,13 +17,13 @@ class ListAgenticConnectorsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAgenticConnectorsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAgenticConnectorsResult:
     out: ListAgenticConnectorsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticConnectorSummaries") is not None:
         import capo_workspaces.types.agentic_connector_summary_page
 
         out["agentic_connector_summaries"] = (
-            capo_workspaces.types.agentic_connector_summary_page.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_summary_page._deserialize_aws_json_1_1(
                 data["AgenticConnectorSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAgenticConnectorsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAgenticConnectorsResult:
+def _deserialize_cbor(data: dict) -> ListAgenticConnectorsResult:
     out: ListAgenticConnectorsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticConnectorSummaries") is not None:
         import capo_workspaces.types.agentic_connector_summary_page
 
         out["agentic_connector_summaries"] = (
-            capo_workspaces.types.agentic_connector_summary_page.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_summary_page._deserialize_cbor(
                 data["AgenticConnectorSummaries"]
             )
         )

@@ -85,7 +85,7 @@ class ExportDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ExportDescription:
     out: ExportDescription = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:
         out["export_arn"] = data["ExportArn"]
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
         import capo_dynamodb.types.export_status
 
         out["export_status"] = (
-            capo_dynamodb.types.export_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_status._deserialize_aws_json_1_0(
                 data["ExportStatus"]
             )
         )
@@ -101,14 +101,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
         import capo_dynamodb.types.export_start_time
 
         out["start_time"] = (
-            capo_dynamodb.types.export_start_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_start_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_dynamodb.types.export_end_time
 
-        out["end_time"] = capo_dynamodb.types.export_end_time.deserialize_aws_json_1_0(
+        out["end_time"] = capo_dynamodb.types.export_end_time._deserialize_aws_json_1_0(
             data["EndTime"]
         )
     if data.get("ExportManifest") is not None:
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
     if data.get("ExportTime") is not None:
         import capo_dynamodb.types.export_time
 
-        out["export_time"] = capo_dynamodb.types.export_time.deserialize_aws_json_1_0(
+        out["export_time"] = capo_dynamodb.types.export_time._deserialize_aws_json_1_0(
             data["ExportTime"]
         )
     if data.get("ClientToken") is not None:
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
         import capo_dynamodb.types.s3_sse_algorithm
 
         out["s3_sse_algorithm"] = (
-            capo_dynamodb.types.s3_sse_algorithm.deserialize_aws_json_1_0(
+            capo_dynamodb.types.s3_sse_algorithm._deserialize_aws_json_1_0(
                 data["S3SseAlgorithm"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
         import capo_dynamodb.types.export_format
 
         out["export_format"] = (
-            capo_dynamodb.types.export_format.deserialize_aws_json_1_0(
+            capo_dynamodb.types.export_format._deserialize_aws_json_1_0(
                 data["ExportFormat"]
             )
         )
@@ -160,14 +160,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
     if data.get("ExportType") is not None:
         import capo_dynamodb.types.export_type
 
-        out["export_type"] = capo_dynamodb.types.export_type.deserialize_aws_json_1_0(
+        out["export_type"] = capo_dynamodb.types.export_type._deserialize_aws_json_1_0(
             data["ExportType"]
         )
     if data.get("IncrementalExportSpecification") is not None:
         import capo_dynamodb.types.incremental_export_specification
 
         out["incremental_export_specification"] = (
-            capo_dynamodb.types.incremental_export_specification.deserialize_aws_json_1_0(
+            capo_dynamodb.types.incremental_export_specification._deserialize_aws_json_1_0(
                 data["IncrementalExportSpecification"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportDescription:
         import capo_dynamodb.types.filter_specification
 
         out["filter_specification"] = (
-            capo_dynamodb.types.filter_specification.deserialize_aws_json_1_0(
+            capo_dynamodb.types.filter_specification._deserialize_aws_json_1_0(
                 data["FilterSpecification"]
             )
         )

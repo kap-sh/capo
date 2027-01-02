@@ -9,5 +9,5 @@ LogsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LogsStatus:
+def _deserialize_json(data: str) -> LogsStatus:
     return cast(LogsStatus, data)

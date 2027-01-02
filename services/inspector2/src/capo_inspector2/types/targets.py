@@ -9,5 +9,5 @@ Targets: TypeAlias = list["capo_inspector2.types.target.Target"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Targets:
+def _deserialize_json(data: list) -> Targets:
     return [item for item in data if item is not None]

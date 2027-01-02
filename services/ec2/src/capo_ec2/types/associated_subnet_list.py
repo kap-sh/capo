@@ -11,14 +11,14 @@ AssociatedSubnetList: TypeAlias = list["capo_ec2.types.subnet_id.SubnetId"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociatedSubnetList:
+def _deserialize_ec2_query(el: Element) -> AssociatedSubnetList:
     out: AssociatedSubnetList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AssociatedSubnetList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AssociatedSubnetList:
     out: AssociatedSubnetList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

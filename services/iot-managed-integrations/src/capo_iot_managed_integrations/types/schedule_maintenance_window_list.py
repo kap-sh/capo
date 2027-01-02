@@ -11,20 +11,20 @@ ScheduleMaintenanceWindowList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleMaintenanceWindowList) -> list:
+def _serialize_json(value: ScheduleMaintenanceWindowList) -> list:
     import capo_iot_managed_integrations.types.schedule_maintenance_window
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.schedule_maintenance_window.serialize_json(
+            capo_iot_managed_integrations.types.schedule_maintenance_window._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ScheduleMaintenanceWindowList:
+def _deserialize_json(data: list) -> ScheduleMaintenanceWindowList:
     import capo_iot_managed_integrations.types.schedule_maintenance_window
 
     out: ScheduleMaintenanceWindowList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ScheduleMaintenanceWindowList:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.schedule_maintenance_window.deserialize_json(
+            capo_iot_managed_integrations.types.schedule_maintenance_window._deserialize_json(
                 item
             )
         )

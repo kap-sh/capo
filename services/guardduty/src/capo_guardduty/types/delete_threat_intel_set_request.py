@@ -17,6 +17,6 @@ class DeleteThreatIntelSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThreatIntelSetRequest) -> dict:
+def _serialize_json(value: DeleteThreatIntelSetRequest) -> dict:
     out: dict = {}
     return out

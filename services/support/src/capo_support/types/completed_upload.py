@@ -17,7 +17,7 @@ class CompletedUpload(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompletedUpload) -> dict:
+def _serialize_aws_json_1_1(value: CompletedUpload) -> dict:
     out: dict = {}
     out["partIndex"] = value["part_index"]
     out["eTag"] = value["e_tag"]

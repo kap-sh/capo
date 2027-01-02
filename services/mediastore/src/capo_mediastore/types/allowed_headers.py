@@ -9,9 +9,9 @@ AllowedHeaders: TypeAlias = list["capo_mediastore.types.header.Header"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowedHeaders) -> list:
+def _serialize_aws_json_1_1(value: AllowedHeaders) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AllowedHeaders:
+def _deserialize_aws_json_1_1(data: list) -> AllowedHeaders:
     return [item for item in data if item is not None]

@@ -14,14 +14,14 @@ class OnFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnFailure) -> dict:
+def _serialize_json(value: OnFailure) -> dict:
     out: dict = {}
     if "destination" in value:
         out["Destination"] = value["destination"]
     return out
 
 
-def deserialize_json(data: dict) -> OnFailure:
+def _deserialize_json(data: dict) -> OnFailure:
     out: OnFailure = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]

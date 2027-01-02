@@ -35,14 +35,14 @@ class SendMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageRequest) -> dict:
+def _serialize_json(value: SendMessageRequest) -> dict:
     out: dict = {}
     out["executionId"] = value["execution_id"]
     out["content"] = value["content"]
     if "context" in value:
         import capo_devops_agent.types.send_message_context
 
-        out["context"] = capo_devops_agent.types.send_message_context.serialize_json(
+        out["context"] = capo_devops_agent.types.send_message_context._serialize_json(
             value["context"]
         )
     if "user_id" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: SendMessageRequest) -> dict:
     if "asset_ids" in value:
         import capo_devops_agent.types.asset_id_list
 
-        out["assetIds"] = capo_devops_agent.types.asset_id_list.serialize_json(
+        out["assetIds"] = capo_devops_agent.types.asset_id_list._serialize_json(
             value["asset_ids"]
         )
     if "model_tier" in value:

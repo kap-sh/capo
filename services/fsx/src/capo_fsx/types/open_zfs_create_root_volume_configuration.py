@@ -35,7 +35,7 @@ class OpenZFSCreateRootVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSCreateRootVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OpenZFSCreateRootVolumeConfiguration) -> dict:
     out: dict = {}
     if "record_size_ki_b" in value:
         out["RecordSizeKiB"] = value["record_size_ki_b"]
@@ -43,21 +43,21 @@ def serialize_aws_json_1_1(value: OpenZFSCreateRootVolumeConfiguration) -> dict:
         import capo_fsx.types.open_zfs_data_compression_type
 
         out["DataCompressionType"] = (
-            capo_fsx.types.open_zfs_data_compression_type.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_data_compression_type._serialize_aws_json_1_1(
                 value["data_compression_type"]
             )
         )
     if "nfs_exports" in value:
         import capo_fsx.types.open_zfs_nfs_exports
 
-        out["NfsExports"] = capo_fsx.types.open_zfs_nfs_exports.serialize_aws_json_1_1(
+        out["NfsExports"] = capo_fsx.types.open_zfs_nfs_exports._serialize_aws_json_1_1(
             value["nfs_exports"]
         )
     if "user_and_group_quotas" in value:
         import capo_fsx.types.open_zfs_user_and_group_quotas
 
         out["UserAndGroupQuotas"] = (
-            capo_fsx.types.open_zfs_user_and_group_quotas.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_user_and_group_quotas._serialize_aws_json_1_1(
                 value["user_and_group_quotas"]
             )
         )

@@ -29,7 +29,7 @@ class CreateMonitorProbeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMonitorProbeInput) -> dict:
+def _serialize_json(value: CreateMonitorProbeInput) -> dict:
     out: dict = {}
     out["sourceArn"] = value["source_arn"]
     out["destination"] = value["destination"]
@@ -37,7 +37,7 @@ def serialize_json(value: CreateMonitorProbeInput) -> dict:
         out["destinationPort"] = value["destination_port"]
     import capo_networkmonitor.types.protocol
 
-    out["protocol"] = capo_networkmonitor.types.protocol.serialize_json(
+    out["protocol"] = capo_networkmonitor.types.protocol._serialize_json(
         value["protocol"]
     )
     if "packet_size" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateMonitorProbeInput) -> dict:
     if "probe_tags" in value:
         import capo_networkmonitor.types.tag_map
 
-        out["probeTags"] = capo_networkmonitor.types.tag_map.serialize_json(
+        out["probeTags"] = capo_networkmonitor.types.tag_map._serialize_json(
             value["probe_tags"]
         )
     return out

@@ -55,13 +55,13 @@ class OutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputSettings) -> dict:
+def _serialize_json(value: OutputSettings) -> dict:
     out: dict = {}
     if "archive_output_settings" in value:
         import capo_medialive.types.archive_output_settings
 
         out["archiveOutputSettings"] = (
-            capo_medialive.types.archive_output_settings.serialize_json(
+            capo_medialive.types.archive_output_settings._serialize_json(
                 value["archive_output_settings"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.frame_capture_output_settings
 
         out["frameCaptureOutputSettings"] = (
-            capo_medialive.types.frame_capture_output_settings.serialize_json(
+            capo_medialive.types.frame_capture_output_settings._serialize_json(
                 value["frame_capture_output_settings"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.hls_output_settings
 
         out["hlsOutputSettings"] = (
-            capo_medialive.types.hls_output_settings.serialize_json(
+            capo_medialive.types.hls_output_settings._serialize_json(
                 value["hls_output_settings"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.media_package_output_settings
 
         out["mediaPackageOutputSettings"] = (
-            capo_medialive.types.media_package_output_settings.serialize_json(
+            capo_medialive.types.media_package_output_settings._serialize_json(
                 value["media_package_output_settings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.ms_smooth_output_settings
 
         out["msSmoothOutputSettings"] = (
-            capo_medialive.types.ms_smooth_output_settings.serialize_json(
+            capo_medialive.types.ms_smooth_output_settings._serialize_json(
                 value["ms_smooth_output_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.multiplex_output_settings
 
         out["multiplexOutputSettings"] = (
-            capo_medialive.types.multiplex_output_settings.serialize_json(
+            capo_medialive.types.multiplex_output_settings._serialize_json(
                 value["multiplex_output_settings"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.rtmp_output_settings
 
         out["rtmpOutputSettings"] = (
-            capo_medialive.types.rtmp_output_settings.serialize_json(
+            capo_medialive.types.rtmp_output_settings._serialize_json(
                 value["rtmp_output_settings"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.udp_output_settings
 
         out["udpOutputSettings"] = (
-            capo_medialive.types.udp_output_settings.serialize_json(
+            capo_medialive.types.udp_output_settings._serialize_json(
                 value["udp_output_settings"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.cmaf_ingest_output_settings
 
         out["cmafIngestOutputSettings"] = (
-            capo_medialive.types.cmaf_ingest_output_settings.serialize_json(
+            capo_medialive.types.cmaf_ingest_output_settings._serialize_json(
                 value["cmaf_ingest_output_settings"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.srt_output_settings
 
         out["srtOutputSettings"] = (
-            capo_medialive.types.srt_output_settings.serialize_json(
+            capo_medialive.types.srt_output_settings._serialize_json(
                 value["srt_output_settings"]
             )
         )
@@ -141,20 +141,20 @@ def serialize_json(value: OutputSettings) -> dict:
         import capo_medialive.types.media_connect_router_output_settings
 
         out["mediaConnectRouterOutputSettings"] = (
-            capo_medialive.types.media_connect_router_output_settings.serialize_json(
+            capo_medialive.types.media_connect_router_output_settings._serialize_json(
                 value["media_connect_router_output_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputSettings:
+def _deserialize_json(data: dict) -> OutputSettings:
     out: OutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("archiveOutputSettings") is not None:
         import capo_medialive.types.archive_output_settings
 
         out["archive_output_settings"] = (
-            capo_medialive.types.archive_output_settings.deserialize_json(
+            capo_medialive.types.archive_output_settings._deserialize_json(
                 data["archiveOutputSettings"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.frame_capture_output_settings
 
         out["frame_capture_output_settings"] = (
-            capo_medialive.types.frame_capture_output_settings.deserialize_json(
+            capo_medialive.types.frame_capture_output_settings._deserialize_json(
                 data["frameCaptureOutputSettings"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.hls_output_settings
 
         out["hls_output_settings"] = (
-            capo_medialive.types.hls_output_settings.deserialize_json(
+            capo_medialive.types.hls_output_settings._deserialize_json(
                 data["hlsOutputSettings"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.media_package_output_settings
 
         out["media_package_output_settings"] = (
-            capo_medialive.types.media_package_output_settings.deserialize_json(
+            capo_medialive.types.media_package_output_settings._deserialize_json(
                 data["mediaPackageOutputSettings"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.ms_smooth_output_settings
 
         out["ms_smooth_output_settings"] = (
-            capo_medialive.types.ms_smooth_output_settings.deserialize_json(
+            capo_medialive.types.ms_smooth_output_settings._deserialize_json(
                 data["msSmoothOutputSettings"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.multiplex_output_settings
 
         out["multiplex_output_settings"] = (
-            capo_medialive.types.multiplex_output_settings.deserialize_json(
+            capo_medialive.types.multiplex_output_settings._deserialize_json(
                 data["multiplexOutputSettings"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.rtmp_output_settings
 
         out["rtmp_output_settings"] = (
-            capo_medialive.types.rtmp_output_settings.deserialize_json(
+            capo_medialive.types.rtmp_output_settings._deserialize_json(
                 data["rtmpOutputSettings"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.udp_output_settings
 
         out["udp_output_settings"] = (
-            capo_medialive.types.udp_output_settings.deserialize_json(
+            capo_medialive.types.udp_output_settings._deserialize_json(
                 data["udpOutputSettings"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.cmaf_ingest_output_settings
 
         out["cmaf_ingest_output_settings"] = (
-            capo_medialive.types.cmaf_ingest_output_settings.deserialize_json(
+            capo_medialive.types.cmaf_ingest_output_settings._deserialize_json(
                 data["cmafIngestOutputSettings"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.srt_output_settings
 
         out["srt_output_settings"] = (
-            capo_medialive.types.srt_output_settings.deserialize_json(
+            capo_medialive.types.srt_output_settings._deserialize_json(
                 data["srtOutputSettings"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_json(data: dict) -> OutputSettings:
         import capo_medialive.types.media_connect_router_output_settings
 
         out["media_connect_router_output_settings"] = (
-            capo_medialive.types.media_connect_router_output_settings.deserialize_json(
+            capo_medialive.types.media_connect_router_output_settings._deserialize_json(
                 data["mediaConnectRouterOutputSettings"]
             )
         )

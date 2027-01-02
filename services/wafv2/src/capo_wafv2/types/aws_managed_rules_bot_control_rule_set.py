@@ -19,24 +19,24 @@ class AWSManagedRulesBotControlRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AWSManagedRulesBotControlRuleSet) -> dict:
+def _serialize_aws_json_1_1(value: AWSManagedRulesBotControlRuleSet) -> dict:
     out: dict = {}
     import capo_wafv2.types.inspection_level
 
-    out["InspectionLevel"] = capo_wafv2.types.inspection_level.serialize_aws_json_1_1(
+    out["InspectionLevel"] = capo_wafv2.types.inspection_level._serialize_aws_json_1_1(
         value["inspection_level"]
     )
     out["EnableMachineLearning"] = value.get("enable_machine_learning", True)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesBotControlRuleSet:
+def _deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesBotControlRuleSet:
     out: AWSManagedRulesBotControlRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("InspectionLevel") is not None:
         import capo_wafv2.types.inspection_level
 
         out["inspection_level"] = (
-            capo_wafv2.types.inspection_level.deserialize_aws_json_1_1(
+            capo_wafv2.types.inspection_level._deserialize_aws_json_1_1(
                 data["InspectionLevel"]
             )
         )

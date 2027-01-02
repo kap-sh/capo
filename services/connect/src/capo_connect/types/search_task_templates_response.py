@@ -22,13 +22,13 @@ class SearchTaskTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchTaskTemplatesResponse:
+def _deserialize_json(data: dict) -> SearchTaskTemplatesResponse:
     out: SearchTaskTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskTemplates") is not None:
         import capo_connect.types.task_template_search_summary_list
 
         out["task_templates"] = (
-            capo_connect.types.task_template_search_summary_list.deserialize_json(
+            capo_connect.types.task_template_search_summary_list._deserialize_json(
                 data["TaskTemplates"]
             )
         )

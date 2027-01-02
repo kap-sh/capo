@@ -16,13 +16,13 @@ class UpdateInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateInputResponse:
+def _deserialize_json(data: dict) -> UpdateInputResponse:
     out: UpdateInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputConfiguration") is not None:
         import capo_iot_events.types.input_configuration
 
         out["input_configuration"] = (
-            capo_iot_events.types.input_configuration.deserialize_json(
+            capo_iot_events.types.input_configuration._deserialize_json(
                 data["inputConfiguration"]
             )
         )

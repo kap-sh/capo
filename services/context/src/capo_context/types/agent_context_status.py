@@ -13,5 +13,5 @@ AgentContextStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AgentContextStatus:
+def _deserialize_cbor(data: str) -> AgentContextStatus:
     return cast(AgentContextStatus, data)

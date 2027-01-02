@@ -14,11 +14,11 @@ class BatchPutMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutMessageRequest) -> dict:
+def _serialize_json(value: BatchPutMessageRequest) -> dict:
     out: dict = {}
     import capo_iot_events_data.types.messages
 
-    out["messages"] = capo_iot_events_data.types.messages.serialize_json(
+    out["messages"] = capo_iot_events_data.types.messages._serialize_json(
         value["messages"]
     )
     return out

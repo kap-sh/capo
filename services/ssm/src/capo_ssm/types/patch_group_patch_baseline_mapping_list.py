@@ -11,7 +11,7 @@ PatchGroupPatchBaselineMappingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PatchGroupPatchBaselineMappingList:
+def _deserialize_aws_json_1_1(data: list) -> PatchGroupPatchBaselineMappingList:
     import capo_ssm.types.patch_group_patch_baseline_mapping
 
     out: PatchGroupPatchBaselineMappingList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PatchGroupPatchBaselineMappingList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.patch_group_patch_baseline_mapping.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_group_patch_baseline_mapping._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -52,7 +52,7 @@ class Campaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Campaign:
+def _deserialize_json(data: dict) -> Campaign:
     out: Campaign = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Campaign:
         import capo_connectcampaignsv2.types.channel_subtype_config
 
         out["channel_subtype_config"] = (
-            capo_connectcampaignsv2.types.channel_subtype_config.deserialize_json(
+            capo_connectcampaignsv2.types.channel_subtype_config._deserialize_json(
                 data["channelSubtypeConfig"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> Campaign:
     if data.get("source") is not None:
         import capo_connectcampaignsv2.types.source
 
-        out["source"] = capo_connectcampaignsv2.types.source.deserialize_json(
+        out["source"] = capo_connectcampaignsv2.types.source._deserialize_json(
             data["source"]
         )
     if data.get("connectCampaignFlowArn") is not None:
@@ -91,14 +91,14 @@ def deserialize_json(data: dict) -> Campaign:
     if data.get("schedule") is not None:
         import capo_connectcampaignsv2.types.schedule
 
-        out["schedule"] = capo_connectcampaignsv2.types.schedule.deserialize_json(
+        out["schedule"] = capo_connectcampaignsv2.types.schedule._deserialize_json(
             data["schedule"]
         )
     if data.get("entryLimitsConfig") is not None:
         import capo_connectcampaignsv2.types.entry_limits_config
 
         out["entry_limits_config"] = (
-            capo_connectcampaignsv2.types.entry_limits_config.deserialize_json(
+            capo_connectcampaignsv2.types.entry_limits_config._deserialize_json(
                 data["entryLimitsConfig"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> Campaign:
         import capo_connectcampaignsv2.types.communication_time_config
 
         out["communication_time_config"] = (
-            capo_connectcampaignsv2.types.communication_time_config.deserialize_json(
+            capo_connectcampaignsv2.types.communication_time_config._deserialize_json(
                 data["communicationTimeConfig"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> Campaign:
         import capo_connectcampaignsv2.types.communication_limits_config
 
         out["communication_limits_override"] = (
-            capo_connectcampaignsv2.types.communication_limits_config.deserialize_json(
+            capo_connectcampaignsv2.types.communication_limits_config._deserialize_json(
                 data["communicationLimitsOverride"]
             )
         )
@@ -122,26 +122,26 @@ def deserialize_json(data: dict) -> Campaign:
         import capo_connectcampaignsv2.types.time_stamp
 
         out["last_modified_time"] = (
-            capo_connectcampaignsv2.types.time_stamp.deserialize_json(
+            capo_connectcampaignsv2.types.time_stamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     if data.get("tags") is not None:
         import capo_connectcampaignsv2.types.tag_map
 
-        out["tags"] = capo_connectcampaignsv2.types.tag_map.deserialize_json(
+        out["tags"] = capo_connectcampaignsv2.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: Campaign) -> dict[str, Any]:
+def _redact_sensitive(value: Campaign) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_subtype_config" in value:
         import capo_connectcampaignsv2.types.channel_subtype_config
 
         out["channel_subtype_config"] = (
-            capo_connectcampaignsv2.types.channel_subtype_config.redact_sensitive(
+            capo_connectcampaignsv2.types.channel_subtype_config._redact_sensitive(
                 value["channel_subtype_config"]
             )
         )

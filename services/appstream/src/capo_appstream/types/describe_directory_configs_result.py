@@ -19,13 +19,13 @@ class DescribeDirectoryConfigsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryConfigsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryConfigsResult:
     out: DescribeDirectoryConfigsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfigs") is not None:
         import capo_appstream.types.directory_config_list
 
         out["directory_configs"] = (
-            capo_appstream.types.directory_config_list.deserialize_aws_json_1_1(
+            capo_appstream.types.directory_config_list._deserialize_aws_json_1_1(
                 data["DirectoryConfigs"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryConfigsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDirectoryConfigsResult:
+def _deserialize_cbor(data: dict) -> DescribeDirectoryConfigsResult:
     out: DescribeDirectoryConfigsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfigs") is not None:
         import capo_appstream.types.directory_config_list
 
         out["directory_configs"] = (
-            capo_appstream.types.directory_config_list.deserialize_cbor(
+            capo_appstream.types.directory_config_list._deserialize_cbor(
                 data["DirectoryConfigs"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> DescribeDirectoryConfigsResult:
     return out
 
 
-def redact_sensitive(value: DescribeDirectoryConfigsResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDirectoryConfigsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "directory_configs" in value:
         import capo_appstream.types.directory_config_list
 
         out["directory_configs"] = (
-            capo_appstream.types.directory_config_list.redact_sensitive(
+            capo_appstream.types.directory_config_list._redact_sensitive(
                 value["directory_configs"]
             )
         )

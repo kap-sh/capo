@@ -11,7 +11,7 @@ MigrationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MigrationSummaryList:
+def _deserialize_json(data: list) -> MigrationSummaryList:
     import capo_lex_model_building_service.types.migration_summary
 
     out: MigrationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MigrationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.migration_summary.deserialize_json(
+            capo_lex_model_building_service.types.migration_summary._deserialize_json(
                 item
             )
         )

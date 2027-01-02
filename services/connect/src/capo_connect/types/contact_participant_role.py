@@ -13,9 +13,9 @@ ContactParticipantRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactParticipantRole) -> str:
+def _serialize_json(value: ContactParticipantRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactParticipantRole:
+def _deserialize_json(data: str) -> ContactParticipantRole:
     return cast(ContactParticipantRole, data)

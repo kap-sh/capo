@@ -10,9 +10,9 @@ DeltaMode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeltaMode) -> str:
+def _serialize_cbor(value: DeltaMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DeltaMode:
+def _deserialize_cbor(data: str) -> DeltaMode:
     return cast(DeltaMode, data)

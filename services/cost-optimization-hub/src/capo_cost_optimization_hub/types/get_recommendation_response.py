@@ -76,7 +76,7 @@ class GetRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
     out: GetRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.resource_type
 
         out["current_resource_type"] = (
-            capo_cost_optimization_hub.types.resource_type.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_type._deserialize_aws_json_1_0(
                 data["currentResourceType"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.resource_type
 
         out["recommended_resource_type"] = (
-            capo_cost_optimization_hub.types.resource_type.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_type._deserialize_aws_json_1_0(
                 data["recommendedResourceType"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.source
 
         out["source"] = (
-            capo_cost_optimization_hub.types.source.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.datetime
 
         out["last_refresh_timestamp"] = (
-            capo_cost_optimization_hub.types.datetime.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.datetime._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.implementation_effort
 
         out["implementation_effort"] = (
-            capo_cost_optimization_hub.types.implementation_effort.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.implementation_effort._deserialize_aws_json_1_0(
                 data["implementationEffort"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.action_type
 
         out["action_type"] = (
-            capo_cost_optimization_hub.types.action_type.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.action_type._deserialize_aws_json_1_0(
                 data["actionType"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.resource_details
 
         out["current_resource_details"] = (
-            capo_cost_optimization_hub.types.resource_details.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_details._deserialize_aws_json_1_0(
                 data["currentResourceDetails"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.resource_details
 
         out["recommended_resource_details"] = (
-            capo_cost_optimization_hub.types.resource_details.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_details._deserialize_aws_json_1_0(
                 data["recommendedResourceDetails"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationResponse:
         import capo_cost_optimization_hub.types.tag_list
 
         out["tags"] = (
-            capo_cost_optimization_hub.types.tag_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.tag_list._deserialize_aws_json_1_0(
                 data["tags"]
             )
         )

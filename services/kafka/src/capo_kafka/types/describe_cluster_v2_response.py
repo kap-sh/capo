@@ -14,12 +14,12 @@ class DescribeClusterV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeClusterV2Response:
+def _deserialize_json(data: dict) -> DescribeClusterV2Response:
     out: DescribeClusterV2Response = {}  # type: ignore[typeddict-item]
     if data.get("clusterInfo") is not None:
         import capo_kafka.types.cluster
 
-        out["cluster_info"] = capo_kafka.types.cluster.deserialize_json(
+        out["cluster_info"] = capo_kafka.types.cluster._deserialize_json(
             data["clusterInfo"]
         )
     return out

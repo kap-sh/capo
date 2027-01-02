@@ -16,13 +16,13 @@ class GetTieringConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTieringConfigurationOutput:
+def _deserialize_json(data: dict) -> GetTieringConfigurationOutput:
     out: GetTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TieringConfiguration") is not None:
         import capo_backup.types.tiering_configuration
 
         out["tiering_configuration"] = (
-            capo_backup.types.tiering_configuration.deserialize_json(
+            capo_backup.types.tiering_configuration._deserialize_json(
                 data["TieringConfiguration"]
             )
         )

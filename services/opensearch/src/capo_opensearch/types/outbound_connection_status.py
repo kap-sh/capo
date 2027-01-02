@@ -21,13 +21,13 @@ class OutboundConnectionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutboundConnectionStatus:
+def _deserialize_json(data: dict) -> OutboundConnectionStatus:
     out: OutboundConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
         import capo_opensearch.types.outbound_connection_status_code
 
         out["status_code"] = (
-            capo_opensearch.types.outbound_connection_status_code.deserialize_json(
+            capo_opensearch.types.outbound_connection_status_code._deserialize_json(
                 data["StatusCode"]
             )
         )

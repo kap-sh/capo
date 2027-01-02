@@ -17,24 +17,24 @@ class Dependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dependency) -> dict:
+def _serialize_json(value: Dependency) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_synthetics.types.dependency_type
 
-        out["Type"] = capo_synthetics.types.dependency_type.serialize_json(
+        out["Type"] = capo_synthetics.types.dependency_type._serialize_json(
             value["type"]
         )
     out["Reference"] = value["reference"]
     return out
 
 
-def deserialize_json(data: dict) -> Dependency:
+def _deserialize_json(data: dict) -> Dependency:
     out: Dependency = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_synthetics.types.dependency_type
 
-        out["type"] = capo_synthetics.types.dependency_type.deserialize_json(
+        out["type"] = capo_synthetics.types.dependency_type._deserialize_json(
             data["Type"]
         )
     if data.get("Reference") is not None:

@@ -17,7 +17,7 @@ class ConnectionPasswordEncryption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionPasswordEncryption) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionPasswordEncryption) -> dict:
     out: dict = {}
     out["ReturnConnectionPasswordEncrypted"] = value.get(
         "return_connection_password_encrypted", False
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ConnectionPasswordEncryption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionPasswordEncryption:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionPasswordEncryption:
     out: ConnectionPasswordEncryption = {}  # type: ignore[typeddict-item]
     if data.get("ReturnConnectionPasswordEncrypted") is not None:
         out["return_connection_password_encrypted"] = data[

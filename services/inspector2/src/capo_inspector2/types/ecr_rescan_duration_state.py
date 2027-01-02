@@ -36,7 +36,7 @@ class EcrRescanDurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcrRescanDurationState:
+def _deserialize_json(data: dict) -> EcrRescanDurationState:
     out: EcrRescanDurationState = {}  # type: ignore[typeddict-item]
     if data.get("rescanDuration") is not None:
         out["rescan_duration"] = data["rescanDuration"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> EcrRescanDurationState:
     if data.get("updatedAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["updated_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
+        out["updated_at"] = capo_inspector2.types.date_time_timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("pullDateRescanDuration") is not None:

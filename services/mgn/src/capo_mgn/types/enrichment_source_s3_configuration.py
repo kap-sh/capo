@@ -20,7 +20,7 @@ class EnrichmentSourceS3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentSourceS3Configuration) -> dict:
+def _serialize_json(value: EnrichmentSourceS3Configuration) -> dict:
     out: dict = {}
     out["s3Bucket"] = value["s3_bucket"]
     out["s3BucketOwner"] = value["s3_bucket_owner"]

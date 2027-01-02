@@ -19,7 +19,7 @@ class CancelImageCreationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelImageCreationRequest) -> dict:
+def _serialize_json(value: CancelImageCreationRequest) -> dict:
     out: dict = {}
     out["imageBuildVersionArn"] = value["image_build_version_arn"]
     out["clientToken"] = value["client_token"]

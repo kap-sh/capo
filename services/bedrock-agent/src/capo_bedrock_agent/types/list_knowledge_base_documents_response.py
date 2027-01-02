@@ -16,13 +16,13 @@ class ListKnowledgeBaseDocumentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKnowledgeBaseDocumentsResponse:
+def _deserialize_json(data: dict) -> ListKnowledgeBaseDocumentsResponse:
     out: ListKnowledgeBaseDocumentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentDetails") is not None:
         import capo_bedrock_agent.types.knowledge_base_document_details
 
         out["document_details"] = (
-            capo_bedrock_agent.types.knowledge_base_document_details.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_document_details._deserialize_json(
                 data["documentDetails"]
             )
         )

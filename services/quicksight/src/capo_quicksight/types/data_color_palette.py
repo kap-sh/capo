@@ -19,16 +19,18 @@ class DataColorPalette(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataColorPalette) -> dict:
+def _serialize_json(value: DataColorPalette) -> dict:
     out: dict = {}
     if "colors" in value:
         import capo_quicksight.types.color_list
 
-        out["Colors"] = capo_quicksight.types.color_list.serialize_json(value["colors"])
+        out["Colors"] = capo_quicksight.types.color_list._serialize_json(
+            value["colors"]
+        )
     if "min_max_gradient" in value:
         import capo_quicksight.types.color_list
 
-        out["MinMaxGradient"] = capo_quicksight.types.color_list.serialize_json(
+        out["MinMaxGradient"] = capo_quicksight.types.color_list._serialize_json(
             value["min_max_gradient"]
         )
     if "empty_fill_color" in value:
@@ -36,18 +38,18 @@ def serialize_json(value: DataColorPalette) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataColorPalette:
+def _deserialize_json(data: dict) -> DataColorPalette:
     out: DataColorPalette = {}  # type: ignore[typeddict-item]
     if data.get("Colors") is not None:
         import capo_quicksight.types.color_list
 
-        out["colors"] = capo_quicksight.types.color_list.deserialize_json(
+        out["colors"] = capo_quicksight.types.color_list._deserialize_json(
             data["Colors"]
         )
     if data.get("MinMaxGradient") is not None:
         import capo_quicksight.types.color_list
 
-        out["min_max_gradient"] = capo_quicksight.types.color_list.deserialize_json(
+        out["min_max_gradient"] = capo_quicksight.types.color_list._deserialize_json(
             data["MinMaxGradient"]
         )
     if data.get("EmptyFillColor") is not None:

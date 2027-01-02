@@ -37,91 +37,91 @@ class RouteTravelModeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTravelModeOptions) -> dict:
+def _serialize_json(value: RouteTravelModeOptions) -> dict:
     out: dict = {}
     if "car" in value:
         import capo_geo_routes.types.route_car_options
 
-        out["Car"] = capo_geo_routes.types.route_car_options.serialize_json(
+        out["Car"] = capo_geo_routes.types.route_car_options._serialize_json(
             value["car"]
         )
     if "pedestrian" in value:
         import capo_geo_routes.types.route_pedestrian_options
 
         out["Pedestrian"] = (
-            capo_geo_routes.types.route_pedestrian_options.serialize_json(
+            capo_geo_routes.types.route_pedestrian_options._serialize_json(
                 value["pedestrian"]
             )
         )
     if "scooter" in value:
         import capo_geo_routes.types.route_scooter_options
 
-        out["Scooter"] = capo_geo_routes.types.route_scooter_options.serialize_json(
+        out["Scooter"] = capo_geo_routes.types.route_scooter_options._serialize_json(
             value["scooter"]
         )
     if "truck" in value:
         import capo_geo_routes.types.route_truck_options
 
-        out["Truck"] = capo_geo_routes.types.route_truck_options.serialize_json(
+        out["Truck"] = capo_geo_routes.types.route_truck_options._serialize_json(
             value["truck"]
         )
     if "intermodal" in value:
         import capo_geo_routes.types.route_intermodal_options
 
         out["Intermodal"] = (
-            capo_geo_routes.types.route_intermodal_options.serialize_json(
+            capo_geo_routes.types.route_intermodal_options._serialize_json(
                 value["intermodal"]
             )
         )
     if "transit" in value:
         import capo_geo_routes.types.route_transit_options
 
-        out["Transit"] = capo_geo_routes.types.route_transit_options.serialize_json(
+        out["Transit"] = capo_geo_routes.types.route_transit_options._serialize_json(
             value["transit"]
         )
     return out
 
 
-def redact_sensitive(value: RouteTravelModeOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTravelModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "car" in value:
         import capo_geo_routes.types.route_car_options
 
-        out["car"] = capo_geo_routes.types.route_car_options.redact_sensitive(
+        out["car"] = capo_geo_routes.types.route_car_options._redact_sensitive(
             value["car"]
         )
     if "pedestrian" in value:
         import capo_geo_routes.types.route_pedestrian_options
 
         out["pedestrian"] = (
-            capo_geo_routes.types.route_pedestrian_options.redact_sensitive(
+            capo_geo_routes.types.route_pedestrian_options._redact_sensitive(
                 value["pedestrian"]
             )
         )
     if "scooter" in value:
         import capo_geo_routes.types.route_scooter_options
 
-        out["scooter"] = capo_geo_routes.types.route_scooter_options.redact_sensitive(
+        out["scooter"] = capo_geo_routes.types.route_scooter_options._redact_sensitive(
             value["scooter"]
         )
     if "truck" in value:
         import capo_geo_routes.types.route_truck_options
 
-        out["truck"] = capo_geo_routes.types.route_truck_options.redact_sensitive(
+        out["truck"] = capo_geo_routes.types.route_truck_options._redact_sensitive(
             value["truck"]
         )
     if "intermodal" in value:
         import capo_geo_routes.types.route_intermodal_options
 
         out["intermodal"] = (
-            capo_geo_routes.types.route_intermodal_options.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_options._redact_sensitive(
                 value["intermodal"]
             )
         )
     if "transit" in value:
         import capo_geo_routes.types.route_transit_options
 
-        out["transit"] = capo_geo_routes.types.route_transit_options.redact_sensitive(
+        out["transit"] = capo_geo_routes.types.route_transit_options._redact_sensitive(
             value["transit"]
         )
     return out

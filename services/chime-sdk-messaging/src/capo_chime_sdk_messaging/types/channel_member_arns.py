@@ -9,5 +9,5 @@ ChannelMemberArns: TypeAlias = list["capo_chime_sdk_messaging.types.chime_arn.Ch
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelMemberArns) -> list:
+def _serialize_json(value: ChannelMemberArns) -> list:
     return list(value)

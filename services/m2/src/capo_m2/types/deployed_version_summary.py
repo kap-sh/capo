@@ -19,7 +19,7 @@ class DeployedVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeployedVersionSummary:
+def _deserialize_json(data: dict) -> DeployedVersionSummary:
     out: DeployedVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationVersion") is not None:
         out["application_version"] = data["applicationVersion"]

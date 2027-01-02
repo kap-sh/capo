@@ -20,16 +20,16 @@ class DataSetSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSearchFilter) -> dict:
+def _serialize_json(value: DataSetSearchFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.filter_operator
 
-    out["Operator"] = capo_quicksight.types.filter_operator.serialize_json(
+    out["Operator"] = capo_quicksight.types.filter_operator._serialize_json(
         value["operator"]
     )
     import capo_quicksight.types.data_set_filter_attribute
 
-    out["Name"] = capo_quicksight.types.data_set_filter_attribute.serialize_json(
+    out["Name"] = capo_quicksight.types.data_set_filter_attribute._serialize_json(
         value["name"]
     )
     out["Value"] = value["value"]

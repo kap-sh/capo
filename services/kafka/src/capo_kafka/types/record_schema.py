@@ -14,14 +14,14 @@ class RecordSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordSchema) -> dict:
+def _serialize_json(value: RecordSchema) -> dict:
     out: dict = {}
     if "gsr_arn" in value:
         out["gsrArn"] = value["gsr_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RecordSchema:
+def _deserialize_json(data: dict) -> RecordSchema:
     out: RecordSchema = {}  # type: ignore[typeddict-item]
     if data.get("gsrArn") is not None:
         out["gsr_arn"] = data["gsrArn"]

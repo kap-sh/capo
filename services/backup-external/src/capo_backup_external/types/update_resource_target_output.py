@@ -8,6 +8,6 @@ class UpdateResourceTargetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateResourceTargetOutput:
+def _deserialize_json(data: dict) -> UpdateResourceTargetOutput:
     out: UpdateResourceTargetOutput = {}  # type: ignore[typeddict-item]
     return out

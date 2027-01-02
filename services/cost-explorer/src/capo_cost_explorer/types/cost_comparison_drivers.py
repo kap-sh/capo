@@ -11,7 +11,7 @@ CostComparisonDrivers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostComparisonDrivers:
+def _deserialize_aws_json_1_1(data: list) -> CostComparisonDrivers:
     import capo_cost_explorer.types.cost_comparison_driver
 
     out: CostComparisonDrivers = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CostComparisonDrivers:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_comparison_driver.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_comparison_driver._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -30,14 +30,14 @@ class ApplicationSettingsResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationSettingsResource:
+def _deserialize_json(data: dict) -> ApplicationSettingsResource:
     out: ApplicationSettingsResource = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
     if data.get("CampaignHook") is not None:
         import capo_pinpoint.types.campaign_hook
 
-        out["campaign_hook"] = capo_pinpoint.types.campaign_hook.deserialize_json(
+        out["campaign_hook"] = capo_pinpoint.types.campaign_hook._deserialize_json(
             data["CampaignHook"]
         )
     if data.get("LastModifiedDate") is not None:
@@ -45,20 +45,20 @@ def deserialize_json(data: dict) -> ApplicationSettingsResource:
     if data.get("Limits") is not None:
         import capo_pinpoint.types.campaign_limits
 
-        out["limits"] = capo_pinpoint.types.campaign_limits.deserialize_json(
+        out["limits"] = capo_pinpoint.types.campaign_limits._deserialize_json(
             data["Limits"]
         )
     if data.get("QuietTime") is not None:
         import capo_pinpoint.types.quiet_time
 
-        out["quiet_time"] = capo_pinpoint.types.quiet_time.deserialize_json(
+        out["quiet_time"] = capo_pinpoint.types.quiet_time._deserialize_json(
             data["QuietTime"]
         )
     if data.get("JourneyLimits") is not None:
         import capo_pinpoint.types.application_settings_journey_limits
 
         out["journey_limits"] = (
-            capo_pinpoint.types.application_settings_journey_limits.deserialize_json(
+            capo_pinpoint.types.application_settings_journey_limits._deserialize_json(
                 data["JourneyLimits"]
             )
         )

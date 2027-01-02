@@ -49,7 +49,7 @@ class ProvisionedModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProvisionedModelSummary:
+def _deserialize_json(data: dict) -> ProvisionedModelSummary:
     out: ProvisionedModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("provisionedModelName") is not None:
         out["provisioned_model_name"] = data["provisionedModelName"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ProvisionedModelSummary:
     if data.get("status") is not None:
         import capo_bedrock.types.provisioned_model_status
 
-        out["status"] = capo_bedrock.types.provisioned_model_status.deserialize_json(
+        out["status"] = capo_bedrock.types.provisioned_model_status._deserialize_json(
             data["status"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ProvisionedModelSummary:
         import capo_bedrock.types.commitment_duration
 
         out["commitment_duration"] = (
-            capo_bedrock.types.commitment_duration.deserialize_json(
+            capo_bedrock.types.commitment_duration._deserialize_json(
                 data["commitmentDuration"]
             )
         )
@@ -103,14 +103,14 @@ def deserialize_json(data: dict) -> ProvisionedModelSummary:
         import capo_bedrock.types.timestamp
 
         out["commitment_expiration_time"] = (
-            capo_bedrock.types.timestamp.deserialize_json(
+            capo_bedrock.types.timestamp._deserialize_json(
                 data["commitmentExpirationTime"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ProvisionedModelSummary:
     if data.get("lastModifiedTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_modified_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastModifiedTime"]
         )
     else:

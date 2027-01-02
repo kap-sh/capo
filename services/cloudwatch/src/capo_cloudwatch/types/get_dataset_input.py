@@ -16,7 +16,7 @@ class GetDatasetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDatasetInput) -> dict:
+def _serialize_aws_json_1_0(value: GetDatasetInput) -> dict:
     out: dict = {}
     if "dataset_identifier" in value:
         out["DatasetIdentifier"] = value["dataset_identifier"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_0(value: GetDatasetInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetDatasetInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDatasetInput) -> dict:
+def _serialize_cbor(value: GetDatasetInput) -> dict:
     out: dict = {}
     if "dataset_identifier" in value:
         out["DatasetIdentifier"] = value["dataset_identifier"]

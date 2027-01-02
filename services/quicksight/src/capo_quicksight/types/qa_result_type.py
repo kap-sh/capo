@@ -10,5 +10,5 @@ QAResultType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QAResultType:
+def _deserialize_json(data: str) -> QAResultType:
     return cast(QAResultType, data)

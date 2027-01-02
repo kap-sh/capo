@@ -11,18 +11,18 @@ PivotTableDataPathOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableDataPathOptionList) -> list:
+def _serialize_json(value: PivotTableDataPathOptionList) -> list:
     import capo_quicksight.types.pivot_table_data_path_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.pivot_table_data_path_option.serialize_json(item)
+            capo_quicksight.types.pivot_table_data_path_option._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> PivotTableDataPathOptionList:
+def _deserialize_json(data: list) -> PivotTableDataPathOptionList:
     import capo_quicksight.types.pivot_table_data_path_option
 
     out: PivotTableDataPathOptionList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> PivotTableDataPathOptionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.pivot_table_data_path_option.deserialize_json(item)
+            capo_quicksight.types.pivot_table_data_path_option._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: PivotTableDataPathOptionList) -> list[Any]:
+def _redact_sensitive(value: PivotTableDataPathOptionList) -> list[Any]:
     import capo_quicksight.types.pivot_table_data_path_option
 
     return [
-        capo_quicksight.types.pivot_table_data_path_option.redact_sensitive(item)
+        capo_quicksight.types.pivot_table_data_path_option._redact_sensitive(item)
         for item in value
     ]

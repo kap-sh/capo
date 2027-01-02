@@ -24,7 +24,7 @@ class SamlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamlConfiguration) -> dict:
+def _serialize_json(value: SamlConfiguration) -> dict:
     out: dict = {}
     out["metadataXML"] = value["metadata_xml"]
     out["roleArn"] = value["role_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: SamlConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SamlConfiguration:
+def _deserialize_json(data: dict) -> SamlConfiguration:
     out: SamlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("metadataXML") is not None:
         out["metadata_xml"] = data["metadataXML"]

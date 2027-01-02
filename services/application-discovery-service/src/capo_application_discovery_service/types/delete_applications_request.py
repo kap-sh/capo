@@ -14,12 +14,12 @@ class DeleteApplicationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApplicationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteApplicationsRequest) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.application_ids_list
 
     out["configurationIds"] = (
-        capo_application_discovery_service.types.application_ids_list.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.application_ids_list._serialize_aws_json_1_1(
             value["configuration_ids"]
         )
     )

@@ -28,12 +28,12 @@ class HealthVital(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HealthVital:
+def _deserialize_json(data: dict) -> HealthVital:
     out: HealthVital = {}  # type: ignore[typeddict-item]
     if data.get("VitalName") is not None:
         import capo_sesv2.types.health_vital_name
 
-        out["vital_name"] = capo_sesv2.types.health_vital_name.deserialize_json(
+        out["vital_name"] = capo_sesv2.types.health_vital_name._deserialize_json(
             data["VitalName"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> HealthVital:
     if data.get("Status") is not None:
         import capo_sesv2.types.health_status
 
-        out["status"] = capo_sesv2.types.health_status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.health_status._deserialize_json(data["Status"])
     else:
         import typing
 
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> HealthVital:
     if data.get("Reason") is not None:
         import capo_sesv2.types.health_status_reason
 
-        out["reason"] = capo_sesv2.types.health_status_reason.deserialize_json(
+        out["reason"] = capo_sesv2.types.health_status_reason._deserialize_json(
             data["Reason"]
         )
     if data.get("Score") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> HealthVital:
     if data.get("Issues") is not None:
         import capo_sesv2.types.health_issue_list
 
-        out["issues"] = capo_sesv2.types.health_issue_list.deserialize_json(
+        out["issues"] = capo_sesv2.types.health_issue_list._deserialize_json(
             data["Issues"]
         )
     else:

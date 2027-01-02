@@ -11,7 +11,7 @@ ResourcesBudgetEstimate: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourcesBudgetEstimate:
+def _deserialize_aws_json_1_1(data: list) -> ResourcesBudgetEstimate:
     import capo_lightsail.types.resource_budget_estimate
 
     out: ResourcesBudgetEstimate = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> ResourcesBudgetEstimate:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.resource_budget_estimate.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.resource_budget_estimate._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

@@ -11,10 +11,10 @@ BillingViewTypeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingViewTypeList) -> list:
+def _serialize_aws_json_1_0(value: BillingViewTypeList) -> list:
     import capo_billing.types.billing_view_type
 
     out: list = []
     for item in value:
-        out.append(capo_billing.types.billing_view_type.serialize_aws_json_1_0(item))
+        out.append(capo_billing.types.billing_view_type._serialize_aws_json_1_0(item))
     return out

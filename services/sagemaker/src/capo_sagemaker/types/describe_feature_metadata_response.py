@@ -43,7 +43,7 @@ class DescribeFeatureMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
     out: DescribeFeatureMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupArn") is not None:
         out["feature_group_arn"] = data["FeatureGroupArn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
         import capo_sagemaker.types.feature_type
 
         out["feature_type"] = (
-            capo_sagemaker.types.feature_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_type._deserialize_aws_json_1_1(
                 data["FeatureType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
         import capo_sagemaker.types.feature_parameters
 
         out["parameters"] = (
-            capo_sagemaker.types.feature_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_parameters._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )

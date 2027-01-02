@@ -14,14 +14,14 @@ class ConversationRetentionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationRetentionSettings) -> dict:
+def _serialize_json(value: ConversationRetentionSettings) -> dict:
     out: dict = {}
     if "retention_days" in value:
         out["RetentionDays"] = value["retention_days"]
     return out
 
 
-def deserialize_json(data: dict) -> ConversationRetentionSettings:
+def _deserialize_json(data: dict) -> ConversationRetentionSettings:
     out: ConversationRetentionSettings = {}  # type: ignore[typeddict-item]
     if data.get("RetentionDays") is not None:
         out["retention_days"] = data["RetentionDays"]

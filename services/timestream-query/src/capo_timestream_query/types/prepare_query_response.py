@@ -22,7 +22,7 @@ class PrepareQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PrepareQueryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> PrepareQueryResponse:
     out: PrepareQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryString") is not None:
         out["query_string"] = data["QueryString"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrepareQueryResponse:
         import capo_timestream_query.types.select_column_list
 
         out["columns"] = (
-            capo_timestream_query.types.select_column_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.select_column_list._deserialize_aws_json_1_0(
                 data["Columns"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrepareQueryResponse:
         import capo_timestream_query.types.parameter_mapping_list
 
         out["parameters"] = (
-            capo_timestream_query.types.parameter_mapping_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.parameter_mapping_list._deserialize_aws_json_1_0(
                 data["Parameters"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrepareQueryResponse:
     return out
 
 
-def redact_sensitive(value: PrepareQueryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PrepareQueryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

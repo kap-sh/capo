@@ -92,7 +92,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustedAccessProgram")
         )
         input_: capo_bedrock.types.get_trusted_access_program_request.GetTrustedAccessProgramRequest = {
@@ -143,7 +143,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramAccountEnrollment"),
         )
@@ -193,7 +193,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramOrganizationEnrollment"),
         )
@@ -245,7 +245,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramProjectEnrollment"),
         )
@@ -304,7 +304,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustedAccessPrograms")
         )
         input_: capo_bedrock.types.list_trusted_access_programs_request.ListTrustedAccessProgramsRequest = {}
@@ -360,7 +360,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramAccountEnrollment"),
         )
@@ -414,7 +414,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramOrganizationEnrollment"),
         )
@@ -470,7 +470,7 @@ class TrustedAccessProgramResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramProjectEnrollment"),
         )
@@ -527,11 +527,11 @@ class TrustedAccessProgramResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_account_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_account_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_account_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramAccountApplication",
@@ -589,11 +589,11 @@ class TrustedAccessProgramResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_organization_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_organization_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_organization_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramOrganizationApplication",
@@ -653,11 +653,11 @@ class TrustedAccessProgramResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_project_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_project_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_project_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramProjectApplication",
@@ -721,7 +721,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustedAccessProgram")
         )
         input_: capo_bedrock.types.get_trusted_access_program_request.GetTrustedAccessProgramRequest = {
@@ -773,7 +773,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramAccountEnrollment"),
         )
@@ -824,7 +824,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramOrganizationEnrollment"),
         )
@@ -877,7 +877,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramProjectEnrollment"),
         )
@@ -937,7 +937,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustedAccessPrograms")
         )
         input_: capo_bedrock.types.list_trusted_access_programs_request.ListTrustedAccessProgramsRequest = {}
@@ -994,7 +994,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramAccountEnrollment"),
         )
@@ -1049,7 +1049,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramOrganizationEnrollment"),
         )
@@ -1106,7 +1106,7 @@ class AsyncTrustedAccessProgramResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramProjectEnrollment"),
         )
@@ -1164,11 +1164,11 @@ class AsyncTrustedAccessProgramResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_account_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_account_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_account_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramAccountApplication",
@@ -1227,11 +1227,11 @@ class AsyncTrustedAccessProgramResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_organization_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_organization_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_organization_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramOrganizationApplication",
@@ -1292,11 +1292,11 @@ class AsyncTrustedAccessProgramResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_project_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_project_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_project_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramProjectApplication",

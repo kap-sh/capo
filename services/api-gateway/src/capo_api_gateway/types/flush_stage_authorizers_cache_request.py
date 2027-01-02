@@ -16,6 +16,6 @@ class FlushStageAuthorizersCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlushStageAuthorizersCacheRequest) -> dict:
+def _serialize_json(value: FlushStageAuthorizersCacheRequest) -> dict:
     out: dict = {}
     return out

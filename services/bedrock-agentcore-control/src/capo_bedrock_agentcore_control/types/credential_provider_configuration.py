@@ -19,12 +19,12 @@ class CredentialProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialProviderConfiguration) -> dict:
+def _serialize_json(value: CredentialProviderConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.credential_provider_type
 
     out["credentialProviderType"] = (
-        capo_bedrock_agentcore_control.types.credential_provider_type.serialize_json(
+        capo_bedrock_agentcore_control.types.credential_provider_type._serialize_json(
             value["credential_provider_type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: CredentialProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.credential_provider
 
         out["credentialProvider"] = (
-            capo_bedrock_agentcore_control.types.credential_provider.serialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider._serialize_json(
                 value["credential_provider"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CredentialProviderConfiguration:
+def _deserialize_json(data: dict) -> CredentialProviderConfiguration:
     out: CredentialProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderType") is not None:
         import capo_bedrock_agentcore_control.types.credential_provider_type
 
         out["credential_provider_type"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider_type._deserialize_json(
                 data["credentialProviderType"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> CredentialProviderConfiguration:
         import capo_bedrock_agentcore_control.types.credential_provider
 
         out["credential_provider"] = (
-            capo_bedrock_agentcore_control.types.credential_provider.deserialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider._deserialize_json(
                 data["credentialProvider"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CredentialProviderConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CredentialProviderConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential_provider" in value:
         import capo_bedrock_agentcore_control.types.credential_provider
 
         out["credential_provider"] = (
-            capo_bedrock_agentcore_control.types.credential_provider.redact_sensitive(
+            capo_bedrock_agentcore_control.types.credential_provider._redact_sensitive(
                 value["credential_provider"]
             )
         )

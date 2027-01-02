@@ -37,12 +37,12 @@ class ResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseItem:
+def _deserialize_json(data: dict) -> ResponseItem:
     out: ResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_workdocs.types.response_item_type
 
-        out["resource_type"] = capo_workdocs.types.response_item_type.deserialize_json(
+        out["resource_type"] = capo_workdocs.types.response_item_type._deserialize_json(
             data["ResourceType"]
         )
     if data.get("WebUrl") is not None:
@@ -51,34 +51,36 @@ def deserialize_json(data: dict) -> ResponseItem:
         import capo_workdocs.types.document_metadata
 
         out["document_metadata"] = (
-            capo_workdocs.types.document_metadata.deserialize_json(
+            capo_workdocs.types.document_metadata._deserialize_json(
                 data["DocumentMetadata"]
             )
         )
     if data.get("FolderMetadata") is not None:
         import capo_workdocs.types.folder_metadata
 
-        out["folder_metadata"] = capo_workdocs.types.folder_metadata.deserialize_json(
+        out["folder_metadata"] = capo_workdocs.types.folder_metadata._deserialize_json(
             data["FolderMetadata"]
         )
     if data.get("CommentMetadata") is not None:
         import capo_workdocs.types.comment_metadata
 
-        out["comment_metadata"] = capo_workdocs.types.comment_metadata.deserialize_json(
-            data["CommentMetadata"]
+        out["comment_metadata"] = (
+            capo_workdocs.types.comment_metadata._deserialize_json(
+                data["CommentMetadata"]
+            )
         )
     if data.get("DocumentVersionMetadata") is not None:
         import capo_workdocs.types.document_version_metadata
 
         out["document_version_metadata"] = (
-            capo_workdocs.types.document_version_metadata.deserialize_json(
+            capo_workdocs.types.document_version_metadata._deserialize_json(
                 data["DocumentVersionMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ResponseItem) -> dict[str, Any]:
+def _redact_sensitive(value: ResponseItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "web_url" in value:
         out["web_url"] = "*** Sensitive Data Redacted ***"
@@ -86,27 +88,29 @@ def redact_sensitive(value: ResponseItem) -> dict[str, Any]:
         import capo_workdocs.types.document_metadata
 
         out["document_metadata"] = (
-            capo_workdocs.types.document_metadata.redact_sensitive(
+            capo_workdocs.types.document_metadata._redact_sensitive(
                 value["document_metadata"]
             )
         )
     if "folder_metadata" in value:
         import capo_workdocs.types.folder_metadata
 
-        out["folder_metadata"] = capo_workdocs.types.folder_metadata.redact_sensitive(
+        out["folder_metadata"] = capo_workdocs.types.folder_metadata._redact_sensitive(
             value["folder_metadata"]
         )
     if "comment_metadata" in value:
         import capo_workdocs.types.comment_metadata
 
-        out["comment_metadata"] = capo_workdocs.types.comment_metadata.redact_sensitive(
-            value["comment_metadata"]
+        out["comment_metadata"] = (
+            capo_workdocs.types.comment_metadata._redact_sensitive(
+                value["comment_metadata"]
+            )
         )
     if "document_version_metadata" in value:
         import capo_workdocs.types.document_version_metadata
 
         out["document_version_metadata"] = (
-            capo_workdocs.types.document_version_metadata.redact_sensitive(
+            capo_workdocs.types.document_version_metadata._redact_sensitive(
                 value["document_version_metadata"]
             )
         )

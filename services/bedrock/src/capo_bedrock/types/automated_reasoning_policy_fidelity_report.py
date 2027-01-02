@@ -26,7 +26,7 @@ class AutomatedReasoningPolicyFidelityReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
     out: AutomatedReasoningPolicyFidelityReport = {}  # type: ignore[typeddict-item]
     if data.get("coverageScore") is not None:
         out["coverage_score"] = float(data["coverageScore"])
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
         import capo_bedrock.types.automated_reasoning_policy_rule_report_map
 
         out["rule_reports"] = (
-            capo_bedrock.types.automated_reasoning_policy_rule_report_map.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_rule_report_map._deserialize_json(
                 data["ruleReports"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
         import capo_bedrock.types.automated_reasoning_policy_variable_report_map
 
         out["variable_reports"] = (
-            capo_bedrock.types.automated_reasoning_policy_variable_report_map.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_variable_report_map._deserialize_json(
                 data["variableReports"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
         import capo_bedrock.types.automated_reasoning_policy_report_source_document_list
 
         out["document_sources"] = (
-            capo_bedrock.types.automated_reasoning_policy_report_source_document_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_report_source_document_list._deserialize_json(
                 data["documentSources"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyFidelityReport) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyFidelityReport) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rule_reports" in value:
         import capo_bedrock.types.automated_reasoning_policy_rule_report_map
 
         out["rule_reports"] = (
-            capo_bedrock.types.automated_reasoning_policy_rule_report_map.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_rule_report_map._redact_sensitive(
                 value["rule_reports"]
             )
         )
@@ -85,7 +85,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyFidelityReport) -> dict[str,
         import capo_bedrock.types.automated_reasoning_policy_report_source_document_list
 
         out["document_sources"] = (
-            capo_bedrock.types.automated_reasoning_policy_report_source_document_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_report_source_document_list._redact_sensitive(
                 value["document_sources"]
             )
         )

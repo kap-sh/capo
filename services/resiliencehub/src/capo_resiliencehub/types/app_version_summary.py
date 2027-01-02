@@ -22,7 +22,7 @@ class AppVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppVersionSummary:
+def _deserialize_json(data: dict) -> AppVersionSummary:
     out: AppVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("appVersion") is not None:
         out["app_version"] = data["appVersion"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> AppVersionSummary:
     if data.get("creationTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["creation_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["creation_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("versionName") is not None:

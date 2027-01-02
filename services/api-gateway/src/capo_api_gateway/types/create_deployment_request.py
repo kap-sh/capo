@@ -44,7 +44,7 @@ class CreateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentRequest) -> dict:
+def _serialize_json(value: CreateDeploymentRequest) -> dict:
     out: dict = {}
     if "stage_name" in value:
         out["stageName"] = value["stage_name"]
@@ -58,7 +58,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
         import capo_api_gateway.types.cache_cluster_size
 
         out["cacheClusterSize"] = (
-            capo_api_gateway.types.cache_cluster_size.serialize_json(
+            capo_api_gateway.types.cache_cluster_size._serialize_json(
                 value["cache_cluster_size"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["variables"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["variables"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
         import capo_api_gateway.types.deployment_canary_settings
 
         out["canarySettings"] = (
-            capo_api_gateway.types.deployment_canary_settings.serialize_json(
+            capo_api_gateway.types.deployment_canary_settings._serialize_json(
                 value["canary_settings"]
             )
         )

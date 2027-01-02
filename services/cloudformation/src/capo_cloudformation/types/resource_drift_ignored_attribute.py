@@ -23,7 +23,7 @@ class ResourceDriftIgnoredAttribute(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceDriftIgnoredAttribute:
+def _deserialize_query(el: Element) -> ResourceDriftIgnoredAttribute:
     out: ResourceDriftIgnoredAttribute = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> ResourceDriftIgnoredAttribute:
         import capo_cloudformation.types.drift_ignored_reason
 
         out["reason"] = (
-            capo_cloudformation.types.drift_ignored_reason.deserialize_query(
+            capo_cloudformation.types.drift_ignored_reason._deserialize_query(
                 child_reason
             )
         )

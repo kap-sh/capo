@@ -107,7 +107,7 @@ class MigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.create_migration_workflow_request
 
-            return capo_migrationhuborchestrator.types.create_migration_workflow_request.redact_sensitive(
+            return capo_migrationhuborchestrator.types.create_migration_workflow_request._redact_sensitive(
                 input_
             )
 
@@ -116,11 +116,11 @@ class MigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.create_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.create_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.create_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWorkflow",
@@ -189,11 +189,11 @@ class MigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.get_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.get_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.get_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflow", redact_output=_redact_output),
         )
@@ -260,7 +260,7 @@ class MigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.update_migration_workflow_request
 
-            return capo_migrationhuborchestrator.types.update_migration_workflow_request.redact_sensitive(
+            return capo_migrationhuborchestrator.types.update_migration_workflow_request._redact_sensitive(
                 input_
             )
 
@@ -269,11 +269,11 @@ class MigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.update_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.update_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.update_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWorkflow",
@@ -335,7 +335,7 @@ class MigrationWorkflow:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.delete_migration_workflow_request.DeleteMigrationWorkflowRequest = {
@@ -404,7 +404,7 @@ class MigrationWorkflow:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_migrationhuborchestrator.types.list_migration_workflows_request.ListMigrationWorkflowsRequest = {}
@@ -465,7 +465,7 @@ class MigrationWorkflow:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.start_migration_workflow_request.StartMigrationWorkflowRequest = {
@@ -514,7 +514,7 @@ class MigrationWorkflow:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.stop_migration_workflow_request.StopMigrationWorkflowRequest = {
@@ -589,7 +589,7 @@ class AsyncMigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.create_migration_workflow_request
 
-            return capo_migrationhuborchestrator.types.create_migration_workflow_request.redact_sensitive(
+            return capo_migrationhuborchestrator.types.create_migration_workflow_request._redact_sensitive(
                 input_
             )
 
@@ -598,11 +598,11 @@ class AsyncMigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.create_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.create_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.create_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWorkflow",
@@ -672,11 +672,11 @@ class AsyncMigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.get_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.get_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.get_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflow", redact_output=_redact_output),
         )
@@ -744,7 +744,7 @@ class AsyncMigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.update_migration_workflow_request
 
-            return capo_migrationhuborchestrator.types.update_migration_workflow_request.redact_sensitive(
+            return capo_migrationhuborchestrator.types.update_migration_workflow_request._redact_sensitive(
                 input_
             )
 
@@ -753,11 +753,11 @@ class AsyncMigrationWorkflow:
         ) -> dict[str, Any]:
             import capo_migrationhuborchestrator.types.update_migration_workflow_response
 
-            return capo_migrationhuborchestrator.types.update_migration_workflow_response.redact_sensitive(
+            return capo_migrationhuborchestrator.types.update_migration_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWorkflow",
@@ -820,7 +820,7 @@ class AsyncMigrationWorkflow:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.delete_migration_workflow_request.DeleteMigrationWorkflowRequest = {
@@ -890,7 +890,7 @@ class AsyncMigrationWorkflow:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_migrationhuborchestrator.types.list_migration_workflows_request.ListMigrationWorkflowsRequest = {}
@@ -952,7 +952,7 @@ class AsyncMigrationWorkflow:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.start_migration_workflow_request.StartMigrationWorkflowRequest = {
@@ -1002,7 +1002,7 @@ class AsyncMigrationWorkflow:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopWorkflow")
         )
         input_: capo_migrationhuborchestrator.types.stop_migration_workflow_request.StopMigrationWorkflowRequest = {

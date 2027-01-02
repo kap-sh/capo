@@ -66,7 +66,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Finding:
+def _deserialize_aws_json_1_1(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -82,21 +82,21 @@ def deserialize_aws_json_1_1(data: dict) -> Finding:
         import capo_inspector.types.inspector_service_attributes
 
         out["service_attributes"] = (
-            capo_inspector.types.inspector_service_attributes.deserialize_aws_json_1_1(
+            capo_inspector.types.inspector_service_attributes._deserialize_aws_json_1_1(
                 data["serviceAttributes"]
             )
         )
     if data.get("assetType") is not None:
         import capo_inspector.types.asset_type
 
-        out["asset_type"] = capo_inspector.types.asset_type.deserialize_aws_json_1_1(
+        out["asset_type"] = capo_inspector.types.asset_type._deserialize_aws_json_1_1(
             data["assetType"]
         )
     if data.get("assetAttributes") is not None:
         import capo_inspector.types.asset_attributes
 
         out["asset_attributes"] = (
-            capo_inspector.types.asset_attributes.deserialize_aws_json_1_1(
+            capo_inspector.types.asset_attributes._deserialize_aws_json_1_1(
                 data["assetAttributes"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> Finding:
     if data.get("severity") is not None:
         import capo_inspector.types.severity
 
-        out["severity"] = capo_inspector.types.severity.deserialize_aws_json_1_1(
+        out["severity"] = capo_inspector.types.severity._deserialize_aws_json_1_1(
             data["severity"]
         )
     if data.get("numericSeverity") is not None:
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> Finding:
         import capo_inspector.types.attribute_list
 
         out["attributes"] = (
-            capo_inspector.types.attribute_list.deserialize_aws_json_1_1(
+            capo_inspector.types.attribute_list._deserialize_aws_json_1_1(
                 data["attributes"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> Finding:
         import capo_inspector.types.user_attribute_list
 
         out["user_attributes"] = (
-            capo_inspector.types.user_attribute_list.deserialize_aws_json_1_1(
+            capo_inspector.types.user_attribute_list._deserialize_aws_json_1_1(
                 data["userAttributes"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Finding:
     if data.get("createdAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["created_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     else:
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> Finding:
     if data.get("updatedAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["updated_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     else:

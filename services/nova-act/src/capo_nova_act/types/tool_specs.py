@@ -9,16 +9,16 @@ ToolSpecs: TypeAlias = list["capo_nova_act.types.tool_spec.ToolSpec"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolSpecs) -> list:
+def _serialize_json(value: ToolSpecs) -> list:
     import capo_nova_act.types.tool_spec
 
     out: list = []
     for item in value:
-        out.append(capo_nova_act.types.tool_spec.serialize_json(item))
+        out.append(capo_nova_act.types.tool_spec._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: ToolSpecs) -> list[Any]:
+def _redact_sensitive(value: ToolSpecs) -> list[Any]:
     import capo_nova_act.types.tool_spec
 
-    return [capo_nova_act.types.tool_spec.redact_sensitive(item) for item in value]
+    return [capo_nova_act.types.tool_spec._redact_sensitive(item) for item in value]

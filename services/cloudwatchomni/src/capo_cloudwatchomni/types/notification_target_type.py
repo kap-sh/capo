@@ -12,9 +12,9 @@ NotificationTargetType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NotificationTargetType) -> str:
+def _serialize_cbor(value: NotificationTargetType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> NotificationTargetType:
+def _deserialize_cbor(data: str) -> NotificationTargetType:
     return cast(NotificationTargetType, data)

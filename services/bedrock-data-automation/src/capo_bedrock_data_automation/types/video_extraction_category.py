@@ -17,30 +17,30 @@ class VideoExtractionCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoExtractionCategory) -> dict:
+def _serialize_json(value: VideoExtractionCategory) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.state
 
-    out["state"] = capo_bedrock_data_automation.types.state.serialize_json(
+    out["state"] = capo_bedrock_data_automation.types.state._serialize_json(
         value["state"]
     )
     if "types" in value:
         import capo_bedrock_data_automation.types.video_extraction_category_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.video_extraction_category_types.serialize_json(
+            capo_bedrock_data_automation.types.video_extraction_category_types._serialize_json(
                 value["types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoExtractionCategory:
+def _deserialize_json(data: dict) -> VideoExtractionCategory:
     out: VideoExtractionCategory = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_bedrock_data_automation.types.state
 
-        out["state"] = capo_bedrock_data_automation.types.state.deserialize_json(
+        out["state"] = capo_bedrock_data_automation.types.state._deserialize_json(
             data["state"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> VideoExtractionCategory:
         import capo_bedrock_data_automation.types.video_extraction_category_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.video_extraction_category_types.deserialize_json(
+            capo_bedrock_data_automation.types.video_extraction_category_types._deserialize_json(
                 data["types"]
             )
         )

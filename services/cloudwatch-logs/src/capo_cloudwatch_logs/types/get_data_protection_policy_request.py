@@ -16,7 +16,7 @@ class GetDataProtectionPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataProtectionPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDataProtectionPolicyRequest) -> dict:
     out: dict = {}
     out["logGroupIdentifier"] = value["log_group_identifier"]
     return out

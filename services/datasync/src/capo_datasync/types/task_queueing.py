@@ -9,18 +9,18 @@ TaskQueueing: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskQueueing) -> str:
+def _serialize_aws_json_1_1(value: TaskQueueing) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TaskQueueing:
+def _deserialize_aws_json_1_1(data: str) -> TaskQueueing:
     return cast(TaskQueueing, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskQueueing) -> str:
+def _serialize_cbor(value: TaskQueueing) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> TaskQueueing:
+def _deserialize_cbor(data: str) -> TaskQueueing:
     return cast(TaskQueueing, data)

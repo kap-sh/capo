@@ -11,19 +11,19 @@ PlacementGroupList: TypeAlias = list["capo_ec2.types.placement_group.PlacementGr
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PlacementGroupList:
+def _deserialize_ec2_query(el: Element) -> PlacementGroupList:
     import capo_ec2.types.placement_group
 
     out: PlacementGroupList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.placement_group.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.placement_group._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PlacementGroupList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PlacementGroupList:
     import capo_ec2.types.placement_group
 
     out: PlacementGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.placement_group.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.placement_group._deserialize_ec2_query(child))
     return out

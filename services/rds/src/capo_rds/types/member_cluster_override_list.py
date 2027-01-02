@@ -11,7 +11,7 @@ MemberClusterOverrideList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MemberClusterOverrideList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.member_cluster_override
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.member_cluster_override.serialize_query(
+        capo_rds.types.member_cluster_override._serialize_query(
             item, pairs, f"{prefix}.MemberClusterOverride.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: MemberClusterOverrideList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.member_cluster_override
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.member_cluster_override.serialize_query(
+        capo_rds.types.member_cluster_override._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

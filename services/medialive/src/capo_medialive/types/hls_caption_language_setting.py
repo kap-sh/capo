@@ -11,9 +11,9 @@ HlsCaptionLanguageSetting: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsCaptionLanguageSetting) -> str:
+def _serialize_json(value: HlsCaptionLanguageSetting) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsCaptionLanguageSetting:
+def _deserialize_json(data: str) -> HlsCaptionLanguageSetting:
     return cast(HlsCaptionLanguageSetting, data)

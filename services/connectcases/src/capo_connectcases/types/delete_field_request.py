@@ -22,6 +22,6 @@ class DeleteFieldRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFieldRequest) -> dict:
+def _serialize_json(value: DeleteFieldRequest) -> dict:
     out: dict = {}
     return out

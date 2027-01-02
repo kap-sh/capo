@@ -11,7 +11,7 @@ SystemTablesConfigurationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SystemTablesConfigurationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> SystemTablesConfigurationSummaryList:
     import capo_emr.types.system_tables_configuration_summary
 
     out: SystemTablesConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SystemTablesConfigurationSummaryList
         if item is None:
             continue
         out.append(
-            capo_emr.types.system_tables_configuration_summary.deserialize_aws_json_1_1(
+            capo_emr.types.system_tables_configuration_summary._deserialize_aws_json_1_1(
                 item
             )
         )

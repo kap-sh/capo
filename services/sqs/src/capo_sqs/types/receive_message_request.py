@@ -38,14 +38,14 @@ class ReceiveMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReceiveMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: ReceiveMessageRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     if "attribute_names" in value:
         import capo_sqs.types.attribute_name_list
 
         out["AttributeNames"] = (
-            capo_sqs.types.attribute_name_list.serialize_aws_json_1_0(
+            capo_sqs.types.attribute_name_list._serialize_aws_json_1_0(
                 value["attribute_names"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ReceiveMessageRequest) -> dict:
         import capo_sqs.types.message_system_attribute_list
 
         out["MessageSystemAttributeNames"] = (
-            capo_sqs.types.message_system_attribute_list.serialize_aws_json_1_0(
+            capo_sqs.types.message_system_attribute_list._serialize_aws_json_1_0(
                 value["message_system_attribute_names"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ReceiveMessageRequest) -> dict:
         import capo_sqs.types.message_attribute_name_list
 
         out["MessageAttributeNames"] = (
-            capo_sqs.types.message_attribute_name_list.serialize_aws_json_1_0(
+            capo_sqs.types.message_attribute_name_list._serialize_aws_json_1_0(
                 value["message_attribute_names"]
             )
         )

@@ -85,7 +85,7 @@ class MatchmakingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
     out: MatchmakingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
         import capo_gamelift.types.queue_arns_list
 
         out["game_session_queue_arns"] = (
-            capo_gamelift.types.queue_arns_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.queue_arns_list._deserialize_aws_json_1_1(
                 data["GameSessionQueueArns"]
             )
         )
@@ -120,14 +120,14 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("GameProperties") is not None:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._deserialize_aws_json_1_1(
                 data["GameProperties"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
         import capo_gamelift.types.backfill_mode
 
         out["backfill_mode"] = (
-            capo_gamelift.types.backfill_mode.deserialize_aws_json_1_1(
+            capo_gamelift.types.backfill_mode._deserialize_aws_json_1_1(
                 data["BackfillMode"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
         import capo_gamelift.types.flex_match_mode
 
         out["flex_match_mode"] = (
-            capo_gamelift.types.flex_match_mode.deserialize_aws_json_1_1(
+            capo_gamelift.types.flex_match_mode._deserialize_aws_json_1_1(
                 data["FlexMatchMode"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MatchmakingConfiguration:
+def _deserialize_cbor(data: dict) -> MatchmakingConfiguration:
     out: MatchmakingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -165,7 +165,7 @@ def deserialize_cbor(data: dict) -> MatchmakingConfiguration:
         import capo_gamelift.types.queue_arns_list
 
         out["game_session_queue_arns"] = (
-            capo_gamelift.types.queue_arns_list.deserialize_cbor(
+            capo_gamelift.types.queue_arns_list._deserialize_cbor(
                 data["GameSessionQueueArns"]
             )
         )
@@ -188,14 +188,14 @@ def deserialize_cbor(data: dict) -> MatchmakingConfiguration:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("GameProperties") is not None:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
+            capo_gamelift.types.game_property_list._deserialize_cbor(
                 data["GameProperties"]
             )
         )
@@ -204,19 +204,19 @@ def deserialize_cbor(data: dict) -> MatchmakingConfiguration:
     if data.get("BackfillMode") is not None:
         import capo_gamelift.types.backfill_mode
 
-        out["backfill_mode"] = capo_gamelift.types.backfill_mode.deserialize_cbor(
+        out["backfill_mode"] = capo_gamelift.types.backfill_mode._deserialize_cbor(
             data["BackfillMode"]
         )
     if data.get("FlexMatchMode") is not None:
         import capo_gamelift.types.flex_match_mode
 
-        out["flex_match_mode"] = capo_gamelift.types.flex_match_mode.deserialize_cbor(
+        out["flex_match_mode"] = capo_gamelift.types.flex_match_mode._deserialize_cbor(
             data["FlexMatchMode"]
         )
     return out
 
 
-def redact_sensitive(value: MatchmakingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MatchmakingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_event_data" in value:
         out["custom_event_data"] = "*** Sensitive Data Redacted ***"
@@ -224,7 +224,7 @@ def redact_sensitive(value: MatchmakingConfiguration) -> dict[str, Any]:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )

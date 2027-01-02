@@ -9,21 +9,21 @@ OrConditions: TypeAlias = list["capo_qconnect.types.or_condition.OrCondition"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrConditions) -> list:
+def _serialize_json(value: OrConditions) -> list:
     import capo_qconnect.types.or_condition
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.or_condition.serialize_json(item))
+        out.append(capo_qconnect.types.or_condition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> OrConditions:
+def _deserialize_json(data: list) -> OrConditions:
     import capo_qconnect.types.or_condition
 
     out: OrConditions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.or_condition.deserialize_json(item))
+        out.append(capo_qconnect.types.or_condition._deserialize_json(item))
     return out

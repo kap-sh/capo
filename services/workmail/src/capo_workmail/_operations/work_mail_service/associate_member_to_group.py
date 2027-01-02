@@ -36,35 +36,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DirectoryServiceAuthenticationFailedException":
-            raise capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException.from_aws_json_1_1(
+            raise capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryUnavailableException":
-            raise capo_workmail.errors.directory_unavailable_exception.DirectoryUnavailableException.from_aws_json_1_1(
+            raise capo_workmail.errors.directory_unavailable_exception.DirectoryUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_workmail.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_workmail.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityStateException":
-            raise capo_workmail.errors.entity_state_exception.EntityStateException.from_aws_json_1_1(
+            raise capo_workmail.errors.entity_state_exception.EntityStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationNotFoundException":
-            raise capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException.from_aws_json_1_1(
+            raise capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationStateException":
-            raise capo_workmail.errors.organization_state_exception.OrganizationStateException.from_aws_json_1_1(
+            raise capo_workmail.errors.organization_state_exception.OrganizationStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_workmail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_workmail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -130,7 +130,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkMailService.AssociateMemberToGroup"
     body: bytes | None = json.dumps(
-        capo_workmail.types.associate_member_to_group_request.serialize_aws_json_1_1(
+        capo_workmail.types.associate_member_to_group_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

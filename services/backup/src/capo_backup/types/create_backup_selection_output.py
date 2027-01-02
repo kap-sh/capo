@@ -19,7 +19,7 @@ class CreateBackupSelectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBackupSelectionOutput:
+def _deserialize_json(data: dict) -> CreateBackupSelectionOutput:
     out: CreateBackupSelectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("SelectionId") is not None:
         out["selection_id"] = data["SelectionId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CreateBackupSelectionOutput:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     return out

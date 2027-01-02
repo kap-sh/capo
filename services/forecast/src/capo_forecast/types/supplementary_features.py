@@ -11,18 +11,18 @@ SupplementaryFeatures: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupplementaryFeatures) -> list:
+def _serialize_aws_json_1_1(value: SupplementaryFeatures) -> list:
     import capo_forecast.types.supplementary_feature
 
     out: list = []
     for item in value:
         out.append(
-            capo_forecast.types.supplementary_feature.serialize_aws_json_1_1(item)
+            capo_forecast.types.supplementary_feature._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SupplementaryFeatures:
+def _deserialize_aws_json_1_1(data: list) -> SupplementaryFeatures:
     import capo_forecast.types.supplementary_feature
 
     out: SupplementaryFeatures = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> SupplementaryFeatures:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.supplementary_feature.deserialize_aws_json_1_1(item)
+            capo_forecast.types.supplementary_feature._deserialize_aws_json_1_1(item)
         )
     return out

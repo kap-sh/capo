@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotReady":
-            raise capo_rds.errors.db_instance_not_ready_fault.DBInstanceNotReadyFault.from_query(
+            raise capo_rds.errors.db_instance_not_ready_fault.DBInstanceNotReadyFault._from_query(
                 error_el, message, response=response
             )
         case "DBLogFileNotFoundFault":
-            raise capo_rds.errors.db_log_file_not_found_fault.DBLogFileNotFoundFault.from_query(
+            raise capo_rds.errors.db_log_file_not_found_fault.DBLogFileNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DownloadDBLogFilePortionResult")
-    out: capo_rds.types.download_db_log_file_portion_details.DownloadDBLogFilePortionDetails = capo_rds.types.download_db_log_file_portion_details.deserialize_query(
+    out: capo_rds.types.download_db_log_file_portion_details.DownloadDBLogFilePortionDetails = capo_rds.types.download_db_log_file_portion_details._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DownloadDBLogFilePortionResult")
-    out: capo_rds.types.download_db_log_file_portion_details.DownloadDBLogFilePortionDetails = capo_rds.types.download_db_log_file_portion_details.deserialize_query(
+    out: capo_rds.types.download_db_log_file_portion_details.DownloadDBLogFilePortionDetails = capo_rds.types.download_db_log_file_portion_details._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DownloadDBLogFilePortion"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.download_db_log_file_portion_message.serialize_query(
+    capo_rds.types.download_db_log_file_portion_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

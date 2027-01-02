@@ -14,7 +14,7 @@ class DescribeAcceleratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAcceleratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAcceleratorRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     return out

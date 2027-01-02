@@ -8,6 +8,6 @@ class ResetCacheOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetCacheOutput:
+def _deserialize_json(data: dict) -> ResetCacheOutput:
     out: ResetCacheOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -113,11 +113,11 @@ class Membership:
         ) -> dict[str, Any]:
             import capo_security_ir.types.create_membership_request
 
-            return capo_security_ir.types.create_membership_request.redact_sensitive(
+            return capo_security_ir.types.create_membership_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMembership", redact_input=_redact_input),
         )
@@ -191,11 +191,11 @@ class Membership:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_membership_response
 
-            return capo_security_ir.types.get_membership_response.redact_sensitive(
+            return capo_security_ir.types.get_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMembership", redact_output=_redact_output),
         )
@@ -277,11 +277,11 @@ class Membership:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_membership_request
 
-            return capo_security_ir.types.update_membership_request.redact_sensitive(
+            return capo_security_ir.types.update_membership_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateMembership", redact_input=_redact_input),
         )
@@ -354,7 +354,7 @@ class Membership:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_security_ir.types.list_memberships_request.ListMembershipsRequest = {}
@@ -416,7 +416,7 @@ class Membership:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetMemberAccountDetails")
         )
         input_: capo_security_ir.types.batch_get_member_account_details_request.BatchGetMemberAccountDetailsRequest = {
@@ -475,7 +475,7 @@ class Membership:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelMembership")
         )
         input_: capo_security_ir.types.cancel_membership_request.CancelMembershipRequest = {
@@ -539,7 +539,7 @@ class Membership:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFindingMetrics")
         )
         input_: capo_security_ir.types.get_finding_metrics_request.GetFindingMetricsRequest = {
@@ -622,11 +622,11 @@ class AsyncMembership:
         ) -> dict[str, Any]:
             import capo_security_ir.types.create_membership_request
 
-            return capo_security_ir.types.create_membership_request.redact_sensitive(
+            return capo_security_ir.types.create_membership_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMembership", redact_input=_redact_input),
         )
@@ -701,11 +701,11 @@ class AsyncMembership:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_membership_response
 
-            return capo_security_ir.types.get_membership_response.redact_sensitive(
+            return capo_security_ir.types.get_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMembership", redact_output=_redact_output),
         )
@@ -788,11 +788,11 @@ class AsyncMembership:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_membership_request
 
-            return capo_security_ir.types.update_membership_request.redact_sensitive(
+            return capo_security_ir.types.update_membership_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateMembership", redact_input=_redact_input),
         )
@@ -866,7 +866,7 @@ class AsyncMembership:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_security_ir.types.list_memberships_request.ListMembershipsRequest = {}
@@ -929,7 +929,7 @@ class AsyncMembership:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetMemberAccountDetails")
         )
         input_: capo_security_ir.types.batch_get_member_account_details_request.BatchGetMemberAccountDetailsRequest = {
@@ -989,7 +989,7 @@ class AsyncMembership:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelMembership")
         )
         input_: capo_security_ir.types.cancel_membership_request.CancelMembershipRequest = {
@@ -1054,7 +1054,7 @@ class AsyncMembership:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFindingMetrics")
         )
         input_: capo_security_ir.types.get_finding_metrics_request.GetFindingMetricsRequest = {

@@ -24,7 +24,9 @@ CaCertificatesBundleSource: TypeAlias = (
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CaCertificatesBundleSource, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: CaCertificatesBundleSource, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     if "$unknown" in value:
         raise SerializationError(
@@ -33,7 +35,7 @@ def serialize_xml(value: CaCertificatesBundleSource, parent: Element, tag: str) 
     elif "CaCertificatesBundleS3Location" in value:
         import capo_cloudfront.types.ca_certificates_bundle_s3_location
 
-        capo_cloudfront.types.ca_certificates_bundle_s3_location.serialize_xml(
+        capo_cloudfront.types.ca_certificates_bundle_s3_location._serialize_xml(
             value["CaCertificatesBundleS3Location"],
             el,
             "CaCertificatesBundleS3Location",

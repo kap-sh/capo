@@ -9,9 +9,9 @@ TileOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TileOrder) -> str:
+def _serialize_json(value: TileOrder) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TileOrder:
+def _deserialize_json(data: str) -> TileOrder:
     return cast(TileOrder, data)

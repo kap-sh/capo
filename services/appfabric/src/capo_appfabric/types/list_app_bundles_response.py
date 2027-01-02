@@ -19,13 +19,13 @@ class ListAppBundlesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppBundlesResponse:
+def _deserialize_json(data: dict) -> ListAppBundlesResponse:
     out: ListAppBundlesResponse = {}  # type: ignore[typeddict-item]
     if data.get("appBundleSummaryList") is not None:
         import capo_appfabric.types.app_bundle_summary_list
 
         out["app_bundle_summary_list"] = (
-            capo_appfabric.types.app_bundle_summary_list.deserialize_json(
+            capo_appfabric.types.app_bundle_summary_list._deserialize_json(
                 data["appBundleSummaryList"]
             )
         )

@@ -17,14 +17,14 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Account) -> dict:
+def _serialize_json(value: Account) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["EmailAddress"] = value["email_address"]
     return out
 
 
-def redact_sensitive(value: Account) -> dict[str, Any]:
+def _redact_sensitive(value: Account) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

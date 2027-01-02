@@ -21,7 +21,7 @@ class OpenSearchDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> OpenSearchDataSource:
     out: OpenSearchDataSource = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceName") is not None:
         out["data_source_name"] = data["dataSourceName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchDataSource:
         import capo_cloudwatch_logs.types.open_search_resource_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_resource_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

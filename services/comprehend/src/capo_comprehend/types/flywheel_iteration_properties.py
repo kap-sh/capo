@@ -54,7 +54,7 @@ class FlywheelIterationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
+def _deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
     out: FlywheelIterationProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
         out["flywheel_arn"] = data["FlywheelArn"]
@@ -63,20 +63,22 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.flywheel_iteration_status
 
         out["status"] = (
-            capo_comprehend.types.flywheel_iteration_status.deserialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_iteration_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -88,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
         import capo_comprehend.types.flywheel_model_evaluation_metrics
 
         out["evaluated_model_metrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.deserialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_model_evaluation_metrics._deserialize_aws_json_1_1(
                 data["EvaluatedModelMetrics"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
         import capo_comprehend.types.flywheel_model_evaluation_metrics
 
         out["trained_model_metrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.deserialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_model_evaluation_metrics._deserialize_aws_json_1_1(
                 data["TrainedModelMetrics"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FlywheelIterationProperties:
+def _deserialize_cbor(data: dict) -> FlywheelIterationProperties:
     out: FlywheelIterationProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
         out["flywheel_arn"] = data["FlywheelArn"]
@@ -117,20 +119,20 @@ def deserialize_cbor(data: dict) -> FlywheelIterationProperties:
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.flywheel_iteration_status
 
         out["status"] = (
-            capo_comprehend.types.flywheel_iteration_status.deserialize_cbor(
+            capo_comprehend.types.flywheel_iteration_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -142,7 +144,7 @@ def deserialize_cbor(data: dict) -> FlywheelIterationProperties:
         import capo_comprehend.types.flywheel_model_evaluation_metrics
 
         out["evaluated_model_metrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.deserialize_cbor(
+            capo_comprehend.types.flywheel_model_evaluation_metrics._deserialize_cbor(
                 data["EvaluatedModelMetrics"]
             )
         )
@@ -152,7 +154,7 @@ def deserialize_cbor(data: dict) -> FlywheelIterationProperties:
         import capo_comprehend.types.flywheel_model_evaluation_metrics
 
         out["trained_model_metrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.deserialize_cbor(
+            capo_comprehend.types.flywheel_model_evaluation_metrics._deserialize_cbor(
                 data["TrainedModelMetrics"]
             )
         )

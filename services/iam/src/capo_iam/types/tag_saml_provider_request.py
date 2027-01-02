@@ -17,13 +17,13 @@ class TagSAMLProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TagSAMLProviderRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}SAMLProviderArn", str(value["saml_provider_arn"])))
     import capo_iam.types.tag_list_type
 
-    capo_iam.types.tag_list_type.serialize_query(
+    capo_iam.types.tag_list_type._serialize_query(
         value["tags"], pairs, f"{key_prefix}Tags"
     )

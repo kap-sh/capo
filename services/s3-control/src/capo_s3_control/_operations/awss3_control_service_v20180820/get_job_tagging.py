@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InternalServiceException":
-            raise capo_s3_control.errors.internal_service_exception.InternalServiceException.from_xml(
+            raise capo_s3_control.errors.internal_service_exception.InternalServiceException._from_xml(
                 error_el, message, response=response
             )
         case "NotFoundException":
-            raise capo_s3_control.errors.not_found_exception.NotFoundException.from_xml(
+            raise capo_s3_control.errors.not_found_exception.NotFoundException._from_xml(
                 error_el, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException.from_xml(
+            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.get_job_tagging_result.GetJobTaggingResult:
     out: capo_s3_control.types.get_job_tagging_result.GetJobTaggingResult = (
-        capo_s3_control.types.get_job_tagging_result.deserialize_xml(
+        capo_s3_control.types.get_job_tagging_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.get_job_tagging_result.GetJobTaggingResult:
     out: capo_s3_control.types.get_job_tagging_result.GetJobTaggingResult = (
-        capo_s3_control.types.get_job_tagging_result.deserialize_xml(
+        capo_s3_control.types.get_job_tagging_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )

@@ -28,12 +28,12 @@ PrivacyBudget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivacyBudget:
+def _deserialize_json(data: dict) -> PrivacyBudget:
     if data.get("differentialPrivacy") is not None:
         import capo_cleanrooms.types.differential_privacy_privacy_budget
 
         return {
-            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_privacy_budget.deserialize_json(
+            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_privacy_budget._deserialize_json(
                 data["differentialPrivacy"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> PrivacyBudget:
         import capo_cleanrooms.types.access_budget
 
         return {
-            "accessBudget": capo_cleanrooms.types.access_budget.deserialize_json(
+            "accessBudget": capo_cleanrooms.types.access_budget._deserialize_json(
                 data["accessBudget"]
             )
         }

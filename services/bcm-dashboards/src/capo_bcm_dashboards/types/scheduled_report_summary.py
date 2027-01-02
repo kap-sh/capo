@@ -38,7 +38,7 @@ class ScheduledReportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduledReportSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledReportSummary:
     out: ScheduledReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReportSummary:
         import capo_bcm_dashboards.types.schedule_state
 
         out["state"] = (
-            capo_bcm_dashboards.types.schedule_state.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.schedule_state._deserialize_aws_json_1_0(
                 data["state"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReportSummary:
         import capo_bcm_dashboards.types.health_status
 
         out["health_status"] = (
-            capo_bcm_dashboards.types.health_status.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.health_status._deserialize_aws_json_1_0(
                 data["healthStatus"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledReportSummary:
         import capo_bcm_dashboards.types.widget_id_list
 
         out["widget_ids"] = (
-            capo_bcm_dashboards.types.widget_id_list.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.widget_id_list._deserialize_aws_json_1_0(
                 data["widgetIds"]
             )
         )

@@ -9,5 +9,5 @@ SourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SourceType:
+def _deserialize_json(data: str) -> SourceType:
     return cast(SourceType, data)

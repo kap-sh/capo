@@ -11,5 +11,5 @@ ReviewTemplateLensAliases: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplateLensAliases) -> list:
+def _serialize_json(value: ReviewTemplateLensAliases) -> list:
     return list(value)

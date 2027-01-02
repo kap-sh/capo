@@ -14,7 +14,7 @@ class DescribeDataTransformationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeDataTransformationJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeDataTransformationJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out

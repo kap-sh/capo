@@ -19,11 +19,11 @@ class StartMemoryExtractionJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMemoryExtractionJobInput) -> dict:
+def _serialize_json(value: StartMemoryExtractionJobInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.extraction_job
 
-    out["extractionJob"] = capo_bedrock_agentcore.types.extraction_job.serialize_json(
+    out["extractionJob"] = capo_bedrock_agentcore.types.extraction_job._serialize_json(
         value["extraction_job"]
     )
     if "client_token" in value:

@@ -25,7 +25,7 @@ class AttachDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachDataSourceResponse:
+def _deserialize_json(data: dict) -> AttachDataSourceResponse:
     out: AttachDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:
         out["attachment_id"] = data["attachmentId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> AttachDataSourceResponse:
         import capo_opensearch.types.data_source_attachment_status
 
         out["status"] = (
-            capo_opensearch.types.data_source_attachment_status.deserialize_json(
+            capo_opensearch.types.data_source_attachment_status._deserialize_json(
                 data["status"]
             )
         )

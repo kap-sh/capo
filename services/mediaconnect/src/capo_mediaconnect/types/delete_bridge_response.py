@@ -9,7 +9,7 @@ class DeleteBridgeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBridgeResponse:
+def _deserialize_json(data: dict) -> DeleteBridgeResponse:
     out: DeleteBridgeResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:
         out["bridge_arn"] = data["bridgeArn"]

@@ -17,12 +17,12 @@ class SegmentTypeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SegmentTypeInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SegmentTypeInfo:
     out: SegmentTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_rekognition.types.segment_type
 
-        out["type"] = capo_rekognition.types.segment_type.deserialize_aws_json_1_1(
+        out["type"] = capo_rekognition.types.segment_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("ModelVersion") is not None:

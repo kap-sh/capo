@@ -17,7 +17,7 @@ class GetMaintenanceWindowTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMaintenanceWindowTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMaintenanceWindowTaskRequest) -> dict:
     out: dict = {}
     out["WindowId"] = value["window_id"]
     out["WindowTaskId"] = value["window_task_id"]

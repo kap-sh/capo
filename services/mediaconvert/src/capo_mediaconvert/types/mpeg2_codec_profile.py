@@ -10,9 +10,9 @@ Mpeg2CodecProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2CodecProfile) -> str:
+def _serialize_json(value: Mpeg2CodecProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2CodecProfile:
+def _deserialize_json(data: str) -> Mpeg2CodecProfile:
     return cast(Mpeg2CodecProfile, data)

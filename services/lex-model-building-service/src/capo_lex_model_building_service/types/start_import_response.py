@@ -40,7 +40,7 @@ class StartImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartImportResponse:
+def _deserialize_json(data: dict) -> StartImportResponse:
     out: StartImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> StartImportResponse:
         import capo_lex_model_building_service.types.resource_type
 
         out["resource_type"] = (
-            capo_lex_model_building_service.types.resource_type.deserialize_json(
+            capo_lex_model_building_service.types.resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StartImportResponse:
         import capo_lex_model_building_service.types.merge_strategy
 
         out["merge_strategy"] = (
-            capo_lex_model_building_service.types.merge_strategy.deserialize_json(
+            capo_lex_model_building_service.types.merge_strategy._deserialize_json(
                 data["mergeStrategy"]
             )
         )
@@ -66,21 +66,21 @@ def deserialize_json(data: dict) -> StartImportResponse:
         import capo_lex_model_building_service.types.import_status
 
         out["import_status"] = (
-            capo_lex_model_building_service.types.import_status.deserialize_json(
+            capo_lex_model_building_service.types.import_status._deserialize_json(
                 data["importStatus"]
             )
         )
     if data.get("tags") is not None:
         import capo_lex_model_building_service.types.tag_list
 
-        out["tags"] = capo_lex_model_building_service.types.tag_list.deserialize_json(
+        out["tags"] = capo_lex_model_building_service.types.tag_list._deserialize_json(
             data["tags"]
         )
     if data.get("createdDate") is not None:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )

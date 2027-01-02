@@ -8,6 +8,6 @@ class DisassociateServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateServiceOutput:
+def _deserialize_json(data: dict) -> DisassociateServiceOutput:
     out: DisassociateServiceOutput = {}  # type: ignore[typeddict-item]
     return out

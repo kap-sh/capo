@@ -21,7 +21,7 @@ class GetIpamRoutingPolicyRegistrationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamRoutingPolicyRegistrationsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamRoutingPolicyRegistrationsResult:
     out: GetIpamRoutingPolicyRegistrationsResult = {}  # type: ignore[typeddict-item]
     child_ipam_routing_policy_registrations = el.find(
         "ipamRoutingPolicyRegistrationSet"
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetIpamRoutingPolicyRegistrationsResul
         import capo_ec2.types.ipam_routing_policy_registration_set
 
         out["ipam_routing_policy_registrations"] = (
-            capo_ec2.types.ipam_routing_policy_registration_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_routing_policy_registration_set._deserialize_ec2_query(
                 child_ipam_routing_policy_registrations
             )
         )

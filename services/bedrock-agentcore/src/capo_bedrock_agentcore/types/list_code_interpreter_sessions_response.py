@@ -17,13 +17,13 @@ class ListCodeInterpreterSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodeInterpreterSessionsResponse:
+def _deserialize_json(data: dict) -> ListCodeInterpreterSessionsResponse:
     out: ListCodeInterpreterSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bedrock_agentcore.types.code_interpreter_session_summaries
 
         out["items"] = (
-            capo_bedrock_agentcore.types.code_interpreter_session_summaries.deserialize_json(
+            capo_bedrock_agentcore.types.code_interpreter_session_summaries._deserialize_json(
                 data["items"]
             )
         )

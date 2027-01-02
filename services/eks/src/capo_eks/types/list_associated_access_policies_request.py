@@ -23,6 +23,6 @@ class ListAssociatedAccessPoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedAccessPoliciesRequest) -> dict:
+def _serialize_json(value: ListAssociatedAccessPoliciesRequest) -> dict:
     out: dict = {}
     return out

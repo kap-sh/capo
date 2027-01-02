@@ -8,11 +8,11 @@ class PublicTlsEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicTlsEncryptionConfiguration) -> dict:
+def _serialize_json(value: PublicTlsEncryptionConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> PublicTlsEncryptionConfiguration:
+def _deserialize_json(data: dict) -> PublicTlsEncryptionConfiguration:
     out: PublicTlsEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     return out

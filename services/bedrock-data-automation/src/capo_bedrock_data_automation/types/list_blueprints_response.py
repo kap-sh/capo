@@ -15,13 +15,13 @@ class ListBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBlueprintsResponse:
+def _deserialize_json(data: dict) -> ListBlueprintsResponse:
     out: ListBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("blueprints") is not None:
         import capo_bedrock_data_automation.types.blueprints
 
         out["blueprints"] = (
-            capo_bedrock_data_automation.types.blueprints.deserialize_json(
+            capo_bedrock_data_automation.types.blueprints._deserialize_json(
                 data["blueprints"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> ListBlueprintsResponse:
     return out
 
 
-def redact_sensitive(value: ListBlueprintsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListBlueprintsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blueprints" in value:
         import capo_bedrock_data_automation.types.blueprints
 
         out["blueprints"] = (
-            capo_bedrock_data_automation.types.blueprints.redact_sensitive(
+            capo_bedrock_data_automation.types.blueprints._redact_sensitive(
                 value["blueprints"]
             )
         )

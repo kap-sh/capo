@@ -14,7 +14,7 @@ class CreateRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateRuleSetResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateRuleSetResponse:
     out: CreateRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
         out["rule_set_id"] = data["RuleSetId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRuleSetResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateRuleSetResponse:
+def _deserialize_cbor(data: dict) -> CreateRuleSetResponse:
     out: CreateRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
         out["rule_set_id"] = data["RuleSetId"]

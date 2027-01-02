@@ -19,13 +19,13 @@ class ListEnabledProductsForImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnabledProductsForImportResponse:
+def _deserialize_json(data: dict) -> ListEnabledProductsForImportResponse:
     out: ListEnabledProductsForImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProductSubscriptions") is not None:
         import capo_securityhub.types.product_subscription_arn_list
 
         out["product_subscriptions"] = (
-            capo_securityhub.types.product_subscription_arn_list.deserialize_json(
+            capo_securityhub.types.product_subscription_arn_list._deserialize_json(
                 data["ProductSubscriptions"]
             )
         )

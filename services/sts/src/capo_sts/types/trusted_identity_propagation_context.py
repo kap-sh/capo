@@ -21,13 +21,13 @@ class TrustedIdentityPropagationContext(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrustedIdentityPropagationContext:
+def _deserialize_query(el: Element) -> TrustedIdentityPropagationContext:
     out: TrustedIdentityPropagationContext = {}  # type: ignore[typeddict-item]
     child_origin_identity = el.find("OriginIdentity")
     if child_origin_identity is not None:
         import capo_sts.types.origin_identity
 
-        out["origin_identity"] = capo_sts.types.origin_identity.deserialize_query(
+        out["origin_identity"] = capo_sts.types.origin_identity._deserialize_query(
             child_origin_identity
         )
     child_transaction_context = el.find("TransactionContext")
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> TrustedIdentityPropagationContext:
         import capo_sts.types.transaction_context
 
         out["transaction_context"] = (
-            capo_sts.types.transaction_context.deserialize_query(
+            capo_sts.types.transaction_context._deserialize_query(
                 child_transaction_context
             )
         )

@@ -14,7 +14,7 @@ class ScraperStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScraperStatus:
+def _deserialize_json(data: dict) -> ScraperStatus:
     out: ScraperStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]

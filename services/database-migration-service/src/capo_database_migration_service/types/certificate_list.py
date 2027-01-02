@@ -11,7 +11,7 @@ CertificateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CertificateList:
+def _deserialize_aws_json_1_1(data: list) -> CertificateList:
     import capo_database_migration_service.types.certificate
 
     out: CertificateList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CertificateList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.certificate.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.certificate._deserialize_aws_json_1_1(
                 item
             )
         )

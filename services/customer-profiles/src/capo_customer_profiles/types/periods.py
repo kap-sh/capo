@@ -9,21 +9,21 @@ Periods: TypeAlias = list["capo_customer_profiles.types.period.Period"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Periods) -> list:
+def _serialize_json(value: Periods) -> list:
     import capo_customer_profiles.types.period
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.period.serialize_json(item))
+        out.append(capo_customer_profiles.types.period._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Periods:
+def _deserialize_json(data: list) -> Periods:
     import capo_customer_profiles.types.period
 
     out: Periods = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.period.deserialize_json(item))
+        out.append(capo_customer_profiles.types.period._deserialize_json(item))
     return out

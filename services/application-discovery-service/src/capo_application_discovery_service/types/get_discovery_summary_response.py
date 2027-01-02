@@ -40,7 +40,7 @@ class GetDiscoverySummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
     out: GetDiscoverySummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("servers") is not None:
         out["servers"] = data["servers"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
         import capo_application_discovery_service.types.customer_agent_info
 
         out["agent_summary"] = (
-            capo_application_discovery_service.types.customer_agent_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.customer_agent_info._deserialize_aws_json_1_1(
                 data["agentSummary"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
         import capo_application_discovery_service.types.customer_connector_info
 
         out["connector_summary"] = (
-            capo_application_discovery_service.types.customer_connector_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.customer_connector_info._deserialize_aws_json_1_1(
                 data["connectorSummary"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
         import capo_application_discovery_service.types.customer_me_collector_info
 
         out["me_collector_summary"] = (
-            capo_application_discovery_service.types.customer_me_collector_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.customer_me_collector_info._deserialize_aws_json_1_1(
                 data["meCollectorSummary"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
         import capo_application_discovery_service.types.customer_agentless_collector_info
 
         out["agentless_collector_summary"] = (
-            capo_application_discovery_service.types.customer_agentless_collector_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.customer_agentless_collector_info._deserialize_aws_json_1_1(
                 data["agentlessCollectorSummary"]
             )
         )

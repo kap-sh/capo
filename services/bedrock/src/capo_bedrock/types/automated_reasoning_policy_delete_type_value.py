@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyDeleteTypeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDeleteTypeValue) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyDeleteTypeValue) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeValue:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDeleteTypeValue:
     out: AutomatedReasoningPolicyDeleteTypeValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

@@ -6,10 +6,10 @@ UpdateStatus: TypeAlias = Literal["RESOLVED",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStatus) -> str:
+def _serialize_aws_json_1_1(value: UpdateStatus) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateStatus) -> str:
+def _serialize_cbor(value: UpdateStatus) -> str:
     return value

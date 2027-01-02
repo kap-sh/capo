@@ -19,12 +19,12 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListUsersResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:
         import capo_kiro_admin.types.users
 
-        out["users"] = capo_kiro_admin.types.users.deserialize_aws_json_1_0(
+        out["users"] = capo_kiro_admin.types.users._deserialize_aws_json_1_0(
             data["users"]
         )
     else:
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListUsersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListUsersResponse:
+def _deserialize_cbor(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:
         import capo_kiro_admin.types.users
 
-        out["users"] = capo_kiro_admin.types.users.deserialize_cbor(data["users"])
+        out["users"] = capo_kiro_admin.types.users._deserialize_cbor(data["users"])
     else:
         out["users"] = []
     if data.get("nextToken") is not None:
@@ -48,10 +48,10 @@ def deserialize_cbor(data: dict) -> ListUsersResponse:
     return out
 
 
-def redact_sensitive(value: ListUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_kiro_admin.types.users
 
-        out["users"] = capo_kiro_admin.types.users.redact_sensitive(value["users"])
+        out["users"] = capo_kiro_admin.types.users._redact_sensitive(value["users"])
     return out

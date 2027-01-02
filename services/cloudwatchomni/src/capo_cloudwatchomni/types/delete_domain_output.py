@@ -8,6 +8,6 @@ class DeleteDomainOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteDomainOutput:
+def _deserialize_cbor(data: dict) -> DeleteDomainOutput:
     out: DeleteDomainOutput = {}  # type: ignore[typeddict-item]
     return out

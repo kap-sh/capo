@@ -16,12 +16,12 @@ class AddWorkingStorageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddWorkingStorageInput) -> dict:
+def _serialize_aws_json_1_1(value: AddWorkingStorageInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     import capo_storage_gateway.types.disk_ids
 
-    out["DiskIds"] = capo_storage_gateway.types.disk_ids.serialize_aws_json_1_1(
+    out["DiskIds"] = capo_storage_gateway.types.disk_ids._serialize_aws_json_1_1(
         value["disk_ids"]
     )
     return out

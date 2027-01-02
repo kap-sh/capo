@@ -22,9 +22,9 @@ ApiCacheType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiCacheType) -> str:
+def _serialize_json(value: ApiCacheType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApiCacheType:
+def _deserialize_json(data: str) -> ApiCacheType:
     return cast(ApiCacheType, data)

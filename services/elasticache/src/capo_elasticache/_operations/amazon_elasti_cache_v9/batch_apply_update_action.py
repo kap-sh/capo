@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "ServiceUpdateNotFoundFault":
-            raise capo_elasticache.errors.service_update_not_found_fault.ServiceUpdateNotFoundFault.from_query(
+            raise capo_elasticache.errors.service_update_not_found_fault.ServiceUpdateNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
 ) -> capo_elasticache.types.update_action_results_message.UpdateActionResultsMessage:
     root = fromstring(response.read())
     result = root.find("BatchApplyUpdateActionResult")
-    out: capo_elasticache.types.update_action_results_message.UpdateActionResultsMessage = capo_elasticache.types.update_action_results_message.deserialize_query(
+    out: capo_elasticache.types.update_action_results_message.UpdateActionResultsMessage = capo_elasticache.types.update_action_results_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -66,7 +66,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.update_action_results_message.UpdateActionResultsMessage:
     root = fromstring(await response.aread())
     result = root.find("BatchApplyUpdateActionResult")
-    out: capo_elasticache.types.update_action_results_message.UpdateActionResultsMessage = capo_elasticache.types.update_action_results_message.deserialize_query(
+    out: capo_elasticache.types.update_action_results_message.UpdateActionResultsMessage = capo_elasticache.types.update_action_results_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "BatchApplyUpdateAction"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.batch_apply_update_action_message.serialize_query(
+    capo_elasticache.types.batch_apply_update_action_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

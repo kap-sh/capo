@@ -71,24 +71,24 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.job_type
 
-    out["JobType"] = capo_snowball.types.job_type.serialize_aws_json_1_1(
+    out["JobType"] = capo_snowball.types.job_type._serialize_aws_json_1_1(
         value["job_type"]
     )
     if "resources" in value:
         import capo_snowball.types.job_resource
 
-        out["Resources"] = capo_snowball.types.job_resource.serialize_aws_json_1_1(
+        out["Resources"] = capo_snowball.types.job_resource._serialize_aws_json_1_1(
             value["resources"]
         )
     if "on_device_service_configuration" in value:
         import capo_snowball.types.on_device_service_configuration
 
         out["OnDeviceServiceConfiguration"] = (
-            capo_snowball.types.on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.on_device_service_configuration._serialize_aws_json_1_1(
                 value["on_device_service_configuration"]
             )
         )
@@ -101,18 +101,18 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         out["RoleARN"] = value["role_arn"]
     import capo_snowball.types.snowball_type
 
-    out["SnowballType"] = capo_snowball.types.snowball_type.serialize_aws_json_1_1(
+    out["SnowballType"] = capo_snowball.types.snowball_type._serialize_aws_json_1_1(
         value["snowball_type"]
     )
     import capo_snowball.types.shipping_option
 
-    out["ShippingOption"] = capo_snowball.types.shipping_option.serialize_aws_json_1_1(
+    out["ShippingOption"] = capo_snowball.types.shipping_option._serialize_aws_json_1_1(
         value["shipping_option"]
     )
     if "notification" in value:
         import capo_snowball.types.notification
 
-        out["Notification"] = capo_snowball.types.notification.serialize_aws_json_1_1(
+        out["Notification"] = capo_snowball.types.notification._serialize_aws_json_1_1(
             value["notification"]
         )
     if "forwarding_address_id" in value:
@@ -120,14 +120,14 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     if "tax_documents" in value:
         import capo_snowball.types.tax_documents
 
-        out["TaxDocuments"] = capo_snowball.types.tax_documents.serialize_aws_json_1_1(
+        out["TaxDocuments"] = capo_snowball.types.tax_documents._serialize_aws_json_1_1(
             value["tax_documents"]
         )
     if "remote_management" in value:
         import capo_snowball.types.remote_management
 
         out["RemoteManagement"] = (
-            capo_snowball.types.remote_management.serialize_aws_json_1_1(
+            capo_snowball.types.remote_management._serialize_aws_json_1_1(
                 value["remote_management"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_snowball.types.long_term_pricing_id_list
 
         out["LongTermPricingIds"] = (
-            capo_snowball.types.long_term_pricing_id_list.serialize_aws_json_1_1(
+            capo_snowball.types.long_term_pricing_id_list._serialize_aws_json_1_1(
                 value["long_term_pricing_ids"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_snowball.types.snowball_capacity
 
         out["SnowballCapacityPreference"] = (
-            capo_snowball.types.snowball_capacity.serialize_aws_json_1_1(
+            capo_snowball.types.snowball_capacity._serialize_aws_json_1_1(
                 value["snowball_capacity_preference"]
             )
         )
@@ -155,22 +155,22 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateClusterRequest) -> dict:
+def _serialize_cbor(value: CreateClusterRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.job_type
 
-    out["JobType"] = capo_snowball.types.job_type.serialize_cbor(value["job_type"])
+    out["JobType"] = capo_snowball.types.job_type._serialize_cbor(value["job_type"])
     if "resources" in value:
         import capo_snowball.types.job_resource
 
-        out["Resources"] = capo_snowball.types.job_resource.serialize_cbor(
+        out["Resources"] = capo_snowball.types.job_resource._serialize_cbor(
             value["resources"]
         )
     if "on_device_service_configuration" in value:
         import capo_snowball.types.on_device_service_configuration
 
         out["OnDeviceServiceConfiguration"] = (
-            capo_snowball.types.on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.on_device_service_configuration._serialize_cbor(
                 value["on_device_service_configuration"]
             )
         )
@@ -183,18 +183,18 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
         out["RoleARN"] = value["role_arn"]
     import capo_snowball.types.snowball_type
 
-    out["SnowballType"] = capo_snowball.types.snowball_type.serialize_cbor(
+    out["SnowballType"] = capo_snowball.types.snowball_type._serialize_cbor(
         value["snowball_type"]
     )
     import capo_snowball.types.shipping_option
 
-    out["ShippingOption"] = capo_snowball.types.shipping_option.serialize_cbor(
+    out["ShippingOption"] = capo_snowball.types.shipping_option._serialize_cbor(
         value["shipping_option"]
     )
     if "notification" in value:
         import capo_snowball.types.notification
 
-        out["Notification"] = capo_snowball.types.notification.serialize_cbor(
+        out["Notification"] = capo_snowball.types.notification._serialize_cbor(
             value["notification"]
         )
     if "forwarding_address_id" in value:
@@ -202,13 +202,13 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
     if "tax_documents" in value:
         import capo_snowball.types.tax_documents
 
-        out["TaxDocuments"] = capo_snowball.types.tax_documents.serialize_cbor(
+        out["TaxDocuments"] = capo_snowball.types.tax_documents._serialize_cbor(
             value["tax_documents"]
         )
     if "remote_management" in value:
         import capo_snowball.types.remote_management
 
-        out["RemoteManagement"] = capo_snowball.types.remote_management.serialize_cbor(
+        out["RemoteManagement"] = capo_snowball.types.remote_management._serialize_cbor(
             value["remote_management"]
         )
     if "initial_cluster_size" in value:
@@ -219,7 +219,7 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
         import capo_snowball.types.long_term_pricing_id_list
 
         out["LongTermPricingIds"] = (
-            capo_snowball.types.long_term_pricing_id_list.serialize_cbor(
+            capo_snowball.types.long_term_pricing_id_list._serialize_cbor(
                 value["long_term_pricing_ids"]
             )
         )
@@ -227,7 +227,7 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
         import capo_snowball.types.snowball_capacity
 
         out["SnowballCapacityPreference"] = (
-            capo_snowball.types.snowball_capacity.serialize_cbor(
+            capo_snowball.types.snowball_capacity._serialize_cbor(
                 value["snowball_capacity_preference"]
             )
         )

@@ -19,7 +19,7 @@ class AgentCoreHarnessReplyEngine(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgentCoreHarnessReplyEngine) -> dict:
+def _serialize_aws_json_1_0(value: AgentCoreHarnessReplyEngine) -> dict:
     out: dict = {}
     out["AgentHarnessArn"] = value["agent_harness_arn"]
     if "harness_qualifier" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: AgentCoreHarnessReplyEngine) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AgentCoreHarnessReplyEngine:
+def _deserialize_aws_json_1_0(data: dict) -> AgentCoreHarnessReplyEngine:
     out: AgentCoreHarnessReplyEngine = {}  # type: ignore[typeddict-item]
     if data.get("AgentHarnessArn") is not None:
         out["agent_harness_arn"] = data["AgentHarnessArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgentCoreHarnessReplyEngine:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentCoreHarnessReplyEngine) -> dict:
+def _serialize_cbor(value: AgentCoreHarnessReplyEngine) -> dict:
     out: dict = {}
     out["AgentHarnessArn"] = value["agent_harness_arn"]
     if "harness_qualifier" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: AgentCoreHarnessReplyEngine) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AgentCoreHarnessReplyEngine:
+def _deserialize_cbor(data: dict) -> AgentCoreHarnessReplyEngine:
     out: AgentCoreHarnessReplyEngine = {}  # type: ignore[typeddict-item]
     if data.get("AgentHarnessArn") is not None:
         out["agent_harness_arn"] = data["AgentHarnessArn"]

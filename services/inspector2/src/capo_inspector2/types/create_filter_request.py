@@ -31,21 +31,21 @@ class CreateFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFilterRequest) -> dict:
+def _serialize_json(value: CreateFilterRequest) -> dict:
     out: dict = {}
     out["action"] = value["action"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_inspector2.types.filter_criteria
 
-    out["filterCriteria"] = capo_inspector2.types.filter_criteria.serialize_json(
+    out["filterCriteria"] = capo_inspector2.types.filter_criteria._serialize_json(
         value["filter_criteria"]
     )
     out["name"] = value["name"]
     if "tags" in value:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._serialize_json(value["tags"])
     if "reason" in value:
         out["reason"] = value["reason"]
     return out

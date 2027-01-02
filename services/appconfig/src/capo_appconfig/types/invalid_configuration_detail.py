@@ -22,7 +22,7 @@ class InvalidConfigurationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidConfigurationDetail:
+def _deserialize_json(data: dict) -> InvalidConfigurationDetail:
     out: InvalidConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("Constraint") is not None:
         out["constraint"] = data["Constraint"]

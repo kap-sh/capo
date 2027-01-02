@@ -7,9 +7,9 @@ BrokerAZDistribution: TypeAlias = Literal["DEFAULT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerAZDistribution) -> str:
+def _serialize_json(value: BrokerAZDistribution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BrokerAZDistribution:
+def _deserialize_json(data: str) -> BrokerAZDistribution:
     return cast(BrokerAZDistribution, data)

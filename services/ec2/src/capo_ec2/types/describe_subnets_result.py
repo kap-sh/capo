@@ -19,7 +19,7 @@ class DescribeSubnetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSubnetsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSubnetsResult:
     out: DescribeSubnetsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,5 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeSubnetsResult:
     if child_subnets is not None:
         import capo_ec2.types.subnet_list
 
-        out["subnets"] = capo_ec2.types.subnet_list.deserialize_ec2_query(child_subnets)
+        out["subnets"] = capo_ec2.types.subnet_list._deserialize_ec2_query(
+            child_subnets
+        )
     return out

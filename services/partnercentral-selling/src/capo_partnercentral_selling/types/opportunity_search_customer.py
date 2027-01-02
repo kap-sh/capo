@@ -16,26 +16,26 @@ class OpportunitySearchCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchCustomer:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchCustomer:
     out: OpportunitySearchCustomer = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         import capo_partnercentral_selling.types.opportunity_search_account
 
         out["account"] = (
-            capo_partnercentral_selling.types.opportunity_search_account.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_account._deserialize_aws_json_1_0(
                 data["Account"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchCustomer) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchCustomer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_partnercentral_selling.types.opportunity_search_account
 
         out["account"] = (
-            capo_partnercentral_selling.types.opportunity_search_account.redact_sensitive(
+            capo_partnercentral_selling.types.opportunity_search_account._redact_sensitive(
                 value["account"]
             )
         )

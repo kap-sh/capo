@@ -26,13 +26,13 @@ class OnDemandCapacityReservationOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnDemandCapacityReservationOptions) -> dict:
+def _serialize_aws_json_1_1(value: OnDemandCapacityReservationOptions) -> dict:
     out: dict = {}
     if "usage_strategy" in value:
         import capo_emr.types.on_demand_capacity_reservation_usage_strategy
 
         out["UsageStrategy"] = (
-            capo_emr.types.on_demand_capacity_reservation_usage_strategy.serialize_aws_json_1_1(
+            capo_emr.types.on_demand_capacity_reservation_usage_strategy._serialize_aws_json_1_1(
                 value["usage_strategy"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: OnDemandCapacityReservationOptions) -> dict:
         import capo_emr.types.on_demand_capacity_reservation_preference
 
         out["CapacityReservationPreference"] = (
-            capo_emr.types.on_demand_capacity_reservation_preference.serialize_aws_json_1_1(
+            capo_emr.types.on_demand_capacity_reservation_preference._serialize_aws_json_1_1(
                 value["capacity_reservation_preference"]
             )
         )
@@ -51,13 +51,13 @@ def serialize_aws_json_1_1(value: OnDemandCapacityReservationOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnDemandCapacityReservationOptions:
+def _deserialize_aws_json_1_1(data: dict) -> OnDemandCapacityReservationOptions:
     out: OnDemandCapacityReservationOptions = {}  # type: ignore[typeddict-item]
     if data.get("UsageStrategy") is not None:
         import capo_emr.types.on_demand_capacity_reservation_usage_strategy
 
         out["usage_strategy"] = (
-            capo_emr.types.on_demand_capacity_reservation_usage_strategy.deserialize_aws_json_1_1(
+            capo_emr.types.on_demand_capacity_reservation_usage_strategy._deserialize_aws_json_1_1(
                 data["UsageStrategy"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnDemandCapacityReservationOptions:
         import capo_emr.types.on_demand_capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_emr.types.on_demand_capacity_reservation_preference.deserialize_aws_json_1_1(
+            capo_emr.types.on_demand_capacity_reservation_preference._deserialize_aws_json_1_1(
                 data["CapacityReservationPreference"]
             )
         )

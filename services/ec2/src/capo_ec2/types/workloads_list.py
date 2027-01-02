@@ -11,14 +11,14 @@ WorkloadsList: TypeAlias = list["capo_ec2.types.workload.Workload"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> WorkloadsList:
+def _deserialize_ec2_query(el: Element) -> WorkloadsList:
     out: WorkloadsList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> WorkloadsList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> WorkloadsList:
     out: WorkloadsList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

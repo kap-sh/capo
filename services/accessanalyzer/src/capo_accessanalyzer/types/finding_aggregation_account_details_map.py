@@ -6,7 +6,7 @@ FindingAggregationAccountDetailsMap: TypeAlias = dict["str", "int"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingAggregationAccountDetailsMap:
+def _deserialize_json(data: dict) -> FindingAggregationAccountDetailsMap:
     out: FindingAggregationAccountDetailsMap = {}
     for key, value in data.items():
         if value is None:

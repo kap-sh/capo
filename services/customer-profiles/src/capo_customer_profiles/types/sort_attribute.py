@@ -25,31 +25,31 @@ class SortAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortAttribute) -> dict:
+def _serialize_json(value: SortAttribute) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "data_type" in value:
         import capo_customer_profiles.types.segment_sort_data_type
 
         out["DataType"] = (
-            capo_customer_profiles.types.segment_sort_data_type.serialize_json(
+            capo_customer_profiles.types.segment_sort_data_type._serialize_json(
                 value["data_type"]
             )
         )
     import capo_customer_profiles.types.segment_sort_order
 
-    out["Order"] = capo_customer_profiles.types.segment_sort_order.serialize_json(
+    out["Order"] = capo_customer_profiles.types.segment_sort_order._serialize_json(
         value["order"]
     )
     import capo_customer_profiles.types.sort_attribute_type
 
-    out["Type"] = capo_customer_profiles.types.sort_attribute_type.serialize_json(
+    out["Type"] = capo_customer_profiles.types.sort_attribute_type._serialize_json(
         value.get("type", "PROFILE")
     )
     return out
 
 
-def deserialize_json(data: dict) -> SortAttribute:
+def _deserialize_json(data: dict) -> SortAttribute:
     out: SortAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -59,15 +59,17 @@ def deserialize_json(data: dict) -> SortAttribute:
         import capo_customer_profiles.types.segment_sort_data_type
 
         out["data_type"] = (
-            capo_customer_profiles.types.segment_sort_data_type.deserialize_json(
+            capo_customer_profiles.types.segment_sort_data_type._deserialize_json(
                 data["DataType"]
             )
         )
     if data.get("Order") is not None:
         import capo_customer_profiles.types.segment_sort_order
 
-        out["order"] = capo_customer_profiles.types.segment_sort_order.deserialize_json(
-            data["Order"]
+        out["order"] = (
+            capo_customer_profiles.types.segment_sort_order._deserialize_json(
+                data["Order"]
+            )
         )
     else:
         import typing
@@ -78,8 +80,10 @@ def deserialize_json(data: dict) -> SortAttribute:
     if data.get("Type") is not None:
         import capo_customer_profiles.types.sort_attribute_type
 
-        out["type"] = capo_customer_profiles.types.sort_attribute_type.deserialize_json(
-            data["Type"]
+        out["type"] = (
+            capo_customer_profiles.types.sort_attribute_type._deserialize_json(
+                data["Type"]
+            )
         )
     else:
         out["type"] = "PROFILE"

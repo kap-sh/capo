@@ -46,27 +46,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_connecthealth.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_connecthealth.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_connecthealth.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_connecthealth.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_connecthealth.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_connecthealth.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_connecthealth.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_connecthealth.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_connecthealth.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_connecthealth.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_connecthealth.errors.validation_exception.ValidationException.from_json(
+            raise capo_connecthealth.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_connecthealth.types.start_medical_scribe_listening_session_output.StartMedicalScribeListeningSessionOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_connecthealth.types.medical_scribe_output_stream.deserialize_event_json,
+        capo_connecthealth.types.medical_scribe_output_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -97,7 +97,7 @@ def handle_response(
         out["request_id"] = response.headers["x-amzn-request-id"]
     if "x-amzn-medscribe-language-code" in response.headers:
         out["language_code"] = (
-            capo_connecthealth.types.medical_scribe_language_code.deserialize_json(
+            capo_connecthealth.types.medical_scribe_language_code._deserialize_json(
                 response.headers["x-amzn-medscribe-language-code"]
             )
         )
@@ -107,7 +107,7 @@ def handle_response(
         )
     if "x-amzn-medscribe-media-encoding" in response.headers:
         out["media_encoding"] = (
-            capo_connecthealth.types.medical_scribe_media_encoding.deserialize_json(
+            capo_connecthealth.types.medical_scribe_media_encoding._deserialize_json(
                 response.headers["x-amzn-medscribe-media-encoding"]
             )
         )
@@ -119,7 +119,7 @@ async def async_handle_response(
 ) -> capo_connecthealth.types.start_medical_scribe_listening_session_output.StartMedicalScribeListeningSessionOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_connecthealth.types.medical_scribe_output_stream.deserialize_event_json,
+        capo_connecthealth.types.medical_scribe_output_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -138,7 +138,7 @@ async def async_handle_response(
         out["request_id"] = response.headers["x-amzn-request-id"]
     if "x-amzn-medscribe-language-code" in response.headers:
         out["language_code"] = (
-            capo_connecthealth.types.medical_scribe_language_code.deserialize_json(
+            capo_connecthealth.types.medical_scribe_language_code._deserialize_json(
                 response.headers["x-amzn-medscribe-language-code"]
             )
         )
@@ -148,7 +148,7 @@ async def async_handle_response(
         )
     if "x-amzn-medscribe-media-encoding" in response.headers:
         out["media_encoding"] = (
-            capo_connecthealth.types.medical_scribe_media_encoding.deserialize_json(
+            capo_connecthealth.types.medical_scribe_media_encoding._deserialize_json(
                 response.headers["x-amzn-medscribe-media-encoding"]
             )
         )
@@ -209,7 +209,7 @@ def build_request(
         headers["x-amzn-medscribe-subscription-id"] = input_["subscription_id"]
     if "language_code" in input_:
         headers["x-amzn-medscribe-language-code"] = (
-            capo_connecthealth.types.medical_scribe_language_code.serialize_json(
+            capo_connecthealth.types.medical_scribe_language_code._serialize_json(
                 input_["language_code"]
             )
         )
@@ -217,14 +217,14 @@ def build_request(
         headers["x-amzn-medscribe-sample-rate"] = str(input_["media_sample_rate_hertz"])
     if "media_encoding" in input_:
         headers["x-amzn-medscribe-media-encoding"] = (
-            capo_connecthealth.types.medical_scribe_media_encoding.serialize_json(
+            capo_connecthealth.types.medical_scribe_media_encoding._serialize_json(
                 input_["media_encoding"]
             )
         )
 
     body = capo_connecthealth._iter.map_sync_iterator(
         input_["input_stream"],
-        capo_connecthealth.types.medical_scribe_input_stream.serialize_event_json,
+        capo_connecthealth.types.medical_scribe_input_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -278,7 +278,7 @@ def async_build_request(
         headers["x-amzn-medscribe-subscription-id"] = input_["subscription_id"]
     if "language_code" in input_:
         headers["x-amzn-medscribe-language-code"] = (
-            capo_connecthealth.types.medical_scribe_language_code.serialize_json(
+            capo_connecthealth.types.medical_scribe_language_code._serialize_json(
                 input_["language_code"]
             )
         )
@@ -286,14 +286,14 @@ def async_build_request(
         headers["x-amzn-medscribe-sample-rate"] = str(input_["media_sample_rate_hertz"])
     if "media_encoding" in input_:
         headers["x-amzn-medscribe-media-encoding"] = (
-            capo_connecthealth.types.medical_scribe_media_encoding.serialize_json(
+            capo_connecthealth.types.medical_scribe_media_encoding._serialize_json(
                 input_["media_encoding"]
             )
         )
 
     body = capo_connecthealth._iter.map_async_iterator(
         input_["input_stream"],
-        capo_connecthealth.types.medical_scribe_input_stream.serialize_event_json,
+        capo_connecthealth.types.medical_scribe_input_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

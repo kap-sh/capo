@@ -36,7 +36,7 @@ class DescribeSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSchemaResponse:
+def _deserialize_json(data: dict) -> DescribeSchemaResponse:
     out: DescribeSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         out["content"] = data["Content"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DescribeSchemaResponse:
     if data.get("LastModified") is not None:
         import capo_schemas.types.__timestamp_iso8601
 
-        out["last_modified"] = capo_schemas.types.__timestamp_iso8601.deserialize_json(
+        out["last_modified"] = capo_schemas.types.__timestamp_iso8601._deserialize_json(
             data["LastModified"]
         )
     if data.get("SchemaArn") is not None:
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> DescribeSchemaResponse:
     if data.get("tags") is not None:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_schemas.types.tags._deserialize_json(data["tags"])
     if data.get("Type") is not None:
         out["type"] = data["Type"]
     if data.get("VersionCreatedDate") is not None:
         import capo_schemas.types.__timestamp_iso8601
 
         out["version_created_date"] = (
-            capo_schemas.types.__timestamp_iso8601.deserialize_json(
+            capo_schemas.types.__timestamp_iso8601._deserialize_json(
                 data["VersionCreatedDate"]
             )
         )

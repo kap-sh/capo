@@ -11,12 +11,12 @@ GroupStatusDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupStatusDetails:
+def _deserialize_json(data: list) -> GroupStatusDetails:
     import capo_qbusiness.types.group_status_detail
 
     out: GroupStatusDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.group_status_detail.deserialize_json(item))
+        out.append(capo_qbusiness.types.group_status_detail._deserialize_json(item))
     return out

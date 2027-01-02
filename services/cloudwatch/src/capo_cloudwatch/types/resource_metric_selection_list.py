@@ -13,18 +13,20 @@ ResourceMetricSelectionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceMetricSelectionList) -> list:
+def _serialize_aws_json_1_0(value: ResourceMetricSelectionList) -> list:
     import capo_cloudwatch.types.resource_metric_selection
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch.types.resource_metric_selection.serialize_aws_json_1_0(item)
+            capo_cloudwatch.types.resource_metric_selection._serialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ResourceMetricSelectionList:
+def _deserialize_aws_json_1_0(data: list) -> ResourceMetricSelectionList:
     import capo_cloudwatch.types.resource_metric_selection
 
     out: ResourceMetricSelectionList = []
@@ -32,7 +34,7 @@ def deserialize_aws_json_1_0(data: list) -> ResourceMetricSelectionList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.resource_metric_selection.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_metric_selection._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,7 +42,7 @@ def deserialize_aws_json_1_0(data: list) -> ResourceMetricSelectionList:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResourceMetricSelectionList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.resource_metric_selection
@@ -49,23 +51,23 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.resource_metric_selection.serialize_query(
+        capo_cloudwatch.types.resource_metric_selection._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> ResourceMetricSelectionList:
+def _deserialize_query(el: Element) -> ResourceMetricSelectionList:
     import capo_cloudwatch.types.resource_metric_selection
 
     out: ResourceMetricSelectionList = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.resource_metric_selection.deserialize_query(child)
+            capo_cloudwatch.types.resource_metric_selection._deserialize_query(child)
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ResourceMetricSelectionList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.resource_metric_selection
@@ -74,33 +76,35 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.resource_metric_selection.serialize_query(
+        capo_cloudwatch.types.resource_metric_selection._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ResourceMetricSelectionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ResourceMetricSelectionList:
     import capo_cloudwatch.types.resource_metric_selection
 
     out: ResourceMetricSelectionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.resource_metric_selection.deserialize_query(child)
+            capo_cloudwatch.types.resource_metric_selection._deserialize_query(child)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceMetricSelectionList) -> list:
+def _serialize_cbor(value: ResourceMetricSelectionList) -> list:
     import capo_cloudwatch.types.resource_metric_selection
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatch.types.resource_metric_selection.serialize_cbor(item))
+        out.append(
+            capo_cloudwatch.types.resource_metric_selection._serialize_cbor(item)
+        )
     return out
 
 
-def deserialize_cbor(data: list) -> ResourceMetricSelectionList:
+def _deserialize_cbor(data: list) -> ResourceMetricSelectionList:
     import capo_cloudwatch.types.resource_metric_selection
 
     out: ResourceMetricSelectionList = []
@@ -108,6 +112,6 @@ def deserialize_cbor(data: list) -> ResourceMetricSelectionList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.resource_metric_selection.deserialize_cbor(item)
+            capo_cloudwatch.types.resource_metric_selection._deserialize_cbor(item)
         )
     return out

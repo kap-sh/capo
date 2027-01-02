@@ -20,13 +20,13 @@ class CustomQuestionsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomQuestionsConfig) -> dict:
+def _serialize_json(value: CustomQuestionsConfig) -> dict:
     out: dict = {}
     if "shot" in value:
         import capo_elementalinference.types.question_set_reference
 
         out["shot"] = (
-            capo_elementalinference.types.question_set_reference.serialize_json(
+            capo_elementalinference.types.question_set_reference._serialize_json(
                 value["shot"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: CustomQuestionsConfig) -> dict:
         import capo_elementalinference.types.question_set_reference
 
         out["scene"] = (
-            capo_elementalinference.types.question_set_reference.serialize_json(
+            capo_elementalinference.types.question_set_reference._serialize_json(
                 value["scene"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomQuestionsConfig:
+def _deserialize_json(data: dict) -> CustomQuestionsConfig:
     out: CustomQuestionsConfig = {}  # type: ignore[typeddict-item]
     if data.get("shot") is not None:
         import capo_elementalinference.types.question_set_reference
 
         out["shot"] = (
-            capo_elementalinference.types.question_set_reference.deserialize_json(
+            capo_elementalinference.types.question_set_reference._deserialize_json(
                 data["shot"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CustomQuestionsConfig:
         import capo_elementalinference.types.question_set_reference
 
         out["scene"] = (
-            capo_elementalinference.types.question_set_reference.deserialize_json(
+            capo_elementalinference.types.question_set_reference._deserialize_json(
                 data["scene"]
             )
         )

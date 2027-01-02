@@ -14,7 +14,7 @@ class StartImportLabelsTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartImportLabelsTaskRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartImportLabelsTaskRunResponse:
     out: StartImportLabelsTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskRunId") is not None:
         out["task_run_id"] = data["TaskRunId"]

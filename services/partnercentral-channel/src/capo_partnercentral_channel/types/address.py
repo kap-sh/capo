@@ -30,7 +30,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Address) -> dict:
+def _serialize_aws_json_1_0(value: Address) -> dict:
     out: dict = {}
     out["city"] = value["city"]
     out["stateOrRegion"] = value["state_or_region"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: Address) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Address:
+def _deserialize_aws_json_1_0(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("city") is not None:
         out["city"] = data["city"]

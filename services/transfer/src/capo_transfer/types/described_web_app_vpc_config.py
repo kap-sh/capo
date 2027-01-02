@@ -20,12 +20,12 @@ class DescribedWebAppVpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppVpcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedWebAppVpcConfig:
     out: DescribedWebAppVpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_transfer.types.subnet_ids
 
-        out["subnet_ids"] = capo_transfer.types.subnet_ids.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_transfer.types.subnet_ids._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("VpcId") is not None:

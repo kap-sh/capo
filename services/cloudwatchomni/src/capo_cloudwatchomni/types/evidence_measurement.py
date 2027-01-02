@@ -45,7 +45,7 @@ class EvidenceMeasurement(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EvidenceMeasurement:
+def _deserialize_cbor(data: dict) -> EvidenceMeasurement:
     out: EvidenceMeasurement = {}  # type: ignore[typeddict-item]
     if data.get("quantity") is not None:
         out["quantity"] = data["quantity"]

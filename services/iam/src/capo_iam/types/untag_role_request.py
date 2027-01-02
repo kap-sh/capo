@@ -17,13 +17,13 @@ class UntagRoleRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UntagRoleRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}RoleName", str(value["role_name"])))
     import capo_iam.types.tag_key_list_type
 
-    capo_iam.types.tag_key_list_type.serialize_query(
+    capo_iam.types.tag_key_list_type._serialize_query(
         value["tag_keys"], pairs, f"{key_prefix}TagKeys"
     )

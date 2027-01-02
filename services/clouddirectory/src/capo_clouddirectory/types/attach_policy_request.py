@@ -19,16 +19,16 @@ class AttachPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachPolicyRequest) -> dict:
+def _serialize_json(value: AttachPolicyRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["PolicyReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["PolicyReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["policy_reference"]
     )
     import capo_clouddirectory.types.object_reference
 
-    out["ObjectReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["ObjectReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["object_reference"]
     )
     return out

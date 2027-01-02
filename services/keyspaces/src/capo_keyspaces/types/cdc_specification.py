@@ -25,7 +25,7 @@ class CdcSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CdcSpecification) -> dict:
+def _serialize_aws_json_1_0(value: CdcSpecification) -> dict:
     out: dict = {}
     out["status"] = value["status"]
     if "view_type" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: CdcSpecification) -> dict:
     if "tags" in value:
         import capo_keyspaces.types.tag_list
 
-        out["tags"] = capo_keyspaces.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_keyspaces.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "propagate_tags" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: CdcSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CdcSpecification) -> dict:
+def _serialize_cbor(value: CdcSpecification) -> dict:
     out: dict = {}
     out["status"] = value["status"]
     if "view_type" in value:
@@ -50,7 +50,7 @@ def serialize_cbor(value: CdcSpecification) -> dict:
     if "tags" in value:
         import capo_keyspaces.types.tag_list
 
-        out["tags"] = capo_keyspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_keyspaces.types.tag_list._serialize_cbor(value["tags"])
     if "propagate_tags" in value:
         out["propagateTags"] = value["propagate_tags"]
     return out

@@ -11,20 +11,20 @@ CredentialsProviderConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialsProviderConfigurations) -> list:
+def _serialize_json(value: CredentialsProviderConfigurations) -> list:
     import capo_bedrock_agentcore_control.types.credentials_provider_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.credentials_provider_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.credentials_provider_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> CredentialsProviderConfigurations:
+def _deserialize_json(data: list) -> CredentialsProviderConfigurations:
     import capo_bedrock_agentcore_control.types.credentials_provider_configuration
 
     out: CredentialsProviderConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> CredentialsProviderConfigurations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.credentials_provider_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.credentials_provider_configuration._deserialize_json(
                 item
             )
         )

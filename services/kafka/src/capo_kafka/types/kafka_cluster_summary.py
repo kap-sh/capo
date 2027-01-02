@@ -24,13 +24,13 @@ class KafkaClusterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KafkaClusterSummary:
+def _deserialize_json(data: dict) -> KafkaClusterSummary:
     out: KafkaClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("amazonMskCluster") is not None:
         import capo_kafka.types.amazon_msk_cluster
 
         out["amazon_msk_cluster"] = (
-            capo_kafka.types.amazon_msk_cluster.deserialize_json(
+            capo_kafka.types.amazon_msk_cluster._deserialize_json(
                 data["amazonMskCluster"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> KafkaClusterSummary:
         import capo_kafka.types.apache_kafka_cluster
 
         out["apache_kafka_cluster"] = (
-            capo_kafka.types.apache_kafka_cluster.deserialize_json(
+            capo_kafka.types.apache_kafka_cluster._deserialize_json(
                 data["apacheKafkaCluster"]
             )
         )

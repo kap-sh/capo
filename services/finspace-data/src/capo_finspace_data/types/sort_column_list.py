@@ -11,9 +11,9 @@ SortColumnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortColumnList) -> list:
+def _serialize_json(value: SortColumnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SortColumnList:
+def _deserialize_json(data: list) -> SortColumnList:
     return [item for item in data if item is not None]

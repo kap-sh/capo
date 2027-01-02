@@ -29,7 +29,7 @@ class UpdateThreatIntelSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThreatIntelSetRequest) -> dict:
+def _serialize_json(value: UpdateThreatIntelSetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

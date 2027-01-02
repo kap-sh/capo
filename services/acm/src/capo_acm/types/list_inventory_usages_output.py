@@ -21,12 +21,12 @@ class ListInventoryUsagesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInventoryUsagesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInventoryUsagesOutput:
     out: ListInventoryUsagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Usages") is not None:
         import capo_acm.types.inventory_usage_list
 
-        out["usages"] = capo_acm.types.inventory_usage_list.deserialize_aws_json_1_1(
+        out["usages"] = capo_acm.types.inventory_usage_list._deserialize_aws_json_1_1(
             data["Usages"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInventoryUsagesOutput:
         import capo_acm.types.total_count_relation
 
         out["total_count_relation"] = (
-            capo_acm.types.total_count_relation.deserialize_aws_json_1_1(
+            capo_acm.types.total_count_relation._deserialize_aws_json_1_1(
                 data["TotalCountRelation"]
             )
         )

@@ -26,7 +26,7 @@ class ConsumerDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConsumerDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ConsumerDescription:
     out: ConsumerDescription = {}  # type: ignore[typeddict-item]
     if data.get("ConsumerName") is not None:
         out["consumer_name"] = data["ConsumerName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConsumerDescription:
         import capo_kinesis.types.consumer_status
 
         out["consumer_status"] = (
-            capo_kinesis.types.consumer_status.deserialize_aws_json_1_1(
+            capo_kinesis.types.consumer_status._deserialize_aws_json_1_1(
                 data["ConsumerStatus"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConsumerDescription:
         import capo_kinesis.types.timestamp
 
         out["consumer_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["ConsumerCreationTimestamp"]
             )
         )

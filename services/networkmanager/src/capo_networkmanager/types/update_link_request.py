@@ -31,7 +31,7 @@ class UpdateLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkRequest) -> dict:
+def _serialize_json(value: UpdateLinkRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateLinkRequest) -> dict:
     if "bandwidth" in value:
         import capo_networkmanager.types.bandwidth
 
-        out["Bandwidth"] = capo_networkmanager.types.bandwidth.serialize_json(
+        out["Bandwidth"] = capo_networkmanager.types.bandwidth._serialize_json(
             value["bandwidth"]
         )
     if "provider" in value:

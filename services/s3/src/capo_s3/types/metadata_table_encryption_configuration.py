@@ -19,13 +19,13 @@ class MetadataTableEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: MetadataTableEncryptionConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.table_sse_algorithm
 
-    capo_s3.types.table_sse_algorithm.serialize_xml(
+    capo_s3.types.table_sse_algorithm._serialize_xml(
         value["sse_algorithm"], el, "SseAlgorithm"
     )
     if "kms_key_arn" in value:

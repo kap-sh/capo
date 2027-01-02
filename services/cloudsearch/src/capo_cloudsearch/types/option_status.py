@@ -27,14 +27,14 @@ class OptionStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionStatus:
+def _deserialize_query(el: Element) -> OptionStatus:
     out: OptionStatus = {}  # type: ignore[typeddict-item]
     child_creation_date = el.find("CreationDate")
     if child_creation_date is not None:
         import capo_cloudsearch.types.update_timestamp
 
         out["creation_date"] = (
-            capo_cloudsearch.types.update_timestamp.deserialize_query(
+            capo_cloudsearch.types.update_timestamp._deserialize_query(
                 child_creation_date
             )
         )
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> OptionStatus:
     if child_update_date is not None:
         import capo_cloudsearch.types.update_timestamp
 
-        out["update_date"] = capo_cloudsearch.types.update_timestamp.deserialize_query(
+        out["update_date"] = capo_cloudsearch.types.update_timestamp._deserialize_query(
             child_update_date
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> OptionStatus:
     if child_state is not None:
         import capo_cloudsearch.types.option_state
 
-        out["state"] = capo_cloudsearch.types.option_state.deserialize_query(
+        out["state"] = capo_cloudsearch.types.option_state._deserialize_query(
             child_state
         )
     else:

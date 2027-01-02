@@ -26,7 +26,7 @@ class CreateKxDatabaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxDatabaseRequest) -> dict:
+def _serialize_json(value: CreateKxDatabaseRequest) -> dict:
     out: dict = {}
     out["databaseName"] = value["database_name"]
     if "description" in value:
@@ -34,6 +34,6 @@ def serialize_json(value: CreateKxDatabaseRequest) -> dict:
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     return out

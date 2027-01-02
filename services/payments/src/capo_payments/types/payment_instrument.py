@@ -31,7 +31,7 @@ class PaymentInstrument(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
+def _deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
     out: PaymentInstrument = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
         import capo_payments.types.payment_method
 
         out["payment_method"] = (
-            capo_payments.types.payment_method.deserialize_aws_json_1_0(
+            capo_payments.types.payment_method._deserialize_aws_json_1_0(
                 data["paymentMethod"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
         import capo_payments.types.payment_instrument_status
 
         out["status"] = (
-            capo_payments.types.payment_instrument_status.deserialize_aws_json_1_0(
+            capo_payments.types.payment_instrument_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
         import capo_payments.types.payment_instrument_details
 
         out["details"] = (
-            capo_payments.types.payment_instrument_details.deserialize_aws_json_1_0(
+            capo_payments.types.payment_instrument_details._deserialize_aws_json_1_0(
                 data["details"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
         import capo_payments.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -85,20 +85,20 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrument:
         import capo_payments.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PaymentInstrument) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentInstrument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_payments.types.payment_instrument_details
 
         out["details"] = (
-            capo_payments.types.payment_instrument_details.redact_sensitive(
+            capo_payments.types.payment_instrument_details._redact_sensitive(
                 value["details"]
             )
         )

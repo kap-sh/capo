@@ -19,7 +19,7 @@ class SearchTablesByLFTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchTablesByLFTagsResponse:
+def _deserialize_json(data: dict) -> SearchTablesByLFTagsResponse:
     out: SearchTablesByLFTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SearchTablesByLFTagsResponse:
         import capo_lakeformation.types.table_lf_tags_list
 
         out["table_list"] = (
-            capo_lakeformation.types.table_lf_tags_list.deserialize_json(
+            capo_lakeformation.types.table_lf_tags_list._deserialize_json(
                 data["TableList"]
             )
         )

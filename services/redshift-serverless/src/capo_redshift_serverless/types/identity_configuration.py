@@ -21,13 +21,13 @@ class IdentityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: IdentityConfiguration) -> dict:
     out: dict = {}
     if "identity_federation" in value:
         import capo_redshift_serverless.types.identity_federation_setting
 
         out["identityFederation"] = (
-            capo_redshift_serverless.types.identity_federation_setting.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.identity_federation_setting._serialize_aws_json_1_1(
                 value["identity_federation"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: IdentityConfiguration) -> dict:
         import capo_redshift_serverless.types.system_roles_federation_setting
 
         out["systemRolesFederation"] = (
-            capo_redshift_serverless.types.system_roles_federation_setting.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.system_roles_federation_setting._serialize_aws_json_1_1(
                 value["system_roles_federation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityConfiguration:
     out: IdentityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identityFederation") is not None:
         import capo_redshift_serverless.types.identity_federation_setting
 
         out["identity_federation"] = (
-            capo_redshift_serverless.types.identity_federation_setting.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.identity_federation_setting._deserialize_aws_json_1_1(
                 data["identityFederation"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityConfiguration:
         import capo_redshift_serverless.types.system_roles_federation_setting
 
         out["system_roles_federation"] = (
-            capo_redshift_serverless.types.system_roles_federation_setting.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.system_roles_federation_setting._deserialize_aws_json_1_1(
                 data["systemRolesFederation"]
             )
         )

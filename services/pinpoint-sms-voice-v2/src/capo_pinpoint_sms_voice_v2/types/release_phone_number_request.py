@@ -16,7 +16,7 @@ class ReleasePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReleasePhoneNumberRequest) -> dict:
+def _serialize_aws_json_1_0(value: ReleasePhoneNumberRequest) -> dict:
     out: dict = {}
     out["PhoneNumberId"] = value["phone_number_id"]
     return out

@@ -20,14 +20,14 @@ class BatchRemoveRoleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRemoveRoleInput) -> dict:
+def _serialize_json(value: BatchRemoveRoleInput) -> dict:
     out: dict = {}
     import capo_repostspace.types.accessor_id_list
 
-    out["accessorIds"] = capo_repostspace.types.accessor_id_list.serialize_json(
+    out["accessorIds"] = capo_repostspace.types.accessor_id_list._serialize_json(
         value["accessor_ids"]
     )
     import capo_repostspace.types.role
 
-    out["role"] = capo_repostspace.types.role.serialize_json(value["role"])
+    out["role"] = capo_repostspace.types.role._serialize_json(value["role"])
     return out

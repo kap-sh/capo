@@ -33,7 +33,7 @@ class VerifyAuthRequestCryptogramInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyAuthRequestCryptogramInput) -> dict:
+def _serialize_json(value: VerifyAuthRequestCryptogramInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     out["TransactionData"] = value["transaction_data"]
@@ -41,14 +41,14 @@ def serialize_json(value: VerifyAuthRequestCryptogramInput) -> dict:
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
     import capo_payment_cryptography_data.types.session_key_derivation
 
     out["SessionKeyDerivationAttributes"] = (
-        capo_payment_cryptography_data.types.session_key_derivation.serialize_json(
+        capo_payment_cryptography_data.types.session_key_derivation._serialize_json(
             value["session_key_derivation_attributes"]
         )
     )
@@ -56,14 +56,14 @@ def serialize_json(value: VerifyAuthRequestCryptogramInput) -> dict:
         import capo_payment_cryptography_data.types.cryptogram_auth_response
 
         out["AuthResponseAttributes"] = (
-            capo_payment_cryptography_data.types.cryptogram_auth_response.serialize_json(
+            capo_payment_cryptography_data.types.cryptogram_auth_response._serialize_json(
                 value["auth_response_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VerifyAuthRequestCryptogramInput) -> dict[str, Any]:
+def _redact_sensitive(value: VerifyAuthRequestCryptogramInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transaction_data" in value:
         out["transaction_data"] = "*** Sensitive Data Redacted ***"
@@ -73,7 +73,7 @@ def redact_sensitive(value: VerifyAuthRequestCryptogramInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_derivation
 
         out["session_key_derivation_attributes"] = (
-            capo_payment_cryptography_data.types.session_key_derivation.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_derivation._redact_sensitive(
                 value["session_key_derivation_attributes"]
             )
         )
@@ -81,7 +81,7 @@ def redact_sensitive(value: VerifyAuthRequestCryptogramInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.cryptogram_auth_response
 
         out["auth_response_attributes"] = (
-            capo_payment_cryptography_data.types.cryptogram_auth_response.redact_sensitive(
+            capo_payment_cryptography_data.types.cryptogram_auth_response._redact_sensitive(
                 value["auth_response_attributes"]
             )
         )

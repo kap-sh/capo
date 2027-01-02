@@ -17,12 +17,12 @@ class RelevanceFeedback(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelevanceFeedback) -> dict:
+def _serialize_aws_json_1_1(value: RelevanceFeedback) -> dict:
     out: dict = {}
     out["ResultId"] = value["result_id"]
     import capo_kendra.types.relevance_type
 
-    out["RelevanceValue"] = capo_kendra.types.relevance_type.serialize_aws_json_1_1(
+    out["RelevanceValue"] = capo_kendra.types.relevance_type._serialize_aws_json_1_1(
         value["relevance_value"]
     )
     return out

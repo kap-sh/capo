@@ -8,6 +8,6 @@ class EnableSharingWithAwsOrganizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableSharingWithAwsOrganizationRequest) -> dict:
+def _serialize_json(value: EnableSharingWithAwsOrganizationRequest) -> dict:
     out: dict = {}
     return out

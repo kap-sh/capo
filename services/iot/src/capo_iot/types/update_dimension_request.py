@@ -17,11 +17,11 @@ class UpdateDimensionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDimensionRequest) -> dict:
+def _serialize_json(value: UpdateDimensionRequest) -> dict:
     out: dict = {}
     import capo_iot.types.dimension_string_values
 
-    out["stringValues"] = capo_iot.types.dimension_string_values.serialize_json(
+    out["stringValues"] = capo_iot.types.dimension_string_values._serialize_json(
         value["string_values"]
     )
     return out

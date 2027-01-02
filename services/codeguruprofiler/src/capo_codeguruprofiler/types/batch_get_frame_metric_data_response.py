@@ -30,12 +30,12 @@ class BatchGetFrameMetricDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
+def _deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
     out: BatchGetFrameMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["start_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["start_time"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["startTime"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
     if data.get("endTime") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["end_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["end_time"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["endTime"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
         import capo_codeguruprofiler.types.list_of_timestamps
 
         out["end_times"] = (
-            capo_codeguruprofiler.types.list_of_timestamps.deserialize_json(
+            capo_codeguruprofiler.types.list_of_timestamps._deserialize_json(
                 data["endTimes"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
         import capo_codeguruprofiler.types.unprocessed_end_time_map
 
         out["unprocessed_end_times"] = (
-            capo_codeguruprofiler.types.unprocessed_end_time_map.deserialize_json(
+            capo_codeguruprofiler.types.unprocessed_end_time_map._deserialize_json(
                 data["unprocessedEndTimes"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
         import capo_codeguruprofiler.types.frame_metric_data
 
         out["frame_metric_data"] = (
-            capo_codeguruprofiler.types.frame_metric_data.deserialize_json(
+            capo_codeguruprofiler.types.frame_metric_data._deserialize_json(
                 data["frameMetricData"]
             )
         )

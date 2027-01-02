@@ -21,7 +21,7 @@ class AuthorizerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizerConfig) -> dict:
+def _serialize_json(value: AuthorizerConfig) -> dict:
     out: dict = {}
     if "default_authorizer_name" in value:
         out["defaultAuthorizerName"] = value["default_authorizer_name"]
@@ -30,7 +30,7 @@ def serialize_json(value: AuthorizerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizerConfig:
+def _deserialize_json(data: dict) -> AuthorizerConfig:
     out: AuthorizerConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultAuthorizerName") is not None:
         out["default_authorizer_name"] = data["defaultAuthorizerName"]

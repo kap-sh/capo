@@ -18,13 +18,13 @@ class TestMetricFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestMetricFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestMetricFilterRequest) -> dict:
     out: dict = {}
     out["filterPattern"] = value["filter_pattern"]
     import capo_cloudwatch_logs.types.test_event_messages
 
     out["logEventMessages"] = (
-        capo_cloudwatch_logs.types.test_event_messages.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.test_event_messages._serialize_aws_json_1_1(
             value["log_event_messages"]
         )
     )

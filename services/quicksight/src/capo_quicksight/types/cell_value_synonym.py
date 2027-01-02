@@ -19,40 +19,40 @@ class CellValueSynonym(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CellValueSynonym) -> dict:
+def _serialize_json(value: CellValueSynonym) -> dict:
     out: dict = {}
     if "cell_value" in value:
         out["CellValue"] = value["cell_value"]
     if "synonyms" in value:
         import capo_quicksight.types.sensitive_string_list
 
-        out["Synonyms"] = capo_quicksight.types.sensitive_string_list.serialize_json(
+        out["Synonyms"] = capo_quicksight.types.sensitive_string_list._serialize_json(
             value["synonyms"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CellValueSynonym:
+def _deserialize_json(data: dict) -> CellValueSynonym:
     out: CellValueSynonym = {}  # type: ignore[typeddict-item]
     if data.get("CellValue") is not None:
         out["cell_value"] = data["CellValue"]
     if data.get("Synonyms") is not None:
         import capo_quicksight.types.sensitive_string_list
 
-        out["synonyms"] = capo_quicksight.types.sensitive_string_list.deserialize_json(
+        out["synonyms"] = capo_quicksight.types.sensitive_string_list._deserialize_json(
             data["Synonyms"]
         )
     return out
 
 
-def redact_sensitive(value: CellValueSynonym) -> dict[str, Any]:
+def _redact_sensitive(value: CellValueSynonym) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cell_value" in value:
         out["cell_value"] = "*** Sensitive Data Redacted ***"
     if "synonyms" in value:
         import capo_quicksight.types.sensitive_string_list
 
-        out["synonyms"] = capo_quicksight.types.sensitive_string_list.redact_sensitive(
+        out["synonyms"] = capo_quicksight.types.sensitive_string_list._redact_sensitive(
             value["synonyms"]
         )
     return out

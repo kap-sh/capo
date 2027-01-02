@@ -31,7 +31,7 @@ class ExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportJobSummary:
+def _deserialize_json(data: dict) -> ExportJobSummary:
     out: ExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobIdentifier") is not None:
         out["export_job_identifier"] = data["ExportJobIdentifier"]
@@ -42,14 +42,14 @@ def deserialize_json(data: dict) -> ExportJobSummary:
     if data.get("Status") is not None:
         import capo_backupsearch.types.export_job_status
 
-        out["status"] = capo_backupsearch.types.export_job_status.deserialize_json(
+        out["status"] = capo_backupsearch.types.export_job_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_backupsearch.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ExportJobSummary:
         import capo_backupsearch.types._prelude.timestamp
 
         out["completion_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CompletionTime"]
             )
         )

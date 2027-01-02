@@ -29,7 +29,7 @@ class VideoMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VideoMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> VideoMetadata:
     out: VideoMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Codec") is not None:
         out["codec"] = data["Codec"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> VideoMetadata:
         import capo_rekognition.types.video_color_range
 
         out["color_range"] = (
-            capo_rekognition.types.video_color_range.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_color_range._deserialize_aws_json_1_1(
                 data["ColorRange"]
             )
         )

@@ -17,6 +17,6 @@ class DeleteDlpSettingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDlpSettingRequest) -> dict:
+def _serialize_json(value: DeleteDlpSettingRequest) -> dict:
     out: dict = {}
     return out

@@ -33,7 +33,7 @@ class LensUpgradeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LensUpgradeSummary:
+def _deserialize_json(data: dict) -> LensUpgradeSummary:
     out: LensUpgradeSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]

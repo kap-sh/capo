@@ -14,7 +14,7 @@ class AssociateAccountsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateAccountsOutput:
+def _deserialize_json(data: dict) -> AssociateAccountsOutput:
     out: AssociateAccountsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

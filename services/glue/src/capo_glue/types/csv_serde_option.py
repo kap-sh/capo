@@ -10,9 +10,9 @@ CsvSerdeOption: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CsvSerdeOption) -> str:
+def _serialize_aws_json_1_1(value: CsvSerdeOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CsvSerdeOption:
+def _deserialize_aws_json_1_1(data: str) -> CsvSerdeOption:
     return cast(CsvSerdeOption, data)

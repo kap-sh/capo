@@ -23,32 +23,32 @@ class GetParametersForImportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetParametersForImportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetParametersForImportResponse:
     out: GetParametersForImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("ImportToken") is not None:
         import capo_kms.types.ciphertext_type
 
-        out["import_token"] = capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+        out["import_token"] = capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
             data["ImportToken"]
         )
     if data.get("PublicKey") is not None:
         import capo_kms.types.plaintext_type
 
-        out["public_key"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
+        out["public_key"] = capo_kms.types.plaintext_type._deserialize_aws_json_1_1(
             data["PublicKey"]
         )
     if data.get("ParametersValidTo") is not None:
         import capo_kms.types.date_type
 
-        out["parameters_valid_to"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["parameters_valid_to"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["ParametersValidTo"]
         )
     return out
 
 
-def redact_sensitive(value: GetParametersForImportResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetParametersForImportResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "public_key" in value:
         out["public_key"] = "*** Sensitive Data Redacted ***"

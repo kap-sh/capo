@@ -37,7 +37,7 @@ class StackSetOperationResultSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetOperationResultSummary:
+def _deserialize_query(el: Element) -> StackSetOperationResultSummary:
     out: StackSetOperationResultSummary = {}  # type: ignore[typeddict-item]
     child_account = el.find("Account")
     if child_account is not None:
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> StackSetOperationResultSummary:
         import capo_cloudformation.types.stack_set_operation_result_status
 
         out["status"] = (
-            capo_cloudformation.types.stack_set_operation_result_status.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_result_status._deserialize_query(
                 child_status
             )
         )
@@ -62,7 +62,7 @@ def deserialize_query(el: Element) -> StackSetOperationResultSummary:
         import capo_cloudformation.types.account_gate_result
 
         out["account_gate_result"] = (
-            capo_cloudformation.types.account_gate_result.deserialize_query(
+            capo_cloudformation.types.account_gate_result._deserialize_query(
                 child_account_gate_result
             )
         )

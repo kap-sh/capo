@@ -20,16 +20,18 @@ class DataflowDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataflowDetail:
+def _deserialize_json(data: dict) -> DataflowDetail:
     out: DataflowDetail = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_groundstation.types.source
 
-        out["source"] = capo_groundstation.types.source.deserialize_json(data["source"])
+        out["source"] = capo_groundstation.types.source._deserialize_json(
+            data["source"]
+        )
     if data.get("destination") is not None:
         import capo_groundstation.types.destination
 
-        out["destination"] = capo_groundstation.types.destination.deserialize_json(
+        out["destination"] = capo_groundstation.types.destination._deserialize_json(
             data["destination"]
         )
     if data.get("errorMessage") is not None:

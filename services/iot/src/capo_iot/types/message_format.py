@@ -9,9 +9,9 @@ MessageFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageFormat) -> str:
+def _serialize_json(value: MessageFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MessageFormat:
+def _deserialize_json(data: str) -> MessageFormat:
     return cast(MessageFormat, data)

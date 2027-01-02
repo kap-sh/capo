@@ -91,7 +91,7 @@ class UpdateBranchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBranchRequest) -> dict:
+def _serialize_json(value: UpdateBranchRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -100,7 +100,7 @@ def serialize_json(value: UpdateBranchRequest) -> dict:
     if "stage" in value:
         import capo_amplify.types.stage
 
-        out["stage"] = capo_amplify.types.stage.serialize_json(value["stage"])
+        out["stage"] = capo_amplify.types.stage._serialize_json(value["stage"])
     if "enable_notification" in value:
         out["enableNotification"] = value["enable_notification"]
     if "enable_auto_build" in value:
@@ -111,7 +111,7 @@ def serialize_json(value: UpdateBranchRequest) -> dict:
         import capo_amplify.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_amplify.types.environment_variables.serialize_json(
+            capo_amplify.types.environment_variables._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -136,13 +136,13 @@ def serialize_json(value: UpdateBranchRequest) -> dict:
     if "backend" in value:
         import capo_amplify.types.backend
 
-        out["backend"] = capo_amplify.types.backend.serialize_json(value["backend"])
+        out["backend"] = capo_amplify.types.backend._serialize_json(value["backend"])
     if "compute_role_arn" in value:
         out["computeRoleArn"] = value["compute_role_arn"]
     return out
 
 
-def redact_sensitive(value: UpdateBranchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBranchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:
         out["basic_auth_credentials"] = "*** Sensitive Data Redacted ***"

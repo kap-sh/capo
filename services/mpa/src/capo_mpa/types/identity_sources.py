@@ -11,12 +11,12 @@ IdentitySources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IdentitySources:
+def _deserialize_json(data: list) -> IdentitySources:
     import capo_mpa.types.identity_source_for_list
 
     out: IdentitySources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mpa.types.identity_source_for_list.deserialize_json(item))
+        out.append(capo_mpa.types.identity_source_for_list._deserialize_json(item))
     return out

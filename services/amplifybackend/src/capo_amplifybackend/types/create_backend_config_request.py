@@ -16,7 +16,7 @@ class CreateBackendConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendConfigRequest) -> dict:
+def _serialize_json(value: CreateBackendConfigRequest) -> dict:
     out: dict = {}
     if "backend_manager_app_id" in value:
         out["backendManagerAppId"] = value["backend_manager_app_id"]

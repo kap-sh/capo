@@ -19,18 +19,18 @@ class LaunchTemplateTagSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateTagSpecification:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateTagSpecification:
     out: LaunchTemplateTagSpecification = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("resourceType")
     if child_resource_type is not None:
         import capo_ec2.types.resource_type
 
-        out["resource_type"] = capo_ec2.types.resource_type.deserialize_ec2_query(
+        out["resource_type"] = capo_ec2.types.resource_type._deserialize_ec2_query(
             child_resource_type
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

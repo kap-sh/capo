@@ -10,6 +10,6 @@ class DeleteTrafficPolicyResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteTrafficPolicyResponse:
+def _deserialize_xml(el: Element) -> DeleteTrafficPolicyResponse:
     out: DeleteTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

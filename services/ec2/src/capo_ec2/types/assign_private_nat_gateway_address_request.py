@@ -25,7 +25,7 @@ class AssignPrivateNatGatewayAddressRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AssignPrivateNatGatewayAddressRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -36,7 +36,7 @@ def serialize_ec2_query(
     if "private_ip_addresses" in value:
         import capo_ec2.types.ip_list
 
-        capo_ec2.types.ip_list.serialize_ec2_query(
+        capo_ec2.types.ip_list._serialize_ec2_query(
             value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddress"
         )
     if "private_ip_address_count" in value:

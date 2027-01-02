@@ -9,12 +9,12 @@ Countermeasures: TypeAlias = list["capo_guardduty.types.countermeasure.Counterme
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Countermeasures:
+def _deserialize_json(data: list) -> Countermeasures:
     import capo_guardduty.types.countermeasure
 
     out: Countermeasures = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.countermeasure.deserialize_json(item))
+        out.append(capo_guardduty.types.countermeasure._deserialize_json(item))
     return out

@@ -16,70 +16,70 @@ class TimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeRange) -> dict:
+def _serialize_aws_json_1_1(value: TimeRange) -> dict:
     out: dict = {}
     if "from_inclusive" in value:
         import capo_shield.types.timestamp
 
-        out["FromInclusive"] = capo_shield.types.timestamp.serialize_aws_json_1_1(
+        out["FromInclusive"] = capo_shield.types.timestamp._serialize_aws_json_1_1(
             value["from_inclusive"]
         )
     if "to_exclusive" in value:
         import capo_shield.types.timestamp
 
-        out["ToExclusive"] = capo_shield.types.timestamp.serialize_aws_json_1_1(
+        out["ToExclusive"] = capo_shield.types.timestamp._serialize_aws_json_1_1(
             value["to_exclusive"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeRange:
+def _deserialize_aws_json_1_1(data: dict) -> TimeRange:
     out: TimeRange = {}  # type: ignore[typeddict-item]
     if data.get("FromInclusive") is not None:
         import capo_shield.types.timestamp
 
-        out["from_inclusive"] = capo_shield.types.timestamp.deserialize_aws_json_1_1(
+        out["from_inclusive"] = capo_shield.types.timestamp._deserialize_aws_json_1_1(
             data["FromInclusive"]
         )
     if data.get("ToExclusive") is not None:
         import capo_shield.types.timestamp
 
-        out["to_exclusive"] = capo_shield.types.timestamp.deserialize_aws_json_1_1(
+        out["to_exclusive"] = capo_shield.types.timestamp._deserialize_aws_json_1_1(
             data["ToExclusive"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TimeRange) -> dict:
+def _serialize_cbor(value: TimeRange) -> dict:
     out: dict = {}
     if "from_inclusive" in value:
         import capo_shield.types.timestamp
 
-        out["FromInclusive"] = capo_shield.types.timestamp.serialize_cbor(
+        out["FromInclusive"] = capo_shield.types.timestamp._serialize_cbor(
             value["from_inclusive"]
         )
     if "to_exclusive" in value:
         import capo_shield.types.timestamp
 
-        out["ToExclusive"] = capo_shield.types.timestamp.serialize_cbor(
+        out["ToExclusive"] = capo_shield.types.timestamp._serialize_cbor(
             value["to_exclusive"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TimeRange:
+def _deserialize_cbor(data: dict) -> TimeRange:
     out: TimeRange = {}  # type: ignore[typeddict-item]
     if data.get("FromInclusive") is not None:
         import capo_shield.types.timestamp
 
-        out["from_inclusive"] = capo_shield.types.timestamp.deserialize_cbor(
+        out["from_inclusive"] = capo_shield.types.timestamp._deserialize_cbor(
             data["FromInclusive"]
         )
     if data.get("ToExclusive") is not None:
         import capo_shield.types.timestamp
 
-        out["to_exclusive"] = capo_shield.types.timestamp.deserialize_cbor(
+        out["to_exclusive"] = capo_shield.types.timestamp._deserialize_cbor(
             data["ToExclusive"]
         )
     return out

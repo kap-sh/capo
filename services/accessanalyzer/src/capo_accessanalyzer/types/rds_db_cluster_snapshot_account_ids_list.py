@@ -11,9 +11,9 @@ RdsDbClusterSnapshotAccountIdsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbClusterSnapshotAccountIdsList) -> list:
+def _serialize_json(value: RdsDbClusterSnapshotAccountIdsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RdsDbClusterSnapshotAccountIdsList:
+def _deserialize_json(data: list) -> RdsDbClusterSnapshotAccountIdsList:
     return [item for item in data if item is not None]

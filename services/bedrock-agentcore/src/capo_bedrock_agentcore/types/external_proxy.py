@@ -26,7 +26,7 @@ class ExternalProxy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalProxy) -> dict:
+def _serialize_json(value: ExternalProxy) -> dict:
     out: dict = {}
     out["server"] = value["server"]
     out["port"] = value["port"]
@@ -34,7 +34,7 @@ def serialize_json(value: ExternalProxy) -> dict:
         import capo_bedrock_agentcore.types.domain_patterns
 
         out["domainPatterns"] = (
-            capo_bedrock_agentcore.types.domain_patterns.serialize_json(
+            capo_bedrock_agentcore.types.domain_patterns._serialize_json(
                 value["domain_patterns"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: ExternalProxy) -> dict:
         import capo_bedrock_agentcore.types.proxy_credentials
 
         out["credentials"] = (
-            capo_bedrock_agentcore.types.proxy_credentials.serialize_json(
+            capo_bedrock_agentcore.types.proxy_credentials._serialize_json(
                 value["credentials"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalProxy:
+def _deserialize_json(data: dict) -> ExternalProxy:
     out: ExternalProxy = {}  # type: ignore[typeddict-item]
     if data.get("server") is not None:
         out["server"] = data["server"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ExternalProxy:
         import capo_bedrock_agentcore.types.domain_patterns
 
         out["domain_patterns"] = (
-            capo_bedrock_agentcore.types.domain_patterns.deserialize_json(
+            capo_bedrock_agentcore.types.domain_patterns._deserialize_json(
                 data["domainPatterns"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ExternalProxy:
         import capo_bedrock_agentcore.types.proxy_credentials
 
         out["credentials"] = (
-            capo_bedrock_agentcore.types.proxy_credentials.deserialize_json(
+            capo_bedrock_agentcore.types.proxy_credentials._deserialize_json(
                 data["credentials"]
             )
         )

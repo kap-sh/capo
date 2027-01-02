@@ -17,39 +17,39 @@ class LogConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogConfig) -> dict:
+def _serialize_aws_json_1_1(value: LogConfig) -> dict:
     out: dict = {}
     if "include_detail" in value:
         import capo_eventbridge.types.include_detail
 
         out["IncludeDetail"] = (
-            capo_eventbridge.types.include_detail.serialize_aws_json_1_1(
+            capo_eventbridge.types.include_detail._serialize_aws_json_1_1(
                 value["include_detail"]
             )
         )
     if "level" in value:
         import capo_eventbridge.types.level
 
-        out["Level"] = capo_eventbridge.types.level.serialize_aws_json_1_1(
+        out["Level"] = capo_eventbridge.types.level._serialize_aws_json_1_1(
             value["level"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LogConfig:
     out: LogConfig = {}  # type: ignore[typeddict-item]
     if data.get("IncludeDetail") is not None:
         import capo_eventbridge.types.include_detail
 
         out["include_detail"] = (
-            capo_eventbridge.types.include_detail.deserialize_aws_json_1_1(
+            capo_eventbridge.types.include_detail._deserialize_aws_json_1_1(
                 data["IncludeDetail"]
             )
         )
     if data.get("Level") is not None:
         import capo_eventbridge.types.level
 
-        out["level"] = capo_eventbridge.types.level.deserialize_aws_json_1_1(
+        out["level"] = capo_eventbridge.types.level._deserialize_aws_json_1_1(
             data["Level"]
         )
     return out

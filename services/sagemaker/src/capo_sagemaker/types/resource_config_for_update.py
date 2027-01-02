@@ -16,7 +16,7 @@ class ResourceConfigForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceConfigForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ResourceConfigForUpdate) -> dict:
     out: dict = {}
     if "keep_alive_period_in_seconds" in value:
         out["KeepAlivePeriodInSeconds"] = value["keep_alive_period_in_seconds"]

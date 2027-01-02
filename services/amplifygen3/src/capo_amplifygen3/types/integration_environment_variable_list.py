@@ -11,7 +11,7 @@ IntegrationEnvironmentVariableList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntegrationEnvironmentVariableList:
+def _deserialize_json(data: list) -> IntegrationEnvironmentVariableList:
     import capo_amplifygen3.types.integration_environment_variable
 
     out: IntegrationEnvironmentVariableList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> IntegrationEnvironmentVariableList:
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.integration_environment_variable.deserialize_json(
+            capo_amplifygen3.types.integration_environment_variable._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: IntegrationEnvironmentVariableList) -> list[Any]:
+def _redact_sensitive(value: IntegrationEnvironmentVariableList) -> list[Any]:
     import capo_amplifygen3.types.integration_environment_variable
 
     return [
-        capo_amplifygen3.types.integration_environment_variable.redact_sensitive(item)
+        capo_amplifygen3.types.integration_environment_variable._redact_sensitive(item)
         for item in value
     ]

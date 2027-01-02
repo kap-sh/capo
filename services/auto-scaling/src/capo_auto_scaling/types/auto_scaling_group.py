@@ -204,7 +204,7 @@ class AutoScalingGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AutoScalingGroup:
+def _deserialize_query(el: Element) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     child_auto_scaling_group_name = el.find("AutoScalingGroupName")
     if child_auto_scaling_group_name is not None:
@@ -222,7 +222,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.launch_template_specification
 
         out["launch_template"] = (
-            capo_auto_scaling.types.launch_template_specification.deserialize_query(
+            capo_auto_scaling.types.launch_template_specification._deserialize_query(
                 child_launch_template
             )
         )
@@ -231,7 +231,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.mixed_instances_policy
 
         out["mixed_instances_policy"] = (
-            capo_auto_scaling.types.mixed_instances_policy.deserialize_query(
+            capo_auto_scaling.types.mixed_instances_policy._deserialize_query(
                 child_mixed_instances_policy
             )
         )
@@ -255,7 +255,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.availability_zones
 
         out["availability_zones"] = (
-            capo_auto_scaling.types.availability_zones.deserialize_query(
+            capo_auto_scaling.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -264,7 +264,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.availability_zone_ids
 
         out["availability_zone_ids"] = (
-            capo_auto_scaling.types.availability_zone_ids.deserialize_query(
+            capo_auto_scaling.types.availability_zone_ids._deserialize_query(
                 child_availability_zone_ids
             )
         )
@@ -273,7 +273,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.load_balancer_names
 
         out["load_balancer_names"] = (
-            capo_auto_scaling.types.load_balancer_names.deserialize_query(
+            capo_auto_scaling.types.load_balancer_names._deserialize_query(
                 child_load_balancer_names
             )
         )
@@ -282,7 +282,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.target_group_ar_ns
 
         out["target_group_ar_ns"] = (
-            capo_auto_scaling.types.target_group_ar_ns.deserialize_query(
+            capo_auto_scaling.types.target_group_ar_ns._deserialize_query(
                 child_target_group_ar_ns
             )
         )
@@ -298,14 +298,14 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
     if child_instances is not None:
         import capo_auto_scaling.types.instances
 
-        out["instances"] = capo_auto_scaling.types.instances.deserialize_query(
+        out["instances"] = capo_auto_scaling.types.instances._deserialize_query(
             child_instances
         )
     child_created_time = el.find("CreatedTime")
     if child_created_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["created_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["created_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_created_time
         )
     child_suspended_processes = el.find("SuspendedProcesses")
@@ -313,7 +313,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.suspended_processes
 
         out["suspended_processes"] = (
-            capo_auto_scaling.types.suspended_processes.deserialize_query(
+            capo_auto_scaling.types.suspended_processes._deserialize_query(
                 child_suspended_processes
             )
         )
@@ -328,7 +328,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.enabled_metrics
 
         out["enabled_metrics"] = (
-            capo_auto_scaling.types.enabled_metrics.deserialize_query(
+            capo_auto_scaling.types.enabled_metrics._deserialize_query(
                 child_enabled_metrics
             )
         )
@@ -339,7 +339,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
     if child_tags is not None:
         import capo_auto_scaling.types.tag_description_list
 
-        out["tags"] = capo_auto_scaling.types.tag_description_list.deserialize_query(
+        out["tags"] = capo_auto_scaling.types.tag_description_list._deserialize_query(
             child_tags
         )
     child_termination_policies = el.find("TerminationPolicies")
@@ -347,7 +347,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.termination_policies
 
         out["termination_policies"] = (
-            capo_auto_scaling.types.termination_policies.deserialize_query(
+            capo_auto_scaling.types.termination_policies._deserialize_query(
                 child_termination_policies
             )
         )
@@ -374,7 +374,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.warm_pool_configuration
 
         out["warm_pool_configuration"] = (
-            capo_auto_scaling.types.warm_pool_configuration.deserialize_query(
+            capo_auto_scaling.types.warm_pool_configuration._deserialize_query(
                 child_warm_pool_configuration
             )
         )
@@ -395,7 +395,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.traffic_sources
 
         out["traffic_sources"] = (
-            capo_auto_scaling.types.traffic_sources.deserialize_query(
+            capo_auto_scaling.types.traffic_sources._deserialize_query(
                 child_traffic_sources
             )
         )
@@ -404,7 +404,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.instance_maintenance_policy
 
         out["instance_maintenance_policy"] = (
-            capo_auto_scaling.types.instance_maintenance_policy.deserialize_query(
+            capo_auto_scaling.types.instance_maintenance_policy._deserialize_query(
                 child_instance_maintenance_policy
             )
         )
@@ -413,7 +413,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.deletion_protection
 
         out["deletion_protection"] = (
-            capo_auto_scaling.types.deletion_protection.deserialize_query(
+            capo_auto_scaling.types.deletion_protection._deserialize_query(
                 child_deletion_protection
             )
         )
@@ -422,7 +422,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.availability_zone_distribution
 
         out["availability_zone_distribution"] = (
-            capo_auto_scaling.types.availability_zone_distribution.deserialize_query(
+            capo_auto_scaling.types.availability_zone_distribution._deserialize_query(
                 child_availability_zone_distribution
             )
         )
@@ -433,7 +433,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.availability_zone_impairment_policy
 
         out["availability_zone_impairment_policy"] = (
-            capo_auto_scaling.types.availability_zone_impairment_policy.deserialize_query(
+            capo_auto_scaling.types.availability_zone_impairment_policy._deserialize_query(
                 child_availability_zone_impairment_policy
             )
         )
@@ -444,7 +444,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.capacity_reservation_specification
 
         out["capacity_reservation_specification"] = (
-            capo_auto_scaling.types.capacity_reservation_specification.deserialize_query(
+            capo_auto_scaling.types.capacity_reservation_specification._deserialize_query(
                 child_capacity_reservation_specification
             )
         )
@@ -453,7 +453,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
         import capo_auto_scaling.types.instance_lifecycle_policy
 
         out["instance_lifecycle_policy"] = (
-            capo_auto_scaling.types.instance_lifecycle_policy.deserialize_query(
+            capo_auto_scaling.types.instance_lifecycle_policy._deserialize_query(
                 child_instance_lifecycle_policy
             )
         )
@@ -461,7 +461,7 @@ def deserialize_query(el: Element) -> AutoScalingGroup:
     if child_operator is not None:
         import capo_auto_scaling.types.operator
 
-        out["operator"] = capo_auto_scaling.types.operator.deserialize_query(
+        out["operator"] = capo_auto_scaling.types.operator._deserialize_query(
             child_operator
         )
     return out

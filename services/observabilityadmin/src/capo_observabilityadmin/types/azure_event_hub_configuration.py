@@ -17,24 +17,24 @@ class AzureEventHubConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureEventHubConfiguration) -> dict:
+def _serialize_json(value: AzureEventHubConfiguration) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.azure_event_hub_tier
 
-    out["Tier"] = capo_observabilityadmin.types.azure_event_hub_tier.serialize_json(
+    out["Tier"] = capo_observabilityadmin.types.azure_event_hub_tier._serialize_json(
         value["tier"]
     )
     out["PartitionCount"] = value["partition_count"]
     return out
 
 
-def deserialize_json(data: dict) -> AzureEventHubConfiguration:
+def _deserialize_json(data: dict) -> AzureEventHubConfiguration:
     out: AzureEventHubConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Tier") is not None:
         import capo_observabilityadmin.types.azure_event_hub_tier
 
         out["tier"] = (
-            capo_observabilityadmin.types.azure_event_hub_tier.deserialize_json(
+            capo_observabilityadmin.types.azure_event_hub_tier._deserialize_json(
                 data["Tier"]
             )
         )

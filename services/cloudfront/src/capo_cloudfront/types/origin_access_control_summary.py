@@ -29,7 +29,7 @@ class OriginAccessControlSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> OriginAccessControlSummary:
+def _deserialize_xml(el: Element) -> OriginAccessControlSummary:
     out: OriginAccessControlSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -51,7 +51,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlSummary:
         import capo_cloudfront.types.origin_access_control_signing_protocols
 
         out["signing_protocol"] = (
-            capo_cloudfront.types.origin_access_control_signing_protocols.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_signing_protocols._deserialize_xml(
                 child_signing_protocol
             )
         )
@@ -67,7 +67,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlSummary:
         import capo_cloudfront.types.origin_access_control_signing_behaviors
 
         out["signing_behavior"] = (
-            capo_cloudfront.types.origin_access_control_signing_behaviors.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_signing_behaviors._deserialize_xml(
                 child_signing_behavior
             )
         )
@@ -83,7 +83,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlSummary:
         import capo_cloudfront.types.origin_access_control_origin_types
 
         out["origin_access_control_origin_type"] = (
-            capo_cloudfront.types.origin_access_control_origin_types.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_origin_types._deserialize_xml(
                 child_origin_access_control_origin_type
             )
         )

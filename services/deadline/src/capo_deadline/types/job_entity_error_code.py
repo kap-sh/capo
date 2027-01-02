@@ -13,5 +13,5 @@ JobEntityErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> JobEntityErrorCode:
+def _deserialize_json(data: str) -> JobEntityErrorCode:
     return cast(JobEntityErrorCode, data)

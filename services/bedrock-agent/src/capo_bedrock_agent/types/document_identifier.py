@@ -24,37 +24,37 @@ class DocumentIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentIdentifier) -> dict:
+def _serialize_json(value: DocumentIdentifier) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.content_data_source_type
 
     out["dataSourceType"] = (
-        capo_bedrock_agent.types.content_data_source_type.serialize_json(
+        capo_bedrock_agent.types.content_data_source_type._serialize_json(
             value["data_source_type"]
         )
     )
     if "s3" in value:
         import capo_bedrock_agent.types.s3_location
 
-        out["s3"] = capo_bedrock_agent.types.s3_location.serialize_json(value["s3"])
+        out["s3"] = capo_bedrock_agent.types.s3_location._serialize_json(value["s3"])
     if "custom" in value:
         import capo_bedrock_agent.types.custom_document_identifier
 
         out["custom"] = (
-            capo_bedrock_agent.types.custom_document_identifier.serialize_json(
+            capo_bedrock_agent.types.custom_document_identifier._serialize_json(
                 value["custom"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentIdentifier:
+def _deserialize_json(data: dict) -> DocumentIdentifier:
     out: DocumentIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceType") is not None:
         import capo_bedrock_agent.types.content_data_source_type
 
         out["data_source_type"] = (
-            capo_bedrock_agent.types.content_data_source_type.deserialize_json(
+            capo_bedrock_agent.types.content_data_source_type._deserialize_json(
                 data["dataSourceType"]
             )
         )
@@ -68,12 +68,12 @@ def deserialize_json(data: dict) -> DocumentIdentifier:
     if data.get("s3") is not None:
         import capo_bedrock_agent.types.s3_location
 
-        out["s3"] = capo_bedrock_agent.types.s3_location.deserialize_json(data["s3"])
+        out["s3"] = capo_bedrock_agent.types.s3_location._deserialize_json(data["s3"])
     if data.get("custom") is not None:
         import capo_bedrock_agent.types.custom_document_identifier
 
         out["custom"] = (
-            capo_bedrock_agent.types.custom_document_identifier.deserialize_json(
+            capo_bedrock_agent.types.custom_document_identifier._deserialize_json(
                 data["custom"]
             )
         )

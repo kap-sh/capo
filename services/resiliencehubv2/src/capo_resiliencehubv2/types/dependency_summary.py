@@ -50,7 +50,7 @@ class DependencySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DependencySummary:
+def _deserialize_json(data: dict) -> DependencySummary:
     out: DependencySummary = {}  # type: ignore[typeddict-item]
     if data.get("dependencyId") is not None:
         out["dependency_id"] = data["dependencyId"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> DependencySummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["last_detected_time"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["lastDetectedTime"]
             )
         )
@@ -89,8 +89,10 @@ def deserialize_json(data: dict) -> DependencySummary:
     if data.get("sourceRegions") is not None:
         import capo_resiliencehubv2.types.region_list
 
-        out["source_regions"] = capo_resiliencehubv2.types.region_list.deserialize_json(
-            data["sourceRegions"]
+        out["source_regions"] = (
+            capo_resiliencehubv2.types.region_list._deserialize_json(
+                data["sourceRegions"]
+            )
         )
     else:
         out["source_regions"] = []
@@ -99,7 +101,7 @@ def deserialize_json(data: dict) -> DependencySummary:
     if data.get("queryRange") is not None:
         import capo_resiliencehubv2.types.query_range
 
-        out["query_range"] = capo_resiliencehubv2.types.query_range.deserialize_json(
+        out["query_range"] = capo_resiliencehubv2.types.query_range._deserialize_json(
             data["queryRange"]
         )
     else:
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> DependencySummary:
         import capo_resiliencehubv2.types.dependency_criticality
 
         out["criticality"] = (
-            capo_resiliencehubv2.types.dependency_criticality.deserialize_json(
+            capo_resiliencehubv2.types.dependency_criticality._deserialize_json(
                 data["criticality"]
             )
         )
@@ -125,7 +127,7 @@ def deserialize_json(data: dict) -> DependencySummary:
         import capo_resiliencehubv2.types.top_attributed_resource_list
 
         out["top_attributed_resources"] = (
-            capo_resiliencehubv2.types.top_attributed_resource_list.deserialize_json(
+            capo_resiliencehubv2.types.top_attributed_resource_list._deserialize_json(
                 data["topAttributedResources"]
             )
         )

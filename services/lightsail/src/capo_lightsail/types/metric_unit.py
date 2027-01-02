@@ -34,9 +34,9 @@ MetricUnit: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricUnit) -> str:
+def _serialize_aws_json_1_1(value: MetricUnit) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MetricUnit:
+def _deserialize_aws_json_1_1(data: str) -> MetricUnit:
     return cast(MetricUnit, data)

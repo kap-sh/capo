@@ -44,12 +44,12 @@ FulfillmentDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FulfillmentDetails:
+def _deserialize_aws_json_1_0(data: dict) -> FulfillmentDetails:
     if data.get("DisbursementDetails") is not None:
         import capo_partnercentral_benefits.types.disbursement_details
 
         return {
-            "DisbursementDetails": capo_partnercentral_benefits.types.disbursement_details.deserialize_aws_json_1_0(
+            "DisbursementDetails": capo_partnercentral_benefits.types.disbursement_details._deserialize_aws_json_1_0(
                 data["DisbursementDetails"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> FulfillmentDetails:
         import capo_partnercentral_benefits.types.consumable_details
 
         return {
-            "ConsumableDetails": capo_partnercentral_benefits.types.consumable_details.deserialize_aws_json_1_0(
+            "ConsumableDetails": capo_partnercentral_benefits.types.consumable_details._deserialize_aws_json_1_0(
                 data["ConsumableDetails"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> FulfillmentDetails:
         import capo_partnercentral_benefits.types.credit_details
 
         return {
-            "CreditDetails": capo_partnercentral_benefits.types.credit_details.deserialize_aws_json_1_0(
+            "CreditDetails": capo_partnercentral_benefits.types.credit_details._deserialize_aws_json_1_0(
                 data["CreditDetails"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> FulfillmentDetails:
         import capo_partnercentral_benefits.types.access_details
 
         return {
-            "AccessDetails": capo_partnercentral_benefits.types.access_details.deserialize_aws_json_1_0(
+            "AccessDetails": capo_partnercentral_benefits.types.access_details._deserialize_aws_json_1_0(
                 data["AccessDetails"]
             )
         }

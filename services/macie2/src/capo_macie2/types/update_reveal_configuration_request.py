@@ -21,19 +21,19 @@ class UpdateRevealConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRevealConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateRevealConfigurationRequest) -> dict:
     out: dict = {}
     if "configuration" in value:
         import capo_macie2.types.reveal_configuration
 
-        out["configuration"] = capo_macie2.types.reveal_configuration.serialize_json(
+        out["configuration"] = capo_macie2.types.reveal_configuration._serialize_json(
             value["configuration"]
         )
     if "retrieval_configuration" in value:
         import capo_macie2.types.update_retrieval_configuration
 
         out["retrievalConfiguration"] = (
-            capo_macie2.types.update_retrieval_configuration.serialize_json(
+            capo_macie2.types.update_retrieval_configuration._serialize_json(
                 value["retrieval_configuration"]
             )
         )

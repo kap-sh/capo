@@ -21,7 +21,7 @@ EnvironmentSourceConfigRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentSourceConfigRequest) -> dict:
+def _serialize_json(value: EnvironmentSourceConfigRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EnvironmentSourceConfigRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: EnvironmentSourceConfigRequest) -> dict:
         import capo_amplifygen3.types.environment_git_source_request
 
         return {
-            "GitSource": capo_amplifygen3.types.environment_git_source_request.serialize_json(
+            "GitSource": capo_amplifygen3.types.environment_git_source_request._serialize_json(
                 value["GitSource"]
             )
         }

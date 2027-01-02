@@ -65,14 +65,14 @@ class ModifyTransitGatewayOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTransitGatewayOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "add_transit_gateway_cidr_blocks" in value:
         import capo_ec2.types.transit_gateway_cidr_block_string_list
 
-        capo_ec2.types.transit_gateway_cidr_block_string_list.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_cidr_block_string_list._serialize_ec2_query(
             value["add_transit_gateway_cidr_blocks"],
             pairs,
             f"{key_prefix}AddTransitGatewayCidrBlocks",
@@ -80,7 +80,7 @@ def serialize_ec2_query(
     if "remove_transit_gateway_cidr_blocks" in value:
         import capo_ec2.types.transit_gateway_cidr_block_string_list
 
-        capo_ec2.types.transit_gateway_cidr_block_string_list.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_cidr_block_string_list._serialize_ec2_query(
             value["remove_transit_gateway_cidr_blocks"],
             pairs,
             f"{key_prefix}RemoveTransitGatewayCidrBlocks",
@@ -88,19 +88,19 @@ def serialize_ec2_query(
     if "vpn_ecmp_support" in value:
         import capo_ec2.types.vpn_ecmp_support_value
 
-        capo_ec2.types.vpn_ecmp_support_value.serialize_ec2_query(
+        capo_ec2.types.vpn_ecmp_support_value._serialize_ec2_query(
             value["vpn_ecmp_support"], pairs, f"{key_prefix}VpnEcmpSupport"
         )
     if "dns_support" in value:
         import capo_ec2.types.dns_support_value
 
-        capo_ec2.types.dns_support_value.serialize_ec2_query(
+        capo_ec2.types.dns_support_value._serialize_ec2_query(
             value["dns_support"], pairs, f"{key_prefix}DnsSupport"
         )
     if "security_group_referencing_support" in value:
         import capo_ec2.types.security_group_referencing_support_value
 
-        capo_ec2.types.security_group_referencing_support_value.serialize_ec2_query(
+        capo_ec2.types.security_group_referencing_support_value._serialize_ec2_query(
             value["security_group_referencing_support"],
             pairs,
             f"{key_prefix}SecurityGroupReferencingSupport",
@@ -108,7 +108,7 @@ def serialize_ec2_query(
     if "auto_accept_shared_attachments" in value:
         import capo_ec2.types.auto_accept_shared_attachments_value
 
-        capo_ec2.types.auto_accept_shared_attachments_value.serialize_ec2_query(
+        capo_ec2.types.auto_accept_shared_attachments_value._serialize_ec2_query(
             value["auto_accept_shared_attachments"],
             pairs,
             f"{key_prefix}AutoAcceptSharedAttachments",
@@ -116,7 +116,7 @@ def serialize_ec2_query(
     if "default_route_table_association" in value:
         import capo_ec2.types.default_route_table_association_value
 
-        capo_ec2.types.default_route_table_association_value.serialize_ec2_query(
+        capo_ec2.types.default_route_table_association_value._serialize_ec2_query(
             value["default_route_table_association"],
             pairs,
             f"{key_prefix}DefaultRouteTableAssociation",
@@ -131,7 +131,7 @@ def serialize_ec2_query(
     if "default_route_table_propagation" in value:
         import capo_ec2.types.default_route_table_propagation_value
 
-        capo_ec2.types.default_route_table_propagation_value.serialize_ec2_query(
+        capo_ec2.types.default_route_table_propagation_value._serialize_ec2_query(
             value["default_route_table_propagation"],
             pairs,
             f"{key_prefix}DefaultRouteTablePropagation",
@@ -148,6 +148,6 @@ def serialize_ec2_query(
     if "encryption_support" in value:
         import capo_ec2.types.encryption_support_option_value
 
-        capo_ec2.types.encryption_support_option_value.serialize_ec2_query(
+        capo_ec2.types.encryption_support_option_value._serialize_ec2_query(
             value["encryption_support"], pairs, f"{key_prefix}EncryptionSupport"
         )

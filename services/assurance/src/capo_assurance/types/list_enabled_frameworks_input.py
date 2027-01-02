@@ -28,7 +28,7 @@ class ListEnabledFrameworksInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEnabledFrameworksInput) -> dict:
+def _serialize_cbor(value: ListEnabledFrameworksInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "project" in value:
@@ -37,7 +37,7 @@ def serialize_cbor(value: ListEnabledFrameworksInput) -> dict:
         import capo_assurance.types.enabled_framework_filter_list
 
         out["filters"] = (
-            capo_assurance.types.enabled_framework_filter_list.serialize_cbor(
+            capo_assurance.types.enabled_framework_filter_list._serialize_cbor(
                 value["filters"]
             )
         )

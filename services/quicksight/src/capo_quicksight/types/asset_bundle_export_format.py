@@ -9,9 +9,9 @@ AssetBundleExportFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportFormat) -> str:
+def _serialize_json(value: AssetBundleExportFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssetBundleExportFormat:
+def _deserialize_json(data: str) -> AssetBundleExportFormat:
     return cast(AssetBundleExportFormat, data)

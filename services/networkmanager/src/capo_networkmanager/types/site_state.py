@@ -11,5 +11,5 @@ SiteState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SiteState:
+def _deserialize_json(data: str) -> SiteState:
     return cast(SiteState, data)

@@ -27,7 +27,7 @@ class ThirdPartyFirewallMissingFirewallViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallMissingFirewallViolation:
+def _deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallMissingFirewallViolation:
     out: ThirdPartyFirewallMissingFirewallViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallMissingFirewallVio
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ThirdPartyFirewallMissingFirewallViolation:
+def _deserialize_cbor(data: dict) -> ThirdPartyFirewallMissingFirewallViolation:
     out: ThirdPartyFirewallMissingFirewallViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]

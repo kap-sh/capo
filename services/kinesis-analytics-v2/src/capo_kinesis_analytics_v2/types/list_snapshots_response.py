@@ -18,13 +18,13 @@ class ListSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSnapshotsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSnapshotsResponse:
     out: ListSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotInfoList") is not None:
         import capo_kinesis_analytics_v2.types.snapshot_info_list
 
         out["snapshot_info_list"] = (
-            capo_kinesis_analytics_v2.types.snapshot_info_list.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_info_list._deserialize_aws_json_1_1(
                 data["SnapshotInfoList"]
             )
         )

@@ -27,25 +27,25 @@ class BatchCreateRelatedItemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemRequest) -> dict:
+def _serialize_json(value: BatchCreateRelatedItemRequest) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     import capo_connectcases.types.related_item_input_content
 
-    out["content"] = capo_connectcases.types.related_item_input_content.serialize_json(
+    out["content"] = capo_connectcases.types.related_item_input_content._serialize_json(
         value["content"]
     )
     import capo_connectcases.types.batch_create_related_item_identifier_list
 
     out["cases"] = (
-        capo_connectcases.types.batch_create_related_item_identifier_list.serialize_json(
+        capo_connectcases.types.batch_create_related_item_identifier_list._serialize_json(
             value["cases"]
         )
     )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performedBy"] = capo_connectcases.types.user_union.serialize_json(
+        out["performedBy"] = capo_connectcases.types.user_union._serialize_json(
             value["performed_by"]
         )
     if "client_token" in value:
@@ -53,20 +53,20 @@ def serialize_json(value: BatchCreateRelatedItemRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: BatchCreateRelatedItemRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateRelatedItemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_connectcases.types.related_item_input_content
 
         out["content"] = (
-            capo_connectcases.types.related_item_input_content.redact_sensitive(
+            capo_connectcases.types.related_item_input_content._redact_sensitive(
                 value["content"]
             )
         )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.redact_sensitive(
+        out["performed_by"] = capo_connectcases.types.user_union._redact_sensitive(
             value["performed_by"]
         )
     return out

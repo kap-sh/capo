@@ -97,9 +97,9 @@ class TaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_tasks_response
 
-            return capo_ecs.types.describe_tasks_response.redact_sensitive(output)
+            return capo_ecs.types.describe_tasks_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeTasks", redact_output=_redact_output),
         )
@@ -163,7 +163,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTaskProtection")
         )
         input_: capo_ecs.types.get_task_protection_request.GetTaskProtectionRequest = {
@@ -274,16 +274,16 @@ class TaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.run_task_request
 
-            return capo_ecs.types.run_task_request.redact_sensitive(input_)
+            return capo_ecs.types.run_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ecs.types.run_task_response.RunTaskResponse",
         ) -> dict[str, Any]:
             import capo_ecs.types.run_task_response
 
-            return capo_ecs.types.run_task_response.redact_sensitive(output)
+            return capo_ecs.types.run_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RunTask", redact_input=_redact_input, redact_output=_redact_output
@@ -411,16 +411,16 @@ class TaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.start_task_request
 
-            return capo_ecs.types.start_task_request.redact_sensitive(input_)
+            return capo_ecs.types.start_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ecs.types.start_task_response.StartTaskResponse",
         ) -> dict[str, Any]:
             import capo_ecs.types.start_task_response
 
-            return capo_ecs.types.start_task_response.redact_sensitive(output)
+            return capo_ecs.types.start_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTask", redact_input=_redact_input, redact_output=_redact_output
@@ -508,9 +508,9 @@ class TaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.stop_task_response
 
-            return capo_ecs.types.stop_task_response.redact_sensitive(output)
+            return capo_ecs.types.stop_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopTask", redact_output=_redact_output)
         )
         input_: capo_ecs.types.stop_task_request.StopTaskRequest = {"task": task}
@@ -585,7 +585,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTaskProtection")
         )
         input_: capo_ecs.types.update_task_protection_request.UpdateTaskProtectionRequest = {
@@ -659,9 +659,9 @@ class AsyncTaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_tasks_response
 
-            return capo_ecs.types.describe_tasks_response.redact_sensitive(output)
+            return capo_ecs.types.describe_tasks_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeTasks", redact_output=_redact_output),
         )
@@ -726,7 +726,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTaskProtection")
         )
         input_: capo_ecs.types.get_task_protection_request.GetTaskProtectionRequest = {
@@ -838,16 +838,16 @@ class AsyncTaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.run_task_request
 
-            return capo_ecs.types.run_task_request.redact_sensitive(input_)
+            return capo_ecs.types.run_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ecs.types.run_task_response.RunTaskResponse",
         ) -> dict[str, Any]:
             import capo_ecs.types.run_task_response
 
-            return capo_ecs.types.run_task_response.redact_sensitive(output)
+            return capo_ecs.types.run_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RunTask", redact_input=_redact_input, redact_output=_redact_output
@@ -978,16 +978,16 @@ class AsyncTaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.start_task_request
 
-            return capo_ecs.types.start_task_request.redact_sensitive(input_)
+            return capo_ecs.types.start_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ecs.types.start_task_response.StartTaskResponse",
         ) -> dict[str, Any]:
             import capo_ecs.types.start_task_response
 
-            return capo_ecs.types.start_task_response.redact_sensitive(output)
+            return capo_ecs.types.start_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTask", redact_input=_redact_input, redact_output=_redact_output
@@ -1078,9 +1078,9 @@ class AsyncTaskResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.stop_task_response
 
-            return capo_ecs.types.stop_task_response.redact_sensitive(output)
+            return capo_ecs.types.stop_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopTask", redact_output=_redact_output)
         )
         input_: capo_ecs.types.stop_task_request.StopTaskRequest = {"task": task}
@@ -1156,7 +1156,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTaskProtection")
         )
         input_: capo_ecs.types.update_task_protection_request.UpdateTaskProtectionRequest = {

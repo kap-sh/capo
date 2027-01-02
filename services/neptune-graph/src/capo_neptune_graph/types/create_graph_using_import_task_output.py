@@ -34,7 +34,7 @@ class CreateGraphUsingImportTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGraphUsingImportTaskOutput:
+def _deserialize_json(data: dict) -> CreateGraphUsingImportTaskOutput:
     out: CreateGraphUsingImportTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("graphId") is not None:
         out["graph_id"] = data["graphId"]
@@ -49,11 +49,13 @@ def deserialize_json(data: dict) -> CreateGraphUsingImportTaskOutput:
     if data.get("format") is not None:
         import capo_neptune_graph.types.format
 
-        out["format"] = capo_neptune_graph.types.format.deserialize_json(data["format"])
+        out["format"] = capo_neptune_graph.types.format._deserialize_json(
+            data["format"]
+        )
     if data.get("parquetType") is not None:
         import capo_neptune_graph.types.parquet_type
 
-        out["parquet_type"] = capo_neptune_graph.types.parquet_type.deserialize_json(
+        out["parquet_type"] = capo_neptune_graph.types.parquet_type._deserialize_json(
             data["parquetType"]
         )
     if data.get("roleArn") is not None:
@@ -63,7 +65,7 @@ def deserialize_json(data: dict) -> CreateGraphUsingImportTaskOutput:
     if data.get("status") is not None:
         import capo_neptune_graph.types.import_task_status
 
-        out["status"] = capo_neptune_graph.types.import_task_status.deserialize_json(
+        out["status"] = capo_neptune_graph.types.import_task_status._deserialize_json(
             data["status"]
         )
     else:
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> CreateGraphUsingImportTaskOutput:
         import capo_neptune_graph.types.import_options
 
         out["import_options"] = (
-            capo_neptune_graph.types.import_options.deserialize_json(
+            capo_neptune_graph.types.import_options._deserialize_json(
                 data["importOptions"]
             )
         )

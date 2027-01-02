@@ -49,13 +49,13 @@ class TtmlDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtmlDestinationSettings) -> dict:
+def _serialize_json(value: TtmlDestinationSettings) -> dict:
     out: dict = {}
     if "background_color" in value:
         import capo_mediaconvert.types.ttml_background_color
 
         out["backgroundColor"] = (
-            capo_mediaconvert.types.ttml_background_color.serialize_json(
+            capo_mediaconvert.types.ttml_background_color._serialize_json(
                 value["background_color"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: TtmlDestinationSettings) -> dict:
     if "font_color" in value:
         import capo_mediaconvert.types.ttml_font_color
 
-        out["fontColor"] = capo_mediaconvert.types.ttml_font_color.serialize_json(
+        out["fontColor"] = capo_mediaconvert.types.ttml_font_color._serialize_json(
             value["font_color"]
         )
     if "font_opacity" in value:
@@ -74,20 +74,20 @@ def serialize_json(value: TtmlDestinationSettings) -> dict:
     if "font_style" in value:
         import capo_mediaconvert.types.ttml_font_style
 
-        out["fontStyle"] = capo_mediaconvert.types.ttml_font_style.serialize_json(
+        out["fontStyle"] = capo_mediaconvert.types.ttml_font_style._serialize_json(
             value["font_style"]
         )
     if "font_weight" in value:
         import capo_mediaconvert.types.ttml_font_weight
 
-        out["fontWeight"] = capo_mediaconvert.types.ttml_font_weight.serialize_json(
+        out["fontWeight"] = capo_mediaconvert.types.ttml_font_weight._serialize_json(
             value["font_weight"]
         )
     if "style_passthrough" in value:
         import capo_mediaconvert.types.ttml_style_passthrough
 
         out["stylePassthrough"] = (
-            capo_mediaconvert.types.ttml_style_passthrough.serialize_json(
+            capo_mediaconvert.types.ttml_style_passthrough._serialize_json(
                 value["style_passthrough"]
             )
         )
@@ -95,20 +95,20 @@ def serialize_json(value: TtmlDestinationSettings) -> dict:
         import capo_mediaconvert.types.ttml_text_decoration
 
         out["textDecoration"] = (
-            capo_mediaconvert.types.ttml_text_decoration.serialize_json(
+            capo_mediaconvert.types.ttml_text_decoration._serialize_json(
                 value["text_decoration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TtmlDestinationSettings:
+def _deserialize_json(data: dict) -> TtmlDestinationSettings:
     out: TtmlDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("backgroundColor") is not None:
         import capo_mediaconvert.types.ttml_background_color
 
         out["background_color"] = (
-            capo_mediaconvert.types.ttml_background_color.deserialize_json(
+            capo_mediaconvert.types.ttml_background_color._deserialize_json(
                 data["backgroundColor"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> TtmlDestinationSettings:
     if data.get("fontColor") is not None:
         import capo_mediaconvert.types.ttml_font_color
 
-        out["font_color"] = capo_mediaconvert.types.ttml_font_color.deserialize_json(
+        out["font_color"] = capo_mediaconvert.types.ttml_font_color._deserialize_json(
             data["fontColor"]
         )
     if data.get("fontOpacity") is not None:
@@ -127,20 +127,20 @@ def deserialize_json(data: dict) -> TtmlDestinationSettings:
     if data.get("fontStyle") is not None:
         import capo_mediaconvert.types.ttml_font_style
 
-        out["font_style"] = capo_mediaconvert.types.ttml_font_style.deserialize_json(
+        out["font_style"] = capo_mediaconvert.types.ttml_font_style._deserialize_json(
             data["fontStyle"]
         )
     if data.get("fontWeight") is not None:
         import capo_mediaconvert.types.ttml_font_weight
 
-        out["font_weight"] = capo_mediaconvert.types.ttml_font_weight.deserialize_json(
+        out["font_weight"] = capo_mediaconvert.types.ttml_font_weight._deserialize_json(
             data["fontWeight"]
         )
     if data.get("stylePassthrough") is not None:
         import capo_mediaconvert.types.ttml_style_passthrough
 
         out["style_passthrough"] = (
-            capo_mediaconvert.types.ttml_style_passthrough.deserialize_json(
+            capo_mediaconvert.types.ttml_style_passthrough._deserialize_json(
                 data["stylePassthrough"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> TtmlDestinationSettings:
         import capo_mediaconvert.types.ttml_text_decoration
 
         out["text_decoration"] = (
-            capo_mediaconvert.types.ttml_text_decoration.deserialize_json(
+            capo_mediaconvert.types.ttml_text_decoration._deserialize_json(
                 data["textDecoration"]
             )
         )

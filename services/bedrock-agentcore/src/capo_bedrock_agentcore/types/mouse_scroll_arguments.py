@@ -15,7 +15,7 @@ class MouseScrollArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MouseScrollArguments) -> dict:
+def _serialize_json(value: MouseScrollArguments) -> dict:
     out: dict = {}
     out["x"] = value["x"]
     out["y"] = value["y"]

@@ -20,7 +20,7 @@ class GitConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitConfig) -> dict:
+def _serialize_aws_json_1_1(value: GitConfig) -> dict:
     out: dict = {}
     if "repository_url" in value:
         out["RepositoryUrl"] = value["repository_url"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: GitConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitConfig:
+def _deserialize_aws_json_1_1(data: dict) -> GitConfig:
     out: GitConfig = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryUrl") is not None:
         out["repository_url"] = data["RepositoryUrl"]

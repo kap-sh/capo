@@ -19,24 +19,24 @@ class StateTransition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StateTransition:
+def _deserialize_json(data: dict) -> StateTransition:
     out: StateTransition = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_connect.types.participant_state
 
-        out["state"] = capo_connect.types.participant_state.deserialize_json(
+        out["state"] = capo_connect.types.participant_state._deserialize_json(
             data["State"]
         )
     if data.get("StateStartTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["state_start_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["state_start_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["StateStartTimestamp"]
         )
     if data.get("StateEndTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["state_end_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["state_end_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["StateEndTimestamp"]
         )
     return out

@@ -22,7 +22,7 @@ class ListLFTagExpressionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLFTagExpressionsRequest) -> dict:
+def _serialize_json(value: ListLFTagExpressionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]

@@ -19,13 +19,13 @@ class ListBillingGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBillingGroupsOutput:
+def _deserialize_json(data: dict) -> ListBillingGroupsOutput:
     out: ListBillingGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BillingGroups") is not None:
         import capo_billingconductor.types.billing_group_list
 
         out["billing_groups"] = (
-            capo_billingconductor.types.billing_group_list.deserialize_json(
+            capo_billingconductor.types.billing_group_list._deserialize_json(
                 data["BillingGroups"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListBillingGroupsOutput:
     return out
 
 
-def redact_sensitive(value: ListBillingGroupsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListBillingGroupsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "billing_groups" in value:
         import capo_billingconductor.types.billing_group_list
 
         out["billing_groups"] = (
-            capo_billingconductor.types.billing_group_list.redact_sensitive(
+            capo_billingconductor.types.billing_group_list._redact_sensitive(
                 value["billing_groups"]
             )
         )

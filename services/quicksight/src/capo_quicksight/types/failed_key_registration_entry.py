@@ -23,7 +23,7 @@ class FailedKeyRegistrationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedKeyRegistrationEntry:
+def _deserialize_json(data: dict) -> FailedKeyRegistrationEntry:
     out: FailedKeyRegistrationEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]

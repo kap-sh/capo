@@ -24,7 +24,7 @@ class IpsRuleGroupEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IpsRuleGroupEntry) -> dict:
+def _serialize_aws_json_1_0(value: IpsRuleGroupEntry) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: IpsRuleGroupEntry) -> dict:
         import capo_network_firewall.types.ips_rule_group
 
         out["InlineRuleGroup"] = (
-            capo_network_firewall.types.ips_rule_group.serialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group._serialize_aws_json_1_0(
                 value["inline_rule_group"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_aws_json_1_0(value: IpsRuleGroupEntry) -> dict:
         import capo_network_firewall.types.ips_rule_group_override
 
         out["Override"] = (
-            capo_network_firewall.types.ips_rule_group_override.serialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group_override._serialize_aws_json_1_0(
                 value["override"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IpsRuleGroupEntry:
+def _deserialize_aws_json_1_0(data: dict) -> IpsRuleGroupEntry:
     out: IpsRuleGroupEntry = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> IpsRuleGroupEntry:
         import capo_network_firewall.types.ips_rule_group
 
         out["inline_rule_group"] = (
-            capo_network_firewall.types.ips_rule_group.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group._deserialize_aws_json_1_0(
                 data["InlineRuleGroup"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> IpsRuleGroupEntry:
         import capo_network_firewall.types.ips_rule_group_override
 
         out["override"] = (
-            capo_network_firewall.types.ips_rule_group_override.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group_override._deserialize_aws_json_1_0(
                 data["Override"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> IpsRuleGroupEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IpsRuleGroupEntry) -> dict:
+def _serialize_cbor(value: IpsRuleGroupEntry) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -79,7 +79,7 @@ def serialize_cbor(value: IpsRuleGroupEntry) -> dict:
         import capo_network_firewall.types.ips_rule_group
 
         out["InlineRuleGroup"] = (
-            capo_network_firewall.types.ips_rule_group.serialize_cbor(
+            capo_network_firewall.types.ips_rule_group._serialize_cbor(
                 value["inline_rule_group"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_cbor(value: IpsRuleGroupEntry) -> dict:
         import capo_network_firewall.types.ips_rule_group_override
 
         out["Override"] = (
-            capo_network_firewall.types.ips_rule_group_override.serialize_cbor(
+            capo_network_firewall.types.ips_rule_group_override._serialize_cbor(
                 value["override"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> IpsRuleGroupEntry:
+def _deserialize_cbor(data: dict) -> IpsRuleGroupEntry:
     out: IpsRuleGroupEntry = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> IpsRuleGroupEntry:
         import capo_network_firewall.types.ips_rule_group
 
         out["inline_rule_group"] = (
-            capo_network_firewall.types.ips_rule_group.deserialize_cbor(
+            capo_network_firewall.types.ips_rule_group._deserialize_cbor(
                 data["InlineRuleGroup"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> IpsRuleGroupEntry:
         import capo_network_firewall.types.ips_rule_group_override
 
         out["override"] = (
-            capo_network_firewall.types.ips_rule_group_override.deserialize_cbor(
+            capo_network_firewall.types.ips_rule_group_override._deserialize_cbor(
                 data["Override"]
             )
         )

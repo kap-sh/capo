@@ -22,7 +22,7 @@ class CreateSecurityRequirementEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityRequirementEntry) -> dict:
+def _serialize_json(value: CreateSecurityRequirementEntry) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["description"] = value["description"]

@@ -19,7 +19,7 @@ class Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Destination) -> dict:
+def _serialize_aws_json_1_1(value: Destination) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: Destination) -> dict:
         import capo_sagemaker.types.routing_status
 
         out["RoutingStatus"] = (
-            capo_sagemaker.types.routing_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_status._serialize_aws_json_1_1(
                 value["routing_status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Destination:
+def _deserialize_aws_json_1_1(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Destination:
         import capo_sagemaker.types.routing_status
 
         out["routing_status"] = (
-            capo_sagemaker.types.routing_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_status._deserialize_aws_json_1_1(
                 data["RoutingStatus"]
             )
         )

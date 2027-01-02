@@ -29,7 +29,7 @@ class ReplicaAutoScalingDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
     out: ReplicaAutoScalingDescription = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
         import capo_dynamodb.types.replica_global_secondary_index_auto_scaling_description_list
 
         out["global_secondary_indexes"] = (
-            capo_dynamodb.types.replica_global_secondary_index_auto_scaling_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_global_secondary_index_auto_scaling_description_list._deserialize_aws_json_1_0(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
         import capo_dynamodb.types.auto_scaling_settings_description
 
         out["replica_provisioned_read_capacity_auto_scaling_settings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_description._deserialize_aws_json_1_0(
                 data["ReplicaProvisionedReadCapacityAutoScalingSettings"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
         import capo_dynamodb.types.auto_scaling_settings_description
 
         out["replica_provisioned_write_capacity_auto_scaling_settings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_description._deserialize_aws_json_1_0(
                 data["ReplicaProvisionedWriteCapacityAutoScalingSettings"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
         import capo_dynamodb.types.replica_status
 
         out["replica_status"] = (
-            capo_dynamodb.types.replica_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_status._deserialize_aws_json_1_0(
                 data["ReplicaStatus"]
             )
         )

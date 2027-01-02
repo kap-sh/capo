@@ -17,17 +17,17 @@ class CapabilityTypeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityTypeFilter) -> dict:
+def _serialize_aws_json_1_0(value: CapabilityTypeFilter) -> dict:
     out: dict = {}
     import capo_coda.types.filter_comparison
 
-    out["Comparison"] = capo_coda.types.filter_comparison.serialize_aws_json_1_0(
+    out["Comparison"] = capo_coda.types.filter_comparison._serialize_aws_json_1_0(
         value["comparison"]
     )
     if "value" in value:
         import capo_coda.types.capability_type
 
-        out["Value"] = capo_coda.types.capability_type.serialize_aws_json_1_0(
+        out["Value"] = capo_coda.types.capability_type._serialize_aws_json_1_0(
             value["value"]
         )
     return out

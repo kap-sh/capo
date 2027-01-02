@@ -187,7 +187,7 @@ class STSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[STSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -310,9 +310,9 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.assume_role_response
 
-            return capo_sts.types.assume_role_response.redact_sensitive(output)
+            return capo_sts.types.assume_role_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssumeRole", redact_output=_redact_output),
         )
@@ -415,18 +415,20 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.assume_role_with_saml_request
 
-            return capo_sts.types.assume_role_with_saml_request.redact_sensitive(input_)
+            return capo_sts.types.assume_role_with_saml_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_sts.types.assume_role_with_saml_response.AssumeRoleWithSAMLResponse",
         ) -> dict[str, Any]:
             import capo_sts.types.assume_role_with_saml_response
 
-            return capo_sts.types.assume_role_with_saml_response.redact_sensitive(
+            return capo_sts.types.assume_role_with_saml_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssumeRoleWithSAML",
@@ -526,7 +528,7 @@ class STSClient:
             import capo_sts.types.assume_role_with_web_identity_request
 
             return (
-                capo_sts.types.assume_role_with_web_identity_request.redact_sensitive(
+                capo_sts.types.assume_role_with_web_identity_request._redact_sensitive(
                     input_
                 )
             )
@@ -537,12 +539,12 @@ class STSClient:
             import capo_sts.types.assume_role_with_web_identity_response
 
             return (
-                capo_sts.types.assume_role_with_web_identity_response.redact_sensitive(
+                capo_sts.types.assume_role_with_web_identity_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssumeRoleWithWebIdentity",
@@ -626,9 +628,9 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.assume_root_response
 
-            return capo_sts.types.assume_root_response.redact_sensitive(output)
+            return capo_sts.types.assume_root_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssumeRoot", redact_output=_redact_output),
         )
@@ -684,7 +686,7 @@ class STSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DecodeAuthorizationMessage")
         )
         input_: capo_sts.types.decode_authorization_message_request.DecodeAuthorizationMessageRequest = {
@@ -728,7 +730,7 @@ class STSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessKeyInfo")
         )
         input_: capo_sts.types.get_access_key_info_request.GetAccessKeyInfoRequest = {
@@ -780,7 +782,7 @@ class STSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCallerIdentity")
         )
         input_: capo_sts.types.get_caller_identity_request.GetCallerIdentityRequest = {}
@@ -834,7 +836,7 @@ class STSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificate")
         )
         input_: capo_sts.types.get_certificate_request.GetCertificateRequest = {
@@ -888,7 +890,7 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.get_delegated_access_token_request
 
-            return capo_sts.types.get_delegated_access_token_request.redact_sensitive(
+            return capo_sts.types.get_delegated_access_token_request._redact_sensitive(
                 input_
             )
 
@@ -897,11 +899,11 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.get_delegated_access_token_response
 
-            return capo_sts.types.get_delegated_access_token_response.redact_sensitive(
+            return capo_sts.types.get_delegated_access_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDelegatedAccessToken",
@@ -980,9 +982,11 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.get_federation_token_response
 
-            return capo_sts.types.get_federation_token_response.redact_sensitive(output)
+            return capo_sts.types.get_federation_token_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFederationToken", redact_output=_redact_output),
         )
@@ -1064,11 +1068,11 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.get_scoped_credentials_response
 
-            return capo_sts.types.get_scoped_credentials_response.redact_sensitive(
+            return capo_sts.types.get_scoped_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetScopedCredentials", redact_output=_redact_output),
         )
@@ -1141,9 +1145,9 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.get_session_token_response
 
-            return capo_sts.types.get_session_token_response.redact_sensitive(output)
+            return capo_sts.types.get_session_token_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionToken", redact_output=_redact_output),
         )
@@ -1200,7 +1204,7 @@ class STSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustBundles")
         )
         input_: capo_sts.types.get_trust_bundles_request.GetTrustBundlesRequest = {
@@ -1274,11 +1278,11 @@ class STSClient:
         ) -> dict[str, Any]:
             import capo_sts.types.get_web_identity_token_response
 
-            return capo_sts.types.get_web_identity_token_response.redact_sensitive(
+            return capo_sts.types.get_web_identity_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWebIdentityToken", redact_output=_redact_output),
         )
@@ -1355,7 +1359,7 @@ class STSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IssueWorkloadIdentityContext")
         )
         input_: capo_sts.types.issue_workload_identity_context_request.IssueWorkloadIdentityContextRequest = {

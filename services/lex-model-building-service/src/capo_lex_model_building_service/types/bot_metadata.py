@@ -34,7 +34,7 @@ class BotMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotMetadata:
+def _deserialize_json(data: dict) -> BotMetadata:
     out: BotMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> BotMetadata:
     if data.get("status") is not None:
         import capo_lex_model_building_service.types.status
 
-        out["status"] = capo_lex_model_building_service.types.status.deserialize_json(
+        out["status"] = capo_lex_model_building_service.types.status._deserialize_json(
             data["status"]
         )
     if data.get("lastUpdatedDate") is not None:
         import capo_lex_model_building_service.types.timestamp
 
         out["last_updated_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> BotMetadata:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )

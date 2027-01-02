@@ -48,11 +48,11 @@ class DatabaseSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseSourceConfiguration) -> dict:
     out: dict = {}
     import capo_firehose.types.database_type
 
-    out["Type"] = capo_firehose.types.database_type.serialize_aws_json_1_1(
+    out["Type"] = capo_firehose.types.database_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["Endpoint"] = value["endpoint"]
@@ -60,24 +60,24 @@ def serialize_aws_json_1_1(value: DatabaseSourceConfiguration) -> dict:
     if "ssl_mode" in value:
         import capo_firehose.types.ssl_mode
 
-        out["SSLMode"] = capo_firehose.types.ssl_mode.serialize_aws_json_1_1(
+        out["SSLMode"] = capo_firehose.types.ssl_mode._serialize_aws_json_1_1(
             value["ssl_mode"]
         )
     import capo_firehose.types.database_list
 
-    out["Databases"] = capo_firehose.types.database_list.serialize_aws_json_1_1(
+    out["Databases"] = capo_firehose.types.database_list._serialize_aws_json_1_1(
         value["databases"]
     )
     import capo_firehose.types.database_table_list
 
-    out["Tables"] = capo_firehose.types.database_table_list.serialize_aws_json_1_1(
+    out["Tables"] = capo_firehose.types.database_table_list._serialize_aws_json_1_1(
         value["tables"]
     )
     if "columns" in value:
         import capo_firehose.types.database_column_list
 
         out["Columns"] = (
-            capo_firehose.types.database_column_list.serialize_aws_json_1_1(
+            capo_firehose.types.database_column_list._serialize_aws_json_1_1(
                 value["columns"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: DatabaseSourceConfiguration) -> dict:
         import capo_firehose.types.database_surrogate_key_list
 
         out["SurrogateKeys"] = (
-            capo_firehose.types.database_surrogate_key_list.serialize_aws_json_1_1(
+            capo_firehose.types.database_surrogate_key_list._serialize_aws_json_1_1(
                 value["surrogate_keys"]
             )
         )
@@ -93,14 +93,14 @@ def serialize_aws_json_1_1(value: DatabaseSourceConfiguration) -> dict:
     import capo_firehose.types.database_source_authentication_configuration
 
     out["DatabaseSourceAuthenticationConfiguration"] = (
-        capo_firehose.types.database_source_authentication_configuration.serialize_aws_json_1_1(
+        capo_firehose.types.database_source_authentication_configuration._serialize_aws_json_1_1(
             value["database_source_authentication_configuration"]
         )
     )
     import capo_firehose.types.database_source_vpc_configuration
 
     out["DatabaseSourceVPCConfiguration"] = (
-        capo_firehose.types.database_source_vpc_configuration.serialize_aws_json_1_1(
+        capo_firehose.types.database_source_vpc_configuration._serialize_aws_json_1_1(
             value["database_source_vpc_configuration"]
         )
     )

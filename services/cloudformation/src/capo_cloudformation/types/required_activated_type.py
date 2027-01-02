@@ -26,7 +26,7 @@ class RequiredActivatedType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RequiredActivatedType:
+def _deserialize_query(el: Element) -> RequiredActivatedType:
     out: RequiredActivatedType = {}  # type: ignore[typeddict-item]
     child_type_name_alias = el.find("TypeNameAlias")
     if child_type_name_alias is not None:
@@ -42,7 +42,7 @@ def deserialize_query(el: Element) -> RequiredActivatedType:
         import capo_cloudformation.types.supported_major_versions
 
         out["supported_major_versions"] = (
-            capo_cloudformation.types.supported_major_versions.deserialize_query(
+            capo_cloudformation.types.supported_major_versions._deserialize_query(
                 child_supported_major_versions
             )
         )

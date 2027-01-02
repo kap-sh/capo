@@ -11,7 +11,7 @@ MetricAttributions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MetricAttributions:
+def _deserialize_aws_json_1_1(data: list) -> MetricAttributions:
     import capo_personalize.types.metric_attribution_summary
 
     out: MetricAttributions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MetricAttributions:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.metric_attribution_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.metric_attribution_summary._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -22,7 +22,7 @@ class CreatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePackageResponse:
+def _deserialize_json(data: dict) -> CreatePackageResponse:
     out: CreatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageId") is not None:
         out["package_id"] = data["PackageId"]
@@ -31,8 +31,10 @@ def deserialize_json(data: dict) -> CreatePackageResponse:
     if data.get("StorageLocation") is not None:
         import capo_panorama.types.storage_location
 
-        out["storage_location"] = capo_panorama.types.storage_location.deserialize_json(
-            data["StorageLocation"]
+        out["storage_location"] = (
+            capo_panorama.types.storage_location._deserialize_json(
+                data["StorageLocation"]
+            )
         )
     else:
         raise DeserializationError("CreatePackageResponse.storage_location required")

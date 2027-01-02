@@ -9,5 +9,5 @@ SearchFieldOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFieldOperator) -> str:
+def _serialize_json(value: SearchFieldOperator) -> str:
     return value

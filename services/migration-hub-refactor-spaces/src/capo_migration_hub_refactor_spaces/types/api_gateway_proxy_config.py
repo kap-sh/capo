@@ -40,7 +40,7 @@ class ApiGatewayProxyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiGatewayProxyConfig:
+def _deserialize_json(data: dict) -> ApiGatewayProxyConfig:
     out: ApiGatewayProxyConfig = {}  # type: ignore[typeddict-item]
     if data.get("ProxyUrl") is not None:
         out["proxy_url"] = data["ProxyUrl"]

@@ -14,6 +14,6 @@ class DeleteAppBundleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppBundleRequest) -> dict:
+def _serialize_json(value: DeleteAppBundleRequest) -> dict:
     out: dict = {}
     return out

@@ -10,9 +10,9 @@ M2tsAudioBufferModel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsAudioBufferModel) -> str:
+def _serialize_json(value: M2tsAudioBufferModel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsAudioBufferModel:
+def _deserialize_json(data: str) -> M2tsAudioBufferModel:
     return cast(M2tsAudioBufferModel, data)

@@ -23,7 +23,7 @@ class ListRepositorySyncDefinitionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRepositorySyncDefinitionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListRepositorySyncDefinitionsInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["repositoryProvider"] = value["repository_provider"]

@@ -35,24 +35,24 @@ class EntityFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityFilter) -> dict:
+def _serialize_aws_json_1_1(value: EntityFilter) -> dict:
     out: dict = {}
     import capo_health.types.event_arn_list
 
-    out["eventArns"] = capo_health.types.event_arn_list.serialize_aws_json_1_1(
+    out["eventArns"] = capo_health.types.event_arn_list._serialize_aws_json_1_1(
         value["event_arns"]
     )
     if "entity_arns" in value:
         import capo_health.types.entity_arn_list
 
-        out["entityArns"] = capo_health.types.entity_arn_list.serialize_aws_json_1_1(
+        out["entityArns"] = capo_health.types.entity_arn_list._serialize_aws_json_1_1(
             value["entity_arns"]
         )
     if "entity_values" in value:
         import capo_health.types.entity_value_list
 
         out["entityValues"] = (
-            capo_health.types.entity_value_list.serialize_aws_json_1_1(
+            capo_health.types.entity_value_list._serialize_aws_json_1_1(
                 value["entity_values"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: EntityFilter) -> dict:
         import capo_health.types.date_time_range_list
 
         out["lastUpdatedTimes"] = (
-            capo_health.types.date_time_range_list.serialize_aws_json_1_1(
+            capo_health.types.date_time_range_list._serialize_aws_json_1_1(
                 value["last_updated_times"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: EntityFilter) -> dict:
         import capo_health.types.describe_affected_entities_tag_filter
 
         out["tags"] = (
-            capo_health.types.describe_affected_entities_tag_filter.serialize_aws_json_1_1(
+            capo_health.types.describe_affected_entities_tag_filter._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: EntityFilter) -> dict:
         import capo_health.types.entity_status_code_list
 
         out["statusCodes"] = (
-            capo_health.types.entity_status_code_list.serialize_aws_json_1_1(
+            capo_health.types.entity_status_code_list._serialize_aws_json_1_1(
                 value["status_codes"]
             )
         )
@@ -84,43 +84,45 @@ def serialize_aws_json_1_1(value: EntityFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityFilter) -> dict:
+def _serialize_cbor(value: EntityFilter) -> dict:
     out: dict = {}
     import capo_health.types.event_arn_list
 
-    out["eventArns"] = capo_health.types.event_arn_list.serialize_cbor(
+    out["eventArns"] = capo_health.types.event_arn_list._serialize_cbor(
         value["event_arns"]
     )
     if "entity_arns" in value:
         import capo_health.types.entity_arn_list
 
-        out["entityArns"] = capo_health.types.entity_arn_list.serialize_cbor(
+        out["entityArns"] = capo_health.types.entity_arn_list._serialize_cbor(
             value["entity_arns"]
         )
     if "entity_values" in value:
         import capo_health.types.entity_value_list
 
-        out["entityValues"] = capo_health.types.entity_value_list.serialize_cbor(
+        out["entityValues"] = capo_health.types.entity_value_list._serialize_cbor(
             value["entity_values"]
         )
     if "last_updated_times" in value:
         import capo_health.types.date_time_range_list
 
-        out["lastUpdatedTimes"] = capo_health.types.date_time_range_list.serialize_cbor(
-            value["last_updated_times"]
+        out["lastUpdatedTimes"] = (
+            capo_health.types.date_time_range_list._serialize_cbor(
+                value["last_updated_times"]
+            )
         )
     if "tags" in value:
         import capo_health.types.describe_affected_entities_tag_filter
 
         out["tags"] = (
-            capo_health.types.describe_affected_entities_tag_filter.serialize_cbor(
+            capo_health.types.describe_affected_entities_tag_filter._serialize_cbor(
                 value["tags"]
             )
         )
     if "status_codes" in value:
         import capo_health.types.entity_status_code_list
 
-        out["statusCodes"] = capo_health.types.entity_status_code_list.serialize_cbor(
+        out["statusCodes"] = capo_health.types.entity_status_code_list._serialize_cbor(
             value["status_codes"]
         )
     return out

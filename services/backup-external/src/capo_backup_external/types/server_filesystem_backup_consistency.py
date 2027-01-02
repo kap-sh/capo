@@ -11,9 +11,9 @@ ServerFilesystemBackupConsistency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerFilesystemBackupConsistency) -> str:
+def _serialize_json(value: ServerFilesystemBackupConsistency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServerFilesystemBackupConsistency:
+def _deserialize_json(data: str) -> ServerFilesystemBackupConsistency:
     return cast(ServerFilesystemBackupConsistency, data)

@@ -14,7 +14,7 @@ class GitConfigForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitConfigForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: GitConfigForUpdate) -> dict:
     out: dict = {}
     if "secret_arn" in value:
         out["SecretArn"] = value["secret_arn"]

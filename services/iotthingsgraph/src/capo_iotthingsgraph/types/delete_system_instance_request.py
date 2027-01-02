@@ -14,7 +14,7 @@ class DeleteSystemInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSystemInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSystemInstanceRequest) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]

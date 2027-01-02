@@ -9,7 +9,7 @@ class DomainUnitGroupProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainUnitGroupProperties:
+def _deserialize_json(data: dict) -> DomainUnitGroupProperties:
     out: DomainUnitGroupProperties = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:
         out["group_id"] = data["groupId"]

@@ -11,9 +11,9 @@ OriginType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OriginType) -> str:
+def _serialize_aws_json_1_1(value: OriginType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OriginType:
+def _deserialize_aws_json_1_1(data: str) -> OriginType:
     return cast(OriginType, data)

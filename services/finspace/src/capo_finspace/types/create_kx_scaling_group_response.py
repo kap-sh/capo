@@ -37,7 +37,7 @@ class CreateKxScalingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateKxScalingGroupResponse:
+def _deserialize_json(data: dict) -> CreateKxScalingGroupResponse:
     out: CreateKxScalingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -50,19 +50,21 @@ def deserialize_json(data: dict) -> CreateKxScalingGroupResponse:
     if data.get("status") is not None:
         import capo_finspace.types.kx_scaling_group_status
 
-        out["status"] = capo_finspace.types.kx_scaling_group_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_scaling_group_status._deserialize_json(
             data["status"]
         )
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     return out

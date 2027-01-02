@@ -11,21 +11,21 @@ AnalyticsDataSegmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDataSegmentList) -> list:
+def _serialize_json(value: AnalyticsDataSegmentList) -> list:
     import capo_connect.types.analytics_data_segment
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.analytics_data_segment.serialize_json(item))
+        out.append(capo_connect.types.analytics_data_segment._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AnalyticsDataSegmentList:
+def _deserialize_json(data: list) -> AnalyticsDataSegmentList:
     import capo_connect.types.analytics_data_segment
 
     out: AnalyticsDataSegmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.analytics_data_segment.deserialize_json(item))
+        out.append(capo_connect.types.analytics_data_segment._deserialize_json(item))
     return out

@@ -22,27 +22,27 @@ class BedrockFoundationModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockFoundationModelConfiguration) -> dict:
+def _serialize_json(value: BedrockFoundationModelConfiguration) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "parsing_prompt" in value:
         import capo_bedrock_agent.types.parsing_prompt
 
-        out["parsingPrompt"] = capo_bedrock_agent.types.parsing_prompt.serialize_json(
+        out["parsingPrompt"] = capo_bedrock_agent.types.parsing_prompt._serialize_json(
             value["parsing_prompt"]
         )
     if "parsing_modality" in value:
         import capo_bedrock_agent.types.parsing_modality
 
         out["parsingModality"] = (
-            capo_bedrock_agent.types.parsing_modality.serialize_json(
+            capo_bedrock_agent.types.parsing_modality._serialize_json(
                 value["parsing_modality"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BedrockFoundationModelConfiguration:
+def _deserialize_json(data: dict) -> BedrockFoundationModelConfiguration:
     out: BedrockFoundationModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> BedrockFoundationModelConfiguration:
         import capo_bedrock_agent.types.parsing_prompt
 
         out["parsing_prompt"] = (
-            capo_bedrock_agent.types.parsing_prompt.deserialize_json(
+            capo_bedrock_agent.types.parsing_prompt._deserialize_json(
                 data["parsingPrompt"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> BedrockFoundationModelConfiguration:
         import capo_bedrock_agent.types.parsing_modality
 
         out["parsing_modality"] = (
-            capo_bedrock_agent.types.parsing_modality.deserialize_json(
+            capo_bedrock_agent.types.parsing_modality._deserialize_json(
                 data["parsingModality"]
             )
         )

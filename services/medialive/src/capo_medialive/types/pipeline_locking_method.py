@@ -10,9 +10,9 @@ PipelineLockingMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineLockingMethod) -> str:
+def _serialize_json(value: PipelineLockingMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PipelineLockingMethod:
+def _deserialize_json(data: str) -> PipelineLockingMethod:
     return cast(PipelineLockingMethod, data)

@@ -11,7 +11,7 @@ class ReasoningTextBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReasoningTextBlock:
+def _deserialize_json(data: dict) -> ReasoningTextBlock:
     out: ReasoningTextBlock = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

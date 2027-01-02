@@ -29,7 +29,7 @@ class ListGeofenceResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGeofenceResponseEntry:
+def _deserialize_json(data: dict) -> ListGeofenceResponseEntry:
     out: ListGeofenceResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("GeofenceId") is not None:
         out["geofence_id"] = data["GeofenceId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListGeofenceResponseEntry:
     if data.get("Geometry") is not None:
         import capo_location.types.geofence_geometry
 
-        out["geometry"] = capo_location.types.geofence_geometry.deserialize_json(
+        out["geometry"] = capo_location.types.geofence_geometry._deserialize_json(
             data["Geometry"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ListGeofenceResponseEntry:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ListGeofenceResponseEntry:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -74,18 +74,18 @@ def deserialize_json(data: dict) -> ListGeofenceResponseEntry:
     if data.get("GeofenceProperties") is not None:
         import capo_location.types.property_map
 
-        out["geofence_properties"] = capo_location.types.property_map.deserialize_json(
+        out["geofence_properties"] = capo_location.types.property_map._deserialize_json(
             data["GeofenceProperties"]
         )
     return out
 
 
-def redact_sensitive(value: ListGeofenceResponseEntry) -> dict[str, Any]:
+def _redact_sensitive(value: ListGeofenceResponseEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geometry" in value:
         import capo_location.types.geofence_geometry
 
-        out["geometry"] = capo_location.types.geofence_geometry.redact_sensitive(
+        out["geometry"] = capo_location.types.geofence_geometry._redact_sensitive(
             value["geometry"]
         )
     if "create_time" in value:

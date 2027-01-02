@@ -19,13 +19,13 @@ class TemplateParameterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateParameterConfiguration) -> dict:
+def _serialize_json(value: TemplateParameterConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_emr_containers.types.template_parameter_data_type
 
         out["type"] = (
-            capo_emr_containers.types.template_parameter_data_type.serialize_json(
+            capo_emr_containers.types.template_parameter_data_type._serialize_json(
                 value["type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: TemplateParameterConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TemplateParameterConfiguration:
+def _deserialize_json(data: dict) -> TemplateParameterConfiguration:
     out: TemplateParameterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_emr_containers.types.template_parameter_data_type
 
         out["type"] = (
-            capo_emr_containers.types.template_parameter_data_type.deserialize_json(
+            capo_emr_containers.types.template_parameter_data_type._deserialize_json(
                 data["type"]
             )
         )

@@ -11,18 +11,18 @@ TransformConfigParameterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformConfigParameterList) -> list:
+def _serialize_aws_json_1_1(value: TransformConfigParameterList) -> list:
     import capo_glue.types.transform_config_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_glue.types.transform_config_parameter.serialize_aws_json_1_1(item)
+            capo_glue.types.transform_config_parameter._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> TransformConfigParameterList:
+def _deserialize_aws_json_1_1(data: list) -> TransformConfigParameterList:
     import capo_glue.types.transform_config_parameter
 
     out: TransformConfigParameterList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> TransformConfigParameterList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.transform_config_parameter.deserialize_aws_json_1_1(item)
+            capo_glue.types.transform_config_parameter._deserialize_aws_json_1_1(item)
         )
     return out

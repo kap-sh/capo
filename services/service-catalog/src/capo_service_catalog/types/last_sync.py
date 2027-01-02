@@ -36,13 +36,13 @@ class LastSync(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LastSync:
+def _deserialize_aws_json_1_1(data: dict) -> LastSync:
     out: LastSync = {}  # type: ignore[typeddict-item]
     if data.get("LastSyncTime") is not None:
         import capo_service_catalog.types.last_sync_time
 
         out["last_sync_time"] = (
-            capo_service_catalog.types.last_sync_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.last_sync_time._deserialize_aws_json_1_1(
                 data["LastSyncTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> LastSync:
         import capo_service_catalog.types.last_sync_status
 
         out["last_sync_status"] = (
-            capo_service_catalog.types.last_sync_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.last_sync_status._deserialize_aws_json_1_1(
                 data["LastSyncStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> LastSync:
         import capo_service_catalog.types.last_successful_sync_time
 
         out["last_successful_sync_time"] = (
-            capo_service_catalog.types.last_successful_sync_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.last_successful_sync_time._deserialize_aws_json_1_1(
                 data["LastSuccessfulSyncTime"]
             )
         )
@@ -72,13 +72,13 @@ def deserialize_aws_json_1_1(data: dict) -> LastSync:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LastSync:
+def _deserialize_cbor(data: dict) -> LastSync:
     out: LastSync = {}  # type: ignore[typeddict-item]
     if data.get("LastSyncTime") is not None:
         import capo_service_catalog.types.last_sync_time
 
         out["last_sync_time"] = (
-            capo_service_catalog.types.last_sync_time.deserialize_cbor(
+            capo_service_catalog.types.last_sync_time._deserialize_cbor(
                 data["LastSyncTime"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_cbor(data: dict) -> LastSync:
         import capo_service_catalog.types.last_sync_status
 
         out["last_sync_status"] = (
-            capo_service_catalog.types.last_sync_status.deserialize_cbor(
+            capo_service_catalog.types.last_sync_status._deserialize_cbor(
                 data["LastSyncStatus"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> LastSync:
         import capo_service_catalog.types.last_successful_sync_time
 
         out["last_successful_sync_time"] = (
-            capo_service_catalog.types.last_successful_sync_time.deserialize_cbor(
+            capo_service_catalog.types.last_successful_sync_time._deserialize_cbor(
                 data["LastSuccessfulSyncTime"]
             )
         )

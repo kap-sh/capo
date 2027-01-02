@@ -51,7 +51,7 @@ def handle_response(
 ):
     out: capo_s3.types.put_object_lock_configuration_output.PutObjectLockConfigurationOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ):
     out: capo_s3.types.put_object_lock_configuration_output.PutObjectLockConfigurationOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -138,7 +138,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "token" in input_:
@@ -147,13 +147,13 @@ def build_request(
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "object_lock_configuration" in input_:
         payload_root = Element("_")
-        capo_s3.types.object_lock_configuration.serialize_xml(
+        capo_s3.types.object_lock_configuration._serialize_xml(
             input_["object_lock_configuration"], payload_root, "ObjectLockConfiguration"
         )
         body: bytes | None = tostring(payload_root[0])

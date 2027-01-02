@@ -20,7 +20,7 @@ class PutPartnerEventsResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutPartnerEventsResultEntry:
+def _deserialize_aws_json_1_1(data: dict) -> PutPartnerEventsResultEntry:
     out: PutPartnerEventsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]

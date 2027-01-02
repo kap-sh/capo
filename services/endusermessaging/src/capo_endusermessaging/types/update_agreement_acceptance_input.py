@@ -24,13 +24,13 @@ class UpdateAgreementAcceptanceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgreementAcceptanceInput) -> dict:
+def _serialize_json(value: UpdateAgreementAcceptanceInput) -> dict:
     out: dict = {}
     if "acceptance_status" in value:
         import capo_endusermessaging.types.acceptance_status
 
         out["acceptanceStatus"] = (
-            capo_endusermessaging.types.acceptance_status.serialize_json(
+            capo_endusermessaging.types.acceptance_status._serialize_json(
                 value["acceptance_status"]
             )
         )

@@ -13,21 +13,21 @@ NotificationContent: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: NotificationContent) -> dict:
+def _serialize_json(input_to_serialize: NotificationContent) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_connect.types.locale_code
 
-        out[capo_connect.types.locale_code.serialize_json(key)] = value
+        out[capo_connect.types.locale_code._serialize_json(key)] = value
     return out
 
 
-def deserialize_json(data: dict) -> NotificationContent:
+def _deserialize_json(data: dict) -> NotificationContent:
     out: NotificationContent = {}
     for key, value in data.items():
         import capo_connect.types.locale_code
 
         if value is None:
             continue
-        out[capo_connect.types.locale_code.deserialize_json(key)] = value
+        out[capo_connect.types.locale_code._deserialize_json(key)] = value
     return out

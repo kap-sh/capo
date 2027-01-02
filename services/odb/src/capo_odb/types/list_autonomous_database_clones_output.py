@@ -18,7 +18,7 @@ class ListAutonomousDatabaseClonesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseClonesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseClonesOutput:
     out: ListAutonomousDatabaseClonesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseClonesOutput:
         import capo_odb.types.autonomous_database_list
 
         out["autonomous_database_clones"] = (
-            capo_odb.types.autonomous_database_list.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_list._deserialize_aws_json_1_0(
                 data["autonomousDatabaseClones"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseClonesOutput:
     return out
 
 
-def redact_sensitive(value: ListAutonomousDatabaseClonesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAutonomousDatabaseClonesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "autonomous_database_clones" in value:
         import capo_odb.types.autonomous_database_list
 
         out["autonomous_database_clones"] = (
-            capo_odb.types.autonomous_database_list.redact_sensitive(
+            capo_odb.types.autonomous_database_list._redact_sensitive(
                 value["autonomous_database_clones"]
             )
         )

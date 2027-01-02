@@ -11,7 +11,7 @@ IntegratedResourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntegratedResourceSummaryList:
+def _deserialize_json(data: list) -> IntegratedResourceSummaryList:
     import capo_securityagent.types.integrated_resource_summary
 
     out: IntegratedResourceSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IntegratedResourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.integrated_resource_summary.deserialize_json(item)
+            capo_securityagent.types.integrated_resource_summary._deserialize_json(item)
         )
     return out

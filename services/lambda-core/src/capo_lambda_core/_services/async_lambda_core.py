@@ -200,7 +200,7 @@ class AsyncLambdaCoreClient:
         self.managed_runtime = AsyncManagedRuntime(self)
         self.network_connector = AsyncNetworkConnector(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -292,7 +292,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuntime")
         )
         input_: capo_lambda_core.types.create_runtime_request.CreateRuntimeRequest = {
@@ -355,7 +355,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuntime")
         )
         input_: capo_lambda_core.types.get_runtime_request.GetRuntimeRequest = {
@@ -423,7 +423,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuntime")
         )
         input_: capo_lambda_core.types.update_runtime_request.UpdateRuntimeRequest = {
@@ -487,7 +487,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuntime")
         )
         input_: capo_lambda_core.types.delete_runtime_request.DeleteRuntimeRequest = {
@@ -545,7 +545,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuntimes")
         )
         input_: capo_lambda_core.types.list_runtimes_request.ListRuntimesRequest = {}
@@ -637,7 +637,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreRuntime")
         )
         input_: capo_lambda_core.types.restore_runtime_request.RestoreRuntimeRequest = {
@@ -710,7 +710,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuntimeAlias")
         )
         input_: capo_lambda_core.types.create_runtime_alias_request.CreateRuntimeAliasRequest = {
@@ -773,7 +773,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuntimeAlias")
         )
         input_: capo_lambda_core.types.get_runtime_alias_request.GetRuntimeAliasRequest = {
@@ -891,7 +891,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuntimeAlias")
         )
         input_: capo_lambda_core.types.update_runtime_alias_request.UpdateRuntimeAliasRequest = {
@@ -957,7 +957,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuntimeAlias")
         )
         input_: capo_lambda_core.types.delete_runtime_alias_request.DeleteRuntimeAliasRequest = {
@@ -1019,7 +1019,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuntimeAliases")
         )
         input_: capo_lambda_core.types.list_runtime_aliases_request.ListRuntimeAliasesRequest = {
@@ -1112,7 +1112,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuntimeVersion")
         )
         input_: capo_lambda_core.types.create_runtime_version_request.CreateRuntimeVersionRequest = {
@@ -1177,7 +1177,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuntimeVersion")
         )
         input_: capo_lambda_core.types.get_runtime_version_request.GetRuntimeVersionRequest = {
@@ -1296,7 +1296,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuntimeVersion")
         )
         input_: capo_lambda_core.types.update_runtime_version_request.UpdateRuntimeVersionRequest = {
@@ -1358,7 +1358,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuntimeVersion")
         )
         input_: capo_lambda_core.types.delete_runtime_version_request.DeleteRuntimeVersionRequest = {
@@ -1420,7 +1420,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuntimeVersions")
         )
         input_: capo_lambda_core.types.list_runtime_versions_request.ListRuntimeVersionsRequest = {
@@ -1514,7 +1514,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkConnector")
         )
         input_: capo_lambda_core.types.create_network_connector_request.CreateNetworkConnectorRequest = {
@@ -1571,7 +1571,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkConnector")
         )
         input_: capo_lambda_core.types.get_network_connector_request.GetNetworkConnectorRequest = {
@@ -1634,7 +1634,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetworkConnector")
         )
         input_: capo_lambda_core.types.update_network_connector_request.UpdateNetworkConnectorRequest = {
@@ -1691,7 +1691,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkConnector")
         )
         input_: capo_lambda_core.types.delete_network_connector_request.DeleteNetworkConnectorRequest = {
@@ -1749,7 +1749,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectors")
         )
         input_: capo_lambda_core.types.list_network_connectors_request.ListNetworkConnectorsRequest = {}
@@ -1844,7 +1844,7 @@ class AsyncLambdaCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkConnectorVersions")
         )
         input_: capo_lambda_core.types.list_network_connector_versions_request.ListNetworkConnectorVersionsRequest = {

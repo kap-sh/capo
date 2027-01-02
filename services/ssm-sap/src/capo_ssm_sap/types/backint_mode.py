@@ -6,5 +6,5 @@ BackintMode: TypeAlias = Literal["AWSBackup",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackintMode) -> str:
+def _serialize_json(value: BackintMode) -> str:
     return value

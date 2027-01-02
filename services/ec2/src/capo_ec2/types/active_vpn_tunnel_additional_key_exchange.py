@@ -18,7 +18,7 @@ class ActiveVpnTunnelAdditionalKeyExchange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ActiveVpnTunnelAdditionalKeyExchange:
+def _deserialize_ec2_query(el: Element) -> ActiveVpnTunnelAdditionalKeyExchange:
     out: ActiveVpnTunnelAdditionalKeyExchange = {}  # type: ignore[typeddict-item]
     child_additional_key_exchange_round = el.find("additionalKeyExchangeRound")
     if child_additional_key_exchange_round is not None:

@@ -28,7 +28,7 @@ class AwsS3BucketWebsiteConfigurationRoutingRuleRedirect(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRuleRedirect) -> dict:
+def _serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRuleRedirect) -> dict:
     out: dict = {}
     if "hostname" in value:
         out["Hostname"] = value["hostname"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRuleRedirect) ->
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRoutingRuleRedirect:
+def _deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRoutingRuleRedirect:
     out: AwsS3BucketWebsiteConfigurationRoutingRuleRedirect = {}  # type: ignore[typeddict-item]
     if data.get("Hostname") is not None:
         out["hostname"] = data["Hostname"]

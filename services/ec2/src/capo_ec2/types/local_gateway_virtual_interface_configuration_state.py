@@ -13,11 +13,11 @@ LocalGatewayVirtualInterfaceConfigurationState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> LocalGatewayVirtualInterfaceConfigurationState:
+def _from_ec2_query_text(text: str) -> LocalGatewayVirtualInterfaceConfigurationState:
     return cast(LocalGatewayVirtualInterfaceConfigurationState, text)
 
 
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LocalGatewayVirtualInterfaceConfigurationState:
-    return from_ec2_query_text(el.text or "")
+    return _from_ec2_query_text(el.text or "")

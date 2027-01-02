@@ -17,7 +17,7 @@ class EnvironmentDetailsIdentifiers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentDetailsIdentifiers) -> dict:
+def _serialize_json(value: EnvironmentDetailsIdentifiers) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     out["environmentId"] = value["environment_id"]

@@ -20,7 +20,7 @@ class GetOpenCypherQueryStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOpenCypherQueryStatusOutput:
+def _deserialize_json(data: dict) -> GetOpenCypherQueryStatusOutput:
     out: GetOpenCypherQueryStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:
         out["query_id"] = data["queryId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GetOpenCypherQueryStatusOutput:
         import capo_neptunedata.types.query_eval_stats
 
         out["query_eval_stats"] = (
-            capo_neptunedata.types.query_eval_stats.deserialize_json(
+            capo_neptunedata.types.query_eval_stats._deserialize_json(
                 data["queryEvalStats"]
             )
         )

@@ -68,7 +68,7 @@ class DescribeDatasetImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
     out: DescribeDatasetImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetImportJobName") is not None:
         out["dataset_import_job_name"] = data["DatasetImportJobName"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
     if data.get("DataSource") is not None:
         import capo_forecast.types.data_source
 
-        out["data_source"] = capo_forecast.types.data_source.deserialize_aws_json_1_1(
+        out["data_source"] = capo_forecast.types.data_source._deserialize_aws_json_1_1(
             data["DataSource"]
         )
     if data.get("EstimatedTimeRemainingInMinutes") is not None:
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
         import capo_forecast.types.field_statistics
 
         out["field_statistics"] = (
-            capo_forecast.types.field_statistics.deserialize_aws_json_1_1(
+            capo_forecast.types.field_statistics._deserialize_aws_json_1_1(
                 data["FieldStatistics"]
             )
         )
@@ -113,14 +113,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
     if data.get("ImportMode") is not None:
         import capo_forecast.types.import_mode
 
-        out["import_mode"] = capo_forecast.types.import_mode.deserialize_aws_json_1_1(
+        out["import_mode"] = capo_forecast.types.import_mode._deserialize_aws_json_1_1(
             data["ImportMode"]
         )
     return out

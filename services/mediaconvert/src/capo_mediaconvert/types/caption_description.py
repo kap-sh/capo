@@ -40,13 +40,13 @@ class CaptionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionDescription) -> dict:
+def _serialize_json(value: CaptionDescription) -> dict:
     out: dict = {}
     if "audio_source_names" in value:
         import capo_mediaconvert.types.__list_of__string_min1
 
         out["audioSourceNames"] = (
-            capo_mediaconvert.types.__list_of__string_min1.serialize_json(
+            capo_mediaconvert.types.__list_of__string_min1._serialize_json(
                 value["audio_source_names"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_json(value: CaptionDescription) -> dict:
         import capo_mediaconvert.types.caption_destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.caption_destination_settings.serialize_json(
+            capo_mediaconvert.types.caption_destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "language_description" in value:
@@ -73,19 +73,19 @@ def serialize_json(value: CaptionDescription) -> dict:
     if "source" in value:
         import capo_mediaconvert.types.caption_source
 
-        out["source"] = capo_mediaconvert.types.caption_source.serialize_json(
+        out["source"] = capo_mediaconvert.types.caption_source._serialize_json(
             value["source"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionDescription:
+def _deserialize_json(data: dict) -> CaptionDescription:
     out: CaptionDescription = {}  # type: ignore[typeddict-item]
     if data.get("audioSourceNames") is not None:
         import capo_mediaconvert.types.__list_of__string_min1
 
         out["audio_source_names"] = (
-            capo_mediaconvert.types.__list_of__string_min1.deserialize_json(
+            capo_mediaconvert.types.__list_of__string_min1._deserialize_json(
                 data["audioSourceNames"]
             )
         )
@@ -97,14 +97,14 @@ def deserialize_json(data: dict) -> CaptionDescription:
         import capo_mediaconvert.types.caption_destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.caption_destination_settings.deserialize_json(
+            capo_mediaconvert.types.caption_destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("languageDescription") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> CaptionDescription:
     if data.get("source") is not None:
         import capo_mediaconvert.types.caption_source
 
-        out["source"] = capo_mediaconvert.types.caption_source.deserialize_json(
+        out["source"] = capo_mediaconvert.types.caption_source._deserialize_json(
             data["source"]
         )
     return out

@@ -7,5 +7,5 @@ AssetBundleImportBodyBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportBodyBlob) -> str:
+def _serialize_json(value: AssetBundleImportBodyBlob) -> str:
     return base64.b64encode(value).decode("ascii")

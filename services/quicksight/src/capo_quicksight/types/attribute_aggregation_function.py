@@ -19,13 +19,13 @@ class AttributeAggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeAggregationFunction) -> dict:
+def _serialize_json(value: AttributeAggregationFunction) -> dict:
     out: dict = {}
     if "simple_attribute_aggregation" in value:
         import capo_quicksight.types.simple_attribute_aggregation_function
 
         out["SimpleAttributeAggregation"] = (
-            capo_quicksight.types.simple_attribute_aggregation_function.serialize_json(
+            capo_quicksight.types.simple_attribute_aggregation_function._serialize_json(
                 value["simple_attribute_aggregation"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: AttributeAggregationFunction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AttributeAggregationFunction:
+def _deserialize_json(data: dict) -> AttributeAggregationFunction:
     out: AttributeAggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("SimpleAttributeAggregation") is not None:
         import capo_quicksight.types.simple_attribute_aggregation_function
 
         out["simple_attribute_aggregation"] = (
-            capo_quicksight.types.simple_attribute_aggregation_function.deserialize_json(
+            capo_quicksight.types.simple_attribute_aggregation_function._deserialize_json(
                 data["SimpleAttributeAggregation"]
             )
         )

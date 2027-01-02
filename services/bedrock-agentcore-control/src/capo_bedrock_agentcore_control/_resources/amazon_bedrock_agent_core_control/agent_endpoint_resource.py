@@ -106,7 +106,7 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -115,11 +115,11 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentRuntimeEndpoint",
@@ -190,7 +190,7 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -199,11 +199,11 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgentRuntimeEndpoint",
@@ -279,11 +279,11 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentRuntimeEndpoint", redact_input=_redact_input),
         )
@@ -352,7 +352,7 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -361,11 +361,11 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteAgentRuntimeEndpoint",
@@ -435,11 +435,11 @@ class AgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response
 
-            return capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeEndpoints", redact_output=_redact_output),
         )
@@ -522,7 +522,7 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -531,11 +531,11 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentRuntimeEndpoint",
@@ -607,7 +607,7 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -616,11 +616,11 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgentRuntimeEndpoint",
@@ -697,11 +697,11 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentRuntimeEndpoint", redact_input=_redact_input),
         )
@@ -771,7 +771,7 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -780,11 +780,11 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteAgentRuntimeEndpoint",
@@ -855,11 +855,11 @@ class AsyncAgentEndpointResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response
 
-            return capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeEndpoints", redact_output=_redact_output),
         )

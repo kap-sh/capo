@@ -8,6 +8,6 @@ class RemoveKubernetesClusterRole(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveKubernetesClusterRole) -> dict:
+def _serialize_json(value: RemoveKubernetesClusterRole) -> dict:
     out: dict = {}
     return out

@@ -21,13 +21,13 @@ class PhonemeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhonemeDetails:
+def _deserialize_json(data: dict) -> PhonemeDetails:
     out: PhonemeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["title"] = (
-            capo_geo_places.types.phoneme_transcription_list.deserialize_json(
+            capo_geo_places.types.phoneme_transcription_list._deserialize_json(
                 data["Title"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> PhonemeDetails:
         import capo_geo_places.types.address_component_phonemes
 
         out["address"] = (
-            capo_geo_places.types.address_component_phonemes.deserialize_json(
+            capo_geo_places.types.address_component_phonemes._deserialize_json(
                 data["Address"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PhonemeDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PhonemeDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         import capo_geo_places.types.phoneme_transcription_list
 
         out["title"] = (
-            capo_geo_places.types.phoneme_transcription_list.redact_sensitive(
+            capo_geo_places.types.phoneme_transcription_list._redact_sensitive(
                 value["title"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: PhonemeDetails) -> dict[str, Any]:
         import capo_geo_places.types.address_component_phonemes
 
         out["address"] = (
-            capo_geo_places.types.address_component_phonemes.redact_sensitive(
+            capo_geo_places.types.address_component_phonemes._redact_sensitive(
                 value["address"]
             )
         )

@@ -35,23 +35,25 @@ class StartMetadataGenerationRunInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMetadataGenerationRunInput) -> dict:
+def _serialize_json(value: StartMetadataGenerationRunInput) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_datazone.types.metadata_generation_run_type
 
-        out["type"] = capo_datazone.types.metadata_generation_run_type.serialize_json(
+        out["type"] = capo_datazone.types.metadata_generation_run_type._serialize_json(
             value["type"]
         )
     if "types" in value:
         import capo_datazone.types.metadata_generation_run_types
 
-        out["types"] = capo_datazone.types.metadata_generation_run_types.serialize_json(
-            value["types"]
+        out["types"] = (
+            capo_datazone.types.metadata_generation_run_types._serialize_json(
+                value["types"]
+            )
         )
     import capo_datazone.types.metadata_generation_run_target
 
-    out["target"] = capo_datazone.types.metadata_generation_run_target.serialize_json(
+    out["target"] = capo_datazone.types.metadata_generation_run_target._serialize_json(
         value["target"]
     )
     if "client_token" in value:

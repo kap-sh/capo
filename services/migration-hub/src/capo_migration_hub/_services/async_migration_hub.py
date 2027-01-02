@@ -184,7 +184,7 @@ class AsyncMigrationHubClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMigrationHubClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -266,7 +266,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCreatedArtifact")
         )
         input_: capo_migration_hub.types.associate_created_artifact_request.AssociateCreatedArtifactRequest = {
@@ -331,7 +331,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDiscoveredResource")
         )
         input_: capo_migration_hub.types.associate_discovered_resource_request.AssociateDiscoveredResourceRequest = {
@@ -394,7 +394,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSourceResource")
         )
         input_: capo_migration_hub.types.associate_source_resource_request.AssociateSourceResourceRequest = {
@@ -453,7 +453,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProgressUpdateStream")
         )
         input_: capo_migration_hub.types.create_progress_update_stream_request.CreateProgressUpdateStreamRequest = {
@@ -511,7 +511,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProgressUpdateStream")
         )
         input_: capo_migration_hub.types.delete_progress_update_stream_request.DeleteProgressUpdateStreamRequest = {
@@ -566,7 +566,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationState")
         )
         input_: capo_migration_hub.types.describe_application_state_request.DescribeApplicationStateRequest = {
@@ -620,7 +620,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMigrationTask")
         )
         input_: capo_migration_hub.types.describe_migration_task_request.DescribeMigrationTaskRequest = {
@@ -681,7 +681,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCreatedArtifact")
         )
         input_: capo_migration_hub.types.disassociate_created_artifact_request.DisassociateCreatedArtifactRequest = {
@@ -745,7 +745,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDiscoveredResource")
         )
         input_: capo_migration_hub.types.disassociate_discovered_resource_request.DisassociateDiscoveredResourceRequest = {
@@ -808,7 +808,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSourceResource")
         )
         input_: capo_migration_hub.types.disassociate_source_resource_request.DisassociateSourceResourceRequest = {
@@ -870,7 +870,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportMigrationTask")
         )
         input_: capo_migration_hub.types.import_migration_task_request.ImportMigrationTaskRequest = {
@@ -930,7 +930,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationStates")
         )
         input_: capo_migration_hub.types.list_application_states_request.ListApplicationStatesRequest = {}
@@ -1020,7 +1020,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCreatedArtifacts")
         )
         input_: capo_migration_hub.types.list_created_artifacts_request.ListCreatedArtifactsRequest = {
@@ -1113,7 +1113,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoveredResources")
         )
         input_: capo_migration_hub.types.list_discovered_resources_request.ListDiscoveredResourcesRequest = {
@@ -1209,7 +1209,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMigrationTasks")
         )
         input_: capo_migration_hub.types.list_migration_tasks_request.ListMigrationTasksRequest = {}
@@ -1296,7 +1296,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMigrationTaskUpdates")
         )
         input_: capo_migration_hub.types.list_migration_task_updates_request.ListMigrationTaskUpdatesRequest = {
@@ -1380,7 +1380,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProgressUpdateStreams")
         )
         input_: capo_migration_hub.types.list_progress_update_streams_request.ListProgressUpdateStreamsRequest = {}
@@ -1463,7 +1463,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceResources")
         )
         input_: capo_migration_hub.types.list_source_resources_request.ListSourceResourcesRequest = {
@@ -1559,7 +1559,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("NotifyApplicationState")
         )
         input_: capo_migration_hub.types.notify_application_state_request.NotifyApplicationStateRequest = {
@@ -1628,7 +1628,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("NotifyMigrationTaskState")
         )
         input_: capo_migration_hub.types.notify_migration_task_state_request.NotifyMigrationTaskStateRequest = {
@@ -1694,7 +1694,7 @@ class AsyncMigrationHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourceAttributes")
         )
         input_: capo_migration_hub.types.put_resource_attributes_request.PutResourceAttributesRequest = {

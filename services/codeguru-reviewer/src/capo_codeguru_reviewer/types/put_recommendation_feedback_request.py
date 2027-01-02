@@ -20,13 +20,13 @@ class PutRecommendationFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRecommendationFeedbackRequest) -> dict:
+def _serialize_json(value: PutRecommendationFeedbackRequest) -> dict:
     out: dict = {}
     out["CodeReviewArn"] = value["code_review_arn"]
     out["RecommendationId"] = value["recommendation_id"]
     import capo_codeguru_reviewer.types.reactions
 
-    out["Reactions"] = capo_codeguru_reviewer.types.reactions.serialize_json(
+    out["Reactions"] = capo_codeguru_reviewer.types.reactions._serialize_json(
         value["reactions"]
     )
     return out

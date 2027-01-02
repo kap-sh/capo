@@ -14,13 +14,13 @@ class ServiceConnectTestTrafficHeaderMatchRules(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectTestTrafficHeaderMatchRules) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectTestTrafficHeaderMatchRules) -> dict:
     out: dict = {}
     out["exact"] = value["exact"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficHeaderMatchRules:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectTestTrafficHeaderMatchRules:
     out: ServiceConnectTestTrafficHeaderMatchRules = {}  # type: ignore[typeddict-item]
     if data.get("exact") is not None:
         out["exact"] = data["exact"]

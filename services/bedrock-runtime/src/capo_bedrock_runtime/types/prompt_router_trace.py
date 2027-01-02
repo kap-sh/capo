@@ -16,7 +16,7 @@ class PromptRouterTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PromptRouterTrace:
+def _deserialize_json(data: dict) -> PromptRouterTrace:
     out: PromptRouterTrace = {}  # type: ignore[typeddict-item]
     if data.get("invokedModelId") is not None:
         out["invoked_model_id"] = data["invokedModelId"]

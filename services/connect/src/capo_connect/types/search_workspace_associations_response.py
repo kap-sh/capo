@@ -24,7 +24,7 @@ class SearchWorkspaceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchWorkspaceAssociationsResponse:
+def _deserialize_json(data: dict) -> SearchWorkspaceAssociationsResponse:
     out: SearchWorkspaceAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> SearchWorkspaceAssociationsResponse:
         import capo_connect.types.workspace_association_search_summary_list
 
         out["workspace_associations"] = (
-            capo_connect.types.workspace_association_search_summary_list.deserialize_json(
+            capo_connect.types.workspace_association_search_summary_list._deserialize_json(
                 data["WorkspaceAssociations"]
             )
         )

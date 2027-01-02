@@ -26,7 +26,7 @@ class ListResolverQueryLogConfigAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListResolverQueryLogConfigAssociationsRequest,
 ) -> dict:
     out: dict = {}
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(
     if "filters" in value:
         import capo_route53resolver.types.filters
 
-        out["Filters"] = capo_route53resolver.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_route53resolver.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "sort_by" in value:
@@ -45,7 +45,9 @@ def serialize_aws_json_1_1(
     if "sort_order" in value:
         import capo_route53resolver.types.sort_order
 
-        out["SortOrder"] = capo_route53resolver.types.sort_order.serialize_aws_json_1_1(
-            value["sort_order"]
+        out["SortOrder"] = (
+            capo_route53resolver.types.sort_order._serialize_aws_json_1_1(
+                value["sort_order"]
+            )
         )
     return out

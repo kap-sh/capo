@@ -22,13 +22,13 @@ class StartNextPendingJobExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNextPendingJobExecutionRequest) -> dict:
+def _serialize_json(value: StartNextPendingJobExecutionRequest) -> dict:
     out: dict = {}
     if "status_details" in value:
         import capo_iot_jobs_data_plane.types.details_map
 
         out["statusDetails"] = (
-            capo_iot_jobs_data_plane.types.details_map.serialize_json(
+            capo_iot_jobs_data_plane.types.details_map._serialize_json(
                 value["status_details"]
             )
         )

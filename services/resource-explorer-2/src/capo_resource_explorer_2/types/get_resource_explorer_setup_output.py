@@ -18,13 +18,13 @@ class GetResourceExplorerSetupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceExplorerSetupOutput:
+def _deserialize_json(data: dict) -> GetResourceExplorerSetupOutput:
     out: GetResourceExplorerSetupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_resource_explorer_2.types.region_status_list
 
         out["regions"] = (
-            capo_resource_explorer_2.types.region_status_list.deserialize_json(
+            capo_resource_explorer_2.types.region_status_list._deserialize_json(
                 data["Regions"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> GetResourceExplorerSetupOutput:
     return out
 
 
-def redact_sensitive(value: GetResourceExplorerSetupOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceExplorerSetupOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "regions" in value:
         import capo_resource_explorer_2.types.region_status_list
 
         out["regions"] = (
-            capo_resource_explorer_2.types.region_status_list.redact_sensitive(
+            capo_resource_explorer_2.types.region_status_list._redact_sensitive(
                 value["regions"]
             )
         )

@@ -38,27 +38,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_compute_optimizer.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_compute_optimizer.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_compute_optimizer.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_compute_optimizer.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_compute_optimizer.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_0(
+            raise capo_compute_optimizer.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "MissingAuthenticationToken":
-            raise capo_compute_optimizer.errors.missing_authentication_token.MissingAuthenticationToken.from_aws_json_1_0(
+            raise capo_compute_optimizer.errors.missing_authentication_token.MissingAuthenticationToken._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_compute_optimizer.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_0(
+            raise capo_compute_optimizer.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_compute_optimizer.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_compute_optimizer.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse:
-    out: capo_compute_optimizer.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse = capo_compute_optimizer.types.update_enrollment_status_response.deserialize_aws_json_1_0(
+    out: capo_compute_optimizer.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse = capo_compute_optimizer.types.update_enrollment_status_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -77,7 +77,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse:
-    out: capo_compute_optimizer.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse = capo_compute_optimizer.types.update_enrollment_status_response.deserialize_aws_json_1_0(
+    out: capo_compute_optimizer.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse = capo_compute_optimizer.types.update_enrollment_status_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ComputeOptimizerService.UpdateEnrollmentStatus"
     body: bytes | None = json.dumps(
-        capo_compute_optimizer.types.update_enrollment_status_request.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.update_enrollment_status_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

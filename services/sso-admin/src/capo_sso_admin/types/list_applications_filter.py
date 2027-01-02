@@ -19,7 +19,7 @@ class ListApplicationsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationsFilter) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationsFilter) -> dict:
     out: dict = {}
     if "application_account" in value:
         out["ApplicationAccount"] = value["application_account"]

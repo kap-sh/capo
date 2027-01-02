@@ -13,19 +13,19 @@ DBMajorEngineVersionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBMajorEngineVersionsList:
+def _deserialize_query(el: Element) -> DBMajorEngineVersionsList:
     import capo_rds.types.db_major_engine_version
 
     out: DBMajorEngineVersionsList = []
     for child in el.findall("DBMajorEngineVersion"):
-        out.append(capo_rds.types.db_major_engine_version.deserialize_query(child))
+        out.append(capo_rds.types.db_major_engine_version._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBMajorEngineVersionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBMajorEngineVersionsList:
     import capo_rds.types.db_major_engine_version
 
     out: DBMajorEngineVersionsList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_major_engine_version.deserialize_query(child))
+        out.append(capo_rds.types.db_major_engine_version._deserialize_query(child))
     return out

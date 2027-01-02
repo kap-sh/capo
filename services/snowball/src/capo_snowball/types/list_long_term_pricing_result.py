@@ -19,13 +19,13 @@ class ListLongTermPricingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLongTermPricingResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListLongTermPricingResult:
     out: ListLongTermPricingResult = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingEntries") is not None:
         import capo_snowball.types.long_term_pricing_entry_list
 
         out["long_term_pricing_entries"] = (
-            capo_snowball.types.long_term_pricing_entry_list.deserialize_aws_json_1_1(
+            capo_snowball.types.long_term_pricing_entry_list._deserialize_aws_json_1_1(
                 data["LongTermPricingEntries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListLongTermPricingResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListLongTermPricingResult:
+def _deserialize_cbor(data: dict) -> ListLongTermPricingResult:
     out: ListLongTermPricingResult = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingEntries") is not None:
         import capo_snowball.types.long_term_pricing_entry_list
 
         out["long_term_pricing_entries"] = (
-            capo_snowball.types.long_term_pricing_entry_list.deserialize_cbor(
+            capo_snowball.types.long_term_pricing_entry_list._deserialize_cbor(
                 data["LongTermPricingEntries"]
             )
         )

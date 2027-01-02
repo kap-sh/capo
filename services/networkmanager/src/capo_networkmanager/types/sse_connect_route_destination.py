@@ -26,13 +26,13 @@ class SseConnectRouteDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnectRouteDestination:
+def _deserialize_json(data: dict) -> SseConnectRouteDestination:
     out: SseConnectRouteDestination = {}  # type: ignore[typeddict-item]
     if data.get("SseDestination") is not None:
         import capo_networkmanager.types.sse_route_sse_destination
 
         out["sse_destination"] = (
-            capo_networkmanager.types.sse_route_sse_destination.deserialize_json(
+            capo_networkmanager.types.sse_route_sse_destination._deserialize_json(
                 data["SseDestination"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SseConnectRouteDestination:
         import capo_networkmanager.types.sse_route_transit_gateway_destination
 
         out["transit_gateway_destination"] = (
-            capo_networkmanager.types.sse_route_transit_gateway_destination.deserialize_json(
+            capo_networkmanager.types.sse_route_transit_gateway_destination._deserialize_json(
                 data["TransitGatewayDestination"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> SseConnectRouteDestination:
         import capo_networkmanager.types.sse_route_core_network_destination
 
         out["core_network_destination"] = (
-            capo_networkmanager.types.sse_route_core_network_destination.deserialize_json(
+            capo_networkmanager.types.sse_route_core_network_destination._deserialize_json(
                 data["CoreNetworkDestination"]
             )
         )

@@ -30,7 +30,7 @@ AttestationValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttestationValue) -> dict:
+def _serialize_aws_json_1_0(value: AttestationValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttestationValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: AttestationValue) -> dict:
         import capo_billing.types.amount
 
         return {
-            "attestationAmount": capo_billing.types.amount.serialize_aws_json_1_0(
+            "attestationAmount": capo_billing.types.amount._serialize_aws_json_1_0(
                 value["attestationAmount"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: AttestationValue) -> dict:
         import capo_billing.types.attestation_quantities
 
         return {
-            "attestationQuantities": capo_billing.types.attestation_quantities.serialize_aws_json_1_0(
+            "attestationQuantities": capo_billing.types.attestation_quantities._serialize_aws_json_1_0(
                 value["attestationQuantities"]
             )
         }

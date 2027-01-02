@@ -34,26 +34,26 @@ class GenerateRuleConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateRuleConfigurationRequest) -> dict:
+def _serialize_json(value: GenerateRuleConfigurationRequest) -> dict:
     out: dict = {}
     out["prompt"] = value["prompt"]
     import capo_network_security_manager.types.rule_firewall_type
 
     out["ruleFirewallType"] = (
-        capo_network_security_manager.types.rule_firewall_type.serialize_json(
+        capo_network_security_manager.types.rule_firewall_type._serialize_json(
             value["rule_firewall_type"]
         )
     )
     import capo_network_security_manager.types.rule_type
 
-    out["ruleType"] = capo_network_security_manager.types.rule_type.serialize_json(
+    out["ruleType"] = capo_network_security_manager.types.rule_type._serialize_json(
         value["rule_type"]
     )
     if "waf_config_data_type" in value:
         import capo_network_security_manager.types.waf_config_data_type
 
         out["wafConfigDataType"] = (
-            capo_network_security_manager.types.waf_config_data_type.serialize_json(
+            capo_network_security_manager.types.waf_config_data_type._serialize_json(
                 value["waf_config_data_type"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: GenerateRuleConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: GenerateRuleConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateRuleConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt" in value:
         out["prompt"] = "*** Sensitive Data Redacted ***"

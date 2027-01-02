@@ -22,7 +22,7 @@ class CreateHarvestJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHarvestJobRequest) -> dict:
+def _serialize_json(value: CreateHarvestJobRequest) -> dict:
     out: dict = {}
     if "end_time" in value:
         out["endTime"] = value["end_time"]
@@ -33,7 +33,7 @@ def serialize_json(value: CreateHarvestJobRequest) -> dict:
     if "s3_destination" in value:
         import capo_mediapackage.types.s3_destination
 
-        out["s3Destination"] = capo_mediapackage.types.s3_destination.serialize_json(
+        out["s3Destination"] = capo_mediapackage.types.s3_destination._serialize_json(
             value["s3_destination"]
         )
     if "start_time" in value:

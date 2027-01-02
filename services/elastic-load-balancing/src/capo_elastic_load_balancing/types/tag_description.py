@@ -21,7 +21,7 @@ class TagDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagDescription:
+def _deserialize_query(el: Element) -> TagDescription:
     out: TagDescription = {}  # type: ignore[typeddict-item]
     child_load_balancer_name = el.find("LoadBalancerName")
     if child_load_balancer_name is not None:
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> TagDescription:
     if child_tags is not None:
         import capo_elastic_load_balancing.types.tag_list
 
-        out["tags"] = capo_elastic_load_balancing.types.tag_list.deserialize_query(
+        out["tags"] = capo_elastic_load_balancing.types.tag_list._deserialize_query(
             child_tags
         )
     return out

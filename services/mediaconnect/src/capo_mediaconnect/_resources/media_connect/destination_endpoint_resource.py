@@ -100,7 +100,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.register_destination_endpoint_request.RegisterDestinationEndpointRequest = {
@@ -160,7 +160,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.get_destination_endpoint_request.GetDestinationEndpointRequest = {
@@ -217,7 +217,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.update_destination_endpoint_request.UpdateDestinationEndpointRequest = {
@@ -272,7 +272,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.deregister_destination_endpoint_request.DeregisterDestinationEndpointRequest = {
@@ -327,7 +327,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDestinationEndpoints")
         )
         input_: capo_mediaconnect.types.list_destination_endpoints_request.ListDestinationEndpointsRequest = {}
@@ -384,7 +384,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ConnectEndpoints")
         )
         input_: capo_mediaconnect.types.connect_endpoints_request.ConnectEndpointsRequest = {
@@ -438,7 +438,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisconnectEndpoints")
         )
         input_: capo_mediaconnect.types.disconnect_endpoints_request.DisconnectEndpointsRequest = {
@@ -488,7 +488,7 @@ class DestinationEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.batch_get_destination_endpoint_request.BatchGetDestinationEndpointRequest = {
@@ -555,7 +555,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.register_destination_endpoint_request.RegisterDestinationEndpointRequest = {
@@ -616,7 +616,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.get_destination_endpoint_request.GetDestinationEndpointRequest = {
@@ -674,7 +674,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.update_destination_endpoint_request.UpdateDestinationEndpointRequest = {
@@ -730,7 +730,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.deregister_destination_endpoint_request.DeregisterDestinationEndpointRequest = {
@@ -786,7 +786,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDestinationEndpoints")
         )
         input_: capo_mediaconnect.types.list_destination_endpoints_request.ListDestinationEndpointsRequest = {}
@@ -844,7 +844,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ConnectEndpoints")
         )
         input_: capo_mediaconnect.types.connect_endpoints_request.ConnectEndpointsRequest = {
@@ -899,7 +899,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisconnectEndpoints")
         )
         input_: capo_mediaconnect.types.disconnect_endpoints_request.DisconnectEndpointsRequest = {
@@ -950,7 +950,7 @@ class AsyncDestinationEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.batch_get_destination_endpoint_request.BatchGetDestinationEndpointRequest = {

@@ -17,22 +17,22 @@ class AppDefinitionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppDefinitionInput) -> dict:
+def _serialize_json(value: AppDefinitionInput) -> dict:
     out: dict = {}
     import capo_qapps.types.card_list
 
-    out["cards"] = capo_qapps.types.card_list.serialize_json(value["cards"])
+    out["cards"] = capo_qapps.types.card_list._serialize_json(value["cards"])
     if "initial_prompt" in value:
         out["initialPrompt"] = value["initial_prompt"]
     return out
 
 
-def deserialize_json(data: dict) -> AppDefinitionInput:
+def _deserialize_json(data: dict) -> AppDefinitionInput:
     out: AppDefinitionInput = {}  # type: ignore[typeddict-item]
     if data.get("cards") is not None:
         import capo_qapps.types.card_list
 
-        out["cards"] = capo_qapps.types.card_list.deserialize_json(data["cards"])
+        out["cards"] = capo_qapps.types.card_list._deserialize_json(data["cards"])
     else:
         out["cards"] = []
     if data.get("initialPrompt") is not None:

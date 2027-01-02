@@ -22,7 +22,7 @@ class PublicKeyConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PublicKeyConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PublicKeyConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     SubElement(el, "Name").text = str(value["name"])
@@ -31,7 +31,7 @@ def serialize_xml(value: PublicKeyConfig, parent: Element, tag: str) -> None:
         SubElement(el, "Comment").text = str(value["comment"])
 
 
-def deserialize_xml(el: Element) -> PublicKeyConfig:
+def _deserialize_xml(el: Element) -> PublicKeyConfig:
     out: PublicKeyConfig = {}  # type: ignore[typeddict-item]
     child_caller_reference = el.find("CallerReference")
     if child_caller_reference is not None:

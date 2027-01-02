@@ -24,21 +24,21 @@ class AdminSetUserSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminSetUserSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminSetUserSettingsRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
     import capo_cognito_identity_provider.types.mfa_option_list_type
 
     out["MFAOptions"] = (
-        capo_cognito_identity_provider.types.mfa_option_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.mfa_option_list_type._serialize_aws_json_1_1(
             value["mfa_options"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AdminSetUserSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminSetUserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

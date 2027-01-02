@@ -11,9 +11,9 @@ UsageSummaryDimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageSummaryDimension) -> str:
+def _serialize_json(value: UsageSummaryDimension) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UsageSummaryDimension:
+def _deserialize_json(data: str) -> UsageSummaryDimension:
     return cast(UsageSummaryDimension, data)

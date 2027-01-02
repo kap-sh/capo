@@ -26,6 +26,6 @@ class ListQueueLimitAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueueLimitAssociationsRequest) -> dict:
+def _serialize_json(value: ListQueueLimitAssociationsRequest) -> dict:
     out: dict = {}
     return out

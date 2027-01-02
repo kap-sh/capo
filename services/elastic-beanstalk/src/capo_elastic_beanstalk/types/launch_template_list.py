@@ -13,23 +13,23 @@ LaunchTemplateList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchTemplateList:
+def _deserialize_query(el: Element) -> LaunchTemplateList:
     import capo_elastic_beanstalk.types.launch_template
 
     out: LaunchTemplateList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.launch_template.deserialize_query(child)
+            capo_elastic_beanstalk.types.launch_template._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LaunchTemplateList:
+def _deserialize_query_flat(parent: Element, tag: str) -> LaunchTemplateList:
     import capo_elastic_beanstalk.types.launch_template
 
     out: LaunchTemplateList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.launch_template.deserialize_query(child)
+            capo_elastic_beanstalk.types.launch_template._deserialize_query(child)
         )
     return out

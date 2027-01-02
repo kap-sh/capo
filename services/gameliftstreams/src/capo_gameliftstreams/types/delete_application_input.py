@@ -14,6 +14,6 @@ class DeleteApplicationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteApplicationInput) -> dict:
+def _serialize_json(value: DeleteApplicationInput) -> dict:
     out: dict = {}
     return out

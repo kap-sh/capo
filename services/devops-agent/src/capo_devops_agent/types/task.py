@@ -50,7 +50,7 @@ class Task(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Task:
+def _deserialize_json(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> Task:
     if data.get("reference") is not None:
         import capo_devops_agent.types.reference_output
 
-        out["reference"] = capo_devops_agent.types.reference_output.deserialize_json(
+        out["reference"] = capo_devops_agent.types.reference_output._deserialize_json(
             data["reference"]
         )
     if data.get("taskType") is not None:
         import capo_devops_agent.types.task_type
 
-        out["task_type"] = capo_devops_agent.types.task_type.deserialize_json(
+        out["task_type"] = capo_devops_agent.types.task_type._deserialize_json(
             data["taskType"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Task:
     if data.get("priority") is not None:
         import capo_devops_agent.types.priority
 
-        out["priority"] = capo_devops_agent.types.priority.deserialize_json(
+        out["priority"] = capo_devops_agent.types.priority._deserialize_json(
             data["priority"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Task:
     if data.get("status") is not None:
         import capo_devops_agent.types.task_status
 
-        out["status"] = capo_devops_agent.types.task_status.deserialize_json(
+        out["status"] = capo_devops_agent.types.task_status._deserialize_json(
             data["status"]
         )
     else:
@@ -109,8 +109,10 @@ def deserialize_json(data: dict) -> Task:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types.back_log_timestamp
 
-        out["created_at"] = capo_devops_agent.types.back_log_timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types.back_log_timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -119,8 +121,10 @@ def deserialize_json(data: dict) -> Task:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types.back_log_timestamp
 
-        out["updated_at"] = capo_devops_agent.types.back_log_timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_devops_agent.types.back_log_timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

@@ -26,7 +26,7 @@ class UpdateSipMediaApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSipMediaApplicationRequest) -> dict:
+def _serialize_json(value: UpdateSipMediaApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -34,20 +34,20 @@ def serialize_json(value: UpdateSipMediaApplicationRequest) -> dict:
         import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
 
         out["Endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.serialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_endpoint_list._serialize_json(
                 value["endpoints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateSipMediaApplicationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSipMediaApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
 
         out["endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.redact_sensitive(
+            capo_chime_sdk_voice.types.sip_media_application_endpoint_list._redact_sensitive(
                 value["endpoints"]
             )
         )

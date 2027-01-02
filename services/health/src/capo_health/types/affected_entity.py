@@ -41,7 +41,7 @@ class AffectedEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
+def _deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
     out: AffectedEntity = {}  # type: ignore[typeddict-item]
     if data.get("entityArn") is not None:
         out["entity_arn"] = data["entityArn"]
@@ -56,14 +56,16 @@ def deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
     if data.get("lastUpdatedTime") is not None:
         import capo_health.types.timestamp
 
-        out["last_updated_time"] = capo_health.types.timestamp.deserialize_aws_json_1_1(
-            data["lastUpdatedTime"]
+        out["last_updated_time"] = (
+            capo_health.types.timestamp._deserialize_aws_json_1_1(
+                data["lastUpdatedTime"]
+            )
         )
     if data.get("statusCode") is not None:
         import capo_health.types.entity_status_code
 
         out["status_code"] = (
-            capo_health.types.entity_status_code.deserialize_aws_json_1_1(
+            capo_health.types.entity_status_code._deserialize_aws_json_1_1(
                 data["statusCode"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
         import capo_health.types.resource_tag_set
 
         out["resource_tags"] = (
-            capo_health.types.resource_tag_set.deserialize_aws_json_1_1(
+            capo_health.types.resource_tag_set._deserialize_aws_json_1_1(
                 data["resourceTags"]
             )
         )
@@ -79,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
         import capo_health.types.account_tag_set
 
         out["account_tags"] = (
-            capo_health.types.account_tag_set.deserialize_aws_json_1_1(
+            capo_health.types.account_tag_set._deserialize_aws_json_1_1(
                 data["accountTags"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
         import capo_health.types.entity_metadata
 
         out["entity_metadata"] = (
-            capo_health.types.entity_metadata.deserialize_aws_json_1_1(
+            capo_health.types.entity_metadata._deserialize_aws_json_1_1(
                 data["entityMetadata"]
             )
         )
@@ -95,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> AffectedEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AffectedEntity:
+def _deserialize_cbor(data: dict) -> AffectedEntity:
     out: AffectedEntity = {}  # type: ignore[typeddict-item]
     if data.get("entityArn") is not None:
         out["entity_arn"] = data["entityArn"]
@@ -110,31 +112,31 @@ def deserialize_cbor(data: dict) -> AffectedEntity:
     if data.get("lastUpdatedTime") is not None:
         import capo_health.types.timestamp
 
-        out["last_updated_time"] = capo_health.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_health.types.timestamp._deserialize_cbor(
             data["lastUpdatedTime"]
         )
     if data.get("statusCode") is not None:
         import capo_health.types.entity_status_code
 
-        out["status_code"] = capo_health.types.entity_status_code.deserialize_cbor(
+        out["status_code"] = capo_health.types.entity_status_code._deserialize_cbor(
             data["statusCode"]
         )
     if data.get("resourceTags") is not None:
         import capo_health.types.resource_tag_set
 
-        out["resource_tags"] = capo_health.types.resource_tag_set.deserialize_cbor(
+        out["resource_tags"] = capo_health.types.resource_tag_set._deserialize_cbor(
             data["resourceTags"]
         )
     if data.get("accountTags") is not None:
         import capo_health.types.account_tag_set
 
-        out["account_tags"] = capo_health.types.account_tag_set.deserialize_cbor(
+        out["account_tags"] = capo_health.types.account_tag_set._deserialize_cbor(
             data["accountTags"]
         )
     if data.get("entityMetadata") is not None:
         import capo_health.types.entity_metadata
 
-        out["entity_metadata"] = capo_health.types.entity_metadata.deserialize_cbor(
+        out["entity_metadata"] = capo_health.types.entity_metadata._deserialize_cbor(
             data["entityMetadata"]
         )
     return out

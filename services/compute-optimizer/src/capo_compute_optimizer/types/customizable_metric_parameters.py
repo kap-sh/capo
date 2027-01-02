@@ -21,13 +21,13 @@ class CustomizableMetricParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomizableMetricParameters) -> dict:
+def _serialize_aws_json_1_0(value: CustomizableMetricParameters) -> dict:
     out: dict = {}
     if "threshold" in value:
         import capo_compute_optimizer.types.customizable_metric_threshold
 
         out["threshold"] = (
-            capo_compute_optimizer.types.customizable_metric_threshold.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_threshold._serialize_aws_json_1_0(
                 value["threshold"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: CustomizableMetricParameters) -> dict:
         import capo_compute_optimizer.types.customizable_metric_headroom
 
         out["headroom"] = (
-            capo_compute_optimizer.types.customizable_metric_headroom.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_headroom._serialize_aws_json_1_0(
                 value["headroom"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomizableMetricParameters:
+def _deserialize_aws_json_1_0(data: dict) -> CustomizableMetricParameters:
     out: CustomizableMetricParameters = {}  # type: ignore[typeddict-item]
     if data.get("threshold") is not None:
         import capo_compute_optimizer.types.customizable_metric_threshold
 
         out["threshold"] = (
-            capo_compute_optimizer.types.customizable_metric_threshold.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_threshold._deserialize_aws_json_1_0(
                 data["threshold"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomizableMetricParameters:
         import capo_compute_optimizer.types.customizable_metric_headroom
 
         out["headroom"] = (
-            capo_compute_optimizer.types.customizable_metric_headroom.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_headroom._deserialize_aws_json_1_0(
                 data["headroom"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_0(data: dict) -> CustomizableMetricParameters:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomizableMetricParameters) -> dict:
+def _serialize_cbor(value: CustomizableMetricParameters) -> dict:
     out: dict = {}
     if "threshold" in value:
         import capo_compute_optimizer.types.customizable_metric_threshold
 
         out["threshold"] = (
-            capo_compute_optimizer.types.customizable_metric_threshold.serialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_threshold._serialize_cbor(
                 value["threshold"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: CustomizableMetricParameters) -> dict:
         import capo_compute_optimizer.types.customizable_metric_headroom
 
         out["headroom"] = (
-            capo_compute_optimizer.types.customizable_metric_headroom.serialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_headroom._serialize_cbor(
                 value["headroom"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomizableMetricParameters:
+def _deserialize_cbor(data: dict) -> CustomizableMetricParameters:
     out: CustomizableMetricParameters = {}  # type: ignore[typeddict-item]
     if data.get("threshold") is not None:
         import capo_compute_optimizer.types.customizable_metric_threshold
 
         out["threshold"] = (
-            capo_compute_optimizer.types.customizable_metric_threshold.deserialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_threshold._deserialize_cbor(
                 data["threshold"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> CustomizableMetricParameters:
         import capo_compute_optimizer.types.customizable_metric_headroom
 
         out["headroom"] = (
-            capo_compute_optimizer.types.customizable_metric_headroom.deserialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_headroom._deserialize_cbor(
                 data["headroom"]
             )
         )

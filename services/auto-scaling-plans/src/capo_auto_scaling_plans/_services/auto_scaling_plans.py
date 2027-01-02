@@ -139,7 +139,7 @@ class AutoScalingPlansClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AutoScalingPlansClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -213,7 +213,7 @@ class AutoScalingPlansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScalingPlan")
         )
         input_: capo_auto_scaling_plans.types.create_scaling_plan_request.CreateScalingPlanRequest = {
@@ -265,7 +265,7 @@ class AutoScalingPlansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScalingPlan")
         )
         input_: capo_auto_scaling_plans.types.delete_scaling_plan_request.DeleteScalingPlanRequest = {
@@ -324,7 +324,7 @@ class AutoScalingPlansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingPlanResources")
         )
         input_: capo_auto_scaling_plans.types.describe_scaling_plan_resources_request.DescribeScalingPlanResourcesRequest = {
@@ -395,7 +395,7 @@ class AutoScalingPlansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingPlans")
         )
         input_: capo_auto_scaling_plans.types.describe_scaling_plans_request.DescribeScalingPlansRequest = {}
@@ -463,7 +463,7 @@ class AutoScalingPlansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScalingPlanResourceForecastData")
         )
         input_: capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_request.GetScalingPlanResourceForecastDataRequest = {
@@ -528,7 +528,7 @@ class AutoScalingPlansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScalingPlan")
         )
         input_: capo_auto_scaling_plans.types.update_scaling_plan_request.UpdateScalingPlanRequest = {

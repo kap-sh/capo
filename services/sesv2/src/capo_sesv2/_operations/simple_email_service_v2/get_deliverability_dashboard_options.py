@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_sesv2.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_sesv2.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_sesv2.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_sesv2.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sesv2.types.get_deliverability_dashboard_options_response.GetDeliverabilityDashboardOptionsResponse:
-    out: capo_sesv2.types.get_deliverability_dashboard_options_response.GetDeliverabilityDashboardOptionsResponse = capo_sesv2.types.get_deliverability_dashboard_options_response.deserialize_json(
+    out: capo_sesv2.types.get_deliverability_dashboard_options_response.GetDeliverabilityDashboardOptionsResponse = capo_sesv2.types.get_deliverability_dashboard_options_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -62,7 +62,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sesv2.types.get_deliverability_dashboard_options_response.GetDeliverabilityDashboardOptionsResponse:
-    out: capo_sesv2.types.get_deliverability_dashboard_options_response.GetDeliverabilityDashboardOptionsResponse = capo_sesv2.types.get_deliverability_dashboard_options_response.deserialize_json(
+    out: capo_sesv2.types.get_deliverability_dashboard_options_response.GetDeliverabilityDashboardOptionsResponse = capo_sesv2.types.get_deliverability_dashboard_options_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

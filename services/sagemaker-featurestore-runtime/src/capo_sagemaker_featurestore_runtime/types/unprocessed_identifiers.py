@@ -11,7 +11,7 @@ UnprocessedIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedIdentifiers:
+def _deserialize_json(data: list) -> UnprocessedIdentifiers:
     import capo_sagemaker_featurestore_runtime.types.batch_get_record_identifier
 
     out: UnprocessedIdentifiers = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UnprocessedIdentifiers:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_identifier.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_get_record_identifier._deserialize_json(
                 item
             )
         )

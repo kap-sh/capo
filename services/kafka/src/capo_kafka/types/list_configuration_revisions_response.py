@@ -19,7 +19,7 @@ class ListConfigurationRevisionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationRevisionsResponse:
+def _deserialize_json(data: dict) -> ListConfigurationRevisionsResponse:
     out: ListConfigurationRevisionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListConfigurationRevisionsResponse:
         import capo_kafka.types.__list_of_configuration_revision
 
         out["revisions"] = (
-            capo_kafka.types.__list_of_configuration_revision.deserialize_json(
+            capo_kafka.types.__list_of_configuration_revision._deserialize_json(
                 data["revisions"]
             )
         )

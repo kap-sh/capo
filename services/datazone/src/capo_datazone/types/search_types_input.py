@@ -37,7 +37,7 @@ class SearchTypesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTypesInput) -> dict:
+def _serialize_json(value: SearchTypesInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -45,7 +45,7 @@ def serialize_json(value: SearchTypesInput) -> dict:
         out["nextToken"] = value["next_token"]
     import capo_datazone.types.types_search_scope
 
-    out["searchScope"] = capo_datazone.types.types_search_scope.serialize_json(
+    out["searchScope"] = capo_datazone.types.types_search_scope._serialize_json(
         value["search_scope"]
     )
     if "search_text" in value:
@@ -53,18 +53,18 @@ def serialize_json(value: SearchTypesInput) -> dict:
     if "search_in" in value:
         import capo_datazone.types.search_in_list
 
-        out["searchIn"] = capo_datazone.types.search_in_list.serialize_json(
+        out["searchIn"] = capo_datazone.types.search_in_list._serialize_json(
             value["search_in"]
         )
     if "filters" in value:
         import capo_datazone.types.filter_clause
 
-        out["filters"] = capo_datazone.types.filter_clause.serialize_json(
+        out["filters"] = capo_datazone.types.filter_clause._serialize_json(
             value["filters"]
         )
     if "sort" in value:
         import capo_datazone.types.search_sort
 
-        out["sort"] = capo_datazone.types.search_sort.serialize_json(value["sort"])
+        out["sort"] = capo_datazone.types.search_sort._serialize_json(value["sort"])
     out["managed"] = value["managed"]
     return out

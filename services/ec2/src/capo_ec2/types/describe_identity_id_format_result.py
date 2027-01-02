@@ -16,13 +16,13 @@ class DescribeIdentityIdFormatResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIdentityIdFormatResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIdentityIdFormatResult:
     out: DescribeIdentityIdFormatResult = {}  # type: ignore[typeddict-item]
     child_statuses = el.find("statusSet")
     if child_statuses is not None:
         import capo_ec2.types.id_format_list
 
-        out["statuses"] = capo_ec2.types.id_format_list.deserialize_ec2_query(
+        out["statuses"] = capo_ec2.types.id_format_list._deserialize_ec2_query(
             child_statuses
         )
     return out

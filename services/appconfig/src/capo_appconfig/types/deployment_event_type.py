@@ -14,5 +14,5 @@ DeploymentEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeploymentEventType:
+def _deserialize_json(data: str) -> DeploymentEventType:
     return cast(DeploymentEventType, data)

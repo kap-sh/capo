@@ -13,23 +13,23 @@ DeleteSnapshotResultSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteSnapshotResultSet:
+def _deserialize_ec2_query(el: Element) -> DeleteSnapshotResultSet:
     import capo_ec2.types.delete_snapshot_return_code
 
     out: DeleteSnapshotResultSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.delete_snapshot_return_code.deserialize_ec2_query(child)
+            capo_ec2.types.delete_snapshot_return_code._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> DeleteSnapshotResultSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> DeleteSnapshotResultSet:
     import capo_ec2.types.delete_snapshot_return_code
 
     out: DeleteSnapshotResultSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.delete_snapshot_return_code.deserialize_ec2_query(child)
+            capo_ec2.types.delete_snapshot_return_code._deserialize_ec2_query(child)
         )
     return out

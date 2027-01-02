@@ -31,7 +31,7 @@ class CreateDataProviderMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataProviderMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataProviderMessage) -> dict:
     out: dict = {}
     if "data_provider_name" in value:
         out["DataProviderName"] = value["data_provider_name"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateDataProviderMessage) -> dict:
     import capo_database_migration_service.types.data_provider_settings
 
     out["Settings"] = (
-        capo_database_migration_service.types.data_provider_settings.serialize_aws_json_1_1(
+        capo_database_migration_service.types.data_provider_settings._serialize_aws_json_1_1(
             value["settings"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateDataProviderMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

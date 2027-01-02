@@ -14,13 +14,13 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_partnercentral_revenue_measurement.types.tag_list
 
         out["tags"] = (
-            capo_partnercentral_revenue_measurement.types.tag_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.tag_list._deserialize_cbor(
                 data["tags"]
             )
         )

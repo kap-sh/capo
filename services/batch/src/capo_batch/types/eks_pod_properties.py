@@ -42,7 +42,7 @@ class EksPodProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksPodProperties) -> dict:
+def _serialize_json(value: EksPodProperties) -> dict:
     out: dict = {}
     if "service_account_name" in value:
         out["serviceAccountName"] = value["service_account_name"]
@@ -53,29 +53,29 @@ def serialize_json(value: EksPodProperties) -> dict:
     if "image_pull_secrets" in value:
         import capo_batch.types.image_pull_secrets
 
-        out["imagePullSecrets"] = capo_batch.types.image_pull_secrets.serialize_json(
+        out["imagePullSecrets"] = capo_batch.types.image_pull_secrets._serialize_json(
             value["image_pull_secrets"]
         )
     if "containers" in value:
         import capo_batch.types.eks_containers
 
-        out["containers"] = capo_batch.types.eks_containers.serialize_json(
+        out["containers"] = capo_batch.types.eks_containers._serialize_json(
             value["containers"]
         )
     if "init_containers" in value:
         import capo_batch.types.eks_containers
 
-        out["initContainers"] = capo_batch.types.eks_containers.serialize_json(
+        out["initContainers"] = capo_batch.types.eks_containers._serialize_json(
             value["init_containers"]
         )
     if "volumes" in value:
         import capo_batch.types.eks_volumes
 
-        out["volumes"] = capo_batch.types.eks_volumes.serialize_json(value["volumes"])
+        out["volumes"] = capo_batch.types.eks_volumes._serialize_json(value["volumes"])
     if "metadata" in value:
         import capo_batch.types.eks_metadata
 
-        out["metadata"] = capo_batch.types.eks_metadata.serialize_json(
+        out["metadata"] = capo_batch.types.eks_metadata._serialize_json(
             value["metadata"]
         )
     if "share_process_namespace" in value:
@@ -84,14 +84,14 @@ def serialize_json(value: EksPodProperties) -> dict:
         import capo_batch.types.eks_pod_security_context
 
         out["securityContext"] = (
-            capo_batch.types.eks_pod_security_context.serialize_json(
+            capo_batch.types.eks_pod_security_context._serialize_json(
                 value["security_context"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksPodProperties:
+def _deserialize_json(data: dict) -> EksPodProperties:
     out: EksPodProperties = {}  # type: ignore[typeddict-item]
     if data.get("serviceAccountName") is not None:
         out["service_account_name"] = data["serviceAccountName"]
@@ -103,30 +103,30 @@ def deserialize_json(data: dict) -> EksPodProperties:
         import capo_batch.types.image_pull_secrets
 
         out["image_pull_secrets"] = (
-            capo_batch.types.image_pull_secrets.deserialize_json(
+            capo_batch.types.image_pull_secrets._deserialize_json(
                 data["imagePullSecrets"]
             )
         )
     if data.get("containers") is not None:
         import capo_batch.types.eks_containers
 
-        out["containers"] = capo_batch.types.eks_containers.deserialize_json(
+        out["containers"] = capo_batch.types.eks_containers._deserialize_json(
             data["containers"]
         )
     if data.get("initContainers") is not None:
         import capo_batch.types.eks_containers
 
-        out["init_containers"] = capo_batch.types.eks_containers.deserialize_json(
+        out["init_containers"] = capo_batch.types.eks_containers._deserialize_json(
             data["initContainers"]
         )
     if data.get("volumes") is not None:
         import capo_batch.types.eks_volumes
 
-        out["volumes"] = capo_batch.types.eks_volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_batch.types.eks_volumes._deserialize_json(data["volumes"])
     if data.get("metadata") is not None:
         import capo_batch.types.eks_metadata
 
-        out["metadata"] = capo_batch.types.eks_metadata.deserialize_json(
+        out["metadata"] = capo_batch.types.eks_metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("shareProcessNamespace") is not None:
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> EksPodProperties:
         import capo_batch.types.eks_pod_security_context
 
         out["security_context"] = (
-            capo_batch.types.eks_pod_security_context.deserialize_json(
+            capo_batch.types.eks_pod_security_context._deserialize_json(
                 data["securityContext"]
             )
         )

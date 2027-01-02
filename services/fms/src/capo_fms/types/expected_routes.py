@@ -9,24 +9,24 @@ ExpectedRoutes: TypeAlias = list["capo_fms.types.expected_route.ExpectedRoute"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExpectedRoutes:
+def _deserialize_aws_json_1_1(data: list) -> ExpectedRoutes:
     import capo_fms.types.expected_route
 
     out: ExpectedRoutes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fms.types.expected_route.deserialize_aws_json_1_1(item))
+        out.append(capo_fms.types.expected_route._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ExpectedRoutes:
+def _deserialize_cbor(data: list) -> ExpectedRoutes:
     import capo_fms.types.expected_route
 
     out: ExpectedRoutes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fms.types.expected_route.deserialize_cbor(item))
+        out.append(capo_fms.types.expected_route._deserialize_cbor(item))
     return out

@@ -31,7 +31,7 @@ class LinkedWhatsAppBusinessAccountIdMetaData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountIdMetaData:
+def _deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountIdMetaData:
     out: LinkedWhatsAppBusinessAccountIdMetaData = {}  # type: ignore[typeddict-item]
     if data.get("accountName") is not None:
         out["account_name"] = data["accountName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountIdMetaData:
         import capo_socialmessaging.types.registration_status
 
         out["registration_status"] = (
-            capo_socialmessaging.types.registration_status.deserialize_json(
+            capo_socialmessaging.types.registration_status._deserialize_json(
                 data["registrationStatus"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccountIdMetaData:
         import capo_socialmessaging.types.whats_app_phone_number_detail_list
 
         out["unregistered_whats_app_phone_numbers"] = (
-            capo_socialmessaging.types.whats_app_phone_number_detail_list.deserialize_json(
+            capo_socialmessaging.types.whats_app_phone_number_detail_list._deserialize_json(
                 data["unregisteredWhatsAppPhoneNumbers"]
             )
         )

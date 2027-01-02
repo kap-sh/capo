@@ -36,7 +36,7 @@ class TelemetryPipelineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TelemetryPipelineSummary:
+def _deserialize_json(data: dict) -> TelemetryPipelineSummary:
     out: TelemetryPipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("CreatedTimeStamp") is not None:
         out["created_time_stamp"] = data["CreatedTimeStamp"]
@@ -50,21 +50,21 @@ def deserialize_json(data: dict) -> TelemetryPipelineSummary:
         import capo_observabilityadmin.types.telemetry_pipeline_status
 
         out["status"] = (
-            capo_observabilityadmin.types.telemetry_pipeline_status.deserialize_json(
+            capo_observabilityadmin.types.telemetry_pipeline_status._deserialize_json(
                 data["Status"]
             )
         )
     if data.get("Tags") is not None:
         import capo_observabilityadmin.types.tag_map_output
 
-        out["tags"] = capo_observabilityadmin.types.tag_map_output.deserialize_json(
+        out["tags"] = capo_observabilityadmin.types.tag_map_output._deserialize_json(
             data["Tags"]
         )
     if data.get("ConfigurationSummary") is not None:
         import capo_observabilityadmin.types.configuration_summary
 
         out["configuration_summary"] = (
-            capo_observabilityadmin.types.configuration_summary.deserialize_json(
+            capo_observabilityadmin.types.configuration_summary._deserialize_json(
                 data["ConfigurationSummary"]
             )
         )

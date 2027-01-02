@@ -21,5 +21,5 @@ ImageSetWorkflowStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImageSetWorkflowStatus:
+def _deserialize_json(data: str) -> ImageSetWorkflowStatus:
     return cast(ImageSetWorkflowStatus, data)

@@ -9,7 +9,7 @@ class ServerEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerEndpoint:
+def _deserialize_json(data: dict) -> ServerEndpoint:
     out: ServerEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

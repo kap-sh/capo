@@ -19,9 +19,9 @@ ConfluencePageFieldName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluencePageFieldName) -> str:
+def _serialize_aws_json_1_1(value: ConfluencePageFieldName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ConfluencePageFieldName:
+def _deserialize_aws_json_1_1(data: str) -> ConfluencePageFieldName:
     return cast(ConfluencePageFieldName, data)

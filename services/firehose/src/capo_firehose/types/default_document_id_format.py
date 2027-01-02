@@ -9,9 +9,9 @@ DefaultDocumentIdFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefaultDocumentIdFormat) -> str:
+def _serialize_aws_json_1_1(value: DefaultDocumentIdFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DefaultDocumentIdFormat:
+def _deserialize_aws_json_1_1(data: str) -> DefaultDocumentIdFormat:
     return cast(DefaultDocumentIdFormat, data)

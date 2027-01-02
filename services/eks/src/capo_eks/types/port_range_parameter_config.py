@@ -21,18 +21,18 @@ class PortRangeParameterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortRangeParameterConfig:
+def _deserialize_json(data: dict) -> PortRangeParameterConfig:
     out: PortRangeParameterConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:
         import capo_eks.types.service_node_port_range
 
-        out["default_value"] = capo_eks.types.service_node_port_range.deserialize_json(
+        out["default_value"] = capo_eks.types.service_node_port_range._deserialize_json(
             data["defaultValue"]
         )
     if data.get("constraints") is not None:
         import capo_eks.types.port_range_constraints
 
-        out["constraints"] = capo_eks.types.port_range_constraints.deserialize_json(
+        out["constraints"] = capo_eks.types.port_range_constraints._deserialize_json(
             data["constraints"]
         )
     return out

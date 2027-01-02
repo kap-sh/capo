@@ -46,13 +46,15 @@ class ListBillingGroupsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBillingGroupsFilter) -> dict:
+def _serialize_json(value: ListBillingGroupsFilter) -> dict:
     out: dict = {}
     if "arns" in value:
         import capo_billingconductor.types.billing_group_arn_list
 
-        out["Arns"] = capo_billingconductor.types.billing_group_arn_list.serialize_json(
-            value["arns"]
+        out["Arns"] = (
+            capo_billingconductor.types.billing_group_arn_list._serialize_json(
+                value["arns"]
+            )
         )
     if "pricing_plan" in value:
         out["PricingPlan"] = value["pricing_plan"]
@@ -60,7 +62,7 @@ def serialize_json(value: ListBillingGroupsFilter) -> dict:
         import capo_billingconductor.types.billing_group_status_list
 
         out["Statuses"] = (
-            capo_billingconductor.types.billing_group_status_list.serialize_json(
+            capo_billingconductor.types.billing_group_status_list._serialize_json(
                 value["statuses"]
             )
         )
@@ -70,7 +72,7 @@ def serialize_json(value: ListBillingGroupsFilter) -> dict:
         import capo_billingconductor.types.primary_account_id_list
 
         out["PrimaryAccountIds"] = (
-            capo_billingconductor.types.primary_account_id_list.serialize_json(
+            capo_billingconductor.types.primary_account_id_list._serialize_json(
                 value["primary_account_ids"]
             )
         )
@@ -78,21 +80,21 @@ def serialize_json(value: ListBillingGroupsFilter) -> dict:
         import capo_billingconductor.types.billing_group_type_list
 
         out["BillingGroupTypes"] = (
-            capo_billingconductor.types.billing_group_type_list.serialize_json(
+            capo_billingconductor.types.billing_group_type_list._serialize_json(
                 value["billing_group_types"]
             )
         )
     if "names" in value:
         import capo_billingconductor.types.string_searches
 
-        out["Names"] = capo_billingconductor.types.string_searches.serialize_json(
+        out["Names"] = capo_billingconductor.types.string_searches._serialize_json(
             value["names"]
         )
     if "responsibility_transfer_arns" in value:
         import capo_billingconductor.types.responsibility_transfer_arns_list
 
         out["ResponsibilityTransferArns"] = (
-            capo_billingconductor.types.responsibility_transfer_arns_list.serialize_json(
+            capo_billingconductor.types.responsibility_transfer_arns_list._serialize_json(
                 value["responsibility_transfer_arns"]
             )
         )

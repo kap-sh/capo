@@ -48,7 +48,7 @@ class UpdateDataSourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSourceInput) -> dict:
+def _serialize_json(value: UpdateDataSourceInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -57,7 +57,7 @@ def serialize_json(value: UpdateDataSourceInput) -> dict:
     if "enable_setting" in value:
         import capo_datazone.types.enable_setting
 
-        out["enableSetting"] = capo_datazone.types.enable_setting.serialize_json(
+        out["enableSetting"] = capo_datazone.types.enable_setting._serialize_json(
             value["enable_setting"]
         )
     if "publish_on_import" in value:
@@ -65,20 +65,20 @@ def serialize_json(value: UpdateDataSourceInput) -> dict:
     if "asset_forms_input" in value:
         import capo_datazone.types.form_input_list
 
-        out["assetFormsInput"] = capo_datazone.types.form_input_list.serialize_json(
+        out["assetFormsInput"] = capo_datazone.types.form_input_list._serialize_json(
             value["asset_forms_input"]
         )
     if "schedule" in value:
         import capo_datazone.types.schedule_configuration
 
-        out["schedule"] = capo_datazone.types.schedule_configuration.serialize_json(
+        out["schedule"] = capo_datazone.types.schedule_configuration._serialize_json(
             value["schedule"]
         )
     if "configuration" in value:
         import capo_datazone.types.data_source_configuration_input
 
         out["configuration"] = (
-            capo_datazone.types.data_source_configuration_input.serialize_json(
+            capo_datazone.types.data_source_configuration_input._serialize_json(
                 value["configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateDataSourceInput) -> dict:
         import capo_datazone.types.recommendation_configuration
 
         out["recommendation"] = (
-            capo_datazone.types.recommendation_configuration.serialize_json(
+            capo_datazone.types.recommendation_configuration._serialize_json(
                 value["recommendation"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: UpdateDataSourceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDataSourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataSourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

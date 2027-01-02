@@ -30,7 +30,7 @@ class ImportedModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportedModelSummary:
+def _deserialize_json(data: dict) -> ImportedModelSummary:
     out: ImportedModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ImportedModelSummary:
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:

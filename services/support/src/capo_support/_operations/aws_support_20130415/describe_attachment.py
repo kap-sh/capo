@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AttachmentIdNotFound":
-            raise capo_support.errors.attachment_id_not_found.AttachmentIdNotFound.from_aws_json_1_1(
+            raise capo_support.errors.attachment_id_not_found.AttachmentIdNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DescribeAttachmentLimitExceeded":
-            raise capo_support.errors.describe_attachment_limit_exceeded.DescribeAttachmentLimitExceeded.from_aws_json_1_1(
+            raise capo_support.errors.describe_attachment_limit_exceeded.DescribeAttachmentLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DryRunOperationException":
-            raise capo_support.errors.dry_run_operation_exception.DryRunOperationException.from_aws_json_1_1(
+            raise capo_support.errors.dry_run_operation_exception.DryRunOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_support.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_support.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_support.types.describe_attachment_response.DescribeAttachmentResponse:
     out: capo_support.types.describe_attachment_response.DescribeAttachmentResponse = (
-        capo_support.types.describe_attachment_response.deserialize_aws_json_1_1(
+        capo_support.types.describe_attachment_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_support.types.describe_attachment_response.DescribeAttachmentResponse:
     out: capo_support.types.describe_attachment_response.DescribeAttachmentResponse = (
-        capo_support.types.describe_attachment_response.deserialize_aws_json_1_1(
+        capo_support.types.describe_attachment_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSSupport_20130415.DescribeAttachment"
     body: bytes | None = json.dumps(
-        capo_support.types.describe_attachment_request.serialize_aws_json_1_1(input_),
+        capo_support.types.describe_attachment_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

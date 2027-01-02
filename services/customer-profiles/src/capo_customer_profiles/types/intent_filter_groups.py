@@ -11,18 +11,18 @@ IntentFilterGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentFilterGroups) -> list:
+def _serialize_json(value: IntentFilterGroups) -> list:
     import capo_customer_profiles.types.intent_filter_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_customer_profiles.types.intent_filter_group.serialize_json(item)
+            capo_customer_profiles.types.intent_filter_group._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> IntentFilterGroups:
+def _deserialize_json(data: list) -> IntentFilterGroups:
     import capo_customer_profiles.types.intent_filter_group
 
     out: IntentFilterGroups = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> IntentFilterGroups:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.intent_filter_group.deserialize_json(item)
+            capo_customer_profiles.types.intent_filter_group._deserialize_json(item)
         )
     return out

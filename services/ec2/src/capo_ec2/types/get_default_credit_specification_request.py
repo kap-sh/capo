@@ -19,7 +19,7 @@ class GetDefaultCreditSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetDefaultCreditSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -30,6 +30,6 @@ def serialize_ec2_query(
     if "instance_family" in value:
         import capo_ec2.types.unlimited_supported_instance_family
 
-        capo_ec2.types.unlimited_supported_instance_family.serialize_ec2_query(
+        capo_ec2.types.unlimited_supported_instance_family._serialize_ec2_query(
             value["instance_family"], pairs, f"{key_prefix}InstanceFamily"
         )

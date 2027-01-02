@@ -16,13 +16,13 @@ class GetServiceSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceSettingsOutput:
+def _deserialize_json(data: dict) -> GetServiceSettingsOutput:
     out: GetServiceSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSettings") is not None:
         import capo_ssm_quicksetup.types.service_settings
 
         out["service_settings"] = (
-            capo_ssm_quicksetup.types.service_settings.deserialize_json(
+            capo_ssm_quicksetup.types.service_settings._deserialize_json(
                 data["ServiceSettings"]
             )
         )

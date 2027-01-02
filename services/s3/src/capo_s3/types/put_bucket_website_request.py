@@ -30,10 +30,10 @@ class PutBucketWebsiteRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutBucketWebsiteRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutBucketWebsiteRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.website_configuration
 
-    capo_s3.types.website_configuration.serialize_xml(
+    capo_s3.types.website_configuration._serialize_xml(
         value["website_configuration"], el, "WebsiteConfiguration"
     )

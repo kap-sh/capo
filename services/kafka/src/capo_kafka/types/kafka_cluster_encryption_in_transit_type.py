@@ -7,9 +7,9 @@ KafkaClusterEncryptionInTransitType: TypeAlias = Literal["TLS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterEncryptionInTransitType) -> str:
+def _serialize_json(value: KafkaClusterEncryptionInTransitType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KafkaClusterEncryptionInTransitType:
+def _deserialize_json(data: str) -> KafkaClusterEncryptionInTransitType:
     return cast(KafkaClusterEncryptionInTransitType, data)

@@ -21,7 +21,7 @@ class VariableValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariableValue) -> dict:
+def _serialize_json(value: VariableValue) -> dict:
     out: dict = {}
     if "property_id" in value:
         out["propertyId"] = value["property_id"]
@@ -31,14 +31,14 @@ def serialize_json(value: VariableValue) -> dict:
         import capo_iotsitewise.types.asset_model_property_path
 
         out["propertyPath"] = (
-            capo_iotsitewise.types.asset_model_property_path.serialize_json(
+            capo_iotsitewise.types.asset_model_property_path._serialize_json(
                 value["property_path"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VariableValue:
+def _deserialize_json(data: dict) -> VariableValue:
     out: VariableValue = {}  # type: ignore[typeddict-item]
     if data.get("propertyId") is not None:
         out["property_id"] = data["propertyId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> VariableValue:
         import capo_iotsitewise.types.asset_model_property_path
 
         out["property_path"] = (
-            capo_iotsitewise.types.asset_model_property_path.deserialize_json(
+            capo_iotsitewise.types.asset_model_property_path._deserialize_json(
                 data["propertyPath"]
             )
         )

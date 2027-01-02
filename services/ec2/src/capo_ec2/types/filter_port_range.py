@@ -18,7 +18,7 @@ class FilterPortRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FilterPortRange:
+def _deserialize_ec2_query(el: Element) -> FilterPortRange:
     out: FilterPortRange = {}  # type: ignore[typeddict-item]
     child_from_port = el.find("fromPort")
     if child_from_port is not None:

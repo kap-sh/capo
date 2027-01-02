@@ -24,7 +24,7 @@ class GetTransactionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTransactionInput) -> dict:
+def _serialize_json(value: GetTransactionInput) -> dict:
     out: dict = {}
     if "transaction_hash" in value:
         out["transactionHash"] = value["transaction_hash"]

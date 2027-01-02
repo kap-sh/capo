@@ -16,23 +16,25 @@ class AppflowIntegration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppflowIntegration) -> dict:
+def _serialize_json(value: AppflowIntegration) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.flow_definition
 
-    out["FlowDefinition"] = capo_customer_profiles.types.flow_definition.serialize_json(
-        value["flow_definition"]
+    out["FlowDefinition"] = (
+        capo_customer_profiles.types.flow_definition._serialize_json(
+            value["flow_definition"]
+        )
     )
     if "batches" in value:
         import capo_customer_profiles.types.batches
 
-        out["Batches"] = capo_customer_profiles.types.batches.serialize_json(
+        out["Batches"] = capo_customer_profiles.types.batches._serialize_json(
             value["batches"]
         )
     return out
 
 
-def redact_sensitive(value: AppflowIntegration) -> dict[str, Any]:
+def _redact_sensitive(value: AppflowIntegration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:
         out["flow_definition"] = "*** Sensitive Data Redacted ***"

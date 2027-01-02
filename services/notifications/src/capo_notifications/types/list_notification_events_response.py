@@ -19,7 +19,7 @@ class ListNotificationEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotificationEventsResponse:
+def _deserialize_json(data: dict) -> ListNotificationEventsResponse:
     out: ListNotificationEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListNotificationEventsResponse:
         import capo_notifications.types.notification_events
 
         out["notification_events"] = (
-            capo_notifications.types.notification_events.deserialize_json(
+            capo_notifications.types.notification_events._deserialize_json(
                 data["notificationEvents"]
             )
         )

@@ -26,12 +26,12 @@ class EnvironmentMember(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentMember:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentMember:
     out: EnvironmentMember = {}  # type: ignore[typeddict-item]
     if data.get("permissions") is not None:
         import capo_cloud9.types.permissions
 
-        out["permissions"] = capo_cloud9.types.permissions.deserialize_aws_json_1_1(
+        out["permissions"] = capo_cloud9.types.permissions._deserialize_aws_json_1_1(
             data["permissions"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentMember:
     if data.get("lastAccess") is not None:
         import capo_cloud9.types.timestamp
 
-        out["last_access"] = capo_cloud9.types.timestamp.deserialize_aws_json_1_1(
+        out["last_access"] = capo_cloud9.types.timestamp._deserialize_aws_json_1_1(
             data["lastAccess"]
         )
     return out

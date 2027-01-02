@@ -16,24 +16,26 @@ class PathFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathFormat) -> dict:
+def _serialize_json(value: PathFormat) -> dict:
     out: dict = {}
     if "object_prefixes" in value:
         import capo_lex_models_v2.types.object_prefixes
 
-        out["objectPrefixes"] = capo_lex_models_v2.types.object_prefixes.serialize_json(
-            value["object_prefixes"]
+        out["objectPrefixes"] = (
+            capo_lex_models_v2.types.object_prefixes._serialize_json(
+                value["object_prefixes"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PathFormat:
+def _deserialize_json(data: dict) -> PathFormat:
     out: PathFormat = {}  # type: ignore[typeddict-item]
     if data.get("objectPrefixes") is not None:
         import capo_lex_models_v2.types.object_prefixes
 
         out["object_prefixes"] = (
-            capo_lex_models_v2.types.object_prefixes.deserialize_json(
+            capo_lex_models_v2.types.object_prefixes._deserialize_json(
                 data["objectPrefixes"]
             )
         )

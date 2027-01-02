@@ -35,12 +35,12 @@ class RedshiftTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftTarget) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftTarget) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     out["Database"] = value["database"]
     out["Table"] = value["table"]
     if "redshift_tmp_dir" in value:
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: RedshiftTarget) -> dict:
         import capo_glue.types.upsert_redshift_target_options
 
         out["UpsertRedshiftOptions"] = (
-            capo_glue.types.upsert_redshift_target_options.serialize_aws_json_1_1(
+            capo_glue.types.upsert_redshift_target_options._serialize_aws_json_1_1(
                 value["upsert_redshift_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftTarget:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftTarget:
     out: RedshiftTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftTarget:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftTarget:
         import capo_glue.types.upsert_redshift_target_options
 
         out["upsert_redshift_options"] = (
-            capo_glue.types.upsert_redshift_target_options.deserialize_aws_json_1_1(
+            capo_glue.types.upsert_redshift_target_options._deserialize_aws_json_1_1(
                 data["UpsertRedshiftOptions"]
             )
         )

@@ -19,7 +19,7 @@ class ListNotebookInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListNotebookInstancesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListNotebookInstancesOutput:
     out: ListNotebookInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListNotebookInstancesOutput:
         import capo_sagemaker.types.notebook_instance_summary_list
 
         out["notebook_instances"] = (
-            capo_sagemaker.types.notebook_instance_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_summary_list._deserialize_aws_json_1_1(
                 data["NotebookInstances"]
             )
         )

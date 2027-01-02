@@ -11,13 +11,15 @@ ExpressPrivateOfferConfigurationStateFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressPrivateOfferConfigurationStateFilterValueList) -> list:
+def _serialize_json(
+    value: ExpressPrivateOfferConfigurationStateFilterValueList,
+) -> list:
     import capo_marketplace_catalog.types.express_private_offer_configuration_state_string
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_catalog.types.express_private_offer_configuration_state_string.serialize_json(
+            capo_marketplace_catalog.types.express_private_offer_configuration_state_string._serialize_json(
                 item
             )
         )

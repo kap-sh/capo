@@ -21,12 +21,12 @@ ErrorDetails: TypeAlias = ErrorDetailsDefaultErrorDetailsMember | UnknownUnionMe
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorDetails:
     if data.get("defaultErrorDetails") is not None:
         import capo_database_migration_service.types.default_error_details
 
         return {
-            "defaultErrorDetails": capo_database_migration_service.types.default_error_details.deserialize_aws_json_1_1(
+            "defaultErrorDetails": capo_database_migration_service.types.default_error_details._deserialize_aws_json_1_1(
                 data["defaultErrorDetails"]
             )
         }

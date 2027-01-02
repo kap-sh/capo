@@ -24,14 +24,14 @@ class GetTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTagsResponse:
     out: GetTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextPageToken") is not None:
         out["next_page_token"] = data["NextPageToken"]
     if data.get("Tags") is not None:
         import capo_cost_explorer.types.tag_list
 
-        out["tags"] = capo_cost_explorer.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_cost_explorer.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     else:

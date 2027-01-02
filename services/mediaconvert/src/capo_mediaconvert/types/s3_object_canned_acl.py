@@ -12,9 +12,9 @@ S3ObjectCannedAcl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ObjectCannedAcl) -> str:
+def _serialize_json(value: S3ObjectCannedAcl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3ObjectCannedAcl:
+def _deserialize_json(data: str) -> S3ObjectCannedAcl:
     return cast(S3ObjectCannedAcl, data)

@@ -14,21 +14,21 @@ class ServerSideEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServerSideEncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServerSideEncryptionConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServerSideEncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServerSideEncryptionConfiguration:
     out: ServerSideEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
     return out
 
 
-def redact_sensitive(value: ServerSideEncryptionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ServerSideEncryptionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_id" in value:
         out["kms_key_id"] = "*** Sensitive Data Redacted ***"

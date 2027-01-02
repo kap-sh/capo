@@ -52,35 +52,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "CachePolicyAlreadyExists":
-            raise capo_cloudfront.errors.cache_policy_already_exists.CachePolicyAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.cache_policy_already_exists.CachePolicyAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "TooManyCachePolicies":
-            raise capo_cloudfront.errors.too_many_cache_policies.TooManyCachePolicies.from_xml(
+            raise capo_cloudfront.errors.too_many_cache_policies.TooManyCachePolicies._from_xml(
                 error_el, message, response=response
             )
         case "TooManyCookiesInCachePolicy":
-            raise capo_cloudfront.errors.too_many_cookies_in_cache_policy.TooManyCookiesInCachePolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_cookies_in_cache_policy.TooManyCookiesInCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyHeadersInCachePolicy":
-            raise capo_cloudfront.errors.too_many_headers_in_cache_policy.TooManyHeadersInCachePolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_headers_in_cache_policy.TooManyHeadersInCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyQueryStringsInCachePolicy":
-            raise capo_cloudfront.errors.too_many_query_strings_in_cache_policy.TooManyQueryStringsInCachePolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_query_strings_in_cache_policy.TooManyQueryStringsInCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -93,7 +93,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_cache_policy_result.CreateCachePolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["cache_policy"] = capo_cloudfront.types.cache_policy.deserialize_xml(
+        out["cache_policy"] = capo_cloudfront.types.cache_policy._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -109,7 +109,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_cache_policy_result.CreateCachePolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["cache_policy"] = capo_cloudfront.types.cache_policy.deserialize_xml(
+        out["cache_policy"] = capo_cloudfront.types.cache_policy._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -163,7 +163,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.cache_policy_config.serialize_xml(
+    capo_cloudfront.types.cache_policy_config._serialize_xml(
         input_["cache_policy_config"], payload_root, "CachePolicyConfig"
     )
     body: bytes | None = tostring(payload_root[0])

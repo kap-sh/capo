@@ -16,26 +16,26 @@ class DeregistrationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregistrationPolicy) -> dict:
+def _serialize_json(value: DeregistrationPolicy) -> dict:
     out: dict = {}
     if "delete_resources" in value:
         import capo_auditmanager.types.delete_resources
 
         out["deleteResources"] = (
-            capo_auditmanager.types.delete_resources.serialize_json(
+            capo_auditmanager.types.delete_resources._serialize_json(
                 value["delete_resources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeregistrationPolicy:
+def _deserialize_json(data: dict) -> DeregistrationPolicy:
     out: DeregistrationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("deleteResources") is not None:
         import capo_auditmanager.types.delete_resources
 
         out["delete_resources"] = (
-            capo_auditmanager.types.delete_resources.deserialize_json(
+            capo_auditmanager.types.delete_resources._deserialize_json(
                 data["deleteResources"]
             )
         )

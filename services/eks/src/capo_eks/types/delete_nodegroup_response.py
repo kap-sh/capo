@@ -14,10 +14,10 @@ class DeleteNodegroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNodegroupResponse:
+def _deserialize_json(data: dict) -> DeleteNodegroupResponse:
     out: DeleteNodegroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodegroup") is not None:
         import capo_eks.types.nodegroup
 
-        out["nodegroup"] = capo_eks.types.nodegroup.deserialize_json(data["nodegroup"])
+        out["nodegroup"] = capo_eks.types.nodegroup._deserialize_json(data["nodegroup"])
     return out

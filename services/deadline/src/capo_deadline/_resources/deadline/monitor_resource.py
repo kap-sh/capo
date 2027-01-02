@@ -99,7 +99,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_deadline.types.create_monitor_request.CreateMonitorRequest = {
@@ -158,7 +158,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_deadline.types.get_monitor_request.GetMonitorRequest = {
@@ -213,7 +213,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_deadline.types.update_monitor_request.UpdateMonitorRequest = {
@@ -268,7 +268,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_deadline.types.delete_monitor_request.DeleteMonitorRequest = {
@@ -318,7 +318,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_deadline.types.list_monitors_request.ListMonitorsRequest = {}
@@ -374,7 +374,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMonitorSettings")
         )
         input_: capo_deadline.types.get_monitor_settings_request.GetMonitorSettingsRequest = {
@@ -430,7 +430,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMonitorSettings")
         )
         input_: capo_deadline.types.update_monitor_settings_request.UpdateMonitorSettingsRequest = {
@@ -498,7 +498,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_deadline.types.create_monitor_request.CreateMonitorRequest = {
@@ -558,7 +558,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_deadline.types.get_monitor_request.GetMonitorRequest = {
@@ -614,7 +614,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_deadline.types.update_monitor_request.UpdateMonitorRequest = {
@@ -670,7 +670,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_deadline.types.delete_monitor_request.DeleteMonitorRequest = {
@@ -721,7 +721,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_deadline.types.list_monitors_request.ListMonitorsRequest = {}
@@ -778,7 +778,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMonitorSettings")
         )
         input_: capo_deadline.types.get_monitor_settings_request.GetMonitorSettingsRequest = {
@@ -835,7 +835,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMonitorSettings")
         )
         input_: capo_deadline.types.update_monitor_settings_request.UpdateMonitorSettingsRequest = {

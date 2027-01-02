@@ -21,13 +21,13 @@ class ListSessionLoggersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionLoggersResponse:
+def _deserialize_json(data: dict) -> ListSessionLoggersResponse:
     out: ListSessionLoggersResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionLoggers") is not None:
         import capo_workspaces_web.types.session_logger_list
 
         out["session_loggers"] = (
-            capo_workspaces_web.types.session_logger_list.deserialize_json(
+            capo_workspaces_web.types.session_logger_list._deserialize_json(
                 data["sessionLoggers"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListSessionLoggersResponse:
     return out
 
 
-def redact_sensitive(value: ListSessionLoggersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSessionLoggersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_loggers" in value:
         import capo_workspaces_web.types.session_logger_list
 
         out["session_loggers"] = (
-            capo_workspaces_web.types.session_logger_list.redact_sensitive(
+            capo_workspaces_web.types.session_logger_list._redact_sensitive(
                 value["session_loggers"]
             )
         )

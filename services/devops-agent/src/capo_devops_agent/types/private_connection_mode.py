@@ -28,7 +28,7 @@ PrivateConnectionMode: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectionMode) -> dict:
+def _serialize_json(value: PrivateConnectionMode) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrivateConnectionMode: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: PrivateConnectionMode) -> dict:
         import capo_devops_agent.types.service_managed_input
 
         return {
-            "serviceManaged": capo_devops_agent.types.service_managed_input.serialize_json(
+            "serviceManaged": capo_devops_agent.types.service_managed_input._serialize_json(
                 value["serviceManaged"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: PrivateConnectionMode) -> dict:
         import capo_devops_agent.types.self_managed_input
 
         return {
-            "selfManaged": capo_devops_agent.types.self_managed_input.serialize_json(
+            "selfManaged": capo_devops_agent.types.self_managed_input._serialize_json(
                 value["selfManaged"]
             )
         }

@@ -32,7 +32,7 @@ class GetCampaignAssetExportTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
+def _deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
     out: GetCampaignAssetExportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
         import capo_partnercentral_marketing.types.campaign_asset_export_task_status
 
         out["status"] = (
-            capo_partnercentral_marketing.types.campaign_asset_export_task_status.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_export_task_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
         import capo_partnercentral_marketing.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["CreatedAt"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
         import capo_partnercentral_marketing.types.timestamp
 
         out["expires_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["ExpiresAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
         import capo_partnercentral_marketing.types.campaign_asset_export_failure_reason
 
         out["failure_reason"] = (
-            capo_partnercentral_marketing.types.campaign_asset_export_failure_reason.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_export_failure_reason._deserialize_cbor(
                 data["FailureReason"]
             )
         )

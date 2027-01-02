@@ -20,13 +20,13 @@ class PublishedDateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishedDateFilter) -> dict:
+def _serialize_json(value: PublishedDateFilter) -> dict:
     out: dict = {}
     if "published_after" in value:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["publishedAfter"] = (
-            capo_bedrock_agentcore.types.date_timestamp.serialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._serialize_json(
                 value["published_after"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: PublishedDateFilter) -> dict:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["publishedBefore"] = (
-            capo_bedrock_agentcore.types.date_timestamp.serialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._serialize_json(
                 value["published_before"]
             )
         )

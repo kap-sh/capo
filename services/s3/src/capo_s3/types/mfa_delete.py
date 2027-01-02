@@ -11,9 +11,9 @@ MFADelete: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: MFADelete) -> str:
+def _to_xml_text(value: MFADelete) -> str:
     return value
 
 
-def serialize_xml(value: MFADelete, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: MFADelete, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)

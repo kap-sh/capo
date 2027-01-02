@@ -32,7 +32,7 @@ class UpdateMaintenanceStartTimeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMaintenanceStartTimeInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMaintenanceStartTimeInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     if "hour_of_day" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceStartTimeInput) -> dict:
         import capo_storage_gateway.types.software_update_preferences
 
         out["SoftwareUpdatePreferences"] = (
-            capo_storage_gateway.types.software_update_preferences.serialize_aws_json_1_1(
+            capo_storage_gateway.types.software_update_preferences._serialize_aws_json_1_1(
                 value["software_update_preferences"]
             )
         )

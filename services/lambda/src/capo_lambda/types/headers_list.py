@@ -9,9 +9,9 @@ HeadersList: TypeAlias = list["capo_lambda.types.header.Header"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeadersList) -> list:
+def _serialize_json(value: HeadersList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> HeadersList:
+def _deserialize_json(data: list) -> HeadersList:
     return [item for item in data if item is not None]

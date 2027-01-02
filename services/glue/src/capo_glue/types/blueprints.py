@@ -9,12 +9,12 @@ Blueprints: TypeAlias = list["capo_glue.types.blueprint.Blueprint"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Blueprints:
+def _deserialize_aws_json_1_1(data: list) -> Blueprints:
     import capo_glue.types.blueprint
 
     out: Blueprints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.blueprint.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.blueprint._deserialize_aws_json_1_1(item))
     return out

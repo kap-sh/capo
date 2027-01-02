@@ -20,14 +20,14 @@ class GenerativeChunkDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerativeChunkDataDetails:
+def _deserialize_json(data: dict) -> GenerativeChunkDataDetails:
     out: GenerativeChunkDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:
         out["completion"] = data["completion"]
     if data.get("references") is not None:
         import capo_qconnect.types.data_summary_list
 
-        out["references"] = capo_qconnect.types.data_summary_list.deserialize_json(
+        out["references"] = capo_qconnect.types.data_summary_list._deserialize_json(
             data["references"]
         )
     if data.get("nextChunkToken") is not None:
@@ -35,14 +35,14 @@ def deserialize_json(data: dict) -> GenerativeChunkDataDetails:
     return out
 
 
-def redact_sensitive(value: GenerativeChunkDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: GenerativeChunkDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "completion" in value:
         out["completion"] = "*** Sensitive Data Redacted ***"
     if "references" in value:
         import capo_qconnect.types.data_summary_list
 
-        out["references"] = capo_qconnect.types.data_summary_list.redact_sensitive(
+        out["references"] = capo_qconnect.types.data_summary_list._redact_sensitive(
             value["references"]
         )
     return out

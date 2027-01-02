@@ -9,5 +9,5 @@ SummaryFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryFormat) -> str:
+def _serialize_json(value: SummaryFormat) -> str:
     return value

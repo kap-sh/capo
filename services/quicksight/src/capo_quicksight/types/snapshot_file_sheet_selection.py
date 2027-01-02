@@ -24,13 +24,13 @@ class SnapshotFileSheetSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotFileSheetSelection) -> dict:
+def _serialize_json(value: SnapshotFileSheetSelection) -> dict:
     out: dict = {}
     out["SheetId"] = value["sheet_id"]
     import capo_quicksight.types.snapshot_file_sheet_selection_scope
 
     out["SelectionScope"] = (
-        capo_quicksight.types.snapshot_file_sheet_selection_scope.serialize_json(
+        capo_quicksight.types.snapshot_file_sheet_selection_scope._serialize_json(
             value["selection_scope"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_json(value: SnapshotFileSheetSelection) -> dict:
         import capo_quicksight.types.snapshot_file_sheet_selection_visual_id_list
 
         out["VisualIds"] = (
-            capo_quicksight.types.snapshot_file_sheet_selection_visual_id_list.serialize_json(
+            capo_quicksight.types.snapshot_file_sheet_selection_visual_id_list._serialize_json(
                 value["visual_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotFileSheetSelection:
+def _deserialize_json(data: dict) -> SnapshotFileSheetSelection:
     out: SnapshotFileSheetSelection = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:
         out["sheet_id"] = data["SheetId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SnapshotFileSheetSelection:
         import capo_quicksight.types.snapshot_file_sheet_selection_scope
 
         out["selection_scope"] = (
-            capo_quicksight.types.snapshot_file_sheet_selection_scope.deserialize_json(
+            capo_quicksight.types.snapshot_file_sheet_selection_scope._deserialize_json(
                 data["SelectionScope"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SnapshotFileSheetSelection:
         import capo_quicksight.types.snapshot_file_sheet_selection_visual_id_list
 
         out["visual_ids"] = (
-            capo_quicksight.types.snapshot_file_sheet_selection_visual_id_list.deserialize_json(
+            capo_quicksight.types.snapshot_file_sheet_selection_visual_id_list._deserialize_json(
                 data["VisualIds"]
             )
         )

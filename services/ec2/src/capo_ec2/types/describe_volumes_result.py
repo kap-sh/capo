@@ -19,7 +19,7 @@ class DescribeVolumesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVolumesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVolumesResult:
     out: DescribeVolumesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,5 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVolumesResult:
     if child_volumes is not None:
         import capo_ec2.types.volume_list
 
-        out["volumes"] = capo_ec2.types.volume_list.deserialize_ec2_query(child_volumes)
+        out["volumes"] = capo_ec2.types.volume_list._deserialize_ec2_query(
+            child_volumes
+        )
     return out

@@ -55,7 +55,7 @@ class ChannelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelSummary:
+def _deserialize_json(data: dict) -> ChannelSummary:
     out: ChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ChannelSummary:
     if data.get("tags") is not None:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs.types.tags._deserialize_json(data["tags"])
     if data.get("insecureIngest") is not None:
         out["insecure_ingest"] = data["insecureIngest"]
     else:
@@ -80,11 +80,13 @@ def deserialize_json(data: dict) -> ChannelSummary:
     if data.get("type") is not None:
         import capo_ivs.types.channel_type
 
-        out["type"] = capo_ivs.types.channel_type.deserialize_json(data["type"])
+        out["type"] = capo_ivs.types.channel_type._deserialize_json(data["type"])
     if data.get("preset") is not None:
         import capo_ivs.types.transcode_preset
 
-        out["preset"] = capo_ivs.types.transcode_preset.deserialize_json(data["preset"])
+        out["preset"] = capo_ivs.types.transcode_preset._deserialize_json(
+            data["preset"]
+        )
     if data.get("playbackRestrictionPolicyArn") is not None:
         out["playback_restriction_policy_arn"] = data["playbackRestrictionPolicyArn"]
     if data.get("adConfigurationArn") is not None:

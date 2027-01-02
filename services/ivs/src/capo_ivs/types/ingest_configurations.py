@@ -21,13 +21,13 @@ class IngestConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestConfigurations:
+def _deserialize_json(data: dict) -> IngestConfigurations:
     out: IngestConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("videoConfigurations") is not None:
         import capo_ivs.types.video_configuration_list
 
         out["video_configurations"] = (
-            capo_ivs.types.video_configuration_list.deserialize_json(
+            capo_ivs.types.video_configuration_list._deserialize_json(
                 data["videoConfigurations"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> IngestConfigurations:
         import capo_ivs.types.audio_configuration_list
 
         out["audio_configurations"] = (
-            capo_ivs.types.audio_configuration_list.deserialize_json(
+            capo_ivs.types.audio_configuration_list._deserialize_json(
                 data["audioConfigurations"]
             )
         )

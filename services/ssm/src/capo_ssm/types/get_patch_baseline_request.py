@@ -14,7 +14,7 @@ class GetPatchBaselineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPatchBaselineRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPatchBaselineRequest) -> dict:
     out: dict = {}
     out["BaselineId"] = value["baseline_id"]
     return out

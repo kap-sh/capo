@@ -311,7 +311,7 @@ class AsyncCloudTrailClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudTrailClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -396,7 +396,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_cloudtrail.types.add_tags_request.AddTagsRequest = {
@@ -460,7 +460,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelQuery")
         )
         input_: capo_cloudtrail.types.cancel_query_request.CancelQueryRequest = {
@@ -528,7 +528,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_cloudtrail.types.create_channel_request.CreateChannelRequest = {
@@ -598,7 +598,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDashboard")
         )
         input_: capo_cloudtrail.types.create_dashboard_request.CreateDashboardRequest = {
@@ -695,7 +695,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventDataStore")
         )
         input_: capo_cloudtrail.types.create_event_data_store_request.CreateEventDataStoreRequest = {
@@ -822,7 +822,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrail")
         )
         input_: capo_cloudtrail.types.create_trail_request.CreateTrailRequest = {
@@ -894,7 +894,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_cloudtrail.types.delete_channel_request.DeleteChannelRequest = {
@@ -942,7 +942,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDashboard")
         )
         input_: capo_cloudtrail.types.delete_dashboard_request.DeleteDashboardRequest = {
@@ -1001,7 +1001,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventDataStore")
         )
         input_: capo_cloudtrail.types.delete_event_data_store_request.DeleteEventDataStoreRequest = {
@@ -1053,7 +1053,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_cloudtrail.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -1109,7 +1109,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrail")
         )
         input_: capo_cloudtrail.types.delete_trail_request.DeleteTrailRequest = {
@@ -1165,7 +1165,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterOrganizationDelegatedAdmin")
         )
         input_: capo_cloudtrail.types.deregister_organization_delegated_admin_request.DeregisterOrganizationDelegatedAdminRequest = {
@@ -1230,7 +1230,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuery")
         )
         input_: capo_cloudtrail.types.describe_query_request.DescribeQueryRequest = {}
@@ -1294,7 +1294,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrails")
         )
         input_: capo_cloudtrail.types.describe_trails_request.DescribeTrailsRequest = {}
@@ -1355,7 +1355,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableFederation")
         )
         input_: capo_cloudtrail.types.disable_federation_request.DisableFederationRequest = {
@@ -1417,7 +1417,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableFederation")
         )
         input_: capo_cloudtrail.types.enable_federation_request.EnableFederationRequest = {
@@ -1473,7 +1473,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateQuery")
         )
         input_: capo_cloudtrail.types.generate_query_request.GenerateQueryRequest = {
@@ -1523,7 +1523,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannel")
         )
         input_: capo_cloudtrail.types.get_channel_request.GetChannelRequest = {
@@ -1570,7 +1570,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDashboard")
         )
         input_: capo_cloudtrail.types.get_dashboard_request.GetDashboardRequest = {
@@ -1629,7 +1629,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventConfiguration")
         )
         input_: capo_cloudtrail.types.get_event_configuration_request.GetEventConfigurationRequest = {}
@@ -1684,7 +1684,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventDataStore")
         )
         input_: capo_cloudtrail.types.get_event_data_store_request.GetEventDataStoreRequest = {
@@ -1735,7 +1735,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventSelectors")
         )
         input_: capo_cloudtrail.types.get_event_selectors_request.GetEventSelectorsRequest = {
@@ -1784,7 +1784,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImport")
         )
         input_: capo_cloudtrail.types.get_import_request.GetImportRequest = {
@@ -1843,7 +1843,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightSelectors")
         )
         input_: capo_cloudtrail.types.get_insight_selectors_request.GetInsightSelectorsRequest = {}
@@ -1917,7 +1917,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryResults")
         )
         input_: capo_cloudtrail.types.get_query_results_request.GetQueryResultsRequest = {
@@ -2012,7 +2012,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_cloudtrail.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -2062,7 +2062,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrail")
         )
         input_: capo_cloudtrail.types.get_trail_request.GetTrailRequest = {"name": name}
@@ -2110,7 +2110,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrailStatus")
         )
         input_: capo_cloudtrail.types.get_trail_status_request.GetTrailStatusRequest = {
@@ -2164,7 +2164,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_cloudtrail.types.list_channels_request.ListChannelsRequest = {}
@@ -2248,7 +2248,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDashboards")
         )
         input_: capo_cloudtrail.types.list_dashboards_request.ListDashboardsRequest = {}
@@ -2310,7 +2310,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventDataStores")
         )
         input_: capo_cloudtrail.types.list_event_data_stores_request.ListEventDataStoresRequest = {}
@@ -2395,7 +2395,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportFailures")
         )
         input_: capo_cloudtrail.types.list_import_failures_request.ListImportFailuresRequest = {
@@ -2491,7 +2491,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImports")
         )
         input_: capo_cloudtrail.types.list_imports_request.ListImportsRequest = {}
@@ -2597,7 +2597,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInsightsData")
         )
         input_: capo_cloudtrail.types.list_insights_data_request.ListInsightsDataRequest = {
@@ -2723,7 +2723,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInsightsMetricData")
         )
         input_: capo_cloudtrail.types.list_insights_metric_data_request.ListInsightsMetricDataRequest = {
@@ -2840,7 +2840,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPublicKeys")
         )
         input_: capo_cloudtrail.types.list_public_keys_request.ListPublicKeysRequest = {}
@@ -2938,7 +2938,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueries")
         )
         input_: capo_cloudtrail.types.list_queries_request.ListQueriesRequest = {
@@ -3041,7 +3041,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_cloudtrail.types.list_tags_request.ListTagsRequest = {
@@ -3112,7 +3112,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrails")
         )
         input_: capo_cloudtrail.types.list_trails_request.ListTrailsRequest = {}
@@ -3198,7 +3198,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LookupEvents")
         )
         input_: capo_cloudtrail.types.lookup_events_request.LookupEventsRequest = {}
@@ -3320,7 +3320,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEventConfiguration")
         )
         input_: capo_cloudtrail.types.put_event_configuration_request.PutEventConfigurationRequest = {}
@@ -3393,7 +3393,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEventSelectors")
         )
         input_: capo_cloudtrail.types.put_event_selectors_request.PutEventSelectorsRequest = {
@@ -3469,7 +3469,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInsightSelectors")
         )
         input_: capo_cloudtrail.types.put_insight_selectors_request.PutInsightSelectorsRequest = {
@@ -3529,7 +3529,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_cloudtrail.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -3589,7 +3589,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterOrganizationDelegatedAdmin")
         )
         input_: capo_cloudtrail.types.register_organization_delegated_admin_request.RegisterOrganizationDelegatedAdminRequest = {
@@ -3651,7 +3651,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_cloudtrail.types.remove_tags_request.RemoveTagsRequest = {
@@ -3710,7 +3710,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreEventDataStore")
         )
         input_: capo_cloudtrail.types.restore_event_data_store_request.RestoreEventDataStoreRequest = {
@@ -3766,7 +3766,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSampleQueries")
         )
         input_: capo_cloudtrail.types.search_sample_queries_request.SearchSampleQueriesRequest = {
@@ -3824,7 +3824,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDashboardRefresh")
         )
         input_: capo_cloudtrail.types.start_dashboard_refresh_request.StartDashboardRefreshRequest = {
@@ -3882,7 +3882,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartEventDataStoreIngestion")
         )
         input_: capo_cloudtrail.types.start_event_data_store_ingestion_request.StartEventDataStoreIngestionRequest = {
@@ -3951,7 +3951,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImport")
         )
         input_: capo_cloudtrail.types.start_import_request.StartImportRequest = {}
@@ -4015,7 +4015,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartLogging")
         )
         input_: capo_cloudtrail.types.start_logging_request.StartLoggingRequest = {
@@ -4090,7 +4090,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQuery")
         )
         input_: capo_cloudtrail.types.start_query_request.StartQueryRequest = {}
@@ -4156,7 +4156,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEventDataStoreIngestion")
         )
         input_: capo_cloudtrail.types.stop_event_data_store_ingestion_request.StopEventDataStoreIngestionRequest = {
@@ -4205,7 +4205,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopImport")
         )
         input_: capo_cloudtrail.types.stop_import_request.StopImportRequest = {
@@ -4261,7 +4261,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopLogging")
         )
         input_: capo_cloudtrail.types.stop_logging_request.StopLoggingRequest = {
@@ -4322,7 +4322,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_cloudtrail.types.update_channel_request.UpdateChannelRequest = {
@@ -4391,7 +4391,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDashboard")
         )
         input_: capo_cloudtrail.types.update_dashboard_request.UpdateDashboardRequest = {
@@ -4490,7 +4490,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventDataStore")
         )
         input_: capo_cloudtrail.types.update_event_data_store_request.UpdateEventDataStoreRequest = {
@@ -4614,7 +4614,7 @@ class AsyncCloudTrailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrail")
         )
         input_: capo_cloudtrail.types.update_trail_request.UpdateTrailRequest = {

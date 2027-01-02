@@ -11,7 +11,7 @@ DataAutomationLibraryIngestionJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataAutomationLibraryIngestionJobSummaries:
+def _deserialize_json(data: list) -> DataAutomationLibraryIngestionJobSummaries:
     import capo_bedrock_data_automation.types.data_automation_library_ingestion_job_summary
 
     out: DataAutomationLibraryIngestionJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DataAutomationLibraryIngestionJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.data_automation_library_ingestion_job_summary.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_ingestion_job_summary._deserialize_json(
                 item
             )
         )

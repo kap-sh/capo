@@ -11,7 +11,7 @@ FilteredLogEvents: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FilteredLogEvents:
+def _deserialize_aws_json_1_1(data: list) -> FilteredLogEvents:
     import capo_cloudwatch_logs.types.filtered_log_event
 
     out: FilteredLogEvents = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> FilteredLogEvents:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.filtered_log_event.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.filtered_log_event._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

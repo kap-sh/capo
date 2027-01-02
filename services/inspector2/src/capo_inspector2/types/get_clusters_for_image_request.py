@@ -21,12 +21,12 @@ class GetClustersForImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClustersForImageRequest) -> dict:
+def _serialize_json(value: GetClustersForImageRequest) -> dict:
     out: dict = {}
     import capo_inspector2.types.cluster_for_image_filter_criteria
 
     out["filter"] = (
-        capo_inspector2.types.cluster_for_image_filter_criteria.serialize_json(
+        capo_inspector2.types.cluster_for_image_filter_criteria._serialize_json(
             value["filter"]
         )
     )

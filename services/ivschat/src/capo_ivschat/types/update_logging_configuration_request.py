@@ -24,7 +24,7 @@ class UpdateLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateLoggingConfigurationRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "name" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateLoggingConfigurationRequest) -> dict:
         import capo_ivschat.types.destination_configuration
 
         out["destinationConfiguration"] = (
-            capo_ivschat.types.destination_configuration.serialize_json(
+            capo_ivschat.types.destination_configuration._serialize_json(
                 value["destination_configuration"]
             )
         )

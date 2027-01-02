@@ -20,18 +20,18 @@ class AnalysisParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisParameter) -> dict:
+def _serialize_json(value: AnalysisParameter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_cleanrooms.types.parameter_type
 
-    out["type"] = capo_cleanrooms.types.parameter_type.serialize_json(value["type"])
+    out["type"] = capo_cleanrooms.types.parameter_type._serialize_json(value["type"])
     if "default_value" in value:
         out["defaultValue"] = value["default_value"]
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisParameter:
+def _deserialize_json(data: dict) -> AnalysisParameter:
     out: AnalysisParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AnalysisParameter:
     if data.get("type") is not None:
         import capo_cleanrooms.types.parameter_type
 
-        out["type"] = capo_cleanrooms.types.parameter_type.deserialize_json(
+        out["type"] = capo_cleanrooms.types.parameter_type._deserialize_json(
             data["type"]
         )
     else:

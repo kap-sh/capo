@@ -17,11 +17,11 @@ class LoggingOptionsPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingOptionsPayload) -> dict:
+def _serialize_json(value: LoggingOptionsPayload) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "log_level" in value:
         import capo_iot.types.log_level
 
-        out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
+        out["logLevel"] = capo_iot.types.log_level._serialize_json(value["log_level"])
     return out

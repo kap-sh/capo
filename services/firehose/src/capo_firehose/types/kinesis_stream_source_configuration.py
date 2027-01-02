@@ -17,7 +17,7 @@ class KinesisStreamSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisStreamSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: KinesisStreamSourceConfiguration) -> dict:
     out: dict = {}
     out["KinesisStreamARN"] = value["kinesis_stream_arn"]
     out["RoleARN"] = value["role_arn"]

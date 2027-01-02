@@ -19,24 +19,24 @@ class DeploymentParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentParameters) -> dict:
+def _serialize_json(value: DeploymentParameters) -> dict:
     out: dict = {}
     if "dynamic_extension_parameters" in value:
         import capo_appconfig.types.dynamic_parameter_map
 
         out["DynamicExtensionParameters"] = (
-            capo_appconfig.types.dynamic_parameter_map.serialize_json(
+            capo_appconfig.types.dynamic_parameter_map._serialize_json(
                 value["dynamic_extension_parameters"]
             )
         )
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: DeploymentParameters) -> dict[str, Any]:
+def _redact_sensitive(value: DeploymentParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dynamic_extension_parameters" in value:
         out["dynamic_extension_parameters"] = "*** Sensitive Data Redacted ***"

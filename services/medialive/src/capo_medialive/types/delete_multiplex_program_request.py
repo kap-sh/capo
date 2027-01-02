@@ -16,6 +16,6 @@ class DeleteMultiplexProgramRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMultiplexProgramRequest) -> dict:
+def _serialize_json(value: DeleteMultiplexProgramRequest) -> dict:
     out: dict = {}
     return out

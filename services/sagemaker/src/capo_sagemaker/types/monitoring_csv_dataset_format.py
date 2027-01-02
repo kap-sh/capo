@@ -14,14 +14,14 @@ class MonitoringCsvDatasetFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringCsvDatasetFormat) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringCsvDatasetFormat) -> dict:
     out: dict = {}
     if "header" in value:
         out["Header"] = value["header"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringCsvDatasetFormat:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringCsvDatasetFormat:
     out: MonitoringCsvDatasetFormat = {}  # type: ignore[typeddict-item]
     if data.get("Header") is not None:
         out["header"] = data["Header"]

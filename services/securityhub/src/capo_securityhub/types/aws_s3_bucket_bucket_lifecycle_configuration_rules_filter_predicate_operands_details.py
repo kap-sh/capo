@@ -23,7 +23,7 @@ class AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails,
 ) -> dict:
     out: dict = {}
@@ -33,7 +33,7 @@ def serialize_json(
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_operands_tag_details
 
         out["Tag"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_operands_tag_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_operands_tag_details._serialize_json(
                 value["tag"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails:
     out: AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_operands_tag_details
 
         out["tag"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_operands_tag_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_filter_predicate_operands_tag_details._deserialize_json(
                 data["Tag"]
             )
         )

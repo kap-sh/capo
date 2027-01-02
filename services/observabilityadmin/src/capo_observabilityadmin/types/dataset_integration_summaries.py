@@ -11,7 +11,7 @@ DatasetIntegrationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatasetIntegrationSummaries:
+def _deserialize_json(data: list) -> DatasetIntegrationSummaries:
     import capo_observabilityadmin.types.dataset_integration_summary
 
     out: DatasetIntegrationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DatasetIntegrationSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.dataset_integration_summary.deserialize_json(
+            capo_observabilityadmin.types.dataset_integration_summary._deserialize_json(
                 item
             )
         )

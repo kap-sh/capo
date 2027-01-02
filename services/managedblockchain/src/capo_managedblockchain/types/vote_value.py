@@ -9,9 +9,9 @@ VoteValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoteValue) -> str:
+def _serialize_json(value: VoteValue) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VoteValue:
+def _deserialize_json(data: str) -> VoteValue:
     return cast(VoteValue, data)

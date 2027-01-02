@@ -17,12 +17,12 @@ class ListMailboxPermissionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMailboxPermissionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMailboxPermissionsResponse:
     out: ListMailboxPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Permissions") is not None:
         import capo_workmail.types.permissions
 
-        out["permissions"] = capo_workmail.types.permissions.deserialize_aws_json_1_1(
+        out["permissions"] = capo_workmail.types.permissions._deserialize_aws_json_1_1(
             data["Permissions"]
         )
     if data.get("NextToken") is not None:

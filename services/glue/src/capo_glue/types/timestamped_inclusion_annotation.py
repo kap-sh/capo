@@ -19,39 +19,39 @@ class TimestampedInclusionAnnotation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimestampedInclusionAnnotation) -> dict:
+def _serialize_aws_json_1_1(value: TimestampedInclusionAnnotation) -> dict:
     out: dict = {}
     if "value" in value:
         import capo_glue.types.inclusion_annotation_value
 
         out["Value"] = (
-            capo_glue.types.inclusion_annotation_value.serialize_aws_json_1_1(
+            capo_glue.types.inclusion_annotation_value._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     if "last_modified_on" in value:
         import capo_glue.types.timestamp
 
-        out["LastModifiedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastModifiedOn"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_modified_on"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimestampedInclusionAnnotation:
+def _deserialize_aws_json_1_1(data: dict) -> TimestampedInclusionAnnotation:
     out: TimestampedInclusionAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_glue.types.inclusion_annotation_value
 
         out["value"] = (
-            capo_glue.types.inclusion_annotation_value.deserialize_aws_json_1_1(
+            capo_glue.types.inclusion_annotation_value._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModifiedOn"]
         )
     return out

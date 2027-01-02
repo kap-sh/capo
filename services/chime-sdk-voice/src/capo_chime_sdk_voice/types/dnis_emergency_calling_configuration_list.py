@@ -11,20 +11,20 @@ DNISEmergencyCallingConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DNISEmergencyCallingConfigurationList) -> list:
+def _serialize_json(value: DNISEmergencyCallingConfigurationList) -> list:
     import capo_chime_sdk_voice.types.dnis_emergency_calling_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration.serialize_json(
+            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DNISEmergencyCallingConfigurationList:
+def _deserialize_json(data: list) -> DNISEmergencyCallingConfigurationList:
     import capo_chime_sdk_voice.types.dnis_emergency_calling_configuration
 
     out: DNISEmergencyCallingConfigurationList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> DNISEmergencyCallingConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration.deserialize_json(
+            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: DNISEmergencyCallingConfigurationList) -> list[Any]:
+def _redact_sensitive(value: DNISEmergencyCallingConfigurationList) -> list[Any]:
     import capo_chime_sdk_voice.types.dnis_emergency_calling_configuration
 
     return [
-        capo_chime_sdk_voice.types.dnis_emergency_calling_configuration.redact_sensitive(
+        capo_chime_sdk_voice.types.dnis_emergency_calling_configuration._redact_sensitive(
             item
         )
         for item in value

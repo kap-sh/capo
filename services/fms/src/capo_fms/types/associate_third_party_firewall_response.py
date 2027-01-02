@@ -16,13 +16,13 @@ class AssociateThirdPartyFirewallResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateThirdPartyFirewallResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateThirdPartyFirewallResponse:
     out: AssociateThirdPartyFirewallResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThirdPartyFirewallStatus") is not None:
         import capo_fms.types.third_party_firewall_association_status
 
         out["third_party_firewall_status"] = (
-            capo_fms.types.third_party_firewall_association_status.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_association_status._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallStatus"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateThirdPartyFirewallResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateThirdPartyFirewallResponse:
+def _deserialize_cbor(data: dict) -> AssociateThirdPartyFirewallResponse:
     out: AssociateThirdPartyFirewallResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThirdPartyFirewallStatus") is not None:
         import capo_fms.types.third_party_firewall_association_status
 
         out["third_party_firewall_status"] = (
-            capo_fms.types.third_party_firewall_association_status.deserialize_cbor(
+            capo_fms.types.third_party_firewall_association_status._deserialize_cbor(
                 data["ThirdPartyFirewallStatus"]
             )
         )

@@ -25,23 +25,23 @@ class CapabilityParameterDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityParameterDefinition) -> dict:
+def _serialize_aws_json_1_0(value: CapabilityParameterDefinition) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_coda.types.parameter_type
 
-    out["Type"] = capo_coda.types.parameter_type.serialize_aws_json_1_0(value["type"])
+    out["Type"] = capo_coda.types.parameter_type._serialize_aws_json_1_0(value["type"])
     out["Description"] = value["description"]
     out["IsRequired"] = value["is_required"]
     import capo_coda.types.parameter_source
 
-    out["Source"] = capo_coda.types.parameter_source.serialize_aws_json_1_0(
+    out["Source"] = capo_coda.types.parameter_source._serialize_aws_json_1_0(
         value["source"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapabilityParameterDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilityParameterDefinition:
     out: CapabilityParameterDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityParameterDefinition:
     if data.get("Type") is not None:
         import capo_coda.types.parameter_type
 
-        out["type"] = capo_coda.types.parameter_type.deserialize_aws_json_1_0(
+        out["type"] = capo_coda.types.parameter_type._deserialize_aws_json_1_0(
             data["Type"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityParameterDefinition:
     if data.get("Source") is not None:
         import capo_coda.types.parameter_source
 
-        out["source"] = capo_coda.types.parameter_source.deserialize_aws_json_1_0(
+        out["source"] = capo_coda.types.parameter_source._deserialize_aws_json_1_0(
             data["Source"]
         )
     else:

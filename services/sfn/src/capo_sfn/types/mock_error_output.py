@@ -17,7 +17,7 @@ class MockErrorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MockErrorOutput) -> dict:
+def _serialize_aws_json_1_0(value: MockErrorOutput) -> dict:
     out: dict = {}
     if "error" in value:
         out["error"] = value["error"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: MockErrorOutput) -> dict:
     return out
 
 
-def redact_sensitive(value: MockErrorOutput) -> dict[str, Any]:
+def _redact_sensitive(value: MockErrorOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

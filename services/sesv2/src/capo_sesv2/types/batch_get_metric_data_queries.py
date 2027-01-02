@@ -11,10 +11,10 @@ BatchGetMetricDataQueries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMetricDataQueries) -> list:
+def _serialize_json(value: BatchGetMetricDataQueries) -> list:
     import capo_sesv2.types.batch_get_metric_data_query
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.batch_get_metric_data_query.serialize_json(item))
+        out.append(capo_sesv2.types.batch_get_metric_data_query._serialize_json(item))
     return out

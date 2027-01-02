@@ -14,14 +14,14 @@ class LabelingJobSnsDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobSnsDataSource) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobSnsDataSource) -> dict:
     out: dict = {}
     if "sns_topic_arn" in value:
         out["SnsTopicArn"] = value["sns_topic_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobSnsDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobSnsDataSource:
     out: LabelingJobSnsDataSource = {}  # type: ignore[typeddict-item]
     if data.get("SnsTopicArn") is not None:
         out["sns_topic_arn"] = data["SnsTopicArn"]

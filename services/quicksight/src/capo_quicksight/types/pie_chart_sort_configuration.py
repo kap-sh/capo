@@ -29,13 +29,13 @@ class PieChartSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PieChartSortConfiguration) -> dict:
+def _serialize_json(value: PieChartSortConfiguration) -> dict:
     out: dict = {}
     if "category_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["CategorySort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["category_sort"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: PieChartSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["CategoryItemsLimit"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["category_items_limit"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: PieChartSortConfiguration) -> dict:
         import capo_quicksight.types.field_sort_options_list
 
         out["SmallMultiplesSort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["small_multiples_sort"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: PieChartSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["SmallMultiplesLimitConfiguration"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["small_multiples_limit_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PieChartSortConfiguration:
+def _deserialize_json(data: dict) -> PieChartSortConfiguration:
     out: PieChartSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CategorySort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["category_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["CategorySort"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> PieChartSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["category_items_limit"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["CategoryItemsLimit"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PieChartSortConfiguration:
         import capo_quicksight.types.field_sort_options_list
 
         out["small_multiples_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["SmallMultiplesSort"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PieChartSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["small_multiples_limit_configuration"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["SmallMultiplesLimitConfiguration"]
             )
         )

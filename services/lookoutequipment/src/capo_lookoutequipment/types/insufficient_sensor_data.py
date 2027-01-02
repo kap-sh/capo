@@ -19,13 +19,13 @@ class InsufficientSensorData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InsufficientSensorData:
+def _deserialize_aws_json_1_0(data: dict) -> InsufficientSensorData:
     out: InsufficientSensorData = {}  # type: ignore[typeddict-item]
     if data.get("MissingCompleteSensorData") is not None:
         import capo_lookoutequipment.types.missing_complete_sensor_data
 
         out["missing_complete_sensor_data"] = (
-            capo_lookoutequipment.types.missing_complete_sensor_data.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.missing_complete_sensor_data._deserialize_aws_json_1_0(
                 data["MissingCompleteSensorData"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> InsufficientSensorData:
         import capo_lookoutequipment.types.sensors_with_short_date_range
 
         out["sensors_with_short_date_range"] = (
-            capo_lookoutequipment.types.sensors_with_short_date_range.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.sensors_with_short_date_range._deserialize_aws_json_1_0(
                 data["SensorsWithShortDateRange"]
             )
         )

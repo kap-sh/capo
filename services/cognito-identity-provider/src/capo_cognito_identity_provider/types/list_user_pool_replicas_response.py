@@ -21,13 +21,13 @@ class ListUserPoolReplicasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUserPoolReplicasResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUserPoolReplicasResponse:
     out: ListUserPoolReplicasResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolReplicas") is not None:
         import capo_cognito_identity_provider.types.user_pool_replica_list_type
 
         out["user_pool_replicas"] = (
-            capo_cognito_identity_provider.types.user_pool_replica_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_replica_list_type._deserialize_aws_json_1_1(
                 data["UserPoolReplicas"]
             )
         )

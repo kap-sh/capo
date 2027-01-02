@@ -11,18 +11,18 @@ ReportOutputConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportOutputConfigurationList) -> list:
+def _serialize_json(value: ReportOutputConfigurationList) -> list:
     import capo_resiliencehubv2.types.report_output_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_resiliencehubv2.types.report_output_configuration.serialize_json(item)
+            capo_resiliencehubv2.types.report_output_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ReportOutputConfigurationList:
+def _deserialize_json(data: list) -> ReportOutputConfigurationList:
     import capo_resiliencehubv2.types.report_output_configuration
 
     out: ReportOutputConfigurationList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> ReportOutputConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.report_output_configuration.deserialize_json(
+            capo_resiliencehubv2.types.report_output_configuration._deserialize_json(
                 item
             )
         )

@@ -11,7 +11,7 @@ FirewallDomainListMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FirewallDomainListMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> FirewallDomainListMetadataList:
     import capo_route53resolver.types.firewall_domain_list_metadata
 
     out: FirewallDomainListMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FirewallDomainListMetadataList:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.firewall_domain_list_metadata.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_domain_list_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

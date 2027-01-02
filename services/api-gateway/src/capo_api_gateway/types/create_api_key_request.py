@@ -33,7 +33,7 @@ class CreateApiKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApiKeyRequest) -> dict:
+def _serialize_json(value: CreateApiKeyRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -48,7 +48,7 @@ def serialize_json(value: CreateApiKeyRequest) -> dict:
     if "stage_keys" in value:
         import capo_api_gateway.types.list_of_stage_keys
 
-        out["stageKeys"] = capo_api_gateway.types.list_of_stage_keys.serialize_json(
+        out["stageKeys"] = capo_api_gateway.types.list_of_stage_keys._serialize_json(
             value["stage_keys"]
         )
     if "customer_id" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: CreateApiKeyRequest) -> dict:
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     return out

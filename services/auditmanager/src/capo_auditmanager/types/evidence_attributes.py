@@ -13,7 +13,7 @@ EvidenceAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvidenceAttributes:
+def _deserialize_json(data: dict) -> EvidenceAttributes:
     out: EvidenceAttributes = {}
     for key, value in data.items():
         if value is None:

@@ -14,13 +14,13 @@ class VoiceEnhancementSinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceEnhancementSinkConfiguration) -> dict:
+def _serialize_json(value: VoiceEnhancementSinkConfiguration) -> dict:
     out: dict = {}
     out["Disabled"] = value.get("disabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> VoiceEnhancementSinkConfiguration:
+def _deserialize_json(data: dict) -> VoiceEnhancementSinkConfiguration:
     out: VoiceEnhancementSinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Disabled") is not None:
         out["disabled"] = data["Disabled"]

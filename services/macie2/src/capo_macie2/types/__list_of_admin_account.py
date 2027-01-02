@@ -9,12 +9,12 @@ __listOfAdminAccount: TypeAlias = list["capo_macie2.types.admin_account.AdminAcc
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAdminAccount:
+def _deserialize_json(data: list) -> __listOfAdminAccount:
     import capo_macie2.types.admin_account
 
     out: __listOfAdminAccount = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.admin_account.deserialize_json(item))
+        out.append(capo_macie2.types.admin_account._deserialize_json(item))
     return out

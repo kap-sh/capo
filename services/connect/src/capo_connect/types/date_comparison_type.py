@@ -12,5 +12,5 @@ DateComparisonType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateComparisonType) -> str:
+def _serialize_json(value: DateComparisonType) -> str:
     return value

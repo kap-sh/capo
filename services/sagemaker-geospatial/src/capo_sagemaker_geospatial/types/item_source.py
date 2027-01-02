@@ -28,7 +28,7 @@ class ItemSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ItemSource:
+def _deserialize_json(data: dict) -> ItemSource:
     out: ItemSource = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ItemSource:
     if data.get("Geometry") is not None:
         import capo_sagemaker_geospatial.types.geometry
 
-        out["geometry"] = capo_sagemaker_geospatial.types.geometry.deserialize_json(
+        out["geometry"] = capo_sagemaker_geospatial.types.geometry._deserialize_json(
             data["Geometry"]
         )
     else:
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> ItemSource:
     if data.get("Assets") is not None:
         import capo_sagemaker_geospatial.types.assets_map
 
-        out["assets"] = capo_sagemaker_geospatial.types.assets_map.deserialize_json(
+        out["assets"] = capo_sagemaker_geospatial.types.assets_map._deserialize_json(
             data["Assets"]
         )
     if data.get("DateTime") is not None:
         import capo_sagemaker_geospatial.types._prelude.timestamp
 
         out["date_time"] = (
-            capo_sagemaker_geospatial.types._prelude.timestamp.deserialize_json(
+            capo_sagemaker_geospatial.types._prelude.timestamp._deserialize_json(
                 data["DateTime"]
             )
         )
@@ -63,18 +63,20 @@ def deserialize_json(data: dict) -> ItemSource:
     if data.get("Properties") is not None:
         import capo_sagemaker_geospatial.types.properties
 
-        out["properties"] = capo_sagemaker_geospatial.types.properties.deserialize_json(
-            data["Properties"]
+        out["properties"] = (
+            capo_sagemaker_geospatial.types.properties._deserialize_json(
+                data["Properties"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: ItemSource) -> dict[str, Any]:
+def _redact_sensitive(value: ItemSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geometry" in value:
         import capo_sagemaker_geospatial.types.geometry
 
-        out["geometry"] = capo_sagemaker_geospatial.types.geometry.redact_sensitive(
+        out["geometry"] = capo_sagemaker_geospatial.types.geometry._redact_sensitive(
             value["geometry"]
         )
     return out

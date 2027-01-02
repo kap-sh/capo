@@ -27,12 +27,12 @@ class UpdateRecommendationLifecycleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationLifecycleRequest) -> dict:
+def _serialize_json(value: UpdateRecommendationLifecycleRequest) -> dict:
     out: dict = {}
     import capo_trustedadvisor.types.update_recommendation_lifecycle_stage
 
     out["lifecycleStage"] = (
-        capo_trustedadvisor.types.update_recommendation_lifecycle_stage.serialize_json(
+        capo_trustedadvisor.types.update_recommendation_lifecycle_stage._serialize_json(
             value["lifecycle_stage"]
         )
     )
@@ -42,14 +42,14 @@ def serialize_json(value: UpdateRecommendationLifecycleRequest) -> dict:
         import capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code
 
         out["updateReasonCode"] = (
-            capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code.serialize_json(
+            capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code._serialize_json(
                 value["update_reason_code"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateRecommendationLifecycleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRecommendationLifecycleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_reason" in value:
         out["update_reason"] = "*** Sensitive Data Redacted ***"

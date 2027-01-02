@@ -49,7 +49,7 @@ class RuleBasedMatchingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
+def _deserialize_json(data: dict) -> RuleBasedMatchingResponse:
     out: RuleBasedMatchingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
         import capo_customer_profiles.types.matching_rules
 
         out["matching_rules"] = (
-            capo_customer_profiles.types.matching_rules.deserialize_json(
+            capo_customer_profiles.types.matching_rules._deserialize_json(
                 data["MatchingRules"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
         import capo_customer_profiles.types.rule_based_matching_status
 
         out["status"] = (
-            capo_customer_profiles.types.rule_based_matching_status.deserialize_json(
+            capo_customer_profiles.types.rule_based_matching_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
         import capo_customer_profiles.types.attribute_types_selector
 
         out["attribute_types_selector"] = (
-            capo_customer_profiles.types.attribute_types_selector.deserialize_json(
+            capo_customer_profiles.types.attribute_types_selector._deserialize_json(
                 data["AttributeTypesSelector"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
         import capo_customer_profiles.types.conflict_resolution
 
         out["conflict_resolution"] = (
-            capo_customer_profiles.types.conflict_resolution.deserialize_json(
+            capo_customer_profiles.types.conflict_resolution._deserialize_json(
                 data["ConflictResolution"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
         import capo_customer_profiles.types.exporting_config
 
         out["exporting_config"] = (
-            capo_customer_profiles.types.exporting_config.deserialize_json(
+            capo_customer_profiles.types.exporting_config._deserialize_json(
                 data["ExportingConfig"]
             )
         )

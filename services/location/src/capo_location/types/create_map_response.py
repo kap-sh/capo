@@ -20,7 +20,7 @@ class CreateMapResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMapResponse:
+def _deserialize_json(data: dict) -> CreateMapResponse:
     out: CreateMapResponse = {}  # type: ignore[typeddict-item]
     if data.get("MapName") is not None:
         out["map_name"] = data["MapName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreateMapResponse:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreateMapResponse:
     return out
 
 
-def redact_sensitive(value: CreateMapResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMapResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

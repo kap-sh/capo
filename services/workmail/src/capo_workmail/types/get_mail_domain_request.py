@@ -17,7 +17,7 @@ class GetMailDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMailDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMailDomainRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["DomainName"] = value["domain_name"]

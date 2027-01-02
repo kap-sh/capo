@@ -51,7 +51,7 @@ class PendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingModifiedValues:
+def _deserialize_query(el: Element) -> PendingModifiedValues:
     out: PendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_num_cache_nodes = el.find("NumCacheNodes")
     if child_num_cache_nodes is not None:
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_elasticache.types.cache_node_ids_list
 
         out["cache_node_ids_to_remove"] = (
-            capo_elasticache.types.cache_node_ids_list.deserialize_query(
+            capo_elasticache.types.cache_node_ids_list._deserialize_query(
                 child_cache_node_ids_to_remove
             )
         )
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_elasticache.types.auth_token_update_status
 
         out["auth_token_status"] = (
-            capo_elasticache.types.auth_token_update_status.deserialize_query(
+            capo_elasticache.types.auth_token_update_status._deserialize_query(
                 child_auth_token_status
             )
         )
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_elasticache.types.pending_log_delivery_configuration_list
 
         out["log_delivery_configurations"] = (
-            capo_elasticache.types.pending_log_delivery_configuration_list.deserialize_query(
+            capo_elasticache.types.pending_log_delivery_configuration_list._deserialize_query(
                 child_log_delivery_configurations
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
         import capo_elasticache.types.transit_encryption_mode
 
         out["transit_encryption_mode"] = (
-            capo_elasticache.types.transit_encryption_mode.deserialize_query(
+            capo_elasticache.types.transit_encryption_mode._deserialize_query(
                 child_transit_encryption_mode
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> PendingModifiedValues:
     if child_scale_config is not None:
         import capo_elasticache.types.scale_config
 
-        out["scale_config"] = capo_elasticache.types.scale_config.deserialize_query(
+        out["scale_config"] = capo_elasticache.types.scale_config._deserialize_query(
             child_scale_config
         )
     return out

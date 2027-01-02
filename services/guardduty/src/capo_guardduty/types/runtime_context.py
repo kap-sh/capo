@@ -80,20 +80,20 @@ class RuntimeContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeContext:
+def _deserialize_json(data: dict) -> RuntimeContext:
     out: RuntimeContext = {}  # type: ignore[typeddict-item]
     if data.get("modifyingProcess") is not None:
         import capo_guardduty.types.process_details
 
         out["modifying_process"] = (
-            capo_guardduty.types.process_details.deserialize_json(
+            capo_guardduty.types.process_details._deserialize_json(
                 data["modifyingProcess"]
             )
         )
     if data.get("modifiedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["modified_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("scriptPath") is not None:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> RuntimeContext:
     if data.get("flags") is not None:
         import capo_guardduty.types.flags_list
 
-        out["flags"] = capo_guardduty.types.flags_list.deserialize_json(data["flags"])
+        out["flags"] = capo_guardduty.types.flags_list._deserialize_json(data["flags"])
     if data.get("moduleName") is not None:
         out["module_name"] = data["moduleName"]
     if data.get("moduleFilePath") is not None:
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> RuntimeContext:
     if data.get("targetProcess") is not None:
         import capo_guardduty.types.process_details
 
-        out["target_process"] = capo_guardduty.types.process_details.deserialize_json(
+        out["target_process"] = capo_guardduty.types.process_details._deserialize_json(
             data["targetProcess"]
         )
     if data.get("addressFamily") is not None:
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> RuntimeContext:
         import capo_guardduty.types.memory_regions_list
 
         out["memory_regions"] = (
-            capo_guardduty.types.memory_regions_list.deserialize_json(
+            capo_guardduty.types.memory_regions_list._deserialize_json(
                 data["memoryRegions"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> RuntimeContext:
         import capo_guardduty.types.related_file_paths_list
 
         out["related_file_paths"] = (
-            capo_guardduty.types.related_file_paths_list.deserialize_json(
+            capo_guardduty.types.related_file_paths_list._deserialize_json(
                 data["relatedFilePaths"]
             )
         )

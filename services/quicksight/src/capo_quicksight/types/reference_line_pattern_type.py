@@ -10,9 +10,9 @@ ReferenceLinePatternType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLinePatternType) -> str:
+def _serialize_json(value: ReferenceLinePatternType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReferenceLinePatternType:
+def _deserialize_json(data: str) -> ReferenceLinePatternType:
     return cast(ReferenceLinePatternType, data)

@@ -29,14 +29,14 @@ class SetupExecutionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SetupExecutionDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SetupExecutionDetails:
     out: SetupExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:
         out["command"] = data["command"]
     if data.get("dateTime") is not None:
         import capo_lightsail.types.iso_date
 
-        out["date_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["date_time"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["dateTime"]
         )
     if data.get("name") is not None:
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> SetupExecutionDetails:
     if data.get("status") is not None:
         import capo_lightsail.types.setup_status
 
-        out["status"] = capo_lightsail.types.setup_status.deserialize_aws_json_1_1(
+        out["status"] = capo_lightsail.types.setup_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("standardError") is not None:

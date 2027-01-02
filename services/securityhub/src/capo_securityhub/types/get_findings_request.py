@@ -25,20 +25,20 @@ class GetFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsRequest) -> dict:
+def _serialize_json(value: GetFindingsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_securityhub.types.aws_security_finding_filters
 
         out["Filters"] = (
-            capo_securityhub.types.aws_security_finding_filters.serialize_json(
+            capo_securityhub.types.aws_security_finding_filters._serialize_json(
                 value["filters"]
             )
         )
     if "sort_criteria" in value:
         import capo_securityhub.types.sort_criteria
 
-        out["SortCriteria"] = capo_securityhub.types.sort_criteria.serialize_json(
+        out["SortCriteria"] = capo_securityhub.types.sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     if "next_token" in value:

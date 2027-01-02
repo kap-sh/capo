@@ -16,26 +16,26 @@ class AIWorkloadDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIWorkloadDataSource) -> dict:
+def _serialize_aws_json_1_1(value: AIWorkloadDataSource) -> dict:
     out: dict = {}
     if "s3_data_source" in value:
         import capo_sagemaker.types.ai_workload_s3_data_source
 
         out["S3DataSource"] = (
-            capo_sagemaker.types.ai_workload_s3_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_s3_data_source._serialize_aws_json_1_1(
                 value["s3_data_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIWorkloadDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> AIWorkloadDataSource:
     out: AIWorkloadDataSource = {}  # type: ignore[typeddict-item]
     if data.get("S3DataSource") is not None:
         import capo_sagemaker.types.ai_workload_s3_data_source
 
         out["s3_data_source"] = (
-            capo_sagemaker.types.ai_workload_s3_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_s3_data_source._deserialize_aws_json_1_1(
                 data["S3DataSource"]
             )
         )

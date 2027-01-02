@@ -74,24 +74,24 @@ class RuleAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleAction) -> dict:
+def _serialize_json(value: RuleAction) -> dict:
     out: dict = {}
     import capo_connect.types.action_type
 
-    out["ActionType"] = capo_connect.types.action_type.serialize_json(
+    out["ActionType"] = capo_connect.types.action_type._serialize_json(
         value["action_type"]
     )
     if "task_action" in value:
         import capo_connect.types.task_action_definition
 
-        out["TaskAction"] = capo_connect.types.task_action_definition.serialize_json(
+        out["TaskAction"] = capo_connect.types.task_action_definition._serialize_json(
             value["task_action"]
         )
     if "event_bridge_action" in value:
         import capo_connect.types.event_bridge_action_definition
 
         out["EventBridgeAction"] = (
-            capo_connect.types.event_bridge_action_definition.serialize_json(
+            capo_connect.types.event_bridge_action_definition._serialize_json(
                 value["event_bridge_action"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.assign_contact_category_action_definition
 
         out["AssignContactCategoryAction"] = (
-            capo_connect.types.assign_contact_category_action_definition.serialize_json(
+            capo_connect.types.assign_contact_category_action_definition._serialize_json(
                 value["assign_contact_category_action"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.send_notification_action_definition
 
         out["SendNotificationAction"] = (
-            capo_connect.types.send_notification_action_definition.serialize_json(
+            capo_connect.types.send_notification_action_definition._serialize_json(
                 value["send_notification_action"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.create_case_action_definition
 
         out["CreateCaseAction"] = (
-            capo_connect.types.create_case_action_definition.serialize_json(
+            capo_connect.types.create_case_action_definition._serialize_json(
                 value["create_case_action"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.update_case_action_definition
 
         out["UpdateCaseAction"] = (
-            capo_connect.types.update_case_action_definition.serialize_json(
+            capo_connect.types.update_case_action_definition._serialize_json(
                 value["update_case_action"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.assign_sla_action_definition
 
         out["AssignSlaAction"] = (
-            capo_connect.types.assign_sla_action_definition.serialize_json(
+            capo_connect.types.assign_sla_action_definition._serialize_json(
                 value["assign_sla_action"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.end_associated_tasks_action_definition
 
         out["EndAssociatedTasksAction"] = (
-            capo_connect.types.end_associated_tasks_action_definition.serialize_json(
+            capo_connect.types.end_associated_tasks_action_definition._serialize_json(
                 value["end_associated_tasks_action"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.end_associated_emails_action_definition
 
         out["EndAssociatedEmailsAction"] = (
-            capo_connect.types.end_associated_emails_action_definition.serialize_json(
+            capo_connect.types.end_associated_emails_action_definition._serialize_json(
                 value["end_associated_emails_action"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.submit_auto_evaluation_action_definition
 
         out["SubmitAutoEvaluationAction"] = (
-            capo_connect.types.submit_auto_evaluation_action_definition.serialize_json(
+            capo_connect.types.submit_auto_evaluation_action_definition._serialize_json(
                 value["submit_auto_evaluation_action"]
             )
         )
@@ -163,7 +163,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.extract_information_action_definition
 
         out["ExtractInformationAction"] = (
-            capo_connect.types.extract_information_action_definition.serialize_json(
+            capo_connect.types.extract_information_action_definition._serialize_json(
                 value["extract_information_action"]
             )
         )
@@ -171,19 +171,19 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_connect.types.send_in_app_notification_action_definition
 
         out["SendInAppNotificationAction"] = (
-            capo_connect.types.send_in_app_notification_action_definition.serialize_json(
+            capo_connect.types.send_in_app_notification_action_definition._serialize_json(
                 value["send_in_app_notification_action"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleAction:
+def _deserialize_json(data: dict) -> RuleAction:
     out: RuleAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionType") is not None:
         import capo_connect.types.action_type
 
-        out["action_type"] = capo_connect.types.action_type.deserialize_json(
+        out["action_type"] = capo_connect.types.action_type._deserialize_json(
             data["ActionType"]
         )
     else:
@@ -195,14 +195,16 @@ def deserialize_json(data: dict) -> RuleAction:
     if data.get("TaskAction") is not None:
         import capo_connect.types.task_action_definition
 
-        out["task_action"] = capo_connect.types.task_action_definition.deserialize_json(
-            data["TaskAction"]
+        out["task_action"] = (
+            capo_connect.types.task_action_definition._deserialize_json(
+                data["TaskAction"]
+            )
         )
     if data.get("EventBridgeAction") is not None:
         import capo_connect.types.event_bridge_action_definition
 
         out["event_bridge_action"] = (
-            capo_connect.types.event_bridge_action_definition.deserialize_json(
+            capo_connect.types.event_bridge_action_definition._deserialize_json(
                 data["EventBridgeAction"]
             )
         )
@@ -210,7 +212,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.assign_contact_category_action_definition
 
         out["assign_contact_category_action"] = (
-            capo_connect.types.assign_contact_category_action_definition.deserialize_json(
+            capo_connect.types.assign_contact_category_action_definition._deserialize_json(
                 data["AssignContactCategoryAction"]
             )
         )
@@ -218,7 +220,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.send_notification_action_definition
 
         out["send_notification_action"] = (
-            capo_connect.types.send_notification_action_definition.deserialize_json(
+            capo_connect.types.send_notification_action_definition._deserialize_json(
                 data["SendNotificationAction"]
             )
         )
@@ -226,7 +228,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.create_case_action_definition
 
         out["create_case_action"] = (
-            capo_connect.types.create_case_action_definition.deserialize_json(
+            capo_connect.types.create_case_action_definition._deserialize_json(
                 data["CreateCaseAction"]
             )
         )
@@ -234,7 +236,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.update_case_action_definition
 
         out["update_case_action"] = (
-            capo_connect.types.update_case_action_definition.deserialize_json(
+            capo_connect.types.update_case_action_definition._deserialize_json(
                 data["UpdateCaseAction"]
             )
         )
@@ -242,7 +244,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.assign_sla_action_definition
 
         out["assign_sla_action"] = (
-            capo_connect.types.assign_sla_action_definition.deserialize_json(
+            capo_connect.types.assign_sla_action_definition._deserialize_json(
                 data["AssignSlaAction"]
             )
         )
@@ -250,7 +252,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.end_associated_tasks_action_definition
 
         out["end_associated_tasks_action"] = (
-            capo_connect.types.end_associated_tasks_action_definition.deserialize_json(
+            capo_connect.types.end_associated_tasks_action_definition._deserialize_json(
                 data["EndAssociatedTasksAction"]
             )
         )
@@ -258,7 +260,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.end_associated_emails_action_definition
 
         out["end_associated_emails_action"] = (
-            capo_connect.types.end_associated_emails_action_definition.deserialize_json(
+            capo_connect.types.end_associated_emails_action_definition._deserialize_json(
                 data["EndAssociatedEmailsAction"]
             )
         )
@@ -266,7 +268,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.submit_auto_evaluation_action_definition
 
         out["submit_auto_evaluation_action"] = (
-            capo_connect.types.submit_auto_evaluation_action_definition.deserialize_json(
+            capo_connect.types.submit_auto_evaluation_action_definition._deserialize_json(
                 data["SubmitAutoEvaluationAction"]
             )
         )
@@ -274,7 +276,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.extract_information_action_definition
 
         out["extract_information_action"] = (
-            capo_connect.types.extract_information_action_definition.deserialize_json(
+            capo_connect.types.extract_information_action_definition._deserialize_json(
                 data["ExtractInformationAction"]
             )
         )
@@ -282,7 +284,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_connect.types.send_in_app_notification_action_definition
 
         out["send_in_app_notification_action"] = (
-            capo_connect.types.send_in_app_notification_action_definition.deserialize_json(
+            capo_connect.types.send_in_app_notification_action_definition._deserialize_json(
                 data["SendInAppNotificationAction"]
             )
         )

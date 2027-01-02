@@ -78,7 +78,7 @@ class DescribeProxyResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
     out: DescribeProxyResource = {}  # type: ignore[typeddict-item]
     if data.get("ProxyName") is not None:
         out["proxy_name"] = data["ProxyName"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.proxy_state
 
         out["proxy_state"] = (
-            capo_network_firewall.types.proxy_state.deserialize_aws_json_1_0(
+            capo_network_firewall.types.proxy_state._deserialize_aws_json_1_0(
                 data["ProxyState"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.proxy_modify_state
 
         out["proxy_modify_state"] = (
-            capo_network_firewall.types.proxy_modify_state.deserialize_aws_json_1_0(
+            capo_network_firewall.types.proxy_modify_state._deserialize_aws_json_1_0(
                 data["ProxyModifyState"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.listener_properties
 
         out["listener_properties"] = (
-            capo_network_firewall.types.listener_properties.deserialize_aws_json_1_0(
+            capo_network_firewall.types.listener_properties._deserialize_aws_json_1_0(
                 data["ListenerProperties"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.tls_intercept_properties
 
         out["tls_intercept_properties"] = (
-            capo_network_firewall.types.tls_intercept_properties.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_intercept_properties._deserialize_aws_json_1_0(
                 data["TlsInterceptProperties"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.create_time
 
         out["create_time"] = (
-            capo_network_firewall.types.create_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.create_time._deserialize_aws_json_1_0(
                 data["CreateTime"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.delete_time
 
         out["delete_time"] = (
-            capo_network_firewall.types.delete_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.delete_time._deserialize_aws_json_1_0(
                 data["DeleteTime"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.update_time
 
         out["update_time"] = (
-            capo_network_firewall.types.update_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.update_time._deserialize_aws_json_1_0(
                 data["UpdateTime"]
             )
         )
@@ -157,14 +157,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResource:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProxyResource:
+def _deserialize_cbor(data: dict) -> DescribeProxyResource:
     out: DescribeProxyResource = {}  # type: ignore[typeddict-item]
     if data.get("ProxyName") is not None:
         out["proxy_name"] = data["ProxyName"]
@@ -179,14 +179,14 @@ def deserialize_cbor(data: dict) -> DescribeProxyResource:
     if data.get("ProxyState") is not None:
         import capo_network_firewall.types.proxy_state
 
-        out["proxy_state"] = capo_network_firewall.types.proxy_state.deserialize_cbor(
+        out["proxy_state"] = capo_network_firewall.types.proxy_state._deserialize_cbor(
             data["ProxyState"]
         )
     if data.get("ProxyModifyState") is not None:
         import capo_network_firewall.types.proxy_modify_state
 
         out["proxy_modify_state"] = (
-            capo_network_firewall.types.proxy_modify_state.deserialize_cbor(
+            capo_network_firewall.types.proxy_modify_state._deserialize_cbor(
                 data["ProxyModifyState"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_cbor(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.listener_properties
 
         out["listener_properties"] = (
-            capo_network_firewall.types.listener_properties.deserialize_cbor(
+            capo_network_firewall.types.listener_properties._deserialize_cbor(
                 data["ListenerProperties"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_cbor(data: dict) -> DescribeProxyResource:
         import capo_network_firewall.types.tls_intercept_properties
 
         out["tls_intercept_properties"] = (
-            capo_network_firewall.types.tls_intercept_properties.deserialize_cbor(
+            capo_network_firewall.types.tls_intercept_properties._deserialize_cbor(
                 data["TlsInterceptProperties"]
             )
         )
@@ -213,19 +213,19 @@ def deserialize_cbor(data: dict) -> DescribeProxyResource:
     if data.get("CreateTime") is not None:
         import capo_network_firewall.types.create_time
 
-        out["create_time"] = capo_network_firewall.types.create_time.deserialize_cbor(
+        out["create_time"] = capo_network_firewall.types.create_time._deserialize_cbor(
             data["CreateTime"]
         )
     if data.get("DeleteTime") is not None:
         import capo_network_firewall.types.delete_time
 
-        out["delete_time"] = capo_network_firewall.types.delete_time.deserialize_cbor(
+        out["delete_time"] = capo_network_firewall.types.delete_time._deserialize_cbor(
             data["DeleteTime"]
         )
     if data.get("UpdateTime") is not None:
         import capo_network_firewall.types.update_time
 
-        out["update_time"] = capo_network_firewall.types.update_time.deserialize_cbor(
+        out["update_time"] = capo_network_firewall.types.update_time._deserialize_cbor(
             data["UpdateTime"]
         )
     if data.get("FailureCode") is not None:
@@ -235,7 +235,7 @@ def deserialize_cbor(data: dict) -> DescribeProxyResource:
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     return out

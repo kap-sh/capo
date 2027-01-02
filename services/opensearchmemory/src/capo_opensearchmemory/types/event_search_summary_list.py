@@ -11,7 +11,7 @@ EventSearchSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EventSearchSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EventSearchSummaryList:
     import capo_opensearchmemory.types.event_search_summary
 
     out: EventSearchSummaryList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> EventSearchSummaryList:
         if item is None:
             continue
         out.append(
-            capo_opensearchmemory.types.event_search_summary.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_search_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EventSearchSummaryList) -> list[Any]:
+def _redact_sensitive(value: EventSearchSummaryList) -> list[Any]:
     import capo_opensearchmemory.types.event_search_summary
 
     return [
-        capo_opensearchmemory.types.event_search_summary.redact_sensitive(item)
+        capo_opensearchmemory.types.event_search_summary._redact_sensitive(item)
         for item in value
     ]

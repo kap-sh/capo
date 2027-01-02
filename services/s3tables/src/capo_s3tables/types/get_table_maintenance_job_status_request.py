@@ -20,6 +20,6 @@ class GetTableMaintenanceJobStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableMaintenanceJobStatusRequest) -> dict:
+def _serialize_json(value: GetTableMaintenanceJobStatusRequest) -> dict:
     out: dict = {}
     return out

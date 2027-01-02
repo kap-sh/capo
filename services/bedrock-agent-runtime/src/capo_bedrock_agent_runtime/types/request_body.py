@@ -14,12 +14,12 @@ class RequestBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RequestBody:
+def _deserialize_json(data: dict) -> RequestBody:
     out: RequestBody = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_agent_runtime.types.content_map
 
-        out["content"] = capo_bedrock_agent_runtime.types.content_map.deserialize_json(
+        out["content"] = capo_bedrock_agent_runtime.types.content_map._deserialize_json(
             data["content"]
         )
     return out

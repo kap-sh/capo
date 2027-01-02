@@ -9,7 +9,7 @@ TagList: TypeAlias = list["capo_resource_groups_tagging_api.types.tag.Tag"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TagList:
+def _deserialize_aws_json_1_1(data: list) -> TagList:
     import capo_resource_groups_tagging_api.types.tag
 
     out: TagList = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> TagList:
         if item is None:
             continue
         out.append(
-            capo_resource_groups_tagging_api.types.tag.deserialize_aws_json_1_1(item)
+            capo_resource_groups_tagging_api.types.tag._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TagList:
+def _deserialize_cbor(data: list) -> TagList:
     import capo_resource_groups_tagging_api.types.tag
 
     out: TagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_groups_tagging_api.types.tag.deserialize_cbor(item))
+        out.append(capo_resource_groups_tagging_api.types.tag._deserialize_cbor(item))
     return out

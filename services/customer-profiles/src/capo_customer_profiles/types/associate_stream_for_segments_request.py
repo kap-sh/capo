@@ -24,7 +24,7 @@ class AssociateStreamForSegmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateStreamForSegmentsRequest) -> dict:
+def _serialize_json(value: AssociateStreamForSegmentsRequest) -> dict:
     out: dict = {}
     out["DestinationArn"] = value["destination_arn"]
     out["DestinationRoleArn"] = value["destination_role_arn"]

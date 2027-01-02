@@ -11,13 +11,13 @@ ContainerGroupDefinitionRemoveAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerGroupDefinitionRemoveAttributeList) -> list:
+def _serialize_aws_json_1_1(value: ContainerGroupDefinitionRemoveAttributeList) -> list:
     import capo_gamelift.types.container_group_definition_remove_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.container_group_definition_remove_attribute.serialize_aws_json_1_1(
+            capo_gamelift.types.container_group_definition_remove_attribute._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: ContainerGroupDefinitionRemoveAttributeList) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerGroupDefinitionRemoveAttributeList) -> list:
+def _serialize_cbor(value: ContainerGroupDefinitionRemoveAttributeList) -> list:
     import capo_gamelift.types.container_group_definition_remove_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.container_group_definition_remove_attribute.serialize_cbor(
+            capo_gamelift.types.container_group_definition_remove_attribute._serialize_cbor(
                 item
             )
         )

@@ -19,13 +19,13 @@ class ListProfileTimesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfileTimesResponse:
+def _deserialize_json(data: dict) -> ListProfileTimesResponse:
     out: ListProfileTimesResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileTimes") is not None:
         import capo_codeguruprofiler.types.profile_times
 
         out["profile_times"] = (
-            capo_codeguruprofiler.types.profile_times.deserialize_json(
+            capo_codeguruprofiler.types.profile_times._deserialize_json(
                 data["profileTimes"]
             )
         )

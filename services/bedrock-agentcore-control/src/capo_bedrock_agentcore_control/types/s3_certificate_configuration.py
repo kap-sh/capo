@@ -19,7 +19,7 @@ class S3CertificateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3CertificateConfiguration) -> dict:
+def _serialize_json(value: S3CertificateConfiguration) -> dict:
     out: dict = {}
     out["uri"] = value["uri"]
     if "bucket_owner_account_id" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: S3CertificateConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3CertificateConfiguration:
+def _deserialize_json(data: dict) -> S3CertificateConfiguration:
     out: S3CertificateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

@@ -32,14 +32,16 @@ class InstanceSecondaryInterfaceAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceSecondaryInterfaceAttachment:
+def _deserialize_ec2_query(el: Element) -> InstanceSecondaryInterfaceAttachment:
     out: InstanceSecondaryInterfaceAttachment = {}  # type: ignore[typeddict-item]
     child_attach_time = el.find("attachTime")
     if child_attach_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["attach_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_attach_time
+        out["attach_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_attach_time
+            )
         )
     child_attachment_id = el.find("attachmentId")
     if child_attachment_id is not None:
@@ -56,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> InstanceSecondaryInterfaceAttachment:
     if child_status is not None:
         import capo_ec2.types.attachment_status
 
-        out["status"] = capo_ec2.types.attachment_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.attachment_status._deserialize_ec2_query(
             child_status
         )
     child_network_card_index = el.find("networkCardIndex")

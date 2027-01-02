@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterParameterGroupNotFound":
-            raise capo_redshift.errors.cluster_parameter_group_not_found_fault.ClusterParameterGroupNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_parameter_group_not_found_fault.ClusterParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_redshift.types.cluster_parameter_groups_message.ClusterParameterGroupsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeClusterParameterGroupsResult")
-    out: capo_redshift.types.cluster_parameter_groups_message.ClusterParameterGroupsMessage = capo_redshift.types.cluster_parameter_groups_message.deserialize_query(
+    out: capo_redshift.types.cluster_parameter_groups_message.ClusterParameterGroupsMessage = capo_redshift.types.cluster_parameter_groups_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.cluster_parameter_groups_message.ClusterParameterGroupsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeClusterParameterGroupsResult")
-    out: capo_redshift.types.cluster_parameter_groups_message.ClusterParameterGroupsMessage = capo_redshift.types.cluster_parameter_groups_message.deserialize_query(
+    out: capo_redshift.types.cluster_parameter_groups_message.ClusterParameterGroupsMessage = capo_redshift.types.cluster_parameter_groups_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeClusterParameterGroups"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_cluster_parameter_groups_message.serialize_query(
+    capo_redshift.types.describe_cluster_parameter_groups_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

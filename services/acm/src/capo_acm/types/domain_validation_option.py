@@ -16,7 +16,7 @@ class DomainValidationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainValidationOption) -> dict:
+def _serialize_aws_json_1_1(value: DomainValidationOption) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["ValidationDomain"] = value["validation_domain"]

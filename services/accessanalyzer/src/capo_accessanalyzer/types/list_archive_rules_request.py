@@ -19,6 +19,6 @@ class ListArchiveRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListArchiveRulesRequest) -> dict:
+def _serialize_json(value: ListArchiveRulesRequest) -> dict:
     out: dict = {}
     return out

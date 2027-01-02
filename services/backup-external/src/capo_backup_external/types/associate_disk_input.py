@@ -22,12 +22,12 @@ class AssociateDiskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateDiskInput) -> dict:
+def _serialize_json(value: AssociateDiskInput) -> dict:
     out: dict = {}
     out["DiskIdentifier"] = value["disk_identifier"]
     import capo_backup_external.types.disk_type
 
-    out["DiskType"] = capo_backup_external.types.disk_type.serialize_json(
+    out["DiskType"] = capo_backup_external.types.disk_type._serialize_json(
         value["disk_type"]
     )
     return out

@@ -29,13 +29,13 @@ class DescribeSourceServersRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
+def _serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
     out: dict = {}
     if "source_server_i_ds" in value:
         import capo_mgn.types.describe_source_servers_request_filters_i_ds
 
         out["sourceServerIDs"] = (
-            capo_mgn.types.describe_source_servers_request_filters_i_ds.serialize_json(
+            capo_mgn.types.describe_source_servers_request_filters_i_ds._serialize_json(
                 value["source_server_i_ds"]
             )
         )
@@ -44,20 +44,20 @@ def serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
     if "replication_types" in value:
         import capo_mgn.types.replication_types
 
-        out["replicationTypes"] = capo_mgn.types.replication_types.serialize_json(
+        out["replicationTypes"] = capo_mgn.types.replication_types._serialize_json(
             value["replication_types"]
         )
     if "life_cycle_states" in value:
         import capo_mgn.types.life_cycle_states
 
-        out["lifeCycleStates"] = capo_mgn.types.life_cycle_states.serialize_json(
+        out["lifeCycleStates"] = capo_mgn.types.life_cycle_states._serialize_json(
             value["life_cycle_states"]
         )
     if "application_i_ds" in value:
         import capo_mgn.types.describe_source_servers_request_application_i_ds
 
         out["applicationIDs"] = (
-            capo_mgn.types.describe_source_servers_request_application_i_ds.serialize_json(
+            capo_mgn.types.describe_source_servers_request_application_i_ds._serialize_json(
                 value["application_i_ds"]
             )
         )

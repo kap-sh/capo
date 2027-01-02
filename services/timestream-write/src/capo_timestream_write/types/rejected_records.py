@@ -11,7 +11,7 @@ RejectedRecords: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RejectedRecords:
+def _deserialize_aws_json_1_0(data: list) -> RejectedRecords:
     import capo_timestream_write.types.rejected_record
 
     out: RejectedRecords = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> RejectedRecords:
         if item is None:
             continue
         out.append(
-            capo_timestream_write.types.rejected_record.deserialize_aws_json_1_0(item)
+            capo_timestream_write.types.rejected_record._deserialize_aws_json_1_0(item)
         )
     return out

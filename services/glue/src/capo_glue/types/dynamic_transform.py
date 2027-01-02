@@ -39,18 +39,18 @@ class DynamicTransform(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamicTransform) -> dict:
+def _serialize_aws_json_1_1(value: DynamicTransform) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["TransformName"] = value["transform_name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     if "parameters" in value:
         import capo_glue.types.transform_config_parameter_list
 
         out["Parameters"] = (
-            capo_glue.types.transform_config_parameter_list.serialize_aws_json_1_1(
+            capo_glue.types.transform_config_parameter_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -61,13 +61,13 @@ def serialize_aws_json_1_1(value: DynamicTransform) -> dict:
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DynamicTransform:
+def _deserialize_aws_json_1_1(data: dict) -> DynamicTransform:
     out: DynamicTransform = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DynamicTransform:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DynamicTransform:
         import capo_glue.types.transform_config_parameter_list
 
         out["parameters"] = (
-            capo_glue.types.transform_config_parameter_list.deserialize_aws_json_1_1(
+            capo_glue.types.transform_config_parameter_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> DynamicTransform:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

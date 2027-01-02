@@ -21,7 +21,7 @@ class Core(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Core) -> dict:
+def _serialize_json(value: Core) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["CertificateArn"] = value["certificate_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: Core) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Core:
+def _deserialize_json(data: dict) -> Core:
     out: Core = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

@@ -17,7 +17,7 @@ class UpdateSystemTableConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSystemTableConfigurationInput) -> dict:
+def _serialize_json(value: UpdateSystemTableConfigurationInput) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]

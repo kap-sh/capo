@@ -17,12 +17,12 @@ class DescribeFileSystemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemsResponse:
     out: DescribeFileSystemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystems") is not None:
         import capo_fsx.types.file_systems
 
-        out["file_systems"] = capo_fsx.types.file_systems.deserialize_aws_json_1_1(
+        out["file_systems"] = capo_fsx.types.file_systems._deserialize_aws_json_1_1(
             data["FileSystems"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeFileSystemsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeFileSystemsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_systems" in value:
         import capo_fsx.types.file_systems
 
-        out["file_systems"] = capo_fsx.types.file_systems.redact_sensitive(
+        out["file_systems"] = capo_fsx.types.file_systems._redact_sensitive(
             value["file_systems"]
         )
     return out

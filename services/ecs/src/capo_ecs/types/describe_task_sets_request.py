@@ -22,20 +22,20 @@ class DescribeTaskSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTaskSetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTaskSetsRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     out["service"] = value["service"]
     if "task_sets" in value:
         import capo_ecs.types.string_list
 
-        out["taskSets"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["taskSets"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["task_sets"]
         )
     if "include" in value:
         import capo_ecs.types.task_set_field_list
 
-        out["include"] = capo_ecs.types.task_set_field_list.serialize_aws_json_1_1(
+        out["include"] = capo_ecs.types.task_set_field_list._serialize_aws_json_1_1(
             value["include"]
         )
     return out

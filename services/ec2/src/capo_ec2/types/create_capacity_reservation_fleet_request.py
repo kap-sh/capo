@@ -60,7 +60,7 @@ class CreateCapacityReservationFleetRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateCapacityReservationFleetRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -75,7 +75,7 @@ def serialize_ec2_query(
     if "instance_type_specifications" in value:
         import capo_ec2.types.reservation_fleet_instance_specification_list
 
-        capo_ec2.types.reservation_fleet_instance_specification_list.serialize_ec2_query(
+        capo_ec2.types.reservation_fleet_instance_specification_list._serialize_ec2_query(
             value["instance_type_specifications"],
             pairs,
             f"{key_prefix}InstanceTypeSpecification",
@@ -83,7 +83,7 @@ def serialize_ec2_query(
     if "instance_requirements" in value:
         import capo_ec2.types.instance_requirements_request
 
-        capo_ec2.types.instance_requirements_request.serialize_ec2_query(
+        capo_ec2.types.instance_requirements_request._serialize_ec2_query(
             value["instance_requirements"], pairs, f"{key_prefix}InstanceRequirements"
         )
     if "availability_zone" in value:
@@ -95,7 +95,7 @@ def serialize_ec2_query(
     if "tenancy" in value:
         import capo_ec2.types.fleet_capacity_reservation_tenancy
 
-        capo_ec2.types.fleet_capacity_reservation_tenancy.serialize_ec2_query(
+        capo_ec2.types.fleet_capacity_reservation_tenancy._serialize_ec2_query(
             value["tenancy"], pairs, f"{key_prefix}Tenancy"
         )
     if "total_target_capacity" in value:
@@ -105,13 +105,13 @@ def serialize_ec2_query(
     if "end_date" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )
     if "instance_match_criteria" in value:
         import capo_ec2.types.fleet_instance_match_criteria
 
-        capo_ec2.types.fleet_instance_match_criteria.serialize_ec2_query(
+        capo_ec2.types.fleet_instance_match_criteria._serialize_ec2_query(
             value["instance_match_criteria"],
             pairs,
             f"{key_prefix}InstanceMatchCriteria",
@@ -119,7 +119,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "dry_run" in value:

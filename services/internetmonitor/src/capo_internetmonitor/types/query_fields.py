@@ -9,12 +9,12 @@ QueryFields: TypeAlias = list["capo_internetmonitor.types.query_field.QueryField
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryFields:
+def _deserialize_json(data: list) -> QueryFields:
     import capo_internetmonitor.types.query_field
 
     out: QueryFields = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_internetmonitor.types.query_field.deserialize_json(item))
+        out.append(capo_internetmonitor.types.query_field._deserialize_json(item))
     return out

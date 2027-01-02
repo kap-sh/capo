@@ -18,7 +18,7 @@ class AcceptTransitGatewayPeeringAttachmentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AcceptTransitGatewayPeeringAttachmentResult:
+def _deserialize_ec2_query(el: Element) -> AcceptTransitGatewayPeeringAttachmentResult:
     out: AcceptTransitGatewayPeeringAttachmentResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_peering_attachment = el.find(
         "transitGatewayPeeringAttachment"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> AcceptTransitGatewayPeeringAttachmentR
         import capo_ec2.types.transit_gateway_peering_attachment
 
         out["transit_gateway_peering_attachment"] = (
-            capo_ec2.types.transit_gateway_peering_attachment.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_peering_attachment._deserialize_ec2_query(
                 child_transit_gateway_peering_attachment
             )
         )

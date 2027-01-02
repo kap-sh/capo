@@ -11,7 +11,7 @@ EventSourceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventSourceList:
+def _deserialize_aws_json_1_1(data: list) -> EventSourceList:
     import capo_cloudwatch_events.types.event_source
 
     out: EventSourceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EventSourceList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_events.types.event_source.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_events.types.event_source._deserialize_aws_json_1_1(item)
         )
     return out

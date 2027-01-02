@@ -24,35 +24,35 @@ class InlineContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineContent) -> dict:
+def _serialize_json(value: InlineContent) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.inline_content_type
 
-    out["type"] = capo_bedrock_agent.types.inline_content_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.inline_content_type._serialize_json(
         value["type"]
     )
     if "byte_content" in value:
         import capo_bedrock_agent.types.byte_content_doc
 
-        out["byteContent"] = capo_bedrock_agent.types.byte_content_doc.serialize_json(
+        out["byteContent"] = capo_bedrock_agent.types.byte_content_doc._serialize_json(
             value["byte_content"]
         )
     if "text_content" in value:
         import capo_bedrock_agent.types.text_content_doc
 
-        out["textContent"] = capo_bedrock_agent.types.text_content_doc.serialize_json(
+        out["textContent"] = capo_bedrock_agent.types.text_content_doc._serialize_json(
             value["text_content"]
         )
     return out
 
 
-def redact_sensitive(value: InlineContent) -> dict[str, Any]:
+def _redact_sensitive(value: InlineContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:
         import capo_bedrock_agent.types.byte_content_doc
 
         out["byte_content"] = (
-            capo_bedrock_agent.types.byte_content_doc.redact_sensitive(
+            capo_bedrock_agent.types.byte_content_doc._redact_sensitive(
                 value["byte_content"]
             )
         )
@@ -60,7 +60,7 @@ def redact_sensitive(value: InlineContent) -> dict[str, Any]:
         import capo_bedrock_agent.types.text_content_doc
 
         out["text_content"] = (
-            capo_bedrock_agent.types.text_content_doc.redact_sensitive(
+            capo_bedrock_agent.types.text_content_doc._redact_sensitive(
                 value["text_content"]
             )
         )

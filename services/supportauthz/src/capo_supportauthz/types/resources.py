@@ -9,9 +9,9 @@ Resources: TypeAlias = list["capo_supportauthz.types.resource.Resource"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resources) -> list:
+def _serialize_json(value: Resources) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Resources:
+def _deserialize_json(data: list) -> Resources:
     return [item for item in data if item is not None]

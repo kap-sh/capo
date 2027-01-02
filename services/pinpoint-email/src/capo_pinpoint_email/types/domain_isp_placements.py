@@ -11,7 +11,7 @@ DomainIspPlacements: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainIspPlacements:
+def _deserialize_json(data: list) -> DomainIspPlacements:
     import capo_pinpoint_email.types.domain_isp_placement
 
     out: DomainIspPlacements = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DomainIspPlacements:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_email.types.domain_isp_placement.deserialize_json(item)
+            capo_pinpoint_email.types.domain_isp_placement._deserialize_json(item)
         )
     return out

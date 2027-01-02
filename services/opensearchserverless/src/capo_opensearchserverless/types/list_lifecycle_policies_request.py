@@ -23,14 +23,14 @@ class ListLifecyclePoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListLifecyclePoliciesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListLifecyclePoliciesRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "resources" in value:
         import capo_opensearchserverless.types.lifecycle_resource_filter
 
         out["resources"] = (
-            capo_opensearchserverless.types.lifecycle_resource_filter.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.lifecycle_resource_filter._serialize_aws_json_1_0(
                 value["resources"]
             )
         )

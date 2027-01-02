@@ -19,14 +19,14 @@ class UpdateOpenIdConnectGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateOpenIdConnectGroupConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: UpdateOpenIdConnectGroupConfiguration) -> dict:
     out: dict = {}
     out["groupClaim"] = value["group_claim"]
     out["groupEntityType"] = value["group_entity_type"]
     return out
 
 
-def redact_sensitive(value: UpdateOpenIdConnectGroupConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateOpenIdConnectGroupConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_claim" in value:
         out["group_claim"] = "*** Sensitive Data Redacted ***"

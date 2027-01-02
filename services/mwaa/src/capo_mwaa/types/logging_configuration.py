@@ -32,13 +32,13 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoggingConfiguration:
+def _deserialize_json(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DagProcessingLogs") is not None:
         import capo_mwaa.types.module_logging_configuration
 
         out["dag_processing_logs"] = (
-            capo_mwaa.types.module_logging_configuration.deserialize_json(
+            capo_mwaa.types.module_logging_configuration._deserialize_json(
                 data["DagProcessingLogs"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> LoggingConfiguration:
         import capo_mwaa.types.module_logging_configuration
 
         out["scheduler_logs"] = (
-            capo_mwaa.types.module_logging_configuration.deserialize_json(
+            capo_mwaa.types.module_logging_configuration._deserialize_json(
                 data["SchedulerLogs"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> LoggingConfiguration:
         import capo_mwaa.types.module_logging_configuration
 
         out["webserver_logs"] = (
-            capo_mwaa.types.module_logging_configuration.deserialize_json(
+            capo_mwaa.types.module_logging_configuration._deserialize_json(
                 data["WebserverLogs"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> LoggingConfiguration:
         import capo_mwaa.types.module_logging_configuration
 
         out["worker_logs"] = (
-            capo_mwaa.types.module_logging_configuration.deserialize_json(
+            capo_mwaa.types.module_logging_configuration._deserialize_json(
                 data["WorkerLogs"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> LoggingConfiguration:
         import capo_mwaa.types.module_logging_configuration
 
         out["task_logs"] = (
-            capo_mwaa.types.module_logging_configuration.deserialize_json(
+            capo_mwaa.types.module_logging_configuration._deserialize_json(
                 data["TaskLogs"]
             )
         )

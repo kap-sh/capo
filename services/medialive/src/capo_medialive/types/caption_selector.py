@@ -22,7 +22,7 @@ class CaptionSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSelector) -> dict:
+def _serialize_json(value: CaptionSelector) -> dict:
     out: dict = {}
     if "language_code" in value:
         out["languageCode"] = value["language_code"]
@@ -32,14 +32,14 @@ def serialize_json(value: CaptionSelector) -> dict:
         import capo_medialive.types.caption_selector_settings
 
         out["selectorSettings"] = (
-            capo_medialive.types.caption_selector_settings.serialize_json(
+            capo_medialive.types.caption_selector_settings._serialize_json(
                 value["selector_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionSelector:
+def _deserialize_json(data: dict) -> CaptionSelector:
     out: CaptionSelector = {}  # type: ignore[typeddict-item]
     if data.get("languageCode") is not None:
         out["language_code"] = data["languageCode"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CaptionSelector:
         import capo_medialive.types.caption_selector_settings
 
         out["selector_settings"] = (
-            capo_medialive.types.caption_selector_settings.deserialize_json(
+            capo_medialive.types.caption_selector_settings._deserialize_json(
                 data["selectorSettings"]
             )
         )

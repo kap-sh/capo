@@ -9,7 +9,7 @@ class TestMappingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TestMappingResponse:
+def _deserialize_aws_json_1_0(data: dict) -> TestMappingResponse:
     out: TestMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("mappedFileContent") is not None:
         out["mapped_file_content"] = data["mappedFileContent"]

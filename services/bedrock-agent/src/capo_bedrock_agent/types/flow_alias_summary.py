@@ -39,7 +39,7 @@ class FlowAliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowAliasSummary:
+def _deserialize_json(data: dict) -> FlowAliasSummary:
     out: FlowAliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> FlowAliasSummary:
         import capo_bedrock_agent.types.flow_alias_routing_configuration
 
         out["routing_configuration"] = (
-            capo_bedrock_agent.types.flow_alias_routing_configuration.deserialize_json(
+            capo_bedrock_agent.types.flow_alias_routing_configuration._deserialize_json(
                 data["routingConfiguration"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> FlowAliasSummary:
         import capo_bedrock_agent.types.flow_alias_concurrency_configuration
 
         out["concurrency_configuration"] = (
-            capo_bedrock_agent.types.flow_alias_concurrency_configuration.deserialize_json(
+            capo_bedrock_agent.types.flow_alias_concurrency_configuration._deserialize_json(
                 data["concurrencyConfiguration"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> FlowAliasSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> FlowAliasSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

@@ -17,12 +17,14 @@ class ListRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRulesResponse:
+def _deserialize_json(data: dict) -> ListRulesResponse:
     out: ListRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_rbin.types.rule_summary_list
 
-        out["rules"] = capo_rbin.types.rule_summary_list.deserialize_json(data["Rules"])
+        out["rules"] = capo_rbin.types.rule_summary_list._deserialize_json(
+            data["Rules"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

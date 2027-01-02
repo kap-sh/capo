@@ -14,7 +14,7 @@ class DeleteCrossAccountAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCrossAccountAttachmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCrossAccountAttachmentRequest) -> dict:
     out: dict = {}
     out["AttachmentArn"] = value["attachment_arn"]
     return out

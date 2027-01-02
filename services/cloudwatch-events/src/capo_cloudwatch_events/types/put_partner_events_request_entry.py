@@ -29,12 +29,12 @@ class PutPartnerEventsRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPartnerEventsRequestEntry) -> dict:
+def _serialize_aws_json_1_1(value: PutPartnerEventsRequestEntry) -> dict:
     out: dict = {}
     if "time" in value:
         import capo_cloudwatch_events.types.event_time
 
-        out["Time"] = capo_cloudwatch_events.types.event_time.serialize_aws_json_1_1(
+        out["Time"] = capo_cloudwatch_events.types.event_time._serialize_aws_json_1_1(
             value["time"]
         )
     if "source" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: PutPartnerEventsRequestEntry) -> dict:
         import capo_cloudwatch_events.types.event_resource_list
 
         out["Resources"] = (
-            capo_cloudwatch_events.types.event_resource_list.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.event_resource_list._serialize_aws_json_1_1(
                 value["resources"]
             )
         )

@@ -26,18 +26,20 @@ class ConversionTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConversionTarget) -> dict:
+def _serialize_aws_json_1_0(value: ConversionTarget) -> dict:
     out: dict = {}
     import capo_b2bi.types.conversion_target_format
 
-    out["fileFormat"] = capo_b2bi.types.conversion_target_format.serialize_aws_json_1_0(
-        value["file_format"]
+    out["fileFormat"] = (
+        capo_b2bi.types.conversion_target_format._serialize_aws_json_1_0(
+            value["file_format"]
+        )
     )
     if "format_details" in value:
         import capo_b2bi.types.conversion_target_format_details
 
         out["formatDetails"] = (
-            capo_b2bi.types.conversion_target_format_details.serialize_aws_json_1_0(
+            capo_b2bi.types.conversion_target_format_details._serialize_aws_json_1_0(
                 value["format_details"]
             )
         )
@@ -45,7 +47,7 @@ def serialize_aws_json_1_0(value: ConversionTarget) -> dict:
         import capo_b2bi.types.output_sample_file_source
 
         out["outputSampleFile"] = (
-            capo_b2bi.types.output_sample_file_source.serialize_aws_json_1_0(
+            capo_b2bi.types.output_sample_file_source._serialize_aws_json_1_0(
                 value["output_sample_file"]
             )
         )
@@ -53,7 +55,7 @@ def serialize_aws_json_1_0(value: ConversionTarget) -> dict:
         import capo_b2bi.types.advanced_options
 
         out["advancedOptions"] = (
-            capo_b2bi.types.advanced_options.serialize_aws_json_1_0(
+            capo_b2bi.types.advanced_options._serialize_aws_json_1_0(
                 value["advanced_options"]
             )
         )

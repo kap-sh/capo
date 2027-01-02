@@ -22,7 +22,7 @@ class Stats(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Stats:
+def _deserialize_xml(el: Element) -> Stats:
     out: Stats = {}  # type: ignore[typeddict-item]
     child_bytes_scanned = el.find("BytesScanned")
     if child_bytes_scanned is not None:

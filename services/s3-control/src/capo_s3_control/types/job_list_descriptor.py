@@ -45,7 +45,7 @@ class JobListDescriptor(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JobListDescriptor:
+def _deserialize_xml(el: Element) -> JobListDescriptor:
     out: JobListDescriptor = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")
     if child_job_id is not None:
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> JobListDescriptor:
     if child_operation is not None:
         import capo_s3_control.types.operation_name
 
-        out["operation"] = capo_s3_control.types.operation_name.deserialize_xml(
+        out["operation"] = capo_s3_control.types.operation_name._deserialize_xml(
             child_operation
         )
     child_priority = el.find("Priority")
@@ -69,12 +69,12 @@ def deserialize_xml(el: Element) -> JobListDescriptor:
     if child_status is not None:
         import capo_s3_control.types.job_status
 
-        out["status"] = capo_s3_control.types.job_status.deserialize_xml(child_status)
+        out["status"] = capo_s3_control.types.job_status._deserialize_xml(child_status)
     child_creation_time = el.find("CreationTime")
     if child_creation_time is not None:
         import capo_s3_control.types.job_creation_time
 
-        out["creation_time"] = capo_s3_control.types.job_creation_time.deserialize_xml(
+        out["creation_time"] = capo_s3_control.types.job_creation_time._deserialize_xml(
             child_creation_time
         )
     child_termination_date = el.find("TerminationDate")
@@ -82,7 +82,7 @@ def deserialize_xml(el: Element) -> JobListDescriptor:
         import capo_s3_control.types.job_termination_date
 
         out["termination_date"] = (
-            capo_s3_control.types.job_termination_date.deserialize_xml(
+            capo_s3_control.types.job_termination_date._deserialize_xml(
                 child_termination_date
             )
         )
@@ -91,7 +91,7 @@ def deserialize_xml(el: Element) -> JobListDescriptor:
         import capo_s3_control.types.job_progress_summary
 
         out["progress_summary"] = (
-            capo_s3_control.types.job_progress_summary.deserialize_xml(
+            capo_s3_control.types.job_progress_summary._deserialize_xml(
                 child_progress_summary
             )
         )

@@ -23,7 +23,7 @@ class WarmUpConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WarmUpConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: WarmUpConfiguration) -> dict:
     out: dict = {}
     if "warm_up_period_duration_in_minutes" in value:
         out["WarmUpPeriodDurationInMinutes"] = value[
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: WarmUpConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WarmUpConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> WarmUpConfiguration:
     out: WarmUpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WarmUpPeriodDurationInMinutes") is not None:
         out["warm_up_period_duration_in_minutes"] = data[
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> WarmUpConfiguration:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WarmUpConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -72,7 +72,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> WarmUpConfiguration:
+def _deserialize_query(el: Element) -> WarmUpConfiguration:
     out: WarmUpConfiguration = {}  # type: ignore[typeddict-item]
     child_warm_up_period_duration_in_minutes = el.find("WarmUpPeriodDurationInMinutes")
     if child_warm_up_period_duration_in_minutes is not None:
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> WarmUpConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WarmUpConfiguration) -> dict:
+def _serialize_cbor(value: WarmUpConfiguration) -> dict:
     out: dict = {}
     if "warm_up_period_duration_in_minutes" in value:
         out["WarmUpPeriodDurationInMinutes"] = value[
@@ -103,7 +103,7 @@ def serialize_cbor(value: WarmUpConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> WarmUpConfiguration:
+def _deserialize_cbor(data: dict) -> WarmUpConfiguration:
     out: WarmUpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WarmUpPeriodDurationInMinutes") is not None:
         out["warm_up_period_duration_in_minutes"] = data[

@@ -11,16 +11,18 @@ EventParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventParametersList) -> list:
+def _serialize_aws_json_1_1(value: EventParametersList) -> list:
     import capo_personalize.types.event_parameters
 
     out: list = []
     for item in value:
-        out.append(capo_personalize.types.event_parameters.serialize_aws_json_1_1(item))
+        out.append(
+            capo_personalize.types.event_parameters._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EventParametersList:
+def _deserialize_aws_json_1_1(data: list) -> EventParametersList:
     import capo_personalize.types.event_parameters
 
     out: EventParametersList = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> EventParametersList:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.event_parameters.deserialize_aws_json_1_1(item)
+            capo_personalize.types.event_parameters._deserialize_aws_json_1_1(item)
         )
     return out

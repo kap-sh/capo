@@ -26,11 +26,11 @@ class UpdateGatewayRouteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayRouteInput) -> dict:
+def _serialize_json(value: UpdateGatewayRouteInput) -> dict:
     out: dict = {}
     import capo_app_mesh.types.gateway_route_spec
 
-    out["spec"] = capo_app_mesh.types.gateway_route_spec.serialize_json(value["spec"])
+    out["spec"] = capo_app_mesh.types.gateway_route_spec._serialize_json(value["spec"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

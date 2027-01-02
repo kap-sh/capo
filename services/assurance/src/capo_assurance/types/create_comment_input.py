@@ -32,7 +32,7 @@ class CreateCommentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCommentInput) -> dict:
+def _serialize_cbor(value: CreateCommentInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -46,7 +46,7 @@ def serialize_cbor(value: CreateCommentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateCommentInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCommentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

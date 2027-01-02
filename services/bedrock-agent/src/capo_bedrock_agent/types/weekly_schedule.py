@@ -14,22 +14,22 @@ class WeeklySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeeklySchedule) -> dict:
+def _serialize_json(value: WeeklySchedule) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.day_of_week
 
-    out["dayOfWeek"] = capo_bedrock_agent.types.day_of_week.serialize_json(
+    out["dayOfWeek"] = capo_bedrock_agent.types.day_of_week._serialize_json(
         value["day_of_week"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> WeeklySchedule:
+def _deserialize_json(data: dict) -> WeeklySchedule:
     out: WeeklySchedule = {}  # type: ignore[typeddict-item]
     if data.get("dayOfWeek") is not None:
         import capo_bedrock_agent.types.day_of_week
 
-        out["day_of_week"] = capo_bedrock_agent.types.day_of_week.deserialize_json(
+        out["day_of_week"] = capo_bedrock_agent.types.day_of_week._deserialize_json(
             data["dayOfWeek"]
         )
     else:

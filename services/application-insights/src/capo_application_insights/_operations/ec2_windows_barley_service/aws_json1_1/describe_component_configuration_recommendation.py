@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_application_insights.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_application_insights.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_application_insights.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_application_insights.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_application_insights.types.describe_component_configuration_recommendation_response.DescribeComponentConfigurationRecommendationResponse:
-    out: capo_application_insights.types.describe_component_configuration_recommendation_response.DescribeComponentConfigurationRecommendationResponse = capo_application_insights.types.describe_component_configuration_recommendation_response.deserialize_aws_json_1_1(
+    out: capo_application_insights.types.describe_component_configuration_recommendation_response.DescribeComponentConfigurationRecommendationResponse = capo_application_insights.types.describe_component_configuration_recommendation_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_application_insights.types.describe_component_configuration_recommendation_response.DescribeComponentConfigurationRecommendationResponse:
-    out: capo_application_insights.types.describe_component_configuration_recommendation_response.DescribeComponentConfigurationRecommendationResponse = capo_application_insights.types.describe_component_configuration_recommendation_response.deserialize_aws_json_1_1(
+    out: capo_application_insights.types.describe_component_configuration_recommendation_response.DescribeComponentConfigurationRecommendationResponse = capo_application_insights.types.describe_component_configuration_recommendation_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
         "EC2WindowsBarleyService.DescribeComponentConfigurationRecommendation"
     )
     body: bytes | None = json.dumps(
-        capo_application_insights.types.describe_component_configuration_recommendation_request.serialize_aws_json_1_1(
+        capo_application_insights.types.describe_component_configuration_recommendation_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

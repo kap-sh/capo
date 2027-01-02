@@ -18,14 +18,14 @@ class DetectStackResourceDriftOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DetectStackResourceDriftOutput:
+def _deserialize_query(el: Element) -> DetectStackResourceDriftOutput:
     out: DetectStackResourceDriftOutput = {}  # type: ignore[typeddict-item]
     child_stack_resource_drift = el.find("StackResourceDrift")
     if child_stack_resource_drift is not None:
         import capo_cloudformation.types.stack_resource_drift
 
         out["stack_resource_drift"] = (
-            capo_cloudformation.types.stack_resource_drift.deserialize_query(
+            capo_cloudformation.types.stack_resource_drift._deserialize_query(
                 child_stack_resource_drift
             )
         )

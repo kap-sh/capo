@@ -19,14 +19,14 @@ class BedrockGuardrailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockGuardrailConfiguration) -> dict:
+def _serialize_json(value: BedrockGuardrailConfiguration) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     out["version"] = value["version"]
     return out
 
 
-def deserialize_json(data: dict) -> BedrockGuardrailConfiguration:
+def _deserialize_json(data: dict) -> BedrockGuardrailConfiguration:
     out: BedrockGuardrailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]

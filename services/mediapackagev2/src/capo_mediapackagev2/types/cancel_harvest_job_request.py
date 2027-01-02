@@ -23,6 +23,6 @@ class CancelHarvestJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelHarvestJobRequest) -> dict:
+def _serialize_json(value: CancelHarvestJobRequest) -> dict:
     out: dict = {}
     return out

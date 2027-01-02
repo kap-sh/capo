@@ -14,12 +14,12 @@ class BatchGetTableOptimizerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetTableOptimizerRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetTableOptimizerRequest) -> dict:
     out: dict = {}
     import capo_glue.types.batch_get_table_optimizer_entries
 
     out["Entries"] = (
-        capo_glue.types.batch_get_table_optimizer_entries.serialize_aws_json_1_1(
+        capo_glue.types.batch_get_table_optimizer_entries._serialize_aws_json_1_1(
             value["entries"]
         )
     )

@@ -32,20 +32,20 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Schedule) -> dict:
+def _serialize_json(value: Schedule) -> dict:
     out: dict = {}
     if "end_time" in value:
         out["EndTime"] = value["end_time"]
     if "event_filter" in value:
         import capo_pinpoint.types.campaign_event_filter
 
-        out["EventFilter"] = capo_pinpoint.types.campaign_event_filter.serialize_json(
+        out["EventFilter"] = capo_pinpoint.types.campaign_event_filter._serialize_json(
             value["event_filter"]
         )
     if "frequency" in value:
         import capo_pinpoint.types.frequency
 
-        out["Frequency"] = capo_pinpoint.types.frequency.serialize_json(
+        out["Frequency"] = capo_pinpoint.types.frequency._serialize_json(
             value["frequency"]
         )
     if "is_local_time" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: Schedule) -> dict:
     if "quiet_time" in value:
         import capo_pinpoint.types.quiet_time
 
-        out["QuietTime"] = capo_pinpoint.types.quiet_time.serialize_json(
+        out["QuietTime"] = capo_pinpoint.types.quiet_time._serialize_json(
             value["quiet_time"]
         )
     if "start_time" in value:
@@ -63,7 +63,7 @@ def serialize_json(value: Schedule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Schedule:
+def _deserialize_json(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("EndTime") is not None:
         out["end_time"] = data["EndTime"]
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> Schedule:
         import capo_pinpoint.types.campaign_event_filter
 
         out["event_filter"] = (
-            capo_pinpoint.types.campaign_event_filter.deserialize_json(
+            capo_pinpoint.types.campaign_event_filter._deserialize_json(
                 data["EventFilter"]
             )
         )
     if data.get("Frequency") is not None:
         import capo_pinpoint.types.frequency
 
-        out["frequency"] = capo_pinpoint.types.frequency.deserialize_json(
+        out["frequency"] = capo_pinpoint.types.frequency._deserialize_json(
             data["Frequency"]
         )
     if data.get("IsLocalTime") is not None:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Schedule:
     if data.get("QuietTime") is not None:
         import capo_pinpoint.types.quiet_time
 
-        out["quiet_time"] = capo_pinpoint.types.quiet_time.deserialize_json(
+        out["quiet_time"] = capo_pinpoint.types.quiet_time._deserialize_json(
             data["QuietTime"]
         )
     if data.get("StartTime") is not None:

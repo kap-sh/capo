@@ -24,26 +24,26 @@ class StandardRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardRouterInputConfiguration) -> dict:
+def _serialize_json(value: StandardRouterInputConfiguration) -> dict:
     out: dict = {}
     out["networkInterfaceArn"] = value["network_interface_arn"]
     import capo_mediaconnect.types.router_input_protocol_configuration
 
     out["protocolConfiguration"] = (
-        capo_mediaconnect.types.router_input_protocol_configuration.serialize_json(
+        capo_mediaconnect.types.router_input_protocol_configuration._serialize_json(
             value["protocol_configuration"]
         )
     )
     if "protocol" in value:
         import capo_mediaconnect.types.router_input_protocol
 
-        out["protocol"] = capo_mediaconnect.types.router_input_protocol.serialize_json(
+        out["protocol"] = capo_mediaconnect.types.router_input_protocol._serialize_json(
             value["protocol"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StandardRouterInputConfiguration:
+def _deserialize_json(data: dict) -> StandardRouterInputConfiguration:
     out: StandardRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceArn") is not None:
         out["network_interface_arn"] = data["networkInterfaceArn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> StandardRouterInputConfiguration:
         import capo_mediaconnect.types.router_input_protocol_configuration
 
         out["protocol_configuration"] = (
-            capo_mediaconnect.types.router_input_protocol_configuration.deserialize_json(
+            capo_mediaconnect.types.router_input_protocol_configuration._deserialize_json(
                 data["protocolConfiguration"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> StandardRouterInputConfiguration:
         import capo_mediaconnect.types.router_input_protocol
 
         out["protocol"] = (
-            capo_mediaconnect.types.router_input_protocol.deserialize_json(
+            capo_mediaconnect.types.router_input_protocol._deserialize_json(
                 data["protocol"]
             )
         )

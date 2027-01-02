@@ -19,12 +19,12 @@ class RebootInputDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RebootInputDeviceRequest) -> dict:
+def _serialize_json(value: RebootInputDeviceRequest) -> dict:
     out: dict = {}
     if "force" in value:
         import capo_medialive.types.reboot_input_device_force
 
-        out["force"] = capo_medialive.types.reboot_input_device_force.serialize_json(
+        out["force"] = capo_medialive.types.reboot_input_device_force._serialize_json(
             value["force"]
         )
     return out

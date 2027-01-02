@@ -19,13 +19,13 @@ class PackageVersionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageVersionError:
+def _deserialize_json(data: dict) -> PackageVersionError:
     out: PackageVersionError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_codeartifact.types.package_version_error_code
 
         out["error_code"] = (
-            capo_codeartifact.types.package_version_error_code.deserialize_json(
+            capo_codeartifact.types.package_version_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

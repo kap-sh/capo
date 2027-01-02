@@ -23,13 +23,13 @@ class InstanceResizePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceResizePolicy) -> dict:
+def _serialize_aws_json_1_1(value: InstanceResizePolicy) -> dict:
     out: dict = {}
     if "instances_to_terminate" in value:
         import capo_emr.types.ec2_instance_ids_list
 
         out["InstancesToTerminate"] = (
-            capo_emr.types.ec2_instance_ids_list.serialize_aws_json_1_1(
+            capo_emr.types.ec2_instance_ids_list._serialize_aws_json_1_1(
                 value["instances_to_terminate"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: InstanceResizePolicy) -> dict:
         import capo_emr.types.ec2_instance_ids_list
 
         out["InstancesToProtect"] = (
-            capo_emr.types.ec2_instance_ids_list.serialize_aws_json_1_1(
+            capo_emr.types.ec2_instance_ids_list._serialize_aws_json_1_1(
                 value["instances_to_protect"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: InstanceResizePolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceResizePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceResizePolicy:
     out: InstanceResizePolicy = {}  # type: ignore[typeddict-item]
     if data.get("InstancesToTerminate") is not None:
         import capo_emr.types.ec2_instance_ids_list
 
         out["instances_to_terminate"] = (
-            capo_emr.types.ec2_instance_ids_list.deserialize_aws_json_1_1(
+            capo_emr.types.ec2_instance_ids_list._deserialize_aws_json_1_1(
                 data["InstancesToTerminate"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceResizePolicy:
         import capo_emr.types.ec2_instance_ids_list
 
         out["instances_to_protect"] = (
-            capo_emr.types.ec2_instance_ids_list.deserialize_aws_json_1_1(
+            capo_emr.types.ec2_instance_ids_list._deserialize_aws_json_1_1(
                 data["InstancesToProtect"]
             )
         )

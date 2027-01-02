@@ -20,17 +20,17 @@ class LabelActionMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LabelActionMapping) -> dict:
+def _serialize_json(value: LabelActionMapping) -> dict:
     out: dict = {}
     out["LabelId"] = value["label_id"]
     out["LabelName"] = value["label_name"]
     import capo_quicksight.types.dlp_action
 
-    out["Action"] = capo_quicksight.types.dlp_action.serialize_json(value["action"])
+    out["Action"] = capo_quicksight.types.dlp_action._serialize_json(value["action"])
     return out
 
 
-def deserialize_json(data: dict) -> LabelActionMapping:
+def _deserialize_json(data: dict) -> LabelActionMapping:
     out: LabelActionMapping = {}  # type: ignore[typeddict-item]
     if data.get("LabelId") is not None:
         out["label_id"] = data["LabelId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> LabelActionMapping:
     if data.get("Action") is not None:
         import capo_quicksight.types.dlp_action
 
-        out["action"] = capo_quicksight.types.dlp_action.deserialize_json(
+        out["action"] = capo_quicksight.types.dlp_action._deserialize_json(
             data["Action"]
         )
     else:

@@ -23,7 +23,7 @@ class ListStorageLensGroupsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListStorageLensGroupsResult:
+def _deserialize_xml(el: Element) -> ListStorageLensGroupsResult:
     out: ListStorageLensGroupsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -32,7 +32,7 @@ def deserialize_xml(el: Element) -> ListStorageLensGroupsResult:
         import capo_s3_control.types.storage_lens_group_list
 
         out["storage_lens_group_list"] = (
-            capo_s3_control.types.storage_lens_group_list.deserialize_xml_flat(
+            capo_s3_control.types.storage_lens_group_list._deserialize_xml_flat(
                 el, "StorageLensGroup"
             )
         )

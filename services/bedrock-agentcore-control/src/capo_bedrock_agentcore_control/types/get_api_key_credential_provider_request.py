@@ -14,7 +14,7 @@ class GetApiKeyCredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApiKeyCredentialProviderRequest) -> dict:
+def _serialize_json(value: GetApiKeyCredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

@@ -19,20 +19,20 @@ class CreateLaunchTemplateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateLaunchTemplateResult:
+def _deserialize_ec2_query(el: Element) -> CreateLaunchTemplateResult:
     out: CreateLaunchTemplateResult = {}  # type: ignore[typeddict-item]
     child_launch_template = el.find("launchTemplate")
     if child_launch_template is not None:
         import capo_ec2.types.launch_template
 
-        out["launch_template"] = capo_ec2.types.launch_template.deserialize_ec2_query(
+        out["launch_template"] = capo_ec2.types.launch_template._deserialize_ec2_query(
             child_launch_template
         )
     child_warning = el.find("warning")
     if child_warning is not None:
         import capo_ec2.types.validation_warning
 
-        out["warning"] = capo_ec2.types.validation_warning.deserialize_ec2_query(
+        out["warning"] = capo_ec2.types.validation_warning._deserialize_ec2_query(
             child_warning
         )
     return out

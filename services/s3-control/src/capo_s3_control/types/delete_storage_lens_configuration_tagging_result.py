@@ -10,6 +10,6 @@ class DeleteStorageLensConfigurationTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteStorageLensConfigurationTaggingResult:
+def _deserialize_xml(el: Element) -> DeleteStorageLensConfigurationTaggingResult:
     out: DeleteStorageLensConfigurationTaggingResult = {}  # type: ignore[typeddict-item]
     return out

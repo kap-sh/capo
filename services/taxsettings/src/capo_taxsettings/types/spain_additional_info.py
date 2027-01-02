@@ -14,23 +14,23 @@ class SpainAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpainAdditionalInfo) -> dict:
+def _serialize_json(value: SpainAdditionalInfo) -> dict:
     out: dict = {}
     import capo_taxsettings.types.registration_type
 
-    out["registrationType"] = capo_taxsettings.types.registration_type.serialize_json(
+    out["registrationType"] = capo_taxsettings.types.registration_type._serialize_json(
         value["registration_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SpainAdditionalInfo:
+def _deserialize_json(data: dict) -> SpainAdditionalInfo:
     out: SpainAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("registrationType") is not None:
         import capo_taxsettings.types.registration_type
 
         out["registration_type"] = (
-            capo_taxsettings.types.registration_type.deserialize_json(
+            capo_taxsettings.types.registration_type._deserialize_json(
                 data["registrationType"]
             )
         )

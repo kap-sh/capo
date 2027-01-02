@@ -16,9 +16,9 @@ FunctionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionType) -> str:
+def _serialize_json(value: FunctionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FunctionType:
+def _deserialize_json(data: str) -> FunctionType:
     return cast(FunctionType, data)

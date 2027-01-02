@@ -8,6 +8,6 @@ class PutConfigurationSetArchivingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutConfigurationSetArchivingOptionsResponse:
+def _deserialize_json(data: dict) -> PutConfigurationSetArchivingOptionsResponse:
     out: PutConfigurationSetArchivingOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

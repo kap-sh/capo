@@ -17,12 +17,12 @@ class HistoricalMetricData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HistoricalMetricData:
+def _deserialize_json(data: dict) -> HistoricalMetricData:
     out: HistoricalMetricData = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_connect.types.historical_metric
 
-        out["metric"] = capo_connect.types.historical_metric.deserialize_json(
+        out["metric"] = capo_connect.types.historical_metric._deserialize_json(
             data["Metric"]
         )
     if data.get("Value") is not None:

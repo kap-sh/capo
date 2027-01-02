@@ -11,7 +11,7 @@ GeneratedQueries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GeneratedQueries:
+def _deserialize_json(data: list) -> GeneratedQueries:
     import capo_bedrock_agent_runtime.types.generated_query
 
     out: GeneratedQueries = []
@@ -19,10 +19,10 @@ def deserialize_json(data: list) -> GeneratedQueries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.generated_query.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.generated_query._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GeneratedQueries) -> list[Any]:
+def _redact_sensitive(value: GeneratedQueries) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

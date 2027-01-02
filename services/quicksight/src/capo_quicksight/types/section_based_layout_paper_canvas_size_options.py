@@ -22,51 +22,51 @@ class SectionBasedLayoutPaperCanvasSizeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionBasedLayoutPaperCanvasSizeOptions) -> dict:
+def _serialize_json(value: SectionBasedLayoutPaperCanvasSizeOptions) -> dict:
     out: dict = {}
     if "paper_size" in value:
         import capo_quicksight.types.paper_size
 
-        out["PaperSize"] = capo_quicksight.types.paper_size.serialize_json(
+        out["PaperSize"] = capo_quicksight.types.paper_size._serialize_json(
             value["paper_size"]
         )
     if "paper_orientation" in value:
         import capo_quicksight.types.paper_orientation
 
         out["PaperOrientation"] = (
-            capo_quicksight.types.paper_orientation.serialize_json(
+            capo_quicksight.types.paper_orientation._serialize_json(
                 value["paper_orientation"]
             )
         )
     if "paper_margin" in value:
         import capo_quicksight.types.spacing
 
-        out["PaperMargin"] = capo_quicksight.types.spacing.serialize_json(
+        out["PaperMargin"] = capo_quicksight.types.spacing._serialize_json(
             value["paper_margin"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SectionBasedLayoutPaperCanvasSizeOptions:
+def _deserialize_json(data: dict) -> SectionBasedLayoutPaperCanvasSizeOptions:
     out: SectionBasedLayoutPaperCanvasSizeOptions = {}  # type: ignore[typeddict-item]
     if data.get("PaperSize") is not None:
         import capo_quicksight.types.paper_size
 
-        out["paper_size"] = capo_quicksight.types.paper_size.deserialize_json(
+        out["paper_size"] = capo_quicksight.types.paper_size._deserialize_json(
             data["PaperSize"]
         )
     if data.get("PaperOrientation") is not None:
         import capo_quicksight.types.paper_orientation
 
         out["paper_orientation"] = (
-            capo_quicksight.types.paper_orientation.deserialize_json(
+            capo_quicksight.types.paper_orientation._deserialize_json(
                 data["PaperOrientation"]
             )
         )
     if data.get("PaperMargin") is not None:
         import capo_quicksight.types.spacing
 
-        out["paper_margin"] = capo_quicksight.types.spacing.deserialize_json(
+        out["paper_margin"] = capo_quicksight.types.spacing._deserialize_json(
             data["PaperMargin"]
         )
     return out

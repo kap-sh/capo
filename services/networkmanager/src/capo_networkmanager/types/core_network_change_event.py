@@ -33,18 +33,18 @@ class CoreNetworkChangeEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkChangeEvent:
+def _deserialize_json(data: dict) -> CoreNetworkChangeEvent:
     out: CoreNetworkChangeEvent = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_networkmanager.types.change_type
 
-        out["type"] = capo_networkmanager.types.change_type.deserialize_json(
+        out["type"] = capo_networkmanager.types.change_type._deserialize_json(
             data["Type"]
         )
     if data.get("Action") is not None:
         import capo_networkmanager.types.change_action
 
-        out["action"] = capo_networkmanager.types.change_action.deserialize_json(
+        out["action"] = capo_networkmanager.types.change_action._deserialize_json(
             data["Action"]
         )
     if data.get("IdentifierPath") is not None:
@@ -52,20 +52,20 @@ def deserialize_json(data: dict) -> CoreNetworkChangeEvent:
     if data.get("EventTime") is not None:
         import capo_networkmanager.types.date_time
 
-        out["event_time"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["event_time"] = capo_networkmanager.types.date_time._deserialize_json(
             data["EventTime"]
         )
     if data.get("Status") is not None:
         import capo_networkmanager.types.change_status
 
-        out["status"] = capo_networkmanager.types.change_status.deserialize_json(
+        out["status"] = capo_networkmanager.types.change_status._deserialize_json(
             data["Status"]
         )
     if data.get("Values") is not None:
         import capo_networkmanager.types.core_network_change_event_values
 
         out["values"] = (
-            capo_networkmanager.types.core_network_change_event_values.deserialize_json(
+            capo_networkmanager.types.core_network_change_event_values._deserialize_json(
                 data["Values"]
             )
         )

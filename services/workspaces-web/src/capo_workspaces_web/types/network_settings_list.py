@@ -11,7 +11,7 @@ NetworkSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkSettingsList:
+def _deserialize_json(data: list) -> NetworkSettingsList:
     import capo_workspaces_web.types.network_settings_summary
 
     out: NetworkSettingsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NetworkSettingsList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.network_settings_summary.deserialize_json(item)
+            capo_workspaces_web.types.network_settings_summary._deserialize_json(item)
         )
     return out

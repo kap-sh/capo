@@ -26,7 +26,7 @@ class SetSecurityGroupsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetSecurityGroupsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,13 +35,13 @@ def serialize_query(
     if "security_groups" in value:
         import capo_elastic_load_balancing_v2.types.security_groups
 
-        capo_elastic_load_balancing_v2.types.security_groups.serialize_query(
+        capo_elastic_load_balancing_v2.types.security_groups._serialize_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
         )
     if "enforce_security_group_inbound_rules_on_private_link_traffic" in value:
         import capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum
 
-        capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum._serialize_query(
             value["enforce_security_group_inbound_rules_on_private_link_traffic"],
             pairs,
             f"{key_prefix}EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic",

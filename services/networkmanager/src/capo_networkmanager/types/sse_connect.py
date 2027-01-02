@@ -51,7 +51,7 @@ class SseConnect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnect:
+def _deserialize_json(data: dict) -> SseConnect:
     out: SseConnect = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectId") is not None:
         out["sse_connect_id"] = data["SseConnectId"]
@@ -62,14 +62,16 @@ def deserialize_json(data: dict) -> SseConnect:
     if data.get("SseRegions") is not None:
         import capo_networkmanager.types.sse_region_list
 
-        out["sse_regions"] = capo_networkmanager.types.sse_region_list.deserialize_json(
-            data["SseRegions"]
+        out["sse_regions"] = (
+            capo_networkmanager.types.sse_region_list._deserialize_json(
+                data["SseRegions"]
+            )
         )
     if data.get("AttachmentRegions") is not None:
         import capo_networkmanager.types.sse_connect_attachment_region_list
 
         out["attachment_regions"] = (
-            capo_networkmanager.types.sse_connect_attachment_region_list.deserialize_json(
+            capo_networkmanager.types.sse_connect_attachment_region_list._deserialize_json(
                 data["AttachmentRegions"]
             )
         )
@@ -78,31 +80,31 @@ def deserialize_json(data: dict) -> SseConnect:
     if data.get("State") is not None:
         import capo_networkmanager.types.sse_connect_state
 
-        out["state"] = capo_networkmanager.types.sse_connect_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.sse_connect_state._deserialize_json(
             data["State"]
         )
     if data.get("PartnerLinkStatus") is not None:
         import capo_networkmanager.types.sse_connect_partner_link_status
 
         out["partner_link_status"] = (
-            capo_networkmanager.types.sse_connect_partner_link_status.deserialize_json(
+            capo_networkmanager.types.sse_connect_partner_link_status._deserialize_json(
                 data["PartnerLinkStatus"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["updated_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["updated_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

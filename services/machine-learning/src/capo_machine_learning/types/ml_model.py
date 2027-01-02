@@ -69,7 +69,7 @@ class MLModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MLModel:
+def _deserialize_aws_json_1_1(data: dict) -> MLModel:
     out: MLModel = {}  # type: ignore[typeddict-item]
     if data.get("MLModelId") is not None:
         out["ml_model_id"] = data["MLModelId"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.epoch_time
 
         out["created_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.epoch_time
 
         out["last_updated_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["LastUpdatedAt"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.entity_status
 
         out["status"] = (
-            capo_machine_learning.types.entity_status.deserialize_aws_json_1_1(
+            capo_machine_learning.types.entity_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.realtime_endpoint_info
 
         out["endpoint_info"] = (
-            capo_machine_learning.types.realtime_endpoint_info.deserialize_aws_json_1_1(
+            capo_machine_learning.types.realtime_endpoint_info._deserialize_aws_json_1_1(
                 data["EndpointInfo"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.training_parameters
 
         out["training_parameters"] = (
-            capo_machine_learning.types.training_parameters.deserialize_aws_json_1_1(
+            capo_machine_learning.types.training_parameters._deserialize_aws_json_1_1(
                 data["TrainingParameters"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.algorithm
 
         out["algorithm"] = (
-            capo_machine_learning.types.algorithm.deserialize_aws_json_1_1(
+            capo_machine_learning.types.algorithm._deserialize_aws_json_1_1(
                 data["Algorithm"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.ml_model_type
 
         out["ml_model_type"] = (
-            capo_machine_learning.types.ml_model_type.deserialize_aws_json_1_1(
+            capo_machine_learning.types.ml_model_type._deserialize_aws_json_1_1(
                 data["MLModelType"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.epoch_time
 
         out["score_threshold_last_updated_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["ScoreThresholdLastUpdatedAt"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.epoch_time
 
         out["finished_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["FinishedAt"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLModel:
         import capo_machine_learning.types.epoch_time
 
         out["started_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["StartedAt"]
             )
         )

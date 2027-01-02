@@ -20,12 +20,12 @@ class CurrentMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentMetric) -> dict:
+def _serialize_json(value: CurrentMetric) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_connect.types.current_metric_name
 
-        out["Name"] = capo_connect.types.current_metric_name.serialize_json(
+        out["Name"] = capo_connect.types.current_metric_name._serialize_json(
             value["name"]
         )
     if "metric_id" in value:
@@ -33,16 +33,16 @@ def serialize_json(value: CurrentMetric) -> dict:
     if "unit" in value:
         import capo_connect.types.unit
 
-        out["Unit"] = capo_connect.types.unit.serialize_json(value["unit"])
+        out["Unit"] = capo_connect.types.unit._serialize_json(value["unit"])
     return out
 
 
-def deserialize_json(data: dict) -> CurrentMetric:
+def _deserialize_json(data: dict) -> CurrentMetric:
     out: CurrentMetric = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_connect.types.current_metric_name
 
-        out["name"] = capo_connect.types.current_metric_name.deserialize_json(
+        out["name"] = capo_connect.types.current_metric_name._deserialize_json(
             data["Name"]
         )
     if data.get("MetricId") is not None:
@@ -50,5 +50,5 @@ def deserialize_json(data: dict) -> CurrentMetric:
     if data.get("Unit") is not None:
         import capo_connect.types.unit
 
-        out["unit"] = capo_connect.types.unit.deserialize_json(data["Unit"])
+        out["unit"] = capo_connect.types.unit._deserialize_json(data["Unit"])
     return out

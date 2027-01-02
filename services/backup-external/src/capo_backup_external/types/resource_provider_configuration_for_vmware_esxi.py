@@ -19,7 +19,7 @@ class ResourceProviderConfigurationForVmwareEsxi(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderConfigurationForVmwareEsxi) -> dict:
+def _serialize_json(value: ResourceProviderConfigurationForVmwareEsxi) -> dict:
     out: dict = {}
     out["Endpoint"] = value["endpoint"]
     if "max_concurrent_streams_per_datastore" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: ResourceProviderConfigurationForVmwareEsxi) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceProviderConfigurationForVmwareEsxi:
+def _deserialize_json(data: dict) -> ResourceProviderConfigurationForVmwareEsxi:
     out: ResourceProviderConfigurationForVmwareEsxi = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

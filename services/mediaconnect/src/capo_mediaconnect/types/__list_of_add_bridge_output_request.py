@@ -11,12 +11,12 @@ __listOfAddBridgeOutputRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAddBridgeOutputRequest) -> list:
+def _serialize_json(value: __listOfAddBridgeOutputRequest) -> list:
     import capo_mediaconnect.types.add_bridge_output_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.add_bridge_output_request.serialize_json(item)
+            capo_mediaconnect.types.add_bridge_output_request._serialize_json(item)
         )
     return out

@@ -19,13 +19,13 @@ class ListAccountAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccountAssociationsResponse:
+def _deserialize_json(data: dict) -> ListAccountAssociationsResponse:
     out: ListAccountAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_iot_managed_integrations.types.account_association_list_definition
 
         out["items"] = (
-            capo_iot_managed_integrations.types.account_association_list_definition.deserialize_json(
+            capo_iot_managed_integrations.types.account_association_list_definition._deserialize_json(
                 data["Items"]
             )
         )

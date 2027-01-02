@@ -7,5 +7,5 @@ Blob: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> Blob:
+def _deserialize_aws_json_1_1(data: str) -> Blob:
     return base64.b64decode(data)

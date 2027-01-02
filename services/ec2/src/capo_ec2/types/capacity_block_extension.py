@@ -67,7 +67,7 @@ class CapacityBlockExtension(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityBlockExtension:
+def _deserialize_ec2_query(el: Element) -> CapacityBlockExtension:
     out: CapacityBlockExtension = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockExtension:
         import capo_ec2.types.capacity_block_extension_status
 
         out["capacity_block_extension_status"] = (
-            capo_ec2.types.capacity_block_extension_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_extension_status._deserialize_ec2_query(
                 child_capacity_block_extension_status
             )
         )
@@ -114,7 +114,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockExtension:
         import capo_ec2.types.millisecond_date_time
 
         out["capacity_block_extension_purchase_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_capacity_block_extension_purchase_date
             )
         )
@@ -125,7 +125,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockExtension:
         import capo_ec2.types.millisecond_date_time
 
         out["capacity_block_extension_start_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_capacity_block_extension_start_date
             )
         )
@@ -134,7 +134,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockExtension:
         import capo_ec2.types.millisecond_date_time
 
         out["capacity_block_extension_end_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_capacity_block_extension_end_date
             )
         )

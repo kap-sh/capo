@@ -11,12 +11,12 @@ ControlMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlMappings:
+def _deserialize_json(data: list) -> ControlMappings:
     import capo_controlcatalog.types.control_mapping
 
     out: ControlMappings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_controlcatalog.types.control_mapping.deserialize_json(item))
+        out.append(capo_controlcatalog.types.control_mapping._deserialize_json(item))
     return out

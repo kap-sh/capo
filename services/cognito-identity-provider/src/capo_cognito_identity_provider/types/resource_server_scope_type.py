@@ -17,14 +17,14 @@ class ResourceServerScopeType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceServerScopeType) -> dict:
+def _serialize_aws_json_1_1(value: ResourceServerScopeType) -> dict:
     out: dict = {}
     out["ScopeName"] = value["scope_name"]
     out["ScopeDescription"] = value["scope_description"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceServerScopeType:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceServerScopeType:
     out: ResourceServerScopeType = {}  # type: ignore[typeddict-item]
     if data.get("ScopeName") is not None:
         out["scope_name"] = data["ScopeName"]

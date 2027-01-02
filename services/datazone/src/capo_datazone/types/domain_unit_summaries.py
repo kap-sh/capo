@@ -11,12 +11,12 @@ DomainUnitSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainUnitSummaries:
+def _deserialize_json(data: list) -> DomainUnitSummaries:
     import capo_datazone.types.domain_unit_summary
 
     out: DomainUnitSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.domain_unit_summary.deserialize_json(item))
+        out.append(capo_datazone.types.domain_unit_summary._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ class InputSwitchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSwitchConfiguration) -> dict:
+def _serialize_json(value: InputSwitchConfiguration) -> dict:
     out: dict = {}
     if "mqcs_input_switching" in value:
         out["MQCSInputSwitching"] = value["mqcs_input_switching"]
@@ -20,7 +20,7 @@ def serialize_json(value: InputSwitchConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputSwitchConfiguration:
+def _deserialize_json(data: dict) -> InputSwitchConfiguration:
     out: InputSwitchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MQCSInputSwitching") is not None:
         out["mqcs_input_switching"] = data["MQCSInputSwitching"]

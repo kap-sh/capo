@@ -23,13 +23,13 @@ class AddTagsToStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsToStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsToStreamInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis.types.tag_map
 
-    out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
+    out["Tags"] = capo_kinesis.types.tag_map._serialize_aws_json_1_1(value["tags"])
     if "stream_arn" in value:
         out["StreamARN"] = value["stream_arn"]
     if "stream_id" in value:

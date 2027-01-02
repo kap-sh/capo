@@ -22,7 +22,7 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     out["UserId"] = value["user_id"]

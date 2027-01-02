@@ -17,12 +17,12 @@ class ListEvidenceAnnotationsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEvidenceAnnotationsOutput:
+def _deserialize_cbor(data: dict) -> ListEvidenceAnnotationsOutput:
     out: ListEvidenceAnnotationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("annotations") is not None:
         import capo_assurance.types.annotation_list
 
-        out["annotations"] = capo_assurance.types.annotation_list.deserialize_cbor(
+        out["annotations"] = capo_assurance.types.annotation_list._deserialize_cbor(
             data["annotations"]
         )
     else:

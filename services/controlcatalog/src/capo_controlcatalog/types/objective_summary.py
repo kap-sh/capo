@@ -31,7 +31,7 @@ class ObjectiveSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ObjectiveSummary:
+def _deserialize_json(data: dict) -> ObjectiveSummary:
     out: ObjectiveSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ObjectiveSummary:
         import capo_controlcatalog.types.associated_domain_summary
 
         out["domain"] = (
-            capo_controlcatalog.types.associated_domain_summary.deserialize_json(
+            capo_controlcatalog.types.associated_domain_summary._deserialize_json(
                 data["Domain"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ObjectiveSummary:
         import capo_controlcatalog.types._prelude.timestamp
 
         out["create_time"] = (
-            capo_controlcatalog.types._prelude.timestamp.deserialize_json(
+            capo_controlcatalog.types._prelude.timestamp._deserialize_json(
                 data["CreateTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ObjectiveSummary:
         import capo_controlcatalog.types._prelude.timestamp
 
         out["last_update_time"] = (
-            capo_controlcatalog.types._prelude.timestamp.deserialize_json(
+            capo_controlcatalog.types._prelude.timestamp._deserialize_json(
                 data["LastUpdateTime"]
             )
         )

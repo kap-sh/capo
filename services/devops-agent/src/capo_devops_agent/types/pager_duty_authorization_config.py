@@ -21,7 +21,7 @@ PagerDutyAuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PagerDutyAuthorizationConfig) -> dict:
+def _serialize_json(value: PagerDutyAuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PagerDutyAuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: PagerDutyAuthorizationConfig) -> dict:
         import capo_devops_agent.types.pager_duty_o_auth_client_credentials_config
 
         return {
-            "oAuthClientCredentials": capo_devops_agent.types.pager_duty_o_auth_client_credentials_config.serialize_json(
+            "oAuthClientCredentials": capo_devops_agent.types.pager_duty_o_auth_client_credentials_config._serialize_json(
                 value["oAuthClientCredentials"]
             )
         }
@@ -38,13 +38,13 @@ def serialize_json(value: PagerDutyAuthorizationConfig) -> dict:
         raise SerializationError("PagerDutyAuthorizationConfig: no variant present")
 
 
-def redact_sensitive(value: PagerDutyAuthorizationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: PagerDutyAuthorizationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oAuthClientCredentials" in value:
         import capo_devops_agent.types.pager_duty_o_auth_client_credentials_config
 
         out["oAuthClientCredentials"] = (
-            capo_devops_agent.types.pager_duty_o_auth_client_credentials_config.redact_sensitive(
+            capo_devops_agent.types.pager_duty_o_auth_client_credentials_config._redact_sensitive(
                 value["oAuthClientCredentials"]
             )
         )

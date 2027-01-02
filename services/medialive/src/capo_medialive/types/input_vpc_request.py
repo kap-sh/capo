@@ -18,18 +18,20 @@ class InputVpcRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputVpcRequest) -> dict:
+def _serialize_json(value: InputVpcRequest) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["securityGroupIds"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["security_group_ids"]
+        out["securityGroupIds"] = (
+            capo_medialive.types.__list_of__string._serialize_json(
+                value["security_group_ids"]
+            )
         )
     if "subnet_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["subnetIds"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["subnetIds"] = capo_medialive.types.__list_of__string._serialize_json(
             value["subnet_ids"]
         )
     return out

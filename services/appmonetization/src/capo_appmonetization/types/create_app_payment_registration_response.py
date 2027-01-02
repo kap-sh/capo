@@ -17,7 +17,7 @@ class CreateAppPaymentRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppPaymentRegistrationResponse:
+def _deserialize_json(data: dict) -> CreateAppPaymentRegistrationResponse:
     out: CreateAppPaymentRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registrationUrl") is not None:
         out["registration_url"] = data["registrationUrl"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> CreateAppPaymentRegistrationResponse:
     if data.get("expiresAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["expires_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["expiresAt"]
         )
     else:

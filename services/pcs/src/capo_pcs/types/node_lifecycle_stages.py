@@ -20,13 +20,13 @@ class NodeLifecycleStages(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NodeLifecycleStages) -> dict:
+def _serialize_aws_json_1_0(value: NodeLifecycleStages) -> dict:
     out: dict = {}
     if "node_bootstrapped" in value:
         import capo_pcs.types.node_lifecycle_script_list
 
         out["nodeBootstrapped"] = (
-            capo_pcs.types.node_lifecycle_script_list.serialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_script_list._serialize_aws_json_1_0(
                 value["node_bootstrapped"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: NodeLifecycleStages) -> dict:
         import capo_pcs.types.node_lifecycle_script_list
 
         out["nodeReady"] = (
-            capo_pcs.types.node_lifecycle_script_list.serialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_script_list._serialize_aws_json_1_0(
                 value["node_ready"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleStages:
+def _deserialize_aws_json_1_0(data: dict) -> NodeLifecycleStages:
     out: NodeLifecycleStages = {}  # type: ignore[typeddict-item]
     if data.get("nodeBootstrapped") is not None:
         import capo_pcs.types.node_lifecycle_script_list
 
         out["node_bootstrapped"] = (
-            capo_pcs.types.node_lifecycle_script_list.deserialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_script_list._deserialize_aws_json_1_0(
                 data["nodeBootstrapped"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> NodeLifecycleStages:
         import capo_pcs.types.node_lifecycle_script_list
 
         out["node_ready"] = (
-            capo_pcs.types.node_lifecycle_script_list.deserialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_script_list._deserialize_aws_json_1_0(
                 data["nodeReady"]
             )
         )

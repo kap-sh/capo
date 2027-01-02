@@ -58,35 +58,35 @@ class TopicFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicFilter) -> dict:
+def _serialize_json(value: TopicFilter) -> dict:
     out: dict = {}
     if "filter_description" in value:
         out["FilterDescription"] = value["filter_description"]
     if "filter_class" in value:
         import capo_quicksight.types.filter_class
 
-        out["FilterClass"] = capo_quicksight.types.filter_class.serialize_json(
+        out["FilterClass"] = capo_quicksight.types.filter_class._serialize_json(
             value["filter_class"]
         )
     out["FilterName"] = value["filter_name"]
     if "filter_synonyms" in value:
         import capo_quicksight.types.synonyms
 
-        out["FilterSynonyms"] = capo_quicksight.types.synonyms.serialize_json(
+        out["FilterSynonyms"] = capo_quicksight.types.synonyms._serialize_json(
             value["filter_synonyms"]
         )
     out["OperandFieldName"] = value["operand_field_name"]
     if "filter_type" in value:
         import capo_quicksight.types.named_filter_type
 
-        out["FilterType"] = capo_quicksight.types.named_filter_type.serialize_json(
+        out["FilterType"] = capo_quicksight.types.named_filter_type._serialize_json(
             value["filter_type"]
         )
     if "category_filter" in value:
         import capo_quicksight.types.topic_category_filter
 
         out["CategoryFilter"] = (
-            capo_quicksight.types.topic_category_filter.serialize_json(
+            capo_quicksight.types.topic_category_filter._serialize_json(
                 value["category_filter"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: TopicFilter) -> dict:
         import capo_quicksight.types.topic_numeric_equality_filter
 
         out["NumericEqualityFilter"] = (
-            capo_quicksight.types.topic_numeric_equality_filter.serialize_json(
+            capo_quicksight.types.topic_numeric_equality_filter._serialize_json(
                 value["numeric_equality_filter"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: TopicFilter) -> dict:
         import capo_quicksight.types.topic_numeric_range_filter
 
         out["NumericRangeFilter"] = (
-            capo_quicksight.types.topic_numeric_range_filter.serialize_json(
+            capo_quicksight.types.topic_numeric_range_filter._serialize_json(
                 value["numeric_range_filter"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: TopicFilter) -> dict:
         import capo_quicksight.types.topic_date_range_filter
 
         out["DateRangeFilter"] = (
-            capo_quicksight.types.topic_date_range_filter.serialize_json(
+            capo_quicksight.types.topic_date_range_filter._serialize_json(
                 value["date_range_filter"]
             )
         )
@@ -118,27 +118,27 @@ def serialize_json(value: TopicFilter) -> dict:
         import capo_quicksight.types.topic_relative_date_filter
 
         out["RelativeDateFilter"] = (
-            capo_quicksight.types.topic_relative_date_filter.serialize_json(
+            capo_quicksight.types.topic_relative_date_filter._serialize_json(
                 value["relative_date_filter"]
             )
         )
     if "null_filter" in value:
         import capo_quicksight.types.topic_null_filter
 
-        out["NullFilter"] = capo_quicksight.types.topic_null_filter.serialize_json(
+        out["NullFilter"] = capo_quicksight.types.topic_null_filter._serialize_json(
             value["null_filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicFilter:
+def _deserialize_json(data: dict) -> TopicFilter:
     out: TopicFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterDescription") is not None:
         out["filter_description"] = data["FilterDescription"]
     if data.get("FilterClass") is not None:
         import capo_quicksight.types.filter_class
 
-        out["filter_class"] = capo_quicksight.types.filter_class.deserialize_json(
+        out["filter_class"] = capo_quicksight.types.filter_class._deserialize_json(
             data["FilterClass"]
         )
     if data.get("FilterName") is not None:
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> TopicFilter:
     if data.get("FilterSynonyms") is not None:
         import capo_quicksight.types.synonyms
 
-        out["filter_synonyms"] = capo_quicksight.types.synonyms.deserialize_json(
+        out["filter_synonyms"] = capo_quicksight.types.synonyms._deserialize_json(
             data["FilterSynonyms"]
         )
     if data.get("OperandFieldName") is not None:
@@ -158,14 +158,14 @@ def deserialize_json(data: dict) -> TopicFilter:
     if data.get("FilterType") is not None:
         import capo_quicksight.types.named_filter_type
 
-        out["filter_type"] = capo_quicksight.types.named_filter_type.deserialize_json(
+        out["filter_type"] = capo_quicksight.types.named_filter_type._deserialize_json(
             data["FilterType"]
         )
     if data.get("CategoryFilter") is not None:
         import capo_quicksight.types.topic_category_filter
 
         out["category_filter"] = (
-            capo_quicksight.types.topic_category_filter.deserialize_json(
+            capo_quicksight.types.topic_category_filter._deserialize_json(
                 data["CategoryFilter"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> TopicFilter:
         import capo_quicksight.types.topic_numeric_equality_filter
 
         out["numeric_equality_filter"] = (
-            capo_quicksight.types.topic_numeric_equality_filter.deserialize_json(
+            capo_quicksight.types.topic_numeric_equality_filter._deserialize_json(
                 data["NumericEqualityFilter"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> TopicFilter:
         import capo_quicksight.types.topic_numeric_range_filter
 
         out["numeric_range_filter"] = (
-            capo_quicksight.types.topic_numeric_range_filter.deserialize_json(
+            capo_quicksight.types.topic_numeric_range_filter._deserialize_json(
                 data["NumericRangeFilter"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> TopicFilter:
         import capo_quicksight.types.topic_date_range_filter
 
         out["date_range_filter"] = (
-            capo_quicksight.types.topic_date_range_filter.deserialize_json(
+            capo_quicksight.types.topic_date_range_filter._deserialize_json(
                 data["DateRangeFilter"]
             )
         )
@@ -197,34 +197,34 @@ def deserialize_json(data: dict) -> TopicFilter:
         import capo_quicksight.types.topic_relative_date_filter
 
         out["relative_date_filter"] = (
-            capo_quicksight.types.topic_relative_date_filter.deserialize_json(
+            capo_quicksight.types.topic_relative_date_filter._deserialize_json(
                 data["RelativeDateFilter"]
             )
         )
     if data.get("NullFilter") is not None:
         import capo_quicksight.types.topic_null_filter
 
-        out["null_filter"] = capo_quicksight.types.topic_null_filter.deserialize_json(
+        out["null_filter"] = capo_quicksight.types.topic_null_filter._deserialize_json(
             data["NullFilter"]
         )
     return out
 
 
-def redact_sensitive(value: TopicFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TopicFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_description" in value:
         out["filter_description"] = "*** Sensitive Data Redacted ***"
     if "filter_synonyms" in value:
         import capo_quicksight.types.synonyms
 
-        out["filter_synonyms"] = capo_quicksight.types.synonyms.redact_sensitive(
+        out["filter_synonyms"] = capo_quicksight.types.synonyms._redact_sensitive(
             value["filter_synonyms"]
         )
     if "category_filter" in value:
         import capo_quicksight.types.topic_category_filter
 
         out["category_filter"] = (
-            capo_quicksight.types.topic_category_filter.redact_sensitive(
+            capo_quicksight.types.topic_category_filter._redact_sensitive(
                 value["category_filter"]
             )
         )
@@ -232,7 +232,7 @@ def redact_sensitive(value: TopicFilter) -> dict[str, Any]:
         import capo_quicksight.types.topic_numeric_equality_filter
 
         out["numeric_equality_filter"] = (
-            capo_quicksight.types.topic_numeric_equality_filter.redact_sensitive(
+            capo_quicksight.types.topic_numeric_equality_filter._redact_sensitive(
                 value["numeric_equality_filter"]
             )
         )
@@ -240,7 +240,7 @@ def redact_sensitive(value: TopicFilter) -> dict[str, Any]:
         import capo_quicksight.types.topic_numeric_range_filter
 
         out["numeric_range_filter"] = (
-            capo_quicksight.types.topic_numeric_range_filter.redact_sensitive(
+            capo_quicksight.types.topic_numeric_range_filter._redact_sensitive(
                 value["numeric_range_filter"]
             )
         )
@@ -248,7 +248,7 @@ def redact_sensitive(value: TopicFilter) -> dict[str, Any]:
         import capo_quicksight.types.topic_date_range_filter
 
         out["date_range_filter"] = (
-            capo_quicksight.types.topic_date_range_filter.redact_sensitive(
+            capo_quicksight.types.topic_date_range_filter._redact_sensitive(
                 value["date_range_filter"]
             )
         )
@@ -256,14 +256,14 @@ def redact_sensitive(value: TopicFilter) -> dict[str, Any]:
         import capo_quicksight.types.topic_relative_date_filter
 
         out["relative_date_filter"] = (
-            capo_quicksight.types.topic_relative_date_filter.redact_sensitive(
+            capo_quicksight.types.topic_relative_date_filter._redact_sensitive(
                 value["relative_date_filter"]
             )
         )
     if "null_filter" in value:
         import capo_quicksight.types.topic_null_filter
 
-        out["null_filter"] = capo_quicksight.types.topic_null_filter.redact_sensitive(
+        out["null_filter"] = capo_quicksight.types.topic_null_filter._redact_sensitive(
             value["null_filter"]
         )
     return out

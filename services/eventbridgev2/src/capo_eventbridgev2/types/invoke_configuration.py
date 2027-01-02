@@ -56,34 +56,34 @@ class InvokeConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvokeConfiguration) -> dict:
+def _serialize_cbor(value: InvokeConfiguration) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     if "lambda_parameters" in value:
         import capo_eventbridgev2.types.lambda_parameters
 
         out["LambdaParameters"] = (
-            capo_eventbridgev2.types.lambda_parameters.serialize_cbor(
+            capo_eventbridgev2.types.lambda_parameters._serialize_cbor(
                 value["lambda_parameters"]
             )
         )
     if "sqs_parameters" in value:
         import capo_eventbridgev2.types.sqs_parameters
 
-        out["SqsParameters"] = capo_eventbridgev2.types.sqs_parameters.serialize_cbor(
+        out["SqsParameters"] = capo_eventbridgev2.types.sqs_parameters._serialize_cbor(
             value["sqs_parameters"]
         )
     if "sns_parameters" in value:
         import capo_eventbridgev2.types.sns_parameters
 
-        out["SnsParameters"] = capo_eventbridgev2.types.sns_parameters.serialize_cbor(
+        out["SnsParameters"] = capo_eventbridgev2.types.sns_parameters._serialize_cbor(
             value["sns_parameters"]
         )
     if "kinesis_parameters" in value:
         import capo_eventbridgev2.types.kinesis_parameters
 
         out["KinesisParameters"] = (
-            capo_eventbridgev2.types.kinesis_parameters.serialize_cbor(
+            capo_eventbridgev2.types.kinesis_parameters._serialize_cbor(
                 value["kinesis_parameters"]
             )
         )
@@ -91,21 +91,23 @@ def serialize_cbor(value: InvokeConfiguration) -> dict:
         import capo_eventbridgev2.types.step_functions_parameters
 
         out["StepFunctionsParameters"] = (
-            capo_eventbridgev2.types.step_functions_parameters.serialize_cbor(
+            capo_eventbridgev2.types.step_functions_parameters._serialize_cbor(
                 value["step_functions_parameters"]
             )
         )
     if "http_parameters" in value:
         import capo_eventbridgev2.types.http_parameters
 
-        out["HttpParameters"] = capo_eventbridgev2.types.http_parameters.serialize_cbor(
-            value["http_parameters"]
+        out["HttpParameters"] = (
+            capo_eventbridgev2.types.http_parameters._serialize_cbor(
+                value["http_parameters"]
+            )
         )
     if "universal_target_parameters" in value:
         import capo_eventbridgev2.types.universal_target_parameters
 
         out["UniversalTargetParameters"] = (
-            capo_eventbridgev2.types.universal_target_parameters.serialize_cbor(
+            capo_eventbridgev2.types.universal_target_parameters._serialize_cbor(
                 value["universal_target_parameters"]
             )
         )
@@ -113,21 +115,21 @@ def serialize_cbor(value: InvokeConfiguration) -> dict:
         import capo_eventbridgev2.types.event_bus_v2_parameters
 
         out["EventBusV2Parameters"] = (
-            capo_eventbridgev2.types.event_bus_v2_parameters.serialize_cbor(
+            capo_eventbridgev2.types.event_bus_v2_parameters._serialize_cbor(
                 value["event_bus_v2_parameters"]
             )
         )
     if "msk_parameters" in value:
         import capo_eventbridgev2.types.msk_parameters
 
-        out["MskParameters"] = capo_eventbridgev2.types.msk_parameters.serialize_cbor(
+        out["MskParameters"] = capo_eventbridgev2.types.msk_parameters._serialize_cbor(
             value["msk_parameters"]
         )
     out["TargetArn"] = value["target_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> InvokeConfiguration:
+def _deserialize_cbor(data: dict) -> InvokeConfiguration:
     out: InvokeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -137,7 +139,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.lambda_parameters
 
         out["lambda_parameters"] = (
-            capo_eventbridgev2.types.lambda_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.lambda_parameters._deserialize_cbor(
                 data["LambdaParameters"]
             )
         )
@@ -145,7 +147,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.sqs_parameters
 
         out["sqs_parameters"] = (
-            capo_eventbridgev2.types.sqs_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.sqs_parameters._deserialize_cbor(
                 data["SqsParameters"]
             )
         )
@@ -153,7 +155,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.sns_parameters
 
         out["sns_parameters"] = (
-            capo_eventbridgev2.types.sns_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.sns_parameters._deserialize_cbor(
                 data["SnsParameters"]
             )
         )
@@ -161,7 +163,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.kinesis_parameters
 
         out["kinesis_parameters"] = (
-            capo_eventbridgev2.types.kinesis_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.kinesis_parameters._deserialize_cbor(
                 data["KinesisParameters"]
             )
         )
@@ -169,7 +171,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.step_functions_parameters
 
         out["step_functions_parameters"] = (
-            capo_eventbridgev2.types.step_functions_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.step_functions_parameters._deserialize_cbor(
                 data["StepFunctionsParameters"]
             )
         )
@@ -177,7 +179,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.http_parameters
 
         out["http_parameters"] = (
-            capo_eventbridgev2.types.http_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.http_parameters._deserialize_cbor(
                 data["HttpParameters"]
             )
         )
@@ -185,7 +187,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.universal_target_parameters
 
         out["universal_target_parameters"] = (
-            capo_eventbridgev2.types.universal_target_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.universal_target_parameters._deserialize_cbor(
                 data["UniversalTargetParameters"]
             )
         )
@@ -193,7 +195,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.event_bus_v2_parameters
 
         out["event_bus_v2_parameters"] = (
-            capo_eventbridgev2.types.event_bus_v2_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.event_bus_v2_parameters._deserialize_cbor(
                 data["EventBusV2Parameters"]
             )
         )
@@ -201,7 +203,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
         import capo_eventbridgev2.types.msk_parameters
 
         out["msk_parameters"] = (
-            capo_eventbridgev2.types.msk_parameters.deserialize_cbor(
+            capo_eventbridgev2.types.msk_parameters._deserialize_cbor(
                 data["MskParameters"]
             )
         )
@@ -212,7 +214,7 @@ def deserialize_cbor(data: dict) -> InvokeConfiguration:
     return out
 
 
-def redact_sensitive(value: InvokeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lambda_parameters" in value:
         out["lambda_parameters"] = "*** Sensitive Data Redacted ***"

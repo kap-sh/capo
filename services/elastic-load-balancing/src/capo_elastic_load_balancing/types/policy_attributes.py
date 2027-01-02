@@ -11,7 +11,7 @@ PolicyAttributes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PolicyAttributes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing.types.policy_attribute
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing.types.policy_attribute.serialize_query(
+        capo_elastic_load_balancing.types.policy_attribute._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: PolicyAttributes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing.types.policy_attribute
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing.types.policy_attribute.serialize_query(
+        capo_elastic_load_balancing.types.policy_attribute._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

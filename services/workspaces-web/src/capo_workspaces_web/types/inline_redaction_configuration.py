@@ -30,12 +30,12 @@ class InlineRedactionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineRedactionConfiguration) -> dict:
+def _serialize_json(value: InlineRedactionConfiguration) -> dict:
     out: dict = {}
     import capo_workspaces_web.types.inline_redaction_patterns
 
     out["inlineRedactionPatterns"] = (
-        capo_workspaces_web.types.inline_redaction_patterns.serialize_json(
+        capo_workspaces_web.types.inline_redaction_patterns._serialize_json(
             value["inline_redaction_patterns"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_json(value: InlineRedactionConfiguration) -> dict:
         import capo_workspaces_web.types.global_inline_redaction_urls
 
         out["globalEnforcedUrls"] = (
-            capo_workspaces_web.types.global_inline_redaction_urls.serialize_json(
+            capo_workspaces_web.types.global_inline_redaction_urls._serialize_json(
                 value["global_enforced_urls"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: InlineRedactionConfiguration) -> dict:
         import capo_workspaces_web.types.global_inline_redaction_urls
 
         out["globalExemptUrls"] = (
-            capo_workspaces_web.types.global_inline_redaction_urls.serialize_json(
+            capo_workspaces_web.types.global_inline_redaction_urls._serialize_json(
                 value["global_exempt_urls"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_json(value: InlineRedactionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InlineRedactionConfiguration:
+def _deserialize_json(data: dict) -> InlineRedactionConfiguration:
     out: InlineRedactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("inlineRedactionPatterns") is not None:
         import capo_workspaces_web.types.inline_redaction_patterns
 
         out["inline_redaction_patterns"] = (
-            capo_workspaces_web.types.inline_redaction_patterns.deserialize_json(
+            capo_workspaces_web.types.inline_redaction_patterns._deserialize_json(
                 data["inlineRedactionPatterns"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> InlineRedactionConfiguration:
         import capo_workspaces_web.types.global_inline_redaction_urls
 
         out["global_enforced_urls"] = (
-            capo_workspaces_web.types.global_inline_redaction_urls.deserialize_json(
+            capo_workspaces_web.types.global_inline_redaction_urls._deserialize_json(
                 data["globalEnforcedUrls"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> InlineRedactionConfiguration:
         import capo_workspaces_web.types.global_inline_redaction_urls
 
         out["global_exempt_urls"] = (
-            capo_workspaces_web.types.global_inline_redaction_urls.deserialize_json(
+            capo_workspaces_web.types.global_inline_redaction_urls._deserialize_json(
                 data["globalExemptUrls"]
             )
         )
@@ -93,13 +93,13 @@ def deserialize_json(data: dict) -> InlineRedactionConfiguration:
     return out
 
 
-def redact_sensitive(value: InlineRedactionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: InlineRedactionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_redaction_patterns" in value:
         import capo_workspaces_web.types.inline_redaction_patterns
 
         out["inline_redaction_patterns"] = (
-            capo_workspaces_web.types.inline_redaction_patterns.redact_sensitive(
+            capo_workspaces_web.types.inline_redaction_patterns._redact_sensitive(
                 value["inline_redaction_patterns"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(value: InlineRedactionConfiguration) -> dict[str, Any]:
         import capo_workspaces_web.types.global_inline_redaction_urls
 
         out["global_enforced_urls"] = (
-            capo_workspaces_web.types.global_inline_redaction_urls.redact_sensitive(
+            capo_workspaces_web.types.global_inline_redaction_urls._redact_sensitive(
                 value["global_enforced_urls"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(value: InlineRedactionConfiguration) -> dict[str, Any]:
         import capo_workspaces_web.types.global_inline_redaction_urls
 
         out["global_exempt_urls"] = (
-            capo_workspaces_web.types.global_inline_redaction_urls.redact_sensitive(
+            capo_workspaces_web.types.global_inline_redaction_urls._redact_sensitive(
                 value["global_exempt_urls"]
             )
         )

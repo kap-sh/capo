@@ -15,26 +15,26 @@ class FunctionDefaultConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionDefaultConfig) -> dict:
+def _serialize_json(value: FunctionDefaultConfig) -> dict:
     out: dict = {}
     if "execution" in value:
         import capo_greengrass.types.function_default_execution_config
 
         out["Execution"] = (
-            capo_greengrass.types.function_default_execution_config.serialize_json(
+            capo_greengrass.types.function_default_execution_config._serialize_json(
                 value["execution"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FunctionDefaultConfig:
+def _deserialize_json(data: dict) -> FunctionDefaultConfig:
     out: FunctionDefaultConfig = {}  # type: ignore[typeddict-item]
     if data.get("Execution") is not None:
         import capo_greengrass.types.function_default_execution_config
 
         out["execution"] = (
-            capo_greengrass.types.function_default_execution_config.deserialize_json(
+            capo_greengrass.types.function_default_execution_config._deserialize_json(
                 data["Execution"]
             )
         )

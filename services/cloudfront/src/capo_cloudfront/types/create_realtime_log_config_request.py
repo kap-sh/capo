@@ -25,17 +25,17 @@ class CreateRealtimeLogConfigRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateRealtimeLogConfigRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.end_point_list
 
-    capo_cloudfront.types.end_point_list.serialize_xml(
+    capo_cloudfront.types.end_point_list._serialize_xml(
         value["end_points"], el, "EndPoints"
     )
     import capo_cloudfront.types.field_list
 
-    capo_cloudfront.types.field_list.serialize_xml(value["fields"], el, "Fields")
+    capo_cloudfront.types.field_list._serialize_xml(value["fields"], el, "Fields")
     SubElement(el, "Name").text = str(value["name"])
     SubElement(el, "SamplingRate").text = str(value["sampling_rate"])

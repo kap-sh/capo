@@ -19,17 +19,19 @@ class ProxyNetworkUserConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyNetworkUserConfiguration) -> dict:
+def _serialize_cbor(value: ProxyNetworkUserConfiguration) -> dict:
     out: dict = {}
     import capo_elb_proxy.types.proxy_ip_configuration
 
-    out["ipConfiguration"] = capo_elb_proxy.types.proxy_ip_configuration.serialize_cbor(
-        value["ip_configuration"]
+    out["ipConfiguration"] = (
+        capo_elb_proxy.types.proxy_ip_configuration._serialize_cbor(
+            value["ip_configuration"]
+        )
     )
     import capo_elb_proxy.types.proxy_vpc_user_configuration
 
     out["vpcConfiguration"] = (
-        capo_elb_proxy.types.proxy_vpc_user_configuration.serialize_cbor(
+        capo_elb_proxy.types.proxy_vpc_user_configuration._serialize_cbor(
             value["vpc_configuration"]
         )
     )

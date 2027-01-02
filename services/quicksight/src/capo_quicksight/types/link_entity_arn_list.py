@@ -11,9 +11,9 @@ LinkEntityArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkEntityArnList) -> list:
+def _serialize_json(value: LinkEntityArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LinkEntityArnList:
+def _deserialize_json(data: list) -> LinkEntityArnList:
     return [item for item in data if item is not None]

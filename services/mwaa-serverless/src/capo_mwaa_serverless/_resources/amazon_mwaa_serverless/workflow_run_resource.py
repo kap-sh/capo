@@ -97,12 +97,12 @@ class WorkflowRunResource:
             import capo_mwaa_serverless.types.start_workflow_run_request
 
             return (
-                capo_mwaa_serverless.types.start_workflow_run_request.redact_sensitive(
+                capo_mwaa_serverless.types.start_workflow_run_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartWorkflowRun", redact_input=_redact_input),
         )
@@ -168,12 +168,12 @@ class WorkflowRunResource:
             import capo_mwaa_serverless.types.get_workflow_run_response
 
             return (
-                capo_mwaa_serverless.types.get_workflow_run_response.redact_sensitive(
+                capo_mwaa_serverless.types.get_workflow_run_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflowRun", redact_output=_redact_output),
         )
@@ -229,7 +229,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopWorkflowRun")
         )
         input_: capo_mwaa_serverless.types.stop_workflow_run_request.StopWorkflowRunRequest = {
@@ -287,7 +287,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflowRuns")
         )
         input_: capo_mwaa_serverless.types.list_workflow_runs_request.ListWorkflowRunsRequest = {
@@ -369,12 +369,12 @@ class AsyncWorkflowRunResource:
             import capo_mwaa_serverless.types.start_workflow_run_request
 
             return (
-                capo_mwaa_serverless.types.start_workflow_run_request.redact_sensitive(
+                capo_mwaa_serverless.types.start_workflow_run_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartWorkflowRun", redact_input=_redact_input),
         )
@@ -441,12 +441,12 @@ class AsyncWorkflowRunResource:
             import capo_mwaa_serverless.types.get_workflow_run_response
 
             return (
-                capo_mwaa_serverless.types.get_workflow_run_response.redact_sensitive(
+                capo_mwaa_serverless.types.get_workflow_run_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflowRun", redact_output=_redact_output),
         )
@@ -503,7 +503,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopWorkflowRun")
         )
         input_: capo_mwaa_serverless.types.stop_workflow_run_request.StopWorkflowRunRequest = {
@@ -562,7 +562,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflowRuns")
         )
         input_: capo_mwaa_serverless.types.list_workflow_runs_request.ListWorkflowRunsRequest = {

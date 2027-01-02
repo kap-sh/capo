@@ -11,9 +11,9 @@ BillingCycle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingCycle) -> str:
+def _serialize_json(value: BillingCycle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BillingCycle:
+def _deserialize_json(data: str) -> BillingCycle:
     return cast(BillingCycle, data)

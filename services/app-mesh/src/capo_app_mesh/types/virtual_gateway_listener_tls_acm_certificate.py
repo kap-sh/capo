@@ -14,13 +14,13 @@ class VirtualGatewayListenerTlsAcmCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayListenerTlsAcmCertificate) -> dict:
+def _serialize_json(value: VirtualGatewayListenerTlsAcmCertificate) -> dict:
     out: dict = {}
     out["certificateArn"] = value["certificate_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayListenerTlsAcmCertificate:
+def _deserialize_json(data: dict) -> VirtualGatewayListenerTlsAcmCertificate:
     out: VirtualGatewayListenerTlsAcmCertificate = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]

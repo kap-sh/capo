@@ -9,12 +9,12 @@ Lineage: TypeAlias = list["capo_guardduty.types.lineage_object.LineageObject"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Lineage:
+def _deserialize_json(data: list) -> Lineage:
     import capo_guardduty.types.lineage_object
 
     out: Lineage = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.lineage_object.deserialize_json(item))
+        out.append(capo_guardduty.types.lineage_object._deserialize_json(item))
     return out

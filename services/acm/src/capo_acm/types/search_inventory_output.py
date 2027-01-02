@@ -21,13 +21,13 @@ class SearchInventoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchInventoryOutput:
+def _deserialize_aws_json_1_1(data: dict) -> SearchInventoryOutput:
     out: SearchInventoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("Certificates") is not None:
         import capo_acm.types.inventory_certificate_list
 
         out["certificates"] = (
-            capo_acm.types.inventory_certificate_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_certificate_list._deserialize_aws_json_1_1(
                 data["Certificates"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchInventoryOutput:
         import capo_acm.types.total_count_relation
 
         out["total_count_relation"] = (
-            capo_acm.types.total_count_relation.deserialize_aws_json_1_1(
+            capo_acm.types.total_count_relation._deserialize_aws_json_1_1(
                 data["TotalCountRelation"]
             )
         )

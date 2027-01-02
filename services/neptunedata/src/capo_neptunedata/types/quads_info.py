@@ -22,36 +22,36 @@ class QuadsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuadsInfo:
+def _deserialize_json(data: dict) -> QuadsInfo:
     out: QuadsInfo = {}  # type: ignore[typeddict-item]
     if data.get("SPOG") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["spog"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["spog"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["SPOG"]
         )
     if data.get("POGS") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["pogs"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["pogs"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["POGS"]
         )
     if data.get("GPSO") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["gpso"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["gpso"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["GPSO"]
         )
     if data.get("OSGP") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["osgp"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["osgp"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["OSGP"]
         )
     if data.get("PZSOG") is not None:
         import capo_neptunedata.types.storage_metrics
 
-        out["pzsog"] = capo_neptunedata.types.storage_metrics.deserialize_json(
+        out["pzsog"] = capo_neptunedata.types.storage_metrics._deserialize_json(
             data["PZSOG"]
         )
     return out

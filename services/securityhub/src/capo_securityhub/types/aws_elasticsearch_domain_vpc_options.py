@@ -27,13 +27,13 @@ class AwsElasticsearchDomainVPCOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainVPCOptions) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainVPCOptions) -> dict:
     out: dict = {}
     if "availability_zones" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["AvailabilityZones"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["availability_zones"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: AwsElasticsearchDomainVPCOptions) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroupIds"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["SubnetIds"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["SubnetIds"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["subnet_ids"]
         )
     if "vpc_id" in value:
@@ -56,13 +56,13 @@ def serialize_json(value: AwsElasticsearchDomainVPCOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainVPCOptions:
+def _deserialize_json(data: dict) -> AwsElasticsearchDomainVPCOptions:
     out: AwsElasticsearchDomainVPCOptions = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZones") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["availability_zones"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AwsElasticsearchDomainVPCOptions:
         import capo_securityhub.types.non_empty_string_list
 
         out["security_group_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AwsElasticsearchDomainVPCOptions:
         import capo_securityhub.types.non_empty_string_list
 
         out["subnet_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SubnetIds"]
             )
         )

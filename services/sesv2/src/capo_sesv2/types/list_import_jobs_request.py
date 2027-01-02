@@ -22,13 +22,13 @@ class ListImportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportJobsRequest) -> dict:
+def _serialize_json(value: ListImportJobsRequest) -> dict:
     out: dict = {}
     if "import_destination_type" in value:
         import capo_sesv2.types.import_destination_type
 
         out["ImportDestinationType"] = (
-            capo_sesv2.types.import_destination_type.serialize_json(
+            capo_sesv2.types.import_destination_type._serialize_json(
                 value["import_destination_type"]
             )
         )

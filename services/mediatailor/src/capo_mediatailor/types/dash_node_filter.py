@@ -9,9 +9,9 @@ DashNodeFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashNodeFilter) -> str:
+def _serialize_json(value: DashNodeFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashNodeFilter:
+def _deserialize_json(data: str) -> DashNodeFilter:
     return cast(DashNodeFilter, data)

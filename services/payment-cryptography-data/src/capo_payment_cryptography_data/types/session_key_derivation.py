@@ -58,7 +58,7 @@ SessionKeyDerivation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionKeyDerivation) -> dict:
+def _serialize_json(value: SessionKeyDerivation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SessionKeyDerivation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         import capo_payment_cryptography_data.types.session_key_emv_common
 
         return {
-            "EmvCommon": capo_payment_cryptography_data.types.session_key_emv_common.serialize_json(
+            "EmvCommon": capo_payment_cryptography_data.types.session_key_emv_common._serialize_json(
                 value["EmvCommon"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         import capo_payment_cryptography_data.types.session_key_mastercard
 
         return {
-            "Mastercard": capo_payment_cryptography_data.types.session_key_mastercard.serialize_json(
+            "Mastercard": capo_payment_cryptography_data.types.session_key_mastercard._serialize_json(
                 value["Mastercard"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         import capo_payment_cryptography_data.types.session_key_emv2000
 
         return {
-            "Emv2000": capo_payment_cryptography_data.types.session_key_emv2000.serialize_json(
+            "Emv2000": capo_payment_cryptography_data.types.session_key_emv2000._serialize_json(
                 value["Emv2000"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         import capo_payment_cryptography_data.types.session_key_amex
 
         return {
-            "Amex": capo_payment_cryptography_data.types.session_key_amex.serialize_json(
+            "Amex": capo_payment_cryptography_data.types.session_key_amex._serialize_json(
                 value["Amex"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         import capo_payment_cryptography_data.types.session_key_visa
 
         return {
-            "Visa": capo_payment_cryptography_data.types.session_key_visa.serialize_json(
+            "Visa": capo_payment_cryptography_data.types.session_key_visa._serialize_json(
                 value["Visa"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         import capo_payment_cryptography_data.types.session_key_union_pay
 
         return {
-            "UnionPay": capo_payment_cryptography_data.types.session_key_union_pay.serialize_json(
+            "UnionPay": capo_payment_cryptography_data.types.session_key_union_pay._serialize_json(
                 value["UnionPay"]
             )
         }
@@ -115,13 +115,13 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         raise SerializationError("SessionKeyDerivation: no variant present")
 
 
-def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
+def _redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "EmvCommon" in value:
         import capo_payment_cryptography_data.types.session_key_emv_common
 
         out["EmvCommon"] = (
-            capo_payment_cryptography_data.types.session_key_emv_common.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_emv_common._redact_sensitive(
                 value["EmvCommon"]
             )
         )
@@ -129,7 +129,7 @@ def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_mastercard
 
         out["Mastercard"] = (
-            capo_payment_cryptography_data.types.session_key_mastercard.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_mastercard._redact_sensitive(
                 value["Mastercard"]
             )
         )
@@ -137,7 +137,7 @@ def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_emv2000
 
         out["Emv2000"] = (
-            capo_payment_cryptography_data.types.session_key_emv2000.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_emv2000._redact_sensitive(
                 value["Emv2000"]
             )
         )
@@ -145,7 +145,7 @@ def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_amex
 
         out["Amex"] = (
-            capo_payment_cryptography_data.types.session_key_amex.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_amex._redact_sensitive(
                 value["Amex"]
             )
         )
@@ -153,7 +153,7 @@ def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_visa
 
         out["Visa"] = (
-            capo_payment_cryptography_data.types.session_key_visa.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_visa._redact_sensitive(
                 value["Visa"]
             )
         )
@@ -161,7 +161,7 @@ def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_union_pay
 
         out["UnionPay"] = (
-            capo_payment_cryptography_data.types.session_key_union_pay.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_union_pay._redact_sensitive(
                 value["UnionPay"]
             )
         )

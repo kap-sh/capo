@@ -7,5 +7,5 @@ PartBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PartBlob:
+def _deserialize_json(data: str) -> PartBlob:
     return base64.b64decode(data)

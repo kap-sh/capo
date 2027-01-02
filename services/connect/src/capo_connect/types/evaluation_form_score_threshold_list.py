@@ -11,18 +11,18 @@ EvaluationFormScoreThresholdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormScoreThresholdList) -> list:
+def _serialize_json(value: EvaluationFormScoreThresholdList) -> list:
     import capo_connect.types.evaluation_form_score_threshold
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.evaluation_form_score_threshold.serialize_json(item)
+            capo_connect.types.evaluation_form_score_threshold._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationFormScoreThresholdList:
+def _deserialize_json(data: list) -> EvaluationFormScoreThresholdList:
     import capo_connect.types.evaluation_form_score_threshold
 
     out: EvaluationFormScoreThresholdList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> EvaluationFormScoreThresholdList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_score_threshold.deserialize_json(item)
+            capo_connect.types.evaluation_form_score_threshold._deserialize_json(item)
         )
     return out

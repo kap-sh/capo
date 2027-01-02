@@ -11,20 +11,20 @@ ExtendedKeyUsageList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendedKeyUsageList) -> list:
+def _serialize_aws_json_1_1(value: ExtendedKeyUsageList) -> list:
     import capo_acm_pca.types.extended_key_usage
 
     out: list = []
     for item in value:
-        out.append(capo_acm_pca.types.extended_key_usage.serialize_aws_json_1_1(item))
+        out.append(capo_acm_pca.types.extended_key_usage._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtendedKeyUsageList) -> list:
+def _serialize_cbor(value: ExtendedKeyUsageList) -> list:
     import capo_acm_pca.types.extended_key_usage
 
     out: list = []
     for item in value:
-        out.append(capo_acm_pca.types.extended_key_usage.serialize_cbor(item))
+        out.append(capo_acm_pca.types.extended_key_usage._serialize_cbor(item))
     return out

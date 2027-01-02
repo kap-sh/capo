@@ -31,7 +31,7 @@ class GetPackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPackageResponse:
+def _deserialize_json(data: dict) -> GetPackageResponse:
     out: GetPackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:
         out["package_name"] = data["packageName"]
@@ -44,19 +44,19 @@ def deserialize_json(data: dict) -> GetPackageResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.last_modified_date
 
-        out["last_modified_date"] = capo_iot.types.last_modified_date.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.last_modified_date._deserialize_json(
             data["lastModifiedDate"]
         )
     return out
 
 
-def redact_sensitive(value: GetPackageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPackageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

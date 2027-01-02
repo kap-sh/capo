@@ -22,21 +22,21 @@ class SignResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SignResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SignResponse:
     out: SignResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("Signature") is not None:
         import capo_kms.types.ciphertext_type
 
-        out["signature"] = capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+        out["signature"] = capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
             data["Signature"]
         )
     if data.get("SigningAlgorithm") is not None:
         import capo_kms.types.signing_algorithm_spec
 
         out["signing_algorithm"] = (
-            capo_kms.types.signing_algorithm_spec.deserialize_aws_json_1_1(
+            capo_kms.types.signing_algorithm_spec._deserialize_aws_json_1_1(
                 data["SigningAlgorithm"]
             )
         )

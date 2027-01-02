@@ -52,13 +52,13 @@ class MonitoringJobDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
     out: dict = {}
     if "baseline_config" in value:
         import capo_sagemaker.types.monitoring_baseline_config
 
         out["BaselineConfig"] = (
-            capo_sagemaker.types.monitoring_baseline_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_baseline_config._serialize_aws_json_1_1(
                 value["baseline_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.monitoring_inputs
 
         out["MonitoringInputs"] = (
-            capo_sagemaker.types.monitoring_inputs.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_inputs._serialize_aws_json_1_1(
                 value["monitoring_inputs"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.monitoring_output_config
 
         out["MonitoringOutputConfig"] = (
-            capo_sagemaker.types.monitoring_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_output_config._serialize_aws_json_1_1(
                 value["monitoring_output_config"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.monitoring_resources
 
         out["MonitoringResources"] = (
-            capo_sagemaker.types.monitoring_resources.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_resources._serialize_aws_json_1_1(
                 value["monitoring_resources"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.monitoring_app_specification
 
         out["MonitoringAppSpecification"] = (
-            capo_sagemaker.types.monitoring_app_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_app_specification._serialize_aws_json_1_1(
                 value["monitoring_app_specification"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.monitoring_stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.monitoring_stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
         import capo_sagemaker.types.network_config
 
         out["NetworkConfig"] = (
-            capo_sagemaker.types.network_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.network_config._serialize_aws_json_1_1(
                 value["network_config"]
             )
         )
@@ -123,13 +123,13 @@ def serialize_aws_json_1_1(value: MonitoringJobDefinition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
     out: MonitoringJobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("BaselineConfig") is not None:
         import capo_sagemaker.types.monitoring_baseline_config
 
         out["baseline_config"] = (
-            capo_sagemaker.types.monitoring_baseline_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_baseline_config._deserialize_aws_json_1_1(
                 data["BaselineConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.monitoring_inputs
 
         out["monitoring_inputs"] = (
-            capo_sagemaker.types.monitoring_inputs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_inputs._deserialize_aws_json_1_1(
                 data["MonitoringInputs"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.monitoring_output_config
 
         out["monitoring_output_config"] = (
-            capo_sagemaker.types.monitoring_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_output_config._deserialize_aws_json_1_1(
                 data["MonitoringOutputConfig"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.monitoring_resources
 
         out["monitoring_resources"] = (
-            capo_sagemaker.types.monitoring_resources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_resources._deserialize_aws_json_1_1(
                 data["MonitoringResources"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.monitoring_app_specification
 
         out["monitoring_app_specification"] = (
-            capo_sagemaker.types.monitoring_app_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_app_specification._deserialize_aws_json_1_1(
                 data["MonitoringAppSpecification"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.monitoring_stopping_condition
 
         out["stopping_condition"] = (
-            capo_sagemaker.types.monitoring_stopping_condition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_stopping_condition._deserialize_aws_json_1_1(
                 data["StoppingCondition"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinition:
         import capo_sagemaker.types.network_config
 
         out["network_config"] = (
-            capo_sagemaker.types.network_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.network_config._deserialize_aws_json_1_1(
                 data["NetworkConfig"]
             )
         )

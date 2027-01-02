@@ -25,7 +25,7 @@ class AwsWafWebAclDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafWebAclDetails) -> dict:
+def _serialize_json(value: AwsWafWebAclDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsWafWebAclDetails) -> dict:
     if "rules" in value:
         import capo_securityhub.types.aws_waf_web_acl_rule_list
 
-        out["Rules"] = capo_securityhub.types.aws_waf_web_acl_rule_list.serialize_json(
+        out["Rules"] = capo_securityhub.types.aws_waf_web_acl_rule_list._serialize_json(
             value["rules"]
         )
     if "web_acl_id" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: AwsWafWebAclDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafWebAclDetails:
+def _deserialize_json(data: dict) -> AwsWafWebAclDetails:
     out: AwsWafWebAclDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AwsWafWebAclDetails:
         import capo_securityhub.types.aws_waf_web_acl_rule_list
 
         out["rules"] = (
-            capo_securityhub.types.aws_waf_web_acl_rule_list.deserialize_json(
+            capo_securityhub.types.aws_waf_web_acl_rule_list._deserialize_json(
                 data["Rules"]
             )
         )

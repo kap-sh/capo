@@ -24,13 +24,13 @@ class ControlScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlScope) -> dict:
+def _serialize_json(value: ControlScope) -> dict:
     out: dict = {}
     if "compliance_resource_ids" in value:
         import capo_backup.types.compliance_resource_id_list
 
         out["ComplianceResourceIds"] = (
-            capo_backup.types.compliance_resource_id_list.serialize_json(
+            capo_backup.types.compliance_resource_id_list._serialize_json(
                 value["compliance_resource_ids"]
             )
         )
@@ -38,24 +38,24 @@ def serialize_json(value: ControlScope) -> dict:
         import capo_backup.types.resource_type_list
 
         out["ComplianceResourceTypes"] = (
-            capo_backup.types.resource_type_list.serialize_json(
+            capo_backup.types.resource_type_list._serialize_json(
                 value["compliance_resource_types"]
             )
         )
     if "tags" in value:
         import capo_backup.types.string_map
 
-        out["Tags"] = capo_backup.types.string_map.serialize_json(value["tags"])
+        out["Tags"] = capo_backup.types.string_map._serialize_json(value["tags"])
     return out
 
 
-def deserialize_json(data: dict) -> ControlScope:
+def _deserialize_json(data: dict) -> ControlScope:
     out: ControlScope = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceResourceIds") is not None:
         import capo_backup.types.compliance_resource_id_list
 
         out["compliance_resource_ids"] = (
-            capo_backup.types.compliance_resource_id_list.deserialize_json(
+            capo_backup.types.compliance_resource_id_list._deserialize_json(
                 data["ComplianceResourceIds"]
             )
         )
@@ -63,12 +63,12 @@ def deserialize_json(data: dict) -> ControlScope:
         import capo_backup.types.resource_type_list
 
         out["compliance_resource_types"] = (
-            capo_backup.types.resource_type_list.deserialize_json(
+            capo_backup.types.resource_type_list._deserialize_json(
                 data["ComplianceResourceTypes"]
             )
         )
     if data.get("Tags") is not None:
         import capo_backup.types.string_map
 
-        out["tags"] = capo_backup.types.string_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_backup.types.string_map._deserialize_json(data["Tags"])
     return out

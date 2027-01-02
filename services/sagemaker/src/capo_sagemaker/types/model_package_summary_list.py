@@ -11,7 +11,7 @@ ModelPackageSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelPackageSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ModelPackageSummaryList:
     import capo_sagemaker.types.model_package_summary
 
     out: ModelPackageSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ModelPackageSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_package_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.model_package_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -36,7 +36,7 @@ class Document(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Document) -> dict:
+def _serialize_aws_json_1_0(value: Document) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "group_id" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: Document) -> dict:
         import capo_kendra_ranking.types.title_tokens_list
 
         out["TokenizedTitle"] = (
-            capo_kendra_ranking.types.title_tokens_list.serialize_aws_json_1_0(
+            capo_kendra_ranking.types.title_tokens_list._serialize_aws_json_1_0(
                 value["tokenized_title"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: Document) -> dict:
         import capo_kendra_ranking.types.body_tokens_list
 
         out["TokenizedBody"] = (
-            capo_kendra_ranking.types.body_tokens_list.serialize_aws_json_1_0(
+            capo_kendra_ranking.types.body_tokens_list._serialize_aws_json_1_0(
                 value["tokenized_body"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: Document) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Document) -> dict:
+def _serialize_cbor(value: Document) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "group_id" in value:
@@ -87,7 +87,7 @@ def serialize_cbor(value: Document) -> dict:
         import capo_kendra_ranking.types.title_tokens_list
 
         out["TokenizedTitle"] = (
-            capo_kendra_ranking.types.title_tokens_list.serialize_cbor(
+            capo_kendra_ranking.types.title_tokens_list._serialize_cbor(
                 value["tokenized_title"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_cbor(value: Document) -> dict:
         import capo_kendra_ranking.types.body_tokens_list
 
         out["TokenizedBody"] = (
-            capo_kendra_ranking.types.body_tokens_list.serialize_cbor(
+            capo_kendra_ranking.types.body_tokens_list._serialize_cbor(
                 value["tokenized_body"]
             )
         )

@@ -11,20 +11,20 @@ ShadowModelVariantConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShadowModelVariantConfigList) -> list:
+def _serialize_aws_json_1_1(value: ShadowModelVariantConfigList) -> list:
     import capo_sagemaker.types.shadow_model_variant_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.shadow_model_variant_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.shadow_model_variant_config._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ShadowModelVariantConfigList:
+def _deserialize_aws_json_1_1(data: list) -> ShadowModelVariantConfigList:
     import capo_sagemaker.types.shadow_model_variant_config
 
     out: ShadowModelVariantConfigList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ShadowModelVariantConfigList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.shadow_model_variant_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.shadow_model_variant_config._deserialize_aws_json_1_1(
                 item
             )
         )

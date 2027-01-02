@@ -20,20 +20,20 @@ class GetUsageStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUsageStatisticsResponse:
+def _deserialize_json(data: dict) -> GetUsageStatisticsResponse:
     out: GetUsageStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("records") is not None:
         import capo_macie2.types.__list_of_usage_record
 
-        out["records"] = capo_macie2.types.__list_of_usage_record.deserialize_json(
+        out["records"] = capo_macie2.types.__list_of_usage_record._deserialize_json(
             data["records"]
         )
     if data.get("timeRange") is not None:
         import capo_macie2.types.time_range
 
-        out["time_range"] = capo_macie2.types.time_range.deserialize_json(
+        out["time_range"] = capo_macie2.types.time_range._deserialize_json(
             data["timeRange"]
         )
     return out

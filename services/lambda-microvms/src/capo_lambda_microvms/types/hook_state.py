@@ -10,9 +10,9 @@ HookState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HookState) -> str:
+def _serialize_json(value: HookState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HookState:
+def _deserialize_json(data: str) -> HookState:
     return cast(HookState, data)

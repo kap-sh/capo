@@ -11,20 +11,20 @@ RepositoryTriggerEventList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryTriggerEventList) -> list:
+def _serialize_aws_json_1_1(value: RepositoryTriggerEventList) -> list:
     import capo_codecommit.types.repository_trigger_event_enum
 
     out: list = []
     for item in value:
         out.append(
-            capo_codecommit.types.repository_trigger_event_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.repository_trigger_event_enum._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RepositoryTriggerEventList:
+def _deserialize_aws_json_1_1(data: list) -> RepositoryTriggerEventList:
     import capo_codecommit.types.repository_trigger_event_enum
 
     out: RepositoryTriggerEventList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> RepositoryTriggerEventList:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.repository_trigger_event_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_trigger_event_enum._deserialize_aws_json_1_1(
                 item
             )
         )

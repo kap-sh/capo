@@ -22,7 +22,7 @@ class ClientData(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ClientData, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_ec2_query(
     if "upload_end" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["upload_end"], pairs, f"{key_prefix}UploadEnd"
         )
     if "upload_size" in value:
@@ -52,6 +52,6 @@ def serialize_ec2_query(
     if "upload_start" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["upload_start"], pairs, f"{key_prefix}UploadStart"
         )

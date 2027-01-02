@@ -14,7 +14,7 @@ class UpdateScheduledReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateScheduledReportResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateScheduledReportResponse:
     out: UpdateScheduledReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

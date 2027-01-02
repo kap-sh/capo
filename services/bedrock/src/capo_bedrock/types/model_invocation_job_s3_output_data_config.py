@@ -20,7 +20,7 @@ class ModelInvocationJobS3OutputDataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInvocationJobS3OutputDataConfig) -> dict:
+def _serialize_json(value: ModelInvocationJobS3OutputDataConfig) -> dict:
     out: dict = {}
     out["s3Uri"] = value["s3_uri"]
     if "s3_encryption_key_id" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: ModelInvocationJobS3OutputDataConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ModelInvocationJobS3OutputDataConfig:
+def _deserialize_json(data: dict) -> ModelInvocationJobS3OutputDataConfig:
     out: ModelInvocationJobS3OutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:
         out["s3_uri"] = data["s3Uri"]

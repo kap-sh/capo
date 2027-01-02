@@ -9,5 +9,5 @@ MemoryRecordStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MemoryRecordStatus:
+def _deserialize_json(data: str) -> MemoryRecordStatus:
     return cast(MemoryRecordStatus, data)

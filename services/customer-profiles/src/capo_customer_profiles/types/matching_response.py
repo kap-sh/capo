@@ -27,7 +27,7 @@ class MatchingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchingResponse:
+def _deserialize_json(data: dict) -> MatchingResponse:
     out: MatchingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> MatchingResponse:
         import capo_customer_profiles.types.job_schedule
 
         out["job_schedule"] = (
-            capo_customer_profiles.types.job_schedule.deserialize_json(
+            capo_customer_profiles.types.job_schedule._deserialize_json(
                 data["JobSchedule"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> MatchingResponse:
         import capo_customer_profiles.types.auto_merging
 
         out["auto_merging"] = (
-            capo_customer_profiles.types.auto_merging.deserialize_json(
+            capo_customer_profiles.types.auto_merging._deserialize_json(
                 data["AutoMerging"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> MatchingResponse:
         import capo_customer_profiles.types.exporting_config
 
         out["exporting_config"] = (
-            capo_customer_profiles.types.exporting_config.deserialize_json(
+            capo_customer_profiles.types.exporting_config._deserialize_json(
                 data["ExportingConfig"]
             )
         )

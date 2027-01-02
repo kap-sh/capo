@@ -11,5 +11,5 @@ DeliverabilityDashboardAccountStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeliverabilityDashboardAccountStatus:
+def _deserialize_json(data: str) -> DeliverabilityDashboardAccountStatus:
     return cast(DeliverabilityDashboardAccountStatus, data)

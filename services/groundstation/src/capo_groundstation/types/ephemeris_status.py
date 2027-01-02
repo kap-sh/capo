@@ -13,9 +13,9 @@ EphemerisStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisStatus) -> str:
+def _serialize_json(value: EphemerisStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EphemerisStatus:
+def _deserialize_json(data: str) -> EphemerisStatus:
     return cast(EphemerisStatus, data)

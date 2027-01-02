@@ -43,7 +43,7 @@ class CreateCsvClassifierRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCsvClassifierRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCsvClassifierRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "delimiter" in value:
@@ -54,14 +54,14 @@ def serialize_aws_json_1_1(value: CreateCsvClassifierRequest) -> dict:
         import capo_glue.types.csv_header_option
 
         out["ContainsHeader"] = (
-            capo_glue.types.csv_header_option.serialize_aws_json_1_1(
+            capo_glue.types.csv_header_option._serialize_aws_json_1_1(
                 value["contains_header"]
             )
         )
     if "header" in value:
         import capo_glue.types.csv_header
 
-        out["Header"] = capo_glue.types.csv_header.serialize_aws_json_1_1(
+        out["Header"] = capo_glue.types.csv_header._serialize_aws_json_1_1(
             value["header"]
         )
     if "disable_value_trimming" in value:
@@ -74,14 +74,14 @@ def serialize_aws_json_1_1(value: CreateCsvClassifierRequest) -> dict:
         import capo_glue.types.custom_datatypes
 
         out["CustomDatatypes"] = (
-            capo_glue.types.custom_datatypes.serialize_aws_json_1_1(
+            capo_glue.types.custom_datatypes._serialize_aws_json_1_1(
                 value["custom_datatypes"]
             )
         )
     if "serde" in value:
         import capo_glue.types.csv_serde_option
 
-        out["Serde"] = capo_glue.types.csv_serde_option.serialize_aws_json_1_1(
+        out["Serde"] = capo_glue.types.csv_serde_option._serialize_aws_json_1_1(
             value["serde"]
         )
     return out

@@ -29,12 +29,12 @@ EncryptionState: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EncryptionState:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionState:
     if data.get("kmsEncryptionState") is not None:
         import capo_verifiedpermissions.types.kms_encryption_state
 
         return {
-            "kmsEncryptionState": capo_verifiedpermissions.types.kms_encryption_state.deserialize_aws_json_1_0(
+            "kmsEncryptionState": capo_verifiedpermissions.types.kms_encryption_state._deserialize_aws_json_1_0(
                 data["kmsEncryptionState"]
             )
         }

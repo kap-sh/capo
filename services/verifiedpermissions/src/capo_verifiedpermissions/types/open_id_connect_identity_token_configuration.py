@@ -17,28 +17,28 @@ class OpenIdConnectIdentityTokenConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectIdentityTokenConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: OpenIdConnectIdentityTokenConfiguration) -> dict:
     out: dict = {}
     out["principalIdClaim"] = value.get("principal_id_claim", "sub")
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
         out["clientIds"] = (
-            capo_verifiedpermissions.types.client_ids.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.client_ids._serialize_aws_json_1_0(
                 value["client_ids"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpenIdConnectIdentityTokenConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: OpenIdConnectIdentityTokenConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal_id_claim" in value:
         out["principal_id_claim"] = "*** Sensitive Data Redacted ***"
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
-        out["client_ids"] = capo_verifiedpermissions.types.client_ids.redact_sensitive(
+        out["client_ids"] = capo_verifiedpermissions.types.client_ids._redact_sensitive(
             value["client_ids"]
         )
     return out

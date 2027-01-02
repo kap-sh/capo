@@ -20,36 +20,38 @@ class Invitation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Invitation) -> dict:
+def _serialize_aws_json_1_0(value: Invitation) -> dict:
     out: dict = {}
     out["Message"] = value["message"]
     import capo_partnercentral_selling.types.receiver
 
-    out["Receiver"] = capo_partnercentral_selling.types.receiver.serialize_aws_json_1_0(
-        value["receiver"]
+    out["Receiver"] = (
+        capo_partnercentral_selling.types.receiver._serialize_aws_json_1_0(
+            value["receiver"]
+        )
     )
     import capo_partnercentral_selling.types.payload
 
-    out["Payload"] = capo_partnercentral_selling.types.payload.serialize_aws_json_1_0(
+    out["Payload"] = capo_partnercentral_selling.types.payload._serialize_aws_json_1_0(
         value["payload"]
     )
     return out
 
 
-def redact_sensitive(value: Invitation) -> dict[str, Any]:
+def _redact_sensitive(value: Invitation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"
     if "receiver" in value:
         import capo_partnercentral_selling.types.receiver
 
-        out["receiver"] = capo_partnercentral_selling.types.receiver.redact_sensitive(
+        out["receiver"] = capo_partnercentral_selling.types.receiver._redact_sensitive(
             value["receiver"]
         )
     if "payload" in value:
         import capo_partnercentral_selling.types.payload
 
-        out["payload"] = capo_partnercentral_selling.types.payload.redact_sensitive(
+        out["payload"] = capo_partnercentral_selling.types.payload._redact_sensitive(
             value["payload"]
         )
     return out

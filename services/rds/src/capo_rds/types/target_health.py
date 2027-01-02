@@ -22,18 +22,18 @@ class TargetHealth(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetHealth:
+def _deserialize_query(el: Element) -> TargetHealth:
     out: TargetHealth = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")
     if child_state is not None:
         import capo_rds.types.target_state
 
-        out["state"] = capo_rds.types.target_state.deserialize_query(child_state)
+        out["state"] = capo_rds.types.target_state._deserialize_query(child_state)
     child_reason = el.find("Reason")
     if child_reason is not None:
         import capo_rds.types.target_health_reason
 
-        out["reason"] = capo_rds.types.target_health_reason.deserialize_query(
+        out["reason"] = capo_rds.types.target_health_reason._deserialize_query(
             child_reason
         )
     child_description = el.find("Description")

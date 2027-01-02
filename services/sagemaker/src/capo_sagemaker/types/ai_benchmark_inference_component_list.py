@@ -11,20 +11,20 @@ AIBenchmarkInferenceComponentList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkInferenceComponentList) -> list:
+def _serialize_aws_json_1_1(value: AIBenchmarkInferenceComponentList) -> list:
     import capo_sagemaker.types.ai_benchmark_inference_component
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.ai_benchmark_inference_component.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_inference_component._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AIBenchmarkInferenceComponentList:
+def _deserialize_aws_json_1_1(data: list) -> AIBenchmarkInferenceComponentList:
     import capo_sagemaker.types.ai_benchmark_inference_component
 
     out: AIBenchmarkInferenceComponentList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AIBenchmarkInferenceComponentList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_benchmark_inference_component.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_inference_component._deserialize_aws_json_1_1(
                 item
             )
         )

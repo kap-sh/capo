@@ -22,7 +22,7 @@ class CreateWebACLMigrationStackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWebACLMigrationStackRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWebACLMigrationStackRequest) -> dict:
     out: dict = {}
     out["WebACLId"] = value["web_acl_id"]
     out["S3BucketName"] = value["s3_bucket_name"]

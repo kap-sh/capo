@@ -18,20 +18,20 @@ class SloObjective(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloObjective) -> dict:
+def _serialize_cbor(value: SloObjective) -> dict:
     out: dict = {}
     out["target"] = value["target"]
     if "warning_budget_consumed_ratio" in value:
         out["warningBudgetConsumedRatio"] = value["warning_budget_consumed_ratio"]
     import capo_cloudwatchomni.types.slo_time_window
 
-    out["timeWindow"] = capo_cloudwatchomni.types.slo_time_window.serialize_cbor(
+    out["timeWindow"] = capo_cloudwatchomni.types.slo_time_window._serialize_cbor(
         value["time_window"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> SloObjective:
+def _deserialize_cbor(data: dict) -> SloObjective:
     out: SloObjective = {}  # type: ignore[typeddict-item]
     if data.get("target") is not None:
         out["target"] = float(data["target"])
@@ -42,8 +42,10 @@ def deserialize_cbor(data: dict) -> SloObjective:
     if data.get("timeWindow") is not None:
         import capo_cloudwatchomni.types.slo_time_window
 
-        out["time_window"] = capo_cloudwatchomni.types.slo_time_window.deserialize_cbor(
-            data["timeWindow"]
+        out["time_window"] = (
+            capo_cloudwatchomni.types.slo_time_window._deserialize_cbor(
+                data["timeWindow"]
+            )
         )
     else:
         out["time_window"] = {"$unknown": {"name": ""}}

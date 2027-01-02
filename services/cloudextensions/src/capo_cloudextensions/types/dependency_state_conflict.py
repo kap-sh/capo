@@ -15,7 +15,7 @@ class DependencyStateConflict(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DependencyStateConflict:
+def _deserialize_json(data: dict) -> DependencyStateConflict:
     out: DependencyStateConflict = {}  # type: ignore[typeddict-item]
     if data.get("dependency") is not None:
         out["dependency"] = data["dependency"]

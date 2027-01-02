@@ -30,13 +30,13 @@ class GetLambdaFunctionRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetLambdaFunctionRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetLambdaFunctionRecommendationsRequest) -> dict:
     out: dict = {}
     if "function_arns" in value:
         import capo_compute_optimizer.types.function_arns
 
         out["functionArns"] = (
-            capo_compute_optimizer.types.function_arns.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.function_arns._serialize_aws_json_1_0(
                 value["function_arns"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: GetLambdaFunctionRecommendationsRequest) -> di
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: GetLambdaFunctionRecommendationsRequest) -> di
         import capo_compute_optimizer.types.lambda_function_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.lambda_function_recommendation_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_recommendation_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -64,25 +64,27 @@ def serialize_aws_json_1_0(value: GetLambdaFunctionRecommendationsRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetLambdaFunctionRecommendationsRequest) -> dict:
+def _serialize_cbor(value: GetLambdaFunctionRecommendationsRequest) -> dict:
     out: dict = {}
     if "function_arns" in value:
         import capo_compute_optimizer.types.function_arns
 
-        out["functionArns"] = capo_compute_optimizer.types.function_arns.serialize_cbor(
-            value["function_arns"]
+        out["functionArns"] = (
+            capo_compute_optimizer.types.function_arns._serialize_cbor(
+                value["function_arns"]
+            )
         )
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "filters" in value:
         import capo_compute_optimizer.types.lambda_function_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.lambda_function_recommendation_filters.serialize_cbor(
+            capo_compute_optimizer.types.lambda_function_recommendation_filters._serialize_cbor(
                 value["filters"]
             )
         )

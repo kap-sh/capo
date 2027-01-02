@@ -30,13 +30,13 @@ class RecommendationDisruptionCompliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationDisruptionCompliance:
+def _deserialize_json(data: dict) -> RecommendationDisruptionCompliance:
     out: RecommendationDisruptionCompliance = {}  # type: ignore[typeddict-item]
     if data.get("expectedComplianceStatus") is not None:
         import capo_resiliencehub.types.compliance_status
 
         out["expected_compliance_status"] = (
-            capo_resiliencehub.types.compliance_status.deserialize_json(
+            capo_resiliencehub.types.compliance_status._deserialize_json(
                 data["expectedComplianceStatus"]
             )
         )

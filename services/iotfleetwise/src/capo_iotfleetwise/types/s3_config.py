@@ -25,20 +25,20 @@ class S3Config(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3Config) -> dict:
+def _serialize_aws_json_1_0(value: S3Config) -> dict:
     out: dict = {}
     out["bucketArn"] = value["bucket_arn"]
     if "data_format" in value:
         import capo_iotfleetwise.types.data_format
 
-        out["dataFormat"] = capo_iotfleetwise.types.data_format.serialize_aws_json_1_0(
+        out["dataFormat"] = capo_iotfleetwise.types.data_format._serialize_aws_json_1_0(
             value["data_format"]
         )
     if "storage_compression_format" in value:
         import capo_iotfleetwise.types.storage_compression_format
 
         out["storageCompressionFormat"] = (
-            capo_iotfleetwise.types.storage_compression_format.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.storage_compression_format._serialize_aws_json_1_0(
                 value["storage_compression_format"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: S3Config) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> S3Config:
+def _deserialize_aws_json_1_0(data: dict) -> S3Config:
     out: S3Config = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> S3Config:
         import capo_iotfleetwise.types.data_format
 
         out["data_format"] = (
-            capo_iotfleetwise.types.data_format.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_format._deserialize_aws_json_1_0(
                 data["dataFormat"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> S3Config:
         import capo_iotfleetwise.types.storage_compression_format
 
         out["storage_compression_format"] = (
-            capo_iotfleetwise.types.storage_compression_format.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.storage_compression_format._deserialize_aws_json_1_0(
                 data["storageCompressionFormat"]
             )
         )

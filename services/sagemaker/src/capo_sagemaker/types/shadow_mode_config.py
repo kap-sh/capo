@@ -21,7 +21,7 @@ class ShadowModeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShadowModeConfig) -> dict:
+def _serialize_aws_json_1_1(value: ShadowModeConfig) -> dict:
     out: dict = {}
     if "source_model_variant_name" in value:
         out["SourceModelVariantName"] = value["source_model_variant_name"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ShadowModeConfig) -> dict:
         import capo_sagemaker.types.shadow_model_variant_config_list
 
         out["ShadowModelVariants"] = (
-            capo_sagemaker.types.shadow_model_variant_config_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.shadow_model_variant_config_list._serialize_aws_json_1_1(
                 value["shadow_model_variants"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ShadowModeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ShadowModeConfig:
     out: ShadowModeConfig = {}  # type: ignore[typeddict-item]
     if data.get("SourceModelVariantName") is not None:
         out["source_model_variant_name"] = data["SourceModelVariantName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ShadowModeConfig:
         import capo_sagemaker.types.shadow_model_variant_config_list
 
         out["shadow_model_variants"] = (
-            capo_sagemaker.types.shadow_model_variant_config_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.shadow_model_variant_config_list._deserialize_aws_json_1_1(
                 data["ShadowModelVariants"]
             )
         )

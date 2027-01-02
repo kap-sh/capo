@@ -40,21 +40,21 @@ class Volume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Volume) -> dict:
+def _serialize_aws_json_1_1(value: Volume) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "host" in value:
         import capo_ecs.types.host_volume_properties
 
-        out["host"] = capo_ecs.types.host_volume_properties.serialize_aws_json_1_1(
+        out["host"] = capo_ecs.types.host_volume_properties._serialize_aws_json_1_1(
             value["host"]
         )
     if "docker_volume_configuration" in value:
         import capo_ecs.types.docker_volume_configuration
 
         out["dockerVolumeConfiguration"] = (
-            capo_ecs.types.docker_volume_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.docker_volume_configuration._serialize_aws_json_1_1(
                 value["docker_volume_configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: Volume) -> dict:
         import capo_ecs.types.efs_volume_configuration
 
         out["efsVolumeConfiguration"] = (
-            capo_ecs.types.efs_volume_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.efs_volume_configuration._serialize_aws_json_1_1(
                 value["efs_volume_configuration"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: Volume) -> dict:
         import capo_ecs.types.s3_files_volume_configuration
 
         out["s3filesVolumeConfiguration"] = (
-            capo_ecs.types.s3_files_volume_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.s3_files_volume_configuration._serialize_aws_json_1_1(
                 value["s3files_volume_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: Volume) -> dict:
         import capo_ecs.types.f_sx_windows_file_server_volume_configuration
 
         out["fsxWindowsFileServerVolumeConfiguration"] = (
-            capo_ecs.types.f_sx_windows_file_server_volume_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.f_sx_windows_file_server_volume_configuration._serialize_aws_json_1_1(
                 value["fsx_windows_file_server_volume_configuration"]
             )
         )
@@ -87,21 +87,21 @@ def serialize_aws_json_1_1(value: Volume) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Volume:
+def _deserialize_aws_json_1_1(data: dict) -> Volume:
     out: Volume = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("host") is not None:
         import capo_ecs.types.host_volume_properties
 
-        out["host"] = capo_ecs.types.host_volume_properties.deserialize_aws_json_1_1(
+        out["host"] = capo_ecs.types.host_volume_properties._deserialize_aws_json_1_1(
             data["host"]
         )
     if data.get("dockerVolumeConfiguration") is not None:
         import capo_ecs.types.docker_volume_configuration
 
         out["docker_volume_configuration"] = (
-            capo_ecs.types.docker_volume_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.docker_volume_configuration._deserialize_aws_json_1_1(
                 data["dockerVolumeConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
         import capo_ecs.types.efs_volume_configuration
 
         out["efs_volume_configuration"] = (
-            capo_ecs.types.efs_volume_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.efs_volume_configuration._deserialize_aws_json_1_1(
                 data["efsVolumeConfiguration"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
         import capo_ecs.types.s3_files_volume_configuration
 
         out["s3files_volume_configuration"] = (
-            capo_ecs.types.s3_files_volume_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.s3_files_volume_configuration._deserialize_aws_json_1_1(
                 data["s3filesVolumeConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
         import capo_ecs.types.f_sx_windows_file_server_volume_configuration
 
         out["fsx_windows_file_server_volume_configuration"] = (
-            capo_ecs.types.f_sx_windows_file_server_volume_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.f_sx_windows_file_server_volume_configuration._deserialize_aws_json_1_1(
                 data["fsxWindowsFileServerVolumeConfiguration"]
             )
         )

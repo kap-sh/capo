@@ -28,7 +28,7 @@ class ListPullRequestsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPullRequestsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListPullRequestsInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "author_arn" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ListPullRequestsInput) -> dict:
         import capo_codecommit.types.pull_request_status_enum
 
         out["pullRequestStatus"] = (
-            capo_codecommit.types.pull_request_status_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_status_enum._serialize_aws_json_1_1(
                 value["pull_request_status"]
             )
         )

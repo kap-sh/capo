@@ -93,8 +93,10 @@ class EnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_input
 
-            return capo_proton.types.create_environment_template_input.redact_sensitive(
-                input_
+            return (
+                capo_proton.types.create_environment_template_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -103,12 +105,12 @@ class EnvironmentTemplateResource:
             import capo_proton.types.create_environment_template_output
 
             return (
-                capo_proton.types.create_environment_template_output.redact_sensitive(
+                capo_proton.types.create_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentTemplate",
@@ -179,11 +181,11 @@ class EnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_template_output
 
-            return capo_proton.types.get_environment_template_output.redact_sensitive(
+            return capo_proton.types.get_environment_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEnvironmentTemplate", redact_output=_redact_output),
         )
@@ -243,8 +245,10 @@ class EnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_input
 
-            return capo_proton.types.update_environment_template_input.redact_sensitive(
-                input_
+            return (
+                capo_proton.types.update_environment_template_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -253,12 +257,12 @@ class EnvironmentTemplateResource:
             import capo_proton.types.update_environment_template_output
 
             return (
-                capo_proton.types.update_environment_template_output.redact_sensitive(
+                capo_proton.types.update_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentTemplate",
@@ -323,12 +327,12 @@ class EnvironmentTemplateResource:
             import capo_proton.types.delete_environment_template_output
 
             return (
-                capo_proton.types.delete_environment_template_output.redact_sensitive(
+                capo_proton.types.delete_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironmentTemplate", redact_output=_redact_output),
         )
@@ -386,11 +390,13 @@ class EnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_templates_output
 
-            return capo_proton.types.list_environment_templates_output.redact_sensitive(
-                output
+            return (
+                capo_proton.types.list_environment_templates_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentTemplates", redact_output=_redact_output),
         )
@@ -464,8 +470,10 @@ class AsyncEnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_input
 
-            return capo_proton.types.create_environment_template_input.redact_sensitive(
-                input_
+            return (
+                capo_proton.types.create_environment_template_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -474,12 +482,12 @@ class AsyncEnvironmentTemplateResource:
             import capo_proton.types.create_environment_template_output
 
             return (
-                capo_proton.types.create_environment_template_output.redact_sensitive(
+                capo_proton.types.create_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentTemplate",
@@ -551,11 +559,11 @@ class AsyncEnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_template_output
 
-            return capo_proton.types.get_environment_template_output.redact_sensitive(
+            return capo_proton.types.get_environment_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEnvironmentTemplate", redact_output=_redact_output),
         )
@@ -616,8 +624,10 @@ class AsyncEnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_input
 
-            return capo_proton.types.update_environment_template_input.redact_sensitive(
-                input_
+            return (
+                capo_proton.types.update_environment_template_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -626,12 +636,12 @@ class AsyncEnvironmentTemplateResource:
             import capo_proton.types.update_environment_template_output
 
             return (
-                capo_proton.types.update_environment_template_output.redact_sensitive(
+                capo_proton.types.update_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentTemplate",
@@ -697,12 +707,12 @@ class AsyncEnvironmentTemplateResource:
             import capo_proton.types.delete_environment_template_output
 
             return (
-                capo_proton.types.delete_environment_template_output.redact_sensitive(
+                capo_proton.types.delete_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironmentTemplate", redact_output=_redact_output),
         )
@@ -761,11 +771,13 @@ class AsyncEnvironmentTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_templates_output
 
-            return capo_proton.types.list_environment_templates_output.redact_sensitive(
-                output
+            return (
+                capo_proton.types.list_environment_templates_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentTemplates", redact_output=_redact_output),
         )

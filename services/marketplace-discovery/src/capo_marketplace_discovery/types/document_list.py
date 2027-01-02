@@ -11,7 +11,7 @@ DocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentList:
+def _deserialize_json(data: list) -> DocumentList:
     import capo_marketplace_discovery.types.document_item
 
     out: DocumentList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DocumentList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.document_item.deserialize_json(item)
+            capo_marketplace_discovery.types.document_item._deserialize_json(item)
         )
     return out

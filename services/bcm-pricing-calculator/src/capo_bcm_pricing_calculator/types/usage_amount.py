@@ -16,12 +16,12 @@ class UsageAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UsageAmount) -> dict:
+def _serialize_aws_json_1_0(value: UsageAmount) -> dict:
     out: dict = {}
     import capo_bcm_pricing_calculator.types._prelude.timestamp
 
     out["startHour"] = (
-        capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
             value["start_hour"]
         )
     )

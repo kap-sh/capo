@@ -36,7 +36,7 @@ class UpdateInferenceComponentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInferenceComponentInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateInferenceComponentInput) -> dict:
     out: dict = {}
     if "inference_component_name" in value:
         out["InferenceComponentName"] = value["inference_component_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_specification
 
         out["Specification"] = (
-            capo_sagemaker.types.inference_component_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification._serialize_aws_json_1_1(
                 value["specification"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: UpdateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_specification_list
 
         out["Specifications"] = (
-            capo_sagemaker.types.inference_component_specification_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification_list._serialize_aws_json_1_1(
                 value["specifications"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_runtime_config
 
         out["RuntimeConfig"] = (
-            capo_sagemaker.types.inference_component_runtime_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_runtime_config._serialize_aws_json_1_1(
                 value["runtime_config"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: UpdateInferenceComponentInput) -> dict:
         import capo_sagemaker.types.inference_component_deployment_config
 
         out["DeploymentConfig"] = (
-            capo_sagemaker.types.inference_component_deployment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_deployment_config._serialize_aws_json_1_1(
                 value["deployment_config"]
             )
         )

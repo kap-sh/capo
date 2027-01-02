@@ -19,13 +19,13 @@ class UpdateMediaStorageConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMediaStorageConfigurationInput) -> dict:
+def _serialize_json(value: UpdateMediaStorageConfigurationInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     import capo_kinesis_video.types.media_storage_configuration
 
     out["MediaStorageConfiguration"] = (
-        capo_kinesis_video.types.media_storage_configuration.serialize_json(
+        capo_kinesis_video.types.media_storage_configuration._serialize_json(
             value["media_storage_configuration"]
         )
     )

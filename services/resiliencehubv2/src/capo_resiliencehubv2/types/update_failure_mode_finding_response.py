@@ -14,12 +14,12 @@ class UpdateFailureModeFindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFailureModeFindingResponse:
+def _deserialize_json(data: dict) -> UpdateFailureModeFindingResponse:
     out: UpdateFailureModeFindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("finding") is not None:
         import capo_resiliencehubv2.types.finding
 
-        out["finding"] = capo_resiliencehubv2.types.finding.deserialize_json(
+        out["finding"] = capo_resiliencehubv2.types.finding._deserialize_json(
             data["finding"]
         )
     return out

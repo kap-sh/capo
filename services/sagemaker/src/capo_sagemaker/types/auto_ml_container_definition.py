@@ -20,7 +20,7 @@ class AutoMLContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoMLContainerDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLContainerDefinition:
     out: AutoMLContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:
         out["image"] = data["Image"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLContainerDefinition:
         import capo_sagemaker.types.environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )

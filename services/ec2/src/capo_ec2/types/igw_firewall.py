@@ -21,7 +21,7 @@ class IgwFirewall(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IgwFirewall:
+def _deserialize_ec2_query(el: Element) -> IgwFirewall:
     out: IgwFirewall = {}  # type: ignore[typeddict-item]
     child_firewall_arn = el.find("firewallArn")
     if child_firewall_arn is not None:
@@ -30,7 +30,9 @@ def deserialize_ec2_query(el: Element) -> IgwFirewall:
     if child_status is not None:
         import capo_ec2.types.firewall_onboarding_status
 
-        out["status"] = capo_ec2.types.firewall_onboarding_status.deserialize_ec2_query(
-            child_status
+        out["status"] = (
+            capo_ec2.types.firewall_onboarding_status._deserialize_ec2_query(
+                child_status
+            )
         )
     return out

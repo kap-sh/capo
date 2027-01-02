@@ -21,6 +21,6 @@ class ListClusterAlertsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClusterAlertsRequest) -> dict:
+def _serialize_json(value: ListClusterAlertsRequest) -> dict:
     out: dict = {}
     return out

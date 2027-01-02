@@ -11,7 +11,7 @@ IncrementalTrainingDataChannelsOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IncrementalTrainingDataChannelsOutput:
+def _deserialize_json(data: list) -> IncrementalTrainingDataChannelsOutput:
     import capo_cleanroomsml.types.incremental_training_data_channel_output
 
     out: IncrementalTrainingDataChannelsOutput = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IncrementalTrainingDataChannelsOutput:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.incremental_training_data_channel_output.deserialize_json(
+            capo_cleanroomsml.types.incremental_training_data_channel_output._deserialize_json(
                 item
             )
         )

@@ -13,7 +13,7 @@ class ConnectorParameterOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorParameterOverride) -> dict:
+def _serialize_json(value: ConnectorParameterOverride) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "description" in value:
@@ -23,7 +23,7 @@ def serialize_json(value: ConnectorParameterOverride) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorParameterOverride:
+def _deserialize_json(data: dict) -> ConnectorParameterOverride:
     out: ConnectorParameterOverride = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

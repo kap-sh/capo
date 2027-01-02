@@ -19,13 +19,13 @@ class ListFleetMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFleetMetricsResponse:
+def _deserialize_json(data: dict) -> ListFleetMetricsResponse:
     out: ListFleetMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("fleetMetrics") is not None:
         import capo_iot.types.fleet_metric_name_and_arn_list
 
         out["fleet_metrics"] = (
-            capo_iot.types.fleet_metric_name_and_arn_list.deserialize_json(
+            capo_iot.types.fleet_metric_name_and_arn_list._deserialize_json(
                 data["fleetMetrics"]
             )
         )

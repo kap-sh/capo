@@ -28,7 +28,7 @@ class NotifyResourceDeploymentStatusChangeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NotifyResourceDeploymentStatusChangeInput) -> dict:
+def _serialize_aws_json_1_0(value: NotifyResourceDeploymentStatusChangeInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     if "status" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: NotifyResourceDeploymentStatusChangeInput) -> 
     if "outputs" in value:
         import capo_proton.types.outputs_list
 
-        out["outputs"] = capo_proton.types.outputs_list.serialize_aws_json_1_0(
+        out["outputs"] = capo_proton.types.outputs_list._serialize_aws_json_1_0(
             value["outputs"]
         )
     if "deployment_id" in value:
@@ -46,14 +46,14 @@ def serialize_aws_json_1_0(value: NotifyResourceDeploymentStatusChangeInput) -> 
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: NotifyResourceDeploymentStatusChangeInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outputs" in value:
         import capo_proton.types.outputs_list
 
-        out["outputs"] = capo_proton.types.outputs_list.redact_sensitive(
+        out["outputs"] = capo_proton.types.outputs_list._redact_sensitive(
             value["outputs"]
         )
     if "status_message" in value:

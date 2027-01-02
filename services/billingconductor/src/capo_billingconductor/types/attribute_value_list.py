@@ -11,9 +11,9 @@ AttributeValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeValueList) -> list:
+def _serialize_json(value: AttributeValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AttributeValueList:
+def _deserialize_json(data: list) -> AttributeValueList:
     return [item for item in data if item is not None]

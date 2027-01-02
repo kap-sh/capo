@@ -24,7 +24,7 @@ CodeBasedEvaluatorConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeBasedEvaluatorConfig) -> dict:
+def _serialize_json(value: CodeBasedEvaluatorConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CodeBasedEvaluatorConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: CodeBasedEvaluatorConfig) -> dict:
         import capo_bedrock_agentcore_control.types.lambda_evaluator_config
 
         return {
-            "lambdaConfig": capo_bedrock_agentcore_control.types.lambda_evaluator_config.serialize_json(
+            "lambdaConfig": capo_bedrock_agentcore_control.types.lambda_evaluator_config._serialize_json(
                 value["lambdaConfig"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: CodeBasedEvaluatorConfig) -> dict:
         raise SerializationError("CodeBasedEvaluatorConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> CodeBasedEvaluatorConfig:
+def _deserialize_json(data: dict) -> CodeBasedEvaluatorConfig:
     if data.get("lambdaConfig") is not None:
         import capo_bedrock_agentcore_control.types.lambda_evaluator_config
 
         return {
-            "lambdaConfig": capo_bedrock_agentcore_control.types.lambda_evaluator_config.deserialize_json(
+            "lambdaConfig": capo_bedrock_agentcore_control.types.lambda_evaluator_config._deserialize_json(
                 data["lambdaConfig"]
             )
         }

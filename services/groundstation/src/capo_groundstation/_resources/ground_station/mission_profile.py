@@ -107,7 +107,7 @@ class MissionProfile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMissionProfile")
         )
         input_: capo_groundstation.types.create_mission_profile_request.CreateMissionProfileRequest = {
@@ -173,7 +173,7 @@ class MissionProfile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMissionProfile")
         )
         input_: capo_groundstation.types.get_mission_profile_request.GetMissionProfileRequest = {
@@ -252,7 +252,7 @@ class MissionProfile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMissionProfile")
         )
         input_: capo_groundstation.types.update_mission_profile_request.UpdateMissionProfileRequest = {
@@ -325,7 +325,7 @@ class MissionProfile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMissionProfile")
         )
         input_: capo_groundstation.types.delete_mission_profile_request.DeleteMissionProfileRequest = {
@@ -378,7 +378,7 @@ class MissionProfile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMissionProfiles")
         )
         input_: capo_groundstation.types.list_mission_profiles_request.ListMissionProfilesRequest = {}
@@ -459,7 +459,7 @@ class AsyncMissionProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMissionProfile")
         )
         input_: capo_groundstation.types.create_mission_profile_request.CreateMissionProfileRequest = {
@@ -526,7 +526,7 @@ class AsyncMissionProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMissionProfile")
         )
         input_: capo_groundstation.types.get_mission_profile_request.GetMissionProfileRequest = {
@@ -606,7 +606,7 @@ class AsyncMissionProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMissionProfile")
         )
         input_: capo_groundstation.types.update_mission_profile_request.UpdateMissionProfileRequest = {
@@ -680,7 +680,7 @@ class AsyncMissionProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMissionProfile")
         )
         input_: capo_groundstation.types.delete_mission_profile_request.DeleteMissionProfileRequest = {
@@ -734,7 +734,7 @@ class AsyncMissionProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMissionProfiles")
         )
         input_: capo_groundstation.types.list_mission_profiles_request.ListMissionProfilesRequest = {}

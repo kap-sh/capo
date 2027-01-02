@@ -30,14 +30,14 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Entity:
+def _deserialize_aws_json_1_1(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
     if data.get("Type") is not None:
         import capo_comprehend.types.entity_type
 
-        out["type"] = capo_comprehend.types.entity_type.deserialize_aws_json_1_1(
+        out["type"] = capo_comprehend.types.entity_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Text") is not None:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entity:
         import capo_comprehend.types.list_of_block_references
 
         out["block_references"] = (
-            capo_comprehend.types.list_of_block_references.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_block_references._deserialize_aws_json_1_1(
                 data["BlockReferences"]
             )
         )
@@ -58,14 +58,14 @@ def deserialize_aws_json_1_1(data: dict) -> Entity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Entity:
+def _deserialize_cbor(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
     if data.get("Type") is not None:
         import capo_comprehend.types.entity_type
 
-        out["type"] = capo_comprehend.types.entity_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_comprehend.types.entity_type._deserialize_cbor(data["Type"])
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     if data.get("BeginOffset") is not None:
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> Entity:
         import capo_comprehend.types.list_of_block_references
 
         out["block_references"] = (
-            capo_comprehend.types.list_of_block_references.deserialize_cbor(
+            capo_comprehend.types.list_of_block_references._deserialize_cbor(
                 data["BlockReferences"]
             )
         )

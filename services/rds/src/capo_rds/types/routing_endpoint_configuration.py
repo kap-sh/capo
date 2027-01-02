@@ -31,31 +31,31 @@ class RoutingEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RoutingEndpointConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "vpc_subnet_ids" in value:
         import capo_rds.types.subnet_identifier_list
 
-        capo_rds.types.subnet_identifier_list.serialize_query(
+        capo_rds.types.subnet_identifier_list._serialize_query(
             value["vpc_subnet_ids"], pairs, f"{key_prefix}VpcSubnetIds"
         )
     if "vpc_security_group_ids" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "network_type" in value:
         import capo_rds.types.endpoint_network_type
 
-        capo_rds.types.endpoint_network_type.serialize_query(
+        capo_rds.types.endpoint_network_type._serialize_query(
             value["network_type"], pairs, f"{key_prefix}NetworkType"
         )
     if "parameters" in value:
         import capo_rds.types.routing_endpoint_configuration_parameter_map
 
-        capo_rds.types.routing_endpoint_configuration_parameter_map.serialize_query(
+        capo_rds.types.routing_endpoint_configuration_parameter_map._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )

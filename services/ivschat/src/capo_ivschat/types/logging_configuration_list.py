@@ -11,7 +11,7 @@ LoggingConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LoggingConfigurationList:
+def _deserialize_json(data: list) -> LoggingConfigurationList:
     import capo_ivschat.types.logging_configuration_summary
 
     out: LoggingConfigurationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> LoggingConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_ivschat.types.logging_configuration_summary.deserialize_json(item)
+            capo_ivschat.types.logging_configuration_summary._deserialize_json(item)
         )
     return out

@@ -22,7 +22,7 @@ S3AccessGrantsScopeUnion: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: S3AccessGrantsScopeUnion, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -32,20 +32,20 @@ def serialize_query(
     elif "ReadWriteAccess" in value:
         import capo_redshift.types.read_write_access
 
-        capo_redshift.types.read_write_access.serialize_query(
+        capo_redshift.types.read_write_access._serialize_query(
             value["ReadWriteAccess"], pairs, f"{prefix}.ReadWriteAccess"
         )
     else:
         raise SerializationError("S3AccessGrantsScopeUnion: no variant present")
 
 
-def deserialize_query(el: Element) -> S3AccessGrantsScopeUnion:
+def _deserialize_query(el: Element) -> S3AccessGrantsScopeUnion:
     for child in el:
         if child.tag == "ReadWriteAccess":
             import capo_redshift.types.read_write_access
 
             return {
-                "ReadWriteAccess": capo_redshift.types.read_write_access.deserialize_query(
+                "ReadWriteAccess": capo_redshift.types.read_write_access._deserialize_query(
                     child
                 )
             }

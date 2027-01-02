@@ -16,26 +16,26 @@ class Scte35TimeSignalScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35TimeSignalScheduleActionSettings) -> dict:
+def _serialize_json(value: Scte35TimeSignalScheduleActionSettings) -> dict:
     out: dict = {}
     if "scte35_descriptors" in value:
         import capo_medialive.types.__list_of_scte35_descriptor
 
         out["scte35Descriptors"] = (
-            capo_medialive.types.__list_of_scte35_descriptor.serialize_json(
+            capo_medialive.types.__list_of_scte35_descriptor._serialize_json(
                 value["scte35_descriptors"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte35TimeSignalScheduleActionSettings:
+def _deserialize_json(data: dict) -> Scte35TimeSignalScheduleActionSettings:
     out: Scte35TimeSignalScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("scte35Descriptors") is not None:
         import capo_medialive.types.__list_of_scte35_descriptor
 
         out["scte35_descriptors"] = (
-            capo_medialive.types.__list_of_scte35_descriptor.deserialize_json(
+            capo_medialive.types.__list_of_scte35_descriptor._deserialize_json(
                 data["scte35Descriptors"]
             )
         )

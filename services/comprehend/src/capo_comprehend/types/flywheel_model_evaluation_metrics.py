@@ -20,7 +20,7 @@ class FlywheelModelEvaluationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlywheelModelEvaluationMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> FlywheelModelEvaluationMetrics:
     out: FlywheelModelEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AverageF1Score") is not None:
         out["average_f1_score"] = float(data["AverageF1Score"])
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelModelEvaluationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FlywheelModelEvaluationMetrics:
+def _deserialize_cbor(data: dict) -> FlywheelModelEvaluationMetrics:
     out: FlywheelModelEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AverageF1Score") is not None:
         out["average_f1_score"] = float(data["AverageF1Score"])

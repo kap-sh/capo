@@ -37,7 +37,7 @@ class UpdateAnalyticsWidgetContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyticsWidgetContentRequest) -> dict:
+def _serialize_json(value: UpdateAnalyticsWidgetContentRequest) -> dict:
     out: dict = {}
     if "presentation" in value:
         out["Presentation"] = value["presentation"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateAnalyticsWidgetContentRequest) -> dict:
         import capo_connect.types.analytics_widget_metric_configuration
 
         out["MetricConfiguration"] = (
-            capo_connect.types.analytics_widget_metric_configuration.serialize_json(
+            capo_connect.types.analytics_widget_metric_configuration._serialize_json(
                 value["metric_configuration"]
             )
         )

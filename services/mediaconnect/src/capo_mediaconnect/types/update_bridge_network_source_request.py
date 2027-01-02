@@ -25,7 +25,7 @@ class UpdateBridgeNetworkSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBridgeNetworkSourceRequest) -> dict:
+def _serialize_json(value: UpdateBridgeNetworkSourceRequest) -> dict:
     out: dict = {}
     if "multicast_ip" in value:
         out["multicastIp"] = value["multicast_ip"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateBridgeNetworkSourceRequest) -> dict:
         import capo_mediaconnect.types.multicast_source_settings
 
         out["multicastSourceSettings"] = (
-            capo_mediaconnect.types.multicast_source_settings.serialize_json(
+            capo_mediaconnect.types.multicast_source_settings._serialize_json(
                 value["multicast_source_settings"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateBridgeNetworkSourceRequest) -> dict:
     if "protocol" in value:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.serialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._serialize_json(
             value["protocol"]
         )
     return out

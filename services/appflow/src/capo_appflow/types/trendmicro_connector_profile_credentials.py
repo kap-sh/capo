@@ -14,13 +14,13 @@ class TrendmicroConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrendmicroConnectorProfileCredentials) -> dict:
+def _serialize_json(value: TrendmicroConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["apiSecretKey"] = value["api_secret_key"]
     return out
 
 
-def redact_sensitive(value: TrendmicroConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: TrendmicroConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_secret_key" in value:
         out["api_secret_key"] = "*** Sensitive Data Redacted ***"

@@ -24,7 +24,7 @@ class SipRuleTargetApplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipRuleTargetApplication) -> dict:
+def _serialize_json(value: SipRuleTargetApplication) -> dict:
     out: dict = {}
     if "sip_media_application_id" in value:
         out["SipMediaApplicationId"] = value["sip_media_application_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: SipRuleTargetApplication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SipRuleTargetApplication:
+def _deserialize_json(data: dict) -> SipRuleTargetApplication:
     out: SipRuleTargetApplication = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplicationId") is not None:
         out["sip_media_application_id"] = data["SipMediaApplicationId"]

@@ -25,7 +25,7 @@ class AddObjectInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddObjectInput) -> dict:
+def _serialize_json(value: AddObjectInput) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     out["ETag"] = value["e_tag"]
@@ -34,7 +34,7 @@ def serialize_json(value: AddObjectInput) -> dict:
         import capo_lakeformation.types.partition_values_list
 
         out["PartitionValues"] = (
-            capo_lakeformation.types.partition_values_list.serialize_json(
+            capo_lakeformation.types.partition_values_list._serialize_json(
                 value["partition_values"]
             )
         )

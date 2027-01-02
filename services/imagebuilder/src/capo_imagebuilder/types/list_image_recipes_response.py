@@ -22,7 +22,7 @@ class ListImageRecipesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListImageRecipesResponse:
+def _deserialize_json(data: dict) -> ListImageRecipesResponse:
     out: ListImageRecipesResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListImageRecipesResponse:
         import capo_imagebuilder.types.image_recipe_summary_list
 
         out["image_recipe_summary_list"] = (
-            capo_imagebuilder.types.image_recipe_summary_list.deserialize_json(
+            capo_imagebuilder.types.image_recipe_summary_list._deserialize_json(
                 data["imageRecipeSummaryList"]
             )
         )

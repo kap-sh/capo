@@ -11,9 +11,9 @@ DependencyCriticality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyCriticality) -> str:
+def _serialize_json(value: DependencyCriticality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DependencyCriticality:
+def _deserialize_json(data: str) -> DependencyCriticality:
     return cast(DependencyCriticality, data)

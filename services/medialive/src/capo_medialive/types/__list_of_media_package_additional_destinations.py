@@ -11,20 +11,20 @@ __listOfMediaPackageAdditionalDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMediaPackageAdditionalDestinations) -> list:
+def _serialize_json(value: __listOfMediaPackageAdditionalDestinations) -> list:
     import capo_medialive.types.media_package_additional_destinations
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.media_package_additional_destinations.serialize_json(
+            capo_medialive.types.media_package_additional_destinations._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfMediaPackageAdditionalDestinations:
+def _deserialize_json(data: list) -> __listOfMediaPackageAdditionalDestinations:
     import capo_medialive.types.media_package_additional_destinations
 
     out: __listOfMediaPackageAdditionalDestinations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __listOfMediaPackageAdditionalDestinations:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.media_package_additional_destinations.deserialize_json(
+            capo_medialive.types.media_package_additional_destinations._deserialize_json(
                 item
             )
         )

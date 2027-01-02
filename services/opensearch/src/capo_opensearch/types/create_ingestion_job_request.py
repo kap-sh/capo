@@ -30,7 +30,7 @@ class CreateIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionJobRequest) -> dict:
+def _serialize_json(value: CreateIngestionJobRequest) -> dict:
     out: dict = {}
     out["IngestionJobName"] = value["ingestion_job_name"]
     out["IndexName"] = value["index_name"]
@@ -38,13 +38,13 @@ def serialize_json(value: CreateIngestionJobRequest) -> dict:
         out["FailureIndexName"] = value["failure_index_name"]
     import capo_opensearch.types.ingestion_job_source
 
-    out["Source"] = capo_opensearch.types.ingestion_job_source.serialize_json(
+    out["Source"] = capo_opensearch.types.ingestion_job_source._serialize_json(
         value["source"]
     )
     if "tag_list" in value:
         import capo_opensearch.types.tag_list
 
-        out["TagList"] = capo_opensearch.types.tag_list.serialize_json(
+        out["TagList"] = capo_opensearch.types.tag_list._serialize_json(
             value["tag_list"]
         )
     return out

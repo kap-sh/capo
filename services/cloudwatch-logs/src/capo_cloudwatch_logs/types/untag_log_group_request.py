@@ -17,12 +17,12 @@ class UntagLogGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagLogGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UntagLogGroupRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     import capo_cloudwatch_logs.types.tag_list
 
-    out["tags"] = capo_cloudwatch_logs.types.tag_list.serialize_aws_json_1_1(
+    out["tags"] = capo_cloudwatch_logs.types.tag_list._serialize_aws_json_1_1(
         value["tags"]
     )
     return out

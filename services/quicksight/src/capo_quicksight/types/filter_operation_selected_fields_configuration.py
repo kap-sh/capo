@@ -26,13 +26,13 @@ class FilterOperationSelectedFieldsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterOperationSelectedFieldsConfiguration) -> dict:
+def _serialize_json(value: FilterOperationSelectedFieldsConfiguration) -> dict:
     out: dict = {}
     if "selected_fields" in value:
         import capo_quicksight.types.selected_field_list
 
         out["SelectedFields"] = (
-            capo_quicksight.types.selected_field_list.serialize_json(
+            capo_quicksight.types.selected_field_list._serialize_json(
                 value["selected_fields"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: FilterOperationSelectedFieldsConfiguration) -> dict:
         import capo_quicksight.types.selected_field_options
 
         out["SelectedFieldOptions"] = (
-            capo_quicksight.types.selected_field_options.serialize_json(
+            capo_quicksight.types.selected_field_options._serialize_json(
                 value["selected_field_options"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: FilterOperationSelectedFieldsConfiguration) -> dict:
         import capo_quicksight.types.custom_action_column_list
 
         out["SelectedColumns"] = (
-            capo_quicksight.types.custom_action_column_list.serialize_json(
+            capo_quicksight.types.custom_action_column_list._serialize_json(
                 value["selected_columns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterOperationSelectedFieldsConfiguration:
+def _deserialize_json(data: dict) -> FilterOperationSelectedFieldsConfiguration:
     out: FilterOperationSelectedFieldsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SelectedFields") is not None:
         import capo_quicksight.types.selected_field_list
 
         out["selected_fields"] = (
-            capo_quicksight.types.selected_field_list.deserialize_json(
+            capo_quicksight.types.selected_field_list._deserialize_json(
                 data["SelectedFields"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> FilterOperationSelectedFieldsConfiguration:
         import capo_quicksight.types.selected_field_options
 
         out["selected_field_options"] = (
-            capo_quicksight.types.selected_field_options.deserialize_json(
+            capo_quicksight.types.selected_field_options._deserialize_json(
                 data["SelectedFieldOptions"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> FilterOperationSelectedFieldsConfiguration:
         import capo_quicksight.types.custom_action_column_list
 
         out["selected_columns"] = (
-            capo_quicksight.types.custom_action_column_list.deserialize_json(
+            capo_quicksight.types.custom_action_column_list._deserialize_json(
                 data["SelectedColumns"]
             )
         )

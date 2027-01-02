@@ -9,9 +9,9 @@ ProgramManagementAccountType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProgramManagementAccountType) -> str:
+def _serialize_aws_json_1_0(value: ProgramManagementAccountType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ProgramManagementAccountType:
+def _deserialize_aws_json_1_0(data: str) -> ProgramManagementAccountType:
     return cast(ProgramManagementAccountType, data)

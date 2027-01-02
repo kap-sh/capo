@@ -17,7 +17,7 @@ class MetricsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: MetricsConfiguration) -> dict:
     out: dict = {}
     out["cloudMetricEnabled"] = value.get("cloud_metric_enabled", False)
     if "metric_rule_role_arn" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: MetricsConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> MetricsConfiguration:
     out: MetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("cloudMetricEnabled") is not None:
         out["cloud_metric_enabled"] = data["cloudMetricEnabled"]

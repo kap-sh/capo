@@ -21,13 +21,13 @@ class SelectedVideoStreams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedVideoStreams) -> dict:
+def _serialize_json(value: SelectedVideoStreams) -> dict:
     out: dict = {}
     if "attendee_ids" in value:
         import capo_chime_sdk_media_pipelines.types.attendee_id_list
 
         out["AttendeeIds"] = (
-            capo_chime_sdk_media_pipelines.types.attendee_id_list.serialize_json(
+            capo_chime_sdk_media_pipelines.types.attendee_id_list._serialize_json(
                 value["attendee_ids"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: SelectedVideoStreams) -> dict:
         import capo_chime_sdk_media_pipelines.types.external_user_id_list
 
         out["ExternalUserIds"] = (
-            capo_chime_sdk_media_pipelines.types.external_user_id_list.serialize_json(
+            capo_chime_sdk_media_pipelines.types.external_user_id_list._serialize_json(
                 value["external_user_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelectedVideoStreams:
+def _deserialize_json(data: dict) -> SelectedVideoStreams:
     out: SelectedVideoStreams = {}  # type: ignore[typeddict-item]
     if data.get("AttendeeIds") is not None:
         import capo_chime_sdk_media_pipelines.types.attendee_id_list
 
         out["attendee_ids"] = (
-            capo_chime_sdk_media_pipelines.types.attendee_id_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.attendee_id_list._deserialize_json(
                 data["AttendeeIds"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> SelectedVideoStreams:
         import capo_chime_sdk_media_pipelines.types.external_user_id_list
 
         out["external_user_ids"] = (
-            capo_chime_sdk_media_pipelines.types.external_user_id_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.external_user_id_list._deserialize_json(
                 data["ExternalUserIds"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SelectedVideoStreams) -> dict[str, Any]:
+def _redact_sensitive(value: SelectedVideoStreams) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_user_ids" in value:
         import capo_chime_sdk_media_pipelines.types.external_user_id_list
 
         out["external_user_ids"] = (
-            capo_chime_sdk_media_pipelines.types.external_user_id_list.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.external_user_id_list._redact_sensitive(
                 value["external_user_ids"]
             )
         )

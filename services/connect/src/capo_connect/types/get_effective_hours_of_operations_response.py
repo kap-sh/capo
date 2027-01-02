@@ -24,13 +24,13 @@ class GetEffectiveHoursOfOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEffectiveHoursOfOperationsResponse:
+def _deserialize_json(data: dict) -> GetEffectiveHoursOfOperationsResponse:
     out: GetEffectiveHoursOfOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EffectiveHoursOfOperationList") is not None:
         import capo_connect.types.effective_hours_of_operation_list
 
         out["effective_hours_of_operation_list"] = (
-            capo_connect.types.effective_hours_of_operation_list.deserialize_json(
+            capo_connect.types.effective_hours_of_operation_list._deserialize_json(
                 data["EffectiveHoursOfOperationList"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetEffectiveHoursOfOperationsResponse:
         import capo_connect.types.effective_override_hours_list
 
         out["effective_override_hours_list"] = (
-            capo_connect.types.effective_override_hours_list.deserialize_json(
+            capo_connect.types.effective_override_hours_list._deserialize_json(
                 data["EffectiveOverrideHoursList"]
             )
         )

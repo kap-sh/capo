@@ -14,11 +14,11 @@ class UpdateOrgEc2DeepInspectionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOrgEc2DeepInspectionConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateOrgEc2DeepInspectionConfigurationRequest) -> dict:
     out: dict = {}
     import capo_inspector2.types.path_list
 
-    out["orgPackagePaths"] = capo_inspector2.types.path_list.serialize_json(
+    out["orgPackagePaths"] = capo_inspector2.types.path_list._serialize_json(
         value["org_package_paths"]
     )
     return out

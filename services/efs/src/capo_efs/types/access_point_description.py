@@ -41,7 +41,7 @@ class AccessPointDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessPointDescription:
+def _deserialize_json(data: dict) -> AccessPointDescription:
     out: AccessPointDescription = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AccessPointDescription:
     if data.get("Tags") is not None:
         import capo_efs.types.tags
 
-        out["tags"] = capo_efs.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_efs.types.tags._deserialize_json(data["Tags"])
     if data.get("AccessPointId") is not None:
         out["access_point_id"] = data["AccessPointId"]
     if data.get("AccessPointArn") is not None:
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> AccessPointDescription:
     if data.get("PosixUser") is not None:
         import capo_efs.types.posix_user
 
-        out["posix_user"] = capo_efs.types.posix_user.deserialize_json(
+        out["posix_user"] = capo_efs.types.posix_user._deserialize_json(
             data["PosixUser"]
         )
     if data.get("RootDirectory") is not None:
         import capo_efs.types.root_directory
 
-        out["root_directory"] = capo_efs.types.root_directory.deserialize_json(
+        out["root_directory"] = capo_efs.types.root_directory._deserialize_json(
             data["RootDirectory"]
         )
     if data.get("OwnerId") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AccessPointDescription:
     if data.get("LifeCycleState") is not None:
         import capo_efs.types.life_cycle_state
 
-        out["life_cycle_state"] = capo_efs.types.life_cycle_state.deserialize_json(
+        out["life_cycle_state"] = capo_efs.types.life_cycle_state._deserialize_json(
             data["LifeCycleState"]
         )
     return out

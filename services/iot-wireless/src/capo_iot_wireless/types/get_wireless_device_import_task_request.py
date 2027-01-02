@@ -14,6 +14,6 @@ class GetWirelessDeviceImportTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessDeviceImportTaskRequest) -> dict:
+def _serialize_json(value: GetWirelessDeviceImportTaskRequest) -> dict:
     out: dict = {}
     return out

@@ -29,32 +29,34 @@ class CreateTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTaskRequest) -> dict:
+def _serialize_json(value: CreateTaskRequest) -> dict:
     out: dict = {}
     out["taskName"] = value["task_name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_iotsitewise.types.task_configuration
 
-    out["taskConfiguration"] = capo_iotsitewise.types.task_configuration.serialize_json(
-        value["task_configuration"]
+    out["taskConfiguration"] = (
+        capo_iotsitewise.types.task_configuration._serialize_json(
+            value["task_configuration"]
+        )
     )
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_configuration" in value:
         import capo_iotsitewise.types.task_configuration
 
         out["task_configuration"] = (
-            capo_iotsitewise.types.task_configuration.redact_sensitive(
+            capo_iotsitewise.types.task_configuration._redact_sensitive(
                 value["task_configuration"]
             )
         )

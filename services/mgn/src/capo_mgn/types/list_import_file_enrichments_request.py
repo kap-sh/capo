@@ -22,13 +22,13 @@ class ListImportFileEnrichmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportFileEnrichmentsRequest) -> dict:
+def _serialize_json(value: ListImportFileEnrichmentsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_mgn.types.list_import_file_enrichments_filters
 
         out["filters"] = (
-            capo_mgn.types.list_import_file_enrichments_filters.serialize_json(
+            capo_mgn.types.list_import_file_enrichments_filters._serialize_json(
                 value["filters"]
             )
         )

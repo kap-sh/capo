@@ -44,7 +44,7 @@ class CreateDelegationRequestRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDelegationRequestRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -53,7 +53,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}Description", str(value["description"])))
     import capo_iam.types.delegation_permission
 
-    capo_iam.types.delegation_permission.serialize_query(
+    capo_iam.types.delegation_permission._serialize_query(
         value["permissions"], pairs, f"{key_prefix}Permissions"
     )
     if "request_message" in value:

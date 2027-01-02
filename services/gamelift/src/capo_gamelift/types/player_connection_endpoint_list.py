@@ -11,7 +11,7 @@ PlayerConnectionEndpointList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PlayerConnectionEndpointList:
+def _deserialize_aws_json_1_1(data: list) -> PlayerConnectionEndpointList:
     import capo_gamelift.types.player_connection_endpoint
 
     out: PlayerConnectionEndpointList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PlayerConnectionEndpointList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.player_connection_endpoint.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_connection_endpoint._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> PlayerConnectionEndpointList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PlayerConnectionEndpointList:
+def _deserialize_cbor(data: list) -> PlayerConnectionEndpointList:
     import capo_gamelift.types.player_connection_endpoint
 
     out: PlayerConnectionEndpointList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> PlayerConnectionEndpointList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.player_connection_endpoint.deserialize_cbor(item)
+            capo_gamelift.types.player_connection_endpoint._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: PlayerConnectionEndpointList) -> list[Any]:
+def _redact_sensitive(value: PlayerConnectionEndpointList) -> list[Any]:
     import capo_gamelift.types.player_connection_endpoint
 
     return [
-        capo_gamelift.types.player_connection_endpoint.redact_sensitive(item)
+        capo_gamelift.types.player_connection_endpoint._redact_sensitive(item)
         for item in value
     ]

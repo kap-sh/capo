@@ -19,13 +19,13 @@ class ListWhatsAppMessageTemplatesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWhatsAppMessageTemplatesOutput:
+def _deserialize_json(data: dict) -> ListWhatsAppMessageTemplatesOutput:
     out: ListWhatsAppMessageTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("templates") is not None:
         import capo_socialmessaging.types.template_summary_list
 
         out["templates"] = (
-            capo_socialmessaging.types.template_summary_list.deserialize_json(
+            capo_socialmessaging.types.template_summary_list._deserialize_json(
                 data["templates"]
             )
         )

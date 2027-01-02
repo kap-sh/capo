@@ -84,7 +84,7 @@ class SourceEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceEndpoint:
+def _deserialize_json(data: dict) -> SourceEndpoint:
     out: SourceEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.endpoint_lifecycle
 
         out["lifecycle_management"] = (
-            capo_mediaconnect.types.endpoint_lifecycle.deserialize_json(
+            capo_mediaconnect.types.endpoint_lifecycle._deserialize_json(
                 data["lifecycleManagement"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_message_list
 
         out["messages"] = (
-            capo_mediaconnect.types.source_endpoint_message_list.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_message_list._deserialize_json(
                 data["messages"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_type
 
         out["source_type"] = (
-            capo_mediaconnect.types.source_endpoint_type.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_type._deserialize_json(
                 data["sourceType"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_configuration
 
         out["configuration"] = (
-            capo_mediaconnect.types.source_endpoint_configuration.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.resource_share_ownership
 
         out["resource_share_ownership"] = (
-            capo_mediaconnect.types.resource_share_ownership.deserialize_json(
+            capo_mediaconnect.types.resource_share_ownership._deserialize_json(
                 data["resourceShareOwnership"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.resource_share_details
 
         out["resource_share_details"] = (
-            capo_mediaconnect.types.resource_share_details.deserialize_json(
+            capo_mediaconnect.types.resource_share_details._deserialize_json(
                 data["resourceShareDetails"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_registration_state
 
         out["registration_state"] = (
-            capo_mediaconnect.types.source_endpoint_registration_state.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_registration_state._deserialize_json(
                 data["registrationState"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_connection_state
 
         out["connection_state"] = (
-            capo_mediaconnect.types.source_endpoint_connection_state.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_connection_state._deserialize_json(
                 data["connectionState"]
             )
         )
@@ -237,7 +237,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_connection_details
 
         out["connection_details"] = (
-            capo_mediaconnect.types.source_endpoint_connection_details.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_connection_details._deserialize_json(
                 data["connectionDetails"]
             )
         )
@@ -245,7 +245,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.destination_endpoint_arn_list
 
         out["connected_destinations"] = (
-            capo_mediaconnect.types.destination_endpoint_arn_list.deserialize_json(
+            capo_mediaconnect.types.destination_endpoint_arn_list._deserialize_json(
                 data["connectedDestinations"]
             )
         )
@@ -255,7 +255,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.endpoint_encryption_type
 
         out["encryption_type"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )
@@ -263,7 +263,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.endpoint_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_mediaconnect.types.endpoint_encryption_configuration.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -271,7 +271,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
         import capo_mediaconnect.types.source_endpoint_associated_resource_details
 
         out["associated_resource_details"] = (
-            capo_mediaconnect.types.source_endpoint_associated_resource_details.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_associated_resource_details._deserialize_json(
                 data["associatedResourceDetails"]
             )
         )
@@ -280,7 +280,7 @@ def deserialize_json(data: dict) -> SourceEndpoint:
     if data.get("tags") is not None:
         import capo_mediaconnect.types.__map_of_string
 
-        out["tags"] = capo_mediaconnect.types.__map_of_string.deserialize_json(
+        out["tags"] = capo_mediaconnect.types.__map_of_string._deserialize_json(
             data["tags"]
         )
     else:

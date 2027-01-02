@@ -21,13 +21,13 @@ class GetMemberDetectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMemberDetectorsResponse:
+def _deserialize_json(data: dict) -> GetMemberDetectorsResponse:
     out: GetMemberDetectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("members") is not None:
         import capo_guardduty.types.member_data_source_configurations
 
         out["member_data_source_configurations"] = (
-            capo_guardduty.types.member_data_source_configurations.deserialize_json(
+            capo_guardduty.types.member_data_source_configurations._deserialize_json(
                 data["members"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetMemberDetectorsResponse:
         import capo_guardduty.types.unprocessed_accounts
 
         out["unprocessed_accounts"] = (
-            capo_guardduty.types.unprocessed_accounts.deserialize_json(
+            capo_guardduty.types.unprocessed_accounts._deserialize_json(
                 data["unprocessedAccounts"]
             )
         )

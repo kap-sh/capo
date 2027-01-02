@@ -14,6 +14,6 @@ class GetServiceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceProfileRequest) -> dict:
+def _serialize_json(value: GetServiceProfileRequest) -> dict:
     out: dict = {}
     return out

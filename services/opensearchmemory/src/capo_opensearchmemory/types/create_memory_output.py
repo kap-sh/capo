@@ -16,13 +16,13 @@ class CreateMemoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateMemoryOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateMemoryOutput:
     out: CreateMemoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
         import capo_opensearchmemory.types.create_memory_detail
 
         out["memory"] = (
-            capo_opensearchmemory.types.create_memory_detail.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.create_memory_detail._deserialize_aws_json_1_0(
                 data["memory"]
             )
         )

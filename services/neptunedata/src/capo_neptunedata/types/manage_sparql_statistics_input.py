@@ -16,13 +16,13 @@ class ManageSparqlStatisticsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManageSparqlStatisticsInput) -> dict:
+def _serialize_json(value: ManageSparqlStatisticsInput) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_neptunedata.types.statistics_auto_generation_mode
 
         out["mode"] = (
-            capo_neptunedata.types.statistics_auto_generation_mode.serialize_json(
+            capo_neptunedata.types.statistics_auto_generation_mode._serialize_json(
                 value["mode"]
             )
         )

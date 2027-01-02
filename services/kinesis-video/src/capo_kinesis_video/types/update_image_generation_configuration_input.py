@@ -22,7 +22,7 @@ class UpdateImageGenerationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateImageGenerationConfigurationInput) -> dict:
+def _serialize_json(value: UpdateImageGenerationConfigurationInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateImageGenerationConfigurationInput) -> dict:
         import capo_kinesis_video.types.image_generation_configuration
 
         out["ImageGenerationConfiguration"] = (
-            capo_kinesis_video.types.image_generation_configuration.serialize_json(
+            capo_kinesis_video.types.image_generation_configuration._serialize_json(
                 value["image_generation_configuration"]
             )
         )

@@ -65,7 +65,7 @@ class Bucket(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Bucket:
+def _deserialize_aws_json_1_1(data: dict) -> Bucket:
     out: Bucket = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bucket:
         import capo_lightsail.types.access_rules
 
         out["access_rules"] = (
-            capo_lightsail.types.access_rules.deserialize_aws_json_1_1(
+            capo_lightsail.types.access_rules._deserialize_aws_json_1_1(
                 data["accessRules"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bucket:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("url") is not None:
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bucket:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bucket:
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("objectVersioning") is not None:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> Bucket:
         import capo_lightsail.types.partner_id_list
 
         out["readonly_access_accounts"] = (
-            capo_lightsail.types.partner_id_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.partner_id_list._deserialize_aws_json_1_1(
                 data["readonlyAccessAccounts"]
             )
         )
@@ -123,28 +123,28 @@ def deserialize_aws_json_1_1(data: dict) -> Bucket:
         import capo_lightsail.types.access_receiver_list
 
         out["resources_receiving_access"] = (
-            capo_lightsail.types.access_receiver_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.access_receiver_list._deserialize_aws_json_1_1(
                 data["resourcesReceivingAccess"]
             )
         )
     if data.get("state") is not None:
         import capo_lightsail.types.bucket_state
 
-        out["state"] = capo_lightsail.types.bucket_state.deserialize_aws_json_1_1(
+        out["state"] = capo_lightsail.types.bucket_state._deserialize_aws_json_1_1(
             data["state"]
         )
     if data.get("accessLogConfig") is not None:
         import capo_lightsail.types.bucket_access_log_config
 
         out["access_log_config"] = (
-            capo_lightsail.types.bucket_access_log_config.deserialize_aws_json_1_1(
+            capo_lightsail.types.bucket_access_log_config._deserialize_aws_json_1_1(
                 data["accessLogConfig"]
             )
         )
     if data.get("cors") is not None:
         import capo_lightsail.types.bucket_cors_config
 
-        out["cors"] = capo_lightsail.types.bucket_cors_config.deserialize_aws_json_1_1(
+        out["cors"] = capo_lightsail.types.bucket_cors_config._deserialize_aws_json_1_1(
             data["cors"]
         )
     return out

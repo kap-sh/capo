@@ -19,7 +19,7 @@ class CustomDomainAssociationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CustomDomainAssociationsMessage:
+def _deserialize_query(el: Element) -> CustomDomainAssociationsMessage:
     out: CustomDomainAssociationsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> CustomDomainAssociationsMessage:
     if child_associations is not None:
         import capo_redshift.types.association_list
 
-        out["associations"] = capo_redshift.types.association_list.deserialize_query(
+        out["associations"] = capo_redshift.types.association_list._deserialize_query(
             child_associations
         )
     return out

@@ -8,6 +8,6 @@ class DeleteSlackWorkspaceAuthorizationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSlackWorkspaceAuthorizationResult:
+def _deserialize_json(data: dict) -> DeleteSlackWorkspaceAuthorizationResult:
     out: DeleteSlackWorkspaceAuthorizationResult = {}  # type: ignore[typeddict-item]
     return out

@@ -34,12 +34,12 @@ class ConverseStreamMetadataEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
+def _deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
     out: ConverseStreamMetadataEvent = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:
         import capo_bedrock_runtime.types.token_usage
 
-        out["usage"] = capo_bedrock_runtime.types.token_usage.deserialize_json(
+        out["usage"] = capo_bedrock_runtime.types.token_usage._deserialize_json(
             data["usage"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
         import capo_bedrock_runtime.types.converse_stream_metrics
 
         out["metrics"] = (
-            capo_bedrock_runtime.types.converse_stream_metrics.deserialize_json(
+            capo_bedrock_runtime.types.converse_stream_metrics._deserialize_json(
                 data["metrics"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
         import capo_bedrock_runtime.types.converse_stream_trace
 
         out["trace"] = (
-            capo_bedrock_runtime.types.converse_stream_trace.deserialize_json(
+            capo_bedrock_runtime.types.converse_stream_trace._deserialize_json(
                 data["trace"]
             )
         )
@@ -66,35 +66,35 @@ def deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
         import capo_bedrock_runtime.types.performance_configuration
 
         out["performance_config"] = (
-            capo_bedrock_runtime.types.performance_configuration.deserialize_json(
+            capo_bedrock_runtime.types.performance_configuration._deserialize_json(
                 data["performanceConfig"]
             )
         )
     if data.get("serviceTier") is not None:
         import capo_bedrock_runtime.types.service_tier
 
-        out["service_tier"] = capo_bedrock_runtime.types.service_tier.deserialize_json(
+        out["service_tier"] = capo_bedrock_runtime.types.service_tier._deserialize_json(
             data["serviceTier"]
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> ConverseStreamMetadataEvent:
+def _deserialize_event_json(message: Message) -> ConverseStreamMetadataEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ConverseStreamMetadataEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: ConverseStreamMetadataEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ConverseStreamMetadataEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trace" in value:
         import capo_bedrock_runtime.types.converse_stream_trace
 
         out["trace"] = (
-            capo_bedrock_runtime.types.converse_stream_trace.redact_sensitive(
+            capo_bedrock_runtime.types.converse_stream_trace._redact_sensitive(
                 value["trace"]
             )
         )

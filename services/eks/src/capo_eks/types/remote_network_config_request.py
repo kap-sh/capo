@@ -21,13 +21,13 @@ class RemoteNetworkConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteNetworkConfigRequest) -> dict:
+def _serialize_json(value: RemoteNetworkConfigRequest) -> dict:
     out: dict = {}
     if "remote_node_networks" in value:
         import capo_eks.types.remote_node_network_list
 
         out["remoteNodeNetworks"] = (
-            capo_eks.types.remote_node_network_list.serialize_json(
+            capo_eks.types.remote_node_network_list._serialize_json(
                 value["remote_node_networks"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: RemoteNetworkConfigRequest) -> dict:
         import capo_eks.types.remote_pod_network_list
 
         out["remotePodNetworks"] = (
-            capo_eks.types.remote_pod_network_list.serialize_json(
+            capo_eks.types.remote_pod_network_list._serialize_json(
                 value["remote_pod_networks"]
             )
         )

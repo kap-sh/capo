@@ -14,7 +14,7 @@ class GetHITRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetHITRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetHITRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     return out

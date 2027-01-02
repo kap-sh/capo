@@ -40,13 +40,13 @@ class ClusterAutoPatchConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
     out: ClusterAutoPatchConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("PatchingStrategy") is not None:
         import capo_sagemaker.types.cluster_patching_strategy
 
         out["patching_strategy"] = (
-            capo_sagemaker.types.cluster_patching_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_patching_strategy._deserialize_aws_json_1_1(
                 data["PatchingStrategy"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
         import capo_sagemaker.types.cluster_patch_schedule_details
 
         out["current_patch_schedule"] = (
-            capo_sagemaker.types.cluster_patch_schedule_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_patch_schedule_details._deserialize_aws_json_1_1(
                 data["CurrentPatchSchedule"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
         import capo_sagemaker.types.cluster_patch_schedule_details
 
         out["desired_patch_schedule"] = (
-            capo_sagemaker.types.cluster_patch_schedule_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_patch_schedule_details._deserialize_aws_json_1_1(
                 data["DesiredPatchSchedule"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
         import capo_sagemaker.types.deployment_configuration
 
         out["deployment_config"] = (
-            capo_sagemaker.types.deployment_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_configuration._deserialize_aws_json_1_1(
                 data["DeploymentConfig"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
         import capo_sagemaker.types.cluster_drain_policy
 
         out["drain_policy"] = (
-            capo_sagemaker.types.cluster_drain_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_drain_policy._deserialize_aws_json_1_1(
                 data["DrainPolicy"]
             )
         )

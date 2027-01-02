@@ -9,5 +9,5 @@ UUIDs: TypeAlias = list["capo_savingsplans.types.uuid.UUID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UUIDs) -> list:
+def _serialize_json(value: UUIDs) -> list:
     return list(value)

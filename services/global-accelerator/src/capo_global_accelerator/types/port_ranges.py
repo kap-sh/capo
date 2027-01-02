@@ -9,18 +9,18 @@ PortRanges: TypeAlias = list["capo_global_accelerator.types.port_range.PortRange
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortRanges) -> list:
+def _serialize_aws_json_1_1(value: PortRanges) -> list:
     import capo_global_accelerator.types.port_range
 
     out: list = []
     for item in value:
         out.append(
-            capo_global_accelerator.types.port_range.serialize_aws_json_1_1(item)
+            capo_global_accelerator.types.port_range._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PortRanges:
+def _deserialize_aws_json_1_1(data: list) -> PortRanges:
     import capo_global_accelerator.types.port_range
 
     out: PortRanges = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> PortRanges:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.port_range.deserialize_aws_json_1_1(item)
+            capo_global_accelerator.types.port_range._deserialize_aws_json_1_1(item)
         )
     return out

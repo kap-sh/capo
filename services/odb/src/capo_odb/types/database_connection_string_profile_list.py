@@ -11,7 +11,7 @@ DatabaseConnectionStringProfileList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DatabaseConnectionStringProfileList:
+def _deserialize_aws_json_1_0(data: list) -> DatabaseConnectionStringProfileList:
     import capo_odb.types.database_connection_string_profile
 
     out: DatabaseConnectionStringProfileList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DatabaseConnectionStringProfileList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.database_connection_string_profile.deserialize_aws_json_1_0(
+            capo_odb.types.database_connection_string_profile._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -35,26 +35,26 @@ class OAuthCredentialProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthCredentialProvider) -> dict:
+def _serialize_json(value: OAuthCredentialProvider) -> dict:
     out: dict = {}
     out["providerArn"] = value["provider_arn"]
     import capo_bedrock_agentcore_control.types.o_auth_scopes
 
-    out["scopes"] = capo_bedrock_agentcore_control.types.o_auth_scopes.serialize_json(
+    out["scopes"] = capo_bedrock_agentcore_control.types.o_auth_scopes._serialize_json(
         value["scopes"]
     )
     if "custom_parameters" in value:
         import capo_bedrock_agentcore_control.types.o_auth_custom_parameters
 
         out["customParameters"] = (
-            capo_bedrock_agentcore_control.types.o_auth_custom_parameters.serialize_json(
+            capo_bedrock_agentcore_control.types.o_auth_custom_parameters._serialize_json(
                 value["custom_parameters"]
             )
         )
     import capo_bedrock_agentcore_control.types.o_auth_grant_type
 
     out["grantType"] = (
-        capo_bedrock_agentcore_control.types.o_auth_grant_type.serialize_json(
+        capo_bedrock_agentcore_control.types.o_auth_grant_type._serialize_json(
             value.get("grant_type", "CLIENT_CREDENTIALS")
         )
     )
@@ -65,7 +65,7 @@ def serialize_json(value: OAuthCredentialProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuthCredentialProvider:
+def _deserialize_json(data: dict) -> OAuthCredentialProvider:
     out: OAuthCredentialProvider = {}  # type: ignore[typeddict-item]
     if data.get("providerArn") is not None:
         out["provider_arn"] = data["providerArn"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProvider:
         import capo_bedrock_agentcore_control.types.o_auth_scopes
 
         out["scopes"] = (
-            capo_bedrock_agentcore_control.types.o_auth_scopes.deserialize_json(
+            capo_bedrock_agentcore_control.types.o_auth_scopes._deserialize_json(
                 data["scopes"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProvider:
         import capo_bedrock_agentcore_control.types.o_auth_custom_parameters
 
         out["custom_parameters"] = (
-            capo_bedrock_agentcore_control.types.o_auth_custom_parameters.deserialize_json(
+            capo_bedrock_agentcore_control.types.o_auth_custom_parameters._deserialize_json(
                 data["customParameters"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProvider:
         import capo_bedrock_agentcore_control.types.o_auth_grant_type
 
         out["grant_type"] = (
-            capo_bedrock_agentcore_control.types.o_auth_grant_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.o_auth_grant_type._deserialize_json(
                 data["grantType"]
             )
         )
@@ -106,13 +106,13 @@ def deserialize_json(data: dict) -> OAuthCredentialProvider:
     return out
 
 
-def redact_sensitive(value: OAuthCredentialProvider) -> dict[str, Any]:
+def _redact_sensitive(value: OAuthCredentialProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_parameters" in value:
         import capo_bedrock_agentcore_control.types.o_auth_custom_parameters
 
         out["custom_parameters"] = (
-            capo_bedrock_agentcore_control.types.o_auth_custom_parameters.redact_sensitive(
+            capo_bedrock_agentcore_control.types.o_auth_custom_parameters._redact_sensitive(
                 value["custom_parameters"]
             )
         )

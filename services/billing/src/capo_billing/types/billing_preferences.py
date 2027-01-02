@@ -11,7 +11,7 @@ BillingPreferences: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BillingPreferences:
+def _deserialize_aws_json_1_0(data: list) -> BillingPreferences:
     import capo_billing.types.billing_preference_summary
 
     out: BillingPreferences = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_0(data: list) -> BillingPreferences:
         if item is None:
             continue
         out.append(
-            capo_billing.types.billing_preference_summary.deserialize_aws_json_1_0(item)
+            capo_billing.types.billing_preference_summary._deserialize_aws_json_1_0(
+                item
+            )
         )
     return out

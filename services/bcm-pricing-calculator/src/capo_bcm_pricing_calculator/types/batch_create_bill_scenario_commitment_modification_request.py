@@ -22,7 +22,7 @@ class BatchCreateBillScenarioCommitmentModificationRequest(TypedDict, closed=Tru
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: BatchCreateBillScenarioCommitmentModificationRequest,
 ) -> dict:
     out: dict = {}
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(
     import capo_bcm_pricing_calculator.types.batch_create_bill_scenario_commitment_modification_entries
 
     out["commitmentModifications"] = (
-        capo_bcm_pricing_calculator.types.batch_create_bill_scenario_commitment_modification_entries.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.batch_create_bill_scenario_commitment_modification_entries._serialize_aws_json_1_0(
             value["commitment_modifications"]
         )
     )

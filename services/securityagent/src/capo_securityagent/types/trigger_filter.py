@@ -24,17 +24,17 @@ class TriggerFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerFilter) -> dict:
+def _serialize_json(value: TriggerFilter) -> dict:
     out: dict = {}
     import capo_securityagent.types.trigger_filter_type
 
-    out["type"] = capo_securityagent.types.trigger_filter_type.serialize_json(
+    out["type"] = capo_securityagent.types.trigger_filter_type._serialize_json(
         value["type"]
     )
     import capo_securityagent.types.trigger_regex_pattern_list
 
     out["patterns"] = (
-        capo_securityagent.types.trigger_regex_pattern_list.serialize_json(
+        capo_securityagent.types.trigger_regex_pattern_list._serialize_json(
             value["patterns"]
         )
     )
@@ -42,19 +42,19 @@ def serialize_json(value: TriggerFilter) -> dict:
         import capo_securityagent.types.trigger_filter_match_mode
 
         out["matchMode"] = (
-            capo_securityagent.types.trigger_filter_match_mode.serialize_json(
+            capo_securityagent.types.trigger_filter_match_mode._serialize_json(
                 value["match_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TriggerFilter:
+def _deserialize_json(data: dict) -> TriggerFilter:
     out: TriggerFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_securityagent.types.trigger_filter_type
 
-        out["type"] = capo_securityagent.types.trigger_filter_type.deserialize_json(
+        out["type"] = capo_securityagent.types.trigger_filter_type._deserialize_json(
             data["type"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> TriggerFilter:
         import capo_securityagent.types.trigger_regex_pattern_list
 
         out["patterns"] = (
-            capo_securityagent.types.trigger_regex_pattern_list.deserialize_json(
+            capo_securityagent.types.trigger_regex_pattern_list._deserialize_json(
                 data["patterns"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> TriggerFilter:
         import capo_securityagent.types.trigger_filter_match_mode
 
         out["match_mode"] = (
-            capo_securityagent.types.trigger_filter_match_mode.deserialize_json(
+            capo_securityagent.types.trigger_filter_match_mode._deserialize_json(
                 data["matchMode"]
             )
         )

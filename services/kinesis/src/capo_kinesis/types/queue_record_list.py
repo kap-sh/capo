@@ -9,12 +9,12 @@ QueueRecordList: TypeAlias = list["capo_kinesis.types.queue_record.QueueRecord"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QueueRecordList:
+def _deserialize_aws_json_1_1(data: list) -> QueueRecordList:
     import capo_kinesis.types.queue_record
 
     out: QueueRecordList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kinesis.types.queue_record.deserialize_aws_json_1_1(item))
+        out.append(capo_kinesis.types.queue_record._deserialize_aws_json_1_1(item))
     return out

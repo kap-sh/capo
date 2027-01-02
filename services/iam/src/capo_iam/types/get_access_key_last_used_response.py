@@ -23,7 +23,7 @@ class GetAccessKeyLastUsedResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccessKeyLastUsedResponse:
+def _deserialize_query(el: Element) -> GetAccessKeyLastUsedResponse:
     out: GetAccessKeyLastUsedResponse = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> GetAccessKeyLastUsedResponse:
         import capo_iam.types.access_key_last_used
 
         out["access_key_last_used"] = (
-            capo_iam.types.access_key_last_used.deserialize_query(
+            capo_iam.types.access_key_last_used._deserialize_query(
                 child_access_key_last_used
             )
         )

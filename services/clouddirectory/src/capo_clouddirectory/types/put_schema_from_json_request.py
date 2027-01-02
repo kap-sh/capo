@@ -17,7 +17,7 @@ class PutSchemaFromJsonRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSchemaFromJsonRequest) -> dict:
+def _serialize_json(value: PutSchemaFromJsonRequest) -> dict:
     out: dict = {}
     out["Document"] = value["document"]
     return out

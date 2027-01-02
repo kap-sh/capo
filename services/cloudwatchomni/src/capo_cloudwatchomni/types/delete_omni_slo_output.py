@@ -8,6 +8,6 @@ class DeleteOmniSloOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteOmniSloOutput:
+def _deserialize_cbor(data: dict) -> DeleteOmniSloOutput:
     out: DeleteOmniSloOutput = {}  # type: ignore[typeddict-item]
     return out

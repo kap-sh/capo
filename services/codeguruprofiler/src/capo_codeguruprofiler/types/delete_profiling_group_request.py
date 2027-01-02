@@ -16,6 +16,6 @@ class DeleteProfilingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProfilingGroupRequest) -> dict:
+def _serialize_json(value: DeleteProfilingGroupRequest) -> dict:
     out: dict = {}
     return out

@@ -6,5 +6,5 @@ RouteFerryBeforeTravelStepType: TypeAlias = Literal["Board",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteFerryBeforeTravelStepType:
+def _deserialize_json(data: str) -> RouteFerryBeforeTravelStepType:
     return cast(RouteFerryBeforeTravelStepType, data)

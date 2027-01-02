@@ -21,12 +21,12 @@ class ListEntitlementsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitlementsRequest) -> dict:
+def _serialize_json(value: ListEntitlementsRequest) -> dict:
     out: dict = {}
     out["applicationArn"] = value["application_arn"]
     import capo_account_access.types.entitlement_filter
 
-    out["filter"] = capo_account_access.types.entitlement_filter.serialize_json(
+    out["filter"] = capo_account_access.types.entitlement_filter._serialize_json(
         value["filter"]
     )
     if "next_token" in value:

@@ -11,5 +11,5 @@ AdditionalDashboardIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalDashboardIdList) -> list:
+def _serialize_json(value: AdditionalDashboardIdList) -> list:
     return list(value)

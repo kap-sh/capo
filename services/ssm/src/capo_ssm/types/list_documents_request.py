@@ -27,13 +27,13 @@ class ListDocumentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDocumentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDocumentsRequest) -> dict:
     out: dict = {}
     if "document_filter_list" in value:
         import capo_ssm.types.document_filter_list
 
         out["DocumentFilterList"] = (
-            capo_ssm.types.document_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.document_filter_list._serialize_aws_json_1_1(
                 value["document_filter_list"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ListDocumentsRequest) -> dict:
         import capo_ssm.types.document_key_values_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.document_key_values_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.document_key_values_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

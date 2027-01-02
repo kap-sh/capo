@@ -11,20 +11,20 @@ TypedLinkAttributeDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkAttributeDefinitionList) -> list:
+def _serialize_json(value: TypedLinkAttributeDefinitionList) -> list:
     import capo_clouddirectory.types.typed_link_attribute_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_clouddirectory.types.typed_link_attribute_definition.serialize_json(
+            capo_clouddirectory.types.typed_link_attribute_definition._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> TypedLinkAttributeDefinitionList:
+def _deserialize_json(data: list) -> TypedLinkAttributeDefinitionList:
     import capo_clouddirectory.types.typed_link_attribute_definition
 
     out: TypedLinkAttributeDefinitionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> TypedLinkAttributeDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_clouddirectory.types.typed_link_attribute_definition.deserialize_json(
+            capo_clouddirectory.types.typed_link_attribute_definition._deserialize_json(
                 item
             )
         )

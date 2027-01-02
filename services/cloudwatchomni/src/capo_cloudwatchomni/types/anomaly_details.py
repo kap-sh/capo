@@ -6,7 +6,7 @@ AnomalyDetails: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnomalyDetails:
+def _deserialize_cbor(data: dict) -> AnomalyDetails:
     out: AnomalyDetails = {}
     for key, value in data.items():
         if value is None:

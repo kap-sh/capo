@@ -11,42 +11,44 @@ AccessEndpointList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessEndpointList) -> list:
+def _serialize_aws_json_1_1(value: AccessEndpointList) -> list:
     import capo_workspaces.types.access_endpoint
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.access_endpoint.serialize_aws_json_1_1(item))
+        out.append(capo_workspaces.types.access_endpoint._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AccessEndpointList:
+def _deserialize_aws_json_1_1(data: list) -> AccessEndpointList:
     import capo_workspaces.types.access_endpoint
 
     out: AccessEndpointList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.access_endpoint.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_workspaces.types.access_endpoint._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessEndpointList) -> list:
+def _serialize_cbor(value: AccessEndpointList) -> list:
     import capo_workspaces.types.access_endpoint
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.access_endpoint.serialize_cbor(item))
+        out.append(capo_workspaces.types.access_endpoint._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> AccessEndpointList:
+def _deserialize_cbor(data: list) -> AccessEndpointList:
     import capo_workspaces.types.access_endpoint
 
     out: AccessEndpointList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.access_endpoint.deserialize_cbor(item))
+        out.append(capo_workspaces.types.access_endpoint._deserialize_cbor(item))
     return out

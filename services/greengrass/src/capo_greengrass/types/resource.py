@@ -21,7 +21,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
+def _serialize_json(value: Resource) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -31,14 +31,14 @@ def serialize_json(value: Resource) -> dict:
         import capo_greengrass.types.resource_data_container
 
         out["ResourceDataContainer"] = (
-            capo_greengrass.types.resource_data_container.serialize_json(
+            capo_greengrass.types.resource_data_container._serialize_json(
                 value["resource_data_container"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_greengrass.types.resource_data_container
 
         out["resource_data_container"] = (
-            capo_greengrass.types.resource_data_container.deserialize_json(
+            capo_greengrass.types.resource_data_container._deserialize_json(
                 data["ResourceDataContainer"]
             )
         )

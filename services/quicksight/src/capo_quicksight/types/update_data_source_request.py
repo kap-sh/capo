@@ -38,14 +38,14 @@ class UpdateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSourceRequest) -> dict:
+def _serialize_json(value: UpdateDataSourceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "data_source_parameters" in value:
         import capo_quicksight.types.data_source_parameters
 
         out["DataSourceParameters"] = (
-            capo_quicksight.types.data_source_parameters.serialize_json(
+            capo_quicksight.types.data_source_parameters._serialize_json(
                 value["data_source_parameters"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_quicksight.types.data_source_credentials
 
         out["Credentials"] = (
-            capo_quicksight.types.data_source_credentials.serialize_json(
+            capo_quicksight.types.data_source_credentials._serialize_json(
                 value["credentials"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
         import capo_quicksight.types.vpc_connection_properties
 
         out["VpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
+            capo_quicksight.types.vpc_connection_properties._serialize_json(
                 value["vpc_connection_properties"]
             )
         )
     if "ssl_properties" in value:
         import capo_quicksight.types.ssl_properties
 
-        out["SslProperties"] = capo_quicksight.types.ssl_properties.serialize_json(
+        out["SslProperties"] = capo_quicksight.types.ssl_properties._serialize_json(
             value["ssl_properties"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateDataSourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

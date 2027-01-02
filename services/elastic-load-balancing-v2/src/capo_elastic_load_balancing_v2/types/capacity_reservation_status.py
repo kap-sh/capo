@@ -21,14 +21,14 @@ class CapacityReservationStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CapacityReservationStatus:
+def _deserialize_query(el: Element) -> CapacityReservationStatus:
     out: CapacityReservationStatus = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")
     if child_code is not None:
         import capo_elastic_load_balancing_v2.types.capacity_reservation_state_enum
 
         out["code"] = (
-            capo_elastic_load_balancing_v2.types.capacity_reservation_state_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.capacity_reservation_state_enum._deserialize_query(
                 child_code
             )
         )

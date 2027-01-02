@@ -31,7 +31,7 @@ class UpdateResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceRequest) -> dict:
+def _serialize_json(value: UpdateResourceRequest) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     out["ResourceArn"] = value["resource_arn"]

@@ -17,27 +17,27 @@ class TieredOverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TieredOverage) -> dict:
+def _serialize_json(value: TieredOverage) -> dict:
     out: dict = {}
     import capo_appmonetization.types.tier_semantics
 
-    out["semantics"] = capo_appmonetization.types.tier_semantics.serialize_json(
+    out["semantics"] = capo_appmonetization.types.tier_semantics._serialize_json(
         value["semantics"]
     )
     import capo_appmonetization.types.tier_band_list
 
-    out["tiers"] = capo_appmonetization.types.tier_band_list.serialize_json(
+    out["tiers"] = capo_appmonetization.types.tier_band_list._serialize_json(
         value["tiers"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TieredOverage:
+def _deserialize_json(data: dict) -> TieredOverage:
     out: TieredOverage = {}  # type: ignore[typeddict-item]
     if data.get("semantics") is not None:
         import capo_appmonetization.types.tier_semantics
 
-        out["semantics"] = capo_appmonetization.types.tier_semantics.deserialize_json(
+        out["semantics"] = capo_appmonetization.types.tier_semantics._deserialize_json(
             data["semantics"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TieredOverage:
     if data.get("tiers") is not None:
         import capo_appmonetization.types.tier_band_list
 
-        out["tiers"] = capo_appmonetization.types.tier_band_list.deserialize_json(
+        out["tiers"] = capo_appmonetization.types.tier_band_list._deserialize_json(
             data["tiers"]
         )
     else:

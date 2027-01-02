@@ -20,34 +20,34 @@ class UpdateCallAnalyticsCategoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCallAnalyticsCategoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     import capo_transcribe.types.rule_list
 
-    out["Rules"] = capo_transcribe.types.rule_list.serialize_aws_json_1_1(
+    out["Rules"] = capo_transcribe.types.rule_list._serialize_aws_json_1_1(
         value["rules"]
     )
     if "input_type" in value:
         import capo_transcribe.types.input_type
 
-        out["InputType"] = capo_transcribe.types.input_type.serialize_aws_json_1_1(
+        out["InputType"] = capo_transcribe.types.input_type._serialize_aws_json_1_1(
             value["input_type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateCallAnalyticsCategoryRequest) -> dict:
+def _serialize_cbor(value: UpdateCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     import capo_transcribe.types.rule_list
 
-    out["Rules"] = capo_transcribe.types.rule_list.serialize_cbor(value["rules"])
+    out["Rules"] = capo_transcribe.types.rule_list._serialize_cbor(value["rules"])
     if "input_type" in value:
         import capo_transcribe.types.input_type
 
-        out["InputType"] = capo_transcribe.types.input_type.serialize_cbor(
+        out["InputType"] = capo_transcribe.types.input_type._serialize_cbor(
             value["input_type"]
         )
     return out

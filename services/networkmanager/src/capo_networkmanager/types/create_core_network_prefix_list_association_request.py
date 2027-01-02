@@ -23,7 +23,7 @@ class CreateCoreNetworkPrefixListAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCoreNetworkPrefixListAssociationRequest) -> dict:
+def _serialize_json(value: CreateCoreNetworkPrefixListAssociationRequest) -> dict:
     out: dict = {}
     out["CoreNetworkId"] = value["core_network_id"]
     out["PrefixListArn"] = value["prefix_list_arn"]

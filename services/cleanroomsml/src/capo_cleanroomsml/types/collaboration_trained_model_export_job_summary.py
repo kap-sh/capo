@@ -47,7 +47,7 @@ class CollaborationTrainedModelExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationTrainedModelExportJobSummary:
+def _deserialize_json(data: dict) -> CollaborationTrainedModelExportJobSummary:
     out: CollaborationTrainedModelExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelExportJobSummary:
         import capo_cleanroomsml.types.trained_model_export_output_configuration
 
         out["output_configuration"] = (
-            capo_cleanroomsml.types.trained_model_export_output_configuration.deserialize_json(
+            capo_cleanroomsml.types.trained_model_export_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelExportJobSummary:
         import capo_cleanroomsml.types.trained_model_export_job_status
 
         out["status"] = (
-            capo_cleanroomsml.types.trained_model_export_job_status.deserialize_json(
+            capo_cleanroomsml.types.trained_model_export_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -107,8 +107,10 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelExportJobSummary:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("description") is not None:
         out["description"] = data["description"]

@@ -21,12 +21,12 @@ IntegrationDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IntegrationDetails:
+def _deserialize_aws_json_1_1(data: dict) -> IntegrationDetails:
     if data.get("openSearchIntegrationDetails") is not None:
         import capo_cloudwatch_logs.types.open_search_integration_details
 
         return {
-            "openSearchIntegrationDetails": capo_cloudwatch_logs.types.open_search_integration_details.deserialize_aws_json_1_1(
+            "openSearchIntegrationDetails": capo_cloudwatch_logs.types.open_search_integration_details._deserialize_aws_json_1_1(
                 data["openSearchIntegrationDetails"]
             )
         }

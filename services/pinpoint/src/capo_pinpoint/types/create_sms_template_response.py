@@ -15,13 +15,13 @@ class CreateSmsTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSmsTemplateResponse:
+def _deserialize_json(data: dict) -> CreateSmsTemplateResponse:
     out: CreateSmsTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateTemplateMessageBody") is not None:
         import capo_pinpoint.types.create_template_message_body
 
         out["create_template_message_body"] = (
-            capo_pinpoint.types.create_template_message_body.deserialize_json(
+            capo_pinpoint.types.create_template_message_body._deserialize_json(
                 data["CreateTemplateMessageBody"]
             )
         )

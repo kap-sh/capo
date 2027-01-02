@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeUsageLimitsResult")
     out: capo_redshift.types.usage_limit_list.UsageLimitList = (
-        capo_redshift.types.usage_limit_list.deserialize_query(
+        capo_redshift.types.usage_limit_list._deserialize_query(
             result if result is not None else root
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeUsageLimitsResult")
     out: capo_redshift.types.usage_limit_list.UsageLimitList = (
-        capo_redshift.types.usage_limit_list.deserialize_query(
+        capo_redshift.types.usage_limit_list._deserialize_query(
             result if result is not None else root
         )
     )
@@ -122,7 +122,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeUsageLimits"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_usage_limits_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.describe_usage_limits_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

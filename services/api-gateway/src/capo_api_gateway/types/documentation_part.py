@@ -21,7 +21,7 @@ class DocumentationPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentationPart:
+def _deserialize_json(data: dict) -> DocumentationPart:
     out: DocumentationPart = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DocumentationPart:
         import capo_api_gateway.types.documentation_part_location
 
         out["location"] = (
-            capo_api_gateway.types.documentation_part_location.deserialize_json(
+            capo_api_gateway.types.documentation_part_location._deserialize_json(
                 data["location"]
             )
         )

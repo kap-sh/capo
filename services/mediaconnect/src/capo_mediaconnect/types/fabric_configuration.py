@@ -26,12 +26,12 @@ class FabricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FabricConfiguration) -> dict:
+def _serialize_json(value: FabricConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.fabric_latency_mode
 
     out["recoveryLatencyMode"] = (
-        capo_mediaconnect.types.fabric_latency_mode.serialize_json(
+        capo_mediaconnect.types.fabric_latency_mode._serialize_json(
             value["recovery_latency_mode"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: FabricConfiguration) -> dict:
         import capo_mediaconnect.types.fabric_switching_mode
 
         out["switchingMode"] = (
-            capo_mediaconnect.types.fabric_switching_mode.serialize_json(
+            capo_mediaconnect.types.fabric_switching_mode._serialize_json(
                 value["switching_mode"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: FabricConfiguration) -> dict:
         import capo_mediaconnect.types.fabric_switching_configuration
 
         out["switchingConfiguration"] = (
-            capo_mediaconnect.types.fabric_switching_configuration.serialize_json(
+            capo_mediaconnect.types.fabric_switching_configuration._serialize_json(
                 value["switching_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FabricConfiguration:
+def _deserialize_json(data: dict) -> FabricConfiguration:
     out: FabricConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("recoveryLatencyMode") is not None:
         import capo_mediaconnect.types.fabric_latency_mode
 
         out["recovery_latency_mode"] = (
-            capo_mediaconnect.types.fabric_latency_mode.deserialize_json(
+            capo_mediaconnect.types.fabric_latency_mode._deserialize_json(
                 data["recoveryLatencyMode"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> FabricConfiguration:
         import capo_mediaconnect.types.fabric_switching_mode
 
         out["switching_mode"] = (
-            capo_mediaconnect.types.fabric_switching_mode.deserialize_json(
+            capo_mediaconnect.types.fabric_switching_mode._deserialize_json(
                 data["switchingMode"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> FabricConfiguration:
         import capo_mediaconnect.types.fabric_switching_configuration
 
         out["switching_configuration"] = (
-            capo_mediaconnect.types.fabric_switching_configuration.deserialize_json(
+            capo_mediaconnect.types.fabric_switching_configuration._deserialize_json(
                 data["switchingConfiguration"]
             )
         )

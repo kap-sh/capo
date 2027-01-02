@@ -20,7 +20,7 @@ class IcebergSnapshotManagementSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergSnapshotManagementSettings) -> dict:
+def _serialize_json(value: IcebergSnapshotManagementSettings) -> dict:
     out: dict = {}
     if "min_snapshots_to_keep" in value:
         out["minSnapshotsToKeep"] = value["min_snapshots_to_keep"]
@@ -29,7 +29,7 @@ def serialize_json(value: IcebergSnapshotManagementSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IcebergSnapshotManagementSettings:
+def _deserialize_json(data: dict) -> IcebergSnapshotManagementSettings:
     out: IcebergSnapshotManagementSettings = {}  # type: ignore[typeddict-item]
     if data.get("minSnapshotsToKeep") is not None:
         out["min_snapshots_to_keep"] = data["minSnapshotsToKeep"]

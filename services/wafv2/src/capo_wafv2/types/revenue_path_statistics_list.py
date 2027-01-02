@@ -11,7 +11,7 @@ RevenuePathStatisticsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RevenuePathStatisticsList:
+def _deserialize_aws_json_1_1(data: list) -> RevenuePathStatisticsList:
     import capo_wafv2.types.revenue_path_statistics
 
     out: RevenuePathStatisticsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> RevenuePathStatisticsList:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.revenue_path_statistics.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.revenue_path_statistics._deserialize_aws_json_1_1(item)
         )
     return out

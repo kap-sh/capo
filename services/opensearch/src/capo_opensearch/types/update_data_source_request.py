@@ -28,11 +28,11 @@ class UpdateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSourceRequest) -> dict:
+def _serialize_json(value: UpdateDataSourceRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.data_source_type
 
-    out["DataSourceType"] = capo_opensearch.types.data_source_type.serialize_json(
+    out["DataSourceType"] = capo_opensearch.types.data_source_type._serialize_json(
         value["data_source_type"]
     )
     if "description" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
     if "status" in value:
         import capo_opensearch.types.data_source_status
 
-        out["Status"] = capo_opensearch.types.data_source_status.serialize_json(
+        out["Status"] = capo_opensearch.types.data_source_status._serialize_json(
             value["status"]
         )
     return out

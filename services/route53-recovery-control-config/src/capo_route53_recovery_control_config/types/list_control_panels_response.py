@@ -21,13 +21,13 @@ class ListControlPanelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListControlPanelsResponse:
+def _deserialize_json(data: dict) -> ListControlPanelsResponse:
     out: ListControlPanelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ControlPanels") is not None:
         import capo_route53_recovery_control_config.types.__list_of_control_panel
 
         out["control_panels"] = (
-            capo_route53_recovery_control_config.types.__list_of_control_panel.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of_control_panel._deserialize_json(
                 data["ControlPanels"]
             )
         )

@@ -23,7 +23,7 @@ class QueryAssistantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryAssistantRequest) -> dict:
+def _serialize_json(value: QueryAssistantRequest) -> dict:
     out: dict = {}
     out["queryText"] = value["query_text"]
     if "next_token" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: QueryAssistantRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: QueryAssistantRequest) -> dict[str, Any]:
+def _redact_sensitive(value: QueryAssistantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:
         out["query_text"] = "*** Sensitive Data Redacted ***"

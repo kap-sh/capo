@@ -60,13 +60,13 @@ class ResourceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
+def _serialize_aws_json_1_1(value: ResourceConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.training_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.training_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
         import capo_sagemaker.types.instance_groups
 
         out["InstanceGroups"] = (
-            capo_sagemaker.types.instance_groups.serialize_aws_json_1_1(
+            capo_sagemaker.types.instance_groups._serialize_aws_json_1_1(
                 value["instance_groups"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
         import capo_sagemaker.types.instance_placement_config
 
         out["InstancePlacementConfig"] = (
-            capo_sagemaker.types.instance_placement_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.instance_placement_config._serialize_aws_json_1_1(
                 value["instance_placement_config"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
         import capo_sagemaker.types.instance_preference_list
 
         out["InstancePreferences"] = (
-            capo_sagemaker.types.instance_preference_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.instance_preference_list._serialize_aws_json_1_1(
                 value["instance_preferences"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
         import capo_sagemaker.types.training_instance_type
 
         out["SelectedInstanceType"] = (
-            capo_sagemaker.types.training_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._serialize_aws_json_1_1(
                 value["selected_instance_type"]
             )
         )
@@ -117,13 +117,13 @@ def serialize_aws_json_1_1(value: ResourceConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceConfig:
     out: ResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.training_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.training_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceConfig:
         import capo_sagemaker.types.instance_groups
 
         out["instance_groups"] = (
-            capo_sagemaker.types.instance_groups.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_groups._deserialize_aws_json_1_1(
                 data["InstanceGroups"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceConfig:
         import capo_sagemaker.types.instance_placement_config
 
         out["instance_placement_config"] = (
-            capo_sagemaker.types.instance_placement_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_placement_config._deserialize_aws_json_1_1(
                 data["InstancePlacementConfig"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceConfig:
         import capo_sagemaker.types.instance_preference_list
 
         out["instance_preferences"] = (
-            capo_sagemaker.types.instance_preference_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_preference_list._deserialize_aws_json_1_1(
                 data["InstancePreferences"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceConfig:
         import capo_sagemaker.types.training_instance_type
 
         out["selected_instance_type"] = (
-            capo_sagemaker.types.training_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._deserialize_aws_json_1_1(
                 data["SelectedInstanceType"]
             )
         )

@@ -10,9 +10,9 @@ EnablementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnablementStatus) -> str:
+def _serialize_json(value: EnablementStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnablementStatus:
+def _deserialize_json(data: str) -> EnablementStatus:
     return cast(EnablementStatus, data)

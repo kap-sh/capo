@@ -29,19 +29,19 @@ class EvaluationSuggestedAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationSuggestedAnswer:
+def _deserialize_json(data: dict) -> EvaluationSuggestedAnswer:
     out: EvaluationSuggestedAnswer = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_connect.types.evaluation_answer_data
 
-        out["value"] = capo_connect.types.evaluation_answer_data.deserialize_json(
+        out["value"] = capo_connect.types.evaluation_answer_data._deserialize_json(
             data["Value"]
         )
     if data.get("Status") is not None:
         import capo_connect.types.evaluation_suggested_answer_status
 
         out["status"] = (
-            capo_connect.types.evaluation_suggested_answer_status.deserialize_json(
+            capo_connect.types.evaluation_suggested_answer_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> EvaluationSuggestedAnswer:
         import capo_connect.types.evaluation_question_input_details
 
         out["input"] = (
-            capo_connect.types.evaluation_question_input_details.deserialize_json(
+            capo_connect.types.evaluation_question_input_details._deserialize_json(
                 data["Input"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> EvaluationSuggestedAnswer:
         import capo_connect.types.evaluation_question_answer_analysis_type
 
         out["analysis_type"] = (
-            capo_connect.types.evaluation_question_answer_analysis_type.deserialize_json(
+            capo_connect.types.evaluation_question_answer_analysis_type._deserialize_json(
                 data["AnalysisType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> EvaluationSuggestedAnswer:
         import capo_connect.types.evaluation_question_answer_analysis_details
 
         out["analysis_details"] = (
-            capo_connect.types.evaluation_question_answer_analysis_details.deserialize_json(
+            capo_connect.types.evaluation_question_answer_analysis_details._deserialize_json(
                 data["AnalysisDetails"]
             )
         )

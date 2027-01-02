@@ -26,7 +26,7 @@ class ExportFilterPropertyAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFilterPropertyAttributes) -> dict:
+def _serialize_json(value: ExportFilterPropertyAttributes) -> dict:
     out: dict = {}
     if "output_type" in value:
         out["outputType"] = value["output_type"]
@@ -35,14 +35,14 @@ def serialize_json(value: ExportFilterPropertyAttributes) -> dict:
     import capo_neptune_graph.types.multi_value_handling_type
 
     out["multiValueHandling"] = (
-        capo_neptune_graph.types.multi_value_handling_type.serialize_json(
+        capo_neptune_graph.types.multi_value_handling_type._serialize_json(
             value.get("multi_value_handling", "PICK_FIRST")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExportFilterPropertyAttributes:
+def _deserialize_json(data: dict) -> ExportFilterPropertyAttributes:
     out: ExportFilterPropertyAttributes = {}  # type: ignore[typeddict-item]
     if data.get("outputType") is not None:
         out["output_type"] = data["outputType"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ExportFilterPropertyAttributes:
         import capo_neptune_graph.types.multi_value_handling_type
 
         out["multi_value_handling"] = (
-            capo_neptune_graph.types.multi_value_handling_type.deserialize_json(
+            capo_neptune_graph.types.multi_value_handling_type._deserialize_json(
                 data["multiValueHandling"]
             )
         )

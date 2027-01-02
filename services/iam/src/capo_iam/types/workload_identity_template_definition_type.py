@@ -19,7 +19,7 @@ class WorkloadIdentityTemplateDefinitionType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WorkloadIdentityTemplateDefinitionType,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -31,6 +31,6 @@ def serialize_query(
     if "replacement_values" in value:
         import capo_iam.types.map_string_workload_identity_replacement_value_entry
 
-        capo_iam.types.map_string_workload_identity_replacement_value_entry.serialize_query(
+        capo_iam.types.map_string_workload_identity_replacement_value_entry._serialize_query(
             value["replacement_values"], pairs, f"{key_prefix}ReplacementValues"
         )

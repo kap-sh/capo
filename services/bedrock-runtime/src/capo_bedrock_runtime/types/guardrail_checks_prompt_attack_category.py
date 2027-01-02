@@ -11,9 +11,9 @@ GuardrailChecksPromptAttackCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksPromptAttackCategory) -> str:
+def _serialize_json(value: GuardrailChecksPromptAttackCategory) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailChecksPromptAttackCategory:
+def _deserialize_json(data: str) -> GuardrailChecksPromptAttackCategory:
     return cast(GuardrailChecksPromptAttackCategory, data)

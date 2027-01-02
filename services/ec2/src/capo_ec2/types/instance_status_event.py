@@ -29,7 +29,7 @@ class InstanceStatusEvent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceStatusEvent:
+def _deserialize_ec2_query(el: Element) -> InstanceStatusEvent:
     out: InstanceStatusEvent = {}  # type: ignore[typeddict-item]
     child_instance_event_id = el.find("instanceEventId")
     if child_instance_event_id is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStatusEvent:
     if child_code is not None:
         import capo_ec2.types.event_code
 
-        out["code"] = capo_ec2.types.event_code.deserialize_ec2_query(child_code)
+        out["code"] = capo_ec2.types.event_code._deserialize_ec2_query(child_code)
     child_description = el.find("description")
     if child_description is not None:
         out["description"] = str(child_description.text or "")
@@ -46,21 +46,21 @@ def deserialize_ec2_query(el: Element) -> InstanceStatusEvent:
     if child_not_after is not None:
         import capo_ec2.types.date_time
 
-        out["not_after"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["not_after"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_not_after
         )
     child_not_before = el.find("notBefore")
     if child_not_before is not None:
         import capo_ec2.types.date_time
 
-        out["not_before"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["not_before"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_not_before
         )
     child_not_before_deadline = el.find("notBeforeDeadline")
     if child_not_before_deadline is not None:
         import capo_ec2.types.date_time
 
-        out["not_before_deadline"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["not_before_deadline"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_not_before_deadline
         )
     return out

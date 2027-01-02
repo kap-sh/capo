@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "WAFDisallowedNameException":
-            raise capo_waf.errors.waf_disallowed_name_exception.WAFDisallowedNameException.from_aws_json_1_1(
+            raise capo_waf.errors.waf_disallowed_name_exception.WAFDisallowedNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInternalErrorException":
-            raise capo_waf.errors.waf_internal_error_exception.WAFInternalErrorException.from_aws_json_1_1(
+            raise capo_waf.errors.waf_internal_error_exception.WAFInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidAccountException":
-            raise capo_waf.errors.waf_invalid_account_exception.WAFInvalidAccountException.from_aws_json_1_1(
+            raise capo_waf.errors.waf_invalid_account_exception.WAFInvalidAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidParameterException":
-            raise capo_waf.errors.waf_invalid_parameter_exception.WAFInvalidParameterException.from_aws_json_1_1(
+            raise capo_waf.errors.waf_invalid_parameter_exception.WAFInvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFLimitsExceededException":
-            raise capo_waf.errors.waf_limits_exceeded_exception.WAFLimitsExceededException.from_aws_json_1_1(
+            raise capo_waf.errors.waf_limits_exceeded_exception.WAFLimitsExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFStaleDataException":
-            raise capo_waf.errors.waf_stale_data_exception.WAFStaleDataException.from_aws_json_1_1(
+            raise capo_waf.errors.waf_stale_data_exception.WAFStaleDataException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_waf.types.create_xss_match_set_response.CreateXssMatchSetResponse:
     out: capo_waf.types.create_xss_match_set_response.CreateXssMatchSetResponse = (
-        capo_waf.types.create_xss_match_set_response.deserialize_aws_json_1_1(
+        capo_waf.types.create_xss_match_set_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_waf.types.create_xss_match_set_response.CreateXssMatchSetResponse:
     out: capo_waf.types.create_xss_match_set_response.CreateXssMatchSetResponse = (
-        capo_waf.types.create_xss_match_set_response.deserialize_aws_json_1_1(
+        capo_waf.types.create_xss_match_set_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSWAF_20150824.CreateXssMatchSet"
     body: bytes | None = json.dumps(
-        capo_waf.types.create_xss_match_set_request.serialize_aws_json_1_1(input_),
+        capo_waf.types.create_xss_match_set_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

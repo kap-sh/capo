@@ -18,7 +18,7 @@ class IamInstanceProfileSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IamInstanceProfileSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Name", str(value["name"])))
 
 
-def deserialize_ec2_query(el: Element) -> IamInstanceProfileSpecification:
+def _deserialize_ec2_query(el: Element) -> IamInstanceProfileSpecification:
     out: IamInstanceProfileSpecification = {}  # type: ignore[typeddict-item]
     child_arn = el.find("arn")
     if child_arn is not None:

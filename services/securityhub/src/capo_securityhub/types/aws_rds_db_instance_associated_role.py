@@ -18,7 +18,7 @@ class AwsRdsDbInstanceAssociatedRole(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbInstanceAssociatedRole) -> dict:
+def _serialize_json(value: AwsRdsDbInstanceAssociatedRole) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsRdsDbInstanceAssociatedRole) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbInstanceAssociatedRole:
+def _deserialize_json(data: dict) -> AwsRdsDbInstanceAssociatedRole:
     out: AwsRdsDbInstanceAssociatedRole = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

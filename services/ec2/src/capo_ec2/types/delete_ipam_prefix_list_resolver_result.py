@@ -18,14 +18,14 @@ class DeleteIpamPrefixListResolverResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteIpamPrefixListResolverResult:
+def _deserialize_ec2_query(el: Element) -> DeleteIpamPrefixListResolverResult:
     out: DeleteIpamPrefixListResolverResult = {}  # type: ignore[typeddict-item]
     child_ipam_prefix_list_resolver = el.find("ipamPrefixListResolver")
     if child_ipam_prefix_list_resolver is not None:
         import capo_ec2.types.ipam_prefix_list_resolver
 
         out["ipam_prefix_list_resolver"] = (
-            capo_ec2.types.ipam_prefix_list_resolver.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver._deserialize_ec2_query(
                 child_ipam_prefix_list_resolver
             )
         )

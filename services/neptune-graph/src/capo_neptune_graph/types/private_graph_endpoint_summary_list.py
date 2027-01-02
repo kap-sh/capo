@@ -11,7 +11,7 @@ PrivateGraphEndpointSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrivateGraphEndpointSummaryList:
+def _deserialize_json(data: list) -> PrivateGraphEndpointSummaryList:
     import capo_neptune_graph.types.private_graph_endpoint_summary
 
     out: PrivateGraphEndpointSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PrivateGraphEndpointSummaryList:
         if item is None:
             continue
         out.append(
-            capo_neptune_graph.types.private_graph_endpoint_summary.deserialize_json(
+            capo_neptune_graph.types.private_graph_endpoint_summary._deserialize_json(
                 item
             )
         )

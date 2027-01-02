@@ -108,14 +108,14 @@ class WorkspaceDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceDescription:
+def _deserialize_json(data: dict) -> WorkspaceDescription:
     out: WorkspaceDescription = {}  # type: ignore[typeddict-item]
     if data.get("accountAccessType") is not None:
         out["account_access_type"] = data["accountAccessType"]
     if data.get("created") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["created"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["created"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["created"]
         )
     else:
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types.data_source_types_list
 
         out["data_sources"] = (
-            capo_grafana.types.data_source_types_list.deserialize_json(
+            capo_grafana.types.data_source_types_list._deserialize_json(
                 data["dataSources"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
     if data.get("modified") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["modified"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["modified"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["modified"]
         )
     else:
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types.notification_destinations_list
 
         out["notification_destinations"] = (
-            capo_grafana.types.notification_destinations_list.deserialize_json(
+            capo_grafana.types.notification_destinations_list._deserialize_json(
                 data["notificationDestinations"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types.organizational_unit_list
 
         out["organizational_units"] = (
-            capo_grafana.types.organizational_unit_list.deserialize_json(
+            capo_grafana.types.organizational_unit_list._deserialize_json(
                 data["organizationalUnits"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types._prelude.timestamp
 
         out["license_expiration"] = (
-            capo_grafana.types._prelude.timestamp.deserialize_json(
+            capo_grafana.types._prelude.timestamp._deserialize_json(
                 data["licenseExpiration"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types._prelude.timestamp
 
         out["free_trial_expiration"] = (
-            capo_grafana.types._prelude.timestamp.deserialize_json(
+            capo_grafana.types._prelude.timestamp._deserialize_json(
                 data["freeTrialExpiration"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types.authentication_summary
 
         out["authentication"] = (
-            capo_grafana.types.authentication_summary.deserialize_json(
+            capo_grafana.types.authentication_summary._deserialize_json(
                 data["authentication"]
             )
         )
@@ -219,12 +219,12 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
     if data.get("tags") is not None:
         import capo_grafana.types.tag_map
 
-        out["tags"] = capo_grafana.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_grafana.types.tag_map._deserialize_json(data["tags"])
     if data.get("vpcConfiguration") is not None:
         import capo_grafana.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_grafana.types.vpc_configuration.deserialize_json(
+            capo_grafana.types.vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
         import capo_grafana.types.network_access_configuration
 
         out["network_access_control"] = (
-            capo_grafana.types.network_access_configuration.deserialize_json(
+            capo_grafana.types.network_access_configuration._deserialize_json(
                 data["networkAccessControl"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_json(data: dict) -> WorkspaceDescription:
     return out
 
 
-def redact_sensitive(value: WorkspaceDescription) -> dict[str, Any]:
+def _redact_sensitive(value: WorkspaceDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

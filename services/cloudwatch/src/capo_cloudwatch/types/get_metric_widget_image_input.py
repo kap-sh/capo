@@ -17,7 +17,7 @@ class GetMetricWidgetImageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMetricWidgetImageInput) -> dict:
+def _serialize_aws_json_1_0(value: GetMetricWidgetImageInput) -> dict:
     out: dict = {}
     if "metric_widget" in value:
         out["MetricWidget"] = value["metric_widget"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: GetMetricWidgetImageInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetMetricWidgetImageInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMetricWidgetImageInput) -> dict:
+def _serialize_cbor(value: GetMetricWidgetImageInput) -> dict:
     out: dict = {}
     if "metric_widget" in value:
         out["MetricWidget"] = value["metric_widget"]

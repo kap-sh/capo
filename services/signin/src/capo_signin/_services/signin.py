@@ -181,7 +181,7 @@ class SigninClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SigninClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -272,7 +272,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchRevokeSessions")
         )
         input_: capo_signin.types.batch_revoke_sessions_input.BatchRevokeSessionsInput = {
@@ -335,11 +335,11 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.create_bearer_token_response
 
-            return capo_signin.types.create_bearer_token_response.redact_sensitive(
+            return capo_signin.types.create_bearer_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBearerToken", redact_output=_redact_output),
         )
@@ -396,7 +396,7 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.create_o_auth2_token_request
 
-            return capo_signin.types.create_o_auth2_token_request.redact_sensitive(
+            return capo_signin.types.create_o_auth2_token_request._redact_sensitive(
                 input_
             )
 
@@ -405,11 +405,11 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.create_o_auth2_token_response
 
-            return capo_signin.types.create_o_auth2_token_response.redact_sensitive(
+            return capo_signin.types.create_o_auth2_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOAuth2Token",
@@ -469,11 +469,11 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.create_o_auth2_token_with_iam_response
 
-            return capo_signin.types.create_o_auth2_token_with_iam_response.redact_sensitive(
+            return capo_signin.types.create_o_auth2_token_with_iam_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOAuth2TokenWithIAM", redact_output=_redact_output),
         )
@@ -546,7 +546,7 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.create_o_auth2_token_with_token_exchange_request
 
-            return capo_signin.types.create_o_auth2_token_with_token_exchange_request.redact_sensitive(
+            return capo_signin.types.create_o_auth2_token_with_token_exchange_request._redact_sensitive(
                 input_
             )
 
@@ -555,11 +555,11 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.create_o_auth2_token_with_token_exchange_response
 
-            return capo_signin.types.create_o_auth2_token_with_token_exchange_response.redact_sensitive(
+            return capo_signin.types.create_o_auth2_token_with_token_exchange_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOAuth2TokenWithTokenExchange",
@@ -625,7 +625,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteConsoleAuthorizationConfiguration"),
         )
@@ -677,7 +677,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePermissionStatement")
         )
         input_: capo_signin.types.delete_resource_permission_statement_input.DeleteResourcePermissionStatementInput = {
@@ -729,7 +729,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConsoleAuthorizationConfiguration")
         )
         input_: capo_signin.types.get_console_authorization_configuration_input.GetConsoleAuthorizationConfigurationInput = {}
@@ -771,7 +771,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_signin.types.get_resource_policy_input.GetResourcePolicyInput = {}
@@ -830,7 +830,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_signin.types.get_session_input.GetSessionInput = {
@@ -889,11 +889,11 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.introspect_o_auth2_token_with_iam_request
 
-            return capo_signin.types.introspect_o_auth2_token_with_iam_request.redact_sensitive(
+            return capo_signin.types.introspect_o_auth2_token_with_iam_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "IntrospectOAuth2TokenWithIAM", redact_input=_redact_input
@@ -951,7 +951,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcePermissionStatements")
         )
         input_: capo_signin.types.list_resource_permission_statements_input.ListResourcePermissionStatementsInput = {}
@@ -1051,7 +1051,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_signin.types.list_sessions_input.ListSessionsInput = {}
@@ -1149,7 +1149,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConsoleAuthorizationConfiguration")
         )
         input_: capo_signin.types.put_console_authorization_configuration_input.PutConsoleAuthorizationConfigurationInput = {}
@@ -1219,7 +1219,7 @@ class SigninClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePermissionStatement")
         )
         input_: capo_signin.types.put_resource_permission_statement_input.PutResourcePermissionStatementInput = {}
@@ -1287,11 +1287,11 @@ class SigninClient:
         ) -> dict[str, Any]:
             import capo_signin.types.revoke_o_auth2_token_with_iam_request
 
-            return capo_signin.types.revoke_o_auth2_token_with_iam_request.redact_sensitive(
+            return capo_signin.types.revoke_o_auth2_token_with_iam_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RevokeOAuth2TokenWithIAM", redact_input=_redact_input),
         )

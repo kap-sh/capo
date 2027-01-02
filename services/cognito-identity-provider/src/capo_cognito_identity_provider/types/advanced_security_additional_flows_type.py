@@ -16,26 +16,26 @@ class AdvancedSecurityAdditionalFlowsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdvancedSecurityAdditionalFlowsType) -> dict:
+def _serialize_aws_json_1_1(value: AdvancedSecurityAdditionalFlowsType) -> dict:
     out: dict = {}
     if "custom_auth_mode" in value:
         import capo_cognito_identity_provider.types.advanced_security_enabled_mode_type
 
         out["CustomAuthMode"] = (
-            capo_cognito_identity_provider.types.advanced_security_enabled_mode_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.advanced_security_enabled_mode_type._serialize_aws_json_1_1(
                 value["custom_auth_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdvancedSecurityAdditionalFlowsType:
+def _deserialize_aws_json_1_1(data: dict) -> AdvancedSecurityAdditionalFlowsType:
     out: AdvancedSecurityAdditionalFlowsType = {}  # type: ignore[typeddict-item]
     if data.get("CustomAuthMode") is not None:
         import capo_cognito_identity_provider.types.advanced_security_enabled_mode_type
 
         out["custom_auth_mode"] = (
-            capo_cognito_identity_provider.types.advanced_security_enabled_mode_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.advanced_security_enabled_mode_type._deserialize_aws_json_1_1(
                 data["CustomAuthMode"]
             )
         )

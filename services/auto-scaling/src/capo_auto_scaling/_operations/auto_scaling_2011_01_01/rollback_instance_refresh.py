@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ActiveInstanceRefreshNotFound":
-            raise capo_auto_scaling.errors.active_instance_refresh_not_found_fault.ActiveInstanceRefreshNotFoundFault.from_query(
+            raise capo_auto_scaling.errors.active_instance_refresh_not_found_fault.ActiveInstanceRefreshNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "IrreversibleInstanceRefresh":
-            raise capo_auto_scaling.errors.irreversible_instance_refresh_fault.IrreversibleInstanceRefreshFault.from_query(
+            raise capo_auto_scaling.errors.irreversible_instance_refresh_fault.IrreversibleInstanceRefreshFault._from_query(
                 error_el, message, response=response
             )
         case "LimitExceeded":
-            raise capo_auto_scaling.errors.limit_exceeded_fault.LimitExceededFault.from_query(
+            raise capo_auto_scaling.errors.limit_exceeded_fault.LimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_auto_scaling.types.rollback_instance_refresh_answer.RollbackInstanceRefreshAnswer:
     root = fromstring(response.read())
     result = root.find("RollbackInstanceRefreshResult")
-    out: capo_auto_scaling.types.rollback_instance_refresh_answer.RollbackInstanceRefreshAnswer = capo_auto_scaling.types.rollback_instance_refresh_answer.deserialize_query(
+    out: capo_auto_scaling.types.rollback_instance_refresh_answer.RollbackInstanceRefreshAnswer = capo_auto_scaling.types.rollback_instance_refresh_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_auto_scaling.types.rollback_instance_refresh_answer.RollbackInstanceRefreshAnswer:
     root = fromstring(await response.aread())
     result = root.find("RollbackInstanceRefreshResult")
-    out: capo_auto_scaling.types.rollback_instance_refresh_answer.RollbackInstanceRefreshAnswer = capo_auto_scaling.types.rollback_instance_refresh_answer.deserialize_query(
+    out: capo_auto_scaling.types.rollback_instance_refresh_answer.RollbackInstanceRefreshAnswer = capo_auto_scaling.types.rollback_instance_refresh_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RollbackInstanceRefresh"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.rollback_instance_refresh_type.serialize_query(
+    capo_auto_scaling.types.rollback_instance_refresh_type._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

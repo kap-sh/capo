@@ -31,7 +31,7 @@ class CoverageNormalizedUnits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CoverageNormalizedUnits:
+def _deserialize_aws_json_1_1(data: dict) -> CoverageNormalizedUnits:
     out: CoverageNormalizedUnits = {}  # type: ignore[typeddict-item]
     if data.get("OnDemandNormalizedUnits") is not None:
         out["on_demand_normalized_units"] = data["OnDemandNormalizedUnits"]

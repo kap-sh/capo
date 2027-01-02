@@ -12,9 +12,9 @@ BillingViewType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingViewType) -> str:
+def _serialize_aws_json_1_0(value: BillingViewType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BillingViewType:
+def _deserialize_aws_json_1_0(data: str) -> BillingViewType:
     return cast(BillingViewType, data)

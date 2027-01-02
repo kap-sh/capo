@@ -14,7 +14,7 @@ class GetResourceApiKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceApiKeyResponse:
+def _deserialize_json(data: dict) -> GetResourceApiKeyResponse:
     out: GetResourceApiKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiKey") is not None:
         out["api_key"] = data["apiKey"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> GetResourceApiKeyResponse:
     return out
 
 
-def redact_sensitive(value: GetResourceApiKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceApiKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

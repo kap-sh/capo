@@ -28,7 +28,7 @@ class DescribeEntitledImagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntitledImagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEntitledImagesRequest) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["registryAlias"] = value["registry_alias"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: DescribeEntitledImagesRequest) -> dict:
         import capo_ecr_public.types.image_identifier_list
 
         out["imageIds"] = (
-            capo_ecr_public.types.image_identifier_list.serialize_aws_json_1_1(
+            capo_ecr_public.types.image_identifier_list._serialize_aws_json_1_1(
                 value["image_ids"]
             )
         )

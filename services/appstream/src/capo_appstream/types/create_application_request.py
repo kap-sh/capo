@@ -42,7 +42,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -53,8 +53,10 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "icon_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["IconS3Location"] = capo_appstream.types.s3_location.serialize_aws_json_1_1(
-            value["icon_s3_location"]
+        out["IconS3Location"] = (
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
+                value["icon_s3_location"]
+            )
         )
     if "launch_path" in value:
         out["LaunchPath"] = value["launch_path"]
@@ -65,14 +67,14 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "platforms" in value:
         import capo_appstream.types.platforms
 
-        out["Platforms"] = capo_appstream.types.platforms.serialize_aws_json_1_1(
+        out["Platforms"] = capo_appstream.types.platforms._serialize_aws_json_1_1(
             value["platforms"]
         )
     if "instance_families" in value:
         import capo_appstream.types.string_list
 
         out["InstanceFamilies"] = (
-            capo_appstream.types.string_list.serialize_aws_json_1_1(
+            capo_appstream.types.string_list._serialize_aws_json_1_1(
                 value["instance_families"]
             )
         )
@@ -81,12 +83,12 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateApplicationRequest) -> dict:
+def _serialize_cbor(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -97,7 +99,7 @@ def serialize_cbor(value: CreateApplicationRequest) -> dict:
     if "icon_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["IconS3Location"] = capo_appstream.types.s3_location.serialize_cbor(
+        out["IconS3Location"] = capo_appstream.types.s3_location._serialize_cbor(
             value["icon_s3_location"]
         )
     if "launch_path" in value:
@@ -109,13 +111,13 @@ def serialize_cbor(value: CreateApplicationRequest) -> dict:
     if "platforms" in value:
         import capo_appstream.types.platforms
 
-        out["Platforms"] = capo_appstream.types.platforms.serialize_cbor(
+        out["Platforms"] = capo_appstream.types.platforms._serialize_cbor(
             value["platforms"]
         )
     if "instance_families" in value:
         import capo_appstream.types.string_list
 
-        out["InstanceFamilies"] = capo_appstream.types.string_list.serialize_cbor(
+        out["InstanceFamilies"] = capo_appstream.types.string_list._serialize_cbor(
             value["instance_families"]
         )
     if "app_block_arn" in value:
@@ -123,5 +125,5 @@ def serialize_cbor(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     return out

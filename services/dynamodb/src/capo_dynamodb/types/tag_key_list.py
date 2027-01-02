@@ -9,5 +9,5 @@ TagKeyList: TypeAlias = list["capo_dynamodb.types.tag_key_string.TagKeyString"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagKeyList) -> list:
+def _serialize_aws_json_1_0(value: TagKeyList) -> list:
     return list(value)

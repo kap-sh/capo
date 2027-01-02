@@ -22,7 +22,7 @@ class UpdateSecurityRequirementEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityRequirementEntry) -> dict:
+def _serialize_json(value: UpdateSecurityRequirementEntry) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:

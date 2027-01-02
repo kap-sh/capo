@@ -14,6 +14,6 @@ class DisassociateTrustStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateTrustStoreRequest) -> dict:
+def _serialize_json(value: DisassociateTrustStoreRequest) -> dict:
     out: dict = {}
     return out

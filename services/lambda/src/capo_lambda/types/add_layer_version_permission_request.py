@@ -34,7 +34,7 @@ class AddLayerVersionPermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddLayerVersionPermissionRequest) -> dict:
+def _serialize_json(value: AddLayerVersionPermissionRequest) -> dict:
     out: dict = {}
     out["StatementId"] = value["statement_id"]
     out["Action"] = value["action"]

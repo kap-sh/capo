@@ -23,7 +23,7 @@ class CustomSql(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomSql) -> dict:
+def _serialize_json(value: CustomSql) -> dict:
     out: dict = {}
     out["DataSourceArn"] = value["data_source_arn"]
     out["Name"] = value["name"]
@@ -31,13 +31,13 @@ def serialize_json(value: CustomSql) -> dict:
     if "columns" in value:
         import capo_quicksight.types.input_column_list
 
-        out["Columns"] = capo_quicksight.types.input_column_list.serialize_json(
+        out["Columns"] = capo_quicksight.types.input_column_list._serialize_json(
             value["columns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomSql:
+def _deserialize_json(data: dict) -> CustomSql:
     out: CustomSql = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceArn") is not None:
         out["data_source_arn"] = data["DataSourceArn"]
@@ -54,13 +54,13 @@ def deserialize_json(data: dict) -> CustomSql:
     if data.get("Columns") is not None:
         import capo_quicksight.types.input_column_list
 
-        out["columns"] = capo_quicksight.types.input_column_list.deserialize_json(
+        out["columns"] = capo_quicksight.types.input_column_list._deserialize_json(
             data["Columns"]
         )
     return out
 
 
-def redact_sensitive(value: CustomSql) -> dict[str, Any]:
+def _redact_sensitive(value: CustomSql) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_query" in value:
         out["sql_query"] = "*** Sensitive Data Redacted ***"

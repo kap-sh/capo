@@ -24,7 +24,7 @@ ServiceNowServiceAuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowServiceAuthorizationConfig) -> dict:
+def _serialize_json(value: ServiceNowServiceAuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServiceNowServiceAuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: ServiceNowServiceAuthorizationConfig) -> dict:
         import capo_devops_agent.types.service_now_o_auth_client_credentials_config
 
         return {
-            "oAuthClientCredentials": capo_devops_agent.types.service_now_o_auth_client_credentials_config.serialize_json(
+            "oAuthClientCredentials": capo_devops_agent.types.service_now_o_auth_client_credentials_config._serialize_json(
                 value["oAuthClientCredentials"]
             )
         }
@@ -43,13 +43,13 @@ def serialize_json(value: ServiceNowServiceAuthorizationConfig) -> dict:
         )
 
 
-def redact_sensitive(value: ServiceNowServiceAuthorizationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceNowServiceAuthorizationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oAuthClientCredentials" in value:
         import capo_devops_agent.types.service_now_o_auth_client_credentials_config
 
         out["oAuthClientCredentials"] = (
-            capo_devops_agent.types.service_now_o_auth_client_credentials_config.redact_sensitive(
+            capo_devops_agent.types.service_now_o_auth_client_credentials_config._redact_sensitive(
                 value["oAuthClientCredentials"]
             )
         )

@@ -16,12 +16,12 @@ class Duration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Duration) -> dict:
+def _serialize_aws_json_1_0(value: Duration) -> dict:
     out: dict = {}
     import capo_timestream_influxdb.types.duration_type
 
     out["durationType"] = (
-        capo_timestream_influxdb.types.duration_type.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.duration_type._serialize_aws_json_1_0(
             value["duration_type"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_aws_json_1_0(value: Duration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Duration:
+def _deserialize_aws_json_1_0(data: dict) -> Duration:
     out: Duration = {}  # type: ignore[typeddict-item]
     if data.get("durationType") is not None:
         import capo_timestream_influxdb.types.duration_type
 
         out["duration_type"] = (
-            capo_timestream_influxdb.types.duration_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration_type._deserialize_aws_json_1_0(
                 data["durationType"]
             )
         )

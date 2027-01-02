@@ -18,13 +18,13 @@ class TelemetrySample(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TelemetrySample:
+def _deserialize_cbor(data: dict) -> TelemetrySample:
     out: TelemetrySample = {}  # type: ignore[typeddict-item]
     if data.get("recordedAt") is not None:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["recorded_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["recordedAt"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_cbor(data: dict) -> TelemetrySample:
     return out
 
 
-def redact_sensitive(value: TelemetrySample) -> dict[str, Any]:
+def _redact_sensitive(value: TelemetrySample) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionsResponse:
+def _deserialize_json(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListSessionsResponse:
         import capo_mpa.types.list_sessions_response_sessions
 
         out["sessions"] = (
-            capo_mpa.types.list_sessions_response_sessions.deserialize_json(
+            capo_mpa.types.list_sessions_response_sessions._deserialize_json(
                 data["Sessions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListSessionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSessionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sessions" in value:
         import capo_mpa.types.list_sessions_response_sessions
 
         out["sessions"] = (
-            capo_mpa.types.list_sessions_response_sessions.redact_sensitive(
+            capo_mpa.types.list_sessions_response_sessions._redact_sensitive(
                 value["sessions"]
             )
         )

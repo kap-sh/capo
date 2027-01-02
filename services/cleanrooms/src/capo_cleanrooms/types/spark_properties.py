@@ -13,14 +13,14 @@ SparkProperties: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SparkProperties) -> dict:
+def _serialize_json(input_to_serialize: SparkProperties) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> SparkProperties:
+def _deserialize_json(data: dict) -> SparkProperties:
     out: SparkProperties = {}
     for key, value in data.items():
         if value is None:

@@ -11,18 +11,18 @@ ConnectedAccountPrices: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectedAccountPrices) -> list:
+def _serialize_aws_json_1_1(value: ConnectedAccountPrices) -> list:
     import capo_wafv2.types.connected_account_price
 
     out: list = []
     for item in value:
         out.append(
-            capo_wafv2.types.connected_account_price.serialize_aws_json_1_1(item)
+            capo_wafv2.types.connected_account_price._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConnectedAccountPrices:
+def _deserialize_aws_json_1_1(data: list) -> ConnectedAccountPrices:
     import capo_wafv2.types.connected_account_price
 
     out: ConnectedAccountPrices = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ConnectedAccountPrices:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.connected_account_price.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.connected_account_price._deserialize_aws_json_1_1(item)
         )
     return out

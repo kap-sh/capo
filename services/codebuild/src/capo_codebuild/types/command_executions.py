@@ -11,7 +11,7 @@ CommandExecutions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CommandExecutions:
+def _deserialize_aws_json_1_1(data: list) -> CommandExecutions:
     import capo_codebuild.types.command_execution
 
     out: CommandExecutions = []
@@ -19,26 +19,26 @@ def deserialize_aws_json_1_1(data: list) -> CommandExecutions:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.command_execution.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.command_execution._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CommandExecutions:
+def _deserialize_cbor(data: list) -> CommandExecutions:
     import capo_codebuild.types.command_execution
 
     out: CommandExecutions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.command_execution.deserialize_cbor(item))
+        out.append(capo_codebuild.types.command_execution._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: CommandExecutions) -> list[Any]:
+def _redact_sensitive(value: CommandExecutions) -> list[Any]:
     import capo_codebuild.types.command_execution
 
     return [
-        capo_codebuild.types.command_execution.redact_sensitive(item) for item in value
+        capo_codebuild.types.command_execution._redact_sensitive(item) for item in value
     ]

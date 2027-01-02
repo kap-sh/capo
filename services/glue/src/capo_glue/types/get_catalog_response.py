@@ -14,12 +14,12 @@ class GetCatalogResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCatalogResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCatalogResponse:
     out: GetCatalogResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         import capo_glue.types.catalog
 
-        out["catalog"] = capo_glue.types.catalog.deserialize_aws_json_1_1(
+        out["catalog"] = capo_glue.types.catalog._deserialize_aws_json_1_1(
             data["Catalog"]
         )
     return out

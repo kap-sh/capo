@@ -14,10 +14,10 @@ class DescribeJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobsRequest) -> dict:
+def _serialize_json(value: DescribeJobsRequest) -> dict:
     out: dict = {}
     if "jobs" in value:
         import capo_batch.types.string_list
 
-        out["jobs"] = capo_batch.types.string_list.serialize_json(value["jobs"])
+        out["jobs"] = capo_batch.types.string_list._serialize_json(value["jobs"])
     return out

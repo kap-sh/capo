@@ -13,19 +13,19 @@ PrefixListAssociationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrefixListAssociationSet:
+def _deserialize_ec2_query(el: Element) -> PrefixListAssociationSet:
     import capo_ec2.types.prefix_list_association
 
     out: PrefixListAssociationSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.prefix_list_association.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.prefix_list_association._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PrefixListAssociationSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PrefixListAssociationSet:
     import capo_ec2.types.prefix_list_association
 
     out: PrefixListAssociationSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.prefix_list_association.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.prefix_list_association._deserialize_ec2_query(child))
     return out

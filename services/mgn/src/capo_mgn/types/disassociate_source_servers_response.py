@@ -8,6 +8,6 @@ class DisassociateSourceServersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateSourceServersResponse:
+def _deserialize_json(data: dict) -> DisassociateSourceServersResponse:
     out: DisassociateSourceServersResponse = {}  # type: ignore[typeddict-item]
     return out

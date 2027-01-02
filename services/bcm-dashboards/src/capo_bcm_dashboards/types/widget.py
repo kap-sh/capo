@@ -31,7 +31,7 @@ class Widget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Widget) -> dict:
+def _serialize_aws_json_1_0(value: Widget) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -44,14 +44,14 @@ def serialize_aws_json_1_0(value: Widget) -> dict:
     import capo_bcm_dashboards.types.widget_config_list
 
     out["configs"] = (
-        capo_bcm_dashboards.types.widget_config_list.serialize_aws_json_1_0(
+        capo_bcm_dashboards.types.widget_config_list._serialize_aws_json_1_0(
             value["configs"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Widget:
+def _deserialize_aws_json_1_0(data: dict) -> Widget:
     out: Widget = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> Widget:
         import capo_bcm_dashboards.types.widget_config_list
 
         out["configs"] = (
-            capo_bcm_dashboards.types.widget_config_list.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.widget_config_list._deserialize_aws_json_1_0(
                 data["configs"]
             )
         )

@@ -19,7 +19,7 @@ class CategoricalParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CategoricalParameter) -> dict:
+def _serialize_aws_json_1_1(value: CategoricalParameter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: CategoricalParameter) -> dict:
         import capo_sagemaker.types.categorical_parameter_range_values
 
         out["Value"] = (
-            capo_sagemaker.types.categorical_parameter_range_values.serialize_aws_json_1_1(
+            capo_sagemaker.types.categorical_parameter_range_values._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CategoricalParameter:
+def _deserialize_aws_json_1_1(data: dict) -> CategoricalParameter:
     out: CategoricalParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> CategoricalParameter:
         import capo_sagemaker.types.categorical_parameter_range_values
 
         out["value"] = (
-            capo_sagemaker.types.categorical_parameter_range_values.deserialize_aws_json_1_1(
+            capo_sagemaker.types.categorical_parameter_range_values._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

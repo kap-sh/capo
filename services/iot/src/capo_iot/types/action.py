@@ -81,194 +81,196 @@ Action = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     out: dict = {}
     if "dynamo_db" in value:
         import capo_iot.types.dynamo_db_action
 
-        out["dynamoDB"] = capo_iot.types.dynamo_db_action.serialize_json(
+        out["dynamoDB"] = capo_iot.types.dynamo_db_action._serialize_json(
             value["dynamo_db"]
         )
     if "dynamo_d_bv2" in value:
         import capo_iot.types.dynamo_d_bv2_action
 
-        out["dynamoDBv2"] = capo_iot.types.dynamo_d_bv2_action.serialize_json(
+        out["dynamoDBv2"] = capo_iot.types.dynamo_d_bv2_action._serialize_json(
             value["dynamo_d_bv2"]
         )
     if "lambda" in value:
         import capo_iot.types.lambda_action
 
-        out["lambda"] = capo_iot.types.lambda_action.serialize_json(value["lambda"])
+        out["lambda"] = capo_iot.types.lambda_action._serialize_json(value["lambda"])
     if "sns" in value:
         import capo_iot.types.sns_action
 
-        out["sns"] = capo_iot.types.sns_action.serialize_json(value["sns"])
+        out["sns"] = capo_iot.types.sns_action._serialize_json(value["sns"])
     if "sqs" in value:
         import capo_iot.types.sqs_action
 
-        out["sqs"] = capo_iot.types.sqs_action.serialize_json(value["sqs"])
+        out["sqs"] = capo_iot.types.sqs_action._serialize_json(value["sqs"])
     if "kinesis" in value:
         import capo_iot.types.kinesis_action
 
-        out["kinesis"] = capo_iot.types.kinesis_action.serialize_json(value["kinesis"])
+        out["kinesis"] = capo_iot.types.kinesis_action._serialize_json(value["kinesis"])
     if "republish" in value:
         import capo_iot.types.republish_action
 
-        out["republish"] = capo_iot.types.republish_action.serialize_json(
+        out["republish"] = capo_iot.types.republish_action._serialize_json(
             value["republish"]
         )
     if "s3" in value:
         import capo_iot.types.s3_action
 
-        out["s3"] = capo_iot.types.s3_action.serialize_json(value["s3"])
+        out["s3"] = capo_iot.types.s3_action._serialize_json(value["s3"])
     if "firehose" in value:
         import capo_iot.types.firehose_action
 
-        out["firehose"] = capo_iot.types.firehose_action.serialize_json(
+        out["firehose"] = capo_iot.types.firehose_action._serialize_json(
             value["firehose"]
         )
     if "cloudwatch_metric" in value:
         import capo_iot.types.cloudwatch_metric_action
 
         out["cloudwatchMetric"] = (
-            capo_iot.types.cloudwatch_metric_action.serialize_json(
+            capo_iot.types.cloudwatch_metric_action._serialize_json(
                 value["cloudwatch_metric"]
             )
         )
     if "cloudwatch_alarm" in value:
         import capo_iot.types.cloudwatch_alarm_action
 
-        out["cloudwatchAlarm"] = capo_iot.types.cloudwatch_alarm_action.serialize_json(
+        out["cloudwatchAlarm"] = capo_iot.types.cloudwatch_alarm_action._serialize_json(
             value["cloudwatch_alarm"]
         )
     if "cloudwatch_logs" in value:
         import capo_iot.types.cloudwatch_logs_action
 
-        out["cloudwatchLogs"] = capo_iot.types.cloudwatch_logs_action.serialize_json(
+        out["cloudwatchLogs"] = capo_iot.types.cloudwatch_logs_action._serialize_json(
             value["cloudwatch_logs"]
         )
     if "elasticsearch" in value:
         import capo_iot.types.elasticsearch_action
 
-        out["elasticsearch"] = capo_iot.types.elasticsearch_action.serialize_json(
+        out["elasticsearch"] = capo_iot.types.elasticsearch_action._serialize_json(
             value["elasticsearch"]
         )
     if "salesforce" in value:
         import capo_iot.types.salesforce_action
 
-        out["salesforce"] = capo_iot.types.salesforce_action.serialize_json(
+        out["salesforce"] = capo_iot.types.salesforce_action._serialize_json(
             value["salesforce"]
         )
     if "iot_analytics" in value:
         import capo_iot.types.iot_analytics_action
 
-        out["iotAnalytics"] = capo_iot.types.iot_analytics_action.serialize_json(
+        out["iotAnalytics"] = capo_iot.types.iot_analytics_action._serialize_json(
             value["iot_analytics"]
         )
     if "iot_events" in value:
         import capo_iot.types.iot_events_action
 
-        out["iotEvents"] = capo_iot.types.iot_events_action.serialize_json(
+        out["iotEvents"] = capo_iot.types.iot_events_action._serialize_json(
             value["iot_events"]
         )
     if "iot_site_wise" in value:
         import capo_iot.types.iot_site_wise_action
 
-        out["iotSiteWise"] = capo_iot.types.iot_site_wise_action.serialize_json(
+        out["iotSiteWise"] = capo_iot.types.iot_site_wise_action._serialize_json(
             value["iot_site_wise"]
         )
     if "step_functions" in value:
         import capo_iot.types.step_functions_action
 
-        out["stepFunctions"] = capo_iot.types.step_functions_action.serialize_json(
+        out["stepFunctions"] = capo_iot.types.step_functions_action._serialize_json(
             value["step_functions"]
         )
     if "timestream" in value:
         import capo_iot.types.timestream_action
 
-        out["timestream"] = capo_iot.types.timestream_action.serialize_json(
+        out["timestream"] = capo_iot.types.timestream_action._serialize_json(
             value["timestream"]
         )
     if "http" in value:
         import capo_iot.types.http_action
 
-        out["http"] = capo_iot.types.http_action.serialize_json(value["http"])
+        out["http"] = capo_iot.types.http_action._serialize_json(value["http"])
     if "kafka" in value:
         import capo_iot.types.kafka_action
 
-        out["kafka"] = capo_iot.types.kafka_action.serialize_json(value["kafka"])
+        out["kafka"] = capo_iot.types.kafka_action._serialize_json(value["kafka"])
     if "open_search" in value:
         import capo_iot.types.open_search_action
 
-        out["openSearch"] = capo_iot.types.open_search_action.serialize_json(
+        out["openSearch"] = capo_iot.types.open_search_action._serialize_json(
             value["open_search"]
         )
     if "location" in value:
         import capo_iot.types.location_action
 
-        out["location"] = capo_iot.types.location_action.serialize_json(
+        out["location"] = capo_iot.types.location_action._serialize_json(
             value["location"]
         )
     if "influx_db" in value:
         import capo_iot.types.influx_db_action
 
-        out["influxDB"] = capo_iot.types.influx_db_action.serialize_json(
+        out["influxDB"] = capo_iot.types.influx_db_action._serialize_json(
             value["influx_db"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("dynamoDB") is not None:
         import capo_iot.types.dynamo_db_action
 
-        out["dynamo_db"] = capo_iot.types.dynamo_db_action.deserialize_json(
+        out["dynamo_db"] = capo_iot.types.dynamo_db_action._deserialize_json(
             data["dynamoDB"]
         )
     if data.get("dynamoDBv2") is not None:
         import capo_iot.types.dynamo_d_bv2_action
 
-        out["dynamo_d_bv2"] = capo_iot.types.dynamo_d_bv2_action.deserialize_json(
+        out["dynamo_d_bv2"] = capo_iot.types.dynamo_d_bv2_action._deserialize_json(
             data["dynamoDBv2"]
         )
     if data.get("lambda") is not None:
         import capo_iot.types.lambda_action
 
-        out["lambda"] = capo_iot.types.lambda_action.deserialize_json(data["lambda"])
+        out["lambda"] = capo_iot.types.lambda_action._deserialize_json(data["lambda"])
     if data.get("sns") is not None:
         import capo_iot.types.sns_action
 
-        out["sns"] = capo_iot.types.sns_action.deserialize_json(data["sns"])
+        out["sns"] = capo_iot.types.sns_action._deserialize_json(data["sns"])
     if data.get("sqs") is not None:
         import capo_iot.types.sqs_action
 
-        out["sqs"] = capo_iot.types.sqs_action.deserialize_json(data["sqs"])
+        out["sqs"] = capo_iot.types.sqs_action._deserialize_json(data["sqs"])
     if data.get("kinesis") is not None:
         import capo_iot.types.kinesis_action
 
-        out["kinesis"] = capo_iot.types.kinesis_action.deserialize_json(data["kinesis"])
+        out["kinesis"] = capo_iot.types.kinesis_action._deserialize_json(
+            data["kinesis"]
+        )
     if data.get("republish") is not None:
         import capo_iot.types.republish_action
 
-        out["republish"] = capo_iot.types.republish_action.deserialize_json(
+        out["republish"] = capo_iot.types.republish_action._deserialize_json(
             data["republish"]
         )
     if data.get("s3") is not None:
         import capo_iot.types.s3_action
 
-        out["s3"] = capo_iot.types.s3_action.deserialize_json(data["s3"])
+        out["s3"] = capo_iot.types.s3_action._deserialize_json(data["s3"])
     if data.get("firehose") is not None:
         import capo_iot.types.firehose_action
 
-        out["firehose"] = capo_iot.types.firehose_action.deserialize_json(
+        out["firehose"] = capo_iot.types.firehose_action._deserialize_json(
             data["firehose"]
         )
     if data.get("cloudwatchMetric") is not None:
         import capo_iot.types.cloudwatch_metric_action
 
         out["cloudwatch_metric"] = (
-            capo_iot.types.cloudwatch_metric_action.deserialize_json(
+            capo_iot.types.cloudwatch_metric_action._deserialize_json(
                 data["cloudwatchMetric"]
             )
         )
@@ -276,82 +278,84 @@ def deserialize_json(data: dict) -> Action:
         import capo_iot.types.cloudwatch_alarm_action
 
         out["cloudwatch_alarm"] = (
-            capo_iot.types.cloudwatch_alarm_action.deserialize_json(
+            capo_iot.types.cloudwatch_alarm_action._deserialize_json(
                 data["cloudwatchAlarm"]
             )
         )
     if data.get("cloudwatchLogs") is not None:
         import capo_iot.types.cloudwatch_logs_action
 
-        out["cloudwatch_logs"] = capo_iot.types.cloudwatch_logs_action.deserialize_json(
-            data["cloudwatchLogs"]
+        out["cloudwatch_logs"] = (
+            capo_iot.types.cloudwatch_logs_action._deserialize_json(
+                data["cloudwatchLogs"]
+            )
         )
     if data.get("elasticsearch") is not None:
         import capo_iot.types.elasticsearch_action
 
-        out["elasticsearch"] = capo_iot.types.elasticsearch_action.deserialize_json(
+        out["elasticsearch"] = capo_iot.types.elasticsearch_action._deserialize_json(
             data["elasticsearch"]
         )
     if data.get("salesforce") is not None:
         import capo_iot.types.salesforce_action
 
-        out["salesforce"] = capo_iot.types.salesforce_action.deserialize_json(
+        out["salesforce"] = capo_iot.types.salesforce_action._deserialize_json(
             data["salesforce"]
         )
     if data.get("iotAnalytics") is not None:
         import capo_iot.types.iot_analytics_action
 
-        out["iot_analytics"] = capo_iot.types.iot_analytics_action.deserialize_json(
+        out["iot_analytics"] = capo_iot.types.iot_analytics_action._deserialize_json(
             data["iotAnalytics"]
         )
     if data.get("iotEvents") is not None:
         import capo_iot.types.iot_events_action
 
-        out["iot_events"] = capo_iot.types.iot_events_action.deserialize_json(
+        out["iot_events"] = capo_iot.types.iot_events_action._deserialize_json(
             data["iotEvents"]
         )
     if data.get("iotSiteWise") is not None:
         import capo_iot.types.iot_site_wise_action
 
-        out["iot_site_wise"] = capo_iot.types.iot_site_wise_action.deserialize_json(
+        out["iot_site_wise"] = capo_iot.types.iot_site_wise_action._deserialize_json(
             data["iotSiteWise"]
         )
     if data.get("stepFunctions") is not None:
         import capo_iot.types.step_functions_action
 
-        out["step_functions"] = capo_iot.types.step_functions_action.deserialize_json(
+        out["step_functions"] = capo_iot.types.step_functions_action._deserialize_json(
             data["stepFunctions"]
         )
     if data.get("timestream") is not None:
         import capo_iot.types.timestream_action
 
-        out["timestream"] = capo_iot.types.timestream_action.deserialize_json(
+        out["timestream"] = capo_iot.types.timestream_action._deserialize_json(
             data["timestream"]
         )
     if data.get("http") is not None:
         import capo_iot.types.http_action
 
-        out["http"] = capo_iot.types.http_action.deserialize_json(data["http"])
+        out["http"] = capo_iot.types.http_action._deserialize_json(data["http"])
     if data.get("kafka") is not None:
         import capo_iot.types.kafka_action
 
-        out["kafka"] = capo_iot.types.kafka_action.deserialize_json(data["kafka"])
+        out["kafka"] = capo_iot.types.kafka_action._deserialize_json(data["kafka"])
     if data.get("openSearch") is not None:
         import capo_iot.types.open_search_action
 
-        out["open_search"] = capo_iot.types.open_search_action.deserialize_json(
+        out["open_search"] = capo_iot.types.open_search_action._deserialize_json(
             data["openSearch"]
         )
     if data.get("location") is not None:
         import capo_iot.types.location_action
 
-        out["location"] = capo_iot.types.location_action.deserialize_json(
+        out["location"] = capo_iot.types.location_action._deserialize_json(
             data["location"]
         )
     if data.get("influxDB") is not None:
         import capo_iot.types.influx_db_action
 
-        out["influx_db"] = capo_iot.types.influx_db_action.deserialize_json(
+        out["influx_db"] = capo_iot.types.influx_db_action._deserialize_json(
             data["influxDB"]
         )
     return out

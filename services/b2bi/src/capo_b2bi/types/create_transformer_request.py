@@ -43,7 +43,7 @@ class CreateTransformerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateTransformerRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateTransformerRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "client_token" in value:
@@ -51,11 +51,11 @@ def serialize_aws_json_1_0(value: CreateTransformerRequest) -> dict:
     if "tags" in value:
         import capo_b2bi.types.tag_list
 
-        out["tags"] = capo_b2bi.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_b2bi.types.tag_list._serialize_aws_json_1_0(value["tags"])
     if "file_format" in value:
         import capo_b2bi.types.file_format
 
-        out["fileFormat"] = capo_b2bi.types.file_format.serialize_aws_json_1_0(
+        out["fileFormat"] = capo_b2bi.types.file_format._serialize_aws_json_1_0(
             value["file_format"]
         )
     if "mapping_template" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: CreateTransformerRequest) -> dict:
     if "edi_type" in value:
         import capo_b2bi.types.edi_type
 
-        out["ediType"] = capo_b2bi.types.edi_type.serialize_aws_json_1_0(
+        out["ediType"] = capo_b2bi.types.edi_type._serialize_aws_json_1_0(
             value["edi_type"]
         )
     if "sample_document" in value:
@@ -72,21 +72,21 @@ def serialize_aws_json_1_0(value: CreateTransformerRequest) -> dict:
         import capo_b2bi.types.input_conversion
 
         out["inputConversion"] = (
-            capo_b2bi.types.input_conversion.serialize_aws_json_1_0(
+            capo_b2bi.types.input_conversion._serialize_aws_json_1_0(
                 value["input_conversion"]
             )
         )
     if "mapping" in value:
         import capo_b2bi.types.mapping
 
-        out["mapping"] = capo_b2bi.types.mapping.serialize_aws_json_1_0(
+        out["mapping"] = capo_b2bi.types.mapping._serialize_aws_json_1_0(
             value["mapping"]
         )
     if "output_conversion" in value:
         import capo_b2bi.types.output_conversion
 
         out["outputConversion"] = (
-            capo_b2bi.types.output_conversion.serialize_aws_json_1_0(
+            capo_b2bi.types.output_conversion._serialize_aws_json_1_0(
                 value["output_conversion"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: CreateTransformerRequest) -> dict:
         import capo_b2bi.types.sample_documents
 
         out["sampleDocuments"] = (
-            capo_b2bi.types.sample_documents.serialize_aws_json_1_0(
+            capo_b2bi.types.sample_documents._serialize_aws_json_1_0(
                 value["sample_documents"]
             )
         )

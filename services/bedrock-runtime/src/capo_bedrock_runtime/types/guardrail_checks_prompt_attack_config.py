@@ -14,12 +14,12 @@ class GuardrailChecksPromptAttackConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksPromptAttackConfig) -> dict:
+def _serialize_json(value: GuardrailChecksPromptAttackConfig) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category_config_list
 
     out["categories"] = (
-        capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category_config_list.serialize_json(
+        capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category_config_list._serialize_json(
             value["categories"]
         )
     )

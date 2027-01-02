@@ -17,7 +17,7 @@ class ModelDiagnosticsS3OutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModelDiagnosticsS3OutputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ModelDiagnosticsS3OutputConfiguration) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "prefix" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: ModelDiagnosticsS3OutputConfiguration) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ModelDiagnosticsS3OutputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ModelDiagnosticsS3OutputConfiguration:
     out: ModelDiagnosticsS3OutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

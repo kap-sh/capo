@@ -10,9 +10,9 @@ VideoResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoResolution) -> str:
+def _serialize_json(value: VideoResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoResolution:
+def _deserialize_json(data: str) -> VideoResolution:
     return cast(VideoResolution, data)

@@ -9,21 +9,21 @@ ColorScaleColorList: TypeAlias = list["capo_quicksight.types.data_color.DataColo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorScaleColorList) -> list:
+def _serialize_json(value: ColorScaleColorList) -> list:
     import capo_quicksight.types.data_color
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.data_color.serialize_json(item))
+        out.append(capo_quicksight.types.data_color._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColorScaleColorList:
+def _deserialize_json(data: list) -> ColorScaleColorList:
     import capo_quicksight.types.data_color
 
     out: ColorScaleColorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.data_color.deserialize_json(item))
+        out.append(capo_quicksight.types.data_color._deserialize_json(item))
     return out

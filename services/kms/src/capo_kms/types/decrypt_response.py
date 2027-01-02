@@ -30,21 +30,21 @@ class DecryptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DecryptResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DecryptResponse:
     out: DecryptResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("Plaintext") is not None:
         import capo_kms.types.plaintext_type
 
-        out["plaintext"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
+        out["plaintext"] = capo_kms.types.plaintext_type._deserialize_aws_json_1_1(
             data["Plaintext"]
         )
     if data.get("EncryptionAlgorithm") is not None:
         import capo_kms.types.encryption_algorithm_spec
 
         out["encryption_algorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.deserialize_aws_json_1_1(
+            capo_kms.types.encryption_algorithm_spec._deserialize_aws_json_1_1(
                 data["EncryptionAlgorithm"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DecryptResponse:
         import capo_kms.types.ciphertext_type
 
         out["ciphertext_for_recipient"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["CiphertextForRecipient"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DecryptResponse:
     return out
 
 
-def redact_sensitive(value: DecryptResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DecryptResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plaintext" in value:
         out["plaintext"] = "*** Sensitive Data Redacted ***"

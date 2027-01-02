@@ -9,9 +9,9 @@ FlowConnectionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowConnectionType) -> str:
+def _serialize_json(value: FlowConnectionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FlowConnectionType:
+def _deserialize_json(data: str) -> FlowConnectionType:
     return cast(FlowConnectionType, data)

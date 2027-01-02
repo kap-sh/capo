@@ -20,12 +20,12 @@ class GetDataLakeSourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakeSourcesRequest) -> dict:
+def _serialize_json(value: GetDataLakeSourcesRequest) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_securitylake.types.account_list
 
-        out["accounts"] = capo_securitylake.types.account_list.serialize_json(
+        out["accounts"] = capo_securitylake.types.account_list._serialize_json(
             value["accounts"]
         )
     if "max_results" in value:

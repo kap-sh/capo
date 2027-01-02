@@ -19,7 +19,7 @@ class KnownFraudsterRisk(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KnownFraudsterRisk:
+def _deserialize_aws_json_1_0(data: dict) -> KnownFraudsterRisk:
     out: KnownFraudsterRisk = {}  # type: ignore[typeddict-item]
     if data.get("RiskScore") is not None:
         out["risk_score"] = data["RiskScore"]

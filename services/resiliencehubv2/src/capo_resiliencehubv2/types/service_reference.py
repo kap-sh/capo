@@ -11,7 +11,7 @@ class ServiceReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceReference:
+def _deserialize_json(data: dict) -> ServiceReference:
     out: ServiceReference = {}  # type: ignore[typeddict-item]
     if data.get("serviceId") is not None:
         out["service_id"] = data["serviceId"]

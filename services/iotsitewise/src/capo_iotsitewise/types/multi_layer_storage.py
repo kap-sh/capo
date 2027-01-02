@@ -18,25 +18,25 @@ class MultiLayerStorage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiLayerStorage) -> dict:
+def _serialize_json(value: MultiLayerStorage) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.customer_managed_s3_storage
 
     out["customerManagedS3Storage"] = (
-        capo_iotsitewise.types.customer_managed_s3_storage.serialize_json(
+        capo_iotsitewise.types.customer_managed_s3_storage._serialize_json(
             value["customer_managed_s3_storage"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MultiLayerStorage:
+def _deserialize_json(data: dict) -> MultiLayerStorage:
     out: MultiLayerStorage = {}  # type: ignore[typeddict-item]
     if data.get("customerManagedS3Storage") is not None:
         import capo_iotsitewise.types.customer_managed_s3_storage
 
         out["customer_managed_s3_storage"] = (
-            capo_iotsitewise.types.customer_managed_s3_storage.deserialize_json(
+            capo_iotsitewise.types.customer_managed_s3_storage._deserialize_json(
                 data["customerManagedS3Storage"]
             )
         )

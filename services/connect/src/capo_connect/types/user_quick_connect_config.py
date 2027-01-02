@@ -17,14 +17,14 @@ class UserQuickConnectConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserQuickConnectConfig) -> dict:
+def _serialize_json(value: UserQuickConnectConfig) -> dict:
     out: dict = {}
     out["UserId"] = value["user_id"]
     out["ContactFlowId"] = value["contact_flow_id"]
     return out
 
 
-def deserialize_json(data: dict) -> UserQuickConnectConfig:
+def _deserialize_json(data: dict) -> UserQuickConnectConfig:
     out: UserQuickConnectConfig = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]

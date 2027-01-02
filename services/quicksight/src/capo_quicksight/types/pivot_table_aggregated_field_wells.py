@@ -25,76 +25,84 @@ class PivotTableAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableAggregatedFieldWells) -> dict:
+def _serialize_json(value: PivotTableAggregatedFieldWells) -> dict:
     out: dict = {}
     if "rows" in value:
         import capo_quicksight.types.pivot_table_dimension_list
 
-        out["Rows"] = capo_quicksight.types.pivot_table_dimension_list.serialize_json(
+        out["Rows"] = capo_quicksight.types.pivot_table_dimension_list._serialize_json(
             value["rows"]
         )
     if "columns" in value:
         import capo_quicksight.types.pivot_table_dimension_list
 
         out["Columns"] = (
-            capo_quicksight.types.pivot_table_dimension_list.serialize_json(
+            capo_quicksight.types.pivot_table_dimension_list._serialize_json(
                 value["columns"]
             )
         )
     if "values" in value:
         import capo_quicksight.types.pivot_measure_field_list
 
-        out["Values"] = capo_quicksight.types.pivot_measure_field_list.serialize_json(
+        out["Values"] = capo_quicksight.types.pivot_measure_field_list._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableAggregatedFieldWells:
+def _deserialize_json(data: dict) -> PivotTableAggregatedFieldWells:
     out: PivotTableAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_quicksight.types.pivot_table_dimension_list
 
-        out["rows"] = capo_quicksight.types.pivot_table_dimension_list.deserialize_json(
-            data["Rows"]
+        out["rows"] = (
+            capo_quicksight.types.pivot_table_dimension_list._deserialize_json(
+                data["Rows"]
+            )
         )
     if data.get("Columns") is not None:
         import capo_quicksight.types.pivot_table_dimension_list
 
         out["columns"] = (
-            capo_quicksight.types.pivot_table_dimension_list.deserialize_json(
+            capo_quicksight.types.pivot_table_dimension_list._deserialize_json(
                 data["Columns"]
             )
         )
     if data.get("Values") is not None:
         import capo_quicksight.types.pivot_measure_field_list
 
-        out["values"] = capo_quicksight.types.pivot_measure_field_list.deserialize_json(
-            data["Values"]
+        out["values"] = (
+            capo_quicksight.types.pivot_measure_field_list._deserialize_json(
+                data["Values"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rows" in value:
         import capo_quicksight.types.pivot_table_dimension_list
 
-        out["rows"] = capo_quicksight.types.pivot_table_dimension_list.redact_sensitive(
-            value["rows"]
+        out["rows"] = (
+            capo_quicksight.types.pivot_table_dimension_list._redact_sensitive(
+                value["rows"]
+            )
         )
     if "columns" in value:
         import capo_quicksight.types.pivot_table_dimension_list
 
         out["columns"] = (
-            capo_quicksight.types.pivot_table_dimension_list.redact_sensitive(
+            capo_quicksight.types.pivot_table_dimension_list._redact_sensitive(
                 value["columns"]
             )
         )
     if "values" in value:
         import capo_quicksight.types.pivot_measure_field_list
 
-        out["values"] = capo_quicksight.types.pivot_measure_field_list.redact_sensitive(
-            value["values"]
+        out["values"] = (
+            capo_quicksight.types.pivot_measure_field_list._redact_sensitive(
+                value["values"]
+            )
         )
     return out

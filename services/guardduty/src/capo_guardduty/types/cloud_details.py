@@ -19,12 +19,12 @@ class CloudDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudDetails:
+def _deserialize_json(data: dict) -> CloudDetails:
     out: CloudDetails = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
         import capo_guardduty.types.cloud_provider
 
-        out["provider"] = capo_guardduty.types.cloud_provider.deserialize_json(
+        out["provider"] = capo_guardduty.types.cloud_provider._deserialize_json(
             data["provider"]
         )
     if data.get("region") is not None:

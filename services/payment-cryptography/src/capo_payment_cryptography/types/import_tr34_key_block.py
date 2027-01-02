@@ -47,7 +47,7 @@ class ImportTr34KeyBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportTr34KeyBlock) -> dict:
+def _serialize_aws_json_1_0(value: ImportTr34KeyBlock) -> dict:
     out: dict = {}
     out["CertificateAuthorityPublicKeyIdentifier"] = value[
         "certificate_authority_public_key_identifier"
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: ImportTr34KeyBlock) -> dict:
     import capo_payment_cryptography.types.tr34_key_block_format
 
     out["KeyBlockFormat"] = (
-        capo_payment_cryptography.types.tr34_key_block_format.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.tr34_key_block_format._serialize_aws_json_1_0(
             value["key_block_format"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: ImportTr34KeyBlock) -> dict:
     return out
 
 
-def redact_sensitive(value: ImportTr34KeyBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ImportTr34KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_block" in value:
         out["wrapped_key_block"] = "*** Sensitive Data Redacted ***"

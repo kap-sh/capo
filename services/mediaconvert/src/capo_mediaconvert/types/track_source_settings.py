@@ -20,7 +20,7 @@ class TrackSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackSourceSettings) -> dict:
+def _serialize_json(value: TrackSourceSettings) -> dict:
     out: dict = {}
     if "stream_number" in value:
         out["streamNumber"] = value["stream_number"]
@@ -29,7 +29,7 @@ def serialize_json(value: TrackSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrackSourceSettings:
+def _deserialize_json(data: dict) -> TrackSourceSettings:
     out: TrackSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("streamNumber") is not None:
         out["stream_number"] = data["streamNumber"]

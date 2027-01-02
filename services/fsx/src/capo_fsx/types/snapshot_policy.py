@@ -55,7 +55,7 @@ class SnapshotPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotPolicy:
     out: SnapshotPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -73,21 +73,21 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicy:
         import capo_fsx.types.snapshot_policy_schedule_list
 
         out["schedules"] = (
-            capo_fsx.types.snapshot_policy_schedule_list.deserialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_schedule_list._deserialize_aws_json_1_1(
                 data["Schedules"]
             )
         )
     if data.get("Scope") is not None:
         import capo_fsx.types.snapshot_policy_scope
 
-        out["scope"] = capo_fsx.types.snapshot_policy_scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_fsx.types.snapshot_policy_scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.snapshot_policy_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.snapshot_policy_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -97,12 +97,12 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicy:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     return out

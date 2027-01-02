@@ -11,7 +11,7 @@ ProjectVersionDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProjectVersionDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> ProjectVersionDescriptions:
     import capo_rekognition.types.project_version_description
 
     out: ProjectVersionDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProjectVersionDescriptions:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.project_version_description.deserialize_aws_json_1_1(
+            capo_rekognition.types.project_version_description._deserialize_aws_json_1_1(
                 item
             )
         )

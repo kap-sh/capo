@@ -19,13 +19,13 @@ class ListTestCaseExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTestCaseExecutionsResponse:
+def _deserialize_json(data: dict) -> ListTestCaseExecutionsResponse:
     out: ListTestCaseExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCaseExecutions") is not None:
         import capo_connect.types.test_case_execution_list
 
         out["test_case_executions"] = (
-            capo_connect.types.test_case_execution_list.deserialize_json(
+            capo_connect.types.test_case_execution_list._deserialize_json(
                 data["TestCaseExecutions"]
             )
         )

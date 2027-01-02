@@ -24,12 +24,12 @@ class SearchUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchUsersResponse:
+def _deserialize_json(data: dict) -> SearchUsersResponse:
     out: SearchUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_connect.types.user_search_summary_list
 
-        out["users"] = capo_connect.types.user_search_summary_list.deserialize_json(
+        out["users"] = capo_connect.types.user_search_summary_list._deserialize_json(
             data["Users"]
         )
     if data.get("NextToken") is not None:
@@ -39,12 +39,12 @@ def deserialize_json(data: dict) -> SearchUsersResponse:
     return out
 
 
-def redact_sensitive(value: SearchUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_connect.types.user_search_summary_list
 
-        out["users"] = capo_connect.types.user_search_summary_list.redact_sensitive(
+        out["users"] = capo_connect.types.user_search_summary_list._redact_sensitive(
             value["users"]
         )
     return out

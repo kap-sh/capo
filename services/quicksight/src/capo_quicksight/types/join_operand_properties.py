@@ -14,25 +14,25 @@ class JoinOperandProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinOperandProperties) -> dict:
+def _serialize_json(value: JoinOperandProperties) -> dict:
     out: dict = {}
     import capo_quicksight.types.output_column_name_override_list
 
     out["OutputColumnNameOverrides"] = (
-        capo_quicksight.types.output_column_name_override_list.serialize_json(
+        capo_quicksight.types.output_column_name_override_list._serialize_json(
             value["output_column_name_overrides"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> JoinOperandProperties:
+def _deserialize_json(data: dict) -> JoinOperandProperties:
     out: JoinOperandProperties = {}  # type: ignore[typeddict-item]
     if data.get("OutputColumnNameOverrides") is not None:
         import capo_quicksight.types.output_column_name_override_list
 
         out["output_column_name_overrides"] = (
-            capo_quicksight.types.output_column_name_override_list.deserialize_json(
+            capo_quicksight.types.output_column_name_override_list._deserialize_json(
                 data["OutputColumnNameOverrides"]
             )
         )

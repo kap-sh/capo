@@ -10,9 +10,9 @@ RetentionLockType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetentionLockType) -> str:
+def _serialize_aws_json_1_1(value: RetentionLockType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RetentionLockType:
+def _deserialize_aws_json_1_1(data: str) -> RetentionLockType:
     return cast(RetentionLockType, data)

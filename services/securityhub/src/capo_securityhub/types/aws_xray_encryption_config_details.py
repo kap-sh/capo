@@ -18,7 +18,7 @@ class AwsXrayEncryptionConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsXrayEncryptionConfigDetails) -> dict:
+def _serialize_json(value: AwsXrayEncryptionConfigDetails) -> dict:
     out: dict = {}
     if "key_id" in value:
         out["KeyId"] = value["key_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsXrayEncryptionConfigDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsXrayEncryptionConfigDetails:
+def _deserialize_json(data: dict) -> AwsXrayEncryptionConfigDetails:
     out: AwsXrayEncryptionConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]

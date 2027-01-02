@@ -26,13 +26,13 @@ class ManagedKnowledgeBaseConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedKnowledgeBaseConnectorConfiguration) -> dict:
+def _serialize_json(value: ManagedKnowledgeBaseConnectorConfiguration) -> dict:
     out: dict = {}
     if "deletion_protection_configuration" in value:
         import capo_bedrock_agent.types.deletion_protection_configuration
 
         out["deletionProtectionConfiguration"] = (
-            capo_bedrock_agent.types.deletion_protection_configuration.serialize_json(
+            capo_bedrock_agent.types.deletion_protection_configuration._serialize_json(
                 value["deletion_protection_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ManagedKnowledgeBaseConnectorConfiguration) -> dict:
         import capo_bedrock_agent.types.media_extraction_configuration
 
         out["mediaExtractionConfiguration"] = (
-            capo_bedrock_agent.types.media_extraction_configuration.serialize_json(
+            capo_bedrock_agent.types.media_extraction_configuration._serialize_json(
                 value["media_extraction_configuration"]
             )
         )
@@ -49,19 +49,19 @@ def serialize_json(value: ManagedKnowledgeBaseConnectorConfiguration) -> dict:
     if "sync_schedule" in value:
         import capo_bedrock_agent.types.sync_schedule
 
-        out["syncSchedule"] = capo_bedrock_agent.types.sync_schedule.serialize_json(
+        out["syncSchedule"] = capo_bedrock_agent.types.sync_schedule._serialize_json(
             value["sync_schedule"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ManagedKnowledgeBaseConnectorConfiguration:
+def _deserialize_json(data: dict) -> ManagedKnowledgeBaseConnectorConfiguration:
     out: ManagedKnowledgeBaseConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("deletionProtectionConfiguration") is not None:
         import capo_bedrock_agent.types.deletion_protection_configuration
 
         out["deletion_protection_configuration"] = (
-            capo_bedrock_agent.types.deletion_protection_configuration.deserialize_json(
+            capo_bedrock_agent.types.deletion_protection_configuration._deserialize_json(
                 data["deletionProtectionConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ManagedKnowledgeBaseConnectorConfiguration:
         import capo_bedrock_agent.types.media_extraction_configuration
 
         out["media_extraction_configuration"] = (
-            capo_bedrock_agent.types.media_extraction_configuration.deserialize_json(
+            capo_bedrock_agent.types.media_extraction_configuration._deserialize_json(
                 data["mediaExtractionConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ManagedKnowledgeBaseConnectorConfiguration:
     if data.get("syncSchedule") is not None:
         import capo_bedrock_agent.types.sync_schedule
 
-        out["sync_schedule"] = capo_bedrock_agent.types.sync_schedule.deserialize_json(
+        out["sync_schedule"] = capo_bedrock_agent.types.sync_schedule._deserialize_json(
             data["syncSchedule"]
         )
     return out

@@ -8,11 +8,11 @@ class Mp4(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp4) -> dict:
+def _serialize_json(value: Mp4) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Mp4:
+def _deserialize_json(data: dict) -> Mp4:
     out: Mp4 = {}  # type: ignore[typeddict-item]
     return out

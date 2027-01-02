@@ -17,18 +17,18 @@ class NamedEntitySort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedEntitySort) -> dict:
+def _serialize_json(value: NamedEntitySort) -> dict:
     out: dict = {}
     out["FieldName"] = value["field_name"]
     import capo_quicksight.types.topic_sort_direction
 
-    out["Direction"] = capo_quicksight.types.topic_sort_direction.serialize_json(
+    out["Direction"] = capo_quicksight.types.topic_sort_direction._serialize_json(
         value["direction"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> NamedEntitySort:
+def _deserialize_json(data: dict) -> NamedEntitySort:
     out: NamedEntitySort = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> NamedEntitySort:
     if data.get("Direction") is not None:
         import capo_quicksight.types.topic_sort_direction
 
-        out["direction"] = capo_quicksight.types.topic_sort_direction.deserialize_json(
+        out["direction"] = capo_quicksight.types.topic_sort_direction._deserialize_json(
             data["Direction"]
         )
     else:

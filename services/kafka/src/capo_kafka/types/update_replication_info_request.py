@@ -37,13 +37,13 @@ class UpdateReplicationInfoRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReplicationInfoRequest) -> dict:
+def _serialize_json(value: UpdateReplicationInfoRequest) -> dict:
     out: dict = {}
     if "consumer_group_replication" in value:
         import capo_kafka.types.consumer_group_replication_update
 
         out["consumerGroupReplication"] = (
-            capo_kafka.types.consumer_group_replication_update.serialize_json(
+            capo_kafka.types.consumer_group_replication_update._serialize_json(
                 value["consumer_group_replication"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_json(value: UpdateReplicationInfoRequest) -> dict:
         import capo_kafka.types.topic_replication_update
 
         out["topicReplication"] = (
-            capo_kafka.types.topic_replication_update.serialize_json(
+            capo_kafka.types.topic_replication_update._serialize_json(
                 value["topic_replication"]
             )
         )
     if "log_delivery" in value:
         import capo_kafka.types.log_delivery
 
-        out["logDelivery"] = capo_kafka.types.log_delivery.serialize_json(
+        out["logDelivery"] = capo_kafka.types.log_delivery._serialize_json(
             value["log_delivery"]
         )
     return out

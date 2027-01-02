@@ -17,13 +17,15 @@ class SearchSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchSessionsResponse:
+def _deserialize_json(data: dict) -> SearchSessionsResponse:
     out: SearchSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionSummaries") is not None:
         import capo_wisdom.types.session_summaries
 
-        out["session_summaries"] = capo_wisdom.types.session_summaries.deserialize_json(
-            data["sessionSummaries"]
+        out["session_summaries"] = (
+            capo_wisdom.types.session_summaries._deserialize_json(
+                data["sessionSummaries"]
+            )
         )
     else:
         out["session_summaries"] = []

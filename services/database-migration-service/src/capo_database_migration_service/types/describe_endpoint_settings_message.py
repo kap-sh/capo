@@ -21,7 +21,7 @@ class DescribeEndpointSettingsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEndpointSettingsMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEndpointSettingsMessage) -> dict:
     out: dict = {}
     out["EngineName"] = value["engine_name"]
     if "max_records" in value:

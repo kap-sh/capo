@@ -32,7 +32,7 @@ class CreateSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSchemaRequest) -> dict:
+def _serialize_json(value: CreateSchemaRequest) -> dict:
     out: dict = {}
     if "content" in value:
         out["Content"] = value["content"]
@@ -41,9 +41,9 @@ def serialize_json(value: CreateSchemaRequest) -> dict:
     if "tags" in value:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_schemas.types.tags._serialize_json(value["tags"])
     if "type" in value:
         import capo_schemas.types.type
 
-        out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
+        out["Type"] = capo_schemas.types.type._serialize_json(value["type"])
     return out

@@ -11,18 +11,18 @@ OperatingSystemNameList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OperatingSystemNameList) -> list:
+def _serialize_aws_json_1_1(value: OperatingSystemNameList) -> list:
     import capo_workspaces.types.operating_system_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.operating_system_name.serialize_aws_json_1_1(item)
+            capo_workspaces.types.operating_system_name._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OperatingSystemNameList:
+def _deserialize_aws_json_1_1(data: list) -> OperatingSystemNameList:
     import capo_workspaces.types.operating_system_name
 
     out: OperatingSystemNameList = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_1(data: list) -> OperatingSystemNameList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.operating_system_name.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.operating_system_name._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OperatingSystemNameList) -> list:
+def _serialize_cbor(value: OperatingSystemNameList) -> list:
     import capo_workspaces.types.operating_system_name
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.operating_system_name.serialize_cbor(item))
+        out.append(capo_workspaces.types.operating_system_name._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> OperatingSystemNameList:
+def _deserialize_cbor(data: list) -> OperatingSystemNameList:
     import capo_workspaces.types.operating_system_name
 
     out: OperatingSystemNameList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.operating_system_name.deserialize_cbor(item))
+        out.append(capo_workspaces.types.operating_system_name._deserialize_cbor(item))
     return out

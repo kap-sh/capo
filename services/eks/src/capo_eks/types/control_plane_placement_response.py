@@ -17,14 +17,14 @@ class ControlPlanePlacementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlPlanePlacementResponse:
+def _deserialize_json(data: dict) -> ControlPlanePlacementResponse:
     out: ControlPlanePlacementResponse = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:
         out["group_name"] = data["groupName"]
     if data.get("spreadLevel") is not None:
         import capo_eks.types.spread_level
 
-        out["spread_level"] = capo_eks.types.spread_level.deserialize_json(
+        out["spread_level"] = capo_eks.types.spread_level._deserialize_json(
             data["spreadLevel"]
         )
     return out

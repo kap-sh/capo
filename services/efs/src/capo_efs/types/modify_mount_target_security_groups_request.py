@@ -17,12 +17,12 @@ class ModifyMountTargetSecurityGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyMountTargetSecurityGroupsRequest) -> dict:
+def _serialize_json(value: ModifyMountTargetSecurityGroupsRequest) -> dict:
     out: dict = {}
     if "security_groups" in value:
         import capo_efs.types.security_groups
 
-        out["SecurityGroups"] = capo_efs.types.security_groups.serialize_json(
+        out["SecurityGroups"] = capo_efs.types.security_groups._serialize_json(
             value["security_groups"]
         )
     return out

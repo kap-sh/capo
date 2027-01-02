@@ -22,7 +22,7 @@ class UpdateKinesisStreamingDestinationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateKinesisStreamingDestinationInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateKinesisStreamingDestinationInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     out["StreamArn"] = value["stream_arn"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: UpdateKinesisStreamingDestinationInput) -> dic
         import capo_dynamodb.types.update_kinesis_streaming_configuration
 
         out["UpdateKinesisStreamingConfiguration"] = (
-            capo_dynamodb.types.update_kinesis_streaming_configuration.serialize_aws_json_1_0(
+            capo_dynamodb.types.update_kinesis_streaming_configuration._serialize_aws_json_1_0(
                 value["update_kinesis_streaming_configuration"]
             )
         )

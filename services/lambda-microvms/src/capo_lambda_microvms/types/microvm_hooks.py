@@ -28,41 +28,43 @@ class MicrovmHooks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrovmHooks) -> dict:
+def _serialize_json(value: MicrovmHooks) -> dict:
     out: dict = {}
     import capo_lambda_microvms.types.hook_state
 
-    out["run"] = capo_lambda_microvms.types.hook_state.serialize_json(
+    out["run"] = capo_lambda_microvms.types.hook_state._serialize_json(
         value.get("run", "DISABLED")
     )
     out["runTimeoutInSeconds"] = value.get("run_timeout_in_seconds", 1)
     import capo_lambda_microvms.types.hook_state
 
-    out["resume"] = capo_lambda_microvms.types.hook_state.serialize_json(
+    out["resume"] = capo_lambda_microvms.types.hook_state._serialize_json(
         value.get("resume", "DISABLED")
     )
     out["resumeTimeoutInSeconds"] = value.get("resume_timeout_in_seconds", 1)
     import capo_lambda_microvms.types.hook_state
 
-    out["suspend"] = capo_lambda_microvms.types.hook_state.serialize_json(
+    out["suspend"] = capo_lambda_microvms.types.hook_state._serialize_json(
         value.get("suspend", "DISABLED")
     )
     out["suspendTimeoutInSeconds"] = value.get("suspend_timeout_in_seconds", 1)
     import capo_lambda_microvms.types.hook_state
 
-    out["terminate"] = capo_lambda_microvms.types.hook_state.serialize_json(
+    out["terminate"] = capo_lambda_microvms.types.hook_state._serialize_json(
         value.get("terminate", "DISABLED")
     )
     out["terminateTimeoutInSeconds"] = value.get("terminate_timeout_in_seconds", 1)
     return out
 
 
-def deserialize_json(data: dict) -> MicrovmHooks:
+def _deserialize_json(data: dict) -> MicrovmHooks:
     out: MicrovmHooks = {}  # type: ignore[typeddict-item]
     if data.get("run") is not None:
         import capo_lambda_microvms.types.hook_state
 
-        out["run"] = capo_lambda_microvms.types.hook_state.deserialize_json(data["run"])
+        out["run"] = capo_lambda_microvms.types.hook_state._deserialize_json(
+            data["run"]
+        )
     else:
         out["run"] = "DISABLED"
     if data.get("runTimeoutInSeconds") is not None:
@@ -72,7 +74,7 @@ def deserialize_json(data: dict) -> MicrovmHooks:
     if data.get("resume") is not None:
         import capo_lambda_microvms.types.hook_state
 
-        out["resume"] = capo_lambda_microvms.types.hook_state.deserialize_json(
+        out["resume"] = capo_lambda_microvms.types.hook_state._deserialize_json(
             data["resume"]
         )
     else:
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> MicrovmHooks:
     if data.get("suspend") is not None:
         import capo_lambda_microvms.types.hook_state
 
-        out["suspend"] = capo_lambda_microvms.types.hook_state.deserialize_json(
+        out["suspend"] = capo_lambda_microvms.types.hook_state._deserialize_json(
             data["suspend"]
         )
     else:
@@ -96,7 +98,7 @@ def deserialize_json(data: dict) -> MicrovmHooks:
     if data.get("terminate") is not None:
         import capo_lambda_microvms.types.hook_state
 
-        out["terminate"] = capo_lambda_microvms.types.hook_state.deserialize_json(
+        out["terminate"] = capo_lambda_microvms.types.hook_state._deserialize_json(
             data["terminate"]
         )
     else:

@@ -21,7 +21,7 @@ class CustomerAccountBulkJobFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountBulkJobFilter) -> dict:
+def _serialize_aws_json_1_0(value: CustomerAccountBulkJobFilter) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: CustomerAccountBulkJobFilter) -> dict:
         import capo_partnercentral_selling.types.bulk_job_status
 
         out["Status"] = (
-            capo_partnercentral_selling.types.bulk_job_status.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_job_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

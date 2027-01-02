@@ -35,7 +35,7 @@ class CreateDeviceFleetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeviceFleetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDeviceFleetRequest) -> dict:
     out: dict = {}
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: CreateDeviceFleetRequest) -> dict:
         import capo_sagemaker.types.edge_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.edge_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "enable_iot_role_alias" in value:

@@ -69,7 +69,7 @@ class DescribeDomainConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDomainConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeDomainConfigurationResponse:
     out: DescribeDomainConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainConfigurationName") is not None:
         out["domain_configuration_name"] = data["domainConfigurationName"]
@@ -81,53 +81,53 @@ def deserialize_json(data: dict) -> DescribeDomainConfigurationResponse:
         import capo_iot.types.server_certificates
 
         out["server_certificates"] = (
-            capo_iot.types.server_certificates.deserialize_json(
+            capo_iot.types.server_certificates._deserialize_json(
                 data["serverCertificates"]
             )
         )
     if data.get("authorizerConfig") is not None:
         import capo_iot.types.authorizer_config
 
-        out["authorizer_config"] = capo_iot.types.authorizer_config.deserialize_json(
+        out["authorizer_config"] = capo_iot.types.authorizer_config._deserialize_json(
             data["authorizerConfig"]
         )
     if data.get("domainConfigurationStatus") is not None:
         import capo_iot.types.domain_configuration_status
 
         out["domain_configuration_status"] = (
-            capo_iot.types.domain_configuration_status.deserialize_json(
+            capo_iot.types.domain_configuration_status._deserialize_json(
                 data["domainConfigurationStatus"]
             )
         )
     if data.get("serviceType") is not None:
         import capo_iot.types.service_type
 
-        out["service_type"] = capo_iot.types.service_type.deserialize_json(
+        out["service_type"] = capo_iot.types.service_type._deserialize_json(
             data["serviceType"]
         )
     if data.get("domainType") is not None:
         import capo_iot.types.domain_type
 
-        out["domain_type"] = capo_iot.types.domain_type.deserialize_json(
+        out["domain_type"] = capo_iot.types.domain_type._deserialize_json(
             data["domainType"]
         )
     if data.get("lastStatusChangeDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_status_change_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_status_change_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastStatusChangeDate"]
         )
     if data.get("tlsConfig") is not None:
         import capo_iot.types.tls_config
 
-        out["tls_config"] = capo_iot.types.tls_config.deserialize_json(
+        out["tls_config"] = capo_iot.types.tls_config._deserialize_json(
             data["tlsConfig"]
         )
     if data.get("serverCertificateConfig") is not None:
         import capo_iot.types.server_certificate_config
 
         out["server_certificate_config"] = (
-            capo_iot.types.server_certificate_config.deserialize_json(
+            capo_iot.types.server_certificate_config._deserialize_json(
                 data["serverCertificateConfig"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> DescribeDomainConfigurationResponse:
         import capo_iot.types.authentication_type
 
         out["authentication_type"] = (
-            capo_iot.types.authentication_type.deserialize_json(
+            capo_iot.types.authentication_type._deserialize_json(
                 data["authenticationType"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> DescribeDomainConfigurationResponse:
         import capo_iot.types.application_protocol
 
         out["application_protocol"] = (
-            capo_iot.types.application_protocol.deserialize_json(
+            capo_iot.types.application_protocol._deserialize_json(
                 data["applicationProtocol"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> DescribeDomainConfigurationResponse:
         import capo_iot.types.client_certificate_config
 
         out["client_certificate_config"] = (
-            capo_iot.types.client_certificate_config.deserialize_json(
+            capo_iot.types.client_certificate_config._deserialize_json(
                 data["clientCertificateConfig"]
             )
         )

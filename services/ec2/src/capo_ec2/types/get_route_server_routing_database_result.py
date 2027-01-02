@@ -22,7 +22,7 @@ class GetRouteServerRoutingDatabaseResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetRouteServerRoutingDatabaseResult:
+def _deserialize_ec2_query(el: Element) -> GetRouteServerRoutingDatabaseResult:
     out: GetRouteServerRoutingDatabaseResult = {}  # type: ignore[typeddict-item]
     child_are_routes_persisted = el.find("areRoutesPersisted")
     if child_are_routes_persisted is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> GetRouteServerRoutingDatabaseResult:
     if child_routes is not None:
         import capo_ec2.types.route_server_route_list
 
-        out["routes"] = capo_ec2.types.route_server_route_list.deserialize_ec2_query(
+        out["routes"] = capo_ec2.types.route_server_route_list._deserialize_ec2_query(
             child_routes
         )
     child_next_token = el.find("nextToken")

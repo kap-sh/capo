@@ -16,7 +16,7 @@ class EstablishedMultiRegionAccessPointPolicy(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> EstablishedMultiRegionAccessPointPolicy:
+def _deserialize_xml(el: Element) -> EstablishedMultiRegionAccessPointPolicy:
     out: EstablishedMultiRegionAccessPointPolicy = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")
     if child_policy is not None:

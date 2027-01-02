@@ -54,7 +54,7 @@ class ModifyNetworkInterfaceAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyNetworkInterfaceAttributeRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -63,7 +63,7 @@ def serialize_ec2_query(
     if "ena_srd_specification" in value:
         import capo_ec2.types.ena_srd_specification
 
-        capo_ec2.types.ena_srd_specification.serialize_ec2_query(
+        capo_ec2.types.ena_srd_specification._serialize_ec2_query(
             value["ena_srd_specification"], pairs, f"{key_prefix}EnaSrdSpecification"
         )
     if "enable_primary_ipv6" in value:
@@ -76,7 +76,7 @@ def serialize_ec2_query(
     if "connection_tracking_specification" in value:
         import capo_ec2.types.connection_tracking_specification_request
 
-        capo_ec2.types.connection_tracking_specification_request.serialize_ec2_query(
+        capo_ec2.types.connection_tracking_specification_request._serialize_ec2_query(
             value["connection_tracking_specification"],
             pairs,
             f"{key_prefix}ConnectionTrackingSpecification",
@@ -91,7 +91,7 @@ def serialize_ec2_query(
     if "associated_subnet_ids" in value:
         import capo_ec2.types.subnet_id_list
 
-        capo_ec2.types.subnet_id_list.serialize_ec2_query(
+        capo_ec2.types.subnet_id_list._serialize_ec2_query(
             value["associated_subnet_ids"], pairs, f"{key_prefix}AssociatedSubnetId"
         )
     if "dry_run" in value:
@@ -103,24 +103,24 @@ def serialize_ec2_query(
     if "description" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["description"], pairs, f"{key_prefix}Description"
         )
     if "source_dest_check" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["source_dest_check"], pairs, f"{key_prefix}SourceDestCheck"
         )
     if "groups" in value:
         import capo_ec2.types.security_group_id_string_list
 
-        capo_ec2.types.security_group_id_string_list.serialize_ec2_query(
+        capo_ec2.types.security_group_id_string_list._serialize_ec2_query(
             value["groups"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "attachment" in value:
         import capo_ec2.types.network_interface_attachment_changes
 
-        capo_ec2.types.network_interface_attachment_changes.serialize_ec2_query(
+        capo_ec2.types.network_interface_attachment_changes._serialize_ec2_query(
             value["attachment"], pairs, f"{key_prefix}Attachment"
         )

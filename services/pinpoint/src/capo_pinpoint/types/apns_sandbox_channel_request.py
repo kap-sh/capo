@@ -29,7 +29,7 @@ class APNSSandboxChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APNSSandboxChannelRequest) -> dict:
+def _serialize_json(value: APNSSandboxChannelRequest) -> dict:
     out: dict = {}
     if "bundle_id" in value:
         out["BundleId"] = value["bundle_id"]

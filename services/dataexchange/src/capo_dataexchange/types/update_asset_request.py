@@ -21,7 +21,7 @@ class UpdateAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetRequest) -> dict:
+def _serialize_json(value: UpdateAssetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

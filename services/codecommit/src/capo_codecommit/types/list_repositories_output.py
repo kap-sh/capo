@@ -19,13 +19,13 @@ class ListRepositoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRepositoriesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListRepositoriesOutput:
     out: ListRepositoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:
         import capo_codecommit.types.repository_name_id_pair_list
 
         out["repositories"] = (
-            capo_codecommit.types.repository_name_id_pair_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_name_id_pair_list._deserialize_aws_json_1_1(
                 data["repositories"]
             )
         )

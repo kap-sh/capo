@@ -11,20 +11,20 @@ ScriptRuleStatementList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScriptRuleStatementList) -> list:
+def _serialize_aws_json_1_1(value: ScriptRuleStatementList) -> list:
     import capo_license_manager.types.script_rule_statement
 
     out: list = []
     for item in value:
         out.append(
-            capo_license_manager.types.script_rule_statement.serialize_aws_json_1_1(
+            capo_license_manager.types.script_rule_statement._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ScriptRuleStatementList:
+def _deserialize_aws_json_1_1(data: list) -> ScriptRuleStatementList:
     import capo_license_manager.types.script_rule_statement
 
     out: ScriptRuleStatementList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ScriptRuleStatementList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.script_rule_statement.deserialize_aws_json_1_1(
+            capo_license_manager.types.script_rule_statement._deserialize_aws_json_1_1(
                 item
             )
         )

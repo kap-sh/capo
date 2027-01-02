@@ -23,7 +23,7 @@ class GetSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSubscriptionResponse:
+def _deserialize_json(data: dict) -> GetSubscriptionResponse:
     out: GetSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionType") is not None:
         out["subscription_type"] = data["subscriptionType"]

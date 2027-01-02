@@ -22,18 +22,18 @@ class CreateCustomEntityTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomEntityTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCustomEntityTypeRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["RegexString"] = value["regex_string"]
     if "context_words" in value:
         import capo_glue.types.context_words
 
-        out["ContextWords"] = capo_glue.types.context_words.serialize_aws_json_1_1(
+        out["ContextWords"] = capo_glue.types.context_words._serialize_aws_json_1_1(
             value["context_words"]
         )
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

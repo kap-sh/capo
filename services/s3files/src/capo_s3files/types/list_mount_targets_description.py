@@ -48,7 +48,7 @@ class ListMountTargetsDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMountTargetsDescription:
+def _deserialize_json(data: dict) -> ListMountTargetsDescription:
     out: ListMountTargetsDescription = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZoneId") is not None:
         out["availability_zone_id"] = data["availabilityZoneId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ListMountTargetsDescription:
     if data.get("status") is not None:
         import capo_s3files.types.life_cycle_state
 
-        out["status"] = capo_s3files.types.life_cycle_state.deserialize_json(
+        out["status"] = capo_s3files.types.life_cycle_state._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:

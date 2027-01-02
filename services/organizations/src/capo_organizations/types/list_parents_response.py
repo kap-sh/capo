@@ -17,12 +17,12 @@ class ListParentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListParentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListParentsResponse:
     out: ListParentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Parents") is not None:
         import capo_organizations.types.parents
 
-        out["parents"] = capo_organizations.types.parents.deserialize_aws_json_1_1(
+        out["parents"] = capo_organizations.types.parents._deserialize_aws_json_1_1(
             data["Parents"]
         )
     if data.get("NextToken") is not None:

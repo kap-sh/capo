@@ -27,7 +27,7 @@ class UpdateMapRunInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateMapRunInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateMapRunInput) -> dict:
     out: dict = {}
     out["mapRunArn"] = value["map_run_arn"]
     if "max_concurrency" in value:

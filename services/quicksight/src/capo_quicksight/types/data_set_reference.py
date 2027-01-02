@@ -17,7 +17,7 @@ class DataSetReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetReference) -> dict:
+def _serialize_json(value: DataSetReference) -> dict:
     out: dict = {}
     out["DataSetPlaceholder"] = value["data_set_placeholder"]
     out["DataSetArn"] = value["data_set_arn"]

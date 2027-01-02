@@ -10,5 +10,5 @@ BatchGetSessionActionErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchGetSessionActionErrorCode:
+def _deserialize_json(data: str) -> BatchGetSessionActionErrorCode:
     return cast(BatchGetSessionActionErrorCode, data)

@@ -41,14 +41,14 @@ class GetApprovalTeamResponseApprover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApprovalTeamResponseApprover:
+def _deserialize_json(data: dict) -> GetApprovalTeamResponseApprover:
     out: GetApprovalTeamResponseApprover = {}  # type: ignore[typeddict-item]
     if data.get("ApproverId") is not None:
         out["approver_id"] = data["ApproverId"]
     if data.get("ResponseTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["response_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["response_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["ResponseTime"]
         )
     if data.get("PrimaryIdentityId") is not None:
@@ -59,20 +59,20 @@ def deserialize_json(data: dict) -> GetApprovalTeamResponseApprover:
         import capo_mpa.types.identity_status
 
         out["primary_identity_status"] = (
-            capo_mpa.types.identity_status.deserialize_json(
+            capo_mpa.types.identity_status._deserialize_json(
                 data["PrimaryIdentityStatus"]
             )
         )
     if data.get("LastActivity") is not None:
         import capo_mpa.types.approver_last_activity
 
-        out["last_activity"] = capo_mpa.types.approver_last_activity.deserialize_json(
+        out["last_activity"] = capo_mpa.types.approver_last_activity._deserialize_json(
             data["LastActivity"]
         )
     if data.get("LastActivityTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["last_activity_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["last_activity_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["LastActivityTime"]
         )
     if data.get("PendingBaselineSessionArn") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetApprovalTeamResponseApprover:
     if data.get("MfaMethods") is not None:
         import capo_mpa.types.mfa_methods
 
-        out["mfa_methods"] = capo_mpa.types.mfa_methods.deserialize_json(
+        out["mfa_methods"] = capo_mpa.types.mfa_methods._deserialize_json(
             data["MfaMethods"]
         )
     return out

@@ -19,17 +19,17 @@ class GcpCapabilityScopeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpCapabilityScopeInput) -> dict:
+def _serialize_json(value: GcpCapabilityScopeInput) -> dict:
     out: dict = {}
     import capo_inspector2.types.scope_type
 
-    out["scopeType"] = capo_inspector2.types.scope_type.serialize_json(
+    out["scopeType"] = capo_inspector2.types.scope_type._serialize_json(
         value["scope_type"]
     )
     if "scope_values" in value:
         import capo_inspector2.types.gcp_scope_value_list
 
-        out["scopeValues"] = capo_inspector2.types.gcp_scope_value_list.serialize_json(
+        out["scopeValues"] = capo_inspector2.types.gcp_scope_value_list._serialize_json(
             value["scope_values"]
         )
     return out

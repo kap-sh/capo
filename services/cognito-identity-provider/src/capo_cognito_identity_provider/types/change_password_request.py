@@ -21,7 +21,7 @@ class ChangePasswordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChangePasswordRequest) -> dict:
+def _serialize_aws_json_1_1(value: ChangePasswordRequest) -> dict:
     out: dict = {}
     if "previous_password" in value:
         out["PreviousPassword"] = value["previous_password"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ChangePasswordRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ChangePasswordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ChangePasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "previous_password" in value:
         out["previous_password"] = "*** Sensitive Data Redacted ***"

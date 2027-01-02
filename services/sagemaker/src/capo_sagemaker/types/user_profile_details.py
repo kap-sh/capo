@@ -30,7 +30,7 @@ class UserProfileDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserProfileDetails:
+def _deserialize_aws_json_1_1(data: dict) -> UserProfileDetails:
     out: UserProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserProfileDetails:
         import capo_sagemaker.types.user_profile_status
 
         out["status"] = (
-            capo_sagemaker.types.user_profile_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_profile_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserProfileDetails:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserProfileDetails:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

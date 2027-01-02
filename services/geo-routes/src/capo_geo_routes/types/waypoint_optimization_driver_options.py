@@ -26,13 +26,13 @@ class WaypointOptimizationDriverOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationDriverOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationDriverOptions) -> dict:
     out: dict = {}
     if "rest_cycles" in value:
         import capo_geo_routes.types.waypoint_optimization_rest_cycles
 
         out["RestCycles"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycles.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_rest_cycles._serialize_json(
                 value["rest_cycles"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: WaypointOptimizationDriverOptions) -> dict:
         import capo_geo_routes.types.waypoint_optimization_rest_profile
 
         out["RestProfile"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_profile.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_rest_profile._serialize_json(
                 value["rest_profile"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: WaypointOptimizationDriverOptions) -> dict:
         import capo_geo_routes.types.waypoint_optimization_service_time_treatment
 
         out["TreatServiceTimeAs"] = (
-            capo_geo_routes.types.waypoint_optimization_service_time_treatment.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_service_time_treatment._serialize_json(
                 value["treat_service_time_as"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationDriverOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationDriverOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_cycles" in value:
         import capo_geo_routes.types.waypoint_optimization_rest_cycles
 
         out["rest_cycles"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycles.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_rest_cycles._redact_sensitive(
                 value["rest_cycles"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: WaypointOptimizationDriverOptions) -> dict[str, Any]
         import capo_geo_routes.types.waypoint_optimization_rest_profile
 
         out["rest_profile"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_profile.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_rest_profile._redact_sensitive(
                 value["rest_profile"]
             )
         )

@@ -14,6 +14,6 @@ class DeleteTrackerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTrackerRequest) -> dict:
+def _serialize_json(value: DeleteTrackerRequest) -> dict:
     out: dict = {}
     return out

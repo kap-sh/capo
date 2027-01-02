@@ -18,12 +18,12 @@ class CreateOriginRequestPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateOriginRequestPolicyRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.origin_request_policy_config
 
-    capo_cloudfront.types.origin_request_policy_config.serialize_xml(
+    capo_cloudfront.types.origin_request_policy_config._serialize_xml(
         value["origin_request_policy_config"], el, "OriginRequestPolicyConfig"
     )

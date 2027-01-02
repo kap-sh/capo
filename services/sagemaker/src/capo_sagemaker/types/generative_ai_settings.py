@@ -14,14 +14,14 @@ class GenerativeAiSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerativeAiSettings) -> dict:
+def _serialize_aws_json_1_1(value: GenerativeAiSettings) -> dict:
     out: dict = {}
     if "amazon_bedrock_role_arn" in value:
         out["AmazonBedrockRoleArn"] = value["amazon_bedrock_role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GenerativeAiSettings:
+def _deserialize_aws_json_1_1(data: dict) -> GenerativeAiSettings:
     out: GenerativeAiSettings = {}  # type: ignore[typeddict-item]
     if data.get("AmazonBedrockRoleArn") is not None:
         out["amazon_bedrock_role_arn"] = data["AmazonBedrockRoleArn"]

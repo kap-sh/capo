@@ -16,7 +16,7 @@ class RouteUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteUpdateRequest) -> dict:
+def _serialize_json(value: RouteUpdateRequest) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]

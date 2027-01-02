@@ -32,18 +32,18 @@ class ListSlotTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSlotTypesRequest) -> dict:
+def _serialize_json(value: ListSlotTypesRequest) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_lex_models_v2.types.slot_type_sort_by
 
-        out["sortBy"] = capo_lex_models_v2.types.slot_type_sort_by.serialize_json(
+        out["sortBy"] = capo_lex_models_v2.types.slot_type_sort_by._serialize_json(
             value["sort_by"]
         )
     if "filters" in value:
         import capo_lex_models_v2.types.slot_type_filters
 
-        out["filters"] = capo_lex_models_v2.types.slot_type_filters.serialize_json(
+        out["filters"] = capo_lex_models_v2.types.slot_type_filters._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

@@ -14,13 +14,13 @@ class PolicyStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyStatement) -> dict:
+def _serialize_json(value: PolicyStatement) -> dict:
     out: dict = {}
     out["statement"] = value["statement"]
     return out
 
 
-def deserialize_json(data: dict) -> PolicyStatement:
+def _deserialize_json(data: dict) -> PolicyStatement:
     out: PolicyStatement = {}  # type: ignore[typeddict-item]
     if data.get("statement") is not None:
         out["statement"] = data["statement"]

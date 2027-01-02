@@ -20,17 +20,17 @@ class KinesisVideoStreamSourceRuntimeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamSourceRuntimeConfiguration) -> dict:
+def _serialize_json(value: KinesisVideoStreamSourceRuntimeConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.streams
 
-    out["Streams"] = capo_chime_sdk_media_pipelines.types.streams.serialize_json(
+    out["Streams"] = capo_chime_sdk_media_pipelines.types.streams._serialize_json(
         value["streams"]
     )
     import capo_chime_sdk_media_pipelines.types.media_encoding
 
     out["MediaEncoding"] = (
-        capo_chime_sdk_media_pipelines.types.media_encoding.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_encoding._serialize_json(
             value["media_encoding"]
         )
     )
@@ -38,12 +38,12 @@ def serialize_json(value: KinesisVideoStreamSourceRuntimeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KinesisVideoStreamSourceRuntimeConfiguration:
+def _deserialize_json(data: dict) -> KinesisVideoStreamSourceRuntimeConfiguration:
     out: KinesisVideoStreamSourceRuntimeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Streams") is not None:
         import capo_chime_sdk_media_pipelines.types.streams
 
-        out["streams"] = capo_chime_sdk_media_pipelines.types.streams.deserialize_json(
+        out["streams"] = capo_chime_sdk_media_pipelines.types.streams._deserialize_json(
             data["Streams"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> KinesisVideoStreamSourceRuntimeConfiguration
         import capo_chime_sdk_media_pipelines.types.media_encoding
 
         out["media_encoding"] = (
-            capo_chime_sdk_media_pipelines.types.media_encoding.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_encoding._deserialize_json(
                 data["MediaEncoding"]
             )
         )

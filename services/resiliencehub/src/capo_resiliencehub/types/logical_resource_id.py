@@ -23,7 +23,7 @@ class LogicalResourceId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogicalResourceId) -> dict:
+def _serialize_json(value: LogicalResourceId) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "logical_stack_name" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: LogicalResourceId) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogicalResourceId:
+def _deserialize_json(data: dict) -> LogicalResourceId:
     out: LogicalResourceId = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]

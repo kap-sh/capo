@@ -19,28 +19,30 @@ class EmailAddressValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressValidation) -> dict:
+def _serialize_json(value: EmailAddressValidation) -> dict:
     out: dict = {}
     import capo_sesv2.types.feature_status
 
-    out["Status"] = capo_sesv2.types.feature_status.serialize_json(value["status"])
+    out["Status"] = capo_sesv2.types.feature_status._serialize_json(value["status"])
     if "confidence_verdict_threshold" in value:
         import capo_sesv2.types.email_address_validation_confidence_verdict_threshold
 
         out["ConfidenceVerdictThreshold"] = (
-            capo_sesv2.types.email_address_validation_confidence_verdict_threshold.serialize_json(
+            capo_sesv2.types.email_address_validation_confidence_verdict_threshold._serialize_json(
                 value["confidence_verdict_threshold"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmailAddressValidation:
+def _deserialize_json(data: dict) -> EmailAddressValidation:
     out: EmailAddressValidation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sesv2.types.feature_status
 
-        out["status"] = capo_sesv2.types.feature_status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.feature_status._deserialize_json(
+            data["Status"]
+        )
     else:
         import typing
 
@@ -49,7 +51,7 @@ def deserialize_json(data: dict) -> EmailAddressValidation:
         import capo_sesv2.types.email_address_validation_confidence_verdict_threshold
 
         out["confidence_verdict_threshold"] = (
-            capo_sesv2.types.email_address_validation_confidence_verdict_threshold.deserialize_json(
+            capo_sesv2.types.email_address_validation_confidence_verdict_threshold._deserialize_json(
                 data["ConfidenceVerdictThreshold"]
             )
         )

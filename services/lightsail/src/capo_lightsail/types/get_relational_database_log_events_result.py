@@ -19,13 +19,13 @@ class GetRelationalDatabaseLogEventsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseLogEventsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseLogEventsResult:
     out: GetRelationalDatabaseLogEventsResult = {}  # type: ignore[typeddict-item]
     if data.get("resourceLogEvents") is not None:
         import capo_lightsail.types.log_event_list
 
         out["resource_log_events"] = (
-            capo_lightsail.types.log_event_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.log_event_list._deserialize_aws_json_1_1(
                 data["resourceLogEvents"]
             )
         )

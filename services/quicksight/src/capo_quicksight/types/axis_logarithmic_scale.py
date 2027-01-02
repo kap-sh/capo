@@ -14,7 +14,7 @@ class AxisLogarithmicScale(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisLogarithmicScale) -> dict:
+def _serialize_json(value: AxisLogarithmicScale) -> dict:
     out: dict = {}
     if "base" in value:
         out["Base"] = (
@@ -29,7 +29,7 @@ def serialize_json(value: AxisLogarithmicScale) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AxisLogarithmicScale:
+def _deserialize_json(data: dict) -> AxisLogarithmicScale:
     out: AxisLogarithmicScale = {}  # type: ignore[typeddict-item]
     if data.get("Base") is not None:
         out["base"] = float(data["Base"])

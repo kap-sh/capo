@@ -22,7 +22,7 @@ class AwsEc2NetworkAclAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkAclAssociation) -> dict:
+def _serialize_json(value: AwsEc2NetworkAclAssociation) -> dict:
     out: dict = {}
     if "network_acl_association_id" in value:
         out["NetworkAclAssociationId"] = value["network_acl_association_id"]
@@ -33,7 +33,7 @@ def serialize_json(value: AwsEc2NetworkAclAssociation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkAclAssociation:
+def _deserialize_json(data: dict) -> AwsEc2NetworkAclAssociation:
     out: AwsEc2NetworkAclAssociation = {}  # type: ignore[typeddict-item]
     if data.get("NetworkAclAssociationId") is not None:
         out["network_acl_association_id"] = data["NetworkAclAssociationId"]

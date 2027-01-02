@@ -29,32 +29,32 @@ class NetworkACLEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkACLEntry) -> dict:
+def _serialize_json(value: NetworkACLEntry) -> dict:
     out: dict = {}
     out["ruleNumber"] = value["rule_number"]
     out["protocol"] = value["protocol"]
     import capo_finspace.types.rule_action
 
-    out["ruleAction"] = capo_finspace.types.rule_action.serialize_json(
+    out["ruleAction"] = capo_finspace.types.rule_action._serialize_json(
         value["rule_action"]
     )
     if "port_range" in value:
         import capo_finspace.types.port_range
 
-        out["portRange"] = capo_finspace.types.port_range.serialize_json(
+        out["portRange"] = capo_finspace.types.port_range._serialize_json(
             value["port_range"]
         )
     if "icmp_type_code" in value:
         import capo_finspace.types.icmp_type_code
 
-        out["icmpTypeCode"] = capo_finspace.types.icmp_type_code.serialize_json(
+        out["icmpTypeCode"] = capo_finspace.types.icmp_type_code._serialize_json(
             value["icmp_type_code"]
         )
     out["cidrBlock"] = value["cidr_block"]
     return out
 
 
-def deserialize_json(data: dict) -> NetworkACLEntry:
+def _deserialize_json(data: dict) -> NetworkACLEntry:
     out: NetworkACLEntry = {}  # type: ignore[typeddict-item]
     if data.get("ruleNumber") is not None:
         out["rule_number"] = data["ruleNumber"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> NetworkACLEntry:
     if data.get("ruleAction") is not None:
         import capo_finspace.types.rule_action
 
-        out["rule_action"] = capo_finspace.types.rule_action.deserialize_json(
+        out["rule_action"] = capo_finspace.types.rule_action._deserialize_json(
             data["ruleAction"]
         )
     else:
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> NetworkACLEntry:
     if data.get("portRange") is not None:
         import capo_finspace.types.port_range
 
-        out["port_range"] = capo_finspace.types.port_range.deserialize_json(
+        out["port_range"] = capo_finspace.types.port_range._deserialize_json(
             data["portRange"]
         )
     if data.get("icmpTypeCode") is not None:
         import capo_finspace.types.icmp_type_code
 
-        out["icmp_type_code"] = capo_finspace.types.icmp_type_code.deserialize_json(
+        out["icmp_type_code"] = capo_finspace.types.icmp_type_code._deserialize_json(
             data["icmpTypeCode"]
         )
     if data.get("cidrBlock") is not None:

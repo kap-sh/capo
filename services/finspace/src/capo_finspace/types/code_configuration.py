@@ -22,7 +22,7 @@ class CodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeConfiguration) -> dict:
+def _serialize_json(value: CodeConfiguration) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["s3Bucket"] = value["s3_bucket"]
@@ -33,7 +33,7 @@ def serialize_json(value: CodeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeConfiguration:
+def _deserialize_json(data: dict) -> CodeConfiguration:
     out: CodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         out["s3_bucket"] = data["s3Bucket"]

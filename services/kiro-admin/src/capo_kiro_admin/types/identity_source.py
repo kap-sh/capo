@@ -30,7 +30,7 @@ IdentitySource: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdentitySource) -> dict:
+def _serialize_aws_json_1_0(value: IdentitySource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentitySource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: IdentitySource) -> dict:
         import capo_kiro_admin.types.sso_identity_source
 
         return {
-            "ssoIdentitySource": capo_kiro_admin.types.sso_identity_source.serialize_aws_json_1_0(
+            "ssoIdentitySource": capo_kiro_admin.types.sso_identity_source._serialize_aws_json_1_0(
                 value["ssoIdentitySource"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: IdentitySource) -> dict:
         import capo_kiro_admin.types.external_identity_source
 
         return {
-            "externalIdentitySource": capo_kiro_admin.types.external_identity_source.serialize_aws_json_1_0(
+            "externalIdentitySource": capo_kiro_admin.types.external_identity_source._serialize_aws_json_1_0(
                 value["externalIdentitySource"]
             )
         }
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: IdentitySource) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentitySource) -> dict:
+def _serialize_cbor(value: IdentitySource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentitySource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -65,7 +65,7 @@ def serialize_cbor(value: IdentitySource) -> dict:
         import capo_kiro_admin.types.sso_identity_source
 
         return {
-            "ssoIdentitySource": capo_kiro_admin.types.sso_identity_source.serialize_cbor(
+            "ssoIdentitySource": capo_kiro_admin.types.sso_identity_source._serialize_cbor(
                 value["ssoIdentitySource"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_cbor(value: IdentitySource) -> dict:
         import capo_kiro_admin.types.external_identity_source
 
         return {
-            "externalIdentitySource": capo_kiro_admin.types.external_identity_source.serialize_cbor(
+            "externalIdentitySource": capo_kiro_admin.types.external_identity_source._serialize_cbor(
                 value["externalIdentitySource"]
             )
         }
@@ -81,13 +81,13 @@ def serialize_cbor(value: IdentitySource) -> dict:
         raise SerializationError("IdentitySource: no variant present")
 
 
-def redact_sensitive(value: IdentitySource) -> dict[str, Any]:
+def _redact_sensitive(value: IdentitySource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "externalIdentitySource" in value:
         import capo_kiro_admin.types.external_identity_source
 
         out["externalIdentitySource"] = (
-            capo_kiro_admin.types.external_identity_source.redact_sensitive(
+            capo_kiro_admin.types.external_identity_source._redact_sensitive(
                 value["externalIdentitySource"]
             )
         )

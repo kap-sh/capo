@@ -10,9 +10,9 @@ CmafWriteSegmentTimelineInRepresentation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafWriteSegmentTimelineInRepresentation) -> str:
+def _serialize_json(value: CmafWriteSegmentTimelineInRepresentation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafWriteSegmentTimelineInRepresentation:
+def _deserialize_json(data: str) -> CmafWriteSegmentTimelineInRepresentation:
     return cast(CmafWriteSegmentTimelineInRepresentation, data)

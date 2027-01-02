@@ -16,13 +16,13 @@ class GetTopicAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTopicAttributesResponse:
+def _deserialize_query(el: Element) -> GetTopicAttributesResponse:
     out: GetTopicAttributesResponse = {}  # type: ignore[typeddict-item]
     child_attributes = el.find("Attributes")
     if child_attributes is not None:
         import capo_sns.types.topic_attributes_map
 
-        out["attributes"] = capo_sns.types.topic_attributes_map.deserialize_query(
+        out["attributes"] = capo_sns.types.topic_attributes_map._deserialize_query(
             child_attributes
         )
     return out

@@ -10,9 +10,9 @@ BlueprintStage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintStage) -> str:
+def _serialize_json(value: BlueprintStage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BlueprintStage:
+def _deserialize_json(data: str) -> BlueprintStage:
     return cast(BlueprintStage, data)

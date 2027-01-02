@@ -24,7 +24,7 @@ class DescribeAccountOverviewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccountOverviewResponse:
+def _deserialize_json(data: dict) -> DescribeAccountOverviewResponse:
     out: DescribeAccountOverviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReactiveInsights") is not None:
         out["reactive_insights"] = data["ReactiveInsights"]

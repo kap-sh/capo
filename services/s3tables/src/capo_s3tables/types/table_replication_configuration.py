@@ -17,18 +17,18 @@ class TableReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableReplicationConfiguration) -> dict:
+def _serialize_json(value: TableReplicationConfiguration) -> dict:
     out: dict = {}
     out["role"] = value["role"]
     import capo_s3tables.types.table_replication_rules
 
-    out["rules"] = capo_s3tables.types.table_replication_rules.serialize_json(
+    out["rules"] = capo_s3tables.types.table_replication_rules._serialize_json(
         value["rules"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TableReplicationConfiguration:
+def _deserialize_json(data: dict) -> TableReplicationConfiguration:
     out: TableReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
         out["role"] = data["role"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> TableReplicationConfiguration:
     if data.get("rules") is not None:
         import capo_s3tables.types.table_replication_rules
 
-        out["rules"] = capo_s3tables.types.table_replication_rules.deserialize_json(
+        out["rules"] = capo_s3tables.types.table_replication_rules._deserialize_json(
             data["rules"]
         )
     else:

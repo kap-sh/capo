@@ -23,19 +23,19 @@ class DriftCheckBias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DriftCheckBias) -> dict:
+def _serialize_aws_json_1_1(value: DriftCheckBias) -> dict:
     out: dict = {}
     if "config_file" in value:
         import capo_sagemaker.types.file_source
 
-        out["ConfigFile"] = capo_sagemaker.types.file_source.serialize_aws_json_1_1(
+        out["ConfigFile"] = capo_sagemaker.types.file_source._serialize_aws_json_1_1(
             value["config_file"]
         )
     if "pre_training_constraints" in value:
         import capo_sagemaker.types.metrics_source
 
         out["PreTrainingConstraints"] = (
-            capo_sagemaker.types.metrics_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._serialize_aws_json_1_1(
                 value["pre_training_constraints"]
             )
         )
@@ -43,26 +43,26 @@ def serialize_aws_json_1_1(value: DriftCheckBias) -> dict:
         import capo_sagemaker.types.metrics_source
 
         out["PostTrainingConstraints"] = (
-            capo_sagemaker.types.metrics_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._serialize_aws_json_1_1(
                 value["post_training_constraints"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DriftCheckBias:
+def _deserialize_aws_json_1_1(data: dict) -> DriftCheckBias:
     out: DriftCheckBias = {}  # type: ignore[typeddict-item]
     if data.get("ConfigFile") is not None:
         import capo_sagemaker.types.file_source
 
-        out["config_file"] = capo_sagemaker.types.file_source.deserialize_aws_json_1_1(
+        out["config_file"] = capo_sagemaker.types.file_source._deserialize_aws_json_1_1(
             data["ConfigFile"]
         )
     if data.get("PreTrainingConstraints") is not None:
         import capo_sagemaker.types.metrics_source
 
         out["pre_training_constraints"] = (
-            capo_sagemaker.types.metrics_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._deserialize_aws_json_1_1(
                 data["PreTrainingConstraints"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DriftCheckBias:
         import capo_sagemaker.types.metrics_source
 
         out["post_training_constraints"] = (
-            capo_sagemaker.types.metrics_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._deserialize_aws_json_1_1(
                 data["PostTrainingConstraints"]
             )
         )

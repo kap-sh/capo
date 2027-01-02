@@ -19,17 +19,17 @@ class SloCalendarWindow(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloCalendarWindow) -> dict:
+def _serialize_cbor(value: SloCalendarWindow) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.slo_calendar_unit
 
-    out["unit"] = capo_cloudwatchomni.types.slo_calendar_unit.serialize_cbor(
+    out["unit"] = capo_cloudwatchomni.types.slo_calendar_unit._serialize_cbor(
         value["unit"]
     )
     if "week_start_day" in value:
         import capo_cloudwatchomni.types.slo_week_day
 
-        out["weekStartDay"] = capo_cloudwatchomni.types.slo_week_day.serialize_cbor(
+        out["weekStartDay"] = capo_cloudwatchomni.types.slo_week_day._serialize_cbor(
             value["week_start_day"]
         )
     if "time_zone" in value:
@@ -37,12 +37,12 @@ def serialize_cbor(value: SloCalendarWindow) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SloCalendarWindow:
+def _deserialize_cbor(data: dict) -> SloCalendarWindow:
     out: SloCalendarWindow = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_cloudwatchomni.types.slo_calendar_unit
 
-        out["unit"] = capo_cloudwatchomni.types.slo_calendar_unit.deserialize_cbor(
+        out["unit"] = capo_cloudwatchomni.types.slo_calendar_unit._deserialize_cbor(
             data["unit"]
         )
     else:
@@ -54,8 +54,10 @@ def deserialize_cbor(data: dict) -> SloCalendarWindow:
     if data.get("weekStartDay") is not None:
         import capo_cloudwatchomni.types.slo_week_day
 
-        out["week_start_day"] = capo_cloudwatchomni.types.slo_week_day.deserialize_cbor(
-            data["weekStartDay"]
+        out["week_start_day"] = (
+            capo_cloudwatchomni.types.slo_week_day._deserialize_cbor(
+                data["weekStartDay"]
+            )
         )
     if data.get("timeZone") is not None:
         out["time_zone"] = data["timeZone"]

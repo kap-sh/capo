@@ -48,7 +48,7 @@ class LockedSnapshotsInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
+def _deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
     out: LockedSnapshotsInfo = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
     if child_lock_state is not None:
         import capo_ec2.types.lock_state
 
-        out["lock_state"] = capo_ec2.types.lock_state.deserialize_ec2_query(
+        out["lock_state"] = capo_ec2.types.lock_state._deserialize_ec2_query(
             child_lock_state
         )
     child_lock_duration = el.find("lockDuration")
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["cool_off_period_expires_on"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_cool_off_period_expires_on
             )
         )
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["lock_created_on"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_lock_created_on
             )
         )
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["lock_duration_start_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_lock_duration_start_time
             )
         )
@@ -101,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> LockedSnapshotsInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["lock_expires_on"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_lock_expires_on
             )
         )

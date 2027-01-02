@@ -40,7 +40,7 @@ class ReservedNode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservedNode:
+def _deserialize_aws_json_1_1(data: dict) -> ReservedNode:
     out: ReservedNode = {}  # type: ignore[typeddict-item]
     if data.get("ReservationId") is not None:
         out["reservation_id"] = data["ReservationId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedNode:
     if data.get("StartTime") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["start_time"] = capo_memorydb.types.t_stamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_memorydb.types.t_stamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("Duration") is not None:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedNode:
         import capo_memorydb.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_memorydb.types.recurring_charge_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.recurring_charge_list._deserialize_aws_json_1_1(
                 data["RecurringCharges"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedNode:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReservedNode:
+def _deserialize_cbor(data: dict) -> ReservedNode:
     out: ReservedNode = {}  # type: ignore[typeddict-item]
     if data.get("ReservationId") is not None:
         out["reservation_id"] = data["ReservationId"]
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> ReservedNode:
     if data.get("StartTime") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["start_time"] = capo_memorydb.types.t_stamp.deserialize_cbor(
+        out["start_time"] = capo_memorydb.types.t_stamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("Duration") is not None:
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> ReservedNode:
         import capo_memorydb.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_memorydb.types.recurring_charge_list.deserialize_cbor(
+            capo_memorydb.types.recurring_charge_list._deserialize_cbor(
                 data["RecurringCharges"]
             )
         )

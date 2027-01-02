@@ -21,13 +21,13 @@ class PutAppInstanceRetentionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAppInstanceRetentionSettingsResponse:
+def _deserialize_json(data: dict) -> PutAppInstanceRetentionSettingsResponse:
     out: PutAppInstanceRetentionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceRetentionSettings") is not None:
         import capo_chime_sdk_identity.types.app_instance_retention_settings
 
         out["app_instance_retention_settings"] = (
-            capo_chime_sdk_identity.types.app_instance_retention_settings.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance_retention_settings._deserialize_json(
                 data["AppInstanceRetentionSettings"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> PutAppInstanceRetentionSettingsResponse:
         import capo_chime_sdk_identity.types.timestamp
 
         out["initiate_deletion_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["InitiateDeletionTimestamp"]
             )
         )

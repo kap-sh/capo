@@ -10,5 +10,5 @@ ResourceProviderAgentComplianceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceProviderAgentComplianceStatus:
+def _deserialize_json(data: str) -> ResourceProviderAgentComplianceStatus:
     return cast(ResourceProviderAgentComplianceStatus, data)

@@ -16,25 +16,25 @@ class BaselinePerformanceFactors(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: BaselinePerformanceFactors, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "cpu" in value:
         import capo_ec2.types.cpu_performance_factor
 
-        capo_ec2.types.cpu_performance_factor.serialize_ec2_query(
+        capo_ec2.types.cpu_performance_factor._serialize_ec2_query(
             value["cpu"], pairs, f"{key_prefix}Cpu"
         )
 
 
-def deserialize_ec2_query(el: Element) -> BaselinePerformanceFactors:
+def _deserialize_ec2_query(el: Element) -> BaselinePerformanceFactors:
     out: BaselinePerformanceFactors = {}  # type: ignore[typeddict-item]
     child_cpu = el.find("cpu")
     if child_cpu is not None:
         import capo_ec2.types.cpu_performance_factor
 
-        out["cpu"] = capo_ec2.types.cpu_performance_factor.deserialize_ec2_query(
+        out["cpu"] = capo_ec2.types.cpu_performance_factor._deserialize_ec2_query(
             child_cpu
         )
     return out

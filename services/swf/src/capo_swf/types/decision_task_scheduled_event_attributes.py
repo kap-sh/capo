@@ -28,12 +28,12 @@ class DecisionTaskScheduledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DecisionTaskScheduledEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> DecisionTaskScheduledEventAttributes:
     out: DecisionTaskScheduledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("taskList") is not None:
         import capo_swf.types.task_list
 
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["taskList"]
         )
     else:

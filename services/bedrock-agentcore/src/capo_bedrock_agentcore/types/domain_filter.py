@@ -16,18 +16,18 @@ class DomainFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainFilter) -> dict:
+def _serialize_json(value: DomainFilter) -> dict:
     out: dict = {}
     if "include" in value:
         import capo_bedrock_agentcore.types.domain_list
 
-        out["include"] = capo_bedrock_agentcore.types.domain_list.serialize_json(
+        out["include"] = capo_bedrock_agentcore.types.domain_list._serialize_json(
             value["include"]
         )
     if "exclude" in value:
         import capo_bedrock_agentcore.types.domain_list
 
-        out["exclude"] = capo_bedrock_agentcore.types.domain_list.serialize_json(
+        out["exclude"] = capo_bedrock_agentcore.types.domain_list._serialize_json(
             value["exclude"]
         )
     return out

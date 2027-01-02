@@ -11,9 +11,9 @@ ConfigurationItemType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationItemType) -> str:
+def _serialize_aws_json_1_1(value: ConfigurationItemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ConfigurationItemType:
+def _deserialize_aws_json_1_1(data: str) -> ConfigurationItemType:
     return cast(ConfigurationItemType, data)

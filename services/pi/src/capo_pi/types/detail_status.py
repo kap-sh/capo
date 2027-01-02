@@ -10,10 +10,10 @@ DetailStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> DetailStatus:
+def _deserialize_aws_json_1_1(data: str) -> DetailStatus:
     return cast(DetailStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> DetailStatus:
+def _deserialize_cbor(data: str) -> DetailStatus:
     return cast(DetailStatus, data)

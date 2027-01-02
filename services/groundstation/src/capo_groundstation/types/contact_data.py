@@ -59,7 +59,7 @@ class ContactData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactData:
+def _deserialize_json(data: dict) -> ContactData:
     out: ContactData = {}  # type: ignore[typeddict-item]
     if data.get("contactId") is not None:
         out["contact_id"] = data["contactId"]
@@ -71,21 +71,21 @@ def deserialize_json(data: dict) -> ContactData:
         import capo_groundstation.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["startTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_groundstation.types._prelude.timestamp
 
-        out["end_time"] = capo_groundstation.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_groundstation.types._prelude.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("prePassStartTime") is not None:
         import capo_groundstation.types._prelude.timestamp
 
         out["pre_pass_start_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["prePassStartTime"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ContactData:
         import capo_groundstation.types._prelude.timestamp
 
         out["post_pass_end_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["postPassEndTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ContactData:
         import capo_groundstation.types.contact_status
 
         out["contact_status"] = (
-            capo_groundstation.types.contact_status.deserialize_json(
+            capo_groundstation.types.contact_status._deserialize_json(
                 data["contactStatus"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ContactData:
     if data.get("maximumElevation") is not None:
         import capo_groundstation.types.elevation
 
-        out["maximum_elevation"] = capo_groundstation.types.elevation.deserialize_json(
+        out["maximum_elevation"] = capo_groundstation.types.elevation._deserialize_json(
             data["maximumElevation"]
         )
     if data.get("region") is not None:
@@ -120,12 +120,12 @@ def deserialize_json(data: dict) -> ContactData:
     if data.get("tags") is not None:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._deserialize_json(data["tags"])
     if data.get("visibilityStartTime") is not None:
         import capo_groundstation.types._prelude.timestamp
 
         out["visibility_start_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["visibilityStartTime"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> ContactData:
         import capo_groundstation.types._prelude.timestamp
 
         out["visibility_end_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["visibilityEndTime"]
             )
         )
@@ -141,14 +141,14 @@ def deserialize_json(data: dict) -> ContactData:
         import capo_groundstation.types.ephemeris_response_data
 
         out["ephemeris"] = (
-            capo_groundstation.types.ephemeris_response_data.deserialize_json(
+            capo_groundstation.types.ephemeris_response_data._deserialize_json(
                 data["ephemeris"]
             )
         )
     if data.get("version") is not None:
         import capo_groundstation.types.contact_version
 
-        out["version"] = capo_groundstation.types.contact_version.deserialize_json(
+        out["version"] = capo_groundstation.types.contact_version._deserialize_json(
             data["version"]
         )
     return out

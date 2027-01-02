@@ -11,20 +11,20 @@ OAuthFlowsType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OAuthFlowsType) -> list:
+def _serialize_aws_json_1_1(value: OAuthFlowsType) -> list:
     import capo_cognito_identity_provider.types.o_auth_flow_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.o_auth_flow_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_flow_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OAuthFlowsType:
+def _deserialize_aws_json_1_1(data: list) -> OAuthFlowsType:
     import capo_cognito_identity_provider.types.o_auth_flow_type
 
     out: OAuthFlowsType = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> OAuthFlowsType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.o_auth_flow_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_flow_type._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -9,7 +9,7 @@ class DeleteUsageLimitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteUsageLimitRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteUsageLimitRequest) -> dict:
     out: dict = {}
     out["usageLimitId"] = value["usage_limit_id"]
     return out

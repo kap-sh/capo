@@ -32,7 +32,7 @@ class Oauth2AuthorizationServerMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Oauth2AuthorizationServerMetadata) -> dict:
+def _serialize_json(value: Oauth2AuthorizationServerMetadata) -> dict:
     out: dict = {}
     out["issuer"] = value["issuer"]
     out["authorizationEndpoint"] = value["authorization_endpoint"]
@@ -41,7 +41,7 @@ def serialize_json(value: Oauth2AuthorizationServerMetadata) -> dict:
         import capo_bedrock_agentcore_control.types.response_list_type
 
         out["responseTypes"] = (
-            capo_bedrock_agentcore_control.types.response_list_type.serialize_json(
+            capo_bedrock_agentcore_control.types.response_list_type._serialize_json(
                 value["response_types"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: Oauth2AuthorizationServerMetadata) -> dict:
         import capo_bedrock_agentcore_control.types.token_endpoint_auth_methods_type
 
         out["tokenEndpointAuthMethods"] = (
-            capo_bedrock_agentcore_control.types.token_endpoint_auth_methods_type.serialize_json(
+            capo_bedrock_agentcore_control.types.token_endpoint_auth_methods_type._serialize_json(
                 value["token_endpoint_auth_methods"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Oauth2AuthorizationServerMetadata:
+def _deserialize_json(data: dict) -> Oauth2AuthorizationServerMetadata:
     out: Oauth2AuthorizationServerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("issuer") is not None:
         out["issuer"] = data["issuer"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Oauth2AuthorizationServerMetadata:
         import capo_bedrock_agentcore_control.types.response_list_type
 
         out["response_types"] = (
-            capo_bedrock_agentcore_control.types.response_list_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.response_list_type._deserialize_json(
                 data["responseTypes"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Oauth2AuthorizationServerMetadata:
         import capo_bedrock_agentcore_control.types.token_endpoint_auth_methods_type
 
         out["token_endpoint_auth_methods"] = (
-            capo_bedrock_agentcore_control.types.token_endpoint_auth_methods_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.token_endpoint_auth_methods_type._deserialize_json(
                 data["tokenEndpointAuthMethods"]
             )
         )

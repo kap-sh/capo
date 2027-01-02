@@ -13,19 +13,19 @@ LogTypeMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: LogTypeMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: LogTypeMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_emr.types.log_type
         import capo_emr.types.log_upload_policy_value
 
-        out[capo_emr.types.log_type.serialize_aws_json_1_1(key)] = (
-            capo_emr.types.log_upload_policy_value.serialize_aws_json_1_1(value)
+        out[capo_emr.types.log_type._serialize_aws_json_1_1(key)] = (
+            capo_emr.types.log_upload_policy_value._serialize_aws_json_1_1(value)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogTypeMap:
+def _deserialize_aws_json_1_1(data: dict) -> LogTypeMap:
     out: LogTypeMap = {}
     for key, value in data.items():
         import capo_emr.types.log_type
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogTypeMap:
             continue
         import capo_emr.types.log_upload_policy_value
 
-        out[capo_emr.types.log_type.deserialize_aws_json_1_1(key)] = (
-            capo_emr.types.log_upload_policy_value.deserialize_aws_json_1_1(value)
+        out[capo_emr.types.log_type._deserialize_aws_json_1_1(key)] = (
+            capo_emr.types.log_upload_policy_value._deserialize_aws_json_1_1(value)
         )
     return out

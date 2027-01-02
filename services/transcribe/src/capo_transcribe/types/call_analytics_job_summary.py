@@ -39,27 +39,29 @@ class CallAnalyticsJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
     out: CallAnalyticsJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJobName") is not None:
         out["call_analytics_job_name"] = data["CallAnalyticsJobName"]
     if data.get("CreationTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["creation_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("StartTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["start_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_transcribe.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_transcribe.types.date_time
 
         out["completion_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["CompletionTime"]
             )
         )
@@ -67,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
         import capo_transcribe.types.call_analytics_job_status
 
         out["call_analytics_job_status"] = (
-            capo_transcribe.types.call_analytics_job_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_status._deserialize_aws_json_1_1(
                 data["CallAnalyticsJobStatus"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
         import capo_transcribe.types.call_analytics_job_details
 
         out["call_analytics_job_details"] = (
-            capo_transcribe.types.call_analytics_job_details.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_details._deserialize_aws_json_1_1(
                 data["CallAnalyticsJobDetails"]
             )
         )
@@ -93,39 +95,39 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CallAnalyticsJobSummary:
+def _deserialize_cbor(data: dict) -> CallAnalyticsJobSummary:
     out: CallAnalyticsJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJobName") is not None:
         out["call_analytics_job_name"] = data["CallAnalyticsJobName"]
     if data.get("CreationTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["creation_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("StartTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["start_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["start_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["completion_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["completion_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CompletionTime"]
         )
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("CallAnalyticsJobStatus") is not None:
         import capo_transcribe.types.call_analytics_job_status
 
         out["call_analytics_job_status"] = (
-            capo_transcribe.types.call_analytics_job_status.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_status._deserialize_cbor(
                 data["CallAnalyticsJobStatus"]
             )
         )
@@ -133,7 +135,7 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJobSummary:
         import capo_transcribe.types.call_analytics_job_details
 
         out["call_analytics_job_details"] = (
-            capo_transcribe.types.call_analytics_job_details.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_details._deserialize_cbor(
                 data["CallAnalyticsJobDetails"]
             )
         )

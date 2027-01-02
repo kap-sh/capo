@@ -22,13 +22,13 @@ class AddAttachmentsToSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddAttachmentsToSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddAttachmentsToSetRequest) -> dict:
     out: dict = {}
     if "attachment_set_id" in value:
         out["attachmentSetId"] = value["attachment_set_id"]
     import capo_support.types.attachments
 
-    out["attachments"] = capo_support.types.attachments.serialize_aws_json_1_1(
+    out["attachments"] = capo_support.types.attachments._serialize_aws_json_1_1(
         value["attachments"]
     )
     if "dry_run" in value:

@@ -11,7 +11,7 @@ ComprehendMedicalAsyncJobPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ComprehendMedicalAsyncJobPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> ComprehendMedicalAsyncJobPropertiesList:
     import capo_comprehendmedical.types.comprehend_medical_async_job_properties
 
     out: ComprehendMedicalAsyncJobPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ComprehendMedicalAsyncJobPropertiesL
         if item is None:
             continue
         out.append(
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.comprehend_medical_async_job_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ComprehendMedicalAsyncJobPropertiesL
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ComprehendMedicalAsyncJobPropertiesList:
+def _deserialize_cbor(data: list) -> ComprehendMedicalAsyncJobPropertiesList:
     import capo_comprehendmedical.types.comprehend_medical_async_job_properties
 
     out: ComprehendMedicalAsyncJobPropertiesList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ComprehendMedicalAsyncJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties.deserialize_cbor(
+            capo_comprehendmedical.types.comprehend_medical_async_job_properties._deserialize_cbor(
                 item
             )
         )

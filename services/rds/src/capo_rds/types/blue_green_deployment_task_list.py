@@ -13,19 +13,19 @@ BlueGreenDeploymentTaskList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BlueGreenDeploymentTaskList:
+def _deserialize_query(el: Element) -> BlueGreenDeploymentTaskList:
     import capo_rds.types.blue_green_deployment_task
 
     out: BlueGreenDeploymentTaskList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.blue_green_deployment_task.deserialize_query(child))
+        out.append(capo_rds.types.blue_green_deployment_task._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> BlueGreenDeploymentTaskList:
+def _deserialize_query_flat(parent: Element, tag: str) -> BlueGreenDeploymentTaskList:
     import capo_rds.types.blue_green_deployment_task
 
     out: BlueGreenDeploymentTaskList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.blue_green_deployment_task.deserialize_query(child))
+        out.append(capo_rds.types.blue_green_deployment_task._deserialize_query(child))
     return out

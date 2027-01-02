@@ -8,6 +8,6 @@ class UpdateIntegratedResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIntegratedResourcesOutput:
+def _deserialize_json(data: dict) -> UpdateIntegratedResourcesOutput:
     out: UpdateIntegratedResourcesOutput = {}  # type: ignore[typeddict-item]
     return out

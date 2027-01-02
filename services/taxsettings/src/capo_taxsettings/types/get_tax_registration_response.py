@@ -16,20 +16,20 @@ class GetTaxRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTaxRegistrationResponse:
+def _deserialize_json(data: dict) -> GetTaxRegistrationResponse:
     out: GetTaxRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("taxRegistration") is not None:
         import capo_taxsettings.types.tax_registration
 
         out["tax_registration"] = (
-            capo_taxsettings.types.tax_registration.deserialize_json(
+            capo_taxsettings.types.tax_registration._deserialize_json(
                 data["taxRegistration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetTaxRegistrationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetTaxRegistrationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tax_registration" in value:
         out["tax_registration"] = "*** Sensitive Data Redacted ***"

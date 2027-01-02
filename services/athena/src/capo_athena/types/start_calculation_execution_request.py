@@ -30,7 +30,7 @@ class StartCalculationExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCalculationExecutionRequest) -> dict:
+def _serialize_json(value: StartCalculationExecutionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -38,7 +38,7 @@ def serialize_json(value: StartCalculationExecutionRequest) -> dict:
         import capo_athena.types.calculation_configuration
 
         out["CalculationConfiguration"] = (
-            capo_athena.types.calculation_configuration.serialize_json(
+            capo_athena.types.calculation_configuration._serialize_json(
                 value["calculation_configuration"]
             )
         )

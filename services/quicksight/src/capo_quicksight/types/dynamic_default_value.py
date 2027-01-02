@@ -24,35 +24,37 @@ class DynamicDefaultValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicDefaultValue) -> dict:
+def _serialize_json(value: DynamicDefaultValue) -> dict:
     out: dict = {}
     if "user_name_column" in value:
         import capo_quicksight.types.column_identifier
 
-        out["UserNameColumn"] = capo_quicksight.types.column_identifier.serialize_json(
+        out["UserNameColumn"] = capo_quicksight.types.column_identifier._serialize_json(
             value["user_name_column"]
         )
     if "group_name_column" in value:
         import capo_quicksight.types.column_identifier
 
-        out["GroupNameColumn"] = capo_quicksight.types.column_identifier.serialize_json(
-            value["group_name_column"]
+        out["GroupNameColumn"] = (
+            capo_quicksight.types.column_identifier._serialize_json(
+                value["group_name_column"]
+            )
         )
     import capo_quicksight.types.column_identifier
 
-    out["DefaultValueColumn"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["DefaultValueColumn"] = capo_quicksight.types.column_identifier._serialize_json(
         value["default_value_column"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DynamicDefaultValue:
+def _deserialize_json(data: dict) -> DynamicDefaultValue:
     out: DynamicDefaultValue = {}  # type: ignore[typeddict-item]
     if data.get("UserNameColumn") is not None:
         import capo_quicksight.types.column_identifier
 
         out["user_name_column"] = (
-            capo_quicksight.types.column_identifier.deserialize_json(
+            capo_quicksight.types.column_identifier._deserialize_json(
                 data["UserNameColumn"]
             )
         )
@@ -60,7 +62,7 @@ def deserialize_json(data: dict) -> DynamicDefaultValue:
         import capo_quicksight.types.column_identifier
 
         out["group_name_column"] = (
-            capo_quicksight.types.column_identifier.deserialize_json(
+            capo_quicksight.types.column_identifier._deserialize_json(
                 data["GroupNameColumn"]
             )
         )
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> DynamicDefaultValue:
         import capo_quicksight.types.column_identifier
 
         out["default_value_column"] = (
-            capo_quicksight.types.column_identifier.deserialize_json(
+            capo_quicksight.types.column_identifier._deserialize_json(
                 data["DefaultValueColumn"]
             )
         )

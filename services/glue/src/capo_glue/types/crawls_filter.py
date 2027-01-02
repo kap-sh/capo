@@ -20,18 +20,18 @@ class CrawlsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrawlsFilter) -> dict:
+def _serialize_aws_json_1_1(value: CrawlsFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_glue.types.field_name
 
-        out["FieldName"] = capo_glue.types.field_name.serialize_aws_json_1_1(
+        out["FieldName"] = capo_glue.types.field_name._serialize_aws_json_1_1(
             value["field_name"]
         )
     if "filter_operator" in value:
         import capo_glue.types.filter_operator
 
-        out["FilterOperator"] = capo_glue.types.filter_operator.serialize_aws_json_1_1(
+        out["FilterOperator"] = capo_glue.types.filter_operator._serialize_aws_json_1_1(
             value["filter_operator"]
         )
     if "field_value" in value:

@@ -49,7 +49,7 @@ class ListFeatureGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
     out: dict = {}
     if "name_contains" in value:
         out["NameContains"] = value["name_contains"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
         import capo_sagemaker.types.feature_group_status
 
         out["FeatureGroupStatusEquals"] = (
-            capo_sagemaker.types.feature_group_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_group_status._serialize_aws_json_1_1(
                 value["feature_group_status_equals"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
         import capo_sagemaker.types.offline_store_status_value
 
         out["OfflineStoreStatusEquals"] = (
-            capo_sagemaker.types.offline_store_status_value.serialize_aws_json_1_1(
+            capo_sagemaker.types.offline_store_status_value._serialize_aws_json_1_1(
                 value["offline_store_status_equals"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
         import capo_sagemaker.types.creation_time
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
         import capo_sagemaker.types.creation_time
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
         import capo_sagemaker.types.feature_group_sort_order
 
         out["SortOrder"] = (
-            capo_sagemaker.types.feature_group_sort_order.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_group_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: ListFeatureGroupsRequest) -> dict:
         import capo_sagemaker.types.feature_group_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.feature_group_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_group_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )

@@ -21,13 +21,13 @@ class DisassociateAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisassociateAccountsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DisassociateAccountsResponse:
     out: DisassociateAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_compute_optimizer_automation.types.account_id_list
 
         out["account_ids"] = (
-            capo_compute_optimizer_automation.types.account_id_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.account_id_list._deserialize_aws_json_1_0(
                 data["accountIds"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> DisassociateAccountsResponse:
         import capo_compute_optimizer_automation.types.string_list
 
         out["errors"] = (
-            capo_compute_optimizer_automation.types.string_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_0(data: dict) -> DisassociateAccountsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DisassociateAccountsResponse:
+def _deserialize_cbor(data: dict) -> DisassociateAccountsResponse:
     out: DisassociateAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_compute_optimizer_automation.types.account_id_list
 
         out["account_ids"] = (
-            capo_compute_optimizer_automation.types.account_id_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.account_id_list._deserialize_cbor(
                 data["accountIds"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> DisassociateAccountsResponse:
         import capo_compute_optimizer_automation.types.string_list
 
         out["errors"] = (
-            capo_compute_optimizer_automation.types.string_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.string_list._deserialize_cbor(
                 data["errors"]
             )
         )

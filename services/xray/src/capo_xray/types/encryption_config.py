@@ -20,18 +20,18 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EncryptionConfig:
+def _deserialize_json(data: dict) -> EncryptionConfig:
     out: EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("Status") is not None:
         import capo_xray.types.encryption_status
 
-        out["status"] = capo_xray.types.encryption_status.deserialize_json(
+        out["status"] = capo_xray.types.encryption_status._deserialize_json(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_xray.types.encryption_type
 
-        out["type"] = capo_xray.types.encryption_type.deserialize_json(data["Type"])
+        out["type"] = capo_xray.types.encryption_type._deserialize_json(data["Type"])
     return out

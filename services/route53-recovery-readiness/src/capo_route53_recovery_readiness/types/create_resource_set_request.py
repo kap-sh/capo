@@ -29,7 +29,7 @@ class CreateResourceSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceSetRequest) -> dict:
+def _serialize_json(value: CreateResourceSetRequest) -> dict:
     out: dict = {}
     if "resource_set_name" in value:
         out["resourceSetName"] = value["resource_set_name"]
@@ -39,14 +39,14 @@ def serialize_json(value: CreateResourceSetRequest) -> dict:
         import capo_route53_recovery_readiness.types.__list_of_resource
 
         out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource.serialize_json(
+            capo_route53_recovery_readiness.types.__list_of_resource._serialize_json(
                 value["resources"]
             )
         )
     if "tags" in value:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.serialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._serialize_json(
             value["tags"]
         )
     return out

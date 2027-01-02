@@ -28,7 +28,7 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateSummary:
+def _deserialize_json(data: dict) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:
         out["template_id"] = data["templateId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TemplateSummary:
         import capo_connectcases.types.tag_propagation_configuration_list
 
         out["tag_propagation_configurations"] = (
-            capo_connectcases.types.tag_propagation_configuration_list.deserialize_json(
+            capo_connectcases.types.tag_propagation_configuration_list._deserialize_json(
                 data["tagPropagationConfigurations"]
             )
         )

@@ -26,14 +26,14 @@ class ListTasksInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTasksInput) -> dict:
+def _serialize_cbor(value: ListTasksInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
     if "filters" in value:
         import capo_assurance.types.task_filter_list
 
-        out["filters"] = capo_assurance.types.task_filter_list.serialize_cbor(
+        out["filters"] = capo_assurance.types.task_filter_list._serialize_cbor(
             value["filters"]
         )
     if "max_results" in value:

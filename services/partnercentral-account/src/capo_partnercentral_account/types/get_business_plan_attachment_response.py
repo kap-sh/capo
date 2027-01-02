@@ -28,7 +28,7 @@ class GetBusinessPlanAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentResponse:
     out: GetBusinessPlanAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentResponse:
         import capo_partnercentral_account.types.attachment_detail
 
         out["attachment"] = (
-            capo_partnercentral_account.types.attachment_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.attachment_detail._deserialize_aws_json_1_0(
                 data["Attachment"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentResponse:
     return out
 
 
-def redact_sensitive(value: GetBusinessPlanAttachmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBusinessPlanAttachmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "download_url" in value:
         out["download_url"] = "*** Sensitive Data Redacted ***"

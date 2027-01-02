@@ -17,7 +17,7 @@ class ListRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRulesRequest) -> dict:
     out: dict = {}
     if "next_marker" in value:
         out["NextMarker"] = value["next_marker"]

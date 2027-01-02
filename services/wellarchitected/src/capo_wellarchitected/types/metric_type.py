@@ -6,5 +6,5 @@ MetricType: TypeAlias = Literal["WORKLOAD",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MetricType:
+def _deserialize_json(data: str) -> MetricType:
     return cast(MetricType, data)

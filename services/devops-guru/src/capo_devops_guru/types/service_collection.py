@@ -14,23 +14,23 @@ class ServiceCollection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceCollection) -> dict:
+def _serialize_json(value: ServiceCollection) -> dict:
     out: dict = {}
     if "service_names" in value:
         import capo_devops_guru.types.service_names
 
-        out["ServiceNames"] = capo_devops_guru.types.service_names.serialize_json(
+        out["ServiceNames"] = capo_devops_guru.types.service_names._serialize_json(
             value["service_names"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceCollection:
+def _deserialize_json(data: dict) -> ServiceCollection:
     out: ServiceCollection = {}  # type: ignore[typeddict-item]
     if data.get("ServiceNames") is not None:
         import capo_devops_guru.types.service_names
 
-        out["service_names"] = capo_devops_guru.types.service_names.deserialize_json(
+        out["service_names"] = capo_devops_guru.types.service_names._deserialize_json(
             data["ServiceNames"]
         )
     return out

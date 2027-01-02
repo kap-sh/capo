@@ -17,13 +17,13 @@ class ListRetrievalInstructionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRetrievalInstructionsResponse:
+def _deserialize_json(data: dict) -> ListRetrievalInstructionsResponse:
     out: ListRetrievalInstructionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionSummaries") is not None:
         import capo_bedrock_agent.types.retrieval_instruction_summaries
 
         out["retrieval_instruction_summaries"] = (
-            capo_bedrock_agent.types.retrieval_instruction_summaries.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_summaries._deserialize_json(
                 data["retrievalInstructionSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListRetrievalInstructionsResponse:
     return out
 
 
-def redact_sensitive(value: ListRetrievalInstructionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRetrievalInstructionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieval_instruction_summaries" in value:
         import capo_bedrock_agent.types.retrieval_instruction_summaries
 
         out["retrieval_instruction_summaries"] = (
-            capo_bedrock_agent.types.retrieval_instruction_summaries.redact_sensitive(
+            capo_bedrock_agent.types.retrieval_instruction_summaries._redact_sensitive(
                 value["retrieval_instruction_summaries"]
             )
         )

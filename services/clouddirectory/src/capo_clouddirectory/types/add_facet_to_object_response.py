@@ -8,6 +8,6 @@ class AddFacetToObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddFacetToObjectResponse:
+def _deserialize_json(data: dict) -> AddFacetToObjectResponse:
     out: AddFacetToObjectResponse = {}  # type: ignore[typeddict-item]
     return out

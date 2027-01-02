@@ -20,7 +20,7 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "key_prefix" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: Destination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

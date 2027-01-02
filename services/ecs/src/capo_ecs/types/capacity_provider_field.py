@@ -6,5 +6,5 @@ CapacityProviderField: TypeAlias = Literal["TAGS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityProviderField) -> str:
+def _serialize_aws_json_1_1(value: CapacityProviderField) -> str:
     return value

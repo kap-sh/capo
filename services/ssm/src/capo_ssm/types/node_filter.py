@@ -20,20 +20,20 @@ class NodeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NodeFilter) -> dict:
+def _serialize_aws_json_1_1(value: NodeFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.node_filter_key
 
-    out["Key"] = capo_ssm.types.node_filter_key.serialize_aws_json_1_1(value["key"])
+    out["Key"] = capo_ssm.types.node_filter_key._serialize_aws_json_1_1(value["key"])
     import capo_ssm.types.node_filter_value_list
 
-    out["Values"] = capo_ssm.types.node_filter_value_list.serialize_aws_json_1_1(
+    out["Values"] = capo_ssm.types.node_filter_value_list._serialize_aws_json_1_1(
         value["values"]
     )
     if "type" in value:
         import capo_ssm.types.node_filter_operator_type
 
-        out["Type"] = capo_ssm.types.node_filter_operator_type.serialize_aws_json_1_1(
+        out["Type"] = capo_ssm.types.node_filter_operator_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out

@@ -35,7 +35,7 @@ class ProjectDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProjectDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectDescription:
     out: ProjectDescription = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -43,21 +43,21 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectDescription:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )
     if data.get("Status") is not None:
         import capo_rekognition.types.project_status
 
-        out["status"] = capo_rekognition.types.project_status.deserialize_aws_json_1_1(
+        out["status"] = capo_rekognition.types.project_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Datasets") is not None:
         import capo_rekognition.types.dataset_metadata_list
 
         out["datasets"] = (
-            capo_rekognition.types.dataset_metadata_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.dataset_metadata_list._deserialize_aws_json_1_1(
                 data["Datasets"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectDescription:
         import capo_rekognition.types.customization_feature
 
         out["feature"] = (
-            capo_rekognition.types.customization_feature.deserialize_aws_json_1_1(
+            capo_rekognition.types.customization_feature._deserialize_aws_json_1_1(
                 data["Feature"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectDescription:
         import capo_rekognition.types.project_auto_update
 
         out["auto_update"] = (
-            capo_rekognition.types.project_auto_update.deserialize_aws_json_1_1(
+            capo_rekognition.types.project_auto_update._deserialize_aws_json_1_1(
                 data["AutoUpdate"]
             )
         )

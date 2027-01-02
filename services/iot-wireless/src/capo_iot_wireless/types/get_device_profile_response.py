@@ -30,7 +30,7 @@ class GetDeviceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeviceProfileResponse:
+def _deserialize_json(data: dict) -> GetDeviceProfileResponse:
     out: GetDeviceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetDeviceProfileResponse:
         import capo_iot_wireless.types.lo_ra_wan_device_profile
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_device_profile.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_device_profile._deserialize_json(
                 data["LoRaWAN"]
             )
         )
@@ -50,20 +50,20 @@ def deserialize_json(data: dict) -> GetDeviceProfileResponse:
         import capo_iot_wireless.types.sidewalk_get_device_profile
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_get_device_profile.deserialize_json(
+            capo_iot_wireless.types.sidewalk_get_device_profile._deserialize_json(
                 data["Sidewalk"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDeviceProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDeviceProfileResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sidewalk" in value:
         import capo_iot_wireless.types.sidewalk_get_device_profile
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_get_device_profile.redact_sensitive(
+            capo_iot_wireless.types.sidewalk_get_device_profile._redact_sensitive(
                 value["sidewalk"]
             )
         )

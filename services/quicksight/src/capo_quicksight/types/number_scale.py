@@ -15,9 +15,9 @@ NumberScale: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberScale) -> str:
+def _serialize_json(value: NumberScale) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NumberScale:
+def _deserialize_json(data: str) -> NumberScale:
     return cast(NumberScale, data)

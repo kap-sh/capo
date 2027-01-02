@@ -16,8 +16,8 @@ class GlacierJobParameters(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GlacierJobParameters, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GlacierJobParameters, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.tier
 
-    capo_s3.types.tier.serialize_xml(value["tier"], el, "Tier")
+    capo_s3.types.tier._serialize_xml(value["tier"], el, "Tier")

@@ -18,13 +18,13 @@ class UpdateApprovalRuleTemplateNameOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateApprovalRuleTemplateNameOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateApprovalRuleTemplateNameOutput:
     out: UpdateApprovalRuleTemplateNameOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleTemplate") is not None:
         import capo_codecommit.types.approval_rule_template
 
         out["approval_rule_template"] = (
-            capo_codecommit.types.approval_rule_template.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rule_template._deserialize_aws_json_1_1(
                 data["approvalRuleTemplate"]
             )
         )

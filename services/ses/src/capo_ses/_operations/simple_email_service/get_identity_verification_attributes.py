@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse:
     root = fromstring(response.read())
     result = root.find("GetIdentityVerificationAttributesResult")
-    out: capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse = capo_ses.types.get_identity_verification_attributes_response.deserialize_query(
+    out: capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse = capo_ses.types.get_identity_verification_attributes_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse:
     root = fromstring(await response.aread())
     result = root.find("GetIdentityVerificationAttributesResult")
-    out: capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse = capo_ses.types.get_identity_verification_attributes_response.deserialize_query(
+    out: capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse = capo_ses.types.get_identity_verification_attributes_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetIdentityVerificationAttributes"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.get_identity_verification_attributes_request.serialize_query(
+    capo_ses.types.get_identity_verification_attributes_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

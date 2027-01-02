@@ -25,25 +25,25 @@ class GetFindingStatisticsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingStatisticsRequest) -> dict:
+def _serialize_json(value: GetFindingStatisticsRequest) -> dict:
     out: dict = {}
     if "finding_criteria" in value:
         import capo_macie2.types.finding_criteria
 
-        out["findingCriteria"] = capo_macie2.types.finding_criteria.serialize_json(
+        out["findingCriteria"] = capo_macie2.types.finding_criteria._serialize_json(
             value["finding_criteria"]
         )
     if "group_by" in value:
         import capo_macie2.types.group_by
 
-        out["groupBy"] = capo_macie2.types.group_by.serialize_json(value["group_by"])
+        out["groupBy"] = capo_macie2.types.group_by._serialize_json(value["group_by"])
     if "size" in value:
         out["size"] = value["size"]
     if "sort_criteria" in value:
         import capo_macie2.types.finding_statistics_sort_criteria
 
         out["sortCriteria"] = (
-            capo_macie2.types.finding_statistics_sort_criteria.serialize_json(
+            capo_macie2.types.finding_statistics_sort_criteria._serialize_json(
                 value["sort_criteria"]
             )
         )

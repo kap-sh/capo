@@ -9,5 +9,5 @@ LayerList: TypeAlias = list["capo_lambda.types.layer_version_arn.LayerVersionArn
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayerList) -> list:
+def _serialize_json(value: LayerList) -> list:
     return list(value)

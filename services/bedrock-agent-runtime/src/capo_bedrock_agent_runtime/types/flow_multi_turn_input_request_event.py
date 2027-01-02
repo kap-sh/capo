@@ -23,7 +23,7 @@ class FlowMultiTurnInputRequestEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowMultiTurnInputRequestEvent:
+def _deserialize_json(data: dict) -> FlowMultiTurnInputRequestEvent:
     out: FlowMultiTurnInputRequestEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> FlowMultiTurnInputRequestEvent:
     if data.get("nodeType") is not None:
         import capo_bedrock_agent_runtime.types.node_type
 
-        out["node_type"] = capo_bedrock_agent_runtime.types.node_type.deserialize_json(
+        out["node_type"] = capo_bedrock_agent_runtime.types.node_type._deserialize_json(
             data["nodeType"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FlowMultiTurnInputRequestEvent:
         import capo_bedrock_agent_runtime.types.flow_multi_turn_input_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.flow_multi_turn_input_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_multi_turn_input_content._deserialize_json(
                 data["content"]
             )
         )
@@ -54,10 +54,10 @@ def deserialize_json(data: dict) -> FlowMultiTurnInputRequestEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> FlowMultiTurnInputRequestEvent:
+def _deserialize_event_json(message: Message) -> FlowMultiTurnInputRequestEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: FlowMultiTurnInputRequestEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

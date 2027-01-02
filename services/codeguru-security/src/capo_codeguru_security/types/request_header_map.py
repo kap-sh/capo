@@ -13,7 +13,7 @@ RequestHeaderMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RequestHeaderMap:
+def _deserialize_json(data: dict) -> RequestHeaderMap:
     out: RequestHeaderMap = {}
     for key, value in data.items():
         if value is None:

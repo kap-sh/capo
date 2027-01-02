@@ -29,20 +29,20 @@ class LexiconAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LexiconAttributes:
+def _deserialize_json(data: dict) -> LexiconAttributes:
     out: LexiconAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Alphabet") is not None:
         out["alphabet"] = data["Alphabet"]
     if data.get("LanguageCode") is not None:
         import capo_polly.types.language_code
 
-        out["language_code"] = capo_polly.types.language_code.deserialize_json(
+        out["language_code"] = capo_polly.types.language_code._deserialize_json(
             data["LanguageCode"]
         )
     if data.get("LastModified") is not None:
         import capo_polly.types.last_modified
 
-        out["last_modified"] = capo_polly.types.last_modified.deserialize_json(
+        out["last_modified"] = capo_polly.types.last_modified._deserialize_json(
             data["LastModified"]
         )
     if data.get("LexiconArn") is not None:

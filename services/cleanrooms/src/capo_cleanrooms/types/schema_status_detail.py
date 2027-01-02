@@ -32,12 +32,12 @@ class SchemaStatusDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchemaStatusDetail:
+def _deserialize_json(data: dict) -> SchemaStatusDetail:
     out: SchemaStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cleanrooms.types.schema_status
 
-        out["status"] = capo_cleanrooms.types.schema_status.deserialize_json(
+        out["status"] = capo_cleanrooms.types.schema_status._deserialize_json(
             data["status"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SchemaStatusDetail:
         import capo_cleanrooms.types.schema_status_reason_list
 
         out["reasons"] = (
-            capo_cleanrooms.types.schema_status_reason_list.deserialize_json(
+            capo_cleanrooms.types.schema_status_reason_list._deserialize_json(
                 data["reasons"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> SchemaStatusDetail:
         import capo_cleanrooms.types.analysis_rule_type
 
         out["analysis_rule_type"] = (
-            capo_cleanrooms.types.analysis_rule_type.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_type._deserialize_json(
                 data["analysisRuleType"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> SchemaStatusDetail:
         import capo_cleanrooms.types.schema_configuration_list
 
         out["configurations"] = (
-            capo_cleanrooms.types.schema_configuration_list.deserialize_json(
+            capo_cleanrooms.types.schema_configuration_list._deserialize_json(
                 data["configurations"]
             )
         )
     if data.get("analysisType") is not None:
         import capo_cleanrooms.types.analysis_type
 
-        out["analysis_type"] = capo_cleanrooms.types.analysis_type.deserialize_json(
+        out["analysis_type"] = capo_cleanrooms.types.analysis_type._deserialize_json(
             data["analysisType"]
         )
     else:

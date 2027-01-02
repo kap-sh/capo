@@ -29,13 +29,13 @@ class DescribeExportTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
     out: dict = {}
     if "export_ids" in value:
         import capo_application_discovery_service.types.export_ids
 
         out["exportIds"] = (
-            capo_application_discovery_service.types.export_ids.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_ids._serialize_aws_json_1_1(
                 value["export_ids"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
         import capo_application_discovery_service.types.export_filters
 
         out["filters"] = (
-            capo_application_discovery_service.types.export_filters.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

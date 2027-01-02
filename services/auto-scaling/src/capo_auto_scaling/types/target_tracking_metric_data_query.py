@@ -39,7 +39,7 @@ class TargetTrackingMetricDataQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TargetTrackingMetricDataQuery, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -50,7 +50,7 @@ def serialize_query(
     if "metric_stat" in value:
         import capo_auto_scaling.types.target_tracking_metric_stat
 
-        capo_auto_scaling.types.target_tracking_metric_stat.serialize_query(
+        capo_auto_scaling.types.target_tracking_metric_stat._serialize_query(
             value["metric_stat"], pairs, f"{key_prefix}MetricStat"
         )
     if "label" in value:
@@ -63,7 +63,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> TargetTrackingMetricDataQuery:
+def _deserialize_query(el: Element) -> TargetTrackingMetricDataQuery:
     out: TargetTrackingMetricDataQuery = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> TargetTrackingMetricDataQuery:
         import capo_auto_scaling.types.target_tracking_metric_stat
 
         out["metric_stat"] = (
-            capo_auto_scaling.types.target_tracking_metric_stat.deserialize_query(
+            capo_auto_scaling.types.target_tracking_metric_stat._deserialize_query(
                 child_metric_stat
             )
         )

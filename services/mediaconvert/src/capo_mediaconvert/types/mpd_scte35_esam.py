@@ -10,9 +10,9 @@ MpdScte35Esam: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdScte35Esam) -> str:
+def _serialize_json(value: MpdScte35Esam) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdScte35Esam:
+def _deserialize_json(data: str) -> MpdScte35Esam:
     return cast(MpdScte35Esam, data)

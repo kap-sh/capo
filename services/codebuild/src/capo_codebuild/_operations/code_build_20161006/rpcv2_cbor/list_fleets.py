@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInputException":
-            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -41,7 +41,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.list_fleets_output.ListFleetsOutput:
     out: capo_codebuild.types.list_fleets_output.ListFleetsOutput = (
-        capo_codebuild.types.list_fleets_output.deserialize_cbor(
+        capo_codebuild.types.list_fleets_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -52,7 +52,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.list_fleets_output.ListFleetsOutput:
     out: capo_codebuild.types.list_fleets_output.ListFleetsOutput = (
-        capo_codebuild.types.list_fleets_output.deserialize_cbor(
+        capo_codebuild.types.list_fleets_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -105,7 +105,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codebuild.types.list_fleets_input.serialize_cbor(input_)
+        capo_codebuild.types.list_fleets_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

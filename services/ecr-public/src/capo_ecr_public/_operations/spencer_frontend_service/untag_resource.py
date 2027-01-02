@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagParameterException":
-            raise capo_ecr_public.errors.invalid_tag_parameter_exception.InvalidTagParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_tag_parameter_exception.InvalidTagParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNotFoundException":
-            raise capo_ecr_public.errors.repository_not_found_exception.RepositoryNotFoundException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.repository_not_found_exception.RepositoryNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr_public.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_ecr_public.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedCommandException":
-            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SpencerFrontendService.UntagResource"
     body: bytes | None = json.dumps(
-        capo_ecr_public.types.untag_resource_request.serialize_aws_json_1_1(input_),
+        capo_ecr_public.types.untag_resource_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

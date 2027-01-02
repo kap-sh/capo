@@ -11,7 +11,7 @@ SubResourceSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubResourceSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> SubResourceSummaryList:
     import capo_shield.types.sub_resource_summary
 
     out: SubResourceSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> SubResourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_shield.types.sub_resource_summary.deserialize_aws_json_1_1(item)
+            capo_shield.types.sub_resource_summary._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SubResourceSummaryList:
+def _deserialize_cbor(data: list) -> SubResourceSummaryList:
     import capo_shield.types.sub_resource_summary
 
     out: SubResourceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.sub_resource_summary.deserialize_cbor(item))
+        out.append(capo_shield.types.sub_resource_summary._deserialize_cbor(item))
     return out

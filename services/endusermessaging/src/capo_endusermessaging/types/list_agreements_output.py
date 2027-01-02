@@ -17,13 +17,15 @@ class ListAgreementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgreementsOutput:
+def _deserialize_json(data: dict) -> ListAgreementsOutput:
     out: ListAgreementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreements") is not None:
         import capo_endusermessaging.types.agreement_list
 
-        out["agreements"] = capo_endusermessaging.types.agreement_list.deserialize_json(
-            data["agreements"]
+        out["agreements"] = (
+            capo_endusermessaging.types.agreement_list._deserialize_json(
+                data["agreements"]
+            )
         )
     else:
         out["agreements"] = []
@@ -32,12 +34,14 @@ def deserialize_json(data: dict) -> ListAgreementsOutput:
     return out
 
 
-def redact_sensitive(value: ListAgreementsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgreementsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agreements" in value:
         import capo_endusermessaging.types.agreement_list
 
-        out["agreements"] = capo_endusermessaging.types.agreement_list.redact_sensitive(
-            value["agreements"]
+        out["agreements"] = (
+            capo_endusermessaging.types.agreement_list._redact_sensitive(
+                value["agreements"]
+            )
         )
     return out

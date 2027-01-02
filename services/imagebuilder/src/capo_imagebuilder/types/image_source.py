@@ -11,5 +11,5 @@ ImageSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImageSource:
+def _deserialize_json(data: str) -> ImageSource:
     return cast(ImageSource, data)

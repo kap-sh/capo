@@ -17,7 +17,7 @@ class DeleteGroupMembershipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGroupMembershipRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGroupMembershipRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     out["MembershipId"] = value["membership_id"]

@@ -16,13 +16,13 @@ class DescribeCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResponse:
     out: DescribeCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         import capo_transfer.types.described_certificate
 
         out["certificate"] = (
-            capo_transfer.types.described_certificate.deserialize_aws_json_1_1(
+            capo_transfer.types.described_certificate._deserialize_aws_json_1_1(
                 data["Certificate"]
             )
         )
@@ -31,12 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResponse:
     return out
 
 
-def redact_sensitive(value: DescribeCertificateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeCertificateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:
         import capo_transfer.types.described_certificate
 
-        out["certificate"] = capo_transfer.types.described_certificate.redact_sensitive(
-            value["certificate"]
+        out["certificate"] = (
+            capo_transfer.types.described_certificate._redact_sensitive(
+                value["certificate"]
+            )
         )
     return out

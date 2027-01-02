@@ -36,7 +36,7 @@ class FunctionCodeLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionCodeLocation:
+def _deserialize_json(data: dict) -> FunctionCodeLocation:
     out: FunctionCodeLocation = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryType") is not None:
         out["repository_type"] = data["RepositoryType"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FunctionCodeLocation:
         import capo_lambda.types.resolved_s3_object
 
         out["resolved_s3_object"] = (
-            capo_lambda.types.resolved_s3_object.deserialize_json(
+            capo_lambda.types.resolved_s3_object._deserialize_json(
                 data["ResolvedS3Object"]
             )
         )
@@ -59,18 +59,18 @@ def deserialize_json(data: dict) -> FunctionCodeLocation:
     if data.get("Error") is not None:
         import capo_lambda.types.function_code_location_error
 
-        out["error"] = capo_lambda.types.function_code_location_error.deserialize_json(
+        out["error"] = capo_lambda.types.function_code_location_error._deserialize_json(
             data["Error"]
         )
     return out
 
 
-def redact_sensitive(value: FunctionCodeLocation) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionCodeLocation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_lambda.types.function_code_location_error
 
-        out["error"] = capo_lambda.types.function_code_location_error.redact_sensitive(
+        out["error"] = capo_lambda.types.function_code_location_error._redact_sensitive(
             value["error"]
         )
     return out

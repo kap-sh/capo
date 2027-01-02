@@ -14,9 +14,9 @@ class ListInsightsOngoingStatusFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsOngoingStatusFilter) -> dict:
+def _serialize_json(value: ListInsightsOngoingStatusFilter) -> dict:
     out: dict = {}
     import capo_devops_guru.types.insight_type
 
-    out["Type"] = capo_devops_guru.types.insight_type.serialize_json(value["type"])
+    out["Type"] = capo_devops_guru.types.insight_type._serialize_json(value["type"])
     return out

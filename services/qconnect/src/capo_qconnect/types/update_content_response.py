@@ -14,23 +14,23 @@ class UpdateContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateContentResponse:
+def _deserialize_json(data: dict) -> UpdateContentResponse:
     out: UpdateContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_qconnect.types.content_data
 
-        out["content"] = capo_qconnect.types.content_data.deserialize_json(
+        out["content"] = capo_qconnect.types.content_data._deserialize_json(
             data["content"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateContentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateContentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_qconnect.types.content_data
 
-        out["content"] = capo_qconnect.types.content_data.redact_sensitive(
+        out["content"] = capo_qconnect.types.content_data._redact_sensitive(
             value["content"]
         )
     return out

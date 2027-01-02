@@ -36,7 +36,7 @@ class GetSearchResultExportJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSearchResultExportJobOutput:
+def _deserialize_json(data: dict) -> GetSearchResultExportJobOutput:
     out: GetSearchResultExportJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobIdentifier") is not None:
         out["export_job_identifier"] = data["ExportJobIdentifier"]
@@ -47,14 +47,14 @@ def deserialize_json(data: dict) -> GetSearchResultExportJobOutput:
     if data.get("Status") is not None:
         import capo_backupsearch.types.export_job_status
 
-        out["status"] = capo_backupsearch.types.export_job_status.deserialize_json(
+        out["status"] = capo_backupsearch.types.export_job_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_backupsearch.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetSearchResultExportJobOutput:
         import capo_backupsearch.types._prelude.timestamp
 
         out["completion_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CompletionTime"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetSearchResultExportJobOutput:
         import capo_backupsearch.types.export_specification
 
         out["export_specification"] = (
-            capo_backupsearch.types.export_specification.deserialize_json(
+            capo_backupsearch.types.export_specification._deserialize_json(
                 data["ExportSpecification"]
             )
         )

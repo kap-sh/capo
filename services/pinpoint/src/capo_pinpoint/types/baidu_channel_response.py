@@ -36,7 +36,7 @@ class BaiduChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BaiduChannelResponse:
+def _deserialize_json(data: dict) -> BaiduChannelResponse:
     out: BaiduChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

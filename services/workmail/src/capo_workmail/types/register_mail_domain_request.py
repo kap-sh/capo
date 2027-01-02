@@ -22,7 +22,7 @@ class RegisterMailDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterMailDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterMailDomainRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]

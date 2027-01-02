@@ -34,7 +34,7 @@ AssetContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetContent) -> dict:
+def _serialize_json(value: AssetContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssetContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: AssetContent) -> dict:
         import capo_devops_agent.types.asset_file_content
 
         return {
-            "file": capo_devops_agent.types.asset_file_content.serialize_json(
+            "file": capo_devops_agent.types.asset_file_content._serialize_json(
                 value["file"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: AssetContent) -> dict:
         import capo_devops_agent.types.asset_zip_content
 
         return {
-            "zip": capo_devops_agent.types.asset_zip_content.serialize_json(
+            "zip": capo_devops_agent.types.asset_zip_content._serialize_json(
                 value["zip"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: AssetContent) -> dict:
         import capo_devops_agent.types.asset_source_url_content
 
         return {
-            "sourceUrl": capo_devops_agent.types.asset_source_url_content.serialize_json(
+            "sourceUrl": capo_devops_agent.types.asset_source_url_content._serialize_json(
                 value["sourceUrl"]
             )
         }

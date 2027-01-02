@@ -41,7 +41,7 @@ class RegisterOidcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterOidcConfigResponse:
+def _deserialize_json(data: dict) -> RegisterOidcConfigResponse:
     out: RegisterOidcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> RegisterOidcConfigResponse:
     return out
 
 
-def redact_sensitive(value: RegisterOidcConfigResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterOidcConfigResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

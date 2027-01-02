@@ -17,7 +17,7 @@ class ListPermissionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPermissionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPermissionsResponse:
     out: ListPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListPermissionsResponse:
         import capo_acm_pca.types.permission_list
 
         out["permissions"] = (
-            capo_acm_pca.types.permission_list.deserialize_aws_json_1_1(
+            capo_acm_pca.types.permission_list._deserialize_aws_json_1_1(
                 data["Permissions"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListPermissionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPermissionsResponse:
+def _deserialize_cbor(data: dict) -> ListPermissionsResponse:
     out: ListPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Permissions") is not None:
         import capo_acm_pca.types.permission_list
 
-        out["permissions"] = capo_acm_pca.types.permission_list.deserialize_cbor(
+        out["permissions"] = capo_acm_pca.types.permission_list._deserialize_cbor(
             data["Permissions"]
         )
     return out

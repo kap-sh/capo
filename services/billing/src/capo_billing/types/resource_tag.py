@@ -17,7 +17,7 @@ class ResourceTag(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceTag) -> dict:
+def _serialize_aws_json_1_0(value: ResourceTag) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "value" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: ResourceTag) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ResourceTag:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceTag:
     out: ResourceTag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

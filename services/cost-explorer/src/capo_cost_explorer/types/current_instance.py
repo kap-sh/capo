@@ -49,7 +49,7 @@ class CurrentInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CurrentInstance:
+def _deserialize_aws_json_1_1(data: dict) -> CurrentInstance:
     out: CurrentInstance = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -58,14 +58,16 @@ def deserialize_aws_json_1_1(data: dict) -> CurrentInstance:
     if data.get("Tags") is not None:
         import capo_cost_explorer.types.tag_values_list
 
-        out["tags"] = capo_cost_explorer.types.tag_values_list.deserialize_aws_json_1_1(
-            data["Tags"]
+        out["tags"] = (
+            capo_cost_explorer.types.tag_values_list._deserialize_aws_json_1_1(
+                data["Tags"]
+            )
         )
     if data.get("ResourceDetails") is not None:
         import capo_cost_explorer.types.resource_details
 
         out["resource_details"] = (
-            capo_cost_explorer.types.resource_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_details._deserialize_aws_json_1_1(
                 data["ResourceDetails"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> CurrentInstance:
         import capo_cost_explorer.types.resource_utilization
 
         out["resource_utilization"] = (
-            capo_cost_explorer.types.resource_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_utilization._deserialize_aws_json_1_1(
                 data["ResourceUtilization"]
             )
         )

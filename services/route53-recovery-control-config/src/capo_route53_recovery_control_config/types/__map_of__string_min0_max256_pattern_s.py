@@ -13,14 +13,14 @@ __mapOf__stringMin0Max256PatternS: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: __mapOf__stringMin0Max256PatternS) -> dict:
+def _serialize_json(input_to_serialize: __mapOf__stringMin0Max256PatternS) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> __mapOf__stringMin0Max256PatternS:
+def _deserialize_json(data: dict) -> __mapOf__stringMin0Max256PatternS:
     out: __mapOf__stringMin0Max256PatternS = {}
     for key, value in data.items():
         if value is None:

@@ -10,9 +10,9 @@ TriggerFilterMatchMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerFilterMatchMode) -> str:
+def _serialize_json(value: TriggerFilterMatchMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TriggerFilterMatchMode:
+def _deserialize_json(data: str) -> TriggerFilterMatchMode:
     return cast(TriggerFilterMatchMode, data)

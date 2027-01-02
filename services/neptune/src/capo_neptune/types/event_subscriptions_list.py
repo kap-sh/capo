@@ -13,19 +13,19 @@ EventSubscriptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventSubscriptionsList:
+def _deserialize_query(el: Element) -> EventSubscriptionsList:
     import capo_neptune.types.event_subscription
 
     out: EventSubscriptionsList = []
     for child in el.findall("EventSubscription"):
-        out.append(capo_neptune.types.event_subscription.deserialize_query(child))
+        out.append(capo_neptune.types.event_subscription._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EventSubscriptionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> EventSubscriptionsList:
     import capo_neptune.types.event_subscription
 
     out: EventSubscriptionsList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.event_subscription.deserialize_query(child))
+        out.append(capo_neptune.types.event_subscription._deserialize_query(child))
     return out

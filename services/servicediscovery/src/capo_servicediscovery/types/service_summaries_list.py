@@ -11,7 +11,7 @@ ServiceSummariesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceSummariesList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceSummariesList:
     import capo_servicediscovery.types.service_summary
 
     out: ServiceSummariesList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ServiceSummariesList:
         if item is None:
             continue
         out.append(
-            capo_servicediscovery.types.service_summary.deserialize_aws_json_1_1(item)
+            capo_servicediscovery.types.service_summary._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ServiceSummariesList:
+def _deserialize_cbor(data: list) -> ServiceSummariesList:
     import capo_servicediscovery.types.service_summary
 
     out: ServiceSummariesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_servicediscovery.types.service_summary.deserialize_cbor(item))
+        out.append(capo_servicediscovery.types.service_summary._deserialize_cbor(item))
     return out

@@ -48,7 +48,7 @@ class GetSuiteRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSuiteRunResponse:
+def _deserialize_json(data: dict) -> GetSuiteRunResponse:
     out: GetSuiteRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:
         out["suite_definition_id"] = data["suiteDefinitionId"]
@@ -62,32 +62,32 @@ def deserialize_json(data: dict) -> GetSuiteRunResponse:
         import capo_iotdeviceadvisor.types.suite_run_configuration
 
         out["suite_run_configuration"] = (
-            capo_iotdeviceadvisor.types.suite_run_configuration.deserialize_json(
+            capo_iotdeviceadvisor.types.suite_run_configuration._deserialize_json(
                 data["suiteRunConfiguration"]
             )
         )
     if data.get("testResult") is not None:
         import capo_iotdeviceadvisor.types.test_result
 
-        out["test_result"] = capo_iotdeviceadvisor.types.test_result.deserialize_json(
+        out["test_result"] = capo_iotdeviceadvisor.types.test_result._deserialize_json(
             data["testResult"]
         )
     if data.get("startTime") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["start_time"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["start_time"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["end_time"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["end_time"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("status") is not None:
         import capo_iotdeviceadvisor.types.suite_run_status
 
-        out["status"] = capo_iotdeviceadvisor.types.suite_run_status.deserialize_json(
+        out["status"] = capo_iotdeviceadvisor.types.suite_run_status._deserialize_json(
             data["status"]
         )
     if data.get("errorReason") is not None:
@@ -95,5 +95,7 @@ def deserialize_json(data: dict) -> GetSuiteRunResponse:
     if data.get("tags") is not None:
         import capo_iotdeviceadvisor.types.tag_map
 
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_iotdeviceadvisor.types.tag_map._deserialize_json(
+            data["tags"]
+        )
     return out

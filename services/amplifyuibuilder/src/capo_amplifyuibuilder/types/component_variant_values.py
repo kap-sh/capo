@@ -6,14 +6,14 @@ ComponentVariantValues: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComponentVariantValues) -> dict:
+def _serialize_json(input_to_serialize: ComponentVariantValues) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ComponentVariantValues:
+def _deserialize_json(data: dict) -> ComponentVariantValues:
     out: ComponentVariantValues = {}
     for key, value in data.items():
         if value is None:

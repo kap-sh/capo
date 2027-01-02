@@ -17,36 +17,36 @@ class TriggerFilterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerFilterGroup) -> dict:
+def _serialize_json(value: TriggerFilterGroup) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_devops_agent.types.trigger_event_list
 
-        out["events"] = capo_devops_agent.types.trigger_event_list.serialize_json(
+        out["events"] = capo_devops_agent.types.trigger_event_list._serialize_json(
             value["events"]
         )
     if "target_branches" in value:
         import capo_devops_agent.types.pattern_filter
 
-        out["targetBranches"] = capo_devops_agent.types.pattern_filter.serialize_json(
+        out["targetBranches"] = capo_devops_agent.types.pattern_filter._serialize_json(
             value["target_branches"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TriggerFilterGroup:
+def _deserialize_json(data: dict) -> TriggerFilterGroup:
     out: TriggerFilterGroup = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_devops_agent.types.trigger_event_list
 
-        out["events"] = capo_devops_agent.types.trigger_event_list.deserialize_json(
+        out["events"] = capo_devops_agent.types.trigger_event_list._deserialize_json(
             data["events"]
         )
     if data.get("targetBranches") is not None:
         import capo_devops_agent.types.pattern_filter
 
         out["target_branches"] = (
-            capo_devops_agent.types.pattern_filter.deserialize_json(
+            capo_devops_agent.types.pattern_filter._deserialize_json(
                 data["targetBranches"]
             )
         )

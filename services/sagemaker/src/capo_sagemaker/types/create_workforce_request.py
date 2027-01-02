@@ -37,27 +37,27 @@ class CreateWorkforceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkforceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkforceRequest) -> dict:
     out: dict = {}
     if "cognito_config" in value:
         import capo_sagemaker.types.cognito_config
 
         out["CognitoConfig"] = (
-            capo_sagemaker.types.cognito_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cognito_config._serialize_aws_json_1_1(
                 value["cognito_config"]
             )
         )
     if "oidc_config" in value:
         import capo_sagemaker.types.oidc_config
 
-        out["OidcConfig"] = capo_sagemaker.types.oidc_config.serialize_aws_json_1_1(
+        out["OidcConfig"] = capo_sagemaker.types.oidc_config._serialize_aws_json_1_1(
             value["oidc_config"]
         )
     if "source_ip_config" in value:
         import capo_sagemaker.types.source_ip_config
 
         out["SourceIpConfig"] = (
-            capo_sagemaker.types.source_ip_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.source_ip_config._serialize_aws_json_1_1(
                 value["source_ip_config"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: CreateWorkforceRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "workforce_vpc_config" in value:
         import capo_sagemaker.types.workforce_vpc_config_request
 
         out["WorkforceVpcConfig"] = (
-            capo_sagemaker.types.workforce_vpc_config_request.serialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_vpc_config_request._serialize_aws_json_1_1(
                 value["workforce_vpc_config"]
             )
         )
@@ -81,19 +81,19 @@ def serialize_aws_json_1_1(value: CreateWorkforceRequest) -> dict:
         import capo_sagemaker.types.workforce_ip_address_type
 
         out["IpAddressType"] = (
-            capo_sagemaker.types.workforce_ip_address_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateWorkforceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWorkforceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oidc_config" in value:
         import capo_sagemaker.types.oidc_config
 
-        out["oidc_config"] = capo_sagemaker.types.oidc_config.redact_sensitive(
+        out["oidc_config"] = capo_sagemaker.types.oidc_config._redact_sensitive(
             value["oidc_config"]
         )
     return out

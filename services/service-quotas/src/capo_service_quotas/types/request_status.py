@@ -14,9 +14,9 @@ RequestStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestStatus) -> str:
+def _serialize_aws_json_1_1(value: RequestStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RequestStatus:
+def _deserialize_aws_json_1_1(data: str) -> RequestStatus:
     return cast(RequestStatus, data)

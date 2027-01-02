@@ -16,13 +16,13 @@ class GetMetricsSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMetricsSummaryResponse:
+def _deserialize_json(data: dict) -> GetMetricsSummaryResponse:
     out: GetMetricsSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricsSummary") is not None:
         import capo_codeguru_security.types.metrics_summary
 
         out["metrics_summary"] = (
-            capo_codeguru_security.types.metrics_summary.deserialize_json(
+            capo_codeguru_security.types.metrics_summary._deserialize_json(
                 data["metricsSummary"]
             )
         )

@@ -21,12 +21,12 @@ OntologyInductionInputConfigSummary: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OntologyInductionInputConfigSummary:
+def _deserialize_cbor(data: dict) -> OntologyInductionInputConfigSummary:
     if data.get("documents") is not None:
         import capo_context.types.ontology_induction_document_summaries
 
         return {
-            "documents": capo_context.types.ontology_induction_document_summaries.deserialize_cbor(
+            "documents": capo_context.types.ontology_induction_document_summaries._deserialize_cbor(
                 data["documents"]
             )
         }
@@ -41,13 +41,13 @@ def deserialize_cbor(data: dict) -> OntologyInductionInputConfigSummary:
         )
 
 
-def redact_sensitive(value: OntologyInductionInputConfigSummary) -> dict[str, Any]:
+def _redact_sensitive(value: OntologyInductionInputConfigSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:
         import capo_context.types.ontology_induction_document_summaries
 
         out["documents"] = (
-            capo_context.types.ontology_induction_document_summaries.redact_sensitive(
+            capo_context.types.ontology_induction_document_summaries._redact_sensitive(
                 value["documents"]
             )
         )

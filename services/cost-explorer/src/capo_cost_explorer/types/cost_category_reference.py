@@ -45,7 +45,7 @@ class CostCategoryReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostCategoryReference:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategoryReference:
     out: CostCategoryReference = {}  # type: ignore[typeddict-item]
     if data.get("CostCategoryArn") is not None:
         out["cost_category_arn"] = data["CostCategoryArn"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategoryReference:
         import capo_cost_explorer.types.cost_category_processing_status_list
 
         out["processing_status"] = (
-            capo_cost_explorer.types.cost_category_processing_status_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_processing_status_list._deserialize_aws_json_1_1(
                 data["ProcessingStatus"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategoryReference:
         import capo_cost_explorer.types.cost_category_values_list
 
         out["values"] = (
-            capo_cost_explorer.types.cost_category_values_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_values_list._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategoryReference:
         import capo_cost_explorer.types.resource_types
 
         out["supported_resource_types"] = (
-            capo_cost_explorer.types.resource_types.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_types._deserialize_aws_json_1_1(
                 data["SupportedResourceTypes"]
             )
         )

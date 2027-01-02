@@ -9,5 +9,5 @@ InternalServerExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InternalServerExceptionReason:
+def _deserialize_json(data: str) -> InternalServerExceptionReason:
     return cast(InternalServerExceptionReason, data)

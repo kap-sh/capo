@@ -25,7 +25,7 @@ class CreateRuleGroupsNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRuleGroupsNamespaceResponse:
+def _deserialize_json(data: dict) -> CreateRuleGroupsNamespaceResponse:
     out: CreateRuleGroupsNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CreateRuleGroupsNamespaceResponse:
     if data.get("status") is not None:
         import capo_amp.types.rule_groups_namespace_status
 
-        out["status"] = capo_amp.types.rule_groups_namespace_status.deserialize_json(
+        out["status"] = capo_amp.types.rule_groups_namespace_status._deserialize_json(
             data["status"]
         )
     else:
@@ -46,5 +46,5 @@ def deserialize_json(data: dict) -> CreateRuleGroupsNamespaceResponse:
     if data.get("tags") is not None:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amp.types.tag_map._deserialize_json(data["tags"])
     return out

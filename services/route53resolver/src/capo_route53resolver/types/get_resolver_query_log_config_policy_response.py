@@ -16,7 +16,7 @@ class GetResolverQueryLogConfigPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResolverQueryLogConfigPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResolverQueryLogConfigPolicyResponse:
     out: GetResolverQueryLogConfigPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverQueryLogConfigPolicy") is not None:
         out["resolver_query_log_config_policy"] = data["ResolverQueryLogConfigPolicy"]

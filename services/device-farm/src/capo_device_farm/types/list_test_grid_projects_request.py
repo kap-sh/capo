@@ -17,7 +17,7 @@ class ListTestGridProjectsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTestGridProjectsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTestGridProjectsRequest) -> dict:
     out: dict = {}
     if "max_result" in value:
         out["maxResult"] = value["max_result"]

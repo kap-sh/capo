@@ -37,7 +37,7 @@ class UpdatePromptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePromptRequest) -> dict:
+def _serialize_json(value: UpdatePromptRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -49,13 +49,13 @@ def serialize_json(value: UpdatePromptRequest) -> dict:
     if "variants" in value:
         import capo_bedrock_agent.types.prompt_variant_list
 
-        out["variants"] = capo_bedrock_agent.types.prompt_variant_list.serialize_json(
+        out["variants"] = capo_bedrock_agent.types.prompt_variant_list._serialize_json(
             value["variants"]
         )
     return out
 
 
-def redact_sensitive(value: UpdatePromptRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variants" in value:
         out["variants"] = "*** Sensitive Data Redacted ***"

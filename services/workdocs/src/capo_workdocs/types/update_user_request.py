@@ -45,7 +45,7 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRequest) -> dict:
+def _serialize_json(value: UpdateUserRequest) -> dict:
     out: dict = {}
     if "given_name" in value:
         out["GivenName"] = value["given_name"]
@@ -54,11 +54,11 @@ def serialize_json(value: UpdateUserRequest) -> dict:
     if "type" in value:
         import capo_workdocs.types.user_type
 
-        out["Type"] = capo_workdocs.types.user_type.serialize_json(value["type"])
+        out["Type"] = capo_workdocs.types.user_type._serialize_json(value["type"])
     if "storage_rule" in value:
         import capo_workdocs.types.storage_rule_type
 
-        out["StorageRule"] = capo_workdocs.types.storage_rule_type.serialize_json(
+        out["StorageRule"] = capo_workdocs.types.storage_rule_type._serialize_json(
             value["storage_rule"]
         )
     if "time_zone_id" in value:
@@ -66,19 +66,19 @@ def serialize_json(value: UpdateUserRequest) -> dict:
     if "locale" in value:
         import capo_workdocs.types.locale_type
 
-        out["Locale"] = capo_workdocs.types.locale_type.serialize_json(value["locale"])
+        out["Locale"] = capo_workdocs.types.locale_type._serialize_json(value["locale"])
     if "grant_poweruser_privileges" in value:
         import capo_workdocs.types.boolean_enum_type
 
         out["GrantPoweruserPrivileges"] = (
-            capo_workdocs.types.boolean_enum_type.serialize_json(
+            capo_workdocs.types.boolean_enum_type._serialize_json(
                 value["grant_poweruser_privileges"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

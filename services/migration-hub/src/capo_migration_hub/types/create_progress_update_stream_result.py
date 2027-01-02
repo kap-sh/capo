@@ -8,6 +8,6 @@ class CreateProgressUpdateStreamResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateProgressUpdateStreamResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateProgressUpdateStreamResult:
     out: CreateProgressUpdateStreamResult = {}  # type: ignore[typeddict-item]
     return out

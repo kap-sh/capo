@@ -22,7 +22,7 @@ class FirewallMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FirewallMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallMetadata:
     out: FirewallMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FirewallName") is not None:
         out["firewall_name"] = data["FirewallName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallMetadata:
+def _deserialize_cbor(data: dict) -> FirewallMetadata:
     out: FirewallMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FirewallName") is not None:
         out["firewall_name"] = data["FirewallName"]

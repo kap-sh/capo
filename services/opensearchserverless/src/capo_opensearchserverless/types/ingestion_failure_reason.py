@@ -18,7 +18,7 @@ class IngestionFailureReason(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngestionFailureReason:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionFailureReason:
     out: IngestionFailureReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

@@ -11,12 +11,12 @@ DetectorSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DetectorSummaries:
+def _deserialize_json(data: list) -> DetectorSummaries:
     import capo_iot_events_data.types.detector_summary
 
     out: DetectorSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_events_data.types.detector_summary.deserialize_json(item))
+        out.append(capo_iot_events_data.types.detector_summary._deserialize_json(item))
     return out

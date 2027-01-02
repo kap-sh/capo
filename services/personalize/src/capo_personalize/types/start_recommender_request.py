@@ -14,7 +14,7 @@ class StartRecommenderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartRecommenderRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartRecommenderRequest) -> dict:
     out: dict = {}
     out["recommenderArn"] = value["recommender_arn"]
     return out

@@ -24,12 +24,12 @@ class DisplayOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisplayOrder) -> dict:
+def _serialize_json(value: DisplayOrder) -> dict:
     out: dict = {}
     if "contents" in value:
         import capo_apigatewayv2.types.__list_of_section
 
-        out["contents"] = capo_apigatewayv2.types.__list_of_section.serialize_json(
+        out["contents"] = capo_apigatewayv2.types.__list_of_section._serialize_json(
             value["contents"]
         )
     if "overview_page_arn" in value:
@@ -38,19 +38,19 @@ def serialize_json(value: DisplayOrder) -> dict:
         import capo_apigatewayv2.types.__list_of__string_min20_max2048
 
         out["productPageArns"] = (
-            capo_apigatewayv2.types.__list_of__string_min20_max2048.serialize_json(
+            capo_apigatewayv2.types.__list_of__string_min20_max2048._serialize_json(
                 value["product_page_arns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DisplayOrder:
+def _deserialize_json(data: dict) -> DisplayOrder:
     out: DisplayOrder = {}  # type: ignore[typeddict-item]
     if data.get("contents") is not None:
         import capo_apigatewayv2.types.__list_of_section
 
-        out["contents"] = capo_apigatewayv2.types.__list_of_section.deserialize_json(
+        out["contents"] = capo_apigatewayv2.types.__list_of_section._deserialize_json(
             data["contents"]
         )
     if data.get("overviewPageArn") is not None:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DisplayOrder:
         import capo_apigatewayv2.types.__list_of__string_min20_max2048
 
         out["product_page_arns"] = (
-            capo_apigatewayv2.types.__list_of__string_min20_max2048.deserialize_json(
+            capo_apigatewayv2.types.__list_of__string_min20_max2048._deserialize_json(
                 data["productPageArns"]
             )
         )

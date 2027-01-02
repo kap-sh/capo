@@ -20,7 +20,7 @@ class ControlReference(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlReference) -> dict:
+def _serialize_cbor(value: ControlReference) -> dict:
     out: dict = {}
     out["framework"] = value["framework"]
     out["frameworkVersion"] = value["framework_version"]

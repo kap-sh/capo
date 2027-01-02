@@ -22,7 +22,7 @@ class PutRecordBatchResponseEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRecordBatchResponseEntry:
+def _deserialize_aws_json_1_1(data: dict) -> PutRecordBatchResponseEntry:
     out: PutRecordBatchResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
         out["record_id"] = data["RecordId"]

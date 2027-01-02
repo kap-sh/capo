@@ -17,13 +17,13 @@ class BatchGetPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutput:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutput:
     out: BatchGetPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_verifiedpermissions.types.batch_get_policy_output_list
 
         out["results"] = (
-            capo_verifiedpermissions.types.batch_get_policy_output_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.batch_get_policy_output_list._deserialize_aws_json_1_0(
                 data["results"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutput:
         import capo_verifiedpermissions.types.batch_get_policy_error_list
 
         out["errors"] = (
-            capo_verifiedpermissions.types.batch_get_policy_error_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.batch_get_policy_error_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutput:
     return out
 
 
-def redact_sensitive(value: BatchGetPolicyOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetPolicyOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_verifiedpermissions.types.batch_get_policy_output_list
 
         out["results"] = (
-            capo_verifiedpermissions.types.batch_get_policy_output_list.redact_sensitive(
+            capo_verifiedpermissions.types.batch_get_policy_output_list._redact_sensitive(
                 value["results"]
             )
         )

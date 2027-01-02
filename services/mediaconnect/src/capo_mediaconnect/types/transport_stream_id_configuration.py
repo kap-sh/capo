@@ -27,7 +27,7 @@ TransportStreamIdConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransportStreamIdConfiguration) -> dict:
+def _serialize_json(value: TransportStreamIdConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TransportStreamIdConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: TransportStreamIdConfiguration) -> dict:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "passthrough": capo_mediaconnect.types.passthrough.serialize_json(
+            "passthrough": capo_mediaconnect.types.passthrough._serialize_json(
                 value["Passthrough"]
             )
         }
@@ -46,12 +46,12 @@ def serialize_json(value: TransportStreamIdConfiguration) -> dict:
         raise SerializationError("TransportStreamIdConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> TransportStreamIdConfiguration:
+def _deserialize_json(data: dict) -> TransportStreamIdConfiguration:
     if data.get("passthrough") is not None:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "Passthrough": capo_mediaconnect.types.passthrough.deserialize_json(
+            "Passthrough": capo_mediaconnect.types.passthrough._deserialize_json(
                 data["passthrough"]
             )
         }

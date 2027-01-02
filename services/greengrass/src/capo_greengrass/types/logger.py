@@ -26,12 +26,12 @@ class Logger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Logger) -> dict:
+def _serialize_json(value: Logger) -> dict:
     out: dict = {}
     if "component" in value:
         import capo_greengrass.types.logger_component
 
-        out["Component"] = capo_greengrass.types.logger_component.serialize_json(
+        out["Component"] = capo_greengrass.types.logger_component._serialize_json(
             value["component"]
         )
     if "id" in value:
@@ -39,22 +39,24 @@ def serialize_json(value: Logger) -> dict:
     if "level" in value:
         import capo_greengrass.types.logger_level
 
-        out["Level"] = capo_greengrass.types.logger_level.serialize_json(value["level"])
+        out["Level"] = capo_greengrass.types.logger_level._serialize_json(
+            value["level"]
+        )
     if "space" in value:
         out["Space"] = value["space"]
     if "type" in value:
         import capo_greengrass.types.logger_type
 
-        out["Type"] = capo_greengrass.types.logger_type.serialize_json(value["type"])
+        out["Type"] = capo_greengrass.types.logger_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> Logger:
+def _deserialize_json(data: dict) -> Logger:
     out: Logger = {}  # type: ignore[typeddict-item]
     if data.get("Component") is not None:
         import capo_greengrass.types.logger_component
 
-        out["component"] = capo_greengrass.types.logger_component.deserialize_json(
+        out["component"] = capo_greengrass.types.logger_component._deserialize_json(
             data["Component"]
         )
     if data.get("Id") is not None:
@@ -62,7 +64,7 @@ def deserialize_json(data: dict) -> Logger:
     if data.get("Level") is not None:
         import capo_greengrass.types.logger_level
 
-        out["level"] = capo_greengrass.types.logger_level.deserialize_json(
+        out["level"] = capo_greengrass.types.logger_level._deserialize_json(
             data["Level"]
         )
     if data.get("Space") is not None:
@@ -70,5 +72,5 @@ def deserialize_json(data: dict) -> Logger:
     if data.get("Type") is not None:
         import capo_greengrass.types.logger_type
 
-        out["type"] = capo_greengrass.types.logger_type.deserialize_json(data["Type"])
+        out["type"] = capo_greengrass.types.logger_type._deserialize_json(data["Type"])
     return out

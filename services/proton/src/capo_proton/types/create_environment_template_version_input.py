@@ -31,7 +31,7 @@ class CreateEnvironmentTemplateVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentTemplateVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateEnvironmentTemplateVersionInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -43,18 +43,18 @@ def serialize_aws_json_1_0(value: CreateEnvironmentTemplateVersionInput) -> dict
     import capo_proton.types.template_version_source_input
 
     out["source"] = (
-        capo_proton.types.template_version_source_input.serialize_aws_json_1_0(
+        capo_proton.types.template_version_source_input._serialize_aws_json_1_0(
             value["source"]
         )
     )
     if "tags" in value:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_proton.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentTemplateVersionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

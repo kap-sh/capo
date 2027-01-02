@@ -12,19 +12,19 @@ DBClusterGroupSnapshotType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: DBClusterGroupSnapshotType) -> str:
+def _to_query_text(value: DBClusterGroupSnapshotType) -> str:
     return value
 
 
-def from_query_text(text: str) -> DBClusterGroupSnapshotType:
+def _from_query_text(text: str) -> DBClusterGroupSnapshotType:
     return cast(DBClusterGroupSnapshotType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: DBClusterGroupSnapshotType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> DBClusterGroupSnapshotType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DBClusterGroupSnapshotType:
+    return _from_query_text(el.text or "")

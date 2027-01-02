@@ -14,12 +14,12 @@ class DisassociateThirdPartyFirewallRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateThirdPartyFirewallRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateThirdPartyFirewallRequest) -> dict:
     out: dict = {}
     import capo_fms.types.third_party_firewall
 
     out["ThirdPartyFirewall"] = (
-        capo_fms.types.third_party_firewall.serialize_aws_json_1_1(
+        capo_fms.types.third_party_firewall._serialize_aws_json_1_1(
             value["third_party_firewall"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: DisassociateThirdPartyFirewallRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateThirdPartyFirewallRequest) -> dict:
+def _serialize_cbor(value: DisassociateThirdPartyFirewallRequest) -> dict:
     out: dict = {}
     import capo_fms.types.third_party_firewall
 
-    out["ThirdPartyFirewall"] = capo_fms.types.third_party_firewall.serialize_cbor(
+    out["ThirdPartyFirewall"] = capo_fms.types.third_party_firewall._serialize_cbor(
         value["third_party_firewall"]
     )
     return out

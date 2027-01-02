@@ -19,7 +19,7 @@ class DescribeConfigurationSetRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeConfigurationSetRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_query(
     if "configuration_set_attribute_names" in value:
         import capo_ses.types.configuration_set_attribute_list
 
-        capo_ses.types.configuration_set_attribute_list.serialize_query(
+        capo_ses.types.configuration_set_attribute_list._serialize_query(
             value["configuration_set_attribute_names"],
             pairs,
             f"{key_prefix}ConfigurationSetAttributeNames",

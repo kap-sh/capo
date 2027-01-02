@@ -18,7 +18,7 @@ class VolumeStatusAttachmentStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeStatusAttachmentStatus:
+def _deserialize_ec2_query(el: Element) -> VolumeStatusAttachmentStatus:
     out: VolumeStatusAttachmentStatus = {}  # type: ignore[typeddict-item]
     child_io_performance = el.find("ioPerformance")
     if child_io_performance is not None:

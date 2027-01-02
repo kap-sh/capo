@@ -20,7 +20,7 @@ class DescribeComputationModelExecutionSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeComputationModelExecutionSummaryResponse:
+def _deserialize_json(data: dict) -> DescribeComputationModelExecutionSummaryResponse:
     out: DescribeComputationModelExecutionSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelId") is not None:
         out["computation_model_id"] = data["computationModelId"]
@@ -29,14 +29,14 @@ def deserialize_json(data: dict) -> DescribeComputationModelExecutionSummaryResp
     if data.get("resolveTo") is not None:
         import capo_iotsitewise.types.resolve_to
 
-        out["resolve_to"] = capo_iotsitewise.types.resolve_to.deserialize_json(
+        out["resolve_to"] = capo_iotsitewise.types.resolve_to._deserialize_json(
             data["resolveTo"]
         )
     if data.get("computationModelExecutionSummary") is not None:
         import capo_iotsitewise.types.computation_model_execution_summary
 
         out["computation_model_execution_summary"] = (
-            capo_iotsitewise.types.computation_model_execution_summary.deserialize_json(
+            capo_iotsitewise.types.computation_model_execution_summary._deserialize_json(
                 data["computationModelExecutionSummary"]
             )
         )

@@ -24,13 +24,13 @@ class RefreshSchedule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshSchedule) -> dict:
+def _serialize_aws_json_1_1(value: RefreshSchedule) -> dict:
     out: dict = {}
     if "frequency" in value:
         import capo_cloudtrail.types.refresh_schedule_frequency
 
         out["Frequency"] = (
-            capo_cloudtrail.types.refresh_schedule_frequency.serialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule_frequency._serialize_aws_json_1_1(
                 value["frequency"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: RefreshSchedule) -> dict:
         import capo_cloudtrail.types.refresh_schedule_status
 
         out["Status"] = (
-            capo_cloudtrail.types.refresh_schedule_status.serialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_1(value: RefreshSchedule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RefreshSchedule:
+def _deserialize_aws_json_1_1(data: dict) -> RefreshSchedule:
     out: RefreshSchedule = {}  # type: ignore[typeddict-item]
     if data.get("Frequency") is not None:
         import capo_cloudtrail.types.refresh_schedule_frequency
 
         out["frequency"] = (
-            capo_cloudtrail.types.refresh_schedule_frequency.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule_frequency._deserialize_aws_json_1_1(
                 data["Frequency"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RefreshSchedule:
         import capo_cloudtrail.types.refresh_schedule_status
 
         out["status"] = (
-            capo_cloudtrail.types.refresh_schedule_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

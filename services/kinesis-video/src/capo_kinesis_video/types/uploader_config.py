@@ -16,23 +16,23 @@ class UploaderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploaderConfig) -> dict:
+def _serialize_json(value: UploaderConfig) -> dict:
     out: dict = {}
     import capo_kinesis_video.types.schedule_config
 
-    out["ScheduleConfig"] = capo_kinesis_video.types.schedule_config.serialize_json(
+    out["ScheduleConfig"] = capo_kinesis_video.types.schedule_config._serialize_json(
         value["schedule_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UploaderConfig:
+def _deserialize_json(data: dict) -> UploaderConfig:
     out: UploaderConfig = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleConfig") is not None:
         import capo_kinesis_video.types.schedule_config
 
         out["schedule_config"] = (
-            capo_kinesis_video.types.schedule_config.deserialize_json(
+            capo_kinesis_video.types.schedule_config._deserialize_json(
                 data["ScheduleConfig"]
             )
         )

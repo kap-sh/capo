@@ -11,7 +11,7 @@ DakCertificateMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DakCertificateMetadataList:
+def _deserialize_json(data: list) -> DakCertificateMetadataList:
     import capo_iot_wireless.types.dak_certificate_metadata
 
     out: DakCertificateMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DakCertificateMetadataList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.dak_certificate_metadata.deserialize_json(item)
+            capo_iot_wireless.types.dak_certificate_metadata._deserialize_json(item)
         )
     return out

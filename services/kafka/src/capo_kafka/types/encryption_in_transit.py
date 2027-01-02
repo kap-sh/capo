@@ -17,12 +17,12 @@ class EncryptionInTransit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionInTransit) -> dict:
+def _serialize_json(value: EncryptionInTransit) -> dict:
     out: dict = {}
     if "client_broker" in value:
         import capo_kafka.types.client_broker
 
-        out["clientBroker"] = capo_kafka.types.client_broker.serialize_json(
+        out["clientBroker"] = capo_kafka.types.client_broker._serialize_json(
             value["client_broker"]
         )
     if "in_cluster" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: EncryptionInTransit) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionInTransit:
+def _deserialize_json(data: dict) -> EncryptionInTransit:
     out: EncryptionInTransit = {}  # type: ignore[typeddict-item]
     if data.get("clientBroker") is not None:
         import capo_kafka.types.client_broker
 
-        out["client_broker"] = capo_kafka.types.client_broker.deserialize_json(
+        out["client_broker"] = capo_kafka.types.client_broker._deserialize_json(
             data["clientBroker"]
         )
     if data.get("inCluster") is not None:

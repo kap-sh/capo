@@ -22,11 +22,11 @@ class ResourceSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSelection) -> dict:
+def _serialize_json(value: ResourceSelection) -> dict:
     out: dict = {}
     import capo_backup.types.resource_arns
 
-    out["Resources"] = capo_backup.types.resource_arns.serialize_json(
+    out["Resources"] = capo_backup.types.resource_arns._serialize_json(
         value["resources"]
     )
     out["TieringDownSettingsInDays"] = value["tiering_down_settings_in_days"]
@@ -34,12 +34,12 @@ def serialize_json(value: ResourceSelection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceSelection:
+def _deserialize_json(data: dict) -> ResourceSelection:
     out: ResourceSelection = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_backup.types.resource_arns
 
-        out["resources"] = capo_backup.types.resource_arns.deserialize_json(
+        out["resources"] = capo_backup.types.resource_arns._deserialize_json(
             data["Resources"]
         )
     else:

@@ -14,10 +14,10 @@ class DeleteMultiRegionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMultiRegionEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteMultiRegionEndpointResponse:
     out: DeleteMultiRegionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sesv2.types.status
 
-        out["status"] = capo_sesv2.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.status._deserialize_json(data["Status"])
     return out

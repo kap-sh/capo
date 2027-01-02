@@ -17,14 +17,14 @@ class QuestionOptionPointsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionOptionPointsConfiguration) -> dict:
+def _serialize_json(value: QuestionOptionPointsConfiguration) -> dict:
     out: dict = {}
     out["PointValue"] = value.get("point_value", 0)
     out["IsBonus"] = value.get("is_bonus", False)
     return out
 
 
-def deserialize_json(data: dict) -> QuestionOptionPointsConfiguration:
+def _deserialize_json(data: dict) -> QuestionOptionPointsConfiguration:
     out: QuestionOptionPointsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PointValue") is not None:
         out["point_value"] = data["PointValue"]

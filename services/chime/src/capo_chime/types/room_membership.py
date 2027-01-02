@@ -27,18 +27,18 @@ class RoomMembership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoomMembership:
+def _deserialize_json(data: dict) -> RoomMembership:
     out: RoomMembership = {}  # type: ignore[typeddict-item]
     if data.get("RoomId") is not None:
         out["room_id"] = data["RoomId"]
     if data.get("Member") is not None:
         import capo_chime.types.member
 
-        out["member"] = capo_chime.types.member.deserialize_json(data["Member"])
+        out["member"] = capo_chime.types.member._deserialize_json(data["Member"])
     if data.get("Role") is not None:
         import capo_chime.types.room_membership_role
 
-        out["role"] = capo_chime.types.room_membership_role.deserialize_json(
+        out["role"] = capo_chime.types.room_membership_role._deserialize_json(
             data["Role"]
         )
     if data.get("InvitedBy") is not None:
@@ -46,16 +46,16 @@ def deserialize_json(data: dict) -> RoomMembership:
     if data.get("UpdatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["UpdatedTimestamp"]
         )
     return out
 
 
-def redact_sensitive(value: RoomMembership) -> dict[str, Any]:
+def _redact_sensitive(value: RoomMembership) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "member" in value:
         import capo_chime.types.member
 
-        out["member"] = capo_chime.types.member.redact_sensitive(value["member"])
+        out["member"] = capo_chime.types.member._redact_sensitive(value["member"])
     return out

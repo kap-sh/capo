@@ -14,14 +14,14 @@ class SnsDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnsDestination) -> dict:
+def _serialize_json(value: SnsDestination) -> dict:
     out: dict = {}
     if "topic_arn" in value:
         out["TopicArn"] = value["topic_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SnsDestination:
+def _deserialize_json(data: dict) -> SnsDestination:
     out: SnsDestination = {}  # type: ignore[typeddict-item]
     if data.get("TopicArn") is not None:
         out["topic_arn"] = data["TopicArn"]

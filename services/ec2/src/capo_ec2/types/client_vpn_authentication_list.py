@@ -13,18 +13,18 @@ ClientVpnAuthenticationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnAuthenticationList:
+def _deserialize_ec2_query(el: Element) -> ClientVpnAuthenticationList:
     import capo_ec2.types.client_vpn_authentication
 
     out: ClientVpnAuthenticationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.client_vpn_authentication.deserialize_ec2_query(child)
+            capo_ec2.types.client_vpn_authentication._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ClientVpnAuthenticationList:
     import capo_ec2.types.client_vpn_authentication
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: ClientVpnAuthenticationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.client_vpn_authentication.deserialize_ec2_query(child)
+            capo_ec2.types.client_vpn_authentication._deserialize_ec2_query(child)
         )
     return out

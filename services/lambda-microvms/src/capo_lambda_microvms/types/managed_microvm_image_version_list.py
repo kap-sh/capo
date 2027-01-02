@@ -11,7 +11,7 @@ ManagedMicrovmImageVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedMicrovmImageVersionList:
+def _deserialize_json(data: list) -> ManagedMicrovmImageVersionList:
     import capo_lambda_microvms.types.managed_microvm_image_version
 
     out: ManagedMicrovmImageVersionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ManagedMicrovmImageVersionList:
         if item is None:
             continue
         out.append(
-            capo_lambda_microvms.types.managed_microvm_image_version.deserialize_json(
+            capo_lambda_microvms.types.managed_microvm_image_version._deserialize_json(
                 item
             )
         )

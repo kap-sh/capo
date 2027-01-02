@@ -9,9 +9,9 @@ ConcurrencyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcurrencyType) -> str:
+def _serialize_json(value: ConcurrencyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConcurrencyType:
+def _deserialize_json(data: str) -> ConcurrencyType:
     return cast(ConcurrencyType, data)

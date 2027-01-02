@@ -8,6 +8,6 @@ class ExecuteCoreNetworkChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteCoreNetworkChangeSetResponse:
+def _deserialize_json(data: dict) -> ExecuteCoreNetworkChangeSetResponse:
     out: ExecuteCoreNetworkChangeSetResponse = {}  # type: ignore[typeddict-item]
     return out

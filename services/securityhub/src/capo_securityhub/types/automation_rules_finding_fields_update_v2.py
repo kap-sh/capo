@@ -19,7 +19,7 @@ class AutomationRulesFindingFieldsUpdateV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesFindingFieldsUpdateV2) -> dict:
+def _serialize_json(value: AutomationRulesFindingFieldsUpdateV2) -> dict:
     out: dict = {}
     if "severity_id" in value:
         out["SeverityId"] = value["severity_id"]
@@ -30,7 +30,7 @@ def serialize_json(value: AutomationRulesFindingFieldsUpdateV2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutomationRulesFindingFieldsUpdateV2:
+def _deserialize_json(data: dict) -> AutomationRulesFindingFieldsUpdateV2:
     out: AutomationRulesFindingFieldsUpdateV2 = {}  # type: ignore[typeddict-item]
     if data.get("SeverityId") is not None:
         out["severity_id"] = data["SeverityId"]

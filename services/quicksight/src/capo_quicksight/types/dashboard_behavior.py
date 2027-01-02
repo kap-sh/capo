@@ -9,9 +9,9 @@ DashboardBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardBehavior) -> str:
+def _serialize_json(value: DashboardBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashboardBehavior:
+def _deserialize_json(data: str) -> DashboardBehavior:
     return cast(DashboardBehavior, data)

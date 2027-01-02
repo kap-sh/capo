@@ -20,27 +20,27 @@ class LlmAsAJudgeEvaluatorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LlmAsAJudgeEvaluatorConfig) -> dict:
+def _serialize_json(value: LlmAsAJudgeEvaluatorConfig) -> dict:
     out: dict = {}
     out["instructions"] = value["instructions"]
     import capo_bedrock_agentcore_control.types.rating_scale
 
     out["ratingScale"] = (
-        capo_bedrock_agentcore_control.types.rating_scale.serialize_json(
+        capo_bedrock_agentcore_control.types.rating_scale._serialize_json(
             value["rating_scale"]
         )
     )
     import capo_bedrock_agentcore_control.types.evaluator_model_config
 
     out["modelConfig"] = (
-        capo_bedrock_agentcore_control.types.evaluator_model_config.serialize_json(
+        capo_bedrock_agentcore_control.types.evaluator_model_config._serialize_json(
             value["model_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LlmAsAJudgeEvaluatorConfig:
+def _deserialize_json(data: dict) -> LlmAsAJudgeEvaluatorConfig:
     out: LlmAsAJudgeEvaluatorConfig = {}  # type: ignore[typeddict-item]
     if data.get("instructions") is not None:
         out["instructions"] = data["instructions"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> LlmAsAJudgeEvaluatorConfig:
         import capo_bedrock_agentcore_control.types.rating_scale
 
         out["rating_scale"] = (
-            capo_bedrock_agentcore_control.types.rating_scale.deserialize_json(
+            capo_bedrock_agentcore_control.types.rating_scale._deserialize_json(
                 data["ratingScale"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> LlmAsAJudgeEvaluatorConfig:
         import capo_bedrock_agentcore_control.types.evaluator_model_config
 
         out["model_config"] = (
-            capo_bedrock_agentcore_control.types.evaluator_model_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_model_config._deserialize_json(
                 data["modelConfig"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> LlmAsAJudgeEvaluatorConfig:
     return out
 
 
-def redact_sensitive(value: LlmAsAJudgeEvaluatorConfig) -> dict[str, Any]:
+def _redact_sensitive(value: LlmAsAJudgeEvaluatorConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instructions" in value:
         out["instructions"] = "*** Sensitive Data Redacted ***"

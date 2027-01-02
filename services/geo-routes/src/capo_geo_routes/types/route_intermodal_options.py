@@ -43,13 +43,13 @@ class RouteIntermodalOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteIntermodalOptions) -> dict:
+def _serialize_json(value: RouteIntermodalOptions) -> dict:
     out: dict = {}
     if "accessibility_attributes" in value:
         import capo_geo_routes.types.route_accessibility_attribute_list
 
         out["AccessibilityAttributes"] = (
-            capo_geo_routes.types.route_accessibility_attribute_list.serialize_json(
+            capo_geo_routes.types.route_accessibility_attribute_list._serialize_json(
                 value["accessibility_attributes"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: RouteIntermodalOptions) -> dict:
         import capo_geo_routes.types.route_intermodal_pedestrian_options
 
         out["Pedestrian"] = (
-            capo_geo_routes.types.route_intermodal_pedestrian_options.serialize_json(
+            capo_geo_routes.types.route_intermodal_pedestrian_options._serialize_json(
                 value["pedestrian"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: RouteIntermodalOptions) -> dict:
         import capo_geo_routes.types.route_intermodal_rental_options
 
         out["Rental"] = (
-            capo_geo_routes.types.route_intermodal_rental_options.serialize_json(
+            capo_geo_routes.types.route_intermodal_rental_options._serialize_json(
                 value["rental"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: RouteIntermodalOptions) -> dict:
         import capo_geo_routes.types.route_intermodal_taxi_options
 
         out["Taxi"] = (
-            capo_geo_routes.types.route_intermodal_taxi_options.serialize_json(
+            capo_geo_routes.types.route_intermodal_taxi_options._serialize_json(
                 value["taxi"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: RouteIntermodalOptions) -> dict:
         import capo_geo_routes.types.route_intermodal_transit_options
 
         out["Transit"] = (
-            capo_geo_routes.types.route_intermodal_transit_options.serialize_json(
+            capo_geo_routes.types.route_intermodal_transit_options._serialize_json(
                 value["transit"]
             )
         )
@@ -91,20 +91,20 @@ def serialize_json(value: RouteIntermodalOptions) -> dict:
         import capo_geo_routes.types.route_intermodal_vehicle_options
 
         out["Vehicle"] = (
-            capo_geo_routes.types.route_intermodal_vehicle_options.serialize_json(
+            capo_geo_routes.types.route_intermodal_vehicle_options._serialize_json(
                 value["vehicle"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accessibility_attributes" in value:
         import capo_geo_routes.types.route_accessibility_attribute_list
 
         out["accessibility_attributes"] = (
-            capo_geo_routes.types.route_accessibility_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_accessibility_attribute_list._redact_sensitive(
                 value["accessibility_attributes"]
             )
         )
@@ -112,7 +112,7 @@ def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_intermodal_pedestrian_options
 
         out["pedestrian"] = (
-            capo_geo_routes.types.route_intermodal_pedestrian_options.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_pedestrian_options._redact_sensitive(
                 value["pedestrian"]
             )
         )
@@ -120,7 +120,7 @@ def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_intermodal_rental_options
 
         out["rental"] = (
-            capo_geo_routes.types.route_intermodal_rental_options.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_rental_options._redact_sensitive(
                 value["rental"]
             )
         )
@@ -128,7 +128,7 @@ def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_intermodal_taxi_options
 
         out["taxi"] = (
-            capo_geo_routes.types.route_intermodal_taxi_options.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_taxi_options._redact_sensitive(
                 value["taxi"]
             )
         )
@@ -136,7 +136,7 @@ def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_intermodal_transit_options
 
         out["transit"] = (
-            capo_geo_routes.types.route_intermodal_transit_options.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_transit_options._redact_sensitive(
                 value["transit"]
             )
         )
@@ -144,7 +144,7 @@ def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_intermodal_vehicle_options
 
         out["vehicle"] = (
-            capo_geo_routes.types.route_intermodal_vehicle_options.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_vehicle_options._redact_sensitive(
                 value["vehicle"]
             )
         )

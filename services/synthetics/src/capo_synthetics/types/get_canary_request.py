@@ -17,6 +17,6 @@ class GetCanaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCanaryRequest) -> dict:
+def _serialize_json(value: GetCanaryRequest) -> dict:
     out: dict = {}
     return out

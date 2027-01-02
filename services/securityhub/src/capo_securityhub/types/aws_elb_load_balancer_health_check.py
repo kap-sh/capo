@@ -23,7 +23,7 @@ class AwsElbLoadBalancerHealthCheck(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerHealthCheck) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerHealthCheck) -> dict:
     out: dict = {}
     if "healthy_threshold" in value:
         out["HealthyThreshold"] = value["healthy_threshold"]
@@ -38,7 +38,7 @@ def serialize_json(value: AwsElbLoadBalancerHealthCheck) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerHealthCheck:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerHealthCheck:
     out: AwsElbLoadBalancerHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("HealthyThreshold") is not None:
         out["healthy_threshold"] = data["HealthyThreshold"]

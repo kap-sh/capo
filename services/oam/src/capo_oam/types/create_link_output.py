@@ -34,7 +34,7 @@ class CreateLinkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLinkOutput:
+def _deserialize_json(data: dict) -> CreateLinkOutput:
     out: CreateLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CreateLinkOutput:
     if data.get("ResourceTypes") is not None:
         import capo_oam.types.resource_types_output
 
-        out["resource_types"] = capo_oam.types.resource_types_output.deserialize_json(
+        out["resource_types"] = capo_oam.types.resource_types_output._deserialize_json(
             data["ResourceTypes"]
         )
     if data.get("SinkArn") is not None:
@@ -55,11 +55,11 @@ def deserialize_json(data: dict) -> CreateLinkOutput:
     if data.get("Tags") is not None:
         import capo_oam.types.tag_map_output
 
-        out["tags"] = capo_oam.types.tag_map_output.deserialize_json(data["Tags"])
+        out["tags"] = capo_oam.types.tag_map_output._deserialize_json(data["Tags"])
     if data.get("LinkConfiguration") is not None:
         import capo_oam.types.link_configuration
 
-        out["link_configuration"] = capo_oam.types.link_configuration.deserialize_json(
+        out["link_configuration"] = capo_oam.types.link_configuration._deserialize_json(
             data["LinkConfiguration"]
         )
     return out

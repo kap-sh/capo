@@ -11,13 +11,13 @@ AwsCloudFrontDistributionOriginGroupFailoverStatusCodesItemList: TypeAlias = lis
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsCloudFrontDistributionOriginGroupFailoverStatusCodesItemList,
 ) -> list:
     return list(value)
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsCloudFrontDistributionOriginGroupFailoverStatusCodesItemList:
     return [item for item in data if item is not None]

@@ -19,13 +19,13 @@ class ListFHIRImportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFHIRImportJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListFHIRImportJobsResponse:
     out: ListFHIRImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobPropertiesList") is not None:
         import capo_healthlake.types.import_job_properties_list
 
         out["import_job_properties_list"] = (
-            capo_healthlake.types.import_job_properties_list.deserialize_aws_json_1_0(
+            capo_healthlake.types.import_job_properties_list._deserialize_aws_json_1_0(
                 data["ImportJobPropertiesList"]
             )
         )

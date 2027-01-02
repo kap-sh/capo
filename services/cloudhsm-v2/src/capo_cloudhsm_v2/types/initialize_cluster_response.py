@@ -17,12 +17,12 @@ class InitializeClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InitializeClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> InitializeClusterResponse:
     out: InitializeClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_cloudhsm_v2.types.cluster_state
 
-        out["state"] = capo_cloudhsm_v2.types.cluster_state.deserialize_aws_json_1_1(
+        out["state"] = capo_cloudhsm_v2.types.cluster_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateMessage") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> InitializeClusterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InitializeClusterResponse:
+def _deserialize_cbor(data: dict) -> InitializeClusterResponse:
     out: InitializeClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_cloudhsm_v2.types.cluster_state
 
-        out["state"] = capo_cloudhsm_v2.types.cluster_state.deserialize_cbor(
+        out["state"] = capo_cloudhsm_v2.types.cluster_state._deserialize_cbor(
             data["State"]
         )
     if data.get("StateMessage") is not None:

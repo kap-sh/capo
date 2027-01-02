@@ -22,7 +22,7 @@ class AgenticRetrieveTraceEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveTraceEvent:
+def _deserialize_json(data: dict) -> AgenticRetrieveTraceEvent:
     out: AgenticRetrieveTraceEvent = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEvent:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes
 
         out["attributes"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes._deserialize_json(
                 data["attributes"]
             )
         )
@@ -45,22 +45,22 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> AgenticRetrieveTraceEvent:
+def _deserialize_event_json(message: Message) -> AgenticRetrieveTraceEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: AgenticRetrieveTraceEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveTraceEvent) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveTraceEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes
 
         out["attributes"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes._redact_sensitive(
                 value["attributes"]
             )
         )

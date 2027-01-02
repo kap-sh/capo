@@ -26,6 +26,6 @@ class ListProposalVotesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProposalVotesInput) -> dict:
+def _serialize_json(value: ListProposalVotesInput) -> dict:
     out: dict = {}
     return out

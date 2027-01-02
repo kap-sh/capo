@@ -19,12 +19,12 @@ class UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput) -> dict:
+def _serialize_json(value: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput) -> dict:
     out: dict = {}
     import capo_socialmessaging.types.whats_app_call_settings
 
     out["callSettings"] = (
-        capo_socialmessaging.types.whats_app_call_settings.serialize_json(
+        capo_socialmessaging.types.whats_app_call_settings._serialize_json(
             value["call_settings"]
         )
     )

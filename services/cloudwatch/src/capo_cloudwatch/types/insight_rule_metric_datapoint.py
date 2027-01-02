@@ -45,12 +45,12 @@ class InsightRuleMetricDatapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InsightRuleMetricDatapoint:
+def _deserialize_aws_json_1_0(data: dict) -> InsightRuleMetricDatapoint:
     out: InsightRuleMetricDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["Timestamp"]
         )
     if data.get("UniqueContributors") is not None:
@@ -71,13 +71,13 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRuleMetricDatapoint:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRuleMetricDatapoint:
+def _deserialize_query(el: Element) -> InsightRuleMetricDatapoint:
     out: InsightRuleMetricDatapoint = {}  # type: ignore[typeddict-item]
     child_timestamp = el.find("Timestamp")
     if child_timestamp is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_timestamp
         )
     child_unique_contributors = el.find("UniqueContributors")
@@ -105,12 +105,12 @@ def deserialize_query(el: Element) -> InsightRuleMetricDatapoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InsightRuleMetricDatapoint:
+def _deserialize_cbor(data: dict) -> InsightRuleMetricDatapoint:
     out: InsightRuleMetricDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["Timestamp"]
         )
     if data.get("UniqueContributors") is not None:

@@ -19,13 +19,13 @@ class DescribeIpGroupsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeIpGroupsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeIpGroupsResult:
     out: DescribeIpGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         import capo_workspaces.types.workspaces_ip_groups_list
 
         out["result"] = (
-            capo_workspaces.types.workspaces_ip_groups_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspaces_ip_groups_list._deserialize_aws_json_1_1(
                 data["Result"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIpGroupsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeIpGroupsResult:
+def _deserialize_cbor(data: dict) -> DescribeIpGroupsResult:
     out: DescribeIpGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         import capo_workspaces.types.workspaces_ip_groups_list
 
         out["result"] = (
-            capo_workspaces.types.workspaces_ip_groups_list.deserialize_cbor(
+            capo_workspaces.types.workspaces_ip_groups_list._deserialize_cbor(
                 data["Result"]
             )
         )

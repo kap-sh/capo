@@ -43,7 +43,7 @@ class CreateTrainingSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrainingSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTrainingSessionRequest) -> dict:
     out: dict = {}
     if "training_session_name" in value:
         out["TrainingSessionName"] = value["training_session_name"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateTrainingSessionRequest) -> dict:
     if "lora_config" in value:
         import capo_sagemaker.types.lora_config
 
-        out["LoraConfig"] = capo_sagemaker.types.lora_config.serialize_aws_json_1_1(
+        out["LoraConfig"] = capo_sagemaker.types.lora_config._serialize_aws_json_1_1(
             value["lora_config"]
         )
     if "role_arn" in value:
@@ -60,14 +60,14 @@ def serialize_aws_json_1_1(value: CreateTrainingSessionRequest) -> dict:
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "model_config" in value:
         import capo_sagemaker.types.training_session_model_config
 
         out["ModelConfig"] = (
-            capo_sagemaker.types.training_session_model_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_model_config._serialize_aws_json_1_1(
                 value["model_config"]
             )
         )
@@ -75,14 +75,14 @@ def serialize_aws_json_1_1(value: CreateTrainingSessionRequest) -> dict:
         import capo_sagemaker.types.training_session_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.training_session_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

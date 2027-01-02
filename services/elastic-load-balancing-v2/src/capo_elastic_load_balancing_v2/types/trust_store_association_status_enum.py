@@ -11,19 +11,19 @@ TrustStoreAssociationStatusEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: TrustStoreAssociationStatusEnum) -> str:
+def _to_query_text(value: TrustStoreAssociationStatusEnum) -> str:
     return value
 
 
-def from_query_text(text: str) -> TrustStoreAssociationStatusEnum:
+def _from_query_text(text: str) -> TrustStoreAssociationStatusEnum:
     return cast(TrustStoreAssociationStatusEnum, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: TrustStoreAssociationStatusEnum, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> TrustStoreAssociationStatusEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> TrustStoreAssociationStatusEnum:
+    return _from_query_text(el.text or "")

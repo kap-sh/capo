@@ -26,7 +26,7 @@ class UpdateFirewallPolicyChangeProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFirewallPolicyChangeProtectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateFirewallPolicyChangeProtectionRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallPolicyChangeProtectionRequest) -
         import capo_network_firewall.types.firewall_type
 
         out["FirewallType"] = (
-            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_type._serialize_aws_json_1_0(
                 value["firewall_type"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallPolicyChangeProtectionRequest) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFirewallPolicyChangeProtectionRequest) -> dict:
+def _serialize_cbor(value: UpdateFirewallPolicyChangeProtectionRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -59,7 +59,7 @@ def serialize_cbor(value: UpdateFirewallPolicyChangeProtectionRequest) -> dict:
     if "firewall_type" in value:
         import capo_network_firewall.types.firewall_type
 
-        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+        out["FirewallType"] = capo_network_firewall.types.firewall_type._serialize_cbor(
             value["firewall_type"]
         )
     return out

@@ -29,13 +29,13 @@ class S3TablePublishStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> S3TablePublishStatus:
+def _deserialize_query(el: Element) -> S3TablePublishStatus:
     out: S3TablePublishStatus = {}  # type: ignore[typeddict-item]
     child_s3_tables = el.find("S3Tables")
     if child_s3_tables is not None:
         import capo_redshift.types.log_type_list
 
-        out["s3_tables"] = capo_redshift.types.log_type_list.deserialize_query(
+        out["s3_tables"] = capo_redshift.types.log_type_list._deserialize_query(
             child_s3_tables
         )
     child_s3_table_namespace = el.find("S3TableNamespace")
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> S3TablePublishStatus:
         import capo_redshift.types.s3_table_last_ingestion_time_map
 
         out["last_ingestion_times"] = (
-            capo_redshift.types.s3_table_last_ingestion_time_map.deserialize_query(
+            capo_redshift.types.s3_table_last_ingestion_time_map._deserialize_query(
                 child_last_ingestion_times
             )
         )

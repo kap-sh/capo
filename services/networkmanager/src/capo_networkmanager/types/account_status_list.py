@@ -11,12 +11,12 @@ AccountStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountStatusList:
+def _deserialize_json(data: list) -> AccountStatusList:
     import capo_networkmanager.types.account_status
 
     out: AccountStatusList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.account_status.deserialize_json(item))
+        out.append(capo_networkmanager.types.account_status._deserialize_json(item))
     return out

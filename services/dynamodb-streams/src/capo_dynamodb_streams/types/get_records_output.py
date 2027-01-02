@@ -19,13 +19,13 @@ class GetRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
     out: GetRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_dynamodb_streams.types.record_list
 
         out["records"] = (
-            capo_dynamodb_streams.types.record_list.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.record_list._deserialize_aws_json_1_0(
                 data["Records"]
             )
         )

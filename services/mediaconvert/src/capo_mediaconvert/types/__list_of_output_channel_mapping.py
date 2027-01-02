@@ -11,16 +11,16 @@ __listOfOutputChannelMapping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfOutputChannelMapping) -> list:
+def _serialize_json(value: __listOfOutputChannelMapping) -> list:
     import capo_mediaconvert.types.output_channel_mapping
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.output_channel_mapping.serialize_json(item))
+        out.append(capo_mediaconvert.types.output_channel_mapping._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfOutputChannelMapping:
+def _deserialize_json(data: list) -> __listOfOutputChannelMapping:
     import capo_mediaconvert.types.output_channel_mapping
 
     out: __listOfOutputChannelMapping = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> __listOfOutputChannelMapping:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.output_channel_mapping.deserialize_json(item)
+            capo_mediaconvert.types.output_channel_mapping._deserialize_json(item)
         )
     return out

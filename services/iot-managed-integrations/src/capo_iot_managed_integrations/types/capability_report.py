@@ -20,7 +20,7 @@ class CapabilityReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityReport) -> dict:
+def _serialize_json(value: CapabilityReport) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     if "node_id" in value:
@@ -28,14 +28,14 @@ def serialize_json(value: CapabilityReport) -> dict:
     import capo_iot_managed_integrations.types.capability_report_endpoints
 
     out["endpoints"] = (
-        capo_iot_managed_integrations.types.capability_report_endpoints.serialize_json(
+        capo_iot_managed_integrations.types.capability_report_endpoints._serialize_json(
             value["endpoints"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CapabilityReport:
+def _deserialize_json(data: dict) -> CapabilityReport:
     out: CapabilityReport = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CapabilityReport:
         import capo_iot_managed_integrations.types.capability_report_endpoints
 
         out["endpoints"] = (
-            capo_iot_managed_integrations.types.capability_report_endpoints.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report_endpoints._deserialize_json(
                 data["endpoints"]
             )
         )

@@ -19,20 +19,20 @@ class BatchAssociateAnalyticsDataSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAssociateAnalyticsDataSetResponse:
+def _deserialize_json(data: dict) -> BatchAssociateAnalyticsDataSetResponse:
     out: BatchAssociateAnalyticsDataSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Created") is not None:
         import capo_connect.types.analytics_data_association_results
 
         out["created"] = (
-            capo_connect.types.analytics_data_association_results.deserialize_json(
+            capo_connect.types.analytics_data_association_results._deserialize_json(
                 data["Created"]
             )
         )
     if data.get("Errors") is not None:
         import capo_connect.types.error_results
 
-        out["errors"] = capo_connect.types.error_results.deserialize_json(
+        out["errors"] = capo_connect.types.error_results._deserialize_json(
             data["Errors"]
         )
     return out

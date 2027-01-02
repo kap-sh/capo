@@ -17,13 +17,13 @@ class InheritedDisallowedOutputColumns(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InheritedDisallowedOutputColumns:
+def _deserialize_json(data: dict) -> InheritedDisallowedOutputColumns:
     out: InheritedDisallowedOutputColumns = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_cleanrooms.types.analysis_rule_column_name_list
 
         out["value"] = (
-            capo_cleanrooms.types.analysis_rule_column_name_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_name_list._deserialize_json(
                 data["value"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> InheritedDisallowedOutputColumns:
         import capo_cleanrooms.types.column_lineage_list
 
         out["column_lineage"] = (
-            capo_cleanrooms.types.column_lineage_list.deserialize_json(
+            capo_cleanrooms.types.column_lineage_list._deserialize_json(
                 data["columnLineage"]
             )
         )

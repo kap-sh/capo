@@ -37,7 +37,7 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationName") is not None:
         out["application_name"] = data["ApplicationName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSummary:
         import capo_kinesis_analytics_v2.types.application_status
 
         out["application_status"] = (
-            capo_kinesis_analytics_v2.types.application_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_status._deserialize_aws_json_1_1(
                 data["ApplicationStatus"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSummary:
         import capo_kinesis_analytics_v2.types.runtime_environment
 
         out["runtime_environment"] = (
-            capo_kinesis_analytics_v2.types.runtime_environment.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.runtime_environment._deserialize_aws_json_1_1(
                 data["RuntimeEnvironment"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSummary:
         import capo_kinesis_analytics_v2.types.application_mode
 
         out["application_mode"] = (
-            capo_kinesis_analytics_v2.types.application_mode.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_mode._deserialize_aws_json_1_1(
                 data["ApplicationMode"]
             )
         )

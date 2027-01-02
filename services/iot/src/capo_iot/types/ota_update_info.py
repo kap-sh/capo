@@ -66,7 +66,7 @@ class OTAUpdateInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OTAUpdateInfo:
+def _deserialize_json(data: dict) -> OTAUpdateInfo:
     out: OTAUpdateInfo = {}  # type: ignore[typeddict-item]
     if data.get("otaUpdateId") is not None:
         out["ota_update_id"] = data["otaUpdateId"]
@@ -75,13 +75,13 @@ def deserialize_json(data: dict) -> OTAUpdateInfo:
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("description") is not None:
@@ -89,16 +89,16 @@ def deserialize_json(data: dict) -> OTAUpdateInfo:
     if data.get("targets") is not None:
         import capo_iot.types.targets
 
-        out["targets"] = capo_iot.types.targets.deserialize_json(data["targets"])
+        out["targets"] = capo_iot.types.targets._deserialize_json(data["targets"])
     if data.get("protocols") is not None:
         import capo_iot.types.protocols
 
-        out["protocols"] = capo_iot.types.protocols.deserialize_json(data["protocols"])
+        out["protocols"] = capo_iot.types.protocols._deserialize_json(data["protocols"])
     if data.get("awsJobExecutionsRolloutConfig") is not None:
         import capo_iot.types.aws_job_executions_rollout_config
 
         out["aws_job_executions_rollout_config"] = (
-            capo_iot.types.aws_job_executions_rollout_config.deserialize_json(
+            capo_iot.types.aws_job_executions_rollout_config._deserialize_json(
                 data["awsJobExecutionsRolloutConfig"]
             )
         )
@@ -106,26 +106,26 @@ def deserialize_json(data: dict) -> OTAUpdateInfo:
         import capo_iot.types.aws_job_presigned_url_config
 
         out["aws_job_presigned_url_config"] = (
-            capo_iot.types.aws_job_presigned_url_config.deserialize_json(
+            capo_iot.types.aws_job_presigned_url_config._deserialize_json(
                 data["awsJobPresignedUrlConfig"]
             )
         )
     if data.get("targetSelection") is not None:
         import capo_iot.types.target_selection
 
-        out["target_selection"] = capo_iot.types.target_selection.deserialize_json(
+        out["target_selection"] = capo_iot.types.target_selection._deserialize_json(
             data["targetSelection"]
         )
     if data.get("otaUpdateFiles") is not None:
         import capo_iot.types.ota_update_files
 
-        out["ota_update_files"] = capo_iot.types.ota_update_files.deserialize_json(
+        out["ota_update_files"] = capo_iot.types.ota_update_files._deserialize_json(
             data["otaUpdateFiles"]
         )
     if data.get("otaUpdateStatus") is not None:
         import capo_iot.types.ota_update_status
 
-        out["ota_update_status"] = capo_iot.types.ota_update_status.deserialize_json(
+        out["ota_update_status"] = capo_iot.types.ota_update_status._deserialize_json(
             data["otaUpdateStatus"]
         )
     if data.get("awsIotJobId") is not None:
@@ -135,14 +135,14 @@ def deserialize_json(data: dict) -> OTAUpdateInfo:
     if data.get("errorInfo") is not None:
         import capo_iot.types.error_info
 
-        out["error_info"] = capo_iot.types.error_info.deserialize_json(
+        out["error_info"] = capo_iot.types.error_info._deserialize_json(
             data["errorInfo"]
         )
     if data.get("additionalParameters") is not None:
         import capo_iot.types.additional_parameter_map
 
         out["additional_parameters"] = (
-            capo_iot.types.additional_parameter_map.deserialize_json(
+            capo_iot.types.additional_parameter_map._deserialize_json(
                 data["additionalParameters"]
             )
         )

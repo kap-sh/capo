@@ -14,25 +14,25 @@ class DescribeOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationResponse:
     out: DescribeOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Organization") is not None:
         import capo_organizations.types.organization
 
         out["organization"] = (
-            capo_organizations.types.organization.deserialize_aws_json_1_1(
+            capo_organizations.types.organization._deserialize_aws_json_1_1(
                 data["Organization"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeOrganizationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeOrganizationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "organization" in value:
         import capo_organizations.types.organization
 
-        out["organization"] = capo_organizations.types.organization.redact_sensitive(
+        out["organization"] = capo_organizations.types.organization._redact_sensitive(
             value["organization"]
         )
     return out

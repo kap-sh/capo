@@ -102,7 +102,7 @@ class RunCacheResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRunCache")
         )
         input_: capo_omics.types.create_run_cache_request.CreateRunCacheRequest = {
@@ -165,7 +165,7 @@ class RunCacheResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRunCache")
         )
         input_: capo_omics.types.get_run_cache_request.GetRunCacheRequest = {"id": id}
@@ -223,7 +223,7 @@ class RunCacheResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRunCache")
         )
         input_: capo_omics.types.update_run_cache_request.UpdateRunCacheRequest = {
@@ -279,7 +279,7 @@ class RunCacheResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRunCache")
         )
         input_: capo_omics.types.delete_run_cache_request.DeleteRunCacheRequest = {
@@ -333,7 +333,7 @@ class RunCacheResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRunCaches")
         )
         input_: capo_omics.types.list_run_caches_request.ListRunCachesRequest = {}
@@ -413,7 +413,7 @@ class AsyncRunCacheResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRunCache")
         )
         input_: capo_omics.types.create_run_cache_request.CreateRunCacheRequest = {
@@ -477,7 +477,7 @@ class AsyncRunCacheResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRunCache")
         )
         input_: capo_omics.types.get_run_cache_request.GetRunCacheRequest = {"id": id}
@@ -536,7 +536,7 @@ class AsyncRunCacheResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRunCache")
         )
         input_: capo_omics.types.update_run_cache_request.UpdateRunCacheRequest = {
@@ -593,7 +593,7 @@ class AsyncRunCacheResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRunCache")
         )
         input_: capo_omics.types.delete_run_cache_request.DeleteRunCacheRequest = {
@@ -648,7 +648,7 @@ class AsyncRunCacheResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRunCaches")
         )
         input_: capo_omics.types.list_run_caches_request.ListRunCachesRequest = {}

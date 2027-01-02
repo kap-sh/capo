@@ -24,34 +24,34 @@ class UplinkSpectrumConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UplinkSpectrumConfig) -> dict:
+def _serialize_json(value: UplinkSpectrumConfig) -> dict:
     out: dict = {}
     import capo_groundstation.types.frequency
 
-    out["centerFrequency"] = capo_groundstation.types.frequency.serialize_json(
+    out["centerFrequency"] = capo_groundstation.types.frequency._serialize_json(
         value["center_frequency"]
     )
     if "polarization" in value:
         import capo_groundstation.types.polarization
 
-        out["polarization"] = capo_groundstation.types.polarization.serialize_json(
+        out["polarization"] = capo_groundstation.types.polarization._serialize_json(
             value["polarization"]
         )
     if "bandwidth" in value:
         import capo_groundstation.types.frequency_bandwidth
 
-        out["bandwidth"] = capo_groundstation.types.frequency_bandwidth.serialize_json(
+        out["bandwidth"] = capo_groundstation.types.frequency_bandwidth._serialize_json(
             value["bandwidth"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> UplinkSpectrumConfig:
+def _deserialize_json(data: dict) -> UplinkSpectrumConfig:
     out: UplinkSpectrumConfig = {}  # type: ignore[typeddict-item]
     if data.get("centerFrequency") is not None:
         import capo_groundstation.types.frequency
 
-        out["center_frequency"] = capo_groundstation.types.frequency.deserialize_json(
+        out["center_frequency"] = capo_groundstation.types.frequency._deserialize_json(
             data["centerFrequency"]
         )
     else:
@@ -59,14 +59,14 @@ def deserialize_json(data: dict) -> UplinkSpectrumConfig:
     if data.get("polarization") is not None:
         import capo_groundstation.types.polarization
 
-        out["polarization"] = capo_groundstation.types.polarization.deserialize_json(
+        out["polarization"] = capo_groundstation.types.polarization._deserialize_json(
             data["polarization"]
         )
     if data.get("bandwidth") is not None:
         import capo_groundstation.types.frequency_bandwidth
 
         out["bandwidth"] = (
-            capo_groundstation.types.frequency_bandwidth.deserialize_json(
+            capo_groundstation.types.frequency_bandwidth._deserialize_json(
                 data["bandwidth"]
             )
         )

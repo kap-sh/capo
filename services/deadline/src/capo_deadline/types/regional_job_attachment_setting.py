@@ -20,7 +20,7 @@ class RegionalJobAttachmentSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionalJobAttachmentSetting) -> dict:
+def _serialize_json(value: RegionalJobAttachmentSetting) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     out["s3BucketName"] = value["s3_bucket_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: RegionalJobAttachmentSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegionalJobAttachmentSetting:
+def _deserialize_json(data: dict) -> RegionalJobAttachmentSetting:
     out: RegionalJobAttachmentSetting = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

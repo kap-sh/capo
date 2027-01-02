@@ -20,7 +20,7 @@ class SequenceInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SequenceInformation:
+def _deserialize_json(data: dict) -> SequenceInformation:
     out: SequenceInformation = {}  # type: ignore[typeddict-item]
     if data.get("totalReadCount") is not None:
         out["total_read_count"] = data["totalReadCount"]

@@ -13,14 +13,14 @@ RuleParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RuleParameterMap) -> dict:
+def _serialize_json(input_to_serialize: RuleParameterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> RuleParameterMap:
+def _deserialize_json(data: dict) -> RuleParameterMap:
     out: RuleParameterMap = {}
     for key, value in data.items():
         if value is None:

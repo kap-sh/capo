@@ -9,7 +9,7 @@ class NotebookRunError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotebookRunError:
+def _deserialize_json(data: dict) -> NotebookRunError:
     out: NotebookRunError = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

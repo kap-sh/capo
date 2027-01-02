@@ -11,20 +11,20 @@ QueryRefinementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryRefinementList:
+def _deserialize_json(data: list) -> QueryRefinementList:
     import capo_geo_places.types.query_refinement
 
     out: QueryRefinementList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.query_refinement.deserialize_json(item))
+        out.append(capo_geo_places.types.query_refinement._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: QueryRefinementList) -> list[Any]:
+def _redact_sensitive(value: QueryRefinementList) -> list[Any]:
     import capo_geo_places.types.query_refinement
 
     return [
-        capo_geo_places.types.query_refinement.redact_sensitive(item) for item in value
+        capo_geo_places.types.query_refinement._redact_sensitive(item) for item in value
     ]

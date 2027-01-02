@@ -33,7 +33,7 @@ class AccessEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessEntry:
+def _deserialize_json(data: dict) -> AccessEntry:
     out: AccessEntry = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AccessEntry:
     if data.get("kubernetesGroups") is not None:
         import capo_eks.types.string_list
 
-        out["kubernetes_groups"] = capo_eks.types.string_list.deserialize_json(
+        out["kubernetes_groups"] = capo_eks.types.string_list._deserialize_json(
             data["kubernetesGroups"]
         )
     if data.get("accessEntryArn") is not None:
@@ -50,17 +50,19 @@ def deserialize_json(data: dict) -> AccessEntry:
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("username") is not None:
         out["username"] = data["username"]
     if data.get("type") is not None:

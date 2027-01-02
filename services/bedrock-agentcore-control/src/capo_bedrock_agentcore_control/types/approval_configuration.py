@@ -9,13 +9,13 @@ class ApprovalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalConfiguration) -> dict:
+def _serialize_json(value: ApprovalConfiguration) -> dict:
     out: dict = {}
     out["autoApproval"] = value.get("auto_approval", False)
     return out
 
 
-def deserialize_json(data: dict) -> ApprovalConfiguration:
+def _deserialize_json(data: dict) -> ApprovalConfiguration:
     out: ApprovalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("autoApproval") is not None:
         out["auto_approval"] = data["autoApproval"]

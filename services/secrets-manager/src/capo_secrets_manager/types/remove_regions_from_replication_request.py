@@ -17,13 +17,13 @@ class RemoveRegionsFromReplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveRegionsFromReplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveRegionsFromReplicationRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     import capo_secrets_manager.types.remove_replica_region_list_type
 
     out["RemoveReplicaRegions"] = (
-        capo_secrets_manager.types.remove_replica_region_list_type.serialize_aws_json_1_1(
+        capo_secrets_manager.types.remove_replica_region_list_type._serialize_aws_json_1_1(
             value["remove_replica_regions"]
         )
     )

@@ -28,11 +28,11 @@ class PackageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageConfiguration) -> dict:
+def _serialize_json(value: PackageConfiguration) -> dict:
     out: dict = {}
     import capo_opensearch.types.requirement_level
 
-    out["LicenseRequirement"] = capo_opensearch.types.requirement_level.serialize_json(
+    out["LicenseRequirement"] = capo_opensearch.types.requirement_level._serialize_json(
         value["license_requirement"]
     )
     if "license_filepath" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: PackageConfiguration) -> dict:
     import capo_opensearch.types.requirement_level
 
     out["ConfigurationRequirement"] = (
-        capo_opensearch.types.requirement_level.serialize_json(
+        capo_opensearch.types.requirement_level._serialize_json(
             value["configuration_requirement"]
         )
     )
@@ -51,13 +51,13 @@ def serialize_json(value: PackageConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PackageConfiguration:
+def _deserialize_json(data: dict) -> PackageConfiguration:
     out: PackageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LicenseRequirement") is not None:
         import capo_opensearch.types.requirement_level
 
         out["license_requirement"] = (
-            capo_opensearch.types.requirement_level.deserialize_json(
+            capo_opensearch.types.requirement_level._deserialize_json(
                 data["LicenseRequirement"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> PackageConfiguration:
         import capo_opensearch.types.requirement_level
 
         out["configuration_requirement"] = (
-            capo_opensearch.types.requirement_level.deserialize_json(
+            capo_opensearch.types.requirement_level._deserialize_json(
                 data["ConfigurationRequirement"]
             )
         )

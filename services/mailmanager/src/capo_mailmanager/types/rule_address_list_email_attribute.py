@@ -13,18 +13,18 @@ RuleAddressListEmailAttribute: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleAddressListEmailAttribute) -> str:
+def _serialize_aws_json_1_0(value: RuleAddressListEmailAttribute) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RuleAddressListEmailAttribute:
+def _deserialize_aws_json_1_0(data: str) -> RuleAddressListEmailAttribute:
     return cast(RuleAddressListEmailAttribute, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleAddressListEmailAttribute) -> str:
+def _serialize_cbor(value: RuleAddressListEmailAttribute) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RuleAddressListEmailAttribute:
+def _deserialize_cbor(data: str) -> RuleAddressListEmailAttribute:
     return cast(RuleAddressListEmailAttribute, data)

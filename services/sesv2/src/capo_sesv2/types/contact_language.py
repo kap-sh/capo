@@ -9,9 +9,9 @@ ContactLanguage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactLanguage) -> str:
+def _serialize_json(value: ContactLanguage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactLanguage:
+def _deserialize_json(data: str) -> ContactLanguage:
     return cast(ContactLanguage, data)

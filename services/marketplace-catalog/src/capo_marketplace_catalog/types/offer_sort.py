@@ -17,18 +17,18 @@ class OfferSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferSort) -> dict:
+def _serialize_json(value: OfferSort) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_marketplace_catalog.types.offer_sort_by
 
-        out["SortBy"] = capo_marketplace_catalog.types.offer_sort_by.serialize_json(
+        out["SortBy"] = capo_marketplace_catalog.types.offer_sort_by._serialize_json(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_marketplace_catalog.types.sort_order
 
-        out["SortOrder"] = capo_marketplace_catalog.types.sort_order.serialize_json(
+        out["SortOrder"] = capo_marketplace_catalog.types.sort_order._serialize_json(
             value["sort_order"]
         )
     return out

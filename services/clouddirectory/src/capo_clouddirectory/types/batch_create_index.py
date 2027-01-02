@@ -32,12 +32,12 @@ class BatchCreateIndex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateIndex) -> dict:
+def _serialize_json(value: BatchCreateIndex) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.attribute_key_list
 
     out["OrderedIndexedAttributeList"] = (
-        capo_clouddirectory.types.attribute_key_list.serialize_json(
+        capo_clouddirectory.types.attribute_key_list._serialize_json(
             value["ordered_indexed_attribute_list"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_json(value: BatchCreateIndex) -> dict:
         import capo_clouddirectory.types.object_reference
 
         out["ParentReference"] = (
-            capo_clouddirectory.types.object_reference.serialize_json(
+            capo_clouddirectory.types.object_reference._serialize_json(
                 value["parent_reference"]
             )
         )

@@ -46,7 +46,7 @@ class DescribeThesaurusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeThesaurusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeThesaurusResponse:
     out: DescribeThesaurusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeThesaurusResponse:
     if data.get("Status") is not None:
         import capo_kendra.types.thesaurus_status
 
-        out["status"] = capo_kendra.types.thesaurus_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.thesaurus_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -67,13 +67,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeThesaurusResponse:
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("RoleArn") is not None:
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeThesaurusResponse:
     if data.get("SourceS3Path") is not None:
         import capo_kendra.types.s3_path
 
-        out["source_s3_path"] = capo_kendra.types.s3_path.deserialize_aws_json_1_1(
+        out["source_s3_path"] = capo_kendra.types.s3_path._deserialize_aws_json_1_1(
             data["SourceS3Path"]
         )
     if data.get("FileSizeBytes") is not None:

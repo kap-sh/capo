@@ -44,7 +44,7 @@ class UpdateRouterInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRouterInputRequest) -> dict:
+def _serialize_json(value: UpdateRouterInputRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdateRouterInputRequest) -> dict:
         import capo_mediaconnect.types.router_input_configuration
 
         out["configuration"] = (
-            capo_mediaconnect.types.router_input_configuration.serialize_json(
+            capo_mediaconnect.types.router_input_configuration._serialize_json(
                 value["configuration"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: UpdateRouterInputRequest) -> dict:
     if "routing_scope" in value:
         import capo_mediaconnect.types.routing_scope
 
-        out["routingScope"] = capo_mediaconnect.types.routing_scope.serialize_json(
+        out["routingScope"] = capo_mediaconnect.types.routing_scope._serialize_json(
             value["routing_scope"]
         )
     if "tier" in value:
         import capo_mediaconnect.types.router_input_tier
 
-        out["tier"] = capo_mediaconnect.types.router_input_tier.serialize_json(
+        out["tier"] = capo_mediaconnect.types.router_input_tier._serialize_json(
             value["tier"]
         )
     if "transit_encryption" in value:
         import capo_mediaconnect.types.router_input_transit_encryption
 
         out["transitEncryption"] = (
-            capo_mediaconnect.types.router_input_transit_encryption.serialize_json(
+            capo_mediaconnect.types.router_input_transit_encryption._serialize_json(
                 value["transit_encryption"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: UpdateRouterInputRequest) -> dict:
         import capo_mediaconnect.types.maintenance_configuration
 
         out["maintenanceConfiguration"] = (
-            capo_mediaconnect.types.maintenance_configuration.serialize_json(
+            capo_mediaconnect.types.maintenance_configuration._serialize_json(
                 value["maintenance_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateRouterInputRequest) -> dict:
         import capo_mediaconnect.types.router_content_quality_analysis_configuration
 
         out["contentQualityAnalysisConfiguration"] = (
-            capo_mediaconnect.types.router_content_quality_analysis_configuration.serialize_json(
+            capo_mediaconnect.types.router_content_quality_analysis_configuration._serialize_json(
                 value["content_quality_analysis_configuration"]
             )
         )

@@ -10,9 +10,9 @@ DashIsoMpdManifestBandwidthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoMpdManifestBandwidthType) -> str:
+def _serialize_json(value: DashIsoMpdManifestBandwidthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoMpdManifestBandwidthType:
+def _deserialize_json(data: str) -> DashIsoMpdManifestBandwidthType:
     return cast(DashIsoMpdManifestBandwidthType, data)

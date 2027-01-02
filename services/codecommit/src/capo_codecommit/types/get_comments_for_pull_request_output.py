@@ -19,13 +19,13 @@ class GetCommentsForPullRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCommentsForPullRequestOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetCommentsForPullRequestOutput:
     out: GetCommentsForPullRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("commentsForPullRequestData") is not None:
         import capo_codecommit.types.comments_for_pull_request_data
 
         out["comments_for_pull_request_data"] = (
-            capo_codecommit.types.comments_for_pull_request_data.deserialize_aws_json_1_1(
+            capo_codecommit.types.comments_for_pull_request_data._deserialize_aws_json_1_1(
                 data["commentsForPullRequestData"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteIPSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIPSetResponse:
+def _deserialize_json(data: dict) -> DeleteIPSetResponse:
     out: DeleteIPSetResponse = {}  # type: ignore[typeddict-item]
     return out

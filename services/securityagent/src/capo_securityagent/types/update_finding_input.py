@@ -35,7 +35,7 @@ class UpdateFindingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingInput) -> dict:
+def _serialize_json(value: UpdateFindingInput) -> dict:
     out: dict = {}
     out["findingId"] = value["finding_id"]
     out["agentSpaceId"] = value["agent_space_id"]
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateFindingInput) -> dict:
     if "risk_level" in value:
         import capo_securityagent.types.risk_level
 
-        out["riskLevel"] = capo_securityagent.types.risk_level.serialize_json(
+        out["riskLevel"] = capo_securityagent.types.risk_level._serialize_json(
             value["risk_level"]
         )
     if "risk_score" in value:
@@ -60,7 +60,7 @@ def serialize_json(value: UpdateFindingInput) -> dict:
     if "status" in value:
         import capo_securityagent.types.finding_status
 
-        out["status"] = capo_securityagent.types.finding_status.serialize_json(
+        out["status"] = capo_securityagent.types.finding_status._serialize_json(
             value["status"]
         )
     if "customer_note" in value:

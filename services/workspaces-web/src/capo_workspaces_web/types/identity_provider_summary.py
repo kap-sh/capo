@@ -24,7 +24,7 @@ class IdentityProviderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityProviderSummary:
+def _deserialize_json(data: dict) -> IdentityProviderSummary:
     out: IdentityProviderSummary = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderArn") is not None:
         out["identity_provider_arn"] = data["identityProviderArn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> IdentityProviderSummary:
     return out
 
 
-def redact_sensitive(value: IdentityProviderSummary) -> dict[str, Any]:
+def _redact_sensitive(value: IdentityProviderSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_name" in value:
         out["identity_provider_name"] = "*** Sensitive Data Redacted ***"

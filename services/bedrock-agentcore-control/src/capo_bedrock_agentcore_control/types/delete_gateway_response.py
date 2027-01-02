@@ -22,7 +22,7 @@ class DeleteGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGatewayResponse:
+def _deserialize_json(data: dict) -> DeleteGatewayResponse:
     out: DeleteGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DeleteGatewayResponse:
         import capo_bedrock_agentcore_control.types.gateway_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.gateway_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_status._deserialize_json(
                 data["status"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> DeleteGatewayResponse:
         import capo_bedrock_agentcore_control.types.status_reasons
 
         out["status_reasons"] = (
-            capo_bedrock_agentcore_control.types.status_reasons.deserialize_json(
+            capo_bedrock_agentcore_control.types.status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )

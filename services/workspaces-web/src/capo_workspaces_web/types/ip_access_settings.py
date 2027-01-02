@@ -37,7 +37,7 @@ class IpAccessSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IpAccessSettings:
+def _deserialize_json(data: dict) -> IpAccessSettings:
     out: IpAccessSettings = {}  # type: ignore[typeddict-item]
     if data.get("ipAccessSettingsArn") is not None:
         out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]
@@ -47,14 +47,14 @@ def deserialize_json(data: dict) -> IpAccessSettings:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )
     if data.get("ipRules") is not None:
         import capo_workspaces_web.types.ip_rule_list
 
-        out["ip_rules"] = capo_workspaces_web.types.ip_rule_list.deserialize_json(
+        out["ip_rules"] = capo_workspaces_web.types.ip_rule_list._deserialize_json(
             data["ipRules"]
         )
     if data.get("displayName") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> IpAccessSettings:
     if data.get("creationDate") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["creation_date"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("customerManagedKey") is not None:
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> IpAccessSettings:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
+            capo_workspaces_web.types.encryption_context_map._deserialize_json(
                 data["additionalEncryptionContext"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IpAccessSettings) -> dict[str, Any]:
+def _redact_sensitive(value: IpAccessSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_rules" in value:
         out["ip_rules"] = "*** Sensitive Data Redacted ***"

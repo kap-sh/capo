@@ -20,7 +20,7 @@ class ListRegionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRegionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRegionsRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     if "max_results" in value:

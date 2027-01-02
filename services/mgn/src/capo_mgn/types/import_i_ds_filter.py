@@ -9,5 +9,5 @@ ImportIDsFilter: TypeAlias = list["capo_mgn.types.import_id.ImportID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportIDsFilter) -> list:
+def _serialize_json(value: ImportIDsFilter) -> list:
     return list(value)

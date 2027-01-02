@@ -19,9 +19,9 @@ EvaluationFormAiMetricsField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormAiMetricsField) -> str:
+def _serialize_json(value: EvaluationFormAiMetricsField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormAiMetricsField:
+def _deserialize_json(data: str) -> EvaluationFormAiMetricsField:
     return cast(EvaluationFormAiMetricsField, data)

@@ -12,9 +12,9 @@ AbWatermarkingVmaskPreset: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbWatermarkingVmaskPreset) -> str:
+def _serialize_json(value: AbWatermarkingVmaskPreset) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AbWatermarkingVmaskPreset:
+def _deserialize_json(data: str) -> AbWatermarkingVmaskPreset:
     return cast(AbWatermarkingVmaskPreset, data)

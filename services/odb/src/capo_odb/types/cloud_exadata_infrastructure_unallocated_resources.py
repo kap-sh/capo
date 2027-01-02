@@ -31,7 +31,7 @@ class CloudExadataInfrastructureUnallocatedResources(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> CloudExadataInfrastructureUnallocatedResources:
     out: CloudExadataInfrastructureUnallocatedResources = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(
         import capo_odb.types.cloud_autonomous_vm_cluster_resource_details_list
 
         out["cloud_autonomous_vm_clusters"] = (
-            capo_odb.types.cloud_autonomous_vm_cluster_resource_details_list.deserialize_aws_json_1_0(
+            capo_odb.types.cloud_autonomous_vm_cluster_resource_details_list._deserialize_aws_json_1_0(
                 data["cloudAutonomousVmClusters"]
             )
         )

@@ -7,5 +7,5 @@ ExpirationTimestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: float) -> ExpirationTimestamp:
+def _deserialize_json(data: float) -> ExpirationTimestamp:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

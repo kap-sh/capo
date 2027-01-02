@@ -31,7 +31,7 @@ class ListSavingsPlansPurchaseRecommendationGenerationRequest(TypedDict, closed=
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListSavingsPlansPurchaseRecommendationGenerationRequest,
 ) -> dict:
     out: dict = {}
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(
         import capo_cost_explorer.types.generation_status
 
         out["GenerationStatus"] = (
-            capo_cost_explorer.types.generation_status.serialize_aws_json_1_1(
+            capo_cost_explorer.types.generation_status._serialize_aws_json_1_1(
                 value["generation_status"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(
         import capo_cost_explorer.types.recommendation_id_list
 
         out["RecommendationIds"] = (
-            capo_cost_explorer.types.recommendation_id_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.recommendation_id_list._serialize_aws_json_1_1(
                 value["recommendation_ids"]
             )
         )

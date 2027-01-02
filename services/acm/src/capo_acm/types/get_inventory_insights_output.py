@@ -22,7 +22,7 @@ class GetInventoryInsightsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInventoryInsightsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetInventoryInsightsOutput:
     out: GetInventoryInsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CertificateCount") is not None:
         out["certificate_count"] = data["CertificateCount"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetInventoryInsightsOutput:
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("Aggregates") is not None:
         import capo_acm.types.inventory_aggregate_result_list
 
         out["aggregates"] = (
-            capo_acm.types.inventory_aggregate_result_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_aggregate_result_list._deserialize_aws_json_1_1(
                 data["Aggregates"]
             )
         )

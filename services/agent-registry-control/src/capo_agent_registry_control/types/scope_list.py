@@ -6,9 +6,9 @@ ScopeList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeList) -> list:
+def _serialize_json(value: ScopeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ScopeList:
+def _deserialize_json(data: list) -> ScopeList:
     return [item for item in data if item is not None]

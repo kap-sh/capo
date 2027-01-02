@@ -17,30 +17,30 @@ class ImageStandardGenerativeField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageStandardGenerativeField) -> dict:
+def _serialize_json(value: ImageStandardGenerativeField) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.state
 
-    out["state"] = capo_bedrock_data_automation.types.state.serialize_json(
+    out["state"] = capo_bedrock_data_automation.types.state._serialize_json(
         value["state"]
     )
     if "types" in value:
         import capo_bedrock_data_automation.types.image_standard_generative_field_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.image_standard_generative_field_types.serialize_json(
+            capo_bedrock_data_automation.types.image_standard_generative_field_types._serialize_json(
                 value["types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageStandardGenerativeField:
+def _deserialize_json(data: dict) -> ImageStandardGenerativeField:
     out: ImageStandardGenerativeField = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_bedrock_data_automation.types.state
 
-        out["state"] = capo_bedrock_data_automation.types.state.deserialize_json(
+        out["state"] = capo_bedrock_data_automation.types.state._deserialize_json(
             data["state"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ImageStandardGenerativeField:
         import capo_bedrock_data_automation.types.image_standard_generative_field_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.image_standard_generative_field_types.deserialize_json(
+            capo_bedrock_data_automation.types.image_standard_generative_field_types._deserialize_json(
                 data["types"]
             )
         )

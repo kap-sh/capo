@@ -11,7 +11,7 @@ ReportGroupTrendRawDataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReportGroupTrendRawDataList:
+def _deserialize_aws_json_1_1(data: list) -> ReportGroupTrendRawDataList:
     import capo_codebuild.types.report_with_raw_data
 
     out: ReportGroupTrendRawDataList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ReportGroupTrendRawDataList:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.report_with_raw_data.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.report_with_raw_data._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReportGroupTrendRawDataList:
+def _deserialize_cbor(data: list) -> ReportGroupTrendRawDataList:
     import capo_codebuild.types.report_with_raw_data
 
     out: ReportGroupTrendRawDataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.report_with_raw_data.deserialize_cbor(item))
+        out.append(capo_codebuild.types.report_with_raw_data._deserialize_cbor(item))
     return out

@@ -41,13 +41,13 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Record) -> dict:
+def _serialize_aws_json_1_0(value: Record) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_timestream_write.types.dimensions
 
         out["Dimensions"] = (
-            capo_timestream_write.types.dimensions.serialize_aws_json_1_0(
+            capo_timestream_write.types.dimensions._serialize_aws_json_1_0(
                 value["dimensions"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: Record) -> dict:
         import capo_timestream_write.types.measure_value_type
 
         out["MeasureValueType"] = (
-            capo_timestream_write.types.measure_value_type.serialize_aws_json_1_0(
+            capo_timestream_write.types.measure_value_type._serialize_aws_json_1_0(
                 value["measure_value_type"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: Record) -> dict:
     if "time_unit" in value:
         import capo_timestream_write.types.time_unit
 
-        out["TimeUnit"] = capo_timestream_write.types.time_unit.serialize_aws_json_1_0(
+        out["TimeUnit"] = capo_timestream_write.types.time_unit._serialize_aws_json_1_0(
             value["time_unit"]
         )
     if "version" in value:
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: Record) -> dict:
         import capo_timestream_write.types.measure_values
 
         out["MeasureValues"] = (
-            capo_timestream_write.types.measure_values.serialize_aws_json_1_0(
+            capo_timestream_write.types.measure_values._serialize_aws_json_1_0(
                 value["measure_values"]
             )
         )

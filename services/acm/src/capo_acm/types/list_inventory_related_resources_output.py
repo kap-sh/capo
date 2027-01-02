@@ -23,13 +23,13 @@ class ListInventoryRelatedResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInventoryRelatedResourcesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInventoryRelatedResourcesOutput:
     out: ListInventoryRelatedResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("RelatedResources") is not None:
         import capo_acm.types.inventory_related_resource_list
 
         out["related_resources"] = (
-            capo_acm.types.inventory_related_resource_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_related_resource_list._deserialize_aws_json_1_1(
                 data["RelatedResources"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInventoryRelatedResourcesOutput:
         import capo_acm.types.total_count_relation
 
         out["total_count_relation"] = (
-            capo_acm.types.total_count_relation.deserialize_aws_json_1_1(
+            capo_acm.types.total_count_relation._deserialize_aws_json_1_1(
                 data["TotalCountRelation"]
             )
         )

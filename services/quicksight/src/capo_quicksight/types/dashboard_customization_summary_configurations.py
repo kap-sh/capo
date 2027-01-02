@@ -14,7 +14,7 @@ class DashboardCustomizationSummaryConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardCustomizationSummaryConfigurations) -> dict:
+def _serialize_json(value: DashboardCustomizationSummaryConfigurations) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out

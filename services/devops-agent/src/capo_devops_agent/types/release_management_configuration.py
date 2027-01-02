@@ -17,20 +17,20 @@ class ReleaseManagementConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReleaseManagementConfiguration) -> dict:
+def _serialize_json(value: ReleaseManagementConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_devops_agent.types.network_access_configuration
 
     out["networkAccess"] = (
-        capo_devops_agent.types.network_access_configuration.serialize_json(
+        capo_devops_agent.types.network_access_configuration._serialize_json(
             value["network_access"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ReleaseManagementConfiguration:
+def _deserialize_json(data: dict) -> ReleaseManagementConfiguration:
     out: ReleaseManagementConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ReleaseManagementConfiguration:
         import capo_devops_agent.types.network_access_configuration
 
         out["network_access"] = (
-            capo_devops_agent.types.network_access_configuration.deserialize_json(
+            capo_devops_agent.types.network_access_configuration._deserialize_json(
                 data["networkAccess"]
             )
         )

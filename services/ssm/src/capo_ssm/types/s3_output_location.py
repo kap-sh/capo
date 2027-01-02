@@ -20,7 +20,7 @@ class S3OutputLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3OutputLocation) -> dict:
+def _serialize_aws_json_1_1(value: S3OutputLocation) -> dict:
     out: dict = {}
     if "output_s3_region" in value:
         out["OutputS3Region"] = value["output_s3_region"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: S3OutputLocation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3OutputLocation:
+def _deserialize_aws_json_1_1(data: dict) -> S3OutputLocation:
     out: S3OutputLocation = {}  # type: ignore[typeddict-item]
     if data.get("OutputS3Region") is not None:
         out["output_s3_region"] = data["OutputS3Region"]

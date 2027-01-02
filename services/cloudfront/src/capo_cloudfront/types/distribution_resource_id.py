@@ -18,7 +18,7 @@ class DistributionResourceId(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DistributionResourceId, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DistributionResourceId, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "distribution_id" in value:
         SubElement(el, "DistributionId").text = str(value["distribution_id"])

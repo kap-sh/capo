@@ -24,12 +24,12 @@ class ListOnDemandScansRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOnDemandScansRequest) -> dict:
+def _serialize_json(value: ListOnDemandScansRequest) -> dict:
     out: dict = {}
     out["resourceId"] = value["resource_id"]
     import capo_inspector2.types.on_demand_resource_type
 
-    out["resourceType"] = capo_inspector2.types.on_demand_resource_type.serialize_json(
+    out["resourceType"] = capo_inspector2.types.on_demand_resource_type._serialize_json(
         value["resource_type"]
     )
     if "max_results" in value:

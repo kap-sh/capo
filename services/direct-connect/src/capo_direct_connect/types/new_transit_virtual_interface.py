@@ -71,7 +71,7 @@ class NewTransitVirtualInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NewTransitVirtualInterface) -> dict:
+def _serialize_aws_json_1_1(value: NewTransitVirtualInterface) -> dict:
     out: dict = {}
     if "virtual_interface_name" in value:
         out["virtualInterfaceName"] = value["virtual_interface_name"]
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: NewTransitVirtualInterface) -> dict:
         import capo_direct_connect.types.address_family
 
         out["addressFamily"] = (
-            capo_direct_connect.types.address_family.serialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._serialize_aws_json_1_1(
                 value["address_family"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: NewTransitVirtualInterface) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "enable_site_link" in value:
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: NewTransitVirtualInterface) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NewTransitVirtualInterface) -> dict:
+def _serialize_cbor(value: NewTransitVirtualInterface) -> dict:
     out: dict = {}
     if "virtual_interface_name" in value:
         out["virtualInterfaceName"] = value["virtual_interface_name"]
@@ -134,7 +134,7 @@ def serialize_cbor(value: NewTransitVirtualInterface) -> dict:
     if "address_family" in value:
         import capo_direct_connect.types.address_family
 
-        out["addressFamily"] = capo_direct_connect.types.address_family.serialize_cbor(
+        out["addressFamily"] = capo_direct_connect.types.address_family._serialize_cbor(
             value["address_family"]
         )
     if "direct_connect_gateway_id" in value:
@@ -142,7 +142,7 @@ def serialize_cbor(value: NewTransitVirtualInterface) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     if "enable_site_link" in value:
         out["enableSiteLink"] = value["enable_site_link"]
     if "prefix_pool_allocated_count_ipv4" in value:

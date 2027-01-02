@@ -9,5 +9,5 @@ MultipathResilienceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MultipathResilienceMode:
+def _deserialize_json(data: str) -> MultipathResilienceMode:
     return cast(MultipathResilienceMode, data)

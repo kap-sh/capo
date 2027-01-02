@@ -21,7 +21,7 @@ class CustomMetadataSchemaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMetadataSchemaConfiguration) -> dict:
+def _serialize_json(value: CustomMetadataSchemaConfiguration) -> dict:
     out: dict = {}
     if "default_schema" in value:
         out["defaultSchema"] = value["default_schema"]
@@ -29,14 +29,14 @@ def serialize_json(value: CustomMetadataSchemaConfiguration) -> dict:
         import capo_agent_registry_control.types.record_type_schema_override_list
 
         out["recordTypeSchemaOverrides"] = (
-            capo_agent_registry_control.types.record_type_schema_override_list.serialize_json(
+            capo_agent_registry_control.types.record_type_schema_override_list._serialize_json(
                 value["record_type_schema_overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomMetadataSchemaConfiguration:
+def _deserialize_json(data: dict) -> CustomMetadataSchemaConfiguration:
     out: CustomMetadataSchemaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("defaultSchema") is not None:
         out["default_schema"] = data["defaultSchema"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CustomMetadataSchemaConfiguration:
         import capo_agent_registry_control.types.record_type_schema_override_list
 
         out["record_type_schema_overrides"] = (
-            capo_agent_registry_control.types.record_type_schema_override_list.deserialize_json(
+            capo_agent_registry_control.types.record_type_schema_override_list._deserialize_json(
                 data["recordTypeSchemaOverrides"]
             )
         )

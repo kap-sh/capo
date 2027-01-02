@@ -7,9 +7,9 @@ RevenueSummaryDimension: TypeAlias = Literal["PLAN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevenueSummaryDimension) -> str:
+def _serialize_json(value: RevenueSummaryDimension) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RevenueSummaryDimension:
+def _deserialize_json(data: str) -> RevenueSummaryDimension:
     return cast(RevenueSummaryDimension, data)

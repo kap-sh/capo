@@ -40,7 +40,7 @@ class ReportPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportPlan:
+def _deserialize_json(data: dict) -> ReportPlan:
     out: ReportPlan = {}  # type: ignore[typeddict-item]
     if data.get("ReportPlanArn") is not None:
         out["report_plan_arn"] = data["ReportPlanArn"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> ReportPlan:
     if data.get("ReportSetting") is not None:
         import capo_backup.types.report_setting
 
-        out["report_setting"] = capo_backup.types.report_setting.deserialize_json(
+        out["report_setting"] = capo_backup.types.report_setting._deserialize_json(
             data["ReportSetting"]
         )
     if data.get("ReportDeliveryChannel") is not None:
         import capo_backup.types.report_delivery_channel
 
         out["report_delivery_channel"] = (
-            capo_backup.types.report_delivery_channel.deserialize_json(
+            capo_backup.types.report_delivery_channel._deserialize_json(
                 data["ReportDeliveryChannel"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_json(data: dict) -> ReportPlan:
     if data.get("CreationTime") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("LastAttemptedExecutionTime") is not None:
         import capo_backup.types.timestamp
 
         out["last_attempted_execution_time"] = (
-            capo_backup.types.timestamp.deserialize_json(
+            capo_backup.types.timestamp._deserialize_json(
                 data["LastAttemptedExecutionTime"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ReportPlan:
         import capo_backup.types.timestamp
 
         out["last_successful_execution_time"] = (
-            capo_backup.types.timestamp.deserialize_json(
+            capo_backup.types.timestamp._deserialize_json(
                 data["LastSuccessfulExecutionTime"]
             )
         )

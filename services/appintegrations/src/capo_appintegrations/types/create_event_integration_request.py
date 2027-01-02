@@ -31,14 +31,14 @@ class CreateEventIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventIntegrationRequest) -> dict:
+def _serialize_json(value: CreateEventIntegrationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_appintegrations.types.event_filter
 
-    out["EventFilter"] = capo_appintegrations.types.event_filter.serialize_json(
+    out["EventFilter"] = capo_appintegrations.types.event_filter._serialize_json(
         value["event_filter"]
     )
     out["EventBridgeBus"] = value["event_bridge_bus"]
@@ -47,5 +47,5 @@ def serialize_json(value: CreateEventIntegrationRequest) -> dict:
     if "tags" in value:
         import capo_appintegrations.types.tag_map
 
-        out["Tags"] = capo_appintegrations.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appintegrations.types.tag_map._serialize_json(value["tags"])
     return out

@@ -19,18 +19,18 @@ class IntegratedResourceInputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedResourceInputItem) -> dict:
+def _serialize_json(value: IntegratedResourceInputItem) -> dict:
     out: dict = {}
     import capo_securityagent.types.integrated_resource
 
-    out["resource"] = capo_securityagent.types.integrated_resource.serialize_json(
+    out["resource"] = capo_securityagent.types.integrated_resource._serialize_json(
         value["resource"]
     )
     if "capabilities" in value:
         import capo_securityagent.types.provider_resource_capabilities
 
         out["capabilities"] = (
-            capo_securityagent.types.provider_resource_capabilities.serialize_json(
+            capo_securityagent.types.provider_resource_capabilities._serialize_json(
                 value["capabilities"]
             )
         )

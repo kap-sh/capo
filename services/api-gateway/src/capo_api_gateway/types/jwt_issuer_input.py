@@ -22,19 +22,19 @@ class JwtIssuerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwtIssuerInput) -> dict:
+def _serialize_json(value: JwtIssuerInput) -> dict:
     out: dict = {}
     out["issuer"] = value["issuer"]
     import capo_api_gateway.types.list_of_string
 
-    out["audiences"] = capo_api_gateway.types.list_of_string.serialize_json(
+    out["audiences"] = capo_api_gateway.types.list_of_string._serialize_json(
         value["audiences"]
     )
     if "additional_claims" in value:
         import capo_api_gateway.types.list_of_jwt_additional_claim
 
         out["additionalClaims"] = (
-            capo_api_gateway.types.list_of_jwt_additional_claim.serialize_json(
+            capo_api_gateway.types.list_of_jwt_additional_claim._serialize_json(
                 value["additional_claims"]
             )
         )

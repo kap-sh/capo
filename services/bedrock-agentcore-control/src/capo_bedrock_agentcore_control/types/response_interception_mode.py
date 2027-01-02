@@ -9,9 +9,9 @@ ResponseInterceptionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseInterceptionMode) -> str:
+def _serialize_json(value: ResponseInterceptionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResponseInterceptionMode:
+def _deserialize_json(data: str) -> ResponseInterceptionMode:
     return cast(ResponseInterceptionMode, data)

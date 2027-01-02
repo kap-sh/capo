@@ -8,6 +8,6 @@ class GetAccountAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountAliasRequest) -> dict:
+def _serialize_json(value: GetAccountAliasRequest) -> dict:
     out: dict = {}
     return out

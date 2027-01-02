@@ -32,7 +32,7 @@ class CustomVerificationEmailTemplate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CustomVerificationEmailTemplate:
+def _deserialize_query(el: Element) -> CustomVerificationEmailTemplate:
     out: CustomVerificationEmailTemplate = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")
     if child_template_name is not None:

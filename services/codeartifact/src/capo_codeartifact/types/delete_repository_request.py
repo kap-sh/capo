@@ -20,6 +20,6 @@ class DeleteRepositoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRepositoryRequest) -> dict:
+def _serialize_json(value: DeleteRepositoryRequest) -> dict:
     out: dict = {}
     return out

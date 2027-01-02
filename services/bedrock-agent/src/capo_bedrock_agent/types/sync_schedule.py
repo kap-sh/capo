@@ -34,7 +34,7 @@ SyncSchedule: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncSchedule) -> dict:
+def _serialize_json(value: SyncSchedule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SyncSchedule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: SyncSchedule) -> dict:
         import capo_bedrock_agent.types.daily_schedule
 
         return {
-            "daily": capo_bedrock_agent.types.daily_schedule.serialize_json(
+            "daily": capo_bedrock_agent.types.daily_schedule._serialize_json(
                 value["daily"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: SyncSchedule) -> dict:
         import capo_bedrock_agent.types.weekly_schedule
 
         return {
-            "weekly": capo_bedrock_agent.types.weekly_schedule.serialize_json(
+            "weekly": capo_bedrock_agent.types.weekly_schedule._serialize_json(
                 value["weekly"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: SyncSchedule) -> dict:
         import capo_bedrock_agent.types.monthly_schedule
 
         return {
-            "monthly": capo_bedrock_agent.types.monthly_schedule.serialize_json(
+            "monthly": capo_bedrock_agent.types.monthly_schedule._serialize_json(
                 value["monthly"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: SyncSchedule) -> dict:
         raise SerializationError("SyncSchedule: no variant present")
 
 
-def deserialize_json(data: dict) -> SyncSchedule:
+def _deserialize_json(data: dict) -> SyncSchedule:
     if data.get("daily") is not None:
         import capo_bedrock_agent.types.daily_schedule
 
         return {
-            "daily": capo_bedrock_agent.types.daily_schedule.deserialize_json(
+            "daily": capo_bedrock_agent.types.daily_schedule._deserialize_json(
                 data["daily"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SyncSchedule:
         import capo_bedrock_agent.types.weekly_schedule
 
         return {
-            "weekly": capo_bedrock_agent.types.weekly_schedule.deserialize_json(
+            "weekly": capo_bedrock_agent.types.weekly_schedule._deserialize_json(
                 data["weekly"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> SyncSchedule:
         import capo_bedrock_agent.types.monthly_schedule
 
         return {
-            "monthly": capo_bedrock_agent.types.monthly_schedule.deserialize_json(
+            "monthly": capo_bedrock_agent.types.monthly_schedule._deserialize_json(
                 data["monthly"]
             )
         }

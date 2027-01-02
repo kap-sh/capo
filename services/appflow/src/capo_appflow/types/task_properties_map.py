@@ -13,21 +13,21 @@ TaskPropertiesMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TaskPropertiesMap) -> dict:
+def _serialize_json(input_to_serialize: TaskPropertiesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_appflow.types.operator_properties_keys
 
-        out[capo_appflow.types.operator_properties_keys.serialize_json(key)] = value
+        out[capo_appflow.types.operator_properties_keys._serialize_json(key)] = value
     return out
 
 
-def deserialize_json(data: dict) -> TaskPropertiesMap:
+def _deserialize_json(data: dict) -> TaskPropertiesMap:
     out: TaskPropertiesMap = {}
     for key, value in data.items():
         import capo_appflow.types.operator_properties_keys
 
         if value is None:
             continue
-        out[capo_appflow.types.operator_properties_keys.deserialize_json(key)] = value
+        out[capo_appflow.types.operator_properties_keys._deserialize_json(key)] = value
     return out

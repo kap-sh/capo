@@ -17,7 +17,7 @@ class ListBranchesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBranchesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListBranchesInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "next_token" in value:

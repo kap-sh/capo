@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["analytics_configuration"] = (
-            capo_s3.types.analytics_configuration.deserialize_xml(fromstring(payload))
+            capo_s3.types.analytics_configuration._deserialize_xml(fromstring(payload))
         )
     return out
 
@@ -57,7 +57,7 @@ async def async_handle_response(
     out: capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["analytics_configuration"] = (
-            capo_s3.types.analytics_configuration.deserialize_xml(fromstring(payload))
+            capo_s3.types.analytics_configuration._deserialize_xml(fromstring(payload))
         )
     return out
 

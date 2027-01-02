@@ -21,13 +21,13 @@ class DoubleCriteriaCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DoubleCriteriaCondition) -> dict:
+def _serialize_aws_json_1_0(value: DoubleCriteriaCondition) -> dict:
     out: dict = {}
     if "comparison" in value:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.comparison_operator._serialize_aws_json_1_0(
                 value["comparison"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: DoubleCriteriaCondition) -> dict:
         import capo_compute_optimizer_automation.types.double_list
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.double_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.double_list._serialize_aws_json_1_0(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DoubleCriteriaCondition:
+def _deserialize_aws_json_1_0(data: dict) -> DoubleCriteriaCondition:
     out: DoubleCriteriaCondition = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.comparison_operator._deserialize_aws_json_1_0(
                 data["comparison"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> DoubleCriteriaCondition:
         import capo_compute_optimizer_automation.types.double_list
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.double_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.double_list._deserialize_aws_json_1_0(
                 data["values"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_0(data: dict) -> DoubleCriteriaCondition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DoubleCriteriaCondition) -> dict:
+def _serialize_cbor(value: DoubleCriteriaCondition) -> dict:
     out: dict = {}
     if "comparison" in value:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.serialize_cbor(
+            capo_compute_optimizer_automation.types.comparison_operator._serialize_cbor(
                 value["comparison"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: DoubleCriteriaCondition) -> dict:
         import capo_compute_optimizer_automation.types.double_list
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.double_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.double_list._serialize_cbor(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DoubleCriteriaCondition:
+def _deserialize_cbor(data: dict) -> DoubleCriteriaCondition:
     out: DoubleCriteriaCondition = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.deserialize_cbor(
+            capo_compute_optimizer_automation.types.comparison_operator._deserialize_cbor(
                 data["comparison"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> DoubleCriteriaCondition:
         import capo_compute_optimizer_automation.types.double_list
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.double_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.double_list._deserialize_cbor(
                 data["values"]
             )
         )

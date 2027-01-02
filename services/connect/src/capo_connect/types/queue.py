@@ -53,7 +53,7 @@ class Queue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Queue:
+def _deserialize_json(data: dict) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Queue:
         import capo_connect.types.outbound_caller_config
 
         out["outbound_caller_config"] = (
-            capo_connect.types.outbound_caller_config.deserialize_json(
+            capo_connect.types.outbound_caller_config._deserialize_json(
                 data["OutboundCallerConfig"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Queue:
         import capo_connect.types.outbound_email_config
 
         out["outbound_email_config"] = (
-            capo_connect.types.outbound_email_config.deserialize_json(
+            capo_connect.types.outbound_email_config._deserialize_json(
                 data["OutboundEmailConfig"]
             )
         )
@@ -86,15 +86,17 @@ def deserialize_json(data: dict) -> Queue:
     if data.get("Status") is not None:
         import capo_connect.types.queue_status
 
-        out["status"] = capo_connect.types.queue_status.deserialize_json(data["Status"])
+        out["status"] = capo_connect.types.queue_status._deserialize_json(
+            data["Status"]
+        )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

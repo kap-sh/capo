@@ -24,14 +24,14 @@ class Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Configuration) -> dict:
+def _serialize_json(value: Configuration) -> dict:
     out: dict = {}
     out["classification"] = value["classification"]
     if "properties" in value:
         import capo_emr_containers.types.sensitive_properties_map
 
         out["properties"] = (
-            capo_emr_containers.types.sensitive_properties_map.serialize_json(
+            capo_emr_containers.types.sensitive_properties_map._serialize_json(
                 value["properties"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: Configuration) -> dict:
         import capo_emr_containers.types.configuration_list
 
         out["configurations"] = (
-            capo_emr_containers.types.configuration_list.serialize_json(
+            capo_emr_containers.types.configuration_list._serialize_json(
                 value["configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Configuration:
+def _deserialize_json(data: dict) -> Configuration:
     out: Configuration = {}  # type: ignore[typeddict-item]
     if data.get("classification") is not None:
         out["classification"] = data["classification"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_emr_containers.types.sensitive_properties_map
 
         out["properties"] = (
-            capo_emr_containers.types.sensitive_properties_map.deserialize_json(
+            capo_emr_containers.types.sensitive_properties_map._deserialize_json(
                 data["properties"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_emr_containers.types.configuration_list
 
         out["configurations"] = (
-            capo_emr_containers.types.configuration_list.deserialize_json(
+            capo_emr_containers.types.configuration_list._deserialize_json(
                 data["configurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Configuration) -> dict[str, Any]:
+def _redact_sensitive(value: Configuration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties" in value:
         out["properties"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: Configuration) -> dict[str, Any]:
         import capo_emr_containers.types.configuration_list
 
         out["configurations"] = (
-            capo_emr_containers.types.configuration_list.redact_sensitive(
+            capo_emr_containers.types.configuration_list._redact_sensitive(
                 value["configurations"]
             )
         )

@@ -23,7 +23,7 @@ class NFSFileShareDefaults(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NFSFileShareDefaults) -> dict:
+def _serialize_aws_json_1_1(value: NFSFileShareDefaults) -> dict:
     out: dict = {}
     if "file_mode" in value:
         out["FileMode"] = value["file_mode"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: NFSFileShareDefaults) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NFSFileShareDefaults:
+def _deserialize_aws_json_1_1(data: dict) -> NFSFileShareDefaults:
     out: NFSFileShareDefaults = {}  # type: ignore[typeddict-item]
     if data.get("FileMode") is not None:
         out["file_mode"] = data["FileMode"]

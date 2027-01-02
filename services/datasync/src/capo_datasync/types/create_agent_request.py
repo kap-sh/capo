@@ -31,7 +31,7 @@ class CreateAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAgentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAgentRequest) -> dict:
     out: dict = {}
     out["ActivationKey"] = value["activation_key"]
     if "agent_name" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: CreateAgentRequest) -> dict:
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "vpc_endpoint_id" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: CreateAgentRequest) -> dict:
         import capo_datasync.types.pl_subnet_arn_list
 
         out["SubnetArns"] = (
-            capo_datasync.types.pl_subnet_arn_list.serialize_aws_json_1_1(
+            capo_datasync.types.pl_subnet_arn_list._serialize_aws_json_1_1(
                 value["subnet_arns"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: CreateAgentRequest) -> dict:
         import capo_datasync.types.pl_security_group_arn_list
 
         out["SecurityGroupArns"] = (
-            capo_datasync.types.pl_security_group_arn_list.serialize_aws_json_1_1(
+            capo_datasync.types.pl_security_group_arn_list._serialize_aws_json_1_1(
                 value["security_group_arns"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateAgentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAgentRequest) -> dict:
+def _serialize_cbor(value: CreateAgentRequest) -> dict:
     out: dict = {}
     out["ActivationKey"] = value["activation_key"]
     if "agent_name" in value:
@@ -72,20 +72,20 @@ def serialize_cbor(value: CreateAgentRequest) -> dict:
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     if "vpc_endpoint_id" in value:
         out["VpcEndpointId"] = value["vpc_endpoint_id"]
     if "subnet_arns" in value:
         import capo_datasync.types.pl_subnet_arn_list
 
-        out["SubnetArns"] = capo_datasync.types.pl_subnet_arn_list.serialize_cbor(
+        out["SubnetArns"] = capo_datasync.types.pl_subnet_arn_list._serialize_cbor(
             value["subnet_arns"]
         )
     if "security_group_arns" in value:
         import capo_datasync.types.pl_security_group_arn_list
 
         out["SecurityGroupArns"] = (
-            capo_datasync.types.pl_security_group_arn_list.serialize_cbor(
+            capo_datasync.types.pl_security_group_arn_list._serialize_cbor(
                 value["security_group_arns"]
             )
         )

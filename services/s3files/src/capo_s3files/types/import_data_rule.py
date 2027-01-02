@@ -18,17 +18,17 @@ class ImportDataRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportDataRule) -> dict:
+def _serialize_json(value: ImportDataRule) -> dict:
     out: dict = {}
     out["prefix"] = value["prefix"]
     import capo_s3files.types.import_trigger
 
-    out["trigger"] = capo_s3files.types.import_trigger.serialize_json(value["trigger"])
+    out["trigger"] = capo_s3files.types.import_trigger._serialize_json(value["trigger"])
     out["sizeLessThan"] = value["size_less_than"]
     return out
 
 
-def deserialize_json(data: dict) -> ImportDataRule:
+def _deserialize_json(data: dict) -> ImportDataRule:
     out: ImportDataRule = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:
         out["prefix"] = data["prefix"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ImportDataRule:
     if data.get("trigger") is not None:
         import capo_s3files.types.import_trigger
 
-        out["trigger"] = capo_s3files.types.import_trigger.deserialize_json(
+        out["trigger"] = capo_s3files.types.import_trigger._deserialize_json(
             data["trigger"]
         )
     else:

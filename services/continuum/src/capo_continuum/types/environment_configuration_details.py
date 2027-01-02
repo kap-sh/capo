@@ -21,13 +21,13 @@ class EnvironmentConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentConfigurationDetails:
+def _deserialize_json(data: dict) -> EnvironmentConfigurationDetails:
     out: EnvironmentConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("codeConfiguration") is not None:
         import capo_continuum.types.code_configuration_details
 
         out["code_configuration"] = (
-            capo_continuum.types.code_configuration_details.deserialize_json(
+            capo_continuum.types.code_configuration_details._deserialize_json(
                 data["codeConfiguration"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EnvironmentConfigurationDetails:
         import capo_continuum.types.pentest_configuration_details
 
         out["pentest_configuration"] = (
-            capo_continuum.types.pentest_configuration_details.deserialize_json(
+            capo_continuum.types.pentest_configuration_details._deserialize_json(
                 data["pentestConfiguration"]
             )
         )

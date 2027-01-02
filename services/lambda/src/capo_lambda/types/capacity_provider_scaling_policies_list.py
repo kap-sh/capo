@@ -11,18 +11,18 @@ CapacityProviderScalingPoliciesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderScalingPoliciesList) -> list:
+def _serialize_json(value: CapacityProviderScalingPoliciesList) -> list:
     import capo_lambda.types.target_tracking_scaling_policy
 
     out: list = []
     for item in value:
         out.append(
-            capo_lambda.types.target_tracking_scaling_policy.serialize_json(item)
+            capo_lambda.types.target_tracking_scaling_policy._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CapacityProviderScalingPoliciesList:
+def _deserialize_json(data: list) -> CapacityProviderScalingPoliciesList:
     import capo_lambda.types.target_tracking_scaling_policy
 
     out: CapacityProviderScalingPoliciesList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CapacityProviderScalingPoliciesList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.target_tracking_scaling_policy.deserialize_json(item)
+            capo_lambda.types.target_tracking_scaling_policy._deserialize_json(item)
         )
     return out

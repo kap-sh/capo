@@ -11,12 +11,12 @@ DomainNameConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainNameConfigs:
+def _deserialize_json(data: list) -> DomainNameConfigs:
     import capo_appsync.types.domain_name_config
 
     out: DomainNameConfigs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appsync.types.domain_name_config.deserialize_json(item))
+        out.append(capo_appsync.types.domain_name_config._deserialize_json(item))
     return out

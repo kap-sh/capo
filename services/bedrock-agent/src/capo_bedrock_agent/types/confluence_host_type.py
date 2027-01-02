@@ -6,9 +6,9 @@ ConfluenceHostType: TypeAlias = Literal["SAAS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceHostType) -> str:
+def _serialize_json(value: ConfluenceHostType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfluenceHostType:
+def _deserialize_json(data: str) -> ConfluenceHostType:
     return cast(ConfluenceHostType, data)

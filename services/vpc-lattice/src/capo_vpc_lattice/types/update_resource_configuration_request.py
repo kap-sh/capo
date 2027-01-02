@@ -27,13 +27,13 @@ class UpdateResourceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateResourceConfigurationRequest) -> dict:
     out: dict = {}
     if "resource_configuration_definition" in value:
         import capo_vpc_lattice.types.resource_configuration_definition
 
         out["resourceConfigurationDefinition"] = (
-            capo_vpc_lattice.types.resource_configuration_definition.serialize_json(
+            capo_vpc_lattice.types.resource_configuration_definition._serialize_json(
                 value["resource_configuration_definition"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateResourceConfigurationRequest) -> dict:
     if "port_ranges" in value:
         import capo_vpc_lattice.types.port_range_list
 
-        out["portRanges"] = capo_vpc_lattice.types.port_range_list.serialize_json(
+        out["portRanges"] = capo_vpc_lattice.types.port_range_list._serialize_json(
             value["port_ranges"]
         )
     return out

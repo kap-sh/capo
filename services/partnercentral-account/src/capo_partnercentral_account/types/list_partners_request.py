@@ -17,7 +17,7 @@ class ListPartnersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPartnersRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListPartnersRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "next_token" in value:

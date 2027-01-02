@@ -17,7 +17,7 @@ class RoutingRuleMatchHeaderValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRuleMatchHeaderValue) -> dict:
+def _serialize_json(value: RoutingRuleMatchHeaderValue) -> dict:
     out: dict = {}
     if "header" in value:
         out["header"] = value["header"]
@@ -26,7 +26,7 @@ def serialize_json(value: RoutingRuleMatchHeaderValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoutingRuleMatchHeaderValue:
+def _deserialize_json(data: dict) -> RoutingRuleMatchHeaderValue:
     out: RoutingRuleMatchHeaderValue = {}  # type: ignore[typeddict-item]
     if data.get("header") is not None:
         out["header"] = data["header"]

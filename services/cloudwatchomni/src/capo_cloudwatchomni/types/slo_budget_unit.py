@@ -10,5 +10,5 @@ SloBudgetUnit: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> SloBudgetUnit:
+def _deserialize_cbor(data: str) -> SloBudgetUnit:
     return cast(SloBudgetUnit, data)

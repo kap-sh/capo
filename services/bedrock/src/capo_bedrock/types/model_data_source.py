@@ -19,7 +19,7 @@ ModelDataSource: TypeAlias = ModelDataSourceS3DataSourceMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelDataSource) -> dict:
+def _serialize_json(value: ModelDataSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ModelDataSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ModelDataSource) -> dict:
         import capo_bedrock.types.s3_data_source
 
         return {
-            "s3DataSource": capo_bedrock.types.s3_data_source.serialize_json(
+            "s3DataSource": capo_bedrock.types.s3_data_source._serialize_json(
                 value["s3DataSource"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ModelDataSource) -> dict:
         raise SerializationError("ModelDataSource: no variant present")
 
 
-def deserialize_json(data: dict) -> ModelDataSource:
+def _deserialize_json(data: dict) -> ModelDataSource:
     if data.get("s3DataSource") is not None:
         import capo_bedrock.types.s3_data_source
 
         return {
-            "s3DataSource": capo_bedrock.types.s3_data_source.deserialize_json(
+            "s3DataSource": capo_bedrock.types.s3_data_source._deserialize_json(
                 data["s3DataSource"]
             )
         }

@@ -23,7 +23,7 @@ class DefaultVocabulary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DefaultVocabulary:
+def _deserialize_json(data: dict) -> DefaultVocabulary:
     out: DefaultVocabulary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> DefaultVocabulary:
         import capo_connect.types.vocabulary_language_code
 
         out["language_code"] = (
-            capo_connect.types.vocabulary_language_code.deserialize_json(
+            capo_connect.types.vocabulary_language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )

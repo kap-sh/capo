@@ -11,7 +11,7 @@ AssistantAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssistantAssociationSummaryList:
+def _deserialize_json(data: list) -> AssistantAssociationSummaryList:
     import capo_wisdom.types.assistant_association_summary
 
     out: AssistantAssociationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssistantAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_wisdom.types.assistant_association_summary.deserialize_json(item)
+            capo_wisdom.types.assistant_association_summary._deserialize_json(item)
         )
     return out

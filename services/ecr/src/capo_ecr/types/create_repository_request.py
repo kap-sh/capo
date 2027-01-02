@@ -40,7 +40,7 @@ class CreateRepositoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -48,12 +48,12 @@ def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
     if "tags" in value:
         import capo_ecr.types.tag_list
 
-        out["tags"] = capo_ecr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "image_tag_mutability" in value:
         import capo_ecr.types.image_tag_mutability
 
         out["imageTagMutability"] = (
-            capo_ecr.types.image_tag_mutability.serialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability._serialize_aws_json_1_1(
                 value["image_tag_mutability"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
         import capo_ecr.types.image_tag_mutability_exclusion_filters
 
         out["imageTagMutabilityExclusionFilters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.serialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability_exclusion_filters._serialize_aws_json_1_1(
                 value["image_tag_mutability_exclusion_filters"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
         import capo_ecr.types.image_scanning_configuration
 
         out["imageScanningConfiguration"] = (
-            capo_ecr.types.image_scanning_configuration.serialize_aws_json_1_1(
+            capo_ecr.types.image_scanning_configuration._serialize_aws_json_1_1(
                 value["image_scanning_configuration"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
         import capo_ecr.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_ecr.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_ecr.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )

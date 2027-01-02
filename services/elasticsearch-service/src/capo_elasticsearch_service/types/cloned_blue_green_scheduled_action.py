@@ -21,13 +21,13 @@ class ClonedBlueGreenScheduledAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClonedBlueGreenScheduledAction:
+def _deserialize_json(data: dict) -> ClonedBlueGreenScheduledAction:
     out: ClonedBlueGreenScheduledAction = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_elasticsearch_service.types.cloned_blue_green_scheduled_action_type
 
         out["action"] = (
-            capo_elasticsearch_service.types.cloned_blue_green_scheduled_action_type.deserialize_json(
+            capo_elasticsearch_service.types.cloned_blue_green_scheduled_action_type._deserialize_json(
                 data["Action"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ClonedBlueGreenScheduledAction:
         import capo_elasticsearch_service.types.update_timestamp
 
         out["scheduled_time"] = (
-            capo_elasticsearch_service.types.update_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.update_timestamp._deserialize_json(
                 data["ScheduledTime"]
             )
         )

@@ -60,7 +60,7 @@ class VcenterClientResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVcenterClient")
         )
         input_: capo_mgn.types.delete_vcenter_client_request.DeleteVcenterClientRequest = {
@@ -114,11 +114,11 @@ class VcenterClientResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_vcenter_clients_response
 
-            return capo_mgn.types.describe_vcenter_clients_response.redact_sensitive(
+            return capo_mgn.types.describe_vcenter_clients_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeVcenterClients", redact_output=_redact_output),
         )
@@ -172,7 +172,7 @@ class AsyncVcenterClientResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVcenterClient")
         )
         input_: capo_mgn.types.delete_vcenter_client_request.DeleteVcenterClientRequest = {
@@ -227,11 +227,11 @@ class AsyncVcenterClientResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_vcenter_clients_response
 
-            return capo_mgn.types.describe_vcenter_clients_response.redact_sensitive(
+            return capo_mgn.types.describe_vcenter_clients_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeVcenterClients", redact_output=_redact_output),
         )

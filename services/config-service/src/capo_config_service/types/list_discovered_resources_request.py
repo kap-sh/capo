@@ -31,12 +31,12 @@ class ListDiscoveredResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.resource_type
 
     out["resourceType"] = (
-        capo_config_service.types.resource_type.serialize_aws_json_1_1(
+        capo_config_service.types.resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
         import capo_config_service.types.resource_id_list
 
         out["resourceIds"] = (
-            capo_config_service.types.resource_id_list.serialize_aws_json_1_1(
+            capo_config_service.types.resource_id_list._serialize_aws_json_1_1(
                 value["resource_ids"]
             )
         )

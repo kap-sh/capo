@@ -11,12 +11,12 @@ AssociatedGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedGroups:
+def _deserialize_json(data: list) -> AssociatedGroups:
     import capo_qbusiness.types.associated_group
 
     out: AssociatedGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.associated_group.deserialize_json(item))
+        out.append(capo_qbusiness.types.associated_group._deserialize_json(item))
     return out

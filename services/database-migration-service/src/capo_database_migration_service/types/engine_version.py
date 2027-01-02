@@ -41,7 +41,7 @@ class EngineVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
+def _deserialize_aws_json_1_1(data: dict) -> EngineVersion:
     out: EngineVersion = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
         import capo_database_migration_service.types.release_status_values
 
         out["release_status"] = (
-            capo_database_migration_service.types.release_status_values.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.release_status_values._deserialize_aws_json_1_1(
                 data["ReleaseStatus"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
         import capo_database_migration_service.types.t_stamp
 
         out["launch_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["LaunchDate"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
         import capo_database_migration_service.types.t_stamp
 
         out["auto_upgrade_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["AutoUpgradeDate"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
         import capo_database_migration_service.types.t_stamp
 
         out["deprecation_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["DeprecationDate"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
         import capo_database_migration_service.types.t_stamp
 
         out["force_upgrade_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ForceUpgradeDate"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
         import capo_database_migration_service.types.available_upgrades_list
 
         out["available_upgrades"] = (
-            capo_database_migration_service.types.available_upgrades_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.available_upgrades_list._deserialize_aws_json_1_1(
                 data["AvailableUpgrades"]
             )
         )

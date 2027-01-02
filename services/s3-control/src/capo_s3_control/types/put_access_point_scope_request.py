@@ -22,8 +22,10 @@ class PutAccessPointScopeRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutAccessPointScopeRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: PutAccessPointScopeRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.scope
 
-    capo_s3_control.types.scope.serialize_xml(value["scope"], el, "Scope")
+    capo_s3_control.types.scope._serialize_xml(value["scope"], el, "Scope")

@@ -19,27 +19,27 @@ class CampaignHook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignHook) -> dict:
+def _serialize_json(value: CampaignHook) -> dict:
     out: dict = {}
     if "lambda_function_name" in value:
         out["LambdaFunctionName"] = value["lambda_function_name"]
     if "mode" in value:
         import capo_pinpoint.types.mode
 
-        out["Mode"] = capo_pinpoint.types.mode.serialize_json(value["mode"])
+        out["Mode"] = capo_pinpoint.types.mode._serialize_json(value["mode"])
     if "web_url" in value:
         out["WebUrl"] = value["web_url"]
     return out
 
 
-def deserialize_json(data: dict) -> CampaignHook:
+def _deserialize_json(data: dict) -> CampaignHook:
     out: CampaignHook = {}  # type: ignore[typeddict-item]
     if data.get("LambdaFunctionName") is not None:
         out["lambda_function_name"] = data["LambdaFunctionName"]
     if data.get("Mode") is not None:
         import capo_pinpoint.types.mode
 
-        out["mode"] = capo_pinpoint.types.mode.deserialize_json(data["Mode"])
+        out["mode"] = capo_pinpoint.types.mode._deserialize_json(data["Mode"])
     if data.get("WebUrl") is not None:
         out["web_url"] = data["WebUrl"]
     return out

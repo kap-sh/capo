@@ -35,26 +35,26 @@ class AdBreak(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdBreak) -> dict:
+def _serialize_json(value: AdBreak) -> dict:
     out: dict = {}
     if "message_type" in value:
         import capo_mediatailor.types.message_type
 
-        out["MessageType"] = capo_mediatailor.types.message_type.serialize_json(
+        out["MessageType"] = capo_mediatailor.types.message_type._serialize_json(
             value["message_type"]
         )
     out["OffsetMillis"] = value.get("offset_millis", 0)
     if "slate" in value:
         import capo_mediatailor.types.slate_source
 
-        out["Slate"] = capo_mediatailor.types.slate_source.serialize_json(
+        out["Slate"] = capo_mediatailor.types.slate_source._serialize_json(
             value["slate"]
         )
     if "splice_insert_message" in value:
         import capo_mediatailor.types.splice_insert_message
 
         out["SpliceInsertMessage"] = (
-            capo_mediatailor.types.splice_insert_message.serialize_json(
+            capo_mediatailor.types.splice_insert_message._serialize_json(
                 value["splice_insert_message"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: AdBreak) -> dict:
         import capo_mediatailor.types.time_signal_message
 
         out["TimeSignalMessage"] = (
-            capo_mediatailor.types.time_signal_message.serialize_json(
+            capo_mediatailor.types.time_signal_message._serialize_json(
                 value["time_signal_message"]
             )
         )
@@ -70,19 +70,19 @@ def serialize_json(value: AdBreak) -> dict:
         import capo_mediatailor.types.ad_break_metadata_list
 
         out["AdBreakMetadata"] = (
-            capo_mediatailor.types.ad_break_metadata_list.serialize_json(
+            capo_mediatailor.types.ad_break_metadata_list._serialize_json(
                 value["ad_break_metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdBreak:
+def _deserialize_json(data: dict) -> AdBreak:
     out: AdBreak = {}  # type: ignore[typeddict-item]
     if data.get("MessageType") is not None:
         import capo_mediatailor.types.message_type
 
-        out["message_type"] = capo_mediatailor.types.message_type.deserialize_json(
+        out["message_type"] = capo_mediatailor.types.message_type._deserialize_json(
             data["MessageType"]
         )
     if data.get("OffsetMillis") is not None:
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> AdBreak:
     if data.get("Slate") is not None:
         import capo_mediatailor.types.slate_source
 
-        out["slate"] = capo_mediatailor.types.slate_source.deserialize_json(
+        out["slate"] = capo_mediatailor.types.slate_source._deserialize_json(
             data["Slate"]
         )
     if data.get("SpliceInsertMessage") is not None:
         import capo_mediatailor.types.splice_insert_message
 
         out["splice_insert_message"] = (
-            capo_mediatailor.types.splice_insert_message.deserialize_json(
+            capo_mediatailor.types.splice_insert_message._deserialize_json(
                 data["SpliceInsertMessage"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AdBreak:
         import capo_mediatailor.types.time_signal_message
 
         out["time_signal_message"] = (
-            capo_mediatailor.types.time_signal_message.deserialize_json(
+            capo_mediatailor.types.time_signal_message._deserialize_json(
                 data["TimeSignalMessage"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> AdBreak:
         import capo_mediatailor.types.ad_break_metadata_list
 
         out["ad_break_metadata"] = (
-            capo_mediatailor.types.ad_break_metadata_list.deserialize_json(
+            capo_mediatailor.types.ad_break_metadata_list._deserialize_json(
                 data["AdBreakMetadata"]
             )
         )

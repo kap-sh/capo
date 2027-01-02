@@ -20,7 +20,7 @@ class ListResourcePoliciesRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourcePoliciesRequest) -> dict:
+def _serialize_cbor(value: ListResourcePoliciesRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "next_token" in value:

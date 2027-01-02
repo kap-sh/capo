@@ -11,10 +11,10 @@ HistoricalMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistoricalMetrics) -> list:
+def _serialize_json(value: HistoricalMetrics) -> list:
     import capo_connect.types.historical_metric
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.historical_metric.serialize_json(item))
+        out.append(capo_connect.types.historical_metric._serialize_json(item))
     return out

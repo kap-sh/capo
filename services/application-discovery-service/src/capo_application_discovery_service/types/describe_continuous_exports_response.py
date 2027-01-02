@@ -21,13 +21,13 @@ class DescribeContinuousExportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeContinuousExportsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeContinuousExportsResponse:
     out: DescribeContinuousExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("descriptions") is not None:
         import capo_application_discovery_service.types.continuous_export_descriptions
 
         out["descriptions"] = (
-            capo_application_discovery_service.types.continuous_export_descriptions.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.continuous_export_descriptions._deserialize_aws_json_1_1(
                 data["descriptions"]
             )
         )

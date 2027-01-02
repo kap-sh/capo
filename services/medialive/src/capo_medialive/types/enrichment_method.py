@@ -7,9 +7,9 @@ EnrichmentMethod: TypeAlias = Literal["SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS",
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentMethod) -> str:
+def _serialize_json(value: EnrichmentMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnrichmentMethod:
+def _deserialize_json(data: str) -> EnrichmentMethod:
     return cast(EnrichmentMethod, data)

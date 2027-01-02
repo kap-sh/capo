@@ -26,26 +26,26 @@ class StartArchiveSearchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartArchiveSearchRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartArchiveSearchRequest) -> dict:
     out: dict = {}
     out["ArchiveId"] = value["archive_id"]
     if "filters" in value:
         import capo_mailmanager.types.archive_filters
 
-        out["Filters"] = capo_mailmanager.types.archive_filters.serialize_aws_json_1_0(
+        out["Filters"] = capo_mailmanager.types.archive_filters._serialize_aws_json_1_0(
             value["filters"]
         )
     import capo_mailmanager.types._prelude.timestamp
 
     out["FromTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_mailmanager.types._prelude.timestamp._serialize_aws_json_1_0(
             value["from_timestamp"]
         )
     )
     import capo_mailmanager.types._prelude.timestamp
 
     out["ToTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_mailmanager.types._prelude.timestamp._serialize_aws_json_1_0(
             value["to_timestamp"]
         )
     )
@@ -54,23 +54,23 @@ def serialize_aws_json_1_0(value: StartArchiveSearchRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartArchiveSearchRequest) -> dict:
+def _serialize_cbor(value: StartArchiveSearchRequest) -> dict:
     out: dict = {}
     out["ArchiveId"] = value["archive_id"]
     if "filters" in value:
         import capo_mailmanager.types.archive_filters
 
-        out["Filters"] = capo_mailmanager.types.archive_filters.serialize_cbor(
+        out["Filters"] = capo_mailmanager.types.archive_filters._serialize_cbor(
             value["filters"]
         )
     import capo_mailmanager.types._prelude.timestamp
 
-    out["FromTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
+    out["FromTimestamp"] = capo_mailmanager.types._prelude.timestamp._serialize_cbor(
         value["from_timestamp"]
     )
     import capo_mailmanager.types._prelude.timestamp
 
-    out["ToTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
+    out["ToTimestamp"] = capo_mailmanager.types._prelude.timestamp._serialize_cbor(
         value["to_timestamp"]
     )
     out["MaxResults"] = value["max_results"]

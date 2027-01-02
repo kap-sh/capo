@@ -24,7 +24,7 @@ class ResiliencyScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResiliencyScore:
+def _deserialize_json(data: dict) -> ResiliencyScore:
     out: ResiliencyScore = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ResiliencyScore:
         import capo_resiliencehub.types.disruption_resiliency_score
 
         out["disruption_score"] = (
-            capo_resiliencehub.types.disruption_resiliency_score.deserialize_json(
+            capo_resiliencehub.types.disruption_resiliency_score._deserialize_json(
                 data["disruptionScore"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ResiliencyScore:
         import capo_resiliencehub.types.scoring_component_resiliency_scores
 
         out["component_score"] = (
-            capo_resiliencehub.types.scoring_component_resiliency_scores.deserialize_json(
+            capo_resiliencehub.types.scoring_component_resiliency_scores._deserialize_json(
                 data["componentScore"]
             )
         )

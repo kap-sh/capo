@@ -26,7 +26,7 @@ class Captions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Captions) -> dict:
+def _serialize_json(value: Captions) -> dict:
     out: dict = {}
     if "merge_policy" in value:
         out["MergePolicy"] = value["merge_policy"]
@@ -34,7 +34,7 @@ def serialize_json(value: Captions) -> dict:
         import capo_elastic_transcoder.types.caption_sources
 
         out["CaptionSources"] = (
-            capo_elastic_transcoder.types.caption_sources.serialize_json(
+            capo_elastic_transcoder.types.caption_sources._serialize_json(
                 value["caption_sources"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: Captions) -> dict:
         import capo_elastic_transcoder.types.caption_formats
 
         out["CaptionFormats"] = (
-            capo_elastic_transcoder.types.caption_formats.serialize_json(
+            capo_elastic_transcoder.types.caption_formats._serialize_json(
                 value["caption_formats"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Captions:
+def _deserialize_json(data: dict) -> Captions:
     out: Captions = {}  # type: ignore[typeddict-item]
     if data.get("MergePolicy") is not None:
         out["merge_policy"] = data["MergePolicy"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Captions:
         import capo_elastic_transcoder.types.caption_sources
 
         out["caption_sources"] = (
-            capo_elastic_transcoder.types.caption_sources.deserialize_json(
+            capo_elastic_transcoder.types.caption_sources._deserialize_json(
                 data["CaptionSources"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Captions:
         import capo_elastic_transcoder.types.caption_formats
 
         out["caption_formats"] = (
-            capo_elastic_transcoder.types.caption_formats.deserialize_json(
+            capo_elastic_transcoder.types.caption_formats._deserialize_json(
                 data["CaptionFormats"]
             )
         )

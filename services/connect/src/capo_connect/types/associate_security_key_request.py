@@ -20,7 +20,7 @@ class AssociateSecurityKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSecurityKeyRequest) -> dict:
+def _serialize_json(value: AssociateSecurityKeyRequest) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "client_token" in value:

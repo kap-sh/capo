@@ -14,7 +14,7 @@ class CreateProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateProtectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateProtectionResponse:
     out: CreateProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionId") is not None:
         out["protection_id"] = data["ProtectionId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateProtectionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateProtectionResponse:
+def _deserialize_cbor(data: dict) -> CreateProtectionResponse:
     out: CreateProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionId") is not None:
         out["protection_id"] = data["ProtectionId"]

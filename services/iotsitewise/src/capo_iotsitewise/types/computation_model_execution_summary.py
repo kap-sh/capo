@@ -13,7 +13,7 @@ ComputationModelExecutionSummary: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputationModelExecutionSummary:
+def _deserialize_json(data: dict) -> ComputationModelExecutionSummary:
     out: ComputationModelExecutionSummary = {}
     for key, value in data.items():
         if value is None:

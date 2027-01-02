@@ -26,7 +26,7 @@ class GetSavingsPlansPurchaseRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetSavingsPlansPurchaseRecommendationResponse:
     out: GetSavingsPlansPurchaseRecommendationResponse = {}  # type: ignore[typeddict-item]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(
         import capo_cost_explorer.types.savings_plans_purchase_recommendation_metadata
 
         out["metadata"] = (
-            capo_cost_explorer.types.savings_plans_purchase_recommendation_metadata.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_purchase_recommendation_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(
         import capo_cost_explorer.types.savings_plans_purchase_recommendation
 
         out["savings_plans_purchase_recommendation"] = (
-            capo_cost_explorer.types.savings_plans_purchase_recommendation.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_purchase_recommendation._deserialize_aws_json_1_1(
                 data["SavingsPlansPurchaseRecommendation"]
             )
         )

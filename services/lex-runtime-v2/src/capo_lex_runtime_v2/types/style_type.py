@@ -10,9 +10,9 @@ StyleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StyleType) -> str:
+def _serialize_json(value: StyleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StyleType:
+def _deserialize_json(data: str) -> StyleType:
     return cast(StyleType, data)

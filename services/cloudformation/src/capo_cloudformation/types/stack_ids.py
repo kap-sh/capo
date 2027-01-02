@@ -11,14 +11,14 @@ StackIds: TypeAlias = list["capo_cloudformation.types.stack_id.StackId"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackIds:
+def _deserialize_query(el: Element) -> StackIds:
     out: StackIds = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> StackIds:
+def _deserialize_query_flat(parent: Element, tag: str) -> StackIds:
     out: StackIds = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

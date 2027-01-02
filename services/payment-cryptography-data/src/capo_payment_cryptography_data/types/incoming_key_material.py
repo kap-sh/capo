@@ -23,7 +23,7 @@ IncomingKeyMaterial: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncomingKeyMaterial) -> dict:
+def _serialize_json(value: IncomingKeyMaterial) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IncomingKeyMaterial: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: IncomingKeyMaterial) -> dict:
         import capo_payment_cryptography_data.types.incoming_diffie_hellman_tr31_key_block
 
         return {
-            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography_data.types.incoming_diffie_hellman_tr31_key_block.serialize_json(
+            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography_data.types.incoming_diffie_hellman_tr31_key_block._serialize_json(
                 value["DiffieHellmanTr31KeyBlock"]
             )
         }
@@ -40,13 +40,13 @@ def serialize_json(value: IncomingKeyMaterial) -> dict:
         raise SerializationError("IncomingKeyMaterial: no variant present")
 
 
-def redact_sensitive(value: IncomingKeyMaterial) -> dict[str, Any]:
+def _redact_sensitive(value: IncomingKeyMaterial) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "DiffieHellmanTr31KeyBlock" in value:
         import capo_payment_cryptography_data.types.incoming_diffie_hellman_tr31_key_block
 
         out["DiffieHellmanTr31KeyBlock"] = (
-            capo_payment_cryptography_data.types.incoming_diffie_hellman_tr31_key_block.redact_sensitive(
+            capo_payment_cryptography_data.types.incoming_diffie_hellman_tr31_key_block._redact_sensitive(
                 value["DiffieHellmanTr31KeyBlock"]
             )
         )

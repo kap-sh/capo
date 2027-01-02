@@ -29,7 +29,7 @@ class CreateViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateViewInput) -> dict:
+def _serialize_json(value: CreateViewInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -38,7 +38,7 @@ def serialize_json(value: CreateViewInput) -> dict:
         import capo_resource_explorer_2.types.included_property_list
 
         out["IncludedProperties"] = (
-            capo_resource_explorer_2.types.included_property_list.serialize_json(
+            capo_resource_explorer_2.types.included_property_list._serialize_json(
                 value["included_properties"]
             )
         )
@@ -47,19 +47,19 @@ def serialize_json(value: CreateViewInput) -> dict:
     if "filters" in value:
         import capo_resource_explorer_2.types.search_filter
 
-        out["Filters"] = capo_resource_explorer_2.types.search_filter.serialize_json(
+        out["Filters"] = capo_resource_explorer_2.types.search_filter._serialize_json(
             value["filters"]
         )
     if "tags" in value:
         import capo_resource_explorer_2.types.tag_map
 
-        out["Tags"] = capo_resource_explorer_2.types.tag_map.serialize_json(
+        out["Tags"] = capo_resource_explorer_2.types.tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateViewInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateViewInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         out["filters"] = "*** Sensitive Data Redacted ***"

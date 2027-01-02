@@ -8,6 +8,6 @@ class StopTelemetryQueryResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopTelemetryQueryResponse:
+def _deserialize_cbor(data: dict) -> StopTelemetryQueryResponse:
     out: StopTelemetryQueryResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -68,7 +68,7 @@ class GetBrowserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBrowserResponse:
+def _deserialize_json(data: dict) -> GetBrowserResponse:
     out: GetBrowserResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserId") is not None:
         out["browser_id"] = data["browserId"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.browser_network_configuration
 
         out["network_configuration"] = (
-            capo_bedrock_agentcore_control.types.browser_network_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.recording_config
 
         out["recording"] = (
-            capo_bedrock_agentcore_control.types.recording_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.recording_config._deserialize_json(
                 data["recording"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.browser_signing_config_output
 
         out["browser_signing"] = (
-            capo_bedrock_agentcore_control.types.browser_signing_config_output.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_signing_config_output._deserialize_json(
                 data["browserSigning"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.browser_enterprise_policies
 
         out["enterprise_policies"] = (
-            capo_bedrock_agentcore_control.types.browser_enterprise_policies.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_enterprise_policies._deserialize_json(
                 data["enterprisePolicies"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.certificates
 
         out["certificates"] = (
-            capo_bedrock_agentcore_control.types.certificates.deserialize_json(
+            capo_bedrock_agentcore_control.types.certificates._deserialize_json(
                 data["certificates"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.tools_file_system_configurations
 
         out["filesystem_configurations"] = (
-            capo_bedrock_agentcore_control.types.tools_file_system_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.tools_file_system_configurations._deserialize_json(
                 data["filesystemConfigurations"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.browser_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.browser_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_status._deserialize_json(
                 data["status"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> GetBrowserResponse:
     return out
 
 
-def redact_sensitive(value: GetBrowserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBrowserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

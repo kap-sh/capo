@@ -9,7 +9,7 @@ class UpdateEgressGatewayBridgeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEgressGatewayBridgeRequest) -> dict:
+def _serialize_json(value: UpdateEgressGatewayBridgeRequest) -> dict:
     out: dict = {}
     if "max_bitrate" in value:
         out["maxBitrate"] = value["max_bitrate"]

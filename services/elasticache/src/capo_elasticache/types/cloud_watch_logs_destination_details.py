@@ -16,7 +16,7 @@ class CloudWatchLogsDestinationDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CloudWatchLogsDestinationDetails, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}LogGroup", str(value["log_group"])))
 
 
-def deserialize_query(el: Element) -> CloudWatchLogsDestinationDetails:
+def _deserialize_query(el: Element) -> CloudWatchLogsDestinationDetails:
     out: CloudWatchLogsDestinationDetails = {}  # type: ignore[typeddict-item]
     child_log_group = el.find("LogGroup")
     if child_log_group is not None:

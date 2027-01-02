@@ -29,7 +29,7 @@ class LeaderboardCandidateEvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateEvaluationResult:
+def _deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateEvaluationResult:
     out: LeaderboardCandidateEvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("CriterionName") is not None:
         out["criterion_name"] = data["CriterionName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateEvaluationResult
         import capo_sagemaker.types.leaderboard_metric_map
 
         out["metrics"] = (
-            capo_sagemaker.types.leaderboard_metric_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_metric_map._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateEvaluationResult
     if data.get("RecordedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["recorded_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["recorded_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["RecordedAt"]
         )
     return out

@@ -29,7 +29,7 @@ class AdminGetUserAuthFactorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminGetUserAuthFactorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminGetUserAuthFactorsResponse:
     out: AdminGetUserAuthFactorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserAuthFactorsResponse:
         import capo_cognito_identity_provider.types.user_mfa_setting_list_type
 
         out["user_mfa_setting_list"] = (
-            capo_cognito_identity_provider.types.user_mfa_setting_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_mfa_setting_list_type._deserialize_aws_json_1_1(
                 data["UserMFASettingList"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserAuthFactorsResponse:
         import capo_cognito_identity_provider.types.configured_user_auth_factors_list_type
 
         out["configured_user_auth_factors"] = (
-            capo_cognito_identity_provider.types.configured_user_auth_factors_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.configured_user_auth_factors_list_type._deserialize_aws_json_1_1(
                 data["ConfiguredUserAuthFactors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminGetUserAuthFactorsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AdminGetUserAuthFactorsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,9 @@ ChangeMessageVisibilityBatchResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ChangeMessageVisibilityBatchResultEntryList:
+def _deserialize_aws_json_1_0(
+    data: list,
+) -> ChangeMessageVisibilityBatchResultEntryList:
     import capo_sqs.types.change_message_visibility_batch_result_entry
 
     out: ChangeMessageVisibilityBatchResultEntryList = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> ChangeMessageVisibilityBatchResultEn
         if item is None:
             continue
         out.append(
-            capo_sqs.types.change_message_visibility_batch_result_entry.deserialize_aws_json_1_0(
+            capo_sqs.types.change_message_visibility_batch_result_entry._deserialize_aws_json_1_0(
                 item
             )
         )

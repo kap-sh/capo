@@ -19,7 +19,7 @@ class BrokerSoftwareInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrokerSoftwareInfo:
+def _deserialize_json(data: dict) -> BrokerSoftwareInfo:
     out: BrokerSoftwareInfo = {}  # type: ignore[typeddict-item]
     if data.get("configurationArn") is not None:
         out["configuration_arn"] = data["configurationArn"]

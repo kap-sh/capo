@@ -17,7 +17,7 @@ class LogGroupField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogGroupField:
+def _deserialize_aws_json_1_1(data: dict) -> LogGroupField:
     out: LogGroupField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

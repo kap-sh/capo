@@ -37,7 +37,7 @@ class CreateCollectionGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCollectionGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateCollectionGroupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["standbyReplicas"] = value["standby_replicas"]
@@ -46,14 +46,14 @@ def serialize_aws_json_1_0(value: CreateCollectionGroupRequest) -> dict:
     if "tags" in value:
         import capo_opensearchserverless.types.tags
 
-        out["tags"] = capo_opensearchserverless.types.tags.serialize_aws_json_1_0(
+        out["tags"] = capo_opensearchserverless.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "capacity_limits" in value:
         import capo_opensearchserverless.types.collection_group_capacity_limits
 
         out["capacityLimits"] = (
-            capo_opensearchserverless.types.collection_group_capacity_limits.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_capacity_limits._serialize_aws_json_1_0(
                 value["capacity_limits"]
             )
         )

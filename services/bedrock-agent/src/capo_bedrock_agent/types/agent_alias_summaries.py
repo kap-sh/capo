@@ -11,12 +11,12 @@ AgentAliasSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentAliasSummaries:
+def _deserialize_json(data: list) -> AgentAliasSummaries:
     import capo_bedrock_agent.types.agent_alias_summary
 
     out: AgentAliasSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.agent_alias_summary.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.agent_alias_summary._deserialize_json(item))
     return out

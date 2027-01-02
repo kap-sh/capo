@@ -29,7 +29,7 @@ class BranchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BranchSummary:
+def _deserialize_json(data: dict) -> BranchSummary:
     out: BranchSummary = {}  # type: ignore[typeddict-item]
     if data.get("BranchName") is not None:
         out["branch_name"] = data["BranchName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> BranchSummary:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> BranchSummary:
         import capo_amplifygen3.types.restore_source_branch
 
         out["source_branch"] = (
-            capo_amplifygen3.types.restore_source_branch.deserialize_json(
+            capo_amplifygen3.types.restore_source_branch._deserialize_json(
                 data["SourceBranch"]
             )
         )

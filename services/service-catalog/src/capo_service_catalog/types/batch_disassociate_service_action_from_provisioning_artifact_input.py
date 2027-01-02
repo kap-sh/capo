@@ -21,14 +21,14 @@ class BatchDisassociateServiceActionFromProvisioningArtifactInput(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchDisassociateServiceActionFromProvisioningArtifactInput,
 ) -> dict:
     out: dict = {}
     import capo_service_catalog.types.service_action_associations
 
     out["ServiceActionAssociations"] = (
-        capo_service_catalog.types.service_action_associations.serialize_aws_json_1_1(
+        capo_service_catalog.types.service_action_associations._serialize_aws_json_1_1(
             value["service_action_associations"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
+def _serialize_cbor(
     value: BatchDisassociateServiceActionFromProvisioningArtifactInput,
 ) -> dict:
     out: dict = {}
     import capo_service_catalog.types.service_action_associations
 
     out["ServiceActionAssociations"] = (
-        capo_service_catalog.types.service_action_associations.serialize_cbor(
+        capo_service_catalog.types.service_action_associations._serialize_cbor(
             value["service_action_associations"]
         )
     )

@@ -11,9 +11,9 @@ DecryptionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecryptionMode) -> str:
+def _serialize_json(value: DecryptionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DecryptionMode:
+def _deserialize_json(data: str) -> DecryptionMode:
     return cast(DecryptionMode, data)

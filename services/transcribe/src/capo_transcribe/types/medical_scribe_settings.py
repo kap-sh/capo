@@ -37,7 +37,7 @@ class MedicalScribeSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribeSettings) -> dict:
+def _serialize_aws_json_1_1(value: MedicalScribeSettings) -> dict:
     out: dict = {}
     if "show_speaker_labels" in value:
         out["ShowSpeakerLabels"] = value["show_speaker_labels"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: MedicalScribeSettings) -> dict:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe.types.vocabulary_filter_method.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_method._serialize_aws_json_1_1(
                 value["vocabulary_filter_method"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_1(value: MedicalScribeSettings) -> dict:
         import capo_transcribe.types.clinical_note_generation_settings
 
         out["ClinicalNoteGenerationSettings"] = (
-            capo_transcribe.types.clinical_note_generation_settings.serialize_aws_json_1_1(
+            capo_transcribe.types.clinical_note_generation_settings._serialize_aws_json_1_1(
                 value["clinical_note_generation_settings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MedicalScribeSettings:
+def _deserialize_aws_json_1_1(data: dict) -> MedicalScribeSettings:
     out: MedicalScribeSettings = {}  # type: ignore[typeddict-item]
     if data.get("ShowSpeakerLabels") is not None:
         out["show_speaker_labels"] = data["ShowSpeakerLabels"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalScribeSettings:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe.types.vocabulary_filter_method.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_method._deserialize_aws_json_1_1(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalScribeSettings:
         import capo_transcribe.types.clinical_note_generation_settings
 
         out["clinical_note_generation_settings"] = (
-            capo_transcribe.types.clinical_note_generation_settings.deserialize_aws_json_1_1(
+            capo_transcribe.types.clinical_note_generation_settings._deserialize_aws_json_1_1(
                 data["ClinicalNoteGenerationSettings"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalScribeSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribeSettings) -> dict:
+def _serialize_cbor(value: MedicalScribeSettings) -> dict:
     out: dict = {}
     if "show_speaker_labels" in value:
         out["ShowSpeakerLabels"] = value["show_speaker_labels"]
@@ -116,7 +116,7 @@ def serialize_cbor(value: MedicalScribeSettings) -> dict:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe.types.vocabulary_filter_method.serialize_cbor(
+            capo_transcribe.types.vocabulary_filter_method._serialize_cbor(
                 value["vocabulary_filter_method"]
             )
         )
@@ -124,14 +124,14 @@ def serialize_cbor(value: MedicalScribeSettings) -> dict:
         import capo_transcribe.types.clinical_note_generation_settings
 
         out["ClinicalNoteGenerationSettings"] = (
-            capo_transcribe.types.clinical_note_generation_settings.serialize_cbor(
+            capo_transcribe.types.clinical_note_generation_settings._serialize_cbor(
                 value["clinical_note_generation_settings"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> MedicalScribeSettings:
+def _deserialize_cbor(data: dict) -> MedicalScribeSettings:
     out: MedicalScribeSettings = {}  # type: ignore[typeddict-item]
     if data.get("ShowSpeakerLabels") is not None:
         out["show_speaker_labels"] = data["ShowSpeakerLabels"]
@@ -147,7 +147,7 @@ def deserialize_cbor(data: dict) -> MedicalScribeSettings:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe.types.vocabulary_filter_method.deserialize_cbor(
+            capo_transcribe.types.vocabulary_filter_method._deserialize_cbor(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_cbor(data: dict) -> MedicalScribeSettings:
         import capo_transcribe.types.clinical_note_generation_settings
 
         out["clinical_note_generation_settings"] = (
-            capo_transcribe.types.clinical_note_generation_settings.deserialize_cbor(
+            capo_transcribe.types.clinical_note_generation_settings._deserialize_cbor(
                 data["ClinicalNoteGenerationSettings"]
             )
         )

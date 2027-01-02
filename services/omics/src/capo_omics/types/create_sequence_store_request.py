@@ -46,7 +46,7 @@ class CreateSequenceStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSequenceStoreRequest) -> dict:
+def _serialize_json(value: CreateSequenceStoreRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -54,13 +54,13 @@ def serialize_json(value: CreateSequenceStoreRequest) -> dict:
     if "sse_config" in value:
         import capo_omics.types.sse_config
 
-        out["sseConfig"] = capo_omics.types.sse_config.serialize_json(
+        out["sseConfig"] = capo_omics.types.sse_config._serialize_json(
             value["sse_config"]
         )
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "fallback_location" in value:
@@ -71,14 +71,14 @@ def serialize_json(value: CreateSequenceStoreRequest) -> dict:
         import capo_omics.types.propagated_set_level_tags
 
         out["propagatedSetLevelTags"] = (
-            capo_omics.types.propagated_set_level_tags.serialize_json(
+            capo_omics.types.propagated_set_level_tags._serialize_json(
                 value["propagated_set_level_tags"]
             )
         )
     if "s3_access_config" in value:
         import capo_omics.types.s3_access_config
 
-        out["s3AccessConfig"] = capo_omics.types.s3_access_config.serialize_json(
+        out["s3AccessConfig"] = capo_omics.types.s3_access_config._serialize_json(
             value["s3_access_config"]
         )
     return out

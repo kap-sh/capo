@@ -21,7 +21,7 @@ class DescribeSpotPriceHistoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSpotPriceHistoryResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSpotPriceHistoryResult:
     out: DescribeSpotPriceHistoryResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeSpotPriceHistoryResult:
         import capo_ec2.types.spot_price_history_list
 
         out["spot_price_history"] = (
-            capo_ec2.types.spot_price_history_list.deserialize_ec2_query(
+            capo_ec2.types.spot_price_history_list._deserialize_ec2_query(
                 child_spot_price_history
             )
         )

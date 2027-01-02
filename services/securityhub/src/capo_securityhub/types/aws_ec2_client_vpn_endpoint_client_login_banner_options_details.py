@@ -17,7 +17,7 @@ class AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails,
 ) -> dict:
     out: dict = {}
@@ -28,7 +28,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails:
     out: AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails = {}  # type: ignore[typeddict-item]

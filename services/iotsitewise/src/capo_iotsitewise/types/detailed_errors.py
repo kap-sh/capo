@@ -9,12 +9,12 @@ DetailedErrors: TypeAlias = list["capo_iotsitewise.types.detailed_error.Detailed
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DetailedErrors:
+def _deserialize_json(data: list) -> DetailedErrors:
     import capo_iotsitewise.types.detailed_error
 
     out: DetailedErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.detailed_error.deserialize_json(item))
+        out.append(capo_iotsitewise.types.detailed_error._deserialize_json(item))
     return out

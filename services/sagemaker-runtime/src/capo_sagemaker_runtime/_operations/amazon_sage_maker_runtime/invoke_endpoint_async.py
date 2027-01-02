@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailure":
-            raise capo_sagemaker_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailable":
-            raise capo_sagemaker_runtime.errors.service_unavailable.ServiceUnavailable.from_json(
+            raise capo_sagemaker_runtime.errors.service_unavailable.ServiceUnavailable._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_sagemaker_runtime.errors.validation_error.ValidationError.from_json(
+            raise capo_sagemaker_runtime.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
 ) -> (
     capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput
 ):
-    out: capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput = capo_sagemaker_runtime.types.invoke_endpoint_async_output.deserialize_json(
+    out: capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput = capo_sagemaker_runtime.types.invoke_endpoint_async_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> (
     capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput
 ):
-    out: capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput = capo_sagemaker_runtime.types.invoke_endpoint_async_output.deserialize_json(
+    out: capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput = capo_sagemaker_runtime.types.invoke_endpoint_async_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:

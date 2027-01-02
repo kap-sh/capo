@@ -32,7 +32,7 @@ UserIndexCapacityFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIndexCapacityFilter) -> dict:
+def _serialize_json(value: UserIndexCapacityFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UserIndexCapacityFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: UserIndexCapacityFilter) -> dict:
         import capo_quicksight.types.user_name_or_email_filter
 
         return {
-            "userNameOrEmail": capo_quicksight.types.user_name_or_email_filter.serialize_json(
+            "userNameOrEmail": capo_quicksight.types.user_name_or_email_filter._serialize_json(
                 value["userNameOrEmail"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: UserIndexCapacityFilter) -> dict:
         import capo_quicksight.types.capacity_bytes_range_filter
 
         return {
-            "totalCapacityBytes": capo_quicksight.types.capacity_bytes_range_filter.serialize_json(
+            "totalCapacityBytes": capo_quicksight.types.capacity_bytes_range_filter._serialize_json(
                 value["totalCapacityBytes"]
             )
         }

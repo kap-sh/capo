@@ -44,7 +44,7 @@ class CallAnalyticsJobSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
+def _serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe.types.vocabulary_filter_method.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_method._serialize_aws_json_1_1(
                 value["vocabulary_filter_method"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.content_redaction
 
         out["ContentRedaction"] = (
-            capo_transcribe.types.content_redaction.serialize_aws_json_1_1(
+            capo_transcribe.types.content_redaction._serialize_aws_json_1_1(
                 value["content_redaction"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.language_options
 
         out["LanguageOptions"] = (
-            capo_transcribe.types.language_options.serialize_aws_json_1_1(
+            capo_transcribe.types.language_options._serialize_aws_json_1_1(
                 value["language_options"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.language_id_settings_map
 
         out["LanguageIdSettings"] = (
-            capo_transcribe.types.language_id_settings_map.serialize_aws_json_1_1(
+            capo_transcribe.types.language_id_settings_map._serialize_aws_json_1_1(
                 value["language_id_settings"]
             )
         )
@@ -88,14 +88,14 @@ def serialize_aws_json_1_1(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.summarization
 
         out["Summarization"] = (
-            capo_transcribe.types.summarization.serialize_aws_json_1_1(
+            capo_transcribe.types.summarization._serialize_aws_json_1_1(
                 value["summarization"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
+def _deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
     out: CallAnalyticsJobSettings = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe.types.vocabulary_filter_method.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_method._deserialize_aws_json_1_1(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.content_redaction
 
         out["content_redaction"] = (
-            capo_transcribe.types.content_redaction.deserialize_aws_json_1_1(
+            capo_transcribe.types.content_redaction._deserialize_aws_json_1_1(
                 data["ContentRedaction"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.language_options
 
         out["language_options"] = (
-            capo_transcribe.types.language_options.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_options._deserialize_aws_json_1_1(
                 data["LanguageOptions"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.language_id_settings_map
 
         out["language_id_settings"] = (
-            capo_transcribe.types.language_id_settings_map.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_id_settings_map._deserialize_aws_json_1_1(
                 data["LanguageIdSettings"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.summarization
 
         out["summarization"] = (
-            capo_transcribe.types.summarization.deserialize_aws_json_1_1(
+            capo_transcribe.types.summarization._deserialize_aws_json_1_1(
                 data["Summarization"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CallAnalyticsJobSettings) -> dict:
+def _serialize_cbor(value: CallAnalyticsJobSettings) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -157,7 +157,7 @@ def serialize_cbor(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe.types.vocabulary_filter_method.serialize_cbor(
+            capo_transcribe.types.vocabulary_filter_method._serialize_cbor(
                 value["vocabulary_filter_method"]
             )
         )
@@ -167,34 +167,34 @@ def serialize_cbor(value: CallAnalyticsJobSettings) -> dict:
         import capo_transcribe.types.content_redaction
 
         out["ContentRedaction"] = (
-            capo_transcribe.types.content_redaction.serialize_cbor(
+            capo_transcribe.types.content_redaction._serialize_cbor(
                 value["content_redaction"]
             )
         )
     if "language_options" in value:
         import capo_transcribe.types.language_options
 
-        out["LanguageOptions"] = capo_transcribe.types.language_options.serialize_cbor(
+        out["LanguageOptions"] = capo_transcribe.types.language_options._serialize_cbor(
             value["language_options"]
         )
     if "language_id_settings" in value:
         import capo_transcribe.types.language_id_settings_map
 
         out["LanguageIdSettings"] = (
-            capo_transcribe.types.language_id_settings_map.serialize_cbor(
+            capo_transcribe.types.language_id_settings_map._serialize_cbor(
                 value["language_id_settings"]
             )
         )
     if "summarization" in value:
         import capo_transcribe.types.summarization
 
-        out["Summarization"] = capo_transcribe.types.summarization.serialize_cbor(
+        out["Summarization"] = capo_transcribe.types.summarization._serialize_cbor(
             value["summarization"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CallAnalyticsJobSettings:
+def _deserialize_cbor(data: dict) -> CallAnalyticsJobSettings:
     out: CallAnalyticsJobSettings = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -204,7 +204,7 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe.types.vocabulary_filter_method.deserialize_cbor(
+            capo_transcribe.types.vocabulary_filter_method._deserialize_cbor(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.content_redaction
 
         out["content_redaction"] = (
-            capo_transcribe.types.content_redaction.deserialize_cbor(
+            capo_transcribe.types.content_redaction._deserialize_cbor(
                 data["ContentRedaction"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.language_options
 
         out["language_options"] = (
-            capo_transcribe.types.language_options.deserialize_cbor(
+            capo_transcribe.types.language_options._deserialize_cbor(
                 data["LanguageOptions"]
             )
         )
@@ -230,14 +230,14 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJobSettings:
         import capo_transcribe.types.language_id_settings_map
 
         out["language_id_settings"] = (
-            capo_transcribe.types.language_id_settings_map.deserialize_cbor(
+            capo_transcribe.types.language_id_settings_map._deserialize_cbor(
                 data["LanguageIdSettings"]
             )
         )
     if data.get("Summarization") is not None:
         import capo_transcribe.types.summarization
 
-        out["summarization"] = capo_transcribe.types.summarization.deserialize_cbor(
+        out["summarization"] = capo_transcribe.types.summarization._deserialize_cbor(
             data["Summarization"]
         )
     return out

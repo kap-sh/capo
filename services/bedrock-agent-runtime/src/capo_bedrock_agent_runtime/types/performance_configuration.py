@@ -14,12 +14,12 @@ class PerformanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceConfiguration) -> dict:
+def _serialize_json(value: PerformanceConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.performance_config_latency
 
     out["latency"] = (
-        capo_bedrock_agent_runtime.types.performance_config_latency.serialize_json(
+        capo_bedrock_agent_runtime.types.performance_config_latency._serialize_json(
             value.get("latency", "standard")
         )
     )

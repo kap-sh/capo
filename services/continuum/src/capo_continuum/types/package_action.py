@@ -10,5 +10,5 @@ PackageAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PackageAction:
+def _deserialize_json(data: str) -> PackageAction:
     return cast(PackageAction, data)

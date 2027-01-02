@@ -28,7 +28,7 @@ RetentionOptions: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionOptions) -> dict:
+def _serialize_json(value: RetentionOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RetentionOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: RetentionOptions) -> dict:
         import capo_elasticsearch_service.types.retention_action
 
         return {
-            "RetentionAction": capo_elasticsearch_service.types.retention_action.serialize_json(
+            "RetentionAction": capo_elasticsearch_service.types.retention_action._serialize_json(
                 value["RetentionAction"]
             )
         }
@@ -47,14 +47,14 @@ def serialize_json(value: RetentionOptions) -> dict:
         raise SerializationError("RetentionOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> RetentionOptions:
+def _deserialize_json(data: dict) -> RetentionOptions:
     if data.get("RetentionInHours") is not None:
         return {"RetentionInHours": data["RetentionInHours"]}
     elif data.get("RetentionAction") is not None:
         import capo_elasticsearch_service.types.retention_action
 
         return {
-            "RetentionAction": capo_elasticsearch_service.types.retention_action.deserialize_json(
+            "RetentionAction": capo_elasticsearch_service.types.retention_action._deserialize_json(
                 data["RetentionAction"]
             )
         }

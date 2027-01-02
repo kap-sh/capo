@@ -15,13 +15,13 @@ class GetSecurityControlDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSecurityControlDefinitionResponse:
+def _deserialize_json(data: dict) -> GetSecurityControlDefinitionResponse:
     out: GetSecurityControlDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlDefinition") is not None:
         import capo_securityhub.types.security_control_definition
 
         out["security_control_definition"] = (
-            capo_securityhub.types.security_control_definition.deserialize_json(
+            capo_securityhub.types.security_control_definition._deserialize_json(
                 data["SecurityControlDefinition"]
             )
         )

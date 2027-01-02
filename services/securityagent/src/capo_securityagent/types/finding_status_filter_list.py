@@ -11,21 +11,21 @@ FindingStatusFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingStatusFilterList) -> list:
+def _serialize_json(value: FindingStatusFilterList) -> list:
     import capo_securityagent.types.finding_status
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.finding_status.serialize_json(item))
+        out.append(capo_securityagent.types.finding_status._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FindingStatusFilterList:
+def _deserialize_json(data: list) -> FindingStatusFilterList:
     import capo_securityagent.types.finding_status
 
     out: FindingStatusFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.finding_status.deserialize_json(item))
+        out.append(capo_securityagent.types.finding_status._deserialize_json(item))
     return out

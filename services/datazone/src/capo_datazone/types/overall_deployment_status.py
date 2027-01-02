@@ -12,9 +12,9 @@ OverallDeploymentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverallDeploymentStatus) -> str:
+def _serialize_json(value: OverallDeploymentStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OverallDeploymentStatus:
+def _deserialize_json(data: str) -> OverallDeploymentStatus:
     return cast(OverallDeploymentStatus, data)

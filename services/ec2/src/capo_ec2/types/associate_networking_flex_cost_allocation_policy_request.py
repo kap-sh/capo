@@ -32,7 +32,7 @@ class AssociateNetworkingFlexCostAllocationPolicyRequest(TypedDict, closed=True)
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AssociateNetworkingFlexCostAllocationPolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -43,13 +43,13 @@ def serialize_ec2_query(
     if "network_resource_ids" in value:
         import capo_ec2.types.flex_cost_allocation_network_resource_id_list
 
-        capo_ec2.types.flex_cost_allocation_network_resource_id_list.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_network_resource_id_list._serialize_ec2_query(
             value["network_resource_ids"], pairs, f"{key_prefix}NetworkResourceIds"
         )
     if "network_resource_scope" in value:
         import capo_ec2.types.flex_cost_allocation_network_resource_scope
 
-        capo_ec2.types.flex_cost_allocation_network_resource_scope.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_network_resource_scope._serialize_ec2_query(
             value["network_resource_scope"], pairs, f"{key_prefix}NetworkResourceScope"
         )
     if "client_token" in value:

@@ -19,7 +19,7 @@ class InstanceCount(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceCount:
+def _deserialize_ec2_query(el: Element) -> InstanceCount:
     out: InstanceCount = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")
     if child_instance_count is not None:
@@ -28,5 +28,5 @@ def deserialize_ec2_query(el: Element) -> InstanceCount:
     if child_state is not None:
         import capo_ec2.types.listing_state
 
-        out["state"] = capo_ec2.types.listing_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.listing_state._deserialize_ec2_query(child_state)
     return out

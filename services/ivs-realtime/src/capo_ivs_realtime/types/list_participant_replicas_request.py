@@ -25,7 +25,7 @@ class ListParticipantReplicasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListParticipantReplicasRequest) -> dict:
+def _serialize_json(value: ListParticipantReplicasRequest) -> dict:
     out: dict = {}
     out["sourceStageArn"] = value["source_stage_arn"]
     out["participantId"] = value["participant_id"]

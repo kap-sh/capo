@@ -54,7 +54,7 @@ class GetRevenueAttributionAllocationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
+def _deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
     out: GetRevenueAttributionAllocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationId") is not None:
         out["revenue_attribution_allocation_id"] = data[
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
         import capo_partnercentral_revenue_measurement.types.entity_type
 
         out["entity_type"] = (
-            capo_partnercentral_revenue_measurement.types.entity_type.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.entity_type._deserialize_cbor(
                 data["EntityType"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["status"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedDate"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["last_modified_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["LastModifiedDate"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationOutput:
     return out
 
 
-def redact_sensitive(value: GetRevenueAttributionAllocationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetRevenueAttributionAllocationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_aws_account_id" in value:
         out["customer_aws_account_id"] = "*** Sensitive Data Redacted ***"

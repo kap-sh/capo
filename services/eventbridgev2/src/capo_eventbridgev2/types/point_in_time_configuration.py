@@ -19,34 +19,34 @@ class PointInTimeConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PointInTimeConfiguration) -> dict:
+def _serialize_cbor(value: PointInTimeConfiguration) -> dict:
     out: dict = {}
     import capo_eventbridgev2.types.point_type
 
-    out["PointType"] = capo_eventbridgev2.types.point_type.serialize_cbor(
+    out["PointType"] = capo_eventbridgev2.types.point_type._serialize_cbor(
         value["point_type"]
     )
     if "starting_point" in value:
         import capo_eventbridgev2.types.timestamp
 
-        out["StartingPoint"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
+        out["StartingPoint"] = capo_eventbridgev2.types.timestamp._serialize_cbor(
             value["starting_point"]
         )
     if "end_point" in value:
         import capo_eventbridgev2.types.timestamp
 
-        out["EndPoint"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
+        out["EndPoint"] = capo_eventbridgev2.types.timestamp._serialize_cbor(
             value["end_point"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PointInTimeConfiguration:
+def _deserialize_cbor(data: dict) -> PointInTimeConfiguration:
     out: PointInTimeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PointType") is not None:
         import capo_eventbridgev2.types.point_type
 
-        out["point_type"] = capo_eventbridgev2.types.point_type.deserialize_cbor(
+        out["point_type"] = capo_eventbridgev2.types.point_type._deserialize_cbor(
             data["PointType"]
         )
     else:
@@ -58,13 +58,13 @@ def deserialize_cbor(data: dict) -> PointInTimeConfiguration:
     if data.get("StartingPoint") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["starting_point"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["starting_point"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["StartingPoint"]
         )
     if data.get("EndPoint") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["end_point"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["end_point"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["EndPoint"]
         )
     return out

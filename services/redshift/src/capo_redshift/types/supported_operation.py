@@ -16,7 +16,7 @@ class SupportedOperation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedOperation:
+def _deserialize_query(el: Element) -> SupportedOperation:
     out: SupportedOperation = {}  # type: ignore[typeddict-item]
     child_operation_name = el.find("OperationName")
     if child_operation_name is not None:

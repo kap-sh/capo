@@ -21,13 +21,13 @@ class ResourceErrorsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceErrorsDetails:
+def _deserialize_json(data: dict) -> ResourceErrorsDetails:
     out: ResourceErrorsDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceErrors") is not None:
         import capo_resiliencehub.types.resource_error_list
 
         out["resource_errors"] = (
-            capo_resiliencehub.types.resource_error_list.deserialize_json(
+            capo_resiliencehub.types.resource_error_list._deserialize_json(
                 data["resourceErrors"]
             )
         )

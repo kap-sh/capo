@@ -11,9 +11,9 @@ __listOf__stringMin1: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__stringMin1) -> list:
+def _serialize_json(value: __listOf__stringMin1) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> __listOf__stringMin1:
+def _deserialize_json(data: list) -> __listOf__stringMin1:
     return [item for item in data if item is not None]

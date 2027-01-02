@@ -14,6 +14,6 @@ class DeleteAttributeGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAttributeGroupRequest) -> dict:
+def _serialize_json(value: DeleteAttributeGroupRequest) -> dict:
     out: dict = {}
     return out

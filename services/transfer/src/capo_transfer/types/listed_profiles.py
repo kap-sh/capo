@@ -9,12 +9,12 @@ ListedProfiles: TypeAlias = list["capo_transfer.types.listed_profile.ListedProfi
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListedProfiles:
+def _deserialize_aws_json_1_1(data: list) -> ListedProfiles:
     import capo_transfer.types.listed_profile
 
     out: ListedProfiles = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transfer.types.listed_profile.deserialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.listed_profile._deserialize_aws_json_1_1(item))
     return out

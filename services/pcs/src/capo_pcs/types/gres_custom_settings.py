@@ -11,16 +11,16 @@ GresCustomSettings: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GresCustomSettings) -> list:
+def _serialize_aws_json_1_0(value: GresCustomSettings) -> list:
     import capo_pcs.types.gres_custom_setting_map
 
     out: list = []
     for item in value:
-        out.append(capo_pcs.types.gres_custom_setting_map.serialize_aws_json_1_0(item))
+        out.append(capo_pcs.types.gres_custom_setting_map._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> GresCustomSettings:
+def _deserialize_aws_json_1_0(data: list) -> GresCustomSettings:
     import capo_pcs.types.gres_custom_setting_map
 
     out: GresCustomSettings = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_0(data: list) -> GresCustomSettings:
         if item is None:
             continue
         out.append(
-            capo_pcs.types.gres_custom_setting_map.deserialize_aws_json_1_0(item)
+            capo_pcs.types.gres_custom_setting_map._deserialize_aws_json_1_0(item)
         )
     return out

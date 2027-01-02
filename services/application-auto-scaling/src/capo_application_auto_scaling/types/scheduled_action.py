@@ -53,7 +53,7 @@ class ScheduledAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
     out: ScheduledAction = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledActionName") is not None:
         out["scheduled_action_name"] = data["ScheduledActionName"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
         import capo_application_auto_scaling.types.service_namespace
 
         out["service_namespace"] = (
-            capo_application_auto_scaling.types.service_namespace.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.service_namespace._deserialize_aws_json_1_1(
                 data["ServiceNamespace"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
         import capo_application_auto_scaling.types.scalable_dimension
 
         out["scalable_dimension"] = (
-            capo_application_auto_scaling.types.scalable_dimension.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_dimension._deserialize_aws_json_1_1(
                 data["ScalableDimension"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["start_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["end_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
         import capo_application_auto_scaling.types.scalable_target_action
 
         out["scalable_target_action"] = (
-            capo_application_auto_scaling.types.scalable_target_action.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_target_action._deserialize_aws_json_1_1(
                 data["ScalableTargetAction"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["creation_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )

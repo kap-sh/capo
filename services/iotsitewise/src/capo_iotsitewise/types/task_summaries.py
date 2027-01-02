@@ -9,12 +9,12 @@ TaskSummaries: TypeAlias = list["capo_iotsitewise.types.task_summary.TaskSummary
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TaskSummaries:
+def _deserialize_json(data: list) -> TaskSummaries:
     import capo_iotsitewise.types.task_summary
 
     out: TaskSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.task_summary.deserialize_json(item))
+        out.append(capo_iotsitewise.types.task_summary._deserialize_json(item))
     return out

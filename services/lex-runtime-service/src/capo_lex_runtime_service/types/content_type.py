@@ -6,5 +6,5 @@ ContentType: TypeAlias = Literal["application/vnd.amazonaws.card.generic",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContentType:
+def _deserialize_json(data: str) -> ContentType:
     return cast(ContentType, data)

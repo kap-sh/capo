@@ -17,14 +17,14 @@ class ListDistributionsByVpcOriginIdResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListDistributionsByVpcOriginIdResult:
+def _deserialize_xml(el: Element) -> ListDistributionsByVpcOriginIdResult:
     out: ListDistributionsByVpcOriginIdResult = {}  # type: ignore[typeddict-item]
     child_distribution_id_list = el.find("DistributionIdList")
     if child_distribution_id_list is not None:
         import capo_cloudfront.types.distribution_id_list
 
         out["distribution_id_list"] = (
-            capo_cloudfront.types.distribution_id_list.deserialize_xml(
+            capo_cloudfront.types.distribution_id_list._deserialize_xml(
                 child_distribution_id_list
             )
         )

@@ -21,10 +21,10 @@ ImageBuilderState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ImageBuilderState:
+def _deserialize_aws_json_1_1(data: str) -> ImageBuilderState:
     return cast(ImageBuilderState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ImageBuilderState:
+def _deserialize_cbor(data: str) -> ImageBuilderState:
     return cast(ImageBuilderState, data)

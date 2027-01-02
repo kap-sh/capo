@@ -14,7 +14,7 @@ class DeleteRecoveryPlanStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRecoveryPlanStepRequest) -> dict:
+def _serialize_json(value: DeleteRecoveryPlanStepRequest) -> dict:
     out: dict = {}
     out["recoveryPlanStepArn"] = value["recovery_plan_step_arn"]
     return out

@@ -17,24 +17,24 @@ class Window(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Window) -> dict:
+def _serialize_json(value: Window) -> dict:
     out: dict = {}
     import capo_application_signals.types.duration_unit
 
-    out["DurationUnit"] = capo_application_signals.types.duration_unit.serialize_json(
+    out["DurationUnit"] = capo_application_signals.types.duration_unit._serialize_json(
         value["duration_unit"]
     )
     out["Duration"] = value["duration"]
     return out
 
 
-def deserialize_json(data: dict) -> Window:
+def _deserialize_json(data: dict) -> Window:
     out: Window = {}  # type: ignore[typeddict-item]
     if data.get("DurationUnit") is not None:
         import capo_application_signals.types.duration_unit
 
         out["duration_unit"] = (
-            capo_application_signals.types.duration_unit.deserialize_json(
+            capo_application_signals.types.duration_unit._deserialize_json(
                 data["DurationUnit"]
             )
         )

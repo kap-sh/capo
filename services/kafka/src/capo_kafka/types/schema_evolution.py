@@ -14,14 +14,14 @@ class SchemaEvolution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaEvolution) -> dict:
+def _serialize_json(value: SchemaEvolution) -> dict:
     out: dict = {}
     if "enable_schema_evolution" in value:
         out["enableSchemaEvolution"] = value["enable_schema_evolution"]
     return out
 
 
-def deserialize_json(data: dict) -> SchemaEvolution:
+def _deserialize_json(data: dict) -> SchemaEvolution:
     out: SchemaEvolution = {}  # type: ignore[typeddict-item]
     if data.get("enableSchemaEvolution") is not None:
         out["enable_schema_evolution"] = data["enableSchemaEvolution"]

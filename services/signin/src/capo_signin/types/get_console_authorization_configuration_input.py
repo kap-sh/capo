@@ -14,7 +14,7 @@ class GetConsoleAuthorizationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConsoleAuthorizationConfigurationInput) -> dict:
+def _serialize_json(value: GetConsoleAuthorizationConfigurationInput) -> dict:
     out: dict = {}
     if "target_id" in value:
         out["targetId"] = value["target_id"]

@@ -14,12 +14,12 @@ class ListAvailableZonesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAvailableZonesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAvailableZonesResponse:
     out: ListAvailableZonesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AZList") is not None:
         import capo_cloudhsm.types.az_list
 
-        out["az_list"] = capo_cloudhsm.types.az_list.deserialize_aws_json_1_1(
+        out["az_list"] = capo_cloudhsm.types.az_list._deserialize_aws_json_1_1(
             data["AZList"]
         )
     return out

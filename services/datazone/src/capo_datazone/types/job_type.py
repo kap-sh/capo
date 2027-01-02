@@ -6,5 +6,5 @@ JobType: TypeAlias = Literal["LINEAGE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> JobType:
+def _deserialize_json(data: str) -> JobType:
     return cast(JobType, data)

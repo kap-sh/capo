@@ -9,12 +9,12 @@ AuthResults: TypeAlias = list["capo_iot.types.auth_result.AuthResult"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuthResults:
+def _deserialize_json(data: list) -> AuthResults:
     import capo_iot.types.auth_result
 
     out: AuthResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.auth_result.deserialize_json(item))
+        out.append(capo_iot.types.auth_result._deserialize_json(item))
     return out

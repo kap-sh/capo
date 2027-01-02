@@ -19,7 +19,7 @@ class ResourceTagParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTagParameter) -> dict:
+def _serialize_json(value: ResourceTagParameter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
@@ -27,7 +27,7 @@ def serialize_json(value: ResourceTagParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTagParameter:
+def _deserialize_json(data: dict) -> ResourceTagParameter:
     out: ResourceTagParameter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

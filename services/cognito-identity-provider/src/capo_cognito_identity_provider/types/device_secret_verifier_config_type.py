@@ -18,7 +18,7 @@ class DeviceSecretVerifierConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceSecretVerifierConfigType) -> dict:
+def _serialize_aws_json_1_1(value: DeviceSecretVerifierConfigType) -> dict:
     out: dict = {}
     if "password_verifier" in value:
         out["PasswordVerifier"] = value["password_verifier"]

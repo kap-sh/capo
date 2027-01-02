@@ -14,23 +14,23 @@ class FontFamily(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FontFamily) -> dict:
+def _serialize_json(value: FontFamily) -> dict:
     out: dict = {}
     if "default" in value:
         import capo_connect.types.workspace_font_family
 
-        out["Default"] = capo_connect.types.workspace_font_family.serialize_json(
+        out["Default"] = capo_connect.types.workspace_font_family._serialize_json(
             value["default"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FontFamily:
+def _deserialize_json(data: dict) -> FontFamily:
     out: FontFamily = {}  # type: ignore[typeddict-item]
     if data.get("Default") is not None:
         import capo_connect.types.workspace_font_family
 
-        out["default"] = capo_connect.types.workspace_font_family.deserialize_json(
+        out["default"] = capo_connect.types.workspace_font_family._deserialize_json(
             data["Default"]
         )
     return out

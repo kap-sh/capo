@@ -16,13 +16,13 @@ class AvailabilityZoneMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AvailabilityZoneMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> AvailabilityZoneMetadata:
     out: AvailabilityZoneMetadata = {}  # type: ignore[typeddict-item]
     if data.get("IPAddressType") is not None:
         import capo_network_firewall.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_network_firewall.types.ip_address_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ip_address_type._deserialize_aws_json_1_0(
                 data["IPAddressType"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> AvailabilityZoneMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AvailabilityZoneMetadata:
+def _deserialize_cbor(data: dict) -> AvailabilityZoneMetadata:
     out: AvailabilityZoneMetadata = {}  # type: ignore[typeddict-item]
     if data.get("IPAddressType") is not None:
         import capo_network_firewall.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_network_firewall.types.ip_address_type.deserialize_cbor(
+            capo_network_firewall.types.ip_address_type._deserialize_cbor(
                 data["IPAddressType"]
             )
         )

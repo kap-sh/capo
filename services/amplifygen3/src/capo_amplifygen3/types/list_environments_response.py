@@ -19,13 +19,13 @@ class ListEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentsResponse:
+def _deserialize_json(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Environments") is not None:
         import capo_amplifygen3.types.environment_summary_list
 
         out["environments"] = (
-            capo_amplifygen3.types.environment_summary_list.deserialize_json(
+            capo_amplifygen3.types.environment_summary_list._deserialize_json(
                 data["Environments"]
             )
         )

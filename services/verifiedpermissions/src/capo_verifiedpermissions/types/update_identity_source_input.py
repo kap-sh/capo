@@ -29,14 +29,14 @@ class UpdateIdentitySourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateIdentitySourceInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateIdentitySourceInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     out["identitySourceId"] = value["identity_source_id"]
     import capo_verifiedpermissions.types.update_configuration
 
     out["updateConfiguration"] = (
-        capo_verifiedpermissions.types.update_configuration.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.update_configuration._serialize_aws_json_1_0(
             value["update_configuration"]
         )
     )
@@ -45,13 +45,13 @@ def serialize_aws_json_1_0(value: UpdateIdentitySourceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateIdentitySourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIdentitySourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_configuration" in value:
         import capo_verifiedpermissions.types.update_configuration
 
         out["update_configuration"] = (
-            capo_verifiedpermissions.types.update_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.update_configuration._redact_sensitive(
                 value["update_configuration"]
             )
         )

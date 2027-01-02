@@ -51,7 +51,7 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentSummary:
+def _deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types.assessment_status
 
         out["assessment_status"] = (
-            capo_resiliencehubv2.types.assessment_status.deserialize_json(
+            capo_resiliencehubv2.types.assessment_status._deserialize_json(
                 data["assessmentStatus"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types.assessment_step
 
         out["assessment_step"] = (
-            capo_resiliencehubv2.types.assessment_step.deserialize_json(
+            capo_resiliencehubv2.types.assessment_step._deserialize_json(
                 data["assessmentStep"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["ended_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["endedAt"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types.assessment_error_code
 
         out["error_code"] = (
-            capo_resiliencehubv2.types.assessment_error_code.deserialize_json(
+            capo_resiliencehubv2.types.assessment_error_code._deserialize_json(
                 data["errorCode"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types.assessment_cost
 
         out["assessment_cost"] = (
-            capo_resiliencehubv2.types.assessment_cost.deserialize_json(
+            capo_resiliencehubv2.types.assessment_cost._deserialize_json(
                 data["assessmentCost"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> AssessmentSummary:
         import capo_resiliencehubv2.types.achievability
 
         out["achievability"] = (
-            capo_resiliencehubv2.types.achievability.deserialize_json(
+            capo_resiliencehubv2.types.achievability._deserialize_json(
                 data["achievability"]
             )
         )

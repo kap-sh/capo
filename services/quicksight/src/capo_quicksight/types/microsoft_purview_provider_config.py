@@ -24,37 +24,37 @@ class MicrosoftPurviewProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrosoftPurviewProviderConfig) -> dict:
+def _serialize_json(value: MicrosoftPurviewProviderConfig) -> dict:
     out: dict = {}
     import capo_quicksight.types.microsoft_purview_credentials
 
     out["Credentials"] = (
-        capo_quicksight.types.microsoft_purview_credentials.serialize_json(
+        capo_quicksight.types.microsoft_purview_credentials._serialize_json(
             value["credentials"]
         )
     )
     import capo_quicksight.types.label_action_mapping_list
 
     out["LabelActionMappings"] = (
-        capo_quicksight.types.label_action_mapping_list.serialize_json(
+        capo_quicksight.types.label_action_mapping_list._serialize_json(
             value["label_action_mappings"]
         )
     )
     import capo_quicksight.types.dlp_action
 
-    out["UnmappedAction"] = capo_quicksight.types.dlp_action.serialize_json(
+    out["UnmappedAction"] = capo_quicksight.types.dlp_action._serialize_json(
         value["unmapped_action"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MicrosoftPurviewProviderConfig:
+def _deserialize_json(data: dict) -> MicrosoftPurviewProviderConfig:
     out: MicrosoftPurviewProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:
         import capo_quicksight.types.microsoft_purview_credentials
 
         out["credentials"] = (
-            capo_quicksight.types.microsoft_purview_credentials.deserialize_json(
+            capo_quicksight.types.microsoft_purview_credentials._deserialize_json(
                 data["Credentials"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> MicrosoftPurviewProviderConfig:
         import capo_quicksight.types.label_action_mapping_list
 
         out["label_action_mappings"] = (
-            capo_quicksight.types.label_action_mapping_list.deserialize_json(
+            capo_quicksight.types.label_action_mapping_list._deserialize_json(
                 data["LabelActionMappings"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> MicrosoftPurviewProviderConfig:
     if data.get("UnmappedAction") is not None:
         import capo_quicksight.types.dlp_action
 
-        out["unmapped_action"] = capo_quicksight.types.dlp_action.deserialize_json(
+        out["unmapped_action"] = capo_quicksight.types.dlp_action._deserialize_json(
             data["UnmappedAction"]
         )
     else:

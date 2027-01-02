@@ -21,7 +21,7 @@ class DimensionDiscount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DimensionDiscount:
+def _deserialize_aws_json_1_0(data: dict) -> DimensionDiscount:
     out: DimensionDiscount = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
         out["dimension_key"] = data["dimensionKey"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> DimensionDiscount:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DimensionDiscount:
+def _deserialize_cbor(data: dict) -> DimensionDiscount:
     out: DimensionDiscount = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
         out["dimension_key"] = data["dimensionKey"]

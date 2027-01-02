@@ -14,7 +14,7 @@ class OrganizationEbsVolumesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationEbsVolumesResult:
+def _deserialize_json(data: dict) -> OrganizationEbsVolumesResult:
     out: OrganizationEbsVolumesResult = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:
         out["auto_enable"] = data["autoEnable"]

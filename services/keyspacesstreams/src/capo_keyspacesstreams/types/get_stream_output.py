@@ -39,7 +39,7 @@ class GetStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
     out: GetStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("streamArn") is not None:
         out["stream_arn"] = data["streamArn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
         import capo_keyspacesstreams.types.stream_status
 
         out["stream_status"] = (
-            capo_keyspacesstreams.types.stream_status.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.stream_status._deserialize_aws_json_1_0(
                 data["streamStatus"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
         import capo_keyspacesstreams.types.stream_view_type
 
         out["stream_view_type"] = (
-            capo_keyspacesstreams.types.stream_view_type.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.stream_view_type._deserialize_aws_json_1_0(
                 data["streamViewType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
         import capo_keyspacesstreams.types.date
 
         out["creation_request_date_time"] = (
-            capo_keyspacesstreams.types.date.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.date._deserialize_aws_json_1_0(
                 data["creationRequestDateTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
         import capo_keyspacesstreams.types.shard_description_list
 
         out["shards"] = (
-            capo_keyspacesstreams.types.shard_description_list.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.shard_description_list._deserialize_aws_json_1_0(
                 data["shards"]
             )
         )

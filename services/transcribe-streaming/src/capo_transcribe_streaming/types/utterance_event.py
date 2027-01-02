@@ -60,7 +60,7 @@ class UtteranceEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceEvent:
+def _deserialize_json(data: dict) -> UtteranceEvent:
     out: UtteranceEvent = {}  # type: ignore[typeddict-item]
     if data.get("UtteranceId") is not None:
         out["utterance_id"] = data["UtteranceId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> UtteranceEvent:
         import capo_transcribe_streaming.types.participant_role
 
         out["participant_role"] = (
-            capo_transcribe_streaming.types.participant_role.deserialize_json(
+            capo_transcribe_streaming.types.participant_role._deserialize_json(
                 data["ParticipantRole"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UtteranceEvent:
         import capo_transcribe_streaming.types.call_analytics_item_list
 
         out["items"] = (
-            capo_transcribe_streaming.types.call_analytics_item_list.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_item_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -94,21 +94,21 @@ def deserialize_json(data: dict) -> UtteranceEvent:
         import capo_transcribe_streaming.types.call_analytics_entity_list
 
         out["entities"] = (
-            capo_transcribe_streaming.types.call_analytics_entity_list.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_entity_list._deserialize_json(
                 data["Entities"]
             )
         )
     if data.get("Sentiment") is not None:
         import capo_transcribe_streaming.types.sentiment
 
-        out["sentiment"] = capo_transcribe_streaming.types.sentiment.deserialize_json(
+        out["sentiment"] = capo_transcribe_streaming.types.sentiment._deserialize_json(
             data["Sentiment"]
         )
     if data.get("IssuesDetected") is not None:
         import capo_transcribe_streaming.types.issues_detected
 
         out["issues_detected"] = (
-            capo_transcribe_streaming.types.issues_detected.deserialize_json(
+            capo_transcribe_streaming.types.issues_detected._deserialize_json(
                 data["IssuesDetected"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> UtteranceEvent:
         import capo_transcribe_streaming.types.call_analytics_language_code
 
         out["language_code"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )
@@ -124,17 +124,17 @@ def deserialize_json(data: dict) -> UtteranceEvent:
         import capo_transcribe_streaming.types.call_analytics_language_identification
 
         out["language_identification"] = (
-            capo_transcribe_streaming.types.call_analytics_language_identification.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_identification._deserialize_json(
                 data["LanguageIdentification"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> UtteranceEvent:
+def _deserialize_event_json(message: Message) -> UtteranceEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: UtteranceEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

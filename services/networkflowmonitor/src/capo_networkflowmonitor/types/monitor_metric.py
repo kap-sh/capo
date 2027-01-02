@@ -11,5 +11,5 @@ MonitorMetric: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorMetric) -> str:
+def _serialize_json(value: MonitorMetric) -> str:
     return value

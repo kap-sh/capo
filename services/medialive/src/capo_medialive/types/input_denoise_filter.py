@@ -10,9 +10,9 @@ InputDenoiseFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDenoiseFilter) -> str:
+def _serialize_json(value: InputDenoiseFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputDenoiseFilter:
+def _deserialize_json(data: str) -> InputDenoiseFilter:
     return cast(InputDenoiseFilter, data)

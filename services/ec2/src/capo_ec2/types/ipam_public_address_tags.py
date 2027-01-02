@@ -18,14 +18,14 @@ class IpamPublicAddressTags(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPublicAddressTags:
+def _deserialize_ec2_query(el: Element) -> IpamPublicAddressTags:
     out: IpamPublicAddressTags = {}  # type: ignore[typeddict-item]
     child_eip_tags = el.find("eipTagSet")
     if child_eip_tags is not None:
         import capo_ec2.types.ipam_public_address_tag_list
 
         out["eip_tags"] = (
-            capo_ec2.types.ipam_public_address_tag_list.deserialize_ec2_query(
+            capo_ec2.types.ipam_public_address_tag_list._deserialize_ec2_query(
                 child_eip_tags
             )
         )

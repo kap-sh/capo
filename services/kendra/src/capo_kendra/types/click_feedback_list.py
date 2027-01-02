@@ -9,10 +9,10 @@ ClickFeedbackList: TypeAlias = list["capo_kendra.types.click_feedback.ClickFeedb
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClickFeedbackList) -> list:
+def _serialize_aws_json_1_1(value: ClickFeedbackList) -> list:
     import capo_kendra.types.click_feedback
 
     out: list = []
     for item in value:
-        out.append(capo_kendra.types.click_feedback.serialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.click_feedback._serialize_aws_json_1_1(item))
     return out

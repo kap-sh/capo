@@ -16,13 +16,13 @@ class GetBillOfMaterialsImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBillOfMaterialsImportJobResponse:
+def _deserialize_json(data: dict) -> GetBillOfMaterialsImportJobResponse:
     out: GetBillOfMaterialsImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         import capo_supplychain.types.bill_of_materials_import_job
 
         out["job"] = (
-            capo_supplychain.types.bill_of_materials_import_job.deserialize_json(
+            capo_supplychain.types.bill_of_materials_import_job._deserialize_json(
                 data["job"]
             )
         )

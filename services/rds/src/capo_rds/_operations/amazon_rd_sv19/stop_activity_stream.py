@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFoundFault":
-            raise capo_rds.errors.resource_not_found_fault.ResourceNotFoundFault.from_query(
+            raise capo_rds.errors.resource_not_found_fault.ResourceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("StopActivityStreamResult")
     out: capo_rds.types.stop_activity_stream_response.StopActivityStreamResponse = (
-        capo_rds.types.stop_activity_stream_response.deserialize_query(
+        capo_rds.types.stop_activity_stream_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("StopActivityStreamResult")
     out: capo_rds.types.stop_activity_stream_response.StopActivityStreamResponse = (
-        capo_rds.types.stop_activity_stream_response.deserialize_query(
+        capo_rds.types.stop_activity_stream_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "StopActivityStream"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.stop_activity_stream_request.serialize_query(input_, pairs, "")
+    capo_rds.types.stop_activity_stream_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

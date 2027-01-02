@@ -95,7 +95,7 @@ class CreateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppRequest) -> dict:
+def _serialize_json(value: CreateAppRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -105,7 +105,7 @@ def serialize_json(value: CreateAppRequest) -> dict:
     if "platform" in value:
         import capo_amplify.types.platform
 
-        out["platform"] = capo_amplify.types.platform.serialize_json(value["platform"])
+        out["platform"] = capo_amplify.types.platform._serialize_json(value["platform"])
     if "compute_role_arn" in value:
         out["computeRoleArn"] = value["compute_role_arn"]
     if "iam_service_role_arn" in value:
@@ -118,7 +118,7 @@ def serialize_json(value: CreateAppRequest) -> dict:
         import capo_amplify.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_amplify.types.environment_variables.serialize_json(
+            capo_amplify.types.environment_variables._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -133,13 +133,13 @@ def serialize_json(value: CreateAppRequest) -> dict:
     if "custom_rules" in value:
         import capo_amplify.types.custom_rules
 
-        out["customRules"] = capo_amplify.types.custom_rules.serialize_json(
+        out["customRules"] = capo_amplify.types.custom_rules._serialize_json(
             value["custom_rules"]
         )
     if "tags" in value:
         import capo_amplify.types.tag_map
 
-        out["tags"] = capo_amplify.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_amplify.types.tag_map._serialize_json(value["tags"])
     if "build_spec" in value:
         out["buildSpec"] = value["build_spec"]
     if "custom_headers" in value:
@@ -150,7 +150,7 @@ def serialize_json(value: CreateAppRequest) -> dict:
         import capo_amplify.types.auto_branch_creation_patterns
 
         out["autoBranchCreationPatterns"] = (
-            capo_amplify.types.auto_branch_creation_patterns.serialize_json(
+            capo_amplify.types.auto_branch_creation_patterns._serialize_json(
                 value["auto_branch_creation_patterns"]
             )
         )
@@ -158,26 +158,26 @@ def serialize_json(value: CreateAppRequest) -> dict:
         import capo_amplify.types.auto_branch_creation_config
 
         out["autoBranchCreationConfig"] = (
-            capo_amplify.types.auto_branch_creation_config.serialize_json(
+            capo_amplify.types.auto_branch_creation_config._serialize_json(
                 value["auto_branch_creation_config"]
             )
         )
     if "job_config" in value:
         import capo_amplify.types.job_config
 
-        out["jobConfig"] = capo_amplify.types.job_config.serialize_json(
+        out["jobConfig"] = capo_amplify.types.job_config._serialize_json(
             value["job_config"]
         )
     if "cache_config" in value:
         import capo_amplify.types.cache_config
 
-        out["cacheConfig"] = capo_amplify.types.cache_config.serialize_json(
+        out["cacheConfig"] = capo_amplify.types.cache_config._serialize_json(
             value["cache_config"]
         )
     return out
 
 
-def redact_sensitive(value: CreateAppRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth_token" in value:
         out["oauth_token"] = "*** Sensitive Data Redacted ***"
@@ -191,7 +191,7 @@ def redact_sensitive(value: CreateAppRequest) -> dict[str, Any]:
         import capo_amplify.types.auto_branch_creation_config
 
         out["auto_branch_creation_config"] = (
-            capo_amplify.types.auto_branch_creation_config.redact_sensitive(
+            capo_amplify.types.auto_branch_creation_config._redact_sensitive(
                 value["auto_branch_creation_config"]
             )
         )

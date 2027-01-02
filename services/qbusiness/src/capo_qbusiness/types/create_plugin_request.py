@@ -38,16 +38,16 @@ class CreatePluginRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePluginRequest) -> dict:
+def _serialize_json(value: CreatePluginRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     import capo_qbusiness.types.plugin_type
 
-    out["type"] = capo_qbusiness.types.plugin_type.serialize_json(value["type"])
+    out["type"] = capo_qbusiness.types.plugin_type._serialize_json(value["type"])
     import capo_qbusiness.types.plugin_auth_configuration
 
     out["authConfiguration"] = (
-        capo_qbusiness.types.plugin_auth_configuration.serialize_json(
+        capo_qbusiness.types.plugin_auth_configuration._serialize_json(
             value["auth_configuration"]
         )
     )
@@ -57,26 +57,26 @@ def serialize_json(value: CreatePluginRequest) -> dict:
         import capo_qbusiness.types.custom_plugin_configuration
 
         out["customPluginConfiguration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.serialize_json(
+            capo_qbusiness.types.custom_plugin_configuration._serialize_json(
                 value["custom_plugin_configuration"]
             )
         )
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreatePluginRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePluginRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_plugin_configuration" in value:
         import capo_qbusiness.types.custom_plugin_configuration
 
         out["custom_plugin_configuration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.redact_sensitive(
+            capo_qbusiness.types.custom_plugin_configuration._redact_sensitive(
                 value["custom_plugin_configuration"]
             )
         )

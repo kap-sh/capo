@@ -11,5 +11,5 @@ NotificationSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NotificationSource:
+def _deserialize_json(data: str) -> NotificationSource:
     return cast(NotificationSource, data)

@@ -12,7 +12,7 @@ ComplianceViolatorMetadata: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceViolatorMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceViolatorMetadata:
     out: ComplianceViolatorMetadata = {}
     for key, value in data.items():
         if value is None:
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceViolatorMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ComplianceViolatorMetadata:
+def _deserialize_cbor(data: dict) -> ComplianceViolatorMetadata:
     out: ComplianceViolatorMetadata = {}
     for key, value in data.items():
         if value is None:

@@ -24,14 +24,14 @@ class ListInstanceProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListInstanceProfilesResponse:
+def _deserialize_query(el: Element) -> ListInstanceProfilesResponse:
     out: ListInstanceProfilesResponse = {}  # type: ignore[typeddict-item]
     child_instance_profiles = el.find("InstanceProfiles")
     if child_instance_profiles is not None:
         import capo_iam.types.instance_profile_list_type
 
         out["instance_profiles"] = (
-            capo_iam.types.instance_profile_list_type.deserialize_query(
+            capo_iam.types.instance_profile_list_type._deserialize_query(
                 child_instance_profiles
             )
         )

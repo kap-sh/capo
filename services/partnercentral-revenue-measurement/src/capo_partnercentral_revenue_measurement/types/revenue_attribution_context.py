@@ -13,14 +13,14 @@ RevenueAttributionContext: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RevenueAttributionContext) -> dict:
+def _serialize_cbor(input_to_serialize: RevenueAttributionContext) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_cbor(data: dict) -> RevenueAttributionContext:
+def _deserialize_cbor(data: dict) -> RevenueAttributionContext:
     out: RevenueAttributionContext = {}
     for key, value in data.items():
         if value is None:

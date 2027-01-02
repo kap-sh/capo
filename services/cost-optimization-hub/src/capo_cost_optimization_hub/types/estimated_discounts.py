@@ -13,7 +13,7 @@ class EstimatedDiscounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EstimatedDiscounts:
+def _deserialize_aws_json_1_0(data: dict) -> EstimatedDiscounts:
     out: EstimatedDiscounts = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlansDiscount") is not None:
         out["savings_plans_discount"] = float(data["savingsPlansDiscount"])

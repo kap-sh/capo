@@ -16,6 +16,6 @@ class GetDomainLayoutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainLayoutRequest) -> dict:
+def _serialize_json(value: GetDomainLayoutRequest) -> dict:
     out: dict = {}
     return out

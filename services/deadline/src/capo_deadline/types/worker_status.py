@@ -15,5 +15,5 @@ WorkerStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WorkerStatus:
+def _deserialize_json(data: str) -> WorkerStatus:
     return cast(WorkerStatus, data)

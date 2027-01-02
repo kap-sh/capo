@@ -35,7 +35,7 @@ class BatchInferenceJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobSummary:
     out: BatchInferenceJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("batchInferenceJobArn") is not None:
         out["batch_inference_job_arn"] = data["batchInferenceJobArn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobSummary:
         import capo_personalize.types.batch_inference_job_mode
 
         out["batch_inference_job_mode"] = (
-            capo_personalize.types.batch_inference_job_mode.deserialize_aws_json_1_1(
+            capo_personalize.types.batch_inference_job_mode._deserialize_aws_json_1_1(
                 data["batchInferenceJobMode"]
             )
         )

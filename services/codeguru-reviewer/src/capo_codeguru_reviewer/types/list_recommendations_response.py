@@ -19,13 +19,13 @@ class ListRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListRecommendationsResponse:
     out: ListRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationSummaries") is not None:
         import capo_codeguru_reviewer.types.recommendation_summaries
 
         out["recommendation_summaries"] = (
-            capo_codeguru_reviewer.types.recommendation_summaries.deserialize_json(
+            capo_codeguru_reviewer.types.recommendation_summaries._deserialize_json(
                 data["RecommendationSummaries"]
             )
         )

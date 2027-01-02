@@ -9,12 +9,12 @@ DomainList: TypeAlias = list["capo_simspaceweaver.types.domain.Domain"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainList:
+def _deserialize_json(data: list) -> DomainList:
     import capo_simspaceweaver.types.domain
 
     out: DomainList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_simspaceweaver.types.domain.deserialize_json(item))
+        out.append(capo_simspaceweaver.types.domain._deserialize_json(item))
     return out

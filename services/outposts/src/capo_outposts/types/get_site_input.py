@@ -14,6 +14,6 @@ class GetSiteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSiteInput) -> dict:
+def _serialize_json(value: GetSiteInput) -> dict:
     out: dict = {}
     return out

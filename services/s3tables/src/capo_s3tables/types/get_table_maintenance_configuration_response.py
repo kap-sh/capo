@@ -17,7 +17,7 @@ class GetTableMaintenanceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableMaintenanceConfigurationResponse:
+def _deserialize_json(data: dict) -> GetTableMaintenanceConfigurationResponse:
     out: GetTableMaintenanceConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableARN") is not None:
         out["table_arn"] = data["tableARN"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> GetTableMaintenanceConfigurationResponse:
         import capo_s3tables.types.table_maintenance_configuration
 
         out["configuration"] = (
-            capo_s3tables.types.table_maintenance_configuration.deserialize_json(
+            capo_s3tables.types.table_maintenance_configuration._deserialize_json(
                 data["configuration"]
             )
         )

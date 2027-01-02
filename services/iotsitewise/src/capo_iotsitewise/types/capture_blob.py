@@ -8,5 +8,5 @@ CaptureBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CaptureBlob:
+def _deserialize_json(data: str) -> CaptureBlob:
     return base64.b64decode(data)

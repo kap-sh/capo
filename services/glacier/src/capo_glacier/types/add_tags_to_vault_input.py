@@ -19,10 +19,10 @@ class AddTagsToVaultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddTagsToVaultInput) -> dict:
+def _serialize_json(value: AddTagsToVaultInput) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_glacier.types.tag_map
 
-        out["Tags"] = capo_glacier.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_glacier.types.tag_map._serialize_json(value["tags"])
     return out

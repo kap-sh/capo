@@ -15,13 +15,13 @@ class UpdateAccountConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccountConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateAccountConfigurationResponse:
     out: UpdateAccountConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountConfiguration") is not None:
         import capo_medialive.types.account_configuration
 
         out["account_configuration"] = (
-            capo_medialive.types.account_configuration.deserialize_json(
+            capo_medialive.types.account_configuration._deserialize_json(
                 data["accountConfiguration"]
             )
         )

@@ -21,14 +21,14 @@ class OrderableDBInstanceOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableDBInstanceOptionsMessage:
+def _deserialize_query(el: Element) -> OrderableDBInstanceOptionsMessage:
     out: OrderableDBInstanceOptionsMessage = {}  # type: ignore[typeddict-item]
     child_orderable_db_instance_options = el.find("OrderableDBInstanceOptions")
     if child_orderable_db_instance_options is not None:
         import capo_docdb.types.orderable_db_instance_options_list
 
         out["orderable_db_instance_options"] = (
-            capo_docdb.types.orderable_db_instance_options_list.deserialize_query(
+            capo_docdb.types.orderable_db_instance_options_list._deserialize_query(
                 child_orderable_db_instance_options
             )
         )

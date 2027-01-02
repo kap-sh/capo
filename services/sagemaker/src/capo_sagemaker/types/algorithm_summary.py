@@ -30,7 +30,7 @@ class AlgorithmSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AlgorithmSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AlgorithmSummary:
     out: AlgorithmSummary = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmName") is not None:
         out["algorithm_name"] = data["AlgorithmName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSummary:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSummary:
         import capo_sagemaker.types.algorithm_status
 
         out["algorithm_status"] = (
-            capo_sagemaker.types.algorithm_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_status._deserialize_aws_json_1_1(
                 data["AlgorithmStatus"]
             )
         )

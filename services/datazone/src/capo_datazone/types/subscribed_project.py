@@ -17,7 +17,7 @@ class SubscribedProject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedProject:
+def _deserialize_json(data: dict) -> SubscribedProject:
     out: SubscribedProject = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> SubscribedProject:
     return out
 
 
-def redact_sensitive(value: SubscribedProject) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedProject) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

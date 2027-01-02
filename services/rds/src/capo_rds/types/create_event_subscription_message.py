@@ -31,7 +31,7 @@ class CreateEventSubscriptionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateEventSubscriptionMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,13 +44,13 @@ def serialize_query(
     if "event_categories" in value:
         import capo_rds.types.event_categories_list
 
-        capo_rds.types.event_categories_list.serialize_query(
+        capo_rds.types.event_categories_list._serialize_query(
             value["event_categories"], pairs, f"{key_prefix}EventCategories"
         )
     if "source_ids" in value:
         import capo_rds.types.source_ids_list
 
-        capo_rds.types.source_ids_list.serialize_query(
+        capo_rds.types.source_ids_list._serialize_query(
             value["source_ids"], pairs, f"{key_prefix}SourceIds"
         )
     if "enabled" in value:
@@ -58,6 +58,6 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

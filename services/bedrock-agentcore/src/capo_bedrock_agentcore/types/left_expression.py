@@ -19,7 +19,7 @@ LeftExpression: TypeAlias = LeftExpressionMetadataKeyMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LeftExpression) -> dict:
+def _serialize_json(value: LeftExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LeftExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"

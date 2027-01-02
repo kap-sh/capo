@@ -16,7 +16,7 @@ class AssessmentTargetFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentTargetFilter) -> dict:
+def _serialize_aws_json_1_1(value: AssessmentTargetFilter) -> dict:
     out: dict = {}
     if "assessment_target_name_pattern" in value:
         out["assessmentTargetNamePattern"] = value["assessment_target_name_pattern"]

@@ -18,7 +18,7 @@ class IntegrationPartition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationPartition) -> dict:
+def _serialize_aws_json_1_1(value: IntegrationPartition) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: IntegrationPartition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IntegrationPartition:
+def _deserialize_aws_json_1_1(data: dict) -> IntegrationPartition:
     out: IntegrationPartition = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]

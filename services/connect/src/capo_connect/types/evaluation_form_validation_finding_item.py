@@ -19,7 +19,7 @@ class EvaluationFormValidationFindingItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationFormValidationFindingItem:
+def _deserialize_json(data: dict) -> EvaluationFormValidationFindingItem:
     out: EvaluationFormValidationFindingItem = {}  # type: ignore[typeddict-item]
     if data.get("RefId") is not None:
         out["ref_id"] = data["RefId"]

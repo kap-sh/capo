@@ -17,7 +17,7 @@ class NodeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeDetails:
+def _deserialize_json(data: dict) -> NodeDetails:
     out: NodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("nodeIndex") is not None:
         out["node_index"] = data["nodeIndex"]

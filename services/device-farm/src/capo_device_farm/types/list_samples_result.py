@@ -17,12 +17,12 @@ class ListSamplesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSamplesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListSamplesResult:
     out: ListSamplesResult = {}  # type: ignore[typeddict-item]
     if data.get("samples") is not None:
         import capo_device_farm.types.samples
 
-        out["samples"] = capo_device_farm.types.samples.deserialize_aws_json_1_1(
+        out["samples"] = capo_device_farm.types.samples._deserialize_aws_json_1_1(
             data["samples"]
         )
     if data.get("nextToken") is not None:

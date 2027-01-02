@@ -14,7 +14,7 @@ class DescribeSchemaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSchemaRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSchemaRequest) -> dict:
     out: dict = {}
     out["schemaArn"] = value["schema_arn"]
     return out

@@ -16,7 +16,7 @@ class StopPipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopPipelineExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopPipelineExecutionResponse:
     out: StopPipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineExecutionArn") is not None:
         out["pipeline_execution_arn"] = data["PipelineExecutionArn"]

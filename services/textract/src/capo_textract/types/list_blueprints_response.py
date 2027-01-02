@@ -19,13 +19,13 @@ class ListBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBlueprintsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListBlueprintsResponse:
     out: ListBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_textract.types.blueprint_summary_list
 
         out["blueprints"] = (
-            capo_textract.types.blueprint_summary_list.deserialize_aws_json_1_1(
+            capo_textract.types.blueprint_summary_list._deserialize_aws_json_1_1(
                 data["Blueprints"]
             )
         )
@@ -37,13 +37,15 @@ def deserialize_aws_json_1_1(data: dict) -> ListBlueprintsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListBlueprintsResponse:
+def _deserialize_cbor(data: dict) -> ListBlueprintsResponse:
     out: ListBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_textract.types.blueprint_summary_list
 
-        out["blueprints"] = capo_textract.types.blueprint_summary_list.deserialize_cbor(
-            data["Blueprints"]
+        out["blueprints"] = (
+            capo_textract.types.blueprint_summary_list._deserialize_cbor(
+                data["Blueprints"]
+            )
         )
     else:
         out["blueprints"] = []

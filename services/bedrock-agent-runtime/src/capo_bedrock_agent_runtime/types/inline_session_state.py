@@ -36,13 +36,13 @@ class InlineSessionState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineSessionState) -> dict:
+def _serialize_json(value: InlineSessionState) -> dict:
     out: dict = {}
     if "session_attributes" in value:
         import capo_bedrock_agent_runtime.types.session_attributes_map
 
         out["sessionAttributes"] = (
-            capo_bedrock_agent_runtime.types.session_attributes_map.serialize_json(
+            capo_bedrock_agent_runtime.types.session_attributes_map._serialize_json(
                 value["session_attributes"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: InlineSessionState) -> dict:
         import capo_bedrock_agent_runtime.types.prompt_session_attributes_map
 
         out["promptSessionAttributes"] = (
-            capo_bedrock_agent_runtime.types.prompt_session_attributes_map.serialize_json(
+            capo_bedrock_agent_runtime.types.prompt_session_attributes_map._serialize_json(
                 value["prompt_session_attributes"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: InlineSessionState) -> dict:
         import capo_bedrock_agent_runtime.types.return_control_invocation_results
 
         out["returnControlInvocationResults"] = (
-            capo_bedrock_agent_runtime.types.return_control_invocation_results.serialize_json(
+            capo_bedrock_agent_runtime.types.return_control_invocation_results._serialize_json(
                 value["return_control_invocation_results"]
             )
         )
@@ -67,41 +67,41 @@ def serialize_json(value: InlineSessionState) -> dict:
     if "files" in value:
         import capo_bedrock_agent_runtime.types.input_files
 
-        out["files"] = capo_bedrock_agent_runtime.types.input_files.serialize_json(
+        out["files"] = capo_bedrock_agent_runtime.types.input_files._serialize_json(
             value["files"]
         )
     if "conversation_history" in value:
         import capo_bedrock_agent_runtime.types.conversation_history
 
         out["conversationHistory"] = (
-            capo_bedrock_agent_runtime.types.conversation_history.serialize_json(
+            capo_bedrock_agent_runtime.types.conversation_history._serialize_json(
                 value["conversation_history"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InlineSessionState) -> dict[str, Any]:
+def _redact_sensitive(value: InlineSessionState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "return_control_invocation_results" in value:
         import capo_bedrock_agent_runtime.types.return_control_invocation_results
 
         out["return_control_invocation_results"] = (
-            capo_bedrock_agent_runtime.types.return_control_invocation_results.redact_sensitive(
+            capo_bedrock_agent_runtime.types.return_control_invocation_results._redact_sensitive(
                 value["return_control_invocation_results"]
             )
         )
     if "files" in value:
         import capo_bedrock_agent_runtime.types.input_files
 
-        out["files"] = capo_bedrock_agent_runtime.types.input_files.redact_sensitive(
+        out["files"] = capo_bedrock_agent_runtime.types.input_files._redact_sensitive(
             value["files"]
         )
     if "conversation_history" in value:
         import capo_bedrock_agent_runtime.types.conversation_history
 
         out["conversation_history"] = (
-            capo_bedrock_agent_runtime.types.conversation_history.redact_sensitive(
+            capo_bedrock_agent_runtime.types.conversation_history._redact_sensitive(
                 value["conversation_history"]
             )
         )

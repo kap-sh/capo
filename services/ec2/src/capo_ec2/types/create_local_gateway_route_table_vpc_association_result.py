@@ -18,7 +18,7 @@ class CreateLocalGatewayRouteTableVpcAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> CreateLocalGatewayRouteTableVpcAssociationResult:
     out: CreateLocalGatewayRouteTableVpcAssociationResult = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.local_gateway_route_table_vpc_association
 
         out["local_gateway_route_table_vpc_association"] = (
-            capo_ec2.types.local_gateway_route_table_vpc_association.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_route_table_vpc_association._deserialize_ec2_query(
                 child_local_gateway_route_table_vpc_association
             )
         )

@@ -15,5 +15,5 @@ ABTestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ABTestStatus:
+def _deserialize_json(data: str) -> ABTestStatus:
     return cast(ABTestStatus, data)

@@ -9,14 +9,14 @@ class QueryParameterMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryParameterMatch) -> dict:
+def _serialize_json(value: QueryParameterMatch) -> dict:
     out: dict = {}
     if "exact" in value:
         out["exact"] = value["exact"]
     return out
 
 
-def deserialize_json(data: dict) -> QueryParameterMatch:
+def _deserialize_json(data: dict) -> QueryParameterMatch:
     out: QueryParameterMatch = {}  # type: ignore[typeddict-item]
     if data.get("exact") is not None:
         out["exact"] = data["exact"]

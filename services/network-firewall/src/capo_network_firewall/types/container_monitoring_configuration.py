@@ -24,14 +24,14 @@ class ContainerMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContainerMonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ContainerMonitoringConfiguration) -> dict:
     out: dict = {}
     out["ClusterArn"] = value["cluster_arn"]
     if "attribute_filters" in value:
         import capo_network_firewall.types.container_attributes
 
         out["AttributeFilters"] = (
-            capo_network_firewall.types.container_attributes.serialize_aws_json_1_0(
+            capo_network_firewall.types.container_attributes._serialize_aws_json_1_0(
                 value["attribute_filters"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_0(value: ContainerMonitoringConfiguration) -> dict:
         import capo_network_firewall.types.container_attribute_filter_groups
 
         out["AttributeFilterGroups"] = (
-            capo_network_firewall.types.container_attribute_filter_groups.serialize_aws_json_1_0(
+            capo_network_firewall.types.container_attribute_filter_groups._serialize_aws_json_1_0(
                 value["attribute_filter_groups"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ContainerMonitoringConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ContainerMonitoringConfiguration:
     out: ContainerMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerMonitoringConfiguration:
         import capo_network_firewall.types.container_attributes
 
         out["attribute_filters"] = (
-            capo_network_firewall.types.container_attributes.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_attributes._deserialize_aws_json_1_0(
                 data["AttributeFilters"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerMonitoringConfiguration:
         import capo_network_firewall.types.container_attribute_filter_groups
 
         out["attribute_filter_groups"] = (
-            capo_network_firewall.types.container_attribute_filter_groups.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_attribute_filter_groups._deserialize_aws_json_1_0(
                 data["AttributeFilterGroups"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerMonitoringConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerMonitoringConfiguration) -> dict:
+def _serialize_cbor(value: ContainerMonitoringConfiguration) -> dict:
     out: dict = {}
     out["ClusterArn"] = value["cluster_arn"]
     if "attribute_filters" in value:
         import capo_network_firewall.types.container_attributes
 
         out["AttributeFilters"] = (
-            capo_network_firewall.types.container_attributes.serialize_cbor(
+            capo_network_firewall.types.container_attributes._serialize_cbor(
                 value["attribute_filters"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_cbor(value: ContainerMonitoringConfiguration) -> dict:
         import capo_network_firewall.types.container_attribute_filter_groups
 
         out["AttributeFilterGroups"] = (
-            capo_network_firewall.types.container_attribute_filter_groups.serialize_cbor(
+            capo_network_firewall.types.container_attribute_filter_groups._serialize_cbor(
                 value["attribute_filter_groups"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerMonitoringConfiguration:
+def _deserialize_cbor(data: dict) -> ContainerMonitoringConfiguration:
     out: ContainerMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> ContainerMonitoringConfiguration:
         import capo_network_firewall.types.container_attributes
 
         out["attribute_filters"] = (
-            capo_network_firewall.types.container_attributes.deserialize_cbor(
+            capo_network_firewall.types.container_attributes._deserialize_cbor(
                 data["AttributeFilters"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> ContainerMonitoringConfiguration:
         import capo_network_firewall.types.container_attribute_filter_groups
 
         out["attribute_filter_groups"] = (
-            capo_network_firewall.types.container_attribute_filter_groups.deserialize_cbor(
+            capo_network_firewall.types.container_attribute_filter_groups._deserialize_cbor(
                 data["AttributeFilterGroups"]
             )
         )

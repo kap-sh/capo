@@ -20,7 +20,7 @@ class GetSSHPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetSSHPublicKeyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,6 +28,6 @@ def serialize_query(
     pairs.append((f"{key_prefix}SSHPublicKeyId", str(value["ssh_public_key_id"])))
     import capo_iam.types.encoding_type
 
-    capo_iam.types.encoding_type.serialize_query(
+    capo_iam.types.encoding_type._serialize_query(
         value["encoding"], pairs, f"{key_prefix}Encoding"
     )

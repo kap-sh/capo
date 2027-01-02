@@ -17,7 +17,7 @@ class ListWebACLsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWebACLsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListWebACLsResponse:
     out: ListWebACLsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListWebACLsResponse:
         import capo_waf_regional.types.web_acl_summaries
 
         out["web_ac_ls"] = (
-            capo_waf_regional.types.web_acl_summaries.deserialize_aws_json_1_1(
+            capo_waf_regional.types.web_acl_summaries._deserialize_aws_json_1_1(
                 data["WebACLs"]
             )
         )

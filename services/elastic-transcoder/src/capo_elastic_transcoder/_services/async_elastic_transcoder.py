@@ -186,7 +186,7 @@ class AsyncElasticTranscoderClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -259,7 +259,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_elastic_transcoder.types.cancel_job_request.CancelJobRequest = {
@@ -332,7 +332,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_elastic_transcoder.types.create_job_request.CreateJobRequest = {
@@ -423,7 +423,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePipeline")
         )
         input_: capo_elastic_transcoder.types.create_pipeline_request.CreatePipelineRequest = {
@@ -503,7 +503,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePreset")
         )
         input_: capo_elastic_transcoder.types.create_preset_request.CreatePresetRequest = {
@@ -565,7 +565,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePipeline")
         )
         input_: capo_elastic_transcoder.types.delete_pipeline_request.DeletePipelineRequest = {
@@ -615,7 +615,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePreset")
         )
         input_: capo_elastic_transcoder.types.delete_preset_request.DeletePresetRequest = {
@@ -669,7 +669,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobsByPipeline")
         )
         input_: capo_elastic_transcoder.types.list_jobs_by_pipeline_request.ListJobsByPipelineRequest = {
@@ -751,7 +751,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobsByStatus")
         )
         input_: capo_elastic_transcoder.types.list_jobs_by_status_request.ListJobsByStatusRequest = {
@@ -830,7 +830,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelines")
         )
         input_: capo_elastic_transcoder.types.list_pipelines_request.ListPipelinesRequest = {}
@@ -905,7 +905,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPresets")
         )
         input_: capo_elastic_transcoder.types.list_presets_request.ListPresetsRequest = {}
@@ -979,7 +979,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReadJob")
         )
         input_: capo_elastic_transcoder.types.read_job_request.ReadJobRequest = {
@@ -1088,7 +1088,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReadPipeline")
         )
         input_: capo_elastic_transcoder.types.read_pipeline_request.ReadPipelineRequest = {
@@ -1138,7 +1138,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReadPreset")
         )
         input_: capo_elastic_transcoder.types.read_preset_request.ReadPresetRequest = {
@@ -1194,7 +1194,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestRole")
         )
         input_: capo_elastic_transcoder.types.test_role_request.TestRoleRequest = {
@@ -1274,7 +1274,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipeline")
         )
         input_: capo_elastic_transcoder.types.update_pipeline_request.UpdatePipelineRequest = {
@@ -1341,7 +1341,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipelineNotifications")
         )
         input_: capo_elastic_transcoder.types.update_pipeline_notifications_request.UpdatePipelineNotificationsRequest = {
@@ -1395,7 +1395,7 @@ class AsyncElasticTranscoderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipelineStatus")
         )
         input_: capo_elastic_transcoder.types.update_pipeline_status_request.UpdatePipelineStatusRequest = {

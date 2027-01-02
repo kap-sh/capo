@@ -11,7 +11,7 @@ KinesisVideoStreamPoolSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KinesisVideoStreamPoolSummaryList:
+def _deserialize_json(data: list) -> KinesisVideoStreamPoolSummaryList:
     import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_summary
 
     out: KinesisVideoStreamPoolSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> KinesisVideoStreamPoolSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_summary.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: KinesisVideoStreamPoolSummaryList) -> list[Any]:
+def _redact_sensitive(value: KinesisVideoStreamPoolSummaryList) -> list[Any]:
     import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_summary
 
     return [
-        capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_summary.redact_sensitive(
+        capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_summary._redact_sensitive(
             item
         )
         for item in value

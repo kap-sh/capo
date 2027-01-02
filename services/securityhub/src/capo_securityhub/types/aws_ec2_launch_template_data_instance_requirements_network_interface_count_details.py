@@ -18,7 +18,7 @@ class AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDetails:
     out: AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDetails = {}  # type: ignore[typeddict-item]

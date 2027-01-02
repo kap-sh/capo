@@ -17,7 +17,7 @@ class ImageIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: ImageIdentifier) -> dict:
     out: dict = {}
     if "image_digest" in value:
         out["imageDigest"] = value["image_digest"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ImageIdentifier) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImageIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> ImageIdentifier:
     out: ImageIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("imageDigest") is not None:
         out["image_digest"] = data["imageDigest"]

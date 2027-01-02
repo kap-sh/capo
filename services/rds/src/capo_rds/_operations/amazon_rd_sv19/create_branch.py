@@ -45,39 +45,39 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BranchAlreadyExists":
-            raise capo_rds.errors.branch_already_exists_fault.BranchAlreadyExistsFault.from_query(
+            raise capo_rds.errors.branch_already_exists_fault.BranchAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "BranchNotFound":
-            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault.from_query(
+            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "BranchQuotaExceeded":
-            raise capo_rds.errors.branch_quota_exceeded_fault.BranchQuotaExceededFault.from_query(
+            raise capo_rds.errors.branch_quota_exceeded_fault.BranchQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientCapacity":
-            raise capo_rds.errors.insufficient_capacity_fault.InsufficientCapacityFault.from_query(
+            raise capo_rds.errors.insufficient_capacity_fault.InsufficientCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidBranchSource":
-            raise capo_rds.errors.invalid_branch_source_fault.InvalidBranchSourceFault.from_query(
+            raise capo_rds.errors.invalid_branch_source_fault.InvalidBranchSourceFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidBranchState":
-            raise capo_rds.errors.invalid_branch_state_fault.InvalidBranchStateFault.from_query(
+            raise capo_rds.errors.invalid_branch_state_fault.InvalidBranchStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateBranchResult")
     out: capo_rds.types.create_branch_result.CreateBranchResult = (
-        capo_rds.types.create_branch_result.deserialize_query(
+        capo_rds.types.create_branch_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -103,7 +103,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateBranchResult")
     out: capo_rds.types.create_branch_result.CreateBranchResult = (
-        capo_rds.types.create_branch_result.deserialize_query(
+        capo_rds.types.create_branch_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -156,7 +156,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateBranch"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_branch_message.serialize_query(input_, pairs, "")
+    capo_rds.types.create_branch_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

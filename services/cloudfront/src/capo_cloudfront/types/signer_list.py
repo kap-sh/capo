@@ -11,19 +11,19 @@ SignerList: TypeAlias = list["capo_cloudfront.types.signer.Signer"]
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> SignerList:
+def _deserialize_xml(el: Element) -> SignerList:
     import capo_cloudfront.types.signer
 
     out: SignerList = []
     for child in el.findall("Signer"):
-        out.append(capo_cloudfront.types.signer.deserialize_xml(child))
+        out.append(capo_cloudfront.types.signer._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> SignerList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> SignerList:
     import capo_cloudfront.types.signer
 
     out: SignerList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.signer.deserialize_xml(child))
+        out.append(capo_cloudfront.types.signer._deserialize_xml(child))
     return out

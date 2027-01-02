@@ -35,7 +35,7 @@ class TrafficMirrorFilter(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
+def _deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
     out: TrafficMirrorFilter = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_id = el.find("trafficMirrorFilterId")
     if child_traffic_mirror_filter_id is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
         import capo_ec2.types.traffic_mirror_filter_rule_list
 
         out["ingress_filter_rules"] = (
-            capo_ec2.types.traffic_mirror_filter_rule_list.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_filter_rule_list._deserialize_ec2_query(
                 child_ingress_filter_rules
             )
         )
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
         import capo_ec2.types.traffic_mirror_filter_rule_list
 
         out["egress_filter_rules"] = (
-            capo_ec2.types.traffic_mirror_filter_rule_list.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_filter_rule_list._deserialize_ec2_query(
                 child_egress_filter_rules
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
         import capo_ec2.types.traffic_mirror_network_service_list
 
         out["network_services"] = (
-            capo_ec2.types.traffic_mirror_network_service_list.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_network_service_list._deserialize_ec2_query(
                 child_network_services
             )
         )
@@ -74,5 +74,5 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

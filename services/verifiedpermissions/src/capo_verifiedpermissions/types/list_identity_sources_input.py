@@ -27,7 +27,7 @@ class ListIdentitySourcesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListIdentitySourcesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListIdentitySourcesInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     if "next_token" in value:
@@ -38,20 +38,20 @@ def serialize_aws_json_1_0(value: ListIdentitySourcesInput) -> dict:
         import capo_verifiedpermissions.types.identity_source_filters
 
         out["filters"] = (
-            capo_verifiedpermissions.types.identity_source_filters.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.identity_source_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListIdentitySourcesInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListIdentitySourcesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_verifiedpermissions.types.identity_source_filters
 
         out["filters"] = (
-            capo_verifiedpermissions.types.identity_source_filters.redact_sensitive(
+            capo_verifiedpermissions.types.identity_source_filters._redact_sensitive(
                 value["filters"]
             )
         )

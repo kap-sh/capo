@@ -14,19 +14,21 @@ class EmailRecipients(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailRecipients) -> dict:
+def _serialize_json(value: EmailRecipients) -> dict:
     out: dict = {}
     if "to" in value:
         import capo_iot_events.types.recipient_details
 
-        out["to"] = capo_iot_events.types.recipient_details.serialize_json(value["to"])
+        out["to"] = capo_iot_events.types.recipient_details._serialize_json(value["to"])
     return out
 
 
-def deserialize_json(data: dict) -> EmailRecipients:
+def _deserialize_json(data: dict) -> EmailRecipients:
     out: EmailRecipients = {}  # type: ignore[typeddict-item]
     if data.get("to") is not None:
         import capo_iot_events.types.recipient_details
 
-        out["to"] = capo_iot_events.types.recipient_details.deserialize_json(data["to"])
+        out["to"] = capo_iot_events.types.recipient_details._deserialize_json(
+            data["to"]
+        )
     return out

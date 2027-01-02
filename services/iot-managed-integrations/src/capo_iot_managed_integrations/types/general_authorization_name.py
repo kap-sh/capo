@@ -16,14 +16,14 @@ class GeneralAuthorizationName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneralAuthorizationName) -> dict:
+def _serialize_json(value: GeneralAuthorizationName) -> dict:
     out: dict = {}
     if "auth_material_name" in value:
         out["AuthMaterialName"] = value["auth_material_name"]
     return out
 
 
-def deserialize_json(data: dict) -> GeneralAuthorizationName:
+def _deserialize_json(data: dict) -> GeneralAuthorizationName:
     out: GeneralAuthorizationName = {}  # type: ignore[typeddict-item]
     if data.get("AuthMaterialName") is not None:
         out["auth_material_name"] = data["AuthMaterialName"]

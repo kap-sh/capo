@@ -99,7 +99,7 @@ class GetIntegrationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIntegrationResult:
+def _deserialize_json(data: dict) -> GetIntegrationResult:
     out: GetIntegrationResult = {}  # type: ignore[typeddict-item]
     if data.get("apiGatewayManaged") is not None:
         out["api_gateway_managed"] = data["apiGatewayManaged"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.connection_type
 
         out["connection_type"] = (
-            capo_apigatewayv2.types.connection_type.deserialize_json(
+            capo_apigatewayv2.types.connection_type._deserialize_json(
                 data["connectionType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.content_handling_strategy
 
         out["content_handling_strategy"] = (
-            capo_apigatewayv2.types.content_handling_strategy.deserialize_json(
+            capo_apigatewayv2.types.content_handling_strategy._deserialize_json(
                 data["contentHandlingStrategy"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.integration_type
 
         out["integration_type"] = (
-            capo_apigatewayv2.types.integration_type.deserialize_json(
+            capo_apigatewayv2.types.integration_type._deserialize_json(
                 data["integrationType"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.passthrough_behavior
 
         out["passthrough_behavior"] = (
-            capo_apigatewayv2.types.passthrough_behavior.deserialize_json(
+            capo_apigatewayv2.types.passthrough_behavior._deserialize_json(
                 data["passthroughBehavior"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.integration_parameters
 
         out["request_parameters"] = (
-            capo_apigatewayv2.types.integration_parameters.deserialize_json(
+            capo_apigatewayv2.types.integration_parameters._deserialize_json(
                 data["requestParameters"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.template_map
 
         out["request_templates"] = (
-            capo_apigatewayv2.types.template_map.deserialize_json(
+            capo_apigatewayv2.types.template_map._deserialize_json(
                 data["requestTemplates"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
         import capo_apigatewayv2.types.response_parameters
 
         out["response_parameters"] = (
-            capo_apigatewayv2.types.response_parameters.deserialize_json(
+            capo_apigatewayv2.types.response_parameters._deserialize_json(
                 data["responseParameters"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> GetIntegrationResult:
     if data.get("tlsConfig") is not None:
         import capo_apigatewayv2.types.tls_config
 
-        out["tls_config"] = capo_apigatewayv2.types.tls_config.deserialize_json(
+        out["tls_config"] = capo_apigatewayv2.types.tls_config._deserialize_json(
             data["tlsConfig"]
         )
     return out

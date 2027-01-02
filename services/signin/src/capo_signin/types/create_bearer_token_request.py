@@ -22,7 +22,7 @@ class CreateBearerTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBearerTokenRequest) -> dict:
+def _serialize_json(value: CreateBearerTokenRequest) -> dict:
     out: dict = {}
     out["grant_type"] = value["grant_type"]
     out["resource"] = value["resource"]

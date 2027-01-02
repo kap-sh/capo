@@ -22,47 +22,47 @@ class ReplicatorLogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicatorLogDelivery) -> dict:
+def _serialize_json(value: ReplicatorLogDelivery) -> dict:
     out: dict = {}
     if "cloud_watch_logs" in value:
         import capo_kafka.types.replicator_cloud_watch_logs
 
         out["cloudWatchLogs"] = (
-            capo_kafka.types.replicator_cloud_watch_logs.serialize_json(
+            capo_kafka.types.replicator_cloud_watch_logs._serialize_json(
                 value["cloud_watch_logs"]
             )
         )
     if "firehose" in value:
         import capo_kafka.types.replicator_firehose
 
-        out["firehose"] = capo_kafka.types.replicator_firehose.serialize_json(
+        out["firehose"] = capo_kafka.types.replicator_firehose._serialize_json(
             value["firehose"]
         )
     if "s3" in value:
         import capo_kafka.types.replicator_s3
 
-        out["s3"] = capo_kafka.types.replicator_s3.serialize_json(value["s3"])
+        out["s3"] = capo_kafka.types.replicator_s3._serialize_json(value["s3"])
     return out
 
 
-def deserialize_json(data: dict) -> ReplicatorLogDelivery:
+def _deserialize_json(data: dict) -> ReplicatorLogDelivery:
     out: ReplicatorLogDelivery = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogs") is not None:
         import capo_kafka.types.replicator_cloud_watch_logs
 
         out["cloud_watch_logs"] = (
-            capo_kafka.types.replicator_cloud_watch_logs.deserialize_json(
+            capo_kafka.types.replicator_cloud_watch_logs._deserialize_json(
                 data["cloudWatchLogs"]
             )
         )
     if data.get("firehose") is not None:
         import capo_kafka.types.replicator_firehose
 
-        out["firehose"] = capo_kafka.types.replicator_firehose.deserialize_json(
+        out["firehose"] = capo_kafka.types.replicator_firehose._deserialize_json(
             data["firehose"]
         )
     if data.get("s3") is not None:
         import capo_kafka.types.replicator_s3
 
-        out["s3"] = capo_kafka.types.replicator_s3.deserialize_json(data["s3"])
+        out["s3"] = capo_kafka.types.replicator_s3._deserialize_json(data["s3"])
     return out

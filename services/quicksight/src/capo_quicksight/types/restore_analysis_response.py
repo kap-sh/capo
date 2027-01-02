@@ -30,7 +30,7 @@ class RestoreAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreAnalysisResponse:
+def _deserialize_json(data: dict) -> RestoreAnalysisResponse:
     out: RestoreAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RestoreAnalysisResponse:
         import capo_quicksight.types.folder_arn_list
 
         out["restoration_failed_folder_arns"] = (
-            capo_quicksight.types.folder_arn_list.deserialize_json(
+            capo_quicksight.types.folder_arn_list._deserialize_json(
                 data["RestorationFailedFolderArns"]
             )
         )

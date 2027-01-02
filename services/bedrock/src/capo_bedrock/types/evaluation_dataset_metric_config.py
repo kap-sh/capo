@@ -22,32 +22,32 @@ class EvaluationDatasetMetricConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationDatasetMetricConfig) -> dict:
+def _serialize_json(value: EvaluationDatasetMetricConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.evaluation_task_type
 
-    out["taskType"] = capo_bedrock.types.evaluation_task_type.serialize_json(
+    out["taskType"] = capo_bedrock.types.evaluation_task_type._serialize_json(
         value["task_type"]
     )
     import capo_bedrock.types.evaluation_dataset
 
-    out["dataset"] = capo_bedrock.types.evaluation_dataset.serialize_json(
+    out["dataset"] = capo_bedrock.types.evaluation_dataset._serialize_json(
         value["dataset"]
     )
     import capo_bedrock.types.evaluation_metric_names
 
-    out["metricNames"] = capo_bedrock.types.evaluation_metric_names.serialize_json(
+    out["metricNames"] = capo_bedrock.types.evaluation_metric_names._serialize_json(
         value["metric_names"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationDatasetMetricConfig:
+def _deserialize_json(data: dict) -> EvaluationDatasetMetricConfig:
     out: EvaluationDatasetMetricConfig = {}  # type: ignore[typeddict-item]
     if data.get("taskType") is not None:
         import capo_bedrock.types.evaluation_task_type
 
-        out["task_type"] = capo_bedrock.types.evaluation_task_type.deserialize_json(
+        out["task_type"] = capo_bedrock.types.evaluation_task_type._deserialize_json(
             data["taskType"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EvaluationDatasetMetricConfig:
     if data.get("dataset") is not None:
         import capo_bedrock.types.evaluation_dataset
 
-        out["dataset"] = capo_bedrock.types.evaluation_dataset.deserialize_json(
+        out["dataset"] = capo_bedrock.types.evaluation_dataset._deserialize_json(
             data["dataset"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> EvaluationDatasetMetricConfig:
         import capo_bedrock.types.evaluation_metric_names
 
         out["metric_names"] = (
-            capo_bedrock.types.evaluation_metric_names.deserialize_json(
+            capo_bedrock.types.evaluation_metric_names._deserialize_json(
                 data["metricNames"]
             )
         )
@@ -77,19 +77,19 @@ def deserialize_json(data: dict) -> EvaluationDatasetMetricConfig:
     return out
 
 
-def redact_sensitive(value: EvaluationDatasetMetricConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationDatasetMetricConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dataset" in value:
         import capo_bedrock.types.evaluation_dataset
 
-        out["dataset"] = capo_bedrock.types.evaluation_dataset.redact_sensitive(
+        out["dataset"] = capo_bedrock.types.evaluation_dataset._redact_sensitive(
             value["dataset"]
         )
     if "metric_names" in value:
         import capo_bedrock.types.evaluation_metric_names
 
         out["metric_names"] = (
-            capo_bedrock.types.evaluation_metric_names.redact_sensitive(
+            capo_bedrock.types.evaluation_metric_names._redact_sensitive(
                 value["metric_names"]
             )
         )

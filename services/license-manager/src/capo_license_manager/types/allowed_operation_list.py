@@ -11,18 +11,18 @@ AllowedOperationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowedOperationList) -> list:
+def _serialize_aws_json_1_1(value: AllowedOperationList) -> list:
     import capo_license_manager.types.allowed_operation
 
     out: list = []
     for item in value:
         out.append(
-            capo_license_manager.types.allowed_operation.serialize_aws_json_1_1(item)
+            capo_license_manager.types.allowed_operation._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AllowedOperationList:
+def _deserialize_aws_json_1_1(data: list) -> AllowedOperationList:
     import capo_license_manager.types.allowed_operation
 
     out: AllowedOperationList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> AllowedOperationList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.allowed_operation.deserialize_aws_json_1_1(item)
+            capo_license_manager.types.allowed_operation._deserialize_aws_json_1_1(item)
         )
     return out

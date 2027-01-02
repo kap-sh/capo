@@ -24,7 +24,7 @@ class ListComponentBuildVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentBuildVersionsRequest) -> dict:
+def _serialize_json(value: ListComponentBuildVersionsRequest) -> dict:
     out: dict = {}
     if "component_version_arn" in value:
         out["componentVersionArn"] = value["component_version_arn"]

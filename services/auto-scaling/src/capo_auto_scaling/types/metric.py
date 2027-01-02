@@ -24,7 +24,7 @@ class Metric(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Metric, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Metric, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "namespace" in value:
         pairs.append((f"{key_prefix}Namespace", str(value["namespace"])))
@@ -33,12 +33,12 @@ def serialize_query(value: Metric, pairs: list[tuple[str, str]], prefix: str) ->
     if "dimensions" in value:
         import capo_auto_scaling.types.metric_dimensions
 
-        capo_auto_scaling.types.metric_dimensions.serialize_query(
+        capo_auto_scaling.types.metric_dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
 
 
-def deserialize_query(el: Element) -> Metric:
+def _deserialize_query(el: Element) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     child_namespace = el.find("Namespace")
     if child_namespace is not None:
@@ -50,7 +50,9 @@ def deserialize_query(el: Element) -> Metric:
     if child_dimensions is not None:
         import capo_auto_scaling.types.metric_dimensions
 
-        out["dimensions"] = capo_auto_scaling.types.metric_dimensions.deserialize_query(
-            child_dimensions
+        out["dimensions"] = (
+            capo_auto_scaling.types.metric_dimensions._deserialize_query(
+                child_dimensions
+            )
         )
     return out

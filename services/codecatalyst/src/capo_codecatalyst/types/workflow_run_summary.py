@@ -33,7 +33,7 @@ class WorkflowRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowRunSummary:
+def _deserialize_json(data: dict) -> WorkflowRunSummary:
     out: WorkflowRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> WorkflowRunSummary:
         import capo_codecatalyst.types.workflow_run_status_reasons
 
         out["status_reasons"] = (
-            capo_codecatalyst.types.workflow_run_status_reasons.deserialize_json(
+            capo_codecatalyst.types.workflow_run_status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )

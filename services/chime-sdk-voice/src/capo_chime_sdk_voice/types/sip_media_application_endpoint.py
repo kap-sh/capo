@@ -14,21 +14,21 @@ class SipMediaApplicationEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipMediaApplicationEndpoint) -> dict:
+def _serialize_json(value: SipMediaApplicationEndpoint) -> dict:
     out: dict = {}
     if "lambda_arn" in value:
         out["LambdaArn"] = value["lambda_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SipMediaApplicationEndpoint:
+def _deserialize_json(data: dict) -> SipMediaApplicationEndpoint:
     out: SipMediaApplicationEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("LambdaArn") is not None:
         out["lambda_arn"] = data["LambdaArn"]
     return out
 
 
-def redact_sensitive(value: SipMediaApplicationEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: SipMediaApplicationEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lambda_arn" in value:
         out["lambda_arn"] = "*** Sensitive Data Redacted ***"

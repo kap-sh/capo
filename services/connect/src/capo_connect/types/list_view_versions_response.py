@@ -19,13 +19,13 @@ class ListViewVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListViewVersionsResponse:
+def _deserialize_json(data: dict) -> ListViewVersionsResponse:
     out: ListViewVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ViewVersionSummaryList") is not None:
         import capo_connect.types.view_version_summary_list
 
         out["view_version_summary_list"] = (
-            capo_connect.types.view_version_summary_list.deserialize_json(
+            capo_connect.types.view_version_summary_list._deserialize_json(
                 data["ViewVersionSummaryList"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListViewVersionsResponse:
     return out
 
 
-def redact_sensitive(value: ListViewVersionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListViewVersionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "view_version_summary_list" in value:
         import capo_connect.types.view_version_summary_list
 
         out["view_version_summary_list"] = (
-            capo_connect.types.view_version_summary_list.redact_sensitive(
+            capo_connect.types.view_version_summary_list._redact_sensitive(
                 value["view_version_summary_list"]
             )
         )

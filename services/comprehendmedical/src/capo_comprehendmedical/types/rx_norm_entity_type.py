@@ -9,10 +9,10 @@ RxNormEntityType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> RxNormEntityType:
+def _deserialize_aws_json_1_1(data: str) -> RxNormEntityType:
     return cast(RxNormEntityType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RxNormEntityType:
+def _deserialize_cbor(data: str) -> RxNormEntityType:
     return cast(RxNormEntityType, data)

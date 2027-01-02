@@ -29,7 +29,7 @@ class DescribeEnvironmentManagedActionHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeEnvironmentManagedActionHistoryRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

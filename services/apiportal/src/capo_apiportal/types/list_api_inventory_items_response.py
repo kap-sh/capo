@@ -17,12 +17,12 @@ class ListApiInventoryItemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApiInventoryItemsResponse:
+def _deserialize_json(data: dict) -> ListApiInventoryItemsResponse:
     out: ListApiInventoryItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apiportal.types.api_inventory_item_list
 
-        out["items"] = capo_apiportal.types.api_inventory_item_list.deserialize_json(
+        out["items"] = capo_apiportal.types.api_inventory_item_list._deserialize_json(
             data["items"]
         )
     else:

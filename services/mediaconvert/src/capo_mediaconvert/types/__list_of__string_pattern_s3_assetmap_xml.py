@@ -11,9 +11,9 @@ __listOf__stringPatternS3ASSETMAPXml: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__stringPatternS3ASSETMAPXml) -> list:
+def _serialize_json(value: __listOf__stringPatternS3ASSETMAPXml) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> __listOf__stringPatternS3ASSETMAPXml:
+def _deserialize_json(data: list) -> __listOf__stringPatternS3ASSETMAPXml:
     return [item for item in data if item is not None]

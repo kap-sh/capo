@@ -14,14 +14,14 @@ class AlarmDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlarmDetails) -> dict:
+def _serialize_aws_json_1_1(value: AlarmDetails) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AlarmDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AlarmDetails:
     out: AlarmDetails = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:
         out["alarm_name"] = data["AlarmName"]

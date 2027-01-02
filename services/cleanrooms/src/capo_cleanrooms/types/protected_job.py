@@ -58,7 +58,7 @@ class ProtectedJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJob:
+def _deserialize_json(data: dict) -> ProtectedJob:
     out: ProtectedJob = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ProtectedJob:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -88,14 +88,14 @@ def deserialize_json(data: dict) -> ProtectedJob:
         import capo_cleanrooms.types.protected_job_parameters
 
         out["job_parameters"] = (
-            capo_cleanrooms.types.protected_job_parameters.deserialize_json(
+            capo_cleanrooms.types.protected_job_parameters._deserialize_json(
                 data["jobParameters"]
             )
         )
     if data.get("status") is not None:
         import capo_cleanrooms.types.protected_job_status
 
-        out["status"] = capo_cleanrooms.types.protected_job_status.deserialize_json(
+        out["status"] = capo_cleanrooms.types.protected_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ProtectedJob:
         import capo_cleanrooms.types.protected_job_result_configuration_output
 
         out["result_configuration"] = (
-            capo_cleanrooms.types.protected_job_result_configuration_output.deserialize_json(
+            capo_cleanrooms.types.protected_job_result_configuration_output._deserialize_json(
                 data["resultConfiguration"]
             )
         )
@@ -116,27 +116,27 @@ def deserialize_json(data: dict) -> ProtectedJob:
         import capo_cleanrooms.types.protected_job_statistics
 
         out["statistics"] = (
-            capo_cleanrooms.types.protected_job_statistics.deserialize_json(
+            capo_cleanrooms.types.protected_job_statistics._deserialize_json(
                 data["statistics"]
             )
         )
     if data.get("result") is not None:
         import capo_cleanrooms.types.protected_job_result
 
-        out["result"] = capo_cleanrooms.types.protected_job_result.deserialize_json(
+        out["result"] = capo_cleanrooms.types.protected_job_result._deserialize_json(
             data["result"]
         )
     if data.get("error") is not None:
         import capo_cleanrooms.types.protected_job_error
 
-        out["error"] = capo_cleanrooms.types.protected_job_error.deserialize_json(
+        out["error"] = capo_cleanrooms.types.protected_job_error._deserialize_json(
             data["error"]
         )
     if data.get("computeConfiguration") is not None:
         import capo_cleanrooms.types.protected_job_compute_configuration
 
         out["compute_configuration"] = (
-            capo_cleanrooms.types.protected_job_compute_configuration.deserialize_json(
+            capo_cleanrooms.types.protected_job_compute_configuration._deserialize_json(
                 data["computeConfiguration"]
             )
         )
@@ -145,13 +145,13 @@ def deserialize_json(data: dict) -> ProtectedJob:
     return out
 
 
-def redact_sensitive(value: ProtectedJob) -> dict[str, Any]:
+def _redact_sensitive(value: ProtectedJob) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_parameters" in value:
         import capo_cleanrooms.types.protected_job_parameters
 
         out["job_parameters"] = (
-            capo_cleanrooms.types.protected_job_parameters.redact_sensitive(
+            capo_cleanrooms.types.protected_job_parameters._redact_sensitive(
                 value["job_parameters"]
             )
         )

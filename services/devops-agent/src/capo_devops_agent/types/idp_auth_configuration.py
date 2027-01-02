@@ -24,7 +24,7 @@ class IdpAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdpAuthConfiguration:
+def _deserialize_json(data: dict) -> IdpAuthConfiguration:
     out: IdpAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("issuerUrl") is not None:
         out["issuer_url"] = data["issuerUrl"]

@@ -17,7 +17,7 @@ class DeleteDataSetRefreshPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataSetRefreshPropertiesResponse:
+def _deserialize_json(data: dict) -> DeleteDataSetRefreshPropertiesResponse:
     out: DeleteDataSetRefreshPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

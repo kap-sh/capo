@@ -14,22 +14,24 @@ class DescribeAttackResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAttackResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAttackResponse:
     out: DescribeAttackResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attack") is not None:
         import capo_shield.types.attack_detail
 
-        out["attack"] = capo_shield.types.attack_detail.deserialize_aws_json_1_1(
+        out["attack"] = capo_shield.types.attack_detail._deserialize_aws_json_1_1(
             data["Attack"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAttackResponse:
+def _deserialize_cbor(data: dict) -> DescribeAttackResponse:
     out: DescribeAttackResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attack") is not None:
         import capo_shield.types.attack_detail
 
-        out["attack"] = capo_shield.types.attack_detail.deserialize_cbor(data["Attack"])
+        out["attack"] = capo_shield.types.attack_detail._deserialize_cbor(
+            data["Attack"]
+        )
     return out

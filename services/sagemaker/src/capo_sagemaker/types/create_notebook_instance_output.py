@@ -16,7 +16,7 @@ class CreateNotebookInstanceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateNotebookInstanceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateNotebookInstanceOutput:
     out: CreateNotebookInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceArn") is not None:
         out["notebook_instance_arn"] = data["NotebookInstanceArn"]

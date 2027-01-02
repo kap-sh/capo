@@ -16,26 +16,26 @@ class SnowconeDeviceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowconeDeviceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SnowconeDeviceConfiguration) -> dict:
     out: dict = {}
     if "wireless_connection" in value:
         import capo_snowball.types.wireless_connection
 
         out["WirelessConnection"] = (
-            capo_snowball.types.wireless_connection.serialize_aws_json_1_1(
+            capo_snowball.types.wireless_connection._serialize_aws_json_1_1(
                 value["wireless_connection"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnowconeDeviceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SnowconeDeviceConfiguration:
     out: SnowconeDeviceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WirelessConnection") is not None:
         import capo_snowball.types.wireless_connection
 
         out["wireless_connection"] = (
-            capo_snowball.types.wireless_connection.deserialize_aws_json_1_1(
+            capo_snowball.types.wireless_connection._deserialize_aws_json_1_1(
                 data["WirelessConnection"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> SnowconeDeviceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnowconeDeviceConfiguration) -> dict:
+def _serialize_cbor(value: SnowconeDeviceConfiguration) -> dict:
     out: dict = {}
     if "wireless_connection" in value:
         import capo_snowball.types.wireless_connection
 
         out["WirelessConnection"] = (
-            capo_snowball.types.wireless_connection.serialize_cbor(
+            capo_snowball.types.wireless_connection._serialize_cbor(
                 value["wireless_connection"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SnowconeDeviceConfiguration:
+def _deserialize_cbor(data: dict) -> SnowconeDeviceConfiguration:
     out: SnowconeDeviceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WirelessConnection") is not None:
         import capo_snowball.types.wireless_connection
 
         out["wireless_connection"] = (
-            capo_snowball.types.wireless_connection.deserialize_cbor(
+            capo_snowball.types.wireless_connection._deserialize_cbor(
                 data["WirelessConnection"]
             )
         )

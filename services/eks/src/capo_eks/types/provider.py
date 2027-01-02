@@ -14,14 +14,14 @@ class Provider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Provider) -> dict:
+def _serialize_json(value: Provider) -> dict:
     out: dict = {}
     if "key_arn" in value:
         out["keyArn"] = value["key_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> Provider:
+def _deserialize_json(data: dict) -> Provider:
     out: Provider = {}  # type: ignore[typeddict-item]
     if data.get("keyArn") is not None:
         out["key_arn"] = data["keyArn"]

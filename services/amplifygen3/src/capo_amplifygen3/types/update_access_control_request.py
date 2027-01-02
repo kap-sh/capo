@@ -26,18 +26,18 @@ class UpdateAccessControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessControlRequest) -> dict:
+def _serialize_json(value: UpdateAccessControlRequest) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_amplifygen3.types.access_control_scope
 
-        out["Scope"] = capo_amplifygen3.types.access_control_scope.serialize_json(
+        out["Scope"] = capo_amplifygen3.types.access_control_scope._serialize_json(
             value["scope"]
         )
     if "rule" in value:
         import capo_amplifygen3.types.access_control_rule
 
-        out["Rule"] = capo_amplifygen3.types.access_control_rule.serialize_json(
+        out["Rule"] = capo_amplifygen3.types.access_control_rule._serialize_json(
             value["rule"]
         )
     if "client_token" in value:

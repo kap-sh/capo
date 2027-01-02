@@ -20,13 +20,13 @@ class ListServiceQuotaWarningsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListServiceQuotaWarningsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListServiceQuotaWarningsRequest) -> dict:
     out: dict = {}
     if "plan_arns" in value:
         import capo_arc_region_switch.types.plan_arn_list
 
         out["planArns"] = (
-            capo_arc_region_switch.types.plan_arn_list.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.plan_arn_list._serialize_aws_json_1_0(
                 value["plan_arns"]
             )
         )
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: ListServiceQuotaWarningsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListServiceQuotaWarningsRequest) -> dict:
+def _serialize_cbor(value: ListServiceQuotaWarningsRequest) -> dict:
     out: dict = {}
     if "plan_arns" in value:
         import capo_arc_region_switch.types.plan_arn_list
 
-        out["planArns"] = capo_arc_region_switch.types.plan_arn_list.serialize_cbor(
+        out["planArns"] = capo_arc_region_switch.types.plan_arn_list._serialize_cbor(
             value["plan_arns"]
         )
     if "max_results" in value:

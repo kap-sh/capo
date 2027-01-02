@@ -29,89 +29,93 @@ class PluginVisualFieldWell(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualFieldWell) -> dict:
+def _serialize_json(value: PluginVisualFieldWell) -> dict:
     out: dict = {}
     if "axis_name" in value:
         import capo_quicksight.types.plugin_visual_axis_name
 
-        out["AxisName"] = capo_quicksight.types.plugin_visual_axis_name.serialize_json(
+        out["AxisName"] = capo_quicksight.types.plugin_visual_axis_name._serialize_json(
             value["axis_name"]
         )
     if "dimensions" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Dimensions"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Dimensions"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["dimensions"]
         )
     if "measures" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Measures"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Measures"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["measures"]
         )
     if "unaggregated" in value:
         import capo_quicksight.types.unaggregated_field_list
 
         out["Unaggregated"] = (
-            capo_quicksight.types.unaggregated_field_list.serialize_json(
+            capo_quicksight.types.unaggregated_field_list._serialize_json(
                 value["unaggregated"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PluginVisualFieldWell:
+def _deserialize_json(data: dict) -> PluginVisualFieldWell:
     out: PluginVisualFieldWell = {}  # type: ignore[typeddict-item]
     if data.get("AxisName") is not None:
         import capo_quicksight.types.plugin_visual_axis_name
 
         out["axis_name"] = (
-            capo_quicksight.types.plugin_visual_axis_name.deserialize_json(
+            capo_quicksight.types.plugin_visual_axis_name._deserialize_json(
                 data["AxisName"]
             )
         )
     if data.get("Dimensions") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["dimensions"] = capo_quicksight.types.dimension_field_list.deserialize_json(
-            data["Dimensions"]
+        out["dimensions"] = (
+            capo_quicksight.types.dimension_field_list._deserialize_json(
+                data["Dimensions"]
+            )
         )
     if data.get("Measures") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["measures"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["measures"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Measures"]
         )
     if data.get("Unaggregated") is not None:
         import capo_quicksight.types.unaggregated_field_list
 
         out["unaggregated"] = (
-            capo_quicksight.types.unaggregated_field_list.deserialize_json(
+            capo_quicksight.types.unaggregated_field_list._deserialize_json(
                 data["Unaggregated"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PluginVisualFieldWell) -> dict[str, Any]:
+def _redact_sensitive(value: PluginVisualFieldWell) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dimensions" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["dimensions"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
-            value["dimensions"]
+        out["dimensions"] = (
+            capo_quicksight.types.dimension_field_list._redact_sensitive(
+                value["dimensions"]
+            )
         )
     if "measures" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["measures"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["measures"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["measures"]
         )
     if "unaggregated" in value:
         import capo_quicksight.types.unaggregated_field_list
 
         out["unaggregated"] = (
-            capo_quicksight.types.unaggregated_field_list.redact_sensitive(
+            capo_quicksight.types.unaggregated_field_list._redact_sensitive(
                 value["unaggregated"]
             )
         )

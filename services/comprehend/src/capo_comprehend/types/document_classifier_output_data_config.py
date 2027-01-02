@@ -19,7 +19,7 @@ class DocumentClassifierOutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentClassifierOutputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: DocumentClassifierOutputDataConfig) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DocumentClassifierOutputDataConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierOutputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentClassifierOutputDataConfig:
     out: DocumentClassifierOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierOutputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentClassifierOutputDataConfig) -> dict:
+def _serialize_cbor(value: DocumentClassifierOutputDataConfig) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -53,7 +53,7 @@ def serialize_cbor(value: DocumentClassifierOutputDataConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> DocumentClassifierOutputDataConfig:
+def _deserialize_cbor(data: dict) -> DocumentClassifierOutputDataConfig:
     out: DocumentClassifierOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

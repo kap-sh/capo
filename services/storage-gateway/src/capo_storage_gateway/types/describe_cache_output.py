@@ -28,14 +28,14 @@ class DescribeCacheOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCacheOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCacheOutput:
     out: DescribeCacheOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
     if data.get("DiskIds") is not None:
         import capo_storage_gateway.types.disk_ids
 
-        out["disk_ids"] = capo_storage_gateway.types.disk_ids.deserialize_aws_json_1_1(
+        out["disk_ids"] = capo_storage_gateway.types.disk_ids._deserialize_aws_json_1_1(
             data["DiskIds"]
         )
     if data.get("CacheAllocatedInBytes") is not None:

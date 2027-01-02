@@ -14,6 +14,6 @@ class DescribePlaceIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePlaceIndexRequest) -> dict:
+def _serialize_json(value: DescribePlaceIndexRequest) -> dict:
     out: dict = {}
     return out

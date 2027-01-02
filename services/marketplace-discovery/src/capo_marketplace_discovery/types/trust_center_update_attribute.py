@@ -20,7 +20,7 @@ class TrustCenterUpdateAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustCenterUpdateAttribute:
+def _deserialize_json(data: dict) -> TrustCenterUpdateAttribute:
     out: TrustCenterUpdateAttribute = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> TrustCenterUpdateAttribute:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["published_time"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["publishedTime"]
             )
         )

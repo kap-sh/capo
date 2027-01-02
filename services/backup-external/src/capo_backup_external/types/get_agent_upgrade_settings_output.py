@@ -18,7 +18,7 @@ class GetAgentUpgradeSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentUpgradeSettingsOutput:
+def _deserialize_json(data: dict) -> GetAgentUpgradeSettingsOutput:
     out: GetAgentUpgradeSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EnableAutoUpgrade") is not None:
         out["enable_auto_upgrade"] = data["EnableAutoUpgrade"]

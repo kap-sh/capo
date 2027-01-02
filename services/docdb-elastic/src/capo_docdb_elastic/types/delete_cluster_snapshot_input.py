@@ -9,6 +9,6 @@ class DeleteClusterSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteClusterSnapshotInput) -> dict:
+def _serialize_json(value: DeleteClusterSnapshotInput) -> dict:
     out: dict = {}
     return out

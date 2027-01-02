@@ -9,9 +9,9 @@ DestinationEndpointNetworkingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointNetworkingType) -> str:
+def _serialize_json(value: DestinationEndpointNetworkingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DestinationEndpointNetworkingType:
+def _deserialize_json(data: str) -> DestinationEndpointNetworkingType:
     return cast(DestinationEndpointNetworkingType, data)

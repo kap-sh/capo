@@ -11,9 +11,9 @@ AttributeDataType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeDataType) -> str:
+def _serialize_aws_json_1_1(value: AttributeDataType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AttributeDataType:
+def _deserialize_aws_json_1_1(data: str) -> AttributeDataType:
     return cast(AttributeDataType, data)

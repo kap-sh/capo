@@ -17,13 +17,13 @@ class GetProvisionedProductOutputsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetProvisionedProductOutputsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetProvisionedProductOutputsOutput:
     out: GetProvisionedProductOutputsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Outputs") is not None:
         import capo_service_catalog.types.record_outputs
 
         out["outputs"] = (
-            capo_service_catalog.types.record_outputs.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_outputs._deserialize_aws_json_1_1(
                 data["Outputs"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetProvisionedProductOutputsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetProvisionedProductOutputsOutput:
+def _deserialize_cbor(data: dict) -> GetProvisionedProductOutputsOutput:
     out: GetProvisionedProductOutputsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Outputs") is not None:
         import capo_service_catalog.types.record_outputs
 
-        out["outputs"] = capo_service_catalog.types.record_outputs.deserialize_cbor(
+        out["outputs"] = capo_service_catalog.types.record_outputs._deserialize_cbor(
             data["Outputs"]
         )
     if data.get("NextPageToken") is not None:

@@ -6,5 +6,5 @@ BotVersionSortAttribute: TypeAlias = Literal["BotVersion",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotVersionSortAttribute) -> str:
+def _serialize_json(value: BotVersionSortAttribute) -> str:
     return value

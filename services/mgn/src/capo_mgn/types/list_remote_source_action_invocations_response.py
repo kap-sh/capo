@@ -19,13 +19,13 @@ class ListRemoteSourceActionInvocationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRemoteSourceActionInvocationsResponse:
+def _deserialize_json(data: dict) -> ListRemoteSourceActionInvocationsResponse:
     out: ListRemoteSourceActionInvocationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.remote_source_action_invocations_list
 
         out["items"] = (
-            capo_mgn.types.remote_source_action_invocations_list.deserialize_json(
+            capo_mgn.types.remote_source_action_invocations_list._deserialize_json(
                 data["items"]
             )
         )

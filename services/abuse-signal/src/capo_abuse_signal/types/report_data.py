@@ -16,7 +16,7 @@ ReportData: TypeAlias = ReportDataXarfMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportData) -> dict:
+def _serialize_json(value: ReportData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReportData: cannot serialize unknown variant {value['$unknown']['name']!r}"

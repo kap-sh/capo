@@ -11,12 +11,14 @@ AssetModelHierarchyDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelHierarchyDefinitions) -> list:
+def _serialize_json(value: AssetModelHierarchyDefinitions) -> list:
     import capo_iotsitewise.types.asset_model_hierarchy_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotsitewise.types.asset_model_hierarchy_definition.serialize_json(item)
+            capo_iotsitewise.types.asset_model_hierarchy_definition._serialize_json(
+                item
+            )
         )
     return out

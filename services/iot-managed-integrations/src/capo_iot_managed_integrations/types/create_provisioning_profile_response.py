@@ -46,7 +46,7 @@ class CreateProvisioningProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProvisioningProfileResponse:
+def _deserialize_json(data: dict) -> CreateProvisioningProfileResponse:
     out: CreateProvisioningProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CreateProvisioningProfileResponse:
         import capo_iot_managed_integrations.types.provisioning_type
 
         out["provisioning_type"] = (
-            capo_iot_managed_integrations.types.provisioning_type.deserialize_json(
+            capo_iot_managed_integrations.types.provisioning_type._deserialize_json(
                 data["ProvisioningType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CreateProvisioningProfileResponse:
         import capo_iot_managed_integrations.types.provisioning_profile_status
 
         out["status"] = (
-            capo_iot_managed_integrations.types.provisioning_profile_status.deserialize_json(
+            capo_iot_managed_integrations.types.provisioning_profile_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> CreateProvisioningProfileResponse:
     return out
 
 
-def redact_sensitive(value: CreateProvisioningProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProvisioningProfileResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "claim_certificate" in value:
         out["claim_certificate"] = "*** Sensitive Data Redacted ***"

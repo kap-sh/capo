@@ -24,7 +24,7 @@ class DataSourceToIndexFieldMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceToIndexFieldMapping) -> dict:
+def _serialize_aws_json_1_1(value: DataSourceToIndexFieldMapping) -> dict:
     out: dict = {}
     out["DataSourceFieldName"] = value["data_source_field_name"]
     if "date_field_format" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DataSourceToIndexFieldMapping) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSourceToIndexFieldMapping:
+def _deserialize_aws_json_1_1(data: dict) -> DataSourceToIndexFieldMapping:
     out: DataSourceToIndexFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceFieldName") is not None:
         out["data_source_field_name"] = data["DataSourceFieldName"]

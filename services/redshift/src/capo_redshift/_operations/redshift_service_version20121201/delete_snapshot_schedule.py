@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidClusterSnapshotScheduleState":
-            raise capo_redshift.errors.invalid_cluster_snapshot_schedule_state_fault.InvalidClusterSnapshotScheduleStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_snapshot_schedule_state_fault.InvalidClusterSnapshotScheduleStateFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotScheduleNotFound":
-            raise capo_redshift.errors.snapshot_schedule_not_found_fault.SnapshotScheduleNotFoundFault.from_query(
+            raise capo_redshift.errors.snapshot_schedule_not_found_fault.SnapshotScheduleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteSnapshotSchedule"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_snapshot_schedule_message.serialize_query(
+    capo_redshift.types.delete_snapshot_schedule_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

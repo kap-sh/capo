@@ -19,7 +19,7 @@ class RegisteredUserQuickSightConsoleEmbeddingConfiguration(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: RegisteredUserQuickSightConsoleEmbeddingConfiguration,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
         import capo_quicksight.types.registered_user_console_feature_configurations
 
         out["FeatureConfigurations"] = (
-            capo_quicksight.types.registered_user_console_feature_configurations.serialize_json(
+            capo_quicksight.types.registered_user_console_feature_configurations._serialize_json(
                 value["feature_configurations"]
             )
         )

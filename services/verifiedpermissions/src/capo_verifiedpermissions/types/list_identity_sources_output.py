@@ -17,7 +17,7 @@ class ListIdentitySourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListIdentitySourcesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListIdentitySourcesOutput:
     out: ListIdentitySourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListIdentitySourcesOutput:
         import capo_verifiedpermissions.types.identity_sources
 
         out["identity_sources"] = (
-            capo_verifiedpermissions.types.identity_sources.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.identity_sources._deserialize_aws_json_1_0(
                 data["identitySources"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListIdentitySourcesOutput:
     return out
 
 
-def redact_sensitive(value: ListIdentitySourcesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListIdentitySourcesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_sources" in value:
         import capo_verifiedpermissions.types.identity_sources
 
         out["identity_sources"] = (
-            capo_verifiedpermissions.types.identity_sources.redact_sensitive(
+            capo_verifiedpermissions.types.identity_sources._redact_sensitive(
                 value["identity_sources"]
             )
         )

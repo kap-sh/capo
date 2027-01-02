@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_resiliencehubv2.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_resiliencehubv2.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_resiliencehubv2.errors.validation_exception.ValidationException.from_json(
+            raise capo_resiliencehubv2.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
 ) -> (
     capo_resiliencehubv2.types.list_test_run_sources_response.ListTestRunSourcesResponse
 ):
-    out: capo_resiliencehubv2.types.list_test_run_sources_response.ListTestRunSourcesResponse = capo_resiliencehubv2.types.list_test_run_sources_response.deserialize_json(
+    out: capo_resiliencehubv2.types.list_test_run_sources_response.ListTestRunSourcesResponse = capo_resiliencehubv2.types.list_test_run_sources_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> (
     capo_resiliencehubv2.types.list_test_run_sources_response.ListTestRunSourcesResponse
 ):
-    out: capo_resiliencehubv2.types.list_test_run_sources_response.ListTestRunSourcesResponse = capo_resiliencehubv2.types.list_test_run_sources_response.deserialize_json(
+    out: capo_resiliencehubv2.types.list_test_run_sources_response.ListTestRunSourcesResponse = capo_resiliencehubv2.types.list_test_run_sources_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -127,7 +127,7 @@ def build_request(
         params.append(
             (
                 "type",
-                capo_resiliencehubv2.types.test_run_source_type.serialize_json(
+                capo_resiliencehubv2.types.test_run_source_type._serialize_json(
                     input_["type"]
                 ),
             )

@@ -21,6 +21,6 @@ class DeleteGatewayRouteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGatewayRouteInput) -> dict:
+def _serialize_json(value: DeleteGatewayRouteInput) -> dict:
     out: dict = {}
     return out

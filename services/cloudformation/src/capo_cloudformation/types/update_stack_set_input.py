@@ -102,7 +102,7 @@ class UpdateStackSetInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateStackSetInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -124,25 +124,25 @@ def serialize_query(
     if "parameters" in value:
         import capo_cloudformation.types.parameters
 
-        capo_cloudformation.types.parameters.serialize_query(
+        capo_cloudformation.types.parameters._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )
     if "capabilities" in value:
         import capo_cloudformation.types.capabilities
 
-        capo_cloudformation.types.capabilities.serialize_query(
+        capo_cloudformation.types.capabilities._serialize_query(
             value["capabilities"], pairs, f"{key_prefix}Capabilities"
         )
     if "tags" in value:
         import capo_cloudformation.types.tags
 
-        capo_cloudformation.types.tags.serialize_query(
+        capo_cloudformation.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "operation_preferences" in value:
         import capo_cloudformation.types.stack_set_operation_preferences
 
-        capo_cloudformation.types.stack_set_operation_preferences.serialize_query(
+        capo_cloudformation.types.stack_set_operation_preferences._serialize_query(
             value["operation_preferences"], pairs, f"{key_prefix}OperationPreferences"
         )
     if "administration_role_arn" in value:
@@ -159,19 +159,19 @@ def serialize_query(
     if "deployment_targets" in value:
         import capo_cloudformation.types.deployment_targets
 
-        capo_cloudformation.types.deployment_targets.serialize_query(
+        capo_cloudformation.types.deployment_targets._serialize_query(
             value["deployment_targets"], pairs, f"{key_prefix}DeploymentTargets"
         )
     if "permission_model" in value:
         import capo_cloudformation.types.permission_models
 
-        capo_cloudformation.types.permission_models.serialize_query(
+        capo_cloudformation.types.permission_models._serialize_query(
             value["permission_model"], pairs, f"{key_prefix}PermissionModel"
         )
     if "auto_deployment" in value:
         import capo_cloudformation.types.auto_deployment
 
-        capo_cloudformation.types.auto_deployment.serialize_query(
+        capo_cloudformation.types.auto_deployment._serialize_query(
             value["auto_deployment"], pairs, f"{key_prefix}AutoDeployment"
         )
     if "operation_id" in value:
@@ -179,25 +179,25 @@ def serialize_query(
     if "accounts" in value:
         import capo_cloudformation.types.account_list
 
-        capo_cloudformation.types.account_list.serialize_query(
+        capo_cloudformation.types.account_list._serialize_query(
             value["accounts"], pairs, f"{key_prefix}Accounts"
         )
     if "regions" in value:
         import capo_cloudformation.types.region_list
 
-        capo_cloudformation.types.region_list.serialize_query(
+        capo_cloudformation.types.region_list._serialize_query(
             value["regions"], pairs, f"{key_prefix}Regions"
         )
     if "call_as" in value:
         import capo_cloudformation.types.call_as
 
-        capo_cloudformation.types.call_as.serialize_query(
+        capo_cloudformation.types.call_as._serialize_query(
             value["call_as"], pairs, f"{key_prefix}CallAs"
         )
     if "managed_execution" in value:
         import capo_cloudformation.types.managed_execution
 
-        capo_cloudformation.types.managed_execution.serialize_query(
+        capo_cloudformation.types.managed_execution._serialize_query(
             value["managed_execution"], pairs, f"{key_prefix}ManagedExecution"
         )
     if "execution_role_template_body" in value:

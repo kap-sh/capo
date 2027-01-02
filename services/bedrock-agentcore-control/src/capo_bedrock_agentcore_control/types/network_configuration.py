@@ -19,12 +19,12 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConfiguration) -> dict:
+def _serialize_json(value: NetworkConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.network_mode
 
     out["networkMode"] = (
-        capo_bedrock_agentcore_control.types.network_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.network_mode._serialize_json(
             value["network_mode"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: NetworkConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.vpc_config
 
         out["networkModeConfig"] = (
-            capo_bedrock_agentcore_control.types.vpc_config.serialize_json(
+            capo_bedrock_agentcore_control.types.vpc_config._serialize_json(
                 value["network_mode_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConfiguration:
+def _deserialize_json(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkMode") is not None:
         import capo_bedrock_agentcore_control.types.network_mode
 
         out["network_mode"] = (
-            capo_bedrock_agentcore_control.types.network_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.network_mode._deserialize_json(
                 data["networkMode"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> NetworkConfiguration:
         import capo_bedrock_agentcore_control.types.vpc_config
 
         out["network_mode_config"] = (
-            capo_bedrock_agentcore_control.types.vpc_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.vpc_config._deserialize_json(
                 data["networkModeConfig"]
             )
         )

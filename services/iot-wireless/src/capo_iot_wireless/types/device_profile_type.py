@@ -9,5 +9,5 @@ DeviceProfileType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceProfileType) -> str:
+def _serialize_json(value: DeviceProfileType) -> str:
     return value

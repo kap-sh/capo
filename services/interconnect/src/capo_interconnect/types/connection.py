@@ -56,7 +56,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Connection:
+def _deserialize_aws_json_1_0(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_interconnect.types.attach_point
 
         out["attach_point"] = (
-            capo_interconnect.types.attach_point.deserialize_aws_json_1_0(
+            capo_interconnect.types.attach_point._deserialize_aws_json_1_0(
                 data["attachPoint"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_aws_json_1_0(
+        out["provider"] = capo_interconnect.types.provider._deserialize_aws_json_1_0(
             data["provider"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_interconnect.types.connection_state
 
         out["state"] = (
-            capo_interconnect.types.connection_state.deserialize_aws_json_1_0(
+            capo_interconnect.types.connection_state._deserialize_aws_json_1_0(
                 data["state"]
             )
         )
@@ -135,14 +135,14 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
     if data.get("tags") is not None:
         import capo_interconnect.types.tag_map
 
-        out["tags"] = capo_interconnect.types.tag_map.deserialize_aws_json_1_0(
+        out["tags"] = capo_interconnect.types.tag_map._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Connection:
+def _deserialize_cbor(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -163,7 +163,7 @@ def deserialize_cbor(data: dict) -> Connection:
     if data.get("attachPoint") is not None:
         import capo_interconnect.types.attach_point
 
-        out["attach_point"] = capo_interconnect.types.attach_point.deserialize_cbor(
+        out["attach_point"] = capo_interconnect.types.attach_point._deserialize_cbor(
             data["attachPoint"]
         )
     else:
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> Connection:
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_cbor(
+        out["provider"] = capo_interconnect.types.provider._deserialize_cbor(
             data["provider"]
         )
     else:
@@ -191,7 +191,7 @@ def deserialize_cbor(data: dict) -> Connection:
     if data.get("state") is not None:
         import capo_interconnect.types.connection_state
 
-        out["state"] = capo_interconnect.types.connection_state.deserialize_cbor(
+        out["state"] = capo_interconnect.types.connection_state._deserialize_cbor(
             data["state"]
         )
     else:
@@ -217,11 +217,11 @@ def deserialize_cbor(data: dict) -> Connection:
     if data.get("tags") is not None:
         import capo_interconnect.types.tag_map
 
-        out["tags"] = capo_interconnect.types.tag_map.deserialize_cbor(data["tags"])
+        out["tags"] = capo_interconnect.types.tag_map._deserialize_cbor(data["tags"])
     return out
 
 
-def redact_sensitive(value: Connection) -> dict[str, Any]:
+def _redact_sensitive(value: Connection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "activation_key" in value:
         out["activation_key"] = "*** Sensitive Data Redacted ***"

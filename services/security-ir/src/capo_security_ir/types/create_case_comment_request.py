@@ -19,7 +19,7 @@ class CreateCaseCommentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCaseCommentRequest) -> dict:
+def _serialize_json(value: CreateCaseCommentRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -27,7 +27,7 @@ def serialize_json(value: CreateCaseCommentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateCaseCommentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCaseCommentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

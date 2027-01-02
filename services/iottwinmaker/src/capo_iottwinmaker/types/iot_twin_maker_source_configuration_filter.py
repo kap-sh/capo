@@ -32,7 +32,7 @@ IotTwinMakerSourceConfigurationFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotTwinMakerSourceConfigurationFilter) -> dict:
+def _serialize_json(value: IotTwinMakerSourceConfigurationFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IotTwinMakerSourceConfigurationFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: IotTwinMakerSourceConfigurationFilter) -> dict:
         import capo_iottwinmaker.types.filter_by_component_type
 
         return {
-            "filterByComponentType": capo_iottwinmaker.types.filter_by_component_type.serialize_json(
+            "filterByComponentType": capo_iottwinmaker.types.filter_by_component_type._serialize_json(
                 value["filterByComponentType"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: IotTwinMakerSourceConfigurationFilter) -> dict:
         import capo_iottwinmaker.types.filter_by_entity
 
         return {
-            "filterByEntity": capo_iottwinmaker.types.filter_by_entity.serialize_json(
+            "filterByEntity": capo_iottwinmaker.types.filter_by_entity._serialize_json(
                 value["filterByEntity"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: IotTwinMakerSourceConfigurationFilter) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> IotTwinMakerSourceConfigurationFilter:
+def _deserialize_json(data: dict) -> IotTwinMakerSourceConfigurationFilter:
     if data.get("filterByComponentType") is not None:
         import capo_iottwinmaker.types.filter_by_component_type
 
         return {
-            "filterByComponentType": capo_iottwinmaker.types.filter_by_component_type.deserialize_json(
+            "filterByComponentType": capo_iottwinmaker.types.filter_by_component_type._deserialize_json(
                 data["filterByComponentType"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> IotTwinMakerSourceConfigurationFilter:
         import capo_iottwinmaker.types.filter_by_entity
 
         return {
-            "filterByEntity": capo_iottwinmaker.types.filter_by_entity.deserialize_json(
+            "filterByEntity": capo_iottwinmaker.types.filter_by_entity._deserialize_json(
                 data["filterByEntity"]
             )
         }

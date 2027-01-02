@@ -18,7 +18,7 @@ class KubernetesScalingResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KubernetesScalingResource) -> dict:
+def _serialize_aws_json_1_0(value: KubernetesScalingResource) -> dict:
     out: dict = {}
     out["namespace"] = value["namespace"]
     out["name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: KubernetesScalingResource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KubernetesScalingResource:
+def _deserialize_aws_json_1_0(data: dict) -> KubernetesScalingResource:
     out: KubernetesScalingResource = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> KubernetesScalingResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KubernetesScalingResource) -> dict:
+def _serialize_cbor(value: KubernetesScalingResource) -> dict:
     out: dict = {}
     out["namespace"] = value["namespace"]
     out["name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_cbor(value: KubernetesScalingResource) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> KubernetesScalingResource:
+def _deserialize_cbor(data: dict) -> KubernetesScalingResource:
     out: KubernetesScalingResource = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]

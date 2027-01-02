@@ -171,7 +171,7 @@ class RunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartRun")
         )
         input_: capo_omics.types.start_run_request.StartRunRequest = {
@@ -276,9 +276,9 @@ class RunResource:
         ) -> dict[str, Any]:
             import capo_omics.types.get_run_response
 
-            return capo_omics.types.get_run_response.redact_sensitive(output)
+            return capo_omics.types.get_run_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRun", redact_output=_redact_output)
         )
         input_: capo_omics.types.get_run_request.GetRunRequest = {"id": id}
@@ -326,7 +326,7 @@ class RunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRun")
         )
         input_: capo_omics.types.delete_run_request.DeleteRunRequest = {"id": id}
@@ -382,7 +382,7 @@ class RunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRuns")
         )
         input_: capo_omics.types.list_runs_request.ListRunsRequest = {}
@@ -440,7 +440,7 @@ class RunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelRun")
         )
         input_: capo_omics.types.cancel_run_request.CancelRunRequest = {"id": id}
@@ -570,7 +570,7 @@ class AsyncRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartRun")
         )
         input_: capo_omics.types.start_run_request.StartRunRequest = {
@@ -678,9 +678,9 @@ class AsyncRunResource:
         ) -> dict[str, Any]:
             import capo_omics.types.get_run_response
 
-            return capo_omics.types.get_run_response.redact_sensitive(output)
+            return capo_omics.types.get_run_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRun", redact_output=_redact_output)
         )
         input_: capo_omics.types.get_run_request.GetRunRequest = {"id": id}
@@ -731,7 +731,7 @@ class AsyncRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRun")
         )
         input_: capo_omics.types.delete_run_request.DeleteRunRequest = {"id": id}
@@ -792,7 +792,7 @@ class AsyncRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRuns")
         )
         input_: capo_omics.types.list_runs_request.ListRunsRequest = {}
@@ -853,7 +853,7 @@ class AsyncRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelRun")
         )
         input_: capo_omics.types.cancel_run_request.CancelRunRequest = {"id": id}

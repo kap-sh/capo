@@ -44,14 +44,14 @@ class UpdateDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDocumentRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     if "attachments" in value:
         import capo_ssm.types.attachments_source_list
 
         out["Attachments"] = (
-            capo_ssm.types.attachments_source_list.serialize_aws_json_1_1(
+            capo_ssm.types.attachments_source_list._serialize_aws_json_1_1(
                 value["attachments"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateDocumentRequest) -> dict:
     if "document_format" in value:
         import capo_ssm.types.document_format
 
-        out["DocumentFormat"] = capo_ssm.types.document_format.serialize_aws_json_1_1(
+        out["DocumentFormat"] = capo_ssm.types.document_format._serialize_aws_json_1_1(
             value["document_format"]
         )
     if "target_type" in value:
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: UpdateDocumentRequest) -> dict:
         import capo_ssm.types.cloud_provider_list
 
         out["CloudProviders"] = (
-            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_provider_list._serialize_aws_json_1_1(
                 value["cloud_providers"]
             )
         )

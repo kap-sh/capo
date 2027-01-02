@@ -14,10 +14,10 @@ class UpdateGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGroupOutput:
+def _deserialize_json(data: dict) -> UpdateGroupOutput:
     out: UpdateGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         import capo_resource_groups.types.group
 
-        out["group"] = capo_resource_groups.types.group.deserialize_json(data["Group"])
+        out["group"] = capo_resource_groups.types.group._deserialize_json(data["Group"])
     return out

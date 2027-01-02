@@ -49,13 +49,13 @@ class DeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
     out: dict = {}
     if "deployment_circuit_breaker" in value:
         import capo_ecs.types.deployment_circuit_breaker
 
         out["deploymentCircuitBreaker"] = (
-            capo_ecs.types.deployment_circuit_breaker.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_circuit_breaker._serialize_aws_json_1_1(
                 value["deployment_circuit_breaker"]
             )
         )
@@ -66,13 +66,13 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
     if "alarms" in value:
         import capo_ecs.types.deployment_alarms
 
-        out["alarms"] = capo_ecs.types.deployment_alarms.serialize_aws_json_1_1(
+        out["alarms"] = capo_ecs.types.deployment_alarms._serialize_aws_json_1_1(
             value["alarms"]
         )
     if "strategy" in value:
         import capo_ecs.types.deployment_strategy
 
-        out["strategy"] = capo_ecs.types.deployment_strategy.serialize_aws_json_1_1(
+        out["strategy"] = capo_ecs.types.deployment_strategy._serialize_aws_json_1_1(
             value["strategy"]
         )
     if "bake_time_in_minutes" in value:
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
         import capo_ecs.types.deployment_lifecycle_hook_list
 
         out["lifecycleHooks"] = (
-            capo_ecs.types.deployment_lifecycle_hook_list.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_list._serialize_aws_json_1_1(
                 value["lifecycle_hooks"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
         import capo_ecs.types.linear_configuration
 
         out["linearConfiguration"] = (
-            capo_ecs.types.linear_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.linear_configuration._serialize_aws_json_1_1(
                 value["linear_configuration"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
         import capo_ecs.types.canary_configuration
 
         out["canaryConfiguration"] = (
-            capo_ecs.types.canary_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.canary_configuration._serialize_aws_json_1_1(
                 value["canary_configuration"]
             )
         )
@@ -105,20 +105,20 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
         import capo_ecs.types.deployment_early_success_criteria
 
         out["earlySuccessCriteria"] = (
-            capo_ecs.types.deployment_early_success_criteria.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_early_success_criteria._serialize_aws_json_1_1(
                 value["early_success_criteria"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
     out: DeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("deploymentCircuitBreaker") is not None:
         import capo_ecs.types.deployment_circuit_breaker
 
         out["deployment_circuit_breaker"] = (
-            capo_ecs.types.deployment_circuit_breaker.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_circuit_breaker._deserialize_aws_json_1_1(
                 data["deploymentCircuitBreaker"]
             )
         )
@@ -129,13 +129,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
     if data.get("alarms") is not None:
         import capo_ecs.types.deployment_alarms
 
-        out["alarms"] = capo_ecs.types.deployment_alarms.deserialize_aws_json_1_1(
+        out["alarms"] = capo_ecs.types.deployment_alarms._deserialize_aws_json_1_1(
             data["alarms"]
         )
     if data.get("strategy") is not None:
         import capo_ecs.types.deployment_strategy
 
-        out["strategy"] = capo_ecs.types.deployment_strategy.deserialize_aws_json_1_1(
+        out["strategy"] = capo_ecs.types.deployment_strategy._deserialize_aws_json_1_1(
             data["strategy"]
         )
     if data.get("bakeTimeInMinutes") is not None:
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
         import capo_ecs.types.deployment_lifecycle_hook_list
 
         out["lifecycle_hooks"] = (
-            capo_ecs.types.deployment_lifecycle_hook_list.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_list._deserialize_aws_json_1_1(
                 data["lifecycleHooks"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
         import capo_ecs.types.linear_configuration
 
         out["linear_configuration"] = (
-            capo_ecs.types.linear_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.linear_configuration._deserialize_aws_json_1_1(
                 data["linearConfiguration"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
         import capo_ecs.types.canary_configuration
 
         out["canary_configuration"] = (
-            capo_ecs.types.canary_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.canary_configuration._deserialize_aws_json_1_1(
                 data["canaryConfiguration"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
         import capo_ecs.types.deployment_early_success_criteria
 
         out["early_success_criteria"] = (
-            capo_ecs.types.deployment_early_success_criteria.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_early_success_criteria._deserialize_aws_json_1_1(
                 data["earlySuccessCriteria"]
             )
         )

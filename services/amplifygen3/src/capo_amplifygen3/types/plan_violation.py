@@ -29,12 +29,12 @@ class PlanViolation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlanViolation:
+def _deserialize_json(data: dict) -> PlanViolation:
     out: PlanViolation = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_amplifygen3.types.violation_code
 
-        out["code"] = capo_amplifygen3.types.violation_code.deserialize_json(
+        out["code"] = capo_amplifygen3.types.violation_code._deserialize_json(
             data["Code"]
         )
     else:
@@ -49,21 +49,21 @@ def deserialize_json(data: dict) -> PlanViolation:
         import capo_amplifygen3.types.region_limit_list
 
         out["region_limits"] = (
-            capo_amplifygen3.types.region_limit_list.deserialize_json(
+            capo_amplifygen3.types.region_limit_list._deserialize_json(
                 data["RegionLimits"]
             )
         )
     if data.get("AppLimits") is not None:
         import capo_amplifygen3.types.app_limit_list
 
-        out["app_limits"] = capo_amplifygen3.types.app_limit_list.deserialize_json(
+        out["app_limits"] = capo_amplifygen3.types.app_limit_list._deserialize_json(
             data["AppLimits"]
         )
     if data.get("Resources") is not None:
         import capo_amplifygen3.types.violation_resource_list
 
         out["resources"] = (
-            capo_amplifygen3.types.violation_resource_list.deserialize_json(
+            capo_amplifygen3.types.violation_resource_list._deserialize_json(
                 data["Resources"]
             )
         )

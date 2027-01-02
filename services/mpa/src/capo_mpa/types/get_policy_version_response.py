@@ -16,12 +16,12 @@ class GetPolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPolicyVersionResponse:
+def _deserialize_json(data: dict) -> GetPolicyVersionResponse:
     out: GetPolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyVersion") is not None:
         import capo_mpa.types.policy_version
 
-        out["policy_version"] = capo_mpa.types.policy_version.deserialize_json(
+        out["policy_version"] = capo_mpa.types.policy_version._deserialize_json(
             data["PolicyVersion"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetPolicyVersionResponse:
     return out
 
 
-def redact_sensitive(value: GetPolicyVersionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPolicyVersionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_version" in value:
         import capo_mpa.types.policy_version
 
-        out["policy_version"] = capo_mpa.types.policy_version.redact_sensitive(
+        out["policy_version"] = capo_mpa.types.policy_version._redact_sensitive(
             value["policy_version"]
         )
     return out

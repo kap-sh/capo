@@ -37,7 +37,7 @@ class GetAvailableModuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAvailableModuleResponse:
+def _deserialize_json(data: dict) -> GetAvailableModuleResponse:
     out: GetAvailableModuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("moduleId") is not None:
         out["module_id"] = data["moduleId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleResponse:
         import capo_rtbfabric.types.subscription_type
 
         out["subscription_type"] = (
-            capo_rtbfabric.types.subscription_type.deserialize_json(
+            capo_rtbfabric.types.subscription_type._deserialize_json(
                 data["subscriptionType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleResponse:
         import capo_rtbfabric.types.subscription_status
 
         out["subscription_status"] = (
-            capo_rtbfabric.types.subscription_status.deserialize_json(
+            capo_rtbfabric.types.subscription_status._deserialize_json(
                 data["subscriptionStatus"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetAvailableModuleResponse:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:

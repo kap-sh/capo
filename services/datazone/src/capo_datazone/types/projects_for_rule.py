@@ -21,31 +21,33 @@ class ProjectsForRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectsForRule) -> dict:
+def _serialize_json(value: ProjectsForRule) -> dict:
     out: dict = {}
     import capo_datazone.types.rule_scope_selection_mode
 
-    out["selectionMode"] = capo_datazone.types.rule_scope_selection_mode.serialize_json(
-        value["selection_mode"]
+    out["selectionMode"] = (
+        capo_datazone.types.rule_scope_selection_mode._serialize_json(
+            value["selection_mode"]
+        )
     )
     if "specific_projects" in value:
         import capo_datazone.types.rule_project_identifier_list
 
         out["specificProjects"] = (
-            capo_datazone.types.rule_project_identifier_list.serialize_json(
+            capo_datazone.types.rule_project_identifier_list._serialize_json(
                 value["specific_projects"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProjectsForRule:
+def _deserialize_json(data: dict) -> ProjectsForRule:
     out: ProjectsForRule = {}  # type: ignore[typeddict-item]
     if data.get("selectionMode") is not None:
         import capo_datazone.types.rule_scope_selection_mode
 
         out["selection_mode"] = (
-            capo_datazone.types.rule_scope_selection_mode.deserialize_json(
+            capo_datazone.types.rule_scope_selection_mode._deserialize_json(
                 data["selectionMode"]
             )
         )
@@ -59,7 +61,7 @@ def deserialize_json(data: dict) -> ProjectsForRule:
         import capo_datazone.types.rule_project_identifier_list
 
         out["specific_projects"] = (
-            capo_datazone.types.rule_project_identifier_list.deserialize_json(
+            capo_datazone.types.rule_project_identifier_list._deserialize_json(
                 data["specificProjects"]
             )
         )

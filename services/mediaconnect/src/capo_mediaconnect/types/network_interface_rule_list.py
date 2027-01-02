@@ -11,20 +11,20 @@ NetworkInterfaceRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInterfaceRuleList) -> list:
+def _serialize_json(value: NetworkInterfaceRuleList) -> list:
     import capo_mediaconnect.types.public_router_network_interface_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.public_router_network_interface_rule.serialize_json(
+            capo_mediaconnect.types.public_router_network_interface_rule._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> NetworkInterfaceRuleList:
+def _deserialize_json(data: list) -> NetworkInterfaceRuleList:
     import capo_mediaconnect.types.public_router_network_interface_rule
 
     out: NetworkInterfaceRuleList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> NetworkInterfaceRuleList:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.public_router_network_interface_rule.deserialize_json(
+            capo_mediaconnect.types.public_router_network_interface_rule._deserialize_json(
                 item
             )
         )

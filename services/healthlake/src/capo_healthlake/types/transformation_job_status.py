@@ -13,9 +13,9 @@ TransformationJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransformationJobStatus) -> str:
+def _serialize_aws_json_1_0(value: TransformationJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> TransformationJobStatus:
+def _deserialize_aws_json_1_0(data: str) -> TransformationJobStatus:
     return cast(TransformationJobStatus, data)

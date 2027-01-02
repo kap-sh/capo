@@ -11,7 +11,7 @@ ProvisionedResourceList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ProvisionedResourceList:
+def _deserialize_aws_json_1_0(data: list) -> ProvisionedResourceList:
     import capo_proton.types.provisioned_resource
 
     out: ProvisionedResourceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ProvisionedResourceList:
         if item is None:
             continue
         out.append(
-            capo_proton.types.provisioned_resource.deserialize_aws_json_1_0(item)
+            capo_proton.types.provisioned_resource._deserialize_aws_json_1_0(item)
         )
     return out

@@ -19,32 +19,32 @@ class X12AdvancedOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12AdvancedOptions) -> dict:
+def _serialize_aws_json_1_0(value: X12AdvancedOptions) -> dict:
     out: dict = {}
     if "split_options" in value:
         import capo_b2bi.types.x12_split_options
 
-        out["splitOptions"] = capo_b2bi.types.x12_split_options.serialize_aws_json_1_0(
+        out["splitOptions"] = capo_b2bi.types.x12_split_options._serialize_aws_json_1_0(
             value["split_options"]
         )
     if "validation_options" in value:
         import capo_b2bi.types.x12_validation_options
 
         out["validationOptions"] = (
-            capo_b2bi.types.x12_validation_options.serialize_aws_json_1_0(
+            capo_b2bi.types.x12_validation_options._serialize_aws_json_1_0(
                 value["validation_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12AdvancedOptions:
+def _deserialize_aws_json_1_0(data: dict) -> X12AdvancedOptions:
     out: X12AdvancedOptions = {}  # type: ignore[typeddict-item]
     if data.get("splitOptions") is not None:
         import capo_b2bi.types.x12_split_options
 
         out["split_options"] = (
-            capo_b2bi.types.x12_split_options.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_split_options._deserialize_aws_json_1_0(
                 data["splitOptions"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12AdvancedOptions:
         import capo_b2bi.types.x12_validation_options
 
         out["validation_options"] = (
-            capo_b2bi.types.x12_validation_options.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_validation_options._deserialize_aws_json_1_0(
                 data["validationOptions"]
             )
         )

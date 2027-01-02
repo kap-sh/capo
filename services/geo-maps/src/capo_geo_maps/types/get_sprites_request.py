@@ -22,6 +22,6 @@ class GetSpritesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSpritesRequest) -> dict:
+def _serialize_json(value: GetSpritesRequest) -> dict:
     out: dict = {}
     return out

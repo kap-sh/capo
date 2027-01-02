@@ -16,26 +16,26 @@ class OutboundAdditionalRecipients(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundAdditionalRecipients) -> dict:
+def _serialize_json(value: OutboundAdditionalRecipients) -> dict:
     out: dict = {}
     if "cc_email_addresses" in value:
         import capo_connect.types.email_address_recipient_list
 
         out["CcEmailAddresses"] = (
-            capo_connect.types.email_address_recipient_list.serialize_json(
+            capo_connect.types.email_address_recipient_list._serialize_json(
                 value["cc_email_addresses"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OutboundAdditionalRecipients) -> dict[str, Any]:
+def _redact_sensitive(value: OutboundAdditionalRecipients) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cc_email_addresses" in value:
         import capo_connect.types.email_address_recipient_list
 
         out["cc_email_addresses"] = (
-            capo_connect.types.email_address_recipient_list.redact_sensitive(
+            capo_connect.types.email_address_recipient_list._redact_sensitive(
                 value["cc_email_addresses"]
             )
         )

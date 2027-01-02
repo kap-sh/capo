@@ -19,7 +19,7 @@ class SearchSchemasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchSchemasResponse:
+def _deserialize_json(data: dict) -> SearchSchemasResponse:
     out: SearchSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SearchSchemasResponse:
         import capo_schemas.types.__list_of_search_schema_summary
 
         out["schemas"] = (
-            capo_schemas.types.__list_of_search_schema_summary.deserialize_json(
+            capo_schemas.types.__list_of_search_schema_summary._deserialize_json(
                 data["Schemas"]
             )
         )

@@ -19,13 +19,13 @@ class ListWorkloadsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkloadsOutput:
+def _deserialize_json(data: dict) -> ListWorkloadsOutput:
     out: ListWorkloadsOutput = {}  # type: ignore[typeddict-item]
     if data.get("workloads") is not None:
         import capo_launch_wizard.types.workload_data_summary_list
 
         out["workloads"] = (
-            capo_launch_wizard.types.workload_data_summary_list.deserialize_json(
+            capo_launch_wizard.types.workload_data_summary_list._deserialize_json(
                 data["workloads"]
             )
         )

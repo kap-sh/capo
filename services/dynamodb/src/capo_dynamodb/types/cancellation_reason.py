@@ -20,12 +20,12 @@ class CancellationReason(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancellationReason:
+def _deserialize_aws_json_1_0(data: dict) -> CancellationReason:
     out: CancellationReason = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_dynamodb.types.attribute_map
 
-        out["item"] = capo_dynamodb.types.attribute_map.deserialize_aws_json_1_0(
+        out["item"] = capo_dynamodb.types.attribute_map._deserialize_aws_json_1_0(
             data["Item"]
         )
     if data.get("Code") is not None:

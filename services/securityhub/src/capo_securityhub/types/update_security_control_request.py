@@ -24,14 +24,14 @@ class UpdateSecurityControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityControlRequest) -> dict:
+def _serialize_json(value: UpdateSecurityControlRequest) -> dict:
     out: dict = {}
     if "security_control_id" in value:
         out["SecurityControlId"] = value["security_control_id"]
     if "parameters" in value:
         import capo_securityhub.types.parameters
 
-        out["Parameters"] = capo_securityhub.types.parameters.serialize_json(
+        out["Parameters"] = capo_securityhub.types.parameters._serialize_json(
             value["parameters"]
         )
     if "last_update_reason" in value:

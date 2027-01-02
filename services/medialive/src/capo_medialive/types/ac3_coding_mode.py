@@ -12,9 +12,9 @@ Ac3CodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3CodingMode) -> str:
+def _serialize_json(value: Ac3CodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac3CodingMode:
+def _deserialize_json(data: str) -> Ac3CodingMode:
     return cast(Ac3CodingMode, data)

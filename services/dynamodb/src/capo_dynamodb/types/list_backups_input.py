@@ -33,7 +33,7 @@ class ListBackupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBackupsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListBackupsInput) -> dict:
     out: dict = {}
     if "table_name" in value:
         out["TableName"] = value["table_name"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ListBackupsInput) -> dict:
         import capo_dynamodb.types.time_range_lower_bound
 
         out["TimeRangeLowerBound"] = (
-            capo_dynamodb.types.time_range_lower_bound.serialize_aws_json_1_0(
+            capo_dynamodb.types.time_range_lower_bound._serialize_aws_json_1_0(
                 value["time_range_lower_bound"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ListBackupsInput) -> dict:
         import capo_dynamodb.types.time_range_upper_bound
 
         out["TimeRangeUpperBound"] = (
-            capo_dynamodb.types.time_range_upper_bound.serialize_aws_json_1_0(
+            capo_dynamodb.types.time_range_upper_bound._serialize_aws_json_1_0(
                 value["time_range_upper_bound"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListBackupsInput) -> dict:
         import capo_dynamodb.types.backup_type_filter
 
         out["BackupType"] = (
-            capo_dynamodb.types.backup_type_filter.serialize_aws_json_1_0(
+            capo_dynamodb.types.backup_type_filter._serialize_aws_json_1_0(
                 value["backup_type"]
             )
         )

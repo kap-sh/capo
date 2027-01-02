@@ -22,7 +22,7 @@ class GetDetectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDetectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDetectorsRequest) -> dict:
     out: dict = {}
     if "detector_id" in value:
         out["detectorId"] = value["detector_id"]

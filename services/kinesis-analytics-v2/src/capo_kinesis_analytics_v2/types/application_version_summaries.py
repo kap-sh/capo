@@ -11,7 +11,7 @@ ApplicationVersionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationVersionSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationVersionSummaries:
     import capo_kinesis_analytics_v2.types.application_version_summary
 
     out: ApplicationVersionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationVersionSummaries:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics_v2.types.application_version_summary.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_version_summary._deserialize_aws_json_1_1(
                 item
             )
         )

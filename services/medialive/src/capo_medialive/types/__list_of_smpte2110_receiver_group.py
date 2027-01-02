@@ -11,21 +11,23 @@ __listOfSmpte2110ReceiverGroup: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSmpte2110ReceiverGroup) -> list:
+def _serialize_json(value: __listOfSmpte2110ReceiverGroup) -> list:
     import capo_medialive.types.smpte2110_receiver_group
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.smpte2110_receiver_group.serialize_json(item))
+        out.append(capo_medialive.types.smpte2110_receiver_group._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfSmpte2110ReceiverGroup:
+def _deserialize_json(data: list) -> __listOfSmpte2110ReceiverGroup:
     import capo_medialive.types.smpte2110_receiver_group
 
     out: __listOfSmpte2110ReceiverGroup = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.smpte2110_receiver_group.deserialize_json(item))
+        out.append(
+            capo_medialive.types.smpte2110_receiver_group._deserialize_json(item)
+        )
     return out

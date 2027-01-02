@@ -40,34 +40,34 @@ class ListBillingViewsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillingViewsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBillingViewsRequest) -> dict:
     out: dict = {}
     if "active_time_range" in value:
         import capo_billing.types.active_time_range
 
         out["activeTimeRange"] = (
-            capo_billing.types.active_time_range.serialize_aws_json_1_0(
+            capo_billing.types.active_time_range._serialize_aws_json_1_0(
                 value["active_time_range"]
             )
         )
     if "arns" in value:
         import capo_billing.types.billing_view_arn_list
 
-        out["arns"] = capo_billing.types.billing_view_arn_list.serialize_aws_json_1_0(
+        out["arns"] = capo_billing.types.billing_view_arn_list._serialize_aws_json_1_0(
             value["arns"]
         )
     if "billing_view_types" in value:
         import capo_billing.types.billing_view_type_list
 
         out["billingViewTypes"] = (
-            capo_billing.types.billing_view_type_list.serialize_aws_json_1_0(
+            capo_billing.types.billing_view_type_list._serialize_aws_json_1_0(
                 value["billing_view_types"]
             )
         )
     if "names" in value:
         import capo_billing.types.string_searches
 
-        out["names"] = capo_billing.types.string_searches.serialize_aws_json_1_0(
+        out["names"] = capo_billing.types.string_searches._serialize_aws_json_1_0(
             value["names"]
         )
     if "owner_account_id" in value:

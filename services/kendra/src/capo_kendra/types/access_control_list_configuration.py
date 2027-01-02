@@ -14,14 +14,14 @@ class AccessControlListConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessControlListConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AccessControlListConfiguration) -> dict:
     out: dict = {}
     if "key_path" in value:
         out["KeyPath"] = value["key_path"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessControlListConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AccessControlListConfiguration:
     out: AccessControlListConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyPath") is not None:
         out["key_path"] = data["KeyPath"]

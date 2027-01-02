@@ -13,7 +13,7 @@ class GetSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSnapshotRequest) -> dict:
     out: dict = {}
     if "snapshot_name" in value:
         out["snapshotName"] = value["snapshot_name"]

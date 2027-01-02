@@ -16,7 +16,7 @@ class AttachLoadBalancerTlsCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachLoadBalancerTlsCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: AttachLoadBalancerTlsCertificateRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     out["certificateName"] = value["certificate_name"]

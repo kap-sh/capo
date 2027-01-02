@@ -8,6 +8,6 @@ class Reboot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Reboot) -> dict:
+def _serialize_json(value: Reboot) -> dict:
     out: dict = {}
     return out

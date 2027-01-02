@@ -27,7 +27,7 @@ class ListInvocationStepsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvocationStepsRequest) -> dict:
+def _serialize_json(value: ListInvocationStepsRequest) -> dict:
     out: dict = {}
     if "invocation_identifier" in value:
         out["invocationIdentifier"] = value["invocation_identifier"]

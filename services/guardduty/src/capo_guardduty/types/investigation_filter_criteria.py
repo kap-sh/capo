@@ -16,12 +16,12 @@ class InvestigationFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationFilterCriteria) -> dict:
+def _serialize_json(value: InvestigationFilterCriteria) -> dict:
     out: dict = {}
     if "criterion" in value:
         import capo_guardduty.types.investigation_criterion
 
-        out["criterion"] = capo_guardduty.types.investigation_criterion.serialize_json(
+        out["criterion"] = capo_guardduty.types.investigation_criterion._serialize_json(
             value["criterion"]
         )
     return out

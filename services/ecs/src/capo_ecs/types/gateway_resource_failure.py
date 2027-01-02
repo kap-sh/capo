@@ -19,7 +19,7 @@ class GatewayResourceFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayResourceFailure:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayResourceFailure:
     out: GatewayResourceFailure = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayResourceFailure:
         import capo_ecs.types.gateway_operation_error_list
 
         out["errors"] = (
-            capo_ecs.types.gateway_operation_error_list.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_operation_error_list._deserialize_aws_json_1_1(
                 data["errors"]
             )
         )

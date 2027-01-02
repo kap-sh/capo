@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ACLNotFoundFault":
-            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DefaultUserRequired":
-            raise capo_memorydb.errors.default_user_required.DefaultUserRequired.from_aws_json_1_1(
+            raise capo_memorydb.errors.default_user_required.DefaultUserRequired._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DuplicateUserNameFault":
-            raise capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidACLStateFault":
-            raise capo_memorydb.errors.invalid_acl_state_fault.InvalidACLStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_acl_state_fault.InvalidACLStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UserNotFoundFault":
-            raise capo_memorydb.errors.user_not_found_fault.UserNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.user_not_found_fault.UserNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.update_acl_response.UpdateACLResponse:
     out: capo_memorydb.types.update_acl_response.UpdateACLResponse = (
-        capo_memorydb.types.update_acl_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.update_acl_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.update_acl_response.UpdateACLResponse:
     out: capo_memorydb.types.update_acl_response.UpdateACLResponse = (
-        capo_memorydb.types.update_acl_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.update_acl_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -135,7 +135,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.UpdateACL"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.update_acl_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.update_acl_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

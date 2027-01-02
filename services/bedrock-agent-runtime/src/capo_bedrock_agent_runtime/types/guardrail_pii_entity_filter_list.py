@@ -11,7 +11,7 @@ GuardrailPiiEntityFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailPiiEntityFilterList:
+def _deserialize_json(data: list) -> GuardrailPiiEntityFilterList:
     import capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter
 
     out: GuardrailPiiEntityFilterList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailPiiEntityFilterList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter._deserialize_json(
                 item
             )
         )

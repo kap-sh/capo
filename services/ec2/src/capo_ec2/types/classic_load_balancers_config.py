@@ -18,26 +18,26 @@ class ClassicLoadBalancersConfig(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ClassicLoadBalancersConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "classic_load_balancers" in value:
         import capo_ec2.types.classic_load_balancers
 
-        capo_ec2.types.classic_load_balancers.serialize_ec2_query(
+        capo_ec2.types.classic_load_balancers._serialize_ec2_query(
             value["classic_load_balancers"], pairs, f"{key_prefix}ClassicLoadBalancers"
         )
 
 
-def deserialize_ec2_query(el: Element) -> ClassicLoadBalancersConfig:
+def _deserialize_ec2_query(el: Element) -> ClassicLoadBalancersConfig:
     out: ClassicLoadBalancersConfig = {}  # type: ignore[typeddict-item]
     child_classic_load_balancers = el.find("classicLoadBalancers")
     if child_classic_load_balancers is not None:
         import capo_ec2.types.classic_load_balancers
 
         out["classic_load_balancers"] = (
-            capo_ec2.types.classic_load_balancers.deserialize_ec2_query(
+            capo_ec2.types.classic_load_balancers._deserialize_ec2_query(
                 child_classic_load_balancers
             )
         )

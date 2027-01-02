@@ -16,7 +16,7 @@ class ListServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServicesOutput:
+def _deserialize_json(data: dict) -> ListServicesOutput:
     out: ListServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListServicesOutput:
         import capo_devops_agent.types.registered_services_list
 
         out["services"] = (
-            capo_devops_agent.types.registered_services_list.deserialize_json(
+            capo_devops_agent.types.registered_services_list._deserialize_json(
                 data["services"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> ListServicesOutput:
     return out
 
 
-def redact_sensitive(value: ListServicesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListServicesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "services" in value:
         import capo_devops_agent.types.registered_services_list
 
         out["services"] = (
-            capo_devops_agent.types.registered_services_list.redact_sensitive(
+            capo_devops_agent.types.registered_services_list._redact_sensitive(
                 value["services"]
             )
         )

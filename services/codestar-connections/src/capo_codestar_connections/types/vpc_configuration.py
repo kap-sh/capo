@@ -27,20 +27,20 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: VpcConfiguration) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_codestar_connections.types.subnet_ids
 
     out["SubnetIds"] = (
-        capo_codestar_connections.types.subnet_ids.serialize_aws_json_1_0(
+        capo_codestar_connections.types.subnet_ids._serialize_aws_json_1_0(
             value["subnet_ids"]
         )
     )
     import capo_codestar_connections.types.security_group_ids
 
     out["SecurityGroupIds"] = (
-        capo_codestar_connections.types.security_group_ids.serialize_aws_json_1_0(
+        capo_codestar_connections.types.security_group_ids._serialize_aws_json_1_0(
             value["security_group_ids"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: VpcConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VpcConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> VpcConfiguration:
         import capo_codestar_connections.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_codestar_connections.types.subnet_ids.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.subnet_ids._deserialize_aws_json_1_0(
                 data["SubnetIds"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> VpcConfiguration:
         import capo_codestar_connections.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_codestar_connections.types.security_group_ids.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.security_group_ids._deserialize_aws_json_1_0(
                 data["SecurityGroupIds"]
             )
         )

@@ -18,14 +18,14 @@ class DescribeTagsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTagsOutput:
+def _deserialize_query(el: Element) -> DescribeTagsOutput:
     out: DescribeTagsOutput = {}  # type: ignore[typeddict-item]
     child_tag_descriptions = el.find("TagDescriptions")
     if child_tag_descriptions is not None:
         import capo_elastic_load_balancing.types.tag_descriptions
 
         out["tag_descriptions"] = (
-            capo_elastic_load_balancing.types.tag_descriptions.deserialize_query(
+            capo_elastic_load_balancing.types.tag_descriptions._deserialize_query(
                 child_tag_descriptions
             )
         )

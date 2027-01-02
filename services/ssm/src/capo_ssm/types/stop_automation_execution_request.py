@@ -19,11 +19,11 @@ class StopAutomationExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopAutomationExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopAutomationExecutionRequest) -> dict:
     out: dict = {}
     out["AutomationExecutionId"] = value["automation_execution_id"]
     if "type" in value:
         import capo_ssm.types.stop_type
 
-        out["Type"] = capo_ssm.types.stop_type.serialize_aws_json_1_1(value["type"])
+        out["Type"] = capo_ssm.types.stop_type._serialize_aws_json_1_1(value["type"])
     return out

@@ -17,20 +17,20 @@ class MessageSignal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageSignal) -> dict:
+def _serialize_aws_json_1_0(value: MessageSignal) -> dict:
     out: dict = {}
     out["topicName"] = value["topic_name"]
     import capo_iotfleetwise.types.structured_message
 
     out["structuredMessage"] = (
-        capo_iotfleetwise.types.structured_message.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.structured_message._serialize_aws_json_1_0(
             value["structured_message"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MessageSignal:
+def _deserialize_aws_json_1_0(data: dict) -> MessageSignal:
     out: MessageSignal = {}  # type: ignore[typeddict-item]
     if data.get("topicName") is not None:
         out["topic_name"] = data["topicName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> MessageSignal:
         import capo_iotfleetwise.types.structured_message
 
         out["structured_message"] = (
-            capo_iotfleetwise.types.structured_message.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.structured_message._deserialize_aws_json_1_0(
                 data["structuredMessage"]
             )
         )

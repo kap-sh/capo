@@ -16,13 +16,13 @@ class PatientInsightsEncounterContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatientInsightsEncounterContext) -> dict:
+def _serialize_json(value: PatientInsightsEncounterContext) -> dict:
     out: dict = {}
     out["encounterReason"] = value["encounter_reason"]
     return out
 
 
-def deserialize_json(data: dict) -> PatientInsightsEncounterContext:
+def _deserialize_json(data: dict) -> PatientInsightsEncounterContext:
     out: PatientInsightsEncounterContext = {}  # type: ignore[typeddict-item]
     if data.get("encounterReason") is not None:
         out["encounter_reason"] = data["encounterReason"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> PatientInsightsEncounterContext:
     return out
 
 
-def redact_sensitive(value: PatientInsightsEncounterContext) -> dict[str, Any]:
+def _redact_sensitive(value: PatientInsightsEncounterContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encounter_reason" in value:
         out["encounter_reason"] = "*** Sensitive Data Redacted ***"

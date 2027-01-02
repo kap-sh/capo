@@ -41,7 +41,7 @@ class CreateUserMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateUserMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,7 +54,7 @@ def serialize_query(
     if "passwords" in value:
         import capo_elasticache.types.password_list_input
 
-        capo_elasticache.types.password_list_input.serialize_query(
+        capo_elasticache.types.password_list_input._serialize_query(
             value["passwords"], pairs, f"{key_prefix}Passwords"
         )
     if "access_string" in value:
@@ -69,12 +69,12 @@ def serialize_query(
     if "tags" in value:
         import capo_elasticache.types.tag_list
 
-        capo_elasticache.types.tag_list.serialize_query(
+        capo_elasticache.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "authentication_mode" in value:
         import capo_elasticache.types.authentication_mode
 
-        capo_elasticache.types.authentication_mode.serialize_query(
+        capo_elasticache.types.authentication_mode._serialize_query(
             value["authentication_mode"], pairs, f"{key_prefix}AuthenticationMode"
         )

@@ -34,7 +34,7 @@ class DescribeAlarmsForMetricInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmsForMetricInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeAlarmsForMetricInput) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: DescribeAlarmsForMetricInput) -> dict:
     if "statistic" in value:
         import capo_cloudwatch.types.statistic
 
-        out["Statistic"] = capo_cloudwatch.types.statistic.serialize_aws_json_1_0(
+        out["Statistic"] = capo_cloudwatch.types.statistic._serialize_aws_json_1_0(
             value["statistic"]
         )
     if "extended_statistic" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: DescribeAlarmsForMetricInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "period" in value:
@@ -59,14 +59,14 @@ def serialize_aws_json_1_0(value: DescribeAlarmsForMetricInput) -> dict:
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_aws_json_1_0(
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAlarmsForMetricInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -77,7 +77,7 @@ def serialize_query(
     if "statistic" in value:
         import capo_cloudwatch.types.statistic
 
-        capo_cloudwatch.types.statistic.serialize_query(
+        capo_cloudwatch.types.statistic._serialize_query(
             value["statistic"], pairs, f"{key_prefix}Statistic"
         )
     if "extended_statistic" in value:
@@ -87,7 +87,7 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "period" in value:
@@ -95,13 +95,13 @@ def serialize_query(
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        capo_cloudwatch.types.standard_unit.serialize_query(
+        capo_cloudwatch.types.standard_unit._serialize_query(
             value["unit"], pairs, f"{key_prefix}Unit"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmsForMetricInput) -> dict:
+def _serialize_cbor(value: DescribeAlarmsForMetricInput) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
@@ -110,7 +110,7 @@ def serialize_cbor(value: DescribeAlarmsForMetricInput) -> dict:
     if "statistic" in value:
         import capo_cloudwatch.types.statistic
 
-        out["Statistic"] = capo_cloudwatch.types.statistic.serialize_cbor(
+        out["Statistic"] = capo_cloudwatch.types.statistic._serialize_cbor(
             value["statistic"]
         )
     if "extended_statistic" in value:
@@ -118,7 +118,7 @@ def serialize_cbor(value: DescribeAlarmsForMetricInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "period" in value:
@@ -126,5 +126,5 @@ def serialize_cbor(value: DescribeAlarmsForMetricInput) -> dict:
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_cbor(value["unit"])
     return out

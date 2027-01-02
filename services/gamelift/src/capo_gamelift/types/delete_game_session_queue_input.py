@@ -16,7 +16,7 @@ class DeleteGameSessionQueueInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGameSessionQueueInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGameSessionQueueInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: DeleteGameSessionQueueInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteGameSessionQueueInput) -> dict:
+def _serialize_cbor(value: DeleteGameSessionQueueInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

@@ -24,7 +24,7 @@ class ChannelFlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelFlowSummary:
+def _deserialize_json(data: dict) -> ChannelFlowSummary:
     out: ChannelFlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChannelFlowArn") is not None:
         out["channel_flow_arn"] = data["ChannelFlowArn"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> ChannelFlowSummary:
         import capo_chime_sdk_messaging.types.processor_list
 
         out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.deserialize_json(
+            capo_chime_sdk_messaging.types.processor_list._deserialize_json(
                 data["Processors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ChannelFlowSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelFlowSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -49,7 +49,7 @@ def redact_sensitive(value: ChannelFlowSummary) -> dict[str, Any]:
         import capo_chime_sdk_messaging.types.processor_list
 
         out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.processor_list._redact_sensitive(
                 value["processors"]
             )
         )

@@ -40,31 +40,31 @@ class Assets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Assets) -> dict:
+def _serialize_json(value: Assets) -> dict:
     out: dict = {}
     if "endpoints" in value:
         import capo_securityagent.types.endpoint_list
 
-        out["endpoints"] = capo_securityagent.types.endpoint_list.serialize_json(
+        out["endpoints"] = capo_securityagent.types.endpoint_list._serialize_json(
             value["endpoints"]
         )
     if "actors" in value:
         import capo_securityagent.types.actor_list
 
-        out["actors"] = capo_securityagent.types.actor_list.serialize_json(
+        out["actors"] = capo_securityagent.types.actor_list._serialize_json(
             value["actors"]
         )
     if "documents" in value:
         import capo_securityagent.types.document_list
 
-        out["documents"] = capo_securityagent.types.document_list.serialize_json(
+        out["documents"] = capo_securityagent.types.document_list._serialize_json(
             value["documents"]
         )
     if "source_code" in value:
         import capo_securityagent.types.source_code_repository_list
 
         out["sourceCode"] = (
-            capo_securityagent.types.source_code_repository_list.serialize_json(
+            capo_securityagent.types.source_code_repository_list._serialize_json(
                 value["source_code"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: Assets) -> dict:
         import capo_securityagent.types.integrated_repository_list
 
         out["integratedRepositories"] = (
-            capo_securityagent.types.integrated_repository_list.serialize_json(
+            capo_securityagent.types.integrated_repository_list._serialize_json(
                 value["integrated_repositories"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: Assets) -> dict:
         import capo_securityagent.types.trusted_ca_certificate_list
 
         out["trustedCaCertificates"] = (
-            capo_securityagent.types.trusted_ca_certificate_list.serialize_json(
+            capo_securityagent.types.trusted_ca_certificate_list._serialize_json(
                 value["trusted_ca_certificates"]
             )
         )
@@ -88,38 +88,38 @@ def serialize_json(value: Assets) -> dict:
         import capo_securityagent.types.client_certificate_list
 
         out["clientCertificates"] = (
-            capo_securityagent.types.client_certificate_list.serialize_json(
+            capo_securityagent.types.client_certificate_list._serialize_json(
                 value["client_certificates"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Assets:
+def _deserialize_json(data: dict) -> Assets:
     out: Assets = {}  # type: ignore[typeddict-item]
     if data.get("endpoints") is not None:
         import capo_securityagent.types.endpoint_list
 
-        out["endpoints"] = capo_securityagent.types.endpoint_list.deserialize_json(
+        out["endpoints"] = capo_securityagent.types.endpoint_list._deserialize_json(
             data["endpoints"]
         )
     if data.get("actors") is not None:
         import capo_securityagent.types.actor_list
 
-        out["actors"] = capo_securityagent.types.actor_list.deserialize_json(
+        out["actors"] = capo_securityagent.types.actor_list._deserialize_json(
             data["actors"]
         )
     if data.get("documents") is not None:
         import capo_securityagent.types.document_list
 
-        out["documents"] = capo_securityagent.types.document_list.deserialize_json(
+        out["documents"] = capo_securityagent.types.document_list._deserialize_json(
             data["documents"]
         )
     if data.get("sourceCode") is not None:
         import capo_securityagent.types.source_code_repository_list
 
         out["source_code"] = (
-            capo_securityagent.types.source_code_repository_list.deserialize_json(
+            capo_securityagent.types.source_code_repository_list._deserialize_json(
                 data["sourceCode"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> Assets:
         import capo_securityagent.types.integrated_repository_list
 
         out["integrated_repositories"] = (
-            capo_securityagent.types.integrated_repository_list.deserialize_json(
+            capo_securityagent.types.integrated_repository_list._deserialize_json(
                 data["integratedRepositories"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> Assets:
         import capo_securityagent.types.trusted_ca_certificate_list
 
         out["trusted_ca_certificates"] = (
-            capo_securityagent.types.trusted_ca_certificate_list.deserialize_json(
+            capo_securityagent.types.trusted_ca_certificate_list._deserialize_json(
                 data["trustedCaCertificates"]
             )
         )
@@ -143,26 +143,26 @@ def deserialize_json(data: dict) -> Assets:
         import capo_securityagent.types.client_certificate_list
 
         out["client_certificates"] = (
-            capo_securityagent.types.client_certificate_list.deserialize_json(
+            capo_securityagent.types.client_certificate_list._deserialize_json(
                 data["clientCertificates"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Assets) -> dict[str, Any]:
+def _redact_sensitive(value: Assets) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actors" in value:
         import capo_securityagent.types.actor_list
 
-        out["actors"] = capo_securityagent.types.actor_list.redact_sensitive(
+        out["actors"] = capo_securityagent.types.actor_list._redact_sensitive(
             value["actors"]
         )
     if "trusted_ca_certificates" in value:
         import capo_securityagent.types.trusted_ca_certificate_list
 
         out["trusted_ca_certificates"] = (
-            capo_securityagent.types.trusted_ca_certificate_list.redact_sensitive(
+            capo_securityagent.types.trusted_ca_certificate_list._redact_sensitive(
                 value["trusted_ca_certificates"]
             )
         )

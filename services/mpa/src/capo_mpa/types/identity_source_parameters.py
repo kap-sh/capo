@@ -16,12 +16,12 @@ class IdentitySourceParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentitySourceParameters) -> dict:
+def _serialize_json(value: IdentitySourceParameters) -> dict:
     out: dict = {}
     if "iam_identity_center" in value:
         import capo_mpa.types.iam_identity_center
 
-        out["IamIdentityCenter"] = capo_mpa.types.iam_identity_center.serialize_json(
+        out["IamIdentityCenter"] = capo_mpa.types.iam_identity_center._serialize_json(
             value["iam_identity_center"]
         )
     return out

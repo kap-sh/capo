@@ -22,14 +22,16 @@ class PutPermissionsBoundaryToPermissionSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPermissionsBoundaryToPermissionSetRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: PutPermissionsBoundaryToPermissionSetRequest,
+) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["PermissionSetArn"] = value["permission_set_arn"]
     import capo_sso_admin.types.permissions_boundary
 
     out["PermissionsBoundary"] = (
-        capo_sso_admin.types.permissions_boundary.serialize_aws_json_1_1(
+        capo_sso_admin.types.permissions_boundary._serialize_aws_json_1_1(
             value["permissions_boundary"]
         )
     )

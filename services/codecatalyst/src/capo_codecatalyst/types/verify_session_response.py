@@ -9,7 +9,7 @@ class VerifySessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifySessionResponse:
+def _deserialize_json(data: dict) -> VerifySessionResponse:
     out: VerifySessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("identity") is not None:
         out["identity"] = data["identity"]

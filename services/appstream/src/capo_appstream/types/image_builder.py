@@ -89,7 +89,7 @@ class ImageBuilder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
+def _deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
     out: ImageBuilder = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
     if data.get("VpcConfig") is not None:
         import capo_appstream.types.vpc_config
 
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_appstream.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("InstanceType") is not None:
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
     if data.get("Platform") is not None:
         import capo_appstream.types.platform_type
 
-        out["platform"] = capo_appstream.types.platform_type.deserialize_aws_json_1_1(
+        out["platform"] = capo_appstream.types.platform_type._deserialize_aws_json_1_1(
             data["Platform"]
         )
     if data.get("IamRoleArn") is not None:
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.image_builder_state
 
         out["state"] = (
-            capo_appstream.types.image_builder_state.deserialize_aws_json_1_1(
+            capo_appstream.types.image_builder_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -129,14 +129,14 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.image_builder_state_change_reason
 
         out["state_change_reason"] = (
-            capo_appstream.types.image_builder_state_change_reason.deserialize_aws_json_1_1(
+            capo_appstream.types.image_builder_state_change_reason._deserialize_aws_json_1_1(
                 data["StateChangeReason"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("EnableDefaultInternetAccess") is not None:
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.domain_join_info
 
         out["domain_join_info"] = (
-            capo_appstream.types.domain_join_info.deserialize_aws_json_1_1(
+            capo_appstream.types.domain_join_info._deserialize_aws_json_1_1(
                 data["DomainJoinInfo"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.network_access_configuration
 
         out["network_access_configuration"] = (
-            capo_appstream.types.network_access_configuration.deserialize_aws_json_1_1(
+            capo_appstream.types.network_access_configuration._deserialize_aws_json_1_1(
                 data["NetworkAccessConfiguration"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.resource_errors
 
         out["image_builder_errors"] = (
-            capo_appstream.types.resource_errors.deserialize_aws_json_1_1(
+            capo_appstream.types.resource_errors._deserialize_aws_json_1_1(
                 data["ImageBuilderErrors"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._deserialize_aws_json_1_1(
                 data["AccessEndpoints"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.volume_config
 
         out["root_volume_config"] = (
-            capo_appstream.types.volume_config.deserialize_aws_json_1_1(
+            capo_appstream.types.volume_config._deserialize_aws_json_1_1(
                 data["RootVolumeConfig"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.latest_appstream_agent_version
 
         out["latest_appstream_agent_version"] = (
-            capo_appstream.types.latest_appstream_agent_version.deserialize_aws_json_1_1(
+            capo_appstream.types.latest_appstream_agent_version._deserialize_aws_json_1_1(
                 data["LatestAppstreamAgentVersion"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
         import capo_appstream.types.image_builder_agent_access_config
 
         out["agent_access_config"] = (
-            capo_appstream.types.image_builder_agent_access_config.deserialize_aws_json_1_1(
+            capo_appstream.types.image_builder_agent_access_config._deserialize_aws_json_1_1(
                 data["AgentAccessConfig"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImageBuilder:
+def _deserialize_cbor(data: dict) -> ImageBuilder:
     out: ImageBuilder = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -220,7 +220,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
     if data.get("VpcConfig") is not None:
         import capo_appstream.types.vpc_config
 
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_appstream.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     if data.get("InstanceType") is not None:
@@ -228,7 +228,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
     if data.get("Platform") is not None:
         import capo_appstream.types.platform_type
 
-        out["platform"] = capo_appstream.types.platform_type.deserialize_cbor(
+        out["platform"] = capo_appstream.types.platform_type._deserialize_cbor(
             data["Platform"]
         )
     if data.get("IamRoleArn") is not None:
@@ -236,21 +236,21 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
     if data.get("State") is not None:
         import capo_appstream.types.image_builder_state
 
-        out["state"] = capo_appstream.types.image_builder_state.deserialize_cbor(
+        out["state"] = capo_appstream.types.image_builder_state._deserialize_cbor(
             data["State"]
         )
     if data.get("StateChangeReason") is not None:
         import capo_appstream.types.image_builder_state_change_reason
 
         out["state_change_reason"] = (
-            capo_appstream.types.image_builder_state_change_reason.deserialize_cbor(
+            capo_appstream.types.image_builder_state_change_reason._deserialize_cbor(
                 data["StateChangeReason"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("EnableDefaultInternetAccess") is not None:
@@ -259,7 +259,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         import capo_appstream.types.domain_join_info
 
         out["domain_join_info"] = (
-            capo_appstream.types.domain_join_info.deserialize_cbor(
+            capo_appstream.types.domain_join_info._deserialize_cbor(
                 data["DomainJoinInfo"]
             )
         )
@@ -267,7 +267,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         import capo_appstream.types.network_access_configuration
 
         out["network_access_configuration"] = (
-            capo_appstream.types.network_access_configuration.deserialize_cbor(
+            capo_appstream.types.network_access_configuration._deserialize_cbor(
                 data["NetworkAccessConfiguration"]
             )
         )
@@ -275,7 +275,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         import capo_appstream.types.resource_errors
 
         out["image_builder_errors"] = (
-            capo_appstream.types.resource_errors.deserialize_cbor(
+            capo_appstream.types.resource_errors._deserialize_cbor(
                 data["ImageBuilderErrors"]
             )
         )
@@ -285,15 +285,17 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         import capo_appstream.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_cbor(
+            capo_appstream.types.access_endpoint_list._deserialize_cbor(
                 data["AccessEndpoints"]
             )
         )
     if data.get("RootVolumeConfig") is not None:
         import capo_appstream.types.volume_config
 
-        out["root_volume_config"] = capo_appstream.types.volume_config.deserialize_cbor(
-            data["RootVolumeConfig"]
+        out["root_volume_config"] = (
+            capo_appstream.types.volume_config._deserialize_cbor(
+                data["RootVolumeConfig"]
+            )
         )
     if data.get("DisableIMDSV1") is not None:
         out["disable_imdsv1"] = data["DisableIMDSV1"]
@@ -301,7 +303,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         import capo_appstream.types.latest_appstream_agent_version
 
         out["latest_appstream_agent_version"] = (
-            capo_appstream.types.latest_appstream_agent_version.deserialize_cbor(
+            capo_appstream.types.latest_appstream_agent_version._deserialize_cbor(
                 data["LatestAppstreamAgentVersion"]
             )
         )
@@ -309,7 +311,7 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         import capo_appstream.types.image_builder_agent_access_config
 
         out["agent_access_config"] = (
-            capo_appstream.types.image_builder_agent_access_config.deserialize_cbor(
+            capo_appstream.types.image_builder_agent_access_config._deserialize_cbor(
                 data["AgentAccessConfig"]
             )
         )

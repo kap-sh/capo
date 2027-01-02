@@ -11,10 +11,10 @@ DataAccessTargetList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataAccessTargetList) -> list:
+def _serialize_cbor(value: DataAccessTargetList) -> list:
     import capo_cloudwatchomni.types.data_access_target
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.data_access_target.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.data_access_target._serialize_cbor(item))
     return out

@@ -36,7 +36,7 @@ class LibraryTemplateBodyInputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LibraryTemplateBodyInputs) -> dict:
+def _serialize_json(value: LibraryTemplateBodyInputs) -> dict:
     out: dict = {}
     if "add_contact_number" in value:
         out["addContactNumber"] = value["add_contact_number"]

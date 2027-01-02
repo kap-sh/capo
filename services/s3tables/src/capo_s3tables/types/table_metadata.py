@@ -19,7 +19,7 @@ TableMetadata: TypeAlias = TableMetadataIcebergMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableMetadata) -> dict:
+def _serialize_json(value: TableMetadata) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TableMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: TableMetadata) -> dict:
         import capo_s3tables.types.iceberg_metadata
 
         return {
-            "iceberg": capo_s3tables.types.iceberg_metadata.serialize_json(
+            "iceberg": capo_s3tables.types.iceberg_metadata._serialize_json(
                 value["iceberg"]
             )
         }

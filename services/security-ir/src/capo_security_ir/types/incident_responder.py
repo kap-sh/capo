@@ -25,7 +25,7 @@ class IncidentResponder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncidentResponder) -> dict:
+def _serialize_json(value: IncidentResponder) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["jobTitle"] = value["job_title"]
@@ -34,14 +34,14 @@ def serialize_json(value: IncidentResponder) -> dict:
         import capo_security_ir.types.communication_preferences
 
         out["communicationPreferences"] = (
-            capo_security_ir.types.communication_preferences.serialize_json(
+            capo_security_ir.types.communication_preferences._serialize_json(
                 value["communication_preferences"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IncidentResponder:
+def _deserialize_json(data: dict) -> IncidentResponder:
     out: IncidentResponder = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,14 +59,14 @@ def deserialize_json(data: dict) -> IncidentResponder:
         import capo_security_ir.types.communication_preferences
 
         out["communication_preferences"] = (
-            capo_security_ir.types.communication_preferences.deserialize_json(
+            capo_security_ir.types.communication_preferences._deserialize_json(
                 data["communicationPreferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IncidentResponder) -> dict[str, Any]:
+def _redact_sensitive(value: IncidentResponder) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

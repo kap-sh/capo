@@ -9,9 +9,9 @@ GroupByColumnNameList: TypeAlias = list["capo_quicksight.types.column_name.Colum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByColumnNameList) -> list:
+def _serialize_json(value: GroupByColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GroupByColumnNameList:
+def _deserialize_json(data: list) -> GroupByColumnNameList:
     return [item for item in data if item is not None]

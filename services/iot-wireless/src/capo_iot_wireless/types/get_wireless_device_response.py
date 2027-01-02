@@ -48,12 +48,12 @@ class GetWirelessDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWirelessDeviceResponse:
+def _deserialize_json(data: dict) -> GetWirelessDeviceResponse:
     out: GetWirelessDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_iot_wireless.types.wireless_device_type
 
-        out["type"] = capo_iot_wireless.types.wireless_device_type.deserialize_json(
+        out["type"] = capo_iot_wireless.types.wireless_device_type._deserialize_json(
             data["Type"]
         )
     if data.get("Name") is not None:
@@ -73,20 +73,20 @@ def deserialize_json(data: dict) -> GetWirelessDeviceResponse:
     if data.get("LoRaWAN") is not None:
         import capo_iot_wireless.types.lo_ra_wan_device
 
-        out["lo_ra_wan"] = capo_iot_wireless.types.lo_ra_wan_device.deserialize_json(
+        out["lo_ra_wan"] = capo_iot_wireless.types.lo_ra_wan_device._deserialize_json(
             data["LoRaWAN"]
         )
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_device
 
-        out["sidewalk"] = capo_iot_wireless.types.sidewalk_device.deserialize_json(
+        out["sidewalk"] = capo_iot_wireless.types.sidewalk_device._deserialize_json(
             data["Sidewalk"]
         )
     if data.get("Positioning") is not None:
         import capo_iot_wireless.types.positioning_config_status
 
         out["positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.deserialize_json(
+            capo_iot_wireless.types.positioning_config_status._deserialize_json(
                 data["Positioning"]
             )
         )

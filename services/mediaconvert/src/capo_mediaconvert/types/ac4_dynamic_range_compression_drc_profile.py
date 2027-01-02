@@ -14,9 +14,9 @@ Ac4DynamicRangeCompressionDrcProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4DynamicRangeCompressionDrcProfile) -> str:
+def _serialize_json(value: Ac4DynamicRangeCompressionDrcProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac4DynamicRangeCompressionDrcProfile:
+def _deserialize_json(data: str) -> Ac4DynamicRangeCompressionDrcProfile:
     return cast(Ac4DynamicRangeCompressionDrcProfile, data)

@@ -20,13 +20,13 @@ class GetHostedZoneLimitResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetHostedZoneLimitResponse:
+def _deserialize_xml(el: Element) -> GetHostedZoneLimitResponse:
     out: GetHostedZoneLimitResponse = {}  # type: ignore[typeddict-item]
     child_limit = el.find("Limit")
     if child_limit is not None:
         import capo_route_53.types.hosted_zone_limit
 
-        out["limit"] = capo_route_53.types.hosted_zone_limit.deserialize_xml(
+        out["limit"] = capo_route_53.types.hosted_zone_limit._deserialize_xml(
             child_limit
         )
     else:

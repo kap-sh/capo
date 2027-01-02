@@ -73,7 +73,7 @@ class AwsAmazonMqBrokerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
+def _serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
     out: dict = {}
     if "authentication_strategy" in value:
         out["AuthenticationStrategy"] = value["authentication_strategy"]
@@ -89,7 +89,7 @@ def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
         import capo_securityhub.types.aws_amazon_mq_broker_encryption_options_details
 
         out["EncryptionOptions"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_encryption_options_details.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_encryption_options_details._serialize_json(
                 value["encryption_options"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
         import capo_securityhub.types.aws_amazon_mq_broker_ldap_server_metadata_details
 
         out["LdapServerMetadata"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_ldap_server_metadata_details.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_ldap_server_metadata_details._serialize_json(
                 value["ldap_server_metadata"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
         import capo_securityhub.types.aws_amazon_mq_broker_logs_details
 
         out["Logs"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_logs_details.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_logs_details._serialize_json(
                 value["logs"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
         import capo_securityhub.types.aws_amazon_mq_broker_maintenance_window_start_time_details
 
         out["MaintenanceWindowStartTime"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_maintenance_window_start_time_details.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_maintenance_window_start_time_details._serialize_json(
                 value["maintenance_window_start_time"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
     if "security_groups" in value:
         import capo_securityhub.types.string_list
 
-        out["SecurityGroups"] = capo_securityhub.types.string_list.serialize_json(
+        out["SecurityGroups"] = capo_securityhub.types.string_list._serialize_json(
             value["security_groups"]
         )
     if "storage_type" in value:
@@ -138,21 +138,21 @@ def serialize_json(value: AwsAmazonMqBrokerDetails) -> dict:
     if "subnet_ids" in value:
         import capo_securityhub.types.string_list
 
-        out["SubnetIds"] = capo_securityhub.types.string_list.serialize_json(
+        out["SubnetIds"] = capo_securityhub.types.string_list._serialize_json(
             value["subnet_ids"]
         )
     if "users" in value:
         import capo_securityhub.types.aws_amazon_mq_broker_users_list
 
         out["Users"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_users_list.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_users_list._serialize_json(
                 value["users"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
+def _deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
     out: AwsAmazonMqBrokerDetails = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationStrategy") is not None:
         out["authentication_strategy"] = data["AuthenticationStrategy"]
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
         import capo_securityhub.types.aws_amazon_mq_broker_encryption_options_details
 
         out["encryption_options"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_encryption_options_details.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_encryption_options_details._deserialize_json(
                 data["EncryptionOptions"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
         import capo_securityhub.types.aws_amazon_mq_broker_ldap_server_metadata_details
 
         out["ldap_server_metadata"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_ldap_server_metadata_details.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_ldap_server_metadata_details._deserialize_json(
                 data["LdapServerMetadata"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
         import capo_securityhub.types.aws_amazon_mq_broker_logs_details
 
         out["logs"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_logs_details.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_logs_details._deserialize_json(
                 data["Logs"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
         import capo_securityhub.types.aws_amazon_mq_broker_maintenance_window_start_time_details
 
         out["maintenance_window_start_time"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_maintenance_window_start_time_details.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_maintenance_window_start_time_details._deserialize_json(
                 data["MaintenanceWindowStartTime"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
     if data.get("SecurityGroups") is not None:
         import capo_securityhub.types.string_list
 
-        out["security_groups"] = capo_securityhub.types.string_list.deserialize_json(
+        out["security_groups"] = capo_securityhub.types.string_list._deserialize_json(
             data["SecurityGroups"]
         )
     if data.get("StorageType") is not None:
@@ -217,14 +217,14 @@ def deserialize_json(data: dict) -> AwsAmazonMqBrokerDetails:
     if data.get("SubnetIds") is not None:
         import capo_securityhub.types.string_list
 
-        out["subnet_ids"] = capo_securityhub.types.string_list.deserialize_json(
+        out["subnet_ids"] = capo_securityhub.types.string_list._deserialize_json(
             data["SubnetIds"]
         )
     if data.get("Users") is not None:
         import capo_securityhub.types.aws_amazon_mq_broker_users_list
 
         out["users"] = (
-            capo_securityhub.types.aws_amazon_mq_broker_users_list.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_users_list._deserialize_json(
                 data["Users"]
             )
         )

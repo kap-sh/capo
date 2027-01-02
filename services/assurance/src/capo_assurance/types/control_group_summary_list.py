@@ -11,12 +11,12 @@ ControlGroupSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ControlGroupSummaryList:
+def _deserialize_cbor(data: list) -> ControlGroupSummaryList:
     import capo_assurance.types.control_group_summary
 
     out: ControlGroupSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.control_group_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.control_group_summary._deserialize_cbor(item))
     return out

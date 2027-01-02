@@ -41,7 +41,7 @@ class StreamGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamGroupSummary:
+def _deserialize_json(data: dict) -> StreamGroupSummary:
     out: StreamGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -55,27 +55,29 @@ def deserialize_json(data: dict) -> StreamGroupSummary:
         import capo_gameliftstreams.types.default_application
 
         out["default_application"] = (
-            capo_gameliftstreams.types.default_application.deserialize_json(
+            capo_gameliftstreams.types.default_application._deserialize_json(
                 data["DefaultApplication"]
             )
         )
     if data.get("StreamClass") is not None:
         import capo_gameliftstreams.types.stream_class
 
-        out["stream_class"] = capo_gameliftstreams.types.stream_class.deserialize_json(
+        out["stream_class"] = capo_gameliftstreams.types.stream_class._deserialize_json(
             data["StreamClass"]
         )
     if data.get("Status") is not None:
         import capo_gameliftstreams.types.stream_group_status
 
-        out["status"] = capo_gameliftstreams.types.stream_group_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_gameliftstreams.types.stream_group_status._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("CreatedAt") is not None:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> StreamGroupSummary:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -91,7 +93,7 @@ def deserialize_json(data: dict) -> StreamGroupSummary:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["ExpiresAt"]
             )
         )

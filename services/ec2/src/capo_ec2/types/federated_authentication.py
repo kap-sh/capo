@@ -18,7 +18,7 @@ class FederatedAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FederatedAuthentication:
+def _deserialize_ec2_query(el: Element) -> FederatedAuthentication:
     out: FederatedAuthentication = {}  # type: ignore[typeddict-item]
     child_saml_provider_arn = el.find("samlProviderArn")
     if child_saml_provider_arn is not None:

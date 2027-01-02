@@ -19,7 +19,7 @@ class AudienceMedia(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceMedia) -> dict:
+def _serialize_json(value: AudienceMedia) -> dict:
     out: dict = {}
     if "audience" in value:
         out["Audience"] = value["audience"]
@@ -27,14 +27,14 @@ def serialize_json(value: AudienceMedia) -> dict:
         import capo_mediatailor.types.__list_of_alternate_media
 
         out["AlternateMedia"] = (
-            capo_mediatailor.types.__list_of_alternate_media.serialize_json(
+            capo_mediatailor.types.__list_of_alternate_media._serialize_json(
                 value["alternate_media"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudienceMedia:
+def _deserialize_json(data: dict) -> AudienceMedia:
     out: AudienceMedia = {}  # type: ignore[typeddict-item]
     if data.get("Audience") is not None:
         out["audience"] = data["Audience"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AudienceMedia:
         import capo_mediatailor.types.__list_of_alternate_media
 
         out["alternate_media"] = (
-            capo_mediatailor.types.__list_of_alternate_media.deserialize_json(
+            capo_mediatailor.types.__list_of_alternate_media._deserialize_json(
                 data["AlternateMedia"]
             )
         )

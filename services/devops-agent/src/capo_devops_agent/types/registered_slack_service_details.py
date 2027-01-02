@@ -11,7 +11,7 @@ class RegisteredSlackServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredSlackServiceDetails:
+def _deserialize_json(data: dict) -> RegisteredSlackServiceDetails:
     out: RegisteredSlackServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("teamId") is not None:
         out["team_id"] = data["teamId"]

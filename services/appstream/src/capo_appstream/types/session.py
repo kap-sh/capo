@@ -51,7 +51,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Session:
+def _deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,28 +64,28 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("State") is not None:
         import capo_appstream.types.session_state
 
-        out["state"] = capo_appstream.types.session_state.deserialize_aws_json_1_1(
+        out["state"] = capo_appstream.types.session_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("ConnectionState") is not None:
         import capo_appstream.types.session_connection_state
 
         out["connection_state"] = (
-            capo_appstream.types.session_connection_state.deserialize_aws_json_1_1(
+            capo_appstream.types.session_connection_state._deserialize_aws_json_1_1(
                 data["ConnectionState"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["start_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("MaxExpirationTime") is not None:
         import capo_appstream.types.timestamp
 
         out["max_expiration_time"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["MaxExpirationTime"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
         import capo_appstream.types.authentication_type
 
         out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_aws_json_1_1(
+            capo_appstream.types.authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
         import capo_appstream.types.network_access_configuration
 
         out["network_access_configuration"] = (
-            capo_appstream.types.network_access_configuration.deserialize_aws_json_1_1(
+            capo_appstream.types.network_access_configuration._deserialize_aws_json_1_1(
                 data["NetworkAccessConfiguration"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
         import capo_appstream.types.instance_drain_status
 
         out["instance_drain_status"] = (
-            capo_appstream.types.instance_drain_status.deserialize_aws_json_1_1(
+            capo_appstream.types.instance_drain_status._deserialize_aws_json_1_1(
                 data["InstanceDrainStatus"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Session:
+def _deserialize_cbor(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -132,34 +132,34 @@ def deserialize_cbor(data: dict) -> Session:
     if data.get("State") is not None:
         import capo_appstream.types.session_state
 
-        out["state"] = capo_appstream.types.session_state.deserialize_cbor(
+        out["state"] = capo_appstream.types.session_state._deserialize_cbor(
             data["State"]
         )
     if data.get("ConnectionState") is not None:
         import capo_appstream.types.session_connection_state
 
         out["connection_state"] = (
-            capo_appstream.types.session_connection_state.deserialize_cbor(
+            capo_appstream.types.session_connection_state._deserialize_cbor(
                 data["ConnectionState"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["start_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("MaxExpirationTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["max_expiration_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["max_expiration_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["MaxExpirationTime"]
         )
     if data.get("AuthenticationType") is not None:
         import capo_appstream.types.authentication_type
 
         out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_cbor(
+            capo_appstream.types.authentication_type._deserialize_cbor(
                 data["AuthenticationType"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_cbor(data: dict) -> Session:
         import capo_appstream.types.network_access_configuration
 
         out["network_access_configuration"] = (
-            capo_appstream.types.network_access_configuration.deserialize_cbor(
+            capo_appstream.types.network_access_configuration._deserialize_cbor(
                 data["NetworkAccessConfiguration"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_cbor(data: dict) -> Session:
         import capo_appstream.types.instance_drain_status
 
         out["instance_drain_status"] = (
-            capo_appstream.types.instance_drain_status.deserialize_cbor(
+            capo_appstream.types.instance_drain_status._deserialize_cbor(
                 data["InstanceDrainStatus"]
             )
         )

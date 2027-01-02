@@ -14,12 +14,12 @@ class DescribeGatewayRouteResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayRouteResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGatewayRouteResponse:
     out: DescribeGatewayRouteResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayRoute") is not None:
         import capo_ecs.types.gateway_route
 
-        out["gateway_route"] = capo_ecs.types.gateway_route.deserialize_aws_json_1_1(
+        out["gateway_route"] = capo_ecs.types.gateway_route._deserialize_aws_json_1_1(
             data["gatewayRoute"]
         )
     return out

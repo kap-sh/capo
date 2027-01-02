@@ -16,7 +16,7 @@ class DisconnectDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisconnectDetails:
+def _deserialize_json(data: dict) -> DisconnectDetails:
     out: DisconnectDetails = {}  # type: ignore[typeddict-item]
     if data.get("PotentialDisconnectIssue") is not None:
         out["potential_disconnect_issue"] = data["PotentialDisconnectIssue"]

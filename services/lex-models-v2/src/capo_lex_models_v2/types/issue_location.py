@@ -19,7 +19,7 @@ class IssueLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssueLocation:
+def _deserialize_json(data: dict) -> IssueLocation:
     out: IssueLocation = {}  # type: ignore[typeddict-item]
     if data.get("botLocale") is not None:
         out["bot_locale"] = data["botLocale"]

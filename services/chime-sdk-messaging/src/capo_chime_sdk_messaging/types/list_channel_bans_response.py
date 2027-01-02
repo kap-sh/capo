@@ -22,7 +22,7 @@ class ListChannelBansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelBansResponse:
+def _deserialize_json(data: dict) -> ListChannelBansResponse:
     out: ListChannelBansResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -32,14 +32,14 @@ def deserialize_json(data: dict) -> ListChannelBansResponse:
         import capo_chime_sdk_messaging.types.channel_ban_summary_list
 
         out["channel_bans"] = (
-            capo_chime_sdk_messaging.types.channel_ban_summary_list.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_ban_summary_list._deserialize_json(
                 data["ChannelBans"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListChannelBansResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelBansResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"
@@ -47,7 +47,7 @@ def redact_sensitive(value: ListChannelBansResponse) -> dict[str, Any]:
         import capo_chime_sdk_messaging.types.channel_ban_summary_list
 
         out["channel_bans"] = (
-            capo_chime_sdk_messaging.types.channel_ban_summary_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_ban_summary_list._redact_sensitive(
                 value["channel_bans"]
             )
         )

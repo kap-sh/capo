@@ -11,7 +11,7 @@ StatisticModelResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StatisticModelResults:
+def _deserialize_aws_json_1_1(data: list) -> StatisticModelResults:
     import capo_glue.types.statistic_model_result
 
     out: StatisticModelResults = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> StatisticModelResults:
         if item is None:
             continue
         out.append(
-            capo_glue.types.statistic_model_result.deserialize_aws_json_1_1(item)
+            capo_glue.types.statistic_model_result._deserialize_aws_json_1_1(item)
         )
     return out

@@ -29,7 +29,7 @@ class FilterOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterOperation) -> dict:
+def _serialize_json(value: FilterOperation) -> dict:
     out: dict = {}
     if "condition_expression" in value:
         out["ConditionExpression"] = value["condition_expression"]
@@ -37,7 +37,7 @@ def serialize_json(value: FilterOperation) -> dict:
         import capo_quicksight.types.data_set_string_filter_condition
 
         out["StringFilterCondition"] = (
-            capo_quicksight.types.data_set_string_filter_condition.serialize_json(
+            capo_quicksight.types.data_set_string_filter_condition._serialize_json(
                 value["string_filter_condition"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: FilterOperation) -> dict:
         import capo_quicksight.types.data_set_numeric_filter_condition
 
         out["NumericFilterCondition"] = (
-            capo_quicksight.types.data_set_numeric_filter_condition.serialize_json(
+            capo_quicksight.types.data_set_numeric_filter_condition._serialize_json(
                 value["numeric_filter_condition"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_json(value: FilterOperation) -> dict:
         import capo_quicksight.types.data_set_date_filter_condition
 
         out["DateFilterCondition"] = (
-            capo_quicksight.types.data_set_date_filter_condition.serialize_json(
+            capo_quicksight.types.data_set_date_filter_condition._serialize_json(
                 value["date_filter_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterOperation:
+def _deserialize_json(data: dict) -> FilterOperation:
     out: FilterOperation = {}  # type: ignore[typeddict-item]
     if data.get("ConditionExpression") is not None:
         out["condition_expression"] = data["ConditionExpression"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> FilterOperation:
         import capo_quicksight.types.data_set_string_filter_condition
 
         out["string_filter_condition"] = (
-            capo_quicksight.types.data_set_string_filter_condition.deserialize_json(
+            capo_quicksight.types.data_set_string_filter_condition._deserialize_json(
                 data["StringFilterCondition"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> FilterOperation:
         import capo_quicksight.types.data_set_numeric_filter_condition
 
         out["numeric_filter_condition"] = (
-            capo_quicksight.types.data_set_numeric_filter_condition.deserialize_json(
+            capo_quicksight.types.data_set_numeric_filter_condition._deserialize_json(
                 data["NumericFilterCondition"]
             )
         )
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> FilterOperation:
         import capo_quicksight.types.data_set_date_filter_condition
 
         out["date_filter_condition"] = (
-            capo_quicksight.types.data_set_date_filter_condition.deserialize_json(
+            capo_quicksight.types.data_set_date_filter_condition._deserialize_json(
                 data["DateFilterCondition"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FilterOperation) -> dict[str, Any]:
+def _redact_sensitive(value: FilterOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "condition_expression" in value:
         out["condition_expression"] = "*** Sensitive Data Redacted ***"
@@ -99,7 +99,7 @@ def redact_sensitive(value: FilterOperation) -> dict[str, Any]:
         import capo_quicksight.types.data_set_string_filter_condition
 
         out["string_filter_condition"] = (
-            capo_quicksight.types.data_set_string_filter_condition.redact_sensitive(
+            capo_quicksight.types.data_set_string_filter_condition._redact_sensitive(
                 value["string_filter_condition"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(value: FilterOperation) -> dict[str, Any]:
         import capo_quicksight.types.data_set_numeric_filter_condition
 
         out["numeric_filter_condition"] = (
-            capo_quicksight.types.data_set_numeric_filter_condition.redact_sensitive(
+            capo_quicksight.types.data_set_numeric_filter_condition._redact_sensitive(
                 value["numeric_filter_condition"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(value: FilterOperation) -> dict[str, Any]:
         import capo_quicksight.types.data_set_date_filter_condition
 
         out["date_filter_condition"] = (
-            capo_quicksight.types.data_set_date_filter_condition.redact_sensitive(
+            capo_quicksight.types.data_set_date_filter_condition._redact_sensitive(
                 value["date_filter_condition"]
             )
         )

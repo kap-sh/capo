@@ -11,7 +11,7 @@ PricingModelCaveatList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PricingModelCaveatList:
+def _deserialize_json(data: list) -> PricingModelCaveatList:
     import capo_appmonetization.types.pricing_model_caveat
 
     out: PricingModelCaveatList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PricingModelCaveatList:
         if item is None:
             continue
         out.append(
-            capo_appmonetization.types.pricing_model_caveat.deserialize_json(item)
+            capo_appmonetization.types.pricing_model_caveat._deserialize_json(item)
         )
     return out

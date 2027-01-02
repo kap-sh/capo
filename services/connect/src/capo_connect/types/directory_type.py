@@ -10,9 +10,9 @@ DirectoryType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectoryType) -> str:
+def _serialize_json(value: DirectoryType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DirectoryType:
+def _deserialize_json(data: str) -> DirectoryType:
     return cast(DirectoryType, data)

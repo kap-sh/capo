@@ -15,13 +15,13 @@ class CreateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppRequest) -> dict:
+def _serialize_json(value: CreateAppRequest) -> dict:
     out: dict = {}
     if "create_application_request" in value:
         import capo_pinpoint.types.create_application_request
 
         out["CreateApplicationRequest"] = (
-            capo_pinpoint.types.create_application_request.serialize_json(
+            capo_pinpoint.types.create_application_request._serialize_json(
                 value["create_application_request"]
             )
         )

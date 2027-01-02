@@ -11,13 +11,13 @@ ExampleFieldConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExampleFieldConditionList) -> list:
+def _serialize_json(value: ExampleFieldConditionList) -> list:
     import capo_bedrock_agentcore_control.types.example_field_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.example_field_condition.serialize_json(
+            capo_bedrock_agentcore_control.types.example_field_condition._serialize_json(
                 item
             )
         )

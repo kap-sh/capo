@@ -6,5 +6,5 @@ ServiceCode: TypeAlias = Literal["polly",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceCode:
+def _deserialize_json(data: str) -> ServiceCode:
     return cast(ServiceCode, data)

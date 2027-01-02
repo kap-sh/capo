@@ -24,12 +24,12 @@ class UpdateConnectivityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectivityRequest) -> dict:
+def _serialize_json(value: UpdateConnectivityRequest) -> dict:
     out: dict = {}
     if "connectivity_info" in value:
         import capo_kafka.types.connectivity_info
 
-        out["connectivityInfo"] = capo_kafka.types.connectivity_info.serialize_json(
+        out["connectivityInfo"] = capo_kafka.types.connectivity_info._serialize_json(
             value["connectivity_info"]
         )
     if "current_version" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateConnectivityRequest) -> dict:
     if "zookeeper_access" in value:
         import capo_kafka.types.zookeeper_access
 
-        out["zookeeperAccess"] = capo_kafka.types.zookeeper_access.serialize_json(
+        out["zookeeperAccess"] = capo_kafka.types.zookeeper_access._serialize_json(
             value["zookeeper_access"]
         )
     return out

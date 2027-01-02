@@ -14,25 +14,25 @@ class CodegenGenericDataEnum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenGenericDataEnum) -> dict:
+def _serialize_json(value: CodegenGenericDataEnum) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.codegen_generic_data_enum_values_list
 
     out["values"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_enum_values_list.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_enum_values_list._serialize_json(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodegenGenericDataEnum:
+def _deserialize_json(data: dict) -> CodegenGenericDataEnum:
     out: CodegenGenericDataEnum = {}  # type: ignore[typeddict-item]
     if data.get("values") is not None:
         import capo_amplifyuibuilder.types.codegen_generic_data_enum_values_list
 
         out["values"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_enum_values_list.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_enum_values_list._deserialize_json(
                 data["values"]
             )
         )

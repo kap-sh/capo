@@ -13,22 +13,22 @@ class RetryBuildOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetryBuildOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RetryBuildOutput:
     out: RetryBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("build") is not None:
         import capo_codebuild.types.build
 
-        out["build"] = capo_codebuild.types.build.deserialize_aws_json_1_1(
+        out["build"] = capo_codebuild.types.build._deserialize_aws_json_1_1(
             data["build"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RetryBuildOutput:
+def _deserialize_cbor(data: dict) -> RetryBuildOutput:
     out: RetryBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("build") is not None:
         import capo_codebuild.types.build
 
-        out["build"] = capo_codebuild.types.build.deserialize_cbor(data["build"])
+        out["build"] = capo_codebuild.types.build._deserialize_cbor(data["build"])
     return out

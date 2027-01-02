@@ -14,14 +14,14 @@ class JobTimeout(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTimeout) -> dict:
+def _serialize_json(value: JobTimeout) -> dict:
     out: dict = {}
     if "attempt_duration_seconds" in value:
         out["attemptDurationSeconds"] = value["attempt_duration_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> JobTimeout:
+def _deserialize_json(data: dict) -> JobTimeout:
     out: JobTimeout = {}  # type: ignore[typeddict-item]
     if data.get("attemptDurationSeconds") is not None:
         out["attempt_duration_seconds"] = data["attemptDurationSeconds"]

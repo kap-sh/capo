@@ -72,12 +72,12 @@ class GetStaticMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStaticMapRequest) -> dict:
+def _serialize_json(value: GetStaticMapRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetStaticMapRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetStaticMapRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bounding_box" in value:
         out["bounding_box"] = "*** Sensitive Data Redacted ***"

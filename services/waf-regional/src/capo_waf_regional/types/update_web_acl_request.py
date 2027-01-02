@@ -23,21 +23,23 @@ class UpdateWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
     out: dict = {}
     out["WebACLId"] = value["web_acl_id"]
     out["ChangeToken"] = value["change_token"]
     if "updates" in value:
         import capo_waf_regional.types.web_acl_updates
 
-        out["Updates"] = capo_waf_regional.types.web_acl_updates.serialize_aws_json_1_1(
-            value["updates"]
+        out["Updates"] = (
+            capo_waf_regional.types.web_acl_updates._serialize_aws_json_1_1(
+                value["updates"]
+            )
         )
     if "default_action" in value:
         import capo_waf_regional.types.waf_action
 
         out["DefaultAction"] = (
-            capo_waf_regional.types.waf_action.serialize_aws_json_1_1(
+            capo_waf_regional.types.waf_action._serialize_aws_json_1_1(
                 value["default_action"]
             )
         )

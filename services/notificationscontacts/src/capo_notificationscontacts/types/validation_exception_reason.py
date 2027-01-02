@@ -9,5 +9,5 @@ ValidationExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ValidationExceptionReason:
+def _deserialize_json(data: str) -> ValidationExceptionReason:
     return cast(ValidationExceptionReason, data)

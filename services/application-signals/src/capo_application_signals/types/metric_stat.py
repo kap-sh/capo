@@ -25,11 +25,11 @@ class MetricStat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricStat) -> dict:
+def _serialize_json(value: MetricStat) -> dict:
     out: dict = {}
     import capo_application_signals.types.metric
 
-    out["Metric"] = capo_application_signals.types.metric.serialize_json(
+    out["Metric"] = capo_application_signals.types.metric._serialize_json(
         value["metric"]
     )
     out["Period"] = value["period"]
@@ -37,18 +37,18 @@ def serialize_json(value: MetricStat) -> dict:
     if "unit" in value:
         import capo_application_signals.types.standard_unit
 
-        out["Unit"] = capo_application_signals.types.standard_unit.serialize_json(
+        out["Unit"] = capo_application_signals.types.standard_unit._serialize_json(
             value["unit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricStat:
+def _deserialize_json(data: dict) -> MetricStat:
     out: MetricStat = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_application_signals.types.metric
 
-        out["metric"] = capo_application_signals.types.metric.deserialize_json(
+        out["metric"] = capo_application_signals.types.metric._deserialize_json(
             data["Metric"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> MetricStat:
     if data.get("Unit") is not None:
         import capo_application_signals.types.standard_unit
 
-        out["unit"] = capo_application_signals.types.standard_unit.deserialize_json(
+        out["unit"] = capo_application_signals.types.standard_unit._deserialize_json(
             data["Unit"]
         )
     return out

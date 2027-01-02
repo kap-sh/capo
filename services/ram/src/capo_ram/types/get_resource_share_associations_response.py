@@ -19,13 +19,13 @@ class GetResourceShareAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceShareAssociationsResponse:
+def _deserialize_json(data: dict) -> GetResourceShareAssociationsResponse:
     out: GetResourceShareAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareAssociations") is not None:
         import capo_ram.types.resource_share_association_list
 
         out["resource_share_associations"] = (
-            capo_ram.types.resource_share_association_list.deserialize_json(
+            capo_ram.types.resource_share_association_list._deserialize_json(
                 data["resourceShareAssociations"]
             )
         )

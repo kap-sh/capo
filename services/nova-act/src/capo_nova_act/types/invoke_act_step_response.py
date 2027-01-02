@@ -17,12 +17,12 @@ class InvokeActStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeActStepResponse:
+def _deserialize_json(data: dict) -> InvokeActStepResponse:
     out: InvokeActStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("calls") is not None:
         import capo_nova_act.types.calls
 
-        out["calls"] = capo_nova_act.types.calls.deserialize_json(data["calls"])
+        out["calls"] = capo_nova_act.types.calls._deserialize_json(data["calls"])
     else:
         out["calls"] = []
     if data.get("stepId") is not None:
@@ -32,10 +32,10 @@ def deserialize_json(data: dict) -> InvokeActStepResponse:
     return out
 
 
-def redact_sensitive(value: InvokeActStepResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeActStepResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "calls" in value:
         import capo_nova_act.types.calls
 
-        out["calls"] = capo_nova_act.types.calls.redact_sensitive(value["calls"])
+        out["calls"] = capo_nova_act.types.calls._redact_sensitive(value["calls"])
     return out

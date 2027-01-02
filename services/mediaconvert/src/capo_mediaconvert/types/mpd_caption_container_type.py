@@ -10,9 +10,9 @@ MpdCaptionContainerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdCaptionContainerType) -> str:
+def _serialize_json(value: MpdCaptionContainerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdCaptionContainerType:
+def _deserialize_json(data: str) -> MpdCaptionContainerType:
     return cast(MpdCaptionContainerType, data)

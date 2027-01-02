@@ -20,14 +20,14 @@ class UpdateRecipeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecipeRequest) -> dict:
+def _serialize_json(value: UpdateRecipeRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     if "steps" in value:
         import capo_databrew.types.recipe_step_list
 
-        out["Steps"] = capo_databrew.types.recipe_step_list.serialize_json(
+        out["Steps"] = capo_databrew.types.recipe_step_list._serialize_json(
             value["steps"]
         )
     return out

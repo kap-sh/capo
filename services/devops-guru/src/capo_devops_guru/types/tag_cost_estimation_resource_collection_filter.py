@@ -19,18 +19,20 @@ class TagCostEstimationResourceCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCostEstimationResourceCollectionFilter) -> dict:
+def _serialize_json(value: TagCostEstimationResourceCollectionFilter) -> dict:
     out: dict = {}
     out["AppBoundaryKey"] = value["app_boundary_key"]
     import capo_devops_guru.types.cost_estimation_tag_values
 
-    out["TagValues"] = capo_devops_guru.types.cost_estimation_tag_values.serialize_json(
-        value["tag_values"]
+    out["TagValues"] = (
+        capo_devops_guru.types.cost_estimation_tag_values._serialize_json(
+            value["tag_values"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TagCostEstimationResourceCollectionFilter:
+def _deserialize_json(data: dict) -> TagCostEstimationResourceCollectionFilter:
     out: TagCostEstimationResourceCollectionFilter = {}  # type: ignore[typeddict-item]
     if data.get("AppBoundaryKey") is not None:
         out["app_boundary_key"] = data["AppBoundaryKey"]
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> TagCostEstimationResourceCollectionFilter:
         import capo_devops_guru.types.cost_estimation_tag_values
 
         out["tag_values"] = (
-            capo_devops_guru.types.cost_estimation_tag_values.deserialize_json(
+            capo_devops_guru.types.cost_estimation_tag_values._deserialize_json(
                 data["TagValues"]
             )
         )

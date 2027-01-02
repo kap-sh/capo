@@ -33,7 +33,7 @@ class BrandProfileAttributeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrandProfileAttributeSummary:
+def _deserialize_json(data: dict) -> BrandProfileAttributeSummary:
     out: BrandProfileAttributeSummary = {}  # type: ignore[typeddict-item]
     if data.get("attributeName") is not None:
         out["attribute_name"] = data["attributeName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> BrandProfileAttributeSummary:
         import capo_endusermessaging.types.brand_profile_attribute_type
 
         out["attribute_type"] = (
-            capo_endusermessaging.types.brand_profile_attribute_type.deserialize_json(
+            capo_endusermessaging.types.brand_profile_attribute_type._deserialize_json(
                 data["attributeType"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> BrandProfileAttributeSummary:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> BrandProfileAttributeSummary:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> BrandProfileAttributeSummary:
     return out
 
 
-def redact_sensitive(value: BrandProfileAttributeSummary) -> dict[str, Any]:
+def _redact_sensitive(value: BrandProfileAttributeSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:
         out["attribute_name"] = "*** Sensitive Data Redacted ***"

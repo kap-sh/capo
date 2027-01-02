@@ -40,14 +40,14 @@ class DescribeMitigationActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMitigationActionResponse:
+def _deserialize_json(data: dict) -> DescribeMitigationActionResponse:
     out: DescribeMitigationActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
     if data.get("actionType") is not None:
         import capo_iot.types.mitigation_action_type
 
-        out["action_type"] = capo_iot.types.mitigation_action_type.deserialize_json(
+        out["action_type"] = capo_iot.types.mitigation_action_type._deserialize_json(
             data["actionType"]
         )
     if data.get("actionArn") is not None:
@@ -59,19 +59,21 @@ def deserialize_json(data: dict) -> DescribeMitigationActionResponse:
     if data.get("actionParams") is not None:
         import capo_iot.types.mitigation_action_params
 
-        out["action_params"] = capo_iot.types.mitigation_action_params.deserialize_json(
-            data["actionParams"]
+        out["action_params"] = (
+            capo_iot.types.mitigation_action_params._deserialize_json(
+                data["actionParams"]
+            )
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.timestamp
 
-        out["creation_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iot.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.timestamp
 
-        out["last_modified_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.timestamp._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

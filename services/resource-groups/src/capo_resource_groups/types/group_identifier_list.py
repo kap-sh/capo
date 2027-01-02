@@ -11,12 +11,12 @@ GroupIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupIdentifierList:
+def _deserialize_json(data: list) -> GroupIdentifierList:
     import capo_resource_groups.types.group_identifier
 
     out: GroupIdentifierList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_groups.types.group_identifier.deserialize_json(item))
+        out.append(capo_resource_groups.types.group_identifier._deserialize_json(item))
     return out

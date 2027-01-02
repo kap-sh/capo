@@ -15,12 +15,14 @@ class CreateSegmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSegmentResponse:
+def _deserialize_json(data: dict) -> CreateSegmentResponse:
     out: CreateSegmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("SegmentResponse") is not None:
         import capo_pinpoint.types.segment_response
 
-        out["segment_response"] = capo_pinpoint.types.segment_response.deserialize_json(
-            data["SegmentResponse"]
+        out["segment_response"] = (
+            capo_pinpoint.types.segment_response._deserialize_json(
+                data["SegmentResponse"]
+            )
         )
     return out

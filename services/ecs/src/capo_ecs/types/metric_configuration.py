@@ -19,24 +19,26 @@ class MetricConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: MetricConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.metric_names_list
 
-    out["metricNames"] = capo_ecs.types.metric_names_list.serialize_aws_json_1_1(
+    out["metricNames"] = capo_ecs.types.metric_names_list._serialize_aws_json_1_1(
         value["metric_names"]
     )
     out["resolutionSeconds"] = value["resolution_seconds"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> MetricConfiguration:
     out: MetricConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("metricNames") is not None:
         import capo_ecs.types.metric_names_list
 
-        out["metric_names"] = capo_ecs.types.metric_names_list.deserialize_aws_json_1_1(
-            data["metricNames"]
+        out["metric_names"] = (
+            capo_ecs.types.metric_names_list._deserialize_aws_json_1_1(
+                data["metricNames"]
+            )
         )
     else:
         out["metric_names"] = []

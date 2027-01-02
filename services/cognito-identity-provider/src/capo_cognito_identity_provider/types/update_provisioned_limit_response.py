@@ -16,13 +16,13 @@ class UpdateProvisionedLimitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedLimitResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedLimitResponse:
     out: UpdateProvisionedLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("Limit") is not None:
         import capo_cognito_identity_provider.types.limit_type
 
         out["limit"] = (
-            capo_cognito_identity_provider.types.limit_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.limit_type._deserialize_aws_json_1_1(
                 data["Limit"]
             )
         )

@@ -24,7 +24,7 @@ class UpdateWhatsAppUsernameInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWhatsAppUsernameInput) -> dict:
+def _serialize_json(value: UpdateWhatsAppUsernameInput) -> dict:
     out: dict = {}
     out["originationPhoneNumberId"] = value["origination_phone_number_id"]
     out["username"] = value["username"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateWhatsAppUsernameInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateWhatsAppUsernameInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWhatsAppUsernameInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

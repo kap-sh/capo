@@ -19,13 +19,15 @@ class CriticalitySource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CriticalitySource:
+def _deserialize_json(data: dict) -> CriticalitySource:
     out: CriticalitySource = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_securityhub.types.criticality_source_type
 
-        out["source"] = capo_securityhub.types.criticality_source_type.deserialize_json(
-            data["Source"]
+        out["source"] = (
+            capo_securityhub.types.criticality_source_type._deserialize_json(
+                data["Source"]
+            )
         )
     if data.get("Reason") is not None:
         out["reason"] = data["Reason"]

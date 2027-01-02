@@ -9,21 +9,23 @@ MatchOptions: TypeAlias = list["capo_cost_explorer.types.match_option.MatchOptio
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchOptions) -> list:
+def _serialize_aws_json_1_1(value: MatchOptions) -> list:
     import capo_cost_explorer.types.match_option
 
     out: list = []
     for item in value:
-        out.append(capo_cost_explorer.types.match_option.serialize_aws_json_1_1(item))
+        out.append(capo_cost_explorer.types.match_option._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MatchOptions:
+def _deserialize_aws_json_1_1(data: list) -> MatchOptions:
     import capo_cost_explorer.types.match_option
 
     out: MatchOptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cost_explorer.types.match_option.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_cost_explorer.types.match_option._deserialize_aws_json_1_1(item)
+        )
     return out

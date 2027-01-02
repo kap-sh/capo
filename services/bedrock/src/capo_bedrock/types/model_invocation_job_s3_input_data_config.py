@@ -20,12 +20,12 @@ class ModelInvocationJobS3InputDataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInvocationJobS3InputDataConfig) -> dict:
+def _serialize_json(value: ModelInvocationJobS3InputDataConfig) -> dict:
     out: dict = {}
     if "s3_input_format" in value:
         import capo_bedrock.types.s3_input_format
 
-        out["s3InputFormat"] = capo_bedrock.types.s3_input_format.serialize_json(
+        out["s3InputFormat"] = capo_bedrock.types.s3_input_format._serialize_json(
             value["s3_input_format"]
         )
     out["s3Uri"] = value["s3_uri"]
@@ -34,12 +34,12 @@ def serialize_json(value: ModelInvocationJobS3InputDataConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ModelInvocationJobS3InputDataConfig:
+def _deserialize_json(data: dict) -> ModelInvocationJobS3InputDataConfig:
     out: ModelInvocationJobS3InputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3InputFormat") is not None:
         import capo_bedrock.types.s3_input_format
 
-        out["s3_input_format"] = capo_bedrock.types.s3_input_format.deserialize_json(
+        out["s3_input_format"] = capo_bedrock.types.s3_input_format._deserialize_json(
             data["s3InputFormat"]
         )
     if data.get("s3Uri") is not None:

@@ -21,7 +21,7 @@ class TableIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: TableIdentifier) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: TableIdentifier) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TableIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> TableIdentifier:
     out: TableIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]

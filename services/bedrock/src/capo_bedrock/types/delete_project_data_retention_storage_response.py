@@ -8,6 +8,6 @@ class DeleteProjectDataRetentionStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteProjectDataRetentionStorageResponse:
+def _deserialize_json(data: dict) -> DeleteProjectDataRetentionStorageResponse:
     out: DeleteProjectDataRetentionStorageResponse = {}  # type: ignore[typeddict-item]
     return out

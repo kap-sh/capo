@@ -35,7 +35,7 @@ class ContactFlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactFlowSummary:
+def _deserialize_json(data: dict) -> ContactFlowSummary:
     out: ContactFlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ContactFlowSummary:
         import capo_connect.types.contact_flow_type
 
         out["contact_flow_type"] = (
-            capo_connect.types.contact_flow_type.deserialize_json(
+            capo_connect.types.contact_flow_type._deserialize_json(
                 data["ContactFlowType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ContactFlowSummary:
         import capo_connect.types.contact_flow_state
 
         out["contact_flow_state"] = (
-            capo_connect.types.contact_flow_state.deserialize_json(
+            capo_connect.types.contact_flow_state._deserialize_json(
                 data["ContactFlowState"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ContactFlowSummary:
         import capo_connect.types.contact_flow_status
 
         out["contact_flow_status"] = (
-            capo_connect.types.contact_flow_status.deserialize_json(
+            capo_connect.types.contact_flow_status._deserialize_json(
                 data["ContactFlowStatus"]
             )
         )

@@ -91,7 +91,7 @@ class EnabledControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableControl")
         )
         input_: capo_controltower.types.enable_control_input.EnableControlInput = {
@@ -145,7 +145,7 @@ class EnabledControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnabledControl")
         )
         input_: capo_controltower.types.get_enabled_control_input.GetEnabledControlInput = {
@@ -198,7 +198,7 @@ class EnabledControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnabledControl")
         )
         input_: capo_controltower.types.update_enabled_control_input.UpdateEnabledControlInput = {
@@ -262,7 +262,7 @@ class EnabledControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnabledControls")
         )
         input_: capo_controltower.types.list_enabled_controls_input.ListEnabledControlsInput = {}
@@ -323,7 +323,7 @@ class EnabledControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResetEnabledControl")
         )
         input_: capo_controltower.types.reset_enabled_control_input.ResetEnabledControlInput = {
@@ -388,7 +388,7 @@ class AsyncEnabledControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableControl")
         )
         input_: capo_controltower.types.enable_control_input.EnableControlInput = {
@@ -443,7 +443,7 @@ class AsyncEnabledControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnabledControl")
         )
         input_: capo_controltower.types.get_enabled_control_input.GetEnabledControlInput = {
@@ -497,7 +497,7 @@ class AsyncEnabledControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnabledControl")
         )
         input_: capo_controltower.types.update_enabled_control_input.UpdateEnabledControlInput = {
@@ -562,7 +562,7 @@ class AsyncEnabledControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnabledControls")
         )
         input_: capo_controltower.types.list_enabled_controls_input.ListEnabledControlsInput = {}
@@ -624,7 +624,7 @@ class AsyncEnabledControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResetEnabledControl")
         )
         input_: capo_controltower.types.reset_enabled_control_input.ResetEnabledControlInput = {

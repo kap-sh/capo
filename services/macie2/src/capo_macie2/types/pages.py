@@ -9,12 +9,12 @@ Pages: TypeAlias = list["capo_macie2.types.page.Page"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Pages:
+def _deserialize_json(data: list) -> Pages:
     import capo_macie2.types.page
 
     out: Pages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.page.deserialize_json(item))
+        out.append(capo_macie2.types.page._deserialize_json(item))
     return out

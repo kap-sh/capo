@@ -18,7 +18,7 @@ class Tag(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_ec2_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "key" in value:
         pairs.append((f"{key_prefix}Key", str(value["key"])))
@@ -26,7 +26,7 @@ def serialize_ec2_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -
         pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_ec2_query(el: Element) -> Tag:
+def _deserialize_ec2_query(el: Element) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")
     if child_key is not None:

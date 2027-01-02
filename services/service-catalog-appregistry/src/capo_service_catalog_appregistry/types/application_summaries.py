@@ -11,7 +11,7 @@ ApplicationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationSummaries:
+def _deserialize_json(data: list) -> ApplicationSummaries:
     import capo_service_catalog_appregistry.types.application_summary
 
     out: ApplicationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ApplicationSummaries:
         if item is None:
             continue
         out.append(
-            capo_service_catalog_appregistry.types.application_summary.deserialize_json(
+            capo_service_catalog_appregistry.types.application_summary._deserialize_json(
                 item
             )
         )

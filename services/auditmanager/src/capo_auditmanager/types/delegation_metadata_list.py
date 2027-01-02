@@ -11,21 +11,21 @@ DelegationMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DelegationMetadataList:
+def _deserialize_json(data: list) -> DelegationMetadataList:
     import capo_auditmanager.types.delegation_metadata
 
     out: DelegationMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.delegation_metadata.deserialize_json(item))
+        out.append(capo_auditmanager.types.delegation_metadata._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: DelegationMetadataList) -> list[Any]:
+def _redact_sensitive(value: DelegationMetadataList) -> list[Any]:
     import capo_auditmanager.types.delegation_metadata
 
     return [
-        capo_auditmanager.types.delegation_metadata.redact_sensitive(item)
+        capo_auditmanager.types.delegation_metadata._redact_sensitive(item)
         for item in value
     ]

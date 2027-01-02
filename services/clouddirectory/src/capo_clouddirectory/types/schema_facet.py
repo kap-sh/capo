@@ -17,7 +17,7 @@ class SchemaFacet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaFacet) -> dict:
+def _serialize_json(value: SchemaFacet) -> dict:
     out: dict = {}
     if "schema_arn" in value:
         out["SchemaArn"] = value["schema_arn"]
@@ -26,7 +26,7 @@ def serialize_json(value: SchemaFacet) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SchemaFacet:
+def _deserialize_json(data: dict) -> SchemaFacet:
     out: SchemaFacet = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

@@ -25,7 +25,7 @@ class UpdateTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTaskRequest) -> dict:
+def _serialize_json(value: UpdateTaskRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -33,20 +33,20 @@ def serialize_json(value: UpdateTaskRequest) -> dict:
         import capo_iotsitewise.types.task_configuration
 
         out["taskConfiguration"] = (
-            capo_iotsitewise.types.task_configuration.serialize_json(
+            capo_iotsitewise.types.task_configuration._serialize_json(
                 value["task_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_configuration" in value:
         import capo_iotsitewise.types.task_configuration
 
         out["task_configuration"] = (
-            capo_iotsitewise.types.task_configuration.redact_sensitive(
+            capo_iotsitewise.types.task_configuration._redact_sensitive(
                 value["task_configuration"]
             )
         )

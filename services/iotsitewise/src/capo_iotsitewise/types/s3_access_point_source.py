@@ -19,7 +19,7 @@ class S3AccessPointSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3AccessPointSource) -> dict:
+def _serialize_json(value: S3AccessPointSource) -> dict:
     out: dict = {}
     out["accessPointArn"] = value["access_point_arn"]
     if "prefix" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: S3AccessPointSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3AccessPointSource:
+def _deserialize_json(data: dict) -> S3AccessPointSource:
     out: S3AccessPointSource = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:
         out["access_point_arn"] = data["accessPointArn"]

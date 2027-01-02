@@ -9,7 +9,7 @@ AssistPosition: TypeAlias = list["capo_iot_wireless.types.coordinate.Coordinate"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistPosition) -> list:
+def _serialize_json(value: AssistPosition) -> list:
     return [
         (
             "NaN"

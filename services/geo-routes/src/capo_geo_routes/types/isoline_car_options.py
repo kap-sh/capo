@@ -29,19 +29,19 @@ class IsolineCarOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineCarOptions) -> dict:
+def _serialize_json(value: IsolineCarOptions) -> dict:
     out: dict = {}
     if "engine_type" in value:
         import capo_geo_routes.types.isoline_engine_type
 
-        out["EngineType"] = capo_geo_routes.types.isoline_engine_type.serialize_json(
+        out["EngineType"] = capo_geo_routes.types.isoline_engine_type._serialize_json(
             value["engine_type"]
         )
     if "license_plate" in value:
         import capo_geo_routes.types.isoline_vehicle_license_plate
 
         out["LicensePlate"] = (
-            capo_geo_routes.types.isoline_vehicle_license_plate.serialize_json(
+            capo_geo_routes.types.isoline_vehicle_license_plate._serialize_json(
                 value["license_plate"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: IsolineCarOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: IsolineCarOptions) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineCarOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "engine_type" in value:
         out["engine_type"] = "*** Sensitive Data Redacted ***"

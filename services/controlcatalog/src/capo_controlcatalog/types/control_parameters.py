@@ -11,12 +11,12 @@ ControlParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlParameters:
+def _deserialize_json(data: list) -> ControlParameters:
     import capo_controlcatalog.types.control_parameter
 
     out: ControlParameters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_controlcatalog.types.control_parameter.deserialize_json(item))
+        out.append(capo_controlcatalog.types.control_parameter._deserialize_json(item))
     return out

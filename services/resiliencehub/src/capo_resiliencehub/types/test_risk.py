@@ -10,5 +10,5 @@ TestRisk: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestRisk:
+def _deserialize_json(data: str) -> TestRisk:
     return cast(TestRisk, data)

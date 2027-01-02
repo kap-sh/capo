@@ -17,14 +17,14 @@ class ListIdentitySourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdentitySourcesResponse:
+def _deserialize_json(data: dict) -> ListIdentitySourcesResponse:
     out: ListIdentitySourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("IdentitySources") is not None:
         import capo_mpa.types.identity_sources
 
-        out["identity_sources"] = capo_mpa.types.identity_sources.deserialize_json(
+        out["identity_sources"] = capo_mpa.types.identity_sources._deserialize_json(
             data["IdentitySources"]
         )
     return out

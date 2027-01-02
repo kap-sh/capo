@@ -37,7 +37,7 @@ class InsightRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InsightRule:
+def _deserialize_aws_json_1_0(data: dict) -> InsightRule:
     out: InsightRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRule:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRule:
+def _deserialize_query(el: Element) -> InsightRule:
     out: InsightRule = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> InsightRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InsightRule:
+def _deserialize_cbor(data: dict) -> InsightRule:
     out: InsightRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

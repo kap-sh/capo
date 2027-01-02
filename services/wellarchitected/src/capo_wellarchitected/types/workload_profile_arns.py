@@ -11,5 +11,5 @@ WorkloadProfileArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadProfileArns) -> list:
+def _serialize_json(value: WorkloadProfileArns) -> list:
     return list(value)

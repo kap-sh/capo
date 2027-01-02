@@ -90,7 +90,7 @@ class EnvironmentResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_interconnect.types.get_environment_request.GetEnvironmentRequest = {
@@ -164,7 +164,7 @@ class EnvironmentResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_interconnect.types.list_environments_request.ListEnvironmentsRequest = {}
@@ -245,7 +245,7 @@ class AsyncEnvironmentResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_interconnect.types.get_environment_request.GetEnvironmentRequest = {
@@ -321,7 +321,7 @@ class AsyncEnvironmentResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_interconnect.types.list_environments_request.ListEnvironmentsRequest = {}

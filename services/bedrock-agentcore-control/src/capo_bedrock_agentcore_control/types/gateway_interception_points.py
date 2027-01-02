@@ -11,20 +11,20 @@ GatewayInterceptionPoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayInterceptionPoints) -> list:
+def _serialize_json(value: GatewayInterceptionPoints) -> list:
     import capo_bedrock_agentcore_control.types.gateway_interception_point
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.gateway_interception_point.serialize_json(
+            capo_bedrock_agentcore_control.types.gateway_interception_point._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> GatewayInterceptionPoints:
+def _deserialize_json(data: list) -> GatewayInterceptionPoints:
     import capo_bedrock_agentcore_control.types.gateway_interception_point
 
     out: GatewayInterceptionPoints = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> GatewayInterceptionPoints:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.gateway_interception_point.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_interception_point._deserialize_json(
                 item
             )
         )

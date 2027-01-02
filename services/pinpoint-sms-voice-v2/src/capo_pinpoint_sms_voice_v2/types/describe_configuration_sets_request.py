@@ -27,13 +27,13 @@ class DescribeConfigurationSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeConfigurationSetsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeConfigurationSetsRequest) -> dict:
     out: dict = {}
     if "configuration_set_names" in value:
         import capo_pinpoint_sms_voice_v2.types.configuration_set_name_list
 
         out["ConfigurationSetNames"] = (
-            capo_pinpoint_sms_voice_v2.types.configuration_set_name_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.configuration_set_name_list._serialize_aws_json_1_0(
                 value["configuration_set_names"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: DescribeConfigurationSetsRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.configuration_set_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.configuration_set_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.configuration_set_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

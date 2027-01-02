@@ -17,12 +17,12 @@ class ListInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInvitationsResponse:
+def _deserialize_json(data: dict) -> ListInvitationsResponse:
     out: ListInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("invitations") is not None:
         import capo_guardduty.types.invitations
 
-        out["invitations"] = capo_guardduty.types.invitations.deserialize_json(
+        out["invitations"] = capo_guardduty.types.invitations._deserialize_json(
             data["invitations"]
         )
     if data.get("nextToken") is not None:

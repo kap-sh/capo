@@ -17,20 +17,20 @@ class MedicalScribeChannelDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeChannelDefinition) -> dict:
+def _serialize_json(value: MedicalScribeChannelDefinition) -> dict:
     out: dict = {}
     out["ChannelId"] = value.get("channel_id", 0)
     import capo_transcribe_streaming.types.medical_scribe_participant_role
 
     out["ParticipantRole"] = (
-        capo_transcribe_streaming.types.medical_scribe_participant_role.serialize_json(
+        capo_transcribe_streaming.types.medical_scribe_participant_role._serialize_json(
             value["participant_role"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribeChannelDefinition:
+def _deserialize_json(data: dict) -> MedicalScribeChannelDefinition:
     out: MedicalScribeChannelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ChannelId") is not None:
         out["channel_id"] = data["ChannelId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MedicalScribeChannelDefinition:
         import capo_transcribe_streaming.types.medical_scribe_participant_role
 
         out["participant_role"] = (
-            capo_transcribe_streaming.types.medical_scribe_participant_role.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_participant_role._deserialize_json(
                 data["ParticipantRole"]
             )
         )

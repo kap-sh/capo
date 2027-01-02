@@ -12,9 +12,9 @@ Mpeg2FramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2FramerateConversionAlgorithm) -> str:
+def _serialize_json(value: Mpeg2FramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2FramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> Mpeg2FramerateConversionAlgorithm:
     return cast(Mpeg2FramerateConversionAlgorithm, data)

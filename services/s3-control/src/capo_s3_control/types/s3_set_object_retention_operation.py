@@ -20,7 +20,7 @@ class S3SetObjectRetentionOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: S3SetObjectRetentionOperation, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -30,12 +30,12 @@ def serialize_xml(
         )
     import capo_s3_control.types.s3_retention
 
-    capo_s3_control.types.s3_retention.serialize_xml(
+    capo_s3_control.types.s3_retention._serialize_xml(
         value["retention"], el, "Retention"
     )
 
 
-def deserialize_xml(el: Element) -> S3SetObjectRetentionOperation:
+def _deserialize_xml(el: Element) -> S3SetObjectRetentionOperation:
     out: S3SetObjectRetentionOperation = {}  # type: ignore[typeddict-item]
     child_bypass_governance_retention = el.find("BypassGovernanceRetention")
     if child_bypass_governance_retention is not None:
@@ -46,7 +46,7 @@ def deserialize_xml(el: Element) -> S3SetObjectRetentionOperation:
     if child_retention is not None:
         import capo_s3_control.types.s3_retention
 
-        out["retention"] = capo_s3_control.types.s3_retention.deserialize_xml(
+        out["retention"] = capo_s3_control.types.s3_retention._deserialize_xml(
             child_retention
         )
     else:

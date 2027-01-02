@@ -25,13 +25,13 @@ class PutBucketIntelligentTieringConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketIntelligentTieringConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.intelligent_tiering_configuration
 
-    capo_s3.types.intelligent_tiering_configuration.serialize_xml(
+    capo_s3.types.intelligent_tiering_configuration._serialize_xml(
         value["intelligent_tiering_configuration"],
         el,
         "IntelligentTieringConfiguration",

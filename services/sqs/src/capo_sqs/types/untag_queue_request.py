@@ -17,12 +17,12 @@ class UntagQueueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagQueueRequest) -> dict:
+def _serialize_aws_json_1_0(value: UntagQueueRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     import capo_sqs.types.tag_key_list
 
-    out["TagKeys"] = capo_sqs.types.tag_key_list.serialize_aws_json_1_0(
+    out["TagKeys"] = capo_sqs.types.tag_key_list._serialize_aws_json_1_0(
         value["tag_keys"]
     )
     return out

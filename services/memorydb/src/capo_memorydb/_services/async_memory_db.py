@@ -252,7 +252,7 @@ class AsyncMemoryDBClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -340,7 +340,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateCluster")
         )
         input_: capo_memorydb.types.batch_update_cluster_request.BatchUpdateClusterRequest = {
@@ -417,7 +417,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopySnapshot")
         )
         input_: capo_memorydb.types.copy_snapshot_request.CopySnapshotRequest = {
@@ -494,7 +494,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateACL")
         )
         input_: capo_memorydb.types.create_acl_request.CreateACLRequest = {
@@ -639,7 +639,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_memorydb.types.create_cluster_request.CreateClusterRequest = {
@@ -772,7 +772,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMultiRegionCluster")
         )
         input_: capo_memorydb.types.create_multi_region_cluster_request.CreateMultiRegionClusterRequest = {
@@ -859,7 +859,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateParameterGroup")
         )
         input_: capo_memorydb.types.create_parameter_group_request.CreateParameterGroupRequest = {
@@ -935,7 +935,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_memorydb.types.create_snapshot_request.CreateSnapshotRequest = {
@@ -1010,7 +1010,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubnetGroup")
         )
         input_: capo_memorydb.types.create_subnet_group_request.CreateSubnetGroupRequest = {
@@ -1084,7 +1084,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_memorydb.types.create_user_request.CreateUserRequest = {
@@ -1148,7 +1148,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteACL")
         )
         input_: capo_memorydb.types.delete_acl_request.DeleteACLRequest = {
@@ -1215,7 +1215,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_memorydb.types.delete_cluster_request.DeleteClusterRequest = {
@@ -1279,7 +1279,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMultiRegionCluster")
         )
         input_: capo_memorydb.types.delete_multi_region_cluster_request.DeleteMultiRegionClusterRequest = {
@@ -1341,7 +1341,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteParameterGroup")
         )
         input_: capo_memorydb.types.delete_parameter_group_request.DeleteParameterGroupRequest = {
@@ -1403,7 +1403,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_memorydb.types.delete_snapshot_request.DeleteSnapshotRequest = {
@@ -1463,7 +1463,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubnetGroup")
         )
         input_: capo_memorydb.types.delete_subnet_group_request.DeleteSubnetGroupRequest = {
@@ -1523,7 +1523,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_memorydb.types.delete_user_request.DeleteUserRequest = {
@@ -1588,7 +1588,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeACLs")
         )
         input_: capo_memorydb.types.describe_ac_ls_request.DescribeACLsRequest = {}
@@ -1689,7 +1689,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusters")
         )
         input_: capo_memorydb.types.describe_clusters_request.DescribeClustersRequest = {}
@@ -1797,7 +1797,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineVersions")
         )
         input_: capo_memorydb.types.describe_engine_versions_request.DescribeEngineVersionsRequest = {}
@@ -1915,7 +1915,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_memorydb.types.describe_events_request.DescribeEventsRequest = {}
@@ -2034,7 +2034,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMultiRegionClusters")
         )
         input_: capo_memorydb.types.describe_multi_region_clusters_request.DescribeMultiRegionClustersRequest = {}
@@ -2139,7 +2139,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMultiRegionParameterGroups")
         )
         input_: capo_memorydb.types.describe_multi_region_parameter_groups_request.DescribeMultiRegionParameterGroupsRequest = {}
@@ -2214,7 +2214,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMultiRegionParameters")
         )
         input_: capo_memorydb.types.describe_multi_region_parameters_request.DescribeMultiRegionParametersRequest = {
@@ -2287,7 +2287,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeParameterGroups")
         )
         input_: capo_memorydb.types.describe_parameter_groups_request.DescribeParameterGroupsRequest = {}
@@ -2384,7 +2384,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeParameters")
         )
         input_: capo_memorydb.types.describe_parameters_request.DescribeParametersRequest = {
@@ -2491,7 +2491,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedNodes")
         )
         input_: capo_memorydb.types.describe_reserved_nodes_request.DescribeReservedNodesRequest = {}
@@ -2614,7 +2614,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedNodesOfferings")
         )
         input_: capo_memorydb.types.describe_reserved_nodes_offerings_request.DescribeReservedNodesOfferingsRequest = {}
@@ -2731,7 +2731,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceUpdates")
         )
         input_: capo_memorydb.types.describe_service_updates_request.DescribeServiceUpdatesRequest = {}
@@ -2848,7 +2848,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshots")
         )
         input_: capo_memorydb.types.describe_snapshots_request.DescribeSnapshotsRequest = {}
@@ -2957,7 +2957,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSubnetGroups")
         )
         input_: capo_memorydb.types.describe_subnet_groups_request.DescribeSubnetGroupsRequest = {}
@@ -3054,7 +3054,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUsers")
         )
         input_: capo_memorydb.types.describe_users_request.DescribeUsersRequest = {}
@@ -3155,7 +3155,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverShard")
         )
         input_: capo_memorydb.types.failover_shard_request.FailoverShardRequest = {
@@ -3216,7 +3216,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAllowedMultiRegionClusterUpdates")
         )
         input_: capo_memorydb.types.list_allowed_multi_region_cluster_updates_request.ListAllowedMultiRegionClusterUpdatesRequest = {
@@ -3277,7 +3277,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAllowedNodeTypeUpdates")
         )
         input_: capo_memorydb.types.list_allowed_node_type_updates_request.ListAllowedNodeTypeUpdatesRequest = {
@@ -3345,7 +3345,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_memorydb.types.list_tags_request.ListTagsRequest = {
@@ -3417,7 +3417,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseReservedNodesOffering")
         )
         input_: capo_memorydb.types.purchase_reserved_nodes_offering_request.PurchaseReservedNodesOfferingRequest = {
@@ -3493,7 +3493,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetParameterGroup")
         )
         input_: capo_memorydb.types.reset_parameter_group_request.ResetParameterGroupRequest = {
@@ -3569,7 +3569,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_memorydb.types.tag_resource_request.TagResourceRequest = {
@@ -3642,7 +3642,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_memorydb.types.untag_resource_request.UntagResourceRequest = {
@@ -3715,7 +3715,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateACL")
         )
         input_: capo_memorydb.types.update_acl_request.UpdateACLRequest = {
@@ -3830,7 +3830,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_memorydb.types.update_cluster_request.UpdateClusterRequest = {
@@ -3939,7 +3939,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMultiRegionCluster")
         )
         input_: capo_memorydb.types.update_multi_region_cluster_request.UpdateMultiRegionClusterRequest = {
@@ -4017,7 +4017,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateParameterGroup")
         )
         input_: capo_memorydb.types.update_parameter_group_request.UpdateParameterGroupRequest = {
@@ -4087,7 +4087,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubnetGroup")
         )
         input_: capo_memorydb.types.update_subnet_group_request.UpdateSubnetGroupRequest = {
@@ -4160,7 +4160,7 @@ class AsyncMemoryDBClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_memorydb.types.update_user_request.UpdateUserRequest = {

@@ -27,7 +27,7 @@ class MicrovmItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MicrovmItem:
+def _deserialize_json(data: dict) -> MicrovmItem:
     out: MicrovmItem = {}  # type: ignore[typeddict-item]
     if data.get("microvmId") is not None:
         out["microvm_id"] = data["microvmId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> MicrovmItem:
     if data.get("state") is not None:
         import capo_lambda_microvms.types.microvm_state
 
-        out["state"] = capo_lambda_microvms.types.microvm_state.deserialize_json(
+        out["state"] = capo_lambda_microvms.types.microvm_state._deserialize_json(
             data["state"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> MicrovmItem:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )

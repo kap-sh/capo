@@ -20,12 +20,12 @@ class ListBuildsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBuildsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListBuildsInput) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_gamelift.types.build_status
 
-        out["Status"] = capo_gamelift.types.build_status.serialize_aws_json_1_1(
+        out["Status"] = capo_gamelift.types.build_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "limit" in value:
@@ -36,12 +36,14 @@ def serialize_aws_json_1_1(value: ListBuildsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBuildsInput) -> dict:
+def _serialize_cbor(value: ListBuildsInput) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_gamelift.types.build_status
 
-        out["Status"] = capo_gamelift.types.build_status.serialize_cbor(value["status"])
+        out["Status"] = capo_gamelift.types.build_status._serialize_cbor(
+            value["status"]
+        )
     if "limit" in value:
         out["Limit"] = value["limit"]
     if "next_token" in value:

@@ -21,7 +21,7 @@ class UpdateControlPanelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateControlPanelRequest) -> dict:
+def _serialize_json(value: UpdateControlPanelRequest) -> dict:
     out: dict = {}
     if "control_panel_arn" in value:
         out["ControlPanelArn"] = value["control_panel_arn"]

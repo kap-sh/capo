@@ -184,7 +184,7 @@ class AsyncTranslateClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -289,7 +289,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateParallelData")
         )
         input_: capo_translate.types.create_parallel_data_request.CreateParallelDataRequest = {
@@ -362,7 +362,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteParallelData")
         )
         input_: capo_translate.types.delete_parallel_data_request.DeleteParallelDataRequest = {
@@ -421,7 +421,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTerminology")
         )
         input_: capo_translate.types.delete_terminology_request.DeleteTerminologyRequest = {
@@ -481,7 +481,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTextTranslationJob")
         )
         input_: capo_translate.types.describe_text_translation_job_request.DescribeTextTranslationJobRequest = {
@@ -542,7 +542,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetParallelData")
         )
         input_: capo_translate.types.get_parallel_data_request.GetParallelDataRequest = {
@@ -607,7 +607,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTerminology")
         )
         input_: capo_translate.types.get_terminology_request.GetTerminologyRequest = {
@@ -689,11 +689,11 @@ class AsyncTranslateClient:
         ) -> dict[str, Any]:
             import capo_translate.types.import_terminology_request
 
-            return capo_translate.types.import_terminology_request.redact_sensitive(
+            return capo_translate.types.import_terminology_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportTerminology", redact_input=_redact_input),
         )
@@ -771,7 +771,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLanguages")
         )
         input_: capo_translate.types.list_languages_request.ListLanguagesRequest = {}
@@ -865,7 +865,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParallelData")
         )
         input_: capo_translate.types.list_parallel_data_request.ListParallelDataRequest = {}
@@ -949,7 +949,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_translate.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1013,7 +1013,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTerminologies")
         )
         input_: capo_translate.types.list_terminologies_request.ListTerminologiesRequest = {}
@@ -1106,7 +1106,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTextTranslationJobs")
         )
         input_: capo_translate.types.list_text_translation_jobs_request.ListTextTranslationJobsRequest = {}
@@ -1225,7 +1225,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTextTranslationJob")
         )
         input_: capo_translate.types.start_text_translation_job_request.StartTextTranslationJobRequest = {
@@ -1300,7 +1300,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTextTranslationJob")
         )
         input_: capo_translate.types.stop_text_translation_job_request.StopTextTranslationJobRequest = {
@@ -1364,7 +1364,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_translate.types.tag_resource_request.TagResourceRequest = {
@@ -1446,7 +1446,7 @@ class AsyncTranslateClient:
         ) -> dict[str, Any]:
             import capo_translate.types.translate_document_request
 
-            return capo_translate.types.translate_document_request.redact_sensitive(
+            return capo_translate.types.translate_document_request._redact_sensitive(
                 input_
             )
 
@@ -1455,11 +1455,11 @@ class AsyncTranslateClient:
         ) -> dict[str, Any]:
             import capo_translate.types.translate_document_response
 
-            return capo_translate.types.translate_document_response.redact_sensitive(
+            return capo_translate.types.translate_document_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TranslateDocument",
@@ -1547,7 +1547,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TranslateText")
         )
         input_: capo_translate.types.translate_text_request.TranslateTextRequest = {
@@ -1616,7 +1616,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_translate.types.untag_resource_request.UntagResourceRequest = {
@@ -1692,7 +1692,7 @@ class AsyncTranslateClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateParallelData")
         )
         input_: capo_translate.types.update_parallel_data_request.UpdateParallelDataRequest = {

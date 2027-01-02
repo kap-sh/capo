@@ -15,7 +15,7 @@ DkimAttributes: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DkimAttributes:
+def _deserialize_query(el: Element) -> DkimAttributes:
     out: DkimAttributes = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -25,12 +25,14 @@ def deserialize_query(el: Element) -> DkimAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_dkim_attributes
 
-        value = capo_ses.types.identity_dkim_attributes.deserialize_query(value_element)
+        value = capo_ses.types.identity_dkim_attributes._deserialize_query(
+            value_element
+        )
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DkimAttributes:
+def _deserialize_query_flat(parent: Element, tag: str) -> DkimAttributes:
     out: DkimAttributes = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -40,6 +42,8 @@ def deserialize_query_flat(parent: Element, tag: str) -> DkimAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_dkim_attributes
 
-        value = capo_ses.types.identity_dkim_attributes.deserialize_query(value_element)
+        value = capo_ses.types.identity_dkim_attributes._deserialize_query(
+            value_element
+        )
         out[key] = value
     return out

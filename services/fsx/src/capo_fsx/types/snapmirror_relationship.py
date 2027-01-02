@@ -85,7 +85,7 @@ class SnapmirrorRelationship(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
+def _deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
     out: SnapmirrorRelationship = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
         import capo_fsx.types.snapmirror_relationship_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.snapmirror_relationship_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -105,25 +105,25 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("Source") is not None:
         import capo_fsx.types.snapmirror_source
 
-        out["source"] = capo_fsx.types.snapmirror_source.deserialize_aws_json_1_1(
+        out["source"] = capo_fsx.types.snapmirror_source._deserialize_aws_json_1_1(
             data["Source"]
         )
     if data.get("Destination") is not None:
         import capo_fsx.types.snapmirror_destination
 
         out["destination"] = (
-            capo_fsx.types.snapmirror_destination.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_destination._deserialize_aws_json_1_1(
                 data["Destination"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
         import capo_fsx.types.snapmirror_relationship_policy
 
         out["snapmirror_policy"] = (
-            capo_fsx.types.snapmirror_relationship_policy.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship_policy._deserialize_aws_json_1_1(
                 data["SnapmirrorPolicy"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
         import capo_fsx.types.snapmirror_relationship_state
 
         out["state"] = (
-            capo_fsx.types.snapmirror_relationship_state.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
         import capo_fsx.types.snapmirror_exported_snapshot
 
         out["exported_snapshot"] = (
-            capo_fsx.types.snapmirror_exported_snapshot.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_exported_snapshot._deserialize_aws_json_1_1(
                 data["ExportedSnapshot"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationship:
         import capo_fsx.types.snapmirror_transfer_state
 
         out["transfer_state"] = (
-            capo_fsx.types.snapmirror_transfer_state.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_transfer_state._deserialize_aws_json_1_1(
                 data["TransferState"]
             )
         )

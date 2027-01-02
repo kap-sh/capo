@@ -24,25 +24,25 @@ class CustomConnectorSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConnectorSourceProperties) -> dict:
+def _serialize_json(value: CustomConnectorSourceProperties) -> dict:
     out: dict = {}
     out["entityName"] = value["entity_name"]
     if "custom_properties" in value:
         import capo_appflow.types.custom_properties
 
-        out["customProperties"] = capo_appflow.types.custom_properties.serialize_json(
+        out["customProperties"] = capo_appflow.types.custom_properties._serialize_json(
             value["custom_properties"]
         )
     if "data_transfer_api" in value:
         import capo_appflow.types.data_transfer_api
 
-        out["dataTransferApi"] = capo_appflow.types.data_transfer_api.serialize_json(
+        out["dataTransferApi"] = capo_appflow.types.data_transfer_api._serialize_json(
             value["data_transfer_api"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomConnectorSourceProperties:
+def _deserialize_json(data: dict) -> CustomConnectorSourceProperties:
     out: CustomConnectorSourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("entityName") is not None:
         out["entity_name"] = data["entityName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CustomConnectorSourceProperties:
         import capo_appflow.types.custom_properties
 
         out["custom_properties"] = (
-            capo_appflow.types.custom_properties.deserialize_json(
+            capo_appflow.types.custom_properties._deserialize_json(
                 data["customProperties"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CustomConnectorSourceProperties:
         import capo_appflow.types.data_transfer_api
 
         out["data_transfer_api"] = (
-            capo_appflow.types.data_transfer_api.deserialize_json(
+            capo_appflow.types.data_transfer_api._deserialize_json(
                 data["dataTransferApi"]
             )
         )

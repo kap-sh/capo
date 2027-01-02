@@ -20,7 +20,7 @@ class ListFleetsForVehicleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFleetsForVehicleRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFleetsForVehicleRequest) -> dict:
     out: dict = {}
     out["vehicleName"] = value["vehicle_name"]
     if "next_token" in value:

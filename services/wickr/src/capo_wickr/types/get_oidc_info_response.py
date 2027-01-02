@@ -17,29 +17,33 @@ class GetOidcInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOidcInfoResponse:
+def _deserialize_json(data: dict) -> GetOidcInfoResponse:
     out: GetOidcInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("openidConnectInfo") is not None:
         import capo_wickr.types.oidc_config_info
 
-        out["openid_connect_info"] = capo_wickr.types.oidc_config_info.deserialize_json(
-            data["openidConnectInfo"]
+        out["openid_connect_info"] = (
+            capo_wickr.types.oidc_config_info._deserialize_json(
+                data["openidConnectInfo"]
+            )
         )
     if data.get("tokenInfo") is not None:
         import capo_wickr.types.oidc_token_info
 
-        out["token_info"] = capo_wickr.types.oidc_token_info.deserialize_json(
+        out["token_info"] = capo_wickr.types.oidc_token_info._deserialize_json(
             data["tokenInfo"]
         )
     return out
 
 
-def redact_sensitive(value: GetOidcInfoResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOidcInfoResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "openid_connect_info" in value:
         import capo_wickr.types.oidc_config_info
 
-        out["openid_connect_info"] = capo_wickr.types.oidc_config_info.redact_sensitive(
-            value["openid_connect_info"]
+        out["openid_connect_info"] = (
+            capo_wickr.types.oidc_config_info._redact_sensitive(
+                value["openid_connect_info"]
+            )
         )
     return out

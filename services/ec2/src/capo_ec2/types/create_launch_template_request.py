@@ -37,7 +37,7 @@ class CreateLaunchTemplateRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateLaunchTemplateRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -56,30 +56,30 @@ def serialize_ec2_query(
     if "launch_template_data" in value:
         import capo_ec2.types.request_launch_template_data
 
-        capo_ec2.types.request_launch_template_data.serialize_ec2_query(
+        capo_ec2.types.request_launch_template_data._serialize_ec2_query(
             value["launch_template_data"], pairs, f"{key_prefix}LaunchTemplateData"
         )
     if "operator" in value:
         import capo_ec2.types.operator_request
 
-        capo_ec2.types.operator_request.serialize_ec2_query(
+        capo_ec2.types.operator_request._serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
 
 
-def redact_sensitive(value: CreateLaunchTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLaunchTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_template_data" in value:
         import capo_ec2.types.request_launch_template_data
 
         out["launch_template_data"] = (
-            capo_ec2.types.request_launch_template_data.redact_sensitive(
+            capo_ec2.types.request_launch_template_data._redact_sensitive(
                 value["launch_template_data"]
             )
         )

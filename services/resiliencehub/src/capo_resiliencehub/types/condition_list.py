@@ -9,10 +9,10 @@ ConditionList: TypeAlias = list["capo_resiliencehub.types.condition.Condition"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionList) -> list:
+def _serialize_json(value: ConditionList) -> list:
     import capo_resiliencehub.types.condition
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehub.types.condition.serialize_json(item))
+        out.append(capo_resiliencehub.types.condition._serialize_json(item))
     return out

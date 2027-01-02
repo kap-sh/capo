@@ -16,13 +16,13 @@ class EndpointEventBus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointEventBus) -> dict:
+def _serialize_aws_json_1_1(value: EndpointEventBus) -> dict:
     out: dict = {}
     out["EventBusArn"] = value["event_bus_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EndpointEventBus:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointEventBus:
     out: EndpointEventBus = {}  # type: ignore[typeddict-item]
     if data.get("EventBusArn") is not None:
         out["event_bus_arn"] = data["EventBusArn"]

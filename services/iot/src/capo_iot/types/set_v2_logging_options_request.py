@@ -25,14 +25,14 @@ class SetV2LoggingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetV2LoggingOptionsRequest) -> dict:
+def _serialize_json(value: SetV2LoggingOptionsRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     if "default_log_level" in value:
         import capo_iot.types.log_level
 
-        out["defaultLogLevel"] = capo_iot.types.log_level.serialize_json(
+        out["defaultLogLevel"] = capo_iot.types.log_level._serialize_json(
             value["default_log_level"]
         )
     if "disable_all_logs" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: SetV2LoggingOptionsRequest) -> dict:
         import capo_iot.types.log_event_configurations
 
         out["eventConfigurations"] = (
-            capo_iot.types.log_event_configurations.serialize_json(
+            capo_iot.types.log_event_configurations._serialize_json(
                 value["event_configurations"]
             )
         )

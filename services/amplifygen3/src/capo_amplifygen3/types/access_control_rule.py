@@ -29,7 +29,7 @@ AccessControlRule: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlRule) -> dict:
+def _serialize_json(value: AccessControlRule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AccessControlRule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: AccessControlRule) -> dict:
         import capo_amplifygen3.types.access_rule_condition_list
 
         return {
-            "UserClaims": capo_amplifygen3.types.access_rule_condition_list.serialize_json(
+            "UserClaims": capo_amplifygen3.types.access_rule_condition_list._serialize_json(
                 value["UserClaims"]
             )
         }
@@ -48,14 +48,14 @@ def serialize_json(value: AccessControlRule) -> dict:
         raise SerializationError("AccessControlRule: no variant present")
 
 
-def deserialize_json(data: dict) -> AccessControlRule:
+def _deserialize_json(data: dict) -> AccessControlRule:
     if data.get("AnyAuthenticatedUser") is not None:
         return {"AnyAuthenticatedUser": None}
     elif data.get("UserClaims") is not None:
         import capo_amplifygen3.types.access_rule_condition_list
 
         return {
-            "UserClaims": capo_amplifygen3.types.access_rule_condition_list.deserialize_json(
+            "UserClaims": capo_amplifygen3.types.access_rule_condition_list._deserialize_json(
                 data["UserClaims"]
             )
         }

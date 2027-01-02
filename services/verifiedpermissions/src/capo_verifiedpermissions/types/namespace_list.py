@@ -9,9 +9,9 @@ NamespaceList: TypeAlias = list["capo_verifiedpermissions.types.namespace.Namesp
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> NamespaceList:
+def _deserialize_aws_json_1_0(data: list) -> NamespaceList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: NamespaceList) -> list[Any]:
+def _redact_sensitive(value: NamespaceList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

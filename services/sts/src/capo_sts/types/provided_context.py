@@ -21,7 +21,7 @@ class ProvidedContext(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ProvidedContext, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}ContextAssertion", str(value["context_assertion"])))
 
 
-def deserialize_query(el: Element) -> ProvidedContext:
+def _deserialize_query(el: Element) -> ProvidedContext:
     out: ProvidedContext = {}  # type: ignore[typeddict-item]
     child_provider_arn = el.find("ProviderArn")
     if child_provider_arn is not None:

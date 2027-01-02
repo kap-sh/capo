@@ -28,13 +28,13 @@ class ConnectPeerError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectPeerError:
+def _deserialize_json(data: dict) -> ConnectPeerError:
     out: ConnectPeerError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_networkmanager.types.connect_peer_error_code
 
         out["code"] = (
-            capo_networkmanager.types.connect_peer_error_code.deserialize_json(
+            capo_networkmanager.types.connect_peer_error_code._deserialize_json(
                 data["Code"]
             )
         )

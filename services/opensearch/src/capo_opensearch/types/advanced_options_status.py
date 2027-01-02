@@ -19,12 +19,12 @@ class AdvancedOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdvancedOptionsStatus:
+def _deserialize_json(data: dict) -> AdvancedOptionsStatus:
     out: AdvancedOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.advanced_options
 
-        out["options"] = capo_opensearch.types.advanced_options.deserialize_json(
+        out["options"] = capo_opensearch.types.advanced_options._deserialize_json(
             data["Options"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AdvancedOptionsStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

@@ -24,13 +24,13 @@ class RedshiftMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RedshiftMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftMetadata:
     out: RedshiftMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RedshiftDatabase") is not None:
         import capo_machine_learning.types.redshift_database
 
         out["redshift_database"] = (
-            capo_machine_learning.types.redshift_database.deserialize_aws_json_1_1(
+            capo_machine_learning.types.redshift_database._deserialize_aws_json_1_1(
                 data["RedshiftDatabase"]
             )
         )

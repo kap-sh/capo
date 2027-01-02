@@ -33,7 +33,7 @@ class OrganizationFindingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationFindingsSummary:
+def _deserialize_json(data: dict) -> OrganizationFindingsSummary:
     out: OrganizationFindingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalFindings") is not None:
         out["total_findings"] = data["totalFindings"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> OrganizationFindingsSummary:
         import capo_guardduty.types.severity_breakdown
 
         out["severity_breakdown"] = (
-            capo_guardduty.types.severity_breakdown.deserialize_json(
+            capo_guardduty.types.severity_breakdown._deserialize_json(
                 data["severityBreakdown"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> OrganizationFindingsSummary:
         import capo_guardduty.types.finding_type_counts
 
         out["top_finding_types"] = (
-            capo_guardduty.types.finding_type_counts.deserialize_json(
+            capo_guardduty.types.finding_type_counts._deserialize_json(
                 data["topFindingTypes"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> OrganizationFindingsSummary:
         import capo_guardduty.types.time_window_groups
 
         out["by_time_window"] = (
-            capo_guardduty.types.time_window_groups.deserialize_json(
+            capo_guardduty.types.time_window_groups._deserialize_json(
                 data["byTimeWindow"]
             )
         )

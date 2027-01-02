@@ -44,7 +44,7 @@ CustomFieldsFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomFieldsFilter) -> dict:
+def _serialize_json(value: CustomFieldsFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomFieldsFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -53,13 +53,15 @@ def serialize_json(value: CustomFieldsFilter) -> dict:
         import capo_connectcases.types.field_filter
 
         return {
-            "field": capo_connectcases.types.field_filter.serialize_json(value["field"])
+            "field": capo_connectcases.types.field_filter._serialize_json(
+                value["field"]
+            )
         }
     elif "not" in value:
         import capo_connectcases.types.custom_fields_filter
 
         return {
-            "not": capo_connectcases.types.custom_fields_filter.serialize_json(
+            "not": capo_connectcases.types.custom_fields_filter._serialize_json(
                 value["not"]
             )
         }
@@ -67,7 +69,7 @@ def serialize_json(value: CustomFieldsFilter) -> dict:
         import capo_connectcases.types.custom_fields_filter_list
 
         return {
-            "andAll": capo_connectcases.types.custom_fields_filter_list.serialize_json(
+            "andAll": capo_connectcases.types.custom_fields_filter_list._serialize_json(
                 value["andAll"]
             )
         }
@@ -75,7 +77,7 @@ def serialize_json(value: CustomFieldsFilter) -> dict:
         import capo_connectcases.types.custom_fields_filter_list
 
         return {
-            "orAll": capo_connectcases.types.custom_fields_filter_list.serialize_json(
+            "orAll": capo_connectcases.types.custom_fields_filter_list._serialize_json(
                 value["orAll"]
             )
         }

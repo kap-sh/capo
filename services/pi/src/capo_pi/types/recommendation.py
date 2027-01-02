@@ -21,7 +21,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Recommendation:
+def _deserialize_aws_json_1_1(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recommendation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Recommendation:
+def _deserialize_cbor(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]
@@ -44,7 +44,7 @@ def deserialize_cbor(data: dict) -> Recommendation:
     return out
 
 
-def redact_sensitive(value: Recommendation) -> dict[str, Any]:
+def _redact_sensitive(value: Recommendation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation_description" in value:
         out["recommendation_description"] = "*** Sensitive Data Redacted ***"

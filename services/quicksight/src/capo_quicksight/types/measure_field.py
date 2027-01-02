@@ -31,13 +31,13 @@ class MeasureField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeasureField) -> dict:
+def _serialize_json(value: MeasureField) -> dict:
     out: dict = {}
     if "numerical_measure_field" in value:
         import capo_quicksight.types.numerical_measure_field
 
         out["NumericalMeasureField"] = (
-            capo_quicksight.types.numerical_measure_field.serialize_json(
+            capo_quicksight.types.numerical_measure_field._serialize_json(
                 value["numerical_measure_field"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: MeasureField) -> dict:
         import capo_quicksight.types.categorical_measure_field
 
         out["CategoricalMeasureField"] = (
-            capo_quicksight.types.categorical_measure_field.serialize_json(
+            capo_quicksight.types.categorical_measure_field._serialize_json(
                 value["categorical_measure_field"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: MeasureField) -> dict:
         import capo_quicksight.types.date_measure_field
 
         out["DateMeasureField"] = (
-            capo_quicksight.types.date_measure_field.serialize_json(
+            capo_quicksight.types.date_measure_field._serialize_json(
                 value["date_measure_field"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: MeasureField) -> dict:
         import capo_quicksight.types.calculated_measure_field
 
         out["CalculatedMeasureField"] = (
-            capo_quicksight.types.calculated_measure_field.serialize_json(
+            capo_quicksight.types.calculated_measure_field._serialize_json(
                 value["calculated_measure_field"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MeasureField:
+def _deserialize_json(data: dict) -> MeasureField:
     out: MeasureField = {}  # type: ignore[typeddict-item]
     if data.get("NumericalMeasureField") is not None:
         import capo_quicksight.types.numerical_measure_field
 
         out["numerical_measure_field"] = (
-            capo_quicksight.types.numerical_measure_field.deserialize_json(
+            capo_quicksight.types.numerical_measure_field._deserialize_json(
                 data["NumericalMeasureField"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> MeasureField:
         import capo_quicksight.types.categorical_measure_field
 
         out["categorical_measure_field"] = (
-            capo_quicksight.types.categorical_measure_field.deserialize_json(
+            capo_quicksight.types.categorical_measure_field._deserialize_json(
                 data["CategoricalMeasureField"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> MeasureField:
         import capo_quicksight.types.date_measure_field
 
         out["date_measure_field"] = (
-            capo_quicksight.types.date_measure_field.deserialize_json(
+            capo_quicksight.types.date_measure_field._deserialize_json(
                 data["DateMeasureField"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_json(data: dict) -> MeasureField:
         import capo_quicksight.types.calculated_measure_field
 
         out["calculated_measure_field"] = (
-            capo_quicksight.types.calculated_measure_field.deserialize_json(
+            capo_quicksight.types.calculated_measure_field._deserialize_json(
                 data["CalculatedMeasureField"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MeasureField) -> dict[str, Any]:
+def _redact_sensitive(value: MeasureField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "numerical_measure_field" in value:
         import capo_quicksight.types.numerical_measure_field
 
         out["numerical_measure_field"] = (
-            capo_quicksight.types.numerical_measure_field.redact_sensitive(
+            capo_quicksight.types.numerical_measure_field._redact_sensitive(
                 value["numerical_measure_field"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: MeasureField) -> dict[str, Any]:
         import capo_quicksight.types.categorical_measure_field
 
         out["categorical_measure_field"] = (
-            capo_quicksight.types.categorical_measure_field.redact_sensitive(
+            capo_quicksight.types.categorical_measure_field._redact_sensitive(
                 value["categorical_measure_field"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: MeasureField) -> dict[str, Any]:
         import capo_quicksight.types.date_measure_field
 
         out["date_measure_field"] = (
-            capo_quicksight.types.date_measure_field.redact_sensitive(
+            capo_quicksight.types.date_measure_field._redact_sensitive(
                 value["date_measure_field"]
             )
         )
@@ -135,7 +135,7 @@ def redact_sensitive(value: MeasureField) -> dict[str, Any]:
         import capo_quicksight.types.calculated_measure_field
 
         out["calculated_measure_field"] = (
-            capo_quicksight.types.calculated_measure_field.redact_sensitive(
+            capo_quicksight.types.calculated_measure_field._redact_sensitive(
                 value["calculated_measure_field"]
             )
         )

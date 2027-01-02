@@ -45,7 +45,7 @@ class PutBotAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutBotAliasResponse:
+def _deserialize_json(data: dict) -> PutBotAliasResponse:
     out: PutBotAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> PutBotAliasResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["last_updated_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> PutBotAliasResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -77,14 +77,14 @@ def deserialize_json(data: dict) -> PutBotAliasResponse:
         import capo_lex_model_building_service.types.conversation_logs_response
 
         out["conversation_logs"] = (
-            capo_lex_model_building_service.types.conversation_logs_response.deserialize_json(
+            capo_lex_model_building_service.types.conversation_logs_response._deserialize_json(
                 data["conversationLogs"]
             )
         )
     if data.get("tags") is not None:
         import capo_lex_model_building_service.types.tag_list
 
-        out["tags"] = capo_lex_model_building_service.types.tag_list.deserialize_json(
+        out["tags"] = capo_lex_model_building_service.types.tag_list._deserialize_json(
             data["tags"]
         )
     return out

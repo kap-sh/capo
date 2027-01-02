@@ -27,7 +27,7 @@ class DeregisterTransitGatewayMulticastGroupSourcesRequest(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DeregisterTransitGatewayMulticastGroupSourcesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -45,7 +45,7 @@ def serialize_ec2_query(
     if "network_interface_ids" in value:
         import capo_ec2.types.transit_gateway_network_interface_id_list
 
-        capo_ec2.types.transit_gateway_network_interface_id_list.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_network_interface_id_list._serialize_ec2_query(
             value["network_interface_ids"], pairs, f"{key_prefix}NetworkInterfaceIds"
         )
     if "dry_run" in value:

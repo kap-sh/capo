@@ -28,7 +28,7 @@ class JwtValidationActionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: JwtValidationActionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,12 +39,12 @@ def serialize_query(
     if "additional_claims" in value:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claims
 
-        capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claims.serialize_query(
+        capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claims._serialize_query(
             value["additional_claims"], pairs, f"{key_prefix}AdditionalClaims"
         )
 
 
-def deserialize_query(el: Element) -> JwtValidationActionConfig:
+def _deserialize_query(el: Element) -> JwtValidationActionConfig:
     out: JwtValidationActionConfig = {}  # type: ignore[typeddict-item]
     child_jwks_endpoint = el.find("JwksEndpoint")
     if child_jwks_endpoint is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> JwtValidationActionConfig:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claims
 
         out["additional_claims"] = (
-            capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claims.deserialize_query(
+            capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claims._deserialize_query(
                 child_additional_claims
             )
         )

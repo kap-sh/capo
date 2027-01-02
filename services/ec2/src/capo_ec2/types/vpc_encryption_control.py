@@ -42,7 +42,7 @@ class VpcEncryptionControl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
+def _deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
     out: VpcEncryptionControl = {}  # type: ignore[typeddict-item]
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
     if child_mode is not None:
         import capo_ec2.types.vpc_encryption_control_mode
 
-        out["mode"] = capo_ec2.types.vpc_encryption_control_mode.deserialize_ec2_query(
+        out["mode"] = capo_ec2.types.vpc_encryption_control_mode._deserialize_ec2_query(
             child_mode
         )
     child_state = el.find("state")
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
         import capo_ec2.types.vpc_encryption_control_state
 
         out["state"] = (
-            capo_ec2.types.vpc_encryption_control_state.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
         import capo_ec2.types.vpc_encryption_control_exclusions
 
         out["resource_exclusions"] = (
-            capo_ec2.types.vpc_encryption_control_exclusions.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusions._deserialize_ec2_query(
                 child_resource_exclusions
             )
         )
@@ -84,5 +84,5 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

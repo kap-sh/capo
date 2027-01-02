@@ -11,7 +11,7 @@ ServiceJobCapacityUsageDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceJobCapacityUsageDetailList:
+def _deserialize_json(data: list) -> ServiceJobCapacityUsageDetailList:
     import capo_batch.types.service_job_capacity_usage_detail
 
     out: ServiceJobCapacityUsageDetailList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServiceJobCapacityUsageDetailList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.service_job_capacity_usage_detail.deserialize_json(item)
+            capo_batch.types.service_job_capacity_usage_detail._deserialize_json(item)
         )
     return out

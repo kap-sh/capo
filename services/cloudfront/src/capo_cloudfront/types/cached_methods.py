@@ -19,15 +19,15 @@ class CachedMethods(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CachedMethods, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CachedMethods, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     import capo_cloudfront.types.methods_list
 
-    capo_cloudfront.types.methods_list.serialize_xml(value["items"], el, "Items")
+    capo_cloudfront.types.methods_list._serialize_xml(value["items"], el, "Items")
 
 
-def deserialize_xml(el: Element) -> CachedMethods:
+def _deserialize_xml(el: Element) -> CachedMethods:
     out: CachedMethods = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -38,7 +38,7 @@ def deserialize_xml(el: Element) -> CachedMethods:
     if child_items is not None:
         import capo_cloudfront.types.methods_list
 
-        out["items"] = capo_cloudfront.types.methods_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.methods_list._deserialize_xml(child_items)
     else:
         out["items"] = []
     return out

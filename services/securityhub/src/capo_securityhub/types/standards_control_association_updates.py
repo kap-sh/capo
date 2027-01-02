@@ -11,13 +11,13 @@ StandardsControlAssociationUpdates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsControlAssociationUpdates) -> list:
+def _serialize_json(value: StandardsControlAssociationUpdates) -> list:
     import capo_securityhub.types.standards_control_association_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.standards_control_association_update.serialize_json(
+            capo_securityhub.types.standards_control_association_update._serialize_json(
                 item
             )
         )

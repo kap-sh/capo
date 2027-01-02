@@ -33,7 +33,7 @@ class TransactionOutputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransactionOutputItem:
+def _deserialize_json(data: dict) -> TransactionOutputItem:
     out: TransactionOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("transactionHash") is not None:
         out["transaction_hash"] = data["transactionHash"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TransactionOutputItem:
         import capo_managedblockchain_query.types._prelude.timestamp
 
         out["transaction_timestamp"] = (
-            capo_managedblockchain_query.types._prelude.timestamp.deserialize_json(
+            capo_managedblockchain_query.types._prelude.timestamp._deserialize_json(
                 data["transactionTimestamp"]
             )
         )

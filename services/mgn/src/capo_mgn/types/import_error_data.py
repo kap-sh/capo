@@ -32,7 +32,7 @@ class ImportErrorData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportErrorData:
+def _deserialize_json(data: dict) -> ImportErrorData:
     out: ImportErrorData = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]

@@ -41,27 +41,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterEndpointAlreadyExistsFault":
-            raise capo_neptune.errors.db_cluster_endpoint_already_exists_fault.DBClusterEndpointAlreadyExistsFault.from_query(
+            raise capo_neptune.errors.db_cluster_endpoint_already_exists_fault.DBClusterEndpointAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterEndpointQuotaExceededFault":
-            raise capo_neptune.errors.db_cluster_endpoint_quota_exceeded_fault.DBClusterEndpointQuotaExceededFault.from_query(
+            raise capo_neptune.errors.db_cluster_endpoint_quota_exceeded_fault.DBClusterEndpointQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_neptune.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_neptune.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_neptune.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_neptune.types.create_db_cluster_endpoint_output.CreateDBClusterEndpointOutput:
     root = fromstring(response.read())
     result = root.find("CreateDBClusterEndpointResult")
-    out: capo_neptune.types.create_db_cluster_endpoint_output.CreateDBClusterEndpointOutput = capo_neptune.types.create_db_cluster_endpoint_output.deserialize_query(
+    out: capo_neptune.types.create_db_cluster_endpoint_output.CreateDBClusterEndpointOutput = capo_neptune.types.create_db_cluster_endpoint_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.create_db_cluster_endpoint_output.CreateDBClusterEndpointOutput:
     root = fromstring(await response.aread())
     result = root.find("CreateDBClusterEndpointResult")
-    out: capo_neptune.types.create_db_cluster_endpoint_output.CreateDBClusterEndpointOutput = capo_neptune.types.create_db_cluster_endpoint_output.deserialize_query(
+    out: capo_neptune.types.create_db_cluster_endpoint_output.CreateDBClusterEndpointOutput = capo_neptune.types.create_db_cluster_endpoint_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBClusterEndpoint"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.create_db_cluster_endpoint_message.serialize_query(
+    capo_neptune.types.create_db_cluster_endpoint_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

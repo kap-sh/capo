@@ -14,7 +14,7 @@ class GetRegistrationCodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRegistrationCodeResponse:
+def _deserialize_json(data: dict) -> GetRegistrationCodeResponse:
     out: GetRegistrationCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("registrationCode") is not None:
         out["registration_code"] = data["registrationCode"]

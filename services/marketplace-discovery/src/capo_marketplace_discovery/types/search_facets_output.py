@@ -22,7 +22,7 @@ class SearchFacetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchFacetsOutput:
+def _deserialize_json(data: dict) -> SearchFacetsOutput:
     out: SearchFacetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("totalResults") is not None:
         out["total_results"] = data["totalResults"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> SearchFacetsOutput:
         import capo_marketplace_discovery.types.type_to_facet_map
 
         out["listing_facets"] = (
-            capo_marketplace_discovery.types.type_to_facet_map.deserialize_json(
+            capo_marketplace_discovery.types.type_to_facet_map._deserialize_json(
                 data["listingFacets"]
             )
         )

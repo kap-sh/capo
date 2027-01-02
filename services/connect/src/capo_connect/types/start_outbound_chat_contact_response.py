@@ -14,7 +14,7 @@ class StartOutboundChatContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartOutboundChatContactResponse:
+def _deserialize_json(data: dict) -> StartOutboundChatContactResponse:
     out: StartOutboundChatContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]

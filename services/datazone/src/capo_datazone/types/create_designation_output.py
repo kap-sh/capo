@@ -40,7 +40,7 @@ class CreateDesignationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDesignationOutput:
+def _deserialize_json(data: dict) -> CreateDesignationOutput:
     out: CreateDesignationOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -59,8 +59,10 @@ def deserialize_json(data: dict) -> CreateDesignationOutput:
     if data.get("designationType") is not None:
         import capo_datazone.types.designation_type
 
-        out["designation_type"] = capo_datazone.types.designation_type.deserialize_json(
-            data["designationType"]
+        out["designation_type"] = (
+            capo_datazone.types.designation_type._deserialize_json(
+                data["designationType"]
+            )
         )
     else:
         import typing
@@ -95,7 +97,7 @@ def deserialize_json(data: dict) -> CreateDesignationOutput:
     return out
 
 
-def redact_sensitive(value: CreateDesignationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDesignationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -14,22 +14,22 @@ class ForwardingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForwardingConfig) -> dict:
+def _serialize_json(value: ForwardingConfig) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.forwarding_config_state
 
-    out["state"] = capo_iotsitewise.types.forwarding_config_state.serialize_json(
+    out["state"] = capo_iotsitewise.types.forwarding_config_state._serialize_json(
         value["state"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ForwardingConfig:
+def _deserialize_json(data: dict) -> ForwardingConfig:
     out: ForwardingConfig = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_iotsitewise.types.forwarding_config_state
 
-        out["state"] = capo_iotsitewise.types.forwarding_config_state.deserialize_json(
+        out["state"] = capo_iotsitewise.types.forwarding_config_state._deserialize_json(
             data["state"]
         )
     else:

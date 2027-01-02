@@ -59,12 +59,12 @@ class DescribeDomainHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDomainHealthResponse:
+def _deserialize_json(data: dict) -> DescribeDomainHealthResponse:
     out: DescribeDomainHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainState") is not None:
         import capo_opensearch.types.domain_state
 
-        out["domain_state"] = capo_opensearch.types.domain_state.deserialize_json(
+        out["domain_state"] = capo_opensearch.types.domain_state._deserialize_json(
             data["DomainState"]
         )
     if data.get("AvailabilityZoneCount") is not None:
@@ -84,13 +84,13 @@ def deserialize_json(data: dict) -> DescribeDomainHealthResponse:
     if data.get("MasterNode") is not None:
         import capo_opensearch.types.master_node_status
 
-        out["master_node"] = capo_opensearch.types.master_node_status.deserialize_json(
+        out["master_node"] = capo_opensearch.types.master_node_status._deserialize_json(
             data["MasterNode"]
         )
     if data.get("ClusterHealth") is not None:
         import capo_opensearch.types.domain_health
 
-        out["cluster_health"] = capo_opensearch.types.domain_health.deserialize_json(
+        out["cluster_health"] = capo_opensearch.types.domain_health._deserialize_json(
             data["ClusterHealth"]
         )
     if data.get("TotalShards") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> DescribeDomainHealthResponse:
         import capo_opensearch.types.environment_info_list
 
         out["environment_information"] = (
-            capo_opensearch.types.environment_info_list.deserialize_json(
+            capo_opensearch.types.environment_info_list._deserialize_json(
                 data["EnvironmentInformation"]
             )
         )

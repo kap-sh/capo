@@ -25,19 +25,19 @@ class EnableControlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableControlInput) -> dict:
+def _serialize_json(value: EnableControlInput) -> dict:
     out: dict = {}
     out["controlIdentifier"] = value["control_identifier"]
     out["targetIdentifier"] = value["target_identifier"]
     if "tags" in value:
         import capo_controltower.types.tag_map
 
-        out["tags"] = capo_controltower.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_controltower.types.tag_map._serialize_json(value["tags"])
     if "parameters" in value:
         import capo_controltower.types.enabled_control_parameters
 
         out["parameters"] = (
-            capo_controltower.types.enabled_control_parameters.serialize_json(
+            capo_controltower.types.enabled_control_parameters._serialize_json(
                 value["parameters"]
             )
         )

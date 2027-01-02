@@ -40,47 +40,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ACLNotFoundFault":
-            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClusterNotFoundFault":
-            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidARNFault":
-            raise capo_memorydb.errors.invalid_arn_fault.InvalidARNFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_arn_fault.InvalidARNFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidClusterStateFault":
-            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MultiRegionClusterNotFoundFault":
-            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MultiRegionParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.multi_region_parameter_group_not_found_fault.MultiRegionParameterGroupNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.multi_region_parameter_group_not_found_fault.MultiRegionParameterGroupNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SnapshotNotFoundFault":
-            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SubnetGroupNotFoundFault":
-            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UserNotFoundFault":
-            raise capo_memorydb.errors.user_not_found_fault.UserNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.user_not_found_fault.UserNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.list_tags_response.ListTagsResponse:
     out: capo_memorydb.types.list_tags_response.ListTagsResponse = (
-        capo_memorydb.types.list_tags_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.list_tags_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -102,7 +102,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.list_tags_response.ListTagsResponse:
     out: capo_memorydb.types.list_tags_response.ListTagsResponse = (
-        capo_memorydb.types.list_tags_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.list_tags_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -154,7 +154,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.ListTags"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.list_tags_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.list_tags_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

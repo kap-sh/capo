@@ -17,6 +17,6 @@ class DeletePublishingDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePublishingDestinationRequest) -> dict:
+def _serialize_json(value: DeletePublishingDestinationRequest) -> dict:
     out: dict = {}
     return out

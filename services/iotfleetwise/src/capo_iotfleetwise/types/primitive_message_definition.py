@@ -23,7 +23,7 @@ PrimitiveMessageDefinition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrimitiveMessageDefinition) -> dict:
+def _serialize_aws_json_1_0(value: PrimitiveMessageDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrimitiveMessageDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: PrimitiveMessageDefinition) -> dict:
         import capo_iotfleetwise.types.ros2_primitive_message_definition
 
         return {
-            "ros2PrimitiveMessageDefinition": capo_iotfleetwise.types.ros2_primitive_message_definition.serialize_aws_json_1_0(
+            "ros2PrimitiveMessageDefinition": capo_iotfleetwise.types.ros2_primitive_message_definition._serialize_aws_json_1_0(
                 value["ros2PrimitiveMessageDefinition"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_aws_json_1_0(value: PrimitiveMessageDefinition) -> dict:
         raise SerializationError("PrimitiveMessageDefinition: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> PrimitiveMessageDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> PrimitiveMessageDefinition:
     if data.get("ros2PrimitiveMessageDefinition") is not None:
         import capo_iotfleetwise.types.ros2_primitive_message_definition
 
         return {
-            "ros2PrimitiveMessageDefinition": capo_iotfleetwise.types.ros2_primitive_message_definition.deserialize_aws_json_1_0(
+            "ros2PrimitiveMessageDefinition": capo_iotfleetwise.types.ros2_primitive_message_definition._deserialize_aws_json_1_0(
                 data["ros2PrimitiveMessageDefinition"]
             )
         }

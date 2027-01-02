@@ -14,12 +14,12 @@ class CreateSdiSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSdiSourceResponse:
+def _deserialize_json(data: dict) -> CreateSdiSourceResponse:
     out: CreateSdiSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("sdiSource") is not None:
         import capo_medialive.types.sdi_source
 
-        out["sdi_source"] = capo_medialive.types.sdi_source.deserialize_json(
+        out["sdi_source"] = capo_medialive.types.sdi_source._deserialize_json(
             data["sdiSource"]
         )
     return out

@@ -31,19 +31,19 @@ class CreateQueueEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateQueueEnvironmentRequest) -> dict:
     out: dict = {}
     out["priority"] = value["priority"]
     import capo_deadline.types.environment_template_type
 
-    out["templateType"] = capo_deadline.types.environment_template_type.serialize_json(
+    out["templateType"] = capo_deadline.types.environment_template_type._serialize_json(
         value["template_type"]
     )
     out["template"] = value["template"]
     return out
 
 
-def redact_sensitive(value: CreateQueueEnvironmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateQueueEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:
         out["template"] = "*** Sensitive Data Redacted ***"

@@ -70,7 +70,7 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserRequest) -> dict:
+def _serialize_json(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     if "password" in value:
@@ -78,20 +78,20 @@ def serialize_json(value: CreateUserRequest) -> dict:
     if "identity_info" in value:
         import capo_connect.types.user_identity_info
 
-        out["IdentityInfo"] = capo_connect.types.user_identity_info.serialize_json(
+        out["IdentityInfo"] = capo_connect.types.user_identity_info._serialize_json(
             value["identity_info"]
         )
     if "phone_config" in value:
         import capo_connect.types.user_phone_config
 
-        out["PhoneConfig"] = capo_connect.types.user_phone_config.serialize_json(
+        out["PhoneConfig"] = capo_connect.types.user_phone_config._serialize_json(
             value["phone_config"]
         )
     if "directory_user_id" in value:
         out["DirectoryUserId"] = value["directory_user_id"]
     import capo_connect.types.security_profile_ids
 
-    out["SecurityProfileIds"] = capo_connect.types.security_profile_ids.serialize_json(
+    out["SecurityProfileIds"] = capo_connect.types.security_profile_ids._serialize_json(
         value["security_profile_ids"]
     )
     out["RoutingProfileId"] = value["routing_profile_id"]
@@ -101,7 +101,7 @@ def serialize_json(value: CreateUserRequest) -> dict:
         import capo_connect.types.auto_accept_configs
 
         out["AutoAcceptConfigs"] = (
-            capo_connect.types.auto_accept_configs.serialize_json(
+            capo_connect.types.auto_accept_configs._serialize_json(
                 value["auto_accept_configs"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: CreateUserRequest) -> dict:
         import capo_connect.types.after_contact_work_configs
 
         out["AfterContactWorkConfigs"] = (
-            capo_connect.types.after_contact_work_configs.serialize_json(
+            capo_connect.types.after_contact_work_configs._serialize_json(
                 value["after_contact_work_configs"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: CreateUserRequest) -> dict:
         import capo_connect.types.phone_number_configs
 
         out["PhoneNumberConfigs"] = (
-            capo_connect.types.phone_number_configs.serialize_json(
+            capo_connect.types.phone_number_configs._serialize_json(
                 value["phone_number_configs"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_json(value: CreateUserRequest) -> dict:
         import capo_connect.types.persistent_connection_configs
 
         out["PersistentConnectionConfigs"] = (
-            capo_connect.types.persistent_connection_configs.serialize_json(
+            capo_connect.types.persistent_connection_configs._serialize_json(
                 value["persistent_connection_configs"]
             )
         )
@@ -133,38 +133,38 @@ def serialize_json(value: CreateUserRequest) -> dict:
         import capo_connect.types.voice_enhancement_configs
 
         out["VoiceEnhancementConfigs"] = (
-            capo_connect.types.voice_enhancement_configs.serialize_json(
+            capo_connect.types.voice_enhancement_configs._serialize_json(
                 value["voice_enhancement_configs"]
             )
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"
     if "identity_info" in value:
         import capo_connect.types.user_identity_info
 
-        out["identity_info"] = capo_connect.types.user_identity_info.redact_sensitive(
+        out["identity_info"] = capo_connect.types.user_identity_info._redact_sensitive(
             value["identity_info"]
         )
     if "phone_config" in value:
         import capo_connect.types.user_phone_config
 
-        out["phone_config"] = capo_connect.types.user_phone_config.redact_sensitive(
+        out["phone_config"] = capo_connect.types.user_phone_config._redact_sensitive(
             value["phone_config"]
         )
     if "phone_number_configs" in value:
         import capo_connect.types.phone_number_configs
 
         out["phone_number_configs"] = (
-            capo_connect.types.phone_number_configs.redact_sensitive(
+            capo_connect.types.phone_number_configs._redact_sensitive(
                 value["phone_number_configs"]
             )
         )

@@ -18,6 +18,6 @@ class GetBasePathMappingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBasePathMappingRequest) -> dict:
+def _serialize_json(value: GetBasePathMappingRequest) -> dict:
     out: dict = {}
     return out

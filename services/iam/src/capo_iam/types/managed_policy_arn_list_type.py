@@ -11,14 +11,14 @@ managedPolicyArnListType: TypeAlias = list["capo_iam.types.arn_type.arnType"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> managedPolicyArnListType:
+def _deserialize_query(el: Element) -> managedPolicyArnListType:
     out: managedPolicyArnListType = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> managedPolicyArnListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> managedPolicyArnListType:
     out: managedPolicyArnListType = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

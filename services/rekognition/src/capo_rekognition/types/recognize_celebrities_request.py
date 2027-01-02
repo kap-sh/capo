@@ -14,9 +14,9 @@ class RecognizeCelebritiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecognizeCelebritiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: RecognizeCelebritiesRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     return out

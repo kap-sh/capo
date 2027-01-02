@@ -16,7 +16,7 @@ class CreateCisScanConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCisScanConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateCisScanConfigurationResponse:
     out: CreateCisScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:
         out["scan_configuration_arn"] = data["scanConfigurationArn"]

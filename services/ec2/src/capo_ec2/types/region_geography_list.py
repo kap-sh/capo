@@ -11,19 +11,19 @@ RegionGeographyList: TypeAlias = list["capo_ec2.types.region_geography.RegionGeo
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RegionGeographyList:
+def _deserialize_ec2_query(el: Element) -> RegionGeographyList:
     import capo_ec2.types.region_geography
 
     out: RegionGeographyList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.region_geography.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.region_geography._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> RegionGeographyList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> RegionGeographyList:
     import capo_ec2.types.region_geography
 
     out: RegionGeographyList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.region_geography.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.region_geography._deserialize_ec2_query(child))
     return out

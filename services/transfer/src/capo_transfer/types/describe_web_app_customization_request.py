@@ -14,7 +14,7 @@ class DescribeWebAppCustomizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWebAppCustomizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWebAppCustomizationRequest) -> dict:
     out: dict = {}
     out["WebAppId"] = value["web_app_id"]
     return out

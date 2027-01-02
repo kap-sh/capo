@@ -25,7 +25,7 @@ class GuardrailRegexConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailRegexConfig) -> dict:
+def _serialize_json(value: GuardrailRegexConfig) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: GuardrailRegexConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailRegexConfig:
+def _deserialize_json(data: dict) -> GuardrailRegexConfig:
     out: GuardrailRegexConfig = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GuardrailRegexConfig:
     return out
 
 
-def redact_sensitive(value: GuardrailRegexConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailRegexConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

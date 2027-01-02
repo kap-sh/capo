@@ -39,7 +39,7 @@ class DevOpsAgentConfigurationView(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DevOpsAgentConfigurationView:
+def _deserialize_json(data: dict) -> DevOpsAgentConfigurationView:
     out: DevOpsAgentConfigurationView = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceArn") is not None:
         out["agent_space_arn"] = data["agentSpaceArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DevOpsAgentConfigurationView:
         import capo_resiliencehubv2.types.dev_ops_agent_connection_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_connection_status.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_connection_status._deserialize_json(
                 data["status"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DevOpsAgentConfigurationView:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["connected_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["connectedAt"]
             )
         )

@@ -31,13 +31,13 @@ class ImageScanFindingAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageScanFindingAggregation:
+def _deserialize_json(data: dict) -> ImageScanFindingAggregation:
     out: ImageScanFindingAggregation = {}  # type: ignore[typeddict-item]
     if data.get("accountAggregation") is not None:
         import capo_imagebuilder.types.account_aggregation
 
         out["account_aggregation"] = (
-            capo_imagebuilder.types.account_aggregation.deserialize_json(
+            capo_imagebuilder.types.account_aggregation._deserialize_json(
                 data["accountAggregation"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ImageScanFindingAggregation:
         import capo_imagebuilder.types.image_aggregation
 
         out["image_aggregation"] = (
-            capo_imagebuilder.types.image_aggregation.deserialize_json(
+            capo_imagebuilder.types.image_aggregation._deserialize_json(
                 data["imageAggregation"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ImageScanFindingAggregation:
         import capo_imagebuilder.types.image_pipeline_aggregation
 
         out["image_pipeline_aggregation"] = (
-            capo_imagebuilder.types.image_pipeline_aggregation.deserialize_json(
+            capo_imagebuilder.types.image_pipeline_aggregation._deserialize_json(
                 data["imagePipelineAggregation"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ImageScanFindingAggregation:
         import capo_imagebuilder.types.vulnerability_id_aggregation
 
         out["vulnerability_id_aggregation"] = (
-            capo_imagebuilder.types.vulnerability_id_aggregation.deserialize_json(
+            capo_imagebuilder.types.vulnerability_id_aggregation._deserialize_json(
                 data["vulnerabilityIdAggregation"]
             )
         )

@@ -14,12 +14,12 @@ class GetCompositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCompositionResponse:
+def _deserialize_json(data: dict) -> GetCompositionResponse:
     out: GetCompositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("composition") is not None:
         import capo_ivs_realtime.types.composition
 
-        out["composition"] = capo_ivs_realtime.types.composition.deserialize_json(
+        out["composition"] = capo_ivs_realtime.types.composition._deserialize_json(
             data["composition"]
         )
     return out

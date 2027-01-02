@@ -11,7 +11,7 @@ TrainingPlanOfferings: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrainingPlanOfferings:
+def _deserialize_aws_json_1_1(data: list) -> TrainingPlanOfferings:
     import capo_sagemaker.types.training_plan_offering
 
     out: TrainingPlanOfferings = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TrainingPlanOfferings:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.training_plan_offering.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.training_plan_offering._deserialize_aws_json_1_1(item)
         )
     return out

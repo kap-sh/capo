@@ -9,9 +9,9 @@ BrowserSessionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSessionStatus) -> str:
+def _serialize_json(value: BrowserSessionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BrowserSessionStatus:
+def _deserialize_json(data: str) -> BrowserSessionStatus:
     return cast(BrowserSessionStatus, data)

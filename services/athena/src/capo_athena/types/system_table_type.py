@@ -6,9 +6,9 @@ SystemTableType: TypeAlias = Literal["QUERY_EXECUTIONS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemTableType) -> str:
+def _serialize_json(value: SystemTableType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SystemTableType:
+def _deserialize_json(data: str) -> SystemTableType:
     return cast(SystemTableType, data)

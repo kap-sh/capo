@@ -13,9 +13,9 @@ Industries: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Industries) -> str:
+def _serialize_json(value: Industries) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Industries:
+def _deserialize_json(data: str) -> Industries:
     return cast(Industries, data)

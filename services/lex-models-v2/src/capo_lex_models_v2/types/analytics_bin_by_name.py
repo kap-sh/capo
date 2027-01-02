@@ -9,9 +9,9 @@ AnalyticsBinByName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsBinByName) -> str:
+def _serialize_json(value: AnalyticsBinByName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsBinByName:
+def _deserialize_json(data: str) -> AnalyticsBinByName:
     return cast(AnalyticsBinByName, data)

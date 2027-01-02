@@ -18,19 +18,19 @@ class UpdateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateUserResponse:
+def _deserialize_json(data: dict) -> UpdateUserResponse:
     out: UpdateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAliasesAdded") is not None:
         import capo_qbusiness.types.user_aliases
 
-        out["user_aliases_added"] = capo_qbusiness.types.user_aliases.deserialize_json(
+        out["user_aliases_added"] = capo_qbusiness.types.user_aliases._deserialize_json(
             data["userAliasesAdded"]
         )
     if data.get("userAliasesUpdated") is not None:
         import capo_qbusiness.types.user_aliases
 
         out["user_aliases_updated"] = (
-            capo_qbusiness.types.user_aliases.deserialize_json(
+            capo_qbusiness.types.user_aliases._deserialize_json(
                 data["userAliasesUpdated"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> UpdateUserResponse:
         import capo_qbusiness.types.user_aliases
 
         out["user_aliases_deleted"] = (
-            capo_qbusiness.types.user_aliases.deserialize_json(
+            capo_qbusiness.types.user_aliases._deserialize_json(
                 data["userAliasesDeleted"]
             )
         )

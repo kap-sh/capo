@@ -8,6 +8,6 @@ class DescribeAccountSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountSettingsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAccountSettingsInput) -> dict:
     out: dict = {}
     return out

@@ -47,7 +47,7 @@ class CreateClusterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterInput) -> dict:
+def _serialize_json(value: CreateClusterInput) -> dict:
     out: dict = {}
     out["clusterName"] = value["cluster_name"]
     out["authType"] = value["auth_type"]
@@ -59,14 +59,14 @@ def serialize_json(value: CreateClusterInput) -> dict:
         import capo_docdb_elastic.types.string_list
 
         out["vpcSecurityGroupIds"] = (
-            capo_docdb_elastic.types.string_list.serialize_json(
+            capo_docdb_elastic.types.string_list._serialize_json(
                 value["vpc_security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_docdb_elastic.types.string_list
 
-        out["subnetIds"] = capo_docdb_elastic.types.string_list.serialize_json(
+        out["subnetIds"] = capo_docdb_elastic.types.string_list._serialize_json(
             value["subnet_ids"]
         )
     if "kms_key_id" in value:
@@ -78,7 +78,7 @@ def serialize_json(value: CreateClusterInput) -> dict:
     if "tags" in value:
         import capo_docdb_elastic.types.tag_map
 
-        out["tags"] = capo_docdb_elastic.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_docdb_elastic.types.tag_map._serialize_json(value["tags"])
     if "backup_retention_period" in value:
         out["backupRetentionPeriod"] = value["backup_retention_period"]
     if "preferred_backup_window" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: CreateClusterInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateClusterInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateClusterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:
         out["admin_user_password"] = "*** Sensitive Data Redacted ***"

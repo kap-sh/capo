@@ -16,26 +16,26 @@ class OtaTaskAbortConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskAbortConfig) -> dict:
+def _serialize_json(value: OtaTaskAbortConfig) -> dict:
     out: dict = {}
     if "abort_config_criteria_list" in value:
         import capo_iot_managed_integrations.types.abort_config_criteria_list
 
         out["AbortConfigCriteriaList"] = (
-            capo_iot_managed_integrations.types.abort_config_criteria_list.serialize_json(
+            capo_iot_managed_integrations.types.abort_config_criteria_list._serialize_json(
                 value["abort_config_criteria_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OtaTaskAbortConfig:
+def _deserialize_json(data: dict) -> OtaTaskAbortConfig:
     out: OtaTaskAbortConfig = {}  # type: ignore[typeddict-item]
     if data.get("AbortConfigCriteriaList") is not None:
         import capo_iot_managed_integrations.types.abort_config_criteria_list
 
         out["abort_config_criteria_list"] = (
-            capo_iot_managed_integrations.types.abort_config_criteria_list.deserialize_json(
+            capo_iot_managed_integrations.types.abort_config_criteria_list._deserialize_json(
                 data["AbortConfigCriteriaList"]
             )
         )

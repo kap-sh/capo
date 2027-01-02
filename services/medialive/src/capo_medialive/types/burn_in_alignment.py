@@ -11,9 +11,9 @@ BurnInAlignment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnInAlignment) -> str:
+def _serialize_json(value: BurnInAlignment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurnInAlignment:
+def _deserialize_json(data: str) -> BurnInAlignment:
     return cast(BurnInAlignment, data)

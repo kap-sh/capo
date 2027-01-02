@@ -21,13 +21,13 @@ class ListDlpSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDlpSettingsResponse:
+def _deserialize_json(data: dict) -> ListDlpSettingsResponse:
     out: ListDlpSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DlpSettingSummaries") is not None:
         import capo_quicksight.types.dlp_setting_summary_list
 
         out["dlp_setting_summaries"] = (
-            capo_quicksight.types.dlp_setting_summary_list.deserialize_json(
+            capo_quicksight.types.dlp_setting_summary_list._deserialize_json(
                 data["DlpSettingSummaries"]
             )
         )

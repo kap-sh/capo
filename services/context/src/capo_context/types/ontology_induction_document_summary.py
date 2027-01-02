@@ -21,7 +21,7 @@ class OntologyInductionDocumentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OntologyInductionDocumentSummary:
+def _deserialize_cbor(data: dict) -> OntologyInductionDocumentSummary:
     out: OntologyInductionDocumentSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -33,14 +33,14 @@ def deserialize_cbor(data: dict) -> OntologyInductionDocumentSummary:
         import capo_context.types.ontology_induction_document_content_type
 
         out["content_type"] = (
-            capo_context.types.ontology_induction_document_content_type.deserialize_cbor(
+            capo_context.types.ontology_induction_document_content_type._deserialize_cbor(
                 data["contentType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OntologyInductionDocumentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: OntologyInductionDocumentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

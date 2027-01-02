@@ -27,42 +27,42 @@ class CustomContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomContent) -> dict:
+def _serialize_json(value: CustomContent) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.custom_document_identifier
 
     out["customDocumentIdentifier"] = (
-        capo_bedrock_agent.types.custom_document_identifier.serialize_json(
+        capo_bedrock_agent.types.custom_document_identifier._serialize_json(
             value["custom_document_identifier"]
         )
     )
     import capo_bedrock_agent.types.custom_source_type
 
-    out["sourceType"] = capo_bedrock_agent.types.custom_source_type.serialize_json(
+    out["sourceType"] = capo_bedrock_agent.types.custom_source_type._serialize_json(
         value["source_type"]
     )
     if "s3_location" in value:
         import capo_bedrock_agent.types.custom_s3_location
 
-        out["s3Location"] = capo_bedrock_agent.types.custom_s3_location.serialize_json(
+        out["s3Location"] = capo_bedrock_agent.types.custom_s3_location._serialize_json(
             value["s3_location"]
         )
     if "inline_content" in value:
         import capo_bedrock_agent.types.inline_content
 
-        out["inlineContent"] = capo_bedrock_agent.types.inline_content.serialize_json(
+        out["inlineContent"] = capo_bedrock_agent.types.inline_content._serialize_json(
             value["inline_content"]
         )
     return out
 
 
-def redact_sensitive(value: CustomContent) -> dict[str, Any]:
+def _redact_sensitive(value: CustomContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_content" in value:
         import capo_bedrock_agent.types.inline_content
 
         out["inline_content"] = (
-            capo_bedrock_agent.types.inline_content.redact_sensitive(
+            capo_bedrock_agent.types.inline_content._redact_sensitive(
                 value["inline_content"]
             )
         )

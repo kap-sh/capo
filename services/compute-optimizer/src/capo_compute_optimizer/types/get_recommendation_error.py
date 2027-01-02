@@ -20,7 +20,7 @@ class GetRecommendationError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRecommendationError:
+def _deserialize_aws_json_1_0(data: dict) -> GetRecommendationError:
     out: GetRecommendationError = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRecommendationError:
+def _deserialize_cbor(data: dict) -> GetRecommendationError:
     out: GetRecommendationError = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]

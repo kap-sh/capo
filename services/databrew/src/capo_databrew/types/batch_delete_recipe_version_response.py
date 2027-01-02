@@ -17,7 +17,7 @@ class BatchDeleteRecipeVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteRecipeVersionResponse:
+def _deserialize_json(data: dict) -> BatchDeleteRecipeVersionResponse:
     out: BatchDeleteRecipeVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> BatchDeleteRecipeVersionResponse:
     if data.get("Errors") is not None:
         import capo_databrew.types.recipe_error_list
 
-        out["errors"] = capo_databrew.types.recipe_error_list.deserialize_json(
+        out["errors"] = capo_databrew.types.recipe_error_list._deserialize_json(
             data["Errors"]
         )
     return out

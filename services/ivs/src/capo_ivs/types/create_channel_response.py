@@ -17,31 +17,31 @@ class CreateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChannelResponse:
+def _deserialize_json(data: dict) -> CreateChannelResponse:
     out: CreateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channel") is not None:
         import capo_ivs.types.channel
 
-        out["channel"] = capo_ivs.types.channel.deserialize_json(data["channel"])
+        out["channel"] = capo_ivs.types.channel._deserialize_json(data["channel"])
     if data.get("streamKey") is not None:
         import capo_ivs.types.stream_key
 
-        out["stream_key"] = capo_ivs.types.stream_key.deserialize_json(
+        out["stream_key"] = capo_ivs.types.stream_key._deserialize_json(
             data["streamKey"]
         )
     return out
 
 
-def redact_sensitive(value: CreateChannelResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChannelResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel" in value:
         import capo_ivs.types.channel
 
-        out["channel"] = capo_ivs.types.channel.redact_sensitive(value["channel"])
+        out["channel"] = capo_ivs.types.channel._redact_sensitive(value["channel"])
     if "stream_key" in value:
         import capo_ivs.types.stream_key
 
-        out["stream_key"] = capo_ivs.types.stream_key.redact_sensitive(
+        out["stream_key"] = capo_ivs.types.stream_key._redact_sensitive(
             value["stream_key"]
         )
     return out

@@ -11,7 +11,7 @@ AggregateComplianceByConfigRuleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AggregateComplianceByConfigRuleList:
+def _deserialize_aws_json_1_1(data: list) -> AggregateComplianceByConfigRuleList:
     import capo_config_service.types.aggregate_compliance_by_config_rule
 
     out: AggregateComplianceByConfigRuleList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AggregateComplianceByConfigRuleList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.aggregate_compliance_by_config_rule.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregate_compliance_by_config_rule._deserialize_aws_json_1_1(
                 item
             )
         )

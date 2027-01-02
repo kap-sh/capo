@@ -42,12 +42,12 @@ class CreateMediaCapturePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMediaCapturePipelineRequest) -> dict:
+def _serialize_json(value: CreateMediaCapturePipelineRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.media_pipeline_source_type
 
     out["SourceType"] = (
-        capo_chime_sdk_media_pipelines.types.media_pipeline_source_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_pipeline_source_type._serialize_json(
             value["source_type"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_json(value: CreateMediaCapturePipelineRequest) -> dict:
     import capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type
 
     out["SinkType"] = (
-        capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type._serialize_json(
             value["sink_type"]
         )
     )
@@ -66,7 +66,7 @@ def serialize_json(value: CreateMediaCapturePipelineRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration
 
         out["ChimeSdkMeetingConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration._serialize_json(
                 value["chime_sdk_meeting_configuration"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateMediaCapturePipelineRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params
 
         out["SseAwsKeyManagementParams"] = (
-            capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params.serialize_json(
+            capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params._serialize_json(
                 value["sse_aws_key_management_params"]
             )
         )
@@ -83,13 +83,13 @@ def serialize_json(value: CreateMediaCapturePipelineRequest) -> dict:
     if "tags" in value:
         import capo_chime_sdk_media_pipelines.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMediaCapturePipelineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMediaCapturePipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_arn" in value:
         out["source_arn"] = "*** Sensitive Data Redacted ***"
@@ -101,7 +101,7 @@ def redact_sensitive(value: CreateMediaCapturePipelineRequest) -> dict[str, Any]
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration
 
         out["chime_sdk_meeting_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration._redact_sensitive(
                 value["chime_sdk_meeting_configuration"]
             )
         )

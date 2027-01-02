@@ -39,15 +39,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DeleteAssociationSameAccount":
-            raise capo_elastic_load_balancing_v2.errors.delete_association_same_account_exception.DeleteAssociationSameAccountException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.delete_association_same_account_exception.DeleteAssociationSameAccountException._from_query(
                 error_el, message, response=response
             )
         case "AssociationNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_association_not_found_exception.TrustStoreAssociationNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_association_not_found_exception.TrustStoreAssociationNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -118,7 +118,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteSharedTrustStoreAssociation"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.delete_shared_trust_store_association_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.delete_shared_trust_store_association_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

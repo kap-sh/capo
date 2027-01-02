@@ -20,13 +20,13 @@ class AwsSoftwareRevenue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsSoftwareRevenue:
+def _deserialize_aws_json_1_0(data: dict) -> AwsSoftwareRevenue:
     out: AwsSoftwareRevenue = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_partnercentral_selling.types.monetary_value
 
         out["value"] = (
-            capo_partnercentral_selling.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.monetary_value._deserialize_aws_json_1_0(
                 data["Value"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_0(data: dict) -> AwsSoftwareRevenue:
     return out
 
 
-def redact_sensitive(value: AwsSoftwareRevenue) -> dict[str, Any]:
+def _redact_sensitive(value: AwsSoftwareRevenue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_partnercentral_selling.types.monetary_value
 
         out["value"] = (
-            capo_partnercentral_selling.types.monetary_value.redact_sensitive(
+            capo_partnercentral_selling.types.monetary_value._redact_sensitive(
                 value["value"]
             )
         )

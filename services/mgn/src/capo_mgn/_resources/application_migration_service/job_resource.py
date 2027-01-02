@@ -68,7 +68,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_mgn.types.delete_job_request.DeleteJobRequest = {"job_id": job_id}
@@ -127,9 +127,9 @@ class JobResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_jobs_response
 
-            return capo_mgn.types.describe_jobs_response.redact_sensitive(output)
+            return capo_mgn.types.describe_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeJobs", redact_output=_redact_output),
         )
@@ -188,7 +188,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeJobLogItems")
         )
         input_: capo_mgn.types.describe_job_log_items_request.DescribeJobLogItemsRequest = {
@@ -249,7 +249,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_mgn.types.delete_job_request.DeleteJobRequest = {"job_id": job_id}
@@ -309,9 +309,9 @@ class AsyncJobResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_jobs_response
 
-            return capo_mgn.types.describe_jobs_response.redact_sensitive(output)
+            return capo_mgn.types.describe_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeJobs", redact_output=_redact_output),
         )
@@ -371,7 +371,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeJobLogItems")
         )
         input_: capo_mgn.types.describe_job_log_items_request.DescribeJobLogItemsRequest = {

@@ -21,7 +21,7 @@ class LaunchTemplateCapacityReservationSpecificationRequest(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateCapacityReservationSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -30,7 +30,7 @@ def serialize_ec2_query(
     if "capacity_reservation_preference" in value:
         import capo_ec2.types.capacity_reservation_preference
 
-        capo_ec2.types.capacity_reservation_preference.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_preference._serialize_ec2_query(
             value["capacity_reservation_preference"],
             pairs,
             f"{key_prefix}CapacityReservationPreference",
@@ -38,7 +38,7 @@ def serialize_ec2_query(
     if "capacity_reservation_target" in value:
         import capo_ec2.types.capacity_reservation_target
 
-        capo_ec2.types.capacity_reservation_target.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_target._serialize_ec2_query(
             value["capacity_reservation_target"],
             pairs,
             f"{key_prefix}CapacityReservationTarget",

@@ -17,12 +17,12 @@ class OEMEphemeris(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OEMEphemeris) -> dict:
+def _serialize_json(value: OEMEphemeris) -> dict:
     out: dict = {}
     if "s3_object" in value:
         import capo_groundstation.types.s3_object
 
-        out["s3Object"] = capo_groundstation.types.s3_object.serialize_json(
+        out["s3Object"] = capo_groundstation.types.s3_object._serialize_json(
             value["s3_object"]
         )
     if "oem_data" in value:

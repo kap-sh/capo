@@ -16,14 +16,14 @@ class EpisodicOverrideConsolidationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EpisodicOverrideConsolidationConfigurationInput) -> dict:
+def _serialize_json(value: EpisodicOverrideConsolidationConfigurationInput) -> dict:
     out: dict = {}
     out["appendToPrompt"] = value["append_to_prompt"]
     out["modelId"] = value["model_id"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: EpisodicOverrideConsolidationConfigurationInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -11,12 +11,12 @@ WorkflowRunSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowRunSummaries:
+def _deserialize_json(data: list) -> WorkflowRunSummaries:
     import capo_nova_act.types.workflow_run_summary
 
     out: WorkflowRunSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_nova_act.types.workflow_run_summary.deserialize_json(item))
+        out.append(capo_nova_act.types.workflow_run_summary._deserialize_json(item))
     return out

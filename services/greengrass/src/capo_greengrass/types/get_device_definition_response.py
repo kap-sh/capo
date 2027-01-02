@@ -29,7 +29,7 @@ class GetDeviceDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeviceDefinitionResponse:
+def _deserialize_json(data: dict) -> GetDeviceDefinitionResponse:
     out: GetDeviceDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,5 +48,5 @@ def deserialize_json(data: dict) -> GetDeviceDefinitionResponse:
     if data.get("tags") is not None:
         import capo_greengrass.types.tags
 
-        out["tags"] = capo_greengrass.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_greengrass.types.tags._deserialize_json(data["tags"])
     return out

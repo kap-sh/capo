@@ -30,7 +30,7 @@ EvaluationFormNumericQuestionAutomation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormNumericQuestionAutomation) -> dict:
+def _serialize_json(value: EvaluationFormNumericQuestionAutomation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationFormNumericQuestionAutomation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: EvaluationFormNumericQuestionAutomation) -> dict:
         import capo_connect.types.numeric_question_property_value_automation
 
         return {
-            "PropertyValue": capo_connect.types.numeric_question_property_value_automation.serialize_json(
+            "PropertyValue": capo_connect.types.numeric_question_property_value_automation._serialize_json(
                 value["PropertyValue"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: EvaluationFormNumericQuestionAutomation) -> dict:
         import capo_connect.types.evaluation_form_question_automation_answer_source
 
         return {
-            "AnswerSource": capo_connect.types.evaluation_form_question_automation_answer_source.serialize_json(
+            "AnswerSource": capo_connect.types.evaluation_form_question_automation_answer_source._serialize_json(
                 value["AnswerSource"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: EvaluationFormNumericQuestionAutomation) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> EvaluationFormNumericQuestionAutomation:
+def _deserialize_json(data: dict) -> EvaluationFormNumericQuestionAutomation:
     if data.get("PropertyValue") is not None:
         import capo_connect.types.numeric_question_property_value_automation
 
         return {
-            "PropertyValue": capo_connect.types.numeric_question_property_value_automation.deserialize_json(
+            "PropertyValue": capo_connect.types.numeric_question_property_value_automation._deserialize_json(
                 data["PropertyValue"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> EvaluationFormNumericQuestionAutomation:
         import capo_connect.types.evaluation_form_question_automation_answer_source
 
         return {
-            "AnswerSource": capo_connect.types.evaluation_form_question_automation_answer_source.deserialize_json(
+            "AnswerSource": capo_connect.types.evaluation_form_question_automation_answer_source._deserialize_json(
                 data["AnswerSource"]
             )
         }

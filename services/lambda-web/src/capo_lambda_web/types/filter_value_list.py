@@ -6,5 +6,5 @@ FilterValueList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterValueList) -> list:
+def _serialize_json(value: FilterValueList) -> list:
     return list(value)

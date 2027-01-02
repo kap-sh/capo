@@ -10,5 +10,5 @@ CodeGenerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CodeGenerationStatus:
+def _deserialize_json(data: str) -> CodeGenerationStatus:
     return cast(CodeGenerationStatus, data)

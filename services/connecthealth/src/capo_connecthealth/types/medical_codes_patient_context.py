@@ -27,16 +27,16 @@ class MedicalCodesPatientContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodesPatientContext) -> dict:
+def _serialize_json(value: MedicalCodesPatientContext) -> dict:
     out: dict = {}
     if "sex" in value:
         import capo_connecthealth.types.sex
 
-        out["sex"] = capo_connecthealth.types.sex.serialize_json(value["sex"])
+        out["sex"] = capo_connecthealth.types.sex._serialize_json(value["sex"])
     if "status" in value:
         import capo_connecthealth.types.patient_status
 
-        out["status"] = capo_connecthealth.types.patient_status.serialize_json(
+        out["status"] = capo_connecthealth.types.patient_status._serialize_json(
             value["status"]
         )
     if "date_of_birth" in value:
@@ -46,16 +46,16 @@ def serialize_json(value: MedicalCodesPatientContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalCodesPatientContext:
+def _deserialize_json(data: dict) -> MedicalCodesPatientContext:
     out: MedicalCodesPatientContext = {}  # type: ignore[typeddict-item]
     if data.get("sex") is not None:
         import capo_connecthealth.types.sex
 
-        out["sex"] = capo_connecthealth.types.sex.deserialize_json(data["sex"])
+        out["sex"] = capo_connecthealth.types.sex._deserialize_json(data["sex"])
     if data.get("status") is not None:
         import capo_connecthealth.types.patient_status
 
-        out["status"] = capo_connecthealth.types.patient_status.deserialize_json(
+        out["status"] = capo_connecthealth.types.patient_status._deserialize_json(
             data["status"]
         )
     if data.get("dateOfBirth") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> MedicalCodesPatientContext:
     return out
 
 
-def redact_sensitive(value: MedicalCodesPatientContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalCodesPatientContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sex" in value:
         out["sex"] = "*** Sensitive Data Redacted ***"

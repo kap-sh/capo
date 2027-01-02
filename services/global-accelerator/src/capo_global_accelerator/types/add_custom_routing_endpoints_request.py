@@ -17,12 +17,12 @@ class AddCustomRoutingEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddCustomRoutingEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddCustomRoutingEndpointsRequest) -> dict:
     out: dict = {}
     import capo_global_accelerator.types.custom_routing_endpoint_configurations
 
     out["EndpointConfigurations"] = (
-        capo_global_accelerator.types.custom_routing_endpoint_configurations.serialize_aws_json_1_1(
+        capo_global_accelerator.types.custom_routing_endpoint_configurations._serialize_aws_json_1_1(
             value["endpoint_configurations"]
         )
     )

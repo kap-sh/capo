@@ -56,83 +56,83 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "BatchEntryIdsNotDistinct":
-            raise capo_sns.errors.batch_entry_ids_not_distinct_exception.BatchEntryIdsNotDistinctException.from_query(
+            raise capo_sns.errors.batch_entry_ids_not_distinct_exception.BatchEntryIdsNotDistinctException._from_query(
                 error_el, message, response=response
             )
         case "BatchRequestTooLong":
-            raise capo_sns.errors.batch_request_too_long_exception.BatchRequestTooLongException.from_query(
+            raise capo_sns.errors.batch_request_too_long_exception.BatchRequestTooLongException._from_query(
                 error_el, message, response=response
             )
         case "EmptyBatchRequest":
-            raise capo_sns.errors.empty_batch_request_exception.EmptyBatchRequestException.from_query(
+            raise capo_sns.errors.empty_batch_request_exception.EmptyBatchRequestException._from_query(
                 error_el, message, response=response
             )
         case "EndpointDisabled":
-            raise capo_sns.errors.endpoint_disabled_exception.EndpointDisabledException.from_query(
+            raise capo_sns.errors.endpoint_disabled_exception.EndpointDisabledException._from_query(
                 error_el, message, response=response
             )
         case "InternalError":
-            raise capo_sns.errors.internal_error_exception.InternalErrorException.from_query(
+            raise capo_sns.errors.internal_error_exception.InternalErrorException._from_query(
                 error_el, message, response=response
             )
         case "InvalidBatchEntryId":
-            raise capo_sns.errors.invalid_batch_entry_id_exception.InvalidBatchEntryIdException.from_query(
+            raise capo_sns.errors.invalid_batch_entry_id_exception.InvalidBatchEntryIdException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "ParameterValueInvalid":
-            raise capo_sns.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_sns.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSecurity":
-            raise capo_sns.errors.invalid_security_exception.InvalidSecurityException.from_query(
+            raise capo_sns.errors.invalid_security_exception.InvalidSecurityException._from_query(
                 error_el, message, response=response
             )
         case "KMSAccessDenied":
-            raise capo_sns.errors.kms_access_denied_exception.KMSAccessDeniedException.from_query(
+            raise capo_sns.errors.kms_access_denied_exception.KMSAccessDeniedException._from_query(
                 error_el, message, response=response
             )
         case "KMSDisabled":
-            raise capo_sns.errors.kms_disabled_exception.KMSDisabledException.from_query(
+            raise capo_sns.errors.kms_disabled_exception.KMSDisabledException._from_query(
                 error_el, message, response=response
             )
         case "KMSInvalidState":
-            raise capo_sns.errors.kms_invalid_state_exception.KMSInvalidStateException.from_query(
+            raise capo_sns.errors.kms_invalid_state_exception.KMSInvalidStateException._from_query(
                 error_el, message, response=response
             )
         case "KMSNotFound":
-            raise capo_sns.errors.kms_not_found_exception.KMSNotFoundException.from_query(
+            raise capo_sns.errors.kms_not_found_exception.KMSNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "KMSOptInRequired":
-            raise capo_sns.errors.kms_opt_in_required.KMSOptInRequired.from_query(
+            raise capo_sns.errors.kms_opt_in_required.KMSOptInRequired._from_query(
                 error_el, message, response=response
             )
         case "KMSThrottling":
-            raise capo_sns.errors.kms_throttling_exception.KMSThrottlingException.from_query(
+            raise capo_sns.errors.kms_throttling_exception.KMSThrottlingException._from_query(
                 error_el, message, response=response
             )
         case "NotFound":
-            raise capo_sns.errors.not_found_exception.NotFoundException.from_query(
+            raise capo_sns.errors.not_found_exception.NotFoundException._from_query(
                 error_el, message, response=response
             )
         case "PlatformApplicationDisabled":
-            raise capo_sns.errors.platform_application_disabled_exception.PlatformApplicationDisabledException.from_query(
+            raise capo_sns.errors.platform_application_disabled_exception.PlatformApplicationDisabledException._from_query(
                 error_el, message, response=response
             )
         case "TooManyEntriesInBatchRequest":
-            raise capo_sns.errors.too_many_entries_in_batch_request_exception.TooManyEntriesInBatchRequestException.from_query(
+            raise capo_sns.errors.too_many_entries_in_batch_request_exception.TooManyEntriesInBatchRequestException._from_query(
                 error_el, message, response=response
             )
         case "ValidationException":
-            raise capo_sns.errors.validation_exception.ValidationException.from_query(
+            raise capo_sns.errors.validation_exception.ValidationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -145,7 +145,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("PublishBatchResult")
     out: capo_sns.types.publish_batch_response.PublishBatchResponse = (
-        capo_sns.types.publish_batch_response.deserialize_query(
+        capo_sns.types.publish_batch_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -158,7 +158,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("PublishBatchResult")
     out: capo_sns.types.publish_batch_response.PublishBatchResponse = (
-        capo_sns.types.publish_batch_response.deserialize_query(
+        capo_sns.types.publish_batch_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -211,7 +211,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PublishBatch"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.publish_batch_input.serialize_query(input_, pairs, "")
+    capo_sns.types.publish_batch_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

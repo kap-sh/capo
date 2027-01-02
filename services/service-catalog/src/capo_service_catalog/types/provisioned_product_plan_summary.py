@@ -33,7 +33,7 @@ class ProvisionedProductPlanSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanSummary:
     out: ProvisionedProductPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:
         out["plan_name"] = data["PlanName"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanSummary:
         import capo_service_catalog.types.provisioned_product_plan_type
 
         out["plan_type"] = (
-            capo_service_catalog.types.provisioned_product_plan_type.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_plan_type._deserialize_aws_json_1_1(
                 data["PlanType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisionedProductPlanSummary:
+def _deserialize_cbor(data: dict) -> ProvisionedProductPlanSummary:
     out: ProvisionedProductPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:
         out["plan_name"] = data["PlanName"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> ProvisionedProductPlanSummary:
         import capo_service_catalog.types.provisioned_product_plan_type
 
         out["plan_type"] = (
-            capo_service_catalog.types.provisioned_product_plan_type.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_plan_type._deserialize_cbor(
                 data["PlanType"]
             )
         )

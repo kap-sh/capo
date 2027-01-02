@@ -46,14 +46,14 @@ class CreateConfiguredAudienceModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredAudienceModelRequest) -> dict:
+def _serialize_json(value: CreateConfiguredAudienceModelRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["audienceModelArn"] = value["audience_model_arn"]
     import capo_cleanroomsml.types.configured_audience_model_output_config
 
     out["outputConfig"] = (
-        capo_cleanroomsml.types.configured_audience_model_output_config.serialize_json(
+        capo_cleanroomsml.types.configured_audience_model_output_config._serialize_json(
             value["output_config"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateConfiguredAudienceModelRequest) -> dict:
         out["description"] = value["description"]
     import capo_cleanroomsml.types.metrics_list
 
-    out["sharedAudienceMetrics"] = capo_cleanroomsml.types.metrics_list.serialize_json(
+    out["sharedAudienceMetrics"] = capo_cleanroomsml.types.metrics_list._serialize_json(
         value["shared_audience_metrics"]
     )
     if "min_matching_seed_size" in value:
@@ -70,19 +70,19 @@ def serialize_json(value: CreateConfiguredAudienceModelRequest) -> dict:
         import capo_cleanroomsml.types.audience_size_config
 
         out["audienceSizeConfig"] = (
-            capo_cleanroomsml.types.audience_size_config.serialize_json(
+            capo_cleanroomsml.types.audience_size_config._serialize_json(
                 value["audience_size_config"]
             )
         )
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "child_resource_tag_on_create_policy" in value:
         import capo_cleanroomsml.types.tag_on_create_policy
 
         out["childResourceTagOnCreatePolicy"] = (
-            capo_cleanroomsml.types.tag_on_create_policy.serialize_json(
+            capo_cleanroomsml.types.tag_on_create_policy._serialize_json(
                 value["child_resource_tag_on_create_policy"]
             )
         )

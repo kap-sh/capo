@@ -22,7 +22,7 @@ class PipelineBlueprintSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineBlueprintSummary:
+def _deserialize_json(data: dict) -> PipelineBlueprintSummary:
     out: PipelineBlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintName") is not None:
         out["blueprint_name"] = data["BlueprintName"]

@@ -11,7 +11,7 @@ CloudWatchMetricsDimensions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CloudWatchMetricsDimensions:
+def _deserialize_json(data: list) -> CloudWatchMetricsDimensions:
     import capo_devops_guru.types.cloud_watch_metrics_dimension
 
     out: CloudWatchMetricsDimensions = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CloudWatchMetricsDimensions:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.cloud_watch_metrics_dimension.deserialize_json(item)
+            capo_devops_guru.types.cloud_watch_metrics_dimension._deserialize_json(item)
         )
     return out

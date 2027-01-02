@@ -7,5 +7,5 @@ IntegrationAuthorizationProviderType: TypeAlias = Literal["GITHUB",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationAuthorizationProviderType) -> str:
+def _serialize_json(value: IntegrationAuthorizationProviderType) -> str:
     return value

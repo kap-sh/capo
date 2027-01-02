@@ -24,13 +24,13 @@ class SuiteRunConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuiteRunConfiguration) -> dict:
+def _serialize_json(value: SuiteRunConfiguration) -> dict:
     out: dict = {}
     if "primary_device" in value:
         import capo_iotdeviceadvisor.types.device_under_test
 
         out["primaryDevice"] = (
-            capo_iotdeviceadvisor.types.device_under_test.serialize_json(
+            capo_iotdeviceadvisor.types.device_under_test._serialize_json(
                 value["primary_device"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: SuiteRunConfiguration) -> dict:
         import capo_iotdeviceadvisor.types.selected_test_list
 
         out["selectedTestList"] = (
-            capo_iotdeviceadvisor.types.selected_test_list.serialize_json(
+            capo_iotdeviceadvisor.types.selected_test_list._serialize_json(
                 value["selected_test_list"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_json(value: SuiteRunConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SuiteRunConfiguration:
+def _deserialize_json(data: dict) -> SuiteRunConfiguration:
     out: SuiteRunConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("primaryDevice") is not None:
         import capo_iotdeviceadvisor.types.device_under_test
 
         out["primary_device"] = (
-            capo_iotdeviceadvisor.types.device_under_test.deserialize_json(
+            capo_iotdeviceadvisor.types.device_under_test._deserialize_json(
                 data["primaryDevice"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> SuiteRunConfiguration:
         import capo_iotdeviceadvisor.types.selected_test_list
 
         out["selected_test_list"] = (
-            capo_iotdeviceadvisor.types.selected_test_list.deserialize_json(
+            capo_iotdeviceadvisor.types.selected_test_list._deserialize_json(
                 data["selectedTestList"]
             )
         )

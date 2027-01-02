@@ -29,7 +29,7 @@ class CreateInferenceRouterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInferenceRouterInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateInferenceRouterInput) -> dict:
     out: dict = {}
     if "inference_router_name" in value:
         out["InferenceRouterName"] = value["inference_router_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CreateInferenceRouterInput) -> dict:
         import capo_sagemaker.types.routing_target_list
 
         out["RoutingTargets"] = (
-            capo_sagemaker.types.routing_target_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_list._serialize_aws_json_1_1(
                 value["routing_targets"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateInferenceRouterInput) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

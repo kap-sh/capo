@@ -17,13 +17,13 @@ class ListGitConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGitConnectionsResponse:
+def _deserialize_json(data: dict) -> ListGitConnectionsResponse:
     out: ListGitConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GitConnections") is not None:
         import capo_amplifygen3.types.git_connection_list
 
         out["git_connections"] = (
-            capo_amplifygen3.types.git_connection_list.deserialize_json(
+            capo_amplifygen3.types.git_connection_list._deserialize_json(
                 data["GitConnections"]
             )
         )

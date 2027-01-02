@@ -8,6 +8,6 @@ class GenerateRecommendedPolicyV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateRecommendedPolicyV2Response:
+def _deserialize_json(data: dict) -> GenerateRecommendedPolicyV2Response:
     out: GenerateRecommendedPolicyV2Response = {}  # type: ignore[typeddict-item]
     return out

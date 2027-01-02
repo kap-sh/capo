@@ -27,7 +27,7 @@ class UpdateBrowserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrowserSettingsRequest) -> dict:
+def _serialize_json(value: UpdateBrowserSettingsRequest) -> dict:
     out: dict = {}
     if "browser_policy" in value:
         out["browserPolicy"] = value["browser_policy"]
@@ -37,14 +37,14 @@ def serialize_json(value: UpdateBrowserSettingsRequest) -> dict:
         import capo_workspaces_web.types.web_content_filtering_policy
 
         out["webContentFilteringPolicy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.serialize_json(
+            capo_workspaces_web.types.web_content_filtering_policy._serialize_json(
                 value["web_content_filtering_policy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBrowserSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBrowserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "browser_policy" in value:
         out["browser_policy"] = "*** Sensitive Data Redacted ***"
@@ -52,7 +52,7 @@ def redact_sensitive(value: UpdateBrowserSettingsRequest) -> dict[str, Any]:
         import capo_workspaces_web.types.web_content_filtering_policy
 
         out["web_content_filtering_policy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.redact_sensitive(
+            capo_workspaces_web.types.web_content_filtering_policy._redact_sensitive(
                 value["web_content_filtering_policy"]
             )
         )

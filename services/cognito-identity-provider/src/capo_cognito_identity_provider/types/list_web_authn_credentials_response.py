@@ -19,13 +19,13 @@ class ListWebAuthnCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWebAuthnCredentialsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListWebAuthnCredentialsResponse:
     out: ListWebAuthnCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:
         import capo_cognito_identity_provider.types.web_authn_credential_description_list_type
 
         out["credentials"] = (
-            capo_cognito_identity_provider.types.web_authn_credential_description_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_credential_description_list_type._deserialize_aws_json_1_1(
                 data["Credentials"]
             )
         )

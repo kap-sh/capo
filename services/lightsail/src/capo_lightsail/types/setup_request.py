@@ -24,7 +24,7 @@ class SetupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SetupRequest:
+def _deserialize_aws_json_1_1(data: dict) -> SetupRequest:
     out: SetupRequest = {}  # type: ignore[typeddict-item]
     if data.get("instanceName") is not None:
         out["instance_name"] = data["instanceName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> SetupRequest:
         import capo_lightsail.types.setup_domain_name_list
 
         out["domain_names"] = (
-            capo_lightsail.types.setup_domain_name_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.setup_domain_name_list._deserialize_aws_json_1_1(
                 data["domainNames"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> SetupRequest:
         import capo_lightsail.types.certificate_provider
 
         out["certificate_provider"] = (
-            capo_lightsail.types.certificate_provider.deserialize_aws_json_1_1(
+            capo_lightsail.types.certificate_provider._deserialize_aws_json_1_1(
                 data["certificateProvider"]
             )
         )

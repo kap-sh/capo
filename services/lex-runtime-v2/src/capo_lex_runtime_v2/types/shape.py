@@ -10,9 +10,9 @@ Shape: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Shape) -> str:
+def _serialize_json(value: Shape) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Shape:
+def _deserialize_json(data: str) -> Shape:
     return cast(Shape, data)

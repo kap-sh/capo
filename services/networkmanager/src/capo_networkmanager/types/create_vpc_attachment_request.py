@@ -44,19 +44,19 @@ class CreateVpcAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcAttachmentRequest) -> dict:
+def _serialize_json(value: CreateVpcAttachmentRequest) -> dict:
     out: dict = {}
     out["CoreNetworkId"] = value["core_network_id"]
     out["VpcArn"] = value["vpc_arn"]
     import capo_networkmanager.types.subnet_arn_list
 
-    out["SubnetArns"] = capo_networkmanager.types.subnet_arn_list.serialize_json(
+    out["SubnetArns"] = capo_networkmanager.types.subnet_arn_list._serialize_json(
         value["subnet_arns"]
     )
     if "options" in value:
         import capo_networkmanager.types.vpc_options
 
-        out["Options"] = capo_networkmanager.types.vpc_options.serialize_json(
+        out["Options"] = capo_networkmanager.types.vpc_options._serialize_json(
             value["options"]
         )
     if "routing_policy_label" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: CreateVpcAttachmentRequest) -> dict:
         import capo_networkmanager.types.nat_gateway_support_value
 
         out["NatGatewaySupport"] = (
-            capo_networkmanager.types.nat_gateway_support_value.serialize_json(
+            capo_networkmanager.types.nat_gateway_support_value._serialize_json(
                 value["nat_gateway_support"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_json(value: CreateVpcAttachmentRequest) -> dict:
         import capo_networkmanager.types.nat_rule_request_list
 
         out["NatGatewayRules"] = (
-            capo_networkmanager.types.nat_rule_request_list.serialize_json(
+            capo_networkmanager.types.nat_rule_request_list._serialize_json(
                 value["nat_gateway_rules"]
             )
         )
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

@@ -14,7 +14,7 @@ class FirehoseLogDestinationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseLogDestinationParameters) -> dict:
+def _serialize_json(value: FirehoseLogDestinationParameters) -> dict:
     out: dict = {}
     out["DeliveryStreamArn"] = value["delivery_stream_arn"]
     return out

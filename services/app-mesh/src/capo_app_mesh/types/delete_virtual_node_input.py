@@ -19,6 +19,6 @@ class DeleteVirtualNodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVirtualNodeInput) -> dict:
+def _serialize_json(value: DeleteVirtualNodeInput) -> dict:
     out: dict = {}
     return out

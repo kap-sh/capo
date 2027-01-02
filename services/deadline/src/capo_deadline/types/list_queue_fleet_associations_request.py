@@ -26,6 +26,6 @@ class ListQueueFleetAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueueFleetAssociationsRequest) -> dict:
+def _serialize_json(value: ListQueueFleetAssociationsRequest) -> dict:
     out: dict = {}
     return out

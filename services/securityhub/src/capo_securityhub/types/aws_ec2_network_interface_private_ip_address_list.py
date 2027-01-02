@@ -11,20 +11,20 @@ AwsEc2NetworkInterfacePrivateIpAddressList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfacePrivateIpAddressList) -> list:
+def _serialize_json(value: AwsEc2NetworkInterfacePrivateIpAddressList) -> list:
     import capo_securityhub.types.aws_ec2_network_interface_private_ip_address_detail
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_detail.serialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_detail._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2NetworkInterfacePrivateIpAddressList:
+def _deserialize_json(data: list) -> AwsEc2NetworkInterfacePrivateIpAddressList:
     import capo_securityhub.types.aws_ec2_network_interface_private_ip_address_detail
 
     out: AwsEc2NetworkInterfacePrivateIpAddressList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEc2NetworkInterfacePrivateIpAddressList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_detail.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_detail._deserialize_json(
                 item
             )
         )

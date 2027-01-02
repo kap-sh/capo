@@ -11,5 +11,5 @@ PrincipalOfferEntityIdFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferEntityIdFilterValueList) -> list:
+def _serialize_json(value: PrincipalOfferEntityIdFilterValueList) -> list:
     return list(value)

@@ -19,13 +19,13 @@ class ListConnectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListConnectionsResponse:
     out: ListConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("connections") is not None:
         import capo_interconnect.types.connection_summaries_list
 
         out["connections"] = (
-            capo_interconnect.types.connection_summaries_list.deserialize_aws_json_1_0(
+            capo_interconnect.types.connection_summaries_list._deserialize_aws_json_1_0(
                 data["connections"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListConnectionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListConnectionsResponse:
+def _deserialize_cbor(data: dict) -> ListConnectionsResponse:
     out: ListConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("connections") is not None:
         import capo_interconnect.types.connection_summaries_list
 
         out["connections"] = (
-            capo_interconnect.types.connection_summaries_list.deserialize_cbor(
+            capo_interconnect.types.connection_summaries_list._deserialize_cbor(
                 data["connections"]
             )
         )

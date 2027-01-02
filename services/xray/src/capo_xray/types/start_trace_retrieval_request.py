@@ -19,17 +19,17 @@ class StartTraceRetrievalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTraceRetrievalRequest) -> dict:
+def _serialize_json(value: StartTraceRetrievalRequest) -> dict:
     out: dict = {}
     import capo_xray.types.trace_id_list_for_retrieval
 
-    out["TraceIds"] = capo_xray.types.trace_id_list_for_retrieval.serialize_json(
+    out["TraceIds"] = capo_xray.types.trace_id_list_for_retrieval._serialize_json(
         value["trace_ids"]
     )
     import capo_xray.types.timestamp
 
-    out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_xray.types.timestamp._serialize_json(value["start_time"])
     import capo_xray.types.timestamp
 
-    out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_xray.types.timestamp._serialize_json(value["end_time"])
     return out

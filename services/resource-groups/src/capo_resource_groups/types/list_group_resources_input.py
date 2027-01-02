@@ -28,7 +28,7 @@ class ListGroupResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupResourcesInput) -> dict:
+def _serialize_json(value: ListGroupResourcesInput) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
@@ -37,8 +37,10 @@ def serialize_json(value: ListGroupResourcesInput) -> dict:
     if "filters" in value:
         import capo_resource_groups.types.resource_filter_list
 
-        out["Filters"] = capo_resource_groups.types.resource_filter_list.serialize_json(
-            value["filters"]
+        out["Filters"] = (
+            capo_resource_groups.types.resource_filter_list._serialize_json(
+                value["filters"]
+            )
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

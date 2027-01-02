@@ -19,12 +19,12 @@ class AdminNames(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminNames:
+def _deserialize_json(data: dict) -> AdminNames:
     out: AdminNames = {}  # type: ignore[typeddict-item]
     if data.get("Names") is not None:
         import capo_geo_places.types.translation_name_list
 
-        out["names"] = capo_geo_places.types.translation_name_list.deserialize_json(
+        out["names"] = capo_geo_places.types.translation_name_list._deserialize_json(
             data["Names"]
         )
     else:
@@ -33,19 +33,19 @@ def deserialize_json(data: dict) -> AdminNames:
         import capo_geo_places.types.admin_names_preference
 
         out["preference"] = (
-            capo_geo_places.types.admin_names_preference.deserialize_json(
+            capo_geo_places.types.admin_names_preference._deserialize_json(
                 data["Preference"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminNames) -> dict[str, Any]:
+def _redact_sensitive(value: AdminNames) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "names" in value:
         import capo_geo_places.types.translation_name_list
 
-        out["names"] = capo_geo_places.types.translation_name_list.redact_sensitive(
+        out["names"] = capo_geo_places.types.translation_name_list._redact_sensitive(
             value["names"]
         )
     return out

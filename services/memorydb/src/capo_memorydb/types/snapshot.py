@@ -32,7 +32,7 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Snapshot:
+def _deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_memorydb.types.cluster_configuration
 
         out["cluster_configuration"] = (
-            capo_memorydb.types.cluster_configuration.deserialize_aws_json_1_1(
+            capo_memorydb.types.cluster_configuration._deserialize_aws_json_1_1(
                 data["ClusterConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         import capo_memorydb.types.data_tiering_status
 
         out["data_tiering"] = (
-            capo_memorydb.types.data_tiering_status.deserialize_aws_json_1_1(
+            capo_memorydb.types.data_tiering_status._deserialize_aws_json_1_1(
                 data["DataTiering"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Snapshot:
+def _deserialize_cbor(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -80,14 +80,14 @@ def deserialize_cbor(data: dict) -> Snapshot:
         import capo_memorydb.types.cluster_configuration
 
         out["cluster_configuration"] = (
-            capo_memorydb.types.cluster_configuration.deserialize_cbor(
+            capo_memorydb.types.cluster_configuration._deserialize_cbor(
                 data["ClusterConfiguration"]
             )
         )
     if data.get("DataTiering") is not None:
         import capo_memorydb.types.data_tiering_status
 
-        out["data_tiering"] = capo_memorydb.types.data_tiering_status.deserialize_cbor(
+        out["data_tiering"] = capo_memorydb.types.data_tiering_status._deserialize_cbor(
             data["DataTiering"]
         )
     return out

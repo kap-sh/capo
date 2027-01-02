@@ -19,18 +19,18 @@ class GetDiscoveredSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDiscoveredSchemaRequest) -> dict:
+def _serialize_json(value: GetDiscoveredSchemaRequest) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_schemas.types.__list_of_get_discovered_schema_version_item_input
 
         out["Events"] = (
-            capo_schemas.types.__list_of_get_discovered_schema_version_item_input.serialize_json(
+            capo_schemas.types.__list_of_get_discovered_schema_version_item_input._serialize_json(
                 value["events"]
             )
         )
     if "type" in value:
         import capo_schemas.types.type
 
-        out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
+        out["Type"] = capo_schemas.types.type._serialize_json(value["type"])
     return out

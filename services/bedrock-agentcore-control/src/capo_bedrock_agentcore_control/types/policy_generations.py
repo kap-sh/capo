@@ -11,7 +11,7 @@ PolicyGenerations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyGenerations:
+def _deserialize_json(data: list) -> PolicyGenerations:
     import capo_bedrock_agentcore_control.types.policy_generation
 
     out: PolicyGenerations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PolicyGenerations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.policy_generation.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_generation._deserialize_json(
                 item
             )
         )

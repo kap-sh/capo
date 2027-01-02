@@ -16,14 +16,14 @@ class TextResponsePart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextResponsePart:
+def _deserialize_json(data: dict) -> TextResponsePart:
     out: TextResponsePart = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
     if data.get("span") is not None:
         import capo_bedrock_agent_runtime.types.span
 
-        out["span"] = capo_bedrock_agent_runtime.types.span.deserialize_json(
+        out["span"] = capo_bedrock_agent_runtime.types.span._deserialize_json(
             data["span"]
         )
     return out

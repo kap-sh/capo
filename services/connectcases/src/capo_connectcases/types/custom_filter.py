@@ -16,12 +16,12 @@ class CustomFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomFilter) -> dict:
+def _serialize_json(value: CustomFilter) -> dict:
     out: dict = {}
     if "fields" in value:
         import capo_connectcases.types.custom_fields_filter
 
-        out["fields"] = capo_connectcases.types.custom_fields_filter.serialize_json(
+        out["fields"] = capo_connectcases.types.custom_fields_filter._serialize_json(
             value["fields"]
         )
     return out

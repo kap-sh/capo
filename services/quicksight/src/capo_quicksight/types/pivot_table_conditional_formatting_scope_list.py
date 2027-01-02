@@ -11,20 +11,20 @@ PivotTableConditionalFormattingScopeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableConditionalFormattingScopeList) -> list:
+def _serialize_json(value: PivotTableConditionalFormattingScopeList) -> list:
     import capo_quicksight.types.pivot_table_conditional_formatting_scope
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.pivot_table_conditional_formatting_scope.serialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> PivotTableConditionalFormattingScopeList:
+def _deserialize_json(data: list) -> PivotTableConditionalFormattingScopeList:
     import capo_quicksight.types.pivot_table_conditional_formatting_scope
 
     out: PivotTableConditionalFormattingScopeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> PivotTableConditionalFormattingScopeList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.pivot_table_conditional_formatting_scope.deserialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope._deserialize_json(
                 item
             )
         )

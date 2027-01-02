@@ -12,9 +12,9 @@ AnnotationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AnnotationStatus:
+def _from_query_text(text: str) -> AnnotationStatus:
     return cast(AnnotationStatus, text)
 
 
-def deserialize_query(el: Element) -> AnnotationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AnnotationStatus:
+    return _from_query_text(el.text or "")

@@ -16,13 +16,13 @@ class KafkaClusterDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KafkaClusterDescription:
+def _deserialize_json(data: dict) -> KafkaClusterDescription:
     out: KafkaClusterDescription = {}  # type: ignore[typeddict-item]
     if data.get("apacheKafkaCluster") is not None:
         import capo_kafkaconnect.types.apache_kafka_cluster_description
 
         out["apache_kafka_cluster"] = (
-            capo_kafkaconnect.types.apache_kafka_cluster_description.deserialize_json(
+            capo_kafkaconnect.types.apache_kafka_cluster_description._deserialize_json(
                 data["apacheKafkaCluster"]
             )
         )

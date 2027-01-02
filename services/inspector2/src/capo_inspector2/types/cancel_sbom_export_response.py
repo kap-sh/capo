@@ -14,7 +14,7 @@ class CancelSbomExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelSbomExportResponse:
+def _deserialize_json(data: dict) -> CancelSbomExportResponse:
     out: CancelSbomExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]

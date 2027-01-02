@@ -14,7 +14,7 @@ class SubmitAttachmentStateChangesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubmitAttachmentStateChangesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SubmitAttachmentStateChangesResponse:
     out: SubmitAttachmentStateChangesResponse = {}  # type: ignore[typeddict-item]
     if data.get("acknowledgment") is not None:
         out["acknowledgment"] = data["acknowledgment"]

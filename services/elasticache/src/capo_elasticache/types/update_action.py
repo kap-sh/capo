@@ -72,7 +72,7 @@ class UpdateAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateAction:
+def _deserialize_query(el: Element) -> UpdateAction:
     out: UpdateAction = {}  # type: ignore[typeddict-item]
     child_replication_group_id = el.find("ReplicationGroupId")
     if child_replication_group_id is not None:
@@ -88,7 +88,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.t_stamp
 
         out["service_update_release_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_service_update_release_date
             )
         )
@@ -97,7 +97,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.service_update_severity
 
         out["service_update_severity"] = (
-            capo_elasticache.types.service_update_severity.deserialize_query(
+            capo_elasticache.types.service_update_severity._deserialize_query(
                 child_service_update_severity
             )
         )
@@ -106,7 +106,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.service_update_status
 
         out["service_update_status"] = (
-            capo_elasticache.types.service_update_status.deserialize_query(
+            capo_elasticache.types.service_update_status._deserialize_query(
                 child_service_update_status
             )
         )
@@ -117,7 +117,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.t_stamp
 
         out["service_update_recommended_apply_by_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_service_update_recommended_apply_by_date
             )
         )
@@ -126,7 +126,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.service_update_type
 
         out["service_update_type"] = (
-            capo_elasticache.types.service_update_type.deserialize_query(
+            capo_elasticache.types.service_update_type._deserialize_query(
                 child_service_update_type
             )
         )
@@ -135,7 +135,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.t_stamp
 
         out["update_action_available_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_update_action_available_date
             )
         )
@@ -144,7 +144,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.update_action_status
 
         out["update_action_status"] = (
-            capo_elasticache.types.update_action_status.deserialize_query(
+            capo_elasticache.types.update_action_status._deserialize_query(
                 child_update_action_status
             )
         )
@@ -156,7 +156,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.t_stamp
 
         out["update_action_status_modified_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_update_action_status_modified_date
             )
         )
@@ -164,13 +164,15 @@ def deserialize_query(el: Element) -> UpdateAction:
     if child_sla_met is not None:
         import capo_elasticache.types.sla_met
 
-        out["sla_met"] = capo_elasticache.types.sla_met.deserialize_query(child_sla_met)
+        out["sla_met"] = capo_elasticache.types.sla_met._deserialize_query(
+            child_sla_met
+        )
     child_node_group_update_status = el.find("NodeGroupUpdateStatus")
     if child_node_group_update_status is not None:
         import capo_elasticache.types.node_group_update_status_list
 
         out["node_group_update_status"] = (
-            capo_elasticache.types.node_group_update_status_list.deserialize_query(
+            capo_elasticache.types.node_group_update_status_list._deserialize_query(
                 child_node_group_update_status
             )
         )
@@ -179,7 +181,7 @@ def deserialize_query(el: Element) -> UpdateAction:
         import capo_elasticache.types.cache_node_update_status_list
 
         out["cache_node_update_status"] = (
-            capo_elasticache.types.cache_node_update_status_list.deserialize_query(
+            capo_elasticache.types.cache_node_update_status_list._deserialize_query(
                 child_cache_node_update_status
             )
         )

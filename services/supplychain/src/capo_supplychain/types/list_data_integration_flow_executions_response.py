@@ -19,13 +19,13 @@ class ListDataIntegrationFlowExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataIntegrationFlowExecutionsResponse:
+def _deserialize_json(data: dict) -> ListDataIntegrationFlowExecutionsResponse:
     out: ListDataIntegrationFlowExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutions") is not None:
         import capo_supplychain.types.data_integration_flow_execution_list
 
         out["flow_executions"] = (
-            capo_supplychain.types.data_integration_flow_execution_list.deserialize_json(
+            capo_supplychain.types.data_integration_flow_execution_list._deserialize_json(
                 data["flowExecutions"]
             )
         )

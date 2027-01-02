@@ -36,7 +36,7 @@ class OutpostLag(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> OutpostLag:
+def _deserialize_ec2_query(el: Element) -> OutpostLag:
     out: OutpostLag = {}  # type: ignore[typeddict-item]
     child_outpost_arn = el.find("outpostArn")
     if child_outpost_arn is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> OutpostLag:
         import capo_ec2.types.local_gateway_virtual_interface_id_set
 
         out["local_gateway_virtual_interface_ids"] = (
-            capo_ec2.types.local_gateway_virtual_interface_id_set.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_virtual_interface_id_set._deserialize_ec2_query(
                 child_local_gateway_virtual_interface_ids
             )
         )
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> OutpostLag:
         import capo_ec2.types.service_link_virtual_interface_id_set
 
         out["service_link_virtual_interface_ids"] = (
-            capo_ec2.types.service_link_virtual_interface_id_set.deserialize_ec2_query(
+            capo_ec2.types.service_link_virtual_interface_id_set._deserialize_ec2_query(
                 child_service_link_virtual_interface_ids
             )
         )
@@ -76,5 +76,5 @@ def deserialize_ec2_query(el: Element) -> OutpostLag:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

@@ -96,16 +96,16 @@ class ApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_key_request
 
-            return capo_location.types.create_key_request.redact_sensitive(input_)
+            return capo_location.types.create_key_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.create_key_response.CreateKeyResponse",
         ) -> dict[str, Any]:
             import capo_location.types.create_key_response
 
-            return capo_location.types.create_key_response.redact_sensitive(output)
+            return capo_location.types.create_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateKey", redact_input=_redact_input, redact_output=_redact_output
@@ -171,9 +171,9 @@ class ApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_key_response
 
-            return capo_location.types.describe_key_response.redact_sensitive(output)
+            return capo_location.types.describe_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeKey", redact_output=_redact_output),
         )
@@ -242,16 +242,16 @@ class ApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_key_request
 
-            return capo_location.types.update_key_request.redact_sensitive(input_)
+            return capo_location.types.update_key_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.update_key_response.UpdateKeyResponse",
         ) -> dict[str, Any]:
             import capo_location.types.update_key_response
 
-            return capo_location.types.update_key_response.redact_sensitive(output)
+            return capo_location.types.update_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateKey", redact_input=_redact_input, redact_output=_redact_output
@@ -315,7 +315,7 @@ class ApiKeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_location.types.delete_key_request.DeleteKeyRequest = {
@@ -374,9 +374,9 @@ class ApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_keys_response
 
-            return capo_location.types.list_keys_response.redact_sensitive(output)
+            return capo_location.types.list_keys_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKeys", redact_output=_redact_output)
         )
         input_: capo_location.types.list_keys_request.ListKeysRequest = {}
@@ -453,16 +453,16 @@ class AsyncApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_key_request
 
-            return capo_location.types.create_key_request.redact_sensitive(input_)
+            return capo_location.types.create_key_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.create_key_response.CreateKeyResponse",
         ) -> dict[str, Any]:
             import capo_location.types.create_key_response
 
-            return capo_location.types.create_key_response.redact_sensitive(output)
+            return capo_location.types.create_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateKey", redact_input=_redact_input, redact_output=_redact_output
@@ -529,9 +529,9 @@ class AsyncApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_key_response
 
-            return capo_location.types.describe_key_response.redact_sensitive(output)
+            return capo_location.types.describe_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeKey", redact_output=_redact_output),
         )
@@ -601,16 +601,16 @@ class AsyncApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_key_request
 
-            return capo_location.types.update_key_request.redact_sensitive(input_)
+            return capo_location.types.update_key_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.update_key_response.UpdateKeyResponse",
         ) -> dict[str, Any]:
             import capo_location.types.update_key_response
 
-            return capo_location.types.update_key_response.redact_sensitive(output)
+            return capo_location.types.update_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateKey", redact_input=_redact_input, redact_output=_redact_output
@@ -675,7 +675,7 @@ class AsyncApiKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_location.types.delete_key_request.DeleteKeyRequest = {
@@ -735,9 +735,9 @@ class AsyncApiKeyResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_keys_response
 
-            return capo_location.types.list_keys_response.redact_sensitive(output)
+            return capo_location.types.list_keys_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKeys", redact_output=_redact_output)
         )
         input_: capo_location.types.list_keys_request.ListKeysRequest = {}

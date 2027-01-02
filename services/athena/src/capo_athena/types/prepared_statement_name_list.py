@@ -11,5 +11,5 @@ PreparedStatementNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreparedStatementNameList) -> list:
+def _serialize_json(value: PreparedStatementNameList) -> list:
     return list(value)

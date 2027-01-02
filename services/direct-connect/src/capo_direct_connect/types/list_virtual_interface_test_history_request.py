@@ -37,7 +37,7 @@ class ListVirtualInterfaceTestHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVirtualInterfaceTestHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListVirtualInterfaceTestHistoryRequest) -> dict:
     out: dict = {}
     if "test_id" in value:
         out["testId"] = value["test_id"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ListVirtualInterfaceTestHistoryRequest) -> dic
         import capo_direct_connect.types.bgp_peer_id_list
 
         out["bgpPeers"] = (
-            capo_direct_connect.types.bgp_peer_id_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.bgp_peer_id_list._serialize_aws_json_1_1(
                 value["bgp_peers"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: ListVirtualInterfaceTestHistoryRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVirtualInterfaceTestHistoryRequest) -> dict:
+def _serialize_cbor(value: ListVirtualInterfaceTestHistoryRequest) -> dict:
     out: dict = {}
     if "test_id" in value:
         out["testId"] = value["test_id"]
@@ -70,7 +70,7 @@ def serialize_cbor(value: ListVirtualInterfaceTestHistoryRequest) -> dict:
     if "bgp_peers" in value:
         import capo_direct_connect.types.bgp_peer_id_list
 
-        out["bgpPeers"] = capo_direct_connect.types.bgp_peer_id_list.serialize_cbor(
+        out["bgpPeers"] = capo_direct_connect.types.bgp_peer_id_list._serialize_cbor(
             value["bgp_peers"]
         )
     if "status" in value:

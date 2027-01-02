@@ -55,13 +55,13 @@ class CreateStageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStageRequest) -> dict:
+def _serialize_json(value: CreateStageRequest) -> dict:
     out: dict = {}
     if "access_log_settings" in value:
         import capo_apigatewayv2.types.access_log_settings
 
         out["accessLogSettings"] = (
-            capo_apigatewayv2.types.access_log_settings.serialize_json(
+            capo_apigatewayv2.types.access_log_settings._serialize_json(
                 value["access_log_settings"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: CreateStageRequest) -> dict:
         import capo_apigatewayv2.types.route_settings
 
         out["defaultRouteSettings"] = (
-            capo_apigatewayv2.types.route_settings.serialize_json(
+            capo_apigatewayv2.types.route_settings._serialize_json(
                 value["default_route_settings"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: CreateStageRequest) -> dict:
         import capo_apigatewayv2.types.route_settings_map
 
         out["routeSettings"] = (
-            capo_apigatewayv2.types.route_settings_map.serialize_json(
+            capo_apigatewayv2.types.route_settings_map._serialize_json(
                 value["route_settings"]
             )
         )
@@ -95,12 +95,12 @@ def serialize_json(value: CreateStageRequest) -> dict:
         import capo_apigatewayv2.types.stage_variables_map
 
         out["stageVariables"] = (
-            capo_apigatewayv2.types.stage_variables_map.serialize_json(
+            capo_apigatewayv2.types.stage_variables_map._serialize_json(
                 value["stage_variables"]
             )
         )
     if "tags" in value:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._serialize_json(value["tags"])
     return out

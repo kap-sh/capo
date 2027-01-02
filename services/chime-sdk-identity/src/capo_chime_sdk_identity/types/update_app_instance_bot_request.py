@@ -25,7 +25,7 @@ class UpdateAppInstanceBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppInstanceBotRequest) -> dict:
+def _serialize_json(value: UpdateAppInstanceBotRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Metadata"] = value["metadata"]
@@ -33,14 +33,14 @@ def serialize_json(value: UpdateAppInstanceBotRequest) -> dict:
         import capo_chime_sdk_identity.types.configuration
 
         out["Configuration"] = (
-            capo_chime_sdk_identity.types.configuration.serialize_json(
+            capo_chime_sdk_identity.types.configuration._serialize_json(
                 value["configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAppInstanceBotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAppInstanceBotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

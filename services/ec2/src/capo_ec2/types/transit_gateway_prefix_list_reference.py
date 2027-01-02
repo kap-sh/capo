@@ -39,7 +39,7 @@ class TransitGatewayPrefixListReference(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPrefixListReference:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPrefixListReference:
     out: TransitGatewayPrefixListReference = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table_id = el.find("transitGatewayRouteTableId")
     if child_transit_gateway_route_table_id is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPrefixListReference:
         import capo_ec2.types.transit_gateway_prefix_list_reference_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_prefix_list_reference_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_prefix_list_reference_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPrefixListReference:
         import capo_ec2.types.transit_gateway_prefix_list_attachment
 
         out["transit_gateway_attachment"] = (
-            capo_ec2.types.transit_gateway_prefix_list_attachment.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_prefix_list_attachment._deserialize_ec2_query(
                 child_transit_gateway_attachment
             )
         )

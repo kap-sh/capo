@@ -28,13 +28,13 @@ class UpdateStorageVirtualMachineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStorageVirtualMachineRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStorageVirtualMachineRequest) -> dict:
     out: dict = {}
     if "active_directory_configuration" in value:
         import capo_fsx.types.update_svm_active_directory_configuration
 
         out["ActiveDirectoryConfiguration"] = (
-            capo_fsx.types.update_svm_active_directory_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_svm_active_directory_configuration._serialize_aws_json_1_1(
                 value["active_directory_configuration"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_1(value: UpdateStorageVirtualMachineRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateStorageVirtualMachineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateStorageVirtualMachineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "active_directory_configuration" in value:
         import capo_fsx.types.update_svm_active_directory_configuration
 
         out["active_directory_configuration"] = (
-            capo_fsx.types.update_svm_active_directory_configuration.redact_sensitive(
+            capo_fsx.types.update_svm_active_directory_configuration._redact_sensitive(
                 value["active_directory_configuration"]
             )
         )

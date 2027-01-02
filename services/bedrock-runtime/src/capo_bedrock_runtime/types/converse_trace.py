@@ -21,13 +21,13 @@ class ConverseTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConverseTrace:
+def _deserialize_json(data: dict) -> ConverseTrace:
     out: ConverseTrace = {}  # type: ignore[typeddict-item]
     if data.get("guardrail") is not None:
         import capo_bedrock_runtime.types.guardrail_trace_assessment
 
         out["guardrail"] = (
-            capo_bedrock_runtime.types.guardrail_trace_assessment.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_trace_assessment._deserialize_json(
                 data["guardrail"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> ConverseTrace:
         import capo_bedrock_runtime.types.prompt_router_trace
 
         out["prompt_router"] = (
-            capo_bedrock_runtime.types.prompt_router_trace.deserialize_json(
+            capo_bedrock_runtime.types.prompt_router_trace._deserialize_json(
                 data["promptRouter"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConverseTrace) -> dict[str, Any]:
+def _redact_sensitive(value: ConverseTrace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "guardrail" in value:
         import capo_bedrock_runtime.types.guardrail_trace_assessment
 
         out["guardrail"] = (
-            capo_bedrock_runtime.types.guardrail_trace_assessment.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_trace_assessment._redact_sensitive(
                 value["guardrail"]
             )
         )

@@ -11,13 +11,13 @@ BatchCreateRelatedItemIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemIdentifierList) -> list:
+def _serialize_json(value: BatchCreateRelatedItemIdentifierList) -> list:
     import capo_connectcases.types.batch_create_related_item_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcases.types.batch_create_related_item_identifier.serialize_json(
+            capo_connectcases.types.batch_create_related_item_identifier._serialize_json(
                 item
             )
         )

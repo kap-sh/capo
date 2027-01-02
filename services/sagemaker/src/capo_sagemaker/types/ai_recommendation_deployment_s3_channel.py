@@ -17,7 +17,7 @@ class AIRecommendationDeploymentS3Channel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentS3Channel:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentS3Channel:
     out: AIRecommendationDeploymentS3Channel = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]

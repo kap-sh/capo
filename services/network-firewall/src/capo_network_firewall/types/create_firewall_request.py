@@ -87,7 +87,7 @@ class CreateFirewallRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
     out: dict = {}
     out["FirewallName"] = value["firewall_name"]
     out["FirewallPolicyArn"] = value["firewall_policy_arn"]
@@ -97,7 +97,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.subnet_mappings
 
         out["SubnetMappings"] = (
-            capo_network_firewall.types.subnet_mappings.serialize_aws_json_1_0(
+            capo_network_firewall.types.subnet_mappings._serialize_aws_json_1_0(
                 value["subnet_mappings"]
             )
         )
@@ -114,14 +114,14 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "encryption_configuration" in value:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.enabled_analysis_types
 
         out["EnabledAnalysisTypes"] = (
-            capo_network_firewall.types.enabled_analysis_types.serialize_aws_json_1_0(
+            capo_network_firewall.types.enabled_analysis_types._serialize_aws_json_1_0(
                 value["enabled_analysis_types"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.availability_zone_mappings
 
         out["AvailabilityZoneMappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.serialize_aws_json_1_0(
+            capo_network_firewall.types.availability_zone_mappings._serialize_aws_json_1_0(
                 value["availability_zone_mappings"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.igw_firewall_configuration
 
         out["IgwFirewallConfiguration"] = (
-            capo_network_firewall.types.igw_firewall_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.igw_firewall_configuration._serialize_aws_json_1_0(
                 value["igw_firewall_configuration"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
         out["NatGatewayCreateMappings"] = (
-            capo_network_firewall.types.nat_gateway_create_mappings_list.serialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_create_mappings_list._serialize_aws_json_1_0(
                 value["nat_gateway_create_mappings"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.proxy_settings
 
         out["ProxySettings"] = (
-            capo_network_firewall.types.proxy_settings.serialize_aws_json_1_0(
+            capo_network_firewall.types.proxy_settings._serialize_aws_json_1_0(
                 value["proxy_settings"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.vpc_endpoint
 
         out["VpcEndpoint"] = (
-            capo_network_firewall.types.vpc_endpoint.serialize_aws_json_1_0(
+            capo_network_firewall.types.vpc_endpoint._serialize_aws_json_1_0(
                 value["vpc_endpoint"]
             )
         )
@@ -183,7 +183,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.transparent_filtering_nat_scope
 
         out["TransparentFilteringNatScope"] = (
-            capo_network_firewall.types.transparent_filtering_nat_scope.serialize_aws_json_1_0(
+            capo_network_firewall.types.transparent_filtering_nat_scope._serialize_aws_json_1_0(
                 value["transparent_filtering_nat_scope"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_aws_json_1_0(value: CreateFirewallRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFirewallRequest) -> dict:
+def _serialize_cbor(value: CreateFirewallRequest) -> dict:
     out: dict = {}
     out["FirewallName"] = value["firewall_name"]
     out["FirewallPolicyArn"] = value["firewall_policy_arn"]
@@ -201,7 +201,7 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.subnet_mappings
 
         out["SubnetMappings"] = (
-            capo_network_firewall.types.subnet_mappings.serialize_cbor(
+            capo_network_firewall.types.subnet_mappings._serialize_cbor(
                 value["subnet_mappings"]
             )
         )
@@ -218,12 +218,14 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     if "encryption_configuration" in value:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
@@ -231,7 +233,7 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.enabled_analysis_types
 
         out["EnabledAnalysisTypes"] = (
-            capo_network_firewall.types.enabled_analysis_types.serialize_cbor(
+            capo_network_firewall.types.enabled_analysis_types._serialize_cbor(
                 value["enabled_analysis_types"]
             )
         )
@@ -241,7 +243,7 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.availability_zone_mappings
 
         out["AvailabilityZoneMappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.serialize_cbor(
+            capo_network_firewall.types.availability_zone_mappings._serialize_cbor(
                 value["availability_zone_mappings"]
             )
         )
@@ -253,7 +255,7 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.igw_firewall_configuration
 
         out["IgwFirewallConfiguration"] = (
-            capo_network_firewall.types.igw_firewall_configuration.serialize_cbor(
+            capo_network_firewall.types.igw_firewall_configuration._serialize_cbor(
                 value["igw_firewall_configuration"]
             )
         )
@@ -261,7 +263,7 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
         out["NatGatewayCreateMappings"] = (
-            capo_network_firewall.types.nat_gateway_create_mappings_list.serialize_cbor(
+            capo_network_firewall.types.nat_gateway_create_mappings_list._serialize_cbor(
                 value["nat_gateway_create_mappings"]
             )
         )
@@ -269,21 +271,21 @@ def serialize_cbor(value: CreateFirewallRequest) -> dict:
         import capo_network_firewall.types.proxy_settings
 
         out["ProxySettings"] = (
-            capo_network_firewall.types.proxy_settings.serialize_cbor(
+            capo_network_firewall.types.proxy_settings._serialize_cbor(
                 value["proxy_settings"]
             )
         )
     if "vpc_endpoint" in value:
         import capo_network_firewall.types.vpc_endpoint
 
-        out["VpcEndpoint"] = capo_network_firewall.types.vpc_endpoint.serialize_cbor(
+        out["VpcEndpoint"] = capo_network_firewall.types.vpc_endpoint._serialize_cbor(
             value["vpc_endpoint"]
         )
     if "transparent_filtering_nat_scope" in value:
         import capo_network_firewall.types.transparent_filtering_nat_scope
 
         out["TransparentFilteringNatScope"] = (
-            capo_network_firewall.types.transparent_filtering_nat_scope.serialize_cbor(
+            capo_network_firewall.types.transparent_filtering_nat_scope._serialize_cbor(
                 value["transparent_filtering_nat_scope"]
             )
         )

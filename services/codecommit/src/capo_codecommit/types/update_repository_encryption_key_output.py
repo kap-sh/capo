@@ -19,7 +19,7 @@ class UpdateRepositoryEncryptionKeyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryEncryptionKeyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryEncryptionKeyOutput:
     out: UpdateRepositoryEncryptionKeyOutput = {}  # type: ignore[typeddict-item]
     if data.get("repositoryId") is not None:
         out["repository_id"] = data["repositoryId"]

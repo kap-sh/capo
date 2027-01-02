@@ -18,13 +18,13 @@ class DescribeDeliveryStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryStreamOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryStreamOutput:
     out: DescribeDeliveryStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryStreamDescription") is not None:
         import capo_firehose.types.delivery_stream_description
 
         out["delivery_stream_description"] = (
-            capo_firehose.types.delivery_stream_description.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_description._deserialize_aws_json_1_1(
                 data["DeliveryStreamDescription"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryStreamOutput:
     return out
 
 
-def redact_sensitive(value: DescribeDeliveryStreamOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDeliveryStreamOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delivery_stream_description" in value:
         import capo_firehose.types.delivery_stream_description
 
         out["delivery_stream_description"] = (
-            capo_firehose.types.delivery_stream_description.redact_sensitive(
+            capo_firehose.types.delivery_stream_description._redact_sensitive(
                 value["delivery_stream_description"]
             )
         )

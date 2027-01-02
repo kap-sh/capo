@@ -16,23 +16,23 @@ class ControlPlaneScalingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlaneScalingConfig) -> dict:
+def _serialize_json(value: ControlPlaneScalingConfig) -> dict:
     out: dict = {}
     if "tier" in value:
         import capo_eks.types.provisioned_control_plane_tier
 
-        out["tier"] = capo_eks.types.provisioned_control_plane_tier.serialize_json(
+        out["tier"] = capo_eks.types.provisioned_control_plane_tier._serialize_json(
             value["tier"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ControlPlaneScalingConfig:
+def _deserialize_json(data: dict) -> ControlPlaneScalingConfig:
     out: ControlPlaneScalingConfig = {}  # type: ignore[typeddict-item]
     if data.get("tier") is not None:
         import capo_eks.types.provisioned_control_plane_tier
 
-        out["tier"] = capo_eks.types.provisioned_control_plane_tier.deserialize_json(
+        out["tier"] = capo_eks.types.provisioned_control_plane_tier._deserialize_json(
             data["tier"]
         )
     return out

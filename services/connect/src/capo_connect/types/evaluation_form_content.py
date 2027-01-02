@@ -61,7 +61,7 @@ class EvaluationFormContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationFormContent:
+def _deserialize_json(data: dict) -> EvaluationFormContent:
     out: EvaluationFormContent = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormVersion") is not None:
         out["evaluation_form_version"] = data["EvaluationFormVersion"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> EvaluationFormContent:
     if data.get("Items") is not None:
         import capo_connect.types.evaluation_form_items_list
 
-        out["items"] = capo_connect.types.evaluation_form_items_list.deserialize_json(
+        out["items"] = capo_connect.types.evaluation_form_items_list._deserialize_json(
             data["Items"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> EvaluationFormContent:
         import capo_connect.types.evaluation_form_scoring_strategy
 
         out["scoring_strategy"] = (
-            capo_connect.types.evaluation_form_scoring_strategy.deserialize_json(
+            capo_connect.types.evaluation_form_scoring_strategy._deserialize_json(
                 data["ScoringStrategy"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> EvaluationFormContent:
         import capo_connect.types.evaluation_form_auto_evaluation_configuration
 
         out["auto_evaluation_configuration"] = (
-            capo_connect.types.evaluation_form_auto_evaluation_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_auto_evaluation_configuration._deserialize_json(
                 data["AutoEvaluationConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> EvaluationFormContent:
         import capo_connect.types.evaluation_form_target_configuration
 
         out["target_configuration"] = (
-            capo_connect.types.evaluation_form_target_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_target_configuration._deserialize_json(
                 data["TargetConfiguration"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> EvaluationFormContent:
         import capo_connect.types.evaluation_form_language_configuration
 
         out["language_configuration"] = (
-            capo_connect.types.evaluation_form_language_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_language_configuration._deserialize_json(
                 data["LanguageConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> EvaluationFormContent:
         import capo_connect.types.evaluation_review_configuration
 
         out["review_configuration"] = (
-            capo_connect.types.evaluation_review_configuration.deserialize_json(
+            capo_connect.types.evaluation_review_configuration._deserialize_json(
                 data["ReviewConfiguration"]
             )
         )

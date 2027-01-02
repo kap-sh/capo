@@ -93,7 +93,7 @@ class NotificationConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateNotificationConfiguration")
         )
         input_: capo_notifications.types.create_notification_configuration_request.CreateNotificationConfigurationRequest = {
@@ -160,7 +160,7 @@ class NotificationConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_notifications.types.update_notification_configuration_request.UpdateNotificationConfigurationRequest = {
@@ -215,7 +215,7 @@ class NotificationConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNotificationConfiguration")
         )
         input_: capo_notifications.types.get_notification_configuration_request.GetNotificationConfigurationRequest = {
@@ -265,7 +265,7 @@ class NotificationConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_notifications.types.delete_notification_configuration_request.DeleteNotificationConfigurationRequest = {
@@ -327,7 +327,7 @@ class NotificationConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationConfigurations")
         )
         input_: capo_notifications.types.list_notification_configurations_request.ListNotificationConfigurationsRequest = {}
@@ -401,7 +401,7 @@ class AsyncNotificationConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateNotificationConfiguration")
         )
         input_: capo_notifications.types.create_notification_configuration_request.CreateNotificationConfigurationRequest = {
@@ -469,7 +469,7 @@ class AsyncNotificationConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_notifications.types.update_notification_configuration_request.UpdateNotificationConfigurationRequest = {
@@ -525,7 +525,7 @@ class AsyncNotificationConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNotificationConfiguration")
         )
         input_: capo_notifications.types.get_notification_configuration_request.GetNotificationConfigurationRequest = {
@@ -576,7 +576,7 @@ class AsyncNotificationConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_notifications.types.delete_notification_configuration_request.DeleteNotificationConfigurationRequest = {
@@ -639,7 +639,7 @@ class AsyncNotificationConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationConfigurations")
         )
         input_: capo_notifications.types.list_notification_configurations_request.ListNotificationConfigurationsRequest = {}

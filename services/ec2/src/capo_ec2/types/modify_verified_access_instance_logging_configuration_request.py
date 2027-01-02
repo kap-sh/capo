@@ -27,7 +27,7 @@ class ModifyVerifiedAccessInstanceLoggingConfigurationRequest(TypedDict, closed=
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVerifiedAccessInstanceLoggingConfigurationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -43,7 +43,7 @@ def serialize_ec2_query(
     if "access_logs" in value:
         import capo_ec2.types.verified_access_log_options
 
-        capo_ec2.types.verified_access_log_options.serialize_ec2_query(
+        capo_ec2.types.verified_access_log_options._serialize_ec2_query(
             value["access_logs"], pairs, f"{key_prefix}AccessLogs"
         )
     if "dry_run" in value:

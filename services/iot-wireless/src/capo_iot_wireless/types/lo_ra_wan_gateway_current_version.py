@@ -16,13 +16,13 @@ class LoRaWANGatewayCurrentVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANGatewayCurrentVersion:
+def _deserialize_json(data: dict) -> LoRaWANGatewayCurrentVersion:
     out: LoRaWANGatewayCurrentVersion = {}  # type: ignore[typeddict-item]
     if data.get("CurrentVersion") is not None:
         import capo_iot_wireless.types.lo_ra_wan_gateway_version
 
         out["current_version"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_gateway_version._deserialize_json(
                 data["CurrentVersion"]
             )
         )

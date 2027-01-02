@@ -24,7 +24,7 @@ class WabaSetupFinalization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WabaSetupFinalization) -> dict:
+def _serialize_json(value: WabaSetupFinalization) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -32,12 +32,12 @@ def serialize_json(value: WabaSetupFinalization) -> dict:
         import capo_socialmessaging.types.whats_app_business_account_event_destinations
 
         out["eventDestinations"] = (
-            capo_socialmessaging.types.whats_app_business_account_event_destinations.serialize_json(
+            capo_socialmessaging.types.whats_app_business_account_event_destinations._serialize_json(
                 value["event_destinations"]
             )
         )
     if "tags" in value:
         import capo_socialmessaging.types.tag_list
 
-        out["tags"] = capo_socialmessaging.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_socialmessaging.types.tag_list._serialize_json(value["tags"])
     return out

@@ -16,13 +16,13 @@ class NetworkFrameworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkFrameworkConfiguration) -> dict:
+def _serialize_json(value: NetworkFrameworkConfiguration) -> dict:
     out: dict = {}
     if "fabric" in value:
         import capo_managedblockchain.types.network_fabric_configuration
 
         out["Fabric"] = (
-            capo_managedblockchain.types.network_fabric_configuration.serialize_json(
+            capo_managedblockchain.types.network_fabric_configuration._serialize_json(
                 value["fabric"]
             )
         )

@@ -11,18 +11,20 @@ PurchaseOrderDataSources: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PurchaseOrderDataSources) -> list:
+def _serialize_aws_json_1_0(value: PurchaseOrderDataSources) -> list:
     import capo_invoicing.types.purchase_order_data_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_invoicing.types.purchase_order_data_source.serialize_aws_json_1_0(item)
+            capo_invoicing.types.purchase_order_data_source._serialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> PurchaseOrderDataSources:
+def _deserialize_aws_json_1_0(data: list) -> PurchaseOrderDataSources:
     import capo_invoicing.types.purchase_order_data_source
 
     out: PurchaseOrderDataSources = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> PurchaseOrderDataSources:
         if item is None:
             continue
         out.append(
-            capo_invoicing.types.purchase_order_data_source.deserialize_aws_json_1_0(
+            capo_invoicing.types.purchase_order_data_source._deserialize_aws_json_1_0(
                 item
             )
         )

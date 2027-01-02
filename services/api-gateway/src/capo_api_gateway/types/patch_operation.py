@@ -21,12 +21,12 @@ PatchOperation = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatchOperation) -> dict:
+def _serialize_json(value: PatchOperation) -> dict:
     out: dict = {}
     if "op" in value:
         import capo_api_gateway.types.op
 
-        out["op"] = capo_api_gateway.types.op.serialize_json(value["op"])
+        out["op"] = capo_api_gateway.types.op._serialize_json(value["op"])
     if "path" in value:
         out["path"] = value["path"]
     if "value" in value:

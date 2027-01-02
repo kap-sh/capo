@@ -27,13 +27,13 @@ class UpdateTrustStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTrustStoreRequest) -> dict:
+def _serialize_json(value: UpdateTrustStoreRequest) -> dict:
     out: dict = {}
     if "certificates_to_add" in value:
         import capo_workspaces_web.types.certificate_list
 
         out["certificatesToAdd"] = (
-            capo_workspaces_web.types.certificate_list.serialize_json(
+            capo_workspaces_web.types.certificate_list._serialize_json(
                 value["certificates_to_add"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateTrustStoreRequest) -> dict:
         import capo_workspaces_web.types.certificate_thumbprint_list
 
         out["certificatesToDelete"] = (
-            capo_workspaces_web.types.certificate_thumbprint_list.serialize_json(
+            capo_workspaces_web.types.certificate_thumbprint_list._serialize_json(
                 value["certificates_to_delete"]
             )
         )

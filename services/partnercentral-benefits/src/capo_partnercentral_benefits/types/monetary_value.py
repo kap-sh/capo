@@ -16,7 +16,7 @@ class MonetaryValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MonetaryValue:
+def _deserialize_aws_json_1_0(data: dict) -> MonetaryValue:
     out: MonetaryValue = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:
         out["amount"] = data["Amount"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> MonetaryValue:
         import capo_partnercentral_benefits.types.currency_code
 
         out["currency_code"] = (
-            capo_partnercentral_benefits.types.currency_code.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.currency_code._deserialize_aws_json_1_0(
                 data["CurrencyCode"]
             )
         )

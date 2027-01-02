@@ -19,20 +19,20 @@ class DimensionMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionMapping) -> dict:
+def _serialize_aws_json_1_0(value: DimensionMapping) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_timestream_query.types.dimension_value_type
 
     out["DimensionValueType"] = (
-        capo_timestream_query.types.dimension_value_type.serialize_aws_json_1_0(
+        capo_timestream_query.types.dimension_value_type._serialize_aws_json_1_0(
             value["dimension_value_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DimensionMapping:
+def _deserialize_aws_json_1_0(data: dict) -> DimensionMapping:
     out: DimensionMapping = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> DimensionMapping:
         import capo_timestream_query.types.dimension_value_type
 
         out["dimension_value_type"] = (
-            capo_timestream_query.types.dimension_value_type.deserialize_aws_json_1_0(
+            capo_timestream_query.types.dimension_value_type._deserialize_aws_json_1_0(
                 data["DimensionValueType"]
             )
         )

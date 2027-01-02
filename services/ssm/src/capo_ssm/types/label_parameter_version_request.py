@@ -22,14 +22,14 @@ class LabelParameterVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelParameterVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: LabelParameterVersionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "parameter_version" in value:
         out["ParameterVersion"] = value["parameter_version"]
     import capo_ssm.types.parameter_label_list
 
-    out["Labels"] = capo_ssm.types.parameter_label_list.serialize_aws_json_1_1(
+    out["Labels"] = capo_ssm.types.parameter_label_list._serialize_aws_json_1_1(
         value["labels"]
     )
     return out

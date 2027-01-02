@@ -28,7 +28,7 @@ class RegisteredMCPServerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredMCPServerDetails:
+def _deserialize_json(data: dict) -> RegisteredMCPServerDetails:
     out: RegisteredMCPServerDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RegisteredMCPServerDetails:
         import capo_devops_agent.types.mcp_server_authorization_method
 
         out["authorization_method"] = (
-            capo_devops_agent.types.mcp_server_authorization_method.deserialize_json(
+            capo_devops_agent.types.mcp_server_authorization_method._deserialize_json(
                 data["authorizationMethod"]
             )
         )
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> RegisteredMCPServerDetails:
         import capo_devops_agent.types.custom_header_names
 
         out["custom_header_names"] = (
-            capo_devops_agent.types.custom_header_names.deserialize_json(
+            capo_devops_agent.types.custom_header_names._deserialize_json(
                 data["customHeaderNames"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RegisteredMCPServerDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RegisteredMCPServerDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

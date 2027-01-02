@@ -36,7 +36,7 @@ class GetWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowRunResponse:
+def _deserialize_json(data: dict) -> GetWorkflowRunResponse:
     out: GetWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:
         out["space_name"] = data["spaceName"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetWorkflowRunResponse:
         import capo_codecatalyst.types.workflow_run_status_reasons
 
         out["status_reasons"] = (
-            capo_codecatalyst.types.workflow_run_status_reasons.deserialize_json(
+            capo_codecatalyst.types.workflow_run_status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )

@@ -67,13 +67,13 @@ class AudioDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioDescription) -> dict:
+def _serialize_json(value: AudioDescription) -> dict:
     out: dict = {}
     if "audio_channel_tagging_settings" in value:
         import capo_mediaconvert.types.audio_channel_tagging_settings
 
         out["audioChannelTaggingSettings"] = (
-            capo_mediaconvert.types.audio_channel_tagging_settings.serialize_json(
+            capo_mediaconvert.types.audio_channel_tagging_settings._serialize_json(
                 value["audio_channel_tagging_settings"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_mediaconvert.types.audio_normalization_settings
 
         out["audioNormalizationSettings"] = (
-            capo_mediaconvert.types.audio_normalization_settings.serialize_json(
+            capo_mediaconvert.types.audio_normalization_settings._serialize_json(
                 value["audio_normalization_settings"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_mediaconvert.types.audio_pitch_correction_settings
 
         out["audioPitchCorrectionSettings"] = (
-            capo_mediaconvert.types.audio_pitch_correction_settings.serialize_json(
+            capo_mediaconvert.types.audio_pitch_correction_settings._serialize_json(
                 value["audio_pitch_correction_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_mediaconvert.types.audio_type_control
 
         out["audioTypeControl"] = (
-            capo_mediaconvert.types.audio_type_control.serialize_json(
+            capo_mediaconvert.types.audio_type_control._serialize_json(
                 value["audio_type_control"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_mediaconvert.types.audio_codec_settings
 
         out["codecSettings"] = (
-            capo_mediaconvert.types.audio_codec_settings.serialize_json(
+            capo_mediaconvert.types.audio_codec_settings._serialize_json(
                 value["codec_settings"]
             )
         )
@@ -118,21 +118,21 @@ def serialize_json(value: AudioDescription) -> dict:
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "language_code_control" in value:
         import capo_mediaconvert.types.audio_language_code_control
 
         out["languageCodeControl"] = (
-            capo_mediaconvert.types.audio_language_code_control.serialize_json(
+            capo_mediaconvert.types.audio_language_code_control._serialize_json(
                 value["language_code_control"]
             )
         )
     if "remix_settings" in value:
         import capo_mediaconvert.types.remix_settings
 
-        out["remixSettings"] = capo_mediaconvert.types.remix_settings.serialize_json(
+        out["remixSettings"] = capo_mediaconvert.types.remix_settings._serialize_json(
             value["remix_settings"]
         )
     if "stream_name" in value:
@@ -140,13 +140,13 @@ def serialize_json(value: AudioDescription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioDescription:
+def _deserialize_json(data: dict) -> AudioDescription:
     out: AudioDescription = {}  # type: ignore[typeddict-item]
     if data.get("audioChannelTaggingSettings") is not None:
         import capo_mediaconvert.types.audio_channel_tagging_settings
 
         out["audio_channel_tagging_settings"] = (
-            capo_mediaconvert.types.audio_channel_tagging_settings.deserialize_json(
+            capo_mediaconvert.types.audio_channel_tagging_settings._deserialize_json(
                 data["audioChannelTaggingSettings"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_mediaconvert.types.audio_normalization_settings
 
         out["audio_normalization_settings"] = (
-            capo_mediaconvert.types.audio_normalization_settings.deserialize_json(
+            capo_mediaconvert.types.audio_normalization_settings._deserialize_json(
                 data["audioNormalizationSettings"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_mediaconvert.types.audio_pitch_correction_settings
 
         out["audio_pitch_correction_settings"] = (
-            capo_mediaconvert.types.audio_pitch_correction_settings.deserialize_json(
+            capo_mediaconvert.types.audio_pitch_correction_settings._deserialize_json(
                 data["audioPitchCorrectionSettings"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_mediaconvert.types.audio_type_control
 
         out["audio_type_control"] = (
-            capo_mediaconvert.types.audio_type_control.deserialize_json(
+            capo_mediaconvert.types.audio_type_control._deserialize_json(
                 data["audioTypeControl"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_mediaconvert.types.audio_codec_settings
 
         out["codec_settings"] = (
-            capo_mediaconvert.types.audio_codec_settings.deserialize_json(
+            capo_mediaconvert.types.audio_codec_settings._deserialize_json(
                 data["codecSettings"]
             )
         )
@@ -191,22 +191,24 @@ def deserialize_json(data: dict) -> AudioDescription:
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("languageCodeControl") is not None:
         import capo_mediaconvert.types.audio_language_code_control
 
         out["language_code_control"] = (
-            capo_mediaconvert.types.audio_language_code_control.deserialize_json(
+            capo_mediaconvert.types.audio_language_code_control._deserialize_json(
                 data["languageCodeControl"]
             )
         )
     if data.get("remixSettings") is not None:
         import capo_mediaconvert.types.remix_settings
 
-        out["remix_settings"] = capo_mediaconvert.types.remix_settings.deserialize_json(
-            data["remixSettings"]
+        out["remix_settings"] = (
+            capo_mediaconvert.types.remix_settings._deserialize_json(
+                data["remixSettings"]
+            )
         )
     if data.get("streamName") is not None:
         out["stream_name"] = data["streamName"]

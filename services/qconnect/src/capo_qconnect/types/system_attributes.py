@@ -25,7 +25,7 @@ class SystemAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemAttributes) -> dict:
+def _serialize_json(value: SystemAttributes) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -33,7 +33,7 @@ def serialize_json(value: SystemAttributes) -> dict:
         import capo_qconnect.types.system_endpoint_attributes
 
         out["customerEndpoint"] = (
-            capo_qconnect.types.system_endpoint_attributes.serialize_json(
+            capo_qconnect.types.system_endpoint_attributes._serialize_json(
                 value["customer_endpoint"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: SystemAttributes) -> dict:
         import capo_qconnect.types.system_endpoint_attributes
 
         out["systemEndpoint"] = (
-            capo_qconnect.types.system_endpoint_attributes.serialize_json(
+            capo_qconnect.types.system_endpoint_attributes._serialize_json(
                 value["system_endpoint"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SystemAttributes:
+def _deserialize_json(data: dict) -> SystemAttributes:
     out: SystemAttributes = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SystemAttributes:
         import capo_qconnect.types.system_endpoint_attributes
 
         out["customer_endpoint"] = (
-            capo_qconnect.types.system_endpoint_attributes.deserialize_json(
+            capo_qconnect.types.system_endpoint_attributes._deserialize_json(
                 data["customerEndpoint"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> SystemAttributes:
         import capo_qconnect.types.system_endpoint_attributes
 
         out["system_endpoint"] = (
-            capo_qconnect.types.system_endpoint_attributes.deserialize_json(
+            capo_qconnect.types.system_endpoint_attributes._deserialize_json(
                 data["systemEndpoint"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SystemAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: SystemAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: SystemAttributes) -> dict[str, Any]:
         import capo_qconnect.types.system_endpoint_attributes
 
         out["customer_endpoint"] = (
-            capo_qconnect.types.system_endpoint_attributes.redact_sensitive(
+            capo_qconnect.types.system_endpoint_attributes._redact_sensitive(
                 value["customer_endpoint"]
             )
         )
@@ -87,7 +87,7 @@ def redact_sensitive(value: SystemAttributes) -> dict[str, Any]:
         import capo_qconnect.types.system_endpoint_attributes
 
         out["system_endpoint"] = (
-            capo_qconnect.types.system_endpoint_attributes.redact_sensitive(
+            capo_qconnect.types.system_endpoint_attributes._redact_sensitive(
                 value["system_endpoint"]
             )
         )

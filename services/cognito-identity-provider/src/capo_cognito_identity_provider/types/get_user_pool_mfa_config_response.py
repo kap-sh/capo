@@ -36,13 +36,13 @@ class GetUserPoolMfaConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUserPoolMfaConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUserPoolMfaConfigResponse:
     out: GetUserPoolMfaConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("SmsMfaConfiguration") is not None:
         import capo_cognito_identity_provider.types.sms_mfa_config_type
 
         out["sms_mfa_configuration"] = (
-            capo_cognito_identity_provider.types.sms_mfa_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.sms_mfa_config_type._deserialize_aws_json_1_1(
                 data["SmsMfaConfiguration"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserPoolMfaConfigResponse:
         import capo_cognito_identity_provider.types.software_token_mfa_config_type
 
         out["software_token_mfa_configuration"] = (
-            capo_cognito_identity_provider.types.software_token_mfa_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.software_token_mfa_config_type._deserialize_aws_json_1_1(
                 data["SoftwareTokenMfaConfiguration"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserPoolMfaConfigResponse:
         import capo_cognito_identity_provider.types.email_mfa_config_type
 
         out["email_mfa_configuration"] = (
-            capo_cognito_identity_provider.types.email_mfa_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.email_mfa_config_type._deserialize_aws_json_1_1(
                 data["EmailMfaConfiguration"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserPoolMfaConfigResponse:
         import capo_cognito_identity_provider.types.user_pool_mfa_type
 
         out["mfa_configuration"] = (
-            capo_cognito_identity_provider.types.user_pool_mfa_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_mfa_type._deserialize_aws_json_1_1(
                 data["MfaConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserPoolMfaConfigResponse:
         import capo_cognito_identity_provider.types.web_authn_configuration_type
 
         out["web_authn_configuration"] = (
-            capo_cognito_identity_provider.types.web_authn_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_configuration_type._deserialize_aws_json_1_1(
                 data["WebAuthnConfiguration"]
             )
         )

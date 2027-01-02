@@ -30,7 +30,7 @@ class DBStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DBStorageConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DBStorageConfiguration:
     out: DBStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:
         out["storage_type"] = data["storageType"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> DBStorageConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DBStorageConfiguration:
+def _deserialize_cbor(data: dict) -> DBStorageConfiguration:
     out: DBStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:
         out["storage_type"] = data["storageType"]

@@ -44,7 +44,7 @@ class GetNotebookExportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNotebookExportOutput:
+def _deserialize_json(data: dict) -> GetNotebookExportOutput:
     out: GetNotebookExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetNotebookExportOutput:
     if data.get("fileFormat") is not None:
         import capo_datazone.types.file_format
 
-        out["file_format"] = capo_datazone.types.file_format.deserialize_json(
+        out["file_format"] = capo_datazone.types.file_format._deserialize_json(
             data["fileFormat"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetNotebookExportOutput:
     if data.get("status") is not None:
         import capo_datazone.types.notebook_export_status
 
-        out["status"] = capo_datazone.types.notebook_export_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_export_status._deserialize_json(
             data["status"]
         )
     else:
@@ -89,25 +89,25 @@ def deserialize_json(data: dict) -> GetNotebookExportOutput:
     if data.get("outputLocation") is not None:
         import capo_datazone.types.output_location
 
-        out["output_location"] = capo_datazone.types.output_location.deserialize_json(
+        out["output_location"] = capo_datazone.types.output_location._deserialize_json(
             data["outputLocation"]
         )
     if data.get("error") is not None:
         import capo_datazone.types.notebook_export_error
 
-        out["error"] = capo_datazone.types.notebook_export_error.deserialize_json(
+        out["error"] = capo_datazone.types.notebook_export_error._deserialize_json(
             data["error"]
         )
     if data.get("completedAt") is not None:
         import capo_datazone.types.completed_at
 
-        out["completed_at"] = capo_datazone.types.completed_at.deserialize_json(
+        out["completed_at"] = capo_datazone.types.completed_at._deserialize_json(
             data["completedAt"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -115,12 +115,12 @@ def deserialize_json(data: dict) -> GetNotebookExportOutput:
     return out
 
 
-def redact_sensitive(value: GetNotebookExportOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetNotebookExportOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output_location" in value:
         import capo_datazone.types.output_location
 
-        out["output_location"] = capo_datazone.types.output_location.redact_sensitive(
+        out["output_location"] = capo_datazone.types.output_location._redact_sensitive(
             value["output_location"]
         )
     return out

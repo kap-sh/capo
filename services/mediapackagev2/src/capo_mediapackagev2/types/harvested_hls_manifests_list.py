@@ -11,18 +11,18 @@ HarvestedHlsManifestsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestedHlsManifestsList) -> list:
+def _serialize_json(value: HarvestedHlsManifestsList) -> list:
     import capo_mediapackagev2.types.harvested_hls_manifest
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediapackagev2.types.harvested_hls_manifest.serialize_json(item)
+            capo_mediapackagev2.types.harvested_hls_manifest._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> HarvestedHlsManifestsList:
+def _deserialize_json(data: list) -> HarvestedHlsManifestsList:
     import capo_mediapackagev2.types.harvested_hls_manifest
 
     out: HarvestedHlsManifestsList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> HarvestedHlsManifestsList:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.harvested_hls_manifest.deserialize_json(item)
+            capo_mediapackagev2.types.harvested_hls_manifest._deserialize_json(item)
         )
     return out

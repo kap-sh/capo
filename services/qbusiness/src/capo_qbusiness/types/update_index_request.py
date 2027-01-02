@@ -33,7 +33,7 @@ class UpdateIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexRequest) -> dict:
+def _serialize_json(value: UpdateIndexRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateIndexRequest) -> dict:
         import capo_qbusiness.types.index_capacity_configuration
 
         out["capacityConfiguration"] = (
-            capo_qbusiness.types.index_capacity_configuration.serialize_json(
+            capo_qbusiness.types.index_capacity_configuration._serialize_json(
                 value["capacity_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateIndexRequest) -> dict:
         import capo_qbusiness.types.document_attribute_configurations
 
         out["documentAttributeConfigurations"] = (
-            capo_qbusiness.types.document_attribute_configurations.serialize_json(
+            capo_qbusiness.types.document_attribute_configurations._serialize_json(
                 value["document_attribute_configurations"]
             )
         )

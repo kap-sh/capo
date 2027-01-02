@@ -16,17 +16,17 @@ S3CannedAccessControlList: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: S3CannedAccessControlList) -> str:
+def _to_xml_text(value: S3CannedAccessControlList) -> str:
     return value
 
 
-def from_xml_text(text: str) -> S3CannedAccessControlList:
+def _from_xml_text(text: str) -> S3CannedAccessControlList:
     return cast(S3CannedAccessControlList, text)
 
 
-def serialize_xml(value: S3CannedAccessControlList, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: S3CannedAccessControlList, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> S3CannedAccessControlList:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> S3CannedAccessControlList:
+    return _from_xml_text(el.text or "")

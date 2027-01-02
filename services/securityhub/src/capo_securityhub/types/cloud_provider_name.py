@@ -10,9 +10,9 @@ CloudProviderName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudProviderName) -> str:
+def _serialize_json(value: CloudProviderName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CloudProviderName:
+def _deserialize_json(data: str) -> CloudProviderName:
     return cast(CloudProviderName, data)

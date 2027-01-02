@@ -10,9 +10,9 @@ AssignmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssignmentStatus) -> str:
+def _serialize_json(value: AssignmentStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssignmentStatus:
+def _deserialize_json(data: str) -> AssignmentStatus:
     return cast(AssignmentStatus, data)

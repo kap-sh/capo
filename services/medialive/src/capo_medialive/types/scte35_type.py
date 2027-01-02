@@ -11,9 +11,9 @@ Scte35Type: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35Type) -> str:
+def _serialize_json(value: Scte35Type) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35Type:
+def _deserialize_json(data: str) -> Scte35Type:
     return cast(Scte35Type, data)

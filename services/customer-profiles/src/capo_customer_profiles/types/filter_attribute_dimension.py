@@ -19,30 +19,30 @@ class FilterAttributeDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterAttributeDimension) -> dict:
+def _serialize_json(value: FilterAttributeDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.filter_dimension_type
 
     out["DimensionType"] = (
-        capo_customer_profiles.types.filter_dimension_type.serialize_json(
+        capo_customer_profiles.types.filter_dimension_type._serialize_json(
             value["dimension_type"]
         )
     )
     import capo_customer_profiles.types.value_list
 
-    out["Values"] = capo_customer_profiles.types.value_list.serialize_json(
+    out["Values"] = capo_customer_profiles.types.value_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FilterAttributeDimension:
+def _deserialize_json(data: dict) -> FilterAttributeDimension:
     out: FilterAttributeDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionType") is not None:
         import capo_customer_profiles.types.filter_dimension_type
 
         out["dimension_type"] = (
-            capo_customer_profiles.types.filter_dimension_type.deserialize_json(
+            capo_customer_profiles.types.filter_dimension_type._deserialize_json(
                 data["DimensionType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> FilterAttributeDimension:
     if data.get("Values") is not None:
         import capo_customer_profiles.types.value_list
 
-        out["values"] = capo_customer_profiles.types.value_list.deserialize_json(
+        out["values"] = capo_customer_profiles.types.value_list._deserialize_json(
             data["Values"]
         )
     else:

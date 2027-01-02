@@ -20,18 +20,18 @@ class UpdateContainerInstancesStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContainerInstancesStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContainerInstancesStateRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.string_list
 
-    out["containerInstances"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["containerInstances"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["container_instances"]
     )
     import capo_ecs.types.container_instance_status
 
-    out["status"] = capo_ecs.types.container_instance_status.serialize_aws_json_1_1(
+    out["status"] = capo_ecs.types.container_instance_status._serialize_aws_json_1_1(
         value["status"]
     )
     return out

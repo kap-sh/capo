@@ -11,9 +11,9 @@ MatchingKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingKeys) -> list:
+def _serialize_json(value: MatchingKeys) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MatchingKeys:
+def _deserialize_json(data: list) -> MatchingKeys:
     return [item for item in data if item is not None]

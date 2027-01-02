@@ -19,7 +19,7 @@ class ColumnGroupSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnGroupSchema) -> dict:
+def _serialize_json(value: ColumnGroupSchema) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_json(value: ColumnGroupSchema) -> dict:
         import capo_quicksight.types.column_group_column_schema_list
 
         out["ColumnGroupColumnSchemaList"] = (
-            capo_quicksight.types.column_group_column_schema_list.serialize_json(
+            capo_quicksight.types.column_group_column_schema_list._serialize_json(
                 value["column_group_column_schema_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnGroupSchema:
+def _deserialize_json(data: dict) -> ColumnGroupSchema:
     out: ColumnGroupSchema = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ColumnGroupSchema:
         import capo_quicksight.types.column_group_column_schema_list
 
         out["column_group_column_schema_list"] = (
-            capo_quicksight.types.column_group_column_schema_list.deserialize_json(
+            capo_quicksight.types.column_group_column_schema_list._deserialize_json(
                 data["ColumnGroupColumnSchemaList"]
             )
         )

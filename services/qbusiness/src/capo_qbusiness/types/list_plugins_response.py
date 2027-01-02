@@ -17,12 +17,12 @@ class ListPluginsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPluginsResponse:
+def _deserialize_json(data: dict) -> ListPluginsResponse:
     out: ListPluginsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("plugins") is not None:
         import capo_qbusiness.types.plugins
 
-        out["plugins"] = capo_qbusiness.types.plugins.deserialize_json(data["plugins"])
+        out["plugins"] = capo_qbusiness.types.plugins._deserialize_json(data["plugins"])
     return out

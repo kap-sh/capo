@@ -39,7 +39,7 @@ class ConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationSummary:
+def _deserialize_json(data: dict) -> ConfigurationSummary:
     out: ConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
         import capo_ssm_quicksetup.types.configuration_parameters_map
 
         out["first_class_parameters"] = (
-            capo_ssm_quicksetup.types.configuration_parameters_map.deserialize_json(
+            capo_ssm_quicksetup.types.configuration_parameters_map._deserialize_json(
                 data["FirstClassParameters"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ConfigurationSummary:
         import capo_ssm_quicksetup.types.status_summaries_list
 
         out["status_summaries"] = (
-            capo_ssm_quicksetup.types.status_summaries_list.deserialize_json(
+            capo_ssm_quicksetup.types.status_summaries_list._deserialize_json(
                 data["StatusSummaries"]
             )
         )

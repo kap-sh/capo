@@ -44,7 +44,7 @@ class TransitGatewayPeeringAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
     out: TransitGatewayPeeringAttachment = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")
     if child_transit_gateway_attachment_id is not None:
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
         import capo_ec2.types.peering_tgw_info
 
         out["requester_tgw_info"] = (
-            capo_ec2.types.peering_tgw_info.deserialize_ec2_query(
+            capo_ec2.types.peering_tgw_info._deserialize_ec2_query(
                 child_requester_tgw_info
             )
         )
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
         import capo_ec2.types.peering_tgw_info
 
         out["accepter_tgw_info"] = (
-            capo_ec2.types.peering_tgw_info.deserialize_ec2_query(
+            capo_ec2.types.peering_tgw_info._deserialize_ec2_query(
                 child_accepter_tgw_info
             )
         )
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
         import capo_ec2.types.transit_gateway_peering_attachment_options
 
         out["options"] = (
-            capo_ec2.types.transit_gateway_peering_attachment_options.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_peering_attachment_options._deserialize_ec2_query(
                 child_options
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
     if child_status is not None:
         import capo_ec2.types.peering_attachment_status
 
-        out["status"] = capo_ec2.types.peering_attachment_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.peering_attachment_status._deserialize_ec2_query(
             child_status
         )
     child_state = el.find("state")
@@ -97,7 +97,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
         import capo_ec2.types.transit_gateway_attachment_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_attachment_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -105,12 +105,12 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
     if child_creation_time is not None:
         import capo_ec2.types.date_time
 
-        out["creation_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["creation_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_creation_time
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

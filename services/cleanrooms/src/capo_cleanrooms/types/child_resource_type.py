@@ -6,5 +6,5 @@ ChildResourceType: TypeAlias = Literal["INTERMEDIATE_TABLE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChildResourceType:
+def _deserialize_json(data: str) -> ChildResourceType:
     return cast(ChildResourceType, data)

@@ -16,26 +16,26 @@ class BeaconingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BeaconingConfiguration) -> dict:
+def _serialize_json(value: BeaconingConfiguration) -> dict:
     out: dict = {}
     if "client_side" in value:
         import capo_mediatailor.types.client_side_beaconing_configuration
 
         out["ClientSide"] = (
-            capo_mediatailor.types.client_side_beaconing_configuration.serialize_json(
+            capo_mediatailor.types.client_side_beaconing_configuration._serialize_json(
                 value["client_side"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BeaconingConfiguration:
+def _deserialize_json(data: dict) -> BeaconingConfiguration:
     out: BeaconingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ClientSide") is not None:
         import capo_mediatailor.types.client_side_beaconing_configuration
 
         out["client_side"] = (
-            capo_mediatailor.types.client_side_beaconing_configuration.deserialize_json(
+            capo_mediatailor.types.client_side_beaconing_configuration._deserialize_json(
                 data["ClientSide"]
             )
         )

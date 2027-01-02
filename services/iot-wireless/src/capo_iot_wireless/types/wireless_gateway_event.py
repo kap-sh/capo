@@ -10,9 +10,9 @@ WirelessGatewayEvent: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayEvent) -> str:
+def _serialize_json(value: WirelessGatewayEvent) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WirelessGatewayEvent:
+def _deserialize_json(data: str) -> WirelessGatewayEvent:
     return cast(WirelessGatewayEvent, data)

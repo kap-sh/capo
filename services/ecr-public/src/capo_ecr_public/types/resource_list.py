@@ -9,12 +9,12 @@ ResourceList: TypeAlias = list["capo_ecr_public.types.resource.Resource"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceList:
     import capo_ecr_public.types.resource
 
     out: ResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr_public.types.resource.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr_public.types.resource._deserialize_aws_json_1_1(item))
     return out

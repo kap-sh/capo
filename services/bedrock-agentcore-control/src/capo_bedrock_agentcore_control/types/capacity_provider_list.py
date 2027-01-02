@@ -11,7 +11,7 @@ CapacityProviderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CapacityProviderList:
+def _deserialize_json(data: list) -> CapacityProviderList:
     import capo_bedrock_agentcore_control.types.capacity_provider_summary
 
     out: CapacityProviderList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CapacityProviderList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.capacity_provider_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_summary._deserialize_json(
                 item
             )
         )

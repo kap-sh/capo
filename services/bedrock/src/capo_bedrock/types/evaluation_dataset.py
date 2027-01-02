@@ -19,21 +19,21 @@ class EvaluationDataset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationDataset) -> dict:
+def _serialize_json(value: EvaluationDataset) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "dataset_location" in value:
         import capo_bedrock.types.evaluation_dataset_location
 
         out["datasetLocation"] = (
-            capo_bedrock.types.evaluation_dataset_location.serialize_json(
+            capo_bedrock.types.evaluation_dataset_location._serialize_json(
                 value["dataset_location"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationDataset:
+def _deserialize_json(data: dict) -> EvaluationDataset:
     out: EvaluationDataset = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> EvaluationDataset:
         import capo_bedrock.types.evaluation_dataset_location
 
         out["dataset_location"] = (
-            capo_bedrock.types.evaluation_dataset_location.deserialize_json(
+            capo_bedrock.types.evaluation_dataset_location._deserialize_json(
                 data["datasetLocation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluationDataset) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationDataset) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

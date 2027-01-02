@@ -12,9 +12,9 @@ Scte35DeviceRestrictions: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35DeviceRestrictions) -> str:
+def _serialize_json(value: Scte35DeviceRestrictions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35DeviceRestrictions:
+def _deserialize_json(data: str) -> Scte35DeviceRestrictions:
     return cast(Scte35DeviceRestrictions, data)

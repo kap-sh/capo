@@ -16,7 +16,7 @@ class EdgeDeploymentModelConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeDeploymentModelConfig) -> dict:
+def _serialize_aws_json_1_1(value: EdgeDeploymentModelConfig) -> dict:
     out: dict = {}
     if "model_handle" in value:
         out["ModelHandle"] = value["model_handle"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EdgeDeploymentModelConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentModelConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentModelConfig:
     out: EdgeDeploymentModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelHandle") is not None:
         out["model_handle"] = data["ModelHandle"]

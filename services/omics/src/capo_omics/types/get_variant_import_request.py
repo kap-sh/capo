@@ -14,6 +14,6 @@ class GetVariantImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVariantImportRequest) -> dict:
+def _serialize_json(value: GetVariantImportRequest) -> dict:
     out: dict = {}
     return out

@@ -11,7 +11,7 @@ Metadata: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Metadata:
+def _deserialize_aws_json_1_1(data: dict) -> Metadata:
     out: Metadata = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> Metadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Metadata:
+def _deserialize_cbor(data: dict) -> Metadata:
     out: Metadata = {}
     for key, value in data.items():
         if value is None:

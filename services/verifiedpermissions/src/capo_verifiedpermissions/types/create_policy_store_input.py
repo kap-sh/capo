@@ -39,14 +39,14 @@ class CreatePolicyStoreInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePolicyStoreInput) -> dict:
+def _serialize_aws_json_1_0(value: CreatePolicyStoreInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_verifiedpermissions.types.validation_settings
 
     out["validationSettings"] = (
-        capo_verifiedpermissions.types.validation_settings.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.validation_settings._serialize_aws_json_1_0(
             value["validation_settings"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: CreatePolicyStoreInput) -> dict:
         import capo_verifiedpermissions.types.deletion_protection
 
         out["deletionProtection"] = (
-            capo_verifiedpermissions.types.deletion_protection.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.deletion_protection._serialize_aws_json_1_0(
                 value["deletion_protection"]
             )
         )
@@ -64,20 +64,20 @@ def serialize_aws_json_1_0(value: CreatePolicyStoreInput) -> dict:
         import capo_verifiedpermissions.types.encryption_settings
 
         out["encryptionSettings"] = (
-            capo_verifiedpermissions.types.encryption_settings.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.encryption_settings._serialize_aws_json_1_0(
                 value["encryption_settings"]
             )
         )
     if "tags" in value:
         import capo_verifiedpermissions.types.tag_map
 
-        out["tags"] = capo_verifiedpermissions.types.tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_verifiedpermissions.types.tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreatePolicyStoreInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePolicyStoreInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -31,13 +31,13 @@ class ProductionVariantManagedInstanceScaling(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantManagedInstanceScaling) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariantManagedInstanceScaling) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_sagemaker.types.managed_instance_scaling_status
 
         out["Status"] = (
-            capo_sagemaker.types.managed_instance_scaling_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.managed_instance_scaling_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -49,20 +49,20 @@ def serialize_aws_json_1_1(value: ProductionVariantManagedInstanceScaling) -> di
         import capo_sagemaker.types.production_variant_managed_instance_scaling_scale_in_policy
 
         out["ScaleInPolicy"] = (
-            capo_sagemaker.types.production_variant_managed_instance_scaling_scale_in_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_managed_instance_scaling_scale_in_policy._serialize_aws_json_1_1(
                 value["scale_in_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantManagedInstanceScaling:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantManagedInstanceScaling:
     out: ProductionVariantManagedInstanceScaling = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.managed_instance_scaling_status
 
         out["status"] = (
-            capo_sagemaker.types.managed_instance_scaling_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.managed_instance_scaling_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantManagedInstanceScal
         import capo_sagemaker.types.production_variant_managed_instance_scaling_scale_in_policy
 
         out["scale_in_policy"] = (
-            capo_sagemaker.types.production_variant_managed_instance_scaling_scale_in_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_managed_instance_scaling_scale_in_policy._deserialize_aws_json_1_1(
                 data["ScaleInPolicy"]
             )
         )

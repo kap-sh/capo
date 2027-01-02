@@ -9,12 +9,12 @@ GroupList: TypeAlias = list["capo_quicksight.types.group.Group"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupList:
+def _deserialize_json(data: list) -> GroupList:
     import capo_quicksight.types.group
 
     out: GroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.group.deserialize_json(item))
+        out.append(capo_quicksight.types.group._deserialize_json(item))
     return out

@@ -27,7 +27,7 @@ class Evaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Evaluation:
+def _deserialize_aws_json_1_1(data: dict) -> Evaluation:
     out: Evaluation = {}  # type: ignore[typeddict-item]
     if data.get("approved") is not None:
         out["approved"] = data["approved"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_codecommit.types.approval_rules_satisfied_list
 
         out["approval_rules_satisfied"] = (
-            capo_codecommit.types.approval_rules_satisfied_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rules_satisfied_list._deserialize_aws_json_1_1(
                 data["approvalRulesSatisfied"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_codecommit.types.approval_rules_not_satisfied_list
 
         out["approval_rules_not_satisfied"] = (
-            capo_codecommit.types.approval_rules_not_satisfied_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rules_not_satisfied_list._deserialize_aws_json_1_1(
                 data["approvalRulesNotSatisfied"]
             )
         )

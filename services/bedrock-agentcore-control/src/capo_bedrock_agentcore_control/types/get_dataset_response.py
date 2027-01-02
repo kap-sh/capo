@@ -70,7 +70,7 @@ class GetDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatasetResponse:
+def _deserialize_json(data: dict) -> GetDatasetResponse:
     out: GetDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types.dataset_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.dataset_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.dataset_status._deserialize_json(
                 data["status"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types.draft_status
 
         out["draft_status"] = (
-            capo_bedrock_agentcore_control.types.draft_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.draft_status._deserialize_json(
                 data["draftStatus"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types.dataset_schema_type
 
         out["schema_type"] = (
-            capo_bedrock_agentcore_control.types.dataset_schema_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.dataset_schema_type._deserialize_json(
                 data["schemaType"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types.example_count_by_field
 
         out["example_count_by_field"] = (
-            capo_bedrock_agentcore_control.types.example_count_by_field.deserialize_json(
+            capo_bedrock_agentcore_control.types.example_count_by_field._deserialize_json(
                 data["exampleCountByField"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["download_url_expires_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["downloadUrlExpiresAt"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -173,13 +173,13 @@ def deserialize_json(data: dict) -> GetDatasetResponse:
     if data.get("tags") is not None:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._deserialize_json(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetDatasetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDatasetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "download_url" in value:
         out["download_url"] = "*** Sensitive Data Redacted ***"

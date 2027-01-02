@@ -6,5 +6,5 @@ GovernedEntityType: TypeAlias = Literal["ASSET",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GovernedEntityType) -> str:
+def _serialize_json(value: GovernedEntityType) -> str:
     return value

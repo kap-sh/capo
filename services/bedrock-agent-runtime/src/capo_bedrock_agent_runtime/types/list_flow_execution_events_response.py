@@ -19,13 +19,13 @@ class ListFlowExecutionEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFlowExecutionEventsResponse:
+def _deserialize_json(data: dict) -> ListFlowExecutionEventsResponse:
     out: ListFlowExecutionEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutionEvents") is not None:
         import capo_bedrock_agent_runtime.types.flow_execution_events
 
         out["flow_execution_events"] = (
-            capo_bedrock_agent_runtime.types.flow_execution_events.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_execution_events._deserialize_json(
                 data["flowExecutionEvents"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListFlowExecutionEventsResponse:
     return out
 
 
-def redact_sensitive(value: ListFlowExecutionEventsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListFlowExecutionEventsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_execution_events" in value:
         import capo_bedrock_agent_runtime.types.flow_execution_events
 
         out["flow_execution_events"] = (
-            capo_bedrock_agent_runtime.types.flow_execution_events.redact_sensitive(
+            capo_bedrock_agent_runtime.types.flow_execution_events._redact_sensitive(
                 value["flow_execution_events"]
             )
         )

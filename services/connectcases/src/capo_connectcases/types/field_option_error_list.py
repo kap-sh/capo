@@ -11,12 +11,12 @@ FieldOptionErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FieldOptionErrorList:
+def _deserialize_json(data: list) -> FieldOptionErrorList:
     import capo_connectcases.types.field_option_error
 
     out: FieldOptionErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.field_option_error.deserialize_json(item))
+        out.append(capo_connectcases.types.field_option_error._deserialize_json(item))
     return out

@@ -31,13 +31,13 @@ class CreateConsentPortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConsentPortalRequest) -> dict:
+def _serialize_json(value: CreateConsentPortalRequest) -> dict:
     out: dict = {}
     out["executionRoleArn"] = value["execution_role_arn"]
     import capo_bedrock_agentcore_control.types.consent_portal_idp_config
 
     out["idpConfig"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_idp_config.serialize_json(
+        capo_bedrock_agentcore_control.types.consent_portal_idp_config._serialize_json(
             value["idp_config"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: CreateConsentPortalRequest) -> dict:
     import capo_bedrock_agentcore_control.types.consent_portal_sources
 
     out["sources"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_sources.serialize_json(
+        capo_bedrock_agentcore_control.types.consent_portal_sources._serialize_json(
             value["sources"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_json(value: CreateConsentPortalRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out

@@ -52,7 +52,7 @@ class BotLocaleImportSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotLocaleImportSpecification) -> dict:
+def _serialize_json(value: BotLocaleImportSpecification) -> dict:
     out: dict = {}
     out["botId"] = value["bot_id"]
     out["botVersion"] = value["bot_version"]
@@ -71,14 +71,14 @@ def serialize_json(value: BotLocaleImportSpecification) -> dict:
     if "voice_settings" in value:
         import capo_lex_models_v2.types.voice_settings
 
-        out["voiceSettings"] = capo_lex_models_v2.types.voice_settings.serialize_json(
+        out["voiceSettings"] = capo_lex_models_v2.types.voice_settings._serialize_json(
             value["voice_settings"]
         )
     if "speech_recognition_settings" in value:
         import capo_lex_models_v2.types.speech_recognition_settings
 
         out["speechRecognitionSettings"] = (
-            capo_lex_models_v2.types.speech_recognition_settings.serialize_json(
+            capo_lex_models_v2.types.speech_recognition_settings._serialize_json(
                 value["speech_recognition_settings"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: BotLocaleImportSpecification) -> dict:
         import capo_lex_models_v2.types.speech_detection_sensitivity
 
         out["speechDetectionSensitivity"] = (
-            capo_lex_models_v2.types.speech_detection_sensitivity.serialize_json(
+            capo_lex_models_v2.types.speech_detection_sensitivity._serialize_json(
                 value["speech_detection_sensitivity"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: BotLocaleImportSpecification) -> dict:
         import capo_lex_models_v2.types.unified_speech_settings
 
         out["unifiedSpeechSettings"] = (
-            capo_lex_models_v2.types.unified_speech_settings.serialize_json(
+            capo_lex_models_v2.types.unified_speech_settings._serialize_json(
                 value["unified_speech_settings"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: BotLocaleImportSpecification) -> dict:
         import capo_lex_models_v2.types.audio_filler_settings
 
         out["audioFillerSettings"] = (
-            capo_lex_models_v2.types.audio_filler_settings.serialize_json(
+            capo_lex_models_v2.types.audio_filler_settings._serialize_json(
                 value["audio_filler_settings"]
             )
         )
@@ -110,14 +110,14 @@ def serialize_json(value: BotLocaleImportSpecification) -> dict:
         import capo_lex_models_v2.types.speaker_diarization_settings
 
         out["speakerDiarizationSettings"] = (
-            capo_lex_models_v2.types.speaker_diarization_settings.serialize_json(
+            capo_lex_models_v2.types.speaker_diarization_settings._serialize_json(
                 value["speaker_diarization_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BotLocaleImportSpecification:
+def _deserialize_json(data: dict) -> BotLocaleImportSpecification:
     out: BotLocaleImportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> BotLocaleImportSpecification:
         import capo_lex_models_v2.types.voice_settings
 
         out["voice_settings"] = (
-            capo_lex_models_v2.types.voice_settings.deserialize_json(
+            capo_lex_models_v2.types.voice_settings._deserialize_json(
                 data["voiceSettings"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> BotLocaleImportSpecification:
         import capo_lex_models_v2.types.speech_recognition_settings
 
         out["speech_recognition_settings"] = (
-            capo_lex_models_v2.types.speech_recognition_settings.deserialize_json(
+            capo_lex_models_v2.types.speech_recognition_settings._deserialize_json(
                 data["speechRecognitionSettings"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> BotLocaleImportSpecification:
         import capo_lex_models_v2.types.speech_detection_sensitivity
 
         out["speech_detection_sensitivity"] = (
-            capo_lex_models_v2.types.speech_detection_sensitivity.deserialize_json(
+            capo_lex_models_v2.types.speech_detection_sensitivity._deserialize_json(
                 data["speechDetectionSensitivity"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> BotLocaleImportSpecification:
         import capo_lex_models_v2.types.unified_speech_settings
 
         out["unified_speech_settings"] = (
-            capo_lex_models_v2.types.unified_speech_settings.deserialize_json(
+            capo_lex_models_v2.types.unified_speech_settings._deserialize_json(
                 data["unifiedSpeechSettings"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> BotLocaleImportSpecification:
         import capo_lex_models_v2.types.audio_filler_settings
 
         out["audio_filler_settings"] = (
-            capo_lex_models_v2.types.audio_filler_settings.deserialize_json(
+            capo_lex_models_v2.types.audio_filler_settings._deserialize_json(
                 data["audioFillerSettings"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> BotLocaleImportSpecification:
         import capo_lex_models_v2.types.speaker_diarization_settings
 
         out["speaker_diarization_settings"] = (
-            capo_lex_models_v2.types.speaker_diarization_settings.deserialize_json(
+            capo_lex_models_v2.types.speaker_diarization_settings._deserialize_json(
                 data["speakerDiarizationSettings"]
             )
         )

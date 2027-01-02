@@ -14,13 +14,13 @@ class MultipleValuesSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultipleValuesSetting) -> dict:
+def _serialize_json(value: MultipleValuesSetting) -> dict:
     out: dict = {}
     out["allowMultipleValues"] = value.get("allow_multiple_values", False)
     return out
 
 
-def deserialize_json(data: dict) -> MultipleValuesSetting:
+def _deserialize_json(data: dict) -> MultipleValuesSetting:
     out: MultipleValuesSetting = {}  # type: ignore[typeddict-item]
     if data.get("allowMultipleValues") is not None:
         out["allow_multiple_values"] = data["allowMultipleValues"]

@@ -24,7 +24,7 @@ class IngestionJobS3Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobS3Source) -> dict:
+def _serialize_json(value: IngestionJobS3Source) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "bucket_owner_account_id" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: IngestionJobS3Source) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IngestionJobS3Source:
+def _deserialize_json(data: dict) -> IngestionJobS3Source:
     out: IngestionJobS3Source = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

@@ -17,13 +17,13 @@ class SearchCustomerAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SearchCustomerAccountsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> SearchCustomerAccountsResponse:
     out: SearchCustomerAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomerAccountSummaries") is not None:
         import capo_partnercentral_selling.types.customer_account_summary_list
 
         out["customer_account_summaries"] = (
-            capo_partnercentral_selling.types.customer_account_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_summary_list._deserialize_aws_json_1_0(
                 data["CustomerAccountSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> SearchCustomerAccountsResponse:
     return out
 
 
-def redact_sensitive(value: SearchCustomerAccountsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchCustomerAccountsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_account_summaries" in value:
         import capo_partnercentral_selling.types.customer_account_summary_list
 
         out["customer_account_summaries"] = (
-            capo_partnercentral_selling.types.customer_account_summary_list.redact_sensitive(
+            capo_partnercentral_selling.types.customer_account_summary_list._redact_sensitive(
                 value["customer_account_summaries"]
             )
         )

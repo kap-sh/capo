@@ -56,14 +56,14 @@ class Place(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Place:
+def _deserialize_json(data: dict) -> Place:
     out: Place = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
     if data.get("Geometry") is not None:
         import capo_location.types.place_geometry
 
-        out["geometry"] = capo_location.types.place_geometry.deserialize_json(
+        out["geometry"] = capo_location.types.place_geometry._deserialize_json(
             data["Geometry"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> Place:
     if data.get("TimeZone") is not None:
         import capo_location.types.time_zone
 
-        out["time_zone"] = capo_location.types.time_zone.deserialize_json(
+        out["time_zone"] = capo_location.types.time_zone._deserialize_json(
             data["TimeZone"]
         )
     if data.get("UnitType") is not None:
@@ -99,14 +99,14 @@ def deserialize_json(data: dict) -> Place:
     if data.get("Categories") is not None:
         import capo_location.types.place_category_list
 
-        out["categories"] = capo_location.types.place_category_list.deserialize_json(
+        out["categories"] = capo_location.types.place_category_list._deserialize_json(
             data["Categories"]
         )
     if data.get("SupplementalCategories") is not None:
         import capo_location.types.place_supplemental_category_list
 
         out["supplemental_categories"] = (
-            capo_location.types.place_supplemental_category_list.deserialize_json(
+            capo_location.types.place_supplemental_category_list._deserialize_json(
                 data["SupplementalCategories"]
             )
         )
@@ -115,14 +115,14 @@ def deserialize_json(data: dict) -> Place:
     return out
 
 
-def redact_sensitive(value: Place) -> dict[str, Any]:
+def _redact_sensitive(value: Place) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:
         out["label"] = "*** Sensitive Data Redacted ***"
     if "geometry" in value:
         import capo_location.types.place_geometry
 
-        out["geometry"] = capo_location.types.place_geometry.redact_sensitive(
+        out["geometry"] = capo_location.types.place_geometry._redact_sensitive(
             value["geometry"]
         )
     if "address_number" in value:
@@ -146,7 +146,7 @@ def redact_sensitive(value: Place) -> dict[str, Any]:
     if "time_zone" in value:
         import capo_location.types.time_zone
 
-        out["time_zone"] = capo_location.types.time_zone.redact_sensitive(
+        out["time_zone"] = capo_location.types.time_zone._redact_sensitive(
             value["time_zone"]
         )
     if "unit_type" in value:
@@ -156,14 +156,14 @@ def redact_sensitive(value: Place) -> dict[str, Any]:
     if "categories" in value:
         import capo_location.types.place_category_list
 
-        out["categories"] = capo_location.types.place_category_list.redact_sensitive(
+        out["categories"] = capo_location.types.place_category_list._redact_sensitive(
             value["categories"]
         )
     if "supplemental_categories" in value:
         import capo_location.types.place_supplemental_category_list
 
         out["supplemental_categories"] = (
-            capo_location.types.place_supplemental_category_list.redact_sensitive(
+            capo_location.types.place_supplemental_category_list._redact_sensitive(
                 value["supplemental_categories"]
             )
         )

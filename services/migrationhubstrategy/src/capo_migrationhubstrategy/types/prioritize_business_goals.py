@@ -16,26 +16,26 @@ class PrioritizeBusinessGoals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrioritizeBusinessGoals) -> dict:
+def _serialize_json(value: PrioritizeBusinessGoals) -> dict:
     out: dict = {}
     if "business_goals" in value:
         import capo_migrationhubstrategy.types.business_goals
 
         out["businessGoals"] = (
-            capo_migrationhubstrategy.types.business_goals.serialize_json(
+            capo_migrationhubstrategy.types.business_goals._serialize_json(
                 value["business_goals"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrioritizeBusinessGoals:
+def _deserialize_json(data: dict) -> PrioritizeBusinessGoals:
     out: PrioritizeBusinessGoals = {}  # type: ignore[typeddict-item]
     if data.get("businessGoals") is not None:
         import capo_migrationhubstrategy.types.business_goals
 
         out["business_goals"] = (
-            capo_migrationhubstrategy.types.business_goals.deserialize_json(
+            capo_migrationhubstrategy.types.business_goals._deserialize_json(
                 data["businessGoals"]
             )
         )

@@ -20,13 +20,13 @@ class ListEventBridgeRuleTemplateGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventBridgeRuleTemplateGroupsResponse:
+def _deserialize_json(data: dict) -> ListEventBridgeRuleTemplateGroupsResponse:
     out: ListEventBridgeRuleTemplateGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventBridgeRuleTemplateGroups") is not None:
         import capo_medialive.types.__list_of_event_bridge_rule_template_group_summary
 
         out["event_bridge_rule_template_groups"] = (
-            capo_medialive.types.__list_of_event_bridge_rule_template_group_summary.deserialize_json(
+            capo_medialive.types.__list_of_event_bridge_rule_template_group_summary._deserialize_json(
                 data["eventBridgeRuleTemplateGroups"]
             )
         )

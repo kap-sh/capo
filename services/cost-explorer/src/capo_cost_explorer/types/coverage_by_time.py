@@ -22,13 +22,13 @@ class CoverageByTime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CoverageByTime:
+def _deserialize_aws_json_1_1(data: dict) -> CoverageByTime:
     out: CoverageByTime = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:
         import capo_cost_explorer.types.date_interval
 
         out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.date_interval._deserialize_aws_json_1_1(
                 data["TimePeriod"]
             )
         )
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_1(data: dict) -> CoverageByTime:
         import capo_cost_explorer.types.reservation_coverage_groups
 
         out["groups"] = (
-            capo_cost_explorer.types.reservation_coverage_groups.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_coverage_groups._deserialize_aws_json_1_1(
                 data["Groups"]
             )
         )
     if data.get("Total") is not None:
         import capo_cost_explorer.types.coverage
 
-        out["total"] = capo_cost_explorer.types.coverage.deserialize_aws_json_1_1(
+        out["total"] = capo_cost_explorer.types.coverage._deserialize_aws_json_1_1(
             data["Total"]
         )
     return out

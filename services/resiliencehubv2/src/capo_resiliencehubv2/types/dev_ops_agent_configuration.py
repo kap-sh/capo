@@ -16,7 +16,7 @@ class DevOpsAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevOpsAgentConfiguration) -> dict:
+def _serialize_json(value: DevOpsAgentConfiguration) -> dict:
     out: dict = {}
     if "agent_space_arn" in value:
         out["agentSpaceArn"] = value["agent_space_arn"]

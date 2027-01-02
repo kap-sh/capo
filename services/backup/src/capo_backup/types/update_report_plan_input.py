@@ -30,7 +30,7 @@ class UpdateReportPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReportPlanInput) -> dict:
+def _serialize_json(value: UpdateReportPlanInput) -> dict:
     out: dict = {}
     if "report_plan_description" in value:
         out["ReportPlanDescription"] = value["report_plan_description"]
@@ -38,14 +38,14 @@ def serialize_json(value: UpdateReportPlanInput) -> dict:
         import capo_backup.types.report_delivery_channel
 
         out["ReportDeliveryChannel"] = (
-            capo_backup.types.report_delivery_channel.serialize_json(
+            capo_backup.types.report_delivery_channel._serialize_json(
                 value["report_delivery_channel"]
             )
         )
     if "report_setting" in value:
         import capo_backup.types.report_setting
 
-        out["ReportSetting"] = capo_backup.types.report_setting.serialize_json(
+        out["ReportSetting"] = capo_backup.types.report_setting._serialize_json(
             value["report_setting"]
         )
     if "idempotency_token" in value:

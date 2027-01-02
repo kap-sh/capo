@@ -14,7 +14,7 @@ class DeleteConfigurationRecorderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteConfigurationRecorderRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteConfigurationRecorderRequest) -> dict:
     out: dict = {}
     out["ConfigurationRecorderName"] = value["configuration_recorder_name"]
     return out

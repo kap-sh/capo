@@ -19,7 +19,7 @@ class DataSourceS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataSourceS3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: DataSourceS3Configuration) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     if "object_key_prefix" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: DataSourceS3Configuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataSourceS3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> DataSourceS3Configuration:
     out: DataSourceS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

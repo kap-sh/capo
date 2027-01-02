@@ -34,7 +34,7 @@ class UpdateActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateActionRequest) -> dict:
     out: dict = {}
     if "action_name" in value:
         out["ActionName"] = value["action_name"]
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: UpdateActionRequest) -> dict:
     if "status" in value:
         import capo_sagemaker.types.action_status
 
-        out["Status"] = capo_sagemaker.types.action_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sagemaker.types.action_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "properties" in value:
         import capo_sagemaker.types.lineage_entity_parameters
 
         out["Properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.lineage_entity_parameters._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdateActionRequest) -> dict:
         import capo_sagemaker.types.list_lineage_entity_parameter_key
 
         out["PropertiesToRemove"] = (
-            capo_sagemaker.types.list_lineage_entity_parameter_key.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_lineage_entity_parameter_key._serialize_aws_json_1_1(
                 value["properties_to_remove"]
             )
         )

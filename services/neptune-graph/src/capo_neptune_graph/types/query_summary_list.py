@@ -11,12 +11,12 @@ QuerySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuerySummaryList:
+def _deserialize_json(data: list) -> QuerySummaryList:
     import capo_neptune_graph.types.query_summary
 
     out: QuerySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_neptune_graph.types.query_summary.deserialize_json(item))
+        out.append(capo_neptune_graph.types.query_summary._deserialize_json(item))
     return out

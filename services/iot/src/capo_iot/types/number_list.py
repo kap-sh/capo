@@ -9,7 +9,7 @@ NumberList: TypeAlias = list["capo_iot.types.number.Number"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberList) -> list:
+def _serialize_json(value: NumberList) -> list:
     return [
         (
             "NaN"
@@ -24,5 +24,5 @@ def serialize_json(value: NumberList) -> list:
     ]
 
 
-def deserialize_json(data: list) -> NumberList:
+def _deserialize_json(data: list) -> NumberList:
     return [float(item) for item in data if item is not None]

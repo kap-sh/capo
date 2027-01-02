@@ -19,14 +19,14 @@ class BlueprintOptimizationObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintOptimizationObject) -> dict:
+def _serialize_json(value: BlueprintOptimizationObject) -> dict:
     out: dict = {}
     out["blueprintArn"] = value["blueprint_arn"]
     if "stage" in value:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["stage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
                 value["stage"]
             )
         )

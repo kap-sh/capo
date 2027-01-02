@@ -23,13 +23,13 @@ class ListConfigurationBundleVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationBundleVersionsRequest) -> dict:
+def _serialize_json(value: ListConfigurationBundleVersionsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_bedrock_agentcore_control.types.version_filter
 
         out["filter"] = (
-            capo_bedrock_agentcore_control.types.version_filter.serialize_json(
+            capo_bedrock_agentcore_control.types.version_filter._serialize_json(
                 value["filter"]
             )
         )

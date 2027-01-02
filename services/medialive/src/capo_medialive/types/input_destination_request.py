@@ -23,7 +23,7 @@ class InputDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDestinationRequest) -> dict:
+def _serialize_json(value: InputDestinationRequest) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["streamName"] = value["stream_name"]
@@ -33,7 +33,7 @@ def serialize_json(value: InputDestinationRequest) -> dict:
         import capo_medialive.types.__list_of_input_request_destination_route
 
         out["networkRoutes"] = (
-            capo_medialive.types.__list_of_input_request_destination_route.serialize_json(
+            capo_medialive.types.__list_of_input_request_destination_route._serialize_json(
                 value["network_routes"]
             )
         )

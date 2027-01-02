@@ -31,13 +31,13 @@ class MigrationAlert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationAlert:
+def _deserialize_json(data: dict) -> MigrationAlert:
     out: MigrationAlert = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_lex_model_building_service.types.migration_alert_type
 
         out["type"] = (
-            capo_lex_model_building_service.types.migration_alert_type.deserialize_json(
+            capo_lex_model_building_service.types.migration_alert_type._deserialize_json(
                 data["type"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> MigrationAlert:
         import capo_lex_model_building_service.types.migration_alert_details
 
         out["details"] = (
-            capo_lex_model_building_service.types.migration_alert_details.deserialize_json(
+            capo_lex_model_building_service.types.migration_alert_details._deserialize_json(
                 data["details"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> MigrationAlert:
         import capo_lex_model_building_service.types.migration_alert_reference_ur_ls
 
         out["reference_ur_ls"] = (
-            capo_lex_model_building_service.types.migration_alert_reference_ur_ls.deserialize_json(
+            capo_lex_model_building_service.types.migration_alert_reference_ur_ls._deserialize_json(
                 data["referenceURLs"]
             )
         )

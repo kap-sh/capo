@@ -30,7 +30,7 @@ class FieldStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldStats:
+def _deserialize_json(data: dict) -> FieldStats:
     out: FieldStats = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

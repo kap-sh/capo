@@ -33,7 +33,7 @@ class GetSseConnectRoutesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSseConnectRoutesRequest) -> dict:
+def _serialize_json(value: GetSseConnectRoutesRequest) -> dict:
     out: dict = {}
     out["RegionName"] = value["region_name"]
     if "max_results" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: GetSseConnectRoutesRequest) -> dict:
         import capo_networkmanager.types.sse_connect_route_destination_filter_map
 
         out["DestinationFilters"] = (
-            capo_networkmanager.types.sse_connect_route_destination_filter_map.serialize_json(
+            capo_networkmanager.types.sse_connect_route_destination_filter_map._serialize_json(
                 value["destination_filters"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: GetSseConnectRoutesRequest) -> dict:
         import capo_networkmanager.types.sse_connect_route_cidr_match_list
 
         out["ExactCidrMatches"] = (
-            capo_networkmanager.types.sse_connect_route_cidr_match_list.serialize_json(
+            capo_networkmanager.types.sse_connect_route_cidr_match_list._serialize_json(
                 value["exact_cidr_matches"]
             )
         )

@@ -34,11 +34,11 @@ class EnableOperatorAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableOperatorAppInput) -> dict:
+def _serialize_json(value: EnableOperatorAppInput) -> dict:
     out: dict = {}
     import capo_devops_agent.types.auth_flow
 
-    out["authFlow"] = capo_devops_agent.types.auth_flow.serialize_json(
+    out["authFlow"] = capo_devops_agent.types.auth_flow._serialize_json(
         value["auth_flow"]
     )
     out["operatorAppRoleArn"] = value["operator_app_role_arn"]
@@ -55,7 +55,7 @@ def serialize_json(value: EnableOperatorAppInput) -> dict:
     return out
 
 
-def redact_sensitive(value: EnableOperatorAppInput) -> dict[str, Any]:
+def _redact_sensitive(value: EnableOperatorAppInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "idp_client_secret" in value:
         out["idp_client_secret"] = "*** Sensitive Data Redacted ***"

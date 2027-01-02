@@ -9,9 +9,9 @@ CustomEntityTypeNames: TypeAlias = list["capo_glue.types.name_string.NameString"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomEntityTypeNames) -> list:
+def _serialize_aws_json_1_1(value: CustomEntityTypeNames) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> CustomEntityTypeNames:
+def _deserialize_aws_json_1_1(data: list) -> CustomEntityTypeNames:
     return [item for item in data if item is not None]

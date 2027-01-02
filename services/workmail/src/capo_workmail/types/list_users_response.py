@@ -17,12 +17,14 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_workmail.types.users
 
-        out["users"] = capo_workmail.types.users.deserialize_aws_json_1_1(data["Users"])
+        out["users"] = capo_workmail.types.users._deserialize_aws_json_1_1(
+            data["Users"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

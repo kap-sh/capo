@@ -16,7 +16,7 @@ class ImportModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportModelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ImportModelResponse:
     out: ImportModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelArn") is not None:
         out["model_arn"] = data["ModelArn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportModelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImportModelResponse:
+def _deserialize_cbor(data: dict) -> ImportModelResponse:
     out: ImportModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelArn") is not None:
         out["model_arn"] = data["ModelArn"]

@@ -24,13 +24,13 @@ class LiveTailSessionUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionUpdate:
+def _deserialize_aws_json_1_1(data: dict) -> LiveTailSessionUpdate:
     out: LiveTailSessionUpdate = {}  # type: ignore[typeddict-item]
     if data.get("sessionMetadata") is not None:
         import capo_cloudwatch_logs.types.live_tail_session_metadata
 
         out["session_metadata"] = (
-            capo_cloudwatch_logs.types.live_tail_session_metadata.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.live_tail_session_metadata._deserialize_aws_json_1_1(
                 data["sessionMetadata"]
             )
         )
@@ -38,17 +38,17 @@ def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionUpdate:
         import capo_cloudwatch_logs.types.live_tail_session_results
 
         out["session_results"] = (
-            capo_cloudwatch_logs.types.live_tail_session_results.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.live_tail_session_results._deserialize_aws_json_1_1(
                 data["sessionResults"]
             )
         )
     return out
 
 
-def deserialize_event_aws_json_1_1(message: Message) -> LiveTailSessionUpdate:
+def _deserialize_event_aws_json_1_1(message: Message) -> LiveTailSessionUpdate:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: LiveTailSessionUpdate = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_1(json.loads(payload))
+        out = _deserialize_aws_json_1_1(json.loads(payload))
     return out

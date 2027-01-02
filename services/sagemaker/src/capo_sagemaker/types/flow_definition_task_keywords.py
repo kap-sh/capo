@@ -11,9 +11,9 @@ FlowDefinitionTaskKeywords: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowDefinitionTaskKeywords) -> list:
+def _serialize_aws_json_1_1(value: FlowDefinitionTaskKeywords) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> FlowDefinitionTaskKeywords:
+def _deserialize_aws_json_1_1(data: list) -> FlowDefinitionTaskKeywords:
     return [item for item in data if item is not None]

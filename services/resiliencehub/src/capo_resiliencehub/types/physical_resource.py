@@ -49,7 +49,7 @@ class PhysicalResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhysicalResource:
+def _deserialize_json(data: dict) -> PhysicalResource:
     out: PhysicalResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> PhysicalResource:
         import capo_resiliencehub.types.logical_resource_id
 
         out["logical_resource_id"] = (
-            capo_resiliencehub.types.logical_resource_id.deserialize_json(
+            capo_resiliencehub.types.logical_resource_id._deserialize_json(
                 data["logicalResourceId"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> PhysicalResource:
         import capo_resiliencehub.types.physical_resource_id
 
         out["physical_resource_id"] = (
-            capo_resiliencehub.types.physical_resource_id.deserialize_json(
+            capo_resiliencehub.types.physical_resource_id._deserialize_json(
                 data["physicalResourceId"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PhysicalResource:
         import capo_resiliencehub.types.app_component_list
 
         out["app_components"] = (
-            capo_resiliencehub.types.app_component_list.deserialize_json(
+            capo_resiliencehub.types.app_component_list._deserialize_json(
                 data["appComponents"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> PhysicalResource:
         import capo_resiliencehub.types.additional_info_map
 
         out["additional_info"] = (
-            capo_resiliencehub.types.additional_info_map.deserialize_json(
+            capo_resiliencehub.types.additional_info_map._deserialize_json(
                 data["additionalInfo"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> PhysicalResource:
         import capo_resiliencehub.types.resource_source_type
 
         out["source_type"] = (
-            capo_resiliencehub.types.resource_source_type.deserialize_json(
+            capo_resiliencehub.types.resource_source_type._deserialize_json(
                 data["sourceType"]
             )
         )

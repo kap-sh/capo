@@ -40,43 +40,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AlreadyExistsException":
-            raise capo_kms.errors.already_exists_exception.AlreadyExistsException.from_aws_json_1_1(
+            raise capo_kms.errors.already_exists_exception.AlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DisabledException":
-            raise capo_kms.errors.disabled_exception.DisabledException.from_aws_json_1_1(
+            raise capo_kms.errors.disabled_exception.DisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_kms.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInternalException":
-            raise capo_kms.errors.kms_internal_exception.KMSInternalException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_internal_exception.KMSInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInvalidStateException":
-            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_kms.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_kms.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MalformedPolicyDocumentException":
-            raise capo_kms.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_aws_json_1_1(
+            raise capo_kms.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_kms.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_kms.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagException":
-            raise capo_kms.errors.tag_exception.TagException.from_aws_json_1_1(
+            raise capo_kms.errors.tag_exception.TagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_kms.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_kms.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -87,7 +87,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.replicate_key_response.ReplicateKeyResponse:
     out: capo_kms.types.replicate_key_response.ReplicateKeyResponse = (
-        capo_kms.types.replicate_key_response.deserialize_aws_json_1_1(
+        capo_kms.types.replicate_key_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -98,7 +98,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.replicate_key_response.ReplicateKeyResponse:
     out: capo_kms.types.replicate_key_response.ReplicateKeyResponse = (
-        capo_kms.types.replicate_key_response.deserialize_aws_json_1_1(
+        capo_kms.types.replicate_key_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -150,7 +150,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "TrentService.ReplicateKey"
     body: bytes | None = json.dumps(
-        capo_kms.types.replicate_key_request.serialize_aws_json_1_1(input_),
+        capo_kms.types.replicate_key_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

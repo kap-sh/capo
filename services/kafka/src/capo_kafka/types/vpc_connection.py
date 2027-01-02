@@ -28,7 +28,7 @@ class VpcConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcConnection:
+def _deserialize_json(data: dict) -> VpcConnection:
     out: VpcConnection = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnectionArn") is not None:
         out["vpc_connection_arn"] = data["vpcConnectionArn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> VpcConnection:
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("authentication") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> VpcConnection:
     if data.get("state") is not None:
         import capo_kafka.types.vpc_connection_state
 
-        out["state"] = capo_kafka.types.vpc_connection_state.deserialize_json(
+        out["state"] = capo_kafka.types.vpc_connection_state._deserialize_json(
             data["state"]
         )
     return out

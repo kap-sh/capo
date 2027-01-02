@@ -11,13 +11,13 @@ GlobalInlineRedactionUrls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalInlineRedactionUrls) -> list:
+def _serialize_json(value: GlobalInlineRedactionUrls) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GlobalInlineRedactionUrls:
+def _deserialize_json(data: list) -> GlobalInlineRedactionUrls:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: GlobalInlineRedactionUrls) -> list[Any]:
+def _redact_sensitive(value: GlobalInlineRedactionUrls) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

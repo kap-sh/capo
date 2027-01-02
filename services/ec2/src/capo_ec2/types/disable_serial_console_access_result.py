@@ -16,7 +16,7 @@ class DisableSerialConsoleAccessResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisableSerialConsoleAccessResult:
+def _deserialize_ec2_query(el: Element) -> DisableSerialConsoleAccessResult:
     out: DisableSerialConsoleAccessResult = {}  # type: ignore[typeddict-item]
     child_serial_console_access_enabled = el.find("serialConsoleAccessEnabled")
     if child_serial_console_access_enabled is not None:

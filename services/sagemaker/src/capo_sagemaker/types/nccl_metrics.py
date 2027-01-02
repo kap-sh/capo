@@ -14,26 +14,26 @@ class NcclMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NcclMetrics) -> dict:
+def _serialize_aws_json_1_1(value: NcclMetrics) -> dict:
     out: dict = {}
     if "metric_level" in value:
         import capo_sagemaker.types.nccl_metric_level
 
         out["MetricLevel"] = (
-            capo_sagemaker.types.nccl_metric_level.serialize_aws_json_1_1(
+            capo_sagemaker.types.nccl_metric_level._serialize_aws_json_1_1(
                 value["metric_level"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NcclMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> NcclMetrics:
     out: NcclMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MetricLevel") is not None:
         import capo_sagemaker.types.nccl_metric_level
 
         out["metric_level"] = (
-            capo_sagemaker.types.nccl_metric_level.deserialize_aws_json_1_1(
+            capo_sagemaker.types.nccl_metric_level._deserialize_aws_json_1_1(
                 data["MetricLevel"]
             )
         )

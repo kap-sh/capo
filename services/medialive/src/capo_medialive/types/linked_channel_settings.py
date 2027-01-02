@@ -19,13 +19,13 @@ class LinkedChannelSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedChannelSettings) -> dict:
+def _serialize_json(value: LinkedChannelSettings) -> dict:
     out: dict = {}
     if "follower_channel_settings" in value:
         import capo_medialive.types.follower_channel_settings
 
         out["followerChannelSettings"] = (
-            capo_medialive.types.follower_channel_settings.serialize_json(
+            capo_medialive.types.follower_channel_settings._serialize_json(
                 value["follower_channel_settings"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_json(value: LinkedChannelSettings) -> dict:
         import capo_medialive.types.primary_channel_settings
 
         out["primaryChannelSettings"] = (
-            capo_medialive.types.primary_channel_settings.serialize_json(
+            capo_medialive.types.primary_channel_settings._serialize_json(
                 value["primary_channel_settings"]
             )
         )

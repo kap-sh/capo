@@ -17,13 +17,13 @@ class UpdateTelemetryPipelineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTelemetryPipelineInput) -> dict:
+def _serialize_json(value: UpdateTelemetryPipelineInput) -> dict:
     out: dict = {}
     out["PipelineIdentifier"] = value["pipeline_identifier"]
     import capo_observabilityadmin.types.telemetry_pipeline_configuration
 
     out["Configuration"] = (
-        capo_observabilityadmin.types.telemetry_pipeline_configuration.serialize_json(
+        capo_observabilityadmin.types.telemetry_pipeline_configuration._serialize_json(
             value["configuration"]
         )
     )

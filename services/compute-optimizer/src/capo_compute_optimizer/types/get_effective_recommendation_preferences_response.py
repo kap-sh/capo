@@ -36,7 +36,7 @@ class GetEffectiveRecommendationPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> GetEffectiveRecommendationPreferencesResponse:
     out: GetEffectiveRecommendationPreferencesResponse = {}  # type: ignore[typeddict-item]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhanced_infrastructure_metrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._deserialize_aws_json_1_0(
                 data["enhancedInfrastructureMetrics"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.external_metrics_preference
 
         out["external_metrics_preference"] = (
-            capo_compute_optimizer.types.external_metrics_preference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.external_metrics_preference._deserialize_aws_json_1_0(
                 data["externalMetricsPreference"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["look_back_period"] = (
-            capo_compute_optimizer.types.look_back_period_preference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.look_back_period_preference._deserialize_aws_json_1_0(
                 data["lookBackPeriod"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.utilization_preferences
 
         out["utilization_preferences"] = (
-            capo_compute_optimizer.types.utilization_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.utilization_preferences._deserialize_aws_json_1_0(
                 data["utilizationPreferences"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.effective_preferred_resources
 
         out["preferred_resources"] = (
-            capo_compute_optimizer.types.effective_preferred_resources.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.effective_preferred_resources._deserialize_aws_json_1_0(
                 data["preferredResources"]
             )
         )
@@ -84,13 +84,13 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetEffectiveRecommendationPreferencesResponse:
+def _deserialize_cbor(data: dict) -> GetEffectiveRecommendationPreferencesResponse:
     out: GetEffectiveRecommendationPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("enhancedInfrastructureMetrics") is not None:
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhanced_infrastructure_metrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._deserialize_cbor(
                 data["enhancedInfrastructureMetrics"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> GetEffectiveRecommendationPreferencesRespons
         import capo_compute_optimizer.types.external_metrics_preference
 
         out["external_metrics_preference"] = (
-            capo_compute_optimizer.types.external_metrics_preference.deserialize_cbor(
+            capo_compute_optimizer.types.external_metrics_preference._deserialize_cbor(
                 data["externalMetricsPreference"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> GetEffectiveRecommendationPreferencesRespons
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["look_back_period"] = (
-            capo_compute_optimizer.types.look_back_period_preference.deserialize_cbor(
+            capo_compute_optimizer.types.look_back_period_preference._deserialize_cbor(
                 data["lookBackPeriod"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_cbor(data: dict) -> GetEffectiveRecommendationPreferencesRespons
         import capo_compute_optimizer.types.utilization_preferences
 
         out["utilization_preferences"] = (
-            capo_compute_optimizer.types.utilization_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.utilization_preferences._deserialize_cbor(
                 data["utilizationPreferences"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> GetEffectiveRecommendationPreferencesRespons
         import capo_compute_optimizer.types.effective_preferred_resources
 
         out["preferred_resources"] = (
-            capo_compute_optimizer.types.effective_preferred_resources.deserialize_cbor(
+            capo_compute_optimizer.types.effective_preferred_resources._deserialize_cbor(
                 data["preferredResources"]
             )
         )

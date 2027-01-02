@@ -14,14 +14,14 @@ class INDTaxDocuments(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: INDTaxDocuments) -> dict:
+def _serialize_aws_json_1_1(value: INDTaxDocuments) -> dict:
     out: dict = {}
     if "gstin" in value:
         out["GSTIN"] = value["gstin"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> INDTaxDocuments:
+def _deserialize_aws_json_1_1(data: dict) -> INDTaxDocuments:
     out: INDTaxDocuments = {}  # type: ignore[typeddict-item]
     if data.get("GSTIN") is not None:
         out["gstin"] = data["GSTIN"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> INDTaxDocuments:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: INDTaxDocuments) -> dict:
+def _serialize_cbor(value: INDTaxDocuments) -> dict:
     out: dict = {}
     if "gstin" in value:
         out["GSTIN"] = value["gstin"]
     return out
 
 
-def deserialize_cbor(data: dict) -> INDTaxDocuments:
+def _deserialize_cbor(data: dict) -> INDTaxDocuments:
     out: INDTaxDocuments = {}  # type: ignore[typeddict-item]
     if data.get("GSTIN") is not None:
         out["gstin"] = data["GSTIN"]

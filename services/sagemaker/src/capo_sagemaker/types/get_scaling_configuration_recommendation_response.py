@@ -42,7 +42,7 @@ class GetScalingConfigurationRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetScalingConfigurationRecommendationResponse:
     out: GetScalingConfigurationRecommendationResponse = {}  # type: ignore[typeddict-item]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.scaling_policy_objective
 
         out["scaling_policy_objective"] = (
-            capo_sagemaker.types.scaling_policy_objective.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scaling_policy_objective._deserialize_aws_json_1_1(
                 data["ScalingPolicyObjective"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.scaling_policy_metric
 
         out["metric"] = (
-            capo_sagemaker.types.scaling_policy_metric.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scaling_policy_metric._deserialize_aws_json_1_1(
                 data["Metric"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.dynamic_scaling_configuration
 
         out["dynamic_scaling_configuration"] = (
-            capo_sagemaker.types.dynamic_scaling_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.dynamic_scaling_configuration._deserialize_aws_json_1_1(
                 data["DynamicScalingConfiguration"]
             )
         )

@@ -11,19 +11,19 @@ ContinuousDeploymentPolicyType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ContinuousDeploymentPolicyType) -> str:
+def _to_xml_text(value: ContinuousDeploymentPolicyType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ContinuousDeploymentPolicyType:
+def _from_xml_text(text: str) -> ContinuousDeploymentPolicyType:
     return cast(ContinuousDeploymentPolicyType, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: ContinuousDeploymentPolicyType, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ContinuousDeploymentPolicyType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ContinuousDeploymentPolicyType:
+    return _from_xml_text(el.text or "")

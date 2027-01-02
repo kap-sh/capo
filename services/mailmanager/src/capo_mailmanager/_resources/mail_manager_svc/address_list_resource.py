@@ -96,7 +96,7 @@ class AddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAddressList")
         )
         input_: capo_mailmanager.types.create_address_list_request.CreateAddressListRequest = {
@@ -160,7 +160,7 @@ class AddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAddressList")
         )
         input_: capo_mailmanager.types.get_address_list_request.GetAddressListRequest = {
@@ -221,7 +221,7 @@ class AddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAddressList")
         )
         input_: capo_mailmanager.types.delete_address_list_request.DeleteAddressListRequest = {
@@ -283,7 +283,7 @@ class AddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAddressLists")
         )
         input_: capo_mailmanager.types.list_address_lists_request.ListAddressListsRequest = {}
@@ -360,7 +360,7 @@ class AsyncAddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAddressList")
         )
         input_: capo_mailmanager.types.create_address_list_request.CreateAddressListRequest = {
@@ -426,7 +426,7 @@ class AsyncAddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAddressList")
         )
         input_: capo_mailmanager.types.get_address_list_request.GetAddressListRequest = {
@@ -489,7 +489,7 @@ class AsyncAddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAddressList")
         )
         input_: capo_mailmanager.types.delete_address_list_request.DeleteAddressListRequest = {
@@ -553,7 +553,7 @@ class AsyncAddressListResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAddressLists")
         )
         input_: capo_mailmanager.types.list_address_lists_request.ListAddressListsRequest = {}

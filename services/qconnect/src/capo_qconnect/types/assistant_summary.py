@@ -64,7 +64,7 @@ class AssistantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantSummary:
+def _deserialize_json(data: dict) -> AssistantSummary:
     out: AssistantSummary = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:
         out["assistant_id"] = data["assistantId"]
@@ -91,12 +91,12 @@ def deserialize_json(data: dict) -> AssistantSummary:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("serverSideEncryptionConfiguration") is not None:
         import capo_qconnect.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_qconnect.types.server_side_encryption_configuration.deserialize_json(
+            capo_qconnect.types.server_side_encryption_configuration._deserialize_json(
                 data["serverSideEncryptionConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> AssistantSummary:
         import capo_qconnect.types.assistant_integration_configuration
 
         out["integration_configuration"] = (
-            capo_qconnect.types.assistant_integration_configuration.deserialize_json(
+            capo_qconnect.types.assistant_integration_configuration._deserialize_json(
                 data["integrationConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> AssistantSummary:
         import capo_qconnect.types.assistant_capability_configuration
 
         out["capability_configuration"] = (
-            capo_qconnect.types.assistant_capability_configuration.deserialize_json(
+            capo_qconnect.types.assistant_capability_configuration._deserialize_json(
                 data["capabilityConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> AssistantSummary:
         import capo_qconnect.types.ai_agent_configuration_map
 
         out["ai_agent_configuration"] = (
-            capo_qconnect.types.ai_agent_configuration_map.deserialize_json(
+            capo_qconnect.types.ai_agent_configuration_map._deserialize_json(
                 data["aiAgentConfiguration"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> AssistantSummary:
         import capo_qconnect.types.orchestrator_configuration_list
 
         out["orchestrator_configuration_list"] = (
-            capo_qconnect.types.orchestrator_configuration_list.deserialize_json(
+            capo_qconnect.types.orchestrator_configuration_list._deserialize_json(
                 data["orchestratorConfigurationList"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> AssistantSummary:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

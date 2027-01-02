@@ -19,6 +19,6 @@ class GetConfiguredTableAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredTableAssociationInput) -> dict:
+def _serialize_json(value: GetConfiguredTableAssociationInput) -> dict:
     out: dict = {}
     return out

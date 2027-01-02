@@ -16,7 +16,7 @@ class CreateDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDeploymentResponse:
+def _deserialize_json(data: dict) -> CreateDeploymentResponse:
     out: CreateDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentArn") is not None:
         out["deployment_arn"] = data["DeploymentArn"]

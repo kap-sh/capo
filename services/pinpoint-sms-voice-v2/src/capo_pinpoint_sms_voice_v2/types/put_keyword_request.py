@@ -27,7 +27,7 @@ class PutKeywordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutKeywordRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutKeywordRequest) -> dict:
     out: dict = {}
     out["OriginationIdentity"] = value["origination_identity"]
     out["Keyword"] = value["keyword"]

@@ -19,7 +19,7 @@ Section: TypeAlias = SectionFieldGroupMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Section) -> dict:
+def _serialize_json(value: Section) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Section: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Section) -> dict:
         import capo_connectcases.types.field_group
 
         return {
-            "fieldGroup": capo_connectcases.types.field_group.serialize_json(
+            "fieldGroup": capo_connectcases.types.field_group._serialize_json(
                 value["fieldGroup"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Section) -> dict:
         raise SerializationError("Section: no variant present")
 
 
-def deserialize_json(data: dict) -> Section:
+def _deserialize_json(data: dict) -> Section:
     if data.get("fieldGroup") is not None:
         import capo_connectcases.types.field_group
 
         return {
-            "fieldGroup": capo_connectcases.types.field_group.deserialize_json(
+            "fieldGroup": capo_connectcases.types.field_group._deserialize_json(
                 data["fieldGroup"]
             )
         }

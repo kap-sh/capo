@@ -27,7 +27,7 @@ class DeleteObjectsOnCancelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteObjectsOnCancelRequest) -> dict:
+def _serialize_json(value: DeleteObjectsOnCancelRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: DeleteObjectsOnCancelRequest) -> dict:
     out["TransactionId"] = value["transaction_id"]
     import capo_lakeformation.types.virtual_object_list
 
-    out["Objects"] = capo_lakeformation.types.virtual_object_list.serialize_json(
+    out["Objects"] = capo_lakeformation.types.virtual_object_list._serialize_json(
         value["objects"]
     )
     return out

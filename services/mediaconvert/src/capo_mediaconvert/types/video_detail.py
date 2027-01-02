@@ -16,7 +16,7 @@ class VideoDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VideoDetail:
+def _deserialize_json(data: dict) -> VideoDetail:
     out: VideoDetail = {}  # type: ignore[typeddict-item]
     if data.get("heightInPx") is not None:
         out["height_in_px"] = data["heightInPx"]

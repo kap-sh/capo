@@ -20,7 +20,7 @@ class ErrorHandlingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorHandlingConfig) -> dict:
+def _serialize_json(value: ErrorHandlingConfig) -> dict:
     out: dict = {}
     out["failOnFirstDestinationError"] = value.get(
         "fail_on_first_destination_error", False
@@ -32,7 +32,7 @@ def serialize_json(value: ErrorHandlingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ErrorHandlingConfig:
+def _deserialize_json(data: dict) -> ErrorHandlingConfig:
     out: ErrorHandlingConfig = {}  # type: ignore[typeddict-item]
     if data.get("failOnFirstDestinationError") is not None:
         out["fail_on_first_destination_error"] = data["failOnFirstDestinationError"]

@@ -11,7 +11,7 @@ ChallengeResponseListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ChallengeResponseListType:
+def _deserialize_aws_json_1_1(data: list) -> ChallengeResponseListType:
     import capo_cognito_identity_provider.types.challenge_response_type
 
     out: ChallengeResponseListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ChallengeResponseListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.challenge_response_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_response_type._deserialize_aws_json_1_1(
                 item
             )
         )

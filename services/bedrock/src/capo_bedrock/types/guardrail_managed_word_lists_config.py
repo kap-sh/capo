@@ -11,21 +11,21 @@ GuardrailManagedWordListsConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailManagedWordListsConfig) -> list:
+def _serialize_json(value: GuardrailManagedWordListsConfig) -> list:
     import capo_bedrock.types.guardrail_managed_words_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.guardrail_managed_words_config.serialize_json(item)
+            capo_bedrock.types.guardrail_managed_words_config._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GuardrailManagedWordListsConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailManagedWordListsConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_managed_words_config
 
     return [
-        capo_bedrock.types.guardrail_managed_words_config.redact_sensitive(item)
+        capo_bedrock.types.guardrail_managed_words_config._redact_sensitive(item)
         for item in value
     ]

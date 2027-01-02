@@ -11,7 +11,7 @@ SupplementalTaxRegistrationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SupplementalTaxRegistrationList:
+def _deserialize_json(data: list) -> SupplementalTaxRegistrationList:
     import capo_taxsettings.types.supplemental_tax_registration
 
     out: SupplementalTaxRegistrationList = []
@@ -19,10 +19,10 @@ def deserialize_json(data: list) -> SupplementalTaxRegistrationList:
         if item is None:
             continue
         out.append(
-            capo_taxsettings.types.supplemental_tax_registration.deserialize_json(item)
+            capo_taxsettings.types.supplemental_tax_registration._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SupplementalTaxRegistrationList) -> list[Any]:
+def _redact_sensitive(value: SupplementalTaxRegistrationList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

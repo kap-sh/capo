@@ -21,7 +21,7 @@ class LaunchTemplateEnaSrdSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateEnaSrdSpecification:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateEnaSrdSpecification:
     out: LaunchTemplateEnaSrdSpecification = {}  # type: ignore[typeddict-item]
     child_ena_srd_enabled = el.find("enaSrdEnabled")
     if child_ena_srd_enabled is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateEnaSrdSpecification:
         import capo_ec2.types.launch_template_ena_srd_udp_specification
 
         out["ena_srd_udp_specification"] = (
-            capo_ec2.types.launch_template_ena_srd_udp_specification.deserialize_ec2_query(
+            capo_ec2.types.launch_template_ena_srd_udp_specification._deserialize_ec2_query(
                 child_ena_srd_udp_specification
             )
         )

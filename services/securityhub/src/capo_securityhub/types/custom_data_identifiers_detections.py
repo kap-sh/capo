@@ -22,7 +22,7 @@ class CustomDataIdentifiersDetections(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDataIdentifiersDetections) -> dict:
+def _serialize_json(value: CustomDataIdentifiersDetections) -> dict:
     out: dict = {}
     if "count" in value:
         out["Count"] = value["count"]
@@ -33,13 +33,13 @@ def serialize_json(value: CustomDataIdentifiersDetections) -> dict:
     if "occurrences" in value:
         import capo_securityhub.types.occurrences
 
-        out["Occurrences"] = capo_securityhub.types.occurrences.serialize_json(
+        out["Occurrences"] = capo_securityhub.types.occurrences._serialize_json(
             value["occurrences"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomDataIdentifiersDetections:
+def _deserialize_json(data: dict) -> CustomDataIdentifiersDetections:
     out: CustomDataIdentifiersDetections = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CustomDataIdentifiersDetections:
     if data.get("Occurrences") is not None:
         import capo_securityhub.types.occurrences
 
-        out["occurrences"] = capo_securityhub.types.occurrences.deserialize_json(
+        out["occurrences"] = capo_securityhub.types.occurrences._deserialize_json(
             data["Occurrences"]
         )
     return out

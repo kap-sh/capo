@@ -22,7 +22,7 @@ class ParsedQueryComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParsedQueryComponent:
+def _deserialize_json(data: dict) -> ParsedQueryComponent:
     out: ParsedQueryComponent = {}  # type: ignore[typeddict-item]
     if data.get("StartIndex") is not None:
         out["start_index"] = data["StartIndex"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ParsedQueryComponent:
     return out
 
 
-def redact_sensitive(value: ParsedQueryComponent) -> dict[str, Any]:
+def _redact_sensitive(value: ParsedQueryComponent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

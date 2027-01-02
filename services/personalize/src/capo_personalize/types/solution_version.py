@@ -67,7 +67,7 @@ class SolutionVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
+def _deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
     out: SolutionVersion = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
         import capo_personalize.types.solution_config
 
         out["solution_config"] = (
-            capo_personalize.types.solution_config.deserialize_aws_json_1_1(
+            capo_personalize.types.solution_config._deserialize_aws_json_1_1(
                 data["solutionConfig"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
         import capo_personalize.types.training_mode
 
         out["training_mode"] = (
-            capo_personalize.types.training_mode.deserialize_aws_json_1_1(
+            capo_personalize.types.training_mode._deserialize_aws_json_1_1(
                 data["trainingMode"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
         import capo_personalize.types.tuned_hpo_params
 
         out["tuned_hpo_params"] = (
-            capo_personalize.types.tuned_hpo_params.deserialize_aws_json_1_1(
+            capo_personalize.types.tuned_hpo_params._deserialize_aws_json_1_1(
                 data["tunedHPOParams"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> SolutionVersion:
         import capo_personalize.types.training_type
 
         out["training_type"] = (
-            capo_personalize.types.training_type.deserialize_aws_json_1_1(
+            capo_personalize.types.training_type._deserialize_aws_json_1_1(
                 data["trainingType"]
             )
         )

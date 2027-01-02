@@ -16,7 +16,7 @@ class TestTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TestTypeOutput:
+def _deserialize_query(el: Element) -> TestTypeOutput:
     out: TestTypeOutput = {}  # type: ignore[typeddict-item]
     child_type_version_arn = el.find("TypeVersionArn")
     if child_type_version_arn is not None:

@@ -18,14 +18,14 @@ class QueryScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryScores:
+def _deserialize_json(data: dict) -> QueryScores:
     out: QueryScores = {}  # type: ignore[typeddict-item]
     if data.get("fused") is not None:
         out["fused"] = float(data["fused"])
     if data.get("bm25Scores") is not None:
         import capo_s3vectors.types.bm25_score_list
 
-        out["bm25_scores"] = capo_s3vectors.types.bm25_score_list.deserialize_json(
+        out["bm25_scores"] = capo_s3vectors.types.bm25_score_list._deserialize_json(
             data["bm25Scores"]
         )
     if data.get("vectorDistance") is not None:

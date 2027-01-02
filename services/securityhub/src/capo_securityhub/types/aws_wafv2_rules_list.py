@@ -11,16 +11,16 @@ AwsWafv2RulesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2RulesList) -> list:
+def _serialize_json(value: AwsWafv2RulesList) -> list:
     import capo_securityhub.types.aws_wafv2_rules_details
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.aws_wafv2_rules_details.serialize_json(item))
+        out.append(capo_securityhub.types.aws_wafv2_rules_details._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AwsWafv2RulesList:
+def _deserialize_json(data: list) -> AwsWafv2RulesList:
     import capo_securityhub.types.aws_wafv2_rules_details
 
     out: AwsWafv2RulesList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> AwsWafv2RulesList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_wafv2_rules_details.deserialize_json(item)
+            capo_securityhub.types.aws_wafv2_rules_details._deserialize_json(item)
         )
     return out

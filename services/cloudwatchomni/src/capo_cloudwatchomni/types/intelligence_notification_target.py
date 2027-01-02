@@ -22,12 +22,12 @@ class IntelligenceNotificationTarget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceNotificationTarget) -> dict:
+def _serialize_cbor(value: IntelligenceNotificationTarget) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.intelligence_notification_target_type
 
     out["type"] = (
-        capo_cloudwatchomni.types.intelligence_notification_target_type.serialize_cbor(
+        capo_cloudwatchomni.types.intelligence_notification_target_type._serialize_cbor(
             value["type"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_cbor(value: IntelligenceNotificationTarget) -> dict:
         import capo_cloudwatchomni.types.intelligence_notification_target_metadata
 
         out["metadata"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_metadata.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_metadata._serialize_cbor(
                 value["metadata"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> IntelligenceNotificationTarget:
+def _deserialize_cbor(data: dict) -> IntelligenceNotificationTarget:
     out: IntelligenceNotificationTarget = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cloudwatchomni.types.intelligence_notification_target_type
 
         out["type"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_type.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_type._deserialize_cbor(
                 data["type"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> IntelligenceNotificationTarget:
         import capo_cloudwatchomni.types.intelligence_notification_target_metadata
 
         out["metadata"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_metadata.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_metadata._deserialize_cbor(
                 data["metadata"]
             )
         )

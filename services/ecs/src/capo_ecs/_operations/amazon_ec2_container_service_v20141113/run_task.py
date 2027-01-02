@@ -49,43 +49,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_ecs.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_ecs.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BlockedException":
-            raise capo_ecs.errors.blocked_exception.BlockedException.from_aws_json_1_1(
+            raise capo_ecs.errors.blocked_exception.BlockedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_ecs.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_ecs.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClusterNotFoundException":
-            raise capo_ecs.errors.cluster_not_found_exception.ClusterNotFoundException.from_aws_json_1_1(
+            raise capo_ecs.errors.cluster_not_found_exception.ClusterNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_ecs.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_ecs.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ecs.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecs.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PlatformTaskDefinitionIncompatibilityException":
-            raise capo_ecs.errors.platform_task_definition_incompatibility_exception.PlatformTaskDefinitionIncompatibilityException.from_aws_json_1_1(
+            raise capo_ecs.errors.platform_task_definition_incompatibility_exception.PlatformTaskDefinitionIncompatibilityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PlatformUnknownException":
-            raise capo_ecs.errors.platform_unknown_exception.PlatformUnknownException.from_aws_json_1_1(
+            raise capo_ecs.errors.platform_unknown_exception.PlatformUnknownException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecs.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecs.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedFeatureException":
-            raise capo_ecs.errors.unsupported_feature_exception.UnsupportedFeatureException.from_aws_json_1_1(
+            raise capo_ecs.errors.unsupported_feature_exception.UnsupportedFeatureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecs.types.run_task_response.RunTaskResponse:
     out: capo_ecs.types.run_task_response.RunTaskResponse = (
-        capo_ecs.types.run_task_response.deserialize_aws_json_1_1(
+        capo_ecs.types.run_task_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -107,7 +107,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecs.types.run_task_response.RunTaskResponse:
     out: capo_ecs.types.run_task_response.RunTaskResponse = (
-        capo_ecs.types.run_task_response.deserialize_aws_json_1_1(
+        capo_ecs.types.run_task_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -159,7 +159,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonEC2ContainerServiceV20141113.RunTask"
     body: bytes | None = json.dumps(
-        capo_ecs.types.run_task_request.serialize_aws_json_1_1(input_), allow_nan=False
+        capo_ecs.types.run_task_request._serialize_aws_json_1_1(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"
     signer = (

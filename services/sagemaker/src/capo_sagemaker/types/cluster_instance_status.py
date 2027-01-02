@@ -16,5 +16,5 @@ ClusterInstanceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ClusterInstanceStatus:
+def _deserialize_aws_json_1_1(data: str) -> ClusterInstanceStatus:
     return cast(ClusterInstanceStatus, data)

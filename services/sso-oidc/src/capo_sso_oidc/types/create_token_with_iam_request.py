@@ -43,7 +43,7 @@ class CreateTokenWithIAMRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTokenWithIAMRequest) -> dict:
+def _serialize_json(value: CreateTokenWithIAMRequest) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["grantType"] = value["grant_type"]
@@ -56,7 +56,7 @@ def serialize_json(value: CreateTokenWithIAMRequest) -> dict:
     if "scope" in value:
         import capo_sso_oidc.types.scopes
 
-        out["scope"] = capo_sso_oidc.types.scopes.serialize_json(value["scope"])
+        out["scope"] = capo_sso_oidc.types.scopes._serialize_json(value["scope"])
     if "redirect_uri" in value:
         out["redirectUri"] = value["redirect_uri"]
     if "subject_token" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: CreateTokenWithIAMRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateTokenWithIAMRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTokenWithIAMRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "refresh_token" in value:
         out["refresh_token"] = "*** Sensitive Data Redacted ***"

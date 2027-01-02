@@ -84,7 +84,7 @@ class AwsCertificateManagerCertificateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
+def _serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
     out: dict = {}
     if "certificate_authority_arn" in value:
         out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
@@ -96,7 +96,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
         import capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options
 
         out["DomainValidationOptions"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options._serialize_json(
                 value["domain_validation_options"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
         import capo_securityhub.types.aws_certificate_manager_certificate_extended_key_usages
 
         out["ExtendedKeyUsages"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_extended_key_usages.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_extended_key_usages._serialize_json(
                 value["extended_key_usages"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
     if "in_use_by" in value:
         import capo_securityhub.types.string_list
 
-        out["InUseBy"] = capo_securityhub.types.string_list.serialize_json(
+        out["InUseBy"] = capo_securityhub.types.string_list._serialize_json(
             value["in_use_by"]
         )
     if "issued_at" in value:
@@ -128,7 +128,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
         import capo_securityhub.types.aws_certificate_manager_certificate_key_usages
 
         out["KeyUsages"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_key_usages.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_key_usages._serialize_json(
                 value["key_usages"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
         import capo_securityhub.types.aws_certificate_manager_certificate_options
 
         out["Options"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_options.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_options._serialize_json(
                 value["options"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
         import capo_securityhub.types.aws_certificate_manager_certificate_renewal_summary
 
         out["RenewalSummary"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_renewal_summary.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_renewal_summary._serialize_json(
                 value["renewal_summary"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
         import capo_securityhub.types.string_list
 
         out["SubjectAlternativeNames"] = (
-            capo_securityhub.types.string_list.serialize_json(
+            capo_securityhub.types.string_list._serialize_json(
                 value["subject_alternative_names"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: AwsCertificateManagerCertificateDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
+def _deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
     out: AwsCertificateManagerCertificateDetails = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
         out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
         import capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options
 
         out["domain_validation_options"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options._deserialize_json(
                 data["DomainValidationOptions"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
         import capo_securityhub.types.aws_certificate_manager_certificate_extended_key_usages
 
         out["extended_key_usages"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_extended_key_usages.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_extended_key_usages._deserialize_json(
                 data["ExtendedKeyUsages"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
     if data.get("InUseBy") is not None:
         import capo_securityhub.types.string_list
 
-        out["in_use_by"] = capo_securityhub.types.string_list.deserialize_json(
+        out["in_use_by"] = capo_securityhub.types.string_list._deserialize_json(
             data["InUseBy"]
         )
     if data.get("IssuedAt") is not None:
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
         import capo_securityhub.types.aws_certificate_manager_certificate_key_usages
 
         out["key_usages"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_key_usages.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_key_usages._deserialize_json(
                 data["KeyUsages"]
             )
         )
@@ -231,7 +231,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
         import capo_securityhub.types.aws_certificate_manager_certificate_options
 
         out["options"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_options.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
         import capo_securityhub.types.aws_certificate_manager_certificate_renewal_summary
 
         out["renewal_summary"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_renewal_summary.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_renewal_summary._deserialize_json(
                 data["RenewalSummary"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> AwsCertificateManagerCertificateDetails:
         import capo_securityhub.types.string_list
 
         out["subject_alternative_names"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["SubjectAlternativeNames"]
             )
         )

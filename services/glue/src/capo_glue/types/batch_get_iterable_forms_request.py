@@ -20,14 +20,14 @@ class BatchGetIterableFormsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetIterableFormsRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetIterableFormsRequest) -> dict:
     out: dict = {}
     out["AssetIdentifier"] = value["asset_identifier"]
     out["IterableFormName"] = value["iterable_form_name"]
     import capo_glue.types.item_identifier_list
 
     out["ItemIdentifiers"] = (
-        capo_glue.types.item_identifier_list.serialize_aws_json_1_1(
+        capo_glue.types.item_identifier_list._serialize_aws_json_1_1(
             value["item_identifiers"]
         )
     )

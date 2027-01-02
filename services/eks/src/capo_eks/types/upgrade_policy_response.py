@@ -14,12 +14,12 @@ class UpgradePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpgradePolicyResponse:
+def _deserialize_json(data: dict) -> UpgradePolicyResponse:
     out: UpgradePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("supportType") is not None:
         import capo_eks.types.support_type
 
-        out["support_type"] = capo_eks.types.support_type.deserialize_json(
+        out["support_type"] = capo_eks.types.support_type._deserialize_json(
             data["supportType"]
         )
     return out

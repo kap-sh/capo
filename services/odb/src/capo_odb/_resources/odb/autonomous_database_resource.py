@@ -251,11 +251,11 @@ class AutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_input
 
-            return capo_odb.types.create_autonomous_database_input.redact_sensitive(
+            return capo_odb.types.create_autonomous_database_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAutonomousDatabase", redact_input=_redact_input),
         )
@@ -399,11 +399,11 @@ class AutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.get_autonomous_database_output
 
-            return capo_odb.types.get_autonomous_database_output.redact_sensitive(
+            return capo_odb.types.get_autonomous_database_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAutonomousDatabase", redact_output=_redact_output),
         )
@@ -585,11 +585,11 @@ class AutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.update_autonomous_database_input
 
-            return capo_odb.types.update_autonomous_database_input.redact_sensitive(
+            return capo_odb.types.update_autonomous_database_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAutonomousDatabase", redact_input=_redact_input),
         )
@@ -742,7 +742,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAutonomousDatabase")
         )
         input_: capo_odb.types.delete_autonomous_database_input.DeleteAutonomousDatabaseInput = {
@@ -799,11 +799,11 @@ class AutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.list_autonomous_databases_output
 
-            return capo_odb.types.list_autonomous_databases_output.redact_sensitive(
+            return capo_odb.types.list_autonomous_databases_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAutonomousDatabases", redact_output=_redact_output),
         )
@@ -876,10 +876,8 @@ class AutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_wallet_input
 
-            return (
-                capo_odb.types.create_autonomous_database_wallet_input.redact_sensitive(
-                    input_
-                )
+            return capo_odb.types.create_autonomous_database_wallet_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -887,11 +885,11 @@ class AutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_wallet_output
 
-            return capo_odb.types.create_autonomous_database_wallet_output.redact_sensitive(
+            return capo_odb.types.create_autonomous_database_wallet_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutonomousDatabaseWallet",
@@ -959,7 +957,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("FailoverAutonomousDatabase")
         )
         input_: capo_odb.types.failover_autonomous_database_input.FailoverAutonomousDatabaseInput = {
@@ -1010,7 +1008,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAutonomousDatabaseWalletDetails")
         )
         input_: capo_odb.types.get_autonomous_database_wallet_details_input.GetAutonomousDatabaseWalletDetailsInput = {
@@ -1069,12 +1067,12 @@ class AutonomousDatabaseResource:
             import capo_odb.types.list_autonomous_database_clones_output
 
             return (
-                capo_odb.types.list_autonomous_database_clones_output.redact_sensitive(
+                capo_odb.types.list_autonomous_database_clones_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutonomousDatabaseClones", redact_output=_redact_output
@@ -1134,7 +1132,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAutonomousDatabasePeers")
         )
         input_: capo_odb.types.list_autonomous_database_peers_input.ListAutonomousDatabasePeersInput = {
@@ -1191,7 +1189,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAutonomousDatabaseRefreshableClones"),
         )
@@ -1248,7 +1246,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootAutonomousDatabase")
         )
         input_: capo_odb.types.reboot_autonomous_database_input.RebootAutonomousDatabaseInput = {
@@ -1302,7 +1300,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreAutonomousDatabase")
         )
         input_: capo_odb.types.restore_autonomous_database_input.RestoreAutonomousDatabaseInput = {
@@ -1353,7 +1351,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ShrinkAutonomousDatabase")
         )
         input_: capo_odb.types.shrink_autonomous_database_input.ShrinkAutonomousDatabaseInput = {
@@ -1405,7 +1403,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAutonomousDatabase")
         )
         input_: capo_odb.types.start_autonomous_database_input.StartAutonomousDatabaseInput = {
@@ -1457,7 +1455,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAutonomousDatabaseRefresh")
         )
         input_: capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput = {
@@ -1509,7 +1507,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopAutonomousDatabase")
         )
         input_: capo_odb.types.stop_autonomous_database_input.StopAutonomousDatabaseInput = {
@@ -1561,7 +1559,7 @@ class AutonomousDatabaseResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SwitchoverAutonomousDatabase")
         )
         input_: capo_odb.types.switchover_autonomous_database_input.SwitchoverAutonomousDatabaseInput = {
@@ -1743,11 +1741,11 @@ class AsyncAutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_input
 
-            return capo_odb.types.create_autonomous_database_input.redact_sensitive(
+            return capo_odb.types.create_autonomous_database_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAutonomousDatabase", redact_input=_redact_input),
         )
@@ -1892,11 +1890,11 @@ class AsyncAutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.get_autonomous_database_output
 
-            return capo_odb.types.get_autonomous_database_output.redact_sensitive(
+            return capo_odb.types.get_autonomous_database_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAutonomousDatabase", redact_output=_redact_output),
         )
@@ -2079,11 +2077,11 @@ class AsyncAutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.update_autonomous_database_input
 
-            return capo_odb.types.update_autonomous_database_input.redact_sensitive(
+            return capo_odb.types.update_autonomous_database_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAutonomousDatabase", redact_input=_redact_input),
         )
@@ -2237,7 +2235,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAutonomousDatabase")
         )
         input_: capo_odb.types.delete_autonomous_database_input.DeleteAutonomousDatabaseInput = {
@@ -2295,11 +2293,11 @@ class AsyncAutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.list_autonomous_databases_output
 
-            return capo_odb.types.list_autonomous_databases_output.redact_sensitive(
+            return capo_odb.types.list_autonomous_databases_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAutonomousDatabases", redact_output=_redact_output),
         )
@@ -2373,10 +2371,8 @@ class AsyncAutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_wallet_input
 
-            return (
-                capo_odb.types.create_autonomous_database_wallet_input.redact_sensitive(
-                    input_
-                )
+            return capo_odb.types.create_autonomous_database_wallet_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2384,11 +2380,11 @@ class AsyncAutonomousDatabaseResource:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_wallet_output
 
-            return capo_odb.types.create_autonomous_database_wallet_output.redact_sensitive(
+            return capo_odb.types.create_autonomous_database_wallet_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutonomousDatabaseWallet",
@@ -2457,7 +2453,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("FailoverAutonomousDatabase")
         )
         input_: capo_odb.types.failover_autonomous_database_input.FailoverAutonomousDatabaseInput = {
@@ -2509,7 +2505,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAutonomousDatabaseWalletDetails")
         )
         input_: capo_odb.types.get_autonomous_database_wallet_details_input.GetAutonomousDatabaseWalletDetailsInput = {
@@ -2569,12 +2565,12 @@ class AsyncAutonomousDatabaseResource:
             import capo_odb.types.list_autonomous_database_clones_output
 
             return (
-                capo_odb.types.list_autonomous_database_clones_output.redact_sensitive(
+                capo_odb.types.list_autonomous_database_clones_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutonomousDatabaseClones", redact_output=_redact_output
@@ -2635,7 +2631,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAutonomousDatabasePeers")
         )
         input_: capo_odb.types.list_autonomous_database_peers_input.ListAutonomousDatabasePeersInput = {
@@ -2693,7 +2689,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAutonomousDatabaseRefreshableClones"),
         )
@@ -2751,7 +2747,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootAutonomousDatabase")
         )
         input_: capo_odb.types.reboot_autonomous_database_input.RebootAutonomousDatabaseInput = {
@@ -2806,7 +2802,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreAutonomousDatabase")
         )
         input_: capo_odb.types.restore_autonomous_database_input.RestoreAutonomousDatabaseInput = {
@@ -2858,7 +2854,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ShrinkAutonomousDatabase")
         )
         input_: capo_odb.types.shrink_autonomous_database_input.ShrinkAutonomousDatabaseInput = {
@@ -2911,7 +2907,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAutonomousDatabase")
         )
         input_: capo_odb.types.start_autonomous_database_input.StartAutonomousDatabaseInput = {
@@ -2964,7 +2960,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAutonomousDatabaseRefresh")
         )
         input_: capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput = {
@@ -3017,7 +3013,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopAutonomousDatabase")
         )
         input_: capo_odb.types.stop_autonomous_database_input.StopAutonomousDatabaseInput = {
@@ -3070,7 +3066,7 @@ class AsyncAutonomousDatabaseResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SwitchoverAutonomousDatabase")
         )
         input_: capo_odb.types.switchover_autonomous_database_input.SwitchoverAutonomousDatabaseInput = {

@@ -23,7 +23,7 @@ class BlockDeviceMappingResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> BlockDeviceMappingResponse:
+def _deserialize_ec2_query(el: Element) -> BlockDeviceMappingResponse:
     out: BlockDeviceMappingResponse = {}  # type: ignore[typeddict-item]
     child_device_name = el.find("deviceName")
     if child_device_name is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> BlockDeviceMappingResponse:
     if child_ebs is not None:
         import capo_ec2.types.ebs_block_device_response
 
-        out["ebs"] = capo_ec2.types.ebs_block_device_response.deserialize_ec2_query(
+        out["ebs"] = capo_ec2.types.ebs_block_device_response._deserialize_ec2_query(
             child_ebs
         )
     child_no_device = el.find("noDevice")

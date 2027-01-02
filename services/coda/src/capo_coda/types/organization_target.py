@@ -14,13 +14,13 @@ class OrganizationTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationTarget) -> dict:
+def _serialize_aws_json_1_0(value: OrganizationTarget) -> dict:
     out: dict = {}
     out["ManagementAccountId"] = value["management_account_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OrganizationTarget:
+def _deserialize_aws_json_1_0(data: dict) -> OrganizationTarget:
     out: OrganizationTarget = {}  # type: ignore[typeddict-item]
     if data.get("ManagementAccountId") is not None:
         out["management_account_id"] = data["ManagementAccountId"]

@@ -9,10 +9,10 @@ AccessList: TypeAlias = list["capo_accessanalyzer.types.access.Access"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessList) -> list:
+def _serialize_json(value: AccessList) -> list:
     import capo_accessanalyzer.types.access
 
     out: list = []
     for item in value:
-        out.append(capo_accessanalyzer.types.access.serialize_json(item))
+        out.append(capo_accessanalyzer.types.access._serialize_json(item))
     return out

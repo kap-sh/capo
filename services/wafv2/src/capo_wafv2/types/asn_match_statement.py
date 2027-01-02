@@ -19,28 +19,30 @@ class AsnMatchStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsnMatchStatement) -> dict:
+def _serialize_aws_json_1_1(value: AsnMatchStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.asn_list
 
-    out["AsnList"] = capo_wafv2.types.asn_list.serialize_aws_json_1_1(value["asn_list"])
+    out["AsnList"] = capo_wafv2.types.asn_list._serialize_aws_json_1_1(
+        value["asn_list"]
+    )
     if "forwarded_ip_config" in value:
         import capo_wafv2.types.forwarded_ip_config
 
         out["ForwardedIPConfig"] = (
-            capo_wafv2.types.forwarded_ip_config.serialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_config._serialize_aws_json_1_1(
                 value["forwarded_ip_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AsnMatchStatement:
+def _deserialize_aws_json_1_1(data: dict) -> AsnMatchStatement:
     out: AsnMatchStatement = {}  # type: ignore[typeddict-item]
     if data.get("AsnList") is not None:
         import capo_wafv2.types.asn_list
 
-        out["asn_list"] = capo_wafv2.types.asn_list.deserialize_aws_json_1_1(
+        out["asn_list"] = capo_wafv2.types.asn_list._deserialize_aws_json_1_1(
             data["AsnList"]
         )
     else:
@@ -49,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AsnMatchStatement:
         import capo_wafv2.types.forwarded_ip_config
 
         out["forwarded_ip_config"] = (
-            capo_wafv2.types.forwarded_ip_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_config._deserialize_aws_json_1_1(
                 data["ForwardedIPConfig"]
             )
         )

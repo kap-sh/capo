@@ -35,7 +35,7 @@ class CodeRepositoryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeRepositoryMetadata:
+def _deserialize_json(data: dict) -> CodeRepositoryMetadata:
     out: CodeRepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("projectName") is not None:
         out["project_name"] = data["projectName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CodeRepositoryMetadata:
         import capo_inspector2.types.project_code_security_scan_configuration
 
         out["scan_configuration"] = (
-            capo_inspector2.types.project_code_security_scan_configuration.deserialize_json(
+            capo_inspector2.types.project_code_security_scan_configuration._deserialize_json(
                 data["scanConfiguration"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CodeRepositoryMetadata:
         import capo_inspector2.types.code_repository_on_demand_scan
 
         out["on_demand_scan"] = (
-            capo_inspector2.types.code_repository_on_demand_scan.deserialize_json(
+            capo_inspector2.types.code_repository_on_demand_scan._deserialize_json(
                 data["onDemandScan"]
             )
         )

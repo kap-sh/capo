@@ -16,14 +16,14 @@ class IdMappingTableInputReferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingTableInputReferenceConfig) -> dict:
+def _serialize_json(value: IdMappingTableInputReferenceConfig) -> dict:
     out: dict = {}
     out["inputReferenceArn"] = value["input_reference_arn"]
     out["manageResourcePolicies"] = value["manage_resource_policies"]
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingTableInputReferenceConfig:
+def _deserialize_json(data: dict) -> IdMappingTableInputReferenceConfig:
     out: IdMappingTableInputReferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("inputReferenceArn") is not None:
         out["input_reference_arn"] = data["inputReferenceArn"]

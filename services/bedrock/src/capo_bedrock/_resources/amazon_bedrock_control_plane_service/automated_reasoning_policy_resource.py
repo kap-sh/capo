@@ -160,7 +160,7 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_request
 
-            return capo_bedrock.types.create_automated_reasoning_policy_request.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_request._redact_sensitive(
                 input_
             )
 
@@ -169,11 +169,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_response
 
-            return capo_bedrock.types.create_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicy",
@@ -243,11 +243,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicy", redact_output=_redact_output
@@ -316,7 +316,7 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_request._redact_sensitive(
                 input_
             )
 
@@ -325,11 +325,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_response
 
-            return capo_bedrock.types.update_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicy",
@@ -392,7 +392,7 @@ class AutomatedReasoningPolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAutomatedReasoningPolicy")
         )
         input_: capo_bedrock.types.delete_automated_reasoning_policy_request.DeleteAutomatedReasoningPolicyRequest = {
@@ -456,11 +456,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policies_response
 
-            return capo_bedrock.types.list_automated_reasoning_policies_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicies", redact_output=_redact_output
@@ -518,7 +518,7 @@ class AutomatedReasoningPolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CancelAutomatedReasoningPolicyBuildWorkflow"),
         )
@@ -592,11 +592,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_test_case_request
 
-            return capo_bedrock.types.create_automated_reasoning_policy_test_case_request.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_test_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicyTestCase", redact_input=_redact_input
@@ -673,11 +673,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_version_response
 
-            return capo_bedrock.types.create_automated_reasoning_policy_version_response.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicyVersion", redact_output=_redact_output
@@ -741,7 +741,7 @@ class AutomatedReasoningPolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteAutomatedReasoningPolicyBuildWorkflow"),
         )
@@ -799,7 +799,7 @@ class AutomatedReasoningPolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAutomatedReasoningPolicyTestCase")
         )
         input_: capo_bedrock.types.delete_automated_reasoning_policy_test_case_request.DeleteAutomatedReasoningPolicyTestCaseRequest = {
@@ -855,11 +855,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.export_automated_reasoning_policy_version_response
 
-            return capo_bedrock.types.export_automated_reasoning_policy_version_response.redact_sensitive(
+            return capo_bedrock.types.export_automated_reasoning_policy_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ExportAutomatedReasoningPolicyVersion", redact_output=_redact_output
@@ -918,11 +918,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_annotations_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_annotations_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_annotations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyAnnotations", redact_output=_redact_output
@@ -982,11 +982,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyBuildWorkflow", redact_output=_redact_output
@@ -1052,11 +1052,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyBuildWorkflowResultAssets",
@@ -1120,11 +1120,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyNextScenario", redact_output=_redact_output
@@ -1184,11 +1184,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_test_case_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_test_case_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_test_case_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyTestCase", redact_output=_redact_output
@@ -1250,11 +1250,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_test_result_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_test_result_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_test_result_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyTestResult", redact_output=_redact_output
@@ -1314,7 +1314,7 @@ class AutomatedReasoningPolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAutomatedReasoningPolicyBuildWorkflows"),
         )
@@ -1379,11 +1379,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policy_test_cases_response
 
-            return capo_bedrock.types.list_automated_reasoning_policy_test_cases_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policy_test_cases_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicyTestCases", redact_output=_redact_output
@@ -1453,11 +1453,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policy_test_results_response
 
-            return capo_bedrock.types.list_automated_reasoning_policy_test_results_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policy_test_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicyTestResults", redact_output=_redact_output
@@ -1530,11 +1530,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request
 
-            return capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request.redact_sensitive(
+            return capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAutomatedReasoningPolicyBuildWorkflow", redact_input=_redact_input
@@ -1602,7 +1602,7 @@ class AutomatedReasoningPolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartAutomatedReasoningPolicyTestWorkflow"),
         )
@@ -1670,11 +1670,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_annotations_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_annotations_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_annotations_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicyAnnotations", redact_input=_redact_input
@@ -1756,11 +1756,11 @@ class AutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_test_case_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_test_case_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_test_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicyTestCase", redact_input=_redact_input
@@ -1853,7 +1853,7 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_request
 
-            return capo_bedrock.types.create_automated_reasoning_policy_request.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_request._redact_sensitive(
                 input_
             )
 
@@ -1862,11 +1862,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_response
 
-            return capo_bedrock.types.create_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicy",
@@ -1937,11 +1937,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicy", redact_output=_redact_output
@@ -2011,7 +2011,7 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_request._redact_sensitive(
                 input_
             )
 
@@ -2020,11 +2020,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_response
 
-            return capo_bedrock.types.update_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicy",
@@ -2088,7 +2088,7 @@ class AsyncAutomatedReasoningPolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAutomatedReasoningPolicy")
         )
         input_: capo_bedrock.types.delete_automated_reasoning_policy_request.DeleteAutomatedReasoningPolicyRequest = {
@@ -2153,11 +2153,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policies_response
 
-            return capo_bedrock.types.list_automated_reasoning_policies_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicies", redact_output=_redact_output
@@ -2216,7 +2216,7 @@ class AsyncAutomatedReasoningPolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CancelAutomatedReasoningPolicyBuildWorkflow"),
         )
@@ -2291,11 +2291,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_test_case_request
 
-            return capo_bedrock.types.create_automated_reasoning_policy_test_case_request.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_test_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicyTestCase", redact_input=_redact_input
@@ -2373,11 +2373,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_version_response
 
-            return capo_bedrock.types.create_automated_reasoning_policy_version_response.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicyVersion", redact_output=_redact_output
@@ -2442,7 +2442,7 @@ class AsyncAutomatedReasoningPolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteAutomatedReasoningPolicyBuildWorkflow"),
         )
@@ -2501,7 +2501,7 @@ class AsyncAutomatedReasoningPolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAutomatedReasoningPolicyTestCase")
         )
         input_: capo_bedrock.types.delete_automated_reasoning_policy_test_case_request.DeleteAutomatedReasoningPolicyTestCaseRequest = {
@@ -2558,11 +2558,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.export_automated_reasoning_policy_version_response
 
-            return capo_bedrock.types.export_automated_reasoning_policy_version_response.redact_sensitive(
+            return capo_bedrock.types.export_automated_reasoning_policy_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ExportAutomatedReasoningPolicyVersion", redact_output=_redact_output
@@ -2622,11 +2622,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_annotations_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_annotations_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_annotations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyAnnotations", redact_output=_redact_output
@@ -2687,11 +2687,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyBuildWorkflow", redact_output=_redact_output
@@ -2758,11 +2758,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyBuildWorkflowResultAssets",
@@ -2827,11 +2827,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyNextScenario", redact_output=_redact_output
@@ -2892,11 +2892,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_test_case_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_test_case_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_test_case_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyTestCase", redact_output=_redact_output
@@ -2959,11 +2959,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_test_result_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_test_result_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_test_result_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyTestResult", redact_output=_redact_output
@@ -3024,7 +3024,7 @@ class AsyncAutomatedReasoningPolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAutomatedReasoningPolicyBuildWorkflows"),
         )
@@ -3090,11 +3090,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policy_test_cases_response
 
-            return capo_bedrock.types.list_automated_reasoning_policy_test_cases_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policy_test_cases_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicyTestCases", redact_output=_redact_output
@@ -3165,11 +3165,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policy_test_results_response
 
-            return capo_bedrock.types.list_automated_reasoning_policy_test_results_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policy_test_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicyTestResults", redact_output=_redact_output
@@ -3243,11 +3243,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request
 
-            return capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request.redact_sensitive(
+            return capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAutomatedReasoningPolicyBuildWorkflow", redact_input=_redact_input
@@ -3316,7 +3316,7 @@ class AsyncAutomatedReasoningPolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartAutomatedReasoningPolicyTestWorkflow"),
         )
@@ -3385,11 +3385,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_annotations_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_annotations_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_annotations_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicyAnnotations", redact_input=_redact_input
@@ -3472,11 +3472,11 @@ class AsyncAutomatedReasoningPolicyResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_test_case_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_test_case_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_test_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicyTestCase", redact_input=_redact_input

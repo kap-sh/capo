@@ -14,25 +14,25 @@ class InterceptorPayloadFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterceptorPayloadFilter) -> dict:
+def _serialize_json(value: InterceptorPayloadFilter) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.interceptor_payload_exclusion_selector_list
 
     out["exclude"] = (
-        capo_bedrock_agentcore_control.types.interceptor_payload_exclusion_selector_list.serialize_json(
+        capo_bedrock_agentcore_control.types.interceptor_payload_exclusion_selector_list._serialize_json(
             value["exclude"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> InterceptorPayloadFilter:
+def _deserialize_json(data: dict) -> InterceptorPayloadFilter:
     out: InterceptorPayloadFilter = {}  # type: ignore[typeddict-item]
     if data.get("exclude") is not None:
         import capo_bedrock_agentcore_control.types.interceptor_payload_exclusion_selector_list
 
         out["exclude"] = (
-            capo_bedrock_agentcore_control.types.interceptor_payload_exclusion_selector_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.interceptor_payload_exclusion_selector_list._deserialize_json(
                 data["exclude"]
             )
         )

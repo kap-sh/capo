@@ -20,24 +20,26 @@ class GroupMembers(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupMembers) -> dict:
+def _serialize_aws_json_1_1(value: GroupMembers) -> dict:
     out: dict = {}
     if "member_groups" in value:
         import capo_kendra.types.member_groups
 
-        out["MemberGroups"] = capo_kendra.types.member_groups.serialize_aws_json_1_1(
+        out["MemberGroups"] = capo_kendra.types.member_groups._serialize_aws_json_1_1(
             value["member_groups"]
         )
     if "member_users" in value:
         import capo_kendra.types.member_users
 
-        out["MemberUsers"] = capo_kendra.types.member_users.serialize_aws_json_1_1(
+        out["MemberUsers"] = capo_kendra.types.member_users._serialize_aws_json_1_1(
             value["member_users"]
         )
     if "s3_pathfor_group_members" in value:
         import capo_kendra.types.s3_path
 
-        out["S3PathforGroupMembers"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
-            value["s3_pathfor_group_members"]
+        out["S3PathforGroupMembers"] = (
+            capo_kendra.types.s3_path._serialize_aws_json_1_1(
+                value["s3_pathfor_group_members"]
+            )
         )
     return out

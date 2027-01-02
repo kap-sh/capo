@@ -11,21 +11,21 @@ FleetIndexingApiList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetIndexingApiList) -> list:
+def _serialize_json(value: FleetIndexingApiList) -> list:
     import capo_iot.types.fleet_indexing_api
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.fleet_indexing_api.serialize_json(item))
+        out.append(capo_iot.types.fleet_indexing_api._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FleetIndexingApiList:
+def _deserialize_json(data: list) -> FleetIndexingApiList:
     import capo_iot.types.fleet_indexing_api
 
     out: FleetIndexingApiList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.fleet_indexing_api.deserialize_json(item))
+        out.append(capo_iot.types.fleet_indexing_api._deserialize_json(item))
     return out

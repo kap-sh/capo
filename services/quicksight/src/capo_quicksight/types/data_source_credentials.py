@@ -50,12 +50,12 @@ class DataSourceCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceCredentials) -> dict:
+def _serialize_json(value: DataSourceCredentials) -> dict:
     out: dict = {}
     if "credential_pair" in value:
         import capo_quicksight.types.credential_pair
 
-        out["CredentialPair"] = capo_quicksight.types.credential_pair.serialize_json(
+        out["CredentialPair"] = capo_quicksight.types.credential_pair._serialize_json(
             value["credential_pair"]
         )
     if "copy_source_arn" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: DataSourceCredentials) -> dict:
         import capo_quicksight.types.key_pair_credentials
 
         out["KeyPairCredentials"] = (
-            capo_quicksight.types.key_pair_credentials.serialize_json(
+            capo_quicksight.types.key_pair_credentials._serialize_json(
                 value["key_pair_credentials"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: DataSourceCredentials) -> dict:
         import capo_quicksight.types.web_proxy_credentials
 
         out["WebProxyCredentials"] = (
-            capo_quicksight.types.web_proxy_credentials.serialize_json(
+            capo_quicksight.types.web_proxy_credentials._serialize_json(
                 value["web_proxy_credentials"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: DataSourceCredentials) -> dict:
         import capo_quicksight.types.o_auth_client_credentials
 
         out["OAuthClientCredentials"] = (
-            capo_quicksight.types.o_auth_client_credentials.serialize_json(
+            capo_quicksight.types.o_auth_client_credentials._serialize_json(
                 value["o_auth_client_credentials"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: DataSourceCredentials) -> dict:
         import capo_quicksight.types.service_account_credentials
 
         out["ServiceAccountCredentials"] = (
-            capo_quicksight.types.service_account_credentials.serialize_json(
+            capo_quicksight.types.service_account_credentials._serialize_json(
                 value["service_account_credentials"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: DataSourceCredentials) -> dict:
         import capo_quicksight.types.share_point_client_credentials
 
         out["SharePointClientCredentials"] = (
-            capo_quicksight.types.share_point_client_credentials.serialize_json(
+            capo_quicksight.types.share_point_client_credentials._serialize_json(
                 value["share_point_client_credentials"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: DataSourceCredentials) -> dict:
         import capo_quicksight.types.one_drive_client_credentials
 
         out["OneDriveClientCredentials"] = (
-            capo_quicksight.types.one_drive_client_credentials.serialize_json(
+            capo_quicksight.types.one_drive_client_credentials._serialize_json(
                 value["one_drive_client_credentials"]
             )
         )

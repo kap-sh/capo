@@ -25,7 +25,7 @@ class GetAttachmentUploadLinksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAttachmentUploadLinksResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAttachmentUploadLinksResponse:
     out: GetAttachmentUploadLinksResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:
         out["upload_id"] = data["uploadId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAttachmentUploadLinksResponse:
         import capo_support.types.upload_url_list
 
         out["upload_urls"] = (
-            capo_support.types.upload_url_list.deserialize_aws_json_1_1(
+            capo_support.types.upload_url_list._deserialize_aws_json_1_1(
                 data["uploadUrls"]
             )
         )

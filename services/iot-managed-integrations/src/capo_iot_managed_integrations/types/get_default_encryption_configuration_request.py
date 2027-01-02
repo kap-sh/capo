@@ -8,6 +8,6 @@ class GetDefaultEncryptionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDefaultEncryptionConfigurationRequest) -> dict:
+def _serialize_json(value: GetDefaultEncryptionConfigurationRequest) -> dict:
     out: dict = {}
     return out

@@ -17,12 +17,12 @@ class SetDataRetrievalPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetDataRetrievalPolicyInput) -> dict:
+def _serialize_json(value: SetDataRetrievalPolicyInput) -> dict:
     out: dict = {}
     if "policy" in value:
         import capo_glacier.types.data_retrieval_policy
 
-        out["Policy"] = capo_glacier.types.data_retrieval_policy.serialize_json(
+        out["Policy"] = capo_glacier.types.data_retrieval_policy._serialize_json(
             value["policy"]
         )
     return out

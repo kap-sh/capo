@@ -11,12 +11,12 @@ AddReplicaRegionListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddReplicaRegionListType) -> list:
+def _serialize_aws_json_1_1(value: AddReplicaRegionListType) -> list:
     import capo_secrets_manager.types.replica_region_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_secrets_manager.types.replica_region_type.serialize_aws_json_1_1(item)
+            capo_secrets_manager.types.replica_region_type._serialize_aws_json_1_1(item)
         )
     return out

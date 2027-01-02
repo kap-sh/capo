@@ -19,13 +19,13 @@ class ModifySelfservicePermissionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifySelfservicePermissionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifySelfservicePermissionsRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.selfservice_permissions
 
     out["SelfservicePermissions"] = (
-        capo_workspaces.types.selfservice_permissions.serialize_aws_json_1_1(
+        capo_workspaces.types.selfservice_permissions._serialize_aws_json_1_1(
             value["selfservice_permissions"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: ModifySelfservicePermissionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifySelfservicePermissionsRequest) -> dict:
+def _serialize_cbor(value: ModifySelfservicePermissionsRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.selfservice_permissions
 
     out["SelfservicePermissions"] = (
-        capo_workspaces.types.selfservice_permissions.serialize_cbor(
+        capo_workspaces.types.selfservice_permissions._serialize_cbor(
             value["selfservice_permissions"]
         )
     )

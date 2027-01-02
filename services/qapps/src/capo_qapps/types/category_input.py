@@ -18,7 +18,7 @@ class CategoryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryInput) -> dict:
+def _serialize_json(value: CategoryInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["title"] = value["title"]

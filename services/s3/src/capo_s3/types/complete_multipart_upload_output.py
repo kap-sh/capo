@@ -81,7 +81,7 @@ class CompleteMultipartUploadOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CompleteMultipartUploadOutput:
+def _deserialize_xml(el: Element) -> CompleteMultipartUploadOutput:
     out: CompleteMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     child_location = el.find("Location")
     if child_location is not None:
@@ -129,13 +129,13 @@ def deserialize_xml(el: Element) -> CompleteMultipartUploadOutput:
     if child_checksum_type is not None:
         import capo_s3.types.checksum_type
 
-        out["checksum_type"] = capo_s3.types.checksum_type.deserialize_xml(
+        out["checksum_type"] = capo_s3.types.checksum_type._deserialize_xml(
             child_checksum_type
         )
     return out
 
 
-def redact_sensitive(value: CompleteMultipartUploadOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CompleteMultipartUploadOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"

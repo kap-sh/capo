@@ -11,21 +11,21 @@ X12ValidationRules: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12ValidationRules) -> list:
+def _serialize_aws_json_1_0(value: X12ValidationRules) -> list:
     import capo_b2bi.types.x12_validation_rule
 
     out: list = []
     for item in value:
-        out.append(capo_b2bi.types.x12_validation_rule.serialize_aws_json_1_0(item))
+        out.append(capo_b2bi.types.x12_validation_rule._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> X12ValidationRules:
+def _deserialize_aws_json_1_0(data: list) -> X12ValidationRules:
     import capo_b2bi.types.x12_validation_rule
 
     out: X12ValidationRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_b2bi.types.x12_validation_rule.deserialize_aws_json_1_0(item))
+        out.append(capo_b2bi.types.x12_validation_rule._deserialize_aws_json_1_0(item))
     return out

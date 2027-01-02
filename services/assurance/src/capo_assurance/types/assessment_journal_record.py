@@ -29,7 +29,7 @@ class AssessmentJournalRecord(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentJournalRecord:
+def _deserialize_cbor(data: dict) -> AssessmentJournalRecord:
     out: AssessmentJournalRecord = {}  # type: ignore[typeddict-item]
     if data.get("recordId") is not None:
         out["record_id"] = data["recordId"]
@@ -38,19 +38,19 @@ def deserialize_cbor(data: dict) -> AssessmentJournalRecord:
     if data.get("recordType") is not None:
         import capo_assurance.types.journal_record_type
 
-        out["record_type"] = capo_assurance.types.journal_record_type.deserialize_cbor(
+        out["record_type"] = capo_assurance.types.journal_record_type._deserialize_cbor(
             data["recordType"]
         )
     if data.get("phase") is not None:
         import capo_assurance.types.assessment_phase
 
-        out["phase"] = capo_assurance.types.assessment_phase.deserialize_cbor(
+        out["phase"] = capo_assurance.types.assessment_phase._deserialize_cbor(
             data["phase"]
         )
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("content") is not None:

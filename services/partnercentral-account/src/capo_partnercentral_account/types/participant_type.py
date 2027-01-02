@@ -9,9 +9,9 @@ ParticipantType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParticipantType) -> str:
+def _serialize_aws_json_1_0(value: ParticipantType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ParticipantType:
+def _deserialize_aws_json_1_0(data: str) -> ParticipantType:
     return cast(ParticipantType, data)

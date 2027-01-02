@@ -11,20 +11,20 @@ TableConditionalFormattingOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableConditionalFormattingOptionList) -> list:
+def _serialize_json(value: TableConditionalFormattingOptionList) -> list:
     import capo_quicksight.types.table_conditional_formatting_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.table_conditional_formatting_option.serialize_json(
+            capo_quicksight.types.table_conditional_formatting_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> TableConditionalFormattingOptionList:
+def _deserialize_json(data: list) -> TableConditionalFormattingOptionList:
     import capo_quicksight.types.table_conditional_formatting_option
 
     out: TableConditionalFormattingOptionList = []
@@ -32,17 +32,19 @@ def deserialize_json(data: list) -> TableConditionalFormattingOptionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.table_conditional_formatting_option.deserialize_json(
+            capo_quicksight.types.table_conditional_formatting_option._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: TableConditionalFormattingOptionList) -> list[Any]:
+def _redact_sensitive(value: TableConditionalFormattingOptionList) -> list[Any]:
     import capo_quicksight.types.table_conditional_formatting_option
 
     return [
-        capo_quicksight.types.table_conditional_formatting_option.redact_sensitive(item)
+        capo_quicksight.types.table_conditional_formatting_option._redact_sensitive(
+            item
+        )
         for item in value
     ]

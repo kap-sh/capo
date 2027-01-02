@@ -36,13 +36,13 @@ class TestExecutionResultItems(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestExecutionResultItems:
+def _deserialize_json(data: dict) -> TestExecutionResultItems:
     out: TestExecutionResultItems = {}  # type: ignore[typeddict-item]
     if data.get("overallTestResults") is not None:
         import capo_lex_models_v2.types.overall_test_results
 
         out["overall_test_results"] = (
-            capo_lex_models_v2.types.overall_test_results.deserialize_json(
+            capo_lex_models_v2.types.overall_test_results._deserialize_json(
                 data["overallTestResults"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TestExecutionResultItems:
         import capo_lex_models_v2.types.conversation_level_test_results
 
         out["conversation_level_test_results"] = (
-            capo_lex_models_v2.types.conversation_level_test_results.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_test_results._deserialize_json(
                 data["conversationLevelTestResults"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> TestExecutionResultItems:
         import capo_lex_models_v2.types.intent_classification_test_results
 
         out["intent_classification_test_results"] = (
-            capo_lex_models_v2.types.intent_classification_test_results.deserialize_json(
+            capo_lex_models_v2.types.intent_classification_test_results._deserialize_json(
                 data["intentClassificationTestResults"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> TestExecutionResultItems:
         import capo_lex_models_v2.types.intent_level_slot_resolution_test_results
 
         out["intent_level_slot_resolution_test_results"] = (
-            capo_lex_models_v2.types.intent_level_slot_resolution_test_results.deserialize_json(
+            capo_lex_models_v2.types.intent_level_slot_resolution_test_results._deserialize_json(
                 data["intentLevelSlotResolutionTestResults"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> TestExecutionResultItems:
         import capo_lex_models_v2.types.utterance_level_test_results
 
         out["utterance_level_test_results"] = (
-            capo_lex_models_v2.types.utterance_level_test_results.deserialize_json(
+            capo_lex_models_v2.types.utterance_level_test_results._deserialize_json(
                 data["utteranceLevelTestResults"]
             )
         )

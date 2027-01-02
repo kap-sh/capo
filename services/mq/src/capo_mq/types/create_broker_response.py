@@ -16,7 +16,7 @@ class CreateBrokerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBrokerResponse:
+def _deserialize_json(data: dict) -> CreateBrokerResponse:
     out: CreateBrokerResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerArn") is not None:
         out["broker_arn"] = data["brokerArn"]

@@ -32,14 +32,14 @@ HarnessReasoningContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessReasoningContentBlockDelta:
+def _deserialize_json(data: dict) -> HarnessReasoningContentBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("redactedContent") is not None:
         import capo_bedrock_agentcore.types.body
 
         return {
-            "redactedContent": capo_bedrock_agentcore.types.body.deserialize_json(
+            "redactedContent": capo_bedrock_agentcore.types.body._deserialize_json(
                 data["redactedContent"]
             )
         }

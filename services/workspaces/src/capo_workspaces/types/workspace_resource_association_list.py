@@ -11,7 +11,7 @@ WorkspaceResourceAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspaceResourceAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> WorkspaceResourceAssociationList:
     import capo_workspaces.types.workspace_resource_association
 
     out: WorkspaceResourceAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_resource_association.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_resource_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceResourceAssociationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspaceResourceAssociationList:
+def _deserialize_cbor(data: list) -> WorkspaceResourceAssociationList:
     import capo_workspaces.types.workspace_resource_association
 
     out: WorkspaceResourceAssociationList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> WorkspaceResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_resource_association.deserialize_cbor(item)
+            capo_workspaces.types.workspace_resource_association._deserialize_cbor(item)
         )
     return out

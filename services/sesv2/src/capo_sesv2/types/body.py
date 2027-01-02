@@ -16,14 +16,14 @@ class Body(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Body) -> dict:
+def _serialize_json(value: Body) -> dict:
     out: dict = {}
     if "text" in value:
         import capo_sesv2.types.content
 
-        out["Text"] = capo_sesv2.types.content.serialize_json(value["text"])
+        out["Text"] = capo_sesv2.types.content._serialize_json(value["text"])
     if "html" in value:
         import capo_sesv2.types.content
 
-        out["Html"] = capo_sesv2.types.content.serialize_json(value["html"])
+        out["Html"] = capo_sesv2.types.content._serialize_json(value["html"])
     return out

@@ -23,7 +23,7 @@ class Category(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Category:
+def _deserialize_json(data: dict) -> Category:
     out: Category = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Category:
     return out
 
 
-def redact_sensitive(value: Category) -> dict[str, Any]:
+def _redact_sensitive(value: Category) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:
         out["id"] = "*** Sensitive Data Redacted ***"

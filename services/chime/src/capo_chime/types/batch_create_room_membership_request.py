@@ -19,11 +19,11 @@ class BatchCreateRoomMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRoomMembershipRequest) -> dict:
+def _serialize_json(value: BatchCreateRoomMembershipRequest) -> dict:
     out: dict = {}
     import capo_chime.types.membership_item_list
 
-    out["MembershipItemList"] = capo_chime.types.membership_item_list.serialize_json(
+    out["MembershipItemList"] = capo_chime.types.membership_item_list._serialize_json(
         value["membership_item_list"]
     )
     return out

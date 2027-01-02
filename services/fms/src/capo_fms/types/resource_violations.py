@@ -11,24 +11,24 @@ ResourceViolations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceViolations:
+def _deserialize_aws_json_1_1(data: list) -> ResourceViolations:
     import capo_fms.types.resource_violation
 
     out: ResourceViolations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fms.types.resource_violation.deserialize_aws_json_1_1(item))
+        out.append(capo_fms.types.resource_violation._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourceViolations:
+def _deserialize_cbor(data: list) -> ResourceViolations:
     import capo_fms.types.resource_violation
 
     out: ResourceViolations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fms.types.resource_violation.deserialize_cbor(item))
+        out.append(capo_fms.types.resource_violation._deserialize_cbor(item))
     return out

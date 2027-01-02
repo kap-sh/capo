@@ -19,13 +19,13 @@ class StorageLensTag(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StorageLensTag, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StorageLensTag, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Key").text = str(value["key"])
     SubElement(el, "Value").text = str(value["value"])
 
 
-def deserialize_xml(el: Element) -> StorageLensTag:
+def _deserialize_xml(el: Element) -> StorageLensTag:
     out: StorageLensTag = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

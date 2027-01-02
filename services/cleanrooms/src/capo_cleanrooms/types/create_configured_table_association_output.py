@@ -18,13 +18,13 @@ class CreateConfiguredTableAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConfiguredTableAssociationOutput:
+def _deserialize_json(data: dict) -> CreateConfiguredTableAssociationOutput:
     out: CreateConfiguredTableAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableAssociation") is not None:
         import capo_cleanrooms.types.configured_table_association
 
         out["configured_table_association"] = (
-            capo_cleanrooms.types.configured_table_association.deserialize_json(
+            capo_cleanrooms.types.configured_table_association._deserialize_json(
                 data["configuredTableAssociation"]
             )
         )

@@ -36,7 +36,7 @@ IngressPointConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressPointConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IngressPointConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IngressPointConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: IngressPointConfiguration) -> dict:
         import capo_mailmanager.types.tls_auth_configuration
 
         return {
-            "TlsAuthConfiguration": capo_mailmanager.types.tls_auth_configuration.serialize_aws_json_1_0(
+            "TlsAuthConfiguration": capo_mailmanager.types.tls_auth_configuration._serialize_aws_json_1_0(
                 value["TlsAuthConfiguration"]
             )
         }
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: IngressPointConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressPointConfiguration) -> dict:
+def _serialize_cbor(value: IngressPointConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IngressPointConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -71,7 +71,7 @@ def serialize_cbor(value: IngressPointConfiguration) -> dict:
         import capo_mailmanager.types.tls_auth_configuration
 
         return {
-            "TlsAuthConfiguration": capo_mailmanager.types.tls_auth_configuration.serialize_cbor(
+            "TlsAuthConfiguration": capo_mailmanager.types.tls_auth_configuration._serialize_cbor(
                 value["TlsAuthConfiguration"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_cbor(value: IngressPointConfiguration) -> dict:
         raise SerializationError("IngressPointConfiguration: no variant present")
 
 
-def redact_sensitive(value: IngressPointConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: IngressPointConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "SmtpPassword" in value:
         out["SmtpPassword"] = "*** Sensitive Data Redacted ***"
@@ -87,7 +87,7 @@ def redact_sensitive(value: IngressPointConfiguration) -> dict[str, Any]:
         import capo_mailmanager.types.tls_auth_configuration
 
         out["TlsAuthConfiguration"] = (
-            capo_mailmanager.types.tls_auth_configuration.redact_sensitive(
+            capo_mailmanager.types.tls_auth_configuration._redact_sensitive(
                 value["TlsAuthConfiguration"]
             )
         )

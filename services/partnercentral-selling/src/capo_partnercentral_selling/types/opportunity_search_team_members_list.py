@@ -11,7 +11,7 @@ OpportunitySearchTeamMembersList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OpportunitySearchTeamMembersList:
+def _deserialize_aws_json_1_0(data: list) -> OpportunitySearchTeamMembersList:
     import capo_partnercentral_selling.types.opportunity_search_team_member
 
     out: OpportunitySearchTeamMembersList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> OpportunitySearchTeamMembersList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.opportunity_search_team_member.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_team_member._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchTeamMembersList) -> list[Any]:
+def _redact_sensitive(value: OpportunitySearchTeamMembersList) -> list[Any]:
     import capo_partnercentral_selling.types.opportunity_search_team_member
 
     return [
-        capo_partnercentral_selling.types.opportunity_search_team_member.redact_sensitive(
+        capo_partnercentral_selling.types.opportunity_search_team_member._redact_sensitive(
             item
         )
         for item in value

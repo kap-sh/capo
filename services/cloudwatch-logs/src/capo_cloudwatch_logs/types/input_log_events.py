@@ -11,12 +11,12 @@ InputLogEvents: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputLogEvents) -> list:
+def _serialize_aws_json_1_1(value: InputLogEvents) -> list:
     import capo_cloudwatch_logs.types.input_log_event
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_logs.types.input_log_event.serialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.input_log_event._serialize_aws_json_1_1(item)
         )
     return out

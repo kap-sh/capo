@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_directory_service.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryUnavailableException":
-            raise capo_directory_service.errors.directory_unavailable_exception.DirectoryUnavailableException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_unavailable_exception.DirectoryUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPasswordException":
-            raise capo_directory_service.errors.invalid_password_exception.InvalidPasswordException.from_aws_json_1_1(
+            raise capo_directory_service.errors.invalid_password_exception.InvalidPasswordException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UserDoesNotExistException":
-            raise capo_directory_service.errors.user_does_not_exist_exception.UserDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.user_does_not_exist_exception.UserDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DirectoryService_20150416.ResetUserPassword"
     body: bytes | None = json.dumps(
-        capo_directory_service.types.reset_user_password_request.serialize_aws_json_1_1(
+        capo_directory_service.types.reset_user_password_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

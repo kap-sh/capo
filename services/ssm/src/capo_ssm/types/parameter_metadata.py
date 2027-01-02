@@ -48,7 +48,7 @@ class ParameterMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParameterMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterMetadata:
     out: ParameterMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterMetadata:
     if data.get("Type") is not None:
         import capo_ssm.types.parameter_type
 
-        out["type"] = capo_ssm.types.parameter_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm.types.parameter_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("KeyId") is not None:
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterMetadata:
     if data.get("LastModifiedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_modified_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_modified_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastModifiedDate"]
         )
     if data.get("LastModifiedUser") is not None:
@@ -81,14 +81,16 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterMetadata:
     if data.get("Tier") is not None:
         import capo_ssm.types.parameter_tier
 
-        out["tier"] = capo_ssm.types.parameter_tier.deserialize_aws_json_1_1(
+        out["tier"] = capo_ssm.types.parameter_tier._deserialize_aws_json_1_1(
             data["Tier"]
         )
     if data.get("Policies") is not None:
         import capo_ssm.types.parameter_policy_list
 
-        out["policies"] = capo_ssm.types.parameter_policy_list.deserialize_aws_json_1_1(
-            data["Policies"]
+        out["policies"] = (
+            capo_ssm.types.parameter_policy_list._deserialize_aws_json_1_1(
+                data["Policies"]
+            )
         )
     if data.get("DataType") is not None:
         out["data_type"] = data["DataType"]

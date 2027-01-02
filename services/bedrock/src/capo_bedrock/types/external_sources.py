@@ -9,27 +9,29 @@ ExternalSources: TypeAlias = list["capo_bedrock.types.external_source.ExternalSo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSources) -> list:
+def _serialize_json(value: ExternalSources) -> list:
     import capo_bedrock.types.external_source
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.external_source.serialize_json(item))
+        out.append(capo_bedrock.types.external_source._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ExternalSources:
+def _deserialize_json(data: list) -> ExternalSources:
     import capo_bedrock.types.external_source
 
     out: ExternalSources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.external_source.deserialize_json(item))
+        out.append(capo_bedrock.types.external_source._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ExternalSources) -> list[Any]:
+def _redact_sensitive(value: ExternalSources) -> list[Any]:
     import capo_bedrock.types.external_source
 
-    return [capo_bedrock.types.external_source.redact_sensitive(item) for item in value]
+    return [
+        capo_bedrock.types.external_source._redact_sensitive(item) for item in value
+    ]

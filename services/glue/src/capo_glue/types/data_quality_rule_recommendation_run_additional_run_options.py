@@ -14,7 +14,7 @@ class DataQualityRuleRecommendationRunAdditionalRunOptions(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DataQualityRuleRecommendationRunAdditionalRunOptions,
 ) -> dict:
     out: dict = {}
@@ -23,7 +23,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DataQualityRuleRecommendationRunAdditionalRunOptions:
     out: DataQualityRuleRecommendationRunAdditionalRunOptions = {}  # type: ignore[typeddict-item]

@@ -17,17 +17,17 @@ class AggregateStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregateStatus) -> dict:
+def _serialize_json(value: AggregateStatus) -> dict:
     out: dict = {}
     import capo_groundstation.types.agent_status
 
-    out["status"] = capo_groundstation.types.agent_status.serialize_json(
+    out["status"] = capo_groundstation.types.agent_status._serialize_json(
         value["status"]
     )
     if "signature_map" in value:
         import capo_groundstation.types.signature_map
 
-        out["signatureMap"] = capo_groundstation.types.signature_map.serialize_json(
+        out["signatureMap"] = capo_groundstation.types.signature_map._serialize_json(
             value["signature_map"]
         )
     return out

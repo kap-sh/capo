@@ -24,12 +24,12 @@ class DeltaTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeltaTarget) -> dict:
+def _serialize_aws_json_1_1(value: DeltaTarget) -> dict:
     out: dict = {}
     if "delta_tables" in value:
         import capo_glue.types.path_list
 
-        out["DeltaTables"] = capo_glue.types.path_list.serialize_aws_json_1_1(
+        out["DeltaTables"] = capo_glue.types.path_list._serialize_aws_json_1_1(
             value["delta_tables"]
         )
     if "connection_name" in value:
@@ -41,12 +41,12 @@ def serialize_aws_json_1_1(value: DeltaTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeltaTarget:
+def _deserialize_aws_json_1_1(data: dict) -> DeltaTarget:
     out: DeltaTarget = {}  # type: ignore[typeddict-item]
     if data.get("DeltaTables") is not None:
         import capo_glue.types.path_list
 
-        out["delta_tables"] = capo_glue.types.path_list.deserialize_aws_json_1_1(
+        out["delta_tables"] = capo_glue.types.path_list._deserialize_aws_json_1_1(
             data["DeltaTables"]
         )
     if data.get("ConnectionName") is not None:

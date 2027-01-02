@@ -17,21 +17,21 @@ class AcceleratorSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorSelection) -> dict:
+def _serialize_json(value: AcceleratorSelection) -> dict:
     out: dict = {}
     import capo_deadline.types.accelerator_name
 
-    out["name"] = capo_deadline.types.accelerator_name.serialize_json(value["name"])
+    out["name"] = capo_deadline.types.accelerator_name._serialize_json(value["name"])
     out["runtime"] = value.get("runtime", "latest")
     return out
 
 
-def deserialize_json(data: dict) -> AcceleratorSelection:
+def _deserialize_json(data: dict) -> AcceleratorSelection:
     out: AcceleratorSelection = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_deadline.types.accelerator_name
 
-        out["name"] = capo_deadline.types.accelerator_name.deserialize_json(
+        out["name"] = capo_deadline.types.accelerator_name._deserialize_json(
             data["name"]
         )
     else:

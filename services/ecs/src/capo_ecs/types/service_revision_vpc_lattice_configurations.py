@@ -11,7 +11,7 @@ ServiceRevisionVpcLatticeConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceRevisionVpcLatticeConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> ServiceRevisionVpcLatticeConfigurations:
     import capo_ecs.types.service_revision_vpc_lattice_configuration
 
     out: ServiceRevisionVpcLatticeConfigurations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ServiceRevisionVpcLatticeConfigurati
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_revision_vpc_lattice_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revision_vpc_lattice_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -15,5 +15,5 @@ BusState: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> BusState:
+def _deserialize_cbor(data: str) -> BusState:
     return cast(BusState, data)

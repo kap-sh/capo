@@ -44,7 +44,7 @@ class CreateWorkspacesPoolRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
     out: dict = {}
     out["PoolName"] = value["pool_name"]
     out["Description"] = value["description"]
@@ -52,20 +52,20 @@ def serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
     out["DirectoryId"] = value["directory_id"]
     import capo_workspaces.types.capacity
 
-    out["Capacity"] = capo_workspaces.types.capacity.serialize_aws_json_1_1(
+    out["Capacity"] = capo_workspaces.types.capacity._serialize_aws_json_1_1(
         value["capacity"]
     )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "application_settings" in value:
         import capo_workspaces.types.application_settings_request
 
         out["ApplicationSettings"] = (
-            capo_workspaces.types.application_settings_request.serialize_aws_json_1_1(
+            capo_workspaces.types.application_settings_request._serialize_aws_json_1_1(
                 value["application_settings"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
         import capo_workspaces.types.timeout_settings
 
         out["TimeoutSettings"] = (
-            capo_workspaces.types.timeout_settings.serialize_aws_json_1_1(
+            capo_workspaces.types.timeout_settings._serialize_aws_json_1_1(
                 value["timeout_settings"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
         import capo_workspaces.types.pools_running_mode
 
         out["RunningMode"] = (
-            capo_workspaces.types.pools_running_mode.serialize_aws_json_1_1(
+            capo_workspaces.types.pools_running_mode._serialize_aws_json_1_1(
                 value["running_mode"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspacesPoolRequest) -> dict:
+def _serialize_cbor(value: CreateWorkspacesPoolRequest) -> dict:
     out: dict = {}
     out["PoolName"] = value["pool_name"]
     out["Description"] = value["description"]
@@ -97,29 +97,29 @@ def serialize_cbor(value: CreateWorkspacesPoolRequest) -> dict:
     out["DirectoryId"] = value["directory_id"]
     import capo_workspaces.types.capacity
 
-    out["Capacity"] = capo_workspaces.types.capacity.serialize_cbor(value["capacity"])
+    out["Capacity"] = capo_workspaces.types.capacity._serialize_cbor(value["capacity"])
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     if "application_settings" in value:
         import capo_workspaces.types.application_settings_request
 
         out["ApplicationSettings"] = (
-            capo_workspaces.types.application_settings_request.serialize_cbor(
+            capo_workspaces.types.application_settings_request._serialize_cbor(
                 value["application_settings"]
             )
         )
     if "timeout_settings" in value:
         import capo_workspaces.types.timeout_settings
 
-        out["TimeoutSettings"] = capo_workspaces.types.timeout_settings.serialize_cbor(
+        out["TimeoutSettings"] = capo_workspaces.types.timeout_settings._serialize_cbor(
             value["timeout_settings"]
         )
     if "running_mode" in value:
         import capo_workspaces.types.pools_running_mode
 
-        out["RunningMode"] = capo_workspaces.types.pools_running_mode.serialize_cbor(
+        out["RunningMode"] = capo_workspaces.types.pools_running_mode._serialize_cbor(
             value["running_mode"]
         )
     return out

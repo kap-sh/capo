@@ -19,14 +19,14 @@ class RebuildRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RebuildRequest) -> dict:
+def _serialize_aws_json_1_1(value: RebuildRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     if "selected_snapshot_timestamp" in value:
         import capo_workspaces.types.timestamp
 
         out["SelectedSnapshotTimestamp"] = (
-            capo_workspaces.types.timestamp.serialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._serialize_aws_json_1_1(
                 value["selected_snapshot_timestamp"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: RebuildRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RebuildRequest) -> dict:
+def _serialize_cbor(value: RebuildRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     if "selected_snapshot_timestamp" in value:
         import capo_workspaces.types.timestamp
 
         out["SelectedSnapshotTimestamp"] = (
-            capo_workspaces.types.timestamp.serialize_cbor(
+            capo_workspaces.types.timestamp._serialize_cbor(
                 value["selected_snapshot_timestamp"]
             )
         )

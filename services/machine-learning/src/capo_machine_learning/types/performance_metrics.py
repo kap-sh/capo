@@ -15,13 +15,13 @@ class PerformanceMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PerformanceMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> PerformanceMetrics:
     out: PerformanceMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Properties") is not None:
         import capo_machine_learning.types.performance_metrics_properties
 
         out["properties"] = (
-            capo_machine_learning.types.performance_metrics_properties.deserialize_aws_json_1_1(
+            capo_machine_learning.types.performance_metrics_properties._deserialize_aws_json_1_1(
                 data["Properties"]
             )
         )

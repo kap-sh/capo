@@ -26,7 +26,7 @@ class ServerCertificateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerCertificateSummary:
+def _deserialize_json(data: dict) -> ServerCertificateSummary:
     out: ServerCertificateSummary = {}  # type: ignore[typeddict-item]
     if data.get("serverCertificateArn") is not None:
         out["server_certificate_arn"] = data["serverCertificateArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ServerCertificateSummary:
         import capo_iot.types.server_certificate_status
 
         out["server_certificate_status"] = (
-            capo_iot.types.server_certificate_status.deserialize_json(
+            capo_iot.types.server_certificate_status._deserialize_json(
                 data["serverCertificateStatus"]
             )
         )

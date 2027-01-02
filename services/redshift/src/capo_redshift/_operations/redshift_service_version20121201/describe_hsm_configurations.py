@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HsmConfigurationNotFoundFault":
-            raise capo_redshift.errors.hsm_configuration_not_found_fault.HsmConfigurationNotFoundFault.from_query(
+            raise capo_redshift.errors.hsm_configuration_not_found_fault.HsmConfigurationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeHsmConfigurationsResult")
     out: capo_redshift.types.hsm_configuration_message.HsmConfigurationMessage = (
-        capo_redshift.types.hsm_configuration_message.deserialize_query(
+        capo_redshift.types.hsm_configuration_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeHsmConfigurationsResult")
     out: capo_redshift.types.hsm_configuration_message.HsmConfigurationMessage = (
-        capo_redshift.types.hsm_configuration_message.deserialize_query(
+        capo_redshift.types.hsm_configuration_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeHsmConfigurations"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_hsm_configurations_message.serialize_query(
+    capo_redshift.types.describe_hsm_configurations_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

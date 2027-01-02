@@ -36,7 +36,7 @@ class CreatePartnershipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePartnershipRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreatePartnershipRequest) -> dict:
     out: dict = {}
     out["profileId"] = value["profile_id"]
     out["name"] = value["name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: CreatePartnershipRequest) -> dict:
     import capo_b2bi.types.partnership_capabilities
 
     out["capabilities"] = (
-        capo_b2bi.types.partnership_capabilities.serialize_aws_json_1_0(
+        capo_b2bi.types.partnership_capabilities._serialize_aws_json_1_0(
             value["capabilities"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: CreatePartnershipRequest) -> dict:
         import capo_b2bi.types.capability_options
 
         out["capabilityOptions"] = (
-            capo_b2bi.types.capability_options.serialize_aws_json_1_0(
+            capo_b2bi.types.capability_options._serialize_aws_json_1_0(
                 value["capability_options"]
             )
         )
@@ -63,11 +63,11 @@ def serialize_aws_json_1_0(value: CreatePartnershipRequest) -> dict:
     if "tags" in value:
         import capo_b2bi.types.tag_list
 
-        out["tags"] = capo_b2bi.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_b2bi.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreatePartnershipRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePartnershipRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

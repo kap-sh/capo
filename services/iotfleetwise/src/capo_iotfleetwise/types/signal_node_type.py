@@ -13,5 +13,5 @@ SignalNodeType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalNodeType) -> str:
+def _serialize_aws_json_1_0(value: SignalNodeType) -> str:
     return value

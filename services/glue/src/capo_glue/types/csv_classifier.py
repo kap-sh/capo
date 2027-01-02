@@ -51,7 +51,7 @@ class CsvClassifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CsvClassifier:
+def _deserialize_aws_json_1_1(data: dict) -> CsvClassifier:
     out: CsvClassifier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -60,13 +60,13 @@ def deserialize_aws_json_1_1(data: dict) -> CsvClassifier:
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdated") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdated"]
         )
     if data.get("Version") is not None:
@@ -81,14 +81,14 @@ def deserialize_aws_json_1_1(data: dict) -> CsvClassifier:
         import capo_glue.types.csv_header_option
 
         out["contains_header"] = (
-            capo_glue.types.csv_header_option.deserialize_aws_json_1_1(
+            capo_glue.types.csv_header_option._deserialize_aws_json_1_1(
                 data["ContainsHeader"]
             )
         )
     if data.get("Header") is not None:
         import capo_glue.types.csv_header
 
-        out["header"] = capo_glue.types.csv_header.deserialize_aws_json_1_1(
+        out["header"] = capo_glue.types.csv_header._deserialize_aws_json_1_1(
             data["Header"]
         )
     if data.get("DisableValueTrimming") is not None:
@@ -101,14 +101,14 @@ def deserialize_aws_json_1_1(data: dict) -> CsvClassifier:
         import capo_glue.types.custom_datatypes
 
         out["custom_datatypes"] = (
-            capo_glue.types.custom_datatypes.deserialize_aws_json_1_1(
+            capo_glue.types.custom_datatypes._deserialize_aws_json_1_1(
                 data["CustomDatatypes"]
             )
         )
     if data.get("Serde") is not None:
         import capo_glue.types.csv_serde_option
 
-        out["serde"] = capo_glue.types.csv_serde_option.deserialize_aws_json_1_1(
+        out["serde"] = capo_glue.types.csv_serde_option._deserialize_aws_json_1_1(
             data["Serde"]
         )
     return out

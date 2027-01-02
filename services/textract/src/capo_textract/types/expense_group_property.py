@@ -17,12 +17,12 @@ class ExpenseGroupProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpenseGroupProperty:
+def _deserialize_aws_json_1_1(data: dict) -> ExpenseGroupProperty:
     out: ExpenseGroupProperty = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_textract.types.string_list
 
-        out["types"] = capo_textract.types.string_list.deserialize_aws_json_1_1(
+        out["types"] = capo_textract.types.string_list._deserialize_aws_json_1_1(
             data["Types"]
         )
     if data.get("Id") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseGroupProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpenseGroupProperty:
+def _deserialize_cbor(data: dict) -> ExpenseGroupProperty:
     out: ExpenseGroupProperty = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_textract.types.string_list
 
-        out["types"] = capo_textract.types.string_list.deserialize_cbor(data["Types"])
+        out["types"] = capo_textract.types.string_list._deserialize_cbor(data["Types"])
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     return out

@@ -37,7 +37,7 @@ class CreateAgentRuntimeEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentRuntimeEndpointRequest) -> dict:
+def _serialize_json(value: CreateAgentRuntimeEndpointRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "agent_runtime_version" in value:
@@ -49,13 +49,13 @@ def serialize_json(value: CreateAgentRuntimeEndpointRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateAgentRuntimeEndpointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgentRuntimeEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

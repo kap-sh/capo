@@ -9,5 +9,5 @@ StatusList: TypeAlias = list["capo_omics.types.share_status.ShareStatus"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusList) -> list:
+def _serialize_json(value: StatusList) -> list:
     return list(value)

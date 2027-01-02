@@ -9,5 +9,5 @@ StandardsControlsUpdatable: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StandardsControlsUpdatable:
+def _deserialize_json(data: str) -> StandardsControlsUpdatable:
     return cast(StandardsControlsUpdatable, data)

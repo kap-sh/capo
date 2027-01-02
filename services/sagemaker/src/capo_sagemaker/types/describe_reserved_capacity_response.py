@@ -76,7 +76,7 @@ class DescribeReservedCapacityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
     out: DescribeReservedCapacityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReservedCapacityArn") is not None:
         out["reserved_capacity_arn"] = data["ReservedCapacityArn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
         import capo_sagemaker.types.reserved_capacity_type
 
         out["reserved_capacity_type"] = (
-            capo_sagemaker.types.reserved_capacity_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_type._deserialize_aws_json_1_1(
                 data["ReservedCapacityType"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
         import capo_sagemaker.types.reserved_capacity_status
 
         out["status"] = (
-            capo_sagemaker.types.reserved_capacity_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -107,20 +107,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.reserved_capacity_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.reserved_capacity_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
         import capo_sagemaker.types.ultra_server_summary
 
         out["ultra_server_summary"] = (
-            capo_sagemaker.types.ultra_server_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ultra_server_summary._deserialize_aws_json_1_1(
                 data["UltraServerSummary"]
             )
         )

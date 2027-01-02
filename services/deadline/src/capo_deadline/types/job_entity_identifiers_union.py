@@ -40,7 +40,7 @@ JobEntityIdentifiersUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobEntityIdentifiersUnion) -> dict:
+def _serialize_json(value: JobEntityIdentifiersUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"JobEntityIdentifiersUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: JobEntityIdentifiersUnion) -> dict:
         import capo_deadline.types.job_details_identifiers
 
         return {
-            "jobDetails": capo_deadline.types.job_details_identifiers.serialize_json(
+            "jobDetails": capo_deadline.types.job_details_identifiers._serialize_json(
                 value["jobDetails"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: JobEntityIdentifiersUnion) -> dict:
         import capo_deadline.types.job_attachment_details_identifiers
 
         return {
-            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_identifiers.serialize_json(
+            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_identifiers._serialize_json(
                 value["jobAttachmentDetails"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: JobEntityIdentifiersUnion) -> dict:
         import capo_deadline.types.step_details_identifiers
 
         return {
-            "stepDetails": capo_deadline.types.step_details_identifiers.serialize_json(
+            "stepDetails": capo_deadline.types.step_details_identifiers._serialize_json(
                 value["stepDetails"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: JobEntityIdentifiersUnion) -> dict:
         import capo_deadline.types.environment_details_identifiers
 
         return {
-            "environmentDetails": capo_deadline.types.environment_details_identifiers.serialize_json(
+            "environmentDetails": capo_deadline.types.environment_details_identifiers._serialize_json(
                 value["environmentDetails"]
             )
         }

@@ -16,13 +16,13 @@ class MemoryJsonData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryJsonData) -> dict:
+def _serialize_json(value: MemoryJsonData) -> dict:
     out: dict = {}
     out["content"] = value["content"]
     return out
 
 
-def deserialize_json(data: dict) -> MemoryJsonData:
+def _deserialize_json(data: dict) -> MemoryJsonData:
     out: MemoryJsonData = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]

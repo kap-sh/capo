@@ -24,7 +24,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
+def _deserialize_aws_json_1_0(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
         import capo_partnercentral_benefits.types.validation_exception_reason
 
         out["reason"] = (
-            capo_partnercentral_benefits.types.validation_exception_reason.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.validation_exception_reason._deserialize_aws_json_1_0(
                 data["Reason"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
         import capo_partnercentral_benefits.types.validation_exception_field_list
 
         out["field_list"] = (
-            capo_partnercentral_benefits.types.validation_exception_field_list.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.validation_exception_field_list._deserialize_aws_json_1_0(
                 data["FieldList"]
             )
         )
@@ -79,7 +79,7 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

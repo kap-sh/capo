@@ -18,7 +18,7 @@ class UpdateRequesterGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRequesterGatewayRequest) -> dict:
+def _serialize_json(value: UpdateRequesterGatewayRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     if "description" in value:

@@ -26,7 +26,7 @@ class ThumbnailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThumbnailDetails:
+def _deserialize_json(data: dict) -> ThumbnailDetails:
     out: ThumbnailDetails = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ThumbnailDetails:
         import capo_mediaconnect.types.__list_of_message_detail
 
         out["thumbnail_messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.deserialize_json(
+            capo_mediaconnect.types.__list_of_message_detail._deserialize_json(
                 data["thumbnailMessages"]
             )
         )

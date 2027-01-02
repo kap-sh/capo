@@ -25,13 +25,13 @@ class SearchFacesByImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchFacesByImageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchFacesByImageResponse:
     out: SearchFacesByImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("SearchedFaceBoundingBox") is not None:
         import capo_rekognition.types.bounding_box
 
         out["searched_face_bounding_box"] = (
-            capo_rekognition.types.bounding_box.deserialize_aws_json_1_1(
+            capo_rekognition.types.bounding_box._deserialize_aws_json_1_1(
                 data["SearchedFaceBoundingBox"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchFacesByImageResponse:
         import capo_rekognition.types.face_match_list
 
         out["face_matches"] = (
-            capo_rekognition.types.face_match_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_match_list._deserialize_aws_json_1_1(
                 data["FaceMatches"]
             )
         )

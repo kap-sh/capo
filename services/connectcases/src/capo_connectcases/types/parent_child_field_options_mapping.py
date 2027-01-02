@@ -17,20 +17,20 @@ class ParentChildFieldOptionsMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentChildFieldOptionsMapping) -> dict:
+def _serialize_json(value: ParentChildFieldOptionsMapping) -> dict:
     out: dict = {}
     out["parentFieldOptionValue"] = value["parent_field_option_value"]
     import capo_connectcases.types.parent_child_field_option_value_list
 
     out["childFieldOptionValues"] = (
-        capo_connectcases.types.parent_child_field_option_value_list.serialize_json(
+        capo_connectcases.types.parent_child_field_option_value_list._serialize_json(
             value["child_field_option_values"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ParentChildFieldOptionsMapping:
+def _deserialize_json(data: dict) -> ParentChildFieldOptionsMapping:
     out: ParentChildFieldOptionsMapping = {}  # type: ignore[typeddict-item]
     if data.get("parentFieldOptionValue") is not None:
         out["parent_field_option_value"] = data["parentFieldOptionValue"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ParentChildFieldOptionsMapping:
         import capo_connectcases.types.parent_child_field_option_value_list
 
         out["child_field_option_values"] = (
-            capo_connectcases.types.parent_child_field_option_value_list.deserialize_json(
+            capo_connectcases.types.parent_child_field_option_value_list._deserialize_json(
                 data["childFieldOptionValues"]
             )
         )

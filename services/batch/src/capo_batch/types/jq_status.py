@@ -13,5 +13,5 @@ JQStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> JQStatus:
+def _deserialize_json(data: str) -> JQStatus:
     return cast(JQStatus, data)

@@ -30,13 +30,13 @@ class QuoteSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuoteSpecification:
+def _deserialize_json(data: dict) -> QuoteSpecification:
     out: QuoteSpecification = {}  # type: ignore[typeddict-item]
     if data.get("QuoteSpecificationType") is not None:
         import capo_outposts.types.quote_specification_type
 
         out["quote_specification_type"] = (
-            capo_outposts.types.quote_specification_type.deserialize_json(
+            capo_outposts.types.quote_specification_type._deserialize_json(
                 data["QuoteSpecificationType"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> QuoteSpecification:
         import capo_outposts.types.rack_specification_details
 
         out["existing_rack_specification_details"] = (
-            capo_outposts.types.rack_specification_details.deserialize_json(
+            capo_outposts.types.rack_specification_details._deserialize_json(
                 data["ExistingRackSpecificationDetails"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> QuoteSpecification:
         import capo_outposts.types.rack_specification_details
 
         out["final_rack_specification_details"] = (
-            capo_outposts.types.rack_specification_details.deserialize_json(
+            capo_outposts.types.rack_specification_details._deserialize_json(
                 data["FinalRackSpecificationDetails"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> QuoteSpecification:
         import capo_outposts.types.server_specification_details
 
         out["server_specification_details"] = (
-            capo_outposts.types.server_specification_details.deserialize_json(
+            capo_outposts.types.server_specification_details._deserialize_json(
                 data["ServerSpecificationDetails"]
             )
         )

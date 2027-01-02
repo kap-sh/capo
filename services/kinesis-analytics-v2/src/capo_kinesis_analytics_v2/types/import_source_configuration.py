@@ -29,12 +29,12 @@ class ImportSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ImportSourceConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.storage_location_type
 
     out["SourceType"] = (
-        capo_kinesis_analytics_v2.types.storage_location_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.storage_location_type._serialize_aws_json_1_1(
             value["source_type"]
         )
     )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: ImportSourceConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
 
         out["SourceEncryptionConfiguration"] = (
-            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration._serialize_aws_json_1_1(
                 value["source_encryption_configuration"]
             )
         )
     import capo_kinesis_analytics_v2.types.s3_prefix_location
 
     out["SourceS3PrefixLocation"] = (
-        capo_kinesis_analytics_v2.types.s3_prefix_location.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.s3_prefix_location._serialize_aws_json_1_1(
             value["source_s3_prefix_location"]
         )
     )

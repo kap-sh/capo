@@ -9,10 +9,10 @@ MetricData: TypeAlias = list["capo_mwaa.types.metric_datum.MetricDatum"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricData) -> list:
+def _serialize_json(value: MetricData) -> list:
     import capo_mwaa.types.metric_datum
 
     out: list = []
     for item in value:
-        out.append(capo_mwaa.types.metric_datum.serialize_json(item))
+        out.append(capo_mwaa.types.metric_datum._serialize_json(item))
     return out

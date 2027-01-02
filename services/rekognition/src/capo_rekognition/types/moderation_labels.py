@@ -11,7 +11,7 @@ ModerationLabels: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModerationLabels:
+def _deserialize_aws_json_1_1(data: list) -> ModerationLabels:
     import capo_rekognition.types.moderation_label
 
     out: ModerationLabels = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ModerationLabels:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.moderation_label.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.moderation_label._deserialize_aws_json_1_1(item)
         )
     return out

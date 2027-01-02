@@ -11,18 +11,18 @@ IdNamespaceInputSourceConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceInputSourceConfig) -> list:
+def _serialize_json(value: IdNamespaceInputSourceConfig) -> list:
     import capo_entityresolution.types.id_namespace_input_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.id_namespace_input_source.serialize_json(item)
+            capo_entityresolution.types.id_namespace_input_source._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> IdNamespaceInputSourceConfig:
+def _deserialize_json(data: list) -> IdNamespaceInputSourceConfig:
     import capo_entityresolution.types.id_namespace_input_source
 
     out: IdNamespaceInputSourceConfig = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> IdNamespaceInputSourceConfig:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.id_namespace_input_source.deserialize_json(item)
+            capo_entityresolution.types.id_namespace_input_source._deserialize_json(
+                item
+            )
         )
     return out

@@ -17,6 +17,6 @@ class DeleteScheduleActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteScheduleActionRequest) -> dict:
+def _serialize_json(value: DeleteScheduleActionRequest) -> dict:
     out: dict = {}
     return out

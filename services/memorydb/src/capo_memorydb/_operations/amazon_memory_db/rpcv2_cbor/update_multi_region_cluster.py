@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidMultiRegionClusterStateFault":
-            raise capo_memorydb.errors.invalid_multi_region_cluster_state_fault.InvalidMultiRegionClusterStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_multi_region_cluster_state_fault.InvalidMultiRegionClusterStateFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "MultiRegionClusterNotFoundFault":
-            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "MultiRegionParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.multi_region_parameter_group_not_found_fault.MultiRegionParameterGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.multi_region_parameter_group_not_found_fault.MultiRegionParameterGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.update_multi_region_cluster_response.UpdateMultiRegionClusterResponse:
-    out: capo_memorydb.types.update_multi_region_cluster_response.UpdateMultiRegionClusterResponse = capo_memorydb.types.update_multi_region_cluster_response.deserialize_cbor(
+    out: capo_memorydb.types.update_multi_region_cluster_response.UpdateMultiRegionClusterResponse = capo_memorydb.types.update_multi_region_cluster_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.update_multi_region_cluster_response.UpdateMultiRegionClusterResponse:
-    out: capo_memorydb.types.update_multi_region_cluster_response.UpdateMultiRegionClusterResponse = capo_memorydb.types.update_multi_region_cluster_response.deserialize_cbor(
+    out: capo_memorydb.types.update_multi_region_cluster_response.UpdateMultiRegionClusterResponse = capo_memorydb.types.update_multi_region_cluster_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.update_multi_region_cluster_request.serialize_cbor(input_)
+        capo_memorydb.types.update_multi_region_cluster_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

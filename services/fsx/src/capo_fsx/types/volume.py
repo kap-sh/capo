@@ -50,12 +50,12 @@ class Volume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Volume:
+def _deserialize_aws_json_1_1(data: dict) -> Volume:
     out: Volume = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FileSystemId") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.volume_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.volume_lifecycle.deserialize_aws_json_1_1(
+        out["lifecycle"] = capo_fsx.types.volume_lifecycle._deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
     if data.get("Name") is not None:
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
         import capo_fsx.types.ontap_volume_configuration
 
         out["ontap_configuration"] = (
-            capo_fsx.types.ontap_volume_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_volume_configuration._deserialize_aws_json_1_1(
                 data["OntapConfiguration"]
             )
         )
@@ -81,20 +81,20 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("VolumeId") is not None:
         out["volume_id"] = data["VolumeId"]
     if data.get("VolumeType") is not None:
         import capo_fsx.types.volume_type
 
-        out["volume_type"] = capo_fsx.types.volume_type.deserialize_aws_json_1_1(
+        out["volume_type"] = capo_fsx.types.volume_type._deserialize_aws_json_1_1(
             data["VolumeType"]
         )
     if data.get("LifecycleTransitionReason") is not None:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
         import capo_fsx.types.administrative_actions
 
         out["administrative_actions"] = (
-            capo_fsx.types.administrative_actions.deserialize_aws_json_1_1(
+            capo_fsx.types.administrative_actions._deserialize_aws_json_1_1(
                 data["AdministrativeActions"]
             )
         )
@@ -110,20 +110,20 @@ def deserialize_aws_json_1_1(data: dict) -> Volume:
         import capo_fsx.types.open_zfs_volume_configuration
 
         out["open_zfs_configuration"] = (
-            capo_fsx.types.open_zfs_volume_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_volume_configuration._deserialize_aws_json_1_1(
                 data["OpenZFSConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Volume) -> dict[str, Any]:
+def _redact_sensitive(value: Volume) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "administrative_actions" in value:
         import capo_fsx.types.administrative_actions
 
         out["administrative_actions"] = (
-            capo_fsx.types.administrative_actions.redact_sensitive(
+            capo_fsx.types.administrative_actions._redact_sensitive(
                 value["administrative_actions"]
             )
         )

@@ -16,7 +16,7 @@ class OrganizationsDecisionDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrganizationsDecisionDetail:
+def _deserialize_query(el: Element) -> OrganizationsDecisionDetail:
     out: OrganizationsDecisionDetail = {}  # type: ignore[typeddict-item]
     child_allowed_by_organizations = el.find("AllowedByOrganizations")
     if child_allowed_by_organizations is not None:

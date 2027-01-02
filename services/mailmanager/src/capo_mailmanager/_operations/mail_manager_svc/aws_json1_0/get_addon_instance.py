@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mailmanager.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_mailmanager.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mailmanager.types.get_addon_instance_response.GetAddonInstanceResponse:
     out: capo_mailmanager.types.get_addon_instance_response.GetAddonInstanceResponse = (
-        capo_mailmanager.types.get_addon_instance_response.deserialize_aws_json_1_0(
+        capo_mailmanager.types.get_addon_instance_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mailmanager.types.get_addon_instance_response.GetAddonInstanceResponse:
     out: capo_mailmanager.types.get_addon_instance_response.GetAddonInstanceResponse = (
-        capo_mailmanager.types.get_addon_instance_response.deserialize_aws_json_1_0(
+        capo_mailmanager.types.get_addon_instance_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -108,7 +108,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "MailManagerSvc.GetAddonInstance"
     body: bytes | None = json.dumps(
-        capo_mailmanager.types.get_addon_instance_request.serialize_aws_json_1_0(
+        capo_mailmanager.types.get_addon_instance_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

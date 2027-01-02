@@ -11,7 +11,7 @@ BillEstimateLineItemSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BillEstimateLineItemSummaries:
+def _deserialize_aws_json_1_0(data: list) -> BillEstimateLineItemSummaries:
     import capo_bcm_pricing_calculator.types.bill_estimate_line_item_summary
 
     out: BillEstimateLineItemSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BillEstimateLineItemSummaries:
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.bill_estimate_line_item_summary.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_estimate_line_item_summary._deserialize_aws_json_1_0(
                 item
             )
         )

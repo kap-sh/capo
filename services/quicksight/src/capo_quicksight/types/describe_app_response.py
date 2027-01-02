@@ -18,12 +18,12 @@ class DescribeAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAppResponse:
+def _deserialize_json(data: dict) -> DescribeAppResponse:
     out: DescribeAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("App") is not None:
         import capo_quicksight.types.app_summary
 
-        out["app"] = capo_quicksight.types.app_summary.deserialize_json(data["App"])
+        out["app"] = capo_quicksight.types.app_summary._deserialize_json(data["App"])
     else:
         raise DeserializationError("DescribeAppResponse.app required")
     if data.get("RequestId") is not None:

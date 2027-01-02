@@ -21,7 +21,7 @@ class ListContainerRecipesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListContainerRecipesResponse:
+def _deserialize_json(data: dict) -> ListContainerRecipesResponse:
     out: ListContainerRecipesResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListContainerRecipesResponse:
         import capo_imagebuilder.types.container_recipe_summary_list
 
         out["container_recipe_summary_list"] = (
-            capo_imagebuilder.types.container_recipe_summary_list.deserialize_json(
+            capo_imagebuilder.types.container_recipe_summary_list._deserialize_json(
                 data["containerRecipeSummaryList"]
             )
         )

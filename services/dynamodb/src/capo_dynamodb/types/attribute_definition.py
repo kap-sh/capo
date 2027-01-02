@@ -19,20 +19,20 @@ class AttributeDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeDefinition) -> dict:
+def _serialize_aws_json_1_0(value: AttributeDefinition) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_dynamodb.types.scalar_attribute_type
 
     out["AttributeType"] = (
-        capo_dynamodb.types.scalar_attribute_type.serialize_aws_json_1_0(
+        capo_dynamodb.types.scalar_attribute_type._serialize_aws_json_1_0(
             value["attribute_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AttributeDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> AttributeDefinition:
     out: AttributeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeDefinition:
         import capo_dynamodb.types.scalar_attribute_type
 
         out["attribute_type"] = (
-            capo_dynamodb.types.scalar_attribute_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.scalar_attribute_type._deserialize_aws_json_1_0(
                 data["AttributeType"]
             )
         )

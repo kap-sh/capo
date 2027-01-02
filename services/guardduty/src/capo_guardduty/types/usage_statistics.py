@@ -40,13 +40,13 @@ class UsageStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageStatistics:
+def _deserialize_json(data: dict) -> UsageStatistics:
     out: UsageStatistics = {}  # type: ignore[typeddict-item]
     if data.get("sumByAccount") is not None:
         import capo_guardduty.types.usage_account_result_list
 
         out["sum_by_account"] = (
-            capo_guardduty.types.usage_account_result_list.deserialize_json(
+            capo_guardduty.types.usage_account_result_list._deserialize_json(
                 data["sumByAccount"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> UsageStatistics:
         import capo_guardduty.types.usage_top_accounts_result_list
 
         out["top_accounts_by_feature"] = (
-            capo_guardduty.types.usage_top_accounts_result_list.deserialize_json(
+            capo_guardduty.types.usage_top_accounts_result_list._deserialize_json(
                 data["topAccountsByFeature"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> UsageStatistics:
         import capo_guardduty.types.usage_data_source_result_list
 
         out["sum_by_data_source"] = (
-            capo_guardduty.types.usage_data_source_result_list.deserialize_json(
+            capo_guardduty.types.usage_data_source_result_list._deserialize_json(
                 data["sumByDataSource"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> UsageStatistics:
         import capo_guardduty.types.usage_resource_result_list
 
         out["sum_by_resource"] = (
-            capo_guardduty.types.usage_resource_result_list.deserialize_json(
+            capo_guardduty.types.usage_resource_result_list._deserialize_json(
                 data["sumByResource"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> UsageStatistics:
         import capo_guardduty.types.usage_resource_result_list
 
         out["top_resources"] = (
-            capo_guardduty.types.usage_resource_result_list.deserialize_json(
+            capo_guardduty.types.usage_resource_result_list._deserialize_json(
                 data["topResources"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UsageStatistics:
         import capo_guardduty.types.usage_feature_result_list
 
         out["sum_by_feature"] = (
-            capo_guardduty.types.usage_feature_result_list.deserialize_json(
+            capo_guardduty.types.usage_feature_result_list._deserialize_json(
                 data["sumByFeature"]
             )
         )

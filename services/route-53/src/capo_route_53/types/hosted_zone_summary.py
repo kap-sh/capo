@@ -23,7 +23,7 @@ class HostedZoneSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HostedZoneSummary:
+def _deserialize_xml(el: Element) -> HostedZoneSummary:
     out: HostedZoneSummary = {}  # type: ignore[typeddict-item]
     child_hosted_zone_id = el.find("HostedZoneId")
     if child_hosted_zone_id is not None:
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> HostedZoneSummary:
     if child_owner is not None:
         import capo_route_53.types.hosted_zone_owner
 
-        out["owner"] = capo_route_53.types.hosted_zone_owner.deserialize_xml(
+        out["owner"] = capo_route_53.types.hosted_zone_owner._deserialize_xml(
             child_owner
         )
     else:

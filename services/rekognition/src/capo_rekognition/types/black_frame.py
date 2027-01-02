@@ -21,7 +21,7 @@ class BlackFrame(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlackFrame) -> dict:
+def _serialize_aws_json_1_1(value: BlackFrame) -> dict:
     out: dict = {}
     if "max_pixel_threshold" in value:
         out["MaxPixelThreshold"] = (

@@ -8,6 +8,6 @@ class DescribeStorageConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStorageConfigurationRequest) -> dict:
+def _serialize_json(value: DescribeStorageConfigurationRequest) -> dict:
     out: dict = {}
     return out

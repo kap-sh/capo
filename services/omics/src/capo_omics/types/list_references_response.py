@@ -17,14 +17,14 @@ class ListReferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReferencesResponse:
+def _deserialize_json(data: dict) -> ListReferencesResponse:
     out: ListReferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("references") is not None:
         import capo_omics.types.reference_list
 
-        out["references"] = capo_omics.types.reference_list.deserialize_json(
+        out["references"] = capo_omics.types.reference_list._deserialize_json(
             data["references"]
         )
     else:

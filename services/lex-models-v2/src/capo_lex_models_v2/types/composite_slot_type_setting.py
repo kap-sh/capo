@@ -16,23 +16,25 @@ class CompositeSlotTypeSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeSlotTypeSetting) -> dict:
+def _serialize_json(value: CompositeSlotTypeSetting) -> dict:
     out: dict = {}
     if "sub_slots" in value:
         import capo_lex_models_v2.types.sub_slot_type_list
 
-        out["subSlots"] = capo_lex_models_v2.types.sub_slot_type_list.serialize_json(
+        out["subSlots"] = capo_lex_models_v2.types.sub_slot_type_list._serialize_json(
             value["sub_slots"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CompositeSlotTypeSetting:
+def _deserialize_json(data: dict) -> CompositeSlotTypeSetting:
     out: CompositeSlotTypeSetting = {}  # type: ignore[typeddict-item]
     if data.get("subSlots") is not None:
         import capo_lex_models_v2.types.sub_slot_type_list
 
-        out["sub_slots"] = capo_lex_models_v2.types.sub_slot_type_list.deserialize_json(
-            data["subSlots"]
+        out["sub_slots"] = (
+            capo_lex_models_v2.types.sub_slot_type_list._deserialize_json(
+                data["subSlots"]
+            )
         )
     return out

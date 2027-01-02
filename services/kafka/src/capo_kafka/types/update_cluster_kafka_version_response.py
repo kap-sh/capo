@@ -16,7 +16,7 @@ class UpdateClusterKafkaVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateClusterKafkaVersionResponse:
+def _deserialize_json(data: dict) -> UpdateClusterKafkaVersionResponse:
     out: UpdateClusterKafkaVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]

@@ -46,7 +46,7 @@ class AbbreviatedPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
+def _deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
     out: AbbreviatedPlan = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
         import capo_arc_region_switch.types.region_list
 
         out["regions"] = (
-            capo_arc_region_switch.types.region_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_list._deserialize_aws_json_1_0(
                 data["regions"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
         import capo_arc_region_switch.types.recovery_approach
 
         out["recovery_approach"] = (
-            capo_arc_region_switch.types.recovery_approach.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.recovery_approach._deserialize_aws_json_1_0(
                 data["recoveryApproach"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AbbreviatedPlan:
+def _deserialize_cbor(data: dict) -> AbbreviatedPlan:
     out: AbbreviatedPlan = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> AbbreviatedPlan:
     if data.get("regions") is not None:
         import capo_arc_region_switch.types.region_list
 
-        out["regions"] = capo_arc_region_switch.types.region_list.deserialize_cbor(
+        out["regions"] = capo_arc_region_switch.types.region_list._deserialize_cbor(
             data["regions"]
         )
     else:
@@ -134,7 +134,7 @@ def deserialize_cbor(data: dict) -> AbbreviatedPlan:
         import capo_arc_region_switch.types.recovery_approach
 
         out["recovery_approach"] = (
-            capo_arc_region_switch.types.recovery_approach.deserialize_cbor(
+            capo_arc_region_switch.types.recovery_approach._deserialize_cbor(
                 data["recoveryApproach"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> AbbreviatedPlan:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

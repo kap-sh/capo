@@ -30,7 +30,7 @@ SourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConfiguration) -> dict:
+def _serialize_json(value: SourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: SourceConfiguration) -> dict:
         import capo_qconnect.types.app_integrations_configuration
 
         return {
-            "appIntegrations": capo_qconnect.types.app_integrations_configuration.serialize_json(
+            "appIntegrations": capo_qconnect.types.app_integrations_configuration._serialize_json(
                 value["appIntegrations"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: SourceConfiguration) -> dict:
         import capo_qconnect.types.managed_source_configuration
 
         return {
-            "managedSourceConfiguration": capo_qconnect.types.managed_source_configuration.serialize_json(
+            "managedSourceConfiguration": capo_qconnect.types.managed_source_configuration._serialize_json(
                 value["managedSourceConfiguration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: SourceConfiguration) -> dict:
         raise SerializationError("SourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> SourceConfiguration:
+def _deserialize_json(data: dict) -> SourceConfiguration:
     if data.get("appIntegrations") is not None:
         import capo_qconnect.types.app_integrations_configuration
 
         return {
-            "appIntegrations": capo_qconnect.types.app_integrations_configuration.deserialize_json(
+            "appIntegrations": capo_qconnect.types.app_integrations_configuration._deserialize_json(
                 data["appIntegrations"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> SourceConfiguration:
         import capo_qconnect.types.managed_source_configuration
 
         return {
-            "managedSourceConfiguration": capo_qconnect.types.managed_source_configuration.deserialize_json(
+            "managedSourceConfiguration": capo_qconnect.types.managed_source_configuration._deserialize_json(
                 data["managedSourceConfiguration"]
             )
         }
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> SourceConfiguration:
         raise DeserializationError("SourceConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: SourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "managedSourceConfiguration" in value:
         import capo_qconnect.types.managed_source_configuration
 
         out["managedSourceConfiguration"] = (
-            capo_qconnect.types.managed_source_configuration.redact_sensitive(
+            capo_qconnect.types.managed_source_configuration._redact_sensitive(
                 value["managedSourceConfiguration"]
             )
         )

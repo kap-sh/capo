@@ -21,7 +21,7 @@ DestinationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfiguration) -> dict:
+def _serialize_json(value: DestinationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DestinationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         import capo_appfabric.types.audit_log_destination_configuration
 
         return {
-            "auditLog": capo_appfabric.types.audit_log_destination_configuration.serialize_json(
+            "auditLog": capo_appfabric.types.audit_log_destination_configuration._serialize_json(
                 value["auditLog"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         raise SerializationError("DestinationConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     if data.get("auditLog") is not None:
         import capo_appfabric.types.audit_log_destination_configuration
 
         return {
-            "auditLog": capo_appfabric.types.audit_log_destination_configuration.deserialize_json(
+            "auditLog": capo_appfabric.types.audit_log_destination_configuration._deserialize_json(
                 data["auditLog"]
             )
         }

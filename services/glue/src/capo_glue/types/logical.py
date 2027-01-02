@@ -9,9 +9,9 @@ Logical: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Logical) -> str:
+def _serialize_aws_json_1_1(value: Logical) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Logical:
+def _deserialize_aws_json_1_1(data: str) -> Logical:
     return cast(Logical, data)

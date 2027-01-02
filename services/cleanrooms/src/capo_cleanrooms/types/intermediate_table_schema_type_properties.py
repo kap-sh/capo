@@ -14,7 +14,7 @@ class IntermediateTableSchemaTypeProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableSchemaTypeProperties:
+def _deserialize_json(data: dict) -> IntermediateTableSchemaTypeProperties:
     out: IntermediateTableSchemaTypeProperties = {}  # type: ignore[typeddict-item]
     if data.get("intermediateTableId") is not None:
         out["intermediate_table_id"] = data["intermediateTableId"]

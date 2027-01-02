@@ -56,7 +56,7 @@ class Queue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Queue:
+def _deserialize_json(data: dict) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Queue:
     if data.get("createdAt") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["created_at"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["created_at"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["createdAt"]
         )
     if data.get("description") is not None:
@@ -73,8 +73,10 @@ def deserialize_json(data: dict) -> Queue:
     if data.get("lastUpdated") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["last_updated"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
-            data["lastUpdated"]
+        out["last_updated"] = (
+            capo_mediaconvert.types.__timestamp_unix._deserialize_json(
+                data["lastUpdated"]
+            )
         )
     if data.get("maximumConcurrentFeeds") is not None:
         out["maximum_concurrent_feeds"] = data["maximumConcurrentFeeds"]
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> Queue:
     if data.get("pricingPlan") is not None:
         import capo_mediaconvert.types.pricing_plan
 
-        out["pricing_plan"] = capo_mediaconvert.types.pricing_plan.deserialize_json(
+        out["pricing_plan"] = capo_mediaconvert.types.pricing_plan._deserialize_json(
             data["pricingPlan"]
         )
     if data.get("progressingJobsCount") is not None:
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> Queue:
         import capo_mediaconvert.types.reservation_plan
 
         out["reservation_plan"] = (
-            capo_mediaconvert.types.reservation_plan.deserialize_json(
+            capo_mediaconvert.types.reservation_plan._deserialize_json(
                 data["reservationPlan"]
             )
         )
@@ -100,14 +102,14 @@ def deserialize_json(data: dict) -> Queue:
         import capo_mediaconvert.types.__list_of_service_override
 
         out["service_overrides"] = (
-            capo_mediaconvert.types.__list_of_service_override.deserialize_json(
+            capo_mediaconvert.types.__list_of_service_override._deserialize_json(
                 data["serviceOverrides"]
             )
         )
     if data.get("status") is not None:
         import capo_mediaconvert.types.queue_status
 
-        out["status"] = capo_mediaconvert.types.queue_status.deserialize_json(
+        out["status"] = capo_mediaconvert.types.queue_status._deserialize_json(
             data["status"]
         )
     if data.get("submittedJobsCount") is not None:
@@ -115,5 +117,5 @@ def deserialize_json(data: dict) -> Queue:
     if data.get("type") is not None:
         import capo_mediaconvert.types.type
 
-        out["type"] = capo_mediaconvert.types.type.deserialize_json(data["type"])
+        out["type"] = capo_mediaconvert.types.type._deserialize_json(data["type"])
     return out

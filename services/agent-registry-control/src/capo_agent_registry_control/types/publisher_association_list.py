@@ -11,7 +11,7 @@ PublisherAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PublisherAssociationList:
+def _deserialize_json(data: list) -> PublisherAssociationList:
     import capo_agent_registry_control.types.publisher_association
 
     out: PublisherAssociationList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> PublisherAssociationList:
         if item is None:
             continue
         out.append(
-            capo_agent_registry_control.types.publisher_association.deserialize_json(
+            capo_agent_registry_control.types.publisher_association._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PublisherAssociationList) -> list[Any]:
+def _redact_sensitive(value: PublisherAssociationList) -> list[Any]:
     import capo_agent_registry_control.types.publisher_association
 
     return [
-        capo_agent_registry_control.types.publisher_association.redact_sensitive(item)
+        capo_agent_registry_control.types.publisher_association._redact_sensitive(item)
         for item in value
     ]

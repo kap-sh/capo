@@ -17,7 +17,7 @@ class CreateByteMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateByteMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateByteMatchSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ChangeToken"] = value["change_token"]

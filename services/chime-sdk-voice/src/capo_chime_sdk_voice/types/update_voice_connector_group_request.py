@@ -30,13 +30,13 @@ class UpdateVoiceConnectorGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceConnectorGroupRequest) -> dict:
+def _serialize_json(value: UpdateVoiceConnectorGroupRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_chime_sdk_voice.types.voice_connector_item_list
 
     out["VoiceConnectorItems"] = (
-        capo_chime_sdk_voice.types.voice_connector_item_list.serialize_json(
+        capo_chime_sdk_voice.types.voice_connector_item_list._serialize_json(
             value["voice_connector_items"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateVoiceConnectorGroupRequest) -> dict:
         import capo_chime_sdk_voice.types.call_distribution_type
 
         out["CallDistributionType"] = (
-            capo_chime_sdk_voice.types.call_distribution_type.serialize_json(
+            capo_chime_sdk_voice.types.call_distribution_type._serialize_json(
                 value["call_distribution_type"]
             )
         )

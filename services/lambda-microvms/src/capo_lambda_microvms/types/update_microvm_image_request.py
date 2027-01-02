@@ -65,7 +65,7 @@ class UpdateMicrovmImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMicrovmImageRequest) -> dict:
+def _serialize_json(value: UpdateMicrovmImageRequest) -> dict:
     out: dict = {}
     out["baseImageArn"] = value["base_image_arn"]
     if "base_image_version" in value:
@@ -75,20 +75,20 @@ def serialize_json(value: UpdateMicrovmImageRequest) -> dict:
         out["description"] = value["description"]
     import capo_lambda_microvms.types.code_artifact
 
-    out["codeArtifact"] = capo_lambda_microvms.types.code_artifact.serialize_json(
+    out["codeArtifact"] = capo_lambda_microvms.types.code_artifact._serialize_json(
         value["code_artifact"]
     )
     if "logging" in value:
         import capo_lambda_microvms.types.logging
 
-        out["logging"] = capo_lambda_microvms.types.logging.serialize_json(
+        out["logging"] = capo_lambda_microvms.types.logging._serialize_json(
             value["logging"]
         )
     if "egress_network_connectors" in value:
         import capo_lambda_microvms.types.network_connector_list
 
         out["egressNetworkConnectors"] = (
-            capo_lambda_microvms.types.network_connector_list.serialize_json(
+            capo_lambda_microvms.types.network_connector_list._serialize_json(
                 value["egress_network_connectors"]
             )
         )
@@ -96,33 +96,33 @@ def serialize_json(value: UpdateMicrovmImageRequest) -> dict:
         import capo_lambda_microvms.types.cpu_configuration_list
 
         out["cpuConfigurations"] = (
-            capo_lambda_microvms.types.cpu_configuration_list.serialize_json(
+            capo_lambda_microvms.types.cpu_configuration_list._serialize_json(
                 value["cpu_configurations"]
             )
         )
     if "resources" in value:
         import capo_lambda_microvms.types.resources_list
 
-        out["resources"] = capo_lambda_microvms.types.resources_list.serialize_json(
+        out["resources"] = capo_lambda_microvms.types.resources_list._serialize_json(
             value["resources"]
         )
     if "additional_os_capabilities" in value:
         import capo_lambda_microvms.types.capability_list
 
         out["additionalOsCapabilities"] = (
-            capo_lambda_microvms.types.capability_list.serialize_json(
+            capo_lambda_microvms.types.capability_list._serialize_json(
                 value["additional_os_capabilities"]
             )
         )
     if "hooks" in value:
         import capo_lambda_microvms.types.hooks
 
-        out["hooks"] = capo_lambda_microvms.types.hooks.serialize_json(value["hooks"])
+        out["hooks"] = capo_lambda_microvms.types.hooks._serialize_json(value["hooks"])
     if "environment_variables" in value:
         import capo_lambda_microvms.types.environment_variable_map
 
         out["environmentVariables"] = (
-            capo_lambda_microvms.types.environment_variable_map.serialize_json(
+            capo_lambda_microvms.types.environment_variable_map._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -133,13 +133,13 @@ def serialize_json(value: UpdateMicrovmImageRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateMicrovmImageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMicrovmImageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_lambda_microvms.types.environment_variable_map
 
         out["environment_variables"] = (
-            capo_lambda_microvms.types.environment_variable_map.redact_sensitive(
+            capo_lambda_microvms.types.environment_variable_map._redact_sensitive(
                 value["environment_variables"]
             )
         )

@@ -21,14 +21,14 @@ class EncryptionSupport(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EncryptionSupport:
+def _deserialize_ec2_query(el: Element) -> EncryptionSupport:
     out: EncryptionSupport = {}  # type: ignore[typeddict-item]
     child_encryption_state = el.find("encryptionState")
     if child_encryption_state is not None:
         import capo_ec2.types.encryption_state_value
 
         out["encryption_state"] = (
-            capo_ec2.types.encryption_state_value.deserialize_ec2_query(
+            capo_ec2.types.encryption_state_value._deserialize_ec2_query(
                 child_encryption_state
             )
         )

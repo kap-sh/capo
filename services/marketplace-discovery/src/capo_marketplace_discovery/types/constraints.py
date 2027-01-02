@@ -16,13 +16,13 @@ class Constraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Constraints:
+def _deserialize_json(data: dict) -> Constraints:
     out: Constraints = {}  # type: ignore[typeddict-item]
     if data.get("multipleDimensionSelection") is not None:
         import capo_marketplace_discovery.types.rate_card_constraint_type
 
         out["multiple_dimension_selection"] = (
-            capo_marketplace_discovery.types.rate_card_constraint_type.deserialize_json(
+            capo_marketplace_discovery.types.rate_card_constraint_type._deserialize_json(
                 data["multipleDimensionSelection"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Constraints:
         import capo_marketplace_discovery.types.rate_card_constraint_type
 
         out["quantity_configuration"] = (
-            capo_marketplace_discovery.types.rate_card_constraint_type.deserialize_json(
+            capo_marketplace_discovery.types.rate_card_constraint_type._deserialize_json(
                 data["quantityConfiguration"]
             )
         )

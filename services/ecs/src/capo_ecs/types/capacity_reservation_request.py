@@ -19,7 +19,7 @@ class CapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CapacityReservationRequest) -> dict:
     out: dict = {}
     if "reservation_group_arn" in value:
         out["reservationGroupArn"] = value["reservation_group_arn"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: CapacityReservationRequest) -> dict:
         import capo_ecs.types.capacity_reservation_preference
 
         out["reservationPreference"] = (
-            capo_ecs.types.capacity_reservation_preference.serialize_aws_json_1_1(
+            capo_ecs.types.capacity_reservation_preference._serialize_aws_json_1_1(
                 value["reservation_preference"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CapacityReservationRequest:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityReservationRequest:
     out: CapacityReservationRequest = {}  # type: ignore[typeddict-item]
     if data.get("reservationGroupArn") is not None:
         out["reservation_group_arn"] = data["reservationGroupArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationRequest:
         import capo_ecs.types.capacity_reservation_preference
 
         out["reservation_preference"] = (
-            capo_ecs.types.capacity_reservation_preference.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_reservation_preference._deserialize_aws_json_1_1(
                 data["reservationPreference"]
             )
         )

@@ -29,7 +29,7 @@ class EventDetection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventDetection) -> dict:
+def _serialize_json(value: EventDetection) -> dict:
     out: dict = {}
     out["datasetId"] = value["dataset_id"]
     if "time_series_id" in value:
@@ -39,14 +39,14 @@ def serialize_json(value: EventDetection) -> dict:
     import capo_iotsitewise.types.enrichment_trim_settings
 
     out["trimSettings"] = (
-        capo_iotsitewise.types.enrichment_trim_settings.serialize_json(
+        capo_iotsitewise.types.enrichment_trim_settings._serialize_json(
             value["trim_settings"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EventDetection:
+def _deserialize_json(data: dict) -> EventDetection:
     out: EventDetection = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> EventDetection:
         import capo_iotsitewise.types.enrichment_trim_settings
 
         out["trim_settings"] = (
-            capo_iotsitewise.types.enrichment_trim_settings.deserialize_json(
+            capo_iotsitewise.types.enrichment_trim_settings._deserialize_json(
                 data["trimSettings"]
             )
         )

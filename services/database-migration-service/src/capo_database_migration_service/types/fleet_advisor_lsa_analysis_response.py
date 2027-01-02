@@ -16,7 +16,7 @@ class FleetAdvisorLsaAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FleetAdvisorLsaAnalysisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> FleetAdvisorLsaAnalysisResponse:
     out: FleetAdvisorLsaAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("LsaAnalysisId") is not None:
         out["lsa_analysis_id"] = data["LsaAnalysisId"]

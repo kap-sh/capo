@@ -17,7 +17,7 @@ class StopResourceSnapshotJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopResourceSnapshotJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StopResourceSnapshotJobRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ResourceSnapshotJobIdentifier"] = value["resource_snapshot_job_identifier"]

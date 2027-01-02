@@ -63,7 +63,7 @@ class FirewallRuleGroupAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroupAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroupAssociation:
     out: FirewallRuleGroupAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroupAssociation:
         import capo_route53resolver.types.mutation_protection_status
 
         out["mutation_protection"] = (
-            capo_route53resolver.types.mutation_protection_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.mutation_protection_status._deserialize_aws_json_1_1(
                 data["MutationProtection"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroupAssociation:
         import capo_route53resolver.types.firewall_rule_group_association_status
 
         out["status"] = (
-            capo_route53resolver.types.firewall_rule_group_association_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_group_association_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

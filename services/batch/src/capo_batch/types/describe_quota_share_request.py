@@ -14,7 +14,7 @@ class DescribeQuotaShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQuotaShareRequest) -> dict:
+def _serialize_json(value: DescribeQuotaShareRequest) -> dict:
     out: dict = {}
     if "quota_share_arn" in value:
         out["quotaShareArn"] = value["quota_share_arn"]

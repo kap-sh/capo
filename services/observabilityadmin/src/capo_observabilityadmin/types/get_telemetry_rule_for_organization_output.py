@@ -39,7 +39,7 @@ class GetTelemetryRuleForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTelemetryRuleForOrganizationOutput:
+def _deserialize_json(data: dict) -> GetTelemetryRuleForOrganizationOutput:
     out: GetTelemetryRuleForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetTelemetryRuleForOrganizationOutput:
         import capo_observabilityadmin.types.telemetry_rule
 
         out["telemetry_rule"] = (
-            capo_observabilityadmin.types.telemetry_rule.deserialize_json(
+            capo_observabilityadmin.types.telemetry_rule._deserialize_json(
                 data["TelemetryRule"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetTelemetryRuleForOrganizationOutput:
         import capo_observabilityadmin.types.region_statuses
 
         out["region_statuses"] = (
-            capo_observabilityadmin.types.region_statuses.deserialize_json(
+            capo_observabilityadmin.types.region_statuses._deserialize_json(
                 data["RegionStatuses"]
             )
         )

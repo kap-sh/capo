@@ -11,7 +11,7 @@ GuardrailRegexFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailRegexFilterList:
+def _deserialize_json(data: list) -> GuardrailRegexFilterList:
     import capo_bedrock_agent_runtime.types.guardrail_regex_filter
 
     out: GuardrailRegexFilterList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailRegexFilterList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.guardrail_regex_filter.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_regex_filter._deserialize_json(
                 item
             )
         )

@@ -24,7 +24,7 @@ class CaptionLanguageMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionLanguageMapping) -> dict:
+def _serialize_json(value: CaptionLanguageMapping) -> dict:
     out: dict = {}
     if "caption_channel" in value:
         out["captionChannel"] = value["caption_channel"]
@@ -35,7 +35,7 @@ def serialize_json(value: CaptionLanguageMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaptionLanguageMapping:
+def _deserialize_json(data: dict) -> CaptionLanguageMapping:
     out: CaptionLanguageMapping = {}  # type: ignore[typeddict-item]
     if data.get("captionChannel") is not None:
         out["caption_channel"] = data["captionChannel"]

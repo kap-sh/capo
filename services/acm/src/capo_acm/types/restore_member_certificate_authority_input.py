@@ -16,7 +16,7 @@ class RestoreMemberCertificateAuthorityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreMemberCertificateAuthorityInput) -> dict:
+def _serialize_aws_json_1_1(value: RestoreMemberCertificateAuthorityInput) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     return out

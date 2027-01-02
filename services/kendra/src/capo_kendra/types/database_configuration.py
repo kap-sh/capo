@@ -38,19 +38,19 @@ class DatabaseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.database_engine_type
 
     out["DatabaseEngineType"] = (
-        capo_kendra.types.database_engine_type.serialize_aws_json_1_1(
+        capo_kendra.types.database_engine_type._serialize_aws_json_1_1(
             value["database_engine_type"]
         )
     )
     import capo_kendra.types.connection_configuration
 
     out["ConnectionConfiguration"] = (
-        capo_kendra.types.connection_configuration.serialize_aws_json_1_1(
+        capo_kendra.types.connection_configuration._serialize_aws_json_1_1(
             value["connection_configuration"]
         )
     )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_1(value: DatabaseConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
     import capo_kendra.types.column_configuration
 
     out["ColumnConfiguration"] = (
-        capo_kendra.types.column_configuration.serialize_aws_json_1_1(
+        capo_kendra.types.column_configuration._serialize_aws_json_1_1(
             value["column_configuration"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: DatabaseConfiguration) -> dict:
         import capo_kendra.types.acl_configuration
 
         out["AclConfiguration"] = (
-            capo_kendra.types.acl_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.acl_configuration._serialize_aws_json_1_1(
                 value["acl_configuration"]
             )
         )
@@ -81,20 +81,20 @@ def serialize_aws_json_1_1(value: DatabaseConfiguration) -> dict:
         import capo_kendra.types.sql_configuration
 
         out["SqlConfiguration"] = (
-            capo_kendra.types.sql_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.sql_configuration._serialize_aws_json_1_1(
                 value["sql_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
     out: DatabaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseEngineType") is not None:
         import capo_kendra.types.database_engine_type
 
         out["database_engine_type"] = (
-            capo_kendra.types.database_engine_type.deserialize_aws_json_1_1(
+            capo_kendra.types.database_engine_type._deserialize_aws_json_1_1(
                 data["DatabaseEngineType"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
         import capo_kendra.types.connection_configuration
 
         out["connection_configuration"] = (
-            capo_kendra.types.connection_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.connection_configuration._deserialize_aws_json_1_1(
                 data["ConnectionConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
         import capo_kendra.types.column_configuration
 
         out["column_configuration"] = (
-            capo_kendra.types.column_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.column_configuration._deserialize_aws_json_1_1(
                 data["ColumnConfiguration"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
         import capo_kendra.types.acl_configuration
 
         out["acl_configuration"] = (
-            capo_kendra.types.acl_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.acl_configuration._deserialize_aws_json_1_1(
                 data["AclConfiguration"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseConfiguration:
         import capo_kendra.types.sql_configuration
 
         out["sql_configuration"] = (
-            capo_kendra.types.sql_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.sql_configuration._deserialize_aws_json_1_1(
                 data["SqlConfiguration"]
             )
         )

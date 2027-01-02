@@ -11,20 +11,20 @@ GuardrailContextualGroundingFiltersConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingFiltersConfig) -> list:
+def _serialize_json(value: GuardrailContextualGroundingFiltersConfig) -> list:
     import capo_qconnect.types.guardrail_contextual_grounding_filter_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_qconnect.types.guardrail_contextual_grounding_filter_config.serialize_json(
+            capo_qconnect.types.guardrail_contextual_grounding_filter_config._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> GuardrailContextualGroundingFiltersConfig:
+def _deserialize_json(data: list) -> GuardrailContextualGroundingFiltersConfig:
     import capo_qconnect.types.guardrail_contextual_grounding_filter_config
 
     out: GuardrailContextualGroundingFiltersConfig = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> GuardrailContextualGroundingFiltersConfig:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.guardrail_contextual_grounding_filter_config.deserialize_json(
+            capo_qconnect.types.guardrail_contextual_grounding_filter_config._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingFiltersConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailContextualGroundingFiltersConfig) -> list[Any]:
     import capo_qconnect.types.guardrail_contextual_grounding_filter_config
 
     return [
-        capo_qconnect.types.guardrail_contextual_grounding_filter_config.redact_sensitive(
+        capo_qconnect.types.guardrail_contextual_grounding_filter_config._redact_sensitive(
             item
         )
         for item in value

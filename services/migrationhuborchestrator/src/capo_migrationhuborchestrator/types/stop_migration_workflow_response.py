@@ -29,7 +29,7 @@ class StopMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopMigrationWorkflowResponse:
+def _deserialize_json(data: dict) -> StopMigrationWorkflowResponse:
     out: StopMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> StopMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_stop_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastStopTime"]
             )
         )

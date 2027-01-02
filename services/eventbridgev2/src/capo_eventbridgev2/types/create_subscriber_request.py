@@ -73,14 +73,14 @@ class CreateSubscriberRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateSubscriberRequest) -> dict:
+def _serialize_cbor(value: CreateSubscriberRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["EventBusArn"] = value["event_bus_arn"]
     import capo_eventbridgev2.types.invoke_configuration
 
     out["InvokeConfiguration"] = (
-        capo_eventbridgev2.types.invoke_configuration.serialize_cbor(
+        capo_eventbridgev2.types.invoke_configuration._serialize_cbor(
             value["invoke_configuration"]
         )
     )
@@ -90,21 +90,21 @@ def serialize_cbor(value: CreateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_eventbridgev2.types.filter_configuration.serialize_cbor(
+            capo_eventbridgev2.types.filter_configuration._serialize_cbor(
                 value["filter_configuration"]
             )
         )
     if "type" in value:
         import capo_eventbridgev2.types.ordering_type
 
-        out["Type"] = capo_eventbridgev2.types.ordering_type.serialize_cbor(
+        out["Type"] = capo_eventbridgev2.types.ordering_type._serialize_cbor(
             value["type"]
         )
     if "starting_position" in value:
         import capo_eventbridgev2.types.starting_position
 
         out["StartingPosition"] = (
-            capo_eventbridgev2.types.starting_position.serialize_cbor(
+            capo_eventbridgev2.types.starting_position._serialize_cbor(
                 value["starting_position"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_cbor(value: CreateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.point_in_time_configuration
 
         out["PointInTimeConfiguration"] = (
-            capo_eventbridgev2.types.point_in_time_configuration.serialize_cbor(
+            capo_eventbridgev2.types.point_in_time_configuration._serialize_cbor(
                 value["point_in_time_configuration"]
             )
         )
@@ -120,27 +120,27 @@ def serialize_cbor(value: CreateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.batch_configuration
 
         out["BatchConfiguration"] = (
-            capo_eventbridgev2.types.batch_configuration.serialize_cbor(
+            capo_eventbridgev2.types.batch_configuration._serialize_cbor(
                 value["batch_configuration"]
             )
         )
     if "transformer" in value:
         import capo_eventbridgev2.types.transformer
 
-        out["Transformer"] = capo_eventbridgev2.types.transformer.serialize_cbor(
+        out["Transformer"] = capo_eventbridgev2.types.transformer._serialize_cbor(
             value["transformer"]
         )
     if "retry_policy" in value:
         import capo_eventbridgev2.types.retry_policy
 
-        out["RetryPolicy"] = capo_eventbridgev2.types.retry_policy.serialize_cbor(
+        out["RetryPolicy"] = capo_eventbridgev2.types.retry_policy._serialize_cbor(
             value["retry_policy"]
         )
     if "on_failure_configuration" in value:
         import capo_eventbridgev2.types.on_failure_configuration
 
         out["OnFailureConfiguration"] = (
-            capo_eventbridgev2.types.on_failure_configuration.serialize_cbor(
+            capo_eventbridgev2.types.on_failure_configuration._serialize_cbor(
                 value["on_failure_configuration"]
             )
         )
@@ -148,32 +148,32 @@ def serialize_cbor(value: CreateSubscriberRequest) -> dict:
         import capo_eventbridgev2.types.log_configuration
 
         out["LogConfiguration"] = (
-            capo_eventbridgev2.types.log_configuration.serialize_cbor(
+            capo_eventbridgev2.types.log_configuration._serialize_cbor(
                 value["log_configuration"]
             )
         )
     if "state" in value:
         import capo_eventbridgev2.types.subscriber_state
 
-        out["State"] = capo_eventbridgev2.types.subscriber_state.serialize_cbor(
+        out["State"] = capo_eventbridgev2.types.subscriber_state._serialize_cbor(
             value["state"]
         )
     if "tags" in value:
         import capo_eventbridgev2.types.tag_map
 
-        out["Tags"] = capo_eventbridgev2.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_eventbridgev2.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateSubscriberRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSubscriberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invoke_configuration" in value:
         import capo_eventbridgev2.types.invoke_configuration
 
         out["invoke_configuration"] = (
-            capo_eventbridgev2.types.invoke_configuration.redact_sensitive(
+            capo_eventbridgev2.types.invoke_configuration._redact_sensitive(
                 value["invoke_configuration"]
             )
         )
@@ -181,14 +181,14 @@ def redact_sensitive(value: CreateSubscriberRequest) -> dict[str, Any]:
         import capo_eventbridgev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_eventbridgev2.types.filter_configuration.redact_sensitive(
+            capo_eventbridgev2.types.filter_configuration._redact_sensitive(
                 value["filter_configuration"]
             )
         )
     if "transformer" in value:
         import capo_eventbridgev2.types.transformer
 
-        out["transformer"] = capo_eventbridgev2.types.transformer.redact_sensitive(
+        out["transformer"] = capo_eventbridgev2.types.transformer._redact_sensitive(
             value["transformer"]
         )
     return out

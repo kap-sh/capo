@@ -11,21 +11,21 @@ RelatedItemFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemFilterList) -> list:
+def _serialize_json(value: RelatedItemFilterList) -> list:
     import capo_connectcases.types.related_item_type_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcases.types.related_item_type_filter.serialize_json(item)
+            capo_connectcases.types.related_item_type_filter._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RelatedItemFilterList) -> list[Any]:
+def _redact_sensitive(value: RelatedItemFilterList) -> list[Any]:
     import capo_connectcases.types.related_item_type_filter
 
     return [
-        capo_connectcases.types.related_item_type_filter.redact_sensitive(item)
+        capo_connectcases.types.related_item_type_filter._redact_sensitive(item)
         for item in value
     ]

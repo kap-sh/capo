@@ -21,13 +21,13 @@ class AwsIamAccessKeySessionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamAccessKeySessionContext) -> dict:
+def _serialize_json(value: AwsIamAccessKeySessionContext) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_securityhub.types.aws_iam_access_key_session_context_attributes
 
         out["Attributes"] = (
-            capo_securityhub.types.aws_iam_access_key_session_context_attributes.serialize_json(
+            capo_securityhub.types.aws_iam_access_key_session_context_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AwsIamAccessKeySessionContext) -> dict:
         import capo_securityhub.types.aws_iam_access_key_session_context_session_issuer
 
         out["SessionIssuer"] = (
-            capo_securityhub.types.aws_iam_access_key_session_context_session_issuer.serialize_json(
+            capo_securityhub.types.aws_iam_access_key_session_context_session_issuer._serialize_json(
                 value["session_issuer"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamAccessKeySessionContext:
+def _deserialize_json(data: dict) -> AwsIamAccessKeySessionContext:
     out: AwsIamAccessKeySessionContext = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_securityhub.types.aws_iam_access_key_session_context_attributes
 
         out["attributes"] = (
-            capo_securityhub.types.aws_iam_access_key_session_context_attributes.deserialize_json(
+            capo_securityhub.types.aws_iam_access_key_session_context_attributes._deserialize_json(
                 data["Attributes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AwsIamAccessKeySessionContext:
         import capo_securityhub.types.aws_iam_access_key_session_context_session_issuer
 
         out["session_issuer"] = (
-            capo_securityhub.types.aws_iam_access_key_session_context_session_issuer.deserialize_json(
+            capo_securityhub.types.aws_iam_access_key_session_context_session_issuer._deserialize_json(
                 data["SessionIssuer"]
             )
         )

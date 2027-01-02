@@ -14,9 +14,9 @@ AWSServiceName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSServiceName) -> str:
+def _serialize_json(value: AWSServiceName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AWSServiceName:
+def _deserialize_json(data: str) -> AWSServiceName:
     return cast(AWSServiceName, data)

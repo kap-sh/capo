@@ -9,21 +9,21 @@ JoinColumns: TypeAlias = list["capo_glue.types.join_column.JoinColumn"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JoinColumns) -> list:
+def _serialize_aws_json_1_1(value: JoinColumns) -> list:
     import capo_glue.types.join_column
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.join_column.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.join_column._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> JoinColumns:
+def _deserialize_aws_json_1_1(data: list) -> JoinColumns:
     import capo_glue.types.join_column
 
     out: JoinColumns = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.join_column.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.join_column._deserialize_aws_json_1_1(item))
     return out

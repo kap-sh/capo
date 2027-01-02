@@ -9,12 +9,12 @@ ProtectionPlans: TypeAlias = list["capo_guardduty.types.protection_plan.Protecti
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProtectionPlans:
+def _deserialize_json(data: list) -> ProtectionPlans:
     import capo_guardduty.types.protection_plan
 
     out: ProtectionPlans = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.protection_plan.deserialize_json(item))
+        out.append(capo_guardduty.types.protection_plan._deserialize_json(item))
     return out

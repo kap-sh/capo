@@ -34,7 +34,7 @@ class NamedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NamedQuery:
+def _deserialize_json(data: dict) -> NamedQuery:
     out: NamedQuery = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> NamedQuery:
         import capo_athena.types.named_query_compatibility_result
 
         out["compatibility_result"] = (
-            capo_athena.types.named_query_compatibility_result.deserialize_json(
+            capo_athena.types.named_query_compatibility_result._deserialize_json(
                 data["CompatibilityResult"]
             )
         )

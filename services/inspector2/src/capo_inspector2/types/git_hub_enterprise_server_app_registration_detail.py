@@ -14,13 +14,13 @@ class GitHubEnterpriseServerAppRegistrationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubEnterpriseServerAppRegistrationDetail) -> dict:
+def _serialize_json(value: GitHubEnterpriseServerAppRegistrationDetail) -> dict:
     out: dict = {}
     out["manifestCode"] = value["manifest_code"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GitHubEnterpriseServerAppRegistrationDetail,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

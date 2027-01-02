@@ -14,7 +14,7 @@ class StopSourceNetworkReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopSourceNetworkReplicationRequest) -> dict:
+def _serialize_json(value: StopSourceNetworkReplicationRequest) -> dict:
     out: dict = {}
     out["sourceNetworkID"] = value["source_network_id"]
     return out

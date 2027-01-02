@@ -21,13 +21,13 @@ class CloudWatchMetricsDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudWatchMetricsDataSummary:
+def _deserialize_json(data: dict) -> CloudWatchMetricsDataSummary:
     out: CloudWatchMetricsDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("TimestampMetricValuePairList") is not None:
         import capo_devops_guru.types.timestamp_metric_value_pair_list
 
         out["timestamp_metric_value_pair_list"] = (
-            capo_devops_guru.types.timestamp_metric_value_pair_list.deserialize_json(
+            capo_devops_guru.types.timestamp_metric_value_pair_list._deserialize_json(
                 data["TimestampMetricValuePairList"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> CloudWatchMetricsDataSummary:
         import capo_devops_guru.types.cloud_watch_metric_data_status_code
 
         out["status_code"] = (
-            capo_devops_guru.types.cloud_watch_metric_data_status_code.deserialize_json(
+            capo_devops_guru.types.cloud_watch_metric_data_status_code._deserialize_json(
                 data["StatusCode"]
             )
         )

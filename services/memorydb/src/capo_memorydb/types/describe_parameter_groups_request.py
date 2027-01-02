@@ -19,7 +19,7 @@ class DescribeParameterGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParameterGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeParameterGroupsRequest) -> dict:
     out: dict = {}
     if "parameter_group_name" in value:
         out["ParameterGroupName"] = value["parameter_group_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DescribeParameterGroupsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeParameterGroupsRequest) -> dict:
+def _serialize_cbor(value: DescribeParameterGroupsRequest) -> dict:
     out: dict = {}
     if "parameter_group_name" in value:
         out["ParameterGroupName"] = value["parameter_group_name"]

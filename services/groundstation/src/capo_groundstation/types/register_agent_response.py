@@ -14,7 +14,7 @@ class RegisterAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterAgentResponse:
+def _deserialize_json(data: dict) -> RegisterAgentResponse:
     out: RegisterAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]

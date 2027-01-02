@@ -17,13 +17,13 @@ class ListPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPropertiesResponse:
+def _deserialize_json(data: dict) -> ListPropertiesResponse:
     out: ListPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("propertySummaries") is not None:
         import capo_iottwinmaker.types.property_summaries
 
         out["property_summaries"] = (
-            capo_iottwinmaker.types.property_summaries.deserialize_json(
+            capo_iottwinmaker.types.property_summaries._deserialize_json(
                 data["propertySummaries"]
             )
         )

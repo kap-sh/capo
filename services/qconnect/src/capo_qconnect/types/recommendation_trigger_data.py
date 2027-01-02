@@ -21,12 +21,12 @@ RecommendationTriggerData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationTriggerData:
+def _deserialize_json(data: dict) -> RecommendationTriggerData:
     if data.get("query") is not None:
         import capo_qconnect.types.query_recommendation_trigger_data
 
         return {
-            "query": capo_qconnect.types.query_recommendation_trigger_data.deserialize_json(
+            "query": capo_qconnect.types.query_recommendation_trigger_data._deserialize_json(
                 data["query"]
             )
         }
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> RecommendationTriggerData:
         )
 
 
-def redact_sensitive(value: RecommendationTriggerData) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationTriggerData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         import capo_qconnect.types.query_recommendation_trigger_data
 
         out["query"] = (
-            capo_qconnect.types.query_recommendation_trigger_data.redact_sensitive(
+            capo_qconnect.types.query_recommendation_trigger_data._redact_sensitive(
                 value["query"]
             )
         )

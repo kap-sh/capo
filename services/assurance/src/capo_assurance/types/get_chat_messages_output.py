@@ -17,12 +17,12 @@ class GetChatMessagesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetChatMessagesOutput:
+def _deserialize_cbor(data: dict) -> GetChatMessagesOutput:
     out: GetChatMessagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_assurance.types.chat_message_list
 
-        out["messages"] = capo_assurance.types.chat_message_list.deserialize_cbor(
+        out["messages"] = capo_assurance.types.chat_message_list._deserialize_cbor(
             data["messages"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_cbor(data: dict) -> GetChatMessagesOutput:
     return out
 
 
-def redact_sensitive(value: GetChatMessagesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetChatMessagesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_assurance.types.chat_message_list
 
-        out["messages"] = capo_assurance.types.chat_message_list.redact_sensitive(
+        out["messages"] = capo_assurance.types.chat_message_list._redact_sensitive(
             value["messages"]
         )
     return out

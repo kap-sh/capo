@@ -8,12 +8,12 @@ class StartWorkspacesPoolResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartWorkspacesPoolResult:
+def _deserialize_aws_json_1_1(data: dict) -> StartWorkspacesPoolResult:
     out: StartWorkspacesPoolResult = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartWorkspacesPoolResult:
+def _deserialize_cbor(data: dict) -> StartWorkspacesPoolResult:
     out: StartWorkspacesPoolResult = {}  # type: ignore[typeddict-item]
     return out

@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "IncorrectMountTargetState":
-            raise capo_efs.errors.incorrect_mount_target_state.IncorrectMountTargetState.from_json(
+            raise capo_efs.errors.incorrect_mount_target_state.IncorrectMountTargetState._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "MountTargetNotFound":
-            raise capo_efs.errors.mount_target_not_found.MountTargetNotFound.from_json(
+            raise capo_efs.errors.mount_target_not_found.MountTargetNotFound._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse:
-    out: capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse = capo_efs.types.describe_mount_target_security_groups_response.deserialize_json(
+    out: capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse = capo_efs.types.describe_mount_target_security_groups_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse:
-    out: capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse = capo_efs.types.describe_mount_target_security_groups_response.deserialize_json(
+    out: capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse = capo_efs.types.describe_mount_target_security_groups_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

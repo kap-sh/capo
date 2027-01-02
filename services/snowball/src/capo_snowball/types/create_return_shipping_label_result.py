@@ -14,13 +14,13 @@ class CreateReturnShippingLabelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateReturnShippingLabelResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateReturnShippingLabelResult:
     out: CreateReturnShippingLabelResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_snowball.types.shipping_label_status
 
         out["status"] = (
-            capo_snowball.types.shipping_label_status.deserialize_aws_json_1_1(
+            capo_snowball.types.shipping_label_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> CreateReturnShippingLabelResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateReturnShippingLabelResult:
+def _deserialize_cbor(data: dict) -> CreateReturnShippingLabelResult:
     out: CreateReturnShippingLabelResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_snowball.types.shipping_label_status
 
-        out["status"] = capo_snowball.types.shipping_label_status.deserialize_cbor(
+        out["status"] = capo_snowball.types.shipping_label_status._deserialize_cbor(
             data["Status"]
         )
     return out

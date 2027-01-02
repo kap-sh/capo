@@ -32,7 +32,7 @@ class GetInventorySchemaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInventorySchemaRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInventorySchemaRequest) -> dict:
     out: dict = {}
     if "type_name" in value:
         out["TypeName"] = value["type_name"]

@@ -16,14 +16,14 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionConfiguration) -> dict:
+def _serialize_cbor(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "kms_key_identifier" in value:
         out["KmsKeyIdentifier"] = value["kms_key_identifier"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionConfiguration:
+def _deserialize_cbor(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyIdentifier") is not None:
         out["kms_key_identifier"] = data["KmsKeyIdentifier"]

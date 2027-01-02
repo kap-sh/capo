@@ -14,7 +14,7 @@ class CreateDataRetentionBotChallengeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataRetentionBotChallengeResponse:
+def _deserialize_json(data: dict) -> CreateDataRetentionBotChallengeResponse:
     out: CreateDataRetentionBotChallengeResponse = {}  # type: ignore[typeddict-item]
     if data.get("challenge") is not None:
         out["challenge"] = data["challenge"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> CreateDataRetentionBotChallengeResponse:
     return out
 
 
-def redact_sensitive(value: CreateDataRetentionBotChallengeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataRetentionBotChallengeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "challenge" in value:
         out["challenge"] = "*** Sensitive Data Redacted ***"

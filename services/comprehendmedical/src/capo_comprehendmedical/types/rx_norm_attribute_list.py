@@ -11,7 +11,7 @@ RxNormAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RxNormAttributeList:
+def _deserialize_aws_json_1_1(data: list) -> RxNormAttributeList:
     import capo_comprehendmedical.types.rx_norm_attribute
 
     out: RxNormAttributeList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RxNormAttributeList:
         if item is None:
             continue
         out.append(
-            capo_comprehendmedical.types.rx_norm_attribute.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_attribute._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> RxNormAttributeList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RxNormAttributeList:
+def _deserialize_cbor(data: list) -> RxNormAttributeList:
     import capo_comprehendmedical.types.rx_norm_attribute
 
     out: RxNormAttributeList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> RxNormAttributeList:
         if item is None:
             continue
         out.append(
-            capo_comprehendmedical.types.rx_norm_attribute.deserialize_cbor(item)
+            capo_comprehendmedical.types.rx_norm_attribute._deserialize_cbor(item)
         )
     return out

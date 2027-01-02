@@ -14,25 +14,25 @@ class RulesConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RulesConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: RulesConfigurationType) -> dict:
     out: dict = {}
     import capo_cognito_identity.types.mapping_rules_list
 
     out["Rules"] = (
-        capo_cognito_identity.types.mapping_rules_list.serialize_aws_json_1_1(
+        capo_cognito_identity.types.mapping_rules_list._serialize_aws_json_1_1(
             value["rules"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RulesConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> RulesConfigurationType:
     out: RulesConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_cognito_identity.types.mapping_rules_list
 
         out["rules"] = (
-            capo_cognito_identity.types.mapping_rules_list.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.mapping_rules_list._deserialize_aws_json_1_1(
                 data["Rules"]
             )
         )

@@ -7,5 +7,5 @@ NodeType: TypeAlias = Literal["BROKER",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NodeType:
+def _deserialize_json(data: str) -> NodeType:
     return cast(NodeType, data)

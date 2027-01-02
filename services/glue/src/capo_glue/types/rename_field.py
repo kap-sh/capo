@@ -26,30 +26,30 @@ class RenameField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenameField) -> dict:
+def _serialize_aws_json_1_1(value: RenameField) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.enclosed_in_string_properties
 
     out["SourcePath"] = (
-        capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+        capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
             value["source_path"]
         )
     )
     import capo_glue.types.enclosed_in_string_properties
 
     out["TargetPath"] = (
-        capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+        capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
             value["target_path"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RenameField:
+def _deserialize_aws_json_1_1(data: dict) -> RenameField:
     out: RenameField = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> RenameField:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> RenameField:
         import capo_glue.types.enclosed_in_string_properties
 
         out["source_path"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["SourcePath"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> RenameField:
         import capo_glue.types.enclosed_in_string_properties
 
         out["target_path"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["TargetPath"]
             )
         )

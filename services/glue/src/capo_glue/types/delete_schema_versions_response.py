@@ -16,13 +16,13 @@ class DeleteSchemaVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSchemaVersionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSchemaVersionsResponse:
     out: DeleteSchemaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaVersionErrors") is not None:
         import capo_glue.types.schema_version_error_list
 
         out["schema_version_errors"] = (
-            capo_glue.types.schema_version_error_list.deserialize_aws_json_1_1(
+            capo_glue.types.schema_version_error_list._deserialize_aws_json_1_1(
                 data["SchemaVersionErrors"]
             )
         )

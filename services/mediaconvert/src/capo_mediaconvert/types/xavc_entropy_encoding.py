@@ -11,9 +11,9 @@ XavcEntropyEncoding: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcEntropyEncoding) -> str:
+def _serialize_json(value: XavcEntropyEncoding) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcEntropyEncoding:
+def _deserialize_json(data: str) -> XavcEntropyEncoding:
     return cast(XavcEntropyEncoding, data)

@@ -21,13 +21,13 @@ class ItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ItemResponse:
+def _deserialize_json(data: dict) -> ItemResponse:
     out: ItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointItemResponse") is not None:
         import capo_pinpoint.types.endpoint_item_response
 
         out["endpoint_item_response"] = (
-            capo_pinpoint.types.endpoint_item_response.deserialize_json(
+            capo_pinpoint.types.endpoint_item_response._deserialize_json(
                 data["EndpointItemResponse"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ItemResponse:
         import capo_pinpoint.types.map_of_event_item_response
 
         out["events_item_response"] = (
-            capo_pinpoint.types.map_of_event_item_response.deserialize_json(
+            capo_pinpoint.types.map_of_event_item_response._deserialize_json(
                 data["EventsItemResponse"]
             )
         )

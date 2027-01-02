@@ -19,14 +19,14 @@ class UpdateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "server_properties" in value:
         import capo_kafka.types.__blob
 
-        out["serverProperties"] = capo_kafka.types.__blob.serialize_json(
+        out["serverProperties"] = capo_kafka.types.__blob._serialize_json(
             value["server_properties"]
         )
     return out

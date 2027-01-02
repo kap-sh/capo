@@ -11,7 +11,7 @@ AdditionalSecurityRequirements: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdditionalSecurityRequirements:
+def _deserialize_json(data: list) -> AdditionalSecurityRequirements:
     import capo_mpa.types.additional_security_requirement
 
     out: AdditionalSecurityRequirements = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AdditionalSecurityRequirements:
         if item is None:
             continue
         out.append(
-            capo_mpa.types.additional_security_requirement.deserialize_json(item)
+            capo_mpa.types.additional_security_requirement._deserialize_json(item)
         )
     return out

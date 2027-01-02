@@ -36,7 +36,7 @@ class CreateRunCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRunCacheRequest) -> dict:
+def _serialize_json(value: CreateRunCacheRequest) -> dict:
     out: dict = {}
     if "cache_behavior" in value:
         out["cacheBehavior"] = value["cache_behavior"]
@@ -49,7 +49,7 @@ def serialize_json(value: CreateRunCacheRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     if "cache_bucket_owner_id" in value:
         out["cacheBucketOwnerId"] = value["cache_bucket_owner_id"]
     return out

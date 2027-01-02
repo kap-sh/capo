@@ -20,7 +20,7 @@ class PutPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPolicyInput) -> dict:
+def _serialize_json(value: PutPolicyInput) -> dict:
     out: dict = {}
     if "token" in value:
         out["token"] = value["token"]

@@ -16,26 +16,26 @@ class ApplicationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationConfig) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationConfig) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_wafv2.types.application_attributes
 
         out["Attributes"] = (
-            capo_wafv2.types.application_attributes.serialize_aws_json_1_1(
+            capo_wafv2.types.application_attributes._serialize_aws_json_1_1(
                 value["attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApplicationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationConfig:
     out: ApplicationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_wafv2.types.application_attributes
 
         out["attributes"] = (
-            capo_wafv2.types.application_attributes.deserialize_aws_json_1_1(
+            capo_wafv2.types.application_attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )

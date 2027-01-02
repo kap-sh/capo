@@ -30,7 +30,7 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Attachment:
+def _deserialize_aws_json_1_0(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> Attachment:
         import capo_network_firewall.types.attachment_status
 
         out["status"] = (
-            capo_network_firewall.types.attachment_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.attachment_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> Attachment:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Attachment:
+def _deserialize_cbor(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> Attachment:
     if data.get("Status") is not None:
         import capo_network_firewall.types.attachment_status
 
-        out["status"] = capo_network_firewall.types.attachment_status.deserialize_cbor(
+        out["status"] = capo_network_firewall.types.attachment_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:

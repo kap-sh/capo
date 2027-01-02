@@ -24,49 +24,51 @@ class Deinterlacer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Deinterlacer) -> dict:
+def _serialize_json(value: Deinterlacer) -> dict:
     out: dict = {}
     if "algorithm" in value:
         import capo_mediaconvert.types.deinterlace_algorithm
 
-        out["algorithm"] = capo_mediaconvert.types.deinterlace_algorithm.serialize_json(
-            value["algorithm"]
+        out["algorithm"] = (
+            capo_mediaconvert.types.deinterlace_algorithm._serialize_json(
+                value["algorithm"]
+            )
         )
     if "control" in value:
         import capo_mediaconvert.types.deinterlacer_control
 
-        out["control"] = capo_mediaconvert.types.deinterlacer_control.serialize_json(
+        out["control"] = capo_mediaconvert.types.deinterlacer_control._serialize_json(
             value["control"]
         )
     if "mode" in value:
         import capo_mediaconvert.types.deinterlacer_mode
 
-        out["mode"] = capo_mediaconvert.types.deinterlacer_mode.serialize_json(
+        out["mode"] = capo_mediaconvert.types.deinterlacer_mode._serialize_json(
             value["mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Deinterlacer:
+def _deserialize_json(data: dict) -> Deinterlacer:
     out: Deinterlacer = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:
         import capo_mediaconvert.types.deinterlace_algorithm
 
         out["algorithm"] = (
-            capo_mediaconvert.types.deinterlace_algorithm.deserialize_json(
+            capo_mediaconvert.types.deinterlace_algorithm._deserialize_json(
                 data["algorithm"]
             )
         )
     if data.get("control") is not None:
         import capo_mediaconvert.types.deinterlacer_control
 
-        out["control"] = capo_mediaconvert.types.deinterlacer_control.deserialize_json(
+        out["control"] = capo_mediaconvert.types.deinterlacer_control._deserialize_json(
             data["control"]
         )
     if data.get("mode") is not None:
         import capo_mediaconvert.types.deinterlacer_mode
 
-        out["mode"] = capo_mediaconvert.types.deinterlacer_mode.deserialize_json(
+        out["mode"] = capo_mediaconvert.types.deinterlacer_mode._deserialize_json(
             data["mode"]
         )
     return out

@@ -11,12 +11,12 @@ __listOfPipelineDetail: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPipelineDetail:
+def _deserialize_json(data: list) -> __listOfPipelineDetail:
     import capo_medialive.types.pipeline_detail
 
     out: __listOfPipelineDetail = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.pipeline_detail.deserialize_json(item))
+        out.append(capo_medialive.types.pipeline_detail._deserialize_json(item))
     return out

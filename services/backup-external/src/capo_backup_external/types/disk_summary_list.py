@@ -11,7 +11,7 @@ DiskSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DiskSummaryList:
+def _deserialize_json(data: list) -> DiskSummaryList:
     import capo_backup_external.types.list_disks_disk_summary
 
     out: DiskSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DiskSummaryList:
         if item is None:
             continue
         out.append(
-            capo_backup_external.types.list_disks_disk_summary.deserialize_json(item)
+            capo_backup_external.types.list_disks_disk_summary._deserialize_json(item)
         )
     return out

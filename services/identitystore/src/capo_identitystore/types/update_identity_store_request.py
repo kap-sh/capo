@@ -19,14 +19,14 @@ class UpdateIdentityStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIdentityStoreRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIdentityStoreRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     if "network_configuration" in value:
         import capo_identitystore.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_identitystore.types.network_configuration.serialize_aws_json_1_1(
+            capo_identitystore.types.network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )

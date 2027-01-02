@@ -16,7 +16,7 @@ class DeleteCloudConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteCloudConnectorResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteCloudConnectorResult:
     out: DeleteCloudConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectorId") is not None:
         out["cloud_connector_id"] = data["CloudConnectorId"]

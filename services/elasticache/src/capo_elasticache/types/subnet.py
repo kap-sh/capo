@@ -29,7 +29,7 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Subnet:
+def _deserialize_query(el: Element) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     child_subnet_identifier = el.find("SubnetIdentifier")
     if child_subnet_identifier is not None:
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> Subnet:
         import capo_elasticache.types.availability_zone
 
         out["subnet_availability_zone"] = (
-            capo_elasticache.types.availability_zone.deserialize_query(
+            capo_elasticache.types.availability_zone._deserialize_query(
                 child_subnet_availability_zone
             )
         )
@@ -47,15 +47,17 @@ def deserialize_query(el: Element) -> Subnet:
     if child_subnet_outpost is not None:
         import capo_elasticache.types.subnet_outpost
 
-        out["subnet_outpost"] = capo_elasticache.types.subnet_outpost.deserialize_query(
-            child_subnet_outpost
+        out["subnet_outpost"] = (
+            capo_elasticache.types.subnet_outpost._deserialize_query(
+                child_subnet_outpost
+            )
         )
     child_supported_network_types = el.find("SupportedNetworkTypes")
     if child_supported_network_types is not None:
         import capo_elasticache.types.network_type_list
 
         out["supported_network_types"] = (
-            capo_elasticache.types.network_type_list.deserialize_query(
+            capo_elasticache.types.network_type_list._deserialize_query(
                 child_supported_network_types
             )
         )

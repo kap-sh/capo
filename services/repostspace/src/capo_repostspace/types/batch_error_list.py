@@ -9,12 +9,12 @@ BatchErrorList: TypeAlias = list["capo_repostspace.types.batch_error.BatchError"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchErrorList:
+def _deserialize_json(data: list) -> BatchErrorList:
     import capo_repostspace.types.batch_error
 
     out: BatchErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_repostspace.types.batch_error.deserialize_json(item))
+        out.append(capo_repostspace.types.batch_error._deserialize_json(item))
     return out

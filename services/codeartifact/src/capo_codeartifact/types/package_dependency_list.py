@@ -11,12 +11,12 @@ PackageDependencyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageDependencyList:
+def _deserialize_json(data: list) -> PackageDependencyList:
     import capo_codeartifact.types.package_dependency
 
     out: PackageDependencyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeartifact.types.package_dependency.deserialize_json(item))
+        out.append(capo_codeartifact.types.package_dependency._deserialize_json(item))
     return out

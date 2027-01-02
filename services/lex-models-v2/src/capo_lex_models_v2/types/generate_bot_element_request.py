@@ -22,7 +22,7 @@ class GenerateBotElementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateBotElementRequest) -> dict:
+def _serialize_json(value: GenerateBotElementRequest) -> dict:
     out: dict = {}
     out["intentId"] = value["intent_id"]
     return out

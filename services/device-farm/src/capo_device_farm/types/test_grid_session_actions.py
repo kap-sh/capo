@@ -11,7 +11,7 @@ TestGridSessionActions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TestGridSessionActions:
+def _deserialize_aws_json_1_1(data: list) -> TestGridSessionActions:
     import capo_device_farm.types.test_grid_session_action
 
     out: TestGridSessionActions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TestGridSessionActions:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.test_grid_session_action.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_action._deserialize_aws_json_1_1(
                 item
             )
         )

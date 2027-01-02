@@ -11,9 +11,9 @@ RunCommandTargetValues: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunCommandTargetValues) -> list:
+def _serialize_aws_json_1_1(value: RunCommandTargetValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> RunCommandTargetValues:
+def _deserialize_aws_json_1_1(data: list) -> RunCommandTargetValues:
     return [item for item in data if item is not None]

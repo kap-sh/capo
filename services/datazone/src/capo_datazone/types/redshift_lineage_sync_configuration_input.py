@@ -18,14 +18,14 @@ class RedshiftLineageSyncConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftLineageSyncConfigurationInput) -> dict:
+def _serialize_json(value: RedshiftLineageSyncConfigurationInput) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     if "schedule" in value:
         import capo_datazone.types.lineage_sync_schedule
 
-        out["schedule"] = capo_datazone.types.lineage_sync_schedule.serialize_json(
+        out["schedule"] = capo_datazone.types.lineage_sync_schedule._serialize_json(
             value["schedule"]
         )
     return out

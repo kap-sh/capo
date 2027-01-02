@@ -11,12 +11,12 @@ SdiSourceMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SdiSourceMappings:
+def _deserialize_json(data: list) -> SdiSourceMappings:
     import capo_medialive.types.sdi_source_mapping
 
     out: SdiSourceMappings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.sdi_source_mapping.deserialize_json(item))
+        out.append(capo_medialive.types.sdi_source_mapping._deserialize_json(item))
     return out

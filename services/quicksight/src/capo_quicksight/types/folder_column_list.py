@@ -9,9 +9,9 @@ FolderColumnList: TypeAlias = list["capo_quicksight.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FolderColumnList) -> list:
+def _serialize_json(value: FolderColumnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FolderColumnList:
+def _deserialize_json(data: list) -> FolderColumnList:
     return [item for item in data if item is not None]

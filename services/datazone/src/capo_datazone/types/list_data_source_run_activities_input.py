@@ -28,6 +28,6 @@ class ListDataSourceRunActivitiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSourceRunActivitiesInput) -> dict:
+def _serialize_json(value: ListDataSourceRunActivitiesInput) -> dict:
     out: dict = {}
     return out

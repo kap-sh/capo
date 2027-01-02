@@ -21,32 +21,32 @@ class DateTimeValueWhenUnsetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeValueWhenUnsetConfiguration) -> dict:
+def _serialize_json(value: DateTimeValueWhenUnsetConfiguration) -> dict:
     out: dict = {}
     if "value_when_unset_option" in value:
         import capo_quicksight.types.value_when_unset_option
 
         out["ValueWhenUnsetOption"] = (
-            capo_quicksight.types.value_when_unset_option.serialize_json(
+            capo_quicksight.types.value_when_unset_option._serialize_json(
                 value["value_when_unset_option"]
             )
         )
     if "custom_value" in value:
         import capo_quicksight.types.sensitive_timestamp
 
-        out["CustomValue"] = capo_quicksight.types.sensitive_timestamp.serialize_json(
+        out["CustomValue"] = capo_quicksight.types.sensitive_timestamp._serialize_json(
             value["custom_value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeValueWhenUnsetConfiguration:
+def _deserialize_json(data: dict) -> DateTimeValueWhenUnsetConfiguration:
     out: DateTimeValueWhenUnsetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ValueWhenUnsetOption") is not None:
         import capo_quicksight.types.value_when_unset_option
 
         out["value_when_unset_option"] = (
-            capo_quicksight.types.value_when_unset_option.deserialize_json(
+            capo_quicksight.types.value_when_unset_option._deserialize_json(
                 data["ValueWhenUnsetOption"]
             )
         )
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> DateTimeValueWhenUnsetConfiguration:
         import capo_quicksight.types.sensitive_timestamp
 
         out["custom_value"] = (
-            capo_quicksight.types.sensitive_timestamp.deserialize_json(
+            capo_quicksight.types.sensitive_timestamp._deserialize_json(
                 data["CustomValue"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DateTimeValueWhenUnsetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DateTimeValueWhenUnsetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_value" in value:
         out["custom_value"] = "*** Sensitive Data Redacted ***"

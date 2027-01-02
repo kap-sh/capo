@@ -13,7 +13,7 @@ SourceProvisioningArtifactPropertiesMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     input_to_serialize: SourceProvisioningArtifactPropertiesMap,
 ) -> dict:
     out: dict = {}
@@ -21,7 +21,7 @@ def serialize_aws_json_1_1(
         import capo_service_catalog.types.provisioning_artifact_property_name
 
         out[
-            capo_service_catalog.types.provisioning_artifact_property_name.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_property_name._serialize_aws_json_1_1(
                 key
             )
         ] = value
@@ -29,13 +29,15 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: SourceProvisioningArtifactPropertiesMap) -> dict:
+def _serialize_cbor(
+    input_to_serialize: SourceProvisioningArtifactPropertiesMap,
+) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_service_catalog.types.provisioning_artifact_property_name
 
         out[
-            capo_service_catalog.types.provisioning_artifact_property_name.serialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_property_name._serialize_cbor(
                 key
             )
         ] = value

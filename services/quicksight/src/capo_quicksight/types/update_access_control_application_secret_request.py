@@ -33,13 +33,13 @@ class UpdateAccessControlApplicationSecretRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessControlApplicationSecretRequest) -> dict:
+def _serialize_json(value: UpdateAccessControlApplicationSecretRequest) -> dict:
     out: dict = {}
     if "update_regional_secret_manager_arns" in value:
         import capo_quicksight.types.regional_secret_manager_arn_map
 
         out["UpdateRegionalSecretManagerArns"] = (
-            capo_quicksight.types.regional_secret_manager_arn_map.serialize_json(
+            capo_quicksight.types.regional_secret_manager_arn_map._serialize_json(
                 value["update_regional_secret_manager_arns"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateAccessControlApplicationSecretRequest) -> dict:
         import capo_quicksight.types.aws_region_list
 
         out["RemoveRegionalSecretManagerArns"] = (
-            capo_quicksight.types.aws_region_list.serialize_json(
+            capo_quicksight.types.aws_region_list._serialize_json(
                 value["remove_regional_secret_manager_arns"]
             )
         )

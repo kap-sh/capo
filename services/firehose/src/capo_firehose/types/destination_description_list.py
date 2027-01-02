@@ -11,7 +11,7 @@ DestinationDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DestinationDescriptionList:
+def _deserialize_aws_json_1_1(data: list) -> DestinationDescriptionList:
     import capo_firehose.types.destination_description
 
     out: DestinationDescriptionList = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> DestinationDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_firehose.types.destination_description.deserialize_aws_json_1_1(item)
+            capo_firehose.types.destination_description._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: DestinationDescriptionList) -> list[Any]:
+def _redact_sensitive(value: DestinationDescriptionList) -> list[Any]:
     import capo_firehose.types.destination_description
 
     return [
-        capo_firehose.types.destination_description.redact_sensitive(item)
+        capo_firehose.types.destination_description._redact_sensitive(item)
         for item in value
     ]

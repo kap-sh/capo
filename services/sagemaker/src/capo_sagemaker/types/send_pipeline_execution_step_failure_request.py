@@ -22,7 +22,7 @@ class SendPipelineExecutionStepFailureRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendPipelineExecutionStepFailureRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendPipelineExecutionStepFailureRequest) -> dict:
     out: dict = {}
     if "callback_token" in value:
         out["CallbackToken"] = value["callback_token"]

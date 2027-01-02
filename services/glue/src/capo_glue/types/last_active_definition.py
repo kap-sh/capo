@@ -31,7 +31,7 @@ class LastActiveDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LastActiveDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> LastActiveDefinition:
     out: LastActiveDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> LastActiveDefinition:
         import capo_glue.types.timestamp_value
 
         out["last_modified_on"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["LastModifiedOn"]
             )
         )

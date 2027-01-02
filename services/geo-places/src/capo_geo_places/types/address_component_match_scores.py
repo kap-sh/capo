@@ -42,7 +42,7 @@ class AddressComponentMatchScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddressComponentMatchScores:
+def _deserialize_json(data: dict) -> AddressComponentMatchScores:
     out: AddressComponentMatchScores = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = float(data["Country"])
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AddressComponentMatchScores:
     if data.get("Intersection") is not None:
         import capo_geo_places.types.match_score_list
 
-        out["intersection"] = capo_geo_places.types.match_score_list.deserialize_json(
+        out["intersection"] = capo_geo_places.types.match_score_list._deserialize_json(
             data["Intersection"]
         )
     if data.get("AddressNumber") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AddressComponentMatchScores:
         import capo_geo_places.types.secondary_address_component_match_score_list
 
         out["secondary_address_components"] = (
-            capo_geo_places.types.secondary_address_component_match_score_list.deserialize_json(
+            capo_geo_places.types.secondary_address_component_match_score_list._deserialize_json(
                 data["SecondaryAddressComponents"]
             )
         )

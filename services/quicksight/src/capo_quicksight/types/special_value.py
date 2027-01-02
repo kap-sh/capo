@@ -10,9 +10,9 @@ SpecialValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecialValue) -> str:
+def _serialize_json(value: SpecialValue) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SpecialValue:
+def _deserialize_json(data: str) -> SpecialValue:
     return cast(SpecialValue, data)

@@ -14,13 +14,13 @@ class GuardrailWordConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWordConfig) -> dict:
+def _serialize_json(value: GuardrailWordConfig) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailWordConfig:
+def _deserialize_json(data: dict) -> GuardrailWordConfig:
     out: GuardrailWordConfig = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GuardrailWordConfig:
     return out
 
 
-def redact_sensitive(value: GuardrailWordConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailWordConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

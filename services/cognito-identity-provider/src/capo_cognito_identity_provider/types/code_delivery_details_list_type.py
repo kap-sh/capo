@@ -11,7 +11,7 @@ CodeDeliveryDetailsListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CodeDeliveryDetailsListType:
+def _deserialize_aws_json_1_1(data: list) -> CodeDeliveryDetailsListType:
     import capo_cognito_identity_provider.types.code_delivery_details_type
 
     out: CodeDeliveryDetailsListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CodeDeliveryDetailsListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.code_delivery_details_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.code_delivery_details_type._deserialize_aws_json_1_1(
                 item
             )
         )

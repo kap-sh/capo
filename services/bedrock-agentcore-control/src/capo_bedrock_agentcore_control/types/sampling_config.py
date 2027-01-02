@@ -16,7 +16,7 @@ class SamplingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingConfig) -> dict:
+def _serialize_json(value: SamplingConfig) -> dict:
     out: dict = {}
     out["samplingPercentage"] = (
         "NaN"
@@ -30,7 +30,7 @@ def serialize_json(value: SamplingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SamplingConfig:
+def _deserialize_json(data: dict) -> SamplingConfig:
     out: SamplingConfig = {}  # type: ignore[typeddict-item]
     if data.get("samplingPercentage") is not None:
         out["sampling_percentage"] = float(data["samplingPercentage"])

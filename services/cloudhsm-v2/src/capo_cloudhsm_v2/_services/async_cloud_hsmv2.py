@@ -181,7 +181,7 @@ class AsyncCloudHSMV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudHSMV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -273,7 +273,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyBackupToRegion")
         )
         input_: capo_cloudhsm_v2.types.copy_backup_to_region_request.CopyBackupToRegionRequest = {
@@ -357,7 +357,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_cloudhsm_v2.types.create_cluster_request.CreateClusterRequest = {
@@ -434,7 +434,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHsm")
         )
         input_: capo_cloudhsm_v2.types.create_hsm_request.CreateHsmRequest = {
@@ -499,7 +499,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackup")
         )
         input_: capo_cloudhsm_v2.types.delete_backup_request.DeleteBackupRequest = {
@@ -562,7 +562,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_cloudhsm_v2.types.delete_cluster_request.DeleteClusterRequest = {
@@ -630,7 +630,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHsm")
         )
         input_: capo_cloudhsm_v2.types.delete_hsm_request.DeleteHsmRequest = {
@@ -700,7 +700,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_cloudhsm_v2.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {}
@@ -773,7 +773,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBackups")
         )
         input_: capo_cloudhsm_v2.types.describe_backups_request.DescribeBackupsRequest = {}
@@ -877,7 +877,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusters")
         )
         input_: capo_cloudhsm_v2.types.describe_clusters_request.DescribeClustersRequest = {}
@@ -971,7 +971,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_cloudhsm_v2.types.get_resource_policy_request.GetResourcePolicyRequest = {}
@@ -1037,7 +1037,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitializeCluster")
         )
         input_: capo_cloudhsm_v2.types.initialize_cluster_request.InitializeClusterRequest = {
@@ -1106,7 +1106,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_cloudhsm_v2.types.list_tags_request.ListTagsRequest = {
@@ -1196,7 +1196,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyBackupAttributes")
         )
         input_: capo_cloudhsm_v2.types.modify_backup_attributes_request.ModifyBackupAttributesRequest = {
@@ -1265,7 +1265,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCluster")
         )
         input_: capo_cloudhsm_v2.types.modify_cluster_request.ModifyClusterRequest = {
@@ -1339,7 +1339,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_cloudhsm_v2.types.put_resource_policy_request.PutResourcePolicyRequest = {}
@@ -1403,7 +1403,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreBackup")
         )
         input_: capo_cloudhsm_v2.types.restore_backup_request.RestoreBackupRequest = {
@@ -1469,7 +1469,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cloudhsm_v2.types.tag_resource_request.TagResourceRequest = {
@@ -1535,7 +1535,7 @@ class AsyncCloudHSMV2Client:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cloudhsm_v2.types.untag_resource_request.UntagResourceRequest = {

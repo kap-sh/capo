@@ -20,14 +20,14 @@ class RemoveTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsInput) -> dict:
     out: dict = {}
     if "resource_id" in value:
         out["ResourceId"] = value["resource_id"]
     if "tag_keys" in value:
         import capo_emr.types.string_list
 
-        out["TagKeys"] = capo_emr.types.string_list.serialize_aws_json_1_1(
+        out["TagKeys"] = capo_emr.types.string_list._serialize_aws_json_1_1(
             value["tag_keys"]
         )
     if "cluster_id" in value:

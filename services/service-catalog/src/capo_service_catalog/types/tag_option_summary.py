@@ -17,7 +17,7 @@ class TagOptionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TagOptionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TagOptionSummary:
     out: TagOptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> TagOptionSummary:
         import capo_service_catalog.types.tag_option_values
 
         out["values"] = (
-            capo_service_catalog.types.tag_option_values.deserialize_aws_json_1_1(
+            capo_service_catalog.types.tag_option_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> TagOptionSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TagOptionSummary:
+def _deserialize_cbor(data: dict) -> TagOptionSummary:
     out: TagOptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
     if data.get("Values") is not None:
         import capo_service_catalog.types.tag_option_values
 
-        out["values"] = capo_service_catalog.types.tag_option_values.deserialize_cbor(
+        out["values"] = capo_service_catalog.types.tag_option_values._deserialize_cbor(
             data["Values"]
         )
     return out

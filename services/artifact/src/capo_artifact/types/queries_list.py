@@ -9,12 +9,12 @@ QueriesList: TypeAlias = list["capo_artifact.types.query_summary.QuerySummary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueriesList:
+def _deserialize_json(data: list) -> QueriesList:
     import capo_artifact.types.query_summary
 
     out: QueriesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_artifact.types.query_summary.deserialize_json(item))
+        out.append(capo_artifact.types.query_summary._deserialize_json(item))
     return out

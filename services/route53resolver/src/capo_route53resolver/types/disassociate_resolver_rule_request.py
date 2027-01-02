@@ -16,7 +16,7 @@ class DisassociateResolverRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateResolverRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateResolverRuleRequest) -> dict:
     out: dict = {}
     out["VPCId"] = value["vpc_id"]
     out["ResolverRuleId"] = value["resolver_rule_id"]

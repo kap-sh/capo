@@ -14,7 +14,7 @@ class DeleteSourceCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSourceCredentialsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSourceCredentialsOutput:
     out: DeleteSourceCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSourceCredentialsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteSourceCredentialsOutput:
+def _deserialize_cbor(data: dict) -> DeleteSourceCredentialsOutput:
     out: DeleteSourceCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

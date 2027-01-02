@@ -22,7 +22,7 @@ class ReactionValueFormats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReactionValueFormats:
+def _deserialize_aws_json_1_1(data: dict) -> ReactionValueFormats:
     out: ReactionValueFormats = {}  # type: ignore[typeddict-item]
     if data.get("emoji") is not None:
         out["emoji"] = data["emoji"]

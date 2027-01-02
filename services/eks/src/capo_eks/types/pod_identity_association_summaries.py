@@ -11,7 +11,7 @@ PodIdentityAssociationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PodIdentityAssociationSummaries:
+def _deserialize_json(data: list) -> PodIdentityAssociationSummaries:
     import capo_eks.types.pod_identity_association_summary
 
     out: PodIdentityAssociationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PodIdentityAssociationSummaries:
         if item is None:
             continue
         out.append(
-            capo_eks.types.pod_identity_association_summary.deserialize_json(item)
+            capo_eks.types.pod_identity_association_summary._deserialize_json(item)
         )
     return out

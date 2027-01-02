@@ -11,7 +11,7 @@ InvokedIntentSamples: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvokedIntentSamples:
+def _deserialize_json(data: list) -> InvokedIntentSamples:
     import capo_lex_models_v2.types.invoked_intent_sample
 
     out: InvokedIntentSamples = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> InvokedIntentSamples:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.invoked_intent_sample.deserialize_json(item)
+            capo_lex_models_v2.types.invoked_intent_sample._deserialize_json(item)
         )
     return out

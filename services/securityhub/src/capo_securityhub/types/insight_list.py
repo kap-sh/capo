@@ -9,12 +9,12 @@ InsightList: TypeAlias = list["capo_securityhub.types.insight.Insight"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InsightList:
+def _deserialize_json(data: list) -> InsightList:
     import capo_securityhub.types.insight
 
     out: InsightList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.insight.deserialize_json(item))
+        out.append(capo_securityhub.types.insight._deserialize_json(item))
     return out

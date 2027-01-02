@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_iot_wireless.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_iot_wireless.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot_wireless.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot_wireless.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot_wireless.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot_wireless.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_iot_wireless.errors.validation_exception.ValidationException.from_json(
+            raise capo_iot_wireless.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -123,14 +123,14 @@ def build_request(
         params.append(
             (
                 "partnerType",
-                capo_iot_wireless.types.partner_type.serialize_json(
+                capo_iot_wireless.types.partner_type._serialize_json(
                     input_["partner_type"]
                 ),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iot_wireless.types.update_partner_account_request.serialize_json(input_),
+        capo_iot_wireless.types.update_partner_account_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

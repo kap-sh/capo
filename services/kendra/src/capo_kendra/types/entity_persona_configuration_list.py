@@ -11,12 +11,12 @@ EntityPersonaConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityPersonaConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: EntityPersonaConfigurationList) -> list:
     import capo_kendra.types.entity_persona_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.entity_persona_configuration.serialize_aws_json_1_1(item)
+            capo_kendra.types.entity_persona_configuration._serialize_aws_json_1_1(item)
         )
     return out

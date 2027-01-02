@@ -88,7 +88,7 @@ class ReportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReportMetadata")
         )
         input_: capo_artifact.types.get_report_metadata_request.GetReportMetadataRequest = {
@@ -152,7 +152,7 @@ class ReportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReports")
         )
         input_: capo_artifact.types.list_reports_request.ListReportsRequest = {}
@@ -220,7 +220,7 @@ class ReportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReport")
         )
         input_: capo_artifact.types.get_report_request.GetReportRequest = {
@@ -285,7 +285,7 @@ class ReportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTermForReport")
         )
         input_: capo_artifact.types.get_term_for_report_request.GetTermForReportRequest = {
@@ -352,7 +352,7 @@ class ReportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReportVersions")
         )
         input_: capo_artifact.types.list_report_versions_request.ListReportVersionsRequest = {
@@ -423,7 +423,7 @@ class AsyncReportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReportMetadata")
         )
         input_: capo_artifact.types.get_report_metadata_request.GetReportMetadataRequest = {
@@ -488,7 +488,7 @@ class AsyncReportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReports")
         )
         input_: capo_artifact.types.list_reports_request.ListReportsRequest = {}
@@ -557,7 +557,7 @@ class AsyncReportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReport")
         )
         input_: capo_artifact.types.get_report_request.GetReportRequest = {
@@ -623,7 +623,7 @@ class AsyncReportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTermForReport")
         )
         input_: capo_artifact.types.get_term_for_report_request.GetTermForReportRequest = {
@@ -691,7 +691,7 @@ class AsyncReportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReportVersions")
         )
         input_: capo_artifact.types.list_report_versions_request.ListReportVersionsRequest = {

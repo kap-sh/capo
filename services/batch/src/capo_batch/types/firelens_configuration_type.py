@@ -9,9 +9,9 @@ FirelensConfigurationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirelensConfigurationType) -> str:
+def _serialize_json(value: FirelensConfigurationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FirelensConfigurationType:
+def _deserialize_json(data: str) -> FirelensConfigurationType:
     return cast(FirelensConfigurationType, data)

@@ -17,6 +17,6 @@ class DisableOperatorAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableOperatorAppInput) -> dict:
+def _serialize_json(value: DisableOperatorAppInput) -> dict:
     out: dict = {}
     return out

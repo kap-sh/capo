@@ -11,20 +11,20 @@ GuardrailConverseContentQualifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConverseContentQualifierList) -> list:
+def _serialize_json(value: GuardrailConverseContentQualifierList) -> list:
     import capo_bedrock_runtime.types.guardrail_converse_content_qualifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_runtime.types.guardrail_converse_content_qualifier.serialize_json(
+            capo_bedrock_runtime.types.guardrail_converse_content_qualifier._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> GuardrailConverseContentQualifierList:
+def _deserialize_json(data: list) -> GuardrailConverseContentQualifierList:
     import capo_bedrock_runtime.types.guardrail_converse_content_qualifier
 
     out: GuardrailConverseContentQualifierList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> GuardrailConverseContentQualifierList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_converse_content_qualifier.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_converse_content_qualifier._deserialize_json(
                 item
             )
         )

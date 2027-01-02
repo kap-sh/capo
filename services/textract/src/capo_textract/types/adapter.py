@@ -20,13 +20,13 @@ class Adapter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Adapter) -> dict:
+def _serialize_aws_json_1_1(value: Adapter) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     if "pages" in value:
         import capo_textract.types.adapter_pages
 
-        out["Pages"] = capo_textract.types.adapter_pages.serialize_aws_json_1_1(
+        out["Pages"] = capo_textract.types.adapter_pages._serialize_aws_json_1_1(
             value["pages"]
         )
     out["Version"] = value["version"]
@@ -34,12 +34,12 @@ def serialize_aws_json_1_1(value: Adapter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Adapter) -> dict:
+def _serialize_cbor(value: Adapter) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     if "pages" in value:
         import capo_textract.types.adapter_pages
 
-        out["Pages"] = capo_textract.types.adapter_pages.serialize_cbor(value["pages"])
+        out["Pages"] = capo_textract.types.adapter_pages._serialize_cbor(value["pages"])
     out["Version"] = value["version"]
     return out

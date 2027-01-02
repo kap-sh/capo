@@ -11,7 +11,7 @@ ServiceLevelObjectiveSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceLevelObjectiveSummaries:
+def _deserialize_json(data: list) -> ServiceLevelObjectiveSummaries:
     import capo_application_signals.types.service_level_objective_summary
 
     out: ServiceLevelObjectiveSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ServiceLevelObjectiveSummaries:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.service_level_objective_summary.deserialize_json(
+            capo_application_signals.types.service_level_objective_summary._deserialize_json(
                 item
             )
         )

@@ -9,5 +9,5 @@ ConnectorAuthStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConnectorAuthStatus:
+def _deserialize_json(data: str) -> ConnectorAuthStatus:
     return cast(ConnectorAuthStatus, data)

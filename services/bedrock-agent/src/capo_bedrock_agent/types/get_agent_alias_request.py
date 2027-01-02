@@ -17,6 +17,6 @@ class GetAgentAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentAliasRequest) -> dict:
+def _serialize_json(value: GetAgentAliasRequest) -> dict:
     out: dict = {}
     return out

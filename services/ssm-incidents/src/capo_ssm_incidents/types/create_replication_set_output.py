@@ -14,7 +14,7 @@ class CreateReplicationSetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateReplicationSetOutput:
+def _deserialize_json(data: dict) -> CreateReplicationSetOutput:
     out: CreateReplicationSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

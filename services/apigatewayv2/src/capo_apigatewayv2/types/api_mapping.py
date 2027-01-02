@@ -24,7 +24,7 @@ class ApiMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiMapping:
+def _deserialize_json(data: dict) -> ApiMapping:
     out: ApiMapping = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]

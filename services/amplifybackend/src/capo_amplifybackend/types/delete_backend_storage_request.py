@@ -21,14 +21,14 @@ class DeleteBackendStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackendStorageRequest) -> dict:
+def _serialize_json(value: DeleteBackendStorageRequest) -> dict:
     out: dict = {}
     if "resource_name" in value:
         out["resourceName"] = value["resource_name"]
     if "service_name" in value:
         import capo_amplifybackend.types.service_name
 
-        out["serviceName"] = capo_amplifybackend.types.service_name.serialize_json(
+        out["serviceName"] = capo_amplifybackend.types.service_name._serialize_json(
             value["service_name"]
         )
     return out

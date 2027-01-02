@@ -40,7 +40,7 @@ class CreateTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateInput) -> dict:
+def _serialize_json(value: CreateTemplateInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -50,14 +50,14 @@ def serialize_json(value: CreateTemplateInput) -> dict:
     import capo_network_security_manager.types.rule_reference_list
 
     out["associatedRuleList"] = (
-        capo_network_security_manager.types.rule_reference_list.serialize_json(
+        capo_network_security_manager.types.rule_reference_list._serialize_json(
             value["associated_rule_list"]
         )
     )
     import capo_network_security_manager.types.template_firewall_type
 
     out["firewallType"] = (
-        capo_network_security_manager.types.template_firewall_type.serialize_json(
+        capo_network_security_manager.types.template_firewall_type._serialize_json(
             value["firewall_type"]
         )
     )
@@ -66,7 +66,7 @@ def serialize_json(value: CreateTemplateInput) -> dict:
     if "tags" in value:
         import capo_network_security_manager.types.tag_map
 
-        out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
+        out["tags"] = capo_network_security_manager.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

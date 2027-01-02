@@ -71,7 +71,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Environment:
+def _deserialize_cbor(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> Environment:
         import capo_assurance.types.identity_store_info
 
         out["identity_store"] = (
-            capo_assurance.types.identity_store_info.deserialize_cbor(
+            capo_assurance.types.identity_store_info._deserialize_cbor(
                 data["identityStore"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> Environment:
     if data.get("status") is not None:
         import capo_assurance.types.environment_status
 
-        out["status"] = capo_assurance.types.environment_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.environment_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -116,14 +116,14 @@ def deserialize_cbor(data: dict) -> Environment:
     if data.get("regions") is not None:
         import capo_assurance.types.region_list
 
-        out["regions"] = capo_assurance.types.region_list.deserialize_cbor(
+        out["regions"] = capo_assurance.types.region_list._deserialize_cbor(
             data["regions"]
         )
     if data.get("environmentScope") is not None:
         import capo_assurance.types.environment_scope
 
         out["environment_scope"] = (
-            capo_assurance.types.environment_scope.deserialize_cbor(
+            capo_assurance.types.environment_scope._deserialize_cbor(
                 data["environmentScope"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> Environment:
         import capo_assurance.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_assurance.types.organizational_unit_id_list.deserialize_cbor(
+            capo_assurance.types.organizational_unit_id_list._deserialize_cbor(
                 data["organizationalUnitIds"]
             )
         )
@@ -140,17 +140,17 @@ def deserialize_cbor(data: dict) -> Environment:
     if data.get("tags") is not None:
         import capo_assurance.types.tag_list
 
-        out["tags"] = capo_assurance.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_assurance.types.tag_list._deserialize_cbor(data["tags"])
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out

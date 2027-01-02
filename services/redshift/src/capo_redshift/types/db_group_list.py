@@ -9,7 +9,7 @@ DbGroupList: TypeAlias = list["capo_redshift.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DbGroupList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,7 +19,7 @@ def serialize_query(
         pairs.append((f"{prefix}.DbGroup.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: DbGroupList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

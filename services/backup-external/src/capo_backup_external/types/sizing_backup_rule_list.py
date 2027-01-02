@@ -11,10 +11,10 @@ SizingBackupRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingBackupRuleList) -> list:
+def _serialize_json(value: SizingBackupRuleList) -> list:
     import capo_backup_external.types.sizing_backup_rule
 
     out: list = []
     for item in value:
-        out.append(capo_backup_external.types.sizing_backup_rule.serialize_json(item))
+        out.append(capo_backup_external.types.sizing_backup_rule._serialize_json(item))
     return out

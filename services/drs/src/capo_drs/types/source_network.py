@@ -47,7 +47,7 @@ class SourceNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceNetwork:
+def _deserialize_json(data: dict) -> SourceNetwork:
     out: SourceNetwork = {}  # type: ignore[typeddict-item]
     if data.get("sourceNetworkID") is not None:
         out["source_network_id"] = data["sourceNetworkID"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> SourceNetwork:
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     if data.get("replicationStatus") is not None:
         out["replication_status"] = data["replicationStatus"]
     if data.get("replicationStatusDetails") is not None:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> SourceNetwork:
     if data.get("lastRecovery") is not None:
         import capo_drs.types.recovery_life_cycle
 
-        out["last_recovery"] = capo_drs.types.recovery_life_cycle.deserialize_json(
+        out["last_recovery"] = capo_drs.types.recovery_life_cycle._deserialize_json(
             data["lastRecovery"]
         )
     if data.get("launchedVpcID") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SourceNetwork:
     return out
 
 
-def redact_sensitive(value: SourceNetwork) -> dict[str, Any]:
+def _redact_sensitive(value: SourceNetwork) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -143,7 +143,7 @@ class CapacityReservation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservation:
+def _deserialize_ec2_query(el: Element) -> CapacityReservation:
     out: CapacityReservation = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:
@@ -165,7 +165,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_instance_platform
 
         out["instance_platform"] = (
-            capo_ec2.types.capacity_reservation_instance_platform.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_instance_platform._deserialize_ec2_query(
                 child_instance_platform
             )
         )
@@ -177,7 +177,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_tenancy
 
         out["tenancy"] = (
-            capo_ec2.types.capacity_reservation_tenancy.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_tenancy._deserialize_ec2_query(
                 child_tenancy
             )
         )
@@ -199,26 +199,28 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
     if child_state is not None:
         import capo_ec2.types.capacity_reservation_state
 
-        out["state"] = capo_ec2.types.capacity_reservation_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.capacity_reservation_state._deserialize_ec2_query(
             child_state
         )
     child_start_date = el.find("startDate")
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_end_date = el.find("endDate")
     if child_end_date is not None:
         import capo_ec2.types.date_time
 
-        out["end_date"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end_date)
+        out["end_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
+            child_end_date
+        )
     child_end_date_type = el.find("endDateType")
     if child_end_date_type is not None:
         import capo_ec2.types.end_date_type
 
-        out["end_date_type"] = capo_ec2.types.end_date_type.deserialize_ec2_query(
+        out["end_date_type"] = capo_ec2.types.end_date_type._deserialize_ec2_query(
             child_end_date_type
         )
     child_instance_match_criteria = el.find("instanceMatchCriteria")
@@ -226,7 +228,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.instance_match_criteria
 
         out["instance_match_criteria"] = (
-            capo_ec2.types.instance_match_criteria.deserialize_ec2_query(
+            capo_ec2.types.instance_match_criteria._deserialize_ec2_query(
                 child_instance_match_criteria
             )
         )
@@ -234,14 +236,14 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
     if child_create_date is not None:
         import capo_ec2.types.date_time
 
-        out["create_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_date
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_outpost_arn = el.find("outpostArn")
     if child_outpost_arn is not None:
         out["outpost_arn"] = str(child_outpost_arn.text or "")
@@ -258,7 +260,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_allocations
 
         out["capacity_allocations"] = (
-            capo_ec2.types.capacity_allocations.deserialize_ec2_query(
+            capo_ec2.types.capacity_allocations._deserialize_ec2_query(
                 child_capacity_allocations
             )
         )
@@ -267,7 +269,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_type
 
         out["reservation_type"] = (
-            capo_ec2.types.capacity_reservation_type.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_type._deserialize_ec2_query(
                 child_reservation_type
             )
         )
@@ -283,7 +285,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_commitment_info
 
         out["commitment_info"] = (
-            capo_ec2.types.capacity_reservation_commitment_info.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_commitment_info._deserialize_ec2_query(
                 child_commitment_info
             )
         )
@@ -292,7 +294,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_delivery_preference
 
         out["delivery_preference"] = (
-            capo_ec2.types.capacity_reservation_delivery_preference.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_delivery_preference._deserialize_ec2_query(
                 child_delivery_preference
             )
         )
@@ -307,7 +309,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.interruptible_capacity_allocation
 
         out["interruptible_capacity_allocation"] = (
-            capo_ec2.types.interruptible_capacity_allocation.deserialize_ec2_query(
+            capo_ec2.types.interruptible_capacity_allocation._deserialize_ec2_query(
                 child_interruptible_capacity_allocation
             )
         )
@@ -316,7 +318,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.interruption_info
 
         out["interruption_info"] = (
-            capo_ec2.types.interruption_info.deserialize_ec2_query(
+            capo_ec2.types.interruption_info._deserialize_ec2_query(
                 child_interruption_info
             )
         )
@@ -325,7 +327,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_adjustment_status
 
         out["adjustment_status"] = (
-            capo_ec2.types.capacity_reservation_adjustment_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_adjustment_status._deserialize_ec2_query(
                 child_adjustment_status
             )
         )
@@ -334,7 +336,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_adjustment_details
 
         out["adjustment_details"] = (
-            capo_ec2.types.capacity_reservation_adjustment_details.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_adjustment_details._deserialize_ec2_query(
                 child_adjustment_details
             )
         )
@@ -343,7 +345,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.millisecond_date_time
 
         out["original_start_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_original_start_date
             )
         )
@@ -352,7 +354,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.zero_size_preference
 
         out["zero_size_preference"] = (
-            capo_ec2.types.zero_size_preference.deserialize_ec2_query(
+            capo_ec2.types.zero_size_preference._deserialize_ec2_query(
                 child_zero_size_preference
             )
         )
@@ -361,7 +363,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservation:
         import capo_ec2.types.capacity_reservation_launch_status
 
         out["launch_status"] = (
-            capo_ec2.types.capacity_reservation_launch_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_launch_status._deserialize_ec2_query(
                 child_launch_status
             )
         )

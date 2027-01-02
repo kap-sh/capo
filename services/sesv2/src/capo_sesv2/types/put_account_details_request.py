@@ -35,16 +35,16 @@ class PutAccountDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountDetailsRequest) -> dict:
+def _serialize_json(value: PutAccountDetailsRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.mail_type
 
-    out["MailType"] = capo_sesv2.types.mail_type.serialize_json(value["mail_type"])
+    out["MailType"] = capo_sesv2.types.mail_type._serialize_json(value["mail_type"])
     out["WebsiteURL"] = value["website_url"]
     if "contact_language" in value:
         import capo_sesv2.types.contact_language
 
-        out["ContactLanguage"] = capo_sesv2.types.contact_language.serialize_json(
+        out["ContactLanguage"] = capo_sesv2.types.contact_language._serialize_json(
             value["contact_language"]
         )
     if "use_case_description" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: PutAccountDetailsRequest) -> dict:
         import capo_sesv2.types.additional_contact_email_addresses
 
         out["AdditionalContactEmailAddresses"] = (
-            capo_sesv2.types.additional_contact_email_addresses.serialize_json(
+            capo_sesv2.types.additional_contact_email_addresses._serialize_json(
                 value["additional_contact_email_addresses"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: PutAccountDetailsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutAccountDetailsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutAccountDetailsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "website_url" in value:
         out["website_url"] = "*** Sensitive Data Redacted ***"

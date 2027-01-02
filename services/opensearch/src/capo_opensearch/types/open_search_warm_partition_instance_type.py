@@ -10,9 +10,9 @@ OpenSearchWarmPartitionInstanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchWarmPartitionInstanceType) -> str:
+def _serialize_json(value: OpenSearchWarmPartitionInstanceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OpenSearchWarmPartitionInstanceType:
+def _deserialize_json(data: str) -> OpenSearchWarmPartitionInstanceType:
     return cast(OpenSearchWarmPartitionInstanceType, data)

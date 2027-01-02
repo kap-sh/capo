@@ -22,7 +22,7 @@ class HopDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HopDestination) -> dict:
+def _serialize_json(value: HopDestination) -> dict:
     out: dict = {}
     if "priority" in value:
         out["priority"] = value["priority"]
@@ -33,7 +33,7 @@ def serialize_json(value: HopDestination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HopDestination:
+def _deserialize_json(data: dict) -> HopDestination:
     out: HopDestination = {}  # type: ignore[typeddict-item]
     if data.get("priority") is not None:
         out["priority"] = data["priority"]

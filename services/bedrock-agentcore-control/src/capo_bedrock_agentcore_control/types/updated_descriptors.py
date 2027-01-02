@@ -16,13 +16,13 @@ class UpdatedDescriptors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedDescriptors) -> dict:
+def _serialize_json(value: UpdatedDescriptors) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.updated_descriptors_union
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.updated_descriptors_union.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_descriptors_union._serialize_json(
                 value["optional_value"]
             )
         )

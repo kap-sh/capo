@@ -14,25 +14,25 @@ class DeleteServiceTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteServiceTemplateOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteServiceTemplateOutput:
     out: DeleteServiceTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceTemplate") is not None:
         import capo_proton.types.service_template
 
         out["service_template"] = (
-            capo_proton.types.service_template.deserialize_aws_json_1_0(
+            capo_proton.types.service_template._deserialize_aws_json_1_0(
                 data["serviceTemplate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DeleteServiceTemplateOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteServiceTemplateOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_template" in value:
         import capo_proton.types.service_template
 
-        out["service_template"] = capo_proton.types.service_template.redact_sensitive(
+        out["service_template"] = capo_proton.types.service_template._redact_sensitive(
             value["service_template"]
         )
     return out

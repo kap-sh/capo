@@ -35,7 +35,7 @@ class CreateVehicleRequestItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVehicleRequestItem) -> dict:
+def _serialize_aws_json_1_0(value: CreateVehicleRequestItem) -> dict:
     out: dict = {}
     out["vehicleName"] = value["vehicle_name"]
     out["modelManifestArn"] = value["model_manifest_arn"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: CreateVehicleRequestItem) -> dict:
         import capo_iotfleetwise.types.attributes_map
 
         out["attributes"] = (
-            capo_iotfleetwise.types.attributes_map.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.attributes_map._serialize_aws_json_1_0(
                 value["attributes"]
             )
         )
@@ -52,21 +52,21 @@ def serialize_aws_json_1_0(value: CreateVehicleRequestItem) -> dict:
         import capo_iotfleetwise.types.vehicle_association_behavior
 
         out["associationBehavior"] = (
-            capo_iotfleetwise.types.vehicle_association_behavior.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.vehicle_association_behavior._serialize_aws_json_1_0(
                 value["association_behavior"]
             )
         )
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "state_templates" in value:
         import capo_iotfleetwise.types.state_template_associations
 
         out["stateTemplates"] = (
-            capo_iotfleetwise.types.state_template_associations.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_associations._serialize_aws_json_1_0(
                 value["state_templates"]
             )
         )

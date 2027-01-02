@@ -124,7 +124,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_m2.types.create_environment_request.CreateEnvironmentRequest = {
@@ -200,7 +200,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_m2.types.get_environment_request.GetEnvironmentRequest = {
@@ -265,7 +265,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_m2.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -326,7 +326,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_m2.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -380,7 +380,7 @@ class Environment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_m2.types.list_environments_request.ListEnvironmentsRequest = {}
@@ -478,7 +478,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_m2.types.create_environment_request.CreateEnvironmentRequest = {
@@ -555,7 +555,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_m2.types.get_environment_request.GetEnvironmentRequest = {
@@ -621,7 +621,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_m2.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -683,7 +683,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_m2.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -738,7 +738,7 @@ class AsyncEnvironment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_m2.types.list_environments_request.ListEnvironmentsRequest = {}

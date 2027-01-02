@@ -10,9 +10,9 @@ DeploymentTriggerEvent: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentTriggerEvent) -> str:
+def _serialize_json(value: DeploymentTriggerEvent) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeploymentTriggerEvent:
+def _deserialize_json(data: str) -> DeploymentTriggerEvent:
     return cast(DeploymentTriggerEvent, data)

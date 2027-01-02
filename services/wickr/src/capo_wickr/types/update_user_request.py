@@ -20,24 +20,24 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRequest) -> dict:
+def _serialize_json(value: UpdateUserRequest) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     if "user_details" in value:
         import capo_wickr.types.update_user_details
 
-        out["userDetails"] = capo_wickr.types.update_user_details.serialize_json(
+        out["userDetails"] = capo_wickr.types.update_user_details._serialize_json(
             value["user_details"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_details" in value:
         import capo_wickr.types.update_user_details
 
-        out["user_details"] = capo_wickr.types.update_user_details.redact_sensitive(
+        out["user_details"] = capo_wickr.types.update_user_details._redact_sensitive(
             value["user_details"]
         )
     return out

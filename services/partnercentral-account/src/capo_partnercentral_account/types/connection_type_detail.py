@@ -35,13 +35,13 @@ class ConnectionTypeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
+def _deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
     out: ConnectionTypeDetail = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
         import capo_partnercentral_account.types.connection_type_status
 
         out["status"] = (
-            capo_partnercentral_account.types.connection_type_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_type_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
         import capo_partnercentral_account.types.date_time
 
         out["canceled_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CanceledAt"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
         import capo_partnercentral_account.types.participant
 
         out["other_participant"] = (
-            capo_partnercentral_account.types.participant.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant._deserialize_aws_json_1_0(
                 data["OtherParticipant"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
     return out
 
 
-def redact_sensitive(value: ConnectionTypeDetail) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionTypeDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inviter_name" in value:
         out["inviter_name"] = "*** Sensitive Data Redacted ***"

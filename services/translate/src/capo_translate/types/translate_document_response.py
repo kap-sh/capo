@@ -30,13 +30,13 @@ class TranslateDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TranslateDocumentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TranslateDocumentResponse:
     out: TranslateDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedDocument") is not None:
         import capo_translate.types.translated_document
 
         out["translated_document"] = (
-            capo_translate.types.translated_document.deserialize_aws_json_1_1(
+            capo_translate.types.translated_document._deserialize_aws_json_1_1(
                 data["TranslatedDocument"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateDocumentResponse:
         import capo_translate.types.applied_terminology_list
 
         out["applied_terminologies"] = (
-            capo_translate.types.applied_terminology_list.deserialize_aws_json_1_1(
+            capo_translate.types.applied_terminology_list._deserialize_aws_json_1_1(
                 data["AppliedTerminologies"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateDocumentResponse:
         import capo_translate.types.translation_settings
 
         out["applied_settings"] = (
-            capo_translate.types.translation_settings.deserialize_aws_json_1_1(
+            capo_translate.types.translation_settings._deserialize_aws_json_1_1(
                 data["AppliedSettings"]
             )
         )
@@ -72,13 +72,13 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateDocumentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TranslateDocumentResponse:
+def _deserialize_cbor(data: dict) -> TranslateDocumentResponse:
     out: TranslateDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedDocument") is not None:
         import capo_translate.types.translated_document
 
         out["translated_document"] = (
-            capo_translate.types.translated_document.deserialize_cbor(
+            capo_translate.types.translated_document._deserialize_cbor(
                 data["TranslatedDocument"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> TranslateDocumentResponse:
         import capo_translate.types.applied_terminology_list
 
         out["applied_terminologies"] = (
-            capo_translate.types.applied_terminology_list.deserialize_cbor(
+            capo_translate.types.applied_terminology_list._deserialize_cbor(
                 data["AppliedTerminologies"]
             )
         )
@@ -106,20 +106,20 @@ def deserialize_cbor(data: dict) -> TranslateDocumentResponse:
         import capo_translate.types.translation_settings
 
         out["applied_settings"] = (
-            capo_translate.types.translation_settings.deserialize_cbor(
+            capo_translate.types.translation_settings._deserialize_cbor(
                 data["AppliedSettings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TranslateDocumentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: TranslateDocumentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "translated_document" in value:
         import capo_translate.types.translated_document
 
         out["translated_document"] = (
-            capo_translate.types.translated_document.redact_sensitive(
+            capo_translate.types.translated_document._redact_sensitive(
                 value["translated_document"]
             )
         )

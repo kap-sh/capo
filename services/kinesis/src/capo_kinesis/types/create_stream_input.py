@@ -42,7 +42,7 @@ class CreateStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateStreamInput) -> dict:
     out: dict = {}
     out["StreamName"] = value["stream_name"]
     if "shard_count" in value:
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: CreateStreamInput) -> dict:
         import capo_kinesis.types.stream_mode_details
 
         out["StreamModeDetails"] = (
-            capo_kinesis.types.stream_mode_details.serialize_aws_json_1_1(
+            capo_kinesis.types.stream_mode_details._serialize_aws_json_1_1(
                 value["stream_mode_details"]
             )
         )
     if "tags" in value:
         import capo_kinesis.types.tag_map
 
-        out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kinesis.types.tag_map._serialize_aws_json_1_1(value["tags"])
     if "warm_throughput_mi_bps" in value:
         out["WarmThroughputMiBps"] = value["warm_throughput_mi_bps"]
     if "max_record_size_in_ki_b" in value:
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CreateStreamInput) -> dict:
         import capo_kinesis.types.record_distribution_strategy
 
         out["RecordDistributionStrategy"] = (
-            capo_kinesis.types.record_distribution_strategy.serialize_aws_json_1_1(
+            capo_kinesis.types.record_distribution_strategy._serialize_aws_json_1_1(
                 value["record_distribution_strategy"]
             )
         )

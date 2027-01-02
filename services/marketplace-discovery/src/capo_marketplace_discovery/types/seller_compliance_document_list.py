@@ -11,7 +11,7 @@ SellerComplianceDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SellerComplianceDocumentList:
+def _deserialize_json(data: list) -> SellerComplianceDocumentList:
     import capo_marketplace_discovery.types.seller_compliance_document
 
     out: SellerComplianceDocumentList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SellerComplianceDocumentList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.seller_compliance_document.deserialize_json(
+            capo_marketplace_discovery.types.seller_compliance_document._deserialize_json(
                 item
             )
         )

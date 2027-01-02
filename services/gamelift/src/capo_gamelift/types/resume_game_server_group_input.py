@@ -21,7 +21,7 @@ class ResumeGameServerGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResumeGameServerGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: ResumeGameServerGroupInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ResumeGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_group_actions
 
         out["ResumeActions"] = (
-            capo_gamelift.types.game_server_group_actions.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_group_actions._serialize_aws_json_1_1(
                 value["resume_actions"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ResumeGameServerGroupInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResumeGameServerGroupInput) -> dict:
+def _serialize_cbor(value: ResumeGameServerGroupInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: ResumeGameServerGroupInput) -> dict:
         import capo_gamelift.types.game_server_group_actions
 
         out["ResumeActions"] = (
-            capo_gamelift.types.game_server_group_actions.serialize_cbor(
+            capo_gamelift.types.game_server_group_actions._serialize_cbor(
                 value["resume_actions"]
             )
         )

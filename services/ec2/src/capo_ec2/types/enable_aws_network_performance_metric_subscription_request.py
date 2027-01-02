@@ -25,7 +25,7 @@ class EnableAwsNetworkPerformanceMetricSubscriptionRequest(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: EnableAwsNetworkPerformanceMetricSubscriptionRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -38,13 +38,13 @@ def serialize_ec2_query(
     if "metric" in value:
         import capo_ec2.types.metric_type
 
-        capo_ec2.types.metric_type.serialize_ec2_query(
+        capo_ec2.types.metric_type._serialize_ec2_query(
             value["metric"], pairs, f"{key_prefix}Metric"
         )
     if "statistic" in value:
         import capo_ec2.types.statistic_type
 
-        capo_ec2.types.statistic_type.serialize_ec2_query(
+        capo_ec2.types.statistic_type._serialize_ec2_query(
             value["statistic"], pairs, f"{key_prefix}Statistic"
         )
     if "dry_run" in value:

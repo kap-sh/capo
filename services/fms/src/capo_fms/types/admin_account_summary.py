@@ -20,7 +20,7 @@ class AdminAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminAccountSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AdminAccountSummary:
     out: AdminAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:
         out["admin_account"] = data["AdminAccount"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> AdminAccountSummary:
     if data.get("Status") is not None:
         import capo_fms.types.organization_status
 
-        out["status"] = capo_fms.types.organization_status.deserialize_aws_json_1_1(
+        out["status"] = capo_fms.types.organization_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AdminAccountSummary:
+def _deserialize_cbor(data: dict) -> AdminAccountSummary:
     out: AdminAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:
         out["admin_account"] = data["AdminAccount"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> AdminAccountSummary:
     if data.get("Status") is not None:
         import capo_fms.types.organization_status
 
-        out["status"] = capo_fms.types.organization_status.deserialize_cbor(
+        out["status"] = capo_fms.types.organization_status._deserialize_cbor(
             data["Status"]
         )
     return out

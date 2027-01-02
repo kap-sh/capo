@@ -22,9 +22,9 @@ AssetLanguage: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssetLanguage) -> str:
+def _serialize_cbor(value: AssetLanguage) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AssetLanguage:
+def _deserialize_cbor(data: str) -> AssetLanguage:
     return cast(AssetLanguage, data)

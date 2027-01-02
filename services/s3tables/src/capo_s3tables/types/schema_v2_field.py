@@ -17,7 +17,7 @@ class SchemaV2Field(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaV2Field) -> dict:
+def _serialize_json(value: SchemaV2Field) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["name"] = value["name"]

@@ -11,21 +11,21 @@ ExperimentCaseResultList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentCaseResultList) -> list:
+def _serialize_cbor(value: ExperimentCaseResultList) -> list:
     import capo_cloudwatchomni.types.experiment_case_result
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatchomni.types.experiment_case_result.serialize_cbor(item)
+            capo_cloudwatchomni.types.experiment_case_result._serialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: ExperimentCaseResultList) -> list[Any]:
+def _redact_sensitive(value: ExperimentCaseResultList) -> list[Any]:
     import capo_cloudwatchomni.types.experiment_case_result
 
     return [
-        capo_cloudwatchomni.types.experiment_case_result.redact_sensitive(item)
+        capo_cloudwatchomni.types.experiment_case_result._redact_sensitive(item)
         for item in value
     ]

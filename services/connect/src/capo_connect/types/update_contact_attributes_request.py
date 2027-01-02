@@ -20,13 +20,13 @@ class UpdateContactAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactAttributesRequest) -> dict:
+def _serialize_json(value: UpdateContactAttributesRequest) -> dict:
     out: dict = {}
     out["InitialContactId"] = value["initial_contact_id"]
     out["InstanceId"] = value["instance_id"]
     import capo_connect.types.attributes
 
-    out["Attributes"] = capo_connect.types.attributes.serialize_json(
+    out["Attributes"] = capo_connect.types.attributes._serialize_json(
         value["attributes"]
     )
     return out

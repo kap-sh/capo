@@ -27,30 +27,30 @@ class InAppTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppTemplateRequest) -> dict:
+def _serialize_json(value: InAppTemplateRequest) -> dict:
     out: dict = {}
     if "content" in value:
         import capo_pinpoint.types.list_of_in_app_message_content
 
         out["Content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.serialize_json(
+            capo_pinpoint.types.list_of_in_app_message_content._serialize_json(
                 value["content"]
             )
         )
     if "custom_config" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["CustomConfig"] = capo_pinpoint.types.map_of__string.serialize_json(
+        out["CustomConfig"] = capo_pinpoint.types.map_of__string._serialize_json(
             value["custom_config"]
         )
     if "layout" in value:
         import capo_pinpoint.types.layout
 
-        out["Layout"] = capo_pinpoint.types.layout.serialize_json(value["layout"])
+        out["Layout"] = capo_pinpoint.types.layout._serialize_json(value["layout"])
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     if "template_description" in value:
         out["TemplateDescription"] = value["template_description"]
     return out

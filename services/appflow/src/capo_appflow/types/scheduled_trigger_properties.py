@@ -35,25 +35,25 @@ class ScheduledTriggerProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledTriggerProperties) -> dict:
+def _serialize_json(value: ScheduledTriggerProperties) -> dict:
     out: dict = {}
     out["scheduleExpression"] = value["schedule_expression"]
     if "data_pull_mode" in value:
         import capo_appflow.types.data_pull_mode
 
-        out["dataPullMode"] = capo_appflow.types.data_pull_mode.serialize_json(
+        out["dataPullMode"] = capo_appflow.types.data_pull_mode._serialize_json(
             value["data_pull_mode"]
         )
     if "schedule_start_time" in value:
         import capo_appflow.types.date
 
-        out["scheduleStartTime"] = capo_appflow.types.date.serialize_json(
+        out["scheduleStartTime"] = capo_appflow.types.date._serialize_json(
             value["schedule_start_time"]
         )
     if "schedule_end_time" in value:
         import capo_appflow.types.date
 
-        out["scheduleEndTime"] = capo_appflow.types.date.serialize_json(
+        out["scheduleEndTime"] = capo_appflow.types.date._serialize_json(
             value["schedule_end_time"]
         )
     if "timezone" in value:
@@ -63,7 +63,7 @@ def serialize_json(value: ScheduledTriggerProperties) -> dict:
     if "first_execution_from" in value:
         import capo_appflow.types.date
 
-        out["firstExecutionFrom"] = capo_appflow.types.date.serialize_json(
+        out["firstExecutionFrom"] = capo_appflow.types.date._serialize_json(
             value["first_execution_from"]
         )
     if "flow_error_deactivation_threshold" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: ScheduledTriggerProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScheduledTriggerProperties:
+def _deserialize_json(data: dict) -> ScheduledTriggerProperties:
     out: ScheduledTriggerProperties = {}  # type: ignore[typeddict-item]
     if data.get("scheduleExpression") is not None:
         out["schedule_expression"] = data["scheduleExpression"]
@@ -82,19 +82,19 @@ def deserialize_json(data: dict) -> ScheduledTriggerProperties:
     if data.get("dataPullMode") is not None:
         import capo_appflow.types.data_pull_mode
 
-        out["data_pull_mode"] = capo_appflow.types.data_pull_mode.deserialize_json(
+        out["data_pull_mode"] = capo_appflow.types.data_pull_mode._deserialize_json(
             data["dataPullMode"]
         )
     if data.get("scheduleStartTime") is not None:
         import capo_appflow.types.date
 
-        out["schedule_start_time"] = capo_appflow.types.date.deserialize_json(
+        out["schedule_start_time"] = capo_appflow.types.date._deserialize_json(
             data["scheduleStartTime"]
         )
     if data.get("scheduleEndTime") is not None:
         import capo_appflow.types.date
 
-        out["schedule_end_time"] = capo_appflow.types.date.deserialize_json(
+        out["schedule_end_time"] = capo_appflow.types.date._deserialize_json(
             data["scheduleEndTime"]
         )
     if data.get("timezone") is not None:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ScheduledTriggerProperties:
     if data.get("firstExecutionFrom") is not None:
         import capo_appflow.types.date
 
-        out["first_execution_from"] = capo_appflow.types.date.deserialize_json(
+        out["first_execution_from"] = capo_appflow.types.date._deserialize_json(
             data["firstExecutionFrom"]
         )
     if data.get("flowErrorDeactivationThreshold") is not None:

@@ -19,7 +19,7 @@ class SuperuserParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuperuserParameters) -> dict:
+def _serialize_json(value: SuperuserParameters) -> dict:
     out: dict = {}
     out["emailAddress"] = value["email_address"]
     out["firstName"] = value["first_name"]
@@ -27,7 +27,7 @@ def serialize_json(value: SuperuserParameters) -> dict:
     return out
 
 
-def redact_sensitive(value: SuperuserParameters) -> dict[str, Any]:
+def _redact_sensitive(value: SuperuserParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

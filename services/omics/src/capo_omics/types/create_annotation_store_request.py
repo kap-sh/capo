@@ -35,12 +35,12 @@ class CreateAnnotationStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnnotationStoreRequest) -> dict:
+def _serialize_json(value: CreateAnnotationStoreRequest) -> dict:
     out: dict = {}
     if "reference" in value:
         import capo_omics.types.reference_item
 
-        out["reference"] = capo_omics.types.reference_item.serialize_json(
+        out["reference"] = capo_omics.types.reference_item._serialize_json(
             value["reference"]
         )
     if "name" in value:
@@ -50,20 +50,20 @@ def serialize_json(value: CreateAnnotationStoreRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     if "version_name" in value:
         out["versionName"] = value["version_name"]
     if "sse_config" in value:
         import capo_omics.types.sse_config
 
-        out["sseConfig"] = capo_omics.types.sse_config.serialize_json(
+        out["sseConfig"] = capo_omics.types.sse_config._serialize_json(
             value["sse_config"]
         )
     out["storeFormat"] = value["store_format"]
     if "store_options" in value:
         import capo_omics.types.store_options
 
-        out["storeOptions"] = capo_omics.types.store_options.serialize_json(
+        out["storeOptions"] = capo_omics.types.store_options._serialize_json(
             value["store_options"]
         )
     return out

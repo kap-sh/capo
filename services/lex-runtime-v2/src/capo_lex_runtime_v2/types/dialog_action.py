@@ -29,11 +29,11 @@ class DialogAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogAction) -> dict:
+def _serialize_json(value: DialogAction) -> dict:
     out: dict = {}
     import capo_lex_runtime_v2.types.dialog_action_type
 
-    out["type"] = capo_lex_runtime_v2.types.dialog_action_type.serialize_json(
+    out["type"] = capo_lex_runtime_v2.types.dialog_action_type._serialize_json(
         value["type"]
     )
     if "slot_to_elicit" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: DialogAction) -> dict:
         import capo_lex_runtime_v2.types.style_type
 
         out["slotElicitationStyle"] = (
-            capo_lex_runtime_v2.types.style_type.serialize_json(
+            capo_lex_runtime_v2.types.style_type._serialize_json(
                 value["slot_elicitation_style"]
             )
         )
@@ -50,19 +50,19 @@ def serialize_json(value: DialogAction) -> dict:
         import capo_lex_runtime_v2.types.elicit_sub_slot
 
         out["subSlotToElicit"] = (
-            capo_lex_runtime_v2.types.elicit_sub_slot.serialize_json(
+            capo_lex_runtime_v2.types.elicit_sub_slot._serialize_json(
                 value["sub_slot_to_elicit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DialogAction:
+def _deserialize_json(data: dict) -> DialogAction:
     out: DialogAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_lex_runtime_v2.types.dialog_action_type
 
-        out["type"] = capo_lex_runtime_v2.types.dialog_action_type.deserialize_json(
+        out["type"] = capo_lex_runtime_v2.types.dialog_action_type._deserialize_json(
             data["type"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DialogAction:
         import capo_lex_runtime_v2.types.style_type
 
         out["slot_elicitation_style"] = (
-            capo_lex_runtime_v2.types.style_type.deserialize_json(
+            capo_lex_runtime_v2.types.style_type._deserialize_json(
                 data["slotElicitationStyle"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DialogAction:
         import capo_lex_runtime_v2.types.elicit_sub_slot
 
         out["sub_slot_to_elicit"] = (
-            capo_lex_runtime_v2.types.elicit_sub_slot.deserialize_json(
+            capo_lex_runtime_v2.types.elicit_sub_slot._deserialize_json(
                 data["subSlotToElicit"]
             )
         )

@@ -17,31 +17,31 @@ class SegmentGroupList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentGroupList) -> dict:
+def _serialize_json(value: SegmentGroupList) -> dict:
     out: dict = {}
     if "groups" in value:
         import capo_pinpoint.types.list_of_segment_group
 
-        out["Groups"] = capo_pinpoint.types.list_of_segment_group.serialize_json(
+        out["Groups"] = capo_pinpoint.types.list_of_segment_group._serialize_json(
             value["groups"]
         )
     if "include" in value:
         import capo_pinpoint.types.include
 
-        out["Include"] = capo_pinpoint.types.include.serialize_json(value["include"])
+        out["Include"] = capo_pinpoint.types.include._serialize_json(value["include"])
     return out
 
 
-def deserialize_json(data: dict) -> SegmentGroupList:
+def _deserialize_json(data: dict) -> SegmentGroupList:
     out: SegmentGroupList = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_pinpoint.types.list_of_segment_group
 
-        out["groups"] = capo_pinpoint.types.list_of_segment_group.deserialize_json(
+        out["groups"] = capo_pinpoint.types.list_of_segment_group._deserialize_json(
             data["Groups"]
         )
     if data.get("Include") is not None:
         import capo_pinpoint.types.include
 
-        out["include"] = capo_pinpoint.types.include.deserialize_json(data["Include"])
+        out["include"] = capo_pinpoint.types.include._deserialize_json(data["Include"])
     return out

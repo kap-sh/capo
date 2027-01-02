@@ -19,7 +19,7 @@ class ShadowModelVariantConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShadowModelVariantConfig) -> dict:
+def _serialize_aws_json_1_1(value: ShadowModelVariantConfig) -> dict:
     out: dict = {}
     if "shadow_model_variant_name" in value:
         out["ShadowModelVariantName"] = value["shadow_model_variant_name"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ShadowModelVariantConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ShadowModelVariantConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ShadowModelVariantConfig:
     out: ShadowModelVariantConfig = {}  # type: ignore[typeddict-item]
     if data.get("ShadowModelVariantName") is not None:
         out["shadow_model_variant_name"] = data["ShadowModelVariantName"]

@@ -11,5 +11,5 @@ AgentResourceIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentResourceIdList) -> list:
+def _serialize_json(value: AgentResourceIdList) -> list:
     return list(value)

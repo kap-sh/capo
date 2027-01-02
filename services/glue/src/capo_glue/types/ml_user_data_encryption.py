@@ -17,12 +17,12 @@ class MLUserDataEncryption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MLUserDataEncryption) -> dict:
+def _serialize_aws_json_1_1(value: MLUserDataEncryption) -> dict:
     out: dict = {}
     import capo_glue.types.ml_user_data_encryption_mode_string
 
     out["MlUserDataEncryptionMode"] = (
-        capo_glue.types.ml_user_data_encryption_mode_string.serialize_aws_json_1_1(
+        capo_glue.types.ml_user_data_encryption_mode_string._serialize_aws_json_1_1(
             value["ml_user_data_encryption_mode"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: MLUserDataEncryption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MLUserDataEncryption:
+def _deserialize_aws_json_1_1(data: dict) -> MLUserDataEncryption:
     out: MLUserDataEncryption = {}  # type: ignore[typeddict-item]
     if data.get("MlUserDataEncryptionMode") is not None:
         import capo_glue.types.ml_user_data_encryption_mode_string
 
         out["ml_user_data_encryption_mode"] = (
-            capo_glue.types.ml_user_data_encryption_mode_string.deserialize_aws_json_1_1(
+            capo_glue.types.ml_user_data_encryption_mode_string._deserialize_aws_json_1_1(
                 data["MlUserDataEncryptionMode"]
             )
         )

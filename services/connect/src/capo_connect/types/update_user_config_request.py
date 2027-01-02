@@ -42,13 +42,13 @@ class UpdateUserConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserConfigRequest) -> dict:
+def _serialize_json(value: UpdateUserConfigRequest) -> dict:
     out: dict = {}
     if "auto_accept_configs" in value:
         import capo_connect.types.auto_accept_configs
 
         out["AutoAcceptConfigs"] = (
-            capo_connect.types.auto_accept_configs.serialize_json(
+            capo_connect.types.auto_accept_configs._serialize_json(
                 value["auto_accept_configs"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: UpdateUserConfigRequest) -> dict:
         import capo_connect.types.after_contact_work_configs
 
         out["AfterContactWorkConfigs"] = (
-            capo_connect.types.after_contact_work_configs.serialize_json(
+            capo_connect.types.after_contact_work_configs._serialize_json(
                 value["after_contact_work_configs"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateUserConfigRequest) -> dict:
         import capo_connect.types.phone_number_configs
 
         out["PhoneNumberConfigs"] = (
-            capo_connect.types.phone_number_configs.serialize_json(
+            capo_connect.types.phone_number_configs._serialize_json(
                 value["phone_number_configs"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: UpdateUserConfigRequest) -> dict:
         import capo_connect.types.persistent_connection_configs
 
         out["PersistentConnectionConfigs"] = (
-            capo_connect.types.persistent_connection_configs.serialize_json(
+            capo_connect.types.persistent_connection_configs._serialize_json(
                 value["persistent_connection_configs"]
             )
         )
@@ -80,20 +80,20 @@ def serialize_json(value: UpdateUserConfigRequest) -> dict:
         import capo_connect.types.voice_enhancement_configs
 
         out["VoiceEnhancementConfigs"] = (
-            capo_connect.types.voice_enhancement_configs.serialize_json(
+            capo_connect.types.voice_enhancement_configs._serialize_json(
                 value["voice_enhancement_configs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_configs" in value:
         import capo_connect.types.phone_number_configs
 
         out["phone_number_configs"] = (
-            capo_connect.types.phone_number_configs.redact_sensitive(
+            capo_connect.types.phone_number_configs._redact_sensitive(
                 value["phone_number_configs"]
             )
         )

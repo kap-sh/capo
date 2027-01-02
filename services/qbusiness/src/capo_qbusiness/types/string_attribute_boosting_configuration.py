@@ -19,12 +19,12 @@ class StringAttributeBoostingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringAttributeBoostingConfiguration) -> dict:
+def _serialize_json(value: StringAttributeBoostingConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.document_attribute_boosting_level
 
     out["boostingLevel"] = (
-        capo_qbusiness.types.document_attribute_boosting_level.serialize_json(
+        capo_qbusiness.types.document_attribute_boosting_level._serialize_json(
             value["boosting_level"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: StringAttributeBoostingConfiguration) -> dict:
         import capo_qbusiness.types.string_attribute_value_boosting
 
         out["attributeValueBoosting"] = (
-            capo_qbusiness.types.string_attribute_value_boosting.serialize_json(
+            capo_qbusiness.types.string_attribute_value_boosting._serialize_json(
                 value["attribute_value_boosting"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StringAttributeBoostingConfiguration:
+def _deserialize_json(data: dict) -> StringAttributeBoostingConfiguration:
     out: StringAttributeBoostingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("boostingLevel") is not None:
         import capo_qbusiness.types.document_attribute_boosting_level
 
         out["boosting_level"] = (
-            capo_qbusiness.types.document_attribute_boosting_level.deserialize_json(
+            capo_qbusiness.types.document_attribute_boosting_level._deserialize_json(
                 data["boostingLevel"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> StringAttributeBoostingConfiguration:
         import capo_qbusiness.types.string_attribute_value_boosting
 
         out["attribute_value_boosting"] = (
-            capo_qbusiness.types.string_attribute_value_boosting.deserialize_json(
+            capo_qbusiness.types.string_attribute_value_boosting._deserialize_json(
                 data["attributeValueBoosting"]
             )
         )

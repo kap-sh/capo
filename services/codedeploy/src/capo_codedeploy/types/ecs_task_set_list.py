@@ -9,24 +9,24 @@ ECSTaskSetList: TypeAlias = list["capo_codedeploy.types.ecs_task_set.ECSTaskSet"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ECSTaskSetList:
+def _deserialize_aws_json_1_1(data: list) -> ECSTaskSetList:
     import capo_codedeploy.types.ecs_task_set
 
     out: ECSTaskSetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codedeploy.types.ecs_task_set.deserialize_aws_json_1_1(item))
+        out.append(capo_codedeploy.types.ecs_task_set._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ECSTaskSetList:
+def _deserialize_cbor(data: list) -> ECSTaskSetList:
     import capo_codedeploy.types.ecs_task_set
 
     out: ECSTaskSetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codedeploy.types.ecs_task_set.deserialize_cbor(item))
+        out.append(capo_codedeploy.types.ecs_task_set._deserialize_cbor(item))
     return out

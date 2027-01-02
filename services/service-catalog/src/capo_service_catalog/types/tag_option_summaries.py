@@ -11,7 +11,7 @@ TagOptionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TagOptionSummaries:
+def _deserialize_aws_json_1_1(data: list) -> TagOptionSummaries:
     import capo_service_catalog.types.tag_option_summary
 
     out: TagOptionSummaries = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> TagOptionSummaries:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.tag_option_summary.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.tag_option_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TagOptionSummaries:
+def _deserialize_cbor(data: list) -> TagOptionSummaries:
     import capo_service_catalog.types.tag_option_summary
 
     out: TagOptionSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.tag_option_summary.deserialize_cbor(item))
+        out.append(
+            capo_service_catalog.types.tag_option_summary._deserialize_cbor(item)
+        )
     return out

@@ -11,7 +11,7 @@ BotAliasMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BotAliasMetadataList:
+def _deserialize_json(data: list) -> BotAliasMetadataList:
     import capo_lex_model_building_service.types.bot_alias_metadata
 
     out: BotAliasMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BotAliasMetadataList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.bot_alias_metadata.deserialize_json(
+            capo_lex_model_building_service.types.bot_alias_metadata._deserialize_json(
                 item
             )
         )

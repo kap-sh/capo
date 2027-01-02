@@ -9,5 +9,5 @@ TagKeys: TypeAlias = list["capo_migration_hub_refactor_spaces.types.string.Strin
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeys) -> list:
+def _serialize_json(value: TagKeys) -> list:
     return list(value)

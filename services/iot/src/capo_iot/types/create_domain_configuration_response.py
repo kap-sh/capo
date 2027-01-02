@@ -21,7 +21,7 @@ class CreateDomainConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDomainConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateDomainConfigurationResponse:
     out: CreateDomainConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainConfigurationName") is not None:
         out["domain_configuration_name"] = data["domainConfigurationName"]

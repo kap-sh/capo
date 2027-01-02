@@ -36,13 +36,13 @@ class GetRightsizingRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationResponse:
     out: GetRightsizingRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_cost_explorer.types.rightsizing_recommendation_metadata
 
         out["metadata"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_metadata.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_recommendation_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationResponse
         import capo_cost_explorer.types.rightsizing_recommendation_summary
 
         out["summary"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_summary.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_recommendation_summary._deserialize_aws_json_1_1(
                 data["Summary"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationResponse
         import capo_cost_explorer.types.rightsizing_recommendation_list
 
         out["rightsizing_recommendations"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_recommendation_list._deserialize_aws_json_1_1(
                 data["RightsizingRecommendations"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationResponse
         import capo_cost_explorer.types.rightsizing_recommendation_configuration
 
         out["configuration"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_configuration.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_recommendation_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )

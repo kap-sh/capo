@@ -17,17 +17,17 @@ class IPSetUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPSetUpdate) -> dict:
+def _serialize_aws_json_1_1(value: IPSetUpdate) -> dict:
     out: dict = {}
     import capo_waf_regional.types.change_action
 
-    out["Action"] = capo_waf_regional.types.change_action.serialize_aws_json_1_1(
+    out["Action"] = capo_waf_regional.types.change_action._serialize_aws_json_1_1(
         value["action"]
     )
     import capo_waf_regional.types.ip_set_descriptor
 
     out["IPSetDescriptor"] = (
-        capo_waf_regional.types.ip_set_descriptor.serialize_aws_json_1_1(
+        capo_waf_regional.types.ip_set_descriptor._serialize_aws_json_1_1(
             value["ip_set_descriptor"]
         )
     )

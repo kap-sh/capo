@@ -11,12 +11,12 @@ PillarDifferences: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PillarDifferences:
+def _deserialize_json(data: list) -> PillarDifferences:
     import capo_wellarchitected.types.pillar_difference
 
     out: PillarDifferences = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.pillar_difference.deserialize_json(item))
+        out.append(capo_wellarchitected.types.pillar_difference._deserialize_json(item))
     return out

@@ -26,7 +26,7 @@ class ComplianceItemEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceItemEntry) -> dict:
+def _serialize_aws_json_1_1(value: ComplianceItemEntry) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -34,18 +34,18 @@ def serialize_aws_json_1_1(value: ComplianceItemEntry) -> dict:
         out["Title"] = value["title"]
     import capo_ssm.types.compliance_severity
 
-    out["Severity"] = capo_ssm.types.compliance_severity.serialize_aws_json_1_1(
+    out["Severity"] = capo_ssm.types.compliance_severity._serialize_aws_json_1_1(
         value["severity"]
     )
     import capo_ssm.types.compliance_status
 
-    out["Status"] = capo_ssm.types.compliance_status.serialize_aws_json_1_1(
+    out["Status"] = capo_ssm.types.compliance_status._serialize_aws_json_1_1(
         value["status"]
     )
     if "details" in value:
         import capo_ssm.types.compliance_item_details
 
-        out["Details"] = capo_ssm.types.compliance_item_details.serialize_aws_json_1_1(
+        out["Details"] = capo_ssm.types.compliance_item_details._serialize_aws_json_1_1(
             value["details"]
         )
     return out

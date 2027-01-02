@@ -16,7 +16,7 @@ class LicenseSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseSpecification) -> dict:
+def _serialize_aws_json_1_1(value: LicenseSpecification) -> dict:
     out: dict = {}
     out["LicenseConfigurationArn"] = value["license_configuration_arn"]
     if "ami_association_scope" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: LicenseSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LicenseSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseSpecification:
     out: LicenseSpecification = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConfigurationArn") is not None:
         out["license_configuration_arn"] = data["LicenseConfigurationArn"]

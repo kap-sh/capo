@@ -11,7 +11,7 @@ RoadSnapSnappedTracePointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoadSnapSnappedTracePointList:
+def _deserialize_json(data: list) -> RoadSnapSnappedTracePointList:
     import capo_geo_routes.types.road_snap_snapped_trace_point
 
     out: RoadSnapSnappedTracePointList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RoadSnapSnappedTracePointList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.road_snap_snapped_trace_point.deserialize_json(item)
+            capo_geo_routes.types.road_snap_snapped_trace_point._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RoadSnapSnappedTracePointList) -> list[Any]:
+def _redact_sensitive(value: RoadSnapSnappedTracePointList) -> list[Any]:
     import capo_geo_routes.types.road_snap_snapped_trace_point
 
     return [
-        capo_geo_routes.types.road_snap_snapped_trace_point.redact_sensitive(item)
+        capo_geo_routes.types.road_snap_snapped_trace_point._redact_sensitive(item)
         for item in value
     ]

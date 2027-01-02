@@ -18,7 +18,7 @@ class AssociateChannelFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateChannelFlowRequest) -> dict:
+def _serialize_json(value: AssociateChannelFlowRequest) -> dict:
     out: dict = {}
     out["ChannelFlowArn"] = value["channel_flow_arn"]
     return out

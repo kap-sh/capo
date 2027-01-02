@@ -26,12 +26,12 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
+def _serialize_json(value: Rule) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.sampling_config
 
     out["samplingConfig"] = (
-        capo_bedrock_agentcore_control.types.sampling_config.serialize_json(
+        capo_bedrock_agentcore_control.types.sampling_config._serialize_json(
             value["sampling_config"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: Rule) -> dict:
         import capo_bedrock_agentcore_control.types.filter_list
 
         out["filters"] = (
-            capo_bedrock_agentcore_control.types.filter_list.serialize_json(
+            capo_bedrock_agentcore_control.types.filter_list._serialize_json(
                 value["filters"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: Rule) -> dict:
         import capo_bedrock_agentcore_control.types.session_config
 
         out["sessionConfig"] = (
-            capo_bedrock_agentcore_control.types.session_config.serialize_json(
+            capo_bedrock_agentcore_control.types.session_config._serialize_json(
                 value["session_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("samplingConfig") is not None:
         import capo_bedrock_agentcore_control.types.sampling_config
 
         out["sampling_config"] = (
-            capo_bedrock_agentcore_control.types.sampling_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.sampling_config._deserialize_json(
                 data["samplingConfig"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_bedrock_agentcore_control.types.filter_list
 
         out["filters"] = (
-            capo_bedrock_agentcore_control.types.filter_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.filter_list._deserialize_json(
                 data["filters"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_bedrock_agentcore_control.types.session_config
 
         out["session_config"] = (
-            capo_bedrock_agentcore_control.types.session_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.session_config._deserialize_json(
                 data["sessionConfig"]
             )
         )

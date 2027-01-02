@@ -10,9 +10,9 @@ UncompressedTelecine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedTelecine) -> str:
+def _serialize_json(value: UncompressedTelecine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UncompressedTelecine:
+def _deserialize_json(data: str) -> UncompressedTelecine:
     return cast(UncompressedTelecine, data)

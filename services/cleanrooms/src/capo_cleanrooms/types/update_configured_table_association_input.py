@@ -25,7 +25,7 @@ class UpdateConfiguredTableAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredTableAssociationInput) -> dict:
+def _serialize_json(value: UpdateConfiguredTableAssociationInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

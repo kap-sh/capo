@@ -13,19 +13,19 @@ HistoryRecordSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HistoryRecordSet:
+def _deserialize_ec2_query(el: Element) -> HistoryRecordSet:
     import capo_ec2.types.history_record_entry
 
     out: HistoryRecordSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.history_record_entry.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.history_record_entry._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> HistoryRecordSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> HistoryRecordSet:
     import capo_ec2.types.history_record_entry
 
     out: HistoryRecordSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.history_record_entry.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.history_record_entry._deserialize_ec2_query(child))
     return out

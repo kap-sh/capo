@@ -11,9 +11,9 @@ ModelStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModelStatus) -> str:
+def _serialize_aws_json_1_0(value: ModelStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ModelStatus:
+def _deserialize_aws_json_1_0(data: str) -> ModelStatus:
     return cast(ModelStatus, data)

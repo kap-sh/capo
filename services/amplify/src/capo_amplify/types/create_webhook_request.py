@@ -20,7 +20,7 @@ class CreateWebhookRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWebhookRequest) -> dict:
+def _serialize_json(value: CreateWebhookRequest) -> dict:
     out: dict = {}
     out["branchName"] = value["branch_name"]
     if "description" in value:

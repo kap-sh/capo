@@ -1492,19 +1492,19 @@ InstanceType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: InstanceType) -> str:
+def _to_ec2_query_text(value: InstanceType) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> InstanceType:
+def _from_ec2_query_text(text: str) -> InstanceType:
     return cast(InstanceType, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> InstanceType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> InstanceType:
+    return _from_ec2_query_text(el.text or "")

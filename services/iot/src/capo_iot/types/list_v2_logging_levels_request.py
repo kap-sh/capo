@@ -20,6 +20,6 @@ class ListV2LoggingLevelsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListV2LoggingLevelsRequest) -> dict:
+def _serialize_json(value: ListV2LoggingLevelsRequest) -> dict:
     out: dict = {}
     return out

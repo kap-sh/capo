@@ -19,7 +19,7 @@ class FailedRemediationBatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailedRemediationBatch:
+def _deserialize_aws_json_1_1(data: dict) -> FailedRemediationBatch:
     out: FailedRemediationBatch = {}  # type: ignore[typeddict-item]
     if data.get("FailureMessage") is not None:
         out["failure_message"] = data["FailureMessage"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailedRemediationBatch:
         import capo_config_service.types.remediation_configurations
 
         out["failed_items"] = (
-            capo_config_service.types.remediation_configurations.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_configurations._deserialize_aws_json_1_1(
                 data["FailedItems"]
             )
         )

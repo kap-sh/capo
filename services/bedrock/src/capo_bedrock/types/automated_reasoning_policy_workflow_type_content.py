@@ -48,7 +48,7 @@ AutomatedReasoningPolicyWorkflowTypeContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AutomatedReasoningPolicyWorkflowTypeContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_document_list
 
         return {
-            "documents": capo_bedrock.types.automated_reasoning_policy_build_workflow_document_list.serialize_json(
+            "documents": capo_bedrock.types.automated_reasoning_policy_build_workflow_document_list._serialize_json(
                 value["documents"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_repair_content
 
         return {
-            "policyRepairAssets": capo_bedrock.types.automated_reasoning_policy_build_workflow_repair_content.serialize_json(
+            "policyRepairAssets": capo_bedrock.types.automated_reasoning_policy_build_workflow_repair_content._serialize_json(
                 value["policyRepairAssets"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_content
 
         return {
-            "generateFidelityReportContent": capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_content.serialize_json(
+            "generateFidelityReportContent": capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_content._serialize_json(
                 value["generateFidelityReportContent"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_iterative_refinement_content
 
         return {
-            "iterativeRefinementContent": capo_bedrock.types.automated_reasoning_policy_iterative_refinement_content.serialize_json(
+            "iterativeRefinementContent": capo_bedrock.types.automated_reasoning_policy_iterative_refinement_content._serialize_json(
                 value["iterativeRefinementContent"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: AutomatedReasoningPolicyWorkflowTypeContent) -> dict:
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyWorkflowTypeContent,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -99,7 +99,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_document_list
 
         out["documents"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_document_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_document_list._redact_sensitive(
                 value["documents"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_repair_content
 
         out["policyRepairAssets"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_repair_content.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_repair_content._redact_sensitive(
                 value["policyRepairAssets"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_content
 
         out["generateFidelityReportContent"] = (
-            capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_content.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_content._redact_sensitive(
                 value["generateFidelityReportContent"]
             )
         )
@@ -123,7 +123,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_iterative_refinement_content
 
         out["iterativeRefinementContent"] = (
-            capo_bedrock.types.automated_reasoning_policy_iterative_refinement_content.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_iterative_refinement_content._redact_sensitive(
                 value["iterativeRefinementContent"]
             )
         )

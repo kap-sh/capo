@@ -16,18 +16,18 @@ class IntelligenceTimeRange(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceTimeRange) -> dict:
+def _serialize_cbor(value: IntelligenceTimeRange) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_cloudwatchomni.types._prelude.timestamp
 
-        out["start"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+        out["start"] = capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
             value["start"]
         )
     if "end" in value:
         import capo_cloudwatchomni.types._prelude.timestamp
 
-        out["end"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+        out["end"] = capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
             value["end"]
         )
     return out

@@ -35,7 +35,7 @@ class InstanceGroupModifyConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupModifyConfig) -> dict:
+def _serialize_aws_json_1_1(value: InstanceGroupModifyConfig) -> dict:
     out: dict = {}
     if "instance_group_id" in value:
         out["InstanceGroupId"] = value["instance_group_id"]
@@ -45,21 +45,21 @@ def serialize_aws_json_1_1(value: InstanceGroupModifyConfig) -> dict:
         import capo_emr.types.ec2_instance_ids_to_terminate_list
 
         out["EC2InstanceIdsToTerminate"] = (
-            capo_emr.types.ec2_instance_ids_to_terminate_list.serialize_aws_json_1_1(
+            capo_emr.types.ec2_instance_ids_to_terminate_list._serialize_aws_json_1_1(
                 value["ec2_instance_ids_to_terminate"]
             )
         )
     if "shrink_policy" in value:
         import capo_emr.types.shrink_policy
 
-        out["ShrinkPolicy"] = capo_emr.types.shrink_policy.serialize_aws_json_1_1(
+        out["ShrinkPolicy"] = capo_emr.types.shrink_policy._serialize_aws_json_1_1(
             value["shrink_policy"]
         )
     if "reconfiguration_type" in value:
         import capo_emr.types.reconfiguration_type
 
         out["ReconfigurationType"] = (
-            capo_emr.types.reconfiguration_type.serialize_aws_json_1_1(
+            capo_emr.types.reconfiguration_type._serialize_aws_json_1_1(
                 value["reconfiguration_type"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: InstanceGroupModifyConfig) -> dict:
         import capo_emr.types.configuration_list
 
         out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["configurations"]
             )
         )

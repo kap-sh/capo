@@ -10,5 +10,5 @@ GeneratedAnswerStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GeneratedAnswerStatus:
+def _deserialize_json(data: str) -> GeneratedAnswerStatus:
     return cast(GeneratedAnswerStatus, data)

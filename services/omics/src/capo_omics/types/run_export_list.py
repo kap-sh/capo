@@ -9,5 +9,5 @@ RunExportList: TypeAlias = list["capo_omics.types.run_export.RunExport"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunExportList) -> list:
+def _serialize_json(value: RunExportList) -> list:
     return list(value)

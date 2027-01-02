@@ -11,12 +11,12 @@ ListenerSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListenerSummaryList:
+def _deserialize_json(data: list) -> ListenerSummaryList:
     import capo_vpc_lattice.types.listener_summary
 
     out: ListenerSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_vpc_lattice.types.listener_summary.deserialize_json(item))
+        out.append(capo_vpc_lattice.types.listener_summary._deserialize_json(item))
     return out

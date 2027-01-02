@@ -9,12 +9,12 @@ QueueSearchSummaryList: TypeAlias = list["capo_connect.types.queue.Queue"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueueSearchSummaryList:
+def _deserialize_json(data: list) -> QueueSearchSummaryList:
     import capo_connect.types.queue
 
     out: QueueSearchSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.queue.deserialize_json(item))
+        out.append(capo_connect.types.queue._deserialize_json(item))
     return out

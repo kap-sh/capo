@@ -30,13 +30,13 @@ class UpdateImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateImageRequest) -> dict:
     out: dict = {}
     if "delete_properties" in value:
         import capo_sagemaker.types.image_delete_property_list
 
         out["DeleteProperties"] = (
-            capo_sagemaker.types.image_delete_property_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.image_delete_property_list._serialize_aws_json_1_1(
                 value["delete_properties"]
             )
         )

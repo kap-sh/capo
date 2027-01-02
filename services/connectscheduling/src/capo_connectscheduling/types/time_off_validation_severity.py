@@ -10,5 +10,5 @@ TimeOffValidationSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TimeOffValidationSeverity:
+def _deserialize_json(data: str) -> TimeOffValidationSeverity:
     return cast(TimeOffValidationSeverity, data)

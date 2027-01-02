@@ -16,6 +16,6 @@ class DeleteCertificateProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCertificateProviderRequest) -> dict:
+def _serialize_json(value: DeleteCertificateProviderRequest) -> dict:
     out: dict = {}
     return out

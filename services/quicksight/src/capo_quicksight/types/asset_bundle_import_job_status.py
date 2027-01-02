@@ -14,5 +14,5 @@ AssetBundleImportJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AssetBundleImportJobStatus:
+def _deserialize_json(data: str) -> AssetBundleImportJobStatus:
     return cast(AssetBundleImportJobStatus, data)

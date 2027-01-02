@@ -27,7 +27,7 @@ class CreateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIntegrationOutput:
+def _deserialize_json(data: dict) -> CreateIntegrationOutput:
     out: CreateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -52,5 +52,5 @@ def deserialize_json(data: dict) -> CreateIntegrationOutput:
     if data.get("tags") is not None:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_continuum.types.tag_map._deserialize_json(data["tags"])
     return out

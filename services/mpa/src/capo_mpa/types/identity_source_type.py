@@ -6,5 +6,5 @@ IdentitySourceType: TypeAlias = Literal["IAM_IDENTITY_CENTER",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IdentitySourceType:
+def _deserialize_json(data: str) -> IdentitySourceType:
     return cast(IdentitySourceType, data)

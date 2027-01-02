@@ -16,13 +16,13 @@ class GetTaxInheritanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTaxInheritanceResponse:
+def _deserialize_json(data: dict) -> GetTaxInheritanceResponse:
     out: GetTaxInheritanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("heritageStatus") is not None:
         import capo_taxsettings.types.heritage_status
 
         out["heritage_status"] = (
-            capo_taxsettings.types.heritage_status.deserialize_json(
+            capo_taxsettings.types.heritage_status._deserialize_json(
                 data["heritageStatus"]
             )
         )

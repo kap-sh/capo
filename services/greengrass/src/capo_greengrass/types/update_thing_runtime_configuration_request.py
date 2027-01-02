@@ -19,13 +19,13 @@ class UpdateThingRuntimeConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThingRuntimeConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateThingRuntimeConfigurationRequest) -> dict:
     out: dict = {}
     if "telemetry_configuration" in value:
         import capo_greengrass.types.telemetry_configuration_update
 
         out["TelemetryConfiguration"] = (
-            capo_greengrass.types.telemetry_configuration_update.serialize_json(
+            capo_greengrass.types.telemetry_configuration_update._serialize_json(
                 value["telemetry_configuration"]
             )
         )

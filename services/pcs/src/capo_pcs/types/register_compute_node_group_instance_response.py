@@ -37,7 +37,7 @@ class RegisterComputeNodeGroupInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResponse:
     out: RegisterComputeNodeGroupInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodeID") is not None:
         out["node_id"] = data["nodeID"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResp
     if data.get("endpoints") is not None:
         import capo_pcs.types.endpoints
 
-        out["endpoints"] = capo_pcs.types.endpoints.deserialize_aws_json_1_0(
+        out["endpoints"] = capo_pcs.types.endpoints._deserialize_aws_json_1_0(
             data["endpoints"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResp
         import capo_pcs.types.node_lifecycle_actions
 
         out["node_lifecycle_actions"] = (
-            capo_pcs.types.node_lifecycle_actions.deserialize_aws_json_1_0(
+            capo_pcs.types.node_lifecycle_actions._deserialize_aws_json_1_0(
                 data["nodeLifecycleActions"]
             )
         )
@@ -75,14 +75,16 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResp
         import capo_pcs.types.instance_health_checks
 
         out["instance_health_checks"] = (
-            capo_pcs.types.instance_health_checks.deserialize_aws_json_1_0(
+            capo_pcs.types.instance_health_checks._deserialize_aws_json_1_0(
                 data["instanceHealthChecks"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RegisterComputeNodeGroupInstanceResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: RegisterComputeNodeGroupInstanceResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "shared_secret" in value:
         out["shared_secret"] = "*** Sensitive Data Redacted ***"

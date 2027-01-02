@@ -21,13 +21,13 @@ class TransactWriteItemsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TransactWriteItemsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> TransactWriteItemsOutput:
     out: TransactWriteItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConsumedCapacity") is not None:
         import capo_dynamodb.types.consumed_capacity_multiple
 
         out["consumed_capacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.deserialize_aws_json_1_0(
+            capo_dynamodb.types.consumed_capacity_multiple._deserialize_aws_json_1_0(
                 data["ConsumedCapacity"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransactWriteItemsOutput:
         import capo_dynamodb.types.item_collection_metrics_per_table
 
         out["item_collection_metrics"] = (
-            capo_dynamodb.types.item_collection_metrics_per_table.deserialize_aws_json_1_0(
+            capo_dynamodb.types.item_collection_metrics_per_table._deserialize_aws_json_1_0(
                 data["ItemCollectionMetrics"]
             )
         )

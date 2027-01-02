@@ -11,9 +11,9 @@ ExecutionParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionParameters) -> list:
+def _serialize_json(value: ExecutionParameters) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExecutionParameters:
+def _deserialize_json(data: list) -> ExecutionParameters:
     return [item for item in data if item is not None]

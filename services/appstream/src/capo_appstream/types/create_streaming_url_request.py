@@ -28,7 +28,7 @@ class CreateStreamingURLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStreamingURLRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateStreamingURLRequest) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateStreamingURLRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateStreamingURLRequest) -> dict:
+def _serialize_cbor(value: CreateStreamingURLRequest) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]

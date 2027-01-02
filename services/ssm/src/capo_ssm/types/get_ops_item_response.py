@@ -14,12 +14,12 @@ class GetOpsItemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetOpsItemResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetOpsItemResponse:
     out: GetOpsItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("OpsItem") is not None:
         import capo_ssm.types.ops_item
 
-        out["ops_item"] = capo_ssm.types.ops_item.deserialize_aws_json_1_1(
+        out["ops_item"] = capo_ssm.types.ops_item._deserialize_aws_json_1_1(
             data["OpsItem"]
         )
     return out

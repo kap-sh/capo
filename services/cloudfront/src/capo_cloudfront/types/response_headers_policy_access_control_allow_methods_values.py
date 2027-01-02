@@ -17,23 +17,23 @@ ResponseHeadersPolicyAccessControlAllowMethodsValues: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ResponseHeadersPolicyAccessControlAllowMethodsValues) -> str:
+def _to_xml_text(value: ResponseHeadersPolicyAccessControlAllowMethodsValues) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ResponseHeadersPolicyAccessControlAllowMethodsValues:
+def _from_xml_text(text: str) -> ResponseHeadersPolicyAccessControlAllowMethodsValues:
     return cast(ResponseHeadersPolicyAccessControlAllowMethodsValues, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyAccessControlAllowMethodsValues,
     parent: Element,
     tag: str,
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(
+def _deserialize_xml(
     el: Element,
 ) -> ResponseHeadersPolicyAccessControlAllowMethodsValues:
-    return from_xml_text(el.text or "")
+    return _from_xml_text(el.text or "")

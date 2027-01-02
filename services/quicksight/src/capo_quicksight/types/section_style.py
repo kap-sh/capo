@@ -17,23 +17,25 @@ class SectionStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionStyle) -> dict:
+def _serialize_json(value: SectionStyle) -> dict:
     out: dict = {}
     if "height" in value:
         out["Height"] = value["height"]
     if "padding" in value:
         import capo_quicksight.types.spacing
 
-        out["Padding"] = capo_quicksight.types.spacing.serialize_json(value["padding"])
+        out["Padding"] = capo_quicksight.types.spacing._serialize_json(value["padding"])
     return out
 
 
-def deserialize_json(data: dict) -> SectionStyle:
+def _deserialize_json(data: dict) -> SectionStyle:
     out: SectionStyle = {}  # type: ignore[typeddict-item]
     if data.get("Height") is not None:
         out["height"] = data["Height"]
     if data.get("Padding") is not None:
         import capo_quicksight.types.spacing
 
-        out["padding"] = capo_quicksight.types.spacing.deserialize_json(data["Padding"])
+        out["padding"] = capo_quicksight.types.spacing._deserialize_json(
+            data["Padding"]
+        )
     return out

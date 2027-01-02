@@ -45,7 +45,7 @@ class Repository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Repository:
+def _deserialize_aws_json_1_1(data: dict) -> Repository:
     out: Repository = {}  # type: ignore[typeddict-item]
     if data.get("repositoryArn") is not None:
         out["repository_arn"] = data["repositoryArn"]
@@ -58,14 +58,14 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
     if data.get("createdAt") is not None:
         import capo_ecr.types.creation_timestamp
 
-        out["created_at"] = capo_ecr.types.creation_timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecr.types.creation_timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("imageTagMutability") is not None:
         import capo_ecr.types.image_tag_mutability
 
         out["image_tag_mutability"] = (
-            capo_ecr.types.image_tag_mutability.deserialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability._deserialize_aws_json_1_1(
                 data["imageTagMutability"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
         import capo_ecr.types.image_tag_mutability_exclusion_filters
 
         out["image_tag_mutability_exclusion_filters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.deserialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability_exclusion_filters._deserialize_aws_json_1_1(
                 data["imageTagMutabilityExclusionFilters"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
         import capo_ecr.types.image_scanning_configuration
 
         out["image_scanning_configuration"] = (
-            capo_ecr.types.image_scanning_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.image_scanning_configuration._deserialize_aws_json_1_1(
                 data["imageScanningConfiguration"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
         import capo_ecr.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_ecr.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["encryptionConfiguration"]
             )
         )

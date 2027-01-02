@@ -11,5 +11,5 @@ PricingRuleArnsInput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingRuleArnsInput) -> list:
+def _serialize_json(value: PricingRuleArnsInput) -> list:
     return list(value)

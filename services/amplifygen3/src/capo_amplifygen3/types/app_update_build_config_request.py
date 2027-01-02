@@ -15,7 +15,7 @@ class AppUpdateBuildConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppUpdateBuildConfigRequest) -> dict:
+def _serialize_json(value: AppUpdateBuildConfigRequest) -> dict:
     out: dict = {}
     if "install_command" in value:
         out["InstallCommand"] = value["install_command"]

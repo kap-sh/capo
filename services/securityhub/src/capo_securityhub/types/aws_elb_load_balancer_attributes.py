@@ -36,13 +36,13 @@ class AwsElbLoadBalancerAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerAttributes) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerAttributes) -> dict:
     out: dict = {}
     if "access_log" in value:
         import capo_securityhub.types.aws_elb_load_balancer_access_log
 
         out["AccessLog"] = (
-            capo_securityhub.types.aws_elb_load_balancer_access_log.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_access_log._serialize_json(
                 value["access_log"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: AwsElbLoadBalancerAttributes) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_connection_draining
 
         out["ConnectionDraining"] = (
-            capo_securityhub.types.aws_elb_load_balancer_connection_draining.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_connection_draining._serialize_json(
                 value["connection_draining"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: AwsElbLoadBalancerAttributes) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_connection_settings
 
         out["ConnectionSettings"] = (
-            capo_securityhub.types.aws_elb_load_balancer_connection_settings.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_connection_settings._serialize_json(
                 value["connection_settings"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: AwsElbLoadBalancerAttributes) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_cross_zone_load_balancing
 
         out["CrossZoneLoadBalancing"] = (
-            capo_securityhub.types.aws_elb_load_balancer_cross_zone_load_balancing.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_cross_zone_load_balancing._serialize_json(
                 value["cross_zone_load_balancing"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: AwsElbLoadBalancerAttributes) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_additional_attribute_list
 
         out["AdditionalAttributes"] = (
-            capo_securityhub.types.aws_elb_load_balancer_additional_attribute_list.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_additional_attribute_list._serialize_json(
                 value["additional_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerAttributes:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerAttributes:
     out: AwsElbLoadBalancerAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AccessLog") is not None:
         import capo_securityhub.types.aws_elb_load_balancer_access_log
 
         out["access_log"] = (
-            capo_securityhub.types.aws_elb_load_balancer_access_log.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_access_log._deserialize_json(
                 data["AccessLog"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerAttributes:
         import capo_securityhub.types.aws_elb_load_balancer_connection_draining
 
         out["connection_draining"] = (
-            capo_securityhub.types.aws_elb_load_balancer_connection_draining.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_connection_draining._deserialize_json(
                 data["ConnectionDraining"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerAttributes:
         import capo_securityhub.types.aws_elb_load_balancer_connection_settings
 
         out["connection_settings"] = (
-            capo_securityhub.types.aws_elb_load_balancer_connection_settings.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_connection_settings._deserialize_json(
                 data["ConnectionSettings"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerAttributes:
         import capo_securityhub.types.aws_elb_load_balancer_cross_zone_load_balancing
 
         out["cross_zone_load_balancing"] = (
-            capo_securityhub.types.aws_elb_load_balancer_cross_zone_load_balancing.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_cross_zone_load_balancing._deserialize_json(
                 data["CrossZoneLoadBalancing"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerAttributes:
         import capo_securityhub.types.aws_elb_load_balancer_additional_attribute_list
 
         out["additional_attributes"] = (
-            capo_securityhub.types.aws_elb_load_balancer_additional_attribute_list.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_additional_attribute_list._deserialize_json(
                 data["AdditionalAttributes"]
             )
         )

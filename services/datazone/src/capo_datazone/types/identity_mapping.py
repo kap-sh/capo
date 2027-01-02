@@ -11,7 +11,7 @@ class IdentityMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityMapping) -> dict:
+def _serialize_json(value: IdentityMapping) -> dict:
     out: dict = {}
     out["usernameAttribute"] = value["username_attribute"]
     if "prefix" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: IdentityMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdentityMapping:
+def _deserialize_json(data: dict) -> IdentityMapping:
     out: IdentityMapping = {}  # type: ignore[typeddict-item]
     if data.get("usernameAttribute") is not None:
         out["username_attribute"] = data["usernameAttribute"]

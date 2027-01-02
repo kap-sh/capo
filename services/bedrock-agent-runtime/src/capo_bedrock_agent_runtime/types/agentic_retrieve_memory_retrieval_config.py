@@ -30,7 +30,7 @@ class AgenticRetrieveMemoryRetrievalConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryRetrievalConfig) -> dict:
+def _serialize_json(value: AgenticRetrieveMemoryRetrievalConfig) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
@@ -42,7 +42,7 @@ def serialize_json(value: AgenticRetrieveMemoryRetrievalConfig) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_list
 
         out["metadataFilters"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_list.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_list._serialize_json(
                 value["metadata_filters"]
             )
         )

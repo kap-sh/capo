@@ -37,7 +37,7 @@ class VpcConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VpcConnector:
+def _deserialize_aws_json_1_0(data: dict) -> VpcConnector:
     out: VpcConnector = {}  # type: ignore[typeddict-item]
     if data.get("VpcConnectorName") is not None:
         out["vpc_connector_name"] = data["VpcConnectorName"]
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_0(data: dict) -> VpcConnector:
     if data.get("Subnets") is not None:
         import capo_apprunner.types.string_list
 
-        out["subnets"] = capo_apprunner.types.string_list.deserialize_aws_json_1_0(
+        out["subnets"] = capo_apprunner.types.string_list._deserialize_aws_json_1_0(
             data["Subnets"]
         )
     if data.get("SecurityGroups") is not None:
         import capo_apprunner.types.string_list
 
         out["security_groups"] = (
-            capo_apprunner.types.string_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.string_list._deserialize_aws_json_1_0(
                 data["SecurityGroups"]
             )
         )
@@ -65,20 +65,20 @@ def deserialize_aws_json_1_0(data: dict) -> VpcConnector:
         import capo_apprunner.types.vpc_connector_status
 
         out["status"] = (
-            capo_apprunner.types.vpc_connector_status.deserialize_aws_json_1_0(
+            capo_apprunner.types.vpc_connector_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["created_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("DeletedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["deleted_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["deleted_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["DeletedAt"]
         )
     return out

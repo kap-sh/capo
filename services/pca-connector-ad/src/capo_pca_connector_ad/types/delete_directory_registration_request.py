@@ -14,6 +14,6 @@ class DeleteDirectoryRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDirectoryRegistrationRequest) -> dict:
+def _serialize_json(value: DeleteDirectoryRegistrationRequest) -> dict:
     out: dict = {}
     return out

@@ -22,12 +22,12 @@ class MssPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MssPackage) -> dict:
+def _serialize_json(value: MssPackage) -> dict:
     out: dict = {}
     if "encryption" in value:
         import capo_mediapackage.types.mss_encryption
 
-        out["encryption"] = capo_mediapackage.types.mss_encryption.serialize_json(
+        out["encryption"] = capo_mediapackage.types.mss_encryption._serialize_json(
             value["encryption"]
         )
     if "manifest_window_seconds" in value:
@@ -38,19 +38,19 @@ def serialize_json(value: MssPackage) -> dict:
         import capo_mediapackage.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage.types.stream_selection.serialize_json(
+            capo_mediapackage.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MssPackage:
+def _deserialize_json(data: dict) -> MssPackage:
     out: MssPackage = {}  # type: ignore[typeddict-item]
     if data.get("encryption") is not None:
         import capo_mediapackage.types.mss_encryption
 
-        out["encryption"] = capo_mediapackage.types.mss_encryption.deserialize_json(
+        out["encryption"] = capo_mediapackage.types.mss_encryption._deserialize_json(
             data["encryption"]
         )
     if data.get("manifestWindowSeconds") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> MssPackage:
         import capo_mediapackage.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage.types.stream_selection.deserialize_json(
+            capo_mediapackage.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )

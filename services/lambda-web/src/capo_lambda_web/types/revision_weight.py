@@ -16,14 +16,14 @@ class RevisionWeight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionWeight) -> dict:
+def _serialize_json(value: RevisionWeight) -> dict:
     out: dict = {}
     out["revisionId"] = value["revision_id"]
     out["weight"] = value["weight"]
     return out
 
 
-def deserialize_json(data: dict) -> RevisionWeight:
+def _deserialize_json(data: dict) -> RevisionWeight:
     out: RevisionWeight = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]

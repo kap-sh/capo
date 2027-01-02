@@ -16,12 +16,12 @@ class ErrorDocument(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ErrorDocument, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ErrorDocument, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Key").text = str(value["key"])
 
 
-def deserialize_xml(el: Element) -> ErrorDocument:
+def _deserialize_xml(el: Element) -> ErrorDocument:
     out: ErrorDocument = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

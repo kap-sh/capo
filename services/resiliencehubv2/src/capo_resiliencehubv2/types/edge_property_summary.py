@@ -16,13 +16,13 @@ class EdgePropertySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EdgePropertySummary:
+def _deserialize_json(data: dict) -> EdgePropertySummary:
     out: EdgePropertySummary = {}  # type: ignore[typeddict-item]
     if data.get("topologyType") is not None:
         import capo_resiliencehubv2.types.topology_type
 
         out["topology_type"] = (
-            capo_resiliencehubv2.types.topology_type.deserialize_json(
+            capo_resiliencehubv2.types.topology_type._deserialize_json(
                 data["topologyType"]
             )
         )

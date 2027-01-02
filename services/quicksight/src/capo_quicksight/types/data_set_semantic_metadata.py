@@ -21,13 +21,13 @@ class DataSetSemanticMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSemanticMetadata) -> dict:
+def _serialize_json(value: DataSetSemanticMetadata) -> dict:
     out: dict = {}
     if "description" in value:
         import capo_quicksight.types.data_set_semantic_description
 
         out["Description"] = (
-            capo_quicksight.types.data_set_semantic_description.serialize_json(
+            capo_quicksight.types.data_set_semantic_description._serialize_json(
                 value["description"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DataSetSemanticMetadata) -> dict:
         import capo_quicksight.types.custom_instruction_list
 
         out["CustomInstructions"] = (
-            capo_quicksight.types.custom_instruction_list.serialize_json(
+            capo_quicksight.types.custom_instruction_list._serialize_json(
                 value["custom_instructions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetSemanticMetadata:
+def _deserialize_json(data: dict) -> DataSetSemanticMetadata:
     out: DataSetSemanticMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         import capo_quicksight.types.data_set_semantic_description
 
         out["description"] = (
-            capo_quicksight.types.data_set_semantic_description.deserialize_json(
+            capo_quicksight.types.data_set_semantic_description._deserialize_json(
                 data["Description"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> DataSetSemanticMetadata:
         import capo_quicksight.types.custom_instruction_list
 
         out["custom_instructions"] = (
-            capo_quicksight.types.custom_instruction_list.deserialize_json(
+            capo_quicksight.types.custom_instruction_list._deserialize_json(
                 data["CustomInstructions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSetSemanticMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetSemanticMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_quicksight.types.data_set_semantic_description
 
         out["description"] = (
-            capo_quicksight.types.data_set_semantic_description.redact_sensitive(
+            capo_quicksight.types.data_set_semantic_description._redact_sensitive(
                 value["description"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: DataSetSemanticMetadata) -> dict[str, Any]:
         import capo_quicksight.types.custom_instruction_list
 
         out["custom_instructions"] = (
-            capo_quicksight.types.custom_instruction_list.redact_sensitive(
+            capo_quicksight.types.custom_instruction_list._redact_sensitive(
                 value["custom_instructions"]
             )
         )

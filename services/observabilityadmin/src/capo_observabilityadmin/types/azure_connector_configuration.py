@@ -21,14 +21,14 @@ class AzureConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureConnectorConfiguration) -> dict:
+def _serialize_json(value: AzureConnectorConfiguration) -> dict:
     out: dict = {}
     out["TenantIdentifier"] = value["tenant_identifier"]
     out["ClientIdentifier"] = value["client_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> AzureConnectorConfiguration:
+def _deserialize_json(data: dict) -> AzureConnectorConfiguration:
     out: AzureConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TenantIdentifier") is not None:
         out["tenant_identifier"] = data["TenantIdentifier"]

@@ -22,7 +22,7 @@ class Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Location) -> dict:
+def _serialize_aws_json_1_1(value: Location) -> dict:
     out: dict = {}
     if "file_path" in value:
         out["filePath"] = value["file_path"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: Location) -> dict:
         import capo_codecommit.types.relative_file_version_enum
 
         out["relativeFileVersion"] = (
-            capo_codecommit.types.relative_file_version_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.relative_file_version_enum._serialize_aws_json_1_1(
                 value["relative_file_version"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Location:
+def _deserialize_aws_json_1_1(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:
         out["file_path"] = data["filePath"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
         import capo_codecommit.types.relative_file_version_enum
 
         out["relative_file_version"] = (
-            capo_codecommit.types.relative_file_version_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.relative_file_version_enum._deserialize_aws_json_1_1(
                 data["relativeFileVersion"]
             )
         )

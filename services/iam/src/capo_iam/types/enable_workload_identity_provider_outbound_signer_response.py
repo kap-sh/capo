@@ -10,7 +10,7 @@ class EnableWorkloadIdentityProviderOutboundSignerResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> EnableWorkloadIdentityProviderOutboundSignerResponse:
     out: EnableWorkloadIdentityProviderOutboundSignerResponse = {}  # type: ignore[typeddict-item]

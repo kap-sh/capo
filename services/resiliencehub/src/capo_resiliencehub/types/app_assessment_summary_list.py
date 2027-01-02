@@ -11,7 +11,7 @@ AppAssessmentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppAssessmentSummaryList:
+def _deserialize_json(data: list) -> AppAssessmentSummaryList:
     import capo_resiliencehub.types.app_assessment_summary
 
     out: AppAssessmentSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AppAssessmentSummaryList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.app_assessment_summary.deserialize_json(item)
+            capo_resiliencehub.types.app_assessment_summary._deserialize_json(item)
         )
     return out

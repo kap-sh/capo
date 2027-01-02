@@ -11,5 +11,5 @@ ConnectorEventOperation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorEventOperation) -> str:
+def _serialize_json(value: ConnectorEventOperation) -> str:
     return value

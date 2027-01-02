@@ -21,13 +21,13 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "no_encryption_config" in value:
         import capo_firehose.types.no_encryption_config
 
         out["NoEncryptionConfig"] = (
-            capo_firehose.types.no_encryption_config.serialize_aws_json_1_1(
+            capo_firehose.types.no_encryption_config._serialize_aws_json_1_1(
                 value["no_encryption_config"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
         import capo_firehose.types.kms_encryption_config
 
         out["KMSEncryptionConfig"] = (
-            capo_firehose.types.kms_encryption_config.serialize_aws_json_1_1(
+            capo_firehose.types.kms_encryption_config._serialize_aws_json_1_1(
                 value["kms_encryption_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("NoEncryptionConfig") is not None:
         import capo_firehose.types.no_encryption_config
 
         out["no_encryption_config"] = (
-            capo_firehose.types.no_encryption_config.deserialize_aws_json_1_1(
+            capo_firehose.types.no_encryption_config._deserialize_aws_json_1_1(
                 data["NoEncryptionConfig"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
         import capo_firehose.types.kms_encryption_config
 
         out["kms_encryption_config"] = (
-            capo_firehose.types.kms_encryption_config.deserialize_aws_json_1_1(
+            capo_firehose.types.kms_encryption_config._deserialize_aws_json_1_1(
                 data["KMSEncryptionConfig"]
             )
         )

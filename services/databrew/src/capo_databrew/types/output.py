@@ -40,71 +40,73 @@ class Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Output) -> dict:
+def _serialize_json(value: Output) -> dict:
     out: dict = {}
     if "compression_format" in value:
         import capo_databrew.types.compression_format
 
         out["CompressionFormat"] = (
-            capo_databrew.types.compression_format.serialize_json(
+            capo_databrew.types.compression_format._serialize_json(
                 value["compression_format"]
             )
         )
     if "format" in value:
         import capo_databrew.types.output_format
 
-        out["Format"] = capo_databrew.types.output_format.serialize_json(
+        out["Format"] = capo_databrew.types.output_format._serialize_json(
             value["format"]
         )
     if "partition_columns" in value:
         import capo_databrew.types.column_name_list
 
-        out["PartitionColumns"] = capo_databrew.types.column_name_list.serialize_json(
+        out["PartitionColumns"] = capo_databrew.types.column_name_list._serialize_json(
             value["partition_columns"]
         )
     import capo_databrew.types.s3_location
 
-    out["Location"] = capo_databrew.types.s3_location.serialize_json(value["location"])
+    out["Location"] = capo_databrew.types.s3_location._serialize_json(value["location"])
     out["Overwrite"] = value.get("overwrite", False)
     if "format_options" in value:
         import capo_databrew.types.output_format_options
 
-        out["FormatOptions"] = capo_databrew.types.output_format_options.serialize_json(
-            value["format_options"]
+        out["FormatOptions"] = (
+            capo_databrew.types.output_format_options._serialize_json(
+                value["format_options"]
+            )
         )
     if "max_output_files" in value:
         out["MaxOutputFiles"] = value["max_output_files"]
     return out
 
 
-def deserialize_json(data: dict) -> Output:
+def _deserialize_json(data: dict) -> Output:
     out: Output = {}  # type: ignore[typeddict-item]
     if data.get("CompressionFormat") is not None:
         import capo_databrew.types.compression_format
 
         out["compression_format"] = (
-            capo_databrew.types.compression_format.deserialize_json(
+            capo_databrew.types.compression_format._deserialize_json(
                 data["CompressionFormat"]
             )
         )
     if data.get("Format") is not None:
         import capo_databrew.types.output_format
 
-        out["format"] = capo_databrew.types.output_format.deserialize_json(
+        out["format"] = capo_databrew.types.output_format._deserialize_json(
             data["Format"]
         )
     if data.get("PartitionColumns") is not None:
         import capo_databrew.types.column_name_list
 
         out["partition_columns"] = (
-            capo_databrew.types.column_name_list.deserialize_json(
+            capo_databrew.types.column_name_list._deserialize_json(
                 data["PartitionColumns"]
             )
         )
     if data.get("Location") is not None:
         import capo_databrew.types.s3_location
 
-        out["location"] = capo_databrew.types.s3_location.deserialize_json(
+        out["location"] = capo_databrew.types.s3_location._deserialize_json(
             data["Location"]
         )
     else:
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> Output:
         import capo_databrew.types.output_format_options
 
         out["format_options"] = (
-            capo_databrew.types.output_format_options.deserialize_json(
+            capo_databrew.types.output_format_options._deserialize_json(
                 data["FormatOptions"]
             )
         )

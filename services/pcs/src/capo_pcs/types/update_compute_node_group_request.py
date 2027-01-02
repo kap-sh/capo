@@ -78,7 +78,7 @@ class UpdateComputeNodeGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
     out: dict = {}
     if "ami_id" in value:
         out["amiId"] = value["ami_id"]
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.security_group_id_list_or_empty
 
         out["securityGroupIds"] = (
-            capo_pcs.types.security_group_id_list_or_empty.serialize_aws_json_1_0(
+            capo_pcs.types.security_group_id_list_or_empty._serialize_aws_json_1_0(
                 value["security_group_ids"]
             )
         )
@@ -97,14 +97,14 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
     if "subnet_ids" in value:
         import capo_pcs.types.string_list
 
-        out["subnetIds"] = capo_pcs.types.string_list.serialize_aws_json_1_0(
+        out["subnetIds"] = capo_pcs.types.string_list._serialize_aws_json_1_0(
             value["subnet_ids"]
         )
     if "launch_template_mode" in value:
         import capo_pcs.types.launch_template_mode
 
         out["launchTemplateMode"] = (
-            capo_pcs.types.launch_template_mode.serialize_aws_json_1_0(
+            capo_pcs.types.launch_template_mode._serialize_aws_json_1_0(
                 value["launch_template_mode"]
             )
         )
@@ -112,27 +112,27 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.custom_launch_template
 
         out["customLaunchTemplate"] = (
-            capo_pcs.types.custom_launch_template.serialize_aws_json_1_0(
+            capo_pcs.types.custom_launch_template._serialize_aws_json_1_0(
                 value["custom_launch_template"]
             )
         )
     if "purchase_option" in value:
         import capo_pcs.types.purchase_option
 
-        out["purchaseOption"] = capo_pcs.types.purchase_option.serialize_aws_json_1_0(
+        out["purchaseOption"] = capo_pcs.types.purchase_option._serialize_aws_json_1_0(
             value["purchase_option"]
         )
     if "spot_options" in value:
         import capo_pcs.types.spot_options
 
-        out["spotOptions"] = capo_pcs.types.spot_options.serialize_aws_json_1_0(
+        out["spotOptions"] = capo_pcs.types.spot_options._serialize_aws_json_1_0(
             value["spot_options"]
         )
     if "scaling_configuration" in value:
         import capo_pcs.types.scaling_configuration_request
 
         out["scalingConfiguration"] = (
-            capo_pcs.types.scaling_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.scaling_configuration_request._serialize_aws_json_1_0(
                 value["scaling_configuration"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.update_compute_node_group_slurm_configuration_request
 
         out["slurmConfiguration"] = (
-            capo_pcs.types.update_compute_node_group_slurm_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.update_compute_node_group_slurm_configuration_request._serialize_aws_json_1_0(
                 value["slurm_configuration"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.update_node_lifecycle_actions_request
 
         out["nodeLifecycleActions"] = (
-            capo_pcs.types.update_node_lifecycle_actions_request.serialize_aws_json_1_0(
+            capo_pcs.types.update_node_lifecycle_actions_request._serialize_aws_json_1_0(
                 value["node_lifecycle_actions"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
         import capo_pcs.types.update_instance_health_checks_request
 
         out["instanceHealthChecks"] = (
-            capo_pcs.types.update_instance_health_checks_request.serialize_aws_json_1_0(
+            capo_pcs.types.update_instance_health_checks_request._serialize_aws_json_1_0(
                 value["instance_health_checks"]
             )
         )

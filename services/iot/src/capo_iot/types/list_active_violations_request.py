@@ -42,6 +42,6 @@ class ListActiveViolationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListActiveViolationsRequest) -> dict:
+def _serialize_json(value: ListActiveViolationsRequest) -> dict:
     out: dict = {}
     return out

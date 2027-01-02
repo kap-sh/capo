@@ -21,7 +21,7 @@ class DatabasePreferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabasePreferences) -> dict:
+def _serialize_json(value: DatabasePreferences) -> dict:
     out: dict = {}
     if "database_management_preference" in value:
         out["databaseManagementPreference"] = value["database_management_preference"]
@@ -29,14 +29,14 @@ def serialize_json(value: DatabasePreferences) -> dict:
         import capo_migrationhubstrategy.types.database_migration_preference
 
         out["databaseMigrationPreference"] = (
-            capo_migrationhubstrategy.types.database_migration_preference.serialize_json(
+            capo_migrationhubstrategy.types.database_migration_preference._serialize_json(
                 value["database_migration_preference"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatabasePreferences:
+def _deserialize_json(data: dict) -> DatabasePreferences:
     out: DatabasePreferences = {}  # type: ignore[typeddict-item]
     if data.get("databaseManagementPreference") is not None:
         out["database_management_preference"] = data["databaseManagementPreference"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DatabasePreferences:
         import capo_migrationhubstrategy.types.database_migration_preference
 
         out["database_migration_preference"] = (
-            capo_migrationhubstrategy.types.database_migration_preference.deserialize_json(
+            capo_migrationhubstrategy.types.database_migration_preference._deserialize_json(
                 data["databaseMigrationPreference"]
             )
         )

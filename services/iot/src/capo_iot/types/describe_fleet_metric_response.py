@@ -54,7 +54,7 @@ class DescribeFleetMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFleetMetricResponse:
+def _deserialize_json(data: dict) -> DescribeFleetMetricResponse:
     out: DescribeFleetMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         out["metric_name"] = data["metricName"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DescribeFleetMetricResponse:
     if data.get("aggregationType") is not None:
         import capo_iot.types.aggregation_type
 
-        out["aggregation_type"] = capo_iot.types.aggregation_type.deserialize_json(
+        out["aggregation_type"] = capo_iot.types.aggregation_type._deserialize_json(
             data["aggregationType"]
         )
     if data.get("period") is not None:
@@ -79,19 +79,19 @@ def deserialize_json(data: dict) -> DescribeFleetMetricResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.last_modified_date
 
-        out["last_modified_date"] = capo_iot.types.last_modified_date.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.last_modified_date._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("unit") is not None:
         import capo_iot.types.fleet_metric_unit
 
-        out["unit"] = capo_iot.types.fleet_metric_unit.deserialize_json(data["unit"])
+        out["unit"] = capo_iot.types.fleet_metric_unit._deserialize_json(data["unit"])
     if data.get("version") is not None:
         out["version"] = data["version"]
     else:

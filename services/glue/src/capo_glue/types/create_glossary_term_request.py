@@ -30,7 +30,7 @@ class CreateGlossaryTermRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGlossaryTermRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGlossaryTermRequest) -> dict:
     out: dict = {}
     out["GlossaryIdentifier"] = value["glossary_identifier"]
     out["Name"] = value["name"]

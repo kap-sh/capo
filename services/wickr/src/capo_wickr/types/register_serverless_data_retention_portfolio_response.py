@@ -14,7 +14,7 @@ class RegisterServerlessDataRetentionPortfolioResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterServerlessDataRetentionPortfolioResponse:
+def _deserialize_json(data: dict) -> RegisterServerlessDataRetentionPortfolioResponse:
     out: RegisterServerlessDataRetentionPortfolioResponse = {}  # type: ignore[typeddict-item]
     if data.get("portfolioId") is not None:
         out["portfolio_id"] = data["portfolioId"]

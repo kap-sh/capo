@@ -9,9 +9,9 @@ HierarchyFilterMatchOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyFilterMatchOperator) -> str:
+def _serialize_json(value: HierarchyFilterMatchOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HierarchyFilterMatchOperator:
+def _deserialize_json(data: str) -> HierarchyFilterMatchOperator:
     return cast(HierarchyFilterMatchOperator, data)

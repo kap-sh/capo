@@ -11,13 +11,13 @@ PrincipalOfferAcceptanceStrategyFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferAcceptanceStrategyFilterValueList) -> list:
+def _serialize_json(value: PrincipalOfferAcceptanceStrategyFilterValueList) -> list:
     import capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string._serialize_json(
                 item
             )
         )

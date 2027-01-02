@@ -17,7 +17,7 @@ class CreateModelManifestResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateModelManifestResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateModelManifestResponse:
     out: CreateModelManifestResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

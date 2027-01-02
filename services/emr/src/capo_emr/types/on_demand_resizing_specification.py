@@ -23,7 +23,7 @@ class OnDemandResizingSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnDemandResizingSpecification) -> dict:
+def _serialize_aws_json_1_1(value: OnDemandResizingSpecification) -> dict:
     out: dict = {}
     if "timeout_duration_minutes" in value:
         out["TimeoutDurationMinutes"] = value["timeout_duration_minutes"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: OnDemandResizingSpecification) -> dict:
         import capo_emr.types.on_demand_provisioning_allocation_strategy
 
         out["AllocationStrategy"] = (
-            capo_emr.types.on_demand_provisioning_allocation_strategy.serialize_aws_json_1_1(
+            capo_emr.types.on_demand_provisioning_allocation_strategy._serialize_aws_json_1_1(
                 value["allocation_strategy"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: OnDemandResizingSpecification) -> dict:
         import capo_emr.types.on_demand_capacity_reservation_options
 
         out["CapacityReservationOptions"] = (
-            capo_emr.types.on_demand_capacity_reservation_options.serialize_aws_json_1_1(
+            capo_emr.types.on_demand_capacity_reservation_options._serialize_aws_json_1_1(
                 value["capacity_reservation_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnDemandResizingSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> OnDemandResizingSpecification:
     out: OnDemandResizingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("TimeoutDurationMinutes") is not None:
         out["timeout_duration_minutes"] = data["TimeoutDurationMinutes"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnDemandResizingSpecification:
         import capo_emr.types.on_demand_provisioning_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_emr.types.on_demand_provisioning_allocation_strategy.deserialize_aws_json_1_1(
+            capo_emr.types.on_demand_provisioning_allocation_strategy._deserialize_aws_json_1_1(
                 data["AllocationStrategy"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnDemandResizingSpecification:
         import capo_emr.types.on_demand_capacity_reservation_options
 
         out["capacity_reservation_options"] = (
-            capo_emr.types.on_demand_capacity_reservation_options.deserialize_aws_json_1_1(
+            capo_emr.types.on_demand_capacity_reservation_options._deserialize_aws_json_1_1(
                 data["CapacityReservationOptions"]
             )
         )

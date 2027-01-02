@@ -8,6 +8,6 @@ class CreateDataLakeExceptionSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataLakeExceptionSubscriptionResponse:
+def _deserialize_json(data: dict) -> CreateDataLakeExceptionSubscriptionResponse:
     out: CreateDataLakeExceptionSubscriptionResponse = {}  # type: ignore[typeddict-item]
     return out

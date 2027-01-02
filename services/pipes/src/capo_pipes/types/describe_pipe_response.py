@@ -76,7 +76,7 @@ class DescribePipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePipeResponse:
+def _deserialize_json(data: dict) -> DescribePipeResponse:
     out: DescribePipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> DescribePipeResponse:
         import capo_pipes.types.pipe_source_parameters
 
         out["source_parameters"] = (
-            capo_pipes.types.pipe_source_parameters.deserialize_json(
+            capo_pipes.types.pipe_source_parameters._deserialize_json(
                 data["SourceParameters"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> DescribePipeResponse:
         import capo_pipes.types.pipe_enrichment_parameters
 
         out["enrichment_parameters"] = (
-            capo_pipes.types.pipe_enrichment_parameters.deserialize_json(
+            capo_pipes.types.pipe_enrichment_parameters._deserialize_json(
                 data["EnrichmentParameters"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> DescribePipeResponse:
         import capo_pipes.types.pipe_target_parameters
 
         out["target_parameters"] = (
-            capo_pipes.types.pipe_target_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_parameters._deserialize_json(
                 data["TargetParameters"]
             )
         )
@@ -125,24 +125,24 @@ def deserialize_json(data: dict) -> DescribePipeResponse:
     if data.get("Tags") is not None:
         import capo_pipes.types.tag_map
 
-        out["tags"] = capo_pipes.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_pipes.types.tag_map._deserialize_json(data["Tags"])
     if data.get("CreationTime") is not None:
         import capo_pipes.types.timestamp
 
-        out["creation_time"] = capo_pipes.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_pipes.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_pipes.types.timestamp
 
-        out["last_modified_time"] = capo_pipes.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_pipes.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LogConfiguration") is not None:
         import capo_pipes.types.pipe_log_configuration
 
         out["log_configuration"] = (
-            capo_pipes.types.pipe_log_configuration.deserialize_json(
+            capo_pipes.types.pipe_log_configuration._deserialize_json(
                 data["LogConfiguration"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> DescribePipeResponse:
     return out
 
 
-def redact_sensitive(value: DescribePipeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribePipeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -159,7 +159,7 @@ def redact_sensitive(value: DescribePipeResponse) -> dict[str, Any]:
         import capo_pipes.types.pipe_source_parameters
 
         out["source_parameters"] = (
-            capo_pipes.types.pipe_source_parameters.redact_sensitive(
+            capo_pipes.types.pipe_source_parameters._redact_sensitive(
                 value["source_parameters"]
             )
         )
@@ -167,7 +167,7 @@ def redact_sensitive(value: DescribePipeResponse) -> dict[str, Any]:
         import capo_pipes.types.pipe_enrichment_parameters
 
         out["enrichment_parameters"] = (
-            capo_pipes.types.pipe_enrichment_parameters.redact_sensitive(
+            capo_pipes.types.pipe_enrichment_parameters._redact_sensitive(
                 value["enrichment_parameters"]
             )
         )
@@ -175,12 +175,12 @@ def redact_sensitive(value: DescribePipeResponse) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_parameters
 
         out["target_parameters"] = (
-            capo_pipes.types.pipe_target_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_parameters._redact_sensitive(
                 value["target_parameters"]
             )
         )
     if "tags" in value:
         import capo_pipes.types.tag_map
 
-        out["tags"] = capo_pipes.types.tag_map.redact_sensitive(value["tags"])
+        out["tags"] = capo_pipes.types.tag_map._redact_sensitive(value["tags"])
     return out

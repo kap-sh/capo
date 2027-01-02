@@ -17,7 +17,7 @@ class PredictedAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredictedAction:
+def _deserialize_json(data: dict) -> PredictedAction:
     out: PredictedAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:
         out["action_id"] = data["actionId"]

@@ -13,9 +13,9 @@ Partition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Partition) -> str:
+def _serialize_json(value: Partition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Partition:
+def _deserialize_json(data: str) -> Partition:
     return cast(Partition, data)

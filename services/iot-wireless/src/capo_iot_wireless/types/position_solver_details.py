@@ -16,13 +16,13 @@ class PositionSolverDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PositionSolverDetails:
+def _deserialize_json(data: dict) -> PositionSolverDetails:
     out: PositionSolverDetails = {}  # type: ignore[typeddict-item]
     if data.get("SemtechGnss") is not None:
         import capo_iot_wireless.types.semtech_gnss_detail
 
         out["semtech_gnss"] = (
-            capo_iot_wireless.types.semtech_gnss_detail.deserialize_json(
+            capo_iot_wireless.types.semtech_gnss_detail._deserialize_json(
                 data["SemtechGnss"]
             )
         )

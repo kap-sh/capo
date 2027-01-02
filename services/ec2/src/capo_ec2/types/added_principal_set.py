@@ -11,19 +11,19 @@ AddedPrincipalSet: TypeAlias = list["capo_ec2.types.added_principal.AddedPrincip
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AddedPrincipalSet:
+def _deserialize_ec2_query(el: Element) -> AddedPrincipalSet:
     import capo_ec2.types.added_principal
 
     out: AddedPrincipalSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.added_principal.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.added_principal._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AddedPrincipalSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AddedPrincipalSet:
     import capo_ec2.types.added_principal
 
     out: AddedPrincipalSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.added_principal.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.added_principal._deserialize_ec2_query(child))
     return out

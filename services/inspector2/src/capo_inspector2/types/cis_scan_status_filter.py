@@ -19,14 +19,16 @@ class CisScanStatusFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanStatusFilter) -> dict:
+def _serialize_json(value: CisScanStatusFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.cis_scan_status_comparison
 
-    out["comparison"] = capo_inspector2.types.cis_scan_status_comparison.serialize_json(
-        value["comparison"]
+    out["comparison"] = (
+        capo_inspector2.types.cis_scan_status_comparison._serialize_json(
+            value["comparison"]
+        )
     )
     import capo_inspector2.types.cis_scan_status
 
-    out["value"] = capo_inspector2.types.cis_scan_status.serialize_json(value["value"])
+    out["value"] = capo_inspector2.types.cis_scan_status._serialize_json(value["value"])
     return out

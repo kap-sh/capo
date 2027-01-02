@@ -64,7 +64,7 @@ class GetProfileObjectTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileObjectTypeResponse:
+def _deserialize_json(data: dict) -> GetProfileObjectTypeResponse:
     out: GetProfileObjectTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObjectTypeName") is not None:
         out["object_type_name"] = data["ObjectTypeName"]
@@ -99,39 +99,39 @@ def deserialize_json(data: dict) -> GetProfileObjectTypeResponse:
     if data.get("Fields") is not None:
         import capo_customer_profiles.types.field_map
 
-        out["fields"] = capo_customer_profiles.types.field_map.deserialize_json(
+        out["fields"] = capo_customer_profiles.types.field_map._deserialize_json(
             data["Fields"]
         )
     if data.get("Keys") is not None:
         import capo_customer_profiles.types.key_map
 
-        out["keys"] = capo_customer_profiles.types.key_map.deserialize_json(
+        out["keys"] = capo_customer_profiles.types.key_map._deserialize_json(
             data["Keys"]
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetProfileObjectTypeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileObjectTypeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

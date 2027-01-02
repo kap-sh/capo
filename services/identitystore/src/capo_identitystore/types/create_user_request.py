@@ -79,7 +79,7 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     if "user_name" in value:
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     if "name" in value:
         import capo_identitystore.types.name
 
-        out["Name"] = capo_identitystore.types.name.serialize_aws_json_1_1(
+        out["Name"] = capo_identitystore.types.name._serialize_aws_json_1_1(
             value["name"]
         )
     if "display_name" in value:
@@ -99,20 +99,20 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     if "emails" in value:
         import capo_identitystore.types.emails
 
-        out["Emails"] = capo_identitystore.types.emails.serialize_aws_json_1_1(
+        out["Emails"] = capo_identitystore.types.emails._serialize_aws_json_1_1(
             value["emails"]
         )
     if "addresses" in value:
         import capo_identitystore.types.addresses
 
-        out["Addresses"] = capo_identitystore.types.addresses.serialize_aws_json_1_1(
+        out["Addresses"] = capo_identitystore.types.addresses._serialize_aws_json_1_1(
             value["addresses"]
         )
     if "phone_numbers" in value:
         import capo_identitystore.types.phone_numbers
 
         out["PhoneNumbers"] = (
-            capo_identitystore.types.phone_numbers.serialize_aws_json_1_1(
+            capo_identitystore.types.phone_numbers._serialize_aws_json_1_1(
                 value["phone_numbers"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     if "photos" in value:
         import capo_identitystore.types.photos
 
-        out["Photos"] = capo_identitystore.types.photos.serialize_aws_json_1_1(
+        out["Photos"] = capo_identitystore.types.photos._serialize_aws_json_1_1(
             value["photos"]
         )
     if "website" in value:
@@ -139,26 +139,26 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     if "roles" in value:
         import capo_identitystore.types.roles
 
-        out["Roles"] = capo_identitystore.types.roles.serialize_aws_json_1_1(
+        out["Roles"] = capo_identitystore.types.roles._serialize_aws_json_1_1(
             value["roles"]
         )
     if "extensions" in value:
         import capo_identitystore.types.extensions
 
-        out["Extensions"] = capo_identitystore.types.extensions.serialize_aws_json_1_1(
+        out["Extensions"] = capo_identitystore.types.extensions._serialize_aws_json_1_1(
             value["extensions"]
         )
     return out
 
 
-def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_name" in value:
         out["user_name"] = "*** Sensitive Data Redacted ***"
     if "name" in value:
         import capo_identitystore.types.name
 
-        out["name"] = capo_identitystore.types.name.redact_sensitive(value["name"])
+        out["name"] = capo_identitystore.types.name._redact_sensitive(value["name"])
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"
     if "nick_name" in value:
@@ -168,19 +168,19 @@ def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     if "emails" in value:
         import capo_identitystore.types.emails
 
-        out["emails"] = capo_identitystore.types.emails.redact_sensitive(
+        out["emails"] = capo_identitystore.types.emails._redact_sensitive(
             value["emails"]
         )
     if "addresses" in value:
         import capo_identitystore.types.addresses
 
-        out["addresses"] = capo_identitystore.types.addresses.redact_sensitive(
+        out["addresses"] = capo_identitystore.types.addresses._redact_sensitive(
             value["addresses"]
         )
     if "phone_numbers" in value:
         import capo_identitystore.types.phone_numbers
 
-        out["phone_numbers"] = capo_identitystore.types.phone_numbers.redact_sensitive(
+        out["phone_numbers"] = capo_identitystore.types.phone_numbers._redact_sensitive(
             value["phone_numbers"]
         )
     if "user_type" in value:
@@ -196,7 +196,7 @@ def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     if "photos" in value:
         import capo_identitystore.types.photos
 
-        out["photos"] = capo_identitystore.types.photos.redact_sensitive(
+        out["photos"] = capo_identitystore.types.photos._redact_sensitive(
             value["photos"]
         )
     if "website" in value:
@@ -206,5 +206,5 @@ def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     if "roles" in value:
         import capo_identitystore.types.roles
 
-        out["roles"] = capo_identitystore.types.roles.redact_sensitive(value["roles"])
+        out["roles"] = capo_identitystore.types.roles._redact_sensitive(value["roles"])
     return out

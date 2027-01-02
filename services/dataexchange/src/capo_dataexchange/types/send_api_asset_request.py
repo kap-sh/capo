@@ -31,7 +31,7 @@ class SendApiAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendApiAssetRequest) -> dict:
+def _serialize_json(value: SendApiAssetRequest) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]

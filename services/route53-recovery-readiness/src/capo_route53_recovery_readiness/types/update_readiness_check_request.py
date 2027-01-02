@@ -18,7 +18,7 @@ class UpdateReadinessCheckRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReadinessCheckRequest) -> dict:
+def _serialize_json(value: UpdateReadinessCheckRequest) -> dict:
     out: dict = {}
     if "resource_set_name" in value:
         out["resourceSetName"] = value["resource_set_name"]

@@ -21,13 +21,13 @@ class DataMigrationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataMigrationSettings) -> dict:
+def _serialize_json(value: DataMigrationSettings) -> dict:
     out: dict = {}
     if "maintenance_settings" in value:
         import capo_s3tables.types.maintenance_settings
 
         out["maintenanceSettings"] = (
-            capo_s3tables.types.maintenance_settings.serialize_json(
+            capo_s3tables.types.maintenance_settings._serialize_json(
                 value["maintenance_settings"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: DataMigrationSettings) -> dict:
         import capo_s3tables.types.migration_policies
 
         out["migrationPolicies"] = (
-            capo_s3tables.types.migration_policies.serialize_json(
+            capo_s3tables.types.migration_policies._serialize_json(
                 value["migration_policies"]
             )
         )

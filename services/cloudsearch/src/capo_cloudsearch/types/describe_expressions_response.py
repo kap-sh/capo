@@ -16,14 +16,14 @@ class DescribeExpressionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeExpressionsResponse:
+def _deserialize_query(el: Element) -> DescribeExpressionsResponse:
     out: DescribeExpressionsResponse = {}  # type: ignore[typeddict-item]
     child_expressions = el.find("Expressions")
     if child_expressions is not None:
         import capo_cloudsearch.types.expression_status_list
 
         out["expressions"] = (
-            capo_cloudsearch.types.expression_status_list.deserialize_query(
+            capo_cloudsearch.types.expression_status_list._deserialize_query(
                 child_expressions
             )
         )

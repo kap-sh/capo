@@ -118,7 +118,7 @@ class AsyncKinesisVideoWebRTCStorageClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncKinesisVideoWebRTCStorageClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -187,7 +187,7 @@ class AsyncKinesisVideoWebRTCStorageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("JoinStorageSession")
         )
         input_: capo_kinesis_video_webrtc_storage.types.join_storage_session_input.JoinStorageSessionInput = {
@@ -236,7 +236,7 @@ class AsyncKinesisVideoWebRTCStorageClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("JoinStorageSessionAsViewer")
         )
         input_: capo_kinesis_video_webrtc_storage.types.join_storage_session_as_viewer_input.JoinStorageSessionAsViewerInput = {

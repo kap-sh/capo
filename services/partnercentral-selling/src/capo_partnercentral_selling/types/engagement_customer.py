@@ -25,32 +25,34 @@ class EngagementCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementCustomer) -> dict:
+def _serialize_aws_json_1_0(value: EngagementCustomer) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.industry
 
-    out["Industry"] = capo_partnercentral_selling.types.industry.serialize_aws_json_1_0(
-        value["industry"]
+    out["Industry"] = (
+        capo_partnercentral_selling.types.industry._serialize_aws_json_1_0(
+            value["industry"]
+        )
     )
     out["CompanyName"] = value["company_name"]
     out["WebsiteUrl"] = value["website_url"]
     import capo_partnercentral_selling.types.country_code
 
     out["CountryCode"] = (
-        capo_partnercentral_selling.types.country_code.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.country_code._serialize_aws_json_1_0(
             value["country_code"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EngagementCustomer:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementCustomer:
     out: EngagementCustomer = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:
         import capo_partnercentral_selling.types.industry
 
         out["industry"] = (
-            capo_partnercentral_selling.types.industry.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._deserialize_aws_json_1_0(
                 data["Industry"]
             )
         )
@@ -72,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementCustomer:
         import capo_partnercentral_selling.types.country_code
 
         out["country_code"] = (
-            capo_partnercentral_selling.types.country_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._deserialize_aws_json_1_0(
                 data["CountryCode"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementCustomer:
     return out
 
 
-def redact_sensitive(value: EngagementCustomer) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementCustomer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"

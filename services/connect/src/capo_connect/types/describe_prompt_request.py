@@ -17,6 +17,6 @@ class DescribePromptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePromptRequest) -> dict:
+def _serialize_json(value: DescribePromptRequest) -> dict:
     out: dict = {}
     return out

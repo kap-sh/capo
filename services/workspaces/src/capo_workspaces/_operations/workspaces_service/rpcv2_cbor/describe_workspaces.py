@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParameterValuesException":
-            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException.from_cbor(
+            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException._from_cbor(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_workspaces.errors.resource_unavailable_exception.ResourceUnavailableException.from_cbor(
+            raise capo_workspaces.errors.resource_unavailable_exception.ResourceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult:
     out: capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult = (
-        capo_workspaces.types.describe_workspaces_result.deserialize_cbor(
+        capo_workspaces.types.describe_workspaces_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult:
     out: capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult = (
-        capo_workspaces.types.describe_workspaces_result.deserialize_cbor(
+        capo_workspaces.types.describe_workspaces_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_workspaces.types.describe_workspaces_request.serialize_cbor(input_)
+        capo_workspaces.types.describe_workspaces_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

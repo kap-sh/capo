@@ -17,12 +17,12 @@ class GetMLTransformsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMLTransformsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetMLTransformsResponse:
     out: GetMLTransformsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Transforms") is not None:
         import capo_glue.types.transform_list
 
-        out["transforms"] = capo_glue.types.transform_list.deserialize_aws_json_1_1(
+        out["transforms"] = capo_glue.types.transform_list._deserialize_aws_json_1_1(
             data["Transforms"]
         )
     else:

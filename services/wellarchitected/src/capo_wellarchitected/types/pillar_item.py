@@ -17,23 +17,23 @@ class PillarItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PillarItem) -> dict:
+def _serialize_json(value: PillarItem) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.pillar
 
-    out["pillar"] = capo_wellarchitected.types.pillar.serialize_json(value["pillar"])
+    out["pillar"] = capo_wellarchitected.types.pillar._serialize_json(value["pillar"])
     import capo_wellarchitected.types.item_ids
 
-    out["ids"] = capo_wellarchitected.types.item_ids.serialize_json(value["ids"])
+    out["ids"] = capo_wellarchitected.types.item_ids._serialize_json(value["ids"])
     return out
 
 
-def deserialize_json(data: dict) -> PillarItem:
+def _deserialize_json(data: dict) -> PillarItem:
     out: PillarItem = {}  # type: ignore[typeddict-item]
     if data.get("pillar") is not None:
         import capo_wellarchitected.types.pillar
 
-        out["pillar"] = capo_wellarchitected.types.pillar.deserialize_json(
+        out["pillar"] = capo_wellarchitected.types.pillar._deserialize_json(
             data["pillar"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PillarItem:
     if data.get("ids") is not None:
         import capo_wellarchitected.types.item_ids
 
-        out["ids"] = capo_wellarchitected.types.item_ids.deserialize_json(data["ids"])
+        out["ids"] = capo_wellarchitected.types.item_ids._deserialize_json(data["ids"])
     else:
         out["ids"] = []
     return out

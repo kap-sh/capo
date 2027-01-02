@@ -18,7 +18,7 @@ class AwsRdsDbOptionGroupMembership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbOptionGroupMembership) -> dict:
+def _serialize_json(value: AwsRdsDbOptionGroupMembership) -> dict:
     out: dict = {}
     if "option_group_name" in value:
         out["OptionGroupName"] = value["option_group_name"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsRdsDbOptionGroupMembership) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbOptionGroupMembership:
+def _deserialize_json(data: dict) -> AwsRdsDbOptionGroupMembership:
     out: AwsRdsDbOptionGroupMembership = {}  # type: ignore[typeddict-item]
     if data.get("OptionGroupName") is not None:
         out["option_group_name"] = data["OptionGroupName"]

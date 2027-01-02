@@ -11,7 +11,7 @@ TaskInstanceSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> TaskInstanceSummaries:
+def _deserialize_aws_json_1_0(data: list) -> TaskInstanceSummaries:
     import capo_mwaa_serverless.types.task_instance_summary
 
     out: TaskInstanceSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> TaskInstanceSummaries:
         if item is None:
             continue
         out.append(
-            capo_mwaa_serverless.types.task_instance_summary.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.task_instance_summary._deserialize_aws_json_1_0(
                 item
             )
         )

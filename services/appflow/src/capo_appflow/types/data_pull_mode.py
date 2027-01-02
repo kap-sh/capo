@@ -9,9 +9,9 @@ DataPullMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPullMode) -> str:
+def _serialize_json(value: DataPullMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataPullMode:
+def _deserialize_json(data: str) -> DataPullMode:
     return cast(DataPullMode, data)

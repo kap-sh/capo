@@ -13,23 +13,23 @@ AccountsWithRestoreAccessList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountsWithRestoreAccessList:
+def _deserialize_query(el: Element) -> AccountsWithRestoreAccessList:
     import capo_redshift.types.account_with_restore_access
 
     out: AccountsWithRestoreAccessList = []
     for child in el.findall("AccountWithRestoreAccess"):
         out.append(
-            capo_redshift.types.account_with_restore_access.deserialize_query(child)
+            capo_redshift.types.account_with_restore_access._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AccountsWithRestoreAccessList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AccountsWithRestoreAccessList:
     import capo_redshift.types.account_with_restore_access
 
     out: AccountsWithRestoreAccessList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.account_with_restore_access.deserialize_query(child)
+            capo_redshift.types.account_with_restore_access._deserialize_query(child)
         )
     return out

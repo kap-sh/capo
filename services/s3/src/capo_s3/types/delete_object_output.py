@@ -21,6 +21,6 @@ class DeleteObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteObjectOutput:
+def _deserialize_xml(el: Element) -> DeleteObjectOutput:
     out: DeleteObjectOutput = {}  # type: ignore[typeddict-item]
     return out

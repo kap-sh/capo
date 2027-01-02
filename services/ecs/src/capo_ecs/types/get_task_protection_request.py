@@ -17,11 +17,13 @@ class GetTaskProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTaskProtectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTaskProtectionRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     if "tasks" in value:
         import capo_ecs.types.string_list
 
-        out["tasks"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["tasks"])
+        out["tasks"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
+            value["tasks"]
+        )
     return out

@@ -24,13 +24,13 @@ class StartSigningJobParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSigningJobParameter) -> dict:
+def _serialize_json(value: StartSigningJobParameter) -> dict:
     out: dict = {}
     if "signing_profile_parameter" in value:
         import capo_iot.types.signing_profile_parameter
 
         out["signingProfileParameter"] = (
-            capo_iot.types.signing_profile_parameter.serialize_json(
+            capo_iot.types.signing_profile_parameter._serialize_json(
                 value["signing_profile_parameter"]
             )
         )
@@ -39,19 +39,19 @@ def serialize_json(value: StartSigningJobParameter) -> dict:
     if "destination" in value:
         import capo_iot.types.destination
 
-        out["destination"] = capo_iot.types.destination.serialize_json(
+        out["destination"] = capo_iot.types.destination._serialize_json(
             value["destination"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StartSigningJobParameter:
+def _deserialize_json(data: dict) -> StartSigningJobParameter:
     out: StartSigningJobParameter = {}  # type: ignore[typeddict-item]
     if data.get("signingProfileParameter") is not None:
         import capo_iot.types.signing_profile_parameter
 
         out["signing_profile_parameter"] = (
-            capo_iot.types.signing_profile_parameter.deserialize_json(
+            capo_iot.types.signing_profile_parameter._deserialize_json(
                 data["signingProfileParameter"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> StartSigningJobParameter:
     if data.get("destination") is not None:
         import capo_iot.types.destination
 
-        out["destination"] = capo_iot.types.destination.deserialize_json(
+        out["destination"] = capo_iot.types.destination._deserialize_json(
             data["destination"]
         )
     return out

@@ -19,13 +19,15 @@ class ExperimentDefinitions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentDefinitions:
+def _deserialize_json(data: dict) -> ExperimentDefinitions:
     out: ExperimentDefinitions = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_appconfig.types.experiment_definition_list
 
-        out["items"] = capo_appconfig.types.experiment_definition_list.deserialize_json(
-            data["Items"]
+        out["items"] = (
+            capo_appconfig.types.experiment_definition_list._deserialize_json(
+                data["Items"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

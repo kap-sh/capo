@@ -19,7 +19,7 @@ class ClusterNetworkSettingsCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterNetworkSettingsCreateRequest) -> dict:
+def _serialize_json(value: ClusterNetworkSettingsCreateRequest) -> dict:
     out: dict = {}
     if "default_route" in value:
         out["defaultRoute"] = value["default_route"]
@@ -27,7 +27,7 @@ def serialize_json(value: ClusterNetworkSettingsCreateRequest) -> dict:
         import capo_medialive.types.__list_of_interface_mapping_create_request
 
         out["interfaceMappings"] = (
-            capo_medialive.types.__list_of_interface_mapping_create_request.serialize_json(
+            capo_medialive.types.__list_of_interface_mapping_create_request._serialize_json(
                 value["interface_mappings"]
             )
         )

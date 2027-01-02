@@ -24,7 +24,7 @@ class DescribeConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConnectionsRequest) -> dict:
     out: dict = {}
     if "connection_id" in value:
         out["connectionId"] = value["connection_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: DescribeConnectionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionsRequest) -> dict:
+def _serialize_cbor(value: DescribeConnectionsRequest) -> dict:
     out: dict = {}
     if "connection_id" in value:
         out["connectionId"] = value["connection_id"]

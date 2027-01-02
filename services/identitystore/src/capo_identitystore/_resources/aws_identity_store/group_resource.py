@@ -99,11 +99,11 @@ class GroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.create_group_request
 
-            return capo_identitystore.types.create_group_request.redact_sensitive(
+            return capo_identitystore.types.create_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGroup", redact_input=_redact_input),
         )
@@ -164,11 +164,11 @@ class GroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.describe_group_response
 
-            return capo_identitystore.types.describe_group_response.redact_sensitive(
+            return capo_identitystore.types.describe_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeGroup", redact_output=_redact_output),
         )
@@ -229,7 +229,7 @@ class GroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_identitystore.types.update_group_request.UpdateGroupRequest = {
@@ -289,7 +289,7 @@ class GroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_identitystore.types.delete_group_request.DeleteGroupRequest = {
@@ -352,18 +352,20 @@ class GroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_groups_request
 
-            return capo_identitystore.types.list_groups_request.redact_sensitive(input_)
+            return capo_identitystore.types.list_groups_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_identitystore.types.list_groups_response.ListGroupsResponse",
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_groups_response
 
-            return capo_identitystore.types.list_groups_response.redact_sensitive(
+            return capo_identitystore.types.list_groups_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListGroups", redact_input=_redact_input, redact_output=_redact_output
@@ -428,11 +430,11 @@ class GroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.get_group_id_request
 
-            return capo_identitystore.types.get_group_id_request.redact_sensitive(
+            return capo_identitystore.types.get_group_id_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGroupId", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.get_group_id_request.GetGroupIdRequest = {
@@ -503,11 +505,11 @@ class AsyncGroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.create_group_request
 
-            return capo_identitystore.types.create_group_request.redact_sensitive(
+            return capo_identitystore.types.create_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGroup", redact_input=_redact_input),
         )
@@ -569,11 +571,11 @@ class AsyncGroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.describe_group_response
 
-            return capo_identitystore.types.describe_group_response.redact_sensitive(
+            return capo_identitystore.types.describe_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeGroup", redact_output=_redact_output),
         )
@@ -635,7 +637,7 @@ class AsyncGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_identitystore.types.update_group_request.UpdateGroupRequest = {
@@ -696,7 +698,7 @@ class AsyncGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_identitystore.types.delete_group_request.DeleteGroupRequest = {
@@ -760,18 +762,20 @@ class AsyncGroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_groups_request
 
-            return capo_identitystore.types.list_groups_request.redact_sensitive(input_)
+            return capo_identitystore.types.list_groups_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_identitystore.types.list_groups_response.ListGroupsResponse",
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_groups_response
 
-            return capo_identitystore.types.list_groups_response.redact_sensitive(
+            return capo_identitystore.types.list_groups_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListGroups", redact_input=_redact_input, redact_output=_redact_output
@@ -837,11 +841,11 @@ class AsyncGroupResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.get_group_id_request
 
-            return capo_identitystore.types.get_group_id_request.redact_sensitive(
+            return capo_identitystore.types.get_group_id_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGroupId", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.get_group_id_request.GetGroupIdRequest = {

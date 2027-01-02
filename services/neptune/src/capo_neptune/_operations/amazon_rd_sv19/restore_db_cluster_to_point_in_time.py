@@ -57,75 +57,75 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterAlreadyExistsFault":
-            raise capo_neptune.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault.from_query(
+            raise capo_neptune.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterParameterGroupNotFound":
-            raise capo_neptune.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterQuotaExceededFault":
-            raise capo_neptune.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault.from_query(
+            raise capo_neptune.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterSnapshotNotFoundFault":
-            raise capo_neptune.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupNotFoundFault":
-            raise capo_neptune.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBClusterCapacityFault":
-            raise capo_neptune.errors.insufficient_db_cluster_capacity_fault.InsufficientDBClusterCapacityFault.from_query(
+            raise capo_neptune.errors.insufficient_db_cluster_capacity_fault.InsufficientDBClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientStorageClusterCapacity":
-            raise capo_neptune.errors.insufficient_storage_cluster_capacity_fault.InsufficientStorageClusterCapacityFault.from_query(
+            raise capo_neptune.errors.insufficient_storage_cluster_capacity_fault.InsufficientStorageClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterSnapshotStateFault":
-            raise capo_neptune.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSnapshotState":
-            raise capo_neptune.errors.invalid_db_snapshot_state_fault.InvalidDBSnapshotStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_snapshot_state_fault.InvalidDBSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidRestoreFault":
-            raise capo_neptune.errors.invalid_restore_fault.InvalidRestoreFault.from_query(
+            raise capo_neptune.errors.invalid_restore_fault.InvalidRestoreFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_neptune.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_neptune.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_neptune.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_neptune.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_neptune.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_neptune.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case "NetworkTypeNotSupported":
-            raise capo_neptune.errors.network_type_not_supported_fault.NetworkTypeNotSupportedFault.from_query(
+            raise capo_neptune.errors.network_type_not_supported_fault.NetworkTypeNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "OptionGroupNotFoundFault":
-            raise capo_neptune.errors.option_group_not_found_fault.OptionGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.option_group_not_found_fault.OptionGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "StorageQuotaExceeded":
-            raise capo_neptune.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault.from_query(
+            raise capo_neptune.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -137,7 +137,7 @@ def handle_response(
 ) -> capo_neptune.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult:
     root = fromstring(response.read())
     result = root.find("RestoreDBClusterToPointInTimeResult")
-    out: capo_neptune.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult = capo_neptune.types.restore_db_cluster_to_point_in_time_result.deserialize_query(
+    out: capo_neptune.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult = capo_neptune.types.restore_db_cluster_to_point_in_time_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -148,7 +148,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult:
     root = fromstring(await response.aread())
     result = root.find("RestoreDBClusterToPointInTimeResult")
-    out: capo_neptune.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult = capo_neptune.types.restore_db_cluster_to_point_in_time_result.deserialize_query(
+    out: capo_neptune.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult = capo_neptune.types.restore_db_cluster_to_point_in_time_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -200,7 +200,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RestoreDBClusterToPointInTime"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.restore_db_cluster_to_point_in_time_message.serialize_query(
+    capo_neptune.types.restore_db_cluster_to_point_in_time_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

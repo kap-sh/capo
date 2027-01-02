@@ -36,13 +36,13 @@ class InvalidFirewallReasons(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidFirewallReasons:
+def _deserialize_json(data: dict) -> InvalidFirewallReasons:
     out: InvalidFirewallReasons = {}  # type: ignore[typeddict-item]
     if data.get("incorrectSingleValueConfigurations") is not None:
         import capo_network_security_manager.types.configuration_issue_list
 
         out["incorrect_single_value_configurations"] = (
-            capo_network_security_manager.types.configuration_issue_list.deserialize_json(
+            capo_network_security_manager.types.configuration_issue_list._deserialize_json(
                 data["incorrectSingleValueConfigurations"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> InvalidFirewallReasons:
         import capo_network_security_manager.types.configuration_issue_list
 
         out["missing_appendable_configuration_values"] = (
-            capo_network_security_manager.types.configuration_issue_list.deserialize_json(
+            capo_network_security_manager.types.configuration_issue_list._deserialize_json(
                 data["missingAppendableConfigurationValues"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> InvalidFirewallReasons:
         import capo_network_security_manager.types.configuration_issue_list
 
         out["unexpected_appendable_configuration_values"] = (
-            capo_network_security_manager.types.configuration_issue_list.deserialize_json(
+            capo_network_security_manager.types.configuration_issue_list._deserialize_json(
                 data["unexpectedAppendableConfigurationValues"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> InvalidFirewallReasons:
         import capo_network_security_manager.types.configuration_issue_list
 
         out["incorrect_appendable_configuration_order"] = (
-            capo_network_security_manager.types.configuration_issue_list.deserialize_json(
+            capo_network_security_manager.types.configuration_issue_list._deserialize_json(
                 data["incorrectAppendableConfigurationOrder"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> InvalidFirewallReasons:
         import capo_network_security_manager.types.configuration_issue_list
 
         out["missing_mergeable_configuration_values"] = (
-            capo_network_security_manager.types.configuration_issue_list.deserialize_json(
+            capo_network_security_manager.types.configuration_issue_list._deserialize_json(
                 data["missingMergeableConfigurationValues"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> InvalidFirewallReasons:
         import capo_network_security_manager.types.configuration_issue_list
 
         out["unexpected_mergeable_configuration_values"] = (
-            capo_network_security_manager.types.configuration_issue_list.deserialize_json(
+            capo_network_security_manager.types.configuration_issue_list._deserialize_json(
                 data["unexpectedMergeableConfigurationValues"]
             )
         )

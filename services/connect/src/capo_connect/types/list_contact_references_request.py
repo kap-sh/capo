@@ -23,6 +23,6 @@ class ListContactReferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactReferencesRequest) -> dict:
+def _serialize_json(value: ListContactReferencesRequest) -> dict:
     out: dict = {}
     return out

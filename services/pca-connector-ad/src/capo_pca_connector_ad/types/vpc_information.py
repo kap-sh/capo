@@ -21,33 +21,33 @@ class VpcInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInformation) -> dict:
+def _serialize_json(value: VpcInformation) -> dict:
     out: dict = {}
     if "ip_address_type" in value:
         import capo_pca_connector_ad.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_pca_connector_ad.types.ip_address_type.serialize_json(
+            capo_pca_connector_ad.types.ip_address_type._serialize_json(
                 value["ip_address_type"]
             )
         )
     import capo_pca_connector_ad.types.security_group_id_list
 
     out["SecurityGroupIds"] = (
-        capo_pca_connector_ad.types.security_group_id_list.serialize_json(
+        capo_pca_connector_ad.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VpcInformation:
+def _deserialize_json(data: dict) -> VpcInformation:
     out: VpcInformation = {}  # type: ignore[typeddict-item]
     if data.get("IpAddressType") is not None:
         import capo_pca_connector_ad.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_pca_connector_ad.types.ip_address_type.deserialize_json(
+            capo_pca_connector_ad.types.ip_address_type._deserialize_json(
                 data["IpAddressType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> VpcInformation:
         import capo_pca_connector_ad.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_pca_connector_ad.types.security_group_id_list.deserialize_json(
+            capo_pca_connector_ad.types.security_group_id_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )

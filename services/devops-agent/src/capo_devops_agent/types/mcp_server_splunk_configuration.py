@@ -8,11 +8,11 @@ class MCPServerSplunkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerSplunkConfiguration) -> dict:
+def _serialize_json(value: MCPServerSplunkConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerSplunkConfiguration:
+def _deserialize_json(data: dict) -> MCPServerSplunkConfiguration:
     out: MCPServerSplunkConfiguration = {}  # type: ignore[typeddict-item]
     return out

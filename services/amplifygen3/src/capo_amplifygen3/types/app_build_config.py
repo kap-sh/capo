@@ -15,7 +15,7 @@ class AppBuildConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppBuildConfig:
+def _deserialize_json(data: dict) -> AppBuildConfig:
     out: AppBuildConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstallCommand") is not None:
         out["install_command"] = data["InstallCommand"]

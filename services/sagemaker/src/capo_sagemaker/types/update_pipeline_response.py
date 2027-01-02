@@ -19,7 +19,7 @@ class UpdatePipelineResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePipelineResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePipelineResponse:
     out: UpdatePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:
         out["pipeline_arn"] = data["PipelineArn"]

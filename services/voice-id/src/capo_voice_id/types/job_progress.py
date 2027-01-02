@@ -14,7 +14,7 @@ class JobProgress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> JobProgress:
+def _deserialize_aws_json_1_0(data: dict) -> JobProgress:
     out: JobProgress = {}  # type: ignore[typeddict-item]
     if data.get("PercentComplete") is not None:
         out["percent_complete"] = data["PercentComplete"]

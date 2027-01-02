@@ -19,12 +19,12 @@ class EngineModeStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EngineModeStatus:
+def _deserialize_json(data: dict) -> EngineModeStatus:
     out: EngineModeStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.engine_mode
 
-        out["options"] = capo_opensearch.types.engine_mode.deserialize_json(
+        out["options"] = capo_opensearch.types.engine_mode._deserialize_json(
             data["Options"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> EngineModeStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

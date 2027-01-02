@@ -49,7 +49,7 @@ class GetPartnershipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPartnershipResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPartnershipResponse:
     out: GetPartnershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnershipResponse:
         import capo_b2bi.types.partnership_capabilities
 
         out["capabilities"] = (
-            capo_b2bi.types.partnership_capabilities.deserialize_aws_json_1_0(
+            capo_b2bi.types.partnership_capabilities._deserialize_aws_json_1_0(
                 data["capabilities"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnershipResponse:
         import capo_b2bi.types.capability_options
 
         out["capability_options"] = (
-            capo_b2bi.types.capability_options.deserialize_aws_json_1_0(
+            capo_b2bi.types.capability_options._deserialize_aws_json_1_0(
                 data["capabilityOptions"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnershipResponse:
     if data.get("createdAt") is not None:
         import capo_b2bi.types.created_date
 
-        out["created_at"] = capo_b2bi.types.created_date.deserialize_aws_json_1_0(
+        out["created_at"] = capo_b2bi.types.created_date._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     else:
@@ -100,13 +100,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnershipResponse:
     if data.get("modifiedAt") is not None:
         import capo_b2bi.types.modified_date
 
-        out["modified_at"] = capo_b2bi.types.modified_date.deserialize_aws_json_1_0(
+        out["modified_at"] = capo_b2bi.types.modified_date._deserialize_aws_json_1_0(
             data["modifiedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetPartnershipResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPartnershipResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

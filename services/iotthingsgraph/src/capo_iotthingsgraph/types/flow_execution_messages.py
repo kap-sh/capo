@@ -11,7 +11,7 @@ FlowExecutionMessages: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FlowExecutionMessages:
+def _deserialize_aws_json_1_1(data: list) -> FlowExecutionMessages:
     import capo_iotthingsgraph.types.flow_execution_message
 
     out: FlowExecutionMessages = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FlowExecutionMessages:
         if item is None:
             continue
         out.append(
-            capo_iotthingsgraph.types.flow_execution_message.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_execution_message._deserialize_aws_json_1_1(
                 item
             )
         )

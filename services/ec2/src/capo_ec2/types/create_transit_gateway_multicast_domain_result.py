@@ -18,14 +18,14 @@ class CreateTransitGatewayMulticastDomainResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateTransitGatewayMulticastDomainResult:
+def _deserialize_ec2_query(el: Element) -> CreateTransitGatewayMulticastDomainResult:
     out: CreateTransitGatewayMulticastDomainResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_multicast_domain = el.find("transitGatewayMulticastDomain")
     if child_transit_gateway_multicast_domain is not None:
         import capo_ec2.types.transit_gateway_multicast_domain
 
         out["transit_gateway_multicast_domain"] = (
-            capo_ec2.types.transit_gateway_multicast_domain.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain._deserialize_ec2_query(
                 child_transit_gateway_multicast_domain
             )
         )

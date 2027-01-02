@@ -8,6 +8,6 @@ class DeleteQueueLimitAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteQueueLimitAssociationResponse:
+def _deserialize_json(data: dict) -> DeleteQueueLimitAssociationResponse:
     out: DeleteQueueLimitAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -21,7 +21,7 @@ class KubernetesClusterRoleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesClusterRoleConfiguration) -> dict:
+def _serialize_json(value: KubernetesClusterRoleConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "external_id" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: KubernetesClusterRoleConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: KubernetesClusterRoleConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KubernetesClusterRoleConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_id" in value:
         out["external_id"] = "*** Sensitive Data Redacted ***"

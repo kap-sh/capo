@@ -24,37 +24,37 @@ class ExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtractionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.bounding_box_configuration
 
     out["BoundingBox"] = (
-        capo_textract.types.bounding_box_configuration.serialize_aws_json_1_1(
+        capo_textract.types.bounding_box_configuration._serialize_aws_json_1_1(
             value["bounding_box"]
         )
     )
     import capo_textract.types.extraction_granularity
 
     out["Granularity"] = (
-        capo_textract.types.extraction_granularity.serialize_aws_json_1_1(
+        capo_textract.types.extraction_granularity._serialize_aws_json_1_1(
             value["granularity"]
         )
     )
     import capo_textract.types.output_format
 
-    out["OutputFormat"] = capo_textract.types.output_format.serialize_aws_json_1_1(
+    out["OutputFormat"] = capo_textract.types.output_format._serialize_aws_json_1_1(
         value["output_format"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExtractionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExtractionConfiguration:
     out: ExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_textract.types.bounding_box_configuration
 
         out["bounding_box"] = (
-            capo_textract.types.bounding_box_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.bounding_box_configuration._deserialize_aws_json_1_1(
                 data["BoundingBox"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractionConfiguration:
         import capo_textract.types.extraction_granularity
 
         out["granularity"] = (
-            capo_textract.types.extraction_granularity.deserialize_aws_json_1_1(
+            capo_textract.types.extraction_granularity._deserialize_aws_json_1_1(
                 data["Granularity"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractionConfiguration:
         import capo_textract.types.output_format
 
         out["output_format"] = (
-            capo_textract.types.output_format.deserialize_aws_json_1_1(
+            capo_textract.types.output_format._deserialize_aws_json_1_1(
                 data["OutputFormat"]
             )
         )
@@ -84,33 +84,33 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtractionConfiguration) -> dict:
+def _serialize_cbor(value: ExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.bounding_box_configuration
 
-    out["BoundingBox"] = capo_textract.types.bounding_box_configuration.serialize_cbor(
+    out["BoundingBox"] = capo_textract.types.bounding_box_configuration._serialize_cbor(
         value["bounding_box"]
     )
     import capo_textract.types.extraction_granularity
 
-    out["Granularity"] = capo_textract.types.extraction_granularity.serialize_cbor(
+    out["Granularity"] = capo_textract.types.extraction_granularity._serialize_cbor(
         value["granularity"]
     )
     import capo_textract.types.output_format
 
-    out["OutputFormat"] = capo_textract.types.output_format.serialize_cbor(
+    out["OutputFormat"] = capo_textract.types.output_format._serialize_cbor(
         value["output_format"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ExtractionConfiguration:
+def _deserialize_cbor(data: dict) -> ExtractionConfiguration:
     out: ExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_textract.types.bounding_box_configuration
 
         out["bounding_box"] = (
-            capo_textract.types.bounding_box_configuration.deserialize_cbor(
+            capo_textract.types.bounding_box_configuration._deserialize_cbor(
                 data["BoundingBox"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_cbor(data: dict) -> ExtractionConfiguration:
         import capo_textract.types.extraction_granularity
 
         out["granularity"] = (
-            capo_textract.types.extraction_granularity.deserialize_cbor(
+            capo_textract.types.extraction_granularity._deserialize_cbor(
                 data["Granularity"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> ExtractionConfiguration:
     if data.get("OutputFormat") is not None:
         import capo_textract.types.output_format
 
-        out["output_format"] = capo_textract.types.output_format.deserialize_cbor(
+        out["output_format"] = capo_textract.types.output_format._deserialize_cbor(
             data["OutputFormat"]
         )
     else:

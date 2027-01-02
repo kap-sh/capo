@@ -52,13 +52,13 @@ class EcsTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcsTaskDetails:
+def _deserialize_json(data: dict) -> EcsTaskDetails:
     out: EcsTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("containers") is not None:
         import capo_batch.types.list_task_container_details
 
         out["containers"] = (
-            capo_batch.types.list_task_container_details.deserialize_json(
+            capo_batch.types.list_task_container_details._deserialize_json(
                 data["containers"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> EcsTaskDetails:
     if data.get("ephemeralStorage") is not None:
         import capo_batch.types.ephemeral_storage
 
-        out["ephemeral_storage"] = capo_batch.types.ephemeral_storage.deserialize_json(
+        out["ephemeral_storage"] = capo_batch.types.ephemeral_storage._deserialize_json(
             data["ephemeralStorage"]
         )
     if data.get("executionRoleArn") is not None:
@@ -86,20 +86,20 @@ def deserialize_json(data: dict) -> EcsTaskDetails:
         import capo_batch.types.network_configuration
 
         out["network_configuration"] = (
-            capo_batch.types.network_configuration.deserialize_json(
+            capo_batch.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
     if data.get("runtimePlatform") is not None:
         import capo_batch.types.runtime_platform
 
-        out["runtime_platform"] = capo_batch.types.runtime_platform.deserialize_json(
+        out["runtime_platform"] = capo_batch.types.runtime_platform._deserialize_json(
             data["runtimePlatform"]
         )
     if data.get("volumes") is not None:
         import capo_batch.types.volumes
 
-        out["volumes"] = capo_batch.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_batch.types.volumes._deserialize_json(data["volumes"])
     if data.get("enableExecuteCommand") is not None:
         out["enable_execute_command"] = data["enableExecuteCommand"]
     if data.get("networkMode") is not None:

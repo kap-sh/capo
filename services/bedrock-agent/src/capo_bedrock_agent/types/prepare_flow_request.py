@@ -14,6 +14,6 @@ class PrepareFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrepareFlowRequest) -> dict:
+def _serialize_json(value: PrepareFlowRequest) -> dict:
     out: dict = {}
     return out

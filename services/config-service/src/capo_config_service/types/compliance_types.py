@@ -11,12 +11,12 @@ ComplianceTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceTypes) -> list:
+def _serialize_aws_json_1_1(value: ComplianceTypes) -> list:
     import capo_config_service.types.compliance_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_config_service.types.compliance_type.serialize_aws_json_1_1(item)
+            capo_config_service.types.compliance_type._serialize_aws_json_1_1(item)
         )
     return out

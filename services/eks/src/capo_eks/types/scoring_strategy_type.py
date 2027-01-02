@@ -10,9 +10,9 @@ ScoringStrategyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringStrategyType) -> str:
+def _serialize_json(value: ScoringStrategyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScoringStrategyType:
+def _deserialize_json(data: str) -> ScoringStrategyType:
     return cast(ScoringStrategyType, data)

@@ -14,7 +14,7 @@ class FilterCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterCondition) -> dict:
+def _serialize_aws_json_1_1(value: FilterCondition) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]

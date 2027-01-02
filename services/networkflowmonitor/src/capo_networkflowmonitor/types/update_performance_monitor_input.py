@@ -26,13 +26,13 @@ class UpdatePerformanceMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePerformanceMonitorInput) -> dict:
+def _serialize_json(value: UpdatePerformanceMonitorInput) -> dict:
     out: dict = {}
     if "targets_to_add" in value:
         import capo_networkflowmonitor.types.performance_monitor_targets
 
         out["targetsToAdd"] = (
-            capo_networkflowmonitor.types.performance_monitor_targets.serialize_json(
+            capo_networkflowmonitor.types.performance_monitor_targets._serialize_json(
                 value["targets_to_add"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdatePerformanceMonitorInput) -> dict:
         import capo_networkflowmonitor.types.performance_monitor_targets
 
         out["targetsToRemove"] = (
-            capo_networkflowmonitor.types.performance_monitor_targets.serialize_json(
+            capo_networkflowmonitor.types.performance_monitor_targets._serialize_json(
                 value["targets_to_remove"]
             )
         )

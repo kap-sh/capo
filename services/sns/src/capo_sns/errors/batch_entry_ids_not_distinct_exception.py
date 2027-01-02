@@ -17,7 +17,7 @@ class BatchEntryIdsNotDistinctException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchEntryIdsNotDistinctException_:
+def _deserialize_query(el: Element) -> BatchEntryIdsNotDistinctException_:
     out: BatchEntryIdsNotDistinctException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class BatchEntryIdsNotDistinctException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "BatchEntryIdsNotDistinctException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

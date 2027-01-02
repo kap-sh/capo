@@ -7,9 +7,9 @@ AutomatedReasoningPolicyBuildDocumentBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildDocumentBlob) -> str:
+def _serialize_json(value: AutomatedReasoningPolicyBuildDocumentBlob) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> AutomatedReasoningPolicyBuildDocumentBlob:
+def _deserialize_json(data: str) -> AutomatedReasoningPolicyBuildDocumentBlob:
     return base64.b64decode(data)

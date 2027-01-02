@@ -28,7 +28,7 @@ class UpdateQAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQAppInput) -> dict:
+def _serialize_json(value: UpdateQAppInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     if "title" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateQAppInput) -> dict:
     if "app_definition" in value:
         import capo_qapps.types.app_definition_input
 
-        out["appDefinition"] = capo_qapps.types.app_definition_input.serialize_json(
+        out["appDefinition"] = capo_qapps.types.app_definition_input._serialize_json(
             value["app_definition"]
         )
     return out

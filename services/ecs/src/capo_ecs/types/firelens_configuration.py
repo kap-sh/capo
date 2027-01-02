@@ -19,31 +19,31 @@ class FirelensConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirelensConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FirelensConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.firelens_configuration_type
 
-    out["type"] = capo_ecs.types.firelens_configuration_type.serialize_aws_json_1_1(
+    out["type"] = capo_ecs.types.firelens_configuration_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "options" in value:
         import capo_ecs.types.firelens_configuration_options_map
 
         out["options"] = (
-            capo_ecs.types.firelens_configuration_options_map.serialize_aws_json_1_1(
+            capo_ecs.types.firelens_configuration_options_map._serialize_aws_json_1_1(
                 value["options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FirelensConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FirelensConfiguration:
     out: FirelensConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.firelens_configuration_type
 
         out["type"] = (
-            capo_ecs.types.firelens_configuration_type.deserialize_aws_json_1_1(
+            capo_ecs.types.firelens_configuration_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirelensConfiguration:
         import capo_ecs.types.firelens_configuration_options_map
 
         out["options"] = (
-            capo_ecs.types.firelens_configuration_options_map.deserialize_aws_json_1_1(
+            capo_ecs.types.firelens_configuration_options_map._deserialize_aws_json_1_1(
                 data["options"]
             )
         )

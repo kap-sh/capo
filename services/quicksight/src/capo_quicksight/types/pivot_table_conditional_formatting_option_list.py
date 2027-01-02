@@ -11,20 +11,20 @@ PivotTableConditionalFormattingOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableConditionalFormattingOptionList) -> list:
+def _serialize_json(value: PivotTableConditionalFormattingOptionList) -> list:
     import capo_quicksight.types.pivot_table_conditional_formatting_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.pivot_table_conditional_formatting_option.serialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> PivotTableConditionalFormattingOptionList:
+def _deserialize_json(data: list) -> PivotTableConditionalFormattingOptionList:
     import capo_quicksight.types.pivot_table_conditional_formatting_option
 
     out: PivotTableConditionalFormattingOptionList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> PivotTableConditionalFormattingOptionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.pivot_table_conditional_formatting_option.deserialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_option._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableConditionalFormattingOptionList) -> list[Any]:
+def _redact_sensitive(value: PivotTableConditionalFormattingOptionList) -> list[Any]:
     import capo_quicksight.types.pivot_table_conditional_formatting_option
 
     return [
-        capo_quicksight.types.pivot_table_conditional_formatting_option.redact_sensitive(
+        capo_quicksight.types.pivot_table_conditional_formatting_option._redact_sensitive(
             item
         )
         for item in value

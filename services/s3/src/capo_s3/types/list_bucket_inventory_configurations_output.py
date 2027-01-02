@@ -27,7 +27,7 @@ class ListBucketInventoryConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListBucketInventoryConfigurationsOutput:
+def _deserialize_xml(el: Element) -> ListBucketInventoryConfigurationsOutput:
     out: ListBucketInventoryConfigurationsOutput = {}  # type: ignore[typeddict-item]
     child_continuation_token = el.find("ContinuationToken")
     if child_continuation_token is not None:
@@ -36,7 +36,7 @@ def deserialize_xml(el: Element) -> ListBucketInventoryConfigurationsOutput:
         import capo_s3.types.inventory_configuration_list
 
         out["inventory_configuration_list"] = (
-            capo_s3.types.inventory_configuration_list.deserialize_xml_flat(
+            capo_s3.types.inventory_configuration_list._deserialize_xml_flat(
                 el, "InventoryConfiguration"
             )
         )
@@ -49,13 +49,13 @@ def deserialize_xml(el: Element) -> ListBucketInventoryConfigurationsOutput:
     return out
 
 
-def redact_sensitive(value: ListBucketInventoryConfigurationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListBucketInventoryConfigurationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inventory_configuration_list" in value:
         import capo_s3.types.inventory_configuration_list
 
         out["inventory_configuration_list"] = (
-            capo_s3.types.inventory_configuration_list.redact_sensitive(
+            capo_s3.types.inventory_configuration_list._redact_sensitive(
                 value["inventory_configuration_list"]
             )
         )

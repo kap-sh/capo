@@ -14,6 +14,6 @@ class GetManagedThingConnectivityDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedThingConnectivityDataRequest) -> dict:
+def _serialize_json(value: GetManagedThingConnectivityDataRequest) -> dict:
     out: dict = {}
     return out

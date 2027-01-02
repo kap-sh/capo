@@ -11,7 +11,7 @@ ValidationWarnings: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ValidationWarnings:
+def _deserialize_aws_json_1_1(data: list) -> ValidationWarnings:
     import capo_data_pipeline.types.validation_warning
 
     out: ValidationWarnings = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ValidationWarnings:
         if item is None:
             continue
         out.append(
-            capo_data_pipeline.types.validation_warning.deserialize_aws_json_1_1(item)
+            capo_data_pipeline.types.validation_warning._deserialize_aws_json_1_1(item)
         )
     return out

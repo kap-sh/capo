@@ -26,24 +26,24 @@ class CustomCode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomCode) -> dict:
+def _serialize_aws_json_1_1(value: CustomCode) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.many_inputs
 
-    out["Inputs"] = capo_glue.types.many_inputs.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.many_inputs._serialize_aws_json_1_1(value["inputs"])
     out["Code"] = value["code"]
     out["ClassName"] = value["class_name"]
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomCode:
+def _deserialize_aws_json_1_1(data: dict) -> CustomCode:
     out: CustomCode = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomCode:
     if data.get("Inputs") is not None:
         import capo_glue.types.many_inputs
 
-        out["inputs"] = capo_glue.types.many_inputs.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.many_inputs._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomCode:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

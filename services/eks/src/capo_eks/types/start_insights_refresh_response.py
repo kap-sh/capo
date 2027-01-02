@@ -17,14 +17,14 @@ class StartInsightsRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartInsightsRefreshResponse:
+def _deserialize_json(data: dict) -> StartInsightsRefreshResponse:
     out: StartInsightsRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("status") is not None:
         import capo_eks.types.insights_refresh_status
 
-        out["status"] = capo_eks.types.insights_refresh_status.deserialize_json(
+        out["status"] = capo_eks.types.insights_refresh_status._deserialize_json(
             data["status"]
         )
     return out

@@ -27,14 +27,14 @@ class TrafficSplitEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficSplitEntry) -> dict:
+def _serialize_json(value: TrafficSplitEntry) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["weight"] = value["weight"]
     import capo_bedrock_agentcore_control.types.configuration_bundle_reference
 
     out["configurationBundle"] = (
-        capo_bedrock_agentcore_control.types.configuration_bundle_reference.serialize_json(
+        capo_bedrock_agentcore_control.types.configuration_bundle_reference._serialize_json(
             value["configuration_bundle"]
         )
     )
@@ -44,14 +44,14 @@ def serialize_json(value: TrafficSplitEntry) -> dict:
         import capo_bedrock_agentcore_control.types.traffic_split_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore_control.types.traffic_split_metadata_map.serialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_metadata_map._serialize_json(
                 value["metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TrafficSplitEntry:
+def _deserialize_json(data: dict) -> TrafficSplitEntry:
     out: TrafficSplitEntry = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> TrafficSplitEntry:
         import capo_bedrock_agentcore_control.types.configuration_bundle_reference
 
         out["configuration_bundle"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_reference.deserialize_json(
+            capo_bedrock_agentcore_control.types.configuration_bundle_reference._deserialize_json(
                 data["configurationBundle"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> TrafficSplitEntry:
         import capo_bedrock_agentcore_control.types.traffic_split_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore_control.types.traffic_split_metadata_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_metadata_map._deserialize_json(
                 data["metadata"]
             )
         )

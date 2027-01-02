@@ -11,7 +11,7 @@ SchemaVersionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SchemaVersionList:
+def _deserialize_aws_json_1_1(data: list) -> SchemaVersionList:
     import capo_glue.types.schema_version_list_item
 
     out: SchemaVersionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SchemaVersionList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.schema_version_list_item.deserialize_aws_json_1_1(item)
+            capo_glue.types.schema_version_list_item._deserialize_aws_json_1_1(item)
         )
     return out

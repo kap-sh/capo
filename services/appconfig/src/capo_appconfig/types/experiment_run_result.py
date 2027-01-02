@@ -18,7 +18,7 @@ class ExperimentRunResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentRunResult) -> dict:
+def _serialize_json(value: ExperimentRunResult) -> dict:
     out: dict = {}
     if "executive_summary" in value:
         out["ExecutiveSummary"] = value["executive_summary"]
@@ -29,7 +29,7 @@ def serialize_json(value: ExperimentRunResult) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExperimentRunResult:
+def _deserialize_json(data: dict) -> ExperimentRunResult:
     out: ExperimentRunResult = {}  # type: ignore[typeddict-item]
     if data.get("ExecutiveSummary") is not None:
         out["executive_summary"] = data["ExecutiveSummary"]

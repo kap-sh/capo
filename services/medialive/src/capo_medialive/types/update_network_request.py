@@ -26,13 +26,13 @@ class UpdateNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkRequest) -> dict:
+def _serialize_json(value: UpdateNetworkRequest) -> dict:
     out: dict = {}
     if "ip_pools" in value:
         import capo_medialive.types.__list_of_ip_pool_update_request
 
         out["ipPools"] = (
-            capo_medialive.types.__list_of_ip_pool_update_request.serialize_json(
+            capo_medialive.types.__list_of_ip_pool_update_request._serialize_json(
                 value["ip_pools"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateNetworkRequest) -> dict:
         import capo_medialive.types.__list_of_route_update_request
 
         out["routes"] = (
-            capo_medialive.types.__list_of_route_update_request.serialize_json(
+            capo_medialive.types.__list_of_route_update_request._serialize_json(
                 value["routes"]
             )
         )

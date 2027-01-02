@@ -22,7 +22,7 @@ class ByoipCidr(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ByoipCidr:
+def _deserialize_aws_json_1_1(data: dict) -> ByoipCidr:
     out: ByoipCidr = {}  # type: ignore[typeddict-item]
     if data.get("Cidr") is not None:
         out["cidr"] = data["Cidr"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByoipCidr:
         import capo_global_accelerator.types.byoip_cidr_state
 
         out["state"] = (
-            capo_global_accelerator.types.byoip_cidr_state.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.byoip_cidr_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByoipCidr:
         import capo_global_accelerator.types.byoip_cidr_events
 
         out["events"] = (
-            capo_global_accelerator.types.byoip_cidr_events.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.byoip_cidr_events._deserialize_aws_json_1_1(
                 data["Events"]
             )
         )

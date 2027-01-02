@@ -31,7 +31,7 @@ class PutRegistrationFieldValueResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutRegistrationFieldValueResult:
+def _deserialize_aws_json_1_0(data: dict) -> PutRegistrationFieldValueResult:
     out: PutRegistrationFieldValueResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:
         out["registration_arn"] = data["RegistrationArn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutRegistrationFieldValueResult:
         import capo_pinpoint_sms_voice_v2.types.select_choice_list
 
         out["select_choices"] = (
-            capo_pinpoint_sms_voice_v2.types.select_choice_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.select_choice_list._deserialize_aws_json_1_0(
                 data["SelectChoices"]
             )
         )

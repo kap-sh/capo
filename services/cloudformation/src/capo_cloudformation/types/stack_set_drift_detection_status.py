@@ -14,9 +14,9 @@ StackSetDriftDetectionStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> StackSetDriftDetectionStatus:
+def _from_query_text(text: str) -> StackSetDriftDetectionStatus:
     return cast(StackSetDriftDetectionStatus, text)
 
 
-def deserialize_query(el: Element) -> StackSetDriftDetectionStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StackSetDriftDetectionStatus:
+    return _from_query_text(el.text or "")

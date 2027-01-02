@@ -38,39 +38,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_clouddirectory.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_clouddirectory.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "DirectoryNotEnabledException":
-            raise capo_clouddirectory.errors.directory_not_enabled_exception.DirectoryNotEnabledException.from_json(
+            raise capo_clouddirectory.errors.directory_not_enabled_exception.DirectoryNotEnabledException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_clouddirectory.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_clouddirectory.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_clouddirectory.errors.invalid_arn_exception.InvalidArnException.from_json(
+            raise capo_clouddirectory.errors.invalid_arn_exception.InvalidArnException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_clouddirectory.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_clouddirectory.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "NotNodeException":
-            raise capo_clouddirectory.errors.not_node_exception.NotNodeException.from_json(
+            raise capo_clouddirectory.errors.not_node_exception.NotNodeException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_clouddirectory.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_clouddirectory.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "RetryableConflictException":
-            raise capo_clouddirectory.errors.retryable_conflict_exception.RetryableConflictException.from_json(
+            raise capo_clouddirectory.errors.retryable_conflict_exception.RetryableConflictException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_clouddirectory.errors.validation_exception.ValidationException.from_json(
+            raise capo_clouddirectory.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.detach_object_response.DetachObjectResponse:
     out: capo_clouddirectory.types.detach_object_response.DetachObjectResponse = (
-        capo_clouddirectory.types.detach_object_response.deserialize_json(
+        capo_clouddirectory.types.detach_object_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.detach_object_response.DetachObjectResponse:
     out: capo_clouddirectory.types.detach_object_response.DetachObjectResponse = (
-        capo_clouddirectory.types.detach_object_response.deserialize_json(
+        capo_clouddirectory.types.detach_object_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -145,7 +145,7 @@ def build_request(
     if "directory_arn" in input_:
         headers["x-amz-data-partition"] = input_["directory_arn"]
     body: bytes | None = json.dumps(
-        capo_clouddirectory.types.detach_object_request.serialize_json(input_),
+        capo_clouddirectory.types.detach_object_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

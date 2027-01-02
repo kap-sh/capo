@@ -9,5 +9,5 @@ SupportedDataTransferType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SupportedDataTransferType:
+def _deserialize_json(data: str) -> SupportedDataTransferType:
     return cast(SupportedDataTransferType, data)

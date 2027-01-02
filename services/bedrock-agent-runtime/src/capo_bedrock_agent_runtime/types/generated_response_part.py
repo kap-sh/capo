@@ -16,20 +16,20 @@ class GeneratedResponsePart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeneratedResponsePart:
+def _deserialize_json(data: dict) -> GeneratedResponsePart:
     out: GeneratedResponsePart = {}  # type: ignore[typeddict-item]
     if data.get("textResponsePart") is not None:
         import capo_bedrock_agent_runtime.types.text_response_part
 
         out["text_response_part"] = (
-            capo_bedrock_agent_runtime.types.text_response_part.deserialize_json(
+            capo_bedrock_agent_runtime.types.text_response_part._deserialize_json(
                 data["textResponsePart"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeneratedResponsePart) -> dict[str, Any]:
+def _redact_sensitive(value: GeneratedResponsePart) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_response_part" in value:
         out["text_response_part"] = "*** Sensitive Data Redacted ***"

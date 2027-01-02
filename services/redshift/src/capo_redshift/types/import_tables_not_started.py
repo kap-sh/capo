@@ -11,14 +11,14 @@ ImportTablesNotStarted: TypeAlias = list["capo_redshift.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ImportTablesNotStarted:
+def _deserialize_query(el: Element) -> ImportTablesNotStarted:
     out: ImportTablesNotStarted = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ImportTablesNotStarted:
+def _deserialize_query_flat(parent: Element, tag: str) -> ImportTablesNotStarted:
     out: ImportTablesNotStarted = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

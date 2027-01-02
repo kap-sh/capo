@@ -20,35 +20,35 @@ class Actor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Actor) -> dict:
+def _serialize_json(value: Actor) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     if "user" in value:
         import capo_securityhub.types.actor_user
 
-        out["User"] = capo_securityhub.types.actor_user.serialize_json(value["user"])
+        out["User"] = capo_securityhub.types.actor_user._serialize_json(value["user"])
     if "session" in value:
         import capo_securityhub.types.actor_session
 
-        out["Session"] = capo_securityhub.types.actor_session.serialize_json(
+        out["Session"] = capo_securityhub.types.actor_session._serialize_json(
             value["session"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Actor:
+def _deserialize_json(data: dict) -> Actor:
     out: Actor = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("User") is not None:
         import capo_securityhub.types.actor_user
 
-        out["user"] = capo_securityhub.types.actor_user.deserialize_json(data["User"])
+        out["user"] = capo_securityhub.types.actor_user._deserialize_json(data["User"])
     if data.get("Session") is not None:
         import capo_securityhub.types.actor_session
 
-        out["session"] = capo_securityhub.types.actor_session.deserialize_json(
+        out["session"] = capo_securityhub.types.actor_session._deserialize_json(
             data["Session"]
         )
     return out

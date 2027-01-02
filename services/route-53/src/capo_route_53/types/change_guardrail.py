@@ -19,25 +19,25 @@ class ChangeGuardrail(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ChangeGuardrail, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ChangeGuardrail, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.change_guardrail_name
 
-    capo_route_53.types.change_guardrail_name.serialize_xml(value["name"], el, "Name")
+    capo_route_53.types.change_guardrail_name._serialize_xml(value["name"], el, "Name")
     import capo_route_53.types.change_guardrail_status
 
-    capo_route_53.types.change_guardrail_status.serialize_xml(
+    capo_route_53.types.change_guardrail_status._serialize_xml(
         value["status"], el, "Status"
     )
 
 
-def deserialize_xml(el: Element) -> ChangeGuardrail:
+def _deserialize_xml(el: Element) -> ChangeGuardrail:
     out: ChangeGuardrail = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
         import capo_route_53.types.change_guardrail_name
 
-        out["name"] = capo_route_53.types.change_guardrail_name.deserialize_xml(
+        out["name"] = capo_route_53.types.change_guardrail_name._deserialize_xml(
             child_name
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> ChangeGuardrail:
     if child_status is not None:
         import capo_route_53.types.change_guardrail_status
 
-        out["status"] = capo_route_53.types.change_guardrail_status.deserialize_xml(
+        out["status"] = capo_route_53.types.change_guardrail_status._deserialize_xml(
             child_status
         )
     else:

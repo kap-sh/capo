@@ -24,13 +24,13 @@ class GetQueryStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQueryStatisticsResponse:
+def _deserialize_json(data: dict) -> GetQueryStatisticsResponse:
     out: GetQueryStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionStatistics") is not None:
         import capo_lakeformation.types.execution_statistics
 
         out["execution_statistics"] = (
-            capo_lakeformation.types.execution_statistics.deserialize_json(
+            capo_lakeformation.types.execution_statistics._deserialize_json(
                 data["ExecutionStatistics"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetQueryStatisticsResponse:
         import capo_lakeformation.types.planning_statistics
 
         out["planning_statistics"] = (
-            capo_lakeformation.types.planning_statistics.deserialize_json(
+            capo_lakeformation.types.planning_statistics._deserialize_json(
                 data["PlanningStatistics"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetQueryStatisticsResponse:
         import capo_lakeformation.types.date_time
 
         out["query_submission_time"] = (
-            capo_lakeformation.types.date_time.deserialize_json(
+            capo_lakeformation.types.date_time._deserialize_json(
                 data["QuerySubmissionTime"]
             )
         )

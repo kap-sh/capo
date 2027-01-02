@@ -49,7 +49,7 @@ class ScheduledActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
     out: ScheduledActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledActionName") is not None:
         out["scheduled_action_name"] = data["scheduledActionName"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
         import capo_redshift_serverless.types.schedule
 
         out["schedule"] = (
-            capo_redshift_serverless.types.schedule.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.schedule._deserialize_aws_json_1_1(
                 data["schedule"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
         import capo_redshift_serverless.types.next_invocations_list
 
         out["next_invocations"] = (
-            capo_redshift_serverless.types.next_invocations_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.next_invocations_list._deserialize_aws_json_1_1(
                 data["nextInvocations"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["startTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["endTime"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
         import capo_redshift_serverless.types.target_action
 
         out["target_action"] = (
-            capo_redshift_serverless.types.target_action.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.target_action._deserialize_aws_json_1_1(
                 data["targetAction"]
             )
         )

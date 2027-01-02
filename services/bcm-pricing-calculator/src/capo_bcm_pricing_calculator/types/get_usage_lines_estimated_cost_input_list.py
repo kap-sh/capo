@@ -11,13 +11,13 @@ GetUsageLinesEstimatedCostInputList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostInputList) -> list:
+def _serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostInputList) -> list:
     import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input._serialize_aws_json_1_0(
                 item
             )
         )

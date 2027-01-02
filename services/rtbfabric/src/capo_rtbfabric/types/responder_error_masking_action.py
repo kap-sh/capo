@@ -9,9 +9,9 @@ ResponderErrorMaskingAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponderErrorMaskingAction) -> str:
+def _serialize_json(value: ResponderErrorMaskingAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResponderErrorMaskingAction:
+def _deserialize_json(data: str) -> ResponderErrorMaskingAction:
     return cast(ResponderErrorMaskingAction, data)

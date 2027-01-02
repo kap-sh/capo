@@ -22,7 +22,7 @@ class UpdateSignalingChannelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSignalingChannelInput) -> dict:
+def _serialize_json(value: UpdateSignalingChannelInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     out["CurrentVersion"] = value["current_version"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateSignalingChannelInput) -> dict:
         import capo_kinesis_video.types.single_master_configuration
 
         out["SingleMasterConfiguration"] = (
-            capo_kinesis_video.types.single_master_configuration.serialize_json(
+            capo_kinesis_video.types.single_master_configuration._serialize_json(
                 value["single_master_configuration"]
             )
         )

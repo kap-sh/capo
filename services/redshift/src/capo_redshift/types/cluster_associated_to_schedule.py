@@ -21,7 +21,7 @@ class ClusterAssociatedToSchedule(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterAssociatedToSchedule:
+def _deserialize_query(el: Element) -> ClusterAssociatedToSchedule:
     out: ClusterAssociatedToSchedule = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ClusterAssociatedToSchedule:
         import capo_redshift.types.schedule_state
 
         out["schedule_association_state"] = (
-            capo_redshift.types.schedule_state.deserialize_query(
+            capo_redshift.types.schedule_state._deserialize_query(
                 child_schedule_association_state
             )
         )

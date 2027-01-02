@@ -17,12 +17,12 @@ class BatchGetUserAccessTasksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetUserAccessTasksRequest) -> dict:
+def _serialize_json(value: BatchGetUserAccessTasksRequest) -> dict:
     out: dict = {}
     out["appBundleIdentifier"] = value["app_bundle_identifier"]
     import capo_appfabric.types.task_id_list
 
-    out["taskIdList"] = capo_appfabric.types.task_id_list.serialize_json(
+    out["taskIdList"] = capo_appfabric.types.task_id_list._serialize_json(
         value["task_id_list"]
     )
     return out

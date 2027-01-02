@@ -9,9 +9,9 @@ UserGroups: TypeAlias = list["capo_qbusiness.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserGroups) -> list:
+def _serialize_json(value: UserGroups) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> UserGroups:
+def _deserialize_json(data: list) -> UserGroups:
     return [item for item in data if item is not None]

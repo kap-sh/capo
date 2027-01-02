@@ -19,7 +19,7 @@ class RegionsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegionsInfo:
+def _deserialize_aws_json_1_1(data: dict) -> RegionsInfo:
     out: RegionsInfo = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryRegion") is not None:
         out["primary_region"] = data["PrimaryRegion"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionsInfo:
         import capo_directory_service.types.additional_regions
 
         out["additional_regions"] = (
-            capo_directory_service.types.additional_regions.deserialize_aws_json_1_1(
+            capo_directory_service.types.additional_regions._deserialize_aws_json_1_1(
                 data["AdditionalRegions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionsInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RegionsInfo:
+def _deserialize_cbor(data: dict) -> RegionsInfo:
     out: RegionsInfo = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryRegion") is not None:
         out["primary_region"] = data["PrimaryRegion"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> RegionsInfo:
         import capo_directory_service.types.additional_regions
 
         out["additional_regions"] = (
-            capo_directory_service.types.additional_regions.deserialize_cbor(
+            capo_directory_service.types.additional_regions._deserialize_cbor(
                 data["AdditionalRegions"]
             )
         )

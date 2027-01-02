@@ -32,7 +32,7 @@ class RegisteredMCPServerSigV4Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredMCPServerSigV4Details:
+def _deserialize_json(data: dict) -> RegisteredMCPServerSigV4Details:
     out: RegisteredMCPServerSigV4Details = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -61,20 +61,24 @@ def deserialize_json(data: dict) -> RegisteredMCPServerSigV4Details:
     if data.get("customHeaders") is not None:
         import capo_devops_agent.types.custom_headers
 
-        out["custom_headers"] = capo_devops_agent.types.custom_headers.deserialize_json(
-            data["customHeaders"]
+        out["custom_headers"] = (
+            capo_devops_agent.types.custom_headers._deserialize_json(
+                data["customHeaders"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: RegisteredMCPServerSigV4Details) -> dict[str, Any]:
+def _redact_sensitive(value: RegisteredMCPServerSigV4Details) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "custom_headers" in value:
         import capo_devops_agent.types.custom_headers
 
-        out["custom_headers"] = capo_devops_agent.types.custom_headers.redact_sensitive(
-            value["custom_headers"]
+        out["custom_headers"] = (
+            capo_devops_agent.types.custom_headers._redact_sensitive(
+                value["custom_headers"]
+            )
         )
     return out

@@ -18,10 +18,10 @@ TrustState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> TrustState:
+def _deserialize_aws_json_1_1(data: str) -> TrustState:
     return cast(TrustState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> TrustState:
+def _deserialize_cbor(data: str) -> TrustState:
     return cast(TrustState, data)

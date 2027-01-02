@@ -23,14 +23,14 @@ class ListRegionalBucketsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListRegionalBucketsResult:
+def _deserialize_xml(el: Element) -> ListRegionalBucketsResult:
     out: ListRegionalBucketsResult = {}  # type: ignore[typeddict-item]
     child_regional_bucket_list = el.find("RegionalBucketList")
     if child_regional_bucket_list is not None:
         import capo_s3_control.types.regional_bucket_list
 
         out["regional_bucket_list"] = (
-            capo_s3_control.types.regional_bucket_list.deserialize_xml(
+            capo_s3_control.types.regional_bucket_list._deserialize_xml(
                 child_regional_bucket_list
             )
         )

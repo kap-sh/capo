@@ -19,13 +19,13 @@ class ListSpeakersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListSpeakersResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListSpeakersResponse:
     out: ListSpeakersResponse = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSummaries") is not None:
         import capo_voice_id.types.speaker_summaries
 
         out["speaker_summaries"] = (
-            capo_voice_id.types.speaker_summaries.deserialize_aws_json_1_0(
+            capo_voice_id.types.speaker_summaries._deserialize_aws_json_1_0(
                 data["SpeakerSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListSpeakersResponse:
     return out
 
 
-def redact_sensitive(value: ListSpeakersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSpeakersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "speaker_summaries" in value:
         import capo_voice_id.types.speaker_summaries
 
         out["speaker_summaries"] = (
-            capo_voice_id.types.speaker_summaries.redact_sensitive(
+            capo_voice_id.types.speaker_summaries._redact_sensitive(
                 value["speaker_summaries"]
             )
         )

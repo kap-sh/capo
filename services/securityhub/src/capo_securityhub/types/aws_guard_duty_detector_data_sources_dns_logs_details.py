@@ -14,14 +14,14 @@ class AwsGuardDutyDetectorDataSourcesDnsLogsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGuardDutyDetectorDataSourcesDnsLogsDetails) -> dict:
+def _serialize_json(value: AwsGuardDutyDetectorDataSourcesDnsLogsDetails) -> dict:
     out: dict = {}
     if "status" in value:
         out["Status"] = value["status"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDnsLogsDetails:
+def _deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDnsLogsDetails:
     out: AwsGuardDutyDetectorDataSourcesDnsLogsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

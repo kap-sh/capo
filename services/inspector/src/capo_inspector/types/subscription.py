@@ -21,7 +21,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Subscription:
+def _deserialize_aws_json_1_1(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subscription:
         import capo_inspector.types.event_subscription_list
 
         out["event_subscriptions"] = (
-            capo_inspector.types.event_subscription_list.deserialize_aws_json_1_1(
+            capo_inspector.types.event_subscription_list._deserialize_aws_json_1_1(
                 data["eventSubscriptions"]
             )
         )

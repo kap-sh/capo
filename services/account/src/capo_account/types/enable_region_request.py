@@ -17,7 +17,7 @@ class EnableRegionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableRegionRequest) -> dict:
+def _serialize_json(value: EnableRegionRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]

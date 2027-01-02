@@ -19,13 +19,13 @@ class QueryCompileError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryCompileError:
+def _deserialize_aws_json_1_1(data: dict) -> QueryCompileError:
     out: QueryCompileError = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
         import capo_cloudwatch_logs.types.query_compile_error_location
 
         out["location"] = (
-            capo_cloudwatch_logs.types.query_compile_error_location.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_compile_error_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )

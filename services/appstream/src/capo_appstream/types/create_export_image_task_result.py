@@ -16,13 +16,13 @@ class CreateExportImageTaskResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateExportImageTaskResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateExportImageTaskResult:
     out: CreateExportImageTaskResult = {}  # type: ignore[typeddict-item]
     if data.get("ExportImageTask") is not None:
         import capo_appstream.types.export_image_task
 
         out["export_image_task"] = (
-            capo_appstream.types.export_image_task.deserialize_aws_json_1_1(
+            capo_appstream.types.export_image_task._deserialize_aws_json_1_1(
                 data["ExportImageTask"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateExportImageTaskResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateExportImageTaskResult:
+def _deserialize_cbor(data: dict) -> CreateExportImageTaskResult:
     out: CreateExportImageTaskResult = {}  # type: ignore[typeddict-item]
     if data.get("ExportImageTask") is not None:
         import capo_appstream.types.export_image_task
 
         out["export_image_task"] = (
-            capo_appstream.types.export_image_task.deserialize_cbor(
+            capo_appstream.types.export_image_task._deserialize_cbor(
                 data["ExportImageTask"]
             )
         )

@@ -11,12 +11,12 @@ CorrelationReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CorrelationReasons:
+def _deserialize_json(data: list) -> CorrelationReasons:
     import capo_guardduty.types.correlation_reason
 
     out: CorrelationReasons = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.correlation_reason.deserialize_json(item))
+        out.append(capo_guardduty.types.correlation_reason._deserialize_json(item))
     return out

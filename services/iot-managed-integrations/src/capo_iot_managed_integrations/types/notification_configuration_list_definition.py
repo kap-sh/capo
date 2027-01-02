@@ -11,7 +11,7 @@ NotificationConfigurationListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotificationConfigurationListDefinition:
+def _deserialize_json(data: list) -> NotificationConfigurationListDefinition:
     import capo_iot_managed_integrations.types.notification_configuration_summary
 
     out: NotificationConfigurationListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NotificationConfigurationListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.notification_configuration_summary.deserialize_json(
+            capo_iot_managed_integrations.types.notification_configuration_summary._deserialize_json(
                 item
             )
         )

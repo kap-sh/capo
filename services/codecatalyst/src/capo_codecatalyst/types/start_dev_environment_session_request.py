@@ -21,12 +21,12 @@ class StartDevEnvironmentSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDevEnvironmentSessionRequest) -> dict:
+def _serialize_json(value: StartDevEnvironmentSessionRequest) -> dict:
     out: dict = {}
     import capo_codecatalyst.types.dev_environment_session_configuration
 
     out["sessionConfiguration"] = (
-        capo_codecatalyst.types.dev_environment_session_configuration.serialize_json(
+        capo_codecatalyst.types.dev_environment_session_configuration._serialize_json(
             value["session_configuration"]
         )
     )

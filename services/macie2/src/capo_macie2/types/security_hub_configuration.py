@@ -18,7 +18,7 @@ class SecurityHubConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityHubConfiguration) -> dict:
+def _serialize_json(value: SecurityHubConfiguration) -> dict:
     out: dict = {}
     if "publish_classification_findings" in value:
         out["publishClassificationFindings"] = value["publish_classification_findings"]
@@ -27,7 +27,7 @@ def serialize_json(value: SecurityHubConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SecurityHubConfiguration:
+def _deserialize_json(data: dict) -> SecurityHubConfiguration:
     out: SecurityHubConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("publishClassificationFindings") is not None:
         out["publish_classification_findings"] = data["publishClassificationFindings"]

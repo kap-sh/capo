@@ -32,13 +32,13 @@ class DatasetDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetDefinition) -> dict:
+def _serialize_aws_json_1_1(value: DatasetDefinition) -> dict:
     out: dict = {}
     if "athena_dataset_definition" in value:
         import capo_sagemaker.types.athena_dataset_definition
 
         out["AthenaDatasetDefinition"] = (
-            capo_sagemaker.types.athena_dataset_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.athena_dataset_definition._serialize_aws_json_1_1(
                 value["athena_dataset_definition"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DatasetDefinition) -> dict:
         import capo_sagemaker.types.redshift_dataset_definition
 
         out["RedshiftDatasetDefinition"] = (
-            capo_sagemaker.types.redshift_dataset_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.redshift_dataset_definition._serialize_aws_json_1_1(
                 value["redshift_dataset_definition"]
             )
         )
@@ -56,26 +56,26 @@ def serialize_aws_json_1_1(value: DatasetDefinition) -> dict:
         import capo_sagemaker.types.data_distribution_type
 
         out["DataDistributionType"] = (
-            capo_sagemaker.types.data_distribution_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.data_distribution_type._serialize_aws_json_1_1(
                 value["data_distribution_type"]
             )
         )
     if "input_mode" in value:
         import capo_sagemaker.types.input_mode
 
-        out["InputMode"] = capo_sagemaker.types.input_mode.serialize_aws_json_1_1(
+        out["InputMode"] = capo_sagemaker.types.input_mode._serialize_aws_json_1_1(
             value["input_mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatasetDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetDefinition:
     out: DatasetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("AthenaDatasetDefinition") is not None:
         import capo_sagemaker.types.athena_dataset_definition
 
         out["athena_dataset_definition"] = (
-            capo_sagemaker.types.athena_dataset_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.athena_dataset_definition._deserialize_aws_json_1_1(
                 data["AthenaDatasetDefinition"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetDefinition:
         import capo_sagemaker.types.redshift_dataset_definition
 
         out["redshift_dataset_definition"] = (
-            capo_sagemaker.types.redshift_dataset_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.redshift_dataset_definition._deserialize_aws_json_1_1(
                 data["RedshiftDatasetDefinition"]
             )
         )
@@ -93,14 +93,14 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetDefinition:
         import capo_sagemaker.types.data_distribution_type
 
         out["data_distribution_type"] = (
-            capo_sagemaker.types.data_distribution_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.data_distribution_type._deserialize_aws_json_1_1(
                 data["DataDistributionType"]
             )
         )
     if data.get("InputMode") is not None:
         import capo_sagemaker.types.input_mode
 
-        out["input_mode"] = capo_sagemaker.types.input_mode.deserialize_aws_json_1_1(
+        out["input_mode"] = capo_sagemaker.types.input_mode._deserialize_aws_json_1_1(
             data["InputMode"]
         )
     return out

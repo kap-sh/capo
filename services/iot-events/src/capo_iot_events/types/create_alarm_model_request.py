@@ -49,7 +49,7 @@ class CreateAlarmModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAlarmModelRequest) -> dict:
+def _serialize_json(value: CreateAlarmModelRequest) -> dict:
     out: dict = {}
     out["alarmModelName"] = value["alarm_model_name"]
     if "alarm_model_description" in value:
@@ -58,21 +58,21 @@ def serialize_json(value: CreateAlarmModelRequest) -> dict:
     if "tags" in value:
         import capo_iot_events.types.tags
 
-        out["tags"] = capo_iot_events.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_iot_events.types.tags._serialize_json(value["tags"])
     if "key" in value:
         out["key"] = value["key"]
     if "severity" in value:
         out["severity"] = value["severity"]
     import capo_iot_events.types.alarm_rule
 
-    out["alarmRule"] = capo_iot_events.types.alarm_rule.serialize_json(
+    out["alarmRule"] = capo_iot_events.types.alarm_rule._serialize_json(
         value["alarm_rule"]
     )
     if "alarm_notification" in value:
         import capo_iot_events.types.alarm_notification
 
         out["alarmNotification"] = (
-            capo_iot_events.types.alarm_notification.serialize_json(
+            capo_iot_events.types.alarm_notification._serialize_json(
                 value["alarm_notification"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateAlarmModelRequest) -> dict:
         import capo_iot_events.types.alarm_event_actions
 
         out["alarmEventActions"] = (
-            capo_iot_events.types.alarm_event_actions.serialize_json(
+            capo_iot_events.types.alarm_event_actions._serialize_json(
                 value["alarm_event_actions"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: CreateAlarmModelRequest) -> dict:
         import capo_iot_events.types.alarm_capabilities
 
         out["alarmCapabilities"] = (
-            capo_iot_events.types.alarm_capabilities.serialize_json(
+            capo_iot_events.types.alarm_capabilities._serialize_json(
                 value["alarm_capabilities"]
             )
         )

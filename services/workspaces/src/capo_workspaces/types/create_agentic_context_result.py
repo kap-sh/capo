@@ -14,7 +14,7 @@ class CreateAgenticContextResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAgenticContextResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAgenticContextResult:
     out: CreateAgenticContextResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextId") is not None:
         out["agentic_context_id"] = data["AgenticContextId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAgenticContextResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAgenticContextResult:
+def _deserialize_cbor(data: dict) -> CreateAgenticContextResult:
     out: CreateAgenticContextResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextId") is not None:
         out["agentic_context_id"] = data["AgenticContextId"]

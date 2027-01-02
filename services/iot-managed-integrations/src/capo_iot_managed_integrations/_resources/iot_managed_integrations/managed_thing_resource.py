@@ -170,11 +170,11 @@ class ManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_managed_thing_request
 
-            return capo_iot_managed_integrations.types.create_managed_thing_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_managed_thing_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateManagedThing", redact_input=_redact_input),
         )
@@ -264,11 +264,11 @@ class ManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_managed_thing_response
 
-            return capo_iot_managed_integrations.types.get_managed_thing_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_managed_thing_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetManagedThing", redact_output=_redact_output),
         )
@@ -368,11 +368,11 @@ class ManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.update_managed_thing_request
 
-            return capo_iot_managed_integrations.types.update_managed_thing_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.update_managed_thing_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateManagedThing", redact_input=_redact_input),
         )
@@ -453,7 +453,7 @@ class ManagedThingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteManagedThing")
         )
         input_: capo_iot_managed_integrations.types.delete_managed_thing_request.DeleteManagedThingRequest = {
@@ -550,7 +550,7 @@ class ManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_managed_things_request
 
-            return capo_iot_managed_integrations.types.list_managed_things_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_managed_things_request._redact_sensitive(
                 input_
             )
 
@@ -559,11 +559,11 @@ class ManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_managed_things_response
 
-            return capo_iot_managed_integrations.types.list_managed_things_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_managed_things_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListManagedThings",
@@ -641,7 +641,7 @@ class ManagedThingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingCapabilities")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_capabilities_request.GetManagedThingCapabilitiesRequest = {
@@ -697,7 +697,7 @@ class ManagedThingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingCertificate")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_certificate_request.GetManagedThingCertificateRequest = {
@@ -748,7 +748,7 @@ class ManagedThingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingConnectivityData")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_connectivity_data_request.GetManagedThingConnectivityDataRequest = {
@@ -799,7 +799,7 @@ class ManagedThingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingMetaData")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_meta_data_request.GetManagedThingMetaDataRequest = {
@@ -866,7 +866,7 @@ class ManagedThingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedThingSchemas")
         )
         input_: capo_iot_managed_integrations.types.list_managed_thing_schemas_request.ListManagedThingSchemasRequest = {
@@ -987,11 +987,11 @@ class AsyncManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_managed_thing_request
 
-            return capo_iot_managed_integrations.types.create_managed_thing_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_managed_thing_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateManagedThing", redact_input=_redact_input),
         )
@@ -1082,11 +1082,11 @@ class AsyncManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_managed_thing_response
 
-            return capo_iot_managed_integrations.types.get_managed_thing_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_managed_thing_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetManagedThing", redact_output=_redact_output),
         )
@@ -1187,11 +1187,11 @@ class AsyncManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.update_managed_thing_request
 
-            return capo_iot_managed_integrations.types.update_managed_thing_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.update_managed_thing_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateManagedThing", redact_input=_redact_input),
         )
@@ -1273,7 +1273,7 @@ class AsyncManagedThingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteManagedThing")
         )
         input_: capo_iot_managed_integrations.types.delete_managed_thing_request.DeleteManagedThingRequest = {
@@ -1371,7 +1371,7 @@ class AsyncManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_managed_things_request
 
-            return capo_iot_managed_integrations.types.list_managed_things_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_managed_things_request._redact_sensitive(
                 input_
             )
 
@@ -1380,11 +1380,11 @@ class AsyncManagedThingResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_managed_things_response
 
-            return capo_iot_managed_integrations.types.list_managed_things_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_managed_things_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListManagedThings",
@@ -1463,7 +1463,7 @@ class AsyncManagedThingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingCapabilities")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_capabilities_request.GetManagedThingCapabilitiesRequest = {
@@ -1520,7 +1520,7 @@ class AsyncManagedThingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingCertificate")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_certificate_request.GetManagedThingCertificateRequest = {
@@ -1572,7 +1572,7 @@ class AsyncManagedThingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingConnectivityData")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_connectivity_data_request.GetManagedThingConnectivityDataRequest = {
@@ -1624,7 +1624,7 @@ class AsyncManagedThingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedThingMetaData")
         )
         input_: capo_iot_managed_integrations.types.get_managed_thing_meta_data_request.GetManagedThingMetaDataRequest = {
@@ -1692,7 +1692,7 @@ class AsyncManagedThingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedThingSchemas")
         )
         input_: capo_iot_managed_integrations.types.list_managed_thing_schemas_request.ListManagedThingSchemasRequest = {

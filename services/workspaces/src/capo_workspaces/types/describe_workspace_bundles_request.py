@@ -20,12 +20,12 @@ class DescribeWorkspaceBundlesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceBundlesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspaceBundlesRequest) -> dict:
     out: dict = {}
     if "bundle_ids" in value:
         import capo_workspaces.types.bundle_id_list
 
-        out["BundleIds"] = capo_workspaces.types.bundle_id_list.serialize_aws_json_1_1(
+        out["BundleIds"] = capo_workspaces.types.bundle_id_list._serialize_aws_json_1_1(
             value["bundle_ids"]
         )
     if "owner" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceBundlesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceBundlesRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspaceBundlesRequest) -> dict:
     out: dict = {}
     if "bundle_ids" in value:
         import capo_workspaces.types.bundle_id_list
 
-        out["BundleIds"] = capo_workspaces.types.bundle_id_list.serialize_cbor(
+        out["BundleIds"] = capo_workspaces.types.bundle_id_list._serialize_cbor(
             value["bundle_ids"]
         )
     if "owner" in value:

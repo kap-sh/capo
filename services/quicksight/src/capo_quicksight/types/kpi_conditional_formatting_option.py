@@ -31,13 +31,13 @@ class KPIConditionalFormattingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPIConditionalFormattingOption) -> dict:
+def _serialize_json(value: KPIConditionalFormattingOption) -> dict:
     out: dict = {}
     if "primary_value" in value:
         import capo_quicksight.types.kpi_primary_value_conditional_formatting
 
         out["PrimaryValue"] = (
-            capo_quicksight.types.kpi_primary_value_conditional_formatting.serialize_json(
+            capo_quicksight.types.kpi_primary_value_conditional_formatting._serialize_json(
                 value["primary_value"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: KPIConditionalFormattingOption) -> dict:
         import capo_quicksight.types.kpi_progress_bar_conditional_formatting
 
         out["ProgressBar"] = (
-            capo_quicksight.types.kpi_progress_bar_conditional_formatting.serialize_json(
+            capo_quicksight.types.kpi_progress_bar_conditional_formatting._serialize_json(
                 value["progress_bar"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: KPIConditionalFormattingOption) -> dict:
         import capo_quicksight.types.kpi_actual_value_conditional_formatting
 
         out["ActualValue"] = (
-            capo_quicksight.types.kpi_actual_value_conditional_formatting.serialize_json(
+            capo_quicksight.types.kpi_actual_value_conditional_formatting._serialize_json(
                 value["actual_value"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: KPIConditionalFormattingOption) -> dict:
         import capo_quicksight.types.kpi_comparison_value_conditional_formatting
 
         out["ComparisonValue"] = (
-            capo_quicksight.types.kpi_comparison_value_conditional_formatting.serialize_json(
+            capo_quicksight.types.kpi_comparison_value_conditional_formatting._serialize_json(
                 value["comparison_value"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KPIConditionalFormattingOption:
+def _deserialize_json(data: dict) -> KPIConditionalFormattingOption:
     out: KPIConditionalFormattingOption = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryValue") is not None:
         import capo_quicksight.types.kpi_primary_value_conditional_formatting
 
         out["primary_value"] = (
-            capo_quicksight.types.kpi_primary_value_conditional_formatting.deserialize_json(
+            capo_quicksight.types.kpi_primary_value_conditional_formatting._deserialize_json(
                 data["PrimaryValue"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> KPIConditionalFormattingOption:
         import capo_quicksight.types.kpi_progress_bar_conditional_formatting
 
         out["progress_bar"] = (
-            capo_quicksight.types.kpi_progress_bar_conditional_formatting.deserialize_json(
+            capo_quicksight.types.kpi_progress_bar_conditional_formatting._deserialize_json(
                 data["ProgressBar"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> KPIConditionalFormattingOption:
         import capo_quicksight.types.kpi_actual_value_conditional_formatting
 
         out["actual_value"] = (
-            capo_quicksight.types.kpi_actual_value_conditional_formatting.deserialize_json(
+            capo_quicksight.types.kpi_actual_value_conditional_formatting._deserialize_json(
                 data["ActualValue"]
             )
         )
@@ -98,20 +98,20 @@ def deserialize_json(data: dict) -> KPIConditionalFormattingOption:
         import capo_quicksight.types.kpi_comparison_value_conditional_formatting
 
         out["comparison_value"] = (
-            capo_quicksight.types.kpi_comparison_value_conditional_formatting.deserialize_json(
+            capo_quicksight.types.kpi_comparison_value_conditional_formatting._deserialize_json(
                 data["ComparisonValue"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KPIConditionalFormattingOption) -> dict[str, Any]:
+def _redact_sensitive(value: KPIConditionalFormattingOption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_value" in value:
         import capo_quicksight.types.kpi_primary_value_conditional_formatting
 
         out["primary_value"] = (
-            capo_quicksight.types.kpi_primary_value_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.kpi_primary_value_conditional_formatting._redact_sensitive(
                 value["primary_value"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: KPIConditionalFormattingOption) -> dict[str, Any]:
         import capo_quicksight.types.kpi_progress_bar_conditional_formatting
 
         out["progress_bar"] = (
-            capo_quicksight.types.kpi_progress_bar_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.kpi_progress_bar_conditional_formatting._redact_sensitive(
                 value["progress_bar"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: KPIConditionalFormattingOption) -> dict[str, Any]:
         import capo_quicksight.types.kpi_actual_value_conditional_formatting
 
         out["actual_value"] = (
-            capo_quicksight.types.kpi_actual_value_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.kpi_actual_value_conditional_formatting._redact_sensitive(
                 value["actual_value"]
             )
         )
@@ -135,7 +135,7 @@ def redact_sensitive(value: KPIConditionalFormattingOption) -> dict[str, Any]:
         import capo_quicksight.types.kpi_comparison_value_conditional_formatting
 
         out["comparison_value"] = (
-            capo_quicksight.types.kpi_comparison_value_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.kpi_comparison_value_conditional_formatting._redact_sensitive(
                 value["comparison_value"]
             )
         )

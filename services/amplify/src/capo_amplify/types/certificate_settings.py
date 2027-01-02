@@ -19,11 +19,11 @@ class CertificateSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateSettings) -> dict:
+def _serialize_json(value: CertificateSettings) -> dict:
     out: dict = {}
     import capo_amplify.types.certificate_type
 
-    out["type"] = capo_amplify.types.certificate_type.serialize_json(value["type"])
+    out["type"] = capo_amplify.types.certificate_type._serialize_json(value["type"])
     if "custom_certificate_arn" in value:
         out["customCertificateArn"] = value["custom_certificate_arn"]
     return out

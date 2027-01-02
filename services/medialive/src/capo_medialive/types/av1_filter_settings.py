@@ -23,13 +23,13 @@ class Av1FilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1FilterSettings) -> dict:
+def _serialize_json(value: Av1FilterSettings) -> dict:
     out: dict = {}
     if "auto_filter_settings" in value:
         import capo_medialive.types.auto_filter_settings
 
         out["autoFilterSettings"] = (
-            capo_medialive.types.auto_filter_settings.serialize_json(
+            capo_medialive.types.auto_filter_settings._serialize_json(
                 value["auto_filter_settings"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: Av1FilterSettings) -> dict:
         import capo_medialive.types.none_filter_settings
 
         out["noneFilterSettings"] = (
-            capo_medialive.types.none_filter_settings.serialize_json(
+            capo_medialive.types.none_filter_settings._serialize_json(
                 value["none_filter_settings"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: Av1FilterSettings) -> dict:
         import capo_medialive.types.perceptual_filter_settings
 
         out["perceptualFilterSettings"] = (
-            capo_medialive.types.perceptual_filter_settings.serialize_json(
+            capo_medialive.types.perceptual_filter_settings._serialize_json(
                 value["perceptual_filter_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Av1FilterSettings:
+def _deserialize_json(data: dict) -> Av1FilterSettings:
     out: Av1FilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("autoFilterSettings") is not None:
         import capo_medialive.types.auto_filter_settings
 
         out["auto_filter_settings"] = (
-            capo_medialive.types.auto_filter_settings.deserialize_json(
+            capo_medialive.types.auto_filter_settings._deserialize_json(
                 data["autoFilterSettings"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> Av1FilterSettings:
         import capo_medialive.types.none_filter_settings
 
         out["none_filter_settings"] = (
-            capo_medialive.types.none_filter_settings.deserialize_json(
+            capo_medialive.types.none_filter_settings._deserialize_json(
                 data["noneFilterSettings"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Av1FilterSettings:
         import capo_medialive.types.perceptual_filter_settings
 
         out["perceptual_filter_settings"] = (
-            capo_medialive.types.perceptual_filter_settings.deserialize_json(
+            capo_medialive.types.perceptual_filter_settings._deserialize_json(
                 data["perceptualFilterSettings"]
             )
         )

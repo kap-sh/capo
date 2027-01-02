@@ -20,13 +20,13 @@ class UpdateIPSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIPSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIPSetRequest) -> dict:
     out: dict = {}
     out["IPSetId"] = value["ip_set_id"]
     out["ChangeToken"] = value["change_token"]
     import capo_waf_regional.types.ip_set_updates
 
-    out["Updates"] = capo_waf_regional.types.ip_set_updates.serialize_aws_json_1_1(
+    out["Updates"] = capo_waf_regional.types.ip_set_updates._serialize_aws_json_1_1(
         value["updates"]
     )
     return out

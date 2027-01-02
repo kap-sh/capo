@@ -11,18 +11,18 @@ AwsRdsDbParameterGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbParameterGroups) -> list:
+def _serialize_json(value: AwsRdsDbParameterGroups) -> list:
     import capo_securityhub.types.aws_rds_db_parameter_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_rds_db_parameter_group.serialize_json(item)
+            capo_securityhub.types.aws_rds_db_parameter_group._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRdsDbParameterGroups:
+def _deserialize_json(data: list) -> AwsRdsDbParameterGroups:
     import capo_securityhub.types.aws_rds_db_parameter_group
 
     out: AwsRdsDbParameterGroups = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsRdsDbParameterGroups:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_rds_db_parameter_group.deserialize_json(item)
+            capo_securityhub.types.aws_rds_db_parameter_group._deserialize_json(item)
         )
     return out

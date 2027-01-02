@@ -17,7 +17,7 @@ class ListEnvironmentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsOutput:
     out: ListEnvironmentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsOutput:
         import capo_proton.types.environment_summary_list
 
         out["environments"] = (
-            capo_proton.types.environment_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.environment_summary_list._deserialize_aws_json_1_0(
                 data["environments"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsOutput:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environments" in value:
         import capo_proton.types.environment_summary_list
 
         out["environments"] = (
-            capo_proton.types.environment_summary_list.redact_sensitive(
+            capo_proton.types.environment_summary_list._redact_sensitive(
                 value["environments"]
             )
         )

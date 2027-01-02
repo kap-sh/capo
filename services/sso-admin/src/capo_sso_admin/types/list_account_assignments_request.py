@@ -26,7 +26,7 @@ class ListAccountAssignmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccountAssignmentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAccountAssignmentsRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["AccountId"] = value["account_id"]

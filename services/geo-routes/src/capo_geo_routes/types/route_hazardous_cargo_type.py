@@ -18,9 +18,9 @@ RouteHazardousCargoType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteHazardousCargoType) -> str:
+def _serialize_json(value: RouteHazardousCargoType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RouteHazardousCargoType:
+def _deserialize_json(data: str) -> RouteHazardousCargoType:
     return cast(RouteHazardousCargoType, data)

@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ServiceQuotaExceededException":
-            raise capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mgn.errors.validation_exception.ValidationException.from_json(
+            raise capo_mgn.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.network_migration_definition.NetworkMigrationDefinition:
     out: capo_mgn.types.network_migration_definition.NetworkMigrationDefinition = (
-        capo_mgn.types.network_migration_definition.deserialize_json(
+        capo_mgn.types.network_migration_definition._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.network_migration_definition.NetworkMigrationDefinition:
     out: capo_mgn.types.network_migration_definition.NetworkMigrationDefinition = (
-        capo_mgn.types.network_migration_definition.deserialize_json(
+        capo_mgn.types.network_migration_definition._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mgn.types.create_network_migration_definition_request.serialize_json(
+        capo_mgn.types.create_network_migration_definition_request._serialize_json(
             input_
         ),
         allow_nan=False,

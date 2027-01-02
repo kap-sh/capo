@@ -16,12 +16,14 @@ class ListBacklogTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBacklogTasksResponse:
+def _deserialize_json(data: dict) -> ListBacklogTasksResponse:
     out: ListBacklogTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_devops_agent.types.task_list
 
-        out["tasks"] = capo_devops_agent.types.task_list.deserialize_json(data["tasks"])
+        out["tasks"] = capo_devops_agent.types.task_list._deserialize_json(
+            data["tasks"]
+        )
     else:
         out["tasks"] = []
     if data.get("nextToken") is not None:

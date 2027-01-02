@@ -47,22 +47,22 @@ class DescribeDimensionKeysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDimensionKeysRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDimensionKeysRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.iso_timestamp
 
-    out["StartTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
+    out["StartTime"] = capo_pi.types.iso_timestamp._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_pi.types.iso_timestamp
 
-    out["EndTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
+    out["EndTime"] = capo_pi.types.iso_timestamp._serialize_aws_json_1_1(
         value["end_time"]
     )
     out["Metric"] = value["metric"]
@@ -70,27 +70,27 @@ def serialize_aws_json_1_1(value: DescribeDimensionKeysRequest) -> dict:
         out["PeriodInSeconds"] = value["period_in_seconds"]
     import capo_pi.types.dimension_group
 
-    out["GroupBy"] = capo_pi.types.dimension_group.serialize_aws_json_1_1(
+    out["GroupBy"] = capo_pi.types.dimension_group._serialize_aws_json_1_1(
         value["group_by"]
     )
     if "additional_metrics" in value:
         import capo_pi.types.additional_metrics_list
 
         out["AdditionalMetrics"] = (
-            capo_pi.types.additional_metrics_list.serialize_aws_json_1_1(
+            capo_pi.types.additional_metrics_list._serialize_aws_json_1_1(
                 value["additional_metrics"]
             )
         )
     if "partition_by" in value:
         import capo_pi.types.dimension_group
 
-        out["PartitionBy"] = capo_pi.types.dimension_group.serialize_aws_json_1_1(
+        out["PartitionBy"] = capo_pi.types.dimension_group._serialize_aws_json_1_1(
             value["partition_by"]
         )
     if "filter" in value:
         import capo_pi.types.metric_query_filter_map
 
-        out["Filter"] = capo_pi.types.metric_query_filter_map.serialize_aws_json_1_1(
+        out["Filter"] = capo_pi.types.metric_query_filter_map._serialize_aws_json_1_1(
             value["filter"]
         )
     if "max_results" in value:
@@ -101,42 +101,44 @@ def serialize_aws_json_1_1(value: DescribeDimensionKeysRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDimensionKeysRequest) -> dict:
+def _serialize_cbor(value: DescribeDimensionKeysRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.iso_timestamp
 
-    out["StartTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["start_time"])
+    out["StartTime"] = capo_pi.types.iso_timestamp._serialize_cbor(value["start_time"])
     import capo_pi.types.iso_timestamp
 
-    out["EndTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["end_time"])
+    out["EndTime"] = capo_pi.types.iso_timestamp._serialize_cbor(value["end_time"])
     out["Metric"] = value["metric"]
     if "period_in_seconds" in value:
         out["PeriodInSeconds"] = value["period_in_seconds"]
     import capo_pi.types.dimension_group
 
-    out["GroupBy"] = capo_pi.types.dimension_group.serialize_cbor(value["group_by"])
+    out["GroupBy"] = capo_pi.types.dimension_group._serialize_cbor(value["group_by"])
     if "additional_metrics" in value:
         import capo_pi.types.additional_metrics_list
 
-        out["AdditionalMetrics"] = capo_pi.types.additional_metrics_list.serialize_cbor(
-            value["additional_metrics"]
+        out["AdditionalMetrics"] = (
+            capo_pi.types.additional_metrics_list._serialize_cbor(
+                value["additional_metrics"]
+            )
         )
     if "partition_by" in value:
         import capo_pi.types.dimension_group
 
-        out["PartitionBy"] = capo_pi.types.dimension_group.serialize_cbor(
+        out["PartitionBy"] = capo_pi.types.dimension_group._serialize_cbor(
             value["partition_by"]
         )
     if "filter" in value:
         import capo_pi.types.metric_query_filter_map
 
-        out["Filter"] = capo_pi.types.metric_query_filter_map.serialize_cbor(
+        out["Filter"] = capo_pi.types.metric_query_filter_map._serialize_cbor(
             value["filter"]
         )
     if "max_results" in value:

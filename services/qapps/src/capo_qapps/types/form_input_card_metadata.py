@@ -16,13 +16,13 @@ class FormInputCardMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInputCardMetadata) -> dict:
+def _serialize_json(value: FormInputCardMetadata) -> dict:
     out: dict = {}
     out["schema"] = value["schema"]
     return out
 
 
-def deserialize_json(data: dict) -> FormInputCardMetadata:
+def _deserialize_json(data: dict) -> FormInputCardMetadata:
     out: FormInputCardMetadata = {}  # type: ignore[typeddict-item]
     if data.get("schema") is not None:
         out["schema"] = data["schema"]

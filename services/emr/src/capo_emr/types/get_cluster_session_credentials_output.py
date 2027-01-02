@@ -17,29 +17,29 @@ class GetClusterSessionCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetClusterSessionCredentialsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetClusterSessionCredentialsOutput:
     out: GetClusterSessionCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:
         import capo_emr.types.credentials
 
-        out["credentials"] = capo_emr.types.credentials.deserialize_aws_json_1_1(
+        out["credentials"] = capo_emr.types.credentials._deserialize_aws_json_1_1(
             data["Credentials"]
         )
     if data.get("ExpiresAt") is not None:
         import capo_emr.types.date
 
-        out["expires_at"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["expires_at"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["ExpiresAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetClusterSessionCredentialsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetClusterSessionCredentialsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_emr.types.credentials
 
-        out["credentials"] = capo_emr.types.credentials.redact_sensitive(
+        out["credentials"] = capo_emr.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

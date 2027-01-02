@@ -19,13 +19,13 @@ class ListStreamSessionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStreamSessionsOutput:
+def _deserialize_json(data: dict) -> ListStreamSessionsOutput:
     out: ListStreamSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_gameliftstreams.types.stream_session_summary_list
 
         out["items"] = (
-            capo_gameliftstreams.types.stream_session_summary_list.deserialize_json(
+            capo_gameliftstreams.types.stream_session_summary_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListStreamSessionsOutput:
     return out
 
 
-def redact_sensitive(value: ListStreamSessionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListStreamSessionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_gameliftstreams.types.stream_session_summary_list
 
         out["items"] = (
-            capo_gameliftstreams.types.stream_session_summary_list.redact_sensitive(
+            capo_gameliftstreams.types.stream_session_summary_list._redact_sensitive(
                 value["items"]
             )
         )

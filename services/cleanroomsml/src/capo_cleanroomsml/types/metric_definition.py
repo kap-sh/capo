@@ -17,14 +17,14 @@ class MetricDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDefinition) -> dict:
+def _serialize_json(value: MetricDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["regex"] = value["regex"]
     return out
 
 
-def deserialize_json(data: dict) -> MetricDefinition:
+def _deserialize_json(data: dict) -> MetricDefinition:
     out: MetricDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

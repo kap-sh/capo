@@ -14,14 +14,14 @@ class ShuffleConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShuffleConfig) -> dict:
+def _serialize_aws_json_1_1(value: ShuffleConfig) -> dict:
     out: dict = {}
     if "seed" in value:
         out["Seed"] = value["seed"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ShuffleConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ShuffleConfig:
     out: ShuffleConfig = {}  # type: ignore[typeddict-item]
     if data.get("Seed") is not None:
         out["seed"] = data["Seed"]

@@ -26,13 +26,13 @@ class BodySectionRepeatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionRepeatConfiguration) -> dict:
+def _serialize_json(value: BodySectionRepeatConfiguration) -> dict:
     out: dict = {}
     if "dimension_configurations" in value:
         import capo_quicksight.types.body_section_repeat_dimension_configuration_list
 
         out["DimensionConfigurations"] = (
-            capo_quicksight.types.body_section_repeat_dimension_configuration_list.serialize_json(
+            capo_quicksight.types.body_section_repeat_dimension_configuration_list._serialize_json(
                 value["dimension_configurations"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: BodySectionRepeatConfiguration) -> dict:
         import capo_quicksight.types.body_section_repeat_page_break_configuration
 
         out["PageBreakConfiguration"] = (
-            capo_quicksight.types.body_section_repeat_page_break_configuration.serialize_json(
+            capo_quicksight.types.body_section_repeat_page_break_configuration._serialize_json(
                 value["page_break_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: BodySectionRepeatConfiguration) -> dict:
         import capo_quicksight.types.non_repeating_visuals_list
 
         out["NonRepeatingVisuals"] = (
-            capo_quicksight.types.non_repeating_visuals_list.serialize_json(
+            capo_quicksight.types.non_repeating_visuals_list._serialize_json(
                 value["non_repeating_visuals"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BodySectionRepeatConfiguration:
+def _deserialize_json(data: dict) -> BodySectionRepeatConfiguration:
     out: BodySectionRepeatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DimensionConfigurations") is not None:
         import capo_quicksight.types.body_section_repeat_dimension_configuration_list
 
         out["dimension_configurations"] = (
-            capo_quicksight.types.body_section_repeat_dimension_configuration_list.deserialize_json(
+            capo_quicksight.types.body_section_repeat_dimension_configuration_list._deserialize_json(
                 data["DimensionConfigurations"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> BodySectionRepeatConfiguration:
         import capo_quicksight.types.body_section_repeat_page_break_configuration
 
         out["page_break_configuration"] = (
-            capo_quicksight.types.body_section_repeat_page_break_configuration.deserialize_json(
+            capo_quicksight.types.body_section_repeat_page_break_configuration._deserialize_json(
                 data["PageBreakConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> BodySectionRepeatConfiguration:
         import capo_quicksight.types.non_repeating_visuals_list
 
         out["non_repeating_visuals"] = (
-            capo_quicksight.types.non_repeating_visuals_list.deserialize_json(
+            capo_quicksight.types.non_repeating_visuals_list._deserialize_json(
                 data["NonRepeatingVisuals"]
             )
         )

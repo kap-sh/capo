@@ -31,7 +31,7 @@ class GetDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
     out: GetDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -46,8 +46,10 @@ def deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
     if data.get("type") is not None:
         import capo_bcm_dashboards.types.dashboard_type
 
-        out["type"] = capo_bcm_dashboards.types.dashboard_type.deserialize_aws_json_1_0(
-            data["type"]
+        out["type"] = (
+            capo_bcm_dashboards.types.dashboard_type._deserialize_aws_json_1_0(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -58,8 +60,10 @@ def deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
     if data.get("widgets") is not None:
         import capo_bcm_dashboards.types.widget_list
 
-        out["widgets"] = capo_bcm_dashboards.types.widget_list.deserialize_aws_json_1_0(
-            data["widgets"]
+        out["widgets"] = (
+            capo_bcm_dashboards.types.widget_list._deserialize_aws_json_1_0(
+                data["widgets"]
+            )
         )
     else:
         out["widgets"] = []
@@ -67,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["created_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -79,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["updated_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )

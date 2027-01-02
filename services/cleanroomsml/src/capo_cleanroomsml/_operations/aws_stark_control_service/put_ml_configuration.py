@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_cleanroomsml.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_cleanroomsml.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_cleanroomsml.errors.validation_exception.ValidationException.from_json(
+            raise capo_cleanroomsml.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_cleanroomsml.types.put_ml_configuration_request.serialize_json(input_),
+        capo_cleanroomsml.types.put_ml_configuration_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

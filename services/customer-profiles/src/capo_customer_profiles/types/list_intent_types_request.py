@@ -24,6 +24,6 @@ class ListIntentTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntentTypesRequest) -> dict:
+def _serialize_json(value: ListIntentTypesRequest) -> dict:
     out: dict = {}
     return out

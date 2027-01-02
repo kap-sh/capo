@@ -14,7 +14,7 @@ class UpdateDeadLetterQueueRecordsVisibilityResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> UpdateDeadLetterQueueRecordsVisibilityResultEntry:
     out: UpdateDeadLetterQueueRecordsVisibilityResultEntry = {}  # type: ignore[typeddict-item]

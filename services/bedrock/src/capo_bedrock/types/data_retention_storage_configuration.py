@@ -20,7 +20,7 @@ class DataRetentionStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionStorageConfiguration) -> dict:
+def _serialize_json(value: DataRetentionStorageConfiguration) -> dict:
     out: dict = {}
     out["kmsKeyArn"] = value["kms_key_arn"]
     out["s3BucketArn"] = value["s3_bucket_arn"]
@@ -28,7 +28,7 @@ def serialize_json(value: DataRetentionStorageConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataRetentionStorageConfiguration:
+def _deserialize_json(data: dict) -> DataRetentionStorageConfiguration:
     out: DataRetentionStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]

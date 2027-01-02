@@ -17,6 +17,6 @@ class DescribeRecipeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecipeRequest) -> dict:
+def _serialize_json(value: DescribeRecipeRequest) -> dict:
     out: dict = {}
     return out

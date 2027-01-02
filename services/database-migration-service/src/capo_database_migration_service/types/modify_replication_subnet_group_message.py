@@ -23,7 +23,7 @@ class ModifyReplicationSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyReplicationSubnetGroupMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyReplicationSubnetGroupMessage) -> dict:
     out: dict = {}
     out["ReplicationSubnetGroupIdentifier"] = value[
         "replication_subnet_group_identifier"
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationSubnetGroupMessage) -> dict:
     import capo_database_migration_service.types.subnet_identifier_list
 
     out["SubnetIds"] = (
-        capo_database_migration_service.types.subnet_identifier_list.serialize_aws_json_1_1(
+        capo_database_migration_service.types.subnet_identifier_list._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     )

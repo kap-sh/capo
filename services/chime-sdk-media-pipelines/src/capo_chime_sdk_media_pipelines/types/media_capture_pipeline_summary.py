@@ -21,7 +21,7 @@ class MediaCapturePipelineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaCapturePipelineSummary:
+def _deserialize_json(data: dict) -> MediaCapturePipelineSummary:
     out: MediaCapturePipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelineId") is not None:
         out["media_pipeline_id"] = data["MediaPipelineId"]

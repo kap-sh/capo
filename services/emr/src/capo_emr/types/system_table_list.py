@@ -9,12 +9,12 @@ SystemTableList: TypeAlias = list["capo_emr.types.system_table.SystemTable"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SystemTableList:
+def _deserialize_aws_json_1_1(data: list) -> SystemTableList:
     import capo_emr.types.system_table
 
     out: SystemTableList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.system_table.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.system_table._deserialize_aws_json_1_1(item))
     return out

@@ -29,7 +29,7 @@ class AdminListGroupsForUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminListGroupsForUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminListGroupsForUserRequest) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     out["UserPoolId"] = value["user_pool_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: AdminListGroupsForUserRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AdminListGroupsForUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminListGroupsForUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

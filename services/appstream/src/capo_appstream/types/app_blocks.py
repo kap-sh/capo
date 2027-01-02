@@ -9,24 +9,24 @@ AppBlocks: TypeAlias = list["capo_appstream.types.app_block.AppBlock"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AppBlocks:
+def _deserialize_aws_json_1_1(data: list) -> AppBlocks:
     import capo_appstream.types.app_block
 
     out: AppBlocks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.app_block.deserialize_aws_json_1_1(item))
+        out.append(capo_appstream.types.app_block._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AppBlocks:
+def _deserialize_cbor(data: list) -> AppBlocks:
     import capo_appstream.types.app_block
 
     out: AppBlocks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.app_block.deserialize_cbor(item))
+        out.append(capo_appstream.types.app_block._deserialize_cbor(item))
     return out

@@ -35,7 +35,7 @@ class NetworkAclEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkAclEntry:
+def _deserialize_ec2_query(el: Element) -> NetworkAclEntry:
     out: NetworkAclEntry = {}  # type: ignore[typeddict-item]
     child_cidr_block = el.find("cidrBlock")
     if child_cidr_block is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> NetworkAclEntry:
     if child_icmp_type_code is not None:
         import capo_ec2.types.icmp_type_code
 
-        out["icmp_type_code"] = capo_ec2.types.icmp_type_code.deserialize_ec2_query(
+        out["icmp_type_code"] = capo_ec2.types.icmp_type_code._deserialize_ec2_query(
             child_icmp_type_code
         )
     child_ipv6_cidr_block = el.find("ipv6CidrBlock")
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> NetworkAclEntry:
     if child_port_range is not None:
         import capo_ec2.types.port_range
 
-        out["port_range"] = capo_ec2.types.port_range.deserialize_ec2_query(
+        out["port_range"] = capo_ec2.types.port_range._deserialize_ec2_query(
             child_port_range
         )
     child_protocol = el.find("protocol")
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> NetworkAclEntry:
     if child_rule_action is not None:
         import capo_ec2.types.rule_action
 
-        out["rule_action"] = capo_ec2.types.rule_action.deserialize_ec2_query(
+        out["rule_action"] = capo_ec2.types.rule_action._deserialize_ec2_query(
             child_rule_action
         )
     child_rule_number = el.find("ruleNumber")

@@ -17,12 +17,12 @@ class ListStepsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListStepsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListStepsOutput:
     out: ListStepsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Steps") is not None:
         import capo_emr.types.step_summary_list
 
-        out["steps"] = capo_emr.types.step_summary_list.deserialize_aws_json_1_1(
+        out["steps"] = capo_emr.types.step_summary_list._deserialize_aws_json_1_1(
             data["Steps"]
         )
     if data.get("Marker") is not None:

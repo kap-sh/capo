@@ -23,12 +23,12 @@ SaasDeploymentTemplate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SaasDeploymentTemplate:
+def _deserialize_json(data: dict) -> SaasDeploymentTemplate:
     if data.get("cloudFormationDeploymentTemplate") is not None:
         import capo_marketplace_discovery.types.saas_cloud_formation_deployment_template
 
         return {
-            "cloudFormationDeploymentTemplate": capo_marketplace_discovery.types.saas_cloud_formation_deployment_template.deserialize_json(
+            "cloudFormationDeploymentTemplate": capo_marketplace_discovery.types.saas_cloud_formation_deployment_template._deserialize_json(
                 data["cloudFormationDeploymentTemplate"]
             )
         }

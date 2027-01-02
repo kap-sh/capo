@@ -20,13 +20,13 @@ class DeleteAllEntitySessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAllEntitySessionsRequest) -> dict:
+def _serialize_json(value: DeleteAllEntitySessionsRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["EntityId"] = value["entity_id"]
     import capo_connect.types.session_entity_type
 
-    out["EntityType"] = capo_connect.types.session_entity_type.serialize_json(
+    out["EntityType"] = capo_connect.types.session_entity_type._serialize_json(
         value["entity_type"]
     )
     return out

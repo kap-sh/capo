@@ -16,13 +16,13 @@ class DescribeConnectorEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeConnectorEntityResponse:
+def _deserialize_json(data: dict) -> DescribeConnectorEntityResponse:
     out: DescribeConnectorEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorEntityFields") is not None:
         import capo_appflow.types.connector_entity_field_list
 
         out["connector_entity_fields"] = (
-            capo_appflow.types.connector_entity_field_list.deserialize_json(
+            capo_appflow.types.connector_entity_field_list._deserialize_json(
                 data["connectorEntityFields"]
             )
         )

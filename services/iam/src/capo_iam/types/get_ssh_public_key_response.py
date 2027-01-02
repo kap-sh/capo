@@ -16,13 +16,13 @@ class GetSSHPublicKeyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSSHPublicKeyResponse:
+def _deserialize_query(el: Element) -> GetSSHPublicKeyResponse:
     out: GetSSHPublicKeyResponse = {}  # type: ignore[typeddict-item]
     child_ssh_public_key = el.find("SSHPublicKey")
     if child_ssh_public_key is not None:
         import capo_iam.types.ssh_public_key
 
-        out["ssh_public_key"] = capo_iam.types.ssh_public_key.deserialize_query(
+        out["ssh_public_key"] = capo_iam.types.ssh_public_key._deserialize_query(
             child_ssh_public_key
         )
     return out

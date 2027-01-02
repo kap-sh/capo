@@ -53,7 +53,7 @@ class CreatePoolResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreatePoolResult:
+def _deserialize_aws_json_1_0(data: dict) -> CreatePoolResult:
     out: CreatePoolResult = {}  # type: ignore[typeddict-item]
     if data.get("PoolArn") is not None:
         out["pool_arn"] = data["PoolArn"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePoolResult:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
         out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.tag_list._deserialize_aws_json_1_0(
                 data["Tags"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePoolResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

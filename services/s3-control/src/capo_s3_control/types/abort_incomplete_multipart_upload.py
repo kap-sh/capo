@@ -18,7 +18,7 @@ class AbortIncompleteMultipartUpload(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: AbortIncompleteMultipartUpload, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -27,7 +27,7 @@ def serialize_xml(
     )
 
 
-def deserialize_xml(el: Element) -> AbortIncompleteMultipartUpload:
+def _deserialize_xml(el: Element) -> AbortIncompleteMultipartUpload:
     out: AbortIncompleteMultipartUpload = {}  # type: ignore[typeddict-item]
     child_days_after_initiation = el.find("DaysAfterInitiation")
     if child_days_after_initiation is not None:

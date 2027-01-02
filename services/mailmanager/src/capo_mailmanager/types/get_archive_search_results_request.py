@@ -14,14 +14,14 @@ class GetArchiveSearchResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetArchiveSearchResultsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetArchiveSearchResultsRequest) -> dict:
     out: dict = {}
     out["SearchId"] = value["search_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetArchiveSearchResultsRequest) -> dict:
+def _serialize_cbor(value: GetArchiveSearchResultsRequest) -> dict:
     out: dict = {}
     out["SearchId"] = value["search_id"]
     return out

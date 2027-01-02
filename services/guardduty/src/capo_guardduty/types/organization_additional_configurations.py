@@ -11,13 +11,13 @@ OrganizationAdditionalConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationAdditionalConfigurations) -> list:
+def _serialize_json(value: OrganizationAdditionalConfigurations) -> list:
     import capo_guardduty.types.organization_additional_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_guardduty.types.organization_additional_configuration.serialize_json(
+            capo_guardduty.types.organization_additional_configuration._serialize_json(
                 item
             )
         )

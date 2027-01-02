@@ -11,12 +11,14 @@ TestSetTurnRecordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestSetTurnRecordList:
+def _deserialize_json(data: list) -> TestSetTurnRecordList:
     import capo_lex_models_v2.types.test_set_turn_record
 
     out: TestSetTurnRecordList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.test_set_turn_record.deserialize_json(item))
+        out.append(
+            capo_lex_models_v2.types.test_set_turn_record._deserialize_json(item)
+        )
     return out

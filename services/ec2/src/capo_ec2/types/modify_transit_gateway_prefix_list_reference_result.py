@@ -18,7 +18,9 @@ class ModifyTransitGatewayPrefixListReferenceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyTransitGatewayPrefixListReferenceResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> ModifyTransitGatewayPrefixListReferenceResult:
     out: ModifyTransitGatewayPrefixListReferenceResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_prefix_list_reference = el.find(
         "transitGatewayPrefixListReference"
@@ -27,7 +29,7 @@ def deserialize_ec2_query(el: Element) -> ModifyTransitGatewayPrefixListReferenc
         import capo_ec2.types.transit_gateway_prefix_list_reference
 
         out["transit_gateway_prefix_list_reference"] = (
-            capo_ec2.types.transit_gateway_prefix_list_reference.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_prefix_list_reference._deserialize_ec2_query(
                 child_transit_gateway_prefix_list_reference
             )
         )

@@ -22,13 +22,13 @@ class TrustCenterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustCenterSummary:
+def _deserialize_json(data: dict) -> TrustCenterSummary:
     out: TrustCenterSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceSummaries") is not None:
         import capo_marketplace_discovery.types.trust_center_source_summary_list
 
         out["source_summaries"] = (
-            capo_marketplace_discovery.types.trust_center_source_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.trust_center_source_summary_list._deserialize_json(
                 data["sourceSummaries"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> TrustCenterSummary:
         import capo_marketplace_discovery.types.trust_center_certification_summary_list
 
         out["certification_summaries"] = (
-            capo_marketplace_discovery.types.trust_center_certification_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.trust_center_certification_summary_list._deserialize_json(
                 data["certificationSummaries"]
             )
         )

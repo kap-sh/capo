@@ -36,7 +36,7 @@ class PutTraceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutTraceRequest) -> dict:
+def _serialize_cbor(value: PutTraceRequest) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["sessionId"] = value["session_id"]
@@ -44,43 +44,43 @@ def serialize_cbor(value: PutTraceRequest) -> dict:
         out["clientToken"] = value["client_token"]
     import capo_context.types.trace_format
 
-    out["format"] = capo_context.types.trace_format.serialize_cbor(value["format"])
+    out["format"] = capo_context.types.trace_format._serialize_cbor(value["format"])
     import capo_context.types.trace_document_list
 
-    out["traceDocuments"] = capo_context.types.trace_document_list.serialize_cbor(
+    out["traceDocuments"] = capo_context.types.trace_document_list._serialize_cbor(
         value["trace_documents"]
     )
     import capo_context.types.agent_context_only_arn_list
 
     out["agentContextArns"] = (
-        capo_context.types.agent_context_only_arn_list.serialize_cbor(
+        capo_context.types.agent_context_only_arn_list._serialize_cbor(
             value["agent_context_arns"]
         )
     )
     if "trace_metadata" in value:
         import capo_context.types.trace_metadata
 
-        out["traceMetadata"] = capo_context.types.trace_metadata.serialize_cbor(
+        out["traceMetadata"] = capo_context.types.trace_metadata._serialize_cbor(
             value["trace_metadata"]
         )
     if "access_control_config" in value:
         import capo_context.types.access_control_config
 
         out["accessControlConfig"] = (
-            capo_context.types.access_control_config.serialize_cbor(
+            capo_context.types.access_control_config._serialize_cbor(
                 value["access_control_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PutTraceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutTraceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trace_documents" in value:
         import capo_context.types.trace_document_list
 
         out["trace_documents"] = (
-            capo_context.types.trace_document_list.redact_sensitive(
+            capo_context.types.trace_document_list._redact_sensitive(
                 value["trace_documents"]
             )
         )
@@ -90,7 +90,7 @@ def redact_sensitive(value: PutTraceRequest) -> dict[str, Any]:
         import capo_context.types.access_control_config
 
         out["access_control_config"] = (
-            capo_context.types.access_control_config.redact_sensitive(
+            capo_context.types.access_control_config._redact_sensitive(
                 value["access_control_config"]
             )
         )

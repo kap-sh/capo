@@ -84,7 +84,7 @@ class ExascaleDbStorageVault(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
+def _deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
     out: ExascaleDbStorageVault = {}  # type: ignore[typeddict-item]
     if data.get("exascaleDbStorageVaultId") is not None:
         out["exascale_db_storage_vault_id"] = data["exascaleDbStorageVaultId"]
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
         import capo_odb.types.shape_attribute_list
 
         out["attached_shape_attributes"] = (
-            capo_odb.types.shape_attribute_list.deserialize_aws_json_1_0(
+            capo_odb.types.shape_attribute_list._deserialize_aws_json_1_0(
                 data["attachedShapeAttributes"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
         import capo_odb.types.resource_arn_list
 
         out["vm_cluster_arns"] = (
-            capo_odb.types.resource_arn_list.deserialize_aws_json_1_0(
+            capo_odb.types.resource_arn_list._deserialize_aws_json_1_0(
                 data["vmClusterArns"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
         import capo_odb.types.resource_id_list
 
         out["vm_cluster_ids"] = (
-            capo_odb.types.resource_id_list.deserialize_aws_json_1_0(
+            capo_odb.types.resource_id_list._deserialize_aws_json_1_0(
                 data["vmClusterIds"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
         import capo_odb.types.exascale_db_storage_details
 
         out["high_capacity_database_storage"] = (
-            capo_odb.types.exascale_db_storage_details.deserialize_aws_json_1_0(
+            capo_odb.types.exascale_db_storage_details._deserialize_aws_json_1_0(
                 data["highCapacityDatabaseStorage"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageVault:
         import capo_odb.types.exascale_db_storage_vault_type
 
         out["vault_type"] = (
-            capo_odb.types.exascale_db_storage_vault_type.deserialize_aws_json_1_0(
+            capo_odb.types.exascale_db_storage_vault_type._deserialize_aws_json_1_0(
                 data["vaultType"]
             )
         )

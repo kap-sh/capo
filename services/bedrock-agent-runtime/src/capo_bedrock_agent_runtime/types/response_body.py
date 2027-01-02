@@ -11,21 +11,23 @@ ResponseBody: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResponseBody) -> dict:
+def _serialize_json(input_to_serialize: ResponseBody) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_agent_runtime.types.content_body
 
-        out[key] = capo_bedrock_agent_runtime.types.content_body.serialize_json(value)
+        out[key] = capo_bedrock_agent_runtime.types.content_body._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ResponseBody:
+def _deserialize_json(data: dict) -> ResponseBody:
     out: ResponseBody = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_bedrock_agent_runtime.types.content_body
 
-        out[key] = capo_bedrock_agent_runtime.types.content_body.deserialize_json(value)
+        out[key] = capo_bedrock_agent_runtime.types.content_body._deserialize_json(
+            value
+        )
     return out

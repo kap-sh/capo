@@ -14,14 +14,14 @@ class DeadLetterConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeadLetterConfig) -> dict:
+def _serialize_aws_json_1_1(value: DeadLetterConfig) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeadLetterConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DeadLetterConfig:
     out: DeadLetterConfig = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

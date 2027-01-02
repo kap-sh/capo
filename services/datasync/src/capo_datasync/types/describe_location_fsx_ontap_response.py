@@ -37,12 +37,12 @@ class DescribeLocationFsxOntapResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxOntapResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxOntapResponse:
     out: DescribeLocationFsxOntapResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LocationArn") is not None:
@@ -52,14 +52,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxOntapResponse:
     if data.get("Protocol") is not None:
         import capo_datasync.types.fsx_protocol
 
-        out["protocol"] = capo_datasync.types.fsx_protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_datasync.types.fsx_protocol._deserialize_aws_json_1_1(
             data["Protocol"]
         )
     if data.get("SecurityGroupArns") is not None:
         import capo_datasync.types.ec2_security_group_arn_list
 
         out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_aws_json_1_1(
+            capo_datasync.types.ec2_security_group_arn_list._deserialize_aws_json_1_1(
                 data["SecurityGroupArns"]
             )
         )
@@ -71,12 +71,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxOntapResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationFsxOntapResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationFsxOntapResponse:
     out: DescribeLocationFsxOntapResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LocationArn") is not None:
@@ -86,14 +86,14 @@ def deserialize_cbor(data: dict) -> DescribeLocationFsxOntapResponse:
     if data.get("Protocol") is not None:
         import capo_datasync.types.fsx_protocol
 
-        out["protocol"] = capo_datasync.types.fsx_protocol.deserialize_cbor(
+        out["protocol"] = capo_datasync.types.fsx_protocol._deserialize_cbor(
             data["Protocol"]
         )
     if data.get("SecurityGroupArns") is not None:
         import capo_datasync.types.ec2_security_group_arn_list
 
         out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_cbor(
+            capo_datasync.types.ec2_security_group_arn_list._deserialize_cbor(
                 data["SecurityGroupArns"]
             )
         )
@@ -104,12 +104,12 @@ def deserialize_cbor(data: dict) -> DescribeLocationFsxOntapResponse:
     return out
 
 
-def redact_sensitive(value: DescribeLocationFsxOntapResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeLocationFsxOntapResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "protocol" in value:
         import capo_datasync.types.fsx_protocol
 
-        out["protocol"] = capo_datasync.types.fsx_protocol.redact_sensitive(
+        out["protocol"] = capo_datasync.types.fsx_protocol._redact_sensitive(
             value["protocol"]
         )
     return out

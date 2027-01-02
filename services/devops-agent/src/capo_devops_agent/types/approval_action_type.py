@@ -10,5 +10,5 @@ ApprovalActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalActionType) -> str:
+def _serialize_json(value: ApprovalActionType) -> str:
     return value

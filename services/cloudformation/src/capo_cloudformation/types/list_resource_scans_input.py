@@ -22,7 +22,7 @@ class ListResourceScansInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListResourceScansInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,6 +33,6 @@ def serialize_query(
     if "scan_type_filter" in value:
         import capo_cloudformation.types.scan_type
 
-        capo_cloudformation.types.scan_type.serialize_query(
+        capo_cloudformation.types.scan_type._serialize_query(
             value["scan_type_filter"], pairs, f"{key_prefix}ScanTypeFilter"
         )

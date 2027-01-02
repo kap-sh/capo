@@ -16,7 +16,7 @@ class CapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityReservationRequest) -> dict:
+def _serialize_json(value: CapacityReservationRequest) -> dict:
     out: dict = {}
     if "reservation_group_arn" in value:
         out["reservationGroupArn"] = value["reservation_group_arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: CapacityReservationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityReservationRequest:
+def _deserialize_json(data: dict) -> CapacityReservationRequest:
     out: CapacityReservationRequest = {}  # type: ignore[typeddict-item]
     if data.get("reservationGroupArn") is not None:
         out["reservation_group_arn"] = data["reservationGroupArn"]

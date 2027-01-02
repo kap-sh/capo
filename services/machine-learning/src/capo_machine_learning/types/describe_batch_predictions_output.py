@@ -19,13 +19,13 @@ class DescribeBatchPredictionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBatchPredictionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBatchPredictionsOutput:
     out: DescribeBatchPredictionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_machine_learning.types.batch_predictions
 
         out["results"] = (
-            capo_machine_learning.types.batch_predictions.deserialize_aws_json_1_1(
+            capo_machine_learning.types.batch_predictions._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )

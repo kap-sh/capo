@@ -16,7 +16,7 @@ class Acceptor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Acceptor:
+def _deserialize_aws_json_1_0(data: dict) -> Acceptor:
     out: Acceptor = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> Acceptor:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Acceptor:
+def _deserialize_cbor(data: dict) -> Acceptor:
     out: Acceptor = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

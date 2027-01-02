@@ -126,7 +126,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Connection:
+def _deserialize_aws_json_1_1(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ownerAccount") is not None:
         out["owner_account"] = data["ownerAccount"]
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_direct_connect.types.connection_state
 
         out["connection_state"] = (
-            capo_direct_connect.types.connection_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.connection_state._deserialize_aws_json_1_1(
                 data["connectionState"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_direct_connect.types.loa_issue_time
 
         out["loa_issue_time"] = (
-            capo_direct_connect.types.loa_issue_time.deserialize_aws_json_1_1(
+            capo_direct_connect.types.loa_issue_time._deserialize_aws_json_1_1(
                 data["loaIssueTime"]
             )
         )
@@ -176,14 +176,14 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_direct_connect.types.has_logical_redundancy
 
         out["has_logical_redundancy"] = (
-            capo_direct_connect.types.has_logical_redundancy.deserialize_aws_json_1_1(
+            capo_direct_connect.types.has_logical_redundancy._deserialize_aws_json_1_1(
                 data["hasLogicalRedundancy"]
             )
         )
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("providerName") is not None:
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_direct_connect.types.mac_sec_key_list
 
         out["mac_sec_keys"] = (
-            capo_direct_connect.types.mac_sec_key_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.mac_sec_key_list._deserialize_aws_json_1_1(
                 data["macSecKeys"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_direct_connect.types.rate_limiter_status
 
         out["rate_limiter_status"] = (
-            capo_direct_connect.types.rate_limiter_status.deserialize_aws_json_1_1(
+            capo_direct_connect.types.rate_limiter_status._deserialize_aws_json_1_1(
                 data["rateLimiterStatus"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_direct_connect.types.billing_mode
 
         out["billing_mode"] = (
-            capo_direct_connect.types.billing_mode.deserialize_aws_json_1_1(
+            capo_direct_connect.types.billing_mode._deserialize_aws_json_1_1(
                 data["billingMode"]
             )
         )
@@ -238,7 +238,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Connection:
+def _deserialize_cbor(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ownerAccount") is not None:
         out["owner_account"] = data["ownerAccount"]
@@ -250,7 +250,7 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_direct_connect.types.connection_state
 
         out["connection_state"] = (
-            capo_direct_connect.types.connection_state.deserialize_cbor(
+            capo_direct_connect.types.connection_state._deserialize_cbor(
                 data["connectionState"]
             )
         )
@@ -270,7 +270,7 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_direct_connect.types.loa_issue_time
 
         out["loa_issue_time"] = (
-            capo_direct_connect.types.loa_issue_time.deserialize_cbor(
+            capo_direct_connect.types.loa_issue_time._deserialize_cbor(
                 data["loaIssueTime"]
             )
         )
@@ -288,14 +288,14 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_direct_connect.types.has_logical_redundancy
 
         out["has_logical_redundancy"] = (
-            capo_direct_connect.types.has_logical_redundancy.deserialize_cbor(
+            capo_direct_connect.types.has_logical_redundancy._deserialize_cbor(
                 data["hasLogicalRedundancy"]
             )
         )
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_cbor(data["tags"])
     if data.get("providerName") is not None:
         out["provider_name"] = data["providerName"]
     if data.get("macSecCapable") is not None:
@@ -308,7 +308,7 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_direct_connect.types.mac_sec_key_list
 
         out["mac_sec_keys"] = (
-            capo_direct_connect.types.mac_sec_key_list.deserialize_cbor(
+            capo_direct_connect.types.mac_sec_key_list._deserialize_cbor(
                 data["macSecKeys"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_direct_connect.types.rate_limiter_status
 
         out["rate_limiter_status"] = (
-            capo_direct_connect.types.rate_limiter_status.deserialize_cbor(
+            capo_direct_connect.types.rate_limiter_status._deserialize_cbor(
                 data["rateLimiterStatus"]
             )
         )
@@ -339,7 +339,7 @@ def deserialize_cbor(data: dict) -> Connection:
     if data.get("billingMode") is not None:
         import capo_direct_connect.types.billing_mode
 
-        out["billing_mode"] = capo_direct_connect.types.billing_mode.deserialize_cbor(
+        out["billing_mode"] = capo_direct_connect.types.billing_mode._deserialize_cbor(
             data["billingMode"]
         )
     return out

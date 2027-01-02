@@ -22,7 +22,7 @@ class IdentityDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IdentityDescription:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityDescription:
     out: IdentityDescription = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:
         out["identity_id"] = data["IdentityId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDescription:
         import capo_cognito_identity.types.logins_list
 
         out["logins"] = (
-            capo_cognito_identity.types.logins_list.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.logins_list._deserialize_aws_json_1_1(
                 data["Logins"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDescription:
         import capo_cognito_identity.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDescription:
         import capo_cognito_identity.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )

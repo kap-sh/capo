@@ -16,39 +16,39 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConfiguration) -> dict:
+def _serialize_json(value: NetworkConfiguration) -> dict:
     out: dict = {}
     if "awsvpc_configuration" in value:
         import capo_pipes.types.aws_vpc_configuration
 
         out["awsvpcConfiguration"] = (
-            capo_pipes.types.aws_vpc_configuration.serialize_json(
+            capo_pipes.types.aws_vpc_configuration._serialize_json(
                 value["awsvpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConfiguration:
+def _deserialize_json(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("awsvpcConfiguration") is not None:
         import capo_pipes.types.aws_vpc_configuration
 
         out["awsvpc_configuration"] = (
-            capo_pipes.types.aws_vpc_configuration.deserialize_json(
+            capo_pipes.types.aws_vpc_configuration._deserialize_json(
                 data["awsvpcConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: NetworkConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: NetworkConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "awsvpc_configuration" in value:
         import capo_pipes.types.aws_vpc_configuration
 
         out["awsvpc_configuration"] = (
-            capo_pipes.types.aws_vpc_configuration.redact_sensitive(
+            capo_pipes.types.aws_vpc_configuration._redact_sensitive(
                 value["awsvpc_configuration"]
             )
         )

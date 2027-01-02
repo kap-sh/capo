@@ -27,7 +27,7 @@ class DeleteApplicationVpcConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApplicationVpcConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteApplicationVpcConfigurationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "current_application_version_id" in value:

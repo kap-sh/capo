@@ -11,13 +11,13 @@ CustomAttributesListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomAttributesListType) -> list:
+def _serialize_aws_json_1_1(value: CustomAttributesListType) -> list:
     import capo_cognito_identity_provider.types.schema_attribute_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.schema_attribute_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.schema_attribute_type._serialize_aws_json_1_1(
                 item
             )
         )

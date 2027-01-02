@@ -39,7 +39,7 @@ class UpdateManagedLoginBrandingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateManagedLoginBrandingRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateManagedLoginBrandingRequest) -> dict:
     out: dict = {}
     if "user_pool_id" in value:
         out["UserPoolId"] = value["user_pool_id"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateManagedLoginBrandingRequest) -> dict:
         import capo_cognito_identity_provider.types.asset_list_type
 
         out["Assets"] = (
-            capo_cognito_identity_provider.types.asset_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.asset_list_type._serialize_aws_json_1_1(
                 value["assets"]
             )
         )

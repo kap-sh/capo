@@ -32,12 +32,12 @@ AssistantAssociationOutputData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantAssociationOutputData:
+def _deserialize_json(data: dict) -> AssistantAssociationOutputData:
     if data.get("knowledgeBaseAssociation") is not None:
         import capo_qconnect.types.knowledge_base_association_data
 
         return {
-            "knowledgeBaseAssociation": capo_qconnect.types.knowledge_base_association_data.deserialize_json(
+            "knowledgeBaseAssociation": capo_qconnect.types.knowledge_base_association_data._deserialize_json(
                 data["knowledgeBaseAssociation"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AssistantAssociationOutputData:
         import capo_qconnect.types.external_bedrock_knowledge_base_config
 
         return {
-            "externalBedrockKnowledgeBaseConfig": capo_qconnect.types.external_bedrock_knowledge_base_config.deserialize_json(
+            "externalBedrockKnowledgeBaseConfig": capo_qconnect.types.external_bedrock_knowledge_base_config._deserialize_json(
                 data["externalBedrockKnowledgeBaseConfig"]
             )
         }

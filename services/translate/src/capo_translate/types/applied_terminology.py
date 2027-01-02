@@ -17,26 +17,26 @@ class AppliedTerminology(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppliedTerminology:
+def _deserialize_aws_json_1_1(data: dict) -> AppliedTerminology:
     out: AppliedTerminology = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Terms") is not None:
         import capo_translate.types.term_list
 
-        out["terms"] = capo_translate.types.term_list.deserialize_aws_json_1_1(
+        out["terms"] = capo_translate.types.term_list._deserialize_aws_json_1_1(
             data["Terms"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AppliedTerminology:
+def _deserialize_cbor(data: dict) -> AppliedTerminology:
     out: AppliedTerminology = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Terms") is not None:
         import capo_translate.types.term_list
 
-        out["terms"] = capo_translate.types.term_list.deserialize_cbor(data["Terms"])
+        out["terms"] = capo_translate.types.term_list._deserialize_cbor(data["Terms"])
     return out

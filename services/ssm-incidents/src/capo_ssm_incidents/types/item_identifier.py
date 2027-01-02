@@ -17,21 +17,21 @@ class ItemIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemIdentifier) -> dict:
+def _serialize_json(value: ItemIdentifier) -> dict:
     out: dict = {}
     import capo_ssm_incidents.types.item_value
 
-    out["value"] = capo_ssm_incidents.types.item_value.serialize_json(value["value"])
+    out["value"] = capo_ssm_incidents.types.item_value._serialize_json(value["value"])
     out["type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> ItemIdentifier:
+def _deserialize_json(data: dict) -> ItemIdentifier:
     out: ItemIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_ssm_incidents.types.item_value
 
-        out["value"] = capo_ssm_incidents.types.item_value.deserialize_json(
+        out["value"] = capo_ssm_incidents.types.item_value._deserialize_json(
             data["value"]
         )
     else:

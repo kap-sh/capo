@@ -31,12 +31,12 @@ class StartRestoreJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRestoreJobInput) -> dict:
+def _serialize_json(value: StartRestoreJobInput) -> dict:
     out: dict = {}
     out["RecoveryPointArn"] = value["recovery_point_arn"]
     import capo_backup.types.metadata
 
-    out["Metadata"] = capo_backup.types.metadata.serialize_json(value["metadata"])
+    out["Metadata"] = capo_backup.types.metadata._serialize_json(value["metadata"])
     if "iam_role_arn" in value:
         out["IamRoleArn"] = value["iam_role_arn"]
     if "idempotency_token" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: StartRestoreJobInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartRestoreJobInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartRestoreJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         out["metadata"] = "*** Sensitive Data Redacted ***"

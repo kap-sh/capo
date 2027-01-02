@@ -28,7 +28,7 @@ class CreditCode(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreditCode:
+def _deserialize_aws_json_1_0(data: dict) -> CreditCode:
     out: CreditCode = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditCode:
         import capo_partnercentral_benefits.types.monetary_value
 
         out["value"] = (
-            capo_partnercentral_benefits.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.monetary_value._deserialize_aws_json_1_0(
                 data["Value"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditCode:
         import capo_partnercentral_benefits.types.benefit_allocation_status
 
         out["status"] = (
-            capo_partnercentral_benefits.types.benefit_allocation_status.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_allocation_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditCode:
         import capo_partnercentral_benefits.types.timestamp
 
         out["issued_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["IssuedAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditCode:
         import capo_partnercentral_benefits.types.timestamp
 
         out["expires_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["ExpiresAt"]
             )
         )

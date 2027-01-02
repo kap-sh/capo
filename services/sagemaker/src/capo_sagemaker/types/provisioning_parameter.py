@@ -21,7 +21,7 @@ class ProvisioningParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningParameter) -> dict:
+def _serialize_aws_json_1_1(value: ProvisioningParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ProvisioningParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisioningParameter:
     out: ProvisioningParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

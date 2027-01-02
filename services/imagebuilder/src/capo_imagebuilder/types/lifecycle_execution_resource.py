@@ -45,7 +45,7 @@ class LifecycleExecutionResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifecycleExecutionResource:
+def _deserialize_json(data: dict) -> LifecycleExecutionResource:
     out: LifecycleExecutionResource = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> LifecycleExecutionResource:
         import capo_imagebuilder.types.lifecycle_execution_resource_state
 
         out["state"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_state.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_resource_state._deserialize_json(
                 data["state"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> LifecycleExecutionResource:
         import capo_imagebuilder.types.lifecycle_execution_resource_action
 
         out["action"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_action.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_resource_action._deserialize_json(
                 data["action"]
             )
         )
@@ -73,28 +73,28 @@ def deserialize_json(data: dict) -> LifecycleExecutionResource:
         import capo_imagebuilder.types.lifecycle_execution_snapshot_resource_list
 
         out["snapshots"] = (
-            capo_imagebuilder.types.lifecycle_execution_snapshot_resource_list.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_snapshot_resource_list._deserialize_json(
                 data["snapshots"]
             )
         )
     if data.get("imageUris") is not None:
         import capo_imagebuilder.types.string_list
 
-        out["image_uris"] = capo_imagebuilder.types.string_list.deserialize_json(
+        out["image_uris"] = capo_imagebuilder.types.string_list._deserialize_json(
             data["imageUris"]
         )
     if data.get("startTime") is not None:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["start_time"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["startTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_imagebuilder.types.date_time_timestamp
 
-        out["end_time"] = capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+        out["end_time"] = capo_imagebuilder.types.date_time_timestamp._deserialize_json(
             data["endTime"]
         )
     return out

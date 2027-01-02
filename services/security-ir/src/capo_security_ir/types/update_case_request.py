@@ -75,7 +75,7 @@ class UpdateCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCaseRequest) -> dict:
+def _serialize_json(value: UpdateCaseRequest) -> dict:
     out: dict = {}
     if "title" in value:
         out["title"] = value["title"]
@@ -85,7 +85,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types._prelude.timestamp
 
         out["reportedIncidentStartDate"] = (
-            capo_security_ir.types._prelude.timestamp.serialize_json(
+            capo_security_ir.types._prelude.timestamp._serialize_json(
                 value["reported_incident_start_date"]
             )
         )
@@ -93,33 +93,33 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types._prelude.timestamp
 
         out["actualIncidentStartDate"] = (
-            capo_security_ir.types._prelude.timestamp.serialize_json(
+            capo_security_ir.types._prelude.timestamp._serialize_json(
                 value["actual_incident_start_date"]
             )
         )
     if "engagement_type" in value:
         import capo_security_ir.types.engagement_type
 
-        out["engagementType"] = capo_security_ir.types.engagement_type.serialize_json(
+        out["engagementType"] = capo_security_ir.types.engagement_type._serialize_json(
             value["engagement_type"]
         )
     if "watchers_to_add" in value:
         import capo_security_ir.types.watchers
 
-        out["watchersToAdd"] = capo_security_ir.types.watchers.serialize_json(
+        out["watchersToAdd"] = capo_security_ir.types.watchers._serialize_json(
             value["watchers_to_add"]
         )
     if "watchers_to_delete" in value:
         import capo_security_ir.types.watchers
 
-        out["watchersToDelete"] = capo_security_ir.types.watchers.serialize_json(
+        out["watchersToDelete"] = capo_security_ir.types.watchers._serialize_json(
             value["watchers_to_delete"]
         )
     if "threat_actor_ip_addresses_to_add" in value:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threatActorIpAddressesToAdd"] = (
-            capo_security_ir.types.threat_actor_ip_list.serialize_json(
+            capo_security_ir.types.threat_actor_ip_list._serialize_json(
                 value["threat_actor_ip_addresses_to_add"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threatActorIpAddressesToDelete"] = (
-            capo_security_ir.types.threat_actor_ip_list.serialize_json(
+            capo_security_ir.types.threat_actor_ip_list._serialize_json(
                 value["threat_actor_ip_addresses_to_delete"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_services_list
 
         out["impactedServicesToAdd"] = (
-            capo_security_ir.types.impacted_services_list.serialize_json(
+            capo_security_ir.types.impacted_services_list._serialize_json(
                 value["impacted_services_to_add"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_services_list
 
         out["impactedServicesToDelete"] = (
-            capo_security_ir.types.impacted_services_list.serialize_json(
+            capo_security_ir.types.impacted_services_list._serialize_json(
                 value["impacted_services_to_delete"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_aws_region_list
 
         out["impactedAwsRegionsToAdd"] = (
-            capo_security_ir.types.impacted_aws_region_list.serialize_json(
+            capo_security_ir.types.impacted_aws_region_list._serialize_json(
                 value["impacted_aws_regions_to_add"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_aws_region_list
 
         out["impactedAwsRegionsToDelete"] = (
-            capo_security_ir.types.impacted_aws_region_list.serialize_json(
+            capo_security_ir.types.impacted_aws_region_list._serialize_json(
                 value["impacted_aws_regions_to_delete"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_accounts
 
         out["impactedAccountsToAdd"] = (
-            capo_security_ir.types.impacted_accounts.serialize_json(
+            capo_security_ir.types.impacted_accounts._serialize_json(
                 value["impacted_accounts_to_add"]
             )
         )
@@ -175,20 +175,20 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_accounts
 
         out["impactedAccountsToDelete"] = (
-            capo_security_ir.types.impacted_accounts.serialize_json(
+            capo_security_ir.types.impacted_accounts._serialize_json(
                 value["impacted_accounts_to_delete"]
             )
         )
     if "case_metadata" in value:
         import capo_security_ir.types.case_metadata
 
-        out["caseMetadata"] = capo_security_ir.types.case_metadata.serialize_json(
+        out["caseMetadata"] = capo_security_ir.types.case_metadata._serialize_json(
             value["case_metadata"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -197,20 +197,20 @@ def redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
     if "watchers_to_add" in value:
         import capo_security_ir.types.watchers
 
-        out["watchers_to_add"] = capo_security_ir.types.watchers.redact_sensitive(
+        out["watchers_to_add"] = capo_security_ir.types.watchers._redact_sensitive(
             value["watchers_to_add"]
         )
     if "watchers_to_delete" in value:
         import capo_security_ir.types.watchers
 
-        out["watchers_to_delete"] = capo_security_ir.types.watchers.redact_sensitive(
+        out["watchers_to_delete"] = capo_security_ir.types.watchers._redact_sensitive(
             value["watchers_to_delete"]
         )
     if "threat_actor_ip_addresses_to_add" in value:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threat_actor_ip_addresses_to_add"] = (
-            capo_security_ir.types.threat_actor_ip_list.redact_sensitive(
+            capo_security_ir.types.threat_actor_ip_list._redact_sensitive(
                 value["threat_actor_ip_addresses_to_add"]
             )
         )
@@ -218,7 +218,7 @@ def redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threat_actor_ip_addresses_to_delete"] = (
-            capo_security_ir.types.threat_actor_ip_list.redact_sensitive(
+            capo_security_ir.types.threat_actor_ip_list._redact_sensitive(
                 value["threat_actor_ip_addresses_to_delete"]
             )
         )

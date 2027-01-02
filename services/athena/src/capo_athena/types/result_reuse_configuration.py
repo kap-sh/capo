@@ -16,26 +16,26 @@ class ResultReuseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultReuseConfiguration) -> dict:
+def _serialize_json(value: ResultReuseConfiguration) -> dict:
     out: dict = {}
     if "result_reuse_by_age_configuration" in value:
         import capo_athena.types.result_reuse_by_age_configuration
 
         out["ResultReuseByAgeConfiguration"] = (
-            capo_athena.types.result_reuse_by_age_configuration.serialize_json(
+            capo_athena.types.result_reuse_by_age_configuration._serialize_json(
                 value["result_reuse_by_age_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResultReuseConfiguration:
+def _deserialize_json(data: dict) -> ResultReuseConfiguration:
     out: ResultReuseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResultReuseByAgeConfiguration") is not None:
         import capo_athena.types.result_reuse_by_age_configuration
 
         out["result_reuse_by_age_configuration"] = (
-            capo_athena.types.result_reuse_by_age_configuration.deserialize_json(
+            capo_athena.types.result_reuse_by_age_configuration._deserialize_json(
                 data["ResultReuseByAgeConfiguration"]
             )
         )

@@ -44,7 +44,7 @@ class DescribeRuleGroupMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
     out: DescribeRuleGroupMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupArn") is not None:
         out["rule_group_arn"] = data["RuleGroupArn"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
         import capo_network_firewall.types.rule_group_type
 
         out["type"] = (
-            capo_network_firewall.types.rule_group_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
         import capo_network_firewall.types.stateful_rule_options
 
         out["stateful_rule_options"] = (
-            capo_network_firewall.types.stateful_rule_options.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_options._deserialize_aws_json_1_0(
                 data["StatefulRuleOptions"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.last_update_time._deserialize_aws_json_1_0(
                 data["LastModifiedTime"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRuleGroupMetadataResponse:
+def _deserialize_cbor(data: dict) -> DescribeRuleGroupMetadataResponse:
     out: DescribeRuleGroupMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupArn") is not None:
         out["rule_group_arn"] = data["RuleGroupArn"]
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupMetadataResponse:
     if data.get("Type") is not None:
         import capo_network_firewall.types.rule_group_type
 
-        out["type"] = capo_network_firewall.types.rule_group_type.deserialize_cbor(
+        out["type"] = capo_network_firewall.types.rule_group_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Capacity") is not None:
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupMetadataResponse:
         import capo_network_firewall.types.stateful_rule_options
 
         out["stateful_rule_options"] = (
-            capo_network_firewall.types.stateful_rule_options.deserialize_cbor(
+            capo_network_firewall.types.stateful_rule_options._deserialize_cbor(
                 data["StatefulRuleOptions"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_cbor(data: dict) -> DescribeRuleGroupMetadataResponse:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_cbor(
+            capo_network_firewall.types.last_update_time._deserialize_cbor(
                 data["LastModifiedTime"]
             )
         )

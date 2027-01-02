@@ -14,14 +14,14 @@ class AccessControlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlConfiguration) -> dict:
+def _serialize_json(value: AccessControlConfiguration) -> dict:
     out: dict = {}
     if "is_acl_enabled" in value:
         out["isACLEnabled"] = value["is_acl_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AccessControlConfiguration:
+def _deserialize_json(data: dict) -> AccessControlConfiguration:
     out: AccessControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("isACLEnabled") is not None:
         out["is_acl_enabled"] = data["isACLEnabled"]

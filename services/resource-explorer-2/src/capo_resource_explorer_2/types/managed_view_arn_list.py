@@ -6,5 +6,5 @@ ManagedViewArnList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedViewArnList:
+def _deserialize_json(data: list) -> ManagedViewArnList:
     return [item for item in data if item is not None]

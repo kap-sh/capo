@@ -22,11 +22,11 @@ class UpdateEncryptionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEncryptionConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateEncryptionConfigurationRequest) -> dict:
     out: dict = {}
     import capo_iot.types.encryption_type
 
-    out["encryptionType"] = capo_iot.types.encryption_type.serialize_json(
+    out["encryptionType"] = capo_iot.types.encryption_type._serialize_json(
         value["encryption_type"]
     )
     if "kms_key_arn" in value:

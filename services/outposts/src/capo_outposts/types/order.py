@@ -53,7 +53,7 @@ class Order(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Order:
+def _deserialize_json(data: dict) -> Order:
     out: Order = {}  # type: ignore[typeddict-item]
     if data.get("OutpostId") is not None:
         out["outpost_id"] = data["OutpostId"]
@@ -66,28 +66,28 @@ def deserialize_json(data: dict) -> Order:
     if data.get("Status") is not None:
         import capo_outposts.types.order_status
 
-        out["status"] = capo_outposts.types.order_status.deserialize_json(
+        out["status"] = capo_outposts.types.order_status._deserialize_json(
             data["Status"]
         )
     if data.get("LineItems") is not None:
         import capo_outposts.types.line_item_list_definition
 
         out["line_items"] = (
-            capo_outposts.types.line_item_list_definition.deserialize_json(
+            capo_outposts.types.line_item_list_definition._deserialize_json(
                 data["LineItems"]
             )
         )
     if data.get("PaymentOption") is not None:
         import capo_outposts.types.payment_option
 
-        out["payment_option"] = capo_outposts.types.payment_option.deserialize_json(
+        out["payment_option"] = capo_outposts.types.payment_option._deserialize_json(
             data["PaymentOption"]
         )
     if data.get("OrderSubmissionDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
         out["order_submission_date"] = (
-            capo_outposts.types.iso8601_timestamp.deserialize_json(
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
                 data["OrderSubmissionDate"]
             )
         )
@@ -95,20 +95,20 @@ def deserialize_json(data: dict) -> Order:
         import capo_outposts.types.iso8601_timestamp
 
         out["order_fulfilled_date"] = (
-            capo_outposts.types.iso8601_timestamp.deserialize_json(
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
                 data["OrderFulfilledDate"]
             )
         )
     if data.get("PaymentTerm") is not None:
         import capo_outposts.types.payment_term
 
-        out["payment_term"] = capo_outposts.types.payment_term.deserialize_json(
+        out["payment_term"] = capo_outposts.types.payment_term._deserialize_json(
             data["PaymentTerm"]
         )
     if data.get("OrderType") is not None:
         import capo_outposts.types.order_type
 
-        out["order_type"] = capo_outposts.types.order_type.deserialize_json(
+        out["order_type"] = capo_outposts.types.order_type._deserialize_json(
             data["OrderType"]
         )
     return out

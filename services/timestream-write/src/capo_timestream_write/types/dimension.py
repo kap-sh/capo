@@ -22,7 +22,7 @@ class Dimension(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Dimension) -> dict:
+def _serialize_aws_json_1_0(value: Dimension) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: Dimension) -> dict:
         import capo_timestream_write.types.dimension_value_type
 
         out["DimensionValueType"] = (
-            capo_timestream_write.types.dimension_value_type.serialize_aws_json_1_0(
+            capo_timestream_write.types.dimension_value_type._serialize_aws_json_1_0(
                 value["dimension_value_type"]
             )
         )

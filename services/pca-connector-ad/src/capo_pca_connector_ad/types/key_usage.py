@@ -18,19 +18,19 @@ class KeyUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyUsage) -> dict:
+def _serialize_json(value: KeyUsage) -> dict:
     out: dict = {}
     if "critical" in value:
         out["Critical"] = value["critical"]
     import capo_pca_connector_ad.types.key_usage_flags
 
-    out["UsageFlags"] = capo_pca_connector_ad.types.key_usage_flags.serialize_json(
+    out["UsageFlags"] = capo_pca_connector_ad.types.key_usage_flags._serialize_json(
         value["usage_flags"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> KeyUsage:
+def _deserialize_json(data: dict) -> KeyUsage:
     out: KeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("Critical") is not None:
         out["critical"] = data["Critical"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> KeyUsage:
         import capo_pca_connector_ad.types.key_usage_flags
 
         out["usage_flags"] = (
-            capo_pca_connector_ad.types.key_usage_flags.deserialize_json(
+            capo_pca_connector_ad.types.key_usage_flags._deserialize_json(
                 data["UsageFlags"]
             )
         )

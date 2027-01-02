@@ -16,13 +16,13 @@ class ComputationPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputationPreference) -> dict:
+def _serialize_json(value: ComputationPreference) -> dict:
     out: dict = {}
     out["PricingPlanArn"] = value["pricing_plan_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ComputationPreference:
+def _deserialize_json(data: dict) -> ComputationPreference:
     out: ComputationPreference = {}  # type: ignore[typeddict-item]
     if data.get("PricingPlanArn") is not None:
         out["pricing_plan_arn"] = data["PricingPlanArn"]

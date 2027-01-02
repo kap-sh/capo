@@ -19,20 +19,20 @@ class OrganizationalUnitsTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationalUnitsTarget) -> dict:
+def _serialize_aws_json_1_0(value: OrganizationalUnitsTarget) -> dict:
     out: dict = {}
     out["ManagementAccountId"] = value["management_account_id"]
     import capo_coda.types.organizational_unit_id_list
 
     out["OrganizationalUnitIds"] = (
-        capo_coda.types.organizational_unit_id_list.serialize_aws_json_1_0(
+        capo_coda.types.organizational_unit_id_list._serialize_aws_json_1_0(
             value["organizational_unit_ids"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitsTarget:
+def _deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitsTarget:
     out: OrganizationalUnitsTarget = {}  # type: ignore[typeddict-item]
     if data.get("ManagementAccountId") is not None:
         out["management_account_id"] = data["ManagementAccountId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitsTarget:
         import capo_coda.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_coda.types.organizational_unit_id_list.deserialize_aws_json_1_0(
+            capo_coda.types.organizational_unit_id_list._deserialize_aws_json_1_0(
                 data["OrganizationalUnitIds"]
             )
         )

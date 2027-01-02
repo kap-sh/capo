@@ -33,20 +33,20 @@ class DescribeBudgetSpendRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetSpendRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBudgetSpendRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     if "group_by" in value:
         import capo_budgets.types.group_definitions
 
-        out["GroupBy"] = capo_budgets.types.group_definitions.serialize_aws_json_1_1(
+        out["GroupBy"] = capo_budgets.types.group_definitions._serialize_aws_json_1_1(
             value["group_by"]
         )
     if "filter_expression" in value:
         import capo_budgets.types.expression
 
-        out["FilterExpression"] = capo_budgets.types.expression.serialize_aws_json_1_1(
+        out["FilterExpression"] = capo_budgets.types.expression._serialize_aws_json_1_1(
             value["filter_expression"]
         )
     if "max_results" in value:
@@ -56,12 +56,12 @@ def serialize_aws_json_1_1(value: DescribeBudgetSpendRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: DescribeBudgetSpendRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBudgetSpendRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_expression" in value:
         import capo_budgets.types.expression
 
-        out["filter_expression"] = capo_budgets.types.expression.redact_sensitive(
+        out["filter_expression"] = capo_budgets.types.expression._redact_sensitive(
             value["filter_expression"]
         )
     if "next_token" in value:

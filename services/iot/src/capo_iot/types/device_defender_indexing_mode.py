@@ -9,9 +9,9 @@ DeviceDefenderIndexingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceDefenderIndexingMode) -> str:
+def _serialize_json(value: DeviceDefenderIndexingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeviceDefenderIndexingMode:
+def _deserialize_json(data: str) -> DeviceDefenderIndexingMode:
     return cast(DeviceDefenderIndexingMode, data)

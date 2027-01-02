@@ -21,7 +21,7 @@ class CreateOneTimeDeepLinkCodeOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateOneTimeDeepLinkCodeOutput:
+def _deserialize_cbor(data: dict) -> CreateOneTimeDeepLinkCodeOutput:
     out: CreateOneTimeDeepLinkCodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]
@@ -35,7 +35,7 @@ def deserialize_cbor(data: dict) -> CreateOneTimeDeepLinkCodeOutput:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["expiresAt"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_cbor(data: dict) -> CreateOneTimeDeepLinkCodeOutput:
     return out
 
 
-def redact_sensitive(value: CreateOneTimeDeepLinkCodeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOneTimeDeepLinkCodeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

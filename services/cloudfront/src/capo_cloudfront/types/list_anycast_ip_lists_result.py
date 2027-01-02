@@ -18,14 +18,14 @@ class ListAnycastIpListsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListAnycastIpListsResult:
+def _deserialize_xml(el: Element) -> ListAnycastIpListsResult:
     out: ListAnycastIpListsResult = {}  # type: ignore[typeddict-item]
     child_anycast_ip_lists = el.find("AnycastIpListCollection")
     if child_anycast_ip_lists is not None:
         import capo_cloudfront.types.anycast_ip_list_collection
 
         out["anycast_ip_lists"] = (
-            capo_cloudfront.types.anycast_ip_list_collection.deserialize_xml(
+            capo_cloudfront.types.anycast_ip_list_collection._deserialize_xml(
                 child_anycast_ip_lists
             )
         )

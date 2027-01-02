@@ -9,20 +9,20 @@ Notifications: TypeAlias = list["capo_auditmanager.types.notification.Notificati
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Notifications:
+def _deserialize_json(data: list) -> Notifications:
     import capo_auditmanager.types.notification
 
     out: Notifications = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.notification.deserialize_json(item))
+        out.append(capo_auditmanager.types.notification._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Notifications) -> list[Any]:
+def _redact_sensitive(value: Notifications) -> list[Any]:
     import capo_auditmanager.types.notification
 
     return [
-        capo_auditmanager.types.notification.redact_sensitive(item) for item in value
+        capo_auditmanager.types.notification._redact_sensitive(item) for item in value
     ]

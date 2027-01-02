@@ -39,7 +39,7 @@ class MigrationWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationWorkflowSummary:
+def _deserialize_json(data: dict) -> MigrationWorkflowSummary:
     out: MigrationWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> MigrationWorkflowSummary:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> MigrationWorkflowSummary:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["endTime"]
             )
         )

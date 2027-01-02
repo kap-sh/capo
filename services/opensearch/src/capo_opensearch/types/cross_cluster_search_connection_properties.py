@@ -16,26 +16,26 @@ class CrossClusterSearchConnectionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossClusterSearchConnectionProperties) -> dict:
+def _serialize_json(value: CrossClusterSearchConnectionProperties) -> dict:
     out: dict = {}
     if "skip_unavailable" in value:
         import capo_opensearch.types.skip_unavailable_status
 
         out["SkipUnavailable"] = (
-            capo_opensearch.types.skip_unavailable_status.serialize_json(
+            capo_opensearch.types.skip_unavailable_status._serialize_json(
                 value["skip_unavailable"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossClusterSearchConnectionProperties:
+def _deserialize_json(data: dict) -> CrossClusterSearchConnectionProperties:
     out: CrossClusterSearchConnectionProperties = {}  # type: ignore[typeddict-item]
     if data.get("SkipUnavailable") is not None:
         import capo_opensearch.types.skip_unavailable_status
 
         out["skip_unavailable"] = (
-            capo_opensearch.types.skip_unavailable_status.deserialize_json(
+            capo_opensearch.types.skip_unavailable_status._deserialize_json(
                 data["SkipUnavailable"]
             )
         )

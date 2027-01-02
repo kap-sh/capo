@@ -11,10 +11,10 @@ ListOfPortSpecification: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfPortSpecification) -> list:
+def _serialize_json(value: ListOfPortSpecification) -> list:
     import capo_lambda_microvms.types.port_specification
 
     out: list = []
     for item in value:
-        out.append(capo_lambda_microvms.types.port_specification.serialize_json(item))
+        out.append(capo_lambda_microvms.types.port_specification._serialize_json(item))
     return out

@@ -61,7 +61,7 @@ class Answer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Answer:
+def _deserialize_json(data: dict) -> Answer:
     out: Answer = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
@@ -80,14 +80,14 @@ def deserialize_json(data: dict) -> Answer:
     if data.get("Choices") is not None:
         import capo_wellarchitected.types.choices
 
-        out["choices"] = capo_wellarchitected.types.choices.deserialize_json(
+        out["choices"] = capo_wellarchitected.types.choices._deserialize_json(
             data["Choices"]
         )
     if data.get("SelectedChoices") is not None:
         import capo_wellarchitected.types.selected_choices
 
         out["selected_choices"] = (
-            capo_wellarchitected.types.selected_choices.deserialize_json(
+            capo_wellarchitected.types.selected_choices._deserialize_json(
                 data["SelectedChoices"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Answer:
         import capo_wellarchitected.types.choice_answers
 
         out["choice_answers"] = (
-            capo_wellarchitected.types.choice_answers.deserialize_json(
+            capo_wellarchitected.types.choice_answers._deserialize_json(
                 data["ChoiceAnswers"]
             )
         )
@@ -104,20 +104,20 @@ def deserialize_json(data: dict) -> Answer:
     if data.get("Risk") is not None:
         import capo_wellarchitected.types.risk
 
-        out["risk"] = capo_wellarchitected.types.risk.deserialize_json(data["Risk"])
+        out["risk"] = capo_wellarchitected.types.risk._deserialize_json(data["Risk"])
     if data.get("Notes") is not None:
         out["notes"] = data["Notes"]
     if data.get("Reason") is not None:
         import capo_wellarchitected.types.answer_reason
 
-        out["reason"] = capo_wellarchitected.types.answer_reason.deserialize_json(
+        out["reason"] = capo_wellarchitected.types.answer_reason._deserialize_json(
             data["Reason"]
         )
     if data.get("JiraConfiguration") is not None:
         import capo_wellarchitected.types.jira_configuration
 
         out["jira_configuration"] = (
-            capo_wellarchitected.types.jira_configuration.deserialize_json(
+            capo_wellarchitected.types.jira_configuration._deserialize_json(
                 data["JiraConfiguration"]
             )
         )

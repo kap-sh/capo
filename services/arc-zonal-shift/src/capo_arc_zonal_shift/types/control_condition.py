@@ -17,24 +17,24 @@ class ControlCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlCondition) -> dict:
+def _serialize_json(value: ControlCondition) -> dict:
     out: dict = {}
     import capo_arc_zonal_shift.types.control_condition_type
 
-    out["type"] = capo_arc_zonal_shift.types.control_condition_type.serialize_json(
+    out["type"] = capo_arc_zonal_shift.types.control_condition_type._serialize_json(
         value["type"]
     )
     out["alarmIdentifier"] = value["alarm_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> ControlCondition:
+def _deserialize_json(data: dict) -> ControlCondition:
     out: ControlCondition = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_arc_zonal_shift.types.control_condition_type
 
         out["type"] = (
-            capo_arc_zonal_shift.types.control_condition_type.deserialize_json(
+            capo_arc_zonal_shift.types.control_condition_type._deserialize_json(
                 data["type"]
             )
         )

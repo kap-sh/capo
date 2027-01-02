@@ -11,9 +11,9 @@ ComplianceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComplianceStatus) -> str:
+def _serialize_json(value: ComplianceStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ComplianceStatus:
+def _deserialize_json(data: str) -> ComplianceStatus:
     return cast(ComplianceStatus, data)

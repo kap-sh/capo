@@ -19,12 +19,12 @@ class CreateAggregateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAggregateConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateAggregateConfiguration) -> dict:
     out: dict = {}
     if "aggregates" in value:
         import capo_fsx.types.aggregates
 
-        out["Aggregates"] = capo_fsx.types.aggregates.serialize_aws_json_1_1(
+        out["Aggregates"] = capo_fsx.types.aggregates._serialize_aws_json_1_1(
             value["aggregates"]
         )
     if "constituents_per_aggregate" in value:

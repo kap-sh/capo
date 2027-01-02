@@ -11,12 +11,12 @@ TechniqueCoverages: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TechniqueCoverages:
+def _deserialize_json(data: list) -> TechniqueCoverages:
     import capo_guardduty.types.technique_coverage
 
     out: TechniqueCoverages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.technique_coverage.deserialize_json(item))
+        out.append(capo_guardduty.types.technique_coverage._deserialize_json(item))
     return out

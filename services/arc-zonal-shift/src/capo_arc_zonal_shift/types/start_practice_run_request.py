@@ -22,7 +22,7 @@ class StartPracticeRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPracticeRunRequest) -> dict:
+def _serialize_json(value: StartPracticeRunRequest) -> dict:
     out: dict = {}
     out["resourceIdentifier"] = value["resource_identifier"]
     out["awayFrom"] = value["away_from"]

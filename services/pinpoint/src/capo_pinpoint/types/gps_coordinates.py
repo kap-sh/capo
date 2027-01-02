@@ -16,7 +16,7 @@ class GPSCoordinates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GPSCoordinates) -> dict:
+def _serialize_json(value: GPSCoordinates) -> dict:
     out: dict = {}
     if "latitude" in value:
         out["Latitude"] = (
@@ -41,7 +41,7 @@ def serialize_json(value: GPSCoordinates) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GPSCoordinates:
+def _deserialize_json(data: dict) -> GPSCoordinates:
     out: GPSCoordinates = {}  # type: ignore[typeddict-item]
     if data.get("Latitude") is not None:
         out["latitude"] = float(data["Latitude"])

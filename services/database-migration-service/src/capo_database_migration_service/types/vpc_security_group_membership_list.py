@@ -11,7 +11,7 @@ VpcSecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VpcSecurityGroupMembershipList:
+def _deserialize_aws_json_1_1(data: list) -> VpcSecurityGroupMembershipList:
     import capo_database_migration_service.types.vpc_security_group_membership
 
     out: VpcSecurityGroupMembershipList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> VpcSecurityGroupMembershipList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.vpc_security_group_membership.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.vpc_security_group_membership._deserialize_aws_json_1_1(
                 item
             )
         )

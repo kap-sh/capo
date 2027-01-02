@@ -33,14 +33,14 @@ class UpdateFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFilterRequest) -> dict:
+def _serialize_json(value: UpdateFilterRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "action" in value:
         import capo_guardduty.types.filter_action
 
-        out["action"] = capo_guardduty.types.filter_action.serialize_json(
+        out["action"] = capo_guardduty.types.filter_action._serialize_json(
             value["action"]
         )
     if "rank" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateFilterRequest) -> dict:
     if "finding_criteria" in value:
         import capo_guardduty.types.finding_criteria
 
-        out["findingCriteria"] = capo_guardduty.types.finding_criteria.serialize_json(
+        out["findingCriteria"] = capo_guardduty.types.finding_criteria._serialize_json(
             value["finding_criteria"]
         )
     return out

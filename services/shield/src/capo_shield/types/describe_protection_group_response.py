@@ -16,13 +16,13 @@ class DescribeProtectionGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProtectionGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProtectionGroupResponse:
     out: DescribeProtectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionGroup") is not None:
         import capo_shield.types.protection_group
 
         out["protection_group"] = (
-            capo_shield.types.protection_group.deserialize_aws_json_1_1(
+            capo_shield.types.protection_group._deserialize_aws_json_1_1(
                 data["ProtectionGroup"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProtectionGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProtectionGroupResponse:
+def _deserialize_cbor(data: dict) -> DescribeProtectionGroupResponse:
     out: DescribeProtectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionGroup") is not None:
         import capo_shield.types.protection_group
 
-        out["protection_group"] = capo_shield.types.protection_group.deserialize_cbor(
+        out["protection_group"] = capo_shield.types.protection_group._deserialize_cbor(
             data["ProtectionGroup"]
         )
     else:

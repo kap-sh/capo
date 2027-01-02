@@ -32,7 +32,7 @@ class HarnessBedrockModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessBedrockModelConfig) -> dict:
+def _serialize_json(value: HarnessBedrockModelConfig) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     if "max_tokens" in value:
@@ -61,7 +61,7 @@ def serialize_json(value: HarnessBedrockModelConfig) -> dict:
         import capo_bedrock_agentcore_control.types.harness_bedrock_api_format
 
         out["apiFormat"] = (
-            capo_bedrock_agentcore_control.types.harness_bedrock_api_format.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_bedrock_api_format._serialize_json(
                 value["api_format"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: HarnessBedrockModelConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessBedrockModelConfig:
+def _deserialize_json(data: dict) -> HarnessBedrockModelConfig:
     out: HarnessBedrockModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> HarnessBedrockModelConfig:
         import capo_bedrock_agentcore_control.types.harness_bedrock_api_format
 
         out["api_format"] = (
-            capo_bedrock_agentcore_control.types.harness_bedrock_api_format.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_bedrock_api_format._deserialize_json(
                 data["apiFormat"]
             )
         )

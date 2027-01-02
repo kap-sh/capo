@@ -14,9 +14,9 @@ HoursOfOperationDays: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationDays) -> str:
+def _serialize_json(value: HoursOfOperationDays) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HoursOfOperationDays:
+def _deserialize_json(data: str) -> HoursOfOperationDays:
     return cast(HoursOfOperationDays, data)

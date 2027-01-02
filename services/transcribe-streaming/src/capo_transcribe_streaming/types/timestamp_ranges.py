@@ -11,7 +11,7 @@ TimestampRanges: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TimestampRanges:
+def _deserialize_json(data: list) -> TimestampRanges:
     import capo_transcribe_streaming.types.timestamp_range
 
     out: TimestampRanges = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TimestampRanges:
         if item is None:
             continue
         out.append(
-            capo_transcribe_streaming.types.timestamp_range.deserialize_json(item)
+            capo_transcribe_streaming.types.timestamp_range._deserialize_json(item)
         )
     return out

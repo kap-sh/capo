@@ -7,9 +7,9 @@ DiscoveryFeature: TypeAlias = Literal["AI_DISCOVERY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveryFeature) -> str:
+def _serialize_json(value: DiscoveryFeature) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DiscoveryFeature:
+def _deserialize_json(data: str) -> DiscoveryFeature:
     return cast(DiscoveryFeature, data)

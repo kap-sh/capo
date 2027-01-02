@@ -31,7 +31,7 @@ class AssetPropertyVariant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPropertyVariant) -> dict:
+def _serialize_json(value: AssetPropertyVariant) -> dict:
     out: dict = {}
     if "string_value" in value:
         out["stringValue"] = value["string_value"]
@@ -44,7 +44,7 @@ def serialize_json(value: AssetPropertyVariant) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetPropertyVariant:
+def _deserialize_json(data: dict) -> AssetPropertyVariant:
     out: AssetPropertyVariant = {}  # type: ignore[typeddict-item]
     if data.get("stringValue") is not None:
         out["string_value"] = data["stringValue"]

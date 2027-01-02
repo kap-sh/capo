@@ -36,7 +36,7 @@ class AppDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AppDetails:
     out: AppDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppDetails:
     if data.get("AppType") is not None:
         import capo_sagemaker.types.app_type
 
-        out["app_type"] = capo_sagemaker.types.app_type.deserialize_aws_json_1_1(
+        out["app_type"] = capo_sagemaker.types.app_type._deserialize_aws_json_1_1(
             data["AppType"]
         )
     if data.get("AppName") is not None:
@@ -55,14 +55,14 @@ def deserialize_aws_json_1_1(data: dict) -> AppDetails:
     if data.get("Status") is not None:
         import capo_sagemaker.types.app_status
 
-        out["status"] = capo_sagemaker.types.app_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.app_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppDetails:
         import capo_sagemaker.types.resource_spec
 
         out["resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["ResourceSpec"]
             )
         )

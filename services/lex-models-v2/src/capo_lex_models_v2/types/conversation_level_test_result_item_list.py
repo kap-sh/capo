@@ -11,7 +11,7 @@ ConversationLevelTestResultItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConversationLevelTestResultItemList:
+def _deserialize_json(data: list) -> ConversationLevelTestResultItemList:
     import capo_lex_models_v2.types.conversation_level_test_result_item
 
     out: ConversationLevelTestResultItemList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConversationLevelTestResultItemList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.conversation_level_test_result_item.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_test_result_item._deserialize_json(
                 item
             )
         )

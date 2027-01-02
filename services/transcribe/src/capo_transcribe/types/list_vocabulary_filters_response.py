@@ -19,7 +19,7 @@ class ListVocabularyFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVocabularyFiltersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListVocabularyFiltersResponse:
     out: ListVocabularyFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListVocabularyFiltersResponse:
         import capo_transcribe.types.vocabulary_filters
 
         out["vocabulary_filters"] = (
-            capo_transcribe.types.vocabulary_filters.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filters._deserialize_aws_json_1_1(
                 data["VocabularyFilters"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListVocabularyFiltersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListVocabularyFiltersResponse:
+def _deserialize_cbor(data: dict) -> ListVocabularyFiltersResponse:
     out: ListVocabularyFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ListVocabularyFiltersResponse:
         import capo_transcribe.types.vocabulary_filters
 
         out["vocabulary_filters"] = (
-            capo_transcribe.types.vocabulary_filters.deserialize_cbor(
+            capo_transcribe.types.vocabulary_filters._deserialize_cbor(
                 data["VocabularyFilters"]
             )
         )

@@ -11,20 +11,20 @@ MergeRouterInputProtocolConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeRouterInputProtocolConfigurationList) -> list:
+def _serialize_json(value: MergeRouterInputProtocolConfigurationList) -> list:
     import capo_mediaconnect.types.merge_router_input_protocol_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.merge_router_input_protocol_configuration.serialize_json(
+            capo_mediaconnect.types.merge_router_input_protocol_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> MergeRouterInputProtocolConfigurationList:
+def _deserialize_json(data: list) -> MergeRouterInputProtocolConfigurationList:
     import capo_mediaconnect.types.merge_router_input_protocol_configuration
 
     out: MergeRouterInputProtocolConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> MergeRouterInputProtocolConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.merge_router_input_protocol_configuration.deserialize_json(
+            capo_mediaconnect.types.merge_router_input_protocol_configuration._deserialize_json(
                 item
             )
         )

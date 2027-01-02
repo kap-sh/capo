@@ -14,13 +14,13 @@ class CedarPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CedarPolicy) -> dict:
+def _serialize_json(value: CedarPolicy) -> dict:
     out: dict = {}
     out["statement"] = value["statement"]
     return out
 
 
-def deserialize_json(data: dict) -> CedarPolicy:
+def _deserialize_json(data: dict) -> CedarPolicy:
     out: CedarPolicy = {}  # type: ignore[typeddict-item]
     if data.get("statement") is not None:
         out["statement"] = data["statement"]

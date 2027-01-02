@@ -11,12 +11,14 @@ OntologyReferenceSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OntologyReferenceSummaryList:
+def _deserialize_cbor(data: list) -> OntologyReferenceSummaryList:
     import capo_context.types.ontology_reference_summary
 
     out: OntologyReferenceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.ontology_reference_summary.deserialize_cbor(item))
+        out.append(
+            capo_context.types.ontology_reference_summary._deserialize_cbor(item)
+        )
     return out

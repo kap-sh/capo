@@ -26,13 +26,13 @@ class UpdateCapacityProviderInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCapacityProviderInput) -> dict:
+def _serialize_json(value: UpdateCapacityProviderInput) -> dict:
     out: dict = {}
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_json(value: UpdateCapacityProviderInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateCapacityProviderInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCapacityProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.redact_sensitive(
+            capo_bedrock_agentcore_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )

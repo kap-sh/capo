@@ -69,7 +69,7 @@ class UpdateEvaluationFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEvaluationFormRequest) -> dict:
+def _serialize_json(value: UpdateEvaluationFormRequest) -> dict:
     out: dict = {}
     out["EvaluationFormVersion"] = value["evaluation_form_version"]
     if "create_new_version" in value:
@@ -79,14 +79,14 @@ def serialize_json(value: UpdateEvaluationFormRequest) -> dict:
         out["Description"] = value["description"]
     import capo_connect.types.evaluation_form_items_list
 
-    out["Items"] = capo_connect.types.evaluation_form_items_list.serialize_json(
+    out["Items"] = capo_connect.types.evaluation_form_items_list._serialize_json(
         value["items"]
     )
     if "scoring_strategy" in value:
         import capo_connect.types.evaluation_form_scoring_strategy
 
         out["ScoringStrategy"] = (
-            capo_connect.types.evaluation_form_scoring_strategy.serialize_json(
+            capo_connect.types.evaluation_form_scoring_strategy._serialize_json(
                 value["scoring_strategy"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: UpdateEvaluationFormRequest) -> dict:
         import capo_connect.types.evaluation_form_auto_evaluation_configuration
 
         out["AutoEvaluationConfiguration"] = (
-            capo_connect.types.evaluation_form_auto_evaluation_configuration.serialize_json(
+            capo_connect.types.evaluation_form_auto_evaluation_configuration._serialize_json(
                 value["auto_evaluation_configuration"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: UpdateEvaluationFormRequest) -> dict:
         import capo_connect.types.evaluation_review_configuration
 
         out["ReviewConfiguration"] = (
-            capo_connect.types.evaluation_review_configuration.serialize_json(
+            capo_connect.types.evaluation_review_configuration._serialize_json(
                 value["review_configuration"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: UpdateEvaluationFormRequest) -> dict:
         import capo_connect.types.evaluation_form_target_configuration
 
         out["TargetConfiguration"] = (
-            capo_connect.types.evaluation_form_target_configuration.serialize_json(
+            capo_connect.types.evaluation_form_target_configuration._serialize_json(
                 value["target_configuration"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: UpdateEvaluationFormRequest) -> dict:
         import capo_connect.types.evaluation_form_language_configuration
 
         out["LanguageConfiguration"] = (
-            capo_connect.types.evaluation_form_language_configuration.serialize_json(
+            capo_connect.types.evaluation_form_language_configuration._serialize_json(
                 value["language_configuration"]
             )
         )

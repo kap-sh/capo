@@ -21,7 +21,7 @@ class StartMessageMoveTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartMessageMoveTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartMessageMoveTaskRequest) -> dict:
     out: dict = {}
     out["SourceArn"] = value["source_arn"]
     if "destination_arn" in value:

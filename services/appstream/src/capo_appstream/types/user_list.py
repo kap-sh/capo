@@ -9,30 +9,30 @@ UserList: TypeAlias = list["capo_appstream.types.user.User"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UserList:
+def _deserialize_aws_json_1_1(data: list) -> UserList:
     import capo_appstream.types.user
 
     out: UserList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.user.deserialize_aws_json_1_1(item))
+        out.append(capo_appstream.types.user._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> UserList:
+def _deserialize_cbor(data: list) -> UserList:
     import capo_appstream.types.user
 
     out: UserList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.user.deserialize_cbor(item))
+        out.append(capo_appstream.types.user._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: UserList) -> list[Any]:
+def _redact_sensitive(value: UserList) -> list[Any]:
     import capo_appstream.types.user
 
-    return [capo_appstream.types.user.redact_sensitive(item) for item in value]
+    return [capo_appstream.types.user._redact_sensitive(item) for item in value]

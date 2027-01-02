@@ -13,14 +13,14 @@ Metrics: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Metrics:
+def _deserialize_json(data: dict) -> Metrics:
     out: Metrics = {}
     for key, value in data.items():
         import capo_customer_profiles.types.training_metric_name
 
         if value is None:
             continue
-        out[capo_customer_profiles.types.training_metric_name.deserialize_json(key)] = (
-            float(value)
-        )
+        out[
+            capo_customer_profiles.types.training_metric_name._deserialize_json(key)
+        ] = float(value)
     return out

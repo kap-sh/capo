@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_report_plans_output.ListReportPlansOutput:
     out: capo_backup.types.list_report_plans_output.ListReportPlansOutput = (
-        capo_backup.types.list_report_plans_output.deserialize_json(
+        capo_backup.types.list_report_plans_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_report_plans_output.ListReportPlansOutput:
     out: capo_backup.types.list_report_plans_output.ListReportPlansOutput = (
-        capo_backup.types.list_report_plans_output.deserialize_json(
+        capo_backup.types.list_report_plans_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

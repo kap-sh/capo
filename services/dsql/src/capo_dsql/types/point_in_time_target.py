@@ -29,7 +29,7 @@ PointInTimeTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PointInTimeTarget) -> dict:
+def _serialize_json(value: PointInTimeTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PointInTimeTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,13 +38,13 @@ def serialize_json(value: PointInTimeTarget) -> dict:
         import capo_dsql.types._prelude.timestamp
 
         return {
-            "timestamp": capo_dsql.types._prelude.timestamp.serialize_json(
+            "timestamp": capo_dsql.types._prelude.timestamp._serialize_json(
                 value["timestamp"]
             )
         }
     elif "timespec" in value:
         import capo_dsql.types.timespec
 
-        return {"timespec": capo_dsql.types.timespec.serialize_json(value["timespec"])}
+        return {"timespec": capo_dsql.types.timespec._serialize_json(value["timespec"])}
     else:
         raise SerializationError("PointInTimeTarget: no variant present")

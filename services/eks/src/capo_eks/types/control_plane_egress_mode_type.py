@@ -10,9 +10,9 @@ ControlPlaneEgressModeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlaneEgressModeType) -> str:
+def _serialize_json(value: ControlPlaneEgressModeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ControlPlaneEgressModeType:
+def _deserialize_json(data: str) -> ControlPlaneEgressModeType:
     return cast(ControlPlaneEgressModeType, data)

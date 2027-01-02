@@ -14,7 +14,7 @@ class AssociateSecurityKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateSecurityKeyResponse:
+def _deserialize_json(data: dict) -> AssociateSecurityKeyResponse:
     out: AssociateSecurityKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]

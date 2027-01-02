@@ -76,7 +76,7 @@ class WorkGroupConfigurationUpdates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
+def _serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
     out: dict = {}
     if "enforce_work_group_configuration" in value:
         out["EnforceWorkGroupConfiguration"] = value["enforce_work_group_configuration"]
@@ -84,7 +84,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.result_configuration_updates
 
         out["ResultConfigurationUpdates"] = (
-            capo_athena.types.result_configuration_updates.serialize_json(
+            capo_athena.types.result_configuration_updates._serialize_json(
                 value["result_configuration_updates"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.managed_query_results_configuration_updates
 
         out["ManagedQueryResultsConfigurationUpdates"] = (
-            capo_athena.types.managed_query_results_configuration_updates.serialize_json(
+            capo_athena.types.managed_query_results_configuration_updates._serialize_json(
                 value["managed_query_results_configuration_updates"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
     if "engine_version" in value:
         import capo_athena.types.engine_version
 
-        out["EngineVersion"] = capo_athena.types.engine_version.serialize_json(
+        out["EngineVersion"] = capo_athena.types.engine_version._serialize_json(
             value["engine_version"]
         )
     if "remove_customer_content_encryption_configuration" in value:
@@ -126,7 +126,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.customer_content_encryption_configuration
 
         out["CustomerContentEncryptionConfiguration"] = (
-            capo_athena.types.customer_content_encryption_configuration.serialize_json(
+            capo_athena.types.customer_content_encryption_configuration._serialize_json(
                 value["customer_content_encryption_configuration"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.query_results_s3_access_grants_configuration
 
         out["QueryResultsS3AccessGrantsConfiguration"] = (
-            capo_athena.types.query_results_s3_access_grants_configuration.serialize_json(
+            capo_athena.types.query_results_s3_access_grants_configuration._serialize_json(
                 value["query_results_s3_access_grants_configuration"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_athena.types.monitoring_configuration.serialize_json(
+            capo_athena.types.monitoring_configuration._serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.engine_configuration
 
         out["EngineConfiguration"] = (
-            capo_athena.types.engine_configuration.serialize_json(
+            capo_athena.types.engine_configuration._serialize_json(
                 value["engine_configuration"]
             )
         )

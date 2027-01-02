@@ -58,12 +58,12 @@ ResourceProviderMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceProviderMetadata:
+def _deserialize_json(data: dict) -> ResourceProviderMetadata:
     if data.get("MssqlServer") is not None:
         import capo_backup_external.types.resource_provider_metadata_for_mssql_server
 
         return {
-            "MssqlServer": capo_backup_external.types.resource_provider_metadata_for_mssql_server.deserialize_json(
+            "MssqlServer": capo_backup_external.types.resource_provider_metadata_for_mssql_server._deserialize_json(
                 data["MssqlServer"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ResourceProviderMetadata:
         import capo_backup_external.types.resource_provider_metadata_for_nas_share
 
         return {
-            "NasShare": capo_backup_external.types.resource_provider_metadata_for_nas_share.deserialize_json(
+            "NasShare": capo_backup_external.types.resource_provider_metadata_for_nas_share._deserialize_json(
                 data["NasShare"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ResourceProviderMetadata:
         import capo_backup_external.types.resource_provider_metadata_for_oracledb_server
 
         return {
-            "OracledbServer": capo_backup_external.types.resource_provider_metadata_for_oracledb_server.deserialize_json(
+            "OracledbServer": capo_backup_external.types.resource_provider_metadata_for_oracledb_server._deserialize_json(
                 data["OracledbServer"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ResourceProviderMetadata:
         import capo_backup_external.types.resource_provider_metadata_for_oracledb_cluster
 
         return {
-            "OracledbCluster": capo_backup_external.types.resource_provider_metadata_for_oracledb_cluster.deserialize_json(
+            "OracledbCluster": capo_backup_external.types.resource_provider_metadata_for_oracledb_cluster._deserialize_json(
                 data["OracledbCluster"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ResourceProviderMetadata:
         import capo_backup_external.types.resource_provider_metadata_for_server_host
 
         return {
-            "ServerHost": capo_backup_external.types.resource_provider_metadata_for_server_host.deserialize_json(
+            "ServerHost": capo_backup_external.types.resource_provider_metadata_for_server_host._deserialize_json(
                 data["ServerHost"]
             )
         }
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ResourceProviderMetadata:
         import capo_backup_external.types.resource_provider_metadata_for_vmware_esxi
 
         return {
-            "VmwareEsxi": capo_backup_external.types.resource_provider_metadata_for_vmware_esxi.deserialize_json(
+            "VmwareEsxi": capo_backup_external.types.resource_provider_metadata_for_vmware_esxi._deserialize_json(
                 data["VmwareEsxi"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> ResourceProviderMetadata:
         import capo_backup_external.types.resource_provider_metadata_for_vmware_vcenter
 
         return {
-            "VmwareVcenter": capo_backup_external.types.resource_provider_metadata_for_vmware_vcenter.deserialize_json(
+            "VmwareVcenter": capo_backup_external.types.resource_provider_metadata_for_vmware_vcenter._deserialize_json(
                 data["VmwareVcenter"]
             )
         }

@@ -18,7 +18,7 @@ class CreateMacSystemIntegrityProtectionModificationTaskResult(TypedDict, closed
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> CreateMacSystemIntegrityProtectionModificationTaskResult:
     out: CreateMacSystemIntegrityProtectionModificationTaskResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.mac_modification_task
 
         out["mac_modification_task"] = (
-            capo_ec2.types.mac_modification_task.deserialize_ec2_query(
+            capo_ec2.types.mac_modification_task._deserialize_ec2_query(
                 child_mac_modification_task
             )
         )

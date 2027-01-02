@@ -11,7 +11,7 @@ HumanLoopSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HumanLoopSummaries:
+def _deserialize_json(data: list) -> HumanLoopSummaries:
     import capo_sagemaker_a2i_runtime.types.human_loop_summary
 
     out: HumanLoopSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> HumanLoopSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_a2i_runtime.types.human_loop_summary.deserialize_json(item)
+            capo_sagemaker_a2i_runtime.types.human_loop_summary._deserialize_json(item)
         )
     return out

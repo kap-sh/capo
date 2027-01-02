@@ -49,7 +49,7 @@ class OrcSerDe(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrcSerDe) -> dict:
+def _serialize_aws_json_1_1(value: OrcSerDe) -> dict:
     out: dict = {}
     if "stripe_size_bytes" in value:
         out["StripeSizeBytes"] = value["stripe_size_bytes"]
@@ -72,14 +72,16 @@ def serialize_aws_json_1_1(value: OrcSerDe) -> dict:
     if "compression" in value:
         import capo_firehose.types.orc_compression
 
-        out["Compression"] = capo_firehose.types.orc_compression.serialize_aws_json_1_1(
-            value["compression"]
+        out["Compression"] = (
+            capo_firehose.types.orc_compression._serialize_aws_json_1_1(
+                value["compression"]
+            )
         )
     if "bloom_filter_columns" in value:
         import capo_firehose.types.list_of_non_empty_strings_without_whitespace
 
         out["BloomFilterColumns"] = (
-            capo_firehose.types.list_of_non_empty_strings_without_whitespace.serialize_aws_json_1_1(
+            capo_firehose.types.list_of_non_empty_strings_without_whitespace._serialize_aws_json_1_1(
                 value["bloom_filter_columns"]
             )
         )
@@ -108,14 +110,14 @@ def serialize_aws_json_1_1(value: OrcSerDe) -> dict:
         import capo_firehose.types.orc_format_version
 
         out["FormatVersion"] = (
-            capo_firehose.types.orc_format_version.serialize_aws_json_1_1(
+            capo_firehose.types.orc_format_version._serialize_aws_json_1_1(
                 value["format_version"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OrcSerDe:
+def _deserialize_aws_json_1_1(data: dict) -> OrcSerDe:
     out: OrcSerDe = {}  # type: ignore[typeddict-item]
     if data.get("StripeSizeBytes") is not None:
         out["stripe_size_bytes"] = data["StripeSizeBytes"]
@@ -131,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrcSerDe:
         import capo_firehose.types.orc_compression
 
         out["compression"] = (
-            capo_firehose.types.orc_compression.deserialize_aws_json_1_1(
+            capo_firehose.types.orc_compression._deserialize_aws_json_1_1(
                 data["Compression"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrcSerDe:
         import capo_firehose.types.list_of_non_empty_strings_without_whitespace
 
         out["bloom_filter_columns"] = (
-            capo_firehose.types.list_of_non_empty_strings_without_whitespace.deserialize_aws_json_1_1(
+            capo_firehose.types.list_of_non_empty_strings_without_whitespace._deserialize_aws_json_1_1(
                 data["BloomFilterColumns"]
             )
         )
@@ -153,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrcSerDe:
         import capo_firehose.types.orc_format_version
 
         out["format_version"] = (
-            capo_firehose.types.orc_format_version.deserialize_aws_json_1_1(
+            capo_firehose.types.orc_format_version._deserialize_aws_json_1_1(
                 data["FormatVersion"]
             )
         )

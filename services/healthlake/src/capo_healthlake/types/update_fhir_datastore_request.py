@@ -42,7 +42,7 @@ class UpdateFHIRDatastoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
     out: dict = {}
     out["DatastoreId"] = value["datastore_id"]
     if "datastore_name" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.analytics_configuration
 
         out["AnalyticsConfiguration"] = (
-            capo_healthlake.types.analytics_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.analytics_configuration._serialize_aws_json_1_0(
                 value["analytics_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.nlp_configuration
 
         out["NlpConfiguration"] = (
-            capo_healthlake.types.nlp_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.nlp_configuration._serialize_aws_json_1_0(
                 value["nlp_configuration"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.profile_configuration
 
         out["ProfileConfiguration"] = (
-            capo_healthlake.types.profile_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.profile_configuration._serialize_aws_json_1_0(
                 value["profile_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.identity_provider_configuration
 
         out["IdentityProviderConfiguration"] = (
-            capo_healthlake.types.identity_provider_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.identity_provider_configuration._serialize_aws_json_1_0(
                 value["identity_provider_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: UpdateFHIRDatastoreRequest) -> dict:
         import capo_healthlake.types.backup_configuration
 
         out["BackupConfiguration"] = (
-            capo_healthlake.types.backup_configuration.serialize_aws_json_1_0(
+            capo_healthlake.types.backup_configuration._serialize_aws_json_1_0(
                 value["backup_configuration"]
             )
         )

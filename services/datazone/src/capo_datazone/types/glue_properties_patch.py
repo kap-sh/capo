@@ -16,26 +16,26 @@ class GluePropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GluePropertiesPatch) -> dict:
+def _serialize_json(value: GluePropertiesPatch) -> dict:
     out: dict = {}
     if "glue_connection_input" in value:
         import capo_datazone.types.glue_connection_patch
 
         out["glueConnectionInput"] = (
-            capo_datazone.types.glue_connection_patch.serialize_json(
+            capo_datazone.types.glue_connection_patch._serialize_json(
                 value["glue_connection_input"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GluePropertiesPatch) -> dict[str, Any]:
+def _redact_sensitive(value: GluePropertiesPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glue_connection_input" in value:
         import capo_datazone.types.glue_connection_patch
 
         out["glue_connection_input"] = (
-            capo_datazone.types.glue_connection_patch.redact_sensitive(
+            capo_datazone.types.glue_connection_patch._redact_sensitive(
                 value["glue_connection_input"]
             )
         )

@@ -11,18 +11,18 @@ IndexedKeysList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexedKeysList) -> list:
+def _serialize_json(value: IndexedKeysList) -> list:
     import capo_bedrock_agentcore_control.types.indexed_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.indexed_key.serialize_json(item)
+            capo_bedrock_agentcore_control.types.indexed_key._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> IndexedKeysList:
+def _deserialize_json(data: list) -> IndexedKeysList:
     import capo_bedrock_agentcore_control.types.indexed_key
 
     out: IndexedKeysList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> IndexedKeysList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.indexed_key.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.indexed_key._deserialize_json(item)
         )
     return out

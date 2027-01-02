@@ -22,9 +22,9 @@ ProcessingUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessingUnit) -> str:
+def _serialize_json(value: ProcessingUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProcessingUnit:
+def _deserialize_json(data: str) -> ProcessingUnit:
     return cast(ProcessingUnit, data)

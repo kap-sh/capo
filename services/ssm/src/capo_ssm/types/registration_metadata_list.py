@@ -11,12 +11,12 @@ RegistrationMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistrationMetadataList) -> list:
+def _serialize_aws_json_1_1(value: RegistrationMetadataList) -> list:
     import capo_ssm.types.registration_metadata_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm.types.registration_metadata_item.serialize_aws_json_1_1(item)
+            capo_ssm.types.registration_metadata_item._serialize_aws_json_1_1(item)
         )
     return out

@@ -71,7 +71,7 @@ StartSpeechSynthesisStreamEventStream: TypeAlias = AnyIterator[
 ]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _StartSpeechSynthesisStreamEventStream:
     headers = message.headers
@@ -82,7 +82,7 @@ def deserialize_event_json(
             case "ValidationException":
                 import capo_polly.errors.validation_exception
 
-                data = capo_polly.errors.validation_exception.deserialize_event_json(
+                data = capo_polly.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_polly.errors.validation_exception.ValidationException(
@@ -91,7 +91,7 @@ def deserialize_event_json(
             case "ServiceQuotaExceededException":
                 import capo_polly.errors.service_quota_exceeded_exception
 
-                data = capo_polly.errors.service_quota_exceeded_exception.deserialize_event_json(
+                data = capo_polly.errors.service_quota_exceeded_exception._deserialize_event_json(
                     message
                 )
                 raise capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException(
@@ -101,7 +101,7 @@ def deserialize_event_json(
                 import capo_polly.errors.service_failure_exception
 
                 data = (
-                    capo_polly.errors.service_failure_exception.deserialize_event_json(
+                    capo_polly.errors.service_failure_exception._deserialize_event_json(
                         message
                     )
                 )
@@ -111,7 +111,7 @@ def deserialize_event_json(
             case "ThrottlingException":
                 import capo_polly.errors.throttling_exception
 
-                data = capo_polly.errors.throttling_exception.deserialize_event_json(
+                data = capo_polly.errors.throttling_exception._deserialize_event_json(
                     message
                 )
                 raise capo_polly.errors.throttling_exception.ThrottlingException(
@@ -134,7 +134,7 @@ def deserialize_event_json(
             import capo_polly.types.audio_event
 
             return {
-                "AudioEvent": capo_polly.types.audio_event.deserialize_event_json(
+                "AudioEvent": capo_polly.types.audio_event._deserialize_event_json(
                     message
                 )
             }
@@ -142,7 +142,7 @@ def deserialize_event_json(
             import capo_polly.types.stream_closed_event
 
             return {
-                "StreamClosedEvent": capo_polly.types.stream_closed_event.deserialize_event_json(
+                "StreamClosedEvent": capo_polly.types.stream_closed_event._deserialize_event_json(
                     message
                 )
             }

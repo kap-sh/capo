@@ -11,21 +11,21 @@ RoutingConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingConfig) -> list:
+def _serialize_json(value: RoutingConfig) -> list:
     import capo_amplifygen3.types.routing_config_entry
 
     out: list = []
     for item in value:
-        out.append(capo_amplifygen3.types.routing_config_entry.serialize_json(item))
+        out.append(capo_amplifygen3.types.routing_config_entry._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RoutingConfig:
+def _deserialize_json(data: list) -> RoutingConfig:
     import capo_amplifygen3.types.routing_config_entry
 
     out: RoutingConfig = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.routing_config_entry.deserialize_json(item))
+        out.append(capo_amplifygen3.types.routing_config_entry._deserialize_json(item))
     return out

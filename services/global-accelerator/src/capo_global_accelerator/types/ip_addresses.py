@@ -9,9 +9,9 @@ IpAddresses: TypeAlias = list["capo_global_accelerator.types.ip_address.IpAddres
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddresses) -> list:
+def _serialize_aws_json_1_1(value: IpAddresses) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> IpAddresses:
+def _deserialize_aws_json_1_1(data: list) -> IpAddresses:
     return [item for item in data if item is not None]

@@ -9,9 +9,9 @@ HomeDirectoryType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HomeDirectoryType) -> str:
+def _serialize_aws_json_1_1(value: HomeDirectoryType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HomeDirectoryType:
+def _deserialize_aws_json_1_1(data: str) -> HomeDirectoryType:
     return cast(HomeDirectoryType, data)

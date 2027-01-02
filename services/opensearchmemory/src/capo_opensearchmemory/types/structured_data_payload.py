@@ -14,25 +14,25 @@ class StructuredDataPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StructuredDataPayload) -> dict:
+def _serialize_aws_json_1_0(value: StructuredDataPayload) -> dict:
     out: dict = {}
     import capo_opensearchmemory.types.structured_data_source
 
     out["source"] = (
-        capo_opensearchmemory.types.structured_data_source.serialize_aws_json_1_0(
+        capo_opensearchmemory.types.structured_data_source._serialize_aws_json_1_0(
             value["source"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StructuredDataPayload:
+def _deserialize_aws_json_1_0(data: dict) -> StructuredDataPayload:
     out: StructuredDataPayload = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_opensearchmemory.types.structured_data_source
 
         out["source"] = (
-            capo_opensearchmemory.types.structured_data_source.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.structured_data_source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> StructuredDataPayload:
     return out
 
 
-def redact_sensitive(value: StructuredDataPayload) -> dict[str, Any]:
+def _redact_sensitive(value: StructuredDataPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         out["source"] = "*** Sensitive Data Redacted ***"

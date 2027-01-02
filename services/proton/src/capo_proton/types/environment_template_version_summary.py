@@ -41,7 +41,7 @@ class EnvironmentTemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateVersionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateVersionSummary:
     out: EnvironmentTemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:
         out["template_name"] = data["templateName"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateVersionSummary:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateVersionSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateVersionSummary:
     return out
 
 
-def redact_sensitive(value: EnvironmentTemplateVersionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentTemplateVersionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_message" in value:
         out["status_message"] = "*** Sensitive Data Redacted ***"

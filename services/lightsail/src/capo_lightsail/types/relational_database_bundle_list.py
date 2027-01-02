@@ -11,7 +11,7 @@ RelationalDatabaseBundleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseBundleList:
+def _deserialize_aws_json_1_1(data: list) -> RelationalDatabaseBundleList:
     import capo_lightsail.types.relational_database_bundle
 
     out: RelationalDatabaseBundleList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseBundleList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.relational_database_bundle.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_bundle._deserialize_aws_json_1_1(
                 item
             )
         )

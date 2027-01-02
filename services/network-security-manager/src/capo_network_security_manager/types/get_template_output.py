@@ -59,7 +59,7 @@ class GetTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTemplateOutput:
+def _deserialize_json(data: dict) -> GetTemplateOutput:
     out: GetTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:
         out["template_id"] = data["templateId"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetTemplateOutput:
         import capo_network_security_manager.types.entity_status
 
         out["status"] = (
-            capo_network_security_manager.types.entity_status.deserialize_json(
+            capo_network_security_manager.types.entity_status._deserialize_json(
                 data["status"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetTemplateOutput:
         import capo_network_security_manager.types.associated_rule_list
 
         out["associated_rule_list"] = (
-            capo_network_security_manager.types.associated_rule_list.deserialize_json(
+            capo_network_security_manager.types.associated_rule_list._deserialize_json(
                 data["associatedRuleList"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> GetTemplateOutput:
         import capo_network_security_manager.types.template_firewall_type
 
         out["firewall_type"] = (
-            capo_network_security_manager.types.template_firewall_type.deserialize_json(
+            capo_network_security_manager.types.template_firewall_type._deserialize_json(
                 data["firewallType"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> GetTemplateOutput:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -11,21 +11,21 @@ DataSetConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetConfigurationList) -> list:
+def _serialize_json(value: DataSetConfigurationList) -> list:
     import capo_quicksight.types.data_set_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.data_set_configuration.serialize_json(item))
+        out.append(capo_quicksight.types.data_set_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DataSetConfigurationList:
+def _deserialize_json(data: list) -> DataSetConfigurationList:
     import capo_quicksight.types.data_set_configuration
 
     out: DataSetConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.data_set_configuration.deserialize_json(item))
+        out.append(capo_quicksight.types.data_set_configuration._deserialize_json(item))
     return out

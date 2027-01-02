@@ -8,9 +8,9 @@ HookTargetType: TypeAlias = Literal["RESOURCE",]
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> HookTargetType:
+def _from_query_text(text: str) -> HookTargetType:
     return cast(HookTargetType, text)
 
 
-def deserialize_query(el: Element) -> HookTargetType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> HookTargetType:
+    return _from_query_text(el.text or "")

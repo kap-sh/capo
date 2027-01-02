@@ -11,5 +11,5 @@ PolicyComponent: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PolicyComponent:
+def _deserialize_json(data: str) -> PolicyComponent:
     return cast(PolicyComponent, data)

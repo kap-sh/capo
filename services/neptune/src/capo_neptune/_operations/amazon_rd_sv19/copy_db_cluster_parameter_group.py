@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupAlreadyExists":
-            raise capo_neptune.errors.db_parameter_group_already_exists_fault.DBParameterGroupAlreadyExistsFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_already_exists_fault.DBParameterGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupNotFound":
-            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupQuotaExceeded":
-            raise capo_neptune.errors.db_parameter_group_quota_exceeded_fault.DBParameterGroupQuotaExceededFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_quota_exceeded_fault.DBParameterGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_neptune.types.copy_db_cluster_parameter_group_result.CopyDBClusterParameterGroupResult:
     root = fromstring(response.read())
     result = root.find("CopyDBClusterParameterGroupResult")
-    out: capo_neptune.types.copy_db_cluster_parameter_group_result.CopyDBClusterParameterGroupResult = capo_neptune.types.copy_db_cluster_parameter_group_result.deserialize_query(
+    out: capo_neptune.types.copy_db_cluster_parameter_group_result.CopyDBClusterParameterGroupResult = capo_neptune.types.copy_db_cluster_parameter_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.copy_db_cluster_parameter_group_result.CopyDBClusterParameterGroupResult:
     root = fromstring(await response.aread())
     result = root.find("CopyDBClusterParameterGroupResult")
-    out: capo_neptune.types.copy_db_cluster_parameter_group_result.CopyDBClusterParameterGroupResult = capo_neptune.types.copy_db_cluster_parameter_group_result.deserialize_query(
+    out: capo_neptune.types.copy_db_cluster_parameter_group_result.CopyDBClusterParameterGroupResult = capo_neptune.types.copy_db_cluster_parameter_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CopyDBClusterParameterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.copy_db_cluster_parameter_group_message.serialize_query(
+    capo_neptune.types.copy_db_cluster_parameter_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

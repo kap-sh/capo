@@ -18,14 +18,14 @@ class DescribeEnvironmentManagedActionsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeEnvironmentManagedActionsResult:
+def _deserialize_query(el: Element) -> DescribeEnvironmentManagedActionsResult:
     out: DescribeEnvironmentManagedActionsResult = {}  # type: ignore[typeddict-item]
     child_managed_actions = el.find("ManagedActions")
     if child_managed_actions is not None:
         import capo_elastic_beanstalk.types.managed_actions
 
         out["managed_actions"] = (
-            capo_elastic_beanstalk.types.managed_actions.deserialize_query(
+            capo_elastic_beanstalk.types.managed_actions._deserialize_query(
                 child_managed_actions
             )
         )

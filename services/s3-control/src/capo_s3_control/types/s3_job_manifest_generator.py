@@ -32,7 +32,7 @@ class S3JobManifestGenerator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3JobManifestGenerator, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3JobManifestGenerator, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "expected_bucket_owner" in value:
         SubElement(el, "ExpectedBucketOwner").text = str(value["expected_bucket_owner"])
@@ -40,13 +40,13 @@ def serialize_xml(value: S3JobManifestGenerator, parent: Element, tag: str) -> N
     if "manifest_output_location" in value:
         import capo_s3_control.types.s3_manifest_output_location
 
-        capo_s3_control.types.s3_manifest_output_location.serialize_xml(
+        capo_s3_control.types.s3_manifest_output_location._serialize_xml(
             value["manifest_output_location"], el, "ManifestOutputLocation"
         )
     if "filter" in value:
         import capo_s3_control.types.job_manifest_generator_filter
 
-        capo_s3_control.types.job_manifest_generator_filter.serialize_xml(
+        capo_s3_control.types.job_manifest_generator_filter._serialize_xml(
             value["filter"], el, "Filter"
         )
     SubElement(el, "EnableManifestOutput").text = (
@@ -54,7 +54,7 @@ def serialize_xml(value: S3JobManifestGenerator, parent: Element, tag: str) -> N
     )
 
 
-def deserialize_xml(el: Element) -> S3JobManifestGenerator:
+def _deserialize_xml(el: Element) -> S3JobManifestGenerator:
     out: S3JobManifestGenerator = {}  # type: ignore[typeddict-item]
     child_expected_bucket_owner = el.find("ExpectedBucketOwner")
     if child_expected_bucket_owner is not None:
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> S3JobManifestGenerator:
         import capo_s3_control.types.s3_manifest_output_location
 
         out["manifest_output_location"] = (
-            capo_s3_control.types.s3_manifest_output_location.deserialize_xml(
+            capo_s3_control.types.s3_manifest_output_location._deserialize_xml(
                 child_manifest_output_location
             )
         )
@@ -78,7 +78,7 @@ def deserialize_xml(el: Element) -> S3JobManifestGenerator:
         import capo_s3_control.types.job_manifest_generator_filter
 
         out["filter"] = (
-            capo_s3_control.types.job_manifest_generator_filter.deserialize_xml(
+            capo_s3_control.types.job_manifest_generator_filter._deserialize_xml(
                 child_filter
             )
         )

@@ -24,20 +24,20 @@ class ArchiveGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveGroupSettings) -> dict:
+def _serialize_json(value: ArchiveGroupSettings) -> dict:
     out: dict = {}
     if "archive_cdn_settings" in value:
         import capo_medialive.types.archive_cdn_settings
 
         out["archiveCdnSettings"] = (
-            capo_medialive.types.archive_cdn_settings.serialize_json(
+            capo_medialive.types.archive_cdn_settings._serialize_json(
                 value["archive_cdn_settings"]
             )
         )
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "rollover_interval" in value:
@@ -45,20 +45,20 @@ def serialize_json(value: ArchiveGroupSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ArchiveGroupSettings:
+def _deserialize_json(data: dict) -> ArchiveGroupSettings:
     out: ArchiveGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("archiveCdnSettings") is not None:
         import capo_medialive.types.archive_cdn_settings
 
         out["archive_cdn_settings"] = (
-            capo_medialive.types.archive_cdn_settings.deserialize_json(
+            capo_medialive.types.archive_cdn_settings._deserialize_json(
                 data["archiveCdnSettings"]
             )
         )
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("rolloverInterval") is not None:

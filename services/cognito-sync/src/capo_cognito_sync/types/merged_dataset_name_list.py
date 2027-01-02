@@ -9,5 +9,5 @@ MergedDatasetNameList: TypeAlias = list["capo_cognito_sync.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MergedDatasetNameList:
+def _deserialize_json(data: list) -> MergedDatasetNameList:
     return [item for item in data if item is not None]

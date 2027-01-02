@@ -19,13 +19,13 @@ class GuardrailAutomatedReasoningPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicy:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicy:
     out: GuardrailAutomatedReasoningPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:
         import capo_bedrock.types.automated_reasoning_policy_arn_list
 
         out["policies"] = (
-            capo_bedrock.types.automated_reasoning_policy_arn_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_arn_list._deserialize_json(
                 data["policies"]
             )
         )

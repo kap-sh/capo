@@ -17,12 +17,12 @@ class PostToConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostToConnectionRequest) -> dict:
+def _serialize_json(value: PostToConnectionRequest) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_apigatewaymanagementapi.types.data
 
-        out["Data"] = capo_apigatewaymanagementapi.types.data.serialize_json(
+        out["Data"] = capo_apigatewaymanagementapi.types.data._serialize_json(
             value["data"]
         )
     return out

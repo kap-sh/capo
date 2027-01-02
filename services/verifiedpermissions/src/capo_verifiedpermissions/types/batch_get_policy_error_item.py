@@ -20,13 +20,13 @@ class BatchGetPolicyErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyErrorItem:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyErrorItem:
     out: BatchGetPolicyErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_verifiedpermissions.types.batch_get_policy_error_code
 
         out["code"] = (
-            capo_verifiedpermissions.types.batch_get_policy_error_code.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.batch_get_policy_error_code._deserialize_aws_json_1_0(
                 data["code"]
             )
         )

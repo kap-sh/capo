@@ -10,6 +10,6 @@ class DeleteRuleOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteRuleOutput:
+def _deserialize_query(el: Element) -> DeleteRuleOutput:
     out: DeleteRuleOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -9,9 +9,9 @@ SignalValueType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalValueType) -> str:
+def _serialize_aws_json_1_0(value: SignalValueType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> SignalValueType:
+def _deserialize_aws_json_1_0(data: str) -> SignalValueType:
     return cast(SignalValueType, data)

@@ -21,7 +21,7 @@ class CodeVulnerabilitiesFilePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeVulnerabilitiesFilePath) -> dict:
+def _serialize_json(value: CodeVulnerabilitiesFilePath) -> dict:
     out: dict = {}
     if "end_line" in value:
         out["EndLine"] = value["end_line"]
@@ -34,7 +34,7 @@ def serialize_json(value: CodeVulnerabilitiesFilePath) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeVulnerabilitiesFilePath:
+def _deserialize_json(data: dict) -> CodeVulnerabilitiesFilePath:
     out: CodeVulnerabilitiesFilePath = {}  # type: ignore[typeddict-item]
     if data.get("EndLine") is not None:
         out["end_line"] = data["EndLine"]

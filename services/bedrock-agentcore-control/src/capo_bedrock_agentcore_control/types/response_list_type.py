@@ -11,9 +11,9 @@ ResponseListType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseListType) -> list:
+def _serialize_json(value: ResponseListType) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ResponseListType:
+def _deserialize_json(data: list) -> ResponseListType:
     return [item for item in data if item is not None]

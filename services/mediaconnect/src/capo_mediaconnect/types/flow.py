@@ -72,7 +72,7 @@ class Flow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Flow:
+def _deserialize_json(data: dict) -> Flow:
     out: Flow = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> Flow:
         import capo_mediaconnect.types.__list_of_entitlement
 
         out["entitlements"] = (
-            capo_mediaconnect.types.__list_of_entitlement.deserialize_json(
+            capo_mediaconnect.types.__list_of_entitlement._deserialize_json(
                 data["entitlements"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> Flow:
         import capo_mediaconnect.types.__list_of_media_stream
 
         out["media_streams"] = (
-            capo_mediaconnect.types.__list_of_media_stream.deserialize_json(
+            capo_mediaconnect.types.__list_of_media_stream._deserialize_json(
                 data["mediaStreams"]
             )
         )
@@ -103,70 +103,70 @@ def deserialize_json(data: dict) -> Flow:
     if data.get("outputs") is not None:
         import capo_mediaconnect.types.__list_of_output
 
-        out["outputs"] = capo_mediaconnect.types.__list_of_output.deserialize_json(
+        out["outputs"] = capo_mediaconnect.types.__list_of_output._deserialize_json(
             data["outputs"]
         )
     if data.get("source") is not None:
         import capo_mediaconnect.types.source
 
-        out["source"] = capo_mediaconnect.types.source.deserialize_json(data["source"])
+        out["source"] = capo_mediaconnect.types.source._deserialize_json(data["source"])
     if data.get("sourceFailoverConfig") is not None:
         import capo_mediaconnect.types.failover_config
 
         out["source_failover_config"] = (
-            capo_mediaconnect.types.failover_config.deserialize_json(
+            capo_mediaconnect.types.failover_config._deserialize_json(
                 data["sourceFailoverConfig"]
             )
         )
     if data.get("sources") is not None:
         import capo_mediaconnect.types.__list_of_source
 
-        out["sources"] = capo_mediaconnect.types.__list_of_source.deserialize_json(
+        out["sources"] = capo_mediaconnect.types.__list_of_source._deserialize_json(
             data["sources"]
         )
     if data.get("status") is not None:
         import capo_mediaconnect.types.status
 
-        out["status"] = capo_mediaconnect.types.status.deserialize_json(data["status"])
+        out["status"] = capo_mediaconnect.types.status._deserialize_json(data["status"])
     if data.get("vpcInterfaces") is not None:
         import capo_mediaconnect.types.__list_of_vpc_interface
 
         out["vpc_interfaces"] = (
-            capo_mediaconnect.types.__list_of_vpc_interface.deserialize_json(
+            capo_mediaconnect.types.__list_of_vpc_interface._deserialize_json(
                 data["vpcInterfaces"]
             )
         )
     if data.get("maintenance") is not None:
         import capo_mediaconnect.types.maintenance
 
-        out["maintenance"] = capo_mediaconnect.types.maintenance.deserialize_json(
+        out["maintenance"] = capo_mediaconnect.types.maintenance._deserialize_json(
             data["maintenance"]
         )
     if data.get("sourceMonitoringConfig") is not None:
         import capo_mediaconnect.types.monitoring_config
 
         out["source_monitoring_config"] = (
-            capo_mediaconnect.types.monitoring_config.deserialize_json(
+            capo_mediaconnect.types.monitoring_config._deserialize_json(
                 data["sourceMonitoringConfig"]
             )
         )
     if data.get("flowSize") is not None:
         import capo_mediaconnect.types.flow_size
 
-        out["flow_size"] = capo_mediaconnect.types.flow_size.deserialize_json(
+        out["flow_size"] = capo_mediaconnect.types.flow_size._deserialize_json(
             data["flowSize"]
         )
     if data.get("ndiConfig") is not None:
         import capo_mediaconnect.types.ndi_config
 
-        out["ndi_config"] = capo_mediaconnect.types.ndi_config.deserialize_json(
+        out["ndi_config"] = capo_mediaconnect.types.ndi_config._deserialize_json(
             data["ndiConfig"]
         )
     if data.get("encodingConfig") is not None:
         import capo_mediaconnect.types.encoding_config
 
         out["encoding_config"] = (
-            capo_mediaconnect.types.encoding_config.deserialize_json(
+            capo_mediaconnect.types.encoding_config._deserialize_json(
                 data["encodingConfig"]
             )
         )

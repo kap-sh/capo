@@ -14,7 +14,7 @@ class CancelDomainTransferToAnotherAwsAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: CancelDomainTransferToAnotherAwsAccountRequest,
 ) -> dict:
     out: dict = {}
@@ -23,7 +23,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CancelDomainTransferToAnotherAwsAccountRequest) -> dict:
+def _serialize_cbor(value: CancelDomainTransferToAnotherAwsAccountRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     return out

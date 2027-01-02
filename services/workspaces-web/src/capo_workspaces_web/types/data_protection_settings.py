@@ -43,7 +43,7 @@ class DataProtectionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataProtectionSettings:
+def _deserialize_json(data: dict) -> DataProtectionSettings:
     out: DataProtectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettingsArn") is not None:
         out["data_protection_settings_arn"] = data["dataProtectionSettingsArn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DataProtectionSettings:
         import capo_workspaces_web.types.inline_redaction_configuration
 
         out["inline_redaction_configuration"] = (
-            capo_workspaces_web.types.inline_redaction_configuration.deserialize_json(
+            capo_workspaces_web.types.inline_redaction_configuration._deserialize_json(
                 data["inlineRedactionConfiguration"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DataProtectionSettings:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DataProtectionSettings:
     if data.get("creationDate") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["creation_date"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("customerManagedKey") is not None:
@@ -81,20 +81,20 @@ def deserialize_json(data: dict) -> DataProtectionSettings:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
+            capo_workspaces_web.types.encryption_context_map._deserialize_json(
                 data["additionalEncryptionContext"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataProtectionSettings) -> dict[str, Any]:
+def _redact_sensitive(value: DataProtectionSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_redaction_configuration" in value:
         import capo_workspaces_web.types.inline_redaction_configuration
 
         out["inline_redaction_configuration"] = (
-            capo_workspaces_web.types.inline_redaction_configuration.redact_sensitive(
+            capo_workspaces_web.types.inline_redaction_configuration._redact_sensitive(
                 value["inline_redaction_configuration"]
             )
         )

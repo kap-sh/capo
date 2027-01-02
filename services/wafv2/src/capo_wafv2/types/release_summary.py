@@ -17,14 +17,14 @@ class ReleaseSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReleaseSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ReleaseSummary:
     out: ReleaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseVersion") is not None:
         out["release_version"] = data["ReleaseVersion"]
     if data.get("Timestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     return out

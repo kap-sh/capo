@@ -19,20 +19,20 @@ class RoutingCriteriaInputStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteriaInputStep) -> dict:
+def _serialize_json(value: RoutingCriteriaInputStep) -> dict:
     out: dict = {}
     if "expiry" in value:
         import capo_connect.types.routing_criteria_input_step_expiry
 
         out["Expiry"] = (
-            capo_connect.types.routing_criteria_input_step_expiry.serialize_json(
+            capo_connect.types.routing_criteria_input_step_expiry._serialize_json(
                 value["expiry"]
             )
         )
     if "expression" in value:
         import capo_connect.types.expression
 
-        out["Expression"] = capo_connect.types.expression.serialize_json(
+        out["Expression"] = capo_connect.types.expression._serialize_json(
             value["expression"]
         )
     return out

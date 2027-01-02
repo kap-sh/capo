@@ -23,7 +23,7 @@ class ListCentralizationRulesForOrganizationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCentralizationRulesForOrganizationInput) -> dict:
+def _serialize_json(value: ListCentralizationRulesForOrganizationInput) -> dict:
     out: dict = {}
     if "rule_name_prefix" in value:
         out["RuleNamePrefix"] = value["rule_name_prefix"]

@@ -6,5 +6,5 @@ BotLocaleFilterName: TypeAlias = Literal["BotLocaleName",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotLocaleFilterName) -> str:
+def _serialize_json(value: BotLocaleFilterName) -> str:
     return value

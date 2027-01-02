@@ -58,27 +58,27 @@ class ChatSyncInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatSyncInput) -> dict:
+def _serialize_json(value: ChatSyncInput) -> dict:
     out: dict = {}
     if "user_message" in value:
         out["userMessage"] = value["user_message"]
     if "attachments" in value:
         import capo_qbusiness.types.attachments_input
 
-        out["attachments"] = capo_qbusiness.types.attachments_input.serialize_json(
+        out["attachments"] = capo_qbusiness.types.attachments_input._serialize_json(
             value["attachments"]
         )
     if "action_execution" in value:
         import capo_qbusiness.types.action_execution
 
-        out["actionExecution"] = capo_qbusiness.types.action_execution.serialize_json(
+        out["actionExecution"] = capo_qbusiness.types.action_execution._serialize_json(
             value["action_execution"]
         )
     if "auth_challenge_response" in value:
         import capo_qbusiness.types.auth_challenge_response
 
         out["authChallengeResponse"] = (
-            capo_qbusiness.types.auth_challenge_response.serialize_json(
+            capo_qbusiness.types.auth_challenge_response._serialize_json(
                 value["auth_challenge_response"]
             )
         )
@@ -89,20 +89,20 @@ def serialize_json(value: ChatSyncInput) -> dict:
     if "attribute_filter" in value:
         import capo_qbusiness.types.attribute_filter
 
-        out["attributeFilter"] = capo_qbusiness.types.attribute_filter.serialize_json(
+        out["attributeFilter"] = capo_qbusiness.types.attribute_filter._serialize_json(
             value["attribute_filter"]
         )
     if "chat_mode" in value:
         import capo_qbusiness.types.chat_mode
 
-        out["chatMode"] = capo_qbusiness.types.chat_mode.serialize_json(
+        out["chatMode"] = capo_qbusiness.types.chat_mode._serialize_json(
             value["chat_mode"]
         )
     if "chat_mode_configuration" in value:
         import capo_qbusiness.types.chat_mode_configuration
 
         out["chatModeConfiguration"] = (
-            capo_qbusiness.types.chat_mode_configuration.serialize_json(
+            capo_qbusiness.types.chat_mode_configuration._serialize_json(
                 value["chat_mode_configuration"]
             )
         )

@@ -9,7 +9,7 @@ class RawResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RawResponse:
+def _deserialize_json(data: dict) -> RawResponse:
     out: RawResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]

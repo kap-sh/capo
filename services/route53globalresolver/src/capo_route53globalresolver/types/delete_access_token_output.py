@@ -20,7 +20,7 @@ class DeleteAccessTokenOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccessTokenOutput:
+def _deserialize_json(data: dict) -> DeleteAccessTokenOutput:
     out: DeleteAccessTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DeleteAccessTokenOutput:
     if data.get("status") is not None:
         import capo_route53globalresolver.types.token_status
 
-        out["status"] = capo_route53globalresolver.types.token_status.deserialize_json(
+        out["status"] = capo_route53globalresolver.types.token_status._deserialize_json(
             data["status"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DeleteAccessTokenOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["deleted_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["deletedAt"]
             )
         )

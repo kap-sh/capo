@@ -23,7 +23,7 @@ class UpdateUploadRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUploadRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUploadRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:

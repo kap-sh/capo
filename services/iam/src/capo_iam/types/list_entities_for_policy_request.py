@@ -29,7 +29,7 @@ class ListEntitiesForPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListEntitiesForPolicyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,7 +37,7 @@ def serialize_query(
     if "entity_filter" in value:
         import capo_iam.types.entity_type
 
-        capo_iam.types.entity_type.serialize_query(
+        capo_iam.types.entity_type._serialize_query(
             value["entity_filter"], pairs, f"{key_prefix}EntityFilter"
         )
     if "path_prefix" in value:
@@ -45,7 +45,7 @@ def serialize_query(
     if "policy_usage_filter" in value:
         import capo_iam.types.policy_usage_type
 
-        capo_iam.types.policy_usage_type.serialize_query(
+        capo_iam.types.policy_usage_type._serialize_query(
             value["policy_usage_filter"], pairs, f"{key_prefix}PolicyUsageFilter"
         )
     if "marker" in value:

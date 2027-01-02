@@ -23,12 +23,12 @@ class JourneySMSMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneySMSMessage) -> dict:
+def _serialize_json(value: JourneySMSMessage) -> dict:
     out: dict = {}
     if "message_type" in value:
         import capo_pinpoint.types.message_type
 
-        out["MessageType"] = capo_pinpoint.types.message_type.serialize_json(
+        out["MessageType"] = capo_pinpoint.types.message_type._serialize_json(
             value["message_type"]
         )
     if "origination_number" in value:
@@ -42,12 +42,12 @@ def serialize_json(value: JourneySMSMessage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JourneySMSMessage:
+def _deserialize_json(data: dict) -> JourneySMSMessage:
     out: JourneySMSMessage = {}  # type: ignore[typeddict-item]
     if data.get("MessageType") is not None:
         import capo_pinpoint.types.message_type
 
-        out["message_type"] = capo_pinpoint.types.message_type.deserialize_json(
+        out["message_type"] = capo_pinpoint.types.message_type._deserialize_json(
             data["MessageType"]
         )
     if data.get("OriginationNumber") is not None:

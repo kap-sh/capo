@@ -36,7 +36,7 @@ class AssessmentControlSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentControlSet:
+def _deserialize_json(data: dict) -> AssessmentControlSet:
     out: AssessmentControlSet = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,23 +45,23 @@ def deserialize_json(data: dict) -> AssessmentControlSet:
     if data.get("status") is not None:
         import capo_auditmanager.types.control_set_status
 
-        out["status"] = capo_auditmanager.types.control_set_status.deserialize_json(
+        out["status"] = capo_auditmanager.types.control_set_status._deserialize_json(
             data["status"]
         )
     if data.get("roles") is not None:
         import capo_auditmanager.types.roles
 
-        out["roles"] = capo_auditmanager.types.roles.deserialize_json(data["roles"])
+        out["roles"] = capo_auditmanager.types.roles._deserialize_json(data["roles"])
     if data.get("controls") is not None:
         import capo_auditmanager.types.assessment_controls
 
-        out["controls"] = capo_auditmanager.types.assessment_controls.deserialize_json(
+        out["controls"] = capo_auditmanager.types.assessment_controls._deserialize_json(
             data["controls"]
         )
     if data.get("delegations") is not None:
         import capo_auditmanager.types.delegations
 
-        out["delegations"] = capo_auditmanager.types.delegations.deserialize_json(
+        out["delegations"] = capo_auditmanager.types.delegations._deserialize_json(
             data["delegations"]
         )
     if data.get("systemEvidenceCount") is not None:
@@ -75,20 +75,20 @@ def deserialize_json(data: dict) -> AssessmentControlSet:
     return out
 
 
-def redact_sensitive(value: AssessmentControlSet) -> dict[str, Any]:
+def _redact_sensitive(value: AssessmentControlSet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "roles" in value:
         out["roles"] = "*** Sensitive Data Redacted ***"
     if "controls" in value:
         import capo_auditmanager.types.assessment_controls
 
-        out["controls"] = capo_auditmanager.types.assessment_controls.redact_sensitive(
+        out["controls"] = capo_auditmanager.types.assessment_controls._redact_sensitive(
             value["controls"]
         )
     if "delegations" in value:
         import capo_auditmanager.types.delegations
 
-        out["delegations"] = capo_auditmanager.types.delegations.redact_sensitive(
+        out["delegations"] = capo_auditmanager.types.delegations._redact_sensitive(
             value["delegations"]
         )
     return out

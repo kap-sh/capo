@@ -16,26 +16,26 @@ class LabelingJobDataAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobDataAttributes) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobDataAttributes) -> dict:
     out: dict = {}
     if "content_classifiers" in value:
         import capo_sagemaker.types.content_classifiers
 
         out["ContentClassifiers"] = (
-            capo_sagemaker.types.content_classifiers.serialize_aws_json_1_1(
+            capo_sagemaker.types.content_classifiers._serialize_aws_json_1_1(
                 value["content_classifiers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobDataAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobDataAttributes:
     out: LabelingJobDataAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ContentClassifiers") is not None:
         import capo_sagemaker.types.content_classifiers
 
         out["content_classifiers"] = (
-            capo_sagemaker.types.content_classifiers.deserialize_aws_json_1_1(
+            capo_sagemaker.types.content_classifiers._deserialize_aws_json_1_1(
                 data["ContentClassifiers"]
             )
         )

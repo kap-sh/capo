@@ -24,7 +24,7 @@ class UpdateUserDefinedFunctionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserDefinedFunctionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserDefinedFunctionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateUserDefinedFunctionRequest) -> dict:
     import capo_glue.types.user_defined_function_input
 
     out["FunctionInput"] = (
-        capo_glue.types.user_defined_function_input.serialize_aws_json_1_1(
+        capo_glue.types.user_defined_function_input._serialize_aws_json_1_1(
             value["function_input"]
         )
     )

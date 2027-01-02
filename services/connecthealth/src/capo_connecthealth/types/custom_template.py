@@ -24,17 +24,17 @@ class CustomTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomTemplate) -> dict:
+def _serialize_json(value: CustomTemplate) -> dict:
     out: dict = {}
     import capo_connecthealth.types.custom_template_base
 
-    out["templateType"] = capo_connecthealth.types.custom_template_base.serialize_json(
+    out["templateType"] = capo_connecthealth.types.custom_template_base._serialize_json(
         value["template_type"]
     )
     import capo_connecthealth.types.template_instructions
 
     out["templateInstructions"] = (
-        capo_connecthealth.types.template_instructions.serialize_json(
+        capo_connecthealth.types.template_instructions._serialize_json(
             value.get("template_instructions", [])
         )
     )
@@ -42,20 +42,20 @@ def serialize_json(value: CustomTemplate) -> dict:
         import capo_connecthealth.types.base_section_selection
 
         out["baseSectionsToInclude"] = (
-            capo_connecthealth.types.base_section_selection.serialize_json(
+            capo_connecthealth.types.base_section_selection._serialize_json(
                 value["base_sections_to_include"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: CustomTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_instructions" in value:
         import capo_connecthealth.types.template_instructions
 
         out["template_instructions"] = (
-            capo_connecthealth.types.template_instructions.redact_sensitive(
+            capo_connecthealth.types.template_instructions._redact_sensitive(
                 value["template_instructions"]
             )
         )

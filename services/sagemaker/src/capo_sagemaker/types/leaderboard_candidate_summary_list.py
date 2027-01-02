@@ -11,7 +11,7 @@ LeaderboardCandidateSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LeaderboardCandidateSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> LeaderboardCandidateSummaryList:
     import capo_sagemaker.types.leaderboard_candidate_summary
 
     out: LeaderboardCandidateSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LeaderboardCandidateSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.leaderboard_candidate_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_summary._deserialize_aws_json_1_1(
                 item
             )
         )

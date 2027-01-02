@@ -31,7 +31,7 @@ class ExportVectorEnrichmentJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportVectorEnrichmentJobOutput:
+def _deserialize_json(data: dict) -> ExportVectorEnrichmentJobOutput:
     out: ExportVectorEnrichmentJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ExportVectorEnrichmentJobOutput:
         import capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config
 
         out["output_config"] = (
-            capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.deserialize_json(
+            capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config._deserialize_json(
                 data["OutputConfig"]
             )
         )

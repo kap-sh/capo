@@ -24,20 +24,22 @@ class GetCustomerAccountStatisticsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCustomerAccountStatisticsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetCustomerAccountStatisticsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "filter" in value:
         import capo_partnercentral_selling.types.filter
 
-        out["Filter"] = capo_partnercentral_selling.types.filter.serialize_aws_json_1_0(
-            value["filter"]
+        out["Filter"] = (
+            capo_partnercentral_selling.types.filter._serialize_aws_json_1_0(
+                value["filter"]
+            )
         )
     if "aggregations" in value:
         import capo_partnercentral_selling.types.aggregation_request_list
 
         out["Aggregations"] = (
-            capo_partnercentral_selling.types.aggregation_request_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aggregation_request_list._serialize_aws_json_1_0(
                 value["aggregations"]
             )
         )

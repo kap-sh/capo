@@ -11,7 +11,7 @@ CostAndUsageComparisons: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostAndUsageComparisons:
+def _deserialize_aws_json_1_1(data: list) -> CostAndUsageComparisons:
     import capo_cost_explorer.types.cost_and_usage_comparison
 
     out: CostAndUsageComparisons = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CostAndUsageComparisons:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_and_usage_comparison.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_and_usage_comparison._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -349,9 +349,9 @@ X12TransactionSet: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12TransactionSet) -> str:
+def _serialize_aws_json_1_0(value: X12TransactionSet) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> X12TransactionSet:
+def _deserialize_aws_json_1_0(data: str) -> X12TransactionSet:
     return cast(X12TransactionSet, data)

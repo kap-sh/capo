@@ -12,5 +12,5 @@ TaskStatusReasonCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> TaskStatusReasonCode:
+def _deserialize_cbor(data: str) -> TaskStatusReasonCode:
     return cast(TaskStatusReasonCode, data)

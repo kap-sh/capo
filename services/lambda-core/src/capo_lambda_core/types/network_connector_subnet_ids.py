@@ -11,9 +11,9 @@ NetworkConnectorSubnetIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorSubnetIds) -> list:
+def _serialize_json(value: NetworkConnectorSubnetIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NetworkConnectorSubnetIds:
+def _deserialize_json(data: list) -> NetworkConnectorSubnetIds:
     return [item for item in data if item is not None]

@@ -21,7 +21,7 @@ class UtteranceInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceInputSpecification:
+def _deserialize_json(data: dict) -> UtteranceInputSpecification:
     out: UtteranceInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("textInput") is not None:
         out["text_input"] = data["textInput"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> UtteranceInputSpecification:
         import capo_lex_models_v2.types.utterance_audio_input_specification
 
         out["audio_input"] = (
-            capo_lex_models_v2.types.utterance_audio_input_specification.deserialize_json(
+            capo_lex_models_v2.types.utterance_audio_input_specification._deserialize_json(
                 data["audioInput"]
             )
         )

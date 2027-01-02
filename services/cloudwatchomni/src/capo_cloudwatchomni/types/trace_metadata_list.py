@@ -11,12 +11,12 @@ TraceMetadataList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TraceMetadataList:
+def _deserialize_cbor(data: list) -> TraceMetadataList:
     import capo_cloudwatchomni.types.trace_metadata
 
     out: TraceMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.trace_metadata.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.trace_metadata._deserialize_cbor(item))
     return out

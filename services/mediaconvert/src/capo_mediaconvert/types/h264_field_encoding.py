@@ -11,9 +11,9 @@ H264FieldEncoding: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264FieldEncoding) -> str:
+def _serialize_json(value: H264FieldEncoding) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264FieldEncoding:
+def _deserialize_json(data: str) -> H264FieldEncoding:
     return cast(H264FieldEncoding, data)

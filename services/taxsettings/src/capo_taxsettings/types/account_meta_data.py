@@ -29,7 +29,7 @@ class AccountMetaData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountMetaData:
+def _deserialize_json(data: dict) -> AccountMetaData:
     out: AccountMetaData = {}  # type: ignore[typeddict-item]
     if data.get("accountName") is not None:
         out["account_name"] = data["accountName"]
@@ -38,20 +38,22 @@ def deserialize_json(data: dict) -> AccountMetaData:
     if data.get("address") is not None:
         import capo_taxsettings.types.address
 
-        out["address"] = capo_taxsettings.types.address.deserialize_json(
+        out["address"] = capo_taxsettings.types.address._deserialize_json(
             data["address"]
         )
     if data.get("addressType") is not None:
         import capo_taxsettings.types.address_role_type
 
-        out["address_type"] = capo_taxsettings.types.address_role_type.deserialize_json(
-            data["addressType"]
+        out["address_type"] = (
+            capo_taxsettings.types.address_role_type._deserialize_json(
+                data["addressType"]
+            )
         )
     if data.get("addressRoleMap") is not None:
         import capo_taxsettings.types.address_role_map
 
         out["address_role_map"] = (
-            capo_taxsettings.types.address_role_map.deserialize_json(
+            capo_taxsettings.types.address_role_map._deserialize_json(
                 data["addressRoleMap"]
             )
         )

@@ -21,17 +21,17 @@ class AddArtifactInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddArtifactInput) -> dict:
+def _serialize_json(value: AddArtifactInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     import capo_securityagent.types._prelude.blob
 
-    out["artifactContent"] = capo_securityagent.types._prelude.blob.serialize_json(
+    out["artifactContent"] = capo_securityagent.types._prelude.blob._serialize_json(
         value["artifact_content"]
     )
     import capo_securityagent.types.artifact_type
 
-    out["artifactType"] = capo_securityagent.types.artifact_type.serialize_json(
+    out["artifactType"] = capo_securityagent.types.artifact_type._serialize_json(
         value["artifact_type"]
     )
     out["fileName"] = value["file_name"]

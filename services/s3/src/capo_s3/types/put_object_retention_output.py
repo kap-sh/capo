@@ -15,6 +15,6 @@ class PutObjectRetentionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutObjectRetentionOutput:
+def _deserialize_xml(el: Element) -> PutObjectRetentionOutput:
     out: PutObjectRetentionOutput = {}  # type: ignore[typeddict-item]
     return out

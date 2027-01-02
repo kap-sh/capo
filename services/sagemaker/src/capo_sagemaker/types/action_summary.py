@@ -33,7 +33,7 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ActionArn") is not None:
         out["action_arn"] = data["ActionArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionSummary:
     if data.get("Source") is not None:
         import capo_sagemaker.types.action_source
 
-        out["source"] = capo_sagemaker.types.action_source.deserialize_aws_json_1_1(
+        out["source"] = capo_sagemaker.types.action_source._deserialize_aws_json_1_1(
             data["Source"]
         )
     if data.get("ActionType") is not None:
@@ -50,20 +50,20 @@ def deserialize_aws_json_1_1(data: dict) -> ActionSummary:
     if data.get("Status") is not None:
         import capo_sagemaker.types.action_status
 
-        out["status"] = capo_sagemaker.types.action_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.action_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

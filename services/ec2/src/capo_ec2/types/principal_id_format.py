@@ -19,7 +19,7 @@ class PrincipalIdFormat(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrincipalIdFormat:
+def _deserialize_ec2_query(el: Element) -> PrincipalIdFormat:
     out: PrincipalIdFormat = {}  # type: ignore[typeddict-item]
     child_arn = el.find("arn")
     if child_arn is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> PrincipalIdFormat:
     if child_statuses is not None:
         import capo_ec2.types.id_format_list
 
-        out["statuses"] = capo_ec2.types.id_format_list.deserialize_ec2_query(
+        out["statuses"] = capo_ec2.types.id_format_list._deserialize_ec2_query(
             child_statuses
         )
     return out

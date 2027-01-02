@@ -8,6 +8,8 @@ class CancelAutomatedReasoningPolicyBuildWorkflowResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelAutomatedReasoningPolicyBuildWorkflowResponse:
+def _deserialize_json(
+    data: dict,
+) -> CancelAutomatedReasoningPolicyBuildWorkflowResponse:
     out: CancelAutomatedReasoningPolicyBuildWorkflowResponse = {}  # type: ignore[typeddict-item]
     return out

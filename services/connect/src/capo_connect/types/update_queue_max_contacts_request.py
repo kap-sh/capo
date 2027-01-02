@@ -20,7 +20,7 @@ class UpdateQueueMaxContactsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueMaxContactsRequest) -> dict:
+def _serialize_json(value: UpdateQueueMaxContactsRequest) -> dict:
     out: dict = {}
     if "max_contacts" in value:
         out["MaxContacts"] = value["max_contacts"]

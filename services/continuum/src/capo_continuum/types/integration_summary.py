@@ -35,7 +35,7 @@ class IntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationSummary:
+def _deserialize_json(data: dict) -> IntegrationSummary:
     out: IntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> IntegrationSummary:
         import capo_continuum.types.integration_type
 
         out["integration_type"] = (
-            capo_continuum.types.integration_type.deserialize_json(
+            capo_continuum.types.integration_type._deserialize_json(
                 data["integrationType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> IntegrationSummary:
         import capo_continuum.types.provider_details
 
         out["provider_details"] = (
-            capo_continuum.types.provider_details.deserialize_json(
+            capo_continuum.types.provider_details._deserialize_json(
                 data["providerDetails"]
             )
         )

@@ -17,12 +17,12 @@ class ListActsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListActsResponse:
+def _deserialize_json(data: dict) -> ListActsResponse:
     out: ListActsResponse = {}  # type: ignore[typeddict-item]
     if data.get("actSummaries") is not None:
         import capo_nova_act.types.act_summaries
 
-        out["act_summaries"] = capo_nova_act.types.act_summaries.deserialize_json(
+        out["act_summaries"] = capo_nova_act.types.act_summaries._deserialize_json(
             data["actSummaries"]
         )
     else:

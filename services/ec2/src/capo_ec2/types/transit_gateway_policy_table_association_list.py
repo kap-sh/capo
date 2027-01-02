@@ -13,20 +13,20 @@ TransitGatewayPolicyTableAssociationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableAssociationList:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableAssociationList:
     import capo_ec2.types.transit_gateway_policy_table_association
 
     out: TransitGatewayPolicyTableAssociationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.transit_gateway_policy_table_association.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_table_association._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TransitGatewayPolicyTableAssociationList:
     import capo_ec2.types.transit_gateway_policy_table_association
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: TransitGatewayPolicyTableAssociationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.transit_gateway_policy_table_association.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_table_association._deserialize_ec2_query(
                 child
             )
         )

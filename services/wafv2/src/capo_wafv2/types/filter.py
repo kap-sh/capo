@@ -20,32 +20,32 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     import capo_wafv2.types.filter_behavior
 
-    out["Behavior"] = capo_wafv2.types.filter_behavior.serialize_aws_json_1_1(
+    out["Behavior"] = capo_wafv2.types.filter_behavior._serialize_aws_json_1_1(
         value["behavior"]
     )
     import capo_wafv2.types.filter_requirement
 
-    out["Requirement"] = capo_wafv2.types.filter_requirement.serialize_aws_json_1_1(
+    out["Requirement"] = capo_wafv2.types.filter_requirement._serialize_aws_json_1_1(
         value["requirement"]
     )
     import capo_wafv2.types.conditions
 
-    out["Conditions"] = capo_wafv2.types.conditions.serialize_aws_json_1_1(
+    out["Conditions"] = capo_wafv2.types.conditions._serialize_aws_json_1_1(
         value["conditions"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Filter:
+def _deserialize_aws_json_1_1(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:
         import capo_wafv2.types.filter_behavior
 
-        out["behavior"] = capo_wafv2.types.filter_behavior.deserialize_aws_json_1_1(
+        out["behavior"] = capo_wafv2.types.filter_behavior._deserialize_aws_json_1_1(
             data["Behavior"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> Filter:
         import capo_wafv2.types.filter_requirement
 
         out["requirement"] = (
-            capo_wafv2.types.filter_requirement.deserialize_aws_json_1_1(
+            capo_wafv2.types.filter_requirement._deserialize_aws_json_1_1(
                 data["Requirement"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Filter:
     if data.get("Conditions") is not None:
         import capo_wafv2.types.conditions
 
-        out["conditions"] = capo_wafv2.types.conditions.deserialize_aws_json_1_1(
+        out["conditions"] = capo_wafv2.types.conditions._deserialize_aws_json_1_1(
             data["Conditions"]
         )
     else:

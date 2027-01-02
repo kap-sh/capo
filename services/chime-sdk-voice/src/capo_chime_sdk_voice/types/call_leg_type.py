@@ -9,5 +9,5 @@ CallLegType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallLegType) -> str:
+def _serialize_json(value: CallLegType) -> str:
     return value

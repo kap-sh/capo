@@ -11,7 +11,7 @@ ConfigurationTagSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConfigurationTagSet:
+def _deserialize_aws_json_1_1(data: list) -> ConfigurationTagSet:
     import capo_application_discovery_service.types.configuration_tag
 
     out: ConfigurationTagSet = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigurationTagSet:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.configuration_tag.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.configuration_tag._deserialize_aws_json_1_1(
                 item
             )
         )

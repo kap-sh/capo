@@ -24,7 +24,7 @@ class ChangeCidrCollectionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ChangeCidrCollectionRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -32,6 +32,6 @@ def serialize_xml(
         SubElement(el, "CollectionVersion").text = str(value["collection_version"])
     import capo_route_53.types.cidr_collection_changes
 
-    capo_route_53.types.cidr_collection_changes.serialize_xml(
+    capo_route_53.types.cidr_collection_changes._serialize_xml(
         value["changes"], el, "Changes"
     )

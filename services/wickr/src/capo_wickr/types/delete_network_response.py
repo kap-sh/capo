@@ -14,7 +14,7 @@ class DeleteNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNetworkResponse:
+def _deserialize_json(data: dict) -> DeleteNetworkResponse:
     out: DeleteNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

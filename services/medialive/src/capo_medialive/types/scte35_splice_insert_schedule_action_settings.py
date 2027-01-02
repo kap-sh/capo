@@ -21,7 +21,7 @@ class Scte35SpliceInsertScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35SpliceInsertScheduleActionSettings) -> dict:
+def _serialize_json(value: Scte35SpliceInsertScheduleActionSettings) -> dict:
     out: dict = {}
     if "duration" in value:
         out["duration"] = value["duration"]
@@ -30,7 +30,7 @@ def serialize_json(value: Scte35SpliceInsertScheduleActionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Scte35SpliceInsertScheduleActionSettings:
+def _deserialize_json(data: dict) -> Scte35SpliceInsertScheduleActionSettings:
     out: Scte35SpliceInsertScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("duration") is not None:
         out["duration"] = data["duration"]

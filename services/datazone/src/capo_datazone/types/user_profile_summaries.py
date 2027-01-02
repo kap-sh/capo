@@ -11,21 +11,21 @@ UserProfileSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserProfileSummaries:
+def _deserialize_json(data: list) -> UserProfileSummaries:
     import capo_datazone.types.user_profile_summary
 
     out: UserProfileSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.user_profile_summary.deserialize_json(item))
+        out.append(capo_datazone.types.user_profile_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: UserProfileSummaries) -> list[Any]:
+def _redact_sensitive(value: UserProfileSummaries) -> list[Any]:
     import capo_datazone.types.user_profile_summary
 
     return [
-        capo_datazone.types.user_profile_summary.redact_sensitive(item)
+        capo_datazone.types.user_profile_summary._redact_sensitive(item)
         for item in value
     ]

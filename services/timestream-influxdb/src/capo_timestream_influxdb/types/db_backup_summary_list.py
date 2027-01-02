@@ -11,7 +11,7 @@ DbBackupSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DbBackupSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> DbBackupSummaryList:
     import capo_timestream_influxdb.types.db_backup_summary
 
     out: DbBackupSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DbBackupSummaryList:
         if item is None:
             continue
         out.append(
-            capo_timestream_influxdb.types.db_backup_summary.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_summary._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -19,21 +19,21 @@ class ManagedQueryResultsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedQueryResultsConfiguration) -> dict:
+def _serialize_json(value: ManagedQueryResultsConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     if "encryption_configuration" in value:
         import capo_athena.types.managed_query_results_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.managed_query_results_encryption_configuration.serialize_json(
+            capo_athena.types.managed_query_results_encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ManagedQueryResultsConfiguration:
+def _deserialize_json(data: dict) -> ManagedQueryResultsConfiguration:
     out: ManagedQueryResultsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ManagedQueryResultsConfiguration:
         import capo_athena.types.managed_query_results_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_athena.types.managed_query_results_encryption_configuration.deserialize_json(
+            capo_athena.types.managed_query_results_encryption_configuration._deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )

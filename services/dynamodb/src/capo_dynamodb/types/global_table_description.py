@@ -32,13 +32,13 @@ class GlobalTableDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GlobalTableDescription:
+def _deserialize_aws_json_1_0(data: dict) -> GlobalTableDescription:
     out: GlobalTableDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationGroup") is not None:
         import capo_dynamodb.types.replica_description_list
 
         out["replication_group"] = (
-            capo_dynamodb.types.replica_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_description_list._deserialize_aws_json_1_0(
                 data["ReplicationGroup"]
             )
         )
@@ -47,14 +47,14 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalTableDescription:
     if data.get("CreationDateTime") is not None:
         import capo_dynamodb.types.date
 
-        out["creation_date_time"] = capo_dynamodb.types.date.deserialize_aws_json_1_0(
+        out["creation_date_time"] = capo_dynamodb.types.date._deserialize_aws_json_1_0(
             data["CreationDateTime"]
         )
     if data.get("GlobalTableStatus") is not None:
         import capo_dynamodb.types.global_table_status
 
         out["global_table_status"] = (
-            capo_dynamodb.types.global_table_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_status._deserialize_aws_json_1_0(
                 data["GlobalTableStatus"]
             )
         )

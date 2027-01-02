@@ -41,25 +41,27 @@ class CreatePrefetchScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrefetchScheduleRequest) -> dict:
+def _serialize_json(value: CreatePrefetchScheduleRequest) -> dict:
     out: dict = {}
     if "consumption" in value:
         import capo_mediatailor.types.prefetch_consumption
 
-        out["Consumption"] = capo_mediatailor.types.prefetch_consumption.serialize_json(
-            value["consumption"]
+        out["Consumption"] = (
+            capo_mediatailor.types.prefetch_consumption._serialize_json(
+                value["consumption"]
+            )
         )
     if "retrieval" in value:
         import capo_mediatailor.types.prefetch_retrieval
 
-        out["Retrieval"] = capo_mediatailor.types.prefetch_retrieval.serialize_json(
+        out["Retrieval"] = capo_mediatailor.types.prefetch_retrieval._serialize_json(
             value["retrieval"]
         )
     if "recurring_prefetch_configuration" in value:
         import capo_mediatailor.types.recurring_prefetch_configuration
 
         out["RecurringPrefetchConfiguration"] = (
-            capo_mediatailor.types.recurring_prefetch_configuration.serialize_json(
+            capo_mediatailor.types.recurring_prefetch_configuration._serialize_json(
                 value["recurring_prefetch_configuration"]
             )
         )
@@ -67,7 +69,7 @@ def serialize_json(value: CreatePrefetchScheduleRequest) -> dict:
         import capo_mediatailor.types.prefetch_schedule_type
 
         out["ScheduleType"] = (
-            capo_mediatailor.types.prefetch_schedule_type.serialize_json(
+            capo_mediatailor.types.prefetch_schedule_type._serialize_json(
                 value["schedule_type"]
             )
         )
@@ -76,7 +78,7 @@ def serialize_json(value: CreatePrefetchScheduleRequest) -> dict:
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

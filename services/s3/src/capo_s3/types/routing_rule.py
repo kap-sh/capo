@@ -20,29 +20,29 @@ class RoutingRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RoutingRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: RoutingRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "condition" in value:
         import capo_s3.types.condition
 
-        capo_s3.types.condition.serialize_xml(value["condition"], el, "Condition")
+        capo_s3.types.condition._serialize_xml(value["condition"], el, "Condition")
     import capo_s3.types.redirect
 
-    capo_s3.types.redirect.serialize_xml(value["redirect"], el, "Redirect")
+    capo_s3.types.redirect._serialize_xml(value["redirect"], el, "Redirect")
 
 
-def deserialize_xml(el: Element) -> RoutingRule:
+def _deserialize_xml(el: Element) -> RoutingRule:
     out: RoutingRule = {}  # type: ignore[typeddict-item]
     child_condition = el.find("Condition")
     if child_condition is not None:
         import capo_s3.types.condition
 
-        out["condition"] = capo_s3.types.condition.deserialize_xml(child_condition)
+        out["condition"] = capo_s3.types.condition._deserialize_xml(child_condition)
     child_redirect = el.find("Redirect")
     if child_redirect is not None:
         import capo_s3.types.redirect
 
-        out["redirect"] = capo_s3.types.redirect.deserialize_xml(child_redirect)
+        out["redirect"] = capo_s3.types.redirect._deserialize_xml(child_redirect)
     else:
         raise DeserializationError("RoutingRule.redirect required")
     return out

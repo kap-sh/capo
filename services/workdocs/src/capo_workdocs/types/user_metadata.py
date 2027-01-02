@@ -31,7 +31,7 @@ class UserMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserMetadata:
+def _deserialize_json(data: dict) -> UserMetadata:
     out: UserMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> UserMetadata:
     return out
 
 
-def redact_sensitive(value: UserMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: UserMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

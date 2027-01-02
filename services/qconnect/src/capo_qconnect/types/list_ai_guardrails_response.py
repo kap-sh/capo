@@ -19,13 +19,13 @@ class ListAIGuardrailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAIGuardrailsResponse:
+def _deserialize_json(data: dict) -> ListAIGuardrailsResponse:
     out: ListAIGuardrailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiGuardrailSummaries") is not None:
         import capo_qconnect.types.ai_guardrail_summaries_list
 
         out["ai_guardrail_summaries"] = (
-            capo_qconnect.types.ai_guardrail_summaries_list.deserialize_json(
+            capo_qconnect.types.ai_guardrail_summaries_list._deserialize_json(
                 data["aiGuardrailSummaries"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListAIGuardrailsResponse:
     return out
 
 
-def redact_sensitive(value: ListAIGuardrailsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAIGuardrailsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_guardrail_summaries" in value:
         import capo_qconnect.types.ai_guardrail_summaries_list
 
         out["ai_guardrail_summaries"] = (
-            capo_qconnect.types.ai_guardrail_summaries_list.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_summaries_list._redact_sensitive(
                 value["ai_guardrail_summaries"]
             )
         )

@@ -19,6 +19,6 @@ class DeleteMLInputChannelDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMLInputChannelDataRequest) -> dict:
+def _serialize_json(value: DeleteMLInputChannelDataRequest) -> dict:
     out: dict = {}
     return out

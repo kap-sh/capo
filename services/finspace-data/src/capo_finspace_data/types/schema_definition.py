@@ -19,38 +19,38 @@ class SchemaDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaDefinition) -> dict:
+def _serialize_json(value: SchemaDefinition) -> dict:
     out: dict = {}
     if "columns" in value:
         import capo_finspace_data.types.column_list
 
-        out["columns"] = capo_finspace_data.types.column_list.serialize_json(
+        out["columns"] = capo_finspace_data.types.column_list._serialize_json(
             value["columns"]
         )
     if "primary_key_columns" in value:
         import capo_finspace_data.types.column_name_list
 
         out["primaryKeyColumns"] = (
-            capo_finspace_data.types.column_name_list.serialize_json(
+            capo_finspace_data.types.column_name_list._serialize_json(
                 value["primary_key_columns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SchemaDefinition:
+def _deserialize_json(data: dict) -> SchemaDefinition:
     out: SchemaDefinition = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:
         import capo_finspace_data.types.column_list
 
-        out["columns"] = capo_finspace_data.types.column_list.deserialize_json(
+        out["columns"] = capo_finspace_data.types.column_list._deserialize_json(
             data["columns"]
         )
     if data.get("primaryKeyColumns") is not None:
         import capo_finspace_data.types.column_name_list
 
         out["primary_key_columns"] = (
-            capo_finspace_data.types.column_name_list.deserialize_json(
+            capo_finspace_data.types.column_name_list._deserialize_json(
                 data["primaryKeyColumns"]
             )
         )

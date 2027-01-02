@@ -8,11 +8,11 @@ class EmptyChatChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmptyChatChannel) -> dict:
+def _serialize_json(value: EmptyChatChannel) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> EmptyChatChannel:
+def _deserialize_json(data: dict) -> EmptyChatChannel:
     out: EmptyChatChannel = {}  # type: ignore[typeddict-item]
     return out

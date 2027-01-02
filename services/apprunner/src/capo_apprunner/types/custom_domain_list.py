@@ -9,12 +9,12 @@ CustomDomainList: TypeAlias = list["capo_apprunner.types.custom_domain.CustomDom
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CustomDomainList:
+def _deserialize_aws_json_1_0(data: list) -> CustomDomainList:
     import capo_apprunner.types.custom_domain
 
     out: CustomDomainList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apprunner.types.custom_domain.deserialize_aws_json_1_0(item))
+        out.append(capo_apprunner.types.custom_domain._deserialize_aws_json_1_0(item))
     return out

@@ -15,9 +15,9 @@ TtmlFontColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtmlFontColor) -> str:
+def _serialize_json(value: TtmlFontColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TtmlFontColor:
+def _deserialize_json(data: str) -> TtmlFontColor:
     return cast(TtmlFontColor, data)

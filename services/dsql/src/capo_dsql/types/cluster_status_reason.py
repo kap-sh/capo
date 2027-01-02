@@ -14,12 +14,12 @@ class ClusterStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterStatusReason:
+def _deserialize_json(data: dict) -> ClusterStatusReason:
     out: ClusterStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         import capo_dsql.types.cluster_status_reason_code
 
-        out["error"] = capo_dsql.types.cluster_status_reason_code.deserialize_json(
+        out["error"] = capo_dsql.types.cluster_status_reason_code._deserialize_json(
             data["error"]
         )
     else:

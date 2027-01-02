@@ -9,9 +9,9 @@ HapgList: TypeAlias = list["capo_cloudhsm.types.hapg_arn.HapgArn"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HapgList) -> list:
+def _serialize_aws_json_1_1(value: HapgList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> HapgList:
+def _deserialize_aws_json_1_1(data: list) -> HapgList:
     return [item for item in data if item is not None]

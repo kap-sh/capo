@@ -19,19 +19,19 @@ class DescribeRulesPackagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRulesPackagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRulesPackagesRequest) -> dict:
     out: dict = {}
     import capo_inspector.types.batch_describe_arn_list
 
     out["rulesPackageArns"] = (
-        capo_inspector.types.batch_describe_arn_list.serialize_aws_json_1_1(
+        capo_inspector.types.batch_describe_arn_list._serialize_aws_json_1_1(
             value["rules_package_arns"]
         )
     )
     if "locale" in value:
         import capo_inspector.types.locale
 
-        out["locale"] = capo_inspector.types.locale.serialize_aws_json_1_1(
+        out["locale"] = capo_inspector.types.locale._serialize_aws_json_1_1(
             value["locale"]
         )
     return out

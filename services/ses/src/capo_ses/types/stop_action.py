@@ -19,26 +19,26 @@ class StopAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StopAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.stop_scope
 
-    capo_ses.types.stop_scope.serialize_query(
+    capo_ses.types.stop_scope._serialize_query(
         value["scope"], pairs, f"{key_prefix}Scope"
     )
     if "topic_arn" in value:
         pairs.append((f"{key_prefix}TopicArn", str(value["topic_arn"])))
 
 
-def deserialize_query(el: Element) -> StopAction:
+def _deserialize_query(el: Element) -> StopAction:
     out: StopAction = {}  # type: ignore[typeddict-item]
     child_scope = el.find("Scope")
     if child_scope is not None:
         import capo_ses.types.stop_scope
 
-        out["scope"] = capo_ses.types.stop_scope.deserialize_query(child_scope)
+        out["scope"] = capo_ses.types.stop_scope._deserialize_query(child_scope)
     else:
         import typing
 

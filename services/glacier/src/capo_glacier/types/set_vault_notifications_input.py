@@ -21,13 +21,13 @@ class SetVaultNotificationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetVaultNotificationsInput) -> dict:
+def _serialize_json(value: SetVaultNotificationsInput) -> dict:
     out: dict = {}
     if "vault_notification_config" in value:
         import capo_glacier.types.vault_notification_config
 
         out["vaultNotificationConfig"] = (
-            capo_glacier.types.vault_notification_config.serialize_json(
+            capo_glacier.types.vault_notification_config._serialize_json(
                 value["vault_notification_config"]
             )
         )

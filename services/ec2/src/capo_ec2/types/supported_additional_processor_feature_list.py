@@ -13,20 +13,20 @@ SupportedAdditionalProcessorFeatureList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SupportedAdditionalProcessorFeatureList:
+def _deserialize_ec2_query(el: Element) -> SupportedAdditionalProcessorFeatureList:
     import capo_ec2.types.supported_additional_processor_feature
 
     out: SupportedAdditionalProcessorFeatureList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.supported_additional_processor_feature.deserialize_ec2_query(
+            capo_ec2.types.supported_additional_processor_feature._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> SupportedAdditionalProcessorFeatureList:
     import capo_ec2.types.supported_additional_processor_feature
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: SupportedAdditionalProcessorFeatureList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.supported_additional_processor_feature.deserialize_ec2_query(
+            capo_ec2.types.supported_additional_processor_feature._deserialize_ec2_query(
                 child
             )
         )

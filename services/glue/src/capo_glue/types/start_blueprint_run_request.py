@@ -20,7 +20,7 @@ class StartBlueprintRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartBlueprintRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartBlueprintRunRequest) -> dict:
     out: dict = {}
     out["BlueprintName"] = value["blueprint_name"]
     if "parameters" in value:

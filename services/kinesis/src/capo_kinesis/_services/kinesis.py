@@ -292,7 +292,7 @@ class KinesisClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KinesisClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -369,7 +369,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcknowledgeDeadLetterQueueRecords")
         )
         input_: capo_kinesis.types.acknowledge_dead_letter_queue_records_input.AcknowledgeDeadLetterQueueRecordsInput = {
@@ -421,7 +421,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcknowledgeQueueRecords")
         )
         input_: capo_kinesis.types.acknowledge_queue_records_input.AcknowledgeQueueRecordsInput = {
@@ -475,7 +475,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToStream")
         )
         input_: capo_kinesis.types.add_tags_to_stream_input.AddTagsToStreamInput = {
@@ -559,7 +559,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_kinesis.types.create_channel_input.CreateChannelInput = {
@@ -632,7 +632,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueue")
         )
         input_: capo_kinesis.types.create_queue_input.CreateQueueInput = {
@@ -705,7 +705,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStream")
         )
         input_: capo_kinesis.types.create_stream_input.CreateStreamInput = {
@@ -770,7 +770,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DecreaseStreamRetentionPeriod")
         )
         input_: capo_kinesis.types.decrease_stream_retention_period_input.DecreaseStreamRetentionPeriodInput = {
@@ -823,7 +823,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_kinesis.types.delete_channel_input.DeleteChannelInput = {
@@ -871,7 +871,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueue")
         )
         input_: capo_kinesis.types.delete_queue_input.DeleteQueueInput = {
@@ -922,7 +922,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_kinesis.types.delete_resource_policy_input.DeleteResourcePolicyInput = {
@@ -979,7 +979,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStream")
         )
         input_: capo_kinesis.types.delete_stream_input.DeleteStreamInput = {}
@@ -1036,7 +1036,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterStreamConsumer")
         )
         input_: capo_kinesis.types.deregister_stream_consumer_input.DeregisterStreamConsumerInput = {}
@@ -1081,7 +1081,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountSettings")
         )
         input_: capo_kinesis.types.describe_account_settings_input.DescribeAccountSettingsInput = {}
@@ -1128,7 +1128,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChannel")
         )
         input_: capo_kinesis.types.describe_channel_input.DescribeChannelInput = {
@@ -1244,7 +1244,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLimits")
         )
         input_: capo_kinesis.types.describe_limits_input.DescribeLimitsInput = {}
@@ -1292,7 +1292,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQueue")
         )
         input_: capo_kinesis.types.describe_queue_input.DescribeQueueInput = {
@@ -1352,7 +1352,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStream")
         )
         input_: capo_kinesis.types.describe_stream_input.DescribeStreamInput = {}
@@ -1537,7 +1537,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStreamConsumer")
         )
         input_: capo_kinesis.types.describe_stream_consumer_input.DescribeStreamConsumerInput = {}
@@ -1597,7 +1597,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStreamSummary")
         )
         input_: capo_kinesis.types.describe_stream_summary_input.DescribeStreamSummaryInput = {}
@@ -1656,7 +1656,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableEnhancedMonitoring")
         )
         input_: capo_kinesis.types.disable_enhanced_monitoring_input.DisableEnhancedMonitoringInput = {
@@ -1717,7 +1717,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableEnhancedMonitoring")
         )
         input_: capo_kinesis.types.enable_enhanced_monitoring_input.EnableEnhancedMonitoringInput = {
@@ -1790,7 +1790,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecords")
         )
         input_: capo_kinesis.types.get_records_input.GetRecordsInput = {
@@ -1851,7 +1851,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_kinesis.types.get_resource_policy_input.GetResourcePolicyInput = {
@@ -1919,7 +1919,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetShardIterator")
         )
         input_: capo_kinesis.types.get_shard_iterator_input.GetShardIteratorInput = {
@@ -1985,7 +1985,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IncreaseStreamRetentionPeriod")
         )
         input_: capo_kinesis.types.increase_stream_retention_period_input.IncreaseStreamRetentionPeriodInput = {
@@ -2048,7 +2048,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_kinesis.types.list_channels_input.ListChannelsInput = {}
@@ -2138,7 +2138,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueues")
         )
         input_: capo_kinesis.types.list_queues_input.ListQueuesInput = {}
@@ -2240,7 +2240,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListShards")
         )
         input_: capo_kinesis.types.list_shards_input.ListShardsInput = {}
@@ -2315,7 +2315,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreamConsumers")
         )
         input_: capo_kinesis.types.list_stream_consumers_input.ListStreamConsumersInput = {
@@ -2408,7 +2408,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_kinesis.types.list_streams_input.ListStreamsInput = {}
@@ -2491,7 +2491,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kinesis.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -2551,7 +2551,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForStream")
         )
         input_: capo_kinesis.types.list_tags_for_stream_input.ListTagsForStreamInput = {}
@@ -2615,7 +2615,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergeShards")
         )
         input_: capo_kinesis.types.merge_shards_input.MergeShardsInput = {
@@ -2692,7 +2692,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRecord")
         )
         input_: capo_kinesis.types.put_record_input.PutRecordInput = {"data": data}
@@ -2768,7 +2768,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRecords")
         )
         input_: capo_kinesis.types.put_records_input.PutRecordsInput = {
@@ -2829,7 +2829,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_kinesis.types.put_resource_policy_input.PutResourcePolicyInput = {
@@ -2899,7 +2899,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReceiveDeadLetterQueueRecords")
         )
         input_: capo_kinesis.types.receive_dead_letter_queue_records_input.ReceiveDeadLetterQueueRecordsInput = {
@@ -2972,7 +2972,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReceiveQueueRecords")
         )
         input_: capo_kinesis.types.receive_queue_records_input.ReceiveQueueRecordsInput = {
@@ -3032,7 +3032,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterStreamConsumer")
         )
         input_: capo_kinesis.types.register_stream_consumer_input.RegisterStreamConsumerInput = {
@@ -3090,7 +3090,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromStream")
         )
         input_: capo_kinesis.types.remove_tags_from_stream_input.RemoveTagsFromStreamInput = {
@@ -3147,7 +3147,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreDeadLetterQueueRecords")
         )
         input_: capo_kinesis.types.restore_dead_letter_queue_records_input.RestoreDeadLetterQueueRecordsInput = {
@@ -3204,7 +3204,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SplitShard")
         )
         input_: capo_kinesis.types.split_shard_input.SplitShardInput = {
@@ -3272,7 +3272,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartStreamEncryption")
         )
         input_: capo_kinesis.types.start_stream_encryption_input.StartStreamEncryptionInput = {
@@ -3334,7 +3334,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopStreamEncryption")
         )
         input_: capo_kinesis.types.stop_stream_encryption_input.StopStreamEncryptionInput = {
@@ -3405,9 +3405,11 @@ class KinesisClient:
         ) -> dict[str, Any]:
             import capo_kinesis.types.subscribe_to_shard_output
 
-            return capo_kinesis.types.subscribe_to_shard_output.redact_sensitive(output)
+            return capo_kinesis.types.subscribe_to_shard_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SubscribeToShard", redact_output=_redact_output),
         )
@@ -3466,7 +3468,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kinesis.types.tag_resource_input.TagResourceInput = {
@@ -3522,7 +3524,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kinesis.types.untag_resource_input.UntagResourceInput = {
@@ -3574,7 +3576,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_kinesis.types.update_account_settings_input.UpdateAccountSettingsInput = {
@@ -3636,7 +3638,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_kinesis.types.update_channel_input.UpdateChannelInput = {
@@ -3695,7 +3697,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeadLetterQueueRecordsVisibility")
         )
         input_: capo_kinesis.types.update_dead_letter_queue_records_visibility_input.UpdateDeadLetterQueueRecordsVisibilityInput = {
@@ -3748,7 +3750,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMaxRecordSize")
         )
         input_: capo_kinesis.types.update_max_record_size_input.UpdateMaxRecordSizeInput = {
@@ -3805,7 +3807,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueue")
         )
         input_: capo_kinesis.types.update_queue_input.UpdateQueueInput = {
@@ -3857,7 +3859,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueRecordsVisibility")
         )
         input_: capo_kinesis.types.update_queue_records_visibility_input.UpdateQueueRecordsVisibilityInput = {
@@ -3916,7 +3918,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateShardCount")
         )
         input_: capo_kinesis.types.update_shard_count_input.UpdateShardCountInput = {
@@ -3978,7 +3980,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamMode")
         )
         input_: capo_kinesis.types.update_stream_mode_input.UpdateStreamModeInput = {
@@ -4035,7 +4037,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamRecordDistributionStrategy")
         )
         input_: capo_kinesis.types.update_stream_record_distribution_strategy_input.UpdateStreamRecordDistributionStrategyInput = {
@@ -4094,7 +4096,7 @@ class KinesisClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamWarmThroughput")
         )
         input_: capo_kinesis.types.update_stream_warm_throughput_input.UpdateStreamWarmThroughputInput = {

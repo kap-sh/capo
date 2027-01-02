@@ -17,7 +17,7 @@ class ListRLSPoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRLSPoliciesRequest) -> dict:
+def _serialize_json(value: ListRLSPoliciesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

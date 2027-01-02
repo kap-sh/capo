@@ -23,7 +23,7 @@ class UpdatePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePhoneNumberRequest) -> dict:
+def _serialize_json(value: UpdatePhoneNumberRequest) -> dict:
     out: dict = {}
     if "target_arn" in value:
         out["TargetArn"] = value["target_arn"]

@@ -36,13 +36,13 @@ class EmailAddressInsightsMailboxEvaluations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
+def _deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
     out: EmailAddressInsightsMailboxEvaluations = {}  # type: ignore[typeddict-item]
     if data.get("HasValidSyntax") is not None:
         import capo_sesv2.types.email_address_insights_verdict
 
         out["has_valid_syntax"] = (
-            capo_sesv2.types.email_address_insights_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_verdict._deserialize_json(
                 data["HasValidSyntax"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
         import capo_sesv2.types.email_address_insights_verdict
 
         out["has_valid_dns_records"] = (
-            capo_sesv2.types.email_address_insights_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_verdict._deserialize_json(
                 data["HasValidDnsRecords"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
         import capo_sesv2.types.email_address_insights_verdict
 
         out["mailbox_exists"] = (
-            capo_sesv2.types.email_address_insights_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_verdict._deserialize_json(
                 data["MailboxExists"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
         import capo_sesv2.types.email_address_insights_verdict
 
         out["is_role_address"] = (
-            capo_sesv2.types.email_address_insights_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_verdict._deserialize_json(
                 data["IsRoleAddress"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
         import capo_sesv2.types.email_address_insights_verdict
 
         out["is_disposable"] = (
-            capo_sesv2.types.email_address_insights_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_verdict._deserialize_json(
                 data["IsDisposable"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
         import capo_sesv2.types.email_address_insights_verdict
 
         out["is_random_input"] = (
-            capo_sesv2.types.email_address_insights_verdict.deserialize_json(
+            capo_sesv2.types.email_address_insights_verdict._deserialize_json(
                 data["IsRandomInput"]
             )
         )

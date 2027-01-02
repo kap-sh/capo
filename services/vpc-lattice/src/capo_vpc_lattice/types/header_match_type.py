@@ -34,7 +34,7 @@ HeaderMatchType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeaderMatchType) -> dict:
+def _serialize_json(value: HeaderMatchType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HeaderMatchType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: HeaderMatchType) -> dict:
         raise SerializationError("HeaderMatchType: no variant present")
 
 
-def deserialize_json(data: dict) -> HeaderMatchType:
+def _deserialize_json(data: dict) -> HeaderMatchType:
     if data.get("exact") is not None:
         return {"exact": data["exact"]}
     elif data.get("prefix") is not None:

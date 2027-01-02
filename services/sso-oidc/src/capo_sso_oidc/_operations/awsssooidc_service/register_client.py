@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_sso_oidc.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_sso_oidc.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidClientMetadataException":
-            raise capo_sso_oidc.errors.invalid_client_metadata_exception.InvalidClientMetadataException.from_json(
+            raise capo_sso_oidc.errors.invalid_client_metadata_exception.InvalidClientMetadataException._from_json(
                 data, message, response=response
             )
         case "InvalidRedirectUriException":
-            raise capo_sso_oidc.errors.invalid_redirect_uri_exception.InvalidRedirectUriException.from_json(
+            raise capo_sso_oidc.errors.invalid_redirect_uri_exception.InvalidRedirectUriException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_sso_oidc.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_sso_oidc.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "InvalidScopeException":
-            raise capo_sso_oidc.errors.invalid_scope_exception.InvalidScopeException.from_json(
+            raise capo_sso_oidc.errors.invalid_scope_exception.InvalidScopeException._from_json(
                 data, message, response=response
             )
         case "SlowDownException":
-            raise capo_sso_oidc.errors.slow_down_exception.SlowDownException.from_json(
+            raise capo_sso_oidc.errors.slow_down_exception.SlowDownException._from_json(
                 data, message, response=response
             )
         case "UnsupportedGrantTypeException":
-            raise capo_sso_oidc.errors.unsupported_grant_type_exception.UnsupportedGrantTypeException.from_json(
+            raise capo_sso_oidc.errors.unsupported_grant_type_exception.UnsupportedGrantTypeException._from_json(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sso_oidc.types.register_client_response.RegisterClientResponse:
     out: capo_sso_oidc.types.register_client_response.RegisterClientResponse = (
-        capo_sso_oidc.types.register_client_response.deserialize_json(
+        capo_sso_oidc.types.register_client_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sso_oidc.types.register_client_response.RegisterClientResponse:
     out: capo_sso_oidc.types.register_client_response.RegisterClientResponse = (
-        capo_sso_oidc.types.register_client_response.deserialize_json(
+        capo_sso_oidc.types.register_client_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -106,7 +106,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_sso_oidc.types.register_client_request.serialize_json(input_),
+        capo_sso_oidc.types.register_client_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

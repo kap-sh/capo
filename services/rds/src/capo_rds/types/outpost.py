@@ -16,7 +16,7 @@ class Outpost(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Outpost:
+def _deserialize_query(el: Element) -> Outpost:
     out: Outpost = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:

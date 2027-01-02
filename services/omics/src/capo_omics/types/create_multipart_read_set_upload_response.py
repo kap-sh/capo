@@ -45,7 +45,7 @@ class CreateMultipartReadSetUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMultipartReadSetUploadResponse:
+def _deserialize_json(data: dict) -> CreateMultipartReadSetUploadResponse:
     out: CreateMultipartReadSetUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("sequenceStoreId") is not None:
         out["sequence_store_id"] = data["sequenceStoreId"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> CreateMultipartReadSetUploadResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("creationTime") is not None:
         import datetime
 

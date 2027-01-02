@@ -30,7 +30,7 @@ class FunctionInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionInvocationInput:
+def _deserialize_json(data: dict) -> FunctionInvocationInput:
     out: FunctionInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("actionGroup") is not None:
         out["action_group"] = data["actionGroup"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> FunctionInvocationInput:
         import capo_bedrock_agent_runtime.types.function_parameters
 
         out["parameters"] = (
-            capo_bedrock_agent_runtime.types.function_parameters.deserialize_json(
+            capo_bedrock_agent_runtime.types.function_parameters._deserialize_json(
                 data["parameters"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FunctionInvocationInput:
         import capo_bedrock_agent_runtime.types.action_invocation_type
 
         out["action_invocation_type"] = (
-            capo_bedrock_agent_runtime.types.action_invocation_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.action_invocation_type._deserialize_json(
                 data["actionInvocationType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> FunctionInvocationInput:
     return out
 
 
-def redact_sensitive(value: FunctionInvocationInput) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionInvocationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "collaborator_name" in value:
         out["collaborator_name"] = "*** Sensitive Data Redacted ***"

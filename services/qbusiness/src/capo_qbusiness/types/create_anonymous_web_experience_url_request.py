@@ -22,7 +22,7 @@ class CreateAnonymousWebExperienceUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnonymousWebExperienceUrlRequest) -> dict:
+def _serialize_json(value: CreateAnonymousWebExperienceUrlRequest) -> dict:
     out: dict = {}
     if "session_duration_in_minutes" in value:
         out["sessionDurationInMinutes"] = value["session_duration_in_minutes"]

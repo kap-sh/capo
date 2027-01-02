@@ -18,14 +18,14 @@ class AssociateIamInstanceProfileResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateIamInstanceProfileResult:
+def _deserialize_ec2_query(el: Element) -> AssociateIamInstanceProfileResult:
     out: AssociateIamInstanceProfileResult = {}  # type: ignore[typeddict-item]
     child_iam_instance_profile_association = el.find("iamInstanceProfileAssociation")
     if child_iam_instance_profile_association is not None:
         import capo_ec2.types.iam_instance_profile_association
 
         out["iam_instance_profile_association"] = (
-            capo_ec2.types.iam_instance_profile_association.deserialize_ec2_query(
+            capo_ec2.types.iam_instance_profile_association._deserialize_ec2_query(
                 child_iam_instance_profile_association
             )
         )

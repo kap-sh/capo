@@ -38,7 +38,7 @@ BooleanCondition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanCondition) -> dict:
+def _serialize_json(value: BooleanCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BooleanCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: BooleanCondition) -> dict:
         import capo_connectcases.types.boolean_operands
 
         return {
-            "equalTo": capo_connectcases.types.boolean_operands.serialize_json(
+            "equalTo": capo_connectcases.types.boolean_operands._serialize_json(
                 value["equalTo"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: BooleanCondition) -> dict:
         import capo_connectcases.types.boolean_operands
 
         return {
-            "notEqualTo": capo_connectcases.types.boolean_operands.serialize_json(
+            "notEqualTo": capo_connectcases.types.boolean_operands._serialize_json(
                 value["notEqualTo"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: BooleanCondition) -> dict:
         import capo_connectcases.types.compound_condition
 
         return {
-            "andAll": capo_connectcases.types.compound_condition.serialize_json(
+            "andAll": capo_connectcases.types.compound_condition._serialize_json(
                 value["andAll"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: BooleanCondition) -> dict:
         import capo_connectcases.types.compound_condition
 
         return {
-            "orAll": capo_connectcases.types.compound_condition.serialize_json(
+            "orAll": capo_connectcases.types.compound_condition._serialize_json(
                 value["orAll"]
             )
         }
@@ -79,12 +79,12 @@ def serialize_json(value: BooleanCondition) -> dict:
         raise SerializationError("BooleanCondition: no variant present")
 
 
-def deserialize_json(data: dict) -> BooleanCondition:
+def _deserialize_json(data: dict) -> BooleanCondition:
     if data.get("equalTo") is not None:
         import capo_connectcases.types.boolean_operands
 
         return {
-            "equalTo": capo_connectcases.types.boolean_operands.deserialize_json(
+            "equalTo": capo_connectcases.types.boolean_operands._deserialize_json(
                 data["equalTo"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> BooleanCondition:
         import capo_connectcases.types.boolean_operands
 
         return {
-            "notEqualTo": capo_connectcases.types.boolean_operands.deserialize_json(
+            "notEqualTo": capo_connectcases.types.boolean_operands._deserialize_json(
                 data["notEqualTo"]
             )
         }
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> BooleanCondition:
         import capo_connectcases.types.compound_condition
 
         return {
-            "andAll": capo_connectcases.types.compound_condition.deserialize_json(
+            "andAll": capo_connectcases.types.compound_condition._deserialize_json(
                 data["andAll"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> BooleanCondition:
         import capo_connectcases.types.compound_condition
 
         return {
-            "orAll": capo_connectcases.types.compound_condition.deserialize_json(
+            "orAll": capo_connectcases.types.compound_condition._deserialize_json(
                 data["orAll"]
             )
         }

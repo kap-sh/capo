@@ -13,20 +13,20 @@ VirtualEdgeNetworkGatewayRouteFibEntryList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntryList:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntryList:
     import capo_ec2.types.virtual_edge_network_gateway_route_fib_entry
 
     out: VirtualEdgeNetworkGatewayRouteFibEntryList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.virtual_edge_network_gateway_route_fib_entry.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_fib_entry._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> VirtualEdgeNetworkGatewayRouteFibEntryList:
     import capo_ec2.types.virtual_edge_network_gateway_route_fib_entry
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: VirtualEdgeNetworkGatewayRouteFibEntryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.virtual_edge_network_gateway_route_fib_entry.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_fib_entry._deserialize_ec2_query(
                 child
             )
         )

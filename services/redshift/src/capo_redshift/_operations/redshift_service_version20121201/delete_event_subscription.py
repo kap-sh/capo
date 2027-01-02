@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidSubscriptionStateFault":
-            raise capo_redshift.errors.invalid_subscription_state_fault.InvalidSubscriptionStateFault.from_query(
+            raise capo_redshift.errors.invalid_subscription_state_fault.InvalidSubscriptionStateFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionNotFound":
-            raise capo_redshift.errors.subscription_not_found_fault.SubscriptionNotFoundFault.from_query(
+            raise capo_redshift.errors.subscription_not_found_fault.SubscriptionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteEventSubscription"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_event_subscription_message.serialize_query(
+    capo_redshift.types.delete_event_subscription_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

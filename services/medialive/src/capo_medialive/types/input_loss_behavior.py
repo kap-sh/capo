@@ -35,7 +35,7 @@ class InputLossBehavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputLossBehavior) -> dict:
+def _serialize_json(value: InputLossBehavior) -> dict:
     out: dict = {}
     if "black_frame_msec" in value:
         out["blackFrameMsec"] = value["black_frame_msec"]
@@ -44,14 +44,16 @@ def serialize_json(value: InputLossBehavior) -> dict:
     if "input_loss_image_slate" in value:
         import capo_medialive.types.input_location
 
-        out["inputLossImageSlate"] = capo_medialive.types.input_location.serialize_json(
-            value["input_loss_image_slate"]
+        out["inputLossImageSlate"] = (
+            capo_medialive.types.input_location._serialize_json(
+                value["input_loss_image_slate"]
+            )
         )
     if "input_loss_image_type" in value:
         import capo_medialive.types.input_loss_image_type
 
         out["inputLossImageType"] = (
-            capo_medialive.types.input_loss_image_type.serialize_json(
+            capo_medialive.types.input_loss_image_type._serialize_json(
                 value["input_loss_image_type"]
             )
         )
@@ -60,7 +62,7 @@ def serialize_json(value: InputLossBehavior) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputLossBehavior:
+def _deserialize_json(data: dict) -> InputLossBehavior:
     out: InputLossBehavior = {}  # type: ignore[typeddict-item]
     if data.get("blackFrameMsec") is not None:
         out["black_frame_msec"] = data["blackFrameMsec"]
@@ -70,7 +72,7 @@ def deserialize_json(data: dict) -> InputLossBehavior:
         import capo_medialive.types.input_location
 
         out["input_loss_image_slate"] = (
-            capo_medialive.types.input_location.deserialize_json(
+            capo_medialive.types.input_location._deserialize_json(
                 data["inputLossImageSlate"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> InputLossBehavior:
         import capo_medialive.types.input_loss_image_type
 
         out["input_loss_image_type"] = (
-            capo_medialive.types.input_loss_image_type.deserialize_json(
+            capo_medialive.types.input_loss_image_type._deserialize_json(
                 data["inputLossImageType"]
             )
         )

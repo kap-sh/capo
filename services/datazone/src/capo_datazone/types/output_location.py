@@ -19,11 +19,11 @@ OutputLocation: TypeAlias = OutputLocationS3Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputLocation:
+def _deserialize_json(data: dict) -> OutputLocation:
     if data.get("s3") is not None:
         import capo_datazone.types.s3_destination
 
-        return {"s3": capo_datazone.types.s3_destination.deserialize_json(data["s3"])}
+        return {"s3": capo_datazone.types.s3_destination._deserialize_json(data["s3"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None
@@ -33,10 +33,10 @@ def deserialize_json(data: dict) -> OutputLocation:
         raise DeserializationError("OutputLocation: no recognized variant key")
 
 
-def redact_sensitive(value: OutputLocation) -> dict[str, Any]:
+def _redact_sensitive(value: OutputLocation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3" in value:
         import capo_datazone.types.s3_destination
 
-        out["s3"] = capo_datazone.types.s3_destination.redact_sensitive(value["s3"])
+        out["s3"] = capo_datazone.types.s3_destination._redact_sensitive(value["s3"])
     return out

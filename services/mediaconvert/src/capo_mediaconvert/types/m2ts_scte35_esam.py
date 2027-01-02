@@ -16,14 +16,14 @@ class M2tsScte35Esam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsScte35Esam) -> dict:
+def _serialize_json(value: M2tsScte35Esam) -> dict:
     out: dict = {}
     if "scte35_esam_pid" in value:
         out["scte35EsamPid"] = value["scte35_esam_pid"]
     return out
 
 
-def deserialize_json(data: dict) -> M2tsScte35Esam:
+def _deserialize_json(data: dict) -> M2tsScte35Esam:
     out: M2tsScte35Esam = {}  # type: ignore[typeddict-item]
     if data.get("scte35EsamPid") is not None:
         out["scte35_esam_pid"] = data["scte35EsamPid"]

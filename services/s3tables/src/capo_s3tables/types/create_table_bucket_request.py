@@ -27,14 +27,14 @@ class CreateTableBucketRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTableBucketRequest) -> dict:
+def _serialize_json(value: CreateTableBucketRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "encryption_configuration" in value:
         import capo_s3tables.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_s3tables.types.encryption_configuration.serialize_json(
+            capo_s3tables.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -42,12 +42,12 @@ def serialize_json(value: CreateTableBucketRequest) -> dict:
         import capo_s3tables.types.storage_class_configuration
 
         out["storageClassConfiguration"] = (
-            capo_s3tables.types.storage_class_configuration.serialize_json(
+            capo_s3tables.types.storage_class_configuration._serialize_json(
                 value["storage_class_configuration"]
             )
         )
     if "tags" in value:
         import capo_s3tables.types.tags
 
-        out["tags"] = capo_s3tables.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_s3tables.types.tags._serialize_json(value["tags"])
     return out

@@ -10,5 +10,5 @@ ShareInvitationAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareInvitationAction) -> str:
+def _serialize_json(value: ShareInvitationAction) -> str:
     return value

@@ -42,7 +42,7 @@ class CreateAlgorithmInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAlgorithmInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateAlgorithmInput) -> dict:
     out: dict = {}
     if "algorithm_name" in value:
         out["AlgorithmName"] = value["algorithm_name"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateAlgorithmInput) -> dict:
         import capo_sagemaker.types.training_specification
 
         out["TrainingSpecification"] = (
-            capo_sagemaker.types.training_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_specification._serialize_aws_json_1_1(
                 value["training_specification"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateAlgorithmInput) -> dict:
         import capo_sagemaker.types.inference_specification
 
         out["InferenceSpecification"] = (
-            capo_sagemaker.types.inference_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_specification._serialize_aws_json_1_1(
                 value["inference_specification"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateAlgorithmInput) -> dict:
         import capo_sagemaker.types.algorithm_validation_specification
 
         out["ValidationSpecification"] = (
-            capo_sagemaker.types.algorithm_validation_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_validation_specification._serialize_aws_json_1_1(
                 value["validation_specification"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: CreateAlgorithmInput) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

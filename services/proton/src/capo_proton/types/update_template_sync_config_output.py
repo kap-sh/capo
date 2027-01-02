@@ -16,13 +16,13 @@ class UpdateTemplateSyncConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateTemplateSyncConfigOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateTemplateSyncConfigOutput:
     out: UpdateTemplateSyncConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("templateSyncConfig") is not None:
         import capo_proton.types.template_sync_config
 
         out["template_sync_config"] = (
-            capo_proton.types.template_sync_config.deserialize_aws_json_1_0(
+            capo_proton.types.template_sync_config._deserialize_aws_json_1_0(
                 data["templateSyncConfig"]
             )
         )

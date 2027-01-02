@@ -11,7 +11,7 @@ OrderableReplicationInstanceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrderableReplicationInstanceList:
+def _deserialize_aws_json_1_1(data: list) -> OrderableReplicationInstanceList:
     import capo_database_migration_service.types.orderable_replication_instance
 
     out: OrderableReplicationInstanceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> OrderableReplicationInstanceList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.orderable_replication_instance.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.orderable_replication_instance._deserialize_aws_json_1_1(
                 item
             )
         )

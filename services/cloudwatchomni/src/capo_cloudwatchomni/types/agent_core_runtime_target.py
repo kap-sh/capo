@@ -20,7 +20,7 @@ class AgentCoreRuntimeTarget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentCoreRuntimeTarget) -> dict:
+def _serialize_cbor(value: AgentCoreRuntimeTarget) -> dict:
     out: dict = {}
     out["endpointArn"] = value["endpoint_arn"]
     if "request_template" in value:
@@ -30,7 +30,7 @@ def serialize_cbor(value: AgentCoreRuntimeTarget) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AgentCoreRuntimeTarget:
+def _deserialize_cbor(data: dict) -> AgentCoreRuntimeTarget:
     out: AgentCoreRuntimeTarget = {}  # type: ignore[typeddict-item]
     if data.get("endpointArn") is not None:
         out["endpoint_arn"] = data["endpointArn"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> AgentCoreRuntimeTarget:
     return out
 
 
-def redact_sensitive(value: AgentCoreRuntimeTarget) -> dict[str, Any]:
+def _redact_sensitive(value: AgentCoreRuntimeTarget) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_template" in value:
         out["request_template"] = "*** Sensitive Data Redacted ***"

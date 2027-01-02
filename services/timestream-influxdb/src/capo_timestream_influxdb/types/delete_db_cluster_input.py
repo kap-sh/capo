@@ -16,7 +16,7 @@ class DeleteDbClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteDbClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteDbClusterInput) -> dict:
     out: dict = {}
     out["dbClusterId"] = value["db_cluster_id"]
     if "retain_automated_backups" in value:

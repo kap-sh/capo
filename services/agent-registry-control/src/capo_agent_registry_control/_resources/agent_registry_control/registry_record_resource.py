@@ -151,7 +151,7 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_record_request
 
-            return capo_agent_registry_control.types.create_registry_record_request.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -160,11 +160,11 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_record_response
 
-            return capo_agent_registry_control.types.create_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRegistryRecord",
@@ -247,11 +247,11 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.get_registry_record_response
 
-            return capo_agent_registry_control.types.get_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.get_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRegistryRecord", redact_output=_redact_output),
         )
@@ -350,7 +350,7 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_record_request
 
-            return capo_agent_registry_control.types.update_registry_record_request.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -359,11 +359,11 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_record_response
 
-            return capo_agent_registry_control.types.update_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistryRecord",
@@ -443,7 +443,7 @@ class RegistryRecordResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRegistryRecord")
         )
         input_: capo_agent_registry_control.types.delete_registry_record_request.DeleteRegistryRecordRequest = {
@@ -511,11 +511,11 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.list_registry_records_response
 
-            return capo_agent_registry_control.types.list_registry_records_response.redact_sensitive(
+            return capo_agent_registry_control.types.list_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRegistryRecords", redact_output=_redact_output),
         )
@@ -581,7 +581,7 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.quarantine_registered_workload_request
 
-            return capo_agent_registry_control.types.quarantine_registered_workload_request.redact_sensitive(
+            return capo_agent_registry_control.types.quarantine_registered_workload_request._redact_sensitive(
                 input_
             )
 
@@ -590,11 +590,11 @@ class RegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.quarantine_registered_workload_response
 
-            return capo_agent_registry_control.types.quarantine_registered_workload_response.redact_sensitive(
+            return capo_agent_registry_control.types.quarantine_registered_workload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "QuarantineRegisteredWorkload",
@@ -653,7 +653,7 @@ class RegistryRecordResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitRegistryRecordForApproval")
         )
         input_: capo_agent_registry_control.types.submit_registry_record_for_approval_request.SubmitRegistryRecordForApprovalRequest = {
@@ -706,7 +706,7 @@ class RegistryRecordResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UnquarantineRegisteredWorkload")
         )
         input_: capo_agent_registry_control.types.unquarantine_registered_workload_request.UnquarantineRegisteredWorkloadRequest = {
@@ -763,7 +763,7 @@ class RegistryRecordResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRegistryRecordStatus")
         )
         input_: capo_agent_registry_control.types.update_registry_record_status_request.UpdateRegistryRecordStatusRequest = {
@@ -866,7 +866,7 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_record_request
 
-            return capo_agent_registry_control.types.create_registry_record_request.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -875,11 +875,11 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.create_registry_record_response
 
-            return capo_agent_registry_control.types.create_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.create_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRegistryRecord",
@@ -963,11 +963,11 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.get_registry_record_response
 
-            return capo_agent_registry_control.types.get_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.get_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRegistryRecord", redact_output=_redact_output),
         )
@@ -1067,7 +1067,7 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_record_request
 
-            return capo_agent_registry_control.types.update_registry_record_request.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -1076,11 +1076,11 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.update_registry_record_response
 
-            return capo_agent_registry_control.types.update_registry_record_response.redact_sensitive(
+            return capo_agent_registry_control.types.update_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistryRecord",
@@ -1161,7 +1161,7 @@ class AsyncRegistryRecordResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRegistryRecord")
         )
         input_: capo_agent_registry_control.types.delete_registry_record_request.DeleteRegistryRecordRequest = {
@@ -1230,11 +1230,11 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.list_registry_records_response
 
-            return capo_agent_registry_control.types.list_registry_records_response.redact_sensitive(
+            return capo_agent_registry_control.types.list_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRegistryRecords", redact_output=_redact_output),
         )
@@ -1301,7 +1301,7 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.quarantine_registered_workload_request
 
-            return capo_agent_registry_control.types.quarantine_registered_workload_request.redact_sensitive(
+            return capo_agent_registry_control.types.quarantine_registered_workload_request._redact_sensitive(
                 input_
             )
 
@@ -1310,11 +1310,11 @@ class AsyncRegistryRecordResource:
         ) -> dict[str, Any]:
             import capo_agent_registry_control.types.quarantine_registered_workload_response
 
-            return capo_agent_registry_control.types.quarantine_registered_workload_response.redact_sensitive(
+            return capo_agent_registry_control.types.quarantine_registered_workload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "QuarantineRegisteredWorkload",
@@ -1374,7 +1374,7 @@ class AsyncRegistryRecordResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitRegistryRecordForApproval")
         )
         input_: capo_agent_registry_control.types.submit_registry_record_for_approval_request.SubmitRegistryRecordForApprovalRequest = {
@@ -1428,7 +1428,7 @@ class AsyncRegistryRecordResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UnquarantineRegisteredWorkload")
         )
         input_: capo_agent_registry_control.types.unquarantine_registered_workload_request.UnquarantineRegisteredWorkloadRequest = {
@@ -1486,7 +1486,7 @@ class AsyncRegistryRecordResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRegistryRecordStatus")
         )
         input_: capo_agent_registry_control.types.update_registry_record_status_request.UpdateRegistryRecordStatusRequest = {

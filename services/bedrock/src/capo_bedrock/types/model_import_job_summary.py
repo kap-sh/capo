@@ -37,7 +37,7 @@ class ModelImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModelImportJobSummary:
+def _deserialize_json(data: dict) -> ModelImportJobSummary:
     out: ModelImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ModelImportJobSummary:
     if data.get("status") is not None:
         import capo_bedrock.types.model_import_job_status
 
-        out["status"] = capo_bedrock.types.model_import_job_status.deserialize_json(
+        out["status"] = capo_bedrock.types.model_import_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -62,13 +62,13 @@ def deserialize_json(data: dict) -> ModelImportJobSummary:
     if data.get("lastModifiedTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_modified_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastModifiedTime"]
         )
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -80,7 +80,9 @@ def deserialize_json(data: dict) -> ModelImportJobSummary:
     if data.get("endTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["end_time"] = capo_bedrock.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_bedrock.types.timestamp._deserialize_json(
+            data["endTime"]
+        )
     if data.get("importedModelArn") is not None:
         out["imported_model_arn"] = data["importedModelArn"]
     if data.get("importedModelName") is not None:

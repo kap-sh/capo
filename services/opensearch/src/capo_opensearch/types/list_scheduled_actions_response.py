@@ -19,13 +19,13 @@ class ListScheduledActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScheduledActionsResponse:
+def _deserialize_json(data: dict) -> ListScheduledActionsResponse:
     out: ListScheduledActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledActions") is not None:
         import capo_opensearch.types.scheduled_actions_list
 
         out["scheduled_actions"] = (
-            capo_opensearch.types.scheduled_actions_list.deserialize_json(
+            capo_opensearch.types.scheduled_actions_list._deserialize_json(
                 data["ScheduledActions"]
             )
         )

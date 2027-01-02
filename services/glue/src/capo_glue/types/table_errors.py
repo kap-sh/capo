@@ -9,12 +9,12 @@ TableErrors: TypeAlias = list["capo_glue.types.table_error.TableError"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TableErrors:
+def _deserialize_aws_json_1_1(data: list) -> TableErrors:
     import capo_glue.types.table_error
 
     out: TableErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.table_error.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.table_error._deserialize_aws_json_1_1(item))
     return out

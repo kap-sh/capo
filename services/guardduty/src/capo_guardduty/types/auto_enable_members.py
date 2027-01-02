@@ -10,9 +10,9 @@ AutoEnableMembers: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEnableMembers) -> str:
+def _serialize_json(value: AutoEnableMembers) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoEnableMembers:
+def _deserialize_json(data: str) -> AutoEnableMembers:
     return cast(AutoEnableMembers, data)

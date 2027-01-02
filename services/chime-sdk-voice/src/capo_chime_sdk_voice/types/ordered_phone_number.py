@@ -21,7 +21,7 @@ class OrderedPhoneNumber(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrderedPhoneNumber:
+def _deserialize_json(data: dict) -> OrderedPhoneNumber:
     out: OrderedPhoneNumber = {}  # type: ignore[typeddict-item]
     if data.get("E164PhoneNumber") is not None:
         out["e164_phone_number"] = data["E164PhoneNumber"]
@@ -29,14 +29,14 @@ def deserialize_json(data: dict) -> OrderedPhoneNumber:
         import capo_chime_sdk_voice.types.ordered_phone_number_status
 
         out["status"] = (
-            capo_chime_sdk_voice.types.ordered_phone_number_status.deserialize_json(
+            capo_chime_sdk_voice.types.ordered_phone_number_status._deserialize_json(
                 data["Status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OrderedPhoneNumber) -> dict[str, Any]:
+def _redact_sensitive(value: OrderedPhoneNumber) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "e164_phone_number" in value:
         out["e164_phone_number"] = "*** Sensitive Data Redacted ***"

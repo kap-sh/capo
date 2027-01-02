@@ -16,7 +16,7 @@ class DescribeObservabilityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeObservabilityConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeObservabilityConfigurationRequest) -> dict:
     out: dict = {}
     out["ObservabilityConfigurationArn"] = value["observability_configuration_arn"]
     return out

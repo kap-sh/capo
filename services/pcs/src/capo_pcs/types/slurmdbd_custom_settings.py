@@ -11,16 +11,16 @@ SlurmdbdCustomSettings: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SlurmdbdCustomSettings) -> list:
+def _serialize_aws_json_1_0(value: SlurmdbdCustomSettings) -> list:
     import capo_pcs.types.slurmdbd_custom_setting
 
     out: list = []
     for item in value:
-        out.append(capo_pcs.types.slurmdbd_custom_setting.serialize_aws_json_1_0(item))
+        out.append(capo_pcs.types.slurmdbd_custom_setting._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> SlurmdbdCustomSettings:
+def _deserialize_aws_json_1_0(data: list) -> SlurmdbdCustomSettings:
     import capo_pcs.types.slurmdbd_custom_setting
 
     out: SlurmdbdCustomSettings = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_0(data: list) -> SlurmdbdCustomSettings:
         if item is None:
             continue
         out.append(
-            capo_pcs.types.slurmdbd_custom_setting.deserialize_aws_json_1_0(item)
+            capo_pcs.types.slurmdbd_custom_setting._deserialize_aws_json_1_0(item)
         )
     return out

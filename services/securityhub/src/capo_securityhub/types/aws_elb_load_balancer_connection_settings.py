@@ -14,14 +14,14 @@ class AwsElbLoadBalancerConnectionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerConnectionSettings) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerConnectionSettings) -> dict:
     out: dict = {}
     if "idle_timeout" in value:
         out["IdleTimeout"] = value["idle_timeout"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerConnectionSettings:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerConnectionSettings:
     out: AwsElbLoadBalancerConnectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("IdleTimeout") is not None:
         out["idle_timeout"] = data["IdleTimeout"]

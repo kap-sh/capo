@@ -11,20 +11,20 @@ EvaluationFormMultiSelectQuestionOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormMultiSelectQuestionOptionList) -> list:
+def _serialize_json(value: EvaluationFormMultiSelectQuestionOptionList) -> list:
     import capo_connect.types.evaluation_form_multi_select_question_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.evaluation_form_multi_select_question_option.serialize_json(
+            capo_connect.types.evaluation_form_multi_select_question_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationFormMultiSelectQuestionOptionList:
+def _deserialize_json(data: list) -> EvaluationFormMultiSelectQuestionOptionList:
     import capo_connect.types.evaluation_form_multi_select_question_option
 
     out: EvaluationFormMultiSelectQuestionOptionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EvaluationFormMultiSelectQuestionOptionList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_multi_select_question_option.deserialize_json(
+            capo_connect.types.evaluation_form_multi_select_question_option._deserialize_json(
                 item
             )
         )

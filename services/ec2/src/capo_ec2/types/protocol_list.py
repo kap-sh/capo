@@ -11,7 +11,7 @@ ProtocolList: TypeAlias = list["capo_ec2.types.protocol.Protocol"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ProtocolList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,22 +19,22 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.protocol
 
-        capo_ec2.types.protocol.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
+        capo_ec2.types.protocol._serialize_ec2_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_ec2_query(el: Element) -> ProtocolList:
+def _deserialize_ec2_query(el: Element) -> ProtocolList:
     import capo_ec2.types.protocol
 
     out: ProtocolList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.protocol.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.protocol._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ProtocolList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ProtocolList:
     import capo_ec2.types.protocol
 
     out: ProtocolList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.protocol.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.protocol._deserialize_ec2_query(child))
     return out

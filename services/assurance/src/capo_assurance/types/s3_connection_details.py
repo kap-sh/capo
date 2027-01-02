@@ -19,7 +19,7 @@ class S3ConnectionDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> S3ConnectionDetails:
+def _deserialize_cbor(data: dict) -> S3ConnectionDetails:
     out: S3ConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceUri") is not None:
         out["source_uri"] = data["sourceUri"]

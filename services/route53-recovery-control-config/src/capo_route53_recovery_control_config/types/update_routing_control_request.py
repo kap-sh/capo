@@ -21,7 +21,7 @@ class UpdateRoutingControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoutingControlRequest) -> dict:
+def _serialize_json(value: UpdateRoutingControlRequest) -> dict:
     out: dict = {}
     if "routing_control_arn" in value:
         out["RoutingControlArn"] = value["routing_control_arn"]

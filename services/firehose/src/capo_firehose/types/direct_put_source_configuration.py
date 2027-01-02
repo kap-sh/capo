@@ -16,7 +16,7 @@ class DirectPutSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectPutSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DirectPutSourceConfiguration) -> dict:
     out: dict = {}
     out["ThroughputHintInMBs"] = value["throughput_hint_in_m_bs"]
     return out

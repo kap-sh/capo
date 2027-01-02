@@ -35,24 +35,24 @@ class StopCisSessionMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCisSessionMessage) -> dict:
+def _serialize_json(value: StopCisSessionMessage) -> dict:
     out: dict = {}
     import capo_inspector2.types.stop_cis_session_status
 
-    out["status"] = capo_inspector2.types.stop_cis_session_status.serialize_json(
+    out["status"] = capo_inspector2.types.stop_cis_session_status._serialize_json(
         value["status"]
     )
     if "reason" in value:
         out["reason"] = value["reason"]
     import capo_inspector2.types.stop_cis_message_progress
 
-    out["progress"] = capo_inspector2.types.stop_cis_message_progress.serialize_json(
+    out["progress"] = capo_inspector2.types.stop_cis_message_progress._serialize_json(
         value["progress"]
     )
     if "compute_platform" in value:
         import capo_inspector2.types.compute_platform
 
-        out["computePlatform"] = capo_inspector2.types.compute_platform.serialize_json(
+        out["computePlatform"] = capo_inspector2.types.compute_platform._serialize_json(
             value["compute_platform"]
         )
     if "benchmark_version" in value:

@@ -19,13 +19,13 @@ class ListPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPermissionsResponse:
+def _deserialize_json(data: dict) -> ListPermissionsResponse:
     out: ListPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalResourcePermissions") is not None:
         import capo_lakeformation.types.principal_resource_permissions_list
 
         out["principal_resource_permissions"] = (
-            capo_lakeformation.types.principal_resource_permissions_list.deserialize_json(
+            capo_lakeformation.types.principal_resource_permissions_list._deserialize_json(
                 data["PrincipalResourcePermissions"]
             )
         )

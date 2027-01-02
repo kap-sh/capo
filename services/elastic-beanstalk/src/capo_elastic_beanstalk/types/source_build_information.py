@@ -22,31 +22,33 @@ class SourceBuildInformation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SourceBuildInformation, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_elastic_beanstalk.types.source_type
 
-    capo_elastic_beanstalk.types.source_type.serialize_query(
+    capo_elastic_beanstalk.types.source_type._serialize_query(
         value["source_type"], pairs, f"{key_prefix}SourceType"
     )
     import capo_elastic_beanstalk.types.source_repository
 
-    capo_elastic_beanstalk.types.source_repository.serialize_query(
+    capo_elastic_beanstalk.types.source_repository._serialize_query(
         value["source_repository"], pairs, f"{key_prefix}SourceRepository"
     )
     pairs.append((f"{key_prefix}SourceLocation", str(value["source_location"])))
 
 
-def deserialize_query(el: Element) -> SourceBuildInformation:
+def _deserialize_query(el: Element) -> SourceBuildInformation:
     out: SourceBuildInformation = {}  # type: ignore[typeddict-item]
     child_source_type = el.find("SourceType")
     if child_source_type is not None:
         import capo_elastic_beanstalk.types.source_type
 
-        out["source_type"] = capo_elastic_beanstalk.types.source_type.deserialize_query(
-            child_source_type
+        out["source_type"] = (
+            capo_elastic_beanstalk.types.source_type._deserialize_query(
+                child_source_type
+            )
         )
     else:
         import typing
@@ -59,7 +61,7 @@ def deserialize_query(el: Element) -> SourceBuildInformation:
         import capo_elastic_beanstalk.types.source_repository
 
         out["source_repository"] = (
-            capo_elastic_beanstalk.types.source_repository.deserialize_query(
+            capo_elastic_beanstalk.types.source_repository._deserialize_query(
                 child_source_repository
             )
         )

@@ -11,12 +11,12 @@ LogTargetConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LogTargetConfigurations:
+def _deserialize_json(data: list) -> LogTargetConfigurations:
     import capo_iot.types.log_target_configuration
 
     out: LogTargetConfigurations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.log_target_configuration.deserialize_json(item))
+        out.append(capo_iot.types.log_target_configuration._deserialize_json(item))
     return out

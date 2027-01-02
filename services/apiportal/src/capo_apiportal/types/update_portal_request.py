@@ -37,26 +37,26 @@ class UpdatePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePortalRequest) -> dict:
+def _serialize_json(value: UpdatePortalRequest) -> dict:
     out: dict = {}
     if "portal_content" in value:
         import capo_apiportal.types.portal_content
 
-        out["portalContent"] = capo_apiportal.types.portal_content.serialize_json(
+        out["portalContent"] = capo_apiportal.types.portal_content._serialize_json(
             value["portal_content"]
         )
     if "endpoint_configuration" in value:
         import capo_apiportal.types.endpoint_configuration_request
 
         out["endpointConfiguration"] = (
-            capo_apiportal.types.endpoint_configuration_request.serialize_json(
+            capo_apiportal.types.endpoint_configuration_request._serialize_json(
                 value["endpoint_configuration"]
             )
         )
     if "authorization" in value:
         import capo_apiportal.types.authorization
 
-        out["authorization"] = capo_apiportal.types.authorization.serialize_json(
+        out["authorization"] = capo_apiportal.types.authorization._serialize_json(
             value["authorization"]
         )
     if "rum_app_monitor_name" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
         import capo_apiportal.types.included_product_arns
 
         out["includedProductArns"] = (
-            capo_apiportal.types.included_product_arns.serialize_json(
+            capo_apiportal.types.included_product_arns._serialize_json(
                 value["included_product_arns"]
             )
         )

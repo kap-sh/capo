@@ -18,6 +18,6 @@ class ListBridgesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBridgesRequest) -> dict:
+def _serialize_json(value: ListBridgesRequest) -> dict:
     out: dict = {}
     return out

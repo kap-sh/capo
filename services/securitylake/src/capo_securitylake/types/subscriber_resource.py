@@ -64,7 +64,7 @@ class SubscriberResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscriberResource:
+def _deserialize_json(data: dict) -> SubscriberResource:
     out: SubscriberResource = {}  # type: ignore[typeddict-item]
     if data.get("subscriberId") is not None:
         out["subscriber_id"] = data["subscriberId"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> SubscriberResource:
         import capo_securitylake.types.aws_identity
 
         out["subscriber_identity"] = (
-            capo_securitylake.types.aws_identity.deserialize_json(
+            capo_securitylake.types.aws_identity._deserialize_json(
                 data["subscriberIdentity"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> SubscriberResource:
         import capo_securitylake.types.log_source_resource_list
 
         out["sources"] = (
-            capo_securitylake.types.log_source_resource_list.deserialize_json(
+            capo_securitylake.types.log_source_resource_list._deserialize_json(
                 data["sources"]
             )
         )
@@ -103,8 +103,10 @@ def deserialize_json(data: dict) -> SubscriberResource:
     if data.get("accessTypes") is not None:
         import capo_securitylake.types.access_type_list
 
-        out["access_types"] = capo_securitylake.types.access_type_list.deserialize_json(
-            data["accessTypes"]
+        out["access_types"] = (
+            capo_securitylake.types.access_type_list._deserialize_json(
+                data["accessTypes"]
+            )
         )
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -116,7 +118,7 @@ def deserialize_json(data: dict) -> SubscriberResource:
         import capo_securitylake.types.subscriber_status
 
         out["subscriber_status"] = (
-            capo_securitylake.types.subscriber_status.deserialize_json(
+            capo_securitylake.types.subscriber_status._deserialize_json(
                 data["subscriberStatus"]
             )
         )

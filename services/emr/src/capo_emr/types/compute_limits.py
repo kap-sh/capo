@@ -25,13 +25,13 @@ class ComputeLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeLimits) -> dict:
+def _serialize_aws_json_1_1(value: ComputeLimits) -> dict:
     out: dict = {}
     if "unit_type" in value:
         import capo_emr.types.compute_limits_unit_type
 
         out["UnitType"] = (
-            capo_emr.types.compute_limits_unit_type.serialize_aws_json_1_1(
+            capo_emr.types.compute_limits_unit_type._serialize_aws_json_1_1(
                 value["unit_type"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: ComputeLimits) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeLimits:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeLimits:
     out: ComputeLimits = {}  # type: ignore[typeddict-item]
     if data.get("UnitType") is not None:
         import capo_emr.types.compute_limits_unit_type
 
         out["unit_type"] = (
-            capo_emr.types.compute_limits_unit_type.deserialize_aws_json_1_1(
+            capo_emr.types.compute_limits_unit_type._deserialize_aws_json_1_1(
                 data["UnitType"]
             )
         )

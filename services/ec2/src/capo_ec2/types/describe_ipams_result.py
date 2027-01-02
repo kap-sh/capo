@@ -19,7 +19,7 @@ class DescribeIpamsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIpamsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIpamsResult:
     out: DescribeIpamsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,5 +28,5 @@ def deserialize_ec2_query(el: Element) -> DescribeIpamsResult:
     if child_ipams is not None:
         import capo_ec2.types.ipam_set
 
-        out["ipams"] = capo_ec2.types.ipam_set.deserialize_ec2_query(child_ipams)
+        out["ipams"] = capo_ec2.types.ipam_set._deserialize_ec2_query(child_ipams)
     return out

@@ -23,7 +23,7 @@ DeregisterImageResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeregisterImageResult:
+def _deserialize_ec2_query(el: Element) -> DeregisterImageResult:
     out: DeregisterImageResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> DeregisterImageResult:
         import capo_ec2.types.delete_snapshot_result_set
 
         out["delete_snapshot_results"] = (
-            capo_ec2.types.delete_snapshot_result_set.deserialize_ec2_query(
+            capo_ec2.types.delete_snapshot_result_set._deserialize_ec2_query(
                 child_delete_snapshot_results
             )
         )

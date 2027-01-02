@@ -21,7 +21,7 @@ class PurchaseReservedElasticsearchInstanceOfferingResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> PurchaseReservedElasticsearchInstanceOfferingResponse:
     out: PurchaseReservedElasticsearchInstanceOfferingResponse = {}  # type: ignore[typeddict-item]

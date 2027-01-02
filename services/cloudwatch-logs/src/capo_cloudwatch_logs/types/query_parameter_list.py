@@ -11,18 +11,18 @@ QueryParameterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryParameterList) -> list:
+def _serialize_aws_json_1_1(value: QueryParameterList) -> list:
     import capo_cloudwatch_logs.types.query_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_logs.types.query_parameter.serialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.query_parameter._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> QueryParameterList:
+def _deserialize_aws_json_1_1(data: list) -> QueryParameterList:
     import capo_cloudwatch_logs.types.query_parameter
 
     out: QueryParameterList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> QueryParameterList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.query_parameter.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.query_parameter._deserialize_aws_json_1_1(item)
         )
     return out

@@ -9,21 +9,21 @@ Values: TypeAlias = list["capo_lex_runtime_v2.types.slot.Slot"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Values) -> list:
+def _serialize_json(value: Values) -> list:
     import capo_lex_runtime_v2.types.slot
 
     out: list = []
     for item in value:
-        out.append(capo_lex_runtime_v2.types.slot.serialize_json(item))
+        out.append(capo_lex_runtime_v2.types.slot._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Values:
+def _deserialize_json(data: list) -> Values:
     import capo_lex_runtime_v2.types.slot
 
     out: Values = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_runtime_v2.types.slot.deserialize_json(item))
+        out.append(capo_lex_runtime_v2.types.slot._deserialize_json(item))
     return out

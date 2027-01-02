@@ -9,12 +9,12 @@ DbNodeList: TypeAlias = list["capo_odb.types.db_node_summary.DbNodeSummary"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DbNodeList:
+def _deserialize_aws_json_1_0(data: list) -> DbNodeList:
     import capo_odb.types.db_node_summary
 
     out: DbNodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_odb.types.db_node_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_odb.types.db_node_summary._deserialize_aws_json_1_0(item))
     return out

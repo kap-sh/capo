@@ -14,7 +14,7 @@ class DisassociateServiceRoleFromAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateServiceRoleFromAccountResponse:
+def _deserialize_json(data: dict) -> DisassociateServiceRoleFromAccountResponse:
     out: DisassociateServiceRoleFromAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("DisassociatedAt") is not None:
         out["disassociated_at"] = data["DisassociatedAt"]

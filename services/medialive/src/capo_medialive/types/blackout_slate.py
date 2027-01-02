@@ -33,19 +33,19 @@ class BlackoutSlate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlackoutSlate) -> dict:
+def _serialize_json(value: BlackoutSlate) -> dict:
     out: dict = {}
     if "blackout_slate_image" in value:
         import capo_medialive.types.input_location
 
-        out["blackoutSlateImage"] = capo_medialive.types.input_location.serialize_json(
+        out["blackoutSlateImage"] = capo_medialive.types.input_location._serialize_json(
             value["blackout_slate_image"]
         )
     if "network_end_blackout" in value:
         import capo_medialive.types.blackout_slate_network_end_blackout
 
         out["networkEndBlackout"] = (
-            capo_medialive.types.blackout_slate_network_end_blackout.serialize_json(
+            capo_medialive.types.blackout_slate_network_end_blackout._serialize_json(
                 value["network_end_blackout"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: BlackoutSlate) -> dict:
         import capo_medialive.types.input_location
 
         out["networkEndBlackoutImage"] = (
-            capo_medialive.types.input_location.serialize_json(
+            capo_medialive.types.input_location._serialize_json(
                 value["network_end_blackout_image"]
             )
         )
@@ -62,19 +62,19 @@ def serialize_json(value: BlackoutSlate) -> dict:
     if "state" in value:
         import capo_medialive.types.blackout_slate_state
 
-        out["state"] = capo_medialive.types.blackout_slate_state.serialize_json(
+        out["state"] = capo_medialive.types.blackout_slate_state._serialize_json(
             value["state"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BlackoutSlate:
+def _deserialize_json(data: dict) -> BlackoutSlate:
     out: BlackoutSlate = {}  # type: ignore[typeddict-item]
     if data.get("blackoutSlateImage") is not None:
         import capo_medialive.types.input_location
 
         out["blackout_slate_image"] = (
-            capo_medialive.types.input_location.deserialize_json(
+            capo_medialive.types.input_location._deserialize_json(
                 data["blackoutSlateImage"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> BlackoutSlate:
         import capo_medialive.types.blackout_slate_network_end_blackout
 
         out["network_end_blackout"] = (
-            capo_medialive.types.blackout_slate_network_end_blackout.deserialize_json(
+            capo_medialive.types.blackout_slate_network_end_blackout._deserialize_json(
                 data["networkEndBlackout"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> BlackoutSlate:
         import capo_medialive.types.input_location
 
         out["network_end_blackout_image"] = (
-            capo_medialive.types.input_location.deserialize_json(
+            capo_medialive.types.input_location._deserialize_json(
                 data["networkEndBlackoutImage"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> BlackoutSlate:
     if data.get("state") is not None:
         import capo_medialive.types.blackout_slate_state
 
-        out["state"] = capo_medialive.types.blackout_slate_state.deserialize_json(
+        out["state"] = capo_medialive.types.blackout_slate_state._deserialize_json(
             data["state"]
         )
     return out

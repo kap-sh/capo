@@ -21,7 +21,7 @@ class DataQualityObservation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityObservation) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityObservation) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: DataQualityObservation) -> dict:
         import capo_glue.types.metric_based_observation
 
         out["MetricBasedObservation"] = (
-            capo_glue.types.metric_based_observation.serialize_aws_json_1_1(
+            capo_glue.types.metric_based_observation._serialize_aws_json_1_1(
                 value["metric_based_observation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityObservation:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityObservation:
     out: DataQualityObservation = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -44,14 +44,14 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityObservation:
         import capo_glue.types.metric_based_observation
 
         out["metric_based_observation"] = (
-            capo_glue.types.metric_based_observation.deserialize_aws_json_1_1(
+            capo_glue.types.metric_based_observation._deserialize_aws_json_1_1(
                 data["MetricBasedObservation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataQualityObservation) -> dict[str, Any]:
+def _redact_sensitive(value: DataQualityObservation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

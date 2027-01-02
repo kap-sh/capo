@@ -24,19 +24,19 @@ class CreateVodSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVodSourceRequest) -> dict:
+def _serialize_json(value: CreateVodSourceRequest) -> dict:
     out: dict = {}
     import capo_mediatailor.types.http_package_configurations
 
     out["HttpPackageConfigurations"] = (
-        capo_mediatailor.types.http_package_configurations.serialize_json(
+        capo_mediatailor.types.http_package_configurations._serialize_json(
             value["http_package_configurations"]
         )
     )
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

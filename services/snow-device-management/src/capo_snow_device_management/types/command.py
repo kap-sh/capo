@@ -24,7 +24,7 @@ Command: TypeAlias = CommandUnlockMember | CommandRebootMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Command) -> dict:
+def _serialize_json(value: Command) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Command: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: Command) -> dict:
         import capo_snow_device_management.types.unlock
 
         return {
-            "unlock": capo_snow_device_management.types.unlock.serialize_json(
+            "unlock": capo_snow_device_management.types.unlock._serialize_json(
                 value["unlock"]
             )
         }
@@ -41,7 +41,7 @@ def serialize_json(value: Command) -> dict:
         import capo_snow_device_management.types.reboot
 
         return {
-            "reboot": capo_snow_device_management.types.reboot.serialize_json(
+            "reboot": capo_snow_device_management.types.reboot._serialize_json(
                 value["reboot"]
             )
         }

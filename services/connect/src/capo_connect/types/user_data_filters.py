@@ -30,35 +30,35 @@ class UserDataFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDataFilters) -> dict:
+def _serialize_json(value: UserDataFilters) -> dict:
     out: dict = {}
     if "queues" in value:
         import capo_connect.types.queues
 
-        out["Queues"] = capo_connect.types.queues.serialize_json(value["queues"])
+        out["Queues"] = capo_connect.types.queues._serialize_json(value["queues"])
     if "contact_filter" in value:
         import capo_connect.types.contact_filter
 
-        out["ContactFilter"] = capo_connect.types.contact_filter.serialize_json(
+        out["ContactFilter"] = capo_connect.types.contact_filter._serialize_json(
             value["contact_filter"]
         )
     if "routing_profiles" in value:
         import capo_connect.types.routing_profiles
 
-        out["RoutingProfiles"] = capo_connect.types.routing_profiles.serialize_json(
+        out["RoutingProfiles"] = capo_connect.types.routing_profiles._serialize_json(
             value["routing_profiles"]
         )
     if "agents" in value:
         import capo_connect.types.agents_min_one_max_hundred
 
-        out["Agents"] = capo_connect.types.agents_min_one_max_hundred.serialize_json(
+        out["Agents"] = capo_connect.types.agents_min_one_max_hundred._serialize_json(
             value["agents"]
         )
     if "user_hierarchy_groups" in value:
         import capo_connect.types.user_data_hierarchy_groups
 
         out["UserHierarchyGroups"] = (
-            capo_connect.types.user_data_hierarchy_groups.serialize_json(
+            capo_connect.types.user_data_hierarchy_groups._serialize_json(
                 value["user_hierarchy_groups"]
             )
         )

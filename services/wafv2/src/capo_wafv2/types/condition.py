@@ -19,13 +19,13 @@ class Condition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Condition) -> dict:
+def _serialize_aws_json_1_1(value: Condition) -> dict:
     out: dict = {}
     if "action_condition" in value:
         import capo_wafv2.types.action_condition
 
         out["ActionCondition"] = (
-            capo_wafv2.types.action_condition.serialize_aws_json_1_1(
+            capo_wafv2.types.action_condition._serialize_aws_json_1_1(
                 value["action_condition"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: Condition) -> dict:
         import capo_wafv2.types.label_name_condition
 
         out["LabelNameCondition"] = (
-            capo_wafv2.types.label_name_condition.serialize_aws_json_1_1(
+            capo_wafv2.types.label_name_condition._serialize_aws_json_1_1(
                 value["label_name_condition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Condition:
+def _deserialize_aws_json_1_1(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("ActionCondition") is not None:
         import capo_wafv2.types.action_condition
 
         out["action_condition"] = (
-            capo_wafv2.types.action_condition.deserialize_aws_json_1_1(
+            capo_wafv2.types.action_condition._deserialize_aws_json_1_1(
                 data["ActionCondition"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Condition:
         import capo_wafv2.types.label_name_condition
 
         out["label_name_condition"] = (
-            capo_wafv2.types.label_name_condition.deserialize_aws_json_1_1(
+            capo_wafv2.types.label_name_condition._deserialize_aws_json_1_1(
                 data["LabelNameCondition"]
             )
         )

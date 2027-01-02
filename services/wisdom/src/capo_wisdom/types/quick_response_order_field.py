@@ -17,7 +17,7 @@ class QuickResponseOrderField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseOrderField) -> dict:
+def _serialize_json(value: QuickResponseOrderField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "order" in value:

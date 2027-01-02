@@ -112,7 +112,7 @@ class ModifyReplicationGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyReplicationGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -157,7 +157,7 @@ def serialize_query(
     if "cache_security_group_names" in value:
         import capo_elasticache.types.cache_security_group_name_list
 
-        capo_elasticache.types.cache_security_group_name_list.serialize_query(
+        capo_elasticache.types.cache_security_group_name_list._serialize_query(
             value["cache_security_group_names"],
             pairs,
             f"{key_prefix}CacheSecurityGroupNames",
@@ -165,7 +165,7 @@ def serialize_query(
     if "security_group_ids" in value:
         import capo_elasticache.types.security_group_ids_list
 
-        capo_elasticache.types.security_group_ids_list.serialize_query(
+        capo_elasticache.types.security_group_ids_list._serialize_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupIds"
         )
     if "preferred_maintenance_window" in value:
@@ -227,7 +227,7 @@ def serialize_query(
     if "auth_token_update_strategy" in value:
         import capo_elasticache.types.auth_token_update_strategy_type
 
-        capo_elasticache.types.auth_token_update_strategy_type.serialize_query(
+        capo_elasticache.types.auth_token_update_strategy_type._serialize_query(
             value["auth_token_update_strategy"],
             pairs,
             f"{key_prefix}AuthTokenUpdateStrategy",
@@ -235,13 +235,13 @@ def serialize_query(
     if "user_group_ids_to_add" in value:
         import capo_elasticache.types.user_group_id_list
 
-        capo_elasticache.types.user_group_id_list.serialize_query(
+        capo_elasticache.types.user_group_id_list._serialize_query(
             value["user_group_ids_to_add"], pairs, f"{key_prefix}UserGroupIdsToAdd"
         )
     if "user_group_ids_to_remove" in value:
         import capo_elasticache.types.user_group_id_list
 
-        capo_elasticache.types.user_group_id_list.serialize_query(
+        capo_elasticache.types.user_group_id_list._serialize_query(
             value["user_group_ids_to_remove"],
             pairs,
             f"{key_prefix}UserGroupIdsToRemove",
@@ -256,7 +256,7 @@ def serialize_query(
     if "log_delivery_configurations" in value:
         import capo_elasticache.types.log_delivery_configuration_request_list
 
-        capo_elasticache.types.log_delivery_configuration_request_list.serialize_query(
+        capo_elasticache.types.log_delivery_configuration_request_list._serialize_query(
             value["log_delivery_configurations"],
             pairs,
             f"{key_prefix}LogDeliveryConfigurations",
@@ -264,7 +264,7 @@ def serialize_query(
     if "ip_discovery" in value:
         import capo_elasticache.types.ip_discovery
 
-        capo_elasticache.types.ip_discovery.serialize_query(
+        capo_elasticache.types.ip_discovery._serialize_query(
             value["ip_discovery"], pairs, f"{key_prefix}IpDiscovery"
         )
     if "transit_encryption_enabled" in value:
@@ -277,7 +277,7 @@ def serialize_query(
     if "transit_encryption_mode" in value:
         import capo_elasticache.types.transit_encryption_mode
 
-        capo_elasticache.types.transit_encryption_mode.serialize_query(
+        capo_elasticache.types.transit_encryption_mode._serialize_query(
             value["transit_encryption_mode"],
             pairs,
             f"{key_prefix}TransitEncryptionMode",
@@ -285,12 +285,12 @@ def serialize_query(
     if "cluster_mode" in value:
         import capo_elasticache.types.cluster_mode
 
-        capo_elasticache.types.cluster_mode.serialize_query(
+        capo_elasticache.types.cluster_mode._serialize_query(
             value["cluster_mode"], pairs, f"{key_prefix}ClusterMode"
         )
     if "durability" in value:
         import capo_elasticache.types.durability
 
-        capo_elasticache.types.durability.serialize_query(
+        capo_elasticache.types.durability._serialize_query(
             value["durability"], pairs, f"{key_prefix}Durability"
         )

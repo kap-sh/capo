@@ -10,9 +10,9 @@ NielsenPcmToId3TaggingState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenPcmToId3TaggingState) -> str:
+def _serialize_json(value: NielsenPcmToId3TaggingState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NielsenPcmToId3TaggingState:
+def _deserialize_json(data: str) -> NielsenPcmToId3TaggingState:
     return cast(NielsenPcmToId3TaggingState, data)

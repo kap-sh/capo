@@ -19,7 +19,7 @@ class SendApiAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendApiAssetResponse:
+def _deserialize_json(data: dict) -> SendApiAssetResponse:
     out: SendApiAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         out["body"] = data["Body"]

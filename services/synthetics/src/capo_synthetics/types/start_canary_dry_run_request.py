@@ -60,12 +60,12 @@ class StartCanaryDryRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCanaryDryRunRequest) -> dict:
+def _serialize_json(value: StartCanaryDryRunRequest) -> dict:
     out: dict = {}
     if "code" in value:
         import capo_synthetics.types.canary_code_input
 
-        out["Code"] = capo_synthetics.types.canary_code_input.serialize_json(
+        out["Code"] = capo_synthetics.types.canary_code_input._serialize_json(
             value["code"]
         )
     if "runtime_version" in value:
@@ -73,13 +73,15 @@ def serialize_json(value: StartCanaryDryRunRequest) -> dict:
     if "run_config" in value:
         import capo_synthetics.types.canary_run_config_input
 
-        out["RunConfig"] = capo_synthetics.types.canary_run_config_input.serialize_json(
-            value["run_config"]
+        out["RunConfig"] = (
+            capo_synthetics.types.canary_run_config_input._serialize_json(
+                value["run_config"]
+            )
         )
     if "vpc_config" in value:
         import capo_synthetics.types.vpc_config_input
 
-        out["VpcConfig"] = capo_synthetics.types.vpc_config_input.serialize_json(
+        out["VpcConfig"] = capo_synthetics.types.vpc_config_input._serialize_json(
             value["vpc_config"]
         )
     if "execution_role_arn" in value:
@@ -92,7 +94,7 @@ def serialize_json(value: StartCanaryDryRunRequest) -> dict:
         import capo_synthetics.types.visual_reference_input
 
         out["VisualReference"] = (
-            capo_synthetics.types.visual_reference_input.serialize_json(
+            capo_synthetics.types.visual_reference_input._serialize_json(
                 value["visual_reference"]
             )
         )
@@ -102,7 +104,7 @@ def serialize_json(value: StartCanaryDryRunRequest) -> dict:
         import capo_synthetics.types.artifact_config_input
 
         out["ArtifactConfig"] = (
-            capo_synthetics.types.artifact_config_input.serialize_json(
+            capo_synthetics.types.artifact_config_input._serialize_json(
                 value["artifact_config"]
             )
         )
@@ -110,21 +112,21 @@ def serialize_json(value: StartCanaryDryRunRequest) -> dict:
         import capo_synthetics.types.provisioned_resource_cleanup_setting
 
         out["ProvisionedResourceCleanup"] = (
-            capo_synthetics.types.provisioned_resource_cleanup_setting.serialize_json(
+            capo_synthetics.types.provisioned_resource_cleanup_setting._serialize_json(
                 value["provisioned_resource_cleanup"]
             )
         )
     if "browser_configs" in value:
         import capo_synthetics.types.browser_configs
 
-        out["BrowserConfigs"] = capo_synthetics.types.browser_configs.serialize_json(
+        out["BrowserConfigs"] = capo_synthetics.types.browser_configs._serialize_json(
             value["browser_configs"]
         )
     if "visual_references" in value:
         import capo_synthetics.types.visual_references
 
         out["VisualReferences"] = (
-            capo_synthetics.types.visual_references.serialize_json(
+            capo_synthetics.types.visual_references._serialize_json(
                 value["visual_references"]
             )
         )

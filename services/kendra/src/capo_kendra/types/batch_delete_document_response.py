@@ -16,13 +16,13 @@ class BatchDeleteDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteDocumentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteDocumentResponse:
     out: BatchDeleteDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedDocuments") is not None:
         import capo_kendra.types.batch_delete_document_response_failed_documents
 
         out["failed_documents"] = (
-            capo_kendra.types.batch_delete_document_response_failed_documents.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_delete_document_response_failed_documents._deserialize_aws_json_1_1(
                 data["FailedDocuments"]
             )
         )

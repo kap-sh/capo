@@ -14,24 +14,24 @@ class DescribeProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProtectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProtectionResponse:
     out: DescribeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Protection") is not None:
         import capo_shield.types.protection
 
-        out["protection"] = capo_shield.types.protection.deserialize_aws_json_1_1(
+        out["protection"] = capo_shield.types.protection._deserialize_aws_json_1_1(
             data["Protection"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProtectionResponse:
+def _deserialize_cbor(data: dict) -> DescribeProtectionResponse:
     out: DescribeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Protection") is not None:
         import capo_shield.types.protection
 
-        out["protection"] = capo_shield.types.protection.deserialize_cbor(
+        out["protection"] = capo_shield.types.protection._deserialize_cbor(
             data["Protection"]
         )
     return out

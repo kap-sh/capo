@@ -31,13 +31,13 @@ class SourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SourceDescription:
     out: SourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectPutSourceDescription") is not None:
         import capo_firehose.types.direct_put_source_description
 
         out["direct_put_source_description"] = (
-            capo_firehose.types.direct_put_source_description.deserialize_aws_json_1_1(
+            capo_firehose.types.direct_put_source_description._deserialize_aws_json_1_1(
                 data["DirectPutSourceDescription"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDescription:
         import capo_firehose.types.kinesis_stream_source_description
 
         out["kinesis_stream_source_description"] = (
-            capo_firehose.types.kinesis_stream_source_description.deserialize_aws_json_1_1(
+            capo_firehose.types.kinesis_stream_source_description._deserialize_aws_json_1_1(
                 data["KinesisStreamSourceDescription"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDescription:
         import capo_firehose.types.msk_source_description
 
         out["msk_source_description"] = (
-            capo_firehose.types.msk_source_description.deserialize_aws_json_1_1(
+            capo_firehose.types.msk_source_description._deserialize_aws_json_1_1(
                 data["MSKSourceDescription"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDescription:
         import capo_firehose.types.database_source_description
 
         out["database_source_description"] = (
-            capo_firehose.types.database_source_description.deserialize_aws_json_1_1(
+            capo_firehose.types.database_source_description._deserialize_aws_json_1_1(
                 data["DatabaseSourceDescription"]
             )
         )

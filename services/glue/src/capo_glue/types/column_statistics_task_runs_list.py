@@ -11,7 +11,7 @@ ColumnStatisticsTaskRunsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ColumnStatisticsTaskRunsList:
+def _deserialize_aws_json_1_1(data: list) -> ColumnStatisticsTaskRunsList:
     import capo_glue.types.column_statistics_task_run
 
     out: ColumnStatisticsTaskRunsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ColumnStatisticsTaskRunsList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.column_statistics_task_run.deserialize_aws_json_1_1(item)
+            capo_glue.types.column_statistics_task_run._deserialize_aws_json_1_1(item)
         )
     return out

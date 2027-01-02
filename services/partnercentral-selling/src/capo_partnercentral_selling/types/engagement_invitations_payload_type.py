@@ -11,13 +11,13 @@ EngagementInvitationsPayloadType: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementInvitationsPayloadType) -> list:
+def _serialize_aws_json_1_0(value: EngagementInvitationsPayloadType) -> list:
     import capo_partnercentral_selling.types.engagement_invitation_payload_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.engagement_invitation_payload_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_invitation_payload_type._serialize_aws_json_1_0(
                 item
             )
         )

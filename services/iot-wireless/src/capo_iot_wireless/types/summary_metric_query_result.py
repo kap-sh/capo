@@ -54,7 +54,7 @@ class SummaryMetricQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SummaryMetricQueryResult:
+def _deserialize_json(data: dict) -> SummaryMetricQueryResult:
     out: SummaryMetricQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> SummaryMetricQueryResult:
         import capo_iot_wireless.types.metric_query_status
 
         out["query_status"] = (
-            capo_iot_wireless.types.metric_query_status.deserialize_json(
+            capo_iot_wireless.types.metric_query_status._deserialize_json(
                 data["QueryStatus"]
             )
         )
@@ -71,20 +71,20 @@ def deserialize_json(data: dict) -> SummaryMetricQueryResult:
     if data.get("MetricName") is not None:
         import capo_iot_wireless.types.metric_name
 
-        out["metric_name"] = capo_iot_wireless.types.metric_name.deserialize_json(
+        out["metric_name"] = capo_iot_wireless.types.metric_name._deserialize_json(
             data["MetricName"]
         )
     if data.get("Dimensions") is not None:
         import capo_iot_wireless.types.dimensions
 
-        out["dimensions"] = capo_iot_wireless.types.dimensions.deserialize_json(
+        out["dimensions"] = capo_iot_wireless.types.dimensions._deserialize_json(
             data["Dimensions"]
         )
     if data.get("AggregationPeriod") is not None:
         import capo_iot_wireless.types.aggregation_period
 
         out["aggregation_period"] = (
-            capo_iot_wireless.types.aggregation_period.deserialize_json(
+            capo_iot_wireless.types.aggregation_period._deserialize_json(
                 data["AggregationPeriod"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> SummaryMetricQueryResult:
         import capo_iot_wireless.types.metric_query_start_timestamp
 
         out["start_timestamp"] = (
-            capo_iot_wireless.types.metric_query_start_timestamp.deserialize_json(
+            capo_iot_wireless.types.metric_query_start_timestamp._deserialize_json(
                 data["StartTimestamp"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> SummaryMetricQueryResult:
         import capo_iot_wireless.types.metric_query_end_timestamp
 
         out["end_timestamp"] = (
-            capo_iot_wireless.types.metric_query_end_timestamp.deserialize_json(
+            capo_iot_wireless.types.metric_query_end_timestamp._deserialize_json(
                 data["EndTimestamp"]
             )
         )
@@ -108,14 +108,14 @@ def deserialize_json(data: dict) -> SummaryMetricQueryResult:
         import capo_iot_wireless.types.metric_query_timestamps
 
         out["timestamps"] = (
-            capo_iot_wireless.types.metric_query_timestamps.deserialize_json(
+            capo_iot_wireless.types.metric_query_timestamps._deserialize_json(
                 data["Timestamps"]
             )
         )
     if data.get("Values") is not None:
         import capo_iot_wireless.types.metric_query_values
 
-        out["values"] = capo_iot_wireless.types.metric_query_values.deserialize_json(
+        out["values"] = capo_iot_wireless.types.metric_query_values._deserialize_json(
             data["Values"]
         )
     if data.get("Unit") is not None:

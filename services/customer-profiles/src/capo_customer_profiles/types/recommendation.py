@@ -17,13 +17,13 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Recommendation:
+def _deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItem") is not None:
         import capo_customer_profiles.types.catalog_item
 
         out["catalog_item"] = (
-            capo_customer_profiles.types.catalog_item.deserialize_json(
+            capo_customer_profiles.types.catalog_item._deserialize_json(
                 data["CatalogItem"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> Recommendation:
     return out
 
 
-def redact_sensitive(value: Recommendation) -> dict[str, Any]:
+def _redact_sensitive(value: Recommendation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "catalog_item" in value:
         import capo_customer_profiles.types.catalog_item
 
         out["catalog_item"] = (
-            capo_customer_profiles.types.catalog_item.redact_sensitive(
+            capo_customer_profiles.types.catalog_item._redact_sensitive(
                 value["catalog_item"]
             )
         )

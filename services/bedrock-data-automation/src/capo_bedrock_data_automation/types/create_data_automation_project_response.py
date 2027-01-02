@@ -21,7 +21,7 @@ class CreateDataAutomationProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataAutomationProjectResponse:
+def _deserialize_json(data: dict) -> CreateDataAutomationProjectResponse:
     out: CreateDataAutomationProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:
         out["project_arn"] = data["projectArn"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CreateDataAutomationProjectResponse:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 
         out["project_stage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage._deserialize_json(
                 data["projectStage"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> CreateDataAutomationProjectResponse:
         import capo_bedrock_data_automation.types.data_automation_project_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_project_status.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_status._deserialize_json(
                 data["status"]
             )
         )

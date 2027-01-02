@@ -13,7 +13,7 @@ MessageSystemAttributeMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MessageSystemAttributeMap:
+def _deserialize_aws_json_1_0(data: dict) -> MessageSystemAttributeMap:
     out: MessageSystemAttributeMap = {}
     for key, value in data.items():
         import capo_sqs.types.message_system_attribute_name
@@ -21,6 +21,6 @@ def deserialize_aws_json_1_0(data: dict) -> MessageSystemAttributeMap:
         if value is None:
             continue
         out[
-            capo_sqs.types.message_system_attribute_name.deserialize_aws_json_1_0(key)
+            capo_sqs.types.message_system_attribute_name._deserialize_aws_json_1_0(key)
         ] = value
     return out

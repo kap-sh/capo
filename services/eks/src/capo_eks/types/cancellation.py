@@ -17,12 +17,12 @@ class Cancellation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cancellation:
+def _deserialize_json(data: dict) -> Cancellation:
     out: Cancellation = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_eks.types.cancellation_status
 
-        out["status"] = capo_eks.types.cancellation_status.deserialize_json(
+        out["status"] = capo_eks.types.cancellation_status._deserialize_json(
             data["status"]
         )
     if data.get("reason") is not None:

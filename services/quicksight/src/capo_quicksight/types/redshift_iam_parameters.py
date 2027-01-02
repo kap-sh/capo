@@ -25,7 +25,7 @@ class RedshiftIAMParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftIAMParameters) -> dict:
+def _serialize_json(value: RedshiftIAMParameters) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     if "database_user" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: RedshiftIAMParameters) -> dict:
         import capo_quicksight.types.database_group_list
 
         out["DatabaseGroups"] = (
-            capo_quicksight.types.database_group_list.serialize_json(
+            capo_quicksight.types.database_group_list._serialize_json(
                 value["database_groups"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: RedshiftIAMParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftIAMParameters:
+def _deserialize_json(data: dict) -> RedshiftIAMParameters:
     out: RedshiftIAMParameters = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> RedshiftIAMParameters:
         import capo_quicksight.types.database_group_list
 
         out["database_groups"] = (
-            capo_quicksight.types.database_group_list.deserialize_json(
+            capo_quicksight.types.database_group_list._deserialize_json(
                 data["DatabaseGroups"]
             )
         )

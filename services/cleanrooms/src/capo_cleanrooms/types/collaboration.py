@@ -75,7 +75,7 @@ class Collaboration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Collaboration:
+def _deserialize_json(data: dict) -> Collaboration:
     out: Collaboration = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> Collaboration:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> Collaboration:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> Collaboration:
         import capo_cleanrooms.types.data_encryption_metadata
 
         out["data_encryption_metadata"] = (
-            capo_cleanrooms.types.data_encryption_metadata.deserialize_json(
+            capo_cleanrooms.types.data_encryption_metadata._deserialize_json(
                 data["dataEncryptionMetadata"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> Collaboration:
         import capo_cleanrooms.types.collaboration_query_log_status
 
         out["query_log_status"] = (
-            capo_cleanrooms.types.collaboration_query_log_status.deserialize_json(
+            capo_cleanrooms.types.collaboration_query_log_status._deserialize_json(
                 data["queryLogStatus"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> Collaboration:
         import capo_cleanrooms.types.collaboration_job_log_status
 
         out["job_log_status"] = (
-            capo_cleanrooms.types.collaboration_job_log_status.deserialize_json(
+            capo_cleanrooms.types.collaboration_job_log_status._deserialize_json(
                 data["jobLogStatus"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> Collaboration:
         import capo_cleanrooms.types.analytics_engine
 
         out["analytics_engine"] = (
-            capo_cleanrooms.types.analytics_engine.deserialize_json(
+            capo_cleanrooms.types.analytics_engine._deserialize_json(
                 data["analyticsEngine"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> Collaboration:
         import capo_cleanrooms.types.auto_approved_change_type_list
 
         out["auto_approved_change_types"] = (
-            capo_cleanrooms.types.auto_approved_change_type_list.deserialize_json(
+            capo_cleanrooms.types.auto_approved_change_type_list._deserialize_json(
                 data["autoApprovedChangeTypes"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> Collaboration:
         import capo_cleanrooms.types.allowed_result_regions
 
         out["allowed_result_regions"] = (
-            capo_cleanrooms.types.allowed_result_regions.deserialize_json(
+            capo_cleanrooms.types.allowed_result_regions._deserialize_json(
                 data["allowedResultRegions"]
             )
         )

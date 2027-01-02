@@ -28,7 +28,7 @@ class StartMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMigrationRequest) -> dict:
+def _serialize_json(value: StartMigrationRequest) -> dict:
     out: dict = {}
     out["v1BotName"] = value["v1_bot_name"]
     out["v1BotVersion"] = value["v1_bot_version"]
@@ -37,7 +37,7 @@ def serialize_json(value: StartMigrationRequest) -> dict:
     import capo_lex_model_building_service.types.migration_strategy
 
     out["migrationStrategy"] = (
-        capo_lex_model_building_service.types.migration_strategy.serialize_json(
+        capo_lex_model_building_service.types.migration_strategy._serialize_json(
             value["migration_strategy"]
         )
     )

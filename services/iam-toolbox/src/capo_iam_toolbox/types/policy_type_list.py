@@ -9,12 +9,12 @@ PolicyTypeList: TypeAlias = list["capo_iam_toolbox.types.policy_type.PolicyType"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyTypeList:
+def _deserialize_json(data: list) -> PolicyTypeList:
     import capo_iam_toolbox.types.policy_type
 
     out: PolicyTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iam_toolbox.types.policy_type.deserialize_json(item))
+        out.append(capo_iam_toolbox.types.policy_type._deserialize_json(item))
     return out

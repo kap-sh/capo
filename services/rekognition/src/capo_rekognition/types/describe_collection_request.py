@@ -14,7 +14,7 @@ class DescribeCollectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCollectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCollectionRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     return out

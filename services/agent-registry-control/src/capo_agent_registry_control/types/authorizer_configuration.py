@@ -21,7 +21,7 @@ AuthorizerConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizerConfiguration) -> dict:
+def _serialize_json(value: AuthorizerConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AuthorizerConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: AuthorizerConfiguration) -> dict:
         import capo_agent_registry_control.types.custom_jwt_authorizer_configuration
 
         return {
-            "customJWTAuthorizer": capo_agent_registry_control.types.custom_jwt_authorizer_configuration.serialize_json(
+            "customJWTAuthorizer": capo_agent_registry_control.types.custom_jwt_authorizer_configuration._serialize_json(
                 value["customJWTAuthorizer"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: AuthorizerConfiguration) -> dict:
         raise SerializationError("AuthorizerConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AuthorizerConfiguration:
+def _deserialize_json(data: dict) -> AuthorizerConfiguration:
     if data.get("customJWTAuthorizer") is not None:
         import capo_agent_registry_control.types.custom_jwt_authorizer_configuration
 
         return {
-            "customJWTAuthorizer": capo_agent_registry_control.types.custom_jwt_authorizer_configuration.deserialize_json(
+            "customJWTAuthorizer": capo_agent_registry_control.types.custom_jwt_authorizer_configuration._deserialize_json(
                 data["customJWTAuthorizer"]
             )
         }

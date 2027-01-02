@@ -19,19 +19,19 @@ class ImageStaticFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageStaticFile) -> dict:
+def _serialize_json(value: ImageStaticFile) -> dict:
     out: dict = {}
     out["StaticFileId"] = value["static_file_id"]
     if "source" in value:
         import capo_quicksight.types.static_file_source
 
-        out["Source"] = capo_quicksight.types.static_file_source.serialize_json(
+        out["Source"] = capo_quicksight.types.static_file_source._serialize_json(
             value["source"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageStaticFile:
+def _deserialize_json(data: dict) -> ImageStaticFile:
     out: ImageStaticFile = {}  # type: ignore[typeddict-item]
     if data.get("StaticFileId") is not None:
         out["static_file_id"] = data["StaticFileId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ImageStaticFile:
     if data.get("Source") is not None:
         import capo_quicksight.types.static_file_source
 
-        out["source"] = capo_quicksight.types.static_file_source.deserialize_json(
+        out["source"] = capo_quicksight.types.static_file_source._deserialize_json(
             data["Source"]
         )
     return out

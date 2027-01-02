@@ -27,13 +27,13 @@ class RouteKeepStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteKeepStepDetails:
+def _deserialize_json(data: dict) -> RouteKeepStepDetails:
     out: RouteKeepStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Intersection") is not None:
         import capo_geo_routes.types.localized_string_list
 
         out["intersection"] = (
-            capo_geo_routes.types.localized_string_list.deserialize_json(
+            capo_geo_routes.types.localized_string_list._deserialize_json(
                 data["Intersection"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RouteKeepStepDetails:
         import capo_geo_routes.types.route_steering_direction
 
         out["steering_direction"] = (
-            capo_geo_routes.types.route_steering_direction.deserialize_json(
+            capo_geo_routes.types.route_steering_direction._deserialize_json(
                 data["SteeringDirection"]
             )
         )
@@ -55,20 +55,20 @@ def deserialize_json(data: dict) -> RouteKeepStepDetails:
         import capo_geo_routes.types.route_turn_intensity
 
         out["turn_intensity"] = (
-            capo_geo_routes.types.route_turn_intensity.deserialize_json(
+            capo_geo_routes.types.route_turn_intensity._deserialize_json(
                 data["TurnIntensity"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteKeepStepDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteKeepStepDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "intersection" in value:
         import capo_geo_routes.types.localized_string_list
 
         out["intersection"] = (
-            capo_geo_routes.types.localized_string_list.redact_sensitive(
+            capo_geo_routes.types.localized_string_list._redact_sensitive(
                 value["intersection"]
             )
         )

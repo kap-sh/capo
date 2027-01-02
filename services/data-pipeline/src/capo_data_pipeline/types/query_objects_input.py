@@ -25,13 +25,13 @@ class QueryObjectsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryObjectsInput) -> dict:
+def _serialize_aws_json_1_1(value: QueryObjectsInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     if "query" in value:
         import capo_data_pipeline.types.query
 
-        out["query"] = capo_data_pipeline.types.query.serialize_aws_json_1_1(
+        out["query"] = capo_data_pipeline.types.query._serialize_aws_json_1_1(
             value["query"]
         )
     out["sphere"] = value["sphere"]

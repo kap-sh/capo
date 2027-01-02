@@ -24,7 +24,7 @@ class UpdateAccountAuditConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountAuditConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAccountAuditConfigurationRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateAccountAuditConfigurationRequest) -> dict:
         import capo_iot.types.audit_notification_target_configurations
 
         out["auditNotificationTargetConfigurations"] = (
-            capo_iot.types.audit_notification_target_configurations.serialize_json(
+            capo_iot.types.audit_notification_target_configurations._serialize_json(
                 value["audit_notification_target_configurations"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateAccountAuditConfigurationRequest) -> dict:
         import capo_iot.types.audit_check_configurations
 
         out["auditCheckConfigurations"] = (
-            capo_iot.types.audit_check_configurations.serialize_json(
+            capo_iot.types.audit_check_configurations._serialize_json(
                 value["audit_check_configurations"]
             )
         )

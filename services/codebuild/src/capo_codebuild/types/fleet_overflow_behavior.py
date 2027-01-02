@@ -9,18 +9,18 @@ FleetOverflowBehavior: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetOverflowBehavior) -> str:
+def _serialize_aws_json_1_1(value: FleetOverflowBehavior) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FleetOverflowBehavior:
+def _deserialize_aws_json_1_1(data: str) -> FleetOverflowBehavior:
     return cast(FleetOverflowBehavior, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetOverflowBehavior) -> str:
+def _serialize_cbor(value: FleetOverflowBehavior) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> FleetOverflowBehavior:
+def _deserialize_cbor(data: str) -> FleetOverflowBehavior:
     return cast(FleetOverflowBehavior, data)

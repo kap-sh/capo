@@ -14,14 +14,14 @@ class GetDeploymentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeploymentInput) -> dict:
+def _serialize_aws_json_1_1(value: GetDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDeploymentInput) -> dict:
+def _serialize_cbor(value: GetDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     return out

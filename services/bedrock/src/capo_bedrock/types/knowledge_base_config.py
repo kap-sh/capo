@@ -28,7 +28,7 @@ KnowledgeBaseConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseConfig) -> dict:
+def _serialize_json(value: KnowledgeBaseConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"KnowledgeBaseConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: KnowledgeBaseConfig) -> dict:
         import capo_bedrock.types.retrieve_config
 
         return {
-            "retrieveConfig": capo_bedrock.types.retrieve_config.serialize_json(
+            "retrieveConfig": capo_bedrock.types.retrieve_config._serialize_json(
                 value["retrieveConfig"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: KnowledgeBaseConfig) -> dict:
         import capo_bedrock.types.retrieve_and_generate_configuration
 
         return {
-            "retrieveAndGenerateConfig": capo_bedrock.types.retrieve_and_generate_configuration.serialize_json(
+            "retrieveAndGenerateConfig": capo_bedrock.types.retrieve_and_generate_configuration._serialize_json(
                 value["retrieveAndGenerateConfig"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: KnowledgeBaseConfig) -> dict:
         raise SerializationError("KnowledgeBaseConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseConfig:
+def _deserialize_json(data: dict) -> KnowledgeBaseConfig:
     if data.get("retrieveConfig") is not None:
         import capo_bedrock.types.retrieve_config
 
         return {
-            "retrieveConfig": capo_bedrock.types.retrieve_config.deserialize_json(
+            "retrieveConfig": capo_bedrock.types.retrieve_config._deserialize_json(
                 data["retrieveConfig"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseConfig:
         import capo_bedrock.types.retrieve_and_generate_configuration
 
         return {
-            "retrieveAndGenerateConfig": capo_bedrock.types.retrieve_and_generate_configuration.deserialize_json(
+            "retrieveAndGenerateConfig": capo_bedrock.types.retrieve_and_generate_configuration._deserialize_json(
                 data["retrieveAndGenerateConfig"]
             )
         }
@@ -79,19 +79,19 @@ def deserialize_json(data: dict) -> KnowledgeBaseConfig:
         raise DeserializationError("KnowledgeBaseConfig: no recognized variant key")
 
 
-def redact_sensitive(value: KnowledgeBaseConfig) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieveConfig" in value:
         import capo_bedrock.types.retrieve_config
 
-        out["retrieveConfig"] = capo_bedrock.types.retrieve_config.redact_sensitive(
+        out["retrieveConfig"] = capo_bedrock.types.retrieve_config._redact_sensitive(
             value["retrieveConfig"]
         )
     if "retrieveAndGenerateConfig" in value:
         import capo_bedrock.types.retrieve_and_generate_configuration
 
         out["retrieveAndGenerateConfig"] = (
-            capo_bedrock.types.retrieve_and_generate_configuration.redact_sensitive(
+            capo_bedrock.types.retrieve_and_generate_configuration._redact_sensitive(
                 value["retrieveAndGenerateConfig"]
             )
         )

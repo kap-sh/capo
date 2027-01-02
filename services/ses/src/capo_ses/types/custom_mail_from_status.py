@@ -13,9 +13,9 @@ CustomMailFromStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> CustomMailFromStatus:
+def _from_query_text(text: str) -> CustomMailFromStatus:
     return cast(CustomMailFromStatus, text)
 
 
-def deserialize_query(el: Element) -> CustomMailFromStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> CustomMailFromStatus:
+    return _from_query_text(el.text or "")

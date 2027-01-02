@@ -11,9 +11,9 @@ DeinterlacerMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeinterlacerMode) -> str:
+def _serialize_json(value: DeinterlacerMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeinterlacerMode:
+def _deserialize_json(data: str) -> DeinterlacerMode:
     return cast(DeinterlacerMode, data)

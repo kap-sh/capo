@@ -23,7 +23,7 @@ class SyncBlockerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncBlockerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> SyncBlockerSummary:
     out: SyncBlockerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:
         out["resource_name"] = data["ResourceName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlockerSummary:
         import capo_codestar_connections.types.latest_sync_blocker_list
 
         out["latest_blockers"] = (
-            capo_codestar_connections.types.latest_sync_blocker_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.latest_sync_blocker_list._deserialize_aws_json_1_0(
                 data["LatestBlockers"]
             )
         )

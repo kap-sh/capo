@@ -64,7 +64,7 @@ class CreateEndpointConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
     out: dict = {}
     if "endpoint_config_name" in value:
         out["EndpointConfigName"] = value["endpoint_config_name"]
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.production_variant_list
 
         out["ProductionVariants"] = (
-            capo_sagemaker.types.production_variant_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_list._serialize_aws_json_1_1(
                 value["production_variants"]
             )
         )
@@ -80,14 +80,14 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.data_capture_config
 
         out["DataCaptureConfig"] = (
-            capo_sagemaker.types.data_capture_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.data_capture_config._serialize_aws_json_1_1(
                 value["data_capture_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "kms_key_id" in value:
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.async_inference_config
 
         out["AsyncInferenceConfig"] = (
-            capo_sagemaker.types.async_inference_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_config._serialize_aws_json_1_1(
                 value["async_inference_config"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.explainer_config
 
         out["ExplainerConfig"] = (
-            capo_sagemaker.types.explainer_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.explainer_config._serialize_aws_json_1_1(
                 value["explainer_config"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.production_variant_list
 
         out["ShadowProductionVariants"] = (
-            capo_sagemaker.types.production_variant_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_list._serialize_aws_json_1_1(
                 value["shadow_production_variants"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "enable_network_isolation" in value:
@@ -130,7 +130,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.metrics_config
 
         out["MetricsConfig"] = (
-            capo_sagemaker.types.metrics_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_config._serialize_aws_json_1_1(
                 value["metrics_config"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.tracing_config
 
         out["TracingConfig"] = (
-            capo_sagemaker.types.tracing_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.tracing_config._serialize_aws_json_1_1(
                 value["tracing_config"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         import capo_sagemaker.types.cross_region_traffic_config
 
         out["CrossRegionTrafficConfig"] = (
-            capo_sagemaker.types.cross_region_traffic_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cross_region_traffic_config._serialize_aws_json_1_1(
                 value["cross_region_traffic_config"]
             )
         )

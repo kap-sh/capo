@@ -9,5 +9,5 @@ CapabilityIssueCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CapabilityIssueCode:
+def _deserialize_json(data: str) -> CapabilityIssueCode:
     return cast(CapabilityIssueCode, data)

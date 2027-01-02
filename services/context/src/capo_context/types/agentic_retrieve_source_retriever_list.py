@@ -11,7 +11,7 @@ AgenticRetrieveSourceRetrieverList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticRetrieveSourceRetrieverList:
+def _deserialize_cbor(data: list) -> AgenticRetrieveSourceRetrieverList:
     import capo_context.types.agentic_retrieve_source_retriever
 
     out: AgenticRetrieveSourceRetrieverList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> AgenticRetrieveSourceRetrieverList:
         if item is None:
             continue
         out.append(
-            capo_context.types.agentic_retrieve_source_retriever.deserialize_cbor(item)
+            capo_context.types.agentic_retrieve_source_retriever._deserialize_cbor(item)
         )
     return out

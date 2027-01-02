@@ -11,7 +11,7 @@ class UsageMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageMetric:
+def _deserialize_json(data: dict) -> UsageMetric:
     out: UsageMetric = {}  # type: ignore[typeddict-item]
     if data.get("limit") is not None:
         out["limit"] = data["limit"]

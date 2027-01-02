@@ -27,11 +27,11 @@ class PipeSourceActiveMQBrokerParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeSourceActiveMQBrokerParameters) -> dict:
+def _serialize_json(value: PipeSourceActiveMQBrokerParameters) -> dict:
     out: dict = {}
     import capo_pipes.types.mq_broker_access_credentials
 
-    out["Credentials"] = capo_pipes.types.mq_broker_access_credentials.serialize_json(
+    out["Credentials"] = capo_pipes.types.mq_broker_access_credentials._serialize_json(
         value["credentials"]
     )
     out["QueueName"] = value["queue_name"]
@@ -44,13 +44,13 @@ def serialize_json(value: PipeSourceActiveMQBrokerParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipeSourceActiveMQBrokerParameters:
+def _deserialize_json(data: dict) -> PipeSourceActiveMQBrokerParameters:
     out: PipeSourceActiveMQBrokerParameters = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:
         import capo_pipes.types.mq_broker_access_credentials
 
         out["credentials"] = (
-            capo_pipes.types.mq_broker_access_credentials.deserialize_json(
+            capo_pipes.types.mq_broker_access_credentials._deserialize_json(
                 data["Credentials"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PipeSourceActiveMQBrokerParameters:
     return out
 
 
-def redact_sensitive(value: PipeSourceActiveMQBrokerParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeSourceActiveMQBrokerParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "queue_name" in value:
         out["queue_name"] = "*** Sensitive Data Redacted ***"

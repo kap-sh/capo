@@ -8,6 +8,6 @@ class DeleteAssistantAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAssistantAssociationResponse:
+def _deserialize_json(data: dict) -> DeleteAssistantAssociationResponse:
     out: DeleteAssistantAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

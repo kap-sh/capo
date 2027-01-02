@@ -14,12 +14,12 @@ class GetCatalogItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCatalogItemOutput:
+def _deserialize_json(data: dict) -> GetCatalogItemOutput:
     out: GetCatalogItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItem") is not None:
         import capo_outposts.types.catalog_item
 
-        out["catalog_item"] = capo_outposts.types.catalog_item.deserialize_json(
+        out["catalog_item"] = capo_outposts.types.catalog_item._deserialize_json(
             data["CatalogItem"]
         )
     return out

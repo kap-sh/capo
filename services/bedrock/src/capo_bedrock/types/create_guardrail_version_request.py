@@ -24,7 +24,7 @@ class CreateGuardrailVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGuardrailVersionRequest) -> dict:
+def _serialize_json(value: CreateGuardrailVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -33,7 +33,7 @@ def serialize_json(value: CreateGuardrailVersionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateGuardrailVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGuardrailVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

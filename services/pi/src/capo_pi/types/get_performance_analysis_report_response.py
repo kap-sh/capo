@@ -14,35 +14,37 @@ class GetPerformanceAnalysisReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPerformanceAnalysisReportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPerformanceAnalysisReportResponse:
     out: GetPerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReport") is not None:
         import capo_pi.types.analysis_report
 
-        out["analysis_report"] = capo_pi.types.analysis_report.deserialize_aws_json_1_1(
-            data["AnalysisReport"]
+        out["analysis_report"] = (
+            capo_pi.types.analysis_report._deserialize_aws_json_1_1(
+                data["AnalysisReport"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPerformanceAnalysisReportResponse:
+def _deserialize_cbor(data: dict) -> GetPerformanceAnalysisReportResponse:
     out: GetPerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReport") is not None:
         import capo_pi.types.analysis_report
 
-        out["analysis_report"] = capo_pi.types.analysis_report.deserialize_cbor(
+        out["analysis_report"] = capo_pi.types.analysis_report._deserialize_cbor(
             data["AnalysisReport"]
         )
     return out
 
 
-def redact_sensitive(value: GetPerformanceAnalysisReportResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPerformanceAnalysisReportResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "analysis_report" in value:
         import capo_pi.types.analysis_report
 
-        out["analysis_report"] = capo_pi.types.analysis_report.redact_sensitive(
+        out["analysis_report"] = capo_pi.types.analysis_report._redact_sensitive(
             value["analysis_report"]
         )
     return out

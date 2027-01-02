@@ -22,7 +22,7 @@ class DnsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsConfig) -> dict:
+def _serialize_aws_json_1_1(value: DnsConfig) -> dict:
     out: dict = {}
     if "namespace_id" in value:
         out["NamespaceId"] = value["namespace_id"]
@@ -30,21 +30,21 @@ def serialize_aws_json_1_1(value: DnsConfig) -> dict:
         import capo_servicediscovery.types.routing_policy
 
         out["RoutingPolicy"] = (
-            capo_servicediscovery.types.routing_policy.serialize_aws_json_1_1(
+            capo_servicediscovery.types.routing_policy._serialize_aws_json_1_1(
                 value["routing_policy"]
             )
         )
     import capo_servicediscovery.types.dns_record_list
 
     out["DnsRecords"] = (
-        capo_servicediscovery.types.dns_record_list.serialize_aws_json_1_1(
+        capo_servicediscovery.types.dns_record_list._serialize_aws_json_1_1(
             value["dns_records"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DnsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DnsConfig:
     out: DnsConfig = {}  # type: ignore[typeddict-item]
     if data.get("NamespaceId") is not None:
         out["namespace_id"] = data["NamespaceId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsConfig:
         import capo_servicediscovery.types.routing_policy
 
         out["routing_policy"] = (
-            capo_servicediscovery.types.routing_policy.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.routing_policy._deserialize_aws_json_1_1(
                 data["RoutingPolicy"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsConfig:
         import capo_servicediscovery.types.dns_record_list
 
         out["dns_records"] = (
-            capo_servicediscovery.types.dns_record_list.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.dns_record_list._deserialize_aws_json_1_1(
                 data["DnsRecords"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnsConfig) -> dict:
+def _serialize_cbor(value: DnsConfig) -> dict:
     out: dict = {}
     if "namespace_id" in value:
         out["NamespaceId"] = value["namespace_id"]
@@ -78,19 +78,19 @@ def serialize_cbor(value: DnsConfig) -> dict:
         import capo_servicediscovery.types.routing_policy
 
         out["RoutingPolicy"] = (
-            capo_servicediscovery.types.routing_policy.serialize_cbor(
+            capo_servicediscovery.types.routing_policy._serialize_cbor(
                 value["routing_policy"]
             )
         )
     import capo_servicediscovery.types.dns_record_list
 
-    out["DnsRecords"] = capo_servicediscovery.types.dns_record_list.serialize_cbor(
+    out["DnsRecords"] = capo_servicediscovery.types.dns_record_list._serialize_cbor(
         value["dns_records"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> DnsConfig:
+def _deserialize_cbor(data: dict) -> DnsConfig:
     out: DnsConfig = {}  # type: ignore[typeddict-item]
     if data.get("NamespaceId") is not None:
         out["namespace_id"] = data["NamespaceId"]
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> DnsConfig:
         import capo_servicediscovery.types.routing_policy
 
         out["routing_policy"] = (
-            capo_servicediscovery.types.routing_policy.deserialize_cbor(
+            capo_servicediscovery.types.routing_policy._deserialize_cbor(
                 data["RoutingPolicy"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> DnsConfig:
         import capo_servicediscovery.types.dns_record_list
 
         out["dns_records"] = (
-            capo_servicediscovery.types.dns_record_list.deserialize_cbor(
+            capo_servicediscovery.types.dns_record_list._deserialize_cbor(
                 data["DnsRecords"]
             )
         )

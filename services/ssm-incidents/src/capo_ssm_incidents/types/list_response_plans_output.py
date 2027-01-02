@@ -19,13 +19,13 @@ class ListResponsePlansOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResponsePlansOutput:
+def _deserialize_json(data: dict) -> ListResponsePlansOutput:
     out: ListResponsePlansOutput = {}  # type: ignore[typeddict-item]
     if data.get("responsePlanSummaries") is not None:
         import capo_ssm_incidents.types.response_plan_summary_list
 
         out["response_plan_summaries"] = (
-            capo_ssm_incidents.types.response_plan_summary_list.deserialize_json(
+            capo_ssm_incidents.types.response_plan_summary_list._deserialize_json(
                 data["responsePlanSummaries"]
             )
         )

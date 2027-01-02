@@ -14,7 +14,7 @@ class ExportReadSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportReadSet) -> dict:
+def _serialize_json(value: ExportReadSet) -> dict:
     out: dict = {}
     out["readSetId"] = value["read_set_id"]
     return out

@@ -16,13 +16,13 @@ class MembershipInferenceAttackScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MembershipInferenceAttackScore:
+def _deserialize_json(data: dict) -> MembershipInferenceAttackScore:
     out: MembershipInferenceAttackScore = {}  # type: ignore[typeddict-item]
     if data.get("attackVersion") is not None:
         import capo_cleanroomsml.types.membership_inference_attack_version
 
         out["attack_version"] = (
-            capo_cleanroomsml.types.membership_inference_attack_version.deserialize_json(
+            capo_cleanroomsml.types.membership_inference_attack_version._deserialize_json(
                 data["attackVersion"]
             )
         )

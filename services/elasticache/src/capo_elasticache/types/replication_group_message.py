@@ -21,7 +21,7 @@ class ReplicationGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReplicationGroupMessage:
+def _deserialize_query(el: Element) -> ReplicationGroupMessage:
     out: ReplicationGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ReplicationGroupMessage:
         import capo_elasticache.types.replication_group_list
 
         out["replication_groups"] = (
-            capo_elasticache.types.replication_group_list.deserialize_query(
+            capo_elasticache.types.replication_group_list._deserialize_query(
                 child_replication_groups
             )
         )

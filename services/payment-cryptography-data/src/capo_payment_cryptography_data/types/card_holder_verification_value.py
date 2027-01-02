@@ -22,7 +22,7 @@ class CardHolderVerificationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardHolderVerificationValue) -> dict:
+def _serialize_json(value: CardHolderVerificationValue) -> dict:
     out: dict = {}
     out["UnpredictableNumber"] = value["unpredictable_number"]
     out["PanSequenceNumber"] = value["pan_sequence_number"]

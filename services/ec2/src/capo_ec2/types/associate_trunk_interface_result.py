@@ -21,14 +21,14 @@ class AssociateTrunkInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateTrunkInterfaceResult:
+def _deserialize_ec2_query(el: Element) -> AssociateTrunkInterfaceResult:
     out: AssociateTrunkInterfaceResult = {}  # type: ignore[typeddict-item]
     child_interface_association = el.find("interfaceAssociation")
     if child_interface_association is not None:
         import capo_ec2.types.trunk_interface_association
 
         out["interface_association"] = (
-            capo_ec2.types.trunk_interface_association.deserialize_ec2_query(
+            capo_ec2.types.trunk_interface_association._deserialize_ec2_query(
                 child_interface_association
             )
         )

@@ -11,5 +11,5 @@ BlacklistItemNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlacklistItemNames) -> list:
+def _serialize_json(value: BlacklistItemNames) -> list:
     return list(value)

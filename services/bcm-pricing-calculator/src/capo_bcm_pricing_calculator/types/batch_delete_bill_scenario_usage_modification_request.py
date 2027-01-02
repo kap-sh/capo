@@ -17,7 +17,7 @@ class BatchDeleteBillScenarioUsageModificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: BatchDeleteBillScenarioUsageModificationRequest,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(
     import capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_entries
 
     out["ids"] = (
-        capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_entries.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_entries._serialize_aws_json_1_0(
             value["ids"]
         )
     )

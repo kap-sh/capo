@@ -21,30 +21,30 @@ class CustomTransformationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomTransformationConfiguration) -> dict:
+def _serialize_json(value: CustomTransformationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.intermediate_storage
 
     out["intermediateStorage"] = (
-        capo_bedrock_agent.types.intermediate_storage.serialize_json(
+        capo_bedrock_agent.types.intermediate_storage._serialize_json(
             value["intermediate_storage"]
         )
     )
     import capo_bedrock_agent.types.transformations
 
-    out["transformations"] = capo_bedrock_agent.types.transformations.serialize_json(
+    out["transformations"] = capo_bedrock_agent.types.transformations._serialize_json(
         value["transformations"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomTransformationConfiguration:
+def _deserialize_json(data: dict) -> CustomTransformationConfiguration:
     out: CustomTransformationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("intermediateStorage") is not None:
         import capo_bedrock_agent.types.intermediate_storage
 
         out["intermediate_storage"] = (
-            capo_bedrock_agent.types.intermediate_storage.deserialize_json(
+            capo_bedrock_agent.types.intermediate_storage._deserialize_json(
                 data["intermediateStorage"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CustomTransformationConfiguration:
         import capo_bedrock_agent.types.transformations
 
         out["transformations"] = (
-            capo_bedrock_agent.types.transformations.deserialize_json(
+            capo_bedrock_agent.types.transformations._deserialize_json(
                 data["transformations"]
             )
         )

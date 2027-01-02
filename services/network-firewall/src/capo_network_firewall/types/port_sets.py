@@ -13,42 +13,42 @@ PortSets: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: PortSets) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: PortSets) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_network_firewall.types.port_set
 
-        out[key] = capo_network_firewall.types.port_set.serialize_aws_json_1_0(value)
+        out[key] = capo_network_firewall.types.port_set._serialize_aws_json_1_0(value)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PortSets:
+def _deserialize_aws_json_1_0(data: dict) -> PortSets:
     out: PortSets = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_network_firewall.types.port_set
 
-        out[key] = capo_network_firewall.types.port_set.deserialize_aws_json_1_0(value)
+        out[key] = capo_network_firewall.types.port_set._deserialize_aws_json_1_0(value)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: PortSets) -> dict:
+def _serialize_cbor(input_to_serialize: PortSets) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_network_firewall.types.port_set
 
-        out[key] = capo_network_firewall.types.port_set.serialize_cbor(value)
+        out[key] = capo_network_firewall.types.port_set._serialize_cbor(value)
     return out
 
 
-def deserialize_cbor(data: dict) -> PortSets:
+def _deserialize_cbor(data: dict) -> PortSets:
     out: PortSets = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_network_firewall.types.port_set
 
-        out[key] = capo_network_firewall.types.port_set.deserialize_cbor(value)
+        out[key] = capo_network_firewall.types.port_set._deserialize_cbor(value)
     return out

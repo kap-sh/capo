@@ -18,7 +18,7 @@ class UpdateDataSecurityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDataSecurityConfig) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDataSecurityConfig) -> dict:
     out: dict = {}
     if "model_kms_key_id" in value:
         out["ModelKmsKeyId"] = value["model_kms_key_id"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: UpdateDataSecurityConfig) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDataSecurityConfig) -> dict:
+def _serialize_cbor(value: UpdateDataSecurityConfig) -> dict:
     out: dict = {}
     if "model_kms_key_id" in value:
         out["ModelKmsKeyId"] = value["model_kms_key_id"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: UpdateDataSecurityConfig) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     return out

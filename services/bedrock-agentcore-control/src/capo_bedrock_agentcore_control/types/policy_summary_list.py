@@ -11,7 +11,7 @@ PolicySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicySummaryList:
+def _deserialize_json(data: list) -> PolicySummaryList:
     import capo_bedrock_agentcore_control.types.policy_summary
 
     out: PolicySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PolicySummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.policy_summary.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.policy_summary._deserialize_json(item)
         )
     return out

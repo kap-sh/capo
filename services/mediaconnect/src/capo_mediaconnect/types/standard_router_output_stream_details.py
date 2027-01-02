@@ -9,7 +9,7 @@ class StandardRouterOutputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardRouterOutputStreamDetails:
+def _deserialize_json(data: dict) -> StandardRouterOutputStreamDetails:
     out: StandardRouterOutputStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("destinationIpAddress") is not None:
         out["destination_ip_address"] = data["destinationIpAddress"]

@@ -28,14 +28,14 @@ class ReservedCapacityOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedCapacityOptions:
+def _deserialize_ec2_query(el: Element) -> ReservedCapacityOptions:
     out: ReservedCapacityOptions = {}  # type: ignore[typeddict-item]
     child_allocation_strategy = el.find("allocationStrategy")
     if child_allocation_strategy is not None:
         import capo_ec2.types.reserved_capacity_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_ec2.types.reserved_capacity_allocation_strategy.deserialize_ec2_query(
+            capo_ec2.types.reserved_capacity_allocation_strategy._deserialize_ec2_query(
                 child_allocation_strategy
             )
         )
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> ReservedCapacityOptions:
         import capo_ec2.types.reservation_type_list
 
         out["reservation_types"] = (
-            capo_ec2.types.reservation_type_list.deserialize_ec2_query(
+            capo_ec2.types.reservation_type_list._deserialize_ec2_query(
                 child_reservation_types
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> ReservedCapacityOptions:
         import capo_ec2.types.reserved_capacity_fallback_options
 
         out["reserved_capacity_fallback_options"] = (
-            capo_ec2.types.reserved_capacity_fallback_options.deserialize_ec2_query(
+            capo_ec2.types.reserved_capacity_fallback_options._deserialize_ec2_query(
                 child_reserved_capacity_fallback_options
             )
         )

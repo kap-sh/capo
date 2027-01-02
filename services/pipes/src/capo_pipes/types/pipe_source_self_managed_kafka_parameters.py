@@ -50,7 +50,7 @@ class PipeSourceSelfManagedKafkaParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeSourceSelfManagedKafkaParameters) -> dict:
+def _serialize_json(value: PipeSourceSelfManagedKafkaParameters) -> dict:
     out: dict = {}
     out["TopicName"] = value["topic_name"]
     if "starting_position" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: PipeSourceSelfManagedKafkaParameters) -> dict:
         import capo_pipes.types.kafka_bootstrap_servers
 
         out["AdditionalBootstrapServers"] = (
-            capo_pipes.types.kafka_bootstrap_servers.serialize_json(
+            capo_pipes.types.kafka_bootstrap_servers._serialize_json(
                 value["additional_bootstrap_servers"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: PipeSourceSelfManagedKafkaParameters) -> dict:
         import capo_pipes.types.self_managed_kafka_access_configuration_credentials
 
         out["Credentials"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_credentials.serialize_json(
+            capo_pipes.types.self_managed_kafka_access_configuration_credentials._serialize_json(
                 value["credentials"]
             )
         )
@@ -85,14 +85,14 @@ def serialize_json(value: PipeSourceSelfManagedKafkaParameters) -> dict:
         import capo_pipes.types.self_managed_kafka_access_configuration_vpc
 
         out["Vpc"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_vpc.serialize_json(
+            capo_pipes.types.self_managed_kafka_access_configuration_vpc._serialize_json(
                 value["vpc"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeSourceSelfManagedKafkaParameters:
+def _deserialize_json(data: dict) -> PipeSourceSelfManagedKafkaParameters:
     out: PipeSourceSelfManagedKafkaParameters = {}  # type: ignore[typeddict-item]
     if data.get("TopicName") is not None:
         out["topic_name"] = data["TopicName"]
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> PipeSourceSelfManagedKafkaParameters:
         import capo_pipes.types.kafka_bootstrap_servers
 
         out["additional_bootstrap_servers"] = (
-            capo_pipes.types.kafka_bootstrap_servers.deserialize_json(
+            capo_pipes.types.kafka_bootstrap_servers._deserialize_json(
                 data["AdditionalBootstrapServers"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> PipeSourceSelfManagedKafkaParameters:
         import capo_pipes.types.self_managed_kafka_access_configuration_credentials
 
         out["credentials"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_credentials.deserialize_json(
+            capo_pipes.types.self_managed_kafka_access_configuration_credentials._deserialize_json(
                 data["Credentials"]
             )
         )
@@ -130,14 +130,14 @@ def deserialize_json(data: dict) -> PipeSourceSelfManagedKafkaParameters:
         import capo_pipes.types.self_managed_kafka_access_configuration_vpc
 
         out["vpc"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_vpc.deserialize_json(
+            capo_pipes.types.self_managed_kafka_access_configuration_vpc._deserialize_json(
                 data["Vpc"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PipeSourceSelfManagedKafkaParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeSourceSelfManagedKafkaParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "topic_name" in value:
         out["topic_name"] = "*** Sensitive Data Redacted ***"
@@ -145,7 +145,7 @@ def redact_sensitive(value: PipeSourceSelfManagedKafkaParameters) -> dict[str, A
         import capo_pipes.types.kafka_bootstrap_servers
 
         out["additional_bootstrap_servers"] = (
-            capo_pipes.types.kafka_bootstrap_servers.redact_sensitive(
+            capo_pipes.types.kafka_bootstrap_servers._redact_sensitive(
                 value["additional_bootstrap_servers"]
             )
         )
@@ -155,7 +155,7 @@ def redact_sensitive(value: PipeSourceSelfManagedKafkaParameters) -> dict[str, A
         import capo_pipes.types.self_managed_kafka_access_configuration_vpc
 
         out["vpc"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_vpc.redact_sensitive(
+            capo_pipes.types.self_managed_kafka_access_configuration_vpc._redact_sensitive(
                 value["vpc"]
             )
         )

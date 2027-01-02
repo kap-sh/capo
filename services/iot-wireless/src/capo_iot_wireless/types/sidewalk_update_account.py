@@ -16,14 +16,14 @@ class SidewalkUpdateAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkUpdateAccount) -> dict:
+def _serialize_json(value: SidewalkUpdateAccount) -> dict:
     out: dict = {}
     if "app_server_private_key" in value:
         out["AppServerPrivateKey"] = value["app_server_private_key"]
     return out
 
 
-def redact_sensitive(value: SidewalkUpdateAccount) -> dict[str, Any]:
+def _redact_sensitive(value: SidewalkUpdateAccount) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_server_private_key" in value:
         out["app_server_private_key"] = "*** Sensitive Data Redacted ***"

@@ -13,23 +13,23 @@ CacheNodeUpdateStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNodeUpdateStatusList:
+def _deserialize_query(el: Element) -> CacheNodeUpdateStatusList:
     import capo_elasticache.types.cache_node_update_status
 
     out: CacheNodeUpdateStatusList = []
     for child in el.findall("CacheNodeUpdateStatus"):
         out.append(
-            capo_elasticache.types.cache_node_update_status.deserialize_query(child)
+            capo_elasticache.types.cache_node_update_status._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CacheNodeUpdateStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> CacheNodeUpdateStatusList:
     import capo_elasticache.types.cache_node_update_status
 
     out: CacheNodeUpdateStatusList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.cache_node_update_status.deserialize_query(child)
+            capo_elasticache.types.cache_node_update_status._deserialize_query(child)
         )
     return out

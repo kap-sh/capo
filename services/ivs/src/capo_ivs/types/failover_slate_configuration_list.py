@@ -11,7 +11,7 @@ FailoverSlateConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailoverSlateConfigurationList:
+def _deserialize_json(data: list) -> FailoverSlateConfigurationList:
     import capo_ivs.types.failover_slate_configuration_summary
 
     out: FailoverSlateConfigurationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FailoverSlateConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_ivs.types.failover_slate_configuration_summary.deserialize_json(item)
+            capo_ivs.types.failover_slate_configuration_summary._deserialize_json(item)
         )
     return out

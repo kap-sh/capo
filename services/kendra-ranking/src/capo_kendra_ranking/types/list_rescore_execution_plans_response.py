@@ -19,13 +19,13 @@ class ListRescoreExecutionPlansResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRescoreExecutionPlansResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRescoreExecutionPlansResponse:
     out: ListRescoreExecutionPlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("SummaryItems") is not None:
         import capo_kendra_ranking.types.rescore_execution_plan_summary_list
 
         out["summary_items"] = (
-            capo_kendra_ranking.types.rescore_execution_plan_summary_list.deserialize_aws_json_1_0(
+            capo_kendra_ranking.types.rescore_execution_plan_summary_list._deserialize_aws_json_1_0(
                 data["SummaryItems"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListRescoreExecutionPlansResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRescoreExecutionPlansResponse:
+def _deserialize_cbor(data: dict) -> ListRescoreExecutionPlansResponse:
     out: ListRescoreExecutionPlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("SummaryItems") is not None:
         import capo_kendra_ranking.types.rescore_execution_plan_summary_list
 
         out["summary_items"] = (
-            capo_kendra_ranking.types.rescore_execution_plan_summary_list.deserialize_cbor(
+            capo_kendra_ranking.types.rescore_execution_plan_summary_list._deserialize_cbor(
                 data["SummaryItems"]
             )
         )

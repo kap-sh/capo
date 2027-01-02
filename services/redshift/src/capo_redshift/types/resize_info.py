@@ -19,7 +19,7 @@ class ResizeInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResizeInfo:
+def _deserialize_query(el: Element) -> ResizeInfo:
     out: ResizeInfo = {}  # type: ignore[typeddict-item]
     child_resize_type = el.find("ResizeType")
     if child_resize_type is not None:

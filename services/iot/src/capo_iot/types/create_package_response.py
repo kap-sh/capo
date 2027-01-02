@@ -20,7 +20,7 @@ class CreatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePackageResponse:
+def _deserialize_json(data: dict) -> CreatePackageResponse:
     out: CreatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:
         out["package_name"] = data["packageName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CreatePackageResponse:
     return out
 
 
-def redact_sensitive(value: CreatePackageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePackageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

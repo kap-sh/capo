@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iot_events.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot_events.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot_events.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot_events.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_iot_events.errors.resource_in_use_exception.ResourceInUseException.from_json(
+            raise capo_iot_events.errors.resource_in_use_exception.ResourceInUseException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot_events.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot_events.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot_events.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot_events.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse:
-    out: capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_iot_events.types.list_tags_for_resource_response.deserialize_json(
+    out: capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_iot_events.types.list_tags_for_resource_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse:
-    out: capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_iot_events.types.list_tags_for_resource_response.deserialize_json(
+    out: capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_iot_events.types.list_tags_for_resource_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

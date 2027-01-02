@@ -11,13 +11,13 @@ BatchGetAssetPropertyAggregatesEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyAggregatesEntries) -> list:
+def _serialize_json(value: BatchGetAssetPropertyAggregatesEntries) -> list:
     import capo_iotsitewise.types.batch_get_asset_property_aggregates_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotsitewise.types.batch_get_asset_property_aggregates_entry.serialize_json(
+            capo_iotsitewise.types.batch_get_asset_property_aggregates_entry._serialize_json(
                 item
             )
         )

@@ -19,7 +19,7 @@ class SubnetIpPrefixes(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubnetIpPrefixes:
+def _deserialize_ec2_query(el: Element) -> SubnetIpPrefixes:
     out: SubnetIpPrefixes = {}  # type: ignore[typeddict-item]
     child_subnet_id = el.find("subnetId")
     if child_subnet_id is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> SubnetIpPrefixes:
     if child_ip_prefixes is not None:
         import capo_ec2.types.value_string_list
 
-        out["ip_prefixes"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["ip_prefixes"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_ip_prefixes
         )
     return out

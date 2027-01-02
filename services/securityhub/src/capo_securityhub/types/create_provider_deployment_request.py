@@ -53,7 +53,7 @@ class CreateProviderDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
+def _serialize_json(value: CreateProviderDeploymentRequest) -> dict:
     out: dict = {}
     if "tenant_id" in value:
         out["TenantId"] = value["tenant_id"]
@@ -63,7 +63,7 @@ def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
         import capo_securityhub.types.deployment_targets
 
         out["DeploymentTargets"] = (
-            capo_securityhub.types.deployment_targets.serialize_json(
+            capo_securityhub.types.deployment_targets._serialize_json(
                 value["deployment_targets"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
         import capo_securityhub.types.auto_deployment_region_list
 
         out["TargetRegions"] = (
-            capo_securityhub.types.auto_deployment_region_list.serialize_json(
+            capo_securityhub.types.auto_deployment_region_list._serialize_json(
                 value["target_regions"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
         import capo_securityhub.types.deployment_parameter_list
 
         out["DeploymentParameters"] = (
-            capo_securityhub.types.deployment_parameter_list.serialize_json(
+            capo_securityhub.types.deployment_parameter_list._serialize_json(
                 value["deployment_parameters"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
         import capo_securityhub.types.auto_deployment_mode
 
         out["AutoDeploymentMode"] = (
-            capo_securityhub.types.auto_deployment_mode.serialize_json(
+            capo_securityhub.types.auto_deployment_mode._serialize_json(
                 value["auto_deployment_mode"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
         import capo_securityhub.types.cross_account_role_arn_list
 
         out["CrossAccountRoleArns"] = (
-            capo_securityhub.types.cross_account_role_arn_list.serialize_json(
+            capo_securityhub.types.cross_account_role_arn_list._serialize_json(
                 value["cross_account_role_arns"]
             )
         )
@@ -106,5 +106,5 @@ def serialize_json(value: CreateProviderDeploymentRequest) -> dict:
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     return out

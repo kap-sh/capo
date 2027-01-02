@@ -83,7 +83,7 @@ class CreateContainerFleetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
     out: dict = {}
     if "fleet_role_arn" in value:
         out["FleetRoleArn"] = value["fleet_role_arn"]
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.connection_port_range
 
         out["InstanceConnectionPortRange"] = (
-            capo_gamelift.types.connection_port_range.serialize_aws_json_1_1(
+            capo_gamelift.types.connection_port_range._serialize_aws_json_1_1(
                 value["instance_connection_port_range"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InstanceInboundPermissions"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._serialize_aws_json_1_1(
                 value["instance_inbound_permissions"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.container_fleet_billing_type
 
         out["BillingType"] = (
-            capo_gamelift.types.container_fleet_billing_type.serialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_billing_type._serialize_aws_json_1_1(
                 value["billing_type"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.location_configuration_list
 
         out["Locations"] = (
-            capo_gamelift.types.location_configuration_list.serialize_aws_json_1_1(
+            capo_gamelift.types.location_configuration_list._serialize_aws_json_1_1(
                 value["locations"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.metric_group_list
 
         out["MetricGroups"] = (
-            capo_gamelift.types.metric_group_list.serialize_aws_json_1_1(
+            capo_gamelift.types.metric_group_list._serialize_aws_json_1_1(
                 value["metric_groups"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._serialize_aws_json_1_1(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.game_session_creation_limit_policy
 
         out["GameSessionCreationLimitPolicy"] = (
-            capo_gamelift.types.game_session_creation_limit_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.game_session_creation_limit_policy._serialize_aws_json_1_1(
                 value["game_session_creation_limit_policy"]
             )
         )
@@ -163,19 +163,21 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.log_configuration
 
         out["LogConfiguration"] = (
-            capo_gamelift.types.log_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.log_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     if "player_gateway_mode" in value:
         import capo_gamelift.types.player_gateway_mode
 
         out["PlayerGatewayMode"] = (
-            capo_gamelift.types.player_gateway_mode.serialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_mode._serialize_aws_json_1_1(
                 value["player_gateway_mode"]
             )
         )
@@ -183,7 +185,7 @@ def serialize_aws_json_1_1(value: CreateContainerFleetInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateContainerFleetInput) -> dict:
+def _serialize_cbor(value: CreateContainerFleetInput) -> dict:
     out: dict = {}
     if "fleet_role_arn" in value:
         out["FleetRoleArn"] = value["fleet_role_arn"]
@@ -201,7 +203,7 @@ def serialize_cbor(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.connection_port_range
 
         out["InstanceConnectionPortRange"] = (
-            capo_gamelift.types.connection_port_range.serialize_cbor(
+            capo_gamelift.types.connection_port_range._serialize_cbor(
                 value["instance_connection_port_range"]
             )
         )
@@ -209,7 +211,7 @@ def serialize_cbor(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InstanceInboundPermissions"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
+            capo_gamelift.types.ip_permissions_list._serialize_cbor(
                 value["instance_inbound_permissions"]
             )
         )
@@ -223,7 +225,7 @@ def serialize_cbor(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.container_fleet_billing_type
 
         out["BillingType"] = (
-            capo_gamelift.types.container_fleet_billing_type.serialize_cbor(
+            capo_gamelift.types.container_fleet_billing_type._serialize_cbor(
                 value["billing_type"]
             )
         )
@@ -231,21 +233,21 @@ def serialize_cbor(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.location_configuration_list
 
         out["Locations"] = (
-            capo_gamelift.types.location_configuration_list.serialize_cbor(
+            capo_gamelift.types.location_configuration_list._serialize_cbor(
                 value["locations"]
             )
         )
     if "metric_groups" in value:
         import capo_gamelift.types.metric_group_list
 
-        out["MetricGroups"] = capo_gamelift.types.metric_group_list.serialize_cbor(
+        out["MetricGroups"] = capo_gamelift.types.metric_group_list._serialize_cbor(
             value["metric_groups"]
         )
     if "new_game_session_protection_policy" in value:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_cbor(
+            capo_gamelift.types.protection_policy._serialize_cbor(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -253,38 +255,38 @@ def serialize_cbor(value: CreateContainerFleetInput) -> dict:
         import capo_gamelift.types.game_session_creation_limit_policy
 
         out["GameSessionCreationLimitPolicy"] = (
-            capo_gamelift.types.game_session_creation_limit_policy.serialize_cbor(
+            capo_gamelift.types.game_session_creation_limit_policy._serialize_cbor(
                 value["game_session_creation_limit_policy"]
             )
         )
     if "log_configuration" in value:
         import capo_gamelift.types.log_configuration
 
-        out["LogConfiguration"] = capo_gamelift.types.log_configuration.serialize_cbor(
+        out["LogConfiguration"] = capo_gamelift.types.log_configuration._serialize_cbor(
             value["log_configuration"]
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     if "player_gateway_mode" in value:
         import capo_gamelift.types.player_gateway_mode
 
         out["PlayerGatewayMode"] = (
-            capo_gamelift.types.player_gateway_mode.serialize_cbor(
+            capo_gamelift.types.player_gateway_mode._serialize_cbor(
                 value["player_gateway_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateContainerFleetInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateContainerFleetInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_connection_port_range" in value:
         import capo_gamelift.types.connection_port_range
 
         out["instance_connection_port_range"] = (
-            capo_gamelift.types.connection_port_range.redact_sensitive(
+            capo_gamelift.types.connection_port_range._redact_sensitive(
                 value["instance_connection_port_range"]
             )
         )
@@ -292,7 +294,7 @@ def redact_sensitive(value: CreateContainerFleetInput) -> dict[str, Any]:
         import capo_gamelift.types.ip_permissions_list
 
         out["instance_inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["instance_inbound_permissions"]
             )
         )

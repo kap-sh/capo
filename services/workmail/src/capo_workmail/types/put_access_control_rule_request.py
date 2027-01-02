@@ -47,13 +47,13 @@ class PutAccessControlRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccessControlRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAccessControlRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_workmail.types.access_control_rule_effect
 
     out["Effect"] = (
-        capo_workmail.types.access_control_rule_effect.serialize_aws_json_1_1(
+        capo_workmail.types.access_control_rule_effect._serialize_aws_json_1_1(
             value["effect"]
         )
     )
@@ -61,37 +61,37 @@ def serialize_aws_json_1_1(value: PutAccessControlRuleRequest) -> dict:
     if "ip_ranges" in value:
         import capo_workmail.types.ip_range_list
 
-        out["IpRanges"] = capo_workmail.types.ip_range_list.serialize_aws_json_1_1(
+        out["IpRanges"] = capo_workmail.types.ip_range_list._serialize_aws_json_1_1(
             value["ip_ranges"]
         )
     if "not_ip_ranges" in value:
         import capo_workmail.types.ip_range_list
 
-        out["NotIpRanges"] = capo_workmail.types.ip_range_list.serialize_aws_json_1_1(
+        out["NotIpRanges"] = capo_workmail.types.ip_range_list._serialize_aws_json_1_1(
             value["not_ip_ranges"]
         )
     if "actions" in value:
         import capo_workmail.types.actions_list
 
-        out["Actions"] = capo_workmail.types.actions_list.serialize_aws_json_1_1(
+        out["Actions"] = capo_workmail.types.actions_list._serialize_aws_json_1_1(
             value["actions"]
         )
     if "not_actions" in value:
         import capo_workmail.types.actions_list
 
-        out["NotActions"] = capo_workmail.types.actions_list.serialize_aws_json_1_1(
+        out["NotActions"] = capo_workmail.types.actions_list._serialize_aws_json_1_1(
             value["not_actions"]
         )
     if "user_ids" in value:
         import capo_workmail.types.user_id_list
 
-        out["UserIds"] = capo_workmail.types.user_id_list.serialize_aws_json_1_1(
+        out["UserIds"] = capo_workmail.types.user_id_list._serialize_aws_json_1_1(
             value["user_ids"]
         )
     if "not_user_ids" in value:
         import capo_workmail.types.user_id_list
 
-        out["NotUserIds"] = capo_workmail.types.user_id_list.serialize_aws_json_1_1(
+        out["NotUserIds"] = capo_workmail.types.user_id_list._serialize_aws_json_1_1(
             value["not_user_ids"]
         )
     out["OrganizationId"] = value["organization_id"]
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: PutAccessControlRuleRequest) -> dict:
         import capo_workmail.types.impersonation_role_id_list
 
         out["ImpersonationRoleIds"] = (
-            capo_workmail.types.impersonation_role_id_list.serialize_aws_json_1_1(
+            capo_workmail.types.impersonation_role_id_list._serialize_aws_json_1_1(
                 value["impersonation_role_ids"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: PutAccessControlRuleRequest) -> dict:
         import capo_workmail.types.impersonation_role_id_list
 
         out["NotImpersonationRoleIds"] = (
-            capo_workmail.types.impersonation_role_id_list.serialize_aws_json_1_1(
+            capo_workmail.types.impersonation_role_id_list._serialize_aws_json_1_1(
                 value["not_impersonation_role_ids"]
             )
         )

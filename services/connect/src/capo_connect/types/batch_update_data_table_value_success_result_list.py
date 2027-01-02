@@ -11,7 +11,7 @@ BatchUpdateDataTableValueSuccessResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateDataTableValueSuccessResultList:
+def _deserialize_json(data: list) -> BatchUpdateDataTableValueSuccessResultList:
     import capo_connect.types.batch_update_data_table_value_success_result
 
     out: BatchUpdateDataTableValueSuccessResultList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchUpdateDataTableValueSuccessResultList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.batch_update_data_table_value_success_result.deserialize_json(
+            capo_connect.types.batch_update_data_table_value_success_result._deserialize_json(
                 item
             )
         )

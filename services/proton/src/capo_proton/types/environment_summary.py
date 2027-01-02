@@ -72,7 +72,7 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_deployment_attempted_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastDeploymentAttemptedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_deployment_succeeded_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastDeploymentSucceededAt"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
     return out
 
 
-def redact_sensitive(value: EnvironmentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

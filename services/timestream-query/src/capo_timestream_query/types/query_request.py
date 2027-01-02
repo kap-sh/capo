@@ -34,7 +34,7 @@ class QueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryRequest) -> dict:
+def _serialize_aws_json_1_0(value: QueryRequest) -> dict:
     out: dict = {}
     out["QueryString"] = value["query_string"]
     if "client_token" in value:
@@ -47,14 +47,14 @@ def serialize_aws_json_1_0(value: QueryRequest) -> dict:
         import capo_timestream_query.types.query_insights
 
         out["QueryInsights"] = (
-            capo_timestream_query.types.query_insights.serialize_aws_json_1_0(
+            capo_timestream_query.types.query_insights._serialize_aws_json_1_0(
                 value["query_insights"]
             )
         )
     return out
 
 
-def redact_sensitive(value: QueryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: QueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

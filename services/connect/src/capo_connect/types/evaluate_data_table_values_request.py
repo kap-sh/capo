@@ -29,12 +29,12 @@ class EvaluateDataTableValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateDataTableValuesRequest) -> dict:
+def _serialize_json(value: EvaluateDataTableValuesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.data_table_value_evaluation_set_list
 
     out["Values"] = (
-        capo_connect.types.data_table_value_evaluation_set_list.serialize_json(
+        capo_connect.types.data_table_value_evaluation_set_list._serialize_json(
             value["values"]
         )
     )

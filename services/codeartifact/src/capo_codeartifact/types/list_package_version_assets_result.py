@@ -34,12 +34,12 @@ class ListPackageVersionAssetsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackageVersionAssetsResult:
+def _deserialize_json(data: dict) -> ListPackageVersionAssetsResult:
     out: ListPackageVersionAssetsResult = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_codeartifact.types.package_format
 
-        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+        out["format"] = capo_codeartifact.types.package_format._deserialize_json(
             data["format"]
         )
     if data.get("namespace") is not None:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ListPackageVersionAssetsResult:
     if data.get("assets") is not None:
         import capo_codeartifact.types.asset_summary_list
 
-        out["assets"] = capo_codeartifact.types.asset_summary_list.deserialize_json(
+        out["assets"] = capo_codeartifact.types.asset_summary_list._deserialize_json(
             data["assets"]
         )
     return out

@@ -31,13 +31,13 @@ class GroundStationReservationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroundStationReservationListItem:
+def _deserialize_json(data: dict) -> GroundStationReservationListItem:
     out: GroundStationReservationListItem = {}  # type: ignore[typeddict-item]
     if data.get("reservationType") is not None:
         import capo_groundstation.types.reservation_type
 
         out["reservation_type"] = (
-            capo_groundstation.types.reservation_type.deserialize_json(
+            capo_groundstation.types.reservation_type._deserialize_json(
                 data["reservationType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GroundStationReservationListItem:
         import capo_groundstation.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["startTime"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GroundStationReservationListItem:
     if data.get("endTime") is not None:
         import capo_groundstation.types._prelude.timestamp
 
-        out["end_time"] = capo_groundstation.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_groundstation.types._prelude.timestamp._deserialize_json(
             data["endTime"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GroundStationReservationListItem:
         import capo_groundstation.types.reservation_details
 
         out["reservation_details"] = (
-            capo_groundstation.types.reservation_details.deserialize_json(
+            capo_groundstation.types.reservation_details._deserialize_json(
                 data["reservationDetails"]
             )
         )

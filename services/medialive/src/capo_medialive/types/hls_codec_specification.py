@@ -10,9 +10,9 @@ HlsCodecSpecification: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsCodecSpecification) -> str:
+def _serialize_json(value: HlsCodecSpecification) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsCodecSpecification:
+def _deserialize_json(data: str) -> HlsCodecSpecification:
     return cast(HlsCodecSpecification, data)

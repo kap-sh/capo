@@ -14,23 +14,23 @@ class AIBenchmarkNetworkConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkNetworkConfig) -> dict:
+def _serialize_aws_json_1_1(value: AIBenchmarkNetworkConfig) -> dict:
     out: dict = {}
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkNetworkConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AIBenchmarkNetworkConfig:
     out: AIBenchmarkNetworkConfig = {}  # type: ignore[typeddict-item]
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.vpc_config
 
-        out["vpc_config"] = capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     return out

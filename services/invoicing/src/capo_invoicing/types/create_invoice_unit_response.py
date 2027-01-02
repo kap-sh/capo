@@ -16,7 +16,7 @@ class CreateInvoiceUnitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateInvoiceUnitResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateInvoiceUnitResponse:
     out: CreateInvoiceUnitResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceUnitArn") is not None:
         out["invoice_unit_arn"] = data["InvoiceUnitArn"]

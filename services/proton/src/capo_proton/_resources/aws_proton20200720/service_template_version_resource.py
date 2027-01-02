@@ -106,7 +106,7 @@ class ServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_version_input
 
-            return capo_proton.types.create_service_template_version_input.redact_sensitive(
+            return capo_proton.types.create_service_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -115,11 +115,11 @@ class ServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_version_output
 
-            return capo_proton.types.create_service_template_version_output.redact_sensitive(
+            return capo_proton.types.create_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceTemplateVersion",
@@ -196,12 +196,12 @@ class ServiceTemplateVersionResource:
             import capo_proton.types.get_service_template_version_output
 
             return (
-                capo_proton.types.get_service_template_version_output.redact_sensitive(
+                capo_proton.types.get_service_template_version_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetServiceTemplateVersion", redact_output=_redact_output),
         )
@@ -277,7 +277,7 @@ class ServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_version_input
 
-            return capo_proton.types.update_service_template_version_input.redact_sensitive(
+            return capo_proton.types.update_service_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -286,11 +286,11 @@ class ServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_version_output
 
-            return capo_proton.types.update_service_template_version_output.redact_sensitive(
+            return capo_proton.types.update_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceTemplateVersion",
@@ -366,11 +366,11 @@ class ServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_template_version_output
 
-            return capo_proton.types.delete_service_template_version_output.redact_sensitive(
+            return capo_proton.types.delete_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteServiceTemplateVersion", redact_output=_redact_output
@@ -439,11 +439,11 @@ class ServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_template_versions_output
 
-            return capo_proton.types.list_service_template_versions_output.redact_sensitive(
+            return capo_proton.types.list_service_template_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListServiceTemplateVersions", redact_output=_redact_output
@@ -532,7 +532,7 @@ class AsyncServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_version_input
 
-            return capo_proton.types.create_service_template_version_input.redact_sensitive(
+            return capo_proton.types.create_service_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -541,11 +541,11 @@ class AsyncServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_version_output
 
-            return capo_proton.types.create_service_template_version_output.redact_sensitive(
+            return capo_proton.types.create_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceTemplateVersion",
@@ -623,12 +623,12 @@ class AsyncServiceTemplateVersionResource:
             import capo_proton.types.get_service_template_version_output
 
             return (
-                capo_proton.types.get_service_template_version_output.redact_sensitive(
+                capo_proton.types.get_service_template_version_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetServiceTemplateVersion", redact_output=_redact_output),
         )
@@ -705,7 +705,7 @@ class AsyncServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_version_input
 
-            return capo_proton.types.update_service_template_version_input.redact_sensitive(
+            return capo_proton.types.update_service_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -714,11 +714,11 @@ class AsyncServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_version_output
 
-            return capo_proton.types.update_service_template_version_output.redact_sensitive(
+            return capo_proton.types.update_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceTemplateVersion",
@@ -795,11 +795,11 @@ class AsyncServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_template_version_output
 
-            return capo_proton.types.delete_service_template_version_output.redact_sensitive(
+            return capo_proton.types.delete_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteServiceTemplateVersion", redact_output=_redact_output
@@ -869,11 +869,11 @@ class AsyncServiceTemplateVersionResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_template_versions_output
 
-            return capo_proton.types.list_service_template_versions_output.redact_sensitive(
+            return capo_proton.types.list_service_template_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListServiceTemplateVersions", redact_output=_redact_output

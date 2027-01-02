@@ -25,13 +25,13 @@ class TranscriptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
     out: TranscriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_transcribe.types.transcribe_audio_metadata
 
         out["metadata"] = (
-            capo_transcribe.types.transcribe_audio_metadata.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcribe_audio_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
         import capo_transcribe.types.transcribe_audio_results
 
         out["results"] = (
-            capo_transcribe.types.transcribe_audio_results.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcribe_audio_results._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
         import capo_transcribe.types.transcribe_audio_results
 
         out["redacted_results"] = (
-            capo_transcribe.types.transcribe_audio_results.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcribe_audio_results._deserialize_aws_json_1_1(
                 data["RedactedResults"]
             )
         )
@@ -55,13 +55,13 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TranscriptResponse:
+def _deserialize_cbor(data: dict) -> TranscriptResponse:
     out: TranscriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_transcribe.types.transcribe_audio_metadata
 
         out["metadata"] = (
-            capo_transcribe.types.transcribe_audio_metadata.deserialize_cbor(
+            capo_transcribe.types.transcribe_audio_metadata._deserialize_cbor(
                 data["Metadata"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> TranscriptResponse:
         import capo_transcribe.types.transcribe_audio_results
 
         out["results"] = (
-            capo_transcribe.types.transcribe_audio_results.deserialize_cbor(
+            capo_transcribe.types.transcribe_audio_results._deserialize_cbor(
                 data["Results"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> TranscriptResponse:
         import capo_transcribe.types.transcribe_audio_results
 
         out["redacted_results"] = (
-            capo_transcribe.types.transcribe_audio_results.deserialize_cbor(
+            capo_transcribe.types.transcribe_audio_results._deserialize_cbor(
                 data["RedactedResults"]
             )
         )

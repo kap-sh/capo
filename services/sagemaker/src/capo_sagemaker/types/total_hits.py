@@ -17,14 +17,14 @@ class TotalHits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TotalHits:
+def _deserialize_aws_json_1_1(data: dict) -> TotalHits:
     out: TotalHits = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     if data.get("Relation") is not None:
         import capo_sagemaker.types.relation
 
-        out["relation"] = capo_sagemaker.types.relation.deserialize_aws_json_1_1(
+        out["relation"] = capo_sagemaker.types.relation._deserialize_aws_json_1_1(
             data["Relation"]
         )
     return out

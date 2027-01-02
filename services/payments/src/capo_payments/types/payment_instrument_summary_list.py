@@ -11,7 +11,7 @@ PaymentInstrumentSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PaymentInstrumentSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> PaymentInstrumentSummaryList:
     import capo_payments.types.payment_instrument_summary
 
     out: PaymentInstrumentSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> PaymentInstrumentSummaryList:
         if item is None:
             continue
         out.append(
-            capo_payments.types.payment_instrument_summary.deserialize_aws_json_1_0(
+            capo_payments.types.payment_instrument_summary._deserialize_aws_json_1_0(
                 item
             )
         )

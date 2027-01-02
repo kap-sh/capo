@@ -26,13 +26,13 @@ class CreateTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateRequest) -> dict:
+def _serialize_json(value: CreateTemplateRequest) -> dict:
     out: dict = {}
     out["ConnectorArn"] = value["connector_arn"]
     out["Name"] = value["name"]
     import capo_pca_connector_ad.types.template_definition
 
-    out["Definition"] = capo_pca_connector_ad.types.template_definition.serialize_json(
+    out["Definition"] = capo_pca_connector_ad.types.template_definition._serialize_json(
         value["definition"]
     )
     if "client_token" in value:
@@ -40,5 +40,5 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
     if "tags" in value:
         import capo_pca_connector_ad.types.tags
 
-        out["Tags"] = capo_pca_connector_ad.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_pca_connector_ad.types.tags._serialize_json(value["tags"])
     return out

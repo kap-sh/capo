@@ -16,26 +16,26 @@ class GetDataAutomationLibraryEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataAutomationLibraryEntityResponse:
+def _deserialize_json(data: dict) -> GetDataAutomationLibraryEntityResponse:
     out: GetDataAutomationLibraryEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entity") is not None:
         import capo_bedrock_data_automation.types.entity_details
 
         out["entity"] = (
-            capo_bedrock_data_automation.types.entity_details.deserialize_json(
+            capo_bedrock_data_automation.types.entity_details._deserialize_json(
                 data["entity"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDataAutomationLibraryEntityResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDataAutomationLibraryEntityResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entity" in value:
         import capo_bedrock_data_automation.types.entity_details
 
         out["entity"] = (
-            capo_bedrock_data_automation.types.entity_details.redact_sensitive(
+            capo_bedrock_data_automation.types.entity_details._redact_sensitive(
                 value["entity"]
             )
         )

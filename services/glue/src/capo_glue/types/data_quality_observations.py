@@ -11,18 +11,18 @@ DataQualityObservations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityObservations) -> list:
+def _serialize_aws_json_1_1(value: DataQualityObservations) -> list:
     import capo_glue.types.data_quality_observation
 
     out: list = []
     for item in value:
         out.append(
-            capo_glue.types.data_quality_observation.serialize_aws_json_1_1(item)
+            capo_glue.types.data_quality_observation._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DataQualityObservations:
+def _deserialize_aws_json_1_1(data: list) -> DataQualityObservations:
     import capo_glue.types.data_quality_observation
 
     out: DataQualityObservations = []
@@ -30,15 +30,15 @@ def deserialize_aws_json_1_1(data: list) -> DataQualityObservations:
         if item is None:
             continue
         out.append(
-            capo_glue.types.data_quality_observation.deserialize_aws_json_1_1(item)
+            capo_glue.types.data_quality_observation._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: DataQualityObservations) -> list[Any]:
+def _redact_sensitive(value: DataQualityObservations) -> list[Any]:
     import capo_glue.types.data_quality_observation
 
     return [
-        capo_glue.types.data_quality_observation.redact_sensitive(item)
+        capo_glue.types.data_quality_observation._redact_sensitive(item)
         for item in value
     ]

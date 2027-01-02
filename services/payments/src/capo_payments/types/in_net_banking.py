@@ -17,7 +17,7 @@ class InNetBanking(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InNetBanking:
+def _deserialize_aws_json_1_0(data: dict) -> InNetBanking:
     out: InNetBanking = {}  # type: ignore[typeddict-item]
     if data.get("bankCode") is not None:
         out["bank_code"] = data["bankCode"]

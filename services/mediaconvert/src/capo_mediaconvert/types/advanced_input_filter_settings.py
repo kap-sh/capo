@@ -21,13 +21,13 @@ class AdvancedInputFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedInputFilterSettings) -> dict:
+def _serialize_json(value: AdvancedInputFilterSettings) -> dict:
     out: dict = {}
     if "add_texture" in value:
         import capo_mediaconvert.types.advanced_input_filter_add_texture
 
         out["addTexture"] = (
-            capo_mediaconvert.types.advanced_input_filter_add_texture.serialize_json(
+            capo_mediaconvert.types.advanced_input_filter_add_texture._serialize_json(
                 value["add_texture"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AdvancedInputFilterSettings) -> dict:
         import capo_mediaconvert.types.advanced_input_filter_sharpen
 
         out["sharpening"] = (
-            capo_mediaconvert.types.advanced_input_filter_sharpen.serialize_json(
+            capo_mediaconvert.types.advanced_input_filter_sharpen._serialize_json(
                 value["sharpening"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdvancedInputFilterSettings:
+def _deserialize_json(data: dict) -> AdvancedInputFilterSettings:
     out: AdvancedInputFilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("addTexture") is not None:
         import capo_mediaconvert.types.advanced_input_filter_add_texture
 
         out["add_texture"] = (
-            capo_mediaconvert.types.advanced_input_filter_add_texture.deserialize_json(
+            capo_mediaconvert.types.advanced_input_filter_add_texture._deserialize_json(
                 data["addTexture"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AdvancedInputFilterSettings:
         import capo_mediaconvert.types.advanced_input_filter_sharpen
 
         out["sharpening"] = (
-            capo_mediaconvert.types.advanced_input_filter_sharpen.deserialize_json(
+            capo_mediaconvert.types.advanced_input_filter_sharpen._deserialize_json(
                 data["sharpening"]
             )
         )

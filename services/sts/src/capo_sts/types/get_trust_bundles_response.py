@@ -18,13 +18,13 @@ class GetTrustBundlesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTrustBundlesResponse:
+def _deserialize_query(el: Element) -> GetTrustBundlesResponse:
     out: GetTrustBundlesResponse = {}  # type: ignore[typeddict-item]
     child_trust_bundles = el.find("TrustBundles")
     if child_trust_bundles is not None:
         import capo_sts.types.trust_bundle_list_type
 
-        out["trust_bundles"] = capo_sts.types.trust_bundle_list_type.deserialize_query(
+        out["trust_bundles"] = capo_sts.types.trust_bundle_list_type._deserialize_query(
             child_trust_bundles
         )
     return out

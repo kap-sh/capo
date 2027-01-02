@@ -14,7 +14,7 @@ class DescribeSubscribedWorkteamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSubscribedWorkteamRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSubscribedWorkteamRequest) -> dict:
     out: dict = {}
     if "workteam_arn" in value:
         out["WorkteamArn"] = value["workteam_arn"]

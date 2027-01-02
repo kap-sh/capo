@@ -24,7 +24,7 @@ class Timing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Timing:
+def _deserialize_json(data: dict) -> Timing:
     out: Timing = {}  # type: ignore[typeddict-item]
     if data.get("SubmitTimeMillis") is not None:
         out["submit_time_millis"] = data["SubmitTimeMillis"]

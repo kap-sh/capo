@@ -11,7 +11,7 @@ OrganizationalReportSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrganizationalReportSummaryList:
+def _deserialize_json(data: list) -> OrganizationalReportSummaryList:
     import capo_wellarchitected.types.organizational_report_summary
 
     out: OrganizationalReportSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OrganizationalReportSummaryList:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.organizational_report_summary.deserialize_json(
+            capo_wellarchitected.types.organizational_report_summary._deserialize_json(
                 item
             )
         )

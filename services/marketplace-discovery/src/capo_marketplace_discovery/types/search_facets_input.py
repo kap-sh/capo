@@ -30,7 +30,7 @@ class SearchFacetsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFacetsInput) -> dict:
+def _serialize_json(value: SearchFacetsInput) -> dict:
     out: dict = {}
     if "locale" in value:
         out["locale"] = value["locale"]
@@ -40,7 +40,7 @@ def serialize_json(value: SearchFacetsInput) -> dict:
         import capo_marketplace_discovery.types.search_filter_list
 
         out["filters"] = (
-            capo_marketplace_discovery.types.search_filter_list.serialize_json(
+            capo_marketplace_discovery.types.search_filter_list._serialize_json(
                 value["filters"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: SearchFacetsInput) -> dict:
         import capo_marketplace_discovery.types.facet_type_list
 
         out["facetTypes"] = (
-            capo_marketplace_discovery.types.facet_type_list.serialize_json(
+            capo_marketplace_discovery.types.facet_type_list._serialize_json(
                 value["facet_types"]
             )
         )

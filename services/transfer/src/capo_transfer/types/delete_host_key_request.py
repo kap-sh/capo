@@ -17,7 +17,7 @@ class DeleteHostKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteHostKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteHostKeyRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     out["HostKeyId"] = value["host_key_id"]

@@ -14,13 +14,13 @@ class PartnerThreatProtectionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartnerThreatProtectionConfig) -> dict:
+def _serialize_aws_json_1_1(value: PartnerThreatProtectionConfig) -> dict:
     out: dict = {}
     out["Partner"] = value["partner"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PartnerThreatProtectionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerThreatProtectionConfig:
     out: PartnerThreatProtectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Partner") is not None:
         out["partner"] = data["Partner"]

@@ -19,13 +19,13 @@ class ListEntityRecognizerSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizerSummariesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizerSummariesResponse:
     out: ListEntityRecognizerSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerSummariesList") is not None:
         import capo_comprehend.types.entity_recognizer_summaries_list
 
         out["entity_recognizer_summaries_list"] = (
-            capo_comprehend.types.entity_recognizer_summaries_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_summaries_list._deserialize_aws_json_1_1(
                 data["EntityRecognizerSummariesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizerSummariesRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEntityRecognizerSummariesResponse:
+def _deserialize_cbor(data: dict) -> ListEntityRecognizerSummariesResponse:
     out: ListEntityRecognizerSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerSummariesList") is not None:
         import capo_comprehend.types.entity_recognizer_summaries_list
 
         out["entity_recognizer_summaries_list"] = (
-            capo_comprehend.types.entity_recognizer_summaries_list.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_summaries_list._deserialize_cbor(
                 data["EntityRecognizerSummariesList"]
             )
         )

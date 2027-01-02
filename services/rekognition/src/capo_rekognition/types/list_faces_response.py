@@ -19,12 +19,12 @@ class ListFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFacesResponse:
     out: ListFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Faces") is not None:
         import capo_rekognition.types.face_list
 
-        out["faces"] = capo_rekognition.types.face_list.deserialize_aws_json_1_1(
+        out["faces"] = capo_rekognition.types.face_list._deserialize_aws_json_1_1(
             data["Faces"]
         )
     if data.get("NextToken") is not None:

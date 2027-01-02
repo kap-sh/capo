@@ -6,5 +6,5 @@ SearchableQueueType: TypeAlias = Literal["STANDARD",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableQueueType) -> str:
+def _serialize_json(value: SearchableQueueType) -> str:
     return value

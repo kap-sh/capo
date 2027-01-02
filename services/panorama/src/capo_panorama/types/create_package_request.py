@@ -17,11 +17,11 @@ class CreatePackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageRequest) -> dict:
+def _serialize_json(value: CreatePackageRequest) -> dict:
     out: dict = {}
     out["PackageName"] = value["package_name"]
     if "tags" in value:
         import capo_panorama.types.tag_map
 
-        out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_panorama.types.tag_map._serialize_json(value["tags"])
     return out

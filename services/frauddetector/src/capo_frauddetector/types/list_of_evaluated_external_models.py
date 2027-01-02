@@ -11,7 +11,7 @@ ListOfEvaluatedExternalModels: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfEvaluatedExternalModels:
+def _deserialize_aws_json_1_1(data: list) -> ListOfEvaluatedExternalModels:
     import capo_frauddetector.types.evaluated_external_model
 
     out: ListOfEvaluatedExternalModels = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> ListOfEvaluatedExternalModels:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.evaluated_external_model.deserialize_aws_json_1_1(
+            capo_frauddetector.types.evaluated_external_model._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListOfEvaluatedExternalModels) -> list[Any]:
+def _redact_sensitive(value: ListOfEvaluatedExternalModels) -> list[Any]:
     import capo_frauddetector.types.evaluated_external_model
 
     return [
-        capo_frauddetector.types.evaluated_external_model.redact_sensitive(item)
+        capo_frauddetector.types.evaluated_external_model._redact_sensitive(item)
         for item in value
     ]

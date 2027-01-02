@@ -8,6 +8,6 @@ class GetOrganizationAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOrganizationAdminAccountRequest) -> dict:
+def _serialize_json(value: GetOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     return out

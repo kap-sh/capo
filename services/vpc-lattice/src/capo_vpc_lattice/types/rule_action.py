@@ -26,7 +26,7 @@ RuleAction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleAction) -> dict:
+def _serialize_json(value: RuleAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_vpc_lattice.types.forward_action
 
         return {
-            "forward": capo_vpc_lattice.types.forward_action.serialize_json(
+            "forward": capo_vpc_lattice.types.forward_action._serialize_json(
                 value["forward"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: RuleAction) -> dict:
         import capo_vpc_lattice.types.fixed_response_action
 
         return {
-            "fixedResponse": capo_vpc_lattice.types.fixed_response_action.serialize_json(
+            "fixedResponse": capo_vpc_lattice.types.fixed_response_action._serialize_json(
                 value["fixedResponse"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: RuleAction) -> dict:
         raise SerializationError("RuleAction: no variant present")
 
 
-def deserialize_json(data: dict) -> RuleAction:
+def _deserialize_json(data: dict) -> RuleAction:
     if data.get("forward") is not None:
         import capo_vpc_lattice.types.forward_action
 
         return {
-            "forward": capo_vpc_lattice.types.forward_action.deserialize_json(
+            "forward": capo_vpc_lattice.types.forward_action._deserialize_json(
                 data["forward"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> RuleAction:
         import capo_vpc_lattice.types.fixed_response_action
 
         return {
-            "fixedResponse": capo_vpc_lattice.types.fixed_response_action.deserialize_json(
+            "fixedResponse": capo_vpc_lattice.types.fixed_response_action._deserialize_json(
                 data["fixedResponse"]
             )
         }

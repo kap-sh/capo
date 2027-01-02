@@ -23,7 +23,7 @@ TaskConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskConfiguration) -> dict:
+def _serialize_json(value: TaskConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TaskConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: TaskConfiguration) -> dict:
         import capo_iotsitewise.types.container_task_configuration
 
         return {
-            "containerTaskConfiguration": capo_iotsitewise.types.container_task_configuration.serialize_json(
+            "containerTaskConfiguration": capo_iotsitewise.types.container_task_configuration._serialize_json(
                 value["containerTaskConfiguration"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: TaskConfiguration) -> dict:
         raise SerializationError("TaskConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> TaskConfiguration:
+def _deserialize_json(data: dict) -> TaskConfiguration:
     if data.get("containerTaskConfiguration") is not None:
         import capo_iotsitewise.types.container_task_configuration
 
         return {
-            "containerTaskConfiguration": capo_iotsitewise.types.container_task_configuration.deserialize_json(
+            "containerTaskConfiguration": capo_iotsitewise.types.container_task_configuration._deserialize_json(
                 data["containerTaskConfiguration"]
             )
         }
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> TaskConfiguration:
         raise DeserializationError("TaskConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: TaskConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TaskConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "containerTaskConfiguration" in value:
         import capo_iotsitewise.types.container_task_configuration
 
         out["containerTaskConfiguration"] = (
-            capo_iotsitewise.types.container_task_configuration.redact_sensitive(
+            capo_iotsitewise.types.container_task_configuration._redact_sensitive(
                 value["containerTaskConfiguration"]
             )
         )

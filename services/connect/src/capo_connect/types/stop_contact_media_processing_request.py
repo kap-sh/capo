@@ -17,7 +17,7 @@ class StopContactMediaProcessingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopContactMediaProcessingRequest) -> dict:
+def _serialize_json(value: StopContactMediaProcessingRequest) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["InstanceId"] = value["instance_id"]

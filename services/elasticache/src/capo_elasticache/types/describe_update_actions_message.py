@@ -51,7 +51,7 @@ class DescribeUpdateActionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeUpdateActionsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -62,13 +62,13 @@ def serialize_query(
     if "replication_group_ids" in value:
         import capo_elasticache.types.replication_group_id_list
 
-        capo_elasticache.types.replication_group_id_list.serialize_query(
+        capo_elasticache.types.replication_group_id_list._serialize_query(
             value["replication_group_ids"], pairs, f"{key_prefix}ReplicationGroupIds"
         )
     if "cache_cluster_ids" in value:
         import capo_elasticache.types.cache_cluster_id_list
 
-        capo_elasticache.types.cache_cluster_id_list.serialize_query(
+        capo_elasticache.types.cache_cluster_id_list._serialize_query(
             value["cache_cluster_ids"], pairs, f"{key_prefix}CacheClusterIds"
         )
     if "engine" in value:
@@ -76,13 +76,13 @@ def serialize_query(
     if "service_update_status" in value:
         import capo_elasticache.types.service_update_status_list
 
-        capo_elasticache.types.service_update_status_list.serialize_query(
+        capo_elasticache.types.service_update_status_list._serialize_query(
             value["service_update_status"], pairs, f"{key_prefix}ServiceUpdateStatus"
         )
     if "service_update_time_range" in value:
         import capo_elasticache.types.time_range_filter
 
-        capo_elasticache.types.time_range_filter.serialize_query(
+        capo_elasticache.types.time_range_filter._serialize_query(
             value["service_update_time_range"],
             pairs,
             f"{key_prefix}ServiceUpdateTimeRange",
@@ -90,7 +90,7 @@ def serialize_query(
     if "update_action_status" in value:
         import capo_elasticache.types.update_action_status_list
 
-        capo_elasticache.types.update_action_status_list.serialize_query(
+        capo_elasticache.types.update_action_status_list._serialize_query(
             value["update_action_status"], pairs, f"{key_prefix}UpdateActionStatus"
         )
     if "show_node_level_update_status" in value:

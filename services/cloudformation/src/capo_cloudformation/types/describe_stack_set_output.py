@@ -16,13 +16,13 @@ class DescribeStackSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStackSetOutput:
+def _deserialize_query(el: Element) -> DescribeStackSetOutput:
     out: DescribeStackSetOutput = {}  # type: ignore[typeddict-item]
     child_stack_set = el.find("StackSet")
     if child_stack_set is not None:
         import capo_cloudformation.types.stack_set
 
-        out["stack_set"] = capo_cloudformation.types.stack_set.deserialize_query(
+        out["stack_set"] = capo_cloudformation.types.stack_set._deserialize_query(
             child_stack_set
         )
     return out

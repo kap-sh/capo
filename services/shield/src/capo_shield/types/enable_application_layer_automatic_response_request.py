@@ -17,24 +17,24 @@ class EnableApplicationLayerAutomaticResponseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: EnableApplicationLayerAutomaticResponseRequest,
 ) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_shield.types.response_action
 
-    out["Action"] = capo_shield.types.response_action.serialize_aws_json_1_1(
+    out["Action"] = capo_shield.types.response_action._serialize_aws_json_1_1(
         value["action"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnableApplicationLayerAutomaticResponseRequest) -> dict:
+def _serialize_cbor(value: EnableApplicationLayerAutomaticResponseRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_shield.types.response_action
 
-    out["Action"] = capo_shield.types.response_action.serialize_cbor(value["action"])
+    out["Action"] = capo_shield.types.response_action._serialize_cbor(value["action"])
     return out

@@ -16,23 +16,23 @@ class AttachmentInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentInputEvent) -> dict:
+def _serialize_json(value: AttachmentInputEvent) -> dict:
     out: dict = {}
     if "attachment" in value:
         import capo_qbusiness.types.attachment_input
 
-        out["attachment"] = capo_qbusiness.types.attachment_input.serialize_json(
+        out["attachment"] = capo_qbusiness.types.attachment_input._serialize_json(
             value["attachment"]
         )
     return out
 
 
-def serialize_event_json(value: AttachmentInputEvent) -> bytes:
+def _serialize_event_json(value: AttachmentInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "attachmentEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

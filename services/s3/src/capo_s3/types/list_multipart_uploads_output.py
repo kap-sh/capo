@@ -53,7 +53,7 @@ class ListMultipartUploadsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListMultipartUploadsOutput:
+def _deserialize_xml(el: Element) -> ListMultipartUploadsOutput:
     out: ListMultipartUploadsOutput = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:
@@ -85,20 +85,20 @@ def deserialize_xml(el: Element) -> ListMultipartUploadsOutput:
     if el.find("Upload") is not None:
         import capo_s3.types.multipart_upload_list
 
-        out["uploads"] = capo_s3.types.multipart_upload_list.deserialize_xml_flat(
+        out["uploads"] = capo_s3.types.multipart_upload_list._deserialize_xml_flat(
             el, "Upload"
         )
     if el.find("CommonPrefixes") is not None:
         import capo_s3.types.common_prefix_list
 
-        out["common_prefixes"] = capo_s3.types.common_prefix_list.deserialize_xml_flat(
+        out["common_prefixes"] = capo_s3.types.common_prefix_list._deserialize_xml_flat(
             el, "CommonPrefixes"
         )
     child_encoding_type = el.find("EncodingType")
     if child_encoding_type is not None:
         import capo_s3.types.encoding_type
 
-        out["encoding_type"] = capo_s3.types.encoding_type.deserialize_xml(
+        out["encoding_type"] = capo_s3.types.encoding_type._deserialize_xml(
             child_encoding_type
         )
     return out

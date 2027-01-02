@@ -19,7 +19,7 @@ class BlueprintItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueprintItem) -> dict:
+def _serialize_aws_json_1_1(value: BlueprintItem) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "blueprint_version" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: BlueprintItem) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlueprintItem:
+def _deserialize_aws_json_1_1(data: dict) -> BlueprintItem:
     out: BlueprintItem = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
         out["blueprint_arn"] = data["BlueprintArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlueprintItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlueprintItem) -> dict:
+def _serialize_cbor(value: BlueprintItem) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "blueprint_version" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: BlueprintItem) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> BlueprintItem:
+def _deserialize_cbor(data: dict) -> BlueprintItem:
     out: BlueprintItem = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
         out["blueprint_arn"] = data["BlueprintArn"]

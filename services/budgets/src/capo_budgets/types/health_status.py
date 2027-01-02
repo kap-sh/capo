@@ -23,19 +23,19 @@ class HealthStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HealthStatus) -> dict:
+def _serialize_aws_json_1_1(value: HealthStatus) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_budgets.types.health_status_value
 
-        out["Status"] = capo_budgets.types.health_status_value.serialize_aws_json_1_1(
+        out["Status"] = capo_budgets.types.health_status_value._serialize_aws_json_1_1(
             value["status"]
         )
     if "status_reason" in value:
         import capo_budgets.types.health_status_reason
 
         out["StatusReason"] = (
-            capo_budgets.types.health_status_reason.serialize_aws_json_1_1(
+            capo_budgets.types.health_status_reason._serialize_aws_json_1_1(
                 value["status_reason"]
             )
         )
@@ -43,26 +43,28 @@ def serialize_aws_json_1_1(value: HealthStatus) -> dict:
         import capo_budgets.types.generic_timestamp
 
         out["LastUpdatedTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._serialize_aws_json_1_1(
                 value["last_updated_time"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HealthStatus:
+def _deserialize_aws_json_1_1(data: dict) -> HealthStatus:
     out: HealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_budgets.types.health_status_value
 
-        out["status"] = capo_budgets.types.health_status_value.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_budgets.types.health_status_value._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("StatusReason") is not None:
         import capo_budgets.types.health_status_reason
 
         out["status_reason"] = (
-            capo_budgets.types.health_status_reason.deserialize_aws_json_1_1(
+            capo_budgets.types.health_status_reason._deserialize_aws_json_1_1(
                 data["StatusReason"]
             )
         )
@@ -70,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> HealthStatus:
         import capo_budgets.types.generic_timestamp
 
         out["last_updated_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )

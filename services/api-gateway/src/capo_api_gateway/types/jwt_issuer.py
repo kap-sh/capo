@@ -24,21 +24,21 @@ class JwtIssuer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JwtIssuer:
+def _deserialize_json(data: dict) -> JwtIssuer:
     out: JwtIssuer = {}  # type: ignore[typeddict-item]
     if data.get("issuer") is not None:
         out["issuer"] = data["issuer"]
     if data.get("audiences") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["audiences"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["audiences"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["audiences"]
         )
     if data.get("additionalClaims") is not None:
         import capo_api_gateway.types.list_of_jwt_additional_claim
 
         out["additional_claims"] = (
-            capo_api_gateway.types.list_of_jwt_additional_claim.deserialize_json(
+            capo_api_gateway.types.list_of_jwt_additional_claim._deserialize_json(
                 data["additionalClaims"]
             )
         )

@@ -17,12 +17,14 @@ class WorkerAttributeCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerAttributeCapability) -> dict:
+def _serialize_json(value: WorkerAttributeCapability) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_deadline.types.attribute_capability_values_list
 
-    out["values"] = capo_deadline.types.attribute_capability_values_list.serialize_json(
-        value["values"]
+    out["values"] = (
+        capo_deadline.types.attribute_capability_values_list._serialize_json(
+            value["values"]
+        )
     )
     return out

@@ -17,18 +17,18 @@ class AttributeNameAndValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeNameAndValue) -> dict:
+def _serialize_json(value: AttributeNameAndValue) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_clouddirectory.types.typed_attribute_value
 
-    out["Value"] = capo_clouddirectory.types.typed_attribute_value.serialize_json(
+    out["Value"] = capo_clouddirectory.types.typed_attribute_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AttributeNameAndValue:
+def _deserialize_json(data: dict) -> AttributeNameAndValue:
     out: AttributeNameAndValue = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -37,8 +37,10 @@ def deserialize_json(data: dict) -> AttributeNameAndValue:
     if data.get("Value") is not None:
         import capo_clouddirectory.types.typed_attribute_value
 
-        out["value"] = capo_clouddirectory.types.typed_attribute_value.deserialize_json(
-            data["Value"]
+        out["value"] = (
+            capo_clouddirectory.types.typed_attribute_value._deserialize_json(
+                data["Value"]
+            )
         )
     else:
         out["value"] = {"$unknown": {"name": ""}}

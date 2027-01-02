@@ -31,7 +31,7 @@ class CapacityReservationInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationInfo:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationInfo:
     out: CapacityReservationInfo = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationInfo:
         import capo_ec2.types.capacity_reservation_tenancy
 
         out["tenancy"] = (
-            capo_ec2.types.capacity_reservation_tenancy.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_tenancy._deserialize_ec2_query(
                 child_tenancy
             )
         )

@@ -24,32 +24,32 @@ class UpdateBackendAuthForgotPasswordConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthForgotPasswordConfig) -> dict:
+def _serialize_json(value: UpdateBackendAuthForgotPasswordConfig) -> dict:
     out: dict = {}
     if "delivery_method" in value:
         import capo_amplifybackend.types.delivery_method
 
         out["deliveryMethod"] = (
-            capo_amplifybackend.types.delivery_method.serialize_json(
+            capo_amplifybackend.types.delivery_method._serialize_json(
                 value["delivery_method"]
             )
         )
     if "email_settings" in value:
         import capo_amplifybackend.types.email_settings
 
-        out["emailSettings"] = capo_amplifybackend.types.email_settings.serialize_json(
+        out["emailSettings"] = capo_amplifybackend.types.email_settings._serialize_json(
             value["email_settings"]
         )
     if "sms_settings" in value:
         import capo_amplifybackend.types.sms_settings
 
-        out["smsSettings"] = capo_amplifybackend.types.sms_settings.serialize_json(
+        out["smsSettings"] = capo_amplifybackend.types.sms_settings._serialize_json(
             value["sms_settings"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateBackendAuthForgotPasswordConfig) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBackendAuthForgotPasswordConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_settings" in value:
         out["email_settings"] = "*** Sensitive Data Redacted ***"

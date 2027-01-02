@@ -17,18 +17,18 @@ class TagCollection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCollection) -> dict:
+def _serialize_json(value: TagCollection) -> dict:
     out: dict = {}
     out["AppBoundaryKey"] = value["app_boundary_key"]
     import capo_devops_guru.types.tag_values
 
-    out["TagValues"] = capo_devops_guru.types.tag_values.serialize_json(
+    out["TagValues"] = capo_devops_guru.types.tag_values._serialize_json(
         value["tag_values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TagCollection:
+def _deserialize_json(data: dict) -> TagCollection:
     out: TagCollection = {}  # type: ignore[typeddict-item]
     if data.get("AppBoundaryKey") is not None:
         out["app_boundary_key"] = data["AppBoundaryKey"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> TagCollection:
     if data.get("TagValues") is not None:
         import capo_devops_guru.types.tag_values
 
-        out["tag_values"] = capo_devops_guru.types.tag_values.deserialize_json(
+        out["tag_values"] = capo_devops_guru.types.tag_values._deserialize_json(
             data["TagValues"]
         )
     else:

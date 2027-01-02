@@ -27,13 +27,13 @@ class InferSNOMEDCTResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
+def _deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
     out: InferSNOMEDCTResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.snomedct_entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.snomedct_entity_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_entity_list._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
         import capo_comprehendmedical.types.snomedct_details
 
         out["snomedct_details"] = (
-            capo_comprehendmedical.types.snomedct_details.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_details._deserialize_aws_json_1_1(
                 data["SNOMEDCTDetails"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
         import capo_comprehendmedical.types.characters
 
         out["characters"] = (
-            capo_comprehendmedical.types.characters.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.characters._deserialize_aws_json_1_1(
                 data["Characters"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InferSNOMEDCTResponse:
+def _deserialize_cbor(data: dict) -> InferSNOMEDCTResponse:
     out: InferSNOMEDCTResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.snomedct_entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.snomedct_entity_list.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_entity_list._deserialize_cbor(
                 data["Entities"]
             )
         )
@@ -83,14 +83,14 @@ def deserialize_cbor(data: dict) -> InferSNOMEDCTResponse:
         import capo_comprehendmedical.types.snomedct_details
 
         out["snomedct_details"] = (
-            capo_comprehendmedical.types.snomedct_details.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_details._deserialize_cbor(
                 data["SNOMEDCTDetails"]
             )
         )
     if data.get("Characters") is not None:
         import capo_comprehendmedical.types.characters
 
-        out["characters"] = capo_comprehendmedical.types.characters.deserialize_cbor(
+        out["characters"] = capo_comprehendmedical.types.characters._deserialize_cbor(
             data["Characters"]
         )
     return out

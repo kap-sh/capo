@@ -19,13 +19,13 @@ class TechnicalCueSegment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TechnicalCueSegment:
+def _deserialize_aws_json_1_1(data: dict) -> TechnicalCueSegment:
     out: TechnicalCueSegment = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_rekognition.types.technical_cue_type
 
         out["type"] = (
-            capo_rekognition.types.technical_cue_type.deserialize_aws_json_1_1(
+            capo_rekognition.types.technical_cue_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

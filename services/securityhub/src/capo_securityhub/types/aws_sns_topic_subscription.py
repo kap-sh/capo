@@ -16,7 +16,7 @@ class AwsSnsTopicSubscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSnsTopicSubscription) -> dict:
+def _serialize_json(value: AwsSnsTopicSubscription) -> dict:
     out: dict = {}
     if "endpoint" in value:
         out["Endpoint"] = value["endpoint"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsSnsTopicSubscription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsSnsTopicSubscription:
+def _deserialize_json(data: dict) -> AwsSnsTopicSubscription:
     out: AwsSnsTopicSubscription = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

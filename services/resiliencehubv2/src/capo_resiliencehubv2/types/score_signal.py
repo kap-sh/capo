@@ -26,12 +26,12 @@ class ScoreSignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScoreSignal:
+def _deserialize_json(data: dict) -> ScoreSignal:
     out: ScoreSignal = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_resiliencehubv2.types.score_signal_name
 
-        out["name"] = capo_resiliencehubv2.types.score_signal_name.deserialize_json(
+        out["name"] = capo_resiliencehubv2.types.score_signal_name._deserialize_json(
             data["name"]
         )
     else:
@@ -47,8 +47,10 @@ def deserialize_json(data: dict) -> ScoreSignal:
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.score_signal_status
 
-        out["status"] = capo_resiliencehubv2.types.score_signal_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_resiliencehubv2.types.score_signal_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -62,7 +64,7 @@ def deserialize_json(data: dict) -> ScoreSignal:
         import capo_resiliencehubv2.types.score_signal_details
 
         out["details"] = (
-            capo_resiliencehubv2.types.score_signal_details.deserialize_json(
+            capo_resiliencehubv2.types.score_signal_details._deserialize_json(
                 data["details"]
             )
         )

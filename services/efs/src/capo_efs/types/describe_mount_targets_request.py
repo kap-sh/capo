@@ -26,6 +26,6 @@ class DescribeMountTargetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMountTargetsRequest) -> dict:
+def _serialize_json(value: DescribeMountTargetsRequest) -> dict:
     out: dict = {}
     return out

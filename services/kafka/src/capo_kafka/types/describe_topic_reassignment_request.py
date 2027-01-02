@@ -16,6 +16,6 @@ class DescribeTopicReassignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTopicReassignmentRequest) -> dict:
+def _serialize_json(value: DescribeTopicReassignmentRequest) -> dict:
     out: dict = {}
     return out

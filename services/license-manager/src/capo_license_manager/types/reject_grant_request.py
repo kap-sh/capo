@@ -14,7 +14,7 @@ class RejectGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RejectGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: RejectGrantRequest) -> dict:
     out: dict = {}
     out["GrantArn"] = value["grant_arn"]
     return out

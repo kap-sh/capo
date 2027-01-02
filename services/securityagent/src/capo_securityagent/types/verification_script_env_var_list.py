@@ -11,7 +11,7 @@ VerificationScriptEnvVarList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VerificationScriptEnvVarList:
+def _deserialize_json(data: list) -> VerificationScriptEnvVarList:
     import capo_securityagent.types.verification_script_env_var
 
     out: VerificationScriptEnvVarList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> VerificationScriptEnvVarList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.verification_script_env_var.deserialize_json(item)
+            capo_securityagent.types.verification_script_env_var._deserialize_json(item)
         )
     return out

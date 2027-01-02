@@ -47,11 +47,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_hosted_zone_response.GetHostedZoneResponse:
     out: capo_route_53.types.get_hosted_zone_response.GetHostedZoneResponse = (
-        capo_route_53.types.get_hosted_zone_response.deserialize_xml(
+        capo_route_53.types.get_hosted_zone_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_hosted_zone_response.GetHostedZoneResponse:
     out: capo_route_53.types.get_hosted_zone_response.GetHostedZoneResponse = (
-        capo_route_53.types.get_hosted_zone_response.deserialize_xml(
+        capo_route_53.types.get_hosted_zone_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )

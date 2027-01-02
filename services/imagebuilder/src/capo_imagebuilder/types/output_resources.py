@@ -17,16 +17,16 @@ class OutputResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputResources:
+def _deserialize_json(data: dict) -> OutputResources:
     out: OutputResources = {}  # type: ignore[typeddict-item]
     if data.get("amis") is not None:
         import capo_imagebuilder.types.ami_list
 
-        out["amis"] = capo_imagebuilder.types.ami_list.deserialize_json(data["amis"])
+        out["amis"] = capo_imagebuilder.types.ami_list._deserialize_json(data["amis"])
     if data.get("containers") is not None:
         import capo_imagebuilder.types.container_list
 
-        out["containers"] = capo_imagebuilder.types.container_list.deserialize_json(
+        out["containers"] = capo_imagebuilder.types.container_list._deserialize_json(
             data["containers"]
         )
     return out

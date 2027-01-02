@@ -19,32 +19,32 @@ class InsightSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InsightSelector) -> dict:
+def _serialize_aws_json_1_1(value: InsightSelector) -> dict:
     out: dict = {}
     if "insight_type" in value:
         import capo_cloudtrail.types.insight_type
 
-        out["InsightType"] = capo_cloudtrail.types.insight_type.serialize_aws_json_1_1(
+        out["InsightType"] = capo_cloudtrail.types.insight_type._serialize_aws_json_1_1(
             value["insight_type"]
         )
     if "event_categories" in value:
         import capo_cloudtrail.types.source_event_categories
 
         out["EventCategories"] = (
-            capo_cloudtrail.types.source_event_categories.serialize_aws_json_1_1(
+            capo_cloudtrail.types.source_event_categories._serialize_aws_json_1_1(
                 value["event_categories"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InsightSelector:
+def _deserialize_aws_json_1_1(data: dict) -> InsightSelector:
     out: InsightSelector = {}  # type: ignore[typeddict-item]
     if data.get("InsightType") is not None:
         import capo_cloudtrail.types.insight_type
 
         out["insight_type"] = (
-            capo_cloudtrail.types.insight_type.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.insight_type._deserialize_aws_json_1_1(
                 data["InsightType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> InsightSelector:
         import capo_cloudtrail.types.source_event_categories
 
         out["event_categories"] = (
-            capo_cloudtrail.types.source_event_categories.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.source_event_categories._deserialize_aws_json_1_1(
                 data["EventCategories"]
             )
         )

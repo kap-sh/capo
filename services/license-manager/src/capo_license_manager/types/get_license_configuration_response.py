@@ -71,7 +71,7 @@ class GetLicenseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
     out: GetLicenseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConfigurationId") is not None:
         out["license_configuration_id"] = data["LicenseConfigurationId"]
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
         import capo_license_manager.types.license_counting_type
 
         out["license_counting_type"] = (
-            capo_license_manager.types.license_counting_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_counting_type._deserialize_aws_json_1_1(
                 data["LicenseCountingType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
         import capo_license_manager.types.string_list
 
         out["license_rules"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.string_list._deserialize_aws_json_1_1(
                 data["LicenseRules"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
         import capo_license_manager.types.consumed_license_summary_list
 
         out["consumed_license_summary_list"] = (
-            capo_license_manager.types.consumed_license_summary_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.consumed_license_summary_list._deserialize_aws_json_1_1(
                 data["ConsumedLicenseSummaryList"]
             )
         )
@@ -119,21 +119,21 @@ def deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
         import capo_license_manager.types.managed_resource_summary_list
 
         out["managed_resource_summary_list"] = (
-            capo_license_manager.types.managed_resource_summary_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.managed_resource_summary_list._deserialize_aws_json_1_1(
                 data["ManagedResourceSummaryList"]
             )
         )
     if data.get("Tags") is not None:
         import capo_license_manager.types.tag_list
 
-        out["tags"] = capo_license_manager.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_license_manager.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("ProductInformationList") is not None:
         import capo_license_manager.types.product_information_list
 
         out["product_information_list"] = (
-            capo_license_manager.types.product_information_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.product_information_list._deserialize_aws_json_1_1(
                 data["ProductInformationList"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLicenseConfigurationResponse:
         import capo_license_manager.types.automated_discovery_information
 
         out["automated_discovery_information"] = (
-            capo_license_manager.types.automated_discovery_information.deserialize_aws_json_1_1(
+            capo_license_manager.types.automated_discovery_information._deserialize_aws_json_1_1(
                 data["AutomatedDiscoveryInformation"]
             )
         )

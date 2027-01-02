@@ -34,7 +34,7 @@ class CreateOAuth2TokenWithTokenExchangeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenWithTokenExchangeRequest) -> dict:
+def _serialize_json(value: CreateOAuth2TokenWithTokenExchangeRequest) -> dict:
     out: dict = {}
     out["grant_type"] = value["grant_type"]
     if "subject_token" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: CreateOAuth2TokenWithTokenExchangeRequest) -> dict:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateOAuth2TokenWithTokenExchangeRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

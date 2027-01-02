@@ -11,10 +11,10 @@ AuditTargets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditTargets) -> list:
+def _serialize_json(value: AuditTargets) -> list:
     import capo_application_signals.types.audit_target
 
     out: list = []
     for item in value:
-        out.append(capo_application_signals.types.audit_target.serialize_json(item))
+        out.append(capo_application_signals.types.audit_target._serialize_json(item))
     return out

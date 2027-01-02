@@ -10,9 +10,9 @@ Mp4FreeSpaceBox: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp4FreeSpaceBox) -> str:
+def _serialize_json(value: Mp4FreeSpaceBox) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mp4FreeSpaceBox:
+def _deserialize_json(data: str) -> Mp4FreeSpaceBox:
     return cast(Mp4FreeSpaceBox, data)

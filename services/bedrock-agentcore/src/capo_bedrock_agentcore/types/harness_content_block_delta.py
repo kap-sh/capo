@@ -46,14 +46,14 @@ HarnessContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessContentBlockDelta:
+def _deserialize_json(data: dict) -> HarnessContentBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("toolUse") is not None:
         import capo_bedrock_agentcore.types.harness_tool_use_block_delta
 
         return {
-            "toolUse": capo_bedrock_agentcore.types.harness_tool_use_block_delta.deserialize_json(
+            "toolUse": capo_bedrock_agentcore.types.harness_tool_use_block_delta._deserialize_json(
                 data["toolUse"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> HarnessContentBlockDelta:
         import capo_bedrock_agentcore.types.harness_tool_result_blocks_delta
 
         return {
-            "toolResult": capo_bedrock_agentcore.types.harness_tool_result_blocks_delta.deserialize_json(
+            "toolResult": capo_bedrock_agentcore.types.harness_tool_result_blocks_delta._deserialize_json(
                 data["toolResult"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> HarnessContentBlockDelta:
         import capo_bedrock_agentcore.types.harness_reasoning_content_block_delta
 
         return {
-            "reasoningContent": capo_bedrock_agentcore.types.harness_reasoning_content_block_delta.deserialize_json(
+            "reasoningContent": capo_bedrock_agentcore.types.harness_reasoning_content_block_delta._deserialize_json(
                 data["reasoningContent"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> HarnessContentBlockDelta:
         import capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta
 
         return {
-            "toolResultMetadata": capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta.deserialize_json(
+            "toolResultMetadata": capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta._deserialize_json(
                 data["toolResultMetadata"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> HarnessContentBlockDelta:
         )
 
 
-def redact_sensitive(value: HarnessContentBlockDelta) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessContentBlockDelta) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -100,7 +100,7 @@ def redact_sensitive(value: HarnessContentBlockDelta) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_tool_use_block_delta
 
         out["toolUse"] = (
-            capo_bedrock_agentcore.types.harness_tool_use_block_delta.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_use_block_delta._redact_sensitive(
                 value["toolUse"]
             )
         )
@@ -108,7 +108,7 @@ def redact_sensitive(value: HarnessContentBlockDelta) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_tool_result_blocks_delta
 
         out["toolResult"] = (
-            capo_bedrock_agentcore.types.harness_tool_result_blocks_delta.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_result_blocks_delta._redact_sensitive(
                 value["toolResult"]
             )
         )
@@ -118,7 +118,7 @@ def redact_sensitive(value: HarnessContentBlockDelta) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta
 
         out["toolResultMetadata"] = (
-            capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta._redact_sensitive(
                 value["toolResultMetadata"]
             )
         )

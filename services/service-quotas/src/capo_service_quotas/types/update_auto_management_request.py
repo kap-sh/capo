@@ -24,13 +24,15 @@ class UpdateAutoManagementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAutoManagementRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAutoManagementRequest) -> dict:
     out: dict = {}
     if "opt_in_type" in value:
         import capo_service_quotas.types.opt_in_type
 
-        out["OptInType"] = capo_service_quotas.types.opt_in_type.serialize_aws_json_1_1(
-            value["opt_in_type"]
+        out["OptInType"] = (
+            capo_service_quotas.types.opt_in_type._serialize_aws_json_1_1(
+                value["opt_in_type"]
+            )
         )
     if "notification_arn" in value:
         out["NotificationArn"] = value["notification_arn"]
@@ -38,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateAutoManagementRequest) -> dict:
         import capo_service_quotas.types.exclusion_list
 
         out["ExclusionList"] = (
-            capo_service_quotas.types.exclusion_list.serialize_aws_json_1_1(
+            capo_service_quotas.types.exclusion_list._serialize_aws_json_1_1(
                 value["exclusion_list"]
             )
         )

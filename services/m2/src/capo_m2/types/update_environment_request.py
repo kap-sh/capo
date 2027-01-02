@@ -30,7 +30,7 @@ class UpdateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateEnvironmentRequest) -> dict:
     out: dict = {}
     if "desired_capacity" in value:
         out["desiredCapacity"] = value["desired_capacity"]

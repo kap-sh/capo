@@ -18,7 +18,7 @@ class ActivateCertificateAuthorityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivateCertificateAuthorityRequest) -> dict:
+def _serialize_json(value: ActivateCertificateAuthorityRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]

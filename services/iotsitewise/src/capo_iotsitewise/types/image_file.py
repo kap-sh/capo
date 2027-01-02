@@ -17,12 +17,12 @@ class ImageFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageFile) -> dict:
+def _serialize_json(value: ImageFile) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.image_file_data
 
-    out["data"] = capo_iotsitewise.types.image_file_data.serialize_json(value["data"])
+    out["data"] = capo_iotsitewise.types.image_file_data._serialize_json(value["data"])
     import capo_iotsitewise.types.image_file_type
 
-    out["type"] = capo_iotsitewise.types.image_file_type.serialize_json(value["type"])
+    out["type"] = capo_iotsitewise.types.image_file_type._serialize_json(value["type"])
     return out

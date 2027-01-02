@@ -90,7 +90,7 @@ class ReservationAggregates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservationAggregates:
+def _deserialize_aws_json_1_1(data: dict) -> ReservationAggregates:
     out: ReservationAggregates = {}  # type: ignore[typeddict-item]
     if data.get("UtilizationPercentage") is not None:
         out["utilization_percentage"] = data["UtilizationPercentage"]

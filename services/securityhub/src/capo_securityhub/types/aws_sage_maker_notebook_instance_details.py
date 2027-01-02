@@ -81,13 +81,13 @@ class AwsSageMakerNotebookInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSageMakerNotebookInstanceDetails) -> dict:
+def _serialize_json(value: AwsSageMakerNotebookInstanceDetails) -> dict:
     out: dict = {}
     if "accelerator_types" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["AcceleratorTypes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["accelerator_types"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: AwsSageMakerNotebookInstanceDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["AdditionalCodeRepositories"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["additional_code_repositories"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: AwsSageMakerNotebookInstanceDetails) -> dict:
         import capo_securityhub.types.aws_sage_maker_notebook_instance_metadata_service_configuration_details
 
         out["InstanceMetadataServiceConfiguration"] = (
-            capo_securityhub.types.aws_sage_maker_notebook_instance_metadata_service_configuration_details.serialize_json(
+            capo_securityhub.types.aws_sage_maker_notebook_instance_metadata_service_configuration_details._serialize_json(
                 value["instance_metadata_service_configuration"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: AwsSageMakerNotebookInstanceDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroups"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_groups"]
             )
         )
@@ -152,13 +152,13 @@ def serialize_json(value: AwsSageMakerNotebookInstanceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsSageMakerNotebookInstanceDetails:
+def _deserialize_json(data: dict) -> AwsSageMakerNotebookInstanceDetails:
     out: AwsSageMakerNotebookInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorTypes") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["accelerator_types"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AcceleratorTypes"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> AwsSageMakerNotebookInstanceDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["additional_code_repositories"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AdditionalCodeRepositories"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> AwsSageMakerNotebookInstanceDetails:
         import capo_securityhub.types.aws_sage_maker_notebook_instance_metadata_service_configuration_details
 
         out["instance_metadata_service_configuration"] = (
-            capo_securityhub.types.aws_sage_maker_notebook_instance_metadata_service_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_sage_maker_notebook_instance_metadata_service_configuration_details._deserialize_json(
                 data["InstanceMetadataServiceConfiguration"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> AwsSageMakerNotebookInstanceDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["security_groups"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroups"]
             )
         )

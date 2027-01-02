@@ -24,23 +24,23 @@ class FunctionConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: FunctionConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: FunctionConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Comment").text = str(value["comment"])
     import capo_cloudfront.types.function_runtime
 
-    capo_cloudfront.types.function_runtime.serialize_xml(
+    capo_cloudfront.types.function_runtime._serialize_xml(
         value["runtime"], el, "Runtime"
     )
     if "key_value_store_associations" in value:
         import capo_cloudfront.types.key_value_store_associations
 
-        capo_cloudfront.types.key_value_store_associations.serialize_xml(
+        capo_cloudfront.types.key_value_store_associations._serialize_xml(
             value["key_value_store_associations"], el, "KeyValueStoreAssociations"
         )
 
 
-def deserialize_xml(el: Element) -> FunctionConfig:
+def _deserialize_xml(el: Element) -> FunctionConfig:
     out: FunctionConfig = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -51,7 +51,7 @@ def deserialize_xml(el: Element) -> FunctionConfig:
     if child_runtime is not None:
         import capo_cloudfront.types.function_runtime
 
-        out["runtime"] = capo_cloudfront.types.function_runtime.deserialize_xml(
+        out["runtime"] = capo_cloudfront.types.function_runtime._deserialize_xml(
             child_runtime
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_xml(el: Element) -> FunctionConfig:
         import capo_cloudfront.types.key_value_store_associations
 
         out["key_value_store_associations"] = (
-            capo_cloudfront.types.key_value_store_associations.deserialize_xml(
+            capo_cloudfront.types.key_value_store_associations._deserialize_xml(
                 child_key_value_store_associations
             )
         )

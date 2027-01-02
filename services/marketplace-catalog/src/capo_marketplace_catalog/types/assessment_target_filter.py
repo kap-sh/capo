@@ -21,7 +21,7 @@ class AssessmentTargetFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentTargetFilter) -> dict:
+def _serialize_json(value: AssessmentTargetFilter) -> dict:
     out: dict = {}
     if "entity_id" in value:
         out["EntityId"] = value["entity_id"]
@@ -30,7 +30,9 @@ def serialize_json(value: AssessmentTargetFilter) -> dict:
     if "entity_ids" in value:
         import capo_marketplace_catalog.types.entity_id_list
 
-        out["EntityIds"] = capo_marketplace_catalog.types.entity_id_list.serialize_json(
-            value["entity_ids"]
+        out["EntityIds"] = (
+            capo_marketplace_catalog.types.entity_id_list._serialize_json(
+                value["entity_ids"]
+            )
         )
     return out

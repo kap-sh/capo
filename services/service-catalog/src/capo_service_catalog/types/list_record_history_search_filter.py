@@ -19,7 +19,7 @@ class ListRecordHistorySearchFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRecordHistorySearchFilter) -> dict:
+def _serialize_aws_json_1_1(value: ListRecordHistorySearchFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListRecordHistorySearchFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRecordHistorySearchFilter) -> dict:
+def _serialize_cbor(value: ListRecordHistorySearchFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]

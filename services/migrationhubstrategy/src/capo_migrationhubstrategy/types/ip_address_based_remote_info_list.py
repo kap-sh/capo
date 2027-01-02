@@ -11,7 +11,7 @@ IPAddressBasedRemoteInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IPAddressBasedRemoteInfoList:
+def _deserialize_json(data: list) -> IPAddressBasedRemoteInfoList:
     import capo_migrationhubstrategy.types.ip_address_based_remote_info
 
     out: IPAddressBasedRemoteInfoList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IPAddressBasedRemoteInfoList:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.ip_address_based_remote_info.deserialize_json(
+            capo_migrationhubstrategy.types.ip_address_based_remote_info._deserialize_json(
                 item
             )
         )

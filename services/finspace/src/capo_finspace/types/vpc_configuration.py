@@ -25,7 +25,7 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfiguration) -> dict:
+def _serialize_json(value: VpcConfiguration) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["vpcId"] = value["vpc_id"]
@@ -33,26 +33,26 @@ def serialize_json(value: VpcConfiguration) -> dict:
         import capo_finspace.types.security_group_id_list
 
         out["securityGroupIds"] = (
-            capo_finspace.types.security_group_id_list.serialize_json(
+            capo_finspace.types.security_group_id_list._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_finspace.types.subnet_id_list
 
-        out["subnetIds"] = capo_finspace.types.subnet_id_list.serialize_json(
+        out["subnetIds"] = capo_finspace.types.subnet_id_list._serialize_json(
             value["subnet_ids"]
         )
     if "ip_address_type" in value:
         import capo_finspace.types.ip_address_type
 
-        out["ipAddressType"] = capo_finspace.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_finspace.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VpcConfiguration:
+def _deserialize_json(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> VpcConfiguration:
         import capo_finspace.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_finspace.types.security_group_id_list.deserialize_json(
+            capo_finspace.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
     if data.get("subnetIds") is not None:
         import capo_finspace.types.subnet_id_list
 
-        out["subnet_ids"] = capo_finspace.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_finspace.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("ipAddressType") is not None:
         import capo_finspace.types.ip_address_type
 
-        out["ip_address_type"] = capo_finspace.types.ip_address_type.deserialize_json(
+        out["ip_address_type"] = capo_finspace.types.ip_address_type._deserialize_json(
             data["ipAddressType"]
         )
     return out

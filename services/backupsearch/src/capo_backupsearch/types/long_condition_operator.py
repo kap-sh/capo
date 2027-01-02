@@ -11,9 +11,9 @@ LongConditionOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LongConditionOperator) -> str:
+def _serialize_json(value: LongConditionOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LongConditionOperator:
+def _deserialize_json(data: str) -> LongConditionOperator:
     return cast(LongConditionOperator, data)

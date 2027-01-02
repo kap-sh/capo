@@ -21,13 +21,13 @@ class WirelessMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessMetadata) -> dict:
+def _serialize_json(value: WirelessMetadata) -> dict:
     out: dict = {}
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_send_data_to_device
 
         out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_send_data_to_device.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_send_data_to_device._serialize_json(
                 value["lo_ra_wan"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: WirelessMetadata) -> dict:
         import capo_iot_wireless.types.sidewalk_send_data_to_device
 
         out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_send_data_to_device.serialize_json(
+            capo_iot_wireless.types.sidewalk_send_data_to_device._serialize_json(
                 value["sidewalk"]
             )
         )

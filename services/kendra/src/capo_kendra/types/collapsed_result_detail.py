@@ -21,13 +21,13 @@ class CollapsedResultDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CollapsedResultDetail:
+def _deserialize_aws_json_1_1(data: dict) -> CollapsedResultDetail:
     out: CollapsedResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("DocumentAttribute") is not None:
         import capo_kendra.types.document_attribute
 
         out["document_attribute"] = (
-            capo_kendra.types.document_attribute.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute._deserialize_aws_json_1_1(
                 data["DocumentAttribute"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> CollapsedResultDetail:
         import capo_kendra.types.expanded_result_list
 
         out["expanded_results"] = (
-            capo_kendra.types.expanded_result_list.deserialize_aws_json_1_1(
+            capo_kendra.types.expanded_result_list._deserialize_aws_json_1_1(
                 data["ExpandedResults"]
             )
         )

@@ -217,7 +217,7 @@ class AsyncShieldClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -307,7 +307,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDRTLogBucket")
         )
         input_: capo_shield.types.associate_drt_log_bucket_request.AssociateDRTLogBucketRequest = {
@@ -370,7 +370,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDRTRole")
         )
         input_: capo_shield.types.associate_drt_role_request.AssociateDRTRoleRequest = {
@@ -437,7 +437,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateHealthCheck")
         )
         input_: capo_shield.types.associate_health_check_request.AssociateHealthCheckRequest = {
@@ -500,7 +500,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateProactiveEngagementDetails")
         )
         input_: capo_shield.types.associate_proactive_engagement_details_request.AssociateProactiveEngagementDetailsRequest = {
@@ -569,7 +569,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProtection")
         )
         input_: capo_shield.types.create_protection_request.CreateProtectionRequest = {
@@ -649,7 +649,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProtectionGroup")
         )
         input_: capo_shield.types.create_protection_group_request.CreateProtectionGroupRequest = {
@@ -710,7 +710,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubscription")
         )
         input_: capo_shield.types.create_subscription_request.CreateSubscriptionRequest = {}
@@ -768,7 +768,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProtection")
         )
         input_: capo_shield.types.delete_protection_request.DeleteProtectionRequest = {
@@ -828,7 +828,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProtectionGroup")
         )
         input_: capo_shield.types.delete_protection_group_request.DeleteProtectionGroupRequest = {
@@ -882,7 +882,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscription")
         )
         input_: capo_shield.types.delete_subscription_request.DeleteSubscriptionRequest = {}
@@ -939,7 +939,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAttack")
         )
         input_: capo_shield.types.describe_attack_request.DescribeAttackRequest = {
@@ -991,7 +991,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAttackStatistics")
         )
         input_: capo_shield.types.describe_attack_statistics_request.DescribeAttackStatisticsRequest = {}
@@ -1042,7 +1042,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDRTAccess")
         )
         input_: capo_shield.types.describe_drt_access_request.DescribeDRTAccessRequest = {}
@@ -1093,7 +1093,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEmergencyContactSettings")
         )
         input_: capo_shield.types.describe_emergency_contact_settings_request.DescribeEmergencyContactSettingsRequest = {}
@@ -1153,7 +1153,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProtection")
         )
         input_: capo_shield.types.describe_protection_request.DescribeProtectionRequest = {}
@@ -1214,7 +1214,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProtectionGroup")
         )
         input_: capo_shield.types.describe_protection_group_request.DescribeProtectionGroupRequest = {
@@ -1269,7 +1269,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSubscription")
         )
         input_: capo_shield.types.describe_subscription_request.DescribeSubscriptionRequest = {}
@@ -1329,7 +1329,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableApplicationLayerAutomaticResponse"),
         )
@@ -1386,7 +1386,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableProactiveEngagement")
         )
         input_: capo_shield.types.disable_proactive_engagement_request.DisableProactiveEngagementRequest = {}
@@ -1447,7 +1447,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDRTLogBucket")
         )
         input_: capo_shield.types.disassociate_drt_log_bucket_request.DisassociateDRTLogBucketRequest = {
@@ -1502,7 +1502,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDRTRole")
         )
         input_: capo_shield.types.disassociate_drt_role_request.DisassociateDRTRoleRequest = {}
@@ -1564,7 +1564,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateHealthCheck")
         )
         input_: capo_shield.types.disassociate_health_check_request.DisassociateHealthCheckRequest = {
@@ -1630,7 +1630,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableApplicationLayerAutomaticResponse"),
         )
@@ -1688,7 +1688,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableProactiveEngagement")
         )
         input_: capo_shield.types.enable_proactive_engagement_request.EnableProactiveEngagementRequest = {}
@@ -1740,7 +1740,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscriptionState")
         )
         input_: capo_shield.types.get_subscription_state_request.GetSubscriptionStateRequest = {}
@@ -1808,7 +1808,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttacks")
         )
         input_: capo_shield.types.list_attacks_request.ListAttacksRequest = {}
@@ -1914,7 +1914,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtectionGroups")
         )
         input_: capo_shield.types.list_protection_groups_request.ListProtectionGroupsRequest = {}
@@ -2008,7 +2008,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtections")
         )
         input_: capo_shield.types.list_protections_request.ListProtectionsRequest = {}
@@ -2102,7 +2102,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcesInProtectionGroup")
         )
         input_: capo_shield.types.list_resources_in_protection_group_request.ListResourcesInProtectionGroupRequest = {
@@ -2190,7 +2190,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_shield.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2253,7 +2253,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_shield.types.tag_resource_request.TagResourceRequest = {
@@ -2317,7 +2317,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_shield.types.untag_resource_request.UntagResourceRequest = {
@@ -2382,7 +2382,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApplicationLayerAutomaticResponse"),
         )
@@ -2447,7 +2447,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEmergencyContactSettings")
         )
         input_: capo_shield.types.update_emergency_contact_settings_request.UpdateEmergencyContactSettingsRequest = {}
@@ -2520,7 +2520,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProtectionGroup")
         )
         input_: capo_shield.types.update_protection_group_request.UpdateProtectionGroupRequest = {
@@ -2588,7 +2588,7 @@ class AsyncShieldClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubscription")
         )
         input_: capo_shield.types.update_subscription_request.UpdateSubscriptionRequest = {}

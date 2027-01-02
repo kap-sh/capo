@@ -9,9 +9,9 @@ PathPrefix: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathPrefix) -> str:
+def _serialize_json(value: PathPrefix) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PathPrefix:
+def _deserialize_json(data: str) -> PathPrefix:
     return cast(PathPrefix, data)

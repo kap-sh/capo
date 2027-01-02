@@ -11,42 +11,42 @@ RuleVerdictValueList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleVerdictValueList) -> list:
+def _serialize_aws_json_1_0(value: RuleVerdictValueList) -> list:
     import capo_mailmanager.types.rule_verdict
 
     out: list = []
     for item in value:
-        out.append(capo_mailmanager.types.rule_verdict.serialize_aws_json_1_0(item))
+        out.append(capo_mailmanager.types.rule_verdict._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> RuleVerdictValueList:
+def _deserialize_aws_json_1_0(data: list) -> RuleVerdictValueList:
     import capo_mailmanager.types.rule_verdict
 
     out: RuleVerdictValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.rule_verdict.deserialize_aws_json_1_0(item))
+        out.append(capo_mailmanager.types.rule_verdict._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleVerdictValueList) -> list:
+def _serialize_cbor(value: RuleVerdictValueList) -> list:
     import capo_mailmanager.types.rule_verdict
 
     out: list = []
     for item in value:
-        out.append(capo_mailmanager.types.rule_verdict.serialize_cbor(item))
+        out.append(capo_mailmanager.types.rule_verdict._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> RuleVerdictValueList:
+def _deserialize_cbor(data: list) -> RuleVerdictValueList:
     import capo_mailmanager.types.rule_verdict
 
     out: RuleVerdictValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.rule_verdict.deserialize_cbor(item))
+        out.append(capo_mailmanager.types.rule_verdict._deserialize_cbor(item))
     return out

@@ -17,7 +17,7 @@ class JobMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobMetrics:
+def _deserialize_json(data: dict) -> JobMetrics:
     out: JobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("inputRecords") is not None:
         out["input_records"] = data["inputRecords"]

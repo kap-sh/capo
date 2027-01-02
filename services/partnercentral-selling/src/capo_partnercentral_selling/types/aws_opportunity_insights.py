@@ -33,7 +33,7 @@ class AwsOpportunityInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
+def _deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
     out: AwsOpportunityInsights = {}  # type: ignore[typeddict-item]
     if data.get("NextBestActions") is not None:
         out["next_best_actions"] = data["NextBestActions"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
         import capo_partnercentral_selling.types.engagement_score
 
         out["engagement_score"] = (
-            capo_partnercentral_selling.types.engagement_score.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_score._deserialize_aws_json_1_0(
                 data["EngagementScore"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
         import capo_partnercentral_selling.types.aws_products_spend_insights_by_source
 
         out["aws_products_spend_insights_by_source"] = (
-            capo_partnercentral_selling.types.aws_products_spend_insights_by_source.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_products_spend_insights_by_source._deserialize_aws_json_1_0(
                 data["AwsProductsSpendInsightsBySource"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
         import capo_partnercentral_selling.types.opportunity_quality
 
         out["opportunity_quality"] = (
-            capo_partnercentral_selling.types.opportunity_quality.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_quality._deserialize_aws_json_1_0(
                 data["OpportunityQuality"]
             )
         )
@@ -65,20 +65,20 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
         import capo_partnercentral_selling.types.recommendation_list
 
         out["recommendations"] = (
-            capo_partnercentral_selling.types.recommendation_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.recommendation_list._deserialize_aws_json_1_0(
                 data["Recommendations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsOpportunityInsights) -> dict[str, Any]:
+def _redact_sensitive(value: AwsOpportunityInsights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "aws_products_spend_insights_by_source" in value:
         import capo_partnercentral_selling.types.aws_products_spend_insights_by_source
 
         out["aws_products_spend_insights_by_source"] = (
-            capo_partnercentral_selling.types.aws_products_spend_insights_by_source.redact_sensitive(
+            capo_partnercentral_selling.types.aws_products_spend_insights_by_source._redact_sensitive(
                 value["aws_products_spend_insights_by_source"]
             )
         )

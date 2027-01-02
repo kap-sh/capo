@@ -16,13 +16,13 @@ class RouteAccessibilityAvailabilityDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteAccessibilityAvailabilityDetails:
+def _deserialize_json(data: dict) -> RouteAccessibilityAvailabilityDetails:
     out: RouteAccessibilityAvailabilityDetails = {}  # type: ignore[typeddict-item]
     if data.get("Wheelchair") is not None:
         import capo_geo_routes.types.route_accessibility_availability
 
         out["wheelchair"] = (
-            capo_geo_routes.types.route_accessibility_availability.deserialize_json(
+            capo_geo_routes.types.route_accessibility_availability._deserialize_json(
                 data["Wheelchair"]
             )
         )

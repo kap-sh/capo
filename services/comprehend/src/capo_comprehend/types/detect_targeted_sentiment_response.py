@@ -16,13 +16,13 @@ class DetectTargetedSentimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectTargetedSentimentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectTargetedSentimentResponse:
     out: DetectTargetedSentimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehend.types.list_of_targeted_sentiment_entities
 
         out["entities"] = (
-            capo_comprehend.types.list_of_targeted_sentiment_entities.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_targeted_sentiment_entities._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DetectTargetedSentimentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectTargetedSentimentResponse:
+def _deserialize_cbor(data: dict) -> DetectTargetedSentimentResponse:
     out: DetectTargetedSentimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehend.types.list_of_targeted_sentiment_entities
 
         out["entities"] = (
-            capo_comprehend.types.list_of_targeted_sentiment_entities.deserialize_cbor(
+            capo_comprehend.types.list_of_targeted_sentiment_entities._deserialize_cbor(
                 data["Entities"]
             )
         )

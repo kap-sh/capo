@@ -9,12 +9,12 @@ CategoriesList: TypeAlias = list["capo_qapps.types.category.Category"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CategoriesList:
+def _deserialize_json(data: list) -> CategoriesList:
     import capo_qapps.types.category
 
     out: CategoriesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qapps.types.category.deserialize_json(item))
+        out.append(capo_qapps.types.category._deserialize_json(item))
     return out

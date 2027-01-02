@@ -19,7 +19,7 @@ class CreateReservationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReservationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateReservationRequest) -> dict:
     out: dict = {}
     out["capacity"] = value["capacity"]
     out["offeringId"] = value["offering_id"]

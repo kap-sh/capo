@@ -8,12 +8,12 @@ class GetSubscriptionStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSubscriptionStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSubscriptionStateRequest) -> dict:
     out: dict = {}
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSubscriptionStateRequest) -> dict:
+def _serialize_cbor(value: GetSubscriptionStateRequest) -> dict:
     out: dict = {}
     return out

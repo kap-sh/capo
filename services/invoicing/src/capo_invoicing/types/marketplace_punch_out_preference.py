@@ -16,14 +16,14 @@ class MarketplacePunchOutPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MarketplacePunchOutPreference) -> dict:
+def _serialize_aws_json_1_0(value: MarketplacePunchOutPreference) -> dict:
     out: dict = {}
     if "approval_request_redirect_url" in value:
         out["ApprovalRequestRedirectUrl"] = value["approval_request_redirect_url"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MarketplacePunchOutPreference:
+def _deserialize_aws_json_1_0(data: dict) -> MarketplacePunchOutPreference:
     out: MarketplacePunchOutPreference = {}  # type: ignore[typeddict-item]
     if data.get("ApprovalRequestRedirectUrl") is not None:
         out["approval_request_redirect_url"] = data["ApprovalRequestRedirectUrl"]

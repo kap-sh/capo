@@ -22,6 +22,6 @@ class ListManagedJobTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedJobTemplatesRequest) -> dict:
+def _serialize_json(value: ListManagedJobTemplatesRequest) -> dict:
     out: dict = {}
     return out

@@ -16,14 +16,14 @@ class ExpressGatewayServiceAwsLogsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressGatewayServiceAwsLogsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExpressGatewayServiceAwsLogsConfiguration) -> dict:
     out: dict = {}
     out["logGroup"] = value["log_group"]
     out["logStreamPrefix"] = value["log_stream_prefix"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceAwsLogsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceAwsLogsConfiguration:
     out: ExpressGatewayServiceAwsLogsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logGroup") is not None:
         out["log_group"] = data["logGroup"]

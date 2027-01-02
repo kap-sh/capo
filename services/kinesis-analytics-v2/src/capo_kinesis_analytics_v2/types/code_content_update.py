@@ -26,7 +26,7 @@ class CodeContentUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeContentUpdate) -> dict:
+def _serialize_aws_json_1_1(value: CodeContentUpdate) -> dict:
     out: dict = {}
     if "text_content_update" in value:
         out["TextContentUpdate"] = value["text_content_update"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CodeContentUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.zip_file_content
 
         out["ZipFileContentUpdate"] = (
-            capo_kinesis_analytics_v2.types.zip_file_content.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zip_file_content._serialize_aws_json_1_1(
                 value["zip_file_content_update"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CodeContentUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.s3_content_location_update
 
         out["S3ContentLocationUpdate"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_content_location_update._serialize_aws_json_1_1(
                 value["s3_content_location_update"]
             )
         )

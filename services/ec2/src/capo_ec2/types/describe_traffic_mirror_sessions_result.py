@@ -21,14 +21,14 @@ class DescribeTrafficMirrorSessionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeTrafficMirrorSessionsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeTrafficMirrorSessionsResult:
     out: DescribeTrafficMirrorSessionsResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_sessions = el.find("trafficMirrorSessionSet")
     if child_traffic_mirror_sessions is not None:
         import capo_ec2.types.traffic_mirror_session_set
 
         out["traffic_mirror_sessions"] = (
-            capo_ec2.types.traffic_mirror_session_set.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_session_set._deserialize_ec2_query(
                 child_traffic_mirror_sessions
             )
         )

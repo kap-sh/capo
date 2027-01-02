@@ -23,12 +23,12 @@ class ListFrameworksInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFrameworksInput) -> dict:
+def _serialize_cbor(value: ListFrameworksInput) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_assurance.types.framework_type
 
-        out["type"] = capo_assurance.types.framework_type.serialize_cbor(value["type"])
+        out["type"] = capo_assurance.types.framework_type._serialize_cbor(value["type"])
     out["environmentArn"] = value["environment_arn"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

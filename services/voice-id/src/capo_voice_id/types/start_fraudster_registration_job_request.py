@@ -36,7 +36,7 @@ class StartFraudsterRegistrationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartFraudsterRegistrationJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartFraudsterRegistrationJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -48,28 +48,28 @@ def serialize_aws_json_1_0(value: StartFraudsterRegistrationJobRequest) -> dict:
         import capo_voice_id.types.registration_config
 
         out["RegistrationConfig"] = (
-            capo_voice_id.types.registration_config.serialize_aws_json_1_0(
+            capo_voice_id.types.registration_config._serialize_aws_json_1_0(
                 value["registration_config"]
             )
         )
     import capo_voice_id.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_voice_id.types.input_data_config.serialize_aws_json_1_0(
+        capo_voice_id.types.input_data_config._serialize_aws_json_1_0(
             value["input_data_config"]
         )
     )
     import capo_voice_id.types.output_data_config
 
     out["OutputDataConfig"] = (
-        capo_voice_id.types.output_data_config.serialize_aws_json_1_0(
+        capo_voice_id.types.output_data_config._serialize_aws_json_1_0(
             value["output_data_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: StartFraudsterRegistrationJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartFraudsterRegistrationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_name" in value:
         out["job_name"] = "*** Sensitive Data Redacted ***"

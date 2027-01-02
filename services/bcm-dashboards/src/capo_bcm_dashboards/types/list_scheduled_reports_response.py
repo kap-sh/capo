@@ -17,13 +17,13 @@ class ListScheduledReportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListScheduledReportsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListScheduledReportsResponse:
     out: ListScheduledReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledReports") is not None:
         import capo_bcm_dashboards.types.scheduled_report_summary_list
 
         out["scheduled_reports"] = (
-            capo_bcm_dashboards.types.scheduled_report_summary_list.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.scheduled_report_summary_list._deserialize_aws_json_1_0(
                 data["scheduledReports"]
             )
         )

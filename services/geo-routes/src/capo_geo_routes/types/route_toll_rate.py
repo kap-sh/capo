@@ -34,7 +34,7 @@ RouteTollRate = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollRate:
+def _deserialize_json(data: dict) -> RouteTollRate:
     out: RouteTollRate = {}  # type: ignore[typeddict-item]
     if data.get("ApplicableTimes") is not None:
         out["applicable_times"] = data["ApplicableTimes"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RouteTollRate:
         import capo_geo_routes.types.route_toll_price
 
         out["converted_price"] = (
-            capo_geo_routes.types.route_toll_price.deserialize_json(
+            capo_geo_routes.types.route_toll_price._deserialize_json(
                 data["ConvertedPrice"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RouteTollRate:
     if data.get("LocalPrice") is not None:
         import capo_geo_routes.types.route_toll_price
 
-        out["local_price"] = capo_geo_routes.types.route_toll_price.deserialize_json(
+        out["local_price"] = capo_geo_routes.types.route_toll_price._deserialize_json(
             data["LocalPrice"]
         )
     else:
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> RouteTollRate:
     if data.get("Pass") is not None:
         import capo_geo_routes.types.route_toll_pass
 
-        out["pass"] = capo_geo_routes.types.route_toll_pass.deserialize_json(
+        out["pass"] = capo_geo_routes.types.route_toll_pass._deserialize_json(
             data["Pass"]
         )
     if data.get("PaymentMethods") is not None:
         import capo_geo_routes.types.route_toll_payment_method_list
 
         out["payment_methods"] = (
-            capo_geo_routes.types.route_toll_payment_method_list.deserialize_json(
+            capo_geo_routes.types.route_toll_payment_method_list._deserialize_json(
                 data["PaymentMethods"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> RouteTollRate:
         import capo_geo_routes.types.route_transponder_list
 
         out["transponders"] = (
-            capo_geo_routes.types.route_transponder_list.deserialize_json(
+            capo_geo_routes.types.route_transponder_list._deserialize_json(
                 data["Transponders"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RouteTollRate:
     return out
 
 
-def redact_sensitive(value: RouteTollRate) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollRate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "applicable_times" in value:
         out["applicable_times"] = "*** Sensitive Data Redacted ***"
@@ -99,7 +99,7 @@ def redact_sensitive(value: RouteTollRate) -> dict[str, Any]:
         import capo_geo_routes.types.route_toll_price
 
         out["converted_price"] = (
-            capo_geo_routes.types.route_toll_price.redact_sensitive(
+            capo_geo_routes.types.route_toll_price._redact_sensitive(
                 value["converted_price"]
             )
         )
@@ -108,7 +108,7 @@ def redact_sensitive(value: RouteTollRate) -> dict[str, Any]:
     if "local_price" in value:
         import capo_geo_routes.types.route_toll_price
 
-        out["local_price"] = capo_geo_routes.types.route_toll_price.redact_sensitive(
+        out["local_price"] = capo_geo_routes.types.route_toll_price._redact_sensitive(
             value["local_price"]
         )
     if "name" in value:
@@ -116,14 +116,14 @@ def redact_sensitive(value: RouteTollRate) -> dict[str, Any]:
     if "pass" in value:
         import capo_geo_routes.types.route_toll_pass
 
-        out["pass"] = capo_geo_routes.types.route_toll_pass.redact_sensitive(
+        out["pass"] = capo_geo_routes.types.route_toll_pass._redact_sensitive(
             value["pass"]
         )
     if "payment_methods" in value:
         import capo_geo_routes.types.route_toll_payment_method_list
 
         out["payment_methods"] = (
-            capo_geo_routes.types.route_toll_payment_method_list.redact_sensitive(
+            capo_geo_routes.types.route_toll_payment_method_list._redact_sensitive(
                 value["payment_methods"]
             )
         )
@@ -131,7 +131,7 @@ def redact_sensitive(value: RouteTollRate) -> dict[str, Any]:
         import capo_geo_routes.types.route_transponder_list
 
         out["transponders"] = (
-            capo_geo_routes.types.route_transponder_list.redact_sensitive(
+            capo_geo_routes.types.route_transponder_list._redact_sensitive(
                 value["transponders"]
             )
         )

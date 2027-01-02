@@ -31,13 +31,13 @@ class AwsOpportunityRelatedEntities(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityRelatedEntities:
+def _deserialize_aws_json_1_0(data: dict) -> AwsOpportunityRelatedEntities:
     out: AwsOpportunityRelatedEntities = {}  # type: ignore[typeddict-item]
     if data.get("AwsProducts") is not None:
         import capo_partnercentral_selling.types.aws_product_identifiers
 
         out["aws_products"] = (
-            capo_partnercentral_selling.types.aws_product_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_product_identifiers._deserialize_aws_json_1_0(
                 data["AwsProducts"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityRelatedEntities:
         import capo_partnercentral_selling.types.solution_identifiers
 
         out["solutions"] = (
-            capo_partnercentral_selling.types.solution_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.solution_identifiers._deserialize_aws_json_1_0(
                 data["Solutions"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityRelatedEntities:
         import capo_partnercentral_selling.types.aws_marketplace_solution_identifiers
 
         out["aws_marketplace_solutions"] = (
-            capo_partnercentral_selling.types.aws_marketplace_solution_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_solution_identifiers._deserialize_aws_json_1_0(
                 data["AwsMarketplaceSolutions"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityRelatedEntities:
         import capo_partnercentral_selling.types.aws_marketplace_product_identifiers
 
         out["aws_marketplace_products"] = (
-            capo_partnercentral_selling.types.aws_marketplace_product_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_product_identifiers._deserialize_aws_json_1_0(
                 data["AwsMarketplaceProducts"]
             )
         )

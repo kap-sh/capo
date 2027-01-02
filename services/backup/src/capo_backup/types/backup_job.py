@@ -87,7 +87,7 @@ class BackupJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupJob:
+def _deserialize_json(data: dict) -> BackupJob:
     out: BackupJob = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> BackupJob:
     if data.get("RecoveryPointLifecycle") is not None:
         import capo_backup.types.lifecycle
 
-        out["recovery_point_lifecycle"] = capo_backup.types.lifecycle.deserialize_json(
+        out["recovery_point_lifecycle"] = capo_backup.types.lifecycle._deserialize_json(
             data["RecoveryPointLifecycle"]
         )
     if data.get("EncryptionKeyArn") is not None:
@@ -120,19 +120,19 @@ def deserialize_json(data: dict) -> BackupJob:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("CompletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["completion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["completion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CompletionDate"]
         )
     if data.get("State") is not None:
         import capo_backup.types.backup_job_state
 
-        out["state"] = capo_backup.types.backup_job_state.deserialize_json(
+        out["state"] = capo_backup.types.backup_job_state._deserialize_json(
             data["State"]
         )
     if data.get("StatusMessage") is not None:
@@ -146,19 +146,19 @@ def deserialize_json(data: dict) -> BackupJob:
     if data.get("CreatedBy") is not None:
         import capo_backup.types.recovery_point_creator
 
-        out["created_by"] = capo_backup.types.recovery_point_creator.deserialize_json(
+        out["created_by"] = capo_backup.types.recovery_point_creator._deserialize_json(
             data["CreatedBy"]
         )
     if data.get("ExpectedCompletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["expected_completion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["expected_completion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["ExpectedCompletionDate"]
         )
     if data.get("StartBy") is not None:
         import capo_backup.types.timestamp
 
-        out["start_by"] = capo_backup.types.timestamp.deserialize_json(data["StartBy"])
+        out["start_by"] = capo_backup.types.timestamp._deserialize_json(data["StartBy"])
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
     if data.get("BytesTransferred") is not None:
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> BackupJob:
     if data.get("BackupOptions") is not None:
         import capo_backup.types.backup_options
 
-        out["backup_options"] = capo_backup.types.backup_options.deserialize_json(
+        out["backup_options"] = capo_backup.types.backup_options._deserialize_json(
             data["BackupOptions"]
         )
     if data.get("BackupType") is not None:
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> BackupJob:
     if data.get("InitiationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["initiation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["initiation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["InitiationDate"]
         )
     if data.get("MessageCategory") is not None:

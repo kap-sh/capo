@@ -11,7 +11,7 @@ FindingsReportSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingsReportSummaries:
+def _deserialize_json(data: list) -> FindingsReportSummaries:
     import capo_codeguruprofiler.types.findings_report_summary
 
     out: FindingsReportSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FindingsReportSummaries:
         if item is None:
             continue
         out.append(
-            capo_codeguruprofiler.types.findings_report_summary.deserialize_json(item)
+            capo_codeguruprofiler.types.findings_report_summary._deserialize_json(item)
         )
     return out

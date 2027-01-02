@@ -9,7 +9,7 @@ class GuardrailChecksContentFilterUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailChecksContentFilterUsage:
+def _deserialize_json(data: dict) -> GuardrailChecksContentFilterUsage:
     out: GuardrailChecksContentFilterUsage = {}  # type: ignore[typeddict-item]
     if data.get("textUnits") is not None:
         out["text_units"] = data["textUnits"]

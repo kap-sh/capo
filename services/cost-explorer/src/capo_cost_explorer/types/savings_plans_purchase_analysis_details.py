@@ -95,7 +95,7 @@ class SavingsPlansPurchaseAnalysisDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisDetails:
     out: SavingsPlansPurchaseAnalysisDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrencyCode") is not None:
         out["currency_code"] = data["CurrencyCode"]
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisDetails:
         import capo_cost_explorer.types.metrics_over_lookback_period
 
         out["metrics_over_lookback_period"] = (
-            capo_cost_explorer.types.metrics_over_lookback_period.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.metrics_over_lookback_period._deserialize_aws_json_1_1(
                 data["MetricsOverLookbackPeriod"]
             )
         )

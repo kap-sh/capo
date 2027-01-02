@@ -10,9 +10,9 @@ PolandTaxRegistrationNumberType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolandTaxRegistrationNumberType) -> str:
+def _serialize_json(value: PolandTaxRegistrationNumberType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PolandTaxRegistrationNumberType:
+def _deserialize_json(data: str) -> PolandTaxRegistrationNumberType:
     return cast(PolandTaxRegistrationNumberType, data)

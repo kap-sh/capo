@@ -19,7 +19,7 @@ class DescribeIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeIntegrationsResponse:
+def _deserialize_query(el: Element) -> DescribeIntegrationsResponse:
     out: DescribeIntegrationsResponse = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> DescribeIntegrationsResponse:
     if child_integrations is not None:
         import capo_rds.types.integration_list
 
-        out["integrations"] = capo_rds.types.integration_list.deserialize_query(
+        out["integrations"] = capo_rds.types.integration_list._deserialize_query(
             child_integrations
         )
     return out

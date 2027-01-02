@@ -17,7 +17,7 @@ class BatchUnameSuccessResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUnameSuccessResponseItem:
+def _deserialize_json(data: dict) -> BatchUnameSuccessResponseItem:
     out: BatchUnameSuccessResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("uname") is not None:
         out["uname"] = data["uname"]

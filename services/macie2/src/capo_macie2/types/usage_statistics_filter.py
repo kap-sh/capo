@@ -24,26 +24,26 @@ class UsageStatisticsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageStatisticsFilter) -> dict:
+def _serialize_json(value: UsageStatisticsFilter) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.usage_statistics_filter_comparator
 
         out["comparator"] = (
-            capo_macie2.types.usage_statistics_filter_comparator.serialize_json(
+            capo_macie2.types.usage_statistics_filter_comparator._serialize_json(
                 value["comparator"]
             )
         )
     if "key" in value:
         import capo_macie2.types.usage_statistics_filter_key
 
-        out["key"] = capo_macie2.types.usage_statistics_filter_key.serialize_json(
+        out["key"] = capo_macie2.types.usage_statistics_filter_key._serialize_json(
             value["key"]
         )
     if "values" in value:
         import capo_macie2.types.__list_of__string
 
-        out["values"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["values"] = capo_macie2.types.__list_of__string._serialize_json(
             value["values"]
         )
     return out

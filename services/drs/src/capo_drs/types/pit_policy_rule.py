@@ -26,7 +26,7 @@ class PITPolicyRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PITPolicyRule) -> dict:
+def _serialize_json(value: PITPolicyRule) -> dict:
     out: dict = {}
     out["ruleID"] = value.get("rule_id", 0)
     out["units"] = value["units"]
@@ -37,7 +37,7 @@ def serialize_json(value: PITPolicyRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PITPolicyRule:
+def _deserialize_json(data: dict) -> PITPolicyRule:
     out: PITPolicyRule = {}  # type: ignore[typeddict-item]
     if data.get("ruleID") is not None:
         out["rule_id"] = data["ruleID"]

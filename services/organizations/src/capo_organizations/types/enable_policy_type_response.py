@@ -14,12 +14,12 @@ class EnablePolicyTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnablePolicyTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> EnablePolicyTypeResponse:
     out: EnablePolicyTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Root") is not None:
         import capo_organizations.types.root
 
-        out["root"] = capo_organizations.types.root.deserialize_aws_json_1_1(
+        out["root"] = capo_organizations.types.root._deserialize_aws_json_1_1(
             data["Root"]
         )
     return out

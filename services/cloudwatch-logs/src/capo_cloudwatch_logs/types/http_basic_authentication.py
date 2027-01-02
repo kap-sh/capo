@@ -17,14 +17,14 @@ class HttpBasicAuthentication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpBasicAuthentication) -> dict:
+def _serialize_aws_json_1_1(value: HttpBasicAuthentication) -> dict:
     out: dict = {}
     out["username"] = value["username"]
     out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HttpBasicAuthentication:
+def _deserialize_aws_json_1_1(data: dict) -> HttpBasicAuthentication:
     out: HttpBasicAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:
         out["username"] = data["username"]

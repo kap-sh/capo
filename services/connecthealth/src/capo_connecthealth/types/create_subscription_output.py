@@ -33,7 +33,7 @@ class CreateSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSubscriptionOutput:
+def _deserialize_json(data: dict) -> CreateSubscriptionOutput:
     out: CreateSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionOutput:
     if data.get("status") is not None:
         import capo_connecthealth.types.subscription_status
 
-        out["status"] = capo_connecthealth.types.subscription_status.deserialize_json(
+        out["status"] = capo_connecthealth.types.subscription_status._deserialize_json(
             data["status"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionOutput:
         import capo_connecthealth.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionOutput:
         import capo_connecthealth.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionOutput:
         import capo_connecthealth.types._prelude.timestamp
 
         out["activated_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["activatedAt"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionOutput:
         import capo_connecthealth.types._prelude.timestamp
 
         out["deactivated_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["deactivatedAt"]
             )
         )

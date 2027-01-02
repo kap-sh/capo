@@ -21,32 +21,32 @@ class ExplainabilityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExplainabilityConfig) -> dict:
+def _serialize_aws_json_1_1(value: ExplainabilityConfig) -> dict:
     out: dict = {}
     import capo_forecast.types.time_series_granularity
 
     out["TimeSeriesGranularity"] = (
-        capo_forecast.types.time_series_granularity.serialize_aws_json_1_1(
+        capo_forecast.types.time_series_granularity._serialize_aws_json_1_1(
             value["time_series_granularity"]
         )
     )
     import capo_forecast.types.time_point_granularity
 
     out["TimePointGranularity"] = (
-        capo_forecast.types.time_point_granularity.serialize_aws_json_1_1(
+        capo_forecast.types.time_point_granularity._serialize_aws_json_1_1(
             value["time_point_granularity"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExplainabilityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ExplainabilityConfig:
     out: ExplainabilityConfig = {}  # type: ignore[typeddict-item]
     if data.get("TimeSeriesGranularity") is not None:
         import capo_forecast.types.time_series_granularity
 
         out["time_series_granularity"] = (
-            capo_forecast.types.time_series_granularity.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_granularity._deserialize_aws_json_1_1(
                 data["TimeSeriesGranularity"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExplainabilityConfig:
         import capo_forecast.types.time_point_granularity
 
         out["time_point_granularity"] = (
-            capo_forecast.types.time_point_granularity.deserialize_aws_json_1_1(
+            capo_forecast.types.time_point_granularity._deserialize_aws_json_1_1(
                 data["TimePointGranularity"]
             )
         )

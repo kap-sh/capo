@@ -28,7 +28,7 @@ class ExposureFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExposureFinding:
+def _deserialize_json(data: dict) -> ExposureFinding:
     out: ExposureFinding = {}  # type: ignore[typeddict-item]
     if data.get("MetadataUid") is not None:
         out["metadata_uid"] = data["MetadataUid"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ExposureFinding:
         import capo_securityhub.types.exposure_severity
 
         out["previous_severity"] = (
-            capo_securityhub.types.exposure_severity.deserialize_json(
+            capo_securityhub.types.exposure_severity._deserialize_json(
                 data["PreviousSeverity"]
             )
         )
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> ExposureFinding:
         import capo_securityhub.types.exposure_severity
 
         out["projected_severity"] = (
-            capo_securityhub.types.exposure_severity.deserialize_json(
+            capo_securityhub.types.exposure_severity._deserialize_json(
                 data["ProjectedSeverity"]
             )
         )
     if data.get("Impact") is not None:
         import capo_securityhub.types.exposure_impact
 
-        out["impact"] = capo_securityhub.types.exposure_impact.deserialize_json(
+        out["impact"] = capo_securityhub.types.exposure_impact._deserialize_json(
             data["Impact"]
         )
     return out

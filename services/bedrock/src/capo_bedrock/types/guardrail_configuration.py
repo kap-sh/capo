@@ -11,14 +11,14 @@ class GuardrailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConfiguration) -> dict:
+def _serialize_json(value: GuardrailConfiguration) -> dict:
     out: dict = {}
     out["guardrailId"] = value["guardrail_id"]
     out["guardrailVersion"] = value["guardrail_version"]
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailConfiguration:
+def _deserialize_json(data: dict) -> GuardrailConfiguration:
     out: GuardrailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:
         out["guardrail_id"] = data["guardrailId"]

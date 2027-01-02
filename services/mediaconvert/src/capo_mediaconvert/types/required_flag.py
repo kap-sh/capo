@@ -10,9 +10,9 @@ RequiredFlag: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredFlag) -> str:
+def _serialize_json(value: RequiredFlag) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RequiredFlag:
+def _deserialize_json(data: str) -> RequiredFlag:
     return cast(RequiredFlag, data)

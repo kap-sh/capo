@@ -29,13 +29,13 @@ class PivotTableTotalOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableTotalOptions) -> dict:
+def _serialize_json(value: PivotTableTotalOptions) -> dict:
     out: dict = {}
     if "row_subtotal_options" in value:
         import capo_quicksight.types.subtotal_options
 
         out["RowSubtotalOptions"] = (
-            capo_quicksight.types.subtotal_options.serialize_json(
+            capo_quicksight.types.subtotal_options._serialize_json(
                 value["row_subtotal_options"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: PivotTableTotalOptions) -> dict:
         import capo_quicksight.types.subtotal_options
 
         out["ColumnSubtotalOptions"] = (
-            capo_quicksight.types.subtotal_options.serialize_json(
+            capo_quicksight.types.subtotal_options._serialize_json(
                 value["column_subtotal_options"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: PivotTableTotalOptions) -> dict:
         import capo_quicksight.types.pivot_total_options
 
         out["RowTotalOptions"] = (
-            capo_quicksight.types.pivot_total_options.serialize_json(
+            capo_quicksight.types.pivot_total_options._serialize_json(
                 value["row_total_options"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: PivotTableTotalOptions) -> dict:
         import capo_quicksight.types.pivot_total_options
 
         out["ColumnTotalOptions"] = (
-            capo_quicksight.types.pivot_total_options.serialize_json(
+            capo_quicksight.types.pivot_total_options._serialize_json(
                 value["column_total_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableTotalOptions:
+def _deserialize_json(data: dict) -> PivotTableTotalOptions:
     out: PivotTableTotalOptions = {}  # type: ignore[typeddict-item]
     if data.get("RowSubtotalOptions") is not None:
         import capo_quicksight.types.subtotal_options
 
         out["row_subtotal_options"] = (
-            capo_quicksight.types.subtotal_options.deserialize_json(
+            capo_quicksight.types.subtotal_options._deserialize_json(
                 data["RowSubtotalOptions"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> PivotTableTotalOptions:
         import capo_quicksight.types.subtotal_options
 
         out["column_subtotal_options"] = (
-            capo_quicksight.types.subtotal_options.deserialize_json(
+            capo_quicksight.types.subtotal_options._deserialize_json(
                 data["ColumnSubtotalOptions"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PivotTableTotalOptions:
         import capo_quicksight.types.pivot_total_options
 
         out["row_total_options"] = (
-            capo_quicksight.types.pivot_total_options.deserialize_json(
+            capo_quicksight.types.pivot_total_options._deserialize_json(
                 data["RowTotalOptions"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PivotTableTotalOptions:
         import capo_quicksight.types.pivot_total_options
 
         out["column_total_options"] = (
-            capo_quicksight.types.pivot_total_options.deserialize_json(
+            capo_quicksight.types.pivot_total_options._deserialize_json(
                 data["ColumnTotalOptions"]
             )
         )

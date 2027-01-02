@@ -36,7 +36,7 @@ class ManagedActionHistoryItem(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedActionHistoryItem:
+def _deserialize_query(el: Element) -> ManagedActionHistoryItem:
     out: ManagedActionHistoryItem = {}  # type: ignore[typeddict-item]
     child_action_id = el.find("ActionId")
     if child_action_id is not None:
@@ -45,8 +45,10 @@ def deserialize_query(el: Element) -> ManagedActionHistoryItem:
     if child_action_type is not None:
         import capo_elastic_beanstalk.types.action_type
 
-        out["action_type"] = capo_elastic_beanstalk.types.action_type.deserialize_query(
-            child_action_type
+        out["action_type"] = (
+            capo_elastic_beanstalk.types.action_type._deserialize_query(
+                child_action_type
+            )
         )
     child_action_description = el.find("ActionDescription")
     if child_action_description is not None:
@@ -56,7 +58,7 @@ def deserialize_query(el: Element) -> ManagedActionHistoryItem:
         import capo_elastic_beanstalk.types.failure_type
 
         out["failure_type"] = (
-            capo_elastic_beanstalk.types.failure_type.deserialize_query(
+            capo_elastic_beanstalk.types.failure_type._deserialize_query(
                 child_failure_type
             )
         )
@@ -65,7 +67,7 @@ def deserialize_query(el: Element) -> ManagedActionHistoryItem:
         import capo_elastic_beanstalk.types.action_history_status
 
         out["status"] = (
-            capo_elastic_beanstalk.types.action_history_status.deserialize_query(
+            capo_elastic_beanstalk.types.action_history_status._deserialize_query(
                 child_status
             )
         )
@@ -76,14 +78,18 @@ def deserialize_query(el: Element) -> ManagedActionHistoryItem:
     if child_executed_time is not None:
         import capo_elastic_beanstalk.types.timestamp
 
-        out["executed_time"] = capo_elastic_beanstalk.types.timestamp.deserialize_query(
-            child_executed_time
+        out["executed_time"] = (
+            capo_elastic_beanstalk.types.timestamp._deserialize_query(
+                child_executed_time
+            )
         )
     child_finished_time = el.find("FinishedTime")
     if child_finished_time is not None:
         import capo_elastic_beanstalk.types.timestamp
 
-        out["finished_time"] = capo_elastic_beanstalk.types.timestamp.deserialize_query(
-            child_finished_time
+        out["finished_time"] = (
+            capo_elastic_beanstalk.types.timestamp._deserialize_query(
+                child_finished_time
+            )
         )
     return out

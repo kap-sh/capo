@@ -23,7 +23,7 @@ class OracleParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OracleParameters) -> dict:
+def _serialize_json(value: OracleParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -32,7 +32,7 @@ def serialize_json(value: OracleParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OracleParameters:
+def _deserialize_json(data: dict) -> OracleParameters:
     out: OracleParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

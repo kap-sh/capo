@@ -20,13 +20,13 @@ class CreatedDateFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatedDateFilter) -> dict:
+def _serialize_aws_json_1_0(value: CreatedDateFilter) -> dict:
     out: dict = {}
     if "after_created_date" in value:
         import capo_partnercentral_selling.types.date_time
 
         out["AfterCreatedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["after_created_date"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: CreatedDateFilter) -> dict:
         import capo_partnercentral_selling.types.date_time
 
         out["BeforeCreatedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["before_created_date"]
             )
         )

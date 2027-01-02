@@ -16,13 +16,13 @@ class RuleExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleExecutionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RuleExecutionOutput:
     out: RuleExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionResult") is not None:
         import capo_codepipeline.types.rule_execution_result
 
         out["execution_result"] = (
-            capo_codepipeline.types.rule_execution_result.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_execution_result._deserialize_aws_json_1_1(
                 data["executionResult"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleExecutionOutput:
+def _deserialize_cbor(data: dict) -> RuleExecutionOutput:
     out: RuleExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionResult") is not None:
         import capo_codepipeline.types.rule_execution_result
 
         out["execution_result"] = (
-            capo_codepipeline.types.rule_execution_result.deserialize_cbor(
+            capo_codepipeline.types.rule_execution_result._deserialize_cbor(
                 data["executionResult"]
             )
         )

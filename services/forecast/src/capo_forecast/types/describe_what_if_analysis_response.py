@@ -37,7 +37,7 @@ class DescribeWhatIfAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfAnalysisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfAnalysisResponse:
     out: DescribeWhatIfAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfAnalysisName") is not None:
         out["what_if_analysis_name"] = data["WhatIfAnalysisName"]
@@ -56,14 +56,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfAnalysisResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfAnalysisResponse:
         import capo_forecast.types.time_series_selector
 
         out["time_series_selector"] = (
-            capo_forecast.types.time_series_selector.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_selector._deserialize_aws_json_1_1(
                 data["TimeSeriesSelector"]
             )
         )

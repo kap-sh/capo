@@ -11,16 +11,16 @@ MonitoringOutputs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringOutputs) -> list:
+def _serialize_aws_json_1_1(value: MonitoringOutputs) -> list:
     import capo_sagemaker.types.monitoring_output
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.monitoring_output.serialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.monitoring_output._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MonitoringOutputs:
+def _deserialize_aws_json_1_1(data: list) -> MonitoringOutputs:
     import capo_sagemaker.types.monitoring_output
 
     out: MonitoringOutputs = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> MonitoringOutputs:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.monitoring_output.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.monitoring_output._deserialize_aws_json_1_1(item)
         )
     return out

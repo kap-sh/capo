@@ -19,7 +19,7 @@ class ListFirewallRuleGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleGroupsResponse:
     out: ListFirewallRuleGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleGroupsResponse:
         import capo_route53resolver.types.firewall_rule_group_metadata_list
 
         out["firewall_rule_groups"] = (
-            capo_route53resolver.types.firewall_rule_group_metadata_list.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_group_metadata_list._deserialize_aws_json_1_1(
                 data["FirewallRuleGroups"]
             )
         )

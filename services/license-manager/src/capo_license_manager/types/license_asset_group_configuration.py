@@ -14,14 +14,14 @@ class LicenseAssetGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseAssetGroupConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LicenseAssetGroupConfiguration) -> dict:
     out: dict = {}
     if "usage_dimension" in value:
         out["UsageDimension"] = value["usage_dimension"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroupConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroupConfiguration:
     out: LicenseAssetGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UsageDimension") is not None:
         out["usage_dimension"] = data["UsageDimension"]

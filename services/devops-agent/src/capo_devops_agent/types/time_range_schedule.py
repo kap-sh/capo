@@ -19,19 +19,19 @@ class TimeRangeSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeSchedule) -> dict:
+def _serialize_json(value: TimeRangeSchedule) -> dict:
     out: dict = {}
     out["startAfter"] = value["start_after"]
     out["startBefore"] = value["start_before"]
     import capo_devops_agent.types.recurrence
 
-    out["recurrence"] = capo_devops_agent.types.recurrence.serialize_json(
+    out["recurrence"] = capo_devops_agent.types.recurrence._serialize_json(
         value["recurrence"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TimeRangeSchedule:
+def _deserialize_json(data: dict) -> TimeRangeSchedule:
     out: TimeRangeSchedule = {}  # type: ignore[typeddict-item]
     if data.get("startAfter") is not None:
         out["start_after"] = data["startAfter"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> TimeRangeSchedule:
     if data.get("recurrence") is not None:
         import capo_devops_agent.types.recurrence
 
-        out["recurrence"] = capo_devops_agent.types.recurrence.deserialize_json(
+        out["recurrence"] = capo_devops_agent.types.recurrence._deserialize_json(
             data["recurrence"]
         )
     else:

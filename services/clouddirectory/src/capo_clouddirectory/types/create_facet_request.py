@@ -28,27 +28,27 @@ class CreateFacetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFacetRequest) -> dict:
+def _serialize_json(value: CreateFacetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "attributes" in value:
         import capo_clouddirectory.types.facet_attribute_list
 
         out["Attributes"] = (
-            capo_clouddirectory.types.facet_attribute_list.serialize_json(
+            capo_clouddirectory.types.facet_attribute_list._serialize_json(
                 value["attributes"]
             )
         )
     if "object_type" in value:
         import capo_clouddirectory.types.object_type
 
-        out["ObjectType"] = capo_clouddirectory.types.object_type.serialize_json(
+        out["ObjectType"] = capo_clouddirectory.types.object_type._serialize_json(
             value["object_type"]
         )
     if "facet_style" in value:
         import capo_clouddirectory.types.facet_style
 
-        out["FacetStyle"] = capo_clouddirectory.types.facet_style.serialize_json(
+        out["FacetStyle"] = capo_clouddirectory.types.facet_style._serialize_json(
             value["facet_style"]
         )
     return out

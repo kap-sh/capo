@@ -20,7 +20,7 @@ class DeleteProxyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteProxyRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteProxyRequest) -> dict:
     out: dict = {}
     out["NatGatewayId"] = value["nat_gateway_id"]
     if "proxy_name" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: DeleteProxyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteProxyRequest) -> dict:
+def _serialize_cbor(value: DeleteProxyRequest) -> dict:
     out: dict = {}
     out["NatGatewayId"] = value["nat_gateway_id"]
     if "proxy_name" in value:

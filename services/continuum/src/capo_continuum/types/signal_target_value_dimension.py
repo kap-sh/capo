@@ -22,18 +22,20 @@ class SignalTargetValueDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignalTargetValueDimension:
+def _deserialize_json(data: dict) -> SignalTargetValueDimension:
     out: SignalTargetValueDimension = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_continuum.types.signal_target_value
 
-        out["value"] = capo_continuum.types.signal_target_value.deserialize_json(
+        out["value"] = capo_continuum.types.signal_target_value._deserialize_json(
             data["value"]
         )
     if data.get("basis") is not None:
         import capo_continuum.types.signal_basis
 
-        out["basis"] = capo_continuum.types.signal_basis.deserialize_json(data["basis"])
+        out["basis"] = capo_continuum.types.signal_basis._deserialize_json(
+            data["basis"]
+        )
     if data.get("reason") is not None:
         out["reason"] = data["reason"]
     if data.get("missingInfo") is not None:

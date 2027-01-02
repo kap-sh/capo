@@ -24,7 +24,7 @@ class ExportMetadataModelAssessmentMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportMetadataModelAssessmentMessage) -> dict:
+def _serialize_aws_json_1_1(value: ExportMetadataModelAssessmentMessage) -> dict:
     out: dict = {}
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     out["SelectionRules"] = value["selection_rules"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ExportMetadataModelAssessmentMessage) -> dict:
         import capo_database_migration_service.types.assessment_report_types_list
 
         out["AssessmentReportTypes"] = (
-            capo_database_migration_service.types.assessment_report_types_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.assessment_report_types_list._serialize_aws_json_1_1(
                 value["assessment_report_types"]
             )
         )

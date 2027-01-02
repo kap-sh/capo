@@ -13,7 +13,7 @@ ExecutionEnvironmentVariablesMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionEnvironmentVariablesMap:
+def _deserialize_json(data: dict) -> ExecutionEnvironmentVariablesMap:
     out: ExecutionEnvironmentVariablesMap = {}
     for key, value in data.items():
         if value is None:

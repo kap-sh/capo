@@ -21,13 +21,13 @@ class LimitlessDatabase(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LimitlessDatabase:
+def _deserialize_query(el: Element) -> LimitlessDatabase:
     out: LimitlessDatabase = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_rds.types.limitless_database_status
 
-        out["status"] = capo_rds.types.limitless_database_status.deserialize_query(
+        out["status"] = capo_rds.types.limitless_database_status._deserialize_query(
             child_status
         )
     child_min_required_acu = el.find("MinRequiredACU")

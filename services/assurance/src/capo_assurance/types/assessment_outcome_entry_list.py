@@ -11,12 +11,14 @@ AssessmentOutcomeEntryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AssessmentOutcomeEntryList:
+def _deserialize_cbor(data: list) -> AssessmentOutcomeEntryList:
     import capo_assurance.types.assessment_outcome_entry
 
     out: AssessmentOutcomeEntryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.assessment_outcome_entry.deserialize_cbor(item))
+        out.append(
+            capo_assurance.types.assessment_outcome_entry._deserialize_cbor(item)
+        )
     return out

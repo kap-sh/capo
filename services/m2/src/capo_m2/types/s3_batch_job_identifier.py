@@ -18,18 +18,20 @@ class S3BatchJobIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BatchJobIdentifier) -> dict:
+def _serialize_json(value: S3BatchJobIdentifier) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "key_prefix" in value:
         out["keyPrefix"] = value["key_prefix"]
     import capo_m2.types.job_identifier
 
-    out["identifier"] = capo_m2.types.job_identifier.serialize_json(value["identifier"])
+    out["identifier"] = capo_m2.types.job_identifier._serialize_json(
+        value["identifier"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> S3BatchJobIdentifier:
+def _deserialize_json(data: dict) -> S3BatchJobIdentifier:
     out: S3BatchJobIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> S3BatchJobIdentifier:
     if data.get("identifier") is not None:
         import capo_m2.types.job_identifier
 
-        out["identifier"] = capo_m2.types.job_identifier.deserialize_json(
+        out["identifier"] = capo_m2.types.job_identifier._deserialize_json(
             data["identifier"]
         )
     else:

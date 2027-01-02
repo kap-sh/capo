@@ -11,9 +11,9 @@ TaskPriority: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskPriority) -> str:
+def _serialize_cbor(value: TaskPriority) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> TaskPriority:
+def _deserialize_cbor(data: str) -> TaskPriority:
     return cast(TaskPriority, data)

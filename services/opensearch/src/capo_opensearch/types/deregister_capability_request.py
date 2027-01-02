@@ -17,6 +17,6 @@ class DeregisterCapabilityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterCapabilityRequest) -> dict:
+def _serialize_json(value: DeregisterCapabilityRequest) -> dict:
     out: dict = {}
     return out

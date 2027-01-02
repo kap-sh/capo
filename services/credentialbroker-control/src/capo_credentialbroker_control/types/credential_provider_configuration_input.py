@@ -34,7 +34,7 @@ CredentialProviderConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialProviderConfigurationInput) -> dict:
+def _serialize_json(value: CredentialProviderConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CredentialProviderConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: CredentialProviderConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input
 
         return {
-            "oauthConfiguration": capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input.serialize_json(
+            "oauthConfiguration": capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input._serialize_json(
                 value["oauthConfiguration"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: CredentialProviderConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.api_key_credential_provider_configuration_input
 
         return {
-            "apiKeyConfiguration": capo_credentialbroker_control.types.api_key_credential_provider_configuration_input.serialize_json(
+            "apiKeyConfiguration": capo_credentialbroker_control.types.api_key_credential_provider_configuration_input._serialize_json(
                 value["apiKeyConfiguration"]
             )
         }
@@ -61,13 +61,13 @@ def serialize_json(value: CredentialProviderConfigurationInput) -> dict:
         )
 
 
-def redact_sensitive(value: CredentialProviderConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CredentialProviderConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauthConfiguration" in value:
         import capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input
 
         out["oauthConfiguration"] = (
-            capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input._redact_sensitive(
                 value["oauthConfiguration"]
             )
         )
@@ -75,7 +75,7 @@ def redact_sensitive(value: CredentialProviderConfigurationInput) -> dict[str, A
         import capo_credentialbroker_control.types.api_key_credential_provider_configuration_input
 
         out["apiKeyConfiguration"] = (
-            capo_credentialbroker_control.types.api_key_credential_provider_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.api_key_credential_provider_configuration_input._redact_sensitive(
                 value["apiKeyConfiguration"]
             )
         )

@@ -22,19 +22,19 @@ class VisualReferenceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualReferenceInput) -> dict:
+def _serialize_json(value: VisualReferenceInput) -> dict:
     out: dict = {}
     if "base_screenshots" in value:
         import capo_synthetics.types.base_screenshots
 
-        out["BaseScreenshots"] = capo_synthetics.types.base_screenshots.serialize_json(
+        out["BaseScreenshots"] = capo_synthetics.types.base_screenshots._serialize_json(
             value["base_screenshots"]
         )
     out["BaseCanaryRunId"] = value["base_canary_run_id"]
     if "browser_type" in value:
         import capo_synthetics.types.browser_type
 
-        out["BrowserType"] = capo_synthetics.types.browser_type.serialize_json(
+        out["BrowserType"] = capo_synthetics.types.browser_type._serialize_json(
             value["browser_type"]
         )
     return out

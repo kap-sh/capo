@@ -26,6 +26,6 @@ class ListLayersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLayersRequest) -> dict:
+def _serialize_json(value: ListLayersRequest) -> dict:
     out: dict = {}
     return out

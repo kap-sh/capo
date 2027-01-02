@@ -26,21 +26,23 @@ class LineageSqlQueryRunDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageSqlQueryRunDetails:
+def _deserialize_json(data: dict) -> LineageSqlQueryRunDetails:
     out: LineageSqlQueryRunDetails = {}  # type: ignore[typeddict-item]
     if data.get("queryStartTime") is not None:
         import capo_datazone.types._prelude.timestamp
 
         out["query_start_time"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["queryStartTime"]
             )
         )
     if data.get("queryEndTime") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["query_end_time"] = capo_datazone.types._prelude.timestamp.deserialize_json(
-            data["queryEndTime"]
+        out["query_end_time"] = (
+            capo_datazone.types._prelude.timestamp._deserialize_json(
+                data["queryEndTime"]
+            )
         )
     if data.get("totalQueriesProcessed") is not None:
         out["total_queries_processed"] = data["totalQueriesProcessed"]
@@ -50,7 +52,7 @@ def deserialize_json(data: dict) -> LineageSqlQueryRunDetails:
         import capo_datazone.types.failed_query_processing_error_messages
 
         out["error_messages"] = (
-            capo_datazone.types.failed_query_processing_error_messages.deserialize_json(
+            capo_datazone.types.failed_query_processing_error_messages._deserialize_json(
                 data["errorMessages"]
             )
         )

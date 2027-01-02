@@ -22,7 +22,7 @@ class Export(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Export:
+def _deserialize_query(el: Element) -> Export:
     out: Export = {}  # type: ignore[typeddict-item]
     child_exporting_stack_id = el.find("ExportingStackId")
     if child_exporting_stack_id is not None:

@@ -14,11 +14,11 @@ class SummaryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryConfiguration) -> dict:
+def _serialize_json(value: SummaryConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.summary_modes
 
-    out["SummaryModes"] = capo_connect.types.summary_modes.serialize_json(
+    out["SummaryModes"] = capo_connect.types.summary_modes._serialize_json(
         value["summary_modes"]
     )
     return out

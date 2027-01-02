@@ -17,7 +17,7 @@ class RedshiftConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftConnectorProfileCredentials) -> dict:
+def _serialize_json(value: RedshiftConnectorProfileCredentials) -> dict:
     out: dict = {}
     if "username" in value:
         out["username"] = value["username"]
@@ -26,7 +26,7 @@ def serialize_json(value: RedshiftConnectorProfileCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: RedshiftConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

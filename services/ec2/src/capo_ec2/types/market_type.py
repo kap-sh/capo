@@ -13,19 +13,19 @@ MarketType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: MarketType) -> str:
+def _to_ec2_query_text(value: MarketType) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> MarketType:
+def _from_ec2_query_text(text: str) -> MarketType:
     return cast(MarketType, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: MarketType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> MarketType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> MarketType:
+    return _from_ec2_query_text(el.text or "")

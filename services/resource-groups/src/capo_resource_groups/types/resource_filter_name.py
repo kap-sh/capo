@@ -6,5 +6,5 @@ ResourceFilterName: TypeAlias = Literal["resource-type",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceFilterName) -> str:
+def _serialize_json(value: ResourceFilterName) -> str:
     return value

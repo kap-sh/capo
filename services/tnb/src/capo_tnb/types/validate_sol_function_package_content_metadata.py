@@ -13,12 +13,12 @@ class ValidateSolFunctionPackageContentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidateSolFunctionPackageContentMetadata:
+def _deserialize_json(data: dict) -> ValidateSolFunctionPackageContentMetadata:
     out: ValidateSolFunctionPackageContentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("vnfd") is not None:
         import capo_tnb.types.function_artifact_meta
 
-        out["vnfd"] = capo_tnb.types.function_artifact_meta.deserialize_json(
+        out["vnfd"] = capo_tnb.types.function_artifact_meta._deserialize_json(
             data["vnfd"]
         )
     return out

@@ -14,6 +14,6 @@ class DeleteDataProtectionSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataProtectionSettingsRequest) -> dict:
+def _serialize_json(value: DeleteDataProtectionSettingsRequest) -> dict:
     out: dict = {}
     return out

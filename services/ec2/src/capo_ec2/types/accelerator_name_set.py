@@ -11,7 +11,7 @@ AcceleratorNameSet: TypeAlias = list["capo_ec2.types.accelerator_name.Accelerato
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AcceleratorNameSet, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,24 +19,24 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.accelerator_name
 
-        capo_ec2.types.accelerator_name.serialize_ec2_query(
+        capo_ec2.types.accelerator_name._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> AcceleratorNameSet:
+def _deserialize_ec2_query(el: Element) -> AcceleratorNameSet:
     import capo_ec2.types.accelerator_name
 
     out: AcceleratorNameSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.accelerator_name.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.accelerator_name._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AcceleratorNameSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AcceleratorNameSet:
     import capo_ec2.types.accelerator_name
 
     out: AcceleratorNameSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.accelerator_name.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.accelerator_name._deserialize_ec2_query(child))
     return out

@@ -26,13 +26,13 @@ class WafAcfpConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafAcfpConfig) -> dict:
+def _serialize_aws_json_1_1(value: WafAcfpConfig) -> dict:
     out: dict = {}
     if "payload_type" in value:
         import capo_lightsail.types.waf_payload_type_enum
 
         out["payloadType"] = (
-            capo_lightsail.types.waf_payload_type_enum.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_payload_type_enum._serialize_aws_json_1_1(
                 value["payload_type"]
             )
         )
@@ -44,20 +44,20 @@ def serialize_aws_json_1_1(value: WafAcfpConfig) -> dict:
         import capo_lightsail.types.waf_response_inspection
 
         out["responseInspection"] = (
-            capo_lightsail.types.waf_response_inspection.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_response_inspection._serialize_aws_json_1_1(
                 value["response_inspection"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WafAcfpConfig:
+def _deserialize_aws_json_1_1(data: dict) -> WafAcfpConfig:
     out: WafAcfpConfig = {}  # type: ignore[typeddict-item]
     if data.get("payloadType") is not None:
         import capo_lightsail.types.waf_payload_type_enum
 
         out["payload_type"] = (
-            capo_lightsail.types.waf_payload_type_enum.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_payload_type_enum._deserialize_aws_json_1_1(
                 data["payloadType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafAcfpConfig:
         import capo_lightsail.types.waf_response_inspection
 
         out["response_inspection"] = (
-            capo_lightsail.types.waf_response_inspection.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_response_inspection._deserialize_aws_json_1_1(
                 data["responseInspection"]
             )
         )

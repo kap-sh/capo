@@ -41,51 +41,51 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_organizations.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_organizations.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AWSOrganizationsNotInUseException":
-            raise capo_organizations.errors.aws_organizations_not_in_use_exception.AWSOrganizationsNotInUseException.from_aws_json_1_1(
+            raise capo_organizations.errors.aws_organizations_not_in_use_exception.AWSOrganizationsNotInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_organizations.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_organizations.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConstraintViolationException":
-            raise capo_organizations.errors.constraint_violation_exception.ConstraintViolationException.from_aws_json_1_1(
+            raise capo_organizations.errors.constraint_violation_exception.ConstraintViolationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DuplicatePolicyException":
-            raise capo_organizations.errors.duplicate_policy_exception.DuplicatePolicyException.from_aws_json_1_1(
+            raise capo_organizations.errors.duplicate_policy_exception.DuplicatePolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_organizations.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_organizations.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MalformedPolicyDocumentException":
-            raise capo_organizations.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_aws_json_1_1(
+            raise capo_organizations.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PolicyChangesInProgressException":
-            raise capo_organizations.errors.policy_changes_in_progress_exception.PolicyChangesInProgressException.from_aws_json_1_1(
+            raise capo_organizations.errors.policy_changes_in_progress_exception.PolicyChangesInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PolicyNotFoundException":
-            raise capo_organizations.errors.policy_not_found_exception.PolicyNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.policy_not_found_exception.PolicyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_organizations.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_organizations.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedAPIEndpointException":
-            raise capo_organizations.errors.unsupported_api_endpoint_exception.UnsupportedAPIEndpointException.from_aws_json_1_1(
+            raise capo_organizations.errors.unsupported_api_endpoint_exception.UnsupportedAPIEndpointException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_organizations.types.update_policy_response.UpdatePolicyResponse:
     out: capo_organizations.types.update_policy_response.UpdatePolicyResponse = (
-        capo_organizations.types.update_policy_response.deserialize_aws_json_1_1(
+        capo_organizations.types.update_policy_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -107,7 +107,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_organizations.types.update_policy_response.UpdatePolicyResponse:
     out: capo_organizations.types.update_policy_response.UpdatePolicyResponse = (
-        capo_organizations.types.update_policy_response.deserialize_aws_json_1_1(
+        capo_organizations.types.update_policy_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -159,7 +159,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSOrganizationsV20161128.UpdatePolicy"
     body: bytes | None = json.dumps(
-        capo_organizations.types.update_policy_request.serialize_aws_json_1_1(input_),
+        capo_organizations.types.update_policy_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

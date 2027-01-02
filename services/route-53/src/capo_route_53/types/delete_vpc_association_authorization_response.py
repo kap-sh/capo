@@ -10,6 +10,6 @@ class DeleteVPCAssociationAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteVPCAssociationAuthorizationResponse:
+def _deserialize_xml(el: Element) -> DeleteVPCAssociationAuthorizationResponse:
     out: DeleteVPCAssociationAuthorizationResponse = {}  # type: ignore[typeddict-item]
     return out

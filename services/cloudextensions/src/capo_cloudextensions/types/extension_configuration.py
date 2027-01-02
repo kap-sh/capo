@@ -22,26 +22,26 @@ class ExtensionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtensionConfiguration:
+def _deserialize_json(data: dict) -> ExtensionConfiguration:
     out: ExtensionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:
         import capo_cloudextensions.types.setting_list
 
-        out["settings"] = capo_cloudextensions.types.setting_list.deserialize_json(
+        out["settings"] = capo_cloudextensions.types.setting_list._deserialize_json(
             data["settings"]
         )
     if data.get("capabilities") is not None:
         import capo_cloudextensions.types.capability_list
 
         out["capabilities"] = (
-            capo_cloudextensions.types.capability_list.deserialize_json(
+            capo_cloudextensions.types.capability_list._deserialize_json(
                 data["capabilities"]
             )
         )
     if data.get("interfaces") is not None:
         import capo_cloudextensions.types.interface_list
 
-        out["interfaces"] = capo_cloudextensions.types.interface_list.deserialize_json(
+        out["interfaces"] = capo_cloudextensions.types.interface_list._deserialize_json(
             data["interfaces"]
         )
     return out

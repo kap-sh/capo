@@ -26,7 +26,7 @@ class AutomatedInteractionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedInteractionSummary:
+def _deserialize_json(data: dict) -> AutomatedInteractionSummary:
     out: AutomatedInteractionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         out["content"] = data["Content"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AutomatedInteractionSummary:
         import capo_connect_contact_lens.types.automated_interaction_summary_status
 
         out["status"] = (
-            capo_connect_contact_lens.types.automated_interaction_summary_status.deserialize_json(
+            capo_connect_contact_lens.types.automated_interaction_summary_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AutomatedInteractionSummary:
         import capo_connect_contact_lens.types.automated_interaction_summary_failure_code
 
         out["failure_code"] = (
-            capo_connect_contact_lens.types.automated_interaction_summary_failure_code.deserialize_json(
+            capo_connect_contact_lens.types.automated_interaction_summary_failure_code._deserialize_json(
                 data["FailureCode"]
             )
         )

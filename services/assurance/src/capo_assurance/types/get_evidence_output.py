@@ -52,7 +52,7 @@ class GetEvidenceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetEvidenceOutput:
+def _deserialize_cbor(data: dict) -> GetEvidenceOutput:
     out: GetEvidenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("evidenceId") is not None:
         out["evidence_id"] = data["evidenceId"]
@@ -71,19 +71,19 @@ def deserialize_cbor(data: dict) -> GetEvidenceOutput:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     if data.get("status") is not None:
         import capo_assurance.types.evidence_status
 
-        out["status"] = capo_assurance.types.evidence_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.evidence_status._deserialize_cbor(
             data["status"]
         )
     if data.get("checksum") is not None:
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> GetEvidenceOutput:
         import capo_assurance.types.control_reference_detail_list
 
         out["linked_controls"] = (
-            capo_assurance.types.control_reference_detail_list.deserialize_cbor(
+            capo_assurance.types.control_reference_detail_list._deserialize_cbor(
                 data["linkedControls"]
             )
         )
@@ -103,27 +103,27 @@ def deserialize_cbor(data: dict) -> GetEvidenceOutput:
     if data.get("linkMode") is not None:
         import capo_assurance.types.link_mode
 
-        out["link_mode"] = capo_assurance.types.link_mode.deserialize_cbor(
+        out["link_mode"] = capo_assurance.types.link_mode._deserialize_cbor(
             data["linkMode"]
         )
     if data.get("purpose") is not None:
         import capo_assurance.types.evidence_purpose
 
-        out["purpose"] = capo_assurance.types.evidence_purpose.deserialize_cbor(
+        out["purpose"] = capo_assurance.types.evidence_purpose._deserialize_cbor(
             data["purpose"]
         )
     if data.get("lastAutoAnalysisStartedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
         out["last_auto_analysis_started_at"] = (
-            capo_assurance.types._prelude.timestamp.deserialize_cbor(
+            capo_assurance.types._prelude.timestamp._deserialize_cbor(
                 data["lastAutoAnalysisStartedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetEvidenceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetEvidenceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

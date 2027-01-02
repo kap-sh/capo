@@ -9,5 +9,5 @@ ReadAccessType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadAccessType) -> str:
+def _serialize_json(value: ReadAccessType) -> str:
     return value

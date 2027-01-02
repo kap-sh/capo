@@ -20,14 +20,14 @@ class InlinePolicyIdentifierType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InlinePolicyIdentifierType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}PolicyName", str(value["policy_name"])))
     import capo_iam.types.attachment_type
 
-    capo_iam.types.attachment_type.serialize_query(
+    capo_iam.types.attachment_type._serialize_query(
         value["attachment_type"], pairs, f"{key_prefix}AttachmentType"
     )
     pairs.append((f"{key_prefix}AttachmentName", str(value["attachment_name"])))

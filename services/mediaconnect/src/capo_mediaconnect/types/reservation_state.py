@@ -11,5 +11,5 @@ ReservationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReservationState:
+def _deserialize_json(data: str) -> ReservationState:
     return cast(ReservationState, data)

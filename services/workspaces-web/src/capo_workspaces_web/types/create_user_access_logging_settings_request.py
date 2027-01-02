@@ -20,22 +20,24 @@ class CreateUserAccessLoggingSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserAccessLoggingSettingsRequest) -> dict:
+def _serialize_json(value: CreateUserAccessLoggingSettingsRequest) -> dict:
     out: dict = {}
     out["kinesisStreamArn"] = value["kinesis_stream_arn"]
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateUserAccessLoggingSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserAccessLoggingSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     return out

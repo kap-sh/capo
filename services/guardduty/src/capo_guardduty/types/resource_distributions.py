@@ -11,12 +11,12 @@ ResourceDistributions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceDistributions:
+def _deserialize_json(data: list) -> ResourceDistributions:
     import capo_guardduty.types.resource_distribution
 
     out: ResourceDistributions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.resource_distribution.deserialize_json(item))
+        out.append(capo_guardduty.types.resource_distribution._deserialize_json(item))
     return out

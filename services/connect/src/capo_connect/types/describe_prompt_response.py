@@ -14,10 +14,10 @@ class DescribePromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePromptResponse:
+def _deserialize_json(data: dict) -> DescribePromptResponse:
     out: DescribePromptResponse = {}  # type: ignore[typeddict-item]
     if data.get("Prompt") is not None:
         import capo_connect.types.prompt
 
-        out["prompt"] = capo_connect.types.prompt.deserialize_json(data["Prompt"])
+        out["prompt"] = capo_connect.types.prompt._deserialize_json(data["Prompt"])
     return out

@@ -22,7 +22,7 @@ class DescribeComponentConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeComponentConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeComponentConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DescribeComponentConfigurationRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeComponentConfigurationRequest) -> dict:
+def _serialize_cbor(value: DescribeComponentConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]

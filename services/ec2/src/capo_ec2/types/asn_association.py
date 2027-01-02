@@ -23,7 +23,7 @@ class AsnAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AsnAssociation:
+def _deserialize_ec2_query(el: Element) -> AsnAssociation:
     out: AsnAssociation = {}  # type: ignore[typeddict-item]
     child_asn = el.find("asn")
     if child_asn is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> AsnAssociation:
     if child_state is not None:
         import capo_ec2.types.asn_association_state
 
-        out["state"] = capo_ec2.types.asn_association_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.asn_association_state._deserialize_ec2_query(
             child_state
         )
     return out

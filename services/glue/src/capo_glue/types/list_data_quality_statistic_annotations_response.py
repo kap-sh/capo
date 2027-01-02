@@ -17,12 +17,14 @@ class ListDataQualityStatisticAnnotationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityStatisticAnnotationsResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ListDataQualityStatisticAnnotationsResponse:
     out: ListDataQualityStatisticAnnotationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Annotations") is not None:
         import capo_glue.types.annotation_list
 
-        out["annotations"] = capo_glue.types.annotation_list.deserialize_aws_json_1_1(
+        out["annotations"] = capo_glue.types.annotation_list._deserialize_aws_json_1_1(
             data["Annotations"]
         )
     if data.get("NextToken") is not None:

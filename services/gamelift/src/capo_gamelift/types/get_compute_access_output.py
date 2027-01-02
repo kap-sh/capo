@@ -36,7 +36,7 @@ class GetComputeAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
     out: GetComputeAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
         import capo_gamelift.types.aws_credentials
 
         out["credentials"] = (
-            capo_gamelift.types.aws_credentials.deserialize_aws_json_1_1(
+            capo_gamelift.types.aws_credentials._deserialize_aws_json_1_1(
                 data["Credentials"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
         import capo_gamelift.types.container_identifier_list
 
         out["container_identifiers"] = (
-            capo_gamelift.types.container_identifier_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_identifier_list._deserialize_aws_json_1_1(
                 data["ContainerIdentifiers"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetComputeAccessOutput:
+def _deserialize_cbor(data: dict) -> GetComputeAccessOutput:
     out: GetComputeAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> GetComputeAccessOutput:
     if data.get("Credentials") is not None:
         import capo_gamelift.types.aws_credentials
 
-        out["credentials"] = capo_gamelift.types.aws_credentials.deserialize_cbor(
+        out["credentials"] = capo_gamelift.types.aws_credentials._deserialize_cbor(
             data["Credentials"]
         )
     if data.get("Target") is not None:
@@ -90,14 +90,14 @@ def deserialize_cbor(data: dict) -> GetComputeAccessOutput:
         import capo_gamelift.types.container_identifier_list
 
         out["container_identifiers"] = (
-            capo_gamelift.types.container_identifier_list.deserialize_cbor(
+            capo_gamelift.types.container_identifier_list._deserialize_cbor(
                 data["ContainerIdentifiers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetComputeAccessOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetComputeAccessOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

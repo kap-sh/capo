@@ -25,34 +25,36 @@ class ConcurrentExecutorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcurrentExecutorConfiguration) -> dict:
+def _serialize_json(value: ConcurrentExecutorConfiguration) -> dict:
     out: dict = {}
     import capo_mediatailor.types.runtime_type
 
-    out["Runtime"] = capo_mediatailor.types.runtime_type.serialize_json(
+    out["Runtime"] = capo_mediatailor.types.runtime_type._serialize_json(
         value["runtime"]
     )
     import capo_mediatailor.types.__map_of__string
 
-    out["Output"] = capo_mediatailor.types.__map_of__string.serialize_json(
+    out["Output"] = capo_mediatailor.types.__map_of__string._serialize_json(
         value["output"]
     )
     import capo_mediatailor.types.__list_of_functions_ref
 
-    out["FunctionList"] = capo_mediatailor.types.__list_of_functions_ref.serialize_json(
-        value["function_list"]
+    out["FunctionList"] = (
+        capo_mediatailor.types.__list_of_functions_ref._serialize_json(
+            value["function_list"]
+        )
     )
     out["TimeoutMilliseconds"] = value["timeout_milliseconds"]
     out["MaxConcurrency"] = value["max_concurrency"]
     return out
 
 
-def deserialize_json(data: dict) -> ConcurrentExecutorConfiguration:
+def _deserialize_json(data: dict) -> ConcurrentExecutorConfiguration:
     out: ConcurrentExecutorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Runtime") is not None:
         import capo_mediatailor.types.runtime_type
 
-        out["runtime"] = capo_mediatailor.types.runtime_type.deserialize_json(
+        out["runtime"] = capo_mediatailor.types.runtime_type._deserialize_json(
             data["Runtime"]
         )
     else:
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> ConcurrentExecutorConfiguration:
     if data.get("Output") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["output"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["output"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["Output"]
         )
     else:
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> ConcurrentExecutorConfiguration:
         import capo_mediatailor.types.__list_of_functions_ref
 
         out["function_list"] = (
-            capo_mediatailor.types.__list_of_functions_ref.deserialize_json(
+            capo_mediatailor.types.__list_of_functions_ref._deserialize_json(
                 data["FunctionList"]
             )
         )

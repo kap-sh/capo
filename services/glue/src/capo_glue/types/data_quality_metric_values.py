@@ -20,7 +20,7 @@ class DataQualityMetricValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityMetricValues) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityMetricValues) -> dict:
     out: dict = {}
     if "actual_value" in value:
         out["ActualValue"] = (
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: DataQualityMetricValues) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityMetricValues:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityMetricValues:
     out: DataQualityMetricValues = {}  # type: ignore[typeddict-item]
     if data.get("ActualValue") is not None:
         out["actual_value"] = float(data["ActualValue"])

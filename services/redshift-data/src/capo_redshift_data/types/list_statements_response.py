@@ -17,13 +17,13 @@ class ListStatementsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListStatementsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListStatementsResponse:
     out: ListStatementsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statements") is not None:
         import capo_redshift_data.types.statement_list
 
         out["statements"] = (
-            capo_redshift_data.types.statement_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.statement_list._deserialize_aws_json_1_1(
                 data["Statements"]
             )
         )

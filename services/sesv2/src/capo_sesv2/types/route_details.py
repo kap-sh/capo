@@ -14,7 +14,7 @@ class RouteDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteDetails) -> dict:
+def _serialize_json(value: RouteDetails) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     return out

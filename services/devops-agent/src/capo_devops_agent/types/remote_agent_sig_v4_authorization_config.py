@@ -17,7 +17,7 @@ class RemoteAgentSigV4AuthorizationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentSigV4AuthorizationConfig) -> dict:
+def _serialize_json(value: RemoteAgentSigV4AuthorizationConfig) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     out["service"] = value["service"]

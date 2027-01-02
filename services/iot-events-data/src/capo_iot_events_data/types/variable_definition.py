@@ -17,7 +17,7 @@ class VariableDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariableDefinition) -> dict:
+def _serialize_json(value: VariableDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]

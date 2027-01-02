@@ -20,12 +20,12 @@ class CreateChangeSetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateChangeSetResponse:
+def _deserialize_cbor(data: dict) -> CreateChangeSetResponse:
     out: CreateChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_context.types.change_set_status
 
-        out["status"] = capo_context.types.change_set_status.deserialize_cbor(
+        out["status"] = capo_context.types.change_set_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> CreateChangeSetResponse:
     if data.get("accessControl") is not None:
         import capo_context.types.access_control
 
-        out["access_control"] = capo_context.types.access_control.deserialize_cbor(
+        out["access_control"] = capo_context.types.access_control._deserialize_cbor(
             data["accessControl"]
         )
     if data.get("id") is not None:

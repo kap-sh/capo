@@ -20,7 +20,7 @@ class VpcOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcOptions) -> dict:
+def _serialize_json(value: VpcOptions) -> dict:
     out: dict = {}
     out["Ipv6Support"] = value.get("ipv6_support", False)
     out["ApplianceModeSupport"] = value.get("appliance_mode_support", False)
@@ -31,7 +31,7 @@ def serialize_json(value: VpcOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VpcOptions:
+def _deserialize_json(data: dict) -> VpcOptions:
     out: VpcOptions = {}  # type: ignore[typeddict-item]
     if data.get("Ipv6Support") is not None:
         out["ipv6_support"] = data["Ipv6Support"]

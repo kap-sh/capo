@@ -20,7 +20,7 @@ class GetMLDataProcessingJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMLDataProcessingJobOutput:
+def _deserialize_json(data: dict) -> GetMLDataProcessingJobOutput:
     out: GetMLDataProcessingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GetMLDataProcessingJobOutput:
         import capo_neptunedata.types.ml_resource_definition
 
         out["processing_job"] = (
-            capo_neptunedata.types.ml_resource_definition.deserialize_json(
+            capo_neptunedata.types.ml_resource_definition._deserialize_json(
                 data["processingJob"]
             )
         )

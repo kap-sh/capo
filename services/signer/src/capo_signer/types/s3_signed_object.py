@@ -17,7 +17,7 @@ class S3SignedObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3SignedObject:
+def _deserialize_json(data: dict) -> S3SignedObject:
     out: S3SignedObject = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

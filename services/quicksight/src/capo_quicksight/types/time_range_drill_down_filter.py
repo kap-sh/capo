@@ -24,37 +24,37 @@ class TimeRangeDrillDownFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeDrillDownFilter) -> dict:
+def _serialize_json(value: TimeRangeDrillDownFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     import capo_quicksight.types.timestamp
 
-    out["RangeMinimum"] = capo_quicksight.types.timestamp.serialize_json(
+    out["RangeMinimum"] = capo_quicksight.types.timestamp._serialize_json(
         value["range_minimum"]
     )
     import capo_quicksight.types.timestamp
 
-    out["RangeMaximum"] = capo_quicksight.types.timestamp.serialize_json(
+    out["RangeMaximum"] = capo_quicksight.types.timestamp._serialize_json(
         value["range_maximum"]
     )
     import capo_quicksight.types.time_granularity
 
-    out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+    out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
         value["time_granularity"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TimeRangeDrillDownFilter:
+def _deserialize_json(data: dict) -> TimeRangeDrillDownFilter:
     out: TimeRangeDrillDownFilter = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> TimeRangeDrillDownFilter:
     if data.get("RangeMinimum") is not None:
         import capo_quicksight.types.timestamp
 
-        out["range_minimum"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["range_minimum"] = capo_quicksight.types.timestamp._deserialize_json(
             data["RangeMinimum"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> TimeRangeDrillDownFilter:
     if data.get("RangeMaximum") is not None:
         import capo_quicksight.types.timestamp
 
-        out["range_maximum"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["range_maximum"] = capo_quicksight.types.timestamp._deserialize_json(
             data["RangeMaximum"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> TimeRangeDrillDownFilter:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )

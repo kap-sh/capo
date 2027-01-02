@@ -35,13 +35,13 @@ class DeploymentLifecycleHook(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentLifecycleHook) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentLifecycleHook) -> dict:
     out: dict = {}
     if "target_type" in value:
         import capo_ecs.types.deployment_lifecycle_hook_target_type
 
         out["targetType"] = (
-            capo_ecs.types.deployment_lifecycle_hook_target_type.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_target_type._serialize_aws_json_1_1(
                 value["target_type"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: DeploymentLifecycleHook) -> dict:
         import capo_ecs.types.deployment_lifecycle_hook_stage_list
 
         out["lifecycleStages"] = (
-            capo_ecs.types.deployment_lifecycle_hook_stage_list.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_stage_list._serialize_aws_json_1_1(
                 value["lifecycle_stages"]
             )
         )
@@ -63,20 +63,20 @@ def serialize_aws_json_1_1(value: DeploymentLifecycleHook) -> dict:
         import capo_ecs.types.deployment_lifecycle_hook_timeout_configuration
 
         out["timeoutConfiguration"] = (
-            capo_ecs.types.deployment_lifecycle_hook_timeout_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_timeout_configuration._serialize_aws_json_1_1(
                 value["timeout_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHook:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHook:
     out: DeploymentLifecycleHook = {}  # type: ignore[typeddict-item]
     if data.get("targetType") is not None:
         import capo_ecs.types.deployment_lifecycle_hook_target_type
 
         out["target_type"] = (
-            capo_ecs.types.deployment_lifecycle_hook_target_type.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_target_type._deserialize_aws_json_1_1(
                 data["targetType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHook:
         import capo_ecs.types.deployment_lifecycle_hook_stage_list
 
         out["lifecycle_stages"] = (
-            capo_ecs.types.deployment_lifecycle_hook_stage_list.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_stage_list._deserialize_aws_json_1_1(
                 data["lifecycleStages"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHook:
         import capo_ecs.types.deployment_lifecycle_hook_timeout_configuration
 
         out["timeout_configuration"] = (
-            capo_ecs.types.deployment_lifecycle_hook_timeout_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_timeout_configuration._deserialize_aws_json_1_1(
                 data["timeoutConfiguration"]
             )
         )

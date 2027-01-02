@@ -19,13 +19,15 @@ class JourneyRunsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JourneyRunsResponse:
+def _deserialize_json(data: dict) -> JourneyRunsResponse:
     out: JourneyRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_pinpoint.types.list_of_journey_run_response
 
-        out["item"] = capo_pinpoint.types.list_of_journey_run_response.deserialize_json(
-            data["Item"]
+        out["item"] = (
+            capo_pinpoint.types.list_of_journey_run_response._deserialize_json(
+                data["Item"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

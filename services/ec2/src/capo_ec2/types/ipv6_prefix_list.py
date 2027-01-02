@@ -13,7 +13,7 @@ Ipv6PrefixList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: Ipv6PrefixList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,31 +21,31 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.ipv6_prefix_specification_request
 
-        capo_ec2.types.ipv6_prefix_specification_request.serialize_ec2_query(
+        capo_ec2.types.ipv6_prefix_specification_request._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> Ipv6PrefixList:
+def _deserialize_ec2_query(el: Element) -> Ipv6PrefixList:
     import capo_ec2.types.ipv6_prefix_specification_request
 
     out: Ipv6PrefixList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipv6_prefix_specification_request.deserialize_ec2_query(
+            capo_ec2.types.ipv6_prefix_specification_request._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> Ipv6PrefixList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> Ipv6PrefixList:
     import capo_ec2.types.ipv6_prefix_specification_request
 
     out: Ipv6PrefixList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipv6_prefix_specification_request.deserialize_ec2_query(
+            capo_ec2.types.ipv6_prefix_specification_request._deserialize_ec2_query(
                 child
             )
         )

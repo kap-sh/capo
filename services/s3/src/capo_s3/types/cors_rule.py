@@ -31,37 +31,37 @@ class CORSRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CORSRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CORSRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "id" in value:
         SubElement(el, "ID").text = str(value["id"])
     if "allowed_headers" in value:
         import capo_s3.types.allowed_headers
 
-        capo_s3.types.allowed_headers.serialize_xml_flat(
+        capo_s3.types.allowed_headers._serialize_xml_flat(
             value["allowed_headers"], el, "AllowedHeader"
         )
     import capo_s3.types.allowed_methods
 
-    capo_s3.types.allowed_methods.serialize_xml_flat(
+    capo_s3.types.allowed_methods._serialize_xml_flat(
         value["allowed_methods"], el, "AllowedMethod"
     )
     import capo_s3.types.allowed_origins
 
-    capo_s3.types.allowed_origins.serialize_xml_flat(
+    capo_s3.types.allowed_origins._serialize_xml_flat(
         value["allowed_origins"], el, "AllowedOrigin"
     )
     if "expose_headers" in value:
         import capo_s3.types.expose_headers
 
-        capo_s3.types.expose_headers.serialize_xml_flat(
+        capo_s3.types.expose_headers._serialize_xml_flat(
             value["expose_headers"], el, "ExposeHeader"
         )
     if "max_age_seconds" in value:
         SubElement(el, "MaxAgeSeconds").text = str(value["max_age_seconds"])
 
 
-def deserialize_xml(el: Element) -> CORSRule:
+def _deserialize_xml(el: Element) -> CORSRule:
     out: CORSRule = {}  # type: ignore[typeddict-item]
     child_id = el.find("ID")
     if child_id is not None:
@@ -69,13 +69,13 @@ def deserialize_xml(el: Element) -> CORSRule:
     if el.find("AllowedHeader") is not None:
         import capo_s3.types.allowed_headers
 
-        out["allowed_headers"] = capo_s3.types.allowed_headers.deserialize_xml_flat(
+        out["allowed_headers"] = capo_s3.types.allowed_headers._deserialize_xml_flat(
             el, "AllowedHeader"
         )
     if el.find("AllowedMethod") is not None:
         import capo_s3.types.allowed_methods
 
-        out["allowed_methods"] = capo_s3.types.allowed_methods.deserialize_xml_flat(
+        out["allowed_methods"] = capo_s3.types.allowed_methods._deserialize_xml_flat(
             el, "AllowedMethod"
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_xml(el: Element) -> CORSRule:
     if el.find("AllowedOrigin") is not None:
         import capo_s3.types.allowed_origins
 
-        out["allowed_origins"] = capo_s3.types.allowed_origins.deserialize_xml_flat(
+        out["allowed_origins"] = capo_s3.types.allowed_origins._deserialize_xml_flat(
             el, "AllowedOrigin"
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_xml(el: Element) -> CORSRule:
     if el.find("ExposeHeader") is not None:
         import capo_s3.types.expose_headers
 
-        out["expose_headers"] = capo_s3.types.expose_headers.deserialize_xml_flat(
+        out["expose_headers"] = capo_s3.types.expose_headers._deserialize_xml_flat(
             el, "ExposeHeader"
         )
     child_max_age_seconds = el.find("MaxAgeSeconds")

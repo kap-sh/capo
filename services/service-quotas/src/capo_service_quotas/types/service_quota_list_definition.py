@@ -11,7 +11,7 @@ ServiceQuotaListDefinition: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceQuotaListDefinition:
+def _deserialize_aws_json_1_1(data: list) -> ServiceQuotaListDefinition:
     import capo_service_quotas.types.service_quota
 
     out: ServiceQuotaListDefinition = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ServiceQuotaListDefinition:
         if item is None:
             continue
         out.append(
-            capo_service_quotas.types.service_quota.deserialize_aws_json_1_1(item)
+            capo_service_quotas.types.service_quota._deserialize_aws_json_1_1(item)
         )
     return out

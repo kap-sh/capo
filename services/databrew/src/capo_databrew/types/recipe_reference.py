@@ -17,7 +17,7 @@ class RecipeReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeReference) -> dict:
+def _serialize_json(value: RecipeReference) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "recipe_version" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: RecipeReference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RecipeReference:
+def _deserialize_json(data: dict) -> RecipeReference:
     out: RecipeReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

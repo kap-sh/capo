@@ -17,12 +17,12 @@ class UpdateExpirationForHITRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExpirationForHITRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateExpirationForHITRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     import capo_mturk.types.timestamp
 
-    out["ExpireAt"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
+    out["ExpireAt"] = capo_mturk.types.timestamp._serialize_aws_json_1_1(
         value["expire_at"]
     )
     return out

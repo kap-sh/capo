@@ -13,43 +13,45 @@ CompositeAlarms: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CompositeAlarms:
+def _deserialize_aws_json_1_0(data: list) -> CompositeAlarms:
     import capo_cloudwatch.types.composite_alarm
 
     out: CompositeAlarms = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.composite_alarm.deserialize_aws_json_1_0(item))
+        out.append(
+            capo_cloudwatch.types.composite_alarm._deserialize_aws_json_1_0(item)
+        )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CompositeAlarms:
+def _deserialize_query(el: Element) -> CompositeAlarms:
     import capo_cloudwatch.types.composite_alarm
 
     out: CompositeAlarms = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.composite_alarm.deserialize_query(child))
+        out.append(capo_cloudwatch.types.composite_alarm._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CompositeAlarms:
+def _deserialize_query_flat(parent: Element, tag: str) -> CompositeAlarms:
     import capo_cloudwatch.types.composite_alarm
 
     out: CompositeAlarms = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.composite_alarm.deserialize_query(child))
+        out.append(capo_cloudwatch.types.composite_alarm._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CompositeAlarms:
+def _deserialize_cbor(data: list) -> CompositeAlarms:
     import capo_cloudwatch.types.composite_alarm
 
     out: CompositeAlarms = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.composite_alarm.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.composite_alarm._deserialize_cbor(item))
     return out

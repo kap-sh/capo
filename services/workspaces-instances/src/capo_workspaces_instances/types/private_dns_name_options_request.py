@@ -20,13 +20,13 @@ class PrivateDnsNameOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrivateDnsNameOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: PrivateDnsNameOptionsRequest) -> dict:
     out: dict = {}
     if "hostname_type" in value:
         import capo_workspaces_instances.types.hostname_type_enum
 
         out["HostnameType"] = (
-            capo_workspaces_instances.types.hostname_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.hostname_type_enum._serialize_aws_json_1_0(
                 value["hostname_type"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_0(value: PrivateDnsNameOptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PrivateDnsNameOptionsRequest) -> dict:
+def _serialize_cbor(value: PrivateDnsNameOptionsRequest) -> dict:
     out: dict = {}
     if "hostname_type" in value:
         import capo_workspaces_instances.types.hostname_type_enum
 
         out["HostnameType"] = (
-            capo_workspaces_instances.types.hostname_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.hostname_type_enum._serialize_cbor(
                 value["hostname_type"]
             )
         )

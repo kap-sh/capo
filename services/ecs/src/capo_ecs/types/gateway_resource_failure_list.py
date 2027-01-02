@@ -11,7 +11,7 @@ GatewayResourceFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GatewayResourceFailureList:
+def _deserialize_aws_json_1_1(data: list) -> GatewayResourceFailureList:
     import capo_ecs.types.gateway_resource_failure
 
     out: GatewayResourceFailureList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> GatewayResourceFailureList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.gateway_resource_failure.deserialize_aws_json_1_1(item)
+            capo_ecs.types.gateway_resource_failure._deserialize_aws_json_1_1(item)
         )
     return out

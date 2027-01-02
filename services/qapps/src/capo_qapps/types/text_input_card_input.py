@@ -26,13 +26,13 @@ class TextInputCardInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextInputCardInput) -> dict:
+def _serialize_json(value: TextInputCardInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["id"] = value["id"]
     import capo_qapps.types.card_type
 
-    out["type"] = capo_qapps.types.card_type.serialize_json(
+    out["type"] = capo_qapps.types.card_type._serialize_json(
         value.get("type", "text-input")
     )
     if "placeholder" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: TextInputCardInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TextInputCardInput:
+def _deserialize_json(data: dict) -> TextInputCardInput:
     out: TextInputCardInput = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TextInputCardInput:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         out["type"] = "text-input"
     if data.get("placeholder") is not None:

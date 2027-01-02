@@ -33,7 +33,7 @@ class PasswordPolicyType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PasswordPolicyType) -> dict:
+def _serialize_aws_json_1_1(value: PasswordPolicyType) -> dict:
     out: dict = {}
     if "minimum_length" in value:
         out["MinimumLength"] = value["minimum_length"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: PasswordPolicyType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PasswordPolicyType:
+def _deserialize_aws_json_1_1(data: dict) -> PasswordPolicyType:
     out: PasswordPolicyType = {}  # type: ignore[typeddict-item]
     if data.get("MinimumLength") is not None:
         out["minimum_length"] = data["MinimumLength"]

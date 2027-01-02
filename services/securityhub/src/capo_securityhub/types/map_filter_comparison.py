@@ -11,9 +11,9 @@ MapFilterComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapFilterComparison) -> str:
+def _serialize_json(value: MapFilterComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MapFilterComparison:
+def _deserialize_json(data: str) -> MapFilterComparison:
     return cast(MapFilterComparison, data)

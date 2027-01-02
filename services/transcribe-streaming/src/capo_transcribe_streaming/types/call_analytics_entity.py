@@ -26,7 +26,7 @@ class CallAnalyticsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CallAnalyticsEntity:
+def _deserialize_json(data: dict) -> CallAnalyticsEntity:
     out: CallAnalyticsEntity = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetMillis") is not None:
         out["begin_offset_millis"] = data["BeginOffsetMillis"]

@@ -16,7 +16,7 @@ class CheckIfPhoneNumberIsOptedOutResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CheckIfPhoneNumberIsOptedOutResponse:
+def _deserialize_query(el: Element) -> CheckIfPhoneNumberIsOptedOutResponse:
     out: CheckIfPhoneNumberIsOptedOutResponse = {}  # type: ignore[typeddict-item]
     child_is_opted_out = el.find("isOptedOut")
     if child_is_opted_out is not None:

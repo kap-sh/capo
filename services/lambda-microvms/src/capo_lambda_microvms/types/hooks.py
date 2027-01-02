@@ -21,28 +21,28 @@ class Hooks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hooks) -> dict:
+def _serialize_json(value: Hooks) -> dict:
     out: dict = {}
     if "port" in value:
         out["port"] = value["port"]
     if "microvm_hooks" in value:
         import capo_lambda_microvms.types.microvm_hooks
 
-        out["microvmHooks"] = capo_lambda_microvms.types.microvm_hooks.serialize_json(
+        out["microvmHooks"] = capo_lambda_microvms.types.microvm_hooks._serialize_json(
             value["microvm_hooks"]
         )
     if "microvm_image_hooks" in value:
         import capo_lambda_microvms.types.microvm_image_hooks
 
         out["microvmImageHooks"] = (
-            capo_lambda_microvms.types.microvm_image_hooks.serialize_json(
+            capo_lambda_microvms.types.microvm_image_hooks._serialize_json(
                 value["microvm_image_hooks"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Hooks:
+def _deserialize_json(data: dict) -> Hooks:
     out: Hooks = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Hooks:
         import capo_lambda_microvms.types.microvm_hooks
 
         out["microvm_hooks"] = (
-            capo_lambda_microvms.types.microvm_hooks.deserialize_json(
+            capo_lambda_microvms.types.microvm_hooks._deserialize_json(
                 data["microvmHooks"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Hooks:
         import capo_lambda_microvms.types.microvm_image_hooks
 
         out["microvm_image_hooks"] = (
-            capo_lambda_microvms.types.microvm_image_hooks.deserialize_json(
+            capo_lambda_microvms.types.microvm_image_hooks._deserialize_json(
                 data["microvmImageHooks"]
             )
         )

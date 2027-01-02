@@ -19,7 +19,7 @@ class UpdateConnectorVpcLatticeEgressConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectorVpcLatticeEgressConfig) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectorVpcLatticeEgressConfig) -> dict:
     out: dict = {}
     if "resource_configuration_arn" in value:
         out["ResourceConfigurationArn"] = value["resource_configuration_arn"]

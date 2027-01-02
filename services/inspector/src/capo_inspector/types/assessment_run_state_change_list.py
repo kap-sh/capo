@@ -11,7 +11,7 @@ AssessmentRunStateChangeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssessmentRunStateChangeList:
+def _deserialize_aws_json_1_1(data: list) -> AssessmentRunStateChangeList:
     import capo_inspector.types.assessment_run_state_change
 
     out: AssessmentRunStateChangeList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AssessmentRunStateChangeList:
         if item is None:
             continue
         out.append(
-            capo_inspector.types.assessment_run_state_change.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_state_change._deserialize_aws_json_1_1(
                 item
             )
         )

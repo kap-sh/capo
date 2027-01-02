@@ -48,7 +48,7 @@ class DeleteNodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNodeResponse:
+def _deserialize_json(data: dict) -> DeleteNodeResponse:
     out: DeleteNodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DeleteNodeResponse:
         import capo_medialive.types.__list_of__string
 
         out["channel_placement_groups"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["channelPlacementGroups"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DeleteNodeResponse:
         import capo_medialive.types.node_connection_state
 
         out["connection_state"] = (
-            capo_medialive.types.node_connection_state.deserialize_json(
+            capo_medialive.types.node_connection_state._deserialize_json(
                 data["connectionState"]
             )
         )
@@ -80,23 +80,23 @@ def deserialize_json(data: dict) -> DeleteNodeResponse:
         import capo_medialive.types.__list_of_node_interface_mapping
 
         out["node_interface_mappings"] = (
-            capo_medialive.types.__list_of_node_interface_mapping.deserialize_json(
+            capo_medialive.types.__list_of_node_interface_mapping._deserialize_json(
                 data["nodeInterfaceMappings"]
             )
         )
     if data.get("role") is not None:
         import capo_medialive.types.node_role
 
-        out["role"] = capo_medialive.types.node_role.deserialize_json(data["role"])
+        out["role"] = capo_medialive.types.node_role._deserialize_json(data["role"])
     if data.get("state") is not None:
         import capo_medialive.types.node_state
 
-        out["state"] = capo_medialive.types.node_state.deserialize_json(data["state"])
+        out["state"] = capo_medialive.types.node_state._deserialize_json(data["state"])
     if data.get("sdiSourceMappings") is not None:
         import capo_medialive.types.sdi_source_mappings
 
         out["sdi_source_mappings"] = (
-            capo_medialive.types.sdi_source_mappings.deserialize_json(
+            capo_medialive.types.sdi_source_mappings._deserialize_json(
                 data["sdiSourceMappings"]
             )
         )

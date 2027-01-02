@@ -37,7 +37,7 @@ class DescribeRegistrationFieldValuesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRegistrationFieldValuesRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRegistrationFieldValuesRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     if "version_number" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: DescribeRegistrationFieldValuesRequest) -> dic
         import capo_pinpoint_sms_voice_v2.types.field_path_list
 
         out["FieldPaths"] = (
-            capo_pinpoint_sms_voice_v2.types.field_path_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.field_path_list._serialize_aws_json_1_0(
                 value["field_paths"]
             )
         )

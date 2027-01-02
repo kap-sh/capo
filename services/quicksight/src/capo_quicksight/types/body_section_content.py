@@ -16,39 +16,39 @@ class BodySectionContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionContent) -> dict:
+def _serialize_json(value: BodySectionContent) -> dict:
     out: dict = {}
     if "layout" in value:
         import capo_quicksight.types.section_layout_configuration
 
         out["Layout"] = (
-            capo_quicksight.types.section_layout_configuration.serialize_json(
+            capo_quicksight.types.section_layout_configuration._serialize_json(
                 value["layout"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BodySectionContent:
+def _deserialize_json(data: dict) -> BodySectionContent:
     out: BodySectionContent = {}  # type: ignore[typeddict-item]
     if data.get("Layout") is not None:
         import capo_quicksight.types.section_layout_configuration
 
         out["layout"] = (
-            capo_quicksight.types.section_layout_configuration.deserialize_json(
+            capo_quicksight.types.section_layout_configuration._deserialize_json(
                 data["Layout"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BodySectionContent) -> dict[str, Any]:
+def _redact_sensitive(value: BodySectionContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "layout" in value:
         import capo_quicksight.types.section_layout_configuration
 
         out["layout"] = (
-            capo_quicksight.types.section_layout_configuration.redact_sensitive(
+            capo_quicksight.types.section_layout_configuration._redact_sensitive(
                 value["layout"]
             )
         )

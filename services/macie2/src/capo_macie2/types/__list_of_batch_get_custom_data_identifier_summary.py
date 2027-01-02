@@ -11,7 +11,7 @@ __listOfBatchGetCustomDataIdentifierSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfBatchGetCustomDataIdentifierSummary:
+def _deserialize_json(data: list) -> __listOfBatchGetCustomDataIdentifierSummary:
     import capo_macie2.types.batch_get_custom_data_identifier_summary
 
     out: __listOfBatchGetCustomDataIdentifierSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfBatchGetCustomDataIdentifierSummary:
         if item is None:
             continue
         out.append(
-            capo_macie2.types.batch_get_custom_data_identifier_summary.deserialize_json(
+            capo_macie2.types.batch_get_custom_data_identifier_summary._deserialize_json(
                 item
             )
         )

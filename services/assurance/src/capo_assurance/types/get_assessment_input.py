@@ -29,7 +29,7 @@ class GetAssessmentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAssessmentInput) -> dict:
+def _serialize_cbor(value: GetAssessmentInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["framework"] = value["framework"]

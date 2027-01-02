@@ -37,17 +37,17 @@ class AssociateMemberToJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateMemberToJobRequest) -> dict:
+def _serialize_json(value: AssociateMemberToJobRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.deadline_principal_type
 
-    out["principalType"] = capo_deadline.types.deadline_principal_type.serialize_json(
+    out["principalType"] = capo_deadline.types.deadline_principal_type._serialize_json(
         value["principal_type"]
     )
     out["identityStoreId"] = value["identity_store_id"]
     import capo_deadline.types.membership_level
 
-    out["membershipLevel"] = capo_deadline.types.membership_level.serialize_json(
+    out["membershipLevel"] = capo_deadline.types.membership_level._serialize_json(
         value["membership_level"]
     )
     if "identity_center_region" in value:

@@ -27,7 +27,7 @@ class BatchIsAuthorizedWithTokenInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     if "identity_token" in value:
@@ -38,21 +38,21 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInput) -> dict:
         import capo_verifiedpermissions.types.entities_definition
 
         out["entities"] = (
-            capo_verifiedpermissions.types.entities_definition.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entities_definition._serialize_aws_json_1_0(
                 value["entities"]
             )
         )
     import capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list
 
     out["requests"] = (
-        capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list._serialize_aws_json_1_0(
             value["requests"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchIsAuthorizedWithTokenInput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchIsAuthorizedWithTokenInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_token" in value:
         out["identity_token"] = "*** Sensitive Data Redacted ***"
@@ -62,7 +62,7 @@ def redact_sensitive(value: BatchIsAuthorizedWithTokenInput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entities_definition
 
         out["entities"] = (
-            capo_verifiedpermissions.types.entities_definition.redact_sensitive(
+            capo_verifiedpermissions.types.entities_definition._redact_sensitive(
                 value["entities"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: BatchIsAuthorizedWithTokenInput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list
 
         out["requests"] = (
-            capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list.redact_sensitive(
+            capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list._redact_sensitive(
                 value["requests"]
             )
         )

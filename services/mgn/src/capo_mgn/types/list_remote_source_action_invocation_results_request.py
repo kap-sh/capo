@@ -23,7 +23,7 @@ class ListRemoteSourceActionInvocationResultsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRemoteSourceActionInvocationResultsRequest) -> dict:
+def _serialize_json(value: ListRemoteSourceActionInvocationResultsRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "max_results" in value:

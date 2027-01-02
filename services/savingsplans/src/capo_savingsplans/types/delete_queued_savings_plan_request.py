@@ -14,7 +14,7 @@ class DeleteQueuedSavingsPlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQueuedSavingsPlanRequest) -> dict:
+def _serialize_json(value: DeleteQueuedSavingsPlanRequest) -> dict:
     out: dict = {}
     out["savingsPlanId"] = value["savings_plan_id"]
     return out

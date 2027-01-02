@@ -16,12 +16,12 @@ class IsolineAvoidanceZoneCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineAvoidanceZoneCategory) -> dict:
+def _serialize_json(value: IsolineAvoidanceZoneCategory) -> dict:
     out: dict = {}
     if "category" in value:
         import capo_geo_routes.types.isoline_zone_category
 
-        out["Category"] = capo_geo_routes.types.isoline_zone_category.serialize_json(
+        out["Category"] = capo_geo_routes.types.isoline_zone_category._serialize_json(
             value["category"]
         )
     return out

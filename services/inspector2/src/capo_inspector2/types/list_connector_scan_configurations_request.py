@@ -26,13 +26,13 @@ class ListConnectorScanConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorScanConfigurationsRequest) -> dict:
+def _serialize_json(value: ListConnectorScanConfigurationsRequest) -> dict:
     out: dict = {}
     if "aws_config_connector_arns" in value:
         import capo_inspector2.types.aws_config_connector_arn_list
 
         out["awsConfigConnectorArns"] = (
-            capo_inspector2.types.aws_config_connector_arn_list.serialize_json(
+            capo_inspector2.types.aws_config_connector_arn_list._serialize_json(
                 value["aws_config_connector_arns"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: ListConnectorScanConfigurationsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ListConnectorScanConfigurationsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectorScanConfigurationsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

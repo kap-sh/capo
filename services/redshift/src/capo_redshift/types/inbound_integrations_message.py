@@ -21,7 +21,7 @@ class InboundIntegrationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InboundIntegrationsMessage:
+def _deserialize_query(el: Element) -> InboundIntegrationsMessage:
     out: InboundIntegrationsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> InboundIntegrationsMessage:
         import capo_redshift.types.inbound_integration_list
 
         out["inbound_integrations"] = (
-            capo_redshift.types.inbound_integration_list.deserialize_query(
+            capo_redshift.types.inbound_integration_list._deserialize_query(
                 child_inbound_integrations
             )
         )

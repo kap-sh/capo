@@ -30,13 +30,13 @@ class TextOutputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextOutputEvent:
+def _deserialize_json(data: dict) -> TextOutputEvent:
     out: TextOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("systemMessageType") is not None:
         import capo_qbusiness.types.system_message_type
 
         out["system_message_type"] = (
-            capo_qbusiness.types.system_message_type.deserialize_json(
+            capo_qbusiness.types.system_message_type._deserialize_json(
                 data["systemMessageType"]
             )
         )
@@ -51,10 +51,10 @@ def deserialize_json(data: dict) -> TextOutputEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> TextOutputEvent:
+def _deserialize_event_json(message: Message) -> TextOutputEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: TextOutputEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

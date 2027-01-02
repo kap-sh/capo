@@ -17,14 +17,14 @@ class SageMakerPipelineParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SageMakerPipelineParameter) -> dict:
+def _serialize_aws_json_1_1(value: SageMakerPipelineParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SageMakerPipelineParameter:
+def _deserialize_aws_json_1_1(data: dict) -> SageMakerPipelineParameter:
     out: SageMakerPipelineParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

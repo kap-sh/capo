@@ -16,14 +16,14 @@ class ElementalInferenceFeedConfigurationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElementalInferenceFeedConfigurationSource) -> dict:
+def _serialize_json(value: ElementalInferenceFeedConfigurationSource) -> dict:
     out: dict = {}
     if "feed_arn" in value:
         out["feedArn"] = value["feed_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ElementalInferenceFeedConfigurationSource:
+def _deserialize_json(data: dict) -> ElementalInferenceFeedConfigurationSource:
     out: ElementalInferenceFeedConfigurationSource = {}  # type: ignore[typeddict-item]
     if data.get("feedArn") is not None:
         out["feed_arn"] = data["feedArn"]

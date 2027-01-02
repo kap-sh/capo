@@ -16,10 +16,10 @@ class CreateKeyGroupRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateKeyGroupRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateKeyGroupRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.key_group_config
 
-    capo_cloudfront.types.key_group_config.serialize_xml(
+    capo_cloudfront.types.key_group_config._serialize_xml(
         value["key_group_config"], el, "KeyGroupConfig"
     )

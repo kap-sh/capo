@@ -11,21 +11,21 @@ DocumentAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributes) -> list:
+def _serialize_json(value: DocumentAttributes) -> list:
     import capo_qbusiness.types.document_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.document_attribute.serialize_json(item))
+        out.append(capo_qbusiness.types.document_attribute._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DocumentAttributes:
+def _deserialize_json(data: list) -> DocumentAttributes:
     import capo_qbusiness.types.document_attribute
 
     out: DocumentAttributes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.document_attribute.deserialize_json(item))
+        out.append(capo_qbusiness.types.document_attribute._deserialize_json(item))
     return out

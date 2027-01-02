@@ -19,6 +19,6 @@ class GetConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectionInput) -> dict:
+def _serialize_json(value: GetConnectionInput) -> dict:
     out: dict = {}
     return out

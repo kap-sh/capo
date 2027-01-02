@@ -19,13 +19,13 @@ class ListDiscoveredDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDiscoveredDevicesResponse:
+def _deserialize_json(data: dict) -> ListDiscoveredDevicesResponse:
     out: ListDiscoveredDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_iot_managed_integrations.types.discovered_device_list_definition
 
         out["items"] = (
-            capo_iot_managed_integrations.types.discovered_device_list_definition.deserialize_json(
+            capo_iot_managed_integrations.types.discovered_device_list_definition._deserialize_json(
                 data["Items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListDiscoveredDevicesResponse:
     return out
 
 
-def redact_sensitive(value: ListDiscoveredDevicesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDiscoveredDevicesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_iot_managed_integrations.types.discovered_device_list_definition
 
         out["items"] = (
-            capo_iot_managed_integrations.types.discovered_device_list_definition.redact_sensitive(
+            capo_iot_managed_integrations.types.discovered_device_list_definition._redact_sensitive(
                 value["items"]
             )
         )

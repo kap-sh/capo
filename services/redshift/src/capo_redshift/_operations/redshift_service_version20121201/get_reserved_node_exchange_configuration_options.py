@@ -43,35 +43,35 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSnapshotNotFound":
-            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DependentServiceUnavailableFault":
-            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault.from_query(
+            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidReservedNodeState":
-            raise capo_redshift.errors.invalid_reserved_node_state_fault.InvalidReservedNodeStateFault.from_query(
+            raise capo_redshift.errors.invalid_reserved_node_state_fault.InvalidReservedNodeStateFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeAlreadyMigrated":
-            raise capo_redshift.errors.reserved_node_already_migrated_fault.ReservedNodeAlreadyMigratedFault.from_query(
+            raise capo_redshift.errors.reserved_node_already_migrated_fault.ReservedNodeAlreadyMigratedFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeNotFound":
-            raise capo_redshift.errors.reserved_node_not_found_fault.ReservedNodeNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_not_found_fault.ReservedNodeNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeOfferingNotFound":
-            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -83,7 +83,7 @@ def handle_response(
 ) -> capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.GetReservedNodeExchangeConfigurationOptionsOutputMessage:
     root = fromstring(response.read())
     result = root.find("GetReservedNodeExchangeConfigurationOptionsResult")
-    out: capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.GetReservedNodeExchangeConfigurationOptionsOutputMessage = capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.deserialize_query(
+    out: capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.GetReservedNodeExchangeConfigurationOptionsOutputMessage = capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -94,7 +94,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.GetReservedNodeExchangeConfigurationOptionsOutputMessage:
     root = fromstring(await response.aread())
     result = root.find("GetReservedNodeExchangeConfigurationOptionsResult")
-    out: capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.GetReservedNodeExchangeConfigurationOptionsOutputMessage = capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.deserialize_query(
+    out: capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message.GetReservedNodeExchangeConfigurationOptionsOutputMessage = capo_redshift.types.get_reserved_node_exchange_configuration_options_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -146,7 +146,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetReservedNodeExchangeConfigurationOptions"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.get_reserved_node_exchange_configuration_options_input_message.serialize_query(
+    capo_redshift.types.get_reserved_node_exchange_configuration_options_input_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

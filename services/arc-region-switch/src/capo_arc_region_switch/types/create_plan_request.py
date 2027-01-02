@@ -50,14 +50,14 @@ class CreatePlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_arc_region_switch.types.workflow_list
 
     out["workflows"] = (
-        capo_arc_region_switch.types.workflow_list.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.workflow_list._serialize_aws_json_1_0(
             value["workflows"]
         )
     )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
         import capo_arc_region_switch.types.associated_alarm_map
 
         out["associatedAlarms"] = (
-            capo_arc_region_switch.types.associated_alarm_map.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.associated_alarm_map._serialize_aws_json_1_0(
                 value["associated_alarms"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
         import capo_arc_region_switch.types.trigger_list
 
         out["triggers"] = (
-            capo_arc_region_switch.types.trigger_list.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.trigger_list._serialize_aws_json_1_0(
                 value["triggers"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
         import capo_arc_region_switch.types.report_configuration
 
         out["reportConfiguration"] = (
-            capo_arc_region_switch.types.report_configuration.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.report_configuration._serialize_aws_json_1_0(
                 value["report_configuration"]
             )
         )
@@ -93,13 +93,13 @@ def serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
     out["name"] = value["name"]
     import capo_arc_region_switch.types.region_list
 
-    out["regions"] = capo_arc_region_switch.types.region_list.serialize_aws_json_1_0(
+    out["regions"] = capo_arc_region_switch.types.region_list._serialize_aws_json_1_0(
         value["regions"]
     )
     import capo_arc_region_switch.types.recovery_approach
 
     out["recoveryApproach"] = (
-        capo_arc_region_switch.types.recovery_approach.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.recovery_approach._serialize_aws_json_1_0(
             value["recovery_approach"]
         )
     )
@@ -108,20 +108,20 @@ def serialize_aws_json_1_0(value: CreatePlanRequest) -> dict:
     if "tags" in value:
         import capo_arc_region_switch.types.tags
 
-        out["tags"] = capo_arc_region_switch.types.tags.serialize_aws_json_1_0(
+        out["tags"] = capo_arc_region_switch.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePlanRequest) -> dict:
+def _serialize_cbor(value: CreatePlanRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_arc_region_switch.types.workflow_list
 
-    out["workflows"] = capo_arc_region_switch.types.workflow_list.serialize_cbor(
+    out["workflows"] = capo_arc_region_switch.types.workflow_list._serialize_cbor(
         value["workflows"]
     )
     out["executionRole"] = value["execution_role"]
@@ -131,21 +131,21 @@ def serialize_cbor(value: CreatePlanRequest) -> dict:
         import capo_arc_region_switch.types.associated_alarm_map
 
         out["associatedAlarms"] = (
-            capo_arc_region_switch.types.associated_alarm_map.serialize_cbor(
+            capo_arc_region_switch.types.associated_alarm_map._serialize_cbor(
                 value["associated_alarms"]
             )
         )
     if "triggers" in value:
         import capo_arc_region_switch.types.trigger_list
 
-        out["triggers"] = capo_arc_region_switch.types.trigger_list.serialize_cbor(
+        out["triggers"] = capo_arc_region_switch.types.trigger_list._serialize_cbor(
             value["triggers"]
         )
     if "report_configuration" in value:
         import capo_arc_region_switch.types.report_configuration
 
         out["reportConfiguration"] = (
-            capo_arc_region_switch.types.report_configuration.serialize_cbor(
+            capo_arc_region_switch.types.report_configuration._serialize_cbor(
                 value["report_configuration"]
             )
         )
@@ -154,13 +154,13 @@ def serialize_cbor(value: CreatePlanRequest) -> dict:
     out["name"] = value["name"]
     import capo_arc_region_switch.types.region_list
 
-    out["regions"] = capo_arc_region_switch.types.region_list.serialize_cbor(
+    out["regions"] = capo_arc_region_switch.types.region_list._serialize_cbor(
         value["regions"]
     )
     import capo_arc_region_switch.types.recovery_approach
 
     out["recoveryApproach"] = (
-        capo_arc_region_switch.types.recovery_approach.serialize_cbor(
+        capo_arc_region_switch.types.recovery_approach._serialize_cbor(
             value["recovery_approach"]
         )
     )
@@ -169,16 +169,16 @@ def serialize_cbor(value: CreatePlanRequest) -> dict:
     if "tags" in value:
         import capo_arc_region_switch.types.tags
 
-        out["tags"] = capo_arc_region_switch.types.tags.serialize_cbor(value["tags"])
+        out["tags"] = capo_arc_region_switch.types.tags._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreatePlanRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePlanRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workflows" in value:
         import capo_arc_region_switch.types.workflow_list
 
-        out["workflows"] = capo_arc_region_switch.types.workflow_list.redact_sensitive(
+        out["workflows"] = capo_arc_region_switch.types.workflow_list._redact_sensitive(
             value["workflows"]
         )
     return out

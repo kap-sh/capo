@@ -19,7 +19,7 @@ class UpdateConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConsumableResourceResponse:
+def _deserialize_json(data: dict) -> UpdateConsumableResourceResponse:
     out: UpdateConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceName") is not None:
         out["consumable_resource_name"] = data["consumableResourceName"]

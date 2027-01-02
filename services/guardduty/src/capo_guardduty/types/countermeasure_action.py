@@ -38,7 +38,7 @@ class CountermeasureAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CountermeasureAction:
+def _deserialize_json(data: dict) -> CountermeasureAction:
     out: CountermeasureAction = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CountermeasureAction:
     if data.get("priority") is not None:
         import capo_guardduty.types.action_priority
 
-        out["priority"] = capo_guardduty.types.action_priority.deserialize_json(
+        out["priority"] = capo_guardduty.types.action_priority._deserialize_json(
             data["priority"]
         )
     if data.get("defenseTechnique") is not None:
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> CountermeasureAction:
     if data.get("mitigates") is not None:
         import capo_guardduty.types.mitre_technique_ids
 
-        out["mitigates"] = capo_guardduty.types.mitre_technique_ids.deserialize_json(
+        out["mitigates"] = capo_guardduty.types.mitre_technique_ids._deserialize_json(
             data["mitigates"]
         )
     if data.get("cliCommands") is not None:
         import capo_guardduty.types.cli_commands
 
-        out["cli_commands"] = capo_guardduty.types.cli_commands.deserialize_json(
+        out["cli_commands"] = capo_guardduty.types.cli_commands._deserialize_json(
             data["cliCommands"]
         )
     if data.get("dispositionId") is not None:
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> CountermeasureAction:
     if data.get("disposition") is not None:
         import capo_guardduty.types.disposition
 
-        out["disposition"] = capo_guardduty.types.disposition.deserialize_json(
+        out["disposition"] = capo_guardduty.types.disposition._deserialize_json(
             data["disposition"]
         )
     if data.get("affectedResources") is not None:
         import capo_guardduty.types.remediation_affected_resources
 
         out["affected_resources"] = (
-            capo_guardduty.types.remediation_affected_resources.deserialize_json(
+            capo_guardduty.types.remediation_affected_resources._deserialize_json(
                 data["affectedResources"]
             )
         )

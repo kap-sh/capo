@@ -14,12 +14,12 @@ class EksConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksConfigurationUpdate) -> dict:
+def _serialize_json(value: EksConfigurationUpdate) -> dict:
     out: dict = {}
     if "access_entry" in value:
         import capo_batch.types.eks_access_entry
 
-        out["accessEntry"] = capo_batch.types.eks_access_entry.serialize_json(
+        out["accessEntry"] = capo_batch.types.eks_access_entry._serialize_json(
             value["access_entry"]
         )
     return out

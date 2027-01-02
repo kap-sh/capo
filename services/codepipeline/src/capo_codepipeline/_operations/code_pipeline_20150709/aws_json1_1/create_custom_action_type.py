@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagsException":
-            raise capo_codepipeline.errors.invalid_tags_exception.InvalidTagsException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_tags_exception.InvalidTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_codepipeline.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput:
-    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output.deserialize_aws_json_1_1(
+    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -74,7 +74,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput:
-    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output.deserialize_aws_json_1_1(
+    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.CreateCustomActionType"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.create_custom_action_type_input.serialize_aws_json_1_1(
+        capo_codepipeline.types.create_custom_action_type_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

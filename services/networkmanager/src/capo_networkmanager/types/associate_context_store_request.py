@@ -19,7 +19,7 @@ class AssociateContextStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateContextStoreRequest) -> dict:
+def _serialize_json(value: AssociateContextStoreRequest) -> dict:
     out: dict = {}
     if "transit_gateway_arn" in value:
         out["TransitGatewayArn"] = value["transit_gateway_arn"]

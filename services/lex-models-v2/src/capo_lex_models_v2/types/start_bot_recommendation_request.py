@@ -30,12 +30,12 @@ class StartBotRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBotRecommendationRequest) -> dict:
+def _serialize_json(value: StartBotRecommendationRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.transcript_source_setting
 
     out["transcriptSourceSetting"] = (
-        capo_lex_models_v2.types.transcript_source_setting.serialize_json(
+        capo_lex_models_v2.types.transcript_source_setting._serialize_json(
             value["transcript_source_setting"]
         )
     )
@@ -43,20 +43,20 @@ def serialize_json(value: StartBotRecommendationRequest) -> dict:
         import capo_lex_models_v2.types.encryption_setting
 
         out["encryptionSetting"] = (
-            capo_lex_models_v2.types.encryption_setting.serialize_json(
+            capo_lex_models_v2.types.encryption_setting._serialize_json(
                 value["encryption_setting"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartBotRecommendationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartBotRecommendationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption_setting" in value:
         import capo_lex_models_v2.types.encryption_setting
 
         out["encryption_setting"] = (
-            capo_lex_models_v2.types.encryption_setting.redact_sensitive(
+            capo_lex_models_v2.types.encryption_setting._redact_sensitive(
                 value["encryption_setting"]
             )
         )

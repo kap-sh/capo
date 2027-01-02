@@ -8,9 +8,9 @@ ImageBlockPublicAccessDisabledState: TypeAlias = Literal["unblocked",]
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> ImageBlockPublicAccessDisabledState:
+def _from_ec2_query_text(text: str) -> ImageBlockPublicAccessDisabledState:
     return cast(ImageBlockPublicAccessDisabledState, text)
 
 
-def deserialize_ec2_query(el: Element) -> ImageBlockPublicAccessDisabledState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> ImageBlockPublicAccessDisabledState:
+    return _from_ec2_query_text(el.text or "")

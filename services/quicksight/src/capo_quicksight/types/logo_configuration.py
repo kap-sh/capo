@@ -19,18 +19,18 @@ class LogoConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogoConfiguration) -> dict:
+def _serialize_json(value: LogoConfiguration) -> dict:
     out: dict = {}
     out["AltText"] = value["alt_text"]
     import capo_quicksight.types.logo_set_configuration
 
-    out["LogoSet"] = capo_quicksight.types.logo_set_configuration.serialize_json(
+    out["LogoSet"] = capo_quicksight.types.logo_set_configuration._serialize_json(
         value["logo_set"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LogoConfiguration:
+def _deserialize_json(data: dict) -> LogoConfiguration:
     out: LogoConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AltText") is not None:
         out["alt_text"] = data["AltText"]
@@ -39,8 +39,10 @@ def deserialize_json(data: dict) -> LogoConfiguration:
     if data.get("LogoSet") is not None:
         import capo_quicksight.types.logo_set_configuration
 
-        out["logo_set"] = capo_quicksight.types.logo_set_configuration.deserialize_json(
-            data["LogoSet"]
+        out["logo_set"] = (
+            capo_quicksight.types.logo_set_configuration._deserialize_json(
+                data["LogoSet"]
+            )
         )
     else:
         raise DeserializationError("LogoConfiguration.logo_set required")

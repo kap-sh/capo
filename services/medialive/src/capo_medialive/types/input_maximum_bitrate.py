@@ -11,9 +11,9 @@ InputMaximumBitrate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputMaximumBitrate) -> str:
+def _serialize_json(value: InputMaximumBitrate) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputMaximumBitrate:
+def _deserialize_json(data: str) -> InputMaximumBitrate:
     return cast(InputMaximumBitrate, data)

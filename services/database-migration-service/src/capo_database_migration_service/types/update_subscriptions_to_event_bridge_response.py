@@ -14,7 +14,7 @@ class UpdateSubscriptionsToEventBridgeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSubscriptionsToEventBridgeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSubscriptionsToEventBridgeResponse:
     out: UpdateSubscriptionsToEventBridgeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         out["result"] = data["Result"]

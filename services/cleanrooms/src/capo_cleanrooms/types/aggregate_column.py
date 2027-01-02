@@ -17,12 +17,12 @@ class AggregateColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregateColumn) -> dict:
+def _serialize_json(value: AggregateColumn) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_rule_column_name_list
 
     out["columnNames"] = (
-        capo_cleanrooms.types.analysis_rule_column_name_list.serialize_json(
+        capo_cleanrooms.types.analysis_rule_column_name_list._serialize_json(
             value["column_names"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: AggregateColumn) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AggregateColumn:
+def _deserialize_json(data: dict) -> AggregateColumn:
     out: AggregateColumn = {}  # type: ignore[typeddict-item]
     if data.get("columnNames") is not None:
         import capo_cleanrooms.types.analysis_rule_column_name_list
 
         out["column_names"] = (
-            capo_cleanrooms.types.analysis_rule_column_name_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_name_list._deserialize_json(
                 data["columnNames"]
             )
         )

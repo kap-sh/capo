@@ -33,27 +33,27 @@ class GetCostForecastRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostForecastRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCostForecastRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.date_interval
 
-    out["TimePeriod"] = capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+    out["TimePeriod"] = capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
         value["time_period"]
     )
     import capo_cost_explorer.types.metric
 
-    out["Metric"] = capo_cost_explorer.types.metric.serialize_aws_json_1_1(
+    out["Metric"] = capo_cost_explorer.types.metric._serialize_aws_json_1_1(
         value["metric"]
     )
     import capo_cost_explorer.types.granularity
 
-    out["Granularity"] = capo_cost_explorer.types.granularity.serialize_aws_json_1_1(
+    out["Granularity"] = capo_cost_explorer.types.granularity._serialize_aws_json_1_1(
         value["granularity"]
     )
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "billing_view_arn" in value:

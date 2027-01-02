@@ -22,6 +22,6 @@ class DeleteUseCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUseCaseRequest) -> dict:
+def _serialize_json(value: DeleteUseCaseRequest) -> dict:
     out: dict = {}
     return out

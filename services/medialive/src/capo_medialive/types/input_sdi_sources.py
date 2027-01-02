@@ -9,9 +9,9 @@ InputSdiSources: TypeAlias = list["capo_medialive.types.__string.__string"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSdiSources) -> list:
+def _serialize_json(value: InputSdiSources) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> InputSdiSources:
+def _deserialize_json(data: list) -> InputSdiSources:
     return [item for item in data if item is not None]

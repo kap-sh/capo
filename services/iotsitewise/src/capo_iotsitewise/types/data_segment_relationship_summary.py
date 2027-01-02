@@ -26,7 +26,7 @@ class DataSegmentRelationshipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSegmentRelationshipSummary:
+def _deserialize_json(data: dict) -> DataSegmentRelationshipSummary:
     out: DataSegmentRelationshipSummary = {}  # type: ignore[typeddict-item]
     if data.get("targetDatasetId") is not None:
         out["target_dataset_id"] = data["targetDatasetId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DataSegmentRelationshipSummary:
     if data.get("startTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTimestamp"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DataSegmentRelationshipSummary:
     if data.get("endTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["endTimestamp"]
         )
     else:

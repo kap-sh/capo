@@ -19,13 +19,13 @@ class UpdateServiceSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceSettingsRequest) -> dict:
+def _serialize_json(value: UpdateServiceSettingsRequest) -> dict:
     out: dict = {}
     out["LinuxSubscriptionsDiscovery"] = value["linux_subscriptions_discovery"]
     import capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings
 
     out["LinuxSubscriptionsDiscoverySettings"] = (
-        capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings.serialize_json(
+        capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings._serialize_json(
             value["linux_subscriptions_discovery_settings"]
         )
     )

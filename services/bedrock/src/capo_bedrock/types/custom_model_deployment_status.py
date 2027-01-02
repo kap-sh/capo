@@ -10,9 +10,9 @@ CustomModelDeploymentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelDeploymentStatus) -> str:
+def _serialize_json(value: CustomModelDeploymentStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomModelDeploymentStatus:
+def _deserialize_json(data: str) -> CustomModelDeploymentStatus:
     return cast(CustomModelDeploymentStatus, data)

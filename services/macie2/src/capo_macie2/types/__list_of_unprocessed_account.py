@@ -11,12 +11,12 @@ __listOfUnprocessedAccount: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfUnprocessedAccount:
+def _deserialize_json(data: list) -> __listOfUnprocessedAccount:
     import capo_macie2.types.unprocessed_account
 
     out: __listOfUnprocessedAccount = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.unprocessed_account.deserialize_json(item))
+        out.append(capo_macie2.types.unprocessed_account._deserialize_json(item))
     return out

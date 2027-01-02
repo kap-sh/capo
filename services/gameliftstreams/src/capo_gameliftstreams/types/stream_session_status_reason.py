@@ -18,5 +18,5 @@ StreamSessionStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StreamSessionStatusReason:
+def _deserialize_json(data: str) -> StreamSessionStatusReason:
     return cast(StreamSessionStatusReason, data)

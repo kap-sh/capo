@@ -43,7 +43,7 @@ class OwnerDirectoryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
+def _deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
     out: OwnerDirectoryDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.dns_ip_addrs
 
         out["dns_ip_addrs"] = (
-            capo_directory_service.types.dns_ip_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.dns_ip_addrs._deserialize_aws_json_1_1(
                 data["DnsIpAddrs"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["dns_ipv6_addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.dns_ipv6_addrs._deserialize_aws_json_1_1(
                 data["DnsIpv6Addrs"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.directory_vpc_settings_description
 
         out["vpc_settings"] = (
-            capo_directory_service.types.directory_vpc_settings_description.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_vpc_settings_description._deserialize_aws_json_1_1(
                 data["VpcSettings"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.radius_settings
 
         out["radius_settings"] = (
-            capo_directory_service.types.radius_settings.deserialize_aws_json_1_1(
+            capo_directory_service.types.radius_settings._deserialize_aws_json_1_1(
                 data["RadiusSettings"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.radius_status
 
         out["radius_status"] = (
-            capo_directory_service.types.radius_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.radius_status._deserialize_aws_json_1_1(
                 data["RadiusStatus"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.network_type
 
         out["network_type"] = (
-            capo_directory_service.types.network_type.deserialize_aws_json_1_1(
+            capo_directory_service.types.network_type._deserialize_aws_json_1_1(
                 data["NetworkType"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
+def _deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
     out: OwnerDirectoryDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.dns_ip_addrs
 
         out["dns_ip_addrs"] = (
-            capo_directory_service.types.dns_ip_addrs.deserialize_cbor(
+            capo_directory_service.types.dns_ip_addrs._deserialize_cbor(
                 data["DnsIpAddrs"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["dns_ipv6_addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.deserialize_cbor(
+            capo_directory_service.types.dns_ipv6_addrs._deserialize_cbor(
                 data["DnsIpv6Addrs"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.directory_vpc_settings_description
 
         out["vpc_settings"] = (
-            capo_directory_service.types.directory_vpc_settings_description.deserialize_cbor(
+            capo_directory_service.types.directory_vpc_settings_description._deserialize_cbor(
                 data["VpcSettings"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.radius_settings
 
         out["radius_settings"] = (
-            capo_directory_service.types.radius_settings.deserialize_cbor(
+            capo_directory_service.types.radius_settings._deserialize_cbor(
                 data["RadiusSettings"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.radius_status
 
         out["radius_status"] = (
-            capo_directory_service.types.radius_status.deserialize_cbor(
+            capo_directory_service.types.radius_status._deserialize_cbor(
                 data["RadiusStatus"]
             )
         )
@@ -151,20 +151,20 @@ def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
         import capo_directory_service.types.network_type
 
         out["network_type"] = (
-            capo_directory_service.types.network_type.deserialize_cbor(
+            capo_directory_service.types.network_type._deserialize_cbor(
                 data["NetworkType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OwnerDirectoryDescription) -> dict[str, Any]:
+def _redact_sensitive(value: OwnerDirectoryDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "radius_settings" in value:
         import capo_directory_service.types.radius_settings
 
         out["radius_settings"] = (
-            capo_directory_service.types.radius_settings.redact_sensitive(
+            capo_directory_service.types.radius_settings._redact_sensitive(
                 value["radius_settings"]
             )
         )

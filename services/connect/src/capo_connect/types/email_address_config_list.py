@@ -11,10 +11,10 @@ EmailAddressConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressConfigList) -> list:
+def _serialize_json(value: EmailAddressConfigList) -> list:
     import capo_connect.types.email_address_config
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.email_address_config.serialize_json(item))
+        out.append(capo_connect.types.email_address_config._serialize_json(item))
     return out

@@ -10,9 +10,9 @@ GlobalConfigurationLowFramerateInputs: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalConfigurationLowFramerateInputs) -> str:
+def _serialize_json(value: GlobalConfigurationLowFramerateInputs) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GlobalConfigurationLowFramerateInputs:
+def _deserialize_json(data: str) -> GlobalConfigurationLowFramerateInputs:
     return cast(GlobalConfigurationLowFramerateInputs, data)

@@ -19,13 +19,13 @@ class ListLoggingConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLoggingConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListLoggingConfigurationsResponse:
     out: ListLoggingConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("loggingConfigurations") is not None:
         import capo_ivschat.types.logging_configuration_list
 
         out["logging_configurations"] = (
-            capo_ivschat.types.logging_configuration_list.deserialize_json(
+            capo_ivschat.types.logging_configuration_list._deserialize_json(
                 data["loggingConfigurations"]
             )
         )

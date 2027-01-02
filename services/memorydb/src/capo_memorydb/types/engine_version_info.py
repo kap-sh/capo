@@ -20,7 +20,7 @@ class EngineVersionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EngineVersionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> EngineVersionInfo:
     out: EngineVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Engine") is not None:
         out["engine"] = data["Engine"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EngineVersionInfo:
+def _deserialize_cbor(data: dict) -> EngineVersionInfo:
     out: EngineVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Engine") is not None:
         out["engine"] = data["Engine"]

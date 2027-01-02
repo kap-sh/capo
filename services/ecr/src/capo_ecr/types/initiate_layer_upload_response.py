@@ -17,7 +17,7 @@ class InitiateLayerUploadResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InitiateLayerUploadResponse:
+def _deserialize_aws_json_1_1(data: dict) -> InitiateLayerUploadResponse:
     out: InitiateLayerUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:
         out["upload_id"] = data["uploadId"]

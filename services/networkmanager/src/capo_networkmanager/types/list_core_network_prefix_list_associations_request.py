@@ -25,6 +25,6 @@ class ListCoreNetworkPrefixListAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreNetworkPrefixListAssociationsRequest) -> dict:
+def _serialize_json(value: ListCoreNetworkPrefixListAssociationsRequest) -> dict:
     out: dict = {}
     return out

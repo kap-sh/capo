@@ -16,26 +16,26 @@ class PerceptualFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerceptualFilterSettings) -> dict:
+def _serialize_json(value: PerceptualFilterSettings) -> dict:
     out: dict = {}
     if "strength" in value:
         import capo_medialive.types.perceptual_filter_strength
 
         out["strength"] = (
-            capo_medialive.types.perceptual_filter_strength.serialize_json(
+            capo_medialive.types.perceptual_filter_strength._serialize_json(
                 value["strength"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PerceptualFilterSettings:
+def _deserialize_json(data: dict) -> PerceptualFilterSettings:
     out: PerceptualFilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("strength") is not None:
         import capo_medialive.types.perceptual_filter_strength
 
         out["strength"] = (
-            capo_medialive.types.perceptual_filter_strength.deserialize_json(
+            capo_medialive.types.perceptual_filter_strength._deserialize_json(
                 data["strength"]
             )
         )

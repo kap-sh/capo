@@ -31,7 +31,7 @@ class WebAuthnCredentialDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WebAuthnCredentialDescription:
+def _deserialize_aws_json_1_1(data: dict) -> WebAuthnCredentialDescription:
     out: WebAuthnCredentialDescription = {}  # type: ignore[typeddict-item]
     if data.get("CredentialId") is not None:
         out["credential_id"] = data["CredentialId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebAuthnCredentialDescription:
         import capo_cognito_identity_provider.types.web_authn_authenticator_transports_list
 
         out["authenticator_transports"] = (
-            capo_cognito_identity_provider.types.web_authn_authenticator_transports_list.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_authenticator_transports_list._deserialize_aws_json_1_1(
                 data["AuthenticatorTransports"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebAuthnCredentialDescription:
         import capo_cognito_identity_provider.types.date_type
 
         out["created_at"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )

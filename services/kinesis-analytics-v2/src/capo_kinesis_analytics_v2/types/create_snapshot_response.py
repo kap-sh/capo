@@ -25,7 +25,7 @@ class CreateSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
     out: CreateSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotArn") is not None:
         out["snapshot_arn"] = data["SnapshotArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
         import capo_kinesis_analytics_v2.types.snapshot_status
 
         out["snapshot_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_status._deserialize_aws_json_1_1(
                 data["SnapshotStatus"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
         import capo_kinesis_analytics_v2.types.snapshot_operation_status
 
         out["snapshot_operation_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_status._deserialize_aws_json_1_1(
                 data["SnapshotOperationStatus"]
             )
         )

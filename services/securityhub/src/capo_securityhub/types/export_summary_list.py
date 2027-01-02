@@ -11,12 +11,12 @@ ExportSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExportSummaryList:
+def _deserialize_json(data: list) -> ExportSummaryList:
     import capo_securityhub.types.export_summary
 
     out: ExportSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.export_summary.deserialize_json(item))
+        out.append(capo_securityhub.types.export_summary._deserialize_json(item))
     return out

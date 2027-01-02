@@ -16,13 +16,13 @@ class ListAgentRuntimeVersionsByCapacityProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentRuntimeVersionsByCapacityProviderOutput:
+def _deserialize_json(data: dict) -> ListAgentRuntimeVersionsByCapacityProviderOutput:
     out: ListAgentRuntimeVersionsByCapacityProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimes") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtime_version_summary_list
 
         out["agent_runtimes"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_version_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_version_summary_list._deserialize_json(
                 data["agentRuntimes"]
             )
         )

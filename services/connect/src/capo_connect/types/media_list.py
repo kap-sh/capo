@@ -9,12 +9,12 @@ MediaList: TypeAlias = list["capo_connect.types.media_item.MediaItem"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MediaList:
+def _deserialize_json(data: list) -> MediaList:
     import capo_connect.types.media_item
 
     out: MediaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.media_item.deserialize_json(item))
+        out.append(capo_connect.types.media_item._deserialize_json(item))
     return out

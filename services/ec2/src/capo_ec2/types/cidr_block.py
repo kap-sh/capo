@@ -16,7 +16,7 @@ class CidrBlock(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CidrBlock:
+def _deserialize_ec2_query(el: Element) -> CidrBlock:
     out: CidrBlock = {}  # type: ignore[typeddict-item]
     child_cidr_block = el.find("cidrBlock")
     if child_cidr_block is not None:

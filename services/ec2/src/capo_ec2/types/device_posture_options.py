@@ -19,14 +19,14 @@ class DevicePostureOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DevicePostureOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "trust_providers" in value:
         import capo_ec2.types.client_vpn_trust_provider_request_list
 
-        capo_ec2.types.client_vpn_trust_provider_request_list.serialize_ec2_query(
+        capo_ec2.types.client_vpn_trust_provider_request_list._serialize_ec2_query(
             value["trust_providers"], pairs, f"{key_prefix}TrustProvider"
         )
     if "enabled" in value:

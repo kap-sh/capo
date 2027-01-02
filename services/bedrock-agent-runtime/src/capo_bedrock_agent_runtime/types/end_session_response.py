@@ -20,7 +20,7 @@ class EndSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndSessionResponse:
+def _deserialize_json(data: dict) -> EndSessionResponse:
     out: EndSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> EndSessionResponse:
         import capo_bedrock_agent_runtime.types.session_status
 
         out["session_status"] = (
-            capo_bedrock_agent_runtime.types.session_status.deserialize_json(
+            capo_bedrock_agent_runtime.types.session_status._deserialize_json(
                 data["sessionStatus"]
             )
         )

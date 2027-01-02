@@ -17,6 +17,6 @@ class ProfileAttributeValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileAttributeValuesRequest) -> dict:
+def _serialize_json(value: ProfileAttributeValuesRequest) -> dict:
     out: dict = {}
     return out

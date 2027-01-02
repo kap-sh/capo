@@ -19,13 +19,13 @@ class ListCurationProposalsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCurationProposalsResponse:
+def _deserialize_cbor(data: dict) -> ListCurationProposalsResponse:
     out: ListCurationProposalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_context.types.curation_proposal_summary_list
 
         out["items"] = (
-            capo_context.types.curation_proposal_summary_list.deserialize_cbor(
+            capo_context.types.curation_proposal_summary_list._deserialize_cbor(
                 data["items"]
             )
         )

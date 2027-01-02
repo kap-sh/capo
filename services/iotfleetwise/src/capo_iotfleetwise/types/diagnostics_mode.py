@@ -9,9 +9,9 @@ DiagnosticsMode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DiagnosticsMode) -> str:
+def _serialize_aws_json_1_0(value: DiagnosticsMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> DiagnosticsMode:
+def _deserialize_aws_json_1_0(data: str) -> DiagnosticsMode:
     return cast(DiagnosticsMode, data)

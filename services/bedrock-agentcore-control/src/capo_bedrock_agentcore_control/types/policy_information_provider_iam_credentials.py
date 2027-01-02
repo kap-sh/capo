@@ -8,11 +8,11 @@ class PolicyInformationProviderIamCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyInformationProviderIamCredentials) -> dict:
+def _serialize_json(value: PolicyInformationProviderIamCredentials) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> PolicyInformationProviderIamCredentials:
+def _deserialize_json(data: dict) -> PolicyInformationProviderIamCredentials:
     out: PolicyInformationProviderIamCredentials = {}  # type: ignore[typeddict-item]
     return out

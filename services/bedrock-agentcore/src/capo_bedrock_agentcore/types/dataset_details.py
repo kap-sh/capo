@@ -17,7 +17,7 @@ class DatasetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetDetails:
+def _deserialize_json(data: dict) -> DatasetDetails:
     out: DatasetDetails = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]

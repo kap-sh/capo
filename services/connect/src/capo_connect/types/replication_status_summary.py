@@ -27,7 +27,7 @@ class ReplicationStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationStatusSummary:
+def _deserialize_json(data: dict) -> ReplicationStatusSummary:
     out: ReplicationStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ReplicationStatusSummary:
         import capo_connect.types.instance_replication_status
 
         out["replication_status"] = (
-            capo_connect.types.instance_replication_status.deserialize_json(
+            capo_connect.types.instance_replication_status._deserialize_json(
                 data["ReplicationStatus"]
             )
         )

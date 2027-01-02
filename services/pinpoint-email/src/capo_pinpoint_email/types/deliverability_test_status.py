@@ -10,5 +10,5 @@ DeliverabilityTestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeliverabilityTestStatus:
+def _deserialize_json(data: str) -> DeliverabilityTestStatus:
     return cast(DeliverabilityTestStatus, data)
